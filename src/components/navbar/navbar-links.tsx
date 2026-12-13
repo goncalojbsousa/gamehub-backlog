@@ -7,9 +7,11 @@ import { MenuOpen } from "@/src/components/svg/menu/menu-open";
 import { MenuClose } from "@/src/components/svg/menu/menu-close";
 import { HomeIcon } from "@/src/components/svg/navigation/home-icon";
 import { SearchIcon } from "@/src/components/svg/search-icon";
+import { useLanguage } from "@/src/context/languageContext";
 
 
 export const NavbarLinks = () => {
+    const { t } = useLanguage();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const menuIconRef = useRef<HTMLImageElement>(null);
@@ -52,7 +54,7 @@ export const NavbarLinks = () => {
                     href="/" 
                     className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
                 >
-                    Home
+                    {t('nav.home')}
                 </Link>
 
             </div>
@@ -82,7 +84,7 @@ export const NavbarLinks = () => {
                                 className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 select-none font-medium"
                             >
                                 <HomeIcon className="mr-3 fill-color_icons w-5 h-5"/>
-                                Home
+                                {t('nav.home')}
                             </Link>
                             <Link 
                                 href="/search" 
@@ -90,7 +92,7 @@ export const NavbarLinks = () => {
                                 className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 select-none font-medium"
                             >
                                 <SearchIcon className="mr-3 fill-color_icons w-5 h-5" />
-                                Search
+                                {t('nav.search')}
                             </Link>
 
                         </div>

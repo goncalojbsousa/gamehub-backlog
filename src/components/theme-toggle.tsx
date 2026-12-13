@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useTheme } from '@/src/context/themeContext';
+import { useLanguage } from '@/src/context/languageContext';
 import { DarkModeIcon } from '@/src/components/svg/theme/dark-mode-icon';
 import { LightModeIcon } from '@/src/components/svg/theme/light-mode-icon';
 
@@ -15,12 +16,13 @@ import { LightModeIcon } from '@/src/components/svg/theme/light-mode-icon';
 const ThemeToggle: React.FC = () => {
     // Access theme state and toggle function from context
     const { darkMode, toggleDarkMode } = useTheme();
+    const { t } = useLanguage();
 
     return (
         <button
             onClick={toggleDarkMode}
             className="p-2 rounded-full bg-color_main text-color_text hover:bg-color_sec transition-colors focus:outline-none"
-            aria-label={darkMode ? "Enable light mode" : "Enable dark mode"}
+            aria-label={darkMode ? t('theme.enableLight') : t('theme.enableDark')}
         >
             {/* Render icon based on current theme */}
             {darkMode ? <DarkModeIcon className='fill-color_icons' /> : <LightModeIcon className='fill-color_icons' />}

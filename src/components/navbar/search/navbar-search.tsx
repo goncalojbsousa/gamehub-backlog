@@ -9,8 +9,10 @@ import { ViewMoreButton } from "./view-more-button";
 import { sanitizeInput } from "@/src/utils/sanitizeInput";
 import { useRouter } from 'next/navigation';
 import { SearchIcon } from "@/src/components/svg/search-icon";
+import { useLanguage } from "@/src/context/languageContext";
 
 export const SearchInput: React.FC = () => {
+    const { t } = useLanguage();
     const [searchTerm, setSearchTerm] = useState('');
     const [searchGames, setSearchGames] = useState<Game[]>([]);
     const [noResults, setNoResults] = useState(false);
@@ -166,7 +168,7 @@ export const SearchInput: React.FC = () => {
                         }}
                         maxLength={100}
                         onFocus={handleInputFocus}
-                        placeholder="Search games..."
+                        placeholder={t('nav.searchPlaceholder')}
                         className="w-full p-3 pl-12 pr-20 rounded-xl bg-color_main border border-border_detail transition-all duration-200 focus:outline-none focus:border-input_detail focus:ring-2 focus:ring-color_accent/20 text-color_text placeholder-color_text_sec font-medium"
                         style={{ outline: 'none' }}
                     />
