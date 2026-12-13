@@ -7,6 +7,15 @@ import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
 type GameLists = [Game[], Game[], Game[], Game[]];
 
 /**
+ * The homepage renders live catalog data from IGDB and reads the visitor's
+ * session, so it can never be prerendered meaningfully. Declaring it dynamic
+ * keeps Next from baking a build-time snapshot (which, without IGDB credentials
+ * configured in the build environment, is the "catalog unavailable" error state)
+ * into the static output.
+ */
+export const dynamic = 'force-dynamic';
+
+/**
  * Loads the four homepage sections from IGDB.
  *
  * The homepage must stay renderable even when IGDB cannot be reached (missing or
