@@ -151,7 +151,7 @@ export const SearchInput: React.FC = () => {
                     <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
                         <SearchIcon className="fill-color_icons w-5 h-5" />
                     </div>
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-10 select-none" aria-hidden="true" title={`Atalho: ${isMac ? 'Cmd' : 'Ctrl'} + K`}>
+                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-10 select-none" aria-hidden="true" title={t('search.shortcut', { key: isMac ? 'Cmd' : 'Ctrl' })}>
                         <span className="hidden sm:inline-flex items-center gap-1 text-xs text-color_text_sec bg-color_main/60 border border-border_detail rounded-md px-2 py-1">
                             <span className="font-medium">{isMac ? 'Cmd' : 'Ctrl'}</span>
                             <span>+</span>
@@ -183,7 +183,7 @@ export const SearchInput: React.FC = () => {
                                         <path d="m13.299 3.148l8.634 14.954a1.5 1.5 0 0 1-1.299 2.25H3.366a1.5 1.5 0 0 1-1.299-2.25l8.634-14.954c.577-1 2.02-1 2.598 0M12 4.898L4.232 18.352h15.536zM12 15a1 1 0 1 1 0 2a1 1 0 0 1 0-2m0-7a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V9a1 1 0 0 1 1-1" />
                                     </g>
                                 </svg>
-                                Please enter at least 3 characters to search.
+                                {t('search.minChars')}
                             </div>
                         ) :
                             isLoading ? (

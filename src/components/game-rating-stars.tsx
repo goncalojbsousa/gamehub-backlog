@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 
 interface GameRatingStarsProps {
   gameId: number;
@@ -13,6 +14,7 @@ interface RatingData {
 }
 
 export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
+  const { t } = useLanguage();
   const [ratingData, setRatingData] = useState<RatingData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -94,14 +96,14 @@ export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
     <div 
       className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity duration-200 group"
       onClick={scrollToReviews}
-      title="Click to view reviews"
+      title={t('rating.clickToViewReviews')}
     >
       {renderStars(ratingData.averageRating)}
       <span className="text-color_text text-sm font-medium">
         {ratingData.averageRating.toFixed(1)}
       </span>
       <span className="text-color_text_sec text-xs">
-        ({ratingData.reviewCount} reviews)
+        {t('rating.reviewCount', { count: ratingData.reviewCount })}
       </span>
       <svg 
         className="w-4 h-4 text-color_text_sec group-hover:text-color_text transition-colors duration-200" 

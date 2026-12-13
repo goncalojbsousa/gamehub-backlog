@@ -9,6 +9,7 @@ import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useUser } from "@/src/context/userContext";
 import { validateUsername, sanitizeUsername } from "@/src/utils/validationUtils";
+import type { UsernameValidationResult } from "@/src/utils/validationUtils";
 import { useLanguage } from "@/src/context/languageContext";
 
 interface ProfileFormData {
@@ -27,7 +28,7 @@ export default function ProfileSettings() {
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [usernameChecking, setUsernameChecking] = useState(false);
   const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(null);
-  const [usernameValidation, setUsernameValidation] = useState<{ isValid: boolean; error?: string } | null>(null);
+  const [usernameValidation, setUsernameValidation] = useState<UsernameValidationResult | null>(null);
   const searchParams = useSearchParams();
 
   const [steamLinked, setSteamLinked] = useState<boolean>(false);
@@ -174,7 +175,7 @@ export default function ProfileSettings() {
     // Validate username before submission
     const usernameValidation = validateUsername(formData.username);
     if (!usernameValidation.isValid) {
-      setMessage({ type: 'error', text: usernameValidation.error || t('settings.invalidUsername') });
+      setMessage({ type: 'error', text: usernameValidation.errorKey ? t(usernameValidation.errorKey) : t('settings.invalidUsername') });
       return;
     }
     
@@ -350,7 +351,7 @@ export default function ProfileSettings() {
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        {usernameValidation.error}
+                        {usernameValidation.errorKey ? t(usernameValidation.errorKey) : t('settings.invalidUsername')}
                       </p>
                     )}
                     

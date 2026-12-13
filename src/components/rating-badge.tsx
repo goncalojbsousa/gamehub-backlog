@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 
 interface RatingBadgeProps {
   score: number;
@@ -13,6 +16,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
   showLabel = false,
   className = ''
 }) => {
+  const { t } = useLanguage();
   const normalizedScore = Math.min(100, Math.max(0, score));
 
   const getColorScheme = (score: number) => {
@@ -21,7 +25,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
         bg: 'bg-emerald-500',
         text: 'text-emerald-50',
         border: 'border-emerald-600',
-        label: 'Excelente'
+        label: t('rating.excellent')
       };
     }
     if (score >= 80) {
@@ -29,7 +33,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
         bg: 'bg-blue-500',
         text: 'text-blue-50',
         border: 'border-blue-600',
-        label: 'Muito Bom'
+        label: t('rating.veryGood')
       };
     }
     if (score >= 70) {
@@ -37,7 +41,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
         bg: 'bg-amber-500',
         text: 'text-amber-50',
         border: 'border-amber-600',
-        label: 'Bom'
+        label: t('rating.good')
       };
     }
     if (score >= 60) {
@@ -45,14 +49,14 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
         bg: 'bg-orange-500',
         text: 'text-orange-50',
         border: 'border-orange-600',
-        label: 'Regular'
+        label: t('rating.regular')
       };
     }
     return {
       bg: 'bg-red-500',
       text: 'text-red-50',
       border: 'border-red-600',
-      label: 'Ruim'
+      label: t('rating.bad')
     };
   };
 

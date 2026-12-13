@@ -8,8 +8,10 @@ import type { LocaleCode } from './locales';
  * profile-settings screens, roadmap, about, the legal navigation, error/404
  * screens, the sign-in screen, the landing hero with its feature grid and
  * statistics, the homepage section headings, the catalog-unavailable banner,
- * and the admin dashboard (user, review and report moderation, statistics,
- * security settings and audit logs).
+ * the admin dashboard (user, review and report moderation, statistics,
+ * security settings and audit logs), the auth success/error screens, the
+ * in-navbar search dropdown, the screenshot viewer and the rating widgets,
+ * and the accessibility labels (alt text, aria-labels, tooltips).
  *
  * Game data (titles, genres, prices, publisher names) comes from IGDB/CheapShark
  * and is intentionally not translated here. The same goes for the moderation
@@ -972,6 +974,98 @@ const vi = {
         "Game",
     "adm.previous":
         "Trước",
+    "a11y.homeLink":
+        "Về trang chủ",
+    "a11y.profilePicture":
+        "Ảnh đại diện",
+    "a11y.userProfileImage":
+        "{name} — ảnh hồ sơ",
+    "a11y.gameScreenshot":
+        "Ảnh chụp màn hình game",
+    "a11y.screenshotIndex":
+        "Ảnh chụp màn hình {index}",
+    "a11y.prevScreenshots":
+        "Ảnh chụp trước",
+    "a11y.nextScreenshots":
+        "Ảnh chụp tiếp theo",
+    "rating.clickToViewReviews":
+        "Nhấn để xem đánh giá",
+    "rating.reviewCount":
+        "({count} đánh giá)",
+    "rating.excellent":
+        "Xuất sắc",
+    "rating.veryGood":
+        "Rất tốt",
+    "rating.good":
+        "Tốt",
+    "rating.regular":
+        "Tạm được",
+    "rating.bad":
+        "Kém",
+    "search.loading":
+        "Đang tải...",
+    "search.minChars":
+        "Vui lòng nhập ít nhất 3 ký tự để tìm kiếm.",
+    "search.viewMore":
+        "Xem thêm kết quả...",
+    "search.shortcut":
+        "Phím tắt: {key} + K",
+    "game.unknownName":
+        "Không rõ tên",
+    "game.unknownCategory":
+        "Không rõ loại",
+    "game.unknownGenre":
+        "Không rõ thể loại",
+    "game.unknownPlatforms":
+        "Không rõ nền tảng",
+    "game.unknownReleaseDate":
+        "Không rõ ngày phát hành",
+    "game.releasedOn":
+        "Phát hành: {date}",
+    "game.releasedYear":
+        "Phát hành {year}",
+    "signIn.steam":
+        "Đăng nhập bằng Steam",
+    "auth.errorTitle":
+        "Rất tiếc, đã có lỗi xảy ra.",
+    "auth.errorBackPrefix":
+        "Để quay lại trang đăng nhập, ",
+    "auth.successTitle":
+        "Thành công! Vui lòng kiểm tra hộp thư để lấy liên kết đăng nhập.",
+    "auth.successBackPrefix":
+        "Không nhận được email? Để quay lại trang đăng nhập và thử lại, ",
+    "auth.clickHere":
+        "nhấn vào đây",
+    "modal.selectStatus":
+        "Vui lòng chọn một trạng thái",
+    "error.profileLoad":
+        "Đã xảy ra lỗi khi tải hồ sơ. Vui lòng thử lại sau.",
+    "review.you":
+        "Bạn",
+    "review.adminView":
+        "Xem với quyền quản trị",
+    "review.anonymousUser":
+        "Người dùng ẩn danh",
+    "review.unknownUser":
+        "Người dùng",
+    "review.reportSubmitFailed":
+        "Không thể gửi báo cáo",
+    "review.reportSubmitError":
+        "Lỗi khi gửi báo cáo",
+    "review.reportSubmitSuccess":
+        "Đã gửi báo cáo. Cảm ơn bạn đã giúp cộng đồng an toàn hơn.",
+    "settings.usernameRequired":
+        "Vui lòng nhập tên người dùng",
+    "settings.usernameTooShort":
+        "Tên người dùng phải có ít nhất 3 ký tự",
+    "settings.usernameTooLong":
+        "Tên người dùng phải dưới 255 ký tự",
+    "settings.usernameCharset":
+        "Tên người dùng chỉ được chứa chữ cái, số, dấu gạch dưới (_) và dấu gạch ngang (-). Không được có dấu cách.",
+    "settings.usernameStart":
+        "Tên người dùng phải bắt đầu bằng chữ cái hoặc số",
+    "settings.usernameEnd":
+        "Tên người dùng phải kết thúc bằng chữ cái hoặc số",
 };
 
 const en: Catalogue = {
@@ -1919,6 +2013,98 @@ const en: Catalogue = {
         "Game",
     "adm.previous":
         "Previous",
+    "a11y.homeLink":
+        "Go to home page",
+    "a11y.profilePicture":
+        "Profile picture",
+    "a11y.userProfileImage":
+        "{name} — profile image",
+    "a11y.gameScreenshot":
+        "Game screenshot",
+    "a11y.screenshotIndex":
+        "Game screenshot {index}",
+    "a11y.prevScreenshots":
+        "Previous screenshots",
+    "a11y.nextScreenshots":
+        "Next screenshots",
+    "rating.clickToViewReviews":
+        "Click to view reviews",
+    "rating.reviewCount":
+        "({count} reviews)",
+    "rating.excellent":
+        "Excellent",
+    "rating.veryGood":
+        "Very Good",
+    "rating.good":
+        "Good",
+    "rating.regular":
+        "Average",
+    "rating.bad":
+        "Poor",
+    "search.loading":
+        "Loading...",
+    "search.minChars":
+        "Please enter at least 3 characters to search.",
+    "search.viewMore":
+        "View more results...",
+    "search.shortcut":
+        "Shortcut: {key} + K",
+    "game.unknownName":
+        "Unknown Name",
+    "game.unknownCategory":
+        "Unknown Category",
+    "game.unknownGenre":
+        "Unknown Genre",
+    "game.unknownPlatforms":
+        "Unknown Platforms",
+    "game.unknownReleaseDate":
+        "Unknown Release Date",
+    "game.releasedOn":
+        "Released: {date}",
+    "game.releasedYear":
+        "Released {year}",
+    "signIn.steam":
+        "Sign in with Steam",
+    "auth.errorTitle":
+        "Oops, something went wrong.",
+    "auth.errorBackPrefix":
+        "To go back to the sign in page, ",
+    "auth.successTitle":
+        "Success! Please check your email inbox for sign in link.",
+    "auth.successBackPrefix":
+        "Didn't receive an email? To go back to the sign-in page and try again, ",
+    "auth.clickHere":
+        "click here",
+    "modal.selectStatus":
+        "Please select a status",
+    "error.profileLoad":
+        "An error occurred while loading the profile. Please try again later.",
+    "review.you":
+        "You",
+    "review.adminView":
+        "Admin View",
+    "review.anonymousUser":
+        "Anonymous User",
+    "review.unknownUser":
+        "User",
+    "review.reportSubmitFailed":
+        "Failed to submit report",
+    "review.reportSubmitError":
+        "Error submitting report",
+    "review.reportSubmitSuccess":
+        "Report submitted. Thank you for helping keep the community safe.",
+    "settings.usernameRequired":
+        "Username is required",
+    "settings.usernameTooShort":
+        "Username must be at least 3 characters long",
+    "settings.usernameTooLong":
+        "Username must be less than 255 characters",
+    "settings.usernameCharset":
+        "Username can only contain letters, numbers, underscores (_), and hyphens (-). No spaces allowed.",
+    "settings.usernameStart":
+        "Username must start with a letter or number",
+    "settings.usernameEnd":
+        "Username must end with a letter or number",
 };
 
 const zh: Catalogue = {
@@ -2866,6 +3052,98 @@ const zh: Catalogue = {
         "游戏",
     "adm.previous":
         "上一页",
+    "a11y.homeLink":
+        "返回首页",
+    "a11y.profilePicture":
+        "头像",
+    "a11y.userProfileImage":
+        "{name} — 头像",
+    "a11y.gameScreenshot":
+        "游戏截图",
+    "a11y.screenshotIndex":
+        "游戏截图 {index}",
+    "a11y.prevScreenshots":
+        "上一组截图",
+    "a11y.nextScreenshots":
+        "下一组截图",
+    "rating.clickToViewReviews":
+        "点击查看评论",
+    "rating.reviewCount":
+        "（{count} 条评论）",
+    "rating.excellent":
+        "极佳",
+    "rating.veryGood":
+        "很好",
+    "rating.good":
+        "好",
+    "rating.regular":
+        "一般",
+    "rating.bad":
+        "差",
+    "search.loading":
+        "加载中...",
+    "search.minChars":
+        "请至少输入 3 个字符再进行搜索。",
+    "search.viewMore":
+        "查看更多结果...",
+    "search.shortcut":
+        "快捷键：{key} + K",
+    "game.unknownName":
+        "未知名称",
+    "game.unknownCategory":
+        "未知类型",
+    "game.unknownGenre":
+        "未知类型",
+    "game.unknownPlatforms":
+        "未知平台",
+    "game.unknownReleaseDate":
+        "未知发行日期",
+    "game.releasedOn":
+        "发行：{date}",
+    "game.releasedYear":
+        "发行于 {year}",
+    "signIn.steam":
+        "使用 Steam 登录",
+    "auth.errorTitle":
+        "抱歉，出了点问题。",
+    "auth.errorBackPrefix":
+        "要返回登录页面，",
+    "auth.successTitle":
+        "成功！请查收邮箱中的登录链接。",
+    "auth.successBackPrefix":
+        "没有收到邮件？要返回登录页面重试，",
+    "auth.clickHere":
+        "请点击此处",
+    "modal.selectStatus":
+        "请选择一个状态",
+    "error.profileLoad":
+        "加载个人资料时出错，请稍后再试。",
+    "review.you":
+        "你",
+    "review.adminView":
+        "管理员视图",
+    "review.anonymousUser":
+        "匿名用户",
+    "review.unknownUser":
+        "用户",
+    "review.reportSubmitFailed":
+        "提交举报失败",
+    "review.reportSubmitError":
+        "举报时出错",
+    "review.reportSubmitSuccess":
+        "举报已提交，感谢你帮助维护社区安全。",
+    "settings.usernameRequired":
+        "请输入用户名",
+    "settings.usernameTooShort":
+        "用户名至少需要 3 个字符",
+    "settings.usernameTooLong":
+        "用户名不能超过 255 个字符",
+    "settings.usernameCharset":
+        "用户名只能包含字母、数字、下划线（_）和连字符（-），不能包含空格。",
+    "settings.usernameStart":
+        "用户名必须以字母或数字开头",
+    "settings.usernameEnd":
+        "用户名必须以字母或数字结尾",
 };
 
 const es: Catalogue = {
@@ -3813,6 +4091,98 @@ const es: Catalogue = {
         "Juego",
     "adm.previous":
         "Anterior",
+    "a11y.homeLink":
+        "Ir a la página de inicio",
+    "a11y.profilePicture":
+        "Foto de perfil",
+    "a11y.userProfileImage":
+        "{name} — foto de perfil",
+    "a11y.gameScreenshot":
+        "Captura de pantalla del juego",
+    "a11y.screenshotIndex":
+        "Captura de pantalla {index}",
+    "a11y.prevScreenshots":
+        "Capturas anteriores",
+    "a11y.nextScreenshots":
+        "Capturas siguientes",
+    "rating.clickToViewReviews":
+        "Haz clic para ver las reseñas",
+    "rating.reviewCount":
+        "({count} reseñas)",
+    "rating.excellent":
+        "Excelente",
+    "rating.veryGood":
+        "Muy bueno",
+    "rating.good":
+        "Bueno",
+    "rating.regular":
+        "Regular",
+    "rating.bad":
+        "Malo",
+    "search.loading":
+        "Cargando...",
+    "search.minChars":
+        "Introduce al menos 3 caracteres para buscar.",
+    "search.viewMore":
+        "Ver más resultados...",
+    "search.shortcut":
+        "Atajo: {key} + K",
+    "game.unknownName":
+        "Nombre desconocido",
+    "game.unknownCategory":
+        "Categoría desconocida",
+    "game.unknownGenre":
+        "Género desconocido",
+    "game.unknownPlatforms":
+        "Plataformas desconocidas",
+    "game.unknownReleaseDate":
+        "Fecha de lanzamiento desconocida",
+    "game.releasedOn":
+        "Lanzado: {date}",
+    "game.releasedYear":
+        "Lanzado en {year}",
+    "signIn.steam":
+        "Iniciar sesión con Steam",
+    "auth.errorTitle":
+        "Vaya, algo salió mal.",
+    "auth.errorBackPrefix":
+        "Para volver a la página de inicio de sesión, ",
+    "auth.successTitle":
+        "¡Listo! Revisa tu correo para encontrar el enlace de inicio de sesión.",
+    "auth.successBackPrefix":
+        "¿No recibiste el correo? Para volver a la página de inicio de sesión e intentarlo otra vez, ",
+    "auth.clickHere":
+        "haz clic aquí",
+    "modal.selectStatus":
+        "Selecciona un estado",
+    "error.profileLoad":
+        "Ocurrió un error al cargar el perfil. Inténtalo de nuevo más tarde.",
+    "review.you":
+        "Tú",
+    "review.adminView":
+        "Vista de administrador",
+    "review.anonymousUser":
+        "Usuario anónimo",
+    "review.unknownUser":
+        "Usuario",
+    "review.reportSubmitFailed":
+        "No se pudo enviar el reporte",
+    "review.reportSubmitError":
+        "Error al enviar el reporte",
+    "review.reportSubmitSuccess":
+        "Reporte enviado. Gracias por ayudar a mantener la comunidad segura.",
+    "settings.usernameRequired":
+        "El nombre de usuario es obligatorio",
+    "settings.usernameTooShort":
+        "El nombre de usuario debe tener al menos 3 caracteres",
+    "settings.usernameTooLong":
+        "El nombre de usuario debe tener menos de 255 caracteres",
+    "settings.usernameCharset":
+        "El nombre de usuario solo puede contener letras, números, guiones bajos (_) y guiones (-). No se permiten espacios.",
+    "settings.usernameStart":
+        "El nombre de usuario debe empezar por una letra o un número",
+    "settings.usernameEnd":
+        "El nombre de usuario debe terminar en una letra o un número",
 };
 
 const hi: Catalogue = {
@@ -4760,6 +5130,98 @@ const hi: Catalogue = {
         "गेम",
     "adm.previous":
         "पिछला",
+    "a11y.homeLink":
+        "होम पेज पर जाएँ",
+    "a11y.profilePicture":
+        "प्रोफ़ाइल तस्वीर",
+    "a11y.userProfileImage":
+        "{name} — प्रोफ़ाइल छवि",
+    "a11y.gameScreenshot":
+        "गेम स्क्रीनशॉट",
+    "a11y.screenshotIndex":
+        "गेम स्क्रीनशॉट {index}",
+    "a11y.prevScreenshots":
+        "पिछले स्क्रीनशॉट",
+    "a11y.nextScreenshots":
+        "अगले स्क्रीनशॉट",
+    "rating.clickToViewReviews":
+        "समीक्षाएँ देखने के लिए क्लिक करें",
+    "rating.reviewCount":
+        "({count} समीक्षाएँ)",
+    "rating.excellent":
+        "बेहतरीन",
+    "rating.veryGood":
+        "बहुत अच्छा",
+    "rating.good":
+        "अच्छा",
+    "rating.regular":
+        "साधारण",
+    "rating.bad":
+        "खराब",
+    "search.loading":
+        "लोड हो रहा है...",
+    "search.minChars":
+        "खोजने के लिए कम से कम 3 अक्षर दर्ज करें।",
+    "search.viewMore":
+        "और परिणाम देखें...",
+    "search.shortcut":
+        "शॉर्टकट: {key} + K",
+    "game.unknownName":
+        "अज्ञात नाम",
+    "game.unknownCategory":
+        "अज्ञात श्रेणी",
+    "game.unknownGenre":
+        "अज्ञात विधा",
+    "game.unknownPlatforms":
+        "अज्ञात प्लेटफ़ॉर्म",
+    "game.unknownReleaseDate":
+        "अज्ञात रिलीज़ तिथि",
+    "game.releasedOn":
+        "रिलीज़: {date}",
+    "game.releasedYear":
+        "{year} में रिलीज़",
+    "signIn.steam":
+        "Steam से साइन इन करें",
+    "auth.errorTitle":
+        "क्षमा करें, कुछ गड़बड़ हो गई।",
+    "auth.errorBackPrefix":
+        "साइन इन पेज पर वापस जाने के लिए, ",
+    "auth.successTitle":
+        "सफल! साइन इन लिंक के लिए कृपया अपना ईमेल इनबॉक्स जाँचें।",
+    "auth.successBackPrefix":
+        "ईमेल नहीं मिला? साइन इन पेज पर वापस जाकर फिर से प्रयास करने के लिए, ",
+    "auth.clickHere":
+        "यहाँ क्लिक करें",
+    "modal.selectStatus":
+        "कृपया एक स्थिति चुनें",
+    "error.profileLoad":
+        "प्रोफ़ाइल लोड करते समय त्रुटि हुई। कृपया बाद में पुनः प्रयास करें।",
+    "review.you":
+        "आप",
+    "review.adminView":
+        "एडमिन दृश्य",
+    "review.anonymousUser":
+        "अनाम उपयोगकर्ता",
+    "review.unknownUser":
+        "उपयोगकर्ता",
+    "review.reportSubmitFailed":
+        "रिपोर्ट सबमिट नहीं हो सकी",
+    "review.reportSubmitError":
+        "रिपोर्ट सबमिट करने में त्रुटि",
+    "review.reportSubmitSuccess":
+        "रिपोर्ट सबमिट हो गई। समुदाय को सुरक्षित रखने में मदद के लिए धन्यवाद।",
+    "settings.usernameRequired":
+        "उपयोगकर्ता नाम आवश्यक है",
+    "settings.usernameTooShort":
+        "उपयोगकर्ता नाम कम से कम 3 अक्षरों का होना चाहिए",
+    "settings.usernameTooLong":
+        "उपयोगकर्ता नाम 255 अक्षरों से कम होना चाहिए",
+    "settings.usernameCharset":
+        "उपयोगकर्ता नाम में केवल अक्षर, संख्याएँ, अंडरस्कोर (_) और हाइफ़न (-) हो सकते हैं। स्पेस की अनुमति नहीं है।",
+    "settings.usernameStart":
+        "उपयोगकर्ता नाम अक्षर या संख्या से शुरू होना चाहिए",
+    "settings.usernameEnd":
+        "उपयोगकर्ता नाम अक्षर या संख्या पर समाप्त होना चाहिए",
 };
 
 const ar: Catalogue = {
@@ -5707,6 +6169,98 @@ const ar: Catalogue = {
         "لعبة",
     "adm.previous":
         "السابق",
+    "a11y.homeLink":
+        "الانتقال إلى الصفحة الرئيسية",
+    "a11y.profilePicture":
+        "صورة الملف الشخصي",
+    "a11y.userProfileImage":
+        "{name} — صورة الملف الشخصي",
+    "a11y.gameScreenshot":
+        "لقطة شاشة من اللعبة",
+    "a11y.screenshotIndex":
+        "لقطة الشاشة {index}",
+    "a11y.prevScreenshots":
+        "لقطات الشاشة السابقة",
+    "a11y.nextScreenshots":
+        "لقطات الشاشة التالية",
+    "rating.clickToViewReviews":
+        "انقر لعرض المراجعات",
+    "rating.reviewCount":
+        "({count} مراجعة)",
+    "rating.excellent":
+        "ممتاز",
+    "rating.veryGood":
+        "جيد جدًا",
+    "rating.good":
+        "جيد",
+    "rating.regular":
+        "متوسط",
+    "rating.bad":
+        "ضعيف",
+    "search.loading":
+        "جارٍ التحميل...",
+    "search.minChars":
+        "يرجى إدخال 3 أحرف على الأقل للبحث.",
+    "search.viewMore":
+        "عرض مزيد من النتائج...",
+    "search.shortcut":
+        "اختصار: {key} + K",
+    "game.unknownName":
+        "اسم غير معروف",
+    "game.unknownCategory":
+        "فئة غير معروفة",
+    "game.unknownGenre":
+        "نوع غير معروف",
+    "game.unknownPlatforms":
+        "منصات غير معروفة",
+    "game.unknownReleaseDate":
+        "تاريخ إصدار غير معروف",
+    "game.releasedOn":
+        "صدر: {date}",
+    "game.releasedYear":
+        "صدر في {year}",
+    "signIn.steam":
+        "تسجيل الدخول عبر Steam",
+    "auth.errorTitle":
+        "عذرًا، حدث خطأ ما.",
+    "auth.errorBackPrefix":
+        "للعودة إلى صفحة تسجيل الدخول، ",
+    "auth.successTitle":
+        "تم بنجاح! تحقق من بريدك الإلكتروني للحصول على رابط تسجيل الدخول.",
+    "auth.successBackPrefix":
+        "لم يصلك بريد؟ للعودة إلى صفحة تسجيل الدخول والمحاولة مرة أخرى، ",
+    "auth.clickHere":
+        "انقر هنا",
+    "modal.selectStatus":
+        "يرجى اختيار حالة",
+    "error.profileLoad":
+        "حدث خطأ أثناء تحميل الملف الشخصي. يرجى المحاولة لاحقًا.",
+    "review.you":
+        "أنت",
+    "review.adminView":
+        "عرض المسؤول",
+    "review.anonymousUser":
+        "مستخدم مجهول",
+    "review.unknownUser":
+        "مستخدم",
+    "review.reportSubmitFailed":
+        "تعذّر إرسال الإبلاغ",
+    "review.reportSubmitError":
+        "خطأ في إرسال الإبلاغ",
+    "review.reportSubmitSuccess":
+        "تم إرسال الإبلاغ. شكرًا لمساعدتك في الحفاظ على أمان المجتمع.",
+    "settings.usernameRequired":
+        "اسم المستخدم مطلوب",
+    "settings.usernameTooShort":
+        "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل",
+    "settings.usernameTooLong":
+        "يجب أن يكون اسم المستخدم أقل من 255 حرفًا",
+    "settings.usernameCharset":
+        "يمكن أن يحتوي اسم المستخدم على الأحرف والأرقام والشرطة السفلية (_) والشرطة (-) فقط. لا يُسمح بالمسافات.",
+    "settings.usernameStart":
+        "يجب أن يبدأ اسم المستخدم بحرف أو رقم",
+    "settings.usernameEnd":
+        "يجب أن ينتهي اسم المستخدم بحرف أو رقم",
 };
 
 const fr: Catalogue = {
@@ -6654,6 +7208,98 @@ const fr: Catalogue = {
         "Jeu",
     "adm.previous":
         "Précédent",
+    "a11y.homeLink":
+        "Aller à la page d'accueil",
+    "a11y.profilePicture":
+        "Photo de profil",
+    "a11y.userProfileImage":
+        "{name} — photo de profil",
+    "a11y.gameScreenshot":
+        "Capture d'écran du jeu",
+    "a11y.screenshotIndex":
+        "Capture d'écran {index}",
+    "a11y.prevScreenshots":
+        "Captures d'écran précédentes",
+    "a11y.nextScreenshots":
+        "Captures d'écran suivantes",
+    "rating.clickToViewReviews":
+        "Cliquez pour voir les avis",
+    "rating.reviewCount":
+        "({count} avis)",
+    "rating.excellent":
+        "Excellent",
+    "rating.veryGood":
+        "Très bon",
+    "rating.good":
+        "Bon",
+    "rating.regular":
+        "Moyen",
+    "rating.bad":
+        "Mauvais",
+    "search.loading":
+        "Chargement...",
+    "search.minChars":
+        "Saisissez au moins 3 caractères pour lancer la recherche.",
+    "search.viewMore":
+        "Voir plus de résultats...",
+    "search.shortcut":
+        "Raccourci : {key} + K",
+    "game.unknownName":
+        "Nom inconnu",
+    "game.unknownCategory":
+        "Catégorie inconnue",
+    "game.unknownGenre":
+        "Genre inconnu",
+    "game.unknownPlatforms":
+        "Plateformes inconnues",
+    "game.unknownReleaseDate":
+        "Date de sortie inconnue",
+    "game.releasedOn":
+        "Sorti : {date}",
+    "game.releasedYear":
+        "Sorti en {year}",
+    "signIn.steam":
+        "Se connecter avec Steam",
+    "auth.errorTitle":
+        "Oups, une erreur est survenue.",
+    "auth.errorBackPrefix":
+        "Pour revenir à la page de connexion, ",
+    "auth.successTitle":
+        "Succès ! Vérifiez votre boîte mail pour trouver le lien de connexion.",
+    "auth.successBackPrefix":
+        "Pas d'e-mail reçu ? Pour revenir à la page de connexion et réessayer, ",
+    "auth.clickHere":
+        "cliquez ici",
+    "modal.selectStatus":
+        "Veuillez sélectionner un statut",
+    "error.profileLoad":
+        "Une erreur est survenue lors du chargement du profil. Veuillez réessayer plus tard.",
+    "review.you":
+        "Vous",
+    "review.adminView":
+        "Vue administrateur",
+    "review.anonymousUser":
+        "Utilisateur anonyme",
+    "review.unknownUser":
+        "Utilisateur",
+    "review.reportSubmitFailed":
+        "Échec de l'envoi du signalement",
+    "review.reportSubmitError":
+        "Erreur lors de l'envoi du signalement",
+    "review.reportSubmitSuccess":
+        "Signalement envoyé. Merci d'aider à garder la communauté sûre.",
+    "settings.usernameRequired":
+        "Le nom d'utilisateur est obligatoire",
+    "settings.usernameTooShort":
+        "Le nom d'utilisateur doit contenir au moins 3 caractères",
+    "settings.usernameTooLong":
+        "Le nom d'utilisateur doit contenir moins de 255 caractères",
+    "settings.usernameCharset":
+        "Le nom d'utilisateur ne peut contenir que des lettres, des chiffres, des traits de soulignement (_) et des tirets (-). Les espaces ne sont pas autorisés.",
+    "settings.usernameStart":
+        "Le nom d'utilisateur doit commencer par une lettre ou un chiffre",
+    "settings.usernameEnd":
+        "Le nom d'utilisateur doit se terminer par une lettre ou un chiffre",
 };
 
 const pt: Catalogue = {
@@ -7601,6 +8247,98 @@ const pt: Catalogue = {
         "Jogo",
     "adm.previous":
         "Anterior",
+    "a11y.homeLink":
+        "Ir para a página inicial",
+    "a11y.profilePicture":
+        "Foto de perfil",
+    "a11y.userProfileImage":
+        "{name} — foto de perfil",
+    "a11y.gameScreenshot":
+        "Captura de tela do jogo",
+    "a11y.screenshotIndex":
+        "Captura de tela {index}",
+    "a11y.prevScreenshots":
+        "Capturas de tela anteriores",
+    "a11y.nextScreenshots":
+        "Próximas capturas de tela",
+    "rating.clickToViewReviews":
+        "Clique para ver as avaliações",
+    "rating.reviewCount":
+        "({count} avaliações)",
+    "rating.excellent":
+        "Excelente",
+    "rating.veryGood":
+        "Muito bom",
+    "rating.good":
+        "Bom",
+    "rating.regular":
+        "Regular",
+    "rating.bad":
+        "Ruim",
+    "search.loading":
+        "Carregando...",
+    "search.minChars":
+        "Digite pelo menos 3 caracteres para pesquisar.",
+    "search.viewMore":
+        "Ver mais resultados...",
+    "search.shortcut":
+        "Atalho: {key} + K",
+    "game.unknownName":
+        "Nome desconhecido",
+    "game.unknownCategory":
+        "Categoria desconhecida",
+    "game.unknownGenre":
+        "Gênero desconhecido",
+    "game.unknownPlatforms":
+        "Plataformas desconhecidas",
+    "game.unknownReleaseDate":
+        "Data de lançamento desconhecida",
+    "game.releasedOn":
+        "Lançado: {date}",
+    "game.releasedYear":
+        "Lançado em {year}",
+    "signIn.steam":
+        "Entrar com Steam",
+    "auth.errorTitle":
+        "Opa, algo deu errado.",
+    "auth.errorBackPrefix":
+        "Para voltar à página de login, ",
+    "auth.successTitle":
+        "Sucesso! Verifique sua caixa de entrada para encontrar o link de acesso.",
+    "auth.successBackPrefix":
+        "Não recebeu o e-mail? Para voltar à página de login e tentar novamente, ",
+    "auth.clickHere":
+        "clique aqui",
+    "modal.selectStatus":
+        "Selecione um status",
+    "error.profileLoad":
+        "Ocorreu um erro ao carregar o perfil. Tente novamente mais tarde.",
+    "review.you":
+        "Você",
+    "review.adminView":
+        "Visão de administrador",
+    "review.anonymousUser":
+        "Usuário anônimo",
+    "review.unknownUser":
+        "Usuário",
+    "review.reportSubmitFailed":
+        "Falha ao enviar a denúncia",
+    "review.reportSubmitError":
+        "Erro ao enviar a denúncia",
+    "review.reportSubmitSuccess":
+        "Denúncia enviada. Obrigado por ajudar a manter a comunidade segura.",
+    "settings.usernameRequired":
+        "O nome de usuário é obrigatório",
+    "settings.usernameTooShort":
+        "O nome de usuário deve ter pelo menos 3 caracteres",
+    "settings.usernameTooLong":
+        "O nome de usuário deve ter menos de 255 caracteres",
+    "settings.usernameCharset":
+        "O nome de usuário pode conter apenas letras, números, sublinhados (_) e hífens (-). Espaços não são permitidos.",
+    "settings.usernameStart":
+        "O nome de usuário deve começar com uma letra ou número",
+    "settings.usernameEnd":
+        "O nome de usuário deve terminar com uma letra ou número",
 };
 
 const ru: Catalogue = {
@@ -8548,6 +9286,98 @@ const ru: Catalogue = {
         "Игра",
     "adm.previous":
         "Назад",
+    "a11y.homeLink":
+        "Перейти на главную страницу",
+    "a11y.profilePicture":
+        "Фото профиля",
+    "a11y.userProfileImage":
+        "{name} — изображение профиля",
+    "a11y.gameScreenshot":
+        "Скриншот игры",
+    "a11y.screenshotIndex":
+        "Скриншот {index}",
+    "a11y.prevScreenshots":
+        "Предыдущие скриншоты",
+    "a11y.nextScreenshots":
+        "Следующие скриншоты",
+    "rating.clickToViewReviews":
+        "Нажмите, чтобы посмотреть отзывы",
+    "rating.reviewCount":
+        "({count} отзывов)",
+    "rating.excellent":
+        "Отлично",
+    "rating.veryGood":
+        "Очень хорошо",
+    "rating.good":
+        "Хорошо",
+    "rating.regular":
+        "Средне",
+    "rating.bad":
+        "Плохо",
+    "search.loading":
+        "Загрузка...",
+    "search.minChars":
+        "Введите не менее 3 символов для поиска.",
+    "search.viewMore":
+        "Показать больше результатов...",
+    "search.shortcut":
+        "Сочетание: {key} + K",
+    "game.unknownName":
+        "Название неизвестно",
+    "game.unknownCategory":
+        "Категория неизвестна",
+    "game.unknownGenre":
+        "Жанр неизвестен",
+    "game.unknownPlatforms":
+        "Платформы неизвестны",
+    "game.unknownReleaseDate":
+        "Дата выхода неизвестна",
+    "game.releasedOn":
+        "Выход: {date}",
+    "game.releasedYear":
+        "Выход в {year}",
+    "signIn.steam":
+        "Войти через Steam",
+    "auth.errorTitle":
+        "Увы, что-то пошло не так.",
+    "auth.errorBackPrefix":
+        "Чтобы вернуться на страницу входа, ",
+    "auth.successTitle":
+        "Готово! Проверьте почту — там ссылка для входа.",
+    "auth.successBackPrefix":
+        "Не получили письмо? Чтобы вернуться на страницу входа и попробовать снова, ",
+    "auth.clickHere":
+        "нажмите здесь",
+    "modal.selectStatus":
+        "Пожалуйста, выберите статус",
+    "error.profileLoad":
+        "При загрузке профиля произошла ошибка. Повторите попытку позже.",
+    "review.you":
+        "Вы",
+    "review.adminView":
+        "Режим администратора",
+    "review.anonymousUser":
+        "Анонимный пользователь",
+    "review.unknownUser":
+        "Пользователь",
+    "review.reportSubmitFailed":
+        "Не удалось отправить жалобу",
+    "review.reportSubmitError":
+        "Ошибка при отправке жалобы",
+    "review.reportSubmitSuccess":
+        "Жалоба отправлена. Спасибо, что помогаете сохранять сообщество безопасным.",
+    "settings.usernameRequired":
+        "Укажите имя пользователя",
+    "settings.usernameTooShort":
+        "Имя пользователя должно содержать не менее 3 символов",
+    "settings.usernameTooLong":
+        "Имя пользователя должно быть короче 255 символов",
+    "settings.usernameCharset":
+        "Имя пользователя может содержать только буквы, цифры, подчёркивания (_) и дефисы (-). Пробелы не допускаются.",
+    "settings.usernameStart":
+        "Имя пользователя должно начинаться с буквы или цифры",
+    "settings.usernameEnd":
+        "Имя пользователя должно заканчиваться буквой или цифрой",
 };
 
 const ja: Catalogue = {
@@ -9495,6 +10325,98 @@ const ja: Catalogue = {
         "ゲーム",
     "adm.previous":
         "前へ",
+    "a11y.homeLink":
+        "ホームページへ移動",
+    "a11y.profilePicture":
+        "プロフィール画像",
+    "a11y.userProfileImage":
+        "{name} — プロフィール画像",
+    "a11y.gameScreenshot":
+        "ゲームのスクリーンショット",
+    "a11y.screenshotIndex":
+        "スクリーンショット {index}",
+    "a11y.prevScreenshots":
+        "前のスクリーンショット",
+    "a11y.nextScreenshots":
+        "次のスクリーンショット",
+    "rating.clickToViewReviews":
+        "クリックしてレビューを見る",
+    "rating.reviewCount":
+        "（{count} 件のレビュー）",
+    "rating.excellent":
+        "最高",
+    "rating.veryGood":
+        "とても良い",
+    "rating.good":
+        "良い",
+    "rating.regular":
+        "普通",
+    "rating.bad":
+        "いまいち",
+    "search.loading":
+        "読み込み中...",
+    "search.minChars":
+        "検索するには 3 文字以上入力してください。",
+    "search.viewMore":
+        "さらに結果を見る...",
+    "search.shortcut":
+        "ショートカット: {key} + K",
+    "game.unknownName":
+        "名前不明",
+    "game.unknownCategory":
+        "カテゴリ不明",
+    "game.unknownGenre":
+        "ジャンル不明",
+    "game.unknownPlatforms":
+        "プラットフォーム不明",
+    "game.unknownReleaseDate":
+        "発売日不明",
+    "game.releasedOn":
+        "発売: {date}",
+    "game.releasedYear":
+        "{year} 年発売",
+    "signIn.steam":
+        "Steam でサインイン",
+    "auth.errorTitle":
+        "問題が発生しました。",
+    "auth.errorBackPrefix":
+        "サインインページに戻るには、",
+    "auth.successTitle":
+        "成功しました！サインイン用リンクをご確認ください。",
+    "auth.successBackPrefix":
+        "メールが届かない場合、サインインページに戻ってやり直すには、",
+    "auth.clickHere":
+        "こちらをクリック",
+    "modal.selectStatus":
+        "ステータスを選択してください",
+    "error.profileLoad":
+        "プロフィールの読み込み中にエラーが発生しました。後でもう一度お試しください。",
+    "review.you":
+        "あなた",
+    "review.adminView":
+        "管理者ビュー",
+    "review.anonymousUser":
+        "匿名ユーザー",
+    "review.unknownUser":
+        "ユーザー",
+    "review.reportSubmitFailed":
+        "通報を送信できませんでした",
+    "review.reportSubmitError":
+        "通報の送信中にエラーが発生しました",
+    "review.reportSubmitSuccess":
+        "通報を送信しました。コミュニティの安全にご協力いただきありがとうございます。",
+    "settings.usernameRequired":
+        "ユーザー名を入力してください",
+    "settings.usernameTooShort":
+        "ユーザー名は 3 文字以上で入力してください",
+    "settings.usernameTooLong":
+        "ユーザー名は 255 文字未満で入力してください",
+    "settings.usernameCharset":
+        "ユーザー名に使えるのは英数字、アンダースコア（_）、ハイフン（-）のみです。スペースは使用できません。",
+    "settings.usernameStart":
+        "ユーザー名は英数字で始めてください",
+    "settings.usernameEnd":
+        "ユーザー名は英数字で終えてください",
 };
 
 const ko: Catalogue = {
@@ -10442,6 +11364,98 @@ const ko: Catalogue = {
         "게임",
     "adm.previous":
         "이전",
+    "a11y.homeLink":
+        "홈 페이지로 이동",
+    "a11y.profilePicture":
+        "프로필 사진",
+    "a11y.userProfileImage":
+        "{name} — 프로필 이미지",
+    "a11y.gameScreenshot":
+        "게임 스크린샷",
+    "a11y.screenshotIndex":
+        "스크린샷 {index}",
+    "a11y.prevScreenshots":
+        "이전 스크린샷",
+    "a11y.nextScreenshots":
+        "다음 스크린샷",
+    "rating.clickToViewReviews":
+        "클릭하여 리뷰 보기",
+    "rating.reviewCount":
+        "(리뷰 {count}개)",
+    "rating.excellent":
+        "최고",
+    "rating.veryGood":
+        "매우 좋음",
+    "rating.good":
+        "좋음",
+    "rating.regular":
+        "보통",
+    "rating.bad":
+        "나쁨",
+    "search.loading":
+        "불러오는 중...",
+    "search.minChars":
+        "검색하려면 3자 이상 입력하세요.",
+    "search.viewMore":
+        "결과 더 보기...",
+    "search.shortcut":
+        "단축키: {key} + K",
+    "game.unknownName":
+        "이름 없음",
+    "game.unknownCategory":
+        "분류 없음",
+    "game.unknownGenre":
+        "장르 없음",
+    "game.unknownPlatforms":
+        "플랫폼 없음",
+    "game.unknownReleaseDate":
+        "출시일 없음",
+    "game.releasedOn":
+        "출시: {date}",
+    "game.releasedYear":
+        "{year}년 출시",
+    "signIn.steam":
+        "Steam으로 로그인",
+    "auth.errorTitle":
+        "죄송합니다. 문제가 발생했습니다.",
+    "auth.errorBackPrefix":
+        "로그인 페이지로 돌아가려면 ",
+    "auth.successTitle":
+        "성공했습니다! 로그인 링크는 이메일에서 확인하세요.",
+    "auth.successBackPrefix":
+        "메일을 받지 못하셨나요? 로그인 페이지로 돌아가 다시 시도하려면 ",
+    "auth.clickHere":
+        "여기를 클릭하세요",
+    "modal.selectStatus":
+        "상태를 선택하세요",
+    "error.profileLoad":
+        "프로필을 불러오는 중 오류가 발생했습니다. 나중에 다시 시도하세요.",
+    "review.you":
+        "나",
+    "review.adminView":
+        "관리자 보기",
+    "review.anonymousUser":
+        "익명 사용자",
+    "review.unknownUser":
+        "사용자",
+    "review.reportSubmitFailed":
+        "신고를 보내지 못했습니다",
+    "review.reportSubmitError":
+        "신고 전송 중 오류 발생",
+    "review.reportSubmitSuccess":
+        "신고가 접수되었습니다. 커뮤니티 안전에 도움을 주셔서 감사합니다.",
+    "settings.usernameRequired":
+        "사용자 이름을 입력하세요",
+    "settings.usernameTooShort":
+        "사용자 이름은 3자 이상이어야 합니다",
+    "settings.usernameTooLong":
+        "사용자 이름은 255자 미만이어야 합니다",
+    "settings.usernameCharset":
+        "사용자 이름에는 문자, 숫자, 밑줄(_), 하이픈(-)만 사용할 수 있습니다. 공백은 사용할 수 없습니다.",
+    "settings.usernameStart":
+        "사용자 이름은 문자나 숫자로 시작해야 합니다",
+    "settings.usernameEnd":
+        "사용자 이름은 문자나 숫자로 끝나야 합니다",
 };
 
 const it: Catalogue = {
@@ -11389,6 +12403,98 @@ const it: Catalogue = {
         "Gioco",
     "adm.previous":
         "Precedente",
+    "a11y.homeLink":
+        "Vai alla pagina iniziale",
+    "a11y.profilePicture":
+        "Immagine del profilo",
+    "a11y.userProfileImage":
+        "{name} — immagine del profilo",
+    "a11y.gameScreenshot":
+        "Screenshot del gioco",
+    "a11y.screenshotIndex":
+        "Screenshot {index}",
+    "a11y.prevScreenshots":
+        "Screenshot precedenti",
+    "a11y.nextScreenshots":
+        "Screenshot successivi",
+    "rating.clickToViewReviews":
+        "Clicca per vedere le recensioni",
+    "rating.reviewCount":
+        "({count} recensioni)",
+    "rating.excellent":
+        "Eccellente",
+    "rating.veryGood":
+        "Molto buono",
+    "rating.good":
+        "Buono",
+    "rating.regular":
+        "Nella media",
+    "rating.bad":
+        "Scarso",
+    "search.loading":
+        "Caricamento...",
+    "search.minChars":
+        "Inserisci almeno 3 caratteri per cercare.",
+    "search.viewMore":
+        "Vedi altri risultati...",
+    "search.shortcut":
+        "Scorciatoia: {key} + K",
+    "game.unknownName":
+        "Nome sconosciuto",
+    "game.unknownCategory":
+        "Categoria sconosciuta",
+    "game.unknownGenre":
+        "Genere sconosciuto",
+    "game.unknownPlatforms":
+        "Piattaforme sconosciute",
+    "game.unknownReleaseDate":
+        "Data di uscita sconosciuta",
+    "game.releasedOn":
+        "Uscito: {date}",
+    "game.releasedYear":
+        "Uscito nel {year}",
+    "signIn.steam":
+        "Accedi con Steam",
+    "auth.errorTitle":
+        "Ops, qualcosa è andato storto.",
+    "auth.errorBackPrefix":
+        "Per tornare alla pagina di accesso, ",
+    "auth.successTitle":
+        "Fatto! Controlla la posta per il link di accesso.",
+    "auth.successBackPrefix":
+        "Non hai ricevuto l'email? Per tornare alla pagina di accesso e riprovare, ",
+    "auth.clickHere":
+        "clicca qui",
+    "modal.selectStatus":
+        "Seleziona uno stato",
+    "error.profileLoad":
+        "Si è verificato un errore durante il caricamento del profilo. Riprova più tardi.",
+    "review.you":
+        "Tu",
+    "review.adminView":
+        "Vista amministratore",
+    "review.anonymousUser":
+        "Utente anonimo",
+    "review.unknownUser":
+        "Utente",
+    "review.reportSubmitFailed":
+        "Impossibile inviare la segnalazione",
+    "review.reportSubmitError":
+        "Errore durante l'invio della segnalazione",
+    "review.reportSubmitSuccess":
+        "Segnalazione inviata. Grazie per aiutarci a mantenere sicura la community.",
+    "settings.usernameRequired":
+        "Il nome utente è obbligatorio",
+    "settings.usernameTooShort":
+        "Il nome utente deve contenere almeno 3 caratteri",
+    "settings.usernameTooLong":
+        "Il nome utente deve contenere meno di 255 caratteri",
+    "settings.usernameCharset":
+        "Il nome utente può contenere solo lettere, numeri, trattini bassi (_) e trattini (-). Gli spazi non sono consentiti.",
+    "settings.usernameStart":
+        "Il nome utente deve iniziare con una lettera o un numero",
+    "settings.usernameEnd":
+        "Il nome utente deve terminare con una lettera o un numero",
 };
 
 export type TranslationKey = keyof typeof vi;

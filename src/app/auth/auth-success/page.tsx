@@ -1,7 +1,12 @@
+'use client';
+
 import { RxCheckCircled } from "react-icons/rx";
 import Link from "next/link";
+import { useLanguage } from "@/src/context/languageContext";
 
 const AuthSuccessPage: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="flex justify-center items-center h-screen"
       style={{
@@ -22,20 +27,18 @@ const AuthSuccessPage: React.FC = () => {
         <div className="flex items-center gap-2 bg-green-600 rounded-lg p-4">
           <RxCheckCircled className="icon" />
 
-          <p>{"Success! Please check your email inbox for sign in link."}</p>
+          <p>{t('auth.successTitle')}</p>
         </div>
 
         <div className="mt-4">
           <p>
-            {
-              "Didn't receive an email? To go back to the sign-in page and try again, "
-            }
+            {t('auth.successBackPrefix')}
 
             <Link
               href="/api/auth/signin"
               style={{ cursor: "pointer", textDecoration: "underline" }}
             >
-              Click Here
+              {t('auth.clickHere')}
             </Link>
           </p>
         </div>

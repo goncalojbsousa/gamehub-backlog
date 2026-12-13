@@ -77,7 +77,7 @@ export const SignInPage: React.FC = () => {
                                                     className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                                 >
                                                     <SiSteam className="text-xl" />
-                                                    <span className="text-base">Sign in with Steam</span>
+                                                    <span className="text-base">{t('signIn.steam')}</span>
                                                 </button>
                                             )}
                                             

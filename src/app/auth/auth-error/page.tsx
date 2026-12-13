@@ -1,7 +1,12 @@
+'use client';
+
 import { RxExclamationTriangle } from "react-icons/rx";
 import Link from "next/link";
+import { useLanguage } from "@/src/context/languageContext";
 
 const AuthErrorPage: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="flex justify-center items-center h-screen text-color_text"
       style={{
@@ -22,18 +27,18 @@ const AuthErrorPage: React.FC = () => {
         <div className="flex items-center gap-2 bg-btn_logout rounded-lg p-4">
           <RxExclamationTriangle className="icon" />
 
-          <p>{"Oops, something went wrong."}</p>
+          <p>{t('auth.errorTitle')}</p>
         </div>
 
         <div className="mt-4">
           <p>
-            {"To go back to the sign in page, "}
+            {t('auth.errorBackPrefix')}
 
             <Link
               href="/api/auth/signin"
               style={{ cursor: "pointer", textDecoration: "underline" }}
             >
-              Click Here
+              {t('auth.clickHere')}
             </Link>
           </p>
         </div>

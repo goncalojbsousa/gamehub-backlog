@@ -1,6 +1,9 @@
+'use client';
+
 import { getCoverBigUrl, getScreenShotImageUrl } from '@/src/utils/utils';
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 
 interface Screenshot {
     url: string;
@@ -13,6 +16,7 @@ interface ScreenshotViewerProps {
 }
 
 const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, selectedScreenshot, onSelectScreenshot }) => {
+    const { t } = useLanguage();
     const [currentPage, setCurrentPage] = useState(0);
     const [isMobile, setIsMobile] = useState(false);
     const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -65,7 +69,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                 <div className="relative">
                     <Image
                         src={"https:" + getScreenShotImageUrl(selectedScreenshot.url)}
-                        alt="Game screenshot"
+                        alt={t('a11y.gameScreenshot')}
                         width={1920}
                         height={1080}
                         className="w-full h-auto"
@@ -88,7 +92,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                                     ? 'bg-color_reverse_sec hover:bg-color_reverse text-color_main cursor-pointer' 
                                     : 'bg-color_main text-color_text_sec cursor-not-allowed opacity-50'
                             }`}
-                            aria-label="Previous screenshots"
+                            aria-label={t('a11y.prevScreenshots')}
                         >
                             <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -118,7 +122,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                                                 src={"https:" + getCoverBigUrl(screenshot.url)}
                                                 width={120}
                                                 height={67.5}
-                                                alt={`Game screenshot ${actualIndex + 1}`}
+                                                alt={t('a11y.screenshotIndex', { index: actualIndex + 1 })}
                                                 className={`w-16 h-9 sm:w-20 sm:h-11 object-cover transition-all duration-200 ${
                                                     selectedScreenshot?.url === screenshot.url 
                                                         ? 'brightness-100 opacity-100' 
@@ -141,7 +145,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                                     ? 'bg-color_reverse_sec hover:bg-color_reverse text-color_main cursor-pointer' 
                                     : 'bg-color_main text-color_text_sec cursor-not-allowed opacity-50'
                             }`}
-                            aria-label="Next screenshots"
+                            aria-label={t('a11y.nextScreenshots')}
                         >
                             <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

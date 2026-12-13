@@ -253,7 +253,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                         <div className="relative">
                                             <Image
                                                 src={validUserImage}
-                                                alt="User profile image"
+                                                alt={t('a11y.userProfileImage', { name })}
                                                 width={120}
                                                 height={120}
                                                 className="w-24 h-24 lg:w-32 lg:h-32 rounded-full border-4 border-color_reverse_sec shadow-lg"

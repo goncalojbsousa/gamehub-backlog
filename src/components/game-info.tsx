@@ -12,7 +12,7 @@ interface GameInfoProps {
 }
 
 export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
 
     const [isLanguageExpanded, setIsLanguageExpanded] = useState(false);
     const [languageFilter, setLanguageFilter] = useState("");
@@ -188,7 +188,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 {game.first_release_date && (
                     <div>
                         <h4 className="text-color_text font-medium mb-2">{t('gameinfo.releaseDate')}</h4>
-                        <p className="text-color_text_sec">{convertUnixToDate(game.first_release_date)}</p>
+                        <p className="text-color_text_sec">{convertUnixToDate(game.first_release_date, locale)}</p>
                     </div>
                 )}
 

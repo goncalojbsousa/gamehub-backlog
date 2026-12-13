@@ -8,6 +8,7 @@ import UserNotFound from "@/src/components/user-not-found";
 import { checkCanViewProfile } from "@/src/lib/auth/checkCanViewProfileServerAction";
 import { PrivateProfilePage } from "@/src/components/private-profile-page";
 import { AdminProfileIndicator } from "@/src/components/admin-profile-indicator";
+import { ProfileLoadError } from "@/src/components/profile-load-error";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -76,6 +77,6 @@ export default async function Profile({ params }: Props) {
 
   } catch (error) {
     console.error('Error in Profile component:', error);
-    return <div>An error occurred while loading the profile. Please try again later.</div>;
+    return <ProfileLoadError />;
   }
 }
