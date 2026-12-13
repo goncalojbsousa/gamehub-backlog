@@ -7,10 +7,15 @@ import type { LocaleCode } from './locales';
  * pages, reviews and review moderation dialogs, the profile and
  * profile-settings screens, roadmap, about, the legal navigation, error/404
  * screens, the sign-in screen, the landing hero with its feature grid and
- * statistics, the homepage section headings, and the catalog-unavailable banner.
+ * statistics, the homepage section headings, the catalog-unavailable banner,
+ * and the admin dashboard (user, review and report moderation, statistics,
+ * security settings and audit logs).
  *
  * Game data (titles, genres, prices, publisher names) comes from IGDB/CheapShark
- * and is intentionally not translated here.
+ * and is intentionally not translated here. The same goes for the moderation
+ * vocabulary that the database stores as enum values (report statuses, audit
+ * action names): the raw value is mapped to a label from this catalogue at
+ * render time, never rewritten in the database.
  *
  * The binding legal documents themselves (terms of service, privacy policy
  * bodies) are also left in their original language on purpose - machine
@@ -633,6 +638,340 @@ const vi = {
         "Cập nhật trạng thái game thành công",
     "modal.updateFailed":
         "Cập nhật trạng thái game thất bại. Vui lòng thử lại.",
+    "adm.pageTitle":
+        "Bảng quản trị",
+    "adm.pageSubtitle":
+        "Quản lý người dùng, đánh giá và cài đặt hệ thống",
+    "adm.tabUsers":
+        "Quản lý người dùng",
+    "adm.tabReviews":
+        "Quản lý đánh giá",
+    "adm.tabReports":
+        "Báo cáo",
+    "adm.tabStats":
+        "Thống kê hệ thống",
+    "adm.tabSecurity":
+        "Cài đặt bảo mật",
+    "adm.tabAudit":
+        "Nhật ký kiểm toán",
+    "adm.loading":
+        "Đang tải...",
+    "adm.searchUsers":
+        "Tìm người dùng...",
+    "adm.allRoles":
+        "Mọi vai trò",
+    "adm.roleUsers":
+        "Người dùng",
+    "adm.roleAdmins":
+        "Quản trị viên",
+    "adm.allStatus":
+        "Mọi trạng thái",
+    "adm.statusActive":
+        "Đang hoạt động",
+    "adm.statusBanned":
+        "Bị cấm",
+    "adm.usersFound":
+        "Tìm thấy {count} người dùng",
+    "adm.adminBadge":
+        "Quản trị",
+    "adm.bannedBadge":
+        "Bị cấm",
+    "adm.joined":
+        "Tham gia {when}",
+    "adm.reviewsCount":
+        "{count} đánh giá",
+    "adm.gamesCount":
+        "{count} game",
+    "adm.banUser":
+        "Cấm người dùng",
+    "adm.unbanUser":
+        "Bỏ cấm",
+    "adm.banTitle":
+        "Cấm người dùng",
+    "adm.banWillBan":
+        "Thao tác này sẽ cấm vĩnh viễn {name}",
+    "adm.banReasonLabel":
+        "Lý do cấm:",
+    "adm.banReasonPlaceholder":
+        "Nhập lý do cấm người dùng này...",
+    "adm.banning":
+        "Đang cấm...",
+    "adm.searchReviews":
+        "Tìm đánh giá...",
+    "adm.allRatings":
+        "Mọi mức điểm",
+    "adm.stars":
+        "{count} sao",
+    "adm.allReviews":
+        "Mọi đánh giá",
+    "adm.edited":
+        "Đã chỉnh sửa",
+    "adm.original":
+        "Nguyên bản",
+    "adm.reviewsFound":
+        "Tìm thấy {count} đánh giá",
+    "adm.reviewForGame":
+        "Đánh giá cho game ID:",
+    "adm.deleteReview":
+        "Xoá đánh giá",
+    "adm.reports":
+        "Báo cáo",
+    "adm.filterAll":
+        "Tất cả",
+    "adm.filterPending":
+        "Chờ xử lý",
+    "adm.filterResolved":
+        "Đã xử lý",
+    "adm.filterDismissed":
+        "Đã bỏ qua",
+    "adm.colReporter":
+        "Người báo cáo",
+    "adm.colTarget":
+        "Đối tượng",
+    "adm.colReportedUser":
+        "Người bị báo cáo",
+    "adm.colReason":
+        "Lý do",
+    "adm.colStatus":
+        "Trạng thái",
+    "adm.colCreated":
+        "Thời điểm",
+    "adm.colNotes":
+        "Ghi chú",
+    "adm.colActions":
+        "Thao tác",
+    "adm.noReports":
+        "Không có báo cáo nào",
+    "adm.openTarget":
+        "Mở đối tượng ↗",
+    "adm.viewNotes":
+        "Xem ghi chú",
+    "adm.resolve":
+        "Xử lý",
+    "adm.dismiss":
+        "Bỏ qua",
+    "adm.total":
+        "Tổng: {count}",
+    "adm.prev":
+        "Trước",
+    "adm.next":
+        "Tiếp",
+    "adm.pageOf":
+        "Trang {page} / {total}",
+    "adm.resolveReport":
+        "Xử lý báo cáo",
+    "adm.dismissReport":
+        "Bỏ qua báo cáo",
+    "adm.addNotes":
+        "Thêm ghi chú (không bắt buộc) để ghi lại quyết định của bạn.",
+    "adm.resolutionNotes":
+        "Ghi chú xử lý",
+    "adm.resolutionPlaceholder":
+        "Mô tả hành động đã thực hiện hoặc bổ sung bối cảnh (không bắt buộc)",
+    "adm.charsCounter":
+        "{count}/1000 ký tự",
+    "adm.saving":
+        "Đang lưu...",
+    "adm.notesTitle":
+        "Ghi chú xử lý",
+    "adm.notesSubtitle":
+        "Do người kiểm duyệt cung cấp khi xử lý/bỏ qua.",
+    "adm.close":
+        "Đóng",
+    "adm.reportResolved":
+        "Đã xử lý báo cáo",
+    "adm.reportDismissed":
+        "Đã bỏ qua báo cáo",
+    "adm.reportUpdateFailed":
+        "Cập nhật báo cáo thất bại",
+    "adm.statsTitle":
+        "Thống kê hệ thống",
+    "adm.statsSubtitle":
+        "Tổng quan về hoạt động của nền tảng và mức độ tương tác",
+    "adm.statsFailed":
+        "Không tải được thống kê",
+    "adm.totalUsers":
+        "Tổng người dùng",
+    "adm.registeredUsers":
+        "Người dùng đã đăng ký",
+    "adm.activeUsers":
+        "Người dùng đang hoạt động",
+    "adm.nonBanned":
+        "Người dùng không bị cấm",
+    "adm.bannedUsers":
+        "Người dùng bị cấm",
+    "adm.suspendedAccounts":
+        "Tài khoản bị tạm khoá",
+    "adm.totalReviews":
+        "Tổng đánh giá",
+    "adm.allReviewsLabel":
+        "Toàn bộ đánh giá",
+    "adm.gamesTracked":
+        "Game được theo dõi",
+    "adm.gamesWithStatus":
+        "Game có trạng thái",
+    "adm.averageRating":
+        "Điểm trung bình",
+    "adm.overallRating":
+        "Điểm tổng thể",
+    "adm.reviewsThisMonth":
+        "Đánh giá tháng này",
+    "adm.newReviews":
+        "Đánh giá mới",
+    "adm.newUsersThisMonth":
+        "Người dùng mới tháng này",
+    "adm.recentRegistrations":
+        "Đăng ký gần đây",
+    "adm.userActivity":
+        "Hoạt động người dùng",
+    "adm.activeVsBanned":
+        "Đang hoạt động so với bị cấm",
+    "adm.percentActive":
+        "{value}% đang hoạt động",
+    "adm.reviewActivity":
+        "Hoạt động đánh giá",
+    "adm.reviewsPerUser":
+        "Đánh giá mỗi người dùng",
+    "adm.avgSuffix":
+        "trung bình",
+    "adm.monthlyGrowth":
+        "Tăng trưởng theo tháng",
+    "adm.reviewsAdded":
+        "+{count} đánh giá",
+    "adm.securityTitle":
+        "Cài đặt bảo mật",
+    "adm.securitySubtitle":
+        "Theo dõi và quản lý các tính năng bảo mật, kiểm thử cơ chế bảo vệ",
+    "adm.activeFeatures":
+        "Tính năng bảo mật đang bật",
+    "adm.securityTests":
+        "Kiểm thử bảo mật",
+    "adm.expected":
+        "Mong đợi:",
+    "adm.runTest":
+        "Chạy kiểm thử",
+    "adm.testing":
+        "Đang kiểm thử...",
+    "adm.recommendations":
+        "Khuyến nghị bảo mật",
+    "adm.f1Title":
+        "Chống XSS",
+    "adm.f1Desc":
+        "Làm sạch mọi nội dung do người dùng tạo bằng DOMPurify",
+    "adm.f2Title":
+        "Kiểm tra dữ liệu đầu vào",
+    "adm.f2Desc":
+        "Xác thực phía máy chủ bằng schema Zod",
+    "adm.f3Title":
+        "Kiểm soát truy cập theo vai trò",
+    "adm.f3Desc":
+        "Hành động chỉ dành cho admin, có xác minh phía máy chủ",
+    "adm.f4Title":
+        "Hệ thống cấm người dùng",
+    "adm.f4Desc":
+        "Tạm khoá tài khoản hoàn toàn kèm dọn dẹp dữ liệu",
+    "adm.f5Title":
+        "Làm sạch nội dung",
+    "adm.f5Desc":
+        "Tự động loại bỏ HTML/JavaScript nguy hiểm",
+    "adm.f6Title":
+        "Quản lý phiên",
+    "adm.f6Desc":
+        "Xác thực an toàn với NextAuth.js",
+    "adm.featureStatus":
+        "Đang bật",
+    "adm.t1Name":
+        "Chèn script XSS",
+    "adm.t1Desc":
+        "Kiểm tra chèn thẻ <script>",
+    "adm.t1Expected":
+        "Bị chặn và làm sạch",
+    "adm.t2Name":
+        "Giao thức JavaScript",
+    "adm.t2Desc":
+        "Kiểm tra giao thức javascript: trong liên kết",
+    "adm.t2Expected":
+        "Giao thức bị loại bỏ",
+    "adm.t3Name":
+        "Trình xử lý sự kiện",
+    "adm.t3Desc":
+        "Kiểm tra thuộc tính onclick, onerror",
+    "adm.t3Expected":
+        "Trình xử lý sự kiện bị loại bỏ",
+    "adm.t4Name":
+        "Chèn iframe",
+    "adm.t4Desc":
+        "Kiểm tra chèn thẻ iframe",
+    "adm.t4Expected":
+        "Thẻ iframe bị loại bỏ",
+    "adm.testPassed":
+        "Kiểm thử đạt! Nội dung sau khi làm sạch: {content}",
+    "adm.testFailed":
+        "Kiểm thử thất bại: {error}",
+    "adm.testError":
+        "Lỗi khi chạy kiểm thử bảo mật",
+    "adm.r1Title":
+        "Kiểm toán bảo mật định kỳ",
+    "adm.r1Desc":
+        "Thực hiện rà soát bảo mật và kiểm thử xâm nhập định kỳ",
+    "adm.r2Title":
+        "Theo dõi hoạt động người dùng",
+    "adm.r2Desc":
+        "Phát hiện mẫu hành vi đáng ngờ và bất thường",
+    "adm.r3Title":
+        "Cập nhật phụ thuộc",
+    "adm.r3Desc":
+        "Thường xuyên cập nhật toàn bộ gói và thư viện phụ thuộc",
+    "adm.r4Title":
+        "Chiến lược sao lưu",
+    "adm.r4Desc":
+        "Triển khai sao lưu cơ sở dữ liệu định kỳ và kế hoạch phục hồi sau thảm hoạ",
+    "adm.auditTitle":
+        "Nhật ký kiểm toán",
+    "adm.auditSubtitle":
+        "Xem mọi hành động của admin phục vụ bảo mật và tuân thủ",
+    "adm.filterByAction":
+        "Lọc theo hành động...",
+    "adm.filterByAdminId":
+        "Lọc theo admin ID (định dạng UUID)...",
+    "adm.invalidUuid":
+        "Định dạng UUID không hợp lệ. Ví dụ: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Mọi loại",
+    "adm.typeUser":
+        "Người dùng",
+    "adm.typeReview":
+        "Đánh giá",
+    "adm.typeSystem":
+        "Hệ thống",
+    "adm.logsFound":
+        "Tìm thấy {count} bản ghi • Trang {page} / {total}",
+    "adm.labelAdmin":
+        "Admin:",
+    "adm.labelTarget":
+        "Đối tượng:",
+    "adm.labelDetails":
+        "Chi tiết:",
+    "adm.reportLoadFailed":
+        "Không tải được danh sách báo cáo",
+    "adm.banError":
+        "Lỗi khi cấm người dùng",
+    "adm.unbanError":
+        "Lỗi khi bỏ cấm người dùng",
+    "adm.deleteReviewError":
+        "Lỗi khi xoá đánh giá",
+    "adm.actionUserBanned":
+        "Đã cấm người dùng",
+    "adm.actionUserUnbanned":
+        "Đã bỏ cấm người dùng",
+    "adm.actionReviewDeleted":
+        "Đã xoá đánh giá",
+    "adm.actionAdminLogin":
+        "Đăng nhập quản trị",
+    "adm.typeGame":
+        "Game",
+    "adm.previous":
+        "Trước",
 };
 
 const en: Catalogue = {
@@ -1246,6 +1585,340 @@ const en: Catalogue = {
         "Game status updated successfully",
     "modal.updateFailed":
         "Failed to update game status. Please try again.",
+    "adm.pageTitle":
+        "Admin Dashboard",
+    "adm.pageSubtitle":
+        "Manage users, reviews, and system settings",
+    "adm.tabUsers":
+        "User Management",
+    "adm.tabReviews":
+        "Review Management",
+    "adm.tabReports":
+        "Reports",
+    "adm.tabStats":
+        "System Statistics",
+    "adm.tabSecurity":
+        "Security Settings",
+    "adm.tabAudit":
+        "Audit Logs",
+    "adm.loading":
+        "Loading...",
+    "adm.searchUsers":
+        "Search users...",
+    "adm.allRoles":
+        "All Roles",
+    "adm.roleUsers":
+        "Users",
+    "adm.roleAdmins":
+        "Admins",
+    "adm.allStatus":
+        "All Status",
+    "adm.statusActive":
+        "Active",
+    "adm.statusBanned":
+        "Banned",
+    "adm.usersFound":
+        "{count} users found",
+    "adm.adminBadge":
+        "Admin",
+    "adm.bannedBadge":
+        "Banned",
+    "adm.joined":
+        "Joined {when}",
+    "adm.reviewsCount":
+        "{count} reviews",
+    "adm.gamesCount":
+        "{count} games",
+    "adm.banUser":
+        "Ban User",
+    "adm.unbanUser":
+        "Unban User",
+    "adm.banTitle":
+        "Ban User",
+    "adm.banWillBan":
+        "This will ban {name} permanently",
+    "adm.banReasonLabel":
+        "Ban Reason:",
+    "adm.banReasonPlaceholder":
+        "Enter the reason for banning this user...",
+    "adm.banning":
+        "Banning...",
+    "adm.searchReviews":
+        "Search reviews...",
+    "adm.allRatings":
+        "All Ratings",
+    "adm.stars":
+        "{count} Stars",
+    "adm.allReviews":
+        "All Reviews",
+    "adm.edited":
+        "Edited",
+    "adm.original":
+        "Original",
+    "adm.reviewsFound":
+        "{count} reviews found",
+    "adm.reviewForGame":
+        "Review for Game ID:",
+    "adm.deleteReview":
+        "Delete review",
+    "adm.reports":
+        "Reports",
+    "adm.filterAll":
+        "All",
+    "adm.filterPending":
+        "Pending",
+    "adm.filterResolved":
+        "Resolved",
+    "adm.filterDismissed":
+        "Dismissed",
+    "adm.colReporter":
+        "Reporter",
+    "adm.colTarget":
+        "Target",
+    "adm.colReportedUser":
+        "Reported User",
+    "adm.colReason":
+        "Reason",
+    "adm.colStatus":
+        "Status",
+    "adm.colCreated":
+        "Created",
+    "adm.colNotes":
+        "Notes",
+    "adm.colActions":
+        "Actions",
+    "adm.noReports":
+        "No reports found",
+    "adm.openTarget":
+        "Open target ↗",
+    "adm.viewNotes":
+        "View notes",
+    "adm.resolve":
+        "Resolve",
+    "adm.dismiss":
+        "Dismiss",
+    "adm.total":
+        "Total: {count}",
+    "adm.prev":
+        "Prev",
+    "adm.next":
+        "Next",
+    "adm.pageOf":
+        "Page {page} / {total}",
+    "adm.resolveReport":
+        "Resolve Report",
+    "adm.dismissReport":
+        "Dismiss Report",
+    "adm.addNotes":
+        "Add optional notes to document your decision.",
+    "adm.resolutionNotes":
+        "Resolution notes",
+    "adm.resolutionPlaceholder":
+        "Describe the action taken or provide context (optional)",
+    "adm.charsCounter":
+        "{count}/1000 characters",
+    "adm.saving":
+        "Saving...",
+    "adm.notesTitle":
+        "Resolution Notes",
+    "adm.notesSubtitle":
+        "Provided by the moderator when resolving/dismissing.",
+    "adm.close":
+        "Close",
+    "adm.reportResolved":
+        "Report resolved successfully",
+    "adm.reportDismissed":
+        "Report dismissed successfully",
+    "adm.reportUpdateFailed":
+        "Failed to update report",
+    "adm.statsTitle":
+        "System Statistics",
+    "adm.statsSubtitle":
+        "Overview of platform activity and user engagement",
+    "adm.statsFailed":
+        "Failed to load statistics",
+    "adm.totalUsers":
+        "Total Users",
+    "adm.registeredUsers":
+        "Registered users",
+    "adm.activeUsers":
+        "Active Users",
+    "adm.nonBanned":
+        "Non-banned users",
+    "adm.bannedUsers":
+        "Banned Users",
+    "adm.suspendedAccounts":
+        "Suspended accounts",
+    "adm.totalReviews":
+        "Total Reviews",
+    "adm.allReviewsLabel":
+        "All reviews",
+    "adm.gamesTracked":
+        "Games Tracked",
+    "adm.gamesWithStatus":
+        "Games with status",
+    "adm.averageRating":
+        "Average Rating",
+    "adm.overallRating":
+        "Overall rating",
+    "adm.reviewsThisMonth":
+        "Reviews This Month",
+    "adm.newReviews":
+        "New reviews",
+    "adm.newUsersThisMonth":
+        "New Users This Month",
+    "adm.recentRegistrations":
+        "Recent registrations",
+    "adm.userActivity":
+        "User Activity",
+    "adm.activeVsBanned":
+        "Active vs Banned Users",
+    "adm.percentActive":
+        "{value}% active",
+    "adm.reviewActivity":
+        "Review Activity",
+    "adm.reviewsPerUser":
+        "Reviews per User",
+    "adm.avgSuffix":
+        "avg",
+    "adm.monthlyGrowth":
+        "Monthly Growth",
+    "adm.reviewsAdded":
+        "+{count} reviews",
+    "adm.securityTitle":
+        "Security Settings",
+    "adm.securitySubtitle":
+        "Monitor and manage security features and test protection mechanisms",
+    "adm.activeFeatures":
+        "Active Security Features",
+    "adm.securityTests":
+        "Security Tests",
+    "adm.expected":
+        "Expected:",
+    "adm.runTest":
+        "Run Test",
+    "adm.testing":
+        "Testing...",
+    "adm.recommendations":
+        "Security Recommendations",
+    "adm.f1Title":
+        "XSS Protection",
+    "adm.f1Desc":
+        "DOMPurify sanitization for all user-generated content",
+    "adm.f2Title":
+        "Input Validation",
+    "adm.f2Desc":
+        "Server-side validation with Zod schemas",
+    "adm.f3Title":
+        "Role-Based Access Control",
+    "adm.f3Desc":
+        "Admin-only actions with server-side verification",
+    "adm.f4Title":
+        "User Banning System",
+    "adm.f4Desc":
+        "Complete account suspension with data cleanup",
+    "adm.f5Title":
+        "Content Sanitization",
+    "adm.f5Desc":
+        "Automatic removal of dangerous HTML/JavaScript",
+    "adm.f6Title":
+        "Session Management",
+    "adm.f6Desc":
+        "Secure authentication with NextAuth.js",
+    "adm.featureStatus":
+        "Active",
+    "adm.t1Name":
+        "XSS Script Injection",
+    "adm.t1Desc":
+        "Test for <script> tag injection",
+    "adm.t1Expected":
+        "Blocked and sanitized",
+    "adm.t2Name":
+        "JavaScript Protocol",
+    "adm.t2Desc":
+        "Test for javascript: protocol in links",
+    "adm.t2Expected":
+        "Protocol removed",
+    "adm.t3Name":
+        "Event Handlers",
+    "adm.t3Desc":
+        "Test for onclick, onerror handlers",
+    "adm.t3Expected":
+        "Event handlers removed",
+    "adm.t4Name":
+        "Iframe Injection",
+    "adm.t4Desc":
+        "Test for iframe tag injection",
+    "adm.t4Expected":
+        "Iframe tag removed",
+    "adm.testPassed":
+        "Test passed! Sanitized content: {content}",
+    "adm.testFailed":
+        "Test failed: {error}",
+    "adm.testError":
+        "Error running security test",
+    "adm.r1Title":
+        "Regular Security Audits",
+    "adm.r1Desc":
+        "Conduct periodic security reviews and penetration testing",
+    "adm.r2Title":
+        "Monitor User Activity",
+    "adm.r2Desc":
+        "Track suspicious patterns and unusual user behavior",
+    "adm.r3Title":
+        "Keep Dependencies Updated",
+    "adm.r3Desc":
+        "Regularly update all packages and dependencies",
+    "adm.r4Title":
+        "Backup Strategy",
+    "adm.r4Desc":
+        "Implement regular database backups and disaster recovery plans",
+    "adm.auditTitle":
+        "Audit Logs",
+    "adm.auditSubtitle":
+        "View all admin actions for security and compliance purposes",
+    "adm.filterByAction":
+        "Filter by action...",
+    "adm.filterByAdminId":
+        "Filter by admin ID (UUID format)...",
+    "adm.invalidUuid":
+        "Invalid UUID format. Expected: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "All Types",
+    "adm.typeUser":
+        "User",
+    "adm.typeReview":
+        "Review",
+    "adm.typeSystem":
+        "System",
+    "adm.logsFound":
+        "{count} logs found • Page {page} of {total}",
+    "adm.labelAdmin":
+        "Admin:",
+    "adm.labelTarget":
+        "Target:",
+    "adm.labelDetails":
+        "Details:",
+    "adm.reportLoadFailed":
+        "Failed to load reports",
+    "adm.banError":
+        "Error banning user",
+    "adm.unbanError":
+        "Error unbanning user",
+    "adm.deleteReviewError":
+        "Error deleting review",
+    "adm.actionUserBanned":
+        "User Banned",
+    "adm.actionUserUnbanned":
+        "User Unbanned",
+    "adm.actionReviewDeleted":
+        "Review Deleted",
+    "adm.actionAdminLogin":
+        "Admin Login",
+    "adm.typeGame":
+        "Game",
+    "adm.previous":
+        "Previous",
 };
 
 const zh: Catalogue = {
@@ -1859,6 +2532,340 @@ const zh: Catalogue = {
         "游戏状态已更新",
     "modal.updateFailed":
         "更新游戏状态失败，请重试。",
+    "adm.pageTitle":
+        "管理面板",
+    "adm.pageSubtitle":
+        "管理用户、评价和系统设置",
+    "adm.tabUsers":
+        "用户管理",
+    "adm.tabReviews":
+        "评价管理",
+    "adm.tabReports":
+        "举报",
+    "adm.tabStats":
+        "系统统计",
+    "adm.tabSecurity":
+        "安全设置",
+    "adm.tabAudit":
+        "审计日志",
+    "adm.loading":
+        "正在加载...",
+    "adm.searchUsers":
+        "搜索用户...",
+    "adm.allRoles":
+        "所有角色",
+    "adm.roleUsers":
+        "用户",
+    "adm.roleAdmins":
+        "管理员",
+    "adm.allStatus":
+        "所有状态",
+    "adm.statusActive":
+        "正常",
+    "adm.statusBanned":
+        "已封禁",
+    "adm.usersFound":
+        "找到 {count} 位用户",
+    "adm.adminBadge":
+        "管理员",
+    "adm.bannedBadge":
+        "已封禁",
+    "adm.joined":
+        "加入于 {when}",
+    "adm.reviewsCount":
+        "{count} 条评价",
+    "adm.gamesCount":
+        "{count} 款游戏",
+    "adm.banUser":
+        "封禁用户",
+    "adm.unbanUser":
+        "解除封禁",
+    "adm.banTitle":
+        "封禁用户",
+    "adm.banWillBan":
+        "这将永久封禁 {name}",
+    "adm.banReasonLabel":
+        "封禁原因：",
+    "adm.banReasonPlaceholder":
+        "请输入封禁该用户的原因...",
+    "adm.banning":
+        "正在封禁...",
+    "adm.searchReviews":
+        "搜索评价...",
+    "adm.allRatings":
+        "所有评分",
+    "adm.stars":
+        "{count} 星",
+    "adm.allReviews":
+        "所有评价",
+    "adm.edited":
+        "已编辑",
+    "adm.original":
+        "原始",
+    "adm.reviewsFound":
+        "找到 {count} 条评价",
+    "adm.reviewForGame":
+        "游戏 ID 的评价：",
+    "adm.deleteReview":
+        "删除评价",
+    "adm.reports":
+        "举报",
+    "adm.filterAll":
+        "全部",
+    "adm.filterPending":
+        "待处理",
+    "adm.filterResolved":
+        "已解决",
+    "adm.filterDismissed":
+        "已忽略",
+    "adm.colReporter":
+        "举报人",
+    "adm.colTarget":
+        "对象",
+    "adm.colReportedUser":
+        "被举报用户",
+    "adm.colReason":
+        "原因",
+    "adm.colStatus":
+        "状态",
+    "adm.colCreated":
+        "时间",
+    "adm.colNotes":
+        "备注",
+    "adm.colActions":
+        "操作",
+    "adm.noReports":
+        "没有举报",
+    "adm.openTarget":
+        "打开对象 ↗",
+    "adm.viewNotes":
+        "查看备注",
+    "adm.resolve":
+        "解决",
+    "adm.dismiss":
+        "忽略",
+    "adm.total":
+        "共 {count} 条",
+    "adm.prev":
+        "上一页",
+    "adm.next":
+        "下一页",
+    "adm.pageOf":
+        "第 {page} 页，共 {total} 页",
+    "adm.resolveReport":
+        "解决举报",
+    "adm.dismissReport":
+        "忽略举报",
+    "adm.addNotes":
+        "可添加备注记录你的决定。",
+    "adm.resolutionNotes":
+        "处理备注",
+    "adm.resolutionPlaceholder":
+        "描述采取的操作或补充背景（可选）",
+    "adm.charsCounter":
+        "{count}/1000 个字符",
+    "adm.saving":
+        "正在保存...",
+    "adm.notesTitle":
+        "处理备注",
+    "adm.notesSubtitle":
+        "由版主在处理/忽略时填写。",
+    "adm.close":
+        "关闭",
+    "adm.reportResolved":
+        "举报已解决",
+    "adm.reportDismissed":
+        "举报已忽略",
+    "adm.reportUpdateFailed":
+        "更新举报失败",
+    "adm.statsTitle":
+        "系统统计",
+    "adm.statsSubtitle":
+        "平台活跃度与用户参与度概览",
+    "adm.statsFailed":
+        "统计加载失败",
+    "adm.totalUsers":
+        "用户总数",
+    "adm.registeredUsers":
+        "已注册用户",
+    "adm.activeUsers":
+        "活跃用户",
+    "adm.nonBanned":
+        "未被封禁的用户",
+    "adm.bannedUsers":
+        "被封禁用户",
+    "adm.suspendedAccounts":
+        "被停用的账号",
+    "adm.totalReviews":
+        "评价总数",
+    "adm.allReviewsLabel":
+        "全部评价",
+    "adm.gamesTracked":
+        "已记录游戏",
+    "adm.gamesWithStatus":
+        "有状态的游戏",
+    "adm.averageRating":
+        "平均评分",
+    "adm.overallRating":
+        "总体评分",
+    "adm.reviewsThisMonth":
+        "本月评价",
+    "adm.newReviews":
+        "新评价",
+    "adm.newUsersThisMonth":
+        "本月新用户",
+    "adm.recentRegistrations":
+        "近期注册",
+    "adm.userActivity":
+        "用户活跃度",
+    "adm.activeVsBanned":
+        "活跃与被封禁用户",
+    "adm.percentActive":
+        "{value}% 活跃",
+    "adm.reviewActivity":
+        "评价活跃度",
+    "adm.reviewsPerUser":
+        "人均评价数",
+    "adm.avgSuffix":
+        "平均",
+    "adm.monthlyGrowth":
+        "月度增长",
+    "adm.reviewsAdded":
+        "+{count} 条评价",
+    "adm.securityTitle":
+        "安全设置",
+    "adm.securitySubtitle":
+        "监控和管理安全功能，测试防护机制",
+    "adm.activeFeatures":
+        "已启用的安全功能",
+    "adm.securityTests":
+        "安全测试",
+    "adm.expected":
+        "预期：",
+    "adm.runTest":
+        "运行测试",
+    "adm.testing":
+        "测试中...",
+    "adm.recommendations":
+        "安全建议",
+    "adm.f1Title":
+        "XSS 防护",
+    "adm.f1Desc":
+        "使用 DOMPurify 清理所有用户生成内容",
+    "adm.f2Title":
+        "输入校验",
+    "adm.f2Desc":
+        "使用 Zod schema 进行服务端校验",
+    "adm.f3Title":
+        "基于角色的访问控制",
+    "adm.f3Desc":
+        "仅限管理员的操作，并在服务端验证",
+    "adm.f4Title":
+        "用户封禁系统",
+    "adm.f4Desc":
+        "完整停用账号并清理数据",
+    "adm.f5Title":
+        "内容清理",
+    "adm.f5Desc":
+        "自动移除危险的 HTML/JavaScript",
+    "adm.f6Title":
+        "会话管理",
+    "adm.f6Desc":
+        "使用 NextAuth.js 进行安全认证",
+    "adm.featureStatus":
+        "已启用",
+    "adm.t1Name":
+        "XSS 脚本注入",
+    "adm.t1Desc":
+        "测试 <script> 标签注入",
+    "adm.t1Expected":
+        "被拦截并清理",
+    "adm.t2Name":
+        "JavaScript 协议",
+    "adm.t2Desc":
+        "测试链接中的 javascript: 协议",
+    "adm.t2Expected":
+        "协议被移除",
+    "adm.t3Name":
+        "事件处理器",
+    "adm.t3Desc":
+        "测试 onclick、onerror 处理器",
+    "adm.t3Expected":
+        "事件处理器被移除",
+    "adm.t4Name":
+        "Iframe 注入",
+    "adm.t4Desc":
+        "测试 iframe 标签注入",
+    "adm.t4Expected":
+        "iframe 标签被移除",
+    "adm.testPassed":
+        "测试通过！清理后的内容：{content}",
+    "adm.testFailed":
+        "测试失败：{error}",
+    "adm.testError":
+        "运行安全测试时出错",
+    "adm.r1Title":
+        "定期安全审计",
+    "adm.r1Desc":
+        "定期进行安全审查和渗透测试",
+    "adm.r2Title":
+        "监控用户活动",
+    "adm.r2Desc":
+        "跟踪可疑模式和异常用户行为",
+    "adm.r3Title":
+        "保持依赖更新",
+    "adm.r3Desc":
+        "定期更新所有软件包和依赖",
+    "adm.r4Title":
+        "备份策略",
+    "adm.r4Desc":
+        "实施定期数据库备份和灾难恢复计划",
+    "adm.auditTitle":
+        "审计日志",
+    "adm.auditSubtitle":
+        "查看所有管理员操作，用于安全与合规",
+    "adm.filterByAction":
+        "按操作筛选...",
+    "adm.filterByAdminId":
+        "按管理员 ID 筛选（UUID 格式）...",
+    "adm.invalidUuid":
+        "UUID 格式无效。示例：xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "所有类型",
+    "adm.typeUser":
+        "用户",
+    "adm.typeReview":
+        "评价",
+    "adm.typeSystem":
+        "系统",
+    "adm.logsFound":
+        "找到 {count} 条日志 • 第 {page} 页，共 {total} 页",
+    "adm.labelAdmin":
+        "管理员：",
+    "adm.labelTarget":
+        "对象：",
+    "adm.labelDetails":
+        "详情：",
+    "adm.reportLoadFailed":
+        "加载举报失败",
+    "adm.banError":
+        "封禁用户时出错",
+    "adm.unbanError":
+        "解除封禁时出错",
+    "adm.deleteReviewError":
+        "删除评论时出错",
+    "adm.actionUserBanned":
+        "已封禁用户",
+    "adm.actionUserUnbanned":
+        "已解除封禁",
+    "adm.actionReviewDeleted":
+        "已删除评论",
+    "adm.actionAdminLogin":
+        "管理员登录",
+    "adm.typeGame":
+        "游戏",
+    "adm.previous":
+        "上一页",
 };
 
 const es: Catalogue = {
@@ -2472,6 +3479,340 @@ const es: Catalogue = {
         "Estado del juego actualizado",
     "modal.updateFailed":
         "No se pudo actualizar el estado del juego. Inténtalo de nuevo.",
+    "adm.pageTitle":
+        "Panel de administración",
+    "adm.pageSubtitle":
+        "Gestiona usuarios, reseñas y ajustes del sistema",
+    "adm.tabUsers":
+        "Gestión de usuarios",
+    "adm.tabReviews":
+        "Gestión de reseñas",
+    "adm.tabReports":
+        "Denuncias",
+    "adm.tabStats":
+        "Estadísticas del sistema",
+    "adm.tabSecurity":
+        "Ajustes de seguridad",
+    "adm.tabAudit":
+        "Registros de auditoría",
+    "adm.loading":
+        "Cargando...",
+    "adm.searchUsers":
+        "Buscar usuarios...",
+    "adm.allRoles":
+        "Todos los roles",
+    "adm.roleUsers":
+        "Usuarios",
+    "adm.roleAdmins":
+        "Administradores",
+    "adm.allStatus":
+        "Todos los estados",
+    "adm.statusActive":
+        "Activo",
+    "adm.statusBanned":
+        "Bloqueado",
+    "adm.usersFound":
+        "{count} usuarios encontrados",
+    "adm.adminBadge":
+        "Admin",
+    "adm.bannedBadge":
+        "Bloqueado",
+    "adm.joined":
+        "Se unió {when}",
+    "adm.reviewsCount":
+        "{count} reseñas",
+    "adm.gamesCount":
+        "{count} juegos",
+    "adm.banUser":
+        "Bloquear usuario",
+    "adm.unbanUser":
+        "Desbloquear usuario",
+    "adm.banTitle":
+        "Bloquear usuario",
+    "adm.banWillBan":
+        "Esto bloqueará permanentemente a {name}",
+    "adm.banReasonLabel":
+        "Motivo del bloqueo:",
+    "adm.banReasonPlaceholder":
+        "Escribe el motivo para bloquear a este usuario...",
+    "adm.banning":
+        "Bloqueando...",
+    "adm.searchReviews":
+        "Buscar reseñas...",
+    "adm.allRatings":
+        "Todas las puntuaciones",
+    "adm.stars":
+        "{count} estrellas",
+    "adm.allReviews":
+        "Todas las reseñas",
+    "adm.edited":
+        "Editada",
+    "adm.original":
+        "Original",
+    "adm.reviewsFound":
+        "{count} reseñas encontradas",
+    "adm.reviewForGame":
+        "Reseña del juego con ID:",
+    "adm.deleteReview":
+        "Eliminar reseña",
+    "adm.reports":
+        "Denuncias",
+    "adm.filterAll":
+        "Todas",
+    "adm.filterPending":
+        "Pendientes",
+    "adm.filterResolved":
+        "Resueltas",
+    "adm.filterDismissed":
+        "Descartadas",
+    "adm.colReporter":
+        "Denunciante",
+    "adm.colTarget":
+        "Objetivo",
+    "adm.colReportedUser":
+        "Usuario denunciado",
+    "adm.colReason":
+        "Motivo",
+    "adm.colStatus":
+        "Estado",
+    "adm.colCreated":
+        "Creada",
+    "adm.colNotes":
+        "Notas",
+    "adm.colActions":
+        "Acciones",
+    "adm.noReports":
+        "No se encontraron denuncias",
+    "adm.openTarget":
+        "Abrir objetivo ↗",
+    "adm.viewNotes":
+        "Ver notas",
+    "adm.resolve":
+        "Resolver",
+    "adm.dismiss":
+        "Descartar",
+    "adm.total":
+        "Total: {count}",
+    "adm.prev":
+        "Anterior",
+    "adm.next":
+        "Siguiente",
+    "adm.pageOf":
+        "Página {page} / {total}",
+    "adm.resolveReport":
+        "Resolver denuncia",
+    "adm.dismissReport":
+        "Descartar denuncia",
+    "adm.addNotes":
+        "Añade notas opcionales para documentar tu decisión.",
+    "adm.resolutionNotes":
+        "Notas de resolución",
+    "adm.resolutionPlaceholder":
+        "Describe la acción tomada o aporta contexto (opcional)",
+    "adm.charsCounter":
+        "{count}/1000 caracteres",
+    "adm.saving":
+        "Guardando...",
+    "adm.notesTitle":
+        "Notas de resolución",
+    "adm.notesSubtitle":
+        "Aportadas por el moderador al resolver o descartar.",
+    "adm.close":
+        "Cerrar",
+    "adm.reportResolved":
+        "Denuncia resuelta correctamente",
+    "adm.reportDismissed":
+        "Denuncia descartada correctamente",
+    "adm.reportUpdateFailed":
+        "No se pudo actualizar la denuncia",
+    "adm.statsTitle":
+        "Estadísticas del sistema",
+    "adm.statsSubtitle":
+        "Resumen de la actividad de la plataforma y la participación de usuarios",
+    "adm.statsFailed":
+        "No se pudieron cargar las estadísticas",
+    "adm.totalUsers":
+        "Usuarios totales",
+    "adm.registeredUsers":
+        "Usuarios registrados",
+    "adm.activeUsers":
+        "Usuarios activos",
+    "adm.nonBanned":
+        "Usuarios no bloqueados",
+    "adm.bannedUsers":
+        "Usuarios bloqueados",
+    "adm.suspendedAccounts":
+        "Cuentas suspendidas",
+    "adm.totalReviews":
+        "Reseñas totales",
+    "adm.allReviewsLabel":
+        "Todas las reseñas",
+    "adm.gamesTracked":
+        "Juegos registrados",
+    "adm.gamesWithStatus":
+        "Juegos con estado",
+    "adm.averageRating":
+        "Puntuación media",
+    "adm.overallRating":
+        "Puntuación global",
+    "adm.reviewsThisMonth":
+        "Reseñas este mes",
+    "adm.newReviews":
+        "Reseñas nuevas",
+    "adm.newUsersThisMonth":
+        "Usuarios nuevos este mes",
+    "adm.recentRegistrations":
+        "Registros recientes",
+    "adm.userActivity":
+        "Actividad de usuarios",
+    "adm.activeVsBanned":
+        "Activos frente a bloqueados",
+    "adm.percentActive":
+        "{value}% activos",
+    "adm.reviewActivity":
+        "Actividad de reseñas",
+    "adm.reviewsPerUser":
+        "Reseñas por usuario",
+    "adm.avgSuffix":
+        "media",
+    "adm.monthlyGrowth":
+        "Crecimiento mensual",
+    "adm.reviewsAdded":
+        "+{count} reseñas",
+    "adm.securityTitle":
+        "Ajustes de seguridad",
+    "adm.securitySubtitle":
+        "Supervisa y gestiona las funciones de seguridad y prueba los mecanismos de protección",
+    "adm.activeFeatures":
+        "Funciones de seguridad activas",
+    "adm.securityTests":
+        "Pruebas de seguridad",
+    "adm.expected":
+        "Esperado:",
+    "adm.runTest":
+        "Ejecutar prueba",
+    "adm.testing":
+        "Probando...",
+    "adm.recommendations":
+        "Recomendaciones de seguridad",
+    "adm.f1Title":
+        "Protección XSS",
+    "adm.f1Desc":
+        "Saneamiento con DOMPurify para todo el contenido generado por usuarios",
+    "adm.f2Title":
+        "Validación de entrada",
+    "adm.f2Desc":
+        "Validación en el servidor con esquemas Zod",
+    "adm.f3Title":
+        "Control de acceso por roles",
+    "adm.f3Desc":
+        "Acciones solo para administradores con verificación en el servidor",
+    "adm.f4Title":
+        "Sistema de bloqueo de usuarios",
+    "adm.f4Desc":
+        "Suspensión completa de cuentas con limpieza de datos",
+    "adm.f5Title":
+        "Saneamiento de contenido",
+    "adm.f5Desc":
+        "Eliminación automática de HTML/JavaScript peligroso",
+    "adm.f6Title":
+        "Gestión de sesiones",
+    "adm.f6Desc":
+        "Autenticación segura con NextAuth.js",
+    "adm.featureStatus":
+        "Activo",
+    "adm.t1Name":
+        "Inyección de script XSS",
+    "adm.t1Desc":
+        "Prueba de inyección de etiquetas <script>",
+    "adm.t1Expected":
+        "Bloqueado y saneado",
+    "adm.t2Name":
+        "Protocolo JavaScript",
+    "adm.t2Desc":
+        "Prueba del protocolo javascript: en enlaces",
+    "adm.t2Expected":
+        "Protocolo eliminado",
+    "adm.t3Name":
+        "Manejadores de eventos",
+    "adm.t3Desc":
+        "Prueba de manejadores onclick, onerror",
+    "adm.t3Expected":
+        "Manejadores eliminados",
+    "adm.t4Name":
+        "Inyección de iframe",
+    "adm.t4Desc":
+        "Prueba de inyección de etiquetas iframe",
+    "adm.t4Expected":
+        "Etiqueta iframe eliminada",
+    "adm.testPassed":
+        "¡Prueba superada! Contenido saneado: {content}",
+    "adm.testFailed":
+        "Prueba fallida: {error}",
+    "adm.testError":
+        "Error al ejecutar la prueba de seguridad",
+    "adm.r1Title":
+        "Auditorías de seguridad periódicas",
+    "adm.r1Desc":
+        "Realiza revisiones de seguridad y pruebas de penetración periódicas",
+    "adm.r2Title":
+        "Supervisar la actividad de usuarios",
+    "adm.r2Desc":
+        "Detecta patrones sospechosos y comportamientos inusuales",
+    "adm.r3Title":
+        "Mantener las dependencias actualizadas",
+    "adm.r3Desc":
+        "Actualiza regularmente todos los paquetes y dependencias",
+    "adm.r4Title":
+        "Estrategia de copias de seguridad",
+    "adm.r4Desc":
+        "Implanta copias de seguridad periódicas de la base de datos y planes de recuperación",
+    "adm.auditTitle":
+        "Registros de auditoría",
+    "adm.auditSubtitle":
+        "Consulta todas las acciones de administración para seguridad y cumplimiento",
+    "adm.filterByAction":
+        "Filtrar por acción...",
+    "adm.filterByAdminId":
+        "Filtrar por ID de admin (formato UUID)...",
+    "adm.invalidUuid":
+        "Formato de UUID no válido. Esperado: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Todos los tipos",
+    "adm.typeUser":
+        "Usuario",
+    "adm.typeReview":
+        "Reseña",
+    "adm.typeSystem":
+        "Sistema",
+    "adm.logsFound":
+        "{count} registros encontrados • Página {page} de {total}",
+    "adm.labelAdmin":
+        "Admin:",
+    "adm.labelTarget":
+        "Objetivo:",
+    "adm.labelDetails":
+        "Detalles:",
+    "adm.reportLoadFailed":
+        "No se pudieron cargar los reportes",
+    "adm.banError":
+        "Error al banear al usuario",
+    "adm.unbanError":
+        "Error al desbanear al usuario",
+    "adm.deleteReviewError":
+        "Error al eliminar la reseña",
+    "adm.actionUserBanned":
+        "Usuario baneado",
+    "adm.actionUserUnbanned":
+        "Usuario desbaneado",
+    "adm.actionReviewDeleted":
+        "Reseña eliminada",
+    "adm.actionAdminLogin":
+        "Inicio de sesión de admin",
+    "adm.typeGame":
+        "Juego",
+    "adm.previous":
+        "Anterior",
 };
 
 const hi: Catalogue = {
@@ -3085,6 +4426,340 @@ const hi: Catalogue = {
         "गेम स्थिति सफलतापूर्वक अपडेट हुई",
     "modal.updateFailed":
         "गेम स्थिति अपडेट नहीं हो सकी। कृपया पुनः प्रयास करें।",
+    "adm.pageTitle":
+        "एडमिन डैशबोर्ड",
+    "adm.pageSubtitle":
+        "उपयोगकर्ता, समीक्षाएँ और सिस्टम सेटिंग्स प्रबंधित करें",
+    "adm.tabUsers":
+        "उपयोगकर्ता प्रबंधन",
+    "adm.tabReviews":
+        "समीक्षा प्रबंधन",
+    "adm.tabReports":
+        "रिपोर्ट",
+    "adm.tabStats":
+        "सिस्टम आँकड़े",
+    "adm.tabSecurity":
+        "सुरक्षा सेटिंग्स",
+    "adm.tabAudit":
+        "ऑडिट लॉग",
+    "adm.loading":
+        "लोड हो रहा है...",
+    "adm.searchUsers":
+        "उपयोगकर्ता खोजें...",
+    "adm.allRoles":
+        "सभी भूमिकाएँ",
+    "adm.roleUsers":
+        "उपयोगकर्ता",
+    "adm.roleAdmins":
+        "एडमिन",
+    "adm.allStatus":
+        "सभी स्थितियाँ",
+    "adm.statusActive":
+        "सक्रिय",
+    "adm.statusBanned":
+        "प्रतिबंधित",
+    "adm.usersFound":
+        "{count} उपयोगकर्ता मिले",
+    "adm.adminBadge":
+        "एडमिन",
+    "adm.bannedBadge":
+        "प्रतिबंधित",
+    "adm.joined":
+        "{when} को जुड़े",
+    "adm.reviewsCount":
+        "{count} समीक्षाएँ",
+    "adm.gamesCount":
+        "{count} गेम",
+    "adm.banUser":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "adm.unbanUser":
+        "प्रतिबंध हटाएँ",
+    "adm.banTitle":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "adm.banWillBan":
+        "इससे {name} पर स्थायी रूप से प्रतिबंध लग जाएगा",
+    "adm.banReasonLabel":
+        "प्रतिबंध का कारण:",
+    "adm.banReasonPlaceholder":
+        "इस उपयोगकर्ता पर प्रतिबंध लगाने का कारण दर्ज करें...",
+    "adm.banning":
+        "प्रतिबंध लगाया जा रहा है...",
+    "adm.searchReviews":
+        "समीक्षाएँ खोजें...",
+    "adm.allRatings":
+        "सभी रेटिंग",
+    "adm.stars":
+        "{count} स्टार",
+    "adm.allReviews":
+        "सभी समीक्षाएँ",
+    "adm.edited":
+        "संपादित",
+    "adm.original":
+        "मूल",
+    "adm.reviewsFound":
+        "{count} समीक्षाएँ मिलीं",
+    "adm.reviewForGame":
+        "गेम ID की समीक्षा:",
+    "adm.deleteReview":
+        "समीक्षा हटाएँ",
+    "adm.reports":
+        "रिपोर्ट",
+    "adm.filterAll":
+        "सभी",
+    "adm.filterPending":
+        "लंबित",
+    "adm.filterResolved":
+        "निपटाई गई",
+    "adm.filterDismissed":
+        "खारिज",
+    "adm.colReporter":
+        "रिपोर्ट करने वाला",
+    "adm.colTarget":
+        "लक्ष्य",
+    "adm.colReportedUser":
+        "रिपोर्ट किया गया उपयोगकर्ता",
+    "adm.colReason":
+        "कारण",
+    "adm.colStatus":
+        "स्थिति",
+    "adm.colCreated":
+        "बनाई गई",
+    "adm.colNotes":
+        "नोट्स",
+    "adm.colActions":
+        "क्रियाएँ",
+    "adm.noReports":
+        "कोई रिपोर्ट नहीं मिली",
+    "adm.openTarget":
+        "लक्ष्य खोलें ↗",
+    "adm.viewNotes":
+        "नोट्स देखें",
+    "adm.resolve":
+        "निपटाएँ",
+    "adm.dismiss":
+        "खारिज करें",
+    "adm.total":
+        "कुल: {count}",
+    "adm.prev":
+        "पिछला",
+    "adm.next":
+        "अगला",
+    "adm.pageOf":
+        "पृष्ठ {page} / {total}",
+    "adm.resolveReport":
+        "रिपोर्ट निपटाएँ",
+    "adm.dismissReport":
+        "रिपोर्ट खारिज करें",
+    "adm.addNotes":
+        "अपने निर्णय को दर्ज करने के लिए वैकल्पिक नोट्स जोड़ें।",
+    "adm.resolutionNotes":
+        "निपटान नोट्स",
+    "adm.resolutionPlaceholder":
+        "की गई कार्रवाई का वर्णन करें या संदर्भ दें (वैकल्पिक)",
+    "adm.charsCounter":
+        "{count}/1000 अक्षर",
+    "adm.saving":
+        "सहेजा जा रहा है...",
+    "adm.notesTitle":
+        "निपटान नोट्स",
+    "adm.notesSubtitle":
+        "निपटाते/खारिज करते समय मॉडरेटर द्वारा दिए गए।",
+    "adm.close":
+        "बंद करें",
+    "adm.reportResolved":
+        "रिपोर्ट सफलतापूर्वक निपटाई गई",
+    "adm.reportDismissed":
+        "रिपोर्ट सफलतापूर्वक खारिज की गई",
+    "adm.reportUpdateFailed":
+        "रिपोर्ट अपडेट नहीं हो सकी",
+    "adm.statsTitle":
+        "सिस्टम आँकड़े",
+    "adm.statsSubtitle":
+        "प्लेटफ़ॉर्म गतिविधि और उपयोगकर्ता सहभागिता का अवलोकन",
+    "adm.statsFailed":
+        "आँकड़े लोड नहीं हो सके",
+    "adm.totalUsers":
+        "कुल उपयोगकर्ता",
+    "adm.registeredUsers":
+        "पंजीकृत उपयोगकर्ता",
+    "adm.activeUsers":
+        "सक्रिय उपयोगकर्ता",
+    "adm.nonBanned":
+        "गैर-प्रतिबंधित उपयोगकर्ता",
+    "adm.bannedUsers":
+        "प्रतिबंधित उपयोगकर्ता",
+    "adm.suspendedAccounts":
+        "निलंबित खाते",
+    "adm.totalReviews":
+        "कुल समीक्षाएँ",
+    "adm.allReviewsLabel":
+        "सभी समीक्षाएँ",
+    "adm.gamesTracked":
+        "ट्रैक किए गए गेम",
+    "adm.gamesWithStatus":
+        "स्थिति वाले गेम",
+    "adm.averageRating":
+        "औसत रेटिंग",
+    "adm.overallRating":
+        "समग्र रेटिंग",
+    "adm.reviewsThisMonth":
+        "इस माह की समीक्षाएँ",
+    "adm.newReviews":
+        "नई समीक्षाएँ",
+    "adm.newUsersThisMonth":
+        "इस माह के नए उपयोगकर्ता",
+    "adm.recentRegistrations":
+        "हाल के पंजीकरण",
+    "adm.userActivity":
+        "उपयोगकर्ता गतिविधि",
+    "adm.activeVsBanned":
+        "सक्रिय बनाम प्रतिबंधित उपयोगकर्ता",
+    "adm.percentActive":
+        "{value}% सक्रिय",
+    "adm.reviewActivity":
+        "समीक्षा गतिविधि",
+    "adm.reviewsPerUser":
+        "प्रति उपयोगकर्ता समीक्षाएँ",
+    "adm.avgSuffix":
+        "औसत",
+    "adm.monthlyGrowth":
+        "मासिक वृद्धि",
+    "adm.reviewsAdded":
+        "+{count} समीक्षाएँ",
+    "adm.securityTitle":
+        "सुरक्षा सेटिंग्स",
+    "adm.securitySubtitle":
+        "सुरक्षा सुविधाओं की निगरानी करें और सुरक्षा तंत्र का परीक्षण करें",
+    "adm.activeFeatures":
+        "सक्रिय सुरक्षा सुविधाएँ",
+    "adm.securityTests":
+        "सुरक्षा परीक्षण",
+    "adm.expected":
+        "अपेक्षित:",
+    "adm.runTest":
+        "परीक्षण चलाएँ",
+    "adm.testing":
+        "परीक्षण हो रहा है...",
+    "adm.recommendations":
+        "सुरक्षा सुझाव",
+    "adm.f1Title":
+        "XSS सुरक्षा",
+    "adm.f1Desc":
+        "सभी उपयोगकर्ता-जनित सामग्री के लिए DOMPurify सैनिटाइज़ेशन",
+    "adm.f2Title":
+        "इनपुट सत्यापन",
+    "adm.f2Desc":
+        "Zod स्कीमा के साथ सर्वर-साइड सत्यापन",
+    "adm.f3Title":
+        "भूमिका-आधारित पहुँच नियंत्रण",
+    "adm.f3Desc":
+        "केवल एडमिन के लिए क्रियाएँ, सर्वर-साइड सत्यापन के साथ",
+    "adm.f4Title":
+        "उपयोगकर्ता प्रतिबंध प्रणाली",
+    "adm.f4Desc":
+        "डेटा सफ़ाई के साथ पूर्ण खाता निलंबन",
+    "adm.f5Title":
+        "सामग्री सैनिटाइज़ेशन",
+    "adm.f5Desc":
+        "खतरनाक HTML/JavaScript का स्वचालित निष्कासन",
+    "adm.f6Title":
+        "सत्र प्रबंधन",
+    "adm.f6Desc":
+        "NextAuth.js के साथ सुरक्षित प्रमाणीकरण",
+    "adm.featureStatus":
+        "सक्रिय",
+    "adm.t1Name":
+        "XSS स्क्रिप्ट इंजेक्शन",
+    "adm.t1Desc":
+        "<script> टैग इंजेक्शन का परीक्षण",
+    "adm.t1Expected":
+        "अवरुद्ध और सैनिटाइज़्ड",
+    "adm.t2Name":
+        "JavaScript प्रोटोकॉल",
+    "adm.t2Desc":
+        "लिंक में javascript: प्रोटोकॉल का परीक्षण",
+    "adm.t2Expected":
+        "प्रोटोकॉल हटाया गया",
+    "adm.t3Name":
+        "इवेंट हैंडलर",
+    "adm.t3Desc":
+        "onclick, onerror हैंडलर का परीक्षण",
+    "adm.t3Expected":
+        "इवेंट हैंडलर हटाए गए",
+    "adm.t4Name":
+        "Iframe इंजेक्शन",
+    "adm.t4Desc":
+        "iframe टैग इंजेक्शन का परीक्षण",
+    "adm.t4Expected":
+        "iframe टैग हटाया गया",
+    "adm.testPassed":
+        "परीक्षण सफल! सैनिटाइज़्ड सामग्री: {content}",
+    "adm.testFailed":
+        "परीक्षण विफल: {error}",
+    "adm.testError":
+        "सुरक्षा परीक्षण चलाते समय त्रुटि",
+    "adm.r1Title":
+        "नियमित सुरक्षा ऑडिट",
+    "adm.r1Desc":
+        "समय-समय पर सुरक्षा समीक्षा और पेनेट्रेशन परीक्षण करें",
+    "adm.r2Title":
+        "उपयोगकर्ता गतिविधि पर नज़र",
+    "adm.r2Desc":
+        "संदिग्ध पैटर्न और असामान्य व्यवहार ट्रैक करें",
+    "adm.r3Title":
+        "निर्भरताएँ अद्यतन रखें",
+    "adm.r3Desc":
+        "सभी पैकेज और निर्भरताएँ नियमित रूप से अपडेट करें",
+    "adm.r4Title":
+        "बैकअप रणनीति",
+    "adm.r4Desc":
+        "नियमित डेटाबेस बैकअप और आपदा रिकवरी योजना लागू करें",
+    "adm.auditTitle":
+        "ऑडिट लॉग",
+    "adm.auditSubtitle":
+        "सुरक्षा और अनुपालन के लिए सभी एडमिन क्रियाएँ देखें",
+    "adm.filterByAction":
+        "क्रिया से फ़िल्टर करें...",
+    "adm.filterByAdminId":
+        "एडमिन ID से फ़िल्टर करें (UUID प्रारूप)...",
+    "adm.invalidUuid":
+        "अमान्य UUID प्रारूप। अपेक्षित: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "सभी प्रकार",
+    "adm.typeUser":
+        "उपयोगकर्ता",
+    "adm.typeReview":
+        "समीक्षा",
+    "adm.typeSystem":
+        "सिस्टम",
+    "adm.logsFound":
+        "{count} लॉग मिले • पृष्ठ {page} / {total}",
+    "adm.labelAdmin":
+        "एडमिन:",
+    "adm.labelTarget":
+        "लक्ष्य:",
+    "adm.labelDetails":
+        "विवरण:",
+    "adm.reportLoadFailed":
+        "रिपोर्ट लोड नहीं हो सकीं",
+    "adm.banError":
+        "उपयोगकर्ता पर प्रतिबंध लगाने में त्रुटि",
+    "adm.unbanError":
+        "प्रतिबंध हटाने में त्रुटि",
+    "adm.deleteReviewError":
+        "समीक्षा हटाने में त्रुटि",
+    "adm.actionUserBanned":
+        "उपयोगकर्ता प्रतिबंधित",
+    "adm.actionUserUnbanned":
+        "प्रतिबंध हटाया गया",
+    "adm.actionReviewDeleted":
+        "समीक्षा हटाई गई",
+    "adm.actionAdminLogin":
+        "एडमिन लॉगिन",
+    "adm.typeGame":
+        "गेम",
+    "adm.previous":
+        "पिछला",
 };
 
 const ar: Catalogue = {
@@ -3698,6 +5373,340 @@ const ar: Catalogue = {
         "تم تحديث حالة اللعبة بنجاح",
     "modal.updateFailed":
         "تعذّر تحديث حالة اللعبة. يرجى المحاولة مرة أخرى.",
+    "adm.pageTitle":
+        "لوحة الإدارة",
+    "adm.pageSubtitle":
+        "إدارة المستخدمين والمراجعات وإعدادات النظام",
+    "adm.tabUsers":
+        "إدارة المستخدمين",
+    "adm.tabReviews":
+        "إدارة المراجعات",
+    "adm.tabReports":
+        "الإبلاغات",
+    "adm.tabStats":
+        "إحصاءات النظام",
+    "adm.tabSecurity":
+        "إعدادات الأمان",
+    "adm.tabAudit":
+        "سجلات التدقيق",
+    "adm.loading":
+        "جارٍ التحميل...",
+    "adm.searchUsers":
+        "ابحث عن مستخدمين...",
+    "adm.allRoles":
+        "كل الأدوار",
+    "adm.roleUsers":
+        "المستخدمون",
+    "adm.roleAdmins":
+        "المسؤولون",
+    "adm.allStatus":
+        "كل الحالات",
+    "adm.statusActive":
+        "نشط",
+    "adm.statusBanned":
+        "محظور",
+    "adm.usersFound":
+        "تم العثور على {count} مستخدمًا",
+    "adm.adminBadge":
+        "مسؤول",
+    "adm.bannedBadge":
+        "محظور",
+    "adm.joined":
+        "انضم {when}",
+    "adm.reviewsCount":
+        "{count} مراجعة",
+    "adm.gamesCount":
+        "{count} لعبة",
+    "adm.banUser":
+        "حظر المستخدم",
+    "adm.unbanUser":
+        "إلغاء الحظر",
+    "adm.banTitle":
+        "حظر مستخدم",
+    "adm.banWillBan":
+        "سيؤدي هذا إلى حظر {name} نهائيًا",
+    "adm.banReasonLabel":
+        "سبب الحظر:",
+    "adm.banReasonPlaceholder":
+        "أدخل سبب حظر هذا المستخدم...",
+    "adm.banning":
+        "جارٍ الحظر...",
+    "adm.searchReviews":
+        "ابحث في المراجعات...",
+    "adm.allRatings":
+        "كل التقييمات",
+    "adm.stars":
+        "{count} نجوم",
+    "adm.allReviews":
+        "كل المراجعات",
+    "adm.edited":
+        "معدّلة",
+    "adm.original":
+        "أصلية",
+    "adm.reviewsFound":
+        "تم العثور على {count} مراجعة",
+    "adm.reviewForGame":
+        "مراجعة للعبة رقم:",
+    "adm.deleteReview":
+        "حذف المراجعة",
+    "adm.reports":
+        "الإبلاغات",
+    "adm.filterAll":
+        "الكل",
+    "adm.filterPending":
+        "قيد الانتظار",
+    "adm.filterResolved":
+        "تم حلها",
+    "adm.filterDismissed":
+        "تم تجاهلها",
+    "adm.colReporter":
+        "المُبلِّغ",
+    "adm.colTarget":
+        "الهدف",
+    "adm.colReportedUser":
+        "المستخدم المُبلَّغ عنه",
+    "adm.colReason":
+        "السبب",
+    "adm.colStatus":
+        "الحالة",
+    "adm.colCreated":
+        "تاريخ الإنشاء",
+    "adm.colNotes":
+        "ملاحظات",
+    "adm.colActions":
+        "الإجراءات",
+    "adm.noReports":
+        "لا توجد إبلاغات",
+    "adm.openTarget":
+        "فتح الهدف ↗",
+    "adm.viewNotes":
+        "عرض الملاحظات",
+    "adm.resolve":
+        "حل",
+    "adm.dismiss":
+        "تجاهل",
+    "adm.total":
+        "الإجمالي: {count}",
+    "adm.prev":
+        "السابق",
+    "adm.next":
+        "التالي",
+    "adm.pageOf":
+        "الصفحة {page} / {total}",
+    "adm.resolveReport":
+        "حل الإبلاغ",
+    "adm.dismissReport":
+        "تجاهل الإبلاغ",
+    "adm.addNotes":
+        "أضف ملاحظات اختيارية لتوثيق قرارك.",
+    "adm.resolutionNotes":
+        "ملاحظات الحل",
+    "adm.resolutionPlaceholder":
+        "صف الإجراء المتخذ أو أضف سياقًا (اختياري)",
+    "adm.charsCounter":
+        "{count}/1000 حرف",
+    "adm.saving":
+        "جارٍ الحفظ...",
+    "adm.notesTitle":
+        "ملاحظات الحل",
+    "adm.notesSubtitle":
+        "يقدّمها المشرف عند الحل أو التجاهل.",
+    "adm.close":
+        "إغلاق",
+    "adm.reportResolved":
+        "تم حل الإبلاغ بنجاح",
+    "adm.reportDismissed":
+        "تم تجاهل الإبلاغ بنجاح",
+    "adm.reportUpdateFailed":
+        "تعذّر تحديث الإبلاغ",
+    "adm.statsTitle":
+        "إحصاءات النظام",
+    "adm.statsSubtitle":
+        "نظرة عامة على نشاط المنصة وتفاعل المستخدمين",
+    "adm.statsFailed":
+        "تعذّر تحميل الإحصاءات",
+    "adm.totalUsers":
+        "إجمالي المستخدمين",
+    "adm.registeredUsers":
+        "المستخدمون المسجلون",
+    "adm.activeUsers":
+        "المستخدمون النشطون",
+    "adm.nonBanned":
+        "مستخدمون غير محظورين",
+    "adm.bannedUsers":
+        "المستخدمون المحظورون",
+    "adm.suspendedAccounts":
+        "حسابات موقوفة",
+    "adm.totalReviews":
+        "إجمالي المراجعات",
+    "adm.allReviewsLabel":
+        "كل المراجعات",
+    "adm.gamesTracked":
+        "الألعاب المتتبَّعة",
+    "adm.gamesWithStatus":
+        "ألعاب لها حالة",
+    "adm.averageRating":
+        "متوسط التقييم",
+    "adm.overallRating":
+        "التقييم العام",
+    "adm.reviewsThisMonth":
+        "مراجعات هذا الشهر",
+    "adm.newReviews":
+        "مراجعات جديدة",
+    "adm.newUsersThisMonth":
+        "مستخدمون جدد هذا الشهر",
+    "adm.recentRegistrations":
+        "تسجيلات حديثة",
+    "adm.userActivity":
+        "نشاط المستخدمين",
+    "adm.activeVsBanned":
+        "النشطون مقابل المحظورين",
+    "adm.percentActive":
+        "{value}% نشط",
+    "adm.reviewActivity":
+        "نشاط المراجعات",
+    "adm.reviewsPerUser":
+        "مراجعات لكل مستخدم",
+    "adm.avgSuffix":
+        "متوسط",
+    "adm.monthlyGrowth":
+        "النمو الشهري",
+    "adm.reviewsAdded":
+        "+{count} مراجعة",
+    "adm.securityTitle":
+        "إعدادات الأمان",
+    "adm.securitySubtitle":
+        "راقب ميزات الأمان وأدرها واختبر آليات الحماية",
+    "adm.activeFeatures":
+        "ميزات الأمان المفعّلة",
+    "adm.securityTests":
+        "اختبارات الأمان",
+    "adm.expected":
+        "المتوقع:",
+    "adm.runTest":
+        "تشغيل الاختبار",
+    "adm.testing":
+        "جارٍ الاختبار...",
+    "adm.recommendations":
+        "توصيات الأمان",
+    "adm.f1Title":
+        "الحماية من XSS",
+    "adm.f1Desc":
+        "تنقية كل المحتوى الذي ينشئه المستخدمون باستخدام DOMPurify",
+    "adm.f2Title":
+        "التحقق من المدخلات",
+    "adm.f2Desc":
+        "تحقق من جانب الخادم باستخدام مخططات Zod",
+    "adm.f3Title":
+        "التحكم بالوصول حسب الدور",
+    "adm.f3Desc":
+        "إجراءات للمسؤول فقط مع تحقق من جانب الخادم",
+    "adm.f4Title":
+        "نظام حظر المستخدمين",
+    "adm.f4Desc":
+        "إيقاف كامل للحساب مع تنظيف البيانات",
+    "adm.f5Title":
+        "تنقية المحتوى",
+    "adm.f5Desc":
+        "إزالة تلقائية لـ HTML/JavaScript الخطِرة",
+    "adm.f6Title":
+        "إدارة الجلسات",
+    "adm.f6Desc":
+        "مصادقة آمنة باستخدام NextAuth.js",
+    "adm.featureStatus":
+        "مفعّل",
+    "adm.t1Name":
+        "حقن سكربت XSS",
+    "adm.t1Desc":
+        "اختبار حقن وسم <script>",
+    "adm.t1Expected":
+        "محجوب ومنقّى",
+    "adm.t2Name":
+        "بروتوكول JavaScript",
+    "adm.t2Desc":
+        "اختبار بروتوكول javascript: في الروابط",
+    "adm.t2Expected":
+        "البروتوكول محذوف",
+    "adm.t3Name":
+        "معالِجات الأحداث",
+    "adm.t3Desc":
+        "اختبار معالِجات onclick و onerror",
+    "adm.t3Expected":
+        "المعالِجات محذوفة",
+    "adm.t4Name":
+        "حقن iframe",
+    "adm.t4Desc":
+        "اختبار حقن وسم iframe",
+    "adm.t4Expected":
+        "وسم iframe محذوف",
+    "adm.testPassed":
+        "نجح الاختبار! المحتوى المنقّى: {content}",
+    "adm.testFailed":
+        "فشل الاختبار: {error}",
+    "adm.testError":
+        "خطأ أثناء تشغيل اختبار الأمان",
+    "adm.r1Title":
+        "تدقيق أمني دوري",
+    "adm.r1Desc":
+        "أجرِ مراجعات أمنية واختبارات اختراق دورية",
+    "adm.r2Title":
+        "مراقبة نشاط المستخدمين",
+    "adm.r2Desc":
+        "تتبّع الأنماط المريبة والسلوك غير المعتاد",
+    "adm.r3Title":
+        "إبقاء التبعيات محدّثة",
+    "adm.r3Desc":
+        "حدّث كل الحزم والتبعيات بانتظام",
+    "adm.r4Title":
+        "استراتيجية النسخ الاحتياطي",
+    "adm.r4Desc":
+        "طبّق نسخًا احتياطيًا دوريًا لقاعدة البيانات وخطط التعافي من الكوارث",
+    "adm.auditTitle":
+        "سجلات التدقيق",
+    "adm.auditSubtitle":
+        "اطّلع على كل إجراءات المسؤولين لأغراض الأمان والامتثال",
+    "adm.filterByAction":
+        "تصفية حسب الإجراء...",
+    "adm.filterByAdminId":
+        "تصفية حسب معرّف المسؤول (صيغة UUID)...",
+    "adm.invalidUuid":
+        "صيغة UUID غير صالحة. المتوقع: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "كل الأنواع",
+    "adm.typeUser":
+        "مستخدم",
+    "adm.typeReview":
+        "مراجعة",
+    "adm.typeSystem":
+        "نظام",
+    "adm.logsFound":
+        "تم العثور على {count} سجل • الصفحة {page} / {total}",
+    "adm.labelAdmin":
+        "المسؤول:",
+    "adm.labelTarget":
+        "الهدف:",
+    "adm.labelDetails":
+        "التفاصيل:",
+    "adm.reportLoadFailed":
+        "تعذّر تحميل الإبلاغات",
+    "adm.banError":
+        "خطأ في حظر المستخدم",
+    "adm.unbanError":
+        "خطأ في إلغاء حظر المستخدم",
+    "adm.deleteReviewError":
+        "خطأ في حذف المراجعة",
+    "adm.actionUserBanned":
+        "تم حظر المستخدم",
+    "adm.actionUserUnbanned":
+        "تم إلغاء الحظر",
+    "adm.actionReviewDeleted":
+        "تم حذف المراجعة",
+    "adm.actionAdminLogin":
+        "تسجيل دخول المسؤول",
+    "adm.typeGame":
+        "لعبة",
+    "adm.previous":
+        "السابق",
 };
 
 const fr: Catalogue = {
@@ -4311,6 +6320,340 @@ const fr: Catalogue = {
         "Statut du jeu mis à jour",
     "modal.updateFailed":
         "Échec de la mise à jour du statut. Veuillez réessayer.",
+    "adm.pageTitle":
+        "Panneau d'administration",
+    "adm.pageSubtitle":
+        "Gérez les utilisateurs, les avis et les paramètres du système",
+    "adm.tabUsers":
+        "Gestion des utilisateurs",
+    "adm.tabReviews":
+        "Gestion des avis",
+    "adm.tabReports":
+        "Signalements",
+    "adm.tabStats":
+        "Statistiques du système",
+    "adm.tabSecurity":
+        "Paramètres de sécurité",
+    "adm.tabAudit":
+        "Journaux d'audit",
+    "adm.loading":
+        "Chargement...",
+    "adm.searchUsers":
+        "Rechercher des utilisateurs...",
+    "adm.allRoles":
+        "Tous les rôles",
+    "adm.roleUsers":
+        "Utilisateurs",
+    "adm.roleAdmins":
+        "Administrateurs",
+    "adm.allStatus":
+        "Tous les statuts",
+    "adm.statusActive":
+        "Actif",
+    "adm.statusBanned":
+        "Banni",
+    "adm.usersFound":
+        "{count} utilisateurs trouvés",
+    "adm.adminBadge":
+        "Admin",
+    "adm.bannedBadge":
+        "Banni",
+    "adm.joined":
+        "Inscrit {when}",
+    "adm.reviewsCount":
+        "{count} avis",
+    "adm.gamesCount":
+        "{count} jeux",
+    "adm.banUser":
+        "Bannir l'utilisateur",
+    "adm.unbanUser":
+        "Débannir l'utilisateur",
+    "adm.banTitle":
+        "Bannir l'utilisateur",
+    "adm.banWillBan":
+        "Cela bannira définitivement {name}",
+    "adm.banReasonLabel":
+        "Motif du bannissement :",
+    "adm.banReasonPlaceholder":
+        "Saisissez le motif du bannissement de cet utilisateur...",
+    "adm.banning":
+        "Bannissement...",
+    "adm.searchReviews":
+        "Rechercher des avis...",
+    "adm.allRatings":
+        "Toutes les notes",
+    "adm.stars":
+        "{count} étoiles",
+    "adm.allReviews":
+        "Tous les avis",
+    "adm.edited":
+        "Modifié",
+    "adm.original":
+        "Original",
+    "adm.reviewsFound":
+        "{count} avis trouvés",
+    "adm.reviewForGame":
+        "Avis pour le jeu n° :",
+    "adm.deleteReview":
+        "Supprimer l'avis",
+    "adm.reports":
+        "Signalements",
+    "adm.filterAll":
+        "Tous",
+    "adm.filterPending":
+        "En attente",
+    "adm.filterResolved":
+        "Résolus",
+    "adm.filterDismissed":
+        "Rejetés",
+    "adm.colReporter":
+        "Signalé par",
+    "adm.colTarget":
+        "Cible",
+    "adm.colReportedUser":
+        "Utilisateur signalé",
+    "adm.colReason":
+        "Motif",
+    "adm.colStatus":
+        "Statut",
+    "adm.colCreated":
+        "Créé",
+    "adm.colNotes":
+        "Notes",
+    "adm.colActions":
+        "Actions",
+    "adm.noReports":
+        "Aucun signalement trouvé",
+    "adm.openTarget":
+        "Ouvrir la cible ↗",
+    "adm.viewNotes":
+        "Voir les notes",
+    "adm.resolve":
+        "Résoudre",
+    "adm.dismiss":
+        "Rejeter",
+    "adm.total":
+        "Total : {count}",
+    "adm.prev":
+        "Précédent",
+    "adm.next":
+        "Suivant",
+    "adm.pageOf":
+        "Page {page} / {total}",
+    "adm.resolveReport":
+        "Résoudre le signalement",
+    "adm.dismissReport":
+        "Rejeter le signalement",
+    "adm.addNotes":
+        "Ajoutez des notes facultatives pour documenter votre décision.",
+    "adm.resolutionNotes":
+        "Notes de résolution",
+    "adm.resolutionPlaceholder":
+        "Décrivez l'action effectuée ou apportez du contexte (facultatif)",
+    "adm.charsCounter":
+        "{count}/1000 caractères",
+    "adm.saving":
+        "Enregistrement...",
+    "adm.notesTitle":
+        "Notes de résolution",
+    "adm.notesSubtitle":
+        "Fournies par le modérateur lors de la résolution ou du rejet.",
+    "adm.close":
+        "Fermer",
+    "adm.reportResolved":
+        "Signalement résolu avec succès",
+    "adm.reportDismissed":
+        "Signalement rejeté avec succès",
+    "adm.reportUpdateFailed":
+        "Échec de la mise à jour du signalement",
+    "adm.statsTitle":
+        "Statistiques du système",
+    "adm.statsSubtitle":
+        "Aperçu de l'activité de la plateforme et de l'engagement des utilisateurs",
+    "adm.statsFailed":
+        "Échec du chargement des statistiques",
+    "adm.totalUsers":
+        "Utilisateurs totaux",
+    "adm.registeredUsers":
+        "Utilisateurs inscrits",
+    "adm.activeUsers":
+        "Utilisateurs actifs",
+    "adm.nonBanned":
+        "Utilisateurs non bannis",
+    "adm.bannedUsers":
+        "Utilisateurs bannis",
+    "adm.suspendedAccounts":
+        "Comptes suspendus",
+    "adm.totalReviews":
+        "Avis totaux",
+    "adm.allReviewsLabel":
+        "Tous les avis",
+    "adm.gamesTracked":
+        "Jeux suivis",
+    "adm.gamesWithStatus":
+        "Jeux avec statut",
+    "adm.averageRating":
+        "Note moyenne",
+    "adm.overallRating":
+        "Note globale",
+    "adm.reviewsThisMonth":
+        "Avis ce mois-ci",
+    "adm.newReviews":
+        "Nouveaux avis",
+    "adm.newUsersThisMonth":
+        "Nouveaux utilisateurs ce mois-ci",
+    "adm.recentRegistrations":
+        "Inscriptions récentes",
+    "adm.userActivity":
+        "Activité des utilisateurs",
+    "adm.activeVsBanned":
+        "Actifs vs bannis",
+    "adm.percentActive":
+        "{value}% actifs",
+    "adm.reviewActivity":
+        "Activité des avis",
+    "adm.reviewsPerUser":
+        "Avis par utilisateur",
+    "adm.avgSuffix":
+        "moy.",
+    "adm.monthlyGrowth":
+        "Croissance mensuelle",
+    "adm.reviewsAdded":
+        "+{count} avis",
+    "adm.securityTitle":
+        "Paramètres de sécurité",
+    "adm.securitySubtitle":
+        "Surveillez et gérez les fonctions de sécurité et testez les mécanismes de protection",
+    "adm.activeFeatures":
+        "Fonctions de sécurité actives",
+    "adm.securityTests":
+        "Tests de sécurité",
+    "adm.expected":
+        "Attendu :",
+    "adm.runTest":
+        "Lancer le test",
+    "adm.testing":
+        "Test en cours...",
+    "adm.recommendations":
+        "Recommandations de sécurité",
+    "adm.f1Title":
+        "Protection XSS",
+    "adm.f1Desc":
+        "Assainissement DOMPurify pour tout contenu généré par les utilisateurs",
+    "adm.f2Title":
+        "Validation des entrées",
+    "adm.f2Desc":
+        "Validation côté serveur avec des schémas Zod",
+    "adm.f3Title":
+        "Contrôle d'accès par rôle",
+    "adm.f3Desc":
+        "Actions réservées aux admins avec vérification côté serveur",
+    "adm.f4Title":
+        "Système de bannissement",
+    "adm.f4Desc":
+        "Suspension complète du compte avec nettoyage des données",
+    "adm.f5Title":
+        "Assainissement du contenu",
+    "adm.f5Desc":
+        "Suppression automatique du HTML/JavaScript dangereux",
+    "adm.f6Title":
+        "Gestion des sessions",
+    "adm.f6Desc":
+        "Authentification sécurisée avec NextAuth.js",
+    "adm.featureStatus":
+        "Actif",
+    "adm.t1Name":
+        "Injection de script XSS",
+    "adm.t1Desc":
+        "Test d'injection de balise <script>",
+    "adm.t1Expected":
+        "Bloqué et assaini",
+    "adm.t2Name":
+        "Protocole JavaScript",
+    "adm.t2Desc":
+        "Test du protocole javascript: dans les liens",
+    "adm.t2Expected":
+        "Protocole supprimé",
+    "adm.t3Name":
+        "Gestionnaires d'événements",
+    "adm.t3Desc":
+        "Test des gestionnaires onclick, onerror",
+    "adm.t3Expected":
+        "Gestionnaires supprimés",
+    "adm.t4Name":
+        "Injection d'iframe",
+    "adm.t4Desc":
+        "Test d'injection de balise iframe",
+    "adm.t4Expected":
+        "Balise iframe supprimée",
+    "adm.testPassed":
+        "Test réussi ! Contenu assaini : {content}",
+    "adm.testFailed":
+        "Test échoué : {error}",
+    "adm.testError":
+        "Erreur lors du test de sécurité",
+    "adm.r1Title":
+        "Audits de sécurité réguliers",
+    "adm.r1Desc":
+        "Effectuez des revues de sécurité et des tests d'intrusion périodiques",
+    "adm.r2Title":
+        "Surveiller l'activité des utilisateurs",
+    "adm.r2Desc":
+        "Repérez les schémas suspects et les comportements inhabituels",
+    "adm.r3Title":
+        "Maintenir les dépendances à jour",
+    "adm.r3Desc":
+        "Mettez régulièrement à jour tous les paquets et dépendances",
+    "adm.r4Title":
+        "Stratégie de sauvegarde",
+    "adm.r4Desc":
+        "Mettez en place des sauvegardes régulières et des plans de reprise après sinistre",
+    "adm.auditTitle":
+        "Journaux d'audit",
+    "adm.auditSubtitle":
+        "Consultez toutes les actions d'administration pour la sécurité et la conformité",
+    "adm.filterByAction":
+        "Filtrer par action...",
+    "adm.filterByAdminId":
+        "Filtrer par ID admin (format UUID)...",
+    "adm.invalidUuid":
+        "Format UUID invalide. Attendu : xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Tous les types",
+    "adm.typeUser":
+        "Utilisateur",
+    "adm.typeReview":
+        "Avis",
+    "adm.typeSystem":
+        "Système",
+    "adm.logsFound":
+        "{count} entrées trouvées • Page {page} sur {total}",
+    "adm.labelAdmin":
+        "Admin :",
+    "adm.labelTarget":
+        "Cible :",
+    "adm.labelDetails":
+        "Détails :",
+    "adm.reportLoadFailed":
+        "Échec du chargement des signalements",
+    "adm.banError":
+        "Erreur lors du bannissement",
+    "adm.unbanError":
+        "Erreur lors du débannissement",
+    "adm.deleteReviewError":
+        "Erreur lors de la suppression de l'avis",
+    "adm.actionUserBanned":
+        "Utilisateur banni",
+    "adm.actionUserUnbanned":
+        "Utilisateur débanni",
+    "adm.actionReviewDeleted":
+        "Avis supprimé",
+    "adm.actionAdminLogin":
+        "Connexion admin",
+    "adm.typeGame":
+        "Jeu",
+    "adm.previous":
+        "Précédent",
 };
 
 const pt: Catalogue = {
@@ -4924,6 +7267,340 @@ const pt: Catalogue = {
         "Status do jogo atualizado com sucesso",
     "modal.updateFailed":
         "Falha ao atualizar o status do jogo. Tente novamente.",
+    "adm.pageTitle":
+        "Painel de administração",
+    "adm.pageSubtitle":
+        "Gerencie usuários, avaliações e configurações do sistema",
+    "adm.tabUsers":
+        "Gestão de usuários",
+    "adm.tabReviews":
+        "Gestão de avaliações",
+    "adm.tabReports":
+        "Denúncias",
+    "adm.tabStats":
+        "Estatísticas do sistema",
+    "adm.tabSecurity":
+        "Configurações de segurança",
+    "adm.tabAudit":
+        "Registros de auditoria",
+    "adm.loading":
+        "Carregando...",
+    "adm.searchUsers":
+        "Pesquisar usuários...",
+    "adm.allRoles":
+        "Todas as funções",
+    "adm.roleUsers":
+        "Usuários",
+    "adm.roleAdmins":
+        "Administradores",
+    "adm.allStatus":
+        "Todos os status",
+    "adm.statusActive":
+        "Ativo",
+    "adm.statusBanned":
+        "Banido",
+    "adm.usersFound":
+        "{count} usuários encontrados",
+    "adm.adminBadge":
+        "Admin",
+    "adm.bannedBadge":
+        "Banido",
+    "adm.joined":
+        "Entrou {when}",
+    "adm.reviewsCount":
+        "{count} avaliações",
+    "adm.gamesCount":
+        "{count} jogos",
+    "adm.banUser":
+        "Banir usuário",
+    "adm.unbanUser":
+        "Desbanir usuário",
+    "adm.banTitle":
+        "Banir usuário",
+    "adm.banWillBan":
+        "Isso banirá {name} permanentemente",
+    "adm.banReasonLabel":
+        "Motivo do banimento:",
+    "adm.banReasonPlaceholder":
+        "Informe o motivo do banimento deste usuário...",
+    "adm.banning":
+        "Banindo...",
+    "adm.searchReviews":
+        "Pesquisar avaliações...",
+    "adm.allRatings":
+        "Todas as notas",
+    "adm.stars":
+        "{count} estrelas",
+    "adm.allReviews":
+        "Todas as avaliações",
+    "adm.edited":
+        "Editada",
+    "adm.original":
+        "Original",
+    "adm.reviewsFound":
+        "{count} avaliações encontradas",
+    "adm.reviewForGame":
+        "Avaliação do jogo ID:",
+    "adm.deleteReview":
+        "Excluir avaliação",
+    "adm.reports":
+        "Denúncias",
+    "adm.filterAll":
+        "Todas",
+    "adm.filterPending":
+        "Pendentes",
+    "adm.filterResolved":
+        "Resolvidas",
+    "adm.filterDismissed":
+        "Descartadas",
+    "adm.colReporter":
+        "Denunciante",
+    "adm.colTarget":
+        "Alvo",
+    "adm.colReportedUser":
+        "Usuário denunciado",
+    "adm.colReason":
+        "Motivo",
+    "adm.colStatus":
+        "Status",
+    "adm.colCreated":
+        "Criada",
+    "adm.colNotes":
+        "Notas",
+    "adm.colActions":
+        "Ações",
+    "adm.noReports":
+        "Nenhuma denúncia encontrada",
+    "adm.openTarget":
+        "Abrir alvo ↗",
+    "adm.viewNotes":
+        "Ver notas",
+    "adm.resolve":
+        "Resolver",
+    "adm.dismiss":
+        "Descartar",
+    "adm.total":
+        "Total: {count}",
+    "adm.prev":
+        "Anterior",
+    "adm.next":
+        "Próxima",
+    "adm.pageOf":
+        "Página {page} / {total}",
+    "adm.resolveReport":
+        "Resolver denúncia",
+    "adm.dismissReport":
+        "Descartar denúncia",
+    "adm.addNotes":
+        "Adicione notas opcionais para documentar sua decisão.",
+    "adm.resolutionNotes":
+        "Notas de resolução",
+    "adm.resolutionPlaceholder":
+        "Descreva a ação tomada ou forneça contexto (opcional)",
+    "adm.charsCounter":
+        "{count}/1000 caracteres",
+    "adm.saving":
+        "Salvando...",
+    "adm.notesTitle":
+        "Notas de resolução",
+    "adm.notesSubtitle":
+        "Fornecidas pelo moderador ao resolver ou descartar.",
+    "adm.close":
+        "Fechar",
+    "adm.reportResolved":
+        "Denúncia resolvida com sucesso",
+    "adm.reportDismissed":
+        "Denúncia descartada com sucesso",
+    "adm.reportUpdateFailed":
+        "Falha ao atualizar a denúncia",
+    "adm.statsTitle":
+        "Estatísticas do sistema",
+    "adm.statsSubtitle":
+        "Visão geral da atividade da plataforma e do engajamento dos usuários",
+    "adm.statsFailed":
+        "Falha ao carregar as estatísticas",
+    "adm.totalUsers":
+        "Total de usuários",
+    "adm.registeredUsers":
+        "Usuários registrados",
+    "adm.activeUsers":
+        "Usuários ativos",
+    "adm.nonBanned":
+        "Usuários não banidos",
+    "adm.bannedUsers":
+        "Usuários banidos",
+    "adm.suspendedAccounts":
+        "Contas suspensas",
+    "adm.totalReviews":
+        "Total de avaliações",
+    "adm.allReviewsLabel":
+        "Todas as avaliações",
+    "adm.gamesTracked":
+        "Jogos acompanhados",
+    "adm.gamesWithStatus":
+        "Jogos com status",
+    "adm.averageRating":
+        "Nota média",
+    "adm.overallRating":
+        "Nota geral",
+    "adm.reviewsThisMonth":
+        "Avaliações neste mês",
+    "adm.newReviews":
+        "Novas avaliações",
+    "adm.newUsersThisMonth":
+        "Novos usuários neste mês",
+    "adm.recentRegistrations":
+        "Registros recentes",
+    "adm.userActivity":
+        "Atividade dos usuários",
+    "adm.activeVsBanned":
+        "Ativos vs. banidos",
+    "adm.percentActive":
+        "{value}% ativos",
+    "adm.reviewActivity":
+        "Atividade de avaliações",
+    "adm.reviewsPerUser":
+        "Avaliações por usuário",
+    "adm.avgSuffix":
+        "média",
+    "adm.monthlyGrowth":
+        "Crescimento mensal",
+    "adm.reviewsAdded":
+        "+{count} avaliações",
+    "adm.securityTitle":
+        "Configurações de segurança",
+    "adm.securitySubtitle":
+        "Monitore e gerencie recursos de segurança e teste os mecanismos de proteção",
+    "adm.activeFeatures":
+        "Recursos de segurança ativos",
+    "adm.securityTests":
+        "Testes de segurança",
+    "adm.expected":
+        "Esperado:",
+    "adm.runTest":
+        "Executar teste",
+    "adm.testing":
+        "Testando...",
+    "adm.recommendations":
+        "Recomendações de segurança",
+    "adm.f1Title":
+        "Proteção XSS",
+    "adm.f1Desc":
+        "Sanitização com DOMPurify para todo conteúdo gerado por usuários",
+    "adm.f2Title":
+        "Validação de entrada",
+    "adm.f2Desc":
+        "Validação no servidor com esquemas Zod",
+    "adm.f3Title":
+        "Controle de acesso por função",
+    "adm.f3Desc":
+        "Ações exclusivas de admin com verificação no servidor",
+    "adm.f4Title":
+        "Sistema de banimento",
+    "adm.f4Desc":
+        "Suspensão completa da conta com limpeza de dados",
+    "adm.f5Title":
+        "Sanitização de conteúdo",
+    "adm.f5Desc":
+        "Remoção automática de HTML/JavaScript perigoso",
+    "adm.f6Title":
+        "Gestão de sessões",
+    "adm.f6Desc":
+        "Autenticação segura com NextAuth.js",
+    "adm.featureStatus":
+        "Ativo",
+    "adm.t1Name":
+        "Injeção de script XSS",
+    "adm.t1Desc":
+        "Teste de injeção de tag <script>",
+    "adm.t1Expected":
+        "Bloqueado e sanitizado",
+    "adm.t2Name":
+        "Protocolo JavaScript",
+    "adm.t2Desc":
+        "Teste do protocolo javascript: em links",
+    "adm.t2Expected":
+        "Protocolo removido",
+    "adm.t3Name":
+        "Manipuladores de eventos",
+    "adm.t3Desc":
+        "Teste de manipuladores onclick, onerror",
+    "adm.t3Expected":
+        "Manipuladores removidos",
+    "adm.t4Name":
+        "Injeção de iframe",
+    "adm.t4Desc":
+        "Teste de injeção de tag iframe",
+    "adm.t4Expected":
+        "Tag iframe removida",
+    "adm.testPassed":
+        "Teste aprovado! Conteúdo sanitizado: {content}",
+    "adm.testFailed":
+        "Teste falhou: {error}",
+    "adm.testError":
+        "Erro ao executar o teste de segurança",
+    "adm.r1Title":
+        "Auditorias de segurança periódicas",
+    "adm.r1Desc":
+        "Realize revisões de segurança e testes de invasão periódicos",
+    "adm.r2Title":
+        "Monitorar atividade dos usuários",
+    "adm.r2Desc":
+        "Acompanhe padrões suspeitos e comportamentos incomuns",
+    "adm.r3Title":
+        "Manter dependências atualizadas",
+    "adm.r3Desc":
+        "Atualize regularmente todos os pacotes e dependências",
+    "adm.r4Title":
+        "Estratégia de backup",
+    "adm.r4Desc":
+        "Implemente backups regulares do banco de dados e planos de recuperação de desastres",
+    "adm.auditTitle":
+        "Registros de auditoria",
+    "adm.auditSubtitle":
+        "Veja todas as ações administrativas para segurança e conformidade",
+    "adm.filterByAction":
+        "Filtrar por ação...",
+    "adm.filterByAdminId":
+        "Filtrar por ID de admin (formato UUID)...",
+    "adm.invalidUuid":
+        "Formato de UUID inválido. Esperado: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Todos os tipos",
+    "adm.typeUser":
+        "Usuário",
+    "adm.typeReview":
+        "Avaliação",
+    "adm.typeSystem":
+        "Sistema",
+    "adm.logsFound":
+        "{count} registros encontrados • Página {page} de {total}",
+    "adm.labelAdmin":
+        "Admin:",
+    "adm.labelTarget":
+        "Alvo:",
+    "adm.labelDetails":
+        "Detalhes:",
+    "adm.reportLoadFailed":
+        "Falha ao carregar as denúncias",
+    "adm.banError":
+        "Erro ao banir o usuário",
+    "adm.unbanError":
+        "Erro ao desbanir o usuário",
+    "adm.deleteReviewError":
+        "Erro ao excluir a avaliação",
+    "adm.actionUserBanned":
+        "Usuário banido",
+    "adm.actionUserUnbanned":
+        "Usuário desbanido",
+    "adm.actionReviewDeleted":
+        "Avaliação excluída",
+    "adm.actionAdminLogin":
+        "Login de admin",
+    "adm.typeGame":
+        "Jogo",
+    "adm.previous":
+        "Anterior",
 };
 
 const ru: Catalogue = {
@@ -5537,6 +8214,340 @@ const ru: Catalogue = {
         "Статус игры обновлён",
     "modal.updateFailed":
         "Не удалось обновить статус игры. Попробуйте ещё раз.",
+    "adm.pageTitle":
+        "Панель администратора",
+    "adm.pageSubtitle":
+        "Управление пользователями, отзывами и настройками системы",
+    "adm.tabUsers":
+        "Управление пользователями",
+    "adm.tabReviews":
+        "Управление отзывами",
+    "adm.tabReports":
+        "Жалобы",
+    "adm.tabStats":
+        "Статистика системы",
+    "adm.tabSecurity":
+        "Настройки безопасности",
+    "adm.tabAudit":
+        "Журнал аудита",
+    "adm.loading":
+        "Загрузка...",
+    "adm.searchUsers":
+        "Поиск пользователей...",
+    "adm.allRoles":
+        "Все роли",
+    "adm.roleUsers":
+        "Пользователи",
+    "adm.roleAdmins":
+        "Администраторы",
+    "adm.allStatus":
+        "Все статусы",
+    "adm.statusActive":
+        "Активен",
+    "adm.statusBanned":
+        "Заблокирован",
+    "adm.usersFound":
+        "Найдено пользователей: {count}",
+    "adm.adminBadge":
+        "Админ",
+    "adm.bannedBadge":
+        "Заблокирован",
+    "adm.joined":
+        "Регистрация {when}",
+    "adm.reviewsCount":
+        "Отзывов: {count}",
+    "adm.gamesCount":
+        "Игр: {count}",
+    "adm.banUser":
+        "Заблокировать пользователя",
+    "adm.unbanUser":
+        "Разблокировать пользователя",
+    "adm.banTitle":
+        "Блокировка пользователя",
+    "adm.banWillBan":
+        "Это навсегда заблокирует {name}",
+    "adm.banReasonLabel":
+        "Причина блокировки:",
+    "adm.banReasonPlaceholder":
+        "Укажите причину блокировки этого пользователя...",
+    "adm.banning":
+        "Блокировка...",
+    "adm.searchReviews":
+        "Поиск отзывов...",
+    "adm.allRatings":
+        "Все оценки",
+    "adm.stars":
+        "{count} звёзд",
+    "adm.allReviews":
+        "Все отзывы",
+    "adm.edited":
+        "Изменён",
+    "adm.original":
+        "Исходный",
+    "adm.reviewsFound":
+        "Найдено отзывов: {count}",
+    "adm.reviewForGame":
+        "Отзыв об игре ID:",
+    "adm.deleteReview":
+        "Удалить отзыв",
+    "adm.reports":
+        "Жалобы",
+    "adm.filterAll":
+        "Все",
+    "adm.filterPending":
+        "В ожидании",
+    "adm.filterResolved":
+        "Решённые",
+    "adm.filterDismissed":
+        "Отклонённые",
+    "adm.colReporter":
+        "Автор жалобы",
+    "adm.colTarget":
+        "Объект",
+    "adm.colReportedUser":
+        "Нарушитель",
+    "adm.colReason":
+        "Причина",
+    "adm.colStatus":
+        "Статус",
+    "adm.colCreated":
+        "Создана",
+    "adm.colNotes":
+        "Заметки",
+    "adm.colActions":
+        "Действия",
+    "adm.noReports":
+        "Жалобы не найдены",
+    "adm.openTarget":
+        "Открыть объект ↗",
+    "adm.viewNotes":
+        "Смотреть заметки",
+    "adm.resolve":
+        "Решить",
+    "adm.dismiss":
+        "Отклонить",
+    "adm.total":
+        "Всего: {count}",
+    "adm.prev":
+        "Назад",
+    "adm.next":
+        "Далее",
+    "adm.pageOf":
+        "Страница {page} / {total}",
+    "adm.resolveReport":
+        "Решить жалобу",
+    "adm.dismissReport":
+        "Отклонить жалобу",
+    "adm.addNotes":
+        "Добавьте необязательные заметки к вашему решению.",
+    "adm.resolutionNotes":
+        "Заметки к решению",
+    "adm.resolutionPlaceholder":
+        "Опишите принятые меры или добавьте контекст (необязательно)",
+    "adm.charsCounter":
+        "{count}/1000 символов",
+    "adm.saving":
+        "Сохранение...",
+    "adm.notesTitle":
+        "Заметки к решению",
+    "adm.notesSubtitle":
+        "Оставлены модератором при решении или отклонении.",
+    "adm.close":
+        "Закрыть",
+    "adm.reportResolved":
+        "Жалоба успешно решена",
+    "adm.reportDismissed":
+        "Жалоба успешно отклонена",
+    "adm.reportUpdateFailed":
+        "Не удалось обновить жалобу",
+    "adm.reportLoadFailed":
+        "Не удалось загрузить жалобы",
+    "adm.statsTitle":
+        "Статистика системы",
+    "adm.statsSubtitle":
+        "Обзор активности платформы и вовлечённости пользователей",
+    "adm.statsFailed":
+        "Не удалось загрузить статистику",
+    "adm.totalUsers":
+        "Всего пользователей",
+    "adm.registeredUsers":
+        "Зарегистрированные пользователи",
+    "adm.activeUsers":
+        "Активные пользователи",
+    "adm.nonBanned":
+        "Незаблокированные пользователи",
+    "adm.bannedUsers":
+        "Заблокированные пользователи",
+    "adm.suspendedAccounts":
+        "Приостановленные аккаунты",
+    "adm.totalReviews":
+        "Всего отзывов",
+    "adm.allReviewsLabel":
+        "Все отзывы",
+    "adm.gamesTracked":
+        "Отслеживаемые игры",
+    "adm.gamesWithStatus":
+        "Игры со статусом",
+    "adm.averageRating":
+        "Средняя оценка",
+    "adm.overallRating":
+        "Общая оценка",
+    "adm.reviewsThisMonth":
+        "Отзывы за этот месяц",
+    "adm.newReviews":
+        "Новые отзывы",
+    "adm.newUsersThisMonth":
+        "Новые пользователи за этот месяц",
+    "adm.recentRegistrations":
+        "Недавние регистрации",
+    "adm.userActivity":
+        "Активность пользователей",
+    "adm.activeVsBanned":
+        "Активные и заблокированные",
+    "adm.percentActive":
+        "{value}% активных",
+    "adm.reviewActivity":
+        "Активность отзывов",
+    "adm.reviewsPerUser":
+        "Отзывов на пользователя",
+    "adm.avgSuffix":
+        "сред.",
+    "adm.monthlyGrowth":
+        "Месячный рост",
+    "adm.reviewsAdded":
+        "+{count} отзывов",
+    "adm.securityTitle":
+        "Настройки безопасности",
+    "adm.securitySubtitle":
+        "Отслеживайте функции безопасности и проверяйте механизмы защиты",
+    "adm.activeFeatures":
+        "Активные функции безопасности",
+    "adm.securityTests":
+        "Тесты безопасности",
+    "adm.expected":
+        "Ожидается:",
+    "adm.runTest":
+        "Запустить тест",
+    "adm.testing":
+        "Тестирование...",
+    "adm.recommendations":
+        "Рекомендации по безопасности",
+    "adm.f1Title":
+        "Защита от XSS",
+    "adm.f1Desc":
+        "Очистка DOMPurify для всего пользовательского контента",
+    "adm.f2Title":
+        "Проверка ввода",
+    "adm.f2Desc":
+        "Серверная проверка со схемами Zod",
+    "adm.f3Title":
+        "Доступ на основе ролей",
+    "adm.f3Desc":
+        "Действия только для админов с серверной проверкой",
+    "adm.f4Title":
+        "Система блокировки",
+    "adm.f4Desc":
+        "Полная приостановка аккаунта с очисткой данных",
+    "adm.f5Title":
+        "Очистка контента",
+    "adm.f5Desc":
+        "Автоматическое удаление опасного HTML/JavaScript",
+    "adm.f6Title":
+        "Управление сессиями",
+    "adm.f6Desc":
+        "Безопасная аутентификация с NextAuth.js",
+    "adm.featureStatus":
+        "Активно",
+    "adm.t1Name":
+        "Внедрение XSS-скрипта",
+    "adm.t1Desc":
+        "Проверка внедрения тега <script>",
+    "adm.t1Expected":
+        "Заблокировано и очищено",
+    "adm.t2Name":
+        "Протокол JavaScript",
+    "adm.t2Desc":
+        "Проверка протокола javascript: в ссылках",
+    "adm.t2Expected":
+        "Протокол удалён",
+    "adm.t3Name":
+        "Обработчики событий",
+    "adm.t3Desc":
+        "Проверка обработчиков onclick, onerror",
+    "adm.t3Expected":
+        "Обработчики удалены",
+    "adm.t4Name":
+        "Внедрение iframe",
+    "adm.t4Desc":
+        "Проверка внедрения тега iframe",
+    "adm.t4Expected":
+        "Тег iframe удалён",
+    "adm.testPassed":
+        "Тест пройден! Очищенный контент: {content}",
+    "adm.testFailed":
+        "Тест не пройден: {error}",
+    "adm.testError":
+        "Ошибка при запуске теста безопасности",
+    "adm.r1Title":
+        "Регулярные аудиты безопасности",
+    "adm.r1Desc":
+        "Проводите периодические проверки безопасности и пентесты",
+    "adm.r2Title":
+        "Следите за активностью",
+    "adm.r2Desc":
+        "Отслеживайте подозрительные схемы и необычное поведение",
+    "adm.r3Title":
+        "Обновляйте зависимости",
+    "adm.r3Desc":
+        "Регулярно обновляйте все пакеты и зависимости",
+    "adm.r4Title":
+        "Стратегия резервного копирования",
+    "adm.r4Desc":
+        "Настройте регулярные резервные копии базы данных и план восстановления",
+    "adm.auditTitle":
+        "Журнал аудита",
+    "adm.auditSubtitle":
+        "Просмотр всех действий администраторов для безопасности и соответствия",
+    "adm.filterByAction":
+        "Фильтр по действию...",
+    "adm.filterByAdminId":
+        "Фильтр по ID админа (формат UUID)...",
+    "adm.invalidUuid":
+        "Неверный формат UUID. Ожидается: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Все типы",
+    "adm.typeUser":
+        "Пользователь",
+    "adm.typeReview":
+        "Отзыв",
+    "adm.typeSystem":
+        "Система",
+    "adm.logsFound":
+        "Найдено записей: {count} • Страница {page} из {total}",
+    "adm.labelAdmin":
+        "Админ:",
+    "adm.labelTarget":
+        "Объект:",
+    "adm.labelDetails":
+        "Детали:",
+    "adm.banError":
+        "Не удалось заблокировать пользователя",
+    "adm.unbanError":
+        "Не удалось разблокировать пользователя",
+    "adm.deleteReviewError":
+        "Не удалось удалить отзыв",
+    "adm.actionUserBanned":
+        "Пользователь заблокирован",
+    "adm.actionUserUnbanned":
+        "Пользователь разблокирован",
+    "adm.actionReviewDeleted":
+        "Отзыв удалён",
+    "adm.actionAdminLogin":
+        "Вход администратора",
+    "adm.typeGame":
+        "Игра",
+    "adm.previous":
+        "Назад",
 };
 
 const ja: Catalogue = {
@@ -6150,6 +9161,340 @@ const ja: Catalogue = {
         "ゲームのステータスを更新しました",
     "modal.updateFailed":
         "ステータスの更新に失敗しました。もう一度お試しください。",
+    "adm.pageTitle":
+        "管理者ダッシュボード",
+    "adm.pageSubtitle":
+        "ユーザー、レビュー、システム設定を管理します",
+    "adm.tabUsers":
+        "ユーザー管理",
+    "adm.tabReviews":
+        "レビュー管理",
+    "adm.tabReports":
+        "通報",
+    "adm.tabStats":
+        "システム統計",
+    "adm.tabSecurity":
+        "セキュリティ設定",
+    "adm.tabAudit":
+        "監査ログ",
+    "adm.loading":
+        "読み込み中...",
+    "adm.searchUsers":
+        "ユーザーを検索...",
+    "adm.allRoles":
+        "すべての役割",
+    "adm.roleUsers":
+        "ユーザー",
+    "adm.roleAdmins":
+        "管理者",
+    "adm.allStatus":
+        "すべての状態",
+    "adm.statusActive":
+        "有効",
+    "adm.statusBanned":
+        "利用停止",
+    "adm.usersFound":
+        "{count} 人のユーザーが見つかりました",
+    "adm.adminBadge":
+        "管理者",
+    "adm.bannedBadge":
+        "利用停止",
+    "adm.joined":
+        "{when} に登録",
+    "adm.reviewsCount":
+        "レビュー {count} 件",
+    "adm.gamesCount":
+        "ゲーム {count} 件",
+    "adm.banUser":
+        "ユーザーを停止",
+    "adm.unbanUser":
+        "停止を解除",
+    "adm.banTitle":
+        "ユーザーを停止",
+    "adm.banWillBan":
+        "{name} を永久に利用停止します",
+    "adm.banReasonLabel":
+        "停止理由:",
+    "adm.banReasonPlaceholder":
+        "このユーザーを停止する理由を入力してください...",
+    "adm.banning":
+        "停止中...",
+    "adm.searchReviews":
+        "レビューを検索...",
+    "adm.allRatings":
+        "すべての評価",
+    "adm.stars":
+        "星 {count} 個",
+    "adm.allReviews":
+        "すべてのレビュー",
+    "adm.edited":
+        "編集済み",
+    "adm.original":
+        "原文",
+    "adm.reviewsFound":
+        "{count} 件のレビューが見つかりました",
+    "adm.reviewForGame":
+        "ゲーム ID のレビュー:",
+    "adm.deleteReview":
+        "レビューを削除",
+    "adm.reports":
+        "通報",
+    "adm.filterAll":
+        "すべて",
+    "adm.filterPending":
+        "保留中",
+    "adm.filterResolved":
+        "解決済み",
+    "adm.filterDismissed":
+        "却下済み",
+    "adm.colReporter":
+        "通報者",
+    "adm.colTarget":
+        "対象",
+    "adm.colReportedUser":
+        "通報されたユーザー",
+    "adm.colReason":
+        "理由",
+    "adm.colStatus":
+        "状態",
+    "adm.colCreated":
+        "作成日時",
+    "adm.colNotes":
+        "メモ",
+    "adm.colActions":
+        "操作",
+    "adm.noReports":
+        "通報はありません",
+    "adm.openTarget":
+        "対象を開く ↗",
+    "adm.viewNotes":
+        "メモを見る",
+    "adm.resolve":
+        "解決",
+    "adm.dismiss":
+        "却下",
+    "adm.total":
+        "合計: {count}",
+    "adm.prev":
+        "前へ",
+    "adm.next":
+        "次へ",
+    "adm.pageOf":
+        "{total} ページ中 {page} ページ",
+    "adm.resolveReport":
+        "通報を解決",
+    "adm.dismissReport":
+        "通報を却下",
+    "adm.addNotes":
+        "判断を記録するための任意のメモを追加できます。",
+    "adm.resolutionNotes":
+        "解決メモ",
+    "adm.resolutionPlaceholder":
+        "実施した対応や背景を記入してください（任意）",
+    "adm.charsCounter":
+        "{count}/1000 文字",
+    "adm.saving":
+        "保存中...",
+    "adm.notesTitle":
+        "解決メモ",
+    "adm.notesSubtitle":
+        "解決または却下の際にモデレーターが記入します。",
+    "adm.close":
+        "閉じる",
+    "adm.reportResolved":
+        "通報を解決しました",
+    "adm.reportDismissed":
+        "通報を却下しました",
+    "adm.reportUpdateFailed":
+        "通報を更新できませんでした",
+    "adm.reportLoadFailed":
+        "通報を読み込めませんでした",
+    "adm.statsTitle":
+        "システム統計",
+    "adm.statsSubtitle":
+        "プラットフォームの活動とユーザーの関与の概要",
+    "adm.statsFailed":
+        "統計を読み込めませんでした",
+    "adm.totalUsers":
+        "総ユーザー数",
+    "adm.registeredUsers":
+        "登録ユーザー",
+    "adm.activeUsers":
+        "有効ユーザー",
+    "adm.nonBanned":
+        "停止されていないユーザー",
+    "adm.bannedUsers":
+        "停止中のユーザー",
+    "adm.suspendedAccounts":
+        "停止中のアカウント",
+    "adm.totalReviews":
+        "総レビュー数",
+    "adm.allReviewsLabel":
+        "すべてのレビュー",
+    "adm.gamesTracked":
+        "追跡中のゲーム",
+    "adm.gamesWithStatus":
+        "ステータス付きゲーム",
+    "adm.averageRating":
+        "平均評価",
+    "adm.overallRating":
+        "総合評価",
+    "adm.reviewsThisMonth":
+        "今月のレビュー",
+    "adm.newReviews":
+        "新しいレビュー",
+    "adm.newUsersThisMonth":
+        "今月の新規ユーザー",
+    "adm.recentRegistrations":
+        "最近の登録",
+    "adm.userActivity":
+        "ユーザー活動",
+    "adm.activeVsBanned":
+        "有効と停止の比較",
+    "adm.percentActive":
+        "{value}% が有効",
+    "adm.reviewActivity":
+        "レビュー活動",
+    "adm.reviewsPerUser":
+        "ユーザーあたりのレビュー",
+    "adm.avgSuffix":
+        "平均",
+    "adm.monthlyGrowth":
+        "月間成長",
+    "adm.reviewsAdded":
+        "+{count} 件のレビュー",
+    "adm.securityTitle":
+        "セキュリティ設定",
+    "adm.securitySubtitle":
+        "セキュリティ機能を監視・管理し、保護機構をテストします",
+    "adm.activeFeatures":
+        "有効なセキュリティ機能",
+    "adm.securityTests":
+        "セキュリティテスト",
+    "adm.expected":
+        "期待される結果:",
+    "adm.runTest":
+        "テストを実行",
+    "adm.testing":
+        "テスト中...",
+    "adm.recommendations":
+        "セキュリティ推奨事項",
+    "adm.f1Title":
+        "XSS 対策",
+    "adm.f1Desc":
+        "ユーザー生成コンテンツすべてに DOMPurify でサニタイズ",
+    "adm.f2Title":
+        "入力検証",
+    "adm.f2Desc":
+        "Zod スキーマによるサーバー側検証",
+    "adm.f3Title":
+        "ロールベースのアクセス制御",
+    "adm.f3Desc":
+        "サーバー側検証を伴う管理者専用の操作",
+    "adm.f4Title":
+        "ユーザー停止システム",
+    "adm.f4Desc":
+        "データのクリーンアップを伴う完全なアカウント停止",
+    "adm.f5Title":
+        "コンテンツのサニタイズ",
+    "adm.f5Desc":
+        "危険な HTML/JavaScript を自動的に削除",
+    "adm.f6Title":
+        "セッション管理",
+    "adm.f6Desc":
+        "NextAuth.js による安全な認証",
+    "adm.featureStatus":
+        "有効",
+    "adm.t1Name":
+        "XSS スクリプト挿入",
+    "adm.t1Desc":
+        "<script> タグの挿入をテスト",
+    "adm.t1Expected":
+        "ブロックしてサニタイズ",
+    "adm.t2Name":
+        "JavaScript プロトコル",
+    "adm.t2Desc":
+        "リンク内の javascript: プロトコルをテスト",
+    "adm.t2Expected":
+        "プロトコルを削除",
+    "adm.t3Name":
+        "イベントハンドラ",
+    "adm.t3Desc":
+        "onclick、onerror ハンドラをテスト",
+    "adm.t3Expected":
+        "ハンドラを削除",
+    "adm.t4Name":
+        "iframe 挿入",
+    "adm.t4Desc":
+        "iframe タグの挿入をテスト",
+    "adm.t4Expected":
+        "iframe タグを削除",
+    "adm.testPassed":
+        "テスト成功！サニタイズ後の内容: {content}",
+    "adm.testFailed":
+        "テスト失敗: {error}",
+    "adm.testError":
+        "セキュリティテストの実行中にエラーが発生しました",
+    "adm.r1Title":
+        "定期的なセキュリティ監査",
+    "adm.r1Desc":
+        "定期的なセキュリティレビューとペネトレーションテストを実施する",
+    "adm.r2Title":
+        "ユーザー活動の監視",
+    "adm.r2Desc":
+        "不審なパターンや異常な行動を追跡する",
+    "adm.r3Title":
+        "依存関係を最新に保つ",
+    "adm.r3Desc":
+        "すべてのパッケージと依存関係を定期的に更新する",
+    "adm.r4Title":
+        "バックアップ戦略",
+    "adm.r4Desc":
+        "定期的なデータベースのバックアップと災害復旧計画を導入する",
+    "adm.auditTitle":
+        "監査ログ",
+    "adm.auditSubtitle":
+        "セキュリティとコンプライアンスのためにすべての管理者操作を表示",
+    "adm.filterByAction":
+        "操作で絞り込み...",
+    "adm.filterByAdminId":
+        "管理者 ID で絞り込み（UUID 形式）...",
+    "adm.invalidUuid":
+        "UUID の形式が正しくありません。期待される形式: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "すべての種類",
+    "adm.typeUser":
+        "ユーザー",
+    "adm.typeReview":
+        "レビュー",
+    "adm.typeSystem":
+        "システム",
+    "adm.logsFound":
+        "{count} 件のログ • {total} ページ中 {page} ページ",
+    "adm.labelAdmin":
+        "管理者:",
+    "adm.labelTarget":
+        "対象:",
+    "adm.labelDetails":
+        "詳細:",
+    "adm.banError":
+        "ユーザーを停止できませんでした",
+    "adm.unbanError":
+        "停止を解除できませんでした",
+    "adm.deleteReviewError":
+        "レビューを削除できませんでした",
+    "adm.actionUserBanned":
+        "ユーザーを停止",
+    "adm.actionUserUnbanned":
+        "ユーザーの停止を解除",
+    "adm.actionReviewDeleted":
+        "レビューを削除",
+    "adm.actionAdminLogin":
+        "管理者ログイン",
+    "adm.typeGame":
+        "ゲーム",
+    "adm.previous":
+        "前へ",
 };
 
 const ko: Catalogue = {
@@ -6763,6 +10108,340 @@ const ko: Catalogue = {
         "게임 상태가 업데이트되었습니다",
     "modal.updateFailed":
         "게임 상태 업데이트에 실패했습니다. 다시 시도해 주세요.",
+    "adm.pageTitle":
+        "관리자 대시보드",
+    "adm.pageSubtitle":
+        "사용자, 리뷰 및 시스템 설정을 관리합니다",
+    "adm.tabUsers":
+        "사용자 관리",
+    "adm.tabReviews":
+        "리뷰 관리",
+    "adm.tabReports":
+        "신고",
+    "adm.tabStats":
+        "시스템 통계",
+    "adm.tabSecurity":
+        "보안 설정",
+    "adm.tabAudit":
+        "감사 로그",
+    "adm.loading":
+        "불러오는 중...",
+    "adm.searchUsers":
+        "사용자 검색...",
+    "adm.allRoles":
+        "모든 역할",
+    "adm.roleUsers":
+        "사용자",
+    "adm.roleAdmins":
+        "관리자",
+    "adm.allStatus":
+        "모든 상태",
+    "adm.statusActive":
+        "활성",
+    "adm.statusBanned":
+        "차단됨",
+    "adm.usersFound":
+        "사용자 {count}명 찾음",
+    "adm.adminBadge":
+        "관리자",
+    "adm.bannedBadge":
+        "차단됨",
+    "adm.joined":
+        "{when} 가입",
+    "adm.reviewsCount":
+        "리뷰 {count}개",
+    "adm.gamesCount":
+        "게임 {count}개",
+    "adm.banUser":
+        "사용자 차단",
+    "adm.unbanUser":
+        "차단 해제",
+    "adm.banTitle":
+        "사용자 차단",
+    "adm.banWillBan":
+        "{name}님을 영구적으로 차단합니다",
+    "adm.banReasonLabel":
+        "차단 사유:",
+    "adm.banReasonPlaceholder":
+        "이 사용자를 차단하는 사유를 입력하세요...",
+    "adm.banning":
+        "차단 중...",
+    "adm.searchReviews":
+        "리뷰 검색...",
+    "adm.allRatings":
+        "모든 평점",
+    "adm.stars":
+        "별점 {count}개",
+    "adm.allReviews":
+        "모든 리뷰",
+    "adm.edited":
+        "수정됨",
+    "adm.original":
+        "원본",
+    "adm.reviewsFound":
+        "리뷰 {count}개 찾음",
+    "adm.reviewForGame":
+        "게임 ID 리뷰:",
+    "adm.deleteReview":
+        "리뷰 삭제",
+    "adm.reports":
+        "신고",
+    "adm.filterAll":
+        "전체",
+    "adm.filterPending":
+        "대기 중",
+    "adm.filterResolved":
+        "해결됨",
+    "adm.filterDismissed":
+        "기각됨",
+    "adm.colReporter":
+        "신고자",
+    "adm.colTarget":
+        "대상",
+    "adm.colReportedUser":
+        "신고된 사용자",
+    "adm.colReason":
+        "사유",
+    "adm.colStatus":
+        "상태",
+    "adm.colCreated":
+        "생성일",
+    "adm.colNotes":
+        "메모",
+    "adm.colActions":
+        "작업",
+    "adm.noReports":
+        "신고가 없습니다",
+    "adm.openTarget":
+        "대상 열기 ↗",
+    "adm.viewNotes":
+        "메모 보기",
+    "adm.resolve":
+        "해결",
+    "adm.dismiss":
+        "기각",
+    "adm.total":
+        "전체: {count}",
+    "adm.prev":
+        "이전",
+    "adm.next":
+        "다음",
+    "adm.pageOf":
+        "{total}페이지 중 {page}페이지",
+    "adm.resolveReport":
+        "신고 해결",
+    "adm.dismissReport":
+        "신고 기각",
+    "adm.addNotes":
+        "결정을 기록할 선택적 메모를 추가하세요.",
+    "adm.resolutionNotes":
+        "해결 메모",
+    "adm.resolutionPlaceholder":
+        "취한 조치를 설명하거나 맥락을 제공하세요 (선택)",
+    "adm.charsCounter":
+        "{count}/1000자",
+    "adm.saving":
+        "저장 중...",
+    "adm.notesTitle":
+        "해결 메모",
+    "adm.notesSubtitle":
+        "해결 또는 기각 시 운영자가 작성합니다.",
+    "adm.close":
+        "닫기",
+    "adm.reportResolved":
+        "신고가 해결되었습니다",
+    "adm.reportDismissed":
+        "신고가 기각되었습니다",
+    "adm.reportUpdateFailed":
+        "신고를 업데이트하지 못했습니다",
+    "adm.reportLoadFailed":
+        "신고를 불러오지 못했습니다",
+    "adm.statsTitle":
+        "시스템 통계",
+    "adm.statsSubtitle":
+        "플랫폼 활동과 사용자 참여 개요",
+    "adm.statsFailed":
+        "통계를 불러오지 못했습니다",
+    "adm.totalUsers":
+        "총 사용자",
+    "adm.registeredUsers":
+        "등록된 사용자",
+    "adm.activeUsers":
+        "활성 사용자",
+    "adm.nonBanned":
+        "차단되지 않은 사용자",
+    "adm.bannedUsers":
+        "차단된 사용자",
+    "adm.suspendedAccounts":
+        "정지된 계정",
+    "adm.totalReviews":
+        "총 리뷰",
+    "adm.allReviewsLabel":
+        "모든 리뷰",
+    "adm.gamesTracked":
+        "추적 중인 게임",
+    "adm.gamesWithStatus":
+        "상태가 있는 게임",
+    "adm.averageRating":
+        "평균 평점",
+    "adm.overallRating":
+        "전체 평점",
+    "adm.reviewsThisMonth":
+        "이번 달 리뷰",
+    "adm.newReviews":
+        "새 리뷰",
+    "adm.newUsersThisMonth":
+        "이번 달 신규 사용자",
+    "adm.recentRegistrations":
+        "최근 가입",
+    "adm.userActivity":
+        "사용자 활동",
+    "adm.activeVsBanned":
+        "활성 대 차단",
+    "adm.percentActive":
+        "{value}% 활성",
+    "adm.reviewActivity":
+        "리뷰 활동",
+    "adm.reviewsPerUser":
+        "사용자당 리뷰",
+    "adm.avgSuffix":
+        "평균",
+    "adm.monthlyGrowth":
+        "월간 성장",
+    "adm.reviewsAdded":
+        "+{count} 리뷰",
+    "adm.securityTitle":
+        "보안 설정",
+    "adm.securitySubtitle":
+        "보안 기능을 모니터링하고 보호 메커니즘을 테스트합니다",
+    "adm.activeFeatures":
+        "활성 보안 기능",
+    "adm.securityTests":
+        "보안 테스트",
+    "adm.expected":
+        "예상 결과:",
+    "adm.runTest":
+        "테스트 실행",
+    "adm.testing":
+        "테스트 중...",
+    "adm.recommendations":
+        "보안 권장 사항",
+    "adm.f1Title":
+        "XSS 보호",
+    "adm.f1Desc":
+        "모든 사용자 생성 콘텐츠에 DOMPurify 정화 적용",
+    "adm.f2Title":
+        "입력 검증",
+    "adm.f2Desc":
+        "Zod 스키마를 사용한 서버 측 검증",
+    "adm.f3Title":
+        "역할 기반 접근 제어",
+    "adm.f3Desc":
+        "서버 측 검증을 동반한 관리자 전용 작업",
+    "adm.f4Title":
+        "사용자 차단 시스템",
+    "adm.f4Desc":
+        "데이터 정리를 동반한 완전한 계정 정지",
+    "adm.f5Title":
+        "콘텐츠 정화",
+    "adm.f5Desc":
+        "위험한 HTML/JavaScript 자동 제거",
+    "adm.f6Title":
+        "세션 관리",
+    "adm.f6Desc":
+        "NextAuth.js를 통한 안전한 인증",
+    "adm.featureStatus":
+        "활성",
+    "adm.t1Name":
+        "XSS 스크립트 주입",
+    "adm.t1Desc":
+        "<script> 태그 주입 테스트",
+    "adm.t1Expected":
+        "차단 및 정화됨",
+    "adm.t2Name":
+        "JavaScript 프로토콜",
+    "adm.t2Desc":
+        "링크의 javascript: 프로토콜 테스트",
+    "adm.t2Expected":
+        "프로토콜 제거됨",
+    "adm.t3Name":
+        "이벤트 핸들러",
+    "adm.t3Desc":
+        "onclick, onerror 핸들러 테스트",
+    "adm.t3Expected":
+        "핸들러 제거됨",
+    "adm.t4Name":
+        "iframe 주입",
+    "adm.t4Desc":
+        "iframe 태그 주입 테스트",
+    "adm.t4Expected":
+        "iframe 태그 제거됨",
+    "adm.testPassed":
+        "테스트 통과! 정화된 콘텐츠: {content}",
+    "adm.testFailed":
+        "테스트 실패: {error}",
+    "adm.testError":
+        "보안 테스트 실행 중 오류 발생",
+    "adm.r1Title":
+        "정기 보안 감사",
+    "adm.r1Desc":
+        "정기적인 보안 검토와 모의 해킹을 수행하세요",
+    "adm.r2Title":
+        "사용자 활동 모니터링",
+    "adm.r2Desc":
+        "의심스러운 패턴과 비정상적인 행동을 추적하세요",
+    "adm.r3Title":
+        "의존성 최신화 유지",
+    "adm.r3Desc":
+        "모든 패키지와 의존성을 정기적으로 업데이트하세요",
+    "adm.r4Title":
+        "백업 전략",
+    "adm.r4Desc":
+        "정기적인 데이터베이스 백업과 재해 복구 계획을 수립하세요",
+    "adm.auditTitle":
+        "감사 로그",
+    "adm.auditSubtitle":
+        "보안 및 규정 준수를 위해 모든 관리자 작업을 확인합니다",
+    "adm.filterByAction":
+        "작업으로 필터링...",
+    "adm.filterByAdminId":
+        "관리자 ID로 필터링 (UUID 형식)...",
+    "adm.invalidUuid":
+        "UUID 형식이 올바르지 않습니다. 예상: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "모든 유형",
+    "adm.typeUser":
+        "사용자",
+    "adm.typeReview":
+        "리뷰",
+    "adm.typeSystem":
+        "시스템",
+    "adm.logsFound":
+        "로그 {count}개 • {total}페이지 중 {page}페이지",
+    "adm.labelAdmin":
+        "관리자:",
+    "adm.labelTarget":
+        "대상:",
+    "adm.labelDetails":
+        "세부 정보:",
+    "adm.banError":
+        "사용자를 차단하지 못했습니다",
+    "adm.unbanError":
+        "사용자 차단을 해제하지 못했습니다",
+    "adm.deleteReviewError":
+        "리뷰를 삭제하지 못했습니다",
+    "adm.actionUserBanned":
+        "사용자 차단",
+    "adm.actionUserUnbanned":
+        "사용자 차단 해제",
+    "adm.actionReviewDeleted":
+        "리뷰 삭제",
+    "adm.actionAdminLogin":
+        "관리자 로그인",
+    "adm.typeGame":
+        "게임",
+    "adm.previous":
+        "이전",
 };
 
 const it: Catalogue = {
@@ -7376,6 +11055,340 @@ const it: Catalogue = {
         "Stato del gioco aggiornato",
     "modal.updateFailed":
         "Impossibile aggiornare lo stato del gioco. Riprova.",
+    "adm.pageTitle":
+        "Pannello di amministrazione",
+    "adm.pageSubtitle":
+        "Gestisci utenti, recensioni e impostazioni di sistema",
+    "adm.tabUsers":
+        "Gestione utenti",
+    "adm.tabReviews":
+        "Gestione recensioni",
+    "adm.tabReports":
+        "Segnalazioni",
+    "adm.tabStats":
+        "Statistiche di sistema",
+    "adm.tabSecurity":
+        "Impostazioni di sicurezza",
+    "adm.tabAudit":
+        "Log di audit",
+    "adm.loading":
+        "Caricamento...",
+    "adm.searchUsers":
+        "Cerca utenti...",
+    "adm.allRoles":
+        "Tutti i ruoli",
+    "adm.roleUsers":
+        "Utenti",
+    "adm.roleAdmins":
+        "Amministratori",
+    "adm.allStatus":
+        "Tutti gli stati",
+    "adm.statusActive":
+        "Attivo",
+    "adm.statusBanned":
+        "Bannato",
+    "adm.usersFound":
+        "{count} utenti trovati",
+    "adm.adminBadge":
+        "Admin",
+    "adm.bannedBadge":
+        "Bannato",
+    "adm.joined":
+        "Iscritto {when}",
+    "adm.reviewsCount":
+        "{count} recensioni",
+    "adm.gamesCount":
+        "{count} giochi",
+    "adm.banUser":
+        "Banna utente",
+    "adm.unbanUser":
+        "Rimuovi ban",
+    "adm.banTitle":
+        "Banna utente",
+    "adm.banWillBan":
+        "Questo bannerà definitivamente {name}",
+    "adm.banReasonLabel":
+        "Motivo del ban:",
+    "adm.banReasonPlaceholder":
+        "Inserisci il motivo del ban di questo utente...",
+    "adm.banning":
+        "Ban in corso...",
+    "adm.searchReviews":
+        "Cerca recensioni...",
+    "adm.allRatings":
+        "Tutti i voti",
+    "adm.stars":
+        "{count} stelle",
+    "adm.allReviews":
+        "Tutte le recensioni",
+    "adm.edited":
+        "Modificata",
+    "adm.original":
+        "Originale",
+    "adm.reviewsFound":
+        "{count} recensioni trovate",
+    "adm.reviewForGame":
+        "Recensione per il gioco ID:",
+    "adm.deleteReview":
+        "Elimina recensione",
+    "adm.reports":
+        "Segnalazioni",
+    "adm.filterAll":
+        "Tutte",
+    "adm.filterPending":
+        "In attesa",
+    "adm.filterResolved":
+        "Risolte",
+    "adm.filterDismissed":
+        "Archiviate",
+    "adm.colReporter":
+        "Segnalante",
+    "adm.colTarget":
+        "Destinazione",
+    "adm.colReportedUser":
+        "Utente segnalato",
+    "adm.colReason":
+        "Motivo",
+    "adm.colStatus":
+        "Stato",
+    "adm.colCreated":
+        "Creata",
+    "adm.colNotes":
+        "Note",
+    "adm.colActions":
+        "Azioni",
+    "adm.noReports":
+        "Nessuna segnalazione trovata",
+    "adm.openTarget":
+        "Apri destinazione ↗",
+    "adm.viewNotes":
+        "Vedi note",
+    "adm.resolve":
+        "Risolvi",
+    "adm.dismiss":
+        "Archivia",
+    "adm.total":
+        "Totale: {count}",
+    "adm.prev":
+        "Prec.",
+    "adm.next":
+        "Succ.",
+    "adm.pageOf":
+        "Pagina {page} / {total}",
+    "adm.resolveReport":
+        "Risolvi segnalazione",
+    "adm.dismissReport":
+        "Archivia segnalazione",
+    "adm.addNotes":
+        "Aggiungi note facoltative per documentare la tua decisione.",
+    "adm.resolutionNotes":
+        "Note di risoluzione",
+    "adm.resolutionPlaceholder":
+        "Descrivi l'azione intrapresa o aggiungi contesto (facoltativo)",
+    "adm.charsCounter":
+        "{count}/1000 caratteri",
+    "adm.saving":
+        "Salvataggio...",
+    "adm.notesTitle":
+        "Note di risoluzione",
+    "adm.notesSubtitle":
+        "Fornite dal moderatore al momento della risoluzione o dell'archiviazione.",
+    "adm.close":
+        "Chiudi",
+    "adm.reportResolved":
+        "Segnalazione risolta correttamente",
+    "adm.reportDismissed":
+        "Segnalazione archiviata correttamente",
+    "adm.reportUpdateFailed":
+        "Impossibile aggiornare la segnalazione",
+    "adm.reportLoadFailed":
+        "Impossibile caricare le segnalazioni",
+    "adm.statsTitle":
+        "Statistiche di sistema",
+    "adm.statsSubtitle":
+        "Panoramica dell'attività della piattaforma e del coinvolgimento degli utenti",
+    "adm.statsFailed":
+        "Impossibile caricare le statistiche",
+    "adm.totalUsers":
+        "Utenti totali",
+    "adm.registeredUsers":
+        "Utenti registrati",
+    "adm.activeUsers":
+        "Utenti attivi",
+    "adm.nonBanned":
+        "Utenti non bannati",
+    "adm.bannedUsers":
+        "Utenti bannati",
+    "adm.suspendedAccounts":
+        "Account sospesi",
+    "adm.totalReviews":
+        "Recensioni totali",
+    "adm.allReviewsLabel":
+        "Tutte le recensioni",
+    "adm.gamesTracked":
+        "Giochi monitorati",
+    "adm.gamesWithStatus":
+        "Giochi con stato",
+    "adm.averageRating":
+        "Voto medio",
+    "adm.overallRating":
+        "Voto complessivo",
+    "adm.reviewsThisMonth":
+        "Recensioni di questo mese",
+    "adm.newReviews":
+        "Nuove recensioni",
+    "adm.newUsersThisMonth":
+        "Nuovi utenti di questo mese",
+    "adm.recentRegistrations":
+        "Registrazioni recenti",
+    "adm.userActivity":
+        "Attività degli utenti",
+    "adm.activeVsBanned":
+        "Attivi vs bannati",
+    "adm.percentActive":
+        "{value}% attivi",
+    "adm.reviewActivity":
+        "Attività delle recensioni",
+    "adm.reviewsPerUser":
+        "Recensioni per utente",
+    "adm.avgSuffix":
+        "media",
+    "adm.monthlyGrowth":
+        "Crescita mensile",
+    "adm.reviewsAdded":
+        "+{count} recensioni",
+    "adm.securityTitle":
+        "Impostazioni di sicurezza",
+    "adm.securitySubtitle":
+        "Monitora e gestisci le funzioni di sicurezza e testa i meccanismi di protezione",
+    "adm.activeFeatures":
+        "Funzioni di sicurezza attive",
+    "adm.securityTests":
+        "Test di sicurezza",
+    "adm.expected":
+        "Previsto:",
+    "adm.runTest":
+        "Esegui test",
+    "adm.testing":
+        "Test in corso...",
+    "adm.recommendations":
+        "Raccomandazioni di sicurezza",
+    "adm.f1Title":
+        "Protezione XSS",
+    "adm.f1Desc":
+        "Sanificazione DOMPurify per tutti i contenuti generati dagli utenti",
+    "adm.f2Title":
+        "Validazione dell'input",
+    "adm.f2Desc":
+        "Validazione lato server con schemi Zod",
+    "adm.f3Title":
+        "Controllo degli accessi per ruolo",
+    "adm.f3Desc":
+        "Azioni riservate agli admin con verifica lato server",
+    "adm.f4Title":
+        "Sistema di ban degli utenti",
+    "adm.f4Desc":
+        "Sospensione completa dell'account con pulizia dei dati",
+    "adm.f5Title":
+        "Sanificazione dei contenuti",
+    "adm.f5Desc":
+        "Rimozione automatica di HTML/JavaScript pericolosi",
+    "adm.f6Title":
+        "Gestione delle sessioni",
+    "adm.f6Desc":
+        "Autenticazione sicura con NextAuth.js",
+    "adm.featureStatus":
+        "Attivo",
+    "adm.t1Name":
+        "Iniezione di script XSS",
+    "adm.t1Desc":
+        "Test di iniezione del tag <script>",
+    "adm.t1Expected":
+        "Bloccato e sanificato",
+    "adm.t2Name":
+        "Protocollo JavaScript",
+    "adm.t2Desc":
+        "Test del protocollo javascript: nei link",
+    "adm.t2Expected":
+        "Protocollo rimosso",
+    "adm.t3Name":
+        "Gestori di eventi",
+    "adm.t3Desc":
+        "Test dei gestori onclick, onerror",
+    "adm.t3Expected":
+        "Gestori rimossi",
+    "adm.t4Name":
+        "Iniezione di iframe",
+    "adm.t4Desc":
+        "Test di iniezione del tag iframe",
+    "adm.t4Expected":
+        "Tag iframe rimosso",
+    "adm.testPassed":
+        "Test superato! Contenuto sanificato: {content}",
+    "adm.testFailed":
+        "Test fallito: {error}",
+    "adm.testError":
+        "Errore durante l'esecuzione del test di sicurezza",
+    "adm.r1Title":
+        "Audit di sicurezza regolari",
+    "adm.r1Desc":
+        "Esegui revisioni di sicurezza e penetration test periodici",
+    "adm.r2Title":
+        "Monitora l'attività degli utenti",
+    "adm.r2Desc":
+        "Tieni traccia di schemi sospetti e comportamenti insoliti",
+    "adm.r3Title":
+        "Mantieni aggiornate le dipendenze",
+    "adm.r3Desc":
+        "Aggiorna regolarmente tutti i pacchetti e le dipendenze",
+    "adm.r4Title":
+        "Strategia di backup",
+    "adm.r4Desc":
+        "Implementa backup regolari del database e piani di disaster recovery",
+    "adm.auditTitle":
+        "Log di audit",
+    "adm.auditSubtitle":
+        "Visualizza tutte le azioni degli amministratori per sicurezza e conformità",
+    "adm.filterByAction":
+        "Filtra per azione...",
+    "adm.filterByAdminId":
+        "Filtra per ID admin (formato UUID)...",
+    "adm.invalidUuid":
+        "Formato UUID non valido. Previsto: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Tutti i tipi",
+    "adm.typeUser":
+        "Utente",
+    "adm.typeReview":
+        "Recensione",
+    "adm.typeSystem":
+        "Sistema",
+    "adm.logsFound":
+        "{count} log trovati • Pagina {page} di {total}",
+    "adm.labelAdmin":
+        "Admin:",
+    "adm.labelTarget":
+        "Destinazione:",
+    "adm.labelDetails":
+        "Dettagli:",
+    "adm.banError":
+        "Impossibile bannare l'utente",
+    "adm.unbanError":
+        "Impossibile rimuovere il ban",
+    "adm.deleteReviewError":
+        "Impossibile eliminare la recensione",
+    "adm.actionUserBanned":
+        "Utente bannato",
+    "adm.actionUserUnbanned":
+        "Ban rimosso",
+    "adm.actionReviewDeleted":
+        "Recensione eliminata",
+    "adm.actionAdminLogin":
+        "Accesso admin",
+    "adm.typeGame":
+        "Gioco",
+    "adm.previous":
+        "Precedente",
 };
 
 export type TranslationKey = keyof typeof vi;

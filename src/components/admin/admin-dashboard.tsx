@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 import { UserManagement } from './user-management';
 import { ReviewManagement } from './review-management';
 import { ReportManagement } from './report-management';
@@ -23,6 +24,8 @@ type TabType = 'users' | 'reviews' | 'reports' | 'stats' | 'security' | 'audit';
  * @returns JSX element representing the complete admin dashboard interface
  */
 export const AdminDashboard: React.FC = () => {
+  const { t } = useLanguage();
+
   // State management for active tab and loading state
   const [activeTab, setActiveTab] = useState<TabType>('users');
   const [isLoading, setIsLoading] = useState(true);
@@ -34,12 +37,12 @@ export const AdminDashboard: React.FC = () => {
 
   // Configuration for dashboard tabs
   const tabs = [
-    { id: 'users', name: 'User Management', icon: '👥' },
-    { id: 'reviews', name: 'Review Management', icon: '📝' },
-    { id: 'reports', name: 'Reports', icon: '🚩' },
-    { id: 'stats', name: 'System Statistics', icon: '📊' },
-    { id: 'security', name: 'Security Settings', icon: '🔒' },
-    { id: 'audit', name: 'Audit Logs', icon: '📋' }
+    { id: 'users', name: t('adm.tabUsers'), icon: '👥' },
+    { id: 'reviews', name: t('adm.tabReviews'), icon: '📝' },
+    { id: 'reports', name: t('adm.tabReports'), icon: '🚩' },
+    { id: 'stats', name: t('adm.tabStats'), icon: '📊' },
+    { id: 'security', name: t('adm.tabSecurity'), icon: '🔒' },
+    { id: 'audit', name: t('adm.tabAudit'), icon: '📋' }
   ];
 
   // Loading state with skeleton animation

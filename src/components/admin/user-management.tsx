@@ -3,7 +3,17 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { formatDistanceToNow } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import {
+  enUS, vi as dfVi, zhCN as dfZh, es as dfEs, hi as dfHi, ar as dfAr,
+  fr as dfFr, ptBR as dfPt, ru as dfRu, ja as dfJa, ko as dfKo, it as dfIt,
+} from 'date-fns/locale';
+import { useLanguage } from '@/src/context/languageContext';
+
+/** Maps an app locale onto the matching date-fns locale for relative timestamps. */
+const DATE_FNS_LOCALES = {
+  vi: dfVi, en: enUS, zh: dfZh, es: dfEs, hi: dfHi, ar: dfAr,
+  fr: dfFr, pt: dfPt, ru: dfRu, ja: dfJa, ko: dfKo, it: dfIt,
+} as const;
 
 /**
  * User interface - Represents user data for management
@@ -32,6 +42,8 @@ interface User {
  * @returns JSX element representing the complete user management interface
  */
 export const UserManagement: React.FC = () => {
+  const { t, locale } = useLanguage();
+
   // State management for user data and UI
   const [users, setUsers] = useState<User[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -96,11 +108,11 @@ export const UserManagement: React.FC = () => {
         setBanReason('');
         fetchUsers(); // Refresh the list
       } else {
-        alert(result.error || 'Error banning user');
+        alert(result.error || t('adm.banError'));
       }
     } catch (error) {
       console.error('Error banning user:', error);
-      alert('Error banning user');
+      alert(t('adm.banError'));
     } finally {
       setIsBanning(false);
     }
@@ -127,11 +139,11 @@ export const UserManagement: React.FC = () => {
       if (result.success) {
         fetchUsers(); // Refresh the list
       } else {
-        alert(result.error || 'Error unbanning user');
+        alert(result.error || t('adm.unbanError'));
       }
     } catch (error) {
       console.error('Error unbanning user:', error);
-      alert('Error unbanning user');
+      alert(t('adm.unbanError'));
     }
   };
 
@@ -170,13 +182,13 @@ export const UserManagement: React.FC = () => {
     <div className="p-6">
       {/* Header and filters section */}
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-color_text mb-4">User Management</h2>
+        <h2 className="text-2xl font-bold text-color_text mb-4">{t('adm.tabUsers')}</h2>
         
         {/* Search and filter controls */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <input
             type="text"
-            placeholder="Search users..."
+            placeholder={t('adm.searchUsers')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text placeholder-color_text_sec"
@@ -187,9 +199,9 @@ export const UserManagement: React.FC = () => {
             onChange={(e) => setFilterRole(e.target.value as any)}
             className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text"
           >
-            <option value="ALL">All Roles</option>
-            <option value="USER">Users</option>
-            <option value="ADMIN">Admins</option>
+            <option value="ALL">{t('adm.allRoles')}</option>
+            <option value="USER">{t('adm.roleUsers')}</option>
+            <option value="ADMIN">{t('adm.roleAdmins')}</option>
           </select>
           
           <select
@@ -197,13 +209,13 @@ export const UserManagement: React.FC = () => {
             onChange={(e) => setFilterStatus(e.target.value as any)}
             className="px-4 py-2 border border-border_detail rounded-lg bg-color_main text-color_text"
           >
-            <option value="ALL">All Status</option>
-            <option value="ACTIVE">Active</option>
-            <option value="BANNED">Banned</option>
+            <option value="ALL">{t('adm.allStatus')}</option>
+            <option value="ACTIVE">{t('adm.statusActive')}</option>
+            <option value="BANNED">{t('adm.statusBanned')}</option>
           </select>
           
           <div className="text-sm text-color_text_sec flex items-center justify-center">
-            {filteredUsers.length} users found
+            {t('adm.usersFound', { count: filteredUsers.length })}
           </div>
         </div>
       </div>
@@ -235,28 +247,30 @@ export const UserManagement: React.FC = () => {
                     <h3 className="font-semibold text-color_text">{user.name}</h3>
                     {user.role === 'ADMIN' && (
                       <span className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
-                        Admin
+                        {t('adm.adminBadge')}
                       </span>
                     )}
                     {user.isBanned && (
                       <span className="px-2 py-1 text-xs bg-red-100 text-red-800 rounded-full">
-                        Banned
+                        {t('adm.bannedBadge')}
                       </span>
                     )}
                   </div>
                   
                   <p className="text-sm text-color_text_sec">{user.email}</p>
                   <p className="text-xs text-color_text_sec">
-                    @{user.username} • Joined {formatDistanceToNow(new Date(user.createdAt), { 
-                      addSuffix: true, 
-                      locale: enUS 
+                    @{user.username} • {t('adm.joined', {
+                      when: formatDistanceToNow(new Date(user.createdAt), {
+                        addSuffix: true,
+                        locale: DATE_FNS_LOCALES[locale]
+                      })
                     })}
                   </p>
                   
                   {/* User activity counts */}
                   <div className="flex items-center gap-4 mt-2 text-xs text-color_text_sec">
-                    <span>{user._count.reviews} reviews</span>
-                    <span>{user._count.gameStatus} games</span>
+                    <span>{t('adm.reviewsCount', { count: user._count.reviews })}</span>
+                    <span>{t('adm.gamesCount', { count: user._count.gameStatus })}</span>
                   </div>
                 </div>
               </div>
@@ -271,14 +285,14 @@ export const UserManagement: React.FC = () => {
                     }}
                     className="px-3 py-1 text-xs bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
                   >
-                    Ban User
+                    {t('adm.banUser')}
                   </button>
                 ) : (
                   <button
                     onClick={() => handleUnbanUser(user.id)}
                     className="px-3 py-1 text-xs bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
                   >
-                    Unban User
+                    {t('adm.unbanUser')}
                   </button>
                 )}
               </div>
@@ -298,9 +312,9 @@ export const UserManagement: React.FC = () => {
                 </svg>
               </div>
               <div>
-                <h3 className="font-bold text-color_text text-lg">Ban User</h3>
+                <h3 className="font-bold text-color_text text-lg">{t('adm.banTitle')}</h3>
                 <p className="text-color_text_sec text-sm">
-                  This will ban {selectedUser.name} permanently
+                  {t('adm.banWillBan', { name: selectedUser.name })}
                 </p>
               </div>
             </div>
@@ -308,12 +322,12 @@ export const UserManagement: React.FC = () => {
             {/* Ban reason input */}
             <div className="mb-4">
               <label className="block text-sm font-medium text-color_text mb-2">
-                Ban Reason:
+                {t('adm.banReasonLabel')}
               </label>
               <textarea
                 value={banReason}
                 onChange={(e) => setBanReason(e.target.value)}
-                placeholder="Enter the reason for banning this user..."
+                placeholder={t('adm.banReasonPlaceholder')}
                 className="w-full px-3 py-2 border border-border_detail rounded-lg bg-color_main text-color_text placeholder-color_text_sec resize-none"
                 rows={3}
               />
@@ -329,14 +343,14 @@ export const UserManagement: React.FC = () => {
                 }}
                 className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 onClick={handleBanUser}
                 disabled={!banReason.trim() || isBanning}
                 className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isBanning ? 'Banning...' : 'Ban User'}
+                {isBanning ? t('adm.banning') : t('adm.banUser')}
               </button>
             </div>
           </div>
