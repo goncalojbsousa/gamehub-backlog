@@ -7,6 +7,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { getUserRole } from '@/src/lib/auth/getUserRoleServerAction';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { auth } from '@/src/lib/auth/authConfig';
+import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
 const prisma = new PrismaClient();
 
@@ -15,13 +16,13 @@ export async function DELETE(request: Request) {
     // Get session for admin email
     const session = await auth();
     if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
     }
 
     // Get user ID from session
     const userId = await getUserId();
     if (!userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
     }
 
     // Get user role for admin verification
@@ -59,7 +60,7 @@ export async function DELETE(request: Request) {
       });
 
       if (!existingReview) {
-        return NextResponse.json({ error: 'Review not found' }, { status: 404 });
+        return NextResponse.json({ error: 'Review not found', code: ERROR_KEYS.REVIEW_NOT_FOUND }, { status: 404 });
       }
     }
 
@@ -74,7 +75,7 @@ export async function DELETE(request: Request) {
         body = await request.json();
         reviewId = body.reviewId;
       } catch (error) {
-        return NextResponse.json({ error: 'Invalid JSON in request body' }, { status: 400 });
+        return NextResponse.json({ error: 'Invalid JSON in request body', code: ERROR_KEYS.JSON_BODY }, { status: 400 });
       }
       
       if (!reviewId) {
@@ -94,7 +95,7 @@ export async function DELETE(request: Request) {
       });
       
       if (!reviewToDelete) {
-        return NextResponse.json({ error: 'Review not found' }, { status: 404 });
+        return NextResponse.json({ error: 'Review not found', code: ERROR_KEYS.REVIEW_NOT_FOUND }, { status: 404 });
       }
       
       await prisma.review.delete({

@@ -11,6 +11,7 @@ import { useUser } from "@/src/context/userContext";
 import { validateUsername, sanitizeUsername } from "@/src/utils/validationUtils";
 import type { UsernameValidationResult } from "@/src/utils/validationUtils";
 import { useLanguage } from "@/src/context/languageContext";
+import { apiErrorMessage } from "@/src/constants/errorCodes";
 
 interface ProfileFormData {
   name: string;
@@ -224,7 +225,7 @@ export default function ProfileSettings() {
           window.location.reload();
         }
       } else {
-        setMessage({ type: 'error', text: data.message || t('settings.updateFailed') });
+        setMessage({ type: 'error', text: apiErrorMessage(data, t, 'settings.updateFailed') });
       }
     } catch (error) {
       console.error('Error updating profile:', error);

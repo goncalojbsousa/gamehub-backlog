@@ -3,6 +3,7 @@ import { PrismaClient } from '@prisma/client';
 import { auth } from '@/src/lib/auth/authConfig';
 import { z } from 'zod';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
+import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
 const prisma = new PrismaClient();
 
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
     const session = await auth();
     
     if (!session?.user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
     }
 
     // Check if user is admin
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
     });
 
     if (!user || user.role !== 'ADMIN') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden', code: ERROR_KEYS.FORBIDDEN }, { status: 403 });
     }
 
     const body = await request.json();
@@ -38,11 +39,11 @@ export async function POST(request: Request) {
     });
 
     if (!targetUser) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
+      return NextResponse.json({ error: 'User not found', code: ERROR_KEYS.USER_NOT_FOUND }, { status: 404 });
     }
 
     if (!targetUser.isBanned) {
-      return NextResponse.json({ error: 'User is not banned' }, { status: 400 });
+      return NextResponse.json({ error: 'User is not banned', code: ERROR_KEYS.UNBAN_NOT_BANNED }, { status: 400 });
     }
 
     // Unban the user
@@ -75,6 +76,6 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error('Error unbanning user:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error', code: ERROR_KEYS.GENERIC }, { status: 500 });
   }
 } 

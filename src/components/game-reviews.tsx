@@ -6,6 +6,7 @@ import { ReviewCard } from "@/src/components/review-card";
 import { ReviewForm } from "@/src/components/review-form";
 import { useSession } from "next-auth/react";
 import { useLanguage } from "@/src/context/languageContext";
+import { apiErrorMessage } from "@/src/constants/errorCodes";
 
 interface GameReviewsProps {
   gameId: number;
@@ -100,7 +101,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setError(null);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || t('reviews.errorCreating'));
+        setError(apiErrorMessage(errorData, t, 'reviews.errorCreating'));
       }
     } catch (error) {
       setError(t('reviews.errorCreating'));
@@ -134,7 +135,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setError(null);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || t('reviews.errorUpdating'));
+        setError(apiErrorMessage(errorData, t, 'reviews.errorUpdating'));
       }
     } catch (error) {
       setError(t('reviews.errorUpdating'));
@@ -170,7 +171,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setIsEditing(false);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || t('reviews.errorDeleting'));
+        setError(apiErrorMessage(errorData, t, 'reviews.errorDeleting'));
       }
     } catch (error) {
       setError(t('reviews.errorDeleting'));

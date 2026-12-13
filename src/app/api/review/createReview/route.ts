@@ -5,6 +5,7 @@ import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
+import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
 
 // Initialize Prisma client for database operations
 const prisma = new PrismaClient();
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
     // Verify user authentication and get user ID
     const userId = await getUserId();
     if (!userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
     }
 
     // Parse and validate request body
@@ -43,7 +44,8 @@ export async function POST(request: Request) {
       const validation = validateReviewContent(validatedData.content);
       if (!validation.isValid) {
         return NextResponse.json({ 
-          error: 'Invalid review content', 
+          error: 'Invalid review content',
+          code: ERROR_KEYS[reviewContentErrorCode(validation.errors)],
           details: validation.errors 
         }, { status: 400 });
       }
@@ -62,7 +64,7 @@ export async function POST(request: Request) {
     });
 
     if (existingReview) {
-      return NextResponse.json({ error: 'User already has a review for this game' }, { status: 409 });
+      return NextResponse.json({ error: 'User already has a review for this game', code: ERROR_KEYS.REVIEW_EXISTS }, { status: 409 });
     }
 
     // Create the new review in the database
@@ -90,12 +92,12 @@ export async function POST(request: Request) {
   } catch (error) {
     // Handle validation errors from Zod
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.issues }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid request data', code: ERROR_KEYS.VALIDATION, details: error.issues }, { status: 400 });
     }
     
     // Handle unexpected errors
     console.error('Error creating review:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error', code: ERROR_KEYS.GENERIC }, { status: 500 });
   } finally {
     // Ensure database connection is properly closed
     await prisma.$disconnect();

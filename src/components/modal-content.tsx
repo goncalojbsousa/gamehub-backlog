@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { GAME_STATUSES, gameStatusLabel } from '@/src/constants/gameStatus';
 import Modal from '@/src/components/modal';
 import { StatusIcon } from '@/src/components/svg/status';
 import { GameControlerIcon } from '@/src/components/svg/game-controler';
@@ -155,10 +156,10 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {/* Status option buttons */}
-                            {['Played', 'Playing', 'Dropped', 'Plan to play'].map(option => (
+                            {GAME_STATUSES.map(option => (
                                 <SelectionButton
                                     key={option}
-                                    text={option}
+                                    text={gameStatusLabel(option, t)}
                                     isSelected={selectedOption === option}
                                     onClick={() => handleOptionClick(option)}
                                 />

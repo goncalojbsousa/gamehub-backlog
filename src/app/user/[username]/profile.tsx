@@ -20,6 +20,7 @@ import { isGoogleImage } from "@/src/utils/imageUtils";
 import type { UserReview } from "@/src/lib/getUserReviews";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
+import { GAME_STATUSES, gameStatusLabel } from "@/src/constants/gameStatus";
 
 interface UserProps {
     userId: string;
@@ -189,24 +190,11 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         game.gameDetails.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    const categories = ['Played', 'Playing', 'Plan to play', 'Dropped'];
+    const categories = GAME_STATUSES;
 
     // Maps the stored (English) status value to a translated label, keeping the
     // database contract untouched while the UI follows the selected language.
-    const statusLabel = (status: string) => {
-        switch (status) {
-            case 'Played':
-                return t('status.played');
-            case 'Playing':
-                return t('status.playing');
-            case 'Plan to play':
-                return t('status.planToPlay');
-            case 'Dropped':
-                return t('status.dropped');
-            default:
-                return status;
-        }
-    };
+    const statusLabel = (status: string) => gameStatusLabel(status, t);
 
     // Background style similar to home page
     const mainStyle = {

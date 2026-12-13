@@ -8,6 +8,7 @@ import {
   fr as dfFr, ptBR as dfPt, ru as dfRu, ja as dfJa, ko as dfKo, it as dfIt,
 } from 'date-fns/locale';
 import { useLanguage } from '@/src/context/languageContext';
+import { apiErrorMessage } from '@/src/constants/errorCodes';
 
 /** Maps an app locale onto the matching date-fns locale for relative timestamps. */
 const DATE_FNS_LOCALES = {
@@ -108,7 +109,7 @@ export const UserManagement: React.FC = () => {
         setBanReason('');
         fetchUsers(); // Refresh the list
       } else {
-        alert(result.error || t('adm.banError'));
+        alert(apiErrorMessage(result, t, 'adm.banError'));
       }
     } catch (error) {
       console.error('Error banning user:', error);
@@ -139,7 +140,7 @@ export const UserManagement: React.FC = () => {
       if (result.success) {
         fetchUsers(); // Refresh the list
       } else {
-        alert(result.error || t('adm.unbanError'));
+        alert(apiErrorMessage(result, t, 'adm.unbanError'));
       }
     } catch (error) {
       console.error('Error unbanning user:', error);

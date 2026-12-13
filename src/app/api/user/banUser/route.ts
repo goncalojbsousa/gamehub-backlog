@@ -3,6 +3,7 @@ import { auth } from '@/src/lib/auth/authConfig';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
+import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
 // Initialize Prisma client for database operations
 const prisma = new PrismaClient();
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     const session = await auth();
     
     if (!session?.user?.email) {
-      return NextResponse.json({ success: false, error: 'Not authenticated' }, { status: 401 });
+      return NextResponse.json({ success: false, error: 'Not authenticated', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
     }
 
     // Parse and validate request body
@@ -45,7 +46,7 @@ export async function POST(request: Request) {
     });
 
     if (!adminUser || adminUser.role !== 'ADMIN') {
-      return NextResponse.json({ success: false, error: 'Unauthorized: Admin access required' }, { status: 403 });
+      return NextResponse.json({ success: false, error: 'Unauthorized: Admin access required', code: ERROR_KEYS.FORBIDDEN }, { status: 403 });
     }
 
     // Verify target user exists and get their current status
@@ -55,18 +56,18 @@ export async function POST(request: Request) {
     });
 
     if (!targetUser) {
-      return NextResponse.json({ success: false, error: 'User not found' }, { status: 404 });
+      return NextResponse.json({ success: false, error: 'User not found', code: ERROR_KEYS.USER_NOT_FOUND }, { status: 404 });
     }
 
     // Prevent banning other administrators
     // Admins cannot ban other admins for security reasons
     if (targetUser.role === 'ADMIN') {
-      return NextResponse.json({ success: false, error: 'Cannot ban admin users' }, { status: 400 });
+      return NextResponse.json({ success: false, error: 'Cannot ban admin users', code: ERROR_KEYS.BAN_ADMIN }, { status: 400 });
     }
 
     // Prevent banning already banned users
     if (targetUser.isBanned) {
-      return NextResponse.json({ success: false, error: 'User is already banned' }, { status: 400 });
+      return NextResponse.json({ success: false, error: 'User is already banned', code: ERROR_KEYS.BAN_ALREADY }, { status: 400 });
     }
 
     // Execute ban operation in a database transaction
@@ -110,12 +111,12 @@ export async function POST(request: Request) {
   } catch (error) {
     // Handle validation errors from Zod
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ success: false, error: 'Invalid input data' }, { status: 400 });
+      return NextResponse.json({ success: false, error: 'Invalid input data', code: ERROR_KEYS.VALIDATION }, { status: 400 });
     }
     
     // Handle unexpected errors
     console.error('Error banning user:', error);
-    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ success: false, error: 'Internal server error', code: ERROR_KEYS.GENERIC }, { status: 500 });
   } finally {
     // Ensure database connection is properly closed
     await prisma.$disconnect();
