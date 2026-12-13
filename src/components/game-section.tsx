@@ -2,6 +2,7 @@ import React from 'react';
 import { GameCard } from '@/src/components/game-card';
 import { GameCardSkeleton } from '@/src/components/skeleton';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
+import { useLanguage } from '@/src/context/languageContext';
 
 interface GameSectionProps {
   title: string;
@@ -12,6 +13,7 @@ interface GameSectionProps {
 }
 
 const GameSection: React.FC<GameSectionProps> = ({ title, games, coverImageUrl, className, isLoading = false }) => {
+  const { t } = useLanguage();
   // Get game IDs for status tracking
   const gameIds = games.map(game => game.id);
   
@@ -65,7 +67,7 @@ const GameSection: React.FC<GameSectionProps> = ({ title, games, coverImageUrl, 
         ) : (
           <div className="col-span-full flex justify-center items-center py-12">
             <div className="flex flex-col items-center gap-4">
-              <p className="text-color_text_sec">No games found</p>
+              <p className="text-color_text_sec">{t('games.none')}</p>
             </div>
           </div>
         )}
