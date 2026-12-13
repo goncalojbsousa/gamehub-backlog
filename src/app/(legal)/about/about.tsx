@@ -1,3 +1,5 @@
+'use client';
+
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Logo } from "@/src/components/svg/logo";
