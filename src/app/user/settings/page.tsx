@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link';
+import { STEAM_AUTH_ENABLED } from "@/src/constants/authFeatures";
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { useState, useEffect } from "react";
@@ -425,7 +426,7 @@ export default function ProfileSettings() {
                   </div>
 
                   {/* Steam Linking */}
-                  {!isSteamEmail && (
+                  {STEAM_AUTH_ENABLED && !isSteamEmail && (
                     <div>
                       <div className="flex items-center justify-between p-4 bg-color_main rounded-lg border border-border_detail">
                         <div>
