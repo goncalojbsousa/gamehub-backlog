@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { PrismaClient } from '@prisma/client';
 import { auth } from '@/src/lib/auth/authConfig';
 import { AdminDashboard } from '@/src/components/admin/admin-dashboard';
+import { AdminPageHeader } from '@/src/components/admin/admin-page-header';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { logAdminAction, AdminActions } from '@/src/utils/adminLogger';
@@ -47,12 +48,7 @@ export default async function AdminPage() {
       
       <div className="container mx-auto px-4 lg:px-8 py-8">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-8">
-            <h1 className="text-4xl font-bold text-color_text mb-2">Admin Dashboard</h1>
-            <p className="text-color_text_sec">
-              Manage users, reviews, and system settings
-            </p>
-          </div>
+          <AdminPageHeader />
           
           <AdminDashboard />
         </div>
