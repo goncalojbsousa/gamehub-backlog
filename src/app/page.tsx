@@ -1,5 +1,3 @@
-'use server';
-
 import { fetchGamesList } from "@/src/services/igdbServices/getGames";
 import HomePage from "@/src/app/home";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
