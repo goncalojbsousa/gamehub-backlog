@@ -93,15 +93,15 @@ export const SignInPage: React.FC = () => {
                                             <div className="grid grid-cols-1 gap-4 text-left">
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-2 h-2 bg-color_accent rounded-full"></div>
-                                                    <span className="text-color_text_sec text-sm">Track your gaming progress</span>
+                                                    <span className="text-color_text_sec text-sm">{t('signIn.featureProgress')}</span>
                                                 </div>
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-2 h-2 bg-color_accent rounded-full"></div>
-                                                    <span className="text-color_text_sec text-sm">Discover new games</span>
+                                                    <span className="text-color_text_sec text-sm">{t('signIn.featureDiscover')}</span>
                                                 </div>
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-2 h-2 bg-color_accent rounded-full"></div>
-                                                    <span className="text-color_text_sec text-sm">Share your gaming journey</span>
+                                                    <span className="text-color_text_sec text-sm">{t('signIn.featureShare')}</span>
                                                 </div>
                                             </div>
                                         </div>

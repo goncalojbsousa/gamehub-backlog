@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FaGamepad, FaChartLine, FaSearch, FaDollarSign, FaUsers, FaRocket, FaStar } from 'react-icons/fa';
 import { SignInButton } from "@/src/components/sign-in-button";
 import { Logo } from "./svg/logo";
+import { useLanguage } from "@/src/context/languageContext";
 
 /**
  * IntroductionSection component - Landing page hero section
@@ -11,43 +12,45 @@ import { Logo } from "./svg/logo";
  * @returns JSX element representing the complete introduction section
  */
 export default function IntroductionSection() {
+  const { t } = useLanguage();
+
   // Feature definitions for the platform capabilities
   // Each feature includes an icon, title, description, and color theme
   const features = [
-    { 
-      icon: <FaGamepad className="text-2xl" />, 
-      title: "Manage Your Backlog",
-      text: "Organize your ever-growing collection of games with ease",
+    {
+      icon: <FaGamepad className="text-2xl" />,
+      title: t('intro.f1Title'),
+      text: t('intro.f1Text'),
       color: "bg-blue-500"
     },
-    { 
-      icon: <FaChartLine className="text-2xl" />, 
-      title: "Track Progress",
-      text: "Monitor your gaming journey and completion status",
+    {
+      icon: <FaChartLine className="text-2xl" />,
+      title: t('intro.f2Title'),
+      text: t('intro.f2Text'),
       color: "bg-green-500"
     },
-    { 
-      icon: <FaSearch className="text-2xl" />, 
-      title: "Discover Games",
-      text: "Find your next favorite game from our extensive database",
+    {
+      icon: <FaSearch className="text-2xl" />,
+      title: t('intro.f3Title'),
+      text: t('intro.f3Text'),
       color: "bg-orange-500"
     },
-    { 
-      icon: <FaDollarSign className="text-2xl" />, 
-      title: "Compare Prices",
-      text: "Get the best deals and track price history",
+    {
+      icon: <FaDollarSign className="text-2xl" />,
+      title: t('intro.f4Title'),
+      text: t('intro.f4Text'),
       color: "bg-yellow-500"
     },
-    { 
-      icon: <FaUsers className="text-2xl" />, 
-      title: "Connect with Players",
-      text: "Share your gaming experiences with the community",
+    {
+      icon: <FaUsers className="text-2xl" />,
+      title: t('intro.f5Title'),
+      text: t('intro.f5Text'),
       color: "bg-purple-500"
     },
-    { 
-      icon: <FaStar className="text-2xl" />, 
-      title: "Game Reviews",
-      text: "Read and write reviews to help other gamers decide",
+    {
+      icon: <FaStar className="text-2xl" />,
+      title: t('intro.f6Title'),
+      text: t('intro.f6Text'),
       color: "bg-indigo-500"
     },
   ];
@@ -68,12 +71,12 @@ export default function IntroductionSection() {
           
           {/* Main title */}
           <h1 className="text-5xl lg:text-6xl font-bold mb-6 text-color_text">
-            GameHub Backlog
+            {t('home.title')}
           </h1>
           
           {/* Value proposition subtitle */}
           <p className="text-xl lg:text-2xl text-color_text_sec mb-8 max-w-4xl mx-auto leading-relaxed">
-            Your ultimate companion for managing your gaming library. Organize, track, and discover - all in one place!
+            {t('intro.subtitle')}
           </p>
           
           {/* Call-to-action buttons and social proof */}
@@ -83,7 +86,7 @@ export default function IntroductionSection() {
             {/* Social proof indicator */}
             <div className="flex items-center gap-2 text-color_text_sec">
               <FaRocket className="text-color_accent" />
-              <span className="text-sm">Join thousands of gamers</span>
+              <span className="text-sm">{t('intro.joinGamers')}</span>
             </div>
           </div>
         </div>
@@ -122,17 +125,17 @@ export default function IntroductionSection() {
             {/* Games database size */}
             <div className="space-y-2">
               <div className="text-3xl font-bold text-color_reverse_sec">300K+</div>
-              <div className="text-color_text_sec">Games in Database</div>
+              <div className="text-color_text_sec">{t('intro.gamesInDatabase')}</div>
             </div>
             {/* Service availability */}
             <div className="space-y-2">
               <div className="text-3xl font-bold text-color_reverse_sec">24/7</div>
-              <div className="text-color_text_sec">Price Monitoring</div>
+              <div className="text-color_text_sec">{t('intro.priceMonitoring')}</div>
             </div>
             {/* Pricing model */}
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-color_reverse_sec">Free</div>
-              <div className="text-color_text_sec">Forever</div>
+              <div className="text-3xl font-bold text-color_reverse_sec">{t('intro.free')}</div>
+              <div className="text-color_text_sec">{t('intro.forever')}</div>
             </div>
           </div>
         </div>

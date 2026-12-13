@@ -5,6 +5,7 @@ import { getCoverImageUrl } from "@/src/utils/utils";
 import { Footer } from "@/src/components/footer";
 import GameSection from "@/src/components/game-section";
 import IntroductionSection from "../components/introduction-section";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface HomePageProps {
   gamesPopularYear: Game[];
@@ -23,6 +24,7 @@ export default function HomePage({
   isAuthenticated,
   gamesUnavailable = false
 }: HomePageProps) {
+  const { t } = useLanguage();
 
   const mainStyle = {
     backgroundImage: `
@@ -58,10 +60,9 @@ export default function HomePage({
               role="status"
               className="mb-8 rounded-xl border border-border_detail bg-color_sec px-5 py-4 text-color_text"
             >
-              <p className="font-semibold">Game catalog is temporarily unavailable</p>
+              <p className="font-semibold">{t('home.unavailableTitle')}</p>
               <p className="text-sm text-color_text_sec mt-1">
-                We couldn&apos;t reach the game data provider. The rest of the site works normally
-                — please try again in a few minutes.
+                {t('home.unavailableText')}
               </p>
             </div>
           )}
@@ -69,7 +70,7 @@ export default function HomePage({
           {/* Popular Games Section */}
           <div className="mb-16 animate-on-load animate-slide-in-up">
             <GameSection
-              title="🔥 Trending Now"
+              title={t('home.trending')}
               games={gamesPopular}
               coverImageUrl={getCoverImageUrl(`https://${gamesPopular[0]?.screenshots?.[0]?.url ?? ''}`)}
               isLoading={!gamesUnavailable && gamesPopular.length === 0}
@@ -79,7 +80,7 @@ export default function HomePage({
           {/* Popular Games of 2024 Section */}
           <div className="mb-16 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.2s' }}>
             <GameSection
-              title="🏆 Best of 2024"
+              title={t('home.bestOf2024')}
               games={gamesPopularYear}
               coverImageUrl={getCoverImageUrl(`https://${gamesPopularYear[0]?.screenshots?.[0]?.url ?? ''}`)}
               isLoading={!gamesUnavailable && gamesPopularYear.length === 0}
@@ -89,7 +90,7 @@ export default function HomePage({
           {/* Recent Games Section */}
           <div className="mb-16 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.4s' }}>
             <GameSection
-              title="🆕 Recently Released"
+              title={t('home.recentlyReleased')}
               games={gamesRecent}
               coverImageUrl={getCoverImageUrl(`https://${gamesRecent[0]?.screenshots?.[0]?.url || ''}`)}
               isLoading={!gamesUnavailable && gamesRecent.length === 0}
@@ -99,7 +100,7 @@ export default function HomePage({
           {/* Upcoming Games Section */}
           <div className="mb-16 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.6s' }}>
             <GameSection
-              title="🚀 Coming Soon"
+              title={t('home.comingSoon')}
               games={gamesUpcoming}
               coverImageUrl={getCoverImageUrl(`https://${gamesUpcoming[0]?.screenshots?.[0]?.url ?? ''}`)}
               isLoading={!gamesUnavailable && gamesUpcoming.length === 0}
