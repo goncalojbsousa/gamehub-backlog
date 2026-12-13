@@ -1,5 +1,7 @@
 import { fetchGamesBySearchFilter } from "@/src/services/igdbServices/searchGamesFilters";
 import { SearchPage } from "@/src/app/search/search";
+import { localeFromCookie } from "@/src/lib/localeFromCookie";
+import { translations } from "@/src/constants/translations";
 
 interface SearchProps {
     searchParams: Promise<{
@@ -14,9 +16,11 @@ interface SearchProps {
 
 export async function generateMetadata({ searchParams }: SearchProps) {
     const params = await searchParams;
-    const term = params.term || "Search";
+    const t = translations[await localeFromCookie()];
+    const term = params.term || t["nav.search"];
     return {
         title: `${term} | GameHub`,
+        description: t["meta.description"],
     };
 }
 

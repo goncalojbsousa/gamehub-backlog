@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
+import { formatPrice } from "@/src/utils/utils";
 
 interface GameInfoProps {
     game: Game;
@@ -12,7 +13,7 @@ interface GameInfoProps {
 
 export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
     const [showAllDeals, setShowAllDeals] = useState(false);
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     
     // Collect all related game IDs
     const relatedGameIds = [
@@ -92,7 +93,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                                         className="flex-shrink-0 bg-color_reverse_sec hover:bg-color_reverse px-4 py-2 rounded-lg transition-all duration-200 transform hover:scale-105"
                                     >
                                         <span className="text-color_main font-bold text-lg">
-                                            ${deal.salePrice}
+                                            {formatPrice(deal.salePrice, locale)}
                                         </span>
                                     </Link>
                                 </div>

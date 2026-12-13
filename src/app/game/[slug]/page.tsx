@@ -6,6 +6,8 @@ import { cache } from 'react';
 import { GamePage } from "./game";
 import { getUserId } from "@/src/lib/auth/getUserIdServerAction";
 import GameNotFound from "@/src/components/game-not-found";
+import { localeFromCookie } from "@/src/lib/localeFromCookie";
+import { translations } from "@/src/constants/translations";
 
 // USE CACHE TO REQUEST IGDB ONLY 1 TIME
 const getGameData = cache(async (slug: string) => {
@@ -38,8 +40,12 @@ async function getGameStatus(gameId: number) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const game = await getGameData(slug);
+    // The tab title is server-rendered, so it follows the cookie rather than
+    // the in-page switcher. The game name itself stays exactly as IGDB gives it.
+    const t = translations[await localeFromCookie()];
     return {
-        title: `${game?.name || 'Game'} | GameHub`,
+        title: `${game?.name || t["game.unknownName"]} | GameHub`,
+        description: t["meta.description"],
     };
 }
 

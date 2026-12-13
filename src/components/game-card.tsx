@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { RatingCircle } from "@/src/components/rating-circle";
-import { getCoverImageUrl } from "@/src/utils/utils";
+import { getCoverImageUrl, formatPrice } from "@/src/utils/utils";
 import { useState, useEffect } from "react";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
@@ -218,7 +218,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                     {game.price && (
                         <div className="bg-gradient-to-r from-color_reverse_sec to-color_reverse_sec/90 px-3 py-1.5 rounded-lg flex items-center justify-center min-w-[60px] shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 border border-border_detail/20">
                         <span className="text-sm font-bold bg-gradient-to-r from-color_main to-color_main/80 bg-clip-text text-transparent">
-                            ${game.price}
+                            {formatPrice(game.price, locale)}
                         </span>
                     </div>
                     )}

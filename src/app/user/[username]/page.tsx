@@ -9,6 +9,8 @@ import { checkCanViewProfile } from "@/src/lib/auth/checkCanViewProfileServerAct
 import { PrivateProfilePage } from "@/src/components/private-profile-page";
 import { AdminProfileIndicator } from "@/src/components/admin-profile-indicator";
 import { ProfileLoadError } from "@/src/components/profile-load-error";
+import { localeFromCookie } from "@/src/lib/localeFromCookie";
+import { translations } from "@/src/constants/translations";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -22,8 +24,10 @@ const getUserDataServer = (async (username: string) => {
 export async function generateMetadata({ params }: { params: Promise<{ username: string }> }): Promise<Metadata> {
   const { username } = await params;
   const userData = await getUserDataServer(username);
+  const t = translations[await localeFromCookie()];
   return {
-    title: `${userData?.name || 'Name'} | GameHub`,
+    title: `${userData?.name || t["nav.profile"]} | GameHub`,
+    description: t["meta.description"],
   };
 }
 
