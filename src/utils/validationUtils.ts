@@ -4,13 +4,19 @@
  * Ensures data integrity and security across the application
  */
 
+import type { TranslationKey } from '@/src/constants/translations';
+
 /**
  * Interface defining the result of username validation
  * Contains validation status and optional error message
  */
 export interface UsernameValidationResult {
   isValid: boolean;    // Whether the username passes all validation rules
-  error?: string;      // Error message if validation fails
+  /**
+   * Translation key for the failure reason. Callers render it with `t()`;
+   * keeping keys here (instead of sentences) keeps this module UI-agnostic.
+   */
+  errorKey?: TranslationKey;
 }
 
 /**
@@ -26,7 +32,7 @@ export const validateUsername = (username: string): UsernameValidationResult => 
   if (!username || username.trim() === '') {
     return {
       isValid: false,
-      error: 'Username is required'
+      errorKey: 'settings.usernameRequired'
     };
   }
 
@@ -34,7 +40,7 @@ export const validateUsername = (username: string): UsernameValidationResult => 
   if (username.length < 3) {
     return {
       isValid: false,
-      error: 'Username must be at least 3 characters long'
+      errorKey: 'settings.usernameTooShort'
     };
   }
 
@@ -42,7 +48,7 @@ export const validateUsername = (username: string): UsernameValidationResult => 
   if (username.length > 255) {
     return {
       isValid: false,
-      error: 'Username must be less than 255 characters'
+      errorKey: 'settings.usernameTooLong'
     };
   }
 
@@ -52,7 +58,7 @@ export const validateUsername = (username: string): UsernameValidationResult => 
   if (!validPattern.test(username)) {
     return {
       isValid: false,
-      error: 'Username can only contain letters, numbers, underscores (_), and hyphens (-). No spaces allowed.'
+      errorKey: 'settings.usernameCharset'
     };
   }
 
@@ -61,7 +67,7 @@ export const validateUsername = (username: string): UsernameValidationResult => 
   if (!/^[a-zA-Z0-9]/.test(username)) {
     return {
       isValid: false,
-      error: 'Username must start with a letter or number'
+      errorKey: 'settings.usernameStart'
     };
   }
 
@@ -70,7 +76,7 @@ export const validateUsername = (username: string): UsernameValidationResult => 
   if (!/[a-zA-Z0-9]$/.test(username)) {
     return {
       isValid: false,
-      error: 'Username must end with a letter or number'
+      errorKey: 'settings.usernameEnd'
     };
   }
 

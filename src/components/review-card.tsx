@@ -57,8 +57,8 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
   const canSeeRealName = isOwnReview || userRole === 'ADMIN';
   
   const displayName = (isPrivateProfile && !canSeeRealName)
-    ? "Utilizador Anónimo" 
-    : (review.user.username || review.user.name || "Utilizador");
+    ? t('review.anonymousUser')
+    : (review.user.username || review.user.name || t('review.unknownUser'));
   
   const userImage = (isPrivateProfile && !canSeeRealName)
     ? "/placeholder-user.webp" 
@@ -156,17 +156,17 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       });
       const data = await res.json();
       if (!res.ok) {
-        setReportError(data?.error || 'Failed to submit report');
+        setReportError(data?.error || t('review.reportSubmitFailed'));
         return;
       }
       setReportSuccess(true);
       setReportError(null);
       setReportReason("");
       setShowReportModal(false);
-      setToast({ message: 'Report submitted. Thank you for helping keep the community safe.', type: 'success' });
+      setToast({ message: t('review.reportSubmitSuccess'), type: 'success' });
     } catch (e) {
       console.error('Error submitting report:', e);
-      setReportError('Error submitting report');
+      setReportError(t('review.reportSubmitError'));
     } finally {
       setIsReporting(false);
     }
@@ -266,12 +266,12 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                       {displayName}
                       {isOwnReview && (
                         <span className="ml-2 text-xs bg-color_reverse_sec text-color_main px-2 py-1 rounded-full">
-                          You
+                          {t('review.you')}
                         </span>
                       )}
                       {isPrivateProfile && userRole === 'ADMIN' && !isOwnReview && (
                         <span className="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
-                          Admin View
+                          {t('review.adminView')}
                         </span>
                       )}
                     </h4>
@@ -282,12 +282,12 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                       {displayName}
                       {isOwnReview && (
                         <span className="ml-2 text-xs bg-color_reverse_sec text-color_main px-2 py-1 rounded-full">
-                          You
+                          {t('review.you')}
                         </span>
                       )}
                       {isPrivateProfile && userRole === 'ADMIN' && !isOwnReview && (
                         <span className="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
-                          Admin View
+                          {t('review.adminView')}
                         </span>
                       )}
                     </h4>
@@ -586,7 +586,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                 className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
                 disabled={isBanning}
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 onClick={handleConfirmBan}

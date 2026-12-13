@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 
 interface RatingCircleProps {
   score: number;
@@ -17,6 +20,7 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
   animated = true,
   className = ''
 }) => {
+  const { t } = useLanguage();
   const [animatedScore, setAnimatedScore] = useState(0);
   const normalizedScore = Math.min(100, Math.max(0, score));
   const radius = (size - strokeWidth) / 2;
@@ -54,12 +58,13 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
     return '#EF4444'; // Vermelho para ruim
   };
 
+  // Score bands stay numeric; only the label is translated.
   const getScoreLabel = (score: number) => {
-    if (score >= 90) return 'Excelente';
-    if (score >= 80) return 'Muito Bom';
-    if (score >= 70) return 'Bom';
-    if (score >= 60) return 'Regular';
-    return 'Ruim';
+    if (score >= 90) return t('rating.excellent');
+    if (score >= 80) return t('rating.veryGood');
+    if (score >= 70) return t('rating.good');
+    if (score >= 60) return t('rating.regular');
+    return t('rating.bad');
   };
 
   const getGradientColors = (score: number) => {

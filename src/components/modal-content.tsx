@@ -82,7 +82,7 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
     const handleUpdate = async () => {
         // Validate that status is selected
         if (!selectedOption) {
-            setNotification({ message: 'Please select a status', type: 'error' });
+            setNotification({ message: t('modal.selectStatus'), type: 'error' });
             return;
         }
 

@@ -2,11 +2,12 @@
  * Converts Unix timestamp to a human-readable date string
  * Transforms Unix timestamp (seconds since epoch) to localized date format
  * @param unixTimestamp - Unix timestamp number (seconds since epoch)
- * @returns Localized date string in Brazilian Portuguese format
+ * @param locale - BCP-47 tag for the date format (defaults to pt-BR)
+ * @returns Localized date string
  */
-export const convertUnixToDate = (unixTimestamp: number): string => {
+export const convertUnixToDate = (unixTimestamp: number, locale = 'pt-BR'): string => {
     const date = new Date(unixTimestamp * 1000);
-    return date.toLocaleDateString('pt-BR');
+    return date.toLocaleDateString(locale);
 };
 
 /**
