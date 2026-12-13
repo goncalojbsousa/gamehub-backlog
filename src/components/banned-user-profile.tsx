@@ -5,6 +5,7 @@ import { Navbar } from "@/src/components/navbar/navbar";
 import Image from "next/image";
 import { useState } from "react";
 import { isGoogleImage } from "@/src/utils/imageUtils";
+import { useLanguage } from "@/src/context/languageContext";
 
 /**
  * Props interface for the BannedUserProfile component
@@ -34,6 +35,7 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
   userName, 
   joinDate 
 }) => {
+  const { t, locale } = useLanguage();
   const [imageError, setImageError] = useState(false);
   
   const validUserImage = !imageError ? (userImage || "/placeholder-user.webp") : "/placeholder-user.webp";
@@ -43,15 +45,15 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
     try {
       const dateObj = typeof date === 'string' ? new Date(date) : date;
       if (isNaN(dateObj.getTime())) {
-        return 'Unknown';
+        return t('profile.unknown');
       }
-      return dateObj.toLocaleDateString('en-US', { 
-        year: 'numeric', 
-        month: 'long' 
+      return dateObj.toLocaleDateString(locale, {
+        year: 'numeric',
+        month: 'long'
       });
     } catch (error) {
       console.error('Error formatting date:', error);
-      return 'Unknown';
+      return t('profile.unknown');
     }
   };
 
@@ -105,7 +107,7 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
                       </h1>
                       <p className="text-lg text-color_text_sec mb-2">@{userName}</p>
                       <p className="text-sm text-color_text_sec">
-                        Member since {formatJoinDate(joinDate)}
+                        {t('profile.memberSince', { date: formatJoinDate(joinDate) })}
                       </p>
                     </div>
                   </div>
@@ -121,12 +123,12 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
           <div className="max-w-2xl mx-auto text-center">
             <div className="bg-red-100 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-8 shadow-lg animate-slide-in-up">
               <div className="text-5xl mb-4">🚫</div>
-              <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-2">Account Suspended</h2>
+              <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-2">{t('banned.title')}</h2>
               <p className="text-color_text_sec mb-4">
-                This account has been suspended and is no longer accessible.
+                {t('banned.text')}
               </p>
               <p className="text-sm text-color_text_sec">
-                If you believe this is a mistake, please contact support.
+                {t('banned.contact')}
               </p>
             </div>
           </div>

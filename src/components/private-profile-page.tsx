@@ -2,6 +2,7 @@
 
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
+import { useLanguage } from "@/src/context/languageContext";
 
 /**
  * PrivateProfilePage component - Displays private profile message
@@ -11,6 +12,8 @@ import { Navbar } from "@/src/components/navbar/navbar";
  * @returns JSX element representing the private profile page
  */
 export const PrivateProfilePage = () => {
+  const { t } = useLanguage();
+
   // Background style similar to home page
   const mainStyle = {
     backgroundImage: `
@@ -36,9 +39,9 @@ export const PrivateProfilePage = () => {
               {/* Private profile message card */}
               <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail animate-slide-in-up">
                 <div className="text-6xl mb-4">🔒</div>
-                <h1 className="text-2xl font-bold text-color_text mb-4">Private Profile</h1>
+                <h1 className="text-2xl font-bold text-color_text mb-4">{t('errors.privateProfileTitle')}</h1>
                 <p className="text-color_text_sec">
-                  This profile is private and cannot be viewed.
+                  {t('errors.privateProfileText')}
                 </p>
               </div>
             </div>

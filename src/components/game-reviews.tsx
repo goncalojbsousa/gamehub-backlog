@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ReviewCard } from "@/src/components/review-card";
 import { ReviewForm } from "@/src/components/review-form";
 import { useSession } from "next-auth/react";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface GameReviewsProps {
   gameId: number;
@@ -12,6 +13,7 @@ interface GameReviewsProps {
 
 export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
   const { data: session, status } = useSession();
+  const { t } = useLanguage();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [userReview, setUserReview] = useState<Review | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -98,10 +100,10 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setError(null);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || "Error creating review");
+        setError(errorData.error || t('reviews.errorCreating'));
       }
     } catch (error) {
-      setError("Error creating review");
+      setError(t('reviews.errorCreating'));
     }
   };
 
@@ -132,10 +134,10 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setError(null);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || "Error updating review");
+        setError(errorData.error || t('reviews.errorUpdating'));
       }
     } catch (error) {
-      setError("Error updating review");
+      setError(t('reviews.errorUpdating'));
     }
   };
 
@@ -168,10 +170,10 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         setIsEditing(false);
       } else {
         const errorData = await response.json();
-        setError(errorData.error || "Error deleting review");
+        setError(errorData.error || t('reviews.errorDeleting'));
       }
     } catch (error) {
-      setError("Error deleting review");
+      setError(t('reviews.errorDeleting'));
     }
   };
 
@@ -234,10 +236,10 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-3xl font-bold text-color_text mb-2">
-              Reviews
+              {t('reviews.title')}
             </h2>
             <p className="text-color_text_sec">
-              {allReviews.length} {allReviews.length === 1 ? 'review' : 'reviews'} for this game
+              {t('reviews.count', { count: allReviews.length })}
             </p>
           </div>
           {!showForm && !userReview && (
@@ -246,7 +248,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
                 onClick={() => setShowForm(true)}
                 className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
               >
-                Write Review
+                {t('reviews.write')}
               </button>
             ) : (
               allReviews.length === 0 ? (
@@ -254,7 +256,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
                   href="/auth/sign-in"
                   className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
                 >
-                  Login to write a review
+                  {t('reviews.loginToWrite')}
                 </Link>
               ) : null
             )
@@ -297,8 +299,8 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
-            <h3 className="text-xl font-semibold text-color_text mb-2">Be the first to write a review!</h3>
-            <p className="text-color_text_sec">Share your opinion and help other players discover this game.</p>
+            <h3 className="text-xl font-semibold text-color_text mb-2">{t('reviews.emptyTitle')}</h3>
+            <p className="text-color_text_sec">{t('reviews.emptyText')}</p>
           </div>
         </div>
       ) : (

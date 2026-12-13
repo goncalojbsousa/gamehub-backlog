@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 import Modal from '@/src/components/modal';
 import { StatusIcon } from '@/src/components/svg/status';
 import { GameControlerIcon } from '@/src/components/svg/game-controler';
@@ -67,6 +68,7 @@ interface ModalProps {
  * @returns JSX element for the complete modal content
  */
 export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, selectedOption, handleOptionClick, gameId, setCurrentOption }) => {
+    const { t } = useLanguage();
     // State management for update process and user feedback
     const [isUpdating, setIsUpdating] = useState(false);
     const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
@@ -118,13 +120,13 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
 
             // Update local state with new values
             setCurrentOption(selectedOption);
-            setNotification({ message: 'Game status updated successfully', type: 'success' });
+            setNotification({ message: t('modal.updateSuccess'), type: 'success' });
 
             // Close modal on successful update
             closeModal();
         } catch (error) {
             console.error('Error updating game status:', error);
-            setNotification({ message: 'Failed to update game status. Please try again.', type: 'error' });
+            setNotification({ message: t('modal.updateFailed'), type: 'error' });
         } finally {
             // Reset updating state regardless of outcome
             setIsUpdating(false);
@@ -140,16 +142,16 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                     <div className="text-center mb-8">
                         <div className="flex items-center justify-center mb-4">
                             <GameControlerIcon className='fill-color_icons w-8 h-8 mr-4' />
-                            <h1 className="text-color_text text-3xl font-bold">Track Your Progress</h1>
+                            <h1 className="text-color_text text-3xl font-bold">{t('modal.trackProgress')}</h1>
                         </div>
-                        <p className="text-color_text_sec text-base">Register your history with this game!</p>
+                        <p className="text-color_text_sec text-base">{t('modal.trackSubtitle')}</p>
                     </div>
 
                     {/* Game Status Selection Section */}
                     <div className="mb-8">
                         <div className="flex items-center mb-4">
                             <StatusIcon className='fill-color_icons w-6 h-6 mr-3' />
-                            <h2 className="text-color_text font-semibold text-xl">Status</h2>
+                            <h2 className="text-color_text font-semibold text-xl">{t('modal.status')}</h2>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {/* Status option buttons */}
@@ -175,10 +177,10 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                             {isUpdating ? (
                                 <div className="flex items-center justify-center">
                                     <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-color_main mr-3"></div>
-                                    Updating...
+                                    {t('modal.updating')}
                                 </div>
                             ) : (
-                                'Update Status'
+                                t('modal.update')
                             )}
                         </button>
                         {/* Cancel button */}
@@ -186,7 +188,7 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                             className="flex-1 bg-color_main text-color_text py-4 px-8 rounded-lg hover:bg-color_click transition-all duration-200 font-medium border border-border_detail hover:border-red-500"
                             onClick={closeModal}
                         >
-                            Cancel
+                            {t('cancel')}
                         </button>
                     </div>
                 </div>
