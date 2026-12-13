@@ -1,6 +1,7 @@
 'use client'
 
 import { categories } from "@/src/constants/categories";
+import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
 import { convertUnixToDate, getCoverBigUrl } from "@/src/utils/utils";
 import Link from "next/link";
 import { RatingCircle } from "@/src/components/rating-circle";
@@ -32,12 +33,12 @@ export const GameItem: React.FC<GameItemProps> = ({ game }) => {
                             {game.name || t('game.unknownName')}
                         </h3>
                         <span className="text-color_text_sec text-xs px-2 py-1 bg-color_main rounded-full flex-shrink-0">
-                            {categories[game.game_type] || t('game.unknownCategory')}
+                            {translateTaxonomy(categories[game.game_type] || '', locale) || t('game.unknownCategory')}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1">
                         <p className="text-xs text-color_text_sec truncate">
-                            {game.genres?.map((genre) => genre.name).join(', ') || t('game.unknownGenre')}
+                            {game.genres?.map((genre) => translateTaxonomy(genre.name, locale)).join(', ') || t('game.unknownGenre')}
                         </p>
                         <p className="text-xs text-color_text_sec">
                             {releaseDate
@@ -45,7 +46,7 @@ export const GameItem: React.FC<GameItemProps> = ({ game }) => {
                                 : t('game.unknownReleaseDate')}
                         </p>
                         <p className="text-xs text-color_text_sec truncate">
-                            {t('gameinfo.platforms')} {game.platforms?.map((platform) => platform.name).join(', ') || t('game.unknownPlatforms')}
+                            {t('gameinfo.platforms')} {game.platforms?.map((platform) => translateTaxonomy(platform.name, locale)).join(', ') || t('game.unknownPlatforms')}
                         </p>
                     </div>
                 </div>

@@ -236,7 +236,7 @@ export const UserManagement: React.FC = () => {
               <div className="flex items-center gap-4">
                 <Image
                   src={user.image || '/placeholder-user.webp'}
-                  alt={`${user.name} avatar`}
+                  alt={user.name}
                   width={48}
                   height={48}
                   className="rounded-full"

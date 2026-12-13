@@ -202,7 +202,7 @@ export const ReviewManagement: React.FC = () => {
                 <div className="flex items-center gap-3 mb-3">
                   <Image
                     src={review.user.image || '/placeholder-user.webp'}
-                    alt={`${review.user.name} avatar`}
+                    alt={review.user.name}
                     width={40}
                     height={40}
                     className="rounded-full"
