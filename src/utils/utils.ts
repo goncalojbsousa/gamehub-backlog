@@ -39,3 +39,32 @@ export const getCoverImageUrl = (url: string) => {
 export const getScreenShotImageUrl = (url: string) => {
     return url.replace('t_thumb', 't_1080p');
 };
+
+/**
+ * Format a CheapShark price for display in the active language.
+ *
+ * CheapShark returns prices as bare strings ("12.49") in USD. The page used to
+ * concatenate them with a dollar sign, which reads wrong in every language that
+ * puts the symbol after the amount and does not group thousands the same way -
+ * Vietnamese wants "12,49 US$", not "$12.49".
+ *
+ * `Intl.NumberFormat` with the active locale and an explicit USD currency does
+ * the symbol placement, the decimal separator and the grouping per locale, and
+ * falls back to the raw string when the value is not a finite number (so a
+ * malformed payload shows something rather than "US$NaN").
+ */
+export const formatPrice = (price: string | number, locale: string): string => {
+    const value = typeof price === 'number' ? price : parseFloat(price);
+    if (!Number.isFinite(value)) {
+        return String(price);
+    }
+    try {
+        return new Intl.NumberFormat(locale, {
+            style: 'currency',
+            currency: 'USD',
+        }).format(value);
+    } catch {
+        // Unsupported locale tag - still better than a bare number
+        return `$${value.toFixed(2)}`;
+    }
+};

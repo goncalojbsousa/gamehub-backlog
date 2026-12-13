@@ -20,9 +20,13 @@ import type { LocaleCode } from './locales';
  *
  * The `err.*` group is the other side of that coin: those are the messages the
  * server hands back in a JSON `error` field and the UI shows verbatim. The API
- * now returns a stable `code` next to its English sentence, and the client
- * renders the catalogue string for that code - so the English text stays for
- * logs and curl, while the visitor sees their own language.
+ * returns a stable `code` next to its English sentence, and the client renders
+ * the catalogue string for that code - so the English text stays for logs and
+ * curl, while the visitor sees their own language.
+ *
+ * The `meta.*` group is read by the root layout's generateMetadata(), which runs
+ * on the server and takes the language from the `language` cookie. That is why
+ * the page <title> and description follow the switcher at all.
  *
  * Free game data (titles, prices, publisher names) comes from IGDB/CheapShark
  * and is intentionally not translated here. The same goes for the moderation
@@ -1115,6 +1119,18 @@ const vi = {
         "Không đọc được dữ liệu gửi lên",
     "err.reviewsLoadFailed":
         "Không tải được đánh giá. Vui lòng thử lại sau.",
+    "meta.title":
+        "GameHub — Trình quản lý backlog game của bạn",
+    "meta.description":
+        "GameHub Backlog giúp bạn theo dõi thư viện game ngày càng lớn: đánh dấu game đã chơi, đang chơi, bỏ dở hoặc dự định chơi, và so sánh giá trước khi mua.",
+    "meta.keywordBacklog":
+        "backlog game",
+    "meta.keywordVideoGames":
+        "trò chơi điện tử",
+    "meta.keywordTracker":
+        "quản lý game",
+    "a11y.ogImage":
+        "Logo GameHub",
 };
 
 const en: Catalogue = {
@@ -2192,6 +2208,18 @@ const en: Catalogue = {
         "The request could not be read",
     "err.reviewsLoadFailed":
         "Reviews could not be loaded. Please try again later.",
+    "meta.title":
+        "GameHub - Your Ultimate Game Backlog Tracker",
+    "meta.description":
+        "GameHub Backlog is a game backlog tracker designed to help you keep track of your ever-growing library of video games. Track and manage your video game backlog with GameHub.",
+    "meta.keywordBacklog":
+        "game backlog",
+    "meta.keywordVideoGames":
+        "video games",
+    "meta.keywordTracker":
+        "game tracker",
+    "a11y.ogImage":
+        "GameHub logo",
 };
 
 const zh: Catalogue = {
@@ -3269,6 +3297,18 @@ const zh: Catalogue = {
         "无法读取请求内容",
     "err.reviewsLoadFailed":
         "无法加载评价，请稍后重试。",
+    "meta.title":
+        "GameHub — 你的游戏清单追踪器",
+    "meta.description":
+        "GameHub Backlog 帮你管理不断增长的游戏库：标记已玩、在玩、弃玩或想玩的游戏，并在购买前比较价格。",
+    "meta.keywordBacklog":
+        "游戏清单",
+    "meta.keywordVideoGames":
+        "电子游戏",
+    "meta.keywordTracker":
+        "游戏追踪",
+    "a11y.ogImage":
+        "GameHub 标志",
 };
 
 const es: Catalogue = {
@@ -4346,6 +4386,18 @@ const es: Catalogue = {
         "No se pudo leer la solicitud",
     "err.reviewsLoadFailed":
         "No se pudieron cargar las reseñas. Inténtalo de nuevo más tarde.",
+    "meta.title":
+        "GameHub: tu gestor de backlog de juegos",
+    "meta.description":
+        "GameHub Backlog te ayuda a seguir tu biblioteca de videojuegos cada vez más grande: marca lo jugado, lo que estás jugando, lo abandonado o lo pendiente, y compara precios antes de comprar.",
+    "meta.keywordBacklog":
+        "backlog de juegos",
+    "meta.keywordVideoGames":
+        "videojuegos",
+    "meta.keywordTracker":
+        "gestor de juegos",
+    "a11y.ogImage":
+        "Logotipo de GameHub",
 };
 
 const hi: Catalogue = {
@@ -5423,6 +5475,18 @@ const hi: Catalogue = {
         "अनुरोध पढ़ा नहीं जा सका",
     "err.reviewsLoadFailed":
         "समीक्षाएँ लोड नहीं हो सकीं। कृपया बाद में पुनः प्रयास करें।",
+    "meta.title":
+        "GameHub — आपका गेम बैकलॉग ट्रैकर",
+    "meta.description":
+        "GameHub Backlog आपकी बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करता है: खेले गए, खेल रहे, छोड़े गए या खेलने की योजना वाले गेम चिह्नित करें और खरीदने से पहले कीमतों की तुलना करें।",
+    "meta.keywordBacklog":
+        "गेम बैकलॉग",
+    "meta.keywordVideoGames":
+        "वीडियो गेम",
+    "meta.keywordTracker":
+        "गेम ट्रैकर",
+    "a11y.ogImage":
+        "GameHub लोगो",
 };
 
 const ar: Catalogue = {
@@ -6500,6 +6564,18 @@ const ar: Catalogue = {
         "تعذّر قراءة الطلب",
     "err.reviewsLoadFailed":
         "تعذّر تحميل التقييمات. يرجى المحاولة لاحقًا.",
+    "meta.title":
+        "GameHub — متتبّع قائمة ألعابك",
+    "meta.description":
+        "يساعدك GameHub Backlog على متابعة مكتبة ألعابك المتنامية: سجّل ما لعبته، وما تلعبه الآن، وما تركته، وما تخطط للعب، وقارن الأسعار قبل الشراء.",
+    "meta.keywordBacklog":
+        "قائمة الألعاب",
+    "meta.keywordVideoGames":
+        "ألعاب الفيديو",
+    "meta.keywordTracker":
+        "متتبّع الألعاب",
+    "a11y.ogImage":
+        "شعار GameHub",
 };
 
 const fr: Catalogue = {
@@ -7577,6 +7653,18 @@ const fr: Catalogue = {
         "La requête n'a pas pu être lue",
     "err.reviewsLoadFailed":
         "Les avis n'ont pas pu être chargés. Veuillez réessayer plus tard.",
+    "meta.title":
+        "GameHub — votre gestionnaire de backlog de jeux",
+    "meta.description":
+        "GameHub Backlog vous aide à suivre votre ludothèque grandissante : marquez les jeux terminés, en cours, abandonnés ou prévus, et comparez les prix avant d'acheter.",
+    "meta.keywordBacklog":
+        "backlog de jeux",
+    "meta.keywordVideoGames":
+        "jeux vidéo",
+    "meta.keywordTracker":
+        "gestionnaire de jeux",
+    "a11y.ogImage":
+        "Logo GameHub",
 };
 
 const pt: Catalogue = {
@@ -8654,6 +8742,18 @@ const pt: Catalogue = {
         "Não foi possível ler o pedido",
     "err.reviewsLoadFailed":
         "Não foi possível carregar as avaliações. Tenta novamente mais tarde.",
+    "meta.title":
+        "GameHub — o teu gestor de backlog de jogos",
+    "meta.description":
+        "O GameHub Backlog ajuda-te a acompanhar a tua biblioteca de videojogos sempre a crescer: marca o que jogaste, o que estás a jogar, o que abandonaste ou o que planeias jogar, e compara preços antes de comprar.",
+    "meta.keywordBacklog":
+        "backlog de jogos",
+    "meta.keywordVideoGames":
+        "videojogos",
+    "meta.keywordTracker":
+        "gestor de jogos",
+    "a11y.ogImage":
+        "Logotipo do GameHub",
 };
 
 const ru: Catalogue = {
@@ -9731,6 +9831,18 @@ const ru: Catalogue = {
         "Не удалось прочитать запрос",
     "err.reviewsLoadFailed":
         "Не удалось загрузить отзывы. Повторите попытку позже.",
+    "meta.title":
+        "GameHub — трекер вашего игрового бэклога",
+    "meta.description":
+        "GameHub Backlog помогает вести растущую библиотеку игр: отмечайте пройденные, текущие, заброшенные и запланированные игры и сравнивайте цены перед покупкой.",
+    "meta.keywordBacklog":
+        "игровой бэклог",
+    "meta.keywordVideoGames":
+        "видеоигры",
+    "meta.keywordTracker":
+        "трекер игр",
+    "a11y.ogImage":
+        "Логотип GameHub",
 };
 
 const ja: Catalogue = {
@@ -10808,6 +10920,18 @@ const ja: Catalogue = {
         "リクエストを読み取れませんでした",
     "err.reviewsLoadFailed":
         "レビューを読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "meta.title":
+        "GameHub — ゲームバックログ管理ツール",
+    "meta.description":
+        "GameHub Backlog は、増え続けるゲームライブラリの管理を助けます。プレイ済み・プレイ中・中断・プレイ予定を記録し、購入前に価格を比較できます。",
+    "meta.keywordBacklog":
+        "ゲームバックログ",
+    "meta.keywordVideoGames":
+        "テレビゲーム",
+    "meta.keywordTracker":
+        "ゲーム管理",
+    "a11y.ogImage":
+        "GameHub のロゴ",
 };
 
 const ko: Catalogue = {
@@ -11885,6 +12009,18 @@ const ko: Catalogue = {
         "요청을 읽을 수 없습니다",
     "err.reviewsLoadFailed":
         "리뷰를 불러오지 못했습니다. 나중에 다시 시도하세요.",
+    "meta.title":
+        "GameHub — 게임 백로그 트래커",
+    "meta.description":
+        "GameHub Backlog는 계속 늘어나는 게임 라이브러리를 관리해 줍니다. 플레이함, 플레이 중, 중단, 플레이 예정을 기록하고 구매 전에 가격을 비교하세요.",
+    "meta.keywordBacklog":
+        "게임 백로그",
+    "meta.keywordVideoGames":
+        "비디오 게임",
+    "meta.keywordTracker":
+        "게임 트래커",
+    "a11y.ogImage":
+        "GameHub 로고",
 };
 
 const it: Catalogue = {
@@ -12962,6 +13098,18 @@ const it: Catalogue = {
         "Impossibile leggere la richiesta",
     "err.reviewsLoadFailed":
         "Impossibile caricare le recensioni. Riprova più tardi.",
+    "meta.title":
+        "GameHub — il tuo gestore di backlog dei giochi",
+    "meta.description":
+        "GameHub Backlog ti aiuta a tenere traccia della tua libreria di videogiochi in crescita: segna i giochi giocati, in corso, abbandonati o in programma, e confronta i prezzi prima di acquistare.",
+    "meta.keywordBacklog":
+        "backlog dei giochi",
+    "meta.keywordVideoGames":
+        "videogiochi",
+    "meta.keywordTracker":
+        "gestore di giochi",
+    "a11y.ogImage":
+        "Logo di GameHub",
 };
 
 export type TranslationKey = keyof typeof vi;
