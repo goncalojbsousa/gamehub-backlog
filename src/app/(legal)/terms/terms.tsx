@@ -1,3 +1,5 @@
+'use client';
+
 import { Footer } from "@/src/components/footer";
 import LegalNavbar from "@/src/components/legal/legal-navbar";
 import { Navbar } from "@/src/components/navbar/navbar";
