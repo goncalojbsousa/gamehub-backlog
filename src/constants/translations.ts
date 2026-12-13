@@ -13,7 +13,12 @@ import type { LocaleCode } from './locales';
  * in-navbar search dropdown, the screenshot viewer and the rating widgets,
  * and the accessibility labels (alt text, aria-labels, tooltips).
  *
- * Game data (titles, genres, prices, publisher names) comes from IGDB/CheapShark
+ * IGDB taxonomy names (genres, themes, platforms, perspectives, game modes,
+ * game types) are deliberately not here: they live in taxonomyLabels.ts as a
+ * lookup keyed by the English IGDB name, so a translated label stays a display
+ * detail and can never leak into a filter or an API query.
+ *
+ * Free game data (titles, prices, publisher names) comes from IGDB/CheapShark
  * and is intentionally not translated here. The same goes for the moderation
  * vocabulary that the database stores as enum values (report statuses, audit
  * action names): the raw value is mapped to a label from this catalogue at
@@ -1066,6 +1071,10 @@ const vi = {
         "Tên người dùng phải bắt đầu bằng chữ cái hoặc số",
     "settings.usernameEnd":
         "Tên người dùng phải kết thúc bằng chữ cái hoặc số",
+    "a11y.gameCover":
+        "{name} — ảnh bìa",
+    "a11y.storeLogo":
+        "Logo {name}",
 };
 
 const en: Catalogue = {
@@ -2105,6 +2114,10 @@ const en: Catalogue = {
         "Username must start with a letter or number",
     "settings.usernameEnd":
         "Username must end with a letter or number",
+    "a11y.gameCover":
+        "{name} cover image",
+    "a11y.storeLogo":
+        "{name} logo",
 };
 
 const zh: Catalogue = {
@@ -3144,6 +3157,10 @@ const zh: Catalogue = {
         "用户名必须以字母或数字开头",
     "settings.usernameEnd":
         "用户名必须以字母或数字结尾",
+    "a11y.gameCover":
+        "{name} 封面图",
+    "a11y.storeLogo":
+        "{name} 标志",
 };
 
 const es: Catalogue = {
@@ -4183,6 +4200,10 @@ const es: Catalogue = {
         "El nombre de usuario debe empezar por una letra o un número",
     "settings.usernameEnd":
         "El nombre de usuario debe terminar en una letra o un número",
+    "a11y.gameCover":
+        "Carátula de {name}",
+    "a11y.storeLogo":
+        "Logotipo de {name}",
 };
 
 const hi: Catalogue = {
@@ -5222,6 +5243,10 @@ const hi: Catalogue = {
         "उपयोगकर्ता नाम अक्षर या संख्या से शुरू होना चाहिए",
     "settings.usernameEnd":
         "उपयोगकर्ता नाम अक्षर या संख्या पर समाप्त होना चाहिए",
+    "a11y.gameCover":
+        "{name} कवर चित्र",
+    "a11y.storeLogo":
+        "{name} लोगो",
 };
 
 const ar: Catalogue = {
@@ -6261,6 +6286,10 @@ const ar: Catalogue = {
         "يجب أن يبدأ اسم المستخدم بحرف أو رقم",
     "settings.usernameEnd":
         "يجب أن ينتهي اسم المستخدم بحرف أو رقم",
+    "a11y.gameCover":
+        "غلاف {name}",
+    "a11y.storeLogo":
+        "شعار {name}",
 };
 
 const fr: Catalogue = {
@@ -7300,6 +7329,10 @@ const fr: Catalogue = {
         "Le nom d'utilisateur doit commencer par une lettre ou un chiffre",
     "settings.usernameEnd":
         "Le nom d'utilisateur doit se terminer par une lettre ou un chiffre",
+    "a11y.gameCover":
+        "Jaquette de {name}",
+    "a11y.storeLogo":
+        "Logo {name}",
 };
 
 const pt: Catalogue = {
@@ -8339,6 +8372,10 @@ const pt: Catalogue = {
         "O nome de usuário deve começar com uma letra ou número",
     "settings.usernameEnd":
         "O nome de usuário deve terminar com uma letra ou número",
+    "a11y.gameCover":
+        "Capa de {name}",
+    "a11y.storeLogo":
+        "Logotipo de {name}",
 };
 
 const ru: Catalogue = {
@@ -9378,6 +9415,10 @@ const ru: Catalogue = {
         "Имя пользователя должно начинаться с буквы или цифры",
     "settings.usernameEnd":
         "Имя пользователя должно заканчиваться буквой или цифрой",
+    "a11y.gameCover":
+        "Обложка {name}",
+    "a11y.storeLogo":
+        "Логотип {name}",
 };
 
 const ja: Catalogue = {
@@ -10417,6 +10458,10 @@ const ja: Catalogue = {
         "ユーザー名は英数字で始めてください",
     "settings.usernameEnd":
         "ユーザー名は英数字で終えてください",
+    "a11y.gameCover":
+        "{name} のカバー画像",
+    "a11y.storeLogo":
+        "{name} のロゴ",
 };
 
 const ko: Catalogue = {
@@ -11456,6 +11501,10 @@ const ko: Catalogue = {
         "사용자 이름은 문자나 숫자로 시작해야 합니다",
     "settings.usernameEnd":
         "사용자 이름은 문자나 숫자로 끝나야 합니다",
+    "a11y.gameCover":
+        "{name} 커버 이미지",
+    "a11y.storeLogo":
+        "{name} 로고",
 };
 
 const it: Catalogue = {
@@ -12495,6 +12544,10 @@ const it: Catalogue = {
         "Il nome utente deve iniziare con una lettera o un numero",
     "settings.usernameEnd":
         "Il nome utente deve terminare con una lettera o un numero",
+    "a11y.gameCover":
+        "Copertina di {name}",
+    "a11y.storeLogo":
+        "Logo di {name}",
 };
 
 export type TranslationKey = keyof typeof vi;

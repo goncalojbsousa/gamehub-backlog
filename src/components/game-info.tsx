@@ -6,6 +6,7 @@ import Image from "next/image";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { GameRatingStars } from "@/src/components/game-rating-stars";
 import { useLanguage } from "@/src/context/languageContext";
+import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
 
 interface GameInfoProps {
     game: Game;
@@ -135,7 +136,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                         <div className="flex flex-wrap gap-2">
                             {game.genres.map((genre, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
-                                    {genre.name}
+                                    {translateTaxonomy(genre.name, locale)}
                                 </span>
                             ))}
                         </div>
@@ -149,7 +150,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                         <div className="flex flex-wrap gap-2">
                             {game.themes.map((theme, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
-                                    {theme.name}
+                                    {translateTaxonomy(theme.name, locale)}
                                 </span>
                             ))}
                         </div>
@@ -163,7 +164,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                         <div className="flex flex-wrap gap-2">
                             {game.player_perspectives.map((player_perspective, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
-                                    {player_perspective.name}
+                                    {translateTaxonomy(player_perspective.name, locale)}
                                 </span>
                             ))}
                         </div>
@@ -177,7 +178,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                         <div className="flex flex-wrap gap-2">
                             {game.game_modes.map((game_mode, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
-                                    {game_mode.name}
+                                    {translateTaxonomy(game_mode.name, locale)}
                                 </span>
                             ))}
                         </div>
@@ -199,7 +200,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                         <div className="flex flex-wrap gap-2">
                             {game.platforms.map((platform, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
-                                    {platform.name}
+                                    {translateTaxonomy(platform.name, locale)}
                                 </span>
                             ))}
                         </div>
@@ -237,7 +238,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                             {language_support.language.native_name}
                                         </p>
                                         <p className="text-sm text-color_text_sec">
-                                            {language_support.language_support_type.name}
+                                            {translateTaxonomy(language_support.language_support_type.name, locale)}
                                         </p>
                                     </div>
                                 ))}

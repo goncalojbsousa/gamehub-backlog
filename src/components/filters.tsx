@@ -38,6 +38,7 @@ export default function Filters({ selectedFilters, handleFilterChange }: { selec
                 filters={genres}
                 selectedFilters={selectedFilters.genres}
                 handleFilterChange={(value) => handleFilterChange('genres', value)}
+                translatable
             />
             {/* Themes filter accordion */}
             <Accordion
@@ -45,6 +46,7 @@ export default function Filters({ selectedFilters, handleFilterChange }: { selec
                 filters={themes}
                 selectedFilters={selectedFilters.themes}
                 handleFilterChange={(value) => handleFilterChange('themes', value)}
+                translatable
             />
             {/* Platforms filter accordion */}
             <Accordion
@@ -52,6 +54,7 @@ export default function Filters({ selectedFilters, handleFilterChange }: { selec
                 filters={platforms}
                 selectedFilters={selectedFilters.platforms}
                 handleFilterChange={(value) => handleFilterChange('platforms', value)}
+                translatable
             />
             {/* Perspectives filter accordion */}
             <Accordion
@@ -59,6 +62,7 @@ export default function Filters({ selectedFilters, handleFilterChange }: { selec
                 filters={perspectives}
                 selectedFilters={selectedFilters.perspectives}
                 handleFilterChange={(value) => handleFilterChange('perspectives', value)}
+                translatable
             />
             {/* Game modes filter accordion */}
             <Accordion
@@ -66,6 +70,7 @@ export default function Filters({ selectedFilters, handleFilterChange }: { selec
                 filters={gameModes}
                 selectedFilters={selectedFilters.gameModes}
                 handleFilterChange={(value) => handleFilterChange('gameModes', value)}
+                translatable
             />
         </>
     );

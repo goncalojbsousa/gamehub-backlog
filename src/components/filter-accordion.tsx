@@ -1,14 +1,26 @@
 import React, { useState } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { translateTaxonomy } from '@/src/constants/taxonomyLabels';
 
 interface AccordionProps {
     title: string;
     filters: string[];
     selectedFilters: string[];
     handleFilterChange: (filter: string) => void;
+    /**
+     * Whether `filters` are IGDB taxonomy names that should be shown in the
+     * active language. The values themselves are never translated - they are
+     * what the URL carries and what the IGDB query filters on.
+     */
+    translatable?: boolean;
 }
 
-export const Accordion: React.FC<AccordionProps> = ({ title, filters, selectedFilters, handleFilterChange }) => {
+export const Accordion: React.FC<AccordionProps> = ({ title, filters, selectedFilters, handleFilterChange, translatable = false }) => {
     const [isOpen, setIsOpen] = useState(false);
+    const { locale } = useLanguage();
+
+    // Display name only; `filter` stays the English IGDB value everywhere else
+    const labelFor = (filter: string) => (translatable ? translateTaxonomy(filter, locale) : filter);
 
     const toggleAccordion = () => {
         setIsOpen(!isOpen);
@@ -67,7 +79,7 @@ export const Accordion: React.FC<AccordionProps> = ({ title, filters, selectedFi
                                 htmlFor={`${title}-${filter}`}
                                 className="ml-3 flex-1 transition-colors duration-200"
                             >
-                                {filter}
+                                {labelFor(filter)}
                             </label>
                         </div>
                     ))}

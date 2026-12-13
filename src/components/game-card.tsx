@@ -9,6 +9,7 @@ import { MdOutlineCancel } from "react-icons/md";
 import { FaList } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { useLanguage } from "@/src/context/languageContext";
+import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
 
 /**
  * Props interface for the GameCard component
@@ -30,7 +31,7 @@ interface GameCardProps {
  */
 export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
     const { isAuthenticated } = useUser();
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const [currentStatus, setCurrentStatus] = useState(userGameStatus?.status || '');
     const [isUpdating, setIsUpdating] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
@@ -179,7 +180,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                     <div className="aspect-[3/4] overflow-hidden">
                         <Image
                             src={game.cover ? "https:" + getCoverImageUrl(game.cover.url) : "/cover.webp"}
-                            alt={`${game.name} cover image`}
+                            alt={t('a11y.gameCover', { name: game.name })}
                             width={200}
                             height={300}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -201,7 +202,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                 {/* Game genres (limited to first 2 genres) */}
                 {game.genres && game.genres.length > 0 && (
                     <p className="text-xs text-color_text_sec mb-2 overflow-hidden text-ellipsis whitespace-nowrap">
-                        {game.genres.slice(0, 2).map(genre => genre.name).join(', ')}
+                        {game.genres.slice(0, 2).map(genre => translateTaxonomy(genre.name, locale)).join(', ')}
                         {game.genres.length > 2 && '...'}
                     </p>
                 )}

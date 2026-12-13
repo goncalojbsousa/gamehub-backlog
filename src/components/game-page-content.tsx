@@ -74,7 +74,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                                     <div className="flex-shrink-0">
                                         <Image
                                             src={`https://www.cheapshark.com${deal.store.images.logo}`}
-                                            alt={`${deal.store.storeName} logo`}
+                                            alt={t('a11y.storeLogo', { name: deal.store.storeName })}
                                             width={80}
                                             height={80}
                                             className="w-16 h-16 rounded-lg object-cover"

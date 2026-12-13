@@ -8,6 +8,7 @@ import { Navbar } from "@/src/components/navbar/navbar";
 import { ShareButtons } from "@/src/components/share-buttons";
 import { GameReviews } from "@/src/components/game-reviews";
 import { categories } from "@/src/constants/categories";
+import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
 import { getScreenShotImageUrl } from "@/src/utils/utils";
 import { useState } from "react";
 import { IoGameControllerOutline } from "react-icons/io5";
@@ -25,7 +26,7 @@ interface GamePageProps {
 
 export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
     const { isAuthenticated } = useUser();
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const [selectedScreenshot, setSelectedScreenshot] = useState(game.screenshots?.[0] || null);
     const [currentStatus, setCurrentStatus] = useState(userGameStatus?.status || '');
     const [isUpdating, setIsUpdating] = useState(false);
@@ -119,7 +120,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                 
                                 <div className="flex flex-wrap items-center gap-4 text-sm">
                                     <span className="px-3 py-1 bg-color_reverse_sec text-color_main rounded-full font-medium">
-                                        {categories[game.game_type] || t('game.unknownCategory')}
+                                        {translateTaxonomy(categories[game.game_type] || '', locale) || t('game.unknownCategory')}
                                     </span>
                                     {game.first_release_date && (
                                         <span className="text-color_text_sec">

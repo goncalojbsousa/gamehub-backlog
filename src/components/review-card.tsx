@@ -227,7 +227,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               <div className="block">
                 <Image
                   src={userImage}
-                  alt={`${displayName} avatar`}
+                  alt={displayName}
                   width={40}
                   height={40}
                   className="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-border_detail"
@@ -238,7 +238,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               <Link href={userProfileUrl} className="block">
                 <Image
                   src={userImage}
-                  alt={`${displayName} avatar`}
+                  alt={displayName}
                   width={40}
                   height={40}
                   className="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-border_detail group-hover:ring-border_detail_sec transition-all duration-200 cursor-pointer hover:scale-105"
