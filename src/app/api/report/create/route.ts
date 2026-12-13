@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
+import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
 // Use shared Prisma client (singleton) to avoid opening too many DB connections in dev/HMR
 
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
     // Authenticate and obtain the reporter ID
     const reporterId = await getUserId();
     if (!reporterId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
     }
 
     // Parse and validate the request payload
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
     if (data.targetType === 'REVIEW') {
       const review = await prisma.review.findUnique({ where: { id: data.targetId } });
       if (!review) {
-        return NextResponse.json({ error: 'Reported review not found' }, { status: 404 });
+        return NextResponse.json({ error: 'Reported review not found', code: ERROR_KEYS.REPORT_TARGET_MISSING }, { status: 404 });
       }
       reportedUserId = review.userId;
       targetContent = review.content ?? null;
@@ -64,16 +65,16 @@ export async function POST(request: Request) {
     } catch (e: any) {
       // Handle duplicate report (unique constraint)
       if (e?.code === 'P2002') {
-        return NextResponse.json({ error: 'You have already reported this content' }, { status: 409 });
+        return NextResponse.json({ error: 'You have already reported this content', code: ERROR_KEYS.REPORT_DUPLICATE }, { status: 409 });
       }
       console.error('Error creating report:', e);
-      return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+      return NextResponse.json({ error: 'Internal Server Error', code: ERROR_KEYS.GENERIC }, { status: 500 });
     }
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.issues }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid request data', code: ERROR_KEYS.VALIDATION, details: error.issues }, { status: 400 });
     }
     console.error('Unexpected error creating report:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error', code: ERROR_KEYS.GENERIC }, { status: 500 });
   }
 }

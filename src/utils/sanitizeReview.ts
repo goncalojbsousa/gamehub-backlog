@@ -73,6 +73,23 @@ export const sanitizeReviewContent = (content: string): string => {
 };
 
 /**
+ * Ordered list of the ways review validation can fail.
+ *
+ * The validator below pushes the English sentence for a failure, and the API
+ * turns the first one into an error code. Keeping the order in sync matters:
+ * both branches of `validateReviewContent` (length/danger checks) push in the
+ * same order as this list, so `errors[0]` can be looked up by position.
+ */
+export const REVIEW_CONTENT_ERRORS = [
+  'Review content cannot be empty',
+  'Review content cannot exceed 2000 characters',
+  'Review content contains potentially dangerous code',
+  'Review content was heavily modified during sanitization',
+] as const;
+
+export type ReviewContentError = (typeof REVIEW_CONTENT_ERRORS)[number];
+
+/**
  * Validates review content before saving
  * @param content The review content to validate
  * @returns Object with validation result and sanitized content
@@ -87,13 +104,13 @@ export const validateReviewContent = (content: string): {
 
   // Check if content is provided
   if (!content || content.trim().length === 0) {
-    errors.push('Review content cannot be empty');
+    errors.push(REVIEW_CONTENT_ERRORS[0]);
     return { isValid: false, sanitizedContent: '', errors };
   }
 
   // Check length
   if (content.length > 2000) {
-    errors.push('Review content cannot exceed 2000 characters');
+    errors.push(REVIEW_CONTENT_ERRORS[1]);
     return { isValid: false, sanitizedContent: '', errors };
   }
 
@@ -118,7 +135,7 @@ export const validateReviewContent = (content: string): {
 
   for (const pattern of dangerousPatterns) {
     if (pattern.test(content)) {
-      errors.push('Review content contains potentially dangerous code');
+      errors.push(REVIEW_CONTENT_ERRORS[2]);
       break;
     }
   }
@@ -129,7 +146,7 @@ export const validateReviewContent = (content: string): {
     
     // Check if sanitization removed too much content
     if (sanitizedContent.trim().length < content.trim().length * 0.5) {
-      errors.push('Review content was heavily modified during sanitization');
+      errors.push(REVIEW_CONTENT_ERRORS[3]);
     }
   }
 

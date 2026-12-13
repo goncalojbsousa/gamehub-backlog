@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { updateSession } from '@/src/lib/auth/updateSessionServerAction';
 import { logUserAction, USER_ACTIONS } from '@/src/utils/userLogger';
+import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
 const prisma = new PrismaClient();
 
@@ -49,7 +50,8 @@ export async function POST(request: Request) {
     body = await request.json();
   } catch (error) {
     return NextResponse.json({ 
-      message: 'Invalid JSON in request body' 
+      message: 'Invalid JSON in request body',
+      code: ERROR_KEYS.JSON_BODY
     }, { status: 400 });
   }
 
@@ -60,17 +62,19 @@ export async function POST(request: Request) {
     if (error instanceof z.ZodError) {
       const fieldErrors = error.issues.map(err => `${err.path.join('.')}: ${err.message}`).join(', ');
       return NextResponse.json({ 
-        message: `Validation error: ${fieldErrors}` 
+        message: `Validation error: ${fieldErrors}`,
+        code: ERROR_KEYS.VALIDATION
       }, { status: 400 });
     }
     return NextResponse.json({ 
-      message: 'Invalid input data' 
+      message: 'Invalid input data',
+      code: ERROR_KEYS.VALIDATION
     }, { status: 400 });
   }
 
   const userId = await getUserId();
   if (!userId) {
-    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ message: 'Unauthorized', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
   }
 
   try {
@@ -86,7 +90,7 @@ export async function POST(request: Request) {
     });
 
     if (!currentUser) {
-      return NextResponse.json({ message: 'User not found' }, { status: 404 });
+      return NextResponse.json({ message: 'User not found', code: ERROR_KEYS.USER_NOT_FOUND }, { status: 404 });
     }
 
     // If username is being updated, check for uniqueness
@@ -100,7 +104,8 @@ export async function POST(request: Request) {
 
       if (existingUser) {
         return NextResponse.json({ 
-          message: 'Username already taken' 
+          message: 'Username already taken',
+          code: ERROR_KEYS.USERNAME_TAKEN
         }, { status: 409 });
       }
     }
@@ -187,7 +192,8 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Error updating profile:', error);
     return NextResponse.json({ 
-      message: 'Failed to update profile' 
+      message: 'Failed to update profile',
+      code: ERROR_KEYS.GENERIC
     }, { status: 500 });
   } finally {
     await prisma.$disconnect();

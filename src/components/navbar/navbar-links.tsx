@@ -64,6 +64,8 @@ export const NavbarLinks = () => {
                 <button
                     className="text-color_text p-2 rounded-lg transition-all duration-200 hover:bg-color_hover focus:outline-none"
                     onClick={toggleMobileMenu}
+                    aria-label={t('nav.menu')}
+                    aria-expanded={isMobileMenuOpen}
                 >
                     {isMobileMenuOpen ? (
                         <MenuOpen className="fill-color_icons w-6 h-6" />

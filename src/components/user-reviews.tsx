@@ -115,7 +115,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                 fetchGameDetails(newGameIds);
             }
         } catch (err) {
-            setError('Failed to load reviews');
+            setError(t('err.reviewsLoadFailed'));
             console.error('Error fetching reviews:', err);
         } finally {
             setLoading(false);

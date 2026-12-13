@@ -5,6 +5,7 @@ import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
+import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
 
 const prisma = new PrismaClient();
 
@@ -19,7 +20,7 @@ export async function PUT(request: Request) {
     // Get user ID from session
     const userId = await getUserId();
     if (!userId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized', code: ERROR_KEYS.UNAUTHORIZED }, { status: 401 });
     }
 
     // Parse request body
@@ -31,7 +32,8 @@ export async function PUT(request: Request) {
       const validation = validateReviewContent(validatedData.content);
       if (!validation.isValid) {
         return NextResponse.json({ 
-          error: 'Invalid review content', 
+          error: 'Invalid review content',
+          code: ERROR_KEYS[reviewContentErrorCode(validation.errors)],
           details: validation.errors 
         }, { status: 400 });
       }
@@ -49,7 +51,7 @@ export async function PUT(request: Request) {
     });
 
     if (!existingReview) {
-      return NextResponse.json({ error: 'Review not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Review not found', code: ERROR_KEYS.REVIEW_NOT_FOUND }, { status: 404 });
     }
 
     // Update the review
@@ -80,11 +82,11 @@ export async function PUT(request: Request) {
     return NextResponse.json(review, { status: 200 });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid request data', details: error.issues }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid request data', code: ERROR_KEYS.VALIDATION, details: error.issues }, { status: 400 });
     }
     
     console.error('Error updating review:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error', code: ERROR_KEYS.GENERIC }, { status: 500 });
   } finally {
     await prisma.$disconnect();
   }

@@ -8,6 +8,7 @@ import {
   fr as dfFr, ptBR as dfPt, ru as dfRu, ja as dfJa, ko as dfKo, it as dfIt,
 } from 'date-fns/locale';
 import { useLanguage } from '@/src/context/languageContext';
+import { apiErrorMessage } from '@/src/constants/errorCodes';
 
 /** Maps an app locale onto the matching date-fns locale for relative timestamps. */
 const DATE_FNS_LOCALES = {
@@ -102,7 +103,7 @@ export const ReviewManagement: React.FC = () => {
       if (response.ok) {
         fetchReviews(); // Refresh the list
       } else {
-        alert(result.error || t('adm.deleteReviewError'));
+        alert(apiErrorMessage(result, t, 'adm.deleteReviewError'));
       }
     } catch (error) {
       console.error('Error deleting review:', error);

@@ -18,6 +18,12 @@ import type { LocaleCode } from './locales';
  * lookup keyed by the English IGDB name, so a translated label stays a display
  * detail and can never leak into a filter or an API query.
  *
+ * The `err.*` group is the other side of that coin: those are the messages the
+ * server hands back in a JSON `error` field and the UI shows verbatim. The API
+ * now returns a stable `code` next to its English sentence, and the client
+ * renders the catalogue string for that code - so the English text stays for
+ * logs and curl, while the visitor sees their own language.
+ *
  * Free game data (titles, prices, publisher names) comes from IGDB/CheapShark
  * and is intentionally not translated here. The same goes for the moderation
  * vocabulary that the database stores as enum values (report statuses, audit
@@ -73,8 +79,6 @@ const vi = {
         "Dữ liệu game được cung cấp bởi",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "Bạn đồng hành quản lý thư viện game của bạn.",
     "home.trending":
         "🔥 Xu hướng hiện nay",
     "home.bestOf2024":
@@ -607,8 +611,6 @@ const vi = {
         "Nếu bạn cho rằng đây là sai sót, hãy liên hệ đội hỗ trợ.",
     "banned.signOut":
         "Đăng xuất",
-    "banned.reason":
-        "Lý do:",
     "adminView.title":
         "Chế độ quản trị: Đây là hồ sơ riêng tư",
     "adminView.text":
@@ -1075,6 +1077,44 @@ const vi = {
         "{name} — ảnh bìa",
     "a11y.storeLogo":
         "Logo {name}",
+    "err.reviewExists":
+        "Bạn đã đánh giá game này rồi",
+    "err.reviewNotFound":
+        "Không tìm thấy đánh giá",
+    "err.reviewInvalid":
+        "Nội dung đánh giá không hợp lệ",
+    "err.reviewTooLong":
+        "Nội dung đánh giá không được vượt quá 2000 ký tự",
+    "err.reviewDangerous":
+        "Nội dung đánh giá chứa mã có thể gây hại",
+    "err.reviewRewritten":
+        "Nội dung đánh giá bị thay đổi quá nhiều khi làm sạch",
+    "err.reportDuplicate":
+        "Bạn đã báo cáo nội dung này rồi",
+    "err.reportTargetMissing":
+        "Không tìm thấy nội dung được báo cáo",
+    "err.banAdmin":
+        "Không thể tạm khoá tài khoản quản trị viên",
+    "err.banAlready":
+        "Tài khoản này đã bị tạm khoá",
+    "err.unbanNotBanned":
+        "Tài khoản này không bị tạm khoá",
+    "err.userNotFound":
+        "Không tìm thấy người dùng",
+    "err.usernameTaken":
+        "Tên người dùng đã được sử dụng",
+    "err.unauthorized":
+        "Bạn cần đăng nhập để thực hiện thao tác này",
+    "err.forbidden":
+        "Bạn không có quyền thực hiện thao tác này",
+    "err.generic":
+        "Đã xảy ra lỗi. Vui lòng thử lại sau.",
+    "err.validation":
+        "Dữ liệu gửi lên không hợp lệ",
+    "err.jsonBody":
+        "Không đọc được dữ liệu gửi lên",
+    "err.reviewsLoadFailed":
+        "Không tải được đánh giá. Vui lòng thử lại sau.",
 };
 
 const en: Catalogue = {
@@ -1116,8 +1156,6 @@ const en: Catalogue = {
         "Games data is powered by",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "Your ultimate companion for managing your gaming library.",
     "home.trending":
         "🔥 Trending Now",
     "home.bestOf2024":
@@ -1650,8 +1688,6 @@ const en: Catalogue = {
         "If you believe this was an error, contact the support team.",
     "banned.signOut":
         "Sign Out",
-    "banned.reason":
-        "Reason:",
     "adminView.title":
         "Admin View: This is a private profile",
     "adminView.text":
@@ -2118,6 +2154,44 @@ const en: Catalogue = {
         "{name} cover image",
     "a11y.storeLogo":
         "{name} logo",
+    "err.reviewExists":
+        "You have already reviewed this game",
+    "err.reviewNotFound":
+        "Review not found",
+    "err.reviewInvalid":
+        "Invalid review content",
+    "err.reviewTooLong":
+        "Review content cannot exceed 2000 characters",
+    "err.reviewDangerous":
+        "Review content contains potentially dangerous code",
+    "err.reviewRewritten":
+        "Review content was heavily modified during sanitization",
+    "err.reportDuplicate":
+        "You have already reported this content",
+    "err.reportTargetMissing":
+        "Reported content not found",
+    "err.banAdmin":
+        "Admin accounts cannot be suspended",
+    "err.banAlready":
+        "This account is already suspended",
+    "err.unbanNotBanned":
+        "This account is not suspended",
+    "err.userNotFound":
+        "User not found",
+    "err.usernameTaken":
+        "That username is already taken",
+    "err.unauthorized":
+        "Please sign in to do that",
+    "err.forbidden":
+        "You do not have permission to do that",
+    "err.generic":
+        "Something went wrong. Please try again later.",
+    "err.validation":
+        "The data sent was not valid",
+    "err.jsonBody":
+        "The request could not be read",
+    "err.reviewsLoadFailed":
+        "Reviews could not be loaded. Please try again later.",
 };
 
 const zh: Catalogue = {
@@ -2159,8 +2233,6 @@ const zh: Catalogue = {
         "游戏数据由以下提供",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "管理您游戏库的终极伙伴。",
     "home.trending":
         "🔥 当前热门",
     "home.bestOf2024":
@@ -2693,8 +2765,6 @@ const zh: Catalogue = {
         "如果你认为这是误判，请联系支持团队。",
     "banned.signOut":
         "退出登录",
-    "banned.reason":
-        "原因：",
     "adminView.title":
         "管理员视图：这是私密资料",
     "adminView.text":
@@ -3161,6 +3231,44 @@ const zh: Catalogue = {
         "{name} 封面图",
     "a11y.storeLogo":
         "{name} 标志",
+    "err.reviewExists":
+        "你已评价过这款游戏",
+    "err.reviewNotFound":
+        "未找到评价",
+    "err.reviewInvalid":
+        "评价内容无效",
+    "err.reviewTooLong":
+        "评价内容不能超过 2000 个字符",
+    "err.reviewDangerous":
+        "评价内容包含可能有害的代码",
+    "err.reviewRewritten":
+        "评价内容在清理过程中被大幅修改",
+    "err.reportDuplicate":
+        "你已举报过此内容",
+    "err.reportTargetMissing":
+        "未找到被举报的内容",
+    "err.banAdmin":
+        "无法停用管理员账号",
+    "err.banAlready":
+        "该账号已被停用",
+    "err.unbanNotBanned":
+        "该账号未被停用",
+    "err.userNotFound":
+        "未找到用户",
+    "err.usernameTaken":
+        "该用户名已被使用",
+    "err.unauthorized":
+        "请先登录后再操作",
+    "err.forbidden":
+        "你没有执行此操作的权限",
+    "err.generic":
+        "出现问题，请稍后重试。",
+    "err.validation":
+        "提交的数据无效",
+    "err.jsonBody":
+        "无法读取请求内容",
+    "err.reviewsLoadFailed":
+        "无法加载评价，请稍后重试。",
 };
 
 const es: Catalogue = {
@@ -3202,8 +3310,6 @@ const es: Catalogue = {
         "Los datos de juegos son proporcionados por",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "Tu compañero definitivo para gestionar tu biblioteca de juegos.",
     "home.trending":
         "🔥 Tendencias ahora",
     "home.bestOf2024":
@@ -3736,8 +3842,6 @@ const es: Catalogue = {
         "Si crees que se trata de un error, contacta con el equipo de soporte.",
     "banned.signOut":
         "Cerrar sesión",
-    "banned.reason":
-        "Motivo:",
     "adminView.title":
         "Vista de administrador: este es un perfil privado",
     "adminView.text":
@@ -4204,6 +4308,44 @@ const es: Catalogue = {
         "Carátula de {name}",
     "a11y.storeLogo":
         "Logotipo de {name}",
+    "err.reviewExists":
+        "Ya has reseñado este juego",
+    "err.reviewNotFound":
+        "Reseña no encontrada",
+    "err.reviewInvalid":
+        "El contenido de la reseña no es válido",
+    "err.reviewTooLong":
+        "La reseña no puede superar los 2000 caracteres",
+    "err.reviewDangerous":
+        "La reseña contiene código potencialmente peligroso",
+    "err.reviewRewritten":
+        "La reseña se modificó demasiado al depurarla",
+    "err.reportDuplicate":
+        "Ya has denunciado este contenido",
+    "err.reportTargetMissing":
+        "No se encontró el contenido denunciado",
+    "err.banAdmin":
+        "No se pueden suspender cuentas de administrador",
+    "err.banAlready":
+        "Esta cuenta ya está suspendida",
+    "err.unbanNotBanned":
+        "Esta cuenta no está suspendida",
+    "err.userNotFound":
+        "Usuario no encontrado",
+    "err.usernameTaken":
+        "Ese nombre de usuario ya está en uso",
+    "err.unauthorized":
+        "Inicia sesión para hacer eso",
+    "err.forbidden":
+        "No tienes permiso para hacer eso",
+    "err.generic":
+        "Algo salió mal. Inténtalo de nuevo más tarde.",
+    "err.validation":
+        "Los datos enviados no son válidos",
+    "err.jsonBody":
+        "No se pudo leer la solicitud",
+    "err.reviewsLoadFailed":
+        "No se pudieron cargar las reseñas. Inténtalo de nuevo más tarde.",
 };
 
 const hi: Catalogue = {
@@ -4245,8 +4387,6 @@ const hi: Catalogue = {
         "गेम डेटा यहाँ से प्राप्त",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "अपनी गेम लाइब्रेरी प्रबंधित करने का सर्वोत्तम साथी।",
     "home.trending":
         "🔥 अभी ट्रेंडिंग",
     "home.bestOf2024":
@@ -4779,8 +4919,6 @@ const hi: Catalogue = {
         "यदि आपको लगता है कि यह गलती से हुआ है, तो सहायता टीम से संपर्क करें।",
     "banned.signOut":
         "लॉग आउट",
-    "banned.reason":
-        "कारण:",
     "adminView.title":
         "एडमिन दृश्य: यह एक निजी प्रोफ़ाइल है",
     "adminView.text":
@@ -5247,6 +5385,44 @@ const hi: Catalogue = {
         "{name} कवर चित्र",
     "a11y.storeLogo":
         "{name} लोगो",
+    "err.reviewExists":
+        "आप इस गेम की समीक्षा पहले ही कर चुके हैं",
+    "err.reviewNotFound":
+        "समीक्षा नहीं मिली",
+    "err.reviewInvalid":
+        "समीक्षा की सामग्री मान्य नहीं है",
+    "err.reviewTooLong":
+        "समीक्षा 2000 अक्षरों से अधिक नहीं हो सकती",
+    "err.reviewDangerous":
+        "समीक्षा में संभावित हानिकारक कोड है",
+    "err.reviewRewritten":
+        "साफ़ करते समय समीक्षा बहुत अधिक बदल गई",
+    "err.reportDuplicate":
+        "आप इस सामग्री की शिकायत पहले ही कर चुके हैं",
+    "err.reportTargetMissing":
+        "शिकायत की गई सामग्री नहीं मिली",
+    "err.banAdmin":
+        "एडमिन खाते निलंबित नहीं किए जा सकते",
+    "err.banAlready":
+        "यह खाता पहले से निलंबित है",
+    "err.unbanNotBanned":
+        "यह खाता निलंबित नहीं है",
+    "err.userNotFound":
+        "उपयोगकर्ता नहीं मिला",
+    "err.usernameTaken":
+        "यह उपयोगकर्ता नाम पहले से लिया जा चुका है",
+    "err.unauthorized":
+        "यह करने के लिए साइन इन करें",
+    "err.forbidden":
+        "आपके पास यह करने की अनुमति नहीं है",
+    "err.generic":
+        "कुछ गलत हो गया। कृपया बाद में पुनः प्रयास करें।",
+    "err.validation":
+        "भेजा गया डेटा मान्य नहीं है",
+    "err.jsonBody":
+        "अनुरोध पढ़ा नहीं जा सका",
+    "err.reviewsLoadFailed":
+        "समीक्षाएँ लोड नहीं हो सकीं। कृपया बाद में पुनः प्रयास करें।",
 };
 
 const ar: Catalogue = {
@@ -5288,8 +5464,6 @@ const ar: Catalogue = {
         "بيانات الألعاب مقدمة من",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "رفيقك الأمثل لإدارة مكتبة ألعابك.",
     "home.trending":
         "🔥 الرائج الآن",
     "home.bestOf2024":
@@ -5822,8 +5996,6 @@ const ar: Catalogue = {
         "إذا كنت تعتقد أن هذا خطأ، فتواصل مع فريق الدعم.",
     "banned.signOut":
         "تسجيل الخروج",
-    "banned.reason":
-        "السبب:",
     "adminView.title":
         "عرض المسؤول: هذا ملف شخصي خاص",
     "adminView.text":
@@ -6290,6 +6462,44 @@ const ar: Catalogue = {
         "غلاف {name}",
     "a11y.storeLogo":
         "شعار {name}",
+    "err.reviewExists":
+        "لقد قيّمت هذه اللعبة بالفعل",
+    "err.reviewNotFound":
+        "لم يتم العثور على التقييم",
+    "err.reviewInvalid":
+        "محتوى التقييم غير صالح",
+    "err.reviewTooLong":
+        "لا يمكن أن يتجاوز التقييم 2000 حرف",
+    "err.reviewDangerous":
+        "يحتوي التقييم على تعليمات برمجية قد تكون ضارة",
+    "err.reviewRewritten":
+        "تم تعديل التقييم بشكل كبير أثناء التنقية",
+    "err.reportDuplicate":
+        "لقد أبلغت عن هذا المحتوى بالفعل",
+    "err.reportTargetMissing":
+        "لم يتم العثور على المحتوى المُبلَّغ عنه",
+    "err.banAdmin":
+        "لا يمكن تعليق حسابات المشرفين",
+    "err.banAlready":
+        "هذا الحساب معلّق بالفعل",
+    "err.unbanNotBanned":
+        "هذا الحساب غير معلّق",
+    "err.userNotFound":
+        "لم يتم العثور على المستخدم",
+    "err.usernameTaken":
+        "اسم المستخدم هذا مستخدم بالفعل",
+    "err.unauthorized":
+        "يرجى تسجيل الدخول للقيام بذلك",
+    "err.forbidden":
+        "ليس لديك إذن للقيام بذلك",
+    "err.generic":
+        "حدث خطأ ما. يرجى المحاولة لاحقًا.",
+    "err.validation":
+        "البيانات المرسلة غير صالحة",
+    "err.jsonBody":
+        "تعذّر قراءة الطلب",
+    "err.reviewsLoadFailed":
+        "تعذّر تحميل التقييمات. يرجى المحاولة لاحقًا.",
 };
 
 const fr: Catalogue = {
@@ -6331,8 +6541,6 @@ const fr: Catalogue = {
         "Les données de jeux sont fournies par",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "Votre compagnon idéal pour gérer votre ludothèque.",
     "home.trending":
         "🔥 Tendances du moment",
     "home.bestOf2024":
@@ -6865,8 +7073,6 @@ const fr: Catalogue = {
         "Si vous pensez qu'il s'agit d'une erreur, contactez l'équipe de support.",
     "banned.signOut":
         "Déconnexion",
-    "banned.reason":
-        "Motif :",
     "adminView.title":
         "Vue administrateur : ce profil est privé",
     "adminView.text":
@@ -7333,6 +7539,44 @@ const fr: Catalogue = {
         "Jaquette de {name}",
     "a11y.storeLogo":
         "Logo {name}",
+    "err.reviewExists":
+        "Vous avez déjà évalué ce jeu",
+    "err.reviewNotFound":
+        "Avis introuvable",
+    "err.reviewInvalid":
+        "Le contenu de l'avis n'est pas valide",
+    "err.reviewTooLong":
+        "L'avis ne peut pas dépasser 2000 caractères",
+    "err.reviewDangerous":
+        "L'avis contient du code potentiellement dangereux",
+    "err.reviewRewritten":
+        "L'avis a été trop modifié lors du nettoyage",
+    "err.reportDuplicate":
+        "Vous avez déjà signalé ce contenu",
+    "err.reportTargetMissing":
+        "Contenu signalé introuvable",
+    "err.banAdmin":
+        "Les comptes administrateur ne peuvent pas être suspendus",
+    "err.banAlready":
+        "Ce compte est déjà suspendu",
+    "err.unbanNotBanned":
+        "Ce compte n'est pas suspendu",
+    "err.userNotFound":
+        "Utilisateur introuvable",
+    "err.usernameTaken":
+        "Ce nom d'utilisateur est déjà pris",
+    "err.unauthorized":
+        "Connectez-vous pour effectuer cette action",
+    "err.forbidden":
+        "Vous n'avez pas la permission de faire cela",
+    "err.generic":
+        "Une erreur est survenue. Veuillez réessayer plus tard.",
+    "err.validation":
+        "Les données envoyées ne sont pas valides",
+    "err.jsonBody":
+        "La requête n'a pas pu être lue",
+    "err.reviewsLoadFailed":
+        "Les avis n'ont pas pu être chargés. Veuillez réessayer plus tard.",
 };
 
 const pt: Catalogue = {
@@ -7374,8 +7618,6 @@ const pt: Catalogue = {
         "Os dados dos jogos são fornecidos por",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "Seu companheiro definitivo para gerenciar sua biblioteca de jogos.",
     "home.trending":
         "🔥 Em alta agora",
     "home.bestOf2024":
@@ -7908,8 +8150,6 @@ const pt: Catalogue = {
         "Se você acredita que isso foi um erro, entre em contato com a equipe de suporte.",
     "banned.signOut":
         "Sair",
-    "banned.reason":
-        "Motivo:",
     "adminView.title":
         "Visão de administrador: este é um perfil privado",
     "adminView.text":
@@ -8376,6 +8616,44 @@ const pt: Catalogue = {
         "Capa de {name}",
     "a11y.storeLogo":
         "Logotipo de {name}",
+    "err.reviewExists":
+        "Já avaliaste este jogo",
+    "err.reviewNotFound":
+        "Avaliação não encontrada",
+    "err.reviewInvalid":
+        "O conteúdo da avaliação não é válido",
+    "err.reviewTooLong":
+        "A avaliação não pode exceder 2000 caracteres",
+    "err.reviewDangerous":
+        "A avaliação contém código potencialmente perigoso",
+    "err.reviewRewritten":
+        "A avaliação foi demasiado alterada na limpeza",
+    "err.reportDuplicate":
+        "Já denunciaste este conteúdo",
+    "err.reportTargetMissing":
+        "Conteúdo denunciado não encontrado",
+    "err.banAdmin":
+        "Não é possível suspender contas de administrador",
+    "err.banAlready":
+        "Esta conta já está suspensa",
+    "err.unbanNotBanned":
+        "Esta conta não está suspensa",
+    "err.userNotFound":
+        "Utilizador não encontrado",
+    "err.usernameTaken":
+        "Esse nome de utilizador já está em uso",
+    "err.unauthorized":
+        "Inicia sessão para fazer isso",
+    "err.forbidden":
+        "Não tens permissão para fazer isso",
+    "err.generic":
+        "Algo correu mal. Tenta novamente mais tarde.",
+    "err.validation":
+        "Os dados enviados não são válidos",
+    "err.jsonBody":
+        "Não foi possível ler o pedido",
+    "err.reviewsLoadFailed":
+        "Não foi possível carregar as avaliações. Tenta novamente mais tarde.",
 };
 
 const ru: Catalogue = {
@@ -8417,8 +8695,6 @@ const ru: Catalogue = {
         "Данные об играх предоставлены",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "Ваш идеальный помощник для управления игровой библиотекой.",
     "home.trending":
         "🔥 В тренде сейчас",
     "home.bestOf2024":
@@ -8951,8 +9227,6 @@ const ru: Catalogue = {
         "Если вы считаете, что это ошибка, свяжитесь со службой поддержки.",
     "banned.signOut":
         "Выйти",
-    "banned.reason":
-        "Причина:",
     "adminView.title":
         "Просмотр администратора: это закрытый профиль",
     "adminView.text":
@@ -9419,6 +9693,44 @@ const ru: Catalogue = {
         "Обложка {name}",
     "a11y.storeLogo":
         "Логотип {name}",
+    "err.reviewExists":
+        "Вы уже оставили отзыв на эту игру",
+    "err.reviewNotFound":
+        "Отзыв не найден",
+    "err.reviewInvalid":
+        "Недопустимое содержание отзыва",
+    "err.reviewTooLong":
+        "Отзыв не может превышать 2000 символов",
+    "err.reviewDangerous":
+        "Отзыв содержит потенциально опасный код",
+    "err.reviewRewritten":
+        "Отзыв слишком сильно изменился при очистке",
+    "err.reportDuplicate":
+        "Вы уже пожаловались на этот материал",
+    "err.reportTargetMissing":
+        "Материал жалобы не найден",
+    "err.banAdmin":
+        "Нельзя заблокировать учётную запись администратора",
+    "err.banAlready":
+        "Эта учётная запись уже заблокирована",
+    "err.unbanNotBanned":
+        "Эта учётная запись не заблокирована",
+    "err.userNotFound":
+        "Пользователь не найден",
+    "err.usernameTaken":
+        "Это имя пользователя уже занято",
+    "err.unauthorized":
+        "Войдите, чтобы это сделать",
+    "err.forbidden":
+        "У вас нет прав на это действие",
+    "err.generic":
+        "Что-то пошло не так. Повторите попытку позже.",
+    "err.validation":
+        "Отправленные данные недействительны",
+    "err.jsonBody":
+        "Не удалось прочитать запрос",
+    "err.reviewsLoadFailed":
+        "Не удалось загрузить отзывы. Повторите попытку позже.",
 };
 
 const ja: Catalogue = {
@@ -9460,8 +9772,6 @@ const ja: Catalogue = {
         "ゲームデータの提供元",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "ゲームライブラリ管理のための最高の相棒。",
     "home.trending":
         "🔥 いま人気",
     "home.bestOf2024":
@@ -9994,8 +10304,6 @@ const ja: Catalogue = {
         "誤りだと思われる場合は、サポートチームにお問い合わせください。",
     "banned.signOut":
         "ログアウト",
-    "banned.reason":
-        "理由：",
     "adminView.title":
         "管理者ビュー：これは非公開プロフィールです",
     "adminView.text":
@@ -10462,6 +10770,44 @@ const ja: Catalogue = {
         "{name} のカバー画像",
     "a11y.storeLogo":
         "{name} のロゴ",
+    "err.reviewExists":
+        "このゲームはすでにレビュー済みです",
+    "err.reviewNotFound":
+        "レビューが見つかりません",
+    "err.reviewInvalid":
+        "レビューの内容が無効です",
+    "err.reviewTooLong":
+        "レビューは2000文字以内で入力してください",
+    "err.reviewDangerous":
+        "レビューに危険な可能性のあるコードが含まれています",
+    "err.reviewRewritten":
+        "クリーンアップ時にレビューが大きく変更されました",
+    "err.reportDuplicate":
+        "このコンテンツはすでに通報済みです",
+    "err.reportTargetMissing":
+        "通報対象のコンテンツが見つかりません",
+    "err.banAdmin":
+        "管理者アカウントは停止できません",
+    "err.banAlready":
+        "このアカウントはすでに停止されています",
+    "err.unbanNotBanned":
+        "このアカウントは停止されていません",
+    "err.userNotFound":
+        "ユーザーが見つかりません",
+    "err.usernameTaken":
+        "このユーザー名はすでに使われています",
+    "err.unauthorized":
+        "実行するにはサインインしてください",
+    "err.forbidden":
+        "この操作を行う権限がありません",
+    "err.generic":
+        "問題が発生しました。しばらくしてからもう一度お試しください。",
+    "err.validation":
+        "送信されたデータが無効です",
+    "err.jsonBody":
+        "リクエストを読み取れませんでした",
+    "err.reviewsLoadFailed":
+        "レビューを読み込めませんでした。しばらくしてからもう一度お試しください。",
 };
 
 const ko: Catalogue = {
@@ -10503,8 +10849,6 @@ const ko: Catalogue = {
         "게임 데이터 제공",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "게임 라이브러리 관리를 위한 최고의 파트너.",
     "home.trending":
         "🔥 지금 인기",
     "home.bestOf2024":
@@ -11037,8 +11381,6 @@ const ko: Catalogue = {
         "오류라고 생각되면 지원팀에 문의하세요.",
     "banned.signOut":
         "로그아웃",
-    "banned.reason":
-        "사유:",
     "adminView.title":
         "관리자 보기: 비공개 프로필입니다",
     "adminView.text":
@@ -11505,6 +11847,44 @@ const ko: Catalogue = {
         "{name} 커버 이미지",
     "a11y.storeLogo":
         "{name} 로고",
+    "err.reviewExists":
+        "이미 이 게임을 평가했습니다",
+    "err.reviewNotFound":
+        "리뷰를 찾을 수 없습니다",
+    "err.reviewInvalid":
+        "리뷰 내용이 올바르지 않습니다",
+    "err.reviewTooLong":
+        "리뷰는 2000자를 넘을 수 없습니다",
+    "err.reviewDangerous":
+        "리뷰에 위험할 수 있는 코드가 포함되어 있습니다",
+    "err.reviewRewritten":
+        "정리 과정에서 리뷰가 너무 많이 변경되었습니다",
+    "err.reportDuplicate":
+        "이미 이 콘텐츠를 신고했습니다",
+    "err.reportTargetMissing":
+        "신고된 콘텐츠를 찾을 수 없습니다",
+    "err.banAdmin":
+        "관리자 계정은 정지할 수 없습니다",
+    "err.banAlready":
+        "이미 정지된 계정입니다",
+    "err.unbanNotBanned":
+        "정지되지 않은 계정입니다",
+    "err.userNotFound":
+        "사용자를 찾을 수 없습니다",
+    "err.usernameTaken":
+        "이미 사용 중인 사용자 이름입니다",
+    "err.unauthorized":
+        "실행하려면 로그인하세요",
+    "err.forbidden":
+        "이 작업을 수행할 권한이 없습니다",
+    "err.generic":
+        "문제가 발생했습니다. 나중에 다시 시도하세요.",
+    "err.validation":
+        "보낸 데이터가 올바르지 않습니다",
+    "err.jsonBody":
+        "요청을 읽을 수 없습니다",
+    "err.reviewsLoadFailed":
+        "리뷰를 불러오지 못했습니다. 나중에 다시 시도하세요.",
 };
 
 const it: Catalogue = {
@@ -11546,8 +11926,6 @@ const it: Catalogue = {
         "I dati sui giochi sono forniti da",
     "home.title":
         "GameHub Backlog",
-    "home.subtitle":
-        "Il tuo compagno ideale per gestire la tua libreria di giochi.",
     "home.trending":
         "🔥 Di tendenza ora",
     "home.bestOf2024":
@@ -12080,8 +12458,6 @@ const it: Catalogue = {
         "Se ritieni che si tratti di un errore, contatta il team di supporto.",
     "banned.signOut":
         "Esci",
-    "banned.reason":
-        "Motivo:",
     "adminView.title":
         "Vista amministratore: questo è un profilo privato",
     "adminView.text":
@@ -12548,6 +12924,44 @@ const it: Catalogue = {
         "Copertina di {name}",
     "a11y.storeLogo":
         "Logo di {name}",
+    "err.reviewExists":
+        "Hai già recensito questo gioco",
+    "err.reviewNotFound":
+        "Recensione non trovata",
+    "err.reviewInvalid":
+        "Il contenuto della recensione non è valido",
+    "err.reviewTooLong":
+        "La recensione non può superare i 2000 caratteri",
+    "err.reviewDangerous":
+        "La recensione contiene codice potenzialmente dannoso",
+    "err.reviewRewritten":
+        "La recensione è stata modificata troppo durante la pulizia",
+    "err.reportDuplicate":
+        "Hai già segnalato questo contenuto",
+    "err.reportTargetMissing":
+        "Contenuto segnalato non trovato",
+    "err.banAdmin":
+        "Gli account amministratore non possono essere sospesi",
+    "err.banAlready":
+        "Questo account è già sospeso",
+    "err.unbanNotBanned":
+        "Questo account non è sospeso",
+    "err.userNotFound":
+        "Utente non trovato",
+    "err.usernameTaken":
+        "Questo nome utente è già in uso",
+    "err.unauthorized":
+        "Accedi per eseguire questa azione",
+    "err.forbidden":
+        "Non hai il permesso di farlo",
+    "err.generic":
+        "Si è verificato un problema. Riprova più tardi.",
+    "err.validation":
+        "I dati inviati non sono validi",
+    "err.jsonBody":
+        "Impossibile leggere la richiesta",
+    "err.reviewsLoadFailed":
+        "Impossibile caricare le recensioni. Riprova più tardi.",
 };
 
 export type TranslationKey = keyof typeof vi;
