@@ -32,6 +32,129 @@ declare module "next-auth" {
 const prisma = new PrismaClient()
 
 /**
+ * Returns true when an env var holds a real value.
+ * Placeholders from .env.example (`REPLACE_ME_*`) and empty strings count as missing.
+ */
+const isConfigured = (value: string | undefined): value is string => {
+    if (!value) return false
+    const trimmed = value.trim()
+    if (!trimmed) return false
+    return !trimmed.startsWith('REPLACE_ME')
+}
+
+/**
+ * Steam needs a valid Steam Web API key: the provider uses it to call
+ * ISteamUser/GetPlayerSummaries right after the OpenID handshake. A random
+ * string passes the provider's own non-empty check but fails at Steam with 401,
+ * so validate the expected shape (32 hex chars) as well.
+ */
+const isSteamWebApiKey = (value: string | undefined): value is string =>
+    isConfigured(value) && /^[0-9A-Fa-f]{32}$/.test(value.trim())
+
+/**
+ * Builds the provider list, skipping any provider whose credentials are absent.
+ *
+ * Every provider here is constructed eagerly. If one of them throws (Steam throws
+ * when clientSecret is empty, Auth.js throws on missing Google credentials), the
+ * whole provider array breaks and *every* sign-in method returns
+ * `error=Configuration` — including ones that are correctly configured.
+ * Opting out per provider keeps the remaining methods usable.
+ */
+const buildProviders = (req: Request | undefined) => {
+    const providers = []
+
+    const steamSecret = process.env.NEXTAUTH_STEAM_SECRET
+    if (isSteamWebApiKey(steamSecret)) {
+        providers.push(
+            SteamProvider((req ?? new Request(`${process.env.NEXTAUTH_URL}/api/auth`)) as Request, {
+                clientSecret: steamSecret,
+                callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/oauth-proxy`,
+            })
+        )
+    } else {
+        console.warn(
+            '[Auth] Steam sign-in disabled: NEXTAUTH_STEAM_SECRET must be a 32-character Steam Web API key (https://steamcommunity.com/dev/apikey).'
+        )
+    }
+
+    if (isConfigured(process.env.AUTH_GOOGLE_ID) && isConfigured(process.env.AUTH_GOOGLE_SECRET)) {
+        providers.push(
+            Google({
+                clientId: process.env.AUTH_GOOGLE_ID,
+                clientSecret: process.env.AUTH_GOOGLE_SECRET,
+                allowDangerousEmailAccountLinking: true, // Allow linking accounts with same email
+                authorization: {
+                    params: {
+                        scope: 'openid email profile', // Requested OAuth scopes
+                    },
+                },
+            })
+        )
+    } else {
+        console.warn('[Auth] Google sign-in disabled: AUTH_GOOGLE_ID / AUTH_GOOGLE_SECRET not configured.')
+    }
+
+    if (isConfigured(process.env.AUTH_DISCORD_ID) && isConfigured(process.env.AUTH_DISCORD_SECRET)) {
+        providers.push(
+            Discord({
+                clientId: process.env.AUTH_DISCORD_ID,
+                clientSecret: process.env.AUTH_DISCORD_SECRET,
+                allowDangerousEmailAccountLinking: true,
+                authorization: {
+                    params: {
+                        scope: 'identify email',
+                    },
+                },
+                profile(profile) {
+                    // Ensure we only keep name, email, image (username handled separately)
+                    return {
+                        id: profile.id,
+                        name: profile.global_name || profile.username,
+                        email: profile.email,
+                        image: profile.avatar
+                            ? `https://cdn.discordapp.com/avatars/${profile.id}/${profile.avatar}.png`
+                            : undefined,
+                    } as any;
+                },
+            })
+        )
+    } else {
+        console.warn('[Auth] Discord sign-in disabled: AUTH_DISCORD_ID / AUTH_DISCORD_SECRET not configured.')
+    }
+
+    if (
+        isConfigured(process.env.EMAIL_SERVER_HOST) &&
+        isConfigured(process.env.EMAIL_SERVER_USER) &&
+        isConfigured(process.env.EMAIL_SERVER_PASSWORD)
+    ) {
+        providers.push(
+            // Email provider for passwordless authentication
+            Nodemailer({
+                server: {
+                    host: process.env.EMAIL_SERVER_HOST,
+                    port: parseInt(process.env.EMAIL_SERVER_PORT || '587', 10),
+                    auth: {
+                        user: process.env.EMAIL_SERVER_USER,
+                        pass: process.env.EMAIL_SERVER_PASSWORD,
+                    },
+                },
+                from: process.env.EMAIL_FROM // Sender email address
+            })
+        )
+    } else {
+        console.warn('[Auth] Email sign-in disabled: EMAIL_SERVER_* credentials not configured.')
+    }
+
+    if (providers.length === 0) {
+        console.error(
+            '[Auth] No sign-in providers are configured. Set credentials for at least one provider or nobody can sign in.'
+        )
+    }
+
+    return providers
+}
+
+/**
  * NextAuth configuration object
  * Defines authentication providers, session strategy, and custom callbacks
  */
@@ -53,60 +176,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
         error: "/auth/auth-error", // Authentication error page
     },
 
-    // Authentication providers configuration
-    providers: [
-        // Steam provider (authjs-steam-provider)
-        SteamProvider((req ?? new Request(`${process.env.NEXTAUTH_URL}/api/auth`)) as Request, {
-            clientSecret: process.env.NEXTAUTH_STEAM_SECRET!,
-            callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/oauth-proxy`,
-        }),
-        // Google OAuth provider
-        Google({
-            clientId: process.env.AUTH_GOOGLE_ID,
-            clientSecret: process.env.AUTH_GOOGLE_SECRET,
-            allowDangerousEmailAccountLinking: true, // Allow linking accounts with same email
-            authorization: {
-                params: {
-                    scope: 'openid email profile', // Requested OAuth scopes
-                },
-            },
-        }),
-        // Discord OAuth provider
-        Discord({
-            clientId: process.env.AUTH_DISCORD_ID!,
-            clientSecret: process.env.AUTH_DISCORD_SECRET!,
-            allowDangerousEmailAccountLinking: true,
-            authorization: {
-                params: {
-                    scope: 'identify email',
-                },
-            },
-            profile(profile) {
-                // Ensure we only keep name, email, image (username handled separately)
-                return {
-                    id: profile.id,
-                    name: profile.global_name || profile.username,
-                    email: profile.email,
-                    image: profile.avatar
-                        ? `https://cdn.discordapp.com/avatars/${profile.id}/${profile.avatar}.png`
-                        : undefined,
-                } as any;
-            },
-        }),
-
-        // Email provider for passwordless authentication
-        Nodemailer({
-            server: {
-                host: process.env.EMAIL_SERVER_HOST,
-                port: parseInt(process.env.EMAIL_SERVER_PORT!, 10),
-                auth: {
-                    user: process.env.EMAIL_SERVER_USER,
-                    pass: process.env.EMAIL_SERVER_PASSWORD,
-                },
-            },
-            from: process.env.EMAIL_FROM // Sender email address
-        })
-    ],
+    // Authentication providers configuration (built dynamically: providers with
+    // missing credentials are skipped so one broken provider cannot break the rest)
+    providers: buildProviders(req),
 
     // Custom callbacks for token and session management
     callbacks: {

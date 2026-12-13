@@ -12,6 +12,7 @@ interface HomePageProps {
   gamesUpcoming: Game[];
   gamesRecent: Game[];
   isAuthenticated: boolean;
+  gamesUnavailable?: boolean;
 }
 
 export default function HomePage({
@@ -19,7 +20,8 @@ export default function HomePage({
   gamesPopular,
   gamesUpcoming,
   gamesRecent,
-  isAuthenticated
+  isAuthenticated,
+  gamesUnavailable = false
 }: HomePageProps) {
 
   const mainStyle = {
@@ -51,13 +53,26 @@ export default function HomePage({
       {/* Content Sections with Enhanced Spacing */}
       <div className="relative z-10">
         <div className="container mx-auto px-4 lg:px-8 py-4">
+          {gamesUnavailable && (
+            <div
+              role="status"
+              className="mb-8 rounded-xl border border-border_detail bg-color_sec px-5 py-4 text-color_text"
+            >
+              <p className="font-semibold">Game catalog is temporarily unavailable</p>
+              <p className="text-sm text-color_text_sec mt-1">
+                We couldn&apos;t reach the game data provider. The rest of the site works normally
+                — please try again in a few minutes.
+              </p>
+            </div>
+          )}
+
           {/* Popular Games Section */}
           <div className="mb-16 animate-on-load animate-slide-in-up">
             <GameSection
               title="🔥 Trending Now"
               games={gamesPopular}
-              coverImageUrl={getCoverImageUrl(`https://${gamesPopular[0]?.screenshots[0]?.url}`)}
-              isLoading={gamesPopular.length === 0}
+              coverImageUrl={getCoverImageUrl(`https://${gamesPopular[0]?.screenshots?.[0]?.url ?? ''}`)}
+              isLoading={!gamesUnavailable && gamesPopular.length === 0}
             />
           </div>
 
@@ -66,8 +81,8 @@ export default function HomePage({
             <GameSection
               title="🏆 Best of 2024"
               games={gamesPopularYear}
-              coverImageUrl={getCoverImageUrl(`https://${gamesPopularYear[0]?.screenshots[0]?.url}`)}
-              isLoading={gamesPopularYear.length === 0}
+              coverImageUrl={getCoverImageUrl(`https://${gamesPopularYear[0]?.screenshots?.[0]?.url ?? ''}`)}
+              isLoading={!gamesUnavailable && gamesPopularYear.length === 0}
             />
           </div>
 
@@ -77,7 +92,7 @@ export default function HomePage({
               title="🆕 Recently Released"
               games={gamesRecent}
               coverImageUrl={getCoverImageUrl(`https://${gamesRecent[0]?.screenshots?.[0]?.url || ''}`)}
-              isLoading={gamesRecent.length === 0}
+              isLoading={!gamesUnavailable && gamesRecent.length === 0}
             />
           </div>
 
@@ -86,8 +101,8 @@ export default function HomePage({
             <GameSection
               title="🚀 Coming Soon"
               games={gamesUpcoming}
-              coverImageUrl={getCoverImageUrl(`https://${gamesUpcoming[0]?.screenshots[0]?.url}`)}
-              isLoading={gamesUpcoming.length === 0}
+              coverImageUrl={getCoverImageUrl(`https://${gamesUpcoming[0]?.screenshots?.[0]?.url ?? ''}`)}
+              isLoading={!gamesUnavailable && gamesUpcoming.length === 0}
             />
           </div>
         </div>

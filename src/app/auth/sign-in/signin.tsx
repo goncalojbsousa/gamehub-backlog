@@ -4,6 +4,7 @@ import { Logo } from "@/src/components/svg/logo";
 import { handleGoogleSignIn } from "@/src/lib/auth/googleSignInServerAction";
 import { handleDiscordSignIn } from "@/src/lib/auth/discordSignInServerAction";
 import { handleSteamSignIn } from "@/src/lib/auth/steamSignInServerAction";
+import { STEAM_AUTH_ENABLED } from "@/src/constants/authFeatures";
 import { FcGoogle } from "react-icons/fc";
 import { FaDiscord } from "react-icons/fa";
 import { SiSteam } from "react-icons/si";
@@ -67,13 +68,15 @@ export const SignInPage: React.FC = () => {
                                                 <span className="text-base">Sign in with Discord</span>
                                             </button>
 
-                                            <button 
-                                                onClick={() => handleSteamSignIn()} 
-                                                className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
-                                            >
-                                                <SiSteam className="text-xl" />
-                                                <span className="text-base">Sign in with Steam</span>
-                                            </button>
+                                            {STEAM_AUTH_ENABLED && (
+                                                <button 
+                                                    onClick={() => handleSteamSignIn()} 
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
+                                                >
+                                                    <SiSteam className="text-xl" />
+                                                    <span className="text-base">Sign in with Steam</span>
+                                                </button>
+                                            )}
                                             
                                             <div className="text-center">
                                                 <p className="text-color_text_sec text-sm">
