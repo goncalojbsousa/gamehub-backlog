@@ -9,6 +9,7 @@ import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useUser } from "@/src/context/userContext";
 import { validateUsername, sanitizeUsername } from "@/src/utils/validationUtils";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface ProfileFormData {
   name: string;
@@ -21,6 +22,7 @@ export default function ProfileSettings() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { updateUserData, userRole } = useUser();
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [usernameChecking, setUsernameChecking] = useState(false);
@@ -81,7 +83,7 @@ export default function ProfileSettings() {
         try {
           const res = await fetch('/api/user/completeSteamLink', { method: 'POST' });
           if (res.ok) {
-            setMessage({ type: 'success', text: 'Steam linked successfully.' });
+            setMessage({ type: 'success', text: t('settings.steamLinked') });
             // Reload current user
             const refreshed = await fetch('/api/user/getCurrentUser');
             if (refreshed.ok) {
@@ -90,10 +92,10 @@ export default function ProfileSettings() {
             }
           } else {
             const err = await res.json().catch(() => ({}));
-            setMessage({ type: 'error', text: err.message || 'Failed to complete Steam linking.' });
+            setMessage({ type: 'error', text: err.message || t('settings.steamLinkFailed') });
           }
         } catch (e) {
-          setMessage({ type: 'error', text: 'Unexpected error completing Steam linking.' });
+          setMessage({ type: 'error', text: t('settings.steamLinkError') });
         } finally {
           // Clean the query param
           const url = new URL(window.location.href);
@@ -111,9 +113,9 @@ export default function ProfileSettings() {
     const error = searchParams?.get('steam_link_error');
     if (!error) return;
     if (error === 'already_linked') {
-      setMessage({ type: 'error', text: 'This Steam account is already linked to another account.' });
+      setMessage({ type: 'error', text: t('settings.steamAlreadyLinked') });
     } else {
-      setMessage({ type: 'error', text: 'Failed to link Steam account.' });
+      setMessage({ type: 'error', text: t('settings.steamLinkFailed') });
     }
     const url = new URL(window.location.href);
     url.searchParams.delete('steam_link_error');
@@ -172,7 +174,7 @@ export default function ProfileSettings() {
     // Validate username before submission
     const usernameValidation = validateUsername(formData.username);
     if (!usernameValidation.isValid) {
-      setMessage({ type: 'error', text: usernameValidation.error || 'Invalid username format' });
+      setMessage({ type: 'error', text: usernameValidation.error || t('settings.invalidUsername') });
       return;
     }
     
@@ -194,13 +196,13 @@ export default function ProfileSettings() {
       } catch (parseError) {
         // Handle JSON parsing errors
         console.error('Failed to parse response:', parseError);
-        setMessage({ type: 'error', text: 'Server error: Invalid response format' });
+        setMessage({ type: 'error', text: t('settings.invalidResponse') });
         setLoading(false);
         return;
       }
 
       if (response.ok) {
-        setMessage({ type: 'success', text: 'Profile updated successfully!' });
+        setMessage({ type: 'success', text: t('settings.updated') });
         
         // If username was changed, update context and redirect
         if (data.user && data.user.username !== session?.user?.username) {
@@ -221,11 +223,11 @@ export default function ProfileSettings() {
           window.location.reload();
         }
       } else {
-        setMessage({ type: 'error', text: data.message || 'Failed to update profile' });
+        setMessage({ type: 'error', text: data.message || t('settings.updateFailed') });
       }
     } catch (error) {
       console.error('Error updating profile:', error);
-      setMessage({ type: 'error', text: 'An error occurred while updating your profile' });
+      setMessage({ type: 'error', text: t('settings.updateError') });
     } finally {
       setLoading(false);
     }
@@ -239,7 +241,7 @@ export default function ProfileSettings() {
           <div className="flex justify-center items-center min-h-[400px]">
             <div className="text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-color_accent mx-auto mb-4"></div>
-              <p className="text-color_text_sec">Loading...</p>
+              <p className="text-color_text_sec">{t('settings.loading')}</p>
             </div>
           </div>
         </div>
@@ -273,7 +275,7 @@ export default function ProfileSettings() {
           <div className="container mx-auto px-4 lg:px-8 py-8">
             <div className="max-w-2xl mx-auto">
               <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail animate-slide-in-up">
-                <h1 className="text-3xl font-bold text-color_text mb-6">Profile Settings</h1>
+                <h1 className="text-3xl font-bold text-color_text mb-6">{t('settings.title')}</h1>
                 
                 {message && (
                   <div className={`mb-6 p-4 rounded-lg border-2 ${
@@ -300,7 +302,7 @@ export default function ProfileSettings() {
                   {/* Name Field */}
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-color_text mb-2">
-                      Display Name
+                      {t('settings.displayName')}
                     </label>
                     <input
                       type="text"
@@ -308,18 +310,18 @@ export default function ProfileSettings() {
                       value={formData.name}
                       onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                       className="w-full p-3 rounded-lg bg-color_sec border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec"
-                      placeholder="Enter your display name"
+                      placeholder={t('settings.displayNamePlaceholder')}
                       maxLength={255}
                     />
                     <p className="text-xs text-color_text_sec mt-1">
-                      This is how your name will appear to other users
+                      {t('settings.displayNameHelp')}
                     </p>
                   </div>
 
                   {/* Username Field */}
                   <div>
                     <label htmlFor="username" className="block text-sm font-semibold text-color_text mb-2">
-                      Username
+                      {t('settings.username')}
                     </label>
                     <div className="relative">
                       <input
@@ -332,7 +334,7 @@ export default function ProfileSettings() {
                             ? 'border-red-500 focus:border-red-500' 
                             : 'border-border_detail'
                         }`}
-                        placeholder="Enter your username"
+                        placeholder={t('settings.usernamePlaceholder')}
                         maxLength={255}
                       />
                       {usernameChecking && (
@@ -361,40 +363,40 @@ export default function ProfileSettings() {
                             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
-                            Username is available
+                            {t('settings.usernameAvailable')}
                           </>
                         ) : (
                           <>
                             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
-                            Username is already taken
+                            {t('settings.usernameTaken')}
                           </>
                         )}
                       </p>
                     )}
                     
                     <p className="text-xs text-color_text_sec mt-1">
-                      Must be 3-255 characters. Only letters, numbers, underscores (_), and hyphens (-) are allowed. No spaces.
+                      {t('settings.usernameHelp')}
                     </p>
                   </div>
 
                   {/* Bio Field */}
                   <div>
                     <label htmlFor="bio" className="block text-sm font-semibold text-color_text mb-2">
-                      Bio
+                      {t('settings.bio')}
                     </label>
                     <textarea
                       id="bio"
                       value={formData.bio}
                       onChange={(e) => setFormData(prev => ({ ...prev, bio: e.target.value }))}
                       className="w-full p-3 rounded-lg bg-color_sec border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec resize-none"
-                      placeholder="Tell others about yourself..."
+                      placeholder={t('settings.bioPlaceholder')}
                       rows={4}
                       maxLength={500}
                     />
                     <p className="text-xs text-color_text_sec mt-1">
-                      {formData.bio.length}/500 characters
+                      {t('settings.bioCounter', { count: formData.bio.length })}
                     </p>
                   </div>
 
@@ -403,10 +405,10 @@ export default function ProfileSettings() {
                     <div className="flex items-center justify-between p-4 bg-color_main rounded-lg border border-border_detail">
                       <div>
                         <label className="text-sm font-semibold text-color_text">
-                          Make my profile public
+                          {t('settings.publicProfile')}
                         </label>
                         <p className="text-xs text-color_text_sec mt-1">
-                          When enabled, other users can view your profile and game collection
+                          {t('settings.publicProfileHelp')}
                         </p>
                       </div>
                       <button
@@ -431,10 +433,10 @@ export default function ProfileSettings() {
                       <div className="flex items-center justify-between p-4 bg-color_main rounded-lg border border-border_detail">
                         <div>
                           <label className="text-sm font-semibold text-color_text">
-                            Steam Account
+                            {t('settings.steamAccount')}
                           </label>
                           <p className="text-xs text-color_text_sec mt-1">
-                            {steamLinked ? 'Your Steam account is linked.' : 'Link your Steam account to sign in with Steam and use Steam-based features.'}
+                            {steamLinked ? t('settings.steamNotLinkedText') : t('settings.steamNotLinkedText')}
                           </p>
                         </div>
                         {steamLinked ? (
@@ -445,25 +447,25 @@ export default function ProfileSettings() {
                                 const res = await fetch('/api/user/unlinkSteam', { method: 'POST' });
                                 if (res.ok) {
                                   setSteamLinked(false);
-                                  setMessage({ type: 'success', text: 'Steam unlinked successfully.' });
+                                  setMessage({ type: 'success', text: t('settings.steamUnlinked') });
                                 } else {
                                   const err = await res.json().catch(() => ({}));
-                                  setMessage({ type: 'error', text: err.message || 'Failed to unlink Steam.' });
+                                  setMessage({ type: 'error', text: err.message || t('settings.steamUnlinkFailed') });
                                 }
                               } catch {
-                                setMessage({ type: 'error', text: 'Unexpected error unlinking Steam.' });
+                                setMessage({ type: 'error', text: t('settings.steamUnlinkError') });
                               }
                             }}
                             className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
                           >
-                            Unlink Steam
+                            {t('settings.steamUnlink')}
                           </button>
                         ) : (
                           <Link
                             href="/api/auth/link/steam"
                             className="px-4 py-2 bg-color_reverse_sec text-color_main rounded-md hover:bg-color_reverse transition-colors"
                           >
-                            Link Steam
+                            {t('settings.steamLink')}
                           </Link>
                         )}
                       </div>
@@ -477,7 +479,7 @@ export default function ProfileSettings() {
                       disabled={loading || usernameAvailable === false || (usernameValidation !== null && !usernameValidation.isValid)}
                       className="w-full py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed text-lg"
                     >
-                      {loading ? 'Saving...' : 'Save Changes'}
+                      {loading ? t('settings.saving') : t('settings.save')}
                     </button>
                   </div>
                 </form>

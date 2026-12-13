@@ -4,6 +4,7 @@ import { themes } from "@/src/constants/themes";
 import { platforms } from "@/src/constants/platforms";
 import { perspectives } from "@/src/constants/perspectives";
 import { gameModes } from "@/src/constants/game-modes";
+import { useLanguage } from "@/src/context/languageContext";
 
 /**
  * Filters interface - Represents the structure of game filter selections
@@ -27,39 +28,41 @@ interface Filters {
  * @returns JSX element representing the complete filtering interface
  */
 export default function Filters({ selectedFilters, handleFilterChange }: { selectedFilters: Filters, handleFilterChange: (filterType: keyof Filters, value: string) => void }) {
+    const { t } = useLanguage();
+
     return (
         <>
             {/* Genres filter accordion */}
             <Accordion
-                title="Genres"
+                title={t('filters.genres')}
                 filters={genres}
                 selectedFilters={selectedFilters.genres}
                 handleFilterChange={(value) => handleFilterChange('genres', value)}
             />
             {/* Themes filter accordion */}
             <Accordion
-                title="Themes"
+                title={t('filters.themes')}
                 filters={themes}
                 selectedFilters={selectedFilters.themes}
                 handleFilterChange={(value) => handleFilterChange('themes', value)}
             />
             {/* Platforms filter accordion */}
             <Accordion
-                title="Platforms"
+                title={t('filters.platforms')}
                 filters={platforms}
                 selectedFilters={selectedFilters.platforms}
                 handleFilterChange={(value) => handleFilterChange('platforms', value)}
             />
             {/* Perspectives filter accordion */}
             <Accordion
-                title="Perspectives"
+                title={t('filters.perspectives')}
                 filters={perspectives}
                 selectedFilters={selectedFilters.perspectives}
                 handleFilterChange={(value) => handleFilterChange('perspectives', value)}
             />
             {/* Game modes filter accordion */}
             <Accordion
-                title="Game Modes"
+                title={t('filters.gameModes')}
                 filters={gameModes}
                 selectedFilters={selectedFilters.gameModes}
                 handleFilterChange={(value) => handleFilterChange('gameModes', value)}
