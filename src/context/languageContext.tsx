@@ -11,6 +11,12 @@ import {
 import { translations, type TranslationKey } from '@/src/constants/translations';
 
 /**
+ * Values substituted into `{placeholder}` tokens inside a translated string.
+ * e.g. `t('search.resultsFor', { count: 12, term: 'doom' })`
+ */
+type TranslateParams = Record<string, string | number>;
+
+/**
  * Type definition for language context
  * Mirrors the shape used by themeContext so the two providers feel consistent
  */
@@ -18,7 +24,7 @@ type LanguageContextType = {
     locale: LocaleCode;                          // Currently active locale
     setLocale: (locale: LocaleCode) => void;     // Switch language
     dir: 'ltr' | 'rtl';                          // Text direction for the active locale
-    t: (key: TranslationKey) => string;          // Translate a UI string
+    t: (key: TranslationKey, params?: TranslateParams) => string; // Translate a UI string
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -75,7 +81,14 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }, []);
 
     const t = useCallback(
-        (key: TranslationKey) => translations[locale][key] ?? translations[defaultLocale][key],
+        (key: TranslationKey, params?: TranslateParams) => {
+            const template = translations[locale][key] ?? translations[defaultLocale][key];
+            if (!params) return template;
+            // Replace every {token} that has a matching entry; unknown tokens stay visible
+            return template.replace(/\{(\w+)\}/g, (match, name: string) =>
+                Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match
+            );
+        },
         [locale]
     );
 

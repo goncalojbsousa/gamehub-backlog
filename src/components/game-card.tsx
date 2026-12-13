@@ -8,6 +8,7 @@ import { CiPlay1 } from "react-icons/ci";
 import { MdOutlineCancel } from "react-icons/md";
 import { FaList } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
+import { useLanguage } from "@/src/context/languageContext";
 
 /**
  * Props interface for the GameCard component
@@ -29,6 +30,7 @@ interface GameCardProps {
  */
 export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
     const { isAuthenticated } = useUser();
+    const { t } = useLanguage();
     const [currentStatus, setCurrentStatus] = useState(userGameStatus?.status || '');
     const [isUpdating, setIsUpdating] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
@@ -106,7 +108,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                 } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                title={currentStatus === 'Played' ? 'Click to remove status' : 'Click to set as Played'}
+                                title={currentStatus === 'Played' ? t('status.remove') : `${t('status.set')} ${t('status.played')}`}
                             >
                                 {updatingStatus === 'Played' ? (
                                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>
@@ -124,7 +126,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                 } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                title={currentStatus === 'Playing' ? 'Click to remove status' : 'Click to set as Playing'}
+                                title={currentStatus === 'Playing' ? t('status.remove') : `${t('status.set')} ${t('status.playing')}`}
                             >
                                 {updatingStatus === 'Playing' ? (
                                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>
@@ -142,7 +144,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                 } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                title={currentStatus === 'Dropped' ? 'Click to remove status' : 'Click to set as Dropped'}
+                                title={currentStatus === 'Dropped' ? t('status.remove') : `${t('status.set')} ${t('status.dropped')}`}
                             >
                                 {updatingStatus === 'Dropped' ? (
                                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>
@@ -160,7 +162,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                 } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                title={currentStatus === 'Plan to play' ? 'Click to remove status' : 'Click to set as Plan to Play'}
+                                title={currentStatus === 'Plan to play' ? t('status.remove') : `${t('status.set')} ${t('status.planToPlay')}`}
                             >
                                 {updatingStatus === 'Plan to play' ? (
                                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>

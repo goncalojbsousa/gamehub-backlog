@@ -16,6 +16,7 @@ import { MdOutlineCancel } from "react-icons/md";
 import { FaList } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface GamePageProps {
     game: Game;
@@ -24,6 +25,7 @@ interface GamePageProps {
 
 export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
     const { isAuthenticated } = useUser();
+    const { t } = useLanguage();
     const [selectedScreenshot, setSelectedScreenshot] = useState(game.screenshots?.[0] || null);
     const [currentStatus, setCurrentStatus] = useState(userGameStatus?.status || '');
     const [isUpdating, setIsUpdating] = useState(false);
@@ -140,14 +142,14 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                         } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                        title={currentStatus === 'Played' ? 'Click to remove status' : 'Click to set as Played'}
+                                        title={currentStatus === 'Played' ? t('status.remove') : `${t('status.set')} ${t('status.played')}`}
                                     >
                                         {updatingStatus === 'Played' ? (
                                             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current"></div>
                                         ) : (
                                             <IoGameControllerOutline className="w-5 h-5" />
                                         )}
-                                        <span className="text-sm hidden xl:inline">Played</span>
+                                        <span className="text-sm hidden xl:inline">{t('status.played')}</span>
                                     </button>
 
                                     {/* Playing Button */}
@@ -159,14 +161,14 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                         } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                        title={currentStatus === 'Playing' ? 'Click to remove status' : 'Click to set as Playing'}
+                                        title={currentStatus === 'Playing' ? t('status.remove') : `${t('status.set')} ${t('status.playing')}`}
                                     >
                                         {updatingStatus === 'Playing' ? (
                                             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current"></div>
                                         ) : (
                                             <CiPlay1 className="w-5 h-5" />
                                         )}
-                                        <span className="text-sm hidden xl:inline">Playing</span>
+                                        <span className="text-sm hidden xl:inline">{t('status.playing')}</span>
                                     </button>
 
                                     {/* Dropped Button */}
@@ -178,14 +180,14 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                         } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                        title={currentStatus === 'Dropped' ? 'Click to remove status' : 'Click to set as Dropped'}
+                                        title={currentStatus === 'Dropped' ? t('status.remove') : `${t('status.set')} ${t('status.dropped')}`}
                                     >
                                         {updatingStatus === 'Dropped' ? (
                                             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current"></div>
                                         ) : (
                                             <MdOutlineCancel className="w-5 h-5" />
                                         )}
-                                        <span className="text-sm hidden xl:inline">Dropped</span>
+                                        <span className="text-sm hidden xl:inline">{t('status.dropped')}</span>
                                     </button>
 
                                     {/* Plan to Play Button */}
@@ -197,14 +199,14 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
                                         } ${isUpdating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
-                                        title={currentStatus === 'Plan to play' ? 'Click to remove status' : 'Click to set as Plan to Play'}
+                                        title={currentStatus === 'Plan to play' ? t('status.remove') : `${t('status.set')} ${t('status.planToPlay')}`}
                                     >
                                         {updatingStatus === 'Plan to play' ? (
                                             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current"></div>
                                         ) : (
                                             <FaList className="w-5 h-5" />
                                         )}
-                                        <span className="text-sm hidden xl:inline">Plan to Play</span>
+                                        <span className="text-sm hidden xl:inline">{t('status.planToPlay')}</span>
                                     </button>
                                 </div>
 

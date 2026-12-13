@@ -11,6 +11,7 @@ import { SearchIcon } from "@/src/components/svg/search-icon";
 import { FiltersIcon } from "@/src/components/svg/filter-icon";
 import { getCoverImageUrl } from "@/src/utils/utils";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface SearchPageProps {
     term?: string;
@@ -29,6 +30,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
     const [selectedFilters, setSelectedFilters] = useState(initialFilters);
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const router = useRouter();
+    const { t } = useLanguage();
     
     // Get game IDs for status tracking
     const gameIds = games ? games.map(game => game.id) : [];
@@ -98,7 +100,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                             {/* Content */}
                             <div className="relative z-10">
                                 <h1 className="text-3xl lg:text-4xl font-bold text-color_text mb-6">
-                                    🔍 Search Games
+                                    {t('search.title')}
                                 </h1>
                                 
                                 {/* Search Form */}
@@ -108,7 +110,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                             type="text"
                                             value={searchTerm}
                                             onChange={(e) => setSearchTerm(e.target.value)}
-                                            placeholder="Search for games, genres, or themes..."
+                                            placeholder={t('search.placeholder')}
                                             className="w-full p-4 pl-12 rounded-lg bg-color_main border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec"
                                         />
                                         <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 fill-color_icons w-5 h-5" />
@@ -117,7 +119,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                         type="submit" 
                                         className="px-8 py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
                                     >
-                                        Search
+                                        {t('search.button')}
                                     </button>
                                     <button
                                         type="button"
@@ -135,17 +137,17 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                             <span className="text-color_text_sec text-sm">
                                                 {games && games.length > 0 ? (
                                                     <>
-                                                        <span className="font-medium text-color_text">{games.length}</span> results for &quot;{term}&quot;
+                                                        {t('search.resultsFor', { count: games.length, term })}
                                                     </>
                                                 ) : (
-                                                    <>No results for &quot;{term}&quot;</>
+                                                    <>{t('search.noResultsFor', { term })}</>
                                                 )}
                                             </span>
                                         </div>
                                         {games && games.length > 0 && (
                                             <div className="flex items-center gap-2">
                                                 <span className="text-xs text-color_text_sec bg-color_main px-2 py-1 rounded-full">
-                                                    {Object.values(selectedFilters).reduce((total, filters) => total + filters.length, 0)} filters active
+                                                    {t('search.filtersActive', { count: Object.values(selectedFilters).reduce((total, filters) => total + filters.length, 0) })}
                                                 </span>
                                             </div>
                                         )}
@@ -163,7 +165,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                     <div className="flex flex-col h-full">
                         {/* Header */}
                         <div className="flex items-center justify-between p-6 border-b border-border_detail">
-                            <h2 className="text-2xl font-bold text-color_text">Filters</h2>
+                            <h2 className="text-2xl font-bold text-color_text">{t('search.filters')}</h2>
                             <button
                                 onClick={() => setIsFiltersOpen(false)}
                                 className="text-2xl text-color_text hover:text-color_text_sec transition-colors p-2"
@@ -183,7 +185,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                 onClick={() => setIsFiltersOpen(false)}
                                 className="w-full py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium"
                             >
-                                Apply Filters
+                                {t('search.applyFilters')}
                             </button>
                         </div>
                     </div>
@@ -197,7 +199,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                         {/* Desktop Filters Sidebar */}
                         <div className="hidden lg:block w-80 flex-shrink-0">
                             <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail sticky top-24 animate-slide-in-up">
-                                <h2 className="text-xl font-bold mb-6 text-color_text">Filters</h2>
+                                <h2 className="text-xl font-bold mb-6 text-color_text">{t('search.filters')}</h2>
                                 <Filters selectedFilters={selectedFilters} handleFilterChange={handleFilterChange} />
                             </div>
                         </div>
@@ -207,7 +209,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                             <button
                                 onClick={() => setIsFiltersOpen(!isFiltersOpen)}
                                 className="bg-color_reverse_sec text-color_main p-4 rounded-full shadow-lg filter-button-hover relative floating-button-pulse"
-                                title="Open Filters"
+                                title={t('search.openFilters')}
                             >
                                 <FiltersIcon className="fill-color_main w-6 h-6" />
                                 {/* Active Filters Indicator */}
@@ -240,9 +242,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                 <div className="flex flex-col items-center justify-center py-16 animate-slide-in-up">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
                                         <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
-                                        <h3 className="text-xl font-bold text-color_text mb-2">No Games Found</h3>
+                                        <h3 className="text-xl font-bold text-color_text mb-2">{t('search.noGamesTitle')}</h3>
                                         <p className="text-color_text_sec mb-4">
-                                            No games found for &quot;{term}&quot;. Try adjusting your filters or search terms.
+                                            {t('search.noGamesText', { term })}
                                         </p>
                                         <button
                                             onClick={() => {
@@ -251,7 +253,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                             }}
                                             className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium"
                                         >
-                                            Clear Search
+                                            {t('search.clear')}
                                         </button>
                                     </div>
                                 </div>
@@ -259,9 +261,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                 <div className="flex flex-col items-center justify-center py-16 animate-slide-in-up">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
                                         <SearchIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
-                                        <h3 className="text-xl font-bold text-color_text mb-2">Start Your Search</h3>
+                                        <h3 className="text-xl font-bold text-color_text mb-2">{t('search.startTitle')}</h3>
                                         <p className="text-color_text_sec">
-                                            Enter a game name, genre, or theme to discover amazing games.
+                                            {t('search.startText')}
                                         </p>
                                     </div>
                                 </div>

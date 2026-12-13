@@ -19,6 +19,7 @@ import { useUser } from "@/src/context/userContext";
 import { isGoogleImage } from "@/src/utils/imageUtils";
 import type { UserReview } from "@/src/lib/getUserReviews";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface UserProps {
     userId: string;
@@ -40,6 +41,7 @@ interface GameProps {
 
 export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false }) => {
     const { userRole } = useUser();
+    const { t, locale } = useLanguage();
     const [imageError, setImageError] = useState(false);
     const [activeTab, setActiveTab] = useState<'games' | 'reviews'>('games');
     
@@ -50,15 +52,15 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         try {
             const dateObj = typeof date === 'string' ? new Date(date) : date;
             if (isNaN(dateObj.getTime())) {
-                return 'Unknown';
+                return t('profile.unknown');
             }
-            return dateObj.toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'long' 
+            return dateObj.toLocaleDateString(locale, {
+                year: 'numeric',
+                month: 'long'
             });
         } catch (error) {
             console.error('Error formatting date:', error);
-            return 'Unknown';
+            return t('profile.unknown');
         }
     };
     const [selectedCategory, setSelectedCategory] = useState<string>("Played");
@@ -189,6 +191,23 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
 
     const categories = ['Played', 'Playing', 'Plan to play', 'Dropped'];
 
+    // Maps the stored (English) status value to a translated label, keeping the
+    // database contract untouched while the UI follows the selected language.
+    const statusLabel = (status: string) => {
+        switch (status) {
+            case 'Played':
+                return t('status.played');
+            case 'Playing':
+                return t('status.playing');
+            case 'Plan to play':
+                return t('status.planToPlay');
+            case 'Dropped':
+                return t('status.dropped');
+            default:
+                return status;
+        }
+    };
+
     // Background style similar to home page
     const mainStyle = {
         backgroundImage: `
@@ -253,7 +272,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                 </h1>
                                                 <p className="text-lg text-color_text_sec mb-2">@{userName}</p>
                                                 <p className="text-sm text-color_text_sec">
-                                                    Member since {formatJoinDate(joinDate)}
+                                                    {t('profile.memberSince', { date: formatJoinDate(joinDate) })}
                                                 </p>
                                                 {bio && (
                                                     <p className="text-sm text-color_text_sec mt-2 max-w-md">
@@ -266,10 +285,10 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                      <svg className="w-5 h-5 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636m12.728 12.728L18.364 5.636M5.636 18.364l12.728-12.728" />
                                                      </svg>
-                                                     <span className="text-red-800 dark:text-red-300 font-medium">Account Suspended</span>
+                                                     <span className="text-red-800 dark:text-red-300 font-medium">{t('profile.suspended')}</span>
                                                    </div>
                                                    <p className="text-red-700 dark:text-red-300 text-sm mt-1">
-                                                     This user has been banned and cannot access the site.
+                                                     {t('profile.suspendedText')}
                                                    </p>
                                                  </div>
                                                 )}
@@ -282,11 +301,11 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                             <div className="text-2xl font-bold text-color_text">
                                                 {Object.values(userGameStats).reduce((sum, count) => sum + count, 0)}
                                             </div>
-                                            <div className="text-sm text-color_text_sec">Games</div>
+                                            <div className="text-sm text-color_text_sec">{t('profile.games')}</div>
                                         </div>
                                         <div className="text-center">
                                             <div className="text-2xl font-bold text-color_text">{reviewCount}</div>
-                                            <div className="text-sm text-color_text_sec">Reviews</div>
+                                            <div className="text-sm text-color_text_sec">{t('profile.reviews')}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -313,7 +332,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                             : 'text-color_text hover:text-color_reverse_sec'
                                     }`}
                                 >
-                                    Games ({Object.values(userGameStats).reduce((sum, count) => sum + count, 0)})
+                                    {t('profile.games')} ({Object.values(userGameStats).reduce((sum, count) => sum + count, 0)})
                                 </button>
                                 <button
                                     onClick={() => setActiveTab('reviews')}
@@ -323,7 +342,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                             : 'text-color_text hover:text-color_reverse_sec'
                                     }`}
                                 >
-                                    Reviews ({reviewCount})
+                                    {t('profile.reviews')} ({reviewCount})
                                 </button>
                             </div>
 
@@ -334,7 +353,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                     <div className="relative">
                                         <input
                                             type="text"
-                                            placeholder="Search games..."
+                                            placeholder={t('profile.searchPlaceholder')}
                                             value={searchTerm}
                                             onChange={(e) => setSearchTerm(e.target.value)}
                                             className="w-full sm:w-64 p-3 pl-10 rounded-lg bg-color_main border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec"
@@ -360,7 +379,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                 {category === 'Dropped' && <MdOutlineCancel className="w-4 h-4" />}
                                                 {category === 'Plan to play' && <FaList className="w-4 h-4" />}
                                                 
-                                                <span className="hidden xs:inline">{category}</span>
+                                                <span className="hidden xs:inline">{statusLabel(category)}</span>
                                                 
                                                 {userGameStats[category] && (
                                                     <span className="bg-color_accent text-color_main text-xs font-bold rounded-full px-2 py-1 min-w-[20px] text-center">
@@ -384,9 +403,9 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 <div className="flex justify-center items-center min-h-[400px]">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
                                         <div className="text-6xl mb-4">🎮</div>
-                                        <h3 className="text-xl font-bold text-color_text mb-2">No Games Yet</h3>
+                                        <h3 className="text-xl font-bold text-color_text mb-2">{t('profile.noGamesYetTitle')}</h3>
                                         <p className="text-color_text_sec">
-                                            This user hasn&apos;t added any games to their collection yet.
+                                            {t('profile.noGamesYetText')}
                                         </p>
                                     </div>
                                 </div>
@@ -399,18 +418,18 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 <div className="flex justify-center items-center min-h-[400px]">
                                     <div className="flex flex-col items-center gap-4">
                                         <LoadingIcon className="fill-color_icons w-12 h-12 animate-spin" />
-                                        <p className="text-color_text_sec">Loading games...</p>
+                                        <p className="text-color_text_sec">{t('profile.loadingGames')}</p>
                                     </div>
                                 </div>
                             ) : filteredGames.length === 0 ? (
                                 <div className="flex justify-center items-center min-h-[400px]">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
                                         <div className="text-6xl mb-4">🎮</div>
-                                        <h3 className="text-xl font-bold text-color_text mb-2">No Games Found</h3>
+                                        <h3 className="text-xl font-bold text-color_text mb-2">{t('profile.noGamesFoundTitle')}</h3>
                                         <p className="text-color_text_sec mb-4">
-                                            {searchTerm 
-                                                ? `No games found for "${searchTerm}" in ${selectedCategory.toLowerCase()}.` 
-                                                : `No games in ${selectedCategory.toLowerCase()} yet.`
+                                            {searchTerm
+                                                ? t('profile.noGamesFoundSearch', { term: searchTerm, category: statusLabel(selectedCategory).toLowerCase() })
+                                                : t('profile.noGamesInCategory', { category: statusLabel(selectedCategory).toLowerCase() })
                                             }
                                         </p>
                                         {searchTerm && (
@@ -418,7 +437,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                 onClick={() => setSearchTerm("")}
                                                 className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium focus:outline-none"
                                             >
-                                                Clear Search
+                                                {t('search.clear')}
                                             </button>
                                         )}
                                     </div>
@@ -452,17 +471,17 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                         disabled={currentPage === 1}
                                                         className="px-4 py-2 bg-color_main text-color_text rounded-lg hover:bg-color_hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none"
                                                     >
-                                                        Previous
+                                                        {t('profile.previous')}
                                                     </button>
                                                     <span className="text-color_text font-medium">
-                                                        Page {currentPage} of {totalPages}
+                                                        {t('profile.pageOf', { page: currentPage, total: totalPages })}
                                                     </span>
                                                     <button
                                                         onClick={() => handlePageChange(currentPage + 1)}
                                                         disabled={currentPage === totalPages}
                                                         className="px-4 py-2 bg-color_main text-color_text rounded-lg hover:bg-color_hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none"
                                                     >
-                                                        Next
+                                                        {t('profile.next')}
                                                     </button>
                                                 </div>
                                             </div>

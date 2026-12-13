@@ -10,6 +10,7 @@ import { SettingsIcon } from "@/src/components/svg/navigation/settings";
 import { AdminIcon } from "@/src/components/svg/navigation/admin-icon";
 import { useUser } from "@/src/context/userContext";
 import { isGoogleImage } from "@/src/utils/imageUtils";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface UserProps {
     usernameSlug: string;
@@ -24,6 +25,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
     const menuRef = useRef<HTMLDivElement>(null);
     const profilePicRef = useRef<HTMLImageElement>(null);
     const { isAuthenticated } = useUser();
+    const { t } = useLanguage();
 
     const validUserImage = userImage || "/placeholder-user.webp";
 
@@ -114,7 +116,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                                 className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium"
                             >
                                 <ProfileIcon className="mr-3 w-5 h-5 fill-color_icons" />
-                                Profile
+                                {t('nav.profile')}
                             </Link>
                             
                             <Link 
@@ -123,7 +125,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                                 className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium"
                             >
                                 <SettingsIcon className="mr-3 w-5 h-5 fill-color_icons" />
-                                Settings
+                                {t('nav.settings')}
                             </Link>
                             
                             {userRole === 'ADMIN' && (
@@ -133,14 +135,14 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                                     className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium"
                                 >
                                     <AdminIcon className="mr-3 w-5 h-5 fill-color_icons" />
-                                    Admin Panel
+                                    {t('nav.adminPanel')}
                                 </Link>
                             )}
                             <hr className="mt-2 mb-2" />
                             
                             <SignOutButton className="flex w-full items-center px-4 py-3 text-color_text hover:bg-btn_logout rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium">
                                 <LogoutIcon className="mr-3 w-5 h-5 fill-color_icons" />
-                                Logout
+                                {t('nav.logout')}
                             </SignOutButton>
                         </div>
                     </div>

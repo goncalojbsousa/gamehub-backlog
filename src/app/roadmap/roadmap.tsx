@@ -5,6 +5,7 @@ import { ChevronDownIcon } from '@/src/components/svg/navigation/chevron-down-ic
 import { ChevronUpIcon } from '@/src/components/svg/navigation/chevron-up-icon';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
+import { useLanguage } from '@/src/context/languageContext';
 
 interface RoadmapItem {
   id: string;
@@ -235,6 +236,7 @@ const roadmapData: RoadmapItem[] = [
 
 const Roadmap = () => {
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const { t } = useLanguage();
 
   const toggleItem = (id: string) => {
     setExpandedItems(prev => 
@@ -278,11 +280,10 @@ const Roadmap = () => {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold text-color_text mb-4">
-              GameHub Roadmap
+              {t('roadmap.title')}
             </h1>
             <p className="text-lg text-color_text_sec max-w-2xl mx-auto">
-              Track the evolution of GameHub Backlog through our chronological updates. 
-              From the initial release to upcoming planned features.
+              {t('roadmap.subtitle')}
             </p>
           </div>
 
@@ -310,12 +311,12 @@ const Roadmap = () => {
                             {item.title}
                           </h3>
                           <span className={`px-2 py-1 text-xs font-medium rounded-full border ${getStatusColor(item.status)}`}>
-                            {item.status === 'completed' ? 'Completed' : 
-                             item.status === 'in-progress' ? 'In Progress' : 'Planned'}
+                            {item.status === 'completed' ? t('roadmap.statusCompleted') :
+                             item.status === 'in-progress' ? t('roadmap.statusInProgress') : t('roadmap.statusPlanned')}
                           </span>
                           <span className={`px-2 py-1 text-xs font-medium rounded-full border ${getCategoryColor(item.category)}`}>
-                            {item.category === 'major' ? 'Major' : 
-                             item.category === 'minor' ? 'Minor' : 'Patch'}
+                            {item.category === 'major' ? t('roadmap.categoryMajor') :
+                             item.category === 'minor' ? t('roadmap.categoryMinor') : t('roadmap.categoryPatch')}
                           </span>
                         </div>
                         <div className="flex items-center gap-4 mt-2 text-sm text-color_text_sec">
@@ -343,7 +344,7 @@ const Roadmap = () => {
                         <div>
                           <h4 className="text-lg font-semibold text-color_text mb-2 flex items-center gap-2">
                             <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                            New Features
+                            {t('roadmap.newFeatures')}
                           </h4>
                           <ul className="space-y-1">
                             {item.features.map((feature, idx) => (
@@ -360,7 +361,7 @@ const Roadmap = () => {
                         <div>
                           <h4 className="text-lg font-semibold text-color_text mb-2 flex items-center gap-2">
                             <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
-                            Improvements
+                            {t('roadmap.improvements')}
                           </h4>
                           <ul className="space-y-1">
                             {item.improvements.map((improvement, idx) => (
@@ -377,7 +378,7 @@ const Roadmap = () => {
                         <div>
                           <h4 className="text-lg font-semibold text-color_text mb-2 flex items-center gap-2">
                             <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-                            Fixes
+                            {t('roadmap.fixes')}
                           </h4>
                           <ul className="space-y-1">
                             {item.fixes.map((fix, idx) => (
@@ -399,14 +400,14 @@ const Roadmap = () => {
           {/* Footer */}
           <div className="mt-12 text-center">
             <p className="text-color_text_sec">
-              Want to contribute to GameHub development? 
+              {t('roadmap.contribute')}{' '}
               <a 
                 href="https://github.com/goncalojbsousa/gamehub-backlog" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-color_text hover:text-color_hover ml-1 underline"
               >
-                Visit our GitHub repository
+                {t('roadmap.visitGithub')}
               </a>
             </p>
           </div>
