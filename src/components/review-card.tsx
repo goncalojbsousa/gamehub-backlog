@@ -2,11 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { RatingStars } from "@/src/components/rating-stars";
 import { formatDistanceToNow } from "date-fns";
-import { enUS } from "date-fns/locale";
+import {
+  enUS, vi as dfVi, zhCN as dfZh, es as dfEs, hi as dfHi, ar as dfAr,
+  fr as dfFr, ptBR as dfPt, ru as dfRu, ja as dfJa, ko as dfKo, it as dfIt,
+} from "date-fns/locale";
+
+/** Maps an app locale onto the matching date-fns locale for relative timestamps. */
+const DATE_FNS_LOCALES = {
+  vi: dfVi, en: enUS, zh: dfZh, es: dfEs, hi: dfHi, ar: dfAr,
+  fr: dfFr, pt: dfPt, ru: dfRu, ja: dfJa, ko: dfKo, it: dfIt,
+} as const;
 import { useState, useEffect } from "react";
 import { Notification } from "@/src/components/notification";
 import { sanitizeReviewForDisplay } from "@/src/utils/sanitizeReview";
 import { useUser } from "@/src/context/userContext";
+import { useLanguage } from "@/src/context/languageContext";
 
 
 interface ReviewCardProps {
@@ -27,6 +37,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
   isAdmin = false
 }) => {
   const { userRole } = useUser();
+  const { t, locale } = useLanguage();
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showBanModal, setShowBanModal] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -100,11 +111,11 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
         // Optionally refresh the page or show a success message
         window.location.reload();
       } else {
-        alert(result.error || "Error banning user");
+        alert(result.error || t('review.banFailed'));
       }
     } catch (error) {
       console.error("Error banning user:", error);
-      alert("Error banning user");
+      alert(t('review.banFailed'));
     } finally {
       setIsBanning(false);
     }
@@ -289,7 +300,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                     </svg>
                     {formatDistanceToNow(new Date(review.createdAt), { 
                       addSuffix: true, 
-                      locale: enUS 
+                      locale: DATE_FNS_LOCALES[locale] 
                     })}
                   </span>
                   {review.isEdited && (
@@ -297,7 +308,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                       <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                       </svg>
-                      edited
+                      {t('reviews.edited')}
                     </span>
                   )}
                   {userGameStatus && (
@@ -323,7 +334,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                       </svg>
-                      <span className="hidden sm:inline">Edit</span>
+                      <span className="hidden sm:inline">{t('review.edit')}</span>
                     </button>
                   )}
                   {onDelete && (
@@ -334,36 +345,36 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                           ? "text-red-500 hover:text-red-600 hover:bg-red-100" 
                           : "text-orange-500 hover:text-orange-600 hover:bg-orange-100"
                       }`}
-                      title={isOwnReview ? "Delete your review" : "Delete review as administrator"}
+                      title={isOwnReview ? t('review.delete') : t('review.deleteAsAdmin')}
                     >
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                       </svg>
-                      <span className="hidden sm:inline">{isOwnReview ? "Delete" : "Delete as Admin"}</span>
+                      <span className="hidden sm:inline">{isOwnReview ? t('review.delete') : t('review.deleteAsAdmin')}</span>
                     </button>
                   )}
                   {!isOwnReview && (
                     <button
                       onClick={handleReportClick}
                       className="text-xs text-orange-500 hover:text-orange-600 transition-colors flex items-center gap-1 px-2 sm:px-3 py-1 rounded-lg hover:bg-orange-100"
-                      title="Report review"
+                      title={t('review.reportTitle')}
                     >
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3v18l7-5 7 5V3L10 8 3 3z" />
                       </svg>
-                      <span className="hidden sm:inline">Report</span>
+                      <span className="hidden sm:inline">{t('review.report')}</span>
                     </button>
                   )}
                   {!isOwnReview && isAdmin && (
                     <button
                       onClick={handleBanClick}
                       className="text-xs text-red-600 hover:text-red-700 transition-colors flex items-center gap-1 px-2 sm:px-3 py-1 rounded-lg hover:bg-red-100"
-                      title="Ban user"
+                      title={t('review.banTitle')}
                     >
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636m12.728 12.728L18.364 5.636M5.636 18.364l12.728-12.728" />
                       </svg>
-                      <span className="hidden sm:inline">Ban</span>
+                      <span className="hidden sm:inline">{t('review.ban')}</span>
                     </button>
                   )}
                 </div>
@@ -400,14 +411,14 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                     </svg>
-                    Show less
+                    {t('review.showLess')}
                   </>
                 ) : (
                   <>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
-                    Show more
+                    {t('review.showMore')}
                   </>
                 )}
               </button>
@@ -428,18 +439,18 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               </div>
               <div>
                 <h3 className="font-bold text-color_text text-lg">
-                  Delete Review
+                  {t('review.deleteTitle')}
                 </h3>
                 <p className="text-color_text_sec text-sm">
-                  This action cannot be undone
+                  {t('review.cannotUndo')}
                 </p>
               </div>
             </div>
             
             <p className="text-color_text mb-6">
-              {isOwnReview 
-                ? "Are you sure you want to delete this review? This action is permanent and cannot be undone."
-                : "Are you sure you want to delete this review as administrator? This action is permanent and cannot be undone."
+              {isOwnReview
+                ? t('review.deleteConfirm')
+                : t('review.deleteConfirmAdmin')
               }
             </p>
             
@@ -448,13 +459,13 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                 onClick={handleCancelDelete}
                 className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
               >
-                Cancel
+                {t('cancel')}
               </button>
               <button
                 onClick={handleConfirmDelete}
                 className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-200 font-semibold"
               >
-                Delete
+                {t('review.delete')}
               </button>
             </div>
           </div>
@@ -472,28 +483,28 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                 </svg>
               </div>
               <div>
-                <h3 className="font-bold text-color_text text-lg">Report Review</h3>
-                <p className="text-color_text_sec text-sm">Tell us why this review is inappropriate or abusive.</p>
+                <h3 className="font-bold text-color_text text-lg">{t('review.reportTitle')}</h3>
+                <p className="text-color_text_sec text-sm">{t('review.reportSubtitle')}</p>
               </div>
             </div>
 
             <div className="mb-4">
-              <label htmlFor="reportReason" className="block text-sm font-medium text-color_text mb-2">Reason</label>
+              <label htmlFor="reportReason" className="block text-sm font-medium text-color_text mb-2">{t('review.reportReason')}</label>
               <textarea
                 id="reportReason"
                 value={reportReason}
                 onChange={(e) => setReportReason(e.target.value)}
                 className="w-full px-3 py-2 border border-border_detail rounded-lg bg-color_main text-color_text resize-none"
-                placeholder="Describe the issue (e.g., harassment, hate speech, spam, etc.)"
+                placeholder={t('review.reportPlaceholder')}
                 rows={4}
                 maxLength={500}
               />
-              <div className="text-xs text-color_text_sec mt-1">{reportReason.length}/500 characters</div>
+              <div className="text-xs text-color_text_sec mt-1">{t('review.counter', { count: reportReason.length })}</div>
               {reportError && (
                 <div className="mt-2 text-xs text-red-300">{reportError}</div>
               )}
               {reportSuccess && (
-                <div className="mt-2 text-xs text-green-300">Report submitted. Thank you for helping keep the community safe.</div>
+                <div className="mt-2 text-xs text-green-300">{t('review.reportSubmitted')}</div>
               )}
             </div>
 
@@ -503,7 +514,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                 className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
                 disabled={isReporting}
               >
-                {reportSuccess ? 'Close' : 'Cancel'}
+                {reportSuccess ? t('review.close') : t('cancel')}
               </button>
               <button
                 onClick={handleConfirmReport}
@@ -516,10 +527,10 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Reporting...
+                    {t('review.reporting')}
                   </div>
                 ) : (
-                  'Submit Report'
+                  t('review.reportSubmit')
                 )}
               </button>
             </div>
@@ -539,34 +550,33 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               </div>
               <div>
                 <h3 className="font-bold text-color_text text-lg">
-                  Ban User
+                  {t('review.banTitle')}
                 </h3>
                 <p className="text-color_text_sec text-sm">
-                  This action is permanent
+                  {t('review.banPermanent')}
                 </p>
               </div>
             </div>
             
             <p className="text-color_text mb-4">
-              Are you sure you want to ban the user <strong>{displayName}</strong>? 
-              This action will prevent the user from accessing any site functionality.
+              {t('review.banConfirm', { name: displayName })}
             </p>
 
             <div className="mb-4">
               <label htmlFor="banReason" className="block text-sm font-medium text-color_text mb-2">
-                Ban reason:
+                {t('review.banReasonLabel')}
               </label>
               <textarea
                 id="banReason"
                 value={banReason}
                 onChange={(e) => setBanReason(e.target.value)}
                 className="w-full px-3 py-2 border border-border_detail rounded-lg bg-color_main text-color_text resize-none"
-                placeholder="Write the ban reason..."
+                placeholder={t('review.banReasonPlaceholder')}
                 rows={3}
                 maxLength={500}
               />
               <div className="text-xs text-color_text_sec mt-1">
-                {banReason.length}/500 characters
+                {t('review.counter', { count: banReason.length })}
               </div>
             </div>
             
@@ -589,10 +599,10 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Banning...
+                    {t('review.banning')}
                   </div>
                 ) : (
-                  "Ban User"
+                  t('review.banAction')
                 )}
               </button>
             </div>

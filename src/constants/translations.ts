@@ -3,13 +3,18 @@ import type { LocaleCode } from './locales';
 /**
  * UI string catalogue for the 12 supported locales.
  *
- * Scope: the whole interface - navigation, search and filters, the profile and
- * profile-settings screens, roadmap, about, legal pages, error/404 screens, the
- * sign-in screen, the landing hero with its feature grid and statistics, the
- * homepage section headings, and the catalog-unavailable banner.
+ * Scope: the interface itself - navigation, search and filters, game detail
+ * pages, reviews and review moderation dialogs, the profile and
+ * profile-settings screens, roadmap, about, the legal navigation, error/404
+ * screens, the sign-in screen, the landing hero with its feature grid and
+ * statistics, the homepage section headings, and the catalog-unavailable banner.
  *
- * Game data (titles, genre names, prices) comes from IGDB/CheapShark and is
- * intentionally not translated here.
+ * Game data (titles, genres, prices, publisher names) comes from IGDB/CheapShark
+ * and is intentionally not translated here.
+ *
+ * The binding legal documents themselves (terms of service, privacy policy
+ * bodies) are also left in their original language on purpose - machine
+ * translating a contract is a liability, not a feature.
  *
  * Strings may carry `{placeholder}` tokens; `t(key, params)` in
  * languageContext replaces them at render time.
@@ -368,6 +373,266 @@ const vi = {
         "Lỗi không mong muốn khi bỏ liên kết Steam.",
     "settings.steamAlreadyLinked":
         "Tài khoản Steam này đã được liên kết với tài khoản khác.",
+    "gameinfo.ratings":
+        "Điểm đánh giá",
+    "gameinfo.igdbCommunity":
+        "Cộng đồng IGDB",
+    "gameinfo.igdbCritics":
+        "Chuyên gia IGDB",
+    "gameinfo.igdbRating":
+        "Điểm IGDB",
+    "gameinfo.userReviews":
+        "Đánh giá của người chơi",
+    "gameinfo.gameDetails":
+        "Thông tin game",
+    "gameinfo.genres":
+        "Thể loại",
+    "gameinfo.themes":
+        "Chủ đề",
+    "gameinfo.perspective":
+        "Góc nhìn",
+    "gameinfo.gameModes":
+        "Chế độ chơi",
+    "gameinfo.releaseDate":
+        "Ngày phát hành",
+    "gameinfo.platforms":
+        "Nền tảng",
+    "gameinfo.languageSupport":
+        "Ngôn ngữ hỗ trợ",
+    "gameinfo.filterLanguages":
+        "Lọc ngôn ngữ...",
+    "gameinfo.noLanguages":
+        "Không tìm thấy ngôn ngữ nào.",
+    "gameinfo.involvedCompanies":
+        "Các công ty tham gia",
+    "gameinfo.developer":
+        "Phát triển",
+    "gameinfo.porting":
+        "Chuyển hệ",
+    "gameinfo.publisher":
+        "Phát hành",
+    "gameinfo.supporting":
+        "Hỗ trợ",
+    "gameinfo.shareThisGame":
+        "Chia sẻ game này",
+    "gamepage.summary":
+        "Tóm tắt",
+    "gamepage.story":
+        "Cốt truyện",
+    "gamepage.bestDeals":
+        "Ưu đãi tốt nhất",
+    "gamepage.viewAllDeals":
+        "Xem tất cả {count} ưu đãi",
+    "gamepage.expandedGames":
+        "Game mở rộng",
+    "gamepage.expansions":
+        "Bản mở rộng",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Gói bundle",
+    "gamepage.remakes":
+        "Bản làm lại",
+    "gamepage.remasters":
+        "Bản remaster",
+    "gamepage.parentGame":
+        "Game gốc",
+    "gamepage.standaloneExpansions":
+        "Bản mở rộng độc lập",
+    "gamepage.forks":
+        "Bản phái sinh",
+    "gamepage.similarGames":
+        "Game tương tự",
+    "reviews.title":
+        "Đánh giá",
+    "reviews.count":
+        "{count} đánh giá cho game này",
+    "reviews.write":
+        "Viết đánh giá",
+    "reviews.loginToWrite":
+        "Đăng nhập để viết đánh giá",
+    "reviews.emptyTitle":
+        "Hãy là người đầu tiên đánh giá!",
+    "reviews.emptyText":
+        "Chia sẻ cảm nhận của bạn và giúp người chơi khác khám phá game này.",
+    "reviews.loadingTitle":
+        "Đang tải đánh giá",
+    "reviews.loadingText":
+        "Đang lấy các đánh giá mới nhất...",
+    "reviews.errorTitle":
+        "Không tải được đánh giá",
+    "reviews.tryAgain":
+        "Thử lại",
+    "reviews.noneTitle":
+        "Chưa có đánh giá nào",
+    "reviews.noneText":
+        "{username} chưa viết đánh giá nào.",
+    "reviews.updating":
+        "Đang cập nhật...",
+    "reviews.sortDate":
+        "Ngày",
+    "reviews.sortRating":
+        "Điểm",
+    "reviews.pageOf":
+        "Trang {page} / {total}",
+    "reviews.previous":
+        "Trước",
+    "reviews.next":
+        "Tiếp",
+    "reviews.edited":
+        "đã chỉnh sửa",
+    "reviews.noText":
+        "Không có nội dung đánh giá",
+    "review.edit":
+        "Sửa",
+    "review.delete":
+        "Xoá",
+    "review.deleteAsAdmin":
+        "Xoá với quyền quản trị",
+    "review.report":
+        "Báo cáo",
+    "review.ban":
+        "Cấm",
+    "review.deleteTitle":
+        "Xoá đánh giá",
+    "review.cannotUndo":
+        "Hành động này không thể hoàn tác",
+    "review.deleteConfirm":
+        "Bạn có chắc muốn xoá đánh giá này? Hành động này là vĩnh viễn và không thể hoàn tác.",
+    "review.deleteConfirmAdmin":
+        "Bạn có chắc muốn xoá đánh giá này với quyền quản trị? Hành động này là vĩnh viễn và không thể hoàn tác.",
+    "review.showLess":
+        "Thu gọn",
+    "review.showMore":
+        "Xem thêm",
+    "review.reportTitle":
+        "Báo cáo đánh giá",
+    "review.reportSubtitle":
+        "Cho chúng tôi biết vì sao đánh giá này không phù hợp hoặc mang tính xúc phạm.",
+    "review.reportReason":
+        "Lý do",
+    "review.reportPlaceholder":
+        "Mô tả vấn đề (ví dụ: quấy rối, ngôn từ thù địch, spam...)",
+    "review.reportSubmitted":
+        "Đã gửi báo cáo. Cảm ơn bạn đã giúp cộng đồng an toàn hơn.",
+    "review.reportSubmit":
+        "Gửi báo cáo",
+    "review.reporting":
+        "Đang gửi...",
+    "review.banTitle":
+        "Cấm người dùng",
+    "review.banPermanent":
+        "Hành động này là vĩnh viễn",
+    "review.banConfirm":
+        "Bạn có chắc muốn cấm người dùng {name}? Hành động này sẽ chặn người dùng truy cập mọi chức năng của trang.",
+    "review.banReasonLabel":
+        "Lý do cấm:",
+    "review.banReasonPlaceholder":
+        "Nhập lý do cấm...",
+    "review.banning":
+        "Đang cấm...",
+    "review.banAction":
+        "Cấm người dùng",
+    "review.banFailed":
+        "Không thể cấm người dùng",
+    "review.counter":
+        "{count}/500 ký tự",
+    "reviewform.editTitle":
+        "Sửa đánh giá",
+    "reviewform.writeTitle":
+        "Viết đánh giá",
+    "reviewform.editSubtitle":
+        "Cập nhật cảm nhận của bạn về game này",
+    "reviewform.writeSubtitle":
+        "Chia sẻ cảm nhận của bạn về game này",
+    "reviewform.ratingLabel":
+        "Điểm *",
+    "reviewform.opinionLabel":
+        "Cảm nhận (không bắt buộc)",
+    "reviewform.opinionPlaceholder":
+        "Chia sẻ cảm nhận của bạn về game này... (tối đa 2000 ký tự)",
+    "reviewform.opinionHelp":
+        "Mô tả điều bạn thích hoặc không thích: cơ chế chơi, đồ hoạ, cốt truyện...",
+    "reviewform.publish":
+        "Đăng đánh giá",
+    "reviewform.update":
+        "Cập nhật đánh giá",
+    "reviewform.saving":
+        "Đang lưu...",
+    "reviewform.selectRating":
+        "Vui lòng chọn số điểm.",
+    "share.text":
+        "Xem {title} trên GameHub!",
+    "share.twitter":
+        "Chia sẻ lên Twitter",
+    "share.facebook":
+        "Chia sẻ lên Facebook",
+    "share.reddit":
+        "Chia sẻ lên Reddit",
+    "share.whatsapp":
+        "Chia sẻ lên WhatsApp",
+    "share.copy":
+        "Sao chép liên kết",
+    "share.copied":
+        "Đã sao chép liên kết",
+    "errors.gameNotFoundTitle":
+        "Ối! Không tìm thấy game",
+    "errors.gameNotFoundText":
+        "Xin lỗi, chúng tôi không tìm thấy game bạn đang tìm.",
+    "errors.userNotFoundTitle":
+        "Ối! Không tìm thấy người dùng",
+    "errors.userNotFoundText":
+        "Xin lỗi, chúng tôi không tìm thấy người dùng bạn đang tìm.",
+    "errors.privateProfileTitle":
+        "Hồ sơ riêng tư",
+    "errors.privateProfileText":
+        "Hồ sơ này ở chế độ riêng tư và không thể xem.",
+    "banned.title":
+        "Tài khoản bị tạm khoá",
+    "banned.text":
+        "Tài khoản của bạn đã bị tạm khoá do vi phạm điều khoản sử dụng. Bạn không thể truy cập bất kỳ chức năng nào của trang.",
+    "banned.contact":
+        "Nếu bạn cho rằng đây là sai sót, hãy liên hệ đội hỗ trợ.",
+    "banned.signOut":
+        "Đăng xuất",
+    "banned.reason":
+        "Lý do:",
+    "adminView.title":
+        "Chế độ quản trị: Đây là hồ sơ riêng tư",
+    "adminView.text":
+        "Với quyền quản trị viên, bạn có thể xem mọi hồ sơ bất kể cài đặt riêng tư.",
+    "legal.navTerms":
+        "Điều khoản dịch vụ",
+    "legal.navPrivacy":
+        "Chính sách bảo mật",
+    "cancel":
+        "Huỷ",
+    "review.close":
+        "Đóng",
+    "reviews.errorCreating":
+        "Lỗi khi tạo đánh giá",
+    "reviews.errorUpdating":
+        "Lỗi khi cập nhật đánh giá",
+    "reviews.errorDeleting":
+        "Lỗi khi xoá đánh giá",
+    "reviews.pageLabel":
+        "Trang",
+    "reviews.pageOfTail":
+        "/ {total}",
+    "modal.trackProgress":
+        "Theo dõi tiến độ của bạn",
+    "modal.trackSubtitle":
+        "Ghi lại hành trình chơi game của bạn!",
+    "modal.status":
+        "Trạng thái",
+    "modal.update":
+        "Cập nhật trạng thái",
+    "modal.updating":
+        "Đang cập nhật...",
+    "modal.updateSuccess":
+        "Cập nhật trạng thái game thành công",
+    "modal.updateFailed":
+        "Cập nhật trạng thái game thất bại. Vui lòng thử lại.",
 };
 
 const en: Catalogue = {
@@ -721,6 +986,266 @@ const en: Catalogue = {
         "Unexpected error unlinking Steam.",
     "settings.steamAlreadyLinked":
         "This Steam account is already linked to another account.",
+    "gameinfo.ratings":
+        "Ratings",
+    "gameinfo.igdbCommunity":
+        "IGDB Community",
+    "gameinfo.igdbCritics":
+        "IGDB Critics",
+    "gameinfo.igdbRating":
+        "IGDB Rating",
+    "gameinfo.userReviews":
+        "User Reviews",
+    "gameinfo.gameDetails":
+        "Game Details",
+    "gameinfo.genres":
+        "Genres",
+    "gameinfo.themes":
+        "Themes",
+    "gameinfo.perspective":
+        "Perspective",
+    "gameinfo.gameModes":
+        "Game Modes",
+    "gameinfo.releaseDate":
+        "Release Date",
+    "gameinfo.platforms":
+        "Platforms",
+    "gameinfo.languageSupport":
+        "Language Support",
+    "gameinfo.filterLanguages":
+        "Filter languages...",
+    "gameinfo.noLanguages":
+        "No languages found.",
+    "gameinfo.involvedCompanies":
+        "Involved Companies",
+    "gameinfo.developer":
+        "Developer",
+    "gameinfo.porting":
+        "Porting",
+    "gameinfo.publisher":
+        "Publisher",
+    "gameinfo.supporting":
+        "Supporting",
+    "gameinfo.shareThisGame":
+        "Share this game",
+    "gamepage.summary":
+        "Summary",
+    "gamepage.story":
+        "Story",
+    "gamepage.bestDeals":
+        "Best Deals",
+    "gamepage.viewAllDeals":
+        "View All {count} Deals",
+    "gamepage.expandedGames":
+        "Expanded Games",
+    "gamepage.expansions":
+        "Expansions",
+    "gamepage.dlcs":
+        "DLCs",
+    "gamepage.bundles":
+        "Bundles",
+    "gamepage.remakes":
+        "Remakes",
+    "gamepage.remasters":
+        "Remasters",
+    "gamepage.parentGame":
+        "Parent Game",
+    "gamepage.standaloneExpansions":
+        "Standalone Expansions",
+    "gamepage.forks":
+        "Forks",
+    "gamepage.similarGames":
+        "Similar Games",
+    "reviews.title":
+        "Reviews",
+    "reviews.count":
+        "{count} reviews for this game",
+    "reviews.write":
+        "Write Review",
+    "reviews.loginToWrite":
+        "Login to write a review",
+    "reviews.emptyTitle":
+        "Be the first to write a review!",
+    "reviews.emptyText":
+        "Share your opinion and help other players discover this game.",
+    "reviews.loadingTitle":
+        "Loading Reviews",
+    "reviews.loadingText":
+        "Fetching the latest reviews...",
+    "reviews.errorTitle":
+        "Error Loading Reviews",
+    "reviews.tryAgain":
+        "Try Again",
+    "reviews.noneTitle":
+        "No Reviews Yet",
+    "reviews.noneText":
+        "{username} hasn't written any reviews yet.",
+    "reviews.updating":
+        "Updating...",
+    "reviews.sortDate":
+        "Date",
+    "reviews.sortRating":
+        "Rating",
+    "reviews.pageOf":
+        "Page {page} of {total}",
+    "reviews.previous":
+        "Previous",
+    "reviews.next":
+        "Next",
+    "reviews.edited":
+        "edited",
+    "reviews.noText":
+        "No review text provided",
+    "review.edit":
+        "Edit",
+    "review.delete":
+        "Delete",
+    "review.deleteAsAdmin":
+        "Delete as Admin",
+    "review.report":
+        "Report",
+    "review.ban":
+        "Ban",
+    "review.deleteTitle":
+        "Delete Review",
+    "review.cannotUndo":
+        "This action cannot be undone",
+    "review.deleteConfirm":
+        "Are you sure you want to delete this review? This action is permanent and cannot be undone.",
+    "review.deleteConfirmAdmin":
+        "Are you sure you want to delete this review as administrator? This action is permanent and cannot be undone.",
+    "review.showLess":
+        "Show less",
+    "review.showMore":
+        "Show more",
+    "review.reportTitle":
+        "Report Review",
+    "review.reportSubtitle":
+        "Tell us why this review is inappropriate or abusive.",
+    "review.reportReason":
+        "Reason",
+    "review.reportPlaceholder":
+        "Describe the issue (e.g., harassment, hate speech, spam, etc.)",
+    "review.reportSubmitted":
+        "Report submitted. Thank you for helping keep the community safe.",
+    "review.reportSubmit":
+        "Submit Report",
+    "review.reporting":
+        "Reporting...",
+    "review.banTitle":
+        "Ban User",
+    "review.banPermanent":
+        "This action is permanent",
+    "review.banConfirm":
+        "Are you sure you want to ban the user {name}? This action will prevent the user from accessing any site functionality.",
+    "review.banReasonLabel":
+        "Ban reason:",
+    "review.banReasonPlaceholder":
+        "Write the ban reason...",
+    "review.banning":
+        "Banning...",
+    "review.banAction":
+        "Ban User",
+    "review.banFailed":
+        "Error banning user",
+    "review.counter":
+        "{count}/500 characters",
+    "reviewform.editTitle":
+        "Edit Review",
+    "reviewform.writeTitle":
+        "Write Review",
+    "reviewform.editSubtitle":
+        "Update your opinion about this game",
+    "reviewform.writeSubtitle":
+        "Share your opinion about this game",
+    "reviewform.ratingLabel":
+        "Rating *",
+    "reviewform.opinionLabel":
+        "Opinion (optional)",
+    "reviewform.opinionPlaceholder":
+        "Share your opinion about this game... (maximum 2000 characters)",
+    "reviewform.opinionHelp":
+        "Describe what you liked or disliked, game mechanics, graphics, story, etc.",
+    "reviewform.publish":
+        "Publish Review",
+    "reviewform.update":
+        "Update Review",
+    "reviewform.saving":
+        "Saving...",
+    "reviewform.selectRating":
+        "Please select a rating.",
+    "share.text":
+        "Check out {title} on GameHub!",
+    "share.twitter":
+        "Share on Twitter",
+    "share.facebook":
+        "Share on Facebook",
+    "share.reddit":
+        "Share on Reddit",
+    "share.whatsapp":
+        "Share on WhatsApp",
+    "share.copy":
+        "Copy link",
+    "share.copied":
+        "Link copied",
+    "errors.gameNotFoundTitle":
+        "UPS! Game Not Found",
+    "errors.gameNotFoundText":
+        "Sorry, we couldn't find the game you're looking for.",
+    "errors.userNotFoundTitle":
+        "UPS! User Not Found",
+    "errors.userNotFoundText":
+        "Sorry, we couldn't find the user you're looking for.",
+    "errors.privateProfileTitle":
+        "Private Profile",
+    "errors.privateProfileText":
+        "This profile is private and cannot be viewed.",
+    "banned.title":
+        "Account Suspended",
+    "banned.text":
+        "Your account has been suspended for violating the terms of use. You cannot access any site functionality.",
+    "banned.contact":
+        "If you believe this was an error, contact the support team.",
+    "banned.signOut":
+        "Sign Out",
+    "banned.reason":
+        "Reason:",
+    "adminView.title":
+        "Admin View: This is a private profile",
+    "adminView.text":
+        "As an administrator, you can view all profiles regardless of privacy settings.",
+    "legal.navTerms":
+        "Terms of Service",
+    "legal.navPrivacy":
+        "Privacy Policy",
+    "cancel":
+        "Cancel",
+    "review.close":
+        "Close",
+    "reviews.errorCreating":
+        "Error creating review",
+    "reviews.errorUpdating":
+        "Error updating review",
+    "reviews.errorDeleting":
+        "Error deleting review",
+    "reviews.pageLabel":
+        "Page",
+    "reviews.pageOfTail":
+        "of {total}",
+    "modal.trackProgress":
+        "Track Your Progress",
+    "modal.trackSubtitle":
+        "Register your history with this game!",
+    "modal.status":
+        "Status",
+    "modal.update":
+        "Update Status",
+    "modal.updating":
+        "Updating...",
+    "modal.updateSuccess":
+        "Game status updated successfully",
+    "modal.updateFailed":
+        "Failed to update game status. Please try again.",
 };
 
 const zh: Catalogue = {
@@ -1074,6 +1599,266 @@ const zh: Catalogue = {
         "解除 Steam 关联时发生意外错误。",
     "settings.steamAlreadyLinked":
         "该 Steam 账号已关联到其他账号。",
+    "gameinfo.ratings":
+        "评分",
+    "gameinfo.igdbCommunity":
+        "IGDB 社区",
+    "gameinfo.igdbCritics":
+        "IGDB 媒体",
+    "gameinfo.igdbRating":
+        "IGDB 评分",
+    "gameinfo.userReviews":
+        "玩家评价",
+    "gameinfo.gameDetails":
+        "游戏详情",
+    "gameinfo.genres":
+        "类型",
+    "gameinfo.themes":
+        "主题",
+    "gameinfo.perspective":
+        "视角",
+    "gameinfo.gameModes":
+        "游戏模式",
+    "gameinfo.releaseDate":
+        "发行日期",
+    "gameinfo.platforms":
+        "平台",
+    "gameinfo.languageSupport":
+        "支持语言",
+    "gameinfo.filterLanguages":
+        "筛选语言...",
+    "gameinfo.noLanguages":
+        "未找到语言。",
+    "gameinfo.involvedCompanies":
+        "参与公司",
+    "gameinfo.developer":
+        "开发",
+    "gameinfo.porting":
+        "移植",
+    "gameinfo.publisher":
+        "发行",
+    "gameinfo.supporting":
+        "支持",
+    "gameinfo.shareThisGame":
+        "分享这款游戏",
+    "gamepage.summary":
+        "简介",
+    "gamepage.story":
+        "剧情",
+    "gamepage.bestDeals":
+        "最佳优惠",
+    "gamepage.viewAllDeals":
+        "查看全部 {count} 个优惠",
+    "gamepage.expandedGames":
+        "扩展游戏",
+    "gamepage.expansions":
+        "资料片",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "捆绑包",
+    "gamepage.remakes":
+        "重制版",
+    "gamepage.remasters":
+        "复刻版",
+    "gamepage.parentGame":
+        "母游戏",
+    "gamepage.standaloneExpansions":
+        "独立资料片",
+    "gamepage.forks":
+        "衍生作",
+    "gamepage.similarGames":
+        "相似游戏",
+    "reviews.title":
+        "评价",
+    "reviews.count":
+        "这款游戏有 {count} 条评价",
+    "reviews.write":
+        "写评价",
+    "reviews.loginToWrite":
+        "登录后写评价",
+    "reviews.emptyTitle":
+        "来写第一条评价吧！",
+    "reviews.emptyText":
+        "分享你的看法，帮助其他玩家发现这款游戏。",
+    "reviews.loadingTitle":
+        "正在加载评价",
+    "reviews.loadingText":
+        "正在获取最新评价...",
+    "reviews.errorTitle":
+        "评价加载失败",
+    "reviews.tryAgain":
+        "重试",
+    "reviews.noneTitle":
+        "还没有评价",
+    "reviews.noneText":
+        "{username} 还没有写过评价。",
+    "reviews.updating":
+        "正在更新...",
+    "reviews.sortDate":
+        "日期",
+    "reviews.sortRating":
+        "评分",
+    "reviews.pageOf":
+        "第 {page} 页，共 {total} 页",
+    "reviews.previous":
+        "上一页",
+    "reviews.next":
+        "下一页",
+    "reviews.edited":
+        "已编辑",
+    "reviews.noText":
+        "没有评价内容",
+    "review.edit":
+        "编辑",
+    "review.delete":
+        "删除",
+    "review.deleteAsAdmin":
+        "以管理员身份删除",
+    "review.report":
+        "举报",
+    "review.ban":
+        "封禁",
+    "review.deleteTitle":
+        "删除评价",
+    "review.cannotUndo":
+        "此操作无法撤销",
+    "review.deleteConfirm":
+        "确定要删除这条评价吗？此操作是永久性的，无法撤销。",
+    "review.deleteConfirmAdmin":
+        "确定要以管理员身份删除这条评价吗？此操作是永久性的，无法撤销。",
+    "review.showLess":
+        "收起",
+    "review.showMore":
+        "展开",
+    "review.reportTitle":
+        "举报评价",
+    "review.reportSubtitle":
+        "告诉我们这条评价为何不当或带有攻击性。",
+    "review.reportReason":
+        "原因",
+    "review.reportPlaceholder":
+        "描述问题（例如：骚扰、仇恨言论、垃圾信息等）",
+    "review.reportSubmitted":
+        "举报已提交。感谢你帮助维护社区安全。",
+    "review.reportSubmit":
+        "提交举报",
+    "review.reporting":
+        "正在提交...",
+    "review.banTitle":
+        "封禁用户",
+    "review.banPermanent":
+        "此操作是永久性的",
+    "review.banConfirm":
+        "确定要封禁用户 {name} 吗？此操作将阻止该用户访问站点的任何功能。",
+    "review.banReasonLabel":
+        "封禁原因：",
+    "review.banReasonPlaceholder":
+        "填写封禁原因...",
+    "review.banning":
+        "正在封禁...",
+    "review.banAction":
+        "封禁用户",
+    "review.banFailed":
+        "封禁用户失败",
+    "review.counter":
+        "{count}/500 个字符",
+    "reviewform.editTitle":
+        "编辑评价",
+    "reviewform.writeTitle":
+        "写评价",
+    "reviewform.editSubtitle":
+        "更新你对这款游戏的看法",
+    "reviewform.writeSubtitle":
+        "分享你对这款游戏的看法",
+    "reviewform.ratingLabel":
+        "评分 *",
+    "reviewform.opinionLabel":
+        "看法（可选）",
+    "reviewform.opinionPlaceholder":
+        "分享你对这款游戏的看法...（最多 2000 个字符）",
+    "reviewform.opinionHelp":
+        "描述你喜欢或不喜欢的部分：玩法、画面、剧情等。",
+    "reviewform.publish":
+        "发布评价",
+    "reviewform.update":
+        "更新评价",
+    "reviewform.saving":
+        "正在保存...",
+    "reviewform.selectRating":
+        "请选择评分。",
+    "share.text":
+        "在 GameHub 上看看 {title}！",
+    "share.twitter":
+        "分享到 Twitter",
+    "share.facebook":
+        "分享到 Facebook",
+    "share.reddit":
+        "分享到 Reddit",
+    "share.whatsapp":
+        "分享到 WhatsApp",
+    "share.copy":
+        "复制链接",
+    "share.copied":
+        "链接已复制",
+    "errors.gameNotFoundTitle":
+        "哎呀！未找到游戏",
+    "errors.gameNotFoundText":
+        "抱歉，我们找不到你要找的游戏。",
+    "errors.userNotFoundTitle":
+        "哎呀！未找到用户",
+    "errors.userNotFoundText":
+        "抱歉，我们找不到你要找的用户。",
+    "errors.privateProfileTitle":
+        "私密资料",
+    "errors.privateProfileText":
+        "该资料为私密，无法查看。",
+    "banned.title":
+        "账号已被停用",
+    "banned.text":
+        "你的账号因违反使用条款已被停用。你无法访问站点的任何功能。",
+    "banned.contact":
+        "如果你认为这是误判，请联系支持团队。",
+    "banned.signOut":
+        "退出登录",
+    "banned.reason":
+        "原因：",
+    "adminView.title":
+        "管理员视图：这是私密资料",
+    "adminView.text":
+        "作为管理员，无论隐私设置如何，你都可以查看所有资料。",
+    "legal.navTerms":
+        "服务条款",
+    "legal.navPrivacy":
+        "隐私政策",
+    "cancel":
+        "取消",
+    "review.close":
+        "关闭",
+    "reviews.errorCreating":
+        "创建评价出错",
+    "reviews.errorUpdating":
+        "更新评价出错",
+    "reviews.errorDeleting":
+        "删除评价出错",
+    "reviews.pageLabel":
+        "第",
+    "reviews.pageOfTail":
+        "/ 共 {total} 页",
+    "modal.trackProgress":
+        "记录你的进度",
+    "modal.trackSubtitle":
+        "记录你与这款游戏的历程！",
+    "modal.status":
+        "状态",
+    "modal.update":
+        "更新状态",
+    "modal.updating":
+        "正在更新...",
+    "modal.updateSuccess":
+        "游戏状态已更新",
+    "modal.updateFailed":
+        "更新游戏状态失败，请重试。",
 };
 
 const es: Catalogue = {
@@ -1427,6 +2212,266 @@ const es: Catalogue = {
         "Error inesperado al desvincular Steam.",
     "settings.steamAlreadyLinked":
         "Esta cuenta de Steam ya está vinculada a otra cuenta.",
+    "gameinfo.ratings":
+        "Puntuaciones",
+    "gameinfo.igdbCommunity":
+        "Comunidad de IGDB",
+    "gameinfo.igdbCritics":
+        "Crítica de IGDB",
+    "gameinfo.igdbRating":
+        "Puntuación IGDB",
+    "gameinfo.userReviews":
+        "Reseñas de usuarios",
+    "gameinfo.gameDetails":
+        "Detalles del juego",
+    "gameinfo.genres":
+        "Géneros",
+    "gameinfo.themes":
+        "Temas",
+    "gameinfo.perspective":
+        "Perspectiva",
+    "gameinfo.gameModes":
+        "Modos de juego",
+    "gameinfo.releaseDate":
+        "Fecha de lanzamiento",
+    "gameinfo.platforms":
+        "Plataformas",
+    "gameinfo.languageSupport":
+        "Idiomas compatibles",
+    "gameinfo.filterLanguages":
+        "Filtrar idiomas...",
+    "gameinfo.noLanguages":
+        "No se encontraron idiomas.",
+    "gameinfo.involvedCompanies":
+        "Empresas participantes",
+    "gameinfo.developer":
+        "Desarrollador",
+    "gameinfo.porting":
+        "Portabilidad",
+    "gameinfo.publisher":
+        "Distribuidor",
+    "gameinfo.supporting":
+        "Apoyo",
+    "gameinfo.shareThisGame":
+        "Compartir este juego",
+    "gamepage.summary":
+        "Resumen",
+    "gamepage.story":
+        "Historia",
+    "gamepage.bestDeals":
+        "Mejores ofertas",
+    "gamepage.viewAllDeals":
+        "Ver las {count} ofertas",
+    "gamepage.expandedGames":
+        "Juegos ampliados",
+    "gamepage.expansions":
+        "Expansiones",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Packs",
+    "gamepage.remakes":
+        "Remakes",
+    "gamepage.remasters":
+        "Remasterizaciones",
+    "gamepage.parentGame":
+        "Juego original",
+    "gamepage.standaloneExpansions":
+        "Expansiones independientes",
+    "gamepage.forks":
+        "Derivados",
+    "gamepage.similarGames":
+        "Juegos similares",
+    "reviews.title":
+        "Reseñas",
+    "reviews.count":
+        "{count} reseñas de este juego",
+    "reviews.write":
+        "Escribir reseña",
+    "reviews.loginToWrite":
+        "Inicia sesión para escribir una reseña",
+    "reviews.emptyTitle":
+        "¡Sé el primero en escribir una reseña!",
+    "reviews.emptyText":
+        "Comparte tu opinión y ayuda a otros jugadores a descubrir este juego.",
+    "reviews.loadingTitle":
+        "Cargando reseñas",
+    "reviews.loadingText":
+        "Obteniendo las reseñas más recientes...",
+    "reviews.errorTitle":
+        "Error al cargar las reseñas",
+    "reviews.tryAgain":
+        "Reintentar",
+    "reviews.noneTitle":
+        "Aún no hay reseñas",
+    "reviews.noneText":
+        "{username} todavía no ha escrito ninguna reseña.",
+    "reviews.updating":
+        "Actualizando...",
+    "reviews.sortDate":
+        "Fecha",
+    "reviews.sortRating":
+        "Puntuación",
+    "reviews.pageOf":
+        "Página {page} de {total}",
+    "reviews.previous":
+        "Anterior",
+    "reviews.next":
+        "Siguiente",
+    "reviews.edited":
+        "editada",
+    "reviews.noText":
+        "No se ha aportado texto de reseña",
+    "review.edit":
+        "Editar",
+    "review.delete":
+        "Eliminar",
+    "review.deleteAsAdmin":
+        "Eliminar como admin",
+    "review.report":
+        "Denunciar",
+    "review.ban":
+        "Bloquear",
+    "review.deleteTitle":
+        "Eliminar reseña",
+    "review.cannotUndo":
+        "Esta acción no se puede deshacer",
+    "review.deleteConfirm":
+        "¿Seguro que quieres eliminar esta reseña? La acción es permanente y no se puede deshacer.",
+    "review.deleteConfirmAdmin":
+        "¿Seguro que quieres eliminar esta reseña como administrador? La acción es permanente y no se puede deshacer.",
+    "review.showLess":
+        "Mostrar menos",
+    "review.showMore":
+        "Mostrar más",
+    "review.reportTitle":
+        "Denunciar reseña",
+    "review.reportSubtitle":
+        "Cuéntanos por qué esta reseña es inadecuada o abusiva.",
+    "review.reportReason":
+        "Motivo",
+    "review.reportPlaceholder":
+        "Describe el problema (p. ej., acoso, discurso de odio, spam...)",
+    "review.reportSubmitted":
+        "Denuncia enviada. Gracias por ayudar a mantener la comunidad segura.",
+    "review.reportSubmit":
+        "Enviar denuncia",
+    "review.reporting":
+        "Enviando...",
+    "review.banTitle":
+        "Bloquear usuario",
+    "review.banPermanent":
+        "Esta acción es permanente",
+    "review.banConfirm":
+        "¿Seguro que quieres bloquear al usuario {name}? Esta acción le impedirá acceder a cualquier función del sitio.",
+    "review.banReasonLabel":
+        "Motivo del bloqueo:",
+    "review.banReasonPlaceholder":
+        "Escribe el motivo del bloqueo...",
+    "review.banning":
+        "Bloqueando...",
+    "review.banAction":
+        "Bloquear usuario",
+    "review.banFailed":
+        "Error al bloquear al usuario",
+    "review.counter":
+        "{count}/500 caracteres",
+    "reviewform.editTitle":
+        "Editar reseña",
+    "reviewform.writeTitle":
+        "Escribir reseña",
+    "reviewform.editSubtitle":
+        "Actualiza tu opinión sobre este juego",
+    "reviewform.writeSubtitle":
+        "Comparte tu opinión sobre este juego",
+    "reviewform.ratingLabel":
+        "Puntuación *",
+    "reviewform.opinionLabel":
+        "Opinión (opcional)",
+    "reviewform.opinionPlaceholder":
+        "Comparte tu opinión sobre este juego... (máximo 2000 caracteres)",
+    "reviewform.opinionHelp":
+        "Describe lo que te gustó o no: mecánicas, gráficos, historia, etc.",
+    "reviewform.publish":
+        "Publicar reseña",
+    "reviewform.update":
+        "Actualizar reseña",
+    "reviewform.saving":
+        "Guardando...",
+    "reviewform.selectRating":
+        "Selecciona una puntuación.",
+    "share.text":
+        "¡Echa un vistazo a {title} en GameHub!",
+    "share.twitter":
+        "Compartir en Twitter",
+    "share.facebook":
+        "Compartir en Facebook",
+    "share.reddit":
+        "Compartir en Reddit",
+    "share.whatsapp":
+        "Compartir en WhatsApp",
+    "share.copy":
+        "Copiar enlace",
+    "share.copied":
+        "Enlace copiado",
+    "errors.gameNotFoundTitle":
+        "¡UPS! Juego no encontrado",
+    "errors.gameNotFoundText":
+        "Lo sentimos, no encontramos el juego que buscas.",
+    "errors.userNotFoundTitle":
+        "¡UPS! Usuario no encontrado",
+    "errors.userNotFoundText":
+        "Lo sentimos, no encontramos el usuario que buscas.",
+    "errors.privateProfileTitle":
+        "Perfil privado",
+    "errors.privateProfileText":
+        "Este perfil es privado y no se puede ver.",
+    "banned.title":
+        "Cuenta suspendida",
+    "banned.text":
+        "Tu cuenta ha sido suspendida por infringir las condiciones de uso. No puedes acceder a ninguna función del sitio.",
+    "banned.contact":
+        "Si crees que se trata de un error, contacta con el equipo de soporte.",
+    "banned.signOut":
+        "Cerrar sesión",
+    "banned.reason":
+        "Motivo:",
+    "adminView.title":
+        "Vista de administrador: este es un perfil privado",
+    "adminView.text":
+        "Como administrador, puedes ver todos los perfiles independientemente de su privacidad.",
+    "legal.navTerms":
+        "Condiciones del servicio",
+    "legal.navPrivacy":
+        "Política de privacidad",
+    "cancel":
+        "Cancelar",
+    "review.close":
+        "Cerrar",
+    "reviews.errorCreating":
+        "Error al crear la reseña",
+    "reviews.errorUpdating":
+        "Error al actualizar la reseña",
+    "reviews.errorDeleting":
+        "Error al eliminar la reseña",
+    "reviews.pageLabel":
+        "Página",
+    "reviews.pageOfTail":
+        "de {total}",
+    "modal.trackProgress":
+        "Sigue tu progreso",
+    "modal.trackSubtitle":
+        "¡Registra tu historial con este juego!",
+    "modal.status":
+        "Estado",
+    "modal.update":
+        "Actualizar estado",
+    "modal.updating":
+        "Actualizando...",
+    "modal.updateSuccess":
+        "Estado del juego actualizado",
+    "modal.updateFailed":
+        "No se pudo actualizar el estado del juego. Inténtalo de nuevo.",
 };
 
 const hi: Catalogue = {
@@ -1780,6 +2825,266 @@ const hi: Catalogue = {
         "Steam हटाते समय अप्रत्याशित त्रुटि।",
     "settings.steamAlreadyLinked":
         "यह Steam खाता पहले से किसी दूसरे खाते से जुड़ा है।",
+    "gameinfo.ratings":
+        "रेटिंग",
+    "gameinfo.igdbCommunity":
+        "IGDB समुदाय",
+    "gameinfo.igdbCritics":
+        "IGDB समीक्षक",
+    "gameinfo.igdbRating":
+        "IGDB रेटिंग",
+    "gameinfo.userReviews":
+        "उपयोगकर्ता समीक्षाएँ",
+    "gameinfo.gameDetails":
+        "गेम विवरण",
+    "gameinfo.genres":
+        "शैलियाँ",
+    "gameinfo.themes":
+        "थीम",
+    "gameinfo.perspective":
+        "दृष्टिकोण",
+    "gameinfo.gameModes":
+        "गेम मोड",
+    "gameinfo.releaseDate":
+        "रिलीज़ तिथि",
+    "gameinfo.platforms":
+        "प्लेटफ़ॉर्म",
+    "gameinfo.languageSupport":
+        "भाषा समर्थन",
+    "gameinfo.filterLanguages":
+        "भाषाएँ फ़िल्टर करें...",
+    "gameinfo.noLanguages":
+        "कोई भाषा नहीं मिली।",
+    "gameinfo.involvedCompanies":
+        "शामिल कंपनियाँ",
+    "gameinfo.developer":
+        "डेवलपर",
+    "gameinfo.porting":
+        "पोर्टिंग",
+    "gameinfo.publisher":
+        "प्रकाशक",
+    "gameinfo.supporting":
+        "सहायक",
+    "gameinfo.shareThisGame":
+        "यह गेम साझा करें",
+    "gamepage.summary":
+        "सारांश",
+    "gamepage.story":
+        "कहानी",
+    "gamepage.bestDeals":
+        "सबसे अच्छे ऑफ़र",
+    "gamepage.viewAllDeals":
+        "सभी {count} ऑफ़र देखें",
+    "gamepage.expandedGames":
+        "विस्तारित गेम",
+    "gamepage.expansions":
+        "विस्तार",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "बंडल",
+    "gamepage.remakes":
+        "रीमेक",
+    "gamepage.remasters":
+        "रीमास्टर",
+    "gamepage.parentGame":
+        "मूल गेम",
+    "gamepage.standaloneExpansions":
+        "स्वतंत्र विस्तार",
+    "gamepage.forks":
+        "शाखाएँ",
+    "gamepage.similarGames":
+        "मिलते-जुलते गेम",
+    "reviews.title":
+        "समीक्षाएँ",
+    "reviews.count":
+        "इस गेम की {count} समीक्षाएँ",
+    "reviews.write":
+        "समीक्षा लिखें",
+    "reviews.loginToWrite":
+        "समीक्षा लिखने के लिए साइन इन करें",
+    "reviews.emptyTitle":
+        "पहली समीक्षा आप लिखें!",
+    "reviews.emptyText":
+        "अपनी राय साझा करें और दूसरे खिलाड़ियों को यह गेम खोजने में मदद करें।",
+    "reviews.loadingTitle":
+        "समीक्षाएँ लोड हो रही हैं",
+    "reviews.loadingText":
+        "नवीनतम समीक्षाएँ लाई जा रही हैं...",
+    "reviews.errorTitle":
+        "समीक्षाएँ लोड नहीं हो सकीं",
+    "reviews.tryAgain":
+        "पुनः प्रयास करें",
+    "reviews.noneTitle":
+        "अभी कोई समीक्षा नहीं",
+    "reviews.noneText":
+        "{username} ने अभी तक कोई समीक्षा नहीं लिखी है।",
+    "reviews.updating":
+        "अपडेट हो रहा है...",
+    "reviews.sortDate":
+        "तिथि",
+    "reviews.sortRating":
+        "रेटिंग",
+    "reviews.pageOf":
+        "पृष्ठ {page} / {total}",
+    "reviews.previous":
+        "पिछला",
+    "reviews.next":
+        "अगला",
+    "reviews.edited":
+        "संपादित",
+    "reviews.noText":
+        "कोई समीक्षा पाठ नहीं दिया गया",
+    "review.edit":
+        "संपादित करें",
+    "review.delete":
+        "हटाएँ",
+    "review.deleteAsAdmin":
+        "एडमिन के रूप में हटाएँ",
+    "review.report":
+        "रिपोर्ट करें",
+    "review.ban":
+        "प्रतिबंध",
+    "review.deleteTitle":
+        "समीक्षा हटाएँ",
+    "review.cannotUndo":
+        "यह क्रिया पूर्ववत नहीं की जा सकती",
+    "review.deleteConfirm":
+        "क्या आप वाकई यह समीक्षा हटाना चाहते हैं? यह क्रिया स्थायी है और पूर्ववत नहीं हो सकती।",
+    "review.deleteConfirmAdmin":
+        "क्या आप वाकई एडमिन के रूप में यह समीक्षा हटाना चाहते हैं? यह क्रिया स्थायी है और पूर्ववत नहीं हो सकती।",
+    "review.showLess":
+        "कम दिखाएँ",
+    "review.showMore":
+        "और दिखाएँ",
+    "review.reportTitle":
+        "समीक्षा रिपोर्ट करें",
+    "review.reportSubtitle":
+        "बताएँ कि यह समीक्षा अनुचित या अपमानजनक क्यों है।",
+    "review.reportReason":
+        "कारण",
+    "review.reportPlaceholder":
+        "समस्या का वर्णन करें (जैसे उत्पीड़न, घृणास्पद भाषण, स्पैम आदि)",
+    "review.reportSubmitted":
+        "रिपोर्ट भेज दी गई। समुदाय को सुरक्षित रखने में मदद के लिए धन्यवाद।",
+    "review.reportSubmit":
+        "रिपोर्ट भेजें",
+    "review.reporting":
+        "भेजा जा रहा है...",
+    "review.banTitle":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "review.banPermanent":
+        "यह क्रिया स्थायी है",
+    "review.banConfirm":
+        "क्या आप वाकई उपयोगकर्ता {name} पर प्रतिबंध लगाना चाहते हैं? इससे उपयोगकर्ता साइट की किसी भी सुविधा का उपयोग नहीं कर पाएगा।",
+    "review.banReasonLabel":
+        "प्रतिबंध का कारण:",
+    "review.banReasonPlaceholder":
+        "प्रतिबंध का कारण लिखें...",
+    "review.banning":
+        "प्रतिबंध लगाया जा रहा है...",
+    "review.banAction":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "review.banFailed":
+        "उपयोगकर्ता पर प्रतिबंध नहीं लगाया जा सका",
+    "review.counter":
+        "{count}/500 अक्षर",
+    "reviewform.editTitle":
+        "समीक्षा संपादित करें",
+    "reviewform.writeTitle":
+        "समीक्षा लिखें",
+    "reviewform.editSubtitle":
+        "इस गेम के बारे में अपनी राय अपडेट करें",
+    "reviewform.writeSubtitle":
+        "इस गेम के बारे में अपनी राय साझा करें",
+    "reviewform.ratingLabel":
+        "रेटिंग *",
+    "reviewform.opinionLabel":
+        "राय (वैकल्पिक)",
+    "reviewform.opinionPlaceholder":
+        "इस गेम के बारे में अपनी राय साझा करें... (अधिकतम 2000 अक्षर)",
+    "reviewform.opinionHelp":
+        "बताएँ कि आपको क्या पसंद आया या नहीं: गेमप्ले, ग्राफ़िक्स, कहानी आदि।",
+    "reviewform.publish":
+        "समीक्षा प्रकाशित करें",
+    "reviewform.update":
+        "समीक्षा अपडेट करें",
+    "reviewform.saving":
+        "सहेजा जा रहा है...",
+    "reviewform.selectRating":
+        "कृपया रेटिंग चुनें।",
+    "share.text":
+        "GameHub पर {title} देखें!",
+    "share.twitter":
+        "Twitter पर साझा करें",
+    "share.facebook":
+        "Facebook पर साझा करें",
+    "share.reddit":
+        "Reddit पर साझा करें",
+    "share.whatsapp":
+        "WhatsApp पर साझा करें",
+    "share.copy":
+        "लिंक कॉपी करें",
+    "share.copied":
+        "लिंक कॉपी हो गया",
+    "errors.gameNotFoundTitle":
+        "ओह! गेम नहीं मिला",
+    "errors.gameNotFoundText":
+        "क्षमा करें, आप जो गेम खोज रहे हैं वह हमें नहीं मिला।",
+    "errors.userNotFoundTitle":
+        "ओह! उपयोगकर्ता नहीं मिला",
+    "errors.userNotFoundText":
+        "क्षमा करें, आप जो उपयोगकर्ता खोज रहे हैं वह हमें नहीं मिला।",
+    "errors.privateProfileTitle":
+        "निजी प्रोफ़ाइल",
+    "errors.privateProfileText":
+        "यह प्रोफ़ाइल निजी है और इसे देखा नहीं जा सकता।",
+    "banned.title":
+        "खाता निलंबित",
+    "banned.text":
+        "उपयोग की शर्तों का उल्लंघन करने के कारण आपका खाता निलंबित कर दिया गया है। आप साइट की किसी भी सुविधा का उपयोग नहीं कर सकते।",
+    "banned.contact":
+        "यदि आपको लगता है कि यह गलती से हुआ है, तो सहायता टीम से संपर्क करें।",
+    "banned.signOut":
+        "लॉग आउट",
+    "banned.reason":
+        "कारण:",
+    "adminView.title":
+        "एडमिन दृश्य: यह एक निजी प्रोफ़ाइल है",
+    "adminView.text":
+        "एडमिनिस्ट्रेटर के रूप में आप गोपनीयता सेटिंग्स की परवाह किए बिना सभी प्रोफ़ाइल देख सकते हैं।",
+    "legal.navTerms":
+        "सेवा की शर्तें",
+    "legal.navPrivacy":
+        "गोपनीयता नीति",
+    "cancel":
+        "रद्द करें",
+    "review.close":
+        "बंद करें",
+    "reviews.errorCreating":
+        "समीक्षा बनाने में त्रुटि",
+    "reviews.errorUpdating":
+        "समीक्षा अपडेट करने में त्रुटि",
+    "reviews.errorDeleting":
+        "समीक्षा हटाने में त्रुटि",
+    "reviews.pageLabel":
+        "पृष्ठ",
+    "reviews.pageOfTail":
+        "/ {total}",
+    "modal.trackProgress":
+        "अपनी प्रगति ट्रैक करें",
+    "modal.trackSubtitle":
+        "इस गेम के साथ अपना इतिहास दर्ज करें!",
+    "modal.status":
+        "स्थिति",
+    "modal.update":
+        "स्थिति अपडेट करें",
+    "modal.updating":
+        "अपडेट हो रहा है...",
+    "modal.updateSuccess":
+        "गेम स्थिति सफलतापूर्वक अपडेट हुई",
+    "modal.updateFailed":
+        "गेम स्थिति अपडेट नहीं हो सकी। कृपया पुनः प्रयास करें।",
 };
 
 const ar: Catalogue = {
@@ -2133,6 +3438,266 @@ const ar: Catalogue = {
         "خطأ غير متوقع أثناء إلغاء ربط Steam.",
     "settings.steamAlreadyLinked":
         "حساب Steam هذا مرتبط بالفعل بحساب آخر.",
+    "gameinfo.ratings":
+        "التقييمات",
+    "gameinfo.igdbCommunity":
+        "مجتمع IGDB",
+    "gameinfo.igdbCritics":
+        "نقّاد IGDB",
+    "gameinfo.igdbRating":
+        "تقييم IGDB",
+    "gameinfo.userReviews":
+        "مراجعات اللاعبين",
+    "gameinfo.gameDetails":
+        "تفاصيل اللعبة",
+    "gameinfo.genres":
+        "الأنواع",
+    "gameinfo.themes":
+        "المواضيع",
+    "gameinfo.perspective":
+        "زاوية الرؤية",
+    "gameinfo.gameModes":
+        "أنماط اللعب",
+    "gameinfo.releaseDate":
+        "تاريخ الإصدار",
+    "gameinfo.platforms":
+        "المنصات",
+    "gameinfo.languageSupport":
+        "دعم اللغات",
+    "gameinfo.filterLanguages":
+        "تصفية اللغات...",
+    "gameinfo.noLanguages":
+        "لم يتم العثور على لغات.",
+    "gameinfo.involvedCompanies":
+        "الشركات المشاركة",
+    "gameinfo.developer":
+        "تطوير",
+    "gameinfo.porting":
+        "نقل",
+    "gameinfo.publisher":
+        "نشر",
+    "gameinfo.supporting":
+        "دعم",
+    "gameinfo.shareThisGame":
+        "شارك هذه اللعبة",
+    "gamepage.summary":
+        "ملخص",
+    "gamepage.story":
+        "القصة",
+    "gamepage.bestDeals":
+        "أفضل العروض",
+    "gamepage.viewAllDeals":
+        "عرض كل العروض ({count})",
+    "gamepage.expandedGames":
+        "ألعاب موسّعة",
+    "gamepage.expansions":
+        "التوسعات",
+    "gamepage.dlcs":
+        "إضافات",
+    "gamepage.bundles":
+        "الحزم",
+    "gamepage.remakes":
+        "إعادة الصنع",
+    "gamepage.remasters":
+        "النسخ المحسّنة",
+    "gamepage.parentGame":
+        "اللعبة الأصلية",
+    "gamepage.standaloneExpansions":
+        "توسعات مستقلة",
+    "gamepage.forks":
+        "ألعاب مشتقة",
+    "gamepage.similarGames":
+        "ألعاب مشابهة",
+    "reviews.title":
+        "المراجعات",
+    "reviews.count":
+        "{count} مراجعة لهذه اللعبة",
+    "reviews.write":
+        "اكتب مراجعة",
+    "reviews.loginToWrite":
+        "سجّل الدخول لكتابة مراجعة",
+    "reviews.emptyTitle":
+        "كن أول من يكتب مراجعة!",
+    "reviews.emptyText":
+        "شارك رأيك وساعد اللاعبين الآخرين على اكتشاف هذه اللعبة.",
+    "reviews.loadingTitle":
+        "جارٍ تحميل المراجعات",
+    "reviews.loadingText":
+        "جارٍ إحضار أحدث المراجعات...",
+    "reviews.errorTitle":
+        "خطأ في تحميل المراجعات",
+    "reviews.tryAgain":
+        "إعادة المحاولة",
+    "reviews.noneTitle":
+        "لا توجد مراجعات بعد",
+    "reviews.noneText":
+        "لم يكتب {username} أي مراجعة بعد.",
+    "reviews.updating":
+        "جارٍ التحديث...",
+    "reviews.sortDate":
+        "التاريخ",
+    "reviews.sortRating":
+        "التقييم",
+    "reviews.pageOf":
+        "الصفحة {page} من {total}",
+    "reviews.previous":
+        "السابق",
+    "reviews.next":
+        "التالي",
+    "reviews.edited":
+        "معدّلة",
+    "reviews.noText":
+        "لا يوجد نص للمراجعة",
+    "review.edit":
+        "تعديل",
+    "review.delete":
+        "حذف",
+    "review.deleteAsAdmin":
+        "حذف كمسؤول",
+    "review.report":
+        "إبلاغ",
+    "review.ban":
+        "حظر",
+    "review.deleteTitle":
+        "حذف المراجعة",
+    "review.cannotUndo":
+        "لا يمكن التراجع عن هذا الإجراء",
+    "review.deleteConfirm":
+        "هل تريد بالتأكيد حذف هذه المراجعة؟ هذا الإجراء دائم ولا يمكن التراجع عنه.",
+    "review.deleteConfirmAdmin":
+        "هل تريد بالتأكيد حذف هذه المراجعة بصفتك مسؤولًا؟ هذا الإجراء دائم ولا يمكن التراجع عنه.",
+    "review.showLess":
+        "عرض أقل",
+    "review.showMore":
+        "عرض المزيد",
+    "review.reportTitle":
+        "الإبلاغ عن مراجعة",
+    "review.reportSubtitle":
+        "أخبرنا لماذا هذه المراجعة غير لائقة أو مسيئة.",
+    "review.reportReason":
+        "السبب",
+    "review.reportPlaceholder":
+        "صف المشكلة (مثل التحرش، خطاب الكراهية، الرسائل المزعجة...)",
+    "review.reportSubmitted":
+        "تم إرسال الإبلاغ. شكرًا لمساعدتك في الحفاظ على أمان المجتمع.",
+    "review.reportSubmit":
+        "إرسال الإبلاغ",
+    "review.reporting":
+        "جارٍ الإرسال...",
+    "review.banTitle":
+        "حظر مستخدم",
+    "review.banPermanent":
+        "هذا الإجراء دائم",
+    "review.banConfirm":
+        "هل تريد بالتأكيد حظر المستخدم {name}؟ سيمنع هذا الإجراء المستخدم من الوصول إلى أي وظيفة في الموقع.",
+    "review.banReasonLabel":
+        "سبب الحظر:",
+    "review.banReasonPlaceholder":
+        "اكتب سبب الحظر...",
+    "review.banning":
+        "جارٍ الحظر...",
+    "review.banAction":
+        "حظر المستخدم",
+    "review.banFailed":
+        "تعذّر حظر المستخدم",
+    "review.counter":
+        "{count}/500 حرف",
+    "reviewform.editTitle":
+        "تعديل المراجعة",
+    "reviewform.writeTitle":
+        "كتابة مراجعة",
+    "reviewform.editSubtitle":
+        "حدّث رأيك في هذه اللعبة",
+    "reviewform.writeSubtitle":
+        "شارك رأيك في هذه اللعبة",
+    "reviewform.ratingLabel":
+        "التقييم *",
+    "reviewform.opinionLabel":
+        "رأيك (اختياري)",
+    "reviewform.opinionPlaceholder":
+        "شارك رأيك في هذه اللعبة... (بحد أقصى 2000 حرف)",
+    "reviewform.opinionHelp":
+        "صف ما أعجبك أو لم يعجبك: أسلوب اللعب، الرسوميات، القصة...",
+    "reviewform.publish":
+        "نشر المراجعة",
+    "reviewform.update":
+        "تحديث المراجعة",
+    "reviewform.saving":
+        "جارٍ الحفظ...",
+    "reviewform.selectRating":
+        "يرجى اختيار تقييم.",
+    "share.text":
+        "ألقِ نظرة على {title} على GameHub!",
+    "share.twitter":
+        "شارك على Twitter",
+    "share.facebook":
+        "شارك على Facebook",
+    "share.reddit":
+        "شارك على Reddit",
+    "share.whatsapp":
+        "شارك على WhatsApp",
+    "share.copy":
+        "نسخ الرابط",
+    "share.copied":
+        "تم نسخ الرابط",
+    "errors.gameNotFoundTitle":
+        "عذرًا! لم يتم العثور على اللعبة",
+    "errors.gameNotFoundText":
+        "عذرًا، لم نتمكن من العثور على اللعبة التي تبحث عنها.",
+    "errors.userNotFoundTitle":
+        "عذرًا! لم يتم العثور على المستخدم",
+    "errors.userNotFoundText":
+        "عذرًا، لم نتمكن من العثور على المستخدم الذي تبحث عنه.",
+    "errors.privateProfileTitle":
+        "ملف شخصي خاص",
+    "errors.privateProfileText":
+        "هذا الملف الشخصي خاص ولا يمكن عرضه.",
+    "banned.title":
+        "الحساب موقوف",
+    "banned.text":
+        "تم إيقاف حسابك بسبب مخالفة شروط الاستخدام. لا يمكنك الوصول إلى أي وظيفة في الموقع.",
+    "banned.contact":
+        "إذا كنت تعتقد أن هذا خطأ، فتواصل مع فريق الدعم.",
+    "banned.signOut":
+        "تسجيل الخروج",
+    "banned.reason":
+        "السبب:",
+    "adminView.title":
+        "عرض المسؤول: هذا ملف شخصي خاص",
+    "adminView.text":
+        "بصفتك مسؤولًا، يمكنك عرض جميع الملفات الشخصية بغض النظر عن إعدادات الخصوصية.",
+    "legal.navTerms":
+        "شروط الخدمة",
+    "legal.navPrivacy":
+        "سياسة الخصوصية",
+    "cancel":
+        "إلغاء",
+    "review.close":
+        "إغلاق",
+    "reviews.errorCreating":
+        "خطأ في إنشاء المراجعة",
+    "reviews.errorUpdating":
+        "خطأ في تحديث المراجعة",
+    "reviews.errorDeleting":
+        "خطأ في حذف المراجعة",
+    "reviews.pageLabel":
+        "الصفحة",
+    "reviews.pageOfTail":
+        "من {total}",
+    "modal.trackProgress":
+        "تابع تقدمك",
+    "modal.trackSubtitle":
+        "سجّل تاريخك مع هذه اللعبة!",
+    "modal.status":
+        "الحالة",
+    "modal.update":
+        "تحديث الحالة",
+    "modal.updating":
+        "جارٍ التحديث...",
+    "modal.updateSuccess":
+        "تم تحديث حالة اللعبة بنجاح",
+    "modal.updateFailed":
+        "تعذّر تحديث حالة اللعبة. يرجى المحاولة مرة أخرى.",
 };
 
 const fr: Catalogue = {
@@ -2486,6 +4051,266 @@ const fr: Catalogue = {
         "Erreur inattendue lors de la déliaison de Steam.",
     "settings.steamAlreadyLinked":
         "Ce compte Steam est déjà lié à un autre compte.",
+    "gameinfo.ratings":
+        "Notes",
+    "gameinfo.igdbCommunity":
+        "Communauté IGDB",
+    "gameinfo.igdbCritics":
+        "Critiques IGDB",
+    "gameinfo.igdbRating":
+        "Note IGDB",
+    "gameinfo.userReviews":
+        "Avis des joueurs",
+    "gameinfo.gameDetails":
+        "Détails du jeu",
+    "gameinfo.genres":
+        "Genres",
+    "gameinfo.themes":
+        "Thèmes",
+    "gameinfo.perspective":
+        "Perspective",
+    "gameinfo.gameModes":
+        "Modes de jeu",
+    "gameinfo.releaseDate":
+        "Date de sortie",
+    "gameinfo.platforms":
+        "Plateformes",
+    "gameinfo.languageSupport":
+        "Langues disponibles",
+    "gameinfo.filterLanguages":
+        "Filtrer les langues...",
+    "gameinfo.noLanguages":
+        "Aucune langue trouvée.",
+    "gameinfo.involvedCompanies":
+        "Entreprises impliquées",
+    "gameinfo.developer":
+        "Développeur",
+    "gameinfo.porting":
+        "Portage",
+    "gameinfo.publisher":
+        "Éditeur",
+    "gameinfo.supporting":
+        "Soutien",
+    "gameinfo.shareThisGame":
+        "Partager ce jeu",
+    "gamepage.summary":
+        "Résumé",
+    "gamepage.story":
+        "Histoire",
+    "gamepage.bestDeals":
+        "Meilleures offres",
+    "gamepage.viewAllDeals":
+        "Voir les {count} offres",
+    "gamepage.expandedGames":
+        "Jeux étendus",
+    "gamepage.expansions":
+        "Extensions",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Packs",
+    "gamepage.remakes":
+        "Remakes",
+    "gamepage.remasters":
+        "Remasters",
+    "gamepage.parentGame":
+        "Jeu d'origine",
+    "gamepage.standaloneExpansions":
+        "Extensions autonomes",
+    "gamepage.forks":
+        "Dérivés",
+    "gamepage.similarGames":
+        "Jeux similaires",
+    "reviews.title":
+        "Avis",
+    "reviews.count":
+        "{count} avis pour ce jeu",
+    "reviews.write":
+        "Écrire un avis",
+    "reviews.loginToWrite":
+        "Connectez-vous pour écrire un avis",
+    "reviews.emptyTitle":
+        "Soyez le premier à écrire un avis !",
+    "reviews.emptyText":
+        "Partagez votre avis et aidez les autres joueurs à découvrir ce jeu.",
+    "reviews.loadingTitle":
+        "Chargement des avis",
+    "reviews.loadingText":
+        "Récupération des derniers avis...",
+    "reviews.errorTitle":
+        "Erreur de chargement des avis",
+    "reviews.tryAgain":
+        "Réessayer",
+    "reviews.noneTitle":
+        "Aucun avis pour l'instant",
+    "reviews.noneText":
+        "{username} n'a encore écrit aucun avis.",
+    "reviews.updating":
+        "Mise à jour...",
+    "reviews.sortDate":
+        "Date",
+    "reviews.sortRating":
+        "Note",
+    "reviews.pageOf":
+        "Page {page} sur {total}",
+    "reviews.previous":
+        "Précédent",
+    "reviews.next":
+        "Suivant",
+    "reviews.edited":
+        "modifié",
+    "reviews.noText":
+        "Aucun texte d'avis fourni",
+    "review.edit":
+        "Modifier",
+    "review.delete":
+        "Supprimer",
+    "review.deleteAsAdmin":
+        "Supprimer en tant qu'admin",
+    "review.report":
+        "Signaler",
+    "review.ban":
+        "Bannir",
+    "review.deleteTitle":
+        "Supprimer l'avis",
+    "review.cannotUndo":
+        "Cette action est irréversible",
+    "review.deleteConfirm":
+        "Voulez-vous vraiment supprimer cet avis ? Cette action est définitive et irréversible.",
+    "review.deleteConfirmAdmin":
+        "Voulez-vous vraiment supprimer cet avis en tant qu'administrateur ? Cette action est définitive et irréversible.",
+    "review.showLess":
+        "Afficher moins",
+    "review.showMore":
+        "Afficher plus",
+    "review.reportTitle":
+        "Signaler l'avis",
+    "review.reportSubtitle":
+        "Dites-nous pourquoi cet avis est inapproprié ou injurieux.",
+    "review.reportReason":
+        "Motif",
+    "review.reportPlaceholder":
+        "Décrivez le problème (ex. : harcèlement, discours haineux, spam...)",
+    "review.reportSubmitted":
+        "Signalement envoyé. Merci d'aider à garder la communauté sûre.",
+    "review.reportSubmit":
+        "Envoyer le signalement",
+    "review.reporting":
+        "Envoi...",
+    "review.banTitle":
+        "Bannir l'utilisateur",
+    "review.banPermanent":
+        "Cette action est définitive",
+    "review.banConfirm":
+        "Voulez-vous vraiment bannir l'utilisateur {name} ? Cette action l'empêchera d'accéder à toutes les fonctionnalités du site.",
+    "review.banReasonLabel":
+        "Motif du bannissement :",
+    "review.banReasonPlaceholder":
+        "Saisissez le motif du bannissement...",
+    "review.banning":
+        "Bannissement...",
+    "review.banAction":
+        "Bannir l'utilisateur",
+    "review.banFailed":
+        "Impossible de bannir l'utilisateur",
+    "review.counter":
+        "{count}/500 caractères",
+    "reviewform.editTitle":
+        "Modifier l'avis",
+    "reviewform.writeTitle":
+        "Écrire un avis",
+    "reviewform.editSubtitle":
+        "Mettez à jour votre avis sur ce jeu",
+    "reviewform.writeSubtitle":
+        "Partagez votre avis sur ce jeu",
+    "reviewform.ratingLabel":
+        "Note *",
+    "reviewform.opinionLabel":
+        "Avis (facultatif)",
+    "reviewform.opinionPlaceholder":
+        "Partagez votre avis sur ce jeu... (2000 caractères maximum)",
+    "reviewform.opinionHelp":
+        "Décrivez ce que vous avez aimé ou non : gameplay, graphismes, histoire, etc.",
+    "reviewform.publish":
+        "Publier l'avis",
+    "reviewform.update":
+        "Mettre à jour l'avis",
+    "reviewform.saving":
+        "Enregistrement...",
+    "reviewform.selectRating":
+        "Veuillez choisir une note.",
+    "share.text":
+        "Découvrez {title} sur GameHub !",
+    "share.twitter":
+        "Partager sur Twitter",
+    "share.facebook":
+        "Partager sur Facebook",
+    "share.reddit":
+        "Partager sur Reddit",
+    "share.whatsapp":
+        "Partager sur WhatsApp",
+    "share.copy":
+        "Copier le lien",
+    "share.copied":
+        "Lien copié",
+    "errors.gameNotFoundTitle":
+        "Oups ! Jeu introuvable",
+    "errors.gameNotFoundText":
+        "Désolé, nous n'avons pas trouvé le jeu que vous cherchez.",
+    "errors.userNotFoundTitle":
+        "Oups ! Utilisateur introuvable",
+    "errors.userNotFoundText":
+        "Désolé, nous n'avons pas trouvé l'utilisateur que vous cherchez.",
+    "errors.privateProfileTitle":
+        "Profil privé",
+    "errors.privateProfileText":
+        "Ce profil est privé et ne peut pas être consulté.",
+    "banned.title":
+        "Compte suspendu",
+    "banned.text":
+        "Votre compte a été suspendu pour non-respect des conditions d'utilisation. Vous ne pouvez accéder à aucune fonctionnalité du site.",
+    "banned.contact":
+        "Si vous pensez qu'il s'agit d'une erreur, contactez l'équipe de support.",
+    "banned.signOut":
+        "Déconnexion",
+    "banned.reason":
+        "Motif :",
+    "adminView.title":
+        "Vue administrateur : ce profil est privé",
+    "adminView.text":
+        "En tant qu'administrateur, vous pouvez consulter tous les profils quels que soient leurs paramètres de confidentialité.",
+    "legal.navTerms":
+        "Conditions d'utilisation",
+    "legal.navPrivacy":
+        "Politique de confidentialité",
+    "cancel":
+        "Annuler",
+    "review.close":
+        "Fermer",
+    "reviews.errorCreating":
+        "Erreur lors de la création de l'avis",
+    "reviews.errorUpdating":
+        "Erreur lors de la mise à jour de l'avis",
+    "reviews.errorDeleting":
+        "Erreur lors de la suppression de l'avis",
+    "reviews.pageLabel":
+        "Page",
+    "reviews.pageOfTail":
+        "sur {total}",
+    "modal.trackProgress":
+        "Suivez votre progression",
+    "modal.trackSubtitle":
+        "Enregistrez votre historique avec ce jeu !",
+    "modal.status":
+        "Statut",
+    "modal.update":
+        "Mettre à jour le statut",
+    "modal.updating":
+        "Mise à jour...",
+    "modal.updateSuccess":
+        "Statut du jeu mis à jour",
+    "modal.updateFailed":
+        "Échec de la mise à jour du statut. Veuillez réessayer.",
 };
 
 const pt: Catalogue = {
@@ -2839,6 +4664,266 @@ const pt: Catalogue = {
         "Erro inesperado ao desvincular a Steam.",
     "settings.steamAlreadyLinked":
         "Esta conta Steam já está vinculada a outra conta.",
+    "gameinfo.ratings":
+        "Notas",
+    "gameinfo.igdbCommunity":
+        "Comunidade IGDB",
+    "gameinfo.igdbCritics":
+        "Crítica IGDB",
+    "gameinfo.igdbRating":
+        "Nota IGDB",
+    "gameinfo.userReviews":
+        "Avaliações dos jogadores",
+    "gameinfo.gameDetails":
+        "Detalhes do jogo",
+    "gameinfo.genres":
+        "Gêneros",
+    "gameinfo.themes":
+        "Temas",
+    "gameinfo.perspective":
+        "Perspectiva",
+    "gameinfo.gameModes":
+        "Modos de jogo",
+    "gameinfo.releaseDate":
+        "Data de lançamento",
+    "gameinfo.platforms":
+        "Plataformas",
+    "gameinfo.languageSupport":
+        "Idiomas suportados",
+    "gameinfo.filterLanguages":
+        "Filtrar idiomas...",
+    "gameinfo.noLanguages":
+        "Nenhum idioma encontrado.",
+    "gameinfo.involvedCompanies":
+        "Empresas envolvidas",
+    "gameinfo.developer":
+        "Desenvolvedora",
+    "gameinfo.porting":
+        "Portabilidade",
+    "gameinfo.publisher":
+        "Publicadora",
+    "gameinfo.supporting":
+        "Apoio",
+    "gameinfo.shareThisGame":
+        "Compartilhar este jogo",
+    "gamepage.summary":
+        "Resumo",
+    "gamepage.story":
+        "História",
+    "gamepage.bestDeals":
+        "Melhores ofertas",
+    "gamepage.viewAllDeals":
+        "Ver todas as {count} ofertas",
+    "gamepage.expandedGames":
+        "Jogos expandidos",
+    "gamepage.expansions":
+        "Expansões",
+    "gamepage.dlcs":
+        "DLCs",
+    "gamepage.bundles":
+        "Pacotes",
+    "gamepage.remakes":
+        "Refilmagens",
+    "gamepage.remasters":
+        "Remasterizações",
+    "gamepage.parentGame":
+        "Jogo original",
+    "gamepage.standaloneExpansions":
+        "Expansões independentes",
+    "gamepage.forks":
+        "Derivados",
+    "gamepage.similarGames":
+        "Jogos semelhantes",
+    "reviews.title":
+        "Avaliações",
+    "reviews.count":
+        "{count} avaliações deste jogo",
+    "reviews.write":
+        "Escrever avaliação",
+    "reviews.loginToWrite":
+        "Entre para escrever uma avaliação",
+    "reviews.emptyTitle":
+        "Seja o primeiro a avaliar!",
+    "reviews.emptyText":
+        "Compartilhe sua opinião e ajude outros jogadores a descobrir este jogo.",
+    "reviews.loadingTitle":
+        "Carregando avaliações",
+    "reviews.loadingText":
+        "Buscando as avaliações mais recentes...",
+    "reviews.errorTitle":
+        "Erro ao carregar avaliações",
+    "reviews.tryAgain":
+        "Tentar novamente",
+    "reviews.noneTitle":
+        "Nenhuma avaliação ainda",
+    "reviews.noneText":
+        "{username} ainda não escreveu nenhuma avaliação.",
+    "reviews.updating":
+        "Atualizando...",
+    "reviews.sortDate":
+        "Data",
+    "reviews.sortRating":
+        "Nota",
+    "reviews.pageOf":
+        "Página {page} de {total}",
+    "reviews.previous":
+        "Anterior",
+    "reviews.next":
+        "Próxima",
+    "reviews.edited":
+        "editada",
+    "reviews.noText":
+        "Nenhum texto de avaliação fornecido",
+    "review.edit":
+        "Editar",
+    "review.delete":
+        "Excluir",
+    "review.deleteAsAdmin":
+        "Excluir como admin",
+    "review.report":
+        "Denunciar",
+    "review.ban":
+        "Banir",
+    "review.deleteTitle":
+        "Excluir avaliação",
+    "review.cannotUndo":
+        "Esta ação não pode ser desfeita",
+    "review.deleteConfirm":
+        "Tem certeza de que deseja excluir esta avaliação? Esta ação é permanente e não pode ser desfeita.",
+    "review.deleteConfirmAdmin":
+        "Tem certeza de que deseja excluir esta avaliação como administrador? Esta ação é permanente e não pode ser desfeita.",
+    "review.showLess":
+        "Mostrar menos",
+    "review.showMore":
+        "Mostrar mais",
+    "review.reportTitle":
+        "Denunciar avaliação",
+    "review.reportSubtitle":
+        "Conte-nos por que esta avaliação é inadequada ou abusiva.",
+    "review.reportReason":
+        "Motivo",
+    "review.reportPlaceholder":
+        "Descreva o problema (ex.: assédio, discurso de ódio, spam...)",
+    "review.reportSubmitted":
+        "Denúncia enviada. Obrigado por ajudar a manter a comunidade segura.",
+    "review.reportSubmit":
+        "Enviar denúncia",
+    "review.reporting":
+        "Enviando...",
+    "review.banTitle":
+        "Banir usuário",
+    "review.banPermanent":
+        "Esta ação é permanente",
+    "review.banConfirm":
+        "Tem certeza de que deseja banir o usuário {name}? Esta ação impedirá o usuário de acessar qualquer funcionalidade do site.",
+    "review.banReasonLabel":
+        "Motivo do banimento:",
+    "review.banReasonPlaceholder":
+        "Escreva o motivo do banimento...",
+    "review.banning":
+        "Banindo...",
+    "review.banAction":
+        "Banir usuário",
+    "review.banFailed":
+        "Erro ao banir usuário",
+    "review.counter":
+        "{count}/500 caracteres",
+    "reviewform.editTitle":
+        "Editar avaliação",
+    "reviewform.writeTitle":
+        "Escrever avaliação",
+    "reviewform.editSubtitle":
+        "Atualize sua opinião sobre este jogo",
+    "reviewform.writeSubtitle":
+        "Compartilhe sua opinião sobre este jogo",
+    "reviewform.ratingLabel":
+        "Nota *",
+    "reviewform.opinionLabel":
+        "Opinião (opcional)",
+    "reviewform.opinionPlaceholder":
+        "Compartilhe sua opinião sobre este jogo... (máximo de 2000 caracteres)",
+    "reviewform.opinionHelp":
+        "Descreva o que você gostou ou não: jogabilidade, gráficos, história etc.",
+    "reviewform.publish":
+        "Publicar avaliação",
+    "reviewform.update":
+        "Atualizar avaliação",
+    "reviewform.saving":
+        "Salvando...",
+    "reviewform.selectRating":
+        "Escolha uma nota.",
+    "share.text":
+        "Confira {title} no GameHub!",
+    "share.twitter":
+        "Compartilhar no Twitter",
+    "share.facebook":
+        "Compartilhar no Facebook",
+    "share.reddit":
+        "Compartilhar no Reddit",
+    "share.whatsapp":
+        "Compartilhar no WhatsApp",
+    "share.copy":
+        "Copiar link",
+    "share.copied":
+        "Link copiado",
+    "errors.gameNotFoundTitle":
+        "Ops! Jogo não encontrado",
+    "errors.gameNotFoundText":
+        "Desculpe, não encontramos o jogo que você procura.",
+    "errors.userNotFoundTitle":
+        "Ops! Usuário não encontrado",
+    "errors.userNotFoundText":
+        "Desculpe, não encontramos o usuário que você procura.",
+    "errors.privateProfileTitle":
+        "Perfil privado",
+    "errors.privateProfileText":
+        "Este perfil é privado e não pode ser visualizado.",
+    "banned.title":
+        "Conta suspensa",
+    "banned.text":
+        "Sua conta foi suspensa por violar os termos de uso. Você não pode acessar nenhuma funcionalidade do site.",
+    "banned.contact":
+        "Se você acredita que isso foi um erro, entre em contato com a equipe de suporte.",
+    "banned.signOut":
+        "Sair",
+    "banned.reason":
+        "Motivo:",
+    "adminView.title":
+        "Visão de administrador: este é um perfil privado",
+    "adminView.text":
+        "Como administrador, você pode ver todos os perfis independentemente das configurações de privacidade.",
+    "legal.navTerms":
+        "Termos de Serviço",
+    "legal.navPrivacy":
+        "Política de Privacidade",
+    "cancel":
+        "Cancelar",
+    "review.close":
+        "Fechar",
+    "reviews.errorCreating":
+        "Erro ao criar avaliação",
+    "reviews.errorUpdating":
+        "Erro ao atualizar avaliação",
+    "reviews.errorDeleting":
+        "Erro ao excluir avaliação",
+    "reviews.pageLabel":
+        "Página",
+    "reviews.pageOfTail":
+        "de {total}",
+    "modal.trackProgress":
+        "Acompanhe seu progresso",
+    "modal.trackSubtitle":
+        "Registre seu histórico com este jogo!",
+    "modal.status":
+        "Status",
+    "modal.update":
+        "Atualizar status",
+    "modal.updating":
+        "Atualizando...",
+    "modal.updateSuccess":
+        "Status do jogo atualizado com sucesso",
+    "modal.updateFailed":
+        "Falha ao atualizar o status do jogo. Tente novamente.",
 };
 
 const ru: Catalogue = {
@@ -3192,6 +5277,266 @@ const ru: Catalogue = {
         "Неожиданная ошибка при отвязке Steam.",
     "settings.steamAlreadyLinked":
         "Этот аккаунт Steam уже привязан к другому аккаунту.",
+    "gameinfo.ratings":
+        "Оценки",
+    "gameinfo.igdbCommunity":
+        "Сообщество IGDB",
+    "gameinfo.igdbCritics":
+        "Критики IGDB",
+    "gameinfo.igdbRating":
+        "Рейтинг IGDB",
+    "gameinfo.userReviews":
+        "Отзывы игроков",
+    "gameinfo.gameDetails":
+        "Подробности игры",
+    "gameinfo.genres":
+        "Жанры",
+    "gameinfo.themes":
+        "Темы",
+    "gameinfo.perspective":
+        "Камера",
+    "gameinfo.gameModes":
+        "Режимы игры",
+    "gameinfo.releaseDate":
+        "Дата выхода",
+    "gameinfo.platforms":
+        "Платформы",
+    "gameinfo.languageSupport":
+        "Поддержка языков",
+    "gameinfo.filterLanguages":
+        "Фильтр языков...",
+    "gameinfo.noLanguages":
+        "Языки не найдены.",
+    "gameinfo.involvedCompanies":
+        "Компании-участники",
+    "gameinfo.developer":
+        "Разработчик",
+    "gameinfo.porting":
+        "Портирование",
+    "gameinfo.publisher":
+        "Издатель",
+    "gameinfo.supporting":
+        "Поддержка",
+    "gameinfo.shareThisGame":
+        "Поделиться игрой",
+    "gamepage.summary":
+        "Описание",
+    "gamepage.story":
+        "Сюжет",
+    "gamepage.bestDeals":
+        "Лучшие предложения",
+    "gamepage.viewAllDeals":
+        "Показать все предложения ({count})",
+    "gamepage.expandedGames":
+        "Расширенные игры",
+    "gamepage.expansions":
+        "Дополнения",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Наборы",
+    "gamepage.remakes":
+        "Ремейки",
+    "gamepage.remasters":
+        "Ремастеры",
+    "gamepage.parentGame":
+        "Исходная игра",
+    "gamepage.standaloneExpansions":
+        "Отдельные дополнения",
+    "gamepage.forks":
+        "Ответвления",
+    "gamepage.similarGames":
+        "Похожие игры",
+    "reviews.title":
+        "Отзывы",
+    "reviews.count":
+        "Отзывов об этой игре: {count}",
+    "reviews.write":
+        "Написать отзыв",
+    "reviews.loginToWrite":
+        "Войдите, чтобы написать отзыв",
+    "reviews.emptyTitle":
+        "Станьте первым, кто оставит отзыв!",
+    "reviews.emptyText":
+        "Поделитесь мнением и помогите другим игрокам открыть эту игру.",
+    "reviews.loadingTitle":
+        "Загрузка отзывов",
+    "reviews.loadingText":
+        "Получаем последние отзывы...",
+    "reviews.errorTitle":
+        "Не удалось загрузить отзывы",
+    "reviews.tryAgain":
+        "Повторить",
+    "reviews.noneTitle":
+        "Отзывов пока нет",
+    "reviews.noneText":
+        "{username} ещё не написал ни одного отзыва.",
+    "reviews.updating":
+        "Обновление...",
+    "reviews.sortDate":
+        "Дата",
+    "reviews.sortRating":
+        "Оценка",
+    "reviews.pageOf":
+        "Страница {page} из {total}",
+    "reviews.previous":
+        "Назад",
+    "reviews.next":
+        "Вперёд",
+    "reviews.edited":
+        "изменён",
+    "reviews.noText":
+        "Текст отзыва не указан",
+    "review.edit":
+        "Изменить",
+    "review.delete":
+        "Удалить",
+    "review.deleteAsAdmin":
+        "Удалить как админ",
+    "review.report":
+        "Пожаловаться",
+    "review.ban":
+        "Забанить",
+    "review.deleteTitle":
+        "Удалить отзыв",
+    "review.cannotUndo":
+        "Это действие нельзя отменить",
+    "review.deleteConfirm":
+        "Вы уверены, что хотите удалить этот отзыв? Действие необратимо.",
+    "review.deleteConfirmAdmin":
+        "Вы уверены, что хотите удалить этот отзыв как администратор? Действие необратимо.",
+    "review.showLess":
+        "Свернуть",
+    "review.showMore":
+        "Показать полностью",
+    "review.reportTitle":
+        "Жалоба на отзыв",
+    "review.reportSubtitle":
+        "Расскажите, почему этот отзыв неуместен или оскорбителен.",
+    "review.reportReason":
+        "Причина",
+    "review.reportPlaceholder":
+        "Опишите проблему (например, домогательства, разжигание ненависти, спам...)",
+    "review.reportSubmitted":
+        "Жалоба отправлена. Спасибо, что помогаете сохранять сообщество безопасным.",
+    "review.reportSubmit":
+        "Отправить жалобу",
+    "review.reporting":
+        "Отправка...",
+    "review.banTitle":
+        "Заблокировать пользователя",
+    "review.banPermanent":
+        "Это действие необратимо",
+    "review.banConfirm":
+        "Вы уверены, что хотите забанить пользователя {name}? Он потеряет доступ ко всем функциям сайта.",
+    "review.banReasonLabel":
+        "Причина блокировки:",
+    "review.banReasonPlaceholder":
+        "Укажите причину блокировки...",
+    "review.banning":
+        "Блокировка...",
+    "review.banAction":
+        "Заблокировать пользователя",
+    "review.banFailed":
+        "Не удалось заблокировать пользователя",
+    "review.counter":
+        "{count}/500 символов",
+    "reviewform.editTitle":
+        "Изменить отзыв",
+    "reviewform.writeTitle":
+        "Написать отзыв",
+    "reviewform.editSubtitle":
+        "Обновите своё мнение об этой игре",
+    "reviewform.writeSubtitle":
+        "Поделитесь мнением об этой игре",
+    "reviewform.ratingLabel":
+        "Оценка *",
+    "reviewform.opinionLabel":
+        "Мнение (необязательно)",
+    "reviewform.opinionPlaceholder":
+        "Поделитесь мнением об этой игре... (максимум 2000 символов)",
+    "reviewform.opinionHelp":
+        "Опишите, что понравилось или не понравилось: геймплей, графика, сюжет и т. д.",
+    "reviewform.publish":
+        "Опубликовать отзыв",
+    "reviewform.update":
+        "Обновить отзыв",
+    "reviewform.saving":
+        "Сохранение...",
+    "reviewform.selectRating":
+        "Пожалуйста, выберите оценку.",
+    "share.text":
+        "Посмотрите {title} на GameHub!",
+    "share.twitter":
+        "Поделиться в Twitter",
+    "share.facebook":
+        "Поделиться в Facebook",
+    "share.reddit":
+        "Поделиться в Reddit",
+    "share.whatsapp":
+        "Поделиться в WhatsApp",
+    "share.copy":
+        "Скопировать ссылку",
+    "share.copied":
+        "Ссылка скопирована",
+    "errors.gameNotFoundTitle":
+        "Упс! Игра не найдена",
+    "errors.gameNotFoundText":
+        "Извините, мы не смогли найти игру, которую вы ищете.",
+    "errors.userNotFoundTitle":
+        "Упс! Пользователь не найден",
+    "errors.userNotFoundText":
+        "Извините, мы не смогли найти пользователя, которого вы ищете.",
+    "errors.privateProfileTitle":
+        "Закрытый профиль",
+    "errors.privateProfileText":
+        "Этот профиль закрыт и не может быть просмотрен.",
+    "banned.title":
+        "Аккаунт заблокирован",
+    "banned.text":
+        "Ваш аккаунт заблокирован за нарушение условий использования. Доступ к функциям сайта закрыт.",
+    "banned.contact":
+        "Если вы считаете, что это ошибка, свяжитесь со службой поддержки.",
+    "banned.signOut":
+        "Выйти",
+    "banned.reason":
+        "Причина:",
+    "adminView.title":
+        "Просмотр администратора: это закрытый профиль",
+    "adminView.text":
+        "Как администратор вы можете просматривать все профили независимо от настроек приватности.",
+    "legal.navTerms":
+        "Условия использования",
+    "legal.navPrivacy":
+        "Политика конфиденциальности",
+    "cancel":
+        "Отмена",
+    "review.close":
+        "Закрыть",
+    "reviews.errorCreating":
+        "Ошибка при создании отзыва",
+    "reviews.errorUpdating":
+        "Ошибка при обновлении отзыва",
+    "reviews.errorDeleting":
+        "Ошибка при удалении отзыва",
+    "reviews.pageLabel":
+        "Страница",
+    "reviews.pageOfTail":
+        "из {total}",
+    "modal.trackProgress":
+        "Отслеживайте свой прогресс",
+    "modal.trackSubtitle":
+        "Запишите свою историю в этой игре!",
+    "modal.status":
+        "Статус",
+    "modal.update":
+        "Обновить статус",
+    "modal.updating":
+        "Обновление...",
+    "modal.updateSuccess":
+        "Статус игры обновлён",
+    "modal.updateFailed":
+        "Не удалось обновить статус игры. Попробуйте ещё раз.",
 };
 
 const ja: Catalogue = {
@@ -3545,6 +5890,266 @@ const ja: Catalogue = {
         "Steam の連携解除中に予期しないエラーが発生しました。",
     "settings.steamAlreadyLinked":
         "この Steam アカウントは既に別のアカウントに連携されています。",
+    "gameinfo.ratings":
+        "評価",
+    "gameinfo.igdbCommunity":
+        "IGDB コミュニティ",
+    "gameinfo.igdbCritics":
+        "IGDB レビュー",
+    "gameinfo.igdbRating":
+        "IGDB 評価",
+    "gameinfo.userReviews":
+        "プレイヤーのレビュー",
+    "gameinfo.gameDetails":
+        "ゲーム詳細",
+    "gameinfo.genres":
+        "ジャンル",
+    "gameinfo.themes":
+        "テーマ",
+    "gameinfo.perspective":
+        "視点",
+    "gameinfo.gameModes":
+        "ゲームモード",
+    "gameinfo.releaseDate":
+        "発売日",
+    "gameinfo.platforms":
+        "プラットフォーム",
+    "gameinfo.languageSupport":
+        "対応言語",
+    "gameinfo.filterLanguages":
+        "言語を絞り込む...",
+    "gameinfo.noLanguages":
+        "言語が見つかりません。",
+    "gameinfo.involvedCompanies":
+        "関与企業",
+    "gameinfo.developer":
+        "開発",
+    "gameinfo.porting":
+        "移植",
+    "gameinfo.publisher":
+        "販売",
+    "gameinfo.supporting":
+        "協力",
+    "gameinfo.shareThisGame":
+        "このゲームを共有",
+    "gamepage.summary":
+        "概要",
+    "gamepage.story":
+        "ストーリー",
+    "gamepage.bestDeals":
+        "おすすめセール",
+    "gamepage.viewAllDeals":
+        "{count} 件のセールをすべて見る",
+    "gamepage.expandedGames":
+        "拡張ゲーム",
+    "gamepage.expansions":
+        "拡張パック",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "バンドル",
+    "gamepage.remakes":
+        "リメイク",
+    "gamepage.remasters":
+        "リマスター",
+    "gamepage.parentGame":
+        "原作ゲーム",
+    "gamepage.standaloneExpansions":
+        "独立拡張",
+    "gamepage.forks":
+        "派生作品",
+    "gamepage.similarGames":
+        "類似ゲーム",
+    "reviews.title":
+        "レビュー",
+    "reviews.count":
+        "このゲームのレビュー {count} 件",
+    "reviews.write":
+        "レビューを書く",
+    "reviews.loginToWrite":
+        "ログインしてレビューを書く",
+    "reviews.emptyTitle":
+        "最初のレビューを書いてみましょう！",
+    "reviews.emptyText":
+        "感想を共有して、他のプレイヤーがこのゲームを見つける手助けをしましょう。",
+    "reviews.loadingTitle":
+        "レビューを読み込み中",
+    "reviews.loadingText":
+        "最新のレビューを取得しています...",
+    "reviews.errorTitle":
+        "レビューの読み込みに失敗しました",
+    "reviews.tryAgain":
+        "再試行",
+    "reviews.noneTitle":
+        "まだレビューはありません",
+    "reviews.noneText":
+        "{username} はまだレビューを書いていません。",
+    "reviews.updating":
+        "更新中...",
+    "reviews.sortDate":
+        "日付",
+    "reviews.sortRating":
+        "評価",
+    "reviews.pageOf":
+        "{total} ページ中 {page} ページ",
+    "reviews.previous":
+        "前へ",
+    "reviews.next":
+        "次へ",
+    "reviews.edited":
+        "編集済み",
+    "reviews.noText":
+        "レビュー本文はありません",
+    "review.edit":
+        "編集",
+    "review.delete":
+        "削除",
+    "review.deleteAsAdmin":
+        "管理者として削除",
+    "review.report":
+        "報告",
+    "review.ban":
+        "BAN",
+    "review.deleteTitle":
+        "レビューを削除",
+    "review.cannotUndo":
+        "この操作は取り消せません",
+    "review.deleteConfirm":
+        "このレビューを削除しますか？この操作は元に戻せません。",
+    "review.deleteConfirmAdmin":
+        "管理者としてこのレビューを削除しますか？この操作は元に戻せません。",
+    "review.showLess":
+        "折りたたむ",
+    "review.showMore":
+        "もっと見る",
+    "review.reportTitle":
+        "レビューを報告",
+    "review.reportSubtitle":
+        "このレビューが不適切または攻撃的な理由を教えてください。",
+    "review.reportReason":
+        "理由",
+    "review.reportPlaceholder":
+        "問題を説明してください（例：嫌がらせ、ヘイトスピーチ、スパムなど）",
+    "review.reportSubmitted":
+        "報告を送信しました。コミュニティの安全にご協力いただきありがとうございます。",
+    "review.reportSubmit":
+        "報告を送信",
+    "review.reporting":
+        "送信中...",
+    "review.banTitle":
+        "ユーザーをBAN",
+    "review.banPermanent":
+        "この操作は永続的です",
+    "review.banConfirm":
+        "ユーザー {name} をBANしますか？この操作により、ユーザーはサイトのすべての機能にアクセスできなくなります。",
+    "review.banReasonLabel":
+        "BANの理由：",
+    "review.banReasonPlaceholder":
+        "BANの理由を入力...",
+    "review.banning":
+        "BAN中...",
+    "review.banAction":
+        "ユーザーをBAN",
+    "review.banFailed":
+        "ユーザーのBANに失敗しました",
+    "review.counter":
+        "{count}/500 文字",
+    "reviewform.editTitle":
+        "レビューを編集",
+    "reviewform.writeTitle":
+        "レビューを書く",
+    "reviewform.editSubtitle":
+        "このゲームへの感想を更新",
+    "reviewform.writeSubtitle":
+        "このゲームへの感想を共有",
+    "reviewform.ratingLabel":
+        "評価 *",
+    "reviewform.opinionLabel":
+        "感想（任意）",
+    "reviewform.opinionPlaceholder":
+        "このゲームの感想を書いてください...（最大 2000 文字）",
+    "reviewform.opinionHelp":
+        "良かった点や気になった点、ゲーム性、グラフィック、ストーリーなどを書いてください。",
+    "reviewform.publish":
+        "レビューを投稿",
+    "reviewform.update":
+        "レビューを更新",
+    "reviewform.saving":
+        "保存中...",
+    "reviewform.selectRating":
+        "評価を選択してください。",
+    "share.text":
+        "GameHub で {title} をチェック！",
+    "share.twitter":
+        "Twitter で共有",
+    "share.facebook":
+        "Facebook で共有",
+    "share.reddit":
+        "Reddit で共有",
+    "share.whatsapp":
+        "WhatsApp で共有",
+    "share.copy":
+        "リンクをコピー",
+    "share.copied":
+        "リンクをコピーしました",
+    "errors.gameNotFoundTitle":
+        "おっと！ゲームが見つかりません",
+    "errors.gameNotFoundText":
+        "申し訳ありません。お探しのゲームは見つかりませんでした。",
+    "errors.userNotFoundTitle":
+        "おっと！ユーザーが見つかりません",
+    "errors.userNotFoundText":
+        "申し訳ありません。お探しのユーザーは見つかりませんでした。",
+    "errors.privateProfileTitle":
+        "非公開プロフィール",
+    "errors.privateProfileText":
+        "このプロフィールは非公開のため表示できません。",
+    "banned.title":
+        "アカウント停止中",
+    "banned.text":
+        "利用規約に違反したため、アカウントは停止されました。サイトのすべての機能にアクセスできません。",
+    "banned.contact":
+        "誤りだと思われる場合は、サポートチームにお問い合わせください。",
+    "banned.signOut":
+        "ログアウト",
+    "banned.reason":
+        "理由：",
+    "adminView.title":
+        "管理者ビュー：これは非公開プロフィールです",
+    "adminView.text":
+        "管理者はプライバシー設定に関係なく、すべてのプロフィールを閲覧できます。",
+    "legal.navTerms":
+        "利用規約",
+    "legal.navPrivacy":
+        "プライバシーポリシー",
+    "cancel":
+        "キャンセル",
+    "review.close":
+        "閉じる",
+    "reviews.errorCreating":
+        "レビューの作成に失敗しました",
+    "reviews.errorUpdating":
+        "レビューの更新に失敗しました",
+    "reviews.errorDeleting":
+        "レビューの削除に失敗しました",
+    "reviews.pageLabel":
+        "ページ",
+    "reviews.pageOfTail":
+        "/ {total}",
+    "modal.trackProgress":
+        "進行状況を記録",
+    "modal.trackSubtitle":
+        "このゲームの履歴を記録しましょう！",
+    "modal.status":
+        "ステータス",
+    "modal.update":
+        "ステータスを更新",
+    "modal.updating":
+        "更新中...",
+    "modal.updateSuccess":
+        "ゲームのステータスを更新しました",
+    "modal.updateFailed":
+        "ステータスの更新に失敗しました。もう一度お試しください。",
 };
 
 const ko: Catalogue = {
@@ -3898,6 +6503,266 @@ const ko: Catalogue = {
         "Steam 연동 해제 중 예기치 않은 오류가 발생했습니다.",
     "settings.steamAlreadyLinked":
         "이 Steam 계정은 이미 다른 계정에 연동되어 있습니다.",
+    "gameinfo.ratings":
+        "평점",
+    "gameinfo.igdbCommunity":
+        "IGDB 커뮤니티",
+    "gameinfo.igdbCritics":
+        "IGDB 평론",
+    "gameinfo.igdbRating":
+        "IGDB 평점",
+    "gameinfo.userReviews":
+        "플레이어 리뷰",
+    "gameinfo.gameDetails":
+        "게임 정보",
+    "gameinfo.genres":
+        "장르",
+    "gameinfo.themes":
+        "테마",
+    "gameinfo.perspective":
+        "시점",
+    "gameinfo.gameModes":
+        "게임 모드",
+    "gameinfo.releaseDate":
+        "출시일",
+    "gameinfo.platforms":
+        "플랫폼",
+    "gameinfo.languageSupport":
+        "지원 언어",
+    "gameinfo.filterLanguages":
+        "언어 필터...",
+    "gameinfo.noLanguages":
+        "언어를 찾을 수 없습니다.",
+    "gameinfo.involvedCompanies":
+        "참여 기업",
+    "gameinfo.developer":
+        "개발",
+    "gameinfo.porting":
+        "이식",
+    "gameinfo.publisher":
+        "배급",
+    "gameinfo.supporting":
+        "지원",
+    "gameinfo.shareThisGame":
+        "이 게임 공유하기",
+    "gamepage.summary":
+        "요약",
+    "gamepage.story":
+        "스토리",
+    "gamepage.bestDeals":
+        "최고의 할인",
+    "gamepage.viewAllDeals":
+        "할인 {count}개 모두 보기",
+    "gamepage.expandedGames":
+        "확장 게임",
+    "gamepage.expansions":
+        "확장팩",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "번들",
+    "gamepage.remakes":
+        "리메이크",
+    "gamepage.remasters":
+        "리마스터",
+    "gamepage.parentGame":
+        "원작 게임",
+    "gamepage.standaloneExpansions":
+        "독립 확장팩",
+    "gamepage.forks":
+        "파생작",
+    "gamepage.similarGames":
+        "비슷한 게임",
+    "reviews.title":
+        "리뷰",
+    "reviews.count":
+        "이 게임의 리뷰 {count}개",
+    "reviews.write":
+        "리뷰 작성",
+    "reviews.loginToWrite":
+        "로그인하고 리뷰 작성하기",
+    "reviews.emptyTitle":
+        "첫 리뷰를 남겨 보세요!",
+    "reviews.emptyText":
+        "의견을 공유해 다른 플레이어가 이 게임을 발견하도록 도와주세요.",
+    "reviews.loadingTitle":
+        "리뷰 불러오는 중",
+    "reviews.loadingText":
+        "최신 리뷰를 가져오는 중...",
+    "reviews.errorTitle":
+        "리뷰를 불러오지 못했습니다",
+    "reviews.tryAgain":
+        "다시 시도",
+    "reviews.noneTitle":
+        "아직 리뷰가 없습니다",
+    "reviews.noneText":
+        "{username}님이 아직 리뷰를 작성하지 않았습니다.",
+    "reviews.updating":
+        "업데이트 중...",
+    "reviews.sortDate":
+        "날짜",
+    "reviews.sortRating":
+        "평점",
+    "reviews.pageOf":
+        "{total}페이지 중 {page}페이지",
+    "reviews.previous":
+        "이전",
+    "reviews.next":
+        "다음",
+    "reviews.edited":
+        "수정됨",
+    "reviews.noText":
+        "리뷰 내용이 없습니다",
+    "review.edit":
+        "수정",
+    "review.delete":
+        "삭제",
+    "review.deleteAsAdmin":
+        "관리자로 삭제",
+    "review.report":
+        "신고",
+    "review.ban":
+        "차단",
+    "review.deleteTitle":
+        "리뷰 삭제",
+    "review.cannotUndo":
+        "이 작업은 되돌릴 수 없습니다",
+    "review.deleteConfirm":
+        "이 리뷰를 삭제하시겠습니까? 이 작업은 영구적이며 되돌릴 수 없습니다.",
+    "review.deleteConfirmAdmin":
+        "관리자 권한으로 이 리뷰를 삭제하시겠습니까? 이 작업은 영구적이며 되돌릴 수 없습니다.",
+    "review.showLess":
+        "접기",
+    "review.showMore":
+        "더 보기",
+    "review.reportTitle":
+        "리뷰 신고",
+    "review.reportSubtitle":
+        "이 리뷰가 부적절하거나 모욕적인 이유를 알려주세요.",
+    "review.reportReason":
+        "사유",
+    "review.reportPlaceholder":
+        "문제를 설명해 주세요 (예: 괴롭힘, 혐오 발언, 스팸 등)",
+    "review.reportSubmitted":
+        "신고가 접수되었습니다. 커뮤니티 안전에 도움을 주셔서 감사합니다.",
+    "review.reportSubmit":
+        "신고 접수",
+    "review.reporting":
+        "전송 중...",
+    "review.banTitle":
+        "사용자 차단",
+    "review.banPermanent":
+        "이 작업은 영구적입니다",
+    "review.banConfirm":
+        "{name} 사용자를 차단하시겠습니까? 이 작업을 하면 사용자는 사이트의 모든 기능에 접근할 수 없습니다.",
+    "review.banReasonLabel":
+        "차단 사유:",
+    "review.banReasonPlaceholder":
+        "차단 사유를 입력하세요...",
+    "review.banning":
+        "차단 중...",
+    "review.banAction":
+        "사용자 차단",
+    "review.banFailed":
+        "사용자를 차단하지 못했습니다",
+    "review.counter":
+        "{count}/500자",
+    "reviewform.editTitle":
+        "리뷰 수정",
+    "reviewform.writeTitle":
+        "리뷰 작성",
+    "reviewform.editSubtitle":
+        "이 게임에 대한 의견을 업데이트하세요",
+    "reviewform.writeSubtitle":
+        "이 게임에 대한 의견을 공유하세요",
+    "reviewform.ratingLabel":
+        "평점 *",
+    "reviewform.opinionLabel":
+        "의견 (선택)",
+    "reviewform.opinionPlaceholder":
+        "이 게임에 대한 의견을 공유하세요... (최대 2000자)",
+    "reviewform.opinionHelp":
+        "좋았던 점이나 아쉬웠던 점, 게임성, 그래픽, 스토리 등을 적어 주세요.",
+    "reviewform.publish":
+        "리뷰 게시",
+    "reviewform.update":
+        "리뷰 업데이트",
+    "reviewform.saving":
+        "저장 중...",
+    "reviewform.selectRating":
+        "평점을 선택해 주세요.",
+    "share.text":
+        "GameHub에서 {title}을(를) 확인해 보세요!",
+    "share.twitter":
+        "Twitter에 공유",
+    "share.facebook":
+        "Facebook에 공유",
+    "share.reddit":
+        "Reddit에 공유",
+    "share.whatsapp":
+        "WhatsApp에 공유",
+    "share.copy":
+        "링크 복사",
+    "share.copied":
+        "링크가 복사되었습니다",
+    "errors.gameNotFoundTitle":
+        "앗! 게임을 찾을 수 없습니다",
+    "errors.gameNotFoundText":
+        "죄송합니다. 찾으시는 게임을 찾을 수 없습니다.",
+    "errors.userNotFoundTitle":
+        "앗! 사용자를 찾을 수 없습니다",
+    "errors.userNotFoundText":
+        "죄송합니다. 찾으시는 사용자를 찾을 수 없습니다.",
+    "errors.privateProfileTitle":
+        "비공개 프로필",
+    "errors.privateProfileText":
+        "이 프로필은 비공개라 볼 수 없습니다.",
+    "banned.title":
+        "계정 정지됨",
+    "banned.text":
+        "이용 약관을 위반하여 계정이 정지되었습니다. 사이트의 어떤 기능도 사용할 수 없습니다.",
+    "banned.contact":
+        "오류라고 생각되면 지원팀에 문의하세요.",
+    "banned.signOut":
+        "로그아웃",
+    "banned.reason":
+        "사유:",
+    "adminView.title":
+        "관리자 보기: 비공개 프로필입니다",
+    "adminView.text":
+        "관리자는 공개 설정과 관계없이 모든 프로필을 볼 수 있습니다.",
+    "legal.navTerms":
+        "이용 약관",
+    "legal.navPrivacy":
+        "개인정보 처리방침",
+    "cancel":
+        "취소",
+    "review.close":
+        "닫기",
+    "reviews.errorCreating":
+        "리뷰 작성 중 오류",
+    "reviews.errorUpdating":
+        "리뷰 수정 중 오류",
+    "reviews.errorDeleting":
+        "리뷰 삭제 중 오류",
+    "reviews.pageLabel":
+        "페이지",
+    "reviews.pageOfTail":
+        "/ {total}",
+    "modal.trackProgress":
+        "진행 상황 기록",
+    "modal.trackSubtitle":
+        "이 게임과의 기록을 남겨 보세요!",
+    "modal.status":
+        "상태",
+    "modal.update":
+        "상태 업데이트",
+    "modal.updating":
+        "업데이트 중...",
+    "modal.updateSuccess":
+        "게임 상태가 업데이트되었습니다",
+    "modal.updateFailed":
+        "게임 상태 업데이트에 실패했습니다. 다시 시도해 주세요.",
 };
 
 const it: Catalogue = {
@@ -4251,6 +7116,266 @@ const it: Catalogue = {
         "Errore imprevisto durante lo scollegamento di Steam.",
     "settings.steamAlreadyLinked":
         "Questo account Steam è già collegato a un altro account.",
+    "gameinfo.ratings":
+        "Valutazioni",
+    "gameinfo.igdbCommunity":
+        "Community IGDB",
+    "gameinfo.igdbCritics":
+        "Critica IGDB",
+    "gameinfo.igdbRating":
+        "Voto IGDB",
+    "gameinfo.userReviews":
+        "Recensioni dei giocatori",
+    "gameinfo.gameDetails":
+        "Dettagli del gioco",
+    "gameinfo.genres":
+        "Generi",
+    "gameinfo.themes":
+        "Temi",
+    "gameinfo.perspective":
+        "Prospettiva",
+    "gameinfo.gameModes":
+        "Modalità di gioco",
+    "gameinfo.releaseDate":
+        "Data di uscita",
+    "gameinfo.platforms":
+        "Piattaforme",
+    "gameinfo.languageSupport":
+        "Lingue supportate",
+    "gameinfo.filterLanguages":
+        "Filtra le lingue...",
+    "gameinfo.noLanguages":
+        "Nessuna lingua trovata.",
+    "gameinfo.involvedCompanies":
+        "Aziende coinvolte",
+    "gameinfo.developer":
+        "Sviluppo",
+    "gameinfo.porting":
+        "Porting",
+    "gameinfo.publisher":
+        "Pubblicazione",
+    "gameinfo.supporting":
+        "Supporto",
+    "gameinfo.shareThisGame":
+        "Condividi questo gioco",
+    "gamepage.summary":
+        "Riassunto",
+    "gamepage.story":
+        "Storia",
+    "gamepage.bestDeals":
+        "Migliori offerte",
+    "gamepage.viewAllDeals":
+        "Vedi tutte le {count} offerte",
+    "gamepage.expandedGames":
+        "Giochi estesi",
+    "gamepage.expansions":
+        "Espansioni",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Bundle",
+    "gamepage.remakes":
+        "Remake",
+    "gamepage.remasters":
+        "Remaster",
+    "gamepage.parentGame":
+        "Gioco originale",
+    "gamepage.standaloneExpansions":
+        "Espansioni autonome",
+    "gamepage.forks":
+        "Derivati",
+    "gamepage.similarGames":
+        "Giochi simili",
+    "reviews.title":
+        "Recensioni",
+    "reviews.count":
+        "{count} recensioni per questo gioco",
+    "reviews.write":
+        "Scrivi una recensione",
+    "reviews.loginToWrite":
+        "Accedi per scrivere una recensione",
+    "reviews.emptyTitle":
+        "Scrivi la prima recensione!",
+    "reviews.emptyText":
+        "Condividi la tua opinione e aiuta altri giocatori a scoprire questo gioco.",
+    "reviews.loadingTitle":
+        "Caricamento recensioni",
+    "reviews.loadingText":
+        "Recupero delle recensioni più recenti...",
+    "reviews.errorTitle":
+        "Errore nel caricamento delle recensioni",
+    "reviews.tryAgain":
+        "Riprova",
+    "reviews.noneTitle":
+        "Ancora nessuna recensione",
+    "reviews.noneText":
+        "{username} non ha ancora scritto recensioni.",
+    "reviews.updating":
+        "Aggiornamento...",
+    "reviews.sortDate":
+        "Data",
+    "reviews.sortRating":
+        "Voto",
+    "reviews.pageOf":
+        "Pagina {page} di {total}",
+    "reviews.previous":
+        "Precedente",
+    "reviews.next":
+        "Successiva",
+    "reviews.edited":
+        "modificata",
+    "reviews.noText":
+        "Nessun testo della recensione",
+    "review.edit":
+        "Modifica",
+    "review.delete":
+        "Elimina",
+    "review.deleteAsAdmin":
+        "Elimina come admin",
+    "review.report":
+        "Segnala",
+    "review.ban":
+        "Banna",
+    "review.deleteTitle":
+        "Elimina recensione",
+    "review.cannotUndo":
+        "Questa azione non può essere annullata",
+    "review.deleteConfirm":
+        "Vuoi davvero eliminare questa recensione? L'azione è permanente e irreversibile.",
+    "review.deleteConfirmAdmin":
+        "Vuoi davvero eliminare questa recensione come amministratore? L'azione è permanente e irreversibile.",
+    "review.showLess":
+        "Mostra meno",
+    "review.showMore":
+        "Mostra di più",
+    "review.reportTitle":
+        "Segnala recensione",
+    "review.reportSubtitle":
+        "Dicci perché questa recensione è inappropriata o offensiva.",
+    "review.reportReason":
+        "Motivo",
+    "review.reportPlaceholder":
+        "Descrivi il problema (es. molestie, incitamento all'odio, spam...)",
+    "review.reportSubmitted":
+        "Segnalazione inviata. Grazie per aiutarci a mantenere sicura la community.",
+    "review.reportSubmit":
+        "Invia segnalazione",
+    "review.reporting":
+        "Invio...",
+    "review.banTitle":
+        "Banna utente",
+    "review.banPermanent":
+        "Questa azione è permanente",
+    "review.banConfirm":
+        "Vuoi davvero bannare l'utente {name}? Questa azione gli impedirà di accedere a qualsiasi funzione del sito.",
+    "review.banReasonLabel":
+        "Motivo del ban:",
+    "review.banReasonPlaceholder":
+        "Scrivi il motivo del ban...",
+    "review.banning":
+        "Ban in corso...",
+    "review.banAction":
+        "Banna utente",
+    "review.banFailed":
+        "Impossibile bannare l'utente",
+    "review.counter":
+        "{count}/500 caratteri",
+    "reviewform.editTitle":
+        "Modifica recensione",
+    "reviewform.writeTitle":
+        "Scrivi recensione",
+    "reviewform.editSubtitle":
+        "Aggiorna la tua opinione su questo gioco",
+    "reviewform.writeSubtitle":
+        "Condividi la tua opinione su questo gioco",
+    "reviewform.ratingLabel":
+        "Voto *",
+    "reviewform.opinionLabel":
+        "Opinione (facoltativa)",
+    "reviewform.opinionPlaceholder":
+        "Condividi la tua opinione su questo gioco... (massimo 2000 caratteri)",
+    "reviewform.opinionHelp":
+        "Descrivi cosa ti è piaciuto o meno: gameplay, grafica, storia, ecc.",
+    "reviewform.publish":
+        "Pubblica recensione",
+    "reviewform.update":
+        "Aggiorna recensione",
+    "reviewform.saving":
+        "Salvataggio...",
+    "reviewform.selectRating":
+        "Seleziona un voto.",
+    "share.text":
+        "Dai un'occhiata a {title} su GameHub!",
+    "share.twitter":
+        "Condividi su Twitter",
+    "share.facebook":
+        "Condividi su Facebook",
+    "share.reddit":
+        "Condividi su Reddit",
+    "share.whatsapp":
+        "Condividi su WhatsApp",
+    "share.copy":
+        "Copia link",
+    "share.copied":
+        "Link copiato",
+    "errors.gameNotFoundTitle":
+        "Ops! Gioco non trovato",
+    "errors.gameNotFoundText":
+        "Spiacenti, non abbiamo trovato il gioco che cerchi.",
+    "errors.userNotFoundTitle":
+        "Ops! Utente non trovato",
+    "errors.userNotFoundText":
+        "Spiacenti, non abbiamo trovato l'utente che cerchi.",
+    "errors.privateProfileTitle":
+        "Profilo privato",
+    "errors.privateProfileText":
+        "Questo profilo è privato e non può essere visualizzato.",
+    "banned.title":
+        "Account sospeso",
+    "banned.text":
+        "Il tuo account è stato sospeso per violazione dei termini d'uso. Non puoi accedere a nessuna funzione del sito.",
+    "banned.contact":
+        "Se ritieni che si tratti di un errore, contatta il team di supporto.",
+    "banned.signOut":
+        "Esci",
+    "banned.reason":
+        "Motivo:",
+    "adminView.title":
+        "Vista amministratore: questo è un profilo privato",
+    "adminView.text":
+        "Come amministratore puoi vedere tutti i profili indipendentemente dalle impostazioni di privacy.",
+    "legal.navTerms":
+        "Termini di servizio",
+    "legal.navPrivacy":
+        "Informativa sulla privacy",
+    "cancel":
+        "Annulla",
+    "review.close":
+        "Chiudi",
+    "reviews.errorCreating":
+        "Errore nella creazione della recensione",
+    "reviews.errorUpdating":
+        "Errore nell'aggiornamento della recensione",
+    "reviews.errorDeleting":
+        "Errore nell'eliminazione della recensione",
+    "reviews.pageLabel":
+        "Pagina",
+    "reviews.pageOfTail":
+        "di {total}",
+    "modal.trackProgress":
+        "Monitora i tuoi progressi",
+    "modal.trackSubtitle":
+        "Registra la tua storia con questo gioco!",
+    "modal.status":
+        "Stato",
+    "modal.update":
+        "Aggiorna stato",
+    "modal.updating":
+        "Aggiornamento...",
+    "modal.updateSuccess":
+        "Stato del gioco aggiornato",
+    "modal.updateFailed":
+        "Impossibile aggiornare lo stato del gioco. Riprova.",
 };
 
 export type TranslationKey = keyof typeof vi;

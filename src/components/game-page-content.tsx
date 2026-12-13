@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from "next/link";
 import { useState } from "react";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface GameInfoProps {
     game: Game;
@@ -11,6 +12,7 @@ interface GameInfoProps {
 
 export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
     const [showAllDeals, setShowAllDeals] = useState(false);
+    const { t } = useLanguage();
     
     // Collect all related game IDs
     const relatedGameIds = [
@@ -46,7 +48,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
             {/* Summary Section */}
             {game.summary && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                    <h2 className="text-color_text text-2xl font-bold mb-4">Summary</h2>
+                    <h2 className="text-color_text text-2xl font-bold mb-4">{t('gamepage.summary')}</h2>
                     <p className="text-color_text_sec text-lg leading-relaxed">{game.summary}</p>
                 </div>
             )}
@@ -54,7 +56,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
             {/* Storyline Section */}
             {game.storyline && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                    <h2 className="text-color_text text-2xl font-bold mb-4">Story</h2>
+                    <h2 className="text-color_text text-2xl font-bold mb-4">{t('gamepage.story')}</h2>
                     <p className="text-color_text_sec text-lg leading-relaxed">{game.storyline}</p>
                 </div>
             )}
@@ -62,7 +64,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
             {/* Deals Section */}
             {game.deals && game.deals.length > 0 && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                    <h2 className="text-color_text text-2xl font-bold mb-6">Best Deals</h2>
+                    <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.bestDeals')}</h2>
                     <div className="space-y-4">
                         {game.deals
                             .sort((a, b) => parseFloat(a.salePrice) - parseFloat(b.salePrice))
@@ -101,7 +103,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                             onClick={() => setShowAllDeals(true)}
                             className="mt-6 w-full bg-color_reverse_sec hover:bg-color_reverse text-color_main px-6 py-3 rounded-lg font-medium transition-all duration-200 transform hover:scale-105"
                         >
-                            View All {game.deals.length} Deals
+                            {t('gamepage.viewAllDeals', { count: game.deals.length })}
                         </button>
                     )}
                 </div>
@@ -112,7 +114,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Expanded Games */}
                 {game.expanded_games && game.expanded_games.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Expanded Games</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.expandedGames')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.expanded_games.map(renderGameCard)}
                         </div>
@@ -122,7 +124,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Expansions */}
                 {game.expansions && game.expansions.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Expansions</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.expansions')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.expansions.map(renderGameCard)}
                         </div>
@@ -132,7 +134,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* DLCs */}
                 {game.dlcs && game.dlcs.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">DLCs</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.dlcs')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.dlcs.map(renderGameCard)}
                         </div>
@@ -142,7 +144,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Bundles */}
                 {game.bundles && game.bundles.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Bundles</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.bundles')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.bundles.map(renderGameCard)}
                         </div>
@@ -152,7 +154,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Remakes */}
                 {game.remakes && game.remakes.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Remakes</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.remakes')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.remakes.map(renderGameCard)}
                         </div>
@@ -162,7 +164,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Remasters */}
                 {game.remasters && game.remasters.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Remasters</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.remasters')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.remasters.map(renderGameCard)}
                         </div>
@@ -172,7 +174,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Parent Game */}
                 {game.parent_game && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Parent Game</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.parentGame')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {renderGameCard(game.parent_game)}
                         </div>
@@ -182,7 +184,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Standalone Expansions */}
                 {game.standalone_expansions && game.standalone_expansions.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Standalone Expansions</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.standaloneExpansions')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.standalone_expansions.map(renderGameCard)}
                         </div>
@@ -192,7 +194,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Forks */}
                 {game.forks && game.forks.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Forks</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.forks')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.forks.map(renderGameCard)}
                         </div>
@@ -202,7 +204,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Similar Games */}
                 {game.similar_games && game.similar_games.length > 0 && (
                     <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                        <h2 className="text-color_text text-2xl font-bold mb-6">Similar Games</h2>
+                        <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.similarGames')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                             {game.similar_games.map(renderGameCard)}
                         </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
 import { getUserReviews, UserReview } from '@/src/lib/getUserReviews';
 import { LoadingIcon } from '@/src/components/svg/loading';
 import { RatingStars } from '@/src/components/rating-stars';
@@ -55,6 +56,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
     initialSortBy = 'createdAt',
     initialSortOrder = 'desc',
 }) => {
+    const { t, locale } = useLanguage();
     const [reviews, setReviews] = useState<UserReview[]>(initialReviews || []);
     const [gameDetails, setGameDetails] = useState<Record<number, GameDetails>>(initialGameDetailsById || {});
     const [loading, setLoading] = useState(true);
@@ -206,7 +208,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
 
     const formatDate = (dateString: string) => {
         const date = new Date(dateString);
-        return date.toLocaleDateString('en-US', {
+        return date.toLocaleDateString(locale, {
             year: 'numeric',
             month: 'short',
             day: 'numeric'
@@ -223,8 +225,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-color_reverse_sec to-transparent opacity-20 animate-pulse"></div>
                         </div>
                         <div className="text-center">
-                            <h3 className="text-xl font-bold text-color_text mb-2">Loading Reviews</h3>
-                            <p className="text-color_text_sec">Fetching the latest reviews...</p>
+                            <h3 className="text-xl font-bold text-color_text mb-2">{t('reviews.loadingTitle')}</h3>
+                            <p className="text-color_text_sec">{t('reviews.loadingText')}</p>
                         </div>
                     </div>
                 </div>
@@ -237,13 +239,13 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail">
                 <div className="text-center">
                     <div className="text-8xl mb-6">⚠️</div>
-                    <h3 className="text-2xl font-bold text-color_text mb-3">Error Loading Reviews</h3>
+                    <h3 className="text-2xl font-bold text-color_text mb-3">{t('reviews.errorTitle')}</h3>
                     <p className="text-color_text_sec text-lg mb-6">{error}</p>
                     <button
                         onClick={fetchReviews}
                         className="px-8 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl focus:outline-none"
                     >
-                        Try Again
+                        {t('reviews.tryAgain')}
                     </button>
                 </div>
             </div>
@@ -255,9 +257,9 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail">
                 <div className="text-center">
                     <div className="text-8xl mb-6">📝</div>
-                    <h3 className="text-2xl font-bold text-color_text mb-3">No Reviews Yet</h3>
+                    <h3 className="text-2xl font-bold text-color_text mb-3">{t('reviews.noneTitle')}</h3>
                     <p className="text-color_text_sec text-lg">
-                        {username} hasn&apos;t written any reviews yet.
+                        {t('reviews.noneText', { username })}
                     </p>
                 </div>
             </div>
@@ -269,15 +271,15 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
                 <div>
-                    <h2 className="text-3xl font-bold text-color_text mb-2">Reviews</h2>
+                    <h2 className="text-3xl font-bold text-color_text mb-2">{t('reviews.title')}</h2>
                     <div className="flex items-center gap-3">
                         <p className="text-color_text_sec text-lg">
-                            {totalReviews} review{totalReviews !== 1 ? 's' : ''} • Page {currentPage} of {totalPages}
+                            {t('reviews.count', { count: totalReviews })} • {t('reviews.pageOf', { page: currentPage, total: totalPages })}
                         </p>
                         {loading && reviews.length > 0 && (
                             <div className="flex items-center gap-2 text-color_accent">
                                 <LoadingIcon className="fill-color_accent w-4 h-4 animate-spin" />
-                                <span className="text-sm font-medium">Updating...</span>
+                                <span className="text-sm font-medium">{t('reviews.updating')}</span>
                             </div>
                         )}
                     </div>
@@ -294,7 +296,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                         }`}
                     >
                         <span className="flex items-center gap-2">
-                            Date
+                            {t('reviews.sortDate')}
                             {sortBy === 'createdAt' && (
                                 <span className="text-lg">
                                     {sortOrder === 'asc' ? '↑' : '↓'}
@@ -311,7 +313,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                         }`}
                     >
                         <span className="flex items-center gap-2">
-                            Rating
+                            {t('reviews.sortRating')}
                             {sortBy === 'rating' && (
                                 <span className="text-lg">
                                     {sortOrder === 'asc' ? '↑' : '↓'}
@@ -420,7 +422,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                                                     <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
                                                 </svg>
-                                                <span>Edited</span>
+                                                <span>{t('reviews.edited')}</span>
                                             </div>
                                         )}
                                     </div>
@@ -437,7 +439,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                 {!review.content && (
                                     <div className="bg-color_sec rounded-lg p-4 border border-border_detail">
                                         <p className="text-color_text_sec italic text-center">
-                                            No review text provided
+                                            {t('reviews.noText')}
                                         </p>
                                     </div>
                                 )}
@@ -458,21 +460,21 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                 disabled={currentPage === 1}
                                 className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus:outline-none"
                             >
-                                ← Previous
+                                ← {t('reviews.previous')}
                             </button>
                             <div className="flex items-center gap-2">
-                                <span className="text-color_text font-medium">Page</span>
+                                <span className="text-color_text font-medium">{t('reviews.pageLabel')}</span>
                                 <span className="bg-color_reverse_sec text-color_main px-4 py-2 rounded-lg font-bold">
                                     {currentPage}
                                 </span>
-                                <span className="text-color_text font-medium">of {totalPages}</span>
+                                <span className="text-color_text font-medium">{t('reviews.pageOfTail', { total: totalPages })}</span>
                             </div>
                             <button
                                 onClick={() => handlePageChange(currentPage + 1)}
                                 disabled={currentPage === totalPages}
                                 className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus:outline-none"
                             >
-                                Next →
+                                {t('reviews.next')} →
                             </button>
                         </div>
                     </div>

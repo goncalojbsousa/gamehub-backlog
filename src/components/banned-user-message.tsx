@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { signOut } from 'next-auth/react';
+import { useLanguage } from '@/src/context/languageContext';
 
 /**
  * BannedUserMessage component - Displays account suspension notification
@@ -12,6 +13,7 @@ import { signOut } from 'next-auth/react';
  * @returns JSX element for ban notification modal or null if not banned
  */
 export default function BannedUserMessage() {
+  const { t } = useLanguage();
   const [isBanned, setIsBanned] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -71,16 +73,15 @@ export default function BannedUserMessage() {
           
           {/* Ban message */}
           <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-2">
-            Account Suspended
+            {t('banned.title')}
           </h2>
           
           <p className="text-color_text_sec mb-6">
-            Your account has been suspended for violating the terms of use. 
-            You cannot access any site functionality.
+            {t('banned.text')}
           </p>
           
           <p className="text-sm text-color_text_sec mb-6">
-            If you believe this was an error, contact the support team.
+            {t('banned.contact')}
           </p>
           
           {/* Sign out button */}
@@ -88,7 +89,7 @@ export default function BannedUserMessage() {
             onClick={handleSignOut}
             className="bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 text-white px-6 py-2 rounded-lg transition-colors duration-200"
           >
-            Sign Out
+            {t('banned.signOut')}
           </button>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { RatingStars } from "@/src/components/rating-stars";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface ReviewFormProps {
   gameId: number;
@@ -20,6 +21,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
   onCancel,
   isEditing = false
 }) => {
+  const { t } = useLanguage();
   const [rating, setRating] = useState(initialRating);
   const [content, setContent] = useState(initialContent);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,7 +30,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
     e.preventDefault();
     
     if (rating === 0) {
-      alert("Please select a rating.");
+      alert(t('reviewform.selectRating'));
       return;
     }
 
@@ -52,10 +54,10 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
         </div>
         <div>
           <h3 className="font-bold text-color_text text-xl">
-            {isEditing ? "Edit Review" : "Write Review"}
+            {isEditing ? t('reviewform.editTitle') : t('reviewform.writeTitle')}
           </h3>
           <p className="text-color_text_sec text-sm">
-            {isEditing ? "Update your opinion about this game" : "Share your opinion about this game"}
+            {isEditing ? t('reviewform.editSubtitle') : t('reviewform.writeSubtitle')}
           </p>
         </div>
       </div>
@@ -64,7 +66,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
         {/* Rating Section */}
         <div className="space-y-3">
           <label className="block text-color_text text-base font-semibold">
-            Rating *
+            {t('reviewform.ratingLabel')}
           </label>
           <div className="flex items-center justify-between bg-color_main rounded-xl p-4 border border-border_detail">
             <RatingStars 
@@ -85,14 +87,14 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
         {/* Content Section */}
         <div className="space-y-3">
           <label htmlFor="content" className="block text-color_text text-base font-semibold">
-            Opinion (optional)
+            {t('reviewform.opinionLabel')}
           </label>
           <div className="relative">
             <textarea
               id="content"
               value={content}
               onChange={(e) => setContent(e.target.value)}
-                             placeholder="Share your opinion about this game... (maximum 2000 characters)"
+                             placeholder={t('reviewform.opinionPlaceholder')}
                              className="w-full px-4 py-3 border border-border_detail rounded-xl bg-color_main text-color_text placeholder-color_text_sec focus:outline-none focus:ring-2 focus:ring-color_reverse_sec focus:border-transparent"
               rows={5}
                              maxLength={2000}
@@ -102,7 +104,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
             </div>
           </div>
           <p className="text-xs text-color_text_sec">
-            Describe what you liked or disliked, game mechanics, graphics, story, etc.
+            {t('reviewform.opinionHelp')}
           </p>
         </div>
         
@@ -119,10 +121,10 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                Saving...
+                {t('reviewform.saving')}
               </div>
             ) : (
-              isEditing ? "Update Review" : "Publish Review"
+              isEditing ? t('reviewform.update') : t('reviewform.publish')
             )}
           </button>
           <button
@@ -131,7 +133,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
             disabled={isSubmitting}
             className="px-6 py-3 border border-border_detail text-color_text rounded-xl hover:bg-color_hover transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Cancel
+            {t('cancel')}
           </button>
         </div>
       </form>

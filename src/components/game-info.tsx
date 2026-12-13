@@ -5,12 +5,14 @@ import { ShareButtons } from "@/src/components/share-buttons";
 import Image from "next/image";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { GameRatingStars } from "@/src/components/game-rating-stars";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface GameInfoProps {
     game: Game;
 }
 
 export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
+    const { t } = useLanguage();
 
     const [isLanguageExpanded, setIsLanguageExpanded] = useState(false);
     const [languageFilter, setLanguageFilter] = useState("");
@@ -64,7 +66,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
             {/* Ratings Section */}
             {(game.total_rating || game.aggregated_rating || game.rating) && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                    <h3 className="text-color_text font-semibold mb-4 text-lg">Ratings</h3>
+                    <h3 className="text-color_text font-semibold mb-4 text-lg">{t('gameinfo.ratings')}</h3>
                     <div className="space-y-4">
                         {/* IGDB Ratings */}
                         <div className="flex justify-center items-center space-x-6">
@@ -73,7 +75,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                     <RatingCircle score={Math.round(game.total_rating)} size={50} />
                                     <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
                                         <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
-                                            IGDB Community
+                                            {t('gameinfo.igdbCommunity')}
                                         </div>
                                     </div>
                                 </div>
@@ -83,7 +85,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                     <RatingCircle score={Math.round(game.aggregated_rating)} size={50} />
                                     <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
                                         <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
-                                            IGDB Critics
+                                            {t('gameinfo.igdbCritics')}
                                         </div>
                                     </div>
                                 </div>
@@ -93,7 +95,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                     <RatingCircle score={Math.round(game.rating)} size={50} />
                                     <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
                                         <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
-                                            IGDB Rating
+                                            {t('gameinfo.igdbRating')}
                                         </div>
                                     </div>
                                 </div>
@@ -115,7 +117,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
             {/* User Reviews Rating Only (only if there are site reviews) */}
             {!game.total_rating && !game.aggregated_rating && !game.rating && hasUserReviews && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                    <h3 className="text-color_text font-semibold mb-4 text-lg">User Reviews</h3>
+                    <h3 className="text-color_text font-semibold mb-4 text-lg">{t('gameinfo.userReviews')}</h3>
                     <div className="flex items-center justify-center">
                         <GameRatingStars gameId={game.id} />
                     </div>
@@ -124,12 +126,12 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
 
             {/* Game Details */}
             <div className="bg-color_sec rounded-xl p-6 shadow-lg space-y-6 border border-border_detail">
-                <h3 className="text-color_text font-semibold text-lg">Game Details</h3>
+                <h3 className="text-color_text font-semibold text-lg">{t('gameinfo.gameDetails')}</h3>
                 
                 {/* Genres */}
                 {game.genres && (
                     <div>
-                        <h4 className="text-color_text font-medium mb-2">Genres</h4>
+                        <h4 className="text-color_text font-medium mb-2">{t('gameinfo.genres')}</h4>
                         <div className="flex flex-wrap gap-2">
                             {game.genres.map((genre, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
@@ -143,7 +145,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Themes */}
                 {game.themes && (
                     <div>
-                        <h4 className="text-color_text font-medium mb-2">Themes</h4>
+                        <h4 className="text-color_text font-medium mb-2">{t('gameinfo.themes')}</h4>
                         <div className="flex flex-wrap gap-2">
                             {game.themes.map((theme, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
@@ -157,7 +159,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Player Perspectives */}
                 {game.player_perspectives && (
                     <div>
-                        <h4 className="text-color_text font-medium mb-2">Perspective</h4>
+                        <h4 className="text-color_text font-medium mb-2">{t('gameinfo.perspective')}</h4>
                         <div className="flex flex-wrap gap-2">
                             {game.player_perspectives.map((player_perspective, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
@@ -171,7 +173,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Game Modes */}
                 {game.game_modes && (
                     <div>
-                        <h4 className="text-color_text font-medium mb-2">Game Modes</h4>
+                        <h4 className="text-color_text font-medium mb-2">{t('gameinfo.gameModes')}</h4>
                         <div className="flex flex-wrap gap-2">
                             {game.game_modes.map((game_mode, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
@@ -185,7 +187,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Release Date */}
                 {game.first_release_date && (
                     <div>
-                        <h4 className="text-color_text font-medium mb-2">Release Date</h4>
+                        <h4 className="text-color_text font-medium mb-2">{t('gameinfo.releaseDate')}</h4>
                         <p className="text-color_text_sec">{convertUnixToDate(game.first_release_date)}</p>
                     </div>
                 )}
@@ -193,7 +195,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 {/* Platforms */}
                 {game.platforms && (
                     <div>
-                        <h4 className="text-color_text font-medium mb-2">Platforms</h4>
+                        <h4 className="text-color_text font-medium mb-2">{t('gameinfo.platforms')}</h4>
                         <div className="flex flex-wrap gap-2">
                             {game.platforms.map((platform, index) => (
                                 <span key={index} className="px-3 py-1 bg-color_main text-color_text text-sm rounded-full border border-border_detail">
@@ -212,7 +214,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                         className="flex items-center justify-between cursor-pointer hover:bg-color_hover p-2 rounded-lg transition-colors duration-200 -m-2"
                         onClick={toggleLanguageExpansion}
                     >
-                        <h3 className="text-color_text font-semibold text-lg">Language Support</h3>
+                        <h3 className="text-color_text font-semibold text-lg">{t('gameinfo.languageSupport')}</h3>
                         <span className="text-color_text_sec text-xl">{isLanguageExpanded ? '▼' : '▶'}</span>
                     </div>
                     {isLanguageExpanded && (
@@ -221,7 +223,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                 <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 fill-color_icons" />
                                 <input
                                     type="text"
-                                    placeholder="Filter languages..."
+                                    placeholder={t('gameinfo.filterLanguages')}
                                     value={languageFilter}
                                     onChange={(e) => setLanguageFilter(e.target.value)}
                                     className="w-full p-3 pl-10 rounded-lg bg-color_main border border-border_detail text-color_text placeholder-color_text_sec focus:outline-none focus:ring-2 focus:ring-color_reverse_sec"
@@ -241,7 +243,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                 ))}
                             </div>
                             {filteredLanguages.length === 0 && (
-                                <p className="text-center text-color_text_sec py-4">No languages found.</p>
+                                <p className="text-center text-color_text_sec py-4">{t('gameinfo.noLanguages')}</p>
                             )}
                         </div>
                     )}
@@ -251,7 +253,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
             {/* Involved Companies */}
             {game.involved_companies && game.involved_companies.length > 0 && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                    <h3 className="text-color_text font-semibold text-lg mb-4">Involved Companies</h3>
+                    <h3 className="text-color_text font-semibold text-lg mb-4">{t('gameinfo.involvedCompanies')}</h3>
                     <div className="space-y-4">
                         {game.involved_companies.map(involved_companie => (
                             involved_companie.company.logo?.url && (
@@ -267,16 +269,16 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                         <p className="text-color_text font-medium">{involved_companie.company.name}</p>
                                         <div className="flex flex-wrap gap-1 mt-1">
                                             {involved_companie.developer && (
-                                                <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Developer</span>
+                                                <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">{t('gameinfo.developer')}</span>
                                             )}
                                             {involved_companie.porting && (
-                                                <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Porting</span>
+                                                <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">{t('gameinfo.porting')}</span>
                                             )}
                                             {involved_companie.publisher && (
-                                                <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Publisher</span>
+                                                <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">{t('gameinfo.publisher')}</span>
                                             )}
                                             {involved_companie.supporting && (
-                                                <span className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Supporting</span>
+                                                <span className="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">{t('gameinfo.supporting')}</span>
                                             )}
                                         </div>
                                     </div>
@@ -289,7 +291,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
 
             {/* Share Section */}
             <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                <h3 className="text-color_text font-semibold text-lg mb-4">Share this game</h3>
+                <h3 className="text-color_text font-semibold text-lg mb-4">{t('gameinfo.shareThisGame')}</h3>
                 <ShareButtons 
                     title={game.name}
                     url={typeof window !== 'undefined' ? window.location.href : ''}
