@@ -5,12 +5,15 @@ import { handleGoogleSignIn } from "@/src/lib/auth/googleSignInServerAction";
 import { handleDiscordSignIn } from "@/src/lib/auth/discordSignInServerAction";
 import { handleSteamSignIn } from "@/src/lib/auth/steamSignInServerAction";
 import { STEAM_AUTH_ENABLED } from "@/src/constants/authFeatures";
+import { useLanguage } from "@/src/context/languageContext";
 import { FcGoogle } from "react-icons/fc";
 import { FaDiscord } from "react-icons/fa";
 import { SiSteam } from "react-icons/si";
 import Link from "next/link";
 
 export const SignInPage: React.FC = () => {
+    const { t } = useLanguage();
+
     const mainStyle = {
         backgroundImage: `
             linear-gradient(to bottom, var(--gradient-start), var(--background)),
@@ -43,10 +46,10 @@ export const SignInPage: React.FC = () => {
                                                 <Logo className="fill-color_icons" width="4em" height="4em" />
                                             </div>
                                             <h1 className="text-3xl font-bold text-color_text mb-2">
-                                                Welcome to GameHub
+                                                {t('signIn.title')}
                                             </h1>
                                             <p className="text-color_text_sec text-lg">
-                                                Join our gaming community
+                                                {t('signIn.join')}
                                             </p>
                                         </div>
 
@@ -57,7 +60,7 @@ export const SignInPage: React.FC = () => {
                                                 className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-color_reverse_sec text-color_main rounded-xl hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                             >
                                                 <FcGoogle className="text-xl" />
-                                                <span className="text-base">Sign in with Google</span>
+                                                <span className="text-base">{t('signIn.google')}</span>
                                             </button>
 
                                             <button 
@@ -65,7 +68,7 @@ export const SignInPage: React.FC = () => {
                                                 className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#5865F2] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                             >
                                                 <FaDiscord className="text-xl" />
-                                                <span className="text-base">Sign in with Discord</span>
+                                                <span className="text-base">{t('signIn.discord')}</span>
                                             </button>
 
                                             {STEAM_AUTH_ENABLED && (
@@ -80,7 +83,7 @@ export const SignInPage: React.FC = () => {
                                             
                                             <div className="text-center">
                                                 <p className="text-color_text_sec text-sm">
-                                                    More sign-in methods coming soon!
+                                                    {t('signIn.moreSoon')}
                                                 </p>
                                             </div>
                                         </div>
@@ -109,7 +112,7 @@ export const SignInPage: React.FC = () => {
                                                 href="/" 
                                                 className="text-color_text_sec hover:text-color_text transition-colors duration-200 text-xs"
                                             >
-                                                ← Back to home
+                                                ← {t('signIn.backHome')}
                                             </Link>
                                         </div>
                                     </div>

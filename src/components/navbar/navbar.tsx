@@ -6,6 +6,7 @@ import { NavbarUser } from "@/src/components/navbar/navbar-user";
 import { useUser } from "@/src/context/userContext";
 import { NavbarLinks } from "@/src/components/navbar/navbar-links";
 import ThemeToggle from "../theme-toggle";
+import LanguageToggle from "@/src/components/language-toggle";
 import { useEffect, useState } from "react";
 
 /**
@@ -46,6 +47,11 @@ export const Navbar = () => {
 
             {/* Right section - Theme toggle and user authentication */}
             <div className="flex items-center gap-4">
+                {/* Language switcher */}
+                <div className="flex items-center">
+                    <LanguageToggle />
+                </div>
+
                 {/* Theme toggle button */}
                 <div className="flex items-center">
                     <ThemeToggle />

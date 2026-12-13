@@ -1,5 +1,8 @@
+'use client'
+
 import Link from "next/link";
 import { IGDBIcon } from "@/src/components/svg/igdb";
+import { useLanguage } from "@/src/context/languageContext";
 
 /**
  * Footer component - Site-wide footer with navigation and attribution
@@ -9,6 +12,8 @@ import { IGDBIcon } from "@/src/components/svg/igdb";
  * @returns JSX element representing the complete footer
  */
 export const Footer = () => {
+    const { t } = useLanguage();
+
     return (
         <footer className="relative bg-gradient-to-b from-color_sec to-color_main border-t border-border_detail">
             {/* Background pattern overlay */}
@@ -20,57 +25,57 @@ export const Footer = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                     {/* Navigation links section */}
                     <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-color_text mb-4">Navigation</h3>
+                        <h3 className="text-lg font-semibold text-color_text mb-4">{t('footer.navigation')}</h3>
                         <div className="space-y-2">
                             <Link 
                                 href="/" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >
-                                Home
+                                {t('nav.home')}
                             </Link>
                             <Link 
                                 href="/search" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >
-                                Search Games
+                                {t('nav.search')}
                             </Link>
                         </div>
                     </div>
 
                     {/* Legal links section */}
                     <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-color_text mb-4">Legal</h3>
+                        <h3 className="text-lg font-semibold text-color_text mb-4">{t('footer.legal')}</h3>
                         <div className="space-y-2">
                             <Link 
                                 href="/terms" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >
-                                Terms of Service
+                                {t('footer.terms')}
                             </Link>
                             <Link 
                                 href="/privacy" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >
-                                Privacy Policy
+                                {t('footer.privacy')}
                             </Link>
                         </div>
                     </div>
 
                     {/* About section */}
                     <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-color_text mb-4">About</h3>
+                        <h3 className="text-lg font-semibold text-color_text mb-4">{t('footer.about')}</h3>
                         <div className="space-y-2">
                             <Link 
                                 href="/about" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >
-                                About GameHub
+                                {t('footer.aboutGameHub')}
                             </Link>
                             <Link 
                                 href="/roadmap" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >
-                                Roadmap
+                                {t('footer.roadmap')}
                             </Link>
                         </div>
                     </div>
@@ -81,7 +86,7 @@ export const Footer = () => {
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                         {/* Copyright notice */}
                         <div className="text-color_text_sec text-sm">
-                            © 2025 GameHub. All rights reserved.
+                            © 2025 GameHub. {t('footer.rights')}
                         </div>
 
                         {/* IGDB attribution link */}
@@ -90,7 +95,7 @@ export const Footer = () => {
                             target="_blank" 
                             className="flex items-center gap-2 text-color_text_sec hover:text-color_text transition-colors duration-200 group"
                         >
-                            <span className="text-sm">Games data is powered by</span>
+                            <span className="text-sm">{t('footer.poweredBy')}</span>
                             <IGDBIcon className="fill-current w-6 h-6 group-hover:scale-110 transition-transform duration-200" />
                         </Link>
                     </div>

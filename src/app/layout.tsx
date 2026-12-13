@@ -4,6 +4,7 @@ import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 import UserDataFetcher from "@/src/context/userDataFetcher";
 import { ThemeProvider } from "@/src/context/themeContext";
+import { LanguageProvider } from "@/src/context/languageContext";
 import { GameStatusProvider } from "@/src/context/gameStatusContext";
 import BannedUserMessage from "@/src/components/banned-user-message";
 
@@ -56,7 +57,8 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.className} bg-background text-color_text transition-colors duration-200`} suppressHydrationWarning>
-        <ThemeProvider>
+        <LanguageProvider>
+          <ThemeProvider>
           <SessionProvider refetchInterval={0} refetchOnWindowFocus={false}>
             <UserDataFetcher>
               <GameStatusProvider>
@@ -65,7 +67,8 @@ export default function RootLayout({
               </GameStatusProvider>
             </UserDataFetcher>
           </SessionProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
