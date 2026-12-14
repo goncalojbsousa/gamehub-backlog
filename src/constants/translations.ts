@@ -1437,6 +1437,10 @@ const vi = {
         "Thu gọn",
     "play.browseAll":
         "Xem toàn bộ {count} game",
+    "play.scrollPrev":
+        "Cuộn sang trái",
+    "play.scrollNext":
+        "Cuộn sang phải",
     "play.resultsFor":
         "{count} kết quả cho “{term}”",
     "play.chooseCategory":
@@ -2828,6 +2832,10 @@ const en: Catalogue = {
         "Show less",
     "play.browseAll":
         "Browse all {count} games",
+    "play.scrollPrev":
+        "Scroll left",
+    "play.scrollNext":
+        "Scroll right",
     "play.resultsFor":
         "{count} results for “{term}”",
     "play.chooseCategory":
@@ -4219,6 +4227,10 @@ const zh: Catalogue = {
         "收起",
     "play.browseAll":
         "浏览全部 {count} 款游戏",
+    "play.scrollPrev":
+        "向左滚动",
+    "play.scrollNext":
+        "向右滚动",
     "play.resultsFor":
         "“{term}”的搜索结果（{count}）",
     "play.chooseCategory":
@@ -5610,6 +5622,10 @@ const es: Catalogue = {
         "Mostrar menos",
     "play.browseAll":
         "Ver los {count} juegos",
+    "play.scrollPrev":
+        "Desplazar a la izquierda",
+    "play.scrollNext":
+        "Desplazar a la derecha",
     "play.resultsFor":
         "{count} resultados para “{term}”",
     "play.chooseCategory":
@@ -7001,6 +7017,10 @@ const hi: Catalogue = {
         "कम दिखाएँ",
     "play.browseAll":
         "सभी {count} गेम देखें",
+    "play.scrollPrev":
+        "बाईं ओर स्क्रॉल करें",
+    "play.scrollNext":
+        "दाईं ओर स्क्रॉल करें",
     "play.resultsFor":
         "“{term}” के लिए {count} परिणाम",
     "play.chooseCategory":
@@ -8392,6 +8412,10 @@ const ar: Catalogue = {
         "عرض أقل",
     "play.browseAll":
         "تصفّح كل الألعاب ({count})",
+    "play.scrollPrev":
+        "مرّر لليسار",
+    "play.scrollNext":
+        "مرّر لليمين",
     "play.resultsFor":
         "{count} نتيجة عن ”{term}“",
     "play.chooseCategory":
@@ -9783,6 +9807,10 @@ const fr: Catalogue = {
         "Réduire",
     "play.browseAll":
         "Voir les {count} jeux",
+    "play.scrollPrev":
+        "Défiler à gauche",
+    "play.scrollNext":
+        "Défiler à droite",
     "play.resultsFor":
         "{count} résultats pour « {term} »",
     "play.chooseCategory":
@@ -11174,6 +11202,10 @@ const pt: Catalogue = {
         "Mostrar menos",
     "play.browseAll":
         "Ver todos os {count} jogos",
+    "play.scrollPrev":
+        "Rolar para a esquerda",
+    "play.scrollNext":
+        "Rolar para a direita",
     "play.resultsFor":
         "{count} resultados para “{term}”",
     "play.chooseCategory":
@@ -12565,6 +12597,10 @@ const ru: Catalogue = {
         "Свернуть",
     "play.browseAll":
         "Все {count} игр",
+    "play.scrollPrev":
+        "Прокрутить влево",
+    "play.scrollNext":
+        "Прокрутить вправо",
     "play.resultsFor":
         "{count} результатов по запросу «{term}»",
     "play.chooseCategory":
@@ -13956,6 +13992,10 @@ const ja: Catalogue = {
         "折りたたむ",
     "play.browseAll":
         "{count} 本すべてを見る",
+    "play.scrollPrev":
+        "左へスクロール",
+    "play.scrollNext":
+        "右へスクロール",
     "play.resultsFor":
         "「{term}」の検索結果（{count} 件）",
     "play.chooseCategory":
@@ -15347,6 +15387,10 @@ const ko: Catalogue = {
         "접기",
     "play.browseAll":
         "게임 {count}개 모두 보기",
+    "play.scrollPrev":
+        "왼쪽으로 스크롤",
+    "play.scrollNext":
+        "오른쪽으로 스크롤",
     "play.resultsFor":
         "“{term}” 검색 결과 {count}개",
     "play.chooseCategory":
@@ -16738,6 +16782,10 @@ const it: Catalogue = {
         "Mostra meno",
     "play.browseAll":
         "Sfoglia tutti i {count} giochi",
+    "play.scrollPrev":
+        "Scorri a sinistra",
+    "play.scrollNext":
+        "Scorri a destra",
     "play.resultsFor":
         "{count} risultati per “{term}”",
     "play.chooseCategory":

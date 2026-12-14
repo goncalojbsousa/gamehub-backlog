@@ -1,13 +1,19 @@
 'use client'
 
 import Link from "next/link";
+import { useRef } from "react";
 import { useLanguage } from "@/src/context/languageContext";
 import { PlayComboCard, PlayComboSourceBadge } from "@/src/components/play/playcombo-card";
 import { PLAYCOMBO_CATEGORIES, categoryLabel } from "@/src/data/playcombo";
 import { playComboGames, playComboCount } from "@/src/data/playcombo-games";
+import type { PlayComboGame } from "@/src/data/playcombo";
 
-/** Cards per category teaser on the homepage, and how many categories to show. */
-const TEASER_PER_CATEGORY = 6;
+/**
+ * How many category rows the homepage carries. Each row now holds its whole
+ * category in one scrollable rail (the ‹/› pair scrolls it), so the cut here is
+ * about how many rows the page can afford, not about how many games a visitor
+ * can reach without leaving it.
+ */
 const TEASER_CATEGORIES = 3;
 
 /**
@@ -43,26 +49,13 @@ export default function PlaycomboTeaser() {
             animation here would re-introduce the delay this block exists to
             avoid, and a translucent card is exactly the "still loading" signal
             we are trying to remove. */}
-        {PLAYCOMBO_CATEGORIES.slice(0, TEASER_CATEGORIES).map((category) => {
-          const games = playComboGames
-            .filter((game) => game.category === category.id)
-            .slice(0, TEASER_PER_CATEGORY);
-          if (!games.length) return null;
-          return (
-            <div key={category.id} className="mb-6 last:mb-0">
-              <h3 className="mb-3 text-base font-semibold text-color_text">
-                {categoryLabel(category.id, t, locale)}
-              </h3>
-              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                {games.map((game) => (
-                  <li key={game.id}>
-                    <PlayComboCard game={game} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
+        {PLAYCOMBO_CATEGORIES.slice(0, TEASER_CATEGORIES).map((category) => (
+          <CategoryRail
+            key={category.id}
+            label={categoryLabel(category.id, t, locale)}
+            games={playComboGames.filter((game) => game.category === category.id)}
+          />
+        ))}
 
         <Link
           href="/play"
@@ -72,5 +65,76 @@ export default function PlaycomboTeaser() {
         </Link>
       </div>
     </section>
+  );
+}
+
+
+/**
+ * One category shelf on the homepage: a horizontal rail of the category's
+ * *entire* list, with a ‹/› pair in the header.
+ *
+ * The previous version sliced the category to six cards and left the rest on
+ * /play, so a category of 76 games showed six with no way to see the others
+ * without leaving the page. The reference portal (`giochi-playcombo`) keeps the
+ * whole category in one scrollable row and scrolls it with two buttons, one
+ * step ≈ the visible width; that is what this reproduces.
+ *
+ * The rail scrolls natively (touch, trackpad, keyboard) and the buttons are
+ * the pointer affordance. They never `disabled` themselves: a shelf whose
+ * images have not loaded yet still has a scrollable width, and a disabled
+ * button would look broken on first paint. The browser simply stops at the end.
+ */
+function CategoryRail({ label, games }: { label: string; games: PlayComboGame[]; }) {
+  const { t } = useLanguage();
+  const railRef = useRef<HTMLUListElement>(null);
+
+  if (!games.length) return null;
+
+  const scrollBy = (direction: -1 | 1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const step = Math.max(200, rail.clientWidth * 0.8);
+    // 'smooth' respects prefers-reduced-motion in the browsers that support the
+    // option; the fallback is an instant jump rather than a broken scroll.
+    rail.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="mb-6 last:mb-0">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h3 className="text-base font-semibold text-color_text">
+          {label}
+          <span className="ml-2 text-sm font-normal text-color_text_sec">{games.length}</span>
+        </h3>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollBy(-1)}
+            aria-label={t('play.scrollPrev')}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+          >
+            <span aria-hidden="true" className="text-lg leading-none">‹</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollBy(1)}
+            aria-label={t('play.scrollNext')}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+          >
+            <span aria-hidden="true" className="text-lg leading-none">›</span>
+          </button>
+        </div>
+      </div>
+      <ul
+        ref={railRef}
+        className="flex snap-x gap-4 overflow-x-auto pb-2 scrollbar-hide"
+      >
+        {games.map((game) => (
+          <li key={game.id} className="w-36 shrink-0 snap-start sm:w-40">
+            <PlayComboCard game={game} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
