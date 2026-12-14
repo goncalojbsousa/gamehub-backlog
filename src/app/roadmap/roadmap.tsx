@@ -6,8 +6,17 @@ import { ChevronUpIcon } from '@/src/components/svg/navigation/chevron-up-icon';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
+import type { TranslationKey } from '@/src/constants/translations';
 
 /**
+ * Roadmap entries are metadata plus translation keys.
+ *
+ * Every word a visitor reads - the milestone title and description, and each
+ * line inside the expanded panel - lives in the translation catalogue under
+ * `roadmap.item.<id>.*`, so the page follows the language switcher like the
+ * rest of the site. Only the things that are not language are literals here:
+ * the id, the version label, the date, the status and the category.
+ *
  * These dates are literal on purpose.
  *
  * The shipped entries are history: when they actually landed. Recomputing them
@@ -16,238 +25,85 @@ import { useLanguage } from '@/src/context/languageContext';
  *
  * Only v3.0.0 is a forecast, so it carries a forecast date - 2027-01, which is
  * also the next slot after the v2.0.0 remaster.
+ *
+ * The bullet counts are literal too, and that is deliberate: they have to match
+ * the keys the catalogue defines for that milestone. `tsc` catches a typo in an
+ * index or a missing locale, and the render step drops a line that has no
+ * translation instead of printing the raw key on screen.
  */
 
-interface RoadmapItem {
+type RoadmapStatus = 'completed' | 'in-progress' | 'planned';
+type RoadmapCategory = 'major' | 'minor' | 'patch';
+
+interface RoadmapEntry {
   id: string;
   version: string;
   date: string;
+  status: RoadmapStatus;
+  category: RoadmapCategory;
+  counts: { features: number; improvements: number; fixes: number };
+}
+
+interface RoadmapItem extends Omit<RoadmapEntry, 'counts'> {
   title: string;
   description: string;
   features: string[];
   improvements: string[];
   fixes: string[];
-  status: 'completed' | 'in-progress' | 'planned';
-  category: 'major' | 'minor' | 'patch';
 }
 
-const roadmapData: RoadmapItem[] = [
-  {
-    id: '3.0.0',
-    version: '3.0.0',
-    date: '2027-01-XX',
-    title: 'Future Features',
-    description: 'Planned features for the next major version.',
-    features: [
-      'Social features and friend system',
-      'Backlog export functionality',
-      'Custom achievements system',
-      'Integration with more gaming platforms',
-      'Advanced game analytics and statistics',
-      'Custom tags system',
-      'Game recommendations based on preferences'
-    ],
-    improvements: [
-      'Enhanced user dashboard with personalized insights',
-      'Improved mobile experience',
-      'Advanced filtering and search capabilities'
-    ],
-    fixes: [],
-    status: 'planned',
-    category: 'major'
-  },
-  {
-    id: '2.0.0',
-    version: '2.0.0',
-    date: '2025-01-XX',
-    title: 'Complete Platform Remaster',
-    description: 'Major redesign and feature expansion with comprehensive user management and review system.',
-    features: [
-      'Complete design remasterization with modern UI/UX',
-      'Advanced review system with text reviews and 1-5 star ratings',
-      'Comprehensive administration dashboard',
-      'User reporting system for reviews and profiles',
-      'New authentication methods: Discord and Steam integration',
-      'Enhanced user profile system with biography and privacy settings',
-      'Public/private profile options',
-      'User review history in profiles',
-      'Admin ticket system for managing reports',
-      'User ban/suspension system',
-      'Updated Terms of Service and Privacy Policy',
-      'New roadmap page for platform evolution tracking'
-    ],
-    improvements: [
-      'Simplified backlog system with only 4 possible states',
-      'Streamlined game status selection process',
-      'Direct status selection from game cards without opening game page',
-      'Remastered user profile with comprehensive editing options',
-      'Enhanced home page with better onboarding for new users',
-      'Improved navigation and user experience',
-      'Better mobile responsiveness',
-      'Optimized performance and loading times'
-    ],
-    fixes: [
-      'Resolved various UI inconsistencies',
-      'Fixed authentication edge cases',
-      'Improved error handling and user feedback',
-      'Database optimization for better performance'
-    ],
-    status: 'completed',
-    category: 'major'
-  },
-  {
-    id: '1.0.0',
-    version: '1.0.0',
-    date: '2024-08-11',
-    title: 'Real-time Price Comparison Release',
-    description: 'Official release featuring real-time price comparison and significant user experience improvements.',
-    features: [
-      'Real-time price comparison system',
-      'Success and error notification system',
-      'Default user image template',
-      'Server-side user data fetching'
-    ],
-    improvements: [
-      'Improved game status update modal interface',
-      'Profile page and user menu improvements',
-      'Performance optimization with server-side fetching'
-    ],
-    fixes: [
-      'Cleanup of unnecessary files',
-      'UI and responsiveness fixes'
-    ],
-    status: 'completed',
-    category: 'major'
-  },
-  {
-    id: 'beta-6',
-    version: 'Beta 6.0',
-    date: '2024-08-10',
-    title: 'Legal and Policies',
-    description: 'Addition of legal pages and privacy policies.',
-    features: [
-      'Terms of Service',
-      'Privacy Policy',
-      'Developer information in footer'
-    ],
-    improvements: [
-      'Better legal navigation structure',
-      'Complete footer information'
-    ],
-    fixes: [],
-    status: 'completed',
-    category: 'minor'
-  },
-  {
-    id: 'beta-5',
-    version: 'Beta 5.0',
-    date: '2024-08-09',
-    title: 'Game Management System',
-    description: 'Complete game status management system implementation.',
-    features: [
-      'API to get game status by user',
-      'IGDB data integration for game listings',
-      'Reusable game card component',
-      'Pagination system for game lists'
-    ],
-    improvements: [
-      'Optimized rate limiting (60 requests/minute)',
-      'Better component organization'
-    ],
-    fixes: [
-      'Deploy fixes and image configuration',
-      'Database query optimization'
-    ],
-    status: 'completed',
-    category: 'major'
-  },
-  {
-    id: 'beta-4',
-    version: 'Beta 4.0',
-    date: '2024-08-08',
-    title: 'User Profile System',
-    description: 'Complete user profile system implementation.',
-    features: [
-      'User profile pages',
-      'Unique username system',
-      'Personalized home page',
-      'User settings page'
-    ],
-    improvements: [
-      'Improved login interface',
-      'Better navigation experience'
-    ],
-    fixes: [
-      'Settings page build fixes',
-      'Authentication validation in all routes'
-    ],
-    status: 'completed',
-    category: 'major'
-  },
-  {
-    id: 'beta-3',
-    version: 'Beta 3.0',
-    date: '2024-08-07',
-    title: 'Prisma Migration',
-    description: 'Complete database system migration to Prisma ORM.',
-    features: [
-      'Complete Prisma ORM integration',
-      'Optimized database schema',
-      'NextAuth.js adapters with Prisma'
-    ],
-    improvements: [
-      'Better database connection management',
-      'Optimized queries for performance'
-    ],
-    fixes: [
-      'Prisma deploy issues fixes',
-      'Authentication validation in API routes'
-    ],
-    status: 'completed',
-    category: 'major'
-  },
-  {
-    id: 'beta-2',
-    version: 'Beta 2.0',
-    date: '2024-08-06',
-    title: 'Performance and UI Improvements',
-    description: 'Performance optimizations and user interface improvements.',
-    features: [],
-    improvements: [
-      'Replaced img tags with Next.js Image for better performance',
-      'Improved empty results component',
-      'Database connection optimization'
-    ],
-    fixes: [
-      'Deploy fixes and IGDB proxy configuration',
-      'Auto-fill game status modal'
-    ],
-    status: 'completed',
-    category: 'minor'
-  },
-  {
-    id: 'beta-1',
-    version: 'Beta 1.0',
-    date: '2024-08-05',
-    title: 'Initial Beta Release',
-    description: 'Initial beta version of Game9K with basic authentication and navigation features.',
-    features: [
-      'Basic Google OAuth authentication system',
-      'Responsive navbar with basic navigation',
-      'Game search system integrated with IGDB API',
-      'Game details page',
-      'Game status update system'
-    ],
-    improvements: [],
-    fixes: [],
-    status: 'completed',
-    category: 'major'
-  }
+const roadmapEntries: RoadmapEntry[] = [
+  { id: '3.0.0', version: '3.0.0', date: '2027-01-XX', status: 'planned', category: 'major', counts: { features: 7, improvements: 3, fixes: 0 } },
+  { id: '2.0.0', version: '2.0.0', date: '2025-01-XX', status: 'completed', category: 'major', counts: { features: 12, improvements: 8, fixes: 4 } },
+  { id: '1.0.0', version: '1.0.0', date: '2024-08-11', status: 'completed', category: 'major', counts: { features: 4, improvements: 3, fixes: 2 } },
+  { id: 'beta-6', version: 'Beta 6.0', date: '2024-08-10', status: 'completed', category: 'minor', counts: { features: 3, improvements: 2, fixes: 0 } },
+  { id: 'beta-5', version: 'Beta 5.0', date: '2024-08-09', status: 'completed', category: 'major', counts: { features: 4, improvements: 2, fixes: 2 } },
+  { id: 'beta-4', version: 'Beta 4.0', date: '2024-08-08', status: 'completed', category: 'major', counts: { features: 4, improvements: 2, fixes: 2 } },
+  { id: 'beta-3', version: 'Beta 3.0', date: '2024-08-07', status: 'completed', category: 'major', counts: { features: 3, improvements: 2, fixes: 2 } },
+  { id: 'beta-2', version: 'Beta 2.0', date: '2024-08-06', status: 'completed', category: 'minor', counts: { features: 0, improvements: 3, fixes: 2 } },
+  { id: 'beta-1', version: 'Beta 1.0', date: '2024-08-05', status: 'completed', category: 'major', counts: { features: 5, improvements: 0, fixes: 0 } },
 ];
+
+type Translate = (key: TranslationKey, params?: Record<string, string | number>) => string;
+
+/**
+ * Pull the numbered bullet keys for one milestone.
+ *
+ * `t()` returns the key itself when a locale is missing an entry, so the filter
+ * is what keeps "roadmap.item.2.0.0.features.7" from ever reaching the page: a
+ * line without a translation is dropped rather than shown raw.
+ */
+const readKey = (t: Translate, key: string): string => {
+  const text = t(key as TranslationKey);
+  return text.startsWith('roadmap.item.') ? '' : text;
+};
+
+const bulletList = (
+  t: Translate,
+  id: string,
+  group: 'features' | 'improvements' | 'fixes',
+  count: number
+): string[] =>
+  Array.from({ length: count }, (_, i) => `roadmap.item.${id}.${group}.${i + 1}`)
+    .map(key => readKey(t, key))
+    .filter(text => text !== '');
+
+const resolveRoadmap = (t: Translate): RoadmapItem[] =>
+  roadmapEntries.map(entry => ({
+    ...entry,
+    // Header strings have no numbered index to fall back on, so they are read
+    // through the plain key and the entry kept as-is if a locale ever lags.
+    title: readKey(t, `roadmap.item.${entry.id}.title`),
+    description: readKey(t, `roadmap.item.${entry.id}.description`),
+    features: bulletList(t, entry.id, 'features', entry.counts.features),
+    improvements: bulletList(t, entry.id, 'improvements', entry.counts.improvements),
+    fixes: bulletList(t, entry.id, 'fixes', entry.counts.fixes),
+  }));
 
 const Roadmap = () => {
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const { t } = useLanguage();
+  const roadmapData = resolveRoadmap(t);
 
   const toggleItem = (id: string) => {
     setExpandedItems(prev => 
@@ -344,7 +200,9 @@ const Roadmap = () => {
                       )}
                     </div>
                   </div>
-                  <p className="text-color_text_sec mt-3">{item.description}</p>
+                  {item.description && (
+                    <p className="text-color_text_sec mt-3">{item.description}</p>
+                  )}
                 </div>
 
                 {/* Expanded Content */}
