@@ -2,13 +2,14 @@
 
 **Status:** active — hiến chương gốc, áp dụng cho **toàn bộ dự án**: repo
 `gamehub-backlog`, cổng `game9khub.vercel.app`, và định hướng `Game9K.com`.
-**Vai trò:** mọi quyết định sản phẩm — feature, nội dung, thiết kế, gọi vốn —
-phải đối chiếu tài liệu này. Đây là "mẹ" của các skill kỹ thuật trong repo
-([async-first-loading](async-first-loading.md),
+**Vai trò:** mọi quyết định sản phẩm — feature, nội dung, thiết kế, AI,
+gọi vốn — phải đối chiếu tài liệu này. Đây là "mẹ" của các skill kỹ thuật
+trong repo ([async-first-loading](async-first-loading.md),
 [mobile-first-poki](mobile-first-poki.md),
 [design-quality-scorecard](design-quality-scorecard.md)).
-**Nguồn:** Chiến lược Tái định vị Game9K.com + cuộc họp nâng cấp trải nghiệm
-người dùng + hệ dự án tham khảo
+**Nguồn:** Chiến lược Tái định vị Game9K.com (**bản cập nhật (1)** — Hiến
+trương Kim chỉ nam, triết lý *Imago Dei*, trụ cột Ô Tìm kiếm AI → Game
+Plan) + cuộc họp nâng cấp trải nghiệm người dùng + hệ dự án tham khảo
 [theme9k.vercel.app](https://theme9k.vercel.app/) ·
 [game9k-theme.vercel.app](https://game9k-theme.vercel.app/) ·
 [9k-highlights.vercel.app](https://9k-highlights.vercel.app/)
@@ -16,7 +17,7 @@ người dùng + hệ dự án tham khảo
 
 ---
 
-## 0. Tuyên ngôn cốt lõi
+## 0. Tuyên ngôn cốt lõi & Triết lý Thẩm mỹ *Imago Dei*
 
 > ### Chơi trong Ánh sáng — Lớn lên trong Yêu thương
 >
@@ -25,10 +26,18 @@ người dùng + hệ dự án tham khảo
 > gìn giữ tâm hồn tinh tuyền và gắn kết tình yêu thương giữa con cái, gia
 > đình và cộng đồng.*
 
-Kim chỉ nam neo trên **5 cột trụ Lời Chúa** (bản dịch Nhóm Phiên Dịch Các
-Giờ Kinh Phụng Vụ) và tinh thần **Hệ thống Dự phòng của Thánh Gioan Bosco**
-(*Lý trí – Tôn giáo – Lòng thương mến*): trẻ cảm nhận mình được yêu thương,
-không bị áp đặt.
+Kim chỉ nam neo trên **4 cột trụ Kinh Thánh** (bản dịch Công giáo) kết hợp
+tinh thần **Hệ thống Dự phòng của Thánh Gioan Bosco** (*Lý trí – Tôn giáo –
+Lòng thương mến*): trẻ cảm nhận mình được yêu thương, không bị áp đặt.
+
+**Triết lý Thẩm mỹ *Imago Dei*:** con người được tạo dựng theo hình ảnh
+Thiên Chúa (St 1,27) nên có năng lực sáng tạo nghệ thuật và cảm thụ cái
+ đẹp. Tuyên ngôn từ theme9k.vercel.app — *"In God We Trust: The design
+skill… Now we create AI. Let us create AI with aesthetic taste like ours.
+One line to install."* — trở thành chuẩn mực: giao diện và AI của Game9K
+phải có **gu thẩm mỹ nhân bản, trật tự, tôn trọng phẩm giá trẻ em**, đạt
+độ tinh gọn cực cao (*một chạm cho người dùng, một dòng cài đặt cho nhà
+phát triển*).
 
 ### Triết lý văn hóa 9K
 
@@ -46,76 +55,95 @@ không bị áp đặt.
 
 ---
 
-## 1. Năm cột trụ Lời Chúa → ứng dụng sản phẩm
+## 1. Bốn cột trụ Kinh Thánh → ứng dụng sản phẩm
 
-| # | Cột trụ | Nền tảng Kinh Thánh | Ứng dụng trực tiếp vào Game9K |
+| # | Cột trụ | Nền tảng Kinh Thánh & Linh đạo | Ứng dụng trực tiếp vào thiết kế Game9K |
 | --- | --- | --- | --- |
-| 1 | **Lắng nghe & Thực hành** | *"Phúc thay kẻ lắng nghe và tuân giữ lời Thiên Chúa"* (Lc 11,28); *"Anh em hãy đem Lời ấy ra thực hành, chứ đừng nghe suông mà lừa dối chính mình"* (Gc 1,22) | Không dạy đạo thụ động bằng chữ dài; người chơi "nghe" Lời Chúa qua tình huống và **thực hành ngay** bằng quyết định, hành động trong game. |
-| 2 | **Trái tim Gắn kết (Mến Chúa – Yêu Người)** | *"Ngươi phải yêu mến Đức Chúa, Thiên Chúa của ngươi, hết lòng, hết linh hồn và hết trí khôn ngươi… Ngươi phải yêu người thân cận như chính mình"* (Mt 22,37-39) | Chuyển trọng tâm từ đấu đá sang nhiệm vụ **hợp tác (Co-op)**, hỗ trợ đồng đội, tha thứ, chia sẻ thành quả với gia đình, bạn bè. |
-| 3 | **Phát triển Toàn diện (Trí tuệ – Bản lĩnh – Nhân đức)** | *"Đức Giê-su ngày càng thêm khôn ngoan, thêm cao lớn và thêm ân nghĩa đối với Thiên Chúa và người ta"* (Lc 2,52) | **Skill & Virtue Graph** đo song song 3 trục: *Khôn ngoan* (trí tuệ), *Cao lớn* (tự chủ/bản lĩnh), *Ân nghĩa* (đức tin/tình cảm). |
-| 4 | **Bộ lọc Đạo đức & Thẩm mỹ** | *"Những gì là chân thật, cao quý, những gì là chính trực tinh tuyền, những gì là đáng mến và đem lại danh thơm tiếng tốt, những gì là đức hạnh, đáng khen, thì xin anh em hãy để ý"* (Pl 4,8) | **Thước đo thẩm định 100% đầu vào** cho cổng game kiểu Netflix và mọi dự án gọi vốn trên Game9K Launchpad. |
-| 5 | **Niềm vui Vinh danh Chúa & Định hướng Tuổi thơ** | *"Dù ăn dù uống, dù làm bất cứ việc gì, anh em hãy làm vì vinh danh Thiên Chúa"* (1 Cr 10,31); *"Hãy dạy đứa trẻ đi con đường nó phải đi, để đến tuổi già, nó vẫn không lìa bỏ"* (Cn 22,6) | Chơi game lành mạnh, trung thực, tử tế cũng là tôn vinh Thiên Chúa và **gieo mầm thói quen tốt từ thuở nhỏ**. |
+| 1 | **Phẩm giá Sáng tạo & Gu Thẩm mỹ (*Imago Dei*)** | *"Thiên Chúa sáng tạo con người theo hình ảnh mình… có nam có nữ"* (St 1,27) | Con người mang hình ảnh Thiên Chúa nên có năng lực sáng tạo nghệ thuật và cảm thụ cái đẹp. Giao diện và AI phải có gu thẩm mỹ nhân bản, trật tự, tôn trọng phẩm giá trẻ em; tinh gọn cực cao — *một chạm cho người dùng, một dòng cài đặt cho nhà phát triển*. |
+| 2 | **Lắng nghe & Thực hành Lời Chúa** | *"Đúng hơn phải nói rằng: Phúc thay kẻ lắng nghe và tuân giữ lời Thiên Chúa"* (Lc 11,28) | Lời Chúa không phải đoạn văn treo tĩnh để đọc suông mà trở thành **tình huống tương tác và hành động lựa chọn** trong game, rồi chuyển hóa thành việc làm nhỏ ngoài đời thực. |
+| 3 | **Trái tim Gắn kết (Mến Chúa – Yêu Người)** | *"Yêu mến Thiên Chúa trên hết mọi sự… và yêu người thân cận như chính mình"* (x. Mt 22,37-39), cùng tinh thần *Hệ thống Dự phòng* Thánh Gioan Bosco | Chuyển trọng tâm từ đấu đá, công kích sang nhiệm vụ **hợp tác (Co-op)**, giúp đỡ bạn bè, tha thứ và tạo cầu nối trò chuyện giữa cha mẹ và con cái. |
+| 4 | **Bộ lọc Đạo đức & Thẩm mỹ Tuyệt đối** | *"Những gì là chân thật, cao quý, những gì là chính trực tinh tuyền, những gì là đáng mến và đem lại danh thơm tiếng tốt, những gì là đức hạnh, đáng khen, thì xin anh em hãy để ý"* (Pl 4,8) | Thước đo thẩm định **100% đầu vào** cho cổng game kiểm duyệt kiểu Netflix và là **cổng phê duyệt bắt buộc** trên Game9K Launchpad. |
 
 ---
 
 ## 2. Năm Cam kết Tuyệt đối với Phụ huynh
 
 Phụ huynh phải **hoàn toàn tin tưởng** giao con em cho Game9K — niềm tin
-phải **kiểm chứng được**, không chỉ lời hứa:
+phải **kiểm chứng được bằng cơ chế kỹ thuật**, không chỉ lời hứa. Bối cảnh:
+phụ huynh lo ngại thời gian màn hình, nội dung độc hại và nguy cơ trẻ bị dụ
+dỗ trên nền tảng UGC mở (nhiều vụ kiện từ Tổng trưởng lý bang Louisiana
+8/2025, Hạt Los Angeles 2/2026):
 
-1. **Sàng lọc 2 tầng — "Bộ lọc Pl 4,8" + pháp lý.** Mọi tựa game được
-   kiểm duyệt thủ công bởi chuyên gia giáo dục/đức tin **và** chuyên gia
-   game trước khi lên kệ. Loại bỏ bạo lực, ngôn từ thô tục, yếu tố phản cảm,
-   mô phỏng cờ bạc/lá bài; tuân thủ Nghị định 147/2024/NĐ-CP.
+1. **Sàng lọc 2 tầng chuẩn "Bộ lọc Pl 4,8" & Pháp lý.** 100% tựa game được
+   thẩm định thủ công bởi cả chuyên gia thiết kế game lẫn cố vấn
+   sư phạm/đức tin trước khi phát hành. Loại trừ hoàn toàn bạo lực, ngôn
+   từ thô tục, yếu tố phản cảm, mô phỏng casino hoặc hình ảnh lá bài —
+   đúng Nghị định 147/2024/NĐ-CP.
 2. **"Không Người Lạ – Không Theo Dõi" (Zero-Stranger & Zero-Tracking).**
-   Không phòng chat mở với người lạ (chỉ biểu tượng tích cực hoặc nhóm
-   gia đình/lớp giáo lý/trường học có kiểm soát); không quảng cáo theo dõi
-   hành vi; không bán dữ liệu trẻ em — Luật Bảo vệ Dữ liệu Cá nhân
-   91/2025/QH15 (đồng ý kép 7–15 tuổi) + chuẩn COPPA 2025.
-3. **Chống thiết kế gây nghiện & tôn trọng gia đình (Parent-First).**
-   Cha mẹ tạo hồ sơ quản lý nhiều con trên một tài khoản; phiên chơi có điểm
-   dừng lành mạnh (tối đa 60 phút/game và 180 phút/ngày theo NĐ 147; phiên
-   gọn 15–20 phút kết thúc êm đẹp); **không** vòng lặp cuộn vô tận, **không**
-   loot box kiểu cờ bạc, **không** phạt xóa chuỗi gây lo âu (chuẩn UK ICO
-   Children's Code & UNICEF RITEC); mọi nâng cấp trả phí chỉ hiện trong
-   **Cổng Phụ huynh có PIN** — không paywall "dụ trẻ vòi tiền cha mẹ".
+   Tắt hoàn toàn phòng chat mở với người lạ, hồ sơ công khai tên thật và
+   định vị địa lý; loại bỏ quảng cáo theo dõi hành vi trên tài khoản trẻ
+   em — Luật Bảo vệ Dữ liệu Cá nhân 91/2025/QH15 (đồng ý kép 7–15 tuổi) +
+   FTC COPPA 2025.
+3. **Chống Thiết kế Gây Nghiện & Không Paywall Dụ Trẻ (Parent-First).**
+   Tài khoản trẻ dưới 16 tuổi do phụ huynh khởi tạo và làm chủ. Bộ đếm
+   thời gian cấp hệ thống (60 phút/game, 180 phút/ngày theo NĐ 147),
+   phiên chơi gọn 15–20 phút có điểm kết thúc tích cực, **không** rương
+   thưởng ngẫu nhiên kiểu cờ bạc (loot box), **không** phạt xóa chuỗi gây
+   lo âu khi trẻ nghỉ ốm. Mọi nâng cấp trả phí khóa sau **mã PIN phụ
+   huynh** — chấm dứt "khóa rương lấp lánh trước mặt trẻ để dụ vòi tiền"
+   (bài học khiếu nại FTC của Prodigy Education).
 4. **Biến giờ chơi thành cầu nối tình cảm gia đình.** Mỗi cuối tuần,
-   **Bản tin Đồng hành** gửi cha mẹ: con tiến bộ thế nào *và* con vừa trải
-   qua câu Lời Chúa nào + **1 câu hỏi trò chuyện ngắn trên bàn ăn**
-   (học theo nhịp *Parent Cue*). Game kéo cha mẹ và con cái lại gần nhau.
-5. **Minh bạch tuyệt đối.** Biểu phí, độ tuổi, chính sách dữ liệu công khai
-   ngay trên trang chủ — không khoảng cách giữa tuyên bố và thực tế lưu trữ.
+   **Bản tin Đồng hành** gửi cha mẹ: con rèn luyện được kỹ năng tư duy
+   nào, đã mở khóa câu Lời Chúa nào trong game, kèm **1 câu hỏi trò
+   chuyện ngắn trên bàn ăn** để cha mẹ lắng nghe và khẳng định giá trị
+   của con (học theo nhịp *Parent Cue*).
+5. **AI Có Gu Thẩm mỹ và An toàn Tuyệt đối.** Mọi tương tác AI trên
+   Game9K **chỉ phục vụ gợi ý học tập / tạo *Game Plan*** — tuyệt đối
+   **không** chạy chatbot đóng vai bạn thân gây lệ thuộc cảm xúc cho trẻ
+   em (chuẩn an toàn hướng tới đề xuất **EU KIDS Act** và Nghị quyết về AI
+   trong giáo dục của **CNIL/GPA tháng 12/2026**).
 
 ---
 
 ## 3. Game trên Game9K phải có sức hút game thủ thực sự — 4 nguyên lý
 
-Thị trường game mang giá trị đức tin còn khoảng trống: *Bible App for Kids*
-(50M+ tải, 4,8/5) mạnh về phủ nhưng yếu tương tác; *Guardians of Ancora*,
-*TruPlay Games* (cựu Nintendo/Disney/Sony/Xbox), *Gate Zero*, *ONE of 500*
-chứng minh game Kitô giáo hoàn toàn đạt đỉnh cao giải trí. Game9K vận hành:
+Thị trường game mang giá trị đức tin còn khoảng trống: *Bible App for
+Kids* (**hơn 141 triệu lượt cài đặt** toàn cầu) mạnh về phủ; *TruPlay
+Games* (huy động 20 triệu USD, cựu nhân sự Nintendo/Disney/Sony/Xbox),
+*Guardians of Ancora*, *Stained Glass* chứng minh game đức tin hoàn toàn
+đạt đỉnh cao giải trí. Game9K vận hành:
 
 1. **"Gameplay đi trước — Lời Chúa là Cơ chế Sống" (không thuyết giáo).**
    Vào chơi tức thì **< 3 giây**, 3 phút đầu lôi cuốn (chuẩn Poki — không
    chữ dài, không thua sớm gây nản). Lời Chúa hóa thành **manh mối và lựa
-   chọn có hệ quả** (Gc 1,22): trẻ vận dụng khôn ngoan, can đảm, trung
-   thực, tha thứ để giải đố và mở khóa nhánh cốt truyện — phần sống đạo
-   **chính là** hành động cốt lõi, không phải lớp sơn phủ.
+   chọn có hệ quả**: trẻ vận dụng khôn ngoan, can đảm, trung thực, tha
+   thứ để giải đố và mở khóa nhánh cốt truyện — phần sống đạo **chính
+   là** hành động cốt lõi, không phải lớp sơn phủ. Câu hỏi ngược của
+   thị trường phải được trả lời: *"trò chơi an toàn đến đâu cũng không
+   giữ chân được nếu điều khiển tệ và không vui."*
 2. **Cốt truyện & thế giới quan đa tầng — 2 dòng nội dung:**
-   - ***Dòng Di sản Kinh Thánh Sống động:*** nhập vai bối cảnh lịch sử chân
-     thực (Mô-sê vượt Biển Đỏ, lòng can đảm của Đa-vít, góc nhìn người trẻ
-     thời Tin Mừng) — trung thực với Kinh Thánh, giàu phiêu lưu giải đố.
-   - ***Dòng Vũ trụ Sáng tạo mang giá trị ẩn dụ:*** thế giới nguyên bản
-     lồng Toán, Khoa học, Tư duy phản biện và nhân đức phổ quát (tình bạn,
-     bảo vệ thiên nhiên, lòng nhân ái) — hấp dẫn cả gia đình không theo đạo.
-3. **Lộ trình nhân vật xuyên game — Game9K Passport theo trục Lc 2,52:**
-   - ***Trí tuệ (Khôn ngoan):*** game giải đố, toán, khoa học, sáng tạo.
-   - ***Bản lĩnh (Cao lớn):*** kiên trì thử thách khó, học từ sai lầm và
-     **tự giác dừng chơi đúng giới hạn giờ** — kỷ luật bản thân thành tựu
-     đáng tự hào.
-   - ***Trái tim (Ân nghĩa):*** hoàn thành câu chuyện Lời Chúa, hỗ trợ bạn
-     bè (co-op), **"Thử thách Yêu thương ngoài đời thực"** (giúp việc nhà,
-     nói lời cảm ơn — cha mẹ xác nhận khích lệ).
+   - ***Dòng (a) Di sản Kinh Thánh Sống động:*** *Stained Glass* (xếp
+     mảnh kính màu mở khóa nhân vật Kinh Thánh kể câu chuyện thật),
+     *Guardians of Ancora* (phiêu lưu giải đố theo sứ vụ Tin Mừng) —
+     trung thực với Kinh Thánh, giàu phiêu lưu giải đố.
+   - ***Dòng (b) Vũ trụ Sáng tạo Kiểu Dụ ngôn (Woven Truth):*** lồng ghép
+     Toán, Logic, Khoa học và nhân đức phổ quát vào thế giới tưởng
+     tượng giàu cảm xúc (kiểu *RhymVerse* của TruPlay) — mở rộng mạnh
+     tệp ngoài cộng đồng Kitô giáo (LightSide: 1/3 trong 7 triệu người
+     chơi không theo đạo; TruPlay: 58% người ngoài đạo quan tâm).
+   - **Ranh giới kinh doanh:** Game9K **tuyệt đối không** dùng cơ chế bán
+     NFT/tiền mã hóa cho trẻ em — chỉ học tư duy cốt truyện và chất
+     lượng sản xuất.
+3. **Lộ trình tiến triển qua Game Plan — "Hộ chiếu Nhà Thám Hiểm":**
+   mỗi *Game Plan* 3 Chặng (§8.1) cho trẻ một hành trình có mục đích:
+   - ***Chặng 1 — Khởi động & Chạm Cảm hứng:*** thắng màn đầu 85–95%,
+     tự tin tức thì.
+   - ***Chặng 2 — Rèn luyện Cốt lõi:*** kỹ năng Toán/Logic/Ngôn
+     ngữ/Khoa học hoặc cốt truyện Kinh Thánh khớp đầu vào.
+   - ***Chặng 3 — Thực hành & Gắn kết:*** nhiệm vụ Co-op/sáng tạo, kết
+     thúc bằng **Thẻ 9K Highlight** + gợi ý hành động thực tế cho gia
+     đình — *Trí tuệ* và *Trái tim* cùng tiến bộ, kỷ luật phiên chơi tự
+     giác thành tựu đáng tự hào.
 4. **Động cơ được game hóa đạo đức** (khung **Octalysis** + **RITEC-8 của
    UNICEF** + tinh thần khích lệ **Don Bosco**):
    - *Epic Meaning:* trẻ không cày điểm — trẻ cùng bạn bè thắp sáng thành
@@ -125,29 +153,20 @@ chứng minh game Kitô giáo hoàn toàn đạt đỉnh cao giải trí. Game9K
    - *Flow State:* độ khó thích ứng, phản hồi ấm áp (*"Con làm tốt lắm"*,
      *"Thử thêm một cách khác nhé"*).
    - *Loyalty không gây lo âu:* **Chuỗi Nhịp độ Tuần có Khiên Bảo vệ tự
-     động** (nghỉ ốm không phạt), sự kiện cố định (*"Thứ Sáu Khám phá"*,
-     *"Nhiệm vụ Chúa Nhật cùng Gia đình"*), điểm **XP Loyalty** để trẻ cùng
-     cha mẹ bình chọn game nhân văn tiếp theo trên **Game9K Launchpad**.
+     động** (nghỉ ốm không phạt), sự kiện cố định (*"Thứ Sáu Khám
+     phá"*, *"Nhiệm vụ Chúa Nhật cùng Gia đình"*), điểm **XP Loyalty**
+     để trẻ cùng cha mẹ bình chọn game nhân văn tiếp theo trên
+     **Game9K Launchpad**.
 
 ---
 
 ## 4. Kiến trúc 3 tầng — đặt Lời Chúa vào "nhân lõi"
 
-| Tầng | Nguyên lý | Hiện thực hóa |
+| Tầng | Phương thức hiện thực hóa | Nguyên tắc tạo sức hút |
 | --- | --- | --- |
-| **1 · Theme / Design System** | Pl 4,8 làm quy chuẩn thẩm mỹ & trải nghiệm | Bảng màu tươi sáng – ấm áp, đồ họa giàu hy vọng, âm thanh khích lệ, môi trường sạch (không quảng cáo, không chat lạ, không mua bán dụ dỗ). Giao diện tạo "thế giới đủ đẹp để trẻ tự nguyện nói *có*". Tham chiếu: [theme9k.vercel.app](https://theme9k.vercel.app/) — *In God We Trust: The design skill*: *"In the beginning, God created the heavens and the earth… Now we create AI. Let us create AI with aesthetic taste like ours."* |
-| **2 · Scripture Highlights & Daily Rhythm** | Học mô hình **YouVersion** (710M+ tải) | **Câu Lời Chúa của Ngày** (gắn chủ đề tuần, hình ảnh đẹp, giọng đọc cho trẻ nhỏ, nút chia sẻ gia đình); **Kho Highlight theo chủ đề** — *Bộ Nền tảng* (chân lý cốt lõi) + *Bộ Hành trang* (*Can đảm*, *Bình an khi lo lắng*, *Tình bạn*, *Tha thứ*) kèm ghi chú của gia đình. |
-| **3 · Gameplay & World-building** | Lời Chúa nằm trong **vòng lặp tương tác và câu chuyện** | *Kể chuyện Kinh Thánh sống động* (mô hình *Stained Glass* — ghép mảnh kính màu mở ra câu chuyện; *Guardians of Ancora* — phiêu lưu parkour an toàn) **và** *kể chuyện kiểu Dụ ngôn* (thế giới ẩn dụ, Lời Chúa dệt vào cơ chế chơi — mở rộng tới cộng đồng ngoài Kitô giáo). |
-
-### Vòng lặp sống Lời Chúa: **Chơi → Nhớ → Sống**
-
-1. **Chạm trong Game (*Discovery*):*** sau thử thách khó (tha thứ, hợp tác),
-   câu Lời Chúa xuất hiện như **"Mảnh Ánh sáng" (Highlight Card)** có minh
-   họa và giọng đọc ấm — không bắt đọc trước khi chơi.
-2. **Ghi nhớ nhẹ nhàng (*Reflection*):*** lưu vào **Sổ tay Highlights** trên
-   hồ sơ + 1 câu hỏi gợi mở 10 giây.
-3. **Sống ngoài đời thực (*Application*):*** 1 hành động nhỏ trong ngày +
-   đồng bộ **Cổng Phụ huynh** để cha mẹ trò chuyện, khẳng định con buổi tối.
+| **1 · Theme / Design System** | Áp dụng tuyên ngôn theme9k.vercel.app và chuẩn **Pl 4,8**: ngôn ngữ thị giác tươi sáng, giàu hy vọng, âm thanh khích lệ, chuyển động mượt mà, tối giản rào cản thao tác (*One line to install* cho dev, chơi ngay **< 3 giây** cho người chơi). | Biến sự tinh tế thẩm mỹ thành **lời mời gọi tự nhiên**: thay vì chỉ cấm đoán game độc hại, tạo một thế giới đủ đẹp và hào hứng để trẻ tự nguyện chọn vào. |
+| **2 · 9K Highlights — Chơi → Nhớ → Sống** | Vòng lặp 3 nhịp: **(1) Chạm trong Game** — khi trẻ vượt thử thách bằng trung thực/tha thứ/hợp tác, câu Kinh Thánh mở khóa như **Thẻ Ánh Sáng** có minh họa và giọng đọc ấm (học cách kể chuyện giàu hoạt ảnh của *Bible App for Kids*); **(2) Lưu & Suy niệm 10 giây** vào Sổ tay Highlights theo chủ đề (*Can đảm, Bình an, Tình bạn, Khôn ngoan*); **(3) Sống ngoài đời thực** qua thử thách nhỏ đồng bộ sang **Cổng Phụ huynh**. | Giữ vững ranh giới đạo đức: **công cụ phục vụ Lời Chúa, không biến Lời Chúa thành công cụ cày chỉ số**. Thưởng cho hiểu sâu và áp dụng thực tế, không ép lướt nhanh giữ chuỗi. |
+| **3 · Gameplay & World-building** | Song song **2 dòng nội dung** (§3.2): Di sản Kinh Thánh Sống động (*Stained Glass*, *Guardians of Ancora*) và Vũ trụ Dụ ngôn *Woven Truth* (Toán/Logic/Khoa học/nhân đức). | **Gameplay đi trước — Lời Chúa là cơ chế sống:** vòng lặp giải đố, sáng tạo, khám phá phải đủ hấp dẫn để trẻ mê chơi như game thương mại; cách kể kiểu dụ ngôn mở rộng tệp ngoài cộng đồng Kitô giáo. |
 
 ---
 
@@ -164,6 +183,9 @@ chứng minh game Kitô giáo hoàn toàn đạt đỉnh cao giải trí. Game9K
    thị trường thương mại (tiêu chuẩn TruPlay). **Launchpad theo phiên bản**
    là cơ chế bảo chứng: chỉ game vừa giữ vững Lời Chúa vừa có gameplay
    xuất sắc mới được giải ngân và lên kệ.
+4. **AI trong ranh giới Cam kết #5:** AI Game Plan gợi ý học tập — không
+   chatbot bạn thân, không dữ liệu trẻ em ra ngoài, không mô hình quyết
+   định thay phụ huynh.
 
 ---
 
@@ -176,12 +198,12 @@ chứng minh game Kitô giáo hoàn toàn đạt đỉnh cao giải trí. Game9K
   hoặc dùng **XP Loyalty bỏ phiếu** — *không* đầu tư tài chính nhận lợi nhuận.
 - **Luồng 2 — Quỹ Cấp vốn theo cột mốc (Milestone Publishing Fund):** vốn
   thực từ ngân sách Game9K / nhà đầu tư chuyên nghiệp / pháp nhân quỹ-SPV,
-  giải ngân theo **5 vòng phiên bản** (84% hợp đồng phát hành 2026 gắn giải ngân
-  với mốc phát triển — khảo sát Voyer Law):
+  giải ngân theo **5 vòng phiên bản** (84% hợp đồng phát hành 2026 gắn giải
+  ngân với mốc phát triển — khảo sát Voyer Law):
 
 | Vòng / Phiên bản | Giải ngân (ví dụ 100K USD) | Cổng KPI dữ liệu thực (tóm tắt) |
 | --- | --- | --- |
-| **V1 · v0.1 Prototype** | **10%** | TTFF < 10s;Điểm hấp dẫn lõi ≥ 4,0/5 (100 trẻ); thẩm định sư phạm ≥ 75/100 |
+| **V1 · v0.1 Prototype** | **10%** | TTFF < 10s; điểm hấp dẫn lõi ≥ 4,0/5 (100 trẻ); thẩm định sư phạm ≥ 75/100 |
 | **V2 · v0.4 Alpha** | **25%** | ≥ 1.000 người thử; **D1 ≥ 32%**; FTUE ≥ 75%; tải < 3s; 0 lỗi P0 |
 | **V3 · v0.8 Beta** | **30%** | ≥ 5.000 người thử; **D1 ≥ 38%, D7 ≥ 14%**; phiên ≥ 8 phút; tiến bộ kiến thức ≥ 15%; rà soát NĐ 147 |
 | **V4 · v1.0 Launch** | **25%** | phủ chương trình cam kết; **D30 ≥ 6%**; cộng đồng ≥ 4,3/5; thủ tục G2/G3/G4 |
@@ -189,8 +211,8 @@ chứng minh game Kitô giáo hoàn toàn đạt đỉnh cao giải trí. Game9K
 
 **Thước đo 3 Vòng tròn** thẩm định mọi dự án: *(1)* Sức hút gameplay thực
 tế (D1/D7 từ người chơi thật) · *(2)* Giá trị Trí tuệ – Sư phạm · *(3)*
-Chuẩn Nhân bản – Đạo đức theo **Pl 4,8 & Lc 2,52**. Studio **giữ 100% IP**,
-không pha loãng cổ phần.
+Chuẩn Nhân bản – Đạo đức theo **Pl 4,8 & 4 cột trụ**. Studio **giữ 100%
+IP**, không pha loãng cổ phần.
 
 ---
 
@@ -205,33 +227,72 @@ không pha loãng cổ phần.
 - **AI phân tích thực chiến:** dùng mô hình frontier (Claude…) để phân tích
   mô hình, ước lượng người dùng trung bình và chỉ ra *việc cần làm ngay*.
 - **Điểm sáng (USP) trước marketing:** tiền bơm vào phải nuôi một điểm nhấn
-  khác biệt tự thân (xem [USP "Play-to-Prove Flywheel"](https://github.com/xuankhanh1612/gamehub-backlog)
-  trong Chiến lược Tái định vị), không chỉ mua quảng cáo.
+  khác biệt tự thân — **Bánh đà "Play-to-Prove"** dẫn đường bởi **AI Game
+  Plan cá nhân hóa mang bản sắc Lời Chúa** (4 nhịp: Ô Tìm kiếm Ý định →
+  Sàng lọc Pl 4,8 → Loyalty Đạo đức & 9K Highlights → Launchpad theo
+  phiên bản), không chỉ mua quảng cáo.
 - **Research sâu:** benchmark ứng dụng trẻ em (mốc "141 triệu lượt tải"),
   khảo sát trực tiếp cộng đồng trẻ chơi game và người làm game giàu kinh
-   nghiệm trước khi chốt hướng.
+  nghiệm trước khi chốt hướng.
 
 ---
 
-## 8. Tính năng đề xuất theo Kim chỉ nam (lộ trình)
+## 8. Trụ cột sản phẩm & tính năng đề xuất theo Kim chỉ nam
 
-1. **Search bằng ý định (intent search) → Game Plan cá nhân hóa.** Ô search
-   không chỉ nhận tên tựa game: người dùng có thể **dán một đoạn mô tả kết
-   quả học tập mong muốn hoặc trích dẫn Kinh Thánh** → hệ thống tìm game
-   phù hợp và dựng **Game Plan** (danh sách chơi đạt mục tiêu) có động lực
-   chơi thật — neo theo sứ mệnh của
-   [theme9k.vercel.app](https://theme9k.vercel.app/).
-2. **Review Highlights.** Trên nội dung review game của mọi người (bao gồm
-   cả mình): khen nội dung review hoặc **trích dẫn Kinh Thánh xuôi/nhập
-   vào chỗ "Highlights"** — mô hình
-   [9K-Highlights](https://github.com/khanhlegood2/9K-Highlights)
-   ([demo](https://9k-highlights.vercel.app/)), nối tiếp vòng lặp
-   *Chơi → Nhớ → Sống* ở Tầng 2.
-3. **AI công nghệ mới, có đạo đức:** ứng dụng nội bộ
-   [richdreamer](https://github.com/xuankhanh1612/richdreamer) (tạo hình ảnh
-   giàu chi tiết) và [HunyuanOCR](https://github.com/khanhlegood3/HunyuanOCR)
-   (nhận dạng chữ) hỗ trợ sản xuất Highlight/asset — luôn tuân thủ Ranh giới
-   đạo đức (§5): AI phục vụ Lời Chúa và trải nghiệm, không phục vụ chỉ số.
+### 8.1 Ô Tìm kiếm AI theo Mục tiêu Học tập & Trích dẫn Kinh Thánh → Game Plan
+*(Trụ cột mới của chiến lược — Intent-to-Game-Plan Engine)*
+
+Biến **Ô Tìm kiếm trung tâm trên trang chủ** (và tổ hợp **Ctrl+K** kế thừa
+từ F-14) thành bộ điều phối Học tập & Sống Lời Chúa — *"Một ô nhập — ra
+ngay lộ trình chơi"*, **luồng 3 bước**:
+
+- **Bước 1 — Nhập hoặc dán tự nhiên** (không cần nhớ tên game):
+  - *Mô tả kết quả học tập:* "Bé lớp 3 hay sợ bảng cửu chương, dễ mất tập
+    trung, muốn con tự tin tính nhẩm và rèn tính kiên nhẫn trong 2 tuần".
+  - *Trích dẫn Kinh Thánh / chủ đề nhân đức:* "Lc 11,28 — Phúc thay kẻ
+    lắng nghe…", "St 1,27", "Pl 4,8", "Giúp con học cách tha thứ và biết
+    chia sẻ với em".
+  - *Bối cảnh gia đình/lớp học:* "15 phút chơi cuối tuần cùng con 7 tuổi
+    sau giờ đi lễ".
+- **Bước 2 — Truy xuất ngữ nghĩa & sinh Game Plan cá nhân hóa (dưới 2
+  giây):** sắp xếp thành **Lộ trình Chơi 3 Chặng**:
+  1. **Chặng 1 — Khởi động & Chạm Cảm hứng (5 phút):** 1 game khó nhẹ,
+     vào chơi < 3 giây, thắng màn đầu 85–95%.
+  2. **Chặng 2 — Rèn luyện Cốt lõi (10 phút):** 1–2 game lồng kỹ năng
+     (Toán, Logic, Ngôn ngữ, Khoa học) hoặc cốt truyện Kinh Thánh khớp
+     đầu vào (Neo: ánh xạ cột trụ — St 1,27, Lc 11,28, Mt 22,37-39,
+     Pl 4,8).
+  3. **Chặng 3 — Thực hành, Lưu Highlight & Gắn kết (5 phút):** 1 nhiệm
+     vụ Co-op/sáng tạo, kết thúc bằng **Thẻ 9K Highlight** khớp trích
+     dẫn ban đầu + **1 gợi ý hành động thực tế** cho gia đình.
+- **Bước 3 — Kích hoạt động lực & lưu một chạm:** thanh tiến độ trực
+  quan, danh hiệu chặng (*Hộ chiếu Nhà Thám Hiểm*), nút **"Bắt đầu Chặng
+  1 ngay" không cần đăng nhập trước**; phụ huynh/giáo viên **chia sẻ
+  đường dẫn Game Plan** cho cả gia đình/lớp học bằng 1 chạm.
+
+**Kỹ thuật:** giai đoạn 1 — trình khớp ý định phía client trên kho
+`playcombo-games.json` (từ khóa kỹ năng/nhân đức/kinh thánh, song ngữ
+VI/EN, nhúng trong URL để chia sẻ, không PII). Lộ trình nâng cấp:
+**PostgreSQL + pgvector (HNSW) hybrid search** (text + vector ngữ nghĩa +
+ánh xạ cột trụ + thông số nhịp độ chơi) sinh plan dưới 2 giây; AI chỉ
+phục vụ gợi ý — nằm trong **Cam kết #5**.
+
+### 8.2 Review Highlights (trích dẫn Lời Chúa trong review)
+
+Trên nội dung review game của mọi người: khen nội dung review hoặc **trích
+dẫn Kinh Thánh vào chỗ "Highlights"** — mô hình
+[9K-Highlights](https://github.com/khanhlegood2/9K-Highlights)
+([demo](https://9k-highlights.vercel.app/)), nối tiếp vòng lặp
+*Chơi → Nhớ → Sống* ở Tầng 2.
+
+### 8.3 AI công nghệ mới, có đạo đức
+
+Ứng dụng nội bộ [richdreamer](https://github.com/xuankhanh1612/richdreamer)
+(tạo hình ảnh giàu chi tiết) và
+[HunyuanOCR](https://github.com/khanhlegood3/HunyuanOCR) (nhận dạng chữ)
+hỗ trợ sản xuất Highlight/asset — luôn tuân thủ Ranh giới đạo đức (§5)
+và **Cam kết #5**: AI phục vụ Lời Chúa và trải nghiệm, không phục vụ chỉ
+số, không chatbot bạn thân.
 
 ---
 
@@ -241,10 +302,12 @@ không pha loãng cổ phần.
 | --- | --- |
 | [async-first-loading.md](async-first-loading.md) | Tôn trọng thời gian của gia đình: trang vẽ sớm, dữ liệu nặng vào Suspense. |
 | [mobile-first-poki.md](mobile-first-poki.md) | Trẻ em vào bằng điện thoại trước — mobile được thiết kế & kiểm chứng đầu tiên. |
-| [design-quality-scorecard.md](design-quality-scorecard.md) | Chấm điểm 0–100 mọi thay đổi UI; hạng mục **Content honesty** giờ additionally đối chiếu Charter: không claim/stats/feature bịa (bài học "300K+", "hàng nghìn game thủ"). |
+| [design-quality-scorecard.md](design-quality-scorecard.md) | Chấm điểm 0–100 mọi thay đổi UI; hạng mục **Content honesty** đối chiếu Charter: không claim/stats/feature bịa (bài học "300K+", "hàng nghìn game thủ"). |
 
 **Checklist bắt buộc cho mọi PR sản phẩm mới:** (1) có vượt qua được bộ lọc
-Pl 4,8 không? (2) có củng cố 5 Cam kết phụ huynh hay vô tình phá một cam
-kết? (3) cơ chế thưởng có gây streak-anxiety/loot-box không? (4) Lời Chúa nằm
-trong cơ chế chơi hay chỉ là lớp trang trí? (5) điểm nào của K1→K2→K3 và
-MINDSET→ACTION→IMPACT mà feature này phục vụ?
+Pl 4,8 (cột trụ 4) không? (2) có củng cố 5 Cam kết phụ huynh hay vô tình
+phá một cam kết — đặc biệt Cam kết #5 (AI an toàn)? (3) cơ chế thưởng có
+gây streak-anxiety/loot-box không? (4) Lời Chúa nằm trong cơ chế chơi hay
+chỉ là lớp trang trí? (5) điểm nào của K1→K2→K3 và
+MINDSET→ACTION→IMPACT mà feature này phục vụ? (6) tính năng AI có chỉ gợi
+ý học tập/Game Plan và không trở thành chatbot lệ thuộc cảm xúc?
