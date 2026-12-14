@@ -37,8 +37,16 @@ export function targetFrom(input: {
 }): GameTarget | null {
     const { gameId, playComboId } = input;
 
+    /**
+     * A slug that looks like a slug but is not in the catalogue is not "absent",
+     * it is wrong - and it is still a PLAYCOMBO target. Returning null here used
+     * to make the caller fall through to `gameId` and quietly answer a question
+     * about a *different* game, so the tag is preserved and let the caller reject
+     * it with `isPlayComboId`.
+     */
     if (playComboId !== undefined && playComboId !== null && playComboId !== '') {
-        if (!isPlayComboId(playComboId)) return null;
+        if (typeof playComboId !== 'string') return null;
+        if (!PLAYCOMBO_ID_PATTERN.test(playComboId)) return null;
         return { source: 'PLAYCOMBO', playComboId };
     }
 

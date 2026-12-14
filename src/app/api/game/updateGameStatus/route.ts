@@ -8,7 +8,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
-import { targetFrom, targetWhere, targetData } from '@/src/lib/gameTarget';
+import { isPlayComboId, targetFrom, targetData } from '@/src/lib/gameTarget';
 
 /**
  * Input validation schema for game status updates.
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
   // Arcade slugs are checked against the shipped catalogue, so an unknown id
   // cannot create a row for a game the site has no page for.
   const target = targetFrom(validatedInput);
-  if (!target) {
+  if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
     return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
   }
 

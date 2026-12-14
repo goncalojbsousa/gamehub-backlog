@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
-import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 
 const prisma = new PrismaClient();
 
@@ -19,6 +19,9 @@ export async function GET(request: Request) {
     // Extract the target (IGDB id or arcade slug) from the URL
     const url = new URL(request.url);
     const target = targetFromSearchParams(url.searchParams);
+    if (target && target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId)) {
+      return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
+    }
     if (!target) {
       return NextResponse.json({ error: 'gameId or playComboId parameter is missing or invalid' }, { status: 400 });
     }

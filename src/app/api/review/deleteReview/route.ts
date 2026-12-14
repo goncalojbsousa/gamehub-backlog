@@ -8,7 +8,7 @@ import { getUserRole } from '@/src/lib/auth/getUserRoleServerAction';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { auth } from '@/src/lib/auth/authConfig';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
-import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 
 const prisma = new PrismaClient();
 
@@ -36,6 +36,10 @@ export async function DELETE(request: Request) {
 
     // Admins delete via reviewId, so a missing target is only fatal for them
     // when they have not supplied one either.
+    if (target && target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId)) {
+      return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
+    }
+
     if (!target && !isAdmin) {
       return NextResponse.json({ error: 'gameId or playComboId parameter is missing or invalid' }, { status: 400 });
     }
