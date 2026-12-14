@@ -44,7 +44,7 @@ export const AboutPage: React.FC = () => {
                         <div className="max-w-4xl mx-auto text-center">
                             {/* Logo and title with animation */}
                             <div className="flex items-center justify-center mb-6 animate-on-load animate-slide-in-up">
-                                <Logo className="fill-color_icons mr-4 h-12 w-auto shrink-0" showCaption={false} />
+                                <Logo className="fill-color_icons mr-4 h-11 w-auto shrink-0" />
                                 <h1 className="text-4xl lg:text-5xl font-bold text-color_text leading-tight">
                                     {t('about.title')}
                                 </h1>
