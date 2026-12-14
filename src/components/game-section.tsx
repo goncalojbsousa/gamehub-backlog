@@ -3,6 +3,7 @@ import { GameCard } from '@/src/components/game-card';
 import { GameCardSkeleton } from '@/src/components/skeleton';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
 import { useLanguage } from '@/src/context/languageContext';
+import { targetKey } from '@/src/lib/gameTarget';
 
 interface GameSectionProps {
   title: string;
@@ -55,7 +56,8 @@ const GameSection: React.FC<GameSectionProps> = ({ title, games, coverImageUrl, 
           ))
         ) : games.length > 0 ? (
           games.map((game) => {
-            const userGameStatus = gameStatuses[game.id] ? { status: gameStatuses[game.id] } : null;
+            const statusKey = targetKey({ source: 'IGDB', gameId: game.id });
+            const userGameStatus = gameStatuses[statusKey] ? { status: gameStatuses[statusKey] } : null;
             return (
               <GameCard 
                 key={game.id} 

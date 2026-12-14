@@ -32,6 +32,8 @@ export async function GET() {
         createdAt: true,
         updatedAt: true,
         gameId: true,
+        playComboId: true,
+        source: true,
         user: {
           select: {
             id: true,

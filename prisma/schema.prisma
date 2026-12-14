@@ -14,6 +14,15 @@ enum AuthRole {
   USER  // Standard user with basic permissions
   ADMIN // Administrator with full system access
 }
+// Which catalogue a status/review row belongs to.
+// IGDB rows keep the numeric gameId; PlayCombo rows carry the arcade slug in
+// playComboId. Both live in the same tables on purpose: moderation, reports,
+// statistics and the profile all read one place, so an instant-play game is
+// tracked and reviewed exactly like a backlog game.
+enum GameSource {
+  IGDB
+  PLAYCOMBO
+}
 // Report status for content reporting workflow
 enum ReportStatus {
   PENDING   // Newly created report, awaiting review
@@ -108,7 +117,9 @@ model RateLimitBlock {
 model UserGameStatus {
   id        Int      @id @default(autoincrement())
   userId    String   @db.Uuid // Reference to the user
-  gameId    Int      // IGDB game identifier
+  gameId    Int?     // IGDB game identifier (null for arcade rows)
+  playComboId String? @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
+  source    GameSource @default(IGDB) // Which catalogue the row belongs to
   status    String   @db.VarChar(20) // Game status (playing, completed, etc.)
   createdAt DateTime @default(now()) @db.Timestamptz // Status creation time
   updatedAt DateTime @default(now()) @db.Timestamptz // Last update time
@@ -120,6 +131,9 @@ model UserGameStatus {
   @@unique([userId, gameId])
   // Index for efficient queries
   @@index([userId, gameId], name: "idx_user_game_status")
+  // Arcade rows: one status per user per arcade game. Enforced by a partial
+  // unique index created in SQL (see the migration) because Postgres treats
+  // NULLs as distinct, so @@unique cannot cover the nullable slug column.
 }
 
 // Game review model
@@ -127,7 +141,9 @@ model UserGameStatus {
 model Review {
   id          Int      @id @default(autoincrement())
   userId      String   @db.Uuid // Reference to the user
-  gameId      Int      // IGDB game identifier
+  gameId      Int?     // IGDB game identifier (null for arcade rows)
+  playComboId String?  @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
+  source      GameSource @default(IGDB) // Which catalogue the review belongs to
   rating      Int      @db.SmallInt // Rating from 1-5
   content     String?  @db.Text // Review text content
   isEdited    Boolean  @default(false) // Flag indicating if review was edited
@@ -142,6 +158,8 @@ model Review {
   // Indexes for efficient queries
   @@index([userId, gameId], name: "idx_user_game_review")
   @@index([gameId], name: "idx_game_reviews")
+  // Arcade reviews: one per user per arcade game, enforced by the same kind of
+  // partial unique index in SQL, for the same NULL-distinct reason.
 }
 
 // User action logging

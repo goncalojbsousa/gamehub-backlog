@@ -8,14 +8,20 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
+import { targetFrom } from '@/src/lib/gameTarget';
 
 /**
  * Input validation schema for game status removal
  * Ensures data integrity and prevents malicious input
  */
-const inputSchema = z.object({
-  gameId: z.number().positive(), // Must be a positive integer
-});
+const inputSchema = z
+  .object({
+    gameId: z.number().int().positive().optional(),
+    playComboId: z.string().max(64).optional(),
+  })
+  .refine((value) => (value.gameId === undefined) !== (value.playComboId === undefined), {
+    message: 'Exactly one of gameId or playComboId is required',
+  });
 
 /**
  * DELETE endpoint for removing user game status
@@ -59,12 +65,19 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
   }
 
+  const target = targetFrom(validatedInput);
+  if (!target) {
+    return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
+  }
+
   try {
-    // Delete the game status record
+    // Delete the game status record for whichever catalogue the target names
     const result = await prisma.userGameStatus.deleteMany({
       where: {
         userId: userId as string,
-        gameId: validatedInput.gameId,
+        ...(target.source === 'IGDB'
+          ? { gameId: target.gameId }
+          : { playComboId: target.playComboId, source: 'PLAYCOMBO' as const }),
       },
     });
 

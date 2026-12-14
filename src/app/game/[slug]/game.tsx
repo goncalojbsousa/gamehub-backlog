@@ -242,7 +242,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                             <GamePageContent game={game} />
                             
                             {/* Reviews Section */}
-                            <GameReviews gameId={game.id} />
+                            <GameReviews target={{ source: 'IGDB', gameId: game.id }} />
                         </div>
                     </div>
                 </div>

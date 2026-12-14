@@ -1,22 +1,21 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 
 const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
-    const gameId = url.searchParams.get('gameId');
+    const target = targetFromSearchParams(url.searchParams);
 
-    if (!gameId) {
-      return NextResponse.json({ error: 'Game ID is required' }, { status: 400 });
+    if (!target) {
+      return NextResponse.json({ error: 'gameId or playComboId is required' }, { status: 400 });
     }
 
     // Get average rating and count of reviews
     const result = await prisma.review.aggregate({
-      where: {
-        gameId: parseInt(gameId, 10)
-      },
+      where: targetWhere(target),
       _avg: {
         rating: true
       },

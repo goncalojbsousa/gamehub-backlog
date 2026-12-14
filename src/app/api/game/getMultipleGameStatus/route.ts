@@ -5,19 +5,25 @@ import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
+import { targetKeyOf } from '@/src/lib/gameTarget';
 
 /**
- * Input validation schema for multiple game status requests
- * Ensures data integrity and prevents malicious input
+ * Input validation schema for multiple game status requests.
+ * Either catalogue may be asked about, or both in one call - a page can show
+ * IGDB cards and arcade cards side by side.
  */
 const inputSchema = z.object({
-  gameIds: z.array(z.number().positive()).max(100) // Maximum 100 games per request
+  gameIds: z.array(z.number().int().positive()).max(100).optional(),
+  playComboIds: z.array(z.string().max(64)).max(100).optional(),
 });
 
 /**
  * POST endpoint for getting multiple game statuses at once
  * Allows authenticated users to get their status for multiple games efficiently
- * 
+ *
+ * The response map is keyed by target (`igdb:1234`, `play:epicduck`) so both
+ * catalogues can share one cache without their ids colliding.
+ *
  * @param request - The incoming HTTP request containing game IDs
  * @returns JSON response with game statuses or error message
  */
@@ -35,6 +41,13 @@ export async function POST(request: Request) {
   const body = await request.json();
   const validatedInput = inputSchema.parse(body);
 
+  const gameIds = validatedInput.gameIds ?? [];
+  const playComboIds = validatedInput.playComboIds ?? [];
+
+  if (gameIds.length === 0 && playComboIds.length === 0) {
+    return NextResponse.json({ statusMap: {} }, { status: 200 });
+  }
+
   // Get current user ID from session
   const userId = await getUserId();
   if (!userId) {
@@ -42,25 +55,26 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Get game statuses for the provided game IDs
-    const gameStatuses = await prisma.userGameStatus.findMany({
+    const rows = await prisma.userGameStatus.findMany({
       where: {
         userId: userId as string,
-        gameId: {
-          in: validatedInput.gameIds
-        }
+        OR: [
+          ...(gameIds.length ? [{ gameId: { in: gameIds } }] : []),
+          ...(playComboIds.length ? [{ playComboId: { in: playComboIds } }] : []),
+        ],
       },
       select: {
         gameId: true,
-        status: true
-      }
+        playComboId: true,
+        status: true,
+      },
     });
 
     // Create a map for quick lookup
-    const statusMap = gameStatuses.reduce((acc, status) => {
-      acc[status.gameId] = status.status;
+    const statusMap = rows.reduce((acc, row) => {
+      acc[targetKeyOf(row.gameId, row.playComboId)] = row.status;
       return acc;
-    }, {} as Record<number, string>);
+    }, {} as Record<string, string>);
 
     // Return successful response with status map
     return NextResponse.json({ statusMap }, { status: 200 });

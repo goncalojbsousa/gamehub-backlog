@@ -55,9 +55,27 @@ both the data model and the interface:
 | What it is | Games you track | Browser games you play now |
 | Data | IGDB API, referenced by ID | `src/data/playcombo-games.json` (static, 444 games) |
 | Routes | `/game/[slug]`, `/search` | `/play`, `/play/[id]` |
-| Per-user state | Status, rating, review, reports | None - nothing is persisted |
-| Component | `GameCard`, `GameSection` | `PlayComboCard`, `PlayComboSourceBadge` |
+| Backlog status | Played / Playing / Dropped / Plan to play | **the same four** |
+| Reviews | 1-5 stars + text, reportable | **the same** |
+| Component | `GameCard`, `GameSection` | `PlayComboCard` + the shared review/status components |
 | Languages | IGDB free text stays as supplied | UI chrome translated, game text English |
+
+Both catalogues are tracked by the *same* features, not parallel copies of them:
+`GameStatusControls`, `GameReviews`, `ReviewCard`, `GameRatingStars` and the
+review APIs are shared, so a status or review set on an arcade game behaves
+identically to one set on an IGDB game - including moderation, reports and the
+profile tabs.
+
+The two are kept distinguishable structurally rather than by convention:
+
+- **One discriminated pair of tables, not two.** `UserGameStatus` and `Review`
+  carry `source` (`IGDB` | `PLAYCOMBO`) plus either `gameId` (IGDB id) or
+  `playComboId` (arcade slug). A CHECK constraint forbids a row pointing at both.
+- **`GameTarget`** (`src/lib/gameTarget.ts`) is the only thing that turns a
+  source + id into a query. Client caches key on `igdb:1234` / `play:epicduck`, so
+  the two id spaces can never collide.
+- **Arcade slugs are validated against the shipped catalogue** before any write,
+  so a status or review can only exist for a game the site can render.
 
 The arcade is mirrored from
 [khanhlegood2/giochi-playcombo](https://github.com/khanhlegood2/giochi-playcombo)

@@ -22,7 +22,16 @@ export default async function AdminReviewRedirect({ params }: Props) {
     redirect('/admin');
   }
 
+  // An arcade review links to the arcade page; an IGDB review resolves its slug
+  // and deep-links to the review anchor on the game page.
+  if (review.source === 'PLAYCOMBO' && review.playComboId) {
+    redirect(`/play/${review.playComboId}#review-${reviewId}`);
+  }
+
   const gameId = review.gameId;
+  if (gameId === null) {
+    redirect('/admin');
+  }
   const gameData = await fetchGameDetailsByIds([gameId]);
   const slug = gameData?.[0]?.slug;
 

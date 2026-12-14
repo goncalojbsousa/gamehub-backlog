@@ -3,23 +3,17 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
+import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 
 export async function GET(request: Request) {
-  // EXTRACT GAME ID AND USER ID FROM URL PARAMETERS
+  // EXTRACT TARGET AND USER ID FROM URL PARAMETERS
   const url = new URL(request.url);
-  const gameId = url.searchParams.get('gameId');
   const userId = url.searchParams.get('userId');
 
-  // VALIDATE GAME ID
-  if (gameId === null) {
-    return NextResponse.json({ error: 'gameId parameter is missing' }, { status: 400 });
-  }
-
-  const gameIdSchema = z.string().regex(/^\d+$/, 'Invalid gameId format');
-  try {
-    gameIdSchema.parse(gameId);
-  } catch (error) {
-    return NextResponse.json({ error: 'Invalid gameId format' }, { status: 400 });
+  // A target is either an IGDB id or an arcade slug
+  const target = targetFromSearchParams(url.searchParams);
+  if (!target) {
+    return NextResponse.json({ error: 'gameId or playComboId parameter is missing or invalid' }, { status: 400 });
   }
 
   // VALIDATE USER ID
@@ -39,7 +33,7 @@ export async function GET(request: Request) {
     const status = await prisma.userGameStatus.findFirst({
       where: {
         userId: userId,
-        gameId: parseInt(gameId, 10)
+        ...targetWhere(target),
       },
       select: {
         status: true

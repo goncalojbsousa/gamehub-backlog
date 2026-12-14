@@ -8,6 +8,7 @@ import { getUserRole } from '@/src/lib/auth/getUserRoleServerAction';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { auth } from '@/src/lib/auth/authConfig';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
+import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 
 const prisma = new PrismaClient();
 
@@ -29,34 +30,23 @@ export async function DELETE(request: Request) {
     const userRole = await getUserRole();
     const isAdmin = userRole === 'ADMIN';
 
-    // Extract game ID from URL parameters
+    // Extract the target (IGDB id or arcade slug) from the URL
     const url = new URL(request.url);
-    const gameId = url.searchParams.get('gameId');
+    const target = targetFromSearchParams(url.searchParams);
 
-    // Validate game ID
-    if (gameId === null) {
-      return NextResponse.json({ error: 'gameId parameter is missing' }, { status: 400 });
-    }
-
-    const gameIdSchema = z.string().regex(/^\d+$/, 'Invalid gameId format');
-    try {
-      gameIdSchema.parse(gameId);
-    } catch (error) {
-      return NextResponse.json({ error: 'Invalid gameId format' }, { status: 400 });
-    }
-
-    // For admin users, gameId can be 0 (we'll use reviewId instead)
-    if (!isAdmin && gameId === '0') {
-      return NextResponse.json({ error: 'Invalid gameId for non-admin users' }, { status: 400 });
+    // Admins delete via reviewId, so a missing target is only fatal for them
+    // when they have not supplied one either.
+    if (!target && !isAdmin) {
+      return NextResponse.json({ error: 'gameId or playComboId parameter is missing or invalid' }, { status: 400 });
     }
 
     // Check if user has a review for this game (only for non-admin users)
-    if (!isAdmin) {
+    if (!isAdmin && target) {
       const existingReview = await prisma.review.findFirst({
         where: {
           userId: userId,
-          gameId: parseInt(gameId, 10)
-        }
+          ...targetWhere(target),
+        },
       });
 
       if (!existingReview) {
@@ -114,7 +104,7 @@ export async function DELETE(request: Request) {
           adminId: userId,
           adminEmail: session.user.email || 'unknown',
           targetType: 'REVIEW',
-          details: `Review deleted by admin. User: ${reviewToDelete.user.name}, Game ID: ${reviewToDelete.gameId}, Review ID: ${reviewId}`,
+          details: `Review deleted by admin. User: ${reviewToDelete.user.name}, Game: ${reviewToDelete.playComboId ?? reviewToDelete.gameId}, Source: ${reviewToDelete.source}, Review ID: ${reviewId}`,
           ipAddress: getClientIP(request),
           userAgent: getUserAgent(request)
         });
@@ -126,7 +116,7 @@ export async function DELETE(request: Request) {
       await prisma.review.deleteMany({
         where: {
           userId: userId,
-          gameId: parseInt(gameId, 10)
+          ...(target ? targetWhere(target) : {}),
         }
       });
     }

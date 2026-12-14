@@ -1,4 +1,4 @@
-'use server'
+'use server';
 
 import { NextResponse } from 'next/server';
 import { checkRateLimit } from '@/src/utils/rateLimit';
@@ -8,20 +8,30 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
+import { targetFrom, targetWhere, targetData } from '@/src/lib/gameTarget';
 
 /**
- * Input validation schema for game status updates
- * Ensures data integrity and prevents malicious input
+ * Input validation schema for game status updates.
+ *
+ * A target is either an IGDB id or an arcade slug - never both. The refine()
+ * rejects a body carrying the two at once rather than silently preferring one,
+ * because "which game did I just add to my backlog" must not depend on key order.
  */
-const inputSchema = z.object({
-  gameId: z.number().positive(), // Must be a positive integer
-  status: z.string().max(20) // Status string with max length
-});
+const inputSchema = z
+  .object({
+    gameId: z.number().int().positive().optional(),
+    playComboId: z.string().max(64).optional(),
+    status: z.string().max(20),
+  })
+  .refine((value) => (value.gameId === undefined) !== (value.playComboId === undefined), {
+    message: 'Exactly one of gameId or playComboId is required',
+  });
 
 /**
  * POST endpoint for updating user game status
  * Allows authenticated users to update their progress and status for games
- * 
+ * from either catalogue (IGDB backlog or the PlayCombo arcade).
+ *
  * @param request - The incoming HTTP request containing game status data
  * @returns JSON response with updated game status or error message
  */
@@ -60,25 +70,47 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
   }
 
+  // Arcade slugs are checked against the shipped catalogue, so an unknown id
+  // cannot create a row for a game the site has no page for.
+  const target = targetFrom(validatedInput);
+  if (!target) {
+    return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
+  }
+
   try {
-    // Upsert game status - create new record or update existing one
-    const result = await prisma.userGameStatus.upsert({
-      where: {
-        userId_gameId: {
+    // IGDB rows use Prisma's composite key. Arcade rows are matched by hand:
+    // their uniqueness comes from a *partial* index (playComboId IS NOT NULL),
+    // which Prisma cannot express as @@unique, so there is no generated key to
+    // hand to upsert().
+    let result;
+    if (target.source === 'IGDB') {
+      result = await prisma.userGameStatus.upsert({
+        where: { userId_gameId: { userId: userId as string, gameId: target.gameId } },
+        update: { status: validatedInput.status, updatedAt: new Date() },
+        create: {
           userId: userId as string,
-          gameId: validatedInput.gameId,
+          status: validatedInput.status,
+          ...targetData(target),
         },
-      },
-      update: {
-        status: validatedInput.status,
-        updatedAt: new Date(), // Update timestamp
-      },
-      create: {
-        userId: userId as string,
-        gameId: validatedInput.gameId,
-        status: validatedInput.status,
-      },
-    });
+      });
+    } else {
+      const existing = await prisma.userGameStatus.findFirst({
+        where: { userId: userId as string, playComboId: target.playComboId },
+        select: { id: true },
+      });
+      result = existing
+        ? await prisma.userGameStatus.update({
+            where: { id: existing.id },
+            data: { status: validatedInput.status, updatedAt: new Date() },
+          })
+        : await prisma.userGameStatus.create({
+            data: {
+              userId: userId as string,
+              status: validatedInput.status,
+              ...targetData(target),
+            },
+          });
+    }
 
     // Return successful response with updated data
     return NextResponse.json(result, { status: 200 });
