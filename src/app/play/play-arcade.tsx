@@ -7,6 +7,7 @@ import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard, PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
+import { SearchIcon } from '@/src/components/svg/search-icon';
 import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
@@ -19,8 +20,14 @@ import { playComboGames, playComboCount } from '@/src/data/playcombo-games';
  * above the fold.
  *
  * Layout decisions worth knowing:
- *  - Categories are a sticky rail, not a dropdown: the brief is that the
- *    taxonomy sits at the top, so it stays reachable while the grid scrolls.
+ *  - Search sits *first*, then the category chooser, then the chip rail. The
+ *    brief (and the reference portal) put the query box before the taxonomy,
+ *    because typing a title is the most direct route to one game; the choice of
+ *    shelf is the second.
+ *  - Changing the category must not touch what was typed. Clearing the field on
+ *    every select change meant a visitor who narrowed to "candy" and then picked
+ *    a shelf had to retype the query - so the two controls now compose instead
+ *    of resetting each other.
  *  - A category is a filter, not a page. Filtering client-side keeps 444 cards in
  *    one document and makes switching instant; the tradeoff is a heavier first
  *    payload, which is why images are lazy and the grid is capped per category
@@ -28,6 +35,53 @@ import { playComboGames, playComboCount } from '@/src/data/playcombo-games';
  *  - The source is stated on the page, not implied: these are embedded
  *    third-party games and they are *not* part of the IGDB backlog.
  */
+
+/**
+ * Result order for a query, the same rule the navbar dropdown and `/search` use
+ * (`searchArcadeGames`): a title match is what the visitor means, a description
+ * match is a bonus, and the two are never interleaved.
+ *
+ * This page used to use a plain `includes` over the title *and* the description
+ * with no ordering, so searching "candy" listed "Baby Panda Kids Crafts DIY"
+ * above the Candy titles - it merely mentions candy canes in a paragraph. The
+ * count is the same either way; what was wrong was the order.
+ */
+const RANK = { titleStart: 0, titleWord: 1, title: 2, description: 3 } as const;
+
+const fold = (value: string): string =>
+    value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+
+function searchGames(query: string, category: PlayComboCategoryId | 'all') {
+    const needle = fold(query.trim());
+    const inCategory = (game: (typeof playComboGames)[number]) =>
+        category === 'all' || game.category === category;
+
+    if (!needle) {
+        return playComboGames.filter(inCategory).map((game) => ({ game, rank: -1 }));
+    }
+
+    const hits: Array<{ game: (typeof playComboGames)[number]; rank: number }> = [];
+    for (const game of playComboGames) {
+        if (!inCategory(game)) continue;
+        const title = fold(game.title);
+        let rank: number;
+        if (title.startsWith(needle)) rank = RANK.titleStart;
+        else if (title.includes(` ${needle}`)) rank = RANK.titleWord;
+        else if (title.includes(needle)) rank = RANK.title;
+        else if (fold(game.description).includes(needle)) rank = RANK.description;
+        else continue;
+        hits.push({ game, rank });
+    }
+
+    // Stable within a rank: the catalogue order is alphabetical per category, so
+    // equal-rank hits stay predictable instead of shuffling between renders.
+    hits.sort((a, b) => a.rank - b.rank);
+    return hits;
+}
+
 export default function PlayArcade() {
     const { t, locale } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
@@ -42,17 +96,15 @@ export default function PlayArcade() {
         return map;
     }, []);
 
-    const searched = useMemo(() => {
-        const needle = query.trim().toLowerCase();
-        if (!needle) return null;
-        return playComboGames.filter(
-            (game) =>
-                game.title.toLowerCase().includes(needle) ||
-                game.description.toLowerCase().includes(needle)
-        );
-    }, [query]);
-
+    const results = useMemo(() => searchGames(query, active), [query, active]);
+    const isSearching = query.trim().length > 0;
     const label = (id: PlayComboCategoryId) => categoryLabel(id, t, locale);
+
+    /** Selecting a category keeps whatever is already in the search box. */
+    const selectCategory = (id: PlayComboCategoryId | 'all') => {
+        setActive(id);
+        setExpanded(null);
+    };
 
     return (
         <main className="min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24 transition-colors duration-200">
@@ -77,21 +129,37 @@ export default function PlayArcade() {
                 </header>
 
                 {/* "Recently played" sits directly under the heading, before the
-                    category rail: it is the one block on this page that is about
-                    this visitor rather than about the catalogue, so it wins the
-                    slot above the fold - and it renders nothing at all until
-                    they have actually opened a game. */}
+                    controls: it is the one block on this page that is about this
+                    visitor rather than about the catalogue, so it wins the slot
+                    above the fold - and it renders nothing at all until they
+                    have actually opened a game. */}
                 <RecentlyPlayed />
 
-                {/* Category chooser.
-                    Two controls for the same state on purpose:
-                      - the <select> is the one the reference portal opens with
-                        ("Chọn thể loại"), and it is the only workable control
-                        on a phone, where 15 chips in a horizontal rail hide
-                        most of themselves off-screen;
-                      - the rail stays for pointer users, because it shows the
-                        counts and switches in one click.
-                    Both read and write `active`, so they cannot disagree. */}
+                {/* 1. Search. First control on the page, as in the reference. */}
+                <div className="mb-4">
+                    <label htmlFor="play-search" className="sr-only">
+                        {t('play.searchPlaceholder')}
+                    </label>
+                    <div className="relative max-w-xl">
+                        <input
+                            id="play-search"
+                            type="search"
+                            value={query}
+                            onChange={(event) => setQuery(event.target.value)}
+                            placeholder={t('play.searchPlaceholder')}
+                            className="w-full rounded-lg border border-border_detail bg-color_sec py-3 pl-11 pr-4 text-color_text focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20"
+                        />
+                        <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
+                    </div>
+                </div>
+
+                {/* 2. Category chooser, after the search box. Two controls for
+                    the same state on purpose: the <select> is the one the
+                    reference portal opens with and the only workable control on
+                    a phone, where 15 chips in a horizontal rail hide most of
+                    themselves off-screen; the rail stays for pointer users
+                    because it shows the counts and switches in one click. Both
+                    read and write `active`, so they cannot disagree. */}
                 <div className="mb-4">
                     <label
                         htmlFor="play-category"
@@ -103,10 +171,7 @@ export default function PlayArcade() {
                         <select
                             id="play-category"
                             value={active}
-                            onChange={(event) => {
-                                setActive(event.target.value as PlayComboCategoryId | 'all');
-                                setQuery('');
-                            }}
+                            onChange={(event) => selectCategory(event.target.value as PlayComboCategoryId | 'all')}
                             className="w-full appearance-none rounded-lg border border-border_detail bg-color_sec px-4 py-3 pr-11 text-color_text transition-colors hover:bg-color_hover focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20"
                         >
                             <option value="all">
@@ -126,15 +191,15 @@ export default function PlayArcade() {
                     </div>
                 </div>
 
-                {/* Same choice as chips, at the top by design */}
+                {/* 3. Same choice as chips, at the top by design. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">
                     <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
                         <button
                             type="button"
-                            onClick={() => { setActive('all'); setQuery(''); }}
-                            aria-pressed={active === 'all' && !query}
+                            onClick={() => selectCategory('all')}
+                            aria-pressed={active === 'all'}
                             className={`shrink-0 rounded-lg px-3 py-2 text-sm font-medium border transition-colors ${
-                                active === 'all' && !query
+                                active === 'all'
                                     ? 'bg-color_accent text-white border-color_accent'
                                     : 'bg-color_sec text-color_text border-border_detail hover:bg-color_hover'
                             }`}
@@ -144,15 +209,14 @@ export default function PlayArcade() {
                         {PLAYCOMBO_CATEGORIES.map((category) => {
                             const count = counts.get(category.id) ?? 0;
                             if (!count) return null;
-                            const selected = active === category.id && !query;
                             return (
                                 <button
                                     key={category.id}
                                     type="button"
-                                    onClick={() => { setActive(category.id); setQuery(''); }}
-                                    aria-pressed={selected}
+                                    onClick={() => selectCategory(category.id)}
+                                    aria-pressed={active === category.id}
                                     className={`shrink-0 rounded-lg px-3 py-2 text-sm font-medium border transition-colors ${
-                                        selected
+                                        active === category.id
                                             ? 'bg-color_accent text-white border-color_accent'
                                             : 'bg-color_sec text-color_text border-border_detail hover:bg-color_hover'
                                     }`}
@@ -164,35 +228,42 @@ export default function PlayArcade() {
                     </div>
                 </nav>
 
-                {/* Search sits under the rail: it narrows whatever is on screen */}
-                <div className="mb-8">
-                    <label htmlFor="play-search" className="sr-only">
-                        {t('play.searchPlaceholder')}
-                    </label>
-                    <input
-                        id="play-search"
-                        type="search"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                        placeholder={t('play.searchPlaceholder')}
-                        className="w-full max-w-xl rounded-lg border border-border_detail bg-color_sec px-4 py-3 text-color_text focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20"
-                    />
-                </div>
-
-                {searched ? (
-                    searched.length === 0 ? (
+                {/* The two controls compose: the same renderer answers "a query
+                    inside a category", "a query across everything", and "no
+                    query, one shelf". */}
+                {isSearching || active !== 'all' ? (
+                    results.length === 0 ? (
                         <p role="status" className="py-16 text-center text-color_text_sec">
                             {t('play.noResults')}
                         </p>
                     ) : (
-                        <section aria-label={t('play.searchPlaceholder')}>
-                            <p className="mb-4 text-sm text-color_text_sec">
-                                {t('play.gameCount', { count: searched.length })}
-                            </p>
-                            <Grid games={searched} />
+                        <section
+                            aria-label={
+                                isSearching
+                                    ? t('play.searchPlaceholder')
+                                    : active === 'all'
+                                      ? t('play.allGames')
+                                      : label(active)
+                            }
+                        >
+                            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+                                <h2 className="text-xl font-semibold text-color_text">
+                                    {isSearching
+                                        ? t('play.resultsFor', { count: results.length, term: query.trim() })
+                                        : active === 'all'
+                                          ? t('play.allGames')
+                                          : label(active)}
+                                </h2>
+                                <span className="text-sm text-color_text_sec">
+                                    {isSearching && active !== 'all'
+                                        ? `${t('play.gameCount', { count: results.length })} · ${label(active)}`
+                                        : t('play.gameCount', { count: results.length })}
+                                </span>
+                            </div>
+                            <Grid games={results.map((hit) => hit.game)} />
                         </section>
                     )
-                ) : active === 'all' ? (
+                ) : (
                     // Every category gets its own row, in the editorial order.
                     PLAYCOMBO_CATEGORIES.map((category) => {
                         const games = playComboGames.filter((game) => game.category === category.id);
@@ -224,16 +295,6 @@ export default function PlayArcade() {
                             </section>
                         );
                     })
-                ) : (
-                    <section aria-label={label(active)}>
-                        <div className="mb-4 flex items-baseline justify-between gap-3">
-                            <h2 className="text-xl font-semibold text-color_text">{label(active)}</h2>
-                            <span className="text-sm text-color_text_sec">
-                                {t('play.gameCount', { count: counts.get(active) ?? 0 })}
-                            </span>
-                        </div>
-                        <Grid games={playComboGames.filter((game) => game.category === active)} />
-                    </section>
                 )}
 
                 {/* Return path: the arcade is a side room, the backlog is the product */}
