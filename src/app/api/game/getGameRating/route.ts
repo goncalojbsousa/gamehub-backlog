@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 const prisma = new PrismaClient();
 
@@ -19,9 +20,14 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'gameId or playComboId is required' }, { status: 400 });
     }
 
+    // The aggregate follows the same visibility rule as the list: a reviewer
+    // who kept their reviews private still counts for themselves, but does not
+    // appear in the public average.
+    const viewer = await reviewViewer();
+
     // Get average rating and count of reviews
     const result = await prisma.review.aggregate({
-      where: targetWhere(target),
+      where: { ...targetWhere(target), ...visibleReviewWhere(viewer) },
       _avg: {
         rating: true
       },

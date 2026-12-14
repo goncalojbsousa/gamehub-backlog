@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 const prisma = new PrismaClient();
 
@@ -40,12 +41,14 @@ export async function GET(request: NextRequest) {
 
         const offset = (page - 1) * limit;
 
+        // Private reviews (areReviewsPublic = false) stay visible to their
+        // author and to admins only, so the count and the page agree on what
+        // the viewer may actually see.
+        const viewer = await reviewViewer();
+        const where = { userId, ...visibleReviewWhere(viewer) };
+
         // Get total count of reviews for pagination
-        const totalReviews = await prisma.review.count({
-            where: {
-                userId: userId
-            }
-        });
+        const totalReviews = await prisma.review.count({ where });
 
         // Get reviews with pagination and sorting
         const primaryOrder: any = { [sortBy]: sortOrder };
@@ -54,9 +57,7 @@ export async function GET(request: NextRequest) {
         const secondaryOrder: any = sortBy === 'rating' ? { createdAt: 'desc' } : { id: 'desc' };
 
         const reviews = await prisma.review.findMany({
-            where: {
-                userId: userId
-            },
+            where,
             orderBy: [primaryOrder, secondaryOrder],
             skip: offset,
             take: limit,
@@ -66,7 +67,8 @@ export async function GET(request: NextRequest) {
                         id: true,
                         name: true,
                         username: true,
-                        image: true
+                        image: true,
+                        areReviewsPublic: true
                     }
                 }
             }

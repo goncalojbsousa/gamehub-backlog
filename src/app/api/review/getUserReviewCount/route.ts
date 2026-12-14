@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
+import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 const prisma = new PrismaClient();
 
@@ -15,10 +16,9 @@ export async function GET(request: NextRequest) {
             );
         }
 
+        const viewer = await reviewViewer();
         const reviewCount = await prisma.review.count({
-            where: {
-                userId: userId
-            }
+            where: { userId: userId, ...visibleReviewWhere(viewer) }
         });
 
         return NextResponse.json({ count: reviewCount });

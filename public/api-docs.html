@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Game9K API Documentation</title>
+  <title>Tài liệu API Game9K · Game9K API documentation</title>
   <link rel="stylesheet" type="text/css" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" />
   <link rel="icon" type="image/png" href="./favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/png" href="./favicon.ico" sizes="16x16" />
@@ -60,13 +60,29 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 16px;
     }
+
+    .custom-header p.note {
+      margin-top: 8px;
+      max-width: 80ch;
+      font-size: 14px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 
 <body>
   <div class="custom-header">
     <h1>Game9K API</h1>
-    <p>Interactive API Documentation</p>
+    <p>Tài liệu API tương tác &middot; Interactive API documentation</p>
+    <p class="note">
+      Game9K dùng cookie phiên đăng nhập (Auth.js), không dùng API key hay bearer token.
+      Biểu tượng ổ khoá nghĩa là endpoint đó cần bạn đã đăng nhập vào Game9K trong cùng trình duyệt;
+      endpoint không có ổ khoá là công khai.
+      <br />
+      <span lang="en">Game9K uses a signed-in session cookie (Auth.js) &mdash; there is no API key or bearer token.
+      A padlock means the endpoint needs you to be signed in to Game9K in the same browser; endpoints without a
+      padlock are public. Admin-only endpoints additionally require an administrator account.</span>
+    </p>
   </div>
   
   <div id="swagger-ui"></div>
@@ -90,17 +106,17 @@
         layout: "StandaloneLayout",
         tryItOutEnabled: true,
         requestInterceptor: function(request) {
-          // Adicionar headers personalizados se necessário
+          // Same-origin requests already carry the authjs.session-token cookie.
           return request;
         },
         responseInterceptor: function(response) {
           return response;
         },
         onComplete: function() {
-          console.log('Swagger UI carregado com sucesso!');
+          console.debug('Swagger UI ready');
         },
         onFailure: function(data) {
-          console.error('Erro ao carregar Swagger UI:', data);
+          console.error('Failed to load Swagger UI:', data);
         }
       });
       // End Swagger UI call region

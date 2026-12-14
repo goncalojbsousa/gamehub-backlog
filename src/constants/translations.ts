@@ -291,6 +291,10 @@ const vi = {
         "Đặt hồ sơ của tôi ở chế độ công khai",
     "settings.publicProfileHelp":
         "Khi bật, người dùng khác có thể xem hồ sơ và bộ sưu tập game của bạn",
+    "settings.publicReviews":
+        "Đặt tất cả review của tôi ở chế độ công khai",
+    "settings.publicReviewsHelp":
+        "Khi bật, người khác có thể đọc các review bạn viết ở trang game. Tắt đi thì chỉ bạn và quản trị viên xem được — độc lập với thiết lập hồ sơ ở trên.",
     "settings.save":
         "Lưu thay đổi",
     "settings.saving":
@@ -1686,6 +1690,10 @@ const en: Catalogue = {
         "Make my profile public",
     "settings.publicProfileHelp":
         "When enabled, other users can view your profile and game collection",
+    "settings.publicReviews":
+        "Make all my reviews public",
+    "settings.publicReviewsHelp":
+        "When on, other people can read the reviews you write on game pages. When off, only you and administrators can see them — independent of the profile setting above.",
     "settings.save":
         "Save Changes",
     "settings.saving":
@@ -3081,6 +3089,10 @@ const zh: Catalogue = {
         "将我的个人资料设为公开",
     "settings.publicProfileHelp":
         "开启后，其他用户可以查看你的个人资料和游戏收藏",
+    "settings.publicReviews":
+        "将我的所有评测设为公开",
+    "settings.publicReviewsHelp":
+        "开启后，其他人可以阅读你在游戏页面写的评测；关闭后只有你和管理员可见——与上面的个人资料设置相互独立。",
     "settings.save":
         "保存更改",
     "settings.saving":
@@ -4476,6 +4488,10 @@ const es: Catalogue = {
         "Hacer público mi perfil",
     "settings.publicProfileHelp":
         "Cuando está activado, otros usuarios pueden ver tu perfil y tu colección de juegos",
+    "settings.publicReviews":
+        "Hacer públicas todas mis reseñas",
+    "settings.publicReviewsHelp":
+        "Si está activado, otras personas pueden leer las reseñas que escribes en las páginas de los juegos. Si está desactivado, solo tú y los administradores pueden verlas, independientemente del ajuste de perfil de arriba.",
     "settings.save":
         "Guardar cambios",
     "settings.saving":
@@ -5871,6 +5887,10 @@ const hi: Catalogue = {
         "मेरी प्रोफ़ाइल सार्वजनिक करें",
     "settings.publicProfileHelp":
         "चालू होने पर अन्य उपयोगकर्ता आपकी प्रोफ़ाइल और गेम संग्रह देख सकते हैं",
+    "settings.publicReviews":
+        "मेरी सभी समीक्षाएँ सार्वजनिक करें",
+    "settings.publicReviewsHelp":
+        "चालू होने पर दूसरे लोग गेम पेजों पर लिखी आपकी समीक्षाएँ पढ़ सकते हैं। बंद होने पर केवल आप और एडमिन उन्हें देख सकते हैं — ऊपर की प्रोफ़ाइल सेटिंग से स्वतंत्र।",
     "settings.save":
         "परिवर्तन सहेजें",
     "settings.saving":
@@ -7266,6 +7286,10 @@ const ar: Catalogue = {
         "اجعل ملفي الشخصي عامًا",
     "settings.publicProfileHelp":
         "عند التفعيل، يمكن للمستخدمين الآخرين رؤية ملفك الشخصي ومجموعة ألعابك",
+    "settings.publicReviews":
+        "اجعل جميع مراجعاتي علنية",
+    "settings.publicReviewsHelp":
+        "عند التشغيل يمكن للآخرين قراءة المراجعات التي تكتبها في صفحات الألعاب، وعند الإيقاف لا يراها إلا أنت والمشرفون — بغض النظر عن إعداد الملف الشخصي أعلاه.",
     "settings.save":
         "حفظ التغييرات",
     "settings.saving":
@@ -8661,6 +8685,10 @@ const fr: Catalogue = {
         "Rendre mon profil public",
     "settings.publicProfileHelp":
         "Lorsqu'il est activé, les autres utilisateurs peuvent voir votre profil et votre collection de jeux",
+    "settings.publicReviews":
+        "Rendre tous mes avis publics",
+    "settings.publicReviewsHelp":
+        "Lorsque cette option est activée, les autres peuvent lire les avis que vous écrivez sur les pages de jeux. Sinon, seuls vous et les administrateurs peuvent les voir — indépendamment du réglage de profil ci-dessus.",
     "settings.save":
         "Enregistrer les modifications",
     "settings.saving":
@@ -10056,6 +10084,10 @@ const pt: Catalogue = {
         "Tornar meu perfil público",
     "settings.publicProfileHelp":
         "Quando ativado, outros usuários podem ver seu perfil e sua coleção de jogos",
+    "settings.publicReviews":
+        "Tornar todas as minhas análises públicas",
+    "settings.publicReviewsHelp":
+        "Quando ativado, outras pessoas podem ler as análises que você escreve nas páginas dos jogos. Quando desativado, apenas você e os administradores podem vê-las — independentemente da configuração de perfil acima.",
     "settings.save":
         "Salvar alterações",
     "settings.saving":
@@ -11451,6 +11483,10 @@ const ru: Catalogue = {
         "Сделать профиль публичным",
     "settings.publicProfileHelp":
         "Когда включено, другие пользователи видят ваш профиль и коллекцию игр",
+    "settings.publicReviews":
+        "Сделать все мои отзывы публичными",
+    "settings.publicReviewsHelp":
+        "Если включено, другие пользователи могут читать ваши отзывы на страницах игр. Если выключено, их видят только вы и администраторы — независимо от настройки профиля выше.",
     "settings.save":
         "Сохранить изменения",
     "settings.saving":
@@ -12846,6 +12882,10 @@ const ja: Catalogue = {
         "プロフィールを公開する",
     "settings.publicProfileHelp":
         "有効にすると、他のユーザーがあなたのプロフィールとゲームコレクションを閲覧できます",
+    "settings.publicReviews":
+        "すべてのレビューを公開する",
+    "settings.publicReviewsHelp":
+        "オンにすると、ゲームページに書いたレビューを他の人が読めるようになります。オフにすると、あなたと管理者だけが閲覧できます（上記のプロフィール設定とは独立しています）。",
     "settings.save":
         "変更を保存",
     "settings.saving":
@@ -14241,6 +14281,10 @@ const ko: Catalogue = {
         "내 프로필 공개하기",
     "settings.publicProfileHelp":
         "켜면 다른 사용자가 내 프로필과 게임 컬렉션을 볼 수 있습니다",
+    "settings.publicReviews":
+        "내 리뷰 모두 공개하기",
+    "settings.publicReviewsHelp":
+        "켜면 게임 페이지에 작성한 리뷰를 다른 사람이 읽을 수 있습니다. 끄면 본인과 관리자만 볼 수 있으며, 위의 프로필 설정과는 별개입니다.",
     "settings.save":
         "변경사항 저장",
     "settings.saving":
@@ -15636,6 +15680,10 @@ const it: Catalogue = {
         "Rendi pubblico il mio profilo",
     "settings.publicProfileHelp":
         "Se attivo, gli altri utenti possono vedere il tuo profilo e la tua collezione di giochi",
+    "settings.publicReviews":
+        "Rendi pubblica tutte le mie recensioni",
+    "settings.publicReviewsHelp":
+        "Se attivo, altre persone possono leggere le recensioni che scrivi nelle pagine dei giochi. Se disattivo, solo tu e gli amministratori potete vederle — indipendentemente dall'impostazione del profilo qui sopra.",
     "settings.save":
         "Salva modifiche",
     "settings.saving":

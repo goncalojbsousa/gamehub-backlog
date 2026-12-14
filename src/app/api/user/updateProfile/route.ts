@@ -19,6 +19,7 @@ const updateProfileSchema = z.object({
   username: z.string().min(1).max(255).regex(/^[a-zA-Z0-9_-]+$/).optional(),
   bio: z.string().max(500).optional(),
   isProfilePublic: z.boolean().optional(),
+  areReviewsPublic: z.boolean().optional(),
 });
 
 export async function POST(request: Request) {
@@ -125,6 +126,9 @@ export async function POST(request: Request) {
     if (validatedInput.isProfilePublic !== undefined) {
       updateData.isProfilePublic = validatedInput.isProfilePublic;
     }
+    if (validatedInput.areReviewsPublic !== undefined) {
+      updateData.areReviewsPublic = validatedInput.areReviewsPublic;
+    }
 
     const updatedUser = await prisma.user.update({
       where: { id: userId },
@@ -135,6 +139,7 @@ export async function POST(request: Request) {
         username: true,
         bio: true,
         isProfilePublic: true,
+        areReviewsPublic: true,
       }
     });
 
@@ -164,6 +169,9 @@ export async function POST(request: Request) {
     }
     if (validatedInput.isProfilePublic !== undefined) {
       profileChanges.push(`profile visibility: ${validatedInput.isProfilePublic ? 'public' : 'private'}`);
+    }
+    if (validatedInput.areReviewsPublic !== undefined) {
+      profileChanges.push(`reviews visibility: ${validatedInput.areReviewsPublic ? 'public' : 'private'}`);
     }
 
     if (profileChanges.length > 0) {

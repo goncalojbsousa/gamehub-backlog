@@ -3,6 +3,7 @@
 import { NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 const prisma = new PrismaClient();
 
@@ -18,9 +19,13 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'gameId or playComboId parameter is missing or invalid' }, { status: 400 });
     }
 
+    // Reviews whose author kept them private are hidden from everyone except
+    // the author themselves and administrators.
+    const viewer = await reviewViewer();
+
     // Fetch reviews for the game
     const reviews = await prisma.review.findMany({
-      where: targetWhere(target),
+      where: { ...targetWhere(target), ...visibleReviewWhere(viewer) },
       include: {
         user: {
           select: {
@@ -28,7 +33,8 @@ export async function GET(request: Request) {
             name: true,
             username: true,
             image: true,
-            isProfilePublic: true
+            isProfilePublic: true,
+            areReviewsPublic: true
           }
         }
       },

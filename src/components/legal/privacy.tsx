@@ -90,7 +90,7 @@ const Privacy = () => {
                 </p>
                 
                 <p className="leading-relaxed">
-                    Reviews and ratings you submit will be publicly visible and associated with your username or display name. If you choose to delete your account, your reviews may remain on the platform but will be anonymized.
+                    Reviews and ratings you submit are publicly visible and associated with your username or display name, unless you turn off &ldquo;Make all my reviews public&rdquo; in your settings — in which case only you and site administrators can see them. This setting is separate from your profile visibility. If you choose to delete your account, your reviews may remain on the platform but will be anonymized.
                 </p>
 
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Your Rights</h2>
