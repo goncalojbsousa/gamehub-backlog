@@ -1427,6 +1427,10 @@ const vi = {
         "Thể loại",
     "play.sourceLabel":
         "Nguồn dữ liệu",
+    "play.recentTitle":
+        "🎮 Chơi gần đây trên trang này:",
+    "play.recentCount":
+        "Đã chơi {count} game",
 };
 
 const en: Catalogue = {
@@ -2794,6 +2798,10 @@ const en: Catalogue = {
         "Category",
     "play.sourceLabel":
         "Source",
+    "play.recentTitle":
+        "🎮 Recently played on this site:",
+    "play.recentCount":
+        "{count} games played",
 };
 
 const zh: Catalogue = {
@@ -4161,6 +4169,10 @@ const zh: Catalogue = {
         "分类",
     "play.sourceLabel":
         "来源",
+    "play.recentTitle":
+        "🎮 最近玩过的游戏：",
+    "play.recentCount":
+        "已玩过 {count} 款",
 };
 
 const es: Catalogue = {
@@ -5528,6 +5540,10 @@ const es: Catalogue = {
         "Categoría",
     "play.sourceLabel":
         "Fuente",
+    "play.recentTitle":
+        "🎮 Jugados recientemente en este sitio:",
+    "play.recentCount":
+        "{count} juegos jugados",
 };
 
 const hi: Catalogue = {
@@ -6895,6 +6911,10 @@ const hi: Catalogue = {
         "श्रेणी",
     "play.sourceLabel":
         "स्रोत",
+    "play.recentTitle":
+        "🎮 हाल में खेले गए गेम:",
+    "play.recentCount":
+        "{count} गेम खेले",
 };
 
 const ar: Catalogue = {
@@ -8262,6 +8282,10 @@ const ar: Catalogue = {
         "الفئة",
     "play.sourceLabel":
         "المصدر",
+    "play.recentTitle":
+        "🎮 الألعاب التي لعبتها مؤخراً:",
+    "play.recentCount":
+        "لعبت {count} لعبة",
 };
 
 const fr: Catalogue = {
@@ -9629,6 +9653,10 @@ const fr: Catalogue = {
         "Catégorie",
     "play.sourceLabel":
         "Source",
+    "play.recentTitle":
+        "🎮 Joués récemment sur ce site :",
+    "play.recentCount":
+        "{count} jeux joués",
 };
 
 const pt: Catalogue = {
@@ -10996,6 +11024,10 @@ const pt: Catalogue = {
         "Categoria",
     "play.sourceLabel":
         "Fonte",
+    "play.recentTitle":
+        "🎮 Jogados recentemente neste site:",
+    "play.recentCount":
+        "{count} jogos jogados",
 };
 
 const ru: Catalogue = {
@@ -12363,6 +12395,10 @@ const ru: Catalogue = {
         "Категория",
     "play.sourceLabel":
         "Источник",
+    "play.recentTitle":
+        "🎮 Недавно сыгранные игры:",
+    "play.recentCount":
+        "Сыграно игр: {count}",
 };
 
 const ja: Catalogue = {
@@ -13730,6 +13766,10 @@ const ja: Catalogue = {
         "カテゴリー",
     "play.sourceLabel":
         "提供元",
+    "play.recentTitle":
+        "🎮 このサイトで最近遊んだゲーム：",
+    "play.recentCount":
+        "{count} 本プレイ済み",
 };
 
 const ko: Catalogue = {
@@ -15097,6 +15137,10 @@ const ko: Catalogue = {
         "카테고리",
     "play.sourceLabel":
         "출처",
+    "play.recentTitle":
+        "🎮 이 사이트에서 최근 플레이한 게임:",
+    "play.recentCount":
+        "{count}개 플레이함",
 };
 
 const it: Catalogue = {
@@ -16464,6 +16508,10 @@ const it: Catalogue = {
         "Categoria",
     "play.sourceLabel":
         "Fonte",
+    "play.recentTitle":
+        "🎮 Ultimi giocati in questo sito:",
+    "play.recentCount":
+        "{count} giochi giocati",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

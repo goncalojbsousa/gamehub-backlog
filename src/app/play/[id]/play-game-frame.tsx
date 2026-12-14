@@ -10,6 +10,7 @@ import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 
 /** How long to wait before assuming a silent embed was refused. */
 const EMBED_TIMEOUT_MS = 6000;
@@ -35,6 +36,14 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
+
+    // Opening the game is the "play" event the recently-played shelf records -
+    // the same moment the reference catalogue's CHƠI NGAY button writes its
+    // localStorage entry. It is keyed on the slug so navigating from one game
+    // page to the next records the new one, not the one we arrived with.
+    useEffect(() => {
+        rememberPlayed(game.id);
+    }, [game.id]);
 
     useEffect(() => {
         // Several publishers refuse framing silently: no `load`, no error. A

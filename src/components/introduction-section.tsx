@@ -66,19 +66,22 @@ export default function IntroductionSection() {
         {/* Hero Section - Main heading and call-to-action */}
         <div className="text-center mb-16">
           {/* Logo and branding */}
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-6">
             {/* Wordmark, not the tile: "GAME" takes the theme ink and "9K" the
                 --logo-accent violet, so the two-tone split is the first thing
-                on the page. The h1 below stays as the text the name is read
-                from, since the SVG itself carries no text node. */}
+                on the page. It is now the only place the name is written here:
+                the single-colour "Game9K" heading that used to sit under it
+                said the same word twice and pushed everything else down. The
+                name is still announced to assistive tech - by the SVG's own
+                aria-label, and by the visually hidden h1 below. */}
             <Logo className="fill-color_icons h-20 w-auto" />
           </div>
-          
-          {/* Main title */}
-          <h1 className="text-5xl lg:text-6xl font-bold mb-6 text-color_text">
-            {t('home.title')}
-          </h1>
-          
+
+          {/* The page heading, kept for structure and screen readers only. A
+              page still needs exactly one h1; it just does not need to be a
+              second copy of the wordmark on screen. */}
+          <h1 className="sr-only">{t('home.title')}</h1>
+
           {/* Value proposition subtitle */}
           <p className="text-xl lg:text-2xl text-color_text_sec mb-8 max-w-4xl mx-auto leading-relaxed">
             {t('intro.subtitle')}
