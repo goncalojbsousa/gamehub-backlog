@@ -167,7 +167,7 @@ export default function PlayArcade() {
                                     >
                                         {isExpanded
                                             ? t('play.showLess')
-                                            : t('play.allGames') + ' · ' + games.length}
+                                            : t('play.browseAll', { count: games.length })}
                                     </button>
                                 )}
                             </section>
