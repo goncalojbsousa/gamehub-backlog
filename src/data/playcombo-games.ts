@@ -24,7 +24,50 @@ const valid = games.filter(
         /^https?:\/\//.test(game.url)
 );
 
-export const playComboGames: PlayComboGame[] = valid;
+/**
+ * The extraction that built `playcombo-games.json` gave five rows a shared id -
+ * the whole "Hidden Object" family shipped as `hiddenobject`, and the two Kids
+ * Happy Kitchen cards as `kidshappykit`.
+ *
+ * That id is not a label, it is the route (`/play/<id>`) and the key the
+ * backlog and reviews are stored under, so a collision is a real defect: React
+ * saw duplicate list keys, every one of the five opened the *first* game, and a
+ * status saved on one appeared on all of them. Nothing in the database
+ * referenced those ids, so they are repaired here, at load, which also means a
+ * future re-extraction cannot reintroduce the problem.
+ *
+ * The first row keeps its id; later collisions get their title as a suffix, and
+ * a numeric one if even that is taken.
+ */
+const slugify = (value: string): string =>
+    value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 40);
+
+function withUniqueIds(games: PlayComboGame[]): PlayComboGame[] {
+    const taken = new Set<string>();
+    return games.map((game) => {
+        if (!taken.has(game.id)) {
+            taken.add(game.id);
+            return game;
+        }
+        const base = `${game.id}-${slugify(game.title)}`;
+        let candidate = base;
+        let suffix = 2;
+        while (taken.has(candidate)) {
+            candidate = `${base}-${suffix}`;
+            suffix += 1;
+        }
+        taken.add(candidate);
+        return { ...game, id: candidate };
+    });
+}
+
+export const playComboGames: PlayComboGame[] = withUniqueIds(valid);
 
 export function gamesByCategory(category: PlayComboGame['category']): PlayComboGame[] {
     return playComboGames.filter((game) => game.category === category);
