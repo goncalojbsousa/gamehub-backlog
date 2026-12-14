@@ -1155,7 +1155,7 @@ const vi = {
     "play.nav":
         "Chơi ngay",
     "play.sourceArcade":
-        "Nguồn: PlayCombo — game nhúng, vẫn lưu backlog và đánh giá được",
+        "Nguồn: Game9K — game nhúng, có lưu backlog và đánh giá được",
     "play.sourceIgdb":
         "Nguồn: IGDB — game bạn theo dõi trong backlog",
     "play.searchPlaceholder":
@@ -2320,7 +2320,7 @@ const en: Catalogue = {
     "play.nav":
         "Play",
     "play.sourceArcade":
-        "Source: PlayCombo — embedded games, tracked and reviewed like any other",
+        "Source: Game9K — embedded games you can still track and review",
     "play.sourceIgdb":
         "Source: IGDB — games you track in your backlog",
     "play.searchPlaceholder":
@@ -3485,7 +3485,7 @@ const zh: Catalogue = {
     "play.nav":
         "即玩",
     "play.sourceArcade":
-        "来源：PlayCombo — 内嵌游戏，同样可以加入收藏并评价",
+        "来源：Game9K — 内嵌游戏，同样可以加入收藏并评价",
     "play.sourceIgdb":
         "来源：IGDB — 你在收藏中跟踪的游戏",
     "play.searchPlaceholder":
@@ -4650,7 +4650,7 @@ const es: Catalogue = {
     "play.nav":
         "Jugar",
     "play.sourceArcade":
-        "Fuente: PlayCombo — juegos incrustados, también se pueden guardar y reseñar",
+        "Fuente: Game9K — juegos incrustados que también puedes guardar y reseñar",
     "play.sourceIgdb":
         "Fuente: IGDB — juegos que sigues en tu backlog",
     "play.searchPlaceholder":
@@ -5815,7 +5815,7 @@ const hi: Catalogue = {
     "play.nav":
         "खेलें",
     "play.sourceArcade":
-        "स्रोत: PlayCombo — एम्बेडेड गेम, इन्हें भी बैकलॉग में जोड़ा और समीक्षा किया जा सकता है",
+        "स्रोत: Game9K — एम्बेडेड गेम, इन्हें भी बैकलॉग में जोड़ा और समीक्षा किया जा सकता है",
     "play.sourceIgdb":
         "स्रोत: IGDB — वे गेम जिन्हें आप बैकलॉग में ट्रैक करते हैं",
     "play.searchPlaceholder":
@@ -6980,7 +6980,7 @@ const ar: Catalogue = {
     "play.nav":
         "العب",
     "play.sourceArcade":
-        "المصدر: PlayCombo — ألعاب مضمّنة يمكن إضافتها إلى قائمتك وتقييمها أيضًا",
+        "المصدر: Game9K — ألعاب مضمّنة يمكن إضافتها إلى قائمتك وتقييمها أيضًا",
     "play.sourceIgdb":
         "المصدر: IGDB — الألعاب التي تتابعها في قائمة ألعابك",
     "play.searchPlaceholder":
@@ -8145,7 +8145,7 @@ const fr: Catalogue = {
     "play.nav":
         "Jouer",
     "play.sourceArcade":
-        "Source : PlayCombo — jeux intégrés, eux aussi ajoutables au backlog et évaluables",
+        "Source : Game9K — jeux intégrés, eux aussi ajoutables au backlog et évaluables",
     "play.sourceIgdb":
         "Source : IGDB — les jeux que vous suivez dans votre backlog",
     "play.searchPlaceholder":
@@ -9310,7 +9310,7 @@ const pt: Catalogue = {
     "play.nav":
         "Jogar",
     "play.sourceArcade":
-        "Fonte: PlayCombo — jogos incorporados, também podem ser salvos e avaliados",
+        "Fonte: Game9K — jogos incorporados que também podem ser salvos e avaliados",
     "play.sourceIgdb":
         "Fonte: IGDB — jogos que você acompanha no seu backlog",
     "play.searchPlaceholder":
@@ -10475,7 +10475,7 @@ const ru: Catalogue = {
     "play.nav":
         "Играть",
     "play.sourceArcade":
-        "Источник: PlayCombo — встроенные игры, их тоже можно добавить в список и оценить",
+        "Источник: Game9K — встроенные игры, их тоже можно добавить в список и оценить",
     "play.sourceIgdb":
         "Источник: IGDB — игры, которые вы ведёте в своём списке",
     "play.searchPlaceholder":
@@ -11640,7 +11640,7 @@ const ja: Catalogue = {
     "play.nav":
         "遊ぶ",
     "play.sourceArcade":
-        "提供元：PlayCombo — 埋め込みゲームですが、バックログ追加とレビューができます",
+        "提供元：Game9K — 埋め込みゲームですが、バックログ追加とレビューができます",
     "play.sourceIgdb":
         "提供元：IGDB — バックログで管理しているゲーム",
     "play.searchPlaceholder":
@@ -12805,7 +12805,7 @@ const ko: Catalogue = {
     "play.nav":
         "플레이",
     "play.sourceArcade":
-        "출처: PlayCombo — 임베드 게임이지만 백로그 추가와 리뷰가 가능합니다",
+        "출처: Game9K — 임베드 게임이지만 백로그 추가와 리뷰가 가능합니다",
     "play.sourceIgdb":
         "출처: IGDB — 백로그에서 관리하는 게임",
     "play.searchPlaceholder":
@@ -13970,7 +13970,7 @@ const it: Catalogue = {
     "play.nav":
         "Gioca",
     "play.sourceArcade":
-        "Fonte: PlayCombo — giochi incorporati, anche loro aggiungibili al backlog e recensibili",
+        "Fonte: Game9K — giochi incorporati, anche loro aggiungibili al backlog e recensibili",
     "play.sourceIgdb":
         "Fonte: IGDB — giochi che segui nel tuo backlog",
     "play.searchPlaceholder":
