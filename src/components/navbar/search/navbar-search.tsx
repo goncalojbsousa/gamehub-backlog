@@ -1,10 +1,12 @@
 'use client'
 
 import { fetchGamesBySearch } from "@/src/services/igdbServices/searchGames";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LoadingIndicator } from "./loading-indicator";
 import { NoResults } from "./no-results";
 import { SearchResults } from "./search-results";
+import { ArcadeSearchResults } from "./arcade-search-results";
+import { searchArcadeGames, NAVBAR_ARCADE_LIMIT } from "@/src/lib/searchArcade";
 import { ViewMoreButton } from "./view-more-button";
 import { sanitizeInput } from "@/src/utils/sanitizeInput";
 import { useRouter } from 'next/navigation';
@@ -25,6 +27,15 @@ export const SearchInput: React.FC = () => {
     const requestCount = useRef<number>(0);
     const router = useRouter();
 
+    /**
+     * Arcade hits are derived, not fetched: the catalogue is a static module that
+     * is already in this bundle, so this resolves during render. That is what
+     * makes the instant-play games the first thing shown - the IGDB request below
+     * is throttled (1/s, 5 per burst) and debounced (500 ms), and a visitor
+     * waiting on it would otherwise see a spinner while 444 matches sat in memory.
+     */
+    const arcadeHits = useMemo(() => searchArcadeGames(searchTerm, NAVBAR_ARCADE_LIMIT), [searchTerm]);
+
     const throttledFetchGames = useCallback(async (term: string) => {
         const now = Date.now();
         // LIMITS TO 1 REQUEST PER SECOUND
@@ -41,15 +52,28 @@ export const SearchInput: React.FC = () => {
         lastRequestTime.current = now;
 
         setIsLoading(true);
-        const games = await fetchGamesBySearch(term);
-        if (games && games.length > 0) {
-            setSearchGames(games);
-            setNoResults(false);
-        } else {
+        // The IGDB call can fail for reasons that are not the visitor's fault -
+        // rate limit, upstream outage, missing credentials in the environment.
+        // It used to reject out of this callback and leave `isLoading` stuck on
+        // true, i.e. a spinner that never resolves. Now a failure simply means
+        // "no IGDB rows this time": the arcade block above it is unaffected and
+        // still answers the query, which is the whole reason it is rendered
+        // independently of this request.
+        try {
+            const games = await fetchGamesBySearch(term);
+            if (games && games.length > 0) {
+                setSearchGames(games);
+                setNoResults(false);
+            } else {
+                setSearchGames([]);
+                setNoResults(true);
+            }
+        } catch {
             setSearchGames([]);
-            setNoResults(true);
+            setNoResults(false);
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     }, []);
 
     useEffect(() => {
@@ -175,6 +199,20 @@ export const SearchInput: React.FC = () => {
                 </form>
                 {isDropdownOpen && searchTerm.length >= 1 && (
                     <div className="absolute w-full bg-color_sec mt-2 shadow-xl border border-border_detail rounded-xl overflow-hidden">
+                        {/* Arcade block: painted immediately, above the IGDB rows.
+                            It survives the IGDB loading and "no results" states on
+                            purpose - the arcade did find something, and that answer
+                            should not disappear because a slower source is still
+                            thinking or came back empty. */}
+                        {arcadeHits.length > 0 && (
+                            <div className="border-b border-border_detail">
+                                <p className="px-5 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-color_text_sec">
+                                    {t('search.arcadeHeading', { count: arcadeHits.length })}
+                                </p>
+                                <ArcadeSearchResults games={arcadeHits} />
+                            </div>
+                        )}
+
                         {searchTerm.length < 3 ? (
                             <div className="p-4 flex items-center text-color_text_sec">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="mr-3 fill-color_icons w-5 h-5" width="1em" height="1em" viewBox="0 0 24 24">

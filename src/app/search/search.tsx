@@ -13,10 +13,15 @@ import { getCoverImageUrl } from "@/src/utils/utils";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
 import { targetKey } from '@/src/lib/gameTarget';
+import Link from "next/link";
+import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { groupArcadeByCategory } from '@/src/lib/searchArcade';
 
 interface SearchPageProps {
     term?: string;
     games?: Game[];
+    /** Instant-play hits, resolved on the server before the IGDB request runs. */
+    arcadeGames?: PlayComboGame[];
     initialFilters: {
         genres: string[];
         themes: string[];
@@ -26,12 +31,16 @@ interface SearchPageProps {
     };
 }
 
-export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilters }) => {
+export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames = [], initialFilters }) => {
     const [searchTerm, setSearchTerm] = useState(term || "");
     const [selectedFilters, setSelectedFilters] = useState(initialFilters);
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const router = useRouter();
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
+
+    // Grouped so the arcade block reads like the arcade page instead of one
+    // undifferentiated wall, and empty categories are already dropped.
+    const arcadeGroups = groupArcadeByCategory(arcadeGames);
     
     // Get game IDs for status tracking
     const gameIds = games ? games.map(game => game.id) : [];
@@ -136,16 +145,20 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                     <div className="mt-4 flex items-center justify-between">
                                         <div className="flex items-center gap-2">
                                             <span className="text-color_text_sec text-sm">
-                                                {games && games.length > 0 ? (
+                                                {/* The count is the sum of what the page actually
+                                                    shows: arcade hits plus IGDB hits. Reporting only
+                                                    the IGDB number would have said "no results" above a
+                                                    block of visible ones. */}
+                                                {((games?.length ?? 0) + arcadeGames.length) > 0 ? (
                                                     <>
-                                                        {t('search.resultsFor', { count: games.length, term })}
+                                                        {t('search.resultsFor', { count: (games?.length ?? 0) + arcadeGames.length, term })}
                                                     </>
                                                 ) : (
                                                     <>{t('search.noResultsFor', { term })}</>
                                                 )}
                                             </span>
                                         </div>
-                                        {games && games.length > 0 && (
+                                        {((games?.length ?? 0) + arcadeGames.length) > 0 && (
                                             <div className="flex items-center gap-2">
                                                 <span className="text-xs text-color_text_sec bg-color_main px-2 py-1 rounded-full">
                                                     {t('search.filtersActive', { count: Object.values(selectedFilters).reduce((total, filters) => total + filters.length, 0) })}
@@ -224,8 +237,74 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
 
                         {/* Games Results */}
                         <div className="flex-1">
+                            {/* ── Fast source first ───────────────────────────────
+                                The arcade block sits above the IGDB grid because it is
+                                the source that can answer immediately: its 444 games
+                                are a static module already in this bundle, while the
+                                IGDB grid above the fold is the product of an
+                                authenticated API round trip. Same rule as the navbar
+                                dropdown, so the two surfaces agree.
+
+                                Provenance is stated in the heading rather than left to
+                                the card style, and the category heading is reused so a
+                                visitor recognises these as the same games as /play. */}
+                            {arcadeGroups.length > 0 && (
+                                <section className="mb-10 animate-slide-in-up" aria-labelledby="search-arcade-title">
+                                    <div className="rounded-xl border border-border_detail bg-color_sec p-6 shadow-lg">
+                                        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                                            <h2 id="search-arcade-title" className="text-xl font-bold text-color_text">
+                                                {t('search.arcadeTitle')}
+                                            </h2>
+                                            <span className="text-sm text-color_text_sec">
+                                                {t('search.arcadeCount', { count: arcadeGames.length })}
+                                            </span>
+                                        </div>
+                                        <p className="mb-5 max-w-3xl text-sm text-color_text_sec">
+                                            {t('play.sourceArcade')}
+                                        </p>
+
+                                        {arcadeGroups.map((group) => (
+                                            <div key={group.category} className="mb-5 last:mb-0">
+                                                <h3 className="mb-2 text-base font-semibold text-color_text">
+                                                    {categoryLabel(group.category, t, locale)}
+                                                </h3>
+                                                <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                                                    {group.games.map((game) => (
+                                                        <li key={game.id}>
+                                                            <Link
+                                                                href={`/play/${game.id}`}
+                                                                className="group block overflow-hidden rounded-lg border border-border_detail bg-color_main transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
+                                                            >
+                                                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                                <img
+                                                                    src={cardImageUrl(game.image, 320)}
+                                                                    alt=""
+                                                                    width={320}
+                                                                    height={240}
+                                                                    loading="lazy"
+                                                                    decoding="async"
+                                                                    className="aspect-[4/3] w-full object-cover"
+                                                                    draggable={false}
+                                                                />
+                                                                <span className="line-clamp-2 block px-2 py-2 text-sm font-semibold text-color_text">
+                                                                    {game.title}
+                                                                </span>
+                                                            </Link>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </section>
+                            )}
+
+                            {/* ── Slower source, labelled ───────────────────────── */}
                             {games && games.length > 0 ? (
                                 <div className="animate-slide-in-up">
+                                    {arcadeGroups.length > 0 && (
+                                        <h2 className="mb-4 text-xl font-bold text-color_text">{t('search.igdbTitle')}</h2>
+                                    )}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
                                         {games.map(game => {
                                             const statusKey = targetKey({ source: 'IGDB', gameId: game.id });
@@ -240,7 +319,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                         })}
                                     </div>
                                 </div>
-                            ) : term ? (
+                            ) : term && arcadeGroups.length === 0 ? (
                                 <div className="flex flex-col items-center justify-center py-16 animate-slide-in-up">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
                                         <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />

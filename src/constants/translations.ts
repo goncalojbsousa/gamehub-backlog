@@ -1241,6 +1241,14 @@ const vi = {
         "Xem thêm kết quả...",
     "search.shortcut":
         "Phím tắt: {key} + K",
+    "search.arcadeTitle":
+        "Game chơi ngay",
+    "search.arcadeCount":
+        "{count} game chơi ngay",
+    "search.arcadeHeading":
+        "🎮 Game chơi ngay ({count})",
+    "search.igdbTitle":
+        "Game trên IGDB",
     "game.unknownName":
         "Không rõ tên",
     "game.unknownCategory":
@@ -2612,6 +2620,14 @@ const en: Catalogue = {
         "View more results...",
     "search.shortcut":
         "Shortcut: {key} + K",
+    "search.arcadeTitle":
+        "Instant-play games",
+    "search.arcadeCount":
+        "{count} instant-play games",
+    "search.arcadeHeading":
+        "🎮 Instant-play games ({count})",
+    "search.igdbTitle":
+        "Games on IGDB",
     "game.unknownName":
         "Unknown Name",
     "game.unknownCategory":
@@ -3983,6 +3999,14 @@ const zh: Catalogue = {
         "查看更多结果...",
     "search.shortcut":
         "快捷键：{key} + K",
+    "search.arcadeTitle":
+        "即玩小游戏",
+    "search.arcadeCount":
+        "{count} 款即玩小游戏",
+    "search.arcadeHeading":
+        "🎮 即玩小游戏（{count}）",
+    "search.igdbTitle":
+        "IGDB 游戏",
     "game.unknownName":
         "未知名称",
     "game.unknownCategory":
@@ -5354,6 +5378,14 @@ const es: Catalogue = {
         "Ver más resultados...",
     "search.shortcut":
         "Atajo: {key} + K",
+    "search.arcadeTitle":
+        "Juegos para jugar ya",
+    "search.arcadeCount":
+        "{count} juegos para jugar ya",
+    "search.arcadeHeading":
+        "🎮 Juegos para jugar ya ({count})",
+    "search.igdbTitle":
+        "Juegos de IGDB",
     "game.unknownName":
         "Nombre desconocido",
     "game.unknownCategory":
@@ -6725,6 +6757,14 @@ const hi: Catalogue = {
         "और परिणाम देखें...",
     "search.shortcut":
         "शॉर्टकट: {key} + K",
+    "search.arcadeTitle":
+        "तुरंत खेलें",
+    "search.arcadeCount":
+        "{count} तुरंत खेलने वाले गेम",
+    "search.arcadeHeading":
+        "🎮 तुरंत खेलें ({count})",
+    "search.igdbTitle":
+        "IGDB के गेम",
     "game.unknownName":
         "अज्ञात नाम",
     "game.unknownCategory":
@@ -8096,6 +8136,14 @@ const ar: Catalogue = {
         "عرض مزيد من النتائج...",
     "search.shortcut":
         "اختصار: {key} + K",
+    "search.arcadeTitle":
+        "ألعاب للعب فورًا",
+    "search.arcadeCount":
+        "{count} لعبة للعب فورًا",
+    "search.arcadeHeading":
+        "🎮 ألعاب للعب فورًا ({count})",
+    "search.igdbTitle":
+        "ألعاب IGDB",
     "game.unknownName":
         "اسم غير معروف",
     "game.unknownCategory":
@@ -9467,6 +9515,14 @@ const fr: Catalogue = {
         "Voir plus de résultats...",
     "search.shortcut":
         "Raccourci : {key} + K",
+    "search.arcadeTitle":
+        "Jeux jouables tout de suite",
+    "search.arcadeCount":
+        "{count} jeux jouables tout de suite",
+    "search.arcadeHeading":
+        "🎮 Jeux jouables tout de suite ({count})",
+    "search.igdbTitle":
+        "Jeux sur IGDB",
     "game.unknownName":
         "Nom inconnu",
     "game.unknownCategory":
@@ -10838,6 +10894,14 @@ const pt: Catalogue = {
         "Ver mais resultados...",
     "search.shortcut":
         "Atalho: {key} + K",
+    "search.arcadeTitle":
+        "Jogos para jogar já",
+    "search.arcadeCount":
+        "{count} jogos para jogar já",
+    "search.arcadeHeading":
+        "🎮 Jogos para jogar já ({count})",
+    "search.igdbTitle":
+        "Jogos da IGDB",
     "game.unknownName":
         "Nome desconhecido",
     "game.unknownCategory":
@@ -12209,6 +12273,14 @@ const ru: Catalogue = {
         "Показать больше результатов...",
     "search.shortcut":
         "Сочетание: {key} + K",
+    "search.arcadeTitle":
+        "Игры для игры сразу",
+    "search.arcadeCount":
+        "{count} игр для игры сразу",
+    "search.arcadeHeading":
+        "🎮 Игры для игры сразу ({count})",
+    "search.igdbTitle":
+        "Игры IGDB",
     "game.unknownName":
         "Название неизвестно",
     "game.unknownCategory":
@@ -13580,6 +13652,14 @@ const ja: Catalogue = {
         "さらに結果を見る...",
     "search.shortcut":
         "ショートカット: {key} + K",
+    "search.arcadeTitle":
+        "すぐ遊べるゲーム",
+    "search.arcadeCount":
+        "すぐ遊べるゲーム {count} 本",
+    "search.arcadeHeading":
+        "🎮 すぐ遊べるゲーム（{count}）",
+    "search.igdbTitle":
+        "IGDB のゲーム",
     "game.unknownName":
         "名前不明",
     "game.unknownCategory":
@@ -14951,6 +15031,14 @@ const ko: Catalogue = {
         "결과 더 보기...",
     "search.shortcut":
         "단축키: {key} + K",
+    "search.arcadeTitle":
+        "바로 플레이 게임",
+    "search.arcadeCount":
+        "바로 플레이 게임 {count}개",
+    "search.arcadeHeading":
+        "🎮 바로 플레이 게임 ({count})",
+    "search.igdbTitle":
+        "IGDB 게임",
     "game.unknownName":
         "이름 없음",
     "game.unknownCategory":
@@ -16322,6 +16410,14 @@ const it: Catalogue = {
         "Vedi altri risultati...",
     "search.shortcut":
         "Scorciatoia: {key} + K",
+    "search.arcadeTitle":
+        "Giochi da giocare subito",
+    "search.arcadeCount":
+        "{count} giochi da giocare subito",
+    "search.arcadeHeading":
+        "🎮 Giochi da giocare subito ({count})",
+    "search.igdbTitle":
+        "Giochi su IGDB",
     "game.unknownName":
         "Nome sconosciuto",
     "game.unknownCategory":

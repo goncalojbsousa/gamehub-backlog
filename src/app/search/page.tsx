@@ -1,4 +1,5 @@
 import { fetchGamesBySearchFilter } from "@/src/services/igdbServices/searchGamesFilters";
+import { searchArcadeGames, PAGE_ARCADE_LIMIT } from "@/src/lib/searchArcade";
 import { SearchPage } from "@/src/app/search/search";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
@@ -36,12 +37,24 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
         gameModes: params.gameModes ? params.gameModes.split(',') : [],
     };
 
+    // The arcade is a static module, so this resolves in the same tick and needs
+    // no network - it is computed before the IGDB call on purpose, so the fast
+    // source is never queued behind the slow one.
+    const arcadeGames = term ? searchArcadeGames(term, PAGE_ARCADE_LIMIT) : [];
+
     let games = [] as Game[];
 
     if (term) {
         games = await fetchGamesBySearchFilter(term, filters);
     }
-    return <SearchPage term={term} games={games} initialFilters={filters} />;
+    return (
+        <SearchPage
+            term={term}
+            games={games}
+            arcadeGames={arcadeGames}
+            initialFilters={filters}
+        />
+    );
 };
 
 export default Search;
