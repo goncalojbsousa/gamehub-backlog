@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: SearchProps) {
     const t = translations[await localeFromCookie()];
     const term = params.term || t["nav.search"];
     return {
-        title: `${term} | GameHub`,
+        title: `${term} | Game9K`,
         description: t["meta.description"],
     };
 }

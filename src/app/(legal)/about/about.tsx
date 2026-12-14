@@ -6,7 +6,7 @@ import { Logo } from "@/src/components/svg/logo";
 import { useLanguage } from "@/src/context/languageContext";
 
 /**
- * AboutPage component - Displays information about the GameHub platform
+ * AboutPage component - Displays information about the Game9K platform
  * Provides users with details about the application's mission, features, and community
  * Includes sections for mission statement, community information, features overview, and contact details
  * 
@@ -44,7 +44,7 @@ export const AboutPage: React.FC = () => {
                         <div className="max-w-4xl mx-auto text-center">
                             {/* Logo and title with animation */}
                             <div className="flex items-center justify-center mb-6 animate-on-load animate-slide-in-up">
-                                <Logo className="fill-color_icons mr-4" width="3em" height="3em" />
+                                <Logo className="fill-color_icons mr-4 h-12 w-auto shrink-0" showCaption={false} />
                                 <h1 className="text-4xl lg:text-5xl font-bold text-color_text leading-tight">
                                     {t('about.title')}
                                 </h1>

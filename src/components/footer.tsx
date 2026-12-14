@@ -69,7 +69,7 @@ export const Footer = () => {
                                 href="/about" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >
-                                {t('footer.aboutGameHub')}
+                                {t('footer.aboutGame9K')}
                             </Link>
                             <Link 
                                 href="/roadmap" 
@@ -86,7 +86,7 @@ export const Footer = () => {
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                         {/* Copyright notice */}
                         <div className="text-color_text_sec text-sm">
-                            © 2025 GameHub. {t('footer.rights')}
+                            © 2025 Game9K. {t('footer.rights')}
                         </div>
 
                         {/* IGDB attribution link */}

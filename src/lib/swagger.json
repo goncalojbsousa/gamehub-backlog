@@ -1,11 +1,11 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "title": "GameHub Backlog API",
+    "title": "Game9K API",
     "description": "API for managing game backlog, reviews and user profiles",
     "version": "1.0.0",
     "contact": {
-      "name": "GameHub Backlog"
+      "name": "Game9K"
     }
   },
   "servers": [

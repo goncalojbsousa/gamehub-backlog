@@ -219,7 +219,7 @@ const roadmapData: RoadmapItem[] = [
     version: 'Beta 1.0',
     date: '2024-08-05',
     title: 'Initial Beta Release',
-    description: 'Initial beta version of GameHub Backlog with basic authentication and navigation features.',
+    description: 'Initial beta version of Game9K with basic authentication and navigation features.',
     features: [
       'Basic Google OAuth authentication system',
       'Responsive navbar with basic navigation',

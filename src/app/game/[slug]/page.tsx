@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // the in-page switcher. The game name itself stays exactly as IGDB gives it.
     const t = translations[await localeFromCookie()];
     return {
-        title: `${game?.name || t["game.unknownName"]} | GameHub`,
+        title: `${game?.name || t["game.unknownName"]} | Game9K`,
         description: t["meta.description"],
     };
 }
