@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
-import { targetFrom } from '@/src/lib/gameTarget';
+import { isPlayComboId, targetFrom } from '@/src/lib/gameTarget';
 
 const prisma = new PrismaClient();
 
@@ -47,7 +47,7 @@ export async function PUT(request: Request) {
     }
 
     const target = targetFrom(validatedData);
-    if (!target) {
+    if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
       return NextResponse.json({ error: 'Unknown game', code: ERROR_KEYS.VALIDATION }, { status: 400 });
     }
 

@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
-import { targetFrom, targetData } from '@/src/lib/gameTarget';
+import { isPlayComboId, targetFrom, targetData } from '@/src/lib/gameTarget';
 
 // Initialize Prisma client for database operations
 const prisma = new PrismaClient();
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     // Arcade slugs are validated against the shipped catalogue, so a review can
     // only ever land on a game the arcade can actually render.
     const target = targetFrom(validatedData);
-    if (!target) {
+    if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
       return NextResponse.json({ error: 'Unknown game', code: ERROR_KEYS.VALIDATION }, { status: 400 });
     }
 

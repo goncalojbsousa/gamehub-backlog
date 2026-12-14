@@ -8,7 +8,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
-import { targetFrom } from '@/src/lib/gameTarget';
+import { isPlayComboId, targetFrom } from '@/src/lib/gameTarget';
 
 /**
  * Input validation schema for game status removal
@@ -66,7 +66,7 @@ export async function DELETE(request: Request) {
   }
 
   const target = targetFrom(validatedInput);
-  if (!target) {
+  if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
     return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
   }
 
