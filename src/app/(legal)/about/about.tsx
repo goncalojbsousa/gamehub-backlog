@@ -144,7 +144,7 @@ export const AboutPage: React.FC = () => {
                                 </p>
                                 {/* Contact button with email link */}
                                 <a 
-                                    href="mailto:gamehubbacklog@gmail.com" 
+                                    href="mailto:admin@game9k.com" 
                                     className="inline-block bg-blue-500 dark:bg-blue-400 text-color_reverse_sec px-8 py-3 rounded-lg font-medium hover:bg-blue-600 dark:hover:bg-blue-500 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 transform"
                                 >
                                     {t('about.contactButton')}

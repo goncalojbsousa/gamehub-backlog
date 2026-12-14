@@ -5,25 +5,25 @@ const Privacy = () => {
 
             <div className="space-y-6 text-color_text">
                 <p className="text-lg leading-relaxed">
-                    Welcome to GameHub Backlog! We&apos;re gamers just like you, and we understand the importance of privacy in the digital age. This Privacy Policy explains how we collect, use, and protect your information when you use our service.
+                    Welcome to Game9K! We&apos;re gamers just like you, and we understand the importance of privacy in the digital age. This Privacy Policy explains how we collect, use, and protect your information when you use our service.
                 </p>
 
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">What This Privacy Policy Governs</h2>
 
                 <p className="leading-relaxed">
-                    This Privacy Policy applies to gamehubbacklog.com, including your associated account and our customer and technical support. It governs the personal and non-personal information we collect when you use GameHub Backlog.
+                    This Privacy Policy applies to game9k.com, including your associated account and our customer and technical support. It governs the personal and non-personal information we collect when you use Game9K.
                 </p>
 
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Minors</h2>
 
                 <p className="leading-relaxed">
-                    We recognize we have a special obligation to protect personal information obtained from children. By creating an account on GameHub Backlog, you state that you are over the age of 18. We do not and will not knowingly collect personal information from any child under the age of 18.
+                    We recognize we have a special obligation to protect personal information obtained from children. By creating an account on Game9K, you state that you are over the age of 18. We do not and will not knowingly collect personal information from any child under the age of 18.
                 </p>
 
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Information We Collect</h2>
 
                 <p className="leading-relaxed">
-                    When you create a GameHub Backlog account, we collect the following information:
+                    When you create a Game9K account, we collect the following information:
                 </p>
 
                 <ul className="list-disc list-inside space-y-2 ml-4">
@@ -31,7 +31,7 @@ const Privacy = () => {
                     <li>Your name</li>
                     <li>Your profile picture (if provided through Google login)</li>
                     <li>Your username (if you choose to create one)</li>
-                    <li>Details of your use of GameHub Backlog including, but not limited to: information about your game collection and your preferences</li>
+                    <li>Details of your use of Game9K including, but not limited to: information about your game collection and your preferences</li>
                     <li>Reviews, ratings, and comments you submit about games</li>
                     <li>Any other information which you supply us with</li>
                 </ul>
@@ -61,7 +61,7 @@ const Privacy = () => {
                 <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>Provide and maintain our service</li>
                     <li>Authenticate your account and keep it secure</li>
-                    <li>Improve and personalize your experience with GameHub Backlog</li>
+                    <li>Improve and personalize your experience with Game9K</li>
                     <li>Communicate with you about your account and our service</li>
                     <li>Moderate user-generated content and enforce our community guidelines</li>
                     <li>Investigate and address violations of our Terms of Service</li>
@@ -76,7 +76,7 @@ const Privacy = () => {
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Cookies</h2>
 
                 <p className="leading-relaxed">
-                    We use cookies that are essential to the operation of GameHub Backlog. Specifically, we use cookies to store authentication tokens, which allow you to stay logged in and access your account securely. These cookies are necessary for using GameHub Backlog and cannot be turned off without losing access to your account.
+                    We use cookies that are essential to the operation of Game9K. Specifically, we use cookies to store authentication tokens, which allow you to stay logged in and access your account securely. These cookies are necessary for using Game9K and cannot be turned off without losing access to your account.
                 </p>
 
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Data Sharing</h2>
@@ -86,7 +86,7 @@ const Privacy = () => {
                 </p>
 
                 <p className="leading-relaxed">
-                    Some elements of your (non)-personal information are accessible to anyone visiting GameHub Backlog. For example: anyone may visit your profile which will show them your name, username, avatar and game collection. If you set your profile to private, your information will be visible only to you and site administrators.
+                    Some elements of your (non)-personal information are accessible to anyone visiting Game9K. For example: anyone may visit your profile which will show them your name, username, avatar and game collection. If you set your profile to private, your information will be visible only to you and site administrators.
                 </p>
                 
                 <p className="leading-relaxed">
@@ -116,7 +116,7 @@ const Privacy = () => {
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Links to Other Websites</h2>
 
                 <p className="leading-relaxed">
-                    GameHub Backlog may contain links to the websites or services of third parties. Our Privacy Policy does not extend to these external sites or companies, so please refer directly to their privacy policies.
+                    Game9K may contain links to the websites or services of third parties. Our Privacy Policy does not extend to these external sites or companies, so please refer directly to their privacy policies.
                 </p>
 
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Legal Disclosure</h2>
@@ -138,13 +138,13 @@ const Privacy = () => {
                 </p>
 
                 <p className="leading-relaxed">
-                    <a href="mailto:gamehubbacklog@gmail.com" className="text-color_accent hover:underline font-medium">gamehubbacklog@gmail.com</a>
+                    <a href="mailto:admin@game9k.com" className="text-color_accent hover:underline font-medium">admin@game9k.com</a>
                 </p>
             </div>
 
             <div className="mt-12 pt-6 border-t border-border_detail">
                 <p className="text-sm text-color_text_sec">
-                    Last updated: 25/09/2025 (September 25, 2025)
+                    Last updated: 14/12/2026 (December 14, 2026)
                 </p>
             </div>
         </div>
