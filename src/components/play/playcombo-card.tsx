@@ -94,7 +94,7 @@ export function PlayComboCard({
             <div className="relative">
                 {/* Backlog controls: same four statuses, same behaviour as GameCard */}
                 {isAuthenticated && (
-                    <div className="absolute left-2 right-2 top-2 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <div className="absolute left-2 right-2 top-2 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-coarse:hidden">
                         <div className="flex justify-center gap-1">
                             {STATUS_OPTIONS.map(({ value, key, Icon }) => {
                                 const active = currentStatus === value;

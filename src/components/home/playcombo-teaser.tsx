@@ -29,30 +29,27 @@ const TEASER_CATEGORIES = PLAYCOMBO_CATEGORIES.length;
  * or the session. On the server it now renders in the same tick as the hero,
  * which is what removes the "waiting" feeling at the top of the page.
  *
- * It is also the reason the hero no longer falls back to the skeleton: this
- * component is the first meaningful paint, and it is always available.
+ * It is the first meaningful paint of the game-first homepage, and it is
+ * always available.
  */
 export default function PlaycomboTeaser() {
   const { t, locale } = useLanguage();
 
   return (
-    <section className="mb-16" aria-labelledby="play-title">
-      <div className="bg-color_sec border border-border_detail rounded-xl p-6 shadow-lg">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-2">
-          <h2 id="play-title" className="text-2xl lg:text-3xl font-bold text-color_text">
+    <section className="mb-8 sm:mb-16" aria-labelledby="play-title">
+      <div className="bg-color_sec border border-border_detail rounded-xl p-4 shadow-lg sm:p-6">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="play-title" className="text-xl font-bold text-color_text sm:text-2xl lg:text-3xl">
             {t('play.title')}
           </h2>
           <PlayComboSourceBadge />
         </div>
-        <p className="text-color_text_sec mb-6 max-w-3xl">
-          {t('play.subtitle', { count: playComboCount })}
-        </p>
-
-        {/* First three categories only - the full catalogue lives on /play. The
-            cards are deliberately not wrapped in `animate-on-load`: an entrance
-            animation here would re-introduce the delay this block exists to
-            avoid, and a translucent card is exactly the "still loading" signal
-            we are trying to remove. */}
+        {/* Every category gets a rail; the searchable catalogue with search,
+            filters and Recently-played still lives on /play. The cards are
+            deliberately not wrapped in `animate-on-load`: an entrance animation
+            here would re-introduce the delay this block exists to avoid, and a
+            translucent card is exactly the "still loading" signal we are trying
+            to remove. */}
         {PLAYCOMBO_CATEGORIES.slice(0, TEASER_CATEGORIES).map((category) => (
           <CategoryRail
             key={category.id}
@@ -63,7 +60,7 @@ export default function PlaycomboTeaser() {
 
         <Link
           href="/play"
-          className="mt-2 inline-block rounded-lg bg-color_accent px-5 py-3 text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
+          className="mt-2 inline-block w-full rounded-lg bg-color_accent px-5 py-3 text-center text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none sm:w-auto"
         >
           {t('play.browseAll', { count: playComboCount })}
         </Link>
@@ -83,8 +80,9 @@ export default function PlaycomboTeaser() {
  * whole category in one scrollable row and scrolls it with two buttons, one
  * step ≈ the visible width; that is what this reproduces.
  *
- * The rail scrolls natively (touch, trackpad, keyboard) and the buttons are
- * the pointer affordance. They never `disabled` themselves: a shelf whose
+ * The rail scrolls natively (touch, trackpad, keyboard); the buttons are the
+ * pointer affordance and only render from `sm` up, because on a phone the swipe
+ * is the affordance. They never `disabled` themselves: a shelf whose
  * images have not loaded yet still has a scrollable width, and a disabled
  * button would look broken on first paint. The browser simply stops at the end.
  */
@@ -104,18 +102,20 @@ function CategoryRail({ label, games }: { label: string; games: PlayComboGame[];
   };
 
   return (
-    <div className="mb-6 last:mb-0">
-      <div className="mb-3 flex items-center justify-between gap-3">
+    <div className="mb-5 last:mb-0 sm:mb-6">
+      <div className="mb-2 flex items-center justify-between gap-3 sm:mb-3">
         <h3 className="text-base font-semibold text-color_text">
           {label}
           <span className="ml-2 text-sm font-normal text-color_text_sec">{games.length}</span>
         </h3>
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Hidden below `sm`: on a phone the rail is swiped natively, and a
+            pair of 36px buttons is a worse target than a flick. */}
+        <div className="hidden shrink-0 items-center gap-2 sm:flex">
           <button
             type="button"
             onClick={() => scrollBy(-1)}
             aria-label={t('play.scrollPrev')}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
           >
             <span aria-hidden="true" className="text-lg leading-none">‹</span>
           </button>
@@ -123,7 +123,7 @@ function CategoryRail({ label, games }: { label: string; games: PlayComboGame[];
             type="button"
             onClick={() => scrollBy(1)}
             aria-label={t('play.scrollNext')}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
           >
             <span aria-hidden="true" className="text-lg leading-none">›</span>
           </button>
@@ -131,7 +131,7 @@ function CategoryRail({ label, games }: { label: string; games: PlayComboGame[];
       </div>
       <ul
         ref={railRef}
-        className="flex snap-x gap-4 overflow-x-auto pb-2 scrollbar-hide"
+        className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4"
       >
         {games.map((game) => (
           <li key={game.id} className="w-36 shrink-0 snap-start sm:w-40">
