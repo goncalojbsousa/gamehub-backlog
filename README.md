@@ -6,6 +6,9 @@
   </a>
 </p>
 
+> **Sứ mệnh dự án:** *Chơi trong Ánh sáng — Lớn lên trong Yêu thương* —
+> kim chỉ nam đầy đủ tại [docs/north-star-charter.md](docs/north-star-charter.md).
+
 ---
 ## Table of Contents
 
@@ -202,6 +205,10 @@ All game data is provided by IGDB
 Conventions that apply to the **whole project** — for humans and for AI
 agents working on this codebase. Read them before touching UI.
 
+- **[North Star Charter](docs/north-star-charter.md)** *(đọc đầu tiên)* —
+  "Chơi trong Ánh sáng — Lớn lên trong Yêu thương": sứ mệnh, 5 cột trụ Lời
+  Chúa, 5 cam kết phụ huynh, nguyên lý sức hút game, Launchpad, ranh giới
+  đạo đức. Mọi quyết định sản phẩm đối chiếu tài liệu này.
 - **[Async-first loading](docs/async-first-loading.md)** — pages split their
   data into **early** (DB/session/static → SSR first paint) and **heavy**
   (IGDB/external → behind a skeleton). Anti-patterns + audit greps live in
