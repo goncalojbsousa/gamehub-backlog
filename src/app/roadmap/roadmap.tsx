@@ -53,7 +53,7 @@ interface RoadmapItem extends Omit<RoadmapEntry, 'counts'> {
 }
 
 const roadmapEntries: RoadmapEntry[] = [
-  { id: '3.0.0', version: '3.0.0', date: '2027-01-XX', status: 'planned', category: 'major', counts: { features: 7, improvements: 3, fixes: 0 } },
+  { id: '3.0.0', version: '3.0.0', date: '2027-01-XX', status: 'planned', category: 'major', counts: { features: 9, improvements: 3, fixes: 0 } },
   { id: '2.0.0', version: '2.0.0', date: '2025-01-XX', status: 'completed', category: 'major', counts: { features: 12, improvements: 8, fixes: 4 } },
   { id: '1.0.0', version: '1.0.0', date: '2024-08-11', status: 'completed', category: 'major', counts: { features: 4, improvements: 3, fixes: 2 } },
   { id: 'beta-6', version: 'Beta 6.0', date: '2024-08-10', status: 'completed', category: 'minor', counts: { features: 3, improvements: 2, fixes: 0 } },

@@ -32,11 +32,12 @@ Game9K is a comprehensive game tracking platform designed to help you manage you
 - **Multiple Authentication Methods:** Sign in using Google, Discord, or Steam accounts.
 - **Complete Game Database:** Access detailed information about games worldwide using the IGDB API.
 - **Advanced Search & Filtering:** Find games using advanced filters including Genres, Platforms, and more.
-- **Streamlined Backlog System:** Track games with a simplified status system:
+- **Game to-do list ("to-do list game đáng chơi"):** Track games with a simplified status system:
+  - **Not started**: Owned or planned, not begun yet
   - **Playing**: Currently playing
-  - **Played**: Games you've finished
-  - **Dropped**: Games you've stopped playing
-  - **Plan to Play**: Games you want to play
+  - **Completed**: Games you've finished
+  - **Paused**: Games you've set aside for now
+  (Stored values stay `Played` / `Playing` / `Dropped` / `Plan to play`; only the display labels changed.)
 - **Review System:** Rate games from 1-5 stars and write detailed reviews to share your thoughts.
 - **User Profiles:** Customize your public profile with a biography and privacy settings. Choose what information to share with others.
 - **Administration Dashboard:** Comprehensive tools for moderators to manage the platform.
@@ -50,12 +51,12 @@ Game9K is a comprehensive game tracking platform designed to help you manage you
 Game9K ships two deliberately separate catalogues, and the split is visible in
 both the data model and the interface:
 
-| | **IGDB backlog** | **PlayCombo arcade** |
+| | **IGDB catalogue** | **PlayCombo arcade** |
 |---|---|---|
 | What it is | Games you track | Browser games you play now |
 | Data | IGDB API, referenced by ID | `src/data/playcombo-games.json` (static, 444 games) |
 | Routes | `/game/[slug]`, `/search` | `/play`, `/play/[id]` |
-| Backlog status | Played / Playing / Dropped / Plan to play | **the same four** |
+| To-do list status | Not started / Playing / Completed / Paused | **the same four** |
 | Reviews | 1-5 stars + text, reportable | **the same** |
 | Component | `GameCard`, `GameSection` | `PlayComboCard` + the shared review/status components |
 | Languages | IGDB free text stays as supplied | UI chrome translated, game text English |
@@ -83,7 +84,7 @@ and grouped into 14 categories (see `src/data/playcombo.ts`). It sits above the
 IGDB shelves on the homepage and has its own entry in the navbar, because it is
 the only way to play something without an account. Every surface that shows
 these games labels the source, so an embedded third-party game is never mistaken
-for something in your backlog.
+for something in your to-do list.
 
 The catalogue file is generated, not hand-edited: `src/data/playcombo-games.ts`
 validates it at build time and drops anything that does not match the expected

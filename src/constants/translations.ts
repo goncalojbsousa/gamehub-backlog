@@ -120,13 +120,13 @@ const vi = {
     "games.none":
         "Không tìm thấy game nào",
     "intro.subtitle":
-        "Bạn đồng hành hoàn hảo để quản lý thư viện game. Sắp xếp, theo dõi và khám phá — tất cả trong một nơi!",
+        "**Danh sách game \"đáng chơi\"** mà bạn đã sở hữu hoặc dự định sẽ chơi nhưng chưa có thời gian bắt đầu hoặc chưa hoàn thành. Giúp bạn **quản lý thư viện** cá nhân, sắp xếp thứ tự ưu tiên game nào chơi trước, game nào chơi sau để không bị \"ngợp\" hoặc bỏ sót. Thường dùng **trước hoặc trong khi** chơi (theo dõi tiến độ: Chưa chơi, Đang chơi, Đã hoàn thành, Tạm dừng).",
     "intro.joinGamers":
         "Tham gia cùng hàng nghìn game thủ",
     "intro.openBacklog":
-        "Vào bộ sưu tập của tôi",
+        "Mở to-do list của tôi",
     "intro.f1Title":
-        "Quản lý backlog của bạn",
+        "To-do list game đáng chơi",
     "intro.f1Text":
         "Sắp xếp bộ sưu tập game ngày càng lớn của bạn một cách dễ dàng",
     "intro.f2Title":
@@ -180,13 +180,13 @@ const vi = {
     "signIn.featureShare":
         "Chia sẻ hành trình chơi game",
     "status.played":
-        "Đã chơi",
+        "Đã hoàn thành",
     "status.playing":
         "Đang chơi",
     "status.dropped":
-        "Đã bỏ",
+        "Tạm dừng",
     "status.planToPlay":
-        "Dự định chơi",
+        "Chưa chơi",
     "status.set":
         "Đặt thành",
     "status.remove":
@@ -356,7 +356,7 @@ const vi = {
     "roadmap.item.3.0.0.features.1":
         "Tính năng xã hội và hệ thống bạn bè",
     "roadmap.item.3.0.0.features.2":
-        "Xuất backlog ra tệp",
+        "Xuất to-do list game đáng chơi ra tệp",
     "roadmap.item.3.0.0.features.3":
         "Hệ thống thành tựu tuỳ chỉnh",
     "roadmap.item.3.0.0.features.4":
@@ -367,6 +367,10 @@ const vi = {
         "Hệ thống thẻ tuỳ chỉnh",
     "roadmap.item.3.0.0.features.7":
         "Gợi ý game dựa trên sở thích",
+    "roadmap.item.3.0.0.features.8":
+        "Hệ thống XP/HP và chuỗi ngày chơi (gamification)",
+    "roadmap.item.3.0.0.features.9":
+        "Góc gia đình: phụ huynh đồng hành cùng tiến độ của người chơi",
     "roadmap.item.3.0.0.improvements.1":
         "Bảng điều khiển cá nhân hoá sâu hơn",
     "roadmap.item.3.0.0.improvements.2":
@@ -402,7 +406,7 @@ const vi = {
     "roadmap.item.2.0.0.features.12":
         "Trang lộ trình mới để theo dõi quá trình phát triển",
     "roadmap.item.2.0.0.improvements.1":
-        "Hệ thống backlog gọn hơn, chỉ còn 4 trạng thái",
+        "Hệ thống to-do list gọn hơn, chỉ còn 4 trạng thái",
     "roadmap.item.2.0.0.improvements.2":
         "Rút gọn thao tác chọn trạng thái game",
     "roadmap.item.2.0.0.improvements.3":
@@ -554,7 +558,7 @@ const vi = {
     "about.missionTitle":
         "🎯 Sứ mệnh của chúng tôi",
     "about.missionP1":
-        "Chào mừng đến với Game9K! Chúng tôi rất vui khi có bạn ở đây. Về bản chất, Game9K là một công cụ theo dõi backlog game, giúp bạn quản lý thư viện game ngày càng lớn của mình.",
+        "Chào mừng đến với Game9K! Chúng tôi rất vui khi có bạn ở đây. Về bản chất, Game9K là một to-do list game đáng chơi, giúp bạn quản lý thư viện game ngày càng lớn của mình.",
     "about.missionP2":
         "Chúng tôi hiểu rằng việc gom một danh sách game “để dành chơi sau” rất dễ, rồi đến lúc nhìn lại thì thấy quá tải. Game9K đơn giản hoá quá trình đó, để bạn sắp xếp, ưu tiên và quản lý game ở một nơi duy nhất.",
     "about.communityTitle":
@@ -1358,11 +1362,11 @@ const vi = {
     "err.reviewsLoadFailed":
         "Không tải được đánh giá. Vui lòng thử lại sau.",
     "meta.title":
-        "Game9K — Trình quản lý backlog game của bạn",
+        "Game9K — To-do list game đáng chơi của bạn",
     "meta.description":
-        "Game9K giúp bạn theo dõi thư viện game ngày càng lớn: đánh dấu game đã chơi, đang chơi, bỏ dở hoặc dự định chơi, và so sánh giá trước khi mua.",
+        "Game9K giúp bạn quản lý to-do list game đáng chơi: đánh dấu game chưa chơi, đang chơi, đã hoàn thành hoặc tạm dừng, sắp xếp thứ tự ưu tiên và so sánh giá trước khi mua.",
     "meta.keywordBacklog":
-        "backlog game",
+        "to-do list game đáng chơi",
     "meta.keywordVideoGames":
         "trò chơi điện tử",
     "meta.keywordTracker":
@@ -1378,13 +1382,13 @@ const vi = {
     "play.title":
         "Kho game chơi ngay",
     "play.subtitle":
-        "{count} game trình duyệt miễn phí, không cần cài đặt. Đây là nguồn thứ hai — bạn vẫn lưu vào backlog và đánh giá như game IGDB.",
+        "{count} game trình duyệt miễn phí, không cần cài đặt. Đây là nguồn thứ hai — bạn vẫn thêm vào to-do list game đáng chơi và đánh giá như game IGDB.",
     "play.nav":
         "Chơi ngay",
     "play.sourceArcade":
-        "Nguồn: Game9K — game nhúng, có lưu backlog và đánh giá được",
+        "Nguồn: Game9K — game nhúng, có lưu vào to-do list và đánh giá được",
     "play.sourceIgdb":
-        "Nguồn: IGDB — game bạn theo dõi trong backlog",
+        "Nguồn: IGDB — game bạn theo dõi trong to-do list",
     "play.searchPlaceholder":
         "Tìm game chơi ngay...",
     "play.noResults":
@@ -1517,13 +1521,13 @@ const en: Catalogue = {
     "games.none":
         "No games found",
     "intro.subtitle":
-        "Your ultimate companion for managing your gaming library. Organize, track, and discover - all in one place!",
+        "**A to-do list of games \"worth playing\"** you already own or plan to play but have not had time to start or finish. It helps you **manage your personal library** and decide which game comes first and which comes later, so your list never feels overwhelming or gets forgotten. Most useful **before or while** you play (track progress: Not started, Playing, Completed, Paused).",
     "intro.joinGamers":
         "Join thousands of gamers",
     "intro.openBacklog":
-        "Open my backlog",
+        "Open my to-do list",
     "intro.f1Title":
-        "Manage Your Backlog",
+        "Your \"worth playing\" to-do list",
     "intro.f1Text":
         "Organize your ever-growing collection of games with ease",
     "intro.f2Title":
@@ -1577,13 +1581,13 @@ const en: Catalogue = {
     "signIn.featureShare":
         "Share your gaming journey",
     "status.played":
-        "Played",
+        "Completed",
     "status.playing":
         "Playing",
     "status.dropped":
-        "Dropped",
+        "Paused",
     "status.planToPlay":
-        "Plan to play",
+        "Not started",
     "status.set":
         "Set as",
     "status.remove":
@@ -1753,7 +1757,7 @@ const en: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "Social features and friend system",
     "roadmap.item.3.0.0.features.2":
-        "Backlog export functionality",
+        "Export your game to-do list to a file",
     "roadmap.item.3.0.0.features.3":
         "Custom achievements system",
     "roadmap.item.3.0.0.features.4":
@@ -1764,6 +1768,10 @@ const en: Catalogue = {
         "Custom tags system",
     "roadmap.item.3.0.0.features.7":
         "Game recommendations based on preferences",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP and daily streak system (gamification)",
+    "roadmap.item.3.0.0.features.9":
+        "Family corner: a parent view alongside the player progress",
     "roadmap.item.3.0.0.improvements.1":
         "Enhanced user dashboard with personalized insights",
     "roadmap.item.3.0.0.improvements.2":
@@ -1799,7 +1807,7 @@ const en: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "New roadmap page for platform evolution tracking",
     "roadmap.item.2.0.0.improvements.1":
-        "Simplified backlog system with only 4 possible states",
+        "Simplified to-do list system with only 4 possible states",
     "roadmap.item.2.0.0.improvements.2":
         "Streamlined game status selection process",
     "roadmap.item.2.0.0.improvements.3":
@@ -1951,7 +1959,7 @@ const en: Catalogue = {
     "about.missionTitle":
         "🎯 Our Mission",
     "about.missionP1":
-        "Welcome to Game9K! We're thrilled to have you here. At its core, Game9K is a game backlog tracker designed to help you keep track of your ever-growing library of video games.",
+        "Welcome to Game9K! We're thrilled to have you here. At its core, Game9K is a \"worth playing\" game to-do list designed to help you keep track of your ever-growing library of video games.",
     "about.missionP2":
         "We understand how easy it is to accumulate a list of games you plan to “play someday,” only to find it becoming overwhelming. Game9K simplifies the process, allowing you to organize, prioritize, and manage your games in one convenient location.",
     "about.communityTitle":
@@ -2755,11 +2763,11 @@ const en: Catalogue = {
     "err.reviewsLoadFailed":
         "Reviews could not be loaded. Please try again later.",
     "meta.title":
-        "Game9K - Your Ultimate Game Backlog Tracker",
+        "Game9K — Your \"worth playing\" game to-do list",
     "meta.description":
-        "Game9K is a game backlog tracker designed to help you keep track of your ever-growing library of video games. Track and manage your video game backlog with Game9K.",
+        "Game9K turns your ever-growing game library into a \"worth playing\" to-do list: mark games as Not started, Playing, Completed or Paused, decide what to play first and compare prices before you buy.",
     "meta.keywordBacklog":
-        "game backlog",
+        "game to-do list",
     "meta.keywordVideoGames":
         "video games",
     "meta.keywordTracker":
@@ -2775,13 +2783,13 @@ const en: Catalogue = {
     "play.title":
         "Instant-play arcade",
     "play.subtitle":
-        "{count} free browser games, no install. A second catalogue — you can still add them to your backlog and review them like any IGDB game.",
+        "{count} free browser games, no install. A second catalogue — you can still add them to your \"worth playing\" to-do list and review them like any IGDB game.",
     "play.nav":
         "Play",
     "play.sourceArcade":
-        "Source: Game9K — embedded games you can still track and review",
+        "Source: Game9K — embedded games you can still add to your to-do list and review",
     "play.sourceIgdb":
-        "Source: IGDB — games you track in your backlog",
+        "Source: IGDB — games you track in your to-do list",
     "play.searchPlaceholder":
         "Search instant games...",
     "play.noResults":
@@ -2914,13 +2922,13 @@ const zh: Catalogue = {
     "games.none":
         "未找到游戏",
     "intro.subtitle":
-        "管理您游戏库的终极伙伴。整理、追踪与探索 —— 一站搞定！",
+        "**「值得玩」的游戏待办清单**：收录你已拥有或打算玩、但还没时间开始或还没通关的游戏。帮你**管理个人游戏库**，安排先玩哪款、后玩哪款，不再感到无从下手，也不会漏掉心仪之作。最常用于**游玩之前或游玩过程中**（跟踪进度：未开始、正在玩、已完成、已暂停）。",
     "intro.joinGamers":
         "加入数千名玩家",
     "intro.openBacklog":
-        "打开我的游戏库",
+        "打开我的待办清单",
     "intro.f1Title":
-        "管理您的待玩清单",
+        "「值得玩」游戏待办清单",
     "intro.f1Text":
         "轻松整理不断增长的game收藏",
     "intro.f2Title":
@@ -2974,13 +2982,13 @@ const zh: Catalogue = {
     "signIn.featureShare":
         "分享您的游戏历程",
     "status.played":
-        "已玩",
+        "已完成",
     "status.playing":
         "正在玩",
     "status.dropped":
-        "已放弃",
+        "已暂停",
     "status.planToPlay":
-        "计划玩",
+        "未开始",
     "status.set":
         "设为",
     "status.remove":
@@ -3150,7 +3158,7 @@ const zh: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "社交功能与好友系统",
     "roadmap.item.3.0.0.features.2":
-        "导出收藏",
+        "导出「值得玩」游戏待办清单",
     "roadmap.item.3.0.0.features.3":
         "自定义成就系统",
     "roadmap.item.3.0.0.features.4":
@@ -3161,6 +3169,10 @@ const zh: Catalogue = {
         "自定义标签系统",
     "roadmap.item.3.0.0.features.7":
         "基于偏好的游戏推荐",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP 与每日连续记录系统（游戏化）",
+    "roadmap.item.3.0.0.features.9":
+        "家庭角落：家长一同关注玩家的进度",
     "roadmap.item.3.0.0.improvements.1":
         "更个性化的用户面板",
     "roadmap.item.3.0.0.improvements.2":
@@ -3196,7 +3208,7 @@ const zh: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "新增用于跟踪平台演进的路线图页面",
     "roadmap.item.2.0.0.improvements.1":
-        "简化收藏系统，仅保留 4 种状态",
+        "简化待办清单系统，仅保留 4 种状态",
     "roadmap.item.2.0.0.improvements.2":
         "精简游戏状态选择流程",
     "roadmap.item.2.0.0.improvements.3":
@@ -3348,7 +3360,7 @@ const zh: Catalogue = {
     "about.missionTitle":
         "🎯 我们的使命",
     "about.missionP1":
-        "欢迎来到 Game9K！我们很高兴你的到来。Game9K 本质上是一个游戏待玩清单工具，帮助你管理不断增长的游戏库。",
+        "欢迎来到 Game9K！我们很高兴你的到来。Game9K 本质上是一份「值得玩」的游戏待办清单，帮助你管理不断增长的游戏库。",
     "about.missionP2":
         "我们明白，列出一堆“以后要玩”的游戏是多么容易，然后发现它变得让人不堪重负。Game9K 简化了这个过程，让你能在一个地方整理、排序和管理你的游戏。",
     "about.communityTitle":
@@ -4152,11 +4164,11 @@ const zh: Catalogue = {
     "err.reviewsLoadFailed":
         "无法加载评价，请稍后重试。",
     "meta.title":
-        "Game9K — 你的游戏清单追踪器",
+        "Game9K — 你的「值得玩」游戏待办清单",
     "meta.description":
-        "Game9K 帮你管理不断增长的游戏库：标记已玩、在玩、弃玩或想玩的游戏，并在购买前比较价格。",
+        "Game9K 把你的游戏库变成「值得玩」的待办清单：标记未开始、正在玩、已完成或已暂停的游戏，决定先玩哪款，并在购买前比较价格。",
     "meta.keywordBacklog":
-        "游戏清单",
+        "游戏待办清单",
     "meta.keywordVideoGames":
         "电子游戏",
     "meta.keywordTracker":
@@ -4172,13 +4184,13 @@ const zh: Catalogue = {
     "play.title":
         "即玩游戏厅",
     "play.subtitle":
-        "{count} 款免费浏览器游戏，无需安装。这是第二个目录——你同样可以把它们加入收藏并评价，就像 IGDB 游戏一样。",
+        "{count} 款免费浏览器游戏，无需安装。这是第二个目录——你同样可以把它们加入「值得玩」游戏待办清单并评价，就像 IGDB 游戏一样。",
     "play.nav":
         "即玩",
     "play.sourceArcade":
-        "来源：Game9K — 内嵌游戏，同样可以加入收藏并评价",
+        "来源：Game9K — 内嵌游戏，同样可以加入待办清单并评价",
     "play.sourceIgdb":
-        "来源：IGDB — 你在收藏中跟踪的游戏",
+        "来源：IGDB — 你在待办清单中跟踪的游戏",
     "play.searchPlaceholder":
         "搜索即玩游戏...",
     "play.noResults":
@@ -4311,13 +4323,13 @@ const es: Catalogue = {
     "games.none":
         "No se encontraron juegos",
     "intro.subtitle":
-        "Tu compañero definitivo para gestionar tu biblioteca de juegos. ¡Organiza, sigue y descubre, todo en un solo lugar!",
+        "**Una lista de tareas de juegos \"que valen la pena\"**: los que ya tienes o piensas jugar pero aún no has podido empezar o terminar. Te ayuda a **gestionar tu biblioteca personal** y a decidir qué juego va primero y cuál después, para que la lista no te abrume ni se te escape nada. Se usa sobre todo **antes o durante** el juego (sigue tu progreso: Sin empezar, Jugando, Completado, En pausa).",
     "intro.joinGamers":
         "Únete a miles de jugadores",
     "intro.openBacklog":
-        "Abrir mi biblioteca",
+        "Abrir mi lista de tareas",
     "intro.f1Title":
-        "Gestiona tu backlog",
+        "Tu lista de juegos \"que valen la pena\"",
     "intro.f1Text":
         "Organiza tu colección de juegos en constante crecimiento con facilidad",
     "intro.f2Title":
@@ -4371,13 +4383,13 @@ const es: Catalogue = {
     "signIn.featureShare":
         "Comparte tu trayectoria de juego",
     "status.played":
-        "Jugado",
+        "Completado",
     "status.playing":
         "Jugando",
     "status.dropped":
-        "Abandonado",
+        "En pausa",
     "status.planToPlay":
-        "Por jugar",
+        "Sin empezar",
     "status.set":
         "Marcar como",
     "status.remove":
@@ -4547,7 +4559,7 @@ const es: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "Funciones sociales y sistema de amigos",
     "roadmap.item.3.0.0.features.2":
-        "Exportación del backlog",
+        "Exportación de tu lista de juegos \"que valen la pena\"",
     "roadmap.item.3.0.0.features.3":
         "Sistema de logros personalizados",
     "roadmap.item.3.0.0.features.4":
@@ -4558,6 +4570,10 @@ const es: Catalogue = {
         "Sistema de etiquetas personalizadas",
     "roadmap.item.3.0.0.features.7":
         "Recomendaciones según tus preferencias",
+    "roadmap.item.3.0.0.features.8":
+        "Sistema de XP/HP y racha diaria (gamificación)",
+    "roadmap.item.3.0.0.features.9":
+        "Rincón familiar: vista para padres junto al progreso del jugador",
     "roadmap.item.3.0.0.improvements.1":
         "Panel de usuario con información más personalizada",
     "roadmap.item.3.0.0.improvements.2":
@@ -4593,7 +4609,7 @@ const es: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "Nueva página de hoja de ruta para seguir la evolución",
     "roadmap.item.2.0.0.improvements.1":
-        "Backlog simplificado con solo 4 estados",
+        "Sistema de lista simplificado con solo 4 estados",
     "roadmap.item.2.0.0.improvements.2":
         "Proceso de cambio de estado más ágil",
     "roadmap.item.2.0.0.improvements.3":
@@ -4745,7 +4761,7 @@ const es: Catalogue = {
     "about.missionTitle":
         "🎯 Nuestra misión",
     "about.missionP1":
-        "¡Bienvenido a Game9K! Nos alegra tenerte aquí. En esencia, Game9K es un gestor de juegos pendientes diseñado para ayudarte a controlar tu biblioteca de videojuegos, que no deja de crecer.",
+        "¡Bienvenido a Game9K! Nos alegra tenerte aquí. En esencia, Game9K es una lista de tareas de juegos \"que valen la pena\" diseñada para ayudarte a controlar tu biblioteca de videojuegos, que no deja de crecer.",
     "about.missionP2":
         "Sabemos lo fácil que es acumular una lista de juegos que planeas “jugar algún día” y acabar sintiéndote desbordado. Game9K simplifica el proceso y te permite organizar, priorizar y gestionar tus juegos en un solo lugar.",
     "about.communityTitle":
@@ -5549,11 +5565,11 @@ const es: Catalogue = {
     "err.reviewsLoadFailed":
         "No se pudieron cargar las reseñas. Inténtalo de nuevo más tarde.",
     "meta.title":
-        "Game9K: tu gestor de backlog de juegos",
+        "Game9K — tu lista de tareas de juegos \"que valen la pena\"",
     "meta.description":
-        "Game9K te ayuda a seguir tu biblioteca de videojuegos cada vez más grande: marca lo jugado, lo que estás jugando, lo abandonado o lo pendiente, y compara precios antes de comprar.",
+        "Game9K convierte tu biblioteca de juegos en una lista de tareas de juegos \"que valen la pena\": marca Sin empezar, Jugando, Completado o En pausa, decide qué jugar primero y compara precios antes de comprar.",
     "meta.keywordBacklog":
-        "backlog de juegos",
+        "lista de tareas de juegos",
     "meta.keywordVideoGames":
         "videojuegos",
     "meta.keywordTracker":
@@ -5569,13 +5585,13 @@ const es: Catalogue = {
     "play.title":
         "Arcade para jugar al instante",
     "play.subtitle":
-        "{count} juegos gratuitos de navegador, sin instalar. Un segundo catálogo: también puedes añadirlos a tu backlog y reseñarlos como cualquier juego de IGDB.",
+        "{count} juegos gratuitos de navegador, sin instalar. Un segundo catálogo: también puedes añadirlos a tu lista de juegos \"que valen la pena\" y reseñarlos como cualquier juego de IGDB.",
     "play.nav":
         "Jugar",
     "play.sourceArcade":
-        "Fuente: Game9K — juegos incrustados que también puedes guardar y reseñar",
+        "Fuente: Game9K — juegos incrustados que también puedes guardar en tu lista y reseñar",
     "play.sourceIgdb":
-        "Fuente: IGDB — juegos que sigues en tu backlog",
+        "Fuente: IGDB — juegos que sigues en tu lista",
     "play.searchPlaceholder":
         "Buscar juegos instantáneos...",
     "play.noResults":
@@ -5708,13 +5724,13 @@ const hi: Catalogue = {
     "games.none":
         "कोई गेम नहीं मिला",
     "intro.subtitle":
-        "अपनी गेम लाइब्रेरी प्रबंधित करने का सर्वोत्तम साथी। व्यवस्थित करें, ट्रैक करें और खोजें — सब एक ही जगह!",
+        "**\"खेलने लायक\" गेम की एक to-do सूची**, जो आपके पास पहले से हैं या जिन्हें आप खेलने की सोच रखते हैं, पर शुरू करने या पूरा करने का समय नहीं मिला। यह आपकी **निजी लाइब्रेरी संभालने** और तय करने में मदद करती है कि कौन-सा गेम पहले खेलें और कौन-सा बाद में, ताकि न अधिक बोझ लगे और न कोई गेम छूटे। आमतौर पर **खेलने से पहले या खेलते समय** उपयोगी (प्रगति ट्रैक करें: शुरू नहीं किया, खेल रहे हैं, पूरा हुआ, रुका हुआ)।",
     "intro.joinGamers":
         "हज़ारों गेमर्स से जुड़ें",
     "intro.openBacklog":
-        "मेरा बैकलॉग खोलें",
+        "मेरी to-do सूची खोलें",
     "intro.f1Title":
-        "अपना बैकलॉग प्रबंधित करें",
+        "\"खेलने लायक\" गेम की to-do सूची",
     "intro.f1Text":
         "अपने बढ़ते गेम संग्रह को आसानी से व्यवस्थित करें",
     "intro.f2Title":
@@ -5768,13 +5784,13 @@ const hi: Catalogue = {
     "signIn.featureShare":
         "अपनी गेमिंग यात्रा साझा करें",
     "status.played":
-        "खेला",
+        "पूरा हुआ",
     "status.playing":
         "खेल रहे हैं",
     "status.dropped":
-        "छोड़ दिया",
+        "रुका हुआ",
     "status.planToPlay":
-        "खेलने की योजना",
+        "शुरू नहीं किया",
     "status.set":
         "इस रूप में सेट करें",
     "status.remove":
@@ -5944,7 +5960,7 @@ const hi: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "सोशल सुविधाएँ और मित्र सिस्टम",
     "roadmap.item.3.0.0.features.2":
-        "बैकलॉग को निर्यात करना",
+        "\"खेलने लायक\" गेम to-do सूची निर्यात करना",
     "roadmap.item.3.0.0.features.3":
         "मनपसंद उपलब्धियों वाला सिस्टम",
     "roadmap.item.3.0.0.features.4":
@@ -5955,6 +5971,10 @@ const hi: Catalogue = {
         "अपने टैग बनाने वाला सिस्टम",
     "roadmap.item.3.0.0.features.7":
         "पसंद के आधार पर गेम सुझाव",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP और दैनिक स्ट्रीक प्रणाली (गेमिफ़िकेशन)",
+    "roadmap.item.3.0.0.features.9":
+        "परिवार कोना: खिलाड़ी की प्रगति के साथ अभिभावक दृश्य",
     "roadmap.item.3.0.0.improvements.1":
         "अधिक निजीकृत यूज़र डैशबोर्ड",
     "roadmap.item.3.0.0.improvements.2":
@@ -5990,7 +6010,7 @@ const hi: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "विकास को दिखाने वाला नया रोडमैप पेज",
     "roadmap.item.2.0.0.improvements.1":
-        "बैकलॉग सरल, केवल 4 स्थितियाँ",
+        "to-do सूची प्रणाली सरल, केवल 4 स्थितियाँ",
     "roadmap.item.2.0.0.improvements.2":
         "गेम की स्थिति चुनने की प्रक्रिया आसान",
     "roadmap.item.2.0.0.improvements.3":
@@ -6142,7 +6162,7 @@ const hi: Catalogue = {
     "about.missionTitle":
         "🎯 हमारा मिशन",
     "about.missionP1":
-        "Game9K में आपका स्वागत है! हमें खुशी है कि आप यहाँ हैं। मूल रूप से Game9K एक गेम बैकलॉग ट्रैकर है, जो आपकी लगातार बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करता है।",
+        "Game9K में आपका स्वागत है! हमें खुशी है कि आप यहाँ हैं। मूल रूप से Game9K \"खेलने लायक\" गेम की to-do सूची है, जो आपकी लगातार बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करती है।",
     "about.missionP2":
         "हम समझते हैं कि “कभी तो खेलेंगे” वाले गेम की सूची बनाना कितना आसान है, और फिर वह कितनी भारी लगने लगती है। Game9K इस प्रक्रिया को आसान बनाता है, ताकि आप अपने गेम एक ही जगह पर व्यवस्थित, प्राथमिकता-अनुसार और प्रबंधित कर सकें।",
     "about.communityTitle":
@@ -6946,11 +6966,11 @@ const hi: Catalogue = {
     "err.reviewsLoadFailed":
         "समीक्षाएँ लोड नहीं हो सकीं। कृपया बाद में पुनः प्रयास करें।",
     "meta.title":
-        "Game9K — आपका गेम बैकलॉग ट्रैकर",
+        "Game9K — आपकी \"खेलने लायक\" गेम to-do सूची",
     "meta.description":
-        "Game9K आपकी बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करता है: खेले गए, खेल रहे, छोड़े गए या खेलने की योजना वाले गेम चिह्नित करें और खरीदने से पहले कीमतों की तुलना करें।",
+        "Game9K आपकी गेम लाइब्रेरी को \"खेलने लायक\" गेम to-do सूची बनाता है: खेल को शुरू नहीं किया, खेल रहे हैं, पूरा हुआ या रुका हुआ चिह्नित करें, तय करें कि पहले कौन-सा खेलें और खरीदने से पहले कीमतों की तुलना करें।",
     "meta.keywordBacklog":
-        "गेम बैकलॉग",
+        "गेम to-do सूची",
     "meta.keywordVideoGames":
         "वीडियो गेम",
     "meta.keywordTracker":
@@ -6966,13 +6986,13 @@ const hi: Catalogue = {
     "play.title":
         "तुरंत खेलें आर्केड",
     "play.subtitle":
-        "{count} मुफ़्त ब्राउज़र गेम, इंस्टॉल की ज़रूरत नहीं। यह दूसरा कैटलॉग है — इन्हें भी आप IGDB गेम की तरह बैकलॉग में जोड़ और समीक्षा कर सकते हैं।",
+        "{count} मुफ़्त ब्राउज़र गेम, इंस्टॉल की ज़रूरत नहीं। यह दूसरा कैटलॉग है — इन्हें भी आप IGDB गेम की तरह \"खेलने लायक\" गेम to-do सूची में जोड़ और समीक्षा कर सकते हैं।",
     "play.nav":
         "खेलें",
     "play.sourceArcade":
-        "स्रोत: Game9K — एम्बेडेड गेम, इन्हें भी बैकलॉग में जोड़ा और समीक्षा किया जा सकता है",
+        "स्रोत: Game9K — एम्बेडेड गेम, इन्हें भी to-do सूची में जोड़ा और समीक्षा किया जा सकता है",
     "play.sourceIgdb":
-        "स्रोत: IGDB — वे गेम जिन्हें आप बैकलॉग में ट्रैक करते हैं",
+        "स्रोत: IGDB — वे गेम जिन्हें आप to-do सूची में ट्रैक करते हैं",
     "play.searchPlaceholder":
         "तुरंत खेलें गेम खोजें...",
     "play.noResults":
@@ -7105,13 +7125,13 @@ const ar: Catalogue = {
     "games.none":
         "لم يتم العثور على ألعاب",
     "intro.subtitle":
-        "رفيقك الأمثل لإدارة مكتبة ألعابك. نظّم وتابع واكتشف — كل ذلك في مكان واحد!",
+        "**قائمة مهام لألعاب \"تستحق اللعب\"** تملكها بالفعل أو تنوي لعبها لكن لم يتسنَّ لك البدء أو الإنهاء بعد. تساعدك على **إدارة مكتبتك الشخصية** وترتيب أيّ لعبة أولًا وأيّها لاحقًا، حتى لا تشعر بالتشتت ولا يفوتك شيء. تكون مفيدة غالبًا **قبل اللعب أو أثناءه** (تابع التقدم: لم تبدأ، ألعبها الآن، مكتملة، متوقفة مؤقتًا).",
     "intro.joinGamers":
         "انضم إلى آلاف اللاعبين",
     "intro.openBacklog":
-        "افتح قائمة ألعابي",
+        "افتح قائمة مهامي",
     "intro.f1Title":
-        "نظّم قائمة ألعابك",
+        "قائمة ألعابك \"التي تستحق اللعب\"",
     "intro.f1Text":
         "نظّم مجموعتك المتزايدة من الألعاب بسهولة",
     "intro.f2Title":
@@ -7165,13 +7185,13 @@ const ar: Catalogue = {
     "signIn.featureShare":
         "شارك رحلتك في اللعب",
     "status.played":
-        "تم اللعب",
+        "مكتملة",
     "status.playing":
-        "ألعبه الآن",
+        "ألعبها الآن",
     "status.dropped":
-        "متروك",
+        "متوقفة مؤقتًا",
     "status.planToPlay":
-        "أخطط للعب",
+        "لم تبدأ",
     "status.set":
         "تعيين كـ",
     "status.remove":
@@ -7341,7 +7361,7 @@ const ar: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "ميزات اجتماعية ونظام أصدقاء",
     "roadmap.item.3.0.0.features.2":
-        "تصدير قائمة الألعاب",
+        "تصدير قائمة ألعابك \"التي تستحق اللعب\"",
     "roadmap.item.3.0.0.features.3":
         "نظام إنجازات مخصّصة",
     "roadmap.item.3.0.0.features.4":
@@ -7352,6 +7372,10 @@ const ar: Catalogue = {
         "نظام وسوم مخصّصة",
     "roadmap.item.3.0.0.features.7":
         "اقتراحات ألعاب حسب تفضيلاتك",
+    "roadmap.item.3.0.0.features.8":
+        "نظام XP/HP وسلسلة الأيام (التلعيب)",
+    "roadmap.item.3.0.0.features.9":
+        "ركن العائلة: عرض للوالدين يواكب تقدم اللاعب",
     "roadmap.item.3.0.0.improvements.1":
         "لوحة مستخدم أكثر تخصيصًا",
     "roadmap.item.3.0.0.improvements.2":
@@ -7387,7 +7411,7 @@ const ar: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "صفحة خارطة طريق جديدة لمتابعة التطوّر",
     "roadmap.item.2.0.0.improvements.1":
-        "نظام قائمة ألعاب مبسّط بأربع حالات فقط",
+        "نظام قائمة مهام مبسّط بأربع حالات فقط",
     "roadmap.item.2.0.0.improvements.2":
         "اختيار حالة اللعبة بخطوات أقل",
     "roadmap.item.2.0.0.improvements.3":
@@ -7539,7 +7563,7 @@ const ar: Catalogue = {
     "about.missionTitle":
         "🎯 مهمتنا",
     "about.missionP1":
-        "مرحبًا بك في Game9K! يسعدنا وجودك هنا. في جوهره، Game9K أداة لتتبّع قائمة الألعاب المؤجلة، صُممت لمساعدتك في إدارة مكتبتك المتنامية من ألعاب الفيديو.",
+        "مرحبًا بك في Game9K! يسعدنا وجودك هنا. في جوهره، Game9K قائمة مهام لألعاب \"تستحق اللعب\"، صُممت لمساعدتك في إدارة مكتبتك المتنامية من ألعاب الفيديو.",
     "about.missionP2":
         "ندرك كم هو سهل أن تجمع قائمة ألعاب تنوي ”لعبها يومًا ما“ ثم تجدها مرهقة. يبسّط Game9K هذه العملية، ليتيح لك التنظيم والترتيب حسب الأولوية وإدارة ألعابك في مكان واحد.",
     "about.communityTitle":
@@ -8343,11 +8367,11 @@ const ar: Catalogue = {
     "err.reviewsLoadFailed":
         "تعذّر تحميل التقييمات. يرجى المحاولة لاحقًا.",
     "meta.title":
-        "Game9K — متتبّع قائمة ألعابك",
+        "Game9K — قائمة مهام ألعابك \"التي تستحق اللعب\"",
     "meta.description":
-        "يساعدك Game9K على متابعة مكتبة ألعابك المتنامية: سجّل ما لعبته، وما تلعبه الآن، وما تركته، وما تخطط للعب، وقارن الأسعار قبل الشراء.",
+        "يحوّل Game9K مكتبة ألعابك إلى قائمة مهام لألعاب \"تستحق اللعب\": سجّل اللعبة ولم تبدأ، ألعبها الآن، مكتملة أو متوقفة مؤقتًا، ورتّب أيّها أولًا، وقارن الأسعار قبل الشراء.",
     "meta.keywordBacklog":
-        "قائمة الألعاب",
+        "قائمة مهام الألعاب",
     "meta.keywordVideoGames":
         "ألعاب الفيديو",
     "meta.keywordTracker":
@@ -8363,13 +8387,13 @@ const ar: Catalogue = {
     "play.title":
         "أركيد اللعب الفوري",
     "play.subtitle":
-        "{count} لعبة متصفح مجانية بدون تثبيت. هذا كتالوج ثانٍ — يمكنك أيضًا إضافتها إلى قائمة ألعابك وتقييمها مثل أي لعبة IGDB.",
+        "{count} لعبة متصفح مجانية بدون تثبيت. هذا كتالوج ثانٍ — يمكنك أيضًا إضافتها إلى قائمة ألعابك \"التي تستحق اللعب\" وتقييمها مثل أي لعبة IGDB.",
     "play.nav":
         "العب",
     "play.sourceArcade":
-        "المصدر: Game9K — ألعاب مضمّنة يمكن إضافتها إلى قائمتك وتقييمها أيضًا",
+        "المصدر: Game9K — ألعاب مضمّنة يمكن إضافتها إلى قائمة مهامك وتقييمها أيضًا",
     "play.sourceIgdb":
-        "المصدر: IGDB — الألعاب التي تتابعها في قائمة ألعابك",
+        "المصدر: IGDB — الألعاب التي تتابعها في قائمة مهامك",
     "play.searchPlaceholder":
         "ابحث عن ألعاب فورية...",
     "play.noResults":
@@ -8502,13 +8526,13 @@ const fr: Catalogue = {
     "games.none":
         "Aucun jeu trouvé",
     "intro.subtitle":
-        "Votre compagnon idéal pour gérer votre ludothèque. Organisez, suivez et découvrez — tout au même endroit !",
+        "**Une to-do list de jeux \"qui valent le coup\"**, que vous possédez déjà ou comptez jouer mais que vous n'avez pas encore eu le temps de commencer ou de finir. Elle vous aide à **gérer votre ludothèque personnelle** et à décider quel jeu jouer d'abord et lequel ensuite, pour ne plus être submergé ni rien oublier. Utile surtout **avant ou pendant** le jeu (suivez la progression : Pas commencé, En cours, Terminé, En pause).",
     "intro.joinGamers":
         "Rejoignez des milliers de joueurs",
     "intro.openBacklog":
-        "Ouvrir mon backlog",
+        "Ouvrir ma to-do list",
     "intro.f1Title":
-        "Gérez votre backlog",
+        "Votre to-do list de jeux \"qui valent le coup\"",
     "intro.f1Text":
         "Organisez facilement votre collection de jeux toujours plus grande",
     "intro.f2Title":
@@ -8562,13 +8586,13 @@ const fr: Catalogue = {
     "signIn.featureShare":
         "Partagez votre parcours de jeu",
     "status.played":
-        "Joué",
+        "Terminé",
     "status.playing":
         "En cours",
     "status.dropped":
-        "Abandonné",
+        "En pause",
     "status.planToPlay":
-        "À jouer",
+        "Pas commencé",
     "status.set":
         "Définir comme",
     "status.remove":
@@ -8738,7 +8762,7 @@ const fr: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "Fonctions sociales et système d'amis",
     "roadmap.item.3.0.0.features.2":
-        "Export du backlog",
+        "Export de votre to-do list de jeux \"qui valent le coup\"",
     "roadmap.item.3.0.0.features.3":
         "Système de succès personnalisés",
     "roadmap.item.3.0.0.features.4":
@@ -8749,6 +8773,10 @@ const fr: Catalogue = {
         "Système d'étiquettes personnalisées",
     "roadmap.item.3.0.0.features.7":
         "Recommandations selon vos goûts",
+    "roadmap.item.3.0.0.features.8":
+        "Système XP/HP et série quotidienne (gamification)",
+    "roadmap.item.3.0.0.features.9":
+        "Espace famille : vue parent accompagnant la progression du joueur",
     "roadmap.item.3.0.0.improvements.1":
         "Tableau de bord plus personnalisé",
     "roadmap.item.3.0.0.improvements.2":
@@ -8784,7 +8812,7 @@ const fr: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "Nouvelle page de feuille de route pour suivre l'évolution",
     "roadmap.item.2.0.0.improvements.1":
-        "Backlog simplifié, seulement 4 états",
+        "To-do list simplifiée, seulement 4 états",
     "roadmap.item.2.0.0.improvements.2":
         "Sélection du statut plus rapide",
     "roadmap.item.2.0.0.improvements.3":
@@ -8936,7 +8964,7 @@ const fr: Catalogue = {
     "about.missionTitle":
         "🎯 Notre mission",
     "about.missionP1":
-        "Bienvenue sur Game9K ! Nous sommes ravis de vous accueillir. Au fond, Game9K est un outil de suivi de backlog conçu pour vous aider à gérer votre bibliothèque de jeux vidéo qui ne cesse de grandir.",
+        "Bienvenue sur Game9K ! Nous sommes ravis de vous accueillir. Au fond, Game9K est une to-do list de jeux \"qui valent le coup\" conçue pour vous aider à gérer votre ludothèque qui ne cesse de grandir.",
     "about.missionP2":
         "Nous savons à quel point il est facile d'accumuler une liste de jeux que vous prévoyez de « jouer un jour », avant de la trouver écrasante. Game9K simplifie ce processus et vous permet d'organiser, de prioriser et de gérer vos jeux au même endroit.",
     "about.communityTitle":
@@ -9740,11 +9768,11 @@ const fr: Catalogue = {
     "err.reviewsLoadFailed":
         "Les avis n'ont pas pu être chargés. Veuillez réessayer plus tard.",
     "meta.title":
-        "Game9K — votre gestionnaire de backlog de jeux",
+        "Game9K — votre to-do list de jeux \"qui valent le coup\"",
     "meta.description":
-        "Game9K vous aide à suivre votre ludothèque grandissante : marquez les jeux terminés, en cours, abandonnés ou prévus, et comparez les prix avant d'acheter.",
+        "Game9K transforme votre ludothèque en to-do list de jeux \"qui valent le coup\" : marquez Pas commencé, En cours, Terminé ou En pause, décidez quel jeu jouer d'abord et comparez les prix avant d'acheter.",
     "meta.keywordBacklog":
-        "backlog de jeux",
+        "to-do list de jeux",
     "meta.keywordVideoGames":
         "jeux vidéo",
     "meta.keywordTracker":
@@ -9760,13 +9788,13 @@ const fr: Catalogue = {
     "play.title":
         "Arcade à jouer immédiatement",
     "play.subtitle":
-        "{count} jeux de navigateur gratuits, sans installation. Un second catalogue : vous pouvez aussi les ajouter à votre backlog et les évaluer comme un jeu IGDB.",
+        "{count} jeux de navigateur gratuits, sans installation. Un second catalogue : vous pouvez aussi les ajouter à votre to-do list de jeux \"qui valent le coup\" et les évaluer comme un jeu IGDB.",
     "play.nav":
         "Jouer",
     "play.sourceArcade":
-        "Source : Game9K — jeux intégrés, eux aussi ajoutables au backlog et évaluables",
+        "Source : Game9K — jeux intégrés, eux aussi ajoutables à votre to-do list et évaluables",
     "play.sourceIgdb":
-        "Source : IGDB — les jeux que vous suivez dans votre backlog",
+        "Source : IGDB — les jeux que vous suivez dans votre to-do list",
     "play.searchPlaceholder":
         "Rechercher des jeux instantanés...",
     "play.noResults":
@@ -9899,13 +9927,13 @@ const pt: Catalogue = {
     "games.none":
         "Nenhum jogo encontrado",
     "intro.subtitle":
-        "Seu companheiro definitivo para gerenciar sua biblioteca de jogos. Organize, acompanhe e descubra — tudo num só lugar!",
+        "**Uma lista de tarefas de jogos \"que valem a pena\"**: os que você já possui ou pretende jogar, mas ainda não teve tempo de começar ou terminar. Ajuda a **gerir a sua biblioteca pessoal** e a decidir qual jogo vem primeiro e qual vem depois, para a lista não te sobrecarregar nem deixar nada de fora. Costuma ser usada **antes ou durante** o jogo (acompanhe o progresso: Não iniciado, Jogando, Concluído, Em pausa).",
     "intro.joinGamers":
         "Junte-se a milhares de jogadores",
     "intro.openBacklog":
-        "Abrir meu backlog",
+        "Abrir a minha lista de tarefas",
     "intro.f1Title":
-        "Gerencie seu backlog",
+        "A sua lista de jogos \"que valem a pena\"",
     "intro.f1Text":
         "Organize com facilidade sua coleção de jogos sempre crescente",
     "intro.f2Title":
@@ -9959,13 +9987,13 @@ const pt: Catalogue = {
     "signIn.featureShare":
         "Compartilhe sua jornada de jogo",
     "status.played":
-        "Jogado",
+        "Concluído",
     "status.playing":
         "Jogando",
     "status.dropped":
-        "Abandonado",
+        "Em pausa",
     "status.planToPlay":
-        "Planejo jogar",
+        "Não iniciado",
     "status.set":
         "Definir como",
     "status.remove":
@@ -10135,7 +10163,7 @@ const pt: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "Funcionalidades sociais e sistema de amigos",
     "roadmap.item.3.0.0.features.2":
-        "Exportação do backlog",
+        "Exportação da sua lista de jogos \"que valem a pena\"",
     "roadmap.item.3.0.0.features.3":
         "Sistema de conquistas personalizadas",
     "roadmap.item.3.0.0.features.4":
@@ -10146,6 +10174,10 @@ const pt: Catalogue = {
         "Sistema de etiquetas personalizadas",
     "roadmap.item.3.0.0.features.7":
         "Recomendações com base nas preferências",
+    "roadmap.item.3.0.0.features.8":
+        "Sistema de XP/HP e sequência diária (gamificação)",
+    "roadmap.item.3.0.0.features.9":
+        "Canto da família: visão dos pais ao lado do progresso do jogador",
     "roadmap.item.3.0.0.improvements.1":
         "Painel do utilizador com informação mais pessoal",
     "roadmap.item.3.0.0.improvements.2":
@@ -10181,7 +10213,7 @@ const pt: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "Nova página de roteiro para acompanhar a evolução",
     "roadmap.item.2.0.0.improvements.1":
-        "Backlog simplificado, apenas 4 estados",
+        "Lista simplificada, apenas 4 estados",
     "roadmap.item.2.0.0.improvements.2":
         "Processo de escolha de estado mais rápido",
     "roadmap.item.2.0.0.improvements.3":
@@ -10333,7 +10365,7 @@ const pt: Catalogue = {
     "about.missionTitle":
         "🎯 Nossa missão",
     "about.missionP1":
-        "Bem-vindo ao Game9K! Ficamos felizes com sua presença. No fundo, o Game9K é um rastreador de backlog criado para ajudar você a administrar sua biblioteca de jogos, que só cresce.",
+        "Bem-vindo ao Game9K! Ficamos felizes com sua presença. No fundo, o Game9K é uma lista de tarefas de jogos \"que valem a pena\" criada para ajudar você a administrar sua biblioteca de jogos, que só cresce.",
     "about.missionP2":
         "Sabemos como é fácil acumular uma lista de jogos que você planeja “jogar algum dia” e depois sentir que é demais. O Game9K simplifica o processo, permitindo organizar, priorizar e gerenciar seus jogos em um só lugar.",
     "about.communityTitle":
@@ -11137,11 +11169,11 @@ const pt: Catalogue = {
     "err.reviewsLoadFailed":
         "Não foi possível carregar as avaliações. Tenta novamente mais tarde.",
     "meta.title":
-        "Game9K — o teu gestor de backlog de jogos",
+        "Game9K — a sua lista de tarefas de jogos \"que valem a pena\"",
     "meta.description":
-        "O Game9K ajuda-te a acompanhar a tua biblioteca de videojogos sempre a crescer: marca o que jogaste, o que estás a jogar, o que abandonaste ou o que planeias jogar, e compara preços antes de comprar.",
+        "O Game9K transforma a tua biblioteca de jogos numa lista de tarefas de jogos \"que valem a pena\": marca Não iniciado, Jogando, Concluído ou Em pausa, decide que jogo jogar primeiro e compara preços antes de comprar.",
     "meta.keywordBacklog":
-        "backlog de jogos",
+        "lista de tarefas de jogos",
     "meta.keywordVideoGames":
         "videojogos",
     "meta.keywordTracker":
@@ -11157,13 +11189,13 @@ const pt: Catalogue = {
     "play.title":
         "Arcade para jogar na hora",
     "play.subtitle":
-        "{count} jogos gratuitos de navegador, sem instalar. Um segundo catálogo: você também pode adicioná-los ao seu backlog e avaliá-los como qualquer jogo do IGDB.",
+        "{count} jogos gratuitos de navegador, sem instalar. Um segundo catálogo: você também pode adicioná-los à sua lista de jogos \"que valem a pena\" e avaliá-los como qualquer jogo do IGDB.",
     "play.nav":
         "Jogar",
     "play.sourceArcade":
-        "Fonte: Game9K — jogos incorporados que também podem ser salvos e avaliados",
+        "Fonte: Game9K — jogos incorporados que também podem ser salvos na sua lista e avaliados",
     "play.sourceIgdb":
-        "Fonte: IGDB — jogos que você acompanha no seu backlog",
+        "Fonte: IGDB — jogos que você acompanha na sua lista",
     "play.searchPlaceholder":
         "Buscar jogos instantâneos...",
     "play.noResults":
@@ -11296,13 +11328,13 @@ const ru: Catalogue = {
     "games.none":
         "Игры не найдены",
     "intro.subtitle":
-        "Ваш идеальный помощник для управления игровой библиотекой. Организуйте, отслеживайте и открывайте новое — всё в одном месте!",
+        "**Список дел из игр, «в которые стоит сыграть»**: те, что у вас уже есть или которые вы планируете, но ещё не успели начать или пройти. Помогает **вести личную библиотеку** и решать, какую игру пройти первой, а какую — потом, чтобы не растеряться и ничего не упустить. Обычно нужен **до или во время** игры (следите за прогрессом: Не начато, Прохожу, Пройдено, На паузе).",
     "intro.joinGamers":
         "Присоединяйтесь к тысячам игроков",
     "intro.openBacklog":
-        "Открыть мой бэклог",
+        "Открыть мой список дел",
     "intro.f1Title":
-        "Управляйте своим списком",
+        "Список игр, «в которые стоит сыграть»",
     "intro.f1Text":
         "Легко организуйте постоянно растущую коллекцию игр",
     "intro.f2Title":
@@ -11360,9 +11392,9 @@ const ru: Catalogue = {
     "status.playing":
         "Прохожу",
     "status.dropped":
-        "Брошено",
+        "На паузе",
     "status.planToPlay":
-        "Планирую пройти",
+        "Не начато",
     "status.set":
         "Отметить как",
     "status.remove":
@@ -11532,7 +11564,7 @@ const ru: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "Социальные функции и система друзей",
     "roadmap.item.3.0.0.features.2":
-        "Экспорт списка игр",
+        "Экспорт списка игр, «в которые стоит сыграть»",
     "roadmap.item.3.0.0.features.3":
         "Система собственных достижений",
     "roadmap.item.3.0.0.features.4":
@@ -11543,6 +11575,10 @@ const ru: Catalogue = {
         "Система собственных тегов",
     "roadmap.item.3.0.0.features.7":
         "Рекомендации игр по вашим предпочтениям",
+    "roadmap.item.3.0.0.features.8":
+        "Система XP/HP и ежедневных серий (геймификация)",
+    "roadmap.item.3.0.0.features.9":
+        "Семейный уголок: родительский просмотр рядом с прогрессом игрока",
     "roadmap.item.3.0.0.improvements.1":
         "Более персональная панель пользователя",
     "roadmap.item.3.0.0.improvements.2":
@@ -11578,7 +11614,7 @@ const ru: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "Страница плана развития платформы",
     "roadmap.item.2.0.0.improvements.1":
-        "Упрощённый список игр: всего 4 статуса",
+        "Упрощённая система списка дел: всего 4 статуса",
     "roadmap.item.2.0.0.improvements.2":
         "Более быстрый выбор статуса игры",
     "roadmap.item.2.0.0.improvements.3":
@@ -11730,7 +11766,7 @@ const ru: Catalogue = {
     "about.missionTitle":
         "🎯 Наша миссия",
     "about.missionP1":
-        "Добро пожаловать в Game9K! Мы рады видеть вас здесь. По сути, Game9K — это трекер отложенных игр, созданный помочь вам управлять постоянно растущей библиотекой видеоигр.",
+        "Добро пожаловать в Game9K! Мы рады видеть вас здесь. По сути, Game9K — это список дел из игр, «в которые стоит сыграть», созданный помочь вам управлять постоянно растущей библиотекой видеоигр.",
     "about.missionP2":
         "Мы понимаем, как легко накопить список игр, которые вы планируете «когда-нибудь пройти», а потом понять, что он подавляет. Game9K упрощает процесс: вы можете упорядочивать, расставлять приоритеты и управлять играми в одном месте.",
     "about.communityTitle":
@@ -12534,11 +12570,11 @@ const ru: Catalogue = {
     "err.reviewsLoadFailed":
         "Не удалось загрузить отзывы. Повторите попытку позже.",
     "meta.title":
-        "Game9K — трекер вашего игрового бэклога",
+        "Game9K — список игр, «в которые стоит сыграть»",
     "meta.description":
-        "Game9K помогает вести растущую библиотеку игр: отмечайте пройденные, текущие, заброшенные и запланированные игры и сравнивайте цены перед покупкой.",
+        "Game9K превращает вашу игровую библиотеку в список дел из игр, «в которые стоит сыграть»: отмечайте Не начато, Прохожу, Пройдено или На паузе, решайте, что пройти первым, и сравнивайте цены до покупки.",
     "meta.keywordBacklog":
-        "игровой бэклог",
+        "список дел из игр",
     "meta.keywordVideoGames":
         "видеоигры",
     "meta.keywordTracker":
@@ -12554,13 +12590,13 @@ const ru: Catalogue = {
     "play.title":
         "Аркада для мгновенной игры",
     "play.subtitle":
-        "{count} бесплатных браузерных игр без установки. Это второй каталог — их тоже можно добавить в свой список и оценить, как любую игру из IGDB.",
+        "{count} бесплатных браузерных игр без установки. Это второй каталог — их тоже можно добавить в список игр, «в которые стоит сыграть», и оценить, как любую игру из IGDB.",
     "play.nav":
         "Играть",
     "play.sourceArcade":
-        "Источник: Game9K — встроенные игры, их тоже можно добавить в список и оценить",
+        "Источник: Game9K — встроенные игры, их тоже можно добавить в список дел и оценить",
     "play.sourceIgdb":
-        "Источник: IGDB — игры, которые вы ведёте в своём списке",
+        "Источник: IGDB — игры, которые вы ведёте в своём списке дел",
     "play.searchPlaceholder":
         "Поиск игр для мгновенной игры...",
     "play.noResults":
@@ -12693,13 +12729,13 @@ const ja: Catalogue = {
     "games.none":
         "ゲームが見つかりません",
     "intro.subtitle":
-        "ゲームライブラリ管理のための最高の相棒。整理・追跡・発見をすべて一か所で！",
+        "**「プレイする価値あり」なゲームの to-do リスト**。すでに持っている、またはプレイ予定だけど、まだ始める時間もクリアする時間もないゲームをまとめます。**個人のライブラリを管理**し、どのゲームを先に、どれを後にプレイするかを決められるので、圧倒されたり見落としたりしません。**プレイ前やプレイ中**に使うのがおすすめ（進捗を記録：未着手、プレイ中、クリア済み、一時停止）。",
     "intro.joinGamers":
         "数千人のゲーマーに参加しましょう",
     "intro.openBacklog":
-        "マイライブラリを開く",
+        "マイ to-do リストを開く",
     "intro.f1Title":
-        "バックログを管理",
+        "「プレイする価値あり」ゲームの to-do リスト",
     "intro.f1Text":
         "増え続けるゲームコレクションを簡単に整理",
     "intro.f2Title":
@@ -12753,13 +12789,13 @@ const ja: Catalogue = {
     "signIn.featureShare":
         "ゲームの歩みを共有",
     "status.played":
-        "プレイ済み",
+        "クリア済み",
     "status.playing":
         "プレイ中",
     "status.dropped":
-        "中断",
+        "一時停止",
     "status.planToPlay":
-        "プレイ予定",
+        "未着手",
     "status.set":
         "次に設定：",
     "status.remove":
@@ -12929,7 +12965,7 @@ const ja: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "ソーシャル機能とフレンドシステム",
     "roadmap.item.3.0.0.features.2":
-        "バックログのエクスポート",
+        "「プレイする価値あり」ゲームの to-do リストをエクスポート",
     "roadmap.item.3.0.0.features.3":
         "カスタム実績システム",
     "roadmap.item.3.0.0.features.4":
@@ -12940,6 +12976,10 @@ const ja: Catalogue = {
         "カスタムタグシステム",
     "roadmap.item.3.0.0.features.7":
         "好みに合わせたゲームのおすすめ",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP と連続記録のシステム（ゲーミフィケーション）",
+    "roadmap.item.3.0.0.features.9":
+        "ファミリーコーナー：プレイヤーの進捗を保護者が見守るビュー",
     "roadmap.item.3.0.0.improvements.1":
         "よりパーソナルなユーザーダッシュボード",
     "roadmap.item.3.0.0.improvements.2":
@@ -12975,7 +13015,7 @@ const ja: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "進化を追える新しいロードマップページ",
     "roadmap.item.2.0.0.improvements.1":
-        "バックログを簡素化し 4 つの状態のみに",
+        "to-do リストを簡素化し 4 つの状態のみに",
     "roadmap.item.2.0.0.improvements.2":
         "ゲームの状態をより少ない手順で選択",
     "roadmap.item.2.0.0.improvements.3":
@@ -13127,7 +13167,7 @@ const ja: Catalogue = {
     "about.missionTitle":
         "🎯 私たちの使命",
     "about.missionP1":
-        "Game9K へようこそ！お越しいただき嬉しく思います。Game9K は本質的に、増え続けるビデオゲームのライブラリを管理するための積みゲートラッカーです。",
+        "Game9K へようこそ！お越しいただき嬉しく思います。Game9K は本質的に「プレイする価値あり」ゲームの to-do リストで、増え続けるビデオゲームのライブラリを管理するためのツールです。",
     "about.missionP2":
         "「いつかやろう」と思ってゲームを積んでいき、気づけば手に負えなくなる——その大変さはよく分かっています。Game9K はその流れをシンプルにし、一か所で整理・優先順位づけ・管理ができるようにします。",
     "about.communityTitle":
@@ -13931,11 +13971,11 @@ const ja: Catalogue = {
     "err.reviewsLoadFailed":
         "レビューを読み込めませんでした。しばらくしてからもう一度お試しください。",
     "meta.title":
-        "Game9K — ゲームバックログ管理ツール",
+        "Game9K — 「プレイする価値あり」ゲームの to-do リスト",
     "meta.description":
-        "Game9K は、増え続けるゲームライブラリの管理を助けます。プレイ済み・プレイ中・中断・プレイ予定を記録し、購入前に価格を比較できます。",
+        "Game9K はあなたのゲームライブラリを「プレイする価値あり」ゲームの to-do リストに変えます。未着手・プレイ中・クリア済み・一時停止で記録し、どれを先にプレイするか決めて、購入前に価格を比較できます。",
     "meta.keywordBacklog":
-        "ゲームバックログ",
+        "ゲーム to-do リスト",
     "meta.keywordVideoGames":
         "テレビゲーム",
     "meta.keywordTracker":
@@ -13951,13 +13991,13 @@ const ja: Catalogue = {
     "play.title":
         "すぐ遊べるアーケード",
     "play.subtitle":
-        "インストール不要の無料ブラウザゲーム {count} 本。2 つ目のカタログですが、IGDB のゲームと同じようにバックログに追加し、レビューできます。",
+        "インストール不要の無料ブラウザゲーム {count} 本。2 つ目のカタログですが、IGDB のゲームと同じように「プレイする価値あり」ゲームの to-do リストに追加し、レビューできます。",
     "play.nav":
         "遊ぶ",
     "play.sourceArcade":
-        "提供元：Game9K — 埋め込みゲームですが、バックログ追加とレビューができます",
+        "提供元：Game9K — 埋め込みゲームですが、to-do リスト追加とレビューができます",
     "play.sourceIgdb":
-        "提供元：IGDB — バックログで管理しているゲーム",
+        "提供元：IGDB — to-do リストで管理しているゲーム",
     "play.searchPlaceholder":
         "即玩ゲームを検索...",
     "play.noResults":
@@ -14090,13 +14130,13 @@ const ko: Catalogue = {
     "games.none":
         "게임을 찾을 수 없습니다",
     "intro.subtitle":
-        "게임 라이브러리 관리를 위한 최고의 파트너. 정리하고 추적하고 발견하세요 — 모두 한곳에서!",
+        "**이미 보유하고 있거나 플레이할 예정이지만 아직 시작하거나 끝낼 시간이 없는 \"해 볼 만한\" 게임의 to-do 리스트**입니다. **개인 라이브러리를 관리**하고 어떤 게임을 먼저, 어떤 게임을 나중에 할지 정할 수 있어 부담스럽지 않고 놓치는 게임도 없습니다. 주로 **플레이 전이나 플레이 중**에 사용합니다(진행 상황 추적: 시작 전, 플레이 중, 완료, 일시정지).",
     "intro.joinGamers":
         "수천 명의 게이머와 함께하세요",
     "intro.openBacklog":
-        "내 라이브러리 열기",
+        "내 to-do 리스트 열기",
     "intro.f1Title":
-        "백로그 관리",
+        "\"해 볼 만한\" 게임 to-do 리스트",
     "intro.f1Text":
         "계속 늘어나는 게임 컬렉션을 손쉽게 정리하세요",
     "intro.f2Title":
@@ -14150,13 +14190,13 @@ const ko: Catalogue = {
     "signIn.featureShare":
         "게임 여정 공유",
     "status.played":
-        "플레이함",
+        "완료",
     "status.playing":
         "플레이 중",
     "status.dropped":
-        "중단함",
+        "일시정지",
     "status.planToPlay":
-        "플레이 예정",
+        "시작 전",
     "status.set":
         "다음으로 설정:",
     "status.remove":
@@ -14326,7 +14366,7 @@ const ko: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "소셜 기능과 친구 시스템",
     "roadmap.item.3.0.0.features.2":
-        "백로그 내보내기",
+        "\"해 볼 만한\" 게임 to-do 리스트 내보내기",
     "roadmap.item.3.0.0.features.3":
         "사용자 지정 업적 시스템",
     "roadmap.item.3.0.0.features.4":
@@ -14337,6 +14377,10 @@ const ko: Catalogue = {
         "사용자 지정 태그 시스템",
     "roadmap.item.3.0.0.features.7":
         "취향에 맞춘 게임 추천",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP 및 연속 기록 시스템(게이미피케이션)",
+    "roadmap.item.3.0.0.features.9":
+        "패밀리 코너: 플레이어 진행 상황을 함께 보는 보호자 뷰",
     "roadmap.item.3.0.0.improvements.1":
         "더 개인화된 사용자 대시보드",
     "roadmap.item.3.0.0.improvements.2":
@@ -14372,7 +14416,7 @@ const ko: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "발전 과정을 볼 수 있는 새 로드맵 페이지",
     "roadmap.item.2.0.0.improvements.1":
-        "백로그를 4개 상태로 단순화",
+        "to-do 리스트를 4개 상태로 단순화",
     "roadmap.item.2.0.0.improvements.2":
         "게임 상태를 더 적은 단계로 선택",
     "roadmap.item.2.0.0.improvements.3":
@@ -14524,7 +14568,7 @@ const ko: Catalogue = {
     "about.missionTitle":
         "🎯 우리의 사명",
     "about.missionP1":
-        "Game9K에 오신 것을 환영합니다! 이 자리에 계셔서 기쁩니다. 본질적으로 Game9K는 계속 늘어나는 비디오 게임 라이브러리를 관리하도록 돕는 백로그 트래커입니다.",
+        "Game9K에 오신 것을 환영합니다! 이 자리에 계셔서 기쁩니다. 본질적으로 Game9K는 \"해 볼 만한\" 게임 to-do 리스트로, 계속 늘어나는 비디오 게임 라이브러리를 관리하도록 돕습니다.",
     "about.missionP2":
         "“언젠가 하지” 하며 게임 목록을 쌓아두다가 어느새 벅차지는 경험, 잘 압니다. Game9K는 그 과정을 단순하게 만들어 한곳에서 정리하고 우선순위를 정하고 관리할 수 있게 합니다.",
     "about.communityTitle":
@@ -15328,11 +15372,11 @@ const ko: Catalogue = {
     "err.reviewsLoadFailed":
         "리뷰를 불러오지 못했습니다. 나중에 다시 시도하세요.",
     "meta.title":
-        "Game9K — 게임 백로그 트래커",
+        "Game9K — \"해 볼 만한\" 게임 to-do 리스트",
     "meta.description":
-        "Game9K는 계속 늘어나는 게임 라이브러리를 관리해 줍니다. 플레이함, 플레이 중, 중단, 플레이 예정을 기록하고 구매 전에 가격을 비교하세요.",
+        "Game9K는 게임 라이브러리를 \"해 볼 만한\" 게임 to-do 리스트로 바꿔 줍니다. 시작 전, 플레이 중, 완료, 일시정지로 표시하고 무엇을 먼저 할지 정하며, 구매 전에 가격을 비교하세요.",
     "meta.keywordBacklog":
-        "게임 백로그",
+        "게임 to-do 리스트",
     "meta.keywordVideoGames":
         "비디오 게임",
     "meta.keywordTracker":
@@ -15348,13 +15392,13 @@ const ko: Catalogue = {
     "play.title":
         "바로 플레이 아케이드",
     "play.subtitle":
-        "설치 없이 즐기는 무료 브라우저 게임 {count}개. 두 번째 카탈로그이지만 IGDB 게임처럼 백로그에 추가하고 리뷰할 수 있습니다.",
+        "설치 없이 즐기는 무료 브라우저 게임 {count}개. 두 번째 카탈로그이지만 IGDB 게임처럼 \"해 볼 만한\" 게임 to-do 리스트에 추가하고 리뷰할 수 있습니다.",
     "play.nav":
         "플레이",
     "play.sourceArcade":
-        "출처: Game9K — 임베드 게임이지만 백로그 추가와 리뷰가 가능합니다",
+        "출처: Game9K — 임베드 게임이지만 to-do 리스트 추가와 리뷰가 가능합니다",
     "play.sourceIgdb":
-        "출처: IGDB — 백로그에서 관리하는 게임",
+        "출처: IGDB — to-do 리스트에서 관리하는 게임",
     "play.searchPlaceholder":
         "바로 플레이 게임 검색...",
     "play.noResults":
@@ -15487,13 +15531,13 @@ const it: Catalogue = {
     "games.none":
         "Nessun gioco trovato",
     "intro.subtitle":
-        "Il tuo compagno ideale per gestire la tua libreria di giochi. Organizza, monitora e scopri — tutto in un unico posto!",
+        "**Una to-do list di giochi \"che meritano\"**: quelli che possiedi già o che intendi giocare ma non hai ancora avuto tempo di iniziare o finire. Ti aiuta a **gestire la tua libreria personale** e a decidere quale gioco fare prima e quale dopo, per non sentirti sopraffatto e non perdere nulla. Si usa soprattutto **prima o durante** il gioco (monitora i progressi: Non iniziato, In corso, Completato, In pausa).",
     "intro.joinGamers":
         "Unisciti a migliaia di giocatori",
     "intro.openBacklog":
-        "Apri la mia libreria",
+        "Apri la mia to-do list",
     "intro.f1Title":
-        "Gestisci il tuo backlog",
+        "La tua to-do list di giochi \"che meritano\"",
     "intro.f1Text":
         "Organizza facilmente la tua collezione di giochi sempre più ampia",
     "intro.f2Title":
@@ -15547,13 +15591,13 @@ const it: Catalogue = {
     "signIn.featureShare":
         "Condividi il tuo percorso di gioco",
     "status.played":
-        "Giocato",
+        "Completato",
     "status.playing":
         "In corso",
     "status.dropped":
-        "Abbandonato",
+        "In pausa",
     "status.planToPlay":
-        "Da giocare",
+        "Non iniziato",
     "status.set":
         "Imposta come",
     "status.remove":
@@ -15723,7 +15767,7 @@ const it: Catalogue = {
     "roadmap.item.3.0.0.features.1":
         "Funzioni social e sistema di amici",
     "roadmap.item.3.0.0.features.2":
-        "Esportazione del backlog",
+        "Esportazione della to-do list di giochi \"che meritano\"",
     "roadmap.item.3.0.0.features.3":
         "Sistema di obiettivi personalizzati",
     "roadmap.item.3.0.0.features.4":
@@ -15734,6 +15778,10 @@ const it: Catalogue = {
         "Sistema di etichette personalizzate",
     "roadmap.item.3.0.0.features.7":
         "Consigli basati sui tuoi gusti",
+    "roadmap.item.3.0.0.features.8":
+        "Sistema XP/HP e serie giornaliera (gamification)",
+    "roadmap.item.3.0.0.features.9":
+        "Angolo famiglia: vista per i genitori accanto ai progressi del giocatore",
     "roadmap.item.3.0.0.improvements.1":
         "Pannello utente con dati più personalizzati",
     "roadmap.item.3.0.0.improvements.2":
@@ -15769,7 +15817,7 @@ const it: Catalogue = {
     "roadmap.item.2.0.0.features.12":
         "Nuova pagina della roadmap per seguire l'evoluzione",
     "roadmap.item.2.0.0.improvements.1":
-        "Backlog semplificato, solo 4 stati",
+        "To-do list semplificata, solo 4 stati",
     "roadmap.item.2.0.0.improvements.2":
         "Scelta dello stato più rapida",
     "roadmap.item.2.0.0.improvements.3":
@@ -15921,7 +15969,7 @@ const it: Catalogue = {
     "about.missionTitle":
         "🎯 La nostra missione",
     "about.missionP1":
-        "Benvenuto in Game9K! Siamo felici di averti qui. In sostanza, Game9K è un tracker per i giochi in arretrato, pensato per aiutarti a gestire la tua libreria di videogiochi in continua crescita.",
+        "Benvenuto in Game9K! Siamo felici di averti qui. In sostanza, Game9K è una to-do list di giochi \"che meritano\", pensata per aiutarti a gestire la tua libreria di videogiochi in continua crescita.",
     "about.missionP2":
         "Sappiamo quanto sia facile accumulare una lista di giochi che intendi “giocare un giorno” e poi sentirsi sopraffatti. Game9K semplifica il processo, permettendoti di organizzare, dare priorità e gestire i tuoi giochi in un unico posto.",
     "about.communityTitle":
@@ -16725,11 +16773,11 @@ const it: Catalogue = {
     "err.reviewsLoadFailed":
         "Impossibile caricare le recensioni. Riprova più tardi.",
     "meta.title":
-        "Game9K — il tuo gestore di backlog dei giochi",
+        "Game9K — la tua to-do list di giochi \"che meritano\"",
     "meta.description":
-        "Game9K ti aiuta a tenere traccia della tua libreria di videogiochi in crescita: segna i giochi giocati, in corso, abbandonati o in programma, e confronta i prezzi prima di acquistare.",
+        "Game9K trasforma la tua libreria di giochi in una to-do list di giochi \"che meritano\": segna Non iniziato, In corso, Completato o In pausa, decidi quale giocare prima e confronta i prezzi prima di acquistare.",
     "meta.keywordBacklog":
-        "backlog dei giochi",
+        "to-do list di giochi",
     "meta.keywordVideoGames":
         "videogiochi",
     "meta.keywordTracker":
@@ -16745,13 +16793,13 @@ const it: Catalogue = {
     "play.title":
         "Arcade da giocare subito",
     "play.subtitle":
-        "{count} giochi browser gratuiti, senza installazione. Un secondo catalogo: puoi comunque aggiungerli al tuo backlog e recensirli come un gioco IGDB.",
+        "{count} giochi browser gratuiti, senza installazione. Un secondo catalogo: puoi comunque aggiungerli alla tua to-do list di giochi \"che meritano\" e recensirli come un gioco IGDB.",
     "play.nav":
         "Gioca",
     "play.sourceArcade":
-        "Fonte: Game9K — giochi incorporati, anche loro aggiungibili al backlog e recensibili",
+        "Fonte: Game9K — giochi incorporati, anche loro aggiungibili alla to-do list e recensibili",
     "play.sourceIgdb":
-        "Fonte: IGDB — giochi che segui nel tuo backlog",
+        "Fonte: IGDB — giochi che segui nella tua to-do list",
     "play.searchPlaceholder":
         "Cerca giochi istantanei...",
     "play.noResults":

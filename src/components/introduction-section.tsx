@@ -6,6 +6,25 @@ import { Logo } from "./svg/logo";
 import { useLanguage } from "@/src/context/languageContext";
 import { useUser } from "@/src/context/userContext";
 
+
+/**
+ * Split a catalogue string on its **emphasis** markers.
+ *
+ * Odd indices are the emphasised runs; even ones are plain text. An unmatched
+ * trailing marker is kept as literal text rather than swallowed, so a typo in
+ * one translation shows up instead of silently bolding the rest of the line.
+ */
+function emphasis(text: string): { text: string; bold: boolean }[] {
+  const parts = text.split('**');
+  const runs = parts.map((part, index) => ({ text: part, bold: index % 2 === 1 }));
+  if (parts.length % 2 === 0) {
+    // Unbalanced markers: render the whole string as plain text rather than
+    // guessing where the emphasis was meant to end.
+    return [{ text, bold: false }];
+  }
+  return runs.filter((run) => run.text !== '');
+}
+
 /**
  * IntroductionSection component - Landing page hero section
  * Displays the main value proposition and features of the Game9K platform
@@ -82,9 +101,20 @@ export default function IntroductionSection() {
               second copy of the wordmark on screen. */}
           <h1 className="sr-only">{t('home.title')}</h1>
 
-          {/* Value proposition subtitle */}
+          {/* Value proposition subtitle: the "đáng chơi" to-do list definition.
+              The catalogue marks emphasis with **pairs**; we split on them and
+              wrap the inner runs in <strong>. No HTML is injected, so a
+              translation can never smuggle markup into the page. */}
           <p className="text-xl lg:text-2xl text-color_text_sec mb-8 max-w-4xl mx-auto leading-relaxed">
-            {t('intro.subtitle')}
+            {emphasis(t('intro.subtitle')).map((run, index) =>
+              run.bold ? (
+                <strong key={index} className="font-semibold text-color_text">
+                  {run.text}
+                </strong>
+              ) : (
+                <span key={index}>{run.text}</span>
+              )
+            )}
           </p>
           
           {/* Call-to-action buttons and social proof */}
