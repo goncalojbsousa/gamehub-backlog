@@ -1,9 +1,8 @@
 'use server'
 
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import slugify from 'slugify';
 
-const prisma = new PrismaClient();
 
 export async function generateUniqueUsername(name: string) {
     const baseUsername = slugify(name, { lower: true });

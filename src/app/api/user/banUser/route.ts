@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/src/lib/auth/authConfig';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
 // Initialize Prisma client for database operations
-const prisma = new PrismaClient();
 
 /**
  * Input validation schema for user banning
@@ -117,8 +116,5 @@ export async function POST(request: Request) {
     // Handle unexpected errors
     console.error('Error banning user:', error);
     return NextResponse.json({ success: false, error: 'Internal server error', code: ERROR_KEYS.GENERIC }, { status: 500 });
-  } finally {
-    // Ensure database connection is properly closed
-    await prisma.$disconnect();
   }
 } 

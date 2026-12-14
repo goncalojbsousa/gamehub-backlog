@@ -6,7 +6,7 @@ import SteamProvider from "authjs-steam-provider";
 import { clearStaleTokens } from "@/src/lib/auth/clearStaleTokenServerAction";
 import { setName } from "@/src/lib/auth/setNameServerAction";
 import { PrismaAdapter } from "@auth/prisma-adapter"
-import { PrismaClient } from "@prisma/client"
+import { prisma } from '@/src/lib/prisma';
 import { generateUniqueUsername } from "./generateUniqueUsernameServerAction";
 // Shared with the sign-in page through providerStatus, so the buttons and the
 // registered providers are decided by exactly one predicate.
@@ -32,7 +32,6 @@ declare module "next-auth" {
 }
 
 // Initialize Prisma client for database operations
-const prisma = new PrismaClient()
 
 /**
  * Steam needs a valid Steam Web API key: the provider uses it to call

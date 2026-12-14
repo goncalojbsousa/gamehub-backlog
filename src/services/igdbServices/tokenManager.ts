@@ -1,8 +1,7 @@
 'use server'
 
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 // Small safety window (seconds) to refresh a bit before actual expiry
 const EXPIRY_SKEW_SECONDS = 60;

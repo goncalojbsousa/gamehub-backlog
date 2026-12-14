@@ -1,11 +1,10 @@
 'use server'
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { cookies } from 'next/headers';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 
-const prisma = new PrismaClient();
 
 export async function POST() {
   const cookieStore = await cookies();
@@ -66,7 +65,5 @@ export async function POST() {
   } catch (error) {
     console.error('Error completing Steam link:', error);
     return NextResponse.json({ message: 'Failed to complete Steam link' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

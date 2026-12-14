@@ -1,10 +1,9 @@
 'use server';
 
 import { auth } from '@/src/lib/auth/authConfig';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 
-const prisma = new PrismaClient();
 
 const banUserSchema = z.object({
   userId: z.string().uuid(),
@@ -77,7 +76,5 @@ export async function banUser(userId: string, reason: string) {
     
     console.error('Error banning user:', error);
     return { success: false, error: 'Internal server error' };
-  } finally {
-    await prisma.$disconnect();
   }
 } 

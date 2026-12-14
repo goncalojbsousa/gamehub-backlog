@@ -1,7 +1,7 @@
 'use server';
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { getUserRole } from '@/src/lib/auth/getUserRoleServerAction';
@@ -10,7 +10,6 @@ import { auth } from '@/src/lib/auth/authConfig';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 
-const prisma = new PrismaClient();
 
 export async function DELETE(request: Request) {
   try {
@@ -135,7 +134,5 @@ export async function DELETE(request: Request) {
     }
     
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 } 

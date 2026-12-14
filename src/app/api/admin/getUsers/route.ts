@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 
 // Initialize Prisma client for database operations
-const prisma = new PrismaClient();
 
 /**
  * GET endpoint for retrieving all users (Admin only)

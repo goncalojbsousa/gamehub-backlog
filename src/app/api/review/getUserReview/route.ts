@@ -1,12 +1,11 @@
 'use server';
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   try {
@@ -48,7 +47,5 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error('Error fetching user review:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 } 

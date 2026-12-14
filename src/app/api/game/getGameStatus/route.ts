@@ -47,7 +47,5 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error('Error fetching user game status:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

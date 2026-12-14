@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 
-const prisma = new PrismaClient();
 
 export async function POST(request: Request) {
   try {

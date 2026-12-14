@@ -1,9 +1,8 @@
 'use server';
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   // EXTRACT USERNAME FROM URL PARAMETERS
@@ -53,7 +52,5 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error('Error fetching user game status:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

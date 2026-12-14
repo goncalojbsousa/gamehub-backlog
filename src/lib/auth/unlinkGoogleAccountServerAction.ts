@@ -1,9 +1,8 @@
 'use server'
 
 import { auth } from "@/src/lib/auth/authConfig";
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient()
 
 export const unlinkGoogleAccount = async () => {
     const session = await auth();
@@ -31,7 +30,5 @@ export const unlinkGoogleAccount = async () => {
     } catch (error) {
         console.error("Failed to unlink google account", error);
         throw error;
-    } finally {
-        await prisma.$disconnect();
     }
 }

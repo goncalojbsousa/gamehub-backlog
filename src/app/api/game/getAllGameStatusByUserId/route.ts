@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { z } from 'zod';
@@ -7,7 +7,6 @@ import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds'
 import { getPlayComboGame } from '@/src/data/playcombo-games';
 import { cardImageUrl } from '@/src/data/playcombo';
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
     // GET CLIENT IP

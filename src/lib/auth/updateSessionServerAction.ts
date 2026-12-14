@@ -1,9 +1,8 @@
 'use server'
 
 import { auth } from "@/src/lib/auth/authConfig";
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export const updateSession = async () => {
     const session = await auth();
@@ -35,7 +34,5 @@ export const updateSession = async () => {
     } catch (error) {
         console.error('Error updating session:', error);
         return false;
-    } finally {
-        await prisma.$disconnect();
     }
 };

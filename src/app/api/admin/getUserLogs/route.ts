@@ -5,9 +5,8 @@ import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { redirect } from 'next/navigation';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { getUserLogs } from '@/src/utils/userLogger';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   // CHECK IS AUTHENTICATED
@@ -64,8 +63,6 @@ export async function GET(request: Request) {
     return NextResponse.json({ 
       message: 'Failed to fetch user logs' 
     }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }
 
