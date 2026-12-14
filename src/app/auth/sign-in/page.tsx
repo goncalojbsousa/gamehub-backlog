@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { SignInPage } from "@/src/app/auth/sign-in/signin";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
 import { getProviderAvailability } from "@/src/lib/auth/providerStatus";
+import { safeReturnPath } from "@/src/lib/auth/safeReturnPath";
 
 /**
  * Sign-in route.
@@ -11,14 +12,22 @@ import { getProviderAvailability } from "@/src/lib/auth/providerStatus";
  * what produced `?error=Configuration` when Discord credentials were missing),
  * and the credentials themselves must never reach the client bundle.
  */
-const SignIn: React.FC = async () => {
+interface SignInProps {
+    searchParams: Promise<{ callbackUrl?: string }>;
+}
+
+const SignIn: React.FC<SignInProps> = async ({ searchParams }) => {
+    const params = await searchParams;
+    const callbackUrl = safeReturnPath(params?.callbackUrl);
 
     const isAuthenticated = await checkIsAuthenticated();
 
     if (isAuthenticated) {
-        redirect('/');
+        // Already signed in: honour the return path too (a QR invite opened
+        // while a session exists should still land on /gamification).
+        redirect(callbackUrl);
     } else {
-        return <SignInPage providers={getProviderAvailability()} />;
+        return <SignInPage providers={getProviderAvailability()} callbackUrl={callbackUrl} />;
     }
 };
 

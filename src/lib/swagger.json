@@ -3914,7 +3914,8 @@
           {
             "sessionCookie": []
           }
-        ]
+        ],
+        "description": "Creates a one-use 24h invite code and returns the raw code once (only its SHA-256 hash is stored). Sharing it: the page renders a QR encoding `<origin>/gamification?invite=<code>`, and the accept box has a camera scanner; the code is never placed in analytics or logs."
       }
     },
     "/api/gamification/family/accept": {

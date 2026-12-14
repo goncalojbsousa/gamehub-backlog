@@ -16,7 +16,10 @@ export function middleware(request: NextRequest) {
   response.headers.set('X-Frame-Options', 'DENY'); // Prevents clickjacking attacks
   response.headers.set('X-Content-Type-Options', 'nosniff'); // Prevents MIME type sniffing
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin'); // Controls referrer information
-  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'); // Restricts browser features
+  // Camera is allowed for this origin only: the family-corner QR scanner uses
+  // `getUserMedia({ video })` from /gamification. Microphone and geolocation
+  // stay disabled everywhere.
+  response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()'); // Restricts browser features
   
   // Apply additional security measures for admin routes
   // Admin routes require extra protection due to sensitive operations
