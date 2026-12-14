@@ -55,6 +55,13 @@ import type { LocaleCode } from './locales';
  * Keys are typed from the Vietnamese entry so every locale is forced to define
  * the full set - a missing key becomes a compile error, not a silent fallback.
  */
+export type TranslationKey = keyof typeof vi;
+
+type Catalogue = Record<TranslationKey, string>;
+
+// Keyed from the Vietnamese entry first so the Catalogue type below can
+// constrain every other locale: a missing or extra key is a compile error,
+// which is what keeps 12 languages honest without a runtime diff.
 const vi = {
     "nav.home":
         "Trang chủ",
@@ -332,6 +339,204 @@ const vi = {
         "Sửa lỗi",
     "roadmap.contribute":
         "Muốn đóng góp cho Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Tính năng tương lai",
+    "roadmap.item.3.0.0.description":
+        "Các tính năng dự kiến cho phiên bản lớn tiếp theo.",
+    "roadmap.item.3.0.0.features.1":
+        "Tính năng xã hội và hệ thống bạn bè",
+    "roadmap.item.3.0.0.features.2":
+        "Xuất backlog ra tệp",
+    "roadmap.item.3.0.0.features.3":
+        "Hệ thống thành tựu tuỳ chỉnh",
+    "roadmap.item.3.0.0.features.4":
+        "Tích hợp thêm nhiều nền tảng game",
+    "roadmap.item.3.0.0.features.5":
+        "Phân tích và thống kê game nâng cao",
+    "roadmap.item.3.0.0.features.6":
+        "Hệ thống thẻ tuỳ chỉnh",
+    "roadmap.item.3.0.0.features.7":
+        "Gợi ý game dựa trên sở thích",
+    "roadmap.item.3.0.0.improvements.1":
+        "Bảng điều khiển cá nhân hoá sâu hơn",
+    "roadmap.item.3.0.0.improvements.2":
+        "Trải nghiệm trên điện thoại tốt hơn",
+    "roadmap.item.3.0.0.improvements.3":
+        "Bộ lọc và tìm kiếm nâng cao",
+    "roadmap.item.2.0.0.title":
+        "Đại tu toàn bộ nền tảng",
+    "roadmap.item.2.0.0.description":
+        "Thiết kế lại toàn diện và mở rộng tính năng, kèm hệ thống quản lý người dùng và đánh giá hoàn chỉnh.",
+    "roadmap.item.2.0.0.features.1":
+        "Thiết kế lại toàn bộ với giao diện hiện đại",
+    "roadmap.item.2.0.0.features.2":
+        "Hệ thống đánh giá nâng cao với nội dung và điểm 1-5 sao",
+    "roadmap.item.2.0.0.features.3":
+        "Bảng quản trị đầy đủ",
+    "roadmap.item.2.0.0.features.4":
+        "Hệ thống báo cáo người dùng và đánh giá",
+    "roadmap.item.2.0.0.features.5":
+        "Thêm phương thức đăng nhập Discord và Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Trang cá nhân có tiểu sử và cài đặt riêng tư",
+    "roadmap.item.2.0.0.features.7":
+        "Lựa chọn trang cá nhân công khai hoặc riêng tư",
+    "roadmap.item.2.0.0.features.8":
+        "Lịch sử đánh giá hiển thị trên trang cá nhân",
+    "roadmap.item.2.0.0.features.9":
+        "Hệ thống phiếu xử lý báo cáo cho quản trị viên",
+    "roadmap.item.2.0.0.features.10":
+        "Hệ thống cấm và tạm ngưng người dùng",
+    "roadmap.item.2.0.0.features.11":
+        "Cập nhật Điều khoản dịch vụ và Chính sách bảo mật",
+    "roadmap.item.2.0.0.features.12":
+        "Trang lộ trình mới để theo dõi quá trình phát triển",
+    "roadmap.item.2.0.0.improvements.1":
+        "Hệ thống backlog gọn hơn, chỉ còn 4 trạng thái",
+    "roadmap.item.2.0.0.improvements.2":
+        "Rút gọn thao tác chọn trạng thái game",
+    "roadmap.item.2.0.0.improvements.3":
+        "Chọn trạng thái ngay trên thẻ game, không cần mở trang game",
+    "roadmap.item.2.0.0.improvements.4":
+        "Trang cá nhân được làm lại với nhiều tuỳ chọn chỉnh sửa",
+    "roadmap.item.2.0.0.improvements.5":
+        "Trang chủ tốt hơn cho người dùng mới",
+    "roadmap.item.2.0.0.improvements.6":
+        "Điều hướng và trải nghiệm người dùng tốt hơn",
+    "roadmap.item.2.0.0.improvements.7":
+        "Hiển thị tốt hơn trên thiết bị di động",
+    "roadmap.item.2.0.0.improvements.8":
+        "Tối ưu hiệu năng và thời gian tải",
+    "roadmap.item.2.0.0.fixes.1":
+        "Khắc phục nhiều điểm chưa nhất quán trong giao diện",
+    "roadmap.item.2.0.0.fixes.2":
+        "Sửa các trường hợp biên khi đăng nhập",
+    "roadmap.item.2.0.0.fixes.3":
+        "Xử lý lỗi và phản hồi người dùng tốt hơn",
+    "roadmap.item.2.0.0.fixes.4":
+        "Tối ưu cơ sở dữ liệu",
+    "roadmap.item.1.0.0.title":
+        "Ra mắt tính năng so sánh giá thời gian thực",
+    "roadmap.item.1.0.0.description":
+        "Bản phát hành chính thức với tính năng so sánh giá thời gian thực và nhiều cải thiện đáng kể về trải nghiệm.",
+    "roadmap.item.1.0.0.features.1":
+        "Hệ thống so sánh giá thời gian thực",
+    "roadmap.item.1.0.0.features.2":
+        "Thông báo thành công và lỗi",
+    "roadmap.item.1.0.0.features.3":
+        "Ảnh đại diện mặc định cho người dùng",
+    "roadmap.item.1.0.0.features.4":
+        "Tải dữ liệu người dùng từ phía máy chủ",
+    "roadmap.item.1.0.0.improvements.1":
+        "Giao diện cập nhật trạng thái game dễ dùng hơn",
+    "roadmap.item.1.0.0.improvements.2":
+        "Cải thiện trang cá nhân và menu người dùng",
+    "roadmap.item.1.0.0.improvements.3":
+        "Tối ưu hiệu năng khi tải dữ liệu từ máy chủ",
+    "roadmap.item.1.0.0.fixes.1":
+        "Dọn dẹp các tệp không cần thiết",
+    "roadmap.item.1.0.0.fixes.2":
+        "Sửa lỗi giao diện và hiển thị trên di động",
+    "roadmap.item.beta-6.title":
+        "Pháp lý và chính sách",
+    "roadmap.item.beta-6.description":
+        "Bổ sung các trang pháp lý và chính sách bảo mật.",
+    "roadmap.item.beta-6.features.1":
+        "Điều khoản dịch vụ",
+    "roadmap.item.beta-6.features.2":
+        "Chính sách bảo mật",
+    "roadmap.item.beta-6.features.3":
+        "Thông tin nhà phát triển ở chân trang",
+    "roadmap.item.beta-6.improvements.1":
+        "Cấu trúc điều hướng pháp lý rõ ràng hơn",
+    "roadmap.item.beta-6.improvements.2":
+        "Hoàn thiện thông tin ở chân trang",
+    "roadmap.item.beta-5.title":
+        "Hệ thống quản lý game",
+    "roadmap.item.beta-5.description":
+        "Hoàn thiện hệ thống quản lý trạng thái game.",
+    "roadmap.item.beta-5.features.1":
+        "API lấy trạng thái game theo người dùng",
+    "roadmap.item.beta-5.features.2":
+        "Tích hợp dữ liệu IGDB cho danh sách game",
+    "roadmap.item.beta-5.features.3":
+        "Thành phần thẻ game dùng lại được",
+    "roadmap.item.beta-5.features.4":
+        "Hệ thống phân trang cho danh sách game",
+    "roadmap.item.beta-5.improvements.1":
+        "Tối ưu giới hạn tần suất (60 yêu cầu/phút)",
+    "roadmap.item.beta-5.improvements.2":
+        "Tổ chức thành phần gọn gàng hơn",
+    "roadmap.item.beta-5.fixes.1":
+        "Sửa lỗi triển khai và cấu hình hình ảnh",
+    "roadmap.item.beta-5.fixes.2":
+        "Tối ưu truy vấn cơ sở dữ liệu",
+    "roadmap.item.beta-4.title":
+        "Hệ thống trang cá nhân",
+    "roadmap.item.beta-4.description":
+        "Hoàn thiện hệ thống trang cá nhân người dùng.",
+    "roadmap.item.beta-4.features.1":
+        "Trang cá nhân người dùng",
+    "roadmap.item.beta-4.features.2":
+        "Hệ thống tên người dùng duy nhất",
+    "roadmap.item.beta-4.features.3":
+        "Trang chủ cá nhân hoá",
+    "roadmap.item.beta-4.features.4":
+        "Trang cài đặt người dùng",
+    "roadmap.item.beta-4.improvements.1":
+        "Giao diện đăng nhập dễ dùng hơn",
+    "roadmap.item.beta-4.improvements.2":
+        "Trải nghiệm điều hướng tốt hơn",
+    "roadmap.item.beta-4.fixes.1":
+        "Sửa lỗi build trang cài đặt",
+    "roadmap.item.beta-4.fixes.2":
+        "Kiểm tra đăng nhập ở mọi tuyến đường",
+    "roadmap.item.beta-3.title":
+        "Chuyển sang Prisma",
+    "roadmap.item.beta-3.description":
+        "Chuyển toàn bộ hệ thống cơ sở dữ liệu sang Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Tích hợp đầy đủ Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Lược đồ cơ sở dữ liệu tối ưu",
+    "roadmap.item.beta-3.features.3":
+        "Bộ chuyển đổi NextAuth.js với Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Quản lý kết nối cơ sở dữ liệu tốt hơn",
+    "roadmap.item.beta-3.improvements.2":
+        "Tối ưu truy vấn để tăng hiệu năng",
+    "roadmap.item.beta-3.fixes.1":
+        "Sửa lỗi triển khai Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Kiểm tra đăng nhập trong các API",
+    "roadmap.item.beta-2.title":
+        "Cải thiện hiệu năng và giao diện",
+    "roadmap.item.beta-2.description":
+        "Tối ưu hiệu năng và cải thiện giao diện người dùng.",
+    "roadmap.item.beta-2.improvements.1":
+        "Thay thẻ img bằng Next.js Image để tải nhanh hơn",
+    "roadmap.item.beta-2.improvements.2":
+        "Cải thiện thành phần hiển thị khi không có kết quả",
+    "roadmap.item.beta-2.improvements.3":
+        "Tối ưu kết nối cơ sở dữ liệu",
+    "roadmap.item.beta-2.fixes.1":
+        "Sửa lỗi triển khai và cấu hình proxy IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Tự động điền sẵn trạng thái trong hộp thoại",
+    "roadmap.item.beta-1.title":
+        "Bản beta đầu tiên",
+    "roadmap.item.beta-1.description":
+        "Phiên bản beta đầu tiên của Game9K với đăng nhập và điều hướng cơ bản.",
+    "roadmap.item.beta-1.features.1":
+        "Đăng nhập Google OAuth cơ bản",
+    "roadmap.item.beta-1.features.2":
+        "Thanh điều hướng responsive",
+    "roadmap.item.beta-1.features.3":
+        "Tìm kiếm game tích hợp IGDB API",
+    "roadmap.item.beta-1.features.4":
+        "Trang chi tiết game",
+    "roadmap.item.beta-1.features.5":
+        "Cập nhật trạng thái game",
     "about.title":
         "Về Game9K",
     "about.subtitle":
@@ -1501,6 +1706,204 @@ const en: Catalogue = {
         "Fixes",
     "roadmap.contribute":
         "Want to contribute to Game9K development?",
+    "roadmap.item.3.0.0.title":
+        "Future Features",
+    "roadmap.item.3.0.0.description":
+        "Planned features for the next major version.",
+    "roadmap.item.3.0.0.features.1":
+        "Social features and friend system",
+    "roadmap.item.3.0.0.features.2":
+        "Backlog export functionality",
+    "roadmap.item.3.0.0.features.3":
+        "Custom achievements system",
+    "roadmap.item.3.0.0.features.4":
+        "Integration with more gaming platforms",
+    "roadmap.item.3.0.0.features.5":
+        "Advanced game analytics and statistics",
+    "roadmap.item.3.0.0.features.6":
+        "Custom tags system",
+    "roadmap.item.3.0.0.features.7":
+        "Game recommendations based on preferences",
+    "roadmap.item.3.0.0.improvements.1":
+        "Enhanced user dashboard with personalized insights",
+    "roadmap.item.3.0.0.improvements.2":
+        "Improved mobile experience",
+    "roadmap.item.3.0.0.improvements.3":
+        "Advanced filtering and search capabilities",
+    "roadmap.item.2.0.0.title":
+        "Complete Platform Remaster",
+    "roadmap.item.2.0.0.description":
+        "Major redesign and feature expansion with comprehensive user management and review system.",
+    "roadmap.item.2.0.0.features.1":
+        "Complete design remasterization with modern UI/UX",
+    "roadmap.item.2.0.0.features.2":
+        "Advanced review system with text reviews and 1-5 star ratings",
+    "roadmap.item.2.0.0.features.3":
+        "Comprehensive administration dashboard",
+    "roadmap.item.2.0.0.features.4":
+        "User reporting system for reviews and profiles",
+    "roadmap.item.2.0.0.features.5":
+        "New authentication methods: Discord and Steam integration",
+    "roadmap.item.2.0.0.features.6":
+        "Enhanced user profile system with biography and privacy settings",
+    "roadmap.item.2.0.0.features.7":
+        "Public/private profile options",
+    "roadmap.item.2.0.0.features.8":
+        "User review history in profiles",
+    "roadmap.item.2.0.0.features.9":
+        "Admin ticket system for managing reports",
+    "roadmap.item.2.0.0.features.10":
+        "User ban/suspension system",
+    "roadmap.item.2.0.0.features.11":
+        "Updated Terms of Service and Privacy Policy",
+    "roadmap.item.2.0.0.features.12":
+        "New roadmap page for platform evolution tracking",
+    "roadmap.item.2.0.0.improvements.1":
+        "Simplified backlog system with only 4 possible states",
+    "roadmap.item.2.0.0.improvements.2":
+        "Streamlined game status selection process",
+    "roadmap.item.2.0.0.improvements.3":
+        "Direct status selection from game cards without opening game page",
+    "roadmap.item.2.0.0.improvements.4":
+        "Remastered user profile with comprehensive editing options",
+    "roadmap.item.2.0.0.improvements.5":
+        "Enhanced home page with better onboarding for new users",
+    "roadmap.item.2.0.0.improvements.6":
+        "Improved navigation and user experience",
+    "roadmap.item.2.0.0.improvements.7":
+        "Better mobile responsiveness",
+    "roadmap.item.2.0.0.improvements.8":
+        "Optimized performance and loading times",
+    "roadmap.item.2.0.0.fixes.1":
+        "Resolved various UI inconsistencies",
+    "roadmap.item.2.0.0.fixes.2":
+        "Fixed authentication edge cases",
+    "roadmap.item.2.0.0.fixes.3":
+        "Improved error handling and user feedback",
+    "roadmap.item.2.0.0.fixes.4":
+        "Database optimization for better performance",
+    "roadmap.item.1.0.0.title":
+        "Real-time Price Comparison Release",
+    "roadmap.item.1.0.0.description":
+        "Official release featuring real-time price comparison and significant user experience improvements.",
+    "roadmap.item.1.0.0.features.1":
+        "Real-time price comparison system",
+    "roadmap.item.1.0.0.features.2":
+        "Success and error notification system",
+    "roadmap.item.1.0.0.features.3":
+        "Default user image template",
+    "roadmap.item.1.0.0.features.4":
+        "Server-side user data fetching",
+    "roadmap.item.1.0.0.improvements.1":
+        "Improved game status update modal interface",
+    "roadmap.item.1.0.0.improvements.2":
+        "Profile page and user menu improvements",
+    "roadmap.item.1.0.0.improvements.3":
+        "Performance optimization with server-side fetching",
+    "roadmap.item.1.0.0.fixes.1":
+        "Cleanup of unnecessary files",
+    "roadmap.item.1.0.0.fixes.2":
+        "UI and responsiveness fixes",
+    "roadmap.item.beta-6.title":
+        "Legal and Policies",
+    "roadmap.item.beta-6.description":
+        "Addition of legal pages and privacy policies.",
+    "roadmap.item.beta-6.features.1":
+        "Terms of Service",
+    "roadmap.item.beta-6.features.2":
+        "Privacy Policy",
+    "roadmap.item.beta-6.features.3":
+        "Developer information in footer",
+    "roadmap.item.beta-6.improvements.1":
+        "Better legal navigation structure",
+    "roadmap.item.beta-6.improvements.2":
+        "Complete footer information",
+    "roadmap.item.beta-5.title":
+        "Game Management System",
+    "roadmap.item.beta-5.description":
+        "Complete game status management system implementation.",
+    "roadmap.item.beta-5.features.1":
+        "API to get game status by user",
+    "roadmap.item.beta-5.features.2":
+        "IGDB data integration for game listings",
+    "roadmap.item.beta-5.features.3":
+        "Reusable game card component",
+    "roadmap.item.beta-5.features.4":
+        "Pagination system for game lists",
+    "roadmap.item.beta-5.improvements.1":
+        "Optimized rate limiting (60 requests/minute)",
+    "roadmap.item.beta-5.improvements.2":
+        "Better component organization",
+    "roadmap.item.beta-5.fixes.1":
+        "Deploy fixes and image configuration",
+    "roadmap.item.beta-5.fixes.2":
+        "Database query optimization",
+    "roadmap.item.beta-4.title":
+        "User Profile System",
+    "roadmap.item.beta-4.description":
+        "Complete user profile system implementation.",
+    "roadmap.item.beta-4.features.1":
+        "User profile pages",
+    "roadmap.item.beta-4.features.2":
+        "Unique username system",
+    "roadmap.item.beta-4.features.3":
+        "Personalized home page",
+    "roadmap.item.beta-4.features.4":
+        "User settings page",
+    "roadmap.item.beta-4.improvements.1":
+        "Improved login interface",
+    "roadmap.item.beta-4.improvements.2":
+        "Better navigation experience",
+    "roadmap.item.beta-4.fixes.1":
+        "Settings page build fixes",
+    "roadmap.item.beta-4.fixes.2":
+        "Authentication validation in all routes",
+    "roadmap.item.beta-3.title":
+        "Prisma Migration",
+    "roadmap.item.beta-3.description":
+        "Complete database system migration to Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Complete Prisma ORM integration",
+    "roadmap.item.beta-3.features.2":
+        "Optimized database schema",
+    "roadmap.item.beta-3.features.3":
+        "NextAuth.js adapters with Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Better database connection management",
+    "roadmap.item.beta-3.improvements.2":
+        "Optimized queries for performance",
+    "roadmap.item.beta-3.fixes.1":
+        "Prisma deploy issues fixes",
+    "roadmap.item.beta-3.fixes.2":
+        "Authentication validation in API routes",
+    "roadmap.item.beta-2.title":
+        "Performance and UI Improvements",
+    "roadmap.item.beta-2.description":
+        "Performance optimizations and user interface improvements.",
+    "roadmap.item.beta-2.improvements.1":
+        "Replaced img tags with Next.js Image for better performance",
+    "roadmap.item.beta-2.improvements.2":
+        "Improved empty results component",
+    "roadmap.item.beta-2.improvements.3":
+        "Database connection optimization",
+    "roadmap.item.beta-2.fixes.1":
+        "Deploy fixes and IGDB proxy configuration",
+    "roadmap.item.beta-2.fixes.2":
+        "Auto-fill game status modal",
+    "roadmap.item.beta-1.title":
+        "Initial Beta Release",
+    "roadmap.item.beta-1.description":
+        "Initial beta version of Game9K with basic authentication and navigation features.",
+    "roadmap.item.beta-1.features.1":
+        "Basic Google OAuth authentication system",
+    "roadmap.item.beta-1.features.2":
+        "Responsive navbar with basic navigation",
+    "roadmap.item.beta-1.features.3":
+        "Game search system integrated with IGDB API",
+    "roadmap.item.beta-1.features.4":
+        "Game details page",
+    "roadmap.item.beta-1.features.5":
+        "Game status update system",
     "about.title":
         "About Game9K",
     "about.subtitle":
@@ -2670,6 +3073,204 @@ const zh: Catalogue = {
         "修复",
     "roadmap.contribute":
         "想为 Game9K 的开发做出贡献？",
+    "roadmap.item.3.0.0.title":
+        "未来功能",
+    "roadmap.item.3.0.0.description":
+        "下一个大版本的计划功能。",
+    "roadmap.item.3.0.0.features.1":
+        "社交功能与好友系统",
+    "roadmap.item.3.0.0.features.2":
+        "导出收藏",
+    "roadmap.item.3.0.0.features.3":
+        "自定义成就系统",
+    "roadmap.item.3.0.0.features.4":
+        "接入更多游戏平台",
+    "roadmap.item.3.0.0.features.5":
+        "高级游戏数据分析与统计",
+    "roadmap.item.3.0.0.features.6":
+        "自定义标签系统",
+    "roadmap.item.3.0.0.features.7":
+        "基于偏好的游戏推荐",
+    "roadmap.item.3.0.0.improvements.1":
+        "更个性化的用户面板",
+    "roadmap.item.3.0.0.improvements.2":
+        "改进移动端体验",
+    "roadmap.item.3.0.0.improvements.3":
+        "更强大的筛选与搜索",
+    "roadmap.item.2.0.0.title":
+        "平台全面重构",
+    "roadmap.item.2.0.0.description":
+        "全面重新设计并扩展功能，配备完整的用户管理与评价系统。",
+    "roadmap.item.2.0.0.features.1":
+        "以现代界面全面重做设计",
+    "roadmap.item.2.0.0.features.2":
+        "支持文字评价与 1-5 星评分的高级评价系统",
+    "roadmap.item.2.0.0.features.3":
+        "完整的管理后台",
+    "roadmap.item.2.0.0.features.4":
+        "针对评价与个人资料的举报系统",
+    "roadmap.item.2.0.0.features.5":
+        "新增登录方式：Discord 与 Steam",
+    "roadmap.item.2.0.0.features.6":
+        "个人资料支持简介与隐私设置",
+    "roadmap.item.2.0.0.features.7":
+        "公开／私密个人资料选项",
+    "roadmap.item.2.0.0.features.8":
+        "在个人资料中显示评价历史",
+    "roadmap.item.2.0.0.features.9":
+        "管理员举报处理系统",
+    "roadmap.item.2.0.0.features.10":
+        "用户封禁与停用系统",
+    "roadmap.item.2.0.0.features.11":
+        "更新服务条款与隐私政策",
+    "roadmap.item.2.0.0.features.12":
+        "新增用于跟踪平台演进的路线图页面",
+    "roadmap.item.2.0.0.improvements.1":
+        "简化收藏系统，仅保留 4 种状态",
+    "roadmap.item.2.0.0.improvements.2":
+        "精简游戏状态选择流程",
+    "roadmap.item.2.0.0.improvements.3":
+        "可直接在游戏卡片上选择状态，无需打开游戏页面",
+    "roadmap.item.2.0.0.improvements.4":
+        "重新设计的个人资料，提供更多编辑选项",
+    "roadmap.item.2.0.0.improvements.5":
+        "为新用户改进首页引导",
+    "roadmap.item.2.0.0.improvements.6":
+        "改进导航与使用体验",
+    "roadmap.item.2.0.0.improvements.7":
+        "优化移动端适配",
+    "roadmap.item.2.0.0.improvements.8":
+        "提升性能与加载速度",
+    "roadmap.item.2.0.0.fixes.1":
+        "修复多处界面不一致",
+    "roadmap.item.2.0.0.fixes.2":
+        "修复登录边界情况",
+    "roadmap.item.2.0.0.fixes.3":
+        "改进错误处理与用户提示",
+    "roadmap.item.2.0.0.fixes.4":
+        "优化数据库性能",
+    "roadmap.item.1.0.0.title":
+        "实时价格比较发布",
+    "roadmap.item.1.0.0.description":
+        "正式版本，带来实时价格比较与显著的体验改进。",
+    "roadmap.item.1.0.0.features.1":
+        "实时价格比较系统",
+    "roadmap.item.1.0.0.features.2":
+        "成功与错误通知系统",
+    "roadmap.item.1.0.0.features.3":
+        "默认用户头像",
+    "roadmap.item.1.0.0.features.4":
+        "服务端获取用户数据",
+    "roadmap.item.1.0.0.improvements.1":
+        "改进游戏状态更新弹窗界面",
+    "roadmap.item.1.0.0.improvements.2":
+        "改进个人资料页与用户菜单",
+    "roadmap.item.1.0.0.improvements.3":
+        "借助服务端获取优化性能",
+    "roadmap.item.1.0.0.fixes.1":
+        "清理无用文件",
+    "roadmap.item.1.0.0.fixes.2":
+        "修复界面与响应式问题",
+    "roadmap.item.beta-6.title":
+        "法务与政策",
+    "roadmap.item.beta-6.description":
+        "新增法务页面与隐私政策。",
+    "roadmap.item.beta-6.features.1":
+        "服务条款",
+    "roadmap.item.beta-6.features.2":
+        "隐私政策",
+    "roadmap.item.beta-6.features.3":
+        "页脚中的开发者信息",
+    "roadmap.item.beta-6.improvements.1":
+        "更清晰的法务导航结构",
+    "roadmap.item.beta-6.improvements.2":
+        "完善页脚信息",
+    "roadmap.item.beta-5.title":
+        "游戏管理系统",
+    "roadmap.item.beta-5.description":
+        "完成游戏状态管理系统。",
+    "roadmap.item.beta-5.features.1":
+        "按用户获取游戏状态的 API",
+    "roadmap.item.beta-5.features.2":
+        "为游戏列表接入 IGDB 数据",
+    "roadmap.item.beta-5.features.3":
+        "可复用的游戏卡片组件",
+    "roadmap.item.beta-5.features.4":
+        "游戏列表分页系统",
+    "roadmap.item.beta-5.improvements.1":
+        "优化请求频率限制（60 次/分钟）",
+    "roadmap.item.beta-5.improvements.2":
+        "更好的组件组织",
+    "roadmap.item.beta-5.fixes.1":
+        "修复部署问题与图片配置",
+    "roadmap.item.beta-5.fixes.2":
+        "优化数据库查询",
+    "roadmap.item.beta-4.title":
+        "用户个人资料系统",
+    "roadmap.item.beta-4.description":
+        "完成用户个人资料系统。",
+    "roadmap.item.beta-4.features.1":
+        "用户个人资料页",
+    "roadmap.item.beta-4.features.2":
+        "唯一用户名系统",
+    "roadmap.item.beta-4.features.3":
+        "个性化首页",
+    "roadmap.item.beta-4.features.4":
+        "用户设置页",
+    "roadmap.item.beta-4.improvements.1":
+        "改进登录界面",
+    "roadmap.item.beta-4.improvements.2":
+        "更好的导航体验",
+    "roadmap.item.beta-4.fixes.1":
+        "修复设置页构建问题",
+    "roadmap.item.beta-4.fixes.2":
+        "在所有路由中校验登录状态",
+    "roadmap.item.beta-3.title":
+        "迁移至 Prisma",
+    "roadmap.item.beta-3.description":
+        "将数据库系统完整迁移到 Prisma ORM。",
+    "roadmap.item.beta-3.features.1":
+        "完整集成 Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "优化数据库结构",
+    "roadmap.item.beta-3.features.3":
+        "NextAuth.js 与 Prisma 适配器",
+    "roadmap.item.beta-3.improvements.1":
+        "更好的数据库连接管理",
+    "roadmap.item.beta-3.improvements.2":
+        "优化查询以提升性能",
+    "roadmap.item.beta-3.fixes.1":
+        "修复 Prisma 部署问题",
+    "roadmap.item.beta-3.fixes.2":
+        "在 API 中校验登录状态",
+    "roadmap.item.beta-2.title":
+        "性能与界面改进",
+    "roadmap.item.beta-2.description":
+        "性能优化与用户界面改进。",
+    "roadmap.item.beta-2.improvements.1":
+        "用 Next.js Image 替代 img 标签以提升性能",
+    "roadmap.item.beta-2.improvements.2":
+        "改进空结果组件",
+    "roadmap.item.beta-2.improvements.3":
+        "优化数据库连接",
+    "roadmap.item.beta-2.fixes.1":
+        "修复部署问题与 IGDB 代理配置",
+    "roadmap.item.beta-2.fixes.2":
+        "自动填充游戏状态弹窗",
+    "roadmap.item.beta-1.title":
+        "首个 Beta 版本",
+    "roadmap.item.beta-1.description":
+        "Game9K 的首个 Beta 版本，具备基础登录与导航功能。",
+    "roadmap.item.beta-1.features.1":
+        "基础 Google OAuth 登录",
+    "roadmap.item.beta-1.features.2":
+        "具备基础导航的响应式导航栏",
+    "roadmap.item.beta-1.features.3":
+        "接入 IGDB API 的游戏搜索",
+    "roadmap.item.beta-1.features.4":
+        "游戏详情页",
+    "roadmap.item.beta-1.features.5":
+        "游戏状态更新系统",
     "about.title":
         "关于 Game9K",
     "about.subtitle":
@@ -3839,6 +4440,204 @@ const es: Catalogue = {
         "Correcciones",
     "roadmap.contribute":
         "¿Quieres contribuir al desarrollo de Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Funciones futuras",
+    "roadmap.item.3.0.0.description":
+        "Funciones previstas para la próxima versión principal.",
+    "roadmap.item.3.0.0.features.1":
+        "Funciones sociales y sistema de amigos",
+    "roadmap.item.3.0.0.features.2":
+        "Exportación del backlog",
+    "roadmap.item.3.0.0.features.3":
+        "Sistema de logros personalizados",
+    "roadmap.item.3.0.0.features.4":
+        "Integración con más plataformas de juegos",
+    "roadmap.item.3.0.0.features.5":
+        "Análisis y estadísticas avanzadas",
+    "roadmap.item.3.0.0.features.6":
+        "Sistema de etiquetas personalizadas",
+    "roadmap.item.3.0.0.features.7":
+        "Recomendaciones según tus preferencias",
+    "roadmap.item.3.0.0.improvements.1":
+        "Panel de usuario con información más personalizada",
+    "roadmap.item.3.0.0.improvements.2":
+        "Mejor experiencia en el móvil",
+    "roadmap.item.3.0.0.improvements.3":
+        "Filtros y búsqueda avanzados",
+    "roadmap.item.2.0.0.title":
+        "Remodelación completa de la plataforma",
+    "roadmap.item.2.0.0.description":
+        "Rediseño integral y ampliación de funciones, con gestión de usuarios y sistema de reseñas completo.",
+    "roadmap.item.2.0.0.features.1":
+        "Rediseño completo con una interfaz moderna",
+    "roadmap.item.2.0.0.features.2":
+        "Sistema de reseñas avanzado con texto y valoración de 1 a 5 estrellas",
+    "roadmap.item.2.0.0.features.3":
+        "Panel de administración completo",
+    "roadmap.item.2.0.0.features.4":
+        "Sistema de reportes de reseñas y perfiles",
+    "roadmap.item.2.0.0.features.5":
+        "Nuevos métodos de acceso: Discord y Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Perfil con biografía y ajustes de privacidad",
+    "roadmap.item.2.0.0.features.7":
+        "Perfil público o privado",
+    "roadmap.item.2.0.0.features.8":
+        "Historial de reseñas en el perfil",
+    "roadmap.item.2.0.0.features.9":
+        "Sistema de tickets para gestionar reportes",
+    "roadmap.item.2.0.0.features.10":
+        "Sistema de bloqueo y suspensión de usuarios",
+    "roadmap.item.2.0.0.features.11":
+        "Términos del servicio y Política de privacidad actualizados",
+    "roadmap.item.2.0.0.features.12":
+        "Nueva página de hoja de ruta para seguir la evolución",
+    "roadmap.item.2.0.0.improvements.1":
+        "Backlog simplificado con solo 4 estados",
+    "roadmap.item.2.0.0.improvements.2":
+        "Proceso de cambio de estado más ágil",
+    "roadmap.item.2.0.0.improvements.3":
+        "Cambiar el estado desde la tarjeta del juego sin abrir la ficha",
+    "roadmap.item.2.0.0.improvements.4":
+        "Perfil renovado con más opciones de edición",
+    "roadmap.item.2.0.0.improvements.5":
+        "Página de inicio con mejor bienvenida para nuevos usuarios",
+    "roadmap.item.2.0.0.improvements.6":
+        "Navegación y experiencia de uso mejoradas",
+    "roadmap.item.2.0.0.improvements.7":
+        "Mejor adaptación al móvil",
+    "roadmap.item.2.0.0.improvements.8":
+        "Rendimiento y tiempos de carga optimizados",
+    "roadmap.item.2.0.0.fixes.1":
+        "Corregidas varias inconsistencias de interfaz",
+    "roadmap.item.2.0.0.fixes.2":
+        "Corregidos casos límite de autenticación",
+    "roadmap.item.2.0.0.fixes.3":
+        "Mejor gestión de errores y avisos al usuario",
+    "roadmap.item.2.0.0.fixes.4":
+        "Optimización de la base de datos",
+    "roadmap.item.1.0.0.title":
+        "Lanzamiento de comparación de precios en tiempo real",
+    "roadmap.item.1.0.0.description":
+        "Versión oficial con comparación de precios en tiempo real y mejoras notables de experiencia.",
+    "roadmap.item.1.0.0.features.1":
+        "Sistema de comparación de precios en tiempo real",
+    "roadmap.item.1.0.0.features.2":
+        "Notificaciones de éxito y de error",
+    "roadmap.item.1.0.0.features.3":
+        "Imagen de usuario por defecto",
+    "roadmap.item.1.0.0.features.4":
+        "Obtención de datos del usuario en el servidor",
+    "roadmap.item.1.0.0.improvements.1":
+        "Ventana de cambio de estado más clara",
+    "roadmap.item.1.0.0.improvements.2":
+        "Mejoras en el perfil y el menú de usuario",
+    "roadmap.item.1.0.0.improvements.3":
+        "Rendimiento optimizado con carga en el servidor",
+    "roadmap.item.1.0.0.fixes.1":
+        "Limpieza de archivos innecesarios",
+    "roadmap.item.1.0.0.fixes.2":
+        "Correcciones de interfaz y de adaptación",
+    "roadmap.item.beta-6.title":
+        "Legal y políticas",
+    "roadmap.item.beta-6.description":
+        "Añadidas las páginas legales y las políticas de privacidad.",
+    "roadmap.item.beta-6.features.1":
+        "Términos del servicio",
+    "roadmap.item.beta-6.features.2":
+        "Política de privacidad",
+    "roadmap.item.beta-6.features.3":
+        "Información del desarrollador en el pie",
+    "roadmap.item.beta-6.improvements.1":
+        "Mejor estructura de navegación legal",
+    "roadmap.item.beta-6.improvements.2":
+        "Información completa en el pie",
+    "roadmap.item.beta-5.title":
+        "Sistema de gestión de juegos",
+    "roadmap.item.beta-5.description":
+        "Implementación completa del sistema de estados de juego.",
+    "roadmap.item.beta-5.features.1":
+        "API para obtener el estado de un juego por usuario",
+    "roadmap.item.beta-5.features.2":
+        "Integración de datos de IGDB para los listados",
+    "roadmap.item.beta-5.features.3":
+        "Componente de tarjeta de juego reutilizable",
+    "roadmap.item.beta-5.features.4":
+        "Paginación en las listas de juegos",
+    "roadmap.item.beta-5.improvements.1":
+        "Límite de peticiones optimizado (60 por minuto)",
+    "roadmap.item.beta-5.improvements.2":
+        "Mejor organización de componentes",
+    "roadmap.item.beta-5.fixes.1":
+        "Correcciones de despliegue y configuración de imágenes",
+    "roadmap.item.beta-5.fixes.2":
+        "Optimización de consultas a la base de datos",
+    "roadmap.item.beta-4.title":
+        "Sistema de perfil de usuario",
+    "roadmap.item.beta-4.description":
+        "Implementación completa del sistema de perfiles.",
+    "roadmap.item.beta-4.features.1":
+        "Páginas de perfil",
+    "roadmap.item.beta-4.features.2":
+        "Sistema de nombre de usuario único",
+    "roadmap.item.beta-4.features.3":
+        "Página de inicio personalizada",
+    "roadmap.item.beta-4.features.4":
+        "Página de ajustes del usuario",
+    "roadmap.item.beta-4.improvements.1":
+        "Interfaz de acceso mejorada",
+    "roadmap.item.beta-4.improvements.2":
+        "Mejor experiencia de navegación",
+    "roadmap.item.beta-4.fixes.1":
+        "Correcciones de compilación en ajustes",
+    "roadmap.item.beta-4.fixes.2":
+        "Validación de sesión en todas las rutas",
+    "roadmap.item.beta-3.title":
+        "Migración a Prisma",
+    "roadmap.item.beta-3.description":
+        "Migración completa de la base de datos a Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Integración completa de Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Esquema de base de datos optimizado",
+    "roadmap.item.beta-3.features.3":
+        "Adaptadores de NextAuth.js con Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Mejor gestión de conexiones",
+    "roadmap.item.beta-3.improvements.2":
+        "Consultas optimizadas para rendir más",
+    "roadmap.item.beta-3.fixes.1":
+        "Correcciones de despliegue de Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Validación de sesión en las API",
+    "roadmap.item.beta-2.title":
+        "Mejoras de rendimiento e interfaz",
+    "roadmap.item.beta-2.description":
+        "Optimizaciones de rendimiento y mejoras de interfaz.",
+    "roadmap.item.beta-2.improvements.1":
+        "Sustituidas las etiquetas img por Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "Mejor componente de resultados vacíos",
+    "roadmap.item.beta-2.improvements.3":
+        "Optimización de la conexión a la base de datos",
+    "roadmap.item.beta-2.fixes.1":
+        "Correcciones de despliegue y del proxy de IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Autorrelleno del estado en la ventana",
+    "roadmap.item.beta-1.title":
+        "Primera versión beta",
+    "roadmap.item.beta-1.description":
+        "Primera versión beta de Game9K con acceso y navegación básicos.",
+    "roadmap.item.beta-1.features.1":
+        "Acceso básico con Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "Barra de navegación adaptable",
+    "roadmap.item.beta-1.features.3":
+        "Buscador de juegos integrado con la API de IGDB",
+    "roadmap.item.beta-1.features.4":
+        "Página de detalles del juego",
+    "roadmap.item.beta-1.features.5":
+        "Sistema de cambio de estado",
     "about.title":
         "Sobre Game9K",
     "about.subtitle":
@@ -5008,6 +5807,204 @@ const hi: Catalogue = {
         "ठीक किए गए",
     "roadmap.contribute":
         "Game9K के विकास में योगदान देना चाहते हैं?",
+    "roadmap.item.3.0.0.title":
+        "भविष्य की सुविधाएँ",
+    "roadmap.item.3.0.0.description":
+        "अगले बड़े संस्करण के लिए नियोजित सुविधाएँ।",
+    "roadmap.item.3.0.0.features.1":
+        "सोशल सुविधाएँ और मित्र सिस्टम",
+    "roadmap.item.3.0.0.features.2":
+        "बैकलॉग को निर्यात करना",
+    "roadmap.item.3.0.0.features.3":
+        "मनपसंद उपलब्धियों वाला सिस्टम",
+    "roadmap.item.3.0.0.features.4":
+        "और भी गेमिंग प्लेटफ़ॉर्म जोड़ना",
+    "roadmap.item.3.0.0.features.5":
+        "उन्नत गेम विश्लेषण और आँकड़े",
+    "roadmap.item.3.0.0.features.6":
+        "अपने टैग बनाने वाला सिस्टम",
+    "roadmap.item.3.0.0.features.7":
+        "पसंद के आधार पर गेम सुझाव",
+    "roadmap.item.3.0.0.improvements.1":
+        "अधिक निजीकृत यूज़र डैशबोर्ड",
+    "roadmap.item.3.0.0.improvements.2":
+        "मोबाइल पर बेहतर अनुभव",
+    "roadmap.item.3.0.0.improvements.3":
+        "उन्नत फ़िल्टर और खोज",
+    "roadmap.item.2.0.0.title":
+        "प्लेटफ़ॉर्म का पूर्ण नवीनीकरण",
+    "roadmap.item.2.0.0.description":
+        "पूरी तरह नया डिज़ाइन और विस्तारित सुविधाएँ, साथ में यूज़र प्रबंधन और समीक्षा सिस्टम।",
+    "roadmap.item.2.0.0.features.1":
+        "आधुनिक इंटरफ़ेस के साथ पूरा नया डिज़ाइन",
+    "roadmap.item.2.0.0.features.2":
+        "लिखित समीक्षा और 1-5 स्टार रेटिंग वाला उन्नत सिस्टम",
+    "roadmap.item.2.0.0.features.3":
+        "पूरा प्रशासन डैशबोर्ड",
+    "roadmap.item.2.0.0.features.4":
+        "समीक्षाओं और प्रोफ़ाइल की रिपोर्ट करने की सुविधा",
+    "roadmap.item.2.0.0.features.5":
+        "लॉगिन के नए तरीके: Discord और Steam",
+    "roadmap.item.2.0.0.features.6":
+        "जीवनी और प्राइवेसी सेटिंग वाली प्रोफ़ाइल",
+    "roadmap.item.2.0.0.features.7":
+        "प्रोफ़ाइल सार्वजनिक या निजी रखने का विकल्प",
+    "roadmap.item.2.0.0.features.8":
+        "प्रोफ़ाइल में समीक्षाओं का इतिहास",
+    "roadmap.item.2.0.0.features.9":
+        "रिपोर्ट संभालने के लिए एडमिन टिकट सिस्टम",
+    "roadmap.item.2.0.0.features.10":
+        "यूज़र को बैन या निलंबित करने की सुविधा",
+    "roadmap.item.2.0.0.features.11":
+        "अद्यतन सेवा शर्तें और गोपनीयता नीति",
+    "roadmap.item.2.0.0.features.12":
+        "विकास को दिखाने वाला नया रोडमैप पेज",
+    "roadmap.item.2.0.0.improvements.1":
+        "बैकलॉग सरल, केवल 4 स्थितियाँ",
+    "roadmap.item.2.0.0.improvements.2":
+        "गेम की स्थिति चुनने की प्रक्रिया आसान",
+    "roadmap.item.2.0.0.improvements.3":
+        "गेम पेज खोले बिना कार्ड से ही स्थिति बदलना",
+    "roadmap.item.2.0.0.improvements.4":
+        "अधिक संपादन विकल्पों वाली नई प्रोफ़ाइल",
+    "roadmap.item.2.0.0.improvements.5":
+        "नए यूज़र के लिए बेहतर होम पेज",
+    "roadmap.item.2.0.0.improvements.6":
+        "बेहतर नेविगेशन और अनुभव",
+    "roadmap.item.2.0.0.improvements.7":
+        "मोबाइल पर बेहतर अनुकूलन",
+    "roadmap.item.2.0.0.improvements.8":
+        "प्रदर्शन और लोड समय में सुधार",
+    "roadmap.item.2.0.0.fixes.1":
+        "इंटरफ़ेस की कई असंगतियाँ ठीक कीं",
+    "roadmap.item.2.0.0.fixes.2":
+        "लॉगिन की विशेष स्थितियाँ ठीक कीं",
+    "roadmap.item.2.0.0.fixes.3":
+        "त्रुटि प्रबंधन और संदेश बेहतर किए",
+    "roadmap.item.2.0.0.fixes.4":
+        "डेटाबेस का अनुकूलन",
+    "roadmap.item.1.0.0.title":
+        "रीयल-टाइम कीमत तुलना की रिलीज़",
+    "roadmap.item.1.0.0.description":
+        "आधिकारिक रिलीज़, जिसमें रीयल-टाइम कीमत तुलना और अनुभव में बड़े सुधार हैं।",
+    "roadmap.item.1.0.0.features.1":
+        "रीयल-टाइम कीमत तुलना सिस्टम",
+    "roadmap.item.1.0.0.features.2":
+        "सफलता और त्रुटि की सूचनाएँ",
+    "roadmap.item.1.0.0.features.3":
+        "डिफ़ॉल्ट यूज़र तस्वीर",
+    "roadmap.item.1.0.0.features.4":
+        "सर्वर से यूज़र डेटा लाना",
+    "roadmap.item.1.0.0.improvements.1":
+        "गेम स्थिति अपडेट विंडो बेहतर",
+    "roadmap.item.1.0.0.improvements.2":
+        "प्रोफ़ाइल पेज और यूज़र मेनू में सुधार",
+    "roadmap.item.1.0.0.improvements.3":
+        "सर्वर से डेटा लाकर प्रदर्शन सुधारा",
+    "roadmap.item.1.0.0.fixes.1":
+        "अनावश्यक फ़ाइलों की सफ़ाई",
+    "roadmap.item.1.0.0.fixes.2":
+        "इंटरफ़ेस और मोबाइल दृश्य की मरम्मत",
+    "roadmap.item.beta-6.title":
+        "कानूनी जानकारी और नीतियाँ",
+    "roadmap.item.beta-6.description":
+        "कानूनी पेज और गोपनीयता नीतियाँ जोड़ी गईं।",
+    "roadmap.item.beta-6.features.1":
+        "सेवा शर्तें",
+    "roadmap.item.beta-6.features.2":
+        "गोपनीयता नीति",
+    "roadmap.item.beta-6.features.3":
+        "फ़ुटर में डेवलपर की जानकारी",
+    "roadmap.item.beta-6.improvements.1":
+        "कानूनी पेजों का बेहतर ढाँचा",
+    "roadmap.item.beta-6.improvements.2":
+        "फ़ुटर की पूरी जानकारी",
+    "roadmap.item.beta-5.title":
+        "गेम प्रबंधन सिस्टम",
+    "roadmap.item.beta-5.description":
+        "गेम की स्थिति प्रबंधन का पूरा सिस्टम बनाया गया।",
+    "roadmap.item.beta-5.features.1":
+        "यूज़र के अनुसार गेम की स्थिति देने वाला API",
+    "roadmap.item.beta-5.features.2":
+        "गेम सूचियों के लिए IGDB डेटा",
+    "roadmap.item.beta-5.features.3":
+        "दोबारा इस्तेमाल होने वाला गेम कार्ड",
+    "roadmap.item.beta-5.features.4":
+        "गेम सूचियों में पेजिंग",
+    "roadmap.item.beta-5.improvements.1":
+        "अनुरोध सीमा का अनुकूलन (60 प्रति मिनट)",
+    "roadmap.item.beta-5.improvements.2":
+        "कंपोनेंट का बेहतर संगठन",
+    "roadmap.item.beta-5.fixes.1":
+        "डिप्लॉय और इमेज कॉन्फ़िगरेशन की मरम्मत",
+    "roadmap.item.beta-5.fixes.2":
+        "डेटाबेस क्वेरी का अनुकूलन",
+    "roadmap.item.beta-4.title":
+        "यूज़र प्रोफ़ाइल सिस्टम",
+    "roadmap.item.beta-4.description":
+        "यूज़र प्रोफ़ाइल सिस्टम पूरा बनाया गया।",
+    "roadmap.item.beta-4.features.1":
+        "यूज़र प्रोफ़ाइल पेज",
+    "roadmap.item.beta-4.features.2":
+        "अद्वितीय यूज़रनेम सिस्टम",
+    "roadmap.item.beta-4.features.3":
+        "व्यक्तिगत होम पेज",
+    "roadmap.item.beta-4.features.4":
+        "यूज़र सेटिंग्स पेज",
+    "roadmap.item.beta-4.improvements.1":
+        "लॉगिन इंटरफ़ेस बेहतर",
+    "roadmap.item.beta-4.improvements.2":
+        "बेहतर नेविगेशन अनुभव",
+    "roadmap.item.beta-4.fixes.1":
+        "सेटिंग्स पेज के बिल्ड की मरम्मत",
+    "roadmap.item.beta-4.fixes.2":
+        "हर रूट पर लॉगिन की जाँच",
+    "roadmap.item.beta-3.title":
+        "Prisma पर स्थानांतरण",
+    "roadmap.item.beta-3.description":
+        "डेटाबेस को पूरी तरह Prisma ORM पर ले जाया गया।",
+    "roadmap.item.beta-3.features.1":
+        "Prisma ORM का पूरा एकीकरण",
+    "roadmap.item.beta-3.features.2":
+        "अनुकूलित डेटाबेस स्कीमा",
+    "roadmap.item.beta-3.features.3":
+        "Prisma के साथ NextAuth.js अडैप्टर",
+    "roadmap.item.beta-3.improvements.1":
+        "डेटाबेस कनेक्शन का बेहतर प्रबंधन",
+    "roadmap.item.beta-3.improvements.2":
+        "प्रदर्शन के लिए क्वेरी अनुकूलित",
+    "roadmap.item.beta-3.fixes.1":
+        "Prisma डिप्लॉय की मरम्मत",
+    "roadmap.item.beta-3.fixes.2":
+        "API में लॉगिन की जाँच",
+    "roadmap.item.beta-2.title":
+        "प्रदर्शन और इंटरफ़ेस सुधार",
+    "roadmap.item.beta-2.description":
+        "प्रदर्शन का अनुकूलन और इंटरफ़ेस में सुधार।",
+    "roadmap.item.beta-2.improvements.1":
+        "बेहतर प्रदर्शन के लिए img की जगह Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "खाली परिणाम वाला कंपोनेंट बेहतर",
+    "roadmap.item.beta-2.improvements.3":
+        "डेटाबेस कनेक्शन का अनुकूलन",
+    "roadmap.item.beta-2.fixes.1":
+        "डिप्लॉय और IGDB प्रॉक्सी की मरम्मत",
+    "roadmap.item.beta-2.fixes.2":
+        "विंडो में स्थिति का ऑटो-फ़िल",
+    "roadmap.item.beta-1.title":
+        "पहला बीटा संस्करण",
+    "roadmap.item.beta-1.description":
+        "Game9K का पहला बीटा संस्करण, साथ में बुनियादी लॉगिन और नेविगेशन।",
+    "roadmap.item.beta-1.features.1":
+        "बुनियादी Google OAuth लॉगिन",
+    "roadmap.item.beta-1.features.2":
+        "रेस्पॉन्सिव नेविगेशन बार",
+    "roadmap.item.beta-1.features.3":
+        "IGDB API से जुड़ी गेम खोज",
+    "roadmap.item.beta-1.features.4":
+        "गेम विवरण पेज",
+    "roadmap.item.beta-1.features.5":
+        "गेम स्थिति अपडेट सिस्टम",
     "about.title":
         "Game9K के बारे में",
     "about.subtitle":
@@ -6177,6 +7174,204 @@ const ar: Catalogue = {
         "إصلاحات",
     "roadmap.contribute":
         "تريد المساهمة في تطوير Game9K؟",
+    "roadmap.item.3.0.0.title":
+        "مزايا قادمة",
+    "roadmap.item.3.0.0.description":
+        "مزايا مخطّطة للإصدار الرئيسي القادم.",
+    "roadmap.item.3.0.0.features.1":
+        "ميزات اجتماعية ونظام أصدقاء",
+    "roadmap.item.3.0.0.features.2":
+        "تصدير قائمة الألعاب",
+    "roadmap.item.3.0.0.features.3":
+        "نظام إنجازات مخصّصة",
+    "roadmap.item.3.0.0.features.4":
+        "التكامل مع مزيد من منصّات الألعاب",
+    "roadmap.item.3.0.0.features.5":
+        "تحليلات وإحصاءات متقدّمة",
+    "roadmap.item.3.0.0.features.6":
+        "نظام وسوم مخصّصة",
+    "roadmap.item.3.0.0.features.7":
+        "اقتراحات ألعاب حسب تفضيلاتك",
+    "roadmap.item.3.0.0.improvements.1":
+        "لوحة مستخدم أكثر تخصيصًا",
+    "roadmap.item.3.0.0.improvements.2":
+        "تجربة أفضل على الهاتف",
+    "roadmap.item.3.0.0.improvements.3":
+        "تصفية وبحث متقدّمان",
+    "roadmap.item.2.0.0.title":
+        "إعادة بناء المنصّة بالكامل",
+    "roadmap.item.2.0.0.description":
+        "تصميم جديد شامل وتوسيع للمزايا، مع إدارة كاملة للمستخدمين ونظام تقييمات.",
+    "roadmap.item.2.0.0.features.1":
+        "إعادة تصميم كاملة بواجهة حديثة",
+    "roadmap.item.2.0.0.features.2":
+        "نظام تقييمات متقدّم مع نصوص وتقييم من ١ إلى ٥ نجوم",
+    "roadmap.item.2.0.0.features.3":
+        "لوحة إدارة كاملة",
+    "roadmap.item.2.0.0.features.4":
+        "نظام إبلاغ عن التقييمات والملفات الشخصية",
+    "roadmap.item.2.0.0.features.5":
+        "طرق دخول جديدة: Discord وSteam",
+    "roadmap.item.2.0.0.features.6":
+        "ملف شخصي مع نبذة وإعدادات خصوصية",
+    "roadmap.item.2.0.0.features.7":
+        "خيار ملف شخصي عام أو خاص",
+    "roadmap.item.2.0.0.features.8":
+        "سجل التقييمات داخل الملف الشخصي",
+    "roadmap.item.2.0.0.features.9":
+        "نظام تذاكر للمشرفين لمعالجة الإبلاغات",
+    "roadmap.item.2.0.0.features.10":
+        "نظام حظر وتعليق المستخدمين",
+    "roadmap.item.2.0.0.features.11":
+        "تحديث شروط الخدمة وسياسة الخصوصية",
+    "roadmap.item.2.0.0.features.12":
+        "صفحة خارطة طريق جديدة لمتابعة التطوّر",
+    "roadmap.item.2.0.0.improvements.1":
+        "نظام قائمة ألعاب مبسّط بأربع حالات فقط",
+    "roadmap.item.2.0.0.improvements.2":
+        "اختيار حالة اللعبة بخطوات أقل",
+    "roadmap.item.2.0.0.improvements.3":
+        "تغيير الحالة من بطاقة اللعبة دون فتح صفحتها",
+    "roadmap.item.2.0.0.improvements.4":
+        "ملف شخصي مُعاد تصميمه بخيارات تعديل أوسع",
+    "roadmap.item.2.0.0.improvements.5":
+        "صفحة رئيسية أفضل للمستخدمين الجدد",
+    "roadmap.item.2.0.0.improvements.6":
+        "تنقّل وتجربة استخدام أفضل",
+    "roadmap.item.2.0.0.improvements.7":
+        "توافق أفضل مع الهاتف",
+    "roadmap.item.2.0.0.improvements.8":
+        "تحسين الأداء وأوقات التحميل",
+    "roadmap.item.2.0.0.fixes.1":
+        "إصلاح عدة تفاوتات في الواجهة",
+    "roadmap.item.2.0.0.fixes.2":
+        "إصلاح حالات الدخول الحدّية",
+    "roadmap.item.2.0.0.fixes.3":
+        "تحسين معالجة الأخطاء ورسائل المستخدم",
+    "roadmap.item.2.0.0.fixes.4":
+        "تحسين قاعدة البيانات",
+    "roadmap.item.1.0.0.title":
+        "إصدار مقارنة الأسعار الفورية",
+    "roadmap.item.1.0.0.description":
+        "الإصدار الرسمي مع مقارنة أسعار فورية وتحسينات واضحة في التجربة.",
+    "roadmap.item.1.0.0.features.1":
+        "نظام مقارنة أسعار فورية",
+    "roadmap.item.1.0.0.features.2":
+        "إشعارات النجاح والأخطاء",
+    "roadmap.item.1.0.0.features.3":
+        "صورة مستخدم افتراضية",
+    "roadmap.item.1.0.0.features.4":
+        "جلب بيانات المستخدم من الخادم",
+    "roadmap.item.1.0.0.improvements.1":
+        "نافذة تحديث حالة اللعبة أوضح",
+    "roadmap.item.1.0.0.improvements.2":
+        "تحسينات في الملف الشخصي وقائمة المستخدم",
+    "roadmap.item.1.0.0.improvements.3":
+        "أداء أفضل بجلب البيانات من الخادم",
+    "roadmap.item.1.0.0.fixes.1":
+        "تنظيف ملفات غير ضرورية",
+    "roadmap.item.1.0.0.fixes.2":
+        "إصلاحات في الواجهة والتوافق مع الشاشات",
+    "roadmap.item.beta-6.title":
+        "الجوانب القانونية والسياسات",
+    "roadmap.item.beta-6.description":
+        "إضافة الصفحات القانونية وسياسات الخصوصية.",
+    "roadmap.item.beta-6.features.1":
+        "شروط الخدمة",
+    "roadmap.item.beta-6.features.2":
+        "سياسة الخصوصية",
+    "roadmap.item.beta-6.features.3":
+        "معلومات المطوّر في التذييل",
+    "roadmap.item.beta-6.improvements.1":
+        "بنية تنقّل أوضح للصفحات القانونية",
+    "roadmap.item.beta-6.improvements.2":
+        "استكمال معلومات التذييل",
+    "roadmap.item.beta-5.title":
+        "نظام إدارة الألعاب",
+    "roadmap.item.beta-5.description":
+        "تنفيذ كامل لنظام إدارة حالات الألعاب.",
+    "roadmap.item.beta-5.features.1":
+        "واجهة برمجية لجلب حالة لعبة حسب المستخدم",
+    "roadmap.item.beta-5.features.2":
+        "تكامل بيانات IGDB في قوائم الألعاب",
+    "roadmap.item.beta-5.features.3":
+        "مكوّن بطاقة لعبة قابل لإعادة الاستخدام",
+    "roadmap.item.beta-5.features.4":
+        "نظام ترقيم صفحات لقوائم الألعاب",
+    "roadmap.item.beta-5.improvements.1":
+        "تحسين حدّ الطلبات (٦٠ طلبًا في الدقيقة)",
+    "roadmap.item.beta-5.improvements.2":
+        "تنظيم أفضل للمكوّنات",
+    "roadmap.item.beta-5.fixes.1":
+        "إصلاحات النشر وإعداد الصور",
+    "roadmap.item.beta-5.fixes.2":
+        "تحسين استعلامات قاعدة البيانات",
+    "roadmap.item.beta-4.title":
+        "نظام الملف الشخصي",
+    "roadmap.item.beta-4.description":
+        "تنفيذ كامل لنظام الملفات الشخصية.",
+    "roadmap.item.beta-4.features.1":
+        "صفحات الملف الشخصي",
+    "roadmap.item.beta-4.features.2":
+        "نظام اسم مستخدم فريد",
+    "roadmap.item.beta-4.features.3":
+        "صفحة رئيسية مخصّصة",
+    "roadmap.item.beta-4.features.4":
+        "صفحة إعدادات المستخدم",
+    "roadmap.item.beta-4.improvements.1":
+        "واجهة دخول أفضل",
+    "roadmap.item.beta-4.improvements.2":
+        "تجربة تنقّل أفضل",
+    "roadmap.item.beta-4.fixes.1":
+        "إصلاحات بناء صفحة الإعدادات",
+    "roadmap.item.beta-4.fixes.2":
+        "التحقّق من الدخول في جميع المسارات",
+    "roadmap.item.beta-3.title":
+        "الانتقال إلى Prisma",
+    "roadmap.item.beta-3.description":
+        "نقل نظام قاعدة البيانات بالكامل إلى Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "تكامل كامل مع Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "مخطّط قاعدة بيانات محسّن",
+    "roadmap.item.beta-3.features.3":
+        "محوّلات NextAuth.js مع Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "إدارة أفضل لاتصالات قاعدة البيانات",
+    "roadmap.item.beta-3.improvements.2":
+        "استعلامات محسّنة للأداء",
+    "roadmap.item.beta-3.fixes.1":
+        "إصلاحات نشر Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "التحقّق من الدخول في الواجهات البرمجية",
+    "roadmap.item.beta-2.title":
+        "تحسينات الأداء والواجهة",
+    "roadmap.item.beta-2.description":
+        "تحسين الأداء وتطوير واجهة الاستخدام.",
+    "roadmap.item.beta-2.improvements.1":
+        "استبدال وسوم img بـ Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "مكوّن أفضل للنتائج الفارغة",
+    "roadmap.item.beta-2.improvements.3":
+        "تحسين اتصال قاعدة البيانات",
+    "roadmap.item.beta-2.fixes.1":
+        "إصلاحات النشر وإعداد وسيط IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "تعبئة حالة اللعبة تلقائيًا في النافذة",
+    "roadmap.item.beta-1.title":
+        "أول إصدار تجريبي",
+    "roadmap.item.beta-1.description":
+        "أول إصدار تجريبي من Game9K مع دخول وتنقّل أساسيين.",
+    "roadmap.item.beta-1.features.1":
+        "دخول أساسي عبر Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "شريط تنقّل متجاوب",
+    "roadmap.item.beta-1.features.3":
+        "بحث عن الألعاب متكامل مع IGDB API",
+    "roadmap.item.beta-1.features.4":
+        "صفحة تفاصيل اللعبة",
+    "roadmap.item.beta-1.features.5":
+        "نظام تحديث حالة اللعبة",
     "about.title":
         "حول Game9K",
     "about.subtitle":
@@ -7346,6 +8541,204 @@ const fr: Catalogue = {
         "Corrections",
     "roadmap.contribute":
         "Vous voulez contribuer au développement de Game9K ?",
+    "roadmap.item.3.0.0.title":
+        "Fonctionnalités à venir",
+    "roadmap.item.3.0.0.description":
+        "Fonctionnalités prévues pour la prochaine version majeure.",
+    "roadmap.item.3.0.0.features.1":
+        "Fonctions sociales et système d'amis",
+    "roadmap.item.3.0.0.features.2":
+        "Export du backlog",
+    "roadmap.item.3.0.0.features.3":
+        "Système de succès personnalisés",
+    "roadmap.item.3.0.0.features.4":
+        "Intégration de nouvelles plateformes de jeux",
+    "roadmap.item.3.0.0.features.5":
+        "Analyses et statistiques avancées",
+    "roadmap.item.3.0.0.features.6":
+        "Système d'étiquettes personnalisées",
+    "roadmap.item.3.0.0.features.7":
+        "Recommandations selon vos goûts",
+    "roadmap.item.3.0.0.improvements.1":
+        "Tableau de bord plus personnalisé",
+    "roadmap.item.3.0.0.improvements.2":
+        "Meilleure expérience mobile",
+    "roadmap.item.3.0.0.improvements.3":
+        "Filtres et recherche avancés",
+    "roadmap.item.2.0.0.title":
+        "Refonte complète de la plateforme",
+    "roadmap.item.2.0.0.description":
+        "Refonte majeure et extension des fonctionnalités, avec gestion des utilisateurs et système d'avis complet.",
+    "roadmap.item.2.0.0.features.1":
+        "Refonte complète avec une interface moderne",
+    "roadmap.item.2.0.0.features.2":
+        "Système d'avis avancé avec texte et note de 1 à 5 étoiles",
+    "roadmap.item.2.0.0.features.3":
+        "Tableau d'administration complet",
+    "roadmap.item.2.0.0.features.4":
+        "Système de signalement des avis et des profils",
+    "roadmap.item.2.0.0.features.5":
+        "Nouveaux moyens de connexion : Discord et Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Profil avec biographie et réglages de confidentialité",
+    "roadmap.item.2.0.0.features.7":
+        "Profil public ou privé",
+    "roadmap.item.2.0.0.features.8":
+        "Historique des avis sur le profil",
+    "roadmap.item.2.0.0.features.9":
+        "Système de tickets pour traiter les signalements",
+    "roadmap.item.2.0.0.features.10":
+        "Système de bannissement et de suspension",
+    "roadmap.item.2.0.0.features.11":
+        "Conditions d'utilisation et politique de confidentialité mises à jour",
+    "roadmap.item.2.0.0.features.12":
+        "Nouvelle page de feuille de route pour suivre l'évolution",
+    "roadmap.item.2.0.0.improvements.1":
+        "Backlog simplifié, seulement 4 états",
+    "roadmap.item.2.0.0.improvements.2":
+        "Sélection du statut plus rapide",
+    "roadmap.item.2.0.0.improvements.3":
+        "Changer le statut depuis la carte du jeu sans ouvrir la fiche",
+    "roadmap.item.2.0.0.improvements.4":
+        "Profil refondu avec plus d'options de modification",
+    "roadmap.item.2.0.0.improvements.5":
+        "Page d'accueil mieux pensée pour les nouveaux venus",
+    "roadmap.item.2.0.0.improvements.6":
+        "Navigation et expérience améliorées",
+    "roadmap.item.2.0.0.improvements.7":
+        "Meilleure adaptation au mobile",
+    "roadmap.item.2.0.0.improvements.8":
+        "Performance et temps de chargement optimisés",
+    "roadmap.item.2.0.0.fixes.1":
+        "Diverses incohérences d'interface corrigées",
+    "roadmap.item.2.0.0.fixes.2":
+        "Cas limites d'authentification corrigés",
+    "roadmap.item.2.0.0.fixes.3":
+        "Meilleure gestion des erreurs et des messages",
+    "roadmap.item.2.0.0.fixes.4":
+        "Optimisation de la base de données",
+    "roadmap.item.1.0.0.title":
+        "Sortie de la comparaison de prix en temps réel",
+    "roadmap.item.1.0.0.description":
+        "Version officielle avec comparaison de prix en temps réel et nettes améliorations de l'expérience.",
+    "roadmap.item.1.0.0.features.1":
+        "Comparaison de prix en temps réel",
+    "roadmap.item.1.0.0.features.2":
+        "Notifications de succès et d'erreur",
+    "roadmap.item.1.0.0.features.3":
+        "Image de profil par défaut",
+    "roadmap.item.1.0.0.features.4":
+        "Récupération des données utilisateur côté serveur",
+    "roadmap.item.1.0.0.improvements.1":
+        "Fenêtre de changement de statut plus claire",
+    "roadmap.item.1.0.0.improvements.2":
+        "Améliorations du profil et du menu utilisateur",
+    "roadmap.item.1.0.0.improvements.3":
+        "Performances optimisées côté serveur",
+    "roadmap.item.1.0.0.fixes.1":
+        "Suppression des fichiers inutiles",
+    "roadmap.item.1.0.0.fixes.2":
+        "Corrections d'interface et de responsive",
+    "roadmap.item.beta-6.title":
+        "Mentions légales et politiques",
+    "roadmap.item.beta-6.description":
+        "Ajout des pages légales et des politiques de confidentialité.",
+    "roadmap.item.beta-6.features.1":
+        "Conditions d'utilisation",
+    "roadmap.item.beta-6.features.2":
+        "Politique de confidentialité",
+    "roadmap.item.beta-6.features.3":
+        "Informations sur le développeur dans le pied de page",
+    "roadmap.item.beta-6.improvements.1":
+        "Meilleure structure de navigation légale",
+    "roadmap.item.beta-6.improvements.2":
+        "Informations complètes dans le pied de page",
+    "roadmap.item.beta-5.title":
+        "Système de gestion des jeux",
+    "roadmap.item.beta-5.description":
+        "Mise en place complète de la gestion des statuts de jeu.",
+    "roadmap.item.beta-5.features.1":
+        "API pour obtenir le statut d'un jeu par utilisateur",
+    "roadmap.item.beta-5.features.2":
+        "Intégration des données IGDB pour les listes",
+    "roadmap.item.beta-5.features.3":
+        "Composant de carte de jeu réutilisable",
+    "roadmap.item.beta-5.features.4":
+        "Pagination des listes de jeux",
+    "roadmap.item.beta-5.improvements.1":
+        "Limitation du débit optimisée (60 requêtes/minute)",
+    "roadmap.item.beta-5.improvements.2":
+        "Meilleure organisation des composants",
+    "roadmap.item.beta-5.fixes.1":
+        "Corrections de déploiement et de configuration des images",
+    "roadmap.item.beta-5.fixes.2":
+        "Optimisation des requêtes en base",
+    "roadmap.item.beta-4.title":
+        "Système de profil utilisateur",
+    "roadmap.item.beta-4.description":
+        "Mise en place complète du système de profils.",
+    "roadmap.item.beta-4.features.1":
+        "Pages de profil",
+    "roadmap.item.beta-4.features.2":
+        "Système de nom d'utilisateur unique",
+    "roadmap.item.beta-4.features.3":
+        "Page d'accueil personnalisée",
+    "roadmap.item.beta-4.features.4":
+        "Page de réglages",
+    "roadmap.item.beta-4.improvements.1":
+        "Interface de connexion améliorée",
+    "roadmap.item.beta-4.improvements.2":
+        "Meilleure expérience de navigation",
+    "roadmap.item.beta-4.fixes.1":
+        "Corrections de build sur les réglages",
+    "roadmap.item.beta-4.fixes.2":
+        "Vérification de session sur toutes les routes",
+    "roadmap.item.beta-3.title":
+        "Migration vers Prisma",
+    "roadmap.item.beta-3.description":
+        "Migration complète de la base de données vers Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Intégration complète de Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Schéma de base optimisé",
+    "roadmap.item.beta-3.features.3":
+        "Adaptateurs NextAuth.js avec Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Meilleure gestion des connexions",
+    "roadmap.item.beta-3.improvements.2":
+        "Requêtes optimisées pour la performance",
+    "roadmap.item.beta-3.fixes.1":
+        "Corrections de déploiement Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Vérification de session dans les API",
+    "roadmap.item.beta-2.title":
+        "Améliorations de performance et d'interface",
+    "roadmap.item.beta-2.description":
+        "Optimisations de performance et améliorations de l'interface.",
+    "roadmap.item.beta-2.improvements.1":
+        "Balises img remplacées par Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "Meilleur composant de résultats vides",
+    "roadmap.item.beta-2.improvements.3":
+        "Optimisation de la connexion à la base",
+    "roadmap.item.beta-2.fixes.1":
+        "Corrections de déploiement et du proxy IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Pré-remplissage du statut dans la fenêtre",
+    "roadmap.item.beta-1.title":
+        "Première version bêta",
+    "roadmap.item.beta-1.description":
+        "Première version bêta de Game9K avec connexion et navigation de base.",
+    "roadmap.item.beta-1.features.1":
+        "Connexion Google OAuth de base",
+    "roadmap.item.beta-1.features.2":
+        "Barre de navigation responsive",
+    "roadmap.item.beta-1.features.3":
+        "Recherche de jeux intégrée à l'API IGDB",
+    "roadmap.item.beta-1.features.4":
+        "Page de détails d'un jeu",
+    "roadmap.item.beta-1.features.5":
+        "Système de changement de statut",
     "about.title":
         "À propos de Game9K",
     "about.subtitle":
@@ -8515,6 +9908,204 @@ const pt: Catalogue = {
         "Correções",
     "roadmap.contribute":
         "Quer contribuir com o desenvolvimento do Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Funcionalidades futuras",
+    "roadmap.item.3.0.0.description":
+        "Funcionalidades previstas para a próxima versão principal.",
+    "roadmap.item.3.0.0.features.1":
+        "Funcionalidades sociais e sistema de amigos",
+    "roadmap.item.3.0.0.features.2":
+        "Exportação do backlog",
+    "roadmap.item.3.0.0.features.3":
+        "Sistema de conquistas personalizadas",
+    "roadmap.item.3.0.0.features.4":
+        "Integração com mais plataformas de jogos",
+    "roadmap.item.3.0.0.features.5":
+        "Análises e estatísticas avançadas",
+    "roadmap.item.3.0.0.features.6":
+        "Sistema de etiquetas personalizadas",
+    "roadmap.item.3.0.0.features.7":
+        "Recomendações com base nas preferências",
+    "roadmap.item.3.0.0.improvements.1":
+        "Painel do utilizador com informação mais pessoal",
+    "roadmap.item.3.0.0.improvements.2":
+        "Melhor experiência no telemóvel",
+    "roadmap.item.3.0.0.improvements.3":
+        "Filtros e pesquisa avançados",
+    "roadmap.item.2.0.0.title":
+        "Remodelação completa da plataforma",
+    "roadmap.item.2.0.0.description":
+        "Redesenho integral e expansão de funcionalidades, com gestão de utilizadores e sistema de críticas completo.",
+    "roadmap.item.2.0.0.features.1":
+        "Redesenho completo com uma interface moderna",
+    "roadmap.item.2.0.0.features.2":
+        "Sistema de críticas avançado com texto e avaliação de 1 a 5 estrelas",
+    "roadmap.item.2.0.0.features.3":
+        "Painel de administração completo",
+    "roadmap.item.2.0.0.features.4":
+        "Sistema de denúncias de críticas e perfis",
+    "roadmap.item.2.0.0.features.5":
+        "Novos métodos de entrada: Discord e Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Perfil com biografia e definições de privacidade",
+    "roadmap.item.2.0.0.features.7":
+        "Perfil público ou privado",
+    "roadmap.item.2.0.0.features.8":
+        "Histórico de críticas no perfil",
+    "roadmap.item.2.0.0.features.9":
+        "Sistema de tickets para gerir denúncias",
+    "roadmap.item.2.0.0.features.10":
+        "Sistema de banimento e suspensão",
+    "roadmap.item.2.0.0.features.11":
+        "Termos de Serviço e Política de Privacidade atualizados",
+    "roadmap.item.2.0.0.features.12":
+        "Nova página de roteiro para acompanhar a evolução",
+    "roadmap.item.2.0.0.improvements.1":
+        "Backlog simplificado, apenas 4 estados",
+    "roadmap.item.2.0.0.improvements.2":
+        "Processo de escolha de estado mais rápido",
+    "roadmap.item.2.0.0.improvements.3":
+        "Alterar o estado direto do cartão do jogo, sem abrir a página",
+    "roadmap.item.2.0.0.improvements.4":
+        "Perfil renovado com mais opções de edição",
+    "roadmap.item.2.0.0.improvements.5":
+        "Página inicial com melhor acolhimento de novos utilizadores",
+    "roadmap.item.2.0.0.improvements.6":
+        "Navegação e experiência melhoradas",
+    "roadmap.item.2.0.0.improvements.7":
+        "Melhor adaptação ao telemóvel",
+    "roadmap.item.2.0.0.improvements.8":
+        "Desempenho e tempos de carregamento otimizados",
+    "roadmap.item.2.0.0.fixes.1":
+        "Corrigidas várias inconsistências de interface",
+    "roadmap.item.2.0.0.fixes.2":
+        "Corrigidos casos limite de autenticação",
+    "roadmap.item.2.0.0.fixes.3":
+        "Melhor tratamento de erros e avisos",
+    "roadmap.item.2.0.0.fixes.4":
+        "Otimização da base de dados",
+    "roadmap.item.1.0.0.title":
+        "Lançamento da comparação de preços em tempo real",
+    "roadmap.item.1.0.0.description":
+        "Versão oficial com comparação de preços em tempo real e melhorias claras na experiência.",
+    "roadmap.item.1.0.0.features.1":
+        "Sistema de comparação de preços em tempo real",
+    "roadmap.item.1.0.0.features.2":
+        "Notificações de sucesso e de erro",
+    "roadmap.item.1.0.0.features.3":
+        "Imagem de utilizador predefinida",
+    "roadmap.item.1.0.0.features.4":
+        "Obtenção de dados do utilizador no servidor",
+    "roadmap.item.1.0.0.improvements.1":
+        "Janela de atualização de estado mais clara",
+    "roadmap.item.1.0.0.improvements.2":
+        "Melhorias no perfil e no menu do utilizador",
+    "roadmap.item.1.0.0.improvements.3":
+        "Desempenho otimizado com carregamento no servidor",
+    "roadmap.item.1.0.0.fixes.1":
+        "Limpeza de ficheiros desnecessários",
+    "roadmap.item.1.0.0.fixes.2":
+        "Correções de interface e de responsividade",
+    "roadmap.item.beta-6.title":
+        "Legal e políticas",
+    "roadmap.item.beta-6.description":
+        "Adição das páginas legais e das políticas de privacidade.",
+    "roadmap.item.beta-6.features.1":
+        "Termos de Serviço",
+    "roadmap.item.beta-6.features.2":
+        "Política de Privacidade",
+    "roadmap.item.beta-6.features.3":
+        "Informação do programador no rodapé",
+    "roadmap.item.beta-6.improvements.1":
+        "Melhor estrutura de navegação legal",
+    "roadmap.item.beta-6.improvements.2":
+        "Informação completa no rodapé",
+    "roadmap.item.beta-5.title":
+        "Sistema de gestão de jogos",
+    "roadmap.item.beta-5.description":
+        "Implementação completa do sistema de estados dos jogos.",
+    "roadmap.item.beta-5.features.1":
+        "API para obter o estado de um jogo por utilizador",
+    "roadmap.item.beta-5.features.2":
+        "Integração de dados da IGDB nas listas",
+    "roadmap.item.beta-5.features.3":
+        "Componente de cartão de jogo reutilizável",
+    "roadmap.item.beta-5.features.4":
+        "Paginação nas listas de jogos",
+    "roadmap.item.beta-5.improvements.1":
+        "Limite de pedidos otimizado (60 por minuto)",
+    "roadmap.item.beta-5.improvements.2":
+        "Melhor organização dos componentes",
+    "roadmap.item.beta-5.fixes.1":
+        "Correções de implementação e configuração de imagens",
+    "roadmap.item.beta-5.fixes.2":
+        "Otimização de consultas à base de dados",
+    "roadmap.item.beta-4.title":
+        "Sistema de perfil de utilizador",
+    "roadmap.item.beta-4.description":
+        "Implementação completa do sistema de perfis.",
+    "roadmap.item.beta-4.features.1":
+        "Páginas de perfil",
+    "roadmap.item.beta-4.features.2":
+        "Sistema de nome de utilizador único",
+    "roadmap.item.beta-4.features.3":
+        "Página inicial personalizada",
+    "roadmap.item.beta-4.features.4":
+        "Página de definições",
+    "roadmap.item.beta-4.improvements.1":
+        "Interface de entrada melhorada",
+    "roadmap.item.beta-4.improvements.2":
+        "Melhor experiência de navegação",
+    "roadmap.item.beta-4.fixes.1":
+        "Correções de compilação nas definições",
+    "roadmap.item.beta-4.fixes.2":
+        "Validação de sessão em todas as rotas",
+    "roadmap.item.beta-3.title":
+        "Migração para Prisma",
+    "roadmap.item.beta-3.description":
+        "Migração completa da base de dados para Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Integração completa do Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Esquema de base de dados otimizado",
+    "roadmap.item.beta-3.features.3":
+        "Adaptadores NextAuth.js com Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Melhor gestão de ligações à base de dados",
+    "roadmap.item.beta-3.improvements.2":
+        "Consultas otimizadas para desempenho",
+    "roadmap.item.beta-3.fixes.1":
+        "Correções de implementação do Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Validação de sessão nas APIs",
+    "roadmap.item.beta-2.title":
+        "Melhorias de desempenho e interface",
+    "roadmap.item.beta-2.description":
+        "Otimizações de desempenho e melhorias de interface.",
+    "roadmap.item.beta-2.improvements.1":
+        "Etiquetas img substituídas por Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "Melhor componente de resultados vazios",
+    "roadmap.item.beta-2.improvements.3":
+        "Otimização da ligação à base de dados",
+    "roadmap.item.beta-2.fixes.1":
+        "Correções de implementação e do proxy IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Preenchimento automático do estado na janela",
+    "roadmap.item.beta-1.title":
+        "Primeira versão beta",
+    "roadmap.item.beta-1.description":
+        "Primeira versão beta do Game9K com entrada e navegação básicas.",
+    "roadmap.item.beta-1.features.1":
+        "Entrada básica com Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "Barra de navegação responsiva",
+    "roadmap.item.beta-1.features.3":
+        "Pesquisa de jogos integrada na API IGDB",
+    "roadmap.item.beta-1.features.4":
+        "Página de detalhes do jogo",
+    "roadmap.item.beta-1.features.5":
+        "Sistema de atualização de estado",
     "about.title":
         "Sobre o Game9K",
     "about.subtitle":
@@ -9684,6 +11275,204 @@ const ru: Catalogue = {
         "Исправления",
     "roadmap.contribute":
         "Хотите помочь в разработке Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Будущие возможности",
+    "roadmap.item.3.0.0.description":
+        "Запланированные возможности следующей крупной версии.",
+    "roadmap.item.3.0.0.features.1":
+        "Социальные функции и система друзей",
+    "roadmap.item.3.0.0.features.2":
+        "Экспорт списка игр",
+    "roadmap.item.3.0.0.features.3":
+        "Система собственных достижений",
+    "roadmap.item.3.0.0.features.4":
+        "Интеграция с другими игровыми платформами",
+    "roadmap.item.3.0.0.features.5":
+        "Расширенная аналитика и статистика",
+    "roadmap.item.3.0.0.features.6":
+        "Система собственных тегов",
+    "roadmap.item.3.0.0.features.7":
+        "Рекомендации игр по вашим предпочтениям",
+    "roadmap.item.3.0.0.improvements.1":
+        "Более персональная панель пользователя",
+    "roadmap.item.3.0.0.improvements.2":
+        "Улучшенная работа на телефоне",
+    "roadmap.item.3.0.0.improvements.3":
+        "Расширенные фильтры и поиск",
+    "roadmap.item.2.0.0.title":
+        "Полное обновление платформы",
+    "roadmap.item.2.0.0.description":
+        "Масштабный редизайн и расширение функций, включая управление пользователями и систему отзывов.",
+    "roadmap.item.2.0.0.features.1":
+        "Полный редизайн с современным интерфейсом",
+    "roadmap.item.2.0.0.features.2":
+        "Продвинутая система отзывов с текстом и оценкой от 1 до 5 звёзд",
+    "roadmap.item.2.0.0.features.3":
+        "Полная панель администратора",
+    "roadmap.item.2.0.0.features.4":
+        "Система жалоб на отзывы и профили",
+    "roadmap.item.2.0.0.features.5":
+        "Новые способы входа: Discord и Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Профиль с биографией и настройками приватности",
+    "roadmap.item.2.0.0.features.7":
+        "Открытый или закрытый профиль",
+    "roadmap.item.2.0.0.features.8":
+        "История отзывов в профиле",
+    "roadmap.item.2.0.0.features.9":
+        "Система обращений для рассмотрения жалоб",
+    "roadmap.item.2.0.0.features.10":
+        "Система блокировки и приостановки пользователей",
+    "roadmap.item.2.0.0.features.11":
+        "Обновлённые условия использования и политика конфиденциальности",
+    "roadmap.item.2.0.0.features.12":
+        "Страница плана развития платформы",
+    "roadmap.item.2.0.0.improvements.1":
+        "Упрощённый список игр: всего 4 статуса",
+    "roadmap.item.2.0.0.improvements.2":
+        "Более быстрый выбор статуса игры",
+    "roadmap.item.2.0.0.improvements.3":
+        "Смена статуса прямо с карточки игры, без перехода на страницу",
+    "roadmap.item.2.0.0.improvements.4":
+        "Обновлённый профиль с расширенным редактированием",
+    "roadmap.item.2.0.0.improvements.5":
+        "Главная страница удобнее для новых пользователей",
+    "roadmap.item.2.0.0.improvements.6":
+        "Улучшенные навигация и опыт использования",
+    "roadmap.item.2.0.0.improvements.7":
+        "Лучшая адаптация под мобильные",
+    "roadmap.item.2.0.0.improvements.8":
+        "Оптимизированные производительность и загрузка",
+    "roadmap.item.2.0.0.fixes.1":
+        "Исправлены различные несоответствия интерфейса",
+    "roadmap.item.2.0.0.fixes.2":
+        "Исправлены граничные случаи входа",
+    "roadmap.item.2.0.0.fixes.3":
+        "Улучшены обработка ошибок и сообщения",
+    "roadmap.item.2.0.0.fixes.4":
+        "Оптимизация базы данных",
+    "roadmap.item.1.0.0.title":
+        "Выпуск сравнения цен в реальном времени",
+    "roadmap.item.1.0.0.description":
+        "Официальный выпуск со сравнением цен в реальном времени и заметными улучшениями.",
+    "roadmap.item.1.0.0.features.1":
+        "Сравнение цен в реальном времени",
+    "roadmap.item.1.0.0.features.2":
+        "Уведомления об успехе и ошибках",
+    "roadmap.item.1.0.0.features.3":
+        "Стандартное изображение пользователя",
+    "roadmap.item.1.0.0.features.4":
+        "Загрузка данных пользователя на сервере",
+    "roadmap.item.1.0.0.improvements.1":
+        "Более понятное окно смены статуса игры",
+    "roadmap.item.1.0.0.improvements.2":
+        "Улучшения профиля и меню пользователя",
+    "roadmap.item.1.0.0.improvements.3":
+        "Оптимизация за счёт серверной загрузки",
+    "roadmap.item.1.0.0.fixes.1":
+        "Удалены ненужные файлы",
+    "roadmap.item.1.0.0.fixes.2":
+        "Исправления интерфейса и адаптивности",
+    "roadmap.item.beta-6.title":
+        "Правовая информация и политики",
+    "roadmap.item.beta-6.description":
+        "Добавлены правовые страницы и политики конфиденциальности.",
+    "roadmap.item.beta-6.features.1":
+        "Условия использования",
+    "roadmap.item.beta-6.features.2":
+        "Политика конфиденциальности",
+    "roadmap.item.beta-6.features.3":
+        "Информация о разработчике в подвале",
+    "roadmap.item.beta-6.improvements.1":
+        "Более понятная структура правовых страниц",
+    "roadmap.item.beta-6.improvements.2":
+        "Полная информация в подвале",
+    "roadmap.item.beta-5.title":
+        "Система управления играми",
+    "roadmap.item.beta-5.description":
+        "Полностью реализовано управление статусами игр.",
+    "roadmap.item.beta-5.features.1":
+        "API для получения статуса игры по пользователю",
+    "roadmap.item.beta-5.features.2":
+        "Данные IGDB в списках игр",
+    "roadmap.item.beta-5.features.3":
+        "Переиспользуемая карточка игры",
+    "roadmap.item.beta-5.features.4":
+        "Постраничная навигация в списках",
+    "roadmap.item.beta-5.improvements.1":
+        "Оптимизирован лимит запросов (60 в минуту)",
+    "roadmap.item.beta-5.improvements.2":
+        "Лучшая структура компонентов",
+    "roadmap.item.beta-5.fixes.1":
+        "Исправления развёртывания и настройки изображений",
+    "roadmap.item.beta-5.fixes.2":
+        "Оптимизация запросов к базе данных",
+    "roadmap.item.beta-4.title":
+        "Система профилей",
+    "roadmap.item.beta-4.description":
+        "Полностью реализована система профилей пользователей.",
+    "roadmap.item.beta-4.features.1":
+        "Страницы профилей",
+    "roadmap.item.beta-4.features.2":
+        "Система уникальных имён пользователей",
+    "roadmap.item.beta-4.features.3":
+        "Персональная главная страница",
+    "roadmap.item.beta-4.features.4":
+        "Страница настроек",
+    "roadmap.item.beta-4.improvements.1":
+        "Улучшенный интерфейс входа",
+    "roadmap.item.beta-4.improvements.2":
+        "Более удобная навигация",
+    "roadmap.item.beta-4.fixes.1":
+        "Исправления сборки страницы настроек",
+    "roadmap.item.beta-4.fixes.2":
+        "Проверка входа на всех маршрутах",
+    "roadmap.item.beta-3.title":
+        "Переход на Prisma",
+    "roadmap.item.beta-3.description":
+        "Полный перенос базы данных на Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Полная интеграция Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Оптимизированная схема базы данных",
+    "roadmap.item.beta-3.features.3":
+        "Адаптеры NextAuth.js с Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Лучшее управление соединениями с базой",
+    "roadmap.item.beta-3.improvements.2":
+        "Оптимизированные запросы",
+    "roadmap.item.beta-3.fixes.1":
+        "Исправления развёртывания Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Проверка входа в API",
+    "roadmap.item.beta-2.title":
+        "Улучшения производительности и интерфейса",
+    "roadmap.item.beta-2.description":
+        "Оптимизация производительности и доработка интерфейса.",
+    "roadmap.item.beta-2.improvements.1":
+        "Теги img заменены на Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "Улучшен компонент пустых результатов",
+    "roadmap.item.beta-2.improvements.3":
+        "Оптимизировано подключение к базе данных",
+    "roadmap.item.beta-2.fixes.1":
+        "Исправления развёртывания и прокси IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Автозаполнение статуса в окне",
+    "roadmap.item.beta-1.title":
+        "Первая бета-версия",
+    "roadmap.item.beta-1.description":
+        "Первая бета-версия Game9K с базовым входом и навигацией.",
+    "roadmap.item.beta-1.features.1":
+        "Базовый вход через Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "Адаптивная панель навигации",
+    "roadmap.item.beta-1.features.3":
+        "Поиск игр через IGDB API",
+    "roadmap.item.beta-1.features.4":
+        "Страница сведений об игре",
+    "roadmap.item.beta-1.features.5":
+        "Система обновления статуса игры",
     "about.title":
         "О Game9K",
     "about.subtitle":
@@ -10853,6 +12642,204 @@ const ja: Catalogue = {
         "修正",
     "roadmap.contribute":
         "Game9K の開発に貢献しませんか？",
+    "roadmap.item.3.0.0.title":
+        "今後の機能",
+    "roadmap.item.3.0.0.description":
+        "次のメジャーバージョンで予定している機能。",
+    "roadmap.item.3.0.0.features.1":
+        "ソーシャル機能とフレンドシステム",
+    "roadmap.item.3.0.0.features.2":
+        "バックログのエクスポート",
+    "roadmap.item.3.0.0.features.3":
+        "カスタム実績システム",
+    "roadmap.item.3.0.0.features.4":
+        "より多くのゲームプラットフォームとの連携",
+    "roadmap.item.3.0.0.features.5":
+        "高度なゲーム分析と統計",
+    "roadmap.item.3.0.0.features.6":
+        "カスタムタグシステム",
+    "roadmap.item.3.0.0.features.7":
+        "好みに合わせたゲームのおすすめ",
+    "roadmap.item.3.0.0.improvements.1":
+        "よりパーソナルなユーザーダッシュボード",
+    "roadmap.item.3.0.0.improvements.2":
+        "モバイルでの体験を改善",
+    "roadmap.item.3.0.0.improvements.3":
+        "高度な絞り込みと検索",
+    "roadmap.item.2.0.0.title":
+        "プラットフォーム全面リニューアル",
+    "roadmap.item.2.0.0.description":
+        "モダンなデザインへの全面刷新と機能拡張、ユーザー管理とレビュー機能を整備。",
+    "roadmap.item.2.0.0.features.1":
+        "モダンな UI への全面的なデザイン刷新",
+    "roadmap.item.2.0.0.features.2":
+        "テキストと 1〜5 つ星評価に対応したレビュー機能",
+    "roadmap.item.2.0.0.features.3":
+        "管理者向けダッシュボード",
+    "roadmap.item.2.0.0.features.4":
+        "レビューとプロフィールの通報機能",
+    "roadmap.item.2.0.0.features.5":
+        "新しいログイン方法：Discord と Steam",
+    "roadmap.item.2.0.0.features.6":
+        "自己紹介とプライバシー設定を備えたプロフィール",
+    "roadmap.item.2.0.0.features.7":
+        "プロフィールの公開・非公開設定",
+    "roadmap.item.2.0.0.features.8":
+        "プロフィールでのレビュー履歴の表示",
+    "roadmap.item.2.0.0.features.9":
+        "通報対応のための管理者チケット",
+    "roadmap.item.2.0.0.features.10":
+        "ユーザーの利用停止・凍結機能",
+    "roadmap.item.2.0.0.features.11":
+        "利用規約とプライバシーポリシーの更新",
+    "roadmap.item.2.0.0.features.12":
+        "進化を追える新しいロードマップページ",
+    "roadmap.item.2.0.0.improvements.1":
+        "バックログを簡素化し 4 つの状態のみに",
+    "roadmap.item.2.0.0.improvements.2":
+        "ゲームの状態をより少ない手順で選択",
+    "roadmap.item.2.0.0.improvements.3":
+        "ゲームページを開かずカードから状態を変更",
+    "roadmap.item.2.0.0.improvements.4":
+        "編集項目を増やしたプロフィールの刷新",
+    "roadmap.item.2.0.0.improvements.5":
+        "初めての人にやさしいホームページ",
+    "roadmap.item.2.0.0.improvements.6":
+        "ナビゲーションと使い勝手の改善",
+    "roadmap.item.2.0.0.improvements.7":
+        "モバイル表示の最適化",
+    "roadmap.item.2.0.0.improvements.8":
+        "パフォーマンスと読み込み時間の最適化",
+    "roadmap.item.2.0.0.fixes.1":
+        "UI のさまざまな不整合を修正",
+    "roadmap.item.2.0.0.fixes.2":
+        "ログインの例外ケースを修正",
+    "roadmap.item.2.0.0.fixes.3":
+        "エラー処理とメッセージを改善",
+    "roadmap.item.2.0.0.fixes.4":
+        "データベースの最適化",
+    "roadmap.item.1.0.0.title":
+        "リアルタイム価格比較のリリース",
+    "roadmap.item.1.0.0.description":
+        "リアルタイムの価格比較と使い勝手の大幅な改善を備えた正式版。",
+    "roadmap.item.1.0.0.features.1":
+        "リアルタイム価格比較システム",
+    "roadmap.item.1.0.0.features.2":
+        "成功・エラーの通知",
+    "roadmap.item.1.0.0.features.3":
+        "デフォルトのユーザー画像",
+    "roadmap.item.1.0.0.features.4":
+        "サーバー側でのユーザーデータ取得",
+    "roadmap.item.1.0.0.improvements.1":
+        "ゲーム状態の更新ウィンドウを改善",
+    "roadmap.item.1.0.0.improvements.2":
+        "プロフィールページとユーザーメニューの改善",
+    "roadmap.item.1.0.0.improvements.3":
+        "サーバー側取得によるパフォーマンス最適化",
+    "roadmap.item.1.0.0.fixes.1":
+        "不要なファイルの整理",
+    "roadmap.item.1.0.0.fixes.2":
+        "UI とレスポンシブ表示の修正",
+    "roadmap.item.beta-6.title":
+        "法務とポリシー",
+    "roadmap.item.beta-6.description":
+        "法務ページとプライバシーポリシーを追加。",
+    "roadmap.item.beta-6.features.1":
+        "利用規約",
+    "roadmap.item.beta-6.features.2":
+        "プライバシーポリシー",
+    "roadmap.item.beta-6.features.3":
+        "フッターの開発者情報",
+    "roadmap.item.beta-6.improvements.1":
+        "法務ページのナビゲーションを整理",
+    "roadmap.item.beta-6.improvements.2":
+        "フッター情報の充実",
+    "roadmap.item.beta-5.title":
+        "ゲーム管理システム",
+    "roadmap.item.beta-5.description":
+        "ゲームの状態管理システムを実装。",
+    "roadmap.item.beta-5.features.1":
+        "ユーザーごとのゲーム状態を取得する API",
+    "roadmap.item.beta-5.features.2":
+        "ゲーム一覧への IGDB データ連携",
+    "roadmap.item.beta-5.features.3":
+        "再利用可能なゲームカード",
+    "roadmap.item.beta-5.features.4":
+        "ゲーム一覧のページネーション",
+    "roadmap.item.beta-5.improvements.1":
+        "レート制限を最適化（毎分 60 リクエスト）",
+    "roadmap.item.beta-5.improvements.2":
+        "コンポーネント構成の整理",
+    "roadmap.item.beta-5.fixes.1":
+        "デプロイと画像設定の修正",
+    "roadmap.item.beta-5.fixes.2":
+        "データベースクエリの最適化",
+    "roadmap.item.beta-4.title":
+        "ユーザープロフィールシステム",
+    "roadmap.item.beta-4.description":
+        "ユーザープロフィール機能を実装。",
+    "roadmap.item.beta-4.features.1":
+        "プロフィールページ",
+    "roadmap.item.beta-4.features.2":
+        "ユニークなユーザー名の仕組み",
+    "roadmap.item.beta-4.features.3":
+        "パーソナライズされたホーム",
+    "roadmap.item.beta-4.features.4":
+        "ユーザー設定ページ",
+    "roadmap.item.beta-4.improvements.1":
+        "ログイン画面の改善",
+    "roadmap.item.beta-4.improvements.2":
+        "より使いやすいナビゲーション",
+    "roadmap.item.beta-4.fixes.1":
+        "設定ページのビルド修正",
+    "roadmap.item.beta-4.fixes.2":
+        "すべてのルートでのログイン確認",
+    "roadmap.item.beta-3.title":
+        "Prisma への移行",
+    "roadmap.item.beta-3.description":
+        "データベースを Prisma ORM へ全面移行。",
+    "roadmap.item.beta-3.features.1":
+        "Prisma ORM の完全な導入",
+    "roadmap.item.beta-3.features.2":
+        "最適化されたデータベーススキーマ",
+    "roadmap.item.beta-3.features.3":
+        "Prisma を使った NextAuth.js アダプター",
+    "roadmap.item.beta-3.improvements.1":
+        "データベース接続の管理を改善",
+    "roadmap.item.beta-3.improvements.2":
+        "パフォーマンスのためのクエリ最適化",
+    "roadmap.item.beta-3.fixes.1":
+        "Prisma のデプロイ問題を修正",
+    "roadmap.item.beta-3.fixes.2":
+        "API でのログイン確認",
+    "roadmap.item.beta-2.title":
+        "パフォーマンスと UI の改善",
+    "roadmap.item.beta-2.description":
+        "パフォーマンスの最適化と UI の改善。",
+    "roadmap.item.beta-2.improvements.1":
+        "img タグを Next.js Image に置き換え",
+    "roadmap.item.beta-2.improvements.2":
+        "空の結果表示コンポーネントを改善",
+    "roadmap.item.beta-2.improvements.3":
+        "データベース接続の最適化",
+    "roadmap.item.beta-2.fixes.1":
+        "デプロイと IGDB プロキシ設定の修正",
+    "roadmap.item.beta-2.fixes.2":
+        "ウィンドウ内の状態の自動入力",
+    "roadmap.item.beta-1.title":
+        "最初のベータ版",
+    "roadmap.item.beta-1.description":
+        "基本的なログインとナビゲーションを備えた Game9K 最初のベータ版。",
+    "roadmap.item.beta-1.features.1":
+        "Google OAuth による基本ログイン",
+    "roadmap.item.beta-1.features.2":
+        "レスポンシブなナビゲーションバー",
+    "roadmap.item.beta-1.features.3":
+        "IGDB API と連携したゲーム検索",
+    "roadmap.item.beta-1.features.4":
+        "ゲーム詳細ページ",
+    "roadmap.item.beta-1.features.5":
+        "ゲーム状態の更新機能",
     "about.title":
         "Game9K について",
     "about.subtitle":
@@ -12022,6 +14009,204 @@ const ko: Catalogue = {
         "수정",
     "roadmap.contribute":
         "Game9K 개발에 기여하고 싶으신가요?",
+    "roadmap.item.3.0.0.title":
+        "향후 기능",
+    "roadmap.item.3.0.0.description":
+        "다음 메이저 버전에 예정된 기능입니다.",
+    "roadmap.item.3.0.0.features.1":
+        "소셜 기능과 친구 시스템",
+    "roadmap.item.3.0.0.features.2":
+        "백로그 내보내기",
+    "roadmap.item.3.0.0.features.3":
+        "사용자 지정 업적 시스템",
+    "roadmap.item.3.0.0.features.4":
+        "더 많은 게임 플랫폼 연동",
+    "roadmap.item.3.0.0.features.5":
+        "고급 게임 분석과 통계",
+    "roadmap.item.3.0.0.features.6":
+        "사용자 지정 태그 시스템",
+    "roadmap.item.3.0.0.features.7":
+        "취향에 맞춘 게임 추천",
+    "roadmap.item.3.0.0.improvements.1":
+        "더 개인화된 사용자 대시보드",
+    "roadmap.item.3.0.0.improvements.2":
+        "모바일 경험 개선",
+    "roadmap.item.3.0.0.improvements.3":
+        "고급 필터와 검색",
+    "roadmap.item.2.0.0.title":
+        "플랫폼 전면 리뉴얼",
+    "roadmap.item.2.0.0.description":
+        "현대적인 디자인으로 전면 개편하고 기능을 확장했으며, 사용자 관리와 리뷰 시스템을 갖췄습니다.",
+    "roadmap.item.2.0.0.features.1":
+        "현대적인 UI로 전면 디자인 개편",
+    "roadmap.item.2.0.0.features.2":
+        "텍스트 리뷰와 1~5점 별점을 지원하는 리뷰 시스템",
+    "roadmap.item.2.0.0.features.3":
+        "관리자 대시보드",
+    "roadmap.item.2.0.0.features.4":
+        "리뷰와 프로필 신고 시스템",
+    "roadmap.item.2.0.0.features.5":
+        "새로운 로그인 방식: Discord, Steam",
+    "roadmap.item.2.0.0.features.6":
+        "소개글과 공개 범위 설정이 있는 프로필",
+    "roadmap.item.2.0.0.features.7":
+        "프로필 공개·비공개 선택",
+    "roadmap.item.2.0.0.features.8":
+        "프로필에서 리뷰 기록 확인",
+    "roadmap.item.2.0.0.features.9":
+        "신고 처리를 위한 관리자 티켓",
+    "roadmap.item.2.0.0.features.10":
+        "사용자 차단·정지 시스템",
+    "roadmap.item.2.0.0.features.11":
+        "이용약관 및 개인정보 처리방침 개정",
+    "roadmap.item.2.0.0.features.12":
+        "발전 과정을 볼 수 있는 새 로드맵 페이지",
+    "roadmap.item.2.0.0.improvements.1":
+        "백로그를 4개 상태로 단순화",
+    "roadmap.item.2.0.0.improvements.2":
+        "게임 상태를 더 적은 단계로 선택",
+    "roadmap.item.2.0.0.improvements.3":
+        "게임 페이지를 열지 않고 카드에서 상태 변경",
+    "roadmap.item.2.0.0.improvements.4":
+        "편집 항목이 늘어난 프로필 개편",
+    "roadmap.item.2.0.0.improvements.5":
+        "처음 온 사용자를 위한 홈 화면 개선",
+    "roadmap.item.2.0.0.improvements.6":
+        "내비게이션과 사용성 개선",
+    "roadmap.item.2.0.0.improvements.7":
+        "모바일 대응 개선",
+    "roadmap.item.2.0.0.improvements.8":
+        "성능과 로딩 시간 최적화",
+    "roadmap.item.2.0.0.fixes.1":
+        "여러 UI 불일치 수정",
+    "roadmap.item.2.0.0.fixes.2":
+        "로그인 예외 상황 수정",
+    "roadmap.item.2.0.0.fixes.3":
+        "오류 처리와 안내 문구 개선",
+    "roadmap.item.2.0.0.fixes.4":
+        "데이터베이스 최적화",
+    "roadmap.item.1.0.0.title":
+        "실시간 가격 비교 출시",
+    "roadmap.item.1.0.0.description":
+        "실시간 가격 비교와 사용성 개선을 담은 정식 버전입니다.",
+    "roadmap.item.1.0.0.features.1":
+        "실시간 가격 비교 시스템",
+    "roadmap.item.1.0.0.features.2":
+        "성공·오류 알림",
+    "roadmap.item.1.0.0.features.3":
+        "기본 사용자 이미지",
+    "roadmap.item.1.0.0.features.4":
+        "서버에서 사용자 데이터 불러오기",
+    "roadmap.item.1.0.0.improvements.1":
+        "게임 상태 변경 창 개선",
+    "roadmap.item.1.0.0.improvements.2":
+        "프로필 페이지와 사용자 메뉴 개선",
+    "roadmap.item.1.0.0.improvements.3":
+        "서버 로딩으로 성능 최적화",
+    "roadmap.item.1.0.0.fixes.1":
+        "불필요한 파일 정리",
+    "roadmap.item.1.0.0.fixes.2":
+        "UI와 반응형 수정",
+    "roadmap.item.beta-6.title":
+        "법적 고지와 정책",
+    "roadmap.item.beta-6.description":
+        "법적 고지 페이지와 개인정보 처리방침을 추가했습니다.",
+    "roadmap.item.beta-6.features.1":
+        "이용약관",
+    "roadmap.item.beta-6.features.2":
+        "개인정보 처리방침",
+    "roadmap.item.beta-6.features.3":
+        "푸터의 개발자 정보",
+    "roadmap.item.beta-6.improvements.1":
+        "법적 페이지 내비게이션 구조 개선",
+    "roadmap.item.beta-6.improvements.2":
+        "푸터 정보 보완",
+    "roadmap.item.beta-5.title":
+        "게임 관리 시스템",
+    "roadmap.item.beta-5.description":
+        "게임 상태 관리 시스템을 완성했습니다.",
+    "roadmap.item.beta-5.features.1":
+        "사용자별 게임 상태 조회 API",
+    "roadmap.item.beta-5.features.2":
+        "게임 목록에 IGDB 데이터 연동",
+    "roadmap.item.beta-5.features.3":
+        "재사용 가능한 게임 카드 컴포넌트",
+    "roadmap.item.beta-5.features.4":
+        "게임 목록 페이지네이션",
+    "roadmap.item.beta-5.improvements.1":
+        "요청 제한 최적화(분당 60회)",
+    "roadmap.item.beta-5.improvements.2":
+        "컴포넌트 구조 개선",
+    "roadmap.item.beta-5.fixes.1":
+        "배포와 이미지 설정 수정",
+    "roadmap.item.beta-5.fixes.2":
+        "데이터베이스 쿼리 최적화",
+    "roadmap.item.beta-4.title":
+        "사용자 프로필 시스템",
+    "roadmap.item.beta-4.description":
+        "사용자 프로필 시스템을 구현했습니다.",
+    "roadmap.item.beta-4.features.1":
+        "사용자 프로필 페이지",
+    "roadmap.item.beta-4.features.2":
+        "고유 사용자 이름 시스템",
+    "roadmap.item.beta-4.features.3":
+        "개인화된 홈 화면",
+    "roadmap.item.beta-4.features.4":
+        "사용자 설정 페이지",
+    "roadmap.item.beta-4.improvements.1":
+        "로그인 화면 개선",
+    "roadmap.item.beta-4.improvements.2":
+        "더 나은 내비게이션 경험",
+    "roadmap.item.beta-4.fixes.1":
+        "설정 페이지 빌드 오류 수정",
+    "roadmap.item.beta-4.fixes.2":
+        "모든 경로에서 로그인 검사",
+    "roadmap.item.beta-3.title":
+        "Prisma 마이그레이션",
+    "roadmap.item.beta-3.description":
+        "데이터베이스를 Prisma ORM으로 전면 이전했습니다.",
+    "roadmap.item.beta-3.features.1":
+        "Prisma ORM 완전 연동",
+    "roadmap.item.beta-3.features.2":
+        "최적화된 데이터베이스 스키마",
+    "roadmap.item.beta-3.features.3":
+        "Prisma 기반 NextAuth.js 어댑터",
+    "roadmap.item.beta-3.improvements.1":
+        "데이터베이스 연결 관리 개선",
+    "roadmap.item.beta-3.improvements.2":
+        "성능을 위한 쿼리 최적화",
+    "roadmap.item.beta-3.fixes.1":
+        "Prisma 배포 문제 수정",
+    "roadmap.item.beta-3.fixes.2":
+        "API에서 로그인 검사",
+    "roadmap.item.beta-2.title":
+        "성능과 UI 개선",
+    "roadmap.item.beta-2.description":
+        "성능을 최적화하고 UI를 개선했습니다.",
+    "roadmap.item.beta-2.improvements.1":
+        "img 태그를 Next.js Image로 교체",
+    "roadmap.item.beta-2.improvements.2":
+        "빈 결과 컴포넌트 개선",
+    "roadmap.item.beta-2.improvements.3":
+        "데이터베이스 연결 최적화",
+    "roadmap.item.beta-2.fixes.1":
+        "배포와 IGDB 프록시 설정 수정",
+    "roadmap.item.beta-2.fixes.2":
+        "창에서 게임 상태 자동 채우기",
+    "roadmap.item.beta-1.title":
+        "첫 베타 버전",
+    "roadmap.item.beta-1.description":
+        "기본 로그인과 내비게이션을 갖춘 Game9K의 첫 베타 버전입니다.",
+    "roadmap.item.beta-1.features.1":
+        "기본 Google OAuth 로그인",
+    "roadmap.item.beta-1.features.2":
+        "반응형 내비게이션 바",
+    "roadmap.item.beta-1.features.3":
+        "IGDB API 연동 게임 검색",
+    "roadmap.item.beta-1.features.4":
+        "게임 상세 페이지",
+    "roadmap.item.beta-1.features.5":
+        "게임 상태 변경 시스템",
     "about.title":
         "Game9K 소개",
     "about.subtitle":
@@ -13191,6 +15376,204 @@ const it: Catalogue = {
         "Correzioni",
     "roadmap.contribute":
         "Vuoi contribuire allo sviluppo di Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Funzionalità future",
+    "roadmap.item.3.0.0.description":
+        "Funzionalità previste per la prossima versione principale.",
+    "roadmap.item.3.0.0.features.1":
+        "Funzioni social e sistema di amici",
+    "roadmap.item.3.0.0.features.2":
+        "Esportazione del backlog",
+    "roadmap.item.3.0.0.features.3":
+        "Sistema di obiettivi personalizzati",
+    "roadmap.item.3.0.0.features.4":
+        "Integrazione con altre piattaforme di gioco",
+    "roadmap.item.3.0.0.features.5":
+        "Analisi e statistiche avanzate",
+    "roadmap.item.3.0.0.features.6":
+        "Sistema di etichette personalizzate",
+    "roadmap.item.3.0.0.features.7":
+        "Consigli basati sui tuoi gusti",
+    "roadmap.item.3.0.0.improvements.1":
+        "Pannello utente con dati più personalizzati",
+    "roadmap.item.3.0.0.improvements.2":
+        "Migliore esperienza su mobile",
+    "roadmap.item.3.0.0.improvements.3":
+        "Filtri e ricerca avanzati",
+    "roadmap.item.2.0.0.title":
+        "Restyling completo della piattaforma",
+    "roadmap.item.2.0.0.description":
+        "Ridisegno completo ed espansione delle funzionalità, con gestione utenti e sistema di recensioni.",
+    "roadmap.item.2.0.0.features.1":
+        "Ridisegno completo con un'interfaccia moderna",
+    "roadmap.item.2.0.0.features.2":
+        "Sistema di recensioni avanzato con testo e voto da 1 a 5 stelle",
+    "roadmap.item.2.0.0.features.3":
+        "Pannello di amministrazione completo",
+    "roadmap.item.2.0.0.features.4":
+        "Sistema di segnalazione di recensioni e profili",
+    "roadmap.item.2.0.0.features.5":
+        "Nuovi metodi di accesso: Discord e Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Profilo con biografia e impostazioni sulla privacy",
+    "roadmap.item.2.0.0.features.7":
+        "Profilo pubblico o privato",
+    "roadmap.item.2.0.0.features.8":
+        "Cronologia delle recensioni nel profilo",
+    "roadmap.item.2.0.0.features.9":
+        "Sistema di ticket per gestire le segnalazioni",
+    "roadmap.item.2.0.0.features.10":
+        "Sistema di ban e sospensione degli utenti",
+    "roadmap.item.2.0.0.features.11":
+        "Termini di servizio e Informativa sulla privacy aggiornati",
+    "roadmap.item.2.0.0.features.12":
+        "Nuova pagina della roadmap per seguire l'evoluzione",
+    "roadmap.item.2.0.0.improvements.1":
+        "Backlog semplificato, solo 4 stati",
+    "roadmap.item.2.0.0.improvements.2":
+        "Scelta dello stato più rapida",
+    "roadmap.item.2.0.0.improvements.3":
+        "Cambio di stato dalla scheda del gioco senza aprire la pagina",
+    "roadmap.item.2.0.0.improvements.4":
+        "Profilo rinnovato con più opzioni di modifica",
+    "roadmap.item.2.0.0.improvements.5":
+        "Home page pensata per chi arriva la prima volta",
+    "roadmap.item.2.0.0.improvements.6":
+        "Navigazione ed esperienza migliorate",
+    "roadmap.item.2.0.0.improvements.7":
+        "Migliore adattamento al mobile",
+    "roadmap.item.2.0.0.improvements.8":
+        "Prestazioni e tempi di caricamento ottimizzati",
+    "roadmap.item.2.0.0.fixes.1":
+        "Corrette diverse incoerenze dell'interfaccia",
+    "roadmap.item.2.0.0.fixes.2":
+        "Corretti i casi limite di autenticazione",
+    "roadmap.item.2.0.0.fixes.3":
+        "Gestione degli errori e messaggi migliorata",
+    "roadmap.item.2.0.0.fixes.4":
+        "Ottimizzazione del database",
+    "roadmap.item.1.0.0.title":
+        "Rilascio del confronto prezzi in tempo reale",
+    "roadmap.item.1.0.0.description":
+        "Versione ufficiale con confronto prezzi in tempo reale e netti miglioramenti dell'esperienza.",
+    "roadmap.item.1.0.0.features.1":
+        "Confronto prezzi in tempo reale",
+    "roadmap.item.1.0.0.features.2":
+        "Notifiche di successo e di errore",
+    "roadmap.item.1.0.0.features.3":
+        "Immagine utente predefinita",
+    "roadmap.item.1.0.0.features.4":
+        "Recupero dei dati utente lato server",
+    "roadmap.item.1.0.0.improvements.1":
+        "Finestra di aggiornamento dello stato più chiara",
+    "roadmap.item.1.0.0.improvements.2":
+        "Miglioramenti al profilo e al menu utente",
+    "roadmap.item.1.0.0.improvements.3":
+        "Prestazioni ottimizzate con il caricamento lato server",
+    "roadmap.item.1.0.0.fixes.1":
+        "Rimozione di file inutili",
+    "roadmap.item.1.0.0.fixes.2":
+        "Correzioni di interfaccia e responsive",
+    "roadmap.item.beta-6.title":
+        "Note legali e informative",
+    "roadmap.item.beta-6.description":
+        "Aggiunta delle pagine legali e delle informative sulla privacy.",
+    "roadmap.item.beta-6.features.1":
+        "Termini di servizio",
+    "roadmap.item.beta-6.features.2":
+        "Informativa sulla privacy",
+    "roadmap.item.beta-6.features.3":
+        "Informazioni sullo sviluppatore nel footer",
+    "roadmap.item.beta-6.improvements.1":
+        "Struttura di navigazione legale più chiara",
+    "roadmap.item.beta-6.improvements.2":
+        "Informazioni complete nel footer",
+    "roadmap.item.beta-5.title":
+        "Sistema di gestione dei giochi",
+    "roadmap.item.beta-5.description":
+        "Implementazione completa del sistema di stati dei giochi.",
+    "roadmap.item.beta-5.features.1":
+        "API per ottenere lo stato di un gioco per utente",
+    "roadmap.item.beta-5.features.2":
+        "Integrazione dei dati IGDB negli elenchi",
+    "roadmap.item.beta-5.features.3":
+        "Componente scheda gioco riutilizzabile",
+    "roadmap.item.beta-5.features.4":
+        "Paginazione degli elenchi di giochi",
+    "roadmap.item.beta-5.improvements.1":
+        "Limite di richieste ottimizzato (60 al minuto)",
+    "roadmap.item.beta-5.improvements.2":
+        "Migliore organizzazione dei componenti",
+    "roadmap.item.beta-5.fixes.1":
+        "Correzioni di deploy e configurazione immagini",
+    "roadmap.item.beta-5.fixes.2":
+        "Ottimizzazione delle query al database",
+    "roadmap.item.beta-4.title":
+        "Sistema di profilo utente",
+    "roadmap.item.beta-4.description":
+        "Implementazione completa del sistema di profili.",
+    "roadmap.item.beta-4.features.1":
+        "Pagine profilo",
+    "roadmap.item.beta-4.features.2":
+        "Sistema di nome utente univoco",
+    "roadmap.item.beta-4.features.3":
+        "Home page personalizzata",
+    "roadmap.item.beta-4.features.4":
+        "Pagina delle impostazioni",
+    "roadmap.item.beta-4.improvements.1":
+        "Interfaccia di accesso migliorata",
+    "roadmap.item.beta-4.improvements.2":
+        "Migliore esperienza di navigazione",
+    "roadmap.item.beta-4.fixes.1":
+        "Correzioni di build nelle impostazioni",
+    "roadmap.item.beta-4.fixes.2":
+        "Verifica della sessione in tutte le rotte",
+    "roadmap.item.beta-3.title":
+        "Migrazione a Prisma",
+    "roadmap.item.beta-3.description":
+        "Migrazione completa del database a Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Integrazione completa di Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Schema del database ottimizzato",
+    "roadmap.item.beta-3.features.3":
+        "Adapter NextAuth.js con Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Migliore gestione delle connessioni",
+    "roadmap.item.beta-3.improvements.2":
+        "Query ottimizzate per le prestazioni",
+    "roadmap.item.beta-3.fixes.1":
+        "Correzioni di deploy di Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Verifica della sessione nelle API",
+    "roadmap.item.beta-2.title":
+        "Miglioramenti a prestazioni e interfaccia",
+    "roadmap.item.beta-2.description":
+        "Ottimizzazioni delle prestazioni e miglioramenti dell'interfaccia.",
+    "roadmap.item.beta-2.improvements.1":
+        "Tag img sostituiti da Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "Componente dei risultati vuoti migliorato",
+    "roadmap.item.beta-2.improvements.3":
+        "Ottimizzazione della connessione al database",
+    "roadmap.item.beta-2.fixes.1":
+        "Correzioni di deploy e del proxy IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Precompilazione dello stato nella finestra",
+    "roadmap.item.beta-1.title":
+        "Prima versione beta",
+    "roadmap.item.beta-1.description":
+        "Prima versione beta di Game9K con accesso e navigazione di base.",
+    "roadmap.item.beta-1.features.1":
+        "Accesso di base con Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "Barra di navigazione responsive",
+    "roadmap.item.beta-1.features.3":
+        "Ricerca giochi integrata con l'API IGDB",
+    "roadmap.item.beta-1.features.4":
+        "Pagina di dettaglio del gioco",
+    "roadmap.item.beta-1.features.5":
+        "Sistema di aggiornamento dello stato",
     "about.title":
         "Informazioni su Game9K",
     "about.subtitle":
@@ -14082,10 +16465,6 @@ const it: Catalogue = {
     "play.sourceLabel":
         "Fonte",
 };
-
-export type TranslationKey = keyof typeof vi;
-
-type Catalogue = Record<TranslationKey, string>;
 
 export const translations: Record<LocaleCode, Catalogue> = {
     vi, en, zh, es, hi, ar, fr, pt, ru, ja, ko, it,
