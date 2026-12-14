@@ -64,10 +64,7 @@ export default function IntroductionSection() {
           <div className="flex justify-center mb-8">
             {/* The heading below already spells the name out, so the hero mark
                 drops its caption and stays a clean wordmark. */}
-            <Logo
-              className="fill-color_icons h-24 w-auto"
-              showCaption={false}
-            />
+            <Logo className="fill-color_icons h-20 w-auto" />
           </div>
           
           {/* Main title */}

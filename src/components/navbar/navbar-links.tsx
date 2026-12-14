@@ -47,8 +47,9 @@ export const NavbarLinks = () => {
         <>
             <div className="hidden md:flex items-center gap-8">
                 <Link href="/" aria-label={t('a11y.homeLink')} className="transition-transform duration-200 hover:scale-105">
-                    {/* Wordmark lockup: sized by height so the letters keep their proportions */}
-                    <Logo className="fill-color_icons h-9 w-auto" />
+                    {/* PlayCombo-style mark: the gradient "9K" tile, square so the
+                        navbar keeps its rhythm instead of widening for the lockup */}
+                    <Logo variant="tile" className="h-9 w-9 shrink-0" />
                 </Link>
 
                 <Link 
