@@ -374,6 +374,341 @@
             "type": "object"
           }
         }
+      },
+      "GamificationEventInput": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "GAME_STARTED",
+              "GAME_COMPLETED",
+              "REVIEW_CREATED",
+              "THINKING_GAME_PLAYED"
+            ]
+          },
+          "gameId": {
+            "type": "integer"
+          },
+          "playComboId": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "description": "Optional client note; ignored by the award logic"
+          }
+        }
+      },
+      "GamificationAward": {
+        "type": "object",
+        "properties": {
+          "awarded": {
+            "type": "boolean"
+          },
+          "xp": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "awarded",
+              "duplicate",
+              "daily-cap",
+              "invalid"
+            ]
+          },
+          "totalXp": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "hp": {
+            "type": "integer"
+          },
+          "currentStreak": {
+            "type": "integer"
+          }
+        }
+      },
+      "GamificationMe": {
+        "type": "object",
+        "properties": {
+          "totalXp": {
+            "type": "integer"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "hp": {
+            "type": "integer"
+          },
+          "maxHp": {
+            "type": "integer"
+          },
+          "currentStreak": {
+            "type": "integer"
+          },
+          "longestStreak": {
+            "type": "integer"
+          },
+          "xpIntoLevel": {
+            "type": "integer"
+          },
+          "xpForNextLevel": {
+            "type": "integer"
+          },
+          "progress": {
+            "type": "number"
+          },
+          "familyOptedIn": {
+            "type": "boolean"
+          },
+          "ledger": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "FamilyInviteInput": {
+        "type": "object",
+        "required": [
+          "role",
+          "nickname"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "PLAYER",
+              "PARENT"
+            ]
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "FamilyAcceptInput": {
+        "type": "object",
+        "required": [
+          "code",
+          "nickname"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      },
+      "FamilyLinkPatchInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "linkId",
+              "paused"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "pause"
+                ]
+              },
+              "linkId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "paused": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "linkId"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "unlink"
+                ]
+              },
+              "linkId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        ]
+      },
+      "FamilyParticipationInput": {
+        "type": "object",
+        "required": [
+          "playComboId"
+        ],
+        "properties": {
+          "playComboId": {
+            "type": "string"
+          }
+        }
+      },
+      "FamilyLinks": {
+        "type": "object",
+        "properties": {
+          "optedIn": {
+            "type": "boolean"
+          },
+          "epoch": {
+            "type": "integer",
+            "nullable": true
+          },
+          "asPlayer": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "asParent": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "dismissed": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "FamilyOverview": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string"
+          },
+          "playerNickname": {
+            "type": "string"
+          },
+          "sharePaused": {
+            "type": "boolean"
+          },
+          "level": {
+            "type": "integer"
+          },
+          "totalXp": {
+            "type": "integer"
+          },
+          "currentStreak": {
+            "type": "integer"
+          },
+          "participationPoints": {
+            "type": "integer"
+          },
+          "participationStarts": {
+            "type": "integer"
+          },
+          "pendingSuggestions": {
+            "type": "integer"
+          },
+          "stateCounts": {
+            "type": "object"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "FamilySuggestionInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "linkId"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "suggest"
+                ]
+              },
+              "linkId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "playComboId": {
+                "type": "string"
+              },
+              "gameId": {
+                "type": "integer"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "gentle",
+                  "direct"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "action",
+              "suggestionId"
+            ],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "dismiss"
+                ]
+              },
+              "suggestionId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        ]
+      },
+      "FamilyDismissalDeleteInput": {
+        "type": "object",
+        "properties": {
+          "gameId": {
+            "type": "integer"
+          },
+          "playComboId": {
+            "type": "string"
+          }
+        },
+        "description": "Exactly one of gameId or playComboId"
       }
     }
   },
@@ -3256,6 +3591,816 @@
             }
           }
         }
+      }
+    },
+    "/api/gamification/me": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "Read the signed-in player's XP/HP snapshot",
+        "responses": {
+          "200": {
+            "description": "XP/HP snapshot with level progress and the 20 most recent ledger entries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamificationMe"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/rules": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "Read the public XP/HP rule book",
+        "responses": {
+          "200": {
+            "description": "Event values, caps, HP constants, level curve",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gamification/events": {
+      "get": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "List the XP event catalogue",
+        "responses": {
+          "200": {
+            "description": "Events and their values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Gamification"
+        ],
+        "summary": "Record a verified event and award XP/HP",
+        "responses": {
+          "200": {
+            "description": "Award result (idempotent)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamificationAward"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unverifiable event",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GamificationEventInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/opt-in": {
+      "get": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Check whether the family view is on",
+        "responses": {
+          "200": {
+            "description": "Opt-in state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Opt in to the family view",
+        "responses": {
+          "200": {
+            "description": "Opted in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/opt-out": {
+      "post": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Opt out and delete family data",
+        "responses": {
+          "200": {
+            "description": "Opted out; links and data removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/invite": {
+      "post": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Create a one-use 24h invite code",
+        "responses": {
+          "201": {
+            "description": "Raw code (shown once) and expiry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not opted in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilyInviteInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/accept": {
+      "post": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Redeem an invite code",
+        "responses": {
+          "201": {
+            "description": "Link created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Already linked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Code expired, used, or player not opted in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilyAcceptInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/links": {
+      "get": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "List family links, suggestions and dismissals",
+        "responses": {
+          "200": {
+            "description": "Links for both sides plus player-only lists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamilyLinks"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Pause/resume sharing or unlink",
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Link not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilyLinkPatchInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/participation": {
+      "post": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Record a participation start for an arcade game",
+        "responses": {
+          "200": {
+            "description": "Whether a point was recorded and why not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilyParticipationInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/overview": {
+      "get": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Parent summary for one linked player",
+        "responses": {
+          "200": {
+            "description": "Summary (or paused notice)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamilyOverview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "linkId required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Link not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "linkId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/suggestions": {
+      "post": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Suggest a game to a player, or dismiss a suggestion",
+        "responses": {
+          "201": {
+            "description": "Suggestion created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Suggestion dismissed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Link/suggestion not found or game unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Pending suggestion limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilySuggestionInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/gamification/family/dismissals": {
+      "delete": {
+        "tags": [
+          "Family"
+        ],
+        "summary": "Restore a dismissed game to the suggestable list",
+        "responses": {
+          "200": {
+            "description": "Restored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilyDismissalDeleteInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ]
       }
     }
   }

@@ -1,0 +1,195 @@
+/**
+ * XP / HP rules — the single source of truth for every number the gamification
+ * layer hands out.
+ *
+ * The rules are deliberately small and boring, and they all reward *showing up
+ * or finishing something*, never raw screen time:
+ *
+ *   - GAME_STARTED      +5 XP   (moving a game to "Đang chơi")
+ *   - GAME_COMPLETED    +30 XP  + HP refill (moving a game to "Đã hoàn thành")
+ *   - REVIEW_CREATED    +10 XP  (writing a review)
+ *   - THINKING_GAME_PLAYED +2 XP (opening a puzzle / strategy arcade game)
+ *
+ * Caps and idempotency are enforced in the database (see `award.ts`), this file
+ * only describes *what* an event is worth when the caps allow it.
+ */
+
+export type GamificationEventType =
+    | 'GAME_STARTED'
+    | 'GAME_COMPLETED'
+    | 'REVIEW_CREATED'
+    | 'THINKING_GAME_PLAYED';
+
+export interface EventRule {
+    type: GamificationEventType;
+    xp: number;
+    /** HP change on award; positive values refill, 0 leaves HP alone. */
+    hpDelta: number;
+    /** Maximum number of times this event can award XP per UTC day. */
+    dailyCap: number | null;
+    /** Maximum number of times this event can award XP per lifetime (per game). */
+    lifetimeCapPerGame: boolean;
+    /** True when the event targets a game (so the cap keys are per game). */
+    perGame: boolean;
+    /** Docs shown publicly on GET /api/gamification/rules. */
+    description: string;
+}
+
+export const EVENT_RULES: Record<GamificationEventType, EventRule> = {
+    GAME_STARTED: {
+        type: 'GAME_STARTED',
+        xp: 5,
+        hpDelta: 0,
+        dailyCap: null,
+        lifetimeCapPerGame: false,
+        perGame: true,
+        description: 'Started playing a game (status → Playing). Once per game per UTC day.',
+    },
+    GAME_COMPLETED: {
+        type: 'GAME_COMPLETED',
+        xp: 30,
+        hpDelta: 5,
+        dailyCap: null,
+        lifetimeCapPerGame: true,
+        perGame: true,
+        description: 'Completed a game (status → Played). Once per game, forever. Refills HP.',
+    },
+    REVIEW_CREATED: {
+        type: 'REVIEW_CREATED',
+        xp: 10,
+        hpDelta: 0,
+        dailyCap: null,
+        lifetimeCapPerGame: true,
+        perGame: true,
+        description: 'Wrote a review for a game. Once per game.',
+    },
+    THINKING_GAME_PLAYED: {
+        type: 'THINKING_GAME_PLAYED',
+        xp: 2,
+        hpDelta: 0,
+        dailyCap: 10,
+        lifetimeCapPerGame: false,
+        perGame: true,
+        description: 'Played a thinking game from the arcade (puzzle, match-3, mahjong, cards, quiz, 2048). Max 10/day.',
+    },
+};
+
+// ---------------------------------------------------------------------------
+// HP
+// ---------------------------------------------------------------------------
+
+export const MAX_HP = 5;
+/** One heart regenerates every 30 minutes. */
+export const HP_REGEN_MINUTES = 30;
+
+/**
+ * HP after regeneration at `now`.
+ *
+ * HP only ever goes up here: the stored value is `hp` at `hpUpdatedAt`, and
+ * every elapsed full 30-minute window adds one heart, capped at MAX_HP. The UI
+ * shows the result; a real change is written back lazily on the next read so
+ * the table does not need a cron job.
+ */
+export function regenerateHp(
+    hp: number,
+    hpUpdatedAt: Date,
+    now: Date = new Date()
+): { hp: number; hpUpdatedAt: Date } {
+    const clamped = Math.max(0, Math.min(MAX_HP, Math.floor(hp)));
+    if (clamped >= MAX_HP) {
+        return { hp: MAX_HP, hpUpdatedAt: now };
+    }
+    const elapsedMs = Math.max(0, now.getTime() - hpUpdatedAt.getTime());
+    const gained = Math.floor(elapsedMs / (HP_REGEN_MINUTES * 60_000));
+    if (gained <= 0) return { hp: clamped, hpUpdatedAt };
+
+    const next = Math.min(MAX_HP, clamped + gained);
+    // Move the anchor forward by the windows actually consumed so the partial
+    // window toward the next heart is not thrown away.
+    const consumedMs = gained * HP_REGEN_MINUTES * 60_000;
+    return { hp: next, hpUpdatedAt: next >= MAX_HP ? now : new Date(hpUpdatedAt.getTime() + consumedMs) };
+}
+
+// ---------------------------------------------------------------------------
+// Levels
+// ---------------------------------------------------------------------------
+
+/**
+ * `level = floor(sqrt(totalXp / 25)) + 1` — the simple curve the open-source
+ * trackers use: early levels come fast, later ones stretch out.
+ */
+export function levelForXp(totalXp: number): number {
+    if (totalXp <= 0) return 1;
+    return Math.floor(Math.sqrt(totalXp / 25)) + 1;
+}
+
+/** XP required to reach a given level (inverse of `levelForXp`). */
+export function xpForLevel(level: number): number {
+    if (level <= 1) return 0;
+    return 25 * (level - 1) * (level - 1);
+}
+
+/** Progress toward the next level, for a progress bar. */
+export function levelProgress(totalXp: number): {
+    level: number;
+    xpIntoLevel: number;
+    xpForNextLevel: number;
+    progress: number;
+} {
+    const level = levelForXp(totalXp);
+    const floor = xpForLevel(level);
+    const next = xpForLevel(level + 1);
+    const span = Math.max(1, next - floor);
+    const into = Math.max(0, totalXp - floor);
+    return {
+        level,
+        xpIntoLevel: into,
+        xpForNextLevel: next,
+        progress: Math.min(1, into / span),
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Thinking games
+// ---------------------------------------------------------------------------
+
+/**
+ * Arcade categories that count as "games that develop thinking".
+ *
+ * These are the categories where the game is a puzzle or a strategy problem
+ * rather than reflexes: puzzle, match-3, mahjong, cards-and-memory, quiz and
+ * 2048. A game from one of these shelves is what the THINKING_GAME_PLAYED
+ * event is for; everything else in the arcade still tracks, it just does not
+ * pay XP for opening.
+ */
+export const THINKING_CATEGORIES = new Set([
+    'puzzle',
+    'match3',
+    'mahjong',
+    'cards',
+    'quiz',
+    '2048',
+]);
+
+export function isThinkingGame(category: string): boolean {
+    return THINKING_CATEGORIES.has(category);
+}
+
+// ---------------------------------------------------------------------------
+// Family participation
+// ---------------------------------------------------------------------------
+
+/** One participation point per game per UTC day ... */
+export const PARTICIPATION_POINTS_PER_GAME_DAY = 1;
+/** ... and at most this many participation points per player per UTC day. */
+export const PARTICIPATION_DAILY_CAP = 10;
+
+/** UTC day key (`YYYY-MM-DD`) used for every daily cap and streak. */
+export function utcDayKey(date: Date = new Date()): string {
+    return date.toISOString().slice(0, 10);
+}
+
+/** A `@db.Date` column compares by day; midnight UTC keeps it deterministic. */
+export function utcDayValue(date: Date = new Date()): Date {
+    return new Date(`${utcDayKey(date)}T00:00:00.000Z`);
+}

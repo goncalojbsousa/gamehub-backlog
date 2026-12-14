@@ -11,6 +11,8 @@ import { PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
+import { useUser } from '@/src/context/userContext';
+import { isThinkingGame } from '@/src/lib/gamification/rules';
 
 /** How long to wait before assuming a silent embed was refused. */
 const EMBED_TIMEOUT_MS = 6000;
@@ -32,6 +34,7 @@ const EMBED_TIMEOUT_MS = 6000;
  */
 export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
     const { t, locale } = useLanguage();
+    const { isAuthenticated } = useUser();
     const [state, setState] = useState<'loading' | 'ready' | 'blocked'>('loading');
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -44,6 +47,23 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
     useEffect(() => {
         rememberPlayed(game.id);
     }, [game.id]);
+
+    // Opening a thinking game is the "started a session" event for XP/HP (and
+    // a family participation point when the player opted in). The server checks
+    // the slug against the shipped catalogue and the daily cap; firing this on
+    // a non-thinking game would be a no-op, so it is gated on the category.
+    useEffect(() => {
+        if (!isAuthenticated || !isThinkingGame(game.category)) return;
+        let cancelled = false;
+        fetch('/api/gamification/events', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'THINKING_GAME_PLAYED', playComboId: game.id }),
+        })
+            .then(() => { if (!cancelled) { /* no UI update needed here */ } })
+            .catch(() => { /* gamification is best-effort; never breaks play */ });
+        return () => { cancelled = true; };
+    }, [game.id, game.category, isAuthenticated]);
 
     useEffect(() => {
         // Several publishers refuse framing silently: no `load`, no error. A

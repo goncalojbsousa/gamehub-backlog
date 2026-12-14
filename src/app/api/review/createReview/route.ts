@@ -7,6 +7,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
 import { isPlayComboId, targetFrom, targetData } from '@/src/lib/gameTarget';
+import { recordEvent } from '@/src/lib/gamification/award';
 
 // Initialize Prisma client for database operations
 const prisma = new PrismaClient();
@@ -101,6 +102,14 @@ export async function POST(request: Request) {
         }
       }
     });
+
+    // XP/HP: a review that was just persisted is a verified REVIEW_CREATED
+    // event (once per game, enforced by the ledger's idempotency key).
+    try {
+      await recordEvent({ userId, type: 'REVIEW_CREATED', target });
+    } catch (awardError) {
+      console.error('Gamification award failed (review still saved):', awardError);
+    }
 
     // Return successful response with created review data
     return NextResponse.json(review, { status: 201 });

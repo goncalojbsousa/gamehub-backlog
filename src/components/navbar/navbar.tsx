@@ -8,6 +8,7 @@ import { SearchIcon } from "@/src/components/svg/search-icon";
 import { MenuOpen } from "@/src/components/svg/menu/menu-open";
 import ThemeToggle from "../theme-toggle";
 import LanguageToggle from "@/src/components/language-toggle";
+import GamificationHud from "@/src/components/gamification-hud";
 import { useLanguage } from "@/src/context/languageContext";
 import { Suspense } from "react";
 
@@ -69,6 +70,10 @@ export const Navbar = () => {
                             <SearchIcon className="w-5 h-5 fill-color_icons" />
                         )}
                     </button>
+
+                    {/* XP / HP HUD: only renders when signed in, so the bar
+                        keeps its width for signed-out visitors. */}
+                    <GamificationHud className="hidden md:inline-flex" />
 
                     {/* Language switcher */}
                     <div className="flex items-center">

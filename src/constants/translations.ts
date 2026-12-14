@@ -1461,6 +1461,126 @@ const vi = {
         "🎮 Chơi gần đây trên trang này:",
     "play.recentCount":
         "Đã chơi {count} game",
+    "nav.gamification":
+        "XP/HP & Gia đình",
+    "gamif.title":
+        "Hành trình chơi game của bạn",
+    "gamif.subtitle":
+        "XP cho việc bắt đầu và hoàn thành, HP để nghỉ ngơi hợp lý — không trừ vì thời gian chơi.",
+    "gamif.signInTitle":
+        "Đăng nhập để xem XP/HP của bạn",
+    "gamif.signInText":
+        "XP và HP được tính trên máy chủ từ các sự kiện đã được kiểm chứng: bắt đầu chơi, hoàn thành, đánh giá và chơi game tư duy.",
+    "gamif.hud.level":
+        "Cấp độ",
+    "gamif.hud.xp":
+        "XP tổng",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Chuỗi ngày",
+    "gamif.hud.hpNote":
+        "5 tim, mỗi 30 phút hồi 1 tim. HP là ngân sách nhẹ nhàng — hết tim bạn vẫn xem và sửa danh sách bình thường.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP để lên cấp tiếp theo",
+    "gamif.hud.streakDays":
+        "{count} ngày liên tiếp",
+    "gamif.rules.title":
+        "Cách kiếm XP",
+    "gamif.rules.note":
+        "Mọi điểm đều được cấp trên máy chủ, có khóa chống trùng — bấm nhiều lần không bao giờ cộng hai lần.",
+    "gamif.ledger.title":
+        "Hoạt động gần đây",
+    "gamif.ledger.empty":
+        "Chưa có hoạt động nào. Đặt một game sang “Đang chơi” để bắt đầu nhận XP.",
+    "gamif.family.title":
+        "Góc gia đình",
+    "gamif.family.subtitle":
+        "Bật để phụ huynh đồng hành cùng tiến độ — chỉ khi bạn chọn bật, và bạn luôn kiểm soát được.",
+    "gamif.family.hint13":
+        "Dành cho người từ 13 tuổi trở lên. Không có bảng xếp hạng công khai, không ghi lại phiên chơi chi tiết.",
+    "gamif.family.optIn":
+        "Bật góc gia đình",
+    "gamif.family.optedIn":
+        "Đang bật",
+    "gamif.family.optOut":
+        "Tắt và xoá dữ liệu gia đình",
+    "gamif.family.nickname":
+        "Biệt danh",
+    "gamif.family.nicknamePlaceholder":
+        "Tên hiển thị với gia đình (không cần tên thật)",
+    "gamif.family.inviteTitle":
+        "Tạo mã mời",
+    "gamif.family.invitePlayer":
+        "Tôi là người chơi",
+    "gamif.family.inviteParent":
+        "Tôi là phụ huynh",
+    "gamif.family.generate":
+        "Tạo mã",
+    "gamif.family.codeNote":
+        "Mã dùng một lần, hết hạn sau 24 giờ. Chỉ chia sẻ trực tiếp hoặc qua tin nhắn riêng — không đưa vào URL.",
+    "gamif.family.acceptTitle":
+        "Nhập mã mời",
+    "gamif.family.accept":
+        "Chấp nhận",
+    "gamif.family.linksTitle":
+        "Liên kết gia đình",
+    "gamif.family.linksEmpty":
+        "Chưa có liên kết nào.",
+    "gamif.family.asPlayer":
+        "Liên kết với phụ huynh",
+    "gamif.family.asParent":
+        "Người chơi bạn đồng hành",
+    "gamif.family.pause":
+        "Tạm dừng chia sẻ",
+    "gamif.family.resume":
+        "Tiếp tục chia sẻ",
+    "gamif.family.unlink":
+        "Hủy liên kết",
+    "gamif.family.paused":
+        "Đã tạm dừng chia sẻ",
+    "gamif.family.suggestionsTitle":
+        "Gợi ý dành cho bạn",
+    "gamif.family.suggestionsEmpty":
+        "Chưa có gợi ý nào.",
+    "gamif.family.dismiss":
+        "Bỏ qua",
+    "gamif.family.dismissedTitle":
+        "Game bạn đã bỏ qua",
+    "gamif.family.restore":
+        "Khôi phục",
+    "gamif.family.overviewTitle":
+        "Tổng quan của người chơi",
+    "gamif.family.overviewButton":
+        "Xem tổng quan",
+    "gamif.family.overviewEmpty":
+        "Chưa có dữ liệu tổng quan.",
+    "gamif.family.participation":
+        "Điểm tham gia",
+    "gamif.family.participationNote":
+        "Một điểm cho mỗi game mỗi ngày (UTC), tối đa 10 điểm/ngày. Đây là ghi nhận tham gia, không phải hoàn thành.",
+    "gamif.family.suggestTitle":
+        "Gợi ý một game",
+    "gamif.family.toneGentle":
+        "Nhẹ nhàng",
+    "gamif.family.toneDirect":
+        "Trực tiếp",
+    "gamif.family.suggestButton":
+        "Gửi gợi ý",
+    "gamif.family.suggested":
+        "Đã gửi gợi ý",
+    "gamif.loading":
+        "Đang tải…",
+    "gamif.error":
+        "Không tải được dữ liệu. Vui lòng thử lại.",
+    "gamif.event.GAME_STARTED":
+        "Bắt đầu chơi",
+    "gamif.event.GAME_COMPLETED":
+        "Hoàn thành game",
+    "gamif.event.REVIEW_CREATED":
+        "Viết đánh giá",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Chơi game tư duy",
 };
 
 const en: Catalogue = {
@@ -2862,6 +2982,126 @@ const en: Catalogue = {
         "🎮 Recently played on this site:",
     "play.recentCount":
         "{count} games played",
+    "nav.gamification":
+        "XP/HP & Family",
+    "gamif.title":
+        "Your gaming journey",
+    "gamif.subtitle":
+        "XP for starting and finishing, HP for pacing yourself — never a penalty for playing.",
+    "gamif.signInTitle":
+        "Sign in to see your XP/HP",
+    "gamif.signInText":
+        "XP and HP are awarded on the server from verified events: starting a game, completing it, reviewing it and playing thinking games.",
+    "gamif.hud.level":
+        "Level",
+    "gamif.hud.xp":
+        "Total XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Streak",
+    "gamif.hud.hpNote":
+        "5 hearts, one regenerates every 30 minutes. HP is a soft budget — at zero you can still browse and edit your list.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP to next level",
+    "gamif.hud.streakDays":
+        "{count} days in a row",
+    "gamif.rules.title":
+        "How XP works",
+    "gamif.rules.note":
+        "Every point is awarded server-side with an idempotency key — clicking twice never pays twice.",
+    "gamif.ledger.title":
+        "Recent activity",
+    "gamif.ledger.empty":
+        "No activity yet. Set a game to “Playing” to start earning XP.",
+    "gamif.family.title":
+        "Family corner",
+    "gamif.family.subtitle":
+        "Opt in so a parent can follow your progress — only when you choose, and you stay in control.",
+    "gamif.family.hint13":
+        "For ages 13 and over. No public leaderboard, no detailed session logs.",
+    "gamif.family.optIn":
+        "Turn on the family corner",
+    "gamif.family.optedIn":
+        "On",
+    "gamif.family.optOut":
+        "Turn off and delete family data",
+    "gamif.family.nickname":
+        "Nickname",
+    "gamif.family.nicknamePlaceholder":
+        "Name shown to your family (not your real name)",
+    "gamif.family.inviteTitle":
+        "Create an invite code",
+    "gamif.family.invitePlayer":
+        "I’m the player",
+    "gamif.family.inviteParent":
+        "I’m the parent",
+    "gamif.family.generate":
+        "Generate code",
+    "gamif.family.codeNote":
+        "One-use code, expires in 24 hours. Share it in person or in a private message — never in a URL.",
+    "gamif.family.acceptTitle":
+        "Enter an invite code",
+    "gamif.family.accept":
+        "Accept",
+    "gamif.family.linksTitle":
+        "Family links",
+    "gamif.family.linksEmpty":
+        "No links yet.",
+    "gamif.family.asPlayer":
+        "Linked to a parent",
+    "gamif.family.asParent":
+        "Players you follow",
+    "gamif.family.pause":
+        "Pause sharing",
+    "gamif.family.resume":
+        "Resume sharing",
+    "gamif.family.unlink":
+        "Unlink",
+    "gamif.family.paused":
+        "Sharing paused",
+    "gamif.family.suggestionsTitle":
+        "Suggestions for you",
+    "gamif.family.suggestionsEmpty":
+        "No suggestions yet.",
+    "gamif.family.dismiss":
+        "Dismiss",
+    "gamif.family.dismissedTitle":
+        "Games you dismissed",
+    "gamif.family.restore":
+        "Restore",
+    "gamif.family.overviewTitle":
+        "Player overview",
+    "gamif.family.overviewButton":
+        "View overview",
+    "gamif.family.overviewEmpty":
+        "No overview data yet.",
+    "gamif.family.participation":
+        "Participation points",
+    "gamif.family.participationNote":
+        "One point per game per UTC day, max 10/day. This counts participation, not completion.",
+    "gamif.family.suggestTitle":
+        "Suggest a game",
+    "gamif.family.toneGentle":
+        "Gentle",
+    "gamif.family.toneDirect":
+        "Direct",
+    "gamif.family.suggestButton":
+        "Send suggestion",
+    "gamif.family.suggested":
+        "Suggestion sent",
+    "gamif.loading":
+        "Loading…",
+    "gamif.error":
+        "Could not load the data. Please try again.",
+    "gamif.event.GAME_STARTED":
+        "Started playing",
+    "gamif.event.GAME_COMPLETED":
+        "Completed a game",
+    "gamif.event.REVIEW_CREATED":
+        "Wrote a review",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Played a thinking game",
 };
 
 const zh: Catalogue = {
@@ -4263,6 +4503,126 @@ const zh: Catalogue = {
         "🎮 最近玩过的游戏：",
     "play.recentCount":
         "已玩过 {count} 款",
+    "nav.gamification":
+        "XP/HP 与家庭",
+    "gamif.title":
+        "你的游戏旅程",
+    "gamif.subtitle":
+        "开始与完成游戏获得 XP，HP 让你合理休息——绝不因游玩时长扣分。",
+    "gamif.signInTitle":
+        "登录查看你的 XP/HP",
+    "gamif.signInText":
+        "XP 与 HP 由服务器根据已验证的事件发放：开始游戏、完成、评价以及游玩思维类游戏。",
+    "gamif.hud.level":
+        "等级",
+    "gamif.hud.xp":
+        "总 XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "连续天数",
+    "gamif.hud.hpNote":
+        "5 颗心，每 30 分钟恢复 1 颗。HP 是温和的预算——没心时仍可浏览和编辑清单。",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP 升级下一级",
+    "gamif.hud.streakDays":
+        "连续 {count} 天",
+    "gamif.rules.title":
+        "XP 获取方式",
+    "gamif.rules.note":
+        "所有点数由服务器发放并带幂等键——重复点击不会重复发放。",
+    "gamif.ledger.title":
+        "最近动态",
+    "gamif.ledger.empty":
+        "还没有动态。把一款游戏设为“正在玩”即可开始获得 XP。",
+    "gamif.family.title":
+        "家庭角落",
+    "gamif.family.subtitle":
+        "选择开启后，家长才可查看你的进度——完全由你掌控。",
+    "gamif.family.hint13":
+        "适合 13 岁及以上。没有公开排行榜，也不记录详细游玩日志。",
+    "gamif.family.optIn":
+        "开启家庭角落",
+    "gamif.family.optedIn":
+        "已开启",
+    "gamif.family.optOut":
+        "关闭并删除家庭数据",
+    "gamif.family.nickname":
+        "昵称",
+    "gamif.family.nicknamePlaceholder":
+        "给家人看的名字（无需真名）",
+    "gamif.family.inviteTitle":
+        "生成邀请码",
+    "gamif.family.invitePlayer":
+        "我是玩家",
+    "gamif.family.inviteParent":
+        "我是家长",
+    "gamif.family.generate":
+        "生成",
+    "gamif.family.codeNote":
+        "一次性码，24 小时后失效。请当面或私聊分享，切勿放进网址。",
+    "gamif.family.acceptTitle":
+        "输入邀请码",
+    "gamif.family.accept":
+        "接受",
+    "gamif.family.linksTitle":
+        "家庭关联",
+    "gamif.family.linksEmpty":
+        "还没有关联。",
+    "gamif.family.asPlayer":
+        "关联的家长",
+    "gamif.family.asParent":
+        "你关注的玩家",
+    "gamif.family.pause":
+        "暂停分享",
+    "gamif.family.resume":
+        "恢复分享",
+    "gamif.family.unlink":
+        "取消关联",
+    "gamif.family.paused":
+        "分享已暂停",
+    "gamif.family.suggestionsTitle":
+        "给你的建议",
+    "gamif.family.suggestionsEmpty":
+        "还没有建议。",
+    "gamif.family.dismiss":
+        "忽略",
+    "gamif.family.dismissedTitle":
+        "你已忽略的游戏",
+    "gamif.family.restore":
+        "恢复",
+    "gamif.family.overviewTitle":
+        "玩家概览",
+    "gamif.family.overviewButton":
+        "查看概览",
+    "gamif.family.overviewEmpty":
+        "还没有概览数据。",
+    "gamif.family.participation":
+        "参与分",
+    "gamif.family.participationNote":
+        "每款游戏每 UTC 日 1 分，每天最多 10 分。这只记录参与，不代表完成。",
+    "gamif.family.suggestTitle":
+        "推荐一款游戏",
+    "gamif.family.toneGentle":
+        "温和",
+    "gamif.family.toneDirect":
+        "直接",
+    "gamif.family.suggestButton":
+        "发送建议",
+    "gamif.family.suggested":
+        "建议已发送",
+    "gamif.loading":
+        "加载中…",
+    "gamif.error":
+        "无法加载数据，请重试。",
+    "gamif.event.GAME_STARTED":
+        "开始游玩",
+    "gamif.event.GAME_COMPLETED":
+        "完成游戏",
+    "gamif.event.REVIEW_CREATED":
+        "写了评价",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "玩了思维类游戏",
 };
 
 const es: Catalogue = {
@@ -5664,6 +6024,126 @@ const es: Catalogue = {
         "🎮 Jugados recientemente en este sitio:",
     "play.recentCount":
         "{count} juegos jugados",
+    "nav.gamification":
+        "XP/HP y familia",
+    "gamif.title":
+        "Tu trayectoria de juego",
+    "gamif.subtitle":
+        "XP por empezar y terminar, HP para dosificarte: nunca una penalización por jugar.",
+    "gamif.signInTitle":
+        "Inicia sesión para ver tu XP/HP",
+    "gamif.signInText":
+        "El XP y el HP se conceden en el servidor a partir de eventos verificados: empezar, completar, reseñar y jugar títulos de ingenio.",
+    "gamif.hud.level":
+        "Nivel",
+    "gamif.hud.xp":
+        "XP total",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Racha",
+    "gamif.hud.hpNote":
+        "5 corazones, uno se regenera cada 30 minutos. El HP es un presupuesto suave: a cero aún puedes ver y editar tu lista.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP para el siguiente nivel",
+    "gamif.hud.streakDays":
+        "{count} días seguidos",
+    "gamif.rules.title":
+        "Cómo se gana XP",
+    "gamif.rules.note":
+        "Todos los puntos se conceden en el servidor con clave de idempotencia: pulsar dos veces nunca paga dos veces.",
+    "gamif.ledger.title":
+        "Actividad reciente",
+    "gamif.ledger.empty":
+        "Sin actividad todavía. Marca un juego como “Jugando” para empezar a ganar XP.",
+    "gamif.family.title":
+        "Rincón familiar",
+    "gamif.family.subtitle":
+        "Actívalo para que un familiar siga tu progreso: solo si tú lo eliges y siempre bajo tu control.",
+    "gamif.family.hint13":
+        "Para mayores de 13 años. Sin clasificación pública ni registro detallado de sesiones.",
+    "gamif.family.optIn":
+        "Activar el rincón familiar",
+    "gamif.family.optedIn":
+        "Activado",
+    "gamif.family.optOut":
+        "Desactivar y borrar datos familiares",
+    "gamif.family.nickname":
+        "Apodo",
+    "gamif.family.nicknamePlaceholder":
+        "Nombre visible para tu familia (no hace falta el real)",
+    "gamif.family.inviteTitle":
+        "Crear un código de invitación",
+    "gamif.family.invitePlayer":
+        "Soy el jugador",
+    "gamif.family.inviteParent":
+        "Soy el familiar",
+    "gamif.family.generate":
+        "Generar código",
+    "gamif.family.codeNote":
+        "Código de un solo uso, caduca en 24 horas. Compártelo en persona o por mensaje privado, nunca en una URL.",
+    "gamif.family.acceptTitle":
+        "Introduce un código de invitación",
+    "gamif.family.accept":
+        "Aceptar",
+    "gamif.family.linksTitle":
+        "Vínculos familiares",
+    "gamif.family.linksEmpty":
+        "Todavía no hay vínculos.",
+    "gamif.family.asPlayer":
+        "Vinculado a un familiar",
+    "gamif.family.asParent":
+        "Jugadores que sigues",
+    "gamif.family.pause":
+        "Pausar uso compartido",
+    "gamif.family.resume":
+        "Reanudar uso compartido",
+    "gamif.family.unlink":
+        "Desvincular",
+    "gamif.family.paused":
+        "Uso compartido pausado",
+    "gamif.family.suggestionsTitle":
+        "Sugerencias para ti",
+    "gamif.family.suggestionsEmpty":
+        "Todavía no hay sugerencias.",
+    "gamif.family.dismiss":
+        "Descartar",
+    "gamif.family.dismissedTitle":
+        "Juegos que descartaste",
+    "gamif.family.restore":
+        "Restaurar",
+    "gamif.family.overviewTitle":
+        "Resumen del jugador",
+    "gamif.family.overviewButton":
+        "Ver resumen",
+    "gamif.family.overviewEmpty":
+        "Aún no hay datos de resumen.",
+    "gamif.family.participation":
+        "Puntos de participación",
+    "gamif.family.participationNote":
+        "Un punto por juego y día UTC, máx. 10 al día. Cuenta participación, no finalización.",
+    "gamif.family.suggestTitle":
+        "Sugerir un juego",
+    "gamif.family.toneGentle":
+        "Suave",
+    "gamif.family.toneDirect":
+        "Directo",
+    "gamif.family.suggestButton":
+        "Enviar sugerencia",
+    "gamif.family.suggested":
+        "Sugerencia enviada",
+    "gamif.loading":
+        "Cargando…",
+    "gamif.error":
+        "No se pudieron cargar los datos. Inténtalo de nuevo.",
+    "gamif.event.GAME_STARTED":
+        "Empezaste a jugar",
+    "gamif.event.GAME_COMPLETED":
+        "Juego completado",
+    "gamif.event.REVIEW_CREATED":
+        "Reseña escrita",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Juego de ingenio jugado",
 };
 
 const hi: Catalogue = {
@@ -7065,6 +7545,126 @@ const hi: Catalogue = {
         "🎮 हाल में खेले गए गेम:",
     "play.recentCount":
         "{count} गेम खेले",
+    "nav.gamification":
+        "XP/HP और परिवार",
+    "gamif.title":
+        "आपकी गेमिंग यात्रा",
+    "gamif.subtitle":
+        "शुरू करने और पूरा करने पर XP, संतुलन के लिए HP — खेलने के समय पर कोई दंड नहीं।",
+    "gamif.signInTitle":
+        "अपना XP/HP देखने के लिए साइन इन करें",
+    "gamif.signInText":
+        "XP और HP सर्वर पर सत्यापित घटनाओं से मिलते हैं: गेम शुरू करना, पूरा करना, समीक्षा और सोच-वाले गेम खेलना।",
+    "gamif.hud.level":
+        "स्तर",
+    "gamif.hud.xp":
+        "कुल XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "लगातार दिन",
+    "gamif.hud.hpNote":
+        "5 दिल, हर 30 मिनट में एक वापस। HP एक सौम्य बजट है — शून्य होने पर भी आप सूची देख और बदल सकते हैं।",
+    "gamif.hud.levelProgress":
+        "अगले स्तर तक {xp} / {next} XP",
+    "gamif.hud.streakDays":
+        "लगातार {count} दिन",
+    "gamif.rules.title":
+        "XP कैसे मिलता है",
+    "gamif.rules.note":
+        "हर अंक सर्वर पर idempotency key के साथ मिलता है — दो बार क्लिक करने पर दोगुना नहीं मिलता।",
+    "gamif.ledger.title":
+        "हाल की गतिविधि",
+    "gamif.ledger.empty":
+        "अभी कोई गतिविधि नहीं। XP पाने के लिए कोई गेम “खेल रहे हैं” पर सेट करें।",
+    "gamif.family.title":
+        "परिवार कोना",
+    "gamif.family.subtitle":
+        "सक्रिय करें ताकि अभिभावक आपकी प्रगति देख सकें — केवल जब आप चुनें, नियंत्रण आपके पास।",
+    "gamif.family.hint13":
+        "13 वर्ष और उससे ऊपर के लिए। कोई सार्वजनिक लीडरबोर्ड नहीं, न ही विस्तृत सत्र लॉग।",
+    "gamif.family.optIn":
+        "परिवार कोना चालू करें",
+    "gamif.family.optedIn":
+        "चालू है",
+    "gamif.family.optOut":
+        "बंद करें और परिवार डेटा हटाएँ",
+    "gamif.family.nickname":
+        "उपनाम",
+    "gamif.family.nicknamePlaceholder":
+        "परिवार को दिखने वाला नाम (असली नाम ज़रूरी नहीं)",
+    "gamif.family.inviteTitle":
+        "आमंत्रण कोड बनाएँ",
+    "gamif.family.invitePlayer":
+        "मैं खिलाड़ी हूँ",
+    "gamif.family.inviteParent":
+        "मैं अभिभावक हूँ",
+    "gamif.family.generate":
+        "कोड बनाएँ",
+    "gamif.family.codeNote":
+        "एक बार का कोड, 24 घंटे में समाप्त। आमने-सामने या निजी संदेश में साझा करें — URL में कभी नहीं।",
+    "gamif.family.acceptTitle":
+        "आमंत्रण कोड दर्ज करें",
+    "gamif.family.accept":
+        "स्वीकार करें",
+    "gamif.family.linksTitle":
+        "परिवार लिंक",
+    "gamif.family.linksEmpty":
+        "अभी कोई लिंक नहीं।",
+    "gamif.family.asPlayer":
+        "अभिभावक से जुड़ा",
+    "gamif.family.asParent":
+        "आपके खिलाड़ी",
+    "gamif.family.pause":
+        "साझा करना रोकें",
+    "gamif.family.resume":
+        "साझा करना फिर शुरू करें",
+    "gamif.family.unlink":
+        "लिंक हटाएँ",
+    "gamif.family.paused":
+        "साझा करना रुका है",
+    "gamif.family.suggestionsTitle":
+        "आपके लिए सुझाव",
+    "gamif.family.suggestionsEmpty":
+        "अभी कोई सुझाव नहीं।",
+    "gamif.family.dismiss":
+        "अनदेखा करें",
+    "gamif.family.dismissedTitle":
+        "आपके द्वारा हटाए गए गेम",
+    "gamif.family.restore":
+        "बहाल करें",
+    "gamif.family.overviewTitle":
+        "खिलाड़ी का अवलोकन",
+    "gamif.family.overviewButton":
+        "अवलोकन देखें",
+    "gamif.family.overviewEmpty":
+        "अभी अवलोकन डेटा नहीं।",
+    "gamif.family.participation":
+        "भागीदारी अंक",
+    "gamif.family.participationNote":
+        "प्रति गेम प्रति UTC दिन एक अंक, अधिकतम 10/दिन। यह भागीदारी है, पूर्णता नहीं।",
+    "gamif.family.suggestTitle":
+        "गेम सुझाएँ",
+    "gamif.family.toneGentle":
+        "सौम्य",
+    "gamif.family.toneDirect":
+        "सीधा",
+    "gamif.family.suggestButton":
+        "सुझाव भेजें",
+    "gamif.family.suggested":
+        "सुझाव भेजा गया",
+    "gamif.loading":
+        "लोड हो रहा है…",
+    "gamif.error":
+        "डेटा लोड नहीं हो सका। कृपया पुनः प्रयास करें।",
+    "gamif.event.GAME_STARTED":
+        "खेलना शुरू किया",
+    "gamif.event.GAME_COMPLETED":
+        "गेम पूरा किया",
+    "gamif.event.REVIEW_CREATED":
+        "समीक्षा लिखी",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "सोच-वाला गेम खेला",
 };
 
 const ar: Catalogue = {
@@ -8466,6 +9066,126 @@ const ar: Catalogue = {
         "🎮 الألعاب التي لعبتها مؤخراً:",
     "play.recentCount":
         "لعبت {count} لعبة",
+    "nav.gamification":
+        "XP/HP والعائلة",
+    "gamif.title":
+        "رحلتك في اللعب",
+    "gamif.subtitle":
+        "XP عند البدء والإنهاء، وHP لتنظيم الإيقاع — لا عقاب على وقت اللعب.",
+    "gamif.signInTitle":
+        "سجّل الدخول لرؤية XP/HP",
+    "gamif.signInText":
+        "يُمنح XP وHP على الخادم من أحداث موثّقة: بدء لعبة، إنهاؤها، تقييمها ولعب ألعاب التفكير.",
+    "gamif.hud.level":
+        "المستوى",
+    "gamif.hud.xp":
+        "إجمالي XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "سلسلة الأيام",
+    "gamif.hud.hpNote":
+        "5 قلوب، يتجدّد قلب كل 30 دقيقة. HP ميزانية مرنة — عند الصفر يمكنك تصفّح قائمتك وتعديلها.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP للمستوى التالي",
+    "gamif.hud.streakDays":
+        "{count} يومًا متتاليًا",
+    "gamif.rules.title":
+        "كيف تكسب XP",
+    "gamif.rules.note":
+        "تُمنح كل نقطة على الخادم بمفتاح منع التكرار — النقر مرتين لا يضاعف النقاط.",
+    "gamif.ledger.title":
+        "النشاط الأخير",
+    "gamif.ledger.empty":
+        "لا نشاط بعد. اضبط لعبة على «ألعبها الآن» لتبدأ بكسب XP.",
+    "gamif.family.title":
+        "ركن العائلة",
+    "gamif.family.subtitle":
+        "فعّله ليتابع والد أو والدة تقدّمك — فقط عندما تختار، والتحكّم يبقى لك.",
+    "gamif.family.hint13":
+        "لمن هم في 13 عامًا فأكثر. لا لوحة ترتيب عامة ولا سجلات جلسات مفصّلة.",
+    "gamif.family.optIn":
+        "تفعيل ركن العائلة",
+    "gamif.family.optedIn":
+        "مفعّل",
+    "gamif.family.optOut":
+        "إيقاف وحذف بيانات العائلة",
+    "gamif.family.nickname":
+        "اللقب",
+    "gamif.family.nicknamePlaceholder":
+        "الاسم الظاهر لعائلتك (ليس بالضرورة الاسم الحقيقي)",
+    "gamif.family.inviteTitle":
+        "إنشاء رمز دعوة",
+    "gamif.family.invitePlayer":
+        "أنا اللاعب",
+    "gamif.family.inviteParent":
+        "أنا الوالد/ة",
+    "gamif.family.generate":
+        "إنشاء الرمز",
+    "gamif.family.codeNote":
+        "رمز يُستخدم مرة واحدة وينتهي خلال 24 ساعة. شاركه شخصيًا أو برسالة خاصة — لا تضعه في رابط.",
+    "gamif.family.acceptTitle":
+        "أدخل رمز دعوة",
+    "gamif.family.accept":
+        "قبول",
+    "gamif.family.linksTitle":
+        "روابط العائلة",
+    "gamif.family.linksEmpty":
+        "لا توجد روابط بعد.",
+    "gamif.family.asPlayer":
+        "مرتبط بوالد/ة",
+    "gamif.family.asParent":
+        "اللاعبون الذين تتابعهم",
+    "gamif.family.pause":
+        "إيقاف المشاركة مؤقتًا",
+    "gamif.family.resume":
+        "استئناف المشاركة",
+    "gamif.family.unlink":
+        "إلغاء الربط",
+    "gamif.family.paused":
+        "المشاركة موقوفة",
+    "gamif.family.suggestionsTitle":
+        "اقتراحات لك",
+    "gamif.family.suggestionsEmpty":
+        "لا اقتراحات بعد.",
+    "gamif.family.dismiss":
+        "تجاهل",
+    "gamif.family.dismissedTitle":
+        "ألعاب تجاهلتها",
+    "gamif.family.restore":
+        "استعادة",
+    "gamif.family.overviewTitle":
+        "نظرة عامة على اللاعب",
+    "gamif.family.overviewButton":
+        "عرض النظرة العامة",
+    "gamif.family.overviewEmpty":
+        "لا بيانات نظرة عامة بعد.",
+    "gamif.family.participation":
+        "نقاط المشاركة",
+    "gamif.family.participationNote":
+        "نقطة لكل لعبة كل يوم UTC، بحد أقصى 10 يوميًا. هذه مشاركة لا إنجاز.",
+    "gamif.family.suggestTitle":
+        "اقتراح لعبة",
+    "gamif.family.toneGentle":
+        "بلطف",
+    "gamif.family.toneDirect":
+        "مباشر",
+    "gamif.family.suggestButton":
+        "إرسال الاقتراح",
+    "gamif.family.suggested":
+        "تم إرسال الاقتراح",
+    "gamif.loading":
+        "جارٍ التحميل…",
+    "gamif.error":
+        "تعذّر تحميل البيانات. حاول مرة أخرى.",
+    "gamif.event.GAME_STARTED":
+        "بدأت اللعب",
+    "gamif.event.GAME_COMPLETED":
+        "أكملت لعبة",
+    "gamif.event.REVIEW_CREATED":
+        "كتبت تقييمًا",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "لعبت لعبة تفكير",
 };
 
 const fr: Catalogue = {
@@ -9867,6 +10587,126 @@ const fr: Catalogue = {
         "🎮 Joués récemment sur ce site :",
     "play.recentCount":
         "{count} jeux joués",
+    "nav.gamification":
+        "XP/HP et famille",
+    "gamif.title":
+        "Votre parcours de jeu",
+    "gamif.subtitle":
+        "De l’XP pour commencer et finir, des HP pour garder le rythme — jamais une sanction liée au temps de jeu.",
+    "gamif.signInTitle":
+        "Connectez-vous pour voir vos XP/HP",
+    "gamif.signInText":
+        "Les XP et HP sont attribués par le serveur à partir d’événements vérifiés : commencer un jeu, le terminer, l’évaluer et jouer à des jeux de réflexion.",
+    "gamif.hud.level":
+        "Niveau",
+    "gamif.hud.xp":
+        "XP total",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Série",
+    "gamif.hud.hpNote":
+        "5 cœurs, un se régénère toutes les 30 minutes. Les HP sont un budget souple : à zéro, vous pouvez toujours parcourir et modifier votre liste.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP pour le niveau suivant",
+    "gamif.hud.streakDays":
+        "{count} jours d’affilée",
+    "gamif.rules.title":
+        "Comment gagner de l’XP",
+    "gamif.rules.note":
+        "Chaque point est attribué côté serveur avec une clé d’idempotence — cliquer deux fois ne paie jamais deux fois.",
+    "gamif.ledger.title":
+        "Activité récente",
+    "gamif.ledger.empty":
+        "Aucune activité. Passez un jeu en « En cours » pour commencer à gagner de l’XP.",
+    "gamif.family.title":
+        "Espace famille",
+    "gamif.family.subtitle":
+        "Activez-le pour qu’un parent suive votre progression — uniquement si vous le choisissez, et vous gardez le contrôle.",
+    "gamif.family.hint13":
+        "À partir de 13 ans. Pas de classement public, pas de journal détaillé des sessions.",
+    "gamif.family.optIn":
+        "Activer l’espace famille",
+    "gamif.family.optedIn":
+        "Activé",
+    "gamif.family.optOut":
+        "Désactiver et supprimer les données famille",
+    "gamif.family.nickname":
+        "Pseudo",
+    "gamif.family.nicknamePlaceholder":
+        "Nom affiché à votre famille (pas besoin du vrai nom)",
+    "gamif.family.inviteTitle":
+        "Créer un code d’invitation",
+    "gamif.family.invitePlayer":
+        "Je suis le joueur",
+    "gamif.family.inviteParent":
+        "Je suis le parent",
+    "gamif.family.generate":
+        "Générer le code",
+    "gamif.family.codeNote":
+        "Code à usage unique, valable 24 heures. Partagez-le en personne ou en message privé — jamais dans une URL.",
+    "gamif.family.acceptTitle":
+        "Saisir un code d’invitation",
+    "gamif.family.accept":
+        "Accepter",
+    "gamif.family.linksTitle":
+        "Liens familiaux",
+    "gamif.family.linksEmpty":
+        "Aucun lien pour l’instant.",
+    "gamif.family.asPlayer":
+        "Lié à un parent",
+    "gamif.family.asParent":
+        "Joueurs suivis",
+    "gamif.family.pause":
+        "Mettre le partage en pause",
+    "gamif.family.resume":
+        "Reprendre le partage",
+    "gamif.family.unlink":
+        "Dissocier",
+    "gamif.family.paused":
+        "Partage en pause",
+    "gamif.family.suggestionsTitle":
+        "Suggestions pour vous",
+    "gamif.family.suggestionsEmpty":
+        "Aucune suggestion pour l’instant.",
+    "gamif.family.dismiss":
+        "Ignorer",
+    "gamif.family.dismissedTitle":
+        "Jeux que vous avez ignorés",
+    "gamif.family.restore":
+        "Rétablir",
+    "gamif.family.overviewTitle":
+        "Vue d’ensemble du joueur",
+    "gamif.family.overviewButton":
+        "Voir la vue d’ensemble",
+    "gamif.family.overviewEmpty":
+        "Pas encore de données.",
+    "gamif.family.participation":
+        "Points de participation",
+    "gamif.family.participationNote":
+        "Un point par jeu et par jour UTC, max 10/jour. Cela compte la participation, pas la complétion.",
+    "gamif.family.suggestTitle":
+        "Suggérer un jeu",
+    "gamif.family.toneGentle":
+        "En douceur",
+    "gamif.family.toneDirect":
+        "Direct",
+    "gamif.family.suggestButton":
+        "Envoyer la suggestion",
+    "gamif.family.suggested":
+        "Suggestion envoyée",
+    "gamif.loading":
+        "Chargement…",
+    "gamif.error":
+        "Impossible de charger les données. Réessayez.",
+    "gamif.event.GAME_STARTED":
+        "Partie commencée",
+    "gamif.event.GAME_COMPLETED":
+        "Jeu terminé",
+    "gamif.event.REVIEW_CREATED":
+        "Critique rédigée",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Jeu de réflexion joué",
 };
 
 const pt: Catalogue = {
@@ -11268,6 +12108,126 @@ const pt: Catalogue = {
         "🎮 Jogados recentemente neste site:",
     "play.recentCount":
         "{count} jogos jogados",
+    "nav.gamification":
+        "XP/HP e família",
+    "gamif.title":
+        "A sua jornada de jogo",
+    "gamif.subtitle":
+        "XP por começar e concluir, HP para te dosear — nunca uma penalização pelo tempo de jogo.",
+    "gamif.signInTitle":
+        "Inicia sessão para ver o teu XP/HP",
+    "gamif.signInText":
+        "XP e HP são atribuídos no servidor a partir de eventos verificados: começar, concluir, avaliar e jogar jogos de raciocínio.",
+    "gamif.hud.level":
+        "Nível",
+    "gamif.hud.xp":
+        "XP total",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Sequência",
+    "gamif.hud.hpNote":
+        "5 corações, um regenera a cada 30 minutos. O HP é um orçamento suave — a zero ainda podes ver e editar a tua lista.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP para o próximo nível",
+    "gamif.hud.streakDays":
+        "{count} dias seguidos",
+    "gamif.rules.title":
+        "Como ganhar XP",
+    "gamif.rules.note":
+        "Cada ponto é atribuído no servidor com chave de idempotência — clicar duas vezes nunca paga duas vezes.",
+    "gamif.ledger.title":
+        "Atividade recente",
+    "gamif.ledger.empty":
+        "Sem atividade. Marca um jogo como “Jogando” para começar a ganhar XP.",
+    "gamif.family.title":
+        "Canto da família",
+    "gamif.family.subtitle":
+        "Ativa para que um familiar acompanhe o teu progresso — só se escolheres, e o controlo é teu.",
+    "gamif.family.hint13":
+        "Para maiores de 13 anos. Sem classificação pública nem registo detalhado de sessões.",
+    "gamif.family.optIn":
+        "Ativar o canto da família",
+    "gamif.family.optedIn":
+        "Ativo",
+    "gamif.family.optOut":
+        "Desativar e apagar dados de família",
+    "gamif.family.nickname":
+        "Alcunha",
+    "gamif.family.nicknamePlaceholder":
+        "Nome mostrado à família (não precisa ser o real)",
+    "gamif.family.inviteTitle":
+        "Criar um código de convite",
+    "gamif.family.invitePlayer":
+        "Sou o jogador",
+    "gamif.family.inviteParent":
+        "Sou o familiar",
+    "gamif.family.generate":
+        "Gerar código",
+    "gamif.family.codeNote":
+        "Código de uso único, expira em 24 horas. Partilha-o pessoalmente ou por mensagem privada — nunca num URL.",
+    "gamif.family.acceptTitle":
+        "Introduzir um código de convite",
+    "gamif.family.accept":
+        "Aceitar",
+    "gamif.family.linksTitle":
+        "Ligações de família",
+    "gamif.family.linksEmpty":
+        "Ainda sem ligações.",
+    "gamif.family.asPlayer":
+        "Ligado a um familiar",
+    "gamif.family.asParent":
+        "Jogadores que acompanhas",
+    "gamif.family.pause":
+        "Pausar partilha",
+    "gamif.family.resume":
+        "Retomar partilha",
+    "gamif.family.unlink":
+        "Desvincular",
+    "gamif.family.paused":
+        "Partilha pausada",
+    "gamif.family.suggestionsTitle":
+        "Sugestões para ti",
+    "gamif.family.suggestionsEmpty":
+        "Ainda sem sugestões.",
+    "gamif.family.dismiss":
+        "Ignorar",
+    "gamif.family.dismissedTitle":
+        "Jogos que ignoraste",
+    "gamif.family.restore":
+        "Restaurar",
+    "gamif.family.overviewTitle":
+        "Visão geral do jogador",
+    "gamif.family.overviewButton":
+        "Ver visão geral",
+    "gamif.family.overviewEmpty":
+        "Ainda sem dados.",
+    "gamif.family.participation":
+        "Pontos de participação",
+    "gamif.family.participationNote":
+        "Um ponto por jogo por dia UTC, máx. 10/dia. Conta participação, não conclusão.",
+    "gamif.family.suggestTitle":
+        "Sugerir um jogo",
+    "gamif.family.toneGentle":
+        "Suave",
+    "gamif.family.toneDirect":
+        "Direto",
+    "gamif.family.suggestButton":
+        "Enviar sugestão",
+    "gamif.family.suggested":
+        "Sugestão enviada",
+    "gamif.loading":
+        "A carregar…",
+    "gamif.error":
+        "Não foi possível carregar os dados. Tenta novamente.",
+    "gamif.event.GAME_STARTED":
+        "Começaste a jogar",
+    "gamif.event.GAME_COMPLETED":
+        "Jogo concluído",
+    "gamif.event.REVIEW_CREATED":
+        "Avaliação escrita",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Jogaste um jogo de raciocínio",
 };
 
 const ru: Catalogue = {
@@ -12669,6 +13629,126 @@ const ru: Catalogue = {
         "🎮 Недавно сыгранные игры:",
     "play.recentCount":
         "Сыграно игр: {count}",
+    "nav.gamification":
+        "XP/HP и семья",
+    "gamif.title":
+        "Ваш игровой путь",
+    "gamif.subtitle":
+        "XP за начало и завершение, HP для ровного темпа — никаких штрафов за время игры.",
+    "gamif.signInTitle":
+        "Войдите, чтобы увидеть XP/HP",
+    "gamif.signInText":
+        "XP и HP начисляются на сервере по проверенным событиям: начать игру, пройти её, оставить отзыв и сыграть в игру для ума.",
+    "gamif.hud.level":
+        "Уровень",
+    "gamif.hud.xp":
+        "Всего XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Серия",
+    "gamif.hud.hpNote":
+        "5 сердец, одно восстанавливается каждые 30 минут. HP — мягкий лимит: при нуле список всё равно доступен.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP до следующего уровня",
+    "gamif.hud.streakDays":
+        "{count} дней подряд",
+    "gamif.rules.title":
+        "Как получить XP",
+    "gamif.rules.note":
+        "Каждое очко начисляется на сервере с ключом идемпотентности — двойной клик не удваивает награду.",
+    "gamif.ledger.title":
+        "Последние события",
+    "gamif.ledger.empty":
+        "Пока пусто. Переведите игру в «Прохожу», чтобы начать получать XP.",
+    "gamif.family.title":
+        "Семейный уголок",
+    "gamif.family.subtitle":
+        "Включите, чтобы родитель видел ваш прогресс — только по вашему выбору и под вашим контролем.",
+    "gamif.family.hint13":
+        "Для лиц от 13 лет. Без публичного рейтинга и подробных журналов сессий.",
+    "gamif.family.optIn":
+        "Включить семейный уголок",
+    "gamif.family.optedIn":
+        "Включено",
+    "gamif.family.optOut":
+        "Выключить и удалить семейные данные",
+    "gamif.family.nickname":
+        "Никнейм",
+    "gamif.family.nicknamePlaceholder":
+        "Имя для семьи (не обязательно настоящее)",
+    "gamif.family.inviteTitle":
+        "Создать код-приглашение",
+    "gamif.family.invitePlayer":
+        "Я игрок",
+    "gamif.family.inviteParent":
+        "Я родитель",
+    "gamif.family.generate":
+        "Создать код",
+    "gamif.family.codeNote":
+        "Одноразовый код, действует 24 часа. Передайте лично или в личном сообщении — не в ссылке.",
+    "gamif.family.acceptTitle":
+        "Введите код-приглашение",
+    "gamif.family.accept":
+        "Принять",
+    "gamif.family.linksTitle":
+        "Семейные связи",
+    "gamif.family.linksEmpty":
+        "Пока нет связей.",
+    "gamif.family.asPlayer":
+        "Связан с родителем",
+    "gamif.family.asParent":
+        "Ваши игроки",
+    "gamif.family.pause":
+        "Приостановить доступ",
+    "gamif.family.resume":
+        "Возобновить доступ",
+    "gamif.family.unlink":
+        "Отвязать",
+    "gamif.family.paused":
+        "Доступ приостановлен",
+    "gamif.family.suggestionsTitle":
+        "Предложения для вас",
+    "gamif.family.suggestionsEmpty":
+        "Пока нет предложений.",
+    "gamif.family.dismiss":
+        "Отклонить",
+    "gamif.family.dismissedTitle":
+        "Игры, которые вы отклонили",
+    "gamif.family.restore":
+        "Вернуть",
+    "gamif.family.overviewTitle":
+        "Обзор игрока",
+    "gamif.family.overviewButton":
+        "Показать обзор",
+    "gamif.family.overviewEmpty":
+        "Пока нет данных.",
+    "gamif.family.participation":
+        "Баллы участия",
+    "gamif.family.participationNote":
+        "Одно очко за игру в сутки UTC, максимум 10 в день. Это участие, а не завершение.",
+    "gamif.family.suggestTitle":
+        "Предложить игру",
+    "gamif.family.toneGentle":
+        "Мягко",
+    "gamif.family.toneDirect":
+        "Прямо",
+    "gamif.family.suggestButton":
+        "Отправить",
+    "gamif.family.suggested":
+        "Предложение отправлено",
+    "gamif.loading":
+        "Загрузка…",
+    "gamif.error":
+        "Не удалось загрузить данные. Попробуйте снова.",
+    "gamif.event.GAME_STARTED":
+        "Начало игры",
+    "gamif.event.GAME_COMPLETED":
+        "Игра пройдена",
+    "gamif.event.REVIEW_CREATED":
+        "Отзыв написан",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Игра для ума",
 };
 
 const ja: Catalogue = {
@@ -14070,6 +15150,126 @@ const ja: Catalogue = {
         "🎮 このサイトで最近遊んだゲーム：",
     "play.recentCount":
         "{count} 本プレイ済み",
+    "nav.gamification":
+        "XP/HPと家族",
+    "gamif.title":
+        "あなたのゲームの歩み",
+    "gamif.subtitle":
+        "始めるとクリアで XP、ペースを保つために HP — プレイ時間で罰することはありません。",
+    "gamif.signInTitle":
+        "XP/HP を見るにはサインインしてください",
+    "gamif.signInText":
+        "XP と HP はサーバーが検証済みのイベントから付与します：ゲームの開始、クリア、レビュー、思考系ゲームのプレイ。",
+    "gamif.hud.level":
+        "レベル",
+    "gamif.hud.xp":
+        "合計 XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "連続日数",
+    "gamif.hud.hpNote":
+        "ハートは5つ、30分ごとに1つ回復。HP はやさしい予算で、0でも一覧の閲覧・編集はできます。",
+    "gamif.hud.levelProgress":
+        "次のレベルまで {xp} / {next} XP",
+    "gamif.hud.streakDays":
+        "{count} 日連続",
+    "gamif.rules.title":
+        "XP のしくみ",
+    "gamif.rules.note":
+        "すべてのポイントは冪等キー付きでサーバーが付与します。二度押しても二重には付きません。",
+    "gamif.ledger.title":
+        "最近のアクティビティ",
+    "gamif.ledger.empty":
+        "まだアクティビティはありません。ゲームを「プレイ中」にすると XP がもらえます。",
+    "gamif.family.title":
+        "ファミリーコーナー",
+    "gamif.family.subtitle":
+        "保護者が進捗を見守れるようオプトインします。選んだときだけで、常に自分で管理できます。",
+    "gamif.family.hint13":
+        "13歳以上向け。公開ランキングや詳細なセッション記録はありません。",
+    "gamif.family.optIn":
+        "ファミリーコーナーをオンにする",
+    "gamif.family.optedIn":
+        "オン",
+    "gamif.family.optOut":
+        "オフにして家族データを削除",
+    "gamif.family.nickname":
+        "ニックネーム",
+    "gamif.family.nicknamePlaceholder":
+        "家族に表示される名前（本名でなくてOK）",
+    "gamif.family.inviteTitle":
+        "招待コードを作る",
+    "gamif.family.invitePlayer":
+        "私はプレイヤー",
+    "gamif.family.inviteParent":
+        "私は保護者",
+    "gamif.family.generate":
+        "コードを作成",
+    "gamif.family.codeNote":
+        "1回限り、24時間で失効。対面か個別メッセージで共有し、URL には入れないでください。",
+    "gamif.family.acceptTitle":
+        "招待コードを入力",
+    "gamif.family.accept":
+        "承認",
+    "gamif.family.linksTitle":
+        "ファミリー連携",
+    "gamif.family.linksEmpty":
+        "まだ連携はありません。",
+    "gamif.family.asPlayer":
+        "保護者との連携",
+    "gamif.family.asParent":
+        "見守っているプレイヤー",
+    "gamif.family.pause":
+        "共有を一時停止",
+    "gamif.family.resume":
+        "共有を再開",
+    "gamif.family.unlink":
+        "連携解除",
+    "gamif.family.paused":
+        "共有は一時停止中",
+    "gamif.family.suggestionsTitle":
+        "あなたへのおすすめ",
+    "gamif.family.suggestionsEmpty":
+        "まだ提案はありません。",
+    "gamif.family.dismiss":
+        "閉じる",
+    "gamif.family.dismissedTitle":
+        "閉じたゲーム",
+    "gamif.family.restore":
+        "戻す",
+    "gamif.family.overviewTitle":
+        "プレイヤーの概要",
+    "gamif.family.overviewButton":
+        "概要を見る",
+    "gamif.family.overviewEmpty":
+        "まだデータがありません。",
+    "gamif.family.participation":
+        "参加ポイント",
+    "gamif.family.participationNote":
+        "1日(UTC)1ゲームにつき1点、最大10点。参加の記録であり、完了ではありません。",
+    "gamif.family.suggestTitle":
+        "ゲームを提案",
+    "gamif.family.toneGentle":
+        "やさしく",
+    "gamif.family.toneDirect":
+        "はっきり",
+    "gamif.family.suggestButton":
+        "提案を送る",
+    "gamif.family.suggested":
+        "提案を送信しました",
+    "gamif.loading":
+        "読み込み中…",
+    "gamif.error":
+        "データを読み込めませんでした。もう一度お試しください。",
+    "gamif.event.GAME_STARTED":
+        "プレイ開始",
+    "gamif.event.GAME_COMPLETED":
+        "ゲームをクリア",
+    "gamif.event.REVIEW_CREATED":
+        "レビューを書いた",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "思考系ゲームをプレイ",
 };
 
 const ko: Catalogue = {
@@ -15471,6 +16671,126 @@ const ko: Catalogue = {
         "🎮 이 사이트에서 최근 플레이한 게임:",
     "play.recentCount":
         "{count}개 플레이함",
+    "nav.gamification":
+        "XP/HP 및 가족",
+    "gamif.title":
+        "당신의 게임 여정",
+    "gamif.subtitle":
+        "시작과 완료에 XP, 페이스 조절을 위한 HP — 플레이 시간으로 벌하지 않습니다.",
+    "gamif.signInTitle":
+        "XP/HP를 보려면 로그인하세요",
+    "gamif.signInText":
+        "XP와 HP는 서버가 검증된 이벤트에서 지급합니다: 게임 시작, 완료, 리뷰, 사고력 게임 플레이.",
+    "gamif.hud.level":
+        "레벨",
+    "gamif.hud.xp":
+        "총 XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "연속 일수",
+    "gamif.hud.hpNote":
+        "하트 5개, 30분마다 1개 회복. HP는 부드러운 예산이라 0이어도 목록을 보고 편집할 수 있습니다.",
+    "gamif.hud.levelProgress":
+        "다음 레벨까지 {xp} / {next} XP",
+    "gamif.hud.streakDays":
+        "{count}일 연속",
+    "gamif.rules.title":
+        "XP 획득 방법",
+    "gamif.rules.note":
+        "모든 점수는 멱등 키와 함께 서버에서 지급됩니다 — 두 번 눌러도 두 배가 되지 않습니다.",
+    "gamif.ledger.title":
+        "최근 활동",
+    "gamif.ledger.empty":
+        "아직 활동이 없습니다. 게임을 '플레이 중'으로 바꾸면 XP를 받기 시작합니다.",
+    "gamif.family.title":
+        "패밀리 코너",
+    "gamif.family.subtitle":
+        "보호자가 진행 상황을 볼 수 있도록 켭니다 — 선택할 때만, 통제권은 본인에게 있습니다.",
+    "gamif.family.hint13":
+        "13세 이상 대상. 공개 순위표나 상세 세션 기록은 없습니다.",
+    "gamif.family.optIn":
+        "패밀리 코너 켜기",
+    "gamif.family.optedIn":
+        "켜짐",
+    "gamif.family.optOut":
+        "끄고 가족 데이터 삭제",
+    "gamif.family.nickname":
+        "닉네임",
+    "gamif.family.nicknamePlaceholder":
+        "가족에게 보이는 이름(실명 아니어도 됨)",
+    "gamif.family.inviteTitle":
+        "초대 코드 만들기",
+    "gamif.family.invitePlayer":
+        "나는 플레이어",
+    "gamif.family.inviteParent":
+        "나는 보호자",
+    "gamif.family.generate":
+        "코드 생성",
+    "gamif.family.codeNote":
+        "1회용 코드, 24시간 후 만료. 직접 또는 비밀 메시지로 공유하고 URL에는 넣지 마세요.",
+    "gamif.family.acceptTitle":
+        "초대 코드 입력",
+    "gamif.family.accept":
+        "수락",
+    "gamif.family.linksTitle":
+        "가족 연결",
+    "gamif.family.linksEmpty":
+        "아직 연결이 없습니다.",
+    "gamif.family.asPlayer":
+        "연결된 보호자",
+    "gamif.family.asParent":
+        "함께 보는 플레이어",
+    "gamif.family.pause":
+        "공유 일시중지",
+    "gamif.family.resume":
+        "공유 재개",
+    "gamif.family.unlink":
+        "연결 해제",
+    "gamif.family.paused":
+        "공유 일시중지됨",
+    "gamif.family.suggestionsTitle":
+        "나를 위한 제안",
+    "gamif.family.suggestionsEmpty":
+        "아직 제안이 없습니다.",
+    "gamif.family.dismiss":
+        "무시",
+    "gamif.family.dismissedTitle":
+        "무시한 게임",
+    "gamif.family.restore":
+        "복원",
+    "gamif.family.overviewTitle":
+        "플레이어 개요",
+    "gamif.family.overviewButton":
+        "개요 보기",
+    "gamif.family.overviewEmpty":
+        "아직 개요 데이터가 없습니다.",
+    "gamif.family.participation":
+        "참여 점수",
+    "gamif.family.participationNote":
+        "UTC 기준 하루 게임당 1점, 하루 최대 10점. 참여 기록이며 완료가 아닙니다.",
+    "gamif.family.suggestTitle":
+        "게임 제안",
+    "gamif.family.toneGentle":
+        "부드럽게",
+    "gamif.family.toneDirect":
+        "직접",
+    "gamif.family.suggestButton":
+        "제안 보내기",
+    "gamif.family.suggested":
+        "제안을 보냈습니다",
+    "gamif.loading":
+        "불러오는 중…",
+    "gamif.error":
+        "데이터를 불러오지 못했습니다. 다시 시도하세요.",
+    "gamif.event.GAME_STARTED":
+        "플레이 시작",
+    "gamif.event.GAME_COMPLETED":
+        "게임 완료",
+    "gamif.event.REVIEW_CREATED":
+        "리뷰 작성",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "사고력 게임 플레이",
 };
 
 const it: Catalogue = {
@@ -16872,6 +18192,126 @@ const it: Catalogue = {
         "🎮 Ultimi giocati in questo sito:",
     "play.recentCount":
         "{count} giochi giocati",
+    "nav.gamification":
+        "XP/HP e famiglia",
+    "gamif.title":
+        "Il tuo percorso di gioco",
+    "gamif.subtitle":
+        "XP per iniziare e completare, HP per mantenere il ritmo — mai una penalità per il tempo di gioco.",
+    "gamif.signInTitle":
+        "Accedi per vedere i tuoi XP/HP",
+    "gamif.signInText":
+        "XP e HP sono assegnati dal server da eventi verificati: iniziare un gioco, completarlo, recensirlo e giocare a titoli di ragionamento.",
+    "gamif.hud.level":
+        "Livello",
+    "gamif.hud.xp":
+        "XP totali",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Serie",
+    "gamif.hud.hpNote":
+        "5 cuori, uno si rigenera ogni 30 minuti. Gli HP sono un budget morbido: a zero puoi comunque sfogliare e modificare la lista.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP al livello successivo",
+    "gamif.hud.streakDays":
+        "{count} giorni di fila",
+    "gamif.rules.title":
+        "Come si guadagna XP",
+    "gamif.rules.note":
+        "Ogni punto è assegnato lato server con chiave di idempotenza: due clic non pagano mai due volte.",
+    "gamif.ledger.title":
+        "Attività recente",
+    "gamif.ledger.empty":
+        "Ancora nessuna attività. Imposta un gioco su «In corso» per iniziare a guadagnare XP.",
+    "gamif.family.title":
+        "Angolo famiglia",
+    "gamif.family.subtitle":
+        "Attivalo perché un genitore segua i tuoi progressi: solo se lo scegli tu e sempre sotto il tuo controllo.",
+    "gamif.family.hint13":
+        "Dai 13 anni in su. Nessuna classifica pubblica, nessun registro dettagliato delle sessioni.",
+    "gamif.family.optIn":
+        "Attiva l’angolo famiglia",
+    "gamif.family.optedIn":
+        "Attivo",
+    "gamif.family.optOut":
+        "Disattiva ed elimina i dati famiglia",
+    "gamif.family.nickname":
+        "Soprannome",
+    "gamif.family.nicknamePlaceholder":
+        "Nome mostrato alla famiglia (non serve il vero nome)",
+    "gamif.family.inviteTitle":
+        "Crea un codice d’invito",
+    "gamif.family.invitePlayer":
+        "Sono il giocatore",
+    "gamif.family.inviteParent":
+        "Sono il genitore",
+    "gamif.family.generate":
+        "Genera codice",
+    "gamif.family.codeNote":
+        "Codice monouso, scade in 24 ore. Condividilo di persona o in un messaggio privato, mai in un URL.",
+    "gamif.family.acceptTitle":
+        "Inserisci un codice d’invito",
+    "gamif.family.accept":
+        "Accetta",
+    "gamif.family.linksTitle":
+        "Collegamenti famiglia",
+    "gamif.family.linksEmpty":
+        "Ancora nessun collegamento.",
+    "gamif.family.asPlayer":
+        "Collegato a un genitore",
+    "gamif.family.asParent":
+        "Giocatori che segui",
+    "gamif.family.pause":
+        "Sospendi condivisione",
+    "gamif.family.resume":
+        "Riprendi condivisione",
+    "gamif.family.unlink":
+        "Scollega",
+    "gamif.family.paused":
+        "Condivisione in pausa",
+    "gamif.family.suggestionsTitle":
+        "Suggerimenti per te",
+    "gamif.family.suggestionsEmpty":
+        "Ancora nessun suggerimento.",
+    "gamif.family.dismiss":
+        "Ignora",
+    "gamif.family.dismissedTitle":
+        "Giochi che hai ignorato",
+    "gamif.family.restore":
+        "Ripristina",
+    "gamif.family.overviewTitle":
+        "Panoramica del giocatore",
+    "gamif.family.overviewButton":
+        "Vedi panoramica",
+    "gamif.family.overviewEmpty":
+        "Ancora nessun dato.",
+    "gamif.family.participation":
+        "Punti partecipazione",
+    "gamif.family.participationNote":
+        "Un punto per gioco al giorno UTC, max 10/giorno. Conta la partecipazione, non il completamento.",
+    "gamif.family.suggestTitle":
+        "Suggerisci un gioco",
+    "gamif.family.toneGentle":
+        "Delicato",
+    "gamif.family.toneDirect":
+        "Diretto",
+    "gamif.family.suggestButton":
+        "Invia suggerimento",
+    "gamif.family.suggested":
+        "Suggerimento inviato",
+    "gamif.loading":
+        "Caricamento…",
+    "gamif.error":
+        "Impossibile caricare i dati. Riprova.",
+    "gamif.event.GAME_STARTED":
+        "Iniziato a giocare",
+    "gamif.event.GAME_COMPLETED":
+        "Gioco completato",
+    "gamif.event.REVIEW_CREATED":
+        "Recensione scritta",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Giocato a un gioco di ragionamento",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
