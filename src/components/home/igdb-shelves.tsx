@@ -63,6 +63,19 @@ export default async function IgdbShelves() {
         </div>
       )}
 
+      {/* "🚀 Sắp ra mắt" is the first IGDB shelf by product decision: it sits
+          directly below the arcade block ("Kho game chơi ngay"), so it is the
+          first IGDB row a visitor sees. Streaming is unchanged - the Suspense
+          boundary in home.tsx still wraps all four shelves. */}
+      <div className="mb-16">
+        <GameSection
+          titleKey="home.comingSoon"
+          games={gamesUpcoming}
+          coverImageUrl={gamesUpcoming[0]?.screenshots?.[0]?.url ?? ''}
+          isLoading={!failed && gamesUpcoming.length === 0}
+        />
+      </div>
+
       {/* Popular Games Section */}
       <div className="mb-16">
         <GameSection
@@ -93,15 +106,6 @@ export default async function IgdbShelves() {
         />
       </div>
 
-      {/* Upcoming Games Section */}
-      <div className="mb-16">
-        <GameSection
-          titleKey="home.comingSoon"
-          games={gamesUpcoming}
-          coverImageUrl={gamesUpcoming[0]?.screenshots?.[0]?.url ?? ''}
-          isLoading={!failed && gamesUpcoming.length === 0}
-        />
-      </div>
     </>
   );
 }

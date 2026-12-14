@@ -92,6 +92,18 @@ const buildProviders = (req: Request | undefined) => {
                 clientId: process.env.AUTH_DISCORD_ID,
                 clientSecret: process.env.AUTH_DISCORD_SECRET,
                 allowDangerousEmailAccountLinking: true,
+                // Discord now echoes RFC 9207 `iss=https://discord.com` on the
+                // authorization response. The built-in provider declares no
+                // issuer, so oauth4webapi compared that against its
+                // `https://authjs.dev` placeholder and threw a non-AuthError
+                // (`unexpected "iss" (issuer) response parameter value`), which
+                // Auth.js maps to `?error=Configuration` — every Discord sign-in
+                // died after the user clicked Authorize. Declaring the issuer
+                // fixes the comparison. Token and userinfo URLs are explicit, so
+                // no discovery request is made; a callback without `iss` still
+                // passes because `authorization_response_iss_parameter_supported`
+                // stays undefined.
+                issuer: 'https://discord.com',
                 authorization: {
                     params: {
                         scope: 'identify email',

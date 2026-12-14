@@ -89,14 +89,9 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
                     <div className="flex flex-col gap-3">
                         <GameStatusControls target={target} />
                         <div className="flex flex-wrap items-center gap-2">
-                            <a
-                                href={game.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="rounded-lg border border-border_detail px-3 py-2 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
-                            >
-                                {t('play.openExternal')}
-                            </a>
+                            {/* Deliberately no "Mở tab mới" link here: the game is meant to be
+                                played in the frame below, and a second button to leave the page is
+                                an exit from the experience rather than part of it. */}
                             <Link
                                 href="/play"
                                 className="rounded-lg border border-border_detail px-3 py-2 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
@@ -177,14 +172,6 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
                                     <p className="mx-auto mt-2 max-w-xl text-sm text-color_text_sec">
                                         {t('play.blockedText')}
                                     </p>
-                                    <a
-                                        href={game.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="mt-6 inline-block rounded-lg bg-color_accent px-5 py-3 text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
-                                    >
-                                        {t('play.openExternal')}
-                                    </a>
                                 </div>
                             )}
                         </div>
