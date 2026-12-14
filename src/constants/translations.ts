@@ -1435,6 +1435,10 @@ const vi = {
         "Thu gọn",
     "play.browseAll":
         "Xem toàn bộ {count} game",
+    "play.chooseCategory":
+        "Chọn thể loại",
+    "play.chooseCategoryAll":
+        "Tất cả thể loại ({count} game)",
     "play.categoryLabel":
         "Thể loại",
     "play.sourceLabel":
@@ -2818,6 +2822,10 @@ const en: Catalogue = {
         "Show less",
     "play.browseAll":
         "Browse all {count} games",
+    "play.chooseCategory":
+        "Choose a category",
+    "play.chooseCategoryAll":
+        "All categories ({count} games)",
     "play.categoryLabel":
         "Category",
     "play.sourceLabel":
@@ -4201,6 +4209,10 @@ const zh: Catalogue = {
         "收起",
     "play.browseAll":
         "浏览全部 {count} 款游戏",
+    "play.chooseCategory":
+        "选择分类",
+    "play.chooseCategoryAll":
+        "全部分类（{count} 个游戏）",
     "play.categoryLabel":
         "分类",
     "play.sourceLabel":
@@ -5584,6 +5596,10 @@ const es: Catalogue = {
         "Mostrar menos",
     "play.browseAll":
         "Ver los {count} juegos",
+    "play.chooseCategory":
+        "Elige una categoría",
+    "play.chooseCategoryAll":
+        "Todas las categorías ({count} juegos)",
     "play.categoryLabel":
         "Categoría",
     "play.sourceLabel":
@@ -6967,6 +6983,10 @@ const hi: Catalogue = {
         "कम दिखाएँ",
     "play.browseAll":
         "सभी {count} गेम देखें",
+    "play.chooseCategory":
+        "श्रेणी चुनें",
+    "play.chooseCategoryAll":
+        "सभी श्रेणियाँ ({count} गेम)",
     "play.categoryLabel":
         "श्रेणी",
     "play.sourceLabel":
@@ -8350,6 +8370,10 @@ const ar: Catalogue = {
         "عرض أقل",
     "play.browseAll":
         "تصفّح كل الألعاب ({count})",
+    "play.chooseCategory":
+        "اختر فئة",
+    "play.chooseCategoryAll":
+        "كل الفئات ({count} لعبة)",
     "play.categoryLabel":
         "الفئة",
     "play.sourceLabel":
@@ -9733,6 +9757,10 @@ const fr: Catalogue = {
         "Réduire",
     "play.browseAll":
         "Voir les {count} jeux",
+    "play.chooseCategory":
+        "Choisir une catégorie",
+    "play.chooseCategoryAll":
+        "Toutes les catégories ({count} jeux)",
     "play.categoryLabel":
         "Catégorie",
     "play.sourceLabel":
@@ -11116,6 +11144,10 @@ const pt: Catalogue = {
         "Mostrar menos",
     "play.browseAll":
         "Ver todos os {count} jogos",
+    "play.chooseCategory":
+        "Escolha uma categoria",
+    "play.chooseCategoryAll":
+        "Todas as categorias ({count} jogos)",
     "play.categoryLabel":
         "Categoria",
     "play.sourceLabel":
@@ -12499,6 +12531,10 @@ const ru: Catalogue = {
         "Свернуть",
     "play.browseAll":
         "Все {count} игр",
+    "play.chooseCategory":
+        "Выберите категорию",
+    "play.chooseCategoryAll":
+        "Все категории ({count} игр)",
     "play.categoryLabel":
         "Категория",
     "play.sourceLabel":
@@ -13882,6 +13918,10 @@ const ja: Catalogue = {
         "折りたたむ",
     "play.browseAll":
         "{count} 本すべてを見る",
+    "play.chooseCategory":
+        "カテゴリを選ぶ",
+    "play.chooseCategoryAll":
+        "すべてのカテゴリ（{count} 件）",
     "play.categoryLabel":
         "カテゴリー",
     "play.sourceLabel":
@@ -15265,6 +15305,10 @@ const ko: Catalogue = {
         "접기",
     "play.browseAll":
         "게임 {count}개 모두 보기",
+    "play.chooseCategory":
+        "카테고리 선택",
+    "play.chooseCategoryAll":
+        "모든 카테고리 ({count}개)",
     "play.categoryLabel":
         "카테고리",
     "play.sourceLabel":
@@ -16648,6 +16692,10 @@ const it: Catalogue = {
         "Mostra meno",
     "play.browseAll":
         "Sfoglia tutti i {count} giochi",
+    "play.chooseCategory":
+        "Scegli una categoria",
+    "play.chooseCategoryAll":
+        "Tutte le categorie ({count} giochi)",
     "play.categoryLabel":
         "Categoria",
     "play.sourceLabel":

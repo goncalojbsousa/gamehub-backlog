@@ -16,8 +16,16 @@ import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
  * be shown before IGDB answers - which is the point of searching it first.
  */
 
-/** How many arcade hits the navbar dropdown shows before "see all". */
-export const NAVBAR_ARCADE_LIMIT = 3;
+/**
+ * How many arcade hits the navbar dropdown shows before "see all".
+ *
+ * Was 3, which is why a search for "candy" looked smaller in the combobox than
+ * on /play: the arcade holds more matches than that, and the dropdown was
+ * truncating a result set it had already computed. The list is capped by height
+ * now (it scrolls), so a wider window costs nothing - what it must not do is
+ * disagree with the page it links to.
+ */
+export const NAVBAR_ARCADE_LIMIT = 6;
 
 /** How many arcade hits the full search page shows above its IGDB grid. */
 export const PAGE_ARCADE_LIMIT = 24;
