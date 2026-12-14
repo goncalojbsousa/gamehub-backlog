@@ -1,19 +1,30 @@
+'use client'
+
+// Client component: it calls `t()` from the language context and the status
+// hook, so it must own the directive now that its parent (the IGDB shelves)
+// runs on the server and streams it in.
 import React from 'react';
 import { GameCard } from '@/src/components/game-card';
 import { GameCardSkeleton } from '@/src/components/skeleton';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
 import { useLanguage } from '@/src/context/languageContext';
+import type { TranslationKey } from '@/src/constants/translations';
 import { targetKey } from '@/src/lib/gameTarget';
 
 interface GameSectionProps {
-  title: string;
+  /**
+   * Heading as a catalogue key, not a resolved string: the caller is a server
+   * component now, and `t()` only exists in the client context. Resolving it here
+   * also means the heading re-renders correctly on a language switch.
+   */
+  titleKey: TranslationKey;
   games: Game[];
   coverImageUrl: string;
   className?: string;
   isLoading?: boolean;
 }
 
-const GameSection: React.FC<GameSectionProps> = ({ title, games, coverImageUrl, className, isLoading = false }) => {
+const GameSection: React.FC<GameSectionProps> = ({ titleKey, games, coverImageUrl, className, isLoading = false }) => {
   const { t } = useLanguage();
   // Get game IDs for status tracking
   const gameIds = games.map(game => game.id);
@@ -41,7 +52,7 @@ const GameSection: React.FC<GameSectionProps> = ({ title, games, coverImageUrl, 
           {/* Content */}
           <div className="relative z-10">
             <h2 className="text-3xl lg:text-4xl font-bold text-color_text">
-              {title}
+              {t(titleKey)}
             </h2>
           </div>
         </div>

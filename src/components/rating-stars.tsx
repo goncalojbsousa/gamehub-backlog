@@ -1,3 +1,6 @@
+'use client'
+
+// Client component: interactive rating input.
 import React, { useState } from 'react';
 
 interface RatingStarsProps {

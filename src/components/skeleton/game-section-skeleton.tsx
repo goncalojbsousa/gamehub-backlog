@@ -1,3 +1,6 @@
+'use client'
+
+// Client component: rendered as the Suspense fallback inside a client tree.
 import React from 'react';
 import { GameCardSkeleton } from './game-card-skeleton';
 

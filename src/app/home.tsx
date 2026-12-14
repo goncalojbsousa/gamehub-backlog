@@ -1,43 +1,39 @@
 'use client'
 
+import { Suspense } from "react";
 import { Navbar } from "@/src/components/navbar/navbar";
-import { getCoverImageUrl } from "@/src/utils/utils";
 import { Footer } from "@/src/components/footer";
-import GameSection from "@/src/components/game-section";
-import IntroductionSection from "../components/introduction-section";
-import { useLanguage } from "@/src/context/languageContext";
-import Link from "next/link";
-import { PlayComboCard, PlayComboSourceBadge } from "@/src/components/play/playcombo-card";
-import { PLAYCOMBO_CATEGORIES, categoryLabel } from "@/src/data/playcombo";
-import { playComboGames, playComboCount } from "@/src/data/playcombo-games";
-
-/** Cards per category teaser on the homepage, and how many categories to show. */
-const TEASER_PER_CATEGORY = 6;
-const TEASER_CATEGORIES = 3;
+import IntroductionSection from "@/src/components/introduction-section";
+import PlaycomboTeaser from "@/src/components/home/playcombo-teaser";
+import { GameSectionSkeleton } from "@/src/components/skeleton";
 
 interface HomePageProps {
-  gamesPopularYear: Game[];
-  gamesPopular: Game[];
-  gamesUpcoming: Game[];
-  gamesRecent: Game[];
   /**
-   * Still supplied by the server route, but the hero is no longer gated on it:
-   * every visitor, signed in or not, gets the brand mark and the value
-   * proposition. Kept in the props so the page contract does not change.
+   * The four IGDB shelves arrive as a server-rendered stream, not as props.
+   *
+   * They are the slowest thing on the page - four authenticated IGDB queries -
+   * and the least urgent, because the visitor can already play something from
+   * the arcade shelf above them. Keeping them out of the props is what lets this
+   * shell render (and the browser paint) before IGDB has answered.
    */
-  isAuthenticated: boolean;
-  gamesUnavailable?: boolean;
+  igdbShelves: React.ReactNode;
 }
 
-export default function HomePage({
-  gamesPopularYear,
-  gamesPopular,
-  gamesUpcoming,
-  gamesRecent,
-  gamesUnavailable = false
-}: HomePageProps) {
-  const { t, locale } = useLanguage();
-
+/**
+ * Homepage shell: everything that needs no network.
+ *
+ * Order is a performance statement, not just a layout choice:
+ *
+ *   hero (static) -> arcade shelf (static 444-game module) -> IGDB shelves (streamed)
+ *
+ * The first two blocks are fully renderable on the server the moment the route
+ * runs, so the visitor gets a branded, clickable page instead of a skeleton. The
+ * IGDB block streams in behind its own `Suspense` boundary; while it is pending,
+ * only that block shows a placeholder, and the rest of the page stays
+ * interactive. That is what removes both the "waiting" feeling at the top and
+ * the jank of a late full-page re-render.
+ */
+export default function HomePage({ igdbShelves }: HomePageProps) {
   const mainStyle = {
     backgroundImage: `
         linear-gradient(to bottom, var(--gradient-start), var(--background)),
@@ -55,13 +51,6 @@ export default function HomePage({
 
       {/* Hero Section with Dynamic Background */}
       <div className="relative overflow-hidden">
-        {/* Animated Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-        </div>
-
-        {/* The brand mark belongs to everybody, signed in or not: this block
-            used to be gated on `!isAuthenticated`, which is why a logged-in
-            visitor never saw the two-tone wordmark on the homepage at all. */}
         <div className="relative z-10">
           <IntroductionSection />
         </div>
@@ -70,104 +59,21 @@ export default function HomePage({
       {/* Content Sections with Enhanced Spacing */}
       <div className="relative z-10">
         <div className="container mx-auto px-4 lg:px-8 py-4">
-          {gamesUnavailable && (
-            <div
-              role="status"
-              className="mb-8 rounded-xl border border-border_detail bg-color_sec px-5 py-4 text-color_text"
-            >
-              <p className="font-semibold">{t('home.unavailableTitle')}</p>
-              <p className="text-sm text-color_text_sec mt-1">
-                {t('home.unavailableText')}
-              </p>
-            </div>
-          )}
-
-          {/* ── Second game source, first on the page ──────────────────────
+          {/* ── Second game source, first on the page, and always available ──
               PlayCombo games are instant-play embeds: no account, no status, no
-              review. They come before the IGDB shelves because a visitor with no
-              account can start one of these immediately, and the badge states the
-              provenance so the two catalogues never look like one. */}
-          <section className="mb-16 animate-on-load animate-slide-in-up" aria-labelledby="play-title">
-            <div className="bg-color_sec border border-border_detail rounded-xl p-6 shadow-lg">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 mb-2">
-                <h2 id="play-title" className="text-2xl lg:text-3xl font-bold text-color_text">
-                  {t('play.title')}
-                </h2>
-                <PlayComboSourceBadge />
-              </div>
-              <p className="text-color_text_sec mb-6 max-w-3xl">
-                {t('play.subtitle', { count: playComboCount })}
-              </p>
+              review, and no network call - the catalogue is a static module in
+              the bundle. They come before the IGDB shelves because a visitor with
+              no account can start one of these immediately, and the badge states
+              the provenance so the two catalogues never look like one. */}
+          <PlaycomboTeaser />
 
-              {PLAYCOMBO_CATEGORIES.slice(0, TEASER_CATEGORIES).map((category) => {
-                const games = playComboGames
-                  .filter((game) => game.category === category.id)
-                  .slice(0, TEASER_PER_CATEGORY);
-                if (!games.length) return null;
-                return (
-                  <div key={category.id} className="mb-6 last:mb-0">
-                    <h3 className="mb-3 text-base font-semibold text-color_text">
-                      {categoryLabel(category.id, t, locale)}
-                    </h3>
-                    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                      {games.map((game) => (
-                        <li key={game.id}>
-                          <PlayComboCard game={game} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-
-              <Link
-                href="/play"
-                className="mt-2 inline-block rounded-lg bg-color_accent px-5 py-3 text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
-              >
-                {t('play.browseAll', { count: playComboCount })}
-              </Link>
-            </div>
-          </section>
-
-          {/* Popular Games Section */}
-          <div className="mb-16 animate-on-load animate-slide-in-up">
-            <GameSection
-              title={t('home.trending')}
-              games={gamesPopular}
-              coverImageUrl={getCoverImageUrl(`https://${gamesPopular[0]?.screenshots?.[0]?.url ?? ''}`)}
-              isLoading={!gamesUnavailable && gamesPopular.length === 0}
-            />
-          </div>
-
-          {/* Best-of-the-year shelf (heading comes from home.bestOf2024) */}
-          <div className="mb-16 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.2s' }}>
-            <GameSection
-              title={t('home.bestOf2024')}
-              games={gamesPopularYear}
-              coverImageUrl={getCoverImageUrl(`https://${gamesPopularYear[0]?.screenshots?.[0]?.url ?? ''}`)}
-              isLoading={!gamesUnavailable && gamesPopularYear.length === 0}
-            />
-          </div>
-
-          {/* Recent Games Section */}
-          <div className="mb-16 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.4s' }}>
-            <GameSection
-              title={t('home.recentlyReleased')}
-              games={gamesRecent}
-              coverImageUrl={getCoverImageUrl(`https://${gamesRecent[0]?.screenshots?.[0]?.url || ''}`)}
-              isLoading={!gamesUnavailable && gamesRecent.length === 0}
-            />
-          </div>
-
-          {/* Upcoming Games Section */}
-          <div className="mb-16 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.6s' }}>
-            <GameSection
-              title={t('home.comingSoon')}
-              games={gamesUpcoming}
-              coverImageUrl={getCoverImageUrl(`https://${gamesUpcoming[0]?.screenshots?.[0]?.url ?? ''}`)}
-              isLoading={!gamesUnavailable && gamesUpcoming.length === 0}
-            />
-          </div>
+          {/* ── Slower source, streamed ─────────────────────────────────────
+              Four IGDB queries behind one boundary: the placeholder covers only
+              these shelves, so the arcade above stays painted and clickable while
+              the API is still answering. */}
+          <Suspense fallback={<IgdbShelvesFallback />}>
+            {igdbShelves}
+          </Suspense>
         </div>
       </div>
 
@@ -175,5 +81,23 @@ export default function HomePage({
         <Footer />
       </div>
     </main>
+  );
+}
+
+/**
+ * Placeholder for the streamed IGDB block.
+ *
+ * Deliberately a skeleton and not an error state: it is shown only while the
+ * shelves are in flight, and it is sized like the real thing so the page does
+ * not jump when they arrive.
+ */
+function IgdbShelvesFallback() {
+  return (
+    <>
+      <GameSectionSkeleton cardCount={6} />
+      <GameSectionSkeleton cardCount={6} />
+      <GameSectionSkeleton cardCount={6} />
+      <GameSectionSkeleton cardCount={6} />
+    </>
   );
 }
