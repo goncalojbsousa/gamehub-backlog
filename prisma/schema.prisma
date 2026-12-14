@@ -343,6 +343,11 @@ model FamilyLink {
 model FamilyInvite {
   id          String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   codeHash    String    @unique @db.VarChar(64)
+  // Raw code, kept only while the invite is live (unused, unexpired) so the
+  // issuer can re-open the SAME code + QR for the full 24 h instead of being
+  // forced to mint a new one on every visit. Cleared implicitly by expiry /
+  // usage checks; never logged or placed in URLs.
+  code        String?   @db.VarChar(8)
   issuedById  String    @db.Uuid
   issuerRole  String    @db.VarChar(10) // PLAYER | PARENT - the role the issuer will take in the link
   issuerNickname String @db.VarChar(40)

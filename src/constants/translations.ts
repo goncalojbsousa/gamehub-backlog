@@ -1519,6 +1519,8 @@ const vi = {
         "Tạo mã",
     "gamif.family.codeNote":
         "Mã dùng một lần, hết hạn sau 24 giờ. Chỉ chia sẻ trực tiếp hoặc qua tin nhắn riêng — không đưa vào URL.",
+    "gamif.family.codeActiveUntil":
+        "Còn hiệu lực tới {time} — mã mới chỉ tạo sau khi mã này hết hạn hoặc đã dùng.",
     "gamif.family.acceptTitle":
         "Nhập mã mời",
     "gamif.family.accept":
@@ -1594,7 +1596,7 @@ const vi = {
     "gamif.family.qrLabel":
         "Mã QR mời gia đình",
     "gamif.family.qrHint":
-        "Thành viên quét mã này bằng camera điện thoại để mở trang và tự điền mã mời.",
+        "Quét bằng camera: chưa đăng ký sẽ đăng ký thành viên kèm lời mời này; đã đăng ký thì mở sẵn mã để áp dụng kết nối gia đình ngay.",
     "gamif.family.scanButton":
         "Quét bằng camera",
     "gamif.family.scanTitle":
@@ -3094,6 +3096,8 @@ const en: Catalogue = {
         "Generate code",
     "gamif.family.codeNote":
         "One-use code, expires in 24 hours. Share it in person or in a private message — never in a URL.",
+    "gamif.family.codeActiveUntil":
+        "Valid until {time} — a new code can only be created after this one expires or is used.",
     "gamif.family.acceptTitle":
         "Enter an invite code",
     "gamif.family.accept":
@@ -3169,7 +3173,7 @@ const en: Catalogue = {
     "gamif.family.qrLabel":
         "Family invite QR code",
     "gamif.family.qrHint":
-        "Have them scan this with their phone camera to open the page with the code filled in.",
+        "Scan with a camera: not a member yet? They register with this invitation; already a member? The code opens ready for a one-tap family link.",
     "gamif.family.scanButton":
         "Scan with camera",
     "gamif.family.scanTitle":
@@ -4669,6 +4673,8 @@ const zh: Catalogue = {
         "生成",
     "gamif.family.codeNote":
         "一次性码，24 小时后失效。请当面或私聊分享，切勿放进网址。",
+    "gamif.family.codeActiveUntil":
+        "有效期至 {time} — 此码过期或被使用后才能创建新码。",
     "gamif.family.acceptTitle":
         "输入邀请码",
     "gamif.family.accept":
@@ -4744,7 +4750,7 @@ const zh: Catalogue = {
     "gamif.family.qrLabel":
         "家庭邀请二维码",
     "gamif.family.qrHint":
-        "让对方用手机相机扫描，即可打开页面并自动填入邀请码。",
+        "用相机扫描：未注册的用户将凭此邀请注册成为成员；已注册的成员会直接打开码，一键应用家庭连接。",
     "gamif.family.scanButton":
         "用相机扫描",
     "gamif.family.scanTitle":
@@ -6244,6 +6250,8 @@ const es: Catalogue = {
         "Generar código",
     "gamif.family.codeNote":
         "Código de un solo uso, caduca en 24 horas. Compártelo en persona o por mensaje privado, nunca en una URL.",
+    "gamif.family.codeActiveUntil":
+        "Válido hasta {time} — solo se puede crear un código nuevo cuando este venza o se use.",
     "gamif.family.acceptTitle":
         "Introduce un código de invitación",
     "gamif.family.accept":
@@ -6319,7 +6327,7 @@ const es: Catalogue = {
     "gamif.family.qrLabel":
         "Código QR de invitación familiar",
     "gamif.family.qrHint":
-        "Que lo escanee con la cámara del teléfono para abrir la página con el código ya puesto.",
+        "Escanea con la cámara: quien aún no esté registrado se registra con esta invitación; si ya es miembro, el código queda listo para aplicar el vínculo familiar con un toque.",
     "gamif.family.scanButton":
         "Escanear con cámara",
     "gamif.family.scanTitle":
@@ -7819,6 +7827,8 @@ const hi: Catalogue = {
         "कोड बनाएँ",
     "gamif.family.codeNote":
         "एक बार का कोड, 24 घंटे में समाप्त। आमने-सामने या निजी संदेश में साझा करें — URL में कभी नहीं।",
+    "gamif.family.codeActiveUntil":
+        "{time} तक मान्य — यह कोड समाप्त या उपयोग होने के बाद ही नया कोड बन सकता है।",
     "gamif.family.acceptTitle":
         "आमंत्रण कोड दर्ज करें",
     "gamif.family.accept":
@@ -7894,7 +7904,7 @@ const hi: Catalogue = {
     "gamif.family.qrLabel":
         "परिवार आमंत्रण QR कोड",
     "gamif.family.qrHint":
-        "सामने वाला इसे फ़ोन कैमरे से स्कैन करे — पेज खुलेगा और कोड भरा मिलेगा।",
+        "कैमरे से स्कैन करें: जिसने अभी पंजीकरण नहीं किया है वह इस निमंत्रण के साथ सदस्य बनेगा; पहले से सदस्य होने पर कोड तैयार मिलेगा — एक टैप में परिवार लिंक लागू करें।",
     "gamif.family.scanButton":
         "कैमरे से स्कैन करें",
     "gamif.family.scanTitle":
@@ -9394,6 +9404,8 @@ const ar: Catalogue = {
         "إنشاء الرمز",
     "gamif.family.codeNote":
         "رمز يُستخدم مرة واحدة وينتهي خلال 24 ساعة. شاركه شخصيًا أو برسالة خاصة — لا تضعه في رابط.",
+    "gamif.family.codeActiveUntil":
+        "صالح حتى {time} — لا يمكن إنشاء رمز جديد إلا بعد انتهاء هذا الرمز أو استخدامه.",
     "gamif.family.acceptTitle":
         "أدخل رمز دعوة",
     "gamif.family.accept":
@@ -9469,7 +9481,7 @@ const ar: Catalogue = {
     "gamif.family.qrLabel":
         "رمز QR لدعوة العائلة",
     "gamif.family.qrHint":
-        "ليمسحه الطرف الآخر بكاميرا الهاتف ليُفتح الصفحة والرمز مُعبّأ.",
+        "امسح بالكاميرا: من لم يسجّل بعد يسجّل كعضو بهذه الدعوة؛ ومن كان عضواً بالفعل يفتح الرمز جاهزاً لتطبيق رابط الأسرة بنقرة واحدة.",
     "gamif.family.scanButton":
         "مسح بالكاميرا",
     "gamif.family.scanTitle":
@@ -10969,6 +10981,8 @@ const fr: Catalogue = {
         "Générer le code",
     "gamif.family.codeNote":
         "Code à usage unique, valable 24 heures. Partagez-le en personne ou en message privé — jamais dans une URL.",
+    "gamif.family.codeActiveUntil":
+        "Valable jusqu'à {time} — un nouveau code ne pourra être créé qu'après l'expiration ou l'utilisation de celui-ci.",
     "gamif.family.acceptTitle":
         "Saisir un code d’invitation",
     "gamif.family.accept":
@@ -11044,7 +11058,7 @@ const fr: Catalogue = {
     "gamif.family.qrLabel":
         "QR code d’invitation famille",
     "gamif.family.qrHint":
-        "Faites-le scanner par l’autre personne avec l’appareil photo : la page s’ouvre avec le code déjà rempli.",
+        "Scannez à la caméra : ceux qui ne sont pas encore inscrits s'inscrivent avec cette invitation ; les membres déjà inscrits ouvrent le code prêt à appliquer le lien familial d'un seul geste.",
     "gamif.family.scanButton":
         "Scanner avec la caméra",
     "gamif.family.scanTitle":
@@ -12544,6 +12558,8 @@ const pt: Catalogue = {
         "Gerar código",
     "gamif.family.codeNote":
         "Código de uso único, expira em 24 horas. Partilha-o pessoalmente ou por mensagem privada — nunca num URL.",
+    "gamif.family.codeActiveUntil":
+        "Válido até {time} — um novo código só pode ser criado depois que este expirar ou for usado.",
     "gamif.family.acceptTitle":
         "Introduzir um código de convite",
     "gamif.family.accept":
@@ -12619,7 +12635,7 @@ const pt: Catalogue = {
     "gamif.family.qrLabel":
         "Código QR de convite de família",
     "gamif.family.qrHint":
-        "Peça para a outra pessoa ler com a câmara do telemóvel: a página abre com o código já preenchido.",
+        "Escaneie com a câmera: quem ainda não é membro se registra com este convite; quem já é membro abre o código pronto para aplicar o vínculo familiar com um toque.",
     "gamif.family.scanButton":
         "Ler com a câmara",
     "gamif.family.scanTitle":
@@ -14119,6 +14135,8 @@ const ru: Catalogue = {
         "Создать код",
     "gamif.family.codeNote":
         "Одноразовый код, действует 24 часа. Передайте лично или в личном сообщении — не в ссылке.",
+    "gamif.family.codeActiveUntil":
+        "Действует до {time} — новый код можно создать только после истечения срока или использования этого.",
     "gamif.family.acceptTitle":
         "Введите код-приглашение",
     "gamif.family.accept":
@@ -14194,7 +14212,7 @@ const ru: Catalogue = {
     "gamif.family.qrLabel":
         "QR-код семейного приглашения",
     "gamif.family.qrHint":
-        "Пусть другой человек отсканирует его камерой телефона — страница откроется с уже введённым кодом.",
+        "Сканируйте камерой: незарегистрированные регистрируются по этому приглашению; уже зарегистрированные открывают код, готовый применить семейную связь в одно нажатие.",
     "gamif.family.scanButton":
         "Сканировать камерой",
     "gamif.family.scanTitle":
@@ -15694,6 +15712,8 @@ const ja: Catalogue = {
         "コードを作成",
     "gamif.family.codeNote":
         "1回限り、24時間で失効。対面か個別メッセージで共有し、URL には入れないでください。",
+    "gamif.family.codeActiveUntil":
+        "{time} まで有効 — このコードが期限切れまたは使用された後でのみ新しいコードを作成できます。",
     "gamif.family.acceptTitle":
         "招待コードを入力",
     "gamif.family.accept":
@@ -15769,7 +15789,7 @@ const ja: Catalogue = {
     "gamif.family.qrLabel":
         "家族招待 QR コード",
     "gamif.family.qrHint":
-        "相手のスマホのカメラで読み取ると、コードが入った状態でページが開きます。",
+        "カメラでスキャン：未登録の方はこの招待で会員登録、登録済みの方はコードが開いてワンタップで家族リンクを適用できます。",
     "gamif.family.scanButton":
         "カメラでスキャン",
     "gamif.family.scanTitle":
@@ -17269,6 +17289,8 @@ const ko: Catalogue = {
         "코드 생성",
     "gamif.family.codeNote":
         "1회용 코드, 24시간 후 만료. 직접 또는 비밀 메시지로 공유하고 URL에는 넣지 마세요.",
+    "gamif.family.codeActiveUntil":
+        "{time}까지 유효 — 이 코드가 만료되었거나 사용된 후에만 새 코드를 만들 수 있습니다.",
     "gamif.family.acceptTitle":
         "초대 코드 입력",
     "gamif.family.accept":
@@ -17344,7 +17366,7 @@ const ko: Catalogue = {
     "gamif.family.qrLabel":
         "가족 초대 QR 코드",
     "gamif.family.qrHint":
-        "상대방이 휴대폰 카메라로 스캔하면 코드가 채워진 채로 페이지가 열립니다.",
+        "카메라로 스캔: 미가입자는 이 초대로 회원가입하고, 이미 회원이면 코드가 준비되어 한 번 탭으로 가족 연결을 적용합니다.",
     "gamif.family.scanButton":
         "카메라로 스캔",
     "gamif.family.scanTitle":
@@ -18844,6 +18866,8 @@ const it: Catalogue = {
         "Genera codice",
     "gamif.family.codeNote":
         "Codice monouso, scade in 24 ore. Condividilo di persona o in un messaggio privato, mai in un URL.",
+    "gamif.family.codeActiveUntil":
+        "Valido fino a {time} — un nuovo codice può essere creato solo dopo la scadenza o l'uso di questo.",
     "gamif.family.acceptTitle":
         "Inserisci un codice d’invito",
     "gamif.family.accept":
@@ -18919,7 +18943,7 @@ const it: Catalogue = {
     "gamif.family.qrLabel":
         "Codice QR invito famiglia",
     "gamif.family.qrHint":
-        "Fai scansionare all’altra persona con la fotocamera del telefono: la pagina si apre con il codice già inserito.",
+        "Scansiona con la fotocamera: chi non è ancora iscritto si registra con questo invito; chi è già membro apre il codice pronto per applicare il collegamento familiare con un tocco.",
     "gamif.family.scanButton":
         "Scansiona con la fotocamera",
     "gamif.family.scanTitle":

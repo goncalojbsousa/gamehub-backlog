@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';
@@ -93,6 +93,8 @@ interface DismissedRow {
 
 interface LinksPayload {
   optedIn: boolean;
+  /** The issuer's live code, if any - re-shown for its full 24 h. */
+  activeInvite: { code: string; expiresAt: string } | null;
   asPlayer: LinkPlayer[];
   asParent: LinkParent[];
   suggestions: SuggestionRow[];
@@ -169,8 +171,14 @@ function Hearts({ hp, maxHp }: { hp: number; maxHp: number }) {
   return <span className="flex items-center gap-1">{items}</span>;
 }
 
+/**
+ * Remembered family nickname, so a member who scans a QR can apply the link
+ * in one tap instead of re-typing their nickname every time.
+ */
+const NICKNAME_STORAGE_KEY = 'game9k.familyNickname';
+
 export default function GamificationView({ initialInvite }: { initialInvite?: string }) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { isAuthenticated } = useUser();
 
   const [me, setMe] = useState<MeSnapshot | null>(null);
@@ -184,6 +192,9 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
   const [nickname, setNickname] = useState('');
   const [inviteRole, setInviteRole] = useState<'PLAYER' | 'PARENT'>('PLAYER');
   const [inviteCode, setInviteCode] = useState<string | null>(null);
+  const [inviteExpiresAt, setInviteExpiresAt] = useState<string | null>(null);
+  const applyCardRef = useRef<HTMLDivElement | null>(null);
+  const [applyFocus, setApplyFocus] = useState(false);
   const [codeToAccept, setCodeToAccept] = useState(initialInvite ?? '');
   const [origin, setOrigin] = useState('');
   const [returnPath, setReturnPath] = useState('/gamification');
@@ -203,7 +214,19 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
         fetch('/api/gamification/rules'),
       ]);
       if (meRes.ok) setMe(await meRes.json());
-      if (linksRes.ok) setLinks(await linksRes.json());
+      if (linksRes.ok) {
+        const payload: LinksPayload = await linksRes.json();
+        setLinks(payload);
+        // The same code + QR must survive the whole 24 h: re-show the live
+        // one; only an expired/used code falls the box back to "generate".
+        if (payload.activeInvite?.code) {
+          setInviteCode(payload.activeInvite.code);
+          setInviteExpiresAt(payload.activeInvite.expiresAt);
+        } else {
+          setInviteCode(null);
+          setInviteExpiresAt(null);
+        }
+      }
       if (rulesRes.ok) {
         const r = await rulesRes.json();
         setRules(Array.isArray(r.rules) ? r.rules : []);
@@ -229,6 +252,36 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
     setReturnPath(`${window.location.pathname}${window.location.search}`);
   }, []);
 
+  // Prefill the nickname from this device so a scanned invite is one tap
+  // away from being applied (first-timers still type it once).
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(NICKNAME_STORAGE_KEY);
+      if (saved) setNickname((current) => current || saved);
+    } catch {
+      // Storage unavailable (private mode) - the field simply starts empty.
+    }
+  }, []);
+
+  /** Bring the accept card into view and light it up for a few seconds. */
+  const focusApplyCard = useCallback(() => {
+    window.setTimeout(() => {
+      applyCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setApplyFocus(true);
+      window.setTimeout(() => setApplyFocus(false), 5000);
+    }, 150);
+  }, []);
+
+  // A member who scans the QR lands here with the code already filled: show
+  // them the accept card immediately so applying is one tap. Scanning is the
+  // intent - nothing is consumed until they actually tap Accept.
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const fromUrl = inviteFromSearch(window.location.search);
+    if (!fromUrl || codeToAccept !== fromUrl) return;
+    focusApplyCard();
+  }, [isAuthenticated, codeToAccept, focusApplyCard]);
+
   // If the page was opened with `?invite=` the code arrived as a prop (see
   // page.tsx); keep it if the user navigates client-side to another invite
   // without a full reload.
@@ -246,6 +299,9 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
     }
     setScanNotice(null);
     setCodeToAccept(code);
+    // A scanned code is the same arrival path as ?invite=: jump to the
+    // accept card so the next step is a single tap.
+    focusApplyCard();
   };
 
   const run = async (key: string, fn: () => Promise<void>) => {
@@ -270,6 +326,7 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
       const res = await postJson('/api/gamification/family/opt-out', {});
       if (res.ok) {
         setInviteCode(null);
+        setInviteExpiresAt(null);
         setOverview(null);
         await loadAll();
       }
@@ -283,6 +340,7 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
       });
       if (res.ok && typeof res.data?.code === 'string') {
         setInviteCode(res.data.code);
+        setInviteExpiresAt(typeof res.data.expiresAt === 'string' ? res.data.expiresAt : null);
         await loadAll();
       }
     });
@@ -295,6 +353,14 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
       });
       if (res.ok) {
         setCodeToAccept('');
+        // Remember the nickname on this device for the next scanned invite.
+        if (nickname.trim()) {
+          try {
+            window.localStorage.setItem(NICKNAME_STORAGE_KEY, nickname.trim());
+          } catch {
+            // Storage unavailable - skipping the convenience is harmless.
+          }
+        }
         // The invite is spent; drop `?invite=` so a reload does not re-fill it.
         if (typeof window !== 'undefined' && window.location.search.includes('invite=')) {
           const url = new URL(window.location.href);
@@ -556,12 +622,23 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                           <button
                             type="button"
                             onClick={() => createInvite(links.optedIn ? inviteRole : 'PARENT')}
-                            disabled={busy === 'invite' || nickname.trim().length === 0}
+                            disabled={busy === 'invite' || nickname.trim().length === 0 || Boolean(inviteCode)}
                             className="rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                           >
                             {t('gamif.family.generate')}
                           </button>
                         </div>
+                        {/* While a code is alive it must NOT be replaced: the
+                            same code + QR stays on screen for the full 24 h,
+                            so the generate button is off until it expires or
+                            is spent. */}
+                        {inviteCode && inviteExpiresAt && (
+                          <p className="mt-2 text-xs text-color_text_sec">
+                            {t('gamif.family.codeActiveUntil', {
+                              time: new Date(inviteExpiresAt).toLocaleString(locale),
+                            })}
+                          </p>
+                        )}
                         {!links.optedIn && (
                           <p className="mt-2 text-xs text-color_text_sec">{t('gamif.family.parentInviteHint')}</p>
                         )}
@@ -588,7 +665,14 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                       </div>
 
                       {/* Accept invite */}
-                      <div className="rounded-md border border-border_detail p-4">
+                      <div
+                        ref={applyCardRef}
+                        className={`rounded-md border p-4 transition-shadow ${
+                          applyFocus
+                            ? 'border-color_accent ring-2 ring-color_accent/50'
+                            : 'border-border_detail'
+                        }`}
+                      >
                         <label className="block text-sm font-medium text-color_text" htmlFor="g-code">
                           {t('gamif.family.acceptTitle')}
                         </label>
