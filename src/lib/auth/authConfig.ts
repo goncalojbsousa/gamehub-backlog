@@ -8,6 +8,9 @@ import { setName } from "@/src/lib/auth/setNameServerAction";
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { PrismaClient } from "@prisma/client"
 import { generateUniqueUsername } from "./generateUniqueUsernameServerAction";
+// Shared with the sign-in page through providerStatus, so the buttons and the
+// registered providers are decided by exactly one predicate.
+import { isConfigured } from "./providerStatus";
 
 // Debug: ensure env vars are loaded (no secrets printed)
 if (process.env.NODE_ENV !== 'production') {
@@ -30,17 +33,6 @@ declare module "next-auth" {
 
 // Initialize Prisma client for database operations
 const prisma = new PrismaClient()
-
-/**
- * Returns true when an env var holds a real value.
- * Placeholders from .env.example (`REPLACE_ME_*`) and empty strings count as missing.
- */
-const isConfigured = (value: string | undefined): value is string => {
-    if (!value) return false
-    const trimmed = value.trim()
-    if (!trimmed) return false
-    return !trimmed.startsWith('REPLACE_ME')
-}
 
 /**
  * Steam needs a valid Steam Web API key: the provider uses it to call

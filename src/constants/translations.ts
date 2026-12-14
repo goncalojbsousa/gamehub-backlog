@@ -156,6 +156,10 @@ const vi = {
         "Đăng nhập bằng Discord",
     "signIn.backHome":
         "Về trang chủ",
+    "signIn.discordUnavailable":
+        "Discord hiện chưa được cấu hình trên Game9K. Vui lòng đăng nhập bằng Google.",
+    "signIn.failed":
+        "Đăng nhập thất bại. Vui lòng thử lại.",
     "signIn.moreSoon":
         "Các phương thức đăng nhập khác sẽ sớm ra mắt!",
     "signIn.featureProgress":
@@ -1321,6 +1325,10 @@ const en: Catalogue = {
         "Sign in with Discord",
     "signIn.backHome":
         "Back to home",
+    "signIn.discordUnavailable":
+        "Discord is not configured on Game9K yet. Please sign in with Google.",
+    "signIn.failed":
+        "Sign-in failed. Please try again.",
     "signIn.moreSoon":
         "More sign-in methods coming soon!",
     "signIn.featureProgress":
@@ -2486,6 +2494,10 @@ const zh: Catalogue = {
         "使用 Discord 登录",
     "signIn.backHome":
         "返回首页",
+    "signIn.discordUnavailable":
+        "Game9K 目前尚未配置 Discord，请使用 Google 登录。",
+    "signIn.failed":
+        "登录失败，请重试。",
     "signIn.moreSoon":
         "更多登录方式即将推出！",
     "signIn.featureProgress":
@@ -3651,6 +3663,10 @@ const es: Catalogue = {
         "Iniciar sesión con Discord",
     "signIn.backHome":
         "Volver al inicio",
+    "signIn.discordUnavailable":
+        "Discord aún no está configurado en Game9K. Inicia sesión con Google.",
+    "signIn.failed":
+        "No se pudo iniciar sesión. Inténtalo de nuevo.",
     "signIn.moreSoon":
         "¡Más métodos de inicio de sesión próximamente!",
     "signIn.featureProgress":
@@ -4816,6 +4832,10 @@ const hi: Catalogue = {
         "Discord से साइन इन करें",
     "signIn.backHome":
         "होम पर वापस जाएँ",
+    "signIn.discordUnavailable":
+        "Game9K पर Discord अभी कॉन्फ़िगर नहीं है। कृपया Google से साइन इन करें।",
+    "signIn.failed":
+        "साइन इन विफल रहा। कृपया फिर से प्रयास करें।",
     "signIn.moreSoon":
         "और साइन-इन तरीके जल्द आ रहे हैं!",
     "signIn.featureProgress":
@@ -5981,6 +6001,10 @@ const ar: Catalogue = {
         "تسجيل الدخول باستخدام Discord",
     "signIn.backHome":
         "العودة إلى الرئيسية",
+    "signIn.discordUnavailable":
+        "لم يتم إعداد Discord على Game9K بعد. الرجاء تسجيل الدخول باستخدام Google.",
+    "signIn.failed":
+        "فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.",
     "signIn.moreSoon":
         "طرق تسجيل دخول أخرى قريبًا!",
     "signIn.featureProgress":
@@ -7146,6 +7170,10 @@ const fr: Catalogue = {
         "Se connecter avec Discord",
     "signIn.backHome":
         "Retour à l'accueil",
+    "signIn.discordUnavailable":
+        "Discord n'est pas encore configuré sur Game9K. Veuillez vous connecter avec Google.",
+    "signIn.failed":
+        "La connexion a échoué. Veuillez réessayer.",
     "signIn.moreSoon":
         "D'autres méthodes de connexion arrivent bientôt !",
     "signIn.featureProgress":
@@ -8311,6 +8339,10 @@ const pt: Catalogue = {
         "Entrar com Discord",
     "signIn.backHome":
         "Voltar ao início",
+    "signIn.discordUnavailable":
+        "O Discord ainda não está configurado no Game9K. Entre com o Google.",
+    "signIn.failed":
+        "Falha ao entrar. Tente novamente.",
     "signIn.moreSoon":
         "Mais métodos de login em breve!",
     "signIn.featureProgress":
@@ -9476,6 +9508,10 @@ const ru: Catalogue = {
         "Войти через Discord",
     "signIn.backHome":
         "Вернуться на главную",
+    "signIn.discordUnavailable":
+        "Discord ещё не настроен в Game9K. Войдите через Google.",
+    "signIn.failed":
+        "Не удалось войти. Попробуйте ещё раз.",
     "signIn.moreSoon":
         "Другие способы входа скоро появятся!",
     "signIn.featureProgress":
@@ -10641,6 +10677,10 @@ const ja: Catalogue = {
         "Discord でログイン",
     "signIn.backHome":
         "ホームに戻る",
+    "signIn.discordUnavailable":
+        "Game9K では Discord がまだ設定されていません。Google でログインしてください。",
+    "signIn.failed":
+        "ログインに失敗しました。もう一度お試しください。",
     "signIn.moreSoon":
         "その他のログイン方法も近日公開予定です！",
     "signIn.featureProgress":
@@ -11806,6 +11846,10 @@ const ko: Catalogue = {
         "Discord로 로그인",
     "signIn.backHome":
         "홈으로 돌아가기",
+    "signIn.discordUnavailable":
+        "Game9K에 Discord가 아직 설정되지 않았습니다. Google로 로그인해 주세요.",
+    "signIn.failed":
+        "로그인에 실패했습니다. 다시 시도해 주세요.",
     "signIn.moreSoon":
         "더 많은 로그인 방법이 곧 제공됩니다!",
     "signIn.featureProgress":
@@ -12971,6 +13015,10 @@ const it: Catalogue = {
         "Accedi con Discord",
     "signIn.backHome":
         "Torna alla home",
+    "signIn.discordUnavailable":
+        "Discord non è ancora configurato su Game9K. Accedi con Google.",
+    "signIn.failed":
+        "Accesso non riuscito. Riprova.",
     "signIn.moreSoon":
         "Altri metodi di accesso in arrivo!",
     "signIn.featureProgress":
