@@ -4,15 +4,30 @@ import { Logo } from "@/src/components/svg/logo";
 import { handleGoogleSignIn } from "@/src/lib/auth/googleSignInServerAction";
 import { handleDiscordSignIn } from "@/src/lib/auth/discordSignInServerAction";
 import { handleSteamSignIn } from "@/src/lib/auth/steamSignInServerAction";
-import { STEAM_AUTH_ENABLED } from "@/src/constants/authFeatures";
+import { useState } from "react";
+import type { AuthProviderAvailability } from "@/src/lib/auth/providerStatus";
 import { useLanguage } from "@/src/context/languageContext";
 import { FcGoogle } from "react-icons/fc";
 import { FaDiscord } from "react-icons/fa";
 import { SiSteam } from "react-icons/si";
 import Link from "next/link";
 
-export const SignInPage: React.FC = () => {
+interface SignInPageProps {
+    /**
+     * Decided on the server from the real credentials (`getProviderAvailability`),
+     * so a provider that Auth.js did not register is never offered as a button.
+     * Defaults keep the component usable on its own, but only Google is assumed.
+     */
+    providers?: AuthProviderAvailability;
+}
+
+export const SignInPage: React.FC<SignInPageProps> = ({
+    providers = { google: true, discord: false, steam: false },
+}) => {
     const { t } = useLanguage();
+    // A stale tab can post a provider that has since been disabled; that case
+    // gets a sentence instead of the generic configuration error page.
+    const [error, setError] = useState<string | null>(null);
 
     const mainStyle = {
         backgroundImage: `
@@ -55,23 +70,37 @@ export const SignInPage: React.FC = () => {
 
                                         {/* Sign In Buttons */}
                                         <div className="space-y-6">
-                                            <button 
-                                                onClick={() => handleGoogleSignIn()} 
-                                                className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-color_reverse_sec text-color_main rounded-xl hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
-                                            >
-                                                <FcGoogle className="text-xl" />
-                                                <span className="text-base">{t('signIn.google')}</span>
-                                            </button>
+                                            {providers.google && (
+                                                <button 
+                                                    onClick={() => handleGoogleSignIn()} 
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-color_reverse_sec text-color_main rounded-xl hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
+                                                >
+                                                    <FcGoogle className="text-xl" />
+                                                    <span className="text-base">{t('signIn.google')}</span>
+                                                </button>
+                                            )}
 
-                                            <button 
-                                                onClick={() => handleDiscordSignIn()} 
-                                                className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#5865F2] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
-                                            >
-                                                <FaDiscord className="text-xl" />
-                                                <span className="text-base">{t('signIn.discord')}</span>
-                                            </button>
+                                            {providers.discord && (
+                                                <button 
+                                                    onClick={async () => {
+                                                        setError(null);
+                                                        const result = await handleDiscordSignIn();
+                                                        if (!result.ok) {
+                                                            setError(
+                                                                result.reason === 'not_configured'
+                                                                    ? t('signIn.discordUnavailable')
+                                                                    : t('signIn.failed')
+                                                            );
+                                                        }
+                                                    }} 
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#5865F2] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
+                                                >
+                                                    <FaDiscord className="text-xl" />
+                                                    <span className="text-base">{t('signIn.discord')}</span>
+                                                </button>
+                                            )}
 
-                                            {STEAM_AUTH_ENABLED && (
+                                            {providers.steam && (
                                                 <button 
                                                     onClick={() => handleSteamSignIn()} 
                                                     className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
@@ -81,6 +110,12 @@ export const SignInPage: React.FC = () => {
                                                 </button>
                                             )}
                                             
+                                            {error && (
+                                                <p role="alert" className="rounded-lg border border-border_detail bg-color_main px-4 py-3 text-sm text-color_text">
+                                                    {error}
+                                                </p>
+                                            )}
+
                                             <div className="text-center">
                                                 <p className="text-color_text_sec text-sm">
                                                     {t('signIn.moreSoon')}
