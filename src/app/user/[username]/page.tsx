@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   const userData = await getUserDataServer(username);
   const t = translations[await localeFromCookie()];
   return {
-    title: `${userData?.name || t["nav.profile"]} | GameHub`,
+    title: `${userData?.name || t["nav.profile"]} | Game9K`,
     description: t["meta.description"],
   };
 }

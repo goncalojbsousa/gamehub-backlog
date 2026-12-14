@@ -90,23 +90,36 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
     return (
         <>
             <div className="relative">
-                <Image
-                    ref={profilePicRef}
-                    width={200}
-                    height={200}
-                    src={validUserImage}
-                    alt={t('a11y.profilePicture')}
-                    className={`w-10 h-10 rounded-full cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-lg border-2 border-transparent hover:border-border_detail ${menuOpen ? 'ring-2 ring-color_accent' : ''}`}
-                    draggable="false"
+                {/* The avatar opens a menu, so it has to be a button: an <img>
+                    with onClick is unreachable by keyboard and announces nothing
+                    about what it does or whether the menu is open. */}
+                <button
+                    ref={profilePicRef as unknown as React.RefObject<HTMLButtonElement>}
+                    type="button"
                     onClick={toggleMenu}
-                    onError={handleImageError}
-                    onLoad={handleImageLoad}
-                    unoptimized={isGoogleImage(userImage)}
-                    priority={true}
-                />
+                    aria-haspopup="menu"
+                    aria-expanded={menuOpen}
+                    aria-label={t('a11y.profileMenu')}
+                    className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent focus-visible:ring-offset-2 focus-visible:ring-offset-color_sec"
+                >
+                    <Image
+                        width={200}
+                        height={200}
+                        src={validUserImage}
+                        alt=""
+                        aria-hidden="true"
+                        className={`w-10 h-10 rounded-full cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-lg border-2 border-transparent hover:border-border_detail ${menuOpen ? 'ring-2 ring-color_accent' : ''}`}
+                        draggable="false"
+                        onError={handleImageError}
+                        onLoad={handleImageLoad}
+                        unoptimized={isGoogleImage(userImage)}
+                        priority={true}
+                    />
+                </button>
                 {menuOpen && (
                     <div 
-                        ref={menuRef} 
+                        ref={menuRef}
+                        role="menu"
                         className="absolute top-12 right-0 bg-color_sec shadow-xl border border-border_detail rounded-xl w-56 p-2 z-50"
                     >
                         <div className="flex flex-col gap-1">

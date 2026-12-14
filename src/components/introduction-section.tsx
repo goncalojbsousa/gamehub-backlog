@@ -6,7 +6,7 @@ import { useLanguage } from "@/src/context/languageContext";
 
 /**
  * IntroductionSection component - Landing page hero section
- * Displays the main value proposition and features of the GameHub platform
+ * Displays the main value proposition and features of the Game9K platform
  * Includes hero content, feature grid, and statistics section
  * 
  * @returns JSX element representing the complete introduction section
@@ -62,10 +62,11 @@ export default function IntroductionSection() {
         <div className="text-center mb-16">
           {/* Logo and branding */}
           <div className="flex justify-center mb-8">
+            {/* The heading below already spells the name out, so the hero mark
+                drops its caption and stays a clean wordmark. */}
             <Logo
-              className="fill-color_icons"
-              width="8em"
-              height="8em"
+              className="fill-color_icons h-24 w-auto"
+              showCaption={false}
             />
           </div>
           

@@ -73,8 +73,8 @@ const vi = {
         "Điều khoản dịch vụ",
     "footer.privacy":
         "Chính sách bảo mật",
-    "footer.aboutGameHub":
-        "Về GameHub",
+    "footer.aboutGame9K":
+        "Về Game9K",
     "footer.roadmap":
         "Lộ trình",
     "footer.rights":
@@ -82,7 +82,7 @@ const vi = {
     "footer.poweredBy":
         "Dữ liệu game được cung cấp bởi",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 Xu hướng hiện nay",
     "home.bestOf2024":
@@ -134,7 +134,7 @@ const vi = {
     "intro.forever":
         "Mãi mãi",
     "signIn.title":
-        "Chào mừng đến GameHub",
+        "Chào mừng đến Game9K",
     "signIn.join":
         "Tham gia cộng đồng game thủ của chúng tôi",
     "signIn.google":
@@ -292,9 +292,9 @@ const vi = {
     "notFound.text":
         "Xin lỗi, chúng tôi không tìm thấy trang bạn đang tìm.",
     "roadmap.title":
-        "Lộ trình GameHub",
+        "Lộ trình Game9K",
     "roadmap.subtitle":
-        "Theo dõi quá trình phát triển của GameHub Backlog qua từng bản cập nhật theo thời gian. Từ phiên bản đầu tiên đến những tính năng sắp ra mắt.",
+        "Theo dõi quá trình phát triển của Game9K qua từng bản cập nhật theo thời gian. Từ phiên bản đầu tiên đến những tính năng sắp ra mắt.",
     "roadmap.statusCompleted":
         "Hoàn thành",
     "roadmap.statusInProgress":
@@ -314,25 +314,25 @@ const vi = {
     "roadmap.fixes":
         "Sửa lỗi",
     "roadmap.contribute":
-        "Muốn đóng góp cho GameHub?",
+        "Muốn đóng góp cho Game9K?",
     "roadmap.visitGithub":
         "Ghé kho GitHub của chúng tôi",
     "about.title":
-        "Về GameHub",
+        "Về Game9K",
     "about.subtitle":
         "Người bạn đồng hành hoàn hảo để sắp xếp, khám phá và chia sẻ hành trình chơi game của bạn",
     "about.missionTitle":
         "🎯 Sứ mệnh của chúng tôi",
     "about.missionP1":
-        "Chào mừng đến với GameHub Backlog! Chúng tôi rất vui khi có bạn ở đây. Về bản chất, GameHub Backlog là một công cụ theo dõi backlog game, giúp bạn quản lý thư viện game ngày càng lớn của mình.",
+        "Chào mừng đến với Game9K! Chúng tôi rất vui khi có bạn ở đây. Về bản chất, Game9K là một công cụ theo dõi backlog game, giúp bạn quản lý thư viện game ngày càng lớn của mình.",
     "about.missionP2":
-        "Chúng tôi hiểu rằng việc gom một danh sách game “để dành chơi sau” rất dễ, rồi đến lúc nhìn lại thì thấy quá tải. GameHub đơn giản hoá quá trình đó, để bạn sắp xếp, ưu tiên và quản lý game ở một nơi duy nhất.",
+        "Chúng tôi hiểu rằng việc gom một danh sách game “để dành chơi sau” rất dễ, rồi đến lúc nhìn lại thì thấy quá tải. Game9K đơn giản hoá quá trình đó, để bạn sắp xếp, ưu tiên và quản lý game ở một nơi duy nhất.",
     "about.communityTitle":
         "🤝 Do cộng đồng xây dựng",
     "about.communityP1":
-        "Nhưng GameHub Backlog không chỉ là công cụ cá nhân; đây là nền tảng do người chơi xây dựng, vì người chơi.",
+        "Nhưng Game9K không chỉ là công cụ cá nhân; đây là nền tảng do người chơi xây dựng, vì người chơi.",
     "about.communityP2":
-        "Dù bạn muốn khám phá tựa game mới, phân loại bộ sưu tập hiện có hay chia sẻ danh sách game với bạn bè, GameHub đều đáp ứng được. Mục tiêu của chúng tôi là gắn kết game thủ, tạo nên không gian để bạn chia sẻ trải nghiệm và tìm ra trải nghiệm mới.",
+        "Dù bạn muốn khám phá tựa game mới, phân loại bộ sưu tập hiện có hay chia sẻ danh sách game với bạn bè, Game9K đều đáp ứng được. Mục tiêu của chúng tôi là gắn kết game thủ, tạo nên không gian để bạn chia sẻ trải nghiệm và tìm ra trải nghiệm mới.",
     "about.offerTitle":
         "✨ Chúng tôi mang lại gì",
     "about.offer1Title":
@@ -354,7 +354,7 @@ const vi = {
     "about.futureTitle":
         "🚀 Hướng tới tương lai",
     "about.futureP1":
-        "Hãy đồng hành cùng chúng tôi khi GameHub Backlog tiếp tục được nâng cấp, bổ sung tính năng mới và cải thiện dựa trên phản hồi của bạn.",
+        "Hãy đồng hành cùng chúng tôi khi Game9K tiếp tục được nâng cấp, bổ sung tính năng mới và cải thiện dựa trên phản hồi của bạn.",
     "about.futureP2":
         "Cùng nhau, hãy làm cho thế giới game ngăn nắp và thú vị hơn. Chúc bạn chơi game vui vẻ!",
     "about.contactTitle":
@@ -582,7 +582,7 @@ const vi = {
     "reviewform.selectRating":
         "Vui lòng chọn số điểm.",
     "share.text":
-        "Xem {title} trên GameHub!",
+        "Xem {title} trên Game9K!",
     "share.twitter":
         "Chia sẻ lên Twitter",
     "share.facebook":
@@ -1120,9 +1120,9 @@ const vi = {
     "err.reviewsLoadFailed":
         "Không tải được đánh giá. Vui lòng thử lại sau.",
     "meta.title":
-        "GameHub — Trình quản lý backlog game của bạn",
+        "Game9K — Trình quản lý backlog game của bạn",
     "meta.description":
-        "GameHub Backlog giúp bạn theo dõi thư viện game ngày càng lớn: đánh dấu game đã chơi, đang chơi, bỏ dở hoặc dự định chơi, và so sánh giá trước khi mua.",
+        "Game9K giúp bạn theo dõi thư viện game ngày càng lớn: đánh dấu game đã chơi, đang chơi, bỏ dở hoặc dự định chơi, và so sánh giá trước khi mua.",
     "meta.keywordBacklog":
         "backlog game",
     "meta.keywordVideoGames":
@@ -1130,11 +1130,13 @@ const vi = {
     "meta.keywordTracker":
         "quản lý game",
     "a11y.ogImage":
-        "Logo GameHub",
+        "Logo Game9K",
     "confirm":
         "Xác nhận",
     "working":
         "Đang xử lý…",
+    "a11y.profileMenu":
+        "Mở menu hồ sơ",
 };
 
 const en: Catalogue = {
@@ -1166,8 +1168,8 @@ const en: Catalogue = {
         "Terms of Service",
     "footer.privacy":
         "Privacy Policy",
-    "footer.aboutGameHub":
-        "About GameHub",
+    "footer.aboutGame9K":
+        "About Game9K",
     "footer.roadmap":
         "Roadmap",
     "footer.rights":
@@ -1175,7 +1177,7 @@ const en: Catalogue = {
     "footer.poweredBy":
         "Games data is powered by",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 Trending Now",
     "home.bestOf2024":
@@ -1227,7 +1229,7 @@ const en: Catalogue = {
     "intro.forever":
         "Forever",
     "signIn.title":
-        "Welcome to GameHub",
+        "Welcome to Game9K",
     "signIn.join":
         "Join our gaming community",
     "signIn.google":
@@ -1385,9 +1387,9 @@ const en: Catalogue = {
     "notFound.text":
         "Sorry, we couldn't find the page you're looking for.",
     "roadmap.title":
-        "GameHub Roadmap",
+        "Game9K Roadmap",
     "roadmap.subtitle":
-        "Track the evolution of GameHub Backlog through our chronological updates. From the initial release to upcoming planned features.",
+        "Track the evolution of Game9K through our chronological updates. From the initial release to upcoming planned features.",
     "roadmap.statusCompleted":
         "Completed",
     "roadmap.statusInProgress":
@@ -1407,25 +1409,25 @@ const en: Catalogue = {
     "roadmap.fixes":
         "Fixes",
     "roadmap.contribute":
-        "Want to contribute to GameHub development?",
+        "Want to contribute to Game9K development?",
     "roadmap.visitGithub":
         "Visit our GitHub repository",
     "about.title":
-        "About GameHub",
+        "About Game9K",
     "about.subtitle":
         "Your ultimate gaming companion for organizing, discovering, and sharing your gaming journey",
     "about.missionTitle":
         "🎯 Our Mission",
     "about.missionP1":
-        "Welcome to GameHub Backlog! We're thrilled to have you here. At its core, GameHub Backlog is a game backlog tracker designed to help you keep track of your ever-growing library of video games.",
+        "Welcome to Game9K! We're thrilled to have you here. At its core, Game9K is a game backlog tracker designed to help you keep track of your ever-growing library of video games.",
     "about.missionP2":
-        "We understand how easy it is to accumulate a list of games you plan to “play someday,” only to find it becoming overwhelming. GameHub simplifies the process, allowing you to organize, prioritize, and manage your games in one convenient location.",
+        "We understand how easy it is to accumulate a list of games you plan to “play someday,” only to find it becoming overwhelming. Game9K simplifies the process, allowing you to organize, prioritize, and manage your games in one convenient location.",
     "about.communityTitle":
         "🤝 Community-Driven",
     "about.communityP1":
-        "But GameHub Backlog is more than just a personal tracker; it's a community-driven platform built by players, for players.",
+        "But Game9K is more than just a personal tracker; it's a community-driven platform built by players, for players.",
     "about.communityP2":
-        "Whether you're looking to discover new titles, categorize your existing collection, or share your game lists with friends, GameHub has you covered. Our goal is to bring gamers together, fostering a space where you can share your gaming experiences and discover new ones.",
+        "Whether you're looking to discover new titles, categorize your existing collection, or share your game lists with friends, Game9K has you covered. Our goal is to bring gamers together, fostering a space where you can share your gaming experiences and discover new ones.",
     "about.offerTitle":
         "✨ What We Offer",
     "about.offer1Title":
@@ -1447,7 +1449,7 @@ const en: Catalogue = {
     "about.futureTitle":
         "🚀 Looking Forward",
     "about.futureP1":
-        "Join us on this journey as we continue to enhance GameHub Backlog, adding new features and improving the platform based on your feedback.",
+        "Join us on this journey as we continue to enhance Game9K, adding new features and improving the platform based on your feedback.",
     "about.futureP2":
         "Together, let's make the world of gaming more organized and enjoyable. Happy gaming!",
     "about.contactTitle":
@@ -1675,7 +1677,7 @@ const en: Catalogue = {
     "reviewform.selectRating":
         "Please select a rating.",
     "share.text":
-        "Check out {title} on GameHub!",
+        "Check out {title} on Game9K!",
     "share.twitter":
         "Share on Twitter",
     "share.facebook":
@@ -2213,9 +2215,9 @@ const en: Catalogue = {
     "err.reviewsLoadFailed":
         "Reviews could not be loaded. Please try again later.",
     "meta.title":
-        "GameHub - Your Ultimate Game Backlog Tracker",
+        "Game9K - Your Ultimate Game Backlog Tracker",
     "meta.description":
-        "GameHub Backlog is a game backlog tracker designed to help you keep track of your ever-growing library of video games. Track and manage your video game backlog with GameHub.",
+        "Game9K is a game backlog tracker designed to help you keep track of your ever-growing library of video games. Track and manage your video game backlog with Game9K.",
     "meta.keywordBacklog":
         "game backlog",
     "meta.keywordVideoGames":
@@ -2223,11 +2225,13 @@ const en: Catalogue = {
     "meta.keywordTracker":
         "game tracker",
     "a11y.ogImage":
-        "GameHub logo",
+        "Game9K logo",
     "confirm":
         "Confirm",
     "working":
         "Working…",
+    "a11y.profileMenu":
+        "Open profile menu",
 };
 
 const zh: Catalogue = {
@@ -2259,8 +2263,8 @@ const zh: Catalogue = {
         "服务条款",
     "footer.privacy":
         "隐私政策",
-    "footer.aboutGameHub":
-        "关于 GameHub",
+    "footer.aboutGame9K":
+        "关于 Game9K",
     "footer.roadmap":
         "路线图",
     "footer.rights":
@@ -2268,7 +2272,7 @@ const zh: Catalogue = {
     "footer.poweredBy":
         "游戏数据由以下提供",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 当前热门",
     "home.bestOf2024":
@@ -2320,7 +2324,7 @@ const zh: Catalogue = {
     "intro.forever":
         "永久免费",
     "signIn.title":
-        "欢迎来到 GameHub",
+        "欢迎来到 Game9K",
     "signIn.join":
         "加入我们的游戏社区",
     "signIn.google":
@@ -2478,9 +2482,9 @@ const zh: Catalogue = {
     "notFound.text":
         "抱歉，我们找不到你要找的页面。",
     "roadmap.title":
-        "GameHub 路线图",
+        "Game9K 路线图",
     "roadmap.subtitle":
-        "通过按时间排列的更新记录，追踪 GameHub Backlog 的发展。从最初发布到即将推出的功能。",
+        "通过按时间排列的更新记录，追踪 Game9K 的发展。从最初发布到即将推出的功能。",
     "roadmap.statusCompleted":
         "已完成",
     "roadmap.statusInProgress":
@@ -2500,25 +2504,25 @@ const zh: Catalogue = {
     "roadmap.fixes":
         "修复",
     "roadmap.contribute":
-        "想为 GameHub 的开发做出贡献？",
+        "想为 Game9K 的开发做出贡献？",
     "roadmap.visitGithub":
         "访问我们的 GitHub 仓库",
     "about.title":
-        "关于 GameHub",
+        "关于 Game9K",
     "about.subtitle":
         "整理、发现并分享你的游戏旅程的终极伙伴",
     "about.missionTitle":
         "🎯 我们的使命",
     "about.missionP1":
-        "欢迎来到 GameHub Backlog！我们很高兴你的到来。GameHub Backlog 本质上是一个游戏待玩清单工具，帮助你管理不断增长的游戏库。",
+        "欢迎来到 Game9K！我们很高兴你的到来。Game9K 本质上是一个游戏待玩清单工具，帮助你管理不断增长的游戏库。",
     "about.missionP2":
-        "我们明白，列出一堆“以后要玩”的游戏是多么容易，然后发现它变得让人不堪重负。GameHub 简化了这个过程，让你能在一个地方整理、排序和管理你的游戏。",
+        "我们明白，列出一堆“以后要玩”的游戏是多么容易，然后发现它变得让人不堪重负。Game9K 简化了这个过程，让你能在一个地方整理、排序和管理你的游戏。",
     "about.communityTitle":
         "🤝 由社区驱动",
     "about.communityP1":
-        "但 GameHub Backlog 不只是一个个人工具；它是一个由玩家打造、为玩家服务的社区平台。",
+        "但 Game9K 不只是一个个人工具；它是一个由玩家打造、为玩家服务的社区平台。",
     "about.communityP2":
-        "无论你想发现新游戏、整理已有收藏，还是与朋友分享游戏清单，GameHub 都能满足你。我们的目标是把玩家聚在一起，打造一个分享游戏体验、发现新体验的空间。",
+        "无论你想发现新游戏、整理已有收藏，还是与朋友分享游戏清单，Game9K 都能满足你。我们的目标是把玩家聚在一起，打造一个分享游戏体验、发现新体验的空间。",
     "about.offerTitle":
         "✨ 我们提供什么",
     "about.offer1Title":
@@ -2540,7 +2544,7 @@ const zh: Catalogue = {
     "about.futureTitle":
         "🚀 展望未来",
     "about.futureP1":
-        "加入我们的旅程，我们会持续改进 GameHub Backlog，根据你的反馈添加新功能并优化平台。",
+        "加入我们的旅程，我们会持续改进 Game9K，根据你的反馈添加新功能并优化平台。",
     "about.futureP2":
         "让我们一起让游戏世界更有条理、更有乐趣。祝你游戏愉快！",
     "about.contactTitle":
@@ -2768,7 +2772,7 @@ const zh: Catalogue = {
     "reviewform.selectRating":
         "请选择评分。",
     "share.text":
-        "在 GameHub 上看看 {title}！",
+        "在 Game9K 上看看 {title}！",
     "share.twitter":
         "分享到 Twitter",
     "share.facebook":
@@ -3306,9 +3310,9 @@ const zh: Catalogue = {
     "err.reviewsLoadFailed":
         "无法加载评价，请稍后重试。",
     "meta.title":
-        "GameHub — 你的游戏清单追踪器",
+        "Game9K — 你的游戏清单追踪器",
     "meta.description":
-        "GameHub Backlog 帮你管理不断增长的游戏库：标记已玩、在玩、弃玩或想玩的游戏，并在购买前比较价格。",
+        "Game9K 帮你管理不断增长的游戏库：标记已玩、在玩、弃玩或想玩的游戏，并在购买前比较价格。",
     "meta.keywordBacklog":
         "游戏清单",
     "meta.keywordVideoGames":
@@ -3316,11 +3320,13 @@ const zh: Catalogue = {
     "meta.keywordTracker":
         "游戏追踪",
     "a11y.ogImage":
-        "GameHub 标志",
+        "Game9K 标志",
     "confirm":
         "确认",
     "working":
         "处理中…",
+    "a11y.profileMenu":
+        "打开个人资料菜单",
 };
 
 const es: Catalogue = {
@@ -3352,8 +3358,8 @@ const es: Catalogue = {
         "Términos del servicio",
     "footer.privacy":
         "Política de privacidad",
-    "footer.aboutGameHub":
-        "Acerca de GameHub",
+    "footer.aboutGame9K":
+        "Acerca de Game9K",
     "footer.roadmap":
         "Hoja de ruta",
     "footer.rights":
@@ -3361,7 +3367,7 @@ const es: Catalogue = {
     "footer.poweredBy":
         "Los datos de juegos son proporcionados por",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 Tendencias ahora",
     "home.bestOf2024":
@@ -3413,7 +3419,7 @@ const es: Catalogue = {
     "intro.forever":
         "Para siempre",
     "signIn.title":
-        "Bienvenido a GameHub",
+        "Bienvenido a Game9K",
     "signIn.join":
         "Únete a nuestra comunidad gamer",
     "signIn.google":
@@ -3571,9 +3577,9 @@ const es: Catalogue = {
     "notFound.text":
         "Lo sentimos, no encontramos la página que buscas.",
     "roadmap.title":
-        "Hoja de ruta de GameHub",
+        "Hoja de ruta de Game9K",
     "roadmap.subtitle":
-        "Sigue la evolución de GameHub Backlog a través de nuestras actualizaciones cronológicas. Desde el lanzamiento inicial hasta las próximas funciones.",
+        "Sigue la evolución de Game9K a través de nuestras actualizaciones cronológicas. Desde el lanzamiento inicial hasta las próximas funciones.",
     "roadmap.statusCompleted":
         "Completado",
     "roadmap.statusInProgress":
@@ -3593,25 +3599,25 @@ const es: Catalogue = {
     "roadmap.fixes":
         "Correcciones",
     "roadmap.contribute":
-        "¿Quieres contribuir al desarrollo de GameHub?",
+        "¿Quieres contribuir al desarrollo de Game9K?",
     "roadmap.visitGithub":
         "Visita nuestro repositorio de GitHub",
     "about.title":
-        "Sobre GameHub",
+        "Sobre Game9K",
     "about.subtitle":
         "Tu compañero definitivo para organizar, descubrir y compartir tu trayectoria como jugador",
     "about.missionTitle":
         "🎯 Nuestra misión",
     "about.missionP1":
-        "¡Bienvenido a GameHub Backlog! Nos alegra tenerte aquí. En esencia, GameHub Backlog es un gestor de juegos pendientes diseñado para ayudarte a controlar tu biblioteca de videojuegos, que no deja de crecer.",
+        "¡Bienvenido a Game9K! Nos alegra tenerte aquí. En esencia, Game9K es un gestor de juegos pendientes diseñado para ayudarte a controlar tu biblioteca de videojuegos, que no deja de crecer.",
     "about.missionP2":
-        "Sabemos lo fácil que es acumular una lista de juegos que planeas “jugar algún día” y acabar sintiéndote desbordado. GameHub simplifica el proceso y te permite organizar, priorizar y gestionar tus juegos en un solo lugar.",
+        "Sabemos lo fácil que es acumular una lista de juegos que planeas “jugar algún día” y acabar sintiéndote desbordado. Game9K simplifica el proceso y te permite organizar, priorizar y gestionar tus juegos en un solo lugar.",
     "about.communityTitle":
         "🤝 Impulsado por la comunidad",
     "about.communityP1":
-        "Pero GameHub Backlog es más que un gestor personal; es una plataforma impulsada por la comunidad, creada por jugadores para jugadores.",
+        "Pero Game9K es más que un gestor personal; es una plataforma impulsada por la comunidad, creada por jugadores para jugadores.",
     "about.communityP2":
-        "Tanto si buscas descubrir nuevos títulos, clasificar tu colección actual o compartir tus listas con amigos, GameHub lo tiene cubierto. Nuestro objetivo es unir a los jugadores y crear un espacio donde compartir experiencias y descubrir otras nuevas.",
+        "Tanto si buscas descubrir nuevos títulos, clasificar tu colección actual o compartir tus listas con amigos, Game9K lo tiene cubierto. Nuestro objetivo es unir a los jugadores y crear un espacio donde compartir experiencias y descubrir otras nuevas.",
     "about.offerTitle":
         "✨ Qué ofrecemos",
     "about.offer1Title":
@@ -3633,7 +3639,7 @@ const es: Catalogue = {
     "about.futureTitle":
         "🚀 Mirando al futuro",
     "about.futureP1":
-        "Acompáñanos en este camino mientras seguimos mejorando GameHub Backlog, añadiendo funciones y perfeccionando la plataforma con tus comentarios.",
+        "Acompáñanos en este camino mientras seguimos mejorando Game9K, añadiendo funciones y perfeccionando la plataforma con tus comentarios.",
     "about.futureP2":
         "Juntos haremos que el mundo de los videojuegos sea más ordenado y divertido. ¡Feliz partida!",
     "about.contactTitle":
@@ -3861,7 +3867,7 @@ const es: Catalogue = {
     "reviewform.selectRating":
         "Selecciona una puntuación.",
     "share.text":
-        "¡Echa un vistazo a {title} en GameHub!",
+        "¡Echa un vistazo a {title} en Game9K!",
     "share.twitter":
         "Compartir en Twitter",
     "share.facebook":
@@ -4399,9 +4405,9 @@ const es: Catalogue = {
     "err.reviewsLoadFailed":
         "No se pudieron cargar las reseñas. Inténtalo de nuevo más tarde.",
     "meta.title":
-        "GameHub: tu gestor de backlog de juegos",
+        "Game9K: tu gestor de backlog de juegos",
     "meta.description":
-        "GameHub Backlog te ayuda a seguir tu biblioteca de videojuegos cada vez más grande: marca lo jugado, lo que estás jugando, lo abandonado o lo pendiente, y compara precios antes de comprar.",
+        "Game9K te ayuda a seguir tu biblioteca de videojuegos cada vez más grande: marca lo jugado, lo que estás jugando, lo abandonado o lo pendiente, y compara precios antes de comprar.",
     "meta.keywordBacklog":
         "backlog de juegos",
     "meta.keywordVideoGames":
@@ -4409,11 +4415,13 @@ const es: Catalogue = {
     "meta.keywordTracker":
         "gestor de juegos",
     "a11y.ogImage":
-        "Logotipo de GameHub",
+        "Logotipo de Game9K",
     "confirm":
         "Confirmar",
     "working":
         "Procesando…",
+    "a11y.profileMenu":
+        "Abrir menú de perfil",
 };
 
 const hi: Catalogue = {
@@ -4445,8 +4453,8 @@ const hi: Catalogue = {
         "सेवा की शर्तें",
     "footer.privacy":
         "गोपनीयता नीति",
-    "footer.aboutGameHub":
-        "GameHub के बारे में",
+    "footer.aboutGame9K":
+        "Game9K के बारे में",
     "footer.roadmap":
         "रोडमैप",
     "footer.rights":
@@ -4454,7 +4462,7 @@ const hi: Catalogue = {
     "footer.poweredBy":
         "गेम डेटा यहाँ से प्राप्त",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 अभी ट्रेंडिंग",
     "home.bestOf2024":
@@ -4506,7 +4514,7 @@ const hi: Catalogue = {
     "intro.forever":
         "हमेशा के लिए",
     "signIn.title":
-        "GameHub में आपका स्वागत है",
+        "Game9K में आपका स्वागत है",
     "signIn.join":
         "हमारे गेमिंग समुदाय से जुड़ें",
     "signIn.google":
@@ -4664,9 +4672,9 @@ const hi: Catalogue = {
     "notFound.text":
         "क्षमा करें, आप जो पृष्ठ खोज रहे हैं वह हमें नहीं मिला।",
     "roadmap.title":
-        "GameHub रोडमैप",
+        "Game9K रोडमैप",
     "roadmap.subtitle":
-        "कालक्रम के अनुसार अपडेट के ज़रिये GameHub Backlog के विकास को देखें। पहले रिलीज़ से लेकर आने वाली सुविधाओं तक।",
+        "कालक्रम के अनुसार अपडेट के ज़रिये Game9K के विकास को देखें। पहले रिलीज़ से लेकर आने वाली सुविधाओं तक।",
     "roadmap.statusCompleted":
         "पूर्ण",
     "roadmap.statusInProgress":
@@ -4686,25 +4694,25 @@ const hi: Catalogue = {
     "roadmap.fixes":
         "ठीक किए गए",
     "roadmap.contribute":
-        "GameHub के विकास में योगदान देना चाहते हैं?",
+        "Game9K के विकास में योगदान देना चाहते हैं?",
     "roadmap.visitGithub":
         "हमारा GitHub रिपॉज़िटरी देखें",
     "about.title":
-        "GameHub के बारे में",
+        "Game9K के बारे में",
     "about.subtitle":
         "आपकी गेमिंग यात्रा को व्यवस्थित करने, खोजने और साझा करने का बेहतरीन साथी",
     "about.missionTitle":
         "🎯 हमारा मिशन",
     "about.missionP1":
-        "GameHub Backlog में आपका स्वागत है! हमें खुशी है कि आप यहाँ हैं। मूल रूप से GameHub Backlog एक गेम बैकलॉग ट्रैकर है, जो आपकी लगातार बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करता है।",
+        "Game9K में आपका स्वागत है! हमें खुशी है कि आप यहाँ हैं। मूल रूप से Game9K एक गेम बैकलॉग ट्रैकर है, जो आपकी लगातार बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करता है।",
     "about.missionP2":
-        "हम समझते हैं कि “कभी तो खेलेंगे” वाले गेम की सूची बनाना कितना आसान है, और फिर वह कितनी भारी लगने लगती है। GameHub इस प्रक्रिया को आसान बनाता है, ताकि आप अपने गेम एक ही जगह पर व्यवस्थित, प्राथमिकता-अनुसार और प्रबंधित कर सकें।",
+        "हम समझते हैं कि “कभी तो खेलेंगे” वाले गेम की सूची बनाना कितना आसान है, और फिर वह कितनी भारी लगने लगती है। Game9K इस प्रक्रिया को आसान बनाता है, ताकि आप अपने गेम एक ही जगह पर व्यवस्थित, प्राथमिकता-अनुसार और प्रबंधित कर सकें।",
     "about.communityTitle":
         "🤝 समुदाय-संचालित",
     "about.communityP1":
-        "लेकिन GameHub Backlog सिर्फ़ निजी ट्रैकर नहीं है; यह खिलाड़ियों द्वारा खिलाड़ियों के लिए बनाया गया समुदाय-संचालित मंच है।",
+        "लेकिन Game9K सिर्फ़ निजी ट्रैकर नहीं है; यह खिलाड़ियों द्वारा खिलाड़ियों के लिए बनाया गया समुदाय-संचालित मंच है।",
     "about.communityP2":
-        "चाहे आप नए गेम खोजना चाहें, अपना मौजूदा संग्रह वर्गीकृत करना चाहें, या दोस्तों के साथ अपनी गेम सूची साझा करना चाहें, GameHub आपके लिए है। हमारा लक्ष्य गेमर्स को जोड़ना है, ऐसी जगह बनाना जहाँ आप अपने अनुभव साझा करें और नए अनुभव खोजें।",
+        "चाहे आप नए गेम खोजना चाहें, अपना मौजूदा संग्रह वर्गीकृत करना चाहें, या दोस्तों के साथ अपनी गेम सूची साझा करना चाहें, Game9K आपके लिए है। हमारा लक्ष्य गेमर्स को जोड़ना है, ऐसी जगह बनाना जहाँ आप अपने अनुभव साझा करें और नए अनुभव खोजें।",
     "about.offerTitle":
         "✨ हम क्या देते हैं",
     "about.offer1Title":
@@ -4726,7 +4734,7 @@ const hi: Catalogue = {
     "about.futureTitle":
         "🚀 आगे की ओर",
     "about.futureP1":
-        "इस सफ़र में हमारे साथ रहें, जब हम GameHub Backlog को बेहतर बनाते रहेंगे, आपकी प्रतिक्रिया के आधार पर नई सुविधाएँ जोड़ते और मंच सुधारते रहेंगे।",
+        "इस सफ़र में हमारे साथ रहें, जब हम Game9K को बेहतर बनाते रहेंगे, आपकी प्रतिक्रिया के आधार पर नई सुविधाएँ जोड़ते और मंच सुधारते रहेंगे।",
     "about.futureP2":
         "मिलकर गेमिंग की दुनिया को और व्यवस्थित और मज़ेदार बनाएँ। खेलते रहें!",
     "about.contactTitle":
@@ -4954,7 +4962,7 @@ const hi: Catalogue = {
     "reviewform.selectRating":
         "कृपया रेटिंग चुनें।",
     "share.text":
-        "GameHub पर {title} देखें!",
+        "Game9K पर {title} देखें!",
     "share.twitter":
         "Twitter पर साझा करें",
     "share.facebook":
@@ -5492,9 +5500,9 @@ const hi: Catalogue = {
     "err.reviewsLoadFailed":
         "समीक्षाएँ लोड नहीं हो सकीं। कृपया बाद में पुनः प्रयास करें।",
     "meta.title":
-        "GameHub — आपका गेम बैकलॉग ट्रैकर",
+        "Game9K — आपका गेम बैकलॉग ट्रैकर",
     "meta.description":
-        "GameHub Backlog आपकी बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करता है: खेले गए, खेल रहे, छोड़े गए या खेलने की योजना वाले गेम चिह्नित करें और खरीदने से पहले कीमतों की तुलना करें।",
+        "Game9K आपकी बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करता है: खेले गए, खेल रहे, छोड़े गए या खेलने की योजना वाले गेम चिह्नित करें और खरीदने से पहले कीमतों की तुलना करें।",
     "meta.keywordBacklog":
         "गेम बैकलॉग",
     "meta.keywordVideoGames":
@@ -5502,11 +5510,13 @@ const hi: Catalogue = {
     "meta.keywordTracker":
         "गेम ट्रैकर",
     "a11y.ogImage":
-        "GameHub लोगो",
+        "Game9K लोगो",
     "confirm":
         "पुष्टि करें",
     "working":
         "प्रोसेस हो रहा है…",
+    "a11y.profileMenu":
+        "प्रोफ़ाइल मेनू खोलें",
 };
 
 const ar: Catalogue = {
@@ -5538,8 +5548,8 @@ const ar: Catalogue = {
         "شروط الخدمة",
     "footer.privacy":
         "سياسة الخصوصية",
-    "footer.aboutGameHub":
-        "حول GameHub",
+    "footer.aboutGame9K":
+        "حول Game9K",
     "footer.roadmap":
         "خارطة الطريق",
     "footer.rights":
@@ -5547,7 +5557,7 @@ const ar: Catalogue = {
     "footer.poweredBy":
         "بيانات الألعاب مقدمة من",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 الرائج الآن",
     "home.bestOf2024":
@@ -5599,7 +5609,7 @@ const ar: Catalogue = {
     "intro.forever":
         "إلى الأبد",
     "signIn.title":
-        "مرحبًا بك في GameHub",
+        "مرحبًا بك في Game9K",
     "signIn.join":
         "انضم إلى مجتمع اللاعبين لدينا",
     "signIn.google":
@@ -5757,9 +5767,9 @@ const ar: Catalogue = {
     "notFound.text":
         "عذرًا، لم نتمكن من العثور على الصفحة التي تبحث عنها.",
     "roadmap.title":
-        "خطة تطوير GameHub",
+        "خطة تطوير Game9K",
     "roadmap.subtitle":
-        "تابع تطور GameHub Backlog عبر تحديثاتنا الزمنية. من الإصدار الأول إلى الميزات القادمة.",
+        "تابع تطور Game9K عبر تحديثاتنا الزمنية. من الإصدار الأول إلى الميزات القادمة.",
     "roadmap.statusCompleted":
         "مكتمل",
     "roadmap.statusInProgress":
@@ -5779,25 +5789,25 @@ const ar: Catalogue = {
     "roadmap.fixes":
         "إصلاحات",
     "roadmap.contribute":
-        "تريد المساهمة في تطوير GameHub؟",
+        "تريد المساهمة في تطوير Game9K؟",
     "roadmap.visitGithub":
         "زر مستودعنا على GitHub",
     "about.title":
-        "حول GameHub",
+        "حول Game9K",
     "about.subtitle":
         "رفيقك المثالي لتنظيم رحلتك في الألعاب واكتشافها ومشاركتها",
     "about.missionTitle":
         "🎯 مهمتنا",
     "about.missionP1":
-        "مرحبًا بك في GameHub Backlog! يسعدنا وجودك هنا. في جوهره، GameHub Backlog أداة لتتبّع قائمة الألعاب المؤجلة، صُممت لمساعدتك في إدارة مكتبتك المتنامية من ألعاب الفيديو.",
+        "مرحبًا بك في Game9K! يسعدنا وجودك هنا. في جوهره، Game9K أداة لتتبّع قائمة الألعاب المؤجلة، صُممت لمساعدتك في إدارة مكتبتك المتنامية من ألعاب الفيديو.",
     "about.missionP2":
-        "ندرك كم هو سهل أن تجمع قائمة ألعاب تنوي ”لعبها يومًا ما“ ثم تجدها مرهقة. يبسّط GameHub هذه العملية، ليتيح لك التنظيم والترتيب حسب الأولوية وإدارة ألعابك في مكان واحد.",
+        "ندرك كم هو سهل أن تجمع قائمة ألعاب تنوي ”لعبها يومًا ما“ ثم تجدها مرهقة. يبسّط Game9K هذه العملية، ليتيح لك التنظيم والترتيب حسب الأولوية وإدارة ألعابك في مكان واحد.",
     "about.communityTitle":
         "🤝 بمحرّك المجتمع",
     "about.communityP1":
-        "لكن GameHub Backlog أكثر من مجرد أداة شخصية؛ فهو منصة يقودها المجتمع، بناها لاعبون للاعبين.",
+        "لكن Game9K أكثر من مجرد أداة شخصية؛ فهو منصة يقودها المجتمع، بناها لاعبون للاعبين.",
     "about.communityP2":
-        "سواء كنت تبحث عن ألعاب جديدة، أو تصنيف مجموعتك الحالية، أو مشاركة قوائم ألعابك مع الأصدقاء، فإن GameHub يلبي حاجتك. هدفنا جمع اللاعبين معًا، وخلق مساحة تشارك فيها تجاربك وتكتشف تجارب جديدة.",
+        "سواء كنت تبحث عن ألعاب جديدة، أو تصنيف مجموعتك الحالية، أو مشاركة قوائم ألعابك مع الأصدقاء، فإن Game9K يلبي حاجتك. هدفنا جمع اللاعبين معًا، وخلق مساحة تشارك فيها تجاربك وتكتشف تجارب جديدة.",
     "about.offerTitle":
         "✨ ما نقدمه",
     "about.offer1Title":
@@ -5819,7 +5829,7 @@ const ar: Catalogue = {
     "about.futureTitle":
         "🚀 نظرة إلى المستقبل",
     "about.futureP1":
-        "انضم إلينا في هذه الرحلة بينما نواصل تطوير GameHub Backlog، بإضافة ميزات وتحسين المنصة وفقًا لملاحظاتك.",
+        "انضم إلينا في هذه الرحلة بينما نواصل تطوير Game9K، بإضافة ميزات وتحسين المنصة وفقًا لملاحظاتك.",
     "about.futureP2":
         "لنعمل معًا على جعل عالم الألعاب أكثر تنظيمًا ومتعة. لعبًا ممتعًا!",
     "about.contactTitle":
@@ -6047,7 +6057,7 @@ const ar: Catalogue = {
     "reviewform.selectRating":
         "يرجى اختيار تقييم.",
     "share.text":
-        "ألقِ نظرة على {title} على GameHub!",
+        "ألقِ نظرة على {title} على Game9K!",
     "share.twitter":
         "شارك على Twitter",
     "share.facebook":
@@ -6585,9 +6595,9 @@ const ar: Catalogue = {
     "err.reviewsLoadFailed":
         "تعذّر تحميل التقييمات. يرجى المحاولة لاحقًا.",
     "meta.title":
-        "GameHub — متتبّع قائمة ألعابك",
+        "Game9K — متتبّع قائمة ألعابك",
     "meta.description":
-        "يساعدك GameHub Backlog على متابعة مكتبة ألعابك المتنامية: سجّل ما لعبته، وما تلعبه الآن، وما تركته، وما تخطط للعب، وقارن الأسعار قبل الشراء.",
+        "يساعدك Game9K على متابعة مكتبة ألعابك المتنامية: سجّل ما لعبته، وما تلعبه الآن، وما تركته، وما تخطط للعب، وقارن الأسعار قبل الشراء.",
     "meta.keywordBacklog":
         "قائمة الألعاب",
     "meta.keywordVideoGames":
@@ -6595,11 +6605,13 @@ const ar: Catalogue = {
     "meta.keywordTracker":
         "متتبّع الألعاب",
     "a11y.ogImage":
-        "شعار GameHub",
+        "شعار Game9K",
     "confirm":
         "تأكيد",
     "working":
         "جارٍ المعالجة…",
+    "a11y.profileMenu":
+        "فتح قائمة الملف الشخصي",
 };
 
 const fr: Catalogue = {
@@ -6631,8 +6643,8 @@ const fr: Catalogue = {
         "Conditions d'utilisation",
     "footer.privacy":
         "Politique de confidentialité",
-    "footer.aboutGameHub":
-        "À propos de GameHub",
+    "footer.aboutGame9K":
+        "À propos de Game9K",
     "footer.roadmap":
         "Feuille de route",
     "footer.rights":
@@ -6640,7 +6652,7 @@ const fr: Catalogue = {
     "footer.poweredBy":
         "Les données de jeux sont fournies par",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 Tendances du moment",
     "home.bestOf2024":
@@ -6692,7 +6704,7 @@ const fr: Catalogue = {
     "intro.forever":
         "Pour toujours",
     "signIn.title":
-        "Bienvenue sur GameHub",
+        "Bienvenue sur Game9K",
     "signIn.join":
         "Rejoignez notre communauté de joueurs",
     "signIn.google":
@@ -6850,9 +6862,9 @@ const fr: Catalogue = {
     "notFound.text":
         "Désolé, nous n'avons pas trouvé la page que vous cherchez.",
     "roadmap.title":
-        "Feuille de route de GameHub",
+        "Feuille de route de Game9K",
     "roadmap.subtitle":
-        "Suivez l'évolution de GameHub Backlog à travers nos mises à jour chronologiques. De la version initiale aux fonctionnalités à venir.",
+        "Suivez l'évolution de Game9K à travers nos mises à jour chronologiques. De la version initiale aux fonctionnalités à venir.",
     "roadmap.statusCompleted":
         "Terminé",
     "roadmap.statusInProgress":
@@ -6872,25 +6884,25 @@ const fr: Catalogue = {
     "roadmap.fixes":
         "Corrections",
     "roadmap.contribute":
-        "Vous voulez contribuer au développement de GameHub ?",
+        "Vous voulez contribuer au développement de Game9K ?",
     "roadmap.visitGithub":
         "Visitez notre dépôt GitHub",
     "about.title":
-        "À propos de GameHub",
+        "À propos de Game9K",
     "about.subtitle":
         "Votre compagnon idéal pour organiser, découvrir et partager votre parcours de joueur",
     "about.missionTitle":
         "🎯 Notre mission",
     "about.missionP1":
-        "Bienvenue sur GameHub Backlog ! Nous sommes ravis de vous accueillir. Au fond, GameHub Backlog est un outil de suivi de backlog conçu pour vous aider à gérer votre bibliothèque de jeux vidéo qui ne cesse de grandir.",
+        "Bienvenue sur Game9K ! Nous sommes ravis de vous accueillir. Au fond, Game9K est un outil de suivi de backlog conçu pour vous aider à gérer votre bibliothèque de jeux vidéo qui ne cesse de grandir.",
     "about.missionP2":
-        "Nous savons à quel point il est facile d'accumuler une liste de jeux que vous prévoyez de « jouer un jour », avant de la trouver écrasante. GameHub simplifie ce processus et vous permet d'organiser, de prioriser et de gérer vos jeux au même endroit.",
+        "Nous savons à quel point il est facile d'accumuler une liste de jeux que vous prévoyez de « jouer un jour », avant de la trouver écrasante. Game9K simplifie ce processus et vous permet d'organiser, de prioriser et de gérer vos jeux au même endroit.",
     "about.communityTitle":
         "🤝 Porté par la communauté",
     "about.communityP1":
-        "Mais GameHub Backlog est plus qu'un simple outil personnel ; c'est une plateforme portée par la communauté, créée par des joueurs pour des joueurs.",
+        "Mais Game9K est plus qu'un simple outil personnel ; c'est une plateforme portée par la communauté, créée par des joueurs pour des joueurs.",
     "about.communityP2":
-        "Que vous cherchiez à découvrir de nouveaux titres, à classer votre collection existante ou à partager vos listes avec vos amis, GameHub vous accompagne. Notre objectif est de rassembler les joueurs et de créer un espace où partager vos expériences et en découvrir de nouvelles.",
+        "Que vous cherchiez à découvrir de nouveaux titres, à classer votre collection existante ou à partager vos listes avec vos amis, Game9K vous accompagne. Notre objectif est de rassembler les joueurs et de créer un espace où partager vos expériences et en découvrir de nouvelles.",
     "about.offerTitle":
         "✨ Ce que nous proposons",
     "about.offer1Title":
@@ -6912,7 +6924,7 @@ const fr: Catalogue = {
     "about.futureTitle":
         "🚀 Vers l'avenir",
     "about.futureP1":
-        "Rejoignez-nous dans cette aventure tandis que nous continuons d'améliorer GameHub Backlog, en ajoutant des fonctionnalités et en perfectionnant la plateforme selon vos retours.",
+        "Rejoignez-nous dans cette aventure tandis que nous continuons d'améliorer Game9K, en ajoutant des fonctionnalités et en perfectionnant la plateforme selon vos retours.",
     "about.futureP2":
         "Ensemble, rendons le monde du jeu vidéo plus ordonné et plus agréable. Bon jeu !",
     "about.contactTitle":
@@ -7140,7 +7152,7 @@ const fr: Catalogue = {
     "reviewform.selectRating":
         "Veuillez choisir une note.",
     "share.text":
-        "Découvrez {title} sur GameHub !",
+        "Découvrez {title} sur Game9K !",
     "share.twitter":
         "Partager sur Twitter",
     "share.facebook":
@@ -7678,9 +7690,9 @@ const fr: Catalogue = {
     "err.reviewsLoadFailed":
         "Les avis n'ont pas pu être chargés. Veuillez réessayer plus tard.",
     "meta.title":
-        "GameHub — votre gestionnaire de backlog de jeux",
+        "Game9K — votre gestionnaire de backlog de jeux",
     "meta.description":
-        "GameHub Backlog vous aide à suivre votre ludothèque grandissante : marquez les jeux terminés, en cours, abandonnés ou prévus, et comparez les prix avant d'acheter.",
+        "Game9K vous aide à suivre votre ludothèque grandissante : marquez les jeux terminés, en cours, abandonnés ou prévus, et comparez les prix avant d'acheter.",
     "meta.keywordBacklog":
         "backlog de jeux",
     "meta.keywordVideoGames":
@@ -7688,11 +7700,13 @@ const fr: Catalogue = {
     "meta.keywordTracker":
         "gestionnaire de jeux",
     "a11y.ogImage":
-        "Logo GameHub",
+        "Logo Game9K",
     "confirm":
         "Confirmer",
     "working":
         "Traitement…",
+    "a11y.profileMenu":
+        "Ouvrir le menu du profil",
 };
 
 const pt: Catalogue = {
@@ -7724,8 +7738,8 @@ const pt: Catalogue = {
         "Termos de Serviço",
     "footer.privacy":
         "Política de Privacidade",
-    "footer.aboutGameHub":
-        "Sobre o GameHub",
+    "footer.aboutGame9K":
+        "Sobre o Game9K",
     "footer.roadmap":
         "Roteiro",
     "footer.rights":
@@ -7733,7 +7747,7 @@ const pt: Catalogue = {
     "footer.poweredBy":
         "Os dados dos jogos são fornecidos por",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 Em alta agora",
     "home.bestOf2024":
@@ -7785,7 +7799,7 @@ const pt: Catalogue = {
     "intro.forever":
         "Para sempre",
     "signIn.title":
-        "Bem-vindo ao GameHub",
+        "Bem-vindo ao Game9K",
     "signIn.join":
         "Junte-se à nossa comunidade gamer",
     "signIn.google":
@@ -7943,9 +7957,9 @@ const pt: Catalogue = {
     "notFound.text":
         "Desculpe, não encontramos a página que você procura.",
     "roadmap.title":
-        "Roteiro do GameHub",
+        "Roteiro do Game9K",
     "roadmap.subtitle":
-        "Acompanhe a evolução do GameHub Backlog pelas nossas atualizações cronológicas. Do lançamento inicial aos próximos recursos planejados.",
+        "Acompanhe a evolução do Game9K pelas nossas atualizações cronológicas. Do lançamento inicial aos próximos recursos planejados.",
     "roadmap.statusCompleted":
         "Concluído",
     "roadmap.statusInProgress":
@@ -7965,25 +7979,25 @@ const pt: Catalogue = {
     "roadmap.fixes":
         "Correções",
     "roadmap.contribute":
-        "Quer contribuir com o desenvolvimento do GameHub?",
+        "Quer contribuir com o desenvolvimento do Game9K?",
     "roadmap.visitGithub":
         "Visite nosso repositório no GitHub",
     "about.title":
-        "Sobre o GameHub",
+        "Sobre o Game9K",
     "about.subtitle":
         "Seu companheiro definitivo para organizar, descobrir e compartilhar sua jornada nos games",
     "about.missionTitle":
         "🎯 Nossa missão",
     "about.missionP1":
-        "Bem-vindo ao GameHub Backlog! Ficamos felizes com sua presença. No fundo, o GameHub Backlog é um rastreador de backlog criado para ajudar você a administrar sua biblioteca de jogos, que só cresce.",
+        "Bem-vindo ao Game9K! Ficamos felizes com sua presença. No fundo, o Game9K é um rastreador de backlog criado para ajudar você a administrar sua biblioteca de jogos, que só cresce.",
     "about.missionP2":
-        "Sabemos como é fácil acumular uma lista de jogos que você planeja “jogar algum dia” e depois sentir que é demais. O GameHub simplifica o processo, permitindo organizar, priorizar e gerenciar seus jogos em um só lugar.",
+        "Sabemos como é fácil acumular uma lista de jogos que você planeja “jogar algum dia” e depois sentir que é demais. O Game9K simplifica o processo, permitindo organizar, priorizar e gerenciar seus jogos em um só lugar.",
     "about.communityTitle":
         "🤝 Feito pela comunidade",
     "about.communityP1":
-        "Mas o GameHub Backlog é mais do que um rastreador pessoal; é uma plataforma movida pela comunidade, feita por jogadores para jogadores.",
+        "Mas o Game9K é mais do que um rastreador pessoal; é uma plataforma movida pela comunidade, feita por jogadores para jogadores.",
     "about.communityP2":
-        "Se você quer descobrir novos títulos, organizar sua coleção atual ou compartilhar suas listas com amigos, o GameHub tem o que você precisa. Nosso objetivo é unir jogadores e criar um espaço para compartilhar experiências e descobrir novas.",
+        "Se você quer descobrir novos títulos, organizar sua coleção atual ou compartilhar suas listas com amigos, o Game9K tem o que você precisa. Nosso objetivo é unir jogadores e criar um espaço para compartilhar experiências e descobrir novas.",
     "about.offerTitle":
         "✨ O que oferecemos",
     "about.offer1Title":
@@ -8005,7 +8019,7 @@ const pt: Catalogue = {
     "about.futureTitle":
         "🚀 Olhando adiante",
     "about.futureP1":
-        "Junte-se a nós nesta jornada enquanto continuamos melhorando o GameHub Backlog, adicionando recursos e aprimorando a plataforma com base no seu feedback.",
+        "Junte-se a nós nesta jornada enquanto continuamos melhorando o Game9K, adicionando recursos e aprimorando a plataforma com base no seu feedback.",
     "about.futureP2":
         "Juntos, vamos tornar o mundo dos games mais organizado e divertido. Boa jogatina!",
     "about.contactTitle":
@@ -8233,7 +8247,7 @@ const pt: Catalogue = {
     "reviewform.selectRating":
         "Escolha uma nota.",
     "share.text":
-        "Confira {title} no GameHub!",
+        "Confira {title} no Game9K!",
     "share.twitter":
         "Compartilhar no Twitter",
     "share.facebook":
@@ -8771,9 +8785,9 @@ const pt: Catalogue = {
     "err.reviewsLoadFailed":
         "Não foi possível carregar as avaliações. Tenta novamente mais tarde.",
     "meta.title":
-        "GameHub — o teu gestor de backlog de jogos",
+        "Game9K — o teu gestor de backlog de jogos",
     "meta.description":
-        "O GameHub Backlog ajuda-te a acompanhar a tua biblioteca de videojogos sempre a crescer: marca o que jogaste, o que estás a jogar, o que abandonaste ou o que planeias jogar, e compara preços antes de comprar.",
+        "O Game9K ajuda-te a acompanhar a tua biblioteca de videojogos sempre a crescer: marca o que jogaste, o que estás a jogar, o que abandonaste ou o que planeias jogar, e compara preços antes de comprar.",
     "meta.keywordBacklog":
         "backlog de jogos",
     "meta.keywordVideoGames":
@@ -8781,11 +8795,13 @@ const pt: Catalogue = {
     "meta.keywordTracker":
         "gestor de jogos",
     "a11y.ogImage":
-        "Logotipo do GameHub",
+        "Logotipo do Game9K",
     "confirm":
         "Confirmar",
     "working":
         "Processando…",
+    "a11y.profileMenu":
+        "Abrir menu do perfil",
 };
 
 const ru: Catalogue = {
@@ -8817,8 +8833,8 @@ const ru: Catalogue = {
         "Условия обслуживания",
     "footer.privacy":
         "Политика конфиденциальности",
-    "footer.aboutGameHub":
-        "О GameHub",
+    "footer.aboutGame9K":
+        "О Game9K",
     "footer.roadmap":
         "План развития",
     "footer.rights":
@@ -8826,7 +8842,7 @@ const ru: Catalogue = {
     "footer.poweredBy":
         "Данные об играх предоставлены",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 В тренде сейчас",
     "home.bestOf2024":
@@ -8878,7 +8894,7 @@ const ru: Catalogue = {
     "intro.forever":
         "Навсегда",
     "signIn.title":
-        "Добро пожаловать в GameHub",
+        "Добро пожаловать в Game9K",
     "signIn.join":
         "Присоединяйтесь к нашему игровому сообществу",
     "signIn.google":
@@ -9036,9 +9052,9 @@ const ru: Catalogue = {
     "notFound.text":
         "Извините, мы не смогли найти страницу, которую вы ищете.",
     "roadmap.title":
-        "План развития GameHub",
+        "План развития Game9K",
     "roadmap.subtitle":
-        "Следите за развитием GameHub Backlog по нашим хронологическим обновлениям. От первого релиза до будущих функций.",
+        "Следите за развитием Game9K по нашим хронологическим обновлениям. От первого релиза до будущих функций.",
     "roadmap.statusCompleted":
         "Готово",
     "roadmap.statusInProgress":
@@ -9058,25 +9074,25 @@ const ru: Catalogue = {
     "roadmap.fixes":
         "Исправления",
     "roadmap.contribute":
-        "Хотите помочь в разработке GameHub?",
+        "Хотите помочь в разработке Game9K?",
     "roadmap.visitGithub":
         "Зайдите в наш репозиторий на GitHub",
     "about.title":
-        "О GameHub",
+        "О Game9K",
     "about.subtitle":
         "Ваш идеальный спутник для организации, поиска и обмена своим игровым опытом",
     "about.missionTitle":
         "🎯 Наша миссия",
     "about.missionP1":
-        "Добро пожаловать в GameHub Backlog! Мы рады видеть вас здесь. По сути, GameHub Backlog — это трекер отложенных игр, созданный помочь вам управлять постоянно растущей библиотекой видеоигр.",
+        "Добро пожаловать в Game9K! Мы рады видеть вас здесь. По сути, Game9K — это трекер отложенных игр, созданный помочь вам управлять постоянно растущей библиотекой видеоигр.",
     "about.missionP2":
-        "Мы понимаем, как легко накопить список игр, которые вы планируете «когда-нибудь пройти», а потом понять, что он подавляет. GameHub упрощает процесс: вы можете упорядочивать, расставлять приоритеты и управлять играми в одном месте.",
+        "Мы понимаем, как легко накопить список игр, которые вы планируете «когда-нибудь пройти», а потом понять, что он подавляет. Game9K упрощает процесс: вы можете упорядочивать, расставлять приоритеты и управлять играми в одном месте.",
     "about.communityTitle":
         "🤝 Создано сообществом",
     "about.communityP1":
-        "Но GameHub Backlog — это больше, чем личный трекер; это платформа, движимая сообществом, созданная игроками для игроков.",
+        "Но Game9K — это больше, чем личный трекер; это платформа, движимая сообществом, созданная игроками для игроков.",
     "about.communityP2":
-        "Ищете ли вы новые игры, хотите упорядочить текущую коллекцию или поделиться списками с друзьями — GameHub вам поможет. Наша цель — объединять игроков и создавать пространство, где можно делиться опытом и находить новый.",
+        "Ищете ли вы новые игры, хотите упорядочить текущую коллекцию или поделиться списками с друзьями — Game9K вам поможет. Наша цель — объединять игроков и создавать пространство, где можно делиться опытом и находить новый.",
     "about.offerTitle":
         "✨ Что мы предлагаем",
     "about.offer1Title":
@@ -9098,7 +9114,7 @@ const ru: Catalogue = {
     "about.futureTitle":
         "🚀 Взгляд вперёд",
     "about.futureP1":
-        "Присоединяйтесь к нам: мы продолжаем улучшать GameHub Backlog, добавляем функции и дорабатываем платформу с учётом ваших отзывов.",
+        "Присоединяйтесь к нам: мы продолжаем улучшать Game9K, добавляем функции и дорабатываем платформу с учётом ваших отзывов.",
     "about.futureP2":
         "Вместе сделаем мир игр более организованным и приятным. Удачной игры!",
     "about.contactTitle":
@@ -9326,7 +9342,7 @@ const ru: Catalogue = {
     "reviewform.selectRating":
         "Пожалуйста, выберите оценку.",
     "share.text":
-        "Посмотрите {title} на GameHub!",
+        "Посмотрите {title} на Game9K!",
     "share.twitter":
         "Поделиться в Twitter",
     "share.facebook":
@@ -9864,9 +9880,9 @@ const ru: Catalogue = {
     "err.reviewsLoadFailed":
         "Не удалось загрузить отзывы. Повторите попытку позже.",
     "meta.title":
-        "GameHub — трекер вашего игрового бэклога",
+        "Game9K — трекер вашего игрового бэклога",
     "meta.description":
-        "GameHub Backlog помогает вести растущую библиотеку игр: отмечайте пройденные, текущие, заброшенные и запланированные игры и сравнивайте цены перед покупкой.",
+        "Game9K помогает вести растущую библиотеку игр: отмечайте пройденные, текущие, заброшенные и запланированные игры и сравнивайте цены перед покупкой.",
     "meta.keywordBacklog":
         "игровой бэклог",
     "meta.keywordVideoGames":
@@ -9874,11 +9890,13 @@ const ru: Catalogue = {
     "meta.keywordTracker":
         "трекер игр",
     "a11y.ogImage":
-        "Логотип GameHub",
+        "Логотип Game9K",
     "confirm":
         "Подтвердить",
     "working":
         "Обработка…",
+    "a11y.profileMenu":
+        "Открыть меню профиля",
 };
 
 const ja: Catalogue = {
@@ -9910,8 +9928,8 @@ const ja: Catalogue = {
         "利用規約",
     "footer.privacy":
         "プライバシーポリシー",
-    "footer.aboutGameHub":
-        "GameHub について",
+    "footer.aboutGame9K":
+        "Game9K について",
     "footer.roadmap":
         "ロードマップ",
     "footer.rights":
@@ -9919,7 +9937,7 @@ const ja: Catalogue = {
     "footer.poweredBy":
         "ゲームデータの提供元",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 いま人気",
     "home.bestOf2024":
@@ -9971,7 +9989,7 @@ const ja: Catalogue = {
     "intro.forever":
         "永久に",
     "signIn.title":
-        "GameHub へようこそ",
+        "Game9K へようこそ",
     "signIn.join":
         "ゲーミングコミュニティに参加しましょう",
     "signIn.google":
@@ -10129,9 +10147,9 @@ const ja: Catalogue = {
     "notFound.text":
         "申し訳ありません。お探しのページは見つかりませんでした。",
     "roadmap.title":
-        "GameHub ロードマップ",
+        "Game9K ロードマップ",
     "roadmap.subtitle":
-        "時系列のアップデートで GameHub Backlog の進化を追いかけましょう。最初のリリースから今後の機能まで。",
+        "時系列のアップデートで Game9K の進化を追いかけましょう。最初のリリースから今後の機能まで。",
     "roadmap.statusCompleted":
         "完了",
     "roadmap.statusInProgress":
@@ -10151,25 +10169,25 @@ const ja: Catalogue = {
     "roadmap.fixes":
         "修正",
     "roadmap.contribute":
-        "GameHub の開発に貢献しませんか？",
+        "Game9K の開発に貢献しませんか？",
     "roadmap.visitGithub":
         "GitHub リポジトリを見る",
     "about.title":
-        "GameHub について",
+        "Game9K について",
     "about.subtitle":
         "ゲームの歩みを整理し、発見し、共有するための最高の相棒",
     "about.missionTitle":
         "🎯 私たちの使命",
     "about.missionP1":
-        "GameHub Backlog へようこそ！お越しいただき嬉しく思います。GameHub Backlog は本質的に、増え続けるビデオゲームのライブラリを管理するための積みゲートラッカーです。",
+        "Game9K へようこそ！お越しいただき嬉しく思います。Game9K は本質的に、増え続けるビデオゲームのライブラリを管理するための積みゲートラッカーです。",
     "about.missionP2":
-        "「いつかやろう」と思ってゲームを積んでいき、気づけば手に負えなくなる——その大変さはよく分かっています。GameHub はその流れをシンプルにし、一か所で整理・優先順位づけ・管理ができるようにします。",
+        "「いつかやろう」と思ってゲームを積んでいき、気づけば手に負えなくなる——その大変さはよく分かっています。Game9K はその流れをシンプルにし、一か所で整理・優先順位づけ・管理ができるようにします。",
     "about.communityTitle":
         "🤝 コミュニティ主導",
     "about.communityP1":
-        "しかし GameHub Backlog は単なる個人用トラッカーではありません。プレイヤーがプレイヤーのために作った、コミュニティ主導のプラットフォームです。",
+        "しかし Game9K は単なる個人用トラッカーではありません。プレイヤーがプレイヤーのために作った、コミュニティ主導のプラットフォームです。",
     "about.communityP2":
-        "新しいタイトルを探すのも、今のコレクションを分類するのも、友達とゲームリストを共有するのも、GameHub にお任せください。私たちの目標はプレイヤーをつなぎ、体験を共有し新しい体験を見つけられる場をつくることです。",
+        "新しいタイトルを探すのも、今のコレクションを分類するのも、友達とゲームリストを共有するのも、Game9K にお任せください。私たちの目標はプレイヤーをつなぎ、体験を共有し新しい体験を見つけられる場をつくることです。",
     "about.offerTitle":
         "✨ 提供しているもの",
     "about.offer1Title":
@@ -10191,7 +10209,7 @@ const ja: Catalogue = {
     "about.futureTitle":
         "🚀 これから",
     "about.futureP1":
-        "これからも GameHub Backlog を改善し、皆さんのフィードバックをもとに新機能の追加とプラットフォームの向上を続けます。ぜひ一緒に歩んでください。",
+        "これからも Game9K を改善し、皆さんのフィードバックをもとに新機能の追加とプラットフォームの向上を続けます。ぜひ一緒に歩んでください。",
     "about.futureP2":
         "一緒にゲームの世界をもっと整理された楽しい場所にしましょう。よいゲームライフを！",
     "about.contactTitle":
@@ -10419,7 +10437,7 @@ const ja: Catalogue = {
     "reviewform.selectRating":
         "評価を選択してください。",
     "share.text":
-        "GameHub で {title} をチェック！",
+        "Game9K で {title} をチェック！",
     "share.twitter":
         "Twitter で共有",
     "share.facebook":
@@ -10957,9 +10975,9 @@ const ja: Catalogue = {
     "err.reviewsLoadFailed":
         "レビューを読み込めませんでした。しばらくしてからもう一度お試しください。",
     "meta.title":
-        "GameHub — ゲームバックログ管理ツール",
+        "Game9K — ゲームバックログ管理ツール",
     "meta.description":
-        "GameHub Backlog は、増え続けるゲームライブラリの管理を助けます。プレイ済み・プレイ中・中断・プレイ予定を記録し、購入前に価格を比較できます。",
+        "Game9K は、増え続けるゲームライブラリの管理を助けます。プレイ済み・プレイ中・中断・プレイ予定を記録し、購入前に価格を比較できます。",
     "meta.keywordBacklog":
         "ゲームバックログ",
     "meta.keywordVideoGames":
@@ -10967,11 +10985,13 @@ const ja: Catalogue = {
     "meta.keywordTracker":
         "ゲーム管理",
     "a11y.ogImage":
-        "GameHub のロゴ",
+        "Game9K のロゴ",
     "confirm":
         "確認",
     "working":
         "処理中…",
+    "a11y.profileMenu":
+        "プロフィールメニューを開く",
 };
 
 const ko: Catalogue = {
@@ -11003,8 +11023,8 @@ const ko: Catalogue = {
         "서비스 약관",
     "footer.privacy":
         "개인정보 처리방침",
-    "footer.aboutGameHub":
-        "GameHub 소개",
+    "footer.aboutGame9K":
+        "Game9K 소개",
     "footer.roadmap":
         "로드맵",
     "footer.rights":
@@ -11012,7 +11032,7 @@ const ko: Catalogue = {
     "footer.poweredBy":
         "게임 데이터 제공",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 지금 인기",
     "home.bestOf2024":
@@ -11064,7 +11084,7 @@ const ko: Catalogue = {
     "intro.forever":
         "영구 무료",
     "signIn.title":
-        "GameHub에 오신 것을 환영합니다",
+        "Game9K에 오신 것을 환영합니다",
     "signIn.join":
         "게이밍 커뮤니티에 참여하세요",
     "signIn.google":
@@ -11222,9 +11242,9 @@ const ko: Catalogue = {
     "notFound.text":
         "죄송합니다. 찾으시는 페이지를 찾을 수 없습니다.",
     "roadmap.title":
-        "GameHub 로드맵",
+        "Game9K 로드맵",
     "roadmap.subtitle":
-        "시간순 업데이트로 GameHub Backlog의 발전 과정을 확인하세요. 첫 출시부터 앞으로의 기능까지.",
+        "시간순 업데이트로 Game9K의 발전 과정을 확인하세요. 첫 출시부터 앞으로의 기능까지.",
     "roadmap.statusCompleted":
         "완료",
     "roadmap.statusInProgress":
@@ -11244,25 +11264,25 @@ const ko: Catalogue = {
     "roadmap.fixes":
         "수정",
     "roadmap.contribute":
-        "GameHub 개발에 기여하고 싶으신가요?",
+        "Game9K 개발에 기여하고 싶으신가요?",
     "roadmap.visitGithub":
         "GitHub 저장소 방문하기",
     "about.title":
-        "GameHub 소개",
+        "Game9K 소개",
     "about.subtitle":
         "게임 여정을 정리하고 발견하고 공유하는 최고의 동반자",
     "about.missionTitle":
         "🎯 우리의 사명",
     "about.missionP1":
-        "GameHub Backlog에 오신 것을 환영합니다! 이 자리에 계셔서 기쁩니다. 본질적으로 GameHub Backlog는 계속 늘어나는 비디오 게임 라이브러리를 관리하도록 돕는 백로그 트래커입니다.",
+        "Game9K에 오신 것을 환영합니다! 이 자리에 계셔서 기쁩니다. 본질적으로 Game9K는 계속 늘어나는 비디오 게임 라이브러리를 관리하도록 돕는 백로그 트래커입니다.",
     "about.missionP2":
-        "“언젠가 하지” 하며 게임 목록을 쌓아두다가 어느새 벅차지는 경험, 잘 압니다. GameHub는 그 과정을 단순하게 만들어 한곳에서 정리하고 우선순위를 정하고 관리할 수 있게 합니다.",
+        "“언젠가 하지” 하며 게임 목록을 쌓아두다가 어느새 벅차지는 경험, 잘 압니다. Game9K는 그 과정을 단순하게 만들어 한곳에서 정리하고 우선순위를 정하고 관리할 수 있게 합니다.",
     "about.communityTitle":
         "🤝 커뮤니티 중심",
     "about.communityP1":
-        "하지만 GameHub Backlog는 개인용 트래커 그 이상입니다. 플레이어가 플레이어를 위해 만든 커뮤니티 중심 플랫폼입니다.",
+        "하지만 Game9K는 개인용 트래커 그 이상입니다. 플레이어가 플레이어를 위해 만든 커뮤니티 중심 플랫폼입니다.",
     "about.communityP2":
-        "새로운 작품을 찾든, 기존 컬렉션을 분류하든, 친구와 게임 목록을 공유하든 GameHub가 도와드립니다. 우리의 목표는 게이머를 하나로 모으고, 경험을 나누고 새로운 경험을 발견하는 공간을 만드는 것입니다.",
+        "새로운 작품을 찾든, 기존 컬렉션을 분류하든, 친구와 게임 목록을 공유하든 Game9K가 도와드립니다. 우리의 목표는 게이머를 하나로 모으고, 경험을 나누고 새로운 경험을 발견하는 공간을 만드는 것입니다.",
     "about.offerTitle":
         "✨ 제공하는 것",
     "about.offer1Title":
@@ -11284,7 +11304,7 @@ const ko: Catalogue = {
     "about.futureTitle":
         "🚀 앞으로",
     "about.futureP1":
-        "GameHub Backlog를 계속 개선하며 여러분의 피드백을 바탕으로 새 기능을 추가하고 플랫폼을 발전시켜 나가겠습니다. 함께해 주세요.",
+        "Game9K를 계속 개선하며 여러분의 피드백을 바탕으로 새 기능을 추가하고 플랫폼을 발전시켜 나가겠습니다. 함께해 주세요.",
     "about.futureP2":
         "함께 게임 세상을 더 정돈되고 즐거운 곳으로 만들어요. 즐거운 게임 되세요!",
     "about.contactTitle":
@@ -11512,7 +11532,7 @@ const ko: Catalogue = {
     "reviewform.selectRating":
         "평점을 선택해 주세요.",
     "share.text":
-        "GameHub에서 {title}을(를) 확인해 보세요!",
+        "Game9K에서 {title}을(를) 확인해 보세요!",
     "share.twitter":
         "Twitter에 공유",
     "share.facebook":
@@ -12050,9 +12070,9 @@ const ko: Catalogue = {
     "err.reviewsLoadFailed":
         "리뷰를 불러오지 못했습니다. 나중에 다시 시도하세요.",
     "meta.title":
-        "GameHub — 게임 백로그 트래커",
+        "Game9K — 게임 백로그 트래커",
     "meta.description":
-        "GameHub Backlog는 계속 늘어나는 게임 라이브러리를 관리해 줍니다. 플레이함, 플레이 중, 중단, 플레이 예정을 기록하고 구매 전에 가격을 비교하세요.",
+        "Game9K는 계속 늘어나는 게임 라이브러리를 관리해 줍니다. 플레이함, 플레이 중, 중단, 플레이 예정을 기록하고 구매 전에 가격을 비교하세요.",
     "meta.keywordBacklog":
         "게임 백로그",
     "meta.keywordVideoGames":
@@ -12060,11 +12080,13 @@ const ko: Catalogue = {
     "meta.keywordTracker":
         "게임 트래커",
     "a11y.ogImage":
-        "GameHub 로고",
+        "Game9K 로고",
     "confirm":
         "확인",
     "working":
         "처리 중…",
+    "a11y.profileMenu":
+        "프로필 메뉴 열기",
 };
 
 const it: Catalogue = {
@@ -12096,8 +12118,8 @@ const it: Catalogue = {
         "Termini di servizio",
     "footer.privacy":
         "Informativa sulla privacy",
-    "footer.aboutGameHub":
-        "Informazioni su GameHub",
+    "footer.aboutGame9K":
+        "Informazioni su Game9K",
     "footer.roadmap":
         "Roadmap",
     "footer.rights":
@@ -12105,7 +12127,7 @@ const it: Catalogue = {
     "footer.poweredBy":
         "I dati sui giochi sono forniti da",
     "home.title":
-        "GameHub Backlog",
+        "Game9K",
     "home.trending":
         "🔥 Di tendenza ora",
     "home.bestOf2024":
@@ -12157,7 +12179,7 @@ const it: Catalogue = {
     "intro.forever":
         "Per sempre",
     "signIn.title":
-        "Benvenuto su GameHub",
+        "Benvenuto su Game9K",
     "signIn.join":
         "Unisciti alla nostra community di giocatori",
     "signIn.google":
@@ -12315,9 +12337,9 @@ const it: Catalogue = {
     "notFound.text":
         "Spiacenti, non abbiamo trovato la pagina che cerchi.",
     "roadmap.title":
-        "Roadmap di GameHub",
+        "Roadmap di Game9K",
     "roadmap.subtitle":
-        "Segui l'evoluzione di GameHub Backlog attraverso i nostri aggiornamenti cronologici. Dal rilascio iniziale alle funzionalità in arrivo.",
+        "Segui l'evoluzione di Game9K attraverso i nostri aggiornamenti cronologici. Dal rilascio iniziale alle funzionalità in arrivo.",
     "roadmap.statusCompleted":
         "Completato",
     "roadmap.statusInProgress":
@@ -12337,25 +12359,25 @@ const it: Catalogue = {
     "roadmap.fixes":
         "Correzioni",
     "roadmap.contribute":
-        "Vuoi contribuire allo sviluppo di GameHub?",
+        "Vuoi contribuire allo sviluppo di Game9K?",
     "roadmap.visitGithub":
         "Visita il nostro repository GitHub",
     "about.title":
-        "Informazioni su GameHub",
+        "Informazioni su Game9K",
     "about.subtitle":
         "Il compagno definitivo per organizzare, scoprire e condividere il tuo percorso videoludico",
     "about.missionTitle":
         "🎯 La nostra missione",
     "about.missionP1":
-        "Benvenuto in GameHub Backlog! Siamo felici di averti qui. In sostanza, GameHub Backlog è un tracker per i giochi in arretrato, pensato per aiutarti a gestire la tua libreria di videogiochi in continua crescita.",
+        "Benvenuto in Game9K! Siamo felici di averti qui. In sostanza, Game9K è un tracker per i giochi in arretrato, pensato per aiutarti a gestire la tua libreria di videogiochi in continua crescita.",
     "about.missionP2":
-        "Sappiamo quanto sia facile accumulare una lista di giochi che intendi “giocare un giorno” e poi sentirsi sopraffatti. GameHub semplifica il processo, permettendoti di organizzare, dare priorità e gestire i tuoi giochi in un unico posto.",
+        "Sappiamo quanto sia facile accumulare una lista di giochi che intendi “giocare un giorno” e poi sentirsi sopraffatti. Game9K semplifica il processo, permettendoti di organizzare, dare priorità e gestire i tuoi giochi in un unico posto.",
     "about.communityTitle":
         "🤝 Guidato dalla community",
     "about.communityP1":
-        "Ma GameHub Backlog è più di un semplice tracker personale: è una piattaforma guidata dalla community, creata dai giocatori per i giocatori.",
+        "Ma Game9K è più di un semplice tracker personale: è una piattaforma guidata dalla community, creata dai giocatori per i giocatori.",
     "about.communityP2":
-        "Che tu voglia scoprire nuovi titoli, classificare la tua collezione o condividere le tue liste con gli amici, GameHub fa per te. Il nostro obiettivo è unire i giocatori, creando uno spazio in cui condividere le tue esperienze e scoprirne di nuove.",
+        "Che tu voglia scoprire nuovi titoli, classificare la tua collezione o condividere le tue liste con gli amici, Game9K fa per te. Il nostro obiettivo è unire i giocatori, creando uno spazio in cui condividere le tue esperienze e scoprirne di nuove.",
     "about.offerTitle":
         "✨ Cosa offriamo",
     "about.offer1Title":
@@ -12377,7 +12399,7 @@ const it: Catalogue = {
     "about.futureTitle":
         "🚀 Guardando avanti",
     "about.futureP1":
-        "Unisciti a noi in questo viaggio mentre continuiamo a migliorare GameHub Backlog, aggiungendo nuove funzionalità e perfezionando la piattaforma in base ai tuoi feedback.",
+        "Unisciti a noi in questo viaggio mentre continuiamo a migliorare Game9K, aggiungendo nuove funzionalità e perfezionando la piattaforma in base ai tuoi feedback.",
     "about.futureP2":
         "Insieme, rendiamo il mondo dei videogiochi più ordinato e divertente. Buon gaming!",
     "about.contactTitle":
@@ -12605,7 +12627,7 @@ const it: Catalogue = {
     "reviewform.selectRating":
         "Seleziona un voto.",
     "share.text":
-        "Dai un'occhiata a {title} su GameHub!",
+        "Dai un'occhiata a {title} su Game9K!",
     "share.twitter":
         "Condividi su Twitter",
     "share.facebook":
@@ -13143,9 +13165,9 @@ const it: Catalogue = {
     "err.reviewsLoadFailed":
         "Impossibile caricare le recensioni. Riprova più tardi.",
     "meta.title":
-        "GameHub — il tuo gestore di backlog dei giochi",
+        "Game9K — il tuo gestore di backlog dei giochi",
     "meta.description":
-        "GameHub Backlog ti aiuta a tenere traccia della tua libreria di videogiochi in crescita: segna i giochi giocati, in corso, abbandonati o in programma, e confronta i prezzi prima di acquistare.",
+        "Game9K ti aiuta a tenere traccia della tua libreria di videogiochi in crescita: segna i giochi giocati, in corso, abbandonati o in programma, e confronta i prezzi prima di acquistare.",
     "meta.keywordBacklog":
         "backlog dei giochi",
     "meta.keywordVideoGames":
@@ -13153,11 +13175,13 @@ const it: Catalogue = {
     "meta.keywordTracker":
         "gestore di giochi",
     "a11y.ogImage":
-        "Logo di GameHub",
+        "Logo di Game9K",
     "confirm":
         "Conferma",
     "working":
         "Elaborazione…",
+    "a11y.profileMenu":
+        "Apri il menu del profilo",
 };
 
 export type TranslationKey = keyof typeof vi;

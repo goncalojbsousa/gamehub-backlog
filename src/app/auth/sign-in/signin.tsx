@@ -43,7 +43,7 @@ export const SignInPage: React.FC = () => {
                                         {/* Logo and Title */}
                                         <div className="flex flex-col items-center mb-8">
                                             <div className="mb-4">
-                                                <Logo className="fill-color_icons" width="4em" height="4em" />
+                                                <Logo className="fill-color_icons h-14 w-auto" />
                                             </div>
                                             <h1 className="text-3xl font-bold text-color_text mb-2">
                                                 {t('signIn.title')}

@@ -16,7 +16,7 @@ import { OG_LOCALES } from "@/src/constants/ogLocales";
 const inter = Inter({ subsets: ["latin"] });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const baseUrl = process.env.NEXTAUTH_URL || "gamehub-project-navy.vercel.app";
+  const baseUrl = process.env.NEXTAUTH_URL || "game9khub.vercel.app";
   const locale = await localeFromCookie();
   const t = translations[locale];
   const title = t["meta.title"];
@@ -25,8 +25,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    keywords: [t["meta.keywordBacklog"], t["meta.keywordVideoGames"], t["meta.keywordTracker"], "GameHub"],
+    keywords: [t["meta.keywordBacklog"], t["meta.keywordVideoGames"], t["meta.keywordTracker"], "Game9K"],
     authors: [{ name: "Gonçalo Sousa" }],
+    // Explicit icon set: the App Router picks up src/app/favicon.ico on its own,
+    // but the home-screen and share surfaces need the 9K tile named here.
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    applicationName: "Game9K",
     // Tell crawlers every language this page exists in
     alternates: {
       languages: Object.fromEntries(locales.map((l) => [l.code, `${baseUrl}/`])),
@@ -34,6 +44,8 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
+      // Share cards otherwise show the host name, not the product
+      siteName: "Game9K",
       // Open Graph wants a region-qualified tag (pt_BR), not a bare language
       locale: OG_LOCALES[locale],
       alternateLocale: locales.filter((l) => l.code !== locale).map((l) => OG_LOCALES[l.code]),
