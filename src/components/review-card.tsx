@@ -59,20 +59,26 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
   // render just because the caller passed a fresh object literal.
   const targetQs = targetQuery(target);
   
-  // Handle private profiles with special cases
-  const isPrivateProfile = !review.user.isProfilePublic;
+  // Review privacy is its own switch (`areReviewsPublic`), separate from the
+  // profile switch: a private profile still lists public reviews under the
+  // author's name, and a public profile can still keep its reviews private.
+  // Older payloads only carried `isProfilePublic`, hence the fallback.
+  const isPrivateReview =
+    review.user.areReviewsPublic !== undefined
+      ? !review.user.areReviewsPublic
+      : !review.user.isProfilePublic;
   const canSeeRealName = isOwnReview || userRole === 'ADMIN';
-  
-  const displayName = (isPrivateProfile && !canSeeRealName)
+
+  const displayName = (isPrivateReview && !canSeeRealName)
     ? t('review.anonymousUser')
     : (review.user.username || review.user.name || t('review.unknownUser'));
-  
-  const userImage = (isPrivateProfile && !canSeeRealName)
-    ? "/placeholder-user.webp" 
+
+  const userImage = (isPrivateReview && !canSeeRealName)
+    ? "/placeholder-user.webp"
     : (review.user.image || "/placeholder-user.webp");
-  
-  const userProfileUrl = (isPrivateProfile && !canSeeRealName)
-    ? "#" 
+
+  const userProfileUrl = (isPrivateReview && !canSeeRealName)
+    ? "#"
     : (review.user.username ? `/user/${review.user.username}` : "#");
 
   const handleDeleteClick = () => {
@@ -232,7 +238,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       <div id={`review-${review.id}`} className="group bg-color_sec rounded-xl p-4 sm:p-6 border border-border_detail shadow-lg hover:shadow-xl transition-all duration-200 hover:border-border_detail_sec">
         <div className="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
           <div className="flex-shrink-0">
-            {(isPrivateProfile && !canSeeRealName) ? (
+            {(isPrivateReview && !canSeeRealName) ? (
               <div className="block">
                 <Image
                   src={userImage}
@@ -269,7 +275,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
           <div className="flex-1 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-0 mb-2">
               <div className="flex-1">
-                {(isPrivateProfile && !canSeeRealName) ? (
+                {(isPrivateReview && !canSeeRealName) ? (
                   <div className="inline-block">
                     <h4 className="font-semibold text-color_text text-base">
                       {displayName}
@@ -278,7 +284,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                           {t('review.you')}
                         </span>
                       )}
-                      {isPrivateProfile && userRole === 'ADMIN' && !isOwnReview && (
+                      {isPrivateReview && userRole === 'ADMIN' && !isOwnReview && (
                         <span className="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
                           {t('review.adminView')}
                         </span>
@@ -294,7 +300,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                           {t('review.you')}
                         </span>
                       )}
-                      {isPrivateProfile && userRole === 'ADMIN' && !isOwnReview && (
+                      {isPrivateReview && userRole === 'ADMIN' && !isOwnReview && (
                         <span className="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
                           {t('review.adminView')}
                         </span>

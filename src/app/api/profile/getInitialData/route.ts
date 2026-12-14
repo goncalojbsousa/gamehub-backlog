@@ -3,6 +3,7 @@ import { PrismaClient } from '@prisma/client';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
 import { getPlayComboGame } from '@/src/data/playcombo-games';
 import { cardImageUrl } from '@/src/data/playcombo';
+import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 const prisma = new PrismaClient();
 
@@ -59,15 +60,18 @@ export async function GET(request: NextRequest) {
     // 3) Fetch paginated user reviews
     const reviewSkip = (reviewPage - 1) * reviewLimit;
 
-    const totalReviews = await prisma.review.count({ where: { userId } });
+    const viewer = await reviewViewer();
+    const reviewWhere = { userId, ...visibleReviewWhere(viewer) };
+
+    const totalReviews = await prisma.review.count({ where: reviewWhere });
 
     const reviews = await prisma.review.findMany({
-      where: { userId },
+      where: reviewWhere,
       orderBy: { [sortBy]: sortOrder },
       skip: reviewSkip,
       take: reviewLimit,
       include: {
-        user: { select: { id: true, name: true, username: true, image: true } },
+        user: { select: { id: true, name: true, username: true, image: true, areReviewsPublic: true } },
       },
     });
 

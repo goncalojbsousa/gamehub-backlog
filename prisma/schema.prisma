@@ -43,6 +43,7 @@ model User {
   username      String?          @unique @db.VarChar(255) // Unique username for profile URLs
   bio           String?          @db.Text // User's biography/description
   isProfilePublic Boolean        @default(true) // Controls profile visibility
+  areReviewsPublic Boolean       @default(true) // Controls whether the user's reviews are public, independent of profile visibility
   steamId       String?          @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
   
   // Relationships

@@ -18,6 +18,8 @@ interface ProfileFormData {
   username: string;
   bio: string;
   isProfilePublic: boolean;
+  /** Reviews on game pages are a separate privacy decision from the profile. */
+  areReviewsPublic: boolean;
 }
 
 export default function ProfileSettings() {
@@ -44,6 +46,7 @@ export default function ProfileSettings() {
     username: '',
     bio: '',
     isProfilePublic: true,
+    areReviewsPublic: true,
   });
 
   // Load user data when session is available
@@ -59,6 +62,7 @@ export default function ProfileSettings() {
               username: userData.username || '',
               bio: userData.bio || '',
               isProfilePublic: userData.isProfilePublic !== undefined ? userData.isProfilePublic : true,
+              areReviewsPublic: userData.areReviewsPublic !== undefined ? userData.areReviewsPublic : true,
             });
             setSteamLinked(!!userData.steamId);
           }
@@ -415,8 +419,11 @@ export default function ProfileSettings() {
                       </div>
                       <button
                         type="button"
+                        role="switch"
+                        aria-checked={formData.isProfilePublic}
+                        aria-label={t('settings.publicProfile')}
                         onClick={() => setFormData(prev => ({ ...prev, isProfilePublic: !prev.isProfilePublic }))}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-color_accent focus:ring-offset-2 ${
+                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-color_accent focus:ring-offset-2 ${
                           formData.isProfilePublic ? 'bg-color_accent' : 'bg-gray-300'
                         }`}
                       >
@@ -473,6 +480,41 @@ export default function ProfileSettings() {
                       </div>
                     </div>
                   )}
+
+                  {/* Review visibility — independent of the profile switch at the
+                      top of this form, because a private profile still leaves the
+                      reviews a person wrote on game pages readable by everyone.
+                      Sits at the bottom of the form, away from the profile fields,
+                      so it reads as its own decision. */}
+                  <div>
+                    <div className="flex items-center justify-between p-4 bg-color_main rounded-lg border border-border_detail">
+                      <div>
+                        <label htmlFor="are-reviews-public" className="text-sm font-semibold text-color_text">
+                          {t('settings.publicReviews')}
+                        </label>
+                        <p className="text-xs text-color_text_sec mt-1">
+                          {t('settings.publicReviewsHelp')}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        id="are-reviews-public"
+                        role="switch"
+                        aria-checked={formData.areReviewsPublic}
+                        aria-label={t('settings.publicReviews')}
+                        onClick={() => setFormData(prev => ({ ...prev, areReviewsPublic: !prev.areReviewsPublic }))}
+                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-color_accent focus:ring-offset-2 ${
+                          formData.areReviewsPublic ? 'bg-color_accent' : 'bg-gray-300'
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200 ${
+                            formData.areReviewsPublic ? 'translate-x-6' : 'translate-x-1'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  </div>
 
                   {/* Submit Button */}
                   <div className="pt-4">

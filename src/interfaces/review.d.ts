@@ -18,6 +18,7 @@ declare interface Review {
     username?: string;     // User's username
     image?: string;        // User's profile image URL
     isProfilePublic?: boolean; // Whether user's profile is public
+    areReviewsPublic?: boolean; // Whether this author's reviews are public
   };
 }
 

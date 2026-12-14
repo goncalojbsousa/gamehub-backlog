@@ -30,6 +30,7 @@ export async function GET() {
         username: true,
         bio: true,
         isProfilePublic: true,
+        areReviewsPublic: true,
         image: true,
         steamId: true,
       }
