@@ -1,7 +1,10 @@
 'use client'
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { SignInButton } from "@/src/components/sign-in-button";
+import { ProfileIcon } from "@/src/components/svg/navigation/profile-icon";
+import { useLanguage } from "@/src/context/languageContext";
 import { NavbarUser } from "@/src/components/navbar/navbar-user";
 import { useUser } from "@/src/context/userContext";
 
@@ -21,6 +24,8 @@ import { useUser } from "@/src/context/userContext";
  */
 export default function NavbarSession() {
     const { username, usernameSlug, userImage, userRole, isAuthenticated } = useUser();
+    const { t } = useLanguage();
+    const router = useRouter();
 
     // Local state to handle client-side authentication synchronization
     const [clientIsAuthenticated, setClientIsAuthenticated] = useState(isAuthenticated);
@@ -40,8 +45,25 @@ export default function NavbarSession() {
         return <NavbarUser userImage={userImage} usernameSlug={usernameSlug} userRole={userRole} />;
     }
 
+    // Below `sm` the wordmark, two pills, the search trigger and a full
+    // "Đăng nhập" label do not fit in 360 px - the bar clipped instead of
+    // wrapping. On phones the control becomes the same icon button as the rest
+    // of the bar, with the label kept for screen readers.
     return (
-        <SignInButton className="text-color_main bg-color_reverse_sec border border-border_detail rounded-lg py-2 px-6 transition-all duration-200 hover:bg-color_reverse hover:shadow-lg hover:-translate-y-0.5 font-medium" />
+        <>
+            <SignInButton className="hidden sm:block text-color_main bg-color_reverse_sec border border-border_detail rounded-lg py-2 px-6 transition-all duration-200 hover:bg-color_reverse hover:shadow-lg hover:-translate-y-0.5 font-medium">
+                {t('nav.signIn')}
+            </SignInButton>
+            <button
+                type="button"
+                onClick={() => router.push("/auth/sign-in")}
+                aria-label={t('nav.signIn')}
+                title={t('nav.signIn')}
+                className="sm:hidden p-2 rounded-full bg-color_main text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
+            >
+                <ProfileIcon className="w-5 h-5 fill-color_icons" />
+            </button>
+        </>
     );
 }
 
@@ -52,5 +74,10 @@ export default function NavbarSession() {
  * arrives, and `aria-hidden` because there is nothing to announce yet.
  */
 export function NavbarSessionFallback() {
-    return <div aria-hidden="true" className="h-9 w-24 animate-pulse rounded-lg bg-color_hover" />;
+    return (
+        <>
+            <div aria-hidden="true" className="hidden sm:block h-9 w-24 animate-pulse rounded-lg bg-color_hover" />
+            <div aria-hidden="true" className="sm:hidden h-9 w-9 animate-pulse rounded-full bg-color_hover" />
+        </>
+    );
 }

@@ -17,7 +17,7 @@ export default function Error({ error, reset }: ErrorProps) {
     const { t } = useLanguage();
 
     return (
-        <div className="transition-colors duration-200 pt-24 relative min-h-screen flex flex-col justify-between">
+        <div className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen flex flex-col justify-between">
             <Navbar />
             <main className='flex flex-col justify-center items-center flex-grow text-color_text'>
                 <h1 className='text-3xl font-bold bg-color_error rounded p-2'>{t('error.title')}</h1>

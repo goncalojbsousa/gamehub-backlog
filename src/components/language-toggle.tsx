@@ -82,7 +82,7 @@ const LanguageToggle: React.FC = () => {
                 <div
                     role="listbox"
                     aria-label={t('nav.language')}
-                    className="absolute right-0 mt-2 w-48 max-h-80 overflow-y-auto rounded-xl border border-border_detail bg-color_sec shadow-xl z-[60] p-1"
+                    className="scrollbar-thin absolute right-0 mt-2 w-48 max-h-80 overflow-y-auto overscroll-contain rounded-xl border border-border_detail bg-color_sec shadow-xl z-[60] p-1"
                 >
                     {locales.map((l) => {
                         const isActive = l.code === locale;

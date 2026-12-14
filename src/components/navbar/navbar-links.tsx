@@ -96,7 +96,7 @@ export const NavbarLinks = () => {
 
             {/* MENU MOBILE */}
             {isMobileMenuOpen && (
-                <div className="md:hidden absolute top-16 left-0 right-0 bg-color_sec shadow-xl border-b border-border_detail z-50" ref={menuRef}>
+                <div className="md:hidden absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50" ref={menuRef}>
                     <div className="container mx-auto px-4 py-4">
                         <div className="flex flex-col gap-2">
                             <Link 

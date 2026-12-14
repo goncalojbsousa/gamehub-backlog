@@ -4,7 +4,7 @@ import { Footer } from '@/src/components/footer';
 
 export default function SecurityTestPage() {
   return (
-    <main className="transition-colors duration-200 pt-24 relative min-h-screen bg-background">
+    <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background">
       <Navbar />
       
       <div className="container mx-auto px-4 lg:px-8 py-8">

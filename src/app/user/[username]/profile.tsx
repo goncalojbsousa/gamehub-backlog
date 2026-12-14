@@ -249,7 +249,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
 
     return (
         <div className="min-h-screen flex flex-col">
-            <main className="transition-colors duration-200 pt-24 relative flex-1 bg-background" style={mainStyle}>
+            <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative flex-1 bg-background" style={mainStyle}>
                 <Navbar />
 
                 {/* Hero Section */}

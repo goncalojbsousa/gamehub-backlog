@@ -16,7 +16,7 @@ export const HomeSkeleton: React.FC = () => {
   };
 
   return (
-    <main className="transition-colors duration-200 pt-24 relative min-h-screen bg-background" style={mainStyle}>
+    <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
       <Navbar />
 
       {/* Hero Section Skeleton */}
