@@ -76,19 +76,19 @@ export function IntroFeatures() {
       icon: <FaChartLine className="text-2xl" />,
       title: t('intro.f2Title'),
       text: t('intro.f2Text'),
-      color: "bg-green-500"
+      color: "bg-green-600"
     },
     {
       icon: <FaSearch className="text-2xl" />,
       title: t('intro.f3Title'),
       text: t('intro.f3Text'),
-      color: "bg-orange-500"
+      color: "bg-orange-600"
     },
     {
       icon: <FaDollarSign className="text-2xl" />,
       title: t('intro.f4Title'),
       text: t('intro.f4Text'),
-      color: "bg-yellow-500"
+      color: "bg-yellow-700"
     },
     {
       icon: <FaUsers className="text-2xl" />,
@@ -132,7 +132,9 @@ export function IntroFeatures() {
       <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           <div className="space-y-2">
-            <div className="text-3xl font-bold text-color_reverse_sec">300K+</div>
+            {/* No Game table exists in the DB (verified round 48) — the only real
+                catalogue is the static arcade module; keep this in sync with it. */}
+            <div className="text-3xl font-bold text-color_reverse_sec">444+</div>
             <div className="text-color_text_sec">{t('intro.gamesInDatabase')}</div>
           </div>
           <div className="space-y-2">

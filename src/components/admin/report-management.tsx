@@ -257,7 +257,7 @@ export const ReportManagement: React.FC = () => {
                   </td>
                   <td className="p-3">
                     <div className="flex gap-2">
-                      <button onClick={() => openStatusModal(r, 'RESOLVED')} className="px-3 py-1 rounded bg-green-600 hover:bg-green-700 text-white text-xs">{t('adm.resolve')}</button>
+                      <button onClick={() => openStatusModal(r, 'RESOLVED')} className="px-3 py-1 rounded bg-green-700 hover:bg-green-800 text-white text-xs">{t('adm.resolve')}</button>
                       <button onClick={() => openStatusModal(r, 'DISMISSED')} className="px-3 py-1 rounded bg-gray-500 hover:bg-gray-600 text-white text-xs">{t('adm.dismiss')}</button>
                     </div>
                   </td>
@@ -322,7 +322,7 @@ export const ReportManagement: React.FC = () => {
             <button
               onClick={submitStatusUpdate}
               disabled={saving}
-              className={`flex-1 px-4 py-2 text-white rounded-lg transition duration-200 font-semibold ${modalAction === 'RESOLVED' ? 'bg-green-600 hover:bg-green-700' : 'bg-gray-600 hover:bg-gray-700'}`}
+              className={`flex-1 px-4 py-2 text-white rounded-lg transition duration-200 font-semibold ${modalAction === 'RESOLVED' ? 'bg-green-700 hover:bg-green-800' : 'bg-gray-600 hover:bg-gray-700'}`}
             >
               {saving ? t('adm.saving') : (modalAction === 'RESOLVED' ? t('adm.resolve') : t('adm.dismiss'))}
             </button>

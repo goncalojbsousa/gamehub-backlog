@@ -462,7 +462,7 @@ export default function GamificationView({
                   so the visitor lands back on this page with the code filled in. */}
               <a
                 href={`/auth/sign-in?callbackUrl=${encodeURIComponent(returnPath)}`}
-                className="mt-4 inline-block rounded-md bg-color_accent px-4 py-2 text-sm font-medium text-white transition-colors hover:opacity-90"
+                className="mt-4 inline-block rounded-md bg-color_accent px-4 py-2 text-sm font-medium text-white dark:text-background transition-colors hover:opacity-90"
               >
                 {t('nav.signIn')}
               </a>
@@ -577,7 +577,7 @@ export default function GamificationView({
                     type="button"
                     onClick={optIn}
                     disabled={busy === 'optin'}
-                    className="mt-4 rounded-md bg-color_accent px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                    className="mt-4 rounded-md bg-color_accent px-4 py-2 text-sm font-medium text-white dark:text-background transition-opacity hover:opacity-90 disabled:opacity-50"
                   >
                     {t('gamif.family.optIn')}
                   </button>
@@ -638,7 +638,7 @@ export default function GamificationView({
                             type="button"
                             onClick={() => createInvite(links.optedIn ? inviteRole : 'PARENT')}
                             disabled={busy === 'invite' || nickname.trim().length === 0 || Boolean(inviteCode)}
-                            className="rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                            className="rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white dark:text-background transition-opacity hover:opacity-90 disabled:opacity-50"
                           >
                             {t('gamif.family.generate')}
                           </button>
@@ -722,7 +722,7 @@ export default function GamificationView({
                           type="button"
                           onClick={acceptInvite}
                           disabled={busy === 'accept' || codeToAccept.trim().length < 4 || nickname.trim().length === 0}
-                          className="mt-3 rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                          className="mt-3 rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white dark:text-background transition-opacity hover:opacity-90 disabled:opacity-50"
                         >
                           {t('gamif.family.accept')}
                         </button>
@@ -857,7 +857,7 @@ export default function GamificationView({
                                       type="button"
                                       onClick={() => loadOverview(link.id)}
                                       disabled={busy === `overview-${link.id}`}
-                                      className="rounded-md bg-color_accent px-3 py-1.5 text-xs font-medium text-white hover:opacity-90 disabled:opacity-50"
+                                      className="rounded-md bg-color_accent px-3 py-1.5 text-xs font-medium text-white dark:text-background hover:opacity-90 disabled:opacity-50"
                                     >
                                       {t('gamif.family.overviewButton')}
                                     </button>
@@ -984,7 +984,7 @@ export default function GamificationView({
                                       type="button"
                                       onClick={() => sendSuggestion(link.id)}
                                       disabled={busy === `suggest-${link.id}` || !suggestGameId || suggestLinkId !== link.id}
-                                      className="rounded-md bg-color_accent px-3 py-1.5 text-xs font-medium text-white hover:opacity-90 disabled:opacity-50"
+                                      className="rounded-md bg-color_accent px-3 py-1.5 text-xs font-medium text-white dark:text-background hover:opacity-90 disabled:opacity-50"
                                     >
                                       {t('gamif.family.suggestButton')}
                                     </button>

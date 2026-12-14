@@ -362,7 +362,7 @@ export default function ProfileSettings() {
                     
                     {usernameValidation && usernameValidation.isValid && usernameAvailable !== null && (
                       <p className={`text-xs mt-1 flex items-center gap-1 ${
-                        usernameAvailable ? 'text-green-600' : 'text-red-600'
+                        usernameAvailable ? 'text-color_success' : 'text-color_error'
                       }`}>
                         {usernameAvailable ? (
                           <>

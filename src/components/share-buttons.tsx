@@ -109,7 +109,7 @@ export const ShareButtons: React.FC<ShareButtonsProps> = ({ title, url, descript
             {/* WhatsApp */}
             <button
                 onClick={() => handleShare('whatsapp')}
-                className="w-8 h-8 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center transition-colors duration-200 hover:scale-110"
+                className="w-8 h-8 bg-green-600 hover:bg-green-700 text-white rounded-full flex items-center justify-center transition-colors duration-200 hover:scale-110"
                 aria-label={t('share.whatsapp')}
             >
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">

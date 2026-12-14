@@ -150,9 +150,9 @@ const vi = {
     "intro.f6Text":
         "Đọc và viết đánh giá để giúp người chơi khác quyết định",
     "intro.gamesInDatabase":
-        "Game trong cơ sở dữ liệu",
+        "Game arcade",
     "intro.priceMonitoring":
-        "Theo dõi giá",
+        "Chơi mọi lúc mọi nơi",
     "intro.free":
         "Miễn phí",
     "intro.forever":
@@ -1727,9 +1727,9 @@ const en: Catalogue = {
     "intro.f6Text":
         "Read and write reviews to help other gamers decide",
     "intro.gamesInDatabase":
-        "Games in Database",
+        "Arcade games",
     "intro.priceMonitoring":
-        "Price Monitoring",
+        "Play anytime, anywhere",
     "intro.free":
         "Free",
     "intro.forever":
@@ -3304,9 +3304,9 @@ const zh: Catalogue = {
     "intro.f6Text":
         "阅读和撰写评测，帮助其他玩家做决定",
     "intro.gamesInDatabase":
-        "数据库中的游戏",
+        "街机游戏",
     "intro.priceMonitoring":
-        "价格监控",
+        "随时随地游玩",
     "intro.free":
         "免费",
     "intro.forever":
@@ -4881,9 +4881,9 @@ const es: Catalogue = {
     "intro.f6Text":
         "Lee y escribe reseñas para ayudar a otros jugadores a decidir",
     "intro.gamesInDatabase":
-        "Juegos en la base de datos",
+        "Juegos de arcade",
     "intro.priceMonitoring":
-        "Seguimiento de precios",
+        "Juega cuando quieras",
     "intro.free":
         "Gratis",
     "intro.forever":
@@ -6458,9 +6458,9 @@ const hi: Catalogue = {
     "intro.f6Text":
         "अन्य गेमर्स को निर्णय लेने में मदद करने के लिए समीक्षाएँ पढ़ें और लिखें",
     "intro.gamesInDatabase":
-        "डेटाबेस में गेम",
+        "आर्केड गेम",
     "intro.priceMonitoring":
-        "कीमत निगरानी",
+        "कभी भी कहीं भी खेलें",
     "intro.free":
         "मुफ़्त",
     "intro.forever":
@@ -8035,9 +8035,9 @@ const ar: Catalogue = {
     "intro.f6Text":
         "اقرأ واكتب التقييمات لمساعدة اللاعبين الآخرين على القرار",
     "intro.gamesInDatabase":
-        "لعبة في قاعدة البيانات",
+        "ألعاب الأركيد",
     "intro.priceMonitoring":
-        "مراقبة الأسعار",
+        "العب في أي وقت وأي مكان",
     "intro.free":
         "مجانًا",
     "intro.forever":
@@ -9612,9 +9612,9 @@ const fr: Catalogue = {
     "intro.f6Text":
         "Lisez et rédigez des critiques pour aider les autres joueurs à choisir",
     "intro.gamesInDatabase":
-        "Jeux dans la base",
+        "Jeux d'arcade",
     "intro.priceMonitoring":
-        "Suivi des prix",
+        "Jouez où que vous soyez",
     "intro.free":
         "Gratuit",
     "intro.forever":
@@ -11189,9 +11189,9 @@ const pt: Catalogue = {
     "intro.f6Text":
         "Leia e escreva análises para ajudar outros jogadores a decidir",
     "intro.gamesInDatabase":
-        "Jogos na base de dados",
+        "Jogos de arcade",
     "intro.priceMonitoring":
-        "Monitorização de preços",
+        "Jogue a qualquer hora",
     "intro.free":
         "Grátis",
     "intro.forever":
@@ -12766,9 +12766,9 @@ const ru: Catalogue = {
     "intro.f6Text":
         "Читайте и пишите обзоры, помогая другим игрокам с выбором",
     "intro.gamesInDatabase":
-        "Игр в базе данных",
+        "Аркадные игры",
     "intro.priceMonitoring":
-        "Отслеживание цен",
+        "Играйте в любое время",
     "intro.free":
         "Бесплатно",
     "intro.forever":
@@ -14343,9 +14343,9 @@ const ja: Catalogue = {
     "intro.f6Text":
         "レビューを読んだり書いたりして、他のプレイヤーの判断を助けよう",
     "intro.gamesInDatabase":
-        "データベース内のゲーム",
+        "アーケードゲーム",
     "intro.priceMonitoring":
-        "価格モニタリング",
+        "いつでもどこでもプレイ",
     "intro.free":
         "無料",
     "intro.forever":
@@ -15920,9 +15920,9 @@ const ko: Catalogue = {
     "intro.f6Text":
         "리뷰를 읽고 작성하여 다른 게이머의 선택을 도우세요",
     "intro.gamesInDatabase":
-        "데이터베이스 내 게임",
+        "아케이드 게임",
     "intro.priceMonitoring":
-        "가격 모니터링",
+        "언제 어디서나 플레이",
     "intro.free":
         "무료",
     "intro.forever":
@@ -17497,9 +17497,9 @@ const it: Catalogue = {
     "intro.f6Text":
         "Leggi e scrivi recensioni per aiutare altri giocatori a scegliere",
     "intro.gamesInDatabase":
-        "Giochi nel database",
+        "Giochi arcade",
     "intro.priceMonitoring":
-        "Monitoraggio prezzi",
+        "Gioca quando e dove vuoi",
     "intro.free":
         "Gratis",
     "intro.forever":

@@ -259,7 +259,7 @@ export const AuditLogs: React.FC = () => {
             }`}
           />
           {filters.adminId && !isValidUUID(filters.adminId) && (
-            <div className="text-red-500 text-xs mt-1">
+            <div className="text-color_error text-xs mt-1">
               {t('adm.invalidUuid')}
             </div>
           )}

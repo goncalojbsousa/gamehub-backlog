@@ -193,7 +193,7 @@ export default function PlayArcade() {
                             aria-pressed={active === 'all'}
                             className={`shrink-0 rounded-lg px-3 py-2 text-sm font-medium border transition-colors ${
                                 active === 'all'
-                                    ? 'bg-color_accent text-white border-color_accent'
+                                    ? 'bg-color_accent text-white dark:text-background border-color_accent'
                                     : 'bg-color_sec text-color_text border-border_detail hover:bg-color_hover'
                             }`}
                         >
@@ -210,7 +210,7 @@ export default function PlayArcade() {
                                     aria-pressed={active === category.id}
                                     className={`shrink-0 rounded-lg px-3 py-2 text-sm font-medium border transition-colors ${
                                         active === category.id
-                                            ? 'bg-color_accent text-white border-color_accent'
+                                            ? 'bg-color_accent text-white dark:text-background border-color_accent'
                                             : 'bg-color_sec text-color_text border-border_detail hover:bg-color_hover'
                                     }`}
                                 >

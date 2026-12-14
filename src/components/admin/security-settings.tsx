@@ -28,42 +28,42 @@ export const SecuritySettings: React.FC = () => {
       title: t('adm.f1Title'),
       description: t('adm.f1Desc'),
       status: t('adm.featureStatus'),
-      statusColor: 'text-green-600',
+      statusColor: 'text-color_success',
       icon: <FiShield />
     },
     {
       title: t('adm.f2Title'),
       description: t('adm.f2Desc'),
       status: t('adm.featureStatus'),
-      statusColor: 'text-green-600',
+      statusColor: 'text-color_success',
       icon: <FiCheckCircle />
     },
     {
       title: t('adm.f3Title'),
       description: t('adm.f3Desc'),
       status: t('adm.featureStatus'),
-      statusColor: 'text-green-600',
+      statusColor: 'text-color_success',
       icon: <FiKey />
     },
     {
       title: t('adm.f4Title'),
       description: t('adm.f4Desc'),
       status: t('adm.featureStatus'),
-      statusColor: 'text-green-600',
+      statusColor: 'text-color_success',
       icon: <FaBan />
     },
     {
       title: t('adm.f5Title'),
       description: t('adm.f5Desc'),
       status: t('adm.featureStatus'),
-      statusColor: 'text-green-600',
+      statusColor: 'text-color_success',
       icon: <FiTrash2 />
     },
     {
       title: t('adm.f6Title'),
       description: t('adm.f6Desc'),
       status: t('adm.featureStatus'),
-      statusColor: 'text-green-600',
+      statusColor: 'text-color_success',
       icon: <FiKey />
     }
   ];
@@ -182,7 +182,7 @@ export const SecuritySettings: React.FC = () => {
                     <code className="text-xs text-color_text_sec">{test.testCode}</code>
                   </div>
                   <p className="text-xs text-color_text_sec">
-                    {t('adm.expected')} <span className="font-medium text-green-600">{test.expected}</span>
+                    {t('adm.expected')} <span className="font-medium text-color_success">{test.expected}</span>
                   </p>
                 </div>
                 {/* Test execution button */}
@@ -206,7 +206,7 @@ export const SecuritySettings: React.FC = () => {
           <div className="space-y-3">
             {/* Regular security audits recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-yellow-500 text-lg"><FiAlertTriangle /></span>
+              <span className="text-yellow-700 text-lg"><FiAlertTriangle /></span>
               <div>
                 <h4 className="font-medium text-color_text">{t('adm.r1Title')}</h4>
                 <p className="text-sm text-color_text_sec">
@@ -228,7 +228,7 @@ export const SecuritySettings: React.FC = () => {
             
             {/* Dependency updates recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-green-500 text-lg"><FiRefreshCw /></span>
+              <span className="text-color_success text-lg"><FiRefreshCw /></span>
               <div>
                 <h4 className="font-medium text-color_text">{t('adm.r3Title')}</h4>
                 <p className="text-sm text-color_text_sec">

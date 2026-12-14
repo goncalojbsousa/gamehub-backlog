@@ -25,7 +25,7 @@ export default function UserNotFound() {
             {/* Main error content */}
             <main className='flex flex-col justify-center items-center flex-grow text-color_text'>
                 {/* Error heading */}
-                <h1 className='text-3xl font-bold bg-color_error rounded p-2'>{t('errors.userNotFoundTitle')}</h1>
+                <h1 className='text-3xl font-bold bg-color_error text-white dark:text-red-950 rounded p-2'>{t('errors.userNotFoundTitle')}</h1>
                 
                 {/* Error description */}
                 <p className='text-lg mb-4 mt-2'>{t('errors.userNotFoundText')}</p>
