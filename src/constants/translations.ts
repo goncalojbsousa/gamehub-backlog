@@ -231,6 +231,8 @@ const vi = {
         "Chế độ chơi",
     "profile.memberSince":
         "Thành viên từ {date}",
+    "profile.allStatuses":
+        "Tất cả",
     "profile.games":
         "Game",
     "profile.reviews":
@@ -1618,6 +1620,8 @@ const en: Catalogue = {
         "Game Modes",
     "profile.memberSince":
         "Member since {date}",
+    "profile.allStatuses":
+        "All",
     "profile.games":
         "Games",
     "profile.reviews":
@@ -3005,6 +3009,8 @@ const zh: Catalogue = {
         "游戏模式",
     "profile.memberSince":
         "加入于 {date}",
+    "profile.allStatuses":
+        "全部",
     "profile.games":
         "游戏",
     "profile.reviews":
@@ -4392,6 +4398,8 @@ const es: Catalogue = {
         "Modos de juego",
     "profile.memberSince":
         "Miembro desde {date}",
+    "profile.allStatuses":
+        "Todos",
     "profile.games":
         "Juegos",
     "profile.reviews":
@@ -5779,6 +5787,8 @@ const hi: Catalogue = {
         "गेम मोड",
     "profile.memberSince":
         "{date} से सदस्य",
+    "profile.allStatuses":
+        "सभी",
     "profile.games":
         "गेम",
     "profile.reviews":
@@ -7166,6 +7176,8 @@ const ar: Catalogue = {
         "أنماط اللعب",
     "profile.memberSince":
         "عضو منذ {date}",
+    "profile.allStatuses":
+        "الكل",
     "profile.games":
         "الألعاب",
     "profile.reviews":
@@ -8553,6 +8565,8 @@ const fr: Catalogue = {
         "Modes de jeu",
     "profile.memberSince":
         "Membre depuis {date}",
+    "profile.allStatuses":
+        "Tout",
     "profile.games":
         "Jeux",
     "profile.reviews":
@@ -9940,6 +9954,8 @@ const pt: Catalogue = {
         "Modos de jogo",
     "profile.memberSince":
         "Membro desde {date}",
+    "profile.allStatuses":
+        "Todos",
     "profile.games":
         "Jogos",
     "profile.reviews":
@@ -11327,6 +11343,8 @@ const ru: Catalogue = {
         "Режимы игры",
     "profile.memberSince":
         "Участник с {date}",
+    "profile.allStatuses":
+        "Все",
     "profile.games":
         "Игры",
     "profile.reviews":
@@ -12714,6 +12732,8 @@ const ja: Catalogue = {
         "ゲームモード",
     "profile.memberSince":
         "{date} からメンバー",
+    "profile.allStatuses":
+        "すべて",
     "profile.games":
         "ゲーム",
     "profile.reviews":
@@ -14101,6 +14121,8 @@ const ko: Catalogue = {
         "게임 모드",
     "profile.memberSince":
         "{date}부터 활동",
+    "profile.allStatuses":
+        "전체",
     "profile.games":
         "게임",
     "profile.reviews":
@@ -15488,6 +15510,8 @@ const it: Catalogue = {
         "Modalità di gioco",
     "profile.memberSince":
         "Membro dal {date}",
+    "profile.allStatuses":
+        "Tutti",
     "profile.games":
         "Giochi",
     "profile.reviews":

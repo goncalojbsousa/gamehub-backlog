@@ -21,6 +21,8 @@ import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
 interface GameCardProps {
     game: Game;           // Game data object containing all game information
     userGameStatus?: UserGameStatus | null; // Optional user game status
+    /** Fired after the server accepted a write, so owning pages can re-count. */
+    onStatusChange?: () => void;
 }
 
 /**
@@ -32,7 +34,7 @@ interface GameCardProps {
  * @param userGameStatus - Optional user game status
  * @returns JSX element representing the game card
  */
-export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
+export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStatusChange }) => {
     const { isAuthenticated } = useUser();
     const { t, locale } = useLanguage();
     const [currentStatus, setCurrentStatus] = useState(userGameStatus?.status || '');
@@ -69,6 +71,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                 
                 if (response.ok) {
                     setCurrentStatus('');
+                    onStatusChange?.();
                 }
             } else {
                 // Update the game status
@@ -85,6 +88,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus }) => {
                 
                 if (response.ok) {
                     setCurrentStatus(statusToSet);
+                    onStatusChange?.();
                 }
             }
         } catch (error) {

@@ -45,11 +45,17 @@ export async function GET(request: Request) {
     try {
         const skip = (page - 1) * limit;
 
+        // 'all' means no status predicate. It has to be handled here as well as
+        // in getInitialData: the profile switches between the two endpoints when
+        // the visitor changes the filter, so a filter one route understands and
+        // the other does not produces a grid that empties on the second click.
+        const statusFilter = status === 'all' ? {} : { status: status! };
+
         // First, check if user has any games with this status
         const totalCount = await prisma.userGameStatus.count({
             where: {
                 userId: userId!,
-                status: status!
+                ...statusFilter,
             },
         });
 
@@ -65,7 +71,7 @@ export async function GET(request: Request) {
         const userGameStatuses = await prisma.userGameStatus.findMany({
             where: {
                 userId: userId!,
-                status: status!
+                ...statusFilter,
             },
             select: {
                 gameId: true,

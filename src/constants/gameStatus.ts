@@ -20,6 +20,10 @@ const STATUS_KEYS: Record<string, TranslationKey> = {
     'Plan to play': 'status.planToPlay',
 };
 
+/** Stored status value -> catalogue key, for callers that already know the status. */
+export const gameStatusKey = (status: string | null | undefined): TranslationKey | null =>
+    status ? STATUS_KEYS[status] ?? null : null;
+
 /**
  * Translate a stored backlog status for display.
  *

@@ -10,6 +10,7 @@ import { useUser } from '@/src/context/userContext';
 import { useLanguage } from '@/src/context/languageContext';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
 import { targetKey } from '@/src/lib/gameTarget';
+import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 
 /**
@@ -35,13 +36,28 @@ const STATUS_OPTIONS = [
  * Everything the *visitor* can do is identical: set a status from the hover
  * overlay, and open the game's own page where reviews live.
  */
-export function PlayComboCard({ game }: { game: PlayComboGame }) {
+export function PlayComboCard({
+    game,
+    /**
+     * Status override for surfaces that already know the row's status - the
+     * profile grid, where the status is part of why the row is on screen and a
+     * missing badge read as "not tracked". Left undefined elsewhere, so the
+     * card keeps resolving it from the context cache on its own.
+     */
+    status,
+    onStatusChange,
+}: {
+    game: PlayComboGame;
+    status?: string;
+    /** Fired after the server accepted a write, so owning pages can re-count. */
+    onStatusChange?: () => void;
+}) {
     const { isAuthenticated } = useUser();
     const { t, locale } = useLanguage();
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
 
     const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([], [game.id]);
-    const currentStatus = gameStatuses[targetKey(target)] ?? '';
+    const currentStatus = status ?? gameStatuses[targetKey(target)] ?? '';
     const [isUpdating, setIsUpdating] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
 
@@ -67,6 +83,7 @@ export function PlayComboCard({ game }: { game: PlayComboGame }) {
             } else {
                 await updateGameStatus(target, newStatus);
             }
+            onStatusChange?.();
         } finally {
             setIsUpdating(false);
             setUpdatingStatus(null);
@@ -126,16 +143,8 @@ export function PlayComboCard({ game }: { game: PlayComboGame }) {
 
                 {/* An already-tracked arcade game says so without needing hover */}
                 {currentStatus ? (
-                    <span className="absolute bottom-2 left-2 rounded-full bg-color_reverse_sec px-2 py-0.5 text-[11px] font-semibold text-color_main shadow">
-                        {t(
-                            currentStatus === 'Played'
-                                ? 'status.played'
-                                : currentStatus === 'Playing'
-                                  ? 'status.playing'
-                                  : currentStatus === 'Dropped'
-                                    ? 'status.dropped'
-                                    : 'status.planToPlay'
-                        )}
+                    <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-color_reverse_sec px-2 py-0.5 text-[11px] font-semibold text-color_main shadow">
+                        {gameStatusLabel(currentStatus, t)}
                     </span>
                 ) : null}
             </div>

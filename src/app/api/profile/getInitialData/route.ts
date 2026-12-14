@@ -35,15 +35,22 @@ export async function GET(request: NextRequest) {
     const statusCounts: Record<string, number> = {};
     statusGroups.forEach(g => { statusCounts[g.status] = g._count.status; });
 
-    // 2) Fetch paginated user games for selected status (only ids/progress/status)
+    // 2) Fetch paginated user games for the selected status (only ids/progress/status)
+    //
+    // 'all' is a real filter value, not a missing one: the profile opens on a
+    // count of *every* tracked game, so the grid behind it has to be able to ask
+    // for every tracked game. Without this the query filtered on the literal
+    // string "all" and returned nothing, i.e. the page showed "Game (6)" above
+    // an empty grid.
     const gameSkip = (gamePage - 1) * gameLimit;
+    const statusFilter = gameStatus === 'all' ? {} : { status: gameStatus };
 
     const totalGamesForStatus = await prisma.userGameStatus.count({
-      where: { userId, status: gameStatus },
+      where: { userId, ...statusFilter },
     });
 
     const userGameStatuses = await prisma.userGameStatus.findMany({
-      where: { userId, status: gameStatus },
+      where: { userId, ...statusFilter },
       select: { gameId: true, playComboId: true, source: true, status: true },
       skip: gameSkip,
       take: gameLimit,
