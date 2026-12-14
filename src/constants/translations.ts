@@ -210,9 +210,9 @@ const vi = {
     "search.applyFilters":
         "Áp dụng bộ lọc",
     "search.noGamesTitle":
-        "Không tìm thấy game",
+        "Chưa thấy kết quả",
     "search.noGamesText":
-        "Không tìm thấy game nào cho “{term}”. Hãy thử điều chỉnh bộ lọc hoặc từ khoá tìm kiếm.",
+        "Chúng tôi vẫn đang tìm “{term}”. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.",
     "search.clear":
         "Xoá tìm kiếm",
     "search.startTitle":
@@ -1593,9 +1593,9 @@ const en: Catalogue = {
     "search.applyFilters":
         "Apply Filters",
     "search.noGamesTitle":
-        "No Games Found",
+        "No results yet",
     "search.noGamesText":
-        "No games found for “{term}”. Try adjusting your filters or search terms.",
+        "We are still looking for “{term}”. Try another keyword, or remove some filters.",
     "search.clear":
         "Clear Search",
     "search.startTitle":
@@ -2976,9 +2976,9 @@ const zh: Catalogue = {
     "search.applyFilters":
         "应用筛选",
     "search.noGamesTitle":
-        "未找到游戏",
+        "暂无结果",
     "search.noGamesText":
-        "未找到“{term}”相关的游戏。请尝试调整筛选条件或搜索关键词。",
+        "我们仍在查找“{term}”。试试其他关键词，或减少筛选条件。",
     "search.clear":
         "清除搜索",
     "search.startTitle":
@@ -4359,9 +4359,9 @@ const es: Catalogue = {
     "search.applyFilters":
         "Aplicar filtros",
     "search.noGamesTitle":
-        "No se encontraron juegos",
+        "Aún sin resultados",
     "search.noGamesText":
-        "No se encontraron juegos para “{term}”. Prueba a ajustar los filtros o los términos de búsqueda.",
+        "Seguimos buscando “{term}”. Prueba otra palabra clave o quita algunos filtros.",
     "search.clear":
         "Borrar búsqueda",
     "search.startTitle":
@@ -5742,9 +5742,9 @@ const hi: Catalogue = {
     "search.applyFilters":
         "फ़िल्टर लागू करें",
     "search.noGamesTitle":
-        "कोई गेम नहीं मिला",
+        "अभी कोई परिणाम नहीं",
     "search.noGamesText":
-        "“{term}” के लिए कोई गेम नहीं मिला। फ़िल्टर या खोज शब्द बदलकर देखें।",
+        "हम अभी भी “{term}” खोज रहे हैं। कोई दूसरा शब्द आज़माएँ या कुछ फ़िल्टर हटाएँ।",
     "search.clear":
         "खोज साफ़ करें",
     "search.startTitle":
@@ -7125,9 +7125,9 @@ const ar: Catalogue = {
     "search.applyFilters":
         "تطبيق عوامل التصفية",
     "search.noGamesTitle":
-        "لم يتم العثور على ألعاب",
+        "لا نتائج حتى الآن",
     "search.noGamesText":
-        "لم يتم العثور على ألعاب عن ”{term}“. جرّب تعديل عوامل التصفية أو كلمات البحث.",
+        "ما زلنا نبحث عن ”{term}“. جرّب كلمة أخرى أو أزل بعض عوامل التصفية.",
     "search.clear":
         "مسح البحث",
     "search.startTitle":
@@ -8508,9 +8508,9 @@ const fr: Catalogue = {
     "search.applyFilters":
         "Appliquer les filtres",
     "search.noGamesTitle":
-        "Aucun jeu trouvé",
+        "Pas encore de résultat",
     "search.noGamesText":
-        "Aucun jeu trouvé pour « {term} ». Essayez de modifier les filtres ou les termes de recherche.",
+        "Nous cherchons toujours « {term} ». Essayez un autre mot-clé ou retirez des filtres.",
     "search.clear":
         "Effacer la recherche",
     "search.startTitle":
@@ -9891,9 +9891,9 @@ const pt: Catalogue = {
     "search.applyFilters":
         "Aplicar filtros",
     "search.noGamesTitle":
-        "Nenhum jogo encontrado",
+        "Ainda sem resultados",
     "search.noGamesText":
-        "Nenhum jogo encontrado para “{term}”. Tente ajustar os filtros ou os termos de pesquisa.",
+        "Ainda estamos buscando “{term}”. Tente outra palavra-chave ou remova alguns filtros.",
     "search.clear":
         "Limpar pesquisa",
     "search.startTitle":
@@ -11274,9 +11274,9 @@ const ru: Catalogue = {
     "search.applyFilters":
         "Применить фильтры",
     "search.noGamesTitle":
-        "Игры не найдены",
+        "Пока без результатов",
     "search.noGamesText":
-        "Не найдено игр по запросу «{term}». Попробуйте изменить фильтры или условия поиска.",
+        "Мы всё ещё ищем «{term}». Попробуйте другое слово или снимите часть фильтров.",
     "search.clear":
         "Очистить поиск",
     "search.startTitle":
@@ -12657,9 +12657,9 @@ const ja: Catalogue = {
     "search.applyFilters":
         "フィルターを適用",
     "search.noGamesTitle":
-        "ゲームが見つかりません",
+        "まだ結果がありません",
     "search.noGamesText":
-        "「{term}」に一致するゲームは見つかりませんでした。フィルターや検索語を変更してみてください。",
+        "「{term}」を引き続き検索しています。別のキーワードを試すか、フィルターを減らしてください。",
     "search.clear":
         "検索をクリア",
     "search.startTitle":
@@ -14040,9 +14040,9 @@ const ko: Catalogue = {
     "search.applyFilters":
         "필터 적용",
     "search.noGamesTitle":
-        "게임을 찾을 수 없습니다",
+        "아직 결과 없음",
     "search.noGamesText":
-        "“{term}”에 해당하는 게임이 없습니다. 필터나 검색어를 조정해 보세요.",
+        "“{term}”을(를) 계속 찾고 있습니다. 다른 검색어를 쓰거나 필터를 줄여 보세요.",
     "search.clear":
         "검색 지우기",
     "search.startTitle":
@@ -15423,9 +15423,9 @@ const it: Catalogue = {
     "search.applyFilters":
         "Applica filtri",
     "search.noGamesTitle":
-        "Nessun gioco trovato",
+        "Ancora nessun risultato",
     "search.noGamesText":
-        "Nessun gioco trovato per “{term}”. Prova a modificare i filtri o i termini di ricerca.",
+        "Stiamo ancora cercando “{term}”. Prova un'altra parola chiave o rimuovi qualche filtro.",
     "search.clear":
         "Cancella ricerca",
     "search.startTitle":
