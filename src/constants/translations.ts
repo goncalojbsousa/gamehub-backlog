@@ -122,7 +122,7 @@ const vi = {
     "intro.subtitle":
         "**Danh sách game \"đáng chơi\"** mà bạn đã sở hữu hoặc dự định sẽ chơi nhưng chưa có thời gian bắt đầu hoặc chưa hoàn thành. Giúp bạn **quản lý thư viện** cá nhân, sắp xếp thứ tự ưu tiên game nào chơi trước, game nào chơi sau để không bị \"ngợp\" hoặc bỏ sót. Thường dùng **trước hoặc trong khi** chơi (theo dõi tiến độ: Chưa chơi, Đang chơi, Đã hoàn thành, Tạm dừng).",
     "intro.joinGamers":
-        "Tham gia cùng hàng nghìn game thủ",
+        "Tham gia cộng đồng game thủ",
     "intro.openBacklog":
         "Mở to-do list của tôi",
     "intro.f1Title":
@@ -138,9 +138,9 @@ const vi = {
     "intro.f3Text":
         "Tìm tựa game yêu thích tiếp theo từ cơ sở dữ liệu phong phú của chúng tôi",
     "intro.f4Title":
-        "So sánh giá",
+        "XP & Gia đình",
     "intro.f4Text":
-        "Nhận ưu đãi tốt nhất và theo dõi lịch sử giá",
+        "Kiếm XP, lên cấp độ và chơi cùng bạn bè trong gia đình chung",
     "intro.f5Title":
         "Kết nối với người chơi",
     "intro.f5Text":
@@ -1699,7 +1699,7 @@ const en: Catalogue = {
     "intro.subtitle":
         "**A to-do list of games \"worth playing\"** you already own or plan to play but have not had time to start or finish. It helps you **manage your personal library** and decide which game comes first and which comes later, so your list never feels overwhelming or gets forgotten. Most useful **before or while** you play (track progress: Not started, Playing, Completed, Paused).",
     "intro.joinGamers":
-        "Join thousands of gamers",
+        "Join the gamer community",
     "intro.openBacklog":
         "Open my to-do list",
     "intro.f1Title":
@@ -1715,9 +1715,9 @@ const en: Catalogue = {
     "intro.f3Text":
         "Find your next favorite game from our extensive database",
     "intro.f4Title":
-        "Compare Prices",
+        "XP & Family",
     "intro.f4Text":
-        "Get the best deals and track price history",
+        "Earn XP, level up, and play together in a shared family",
     "intro.f5Title":
         "Connect with Players",
     "intro.f5Text":
@@ -3276,7 +3276,7 @@ const zh: Catalogue = {
     "intro.subtitle":
         "**「值得玩」的游戏待办清单**：收录你已拥有或打算玩、但还没时间开始或还没通关的游戏。帮你**管理个人游戏库**，安排先玩哪款、后玩哪款，不再感到无从下手，也不会漏掉心仪之作。最常用于**游玩之前或游玩过程中**（跟踪进度：未开始、正在玩、已完成、已暂停）。",
     "intro.joinGamers":
-        "加入数千名玩家",
+        "加入玩家社区",
     "intro.openBacklog":
         "打开我的待办清单",
     "intro.f1Title":
@@ -3292,9 +3292,9 @@ const zh: Catalogue = {
     "intro.f3Text":
         "从我们庞大的数据库中寻找下一款心头好",
     "intro.f4Title":
-        "比较价格",
+        "经验值与家庭",
     "intro.f4Text":
-        "获取最优惠的价格并追踪价格历史",
+        "赚取经验值、升级，和好友在共享家庭中一起玩",
     "intro.f5Title":
         "与其他玩家交流",
     "intro.f5Text":
@@ -4853,7 +4853,7 @@ const es: Catalogue = {
     "intro.subtitle":
         "**Una lista de tareas de juegos \"que valen la pena\"**: los que ya tienes o piensas jugar pero aún no has podido empezar o terminar. Te ayuda a **gestionar tu biblioteca personal** y a decidir qué juego va primero y cuál después, para que la lista no te abrume ni se te escape nada. Se usa sobre todo **antes o durante** el juego (sigue tu progreso: Sin empezar, Jugando, Completado, En pausa).",
     "intro.joinGamers":
-        "Únete a miles de jugadores",
+        "Únete a la comunidad de jugadores",
     "intro.openBacklog":
         "Abrir mi lista de tareas",
     "intro.f1Title":
@@ -4869,9 +4869,9 @@ const es: Catalogue = {
     "intro.f3Text":
         "Encuentra tu próximo juego favorito en nuestra extensa base de datos",
     "intro.f4Title":
-        "Compara precios",
+        "XP y familia",
     "intro.f4Text":
-        "Consigue las mejores ofertas y sigue el historial de precios",
+        "Gana XP, sube de nivel y juega en familia con amigos",
     "intro.f5Title":
         "Conecta con jugadores",
     "intro.f5Text":
@@ -6430,7 +6430,7 @@ const hi: Catalogue = {
     "intro.subtitle":
         "**\"खेलने लायक\" गेम की एक to-do सूची**, जो आपके पास पहले से हैं या जिन्हें आप खेलने की सोच रखते हैं, पर शुरू करने या पूरा करने का समय नहीं मिला। यह आपकी **निजी लाइब्रेरी संभालने** और तय करने में मदद करती है कि कौन-सा गेम पहले खेलें और कौन-सा बाद में, ताकि न अधिक बोझ लगे और न कोई गेम छूटे। आमतौर पर **खेलने से पहले या खेलते समय** उपयोगी (प्रगति ट्रैक करें: शुरू नहीं किया, खेल रहे हैं, पूरा हुआ, रुका हुआ)।",
     "intro.joinGamers":
-        "हज़ारों गेमर्स से जुड़ें",
+        "गेमर समुदाय से जुड़ें",
     "intro.openBacklog":
         "मेरी to-do सूची खोलें",
     "intro.f1Title":
@@ -6446,9 +6446,9 @@ const hi: Catalogue = {
     "intro.f3Text":
         "हमारे विस्तृत डेटाबेस से अपना अगला पसंदीदा गेम खोजें",
     "intro.f4Title":
-        "कीमतों की तुलना करें",
+        "XP और परिवार",
     "intro.f4Text":
-        "सर्वोत्तम डील्स पाएँ और कीमत इतिहास ट्रैक करें",
+        "XP कमाएँ, लेवल बढ़ें और दोस्तों के साथ परिवार में खेलें",
     "intro.f5Title":
         "खिलाड़ियों से जुड़ें",
     "intro.f5Text":
@@ -8007,7 +8007,7 @@ const ar: Catalogue = {
     "intro.subtitle":
         "**قائمة مهام لألعاب \"تستحق اللعب\"** تملكها بالفعل أو تنوي لعبها لكن لم يتسنَّ لك البدء أو الإنهاء بعد. تساعدك على **إدارة مكتبتك الشخصية** وترتيب أيّ لعبة أولًا وأيّها لاحقًا، حتى لا تشعر بالتشتت ولا يفوتك شيء. تكون مفيدة غالبًا **قبل اللعب أو أثناءه** (تابع التقدم: لم تبدأ، ألعبها الآن، مكتملة، متوقفة مؤقتًا).",
     "intro.joinGamers":
-        "انضم إلى آلاف اللاعبين",
+        "انضم إلى مجتمع اللاعبين",
     "intro.openBacklog":
         "افتح قائمة مهامي",
     "intro.f1Title":
@@ -8023,9 +8023,9 @@ const ar: Catalogue = {
     "intro.f3Text":
         "اعثر على لعبتك المفضلة القادمة من قاعدتنا الواسعة",
     "intro.f4Title":
-        "قارن الأسعار",
+        "نقاط XP والعائلة",
     "intro.f4Text":
-        "احصل على أفضل العروض وتابع تاريخ الأسعار",
+        "اجمع نقاط XP وارتقِ بالمستوى والعب مع أصدقائك في عائلة مشتركة",
     "intro.f5Title":
         "تواصل مع اللاعبين",
     "intro.f5Text":
@@ -9584,7 +9584,7 @@ const fr: Catalogue = {
     "intro.subtitle":
         "**Une to-do list de jeux \"qui valent le coup\"**, que vous possédez déjà ou comptez jouer mais que vous n'avez pas encore eu le temps de commencer ou de finir. Elle vous aide à **gérer votre ludothèque personnelle** et à décider quel jeu jouer d'abord et lequel ensuite, pour ne plus être submergé ni rien oublier. Utile surtout **avant ou pendant** le jeu (suivez la progression : Pas commencé, En cours, Terminé, En pause).",
     "intro.joinGamers":
-        "Rejoignez des milliers de joueurs",
+        "Rejoignez la communauté de joueurs",
     "intro.openBacklog":
         "Ouvrir ma to-do list",
     "intro.f1Title":
@@ -9600,9 +9600,9 @@ const fr: Catalogue = {
     "intro.f3Text":
         "Trouvez votre prochain jeu favori dans notre vaste base de données",
     "intro.f4Title":
-        "Comparez les prix",
+        "XP et famille",
     "intro.f4Text":
-        "Obtenez les meilleures offres et suivez l’historique des prix",
+        "Gagnez de l'XP, montez de niveau et jouez ensemble en famille",
     "intro.f5Title":
         "Échangez avec les joueurs",
     "intro.f5Text":
@@ -11161,7 +11161,7 @@ const pt: Catalogue = {
     "intro.subtitle":
         "**Uma lista de tarefas de jogos \"que valem a pena\"**: os que você já possui ou pretende jogar, mas ainda não teve tempo de começar ou terminar. Ajuda a **gerir a sua biblioteca pessoal** e a decidir qual jogo vem primeiro e qual vem depois, para a lista não te sobrecarregar nem deixar nada de fora. Costuma ser usada **antes ou durante** o jogo (acompanhe o progresso: Não iniciado, Jogando, Concluído, Em pausa).",
     "intro.joinGamers":
-        "Junte-se a milhares de jogadores",
+        "Junte-se à comunidade de gamers",
     "intro.openBacklog":
         "Abrir a minha lista de tarefas",
     "intro.f1Title":
@@ -11177,9 +11177,9 @@ const pt: Catalogue = {
     "intro.f3Text":
         "Encontre seu próximo jogo favorito na nossa ampla base de dados",
     "intro.f4Title":
-        "Compare preços",
+        "XP e família",
     "intro.f4Text":
-        "Obtenha as melhores ofertas e acompanhe o histórico de preços",
+        "Ganhe XP, suba de nível e junte-se a amigos numa família partilhada",
     "intro.f5Title":
         "Conecte-se com jogadores",
     "intro.f5Text":
@@ -12738,7 +12738,7 @@ const ru: Catalogue = {
     "intro.subtitle":
         "**Список дел из игр, «в которые стоит сыграть»**: те, что у вас уже есть или которые вы планируете, но ещё не успели начать или пройти. Помогает **вести личную библиотеку** и решать, какую игру пройти первой, а какую — потом, чтобы не растеряться и ничего не упустить. Обычно нужен **до или во время** игры (следите за прогрессом: Не начато, Прохожу, Пройдено, На паузе).",
     "intro.joinGamers":
-        "Присоединяйтесь к тысячам игроков",
+        "Присоединяйтесь к сообществу игроков",
     "intro.openBacklog":
         "Открыть мой список дел",
     "intro.f1Title":
@@ -12754,9 +12754,9 @@ const ru: Catalogue = {
     "intro.f3Text":
         "Найдите следующую любимую игру в нашей обширной базе",
     "intro.f4Title":
-        "Сравнивайте цены",
+        "XP и семья",
     "intro.f4Text":
-        "Получайте лучшие предложения и следите за историей цен",
+        "Зарабатывайте XP, повышайте уровень и играйте вместе с семьёй",
     "intro.f5Title":
         "Общайтесь с игроками",
     "intro.f5Text":
@@ -14315,7 +14315,7 @@ const ja: Catalogue = {
     "intro.subtitle":
         "**「プレイする価値あり」なゲームの to-do リスト**。すでに持っている、またはプレイ予定だけど、まだ始める時間もクリアする時間もないゲームをまとめます。**個人のライブラリを管理**し、どのゲームを先に、どれを後にプレイするかを決められるので、圧倒されたり見落としたりしません。**プレイ前やプレイ中**に使うのがおすすめ（進捗を記録：未着手、プレイ中、クリア済み、一時停止）。",
     "intro.joinGamers":
-        "数千人のゲーマーに参加しましょう",
+        "ゲーマーコミュニティに参加",
     "intro.openBacklog":
         "マイ to-do リストを開く",
     "intro.f1Title":
@@ -14331,9 +14331,9 @@ const ja: Catalogue = {
     "intro.f3Text":
         "充実したデータベースから次に夢中になるゲームを見つけよう",
     "intro.f4Title":
-        "価格を比較",
+        "XPと家族",
     "intro.f4Text":
-        "最安値を手に入れ、価格履歴を追跡",
+        "XPを獲得してレベルアップし、友達と家族で一緒にプレイ",
     "intro.f5Title":
         "プレイヤーとつながる",
     "intro.f5Text":
@@ -15892,7 +15892,7 @@ const ko: Catalogue = {
     "intro.subtitle":
         "**이미 보유하고 있거나 플레이할 예정이지만 아직 시작하거나 끝낼 시간이 없는 \"해 볼 만한\" 게임의 to-do 리스트**입니다. **개인 라이브러리를 관리**하고 어떤 게임을 먼저, 어떤 게임을 나중에 할지 정할 수 있어 부담스럽지 않고 놓치는 게임도 없습니다. 주로 **플레이 전이나 플레이 중**에 사용합니다(진행 상황 추적: 시작 전, 플레이 중, 완료, 일시정지).",
     "intro.joinGamers":
-        "수천 명의 게이머와 함께하세요",
+        "게이머 커뮤니티에 함께하세요",
     "intro.openBacklog":
         "내 to-do 리스트 열기",
     "intro.f1Title":
@@ -15908,9 +15908,9 @@ const ko: Catalogue = {
     "intro.f3Text":
         "방대한 데이터베이스에서 다음 최애 게임을 찾아보세요",
     "intro.f4Title":
-        "가격 비교",
+        "XP와 패밀리",
     "intro.f4Text":
-        "최고의 할인을 받고 가격 기록을 추적하세요",
+        "XP를 얻고 레벨업하며 친구들과 패밀리에서 함께 플레이",
     "intro.f5Title":
         "플레이어와 소통",
     "intro.f5Text":
@@ -17469,7 +17469,7 @@ const it: Catalogue = {
     "intro.subtitle":
         "**Una to-do list di giochi \"che meritano\"**: quelli che possiedi già o che intendi giocare ma non hai ancora avuto tempo di iniziare o finire. Ti aiuta a **gestire la tua libreria personale** e a decidere quale gioco fare prima e quale dopo, per non sentirti sopraffatto e non perdere nulla. Si usa soprattutto **prima o durante** il gioco (monitora i progressi: Non iniziato, In corso, Completato, In pausa).",
     "intro.joinGamers":
-        "Unisciti a migliaia di giocatori",
+        "Unisciti alla community di gamer",
     "intro.openBacklog":
         "Apri la mia to-do list",
     "intro.f1Title":
@@ -17485,9 +17485,9 @@ const it: Catalogue = {
     "intro.f3Text":
         "Trova il tuo prossimo gioco preferito nella nostra ampia banca dati",
     "intro.f4Title":
-        "Confronta i prezzi",
+        "XP e famiglia",
     "intro.f4Text":
-        "Ottieni le migliori offerte e monitora lo storico dei prezzi",
+        "Guadagna XP, sali di livello e gioca insieme agli amici in una famiglia condivisa",
     "intro.f5Title":
         "Connettiti con i giocatori",
     "intro.f5Text":

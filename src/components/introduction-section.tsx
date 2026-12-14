@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaGamepad, FaChartLine, FaSearch, FaDollarSign, FaUsers, FaRocket, FaStar } from 'react-icons/fa';
+import { FaGamepad, FaChartLine, FaSearch, FaTrophy, FaUsers, FaRocket, FaStar } from 'react-icons/fa';
 import { SignInButton } from "@/src/components/sign-in-button";
 import { Logo } from "./svg/logo";
 import { useLanguage } from "@/src/context/languageContext";
@@ -85,7 +85,7 @@ export function IntroFeatures() {
       color: "bg-orange-600"
     },
     {
-      icon: <FaDollarSign className="text-2xl" />,
+      icon: <FaTrophy className="text-2xl" />,
       title: t('intro.f4Title'),
       text: t('intro.f4Text'),
       color: "bg-yellow-700"

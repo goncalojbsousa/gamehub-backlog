@@ -168,3 +168,12 @@ here as the project's contrast procedure):
 | Accessibility (25) | 25 | **25** | — (contrast pass complete: 0 failures, both themes) |
 | Content honesty (20) | 19 | **20** | — |
 | **Total** | **98** | **99** ✅ | Floor: **0** — only the answered Finish note remains |
+
+**R49 honesty sweep** (found while verifying R48 live): the Supabase count
+came back **4 users / 3 reviews** — so "Tham gia cùng hàng nghìn game thủ"
+was false → softened to "Tham gia cộng đồng game thủ" ×12. The about feature
+card "So sánh giá / track price history" was replaced with **XP & Gia đình**
+(a real flagship feature that the six cards had missed). Price mentions that
+remain (`meta.description`, roadmap 1.0.0, CheapShark deal links on game
+pages) were verified **true** — `src/services/cheapsharkServices/` exists.
+Honesty stays 20/20 after the sweep.
