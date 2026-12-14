@@ -3,6 +3,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { getUserReviews, UserReview } from '@/src/lib/getUserReviews';
+import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { cardImageUrl } from '@/src/data/playcombo';
+import { targetKeyOf } from '@/src/lib/gameTarget';
+
+/** Cache/detail key for a review's game, in either catalogue. */
+const reviewKey = (review: UserReview) =>
+    targetKeyOf(review.gameId, (review as UserReview & { playComboId?: string | null }).playComboId);
+
+/** Human-readable fallback when the game could not be resolved. */
+const detailLabel = (review: UserReview) =>
+    (review as UserReview & { playComboId?: string | null }).playComboId ?? review.gameId;
 import { LoadingIcon } from '@/src/components/svg/loading';
 import { RatingStars } from '@/src/components/rating-stars';
 import { getCoverImageUrl } from '@/src/utils/utils';
@@ -17,16 +28,19 @@ const userReviewsCache: Record<string, {
     totalReviews: number;
     sortBy: string;
     sortOrder: 'asc' | 'desc';
-    gameDetails: Record<number, GameDetails>;
+    gameDetails: Record<string, GameDetails>;
 }> = {};
 
 interface GameDetails {
-    id: number;
+    id: number | string;
     name: string;
     cover?: {
         url: string;
     };
     slug?: string;
+    /** Set for arcade rows: where the game lives and how to render its art. */
+    href?: string;
+    image?: string;
 }
 
 interface UserReviewsProps {
@@ -40,7 +54,7 @@ interface UserReviewsProps {
         hasNextPage: boolean;
         hasPreviousPage: boolean;
     };
-    initialGameDetailsById?: Record<number, GameDetails>;
+    initialGameDetailsById?: Record<string, GameDetails>;
     initialPage?: number;
     initialSortBy?: string;
     initialSortOrder?: 'asc' | 'desc';
@@ -58,7 +72,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
 }) => {
     const { t, locale } = useLanguage();
     const [reviews, setReviews] = useState<UserReview[]>(initialReviews || []);
-    const [gameDetails, setGameDetails] = useState<Record<number, GameDetails>>(initialGameDetailsById || {});
+    const [gameDetails, setGameDetails] = useState<Record<string, GameDetails>>(initialGameDetailsById || {});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [currentPage, setCurrentPage] = useState(initialPagination?.currentPage || initialPage);
@@ -69,14 +83,49 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
     const didUseInitial = useRef<boolean>(!!initialReviews);
     const lastFetchedRef = useRef<{ page: number; sortBy: string; sortOrder: 'asc' | 'desc' } | null>(null);
 
-    const fetchGameDetails = async (gameIds: number[]) => {
+    /**
+     * Resolves the game behind each review.
+     *
+     * Arcade reviews need no network call at all - the catalogue ships with the
+     * bundle - so they are mapped locally and only the remaining IGDB ids are
+     * batched into one request. Keys are target strings ("igdb:12" /
+     * "play:epicduck"), because the two catalogues do not share an id space.
+     */
+    const fetchGameDetails = async (reviewKeys: string[]) => {
+        const map: Record<string, GameDetails> = {};
+        const igdbIds: number[] = [];
+
+        for (const key of reviewKeys) {
+            if (key.startsWith('play:')) {
+                const slug = key.slice(5);
+                const arcade = getPlayComboGame(slug);
+                if (arcade) {
+                    map[key] = {
+                        id: arcade.id,
+                        name: arcade.title,
+                        image: cardImageUrl(arcade.image, 300),
+                        href: `/play/${arcade.id}`,
+                    };
+                }
+            } else {
+                const id = Number(key.slice(5));
+                if (Number.isInteger(id) && id > 0) igdbIds.push(id);
+            }
+        }
+
+        if (Object.keys(map).length > 0) {
+            setGameDetails(prev => ({ ...prev, ...map }));
+        }
+
+        if (igdbIds.length === 0) return;
+
         try {
             const response = await fetch('/api/game/getGameByIds', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ gameIds }),
+                body: JSON.stringify({ gameIds: igdbIds }),
             });
 
             if (!response.ok) {
@@ -84,10 +133,10 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             }
 
             const games: GameDetails[] = await response.json();
-            const gameDetailsMap: Record<number, GameDetails> = {};
-            
+            const gameDetailsMap: Record<string, GameDetails> = {};
+
             games.forEach(game => {
-                gameDetailsMap[game.id] = game;
+                gameDetailsMap[`igdb:${game.id}`] = game;
             });
 
             setGameDetails(prev => ({ ...prev, ...gameDetailsMap }));
@@ -108,8 +157,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
 
             // Fetch game details for new reviews
             const newGameIds = data.reviews
-                .map(review => review.gameId)
-                .filter(gameId => !gameDetails[gameId]);
+                .map(review => reviewKey(review))
+                .filter(key => !gameDetails[key]);
             
             if (newGameIds.length > 0) {
                 fetchGameDetails(newGameIds);
@@ -129,8 +178,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             setLoading(false);
             // Ensure we have game details for any IDs missing in the initial map
             const missingIds = reviews
-                .map(r => r.gameId)
-                .filter(id => !gameDetails[id]);
+                .map(r => reviewKey(r))
+                .filter(key => !gameDetails[key]);
             if (missingIds.length > 0) {
                 fetchGameDetails(missingIds);
             }
@@ -364,18 +413,28 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                     ))
                 )}
                 
-                {reviews.map((review) => (
+                {reviews.map((review) => {
+                    // One lookup per review, reused for the cover, the link and
+                    // the title, so an arcade review renders from the local
+                    // catalogue and an IGDB review from the fetched details.
+                    const key = reviewKey(review);
+                    const details = gameDetails[key];
+                    const gameHref = details?.href ?? `/game/${details?.slug || review.gameId}`;
+                    return (
                     <div key={review.id} className="bg-gradient-to-br from-color_main to-color_sec rounded-xl p-6 border border-border_detail hover:shadow-lg transition-all duration-200 hover:border-color_reverse_sec group relative overflow-hidden">
                         <div className="relative z-10">
                         <div className="flex flex-col lg:flex-row gap-6">
                             <div className="flex-shrink-0">
-                                <Link href={`/game/${gameDetails[review.gameId]?.slug || review.gameId}`}>
+                                <Link href={gameHref}>
                                     <div className="relative w-24 h-32 rounded-xl overflow-hidden bg-color_hover shadow-lg group-hover:shadow-xl transition-all duration-200 group-hover:scale-105">
                                         {(() => {
-                                            const details = gameDetails[review.gameId];
-                                            const coverPath = details?.cover?.url;
-                                            const computedSrc = coverPath ? getCoverImageUrl(`https://${coverPath}`) : '/url-image.webp';
-                                            const altText = details?.name || `Game ${review.gameId}`;
+                                            // Arcade rows ship their art URL; IGDB rows carry an IGDB cover path.
+                                            const computedSrc = details?.image
+                                                ? details.image
+                                                : details?.cover?.url
+                                                  ? getCoverImageUrl(`https://${details.cover.url}`)
+                                                  : '/url-image.webp';
+                                            const altText = details?.name || `Game ${detailLabel(review)}`;
                                             return (
                                                 <Image
                                                     src={computedSrc}
@@ -399,10 +458,10 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                                     <div className="flex-1">
                                         <Link 
-                                            href={`/game/${gameDetails[review.gameId]?.slug || review.gameId}`}
+                                            href={gameHref}
                                             className="text-xl font-bold text-color_text hover:text-color_reverse_sec transition-colors duration-200"
                                         >
-                                            {gameDetails[review.gameId]?.name || `Game ${review.gameId}`}
+                                            {details?.name || `Game ${detailLabel(review)}`}
                                         </Link>
                                         
                                         <div className="flex items-center gap-4 mt-3">
@@ -447,7 +506,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                         </div>
                         </div>
                     </div>
-                ))}
+                    );
+                })}
             </div>
 
             {/* Pagination */}

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
 import { formatPrice } from "@/src/utils/utils";
+import { targetKey } from '@/src/lib/gameTarget';
 
 interface GameInfoProps {
     game: Game;
@@ -34,7 +35,8 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
     
     // Helper function to render GameCard with status
     const renderGameCard = (game: Game) => {
-        const userGameStatus = gameStatuses[game.id] ? { status: gameStatuses[game.id] } : null;
+        const statusKey = targetKey({ source: 'IGDB', gameId: game.id });
+        const userGameStatus = gameStatuses[statusKey] ? { status: gameStatuses[statusKey] } : null;
         return (
             <GameCard 
                 key={game.id} 

@@ -1,61 +1,163 @@
 'use client'
 
 import Link from 'next/link';
+import { useState } from 'react';
+import { IoGameControllerOutline } from 'react-icons/io5';
+import { CiPlay1 } from 'react-icons/ci';
+import { MdOutlineCancel } from 'react-icons/md';
+import { FaList } from 'react-icons/fa6';
+import { useUser } from '@/src/context/userContext';
 import { useLanguage } from '@/src/context/languageContext';
-import {
-    cardImageUrl,
-    categoryLabel,
-    type PlayComboGame,
-} from '@/src/data/playcombo';
+import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
+import { targetKey } from '@/src/lib/gameTarget';
+import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 
 /**
- * A card for a PlayCombo game.
+ * The four backlog statuses, in the same order and with the same icons as the
+ * IGDB `GameCard`. Kept in one array so the two catalogues cannot drift into
+ * offering different statuses - the whole point of this round is that an arcade
+ * game is tracked exactly like a backlog game.
+ */
+const STATUS_OPTIONS = [
+    { value: 'Played', key: 'status.played', Icon: IoGameControllerOutline, compact: false },
+    { value: 'Playing', key: 'status.playing', Icon: CiPlay1, compact: false },
+    { value: 'Dropped', key: 'status.dropped', Icon: MdOutlineCancel, compact: false },
+    { value: 'Plan to play', key: 'status.planToPlay', Icon: FaList, compact: true },
+] as const;
+
+/**
+ * A PlayCombo arcade card, with the same backlog controls as an IGDB card.
  *
- * Deliberately *not* `GameCard`: that one is bound to IGDB games, shows a backlog
- * status control and links to `/game/[slug]`. These games have no status, no
- * rating and no detail page - mixing the two components is how the two sources
- * would start bleeding into each other.
+ * Two things stay deliberately different from `GameCard`:
+ *  - the data is static (no IGDB lookup), so the card is cheap to render 444 of;
+ *  - the cover is 4:3 like the source catalogue, not 3:4 poster art.
  *
- * The whole card is one link to `/play/[id]`, so the target is one tab stop and
- * screen readers get a single label rather than an image/title/category pile-up.
+ * Everything the *visitor* can do is identical: set a status from the hover
+ * overlay, and open the game's own page where reviews live.
  */
 export function PlayComboCard({ game }: { game: PlayComboGame }) {
+    const { isAuthenticated } = useUser();
     const { t, locale } = useLanguage();
-    const image = cardImageUrl(game.image, 260);
+    const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
+
+    const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([], [game.id]);
+    const currentStatus = gameStatuses[targetKey(target)] ?? '';
+    const [isUpdating, setIsUpdating] = useState(false);
+    const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
+
+    const image = cardImageUrl(game.image, 320);
+    const href = `/play/${game.id}`;
+
+    /**
+     * Clicking the active status clears it, matching the IGDB card: one control
+     * sets and unsets, so there is no separate "remove" affordance to hunt for.
+     */
+    const handleStatusUpdate = async (newStatus: string, event: React.MouseEvent) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (isUpdating || !isAuthenticated) return;
+
+        setIsUpdating(true);
+        setUpdatingStatus(newStatus);
+
+        try {
+            if (currentStatus === newStatus) {
+                await removeGameStatus(target);
+            } else {
+                await updateGameStatus(target, newStatus);
+            }
+        } finally {
+            setIsUpdating(false);
+            setUpdatingStatus(null);
+        }
+    };
 
     return (
-        <Link
-            href={`/play/${game.id}`}
-            className="group block h-full overflow-hidden rounded-xl border border-border_detail bg-color_sec transition-colors hover:bg-color_hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-color_accent focus-visible:ring-offset-2 focus-visible:ring-offset-color_sec"
-        >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-color_hover">
-                {image ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                        src={image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        width={260}
-                        height={195}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+        <div className="group relative block overflow-hidden rounded-xl bg-color_sec shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
+            <div className="relative">
+                {/* Backlog controls: same four statuses, same behaviour as GameCard */}
+                {isAuthenticated && (
+                    <div className="absolute left-2 right-2 top-2 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        <div className="flex justify-center gap-1">
+                            {STATUS_OPTIONS.map(({ value, key, Icon }) => {
+                                const active = currentStatus === value;
+                                return (
+                                    <button
+                                        key={value}
+                                        onClick={(event) => handleStatusUpdate(value, event)}
+                                        disabled={isUpdating}
+                                        aria-pressed={active}
+                                        className={`rounded-lg border-2 p-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text ${
+                                            active
+                                                ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
+                                                : 'border-border_detail bg-color_sec text-color_text hover:border-color_reverse_sec hover:bg-color_hover'
+                                        } ${isUpdating ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
+                                        title={active ? t('status.remove') : `${t('status.set')} ${t(key)}`}
+                                    >
+                                        {updatingStatus === value ? (
+                                            <span className="block h-4 w-4 animate-spin rounded-full border-b-2 border-current" />
+                                        ) : (
+                                            <Icon className="h-4 w-4" />
+                                        )}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                )}
+
+                <Link href={href} className="block">
+                    <div className="aspect-[4/3] overflow-hidden">
+                        {image ? (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                                src={image}
+                                alt=""
+                                loading="lazy"
+                                decoding="async"
+                                width={320}
+                                height={240}
+                                className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                            />
+                        ) : null}
+                    </div>
+                </Link>
+
+                {/* An already-tracked arcade game says so without needing hover */}
+                {currentStatus ? (
+                    <span className="absolute bottom-2 left-2 rounded-full bg-color_reverse_sec px-2 py-0.5 text-[11px] font-semibold text-color_main shadow">
+                        {t(
+                            currentStatus === 'Played'
+                                ? 'status.played'
+                                : currentStatus === 'Playing'
+                                  ? 'status.playing'
+                                  : currentStatus === 'Dropped'
+                                    ? 'status.dropped'
+                                    : 'status.planToPlay'
+                        )}
+                    </span>
                 ) : null}
             </div>
+
             <div className="p-3">
-                <h3 className="line-clamp-2 text-sm font-semibold text-color_text">{game.title}</h3>
+                <Link href={href}>
+                    <h3 className="line-clamp-2 text-sm font-semibold text-color_text transition-colors group-hover:text-color_reverse_sec">
+                        {game.title}
+                    </h3>
+                </Link>
                 <p className="mt-1 text-xs text-color_text_sec">{categoryLabel(game.category, t, locale)}</p>
             </div>
-        </Link>
+        </div>
     );
 }
 
 /**
  * States the provenance in one place so a visitor is never left assuming these
- * games are part of their tracked backlog.
+ * games are the same catalogue as the IGDB backlog.
  */
 export function PlayComboSourceBadge() {
-    const { t, locale } = useLanguage();
+    const { t } = useLanguage();
     return (
         <p className="inline-flex items-center gap-2 rounded-full border border-border_detail bg-color_sec px-3 py-1 text-xs font-medium text-color_text_sec">
             <span

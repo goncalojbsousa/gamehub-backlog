@@ -21,6 +21,9 @@ import type { UserReview } from "@/src/lib/getUserReviews";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
 import { GAME_STATUSES, gameStatusLabel } from "@/src/constants/gameStatus";
+import { targetKey } from '@/src/lib/gameTarget';
+import { PlayComboCard } from '@/src/components/play/playcombo-card';
+import type { PlayComboCategoryId } from '@/src/data/playcombo';
 
 interface UserProps {
     userId: string;
@@ -34,10 +37,21 @@ interface UserProps {
     isPrivateProfile?: boolean;
 }
 
+/** The arcade fields the profile grid needs, shaped like IGDB card data. */
+interface PlayComboCardData {
+    id: string;
+    title: string;
+    image: string;
+    category: PlayComboCategoryId;
+    url?: string;
+    description?: string;
+}
+
 interface GameProps {
     id: string | number;
     status: string;
-    gameDetails: Game;
+    gameDetails: Game | null;
+    playComboGame?: PlayComboCardData | null;
 }
 
 export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false }) => {
@@ -80,11 +94,16 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
     const [userGameStats, setUserGameStats] = useState<Record<string, number>>({});
     const [reviewCount, setReviewCount] = useState(0);
 
-    // Get game IDs for status tracking
-    const gameIds = games.map(game => game.gameDetails.id);
-    
-    // Use the optimized game status hook
-    const { gameStatuses } = useGameStatusOptimized(gameIds);
+    // Tracking targets from both catalogues: IGDB ids and arcade slugs. The
+    // profile shows one grid, so both are fetched through the same hook.
+    const gameIds = games
+        .map(game => game.gameDetails?.id)
+        .filter((id): id is number => typeof id === 'number');
+    const playComboIds = games
+        .map(game => game.playComboGame?.id)
+        .filter((id): id is string => typeof id === 'string');
+
+    const { gameStatuses } = useGameStatusOptimized(gameIds, playComboIds);
 
     // Prefetched reviews and game details to avoid extra IGDB call on tab switch
     const [initialReviews, setInitialReviews] = useState<UserReview[] | null>(null);
@@ -202,8 +221,12 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         }
     };
 
+    // The grid carries both catalogues, so the search and the labels have to
+    // read whichever payload the row actually has.
+    const gameTitle = (game: GameProps) =>
+        game.playComboGame?.title ?? game.gameDetails?.name ?? '';
     const filteredGames = games.filter(game =>
-        game.gameDetails.name.toLowerCase().includes(searchTerm.toLowerCase())
+        gameTitle(game).toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     const categories = GAME_STATUSES;
@@ -466,15 +489,36 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 <div className="animate-slide-in-up">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
                                         {filteredGames.map((game, index) => {
+                                            // Arcade rows render with the arcade card; IGDB rows with GameCard.
+                                            if (game.playComboGame) {
+                                                const playTarget = {
+                                                    source: 'PLAYCOMBO' as const,
+                                                    playComboId: game.playComboGame.id,
+                                                };
+                                                return (
+                                                    <PlayComboCard
+                                                        key={game.playComboGame.id || `play-${index}`}
+                                                        game={{
+                                                            ...game.playComboGame,
+                                                            url: game.playComboGame.url ?? '',
+                                                            description: game.playComboGame.description ?? '',
+                                                        }}
+                                                    />
+                                                );
+                                            }
+
+                                            if (!game.gameDetails) return null;
+
                                             // Use status from context if available, otherwise use the status from the data
-                                            const userGameStatus = gameStatuses[game.gameDetails.id] 
-                                                ? { status: gameStatuses[game.gameDetails.id] } 
+                                            const statusKey = targetKey({ source: 'IGDB', gameId: game.gameDetails.id });
+                                            const userGameStatus = gameStatuses[statusKey]
+                                                ? { status: gameStatuses[statusKey] }
                                                 : { status: game.status };
-                                            
+
                                             return (
-                                                <GameCard 
-                                                    key={game.id || `game-${index}`} 
-                                                    game={game.gameDetails} 
+                                                <GameCard
+                                                    key={game.id || `game-${index}`}
+                                                    game={game.gameDetails}
                                                     userGameStatus={userGameStatus}
                                                 />
                                             );

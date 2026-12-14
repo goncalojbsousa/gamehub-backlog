@@ -397,19 +397,16 @@ const Roadmap = () => {
             ))}
           </div>
 
-          {/* Footer */}
+          {/* Footer. No repository link here: the site is the product, and the
+              code is not something a visitor is being sent off to browse. */}
           <div className="mt-12 text-center">
-            <p className="text-color_text_sec">
-              {t('roadmap.contribute')}{' '}
-              <a 
-                href="https://github.com/xuankhanh1612/game9khub" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-color_text hover:text-color_hover ml-1 underline"
-              >
-                {t('roadmap.visitGithub')}
-              </a>
-            </p>
+            <p className="text-color_text_sec">{t('roadmap.contribute')}</p>
+            <a
+              href="mailto:admin@game9k.com"
+              className="mt-2 inline-block text-color_text underline underline-offset-4 hover:text-color_hover"
+            >
+              admin@game9k.com
+            </a>
           </div>
         </div>
       </div>

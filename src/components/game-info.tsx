@@ -107,7 +107,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                         {hasUserReviews && (
                             <div className="border-t border-border_detail pt-4">
                                 <div className="flex items-center justify-center">
-                                    <GameRatingStars gameId={game.id} />
+                                    <GameRatingStars target={{ source: 'IGDB', gameId: game.id }} />
                                 </div>
                             </div>
                         )}
@@ -120,7 +120,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
                     <h3 className="text-color_text font-semibold mb-4 text-lg">{t('gameinfo.userReviews')}</h3>
                     <div className="flex items-center justify-center">
-                        <GameRatingStars gameId={game.id} />
+                        <GameRatingStars target={{ source: 'IGDB', gameId: game.id }} />
                     </div>
                 </div>
             )}

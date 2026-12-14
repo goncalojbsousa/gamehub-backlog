@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
+import { targetFrom, targetData } from '@/src/lib/gameTarget';
 
 // Initialize Prisma client for database operations
 const prisma = new PrismaClient();
@@ -14,11 +15,16 @@ const prisma = new PrismaClient();
  * Input validation schema for review creation
  * Ensures data integrity and prevents malicious input
  */
-const createReviewSchema = z.object({
-  gameId: z.number().int().positive(), // Must be a positive integer
-  rating: z.number().int().min(1).max(5), // Rating must be between 1-5
-  content: z.string().max(2000, "Review content cannot exceed 2000 characters").optional() // Optional review text
-});
+const createReviewSchema = z
+  .object({
+    gameId: z.number().int().positive().optional(), // IGDB id
+    playComboId: z.string().max(64).optional(), // arcade slug
+    rating: z.number().int().min(1).max(5), // Rating must be between 1-5
+    content: z.string().max(2000, "Review content cannot exceed 2000 characters").optional() // Optional review text
+  })
+  .refine((value) => (value.gameId === undefined) !== (value.playComboId === undefined), {
+    message: 'Exactly one of gameId or playComboId is required',
+  });
 
 /**
  * POST endpoint for creating new game reviews
@@ -39,6 +45,13 @@ export async function POST(request: Request) {
     const body = await request.json();
     const validatedData = createReviewSchema.parse(body);
 
+    // Arcade slugs are validated against the shipped catalogue, so a review can
+    // only ever land on a game the arcade can actually render.
+    const target = targetFrom(validatedData);
+    if (!target) {
+      return NextResponse.json({ error: 'Unknown game', code: ERROR_KEYS.VALIDATION }, { status: 400 });
+    }
+
     // Validate and sanitize review content if provided
     if (validatedData.content) {
       const validation = validateReviewContent(validatedData.content);
@@ -53,15 +66,17 @@ export async function POST(request: Request) {
     }
 
     // Check if user already has a review for this game
-    // Prevents duplicate reviews from the same user
-    const existingReview = await prisma.review.findUnique({
-      where: {
-        userId_gameId: {
-          userId: userId,
-          gameId: validatedData.gameId
-        }
-      }
-    });
+    // Prevents duplicate reviews from the same user. Arcade rows have no
+    // generated composite key, so they are matched with a findFirst on the slug.
+    const existingReview =
+      target.source === 'IGDB'
+        ? await prisma.review.findUnique({
+            where: { userId_gameId: { userId: userId, gameId: target.gameId } },
+          })
+        : await prisma.review.findFirst({
+            where: { userId: userId, playComboId: target.playComboId },
+            select: { id: true },
+          });
 
     if (existingReview) {
       return NextResponse.json({ error: 'User already has a review for this game', code: ERROR_KEYS.REVIEW_EXISTS }, { status: 409 });
@@ -71,7 +86,7 @@ export async function POST(request: Request) {
     const review = await prisma.review.create({
       data: {
         userId: userId,
-        gameId: validatedData.gameId,
+        ...targetData(target),
         rating: validatedData.rating,
         content: validatedData.content
       },

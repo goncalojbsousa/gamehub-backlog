@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
+import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { cardImageUrl } from '@/src/data/playcombo';
 
 const prisma = new PrismaClient();
 
@@ -42,7 +44,7 @@ export async function GET(request: NextRequest) {
 
     const userGameStatuses = await prisma.userGameStatus.findMany({
       where: { userId, status: gameStatus },
-      select: { gameId: true, status: true },
+      select: { gameId: true, playComboId: true, source: true, status: true },
       skip: gameSkip,
       take: gameLimit,
     });
@@ -62,10 +64,11 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    // 4) Build the union of game IDs from both sources
+    // 4) Build the union of *IGDB* game ids. Arcade rows have no IGDB id and are
+    // resolved from the static catalogue instead of a network call.
     const gameIdsSet = new Set<number>();
-    userGameStatuses.forEach(g => gameIdsSet.add(g.gameId));
-    reviews.forEach(r => gameIdsSet.add(r.gameId));
+    userGameStatuses.forEach(g => { if (g.gameId !== null) gameIdsSet.add(g.gameId); });
+    reviews.forEach(r => { if (r.gameId !== null) gameIdsSet.add(r.gameId); });
 
     const gameIds = Array.from(gameIdsSet);
 
@@ -80,11 +83,33 @@ export async function GET(request: NextRequest) {
       detailsById[g.id] = g;
     }
 
-    // 6) Compose response
-    const combinedGames = userGameStatuses.map(s => ({
-      ...s,
-      gameDetails: detailsById[s.gameId] || null,
-    }));
+    // 6) Compose response. Arcade rows carry a `playComboGame` payload shaped
+    // like the fields the profile grid reads, so the client can render them with
+    // the arcade card without a second request.
+    const combinedGames = userGameStatuses.map(s => {
+      if (s.source === 'PLAYCOMBO') {
+        const arcade = s.playComboId ? getPlayComboGame(s.playComboId) : undefined;
+        return {
+          ...s,
+          gameDetails: null,
+          playComboGame: arcade
+            ? {
+                id: arcade.id,
+                title: arcade.title,
+                image: cardImageUrl(arcade.image, 320),
+                category: arcade.category,
+                url: arcade.url,
+                description: arcade.description,
+              }
+            : null,
+        };
+      }
+      return {
+        ...s,
+        gameDetails: s.gameId !== null ? detailsById[s.gameId] || null : null,
+        playComboGame: null,
+      };
+    });
 
     return NextResponse.json({
       statusCounts,

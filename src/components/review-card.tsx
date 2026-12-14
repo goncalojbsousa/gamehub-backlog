@@ -19,11 +19,13 @@ import { useUser } from "@/src/context/userContext";
 import { useLanguage } from "@/src/context/languageContext";
 import { apiErrorMessage } from "@/src/constants/errorCodes";
 import { gameStatusLabel } from "@/src/constants/gameStatus";
+import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
 
 
 interface ReviewCardProps {
   review: Review;
-  gameId: number;
+  /** The reviewed game, in whichever catalogue it lives. */
+  target: GameTarget;
   isOwnReview?: boolean;
   onEdit?: () => void;
   onDelete?: (reviewId?: number) => void;
@@ -32,7 +34,7 @@ interface ReviewCardProps {
 
 export const ReviewCard: React.FC<ReviewCardProps> = ({ 
   review, 
-  gameId,
+  target,
   isOwnReview = false, 
   onEdit, 
   onDelete,
@@ -53,6 +55,9 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
   const [reportError, setReportError] = useState<string | null>(null);
   const [reportSuccess, setReportSuccess] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  // Stable string form of the target: the effect below must not re-run on every
+  // render just because the caller passed a fresh object literal.
+  const targetQs = targetQuery(target);
   
   // Handle private profiles with special cases
   const isPrivateProfile = !review.user.isProfilePublic;
@@ -183,7 +188,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       
       setIsLoadingStatus(true);
       try {
-        const response = await fetch(`/api/game/getGameStatus?userId=${review.user.id}&gameId=${gameId}`);
+        const response = await fetch(`/api/game/getGameStatus?userId=${review.user.id}&${targetQs}`);
         if (response.ok) {
           const status = await response.json();
           setUserGameStatus(status);
@@ -196,7 +201,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
     };
 
     fetchGameStatus();
-  }, [review.user.id, gameId]);
+  }, [review.user.id, targetQs]);
 
   // Function to determine if content should be truncated
   const shouldTruncate = (content: string) => {

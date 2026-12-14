@@ -30,7 +30,9 @@ interface Review {
   isEdited: boolean;             // Whether the review has been edited
   createdAt: string;             // Review creation timestamp
   updatedAt: string;             // Last edit timestamp
-  gameId: number;                // ID of the game being reviewed
+  gameId: number | null;         // IGDB id (null for arcade reviews)
+  playComboId?: string | null;   // Arcade slug (null for IGDB reviews)
+  source?: 'IGDB' | 'PLAYCOMBO'; // Which catalogue the review belongs to
   user: {                        // User who wrote the review
     id: string;                  // User unique identifier
     name: string;                // User's display name
@@ -51,7 +53,7 @@ export const ReviewManagement: React.FC = () => {
   const { t, locale } = useLanguage();
   const { toast, showError, clear } = useToast();
   // Which review is awaiting confirmation. Null when no dialog is open.
-  const [pendingDelete, setPendingDelete] = useState<{ reviewId: number; gameId: number } | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<Review | null>(null);
 
   // State management for reviews data and UI
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -90,9 +92,14 @@ export const ReviewManagement: React.FC = () => {
    * @param reviewId - The ID of the review to delete
    * @param gameId - The ID of the game the review belongs to
    */
-  const handleDeleteReview = async (reviewId: number, gameId: number) => {
+  const handleDeleteReview = async (reviewId: number, review: Review) => {
     try {
-      const response = await fetch(`/api/review/deleteReview?gameId=${gameId}`, {
+      // Admins delete by review id; the target only has to be present for the
+      // non-admin path, but sending it keeps one code path on the server.
+      const query = review.playComboId
+        ? `playComboId=${encodeURIComponent(review.playComboId)}`
+        : `gameId=${review.gameId ?? 0}`;
+      const response = await fetch(`/api/review/deleteReview?${query}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -227,7 +234,15 @@ export const ReviewManagement: React.FC = () => {
                     </div>
                     
                     <p className="text-sm text-color_text_sec">
-                      {t('adm.reviewForGame')} <span className="font-medium">{review.gameId}</span>
+                      {t('adm.reviewForGame')}{' '}
+                      <span className="font-medium">
+                        {review.playComboId ?? review.gameId}
+                      </span>
+                      {review.source === 'PLAYCOMBO' ? (
+                        <span className="ml-2 rounded-full bg-color_accent px-2 py-0.5 text-xs font-semibold text-color_main">
+                          {t('play.nav')}
+                        </span>
+                      ) : null}
                     </p>
                     
                     <p className="text-xs text-color_text_sec">
@@ -258,7 +273,7 @@ export const ReviewManagement: React.FC = () => {
               {/* Action buttons */}
               <div className="flex items-center gap-2 ml-4">
                 <button
-                  onClick={() => setPendingDelete({ reviewId: review.id, gameId: review.gameId })}
+                  onClick={() => setPendingDelete(review)}
                   className="px-3 py-1 text-xs bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
                   title={t('adm.deleteReview')}
                 >
@@ -281,7 +296,7 @@ export const ReviewManagement: React.FC = () => {
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => {
           if (!pendingDelete) return;
-          handleDeleteReview(pendingDelete.reviewId, pendingDelete.gameId);
+          handleDeleteReview(pendingDelete.id, pendingDelete);
           setPendingDelete(null);
         }}
       />

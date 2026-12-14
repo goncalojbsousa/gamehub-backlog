@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
 
 interface GameRatingStarsProps {
-  gameId: number;
+  /** Either catalogue; the query string carries the discriminator. */
+  target: GameTarget;
 }
 
 interface RatingData {
@@ -13,15 +15,18 @@ interface RatingData {
   hasReviews: boolean;
 }
 
-export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
+export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ target }) => {
   const { t } = useLanguage();
   const [ratingData, setRatingData] = useState<RatingData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  // Stable string form: callers pass an object literal, so depending on the
+  // object itself would refetch on every render.
+  const targetQs = targetQuery(target);
 
   useEffect(() => {
     const fetchRating = async () => {
       try {
-        const response = await fetch(`/api/game/getGameRating?gameId=${gameId}`);
+        const response = await fetch(`/api/game/getGameRating?${targetQs}`);
         if (response.ok) {
           const data = await response.json();
           setRatingData(data);
@@ -34,7 +39,7 @@ export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ gameId }) => {
     };
 
     fetchRating();
-  }, [gameId]);
+  }, [targetQs]);
 
   if (isLoading) {
     return (

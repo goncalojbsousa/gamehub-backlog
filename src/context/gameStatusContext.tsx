@@ -1,19 +1,32 @@
 'use client'
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
 import { useUser } from '@/src/context/userContext';
+import { targetKey, type GameTarget } from '@/src/lib/gameTarget';
 
+/**
+ * Statuses are keyed by target ("igdb:1234" / "play:epicduck"), not by a bare
+ * number: the arcade's ids are slugs and the two catalogues do not share an id
+ * space, so a shared number-keyed map could hand one catalogue's status to the
+ * other's card.
+ */
 interface GameStatusMap {
-  [gameId: number]: string;
+  [targetKey: string]: string;
+}
+
+/** Targets to fetch, in the shape the API takes. */
+interface StatusQuery {
+  gameIds?: number[];
+  playComboIds?: string[];
 }
 
 interface GameStatusContextType {
   gameStatuses: GameStatusMap;
-  updateGameStatus: (gameId: number, status: string) => Promise<void>;
-  removeGameStatus: (gameId: number) => Promise<void>;
+  updateGameStatus: (target: GameTarget, status: string) => Promise<void>;
+  removeGameStatus: (target: GameTarget) => Promise<void>;
   isLoading: boolean;
   isUpdating: boolean;
-  fetchGameStatuses: (gameIds: number[]) => Promise<void>;
+  fetchGameStatuses: (query: StatusQuery) => void;
 }
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(undefined);
@@ -35,47 +48,48 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
   const [gameStatuses, setGameStatuses] = useState<GameStatusMap>({});
   const [isLoading, setIsLoading] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
-  const [fetchedGameIds, setFetchedGameIds] = useState<Set<number>>(new Set());
+  const [fetchedTargets, setFetchedTargets] = useState<Set<string>>(new Set());
   const [isInitialized, setIsInitialized] = useState(false);
 
-  // Fetch game statuses for multiple games
-  const fetchGameStatuses = useCallback(async (gameIds: number[]) => {
-    if (!isAuthenticated || gameIds.length === 0) {
-      return;
-    }
+  // Requests are coalesced: the arcade renders hundreds of cards, each asking
+  // about its own game, and one HTTP request per card would be absurd. Calls
+  // land in a pending set and are flushed together on the next tick.
+  const pendingRef = useRef<{ gameIds: Set<number>; playComboIds: Set<string> }>({
+    gameIds: new Set(),
+    playComboIds: new Set(),
+  });
+  const flushTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    // Filter out already fetched game IDs
-    const newGameIds = gameIds.filter(id => !fetchedGameIds.has(id));
-    
-    if (newGameIds.length === 0) {
-      // All requested games are already fetched
-      return;
-    }
+  const flushPending = useCallback(async () => {
+    flushTimerRef.current = null;
+    const pending = pendingRef.current;
+    pendingRef.current = { gameIds: new Set(), playComboIds: new Set() };
+
+    const gameIds = Array.from(pending.gameIds);
+    const playComboIds = Array.from(pending.playComboIds);
+    if (gameIds.length === 0 && playComboIds.length === 0) return;
 
     setIsLoading(true);
     try {
       const response = await fetch('/api/game/getMultipleGameStatus', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ gameIds: newGameIds }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ gameIds, playComboIds }),
       });
 
       if (response.ok) {
         const data = await response.json();
         const newStatuses = data.statusMap || {};
-        
-        // Update state with new statuses
+
         setGameStatuses(prev => ({
           ...prev,
           ...newStatuses
         }));
 
-        // Mark these game IDs as fetched
-        setFetchedGameIds(prev => {
+        setFetchedTargets(prev => {
           const newSet = new Set(prev);
-          newGameIds.forEach(id => newSet.add(id));
+          gameIds.forEach(id => newSet.add(`igdb:${id}`));
+          playComboIds.forEach(id => newSet.add(`play:${id}`));
           return newSet;
         });
       } else {
@@ -86,10 +100,31 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
     } finally {
       setIsLoading(false);
     }
-  }, [isAuthenticated, fetchedGameIds]);
+  }, []);
+
+  // Fetch game statuses for multiple games, from either catalogue
+  const fetchGameStatuses = useCallback((query: StatusQuery) => {
+    if (!isAuthenticated) {
+      return;
+    }
+
+    const { gameIds = [], playComboIds = [] } = query;
+
+    // Skip targets already answered
+    const newGameIds = gameIds.filter(id => !fetchedTargets.has(`igdb:${id}`));
+    const newPlayComboIds = playComboIds.filter(id => !fetchedTargets.has(`play:${id}`));
+    if (newGameIds.length === 0 && newPlayComboIds.length === 0) return;
+
+    newGameIds.forEach(id => pendingRef.current.gameIds.add(id));
+    newPlayComboIds.forEach(id => pendingRef.current.playComboIds.add(id));
+
+    if (flushTimerRef.current === null) {
+      flushTimerRef.current = setTimeout(flushPending, 30);
+    }
+  }, [isAuthenticated, fetchedTargets, flushPending]);
 
   // Update game status
-  const updateGameStatus = useCallback(async (gameId: number, status: string) => {
+  const updateGameStatus = useCallback(async (target: GameTarget, status: string) => {
     if (!isAuthenticated) return;
 
     setIsUpdating(true);
@@ -99,13 +134,13 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ gameId, status }),
+        body: JSON.stringify({ ...target, status }),
       });
 
       if (response.ok) {
         setGameStatuses(prev => ({
           ...prev,
-          [gameId]: status
+          [targetKey(target)]: status
         }));
       }
     } catch (error) {
@@ -116,7 +151,7 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
   }, [isAuthenticated]);
 
   // Remove game status
-  const removeGameStatus = useCallback(async (gameId: number) => {
+  const removeGameStatus = useCallback(async (target: GameTarget) => {
     if (!isAuthenticated) return;
 
     setIsUpdating(true);
@@ -126,13 +161,13 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ gameId }),
+        body: JSON.stringify(target),
       });
 
       if (response.ok) {
         setGameStatuses(prev => {
           const newStatuses = { ...prev };
-          delete newStatuses[gameId];
+          delete newStatuses[targetKey(target)];
           return newStatuses;
         });
       }

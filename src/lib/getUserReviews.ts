@@ -1,7 +1,11 @@
 export interface UserReview {
     id: number;
     userId: string;
-    gameId: number;
+    /** IGDB id; null for an arcade review. */
+    gameId: number | null;
+    /** Arcade slug; null for an IGDB review. */
+    playComboId?: string | null;
+    source?: 'IGDB' | 'PLAYCOMB' | 'PLAYCOMBO';
     rating: number;
     content: string | null;
     isEdited: boolean;

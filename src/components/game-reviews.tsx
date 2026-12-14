@@ -8,11 +8,20 @@ import { useSession } from "next-auth/react";
 import { useLanguage } from "@/src/context/languageContext";
 import { apiErrorMessage } from "@/src/constants/errorCodes";
 
+import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
+
+/**
+ * `target` names the game in either catalogue. The IGDB page passes
+ * `{ source: 'IGDB', gameId }`; the arcade page passes `{ source: 'PLAYCOMBO',
+ * playComboId }`. The query string is built from it once, so every request in
+ * this component addresses the right game without the caller repeating it.
+ */
 interface GameReviewsProps {
-  gameId: number;
+  target: GameTarget;
 }
 
-export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
+export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
+  const targetQueryString = targetQuery(target);
   const { data: session, status } = useSession();
   const { t } = useLanguage();
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -27,7 +36,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
 
   const fetchReviews = useCallback(async () => {
     try {
-      const response = await fetch(`/api/review/getGameReviews?gameId=${gameId}`);
+      const response = await fetch(`/api/review/getGameReviews?${targetQueryString}`);
       if (response.ok) {
         const data = await response.json();
         setReviews(data);
@@ -35,13 +44,13 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
     } catch (error) {
       console.error("Erro ao buscar reviews:", error);
     }
-  }, [gameId]);
+  }, [targetQueryString]);
 
   const fetchUserReview = useCallback(async () => {
     if (!isAuthenticated) return;
 
     try {
-      const response = await fetch(`/api/review/getUserReview?gameId=${gameId}`);
+      const response = await fetch(`/api/review/getUserReview?${targetQueryString}`);
       if (response.ok) {
         const data = await response.json();
         setUserReview(data);
@@ -49,7 +58,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
     } catch (error) {
       console.error("Erro ao buscar review do utilizador:", error);
     }
-  }, [gameId, isAuthenticated]);
+  }, [targetQueryString, isAuthenticated]);
 
   const fetchUserRole = useCallback(async () => {
     if (!isAuthenticated) return;
@@ -77,7 +86,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
     };
 
     loadData();
-  }, [gameId, isAuthenticated, fetchReviews, fetchUserReview, fetchUserRole]);
+  }, [targetQueryString, isAuthenticated, fetchReviews, fetchUserReview, fetchUserRole]);
 
   const handleCreateReview = async (rating: number, content: string) => {
     try {
@@ -87,7 +96,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          gameId,
+          ...target,
           rating,
           content: content.trim() || undefined,
         }),
@@ -116,7 +125,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          gameId,
+          ...target,
           rating,
           content: content.trim() || undefined,
         }),
@@ -148,7 +157,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
       
       if (userRole === 'ADMIN' && reviewId) {
         // Admin needs to pass reviewId in body
-        response = await fetch(`/api/review/deleteReview?gameId=${gameId}`, {
+        response = await fetch(`/api/review/deleteReview?${targetQueryString}`, {
           method: "DELETE",
           headers: {
             'Content-Type': 'application/json',
@@ -157,7 +166,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
         });
       } else {
         // Regular user doesn't need body
-        response = await fetch(`/api/review/deleteReview?gameId=${gameId}`, {
+        response = await fetch(`/api/review/deleteReview?${targetQueryString}`, {
           method: "DELETE",
         });
       }
@@ -281,7 +290,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
       {showForm && (
         <div className="bg-gradient-to-br from-color_sec to-color_main rounded-xl border border-border_detail shadow-lg overflow-hidden">
           <ReviewForm
-            gameId={gameId}
+            gameId={target.source === 'IGDB' ? target.gameId : 0}
             initialRating={userReview?.rating || 0}
             initialContent={userReview?.content || ""}
             onSubmit={isEditing ? handleUpdateReview : handleCreateReview}
@@ -310,7 +319,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ gameId }) => {
             <ReviewCard
               key={review.id}
               review={review}
-              gameId={gameId}
+              target={target}
               isOwnReview={review.userId === userReview?.userId}
               onEdit={review.userId === userReview?.userId ? handleEditReview : undefined}
               onDelete={canDeleteReview(review.userId) ? handleDeleteReview : undefined}

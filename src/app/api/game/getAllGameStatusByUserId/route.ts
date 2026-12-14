@@ -4,6 +4,8 @@ import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { z } from 'zod';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
+import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { cardImageUrl } from '@/src/data/playcombo';
 
 const prisma = new PrismaClient();
 
@@ -67,13 +69,17 @@ export async function GET(request: Request) {
             },
             select: {
                 gameId: true,
+                playComboId: true,
+                source: true,
                 status: true,
             },
             skip: skip,
             take: limit,
         });
 
-        const gameIds = userGameStatuses.map(status => status.gameId);
+        const gameIds = userGameStatuses
+            .map(status => status.gameId)
+            .filter((id): id is number => id !== null);
         
         // Only fetch game details if there are games to fetch
         let gameDetails: any[] = [];
@@ -81,10 +87,28 @@ export async function GET(request: Request) {
             gameDetails = await fetchGameDetailsByIds(gameIds);
         }
 
-        const combinedData = userGameStatuses.map((status) => ({
-            ...status,
-            gameDetails: gameDetails.find((game: any) => game.id === status.gameId) || null,
-        }));
+        const combinedData = userGameStatuses.map((status) => {
+            if (status.source === 'PLAYCOMBO') {
+                const arcade = status.playComboId ? getPlayComboGame(status.playComboId) : undefined;
+                return {
+                    ...status,
+                    gameDetails: null,
+                    playComboGame: arcade
+                        ? {
+                            id: arcade.id,
+                            title: arcade.title,
+                            image: cardImageUrl(arcade.image, 320),
+                            category: arcade.category,
+                        }
+                        : null,
+                };
+            }
+            return {
+                ...status,
+                gameDetails: gameDetails.find((game: any) => game.id === status.gameId) || null,
+                playComboGame: null,
+            };
+        });
 
         return NextResponse.json({
             games: combinedData,

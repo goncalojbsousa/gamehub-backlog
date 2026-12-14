@@ -44,6 +44,11 @@ import type { LocaleCode } from './locales';
  * the category *ids* stay untranslated because they are lookup keys; the visible
  * category names are `play.category.<id>`.
  *
+ * Arcade games are tracked and reviewed exactly like IGDB games, so the review,
+ * status and moderation strings above are reused verbatim on both - there is no
+ * second vocabulary for "the same action on a browser game". Only the strings
+ * that name the *source* are separate (`play.sourceArcade` / `play.sourceIgdb`).
+ *
  * Strings may carry `{placeholder}` tokens; `t(key, params)` in
  * languageContext replaces them at render time.
  *
@@ -321,8 +326,6 @@ const vi = {
         "Sửa lỗi",
     "roadmap.contribute":
         "Muốn đóng góp cho Game9K?",
-    "roadmap.visitGithub":
-        "Ghé kho GitHub của chúng tôi",
     "about.title":
         "Về Game9K",
     "about.subtitle":
@@ -1146,11 +1149,11 @@ const vi = {
     "play.title":
         "Kho game chơi ngay",
     "play.subtitle":
-        "{count} game trình duyệt miễn phí, không cần cài đặt. Đây là nguồn thứ hai — tách riêng khỏi backlog IGDB của bạn.",
+        "{count} game trình duyệt miễn phí, không cần cài đặt. Đây là nguồn thứ hai — bạn vẫn lưu vào backlog và đánh giá như game IGDB.",
     "play.nav":
         "Chơi ngay",
     "play.sourceArcade":
-        "Nguồn: PlayCombo — game nhúng, không lưu vào backlog",
+        "Nguồn: PlayCombo — game nhúng, vẫn lưu backlog và đánh giá được",
     "play.sourceIgdb":
         "Nguồn: IGDB — game bạn theo dõi trong backlog",
     "play.searchPlaceholder":
@@ -1209,6 +1212,10 @@ const vi = {
         "Thu gọn",
     "play.browseAll":
         "Xem toàn bộ {count} game",
+    "play.categoryLabel":
+        "Thể loại",
+    "play.sourceLabel":
+        "Nguồn dữ liệu",
 };
 
 const en: Catalogue = {
@@ -1482,8 +1489,6 @@ const en: Catalogue = {
         "Fixes",
     "roadmap.contribute":
         "Want to contribute to Game9K development?",
-    "roadmap.visitGithub":
-        "Visit our GitHub repository",
     "about.title":
         "About Game9K",
     "about.subtitle":
@@ -2307,11 +2312,11 @@ const en: Catalogue = {
     "play.title":
         "Instant-play arcade",
     "play.subtitle":
-        "{count} free browser games, no install. A second catalogue, kept separate from your IGDB backlog.",
+        "{count} free browser games, no install. A second catalogue — you can still add them to your backlog and review them like any IGDB game.",
     "play.nav":
         "Play",
     "play.sourceArcade":
-        "Source: PlayCombo — embedded games, never saved to your backlog",
+        "Source: PlayCombo — embedded games, tracked and reviewed like any other",
     "play.sourceIgdb":
         "Source: IGDB — games you track in your backlog",
     "play.searchPlaceholder":
@@ -2370,6 +2375,10 @@ const en: Catalogue = {
         "Show less",
     "play.browseAll":
         "Browse all {count} games",
+    "play.categoryLabel":
+        "Category",
+    "play.sourceLabel":
+        "Source",
 };
 
 const zh: Catalogue = {
@@ -2643,8 +2652,6 @@ const zh: Catalogue = {
         "修复",
     "roadmap.contribute":
         "想为 Game9K 的开发做出贡献？",
-    "roadmap.visitGithub":
-        "访问我们的 GitHub 仓库",
     "about.title":
         "关于 Game9K",
     "about.subtitle":
@@ -3468,11 +3475,11 @@ const zh: Catalogue = {
     "play.title":
         "即玩游戏厅",
     "play.subtitle":
-        "{count} 款免费浏览器游戏，无需安装。这是与你的 IGDB 收藏分开的第二个目录。",
+        "{count} 款免费浏览器游戏，无需安装。这是第二个目录——你同样可以把它们加入收藏并评价，就像 IGDB 游戏一样。",
     "play.nav":
         "即玩",
     "play.sourceArcade":
-        "来源：PlayCombo — 内嵌游戏，不会保存到你的收藏",
+        "来源：PlayCombo — 内嵌游戏，同样可以加入收藏并评价",
     "play.sourceIgdb":
         "来源：IGDB — 你在收藏中跟踪的游戏",
     "play.searchPlaceholder":
@@ -3531,6 +3538,10 @@ const zh: Catalogue = {
         "收起",
     "play.browseAll":
         "浏览全部 {count} 款游戏",
+    "play.categoryLabel":
+        "分类",
+    "play.sourceLabel":
+        "来源",
 };
 
 const es: Catalogue = {
@@ -3804,8 +3815,6 @@ const es: Catalogue = {
         "Correcciones",
     "roadmap.contribute":
         "¿Quieres contribuir al desarrollo de Game9K?",
-    "roadmap.visitGithub":
-        "Visita nuestro repositorio de GitHub",
     "about.title":
         "Sobre Game9K",
     "about.subtitle":
@@ -4629,11 +4638,11 @@ const es: Catalogue = {
     "play.title":
         "Arcade para jugar al instante",
     "play.subtitle":
-        "{count} juegos gratuitos de navegador, sin instalar. Un segundo catálogo, separado de tu backlog de IGDB.",
+        "{count} juegos gratuitos de navegador, sin instalar. Un segundo catálogo: también puedes añadirlos a tu backlog y reseñarlos como cualquier juego de IGDB.",
     "play.nav":
         "Jugar",
     "play.sourceArcade":
-        "Fuente: PlayCombo — juegos incrustados, nunca se guardan en tu backlog",
+        "Fuente: PlayCombo — juegos incrustados, también se pueden guardar y reseñar",
     "play.sourceIgdb":
         "Fuente: IGDB — juegos que sigues en tu backlog",
     "play.searchPlaceholder":
@@ -4692,6 +4701,10 @@ const es: Catalogue = {
         "Mostrar menos",
     "play.browseAll":
         "Ver los {count} juegos",
+    "play.categoryLabel":
+        "Categoría",
+    "play.sourceLabel":
+        "Fuente",
 };
 
 const hi: Catalogue = {
@@ -4965,8 +4978,6 @@ const hi: Catalogue = {
         "ठीक किए गए",
     "roadmap.contribute":
         "Game9K के विकास में योगदान देना चाहते हैं?",
-    "roadmap.visitGithub":
-        "हमारा GitHub रिपॉज़िटरी देखें",
     "about.title":
         "Game9K के बारे में",
     "about.subtitle":
@@ -5790,11 +5801,11 @@ const hi: Catalogue = {
     "play.title":
         "तुरंत खेलें आर्केड",
     "play.subtitle":
-        "{count} मुफ़्त ब्राउज़र गेम, इंस्टॉल की ज़रूरत नहीं। यह आपके IGDB बैकलॉग से अलग दूसरा कैटलॉग है।",
+        "{count} मुफ़्त ब्राउज़र गेम, इंस्टॉल की ज़रूरत नहीं। यह दूसरा कैटलॉग है — इन्हें भी आप IGDB गेम की तरह बैकलॉग में जोड़ और समीक्षा कर सकते हैं।",
     "play.nav":
         "खेलें",
     "play.sourceArcade":
-        "स्रोत: PlayCombo — एम्बेडेड गेम, आपके बैकलॉग में कभी नहीं सहेजे जाते",
+        "स्रोत: PlayCombo — एम्बेडेड गेम, इन्हें भी बैकलॉग में जोड़ा और समीक्षा किया जा सकता है",
     "play.sourceIgdb":
         "स्रोत: IGDB — वे गेम जिन्हें आप बैकलॉग में ट्रैक करते हैं",
     "play.searchPlaceholder":
@@ -5853,6 +5864,10 @@ const hi: Catalogue = {
         "कम दिखाएँ",
     "play.browseAll":
         "सभी {count} गेम देखें",
+    "play.categoryLabel":
+        "श्रेणी",
+    "play.sourceLabel":
+        "स्रोत",
 };
 
 const ar: Catalogue = {
@@ -6126,8 +6141,6 @@ const ar: Catalogue = {
         "إصلاحات",
     "roadmap.contribute":
         "تريد المساهمة في تطوير Game9K؟",
-    "roadmap.visitGithub":
-        "زر مستودعنا على GitHub",
     "about.title":
         "حول Game9K",
     "about.subtitle":
@@ -6951,11 +6964,11 @@ const ar: Catalogue = {
     "play.title":
         "أركيد اللعب الفوري",
     "play.subtitle":
-        "{count} لعبة متصفح مجانية بدون تثبيت. هذا كتالوج ثانٍ منفصل عن قائمة ألعابك في IGDB.",
+        "{count} لعبة متصفح مجانية بدون تثبيت. هذا كتالوج ثانٍ — يمكنك أيضًا إضافتها إلى قائمة ألعابك وتقييمها مثل أي لعبة IGDB.",
     "play.nav":
         "العب",
     "play.sourceArcade":
-        "المصدر: PlayCombo — ألعاب مضمّنة لا تُحفظ في قائمة ألعابك",
+        "المصدر: PlayCombo — ألعاب مضمّنة يمكن إضافتها إلى قائمتك وتقييمها أيضًا",
     "play.sourceIgdb":
         "المصدر: IGDB — الألعاب التي تتابعها في قائمة ألعابك",
     "play.searchPlaceholder":
@@ -7014,6 +7027,10 @@ const ar: Catalogue = {
         "عرض أقل",
     "play.browseAll":
         "تصفّح كل الألعاب ({count})",
+    "play.categoryLabel":
+        "الفئة",
+    "play.sourceLabel":
+        "المصدر",
 };
 
 const fr: Catalogue = {
@@ -7287,8 +7304,6 @@ const fr: Catalogue = {
         "Corrections",
     "roadmap.contribute":
         "Vous voulez contribuer au développement de Game9K ?",
-    "roadmap.visitGithub":
-        "Visitez notre dépôt GitHub",
     "about.title":
         "À propos de Game9K",
     "about.subtitle":
@@ -8112,11 +8127,11 @@ const fr: Catalogue = {
     "play.title":
         "Arcade à jouer immédiatement",
     "play.subtitle":
-        "{count} jeux de navigateur gratuits, sans installation. Un second catalogue, séparé de votre backlog IGDB.",
+        "{count} jeux de navigateur gratuits, sans installation. Un second catalogue : vous pouvez aussi les ajouter à votre backlog et les évaluer comme un jeu IGDB.",
     "play.nav":
         "Jouer",
     "play.sourceArcade":
-        "Source : PlayCombo — jeux intégrés, jamais enregistrés dans votre backlog",
+        "Source : PlayCombo — jeux intégrés, eux aussi ajoutables au backlog et évaluables",
     "play.sourceIgdb":
         "Source : IGDB — les jeux que vous suivez dans votre backlog",
     "play.searchPlaceholder":
@@ -8175,6 +8190,10 @@ const fr: Catalogue = {
         "Réduire",
     "play.browseAll":
         "Voir les {count} jeux",
+    "play.categoryLabel":
+        "Catégorie",
+    "play.sourceLabel":
+        "Source",
 };
 
 const pt: Catalogue = {
@@ -8448,8 +8467,6 @@ const pt: Catalogue = {
         "Correções",
     "roadmap.contribute":
         "Quer contribuir com o desenvolvimento do Game9K?",
-    "roadmap.visitGithub":
-        "Visite nosso repositório no GitHub",
     "about.title":
         "Sobre o Game9K",
     "about.subtitle":
@@ -9273,11 +9290,11 @@ const pt: Catalogue = {
     "play.title":
         "Arcade para jogar na hora",
     "play.subtitle":
-        "{count} jogos gratuitos de navegador, sem instalar. Um segundo catálogo, separado do seu backlog do IGDB.",
+        "{count} jogos gratuitos de navegador, sem instalar. Um segundo catálogo: você também pode adicioná-los ao seu backlog e avaliá-los como qualquer jogo do IGDB.",
     "play.nav":
         "Jogar",
     "play.sourceArcade":
-        "Fonte: PlayCombo — jogos incorporados, nunca salvos no seu backlog",
+        "Fonte: PlayCombo — jogos incorporados, também podem ser salvos e avaliados",
     "play.sourceIgdb":
         "Fonte: IGDB — jogos que você acompanha no seu backlog",
     "play.searchPlaceholder":
@@ -9336,6 +9353,10 @@ const pt: Catalogue = {
         "Mostrar menos",
     "play.browseAll":
         "Ver todos os {count} jogos",
+    "play.categoryLabel":
+        "Categoria",
+    "play.sourceLabel":
+        "Fonte",
 };
 
 const ru: Catalogue = {
@@ -9609,8 +9630,6 @@ const ru: Catalogue = {
         "Исправления",
     "roadmap.contribute":
         "Хотите помочь в разработке Game9K?",
-    "roadmap.visitGithub":
-        "Зайдите в наш репозиторий на GitHub",
     "about.title":
         "О Game9K",
     "about.subtitle":
@@ -10434,11 +10453,11 @@ const ru: Catalogue = {
     "play.title":
         "Аркада для мгновенной игры",
     "play.subtitle":
-        "{count} бесплатных браузерных игр без установки. Это второй каталог, отдельный от вашего списка в IGDB.",
+        "{count} бесплатных браузерных игр без установки. Это второй каталог — их тоже можно добавить в свой список и оценить, как любую игру из IGDB.",
     "play.nav":
         "Играть",
     "play.sourceArcade":
-        "Источник: PlayCombo — встроенные игры, они не сохраняются в вашем списке",
+        "Источник: PlayCombo — встроенные игры, их тоже можно добавить в список и оценить",
     "play.sourceIgdb":
         "Источник: IGDB — игры, которые вы ведёте в своём списке",
     "play.searchPlaceholder":
@@ -10497,6 +10516,10 @@ const ru: Catalogue = {
         "Свернуть",
     "play.browseAll":
         "Все {count} игр",
+    "play.categoryLabel":
+        "Категория",
+    "play.sourceLabel":
+        "Источник",
 };
 
 const ja: Catalogue = {
@@ -10770,8 +10793,6 @@ const ja: Catalogue = {
         "修正",
     "roadmap.contribute":
         "Game9K の開発に貢献しませんか？",
-    "roadmap.visitGithub":
-        "GitHub リポジトリを見る",
     "about.title":
         "Game9K について",
     "about.subtitle":
@@ -11595,11 +11616,11 @@ const ja: Catalogue = {
     "play.title":
         "すぐ遊べるアーケード",
     "play.subtitle":
-        "インストール不要の無料ブラウザゲーム {count} 本。IGDB のバックログとは別の、2 つ目のカタログです。",
+        "インストール不要の無料ブラウザゲーム {count} 本。2 つ目のカタログですが、IGDB のゲームと同じようにバックログに追加し、レビューできます。",
     "play.nav":
         "遊ぶ",
     "play.sourceArcade":
-        "提供元：PlayCombo — 埋め込みゲームで、バックログには保存されません",
+        "提供元：PlayCombo — 埋め込みゲームですが、バックログ追加とレビューができます",
     "play.sourceIgdb":
         "提供元：IGDB — バックログで管理しているゲーム",
     "play.searchPlaceholder":
@@ -11658,6 +11679,10 @@ const ja: Catalogue = {
         "折りたたむ",
     "play.browseAll":
         "{count} 本すべてを見る",
+    "play.categoryLabel":
+        "カテゴリー",
+    "play.sourceLabel":
+        "提供元",
 };
 
 const ko: Catalogue = {
@@ -11931,8 +11956,6 @@ const ko: Catalogue = {
         "수정",
     "roadmap.contribute":
         "Game9K 개발에 기여하고 싶으신가요?",
-    "roadmap.visitGithub":
-        "GitHub 저장소 방문하기",
     "about.title":
         "Game9K 소개",
     "about.subtitle":
@@ -12756,11 +12779,11 @@ const ko: Catalogue = {
     "play.title":
         "바로 플레이 아케이드",
     "play.subtitle":
-        "설치 없이 즐기는 무료 브라우저 게임 {count}개. IGDB 백로그와 분리된 두 번째 카탈로그입니다.",
+        "설치 없이 즐기는 무료 브라우저 게임 {count}개. 두 번째 카탈로그이지만 IGDB 게임처럼 백로그에 추가하고 리뷰할 수 있습니다.",
     "play.nav":
         "플레이",
     "play.sourceArcade":
-        "출처: PlayCombo — 임베드 게임이며 백로그에 저장되지 않습니다",
+        "출처: PlayCombo — 임베드 게임이지만 백로그 추가와 리뷰가 가능합니다",
     "play.sourceIgdb":
         "출처: IGDB — 백로그에서 관리하는 게임",
     "play.searchPlaceholder":
@@ -12819,6 +12842,10 @@ const ko: Catalogue = {
         "접기",
     "play.browseAll":
         "게임 {count}개 모두 보기",
+    "play.categoryLabel":
+        "카테고리",
+    "play.sourceLabel":
+        "출처",
 };
 
 const it: Catalogue = {
@@ -13092,8 +13119,6 @@ const it: Catalogue = {
         "Correzioni",
     "roadmap.contribute":
         "Vuoi contribuire allo sviluppo di Game9K?",
-    "roadmap.visitGithub":
-        "Visita il nostro repository GitHub",
     "about.title":
         "Informazioni su Game9K",
     "about.subtitle":
@@ -13917,11 +13942,11 @@ const it: Catalogue = {
     "play.title":
         "Arcade da giocare subito",
     "play.subtitle":
-        "{count} giochi browser gratuiti, senza installazione. Un secondo catalogo, separato dal tuo backlog IGDB.",
+        "{count} giochi browser gratuiti, senza installazione. Un secondo catalogo: puoi comunque aggiungerli al tuo backlog e recensirli come un gioco IGDB.",
     "play.nav":
         "Gioca",
     "play.sourceArcade":
-        "Fonte: PlayCombo — giochi incorporati, mai salvati nel tuo backlog",
+        "Fonte: PlayCombo — giochi incorporati, anche loro aggiungibili al backlog e recensibili",
     "play.sourceIgdb":
         "Fonte: IGDB — giochi che segui nel tuo backlog",
     "play.searchPlaceholder":
@@ -13980,6 +14005,10 @@ const it: Catalogue = {
         "Mostra meno",
     "play.browseAll":
         "Sfoglia tutti i {count} giochi",
+    "play.categoryLabel":
+        "Categoria",
+    "play.sourceLabel":
+        "Fonte",
 };
 
 export type TranslationKey = keyof typeof vi;

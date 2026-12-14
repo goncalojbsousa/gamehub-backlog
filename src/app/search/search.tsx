@@ -12,6 +12,7 @@ import { FiltersIcon } from "@/src/components/svg/filter-icon";
 import { getCoverImageUrl } from "@/src/utils/utils";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
+import { targetKey } from '@/src/lib/gameTarget';
 
 interface SearchPageProps {
     term?: string;
@@ -227,7 +228,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, initialFilt
                                 <div className="animate-slide-in-up">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
                                         {games.map(game => {
-                                            const userGameStatus = gameStatuses[game.id] ? { status: gameStatuses[game.id] } : null;
+                                            const statusKey = targetKey({ source: 'IGDB', gameId: game.id });
+                                            const userGameStatus = gameStatuses[statusKey] ? { status: gameStatuses[statusKey] } : null;
                                             return (
                                                 <GameCard 
                                                     key={game.id} 
