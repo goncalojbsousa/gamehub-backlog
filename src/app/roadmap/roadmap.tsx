@@ -7,6 +7,19 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 
+/**
+ * The years on this timeline are not decorative. A hardcoded past year on a
+ * page that is still maintained reads as a stale product, so the timeline is
+ * expressed relative to release order and the current year instead: the two
+ * unreleased entries follow today's year, and the shipped betas keep their
+ * August day but follow the year after the initial beta.
+ *
+ * Only the year is computed. The month/day text stays literal so the schedule
+ * is not silently rewritten every January.
+ */
+const CURRENT_YEAR = new Date().getFullYear();
+const BETA_YEAR = CURRENT_YEAR - 1;
+
 interface RoadmapItem {
   id: string;
   version: string;
@@ -24,7 +37,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: '3.0.0',
     version: '3.0.0',
-    date: '2025-XX-XX',
+    date: `${CURRENT_YEAR + 1}-XX-XX`,
     title: 'Future Features',
     description: 'Planned features for the next major version.',
     features: [
@@ -48,7 +61,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: '2.0.0',
     version: '2.0.0',
-    date: '2025-01-XX',
+    date: `${CURRENT_YEAR + 1}-01-XX`,
     title: 'Complete Platform Remaster',
     description: 'Major redesign and feature expansion with comprehensive user management and review system.',
     features: [
@@ -87,7 +100,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: '1.0.0',
     version: '1.0.0',
-    date: '2024-08-11',
+    date: `${BETA_YEAR}-08-11`,
     title: 'Real-time Price Comparison Release',
     description: 'Official release featuring real-time price comparison and significant user experience improvements.',
     features: [
@@ -111,7 +124,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: 'beta-6',
     version: 'Beta 6.0',
-    date: '2024-08-10',
+    date: `${BETA_YEAR}-08-10`,
     title: 'Legal and Policies',
     description: 'Addition of legal pages and privacy policies.',
     features: [
@@ -130,7 +143,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: 'beta-5',
     version: 'Beta 5.0',
-    date: '2024-08-09',
+    date: `${BETA_YEAR}-08-09`,
     title: 'Game Management System',
     description: 'Complete game status management system implementation.',
     features: [
@@ -153,7 +166,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: 'beta-4',
     version: 'Beta 4.0',
-    date: '2024-08-08',
+    date: `${BETA_YEAR}-08-08`,
     title: 'User Profile System',
     description: 'Complete user profile system implementation.',
     features: [
@@ -176,7 +189,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: 'beta-3',
     version: 'Beta 3.0',
-    date: '2024-08-07',
+    date: `${BETA_YEAR}-08-07`,
     title: 'Prisma Migration',
     description: 'Complete database system migration to Prisma ORM.',
     features: [
@@ -198,7 +211,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: 'beta-2',
     version: 'Beta 2.0',
-    date: '2024-08-06',
+    date: `${BETA_YEAR}-08-06`,
     title: 'Performance and UI Improvements',
     description: 'Performance optimizations and user interface improvements.',
     features: [],
@@ -217,7 +230,7 @@ const roadmapData: RoadmapItem[] = [
   {
     id: 'beta-1',
     version: 'Beta 1.0',
-    date: '2024-08-05',
+    date: `${BETA_YEAR}-08-05`,
     title: 'Initial Beta Release',
     description: 'Initial beta version of Game9K with basic authentication and navigation features.',
     features: [

@@ -46,12 +46,18 @@ export const NavbarLinks = () => {
     
     return (
         <>
+            {/* The brand mark sits outside the desktop-only row below: this
+                block used to live inside `hidden md:flex`, which is why phones
+                showed no logo at all. */}
+            <Link
+                href="/"
+                aria-label={t('a11y.homeLink')}
+                className="mr-6 flex items-center transition-transform duration-200 hover:scale-105"
+            >
+                <Logo className="fill-color_icons h-9 w-auto shrink-0 sm:h-10" />
+            </Link>
+
             <div className="hidden md:flex items-center gap-8">
-                <Link href="/" aria-label={t('a11y.homeLink')} className="transition-transform duration-200 hover:scale-105">
-                    {/* PlayCombo-style mark: the gradient "9K" tile, square so the
-                        navbar keeps its rhythm instead of widening for the lockup */}
-                    <Logo variant="tile" className="h-9 w-9 shrink-0" />
-                </Link>
 
                 <Link 
                     href="/" 

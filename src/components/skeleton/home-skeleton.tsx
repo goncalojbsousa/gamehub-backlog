@@ -57,7 +57,7 @@ export const HomeSkeleton: React.FC = () => {
           {/* Trending Now Section */}
           <GameSectionSkeleton cardCount={6} />
           
-          {/* Best of 2024 Section */}
+          {/* Best-of-the-year shelf */}
           <GameSectionSkeleton cardCount={6} />
           
           {/* Recently Released Section */}

@@ -13,6 +13,9 @@ import { useLanguage } from "@/src/context/languageContext";
  */
 export const Footer = () => {
     const { t } = useLanguage();
+    // Read from the clock rather than typed: a copyright line is the one place a
+    // stale year is guaranteed to be noticed.
+    const year = new Date().getFullYear();
 
     return (
         <footer className="relative bg-gradient-to-b from-color_sec to-color_main border-t border-border_detail">
@@ -86,7 +89,7 @@ export const Footer = () => {
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                         {/* Copyright notice */}
                         <div className="text-color_text_sec text-sm">
-                            © 2025 Game9K. {t('footer.rights')}
+                            © {year} Game9K. {t('footer.rights')}
                         </div>
 
                         {/* IGDB attribution link */}

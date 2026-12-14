@@ -46,7 +46,8 @@
 
   /* "9K" in the wordmark. Two tones need two values: violet.600 clears AA on the
      zinc-50 page, while the lighter violet.400 is the one that clears it on the
-     stone-900 one. Keep both in sync with the gradient in components/svg/logo. */
+     stone-900 one. Keep both in sync with the gradient in components/svg/logo;
+     the accent group reads this variable inline, so no `fill-…` utility wins. */
   --logo-accent: theme('colors.violet.600');
 
   --gradient-start: rgba(255, 255, 255, 0.6);
