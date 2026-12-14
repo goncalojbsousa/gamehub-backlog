@@ -36,6 +36,13 @@ interface UserProps {
     bio?: string;
     isProfilePublic?: boolean;
     isPrivateProfile?: boolean;
+    /**
+     * DB-only facts already resolved during SSR: the header numbers and the
+     * status chips are painted with them immediately, while the heavy grid
+     * (IGDB details) keeps loading asynchronously after hydration.
+     */
+    initialStatusCounts?: Record<string, number>;
+    initialReviewCount?: number;
 }
 
 /** The arcade fields the profile grid needs, shaped like IGDB card data. */
@@ -55,7 +62,7 @@ interface GameProps {
     playComboGame?: PlayComboCardData | null;
 }
 
-export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false }) => {
+export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false, initialStatusCounts, initialReviewCount }) => {
     const { userRole } = useUser();
     const { t, locale } = useLanguage();
     const [imageError, setImageError] = useState(false);
@@ -100,9 +107,16 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
   // empty library. Track it and offer a retry instead.
   const [loadError, setLoadError] = useState(false);
   const [reloadToken, setReloadToken] = useState(0);
-    const [hasGames, setHasGames] = useState<boolean | null>(null);
-    const [userGameStats, setUserGameStats] = useState<Record<string, number>>({});
-    const [reviewCount, setReviewCount] = useState(0);
+    // Seeded from the SSR props when available: the header counts and chips
+    // are correct in the very first paint; getInitialData confirms them when
+    // the heavy grid payload arrives.
+    const [hasGames, setHasGames] = useState<boolean | null>(
+        () => (initialStatusCounts ? Object.values(initialStatusCounts).some((v) => v > 0) : null)
+    );
+    const [userGameStats, setUserGameStats] = useState<Record<string, number>>(
+        () => initialStatusCounts ?? {}
+    );
+    const [reviewCount, setReviewCount] = useState<number>(() => initialReviewCount ?? 0);
 
     // Tracking targets from both catalogues: IGDB ids and arcade slugs. The
     // profile shows one grid, so both are fetched through the same hook.

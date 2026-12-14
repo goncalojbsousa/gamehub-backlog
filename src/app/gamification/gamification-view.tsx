@@ -14,6 +14,7 @@ import {
   inviteFromSearch,
   normalizeInviteCode,
 } from '@/src/lib/gamification/inviteLink';
+import { EVENT_RULES } from '@/src/lib/gamification/rules';
 
 /**
  * /gamification — the XP/HP page and the family corner.
@@ -177,13 +178,29 @@ function Hearts({ hp, maxHp }: { hp: number; maxHp: number }) {
  */
 const NICKNAME_STORAGE_KEY = 'game9k.familyNickname';
 
-export default function GamificationView({ initialInvite }: { initialInvite?: string }) {
+/**
+ * `initialMe` / `initialLinks` arrive from the page's SSR run of the same
+ * builders the API routes use, so a signed-in visitor's first paint already
+ * carries the data - no post-hydration wait on two API lambdas. The client
+ * still re-validates on the 60 s poll and after every mutation.
+ */
+export default function GamificationView({
+  initialInvite,
+  initialMe = null,
+  initialLinks = null,
+}: {
+  initialInvite?: string;
+  initialMe?: MeSnapshot | null;
+  initialLinks?: LinksPayload | null;
+}) {
   const { t, locale } = useLanguage();
   const { isAuthenticated } = useUser();
 
-  const [me, setMe] = useState<MeSnapshot | null>(null);
-  const [rules, setRules] = useState<RuleRow[]>([]);
-  const [links, setLinks] = useState<LinksPayload | null>(null);
+  const [me, setMe] = useState<MeSnapshot | null>(initialMe);
+  // The rule book is a deploy-time constant - imported, never fetched. One
+  // fewer request on every visit, and the book is correct on first paint.
+  const [rules, setRules] = useState<RuleRow[]>(() => Object.values(EVENT_RULES));
+  const [links, setLinks] = useState<LinksPayload | null>(initialLinks);
   const [loadError, setLoadError] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -208,10 +225,9 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
 
   const loadAll = useCallback(async () => {
     try {
-      const [meRes, linksRes, rulesRes] = await Promise.all([
+      const [meRes, linksRes] = await Promise.all([
         fetch('/api/gamification/me', { credentials: 'same-origin' }),
         fetch('/api/gamification/family/links', { credentials: 'same-origin' }),
-        fetch('/api/gamification/rules'),
       ]);
       if (meRes.ok) setMe(await meRes.json());
       if (linksRes.ok) {
@@ -227,10 +243,6 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
           setInviteExpiresAt(null);
         }
       }
-      if (rulesRes.ok) {
-        const r = await rulesRes.json();
-        setRules(Array.isArray(r.rules) ? r.rules : []);
-      }
       setLoadError(false);
     } catch {
       setLoadError(true);
@@ -239,10 +251,13 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
 
   useEffect(() => {
     if (!isAuthenticated) return;
-    loadAll();
+    // SSR already painted the data when it was passed in; the first network
+    // round trip is only needed when it was not (and always afterwards as
+    // the freshness poll).
+    if (!initialMe || !initialLinks) void loadAll();
     const id = setInterval(loadAll, 60_000);
     return () => clearInterval(id);
-  }, [isAuthenticated, loadAll]);
+  }, [isAuthenticated, loadAll, initialMe, initialLinks]);
 
   // The QR encodes an absolute URL and the sign-in link carries the current
   // query, both of which only the browser knows - read after mount so the

@@ -2,16 +2,8 @@
 
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import {
-    listLinks,
-    listDismissed,
-    listSuggestionsForPlayer,
-    setSharePaused,
-    unlink,
-    getFamilyProfile,
-    getActiveInvite,
-} from '@/src/lib/gamification/family';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { setSharePaused, unlink } from '@/src/lib/gamification/family';
+import { buildLinksPayload } from '@/src/lib/gamification/linksPayload';
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
@@ -27,31 +19,9 @@ export async function GET() {
     if (auth instanceof NextResponse) return auth;
 
     try {
-        const [profile, links, suggestions, dismissed, activeInvite] = await Promise.all([
-            getFamilyProfile(auth.userId),
-            listLinks(auth.userId),
-            listSuggestionsForPlayer(auth.userId),
-            listDismissed(auth.userId),
-            getActiveInvite(auth.userId),
-        ]);
-
-        return NextResponse.json({
-            optedIn: Boolean(profile),
-            epoch: profile?.epoch ?? null,
-            // The issuer's live code, if any: the page re-shows this same
-            // code + QR for the whole 24 h instead of minting a new one.
-            activeInvite,
-            ...links,
-            suggestions: suggestions.map((s) => {
-                const game = s.playComboId ? getPlayComboGame(s.playComboId) : undefined;
-                return {
-                    ...s,
-                    gameTitle: game?.title ?? null,
-                    gameCategory: game?.category ?? null,
-                };
-            }),
-            dismissed,
-        });
+        // Same builder the /gamification page runs during SSR - one shape,
+        // one implementation, two call sites.
+        return NextResponse.json(await buildLinksPayload(auth.userId));
     } catch (error) {
         console.error('Error listing family links:', error);
         return jsonError(500, 'Internal Server Error', ERROR_KEYS.GENERIC);

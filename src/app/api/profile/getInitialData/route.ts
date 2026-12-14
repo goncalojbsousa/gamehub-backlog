@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
 import { getPlayComboGame } from '@/src/data/playcombo-games';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
-
-const prisma = new PrismaClient();
 
 export async function GET(request: NextRequest) {
   try {
@@ -26,56 +24,51 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'User ID is required' }, { status: 400 });
     }
 
-    // 1) Fetch counts for user game statuses (to build sidebar and auto-select category)
-    const statusGroups = await prisma.userGameStatus.groupBy({
-      by: ['status'],
-      where: { userId },
-      _count: { status: true },
-    });
+    // 1) The independent reads run together: viewer (headers + one row), the
+    // status counts, the status total and the page of rows. 'all' is a real
+    // filter value, not a missing one: the profile opens on a count of *every*
+    // tracked game, so the grid behind it has to be able to ask for every
+    // tracked game - without it the query filtered on the literal string "all"
+    // and returned nothing, i.e. the page showed "Game (6)" above an empty grid.
+    // Only the review pair has to wait for the viewer, and only IGDB has to
+    // wait for the ids - that is the one deliberately-last, heavy step.
+    const [viewer, statusGroups, totalGamesForStatus, userGameStatuses] = await Promise.all([
+      reviewViewer(),
+      prisma.userGameStatus.groupBy({
+        by: ['status'],
+        where: { userId },
+        _count: { status: true },
+      }),
+      prisma.userGameStatus.count({
+        where: { userId, ...(gameStatus === 'all' ? {} : { status: gameStatus }) },
+      }),
+      prisma.userGameStatus.findMany({
+        where: { userId, ...(gameStatus === 'all' ? {} : { status: gameStatus }) },
+        select: { gameId: true, playComboId: true, source: true, status: true },
+        skip: (gamePage - 1) * gameLimit,
+        take: gameLimit,
+      }),
+    ]);
 
     const statusCounts: Record<string, number> = {};
     statusGroups.forEach(g => { statusCounts[g.status] = g._count.status; });
 
-    // 2) Fetch paginated user games for the selected status (only ids/progress/status)
-    //
-    // 'all' is a real filter value, not a missing one: the profile opens on a
-    // count of *every* tracked game, so the grid behind it has to be able to ask
-    // for every tracked game. Without this the query filtered on the literal
-    // string "all" and returned nothing, i.e. the page showed "Game (6)" above
-    // an empty grid.
-    const gameSkip = (gamePage - 1) * gameLimit;
-    const statusFilter = gameStatus === 'all' ? {} : { status: gameStatus };
-
-    const totalGamesForStatus = await prisma.userGameStatus.count({
-      where: { userId, ...statusFilter },
-    });
-
-    const userGameStatuses = await prisma.userGameStatus.findMany({
-      where: { userId, ...statusFilter },
-      select: { gameId: true, playComboId: true, source: true, status: true },
-      skip: gameSkip,
-      take: gameLimit,
-    });
-
-    // 3) Fetch paginated user reviews
-    const reviewSkip = (reviewPage - 1) * reviewLimit;
-
-    const viewer = await reviewViewer();
+    // 2) Reviews: both queries need the viewer, so they share one wave.
     const reviewWhere = { userId, ...visibleReviewWhere(viewer) };
+    const [totalReviews, reviews] = await Promise.all([
+      prisma.review.count({ where: reviewWhere }),
+      prisma.review.findMany({
+        where: reviewWhere,
+        orderBy: { [sortBy]: sortOrder },
+        skip: (reviewPage - 1) * reviewLimit,
+        take: reviewLimit,
+        include: {
+          user: { select: { id: true, name: true, username: true, image: true, areReviewsPublic: true } },
+        },
+      }),
+    ]);
 
-    const totalReviews = await prisma.review.count({ where: reviewWhere });
-
-    const reviews = await prisma.review.findMany({
-      where: reviewWhere,
-      orderBy: { [sortBy]: sortOrder },
-      skip: reviewSkip,
-      take: reviewLimit,
-      include: {
-        user: { select: { id: true, name: true, username: true, image: true, areReviewsPublic: true } },
-      },
-    });
-
-    // 4) Build the union of *IGDB* game ids. Arcade rows have no IGDB id and are
+    // 3) Build the union of *IGDB* game ids. Arcade rows have no IGDB id and are
     // resolved from the static catalogue instead of a network call.
     const gameIdsSet = new Set<number>();
     userGameStatuses.forEach(g => { if (g.gameId !== null) gameIdsSet.add(g.gameId); });
@@ -83,7 +76,7 @@ export async function GET(request: NextRequest) {
 
     const gameIds = Array.from(gameIdsSet);
 
-    // 5) Single IGDB request for all needed games
+    // 4) Single IGDB request for all needed games
     const gameDetails = gameIds.length > 0
       ? await fetchGameDetailsByIds(gameIds)
       : [];
@@ -94,7 +87,7 @@ export async function GET(request: NextRequest) {
       detailsById[g.id] = g;
     }
 
-    // 6) Compose response. Arcade rows carry a `playComboGame` payload shaped
+    // 5) Compose response. Arcade rows carry a `playComboGame` payload shaped
     // like the fields the profile grid reads, so the client can render them with
     // the arcade card without a second request.
     const combinedGames = userGameStatuses.map(s => {
