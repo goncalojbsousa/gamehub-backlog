@@ -1,0 +1,43 @@
+import { NextResponse } from 'next/server';
+import {
+    EVENT_RULES,
+    MAX_HP,
+    HP_REGEN_MINUTES,
+    THINKING_CATEGORIES,
+    PARTICIPATION_POINTS_PER_GAME_DAY,
+    PARTICIPATION_DAILY_CAP,
+    levelForXp,
+    xpForLevel,
+} from '@/src/lib/gamification/rules';
+
+/**
+ * GET /api/gamification/rules
+ *
+ * The public, read-only rule book: what each event is worth, the caps, the HP
+ * constants and the level curve. No session required — this is what makes the
+ * XP/HP layer usable "as a service" rather than a black box, and it is the one
+ * place the numbers are documented for anyone reading the network tab.
+ */
+export async function GET() {
+    return NextResponse.json({
+        rules: Object.values(EVENT_RULES),
+        hp: {
+            max: MAX_HP,
+            regenMinutes: HP_REGEN_MINUTES,
+        },
+        level: {
+            formula: 'floor(sqrt(totalXp / 25)) + 1',
+            xpForLevel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((level) => ({
+                level,
+                xp: xpForLevel(level),
+            })),
+            example: { totalXp: 100, level: levelForXp(100) },
+        },
+        thinkingCategories: Array.from(THINKING_CATEGORIES),
+        family: {
+            participationPointsPerGameDay: PARTICIPATION_POINTS_PER_GAME_DAY,
+            participationDailyCap: PARTICIPATION_DAILY_CAP,
+            completionPointsImplemented: false,
+        },
+    });
+}

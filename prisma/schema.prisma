@@ -54,6 +54,9 @@ model User {
   reportsModerated Report[]         @relation("ReportModerator") // Reports this user moderated
   reportsAgainst   Report[]         @relation("ReportTargetUser") // Reports where this user is the reported target
   userLogs         UserLog[]        // User's action logs for audit trail
+  gamification     GamificationProfile? // XP/HP state (one row per user)
+  xpLedger         XpLedgerEntry[]  // Append-only XP ledger
+  familyProfile    FamilyProfile?   // Family opt-in state
 }
 // Account model - OAuth provider connections
 // Links user accounts to external authentication providers (Google, etc.)
@@ -252,4 +255,153 @@ model Report {
   @@index([status, createdAt], name: "idx_report_status_created")
   @@index([targetType, targetId], name: "idx_report_target")
   @@index([reportedUserId], name: "idx_report_reported_user")
+}
+
+// ============================================================================
+// Gamification: XP, HP, streaks and the family (parent) view
+// ============================================================================
+//
+// Design notes (see docs/gamification-xp-hp.md):
+//  - XP is awarded from *events*, never from the client's say-so: the event is
+//    validated against a row we already store (a status, a review, a catalogue
+//    slug) and written with an idempotency key, so a retry or a replay can
+//    never pay twice.
+//  - `XpLedgerEntry` is append-only: `GamificationProfile.totalXp` is a cache
+//    that can be rebuilt by summing the ledger.
+//  - HP is a soft budget. It regenerates on its own, it never locks anyone out
+//    of their own library, and it floors at 0.
+
+// Per-user XP/HP/streak snapshot. Rebuilt from the ledger when in doubt.
+model GamificationProfile {
+  userId        String    @id @db.Uuid
+  totalXp       Int       @default(0)
+  hp            Int       @default(5)
+  hpUpdatedAt   DateTime  @default(now()) @db.Timestamptz // When hp was last materialised
+  lastActiveDay DateTime? @db.Date // UTC day of the last XP event
+  currentStreak Int       @default(0)
+  longestStreak Int       @default(0)
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Append-only XP ledger. One row per *awarded* event; the unique key is what
+// makes a retry (or a double click) a no-op.
+model XpLedgerEntry {
+  id             Int         @id @default(autoincrement())
+  userId         String      @db.Uuid
+  eventType      String      @db.VarChar(40) // GAME_STARTED / GAME_COMPLETED / REVIEW_CREATED / THINKING_GAME_PLAYED
+  xp             Int
+  source         GameSource? // Catalogue of the game the event is about, if any
+  gameId         Int?
+  playComboId    String?     @db.VarChar(64)
+  utcDay         DateTime    @db.Date // UTC day the event was awarded on (daily caps key on this)
+  idempotencyKey String      @unique @db.VarChar(200)
+  createdAt      DateTime    @default(now()) @db.Timestamptz
+
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt], name: "idx_xp_ledger_user_created")
+  @@index([userId, utcDay], name: "idx_xp_ledger_user_day")
+  @@index([userId, eventType, utcDay], name: "idx_xp_ledger_user_event_day")
+}
+
+// Family (parent view) opt-in. A row exists only while the player has opted in;
+// opting out deletes it along with every family link, invite, suggestion and
+// participation row (the sibling repo's prototype decision, carried over).
+model FamilyProfile {
+  userId       String    @id @db.Uuid
+  epoch        Int       @default(1) // Bumped on every opt-in; stale requests cannot write across epochs
+  optedInAt    DateTime  @default(now()) @db.Timestamptz
+  consent      String    @default("v1") @db.VarChar(20) // Consent text version the player agreed to
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// One player <-> one parent link. Created only by accepting an invite code, and
+// only when the *player* side has a FamilyProfile (active opt-in).
+model FamilyLink {
+  id             String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  playerId       String   @db.Uuid
+  parentId       String   @db.Uuid
+  playerNickname String   @db.VarChar(40) // Self-chosen, not verified identity
+  parentNickname String   @db.VarChar(40)
+  sharePaused    Boolean  @default(false) // Player can pause activity sharing per link
+  createdAt      DateTime @default(now()) @db.Timestamptz
+
+  suggestions    FamilySuggestion[]
+
+  @@unique([playerId, parentId])
+  @@index([parentId], name: "idx_family_link_parent")
+  @@index([playerId], name: "idx_family_link_player")
+}
+
+// A one-use bearer code, valid for 24 hours. Only the SHA-256 hash is stored,
+// so the raw code never sits in the database, logs or analytics.
+model FamilyInvite {
+  id          String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  codeHash    String    @unique @db.VarChar(64)
+  issuedById  String    @db.Uuid
+  issuerRole  String    @db.VarChar(10) // PLAYER | PARENT - the role the issuer will take in the link
+  issuerNickname String @db.VarChar(40)
+  expiresAt   DateTime  @db.Timestamptz
+  usedAt      DateTime? @db.Timestamptz
+  usedById    String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  @@index([issuedById], name: "idx_family_invite_issuer")
+}
+
+// Participation points: one per game per UTC day, max 10 per day. Deliberately
+// separate from XP and from "completion" - opening an arcade game is a start,
+// not a win.
+model FamilyParticipation {
+  id          Int      @id @default(autoincrement())
+  userId      String   @db.Uuid
+  playComboId String   @db.VarChar(64)
+  utcDay      DateTime @db.Date
+  points      Int      @default(1)
+  createdAt   DateTime @default(now()) @db.Timestamptz
+
+  @@unique([userId, playComboId, utcDay])
+  @@index([userId, utcDay], name: "idx_family_participation_user_day")
+}
+
+// A parent's game suggestion to a linked player. The player can ignore or
+// dismiss it; a dismissal suppresses that exact game across all of the
+// player's family links until the player restores it. Parents never see the
+// suppression list itself - only that a suggestion is no longer pending.
+model FamilySuggestion {
+  id          String      @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  linkId      String      @db.Uuid
+  parentId    String      @db.Uuid
+  playerId    String      @db.Uuid
+  source      GameSource  @default(PLAYCOMBO)
+  gameId      Int?
+  playComboId String?     @db.VarChar(64)
+  tone        String      @default("gentle") @db.VarChar(10) // gentle | direct
+  state       String      @default("PENDING") @db.VarChar(10) // PENDING | DISMISSED
+  createdAt   DateTime    @default(now()) @db.Timestamptz
+
+  link        FamilyLink  @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([playerId, state], name: "idx_family_suggestion_player_state")
+  @@index([linkId], name: "idx_family_suggestion_link")
+}
+
+// The player's suppression list: a dismissed game stays dismissed across every
+// family link the player has (so relinking cannot re-deliver it) and is only
+// cleared when the player disables the family feature entirely.
+model FamilyDismissal {
+  id          Int        @id @default(autoincrement())
+  playerId    String     @db.Uuid
+  source      GameSource @default(PLAYCOMBO)
+  gameId      Int?
+  playComboId String?    @db.VarChar(64)
+  createdAt   DateTime   @default(now()) @db.Timestamptz
+
+  @@unique([playerId, gameId])
+  @@index([playerId, playComboId], name: "idx_family_dismissal_player_playcombo")
 }

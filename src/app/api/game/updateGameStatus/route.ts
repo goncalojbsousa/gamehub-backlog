@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
 import { isPlayComboId, targetFrom, targetData } from '@/src/lib/gameTarget';
+import { recordEvent } from '@/src/lib/gamification/award';
 
 /**
  * Input validation schema for game status updates.
@@ -110,6 +111,21 @@ export async function POST(request: Request) {
               ...targetData(target),
             },
           });
+    }
+
+    // XP/HP: award from the verified transition, not from anything the client
+    // sent. The award is best-effort - a ledger hiccup must not fail the status
+    // save - and idempotent, so a retry or a double-click pays at most once.
+    if (validatedInput.status === 'Playing' || validatedInput.status === 'Played') {
+      try {
+        await recordEvent({
+          userId: userId as string,
+          type: validatedInput.status === 'Playing' ? 'GAME_STARTED' : 'GAME_COMPLETED',
+          target,
+        });
+      } catch (awardError) {
+        console.error('Gamification award failed (status still saved):', awardError);
+      }
     }
 
     // Return successful response with updated data
