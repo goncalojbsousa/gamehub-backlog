@@ -18,7 +18,7 @@
 - [API Documentation](#api-documentation)
 - [IGDB](#igdb)
 - [Two game catalogues](#two-game-catalogues)
-- [Async-first loading (Skill)](#async-first-loading-skill)
+- [Skills](#skills)
 - [Inspirations](#inspirations)
 - [License](#license)
 
@@ -197,14 +197,22 @@ All game data is provided by IGDB
 - [X (Old Twitter)](https://x.com/IGDBcom)
 
 ---
-## Async-first loading (Skill)
+## Skills
 
-Pages split their data into **early** (DB/session/static → SSR first paint)
-and **heavy** (IGDB/external → loads after the shell, behind a skeleton).
-Before touching any page or route, read the skill:
-[docs/async-first-loading.md](docs/async-first-loading.md) — it lists the
-anti-patterns to avoid (self-HTTP, per-file Prisma clients, sequential reads,
-client-gated content) and the audit greps to run.
+Conventions that apply to the **whole project** — for humans and for AI
+agents working on this codebase. Read them before touching UI.
+
+- **[Async-first loading](docs/async-first-loading.md)** — pages split their
+  data into **early** (DB/session/static → SSR first paint) and **heavy**
+  (IGDB/external → behind a skeleton). Anti-patterns + audit greps live in
+  the skill doc.
+- **[Mobile-first (Poki standard)](docs/mobile-first-poki.md)** — the phone
+  (360–430 px) is designed and verified **first**; tablet and laptop are
+  enhancements. 2-up grids, swipe rails, ≥44 px targets, no hover-only UI.
+- **[Design quality scorecard](docs/design-quality-scorecard.md)** — every
+  design review scores **0–100** across Mobile / Craft / Accessibility /
+  Honesty, always prints a findings table (Floor blocks, Reflex warns,
+  Finish schedules), and always ends with the next upgrade batch.
 
 ## Inspirations
 

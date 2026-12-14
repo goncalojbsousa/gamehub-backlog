@@ -1,0 +1,116 @@
+# Skill: Design quality scorecard — 0–100, always warn, always upgrade
+
+**Status:** active project convention (round 46).
+**Inspired by:** [khanhlx6/hallmark-designai](https://github.com/khanhlx6/hallmark-designai)
+— its tier model (Floor / Reflex / Finish), "a fresh-context reviewer gets the
+last word", and the ban on machine-made tells are adapted here to Game9K's
+stack, with an explicit **0–100 weakness score** as this project's contract.
+**When to apply:** every UI/design change, every page review, and before any
+PR that touches what visitors see. Pairs with
+[mobile-first-poki.md](mobile-first-poki.md) (the phone is category 1) and
+[async-first-loading.md](async-first-loading.md).
+
+## The contract
+
+Every design review **must** output:
+
+1. **A score from 0 to 100** (see rubric) — a number, never a vibe.
+2. **A findings table** — every weakness, with tier, location, tell, fix.
+   Warnings are never silent: *always warn*.
+3. **The weakest category** and **the next upgrade batch** — *always
+   upgrade*: fix what is due now, schedule the rest in the PR body.
+
+### Score bands
+
+| Score | Verdict |
+| --- | --- |
+| **90–100** | ✅ Ship. List remaining Finish notes. |
+| **75–89** | ⚠️ Ship **only with the findings table in the PR body** and each Reflex+ item scheduled to an upgrade batch. |
+| **0–74** | 🛑 **Block.** Fix every Floor finding first, re-score, then decide. |
+
+**Floor findings always block, regardless of score.** A score above 74 with a
+Floor open is impossible — fix the Floor, then recompute.
+
+## The rubric
+
+Four categories, weighted to 100. Start each at its full weight and deduct:
+
+| # | Category | Weight | What it covers |
+| --- | --- | --- | --- |
+| 1 | **Mobile / Poki-first** | 30 | [mobile-first-poki.md](mobile-first-poki.md): 360 px correctness, 2-up grids, swipe rails, ≥44 px targets, no hover-only UI, no overflow, full-width CTAs |
+| 2 | **Visual craft** | 25 | hierarchy, consistency, no machine-made tells (emoji-as-icon, `transition-all` everywhere, stock gradient heroes, tracked-caps eyebrows, one accented word in a heading), spacing/type scale discipline |
+| 3 | **Accessibility** | 25 | `:focus-visible` on every interactive element, `prefers-reduced-motion` for every animation, contrast (AA), one `<h1>` per page, alt text, labels on inputs |
+| 4 | **Content honesty** | 20 | no invented metrics/testimonials/counts, claims verifiable or softened, real content over placeholder, copy in all 12 locales |
+
+### Deductions (per finding **group**)
+
+A *group* is one tell in one category. The same tell in ≥ 5 places is **one**
+group (report the count); a Reflex group with **> 25 occurrences** counts
+double (it is systemic).
+
+| Tier | Meaning | Deduction |
+| --- | --- | --- |
+| **Floor** | Never ships: broken mobile layout, horizontal scroll, missing focus, missing reduced-motion, contrast failure, invented fact, undefined breakpoint hiding content | **−8** (blocks at any score) |
+| **Reflex** | A default machines fall into; fix or record a real reason in the PR | **−3** (−6 if systemic) |
+| **Finish** | Craft detail; report, schedule, never block alone | **−1** |
+
+Category score = weight − deductions, floored at 0. **Total = Σ categories.**
+
+## Floor list (Game9K)
+
+1. Page broken or unusable at 360 px; any horizontal scroll on a phone.
+2. Content hidden by an undefined Tailwind variant (the `xs:` bug class) —
+   grep every new breakpoint against `@theme` in `src/app/globals.css`.
+3. Interaction available only on `:hover` with no `pointer-coarse` handling.
+4. No `:focus-visible` on a keyboard-reachable control.
+5. Animation without a `prefers-reduced-motion` path (the global guard in
+   `globals.css` covers CSS; JS scroll/animation must check it too).
+6. Invented metric, testimonial, or count presented as fact.
+7. Contrast below AA for body text (verify in a real browser; record as
+   `NOTE` when it cannot be measured in the sandbox).
+
+## Reflex tells (the machine-made list)
+
+Emoji used as an icon (section heads, empty states); `transition-all` as a
+default; purple-blue gradient heroes; a card inside a card; eyebrow label
+above every heading; tracked-caps labels; one coloured/accented word in a
+heading; a hero that misses its screen; an email band ending every page;
+text walls (≈80 words per screen max); stock palette used as-is without the
+project's tokens.
+
+## Process
+
+1. **Audit** — run the greps in all three skill docs + read the diff.
+2. **Score** — compute the four categories, then the total.
+3. **Warn** — output the findings table (id · tier · location · tell · fix),
+   even when the score is high. *Always warn.*
+4. **Upgrade** —
+   - Floors: fix in the same PR, re-score before pushing.
+   - Reflex: fix now when ≤ 2 groups; otherwise list them as the next
+     upgrade batch in the PR body with counts.
+   - Finish: record in the PR body.
+5. **Record** — PR body carries `Design score: NN/100 (Floor: 0)` plus the
+   table. The next review starts from the previous batch.
+
+### Findings table format
+
+```
+| id | tier | where | tell | fix |
+|----|------|-------|------|-----|
+| M1 | Reflex | game-info.tsx:77-97 | hover-only tooltips (3) | pointer-coarse:hidden or always-visible labels |
+| C1 | Reflex | 108 sites | transition-all as default | transition-<props> per site; systemic sweep |
+```
+
+## Baseline (round 46, recorded)
+
+After fixing the three Floor findings of the baseline audit (undefined `xs:`
+variant hiding profile status labels, no `overflow-x: clip`, no global
+reduced-motion guard — all fixed in this round):
+
+| Category | Score | Open findings |
+| --- | --- | --- |
+| Mobile / Poki-first | 26/30 | M1 hover tooltips ×3 (Reflex), 36 px rail arrows desktop-only (Finish) |
+| Visual craft | 15/25 | C1 `transition-all` ×108 (systemic Reflex), C2 emoji-as-icon ×7 (Reflex), C3 `whitespace-nowrap` ×6 (Finish) |
+| Accessibility | 22/25 | A1 `focus-visible` not universal (Reflex) |
+| Content honesty | 19/20 | H1 "300K+" stat needs owner verification (Finish) |
+| **Total** | **82/100** ⚠️ | Floor: **0** — ship band; batches C1 and C2 are the next upgrade |
