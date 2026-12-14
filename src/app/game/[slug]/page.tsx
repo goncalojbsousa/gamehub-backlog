@@ -8,6 +8,8 @@ import { getUserId } from "@/src/lib/auth/getUserIdServerAction";
 import GameNotFound from "@/src/components/game-not-found";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
+import { prisma } from "@/src/lib/prisma";
+import { targetWhere } from "@/src/lib/gameTarget";
 
 // USE CACHE TO REQUEST IGDB ONLY 1 TIME
 const getGameData = cache(async (slug: string) => {
@@ -18,18 +20,19 @@ const getGameData = cache(async (slug: string) => {
 async function getGameStatus(gameId: number) {
     try {
         const userId = await getUserId();
-        
-        // If user is not authenticated, return null without making the API call
+
+        // If user is not authenticated, skip the query entirely
         if (!userId) {
             return null;
         }
-        
-        const response = await fetch(`${process.env.NEXTAUTH_URL}/api/game/getGameStatus?userId=${userId}&gameId=${gameId}`, { cache: 'no-store' });
-        if (response.ok) {
-            return await response.json();
-        } else {
-            console.error(`Failed to fetch game status: ${response.status} ${response.statusText}`);
-        }
+
+        // Direct one-row read: the old path made a self-HTTP call to
+        // /api/game/getGameStatus - a full round trip (and a second lambda)
+        // for a single status column. Same predicate the route used.
+        return await prisma.userGameStatus.findFirst({
+            where: { userId, ...targetWhere({ source: 'IGDB', gameId }) },
+            select: { status: true },
+        });
     } catch (error) {
         console.error('Error fetching game status:', error);
     }

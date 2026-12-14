@@ -1,12 +1,11 @@
 'use server'
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { redirect } from 'next/navigation';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 
-const prisma = new PrismaClient();
 
 export async function GET() {
   // CHECK IS AUTHENTICATED
@@ -47,7 +46,5 @@ export async function GET() {
     return NextResponse.json({ 
       message: 'Failed to fetch user data' 
     }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 } 

@@ -7,7 +7,6 @@ import { AdminProfileIndicator } from "@/src/components/admin-profile-indicator"
 import { UserReviews } from "@/src/components/user-reviews";
 import Image from "next/image";
 import { useState, useMemo, useEffect, useCallback } from "react";
-import { getAllGameStatusByUserId } from "@/src/lib/getAllGameStatusByUserId";
 import { LoadingIcon } from "@/src/components/svg/loading";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { IoGameControllerOutline } from "react-icons/io5";
@@ -218,7 +217,14 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
     const fetchGames = useCallback(async () => {
         setLoading(true);
         try {
-            const data = await getAllGameStatusByUserId(userId, selectedCategory, currentPage);
+            // One hop (browser → API route). This used to go browser → server
+            // action → self-HTTP → the same route: two server hops per filter
+            // click for identical JSON.
+            const res = await fetch(
+                `/api/game/getAllGameStatusByUserId?userId=${encodeURIComponent(userId)}&status=${encodeURIComponent(selectedCategory)}&page=${currentPage}`
+            );
+            if (!res.ok) throw new Error(`Failed to fetch games: ${res.status}`);
+            const data = await res.json();
             setGames(data.games);
             setTotalPages(data.totalPages);
             setLoadError(false);

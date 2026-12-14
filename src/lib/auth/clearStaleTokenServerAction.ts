@@ -1,8 +1,7 @@
 'use server'
 
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient()
 
 export const clearStaleTokens = async () => {
     try {
@@ -15,7 +14,5 @@ export const clearStaleTokens = async () => {
         });
     } catch (error) {
         throw error;
-    } finally {
-        await prisma.$disconnect()
     }
 }

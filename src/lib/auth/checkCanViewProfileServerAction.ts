@@ -1,9 +1,8 @@
 'use server'
 
 import { auth } from "@/src/lib/auth/authConfig";
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export const checkCanViewProfile = async (targetUsername: string) => {
     const session = await auth();
@@ -38,7 +37,5 @@ export const checkCanViewProfile = async (targetUsername: string) => {
     } catch (error) {
         console.error('Error checking profile visibility:', error);
         return false;
-    } finally {
-        await prisma.$disconnect();
     }
 }; 

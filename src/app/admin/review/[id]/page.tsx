@@ -1,6 +1,6 @@
 'use server'
 
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { redirect } from 'next/navigation';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
 
@@ -8,7 +8,6 @@ interface Props {
   params: Promise<{ id: string }>
 }
 
-const prisma = new PrismaClient();
 
 export default async function AdminReviewRedirect({ params }: Props) {
   const { id } = await params;

@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/src/lib/auth/authConfig';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export async function GET() {
   try {
@@ -25,7 +24,5 @@ export async function GET() {
   } catch (error) {
     console.error('Error checking user ban status:', error);
     return NextResponse.json({ isBanned: false, error: 'Internal server error' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 } 

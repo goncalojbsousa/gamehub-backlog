@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
-const prisma = new PrismaClient();
 
 export async function GET(request: NextRequest) {
     try {

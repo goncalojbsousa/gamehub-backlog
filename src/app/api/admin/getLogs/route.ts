@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { getAdminLogs } from '@/src/utils/adminLogger';
 
-const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
   try {

@@ -1,9 +1,8 @@
 'use server'
 
 import { auth } from "@/src/lib/auth/authConfig";
-import { PrismaClient } from '@prisma/client'
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient()
 
 export const setName = async (name: string) => {
     const session = await auth();
@@ -22,13 +21,9 @@ export const setName = async (name: string) => {
 
     name = name.trim();
 
-    try {
-        await prisma.user.update({
-            where: { id: uuid },
-            data: { name: name }
-        });
-        return true;
-    } finally {
-        await prisma.$disconnect();
-    }
+    await prisma.user.update({
+        where: { id: uuid },
+        data: { name: name }
+    });
+    return true;
 }

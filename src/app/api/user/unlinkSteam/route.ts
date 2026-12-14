@@ -1,11 +1,10 @@
 'use server'
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 
-const prisma = new PrismaClient();
 
 export async function POST() {
   const isAuthenticated = await checkIsAuthenticated();
@@ -34,7 +33,5 @@ export async function POST() {
   } catch (error) {
     console.error('Error unlinking Steam:', error);
     return NextResponse.json({ message: 'Failed to unlink Steam' }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 }

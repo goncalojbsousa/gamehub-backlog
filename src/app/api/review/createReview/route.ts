@@ -1,7 +1,7 @@
 'use server';
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
@@ -10,7 +10,6 @@ import { isPlayComboId, targetFrom, targetData } from '@/src/lib/gameTarget';
 import { recordEvent } from '@/src/lib/gamification/award';
 
 // Initialize Prisma client for database operations
-const prisma = new PrismaClient();
 
 /**
  * Input validation schema for review creation
@@ -122,8 +121,5 @@ export async function POST(request: Request) {
     // Handle unexpected errors
     console.error('Error creating review:', error);
     return NextResponse.json({ error: 'Internal Server Error', code: ERROR_KEYS.GENERIC }, { status: 500 });
-  } finally {
-    // Ensure database connection is properly closed
-    await prisma.$disconnect();
   }
 } 

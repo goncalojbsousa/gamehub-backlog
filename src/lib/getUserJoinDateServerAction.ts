@@ -1,11 +1,10 @@
 'use server'
 
-import { PrismaClient } from "@prisma/client"
+import { prisma } from '@/src/lib/prisma';
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
 import { getUserId } from "@/src/lib/auth/getUserIdServerAction";
 
 // Initialize Prisma client for database operations
-const prisma = new PrismaClient()
 
 /**
  * Retrieves the user's join date based on their first game status entry

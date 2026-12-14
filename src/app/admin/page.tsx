@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { AdminDashboard } from '@/src/components/admin/admin-dashboard';
 import { AdminPageHeader } from '@/src/components/admin/admin-page-header';
@@ -15,7 +15,6 @@ export default async function AdminPage() {
   }
 
   // Check if user is admin by fetching from database
-  const prisma = new PrismaClient();
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
     select: { role: true }

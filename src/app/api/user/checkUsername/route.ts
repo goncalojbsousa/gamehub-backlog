@@ -1,14 +1,13 @@
 'use server'
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 
-const prisma = new PrismaClient();
 
 const checkUsernameSchema = z.object({
   username: z.string().min(1).max(255).regex(/^[a-zA-Z0-9_-]+$/),
@@ -89,7 +88,5 @@ export async function POST(request: Request) {
     return NextResponse.json({ 
       message: 'Failed to check username availability' 
     }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 } 

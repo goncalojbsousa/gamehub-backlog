@@ -1,9 +1,8 @@
 'use server';
 
 import { auth } from '@/src/lib/auth/authConfig';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 
-const prisma = new PrismaClient();
 
 export async function checkUserBanned() {
   try {
@@ -26,7 +25,5 @@ export async function checkUserBanned() {
   } catch (error) {
     console.error('Error checking user ban status:', error);
     return { isBanned: false, error: 'Internal server error' };
-  } finally {
-    await prisma.$disconnect();
   }
 } 

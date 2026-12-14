@@ -1,14 +1,13 @@
 'use server';
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
 import { isPlayComboId, targetFrom } from '@/src/lib/gameTarget';
 
-const prisma = new PrismaClient();
 
 const updateReviewSchema = z
   .object({
@@ -96,7 +95,5 @@ export async function PUT(request: Request) {
     
     console.error('Error updating review:', error);
     return NextResponse.json({ error: 'Internal Server Error', code: ERROR_KEYS.GENERIC }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 } 

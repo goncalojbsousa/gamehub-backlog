@@ -1,7 +1,7 @@
 'use server'
 
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
@@ -12,7 +12,6 @@ import { updateSession } from '@/src/lib/auth/updateSessionServerAction';
 import { logUserAction, USER_ACTIONS } from '@/src/utils/userLogger';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
-const prisma = new PrismaClient();
 
 const updateProfileSchema = z.object({
   name: z.string().min(1).max(255).optional(),
@@ -203,7 +202,5 @@ export async function POST(request: Request) {
       message: 'Failed to update profile',
       code: ERROR_KEYS.GENERIC
     }, { status: 500 });
-  } finally {
-    await prisma.$disconnect();
   }
 } 

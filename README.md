@@ -18,6 +18,7 @@
 - [API Documentation](#api-documentation)
 - [IGDB](#igdb)
 - [Two game catalogues](#two-game-catalogues)
+- [Async-first loading (Skill)](#async-first-loading-skill)
 - [Inspirations](#inspirations)
 - [License](#license)
 
@@ -196,6 +197,15 @@ All game data is provided by IGDB
 - [X (Old Twitter)](https://x.com/IGDBcom)
 
 ---
+## Async-first loading (Skill)
+
+Pages split their data into **early** (DB/session/static → SSR first paint)
+and **heavy** (IGDB/external → loads after the shell, behind a skeleton).
+Before touching any page or route, read the skill:
+[docs/async-first-loading.md](docs/async-first-loading.md) — it lists the
+anti-patterns to avoid (self-HTTP, per-file Prisma clients, sequential reads,
+client-gated content) and the audit greps to run.
+
 ## Inspirations
 
 - [GameGator](https://gamegator.net)

@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { z } from 'zod';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 
-const prisma = new PrismaClient();
 
 const unbanUserSchema = z.object({
   userId: z.string().uuid('Invalid user ID')
