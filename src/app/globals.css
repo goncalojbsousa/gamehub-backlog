@@ -2,6 +2,7 @@
 
 /* Tailwind v4 tokens mapped to existing CSS variables */
 @theme {
+  --breakpoint-xs: 30rem; /* 480px — labels/chips use hidden xs:inline; must stay defined */
   --color-background: var(--background);
   --color-color_main: var(--color_main);
   --color-color_sec: var(--color_sec);
@@ -324,4 +325,26 @@ select:focus {
 
 .floating-button-pulse {
   animation: pulse-glow 2s infinite;
+}
+
+/* Skill: mobile-first-poki — a phone must never scroll sideways.
+   clip (not hidden) creates no scroll container, so position: sticky/fixed
+   and the snap rails keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Skill: design-quality-scorecard — Floor: every animation needs a
+   reduced-motion path. One global guard covers all CSS keyframes and
+   transitions defined above (slide-in-up, pulse-glow, fadeIn, scaleIn, …). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
