@@ -27,6 +27,8 @@ interface GameStatusContextType {
   isLoading: boolean;
   isUpdating: boolean;
   fetchGameStatuses: (query: StatusQuery) => void;
+  /** Forget everything cached so the next fetch asks the server again. */
+  invalidateStatuses: () => void;
 }
 
 const GameStatusContext = createContext<GameStatusContextType | undefined>(undefined);
@@ -178,13 +180,25 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
     }
   }, [isAuthenticated]);
 
+  /**
+   * The cache assumes a status does not change behind its back, which is true
+   * everywhere except the place where statuses are *edited*: editing one on a
+   * profile page moves a game between the counts the page is showing. Those
+   * pages drop the cache after a write and re-read with the new count.
+   */
+  const invalidateStatuses = useCallback(() => {
+    setGameStatuses({});
+    setFetchedTargets(new Set());
+  }, []);
+
   const value: GameStatusContextType = {
     gameStatuses,
     updateGameStatus,
     removeGameStatus,
     isLoading,
     isUpdating,
-    fetchGameStatuses
+    fetchGameStatuses,
+    invalidateStatuses
   };
 
   return (

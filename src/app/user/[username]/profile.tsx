@@ -14,13 +14,15 @@ import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
 import { MdOutlineCancel } from "react-icons/md";
 import { FaList } from "react-icons/fa6";
+import { IoGrid, IoApps } from "react-icons/io5";
 import { getCoverImageUrl } from "@/src/utils/utils";
 import { useUser } from "@/src/context/userContext";
 import { isGoogleImage } from "@/src/utils/imageUtils";
 import type { UserReview } from "@/src/lib/getUserReviews";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
+import { useGameStatusContext } from "@/src/context/gameStatusContext";
 import { useLanguage } from "@/src/context/languageContext";
-import { GAME_STATUSES, gameStatusLabel } from "@/src/constants/gameStatus";
+import { GAME_STATUSES, gameStatusLabel, gameStatusKey } from "@/src/constants/gameStatus";
 import { targetKey } from '@/src/lib/gameTarget';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import type { PlayComboCategoryId } from '@/src/data/playcombo';
@@ -78,7 +80,16 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
             return t('profile.unknown');
         }
     };
-    const [selectedCategory, setSelectedCategory] = useState<string>("Played");
+    /**
+     * 'all' by default, not 'Played'.
+     *
+     * The page has always *counted* every status (the tab read "Game (6)"), but
+     * the grid underneath only ever asked the API for one status - so a visitor
+     * with 2 Played, 2 Playing and 1 Plan to play saw the number 6 above a grid
+     * of 2 and no way to reach the rest. The filter is still there, in front of
+     * the one chip that adds up now, plus an explicit "all" chip.
+     */
+    const [selectedCategory, setSelectedCategory] = useState<string>("all");
     const [currentPage, setCurrentPage] = useState(1);
     const [searchTerm, setSearchTerm] = useState("");
     const [sortOption, setSortOption] = useState("rating_desc");
@@ -104,6 +115,19 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         .filter((id): id is string => typeof id === 'string');
 
     const { gameStatuses } = useGameStatusOptimized(gameIds, playComboIds);
+    const { invalidateStatuses } = useGameStatusContext();
+
+    /**
+     * The counts in the header are the reason this page exists, and they were
+     * frozen at whatever the first request returned: changing a status on a card
+     * moved the game between tabs without moving the numbers. A write now drops
+     * the status cache and re-reads, so the total, the per-status chips and the
+     * grid come from the same snapshot again.
+     */
+    const refreshAfterStatusChange = useCallback(() => {
+        invalidateStatuses();
+        setReloadToken((token) => token + 1);
+    }, [invalidateStatuses]);
 
     // Prefetched reviews and game details to avoid extra IGDB call on tab switch
     const [initialReviews, setInitialReviews] = useState<UserReview[] | null>(null);
@@ -131,7 +155,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                 setLoading(true);
                 const params = new URLSearchParams({
                     userId,
-                    status: selectedCategory,
+                    status: 'all',
                     gamePage: String(currentPage),
                     gameLimit: '48',
                     reviewPage: '1',
@@ -231,6 +255,29 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
 
     const categories = GAME_STATUSES;
 
+    /**
+     * One number, computed once, used by the hero stat, the tab label and the
+     * "all" chip. They used to each sum `userGameStats` inline, which is how the
+     * tab could promise 6 while the grid showed 2.
+     */
+    const totalGames = Object.values(userGameStats).reduce((sum, count) => sum + count, 0);
+
+    /**
+     * The grid in "all" mode is grouped by status, in the catalogue's order
+     * (Played, Playing, Dropped, Plan to play), so the visitor can see *why* the
+     * count is what it is. Rows already arrive status-filtered from the API, so
+     * this only reorders; it never hides anything.
+     */
+    const renderOrder = (list: GameProps[]) => {
+        const rank = (status: string) => {
+            const index = (GAME_STATUSES as readonly string[]).indexOf(status);
+            return index === -1 ? GAME_STATUSES.length : index;
+        };
+        return [...list].sort((a, b) => rank(a.status) - rank(b.status));
+    };
+
+    const visibleGames = selectedCategory === 'all' ? renderOrder(filteredGames) : filteredGames;
+
     // Maps the stored (English) status value to a translated label, keeping the
     // database contract untouched while the UI follows the selected language.
     const statusLabel = (status: string) => gameStatusLabel(status, t);
@@ -326,7 +373,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                     <div className="flex gap-6">
                                         <div className="text-center">
                                             <div className="text-2xl font-bold text-color_text">
-                                                {Object.values(userGameStats).reduce((sum, count) => sum + count, 0)}
+                                                {totalGames}
                                             </div>
                                             <div className="text-sm text-color_text_sec">{t('profile.games')}</div>
                                         </div>
@@ -359,7 +406,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                             : 'text-color_text hover:text-color_reverse_sec'
                                     }`}
                                 >
-                                    {t('profile.games')} ({Object.values(userGameStats).reduce((sum, count) => sum + count, 0)})
+                                    {t('profile.games')} ({totalGames})
                                 </button>
                                 <button
                                     onClick={() => setActiveTab('reviews')}
@@ -388,8 +435,25 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                         <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 fill-color_icons w-4 h-4" />
                                     </div>
 
-                                    {/* Game Status Buttons */}
+                                    {/* Game Status Buttons. "All" leads, because the
+                                        count above it is a total - clicking the
+                                        number and getting one status was the bug. */}
                                     <div className="flex gap-2 flex-wrap">
+                                        <button
+                                            onClick={() => handleCategoryClick('all')}
+                                            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 focus:outline-none text-sm font-medium ${
+                                                selectedCategory === 'all'
+                                                    ? 'bg-color_reverse_sec text-color_main shadow-md'
+                                                    : 'bg-color_main text-color_text hover:bg-color_hover border border-border_detail'
+                                            }`}
+                                            title={t('profile.allStatuses')}
+                                        >
+                                            <IoApps className="w-4 h-4" />
+                                            <span className="hidden xs:inline">{t('profile.allStatuses')}</span>
+                                            <span className="bg-color_accent text-color_main text-xs font-bold rounded-full px-2 py-1 min-w-[20px] text-center">
+                                                {totalGames}
+                                            </span>
+                                        </button>
                                         {categories.map(category => (
                                             <button
                                                 key={category}
@@ -471,8 +535,17 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                         <h3 className="text-xl font-bold text-color_text mb-2">{t('profile.noGamesFoundTitle')}</h3>
                                         <p className="text-color_text_sec mb-4">
                                             {searchTerm
-                                                ? t('profile.noGamesFoundSearch', { term: searchTerm, category: statusLabel(selectedCategory).toLowerCase() })
-                                                : t('profile.noGamesInCategory', { category: statusLabel(selectedCategory).toLowerCase() })
+                                                ? t('profile.noGamesFoundSearch', {
+                                                      term: searchTerm,
+                                                      category: selectedCategory === 'all'
+                                                          ? t('profile.allStatuses').toLowerCase()
+                                                          : statusLabel(selectedCategory).toLowerCase(),
+                                                  })
+                                                : t('profile.noGamesInCategory', {
+                                                      category: selectedCategory === 'all'
+                                                          ? t('profile.allStatuses').toLowerCase()
+                                                          : statusLabel(selectedCategory).toLowerCase(),
+                                                  })
                                             }
                                         </p>
                                         {searchTerm && (
@@ -487,8 +560,8 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 </div>
                             ) : (
                                 <div className="animate-slide-in-up">
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
-                                        {filteredGames.map((game, index) => {
+                                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+                                        {visibleGames.map((game, index) => {
                                             // Arcade rows render with the arcade card; IGDB rows with GameCard.
                                             if (game.playComboGame) {
                                                 const playTarget = {
@@ -503,6 +576,8 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                             url: game.playComboGame.url ?? '',
                                                             description: game.playComboGame.description ?? '',
                                                         }}
+                                                        status={gameStatuses[targetKey(playTarget)] ?? game.status}
+                                                        onStatusChange={refreshAfterStatusChange}
                                                     />
                                                 );
                                             }
@@ -520,6 +595,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                     key={game.id || `game-${index}`}
                                                     game={game.gameDetails}
                                                     userGameStatus={userGameStatus}
+                                                    onStatusChange={refreshAfterStatusChange}
                                                 />
                                             );
                                         })}
