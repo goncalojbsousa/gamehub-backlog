@@ -24,7 +24,7 @@ const AuthSuccessPage: React.FC = () => {
       ></div>
 
       <div className="relative w-100 p-8 rounded-lg shadow-md bg-color_sec text-center text-color_text">
-        <div className="flex items-center gap-2 bg-green-600 rounded-lg p-4">
+        <div className="flex items-center gap-2 bg-green-700 text-white rounded-lg p-4">
           <RxCheckCircled className="icon" />
 
           <p>{t('auth.successTitle')}</p>

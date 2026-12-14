@@ -98,7 +98,7 @@ export const SystemStats: React.FC = () => {
       title: t('adm.activeUsers'),
       value: stats.activeUsers,
       icon: <FiCheckCircle />,
-      color: 'bg-green-500',
+      color: 'bg-green-600',
       description: t('adm.nonBanned')
     },
     {
@@ -119,14 +119,14 @@ export const SystemStats: React.FC = () => {
       title: t('adm.gamesTracked'),
       value: stats.totalGames,
       icon: <FaGamepad />,
-      color: 'bg-orange-500',
+      color: 'bg-orange-600',
       description: t('adm.gamesWithStatus')
     },
     {
       title: t('adm.averageRating'),
       value: stats.averageRating.toFixed(1),
       icon: <FiStar />,
-      color: 'bg-yellow-500',
+      color: 'bg-yellow-700',
       description: t('adm.overallRating')
     },
     {

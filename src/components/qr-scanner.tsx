@@ -190,7 +190,7 @@ export default function QrScanner({ open, onClose, onDetected }: QrScannerProps)
                         <button
                             type="button"
                             onClick={onClose}
-                            className="w-full rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white hover:opacity-90"
+                            className="w-full rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white dark:text-background hover:opacity-90"
                         >
                             {t('gamif.family.scanClose')}
                         </button>

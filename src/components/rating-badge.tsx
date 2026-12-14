@@ -22,40 +22,40 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
   const getColorScheme = (score: number) => {
     if (score >= 90) {
       return {
-        bg: 'bg-emerald-500',
+        bg: 'bg-emerald-700',
         text: 'text-emerald-50',
-        border: 'border-emerald-600',
+        border: 'border-emerald-800',
         label: t('rating.excellent')
       };
     }
     if (score >= 80) {
       return {
-        bg: 'bg-blue-500',
+        bg: 'bg-blue-700',
         text: 'text-blue-50',
-        border: 'border-blue-600',
+        border: 'border-blue-800',
         label: t('rating.veryGood')
       };
     }
     if (score >= 70) {
       return {
-        bg: 'bg-amber-500',
+        bg: 'bg-amber-700',
         text: 'text-amber-50',
-        border: 'border-amber-600',
+        border: 'border-amber-800',
         label: t('rating.good')
       };
     }
     if (score >= 60) {
       return {
-        bg: 'bg-orange-500',
+        bg: 'bg-orange-700',
         text: 'text-orange-50',
-        border: 'border-orange-600',
+        border: 'border-orange-800',
         label: t('rating.regular')
       };
     }
     return {
-      bg: 'bg-red-500',
+      bg: 'bg-red-700',
       text: 'text-red-50',
-      border: 'border-red-600',
+      border: 'border-red-800',
       label: t('rating.bad')
     };
   };

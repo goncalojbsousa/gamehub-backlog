@@ -218,7 +218,7 @@ const Roadmap = () => {
                           <ul className="space-y-1">
                             {item.features.map((feature, idx) => (
                               <li key={idx} className="text-color_text_sec flex items-start gap-2">
-                                <span className="text-green-500 mt-1">•</span>
+                                <span className="text-green-600 mt-1">•</span>
                                 {feature}
                               </li>
                             ))}

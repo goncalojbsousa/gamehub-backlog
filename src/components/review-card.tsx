@@ -357,7 +357,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                       onClick={handleDeleteClick}
                       className={`text-xs transition-colors flex items-center gap-1 px-2 sm:px-3 py-1 rounded-lg ${
                         isOwnReview 
-                          ? "text-red-500 hover:text-red-600 hover:bg-red-100" 
+                          ? "text-color_error hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950 dark:hover:text-red-400" 
                           : "text-orange-500 hover:text-orange-600 hover:bg-orange-100"
                       }`}
                       title={isOwnReview ? t('review.delete') : t('review.deleteAsAdmin')}

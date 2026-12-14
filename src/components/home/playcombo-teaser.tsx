@@ -60,7 +60,7 @@ export default function PlaycomboTeaser() {
 
         <Link
           href="/play"
-          className="mt-2 inline-block w-full rounded-lg bg-color_accent px-5 py-3 text-center text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none sm:w-auto"
+          className="mt-2 inline-block w-full rounded-lg bg-color_accent px-5 py-3 text-center text-sm font-semibold text-white dark:text-background transition-opacity duration-200 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none sm:w-auto"
         >
           {t('play.browseAll', { count: playComboCount })}
         </Link>

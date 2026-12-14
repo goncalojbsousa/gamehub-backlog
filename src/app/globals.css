@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* dark: variants track the site's data-theme toggle (set on <html> by the
+   inline script in layout.tsx) — not OS preference, not a .dark class. */
+@custom-variant dark (&:where([data-theme='dark'] *));
+
 /* Tailwind v4 tokens mapped to existing CSS variables */
 @theme {
   --breakpoint-xs: 30rem; /* 480px — labels/chips use hidden xs:inline; must stay defined */
@@ -39,11 +43,13 @@
   --border_detail: theme('colors.zinc.200');
   --border_detail_sec: theme('colors.blue.500');
 
-  --input_detail: theme('colors.zinc.400');
+  /* Round 48 contrast pass (WCAG AA): zinc-500/red-600/green-700/blue-600
+     clear their required ratios on the light page; the -400/-500 shades did not. */
+  --input_detail: theme('colors.zinc.500');
 
-  --color_error: theme('colors.red.500');
-  --color_success: theme('colors.green.500');
-  --color_accent: theme('colors.blue.500');
+  --color_error: theme('colors.red.600');
+  --color_success: theme('colors.green.700');
+  --color_accent: theme('colors.blue.600');
 
   /* "9K" in the wordmark. Two tones need two values: violet.600 clears AA on the
      zinc-50 page, while the lighter violet.400 is the one that clears it on the
@@ -68,15 +74,19 @@
   --color_click: theme('colors.stone.700');
 
   --color_text: theme('colors.white');
-  --color_text_sec: theme('colors.gray.400');
+  /* gray-300 clears 4.5:1 on the hovered row (stone-700); gray-400 was 3.95. */
+  --color_text_sec: theme('colors.gray.300');
   --color_icons: theme('colors.white');
-  --btn_logout: theme('colors.red.500');
+  /* red-600 so white logout text on hover clears 4.5:1 (red-500 was 3.82). */
+  --btn_logout: theme('colors.red.600');
   --border_detail: theme('colors.neutral.700');
   --border_detail_sec: theme('colors.blue.500');
 
   --input_detail: theme('colors.stone.500');
 
-  --color_error: theme('colors.red.500');
+  /* red-400: as TEXT it clears 4.5:1 on the stone-800 card (red-500 was 3.98);
+     the four bg-color_error headings carry their own explicit text colors. */
+  --color_error: theme('colors.red.400');
   --color_success: theme('colors.green.500');
   --color_accent: theme('colors.blue.400');
 

@@ -294,7 +294,7 @@ export const UserManagement: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => handleUnbanUser(user.id)}
-                    className="px-3 py-1 text-xs bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                    className="px-3 py-1 text-xs bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors"
                   >
                     {t('adm.unbanUser')}
                   </button>
