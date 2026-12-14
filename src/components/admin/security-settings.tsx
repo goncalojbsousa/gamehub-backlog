@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { Notification } from '@/src/components/notification';
+import { useToast } from '@/src/components/use-toast';
 
 /**
  * SecuritySettings component - Administrative security management interface
@@ -16,6 +18,7 @@ export const SecuritySettings: React.FC = () => {
 
   // State management for security test operations
   const [isLoading, setIsLoading] = useState(false);
+  const { toast, showError, showSuccess, clear } = useToast();
 
   // Configuration for active security features
   const securityFeatures = [
@@ -111,13 +114,13 @@ export const SecuritySettings: React.FC = () => {
       const result = await response.json();
       
       if (result.success) {
-        alert(t('adm.testPassed', { content: result.sanitizedContent }));
+        showSuccess(t('adm.testPassed', { content: result.sanitizedContent }));
       } else {
-        alert(t('adm.testFailed', { error: result.error }));
+        showError(t('adm.testFailed', { error: result.error }));
       }
     } catch (error) {
       console.error('Error running security test:', error);
-      alert(t('adm.testError'));
+      showError(t('adm.testError'));
     } finally {
       setIsLoading(false);
     }
@@ -245,6 +248,15 @@ export const SecuritySettings: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {toast && (
+        <Notification
+          message={toast.message}
+          type={toast.type}
+          position="bottom-right"
+          onClose={clear}
+        />
+      )}
     </div>
   );
 }; 

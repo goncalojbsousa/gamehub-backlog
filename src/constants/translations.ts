@@ -1131,6 +1131,10 @@ const vi = {
         "quản lý game",
     "a11y.ogImage":
         "Logo GameHub",
+    "confirm":
+        "Xác nhận",
+    "working":
+        "Đang xử lý…",
 };
 
 const en: Catalogue = {
@@ -2220,6 +2224,10 @@ const en: Catalogue = {
         "game tracker",
     "a11y.ogImage":
         "GameHub logo",
+    "confirm":
+        "Confirm",
+    "working":
+        "Working…",
 };
 
 const zh: Catalogue = {
@@ -3309,6 +3317,10 @@ const zh: Catalogue = {
         "游戏追踪",
     "a11y.ogImage":
         "GameHub 标志",
+    "confirm":
+        "确认",
+    "working":
+        "处理中…",
 };
 
 const es: Catalogue = {
@@ -4398,6 +4410,10 @@ const es: Catalogue = {
         "gestor de juegos",
     "a11y.ogImage":
         "Logotipo de GameHub",
+    "confirm":
+        "Confirmar",
+    "working":
+        "Procesando…",
 };
 
 const hi: Catalogue = {
@@ -5487,6 +5503,10 @@ const hi: Catalogue = {
         "गेम ट्रैकर",
     "a11y.ogImage":
         "GameHub लोगो",
+    "confirm":
+        "पुष्टि करें",
+    "working":
+        "प्रोसेस हो रहा है…",
 };
 
 const ar: Catalogue = {
@@ -6576,6 +6596,10 @@ const ar: Catalogue = {
         "متتبّع الألعاب",
     "a11y.ogImage":
         "شعار GameHub",
+    "confirm":
+        "تأكيد",
+    "working":
+        "جارٍ المعالجة…",
 };
 
 const fr: Catalogue = {
@@ -7665,6 +7689,10 @@ const fr: Catalogue = {
         "gestionnaire de jeux",
     "a11y.ogImage":
         "Logo GameHub",
+    "confirm":
+        "Confirmer",
+    "working":
+        "Traitement…",
 };
 
 const pt: Catalogue = {
@@ -8754,6 +8782,10 @@ const pt: Catalogue = {
         "gestor de jogos",
     "a11y.ogImage":
         "Logotipo do GameHub",
+    "confirm":
+        "Confirmar",
+    "working":
+        "Processando…",
 };
 
 const ru: Catalogue = {
@@ -9843,6 +9875,10 @@ const ru: Catalogue = {
         "трекер игр",
     "a11y.ogImage":
         "Логотип GameHub",
+    "confirm":
+        "Подтвердить",
+    "working":
+        "Обработка…",
 };
 
 const ja: Catalogue = {
@@ -10932,6 +10968,10 @@ const ja: Catalogue = {
         "ゲーム管理",
     "a11y.ogImage":
         "GameHub のロゴ",
+    "confirm":
+        "確認",
+    "working":
+        "処理中…",
 };
 
 const ko: Catalogue = {
@@ -12021,6 +12061,10 @@ const ko: Catalogue = {
         "게임 트래커",
     "a11y.ogImage":
         "GameHub 로고",
+    "confirm":
+        "확인",
+    "working":
+        "처리 중…",
 };
 
 const it: Catalogue = {
@@ -13110,6 +13154,10 @@ const it: Catalogue = {
         "gestore di giochi",
     "a11y.ogImage":
         "Logo di GameHub",
+    "confirm":
+        "Conferma",
+    "working":
+        "Elaborazione…",
 };
 
 export type TranslationKey = keyof typeof vi;

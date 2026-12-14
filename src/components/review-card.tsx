@@ -113,11 +113,13 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
         // Optionally refresh the page or show a success message
         window.location.reload();
       } else {
-        alert(apiErrorMessage(result, t, 'review.banFailed'));
+        // The card already renders a <Notification> toast, so a failed ban is
+        // reported there rather than through the browser's alert().
+        setToast({ message: apiErrorMessage(result, t, 'review.banFailed'), type: 'error' });
       }
     } catch (error) {
       console.error("Error banning user:", error);
-      alert(t('review.banFailed'));
+      setToast({ message: t('review.banFailed'), type: 'error' });
     } finally {
       setIsBanning(false);
     }
