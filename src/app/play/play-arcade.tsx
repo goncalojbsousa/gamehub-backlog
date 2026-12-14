@@ -83,8 +83,51 @@ export default function PlayArcade() {
                     they have actually opened a game. */}
                 <RecentlyPlayed />
 
-                {/* Category rail, at the top by design */}
-                <nav aria-label={t('play.title')} className="mb-6">
+                {/* Category chooser.
+                    Two controls for the same state on purpose:
+                      - the <select> is the one the reference portal opens with
+                        ("Chọn thể loại"), and it is the only workable control
+                        on a phone, where 15 chips in a horizontal rail hide
+                        most of themselves off-screen;
+                      - the rail stays for pointer users, because it shows the
+                        counts and switches in one click.
+                    Both read and write `active`, so they cannot disagree. */}
+                <div className="mb-4">
+                    <label
+                        htmlFor="play-category"
+                        className="mb-2 block text-sm font-medium text-color_text"
+                    >
+                        {t('play.chooseCategory')}
+                    </label>
+                    <div className="relative max-w-xl">
+                        <select
+                            id="play-category"
+                            value={active}
+                            onChange={(event) => {
+                                setActive(event.target.value as PlayComboCategoryId | 'all');
+                                setQuery('');
+                            }}
+                            className="w-full appearance-none rounded-lg border border-border_detail bg-color_sec px-4 py-3 pr-11 text-color_text transition-colors hover:bg-color_hover focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20"
+                        >
+                            <option value="all">
+                                {t('play.chooseCategoryAll', { count: playComboCount })}
+                            </option>
+                            {PLAYCOMBO_CATEGORIES.map((category) => {
+                                const count = counts.get(category.id) ?? 0;
+                                if (!count) return null;
+                                return (
+                                    <option key={category.id} value={category.id}>
+                                        {label(category.id)} ({count})
+                                    </option>
+                                );
+                            })}
+                        </select>
+                        <ChevronDownIcon />
+                    </div>
+                </div>
+
+                {/* Same choice as chips, at the top by design */}
+                <nav aria-label={t('play.categoryLabel')} className="mb-6">
                     <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
                         <button
                             type="button"
@@ -209,6 +252,22 @@ export default function PlayArcade() {
                 <Footer />
             </div>
         </main>
+    );
+}
+
+/**
+ * Chevron for the native <select>, which hides its own arrow once
+ * `appearance-none` is applied. Purely decorative, so it is hidden from AT.
+ */
+function ChevronDownIcon() {
+    return (
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons"
+        >
+            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
+        </svg>
     );
 }
 
