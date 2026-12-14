@@ -121,13 +121,13 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                             value={searchTerm}
                                             onChange={(e) => setSearchTerm(e.target.value)}
                                             placeholder={t('search.placeholder')}
-                                            className="w-full p-4 pl-12 rounded-lg bg-color_main border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec"
+                                            className="w-full p-4 pl-12 rounded-lg bg-color_main border border-border_detail transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail text-color_text placeholder-color_text_sec"
                                         />
                                         <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 fill-color_icons w-5 h-5" />
                                     </div>
                                     <button 
                                         type="submit" 
-                                        className="w-full px-8 py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 sm:w-auto"
+                                        className="w-full px-8 py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 sm:w-auto"
                                     >
                                         {t('search.button')}
                                     </button>
@@ -178,7 +178,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
             </div>
 
             {/* Mobile/Tablet Filters Modal */}
-            <div className={`fixed inset-0 bg-black bg-opacity-50 z-50 lg:hidden transition-all duration-300 ${isFiltersOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+            <div className={`fixed inset-0 bg-black bg-opacity-50 z-50 lg:hidden transition duration-300 ${isFiltersOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
                 <div className={`absolute right-0 top-0 h-full w-full max-w-sm bg-color_main shadow-2xl transition-transform duration-300 filter-modal-enter ${isFiltersOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                     <div className="flex flex-col h-full">
                         {/* Header */}
@@ -201,7 +201,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                         <div className="p-6 border-t border-border_detail">
                             <button
                                 onClick={() => setIsFiltersOpen(false)}
-                                className="w-full py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium"
+                                className="w-full py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium"
                             >
                                 {t('search.applyFilters')}
                             </button>
@@ -336,7 +336,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                                 setSearchTerm("");
                                                 router.push("/search");
                                             }}
-                                            className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium"
+                                            className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium"
                                         >
                                             {t('search.clear')}
                                         </button>

@@ -120,7 +120,7 @@ export const ShareButtons: React.FC<ShareButtonsProps> = ({ title, url, descript
             {/* Copy Link */}
             <button
                 onClick={() => handleShare('copy')}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition duration-200 hover:scale-110 ${
                     copied 
                         ? 'bg-green-500 text-white' 
                         : 'bg-color_reverse_sec hover:bg-color_reverse text-color_main'

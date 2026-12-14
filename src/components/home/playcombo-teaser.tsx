@@ -115,7 +115,7 @@ function CategoryRail({ label, games }: { label: string; games: PlayComboGame[];
             type="button"
             onClick={() => scrollBy(-1)}
             aria-label={t('play.scrollPrev')}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
           >
             <span aria-hidden="true" className="text-lg leading-none">‹</span>
           </button>
@@ -123,7 +123,7 @@ function CategoryRail({ label, games }: { label: string; games: PlayComboGame[];
             type="button"
             onClick={() => scrollBy(1)}
             aria-label={t('play.scrollNext')}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
           >
             <span aria-hidden="true" className="text-lg leading-none">›</span>
           </button>

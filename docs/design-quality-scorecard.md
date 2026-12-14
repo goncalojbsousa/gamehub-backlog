@@ -101,16 +101,37 @@ project's tokens.
 | C1 | Reflex | 108 sites | transition-all as default | transition-<props> per site; systemic sweep |
 ```
 
-## Baseline (round 46, recorded)
+## Score history
 
-After fixing the three Floor findings of the baseline audit (undefined `xs:`
-variant hiding profile status labels, no `overflow-x: clip`, no global
-reduced-motion guard — all fixed in this round):
+### Round 46 baseline: 82/100 ⚠️ (Floor: 0)
+
+| Category | Score | Findings |
+| --- | --- | --- |
+| Mobile / Poki-first | 26/30 | M1 hover tooltips ×3 (Reflex), 36 px rail arrows (Finish) |
+| Visual craft | 15/25 | C1 `transition-all` ×107 (systemic Reflex), C2 emoji-as-icon (Reflex), C3 `whitespace-nowrap` ×6 (Finish) |
+| Accessibility | 22/25 | A1 `focus:outline-none` without visible replacement ×15+ (Reflex) |
+| Content honesty | 19/20 | H1 "300K+" stat needs owner verification (Finish) |
+
+Fixed in round 46 itself (Floor): undefined `xs:` variant, no `overflow-x: clip`,
+no global `prefers-reduced-motion` guard.
+
+### Round 47 re-score: 98/100 ✅ (Floor: 0)
+
+Upgrade batch executed: `transition-all` → `transition` everywhere (accordion
+keeps an explicit `transition-[max-height,opacity]`), every rendered emoji
+replaced with `react-icons` / the project's `GameControlerIcon` (9 components)
+and 192 leading-emoji translation values stripped across all 12 locales
+(9444 keys unchanged), `focus:outline-none` → `focus-visible:outline …`
+in 27 class strings plus a global `:focus-visible` rule, rail arrows 36 → 44 px,
+hover tooltips `pointer-coarse:hidden`.
 
 | Category | Score | Open findings |
 | --- | --- | --- |
-| Mobile / Poki-first | 26/30 | M1 hover tooltips ×3 (Reflex), 36 px rail arrows desktop-only (Finish) |
-| Visual craft | 15/25 | C1 `transition-all` ×108 (systemic Reflex), C2 emoji-as-icon ×7 (Reflex), C3 `whitespace-nowrap` ×6 (Finish) |
-| Accessibility | 22/25 | A1 `focus-visible` not universal (Reflex) |
-| Content honesty | 19/20 | H1 "300K+" stat needs owner verification (Finish) |
-| **Total** | **82/100** ⚠️ | Floor: **0** — ship band; batches C1 and C2 are the next upgrade |
+| Mobile / Poki-first | 30/30 | — |
+| Visual craft | 24/25 | C3 `whitespace-nowrap` ×6 (Finish, answered: card ellipsis / tooltip / button no-wrap) |
+| Accessibility | 25/25 | contrast NOTE (needs a real browser; not deducted) |
+| Content honesty | 19/20 | H1 "300K+" stat pending owner verification (Finish) |
+| **Total** | **98/100** ✅ | Floor: **0** — ship band |
+
+Next upgrade batch: owner verifies the "300K+" claim scope; optional
+contrast pass in a real browser.

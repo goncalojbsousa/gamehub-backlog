@@ -51,7 +51,7 @@ export default function NavbarSession() {
     // of the bar, with the label kept for screen readers.
     return (
         <>
-            <SignInButton className="hidden sm:block text-color_main bg-color_reverse_sec border border-border_detail rounded-lg py-2 px-6 transition-all duration-200 hover:bg-color_reverse hover:shadow-lg hover:-translate-y-0.5 font-medium">
+            <SignInButton className="hidden sm:block text-color_main bg-color_reverse_sec border border-border_detail rounded-lg py-2 px-6 transition duration-200 hover:bg-color_reverse hover:shadow-lg hover:-translate-y-0.5 font-medium">
                 {t('nav.signIn')}
             </SignInButton>
             <button

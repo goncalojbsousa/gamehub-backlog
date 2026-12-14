@@ -73,7 +73,7 @@ export function GameStatusControls({ target }: { target: GameTarget }) {
                         onClick={() => handleStatusUpdate(value)}
                         disabled={isUpdating}
                         aria-pressed={active}
-                        className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 px-4 py-3 font-medium transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none ${
+                        className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 px-4 py-3 font-medium transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none ${
                             active
                                 ? 'scale-105 border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                 : 'border-border_detail bg-color_sec text-color_text hover:border-color_reverse_sec hover:bg-color_hover'

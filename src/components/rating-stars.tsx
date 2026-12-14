@@ -70,7 +70,7 @@ export const RatingStars: React.FC<RatingStarsProps> = ({
         {[0, 1, 2, 3, 4].map((starIndex) => (
           <div
             key={starIndex}
-            className={`transition-all duration-200 ${
+            className={`transition duration-200 ${
               interactive ? 'cursor-pointer hover:scale-110' : ''
             }`}
             onClick={() => handleStarClick(starIndex)}
@@ -82,7 +82,7 @@ export const RatingStars: React.FC<RatingStarsProps> = ({
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="transition-all duration-200"
+              className="transition duration-200"
             >
               {/* Estrela de fundo (sempre visível) */}
               <path
@@ -96,7 +96,7 @@ export const RatingStars: React.FC<RatingStarsProps> = ({
                 d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
                 fill={getStarColor(starIndex, currentRating)}
                 opacity={currentRating > starIndex ? 1 : 0}
-                className="transition-all duration-200"
+                className="transition duration-200"
               />
             </svg>
           </div>

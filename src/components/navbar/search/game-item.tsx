@@ -17,7 +17,7 @@ export const GameItem: React.FC<GameItemProps> = ({ game }) => {
     const releaseDate = game.first_release_date ? convertUnixToDate(game.first_release_date, locale) : '';
 
     return (
-        <div className="flex p-3 rounded-lg hover:bg-color_hover transition-all duration-200">
+        <div className="flex p-3 rounded-lg hover:bg-color_hover transition duration-200">
             <Link href={`/game/${game.slug}`} className="flex w-full items-start gap-3">
                 <Image
                     src={game.cover ? "https:" + getCoverBigUrl(game.cover.url) : "/cover.webp"}

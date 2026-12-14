@@ -31,9 +31,9 @@ export const Accordion: React.FC<AccordionProps> = ({ title, filters, selectedFi
     };
 
     return (
-        <div className="rounded-lg p-4 pt-0 transition-all duration-200 hover:bg-color_hover/5">
+        <div className="rounded-lg p-4 pt-0 transition duration-200 hover:bg-color_hover/5">
             <h2
-                className={`flex justify-between cursor-pointer transition-all duration-200 ${isOpen ? 'text-color_text' : 'text-color_text_sec'} hover:text-color_text select-none`}
+                className={`flex justify-between cursor-pointer transition duration-200 ${isOpen ? 'text-color_text' : 'text-color_text_sec'} hover:text-color_text select-none`}
                 onClick={toggleAccordion}
             >
                 {title}
@@ -41,12 +41,12 @@ export const Accordion: React.FC<AccordionProps> = ({ title, filters, selectedFi
                     ▼
                 </span>
             </h2>
-            <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'}`}>
+            <div className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'}`}>
                 <div className="mt-4 space-y-1">
                     {filters.map((filter, index) => (
                         <div
                             key={filter}
-                            className={`flex items-center p-2 rounded-lg cursor-pointer transition-all duration-200 transform hover:scale-[1.02] hover:shadow-sm ${
+                            className={`flex items-center p-2 rounded-lg cursor-pointer transition duration-200 transform hover:scale-[1.02] hover:shadow-sm ${
                                 selectedFilters.includes(filter) 
                                     ? 'bg-color_main shadow-sm scale-[1.01]' 
                                     : 'hover:bg-color_hover'
@@ -64,7 +64,7 @@ export const Accordion: React.FC<AccordionProps> = ({ title, filters, selectedFi
                                 onChange={() => handleFilterClick(filter)}
                                 className="peer hidden"
                             />
-                            <div className={`w-5 h-5 flex items-center justify-center border-2 rounded-lg transition-all duration-200 ${
+                            <div className={`w-5 h-5 flex items-center justify-center border-2 rounded-lg transition duration-200 ${
                                 selectedFilters.includes(filter) 
                                     ? 'border-color_accent bg-color_accent' 
                                     : 'border-border_detail hover:border-color_accent'

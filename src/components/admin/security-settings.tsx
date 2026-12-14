@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { Notification } from '@/src/components/notification';
 import { useToast } from '@/src/components/use-toast';
+import { FiShield, FiCheckCircle, FiKey, FiTrash2, FiAlertTriangle, FiBarChart2, FiRefreshCw, FiLock } from 'react-icons/fi';
+import { FaBan } from 'react-icons/fa';
 
 /**
  * SecuritySettings component - Administrative security management interface
@@ -27,42 +29,42 @@ export const SecuritySettings: React.FC = () => {
       description: t('adm.f1Desc'),
       status: t('adm.featureStatus'),
       statusColor: 'text-green-600',
-      icon: '🛡️'
+      icon: <FiShield />
     },
     {
       title: t('adm.f2Title'),
       description: t('adm.f2Desc'),
       status: t('adm.featureStatus'),
       statusColor: 'text-green-600',
-      icon: '✅'
+      icon: <FiCheckCircle />
     },
     {
       title: t('adm.f3Title'),
       description: t('adm.f3Desc'),
       status: t('adm.featureStatus'),
       statusColor: 'text-green-600',
-      icon: '🔐'
+      icon: <FiKey />
     },
     {
       title: t('adm.f4Title'),
       description: t('adm.f4Desc'),
       status: t('adm.featureStatus'),
       statusColor: 'text-green-600',
-      icon: '🚫'
+      icon: <FaBan />
     },
     {
       title: t('adm.f5Title'),
       description: t('adm.f5Desc'),
       status: t('adm.featureStatus'),
       statusColor: 'text-green-600',
-      icon: '🧹'
+      icon: <FiTrash2 />
     },
     {
       title: t('adm.f6Title'),
       description: t('adm.f6Desc'),
       status: t('adm.featureStatus'),
       statusColor: 'text-green-600',
-      icon: '🔑'
+      icon: <FiKey />
     }
   ];
 
@@ -204,7 +206,7 @@ export const SecuritySettings: React.FC = () => {
           <div className="space-y-3">
             {/* Regular security audits recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-yellow-500 text-lg">⚠️</span>
+              <span className="text-yellow-500 text-lg"><FiAlertTriangle /></span>
               <div>
                 <h4 className="font-medium text-color_text">{t('adm.r1Title')}</h4>
                 <p className="text-sm text-color_text_sec">
@@ -215,7 +217,7 @@ export const SecuritySettings: React.FC = () => {
             
             {/* User activity monitoring recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-blue-500 text-lg">📊</span>
+              <span className="text-blue-500 text-lg"><FiBarChart2 /></span>
               <div>
                 <h4 className="font-medium text-color_text">{t('adm.r2Title')}</h4>
                 <p className="text-sm text-color_text_sec">
@@ -226,7 +228,7 @@ export const SecuritySettings: React.FC = () => {
             
             {/* Dependency updates recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-green-500 text-lg">🔄</span>
+              <span className="text-green-500 text-lg"><FiRefreshCw /></span>
               <div>
                 <h4 className="font-medium text-color_text">{t('adm.r3Title')}</h4>
                 <p className="text-sm text-color_text_sec">
@@ -237,7 +239,7 @@ export const SecuritySettings: React.FC = () => {
             
             {/* Backup strategy recommendation */}
             <div className="flex items-start gap-3">
-              <span className="text-purple-500 text-lg">🔒</span>
+              <span className="text-purple-500 text-lg"><FiLock /></span>
               <div>
                 <h4 className="font-medium text-color_text">{t('adm.r4Title')}</h4>
                 <p className="text-sm text-color_text_sec">

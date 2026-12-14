@@ -21,7 +21,7 @@ const ThemeToggle: React.FC = () => {
     return (
         <button
             onClick={toggleDarkMode}
-            className="p-2 rounded-full bg-color_main text-color_text hover:bg-color_sec transition-colors focus:outline-none"
+            className="p-2 rounded-full bg-color_main text-color_text hover:bg-color_sec transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
             aria-label={darkMode ? t('theme.enableLight') : t('theme.enableDark')}
         >
             {/* Render icon based on current theme */}

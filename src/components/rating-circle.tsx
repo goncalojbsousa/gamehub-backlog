@@ -80,7 +80,7 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
   return (
     <div 
       style={{ width: size, height: size, position: 'relative' }} 
-      className={`text-color_text transition-all duration-300 hover:scale-105 ${className}`}
+      className={`text-color_text transition duration-300 hover:scale-105 ${className}`}
     >
       <svg width={size} height={size} className="transform -rotate-90">
         {/* Background circle */}
@@ -112,7 +112,7 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
           r={radius}
           cx={size / 2}
           cy={size / 2}
-          className="transition-all duration-1000 ease-out"
+          className="transition duration-1000 ease-out"
           style={{
             filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
           }}
@@ -128,7 +128,7 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
           transform: 'translate(-50%, -50%)',
           textAlign: 'center',
         }}
-        className="transition-all duration-300"
+        className="transition duration-300"
       >
         <div 
           style={{
@@ -137,7 +137,7 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
             color: getColor(normalizedScore),
             lineHeight: 1,
           }}
-          className="transition-all duration-300"
+          className="transition duration-300"
         >
           {animatedScore}
           {showPercentage && '%'}
@@ -171,7 +171,7 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
           background: `radial-gradient(circle, ${getColor(normalizedScore)}20 0%, transparent 70%)`,
           pointerEvents: 'none',
         }}
-        className="transition-all duration-300"
+        className="transition duration-300"
       />
     </div>
   );

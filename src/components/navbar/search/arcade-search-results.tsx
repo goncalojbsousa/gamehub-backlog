@@ -28,7 +28,7 @@ export const ArcadeSearchResults: React.FC<ArcadeSearchResultsProps> = ({ games 
                 <li key={game.id}>
                     <Link
                         href={`/play/${game.id}`}
-                        className="flex items-start gap-3 rounded-lg p-3 transition-all duration-200 hover:bg-color_hover"
+                        className="flex items-start gap-3 rounded-lg p-3 transition duration-200 hover:bg-color_hover"
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img

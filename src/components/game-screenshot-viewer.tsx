@@ -87,7 +87,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                         <button
                             onClick={scrollLeft}
                             disabled={!canGoLeft}
-                            className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shadow-md transition-all duration-200 hover:scale-110 ${
+                            className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shadow-md transition duration-200 hover:scale-110 ${
                                 canGoLeft 
                                     ? 'bg-color_reverse_sec hover:bg-color_reverse text-color_main cursor-pointer' 
                                     : 'bg-color_main text-color_text_sec cursor-not-allowed opacity-50'
@@ -106,7 +106,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                                 return (
                                     <div 
                                         key={actualIndex} 
-                                        className={`flex-shrink-0 cursor-pointer transition-all duration-200 ${
+                                        className={`flex-shrink-0 cursor-pointer transition duration-200 ${
                                             selectedScreenshot?.url === screenshot.url 
                                                 ? 'scale-105' 
                                                 : 'hover:scale-105'
@@ -123,7 +123,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                                                 width={120}
                                                 height={67.5}
                                                 alt={t('a11y.screenshotIndex', { index: actualIndex + 1 })}
-                                                className={`w-16 h-9 sm:w-20 sm:h-11 object-cover transition-all duration-200 ${
+                                                className={`w-16 h-9 sm:w-20 sm:h-11 object-cover transition duration-200 ${
                                                     selectedScreenshot?.url === screenshot.url 
                                                         ? 'brightness-100 opacity-100' 
                                                         : 'brightness-75 opacity-80 hover:brightness-100 hover:opacity-100'
@@ -140,7 +140,7 @@ const ScreenshotViewer: React.FC<ScreenshotViewerProps> = ({ screenshots, select
                         <button
                             onClick={scrollRight}
                             disabled={!canGoRight}
-                            className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shadow-md transition-all duration-200 hover:scale-110 ${
+                            className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shadow-md transition duration-200 hover:scale-110 ${
                                 canGoRight 
                                     ? 'bg-color_reverse_sec hover:bg-color_reverse text-color_main cursor-pointer' 
                                     : 'bg-color_main text-color_text_sec cursor-not-allowed opacity-50'

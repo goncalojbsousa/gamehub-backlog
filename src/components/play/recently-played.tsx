@@ -10,7 +10,7 @@ import type { PlayComboGame } from '@/src/data/playcombo';
 /**
  * "Recently played on this site" - the arcade's local shelf, above the catalogue.
  *
- * Mirrors the reference catalogue's block ("🎮 Chơi gần đây trên trang này"),
+ * Mirrors the reference catalogue's block ("Chơi gần đây trên trang này"),
  * including its one important behaviour: **the whole section renders nothing at
  * all until the visitor has played something.** No heading, no empty rail, no
  * placeholder tiles - a first-time visitor sees the catalogue, not an apology.

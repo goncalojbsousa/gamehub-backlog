@@ -3,6 +3,7 @@
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { useLanguage } from "@/src/context/languageContext";
+import { FiLock } from 'react-icons/fi';
 
 /**
  * PrivateProfilePage component - Displays private profile message
@@ -38,7 +39,7 @@ export const PrivateProfilePage = () => {
             <div className="max-w-2xl mx-auto text-center">
               {/* Private profile message card */}
               <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail animate-slide-in-up">
-                <div className="text-6xl mb-4">🔒</div>
+                <div className="mb-4 text-color_icons"><FiLock className="w-16 h-16" /></div>
                 <h1 className="text-2xl font-bold text-color_text mb-4">{t('errors.privateProfileTitle')}</h1>
                 <p className="text-color_text_sec">
                   {t('errors.privateProfileText')}

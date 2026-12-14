@@ -19,6 +19,7 @@ import { RatingStars } from '@/src/components/rating-stars';
 import { getCoverImageUrl } from '@/src/utils/utils';
 import Image from 'next/image';
 import Link from 'next/link';
+import { FiAlertTriangle, FiFileText } from 'react-icons/fi';
 
 // Simple in-memory cache to persist user reviews state across unmounts (e.g., tab switches)
 const userReviewsCache: Record<string, {
@@ -287,12 +288,12 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
         return (
             <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail">
                 <div className="text-center">
-                    <div className="text-8xl mb-6">⚠️</div>
+                    <div className="mb-6 text-color_error"><FiAlertTriangle className="w-24 h-24" /></div>
                     <h3 className="text-2xl font-bold text-color_text mb-3">{t('reviews.errorTitle')}</h3>
                     <p className="text-color_text_sec text-lg mb-6">{error}</p>
                     <button
                         onClick={fetchReviews}
-                        className="px-8 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl focus:outline-none"
+                        className="px-8 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium shadow-lg hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                     >
                         {t('reviews.tryAgain')}
                     </button>
@@ -305,7 +306,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
         return (
             <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail">
                 <div className="text-center">
-                    <div className="text-8xl mb-6">📝</div>
+                    <div className="mb-6 text-color_icons"><FiFileText className="w-24 h-24" /></div>
                     <h3 className="text-2xl font-bold text-color_text mb-3">{t('reviews.noneTitle')}</h3>
                     <p className="text-color_text_sec text-lg">
                         {t('reviews.noneText', { username })}
@@ -338,7 +339,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                 <div className="flex gap-3">
                     <button
                         onClick={() => handleSortChange('createdAt')}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus:outline-none ${
+                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
                             sortBy === 'createdAt'
                                 ? 'bg-color_reverse_sec text-color_main'
                                 : 'bg-color_main text-color_text hover:bg-color_hover'
@@ -355,7 +356,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                     </button>
                     <button
                         onClick={() => handleSortChange('rating')}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus:outline-none ${
+                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
                             sortBy === 'rating'
                                 ? 'bg-color_reverse_sec text-color_main'
                                 : 'bg-color_main text-color_text hover:bg-color_hover'
@@ -421,12 +422,12 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                     const details = gameDetails[key];
                     const gameHref = details?.href ?? `/game/${details?.slug || review.gameId}`;
                     return (
-                    <div key={review.id} className="bg-gradient-to-br from-color_main to-color_sec rounded-xl p-6 border border-border_detail hover:shadow-lg transition-all duration-200 hover:border-color_reverse_sec group relative overflow-hidden">
+                    <div key={review.id} className="bg-gradient-to-br from-color_main to-color_sec rounded-xl p-6 border border-border_detail hover:shadow-lg transition duration-200 hover:border-color_reverse_sec group relative overflow-hidden">
                         <div className="relative z-10">
                         <div className="flex flex-col lg:flex-row gap-6">
                             <div className="flex-shrink-0">
                                 <Link href={gameHref}>
-                                    <div className="relative w-24 h-32 rounded-xl overflow-hidden bg-color_hover shadow-lg group-hover:shadow-xl transition-all duration-200 group-hover:scale-105">
+                                    <div className="relative w-24 h-32 rounded-xl overflow-hidden bg-color_hover shadow-lg group-hover:shadow-xl transition duration-200 group-hover:scale-105">
                                         {(() => {
                                             // Arcade rows ship their art URL; IGDB rows carry an IGDB cover path.
                                             const computedSrc = details?.image
@@ -518,7 +519,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                             <button
                                 onClick={() => handlePageChange(currentPage - 1)}
                                 disabled={currentPage === 1}
-                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus:outline-none"
+                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
                                 ← {t('reviews.previous')}
                             </button>
@@ -532,7 +533,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                             <button
                                 onClick={() => handlePageChange(currentPage + 1)}
                                 disabled={currentPage === totalPages}
-                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus:outline-none"
+                                className="px-6 py-3 bg-color_sec text-color_text rounded-lg hover:bg-color_hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
                                 {t('reviews.next')} →
                             </button>

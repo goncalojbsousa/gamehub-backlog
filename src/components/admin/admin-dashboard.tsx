@@ -8,6 +8,7 @@ import { ReportManagement } from './report-management';
 import { SystemStats } from './system-stats';
 import { SecuritySettings } from './security-settings';
 import { AuditLogs } from './audit-logs';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList } from 'react-icons/fi';
 
 /**
  * TabType - Available admin dashboard tabs
@@ -37,12 +38,12 @@ export const AdminDashboard: React.FC = () => {
 
   // Configuration for dashboard tabs
   const tabs = [
-    { id: 'users', name: t('adm.tabUsers'), icon: '👥' },
-    { id: 'reviews', name: t('adm.tabReviews'), icon: '📝' },
-    { id: 'reports', name: t('adm.tabReports'), icon: '🚩' },
-    { id: 'stats', name: t('adm.tabStats'), icon: '📊' },
-    { id: 'security', name: t('adm.tabSecurity'), icon: '🔒' },
-    { id: 'audit', name: t('adm.tabAudit'), icon: '📋' }
+    { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
+    { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
+    { id: 'reports', name: t('adm.tabReports'), icon: <FiFlag /> },
+    { id: 'stats', name: t('adm.tabStats'), icon: <FiBarChart2 /> },
+    { id: 'security', name: t('adm.tabSecurity'), icon: <FiLock /> },
+    { id: 'audit', name: t('adm.tabAudit'), icon: <FiList /> }
   ];
 
   // Loading state with skeleton animation
@@ -70,7 +71,7 @@ export const AdminDashboard: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`flex-1 px-6 py-4 text-sm font-medium transition-all duration-200 ${
+              className={`flex-1 px-6 py-4 text-sm font-medium transition duration-200 ${
                 activeTab === tab.id
                   ? 'bg-color_main text-color_text border-b-2 border-color_reverse_sec'
                   : 'text-color_text_sec hover:text-color_text hover:bg-color_hover'

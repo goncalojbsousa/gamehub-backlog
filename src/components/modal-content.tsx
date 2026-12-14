@@ -31,7 +31,7 @@ interface ButtonProps {
  */
 const SelectionButton: React.FC<ButtonProps> = ({ text, isSelected, onClick }) => (
     <button
-        className={`p-3 px-8 rounded-lg transition-all duration-200 font-medium text-sm whitespace-nowrap ${
+        className={`p-3 px-8 rounded-lg transition duration-200 font-medium text-sm whitespace-nowrap ${
             isSelected
                 ? 'bg-color_reverse_sec text-color_main border-2 border-color_reverse_sec shadow-lg transform scale-105'
                 : 'bg-color_main text-color_text border border-border_detail hover:bg-color_click hover:border-border_detail_sec hover:shadow-md transform hover:scale-105'
@@ -171,7 +171,7 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                     <div className="flex flex-col sm:flex-row gap-4">
                         {/* Update button with loading state */}
                         <button
-                            className="flex-1 bg-color_reverse_sec text-color_main py-4 px-8 rounded-lg hover:bg-color_reverse transition-all duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                            className="flex-1 bg-color_reverse_sec text-color_main py-4 px-8 rounded-lg hover:bg-color_reverse transition duration-200 font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                             onClick={handleUpdate}
                             disabled={isUpdating}
                         >
@@ -186,7 +186,7 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
                         </button>
                         {/* Cancel button */}
                         <button 
-                            className="flex-1 bg-color_main text-color_text py-4 px-8 rounded-lg hover:bg-color_click transition-all duration-200 font-medium border border-border_detail hover:border-red-500"
+                            className="flex-1 bg-color_main text-color_text py-4 px-8 rounded-lg hover:bg-color_click transition duration-200 font-medium border border-border_detail hover:border-red-500"
                             onClick={closeModal}
                         >
                             {t('cancel')}

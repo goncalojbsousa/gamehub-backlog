@@ -90,7 +90,7 @@ export function PlayComboCard({
     };
 
     return (
-        <div className="group relative block overflow-hidden rounded-xl bg-color_sec shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
+        <div className="group relative block overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl">
             <div className="relative">
                 {/* Backlog controls: same four statuses, same behaviour as GameCard */}
                 {isAuthenticated && (
@@ -104,7 +104,7 @@ export function PlayComboCard({
                                         onClick={(event) => handleStatusUpdate(value, event)}
                                         disabled={isUpdating}
                                         aria-pressed={active}
-                                        className={`rounded-lg border-2 p-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text ${
+                                        className={`rounded-lg border-2 p-2 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text ${
                                             active
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:border-color_reverse_sec hover:bg-color_hover'

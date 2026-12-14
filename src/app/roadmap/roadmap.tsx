@@ -161,7 +161,7 @@ const Roadmap = () => {
             {roadmapData.map((item, index) => (
               <div
                 key={item.id}
-                className={`bg-color_sec rounded-lg border border-border_detail overflow-hidden transition-all duration-300 ${
+                className={`bg-color_sec rounded-lg border border-border_detail overflow-hidden transition duration-300 ${
                   expandedItems.includes(item.id) ? 'shadow-lg' : 'shadow-md hover:shadow-lg'
                 }`}
               >

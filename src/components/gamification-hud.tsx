@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';
+import { FaFire } from 'react-icons/fa';
 
 /**
  * XP / HP heads-up display.
@@ -120,7 +121,7 @@ export default function GamificationHud({ className = '' }: { className?: string
                     className="hidden text-xs text-color_text_sec lg:inline"
                     title={t('gamif.hud.streak')}
                 >
-                    🔥 {snap.currentStreak}
+                    <FaFire className="mr-1 inline text-orange-500" /> {snap.currentStreak}
                 </span>
             )}
         </Link>

@@ -137,7 +137,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                     <button
                                         onClick={() => handleStatusUpdate('Played')}
                                         disabled={isUpdating}
-                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition-all duration-200 font-medium ${
+                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition duration-200 font-medium ${
                                             currentStatus === 'Played'
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
@@ -156,7 +156,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                     <button
                                         onClick={() => handleStatusUpdate('Playing')}
                                         disabled={isUpdating}
-                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition-all duration-200 font-medium ${
+                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition duration-200 font-medium ${
                                             currentStatus === 'Playing'
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
@@ -175,7 +175,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                     <button
                                         onClick={() => handleStatusUpdate('Dropped')}
                                         disabled={isUpdating}
-                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition-all duration-200 font-medium ${
+                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition duration-200 font-medium ${
                                             currentStatus === 'Dropped'
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
@@ -194,7 +194,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                     <button
                                         onClick={() => handleStatusUpdate('Plan to play')}
                                         disabled={isUpdating}
-                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition-all duration-200 font-medium ${
+                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition duration-200 font-medium ${
                                             currentStatus === 'Plan to play'
                                                 ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg scale-105'
                                                 : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'

@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { FiUsers, FiCheckCircle, FiFileText, FiStar, FiCalendar, FiUserPlus } from 'react-icons/fi';
+import { FaBan, FaGamepad } from 'react-icons/fa';
 
 /**
  * SystemStats interface - Represents platform statistics and metrics
@@ -88,56 +90,56 @@ export const SystemStats: React.FC = () => {
     {
       title: t('adm.totalUsers'),
       value: stats.totalUsers,
-      icon: '👥',
+      icon: <FiUsers />,
       color: 'bg-blue-500',
       description: t('adm.registeredUsers')
     },
     {
       title: t('adm.activeUsers'),
       value: stats.activeUsers,
-      icon: '✅',
+      icon: <FiCheckCircle />,
       color: 'bg-green-500',
       description: t('adm.nonBanned')
     },
     {
       title: t('adm.bannedUsers'),
       value: stats.bannedUsers,
-      icon: '🚫',
+      icon: <FaBan />,
       color: 'bg-red-500',
       description: t('adm.suspendedAccounts')
     },
     {
       title: t('adm.totalReviews'),
       value: stats.totalReviews,
-      icon: '📝',
+      icon: <FiFileText />,
       color: 'bg-purple-500',
       description: t('adm.allReviewsLabel')
     },
     {
       title: t('adm.gamesTracked'),
       value: stats.totalGames,
-      icon: '🎮',
+      icon: <FaGamepad />,
       color: 'bg-orange-500',
       description: t('adm.gamesWithStatus')
     },
     {
       title: t('adm.averageRating'),
       value: stats.averageRating.toFixed(1),
-      icon: '⭐',
+      icon: <FiStar />,
       color: 'bg-yellow-500',
       description: t('adm.overallRating')
     },
     {
       title: t('adm.reviewsThisMonth'),
       value: stats.reviewsThisMonth,
-      icon: '📅',
+      icon: <FiCalendar />,
       color: 'bg-indigo-500',
       description: t('adm.newReviews')
     },
     {
       title: t('adm.newUsersThisMonth'),
       value: stats.usersThisMonth,
-      icon: '🆕',
+      icon: <FiUserPlus />,
       color: 'bg-pink-500',
       description: t('adm.recentRegistrations')
     }
@@ -158,7 +160,7 @@ export const SystemStats: React.FC = () => {
         {statCards.map((card, index) => (
           <div
             key={index}
-            className="bg-color_main rounded-xl p-6 border border-border_detail hover:border-border_detail_sec transition-all duration-200"
+            className="bg-color_main rounded-xl p-6 border border-border_detail hover:border-border_detail_sec transition duration-200"
           >
             <div className="flex items-center justify-between mb-4">
               {/* Card icon */}
@@ -191,7 +193,7 @@ export const SystemStats: React.FC = () => {
             {/* Progress bar showing active user percentage */}
             <div className="w-full bg-color_sec rounded-full h-2">
               <div 
-                className="bg-green-500 h-2 rounded-full transition-all duration-300"
+                className="bg-green-500 h-2 rounded-full transition duration-300"
                 style={{ width: `${(stats.activeUsers / stats.totalUsers) * 100}%` }}
               ></div>
             </div>
