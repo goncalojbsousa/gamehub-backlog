@@ -13,8 +13,7 @@ import { getScreenShotImageUrl } from "@/src/utils/utils";
 import { useState } from "react";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
-import { MdOutlineCancel } from "react-icons/md";
-import { FaList } from "react-icons/fa6";
+import { FaList, FaPause } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
 import { useLanguage } from "@/src/context/languageContext";
@@ -186,7 +185,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                         {updatingStatus === 'Dropped' ? (
                                             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-current"></div>
                                         ) : (
-                                            <MdOutlineCancel className="w-5 h-5" />
+                                            <FaPause className="w-5 h-5" />
                                         )}
                                         <span className="text-sm hidden xl:inline">{t('status.dropped')}</span>
                                     </button>

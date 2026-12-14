@@ -12,8 +12,7 @@ import { LoadingIcon } from "@/src/components/svg/loading";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
-import { MdOutlineCancel } from "react-icons/md";
-import { FaList } from "react-icons/fa6";
+import { FaList, FaPause } from "react-icons/fa6";
 import { IoGrid, IoApps } from "react-icons/io5";
 import { getCoverImageUrl } from "@/src/utils/utils";
 import { useUser } from "@/src/context/userContext";
@@ -467,7 +466,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                 {/* Status Icons */}
                                                 {category === 'Played' && <IoGameControllerOutline className="w-4 h-4" />}
                                                 {category === 'Playing' && <CiPlay1 className="w-4 h-4" />}
-                                                {category === 'Dropped' && <MdOutlineCancel className="w-4 h-4" />}
+                                                {category === 'Dropped' && <FaPause className="w-4 h-4" />}
                                                 {category === 'Plan to play' && <FaList className="w-4 h-4" />}
                                                 
                                                 <span className="hidden xs:inline">{statusLabel(category)}</span>

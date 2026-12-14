@@ -8,8 +8,7 @@ import { getCoverImageUrl, formatPrice } from "@/src/utils/utils";
 import { useState, useEffect } from "react";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
-import { MdOutlineCancel } from "react-icons/md";
-import { FaList } from "react-icons/fa6";
+import { FaList, FaPause } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { useLanguage } from "@/src/context/languageContext";
 import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
@@ -157,7 +156,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                                 {updatingStatus === 'Dropped' ? (
                                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>
                                 ) : (
-                                    <MdOutlineCancel className="w-4 h-4" />
+                                    <FaPause className="w-4 h-4" />
                                 )}
                             </button>
 
