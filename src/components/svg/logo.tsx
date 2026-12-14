@@ -26,6 +26,10 @@ interface LogoProps extends SVGProps<SVGSVGElement> {
  *    stone-900 one, and the whole point of the two-tone mark is that "9K" reads
  *    as the brand accent at any size.
  *
+ * Neither group is reachable from a call site's `fill-…` class alone: the accent
+ * group also carries an inline `style.fill`, because an inherited utility on the
+ * <svg> outranks a plain attribute and would flatten the mark to one colour.
+ *
  * @param props - Standard SVG props, plus `variant` below.
  */
 export function Logo({ className, variant = 'lockup', ...props }: LogoProps) {
@@ -80,7 +84,10 @@ export function Logo({ className, variant = 'lockup', ...props }: LogoProps) {
                 <path transform="translate(98.573 43.331) scale(0.015179 -0.015179)" d="M188 1493H678L1018 694L1360 1493H1849V0H1485V1092L1141 287H897L553 1092V0H188Z" />
                 <path transform="translate(129.507 43.331) scale(0.015179 -0.015179)" d="M188 1493H1227V1202H573V924H1188V633H573V291H1249V0H188Z" />
             </g>
-            <g fill="var(--logo-accent, #7c3aed)">
+            {/* Inline style, not just the attribute: a `fill-…` utility on the
+                <svg> inherits down, and an inline declaration is the only thing
+                that reliably outranks it, so "9K" stays violet everywhere. */}
+            <g fill="var(--logo-accent, #7c3aed)" style={{ fill: 'var(--logo-accent, #7c3aed)' }}>
                 <path transform="translate(150.742 43.331) scale(0.015179 -0.015179)" d="M205 33V309Q297 266 381.0 244.5Q465 223 547 223Q719 223 815.0 318.5Q911 414 928 602Q860 552 783.0 527.0Q706 502 616 502Q387 502 246.5 635.5Q106 769 106 987Q106 1228 262.5 1373.0Q419 1518 682 1518Q974 1518 1134.0 1321.0Q1294 1124 1294 764Q1294 394 1107.0 182.5Q920 -29 594 -29Q489 -29 393.0 -13.5Q297 2 205 33ZM680 752Q781 752 832.0 817.5Q883 883 883 1014Q883 1144 832.0 1210.0Q781 1276 680 1276Q579 1276 528.0 1210.0Q477 1144 477 1014Q477 883 528.0 817.5Q579 752 680 752Z" />
                 <path transform="translate(172.371 43.331) scale(0.015179 -0.015179)" d="M188 1493H573V948L1128 1493H1575L856 786L1649 0H1167L573 588V0H188Z" />
             </g>

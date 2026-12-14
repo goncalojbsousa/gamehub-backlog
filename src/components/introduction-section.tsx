@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FaGamepad, FaChartLine, FaSearch, FaDollarSign, FaUsers, FaRocket, FaStar } from 'react-icons/fa';
 import { SignInButton } from "@/src/components/sign-in-button";
 import { Logo } from "./svg/logo";
 import { useLanguage } from "@/src/context/languageContext";
+import { useUser } from "@/src/context/userContext";
 
 /**
  * IntroductionSection component - Landing page hero section
@@ -13,6 +15,9 @@ import { useLanguage } from "@/src/context/languageContext";
  */
 export default function IntroductionSection() {
   const { t } = useLanguage();
+  // The hero renders for every visitor now, so the call to action has to know
+  // whether "sign in" is still the right thing to ask for.
+  const { isAuthenticated, usernameSlug } = useUser();
 
   // Feature definitions for the platform capabilities
   // Each feature includes an icon, title, description, and color theme
@@ -62,8 +67,10 @@ export default function IntroductionSection() {
         <div className="text-center mb-16">
           {/* Logo and branding */}
           <div className="flex justify-center mb-8">
-            {/* The heading below already spells the name out, so the hero mark
-                drops its caption and stays a clean wordmark. */}
+            {/* Wordmark, not the tile: "GAME" takes the theme ink and "9K" the
+                --logo-accent violet, so the two-tone split is the first thing
+                on the page. The h1 below stays as the text the name is read
+                from, since the SVG itself carries no text node. */}
             <Logo className="fill-color_icons h-20 w-auto" />
           </div>
           
@@ -79,8 +86,18 @@ export default function IntroductionSection() {
           
           {/* Call-to-action buttons and social proof */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            {/* Primary sign-in button */}
-            <SignInButton className="px-8 py-4 bg-color_reverse_sec text-color_main text-lg font-semibold rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 border-0" />
+            {/* Primary action: sign in for a visitor, straight to the backlog
+                for someone who already has an account. */}
+            {isAuthenticated ? (
+              <Link
+                href={usernameSlug ? `/user/${usernameSlug}` : "/"}
+                className="px-8 py-4 bg-color_reverse_sec text-color_main text-lg font-semibold rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 border-0"
+              >
+                {t('intro.openBacklog')}
+              </Link>
+            ) : (
+              <SignInButton className="px-8 py-4 bg-color_reverse_sec text-color_main text-lg font-semibold rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 border-0" />
+            )}
             {/* Social proof indicator */}
             <div className="flex items-center gap-2 text-color_text_sec">
               <FaRocket className="text-color_accent" />

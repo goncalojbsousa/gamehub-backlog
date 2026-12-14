@@ -20,6 +20,11 @@ interface HomePageProps {
   gamesPopular: Game[];
   gamesUpcoming: Game[];
   gamesRecent: Game[];
+  /**
+   * Still supplied by the server route, but the hero is no longer gated on it:
+   * every visitor, signed in or not, gets the brand mark and the value
+   * proposition. Kept in the props so the page contract does not change.
+   */
   isAuthenticated: boolean;
   gamesUnavailable?: boolean;
 }
@@ -29,7 +34,6 @@ export default function HomePage({
   gamesPopular,
   gamesUpcoming,
   gamesRecent,
-  isAuthenticated,
   gamesUnavailable = false
 }: HomePageProps) {
   const { t, locale } = useLanguage();
@@ -55,8 +59,11 @@ export default function HomePage({
         <div className="absolute inset-0 opacity-5">
         </div>
 
+        {/* The brand mark belongs to everybody, signed in or not: this block
+            used to be gated on `!isAuthenticated`, which is why a logged-in
+            visitor never saw the two-tone wordmark on the homepage at all. */}
         <div className="relative z-10">
-          {!isAuthenticated && <IntroductionSection />}
+          <IntroductionSection />
         </div>
       </div>
 
@@ -132,7 +139,7 @@ export default function HomePage({
             />
           </div>
 
-          {/* Popular Games of 2024 Section */}
+          {/* Best-of-the-year shelf (heading comes from home.bestOf2024) */}
           <div className="mb-16 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.2s' }}>
             <GameSection
               title={t('home.bestOf2024')}

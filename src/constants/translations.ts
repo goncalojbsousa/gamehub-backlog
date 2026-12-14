@@ -97,7 +97,7 @@ const vi = {
     "home.trending":
         "🔥 Xu hướng hiện nay",
     "home.bestOf2024":
-        "🏆 Hay nhất 2024",
+        "🏆 Hay nhất 2026",
     "home.recentlyReleased":
         "🆕 Mới phát hành",
     "home.comingSoon":
@@ -112,6 +112,8 @@ const vi = {
         "Bạn đồng hành hoàn hảo để quản lý thư viện game. Sắp xếp, theo dõi và khám phá — tất cả trong một nơi!",
     "intro.joinGamers":
         "Tham gia cùng hàng nghìn game thủ",
+    "intro.openBacklog":
+        "Vào bộ sưu tập của tôi",
     "intro.f1Title":
         "Quản lý backlog của bạn",
     "intro.f1Text":
@@ -1260,7 +1262,7 @@ const en: Catalogue = {
     "home.trending":
         "🔥 Trending Now",
     "home.bestOf2024":
-        "🏆 Best of 2024",
+        "🏆 Best of 2026",
     "home.recentlyReleased":
         "🆕 Recently Released",
     "home.comingSoon":
@@ -1275,6 +1277,8 @@ const en: Catalogue = {
         "Your ultimate companion for managing your gaming library. Organize, track, and discover - all in one place!",
     "intro.joinGamers":
         "Join thousands of gamers",
+    "intro.openBacklog":
+        "Open my backlog",
     "intro.f1Title":
         "Manage Your Backlog",
     "intro.f1Text":
@@ -2423,7 +2427,7 @@ const zh: Catalogue = {
     "home.trending":
         "🔥 当前热门",
     "home.bestOf2024":
-        "🏆 2024 年度最佳",
+        "🏆 2026 年度最佳",
     "home.recentlyReleased":
         "🆕 最新发布",
     "home.comingSoon":
@@ -2438,6 +2442,8 @@ const zh: Catalogue = {
         "管理您游戏库的终极伙伴。整理、追踪与探索 —— 一站搞定！",
     "intro.joinGamers":
         "加入数千名玩家",
+    "intro.openBacklog":
+        "打开我的游戏库",
     "intro.f1Title":
         "管理您的待玩清单",
     "intro.f1Text":
@@ -3586,7 +3592,7 @@ const es: Catalogue = {
     "home.trending":
         "🔥 Tendencias ahora",
     "home.bestOf2024":
-        "🏆 Lo mejor de 2024",
+        "🏆 Lo mejor de 2026",
     "home.recentlyReleased":
         "🆕 Recién lanzados",
     "home.comingSoon":
@@ -3601,6 +3607,8 @@ const es: Catalogue = {
         "Tu compañero definitivo para gestionar tu biblioteca de juegos. ¡Organiza, sigue y descubre, todo en un solo lugar!",
     "intro.joinGamers":
         "Únete a miles de jugadores",
+    "intro.openBacklog":
+        "Abrir mi biblioteca",
     "intro.f1Title":
         "Gestiona tu backlog",
     "intro.f1Text":
@@ -4749,7 +4757,7 @@ const hi: Catalogue = {
     "home.trending":
         "🔥 अभी ट्रेंडिंग",
     "home.bestOf2024":
-        "🏆 2024 के सर्वश्रेष्ठ",
+        "🏆 2026 के सर्वश्रेष्ठ",
     "home.recentlyReleased":
         "🆕 हाल ही में रिलीज़",
     "home.comingSoon":
@@ -4764,6 +4772,8 @@ const hi: Catalogue = {
         "अपनी गेम लाइब्रेरी प्रबंधित करने का सर्वोत्तम साथी। व्यवस्थित करें, ट्रैक करें और खोजें — सब एक ही जगह!",
     "intro.joinGamers":
         "हज़ारों गेमर्स से जुड़ें",
+    "intro.openBacklog":
+        "मेरा बैकलॉग खोलें",
     "intro.f1Title":
         "अपना बैकलॉग प्रबंधित करें",
     "intro.f1Text":
@@ -5912,7 +5922,7 @@ const ar: Catalogue = {
     "home.trending":
         "🔥 الرائج الآن",
     "home.bestOf2024":
-        "🏆 الأفضل في 2024",
+        "🏆 الأفضل في 2026",
     "home.recentlyReleased":
         "🆕 صدر حديثًا",
     "home.comingSoon":
@@ -5927,6 +5937,8 @@ const ar: Catalogue = {
         "رفيقك الأمثل لإدارة مكتبة ألعابك. نظّم وتابع واكتشف — كل ذلك في مكان واحد!",
     "intro.joinGamers":
         "انضم إلى آلاف اللاعبين",
+    "intro.openBacklog":
+        "افتح قائمة ألعابي",
     "intro.f1Title":
         "نظّم قائمة ألعابك",
     "intro.f1Text":
@@ -7075,7 +7087,7 @@ const fr: Catalogue = {
     "home.trending":
         "🔥 Tendances du moment",
     "home.bestOf2024":
-        "🏆 Le meilleur de 2024",
+        "🏆 Le meilleur de 2026",
     "home.recentlyReleased":
         "🆕 Sorties récentes",
     "home.comingSoon":
@@ -7090,6 +7102,8 @@ const fr: Catalogue = {
         "Votre compagnon idéal pour gérer votre ludothèque. Organisez, suivez et découvrez — tout au même endroit !",
     "intro.joinGamers":
         "Rejoignez des milliers de joueurs",
+    "intro.openBacklog":
+        "Ouvrir mon backlog",
     "intro.f1Title":
         "Gérez votre backlog",
     "intro.f1Text":
@@ -8238,7 +8252,7 @@ const pt: Catalogue = {
     "home.trending":
         "🔥 Em alta agora",
     "home.bestOf2024":
-        "🏆 O melhor de 2024",
+        "🏆 O melhor de 2026",
     "home.recentlyReleased":
         "🆕 Lançados recentemente",
     "home.comingSoon":
@@ -8253,6 +8267,8 @@ const pt: Catalogue = {
         "Seu companheiro definitivo para gerenciar sua biblioteca de jogos. Organize, acompanhe e descubra — tudo num só lugar!",
     "intro.joinGamers":
         "Junte-se a milhares de jogadores",
+    "intro.openBacklog":
+        "Abrir meu backlog",
     "intro.f1Title":
         "Gerencie seu backlog",
     "intro.f1Text":
@@ -9401,7 +9417,7 @@ const ru: Catalogue = {
     "home.trending":
         "🔥 В тренде сейчас",
     "home.bestOf2024":
-        "🏆 Лучшее за 2024",
+        "🏆 Лучшее за 2026",
     "home.recentlyReleased":
         "🆕 Недавно вышли",
     "home.comingSoon":
@@ -9416,6 +9432,8 @@ const ru: Catalogue = {
         "Ваш идеальный помощник для управления игровой библиотекой. Организуйте, отслеживайте и открывайте новое — всё в одном месте!",
     "intro.joinGamers":
         "Присоединяйтесь к тысячам игроков",
+    "intro.openBacklog":
+        "Открыть мой бэклог",
     "intro.f1Title":
         "Управляйте своим списком",
     "intro.f1Text":
@@ -10564,7 +10582,7 @@ const ja: Catalogue = {
     "home.trending":
         "🔥 いま人気",
     "home.bestOf2024":
-        "🏆 2024年のベスト",
+        "🏆 2026年のベスト",
     "home.recentlyReleased":
         "🆕 新着リリース",
     "home.comingSoon":
@@ -10579,6 +10597,8 @@ const ja: Catalogue = {
         "ゲームライブラリ管理のための最高の相棒。整理・追跡・発見をすべて一か所で！",
     "intro.joinGamers":
         "数千人のゲーマーに参加しましょう",
+    "intro.openBacklog":
+        "マイライブラリを開く",
     "intro.f1Title":
         "バックログを管理",
     "intro.f1Text":
@@ -11727,7 +11747,7 @@ const ko: Catalogue = {
     "home.trending":
         "🔥 지금 인기",
     "home.bestOf2024":
-        "🏆 2024 최고작",
+        "🏆 2026 최고작",
     "home.recentlyReleased":
         "🆕 최근 출시",
     "home.comingSoon":
@@ -11742,6 +11762,8 @@ const ko: Catalogue = {
         "게임 라이브러리 관리를 위한 최고의 파트너. 정리하고 추적하고 발견하세요 — 모두 한곳에서!",
     "intro.joinGamers":
         "수천 명의 게이머와 함께하세요",
+    "intro.openBacklog":
+        "내 라이브러리 열기",
     "intro.f1Title":
         "백로그 관리",
     "intro.f1Text":
@@ -12890,7 +12912,7 @@ const it: Catalogue = {
     "home.trending":
         "🔥 Di tendenza ora",
     "home.bestOf2024":
-        "🏆 Il meglio del 2024",
+        "🏆 Il meglio del 2026",
     "home.recentlyReleased":
         "🆕 Usciti di recente",
     "home.comingSoon":
@@ -12905,6 +12927,8 @@ const it: Catalogue = {
         "Il tuo compagno ideale per gestire la tua libreria di giochi. Organizza, monitora e scopri — tutto in un unico posto!",
     "intro.joinGamers":
         "Unisciti a migliaia di giocatori",
+    "intro.openBacklog":
+        "Apri la mia libreria",
     "intro.f1Title":
         "Gestisci il tuo backlog",
     "intro.f1Text":
