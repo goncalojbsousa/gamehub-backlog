@@ -9,8 +9,10 @@ import { ERROR_KEYS } from '@/src/constants/errorCodes';
 /**
  * POST /api/gamification/family/invite
  *
- * Issue a one-use invite code (valid 24 h). The raw code is returned exactly
- * once and is never stored — only its SHA-256 hash is. `role` is the role the
+ * Issue a one-use invite code (valid 24 h). The raw code is kept alongside its
+ * SHA-256 hash only while the invite is live, so the SAME code (and its QR) can
+ * be re-displayed for the full 24 h; while one is alive, asking again returns
+ * it unchanged instead of minting a new one. `role` is the role the
  * issuer will take in the link: a player must be opted in first; a parent
  * does not need to be.
  */
@@ -46,7 +48,7 @@ export async function POST(request: Request) {
                 expiresAt: result.expiresAt.toISOString(),
                 ttlHours: INVITE_TTL_MS / 3_600_000,
                 // The code must not be put in a URL, analytics or logs.
-                note: 'One-use code valid for 24 hours. Share it in person or in a private message; it cannot be recovered.',
+                note: 'One-use code valid for 24 hours. It stays on your gamification page until it expires or is used; asking again returns the same code. Share it in person or in a private message.',
             },
             { status: 201 }
         );

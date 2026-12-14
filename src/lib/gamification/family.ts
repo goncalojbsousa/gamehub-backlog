@@ -112,6 +112,23 @@ export async function optOut(userId: string) {
 
 export type InviteRole = 'PLAYER' | 'PARENT';
 
+/**
+ * The issuer's live, re-displayable invite: unused, unexpired, and created
+ * after raw codes started being kept alongside their hash.
+ *
+ * Returned by the links payload so a reload shows the SAME code + QR for the
+ * whole 24 h instead of forcing a fresh generation (which used to be the only
+ * way to see a code again, because only the hash was stored).
+ */
+export async function getActiveInvite(userId: string): Promise<{ code: string; expiresAt: Date } | null> {
+    const active = await prisma.familyInvite.findFirst({
+        where: { issuedById: userId, usedAt: null, expiresAt: { gt: new Date() }, code: { not: null } },
+        orderBy: { expiresAt: 'desc' },
+        select: { code: true, expiresAt: true },
+    });
+    return active?.code ? { code: active.code, expiresAt: active.expiresAt } : null;
+}
+
 export async function createInvite(params: {
     userId: string;
     role: InviteRole;
@@ -124,6 +141,24 @@ export async function createInvite(params: {
         if (!profile) return { error: 'not-opted-in' };
     }
 
+    // Get-or-create: while a live code of the same role exists, issue THAT one
+    // again instead of minting a new one. A code must survive its full 24 h -
+    // regenerating on every click (or reload) rotated the shareable code and
+    // broke the QR that was already handed out. Codes are never revoked, so
+    // this also cannot kill a code someone is already holding.
+    const active = await prisma.familyInvite.findFirst({
+        where: {
+            issuedById: params.userId,
+            issuerRole: params.role,
+            usedAt: null,
+            expiresAt: { gt: new Date() },
+            code: { not: null },
+        },
+        orderBy: { expiresAt: 'desc' },
+        select: { code: true, expiresAt: true },
+    });
+    if (active?.code) return { code: active.code, expiresAt: active.expiresAt };
+
     // House-cleaning: a user never needs more than a handful of live codes.
     await prisma.familyInvite.deleteMany({
         where: { issuedById: params.userId, expiresAt: { lt: new Date() } },
@@ -134,6 +169,9 @@ export async function createInvite(params: {
     await prisma.familyInvite.create({
         data: {
             codeHash: hashInviteCode(code),
+            // Kept only while the invite is live so the issuer can re-open the
+            // same code + QR for the full 24 h (see getActiveInvite).
+            code,
             issuedById: params.userId,
             issuerRole: params.role,
             issuerNickname: params.nickname,

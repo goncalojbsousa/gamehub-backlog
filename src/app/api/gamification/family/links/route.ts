@@ -9,6 +9,7 @@ import {
     setSharePaused,
     unlink,
     getFamilyProfile,
+    getActiveInvite,
 } from '@/src/lib/gamification/family';
 import { getPlayComboGame } from '@/src/data/playcombo-games';
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
@@ -26,16 +27,20 @@ export async function GET() {
     if (auth instanceof NextResponse) return auth;
 
     try {
-        const [profile, links, suggestions, dismissed] = await Promise.all([
+        const [profile, links, suggestions, dismissed, activeInvite] = await Promise.all([
             getFamilyProfile(auth.userId),
             listLinks(auth.userId),
             listSuggestionsForPlayer(auth.userId),
             listDismissed(auth.userId),
+            getActiveInvite(auth.userId),
         ]);
 
         return NextResponse.json({
             optedIn: Boolean(profile),
             epoch: profile?.epoch ?? null,
+            // The issuer's live code, if any: the page re-shows this same
+            // code + QR for the whole 24 h instead of minting a new one.
+            activeInvite,
             ...links,
             suggestions: suggestions.map((s) => {
                 const game = s.playComboId ? getPlayComboGame(s.playComboId) : undefined;
