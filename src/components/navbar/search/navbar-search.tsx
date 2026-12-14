@@ -205,6 +205,24 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                 </form>
                 {isDropdownOpen && searchTerm.length >= 1 && (
                     <div className="absolute left-0 right-0 w-full bg-color_sec mt-2 shadow-xl border border-border_detail rounded-xl overflow-hidden">
+                        {/* Intent-to-Game-Plan entry: a long descriptive input is
+                            a goal, not a title — offer the plan before the raw
+                            result list so the visitor does not have to read
+                            "no results" to find the right door (charter §8.1). */}
+                        {sanitizeInput(searchTerm).length >= 12 && (
+                            <div className="border-b border-border_detail p-3">
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setIsDropdownOpen(false);
+                                        router.push(`/search?term=${encodeURIComponent(sanitizeInput(searchTerm))}`);
+                                    }}
+                                    className="w-full min-h-[44px] rounded-lg bg-color_reverse_sec px-4 py-2 text-left text-sm font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                >
+                                    {t('search.plan.badge')}
+                                </button>
+                            </div>
+                        )}
                         {/* One scroll area for the whole result list.
                             A query such as "candy" matches an arcade block plus
                             five IGDB rows plus the "view more" row, which used
