@@ -2,6 +2,7 @@
 
 import { signIn } from "@/src/lib/auth/authConfig";
 import { isConfigured } from "@/src/lib/auth/providerStatus";
+import { safeReturnPath } from "@/src/lib/auth/safeReturnPath";
 
 /**
  * Server action for the Discord button.
@@ -14,13 +15,13 @@ import { isConfigured } from "@/src/lib/auth/providerStatus";
  *
  * @returns `ok: true` when a provider exists and the redirect has been issued.
  */
-export const handleDiscordSignIn = async (): Promise<{ ok: boolean; reason?: string }> => {
+export const handleDiscordSignIn = async (callbackUrl?: string): Promise<{ ok: boolean; reason?: string }> => {
     if (!isConfigured(process.env.AUTH_DISCORD_ID) || !isConfigured(process.env.AUTH_DISCORD_SECRET)) {
         return { ok: false, reason: 'not_configured' };
     }
 
     try {
-        await signIn("discord", { redirectTo: "/" });
+        await signIn("discord", { redirectTo: safeReturnPath(callbackUrl) });
         return { ok: true };
     } catch (error) {
         // `signIn` redirects by throwing; that control-flow error must not be

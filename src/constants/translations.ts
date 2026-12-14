@@ -1591,6 +1591,34 @@ const vi = {
         "Xem cấp độ, tim và bật/tắt góc gia đình cho phụ huynh.",
     "settings.gamificationOpen":
         "Mở",
+    "gamif.family.qrLabel":
+        "Mã QR mời gia đình",
+    "gamif.family.qrHint":
+        "Thành viên quét mã này bằng camera điện thoại để mở trang và tự điền mã mời.",
+    "gamif.family.scanButton":
+        "Quét bằng camera",
+    "gamif.family.scanTitle":
+        "Quét mã QR mời",
+    "gamif.family.scanClose":
+        "Đóng",
+    "gamif.family.scanHint":
+        "Đưa mã QR vào giữa khung hình.",
+    "gamif.family.scanStarting":
+        "Đang mở camera…",
+    "gamif.family.scanNotInvite":
+        "Mã QR này không phải mã mời gia đình.",
+    "gamif.family.scanPermissionDenied":
+        "Bạn chưa cho phép dùng camera. Hãy bật quyền camera trong cài đặt trình duyệt rồi thử lại.",
+    "gamif.family.scanNoCamera":
+        "Không tìm thấy camera trên thiết bị này.",
+    "gamif.family.scanUnsupported":
+        "Trình duyệt này không hỗ trợ quét camera.",
+    "gamif.family.scanInsecure":
+        "Camera chỉ hoạt động trên kết nối an toàn (HTTPS).",
+    "gamif.family.scanError":
+        "Không mở được camera. Hãy thử lại.",
+    "gamif.family.refreshLinks":
+        "Làm mới",
 };
 
 const en: Catalogue = {
@@ -3122,6 +3150,34 @@ const en: Catalogue = {
         "See your level, hearts and turn the parent family corner on or off.",
     "settings.gamificationOpen":
         "Open",
+    "gamif.family.qrLabel":
+        "Family invite QR code",
+    "gamif.family.qrHint":
+        "Have them scan this with their phone camera to open the page with the code filled in.",
+    "gamif.family.scanButton":
+        "Scan with camera",
+    "gamif.family.scanTitle":
+        "Scan an invite QR code",
+    "gamif.family.scanClose":
+        "Close",
+    "gamif.family.scanHint":
+        "Hold the QR code inside the frame.",
+    "gamif.family.scanStarting":
+        "Opening the camera…",
+    "gamif.family.scanNotInvite":
+        "That QR code is not a family invite.",
+    "gamif.family.scanPermissionDenied":
+        "Camera permission was denied. Allow camera access in your browser settings and try again.",
+    "gamif.family.scanNoCamera":
+        "No camera was found on this device.",
+    "gamif.family.scanUnsupported":
+        "This browser does not support camera scanning.",
+    "gamif.family.scanInsecure":
+        "The camera only works on a secure connection (HTTPS).",
+    "gamif.family.scanError":
+        "Could not open the camera. Please try again.",
+    "gamif.family.refreshLinks":
+        "Refresh",
 };
 
 const zh: Catalogue = {
@@ -4653,6 +4709,34 @@ const zh: Catalogue = {
         "查看等级、心，并开启或关闭家长家庭角落。",
     "settings.gamificationOpen":
         "打开",
+    "gamif.family.qrLabel":
+        "家庭邀请二维码",
+    "gamif.family.qrHint":
+        "让对方用手机相机扫描，即可打开页面并自动填入邀请码。",
+    "gamif.family.scanButton":
+        "用相机扫描",
+    "gamif.family.scanTitle":
+        "扫描邀请二维码",
+    "gamif.family.scanClose":
+        "关闭",
+    "gamif.family.scanHint":
+        "把二维码放在框内。",
+    "gamif.family.scanStarting":
+        "正在打开相机…",
+    "gamif.family.scanNotInvite":
+        "该二维码不是家庭邀请码。",
+    "gamif.family.scanPermissionDenied":
+        "相机权限被拒绝。请在浏览器设置中允许相机后重试。",
+    "gamif.family.scanNoCamera":
+        "此设备上未找到相机。",
+    "gamif.family.scanUnsupported":
+        "此浏览器不支持相机扫描。",
+    "gamif.family.scanInsecure":
+        "相机只能在安全连接（HTTPS）下使用。",
+    "gamif.family.scanError":
+        "无法打开相机，请重试。",
+    "gamif.family.refreshLinks":
+        "刷新",
 };
 
 const es: Catalogue = {
@@ -6184,6 +6268,34 @@ const es: Catalogue = {
         "Consulta tu nivel, corazones y activa o desactiva el rincón familiar para padres.",
     "settings.gamificationOpen":
         "Abrir",
+    "gamif.family.qrLabel":
+        "Código QR de invitación familiar",
+    "gamif.family.qrHint":
+        "Que lo escanee con la cámara del teléfono para abrir la página con el código ya puesto.",
+    "gamif.family.scanButton":
+        "Escanear con cámara",
+    "gamif.family.scanTitle":
+        "Escanear el QR de invitación",
+    "gamif.family.scanClose":
+        "Cerrar",
+    "gamif.family.scanHint":
+        "Coloca el código QR dentro del marco.",
+    "gamif.family.scanStarting":
+        "Abriendo la cámara…",
+    "gamif.family.scanNotInvite":
+        "Ese código QR no es una invitación familiar.",
+    "gamif.family.scanPermissionDenied":
+        "Se denegó el permiso de cámara. Permite el acceso en el navegador e inténtalo de nuevo.",
+    "gamif.family.scanNoCamera":
+        "No se encontró ninguna cámara en este dispositivo.",
+    "gamif.family.scanUnsupported":
+        "Este navegador no admite el escaneo con cámara.",
+    "gamif.family.scanInsecure":
+        "La cámara solo funciona en una conexión segura (HTTPS).",
+    "gamif.family.scanError":
+        "No se pudo abrir la cámara. Inténtalo de nuevo.",
+    "gamif.family.refreshLinks":
+        "Actualizar",
 };
 
 const hi: Catalogue = {
@@ -7715,6 +7827,34 @@ const hi: Catalogue = {
         "अपना स्तर, दिल देखें और अभिभावक परिवार कोना चालू/बंद करें।",
     "settings.gamificationOpen":
         "खोलें",
+    "gamif.family.qrLabel":
+        "परिवार आमंत्रण QR कोड",
+    "gamif.family.qrHint":
+        "सामने वाला इसे फ़ोन कैमरे से स्कैन करे — पेज खुलेगा और कोड भरा मिलेगा।",
+    "gamif.family.scanButton":
+        "कैमरे से स्कैन करें",
+    "gamif.family.scanTitle":
+        "आमंत्रण QR स्कैन करें",
+    "gamif.family.scanClose":
+        "बंद करें",
+    "gamif.family.scanHint":
+        "QR कोड को फ़्रेम के बीच रखें।",
+    "gamif.family.scanStarting":
+        "कैमरा खुल रहा है…",
+    "gamif.family.scanNotInvite":
+        "यह QR कोड परिवार का आमंत्रण नहीं है।",
+    "gamif.family.scanPermissionDenied":
+        "कैमरा अनुमति अस्वीकृत। ब्राउज़र सेटिंग में फ़ोटो अनुमति दें फिर पुनः प्रयास करें।",
+    "gamif.family.scanNoCamera":
+        "इस डिवाइस पर कोई कैमरा नहीं मिला।",
+    "gamif.family.scanUnsupported":
+        "यह ब्राउज़र कैमरा स्कैन का समर्थन नहीं करता।",
+    "gamif.family.scanInsecure":
+        "कैमरा केवल सुरक्षित कनेक्शन (HTTPS) पर काम करता है।",
+    "gamif.family.scanError":
+        "कैमरा नहीं खुल सका। कृपया पुनः प्रयास करें।",
+    "gamif.family.refreshLinks":
+        "रीफ़्रेश करें",
 };
 
 const ar: Catalogue = {
@@ -9246,6 +9386,34 @@ const ar: Catalogue = {
         "اعرض مستواك وقلوبك وافتح ركن العائلة أو أغلقه.",
     "settings.gamificationOpen":
         "فتح",
+    "gamif.family.qrLabel":
+        "رمز QR لدعوة العائلة",
+    "gamif.family.qrHint":
+        "ليمسحه الطرف الآخر بكاميرا الهاتف ليُفتح الصفحة والرمز مُعبّأ.",
+    "gamif.family.scanButton":
+        "مسح بالكاميرا",
+    "gamif.family.scanTitle":
+        "مسح رمز دعوة QR",
+    "gamif.family.scanClose":
+        "إغلاق",
+    "gamif.family.scanHint":
+        "ضع رمز QR داخل الإطار.",
+    "gamif.family.scanStarting":
+        "جارٍ فتح الكاميرا…",
+    "gamif.family.scanNotInvite":
+        "رمز QR هذا ليس دعوة عائلة.",
+    "gamif.family.scanPermissionDenied":
+        "تم رفض إذن الكاميرا. اسمح بالوصول إلى الكاميرا من إعدادات المتصفح وحاول مرة أخرى.",
+    "gamif.family.scanNoCamera":
+        "لم يُعثر على كاميرا على هذا الجهاز.",
+    "gamif.family.scanUnsupported":
+        "هذا المتصفح لا يدعم المسح بالكاميرا.",
+    "gamif.family.scanInsecure":
+        "الكاميرا تعمل فقط على اتصال آمن (HTTPS).",
+    "gamif.family.scanError":
+        "تعذّر فتح الكاميرا. حاول مرة أخرى.",
+    "gamif.family.refreshLinks":
+        "تحديث",
 };
 
 const fr: Catalogue = {
@@ -10777,6 +10945,34 @@ const fr: Catalogue = {
         "Voir votre niveau, vos cœurs et activer ou désactiver l’espace famille.",
     "settings.gamificationOpen":
         "Ouvrir",
+    "gamif.family.qrLabel":
+        "QR code d’invitation famille",
+    "gamif.family.qrHint":
+        "Faites-le scanner par l’autre personne avec l’appareil photo : la page s’ouvre avec le code déjà rempli.",
+    "gamif.family.scanButton":
+        "Scanner avec la caméra",
+    "gamif.family.scanTitle":
+        "Scanner le QR d’invitation",
+    "gamif.family.scanClose":
+        "Fermer",
+    "gamif.family.scanHint":
+        "Placez le QR dans le cadre.",
+    "gamif.family.scanStarting":
+        "Ouverture de la caméra…",
+    "gamif.family.scanNotInvite":
+        "Ce QR n’est pas une invitation famille.",
+    "gamif.family.scanPermissionDenied":
+        "Accès à la caméra refusé. Autorisez-le dans les réglages du navigateur puis réessayez.",
+    "gamif.family.scanNoCamera":
+        "Aucune caméra trouvée sur cet appareil.",
+    "gamif.family.scanUnsupported":
+        "Ce navigateur ne prend pas en charge le scan par caméra.",
+    "gamif.family.scanInsecure":
+        "La caméra ne fonctionne que sur une connexion sécurisée (HTTPS).",
+    "gamif.family.scanError":
+        "Impossible d’ouvrir la caméra. Réessayez.",
+    "gamif.family.refreshLinks":
+        "Actualiser",
 };
 
 const pt: Catalogue = {
@@ -12308,6 +12504,34 @@ const pt: Catalogue = {
         "Vê o teu nível, corações e liga ou desliga o canto da família.",
     "settings.gamificationOpen":
         "Abrir",
+    "gamif.family.qrLabel":
+        "Código QR de convite de família",
+    "gamif.family.qrHint":
+        "Peça para a outra pessoa ler com a câmara do telemóvel: a página abre com o código já preenchido.",
+    "gamif.family.scanButton":
+        "Ler com a câmara",
+    "gamif.family.scanTitle":
+        "Ler o QR de convite",
+    "gamif.family.scanClose":
+        "Fechar",
+    "gamif.family.scanHint":
+        "Coloque o QR dentro da moldura.",
+    "gamif.family.scanStarting":
+        "A abrir a câmara…",
+    "gamif.family.scanNotInvite":
+        "Este QR não é um convite de família.",
+    "gamif.family.scanPermissionDenied":
+        "Permissão de câmara recusada. Ative o acesso nas definições do navegador e tente novamente.",
+    "gamif.family.scanNoCamera":
+        "Não foi encontrada nenhuma câmara neste dispositivo.",
+    "gamif.family.scanUnsupported":
+        "Este navegador não suporta leitura por câmara.",
+    "gamif.family.scanInsecure":
+        "A câmara só funciona numa ligação segura (HTTPS).",
+    "gamif.family.scanError":
+        "Não foi possível abrir a câmara. Tenta novamente.",
+    "gamif.family.refreshLinks":
+        "Atualizar",
 };
 
 const ru: Catalogue = {
@@ -13839,6 +14063,34 @@ const ru: Catalogue = {
         "Уровень, сердца и включение семейного уголка для родителей.",
     "settings.gamificationOpen":
         "Открыть",
+    "gamif.family.qrLabel":
+        "QR-код семейного приглашения",
+    "gamif.family.qrHint":
+        "Пусть другой человек отсканирует его камерой телефона — страница откроется с уже введённым кодом.",
+    "gamif.family.scanButton":
+        "Сканировать камерой",
+    "gamif.family.scanTitle":
+        "Сканировать QR-код приглашения",
+    "gamif.family.scanClose":
+        "Закрыть",
+    "gamif.family.scanHint":
+        "Поместите QR-код в рамку.",
+    "gamif.family.scanStarting":
+        "Открываем камеру…",
+    "gamif.family.scanNotInvite":
+        "Этот QR-код не является семейным приглашением.",
+    "gamif.family.scanPermissionDenied":
+        "Доступ к камере запрещён. Разрешите его в настройках браузера и попробуйте снова.",
+    "gamif.family.scanNoCamera":
+        "Камера на этом устройстве не найдена.",
+    "gamif.family.scanUnsupported":
+        "Этот браузер не поддерживает сканирование камерой.",
+    "gamif.family.scanInsecure":
+        "Камера работает только по защищённому соединению (HTTPS).",
+    "gamif.family.scanError":
+        "Не удалось открыть камеру. Попробуйте снова.",
+    "gamif.family.refreshLinks":
+        "Обновить",
 };
 
 const ja: Catalogue = {
@@ -15370,6 +15622,34 @@ const ja: Catalogue = {
         "レベルとハートを確認し、保護者向けファミリーコーナーを切り替えます。",
     "settings.gamificationOpen":
         "開く",
+    "gamif.family.qrLabel":
+        "家族招待 QR コード",
+    "gamif.family.qrHint":
+        "相手のスマホのカメラで読み取ると、コードが入った状態でページが開きます。",
+    "gamif.family.scanButton":
+        "カメラでスキャン",
+    "gamif.family.scanTitle":
+        "招待 QR をスキャン",
+    "gamif.family.scanClose":
+        "閉じる",
+    "gamif.family.scanHint":
+        "QR を枠の中に入れてください。",
+    "gamif.family.scanStarting":
+        "カメラを起動中…",
+    "gamif.family.scanNotInvite":
+        "この QR は家族の招待コードではありません。",
+    "gamif.family.scanPermissionDenied":
+        "カメラ権限が拒否されました。ブラウザ設定で許可してから再試行してください。",
+    "gamif.family.scanNoCamera":
+        "この端末にカメラが見つかりません。",
+    "gamif.family.scanUnsupported":
+        "このブラウザはカメラ読み取りに対応していません。",
+    "gamif.family.scanInsecure":
+        "カメラは安全な接続（HTTPS）でのみ動作します。",
+    "gamif.family.scanError":
+        "カメラを開けませんでした。もう一度お試しください。",
+    "gamif.family.refreshLinks":
+        "更新",
 };
 
 const ko: Catalogue = {
@@ -16901,6 +17181,34 @@ const ko: Catalogue = {
         "레벨과 하트를 보고 보호자 패밀리 코너를 켜거나 끕니다.",
     "settings.gamificationOpen":
         "열기",
+    "gamif.family.qrLabel":
+        "가족 초대 QR 코드",
+    "gamif.family.qrHint":
+        "상대방이 휴대폰 카메라로 스캔하면 코드가 채워진 채로 페이지가 열립니다.",
+    "gamif.family.scanButton":
+        "카메라로 스캔",
+    "gamif.family.scanTitle":
+        "초대 QR 코드 스캔",
+    "gamif.family.scanClose":
+        "닫기",
+    "gamif.family.scanHint":
+        "QR 코드를 틀 안에 맞추세요.",
+    "gamif.family.scanStarting":
+        "카메라 여는 중…",
+    "gamif.family.scanNotInvite":
+        "이 QR 코드는 가족 초대 코드가 아닙니다.",
+    "gamif.family.scanPermissionDenied":
+        "카메라 권한이 거부되었습니다. 브라우저 설정에서 허용한 뒤 다시 시도하세요.",
+    "gamif.family.scanNoCamera":
+        "이 기기에서 카메라를 찾을 수 없습니다.",
+    "gamif.family.scanUnsupported":
+        "이 브라우저는 카메라 스캔을 지원하지 않습니다.",
+    "gamif.family.scanInsecure":
+        "카메라는 보안 연결(HTTPS)에서만 작동합니다.",
+    "gamif.family.scanError":
+        "카메라를 열지 못했습니다. 다시 시도하세요.",
+    "gamif.family.refreshLinks":
+        "새로고침",
 };
 
 const it: Catalogue = {
@@ -18432,6 +18740,34 @@ const it: Catalogue = {
         "Vedi livello, cuori e attiva o disattiva l’angolo famiglia.",
     "settings.gamificationOpen":
         "Apri",
+    "gamif.family.qrLabel":
+        "Codice QR invito famiglia",
+    "gamif.family.qrHint":
+        "Fai scansionare all’altra persona con la fotocamera del telefono: la pagina si apre con il codice già inserito.",
+    "gamif.family.scanButton":
+        "Scansiona con la fotocamera",
+    "gamif.family.scanTitle":
+        "Scansiona il QR d’invito",
+    "gamif.family.scanClose":
+        "Chiudi",
+    "gamif.family.scanHint":
+        "Inquadra il QR nel riquadro.",
+    "gamif.family.scanStarting":
+        "Apertura fotocamera…",
+    "gamif.family.scanNotInvite":
+        "Questo QR non è un invito famiglia.",
+    "gamif.family.scanPermissionDenied":
+        "Permesso fotocamera negato. Abilitalo nelle impostazioni del browser e riprova.",
+    "gamif.family.scanNoCamera":
+        "Nessuna fotocamera trovata su questo dispositivo.",
+    "gamif.family.scanUnsupported":
+        "Questo browser non supporta la scansione con fotocamera.",
+    "gamif.family.scanInsecure":
+        "La fotocamera funziona solo su connessione sicura (HTTPS).",
+    "gamif.family.scanError":
+        "Impossibile aprire la fotocamera. Riprova.",
+    "gamif.family.refreshLinks":
+        "Aggiorna",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

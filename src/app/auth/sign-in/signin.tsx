@@ -19,10 +19,13 @@ interface SignInPageProps {
      * Defaults keep the component usable on its own, but only Google is assumed.
      */
     providers?: AuthProviderAvailability;
+    /** Same-origin path to land on after sign-in (from `?callbackUrl=`). */
+    callbackUrl?: string;
 }
 
 export const SignInPage: React.FC<SignInPageProps> = ({
     providers = { google: true, discord: false, steam: false },
+    callbackUrl = '/',
 }) => {
     const { t } = useLanguage();
     // A stale tab can post a provider that has since been disabled; that case
@@ -72,7 +75,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                         <div className="space-y-6">
                                             {providers.google && (
                                                 <button 
-                                                    onClick={() => handleGoogleSignIn()} 
+                                                    onClick={() => handleGoogleSignIn(callbackUrl)} 
                                                     className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-color_reverse_sec text-color_main rounded-xl hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                                 >
                                                     <FcGoogle className="text-xl" />
@@ -84,7 +87,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                                 <button 
                                                     onClick={async () => {
                                                         setError(null);
-                                                        const result = await handleDiscordSignIn();
+                                                        const result = await handleDiscordSignIn(callbackUrl);
                                                         if (!result.ok) {
                                                             setError(
                                                                 result.reason === 'not_configured'
@@ -102,7 +105,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
 
                                             {providers.steam && (
                                                 <button 
-                                                    onClick={() => handleSteamSignIn()} 
+                                                    onClick={() => handleSteamSignIn(callbackUrl)} 
                                                     className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                                 >
                                                     <SiSteam className="text-xl" />

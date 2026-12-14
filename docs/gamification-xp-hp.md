@@ -171,3 +171,12 @@ Deliberately different from the table above, and why:
   thành" status; there is no in-game completion signal to verify against.
 - **`/family`** is a redirect to `/gamification#family`, not a second page, so
   the two corners share one fetch loop and one definition of "opted in".
+- **QR invite.** The generated code is shown as a QR that encodes
+  `/gamification?invite=CODE` (a scan with the phone camera opens the page with
+  the input prefilled), and the accept box has a camera scanner (jsQR, loaded
+  lazily) that also accepts the bare code or a `game9k://invite/CODE` URI. The
+  raw code still lives in the query string only until it is accepted, and
+  `?invite=` is stripped after success. `Permissions-Policy` allows `camera=(self)`
+  for this origin and keeps microphone/geolocation disabled. Sign-in carries the
+  current path via `?callbackUrl=` (validated to a same-origin path) so a
+  logged-out scanner lands back on the invite.

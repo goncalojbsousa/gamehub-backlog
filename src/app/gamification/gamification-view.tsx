@@ -1,11 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';
 import { getPlayComboGame, playComboGames } from '@/src/data/playcombo-games';
+import QrCode from '@/src/components/qr-code';
+import QrScanner from '@/src/components/qr-scanner';
+import {
+  buildInviteUrl,
+  extractInviteCode,
+  inviteFromSearch,
+  normalizeInviteCode,
+} from '@/src/lib/gamification/inviteLink';
 
 /**
  * /gamification — the XP/HP page and the family corner.
@@ -158,7 +165,7 @@ function Hearts({ hp, maxHp }: { hp: number; maxHp: number }) {
   return <span className="flex items-center gap-1">{items}</span>;
 }
 
-export default function GamificationView() {
+export default function GamificationView({ initialInvite }: { initialInvite?: string }) {
   const { t } = useLanguage();
   const { isAuthenticated } = useUser();
 
@@ -173,7 +180,11 @@ export default function GamificationView() {
   const [nickname, setNickname] = useState('');
   const [inviteRole, setInviteRole] = useState<'PLAYER' | 'PARENT'>('PLAYER');
   const [inviteCode, setInviteCode] = useState<string | null>(null);
-  const [codeToAccept, setCodeToAccept] = useState('');
+  const [codeToAccept, setCodeToAccept] = useState(initialInvite ?? '');
+  const [origin, setOrigin] = useState('');
+  const [returnPath, setReturnPath] = useState('/gamification');
+  const [scanOpen, setScanOpen] = useState(false);
+  const [scanNotice, setScanNotice] = useState<string | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [overviewLinkId, setOverviewLinkId] = useState<string | null>(null);
   const [suggestLinkId, setSuggestLinkId] = useState<string>('');
@@ -205,6 +216,33 @@ export default function GamificationView() {
     const id = setInterval(loadAll, 60_000);
     return () => clearInterval(id);
   }, [isAuthenticated, loadAll]);
+
+  // The QR encodes an absolute URL and the sign-in link carries the current
+  // query, both of which only the browser knows - read after mount so the
+  // server and first client render agree.
+  useEffect(() => {
+    setOrigin(window.location.origin);
+    setReturnPath(`${window.location.pathname}${window.location.search}`);
+  }, []);
+
+  // If the page was opened with `?invite=` the code arrived as a prop (see
+  // page.tsx); keep it if the user navigates client-side to another invite
+  // without a full reload.
+  useEffect(() => {
+    const fromUrl = inviteFromSearch(window.location.search);
+    if (fromUrl) setCodeToAccept((current) => current || fromUrl);
+  }, []);
+
+  const onScanDetected = (text: string) => {
+    const code = extractInviteCode(text);
+    setScanOpen(false);
+    if (!code) {
+      setScanNotice(t('gamif.family.scanNotInvite'));
+      return;
+    }
+    setScanNotice(null);
+    setCodeToAccept(code);
+  };
 
   const run = async (key: string, fn: () => Promise<void>) => {
     setBusy(key);
@@ -253,6 +291,12 @@ export default function GamificationView() {
       });
       if (res.ok) {
         setCodeToAccept('');
+        // The invite is spent; drop `?invite=` so a reload does not re-fill it.
+        if (typeof window !== 'undefined' && window.location.search.includes('invite=')) {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('invite');
+          window.history.replaceState({}, '', url.toString());
+        }
         await loadAll();
       }
     });
@@ -329,12 +373,14 @@ export default function GamificationView() {
             <div className="rounded-lg border border-border_detail bg-color_sec p-8 text-center">
               <h2 className="text-xl font-semibold text-color_text">{t('gamif.signInTitle')}</h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-color_text_sec">{t('gamif.signInText')}</p>
-              <Link
-                href="/"
+              {/* Carry the current query (an invite from a QR) through sign-in,
+                  so the visitor lands back on this page with the code filled in. */}
+              <a
+                href={`/auth/sign-in?callbackUrl=${encodeURIComponent(returnPath)}`}
                 className="mt-4 inline-block rounded-md bg-color_accent px-4 py-2 text-sm font-medium text-white transition-colors hover:opacity-90"
               >
                 {t('nav.signIn')}
-              </Link>
+              </a>
             </div>
           ) : (
             <div className="space-y-8">
@@ -506,6 +552,18 @@ export default function GamificationView() {
                             <code className="block rounded-md bg-color_hover px-3 py-2 text-center text-lg font-bold tracking-widest text-color_text">
                               {inviteCode}
                             </code>
+                            {origin && (
+                              <div className="mt-3 flex flex-col items-center gap-2">
+                                <QrCode
+                                  value={buildInviteUrl(inviteCode, origin)}
+                                  label={t('gamif.family.qrLabel')}
+                                  size={192}
+                                />
+                                <p className="text-center text-xs text-color_text_sec">
+                                  {t('gamif.family.qrHint')}
+                                </p>
+                              </div>
+                            )}
                             <p className="mt-2 text-xs text-color_text_sec">{t('gamif.family.codeNote')}</p>
                           </div>
                         )}
@@ -516,13 +574,33 @@ export default function GamificationView() {
                         <label className="block text-sm font-medium text-color_text" htmlFor="g-code">
                           {t('gamif.family.acceptTitle')}
                         </label>
-                        <input
-                          id="g-code"
-                          value={codeToAccept}
-                          onChange={(e) => setCodeToAccept(e.target.value)}
-                          maxLength={40}
-                          className="mt-1 w-full rounded-md border border-input_detail bg-color_main px-3 py-2 text-sm uppercase tracking-widest text-color_text"
-                        />
+                        <div className="mt-1 flex gap-2">
+                          <input
+                            id="g-code"
+                            value={codeToAccept}
+                            onChange={(e) => setCodeToAccept(e.target.value)}
+                            onBlur={() => {
+                              const looksComplete = codeToAccept.replace(/[^A-Za-z0-9]/g, '').length === 8;
+                              if (looksComplete) setCodeToAccept(normalizeInviteCode(codeToAccept));
+                            }}
+                            maxLength={80}
+                            placeholder="XXXX-XXXX"
+                            className="min-w-0 flex-1 rounded-md border border-input_detail bg-color_main px-3 py-2 text-sm uppercase tracking-widest text-color_text"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setScanNotice(null);
+                              setScanOpen(true);
+                            }}
+                            className="shrink-0 rounded-md border border-border_detail px-3 py-2 text-sm font-medium text-color_text transition-colors hover:bg-color_hover"
+                          >
+                            {t('gamif.family.scanButton')}
+                          </button>
+                        </div>
+                        {scanNotice && (
+                          <p role="alert" className="mt-2 text-xs text-color_error">{scanNotice}</p>
+                        )}
                         <button
                           type="button"
                           onClick={acceptInvite}
@@ -571,7 +649,34 @@ export default function GamificationView() {
 
                     {/* Links */}
                     <div className="mt-8">
-                      <h3 className="text-base font-semibold text-color_text">{t('gamif.family.linksTitle')}</h3>
+                      <div className="flex items-center justify-between gap-3">
+                        <h3 className="text-base font-semibold text-color_text">{t('gamif.family.linksTitle')}</h3>
+                        {/* The list is fetched asynchronously: if a family member
+                            accepted the link after this page rendered, or the first
+                            fetch raced a slow network, this re-reads it on demand. */}
+                        <button
+                          type="button"
+                          onClick={() => run('refresh-links', async () => { await loadAll(); })}
+                          disabled={busy === 'refresh-links'}
+                          aria-label={t('gamif.family.refreshLinks')}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border_detail px-3 py-1.5 text-xs font-medium text-color_text transition-colors hover:bg-color_hover disabled:opacity-50"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            className={`h-3.5 w-3.5 ${busy === 'refresh-links' ? 'animate-spin' : ''}`}
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                            <polyline points="21 3 21 9 15 9" />
+                          </svg>
+                          {t('gamif.family.refreshLinks')}
+                        </button>
+                      </div>
                       {links.asPlayer.length === 0 && links.asParent.length === 0 ? (
                         <p className="mt-2 text-sm text-color_text_sec">{t('gamif.family.linksEmpty')}</p>
                       ) : null}
@@ -759,6 +864,11 @@ export default function GamificationView() {
           )}
         </div>
       </div>
+      <QrScanner
+        open={scanOpen}
+        onClose={() => setScanOpen(false)}
+        onDetected={onScanDetected}
+      />
     </>
   );
 }
