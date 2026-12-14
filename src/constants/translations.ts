@@ -1391,14 +1391,12 @@ const vi = {
         "Không tìm thấy game nào khớp.",
     "play.play":
         "Chơi",
-    "play.openExternal":
-        "Mở tab mới",
     "play.loading":
         "Đang tải game…",
     "play.blockedTitle":
         "Game này chặn nhúng",
     "play.blockedText":
-        "Nhà phát hành đặt X-Frame-Options nên game không chạy trong khung. Mở ở tab mới thì vẫn chơi được.",
+        "Nhà phát hành đặt X-Frame-Options nên game không chạy trong khung.",
     "play.backToCatalog":
         "Quay lại danh mục",
     "play.allGames":
@@ -2790,14 +2788,12 @@ const en: Catalogue = {
         "No games match that search.",
     "play.play":
         "Play",
-    "play.openExternal":
-        "Open in a new tab",
     "play.loading":
         "Loading the game…",
     "play.blockedTitle":
         "This game blocks embedding",
     "play.blockedText":
-        "The publisher sets X-Frame-Options, so the game cannot run in a frame. It still works in a new tab.",
+        "The publisher sets X-Frame-Options, so the game cannot run in a frame.",
     "play.backToCatalog":
         "Back to the catalogue",
     "play.allGames":
@@ -4189,14 +4185,12 @@ const zh: Catalogue = {
         "没有匹配的游戏。",
     "play.play":
         "开始游戏",
-    "play.openExternal":
-        "在新标签页打开",
     "play.loading":
         "正在加载游戏…",
     "play.blockedTitle":
         "该游戏不允许内嵌",
     "play.blockedText":
-        "发行方设置了 X-Frame-Options，游戏无法在框架中运行，但可在新标签页中玩。",
+        "发行方设置了 X-Frame-Options，游戏无法在框架中运行。",
     "play.backToCatalog":
         "返回目录",
     "play.allGames":
@@ -5588,14 +5582,12 @@ const es: Catalogue = {
         "Ningún juego coincide con la búsqueda.",
     "play.play":
         "Jugar",
-    "play.openExternal":
-        "Abrir en una pestaña nueva",
     "play.loading":
         "Cargando el juego…",
     "play.blockedTitle":
         "Este juego bloquea la inserción",
     "play.blockedText":
-        "El editor establece X-Frame-Options, así que el juego no puede ejecutarse en un marco. En una pestaña nueva sí funciona.",
+        "El editor establece X-Frame-Options, así que el juego no puede ejecutarse en un marco.",
     "play.backToCatalog":
         "Volver al catálogo",
     "play.allGames":
@@ -6987,14 +6979,12 @@ const hi: Catalogue = {
         "इस खोज से कोई गेम नहीं मिला।",
     "play.play":
         "खेलें",
-    "play.openExternal":
-        "नए टैब में खोलें",
     "play.loading":
         "गेम लोड हो रहा है…",
     "play.blockedTitle":
         "यह गेम एम्बेड करने की अनुमति नहीं देता",
     "play.blockedText":
-        "प्रकाशक X-Frame-Options सेट करता है, इसलिए गेम फ़्रेम में नहीं चल सकता। नए टैब में यह चलता है।",
+        "प्रकाशक X-Frame-Options सेट करता है, इसलिए गेम फ़्रेम में नहीं चल सकता।",
     "play.backToCatalog":
         "कैटलॉग पर लौटें",
     "play.allGames":
@@ -8386,14 +8376,12 @@ const ar: Catalogue = {
         "لا توجد ألعاب مطابقة لهذا البحث.",
     "play.play":
         "العب",
-    "play.openExternal":
-        "فتح في تبويب جديد",
     "play.loading":
         "جارٍ تحميل اللعبة…",
     "play.blockedTitle":
         "هذه اللعبة تمنع التضمين",
     "play.blockedText":
-        "الناشر يضبط X-Frame-Options، لذا لا يمكن تشغيل اللعبة داخل إطار. تعمل في تبويب جديد.",
+        "الناشر يضبط X-Frame-Options، لذا لا يمكن تشغيل اللعبة داخل إطار.",
     "play.backToCatalog":
         "العودة إلى الكتالوج",
     "play.allGames":
@@ -9785,14 +9773,12 @@ const fr: Catalogue = {
         "Aucun jeu ne correspond à cette recherche.",
     "play.play":
         "Jouer",
-    "play.openExternal":
-        "Ouvrir dans un nouvel onglet",
     "play.loading":
         "Chargement du jeu…",
     "play.blockedTitle":
         "Ce jeu refuse l’intégration",
     "play.blockedText":
-        "L’éditeur définit X-Frame-Options : le jeu ne peut pas s’afficher dans un cadre, mais fonctionne dans un nouvel onglet.",
+        "L’éditeur définit X-Frame-Options : le jeu ne peut pas s’afficher dans un cadre.",
     "play.backToCatalog":
         "Retour au catalogue",
     "play.allGames":
@@ -11184,14 +11170,12 @@ const pt: Catalogue = {
         "Nenhum jogo corresponde à busca.",
     "play.play":
         "Jogar",
-    "play.openExternal":
-        "Abrir em nova aba",
     "play.loading":
         "Carregando o jogo…",
     "play.blockedTitle":
         "Este jogo bloqueia a incorporação",
     "play.blockedText":
-        "O publicador define X-Frame-Options, então o jogo não roda em um quadro. Em uma nova aba funciona.",
+        "O publicador define X-Frame-Options, então o jogo não roda em um quadro.",
     "play.backToCatalog":
         "Voltar ao catálogo",
     "play.allGames":
@@ -12583,14 +12567,12 @@ const ru: Catalogue = {
         "Ни одна игра не совпала с поиском.",
     "play.play":
         "Играть",
-    "play.openExternal":
-        "Открыть в новой вкладке",
     "play.loading":
         "Загрузка игры…",
     "play.blockedTitle":
         "Эта игра запрещает встраивание",
     "play.blockedText":
-        "Издатель задаёт X-Frame-Options, поэтому игра не запускается внутри рамки. В новой вкладке она работает.",
+        "Издатель задаёт X-Frame-Options, поэтому игра не запускается внутри рамки.",
     "play.backToCatalog":
         "Назад к каталогу",
     "play.allGames":
@@ -13982,14 +13964,12 @@ const ja: Catalogue = {
         "一致するゲームがありません。",
     "play.play":
         "プレイ",
-    "play.openExternal":
-        "新しいタブで開く",
     "play.loading":
         "ゲームを読み込み中…",
     "play.blockedTitle":
         "このゲームは埋め込みを許可していません",
     "play.blockedText":
-        "配信元が X-Frame-Options を設定しているため、フレーム内では動作しません。新しいタブでは遊べます。",
+        "配信元が X-Frame-Options を設定しているため、フレーム内では動作しません。",
     "play.backToCatalog":
         "カタログに戻る",
     "play.allGames":
@@ -15381,14 +15361,12 @@ const ko: Catalogue = {
         "검색과 일치하는 게임이 없습니다.",
     "play.play":
         "플레이",
-    "play.openExternal":
-        "새 탭에서 열기",
     "play.loading":
         "게임을 불러오는 중…",
     "play.blockedTitle":
         "이 게임은 임베드를 차단합니다",
     "play.blockedText":
-        "배급사가 X-Frame-Options를 설정해 프레임 안에서는 실행되지 않습니다. 새 탭에서는 플레이할 수 있습니다.",
+        "배급사가 X-Frame-Options를 설정해 프레임 안에서는 실행되지 않습니다.",
     "play.backToCatalog":
         "카탈로그로 돌아가기",
     "play.allGames":
@@ -16780,14 +16758,12 @@ const it: Catalogue = {
         "Nessun gioco corrisponde alla ricerca.",
     "play.play":
         "Gioca",
-    "play.openExternal":
-        "Apri in una nuova scheda",
     "play.loading":
         "Caricamento del gioco…",
     "play.blockedTitle":
         "Questo gioco blocca l’incorporamento",
     "play.blockedText":
-        "L’editore imposta X-Frame-Options, quindi il gioco non funziona in un riquadro. In una nuova scheda sì.",
+        "L’editore imposta X-Frame-Options, quindi il gioco non funziona in un riquadro.",
     "play.backToCatalog":
         "Torna al catalogo",
     "play.allGames":

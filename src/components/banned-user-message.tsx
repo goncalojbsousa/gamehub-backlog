@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { signOut } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
+import { useUser } from '@/src/context/userContext';
 
 /**
  * BannedUserMessage component - Displays account suspension notification
@@ -14,10 +15,20 @@ import { useLanguage } from '@/src/context/languageContext';
  */
 export default function BannedUserMessage() {
   const { t } = useLanguage();
+  const { isAuthenticated } = useUser();
   const [isBanned, setIsBanned] = useState<boolean | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // A signed-out visitor has no ban to check: asking the session-only endpoint
+    // anyway produced a 401 in every anonymous page's console. The server-rendered
+    // user context already knows whether there is a session, so only ask when there is.
+    if (!isAuthenticated) {
+      setIsBanned(false);
+      setIsLoading(false);
+      return;
+    }
+
     /**
      * Checks the user's ban status by making an API call
      * Updates the component state based on the response
@@ -40,7 +51,7 @@ export default function BannedUserMessage() {
     };
 
     checkBanStatus();
-  }, []);
+  }, [isAuthenticated]);
 
   /**
    * Handles user sign out when they acknowledge the ban
