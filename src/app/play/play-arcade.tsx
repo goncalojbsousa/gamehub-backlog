@@ -6,6 +6,7 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard, PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
+import RecentlyPlayed from '@/src/components/play/recently-played';
 import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
@@ -74,6 +75,13 @@ export default function PlayArcade() {
                         {t('play.externalNote')}
                     </p>
                 </header>
+
+                {/* "Recently played" sits directly under the heading, before the
+                    category rail: it is the one block on this page that is about
+                    this visitor rather than about the catalogue, so it wins the
+                    slot above the fold - and it renders nothing at all until
+                    they have actually opened a game. */}
+                <RecentlyPlayed />
 
                 {/* Category rail, at the top by design */}
                 <nav aria-label={t('play.title')} className="mb-6">
