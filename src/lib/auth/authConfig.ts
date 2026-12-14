@@ -130,7 +130,11 @@ const buildProviders = (req: Request | undefined) => {
                         pass: process.env.EMAIL_SERVER_PASSWORD,
                     },
                 },
-                from: process.env.EMAIL_FROM // Sender email address
+                // Gmail SMTP rewrites the envelope sender to the authenticated
+                // mailbox anyway, so this only controls the display name and the
+                // reply-to. A game9k.com address reads as the product; the old
+                // example.com one reads as an unfinished template.
+                from: process.env.EMAIL_FROM ?? 'Game9K <no-reply@game9k.com>'
             })
         )
     } else {
