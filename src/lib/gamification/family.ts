@@ -476,10 +476,10 @@ export async function parentOverview(parentId: string, linkId: string, now: Date
     }
 
     const playerId = link.playerId;
-    const [statusRows, profile, participation, pendingSuggestions] = await Promise.all([
+    const [statusRows, profile, participation, suggestionRows, thinkingRows] = await Promise.all([
         prisma.userGameStatus.findMany({
             where: { userId: playerId },
-            select: { status: true },
+            select: { status: true, playComboId: true, gameId: true },
         }),
         prisma.gamificationProfile.findUnique({ where: { userId: playerId } }),
         prisma.familyParticipation.aggregate({
@@ -487,12 +487,43 @@ export async function parentOverview(parentId: string, linkId: string, now: Date
             _sum: { points: true },
             _count: { id: true },
         }),
-        prisma.familySuggestion.count({ where: { linkId, state: 'PENDING' } }),
+        // All of this link's suggestions, so the parent can see how many are
+        // pending and how many the player has dismissed (a count only - never
+        // the suppression list itself). "Played after" is a suggestion whose
+        // game the player has since moved to Playing/Played.
+        prisma.familySuggestion.findMany({
+            where: { linkId },
+            select: { state: true, source: true, gameId: true, playComboId: true },
+        }),
+        prisma.xpLedgerEntry.findMany({
+            where: { userId: playerId, eventType: 'THINKING_GAME_PLAYED' },
+            select: { playComboId: true },
+            distinct: ['playComboId'],
+        }),
     ]);
 
     const stateCounts: Record<string, number> = {};
     for (const row of statusRows) {
         stateCounts[row.status] = (stateCounts[row.status] ?? 0) + 1;
+    }
+
+    // Map the player's current statuses by game key so a suggestion can be
+    // matched without another query per suggestion.
+    const playedKeys = new Set<string>();
+    for (const row of statusRows) {
+        if (row.status !== 'Playing' && row.status !== 'Played') continue;
+        if (row.playComboId) playedKeys.add(`play:${row.playComboId}`);
+        if (row.gameId) playedKeys.add(`igdb:${row.gameId}`);
+    }
+
+    let suggestionsDismissed = 0;
+    let suggestionsPending = 0;
+    let suggestionsPlayed = 0;
+    for (const sug of suggestionRows) {
+        if (sug.state === 'DISMISSED') suggestionsDismissed += 1;
+        if (sug.state === 'PENDING') suggestionsPending += 1;
+        const key = sug.source === 'PLAYCOMBO' ? `play:${sug.playComboId}` : `igdb:${sug.gameId}`;
+        if (playedKeys.has(key)) suggestionsPlayed += 1;
     }
 
     return {
@@ -507,10 +538,15 @@ export async function parentOverview(parentId: string, linkId: string, now: Date
             currentStreak: profile?.currentStreak ?? 0,
             hp: profile?.hp ?? null,
             stateCounts,
+            // "Game tư duy đã chơi": distinct arcade thinking games opened (not
+            // minutes), matching the spec's wording for what a parent sees.
+            thinkingGamesPlayed: thinkingRows.length,
             // Participation is a count of *starts*, not of completions.
             participationPoints: participation._sum.points ?? 0,
             participationStarts: participation._count.id,
-            pendingSuggestions,
+            pendingSuggestions: suggestionsPending,
+            suggestionsDismissed,
+            suggestionsPlayed,
             asOf: now.toISOString(),
         },
     };

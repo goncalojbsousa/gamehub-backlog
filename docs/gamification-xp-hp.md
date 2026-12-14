@@ -87,7 +87,15 @@ gates already written in `giochi-playcombo/docs/family-progress-prototype.md`:
    opt-in. Unlink deletes the link's suggestions and invalidates open invitations.
 6. **13+ only, no covert monitoring** — the same stance as the sibling repo's preview.
    No public leaderboard for minors; XP comparisons stay inside a family link.
-7. **Same Prisma schema shape as the sibling draft**:
+7. **Shipped surface (rounds 38–40)**: parent overview returns `stateCounts`,
+   `thinkingGamesPlayed` (distinct thinking games opened), and
+   `pendingSuggestions` / `suggestionsPlayed` / `suggestionsDismissed` (counts
+   only — the dismissal suppression list is player-only). The family panel
+   renders the invite box and accept box for **both** corners once `/links`
+   loads: a parent does not opt in (only a `PLAYER` invite requires opt-in), so
+   gating the UI on the viewer's own opt-in locked parents out of pairing. The
+   player-only suggestion inbox and dismissed list render only when opted in.
+8. **Same Prisma schema shape as the sibling draft**:
    `FamilyLink(id, playerId, parentId, nickname, role, sharePaused, epoch, createdAt)`,
    `FamilyInvite(codeHash, issuedById, expiresAt, usedAt)`,
    `FamilyParticipation(userId, gameId, utcDay, points)` with a unique key on

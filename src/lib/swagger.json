@@ -639,14 +639,31 @@
             "type": "integer"
           },
           "pendingSuggestions": {
-            "type": "integer"
+            "type": "integer",
+            "description": "Suggestions on this link still PENDING"
           },
           "stateCounts": {
-            "type": "object"
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Backlog counts per stored status; never the raw log"
           },
           "asOf": {
             "type": "string",
             "format": "date-time"
+          },
+          "thinkingGamesPlayed": {
+            "type": "integer",
+            "description": "Distinct arcade thinking games opened (from THINKING_GAME_PLAYED ledger rows)"
+          },
+          "suggestionsDismissed": {
+            "type": "integer",
+            "description": "Suggestions on this link the player dismissed (count only; the suppression list is never exposed)"
+          },
+          "suggestionsPlayed": {
+            "type": "integer",
+            "description": "Suggestions whose game the player has since marked Playing/Played"
           }
         }
       },
@@ -3915,7 +3932,7 @@
             "sessionCookie": []
           }
         ],
-        "description": "Creates a one-use 24h invite code and returns the raw code once (only its SHA-256 hash is stored). Sharing it: the page renders a QR encoding `<origin>/gamification?invite=<code>`, and the accept box has a camera scanner; the code is never placed in analytics or logs."
+        "description": "Creates a one-use 24h invite code and returns the raw code once (only its SHA-256 hash is stored). A PLAYER invite requires the issuer to be opted in; a PARENT invite does not (parents share nothing) - either side can start the pairing. Sharing it: the page renders a QR encoding `<origin>/gamification?invite=<code>`, and the accept box has a camera scanner; the code is never placed in analytics or logs."
       }
     },
     "/api/gamification/family/accept": {
@@ -4249,7 +4266,8 @@
           {
             "sessionCookie": []
           }
-        ]
+        ],
+        "description": "List summary for one linked player: level, XP, streak, HP, state counts, distinct thinking games played, participation starts/points, and suggestion counts (pending / played / dismissed). Never the raw session log."
       }
     },
     "/api/gamification/family/suggestions": {

@@ -5,6 +5,7 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';
 import { getPlayComboGame, playComboGames } from '@/src/data/playcombo-games';
+import { GAME_STATUSES, gameStatusKey } from '@/src/constants/gameStatus';
 import QrCode from '@/src/components/qr-code';
 import QrScanner from '@/src/components/qr-scanner';
 import {
@@ -108,6 +109,9 @@ interface Overview {
   participationPoints?: number;
   participationStarts?: number;
   pendingSuggestions?: number;
+  thinkingGamesPlayed?: number;
+  suggestionsDismissed?: number;
+  suggestionsPlayed?: number;
   stateCounts?: Record<string, number>;
 }
 
@@ -271,10 +275,10 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
       }
     });
 
-  const createInvite = () =>
+  const createInvite = (role: 'PLAYER' | 'PARENT' = inviteRole) =>
     run('invite', async () => {
       const res = await postJson('/api/gamification/family/invite', {
-        role: inviteRole,
+        role,
         nickname: nickname.trim(),
       });
       if (res.ok && typeof res.data?.code === 'string') {
@@ -512,7 +516,12 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                   </div>
                 )}
 
-                {links?.optedIn && (
+                {/* Both corners render once the payload is there: a parent does
+                    not opt in (they share nothing), so gating the invite and
+                    accept boxes on the viewer's own opt-in locked the whole
+                    parent side out. `links.optedIn` only decides which invite
+                    role the viewer can start and which player-side panels show. */}
+                {links && (
                   <>
                     {/* Nickname + invite */}
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -529,24 +538,33 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                           className="mt-1 w-full rounded-md border border-input_detail bg-color_main px-3 py-2 text-sm text-color_text"
                         />
                         <div className="mt-3 text-sm font-medium text-color_text">{t('gamif.family.inviteTitle')}</div>
-                        <div className="mt-1 flex gap-2">
-                          <select
-                            value={inviteRole}
-                            onChange={(e) => setInviteRole(e.target.value as 'PLAYER' | 'PARENT')}
-                            className="rounded-md border border-input_detail bg-color_main px-2 py-2 text-sm text-color_text"
-                          >
-                            <option value="PLAYER">{t('gamif.family.invitePlayer')}</option>
-                            <option value="PARENT">{t('gamif.family.inviteParent')}</option>
-                          </select>
+                        <div className="mt-1 flex flex-wrap gap-2">
+                          {links.optedIn ? (
+                            <select
+                              value={inviteRole}
+                              onChange={(e) => setInviteRole(e.target.value as 'PLAYER' | 'PARENT')}
+                              className="rounded-md border border-input_detail bg-color_main px-2 py-2 text-sm text-color_text"
+                            >
+                              <option value="PLAYER">{t('gamif.family.invitePlayer')}</option>
+                              <option value="PARENT">{t('gamif.family.inviteParent')}</option>
+                            </select>
+                          ) : (
+                            <span className="rounded-md border border-border_detail px-2 py-2 text-sm text-color_text">
+                              {t('gamif.family.inviteParent')}
+                            </span>
+                          )}
                           <button
                             type="button"
-                            onClick={createInvite}
+                            onClick={() => createInvite(links.optedIn ? inviteRole : 'PARENT')}
                             disabled={busy === 'invite' || nickname.trim().length === 0}
                             className="rounded-md bg-color_accent px-3 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                           >
                             {t('gamif.family.generate')}
                           </button>
                         </div>
+                        {!links.optedIn && (
+                          <p className="mt-2 text-xs text-color_text_sec">{t('gamif.family.parentInviteHint')}</p>
+                        )}
                         {inviteCode && (
                           <div className="mt-3">
                             <code className="block rounded-md bg-color_hover px-3 py-2 text-center text-lg font-bold tracking-widest text-color_text">
@@ -613,7 +631,8 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                       </div>
                     </div>
 
-                    {/* Suggestions for the player */}
+                    {/* Suggestions for the player (a player-only inbox) */}
+                    {links.optedIn && (
                     <div className="mt-8">
                       <h3 className="text-base font-semibold text-color_text">{t('gamif.family.suggestionsTitle')}</h3>
                       {links.suggestions.length === 0 ? (
@@ -646,6 +665,7 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                         </ul>
                       )}
                     </div>
+                    )}
 
                     {/* Links */}
                     <div className="mt-8">
@@ -764,20 +784,70 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                                     ) : overview.level === undefined ? (
                                       <p className="mt-1 text-sm text-color_text_sec">{t('gamif.family.overviewEmpty')}</p>
                                     ) : (
-                                      <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-color_text">
-                                        <span>
-                                          {t('gamif.hud.level')}: <strong>{overview.level}</strong>
-                                        </span>
-                                        <span>
-                                          {t('gamif.hud.xp')}: <strong>{overview.totalXp}</strong>
-                                        </span>
-                                        <span>
-                                          {t('gamif.hud.streak')}: <strong>{overview.currentStreak}</strong>
-                                        </span>
-                                        <span>
-                                          {t('gamif.family.participation')}: <strong>{overview.participationPoints}</strong>
-                                        </span>
-                                      </div>
+                                      <>
+                                        <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-color_text">
+                                          <span>
+                                            {t('gamif.hud.level')}: <strong>{overview.level}</strong>
+                                          </span>
+                                          <span>
+                                            {t('gamif.hud.xp')}: <strong>{overview.totalXp}</strong>
+                                          </span>
+                                          <span>
+                                            {t('gamif.hud.streak')}: <strong>{overview.currentStreak}</strong>
+                                          </span>
+                                          <span>
+                                            {t('gamif.family.participation')}: <strong>{overview.participationPoints}</strong>
+                                          </span>
+                                          <span>
+                                            {t('gamif.family.thinkingPlayed')}: <strong>{overview.thinkingGamesPlayed ?? 0}</strong>
+                                          </span>
+                                        </div>
+
+                                        {/* List summary: counts per state, never the raw log. */}
+                                        {overview.stateCounts && (
+                                          <div className="mt-3">
+                                            <p className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">
+                                              {t('gamif.family.listSummary')}
+                                            </p>
+                                            <div className="mt-1 flex flex-wrap gap-2">
+                                              {GAME_STATUSES.map((status) => {
+                                                const count = overview.stateCounts?.[status] ?? 0;
+                                                const key = gameStatusKey(status);
+                                                return (
+                                                  <span
+                                                    key={status}
+                                                    className="rounded-full border border-border_detail bg-color_sec px-2.5 py-0.5 text-xs text-color_text"
+                                                  >
+                                                    {key ? t(key) : status}: <strong>{count}</strong>
+                                                  </span>
+                                                );
+                                              })}
+                                            </div>
+                                          </div>
+                                        )}
+
+                                        {/* Suggestion outcomes: counts only; the parent
+                                            never sees which games were dismissed. */}
+                                        <div className="mt-3">
+                                          <p className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">
+                                            {t('gamif.family.suggestionSummary')}
+                                          </p>
+                                          <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-xs text-color_text_sec">
+                                            <span>
+                                              {t('gamif.family.suggestionPendingCount')}:{' '}
+                                              <strong className="text-color_text">{overview.pendingSuggestions ?? 0}</strong>
+                                            </span>
+                                            <span>
+                                              {t('gamif.family.suggestionPlayedCount')}:{' '}
+                                              <strong className="text-color_text">{overview.suggestionsPlayed ?? 0}</strong>
+                                            </span>
+                                            <span>
+                                              {t('gamif.family.suggestionDismissedCount')}:{' '}
+                                              <strong className="text-color_text">{overview.suggestionsDismissed ?? 0}</strong>
+                                            </span>
+                                          </div>
+                                        </div>
+                                      </>
                                     )}
                                     <p className="mt-2 text-xs text-color_text_sec">{t('gamif.family.participationNote')}</p>
                                   </div>
@@ -829,8 +899,8 @@ export default function GamificationView({ initialInvite }: { initialInvite?: st
                       )}
                     </div>
 
-                    {/* Dismissed list */}
-                    {links.dismissed.length > 0 && (
+                    {/* Dismissed list (player-only) */}
+                    {links.optedIn && links.dismissed.length > 0 && (
                       <div className="mt-8">
                         <h3 className="text-base font-semibold text-color_text">{t('gamif.family.dismissedTitle')}</h3>
                         <ul className="mt-2 space-y-1">

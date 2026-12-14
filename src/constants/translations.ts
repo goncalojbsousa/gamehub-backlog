@@ -1619,6 +1619,20 @@ const vi = {
         "Không mở được camera. Hãy thử lại.",
     "gamif.family.refreshLinks":
         "Làm mới",
+    "gamif.family.thinkingPlayed":
+        "Game tư duy đã chơi",
+    "gamif.family.listSummary":
+        "Tóm tắt danh sách",
+    "gamif.family.suggestionSummary":
+        "Gợi ý game",
+    "gamif.family.suggestionPendingCount":
+        "Đang chờ",
+    "gamif.family.suggestionPlayedCount":
+        "Đã chơi",
+    "gamif.family.suggestionDismissedCount":
+        "Đã bỏ qua",
+    "gamif.family.parentInviteHint":
+        "Bạn chưa cần bật góc gia đình để mời: phụ huynh không chia sẻ dữ liệu, chỉ người chơi mới cần bật trước khi nhận lời mời.",
 };
 
 const en: Catalogue = {
@@ -3178,6 +3192,20 @@ const en: Catalogue = {
         "Could not open the camera. Please try again.",
     "gamif.family.refreshLinks":
         "Refresh",
+    "gamif.family.thinkingPlayed":
+        "Thinking games played",
+    "gamif.family.listSummary":
+        "List summary",
+    "gamif.family.suggestionSummary":
+        "Game suggestions",
+    "gamif.family.suggestionPendingCount":
+        "Pending",
+    "gamif.family.suggestionPlayedCount":
+        "Played",
+    "gamif.family.suggestionDismissedCount":
+        "Dismissed",
+    "gamif.family.parentInviteHint":
+        "You don’t need to opt in to invite: a parent shares nothing. The player opts in before accepting.",
 };
 
 const zh: Catalogue = {
@@ -4737,6 +4765,20 @@ const zh: Catalogue = {
         "无法打开相机，请重试。",
     "gamif.family.refreshLinks":
         "刷新",
+    "gamif.family.thinkingPlayed":
+        "玩过的思维类游戏",
+    "gamif.family.listSummary":
+        "清单摘要",
+    "gamif.family.suggestionSummary":
+        "游戏建议",
+    "gamif.family.suggestionPendingCount":
+        "待处理",
+    "gamif.family.suggestionPlayedCount":
+        "已游玩",
+    "gamif.family.suggestionDismissedCount":
+        "已忽略",
+    "gamif.family.parentInviteHint":
+        "邀请前无需开启：家长不分享任何数据，由玩家在接受邀请前开启。",
 };
 
 const es: Catalogue = {
@@ -6296,6 +6338,20 @@ const es: Catalogue = {
         "No se pudo abrir la cámara. Inténtalo de nuevo.",
     "gamif.family.refreshLinks":
         "Actualizar",
+    "gamif.family.thinkingPlayed":
+        "Juegos de ingenio jugados",
+    "gamif.family.listSummary":
+        "Resumen de la lista",
+    "gamif.family.suggestionSummary":
+        "Sugerencias de juegos",
+    "gamif.family.suggestionPendingCount":
+        "Pendientes",
+    "gamif.family.suggestionPlayedCount":
+        "Jugados",
+    "gamif.family.suggestionDismissedCount":
+        "Descartados",
+    "gamif.family.parentInviteHint":
+        "No necesitas activarlo para invitar: un familiar no comparte nada; el jugador lo activa antes de aceptar.",
 };
 
 const hi: Catalogue = {
@@ -7855,6 +7911,20 @@ const hi: Catalogue = {
         "कैमरा नहीं खुल सका। कृपया पुनः प्रयास करें।",
     "gamif.family.refreshLinks":
         "रीफ़्रेश करें",
+    "gamif.family.thinkingPlayed":
+        "खेले गए सोच-वाले गेम",
+    "gamif.family.listSummary":
+        "सूची का सार",
+    "gamif.family.suggestionSummary":
+        "गेम सुझाव",
+    "gamif.family.suggestionPendingCount":
+        "लंबित",
+    "gamif.family.suggestionPlayedCount":
+        "खेले गए",
+    "gamif.family.suggestionDismissedCount":
+        "अनदेखे किए",
+    "gamif.family.parentInviteHint":
+        "आमंत्रित करने के लिए सक्रिय करना ज़रूरी नहीं: अभिभावक कुछ साझा नहीं करते; स्वीकारने से पहले खिलाड़ी सक्रिय करता है।",
 };
 
 const ar: Catalogue = {
@@ -9414,6 +9484,20 @@ const ar: Catalogue = {
         "تعذّر فتح الكاميرا. حاول مرة أخرى.",
     "gamif.family.refreshLinks":
         "تحديث",
+    "gamif.family.thinkingPlayed":
+        "ألعاب التفكير التي لُعبت",
+    "gamif.family.listSummary":
+        "ملخّص القائمة",
+    "gamif.family.suggestionSummary":
+        "اقتراحات الألعاب",
+    "gamif.family.suggestionPendingCount":
+        "قيد الانتظار",
+    "gamif.family.suggestionPlayedCount":
+        "لُعبت",
+    "gamif.family.suggestionDismissedCount":
+        "تم تجاهلها",
+    "gamif.family.parentInviteHint":
+        "لا تحتاج إلى التفعيل للدعوة: الوالد/ة لا يشارك شيئًا، واللاعب يفعّل قبل القبول.",
 };
 
 const fr: Catalogue = {
@@ -10973,6 +11057,20 @@ const fr: Catalogue = {
         "Impossible d’ouvrir la caméra. Réessayez.",
     "gamif.family.refreshLinks":
         "Actualiser",
+    "gamif.family.thinkingPlayed":
+        "Jeux de réflexion joués",
+    "gamif.family.listSummary":
+        "Résumé de la liste",
+    "gamif.family.suggestionSummary":
+        "Suggestions de jeux",
+    "gamif.family.suggestionPendingCount":
+        "En attente",
+    "gamif.family.suggestionPlayedCount":
+        "Joués",
+    "gamif.family.suggestionDismissedCount":
+        "Ignorés",
+    "gamif.family.parentInviteHint":
+        "Pas besoin d’activer pour inviter : un parent ne partage rien ; le joueur active avant d’accepter.",
 };
 
 const pt: Catalogue = {
@@ -12532,6 +12630,20 @@ const pt: Catalogue = {
         "Não foi possível abrir a câmara. Tenta novamente.",
     "gamif.family.refreshLinks":
         "Atualizar",
+    "gamif.family.thinkingPlayed":
+        "Jogos de raciocínio jogados",
+    "gamif.family.listSummary":
+        "Resumo da lista",
+    "gamif.family.suggestionSummary":
+        "Sugestões de jogos",
+    "gamif.family.suggestionPendingCount":
+        "Pendentes",
+    "gamif.family.suggestionPlayedCount":
+        "Jogados",
+    "gamif.family.suggestionDismissedCount":
+        "Ignorados",
+    "gamif.family.parentInviteHint":
+        "Não precisas de ativar para convidar: um familiar não partilha nada; o jogador ativa antes de aceitar.",
 };
 
 const ru: Catalogue = {
@@ -14091,6 +14203,20 @@ const ru: Catalogue = {
         "Не удалось открыть камеру. Попробуйте снова.",
     "gamif.family.refreshLinks":
         "Обновить",
+    "gamif.family.thinkingPlayed":
+        "Сыграно игр для ума",
+    "gamif.family.listSummary":
+        "Сводка списка",
+    "gamif.family.suggestionSummary":
+        "Предложения игр",
+    "gamif.family.suggestionPendingCount":
+        "Ожидают",
+    "gamif.family.suggestionPlayedCount":
+        "Сыграны",
+    "gamif.family.suggestionDismissedCount":
+        "Отклонены",
+    "gamif.family.parentInviteHint":
+        "Включать ничего не нужно, чтобы пригласить: родитель ничего не публикует, а игрок включает до принятия.",
 };
 
 const ja: Catalogue = {
@@ -15650,6 +15776,20 @@ const ja: Catalogue = {
         "カメラを開けませんでした。もう一度お試しください。",
     "gamif.family.refreshLinks":
         "更新",
+    "gamif.family.thinkingPlayed":
+        "プレイした思考系ゲーム",
+    "gamif.family.listSummary":
+        "リストの概要",
+    "gamif.family.suggestionSummary":
+        "ゲームの提案",
+    "gamif.family.suggestionPendingCount":
+        "保留中",
+    "gamif.family.suggestionPlayedCount":
+        "プレイ済み",
+    "gamif.family.suggestionDismissedCount":
+        "閉じられた",
+    "gamif.family.parentInviteHint":
+        "招待するだけならオンにする必要はありません。保護者は何も共有せず、プレイヤーが承認前にオンにします。",
 };
 
 const ko: Catalogue = {
@@ -17209,6 +17349,20 @@ const ko: Catalogue = {
         "카메라를 열지 못했습니다. 다시 시도하세요.",
     "gamif.family.refreshLinks":
         "새로고침",
+    "gamif.family.thinkingPlayed":
+        "플레이한 사고력 게임",
+    "gamif.family.listSummary":
+        "목록 요약",
+    "gamif.family.suggestionSummary":
+        "게임 제안",
+    "gamif.family.suggestionPendingCount":
+        "대기 중",
+    "gamif.family.suggestionPlayedCount":
+        "플레이함",
+    "gamif.family.suggestionDismissedCount":
+        "무시됨",
+    "gamif.family.parentInviteHint":
+        "초대만 하려면 켤 필요 없습니다. 보호자는 아무것도 공유하지 않고, 플레이어가 수락 전에 켭니다.",
 };
 
 const it: Catalogue = {
@@ -18768,6 +18922,20 @@ const it: Catalogue = {
         "Impossibile aprire la fotocamera. Riprova.",
     "gamif.family.refreshLinks":
         "Aggiorna",
+    "gamif.family.thinkingPlayed":
+        "Giochi di ragionamento giocati",
+    "gamif.family.listSummary":
+        "Riepilogo della lista",
+    "gamif.family.suggestionSummary":
+        "Suggerimenti di giochi",
+    "gamif.family.suggestionPendingCount":
+        "In attesa",
+    "gamif.family.suggestionPlayedCount":
+        "Giocati",
+    "gamif.family.suggestionDismissedCount":
+        "Ignorati",
+    "gamif.family.parentInviteHint":
+        "Non serve attivarlo per invitare: un genitore non condivide nulla; il giocatore attiva prima di accettare.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
