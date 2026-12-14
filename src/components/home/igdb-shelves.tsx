@@ -53,7 +53,7 @@ export default async function IgdbShelves() {
       {failed && (
         <div
           role="status"
-          className="mb-8 rounded-xl border border-border_detail bg-color_sec px-5 py-4 text-color_text"
+          className="mb-8 rounded-xl border border-border_detail bg-color_sec px-4 py-3 text-color_text sm:px-5 sm:py-4"
         >
           {/* Fetched games are the thing that failed; the message is rendered by
               the client component that owns the translations. */}
@@ -67,7 +67,7 @@ export default async function IgdbShelves() {
           directly below the arcade block ("Kho game chơi ngay"), so it is the
           first IGDB row a visitor sees. Streaming is unchanged - the Suspense
           boundary in home.tsx still wraps all four shelves. */}
-      <div className="mb-16">
+      <div className="mb-10 sm:mb-16">
         <GameSection
           titleKey="home.comingSoon"
           games={gamesUpcoming}
@@ -77,7 +77,7 @@ export default async function IgdbShelves() {
       </div>
 
       {/* Popular Games Section */}
-      <div className="mb-16">
+      <div className="mb-10 sm:mb-16">
         <GameSection
           titleKey="home.trending"
           games={gamesPopular}
@@ -87,7 +87,7 @@ export default async function IgdbShelves() {
       </div>
 
       {/* Best-of-the-year shelf (heading comes from home.bestOf2024) */}
-      <div className="mb-16">
+      <div className="mb-10 sm:mb-16">
         <GameSection
           titleKey="home.bestOf2024"
           games={gamesPopularYear}
@@ -97,7 +97,7 @@ export default async function IgdbShelves() {
       </div>
 
       {/* Recent Games Section */}
-      <div className="mb-16">
+      <div className="mb-10 sm:mb-16">
         <GameSection
           titleKey="home.recentlyReleased"
           games={gamesRecent}

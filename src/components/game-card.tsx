@@ -104,7 +104,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
             <div className="relative">
                 {/* Status buttons overlay - only show on hover and if authenticated */}
                 {isAuthenticated && (
-                    <div className="absolute top-2 left-2 right-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <div className="absolute top-2 left-2 right-2 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-coarse:hidden">
                         <div className="flex gap-1 justify-center">
                             {/* Played Button */}
                             <button
