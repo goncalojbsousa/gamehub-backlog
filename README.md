@@ -49,13 +49,13 @@ Game9K is a comprehensive game tracking platform designed to help you manage you
 Clone the project
 
 ```bash
-  git clone https://github.com/xuankhanh1612/game9k.git
+  git clone https://github.com/xuankhanh1612/Game9K-backlog.git
 ```
 
 Enter the project directory
 
 ```bash
-  cd game9k
+  cd Game9K-backlog
 ```
 
 Install dependencies
@@ -110,7 +110,7 @@ Your database is now ready to use.
 Enter the project directory
 
 ```bash
-  cd game9k
+  cd Game9K-backlog
 ```
 
 Copy .env.example to .env
