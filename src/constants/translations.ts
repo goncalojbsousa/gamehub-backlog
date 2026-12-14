@@ -1581,6 +1581,16 @@ const vi = {
         "Viết đánh giá",
     "gamif.event.THINKING_GAME_PLAYED":
         "Chơi game tư duy",
+    "gamif.event.SESSION_ABANDONED":
+        "Bỏ dở phiên chơi",
+    "gamif.hud.hpDecayNote":
+        "Nghỉ trọn một ngày không hoạt động: −1 tim. Rời game tư duy sau hơn 2 phút mà không đổi trạng thái: −1 tim. Không bao giờ xuống dưới 0.",
+    "settings.gamificationTitle":
+        "XP/HP & góc gia đình",
+    "settings.gamificationHelp":
+        "Xem cấp độ, tim và bật/tắt góc gia đình cho phụ huynh.",
+    "settings.gamificationOpen":
+        "Mở",
 };
 
 const en: Catalogue = {
@@ -3102,6 +3112,16 @@ const en: Catalogue = {
         "Wrote a review",
     "gamif.event.THINKING_GAME_PLAYED":
         "Played a thinking game",
+    "gamif.event.SESSION_ABANDONED":
+        "Abandoned a session",
+    "gamif.hud.hpDecayNote":
+        "A full day with no activity: −1 heart. Leaving a thinking game after 2+ minutes without changing its status: −1 heart. Never below 0.",
+    "settings.gamificationTitle":
+        "XP/HP & family corner",
+    "settings.gamificationHelp":
+        "See your level, hearts and turn the parent family corner on or off.",
+    "settings.gamificationOpen":
+        "Open",
 };
 
 const zh: Catalogue = {
@@ -4623,6 +4643,16 @@ const zh: Catalogue = {
         "写了评价",
     "gamif.event.THINKING_GAME_PLAYED":
         "玩了思维类游戏",
+    "gamif.event.SESSION_ABANDONED":
+        "中途离开",
+    "gamif.hud.hpDecayNote":
+        "整天没有活动：−1 心。离开思维类游戏超过 2 分钟且未更改状态：−1 心。不会低于 0。",
+    "settings.gamificationTitle":
+        "XP/HP 与家庭角落",
+    "settings.gamificationHelp":
+        "查看等级、心，并开启或关闭家长家庭角落。",
+    "settings.gamificationOpen":
+        "打开",
 };
 
 const es: Catalogue = {
@@ -6144,6 +6174,16 @@ const es: Catalogue = {
         "Reseña escrita",
     "gamif.event.THINKING_GAME_PLAYED":
         "Juego de ingenio jugado",
+    "gamif.event.SESSION_ABANDONED":
+        "Sesión abandonada",
+    "gamif.hud.hpDecayNote":
+        "Un día completo sin actividad: −1 corazón. Salir de un juego de ingenio tras 2+ minutos sin cambiar su estado: −1 corazón. Nunca baja de 0.",
+    "settings.gamificationTitle":
+        "XP/HP y rincón familiar",
+    "settings.gamificationHelp":
+        "Consulta tu nivel, corazones y activa o desactiva el rincón familiar para padres.",
+    "settings.gamificationOpen":
+        "Abrir",
 };
 
 const hi: Catalogue = {
@@ -7665,6 +7705,16 @@ const hi: Catalogue = {
         "समीक्षा लिखी",
     "gamif.event.THINKING_GAME_PLAYED":
         "सोच-वाला गेम खेला",
+    "gamif.event.SESSION_ABANDONED":
+        "सत्र छोड़ दिया",
+    "gamif.hud.hpDecayNote":
+        "पूरे दिन कोई गतिविधि नहीं: −1 दिल। 2+ मिनट बाद सोच-वाला गेम बिना स्थिति बदले छोड़ना: −1 दिल। कभी 0 से नीचे नहीं।",
+    "settings.gamificationTitle":
+        "XP/HP और परिवार कोना",
+    "settings.gamificationHelp":
+        "अपना स्तर, दिल देखें और अभिभावक परिवार कोना चालू/बंद करें।",
+    "settings.gamificationOpen":
+        "खोलें",
 };
 
 const ar: Catalogue = {
@@ -9186,6 +9236,16 @@ const ar: Catalogue = {
         "كتبت تقييمًا",
     "gamif.event.THINKING_GAME_PLAYED":
         "لعبت لعبة تفكير",
+    "gamif.event.SESSION_ABANDONED":
+        "تخلّيت عن جلسة",
+    "gamif.hud.hpDecayNote":
+        "يوم كامل بلا نشاط: −1 قلب. مغادرة لعبة تفكير بعد دقيقتين دون تغيير حالتها: −1 قلب. لا تنزل عن 0 أبدًا.",
+    "settings.gamificationTitle":
+        "XP/HP وركن العائلة",
+    "settings.gamificationHelp":
+        "اعرض مستواك وقلوبك وافتح ركن العائلة أو أغلقه.",
+    "settings.gamificationOpen":
+        "فتح",
 };
 
 const fr: Catalogue = {
@@ -10707,6 +10767,16 @@ const fr: Catalogue = {
         "Critique rédigée",
     "gamif.event.THINKING_GAME_PLAYED":
         "Jeu de réflexion joué",
+    "gamif.event.SESSION_ABANDONED":
+        "Session abandonnée",
+    "gamif.hud.hpDecayNote":
+        "Une journée entière sans activité : −1 cœur. Quitter un jeu de réflexion après 2 min sans changer son statut : −1 cœur. Jamais sous 0.",
+    "settings.gamificationTitle":
+        "XP/HP et espace famille",
+    "settings.gamificationHelp":
+        "Voir votre niveau, vos cœurs et activer ou désactiver l’espace famille.",
+    "settings.gamificationOpen":
+        "Ouvrir",
 };
 
 const pt: Catalogue = {
@@ -12228,6 +12298,16 @@ const pt: Catalogue = {
         "Avaliação escrita",
     "gamif.event.THINKING_GAME_PLAYED":
         "Jogaste um jogo de raciocínio",
+    "gamif.event.SESSION_ABANDONED":
+        "Sessão abandonada",
+    "gamif.hud.hpDecayNote":
+        "Um dia inteiro sem atividade: −1 coração. Sair de um jogo de raciocínio após 2+ min sem mudar o estado: −1 coração. Nunca abaixo de 0.",
+    "settings.gamificationTitle":
+        "XP/HP e canto da família",
+    "settings.gamificationHelp":
+        "Vê o teu nível, corações e liga ou desliga o canto da família.",
+    "settings.gamificationOpen":
+        "Abrir",
 };
 
 const ru: Catalogue = {
@@ -13749,6 +13829,16 @@ const ru: Catalogue = {
         "Отзыв написан",
     "gamif.event.THINKING_GAME_PLAYED":
         "Игра для ума",
+    "gamif.event.SESSION_ABANDONED":
+        "Сессия брошена",
+    "gamif.hud.hpDecayNote":
+        "Целый день без активности: −1 сердце. Уход из игры для ума после 2+ минут без смены статуса: −1 сердце. Никогда не ниже 0.",
+    "settings.gamificationTitle":
+        "XP/HP и семейный уголок",
+    "settings.gamificationHelp":
+        "Уровень, сердца и включение семейного уголка для родителей.",
+    "settings.gamificationOpen":
+        "Открыть",
 };
 
 const ja: Catalogue = {
@@ -15270,6 +15360,16 @@ const ja: Catalogue = {
         "レビューを書いた",
     "gamif.event.THINKING_GAME_PLAYED":
         "思考系ゲームをプレイ",
+    "gamif.event.SESSION_ABANDONED":
+        "セッションを中断",
+    "gamif.hud.hpDecayNote":
+        "丸1日活動がないと −1 ハート。思考系ゲームを2分以上プレイして状態を変えずに離れると −1 ハート。0未満にはなりません。",
+    "settings.gamificationTitle":
+        "XP/HP とファミリーコーナー",
+    "settings.gamificationHelp":
+        "レベルとハートを確認し、保護者向けファミリーコーナーを切り替えます。",
+    "settings.gamificationOpen":
+        "開く",
 };
 
 const ko: Catalogue = {
@@ -16791,6 +16891,16 @@ const ko: Catalogue = {
         "리뷰 작성",
     "gamif.event.THINKING_GAME_PLAYED":
         "사고력 게임 플레이",
+    "gamif.event.SESSION_ABANDONED":
+        "세션 중단",
+    "gamif.hud.hpDecayNote":
+        "하루 종일 활동이 없으면 −1 하트. 사고력 게임을 2분 이상 하고 상태를 바꾸지 않고 나가면 −1 하트. 0 아래로는 내려가지 않습니다.",
+    "settings.gamificationTitle":
+        "XP/HP 및 패밀리 코너",
+    "settings.gamificationHelp":
+        "레벨과 하트를 보고 보호자 패밀리 코너를 켜거나 끕니다.",
+    "settings.gamificationOpen":
+        "열기",
 };
 
 const it: Catalogue = {
@@ -18312,6 +18422,16 @@ const it: Catalogue = {
         "Recensione scritta",
     "gamif.event.THINKING_GAME_PLAYED":
         "Giocato a un gioco di ragionamento",
+    "gamif.event.SESSION_ABANDONED":
+        "Sessione abbandonata",
+    "gamif.hud.hpDecayNote":
+        "Un giorno intero senza attività: −1 cuore. Lasciare un gioco di ragionamento dopo 2+ minuti senza cambiarne lo stato: −1 cuore. Mai sotto 0.",
+    "settings.gamificationTitle":
+        "XP/HP e angolo famiglia",
+    "settings.gamificationHelp":
+        "Vedi livello, cuori e attiva o disattiva l’angolo famiglia.",
+    "settings.gamificationOpen":
+        "Apri",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

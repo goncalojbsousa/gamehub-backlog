@@ -108,6 +108,9 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
         setReviews(prev => [...prev, newReview]);
         setShowForm(false);
         setError(null);
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('game9k:xp-awarded'));
+        }
       } else {
         const errorData = await response.json();
         setError(apiErrorMessage(errorData, t, 'reviews.errorCreating'));

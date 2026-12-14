@@ -10,6 +10,10 @@
  *   - REVIEW_CREATED    +10 XP  (writing a review)
  *   - THINKING_GAME_PLAYED +2 XP (opening a puzzle / strategy arcade game)
  *
+ * One event costs something instead of paying: SESSION_ABANDONED (leaving a
+ * thinking game after at least two minutes without changing its status) takes
+ * one heart. It pays no XP and does not touch the streak.
+ *
  * Caps and idempotency are enforced in the database (see `award.ts`), this file
  * only describes *what* an event is worth when the caps allow it.
  */
@@ -18,7 +22,8 @@ export type GamificationEventType =
     | 'GAME_STARTED'
     | 'GAME_COMPLETED'
     | 'REVIEW_CREATED'
-    | 'THINKING_GAME_PLAYED';
+    | 'THINKING_GAME_PLAYED'
+    | 'SESSION_ABANDONED';
 
 export interface EventRule {
     type: GamificationEventType;
@@ -72,6 +77,16 @@ export const EVENT_RULES: Record<GamificationEventType, EventRule> = {
         perGame: true,
         description: 'Played a thinking game from the arcade (puzzle, match-3, mahjong, cards, quiz, 2048). Max 10/day.',
     },
+    SESSION_ABANDONED: {
+        type: 'SESSION_ABANDONED',
+        xp: 0,
+        hpDelta: -1,
+        dailyCap: 5,
+        lifetimeCapPerGame: false,
+        perGame: true,
+        description:
+            'Left a thinking game after playing it without changing its status (2+ minutes). Costs 1 HP, never below 0. Once per game per UTC day, max 5/day.',
+    },
 };
 
 // ---------------------------------------------------------------------------
@@ -81,6 +96,17 @@ export const EVENT_RULES: Record<GamificationEventType, EventRule> = {
 export const MAX_HP = 5;
 /** One heart regenerates every 30 minutes. */
 export const HP_REGEN_MINUTES = 30;
+/** One heart is lost for every full UTC day with no activity (floor 0). */
+export const HP_IDLE_DECAY_PER_DAY = 1;
+/** A session shorter than this is a peek, not an abandoned round. */
+export const ABANDON_MIN_DWELL_MS = 2 * 60_000;
+/**
+ * The client only *reports* a dwell time; the server never trusts it. To cost a
+ * heart the ledger must also hold the matching THINKING_GAME_PLAYED award from
+ * this device session (at least 2 minutes before the report, same UTC day) —
+ * so a forged `dwellSeconds: 9999` without having opened the game pays nothing.
+ */
+export const ABANDON_MIN_DWELL_SECONDS = ABANDON_MIN_DWELL_MS / 1000;
 
 /**
  * HP after regeneration at `now`.
@@ -108,6 +134,45 @@ export function regenerateHp(
     // window toward the next heart is not thrown away.
     const consumedMs = gained * HP_REGEN_MINUTES * 60_000;
     return { hp: next, hpUpdatedAt: next >= MAX_HP ? now : new Date(hpUpdatedAt.getTime() + consumedMs) };
+}
+
+/**
+ * Whole UTC days that passed with no activity at all.
+ *
+ * `lastActiveDay` is the UTC day of the last XP event. Being active yesterday
+ * means today is not a skipped day yet, so the gap only counts from the day
+ * *before* today: last = Dec 10, today = Dec 13 -> Dec 11 and Dec 12 were
+ * skipped -> 2.
+ */
+export function skippedDays(lastActiveDay: Date | null, now: Date = new Date()): number {
+    if (!lastActiveDay) return 0;
+    const last = Date.parse(`${utcDayKey(lastActiveDay)}T00:00:00.000Z`);
+    const today = Date.parse(`${utcDayKey(now)}T00:00:00.000Z`);
+    const diffDays = Math.round((today - last) / 86_400_000);
+    return Math.max(0, diffDays - 1);
+}
+
+/**
+ * Bring stored HP up to date at `now`: regenerate first (so an idle gap does
+ * not also swallow the regeneration the player already earned), then charge the
+ * skipped-day decay, then move the anchor to `now` if anything decayed.
+ *
+ * Used by every read and every award so the stored value is only ever a cache
+ * of this calculation.
+ */
+export function materialiseHp(
+    hp: number,
+    hpUpdatedAt: Date,
+    lastActiveDay: Date | null,
+    now: Date = new Date()
+): { hp: number; hpUpdatedAt: Date; decayedDays: number } {
+    const regenerated = regenerateHp(hp, hpUpdatedAt, now);
+    const skipped = skippedDays(lastActiveDay, now);
+    if (skipped <= 0) {
+        return { hp: regenerated.hp, hpUpdatedAt: regenerated.hpUpdatedAt, decayedDays: 0 };
+    }
+    const decayed = Math.max(0, regenerated.hp - skipped * HP_IDLE_DECAY_PER_DAY);
+    return { hp: decayed, hpUpdatedAt: now, decayedDays: skipped };
 }
 
 // ---------------------------------------------------------------------------

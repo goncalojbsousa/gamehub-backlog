@@ -77,7 +77,16 @@ export default function GamificationHud({ className = '' }: { className?: string
         if (!isAuthenticated) return;
         load();
         const id = setInterval(load, 60_000);
-        return () => clearInterval(id);
+        // Status changes, reviews and arcade opens dispatch these after the
+        // server has awarded (or charged) - the HUD re-reads straight away.
+        const refresh = () => { load(); };
+        window.addEventListener('game9k:status-changed', refresh);
+        window.addEventListener('game9k:xp-awarded', refresh);
+        return () => {
+            clearInterval(id);
+            window.removeEventListener('game9k:status-changed', refresh);
+            window.removeEventListener('game9k:xp-awarded', refresh);
+        };
     }, [isAuthenticated, load]);
 
     if (!isAuthenticated || !snap) return null;
