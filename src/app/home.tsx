@@ -3,9 +3,10 @@
 import { Suspense } from "react";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Footer } from "@/src/components/footer";
-import IntroductionSection from "@/src/components/introduction-section";
+import Link from "next/link";
 import PlaycomboTeaser from "@/src/components/home/playcombo-teaser";
 import { GameSectionSkeleton } from "@/src/components/skeleton";
+import { useLanguage } from "@/src/context/languageContext";
 
 interface HomePageProps {
   /**
@@ -24,7 +25,11 @@ interface HomePageProps {
  *
  * Order is a performance statement, not just a layout choice:
  *
- *   hero (static) -> arcade shelf (static 444-game module) -> IGDB shelves (streamed)
+ *   arcade shelves (static 444-game module) -> IGDB shelves (streamed)
+ *
+ * The old text hero (intro copy, six feature cards, statistics) moved to
+ * /about - the homepage is a game-first lobby, so its first paint is playable
+ * cards rather than an explainer.
  *
  * The first two blocks are fully renderable on the server the moment the route
  * runs, so the visitor gets a branded, clickable page instead of a skeleton. The
@@ -34,6 +39,7 @@ interface HomePageProps {
  * the jank of a late full-page re-render.
  */
 export default function HomePage({ igdbShelves }: HomePageProps) {
+  const { t } = useLanguage();
   const mainStyle = {
     backgroundImage: `
         linear-gradient(to bottom, var(--gradient-start), var(--background)),
@@ -49,14 +55,11 @@ export default function HomePage({ igdbShelves }: HomePageProps) {
     <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
       <Navbar />
 
-      {/* Hero Section with Dynamic Background */}
-      <div className="relative overflow-hidden">
-        <div className="relative z-10">
-          <IntroductionSection />
-        </div>
-      </div>
-
-      {/* Content Sections with Enhanced Spacing */}
+      {/* Content Sections with Enhanced Spacing.
+          The old hero (wordmark, value proposition, six feature cards and the
+          statistics panel) now lives on /about. The homepage opens directly on
+          the games: a visitor who came to play should see playable cards, not
+          an explainer - the same thing Poki puts above the fold. */}
       <div className="relative z-10">
         <div className="container mx-auto px-4 lg:px-8 py-4">
           {/* ── Second game source, first on the page, and always available ──
@@ -75,6 +78,15 @@ export default function HomePage({ igdbShelves }: HomePageProps) {
             {igdbShelves}
           </Suspense>
         </div>
+      </div>
+
+      {/* One quiet pointer to the explainer for anyone who wants the story. */}
+      <div className="container mx-auto px-4 lg:px-8">
+        <p className="text-center text-sm text-color_text_sec">
+          <Link href="/about" className="text-color_accent hover:underline">
+            {t('home.aboutLink')}
+          </Link>
+        </p>
       </div>
 
       <div className="mt-16">

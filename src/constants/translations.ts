@@ -1633,6 +1633,8 @@ const vi = {
         "Đã bỏ qua",
     "gamif.family.parentInviteHint":
         "Bạn chưa cần bật góc gia đình để mời: phụ huynh không chia sẻ dữ liệu, chỉ người chơi mới cần bật trước khi nhận lời mời.",
+    "home.aboutLink":
+        "Tìm hiểu thêm về Game9K →",
 };
 
 const en: Catalogue = {
@@ -3206,6 +3208,8 @@ const en: Catalogue = {
         "Dismissed",
     "gamif.family.parentInviteHint":
         "You don’t need to opt in to invite: a parent shares nothing. The player opts in before accepting.",
+    "home.aboutLink":
+        "Learn more about Game9K →",
 };
 
 const zh: Catalogue = {
@@ -4779,6 +4783,8 @@ const zh: Catalogue = {
         "已忽略",
     "gamif.family.parentInviteHint":
         "邀请前无需开启：家长不分享任何数据，由玩家在接受邀请前开启。",
+    "home.aboutLink":
+        "进一步了解 Game9K →",
 };
 
 const es: Catalogue = {
@@ -6352,6 +6358,8 @@ const es: Catalogue = {
         "Descartados",
     "gamif.family.parentInviteHint":
         "No necesitas activarlo para invitar: un familiar no comparte nada; el jugador lo activa antes de aceptar.",
+    "home.aboutLink":
+        "Más sobre Game9K →",
 };
 
 const hi: Catalogue = {
@@ -7925,6 +7933,8 @@ const hi: Catalogue = {
         "अनदेखे किए",
     "gamif.family.parentInviteHint":
         "आमंत्रित करने के लिए सक्रिय करना ज़रूरी नहीं: अभिभावक कुछ साझा नहीं करते; स्वीकारने से पहले खिलाड़ी सक्रिय करता है।",
+    "home.aboutLink":
+        "Game9K के बारे में और जानें →",
 };
 
 const ar: Catalogue = {
@@ -9498,6 +9508,8 @@ const ar: Catalogue = {
         "تم تجاهلها",
     "gamif.family.parentInviteHint":
         "لا تحتاج إلى التفعيل للدعوة: الوالد/ة لا يشارك شيئًا، واللاعب يفعّل قبل القبول.",
+    "home.aboutLink":
+        "تعرّف أكثر على Game9K →",
 };
 
 const fr: Catalogue = {
@@ -11071,6 +11083,8 @@ const fr: Catalogue = {
         "Ignorés",
     "gamif.family.parentInviteHint":
         "Pas besoin d’activer pour inviter : un parent ne partage rien ; le joueur active avant d’accepter.",
+    "home.aboutLink":
+        "En savoir plus sur Game9K →",
 };
 
 const pt: Catalogue = {
@@ -12644,6 +12658,8 @@ const pt: Catalogue = {
         "Ignorados",
     "gamif.family.parentInviteHint":
         "Não precisas de ativar para convidar: um familiar não partilha nada; o jogador ativa antes de aceitar.",
+    "home.aboutLink":
+        "Saiba mais sobre o Game9K →",
 };
 
 const ru: Catalogue = {
@@ -14217,6 +14233,8 @@ const ru: Catalogue = {
         "Отклонены",
     "gamif.family.parentInviteHint":
         "Включать ничего не нужно, чтобы пригласить: родитель ничего не публикует, а игрок включает до принятия.",
+    "home.aboutLink":
+        "Подробнее о Game9K →",
 };
 
 const ja: Catalogue = {
@@ -15790,6 +15808,8 @@ const ja: Catalogue = {
         "閉じられた",
     "gamif.family.parentInviteHint":
         "招待するだけならオンにする必要はありません。保護者は何も共有せず、プレイヤーが承認前にオンにします。",
+    "home.aboutLink":
+        "Game9K について詳しく →",
 };
 
 const ko: Catalogue = {
@@ -17363,6 +17383,8 @@ const ko: Catalogue = {
         "무시됨",
     "gamif.family.parentInviteHint":
         "초대만 하려면 켤 필요 없습니다. 보호자는 아무것도 공유하지 않고, 플레이어가 수락 전에 켭니다.",
+    "home.aboutLink":
+        "Game9K에 대해 더 알아보기 →",
 };
 
 const it: Catalogue = {
@@ -18936,6 +18958,8 @@ const it: Catalogue = {
         "Ignorati",
     "gamif.family.parentInviteHint":
         "Non serve attivarlo per invitare: un genitore non condivide nulla; il giocatore attiva prima di accettare.",
+    "home.aboutLink":
+        "Scopri di più su Game9K →",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

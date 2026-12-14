@@ -19,34 +19,13 @@ export const HomeSkeleton: React.FC = () => {
     <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
       <Navbar />
 
-      {/* Hero Section Skeleton */}
-      <div className="relative overflow-hidden">
-        {/* Animated Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-        </div>
-
-        <div className="relative z-10">
-          {/* Introduction Section Skeleton */}
-          <div className="py-16">
-            <div className="container mx-auto px-4 lg:px-8">
-              <div className="text-center space-y-6 animate-pulse">
-                {/* Title skeleton */}
-                <div className="h-12 bg-color_main rounded-lg w-3/4 mx-auto"></div>
-                
-                {/* Subtitle skeleton */}
-                <div className="h-6 bg-color_main rounded w-1/2 mx-auto"></div>
-                
-                {/* Description skeleton */}
-                <div className="space-y-2">
-                  <div className="h-4 bg-color_main rounded w-full"></div>
-                  <div className="h-4 bg-color_main rounded w-5/6 mx-auto"></div>
-                  <div className="h-4 bg-color_main rounded w-4/6 mx-auto"></div>
-                </div>
-                
-                {/* Button skeleton */}
-                <div className="h-12 bg-color_main rounded-lg w-48 mx-auto"></div>
-              </div>
-            </div>
+      {/* The homepage no longer has a text hero (it moved to /about), so the
+          fallback opens on the game shelves directly. A short heading bar keeps
+          the layout stable while the arcade shelf paints. */}
+      <div className="relative z-10">
+        <div className="container mx-auto px-4 lg:px-8 py-4">
+          <div className="mb-8 rounded-xl border border-border_detail bg-color_sec p-6 shadow-lg">
+            <div className="h-8 w-64 animate-pulse rounded bg-color_main" />
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Logo } from "@/src/components/svg/logo";
+import { IntroFeatures, IntroCallToAction } from "@/src/components/introduction-section";
 import { useLanguage } from "@/src/context/languageContext";
 
 /**
@@ -54,6 +55,21 @@ export const AboutPage: React.FC = () => {
                                 {t('about.subtitle')}
                             </p>
                         </div>
+                    </div>
+                </div>
+
+                {/* Moved from the homepage: the original introduction text, the
+                    six feature cards and the statistics panel. The homepage is
+                    now a game-first arcade lobby, so the explainer lives here. */}
+                <div className="container mx-auto px-4 lg:px-8 pt-8">
+                    <div className="max-w-4xl mx-auto text-center">
+                        <p className="text-xl lg:text-2xl text-color_text_sec mb-8 leading-relaxed">
+                            {t('intro.subtitle')}
+                        </p>
+                        <IntroCallToAction />
+                    </div>
+                    <div className="max-w-5xl mx-auto mt-12">
+                        <IntroFeatures />
                     </div>
                 </div>
 

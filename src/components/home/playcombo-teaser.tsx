@@ -13,8 +13,12 @@ import type { PlayComboGame } from "@/src/data/playcombo";
  * category in one scrollable rail (the ‹/› pair scrolls it), so the cut here is
  * about how many rows the page can afford, not about how many games a visitor
  * can reach without leaving it.
+ *
+ * The homepage is now the game-first lobby: every category gets a shelf so the
+ * page is a real Poki-style browse surface rather than a teaser that pushes
+ * most of the catalogue behind one link.
  */
-const TEASER_CATEGORIES = 3;
+const TEASER_CATEGORIES = PLAYCOMBO_CATEGORIES.length;
 
 /**
  * The instant-play shelf on the homepage.
