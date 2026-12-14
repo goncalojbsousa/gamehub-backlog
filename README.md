@@ -1,7 +1,7 @@
 <p align="center">
-  <a href="https://gamehubbacklog.vercel.app">
-    <img src="https://github.com/goncalojbsousa/gamehub-project/blob/main/src/app/favicon.ico" height="96" style="margin-right: 10px;">
-    <h1 align="center">GameHub Backlog</h1>
+  <a href="https://game9khub.vercel.app">
+    <img src="https://game9khub.vercel.app/icon-512.png" height="96" style="margin-right: 10px;">
+    <h1 align="center">Game9K</h1>
     <p align="center">Track, rate, and manage your gaming journey</p>
   </a>
 </p>
@@ -24,7 +24,7 @@
 ---
 ## About
 
-GameHub Backlog is a comprehensive game tracking platform designed to help you manage your video game collection, track your progress, and share your gaming experiences. Built with modern web technologies, it offers a seamless experience across all devices.
+Game9K is a comprehensive game tracking platform designed to help you manage your video game collection, track your progress, and share your gaming experiences. Built with modern web technologies, it offers a seamless experience across all devices.
 
 ### Features
 
@@ -49,7 +49,7 @@ GameHub Backlog is a comprehensive game tracking platform designed to help you m
 Clone the project
 
 ```bash
-  git clone https://github.com/goncalojbsousa/gamehub-backlog.git
+  git clone https://github.com/xuankhanh1612/gamehub-backlog.git
 ```
 
 Enter the project directory
@@ -124,7 +124,7 @@ Update the .env file with the necessary configuration values.
 ---
 ## Contribution
 
-Contributions are welcome and much appreciated! If you want to help improve the GameHub Backlog please read `CONTRIBUTING.md`
+Contributions are welcome and much appreciated! If you want to help improve Game9K please read `CONTRIBUTING.md`
 
 Please follow the `code of conduct` of this project.
 
@@ -133,7 +133,7 @@ Please follow the `code of conduct` of this project.
 
 For comprehensive API documentation, please visit our interactive Swagger documentation:
 
- [View API Documentation](https://gamehubbacklog.vercel.app/api-docs.html)
+ [View API Documentation](https://game9khub.vercel.app/api-docs.html)
 
 Or run the project locally and visit:
 `http://localhost:3000/api-docs.html`

@@ -402,7 +402,7 @@ const Roadmap = () => {
             <p className="text-color_text_sec">
               {t('roadmap.contribute')}{' '}
               <a 
-                href="https://github.com/goncalojbsousa/gamehub-backlog" 
+                href="https://github.com/xuankhanh1612/gamehub-backlog" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-color_text hover:text-color_hover ml-1 underline"
