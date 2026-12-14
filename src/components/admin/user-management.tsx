@@ -9,6 +9,8 @@ import {
 } from 'date-fns/locale';
 import { useLanguage } from '@/src/context/languageContext';
 import { apiErrorMessage } from '@/src/constants/errorCodes';
+import { Notification } from '@/src/components/notification';
+import { useToast } from '@/src/components/use-toast';
 
 /** Maps an app locale onto the matching date-fns locale for relative timestamps. */
 const DATE_FNS_LOCALES = {
@@ -44,6 +46,7 @@ interface User {
  */
 export const UserManagement: React.FC = () => {
   const { t, locale } = useLanguage();
+  const { toast, showError, clear } = useToast();
 
   // State management for user data and UI
   const [users, setUsers] = useState<User[]>([]);
@@ -109,11 +112,11 @@ export const UserManagement: React.FC = () => {
         setBanReason('');
         fetchUsers(); // Refresh the list
       } else {
-        alert(apiErrorMessage(result, t, 'adm.banError'));
+        showError(apiErrorMessage(result, t, 'adm.banError'));
       }
     } catch (error) {
       console.error('Error banning user:', error);
-      alert(t('adm.banError'));
+      showError(t('adm.banError'));
     } finally {
       setIsBanning(false);
     }
@@ -140,11 +143,11 @@ export const UserManagement: React.FC = () => {
       if (result.success) {
         fetchUsers(); // Refresh the list
       } else {
-        alert(apiErrorMessage(result, t, 'adm.unbanError'));
+        showError(apiErrorMessage(result, t, 'adm.unbanError'));
       }
     } catch (error) {
       console.error('Error unbanning user:', error);
-      alert(t('adm.unbanError'));
+      showError(t('adm.unbanError'));
     }
   };
 
@@ -356,6 +359,15 @@ export const UserManagement: React.FC = () => {
             </div>
           </div>
         </div>
+      )}
+
+      {toast && (
+        <Notification
+          message={toast.message}
+          type={toast.type}
+          position="bottom-right"
+          onClose={clear}
+        />
       )}
     </div>
   );

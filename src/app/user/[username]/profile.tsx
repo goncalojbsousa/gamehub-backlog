@@ -71,6 +71,11 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
     const [games, setGames] = useState<GameProps[]>([]);
     const [totalPages, setTotalPages] = useState(1);
     const [loading, setLoading] = useState(true);
+  // A failed fetch used to leave the grid on its last contents with nothing but
+  // a console line, so the visitor could not tell a broken request from an
+  // empty library. Track it and offer a retry instead.
+  const [loadError, setLoadError] = useState(false);
+  const [reloadToken, setReloadToken] = useState(0);
     const [hasGames, setHasGames] = useState<boolean | null>(null);
     const [userGameStats, setUserGameStats] = useState<Record<string, number>>({});
     const [reviewCount, setReviewCount] = useState(0);
@@ -140,8 +145,10 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                 setInitialGameDetailsById(data.gameDetailsById || null);
                 setInitialSortBy(data.reviews?.sortBy || 'createdAt');
                 setInitialSortOrder((data.reviews?.sortOrder || 'desc'));
+                setLoadError(false);
             } catch (error) {
                 console.error('Error loading initial profile data:', error);
+                setLoadError(true);
             } finally {
                 setLoading(false);
                 // Mark initial loading complete so subsequent filter changes trigger fetch
@@ -150,7 +157,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         };
         loadInitialData();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [userId]);
+    }, [userId, reloadToken]);
 
     const fetchGames = useCallback(async () => {
         setLoading(true);
@@ -158,8 +165,10 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
             const data = await getAllGameStatusByUserId(userId, selectedCategory, currentPage);
             setGames(data.games);
             setTotalPages(data.totalPages);
+            setLoadError(false);
         } catch (error) {
             console.error("Error fetching games:", error);
+            setLoadError(true);
         }
         setLoading(false);
     }, [userId, selectedCategory, currentPage]);
@@ -173,6 +182,13 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
     const handleCategoryClick = (category: string) => {
         setSelectedCategory(category);
         setCurrentPage(1);
+    };
+
+    /** Re-runs the loaders after a failure - the banner's retry button. */
+    const handleRetry = () => {
+        setLoadError(false);
+        setLoading(true);
+        setReloadToken((token) => token + 1);
     };
 
 
@@ -395,6 +411,22 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                         <p className="text-color_text_sec">
                                             {t('profile.noGamesYetText')}
                                         </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ) : loadError && !loading ? (
+                            <div className="flex-1">
+                                <div className="flex justify-center items-center min-h-[400px]">
+                                    <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
+                                        <div className="text-6xl mb-4">⚠️</div>
+                                        <h3 className="text-xl font-bold text-color_text mb-2">{t('reviews.errorTitle')}</h3>
+                                        <p className="text-color_text_sec mb-6">{t('error.profileLoad')}</p>
+                                        <button
+                                            onClick={handleRetry}
+                                            className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium focus:outline-none"
+                                        >
+                                            {t('error.retry')}
+                                        </button>
                                     </div>
                                 </div>
                             </div>

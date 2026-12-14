@@ -25,14 +25,19 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
   const [rating, setRating] = useState(initialRating);
   const [content, setContent] = useState(initialContent);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Validation lives next to the field it refers to instead of in an alert():
+  // the message stays visible while the visitor fixes it, and screen readers
+  // announce it through role="alert".
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (rating === 0) {
-      alert(t('reviewform.selectRating'));
+      setValidationError(t('reviewform.selectRating'));
       return;
     }
+    setValidationError(null);
 
     setIsSubmitting(true);
     try {
@@ -68,12 +73,18 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
           <label className="block text-color_text text-base font-semibold">
             {t('reviewform.ratingLabel')}
           </label>
-          <div className="flex items-center justify-between bg-color_main rounded-xl p-4 border border-border_detail">
+          <div
+            className={`flex items-center justify-between bg-color_main rounded-xl p-4 border ${validationError ? 'border-red-500' : 'border-border_detail'}`}
+            aria-describedby={validationError ? 'rating-error' : undefined}
+          >
             <RatingStars 
               score={rating * 20} 
               size={32} 
               interactive={true}
-              onRatingChange={(newRating) => setRating(newRating / 20)}
+              onRatingChange={(newRating) => {
+                setRating(newRating / 20);
+                setValidationError(null);
+              }}
             />
             <div className="flex items-center gap-2">
               <span className="text-3xl font-bold text-color_text">
@@ -82,6 +93,11 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
               <span className="text-xl text-color_text_sec">/5</span>
             </div>
           </div>
+          {validationError && (
+            <p id="rating-error" role="alert" className="text-sm text-red-400">
+              {validationError}
+            </p>
+          )}
         </div>
         
         {/* Content Section */}

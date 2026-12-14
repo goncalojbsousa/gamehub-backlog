@@ -9,6 +9,9 @@ import {
 } from 'date-fns/locale';
 import { useLanguage } from '@/src/context/languageContext';
 import { apiErrorMessage } from '@/src/constants/errorCodes';
+import { ConfirmDialog } from '@/src/components/confirm-dialog';
+import { Notification } from '@/src/components/notification';
+import { useToast } from '@/src/components/use-toast';
 
 /** Maps an app locale onto the matching date-fns locale for relative timestamps. */
 const DATE_FNS_LOCALES = {
@@ -46,6 +49,9 @@ interface Review {
  */
 export const ReviewManagement: React.FC = () => {
   const { t, locale } = useLanguage();
+  const { toast, showError, clear } = useToast();
+  // Which review is awaiting confirmation. Null when no dialog is open.
+  const [pendingDelete, setPendingDelete] = useState<{ reviewId: number; gameId: number } | null>(null);
 
   // State management for reviews data and UI
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -85,10 +91,6 @@ export const ReviewManagement: React.FC = () => {
    * @param gameId - The ID of the game the review belongs to
    */
   const handleDeleteReview = async (reviewId: number, gameId: number) => {
-    if (!confirm(t('review.deleteConfirmAdmin'))) {
-      return;
-    }
-
     try {
       const response = await fetch(`/api/review/deleteReview?gameId=${gameId}`, {
         method: 'DELETE',
@@ -103,11 +105,11 @@ export const ReviewManagement: React.FC = () => {
       if (response.ok) {
         fetchReviews(); // Refresh the list
       } else {
-        alert(apiErrorMessage(result, t, 'adm.deleteReviewError'));
+        showError(apiErrorMessage(result, t, 'adm.deleteReviewError'));
       }
     } catch (error) {
       console.error('Error deleting review:', error);
-      alert(t('adm.deleteReviewError'));
+      showError(t('adm.deleteReviewError'));
     }
   };
 
@@ -256,7 +258,7 @@ export const ReviewManagement: React.FC = () => {
               {/* Action buttons */}
               <div className="flex items-center gap-2 ml-4">
                 <button
-                  onClick={() => handleDeleteReview(review.id, review.gameId)}
+                  onClick={() => setPendingDelete({ reviewId: review.id, gameId: review.gameId })}
                   className="px-3 py-1 text-xs bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
                   title={t('adm.deleteReview')}
                 >
@@ -269,6 +271,29 @@ export const ReviewManagement: React.FC = () => {
           </div>
         ))}
       </div>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title={t('review.deleteTitle')}
+        message={t('review.deleteConfirmAdmin')}
+        confirmLabel={t('review.deleteAsAdmin')}
+        destructive
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (!pendingDelete) return;
+          handleDeleteReview(pendingDelete.reviewId, pendingDelete.gameId);
+          setPendingDelete(null);
+        }}
+      />
+
+      {toast && (
+        <Notification
+          message={toast.message}
+          type={toast.type}
+          position="bottom-right"
+          onClose={clear}
+        />
+      )}
     </div>
   );
 }; 
