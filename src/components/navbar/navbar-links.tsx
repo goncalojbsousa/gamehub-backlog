@@ -61,7 +61,7 @@ export const NavbarLinks = () => {
 
                 <Link 
                     href="/" 
-                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
                 >
                     {t('nav.home')}
                 </Link>
@@ -71,7 +71,7 @@ export const NavbarLinks = () => {
                     visitor can play something without an account. */}
                 <Link
                     href="/play"
-                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
                 >
                     {t('play.nav')}
                 </Link>
@@ -81,7 +81,7 @@ export const NavbarLinks = () => {
                     is not gated on the session. */}
                 <Link
                     href="/gamification"
-                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
                 >
                     {t('nav.gamification')}
                 </Link>
@@ -91,7 +91,7 @@ export const NavbarLinks = () => {
             {/* MENU BUTTON */}
             <div className="md:hidden flex items-center" ref={menuIconRef}>
                 <button
-                    className="text-color_text p-2 rounded-lg transition-all duration-200 hover:bg-color_hover focus:outline-none"
+                    className="text-color_text p-2 rounded-lg transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                     onClick={toggleMobileMenu}
                     aria-label={t('nav.menu')}
                     aria-expanded={isMobileMenuOpen}
@@ -112,7 +112,7 @@ export const NavbarLinks = () => {
                             <Link 
                                 href="/" 
                                 onClick={toggleMobileMenu} 
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 select-none font-medium"
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
                             >
                                 <HomeIcon className="mr-3 fill-color_icons w-5 h-5"/>
                                 {t('nav.home')}
@@ -120,7 +120,7 @@ export const NavbarLinks = () => {
                             <Link
                                 href="/play"
                                 onClick={toggleMobileMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 select-none font-medium"
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
                             >
                                 <PlayIcon className="mr-3 fill-color_icons w-5 h-5" />
                                 {t('play.nav')}
@@ -128,7 +128,7 @@ export const NavbarLinks = () => {
                             <Link
                                 href="/gamification"
                                 onClick={toggleMobileMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 select-none font-medium"
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
                             >
                                 <span className="mr-3 flex h-5 w-5 items-center justify-center text-xs font-bold text-color_accent">XP</span>
                                 {t('nav.gamification')}
@@ -136,7 +136,7 @@ export const NavbarLinks = () => {
                             <Link 
                                 href="/search" 
                                 onClick={toggleMobileMenu} 
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 select-none font-medium"
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
                             >
                                 <SearchIcon className="mr-3 fill-color_icons w-5 h-5" />
                                 {t('nav.search')}

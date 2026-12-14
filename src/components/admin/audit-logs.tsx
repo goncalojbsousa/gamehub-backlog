@@ -7,6 +7,8 @@ import {
   fr as dfFr, ptBR as dfPt, ru as dfRu, ja as dfJa, ko as dfKo, it as dfIt,
 } from 'date-fns/locale';
 import { useLanguage } from '@/src/context/languageContext';
+import { FiCheckCircle, FiTrash2, FiKey, FiFileText } from 'react-icons/fi';
+import { FaBan } from 'react-icons/fa';
 
 /** Maps an app locale onto the matching date-fns locale for relative timestamps. */
 const DATE_FNS_LOCALES = {
@@ -190,20 +192,20 @@ export const AuditLogs: React.FC = () => {
    * Provides visual representation of different action types
    * 
    * @param action - The action type to get icon for
-   * @returns Emoji string representing the action
+   * @returns Icon element representing the action
    */
   const getActionIcon = (action: string) => {
     switch (action) {
       case 'USER_BANNED':
-        return '🚫';
+        return <FaBan />;
       case 'USER_UNBANNED':
-        return '✅';
+        return <FiCheckCircle />;
       case 'REVIEW_DELETED':
-        return '🗑️';
+        return <FiTrash2 />;
       case 'ADMIN_LOGIN':
-        return '🔑';
+        return <FiKey />;
       default:
-        return '📝';
+        return <FiFileText />;
     }
   };
 
@@ -299,7 +301,7 @@ export const AuditLogs: React.FC = () => {
         {logs.map((log) => (
           <div
             key={log.id}
-            className="bg-color_main rounded-lg p-4 border border-border_detail hover:border-border_detail_sec transition-all duration-200"
+            className="bg-color_main rounded-lg p-4 border border-border_detail hover:border-border_detail_sec transition duration-200"
           >
             <div className="flex items-start justify-between">
               <div className="flex-1">
@@ -361,7 +363,7 @@ export const AuditLogs: React.FC = () => {
           <button
             onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
             disabled={currentPage === 1}
-            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {t('adm.previous')}
           </button>
@@ -373,7 +375,7 @@ export const AuditLogs: React.FC = () => {
           <button
             onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {t('adm.next')}
           </button>

@@ -99,7 +99,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
     };
 
     return (
-        <div className="group block bg-color_sec rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-1 relative">
+        <div className="group block bg-color_sec rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-200 transform hover:-translate-y-1 relative">
             {/* Game cover image section */}
             <div className="relative">
                 {/* Status buttons overlay - only show on hover and if authenticated */}
@@ -110,7 +110,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                             <button
                                 onClick={(e) => handleStatusUpdate('Played', e)}
                                 disabled={isUpdating}
-                                className={`p-2 rounded-lg border-2 transition-all duration-200 ${
+                                className={`p-2 rounded-lg border-2 transition duration-200 ${
                                     currentStatus === 'Played'
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
@@ -128,7 +128,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                             <button
                                 onClick={(e) => handleStatusUpdate('Playing', e)}
                                 disabled={isUpdating}
-                                className={`p-2 rounded-lg border-2 transition-all duration-200 ${
+                                className={`p-2 rounded-lg border-2 transition duration-200 ${
                                     currentStatus === 'Playing'
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
@@ -146,7 +146,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                             <button
                                 onClick={(e) => handleStatusUpdate('Dropped', e)}
                                 disabled={isUpdating}
-                                className={`p-2 rounded-lg border-2 transition-all duration-200 ${
+                                className={`p-2 rounded-lg border-2 transition duration-200 ${
                                     currentStatus === 'Dropped'
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
@@ -164,7 +164,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                             <button
                                 onClick={(e) => handleStatusUpdate('Plan to play', e)}
                                 disabled={isUpdating}
-                                className={`p-2 rounded-lg border-2 transition-all duration-200 ${
+                                className={`p-2 rounded-lg border-2 transition duration-200 ${
                                     currentStatus === 'Plan to play'
                                         ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
                                         : 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover hover:border-color_reverse_sec'
@@ -222,7 +222,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                     
                     {/* Game price (if available) */}
                     {game.price && (
-                        <div className="bg-gradient-to-r from-color_reverse_sec to-color_reverse_sec/90 px-3 py-1.5 rounded-lg flex items-center justify-center min-w-[60px] shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200 border border-border_detail/20">
+                        <div className="bg-gradient-to-r from-color_reverse_sec to-color_reverse_sec/90 px-3 py-1.5 rounded-lg flex items-center justify-center min-w-[60px] shadow-md hover:shadow-lg hover:scale-105 transition duration-200 border border-border_detail/20">
                         <span className="text-sm font-bold bg-gradient-to-r from-color_main to-color_main/80 bg-clip-text text-transparent">
                             {formatPrice(game.price, locale)}
                         </span>

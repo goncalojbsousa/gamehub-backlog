@@ -200,7 +200,7 @@ export const ReviewManagement: React.FC = () => {
         {filteredReviews.map((review) => (
           <div
             key={review.id}
-            className={`p-4 rounded-lg border transition-all duration-200 ${
+            className={`p-4 rounded-lg border transition duration-200 ${
               review.user.isBanned
                 ? 'bg-red-50 border-red-200'
                 : 'bg-color_main border-border_detail hover:border-border_detail_sec'

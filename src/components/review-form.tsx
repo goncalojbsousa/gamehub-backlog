@@ -111,7 +111,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
               value={content}
               onChange={(e) => setContent(e.target.value)}
                              placeholder={t('reviewform.opinionPlaceholder')}
-                             className="w-full px-4 py-3 border border-border_detail rounded-xl bg-color_main text-color_text placeholder-color_text_sec focus:outline-none focus:ring-2 focus:ring-color_reverse_sec focus:border-transparent"
+                             className="w-full px-4 py-3 border border-border_detail rounded-xl bg-color_main text-color_text placeholder-color_text_sec focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_reverse_sec focus:border-transparent"
               rows={5}
                              maxLength={2000}
             />
@@ -129,7 +129,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
           <button
             type="submit"
             disabled={isSubmitting || rating === 0}
-            className="flex-1 bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-lg"
+            className="flex-1 bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-lg"
           >
             {isSubmitting ? (
               <div className="flex items-center justify-center gap-2">
@@ -147,7 +147,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="px-6 py-3 border border-border_detail text-color_text rounded-xl hover:bg-color_hover transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-3 border border-border_detail text-color_text rounded-xl hover:bg-color_hover transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {t('cancel')}
           </button>

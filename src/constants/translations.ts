@@ -106,13 +106,13 @@ const vi = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 Xu hướng hiện nay",
+        "Xu hướng hiện nay",
     "home.bestOf2024":
-        "🏆 Hay nhất 2026",
+        "Hay nhất 2026",
     "home.recentlyReleased":
-        "🆕 Mới phát hành",
+        "Mới phát hành",
     "home.comingSoon":
-        "🚀 Sắp ra mắt",
+        "Sắp ra mắt",
     "home.unavailableTitle":
         "Danh mục game tạm thời không khả dụng",
     "home.unavailableText":
@@ -192,7 +192,7 @@ const vi = {
     "status.remove":
         "Nhấn để bỏ trạng thái",
     "search.title":
-        "🔍 Tìm kiếm game",
+        "Tìm kiếm game",
     "search.placeholder":
         "Tìm game, thể loại hoặc chủ đề...",
     "search.button":
@@ -556,43 +556,43 @@ const vi = {
     "about.subtitle":
         "Người bạn đồng hành hoàn hảo để sắp xếp, khám phá và chia sẻ hành trình chơi game của bạn",
     "about.missionTitle":
-        "🎯 Sứ mệnh của chúng tôi",
+        "Sứ mệnh của chúng tôi",
     "about.missionP1":
         "Chào mừng đến với Game9K! Chúng tôi rất vui khi có bạn ở đây. Về bản chất, Game9K là một to-do list game đáng chơi, giúp bạn quản lý thư viện game ngày càng lớn của mình.",
     "about.missionP2":
         "Chúng tôi hiểu rằng việc gom một danh sách game “để dành chơi sau” rất dễ, rồi đến lúc nhìn lại thì thấy quá tải. Game9K đơn giản hoá quá trình đó, để bạn sắp xếp, ưu tiên và quản lý game ở một nơi duy nhất.",
     "about.communityTitle":
-        "🤝 Do cộng đồng xây dựng",
+        "Do cộng đồng xây dựng",
     "about.communityP1":
         "Nhưng Game9K không chỉ là công cụ cá nhân; đây là nền tảng do người chơi xây dựng, vì người chơi.",
     "about.communityP2":
         "Dù bạn muốn khám phá tựa game mới, phân loại bộ sưu tập hiện có hay chia sẻ danh sách game với bạn bè, Game9K đều đáp ứng được. Mục tiêu của chúng tôi là gắn kết game thủ, tạo nên không gian để bạn chia sẻ trải nghiệm và tìm ra trải nghiệm mới.",
     "about.offerTitle":
-        "✨ Chúng tôi mang lại gì",
+        "Chúng tôi mang lại gì",
     "about.offer1Title":
-        "📚 Quản lý game",
+        "Quản lý game",
     "about.offer1Text":
         "Sắp xếp bộ sưu tập game với trạng thái tuỳ chỉnh, theo dõi tiến độ và phân loại cá nhân hoá.",
     "about.offer2Title":
-        "🔍 Khám phá",
+        "Khám phá",
     "about.offer2Text":
         "Khám phá hàng nghìn game với bộ lọc tìm kiếm nâng cao, tựa game xu hướng và gợi ý cá nhân hoá.",
     "about.offer3Title":
-        "👥 Cộng đồng",
+        "Cộng đồng",
     "about.offer3Text":
         "Kết nối với game thủ khác, chia sẻ hành trình chơi game và khám phá tựa game mới qua các tính năng cộng đồng.",
     "about.offer4Title":
-        "📱 Đa nền tảng",
+        "Đa nền tảng",
     "about.offer4Text":
         "Truy cập thư viện game từ bất cứ đâu nhờ thiết kế responsive hoạt động trên mọi thiết bị.",
     "about.futureTitle":
-        "🚀 Hướng tới tương lai",
+        "Hướng tới tương lai",
     "about.futureP1":
         "Hãy đồng hành cùng chúng tôi khi Game9K tiếp tục được nâng cấp, bổ sung tính năng mới và cải thiện dựa trên phản hồi của bạn.",
     "about.futureP2":
         "Cùng nhau, hãy làm cho thế giới game ngăn nắp và thú vị hơn. Chúc bạn chơi game vui vẻ!",
     "about.contactTitle":
-        "💬 Liên hệ",
+        "Liên hệ",
     "about.contactText":
         "Bạn có góp ý, phản hồi hay chỉ muốn chào một câu? Chúng tôi rất mong nhận được tin từ bạn!",
     "about.contactButton":
@@ -1260,7 +1260,7 @@ const vi = {
     "search.arcadeCount":
         "{count} game chơi ngay",
     "search.arcadeHeading":
-        "🎮 Game chơi ngay ({count})",
+        "Game chơi ngay ({count})",
     "search.igdbTitle":
         "Game trên IGDB",
     "game.unknownName":
@@ -1458,7 +1458,7 @@ const vi = {
     "play.sourceLabel":
         "Nguồn dữ liệu",
     "play.recentTitle":
-        "🎮 Chơi gần đây trên trang này:",
+        "Chơi gần đây trên trang này:",
     "play.recentCount":
         "Đã chơi {count} game",
     "nav.gamification":
@@ -1683,13 +1683,13 @@ const en: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 Trending Now",
+        "Trending Now",
     "home.bestOf2024":
-        "🏆 Best of 2026",
+        "Best of 2026",
     "home.recentlyReleased":
-        "🆕 Recently Released",
+        "Recently Released",
     "home.comingSoon":
-        "🚀 Coming Soon",
+        "Coming Soon",
     "home.unavailableTitle":
         "Game catalog is temporarily unavailable",
     "home.unavailableText":
@@ -1769,7 +1769,7 @@ const en: Catalogue = {
     "status.remove":
         "Click to remove status",
     "search.title":
-        "🔍 Search Games",
+        "Search Games",
     "search.placeholder":
         "Search for games, genres, or themes...",
     "search.button":
@@ -2133,43 +2133,43 @@ const en: Catalogue = {
     "about.subtitle":
         "Your ultimate gaming companion for organizing, discovering, and sharing your gaming journey",
     "about.missionTitle":
-        "🎯 Our Mission",
+        "Our Mission",
     "about.missionP1":
         "Welcome to Game9K! We're thrilled to have you here. At its core, Game9K is a \"worth playing\" game to-do list designed to help you keep track of your ever-growing library of video games.",
     "about.missionP2":
         "We understand how easy it is to accumulate a list of games you plan to “play someday,” only to find it becoming overwhelming. Game9K simplifies the process, allowing you to organize, prioritize, and manage your games in one convenient location.",
     "about.communityTitle":
-        "🤝 Community-Driven",
+        "Community-Driven",
     "about.communityP1":
         "But Game9K is more than just a personal tracker; it's a community-driven platform built by players, for players.",
     "about.communityP2":
         "Whether you're looking to discover new titles, categorize your existing collection, or share your game lists with friends, Game9K has you covered. Our goal is to bring gamers together, fostering a space where you can share your gaming experiences and discover new ones.",
     "about.offerTitle":
-        "✨ What We Offer",
+        "What We Offer",
     "about.offer1Title":
-        "📚 Game Management",
+        "Game Management",
     "about.offer1Text":
         "Organize your game collection with custom status tracking, progress monitoring, and personalized categories.",
     "about.offer2Title":
-        "🔍 Discovery",
+        "Discovery",
     "about.offer2Text":
         "Explore thousands of games with advanced search filters, trending titles, and personalized recommendations.",
     "about.offer3Title":
-        "👥 Community",
+        "Community",
     "about.offer3Text":
         "Connect with fellow gamers, share your gaming journey, and discover new titles through community features.",
     "about.offer4Title":
-        "📱 Cross-Platform",
+        "Cross-Platform",
     "about.offer4Text":
         "Access your gaming library from anywhere with our responsive design that works on all devices.",
     "about.futureTitle":
-        "🚀 Looking Forward",
+        "Looking Forward",
     "about.futureP1":
         "Join us on this journey as we continue to enhance Game9K, adding new features and improving the platform based on your feedback.",
     "about.futureP2":
         "Together, let's make the world of gaming more organized and enjoyable. Happy gaming!",
     "about.contactTitle":
-        "💬 Get in Touch",
+        "Get in Touch",
     "about.contactText":
         "Have suggestions, feedback, or just want to say hello? We'd love to hear from you!",
     "about.contactButton":
@@ -2837,7 +2837,7 @@ const en: Catalogue = {
     "search.arcadeCount":
         "{count} instant-play games",
     "search.arcadeHeading":
-        "🎮 Instant-play games ({count})",
+        "Instant-play games ({count})",
     "search.igdbTitle":
         "Games on IGDB",
     "game.unknownName":
@@ -3035,7 +3035,7 @@ const en: Catalogue = {
     "play.sourceLabel":
         "Source",
     "play.recentTitle":
-        "🎮 Recently played on this site:",
+        "Recently played on this site:",
     "play.recentCount":
         "{count} games played",
     "nav.gamification":
@@ -3260,13 +3260,13 @@ const zh: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 当前热门",
+        "当前热门",
     "home.bestOf2024":
-        "🏆 2026 年度最佳",
+        "2026 年度最佳",
     "home.recentlyReleased":
-        "🆕 最新发布",
+        "最新发布",
     "home.comingSoon":
-        "🚀 即将推出",
+        "即将推出",
     "home.unavailableTitle":
         "游戏目录暂时无法使用",
     "home.unavailableText":
@@ -3346,7 +3346,7 @@ const zh: Catalogue = {
     "status.remove":
         "点击取消状态",
     "search.title":
-        "🔍 搜索游戏",
+        "搜索游戏",
     "search.placeholder":
         "搜索游戏、类型或主题...",
     "search.button":
@@ -3710,43 +3710,43 @@ const zh: Catalogue = {
     "about.subtitle":
         "整理、发现并分享你的游戏旅程的终极伙伴",
     "about.missionTitle":
-        "🎯 我们的使命",
+        "我们的使命",
     "about.missionP1":
         "欢迎来到 Game9K！我们很高兴你的到来。Game9K 本质上是一份「值得玩」的游戏待办清单，帮助你管理不断增长的游戏库。",
     "about.missionP2":
         "我们明白，列出一堆“以后要玩”的游戏是多么容易，然后发现它变得让人不堪重负。Game9K 简化了这个过程，让你能在一个地方整理、排序和管理你的游戏。",
     "about.communityTitle":
-        "🤝 由社区驱动",
+        "由社区驱动",
     "about.communityP1":
         "但 Game9K 不只是一个个人工具；它是一个由玩家打造、为玩家服务的社区平台。",
     "about.communityP2":
         "无论你想发现新游戏、整理已有收藏，还是与朋友分享游戏清单，Game9K 都能满足你。我们的目标是把玩家聚在一起，打造一个分享游戏体验、发现新体验的空间。",
     "about.offerTitle":
-        "✨ 我们提供什么",
+        "我们提供什么",
     "about.offer1Title":
-        "📚 游戏管理",
+        "游戏管理",
     "about.offer1Text":
         "通过自定义状态跟踪、进度监控和个性化分类来整理你的游戏收藏。",
     "about.offer2Title":
-        "🔍 发现",
+        "发现",
     "about.offer2Text":
         "通过高级搜索筛选、热门游戏和个性化推荐探索数千款游戏。",
     "about.offer3Title":
-        "👥 社区",
+        "社区",
     "about.offer3Text":
         "与其他玩家交流，分享你的游戏旅程，并通过社区功能发现新游戏。",
     "about.offer4Title":
-        "📱 跨平台",
+        "跨平台",
     "about.offer4Text":
         "我们的响应式设计适用于所有设备，随时随地访问你的游戏库。",
     "about.futureTitle":
-        "🚀 展望未来",
+        "展望未来",
     "about.futureP1":
         "加入我们的旅程，我们会持续改进 Game9K，根据你的反馈添加新功能并优化平台。",
     "about.futureP2":
         "让我们一起让游戏世界更有条理、更有乐趣。祝你游戏愉快！",
     "about.contactTitle":
-        "💬 联系我们",
+        "联系我们",
     "about.contactText":
         "有建议、反馈，或者只是想打个招呼？我们很乐意听到你的声音！",
     "about.contactButton":
@@ -4414,7 +4414,7 @@ const zh: Catalogue = {
     "search.arcadeCount":
         "{count} 款即玩小游戏",
     "search.arcadeHeading":
-        "🎮 即玩小游戏（{count}）",
+        "即玩小游戏（{count}）",
     "search.igdbTitle":
         "IGDB 游戏",
     "game.unknownName":
@@ -4612,7 +4612,7 @@ const zh: Catalogue = {
     "play.sourceLabel":
         "来源",
     "play.recentTitle":
-        "🎮 最近玩过的游戏：",
+        "最近玩过的游戏：",
     "play.recentCount":
         "已玩过 {count} 款",
     "nav.gamification":
@@ -4837,13 +4837,13 @@ const es: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 Tendencias ahora",
+        "Tendencias ahora",
     "home.bestOf2024":
-        "🏆 Lo mejor de 2026",
+        "Lo mejor de 2026",
     "home.recentlyReleased":
-        "🆕 Recién lanzados",
+        "Recién lanzados",
     "home.comingSoon":
-        "🚀 Próximamente",
+        "Próximamente",
     "home.unavailableTitle":
         "El catálogo de juegos no está disponible temporalmente",
     "home.unavailableText":
@@ -4923,7 +4923,7 @@ const es: Catalogue = {
     "status.remove":
         "Haz clic para quitar el estado",
     "search.title":
-        "🔍 Buscar juegos",
+        "Buscar juegos",
     "search.placeholder":
         "Busca juegos, géneros o temas...",
     "search.button":
@@ -5287,43 +5287,43 @@ const es: Catalogue = {
     "about.subtitle":
         "Tu compañero definitivo para organizar, descubrir y compartir tu trayectoria como jugador",
     "about.missionTitle":
-        "🎯 Nuestra misión",
+        "Nuestra misión",
     "about.missionP1":
         "¡Bienvenido a Game9K! Nos alegra tenerte aquí. En esencia, Game9K es una lista de tareas de juegos \"que valen la pena\" diseñada para ayudarte a controlar tu biblioteca de videojuegos, que no deja de crecer.",
     "about.missionP2":
         "Sabemos lo fácil que es acumular una lista de juegos que planeas “jugar algún día” y acabar sintiéndote desbordado. Game9K simplifica el proceso y te permite organizar, priorizar y gestionar tus juegos en un solo lugar.",
     "about.communityTitle":
-        "🤝 Impulsado por la comunidad",
+        "Impulsado por la comunidad",
     "about.communityP1":
         "Pero Game9K es más que un gestor personal; es una plataforma impulsada por la comunidad, creada por jugadores para jugadores.",
     "about.communityP2":
         "Tanto si buscas descubrir nuevos títulos, clasificar tu colección actual o compartir tus listas con amigos, Game9K lo tiene cubierto. Nuestro objetivo es unir a los jugadores y crear un espacio donde compartir experiencias y descubrir otras nuevas.",
     "about.offerTitle":
-        "✨ Qué ofrecemos",
+        "Qué ofrecemos",
     "about.offer1Title":
-        "📚 Gestión de juegos",
+        "Gestión de juegos",
     "about.offer1Text":
         "Organiza tu colección con estados personalizados, seguimiento del progreso y categorías propias.",
     "about.offer2Title":
-        "🔍 Descubrimiento",
+        "Descubrimiento",
     "about.offer2Text":
         "Explora miles de juegos con filtros de búsqueda avanzados, títulos en tendencia y recomendaciones personalizadas.",
     "about.offer3Title":
-        "👥 Comunidad",
+        "Comunidad",
     "about.offer3Text":
         "Conecta con otros jugadores, comparte tu trayectoria y descubre nuevos títulos gracias a las funciones de la comunidad.",
     "about.offer4Title":
-        "📱 Multiplataforma",
+        "Multiplataforma",
     "about.offer4Text":
         "Accede a tu biblioteca desde cualquier lugar con nuestro diseño adaptable que funciona en todos los dispositivos.",
     "about.futureTitle":
-        "🚀 Mirando al futuro",
+        "Mirando al futuro",
     "about.futureP1":
         "Acompáñanos en este camino mientras seguimos mejorando Game9K, añadiendo funciones y perfeccionando la plataforma con tus comentarios.",
     "about.futureP2":
         "Juntos haremos que el mundo de los videojuegos sea más ordenado y divertido. ¡Feliz partida!",
     "about.contactTitle":
-        "💬 Contacta con nosotros",
+        "Contacta con nosotros",
     "about.contactText":
         "¿Tienes sugerencias, comentarios o simplemente quieres saludar? ¡Nos encantará saber de ti!",
     "about.contactButton":
@@ -5991,7 +5991,7 @@ const es: Catalogue = {
     "search.arcadeCount":
         "{count} juegos para jugar ya",
     "search.arcadeHeading":
-        "🎮 Juegos para jugar ya ({count})",
+        "Juegos para jugar ya ({count})",
     "search.igdbTitle":
         "Juegos de IGDB",
     "game.unknownName":
@@ -6189,7 +6189,7 @@ const es: Catalogue = {
     "play.sourceLabel":
         "Fuente",
     "play.recentTitle":
-        "🎮 Jugados recientemente en este sitio:",
+        "Jugados recientemente en este sitio:",
     "play.recentCount":
         "{count} juegos jugados",
     "nav.gamification":
@@ -6414,13 +6414,13 @@ const hi: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 अभी ट्रेंडिंग",
+        "अभी ट्रेंडिंग",
     "home.bestOf2024":
-        "🏆 2026 के सर्वश्रेष्ठ",
+        "2026 के सर्वश्रेष्ठ",
     "home.recentlyReleased":
-        "🆕 हाल ही में रिलीज़",
+        "हाल ही में रिलीज़",
     "home.comingSoon":
-        "🚀 जल्द आ रहा है",
+        "जल्द आ रहा है",
     "home.unavailableTitle":
         "गेम कैटलॉग अस्थायी रूप से अनुपलब्ध है",
     "home.unavailableText":
@@ -6500,7 +6500,7 @@ const hi: Catalogue = {
     "status.remove":
         "स्थिति हटाने के लिए क्लिक करें",
     "search.title":
-        "🔍 गेम खोजें",
+        "गेम खोजें",
     "search.placeholder":
         "गेम, शैली या थीम खोजें...",
     "search.button":
@@ -6864,43 +6864,43 @@ const hi: Catalogue = {
     "about.subtitle":
         "आपकी गेमिंग यात्रा को व्यवस्थित करने, खोजने और साझा करने का बेहतरीन साथी",
     "about.missionTitle":
-        "🎯 हमारा मिशन",
+        "हमारा मिशन",
     "about.missionP1":
         "Game9K में आपका स्वागत है! हमें खुशी है कि आप यहाँ हैं। मूल रूप से Game9K \"खेलने लायक\" गेम की to-do सूची है, जो आपकी लगातार बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करती है।",
     "about.missionP2":
         "हम समझते हैं कि “कभी तो खेलेंगे” वाले गेम की सूची बनाना कितना आसान है, और फिर वह कितनी भारी लगने लगती है। Game9K इस प्रक्रिया को आसान बनाता है, ताकि आप अपने गेम एक ही जगह पर व्यवस्थित, प्राथमिकता-अनुसार और प्रबंधित कर सकें।",
     "about.communityTitle":
-        "🤝 समुदाय-संचालित",
+        "समुदाय-संचालित",
     "about.communityP1":
         "लेकिन Game9K सिर्फ़ निजी ट्रैकर नहीं है; यह खिलाड़ियों द्वारा खिलाड़ियों के लिए बनाया गया समुदाय-संचालित मंच है।",
     "about.communityP2":
         "चाहे आप नए गेम खोजना चाहें, अपना मौजूदा संग्रह वर्गीकृत करना चाहें, या दोस्तों के साथ अपनी गेम सूची साझा करना चाहें, Game9K आपके लिए है। हमारा लक्ष्य गेमर्स को जोड़ना है, ऐसी जगह बनाना जहाँ आप अपने अनुभव साझा करें और नए अनुभव खोजें।",
     "about.offerTitle":
-        "✨ हम क्या देते हैं",
+        "हम क्या देते हैं",
     "about.offer1Title":
-        "📚 गेम प्रबंधन",
+        "गेम प्रबंधन",
     "about.offer1Text":
         "कस्टम स्थिति ट्रैकिंग, प्रगति निगरानी और व्यक्तिगत श्रेणियों के साथ अपना गेम संग्रह व्यवस्थित करें।",
     "about.offer2Title":
-        "🔍 खोज",
+        "खोज",
     "about.offer2Text":
         "उन्नत खोज फ़िल्टर, ट्रेंडिंग गेम और व्यक्तिगत सुझावों के साथ हज़ारों गेम खोजें।",
     "about.offer3Title":
-        "👥 समुदाय",
+        "समुदाय",
     "about.offer3Text":
         "साथी गेमर्स से जुड़ें, अपनी गेमिंग यात्रा साझा करें और समुदाय सुविधाओं से नए गेम खोजें।",
     "about.offer4Title":
-        "📱 क्रॉस-प्लेटफ़ॉर्म",
+        "क्रॉस-प्लेटफ़ॉर्म",
     "about.offer4Text":
         "हमारे रिस्पॉन्सिव डिज़ाइन के साथ कहीं से भी अपनी गेम लाइब्रेरी खोलें, जो हर डिवाइस पर काम करता है।",
     "about.futureTitle":
-        "🚀 आगे की ओर",
+        "आगे की ओर",
     "about.futureP1":
         "इस सफ़र में हमारे साथ रहें, जब हम Game9K को बेहतर बनाते रहेंगे, आपकी प्रतिक्रिया के आधार पर नई सुविधाएँ जोड़ते और मंच सुधारते रहेंगे।",
     "about.futureP2":
         "मिलकर गेमिंग की दुनिया को और व्यवस्थित और मज़ेदार बनाएँ। खेलते रहें!",
     "about.contactTitle":
-        "💬 संपर्क करें",
+        "संपर्क करें",
     "about.contactText":
         "सुझाव, प्रतिक्रिया है, या बस हैलो कहना है? हमें आपसे सुनना अच्छा लगेगा!",
     "about.contactButton":
@@ -7568,7 +7568,7 @@ const hi: Catalogue = {
     "search.arcadeCount":
         "{count} तुरंत खेलने वाले गेम",
     "search.arcadeHeading":
-        "🎮 तुरंत खेलें ({count})",
+        "तुरंत खेलें ({count})",
     "search.igdbTitle":
         "IGDB के गेम",
     "game.unknownName":
@@ -7766,7 +7766,7 @@ const hi: Catalogue = {
     "play.sourceLabel":
         "स्रोत",
     "play.recentTitle":
-        "🎮 हाल में खेले गए गेम:",
+        "हाल में खेले गए गेम:",
     "play.recentCount":
         "{count} गेम खेले",
     "nav.gamification":
@@ -7991,13 +7991,13 @@ const ar: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 الرائج الآن",
+        "الرائج الآن",
     "home.bestOf2024":
-        "🏆 الأفضل في 2026",
+        "الأفضل في 2026",
     "home.recentlyReleased":
-        "🆕 صدر حديثًا",
+        "صدر حديثًا",
     "home.comingSoon":
-        "🚀 قريبًا",
+        "قريبًا",
     "home.unavailableTitle":
         "كتالوج الألعاب غير متاح مؤقتًا",
     "home.unavailableText":
@@ -8077,7 +8077,7 @@ const ar: Catalogue = {
     "status.remove":
         "انقر لإزالة الحالة",
     "search.title":
-        "🔍 البحث عن الألعاب",
+        "البحث عن الألعاب",
     "search.placeholder":
         "ابحث عن ألعاب أو أنواع أو مواضيع...",
     "search.button":
@@ -8441,43 +8441,43 @@ const ar: Catalogue = {
     "about.subtitle":
         "رفيقك المثالي لتنظيم رحلتك في الألعاب واكتشافها ومشاركتها",
     "about.missionTitle":
-        "🎯 مهمتنا",
+        "مهمتنا",
     "about.missionP1":
         "مرحبًا بك في Game9K! يسعدنا وجودك هنا. في جوهره، Game9K قائمة مهام لألعاب \"تستحق اللعب\"، صُممت لمساعدتك في إدارة مكتبتك المتنامية من ألعاب الفيديو.",
     "about.missionP2":
         "ندرك كم هو سهل أن تجمع قائمة ألعاب تنوي ”لعبها يومًا ما“ ثم تجدها مرهقة. يبسّط Game9K هذه العملية، ليتيح لك التنظيم والترتيب حسب الأولوية وإدارة ألعابك في مكان واحد.",
     "about.communityTitle":
-        "🤝 بمحرّك المجتمع",
+        "بمحرّك المجتمع",
     "about.communityP1":
         "لكن Game9K أكثر من مجرد أداة شخصية؛ فهو منصة يقودها المجتمع، بناها لاعبون للاعبين.",
     "about.communityP2":
         "سواء كنت تبحث عن ألعاب جديدة، أو تصنيف مجموعتك الحالية، أو مشاركة قوائم ألعابك مع الأصدقاء، فإن Game9K يلبي حاجتك. هدفنا جمع اللاعبين معًا، وخلق مساحة تشارك فيها تجاربك وتكتشف تجارب جديدة.",
     "about.offerTitle":
-        "✨ ما نقدمه",
+        "ما نقدمه",
     "about.offer1Title":
-        "📚 إدارة الألعاب",
+        "إدارة الألعاب",
     "about.offer1Text":
         "نظّم مجموعتك مع تتبّع حالات مخصّص ومراقبة التقدم وتصنيفات شخصية.",
     "about.offer2Title":
-        "🔍 الاكتشاف",
+        "الاكتشاف",
     "about.offer2Text":
         "استكشف آلاف الألعاب عبر عوامل تصفية بحث متقدمة وألعاب رائجة وتوصيات مخصّصة.",
     "about.offer3Title":
-        "👥 المجتمع",
+        "المجتمع",
     "about.offer3Text":
         "تواصل مع زملاء اللاعبين، وشارك رحلتك، واكتشف ألعابًا جديدة عبر ميزات المجتمع.",
     "about.offer4Title":
-        "📱 متعدد المنصات",
+        "متعدد المنصات",
     "about.offer4Text":
         "افتح مكتبتك من أي مكان بتصميمنا المتجاوب الذي يعمل على جميع الأجهزة.",
     "about.futureTitle":
-        "🚀 نظرة إلى المستقبل",
+        "نظرة إلى المستقبل",
     "about.futureP1":
         "انضم إلينا في هذه الرحلة بينما نواصل تطوير Game9K، بإضافة ميزات وتحسين المنصة وفقًا لملاحظاتك.",
     "about.futureP2":
         "لنعمل معًا على جعل عالم الألعاب أكثر تنظيمًا ومتعة. لعبًا ممتعًا!",
     "about.contactTitle":
-        "💬 تواصل معنا",
+        "تواصل معنا",
     "about.contactText":
         "لديك اقتراحات أو ملاحظات أو تريد إلقاء التحية فقط؟ يسعدنا أن نسمع منك!",
     "about.contactButton":
@@ -9145,7 +9145,7 @@ const ar: Catalogue = {
     "search.arcadeCount":
         "{count} لعبة للعب فورًا",
     "search.arcadeHeading":
-        "🎮 ألعاب للعب فورًا ({count})",
+        "ألعاب للعب فورًا ({count})",
     "search.igdbTitle":
         "ألعاب IGDB",
     "game.unknownName":
@@ -9343,7 +9343,7 @@ const ar: Catalogue = {
     "play.sourceLabel":
         "المصدر",
     "play.recentTitle":
-        "🎮 الألعاب التي لعبتها مؤخراً:",
+        "الألعاب التي لعبتها مؤخراً:",
     "play.recentCount":
         "لعبت {count} لعبة",
     "nav.gamification":
@@ -9568,13 +9568,13 @@ const fr: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 Tendances du moment",
+        "Tendances du moment",
     "home.bestOf2024":
-        "🏆 Le meilleur de 2026",
+        "Le meilleur de 2026",
     "home.recentlyReleased":
-        "🆕 Sorties récentes",
+        "Sorties récentes",
     "home.comingSoon":
-        "🚀 Bientôt disponible",
+        "Bientôt disponible",
     "home.unavailableTitle":
         "Le catalogue de jeux est temporairement indisponible",
     "home.unavailableText":
@@ -9654,7 +9654,7 @@ const fr: Catalogue = {
     "status.remove":
         "Cliquez pour retirer le statut",
     "search.title":
-        "🔍 Rechercher des jeux",
+        "Rechercher des jeux",
     "search.placeholder":
         "Rechercher des jeux, genres ou thèmes...",
     "search.button":
@@ -10018,43 +10018,43 @@ const fr: Catalogue = {
     "about.subtitle":
         "Votre compagnon idéal pour organiser, découvrir et partager votre parcours de joueur",
     "about.missionTitle":
-        "🎯 Notre mission",
+        "Notre mission",
     "about.missionP1":
         "Bienvenue sur Game9K ! Nous sommes ravis de vous accueillir. Au fond, Game9K est une to-do list de jeux \"qui valent le coup\" conçue pour vous aider à gérer votre ludothèque qui ne cesse de grandir.",
     "about.missionP2":
         "Nous savons à quel point il est facile d'accumuler une liste de jeux que vous prévoyez de « jouer un jour », avant de la trouver écrasante. Game9K simplifie ce processus et vous permet d'organiser, de prioriser et de gérer vos jeux au même endroit.",
     "about.communityTitle":
-        "🤝 Porté par la communauté",
+        "Porté par la communauté",
     "about.communityP1":
         "Mais Game9K est plus qu'un simple outil personnel ; c'est une plateforme portée par la communauté, créée par des joueurs pour des joueurs.",
     "about.communityP2":
         "Que vous cherchiez à découvrir de nouveaux titres, à classer votre collection existante ou à partager vos listes avec vos amis, Game9K vous accompagne. Notre objectif est de rassembler les joueurs et de créer un espace où partager vos expériences et en découvrir de nouvelles.",
     "about.offerTitle":
-        "✨ Ce que nous proposons",
+        "Ce que nous proposons",
     "about.offer1Title":
-        "📚 Gestion des jeux",
+        "Gestion des jeux",
     "about.offer1Text":
         "Organisez votre collection avec des statuts personnalisés, un suivi de progression et des catégories personnelles.",
     "about.offer2Title":
-        "🔍 Découverte",
+        "Découverte",
     "about.offer2Text":
         "Explorez des milliers de jeux grâce à des filtres avancés, des titres tendance et des recommandations personnalisées.",
     "about.offer3Title":
-        "👥 Communauté",
+        "Communauté",
     "about.offer3Text":
         "Échangez avec d'autres joueurs, partagez votre parcours et découvrez de nouveaux titres grâce aux fonctions communautaires.",
     "about.offer4Title":
-        "📱 Multiplateforme",
+        "Multiplateforme",
     "about.offer4Text":
         "Accédez à votre bibliothèque depuis n'importe où grâce à notre design responsive qui fonctionne sur tous les appareils.",
     "about.futureTitle":
-        "🚀 Vers l'avenir",
+        "Vers l'avenir",
     "about.futureP1":
         "Rejoignez-nous dans cette aventure tandis que nous continuons d'améliorer Game9K, en ajoutant des fonctionnalités et en perfectionnant la plateforme selon vos retours.",
     "about.futureP2":
         "Ensemble, rendons le monde du jeu vidéo plus ordonné et plus agréable. Bon jeu !",
     "about.contactTitle":
-        "💬 Nous contacter",
+        "Nous contacter",
     "about.contactText":
         "Des suggestions, des retours, ou simplement envie de dire bonjour ? Nous serions ravis de vous lire !",
     "about.contactButton":
@@ -10722,7 +10722,7 @@ const fr: Catalogue = {
     "search.arcadeCount":
         "{count} jeux jouables tout de suite",
     "search.arcadeHeading":
-        "🎮 Jeux jouables tout de suite ({count})",
+        "Jeux jouables tout de suite ({count})",
     "search.igdbTitle":
         "Jeux sur IGDB",
     "game.unknownName":
@@ -10920,7 +10920,7 @@ const fr: Catalogue = {
     "play.sourceLabel":
         "Source",
     "play.recentTitle":
-        "🎮 Joués récemment sur ce site :",
+        "Joués récemment sur ce site :",
     "play.recentCount":
         "{count} jeux joués",
     "nav.gamification":
@@ -11145,13 +11145,13 @@ const pt: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 Em alta agora",
+        "Em alta agora",
     "home.bestOf2024":
-        "🏆 O melhor de 2026",
+        "O melhor de 2026",
     "home.recentlyReleased":
-        "🆕 Lançados recentemente",
+        "Lançados recentemente",
     "home.comingSoon":
-        "🚀 Em breve",
+        "Em breve",
     "home.unavailableTitle":
         "O catálogo de jogos está temporariamente indisponível",
     "home.unavailableText":
@@ -11231,7 +11231,7 @@ const pt: Catalogue = {
     "status.remove":
         "Clique para remover o estado",
     "search.title":
-        "🔍 Pesquisar jogos",
+        "Pesquisar jogos",
     "search.placeholder":
         "Pesquise jogos, gêneros ou temas...",
     "search.button":
@@ -11595,43 +11595,43 @@ const pt: Catalogue = {
     "about.subtitle":
         "Seu companheiro definitivo para organizar, descobrir e compartilhar sua jornada nos games",
     "about.missionTitle":
-        "🎯 Nossa missão",
+        "Nossa missão",
     "about.missionP1":
         "Bem-vindo ao Game9K! Ficamos felizes com sua presença. No fundo, o Game9K é uma lista de tarefas de jogos \"que valem a pena\" criada para ajudar você a administrar sua biblioteca de jogos, que só cresce.",
     "about.missionP2":
         "Sabemos como é fácil acumular uma lista de jogos que você planeja “jogar algum dia” e depois sentir que é demais. O Game9K simplifica o processo, permitindo organizar, priorizar e gerenciar seus jogos em um só lugar.",
     "about.communityTitle":
-        "🤝 Feito pela comunidade",
+        "Feito pela comunidade",
     "about.communityP1":
         "Mas o Game9K é mais do que um rastreador pessoal; é uma plataforma movida pela comunidade, feita por jogadores para jogadores.",
     "about.communityP2":
         "Se você quer descobrir novos títulos, organizar sua coleção atual ou compartilhar suas listas com amigos, o Game9K tem o que você precisa. Nosso objetivo é unir jogadores e criar um espaço para compartilhar experiências e descobrir novas.",
     "about.offerTitle":
-        "✨ O que oferecemos",
+        "O que oferecemos",
     "about.offer1Title":
-        "📚 Gestão de jogos",
+        "Gestão de jogos",
     "about.offer1Text":
         "Organize sua coleção com estados personalizados, acompanhamento de progresso e categorias próprias.",
     "about.offer2Title":
-        "🔍 Descoberta",
+        "Descoberta",
     "about.offer2Text":
         "Explore milhares de jogos com filtros de busca avançados, títulos em alta e recomendações personalizadas.",
     "about.offer3Title":
-        "👥 Comunidade",
+        "Comunidade",
     "about.offer3Text":
         "Conecte-se com outros jogadores, compartilhe sua jornada e descubra novos títulos pelos recursos da comunidade.",
     "about.offer4Title":
-        "📱 Multiplataforma",
+        "Multiplataforma",
     "about.offer4Text":
         "Acesse sua biblioteca de qualquer lugar com nosso design responsivo que funciona em todos os dispositivos.",
     "about.futureTitle":
-        "🚀 Olhando adiante",
+        "Olhando adiante",
     "about.futureP1":
         "Junte-se a nós nesta jornada enquanto continuamos melhorando o Game9K, adicionando recursos e aprimorando a plataforma com base no seu feedback.",
     "about.futureP2":
         "Juntos, vamos tornar o mundo dos games mais organizado e divertido. Boa jogatina!",
     "about.contactTitle":
-        "💬 Fale conosco",
+        "Fale conosco",
     "about.contactText":
         "Tem sugestões, feedback ou só quer dizer olá? Adoraríamos ouvir você!",
     "about.contactButton":
@@ -12299,7 +12299,7 @@ const pt: Catalogue = {
     "search.arcadeCount":
         "{count} jogos para jogar já",
     "search.arcadeHeading":
-        "🎮 Jogos para jogar já ({count})",
+        "Jogos para jogar já ({count})",
     "search.igdbTitle":
         "Jogos da IGDB",
     "game.unknownName":
@@ -12497,7 +12497,7 @@ const pt: Catalogue = {
     "play.sourceLabel":
         "Fonte",
     "play.recentTitle":
-        "🎮 Jogados recentemente neste site:",
+        "Jogados recentemente neste site:",
     "play.recentCount":
         "{count} jogos jogados",
     "nav.gamification":
@@ -12722,13 +12722,13 @@ const ru: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 В тренде сейчас",
+        "В тренде сейчас",
     "home.bestOf2024":
-        "🏆 Лучшее за 2026",
+        "Лучшее за 2026",
     "home.recentlyReleased":
-        "🆕 Недавно вышли",
+        "Недавно вышли",
     "home.comingSoon":
-        "🚀 Скоро",
+        "Скоро",
     "home.unavailableTitle":
         "Каталог игр временно недоступен",
     "home.unavailableText":
@@ -12808,7 +12808,7 @@ const ru: Catalogue = {
     "status.remove":
         "Нажмите, чтобы снять статус",
     "search.title":
-        "🔍 Поиск игр",
+        "Поиск игр",
     "search.placeholder":
         "Искать игры, жанры или темы...",
     "search.button":
@@ -13172,43 +13172,43 @@ const ru: Catalogue = {
     "about.subtitle":
         "Ваш идеальный спутник для организации, поиска и обмена своим игровым опытом",
     "about.missionTitle":
-        "🎯 Наша миссия",
+        "Наша миссия",
     "about.missionP1":
         "Добро пожаловать в Game9K! Мы рады видеть вас здесь. По сути, Game9K — это список дел из игр, «в которые стоит сыграть», созданный помочь вам управлять постоянно растущей библиотекой видеоигр.",
     "about.missionP2":
         "Мы понимаем, как легко накопить список игр, которые вы планируете «когда-нибудь пройти», а потом понять, что он подавляет. Game9K упрощает процесс: вы можете упорядочивать, расставлять приоритеты и управлять играми в одном месте.",
     "about.communityTitle":
-        "🤝 Создано сообществом",
+        "Создано сообществом",
     "about.communityP1":
         "Но Game9K — это больше, чем личный трекер; это платформа, движимая сообществом, созданная игроками для игроков.",
     "about.communityP2":
         "Ищете ли вы новые игры, хотите упорядочить текущую коллекцию или поделиться списками с друзьями — Game9K вам поможет. Наша цель — объединять игроков и создавать пространство, где можно делиться опытом и находить новый.",
     "about.offerTitle":
-        "✨ Что мы предлагаем",
+        "Что мы предлагаем",
     "about.offer1Title":
-        "📚 Управление играми",
+        "Управление играми",
     "about.offer1Text":
         "Организуйте коллекцию с помощью настраиваемых статусов, отслеживания прогресса и собственных категорий.",
     "about.offer2Title":
-        "🔍 Открытия",
+        "Открытия",
     "about.offer2Text":
         "Исследуйте тысячи игр с расширенными фильтрами, популярными новинками и персональными рекомендациями.",
     "about.offer3Title":
-        "👥 Сообщество",
+        "Сообщество",
     "about.offer3Text":
         "Общайтесь с другими игроками, делитесь своим путём и находите новые игры благодаря функциям сообщества.",
     "about.offer4Title":
-        "📱 Кроссплатформенность",
+        "Кроссплатформенность",
     "about.offer4Text":
         "Открывайте свою библиотеку откуда угодно — наш адаптивный дизайн работает на всех устройствах.",
     "about.futureTitle":
-        "🚀 Взгляд вперёд",
+        "Взгляд вперёд",
     "about.futureP1":
         "Присоединяйтесь к нам: мы продолжаем улучшать Game9K, добавляем функции и дорабатываем платформу с учётом ваших отзывов.",
     "about.futureP2":
         "Вместе сделаем мир игр более организованным и приятным. Удачной игры!",
     "about.contactTitle":
-        "💬 Связаться с нами",
+        "Связаться с нами",
     "about.contactText":
         "Есть предложения, отзывы или просто хотите поздороваться? Мы будем рады услышать вас!",
     "about.contactButton":
@@ -13876,7 +13876,7 @@ const ru: Catalogue = {
     "search.arcadeCount":
         "{count} игр для игры сразу",
     "search.arcadeHeading":
-        "🎮 Игры для игры сразу ({count})",
+        "Игры для игры сразу ({count})",
     "search.igdbTitle":
         "Игры IGDB",
     "game.unknownName":
@@ -14074,7 +14074,7 @@ const ru: Catalogue = {
     "play.sourceLabel":
         "Источник",
     "play.recentTitle":
-        "🎮 Недавно сыгранные игры:",
+        "Недавно сыгранные игры:",
     "play.recentCount":
         "Сыграно игр: {count}",
     "nav.gamification":
@@ -14299,13 +14299,13 @@ const ja: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 いま人気",
+        "いま人気",
     "home.bestOf2024":
-        "🏆 2026年のベスト",
+        "2026年のベスト",
     "home.recentlyReleased":
-        "🆕 新着リリース",
+        "新着リリース",
     "home.comingSoon":
-        "🚀 近日発売",
+        "近日発売",
     "home.unavailableTitle":
         "ゲームカタログは一時的に利用できません",
     "home.unavailableText":
@@ -14385,7 +14385,7 @@ const ja: Catalogue = {
     "status.remove":
         "クリックしてステータスを解除",
     "search.title":
-        "🔍 ゲームを検索",
+        "ゲームを検索",
     "search.placeholder":
         "ゲーム、ジャンル、テーマを検索...",
     "search.button":
@@ -14749,43 +14749,43 @@ const ja: Catalogue = {
     "about.subtitle":
         "ゲームの歩みを整理し、発見し、共有するための最高の相棒",
     "about.missionTitle":
-        "🎯 私たちの使命",
+        "私たちの使命",
     "about.missionP1":
         "Game9K へようこそ！お越しいただき嬉しく思います。Game9K は本質的に「プレイする価値あり」ゲームの to-do リストで、増え続けるビデオゲームのライブラリを管理するためのツールです。",
     "about.missionP2":
         "「いつかやろう」と思ってゲームを積んでいき、気づけば手に負えなくなる——その大変さはよく分かっています。Game9K はその流れをシンプルにし、一か所で整理・優先順位づけ・管理ができるようにします。",
     "about.communityTitle":
-        "🤝 コミュニティ主導",
+        "コミュニティ主導",
     "about.communityP1":
         "しかし Game9K は単なる個人用トラッカーではありません。プレイヤーがプレイヤーのために作った、コミュニティ主導のプラットフォームです。",
     "about.communityP2":
         "新しいタイトルを探すのも、今のコレクションを分類するのも、友達とゲームリストを共有するのも、Game9K にお任せください。私たちの目標はプレイヤーをつなぎ、体験を共有し新しい体験を見つけられる場をつくることです。",
     "about.offerTitle":
-        "✨ 提供しているもの",
+        "提供しているもの",
     "about.offer1Title":
-        "📚 ゲーム管理",
+        "ゲーム管理",
     "about.offer1Text":
         "カスタムステータス、進捗の記録、自分だけのカテゴリでゲームコレクションを整理できます。",
     "about.offer2Title":
-        "🔍 発見",
+        "発見",
     "about.offer2Text":
         "高度な検索フィルター、話題のタイトル、パーソナライズされたおすすめで数千のゲームを探せます。",
     "about.offer3Title":
-        "👥 コミュニティ",
+        "コミュニティ",
     "about.offer3Text":
         "他のプレイヤーとつながり、ゲームの歩みを共有し、コミュニティ機能で新しいタイトルを見つけましょう。",
     "about.offer4Title":
-        "📱 クロスプラットフォーム",
+        "クロスプラットフォーム",
     "about.offer4Text":
         "あらゆるデバイスで動くレスポンシブデザインなので、どこからでもゲームライブラリにアクセスできます。",
     "about.futureTitle":
-        "🚀 これから",
+        "これから",
     "about.futureP1":
         "これからも Game9K を改善し、皆さんのフィードバックをもとに新機能の追加とプラットフォームの向上を続けます。ぜひ一緒に歩んでください。",
     "about.futureP2":
         "一緒にゲームの世界をもっと整理された楽しい場所にしましょう。よいゲームライフを！",
     "about.contactTitle":
-        "💬 お問い合わせ",
+        "お問い合わせ",
     "about.contactText":
         "提案や感想、ただ挨拶したいだけでも大歓迎です。ぜひお聞かせください！",
     "about.contactButton":
@@ -15453,7 +15453,7 @@ const ja: Catalogue = {
     "search.arcadeCount":
         "すぐ遊べるゲーム {count} 本",
     "search.arcadeHeading":
-        "🎮 すぐ遊べるゲーム（{count}）",
+        "すぐ遊べるゲーム（{count}）",
     "search.igdbTitle":
         "IGDB のゲーム",
     "game.unknownName":
@@ -15651,7 +15651,7 @@ const ja: Catalogue = {
     "play.sourceLabel":
         "提供元",
     "play.recentTitle":
-        "🎮 このサイトで最近遊んだゲーム：",
+        "このサイトで最近遊んだゲーム：",
     "play.recentCount":
         "{count} 本プレイ済み",
     "nav.gamification":
@@ -15876,13 +15876,13 @@ const ko: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 지금 인기",
+        "지금 인기",
     "home.bestOf2024":
-        "🏆 2026 최고작",
+        "2026 최고작",
     "home.recentlyReleased":
-        "🆕 최근 출시",
+        "최근 출시",
     "home.comingSoon":
-        "🚀 출시 예정",
+        "출시 예정",
     "home.unavailableTitle":
         "게임 카탈로그를 일시적으로 사용할 수 없습니다",
     "home.unavailableText":
@@ -15962,7 +15962,7 @@ const ko: Catalogue = {
     "status.remove":
         "클릭하여 상태 해제",
     "search.title":
-        "🔍 게임 검색",
+        "게임 검색",
     "search.placeholder":
         "게임, 장르, 테마 검색...",
     "search.button":
@@ -16326,43 +16326,43 @@ const ko: Catalogue = {
     "about.subtitle":
         "게임 여정을 정리하고 발견하고 공유하는 최고의 동반자",
     "about.missionTitle":
-        "🎯 우리의 사명",
+        "우리의 사명",
     "about.missionP1":
         "Game9K에 오신 것을 환영합니다! 이 자리에 계셔서 기쁩니다. 본질적으로 Game9K는 \"해 볼 만한\" 게임 to-do 리스트로, 계속 늘어나는 비디오 게임 라이브러리를 관리하도록 돕습니다.",
     "about.missionP2":
         "“언젠가 하지” 하며 게임 목록을 쌓아두다가 어느새 벅차지는 경험, 잘 압니다. Game9K는 그 과정을 단순하게 만들어 한곳에서 정리하고 우선순위를 정하고 관리할 수 있게 합니다.",
     "about.communityTitle":
-        "🤝 커뮤니티 중심",
+        "커뮤니티 중심",
     "about.communityP1":
         "하지만 Game9K는 개인용 트래커 그 이상입니다. 플레이어가 플레이어를 위해 만든 커뮤니티 중심 플랫폼입니다.",
     "about.communityP2":
         "새로운 작품을 찾든, 기존 컬렉션을 분류하든, 친구와 게임 목록을 공유하든 Game9K가 도와드립니다. 우리의 목표는 게이머를 하나로 모으고, 경험을 나누고 새로운 경험을 발견하는 공간을 만드는 것입니다.",
     "about.offerTitle":
-        "✨ 제공하는 것",
+        "제공하는 것",
     "about.offer1Title":
-        "📚 게임 관리",
+        "게임 관리",
     "about.offer1Text":
         "사용자 지정 상태, 진행 상황 추적, 개인화된 분류로 게임 컬렉션을 정리하세요.",
     "about.offer2Title":
-        "🔍 발견",
+        "발견",
     "about.offer2Text":
         "고급 검색 필터, 인기 작품, 맞춤 추천으로 수천 개의 게임을 탐색하세요.",
     "about.offer3Title":
-        "👥 커뮤니티",
+        "커뮤니티",
     "about.offer3Text":
         "다른 게이머와 연결되고 게임 여정을 공유하며 커뮤니티 기능으로 새 작품을 발견하세요.",
     "about.offer4Title":
-        "📱 크로스 플랫폼",
+        "크로스 플랫폼",
     "about.offer4Text":
         "모든 기기에서 작동하는 반응형 디자인으로 어디서나 게임 라이브러리에 접속하세요.",
     "about.futureTitle":
-        "🚀 앞으로",
+        "앞으로",
     "about.futureP1":
         "Game9K를 계속 개선하며 여러분의 피드백을 바탕으로 새 기능을 추가하고 플랫폼을 발전시켜 나가겠습니다. 함께해 주세요.",
     "about.futureP2":
         "함께 게임 세상을 더 정돈되고 즐거운 곳으로 만들어요. 즐거운 게임 되세요!",
     "about.contactTitle":
-        "💬 문의하기",
+        "문의하기",
     "about.contactText":
         "제안이나 의견이 있으시거나 그냥 인사를 하고 싶으신가요? 언제든 들려주세요!",
     "about.contactButton":
@@ -17030,7 +17030,7 @@ const ko: Catalogue = {
     "search.arcadeCount":
         "바로 플레이 게임 {count}개",
     "search.arcadeHeading":
-        "🎮 바로 플레이 게임 ({count})",
+        "바로 플레이 게임 ({count})",
     "search.igdbTitle":
         "IGDB 게임",
     "game.unknownName":
@@ -17228,7 +17228,7 @@ const ko: Catalogue = {
     "play.sourceLabel":
         "출처",
     "play.recentTitle":
-        "🎮 이 사이트에서 최근 플레이한 게임:",
+        "이 사이트에서 최근 플레이한 게임:",
     "play.recentCount":
         "{count}개 플레이함",
     "nav.gamification":
@@ -17453,13 +17453,13 @@ const it: Catalogue = {
     "home.title":
         "Game9K",
     "home.trending":
-        "🔥 Di tendenza ora",
+        "Di tendenza ora",
     "home.bestOf2024":
-        "🏆 Il meglio del 2026",
+        "Il meglio del 2026",
     "home.recentlyReleased":
-        "🆕 Usciti di recente",
+        "Usciti di recente",
     "home.comingSoon":
-        "🚀 In arrivo",
+        "In arrivo",
     "home.unavailableTitle":
         "Il catalogo giochi è temporaneamente non disponibile",
     "home.unavailableText":
@@ -17539,7 +17539,7 @@ const it: Catalogue = {
     "status.remove":
         "Clicca per rimuovere lo stato",
     "search.title":
-        "🔍 Cerca giochi",
+        "Cerca giochi",
     "search.placeholder":
         "Cerca giochi, generi o temi...",
     "search.button":
@@ -17903,43 +17903,43 @@ const it: Catalogue = {
     "about.subtitle":
         "Il compagno definitivo per organizzare, scoprire e condividere il tuo percorso videoludico",
     "about.missionTitle":
-        "🎯 La nostra missione",
+        "La nostra missione",
     "about.missionP1":
         "Benvenuto in Game9K! Siamo felici di averti qui. In sostanza, Game9K è una to-do list di giochi \"che meritano\", pensata per aiutarti a gestire la tua libreria di videogiochi in continua crescita.",
     "about.missionP2":
         "Sappiamo quanto sia facile accumulare una lista di giochi che intendi “giocare un giorno” e poi sentirsi sopraffatti. Game9K semplifica il processo, permettendoti di organizzare, dare priorità e gestire i tuoi giochi in un unico posto.",
     "about.communityTitle":
-        "🤝 Guidato dalla community",
+        "Guidato dalla community",
     "about.communityP1":
         "Ma Game9K è più di un semplice tracker personale: è una piattaforma guidata dalla community, creata dai giocatori per i giocatori.",
     "about.communityP2":
         "Che tu voglia scoprire nuovi titoli, classificare la tua collezione o condividere le tue liste con gli amici, Game9K fa per te. Il nostro obiettivo è unire i giocatori, creando uno spazio in cui condividere le tue esperienze e scoprirne di nuove.",
     "about.offerTitle":
-        "✨ Cosa offriamo",
+        "Cosa offriamo",
     "about.offer1Title":
-        "📚 Gestione dei giochi",
+        "Gestione dei giochi",
     "about.offer1Text":
         "Organizza la tua collezione con stati personalizzati, monitoraggio dei progressi e categorie su misura.",
     "about.offer2Title":
-        "🔍 Scoperta",
+        "Scoperta",
     "about.offer2Text":
         "Esplora migliaia di giochi con filtri di ricerca avanzati, titoli di tendenza e consigli personalizzati.",
     "about.offer3Title":
-        "👥 Community",
+        "Community",
     "about.offer3Text":
         "Connettiti con altri giocatori, condividi il tuo percorso e scopri nuovi titoli grazie alle funzioni della community.",
     "about.offer4Title":
-        "📱 Multipiattaforma",
+        "Multipiattaforma",
     "about.offer4Text":
         "Accedi alla tua libreria da ovunque con il nostro design responsive che funziona su tutti i dispositivi.",
     "about.futureTitle":
-        "🚀 Guardando avanti",
+        "Guardando avanti",
     "about.futureP1":
         "Unisciti a noi in questo viaggio mentre continuiamo a migliorare Game9K, aggiungendo nuove funzionalità e perfezionando la piattaforma in base ai tuoi feedback.",
     "about.futureP2":
         "Insieme, rendiamo il mondo dei videogiochi più ordinato e divertente. Buon gaming!",
     "about.contactTitle":
-        "💬 Contattaci",
+        "Contattaci",
     "about.contactText":
         "Hai suggerimenti, feedback o vuoi solo salutarci? Ci farebbe piacere sentirti!",
     "about.contactButton":
@@ -18607,7 +18607,7 @@ const it: Catalogue = {
     "search.arcadeCount":
         "{count} giochi da giocare subito",
     "search.arcadeHeading":
-        "🎮 Giochi da giocare subito ({count})",
+        "Giochi da giocare subito ({count})",
     "search.igdbTitle":
         "Giochi su IGDB",
     "game.unknownName":
@@ -18805,7 +18805,7 @@ const it: Catalogue = {
     "play.sourceLabel":
         "Fonte",
     "play.recentTitle":
-        "🎮 Ultimi giocati in questo sito:",
+        "Ultimi giocati in questo sito:",
     "play.recentCount":
         "{count} giochi giocati",
     "nav.gamification":

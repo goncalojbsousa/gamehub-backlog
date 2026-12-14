@@ -40,12 +40,12 @@ export function IntroCallToAction() {
       {isAuthenticated ? (
         <Link
           href={usernameSlug ? `/user/${usernameSlug}` : "/"}
-          className="px-8 py-4 bg-color_reverse_sec text-color_main text-lg font-semibold rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 border-0"
+          className="px-8 py-4 bg-color_reverse_sec text-color_main text-lg font-semibold rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition duration-200 border-0"
         >
           {t('intro.openBacklog')}
         </Link>
       ) : (
-        <SignInButton className="px-8 py-4 bg-color_reverse_sec text-color_main text-lg font-semibold rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 border-0" />
+        <SignInButton className="px-8 py-4 bg-color_reverse_sec text-color_main text-lg font-semibold rounded-xl hover:shadow-xl transform hover:-translate-y-1 transition duration-200 border-0" />
       )}
       <div className="flex items-center gap-2 text-color_text_sec">
         <FaRocket className="text-color_accent" />
@@ -111,7 +111,7 @@ export function IntroFeatures() {
         {features.map((feature, index) => (
           <div
             key={index}
-            className="group bg-color_sec rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-border_detail"
+            className="group bg-color_sec rounded-xl p-6 shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2 border border-border_detail"
           >
             <div className={`w-16 h-16 rounded-xl ${feature.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200`}>
               <div className="text-white">

@@ -155,7 +155,7 @@ export default function PlayArcade() {
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}
                             placeholder={t('play.searchPlaceholder')}
-                            className="w-full rounded-lg border border-border_detail bg-color_sec py-3 pl-11 pr-4 text-color_text focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20"
+                            className="w-full rounded-lg border border-border_detail bg-color_sec py-3 pl-11 pr-4 text-color_text focus:border-border_detail_sec focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_accent/20"
                         />
                         <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
                     </div>
@@ -165,7 +165,7 @@ export default function PlayArcade() {
                             value={active}
                             aria-label={t('play.chooseCategory')}
                             onChange={(event) => selectCategory(event.target.value as PlayComboCategoryId | 'all')}
-                            className="w-full appearance-none rounded-lg border border-border_detail bg-color_sec py-3 pl-4 pr-11 text-color_text transition-colors hover:bg-color_hover focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20 sm:w-auto sm:max-w-[16rem]"
+                            className="w-full appearance-none rounded-lg border border-border_detail bg-color_sec py-3 pl-4 pr-11 text-color_text transition-colors hover:bg-color_hover focus:border-border_detail_sec focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_accent/20 sm:w-auto sm:max-w-[16rem]"
                         >
                             <option value="all">
                                 {t('play.chooseCategoryAll', { count: playComboCount })}

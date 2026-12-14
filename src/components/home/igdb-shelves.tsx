@@ -63,7 +63,7 @@ export default async function IgdbShelves() {
         </div>
       )}
 
-      {/* "🚀 Sắp ra mắt" is the first IGDB shelf by product decision: it sits
+      {/* "Sắp ra mắt" (home.comingSoon) is the first IGDB shelf by product decision: it sits
           directly below the arcade block ("Kho game chơi ngay"), so it is the
           first IGDB row a visitor sees. Streaming is unchanged - the Suspense
           boundary in home.tsx still wraps all four shelves. */}

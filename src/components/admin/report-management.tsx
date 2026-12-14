@@ -314,7 +314,7 @@ export const ReportManagement: React.FC = () => {
           <div className="flex gap-3">
             <button
               onClick={() => setShowStatusModal(false)}
-              className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
+              className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200"
               disabled={saving}
             >
               {t('cancel')}
@@ -322,7 +322,7 @@ export const ReportManagement: React.FC = () => {
             <button
               onClick={submitStatusUpdate}
               disabled={saving}
-              className={`flex-1 px-4 py-2 text-white rounded-lg transition-all duration-200 font-semibold ${modalAction === 'RESOLVED' ? 'bg-green-600 hover:bg-green-700' : 'bg-gray-600 hover:bg-gray-700'}`}
+              className={`flex-1 px-4 py-2 text-white rounded-lg transition duration-200 font-semibold ${modalAction === 'RESOLVED' ? 'bg-green-600 hover:bg-green-700' : 'bg-gray-600 hover:bg-gray-700'}`}
             >
               {saving ? t('adm.saving') : (modalAction === 'RESOLVED' ? t('adm.resolve') : t('adm.dismiss'))}
             </button>
@@ -362,7 +362,7 @@ export const ReportManagement: React.FC = () => {
             {notesReport?.resolutionNotes ?? '—'}
           </div>
           <div className="flex justify-end mt-4">
-            <button onClick={() => setShowNotesModal(false)} className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200">{t('adm.close')}</button>
+            <button onClick={() => setShowNotesModal(false)} className="px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200">{t('adm.close')}</button>
           </div>
         </div>
       </div>

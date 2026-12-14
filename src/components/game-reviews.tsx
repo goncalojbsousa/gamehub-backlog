@@ -259,7 +259,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
             isAuthenticated ? (
               <button
                 onClick={() => setShowForm(true)}
-                className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
               >
                 {t('reviews.write')}
               </button>
@@ -267,7 +267,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
               allReviews.length === 0 ? (
                 <Link
                   href="/auth/sign-in"
-                  className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                  className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
                 >
                   {t('reviews.loginToWrite')}
                 </Link>

@@ -95,7 +95,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
           ${colorScheme.border}
           ${sizeClasses.container}
           font-bold rounded-full border-2
-          transition-all duration-300 hover:scale-105
+          transition duration-300 hover:scale-105
           shadow-sm hover:shadow-md
         `}
       >

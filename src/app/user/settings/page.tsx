@@ -315,7 +315,7 @@ export default function ProfileSettings() {
                       id="name"
                       value={formData.name}
                       onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                      className="w-full p-3 rounded-lg bg-color_sec border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec"
+                      className="w-full p-3 rounded-lg bg-color_sec border border-border_detail transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail text-color_text placeholder-color_text_sec"
                       placeholder={t('settings.displayNamePlaceholder')}
                       maxLength={255}
                     />
@@ -335,7 +335,7 @@ export default function ProfileSettings() {
                         id="username"
                         value={formData.username}
                         onChange={(e) => handleUsernameChange(e.target.value)}
-                        className={`w-full p-3 rounded-lg bg-color_sec border transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec ${
+                        className={`w-full p-3 rounded-lg bg-color_sec border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail text-color_text placeholder-color_text_sec ${
                           usernameValidation && !usernameValidation.isValid 
                             ? 'border-red-500 focus:border-red-500' 
                             : 'border-border_detail'
@@ -396,7 +396,7 @@ export default function ProfileSettings() {
                       id="bio"
                       value={formData.bio}
                       onChange={(e) => setFormData(prev => ({ ...prev, bio: e.target.value }))}
-                      className="w-full p-3 rounded-lg bg-color_sec border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec resize-none"
+                      className="w-full p-3 rounded-lg bg-color_sec border border-border_detail transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail text-color_text placeholder-color_text_sec resize-none"
                       placeholder={t('settings.bioPlaceholder')}
                       rows={4}
                       maxLength={500}
@@ -423,7 +423,7 @@ export default function ProfileSettings() {
                         aria-checked={formData.isProfilePublic}
                         aria-label={t('settings.publicProfile')}
                         onClick={() => setFormData(prev => ({ ...prev, isProfilePublic: !prev.isProfilePublic }))}
-                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-color_accent focus:ring-offset-2 ${
+                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_accent focus:ring-offset-2 ${
                           formData.isProfilePublic ? 'bg-color_accent' : 'bg-gray-300'
                         }`}
                       >
@@ -503,7 +503,7 @@ export default function ProfileSettings() {
                         aria-checked={formData.areReviewsPublic}
                         aria-label={t('settings.publicReviews')}
                         onClick={() => setFormData(prev => ({ ...prev, areReviewsPublic: !prev.areReviewsPublic }))}
-                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-color_accent focus:ring-offset-2 ${
+                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_accent focus:ring-offset-2 ${
                           formData.areReviewsPublic ? 'bg-color_accent' : 'bg-gray-300'
                         }`}
                       >
@@ -543,7 +543,7 @@ export default function ProfileSettings() {
                     <button
                       type="submit"
                       disabled={loading || usernameAvailable === false || (usernameValidation !== null && !usernameValidation.isValid)}
-                      className="w-full py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed text-lg"
+                      className="w-full py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed text-lg"
                     >
                       {loading ? t('settings.saving') : t('settings.save')}
                     </button>

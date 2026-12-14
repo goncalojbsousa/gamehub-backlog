@@ -38,7 +38,7 @@ export const Navbar = () => {
     const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false);
 
     return (
-        <div className="bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col p-4 transition-all duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm lg:px-8">
+        <div className="bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col p-4 transition duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm lg:px-8">
             <div className="flex h-8 items-center justify-between">
                 {/* Left section - Navigation links */}
                 <div className="flex min-w-0 items-center">

@@ -108,7 +108,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                         src={validUserImage}
                         alt=""
                         aria-hidden="true"
-                        className={`w-10 h-10 rounded-full cursor-pointer transition-all duration-200 hover:scale-105 hover:shadow-lg border-2 border-transparent hover:border-border_detail ${menuOpen ? 'ring-2 ring-color_accent' : ''}`}
+                        className={`w-10 h-10 rounded-full cursor-pointer transition duration-200 hover:scale-105 hover:shadow-lg border-2 border-transparent hover:border-border_detail ${menuOpen ? 'ring-2 ring-color_accent' : ''}`}
                         draggable="false"
                         onError={handleImageError}
                         onLoad={handleImageLoad}
@@ -126,7 +126,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                             <Link 
                                 href={`/user/${usernameSlug}`} 
                                 onClick={closeMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium"
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
                             >
                                 <ProfileIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                 {t('nav.profile')}
@@ -135,7 +135,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                             <Link 
                                 href="/user/settings" 
                                 onClick={closeMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium"
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
                             >
                                 <SettingsIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                 {t('nav.settings')}
@@ -145,7 +145,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                                 <Link 
                                     href="/admin" 
                                     onClick={closeMenu}
-                                    className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium"
+                                    className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
                                 >
                                     <AdminIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                     {t('nav.adminPanel')}
@@ -153,7 +153,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                             )}
                             <hr className="mt-2 mb-2" />
                             
-                            <SignOutButton className="flex w-full items-center px-4 py-3 text-color_text hover:bg-btn_logout rounded-lg transition-all duration-200 active:bg-color_click select-none font-medium">
+                            <SignOutButton className="flex w-full items-center px-4 py-3 text-color_text hover:bg-btn_logout rounded-lg transition duration-200 active:bg-color_click select-none font-medium">
                                 <LogoutIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                 {t('nav.logout')}
                             </SignOutButton>

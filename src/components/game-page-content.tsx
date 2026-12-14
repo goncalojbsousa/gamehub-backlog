@@ -92,7 +92,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                                         href={`https://www.cheapshark.com/redirect?dealID=${deal.dealID}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex-shrink-0 bg-color_reverse_sec hover:bg-color_reverse px-4 py-2 rounded-lg transition-all duration-200 transform hover:scale-105"
+                                        className="flex-shrink-0 bg-color_reverse_sec hover:bg-color_reverse px-4 py-2 rounded-lg transition duration-200 transform hover:scale-105"
                                     >
                                         <span className="text-color_main font-bold text-lg">
                                             {formatPrice(deal.salePrice, locale)}
@@ -104,7 +104,7 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                     {game.deals.length > 5 && !showAllDeals && (
                         <button
                             onClick={() => setShowAllDeals(true)}
-                            className="mt-6 w-full bg-color_reverse_sec hover:bg-color_reverse text-color_main px-6 py-3 rounded-lg font-medium transition-all duration-200 transform hover:scale-105"
+                            className="mt-6 w-full bg-color_reverse_sec hover:bg-color_reverse text-color_main px-6 py-3 rounded-lg font-medium transition duration-200 transform hover:scale-105"
                         >
                             {t('gamepage.viewAllDeals', { count: game.deals.length })}
                         </button>

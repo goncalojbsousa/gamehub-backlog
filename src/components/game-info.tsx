@@ -74,7 +74,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                             {game.total_rating && (
                                 <div className="relative group">
                                     <RatingCircle score={Math.round(game.total_rating)} size={50} />
-                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
                                         <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
                                             {t('gameinfo.igdbCommunity')}
                                         </div>
@@ -84,7 +84,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                             {game.aggregated_rating && (
                                 <div className="relative group">
                                     <RatingCircle score={Math.round(game.aggregated_rating)} size={50} />
-                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
                                         <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
                                             {t('gameinfo.igdbCritics')}
                                         </div>
@@ -94,7 +94,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                             {game.rating && (
                                 <div className="relative group">
                                     <RatingCircle score={Math.round(game.rating)} size={50} />
-                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
                                         <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
                                             {t('gameinfo.igdbRating')}
                                         </div>
@@ -227,7 +227,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                     placeholder={t('gameinfo.filterLanguages')}
                                     value={languageFilter}
                                     onChange={(e) => setLanguageFilter(e.target.value)}
-                                    className="w-full p-3 pl-10 rounded-lg bg-color_main border border-border_detail text-color_text placeholder-color_text_sec focus:outline-none focus:ring-2 focus:ring-color_reverse_sec"
+                                    className="w-full p-3 pl-10 rounded-lg bg-color_main border border-border_detail text-color_text placeholder-color_text_sec focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_reverse_sec"
                                 />
                             </div>
 

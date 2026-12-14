@@ -76,7 +76,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                             {providers.google && (
                                                 <button 
                                                     onClick={() => handleGoogleSignIn(callbackUrl)} 
-                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-color_reverse_sec text-color_main rounded-xl hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-color_reverse_sec text-color_main rounded-xl hover:bg-color_reverse transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                                 >
                                                     <FcGoogle className="text-xl" />
                                                     <span className="text-base">{t('signIn.google')}</span>
@@ -96,7 +96,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                                             );
                                                         }
                                                     }} 
-                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#5865F2] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#5865F2] text-white rounded-xl hover:brightness-110 transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                                 >
                                                     <FaDiscord className="text-xl" />
                                                     <span className="text-base">{t('signIn.discord')}</span>
@@ -106,7 +106,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                             {providers.steam && (
                                                 <button 
                                                     onClick={() => handleSteamSignIn(callbackUrl)} 
-                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
                                                 >
                                                     <SiSteam className="text-xl" />
                                                     <span className="text-base">{t('signIn.steam')}</span>

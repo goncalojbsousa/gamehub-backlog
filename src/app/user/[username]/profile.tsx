@@ -24,6 +24,8 @@ import { GAME_STATUSES, gameStatusLabel, gameStatusKey } from "@/src/constants/g
 import { targetKey } from '@/src/lib/gameTarget';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import type { PlayComboCategoryId } from '@/src/data/playcombo';
+import { GameControlerIcon } from '@/src/components/svg/game-controler';
+import { FiAlertTriangle } from 'react-icons/fi';
 
 interface UserProps {
     userId: string;
@@ -419,7 +421,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                             <div className="bg-color_sec rounded-xl p-2 shadow-lg border border-border_detail inline-flex">
                                 <button
                                     onClick={() => setActiveTab('games')}
-                                    className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none ${
+                                    className={`px-6 py-3 rounded-lg font-medium transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
                                         activeTab === 'games'
                                             ? 'bg-color_reverse_sec text-color_main shadow-md'
                                             : 'text-color_text hover:text-color_reverse_sec'
@@ -429,7 +431,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 </button>
                                 <button
                                     onClick={() => setActiveTab('reviews')}
-                                    className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none ${
+                                    className={`px-6 py-3 rounded-lg font-medium transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
                                         activeTab === 'reviews'
                                             ? 'bg-color_reverse_sec text-color_main shadow-md'
                                             : 'text-color_text hover:text-color_reverse_sec'
@@ -449,7 +451,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                             placeholder={t('profile.searchPlaceholder')}
                                             value={searchTerm}
                                             onChange={(e) => setSearchTerm(e.target.value)}
-                                            className="w-full sm:w-64 p-3 pl-10 rounded-lg bg-color_main border border-border_detail transition-colors duration-200 focus:outline-none focus:border-input_detail text-color_text placeholder-color_text_sec"
+                                            className="w-full sm:w-64 p-3 pl-10 rounded-lg bg-color_main border border-border_detail transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail text-color_text placeholder-color_text_sec"
                                         />
                                         <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 fill-color_icons w-4 h-4" />
                                     </div>
@@ -460,7 +462,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                     <div className="flex gap-2 flex-wrap">
                                         <button
                                             onClick={() => handleCategoryClick('all')}
-                                            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 focus:outline-none text-sm font-medium ${
+                                            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent text-sm font-medium ${
                                                 selectedCategory === 'all'
                                                     ? 'bg-color_reverse_sec text-color_main shadow-md'
                                                     : 'bg-color_main text-color_text hover:bg-color_hover border border-border_detail'
@@ -477,7 +479,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                             <button
                                                 key={category}
                                                 onClick={() => handleCategoryClick(category)}
-                                                className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all duration-200 focus:outline-none text-sm font-medium ${
+                                                className={`flex items-center gap-2 px-3 py-2 rounded-lg transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent text-sm font-medium ${
                                                     selectedCategory === category 
                                                         ? 'bg-color_reverse_sec text-color_main shadow-md' 
                                                         : 'bg-color_main text-color_text hover:bg-color_hover border border-border_detail'
@@ -512,7 +514,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                             <div className="flex-1">
                                 <div className="flex justify-center items-center min-h-[400px]">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
-                                        <div className="text-6xl mb-4">🎮</div>
+                                        <div className="mb-4 text-color_icons"><GameControlerIcon className="w-16 h-16" /></div>
                                         <h3 className="text-xl font-bold text-color_text mb-2">{t('profile.noGamesYetTitle')}</h3>
                                         <p className="text-color_text_sec">
                                             {t('profile.noGamesYetText')}
@@ -524,12 +526,12 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                             <div className="flex-1">
                                 <div className="flex justify-center items-center min-h-[400px]">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
-                                        <div className="text-6xl mb-4">⚠️</div>
+                                        <div className="mb-4 text-color_error"><FiAlertTriangle className="w-16 h-16" /></div>
                                         <h3 className="text-xl font-bold text-color_text mb-2">{t('reviews.errorTitle')}</h3>
                                         <p className="text-color_text_sec mb-6">{t('error.profileLoad')}</p>
                                         <button
                                             onClick={handleRetry}
-                                            className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium focus:outline-none"
+                                            className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                                         >
                                             {t('error.retry')}
                                         </button>
@@ -550,7 +552,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                             ) : filteredGames.length === 0 ? (
                                 <div className="flex justify-center items-center min-h-[400px]">
                                     <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
-                                        <div className="text-6xl mb-4">🎮</div>
+                                        <div className="mb-4 text-color_icons"><GameControlerIcon className="w-16 h-16" /></div>
                                         <h3 className="text-xl font-bold text-color_text mb-2">{t('profile.noGamesFoundTitle')}</h3>
                                         <p className="text-color_text_sec mb-4">
                                             {searchTerm
@@ -570,7 +572,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                         {searchTerm && (
                                             <button
                                                 onClick={() => setSearchTerm("")}
-                                                className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium focus:outline-none"
+                                                className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                                             >
                                                 {t('search.clear')}
                                             </button>
@@ -628,7 +630,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                     <button
                                                         onClick={() => handlePageChange(currentPage - 1)}
                                                         disabled={currentPage === 1}
-                                                        className="px-4 py-2 bg-color_main text-color_text rounded-lg hover:bg-color_hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none"
+                                                        className="px-4 py-2 bg-color_main text-color_text rounded-lg hover:bg-color_hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                                                     >
                                                         {t('profile.previous')}
                                                     </button>
@@ -638,7 +640,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                     <button
                                                         onClick={() => handlePageChange(currentPage + 1)}
                                                         disabled={currentPage === totalPages}
-                                                        className="px-4 py-2 bg-color_main text-color_text rounded-lg hover:bg-color_hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none"
+                                                        className="px-4 py-2 bg-color_main text-color_text rounded-lg hover:bg-color_hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                                                     >
                                                         {t('profile.next')}
                                                     </button>

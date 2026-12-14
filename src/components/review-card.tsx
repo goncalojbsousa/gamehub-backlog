@@ -235,7 +235,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
 
   return (
     <>
-      <div id={`review-${review.id}`} className="group bg-color_sec rounded-xl p-4 sm:p-6 border border-border_detail shadow-lg hover:shadow-xl transition-all duration-200 hover:border-border_detail_sec">
+      <div id={`review-${review.id}`} className="group bg-color_sec rounded-xl p-4 sm:p-6 border border-border_detail shadow-lg hover:shadow-xl transition duration-200 hover:border-border_detail_sec">
         <div className="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
           <div className="flex-shrink-0">
             {(isPrivateReview && !canSeeRealName) ? (
@@ -256,7 +256,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
                   alt={displayName}
                   width={40}
                   height={40}
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-border_detail group-hover:ring-border_detail_sec transition-all duration-200 cursor-pointer hover:scale-105"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full ring-2 ring-border_detail group-hover:ring-border_detail_sec transition duration-200 cursor-pointer hover:scale-105"
                   draggable={false}
                 />
               </Link>
@@ -472,13 +472,13 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
             <div className="flex gap-3">
               <button
                 onClick={handleCancelDelete}
-                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
+                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200"
               >
                 {t('cancel')}
               </button>
               <button
                 onClick={handleConfirmDelete}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-200 font-semibold"
+                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition duration-200 font-semibold"
               >
                 {t('review.delete')}
               </button>
@@ -526,7 +526,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
             <div className="flex gap-3">
               <button
                 onClick={handleCancelReport}
-                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
+                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200"
                 disabled={isReporting}
               >
                 {reportSuccess ? t('review.close') : t('cancel')}
@@ -534,7 +534,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               <button
                 onClick={handleConfirmReport}
                 disabled={!reportReason.trim() || isReporting}
-                className="flex-1 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-all duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isReporting ? (
                   <div className="flex items-center justify-center gap-2">
@@ -598,7 +598,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
             <div className="flex gap-3">
               <button
                 onClick={handleCancelBan}
-                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
+                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200"
                 disabled={isBanning}
               >
                 {t('cancel')}
@@ -606,7 +606,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
               <button
                 onClick={handleConfirmBan}
                 disabled={!banReason.trim() || isBanning}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isBanning ? (
                   <div className="flex items-center justify-center gap-2">

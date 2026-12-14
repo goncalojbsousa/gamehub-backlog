@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { isGoogleImage } from "@/src/utils/imageUtils";
 import { useLanguage } from "@/src/context/languageContext";
+import { FaBan } from 'react-icons/fa';
 
 /**
  * Props interface for the BannedUserProfile component
@@ -122,7 +123,7 @@ export const BannedUserProfile: React.FC<BannedUserProfileProps> = ({
         <div className="container mx-auto px-4 lg:px-8 pb-16">
           <div className="max-w-2xl mx-auto text-center">
             <div className="bg-red-100 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-8 shadow-lg animate-slide-in-up">
-              <div className="text-5xl mb-4">🚫</div>
+              <div className="mb-4 text-color_error"><FaBan className="w-12 h-12" /></div>
               <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-2">{t('banned.title')}</h2>
               <p className="text-color_text_sec mb-4">
                 {t('banned.text')}

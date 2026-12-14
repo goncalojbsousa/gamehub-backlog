@@ -199,7 +199,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                         maxLength={100}
                         onFocus={handleInputFocus}
                         placeholder={t('nav.searchPlaceholder')}
-                        className="w-full p-3 pl-12 pr-4 sm:pr-20 rounded-xl bg-color_main border border-border_detail transition-all duration-200 focus:outline-none focus:border-input_detail focus:ring-2 focus:ring-color_accent/20 text-color_text placeholder-color_text_sec font-medium"
+                        className="w-full p-3 pl-12 pr-4 sm:pr-20 rounded-xl bg-color_main border border-border_detail transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail focus:ring-2 focus:ring-color_accent/20 text-color_text placeholder-color_text_sec font-medium"
                         style={{ outline: 'none' }}
                     />
                 </form>

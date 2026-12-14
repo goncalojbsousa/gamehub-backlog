@@ -348,3 +348,10 @@ body {
     scroll-behavior: auto !important;
   }
 }
+/* Skill: design-quality-scorecard — a11y Floor: keyboard focus is always
+   visible and themed. Component-level focus-visible styles win by
+   specificity; this covers everything else (UA default is unthemed). */
+:focus-visible {
+  outline: 2px solid var(--color_accent);
+  outline-offset: 2px;
+}

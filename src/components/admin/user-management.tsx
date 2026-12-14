@@ -229,7 +229,7 @@ export const UserManagement: React.FC = () => {
         {filteredUsers.map((user) => (
           <div
             key={user.id}
-            className={`p-4 rounded-lg border transition-all duration-200 ${
+            className={`p-4 rounded-lg border transition duration-200 ${
               user.isBanned
                 ? 'bg-red-50 border-red-200'
                 : 'bg-color_main border-border_detail hover:border-border_detail_sec'
@@ -345,14 +345,14 @@ export const UserManagement: React.FC = () => {
                   setSelectedUser(null);
                   setBanReason('');
                 }}
-                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition-all duration-200"
+                className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200"
               >
                 {t('cancel')}
               </button>
               <button
                 onClick={handleBanUser}
                 disabled={!banReason.trim() || isBanning}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isBanning ? t('adm.banning') : t('adm.banUser')}
               </button>
