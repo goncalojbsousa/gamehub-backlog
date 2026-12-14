@@ -177,3 +177,21 @@ card "So sánh giá / track price history" was replaced with **XP & Gia đình**
 remain (`meta.description`, roadmap 1.0.0, CheapShark deal links on game
 pages) were verified **true** — `src/services/cheapsharkServices/` exists.
 Honesty stays 20/20 after the sweep.
+
+### Round 50 — Intent-to-Game-Plan (`search.plan.*`) + i18n contract bump
+
+- **New feature** (charter §8.1): `/search` renders a 3-stage Game Plan when
+  the term parses as a goal/verse/family context (`src/lib/gamePlan.ts`,
+  deterministic client-side matcher — no network, no PII) and the navbar
+  dropdown offers the plan door for inputs ≥ 12 chars.
+- **i18n contract: 21 new keys × 12 = 808 keys × 12 = 9696 total**
+  (supersedes 787 × 12 = 9444; every key present in all 12 blocks, asserted
+  by the insert script and by `tsc`'s `Record<TranslationKey, string>`).
+- **Honesty:** the UI never says "AI" — it says suggestions run on-device
+  (`search.plan.privacy`), because v1 is a keyword matcher; stage reasons
+  describe what actually happened (match vs deterministic fallback
+  `isEmpty`). Intent unit test: 7/7 cases (title queries stay searches,
+  goals/verses become plans, deterministic replay).
+- **Mobile/Craft:** plan buttons ≥ 44 px, focus-visible rings, tokens only
+  (no new color classes), images lazy with fixed dimensions. Score stays
+  **99/100** (Floor 0; Craft nowrap ×6 still open).

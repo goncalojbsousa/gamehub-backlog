@@ -16,6 +16,8 @@ import { targetKey } from '@/src/lib/gameTarget';
 import Link from "next/link";
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { groupArcadeByCategory } from '@/src/lib/searchArcade';
+import { looksLikeIntent } from '@/src/lib/gamePlan';
+import { GamePlanPanel } from '@/src/components/search/game-plan-panel';
 
 interface SearchPageProps {
     term?: string;
@@ -209,6 +211,18 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                     </div>
                 </div>
             </div>
+
+            {/* ── Intent-to-Game-Plan (charter §8.1) ─────────────────────
+                Rendered only when the term reads as a goal, a verse or a
+                family context rather than a game title, so "candy crush"
+                never gets a plan and "bé7 tuổi sợ bảng cửu chương" always
+                does. Sits above both result sources on purpose: the plan is
+                the answer to a goal query, the shelves below are backups. */}
+            {term && looksLikeIntent(term) && (
+                <div className="container mx-auto px-4 lg:px-8 pt-4">
+                    <GamePlanPanel term={term} />
+                </div>
+            )}
 
             {/* Main Content */}
             <div className="relative z-10">

@@ -1261,6 +1261,48 @@ const vi = {
         "{count} game chơi ngay",
     "search.arcadeHeading":
         "Game chơi ngay ({count})",
+    "search.plan.heading":
+        "Lộ trình Chơi Cá nhân hóa",
+    "search.plan.forTerm":
+        "Dành cho: {term}",
+    "search.plan.stage1":
+        "Chặng 1 — Khởi động & Chạm Cảm hứng",
+    "search.plan.stage1Desc":
+        "5 phút · độ khó nhẹ, màn đầu dễ thắng để tự tin ngay",
+    "search.plan.stage2":
+        "Chặng 2 — Rèn luyện Cốt lõi",
+    "search.plan.stage2Desc":
+        "10 phút · game lồng đúng kỹ năng bạn cần rèn",
+    "search.plan.stage3":
+        "Chặng 3 — Thực hành & Gắn kết",
+    "search.plan.stage3Desc":
+        "5 phút · nhiệm vụ ấm áp, khép lại bằng Thẻ Highlight cho cả nhà",
+    "search.plan.stageMinutes":
+        "{minutes} phút",
+    "search.plan.start":
+        "Bắt đầu Chặng 1 ngay",
+    "search.plan.share":
+        "Chia sẻ lộ trình",
+    "search.plan.copied":
+        "Đã sao chép đường dẫn!",
+    "search.plan.familyTipTitle":
+        "Gợi ý bàn ăn:",
+    "search.plan.familyTip":
+        "Hỏi con: hôm nay con đã kiên nhẫn với thử thách nào trong game?",
+    "search.plan.empty":
+        "Chưa đủ dữ liệu để dựng lộ trình — thử mô tả mục tiêu cụ thể hơn nhé.",
+    "search.plan.badge":
+        "Tạo Game Plan từ mô tả này →",
+    "search.plan.verseCard":
+        "Thẻ Ánh Sáng · {ref}",
+    "search.plan.pick1":
+        "Vào chơi tức thì, màn đầu gần như luôn thắng",
+    "search.plan.pick2":
+        "Khớp đúng kỹ năng trong mô tả của bạn",
+    "search.plan.pick3":
+        "Ấm áp, sáng tạo — khép lại phiên chơi nhẹ nhàng",
+    "search.plan.privacy":
+        "Gợi ý chạy ngay trên thiết bị của bạn — không có dữ liệu nào rời khỏi điện thoại.",
     "search.igdbTitle":
         "Game trên IGDB",
     "game.unknownName":
@@ -2838,6 +2880,48 @@ const en: Catalogue = {
         "{count} instant-play games",
     "search.arcadeHeading":
         "Instant-play games ({count})",
+    "search.plan.heading":
+        "Personalized Game Plan",
+    "search.plan.forTerm":
+        "For: {term}",
+    "search.plan.stage1":
+        "Stage 1 — Warm-up & First Spark",
+    "search.plan.stage1Desc":
+        "5 min · easy start, the first screen is almost always winnable",
+    "search.plan.stage2":
+        "Stage 2 — Core Skills",
+    "search.plan.stage2Desc":
+        "10 min · games that embed the exact skills you target",
+    "search.plan.stage3":
+        "Stage 3 — Practice & Connection",
+    "search.plan.stage3Desc":
+        "5 min · a warm task, closing with a Highlight card for the family",
+    "search.plan.stageMinutes":
+        "{minutes} min",
+    "search.plan.start":
+        "Start Stage 1 now",
+    "search.plan.share":
+        "Share this plan",
+    "search.plan.copied":
+        "Link copied!",
+    "search.plan.familyTipTitle":
+        "Table tip:",
+    "search.plan.familyTip":
+        "Ask your child which challenge they stayed patient with in the game today.",
+    "search.plan.empty":
+        "Not enough signal to build a plan yet — try describing your goal more specifically.",
+    "search.plan.badge":
+        "Create a Game Plan from this description →",
+    "search.plan.verseCard":
+        "Light Card · {ref}",
+    "search.plan.pick1":
+        "Instant play, the first screen is almost always winnable",
+    "search.plan.pick2":
+        "Matches the exact skills in your description",
+    "search.plan.pick3":
+        "Warm and creative — a gentle close to the session",
+    "search.plan.privacy":
+        "Suggestions run on your device — no data leaves your phone.",
     "search.igdbTitle":
         "Games on IGDB",
     "game.unknownName":
@@ -4415,6 +4499,48 @@ const zh: Catalogue = {
         "{count} 款即玩小游戏",
     "search.arcadeHeading":
         "即玩小游戏（{count}）",
+    "search.plan.heading":
+        "个性化游戏计划",
+    "search.plan.forTerm":
+        "针对：{term}",
+    "search.plan.stage1":
+        "第 1 站 — 热身与初触灵感",
+    "search.plan.stage1Desc":
+        "5 分钟 · 轻松开局，首屏几乎必胜",
+    "search.plan.stage2":
+        "第 2 站 — 核心技能",
+    "search.plan.stage2Desc":
+        "10 分钟 · 精准嵌入你所需技能的游戏",
+    "search.plan.stage3":
+        "第 3 站 — 实践与连接",
+    "search.plan.stage3Desc":
+        "5 分钟 · 温暖的小任务，以全家共享的 Highlight 卡收尾",
+    "search.plan.stageMinutes":
+        "{minutes} 分钟",
+    "search.plan.start":
+        "立即开始第 1 站",
+    "search.plan.share":
+        "分享此计划",
+    "search.plan.copied":
+        "链接已复制！",
+    "search.plan.familyTipTitle":
+        "餐桌提示：",
+    "search.plan.familyTip":
+        "问问孩子今天在游戏中对哪个挑战保持了耐心。",
+    "search.plan.empty":
+        "信号不足，暂时无法生成计划 — 请更具体地描述你的目标。",
+    "search.plan.badge":
+        "用这段描述生成游戏计划 →",
+    "search.plan.verseCard":
+        "光之卡 · {ref}",
+    "search.plan.pick1":
+        "即点即玩，首屏几乎必胜",
+    "search.plan.pick2":
+        "精准匹配你描述中的技能",
+    "search.plan.pick3":
+        "温暖有创意 — 轻松收尾本次游玩",
+    "search.plan.privacy":
+        "建议在你的设备上运行 — 数据不会离开你的手机。",
     "search.igdbTitle":
         "IGDB 游戏",
     "game.unknownName":
@@ -5992,6 +6118,48 @@ const es: Catalogue = {
         "{count} juegos para jugar ya",
     "search.arcadeHeading":
         "Juegos para jugar ya ({count})",
+    "search.plan.heading":
+        "Plan de juego personalizado",
+    "search.plan.forTerm":
+        "Para: {term}",
+    "search.plan.stage1":
+        "Etapa 1 — Calentamiento y primera chispa",
+    "search.plan.stage1Desc":
+        "5 min · inicio fácil, la primera pantalla casi siempre se gana",
+    "search.plan.stage2":
+        "Etapa 2 — Habilidades clave",
+    "search.plan.stage2Desc":
+        "10 min · juegos que integran justo las habilidades que buscas",
+    "search.plan.stage3":
+        "Etapa 3 — Práctica y conexión",
+    "search.plan.stage3Desc":
+        "5 min · una tarea cálida, cerrando con una tarjeta Highlight para la familia",
+    "search.plan.stageMinutes":
+        "{minutes} min",
+    "search.plan.start":
+        "Empezar Etapa 1 ahora",
+    "search.plan.share":
+        "Compartir este plan",
+    "search.plan.copied":
+        "¡Enlace copiado!",
+    "search.plan.familyTipTitle":
+        "Consejo de mesa:",
+    "search.plan.familyTip":
+        "Pregunta a tu hijo con qué reto mantuvo la paciencia hoy en el juego.",
+    "search.plan.empty":
+        "Aún no hay suficiente señal para crear un plan — describe tu objetivo con más detalle.",
+    "search.plan.badge":
+        "Crear un Plan de juego con esta descripción →",
+    "search.plan.verseCard":
+        "Tarjeta de Luz · {ref}",
+    "search.plan.pick1":
+        "Juego instantáneo, la primera pantalla casi siempre se gana",
+    "search.plan.pick2":
+        "Coincide con las habilidades de tu descripción",
+    "search.plan.pick3":
+        "Cálido y creativo — un cierre suave de la sesión",
+    "search.plan.privacy":
+        "Las sugerencias se ejecutan en tu dispositivo — ningún dato sale de tu teléfono.",
     "search.igdbTitle":
         "Juegos de IGDB",
     "game.unknownName":
@@ -7569,6 +7737,48 @@ const hi: Catalogue = {
         "{count} तुरंत खेलने वाले गेम",
     "search.arcadeHeading":
         "तुरंत खेलें ({count})",
+    "search.plan.heading":
+        "व्यक्तिगत गेम प्लान",
+    "search.plan.forTerm":
+        "के लिए: {term}",
+    "search.plan.stage1":
+        "चरण 1 — वार्म-अप और पहली चिंगारी",
+    "search.plan.stage1Desc":
+        "5 मिनट · आसान शुरुआत, पहली स्क्रीन लगभग हमेशा जीतने योग्य",
+    "search.plan.stage2":
+        "चरण 2 — मुख्य कौशल",
+    "search.plan.stage2Desc":
+        "10 मिनट · ऐसे गेम जो ठीक वही कौशल सिखाते हैं जिनकी आपको ज़रूरत है",
+    "search.plan.stage3":
+        "चरण 3 — अभ्यास और जुड़ाव",
+    "search.plan.stage3Desc":
+        "5 मिनट · गर्मजोशी भरा काम, परिवार के लिए हाइलाइट कार्ड के साथ समापन",
+    "search.plan.stageMinutes":
+        "{minutes} मिनट",
+    "search.plan.start":
+        "अभी चरण 1 शुरू करें",
+    "search.plan.share":
+        "यह प्लान साझा करें",
+    "search.plan.copied":
+        "लिंक कॉपी हो गया!",
+    "search.plan.familyTipTitle":
+        "डाइनिंग टिप:",
+    "search.plan.familyTip":
+        "बच्चे से पूछें कि आज खेल में किस चुनौती में उसने धैर्य बनाए रखा।",
+    "search.plan.empty":
+        "अभी प्लान बनाने के लिए पर्याप्त संकेत नहीं — अपना लक्ष्य और विस्तार से बताएं।",
+    "search.plan.badge":
+        "इस विवरण से गेम प्लान बनाएं →",
+    "search.plan.verseCard":
+        "लाइट कार्ड · {ref}",
+    "search.plan.pick1":
+        "तुरंत खेलें, पहली स्क्रीन लगभग हमेशा जीतने योग्य",
+    "search.plan.pick2":
+        "आपके विवरण के कौशलों से मेल",
+    "search.plan.pick3":
+        "गर्मजोशी और रचनात्मक — सत्र का सहज अंत",
+    "search.plan.privacy":
+        "सुझाव आपके डिवाइस पर ही चलते हैं — कोई डेटा फ़ोन से बाहर नहीं जाता।",
     "search.igdbTitle":
         "IGDB के गेम",
     "game.unknownName":
@@ -9146,6 +9356,48 @@ const ar: Catalogue = {
         "{count} لعبة للعب فورًا",
     "search.arcadeHeading":
         "ألعاب للعب فورًا ({count})",
+    "search.plan.heading":
+        "خطة اللعب المخصصة",
+    "search.plan.forTerm":
+        "لـ: {term}",
+    "search.plan.stage1":
+        "المرحلة 1 — الإحماء والشعلة الأولى",
+    "search.plan.stage1Desc":
+        "5 دقائق · بداية سهلة، الشاشة الأولى قابلة للفوز تقريبًا دائمًا",
+    "search.plan.stage2":
+        "المرحلة 2 — المهارات الأساسية",
+    "search.plan.stage2Desc":
+        "10 دقائق · ألعاب تدمج بالضبط المهارات التي تستهدفها",
+    "search.plan.stage3":
+        "المرحلة 3 — التطبيق والتواصل",
+    "search.plan.stage3Desc":
+        "5 دقائق · مهمة دافئة تنتهي ببطاقة Highlight للعائلة",
+    "search.plan.stageMinutes":
+        "{minutes} دقائق",
+    "search.plan.start":
+        "ابدأ المرحلة 1 الآن",
+    "search.plan.share":
+        "مشاركة هذه الخطة",
+    "search.plan.copied":
+        "تم نسخ الرابط!",
+    "search.plan.familyTipTitle":
+        "نصيحة المائدة:",
+    "search.plan.familyTip":
+        "اسأل طفلك أي تحدٍّ حافظ فيه على الصبر اليوم في اللعبة.",
+    "search.plan.empty":
+        "لا توجد إشارة كافية لبناء خطة بعد — صف هدفك بوضوح أكبر.",
+    "search.plan.badge":
+        "إنشاء خطة لعب من هذا الوصف →",
+    "search.plan.verseCard":
+        "بطاقة النور · {ref}",
+    "search.plan.pick1":
+        "لعب فوري، الشاشة الأولى قابلة للفوز تقريبًا دائمًا",
+    "search.plan.pick2":
+        "يطابق المهارات المذكورة في وصفك",
+    "search.plan.pick3":
+        "دافئ وإبداعي — خاتمة هادئة للجلسة",
+    "search.plan.privacy":
+        "تعمل الاقتراحات على جهازك — لا تغادر أي بيانات هاتفك.",
     "search.igdbTitle":
         "ألعاب IGDB",
     "game.unknownName":
@@ -10723,6 +10975,48 @@ const fr: Catalogue = {
         "{count} jeux jouables tout de suite",
     "search.arcadeHeading":
         "Jeux jouables tout de suite ({count})",
+    "search.plan.heading":
+        "Plan de jeu personnalisé",
+    "search.plan.forTerm":
+        "Pour : {term}",
+    "search.plan.stage1":
+        "Étape 1 — Échauffement & première étincelle",
+    "search.plan.stage1Desc":
+        "5 min · début facile, le premier écran se gagne presque toujours",
+    "search.plan.stage2":
+        "Étape 2 — Compétences clés",
+    "search.plan.stage2Desc":
+        "10 min · des jeux qui intègrent exactement les compétences visées",
+    "search.plan.stage3":
+        "Étape 3 — Pratique & lien",
+    "search.plan.stage3Desc":
+        "5 min · une tâche chaleureuse, close par une carte Highlight pour la famille",
+    "search.plan.stageMinutes":
+        "{minutes} min",
+    "search.plan.start":
+        "Démarrer l'étape 1 maintenant",
+    "search.plan.share":
+        "Partager ce plan",
+    "search.plan.copied":
+        "Lien copié !",
+    "search.plan.familyTipTitle":
+        "Conseil de table :",
+    "search.plan.familyTip":
+        "Demandez à votre enfant avec quel défi il est resté patient dans le jeu aujourd'hui.",
+    "search.plan.empty":
+        "Pas encore assez de signal pour bâtir un plan — décrivez votre objectif plus précisément.",
+    "search.plan.badge":
+        "Créer un plan de jeu à partir de cette description →",
+    "search.plan.verseCard":
+        "Carte de Lumière · {ref}",
+    "search.plan.pick1":
+        "Jeu instantané, le premier écran se gagne presque toujours",
+    "search.plan.pick2":
+        "Correspond aux compétences de votre description",
+    "search.plan.pick3":
+        "Chaleureux et créatif — une fin de session en douceur",
+    "search.plan.privacy":
+        "Les suggestions s'exécutent sur votre appareil — aucune donnée ne quitte votre téléphone.",
     "search.igdbTitle":
         "Jeux sur IGDB",
     "game.unknownName":
@@ -12300,6 +12594,48 @@ const pt: Catalogue = {
         "{count} jogos para jogar já",
     "search.arcadeHeading":
         "Jogos para jogar já ({count})",
+    "search.plan.heading":
+        "Plano de jogo personalizado",
+    "search.plan.forTerm":
+        "Para: {term}",
+    "search.plan.stage1":
+        "Etapa 1 — Aquecimento e primeira faísca",
+    "search.plan.stage1Desc":
+        "5 min · início fácil, a primeira tela quase sempre se vence",
+    "search.plan.stage2":
+        "Etapa 2 — Habilidades essenciais",
+    "search.plan.stage2Desc":
+        "10 min · jogos que incorporam exatamente as habilidades alvo",
+    "search.plan.stage3":
+        "Etapa 3 — Prática e conexão",
+    "search.plan.stage3Desc":
+        "5 min · uma tarefa acolhedora, fechando com um cartão Highlight para a família",
+    "search.plan.stageMinutes":
+        "{minutes} min",
+    "search.plan.start":
+        "Começar Etapa 1 agora",
+    "search.plan.share":
+        "Compartilhar este plano",
+    "search.plan.copied":
+        "Link copiado!",
+    "search.plan.familyTipTitle":
+        "Dica de mesa:",
+    "search.plan.familyTip":
+        "Pergunte ao seu filho com qual desafio ele manteve a paciência hoje no jogo.",
+    "search.plan.empty":
+        "Ainda não há sinal suficiente para montar um plano — descreva seu objetivo com mais detalhe.",
+    "search.plan.badge":
+        "Criar um Plano de jogo com esta descrição →",
+    "search.plan.verseCard":
+        "Cartão de Luz · {ref}",
+    "search.plan.pick1":
+        "Jogo instantâneo, a primeira tela quase sempre se vence",
+    "search.plan.pick2":
+        "Corresponde às habilidades da sua descrição",
+    "search.plan.pick3":
+        "Acolhedor e criativo — um fim de sessão suave",
+    "search.plan.privacy":
+        "As sugestões rodam no seu dispositivo — nenhum dado sai do seu telefone.",
     "search.igdbTitle":
         "Jogos da IGDB",
     "game.unknownName":
@@ -13877,6 +14213,48 @@ const ru: Catalogue = {
         "{count} игр для игры сразу",
     "search.arcadeHeading":
         "Игры для игры сразу ({count})",
+    "search.plan.heading":
+        "Персональный план игры",
+    "search.plan.forTerm":
+        "Для: {term}",
+    "search.plan.stage1":
+        "Этап 1 — Разминка и первая искра",
+    "search.plan.stage1Desc":
+        "5 мин · лёгкое начало, первый экран почти всегда выигрывается",
+    "search.plan.stage2":
+        "Этап 2 — Основные навыки",
+    "search.plan.stage2Desc":
+        "10 мин · игры, развивающие именно нужные навыки",
+    "search.plan.stage3":
+        "Этап 3 — Практика и связь",
+    "search.plan.stage3Desc":
+        "5 мин · тёплое задание, завершение — карточка Highlight для семьи",
+    "search.plan.stageMinutes":
+        "{minutes} мин",
+    "search.plan.start":
+        "Начать этап 1 сейчас",
+    "search.plan.share":
+        "Поделиться планом",
+    "search.plan.copied":
+        "Ссылка скопирована!",
+    "search.plan.familyTipTitle":
+        "Совет за столом:",
+    "search.plan.familyTip":
+        "Спросите ребёнка, с каким вызовом он сегодня сохранял терпение в игре.",
+    "search.plan.empty":
+        "Пока недостаточно данных для плана — опишите цель подробнее.",
+    "search.plan.badge":
+        "Создать план игры из описания →",
+    "search.plan.verseCard":
+        "Карточка Света · {ref}",
+    "search.plan.pick1":
+        "Мгновенный старт, первый экран почти всегда выигрывается",
+    "search.plan.pick2":
+        "Соответствует навыкам из вашего описания",
+    "search.plan.pick3":
+        "Тепло и творчество — мягкое завершение сессии",
+    "search.plan.privacy":
+        "Подсказки работают на вашем устройстве — данные не покидают телефон.",
     "search.igdbTitle":
         "Игры IGDB",
     "game.unknownName":
@@ -15454,6 +15832,48 @@ const ja: Catalogue = {
         "すぐ遊べるゲーム {count} 本",
     "search.arcadeHeading":
         "すぐ遊べるゲーム（{count}）",
+    "search.plan.heading":
+        "パーソナルゲームプラン",
+    "search.plan.forTerm":
+        "対象: {term}",
+    "search.plan.stage1":
+        "ステージ1 — ウォームアップと最初のきっかけ",
+    "search.plan.stage1Desc":
+        "5分 · やさしい開始、初スクリーンはほぼ必ず勝てる",
+    "search.plan.stage2":
+        "ステージ2 — コアスキル",
+    "search.plan.stage2Desc":
+        "10分 · 目標のスキルをそのまま組み込んだゲーム",
+    "search.plan.stage3":
+        "ステージ3 — 実践とつながり",
+    "search.plan.stage3Desc":
+        "5分 · あたたかい課題で、家族のハイライトカード締めくくり",
+    "search.plan.stageMinutes":
+        "{minutes}分",
+    "search.plan.start":
+        "ステージ1を今すぐ始める",
+    "search.plan.share":
+        "このプランを共有",
+    "search.plan.copied":
+        "リンクをコピーしました！",
+    "search.plan.familyTipTitle":
+        "食卓のヒント:",
+    "search.plan.familyTip":
+        "今日どの課題に耐えたか、子さんに聞いてみてください。",
+    "search.plan.empty":
+        "まだプランを組める材料が不足 — 目標をもう少し具体的に。",
+    "search.plan.badge":
+        "この説明からゲームプランを作る →",
+    "search.plan.verseCard":
+        "ライトカード · {ref}",
+    "search.plan.pick1":
+        "すぐ遊べる、初スクリーンはほぼ必ず勝てる",
+    "search.plan.pick2":
+        "あなたの説明のスキルに一致",
+    "search.plan.pick3":
+        "温かく創造的に — 遊びをやさしく締めくくる",
+    "search.plan.privacy":
+        "提案は端末内で動作 — データは電話から出ません。",
     "search.igdbTitle":
         "IGDB のゲーム",
     "game.unknownName":
@@ -17031,6 +17451,48 @@ const ko: Catalogue = {
         "바로 플레이 게임 {count}개",
     "search.arcadeHeading":
         "바로 플레이 게임 ({count})",
+    "search.plan.heading":
+        "맞춤형 게임 플랜",
+    "search.plan.forTerm":
+        "대상: {term}",
+    "search.plan.stage1":
+        "스테이지 1 — 워밍업과 첫 영감",
+    "search.plan.stage1Desc":
+        "5분 · 쉬운 시작, 첫 화면은 거의 항상 이길 수 있어요",
+    "search.plan.stage2":
+        "스테이지 2 — 핵심 기술",
+    "search.plan.stage2Desc":
+        "10분 · 필요한 기술을 그대로 담은 게임",
+    "search.plan.stage3":
+        "스테이지 3 — 실천과 유대",
+    "search.plan.stage3Desc":
+        "5분 · 따뜻한 미션을 가족 하이라이트 카드로 마무리",
+    "search.plan.stageMinutes":
+        "{minutes}분",
+    "search.plan.start":
+        "스테이지 1 지금 시작",
+    "search.plan.share":
+        "이 플랜 공유",
+    "search.plan.copied":
+        "링크가 복사됐어요!",
+    "search.plan.familyTipTitle":
+        "식탁 팁:",
+    "search.plan.familyTip":
+        "오늘 게임에서 어떤 도전에 끈기를냈는지 물어보세요.",
+    "search.plan.empty":
+        "플랜을 만들 신호가 부족해요 — 목표를 더 구체적으로 적어주세요.",
+    "search.plan.badge":
+        "이 설명으로 게임 플랜 만들기 →",
+    "search.plan.verseCard":
+        "빛의 카드 · {ref}",
+    "search.plan.pick1":
+        "바로 플레이, 첫 화면은 거의 항상 이길 수 있어요",
+    "search.plan.pick2":
+        "설명한 기술에 딱 맞아요",
+    "search.plan.pick3":
+        "따뜻하고 창의적으로 — 세션을 부드럽게 마무리",
+    "search.plan.privacy":
+        "제안은 기기에서 실행돼요 — 데이터는 휴대폰을 떠나지 않아요.",
     "search.igdbTitle":
         "IGDB 게임",
     "game.unknownName":
@@ -18608,6 +19070,48 @@ const it: Catalogue = {
         "{count} giochi da giocare subito",
     "search.arcadeHeading":
         "Giochi da giocare subito ({count})",
+    "search.plan.heading":
+        "Piano di gioco personalizzato",
+    "search.plan.forTerm":
+        "Per: {term}",
+    "search.plan.stage1":
+        "Fase 1 — Riscaldamento & prima scintilla",
+    "search.plan.stage1Desc":
+        "5 min · inizio facile, il primo schermo si vince quasi sempre",
+    "search.plan.stage2":
+        "Fase 2 — Competenze chiave",
+    "search.plan.stage2Desc":
+        "10 min · giochi che integrano esattamente le skills cercate",
+    "search.plan.stage3":
+        "Fase 3 — Pratica & connessione",
+    "search.plan.stage3Desc":
+        "5 min · un’attività calda, chiusa con una card Highlight per la famiglia",
+    "search.plan.stageMinutes":
+        "{minutes} min",
+    "search.plan.start":
+        "Inizia Fase 1 ora",
+    "search.plan.share":
+        "Condividi questo piano",
+    "search.plan.copied":
+        "Link copiato!",
+    "search.plan.familyTipTitle":
+        "Consiglio a tavola:",
+    "search.plan.familyTip":
+        "Chiedi a tuo figlio con quale sfido ha mantenuto la pacienza oggi nel gioco.",
+    "search.plan.empty":
+        "Segnali insufficienti per costruire un piano — descrivi l’obiettivo con più dettaglio.",
+    "search.plan.badge":
+        "Crea un piano di gioco da questa descrizione →",
+    "search.plan.verseCard":
+        "Card di Luce · {ref}",
+    "search.plan.pick1":
+        "Gioco istantaneo, il primo schermo si vince quasi sempre",
+    "search.plan.pick2":
+        "Corrisponde alle skill della tua descrizione",
+    "search.plan.pick3":
+        "Caldo e creativo — una chiusura dolce della sessione",
+    "search.plan.privacy":
+        "I suggerimenti girano sul tuo dispositivo — nessun dato lascia il telefono.",
     "search.igdbTitle":
         "Giochi su IGDB",
     "game.unknownName":
