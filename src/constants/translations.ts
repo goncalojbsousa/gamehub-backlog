@@ -67,6 +67,10 @@ const vi = {
         "Trang chủ",
     "nav.search":
         "Tìm kiếm",
+    "nav.openSearch":
+        "Mở tìm kiếm",
+    "nav.closeSearch":
+        "Đóng tìm kiếm",
     "nav.menu":
         "Menu",
     "nav.searchPlaceholder":
@@ -195,8 +199,8 @@ const vi = {
         "Tìm",
     "search.resultsFor":
         "{count} kết quả cho “{term}”",
-    "search.noResultsFor":
-        "Không có kết quả cho “{term}”",
+    "search.searchingFor":
+        "Vẫn đang tìm kết quả cho “{term}”",
     "search.filtersActive":
         "{count} bộ lọc đang bật",
     "search.filters":
@@ -1446,6 +1450,10 @@ const en: Catalogue = {
         "Home",
     "nav.search":
         "Search",
+    "nav.openSearch":
+        "Open search",
+    "nav.closeSearch":
+        "Close search",
     "nav.menu":
         "Menu",
     "nav.searchPlaceholder":
@@ -1574,8 +1582,8 @@ const en: Catalogue = {
         "Search",
     "search.resultsFor":
         "{count} results for “{term}”",
-    "search.noResultsFor":
-        "No results for “{term}”",
+    "search.searchingFor":
+        "Still looking for results for “{term}”",
     "search.filtersActive":
         "{count} filters active",
     "search.filters":
@@ -2825,6 +2833,10 @@ const zh: Catalogue = {
         "首页",
     "nav.search":
         "搜索",
+    "nav.openSearch":
+        "打开搜索",
+    "nav.closeSearch":
+        "关闭搜索",
     "nav.menu":
         "菜单",
     "nav.searchPlaceholder":
@@ -2953,8 +2965,8 @@ const zh: Catalogue = {
         "搜索",
     "search.resultsFor":
         "“{term}”共有 {count} 个结果",
-    "search.noResultsFor":
-        "“{term}”没有结果",
+    "search.searchingFor":
+        "仍在查找“{term}”的结果",
     "search.filtersActive":
         "已启用 {count} 个筛选条件",
     "search.filters":
@@ -4204,6 +4216,10 @@ const es: Catalogue = {
         "Inicio",
     "nav.search":
         "Buscar",
+    "nav.openSearch":
+        "Abrir búsqueda",
+    "nav.closeSearch":
+        "Cerrar búsqueda",
     "nav.menu":
         "Menú",
     "nav.searchPlaceholder":
@@ -4332,8 +4348,8 @@ const es: Catalogue = {
         "Buscar",
     "search.resultsFor":
         "{count} resultados para “{term}”",
-    "search.noResultsFor":
-        "Sin resultados para “{term}”",
+    "search.searchingFor":
+        "Aún buscando resultados para “{term}”",
     "search.filtersActive":
         "{count} filtros activos",
     "search.filters":
@@ -5583,6 +5599,10 @@ const hi: Catalogue = {
         "होम",
     "nav.search":
         "खोजें",
+    "nav.openSearch":
+        "खोज खोलें",
+    "nav.closeSearch":
+        "खोज बंद करें",
     "nav.menu":
         "मेन्यू",
     "nav.searchPlaceholder":
@@ -5711,8 +5731,8 @@ const hi: Catalogue = {
         "खोजें",
     "search.resultsFor":
         "“{term}” के लिए {count} परिणाम",
-    "search.noResultsFor":
-        "“{term}” के लिए कोई परिणाम नहीं",
+    "search.searchingFor":
+        "“{term}” के लिए अभी भी परिणाम खोजे जा रहे हैं",
     "search.filtersActive":
         "{count} फ़िल्टर सक्रिय",
     "search.filters":
@@ -6962,6 +6982,10 @@ const ar: Catalogue = {
         "الرئيسية",
     "nav.search":
         "بحث",
+    "nav.openSearch":
+        "فتح البحث",
+    "nav.closeSearch":
+        "إغلاق البحث",
     "nav.menu":
         "القائمة",
     "nav.searchPlaceholder":
@@ -7090,8 +7114,8 @@ const ar: Catalogue = {
         "بحث",
     "search.resultsFor":
         "{count} نتيجة عن ”{term}“",
-    "search.noResultsFor":
-        "لا نتائج عن ”{term}“",
+    "search.searchingFor":
+        "لا يزال البحث جارياً عن ”{term}“",
     "search.filtersActive":
         "{count} عامل تصفية نشط",
     "search.filters":
@@ -8341,6 +8365,10 @@ const fr: Catalogue = {
         "Accueil",
     "nav.search":
         "Rechercher",
+    "nav.openSearch":
+        "Ouvrir la recherche",
+    "nav.closeSearch":
+        "Fermer la recherche",
     "nav.menu":
         "Menu",
     "nav.searchPlaceholder":
@@ -8469,8 +8497,8 @@ const fr: Catalogue = {
         "Rechercher",
     "search.resultsFor":
         "{count} résultats pour « {term} »",
-    "search.noResultsFor":
-        "Aucun résultat pour « {term} »",
+    "search.searchingFor":
+        "Recherche toujours en cours pour « {term} »",
     "search.filtersActive":
         "{count} filtres actifs",
     "search.filters":
@@ -9720,6 +9748,10 @@ const pt: Catalogue = {
         "Início",
     "nav.search":
         "Pesquisar",
+    "nav.openSearch":
+        "Abrir busca",
+    "nav.closeSearch":
+        "Fechar busca",
     "nav.menu":
         "Menu",
     "nav.searchPlaceholder":
@@ -9848,8 +9880,8 @@ const pt: Catalogue = {
         "Pesquisar",
     "search.resultsFor":
         "{count} resultados para “{term}”",
-    "search.noResultsFor":
-        "Nenhum resultado para “{term}”",
+    "search.searchingFor":
+        "Ainda buscando resultados para “{term}”",
     "search.filtersActive":
         "{count} filtros ativos",
     "search.filters":
@@ -11099,6 +11131,10 @@ const ru: Catalogue = {
         "Главная",
     "nav.search":
         "Поиск",
+    "nav.openSearch":
+        "Открыть поиск",
+    "nav.closeSearch":
+        "Закрыть поиск",
     "nav.menu":
         "Меню",
     "nav.searchPlaceholder":
@@ -11227,8 +11263,8 @@ const ru: Catalogue = {
         "Найти",
     "search.resultsFor":
         "{count} результатов по запросу «{term}»",
-    "search.noResultsFor":
-        "Ничего не найдено по запросу «{term}»",
+    "search.searchingFor":
+        "Всё ещё ищем результаты по запросу «{term}»",
     "search.filtersActive":
         "Активных фильтров: {count}",
     "search.filters":
@@ -12478,6 +12514,10 @@ const ja: Catalogue = {
         "ホーム",
     "nav.search":
         "検索",
+    "nav.openSearch":
+        "検索を開く",
+    "nav.closeSearch":
+        "検索を閉じる",
     "nav.menu":
         "メニュー",
     "nav.searchPlaceholder":
@@ -12606,8 +12646,8 @@ const ja: Catalogue = {
         "検索",
     "search.resultsFor":
         "「{term}」の検索結果：{count} 件",
-    "search.noResultsFor":
-        "「{term}」の結果はありません",
+    "search.searchingFor":
+        "「{term}」の結果をまだ検索中です",
     "search.filtersActive":
         "{count} 件のフィルターが有効",
     "search.filters":
@@ -13857,6 +13897,10 @@ const ko: Catalogue = {
         "홈",
     "nav.search":
         "검색",
+    "nav.openSearch":
+        "검색 열기",
+    "nav.closeSearch":
+        "검색 닫기",
     "nav.menu":
         "메뉴",
     "nav.searchPlaceholder":
@@ -13985,8 +14029,8 @@ const ko: Catalogue = {
         "검색",
     "search.resultsFor":
         "“{term}” 검색 결과 {count}개",
-    "search.noResultsFor":
-        "“{term}”에 대한 결과 없음",
+    "search.searchingFor":
+        "“{term}”에 대한 결과를 계속 찾는 중입니다",
     "search.filtersActive":
         "활성 필터 {count}개",
     "search.filters":
@@ -15236,6 +15280,10 @@ const it: Catalogue = {
         "Home",
     "nav.search":
         "Cerca",
+    "nav.openSearch":
+        "Apri ricerca",
+    "nav.closeSearch":
+        "Chiudi ricerca",
     "nav.menu":
         "Menu",
     "nav.searchPlaceholder":
@@ -15364,8 +15412,8 @@ const it: Catalogue = {
         "Cerca",
     "search.resultsFor":
         "{count} risultati per “{term}”",
-    "search.noResultsFor":
-        "Nessun risultato per “{term}”",
+    "search.searchingFor":
+        "Sto ancora cercando risultati per “{term}”",
     "search.filtersActive":
         "{count} filtri attivi",
     "search.filters":

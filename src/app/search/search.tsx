@@ -85,7 +85,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
     };
 
     return (
-        <main className="transition-colors duration-200 pt-24 relative min-h-screen bg-background" style={mainStyle}>
+        <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
             <Navbar />
 
             {/* Hero Section with Search */}
@@ -94,7 +94,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                 <div className="relative z-10">
                     <div className="container mx-auto px-4 lg:px-8 py-8">
                         {/* Search Header */}
-                        <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail relative overflow-hidden mb-8">
+                        <div className="bg-color_sec rounded-xl p-5 shadow-lg border border-border_detail relative overflow-hidden mb-8 sm:p-8">
                             {/* Background Image Overlay */}
                             {games && games.length > 0 && (
                                 <div className="absolute top-0 right-0 w-1/3 h-full opacity-10">
@@ -109,7 +109,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                             
                             {/* Content */}
                             <div className="relative z-10">
-                                <h1 className="text-3xl lg:text-4xl font-bold text-color_text mb-6">
+                                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-color_text mb-6">
                                     {t('search.title')}
                                 </h1>
                                 
@@ -127,7 +127,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                     </div>
                                     <button 
                                         type="submit" 
-                                        className="px-8 py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                                        className="w-full px-8 py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 sm:w-auto"
                                     >
                                         {t('search.button')}
                                     </button>
@@ -142,19 +142,23 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
 
                                 {/* Search Results Summary */}
                                 {term && (
-                                    <div className="mt-4 flex items-center justify-between">
+                                    <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                         <div className="flex items-center gap-2">
                                             <span className="text-color_text_sec text-sm">
                                                 {/* The count is the sum of what the page actually
                                                     shows: arcade hits plus IGDB hits. Reporting only
                                                     the IGDB number would have said "no results" above a
                                                     block of visible ones. */}
+                                                {/* Same wording as the navbar dropdown: a
+                                                    server-rendered page cannot know that a title
+                                                    does not exist anywhere, and this line used to
+                                                    state exactly that. */}
                                                 {((games?.length ?? 0) + arcadeGames.length) > 0 ? (
                                                     <>
                                                         {t('search.resultsFor', { count: (games?.length ?? 0) + arcadeGames.length, term })}
                                                     </>
                                                 ) : (
-                                                    <>{t('search.noResultsFor', { term })}</>
+                                                    <>{t('search.searchingFor', { term })}</>
                                                 )}
                                             </span>
                                         </div>
@@ -250,7 +254,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                 visitor recognises these as the same games as /play. */}
                             {arcadeGroups.length > 0 && (
                                 <section className="mb-10 animate-slide-in-up" aria-labelledby="search-arcade-title">
-                                    <div className="rounded-xl border border-border_detail bg-color_sec p-6 shadow-lg">
+                                    <div className="rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6">
                                         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                                             <h2 id="search-arcade-title" className="text-xl font-bold text-color_text">
                                                 {t('search.arcadeTitle')}
@@ -268,7 +272,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                                 <h3 className="mb-2 text-base font-semibold text-color_text">
                                                     {categoryLabel(group.category, t, locale)}
                                                 </h3>
-                                                <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                                                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
                                                     {group.games.map((game) => (
                                                         <li key={game.id}>
                                                             <Link
@@ -305,7 +309,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                     {arcadeGroups.length > 0 && (
                                         <h2 className="mb-4 text-xl font-bold text-color_text">{t('search.igdbTitle')}</h2>
                                     )}
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
+                                    <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                                         {games.map(game => {
                                             const statusKey = targetKey({ source: 'IGDB', gameId: game.id });
                                             const userGameStatus = gameStatuses[statusKey] ? { status: gameStatuses[statusKey] } : null;
@@ -320,8 +324,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                     </div>
                                 </div>
                             ) : term && arcadeGroups.length === 0 ? (
-                                <div className="flex flex-col items-center justify-center py-16 animate-slide-in-up">
-                                    <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
+                                <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up sm:py-16">
+                                    <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
                                         <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
                                         <h3 className="text-xl font-bold text-color_text mb-2">{t('search.noGamesTitle')}</h3>
                                         <p className="text-color_text_sec mb-4">
@@ -339,8 +343,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                     </div>
                                 </div>
                             ) : (
-                                <div className="flex flex-col items-center justify-center py-16 animate-slide-in-up">
-                                    <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail text-center max-w-md">
+                                <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up sm:py-16">
+                                    <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
                                         <SearchIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
                                         <h3 className="text-xl font-bold text-color_text mb-2">{t('search.startTitle')}</h3>
                                         <p className="text-color_text_sec">

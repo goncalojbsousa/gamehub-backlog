@@ -237,7 +237,7 @@ export default function ProfileSettings() {
 
   if (status === 'loading') {
     return (
-      <main className="transition-colors duration-200 pt-24 relative min-h-screen bg-background">
+      <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background">
         <Navbar />
         <div className="container mx-auto px-4 lg:px-8 py-8">
           <div className="flex justify-center items-center min-h-[400px]">
@@ -270,7 +270,7 @@ export default function ProfileSettings() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="transition-colors duration-200 pt-24 relative flex-1 bg-background" style={mainStyle}>
+      <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative flex-1 bg-background" style={mainStyle}>
         <Navbar />
         
         <div className="relative z-10 flex-1">

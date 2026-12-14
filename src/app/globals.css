@@ -131,6 +131,32 @@
   background: var(--color_text_sec);
 }
 
+/* Thin scrollbar for compact panels (navbar search results, language menu).
+   The global 8px thumb reads as a heavy bar inside a 300px dropdown, and on
+   touch it visually competes with the rows themselves. */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border_detail) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border_detail);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color_text_sec);
+}
+
 /* Hide scrollbar for screenshot viewer */
 .scrollbar-hide {
   -ms-overflow-style: none;  /* Internet Explorer 10+ */
