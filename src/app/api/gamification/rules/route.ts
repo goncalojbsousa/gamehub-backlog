@@ -3,6 +3,8 @@ import {
     EVENT_RULES,
     MAX_HP,
     HP_REGEN_MINUTES,
+    HP_IDLE_DECAY_PER_DAY,
+    ABANDON_MIN_DWELL_SECONDS,
     THINKING_CATEGORIES,
     PARTICIPATION_POINTS_PER_GAME_DAY,
     PARTICIPATION_DAILY_CAP,
@@ -24,6 +26,10 @@ export async function GET() {
         hp: {
             max: MAX_HP,
             regenMinutes: HP_REGEN_MINUTES,
+            idleDecayPerDay: HP_IDLE_DECAY_PER_DAY,
+            abandonMinDwellSeconds: ABANDON_MIN_DWELL_SECONDS,
+            floor: 0,
+            blocksLibraryUse: false,
         },
         level: {
             formula: 'floor(sqrt(totalXp / 25)) + 1',

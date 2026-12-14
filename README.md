@@ -39,6 +39,7 @@ Game9K is a comprehensive game tracking platform designed to help you manage you
   - **Paused**: Games you've set aside for now
   (Stored values stay `Played` / `Playing` / `Dropped` / `Plan to play`; only the display labels changed.)
 - **Review System:** Rate games from 1-5 stars and write detailed reviews to share your thoughts.
+- **XP/HP & family corner (opt-in):** server-awarded XP and hearts for starting, completing and reviewing games (plus a small reward for thinking games in the arcade), a level curve, streaks, and an opt-in parent view with one-use invite codes. No public leaderboards; HP never blocks using the list.
 - **User Profiles:** Customize your public profile with a biography and privacy settings. Choose what information to share with others.
 - **Administration Dashboard:** Comprehensive tools for moderators to manage the platform.
 - **Modern UI/UX:** Enjoy a clean, responsive design with light and dark mode support.

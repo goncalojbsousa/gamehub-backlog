@@ -48,6 +48,7 @@ interface MeSnapshot {
 interface RuleRow {
   type: string;
   xp: number;
+  hpDelta: number;
   description: string;
   dailyCap: number | null;
 }
@@ -108,6 +109,7 @@ const EVENT_KEYS: Record<string, string> = {
   GAME_COMPLETED: 'gamif.event.GAME_COMPLETED',
   REVIEW_CREATED: 'gamif.event.REVIEW_CREATED',
   THINKING_GAME_PLAYED: 'gamif.event.THINKING_GAME_PLAYED',
+  SESSION_ABANDONED: 'gamif.event.SESSION_ABANDONED',
 };
 
 function eventLabel(t: (key: never) => string, type: string): string {
@@ -370,6 +372,7 @@ export default function GamificationView() {
                         <Hearts hp={me.hp} maxHp={me.maxHp} />
                       </div>
                       <p className="mt-2 text-xs text-color_text_sec">{t('gamif.hud.hpNote')}</p>
+                      <p className="mt-1 text-xs text-color_text_sec">{t('gamif.hud.hpDecayNote')}</p>
                     </div>
                     <div>
                       <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('gamif.hud.streak')}</p>
@@ -390,7 +393,17 @@ export default function GamificationView() {
                       {rules.map((rule) => (
                         <li key={rule.type} className="flex items-center justify-between gap-4 text-sm">
                           <span className="text-color_text">{eventLabel(t, rule.type)}</span>
-                          <span className="shrink-0 font-semibold text-color_accent">+{rule.xp} XP</span>
+                          <span className="shrink-0 font-semibold">
+                            {rule.xp > 0 && (
+                              <span className="text-color_accent">+{rule.xp} XP</span>
+                            )}
+                            {rule.hpDelta > 0 && (
+                              <span className="text-rose-500"> +{rule.hpDelta} HP</span>
+                            )}
+                            {rule.hpDelta < 0 && (
+                              <span className="text-rose-500">{rule.hpDelta} HP</span>
+                            )}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -423,7 +436,7 @@ export default function GamificationView() {
               )}
 
               {/* ---------------- Family ---------------- */}
-              <section className="rounded-lg border border-border_detail bg-color_sec p-6">
+              <section id="family" className="rounded-lg border border-border_detail bg-color_sec p-6 scroll-mt-28">
                 <h2 className="text-xl font-semibold text-color_text">{t('gamif.family.title')}</h2>
                 <p className="mt-1 max-w-2xl text-sm text-color_text_sec">{t('gamif.family.subtitle')}</p>
                 <p className="mt-2 text-xs text-color_text_sec">{t('gamif.family.hint13')}</p>

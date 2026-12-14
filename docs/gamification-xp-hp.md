@@ -1,7 +1,9 @@
 # Gamification for the "to-do list game đáng chơi": XP, HP, and a parent view
 
-Status: **research note + proposal — nothing here is implemented.** No third-party
-code, assets or dependencies were copied or added. Stars and licences were read
+Status: **proposal; implemented in Round 38** (`src/lib/gamification/*`,
+`/api/gamification/*`, `/gamification`). No third-party code, assets or
+dependencies were copied or added. Implementation notes (what shipped and what
+was deliberately left out) are at the end of this file, under "7. As shipped". Stars and licences were read
 from the GitHub API on 2026-12-13; check the exact version before reusing anything.
 
 ## 1. What the motivation has to do
@@ -137,3 +139,35 @@ the façade stays and the engine swaps underneath.
 - Do not claim a "completion" point from an iframe start.
 - Do not add a public leaderboard for the family view, or let a parent read the
   dismissal list.
+
+## 7. As shipped (Round 38, plus the Round 38b follow-up)
+
+What went in: the rules table above, the level curve, the 5-heart HP model with
+30-minute regeneration, the append-only `XpLedgerEntry` with an idempotency key,
+the family opt-in/epoch/invite-code/link/suggestion/dismissal tables, the twelve
+`/api/gamification/*` routes, the `/gamification` page (XP/HP panel + family
+corner), the navbar HUD, and 61+ translated strings across the twelve locales.
+Events are awarded server-side from a verified state (an existing status row, a
+just-created review, a catalogue-verified arcade slug) — never from a client
+claim of "I earned X".
+
+Deliberately different from the table above, and why:
+
+- **HP loss.** The table's "abandoned session" line is implemented as
+  `SESSION_ABANDONED` (one heart, floored at 0, max 5/day), fired from the arcade
+  frame when a thinking game is left after 2+ minutes without a status change.
+  Because dwell time is client-reported, the route also requires a matching
+  `THINKING_GAME_PLAYED` ledger row from today, at least 2 minutes old.
+- **Skipped day.** A full UTC day with no XP-producing event costs one heart
+  (`materialiseHp`), recomputed lazily on every read/award; there is no cron.
+  An event that only costs HP never counts as activity (otherwise the cost would
+  cancel the decay), and a streak never breaks because of HP.
+- **No XP negative events.** `SESSION_ABANDONED` carries `xp: 0`; the total only
+  grows, so a ledger replay can never move it.
+- **Thinking-game tagging** is a category set (`puzzle, 2048, match3, mahjong,
+  cards, quiz`) in `rules.ts` rather than a `thinking: true` field in the JSON
+  catalogue, so a catalogue refresh cannot silently drop the flag.
+- **Completion points** are still not claimed beyond the user's own "Đã hoàn
+  thành" status; there is no in-game completion signal to verify against.
+- **`/family`** is a redirect to `/gamification#family`, not a second page, so
+  the two corners share one fetch loop and one definition of "opted in".

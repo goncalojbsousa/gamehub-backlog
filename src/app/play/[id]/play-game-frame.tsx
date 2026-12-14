@@ -12,7 +12,8 @@ import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 import { useUser } from '@/src/context/userContext';
-import { isThinkingGame } from '@/src/lib/gamification/rules';
+import { ABANDON_MIN_DWELL_SECONDS, isThinkingGame } from '@/src/lib/gamification/rules';
+import { targetKey } from '@/src/lib/gameTarget';
 
 /** How long to wait before assuming a silent embed was refused. */
 const EMBED_TIMEOUT_MS = 6000;
@@ -39,6 +40,66 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
+    const pageTargetKey = targetKey(target);
+
+    // Session tracking for the HP side: a thinking game opened and left after
+    // at least two minutes WITHOUT any status change is an abandoned round and
+    // costs one heart. The server checks the matching THINKING_GAME_PLAYED
+    // ledger row from today, so this report cannot be forged from another page.
+    const openedAtRef = useRef<number>(Date.now());
+    const statusChangedRef = useRef(false);
+    const abandonSentRef = useRef(false);
+
+    useEffect(() => {
+        openedAtRef.current = Date.now();
+        statusChangedRef.current = false;
+        abandonSentRef.current = false;
+
+        const onStatusChanged = (event: Event) => {
+            const detail = (event as CustomEvent<{ targetKey?: string }>).detail;
+            if (detail?.targetKey === pageTargetKey) statusChangedRef.current = true;
+        };
+        window.addEventListener('game9k:status-changed', onStatusChanged);
+        return () => window.removeEventListener('game9k:status-changed', onStatusChanged);
+    }, [pageTargetKey]);
+
+    useEffect(() => {
+        if (!isAuthenticated || !isThinkingGame(game.category)) return;
+
+        const reportAbandon = () => {
+            if (abandonSentRef.current || statusChangedRef.current) return;
+            const dwellSeconds = Math.floor((Date.now() - openedAtRef.current) / 1000);
+            if (dwellSeconds < ABANDON_MIN_DWELL_SECONDS) return;
+            abandonSentRef.current = true;
+            const payload = JSON.stringify({
+                type: 'SESSION_ABANDONED',
+                playComboId: game.id,
+                dwellSeconds,
+            });
+            // pagehide / unmount: a beacon survives the navigation, a fetch
+            // with keepalive is the fallback.
+            try {
+                if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+                    const blob = new Blob([payload], { type: 'application/json' });
+                    if (navigator.sendBeacon('/api/gamification/events', blob)) return;
+                }
+            } catch {
+                /* fall through to fetch */
+            }
+            fetch('/api/gamification/events', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: payload,
+                keepalive: true,
+            }).catch(() => { /* best-effort */ });
+        };
+
+        window.addEventListener('pagehide', reportAbandon);
+        return () => {
+            window.removeEventListener('pagehide', reportAbandon);
+            reportAbandon();
+        };
+    }, [game.id, game.category, isAuthenticated]);
 
     // Opening the game is the "play" event the recently-played shelf records -
     // the same moment the reference catalogue's CHƠI NGAY button writes its
@@ -60,7 +121,11 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ type: 'THINKING_GAME_PLAYED', playComboId: game.id }),
         })
-            .then(() => { if (!cancelled) { /* no UI update needed here */ } })
+            .then((res) => {
+                if (!cancelled && res.ok && typeof window !== 'undefined') {
+                    window.dispatchEvent(new CustomEvent('game9k:xp-awarded'));
+                }
+            })
             .catch(() => { /* gamification is best-effort; never breaks play */ });
         return () => { cancelled = true; };
     }, [game.id, game.category, isAuthenticated]);

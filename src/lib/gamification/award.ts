@@ -4,7 +4,7 @@ import {
     EVENT_RULES,
     MAX_HP,
     levelForXp,
-    regenerateHp,
+    materialiseHp,
     utcDayKey,
     type GamificationEventType,
 } from './rules';
@@ -30,6 +30,10 @@ import type { GameTarget } from '@/src/lib/gameTarget';
  * Nothing here trusts the caller: routes pass a *verified* event — a status row
  * that exists, a review that was just created, an arcade slug that is in the
  * shipped catalogue. There is no "award X XP" endpoint.
+ *
+ * One event is a *cost*, not a reward: SESSION_ABANDONED takes a heart. It is
+ * handled in the same transaction with the same idempotency key, so a retry
+ * cannot cost two hearts; it never lowers XP and it never touches the streak.
  */
 
 export interface AwardResult {
@@ -118,7 +122,7 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
     const key = buildIdempotencyKey(input.userId, input.type, input.target, day);
 
     const profile = await ensureProfile(input.userId, now);
-    const regenerated = regenerateHp(profile.hp, profile.hpUpdatedAt, now);
+    const regenerated = materialiseHp(profile.hp, profile.hpUpdatedAt, profile.lastActiveDay, now);
 
     const fail = (reason: AwardResult['reason']): AwardResult => ({
         awarded: false,
@@ -156,11 +160,17 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
             const current = await tx.gamificationProfile.findUniqueOrThrow({
                 where: { userId: input.userId },
             });
-            const hpNow = regenerateHp(current.hp, current.hpUpdatedAt, now);
+            const hpNow = materialiseHp(current.hp, current.hpUpdatedAt, current.lastActiveDay, now);
+            // Only an event that *gives* something counts as activity for the
+            // streak; costing a heart must not move `lastActiveDay` forward,
+            // or the cost would itself cancel the skipped-day decay.
+            const isActivity = rule.xp > 0 || rule.hpDelta > 0;
             const isNewDay = !current.lastActiveDay || utcDayKey(current.lastActiveDay) !== day;
-            const streak = isNewDay
-                ? nextStreak(current.lastActiveDay, current.currentStreak, now)
-                : Math.max(1, current.currentStreak);
+            const streak = !isActivity
+                ? current.currentStreak
+                : isNewDay
+                  ? nextStreak(current.lastActiveDay, current.currentStreak, now)
+                  : Math.max(1, current.currentStreak);
 
             await tx.xpLedgerEntry.create({
                 data: {
@@ -175,14 +185,17 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
                 },
             });
 
-            const nextHp = Math.min(MAX_HP, hpNow.hp + Math.max(0, rule.hpDelta));
+            const nextHp = Math.max(0, Math.min(MAX_HP, hpNow.hp + rule.hpDelta));
             const updated = await tx.gamificationProfile.update({
                 where: { userId: input.userId },
                 data: {
                     totalXp: { increment: rule.xp },
                     hp: nextHp,
+                    // A refill resets the regeneration window; a cost keeps the
+                    // partial window the player already earned toward the next
+                    // heart (materialiseHp already moved the anchor if decayed).
                     hpUpdatedAt: rule.hpDelta > 0 ? now : hpNow.hpUpdatedAt,
-                    lastActiveDay: utcDay,
+                    lastActiveDay: isActivity ? utcDay : current.lastActiveDay,
                     currentStreak: streak,
                     longestStreak: Math.max(current.longestStreak, streak),
                     updatedAt: now,
@@ -224,10 +237,13 @@ export async function getProfileSnapshot(userId: string, now: Date = new Date())
             hpUpdatedAt: now.toISOString(),
         };
     }
-    const regenerated = regenerateHp(profile.hp, profile.hpUpdatedAt, now);
-    // Write the regenerated HP back lazily, so a later read does not recompute
+    const regenerated = materialiseHp(profile.hp, profile.hpUpdatedAt, profile.lastActiveDay, now);
+    // Write the materialised HP back lazily, so a later read does not recompute
     // from an old anchor. Cheap, single-row, and only when it actually moved.
-    if (regenerated.hp !== profile.hp) {
+    if (
+        regenerated.hp !== profile.hp ||
+        regenerated.hpUpdatedAt.getTime() !== profile.hpUpdatedAt.getTime()
+    ) {
         await prisma.gamificationProfile.update({
             where: { userId },
             data: { hp: regenerated.hp, hpUpdatedAt: regenerated.hpUpdatedAt },

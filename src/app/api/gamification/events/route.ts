@@ -4,7 +4,14 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
 import { recordEvent } from '@/src/lib/gamification/award';
-import { EVENT_RULES, isThinkingGame, type GamificationEventType } from '@/src/lib/gamification/rules';
+import {
+    ABANDON_MIN_DWELL_MS,
+    ABANDON_MIN_DWELL_SECONDS,
+    EVENT_RULES,
+    isThinkingGame,
+    utcDayValue,
+    type GamificationEventType,
+} from '@/src/lib/gamification/rules';
 import { isPlayComboId, targetFrom, targetWhere, type GameTarget } from '@/src/lib/gameTarget';
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
@@ -30,9 +37,17 @@ import { recordParticipation } from '@/src/lib/gamification/family';
  * outcome (`awarded` true/false, `reason`).
  */
 const eventSchema = z.object({
-    type: z.enum(['GAME_STARTED', 'GAME_COMPLETED', 'REVIEW_CREATED', 'THINKING_GAME_PLAYED']),
+    type: z.enum([
+        'GAME_STARTED',
+        'GAME_COMPLETED',
+        'REVIEW_CREATED',
+        'THINKING_GAME_PLAYED',
+        'SESSION_ABANDONED',
+    ]),
     gameId: z.number().int().positive().optional(),
     playComboId: z.string().max(64).optional(),
+    /** Whole seconds spent on the game page; SESSION_ABANDONED needs >= 120. */
+    dwellSeconds: z.number().int().min(0).max(86_400).optional(),
 });
 
 export async function POST(request: Request) {
@@ -59,7 +74,7 @@ export async function POST(request: Request) {
     const type = parsed.data.type as GamificationEventType;
 
     try {
-        const verified = await verifyEvent(auth.userId, type, target);
+        const verified = await verifyEvent(auth.userId, type, target, parsed.data.dwellSeconds);
         if (!verified.ok) {
             return jsonError(400, verified.error, ERROR_KEYS.VALIDATION);
         }
@@ -88,8 +103,41 @@ export async function POST(request: Request) {
 async function verifyEvent(
     userId: string,
     type: GamificationEventType,
-    target: GameTarget
+    target: GameTarget,
+    dwellSeconds?: number
 ): Promise<{ ok: true } | { ok: false; error: string }> {
+    if (type === 'SESSION_ABANDONED') {
+        if (target.source !== 'PLAYCOMBO') {
+            return { ok: false, error: 'SESSION_ABANDONED only applies to arcade games' };
+        }
+        const game = getPlayComboGame(target.playComboId);
+        if (!game || !isThinkingGame(game.category)) {
+            return { ok: false, error: 'Not a thinking game' };
+        }
+        // A peek shorter than the dwell threshold is not an abandoned round.
+        if ((dwellSeconds ?? 0) < ABANDON_MIN_DWELL_SECONDS) {
+            return { ok: false, error: 'Session too short to count as abandoned' };
+        }
+        // The dwell time is client-reported, so it cannot be the only gate:
+        // there must be a THINKING_GAME_PLAYED award for this game from at
+        // least ABANDON_MIN_DWELL_SECONDS ago (same UTC day), i.e. the player
+        // really did open it earlier in this session.
+        const playedToday = await prisma.xpLedgerEntry.findFirst({
+            where: {
+                userId,
+                eventType: 'THINKING_GAME_PLAYED',
+                playComboId: target.playComboId,
+                utcDay: utcDayValue(),
+                createdAt: { lte: new Date(Date.now() - ABANDON_MIN_DWELL_MS) },
+            },
+            select: { id: true },
+        });
+        if (!playedToday) {
+            return { ok: false, error: 'No qualifying play session found today' };
+        }
+        return { ok: true };
+    }
+
     if (type === 'THINKING_GAME_PLAYED') {
         if (target.source !== 'PLAYCOMBO') {
             return { ok: false, error: 'THINKING_GAME_PLAYED only applies to arcade games' };

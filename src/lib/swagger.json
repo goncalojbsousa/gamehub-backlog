@@ -387,7 +387,8 @@
               "GAME_STARTED",
               "GAME_COMPLETED",
               "REVIEW_CREATED",
-              "THINKING_GAME_PLAYED"
+              "THINKING_GAME_PLAYED",
+              "SESSION_ABANDONED"
             ]
           },
           "gameId": {
@@ -399,6 +400,12 @@
           "note": {
             "type": "string",
             "description": "Optional client note; ignored by the award logic"
+          },
+          "dwellSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400,
+            "description": "Whole seconds spent on the game page; SESSION_ABANDONED requires >= 120 and a matching THINKING_GAME_PLAYED award from today"
           }
         }
       },
@@ -3645,7 +3652,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Public read-only rule book. Since Round 38: includes HP decay constants (idleDecayPerDay, abandonMinDwellSeconds) and the SESSION_ABANDONED event (hpDelta -1, xp 0)."
       }
     },
     "/api/gamification/events": {

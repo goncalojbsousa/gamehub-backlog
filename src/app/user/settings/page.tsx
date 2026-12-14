@@ -516,6 +516,28 @@ export default function ProfileSettings() {
                     </div>
                   </div>
 
+                  {/* XP/HP & family corner — a link out, not a switch: the
+                      opt-in lives on /gamification next to everything it
+                      controls, and the setting only needs to point there. */}
+                  <div>
+                    <div className="flex items-center justify-between p-4 bg-color_main rounded-lg border border-border_detail">
+                      <div>
+                        <label className="text-sm font-semibold text-color_text">
+                          {t('settings.gamificationTitle')}
+                        </label>
+                        <p className="text-xs text-color_text_sec mt-1">
+                          {t('settings.gamificationHelp')}
+                        </p>
+                      </div>
+                      <Link
+                        href="/gamification"
+                        className="shrink-0 rounded-md border border-border_detail px-4 py-2 text-sm font-medium text-color_text transition-colors hover:bg-color_hover"
+                      >
+                        {t('settings.gamificationOpen')}
+                      </Link>
+                    </div>
+                  </div>
+
                   {/* Submit Button */}
                   <div className="pt-4">
                     <button

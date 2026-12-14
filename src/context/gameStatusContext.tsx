@@ -144,6 +144,13 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
           ...prev,
           [targetKey(target)]: status
         }));
+        // Tell any page listening (the arcade frame) that this target's status
+        // was changed by the player - which means the session is not abandoned.
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(
+            new CustomEvent('game9k:status-changed', { detail: { targetKey: targetKey(target) } })
+          );
+        }
       }
     } catch (error) {
       console.error('Error updating game status:', error);
