@@ -7,6 +7,7 @@ import { MenuOpen } from "@/src/components/svg/menu/menu-open";
 import { MenuClose } from "@/src/components/svg/menu/menu-close";
 import { HomeIcon } from "@/src/components/svg/navigation/home-icon";
 import { SearchIcon } from "@/src/components/svg/search-icon";
+import { PlayIcon } from "@/src/components/svg/navigation/play-icon";
 import { useLanguage } from "@/src/context/languageContext";
 
 
@@ -59,6 +60,16 @@ export const NavbarLinks = () => {
                     {t('nav.home')}
                 </Link>
 
+                {/* Second game source: instant-play arcade. Kept next to Home,
+                    not buried in a submenu, because it is the only place a
+                    visitor can play something without an account. */}
+                <Link
+                    href="/play"
+                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                >
+                    {t('play.nav')}
+                </Link>
+
             </div>
 
             {/* MENU BUTTON */}
@@ -89,6 +100,14 @@ export const NavbarLinks = () => {
                             >
                                 <HomeIcon className="mr-3 fill-color_icons w-5 h-5"/>
                                 {t('nav.home')}
+                            </Link>
+                            <Link
+                                href="/play"
+                                onClick={toggleMobileMenu}
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition-all duration-200 select-none font-medium"
+                            >
+                                <PlayIcon className="mr-3 fill-color_icons w-5 h-5" />
+                                {t('play.nav')}
                             </Link>
                             <Link 
                                 href="/search" 

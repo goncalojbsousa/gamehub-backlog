@@ -17,6 +17,7 @@
 - [Contribution](#contribution)
 - [API Documentation](#api-documentation)
 - [IGDB](#igdb)
+- [Two game catalogues](#two-game-catalogues)
 - [Inspirations](#inspirations)
 - [License](#license)
 
@@ -42,6 +43,33 @@ Game9K is a comprehensive game tracking platform designed to help you manage you
 - **Modern UI/UX:** Enjoy a clean, responsive design with light and dark mode support.
 - **Report System:** Report inappropriate content to help maintain a positive community.
 - **Terms of Service & Privacy Policy:** Clear guidelines and policies for all users.
+
+---
+## Two game catalogues
+
+Game9K ships two deliberately separate catalogues, and the split is visible in
+both the data model and the interface:
+
+| | **IGDB backlog** | **PlayCombo arcade** |
+|---|---|---|
+| What it is | Games you track | Browser games you play now |
+| Data | IGDB API, referenced by ID | `src/data/playcombo-games.json` (static, 444 games) |
+| Routes | `/game/[slug]`, `/search` | `/play`, `/play/[id]` |
+| Per-user state | Status, rating, review, reports | None - nothing is persisted |
+| Component | `GameCard`, `GameSection` | `PlayComboCard`, `PlayComboSourceBadge` |
+| Languages | IGDB free text stays as supplied | UI chrome translated, game text English |
+
+The arcade is mirrored from
+[khanhlegood2/giochi-playcombo](https://github.com/khanhlegood2/giochi-playcombo)
+and grouped into 14 categories (see `src/data/playcombo.ts`). It sits above the
+IGDB shelves on the homepage and has its own entry in the navbar, because it is
+the only way to play something without an account. Every surface that shows
+these games labels the source, so an embedded third-party game is never mistaken
+for something in your backlog.
+
+The catalogue file is generated, not hand-edited: `src/data/playcombo-games.ts`
+validates it at build time and drops anything that does not match the expected
+shape.
 
 ---
 ## Running locally

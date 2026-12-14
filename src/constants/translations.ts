@@ -38,6 +38,12 @@ import type { LocaleCode } from './locales';
  * bodies) are also left in their original language on purpose - machine
  * translating a contract is a liability, not a feature.
  *
+ * The `play.*` group belongs to the second game source: the PlayCombo arcade
+ * (src/data/playcombo.ts). Only the chrome around those games is translated -
+ * the games' own titles and descriptions ship in English from the source, and
+ * the category *ids* stay untranslated because they are lookup keys; the visible
+ * category names are `play.category.<id>`.
+ *
  * Strings may carry `{placeholder}` tokens; `t(key, params)` in
  * languageContext replaces them at render time.
  *
@@ -1137,6 +1143,72 @@ const vi = {
         "Đang xử lý…",
     "a11y.profileMenu":
         "Mở menu hồ sơ",
+    "play.title":
+        "Kho game chơi ngay",
+    "play.subtitle":
+        "{count} game trình duyệt miễn phí, không cần cài đặt. Đây là nguồn thứ hai — tách riêng khỏi backlog IGDB của bạn.",
+    "play.nav":
+        "Chơi ngay",
+    "play.sourceArcade":
+        "Nguồn: PlayCombo — game nhúng, không lưu vào backlog",
+    "play.sourceIgdb":
+        "Nguồn: IGDB — game bạn theo dõi trong backlog",
+    "play.searchPlaceholder":
+        "Tìm game chơi ngay...",
+    "play.noResults":
+        "Không tìm thấy game nào khớp.",
+    "play.play":
+        "Chơi",
+    "play.openExternal":
+        "Mở tab mới",
+    "play.loading":
+        "Đang tải game…",
+    "play.blockedTitle":
+        "Game này chặn nhúng",
+    "play.blockedText":
+        "Nhà phát hành đặt X-Frame-Options nên game không chạy trong khung. Mở ở tab mới thì vẫn chơi được.",
+    "play.backToCatalog":
+        "Quay lại danh mục",
+    "play.allGames":
+        "Tất cả",
+    "play.gameCount":
+        "{count} game",
+    "play.notFound":
+        "Không tìm thấy game này.",
+    "play.externalNote":
+        "Game chạy trên hạ tầng của nhà phát hành, không phải của Game9K.",
+    "play.category.puzzle":
+        "Giải đố",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Ghép 3",
+    "play.category.mahjong":
+        "Mạt chược",
+    "play.category.cards":
+        "Bài và trí nhớ",
+    "play.category.quiz":
+        "Đố vui",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Phiêu lưu",
+    "play.category.platform":
+        "Đi cảnh",
+    "play.category.shooter":
+        "Bắn súng",
+    "play.category.racing":
+        "Đua xe",
+    "play.category.sports":
+        "Thể thao",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Bạn gái",
+    "play.showLess":
+        "Thu gọn",
+    "play.browseAll":
+        "Xem toàn bộ {count} game",
 };
 
 const en: Catalogue = {
@@ -2232,6 +2304,72 @@ const en: Catalogue = {
         "Working…",
     "a11y.profileMenu":
         "Open profile menu",
+    "play.title":
+        "Instant-play arcade",
+    "play.subtitle":
+        "{count} free browser games, no install. A second catalogue, kept separate from your IGDB backlog.",
+    "play.nav":
+        "Play",
+    "play.sourceArcade":
+        "Source: PlayCombo — embedded games, never saved to your backlog",
+    "play.sourceIgdb":
+        "Source: IGDB — games you track in your backlog",
+    "play.searchPlaceholder":
+        "Search instant games...",
+    "play.noResults":
+        "No games match that search.",
+    "play.play":
+        "Play",
+    "play.openExternal":
+        "Open in a new tab",
+    "play.loading":
+        "Loading the game…",
+    "play.blockedTitle":
+        "This game blocks embedding",
+    "play.blockedText":
+        "The publisher sets X-Frame-Options, so the game cannot run in a frame. It still works in a new tab.",
+    "play.backToCatalog":
+        "Back to the catalogue",
+    "play.allGames":
+        "All",
+    "play.gameCount":
+        "{count} games",
+    "play.notFound":
+        "That game could not be found.",
+    "play.externalNote":
+        "The game runs on the publisher’s infrastructure, not Game9K’s.",
+    "play.category.puzzle":
+        "Puzzle",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Match-3",
+    "play.category.mahjong":
+        "Mahjong",
+    "play.category.cards":
+        "Cards & Memory",
+    "play.category.quiz":
+        "Trivia",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Adventure",
+    "play.category.platform":
+        "Platformer",
+    "play.category.shooter":
+        "Shooter",
+    "play.category.racing":
+        "Racing",
+    "play.category.sports":
+        "Sports",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Girls",
+    "play.showLess":
+        "Show less",
+    "play.browseAll":
+        "Browse all {count} games",
 };
 
 const zh: Catalogue = {
@@ -3327,6 +3465,72 @@ const zh: Catalogue = {
         "处理中…",
     "a11y.profileMenu":
         "打开个人资料菜单",
+    "play.title":
+        "即玩游戏厅",
+    "play.subtitle":
+        "{count} 款免费浏览器游戏，无需安装。这是与你的 IGDB 收藏分开的第二个目录。",
+    "play.nav":
+        "即玩",
+    "play.sourceArcade":
+        "来源：PlayCombo — 内嵌游戏，不会保存到你的收藏",
+    "play.sourceIgdb":
+        "来源：IGDB — 你在收藏中跟踪的游戏",
+    "play.searchPlaceholder":
+        "搜索即玩游戏...",
+    "play.noResults":
+        "没有匹配的游戏。",
+    "play.play":
+        "开始游戏",
+    "play.openExternal":
+        "在新标签页打开",
+    "play.loading":
+        "正在加载游戏…",
+    "play.blockedTitle":
+        "该游戏不允许内嵌",
+    "play.blockedText":
+        "发行方设置了 X-Frame-Options，游戏无法在框架中运行，但可在新标签页中玩。",
+    "play.backToCatalog":
+        "返回目录",
+    "play.allGames":
+        "全部",
+    "play.gameCount":
+        "{count} 款游戏",
+    "play.notFound":
+        "找不到该游戏。",
+    "play.externalNote":
+        "游戏运行在发行方的基础设施上，而非 Game9K。",
+    "play.category.puzzle":
+        "益智",
+    "play.category.arcade":
+        "街机",
+    "play.category.match3":
+        "三消",
+    "play.category.mahjong":
+        "麻将",
+    "play.category.cards":
+        "纸牌与记忆",
+    "play.category.quiz":
+        "问答",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "冒险",
+    "play.category.platform":
+        "平台跳跃",
+    "play.category.shooter":
+        "射击",
+    "play.category.racing":
+        "赛车",
+    "play.category.sports":
+        "体育",
+    "play.category.stickman":
+        "火柴人",
+    "play.category.girls":
+        "少女",
+    "play.showLess":
+        "收起",
+    "play.browseAll":
+        "浏览全部 {count} 款游戏",
 };
 
 const es: Catalogue = {
@@ -4422,6 +4626,72 @@ const es: Catalogue = {
         "Procesando…",
     "a11y.profileMenu":
         "Abrir menú de perfil",
+    "play.title":
+        "Arcade para jugar al instante",
+    "play.subtitle":
+        "{count} juegos gratuitos de navegador, sin instalar. Un segundo catálogo, separado de tu backlog de IGDB.",
+    "play.nav":
+        "Jugar",
+    "play.sourceArcade":
+        "Fuente: PlayCombo — juegos incrustados, nunca se guardan en tu backlog",
+    "play.sourceIgdb":
+        "Fuente: IGDB — juegos que sigues en tu backlog",
+    "play.searchPlaceholder":
+        "Buscar juegos instantáneos...",
+    "play.noResults":
+        "Ningún juego coincide con la búsqueda.",
+    "play.play":
+        "Jugar",
+    "play.openExternal":
+        "Abrir en una pestaña nueva",
+    "play.loading":
+        "Cargando el juego…",
+    "play.blockedTitle":
+        "Este juego bloquea la inserción",
+    "play.blockedText":
+        "El editor establece X-Frame-Options, así que el juego no puede ejecutarse en un marco. En una pestaña nueva sí funciona.",
+    "play.backToCatalog":
+        "Volver al catálogo",
+    "play.allGames":
+        "Todos",
+    "play.gameCount":
+        "{count} juegos",
+    "play.notFound":
+        "No se encontró ese juego.",
+    "play.externalNote":
+        "El juego se ejecuta en la infraestructura del editor, no en la de Game9K.",
+    "play.category.puzzle":
+        "Puzles",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Match-3",
+    "play.category.mahjong":
+        "Mahjong",
+    "play.category.cards":
+        "Cartas y memoria",
+    "play.category.quiz":
+        "Trivia",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Aventura",
+    "play.category.platform":
+        "Plataformas",
+    "play.category.shooter":
+        "Disparos",
+    "play.category.racing":
+        "Carreras",
+    "play.category.sports":
+        "Deportes",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Chicas",
+    "play.showLess":
+        "Mostrar menos",
+    "play.browseAll":
+        "Ver los {count} juegos",
 };
 
 const hi: Catalogue = {
@@ -5517,6 +5787,72 @@ const hi: Catalogue = {
         "प्रोसेस हो रहा है…",
     "a11y.profileMenu":
         "प्रोफ़ाइल मेनू खोलें",
+    "play.title":
+        "तुरंत खेलें आर्केड",
+    "play.subtitle":
+        "{count} मुफ़्त ब्राउज़र गेम, इंस्टॉल की ज़रूरत नहीं। यह आपके IGDB बैकलॉग से अलग दूसरा कैटलॉग है।",
+    "play.nav":
+        "खेलें",
+    "play.sourceArcade":
+        "स्रोत: PlayCombo — एम्बेडेड गेम, आपके बैकलॉग में कभी नहीं सहेजे जाते",
+    "play.sourceIgdb":
+        "स्रोत: IGDB — वे गेम जिन्हें आप बैकलॉग में ट्रैक करते हैं",
+    "play.searchPlaceholder":
+        "तुरंत खेलें गेम खोजें...",
+    "play.noResults":
+        "इस खोज से कोई गेम नहीं मिला।",
+    "play.play":
+        "खेलें",
+    "play.openExternal":
+        "नए टैब में खोलें",
+    "play.loading":
+        "गेम लोड हो रहा है…",
+    "play.blockedTitle":
+        "यह गेम एम्बेड करने की अनुमति नहीं देता",
+    "play.blockedText":
+        "प्रकाशक X-Frame-Options सेट करता है, इसलिए गेम फ़्रेम में नहीं चल सकता। नए टैब में यह चलता है।",
+    "play.backToCatalog":
+        "कैटलॉग पर लौटें",
+    "play.allGames":
+        "सभी",
+    "play.gameCount":
+        "{count} गेम",
+    "play.notFound":
+        "वह गेम नहीं मिला।",
+    "play.externalNote":
+        "यह गेम प्रकाशक के इंफ़्रास्ट्रक्चर पर चलता है, Game9K पर नहीं।",
+    "play.category.puzzle":
+        "पहेली",
+    "play.category.arcade":
+        "आर्केड",
+    "play.category.match3":
+        "मैच-3",
+    "play.category.mahjong":
+        "महजोंग",
+    "play.category.cards":
+        "कार्ड और स्मृति",
+    "play.category.quiz":
+        "सामान्य ज्ञान",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "रोमांच",
+    "play.category.platform":
+        "प्लेटफ़ॉर्मर",
+    "play.category.shooter":
+        "शूटर",
+    "play.category.racing":
+        "रेसिंग",
+    "play.category.sports":
+        "खेल",
+    "play.category.stickman":
+        "स्टिकमैन",
+    "play.category.girls":
+        "लड़कियाँ",
+    "play.showLess":
+        "कम दिखाएँ",
+    "play.browseAll":
+        "सभी {count} गेम देखें",
 };
 
 const ar: Catalogue = {
@@ -6612,6 +6948,72 @@ const ar: Catalogue = {
         "جارٍ المعالجة…",
     "a11y.profileMenu":
         "فتح قائمة الملف الشخصي",
+    "play.title":
+        "أركيد اللعب الفوري",
+    "play.subtitle":
+        "{count} لعبة متصفح مجانية بدون تثبيت. هذا كتالوج ثانٍ منفصل عن قائمة ألعابك في IGDB.",
+    "play.nav":
+        "العب",
+    "play.sourceArcade":
+        "المصدر: PlayCombo — ألعاب مضمّنة لا تُحفظ في قائمة ألعابك",
+    "play.sourceIgdb":
+        "المصدر: IGDB — الألعاب التي تتابعها في قائمة ألعابك",
+    "play.searchPlaceholder":
+        "ابحث عن ألعاب فورية...",
+    "play.noResults":
+        "لا توجد ألعاب مطابقة لهذا البحث.",
+    "play.play":
+        "العب",
+    "play.openExternal":
+        "فتح في تبويب جديد",
+    "play.loading":
+        "جارٍ تحميل اللعبة…",
+    "play.blockedTitle":
+        "هذه اللعبة تمنع التضمين",
+    "play.blockedText":
+        "الناشر يضبط X-Frame-Options، لذا لا يمكن تشغيل اللعبة داخل إطار. تعمل في تبويب جديد.",
+    "play.backToCatalog":
+        "العودة إلى الكتالوج",
+    "play.allGames":
+        "الكل",
+    "play.gameCount":
+        "{count} لعبة",
+    "play.notFound":
+        "لم يتم العثور على هذه اللعبة.",
+    "play.externalNote":
+        "تعمل اللعبة على بنية الناشر، لا على بنية Game9K.",
+    "play.category.puzzle":
+        "ألغاز",
+    "play.category.arcade":
+        "أركيد",
+    "play.category.match3":
+        "مطابقة ٣",
+    "play.category.mahjong":
+        "ماه جونغ",
+    "play.category.cards":
+        "أوراق وذاكرة",
+    "play.category.quiz":
+        "معلومات عامة",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "مغامرة",
+    "play.category.platform":
+        "منصات",
+    "play.category.shooter":
+        "تصويب",
+    "play.category.racing":
+        "سباقات",
+    "play.category.sports":
+        "رياضة",
+    "play.category.stickman":
+        "ستيكمان",
+    "play.category.girls":
+        "فتيات",
+    "play.showLess":
+        "عرض أقل",
+    "play.browseAll":
+        "تصفّح كل الألعاب ({count})",
 };
 
 const fr: Catalogue = {
@@ -7707,6 +8109,72 @@ const fr: Catalogue = {
         "Traitement…",
     "a11y.profileMenu":
         "Ouvrir le menu du profil",
+    "play.title":
+        "Arcade à jouer immédiatement",
+    "play.subtitle":
+        "{count} jeux de navigateur gratuits, sans installation. Un second catalogue, séparé de votre backlog IGDB.",
+    "play.nav":
+        "Jouer",
+    "play.sourceArcade":
+        "Source : PlayCombo — jeux intégrés, jamais enregistrés dans votre backlog",
+    "play.sourceIgdb":
+        "Source : IGDB — les jeux que vous suivez dans votre backlog",
+    "play.searchPlaceholder":
+        "Rechercher des jeux instantanés...",
+    "play.noResults":
+        "Aucun jeu ne correspond à cette recherche.",
+    "play.play":
+        "Jouer",
+    "play.openExternal":
+        "Ouvrir dans un nouvel onglet",
+    "play.loading":
+        "Chargement du jeu…",
+    "play.blockedTitle":
+        "Ce jeu refuse l’intégration",
+    "play.blockedText":
+        "L’éditeur définit X-Frame-Options : le jeu ne peut pas s’afficher dans un cadre, mais fonctionne dans un nouvel onglet.",
+    "play.backToCatalog":
+        "Retour au catalogue",
+    "play.allGames":
+        "Tous",
+    "play.gameCount":
+        "{count} jeux",
+    "play.notFound":
+        "Ce jeu est introuvable.",
+    "play.externalNote":
+        "Le jeu s’exécute sur l’infrastructure de l’éditeur, pas sur celle de Game9K.",
+    "play.category.puzzle":
+        "Réflexion",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Match-3",
+    "play.category.mahjong":
+        "Mahjong",
+    "play.category.cards":
+        "Cartes et mémoire",
+    "play.category.quiz":
+        "Quiz",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Aventure",
+    "play.category.platform":
+        "Plateforme",
+    "play.category.shooter":
+        "Tir",
+    "play.category.racing":
+        "Course",
+    "play.category.sports":
+        "Sport",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Filles",
+    "play.showLess":
+        "Réduire",
+    "play.browseAll":
+        "Voir les {count} jeux",
 };
 
 const pt: Catalogue = {
@@ -8802,6 +9270,72 @@ const pt: Catalogue = {
         "Processando…",
     "a11y.profileMenu":
         "Abrir menu do perfil",
+    "play.title":
+        "Arcade para jogar na hora",
+    "play.subtitle":
+        "{count} jogos gratuitos de navegador, sem instalar. Um segundo catálogo, separado do seu backlog do IGDB.",
+    "play.nav":
+        "Jogar",
+    "play.sourceArcade":
+        "Fonte: PlayCombo — jogos incorporados, nunca salvos no seu backlog",
+    "play.sourceIgdb":
+        "Fonte: IGDB — jogos que você acompanha no seu backlog",
+    "play.searchPlaceholder":
+        "Buscar jogos instantâneos...",
+    "play.noResults":
+        "Nenhum jogo corresponde à busca.",
+    "play.play":
+        "Jogar",
+    "play.openExternal":
+        "Abrir em nova aba",
+    "play.loading":
+        "Carregando o jogo…",
+    "play.blockedTitle":
+        "Este jogo bloqueia a incorporação",
+    "play.blockedText":
+        "O publicador define X-Frame-Options, então o jogo não roda em um quadro. Em uma nova aba funciona.",
+    "play.backToCatalog":
+        "Voltar ao catálogo",
+    "play.allGames":
+        "Todos",
+    "play.gameCount":
+        "{count} jogos",
+    "play.notFound":
+        "Esse jogo não foi encontrado.",
+    "play.externalNote":
+        "O jogo roda na infraestrutura do publicador, não na da Game9K.",
+    "play.category.puzzle":
+        "Quebra-cabeça",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Match-3",
+    "play.category.mahjong":
+        "Mahjong",
+    "play.category.cards":
+        "Cartas e memória",
+    "play.category.quiz":
+        "Trivia",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Aventura",
+    "play.category.platform":
+        "Plataforma",
+    "play.category.shooter":
+        "Tiro",
+    "play.category.racing":
+        "Corrida",
+    "play.category.sports":
+        "Esportes",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Meninas",
+    "play.showLess":
+        "Mostrar menos",
+    "play.browseAll":
+        "Ver todos os {count} jogos",
 };
 
 const ru: Catalogue = {
@@ -9897,6 +10431,72 @@ const ru: Catalogue = {
         "Обработка…",
     "a11y.profileMenu":
         "Открыть меню профиля",
+    "play.title":
+        "Аркада для мгновенной игры",
+    "play.subtitle":
+        "{count} бесплатных браузерных игр без установки. Это второй каталог, отдельный от вашего списка в IGDB.",
+    "play.nav":
+        "Играть",
+    "play.sourceArcade":
+        "Источник: PlayCombo — встроенные игры, они не сохраняются в вашем списке",
+    "play.sourceIgdb":
+        "Источник: IGDB — игры, которые вы ведёте в своём списке",
+    "play.searchPlaceholder":
+        "Поиск игр для мгновенной игры...",
+    "play.noResults":
+        "Ни одна игра не совпала с поиском.",
+    "play.play":
+        "Играть",
+    "play.openExternal":
+        "Открыть в новой вкладке",
+    "play.loading":
+        "Загрузка игры…",
+    "play.blockedTitle":
+        "Эта игра запрещает встраивание",
+    "play.blockedText":
+        "Издатель задаёт X-Frame-Options, поэтому игра не запускается внутри рамки. В новой вкладке она работает.",
+    "play.backToCatalog":
+        "Назад к каталогу",
+    "play.allGames":
+        "Все",
+    "play.gameCount":
+        "{count} игр",
+    "play.notFound":
+        "Эта игра не найдена.",
+    "play.externalNote":
+        "Игра работает на инфраструктуре издателя, а не Game9K.",
+    "play.category.puzzle":
+        "Головоломки",
+    "play.category.arcade":
+        "Аркада",
+    "play.category.match3":
+        "Три в ряд",
+    "play.category.mahjong":
+        "Маджонг",
+    "play.category.cards":
+        "Карты и память",
+    "play.category.quiz":
+        "Викторина",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Приключения",
+    "play.category.platform":
+        "Платформер",
+    "play.category.shooter":
+        "Шутеры",
+    "play.category.racing":
+        "Гонки",
+    "play.category.sports":
+        "Спорт",
+    "play.category.stickman":
+        "Стикмен",
+    "play.category.girls":
+        "Для девочек",
+    "play.showLess":
+        "Свернуть",
+    "play.browseAll":
+        "Все {count} игр",
 };
 
 const ja: Catalogue = {
@@ -10992,6 +11592,72 @@ const ja: Catalogue = {
         "処理中…",
     "a11y.profileMenu":
         "プロフィールメニューを開く",
+    "play.title":
+        "すぐ遊べるアーケード",
+    "play.subtitle":
+        "インストール不要の無料ブラウザゲーム {count} 本。IGDB のバックログとは別の、2 つ目のカタログです。",
+    "play.nav":
+        "遊ぶ",
+    "play.sourceArcade":
+        "提供元：PlayCombo — 埋め込みゲームで、バックログには保存されません",
+    "play.sourceIgdb":
+        "提供元：IGDB — バックログで管理しているゲーム",
+    "play.searchPlaceholder":
+        "即玩ゲームを検索...",
+    "play.noResults":
+        "一致するゲームがありません。",
+    "play.play":
+        "プレイ",
+    "play.openExternal":
+        "新しいタブで開く",
+    "play.loading":
+        "ゲームを読み込み中…",
+    "play.blockedTitle":
+        "このゲームは埋め込みを許可していません",
+    "play.blockedText":
+        "配信元が X-Frame-Options を設定しているため、フレーム内では動作しません。新しいタブでは遊べます。",
+    "play.backToCatalog":
+        "カタログに戻る",
+    "play.allGames":
+        "すべて",
+    "play.gameCount":
+        "{count} 本",
+    "play.notFound":
+        "そのゲームは見つかりませんでした。",
+    "play.externalNote":
+        "このゲームは配信元の環境で動作し、Game9K の環境では動作しません。",
+    "play.category.puzzle":
+        "パズル",
+    "play.category.arcade":
+        "アーケード",
+    "play.category.match3":
+        "マッチ3",
+    "play.category.mahjong":
+        "麻雀",
+    "play.category.cards":
+        "カードと記憶",
+    "play.category.quiz":
+        "クイズ",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "アドベンチャー",
+    "play.category.platform":
+        "プラットフォーマー",
+    "play.category.shooter":
+        "シューティング",
+    "play.category.racing":
+        "レース",
+    "play.category.sports":
+        "スポーツ",
+    "play.category.stickman":
+        "スティックマン",
+    "play.category.girls":
+        "ガールズ",
+    "play.showLess":
+        "折りたたむ",
+    "play.browseAll":
+        "{count} 本すべてを見る",
 };
 
 const ko: Catalogue = {
@@ -12087,6 +12753,72 @@ const ko: Catalogue = {
         "처리 중…",
     "a11y.profileMenu":
         "프로필 메뉴 열기",
+    "play.title":
+        "바로 플레이 아케이드",
+    "play.subtitle":
+        "설치 없이 즐기는 무료 브라우저 게임 {count}개. IGDB 백로그와 분리된 두 번째 카탈로그입니다.",
+    "play.nav":
+        "플레이",
+    "play.sourceArcade":
+        "출처: PlayCombo — 임베드 게임이며 백로그에 저장되지 않습니다",
+    "play.sourceIgdb":
+        "출처: IGDB — 백로그에서 관리하는 게임",
+    "play.searchPlaceholder":
+        "바로 플레이 게임 검색...",
+    "play.noResults":
+        "검색과 일치하는 게임이 없습니다.",
+    "play.play":
+        "플레이",
+    "play.openExternal":
+        "새 탭에서 열기",
+    "play.loading":
+        "게임을 불러오는 중…",
+    "play.blockedTitle":
+        "이 게임은 임베드를 차단합니다",
+    "play.blockedText":
+        "배급사가 X-Frame-Options를 설정해 프레임 안에서는 실행되지 않습니다. 새 탭에서는 플레이할 수 있습니다.",
+    "play.backToCatalog":
+        "카탈로그로 돌아가기",
+    "play.allGames":
+        "전체",
+    "play.gameCount":
+        "{count}개",
+    "play.notFound":
+        "해당 게임을 찾을 수 없습니다.",
+    "play.externalNote":
+        "게임은 배급사의 인프라에서 실행되며 Game9K의 인프라가 아닙니다.",
+    "play.category.puzzle":
+        "퍼즐",
+    "play.category.arcade":
+        "아케이드",
+    "play.category.match3":
+        "매치 3",
+    "play.category.mahjong":
+        "마작",
+    "play.category.cards":
+        "카드와 기억",
+    "play.category.quiz":
+        "퀴즈",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "어드벤처",
+    "play.category.platform":
+        "플랫포머",
+    "play.category.shooter":
+        "슈팅",
+    "play.category.racing":
+        "레이싱",
+    "play.category.sports":
+        "스포츠",
+    "play.category.stickman":
+        "스틱맨",
+    "play.category.girls":
+        "걸즈",
+    "play.showLess":
+        "접기",
+    "play.browseAll":
+        "게임 {count}개 모두 보기",
 };
 
 const it: Catalogue = {
@@ -13182,6 +13914,72 @@ const it: Catalogue = {
         "Elaborazione…",
     "a11y.profileMenu":
         "Apri il menu del profilo",
+    "play.title":
+        "Arcade da giocare subito",
+    "play.subtitle":
+        "{count} giochi browser gratuiti, senza installazione. Un secondo catalogo, separato dal tuo backlog IGDB.",
+    "play.nav":
+        "Gioca",
+    "play.sourceArcade":
+        "Fonte: PlayCombo — giochi incorporati, mai salvati nel tuo backlog",
+    "play.sourceIgdb":
+        "Fonte: IGDB — giochi che segui nel tuo backlog",
+    "play.searchPlaceholder":
+        "Cerca giochi istantanei...",
+    "play.noResults":
+        "Nessun gioco corrisponde alla ricerca.",
+    "play.play":
+        "Gioca",
+    "play.openExternal":
+        "Apri in una nuova scheda",
+    "play.loading":
+        "Caricamento del gioco…",
+    "play.blockedTitle":
+        "Questo gioco blocca l’incorporamento",
+    "play.blockedText":
+        "L’editore imposta X-Frame-Options, quindi il gioco non funziona in un riquadro. In una nuova scheda sì.",
+    "play.backToCatalog":
+        "Torna al catalogo",
+    "play.allGames":
+        "Tutti",
+    "play.gameCount":
+        "{count} giochi",
+    "play.notFound":
+        "Impossibile trovare quel gioco.",
+    "play.externalNote":
+        "Il gioco gira sull’infrastruttura dell’editore, non su quella di Game9K.",
+    "play.category.puzzle":
+        "Rompicapo",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Match-3",
+    "play.category.mahjong":
+        "Mahjong",
+    "play.category.cards":
+        "Carte e memoria",
+    "play.category.quiz":
+        "Quiz",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Avventura",
+    "play.category.platform":
+        "Piattaforme",
+    "play.category.shooter":
+        "Sparatutto",
+    "play.category.racing":
+        "Corse",
+    "play.category.sports":
+        "Sport",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Ragazze",
+    "play.showLess":
+        "Mostra meno",
+    "play.browseAll":
+        "Sfoglia tutti i {count} giochi",
 };
 
 export type TranslationKey = keyof typeof vi;
@@ -13193,3 +13991,14 @@ export const translations: Record<LocaleCode, Catalogue> = {
 };
 
 export { vi as baseCatalogue };
+
+/**
+ * Whether a locale actually defines a key.
+ *
+ * Added for the PlayCombo arcade: some of its strings are optional in a locale
+ * (a category name nobody has translated yet) and the UI needs to fall back to a
+ * readable English label instead of printing the raw key on screen.
+ */
+export function translationExists(locale: LocaleCode, key: string): boolean {
+    return Object.prototype.hasOwnProperty.call(translations[locale], key);
+}
