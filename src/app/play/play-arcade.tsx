@@ -135,12 +135,20 @@ export default function PlayArcade() {
                     have actually opened a game. */}
                 <RecentlyPlayed />
 
-                {/* 1. Search. First control on the page, as in the reference. */}
-                <div className="mb-4">
+                {/* 1 + 2. Search and category chooser, side by side on one
+                    row: search first, then the <select>. The label text was
+                    dropped on purpose - the placeholder and the select's own
+                    option text identify both controls, and the visible words
+                    are now the user's own query and the choice. The <select>
+                    keeps an aria-label so the control is still named for
+                    assistive tech. The rail stays below for pointer users
+                    because it shows the counts and switches in one click; both
+                    read and write `active`, so they cannot disagree. */}
+                <div className="mb-4 flex flex-wrap items-center gap-2 sm:flex-nowrap">
                     <label htmlFor="play-search" className="sr-only">
                         {t('play.searchPlaceholder')}
                     </label>
-                    <div className="relative max-w-xl">
+                    <div className="relative min-w-0 flex-1">
                         <input
                             id="play-search"
                             type="search"
@@ -151,28 +159,13 @@ export default function PlayArcade() {
                         />
                         <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
                     </div>
-                </div>
-
-                {/* 2. Category chooser, after the search box. Two controls for
-                    the same state on purpose: the <select> is the one the
-                    reference portal opens with and the only workable control on
-                    a phone, where 15 chips in a horizontal rail hide most of
-                    themselves off-screen; the rail stays for pointer users
-                    because it shows the counts and switches in one click. Both
-                    read and write `active`, so they cannot disagree. */}
-                <div className="mb-4">
-                    <label
-                        htmlFor="play-category"
-                        className="mb-2 block text-sm font-medium text-color_text"
-                    >
-                        {t('play.chooseCategory')}
-                    </label>
-                    <div className="relative max-w-xl">
+                    <div className="relative w-full sm:w-auto sm:shrink-0">
                         <select
                             id="play-category"
                             value={active}
+                            aria-label={t('play.chooseCategory')}
                             onChange={(event) => selectCategory(event.target.value as PlayComboCategoryId | 'all')}
-                            className="w-full appearance-none rounded-lg border border-border_detail bg-color_sec px-4 py-3 pr-11 text-color_text transition-colors hover:bg-color_hover focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20"
+                            className="w-full appearance-none rounded-lg border border-border_detail bg-color_sec py-3 pl-4 pr-11 text-color_text transition-colors hover:bg-color_hover focus:border-border_detail_sec focus:outline-none focus:ring-2 focus:ring-color_accent/20 sm:w-auto sm:max-w-[16rem]"
                         >
                             <option value="all">
                                 {t('play.chooseCategoryAll', { count: playComboCount })}
