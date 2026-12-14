@@ -11,6 +11,8 @@ import { AdminProfileIndicator } from "@/src/components/admin-profile-indicator"
 import { ProfileLoadError } from "@/src/components/profile-load-error";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
+import { prisma } from "@/src/lib/prisma";
+import { reviewViewer, visibleReviewWhere } from "@/src/lib/reviewVisibility";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -65,6 +67,34 @@ export default async function Profile({ params }: Props) {
       }
     }
 
+    // Fast, DB-only facts that belong in the FIRST paint: the header numbers
+    // and the status chips render server-side while the heavy part (the IGDB
+    // game details for the grid) keeps loading asynchronously on the client
+    // through /api/profile/getInitialData. A failure here is non-fatal - that
+    // client call fills the same numbers in later.
+    let initialStatusCounts: Record<string, number> | undefined;
+    let initialReviewCount: number | undefined;
+    try {
+      const [statusGroups, viewer] = await Promise.all([
+        prisma.userGameStatus.groupBy({
+          by: ["status"],
+          where: { userId: userData.id },
+          _count: { status: true },
+        }),
+        reviewViewer(),
+      ]);
+      const counts: Record<string, number> = {};
+      statusGroups.forEach((g) => {
+        counts[g.status] = g._count.status;
+      });
+      initialStatusCounts = counts;
+      initialReviewCount = await prisma.review.count({
+        where: { userId: userData.id, ...visibleReviewWhere(viewer) },
+      });
+    } catch (error) {
+      console.error("Error prefetching profile stats:", error);
+    }
+
     return (
       <ProfilePage
         userId={userData.id}
@@ -76,6 +106,8 @@ export default async function Profile({ params }: Props) {
         bio={userData.bio}
         isProfilePublic={userData.isProfilePublic}
         isPrivateProfile={!userData.isProfilePublic}
+        initialStatusCounts={initialStatusCounts}
+        initialReviewCount={initialReviewCount}
       />
     );
 
