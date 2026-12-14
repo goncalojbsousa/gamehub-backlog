@@ -13,7 +13,7 @@ import { useUser } from "@/src/context/userContext";
  * trailing marker is kept as literal text rather than swallowed, so a typo in
  * one translation shows up instead of silently bolding the rest of the line.
  */
-function emphasis(text: string): { text: string; bold: boolean }[] {
+export function emphasis(text: string): { text: string; bold: boolean }[] {
   const parts = text.split('**');
   const runs = parts.map((part, index) => ({ text: part, bold: index % 2 === 1 }));
   if (parts.length % 2 === 0) {

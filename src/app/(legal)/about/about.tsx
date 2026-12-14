@@ -3,7 +3,7 @@
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Logo } from "@/src/components/svg/logo";
-import { IntroFeatures, IntroCallToAction } from "@/src/components/introduction-section";
+import { IntroFeatures, IntroCallToAction, emphasis } from "@/src/components/introduction-section";
 import { useLanguage } from "@/src/context/languageContext";
 
 /**
@@ -64,7 +64,15 @@ export const AboutPage: React.FC = () => {
                 <div className="container mx-auto px-4 lg:px-8 pt-8">
                     <div className="max-w-4xl mx-auto text-center">
                         <p className="text-xl lg:text-2xl text-color_text_sec mb-8 leading-relaxed">
-                            {t('intro.subtitle')}
+                            {emphasis(t('intro.subtitle')).map((run, index) =>
+                                run.bold ? (
+                                    <strong key={index} className="font-semibold text-color_text">
+                                        {run.text}
+                                    </strong>
+                                ) : (
+                                    <span key={index}>{run.text}</span>
+                                )
+                            )}
                         </p>
                         <IntroCallToAction />
                     </div>
