@@ -2507,6 +2507,58 @@ const vi = {
         "Giới thiệu",
     "gamepage.foldRelated":
         "Game liên quan",
+    "roadmap.item.4.0.0.title":
+        "Giai đoạn 1 · Chơi ngay, tiến bộ, rủ bạn",
+    "roadmap.item.4.0.0.description":
+        "Game9K cho mọi người chơi: mở là chơi, thấy rõ mình tiến bộ, và rủ bạn qua một đường link.",
+    "roadmap.item.4.0.0.features.1":
+        "Hơn 1.500 game chơi ngay, tuyển chọn bằng điểm chất lượng Q",
+    "roadmap.item.4.0.0.features.2":
+        "Thẻ kết quả, kỷ lục và thách đấu bạn bè qua link",
+    "roadmap.item.4.0.0.features.3":
+        "Thử thách hằng ngày và chuỗi ngày có ngày nghỉ",
+    "roadmap.item.4.0.0.features.4":
+        "Cấp độ, XP, huy hiệu và hồ sơ 6 kỹ năng",
+    "roadmap.item.4.0.0.features.5":
+        "Nhóm bạn: chuỗi ngày và bảng điểm chung",
+    "roadmap.item.4.0.0.features.6":
+        "Tổng kết tuần và năm, có thẻ để chia sẻ",
+    "roadmap.item.4.0.0.features.7":
+        "Đăng nhập Zalo; tiến trình chơi khách được giữ khi đăng nhập",
+    "roadmap.item.4.0.0.features.8":
+        "Sự kiện Giáng Sinh 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Chia sẻ qua Zalo trước tiên; đo hệ số lan truyền K mỗi tuần",
+    "roadmap.item.4.0.0.improvements.2":
+        "Giới hạn giờ chơi cho người dưới 18 tuổi trên mọi thiết bị",
+    "roadmap.item.4.0.0.improvements.3":
+        "Gọn hơn trên điện thoại: tấm trượt, accordion, tải dần",
+    "roadmap.item.4.0.0.fixes.1":
+        "Gỡ toàn bộ game bài và game cá cược",
+    "roadmap.item.5.0.0.title":
+        "Giai đoạn 2 · Mở cho studio game",
+    "roadmap.item.5.0.0.description":
+        "Studio game Việt nộp game, xem số liệu và nhận doanh thu; gói Plus cho người chơi muốn ủng hộ.",
+    "roadmap.item.5.0.0.features.1":
+        "Cổng Studio: nộp game, studio nhận 65% doanh thu trên lưu lượng Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Bảng số liệu cho studio và thử nghiệm mềm trước khi lên kệ",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: hỗ trợ studio, giải ngân theo mốc",
+    "roadmap.item.5.0.0.features.4":
+        "Gói Game9K Plus: bỏ quảng cáo và giữ lịch sử đầy đủ",
+    "roadmap.item.5.0.0.features.5":
+        "Thông báo đẩy cho thử thách hằng ngày (tự chọn bật)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Phòng chơi chung qua link, sau khi có ý kiến luật sư",
+    "roadmap.item.6.0.0.title":
+        "Giai đoạn 3 · Game9K cho doanh nghiệp",
+    "roadmap.item.6.0.0.description":
+        "Đưa kho game đã tuyển chọn vào ứng dụng của đối tác (ví, ngân hàng, nhà mạng).",
+    "roadmap.item.6.0.0.features.1":
+        "Bản white-label cho 1–2 đối tác thử đầu tiên",
+    "roadmap.item.6.0.0.features.2":
+        "Trang Game9K cho doanh nghiệp công khai",
 };
 
 const en: Catalogue = {
@@ -4954,6 +5006,58 @@ const en: Catalogue = {
         "About",
     "gamepage.foldRelated":
         "Related games",
+    "roadmap.item.4.0.0.title":
+        "Phase 1 · Play now, get better, bring friends",
+    "roadmap.item.4.0.0.description":
+        "Game9K for every player: open and play, see your progress, and bring friends with one link.",
+    "roadmap.item.4.0.0.features.1":
+        "1,500+ instant-play games, curated by a quality score Q",
+    "roadmap.item.4.0.0.features.2":
+        "Result cards, records and friend challenges by link",
+    "roadmap.item.4.0.0.features.3":
+        "Daily challenge and a streak with rest days",
+    "roadmap.item.4.0.0.features.4":
+        "Levels, XP, badges and a six-skill profile",
+    "roadmap.item.4.0.0.features.5":
+        "Friend groups: shared streaks and leaderboards",
+    "roadmap.item.4.0.0.features.6":
+        "Weekly and yearly recaps with a card to share",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo sign-in; guest progress is kept when you sign in",
+    "roadmap.item.4.0.0.features.8":
+        "Christmas 2026 event",
+    "roadmap.item.4.0.0.improvements.1":
+        "Zalo-first sharing; the K factor is measured weekly",
+    "roadmap.item.4.0.0.improvements.2":
+        "Play-time limits for under-18s on every device",
+    "roadmap.item.4.0.0.improvements.3":
+        "Tidier on phones: bottom sheets, accordions, progressive loading",
+    "roadmap.item.4.0.0.fixes.1":
+        "Removed every card and gambling game",
+    "roadmap.item.5.0.0.title":
+        "Phase 2 · Open to game studios",
+    "roadmap.item.5.0.0.description":
+        "Vietnamese studios submit games, see their numbers and earn revenue; a Plus plan for players who want to support.",
+    "roadmap.item.5.0.0.features.1":
+        "Studio portal: submit games, studios keep 65% of revenue on Game9K traffic",
+    "roadmap.item.5.0.0.features.2":
+        "Studio dashboard and a soft test before going on the shelf",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: studio funding released by milestones",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: no ads and full history",
+    "roadmap.item.5.0.0.features.5":
+        "Push reminders for the daily challenge (opt-in)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Play-together rooms by link, once legal review is done",
+    "roadmap.item.6.0.0.title":
+        "Phase 3 · Game9K for business",
+    "roadmap.item.6.0.0.description":
+        "Bringing the curated catalogue into partners' apps (wallets, banks, carriers).",
+    "roadmap.item.6.0.0.features.1":
+        "A white-label build for the first one or two pilot partners",
+    "roadmap.item.6.0.0.features.2":
+        "A public Game9K for business page",
 };
 
 const zh: Catalogue = {
@@ -7401,6 +7505,58 @@ const zh: Catalogue = {
         "简介",
     "gamepage.foldRelated":
         "相关游戏",
+    "roadmap.item.4.0.0.title":
+        "第一阶段 · 即玩、进步、约朋友",
+    "roadmap.item.4.0.0.description":
+        "面向所有玩家的 Game9K：打开即玩，看见自己的进步，一条链接约朋友。",
+    "roadmap.item.4.0.0.features.1":
+        "1500+ 款即玩游戏，按质量分 Q 精选",
+    "roadmap.item.4.0.0.features.2":
+        "成绩卡、纪录和链接好友挑战",
+    "roadmap.item.4.0.0.features.3":
+        "每日挑战和带休息日的连续天数",
+    "roadmap.item.4.0.0.features.4":
+        "等级、XP、徽章和六项技能档案",
+    "roadmap.item.4.0.0.features.5":
+        "好友群组：共同连续天数和排行榜",
+    "roadmap.item.4.0.0.features.6":
+        "每周和年度总结，附可分享卡片",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo 登录；登录后保留游客进度",
+    "roadmap.item.4.0.0.features.8":
+        "2026 圣诞活动",
+    "roadmap.item.4.0.0.improvements.1":
+        "优先 Zalo 分享；每周衡量 K 系数",
+    "roadmap.item.4.0.0.improvements.2":
+        "18 岁以下玩家的全设备时长限制",
+    "roadmap.item.4.0.0.improvements.3":
+        "手机端更简洁：底部弹层、折叠面板、渐进加载",
+    "roadmap.item.4.0.0.fixes.1":
+        "移除所有棋牌和博彩类游戏",
+    "roadmap.item.5.0.0.title":
+        "第二阶段 · 向游戏工作室开放",
+    "roadmap.item.5.0.0.description":
+        "越南工作室提交游戏、查看数据并获得收入；为想支持的玩家推出 Plus 方案。",
+    "roadmap.item.5.0.0.features.1":
+        "工作室门户：提交游戏，Game9K 流量收入工作室得 65%",
+    "roadmap.item.5.0.0.features.2":
+        "工作室数据面板和上架前的软测试",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad：按里程碑拨款支持工作室",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus：去广告并保留完整历史",
+    "roadmap.item.5.0.0.features.5":
+        "每日挑战推送提醒（可选开启）",
+    "roadmap.item.5.0.0.improvements.1":
+        "法律审核完成后推出链接组队房间",
+    "roadmap.item.6.0.0.title":
+        "第三阶段 · 企业版 Game9K",
+    "roadmap.item.6.0.0.description":
+        "将精选游戏库接入合作伙伴应用（钱包、银行、运营商）。",
+    "roadmap.item.6.0.0.features.1":
+        "为首批 1–2 个试点合作伙伴提供白标版本",
+    "roadmap.item.6.0.0.features.2":
+        "公开的企业版 Game9K 页面",
 };
 
 const es: Catalogue = {
@@ -9848,6 +10004,58 @@ const es: Catalogue = {
         "Acerca de",
     "gamepage.foldRelated":
         "Juegos relacionados",
+    "roadmap.item.4.0.0.title":
+        "Fase 1 · Juega ya, mejora, invita amigos",
+    "roadmap.item.4.0.0.description":
+        "Game9K para todos: abre y juega, ve tu progreso e invita amigos con un enlace.",
+    "roadmap.item.4.0.0.features.1":
+        "Más de 1.500 juegos al instante, seleccionados por la puntuación de calidad Q",
+    "roadmap.item.4.0.0.features.2":
+        "Tarjetas de resultado, récords y retos a amigos por enlace",
+    "roadmap.item.4.0.0.features.3":
+        "Reto diario y racha con días de descanso",
+    "roadmap.item.4.0.0.features.4":
+        "Niveles, XP, insignias y perfil de seis habilidades",
+    "roadmap.item.4.0.0.features.5":
+        "Grupos de amigos: rachas y clasificaciones compartidas",
+    "roadmap.item.4.0.0.features.6":
+        "Resúmenes semanales y anuales con tarjeta para compartir",
+    "roadmap.item.4.0.0.features.7":
+        "Inicio de sesión con Zalo; el progreso de invitado se conserva",
+    "roadmap.item.4.0.0.features.8":
+        "Evento de Navidad 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Compartir primero por Zalo; el factor K se mide cada semana",
+    "roadmap.item.4.0.0.improvements.2":
+        "Límites de tiempo para menores de 18 en todos los dispositivos",
+    "roadmap.item.4.0.0.improvements.3":
+        "Más ordenado en el móvil: paneles inferiores, acordeones, carga progresiva",
+    "roadmap.item.4.0.0.fixes.1":
+        "Retirados todos los juegos de cartas y de apuestas",
+    "roadmap.item.5.0.0.title":
+        "Fase 2 · Abierto a estudios de juegos",
+    "roadmap.item.5.0.0.description":
+        "Los estudios vietnamitas envían juegos, ven sus datos y ganan ingresos; plan Plus para quien quiera apoyar.",
+    "roadmap.item.5.0.0.features.1":
+        "Portal de estudios: envía juegos; el estudio recibe el 65% de los ingresos del tráfico de Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Panel para estudios y prueba suave antes de publicar",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: financiación por hitos para estudios",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: sin anuncios e historial completo",
+    "roadmap.item.5.0.0.features.5":
+        "Avisos push del reto diario (opcionales)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Salas para jugar juntos por enlace, tras la revisión legal",
+    "roadmap.item.6.0.0.title":
+        "Fase 3 · Game9K para empresas",
+    "roadmap.item.6.0.0.description":
+        "Llevar el catálogo seleccionado a las apps de socios (billeteras, bancos, operadoras).",
+    "roadmap.item.6.0.0.features.1":
+        "Versión white-label para los primeros 1–2 socios piloto",
+    "roadmap.item.6.0.0.features.2":
+        "Página pública de Game9K para empresas",
 };
 
 const hi: Catalogue = {
@@ -12295,6 +12503,58 @@ const hi: Catalogue = {
         "परिचय",
     "gamepage.foldRelated":
         "संबंधित गेम",
+    "roadmap.item.4.0.0.title":
+        "चरण 1 · तुरंत खेलें, बेहतर बनें, दोस्तों को लाएँ",
+    "roadmap.item.4.0.0.description":
+        "हर खिलाड़ी के लिए Game9K: खोलें और खेलें, अपनी प्रगति देखें, एक लिंक से दोस्तों को बुलाएँ।",
+    "roadmap.item.4.0.0.features.1":
+        "1,500+ तुरंत खेलने वाले गेम, गुणवत्ता स्कोर Q से चुने गए",
+    "roadmap.item.4.0.0.features.2":
+        "रिज़ल्ट कार्ड, रिकॉर्ड और लिंक से दोस्तों को चुनौती",
+    "roadmap.item.4.0.0.features.3":
+        "रोज़ की चुनौती और आराम वाले दिनों के साथ स्ट्रीक",
+    "roadmap.item.4.0.0.features.4":
+        "लेवल, XP, बैज और छह कौशलों वाली प्रोफ़ाइल",
+    "roadmap.item.4.0.0.features.5":
+        "दोस्तों के समूह: साझा स्ट्रीक और लीडरबोर्ड",
+    "roadmap.item.4.0.0.features.6":
+        "साझा करने लायक कार्ड के साथ साप्ताहिक और सालाना सारांश",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo से साइन इन; साइन इन करने पर गेस्ट प्रगति बनी रहती है",
+    "roadmap.item.4.0.0.features.8":
+        "क्रिसमस 2026 इवेंट",
+    "roadmap.item.4.0.0.improvements.1":
+        "पहले Zalo से साझा; K फ़ैक्टर हर हफ़्ते मापा जाता है",
+    "roadmap.item.4.0.0.improvements.2":
+        "18 से कम उम्र वालों के लिए हर डिवाइस पर खेलने की समय सीमा",
+    "roadmap.item.4.0.0.improvements.3":
+        "फ़ोन पर ज़्यादा साफ़: बॉटम शीट, अकॉर्डियन, धीरे-धीरे लोडिंग",
+    "roadmap.item.4.0.0.fixes.1":
+        "सभी कार्ड और जुए वाले गेम हटाए गए",
+    "roadmap.item.5.0.0.title":
+        "चरण 2 · गेम स्टूडियो के लिए खुला",
+    "roadmap.item.5.0.0.description":
+        "वियतनामी स्टूडियो गेम भेजें, आँकड़े देखें और कमाएँ; सपोर्ट करने वालों के लिए Plus प्लान।",
+    "roadmap.item.5.0.0.features.1":
+        "स्टूडियो पोर्टल: गेम भेजें, Game9K ट्रैफ़िक की कमाई का 65% स्टूडियो को",
+    "roadmap.item.5.0.0.features.2":
+        "स्टूडियो डैशबोर्ड और शेल्फ़ पर आने से पहले सॉफ़्ट टेस्ट",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: माइलस्टोन के हिसाब से स्टूडियो फ़ंडिंग",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: बिना विज्ञापन और पूरी हिस्ट्री",
+    "roadmap.item.5.0.0.features.5":
+        "रोज़ की चुनौती के पुश रिमाइंडर (चाहें तो चालू करें)",
+    "roadmap.item.5.0.0.improvements.1":
+        "कानूनी समीक्षा के बाद लिंक से साथ खेलने वाले रूम",
+    "roadmap.item.6.0.0.title":
+        "चरण 3 · व्यवसायों के लिए Game9K",
+    "roadmap.item.6.0.0.description":
+        "चुने हुए गेम कैटलॉग को पार्टनर ऐप्स (वॉलेट, बैंक, टेलीकॉम) में लाना।",
+    "roadmap.item.6.0.0.features.1":
+        "पहले 1–2 पायलट पार्टनर के लिए व्हाइट-लेबल बिल्ड",
+    "roadmap.item.6.0.0.features.2":
+        "व्यवसायों के लिए Game9K का सार्वजनिक पेज",
 };
 
 const ar: Catalogue = {
@@ -14742,6 +15002,58 @@ const ar: Catalogue = {
         "نبذة",
     "gamepage.foldRelated":
         "ألعاب ذات صلة",
+    "roadmap.item.4.0.0.title":
+        "المرحلة 1 · العب فورًا، تقدّم، ادعُ أصدقاءك",
+    "roadmap.item.4.0.0.description":
+        "Game9K لكل لاعب: افتح والعب، شاهد تقدّمك، وادعُ أصدقاءك برابط واحد.",
+    "roadmap.item.4.0.0.features.1":
+        "أكثر من 1500 لعبة فورية مختارة بمؤشر الجودة Q",
+    "roadmap.item.4.0.0.features.2":
+        "بطاقات النتائج والأرقام القياسية وتحدّي الأصدقاء برابط",
+    "roadmap.item.4.0.0.features.3":
+        "تحدٍّ يومي وسلسلة أيام مع أيام راحة",
+    "roadmap.item.4.0.0.features.4":
+        "مستويات ونقاط خبرة وشارات وملف من ست مهارات",
+    "roadmap.item.4.0.0.features.5":
+        "مجموعات الأصدقاء: سلاسل وترتيب مشترك",
+    "roadmap.item.4.0.0.features.6":
+        "ملخصات أسبوعية وسنوية مع بطاقة للمشاركة",
+    "roadmap.item.4.0.0.features.7":
+        "تسجيل الدخول عبر Zalo؛ يُحفظ تقدّم الضيف عند الدخول",
+    "roadmap.item.4.0.0.features.8":
+        "فعالية عيد الميلاد 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "المشاركة عبر Zalo أولًا؛ يُقاس معامل K أسبوعيًا",
+    "roadmap.item.4.0.0.improvements.2":
+        "حدود وقت اللعب لمن هم دون 18 على كل الأجهزة",
+    "roadmap.item.4.0.0.improvements.3":
+        "أرتب على الهاتف: ألواح سفلية وقوائم قابلة للطي وتحميل تدريجي",
+    "roadmap.item.4.0.0.fixes.1":
+        "إزالة جميع ألعاب الورق والقمار",
+    "roadmap.item.5.0.0.title":
+        "المرحلة 2 · الانفتاح على استوديوهات الألعاب",
+    "roadmap.item.5.0.0.description":
+        "تقدّم الاستوديوهات الفيتنامية ألعابها وترى أرقامها وتحقق الإيرادات؛ وخطة Plus لمن يريد الدعم.",
+    "roadmap.item.5.0.0.features.1":
+        "بوابة الاستوديو: قدّم ألعابك واحصل على 65% من إيرادات زيارات Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "لوحة بيانات للاستوديو واختبار تمهيدي قبل العرض",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: تمويل الاستوديوهات على مراحل",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: بلا إعلانات مع السجل الكامل",
+    "roadmap.item.5.0.0.features.5":
+        "تنبيهات للتحدي اليومي (اختيارية)",
+    "roadmap.item.5.0.0.improvements.1":
+        "غرف لعب جماعي برابط بعد المراجعة القانونية",
+    "roadmap.item.6.0.0.title":
+        "المرحلة 3 · Game9K للأعمال",
+    "roadmap.item.6.0.0.description":
+        "إدخال المكتبة المختارة في تطبيقات الشركاء (المحافظ والبنوك وشركات الاتصالات).",
+    "roadmap.item.6.0.0.features.1":
+        "نسخة بعلامة الشريك لأول شريك أو شريكين تجريبيين",
+    "roadmap.item.6.0.0.features.2":
+        "صفحة عامة لـ Game9K للأعمال",
 };
 
 const fr: Catalogue = {
@@ -17189,6 +17501,58 @@ const fr: Catalogue = {
         "À propos",
     "gamepage.foldRelated":
         "Jeux associés",
+    "roadmap.item.4.0.0.title":
+        "Phase 1 · Jouer tout de suite, progresser, inviter ses amis",
+    "roadmap.item.4.0.0.description":
+        "Game9K pour tous : ouvrez et jouez, voyez vos progrès, invitez vos amis avec un lien.",
+    "roadmap.item.4.0.0.features.1":
+        "Plus de 1 500 jeux instantanés, sélectionnés par un score de qualité Q",
+    "roadmap.item.4.0.0.features.2":
+        "Cartes de résultat, records et défis entre amis par lien",
+    "roadmap.item.4.0.0.features.3":
+        "Défi du jour et série avec jours de repos",
+    "roadmap.item.4.0.0.features.4":
+        "Niveaux, XP, badges et profil à six compétences",
+    "roadmap.item.4.0.0.features.5":
+        "Groupes d'amis : séries et classements partagés",
+    "roadmap.item.4.0.0.features.6":
+        "Récaps hebdomadaires et annuels avec carte à partager",
+    "roadmap.item.4.0.0.features.7":
+        "Connexion Zalo ; la progression invitée est conservée",
+    "roadmap.item.4.0.0.features.8":
+        "Événement de Noël 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Partage Zalo d'abord ; facteur K mesuré chaque semaine",
+    "roadmap.item.4.0.0.improvements.2":
+        "Limites de temps de jeu pour les moins de 18 ans sur tous les appareils",
+    "roadmap.item.4.0.0.improvements.3":
+        "Plus clair sur mobile : panneaux, accordéons, chargement progressif",
+    "roadmap.item.4.0.0.fixes.1":
+        "Retrait de tous les jeux de cartes et d'argent",
+    "roadmap.item.5.0.0.title":
+        "Phase 2 · Ouverture aux studios",
+    "roadmap.item.5.0.0.description":
+        "Les studios vietnamiens soumettent leurs jeux, voient leurs chiffres et touchent des revenus ; une offre Plus pour qui veut soutenir.",
+    "roadmap.item.5.0.0.features.1":
+        "Portail studio : soumettez vos jeux, 65 % des revenus du trafic Game9K pour le studio",
+    "roadmap.item.5.0.0.features.2":
+        "Tableau de bord studio et test discret avant la mise en rayon",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad : financement des studios par étapes",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus : sans pub et historique complet",
+    "roadmap.item.5.0.0.features.5":
+        "Rappels push du défi du jour (sur activation)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Salons de jeu par lien, après avis juridique",
+    "roadmap.item.6.0.0.title":
+        "Phase 3 · Game9K pour les entreprises",
+    "roadmap.item.6.0.0.description":
+        "Intégrer le catalogue sélectionné aux applis partenaires (portefeuilles, banques, opérateurs).",
+    "roadmap.item.6.0.0.features.1":
+        "Version marque blanche pour les 1 ou 2 premiers partenaires pilotes",
+    "roadmap.item.6.0.0.features.2":
+        "Page publique Game9K pour les entreprises",
 };
 
 const pt: Catalogue = {
@@ -19636,6 +20000,58 @@ const pt: Catalogue = {
         "Sobre",
     "gamepage.foldRelated":
         "Jogos relacionados",
+    "roadmap.item.4.0.0.title":
+        "Fase 1 · Jogue já, evolua, chame os amigos",
+    "roadmap.item.4.0.0.description":
+        "Game9K para todos: abra e jogue, veja seu progresso e chame amigos com um link.",
+    "roadmap.item.4.0.0.features.1":
+        "Mais de 1.500 jogos instantâneos, selecionados pela nota de qualidade Q",
+    "roadmap.item.4.0.0.features.2":
+        "Cartões de resultado, recordes e desafios entre amigos por link",
+    "roadmap.item.4.0.0.features.3":
+        "Desafio diário e sequência com dias de folga",
+    "roadmap.item.4.0.0.features.4":
+        "Níveis, XP, insígnias e perfil de seis habilidades",
+    "roadmap.item.4.0.0.features.5":
+        "Grupos de amigos: sequências e placares compartilhados",
+    "roadmap.item.4.0.0.features.6":
+        "Resumos semanais e anuais com cartão para compartilhar",
+    "roadmap.item.4.0.0.features.7":
+        "Login com Zalo; o progresso de convidado é mantido",
+    "roadmap.item.4.0.0.features.8":
+        "Evento de Natal 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Compartilhamento pelo Zalo primeiro; fator K medido toda semana",
+    "roadmap.item.4.0.0.improvements.2":
+        "Limite de tempo de jogo para menores de 18 em todos os aparelhos",
+    "roadmap.item.4.0.0.improvements.3":
+        "Mais organizado no celular: painéis inferiores, acordeões, carregamento gradual",
+    "roadmap.item.4.0.0.fixes.1":
+        "Removidos todos os jogos de cartas e de apostas",
+    "roadmap.item.5.0.0.title":
+        "Fase 2 · Aberto para estúdios de jogos",
+    "roadmap.item.5.0.0.description":
+        "Estúdios vietnamitas enviam jogos, veem seus números e recebem receita; plano Plus para quem quiser apoiar.",
+    "roadmap.item.5.0.0.features.1":
+        "Portal de estúdios: envie jogos; o estúdio fica com 65% da receita do tráfego do Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Painel para estúdios e teste suave antes de ir para a vitrine",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: financiamento de estúdios por marcos",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: sem anúncios e histórico completo",
+    "roadmap.item.5.0.0.features.5":
+        "Lembretes push do desafio diário (opcional)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Salas para jogar junto por link, após análise jurídica",
+    "roadmap.item.6.0.0.title":
+        "Fase 3 · Game9K para empresas",
+    "roadmap.item.6.0.0.description":
+        "Levar o catálogo selecionado aos apps de parceiros (carteiras, bancos, operadoras).",
+    "roadmap.item.6.0.0.features.1":
+        "Versão white-label para os primeiros 1–2 parceiros-piloto",
+    "roadmap.item.6.0.0.features.2":
+        "Página pública do Game9K para empresas",
 };
 
 const ru: Catalogue = {
@@ -22083,6 +22499,58 @@ const ru: Catalogue = {
         "Об игре",
     "gamepage.foldRelated":
         "Похожие игры",
+    "roadmap.item.4.0.0.title":
+        "Этап 1 · Играй сразу, расти, зови друзей",
+    "roadmap.item.4.0.0.description":
+        "Game9K для всех: открыл и играешь, видишь свой прогресс, зовёшь друзей одной ссылкой.",
+    "roadmap.item.4.0.0.features.1":
+        "Более 1500 мгновенных игр, отобранных по оценке качества Q",
+    "roadmap.item.4.0.0.features.2":
+        "Карточки результатов, рекорды и вызовы друзьям по ссылке",
+    "roadmap.item.4.0.0.features.3":
+        "Ежедневное испытание и серия дней с днями отдыха",
+    "roadmap.item.4.0.0.features.4":
+        "Уровни, опыт, значки и профиль из шести навыков",
+    "roadmap.item.4.0.0.features.5":
+        "Группы друзей: общие серии и таблицы лидеров",
+    "roadmap.item.4.0.0.features.6":
+        "Итоги недели и года с карточкой для публикации",
+    "roadmap.item.4.0.0.features.7":
+        "Вход через Zalo; прогресс гостя сохраняется при входе",
+    "roadmap.item.4.0.0.features.8":
+        "Рождественское событие 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Сначала Zalo; коэффициент K измеряется каждую неделю",
+    "roadmap.item.4.0.0.improvements.2":
+        "Ограничение времени игры для младше 18 на всех устройствах",
+    "roadmap.item.4.0.0.improvements.3":
+        "Аккуратнее на телефоне: нижние панели, аккордеоны, постепенная загрузка",
+    "roadmap.item.4.0.0.fixes.1":
+        "Удалены все карточные и азартные игры",
+    "roadmap.item.5.0.0.title":
+        "Этап 2 · Открыто для игровых студий",
+    "roadmap.item.5.0.0.description":
+        "Вьетнамские студии публикуют игры, видят статистику и зарабатывают; подписка Plus для тех, кто хочет поддержать.",
+    "roadmap.item.5.0.0.features.1":
+        "Портал студий: публикуйте игры, студии получают 65% дохода с трафика Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Панель студии и мягкий тест перед выходом на витрину",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: финансирование студий по этапам",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: без рекламы и с полной историей",
+    "roadmap.item.5.0.0.features.5":
+        "Push-напоминания о ежедневном испытании (по желанию)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Комнаты для совместной игры по ссылке — после юридической проверки",
+    "roadmap.item.6.0.0.title":
+        "Этап 3 · Game9K для бизнеса",
+    "roadmap.item.6.0.0.description":
+        "Встраивание отобранного каталога в приложения партнёров (кошельки, банки, операторы).",
+    "roadmap.item.6.0.0.features.1":
+        "White-label-версия для первых 1–2 пилотных партнёров",
+    "roadmap.item.6.0.0.features.2":
+        "Публичная страница Game9K для бизнеса",
 };
 
 const ja: Catalogue = {
@@ -24530,6 +24998,58 @@ const ja: Catalogue = {
         "概要",
     "gamepage.foldRelated":
         "関連ゲーム",
+    "roadmap.item.4.0.0.title":
+        "フェーズ1 · すぐ遊ぶ、上達する、友だちを誘う",
+    "roadmap.item.4.0.0.description":
+        "すべてのプレイヤーのための Game9K：開いてすぐ遊び、上達を実感し、リンク一つで友だちを誘える。",
+    "roadmap.item.4.0.0.features.1":
+        "1,500本以上のすぐ遊べるゲームを品質スコアQで厳選",
+    "roadmap.item.4.0.0.features.2":
+        "リザルトカード、記録、リンクで友だちに挑戦",
+    "roadmap.item.4.0.0.features.3":
+        "デイリーチャレンジと休みの日がある連続記録",
+    "roadmap.item.4.0.0.features.4":
+        "レベル、XP、バッジ、6つのスキルプロフィール",
+    "roadmap.item.4.0.0.features.5":
+        "友だちグループ：共有の連続記録とランキング",
+    "roadmap.item.4.0.0.features.6":
+        "シェアできるカード付きの週・年まとめ",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo ログイン；ゲストの進行状況はログイン時に引き継ぎ",
+    "roadmap.item.4.0.0.features.8":
+        "クリスマス2026イベント",
+    "roadmap.item.4.0.0.improvements.1":
+        "Zalo優先の共有；K係数を毎週計測",
+    "roadmap.item.4.0.0.improvements.2":
+        "18歳未満のプレイ時間制限（全端末）",
+    "roadmap.item.4.0.0.improvements.3":
+        "スマホでより見やすく：ボトムシート、アコーディオン、段階的読み込み",
+    "roadmap.item.4.0.0.fixes.1":
+        "カード・ギャンブル系ゲームをすべて削除",
+    "roadmap.item.5.0.0.title":
+        "フェーズ2 · ゲームスタジオに開放",
+    "roadmap.item.5.0.0.description":
+        "ベトナムのスタジオがゲームを投稿し、数値を見て収益を得る；応援したいプレイヤー向けの Plus。",
+    "roadmap.item.5.0.0.features.1":
+        "スタジオポータル：ゲームを投稿、Game9K流入の収益の65%をスタジオへ",
+    "roadmap.item.5.0.0.features.2":
+        "スタジオ用ダッシュボードと棚に並ぶ前のソフトテスト",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad：マイルストーンごとのスタジオ支援",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus：広告なし・全履歴",
+    "roadmap.item.5.0.0.features.5":
+        "デイリーチャレンジのプッシュ通知（任意）",
+    "roadmap.item.5.0.0.improvements.1":
+        "法的確認後にリンクで一緒に遊べるルーム",
+    "roadmap.item.6.0.0.title":
+        "フェーズ3 · 企業向け Game9K",
+    "roadmap.item.6.0.0.description":
+        "厳選カタログをパートナーのアプリ（ウォレット、銀行、通信会社）へ。",
+    "roadmap.item.6.0.0.features.1":
+        "最初の1〜2社のパイロット向けホワイトラベル版",
+    "roadmap.item.6.0.0.features.2":
+        "企業向け Game9K の公開ページ",
 };
 
 const ko: Catalogue = {
@@ -26977,6 +27497,58 @@ const ko: Catalogue = {
         "소개",
     "gamepage.foldRelated":
         "관련 게임",
+    "roadmap.item.4.0.0.title":
+        "1단계 · 바로 플레이, 성장, 친구 초대",
+    "roadmap.item.4.0.0.description":
+        "모두를 위한 Game9K: 열면 바로 플레이, 성장이 보이고, 링크 하나로 친구 초대.",
+    "roadmap.item.4.0.0.features.1":
+        "품질 점수 Q로 고른 즉시 플레이 게임 1,500개 이상",
+    "roadmap.item.4.0.0.features.2":
+        "결과 카드, 기록, 링크로 친구에게 도전",
+    "roadmap.item.4.0.0.features.3":
+        "일일 도전과 휴식일이 있는 연속 기록",
+    "roadmap.item.4.0.0.features.4":
+        "레벨, XP, 배지, 6가지 기술 프로필",
+    "roadmap.item.4.0.0.features.5":
+        "친구 그룹: 함께하는 연속 기록과 순위표",
+    "roadmap.item.4.0.0.features.6":
+        "공유 카드가 있는 주간·연간 결산",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo 로그인; 로그인하면 게스트 진행 상황이 유지돼요",
+    "roadmap.item.4.0.0.features.8":
+        "2026 크리스마스 이벤트",
+    "roadmap.item.4.0.0.improvements.1":
+        "Zalo 우선 공유; K 계수를 매주 측정",
+    "roadmap.item.4.0.0.improvements.2":
+        "모든 기기에서 18세 미만 플레이 시간 제한",
+    "roadmap.item.4.0.0.improvements.3":
+        "휴대폰에서 더 깔끔하게: 하단 시트, 아코디언, 점진적 로딩",
+    "roadmap.item.4.0.0.fixes.1":
+        "카드·도박 게임 전부 삭제",
+    "roadmap.item.5.0.0.title":
+        "2단계 · 게임 스튜디오에 개방",
+    "roadmap.item.5.0.0.description":
+        "베트남 스튜디오가 게임을 제출하고 지표를 보고 수익을 얻어요; 응원하고 싶은 플레이어를 위한 Plus.",
+    "roadmap.item.5.0.0.features.1":
+        "스튜디오 포털: 게임 제출, Game9K 트래픽 수익의 65%는 스튜디오에",
+    "roadmap.item.5.0.0.features.2":
+        "스튜디오 대시보드와 진열 전 소프트 테스트",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: 마일스톤별 스튜디오 지원금",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: 광고 없음, 전체 기록",
+    "roadmap.item.5.0.0.features.5":
+        "일일 도전 푸시 알림(선택)",
+    "roadmap.item.5.0.0.improvements.1":
+        "법률 검토 후 링크로 함께 하는 방",
+    "roadmap.item.6.0.0.title":
+        "3단계 · 기업용 Game9K",
+    "roadmap.item.6.0.0.description":
+        "엄선된 카탈로그를 파트너 앱(지갑, 은행, 통신사)에 제공.",
+    "roadmap.item.6.0.0.features.1":
+        "첫 1–2개 파일럿 파트너용 화이트 라벨 버전",
+    "roadmap.item.6.0.0.features.2":
+        "기업용 Game9K 공개 페이지",
 };
 
 const it: Catalogue = {
@@ -29424,6 +29996,58 @@ const it: Catalogue = {
         "Informazioni",
     "gamepage.foldRelated":
         "Giochi correlati",
+    "roadmap.item.4.0.0.title":
+        "Fase 1 · Gioca subito, migliora, invita gli amici",
+    "roadmap.item.4.0.0.description":
+        "Game9K per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici con un link.",
+    "roadmap.item.4.0.0.features.1":
+        "Oltre 1.500 giochi istantanei, selezionati con il punteggio di qualità Q",
+    "roadmap.item.4.0.0.features.2":
+        "Schede risultato, record e sfide agli amici via link",
+    "roadmap.item.4.0.0.features.3":
+        "Sfida quotidiana e serie con giorni di riposo",
+    "roadmap.item.4.0.0.features.4":
+        "Livelli, XP, badge e profilo a sei abilità",
+    "roadmap.item.4.0.0.features.5":
+        "Gruppi di amici: serie e classifiche condivise",
+    "roadmap.item.4.0.0.features.6":
+        "Riepiloghi settimanali e annuali con scheda da condividere",
+    "roadmap.item.4.0.0.features.7":
+        "Accesso con Zalo; i progressi da ospite restano all'accesso",
+    "roadmap.item.4.0.0.features.8":
+        "Evento di Natale 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Condivisione prima su Zalo; fattore K misurato ogni settimana",
+    "roadmap.item.4.0.0.improvements.2":
+        "Limiti di tempo di gioco per i minori di 18 anni su ogni dispositivo",
+    "roadmap.item.4.0.0.improvements.3":
+        "Più ordinato sul telefono: pannelli, fisarmoniche, caricamento progressivo",
+    "roadmap.item.4.0.0.fixes.1":
+        "Rimossi tutti i giochi di carte e d'azzardo",
+    "roadmap.item.5.0.0.title":
+        "Fase 2 · Aperto agli studi di giochi",
+    "roadmap.item.5.0.0.description":
+        "Gli studi vietnamiti inviano giochi, vedono i dati e guadagnano; piano Plus per chi vuole sostenere.",
+    "roadmap.item.5.0.0.features.1":
+        "Portale studi: invia giochi, allo studio il 65% dei ricavi dal traffico Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Dashboard per studi e test leggero prima dello scaffale",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: finanziamento agli studi per traguardi",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: senza pubblicità e cronologia completa",
+    "roadmap.item.5.0.0.features.5":
+        "Notifiche push per la sfida quotidiana (facoltative)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Stanze per giocare insieme via link, dopo la verifica legale",
+    "roadmap.item.6.0.0.title":
+        "Fase 3 · Game9K per le aziende",
+    "roadmap.item.6.0.0.description":
+        "Portare il catalogo selezionato nelle app dei partner (wallet, banche, operatori).",
+    "roadmap.item.6.0.0.features.1":
+        "Versione white-label per i primi 1–2 partner pilota",
+    "roadmap.item.6.0.0.features.2":
+        "Pagina pubblica Game9K per le aziende",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

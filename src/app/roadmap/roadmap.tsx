@@ -23,8 +23,9 @@ import type { TranslationKey } from '@/src/constants/translations';
  * from the clock would rewrite the record every January and make the page less
  * trustworthy, not fresher. They stay exactly as released.
  *
- * Only v3.0.0 is a forecast, so it carries a forecast date - 2027-01, which is
- * also the next slot after the v2.0.0 remaster.
+ * Phases 2 and 3 (v5.0.0, v6.0.0) are plans: phase 2 carries only a year and
+ * phase 3 no date, because neither is scheduled yet. The old v3.0.0 forecast
+ * was folded into phase 1, which shipped it.
  *
  * The bullet counts are literal too, and that is deliberate: they have to match
  * the keys the catalogue defines for that milestone. `tsc` catches a typo in an
@@ -53,7 +54,10 @@ interface RoadmapItem extends Omit<RoadmapEntry, 'counts'> {
 }
 
 const roadmapEntries: RoadmapEntry[] = [
-  { id: '3.0.0', version: '3.0.0', date: '2027-01-XX', status: 'planned', category: 'major', counts: { features: 9, improvements: 3, fixes: 0 } },
+  // E6: the three phases agreed in the v2 design review, newest plan first.
+  { id: '6.0.0', version: '6.0.0', date: '—', status: 'planned', category: 'major', counts: { features: 2, improvements: 0, fixes: 0 } },
+  { id: '5.0.0', version: '5.0.0', date: '2027', status: 'planned', category: 'major', counts: { features: 5, improvements: 1, fixes: 0 } },
+  { id: '4.0.0', version: '4.0.0', date: '2026-12-15', status: 'completed', category: 'major', counts: { features: 8, improvements: 3, fixes: 1 } },
   { id: '2.0.0', version: '2.0.0', date: '2025-01-XX', status: 'completed', category: 'major', counts: { features: 12, improvements: 8, fixes: 4 } },
   { id: '1.0.0', version: '1.0.0', date: '2024-08-11', status: 'completed', category: 'major', counts: { features: 4, improvements: 3, fixes: 2 } },
   { id: 'beta-6', version: 'Beta 6.0', date: '2024-08-10', status: 'completed', category: 'minor', counts: { features: 3, improvements: 2, fixes: 0 } },
