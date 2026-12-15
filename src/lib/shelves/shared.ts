@@ -42,6 +42,8 @@ export interface ShelfGame {
     age: string;
     /** Catalogue order (provider order, interleaved across categories): the tie-break. */
     rank: number;
+    /** E2: a game in its soft-launch trial; trial games come first for the discovery slots. */
+    trial?: boolean;
 }
 
 export interface HomeShelves {

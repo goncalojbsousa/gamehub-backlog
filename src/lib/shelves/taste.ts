@@ -6,8 +6,9 @@
  * Taste comes from the skills of the games this device has played (rounds,
  * primary skill counts fully, secondary half). With no play yet every game's
  * taste is 0.5, so the server's order stands. 10–15% of the slots go to
- * "discovery" picks from outside the top of the list (Q ≥ 65 once Q exists),
- * stable for a player within a day.
+ * "discovery" picks from outside the top of the list, stable for a player
+ * within a day: games in their soft-launch trial first (E2), then games with
+ * Q ≥ 65 once Q exists.
  */
 
 import { baseScore, type ShelfGame } from './shared';
@@ -51,11 +52,14 @@ export function orderShelf(games: ShelfGame[], weights: SkillWeights, size: numb
     );
     const head = ranked.slice(0, size);
     const anyQ = games.some((g) => g.q !== null);
-    const pool = ranked.slice(size).filter((g) => !anyQ || (g.q ?? 0) >= DISCOVERY_Q);
+    const rest = ranked.slice(size);
+    const trials = rest.filter((g) => g.trial);
+    const pool = rest.filter((g) => !g.trial && (!anyQ || (g.q ?? 0) >= DISCOVERY_Q));
     const rand = seeded(seed);
     for (const slot of DISCOVERY_SLOTS) {
-        if (slot >= head.length || pool.length === 0) break;
-        const [pick] = pool.splice(Math.floor(rand() * pool.length), 1);
+        const from = trials.length > 0 ? trials : pool;
+        if (slot >= head.length || from.length === 0) break;
+        const [pick] = from.splice(Math.floor(rand() * from.length), 1);
         head.splice(slot, 0, pick);
         head.length = Math.min(head.length, size);
     }
