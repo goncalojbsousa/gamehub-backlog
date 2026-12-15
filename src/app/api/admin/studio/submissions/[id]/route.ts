@@ -3,7 +3,7 @@ import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction } from '@/src/utils/adminLogger';
-import { reviewSchema, reviewTransition, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { mergeQaGates, parseQaGates, reviewSchema, reviewTransition, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { clientIp } from '@/src/lib/studio/server';
 import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
@@ -16,17 +16,19 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
     const parsed = reviewSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
-    const { action, note } = parsed.data;
+    const { action, note, gates: gatePatch } = parsed.data;
 
-    const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { status: true, title: true } }).catch(() => null);
+    const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { status: true, title: true, qaGates: true } }).catch(() => null);
     if (!row) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     const from = row.status as SubmissionStatus;
-    const next = reviewTransition(from, action, note);
+    const gates = mergeQaGates(parseQaGates(row.qaGates), gatePatch);
+    const next = reviewTransition(from, action, note, gates);
     if (!next.ok) return NextResponse.json({ error: next.error }, { status: next.error === 'bad_state' ? 409 : 400 });
 
     const now = new Date();
     const data = {
         status: next.to,
+        qaGates: gates,
         reviewedById: admin.id,
         updatedAt: now,
         ...(action === 'take' ? {} : { reviewedAt: now, reviewerNote: note?.trim() || null }),
@@ -82,7 +84,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         adminEmail: admin.email,
         targetId: id,
         targetType: 'GAME_SUBMISSION',
-        details: JSON.stringify({ title: row.title, from, to: next.to, note: note?.trim() || null, gameSlug }),
+        details: JSON.stringify({ title: row.title, from, to: next.to, note: note?.trim() || null, gates, gameSlug }),
         ipAddress: clientIp(request),
         userAgent: request.headers.get('user-agent') ?? undefined,
     });

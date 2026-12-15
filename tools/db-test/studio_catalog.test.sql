@@ -23,7 +23,8 @@ begin
 
   insert into "CatalogGame"(slug, "submissionId", "studioId", title, url, image, description, category, "trialEndsAt")
   values ('st-a1b2c3d4', g, s, 'Game Two', 'https://example.com/g2', 'https://example.com/g2.png', 'Mô tả', 'puzzle', now() + interval '14 days');
-  update "GameSubmission" set status = 'APPROVED', "gameSlug" = 'st-a1b2c3d4' where id = g;
+  update "GameSubmission" set status = 'APPROVED', "gameSlug" = 'st-a1b2c3d4',
+    "qaGates" = '{"legal": "pass", "safety": "pass", "fair": "pass", "tech": "pass"}' where id = g;
 
   -- Two players: both load (one fast, one slow), p1 comes back the next day.
   insert into "Player"(id, "secretHash") values (p1, repeat('c', 64)), (p2, repeat('d', 64));

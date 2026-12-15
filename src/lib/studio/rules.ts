@@ -89,9 +89,31 @@ export const resubmitSchema = submissionSchema.omit({ studioId: true });
 export const REVIEW_ACTIONS = ['take', 'changes', 'reject', 'approve'] as const;
 export type ReviewAction = (typeof REVIEW_ACTIONS)[number];
 
+/** E3: the team's verdict on each self-declared gate during QA. */
+export const GATE_VERDICTS = ['pass', 'fail'] as const;
+export type GateVerdict = (typeof GATE_VERDICTS)[number];
+export type QaGates = Partial<Record<Gate, GateVerdict>>;
+
+const verdict = z.enum(GATE_VERDICTS).optional();
+export const qaGatesSchema = z.object({ legal: verdict, safety: verdict, fair: verdict, tech: verdict }).strict();
+
 export const reviewSchema = z
-    .object({ action: z.enum(REVIEW_ACTIONS), note: z.string().trim().max(1000).optional() })
+    .object({ action: z.enum(REVIEW_ACTIONS), note: z.string().trim().max(1000).optional(), gates: qaGatesSchema.optional() })
     .strict();
+
+/** Stored JSON → verdicts; anything unexpected is dropped. */
+export function parseQaGates(value: unknown): QaGates {
+    const r = qaGatesSchema.safeParse(value && typeof value === 'object' ? value : {});
+    if (!r.success) return {};
+    return Object.fromEntries(Object.entries(r.data).filter(([, v]) => v)) as QaGates;
+}
+
+export function mergeQaGates(prev: QaGates, patch: QaGates | undefined): QaGates {
+    return parseQaGates({ ...prev, ...(patch ?? {}) });
+}
+
+export const allGatesPass = (g: QaGates) => GATES.every((k) => g[k] === 'pass');
+export const failedGates = (g: QaGates): Gate[] => GATES.filter((k) => g[k] === 'fail');
 
 const NEXT: Record<ReviewAction, { from: readonly SubmissionStatus[]; to: SubmissionStatus; needsNote: boolean }> = {
     take: { from: ['SUBMITTED'], to: 'IN_QA', needsNote: false },
@@ -100,13 +122,17 @@ const NEXT: Record<ReviewAction, { from: readonly SubmissionStatus[]; to: Submis
     approve: { from: ['SUBMITTED', 'IN_QA'], to: 'APPROVED', needsNote: false },
 };
 
-export type ReviewResult = { ok: true; to: SubmissionStatus } | { ok: false; error: 'bad_state' | 'note_required' };
+export type ReviewResult = { ok: true; to: SubmissionStatus } | { ok: false; error: 'bad_state' | 'note_required' | 'gates_required' };
 
-/** An admin action on a submission, or why it is not allowed. */
-export function reviewTransition(from: SubmissionStatus, action: ReviewAction, note?: string | null): ReviewResult {
+/**
+ * An admin action on a submission, or why it is not allowed. Approval needs
+ * all four gates marked "pass" (E3); `gates` is the verdict after this action.
+ */
+export function reviewTransition(from: SubmissionStatus, action: ReviewAction, note?: string | null, gates: QaGates = {}): ReviewResult {
     const rule = NEXT[action];
     if (!rule.from.includes(from)) return { ok: false, error: 'bad_state' };
     if (rule.needsNote && !note?.trim()) return { ok: false, error: 'note_required' };
+    if (action === 'approve' && !allGatesPass(gates)) return { ok: false, error: 'gates_required' };
     return { ok: true, to: rule.to };
 }
 
@@ -142,4 +168,6 @@ export interface StudioSubmissionView {
     canResubmit: boolean;
     /** E2: set once approved; links to the dashboard. */
     gameSlug: string | null;
+    /** E3: gates the team found failing, shown with the note after CHANGES / REJECTED. */
+    failedGates: Gate[];
 }

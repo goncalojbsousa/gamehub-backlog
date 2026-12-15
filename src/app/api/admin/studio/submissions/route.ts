@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
-import { SUBMISSION_STATUSES, workingDaysBetween } from '@/src/lib/studio/rules';
+import { SUBMISSION_STATUSES, parseQaGates, workingDaysBetween } from '@/src/lib/studio/rules';
 
 /** GET /api/admin/studio/submissions?status=SUBMITTED — the QA queue, oldest first. */
 export async function GET(request: Request) {
@@ -31,6 +31,7 @@ export async function GET(request: Request) {
             playUrl: r.playUrl,
             imageUrl: r.imageUrl,
             gameSlug: r.gameSlug,
+            qaGates: parseQaGates(r.qaGates),
             category: r.category,
             description: r.description,
             ageRating: r.ageRating,

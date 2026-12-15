@@ -2873,6 +2873,30 @@ const vi = {
         "thấp hơn",
     "sg.privacy":
         "Trung vị chỉ hiện khi thể loại có từ 3 game khác có số liệu. Bảng này không bao giờ hiện số của một game khác.",
+    "stq.gatesTitle":
+        "Kiểm 4 cam kết",
+    "stq.verdict.pass":
+        "Đạt",
+    "stq.verdict.fail":
+        "Trượt",
+    "stq.gatesRequired":
+        "Chỉ duyệt được khi cả 4 cam kết được đánh dấu Đạt.",
+    "studio.failedGates":
+        "Cam kết chưa đạt",
+    "push.label":
+        "Thông báo lúc 19:00 trên máy này",
+    "push.help":
+        "Một thông báo mỗi ngày nếu bạn chưa làm thử thách. Tắt lúc nào cũng được.",
+    "push.denied":
+        "Trình duyệt đang chặn thông báo của Game9K. Hãy cho phép trong cài đặt trình duyệt để bật.",
+    "push.error":
+        "Chưa bật được thông báo. Thử lại sau.",
+    "push.dailyTitle":
+        "Thử thách hôm nay đang chờ bạn",
+    "push.dailyBody":
+        "{game} · làm xong để giữ chuỗi ngày.",
+    "push.dailyBodyNoGame":
+        "Làm xong để giữ chuỗi ngày.",
 };
 
 const en: Catalogue = {
@@ -5686,6 +5710,30 @@ const en: Catalogue = {
         "below",
     "sg.privacy":
         "A median appears only when at least 3 other games in the category have data. This page never shows another game’s own numbers.",
+    "stq.gatesTitle":
+        "Check the 4 commitments",
+    "stq.verdict.pass":
+        "Pass",
+    "stq.verdict.fail":
+        "Fail",
+    "stq.gatesRequired":
+        "Approve only once all 4 commitments are marked Pass.",
+    "studio.failedGates":
+        "Commitments not met",
+    "push.label":
+        "Notify me at 19:00 on this device",
+    "push.help":
+        "One notification a day if you have not done the challenge yet. Turn it off any time.",
+    "push.denied":
+        "Your browser blocks Game9K notifications. Allow them in the browser settings to turn this on.",
+    "push.error":
+        "Could not turn notifications on. Try again later.",
+    "push.dailyTitle":
+        "Today’s challenge is waiting",
+    "push.dailyBody":
+        "{game} · finish it to keep your streak.",
+    "push.dailyBodyNoGame":
+        "Finish it to keep your streak.",
 };
 
 const zh: Catalogue = {
@@ -8499,6 +8547,30 @@ const zh: Catalogue = {
         "低于",
     "sg.privacy":
         "仅当同类中至少有 3 款其他游戏有数据时才显示中位数。本页从不显示其他游戏的具体数据。",
+    "stq.gatesTitle":
+        "核查 4 项承诺",
+    "stq.verdict.pass":
+        "通过",
+    "stq.verdict.fail":
+        "未通过",
+    "stq.gatesRequired":
+        "只有 4 项承诺全部标记为“通过”才能批准。",
+    "studio.failedGates":
+        "未达标的承诺",
+    "push.label":
+        "每天 19:00 在此设备上提醒我",
+    "push.help":
+        "若当天尚未完成挑战，每天提醒一次。随时可以关闭。",
+    "push.denied":
+        "浏览器已阻止 Game9K 通知。请在浏览器设置中允许后再开启。",
+    "push.error":
+        "暂时无法开启通知，请稍后重试。",
+    "push.dailyTitle":
+        "今日挑战等你来",
+    "push.dailyBody":
+        "{game} · 完成即可保持连续天数。",
+    "push.dailyBodyNoGame":
+        "完成即可保持连续天数。",
 };
 
 const es: Catalogue = {
@@ -11312,6 +11384,30 @@ const es: Catalogue = {
         "por debajo",
     "sg.privacy":
         "La mediana solo aparece si al menos otros 3 juegos de la categoría tienen datos. Esta página nunca muestra los datos de otro juego.",
+    "stq.gatesTitle":
+        "Comprobar los 4 compromisos",
+    "stq.verdict.pass":
+        "Cumple",
+    "stq.verdict.fail":
+        "No cumple",
+    "stq.gatesRequired":
+        "Solo se puede aprobar cuando los 4 compromisos están marcados como Cumple.",
+    "studio.failedGates":
+        "Compromisos no cumplidos",
+    "push.label":
+        "Avisarme a las 19:00 en este dispositivo",
+    "push.help":
+        "Una notificación al día si aún no has hecho el reto. Desactívala cuando quieras.",
+    "push.denied":
+        "Tu navegador bloquea las notificaciones de Game9K. Permítelas en los ajustes del navegador para activarlo.",
+    "push.error":
+        "No se pudieron activar las notificaciones. Inténtalo más tarde.",
+    "push.dailyTitle":
+        "El reto de hoy te espera",
+    "push.dailyBody":
+        "{game} · complétalo para mantener tu racha.",
+    "push.dailyBodyNoGame":
+        "Complétalo para mantener tu racha.",
 };
 
 const hi: Catalogue = {
@@ -14125,6 +14221,30 @@ const hi: Catalogue = {
         "कम",
     "sg.privacy":
         "माध्यिका तभी दिखती है जब श्रेणी में कम से कम 3 अन्य गेम का डेटा हो। यह पेज किसी दूसरे गेम के आँकड़े कभी नहीं दिखाता।",
+    "stq.gatesTitle":
+        "4 प्रतिबद्धताएँ जाँचें",
+    "stq.verdict.pass":
+        "पास",
+    "stq.verdict.fail":
+        "फ़ेल",
+    "stq.gatesRequired":
+        "चारों प्रतिबद्धताएँ पास होने पर ही स्वीकृति दें।",
+    "studio.failedGates":
+        "पूरी न हुई प्रतिबद्धताएँ",
+    "push.label":
+        "इस डिवाइस पर 19:00 बजे सूचना दें",
+    "push.help":
+        "अगर आपने चुनौती नहीं की है तो दिन में एक सूचना। कभी भी बंद करें।",
+    "push.denied":
+        "आपका ब्राउज़र Game9K सूचनाएँ रोक रहा है। चालू करने के लिए ब्राउज़र सेटिंग में अनुमति दें।",
+    "push.error":
+        "सूचनाएँ चालू नहीं हो सकीं। बाद में फिर कोशिश करें।",
+    "push.dailyTitle":
+        "आज की चुनौती आपका इंतज़ार कर रही है",
+    "push.dailyBody":
+        "{game} · अपनी स्ट्रीक बचाने के लिए पूरा करें।",
+    "push.dailyBodyNoGame":
+        "अपनी स्ट्रीक बचाने के लिए पूरा करें।",
 };
 
 const ar: Catalogue = {
@@ -16938,6 +17058,30 @@ const ar: Catalogue = {
         "أدنى",
     "sg.privacy":
         "يظهر الوسيط فقط عندما تتوفر بيانات لثلاث ألعاب أخرى على الأقل في الفئة. لا تعرض هذه الصفحة أرقام لعبة أخرى أبدًا.",
+    "stq.gatesTitle":
+        "تحقق من الالتزامات الأربعة",
+    "stq.verdict.pass":
+        "مستوفى",
+    "stq.verdict.fail":
+        "غير مستوفى",
+    "stq.gatesRequired":
+        "لا يمكن الموافقة إلا بعد تحديد الالتزامات الأربعة كمستوفاة.",
+    "studio.failedGates":
+        "التزامات غير مستوفاة",
+    "push.label":
+        "أرسل لي إشعارًا الساعة 19:00 على هذا الجهاز",
+    "push.help":
+        "إشعار واحد يوميًا إن لم تُنجز التحدي بعد. يمكنك إيقافه في أي وقت.",
+    "push.denied":
+        "يحظر متصفحك إشعارات Game9K. اسمح بها من إعدادات المتصفح لتفعيل هذا الخيار.",
+    "push.error":
+        "تعذّر تفعيل الإشعارات. حاول لاحقًا.",
+    "push.dailyTitle":
+        "تحدي اليوم بانتظارك",
+    "push.dailyBody":
+        "{game} · أكمله لتحافظ على سلسلتك.",
+    "push.dailyBodyNoGame":
+        "أكمله لتحافظ على سلسلتك.",
 };
 
 const fr: Catalogue = {
@@ -19751,6 +19895,30 @@ const fr: Catalogue = {
         "en dessous",
     "sg.privacy":
         "La médiane n’apparaît que si au moins 3 autres jeux de la catégorie ont des données. Cette page n’affiche jamais les chiffres d’un autre jeu.",
+    "stq.gatesTitle":
+        "Vérifier les 4 engagements",
+    "stq.verdict.pass":
+        "Conforme",
+    "stq.verdict.fail":
+        "Non conforme",
+    "stq.gatesRequired":
+        "Approbation possible seulement si les 4 engagements sont conformes.",
+    "studio.failedGates":
+        "Engagements non respectés",
+    "push.label":
+        "Me prévenir à 19 h sur cet appareil",
+    "push.help":
+        "Une notification par jour si tu n’as pas encore fait le défi. Désactivable à tout moment.",
+    "push.denied":
+        "Ton navigateur bloque les notifications de Game9K. Autorise-les dans ses réglages pour activer cette option.",
+    "push.error":
+        "Impossible d’activer les notifications. Réessaie plus tard.",
+    "push.dailyTitle":
+        "Le défi du jour t’attend",
+    "push.dailyBody":
+        "{game} · termine-le pour garder ta série.",
+    "push.dailyBodyNoGame":
+        "Termine-le pour garder ta série.",
 };
 
 const pt: Catalogue = {
@@ -22564,6 +22732,30 @@ const pt: Catalogue = {
         "abaixo",
     "sg.privacy":
         "A mediana só aparece quando pelo menos 3 outros jogos da categoria têm dados. Esta página nunca mostra os números de outro jogo.",
+    "stq.gatesTitle":
+        "Verificar os 4 compromissos",
+    "stq.verdict.pass":
+        "Atende",
+    "stq.verdict.fail":
+        "Não atende",
+    "stq.gatesRequired":
+        "Só é possível aprovar quando os 4 compromissos estão marcados como Atende.",
+    "studio.failedGates":
+        "Compromissos não atendidos",
+    "push.label":
+        "Avisar às 19:00 neste aparelho",
+    "push.help":
+        "Uma notificação por dia se você ainda não fez o desafio. Desative quando quiser.",
+    "push.denied":
+        "Seu navegador bloqueia as notificações do Game9K. Permita nas configurações do navegador para ativar.",
+    "push.error":
+        "Não foi possível ativar as notificações. Tente mais tarde.",
+    "push.dailyTitle":
+        "O desafio de hoje está esperando",
+    "push.dailyBody":
+        "{game} · conclua para manter sua sequência.",
+    "push.dailyBodyNoGame":
+        "Conclua para manter sua sequência.",
 };
 
 const ru: Catalogue = {
@@ -25377,6 +25569,30 @@ const ru: Catalogue = {
         "ниже",
     "sg.privacy":
         "Медиана показывается, только если в категории есть данные минимум по 3 другим играм. Цифры другой игры здесь никогда не показываются.",
+    "stq.gatesTitle":
+        "Проверить 4 обязательства",
+    "stq.verdict.pass":
+        "Пройдено",
+    "stq.verdict.fail":
+        "Не пройдено",
+    "stq.gatesRequired":
+        "Одобрить можно, только когда все 4 обязательства отмечены как пройденные.",
+    "studio.failedGates":
+        "Невыполненные обязательства",
+    "push.label":
+        "Уведомлять в 19:00 на этом устройстве",
+    "push.help":
+        "Одно уведомление в день, если вы ещё не прошли испытание. Можно выключить в любой момент.",
+    "push.denied":
+        "Браузер блокирует уведомления Game9K. Разрешите их в настройках браузера, чтобы включить.",
+    "push.error":
+        "Не удалось включить уведомления. Попробуйте позже.",
+    "push.dailyTitle":
+        "Сегодняшнее испытание ждёт",
+    "push.dailyBody":
+        "{game} · пройдите, чтобы сохранить серию.",
+    "push.dailyBodyNoGame":
+        "Пройдите, чтобы сохранить серию.",
 };
 
 const ja: Catalogue = {
@@ -28190,6 +28406,30 @@ const ja: Catalogue = {
         "下回る",
     "sg.privacy":
         "中央値はカテゴリ内でほかに 3 本以上のゲームにデータがある場合のみ表示されます。他のゲームの数値は表示しません。",
+    "stq.gatesTitle":
+        "4 つの約束を確認",
+    "stq.verdict.pass":
+        "合格",
+    "stq.verdict.fail":
+        "不合格",
+    "stq.gatesRequired":
+        "4 つの約束がすべて合格のときだけ承認できます。",
+    "studio.failedGates":
+        "満たしていない約束",
+    "push.label":
+        "この端末で 19:00 に通知",
+    "push.help":
+        "その日のチャレンジが未完了なら 1 日 1 回通知します。いつでもオフにできます。",
+    "push.denied":
+        "ブラウザが Game9K の通知をブロックしています。ブラウザの設定で許可してください。",
+    "push.error":
+        "通知をオンにできませんでした。後でもう一度お試しください。",
+    "push.dailyTitle":
+        "今日のチャレンジが待っています",
+    "push.dailyBody":
+        "{game} · クリアして連続記録をキープ。",
+    "push.dailyBodyNoGame":
+        "クリアして連続記録をキープ。",
 };
 
 const ko: Catalogue = {
@@ -31003,6 +31243,30 @@ const ko: Catalogue = {
         "낮음",
     "sg.privacy":
         "중앙값은 카테고리에 데이터가 있는 다른 게임이 3개 이상일 때만 표시됩니다. 다른 게임의 수치는 절대 표시하지 않습니다.",
+    "stq.gatesTitle":
+        "4가지 약속 확인",
+    "stq.verdict.pass":
+        "통과",
+    "stq.verdict.fail":
+        "미통과",
+    "stq.gatesRequired":
+        "4가지 약속이 모두 통과로 표시되어야 승인할 수 있습니다.",
+    "studio.failedGates":
+        "충족하지 못한 약속",
+    "push.label":
+        "이 기기에서 19:00에 알림 받기",
+    "push.help":
+        "아직 챌린지를 안 했다면 하루 한 번 알려 드려요. 언제든 끌 수 있어요.",
+    "push.denied":
+        "브라우저가 Game9K 알림을 차단하고 있어요. 브라우저 설정에서 허용해 주세요.",
+    "push.error":
+        "알림을 켜지 못했어요. 나중에 다시 시도해 주세요.",
+    "push.dailyTitle":
+        "오늘의 챌린지가 기다려요",
+    "push.dailyBody":
+        "{game} · 완료하고 연속 기록을 이어가세요.",
+    "push.dailyBodyNoGame":
+        "완료하고 연속 기록을 이어가세요.",
 };
 
 const it: Catalogue = {
@@ -33816,6 +34080,30 @@ const it: Catalogue = {
         "sotto",
     "sg.privacy":
         "La mediana compare solo se almeno altri 3 giochi della categoria hanno dati. Questa pagina non mostra mai i numeri di un altro gioco.",
+    "stq.gatesTitle":
+        "Verifica i 4 impegni",
+    "stq.verdict.pass":
+        "Conforme",
+    "stq.verdict.fail":
+        "Non conforme",
+    "stq.gatesRequired":
+        "Si può approvare solo quando tutti e 4 gli impegni sono conformi.",
+    "studio.failedGates":
+        "Impegni non rispettati",
+    "push.label":
+        "Avvisami alle 19:00 su questo dispositivo",
+    "push.help":
+        "Una notifica al giorno se non hai ancora fatto la sfida. Disattivala quando vuoi.",
+    "push.denied":
+        "Il browser blocca le notifiche di Game9K. Consentile nelle impostazioni del browser per attivarle.",
+    "push.error":
+        "Impossibile attivare le notifiche. Riprova più tardi.",
+    "push.dailyTitle":
+        "La sfida di oggi ti aspetta",
+    "push.dailyBody":
+        "{game} · completala per mantenere la serie.",
+    "push.dailyBodyNoGame":
+        "Completala per mantenere la serie.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

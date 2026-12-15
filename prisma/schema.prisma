@@ -477,6 +477,7 @@ model Player {
   ownedGroups       FriendGroup[]
   groupMemberships  FriendGroupMember[]
   groupInvites      FriendGroupInvite[]
+  pushSubscriptions PushSubscription[]
 
   @@index([userId], name: "idx_player_user")
   @@index([mergedIntoId], name: "idx_player_merged_into")
@@ -800,6 +801,7 @@ model GameSubmission {
   rejectedCount Int       @default(0) @db.SmallInt
   imageUrl      String?   @db.VarChar(500) // E2: cover shown on cards
   gameSlug      String?   @unique @db.VarChar(64) // E2: set when approved (CatalogGame.slug)
+  qaGates       Json      @default("{}") // E3: {legal|safety|fair|tech: pass|fail}; APPROVED needs all four pass
   submittedAt   DateTime  @default(now()) @db.Timestamptz
   reviewedAt    DateTime? @db.Timestamptz
   updatedAt     DateTime  @default(now()) @db.Timestamptz
@@ -837,4 +839,21 @@ model CatalogGame {
   studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
 
   @@index([studioId], name: "idx_catalog_game_studio")
+}
+
+// Opt-in daily-challenge reminders (spec 04 "Thông báo đẩy"). Web Push keys only, no other data.
+model PushSubscription {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  playerId   String    @db.Uuid
+  endpoint   String    @unique @db.VarChar(1000)
+  p256dh     String    @db.VarChar(200)
+  auth       String    @db.VarChar(100)
+  locale     String    @default("vi") @db.VarChar(5)
+  lastSentOn DateTime? @db.Date
+  failures   Int       @default(0) @db.SmallInt
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([playerId], name: "idx_push_subscription_player")
 }

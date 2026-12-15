@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
-import { canResubmit, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { requireStudioUser, studioRole } from '@/src/lib/studio/server';
 
 /** GET /api/studio/submissions/{id} — the fields of one submission, to fill the resubmit form. */
@@ -25,6 +25,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         usesSdk: row.usesSdk,
         status,
         reviewerNote: status === 'CHANGES' || status === 'REJECTED' ? row.reviewerNote : null,
+        failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(row.qaGates)) : [],
         canResubmit: canResubmit(status, row.rejectedCount),
     });
 }
@@ -48,6 +49,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         data: {
             ...parsed.data,
             status: 'SUBMITTED',
+            // E3: a new version is checked again from scratch.
+            qaGates: {},
             submittedById: user.id,
             resubmitCount: { increment: 1 },
             submittedAt: new Date(),

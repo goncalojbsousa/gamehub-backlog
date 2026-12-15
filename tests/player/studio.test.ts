@@ -69,7 +69,10 @@ test('only known adults may join a studio', () => {
 
 test('review transitions follow the spec', () => {
     assert.deepEqual(reviewTransition('SUBMITTED', 'take'), { ok: true, to: 'IN_QA' });
-    assert.deepEqual(reviewTransition('IN_QA', 'approve'), { ok: true, to: 'APPROVED' });
+    const allPass = { legal: 'pass', safety: 'pass', fair: 'pass', tech: 'pass' } as const;
+    assert.deepEqual(reviewTransition('IN_QA', 'approve', null, allPass), { ok: true, to: 'APPROVED' });
+    assert.deepEqual(reviewTransition('IN_QA', 'approve'), { ok: false, error: 'gates_required' });
+    assert.deepEqual(reviewTransition('IN_QA', 'approve', null, { ...allPass, tech: 'fail' }), { ok: false, error: 'gates_required' });
     assert.deepEqual(reviewTransition('IN_QA', 'changes'), { ok: false, error: 'note_required' });
     assert.deepEqual(reviewTransition('IN_QA', 'reject', '  '), { ok: false, error: 'note_required' });
     assert.deepEqual(reviewTransition('IN_QA', 'reject', 'Có quảng cáo chen giữa màn.'), { ok: true, to: 'REJECTED' });
@@ -99,4 +102,15 @@ test('peer medians need at least three active peers', async () => {
     assert.equal(peerMedians([p(1, 10), p(2, 20)]).loads, null);
     assert.equal(peerMedians([p(1, 10), p(2, 20), p(0, 999), p(3, 30)]).loads, 20);
     assert.equal(peerMedians([p(1, 10), p(2, 20), p(3, 30)]).fastPct, null);
+});
+
+test('QA gate verdicts merge and report failures', async () => {
+    const { mergeQaGates, parseQaGates, failedGates, reviewSchema } = await import('../../src/lib/studio/rules');
+    assert.deepEqual(parseQaGates({ legal: 'pass', bogus: 'x' }), {});
+    assert.deepEqual(parseQaGates(null), {});
+    const g = mergeQaGates({ legal: 'pass', tech: 'fail' }, { tech: 'pass', fair: 'fail' });
+    assert.deepEqual(g, { legal: 'pass', tech: 'pass', fair: 'fail' });
+    assert.deepEqual(failedGates(g), ['fair']);
+    assert.equal(reviewSchema.safeParse({ action: 'approve', gates: { legal: 'maybe' } }).success, false);
+    assert.equal(reviewSchema.safeParse({ action: 'changes', note: 'x', gates: { fair: 'fail' } }).success, true);
 });
