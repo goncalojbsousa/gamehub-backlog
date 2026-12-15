@@ -1,4 +1,3 @@
-
 /**
  * Server side of the anonymous-first player model.
  * Spec: docs/nghiep-vu/01-kien-truc-du-lieu.md §3–4.
@@ -14,8 +13,10 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
-import { levelForXp } from '@/src/lib/gamification/rules';
-import { isUuid, vnDay } from './ids';
+import { isUuid } from './ids';
+import { primaryPlayerOf } from './store';
+
+export { badgeStats, ensurePrimaryPlayer, primaryPlayerOf, progressSnapshot } from './store';
 import type { ProgressSnapshot } from './types';
 
 export function hashSecret(secret: string): string {
@@ -37,10 +38,6 @@ export type Writer =
     | { kind: 'account'; playerId: string; userId: string };
 
 /** The account's primary (LINKED) player, if the account has one yet. */
-export async function primaryPlayerOf(userId: string): Promise<string | null> {
-    const row = await prisma.player.findFirst({ where: { userId, status: 'LINKED' }, select: { id: true } });
-    return row?.id ?? null;
-}
 
 /**
  * Resolve who is writing.
@@ -96,39 +93,10 @@ export async function throttlePlayer(playerId: string): Promise<boolean> {
     return updated > 0;
 }
 
-function dateOnly(value: Date | null | undefined): string | null {
-    return value ? value.toISOString().slice(0, 10) : null;
-}
-
-export async function progressSnapshot(playerId: string): Promise<ProgressSnapshot> {
-    const today = vnDay();
-    const [player, progress, day] = await Promise.all([
-        prisma.player.findUnique({ where: { id: playerId }, select: { status: true } }),
-        prisma.playerProgress.findUnique({ where: { playerId } }),
-        prisma.playerDay.findUnique({ where: { playerId_day: { playerId, day: new Date(`${today}T00:00:00Z`) } } }),
-    ]);
-    const totalXp = progress?.totalXp ?? 0;
-    const lastActiveDay = dateOnly(progress?.lastActiveDay);
-    return {
-        playerId,
-        status: player?.status === 'LINKED' ? 'LINKED' : 'GUEST',
-        totalXp,
-        level: levelForXp(totalXp),
-        currentStreak: progress?.currentStreak ?? 0,
-        longestStreak: progress?.longestStreak ?? 0,
-        lastActiveDay,
-        today: {
-            day: today,
-            rounds: day?.rounds ?? 0,
-            playMs: Number(day?.playMs ?? 0),
-            challengeDone: Boolean(day?.challengeDoneAt),
-        },
-    };
-}
-
 /** Postgres error raised by an app_private function, if that is what `error` is. */
 export function dbErrorCode(error: unknown): string | null {
     const message = error instanceof Error ? error.message : String(error);
     const match = message.match(/(player_not_found|player_not_writable|player_owned_by_other_user|source_not_guest|target_not_linked)/);
     return match ? match[1] : null;
 }
+

@@ -14,10 +14,12 @@ import {
   inviteFromSearch,
   normalizeInviteCode,
 } from '@/src/lib/gamification/inviteLink';
-import { EVENT_RULES } from '@/src/lib/gamification/rules';
+import { ProgressPanel } from '@/src/components/progress/progress-panel';
+import { BadgesPanel } from '@/src/components/progress/badges-panel';
 
 /**
- * /gamification — the XP/HP page and the family corner.
+ * /gamification — level, XP, streak, badges (the former /passport) and the
+ * family corner.
  *
  * Two stacked sections, both server-driven:
  *
@@ -36,8 +38,6 @@ import { EVENT_RULES } from '@/src/lib/gamification/rules';
 interface MeSnapshot {
   totalXp: number;
   level: number;
-  hp: number;
-  maxHp: number;
   currentStreak: number;
   longestStreak: number;
   xpIntoLevel: number;
@@ -52,14 +52,6 @@ interface MeSnapshot {
     gameId: number | null;
     createdAt: string;
   }>;
-}
-
-interface RuleRow {
-  type: string;
-  xp: number;
-  hpDelta: number;
-  description: string;
-  dailyCap: number | null;
 }
 
 interface LinkPlayer {
@@ -124,6 +116,12 @@ const EVENT_KEYS: Record<string, string> = {
   REVIEW_CREATED: 'gamif.event.REVIEW_CREATED',
   THINKING_GAME_PLAYED: 'gamif.event.THINKING_GAME_PLAYED',
   SESSION_ABANDONED: 'gamif.event.SESSION_ABANDONED',
+  ROUND_FINISHED: 'gamif.event.ROUND_FINISHED',
+  NEW_GAME_TRIED: 'gamif.event.NEW_GAME_TRIED',
+  PERSONAL_BEST: 'gamif.event.PERSONAL_BEST',
+  DAILY_CHALLENGE_DONE: 'gamif.event.DAILY_CHALLENGE_DONE',
+  STREAK_MILESTONE: 'gamif.event.STREAK_MILESTONE',
+  MERGE_DEDUP: 'gamif.event.MERGE_DEDUP',
 };
 
 function eventLabel(t: (key: never) => string, type: string): string {
@@ -151,26 +149,6 @@ async function postJson(url: string, body: unknown, method = 'POST') {
   };
 }
 
-function Hearts({ hp, maxHp }: { hp: number; maxHp: number }) {
-  const items = [];
-  for (let i = 0; i < maxHp; i++) {
-    const filled = i < hp;
-    items.push(
-      <svg
-        key={i}
-        viewBox="0 0 24 24"
-        className={`h-5 w-5 ${filled ? 'text-rose-500' : 'text-zinc-300 dark:text-zinc-600'}`}
-        fill={filled ? 'currentColor' : 'none'}
-        stroke="currentColor"
-        strokeWidth={1.75}
-        aria-hidden="true"
-      >
-        <path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.3 3 5 6.2 5c2 0 3.1 1.1 3.8 2.1C10.7 6.1 11.8 5 13.8 5 17 5 18.9 8.3 21.5 11.8 19.5 16.4 12 21 12 21z" />
-      </svg>
-    );
-  }
-  return <span className="flex items-center gap-1">{items}</span>;
-}
 
 /**
  * Remembered family nickname, so a member who scans a QR can apply the link
@@ -197,9 +175,6 @@ export default function GamificationView({
   const { isAuthenticated } = useUser();
 
   const [me, setMe] = useState<MeSnapshot | null>(initialMe);
-  // The rule book is a deploy-time constant - imported, never fetched. One
-  // fewer request on every visit, and the book is correct on first paint.
-  const [rules, setRules] = useState<RuleRow[]>(() => Object.values(EVENT_RULES));
   const [links, setLinks] = useState<LinksPayload | null>(initialLinks);
   const [loadError, setLoadError] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -454,6 +429,11 @@ export default function GamificationView({
             <p className="mt-2 max-w-2xl text-color_text_sec">{t('gamif.subtitle')}</p>
           </header>
 
+          <div className="space-y-8">
+            {/* Level, XP, streak and badges: guests too (spec B4). */}
+            <ProgressPanel />
+            <BadgesPanel />
+
           {!isAuthenticated ? (
             <div className="rounded-lg border border-border_detail bg-color_sec p-8 text-center">
               <h2 className="text-xl font-semibold text-color_text">{t('gamif.signInTitle')}</h2>
@@ -475,74 +455,9 @@ export default function GamificationView({
                 </p>
               )}
 
-              {/* ---------------- XP / HP ---------------- */}
-              {!me ? (
-                <p className="text-sm text-color_text_sec">{t('gamif.loading')}</p>
-              ) : (
+              {/* ---------------- Ledger (signed in) ---------------- */}
+              {me ? (
                 <section className="rounded-lg border border-border_detail bg-color_sec p-6">
-                  <div className="grid gap-6 sm:grid-cols-3">
-                    <div>
-                      <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('gamif.hud.level')}</p>
-                      <p className="mt-1 text-3xl font-bold text-color_text">{me.level}</p>
-                      <p className="mt-1 text-xs text-color_text_sec">
-                        {t('gamif.hud.levelProgress', {
-                          xp: me.xpIntoLevel,
-                          next: Math.max(0, me.xpForNextLevel - me.xpIntoLevel),
-                        })}
-                      </p>
-                      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-                        <div
-                          className="h-full rounded-full bg-color_accent"
-                          style={{ width: `${Math.round((me.progress ?? 0) * 100)}%` }}
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('gamif.hud.hp')}</p>
-                      <div className="mt-1">
-                        <Hearts hp={me.hp} maxHp={me.maxHp} />
-                      </div>
-                      <p className="mt-2 text-xs text-color_text_sec">{t('gamif.hud.hpNote')}</p>
-                      <p className="mt-1 text-xs text-color_text_sec">{t('gamif.hud.hpDecayNote')}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('gamif.hud.streak')}</p>
-                      <p className="mt-1 text-3xl font-bold text-color_text">{me.currentStreak}</p>
-                      <p className="text-xs text-color_text_sec">
-                        {t('gamif.hud.streakDays', { count: me.currentStreak })}
-                      </p>
-                      <p className="mt-2 text-xs text-color_text_sec">
-                        {t('gamif.hud.xp')}: <span className="font-semibold text-color_text">{me.totalXp}</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Rules */}
-                  <div className="mt-8 border-t border-border_detail pt-6">
-                    <h2 className="text-lg font-semibold text-color_text">{t('gamif.rules.title')}</h2>
-                    <ul className="mt-3 space-y-1.5">
-                      {rules.map((rule) => (
-                        <li key={rule.type} className="flex items-center justify-between gap-4 text-sm">
-                          <span className="text-color_text">{eventLabel(t, rule.type)}</span>
-                          <span className="shrink-0 font-semibold">
-                            {rule.xp > 0 && (
-                              <span className="text-color_accent">+{rule.xp} XP</span>
-                            )}
-                            {rule.hpDelta > 0 && (
-                              <span className="text-rose-500"> +{rule.hpDelta} HP</span>
-                            )}
-                            {rule.hpDelta < 0 && (
-                              <span className="text-rose-500">{rule.hpDelta} HP</span>
-                            )}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-3 text-xs text-color_text_sec">{t('gamif.rules.note')}</p>
-                  </div>
-
-                  {/* Ledger */}
-                  <div className="mt-8 border-t border-border_detail pt-6">
                     <h2 className="text-lg font-semibold text-color_text">{t('gamif.ledger.title')}</h2>
                     {me.ledger.length === 0 ? (
                       <p className="mt-3 text-sm text-color_text_sec">{t('gamif.ledger.empty')}</p>
@@ -556,15 +471,16 @@ export default function GamificationView({
                                 {eventLabel(t, entry.eventType)}
                                 {game ? <span className="text-color_text_sec"> · {game.title}</span> : null}
                               </span>
-                              <span className="shrink-0 font-semibold text-color_success">+{entry.xp} XP</span>
+                              <span className={`shrink-0 font-semibold ${entry.xp < 0 ? 'text-color_text_sec' : 'text-color_success'}`}>
+                                {entry.xp < 0 ? entry.xp : `+${entry.xp}`} XP
+                              </span>
                             </li>
                           );
                         })}
                       </ul>
                     )}
-                  </div>
                 </section>
-              )}
+              ) : null}
 
               {/* ---------------- Family ---------------- */}
               <section id="family" className="rounded-lg border border-border_detail bg-color_sec p-6 scroll-mt-28">
@@ -1031,6 +947,7 @@ export default function GamificationView({
               </section>
             </div>
           )}
+          </div>
         </div>
       </div>
       <QrScanner

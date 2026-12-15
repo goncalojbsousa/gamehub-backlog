@@ -5,9 +5,9 @@ import { buildMePayload } from '@/src/lib/gamification/mePayload';
 import { buildLinksPayload } from '@/src/lib/gamification/linksPayload';
 
 export const metadata = {
-  title: 'XP/HP & Gia đình — Game9K',
+  title: 'Cấp độ, XP & huy hiệu — Game9K',
   description:
-    'XP và HP được tính trên máy chủ từ các sự kiện đã kiểm chứng: bắt đầu, hoàn thành, đánh giá và chơi game tư duy. Góc gia đình tuỳ chọn cho phụ huynh và người chơi từ 13 tuổi.',
+    'Cấp độ, XP, chuỗi ngày và huy hiệu của bạn trên Game9K. Chỉ so với chính mình; khách cũng xem được.',
 };
 
 interface GamificationPageProps {

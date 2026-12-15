@@ -258,3 +258,25 @@ export function utcDayKey(date: Date = new Date()): string {
 export function utcDayValue(date: Date = new Date()): Date {
     return new Date(`${utcDayKey(date)}T00:00:00.000Z`);
 }
+
+// ---------------------------------------------------------------------------
+// Phase 1 rule book (display only; the SQL in app_private.ingest_events and
+// recordEvent() above are what award). Spec 02 §0.3.
+// ---------------------------------------------------------------------------
+
+export interface RuleBookRow {
+    type: string;
+    xp: number;
+    dailyCap: number | null;
+}
+
+export const RULE_BOOK: readonly RuleBookRow[] = [
+    { type: 'ROUND_FINISHED', xp: 2, dailyCap: 20 },
+    { type: 'NEW_GAME_TRIED', xp: 5, dailyCap: 5 },
+    { type: 'PERSONAL_BEST', xp: 5, dailyCap: 5 },
+    { type: 'DAILY_CHALLENGE_DONE', xp: 20, dailyCap: 1 },
+    { type: 'STREAK_MILESTONE', xp: 30, dailyCap: null },
+    { type: 'GAME_STARTED', xp: 5, dailyCap: null },
+    { type: 'GAME_COMPLETED', xp: 30, dailyCap: null },
+    { type: 'REVIEW_CREATED', xp: 10, dailyCap: null },
+];

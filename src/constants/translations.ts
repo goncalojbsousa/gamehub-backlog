@@ -1610,15 +1610,15 @@ const vi = {
     "play.recentCount":
         "Đã chơi {count} game",
     "nav.gamification":
-        "XP/HP & Gia đình",
+        "Cấp độ & huy hiệu",
     "gamif.title":
         "Hành trình chơi game của bạn",
     "gamif.subtitle":
-        "XP cho việc bắt đầu và hoàn thành, HP để nghỉ ngơi hợp lý — không trừ vì thời gian chơi.",
+        "XP cho mỗi lượt chơi, game mới, kỷ lục và thử thách ngày. Chỉ so với chính bạn.",
     "gamif.signInTitle":
-        "Đăng nhập để xem XP/HP của bạn",
+        "Đăng nhập để dùng Góc gia đình",
     "gamif.signInText":
-        "XP và HP được tính trên máy chủ từ các sự kiện đã được kiểm chứng: bắt đầu chơi, hoàn thành, đánh giá và chơi game tư duy.",
+        "XP, chuỗi ngày và huy hiệu ở trên đã lưu trên máy này. Đăng nhập để giữ khi đổi máy và để xem lịch sử XP.",
     "gamif.hud.level":
         "Cấp độ",
     "gamif.hud.xp":
@@ -1833,6 +1833,50 @@ const vi = {
         "Đã lưu {count} lượt chơi vào tài khoản",
     "save.doneNoRounds":
         "Tiến trình trên máy này đã gắn vào tài khoản",
+    "gamif.event.ROUND_FINISHED":
+        "Xong một lượt chơi",
+    "gamif.event.NEW_GAME_TRIED":
+        "Thử một game mới",
+    "gamif.event.PERSONAL_BEST":
+        "Phá kỷ lục cá nhân",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Hoàn thành thử thách ngày",
+    "gamif.event.STREAK_MILESTONE":
+        "Mốc chuỗi ngày (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Bỏ phần thưởng trùng khi gộp tiến trình",
+    "gamif.rules.cap":
+        "tối đa {cap}/ngày",
+    "gamif.longestStreak":
+        "Dài nhất: {count} ngày",
+    "gamif.restDayNote":
+        "Mỗi tuần có 1 ngày nghỉ tự động không làm đứt chuỗi.",
+    "gamif.guestNote":
+        "Bạn đang chơi với tư cách khách: tiến trình lưu trên máy này.",
+    "badges.title":
+        "Huy hiệu",
+    "badges.next":
+        "Tiếp theo: {target}",
+    "badges.maxed":
+        "Đã đạt bậc cao nhất",
+    "badges.plans":
+        "Huy hiệu lộ trình luyện tập",
+    "badge.explorer.name":
+        "Người khám phá",
+    "badge.explorer.desc":
+        "Chơi {target} game khác nhau",
+    "badge.persistent.name":
+        "Bền bỉ",
+    "badge.persistent.desc":
+        "Giữ chuỗi {target} ngày",
+    "badge.recorder.name":
+        "Kỷ lục gia",
+    "badge.recorder.desc":
+        "Phá {target} kỷ lục cá nhân",
+    "badge.guide.name":
+        "Người dẫn đường",
+    "badge.guide.desc":
+        "{target} người bạn mời quay lại chơi vào ngày khác",
 };
 
 const en: Catalogue = {
@@ -3383,15 +3427,15 @@ const en: Catalogue = {
     "play.recentCount":
         "{count} games played",
     "nav.gamification":
-        "XP/HP & Family",
+        "Level & badges",
     "gamif.title":
         "Your gaming journey",
     "gamif.subtitle":
-        "XP for starting and finishing, HP for pacing yourself — never a penalty for playing.",
+        "XP for every round, new game, personal best and daily challenge. You only compete with yourself.",
     "gamif.signInTitle":
-        "Sign in to see your XP/HP",
+        "Sign in to use the family corner",
     "gamif.signInText":
-        "XP and HP are awarded on the server from verified events: starting a game, completing it, reviewing it and playing thinking games.",
+        "Your XP, streak and badges above are saved on this device. Sign in to keep them across devices and see your XP history.",
     "gamif.hud.level":
         "Level",
     "gamif.hud.xp":
@@ -3606,6 +3650,50 @@ const en: Catalogue = {
         "Saved {count} rounds to your account",
     "save.doneNoRounds":
         "This device's progress is now on your account",
+    "gamif.event.ROUND_FINISHED":
+        "Finished a round",
+    "gamif.event.NEW_GAME_TRIED":
+        "Tried a new game",
+    "gamif.event.PERSONAL_BEST":
+        "Beat a personal best",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Daily challenge done",
+    "gamif.event.STREAK_MILESTONE":
+        "Streak milestone (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Duplicate reward removed when merging progress",
+    "gamif.rules.cap":
+        "max {cap}/day",
+    "gamif.longestStreak":
+        "Longest: {count} days",
+    "gamif.restDayNote":
+        "One rest day a week is automatic and never breaks your streak.",
+    "gamif.guestNote":
+        "You're playing as a guest: progress is saved on this device.",
+    "badges.title":
+        "Badges",
+    "badges.next":
+        "Next: {target}",
+    "badges.maxed":
+        "Top tier reached",
+    "badges.plans":
+        "Practice plan badges",
+    "badge.explorer.name":
+        "Explorer",
+    "badge.explorer.desc":
+        "Play {target} different games",
+    "badge.persistent.name":
+        "Persistent",
+    "badge.persistent.desc":
+        "Keep a {target}-day streak",
+    "badge.recorder.name":
+        "Record breaker",
+    "badge.recorder.desc":
+        "Beat {target} personal bests",
+    "badge.guide.name":
+        "Guide",
+    "badge.guide.desc":
+        "{target} friends you invited come back on another day",
 };
 
 const zh: Catalogue = {
@@ -5156,15 +5244,15 @@ const zh: Catalogue = {
     "play.recentCount":
         "已玩过 {count} 款",
     "nav.gamification":
-        "XP/HP 与家庭",
+        "等级与徽章",
     "gamif.title":
         "你的游戏旅程",
     "gamif.subtitle":
-        "开始与完成游戏获得 XP，HP 让你合理休息——绝不因游玩时长扣分。",
+        "每局、新游戏、个人最佳和每日挑战都能获得 XP。只和自己比。",
     "gamif.signInTitle":
-        "登录查看你的 XP/HP",
+        "登录以使用家庭角",
     "gamif.signInText":
-        "XP 与 HP 由服务器根据已验证的事件发放：开始游戏、完成、评价以及游玩思维类游戏。",
+        "上面的 XP、连续天数和徽章已保存在本设备。登录可跨设备保留并查看 XP 记录。",
     "gamif.hud.level":
         "等级",
     "gamif.hud.xp":
@@ -5379,6 +5467,50 @@ const zh: Catalogue = {
         "已将 {count} 局保存到你的账户",
     "save.doneNoRounds":
         "本设备的进度已关联到你的账户",
+    "gamif.event.ROUND_FINISHED":
+        "完成一局",
+    "gamif.event.NEW_GAME_TRIED":
+        "尝试新游戏",
+    "gamif.event.PERSONAL_BEST":
+        "刷新个人最佳",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "完成每日挑战",
+    "gamif.event.STREAK_MILESTONE":
+        "连续天数里程碑（7、30、100）",
+    "gamif.event.MERGE_DEDUP":
+        "合并进度时移除重复奖励",
+    "gamif.rules.cap":
+        "每天最多 {cap} 次",
+    "gamif.longestStreak":
+        "最长：{count} 天",
+    "gamif.restDayNote":
+        "每周自动有 1 天休息日，不会中断连续天数。",
+    "gamif.guestNote":
+        "你正以访客身份游玩：进度保存在本设备。",
+    "badges.title":
+        "徽章",
+    "badges.next":
+        "下一级：{target}",
+    "badges.maxed":
+        "已达最高级",
+    "badges.plans":
+        "练习路线徽章",
+    "badge.explorer.name":
+        "探索者",
+    "badge.explorer.desc":
+        "玩 {target} 款不同的游戏",
+    "badge.persistent.name":
+        "坚持不懈",
+    "badge.persistent.desc":
+        "保持连续 {target} 天",
+    "badge.recorder.name":
+        "纪录达人",
+    "badge.recorder.desc":
+        "刷新 {target} 次个人最佳",
+    "badge.guide.name":
+        "引路人",
+    "badge.guide.desc":
+        "你邀请的 {target} 位朋友在另一天回来玩",
 };
 
 const es: Catalogue = {
@@ -6929,15 +7061,15 @@ const es: Catalogue = {
     "play.recentCount":
         "{count} juegos jugados",
     "nav.gamification":
-        "XP/HP y familia",
+        "Nivel e insignias",
     "gamif.title":
         "Tu trayectoria de juego",
     "gamif.subtitle":
-        "XP por empezar y terminar, HP para dosificarte: nunca una penalización por jugar.",
+        "XP por cada ronda, juego nuevo, récord y reto diario. Solo compites contigo.",
     "gamif.signInTitle":
-        "Inicia sesión para ver tu XP/HP",
+        "Inicia sesión para usar el rincón familiar",
     "gamif.signInText":
-        "El XP y el HP se conceden en el servidor a partir de eventos verificados: empezar, completar, reseñar y jugar títulos de ingenio.",
+        "Tu XP, racha e insignias se guardan en este dispositivo. Inicia sesión para conservarlos y ver tu historial de XP.",
     "gamif.hud.level":
         "Nivel",
     "gamif.hud.xp":
@@ -7152,6 +7284,50 @@ const es: Catalogue = {
         "{count} rondas guardadas en tu cuenta",
     "save.doneNoRounds":
         "El progreso de este dispositivo ya está en tu cuenta",
+    "gamif.event.ROUND_FINISHED":
+        "Terminaste una ronda",
+    "gamif.event.NEW_GAME_TRIED":
+        "Probaste un juego nuevo",
+    "gamif.event.PERSONAL_BEST":
+        "Superaste tu récord",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Reto diario completado",
+    "gamif.event.STREAK_MILESTONE":
+        "Hito de racha (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Recompensa duplicada eliminada al fusionar",
+    "gamif.rules.cap":
+        "máx. {cap}/día",
+    "gamif.longestStreak":
+        "Más larga: {count} días",
+    "gamif.restDayNote":
+        "Un día de descanso a la semana es automático y no rompe tu racha.",
+    "gamif.guestNote":
+        "Juegas como invitado: el progreso se guarda en este dispositivo.",
+    "badges.title":
+        "Insignias",
+    "badges.next":
+        "Siguiente: {target}",
+    "badges.maxed":
+        "Nivel máximo alcanzado",
+    "badges.plans":
+        "Insignias de planes de práctica",
+    "badge.explorer.name":
+        "Explorador",
+    "badge.explorer.desc":
+        "Juega {target} juegos distintos",
+    "badge.persistent.name":
+        "Constante",
+    "badge.persistent.desc":
+        "Mantén una racha de {target} días",
+    "badge.recorder.name":
+        "Rompe récords",
+    "badge.recorder.desc":
+        "Supera {target} récords personales",
+    "badge.guide.name":
+        "Guía",
+    "badge.guide.desc":
+        "{target} amigos invitados vuelven otro día",
 };
 
 const hi: Catalogue = {
@@ -8702,15 +8878,15 @@ const hi: Catalogue = {
     "play.recentCount":
         "{count} गेम खेले",
     "nav.gamification":
-        "XP/HP और परिवार",
+        "लेवल और बैज",
     "gamif.title":
         "आपकी गेमिंग यात्रा",
     "gamif.subtitle":
-        "शुरू करने और पूरा करने पर XP, संतुलन के लिए HP — खेलने के समय पर कोई दंड नहीं।",
+        "हर राउंड, नए गेम, रिकॉर्ड और दैनिक चुनौती पर XP। मुकाबला सिर्फ़ ख़ुद से।",
     "gamif.signInTitle":
-        "अपना XP/HP देखने के लिए साइन इन करें",
+        "फ़ैमिली कॉर्नर के लिए साइन इन करें",
     "gamif.signInText":
-        "XP और HP सर्वर पर सत्यापित घटनाओं से मिलते हैं: गेम शुरू करना, पूरा करना, समीक्षा और सोच-वाले गेम खेलना।",
+        "ऊपर का XP, श्रृंखला और बैज इस डिवाइस पर सहेजे हैं। हर डिवाइस पर रखने और XP इतिहास देखने के लिए साइन इन करें।",
     "gamif.hud.level":
         "स्तर",
     "gamif.hud.xp":
@@ -8925,6 +9101,50 @@ const hi: Catalogue = {
         "{count} राउंड आपके खाते में सहेजे गए",
     "save.doneNoRounds":
         "इस डिवाइस की प्रगति अब आपके खाते में है",
+    "gamif.event.ROUND_FINISHED":
+        "एक राउंड पूरा किया",
+    "gamif.event.NEW_GAME_TRIED":
+        "नया गेम आज़माया",
+    "gamif.event.PERSONAL_BEST":
+        "व्यक्तिगत रिकॉर्ड तोड़ा",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "दैनिक चुनौती पूरी",
+    "gamif.event.STREAK_MILESTONE":
+        "श्रृंखला पड़ाव (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "प्रगति मिलाते समय दोहरा इनाम हटाया",
+    "gamif.rules.cap":
+        "अधिकतम {cap}/दिन",
+    "gamif.longestStreak":
+        "सबसे लंबी: {count} दिन",
+    "gamif.restDayNote":
+        "हर हफ़्ते एक आराम का दिन अपने आप मिलता है, श्रृंखला नहीं टूटती।",
+    "gamif.guestNote":
+        "आप मेहमान के रूप में खेल रहे हैं: प्रगति इस डिवाइस पर सहेजी है।",
+    "badges.title":
+        "बैज",
+    "badges.next":
+        "अगला: {target}",
+    "badges.maxed":
+        "सबसे ऊँचा स्तर पाया",
+    "badges.plans":
+        "अभ्यास योजना बैज",
+    "badge.explorer.name":
+        "खोजी",
+    "badge.explorer.desc":
+        "{target} अलग-अलग गेम खेलें",
+    "badge.persistent.name":
+        "लगनशील",
+    "badge.persistent.desc":
+        "{target} दिन की श्रृंखला बनाएँ",
+    "badge.recorder.name":
+        "रिकॉर्ड तोड़ने वाला",
+    "badge.recorder.desc":
+        "{target} व्यक्तिगत रिकॉर्ड तोड़ें",
+    "badge.guide.name":
+        "मार्गदर्शक",
+    "badge.guide.desc":
+        "आपके बुलाए {target} दोस्त किसी और दिन लौटकर खेलें",
 };
 
 const ar: Catalogue = {
@@ -10475,15 +10695,15 @@ const ar: Catalogue = {
     "play.recentCount":
         "لعبت {count} لعبة",
     "nav.gamification":
-        "XP/HP والعائلة",
+        "المستوى والشارات",
     "gamif.title":
         "رحلتك في اللعب",
     "gamif.subtitle":
-        "XP عند البدء والإنهاء، وHP لتنظيم الإيقاع — لا عقاب على وقت اللعب.",
+        "XP لكل جولة ولعبة جديدة ورقم شخصي وتحدٍّ يومي. تنافس نفسك فقط.",
     "gamif.signInTitle":
-        "سجّل الدخول لرؤية XP/HP",
+        "سجّل الدخول لاستخدام ركن العائلة",
     "gamif.signInText":
-        "يُمنح XP وHP على الخادم من أحداث موثّقة: بدء لعبة، إنهاؤها، تقييمها ولعب ألعاب التفكير.",
+        "نقاط XP والسلسلة والشارات أعلاه محفوظة على هذا الجهاز. سجّل الدخول للاحتفاظ بها على أي جهاز ولرؤية سجل XP.",
     "gamif.hud.level":
         "المستوى",
     "gamif.hud.xp":
@@ -10698,6 +10918,50 @@ const ar: Catalogue = {
         "تم حفظ {count} جولة في حسابك",
     "save.doneNoRounds":
         "أصبح تقدّم هذا الجهاز في حسابك",
+    "gamif.event.ROUND_FINISHED":
+        "أنهيت جولة",
+    "gamif.event.NEW_GAME_TRIED":
+        "جرّبت لعبة جديدة",
+    "gamif.event.PERSONAL_BEST":
+        "حطّمت رقمك الشخصي",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "أكملت تحدي اليوم",
+    "gamif.event.STREAK_MILESTONE":
+        "محطة السلسلة (7، 30، 100)",
+    "gamif.event.MERGE_DEDUP":
+        "إزالة مكافأة مكررة عند دمج التقدّم",
+    "gamif.rules.cap":
+        "حتى {cap} يوميًا",
+    "gamif.longestStreak":
+        "الأطول: {count} يوم",
+    "gamif.restDayNote":
+        "يوم راحة واحد أسبوعيًا تلقائي ولا يقطع سلسلتك.",
+    "gamif.guestNote":
+        "أنت تلعب كضيف: التقدّم محفوظ على هذا الجهاز.",
+    "badges.title":
+        "الشارات",
+    "badges.next":
+        "التالي: {target}",
+    "badges.maxed":
+        "بلغت أعلى مستوى",
+    "badges.plans":
+        "شارات خطط التدريب",
+    "badge.explorer.name":
+        "المستكشف",
+    "badge.explorer.desc":
+        "العب {target} لعبة مختلفة",
+    "badge.persistent.name":
+        "المثابر",
+    "badge.persistent.desc":
+        "حافظ على سلسلة {target} يوم",
+    "badge.recorder.name":
+        "محطّم الأرقام",
+    "badge.recorder.desc":
+        "حطّم {target} أرقام شخصية",
+    "badge.guide.name":
+        "المرشد",
+    "badge.guide.desc":
+        "{target} أصدقاء دعوتهم يعودون في يوم آخر",
 };
 
 const fr: Catalogue = {
@@ -12248,15 +12512,15 @@ const fr: Catalogue = {
     "play.recentCount":
         "{count} jeux joués",
     "nav.gamification":
-        "XP/HP et famille",
+        "Niveau et badges",
     "gamif.title":
         "Votre parcours de jeu",
     "gamif.subtitle":
-        "De l’XP pour commencer et finir, des HP pour garder le rythme — jamais une sanction liée au temps de jeu.",
+        "Des XP pour chaque manche, nouveau jeu, record et défi du jour. Vous ne vous comparez qu'à vous-même.",
     "gamif.signInTitle":
-        "Connectez-vous pour voir vos XP/HP",
+        "Connectez-vous pour le coin famille",
     "gamif.signInText":
-        "Les XP et HP sont attribués par le serveur à partir d’événements vérifiés : commencer un jeu, le terminer, l’évaluer et jouer à des jeux de réflexion.",
+        "Vos XP, série et badges ci-dessus sont enregistrés sur cet appareil. Connectez-vous pour les garder partout et voir l'historique.",
     "gamif.hud.level":
         "Niveau",
     "gamif.hud.xp":
@@ -12471,6 +12735,50 @@ const fr: Catalogue = {
         "{count} manches enregistrées sur votre compte",
     "save.doneNoRounds":
         "La progression de cet appareil est liée à votre compte",
+    "gamif.event.ROUND_FINISHED":
+        "Manche terminée",
+    "gamif.event.NEW_GAME_TRIED":
+        "Nouveau jeu essayé",
+    "gamif.event.PERSONAL_BEST":
+        "Record personnel battu",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Défi du jour réussi",
+    "gamif.event.STREAK_MILESTONE":
+        "Palier de série (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Récompense en double retirée lors de la fusion",
+    "gamif.rules.cap":
+        "max {cap}/jour",
+    "gamif.longestStreak":
+        "Record : {count} jours",
+    "gamif.restDayNote":
+        "Un jour de repos par semaine est automatique et ne casse pas la série.",
+    "gamif.guestNote":
+        "Vous jouez en invité : la progression est enregistrée sur cet appareil.",
+    "badges.title":
+        "Badges",
+    "badges.next":
+        "Suivant : {target}",
+    "badges.maxed":
+        "Palier maximal atteint",
+    "badges.plans":
+        "Badges des parcours d'entraînement",
+    "badge.explorer.name":
+        "Explorateur",
+    "badge.explorer.desc":
+        "Jouez à {target} jeux différents",
+    "badge.persistent.name":
+        "Persévérant",
+    "badge.persistent.desc":
+        "Tenez une série de {target} jours",
+    "badge.recorder.name":
+        "Briseur de records",
+    "badge.recorder.desc":
+        "Battez {target} records personnels",
+    "badge.guide.name":
+        "Guide",
+    "badge.guide.desc":
+        "{target} amis invités reviennent un autre jour",
 };
 
 const pt: Catalogue = {
@@ -14021,15 +14329,15 @@ const pt: Catalogue = {
     "play.recentCount":
         "{count} jogos jogados",
     "nav.gamification":
-        "XP/HP e família",
+        "Nível e emblemas",
     "gamif.title":
         "A sua jornada de jogo",
     "gamif.subtitle":
-        "XP por começar e concluir, HP para te dosear — nunca uma penalização pelo tempo de jogo.",
+        "XP por cada rodada, jogo novo, recorde e desafio diário. Você só compete consigo.",
     "gamif.signInTitle":
-        "Inicia sessão para ver o teu XP/HP",
+        "Entre para usar o cantinho da família",
     "gamif.signInText":
-        "XP e HP são atribuídos no servidor a partir de eventos verificados: começar, concluir, avaliar e jogar jogos de raciocínio.",
+        "Seu XP, sequência e emblemas acima estão salvos neste aparelho. Entre para mantê-los em qualquer aparelho e ver o histórico de XP.",
     "gamif.hud.level":
         "Nível",
     "gamif.hud.xp":
@@ -14244,6 +14552,50 @@ const pt: Catalogue = {
         "{count} rodadas salvas na sua conta",
     "save.doneNoRounds":
         "O progresso deste aparelho agora está na sua conta",
+    "gamif.event.ROUND_FINISHED":
+        "Terminou uma rodada",
+    "gamif.event.NEW_GAME_TRIED":
+        "Experimentou um jogo novo",
+    "gamif.event.PERSONAL_BEST":
+        "Bateu um recorde pessoal",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Desafio diário concluído",
+    "gamif.event.STREAK_MILESTONE":
+        "Marco de sequência (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Recompensa duplicada removida ao mesclar",
+    "gamif.rules.cap":
+        "máx. {cap}/dia",
+    "gamif.longestStreak":
+        "Maior: {count} dias",
+    "gamif.restDayNote":
+        "Um dia de descanso por semana é automático e não quebra a sequência.",
+    "gamif.guestNote":
+        "Você está jogando como convidado: o progresso fica salvo neste aparelho.",
+    "badges.title":
+        "Emblemas",
+    "badges.next":
+        "Próximo: {target}",
+    "badges.maxed":
+        "Nível máximo alcançado",
+    "badges.plans":
+        "Emblemas dos planos de treino",
+    "badge.explorer.name":
+        "Explorador",
+    "badge.explorer.desc":
+        "Jogue {target} jogos diferentes",
+    "badge.persistent.name":
+        "Persistente",
+    "badge.persistent.desc":
+        "Mantenha uma sequência de {target} dias",
+    "badge.recorder.name":
+        "Quebra-recordes",
+    "badge.recorder.desc":
+        "Bata {target} recordes pessoais",
+    "badge.guide.name":
+        "Guia",
+    "badge.guide.desc":
+        "{target} amigos convidados voltam em outro dia",
 };
 
 const ru: Catalogue = {
@@ -15794,15 +16146,15 @@ const ru: Catalogue = {
     "play.recentCount":
         "Сыграно игр: {count}",
     "nav.gamification":
-        "XP/HP и семья",
+        "Уровень и значки",
     "gamif.title":
         "Ваш игровой путь",
     "gamif.subtitle":
-        "XP за начало и завершение, HP для ровного темпа — никаких штрафов за время игры.",
+        "XP за каждый раунд, новую игру, рекорд и ежедневное задание. Соревнуйтесь только с собой.",
     "gamif.signInTitle":
-        "Войдите, чтобы увидеть XP/HP",
+        "Войдите, чтобы открыть семейный уголок",
     "gamif.signInText":
-        "XP и HP начисляются на сервере по проверенным событиям: начать игру, пройти её, оставить отзыв и сыграть в игру для ума.",
+        "XP, серия и значки выше сохранены на этом устройстве. Войдите, чтобы сохранить их везде и видеть историю XP.",
     "gamif.hud.level":
         "Уровень",
     "gamif.hud.xp":
@@ -16017,6 +16369,50 @@ const ru: Catalogue = {
         "{count} раунд(ов) сохранено в аккаунте",
     "save.doneNoRounds":
         "Прогресс этого устройства теперь в вашем аккаунте",
+    "gamif.event.ROUND_FINISHED":
+        "Завершён раунд",
+    "gamif.event.NEW_GAME_TRIED":
+        "Новая игра",
+    "gamif.event.PERSONAL_BEST":
+        "Побит личный рекорд",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Ежедневное задание выполнено",
+    "gamif.event.STREAK_MILESTONE":
+        "Рубеж серии (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Повторная награда снята при объединении",
+    "gamif.rules.cap":
+        "до {cap} в день",
+    "gamif.longestStreak":
+        "Лучшая: {count} дн.",
+    "gamif.restDayNote":
+        "Один день отдыха в неделю автоматически и не прерывает серию.",
+    "gamif.guestNote":
+        "Вы играете как гость: прогресс сохранён на этом устройстве.",
+    "badges.title":
+        "Значки",
+    "badges.next":
+        "Далее: {target}",
+    "badges.maxed":
+        "Достигнут высший уровень",
+    "badges.plans":
+        "Значки планов тренировок",
+    "badge.explorer.name":
+        "Исследователь",
+    "badge.explorer.desc":
+        "Сыграйте в {target} разных игр",
+    "badge.persistent.name":
+        "Упорный",
+    "badge.persistent.desc":
+        "Держите серию {target} дн.",
+    "badge.recorder.name":
+        "Рекордсмен",
+    "badge.recorder.desc":
+        "Побейте {target} личных рекордов",
+    "badge.guide.name":
+        "Проводник",
+    "badge.guide.desc":
+        "{target} приглашённых друзей вернулись в другой день",
 };
 
 const ja: Catalogue = {
@@ -17567,15 +17963,15 @@ const ja: Catalogue = {
     "play.recentCount":
         "{count} 本プレイ済み",
     "nav.gamification":
-        "XP/HPと家族",
+        "レベルとバッジ",
     "gamif.title":
         "あなたのゲームの歩み",
     "gamif.subtitle":
-        "始めるとクリアで XP、ペースを保つために HP — プレイ時間で罰することはありません。",
+        "ラウンド、新しいゲーム、自己ベスト、デイリーチャレンジでXP。比べるのは自分だけ。",
     "gamif.signInTitle":
-        "XP/HP を見るにはサインインしてください",
+        "ファミリーコーナーを使うにはログイン",
     "gamif.signInText":
-        "XP と HP はサーバーが検証済みのイベントから付与します：ゲームの開始、クリア、レビュー、思考系ゲームのプレイ。",
+        "上のXP・連続日数・バッジはこの端末に保存されています。ログインすると端末をまたいで保持し、XP履歴も見られます。",
     "gamif.hud.level":
         "レベル",
     "gamif.hud.xp":
@@ -17790,6 +18186,50 @@ const ja: Catalogue = {
         "{count}ラウンドをアカウントに保存しました",
     "save.doneNoRounds":
         "この端末の進行状況をアカウントに紐づけました",
+    "gamif.event.ROUND_FINISHED":
+        "ラウンドを完了",
+    "gamif.event.NEW_GAME_TRIED":
+        "新しいゲームに挑戦",
+    "gamif.event.PERSONAL_BEST":
+        "自己ベスト更新",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "デイリーチャレンジ達成",
+    "gamif.event.STREAK_MILESTONE":
+        "連続日数の節目（7・30・100）",
+    "gamif.event.MERGE_DEDUP":
+        "進行状況の統合で重複報酬を削除",
+    "gamif.rules.cap":
+        "1日最大{cap}回",
+    "gamif.longestStreak":
+        "最長：{count}日",
+    "gamif.restDayNote":
+        "週に1日の休みは自動で、連続記録は途切れません。",
+    "gamif.guestNote":
+        "ゲストとしてプレイ中：進行状況はこの端末に保存されます。",
+    "badges.title":
+        "バッジ",
+    "badges.next":
+        "次：{target}",
+    "badges.maxed":
+        "最高ランク達成",
+    "badges.plans":
+        "練習プランのバッジ",
+    "badge.explorer.name":
+        "探検家",
+    "badge.explorer.desc":
+        "{target}種類のゲームを遊ぶ",
+    "badge.persistent.name":
+        "継続の達人",
+    "badge.persistent.desc":
+        "{target}日連続を達成",
+    "badge.recorder.name":
+        "記録破り",
+    "badge.recorder.desc":
+        "自己ベストを{target}回更新",
+    "badge.guide.name":
+        "案内人",
+    "badge.guide.desc":
+        "招待した友だち{target}人が別の日にも遊ぶ",
 };
 
 const ko: Catalogue = {
@@ -19340,15 +19780,15 @@ const ko: Catalogue = {
     "play.recentCount":
         "{count}개 플레이함",
     "nav.gamification":
-        "XP/HP 및 가족",
+        "레벨 & 배지",
     "gamif.title":
         "당신의 게임 여정",
     "gamif.subtitle":
-        "시작과 완료에 XP, 페이스 조절을 위한 HP — 플레이 시간으로 벌하지 않습니다.",
+        "라운드, 새 게임, 개인 기록, 오늘의 도전마다 XP. 경쟁 상대는 나 자신뿐.",
     "gamif.signInTitle":
-        "XP/HP를 보려면 로그인하세요",
+        "가족 코너를 쓰려면 로그인하세요",
     "gamif.signInText":
-        "XP와 HP는 서버가 검증된 이벤트에서 지급합니다: 게임 시작, 완료, 리뷰, 사고력 게임 플레이.",
+        "위의 XP, 연속 일수, 배지는 이 기기에 저장돼 있어요. 로그인하면 기기를 바꿔도 유지되고 XP 기록도 볼 수 있어요.",
     "gamif.hud.level":
         "레벨",
     "gamif.hud.xp":
@@ -19563,6 +20003,50 @@ const ko: Catalogue = {
         "{count}개 라운드를 계정에 저장했어요",
     "save.doneNoRounds":
         "이 기기의 진행 상황이 계정에 연결됐어요",
+    "gamif.event.ROUND_FINISHED":
+        "라운드 완료",
+    "gamif.event.NEW_GAME_TRIED":
+        "새 게임 도전",
+    "gamif.event.PERSONAL_BEST":
+        "개인 기록 경신",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "오늘의 도전 완료",
+    "gamif.event.STREAK_MILESTONE":
+        "연속 기록 달성 (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "진행 병합 시 중복 보상 제거",
+    "gamif.rules.cap":
+        "하루 최대 {cap}회",
+    "gamif.longestStreak":
+        "최장: {count}일",
+    "gamif.restDayNote":
+        "매주 하루 쉬는 날이 자동으로 있어 연속 기록이 끊기지 않아요.",
+    "gamif.guestNote":
+        "게스트로 플레이 중: 진행 상황은 이 기기에 저장돼요.",
+    "badges.title":
+        "배지",
+    "badges.next":
+        "다음: {target}",
+    "badges.maxed":
+        "최고 단계 달성",
+    "badges.plans":
+        "연습 계획 배지",
+    "badge.explorer.name":
+        "탐험가",
+    "badge.explorer.desc":
+        "서로 다른 게임 {target}개 플레이",
+    "badge.persistent.name":
+        "꾸준함",
+    "badge.persistent.desc":
+        "{target}일 연속 달성",
+    "badge.recorder.name":
+        "기록 제조기",
+    "badge.recorder.desc":
+        "개인 기록 {target}회 경신",
+    "badge.guide.name":
+        "길잡이",
+    "badge.guide.desc":
+        "초대한 친구 {target}명이 다른 날 다시 플레이",
 };
 
 const it: Catalogue = {
@@ -21113,15 +21597,15 @@ const it: Catalogue = {
     "play.recentCount":
         "{count} giochi giocati",
     "nav.gamification":
-        "XP/HP e famiglia",
+        "Livello e badge",
     "gamif.title":
         "Il tuo percorso di gioco",
     "gamif.subtitle":
-        "XP per iniziare e completare, HP per mantenere il ritmo — mai una penalità per il tempo di gioco.",
+        "XP per ogni turno, gioco nuovo, record e sfida del giorno. Ti confronti solo con te stesso.",
     "gamif.signInTitle":
-        "Accedi per vedere i tuoi XP/HP",
+        "Accedi per usare l'angolo famiglia",
     "gamif.signInText":
-        "XP e HP sono assegnati dal server da eventi verificati: iniziare un gioco, completarlo, recensirlo e giocare a titoli di ragionamento.",
+        "XP, serie e badge qui sopra sono salvati su questo dispositivo. Accedi per tenerli ovunque e vedere la cronologia XP.",
     "gamif.hud.level":
         "Livello",
     "gamif.hud.xp":
@@ -21336,6 +21820,50 @@ const it: Catalogue = {
         "{count} turni salvati nel tuo account",
     "save.doneNoRounds":
         "I progressi di questo dispositivo sono ora nel tuo account",
+    "gamif.event.ROUND_FINISHED":
+        "Turno completato",
+    "gamif.event.NEW_GAME_TRIED":
+        "Nuovo gioco provato",
+    "gamif.event.PERSONAL_BEST":
+        "Record personale battuto",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Sfida del giorno completata",
+    "gamif.event.STREAK_MILESTONE":
+        "Traguardo di serie (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Ricompensa duplicata rimossa nell'unione",
+    "gamif.rules.cap":
+        "max {cap}/giorno",
+    "gamif.longestStreak":
+        "Più lunga: {count} giorni",
+    "gamif.restDayNote":
+        "Un giorno di riposo a settimana è automatico e non interrompe la serie.",
+    "gamif.guestNote":
+        "Stai giocando come ospite: i progressi sono salvati su questo dispositivo.",
+    "badges.title":
+        "Badge",
+    "badges.next":
+        "Prossimo: {target}",
+    "badges.maxed":
+        "Livello massimo raggiunto",
+    "badges.plans":
+        "Badge dei percorsi di allenamento",
+    "badge.explorer.name":
+        "Esploratore",
+    "badge.explorer.desc":
+        "Gioca a {target} giochi diversi",
+    "badge.persistent.name":
+        "Costante",
+    "badge.persistent.desc":
+        "Mantieni una serie di {target} giorni",
+    "badge.recorder.name":
+        "Batti-record",
+    "badge.recorder.desc":
+        "Batti {target} record personali",
+    "badge.guide.name":
+        "Guida",
+    "badge.guide.desc":
+        "{target} amici invitati tornano un altro giorno",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

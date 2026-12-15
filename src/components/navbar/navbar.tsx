@@ -73,7 +73,7 @@ export const Navbar = () => {
 
                     {/* XP / HP HUD: only renders when signed in, so the bar
                         keeps its width for signed-out visitors. */}
-                    <GamificationHud className="hidden md:inline-flex" />
+                    <GamificationHud className="hidden xl:inline-flex" />
 
                     {/* Language switcher */}
                     <div className="flex items-center">

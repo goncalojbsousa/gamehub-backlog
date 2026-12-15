@@ -93,4 +93,6 @@ export interface ProgressSnapshot {
     longestStreak: number;
     lastActiveDay: string | null;
     today: { day: string; rounds: number; playMs: number; challengeDone: boolean };
+    /** Badge inputs (B4); sent by GET /api/player/me. */
+    stats?: { gamesPlayed: number; personalBests: number; qualifiedReferrals: number };
 }

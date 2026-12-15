@@ -42,6 +42,12 @@ export interface PlayerApi {
 
 const PlayerContext = createContext<PlayerApi | null>(null);
 
+/** Sync answers carry no badge stats: keep the last ones /me sent. */
+function keepStats(prev: ProgressSnapshot | null, next: ProgressSnapshot): ProgressSnapshot {
+    if (next.stats || !prev?.stats || prev.playerId !== next.playerId) return next;
+    return { ...next, stats: prev.stats };
+}
+
 export function PlayerProvider({ children }: { children: ReactNode }) {
     const { data: session, status } = useSession();
     const sessionUserId = status === 'authenticated' ? (session?.user?.id ?? null) : null;
@@ -60,7 +66,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         if (!current || current.ephemeral) return;
         try {
             const result = await flushOutbox(current, { keepalive });
-            if (result.progress) setProgress(result.progress);
+            if (result.progress) setProgress((prev) => keepStats(prev, result.progress!));
             setPending(result.remaining);
             if (result.identityError) setEpoch((n) => n + 1); // re-resolve identity
         } catch {
@@ -73,7 +79,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         if (!current || current.ephemeral) return;
         try {
             const res = await fetch('/api/player/me', { headers: authHeaders(current), credentials: 'same-origin' });
-            if (res.ok) setProgress((await res.json()) as ProgressSnapshot);
+            if (res.ok) {
+                const next = (await res.json()) as ProgressSnapshot;
+                setProgress((prev) => keepStats(prev, next));
+            }
         } catch {
             /* offline: keep the last snapshot */
         }
@@ -99,7 +108,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
                 if (outcome.savedRounds !== undefined) {
                     setSignInSummary({ merged: outcome.merged, rounds: outcome.savedRounds });
                 }
-                if (outcome.progress) setProgress(outcome.progress);
+                if (outcome.progress) setProgress((prev) => keepStats(prev, outcome.progress!));
                 if (outcome.identity.kind === 'guest') await migrateLegacyStorage(outcome.identity.playerId);
                 setPending(await pendingCount(outcome.identity.playerId));
                 await flush();

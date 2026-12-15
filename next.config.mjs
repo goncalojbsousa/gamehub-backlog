@@ -33,6 +33,12 @@ const nextConfig = {
         ],
         unoptimized: true, // Disables Next.js image optimization
     },
+    async redirects() {
+        return [
+            // B4: the Explorer Passport now lives on the level page.
+            { source: '/passport', destination: '/gamification#badges', permanent: true },
+        ];
+    },
 };
 
 export default nextConfig;

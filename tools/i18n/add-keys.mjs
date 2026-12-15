@@ -6,7 +6,10 @@
  *
  * The batch file maps each key to its 12 strings, in the catalogue's locale
  * order: vi, en, zh, es, hi, ar, fr, pt, ru, ja, ko, it. A key a locale already
- * defines is left alone, so re-running a batch is harmless.
+ * defines is left alone, so re-running a batch is harmless; pass --replace to
+ * overwrite the existing strings of the batch's keys instead.
+ *
+ *   node tools/i18n/add-keys.mjs --replace tools/i18n/batches/<name>.json
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +19,9 @@ const LOCALES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const file = path.join(root, 'src/constants/translations.ts');
 
-const batchPath = process.argv[2];
+const args = process.argv.slice(2);
+const replace = args.includes('--replace');
+const batchPath = args.find((a) => !a.startsWith('--'));
 if (!batchPath) {
     console.error('usage: node tools/i18n/add-keys.mjs <batch.json>');
     process.exit(2);
@@ -38,14 +43,21 @@ for (let li = LOCALES.length - 1; li >= 0; li -= 1) {
     if (start < 0) throw new Error(`locale ${code} not found`);
     let end = start + 1;
     while (lines[end] !== '};') end += 1;
-    const body = lines.slice(start, end).join('\n');
     const insert = [];
     for (const [key, values] of Object.entries(batch)) {
-        if (body.includes(`    ${JSON.stringify(key)}:`)) continue;
+        const keyLine = `    ${JSON.stringify(key)}:`;
+        const at = lines.slice(start, end).indexOf(keyLine);
+        if (at >= 0) {
+            if (replace) {
+                lines[start + at + 1] = `        ${JSON.stringify(values[li])},`;
+                added += 1;
+            }
+            continue;
+        }
         insert.push(`    ${JSON.stringify(key)}:`, `        ${JSON.stringify(values[li])},`);
         added += 1;
     }
     lines.splice(end, 0, ...insert);
 }
 writeFileSync(file, lines.join('\n'));
-console.log(`added ${added} strings`);
+console.log(`${replace ? 'replaced/added' : 'added'} ${added} strings`);

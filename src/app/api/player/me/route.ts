@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { progressSnapshot, resolveWriter } from '@/src/lib/player/server';
+import { badgeStats, progressSnapshot, resolveWriter } from '@/src/lib/player/server';
 
 /**
  * GET /api/player/me — the server's view of the player's progress (XP, level,
@@ -10,7 +10,8 @@ import { progressSnapshot, resolveWriter } from '@/src/lib/player/server';
 export async function GET(request: Request) {
     const writer = await resolveWriter(request, request.headers.get('x-player-id'));
     if (writer instanceof NextResponse) return writer;
-    return NextResponse.json(await progressSnapshot(writer.playerId), {
+    const [snapshot, stats] = await Promise.all([progressSnapshot(writer.playerId), badgeStats(writer.playerId)]);
+    return NextResponse.json({ ...snapshot, stats }, {
         headers: { 'Cache-Control': 'private, no-store' },
     });
 }
