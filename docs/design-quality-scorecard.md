@@ -164,10 +164,10 @@ here as the project's contrast procedure):
 | Category | R47 | R48 | Open |
 | --- | --- | --- | --- |
 | Mobile / Poki-first (30) | 30 | **30** | — |
-| Visual craft (25) | 24 | **24** | C3 `whitespace-nowrap` ×6 (Finish, answered) |
+| Visual craft (25) | 24 | **25** | — (C3 closed R51 — audit table below) |
 | Accessibility (25) | 25 | **25** | — (contrast pass complete: 0 failures, both themes) |
 | Content honesty (20) | 19 | **20** | — |
-| **Total** | **98** | **99** ✅ | Floor: **0** — only the answered Finish note remains |
+| **Total** | **98** | **100** ✅ | Floor: **0** — every Finish item closed |
 
 **R49 honesty sweep** (found while verifying R48 live): the Supabase count
 came back **4 users / 3 reviews** — so "Tham gia cùng hàng nghìn game thủ"
@@ -204,5 +204,20 @@ Honesty stays 20/20 after the sweep.
   `isEmpty`). Intent unit test: 7/7 cases (title queries stay searches,
   goals/verses become plans, deterministic replay).
 - **Mobile/Craft:** plan buttons ≥ 44 px, focus-visible rings, tokens only
-  (no new color classes), images lazy with fixed dimensions. Score stays
-  **99/100** (Floor 0; Craft nowrap ×6 still open).
+  (no new color classes), images lazy with fixed dimensions.
+
+### Round 51 — C3 `whitespace-nowrap` ×6 audited → **100/100**
+
+Per-instance Finish-tier audit (the rule: nowrap is allowed only as card
+ellipsis with a discoverable full value, tooltip bubbles, or button labels
+that must never wrap):
+
+| # | Site | Kind | Close-out |
+| --- | --- | --- | --- |
+| 1 | `game-card.tsx` h3 title | card ellipsis | `title={game.name}` added — full name on hover |
+| 2 | `game-card.tsx` genres line | card ellipsis | `title` = full translated genre list |
+| 3–5 | `game-info.tsx` rating bubbles ×3 | tooltip (hover-only, `pointer-coarse:hidden`) | `role="tooltip"` added |
+| 6 | `modal-content.tsx` `SelectionButton` | button label (must never wrap) | correct as-is |
+
+All six are now of the answered kinds **and** discoverable/semantic.
+**Craft 25/25 → total 100/100**, Floor 0.

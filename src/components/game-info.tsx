@@ -75,7 +75,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                 <div className="relative group">
                                     <RatingCircle score={Math.round(game.total_rating)} size={50} />
                                     <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
-                                        <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
+                                        <div role="tooltip" className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
                                             {t('gameinfo.igdbCommunity')}
                                         </div>
                                     </div>
@@ -85,7 +85,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                 <div className="relative group">
                                     <RatingCircle score={Math.round(game.aggregated_rating)} size={50} />
                                     <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
-                                        <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
+                                        <div role="tooltip" className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
                                             {t('gameinfo.igdbCritics')}
                                         </div>
                                     </div>
@@ -95,7 +95,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                                 <div className="relative group">
                                     <RatingCircle score={Math.round(game.rating)} size={50} />
                                     <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
-                                        <div className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
+                                        <div role="tooltip" className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
                                             {t('gameinfo.igdbRating')}
                                         </div>
                                     </div>

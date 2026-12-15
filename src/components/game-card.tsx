@@ -199,15 +199,24 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
             {/* Game information section */}
             <div className="p-3">
                 {/* Game title */}
+                {/* Finish-tier nowrap: intentional single-line ellipsis on a
+                    fixed-height card — the full name stays reachable through
+                    the native tooltip (discoverability is the Finish rule). */}
                 <Link href={`/game/${game.slug}`}>
-                    <h3 className="font-semibold text-color_text text-sm mb-1 group-hover:text-color_reverse_sec transition-colors overflow-hidden text-ellipsis whitespace-nowrap">
+                    <h3
+                        title={game.name}
+                        className="font-semibold text-color_text text-sm mb-1 group-hover:text-color_reverse_sec transition-colors overflow-hidden text-ellipsis whitespace-nowrap"
+                    >
                         {game.name}
                     </h3>
                 </Link>
                 
                 {/* Game genres (limited to first 2 genres) */}
                 {game.genres && game.genres.length > 0 && (
-                    <p className="text-xs text-color_text_sec mb-2 overflow-hidden text-ellipsis whitespace-nowrap">
+                    <p
+                        title={game.genres.map(genre => translateTaxonomy(genre.name, locale)).join(', ')}
+                        className="text-xs text-color_text_sec mb-2 overflow-hidden text-ellipsis whitespace-nowrap"
+                    >
                         {game.genres.slice(0, 2).map(genre => translateTaxonomy(genre.name, locale)).join(', ')}
                         {game.genres.length > 2 && '...'}
                     </p>
