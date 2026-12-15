@@ -1403,6 +1403,12 @@ const vi = {
         "Vào chơi",
     "playground.note":
         "Bộ tiêu chí chạy trên chính trang này — không gọi API nào lúc xem, không dữ liệu rời khỏi thiết bị.",
+    "pagination.prev":
+        "Trang trước",
+    "pagination.next":
+        "Trang sau",
+    "pagination.page":
+        "Trang {n}",
     "search.igdbTitle":
         "Game trên IGDB",
     "game.unknownName":
@@ -3122,6 +3128,12 @@ const en: Catalogue = {
         "Play now",
     "playground.note":
         "The criteria run on this very page — no API calls while viewing, no data leaves the device.",
+    "pagination.prev":
+        "Previous page",
+    "pagination.next":
+        "Next page",
+    "pagination.page":
+        "Page {n}",
     "search.igdbTitle":
         "Games on IGDB",
     "game.unknownName":
@@ -4841,6 +4853,12 @@ const zh: Catalogue = {
         "开始游戏",
     "playground.note":
         "标准就在本页运行 — 查看时不调用任何 API，数据不离开设备。",
+    "pagination.prev":
+        "上一页",
+    "pagination.next":
+        "下一页",
+    "pagination.page":
+        "第 {n} 页",
     "search.igdbTitle":
         "IGDB 游戏",
     "game.unknownName":
@@ -6560,6 +6578,12 @@ const es: Catalogue = {
         "Jugar ahora",
     "playground.note":
         "Los criterios corren en esta misma página — sin llamadas API al ver, sin datos fuera del dispositivo.",
+    "pagination.prev":
+        "Página anterior",
+    "pagination.next":
+        "Página siguiente",
+    "pagination.page":
+        "Página {n}",
     "search.igdbTitle":
         "Juegos de IGDB",
     "game.unknownName":
@@ -8279,6 +8303,12 @@ const hi: Catalogue = {
         "अभी खेलें",
     "playground.note":
         "मानदंड इसी पेज पर चलते हैं — देखते समय कोई API कॉल नहीं, डेटा डिवाइस से बाहर नहीं जाता।",
+    "pagination.prev":
+        "पिछला पृष्ठ",
+    "pagination.next":
+        "अगला पृष्ठ",
+    "pagination.page":
+        "पृष्ठ {n}",
     "search.igdbTitle":
         "IGDB के गेम",
     "game.unknownName":
@@ -9998,6 +10028,12 @@ const ar: Catalogue = {
         "العب الآن",
     "playground.note":
         "المعايير تعمل في هذه الصفحة نفسها — بلا نداءات API أثناء المشاهدة، وبلا بيانات تغادر الجهاز.",
+    "pagination.prev":
+        "الصفحة السابقة",
+    "pagination.next":
+        "الصفحة التالية",
+    "pagination.page":
+        "صفحة {n}",
     "search.igdbTitle":
         "ألعاب IGDB",
     "game.unknownName":
@@ -11717,6 +11753,12 @@ const fr: Catalogue = {
         "Jouer",
     "playground.note":
         "Les critères tournent sur cette page — aucune API à la lecture, aucune donnée ne quitte l’appareil.",
+    "pagination.prev":
+        "Page précédente",
+    "pagination.next":
+        "Page suivante",
+    "pagination.page":
+        "Page {n}",
     "search.igdbTitle":
         "Jeux sur IGDB",
     "game.unknownName":
@@ -13436,6 +13478,12 @@ const pt: Catalogue = {
         "Jogar agora",
     "playground.note":
         "Os critérios rodam nesta própria página — sem chamadas API ao ver, sem dados saindo do dispositivo.",
+    "pagination.prev":
+        "Página anterior",
+    "pagination.next":
+        "Próxima página",
+    "pagination.page":
+        "Página {n}",
     "search.igdbTitle":
         "Jogos da IGDB",
     "game.unknownName":
@@ -15155,6 +15203,12 @@ const ru: Catalogue = {
         "Играть",
     "playground.note":
         "Критерии работают на этой же странице — без API-запросов при просмотре, данные не покидают устройство.",
+    "pagination.prev":
+        "Предыдущая страница",
+    "pagination.next":
+        "Следующая страница",
+    "pagination.page":
+        "Страница {n}",
     "search.igdbTitle":
         "Игры IGDB",
     "game.unknownName":
@@ -16874,6 +16928,12 @@ const ja: Catalogue = {
         "今すぐ遊ぶ",
     "playground.note":
         "基準はこのページ内で実行 — 表示中のAPI呼び出しなし、データは端末から出ません。",
+    "pagination.prev":
+        "前のページ",
+    "pagination.next":
+        "次のページ",
+    "pagination.page":
+        "{n} ページ目",
     "search.igdbTitle":
         "IGDB のゲーム",
     "game.unknownName":
@@ -18593,6 +18653,12 @@ const ko: Catalogue = {
         "지금 시작",
     "playground.note":
         "기준은 이 페이지에서 실행 — 열람 중 API 호출 없음, 데이터가 기기를 떠나지 않음.",
+    "pagination.prev":
+        "이전 페이지",
+    "pagination.next":
+        "다음 페이지",
+    "pagination.page":
+        "{n} 페이지",
     "search.igdbTitle":
         "IGDB 게임",
     "game.unknownName":
@@ -20312,6 +20378,12 @@ const it: Catalogue = {
         "Gioca ora",
     "playground.note":
         "I criteri girano in questa pagina — nessuna API durante la visione, nessun dato lascia il dispositivo.",
+    "pagination.prev":
+        "Pagina precedente",
+    "pagination.next":
+        "Pagina successiva",
+    "pagination.page":
+        "Pagina {n}",
     "search.igdbTitle":
         "Giochi su IGDB",
     "game.unknownName":
