@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { prisma } from '@/src/lib/prisma';
 import { levelForXp } from '@/src/lib/gamification/rules';
 import { vnDay } from './ids';
-import { CHRISTMAS_2026 } from '@/src/lib/events/christmas2026';
+import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import type { ProgressSnapshot } from './types';
 
 export async function primaryPlayerOf(userId: string): Promise<string | null> {
@@ -70,20 +70,25 @@ export async function progressSnapshot(playerId: string): Promise<ProgressSnapsh
 
 /** Badge inputs for GET /api/player/me (B4). Three cheap indexed counts. */
 export async function badgeStats(playerId: string): Promise<NonNullable<ProgressSnapshot['stats']>> {
-    const seasonal = vnDay() >= CHRISTMAS_2026.start;
-    const [gamesPlayed, personalBests, qualifiedReferrals, christmas2026Days] = await Promise.all([
+    // C5: a seasonal badge is counted (and listed) once its event has started.
+    const today = vnDay();
+    const started = SEASONAL_EVENTS.filter((e) => today >= e.start);
+    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal] = await Promise.all([
         prisma.playerGameStat.count({ where: { playerId } }),
         prisma.xpLedgerEntry.count({ where: { playerId, eventType: 'PERSONAL_BEST' } }),
         prisma.referral.count({ where: { status: 'QUALIFIED', shareLink: { creatorPlayerId: playerId } } }),
-        seasonal
-            ? prisma.playerDay.count({
-                  where: {
-                      playerId,
-                      day: { gte: new Date(`${CHRISTMAS_2026.start}T00:00:00Z`), lte: new Date(`${CHRISTMAS_2026.end}T00:00:00Z`) },
-                      challengeDoneAt: { not: null },
-                  },
-              })
-            : Promise.resolve(undefined),
+        Promise.all(
+            started.map((e) =>
+                prisma.playerDay.count({
+                    where: {
+                        playerId,
+                        day: { gte: new Date(`${e.start}T00:00:00Z`), lte: new Date(`${e.end}T00:00:00Z`) },
+                        challengeDoneAt: { not: null },
+                    },
+                })
+            )
+        ),
     ]);
-    return { gamesPlayed, personalBests, qualifiedReferrals, ...(christmas2026Days === undefined ? {} : { christmas2026Days }) };
+    const days = Object.fromEntries(started.map((e, i) => [`${e.badge}Days`, seasonal[i]]));
+    return { gamesPlayed, personalBests, qualifiedReferrals, ...days };
 }

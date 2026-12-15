@@ -11,13 +11,12 @@ import { prisma } from '@/src/lib/prisma';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
 import { challengeProgress, type ChallengeProgress, type DailyChallengeView, type ChallengeGoal } from '@/src/lib/daily/server';
-import { CHRISTMAS_2026, dayPoints, eventDays, eventPhase, eventScore, type EventDayResult, type EventPhase, type EventScore } from './christmas2026';
+import { dayPoints, eventDays, eventPhase, eventScore, findSeasonalEvent, type EventDayResult, type EventPhase, type EventScore, type SeasonalEvent } from './seasonal';
 
-const EVENTS = { [CHRISTMAS_2026.slug]: CHRISTMAS_2026 } as const;
-export type SeasonalEvent = typeof CHRISTMAS_2026;
+export type { SeasonalEvent };
 
 export function findEvent(slug: string): SeasonalEvent | null {
-    return (EVENTS as Record<string, SeasonalEvent>)[slug] ?? null;
+    return findSeasonalEvent(slug);
 }
 
 const date = (day: string) => new Date(`${day}T00:00:00.000Z`);

@@ -2897,6 +2897,22 @@ const vi = {
         "{game} · làm xong để giữ chuỗi ngày.",
     "push.dailyBodyNoGame":
         "Làm xong để giữ chuỗi ngày.",
+    "event.tet.title":
+        "Tết Đinh Mùi 2027",
+    "event.tet.subtitle":
+        "14 ngày vui Tết, từ 23 tháng Chạp đến mùng 7 (30/01–12/02), mỗi ngày một game. Chơi cùng nhóm bạn và nhận huy hiệu Tết 2027.",
+    "event.tet.banner.upcoming":
+        "Tết 2027 bắt đầu sau {n} ngày: 14 ngày, 14 game vui Tết",
+    "event.tet.banner.live":
+        "Tết 2027 đang diễn ra: ngày {day}/{total}",
+    "event.tet.badgeProgress":
+        "Hoàn thành thử thách {target} ngày để nhận huy hiệu Tết 2027",
+    "event.tet.badgeEarned":
+        "Bạn đã có huy hiệu Tết 2027",
+    "badge.tet2027.name":
+        "Tết 2027",
+    "badge.tet2027.desc":
+        "Hoàn thành thử thách {target} ngày trong sự kiện Tết 2027",
 };
 
 const en: Catalogue = {
@@ -5734,6 +5750,22 @@ const en: Catalogue = {
         "{game} · finish it to keep your streak.",
     "push.dailyBodyNoGame":
         "Finish it to keep your streak.",
+    "event.tet.title":
+        "Lunar New Year 2027",
+    "event.tet.subtitle":
+        "14 days of Tết, from the 23rd of the last lunar month to the 7th day of the new year (30 Jan–12 Feb), one game a day. Play with your friend group and earn the Lunar New Year 2027 badge.",
+    "event.tet.banner.upcoming":
+        "Lunar New Year 2027 starts in {n} days: 14 days, 14 festive games",
+    "event.tet.banner.live":
+        "Lunar New Year 2027 is on: day {day}/{total}",
+    "event.tet.badgeProgress":
+        "Complete the challenge on {target} days to earn the Lunar New Year 2027 badge",
+    "event.tet.badgeEarned":
+        "You earned the Lunar New Year 2027 badge",
+    "badge.tet2027.name":
+        "Lunar New Year 2027",
+    "badge.tet2027.desc":
+        "Complete the challenge on {target} days during Lunar New Year 2027",
 };
 
 const zh: Catalogue = {
@@ -8571,6 +8603,22 @@ const zh: Catalogue = {
         "{game} · 完成即可保持连续天数。",
     "push.dailyBodyNoGame":
         "完成即可保持连续天数。",
+    "event.tet.title":
+        "2027 春节",
+    "event.tet.subtitle":
+        "14 天欢度春节，从腊月二十三到正月初七（1 月 30 日至 2 月 12 日），每天一款游戏。和好友群组一起玩，赢取 2027 春节徽章。",
+    "event.tet.banner.upcoming":
+        "2027 春节 {n} 天后开始：14 天，14 款节日游戏",
+    "event.tet.banner.live":
+        "2027 春节进行中：第 {day}/{total} 天",
+    "event.tet.badgeProgress":
+        "完成 {target} 天的挑战即可获得 2027 春节徽章",
+    "event.tet.badgeEarned":
+        "你已获得 2027 春节徽章",
+    "badge.tet2027.name":
+        "2027 春节",
+    "badge.tet2027.desc":
+        "在 2027 春节活动中完成 {target} 天的挑战",
 };
 
 const es: Catalogue = {
@@ -11408,6 +11456,22 @@ const es: Catalogue = {
         "{game} · complétalo para mantener tu racha.",
     "push.dailyBodyNoGame":
         "Complétalo para mantener tu racha.",
+    "event.tet.title":
+        "Año Nuevo Lunar 2027",
+    "event.tet.subtitle":
+        "14 días de Tết, del día 23 del último mes lunar al 7.º día del año nuevo (30 ene–12 feb), un juego al día. Juega con tu grupo de amigos y gana la insignia Año Nuevo Lunar 2027.",
+    "event.tet.banner.upcoming":
+        "Año Nuevo Lunar 2027 empieza en {n} días: 14 días, 14 juegos festivos",
+    "event.tet.banner.live":
+        "Año Nuevo Lunar 2027 en curso: día {day}/{total}",
+    "event.tet.badgeProgress":
+        "Completa el reto {target} días para ganar la insignia Año Nuevo Lunar 2027",
+    "event.tet.badgeEarned":
+        "Ya tienes la insignia Año Nuevo Lunar 2027",
+    "badge.tet2027.name":
+        "Año Nuevo Lunar 2027",
+    "badge.tet2027.desc":
+        "Completa el reto {target} días durante Año Nuevo Lunar 2027",
 };
 
 const hi: Catalogue = {
@@ -14245,6 +14309,22 @@ const hi: Catalogue = {
         "{game} · अपनी स्ट्रीक बचाने के लिए पूरा करें।",
     "push.dailyBodyNoGame":
         "अपनी स्ट्रीक बचाने के लिए पूरा करें।",
+    "event.tet.title":
+        "चंद्र नव वर्ष 2027",
+    "event.tet.subtitle":
+        "चंद्र वर्ष के अंतिम महीने की 23 तारीख से नए साल के 7वें दिन तक (30 जनवरी–12 फरवरी) 14 दिन, हर दिन एक गेम। अपने दोस्तों के समूह के साथ खेलें और चंद्र नव वर्ष 2027 बैज पाएँ।",
+    "event.tet.banner.upcoming":
+        "चंद्र नव वर्ष 2027 {n} दिन में: 14 दिन, 14 त्योहारी गेम",
+    "event.tet.banner.live":
+        "चंद्र नव वर्ष 2027 जारी: दिन {day}/{total}",
+    "event.tet.badgeProgress":
+        "चंद्र नव वर्ष 2027 बैज पाने के लिए {target} दिन चुनौती पूरी करें",
+    "event.tet.badgeEarned":
+        "आपने चंद्र नव वर्ष 2027 बैज पा लिया",
+    "badge.tet2027.name":
+        "चंद्र नव वर्ष 2027",
+    "badge.tet2027.desc":
+        "चंद्र नव वर्ष 2027 के दौरान {target} दिन चुनौती पूरी करें",
 };
 
 const ar: Catalogue = {
@@ -17082,6 +17162,22 @@ const ar: Catalogue = {
         "{game} · أكمله لتحافظ على سلسلتك.",
     "push.dailyBodyNoGame":
         "أكمله لتحافظ على سلسلتك.",
+    "event.tet.title":
+        "رأس السنة القمرية 2027",
+    "event.tet.subtitle":
+        "14 يومًا من احتفالات تيت، من اليوم 23 من الشهر القمري الأخير إلى اليوم السابع من العام الجديد (30 يناير–12 فبراير)، لعبة كل يوم. العب مع مجموعة أصدقائك واحصل على شارة رأس السنة القمرية 2027.",
+    "event.tet.banner.upcoming":
+        "رأس السنة القمرية 2027 يبدأ بعد {n} أيام: 14 يومًا و14 لعبة احتفالية",
+    "event.tet.banner.live":
+        "رأس السنة القمرية 2027 جارٍ: اليوم {day}/{total}",
+    "event.tet.badgeProgress":
+        "أكمل التحدي في {target} أيام لتحصل على شارة رأس السنة القمرية 2027",
+    "event.tet.badgeEarned":
+        "حصلت على شارة رأس السنة القمرية 2027",
+    "badge.tet2027.name":
+        "رأس السنة القمرية 2027",
+    "badge.tet2027.desc":
+        "أكمل التحدي في {target} أيام خلال رأس السنة القمرية 2027",
 };
 
 const fr: Catalogue = {
@@ -19919,6 +20015,22 @@ const fr: Catalogue = {
         "{game} · termine-le pour garder ta série.",
     "push.dailyBodyNoGame":
         "Termine-le pour garder ta série.",
+    "event.tet.title":
+        "Nouvel An lunaire 2027",
+    "event.tet.subtitle":
+        "14 jours de Tết, du 23 du dernier mois lunaire au 7e jour de la nouvelle année (30 janv.–12 févr.), un jeu par jour. Jouez avec votre groupe d'amis et gagnez le badge Nouvel An lunaire 2027.",
+    "event.tet.banner.upcoming":
+        "Nouvel An lunaire 2027 commence dans {n} jours : 14 jours, 14 jeux de fête",
+    "event.tet.banner.live":
+        "Nouvel An lunaire 2027 en cours : jour {day}/{total}",
+    "event.tet.badgeProgress":
+        "Réussissez le défi {target} jours pour gagner le badge Nouvel An lunaire 2027",
+    "event.tet.badgeEarned":
+        "Vous avez le badge Nouvel An lunaire 2027",
+    "badge.tet2027.name":
+        "Nouvel An lunaire 2027",
+    "badge.tet2027.desc":
+        "Réussissez le défi {target} jours pendant le Nouvel An lunaire 2027",
 };
 
 const pt: Catalogue = {
@@ -22756,6 +22868,22 @@ const pt: Catalogue = {
         "{game} · conclua para manter sua sequência.",
     "push.dailyBodyNoGame":
         "Conclua para manter sua sequência.",
+    "event.tet.title":
+        "Ano Novo Lunar 2027",
+    "event.tet.subtitle":
+        "14 dias de Tết, do dia 23 do último mês lunar ao 7.º dia do ano novo (30 jan–12 fev), um jogo por dia. Jogue com seu grupo de amigos e ganhe o emblema Ano Novo Lunar 2027.",
+    "event.tet.banner.upcoming":
+        "Ano Novo Lunar 2027 começa em {n} dias: 14 dias, 14 jogos festivos",
+    "event.tet.banner.live":
+        "Ano Novo Lunar 2027 acontecendo: dia {day}/{total}",
+    "event.tet.badgeProgress":
+        "Complete o desafio em {target} dias para ganhar o emblema Ano Novo Lunar 2027",
+    "event.tet.badgeEarned":
+        "Você ganhou o emblema Ano Novo Lunar 2027",
+    "badge.tet2027.name":
+        "Ano Novo Lunar 2027",
+    "badge.tet2027.desc":
+        "Complete o desafio em {target} dias durante o Ano Novo Lunar 2027",
 };
 
 const ru: Catalogue = {
@@ -25593,6 +25721,22 @@ const ru: Catalogue = {
         "{game} · пройдите, чтобы сохранить серию.",
     "push.dailyBodyNoGame":
         "Пройдите, чтобы сохранить серию.",
+    "event.tet.title":
+        "Лунный Новый год 2027",
+    "event.tet.subtitle":
+        "14 дней праздника Тет, с 23-го дня последнего лунного месяца до 7-го дня нового года (30 янв.–12 февр.), каждый день — новая игра. Играйте с группой друзей и получите значок «Лунный Новый год 2027».",
+    "event.tet.banner.upcoming":
+        "Лунный Новый год 2027 через {n} дн.: 14 дней, 14 праздничных игр",
+    "event.tet.banner.live":
+        "Лунный Новый год 2027 идёт: день {day}/{total}",
+    "event.tet.badgeProgress":
+        "Выполните задание {target} дней, чтобы получить значок «Лунный Новый год 2027»",
+    "event.tet.badgeEarned":
+        "Вы получили значок «Лунный Новый год 2027»",
+    "badge.tet2027.name":
+        "Лунный Новый год 2027",
+    "badge.tet2027.desc":
+        "Выполните задание {target} дней во время события «Лунный Новый год 2027»",
 };
 
 const ja: Catalogue = {
@@ -28430,6 +28574,22 @@ const ja: Catalogue = {
         "{game} · クリアして連続記録をキープ。",
     "push.dailyBodyNoGame":
         "クリアして連続記録をキープ。",
+    "event.tet.title":
+        "旧正月 2027",
+    "event.tet.subtitle":
+        "旧暦12月23日から新年7日目まで（1月30日〜2月12日）の14日間、毎日ひとつのゲーム。フレンドグループと遊んで旧正月 2027 バッジを手に入れよう。",
+    "event.tet.banner.upcoming":
+        "旧正月 2027 まであと{n}日：14日間で14のお祝いゲーム",
+    "event.tet.banner.live":
+        "旧正月 2027 開催中：{day}/{total}日目",
+    "event.tet.badgeProgress":
+        "{target}日間チャレンジを達成して旧正月 2027 バッジを手に入れよう",
+    "event.tet.badgeEarned":
+        "旧正月 2027 バッジを獲得しました",
+    "badge.tet2027.name":
+        "旧正月 2027",
+    "badge.tet2027.desc":
+        "旧正月 2027 の期間中に{target}日間チャレンジを達成",
 };
 
 const ko: Catalogue = {
@@ -31267,6 +31427,22 @@ const ko: Catalogue = {
         "{game} · 완료하고 연속 기록을 이어가세요.",
     "push.dailyBodyNoGame":
         "완료하고 연속 기록을 이어가세요.",
+    "event.tet.title":
+        "설날 2027",
+    "event.tet.subtitle":
+        "음력 12월 23일부터 새해 7일까지(1월 30일~2월 12일) 14일 동안 매일 게임 하나. 친구 그룹과 함께 플레이하고 설날 2027 배지를 받으세요.",
+    "event.tet.banner.upcoming":
+        "설날 2027까지 {n}일: 14일, 14개의 명절 게임",
+    "event.tet.banner.live":
+        "설날 2027 진행 중: {day}/{total}일째",
+    "event.tet.badgeProgress":
+        "{target}일 동안 도전을 완료하고 설날 2027 배지를 받으세요",
+    "event.tet.badgeEarned":
+        "설날 2027 배지를 받았어요",
+    "badge.tet2027.name":
+        "설날 2027",
+    "badge.tet2027.desc":
+        "설날 2027 기간에 {target}일 동안 도전 완료",
 };
 
 const it: Catalogue = {
@@ -34104,6 +34280,22 @@ const it: Catalogue = {
         "{game} · completala per mantenere la serie.",
     "push.dailyBodyNoGame":
         "Completala per mantenere la serie.",
+    "event.tet.title":
+        "Capodanno lunare 2027",
+    "event.tet.subtitle":
+        "14 giorni di Tết, dal 23 dell'ultimo mese lunare al 7° giorno del nuovo anno (30 gen–12 feb), un gioco al giorno. Gioca con il tuo gruppo di amici e ottieni il badge Capodanno lunare 2027.",
+    "event.tet.banner.upcoming":
+        "Capodanno lunare 2027 inizia tra {n} giorni: 14 giorni, 14 giochi di festa",
+    "event.tet.banner.live":
+        "Capodanno lunare 2027 in corso: giorno {day}/{total}",
+    "event.tet.badgeProgress":
+        "Completa la sfida per {target} giorni per ottenere il badge Capodanno lunare 2027",
+    "event.tet.badgeEarned":
+        "Hai ottenuto il badge Capodanno lunare 2027",
+    "badge.tet2027.name":
+        "Capodanno lunare 2027",
+    "badge.tet2027.desc":
+        "Completa la sfida per {target} giorni durante il Capodanno lunare 2027",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
