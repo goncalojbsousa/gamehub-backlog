@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { code } = await params;
     const link = await load(code);
     const shared = link?.kind === 'RECAP' ? await recapForShare(code).catch(() => null) : null;
-    const copy = shared ? recapCopy(shared.recap, shared.nickname) : shareCopy(link);
+    const copy = shared ? recapCopy(shared.recap, shared.nickname) : await shareCopy(link);
     return {
         metadataBase: await requestBase(),
         title: copy.title,
@@ -37,6 +37,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function SharePage({ params }: PageProps) {
     const { code } = await params;
     const link = await load(code);
-    const copy = shareCopy(link);
+    const copy = await shareCopy(link);
     return <ShareLanding code={code} known={Boolean(link)} target={shareTarget(link)} gameTitle={copy.gameTitle} />;
 }

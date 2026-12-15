@@ -8,7 +8,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
 import { challengeProgress, type ChallengeProgress, type DailyChallengeView, type ChallengeGoal } from '@/src/lib/daily/server';
 import { CHRISTMAS_2026, dayPoints, eventDays, eventPhase, eventScore, type EventDayResult, type EventPhase, type EventScore } from './christmas2026';
@@ -64,19 +64,20 @@ async function dayResults(playerIds: string[], event: SeasonalEvent): Promise<Ma
 
 export async function eventView(event: SeasonalEvent, playerId: string | null, today: string = vnDay()): Promise<EventView> {
     const phase = eventPhase(today, event);
-    const [challenges, results] = await Promise.all([
+    const [challenges, results, games] = await Promise.all([
         prisma.dailyChallenge.findMany({
             where: { day: { gte: date(event.start), lte: date(event.end) } },
             select: { day: true, gameSlug: true, goal: true, target: true, skill: true },
         }),
         playerId ? dayResults([playerId], event) : Promise.resolve(new Map<string, EventDayResult[]>()),
+        gameLookup(),
     ]);
     const byDay = new Map(challenges.map((c) => [iso(c.day), c]));
     const mine = new Map((playerId ? (results.get(playerId) ?? []) : []).map((r) => [r.day, r]));
 
     const days: EventCalendarDay[] = eventDays(event).map((day) => {
         const c = day <= today ? byDay.get(day) : undefined;
-        const game = c ? getPlayComboGame(c.gameSlug) : undefined;
+        const game = c ? games.get(c.gameSlug) : undefined;
         const result = mine.get(day);
         return {
             day,

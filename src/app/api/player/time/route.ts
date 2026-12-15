@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { resolveWriter } from '@/src/lib/player/server';
 import { timeReport } from '@/src/lib/player/time';
 import { DAY_LIMIT_MS, GAME_LIMIT_MS, WARN_LEFT_MS } from '@/src/lib/player/age';
@@ -21,13 +21,13 @@ export async function GET(request: Request) {
     if (game !== null && !/^[a-z0-9-]{1,64}$/.test(game)) {
         return NextResponse.json({ error: 'Bad game', code: 'time.bad_game' }, { status: 400 });
     }
-    const report = await timeReport(writer, { game, days: Number.isFinite(days) ? days : 7 });
+    const [report, games] = await Promise.all([timeReport(writer, { game, days: Number.isFinite(days) ? days : 7 }), gameLookup()]);
     return NextResponse.json(
         {
             ...report,
             today: {
                 ...report.today,
-                games: report.today.games.map((g) => ({ ...g, title: getPlayComboGame(g.gameSlug)?.title ?? g.gameSlug })),
+                games: report.today.games.map((g) => ({ ...g, title: games.getAny(g.gameSlug)?.title ?? g.gameSlug })),
             },
             limits: { gameMs: GAME_LIMIT_MS, dayMs: DAY_LIMIT_MS, warnMs: WARN_LEFT_MS },
         },

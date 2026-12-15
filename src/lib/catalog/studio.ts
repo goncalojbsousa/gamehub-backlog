@@ -15,12 +15,14 @@ export { CATALOG_TAG, isStudioSlug };
 export interface StudioGame extends PlayComboGame {
     studioId: string | null;
     trialEndsAt: string;
+    active: boolean;
 }
 
-export const studioGames = unstable_cache(
+/** Every studio game, taken-down ones too (history, recap and pins still need their titles). */
+const studioCatalog = unstable_cache(
     async (): Promise<StudioGame[]> => {
         try {
-            const rows = await prisma.catalogGame.findMany({ where: { active: true }, orderBy: { createdAt: 'desc' } });
+            const rows = await prisma.catalogGame.findMany({ orderBy: { createdAt: 'desc' } });
             return rows.map((r) => ({
                 id: r.slug,
                 title: r.title,
@@ -30,15 +32,21 @@ export const studioGames = unstable_cache(
                 category: r.category as PlayComboGame['category'],
                 studioId: r.studioId,
                 trialEndsAt: r.trialEndsAt.toISOString(),
+                active: r.active,
             }));
         } catch (error) {
             console.error('[catalog] studio games unavailable', error);
             return [];
         }
     },
-    ['studio-games-v1'],
+    ['studio-games-v2'],
     { revalidate: 300, tags: [CATALOG_TAG] }
 );
+
+/** Studio games that are live in the arcade. */
+export async function studioGames(): Promise<StudioGame[]> {
+    return (await studioCatalog()).filter((g) => g.active);
+}
 
 /** A playable game by slug from either side. */
 export async function findGame(id: string): Promise<PlayComboGame | undefined> {
@@ -49,7 +57,34 @@ export async function findGame(id: string): Promise<PlayComboGame | undefined> {
 /** Like findGame, but built-in games taken out of the catalogue still resolve (history, pins). */
 export async function findAnyGame(id: string): Promise<PlayComboGame | undefined> {
     if (!isStudioSlug(id)) return getAnyPlayComboGame(id);
-    return (await studioGames()).find((g) => g.id === id);
+    return (await studioCatalog()).find((g) => g.id === id);
+}
+
+export interface GameLookup {
+    /** A playable game (same as findGame). */
+    get(id: string): PlayComboGame | undefined;
+    /** Also games taken out of the catalogue (same as findAnyGame). */
+    getAny(id: string): PlayComboGame | undefined;
+}
+
+/**
+ * Loads the studio side once, for code that resolves many slugs in a loop
+ * or inside sync callbacks (titles in reports, boards and calendars).
+ */
+export async function gameLookup(): Promise<GameLookup> {
+    const studio = new Map((await studioCatalog()).map((g) => [g.id, g]));
+    return {
+        get: (id) => (isStudioSlug(id) ? (studio.get(id)?.active ? studio.get(id) : undefined) : getPlayComboGame(id)),
+        getAny: (id) => (isStudioSlug(id) ? studio.get(id) : getAnyPlayComboGame(id)),
+    };
+}
+
+/** Studio games whose title or description holds the query (accent-insensitive); they are few, so a scan is fine. */
+export async function searchStudioGames(query: string): Promise<StudioGame[]> {
+    const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const needle = fold(query.slice(0, 80).trim());
+    if (!needle) return [];
+    return (await studioGames()).filter((g) => fold(g.title).includes(needle) || fold(g.description).includes(needle));
 }
 
 /** Every playable game, studio games first (they are few and new). */

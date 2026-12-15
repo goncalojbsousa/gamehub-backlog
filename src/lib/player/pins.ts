@@ -4,8 +4,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
-import { isRemovedGame } from '@/src/data/playcombo';
-import { getAnyPlayComboGame } from '@/src/data/playcombo-games';
+import { findGame, gameLookup } from '@/src/lib/catalog/studio';
 import { levelForXp } from '@/src/lib/gamification/rules';
 
 export const MAX_PINS = 3;
@@ -49,14 +48,13 @@ export async function listPins(ids: string[]): Promise<PinnedRecord[]> {
         const prev = best.get(r.gameSlug);
         if (prev === undefined || (asc.has(r.gameSlug) ? score < prev : score > prev)) best.set(r.gameSlug, score);
     }
+    const games = await gameLookup();
     return [...best.entries()]
-        .filter(([gameSlug]) => {
-            const game = getAnyPlayComboGame(gameSlug);
-            return !game || !isRemovedGame(game);
-        })
+        // Unknown slugs keep their pin; games taken out of the catalogue drop it.
+        .filter(([gameSlug]) => !games.getAny(gameSlug) || games.get(gameSlug))
         .slice(0, MAX_PINS).map(([gameSlug, score]) => ({
         gameSlug,
-        title: getAnyPlayComboGame(gameSlug)?.title ?? gameSlug,
+        title: games.getAny(gameSlug)?.title ?? gameSlug,
         score,
     }));
 }
@@ -69,14 +67,14 @@ export async function listPins(ids: string[]): Promise<PinnedRecord[]> {
  */
 export async function setPin(userId: string, primaryId: string, gameSlug: string, pinned: boolean): Promise<PinnedRecord[]> {
     const ids = await accountPlayers(userId);
+    const playable = pinned ? Boolean(await findGame(gameSlug)) : true;
     await prisma.$transaction(async (tx) => {
         await tx.$queryRaw`SELECT 1 FROM "Player" WHERE "id" = ${primaryId}::uuid FOR UPDATE`;
         if (!pinned) {
             await tx.playerGameStat.updateMany({ where: { playerId: { in: ids }, gameSlug }, data: { pinned: false } });
             return;
         }
-        const game = getAnyPlayComboGame(gameSlug);
-        if (!game || isRemovedGame(game)) throw new PinError('pin.no_record', 422);
+        if (!playable) throw new PinError('pin.no_record', 422);
         const stat = await tx.playerGameStat.findUnique({
             where: { playerId_gameSlug: { playerId: primaryId, gameSlug } },
             select: { bestScore: true, pinned: true },
