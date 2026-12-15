@@ -1371,6 +1371,38 @@ const vi = {
         "Truyền tin",
     "passport.badge6Desc":
         "Gửi 10 lộ trình cho gia đình",
+    "nav.playground":
+        "Sân chơi",
+    "playground.title":
+        "Sân chơi Duyệt Game",
+    "playground.subtitle":
+        "Game9K Portal duyệt game theo 5 tiêu chí — chạy ngay trên thiết bị, dữ liệu từ catalogue.",
+    "playground.stepOf":
+        "Bước {current}/{total}",
+    "playground.criteriaTitle":
+        "Tiêu chí Portal",
+    "playground.c1":
+        "Hồ sơ đầy đủ — tên + mô tả",
+    "playground.c2":
+        "Có trục kỹ năng hoặc nhân đức",
+    "playground.c3":
+        "Ảnh an toàn (HTTPS)",
+    "playground.c4":
+        "Sẵn sàng sandbox (HTTPS)",
+    "playground.c5":
+        "Mô tả đủ chi tiết",
+    "playground.score":
+        "{passed}/5 tiêu chí đạt",
+    "playground.verdict":
+        "Đạt chuẩn Game9K Portal",
+    "playground.verdictFail":
+        "Chưa đạt chuẩn — cần xem lại",
+    "playground.next":
+        "Game tiếp theo",
+    "playground.play":
+        "Vào chơi",
+    "playground.note":
+        "Bộ tiêu chí chạy trên chính trang này — không gọi API nào lúc xem, không dữ liệu rời khỏi thiết bị.",
     "search.igdbTitle":
         "Game trên IGDB",
     "game.unknownName":
@@ -3058,6 +3090,38 @@ const en: Catalogue = {
         "Messenger",
     "passport.badge6Desc":
         "Send 10 journeys to family",
+    "nav.playground":
+        "Playground",
+    "playground.title":
+        "Curation Playground",
+    "playground.subtitle":
+        "Game9K Portal reviews games against 5 criteria — all on-device, straight from the catalogue.",
+    "playground.stepOf":
+        "Step {current}/{total}",
+    "playground.criteriaTitle":
+        "Portal criteria",
+    "playground.c1":
+        "Complete profile — title + description",
+    "playground.c2":
+        "Carries a skill or virtue axis",
+    "playground.c3":
+        "Safe image (HTTPS)",
+    "playground.c4":
+        "Sandbox-ready (HTTPS)",
+    "playground.c5":
+        "Description has real detail",
+    "playground.score":
+        "{passed}/5 criteria met",
+    "playground.verdict":
+        "Meets the Game9K Portal bar",
+    "playground.verdictFail":
+        "Below the bar — needs another look",
+    "playground.next":
+        "Next game",
+    "playground.play":
+        "Play now",
+    "playground.note":
+        "The criteria run on this very page — no API calls while viewing, no data leaves the device.",
     "search.igdbTitle":
         "Games on IGDB",
     "game.unknownName":
@@ -4745,6 +4809,38 @@ const zh: Catalogue = {
         "传信人",
     "passport.badge6Desc":
         "向家人发送 10 段旅程",
+    "nav.playground":
+        "游乐场",
+    "playground.title":
+        "游戏评审游乐场",
+    "playground.subtitle":
+        "Game9K Portal 按 5 条标准评审游戏 — 全程在设备上运行，数据来自游戏目录。",
+    "playground.stepOf":
+        "第 {current}/{total} 步",
+    "playground.criteriaTitle":
+        "Portal 标准",
+    "playground.c1":
+        "资料完整 — 标题 + 简介",
+    "playground.c2":
+        "带技能或美德轴",
+    "playground.c3":
+        "图片安全（HTTPS）",
+    "playground.c4":
+        "可沙箱运行（HTTPS）",
+    "playground.c5":
+        "简介足够详细",
+    "playground.score":
+        "达到 {passed}/5 条标准",
+    "playground.verdict":
+        "达到 Game9K Portal 标准",
+    "playground.verdictFail":
+        "未达标 — 需再检查",
+    "playground.next":
+        "下一个游戏",
+    "playground.play":
+        "开始游戏",
+    "playground.note":
+        "标准就在本页运行 — 查看时不调用任何 API，数据不离开设备。",
     "search.igdbTitle":
         "IGDB 游戏",
     "game.unknownName":
@@ -6432,6 +6528,38 @@ const es: Catalogue = {
         "Mensajero",
     "passport.badge6Desc":
         "Envía 10 recorridos a la familia",
+    "nav.playground":
+        "Patio",
+    "playground.title":
+        "Patio de Curaduría",
+    "playground.subtitle":
+        "Game9K Portal revisa juegos con 5 criterios — todo en el dispositivo, desde el catálogo.",
+    "playground.stepOf":
+        "Paso {current}/{total}",
+    "playground.criteriaTitle":
+        "Criterios Portal",
+    "playground.c1":
+        "Perfil completo — título + descripción",
+    "playground.c2":
+        "Tiene eje de habilidad o virtud",
+    "playground.c3":
+        "Imagen segura (HTTPS)",
+    "playground.c4":
+        "Listo para sandbox (HTTPS)",
+    "playground.c5":
+        "Descripción con detalle real",
+    "playground.score":
+        "{passed}/5 criterios cumplidos",
+    "playground.verdict":
+        "Cumple el estándar de Game9K Portal",
+    "playground.verdictFail":
+        "No cumple — hay que revisarlo",
+    "playground.next":
+        "Siguiente juego",
+    "playground.play":
+        "Jugar ahora",
+    "playground.note":
+        "Los criterios corren en esta misma página — sin llamadas API al ver, sin datos fuera del dispositivo.",
     "search.igdbTitle":
         "Juegos de IGDB",
     "game.unknownName":
@@ -8119,6 +8247,38 @@ const hi: Catalogue = {
         "संदेशवाहक",
     "passport.badge6Desc":
         "परिवार को 10 यात्राएँ भेजें",
+    "nav.playground":
+        "प्लेग्राउंड",
+    "playground.title":
+        "क्यूरेशन प्लेग्राउंड",
+    "playground.subtitle":
+        "Game9K Portal 5 मानदंडों से गेम की समीक्षा करता है — सब कुछ डिवाइस पर, कैटलॉग से।",
+    "playground.stepOf":
+        "चरण {current}/{total}",
+    "playground.criteriaTitle":
+        "Portal मानदंड",
+    "playground.c1":
+        "पूरा प्रोफ़ाइल — नाम + विवरण",
+    "playground.c2":
+        "कौशल या सद्गुण अक्ष हो",
+    "playground.c3":
+        "सुरक्षित छवि (HTTPS)",
+    "playground.c4":
+        "सैंडबॉक्स-तैयार (HTTPS)",
+    "playground.c5":
+        "विवरण में असली बारीकी",
+    "playground.score":
+        "{passed}/5 मानदंड पूरे",
+    "playground.verdict":
+        "Game9K Portal मानक पूरा",
+    "playground.verdictFail":
+        "मानक पूरा नहीं — दोबारा देखें",
+    "playground.next":
+        "अगला गेम",
+    "playground.play":
+        "अभी खेलें",
+    "playground.note":
+        "मानदंड इसी पेज पर चलते हैं — देखते समय कोई API कॉल नहीं, डेटा डिवाइस से बाहर नहीं जाता।",
     "search.igdbTitle":
         "IGDB के गेम",
     "game.unknownName":
@@ -9806,6 +9966,38 @@ const ar: Catalogue = {
         "الرسول",
     "passport.badge6Desc":
         "أرسل 10 رحلات إلى العائلة",
+    "nav.playground":
+        "ساحة اللعب",
+    "playground.title":
+        "ساحة التقييم",
+    "playground.subtitle":
+        "يراجع Game9K Portal الألعاب بـ 5 معايير — كل شيء على الجهاز، من الفهرس.",
+    "playground.stepOf":
+        "الخطوة {current}/{total}",
+    "playground.criteriaTitle":
+        "معايير Portal",
+    "playground.c1":
+        "ملف مكتمل — اسم + وصف",
+    "playground.c2":
+        "يحمل محور مهارة أو فضيلة",
+    "playground.c3":
+        "صورة آمنة (HTTPS)",
+    "playground.c4":
+        "جاهز للسندبوكس (HTTPS)",
+    "playground.c5":
+        "وصف بتفاصيل حقيقية",
+    "playground.score":
+        "{passed}/5 معايير محقق",
+    "playground.verdict":
+        "يحقق معيار Game9K Portal",
+    "playground.verdictFail":
+        "لا يحقق المعيار — يحتاج مراجعة",
+    "playground.next":
+        "اللعبة التالية",
+    "playground.play":
+        "العب الآن",
+    "playground.note":
+        "المعايير تعمل في هذه الصفحة نفسها — بلا نداءات API أثناء المشاهدة، وبلا بيانات تغادر الجهاز.",
     "search.igdbTitle":
         "ألعاب IGDB",
     "game.unknownName":
@@ -11493,6 +11685,38 @@ const fr: Catalogue = {
         "Messager",
     "passport.badge6Desc":
         "Envoyer 10 parcours à la famille",
+    "nav.playground":
+        "Aire de jeu",
+    "playground.title":
+        "Aire de curation",
+    "playground.subtitle":
+        "Game9K Portal évalue les jeux selon 5 critères — sur l’appareil, directement depuis le catalogue.",
+    "playground.stepOf":
+        "Étape {current}/{total}",
+    "playground.criteriaTitle":
+        "Critères Portal",
+    "playground.c1":
+        "Profil complet — titre + description",
+    "playground.c2":
+        "Porte un axe compétence ou vertu",
+    "playground.c3":
+        "Image sûre (HTTPS)",
+    "playground.c4":
+        "Prêt pour sandbox (HTTPS)",
+    "playground.c5":
+        "Description avec vrais détails",
+    "playground.score":
+        "{passed}/5 critères remplis",
+    "playground.verdict":
+        "Atteint le standard Game9K Portal",
+    "playground.verdictFail":
+        "En deçà du standard — à revoir",
+    "playground.next":
+        "Jeu suivant",
+    "playground.play":
+        "Jouer",
+    "playground.note":
+        "Les critères tournent sur cette page — aucune API à la lecture, aucune donnée ne quitte l’appareil.",
     "search.igdbTitle":
         "Jeux sur IGDB",
     "game.unknownName":
@@ -13180,6 +13404,38 @@ const pt: Catalogue = {
         "Mensageiro",
     "passport.badge6Desc":
         "Enviar 10 jornadas para a família",
+    "nav.playground":
+        "Pátio",
+    "playground.title":
+        "Pátio de Curadoria",
+    "playground.subtitle":
+        "O Game9K Portal avalia jogos com 5 critérios — tudo no dispositivo, direto do catálogo.",
+    "playground.stepOf":
+        "Passo {current}/{total}",
+    "playground.criteriaTitle":
+        "Critérios Portal",
+    "playground.c1":
+        "Perfil completo — título + descrição",
+    "playground.c2":
+        "Tem eixo de habilidade ou virtude",
+    "playground.c3":
+        "Imagem segura (HTTPS)",
+    "playground.c4":
+        "Pronto para sandbox (HTTPS)",
+    "playground.c5":
+        "Descrição com detalhe real",
+    "playground.score":
+        "{passed}/5 critérios cumpridos",
+    "playground.verdict":
+        "Cumpre o padrão Game9K Portal",
+    "playground.verdictFail":
+        "Abaixo do padrão — precisa revisão",
+    "playground.next":
+        "Próximo jogo",
+    "playground.play":
+        "Jogar agora",
+    "playground.note":
+        "Os critérios rodam nesta própria página — sem chamadas API ao ver, sem dados saindo do dispositivo.",
     "search.igdbTitle":
         "Jogos da IGDB",
     "game.unknownName":
@@ -14867,6 +15123,38 @@ const ru: Catalogue = {
         "Вестник",
     "passport.badge6Desc":
         "Отправить 10 путешествий семье",
+    "nav.playground":
+        "Площадка",
+    "playground.title":
+        "Площадка отбора",
+    "playground.subtitle":
+        "Game9K Portal оценивает игры по 5 критериям — на устройстве, прямо из каталога.",
+    "playground.stepOf":
+        "Шаг {current}/{total}",
+    "playground.criteriaTitle":
+        "Критерии Portal",
+    "playground.c1":
+        "Полное описание — название + текст",
+    "playground.c2":
+        "Есть ось навыка или добродетели",
+    "playground.c3":
+        "Безопасная картинка (HTTPS)",
+    "playground.c4":
+        "Готово к sandbox (HTTPS)",
+    "playground.c5":
+        "В описании есть детали",
+    "playground.score":
+        "{passed}/5 критериев выполнено",
+    "playground.verdict":
+        "Соответствует стандарту Game9K Portal",
+    "playground.verdictFail":
+        "Ниже стандарта — нужен повторный просмотр",
+    "playground.next":
+        "Следующая игра",
+    "playground.play":
+        "Играть",
+    "playground.note":
+        "Критерии работают на этой же странице — без API-запросов при просмотре, данные не покидают устройство.",
     "search.igdbTitle":
         "Игры IGDB",
     "game.unknownName":
@@ -16554,6 +16842,38 @@ const ja: Catalogue = {
         "伝令",
     "passport.badge6Desc":
         "家族に旅を 10 本送る",
+    "nav.playground":
+        "プレイグラウンド",
+    "playground.title":
+        "キュレーション Playground",
+    "playground.subtitle":
+        "Game9K Portal が5つの基準でゲームを審査 — すべて端末上で、カタログから。",
+    "playground.stepOf":
+        "ステップ {current}/{total}",
+    "playground.criteriaTitle":
+        "Portal の基準",
+    "playground.c1":
+        "プロフィール完備 — タイトル＋説明",
+    "playground.c2":
+        "スキル/美徳の軸がある",
+    "playground.c3":
+        "画像は安全（HTTPS）",
+    "playground.c4":
+        "サンドボックス対応（HTTPS）",
+    "playground.c5":
+        "説明に具体的な詳細",
+    "playground.score":
+        "{passed}/5 基準を満たす",
+    "playground.verdict":
+        "Game9K Portal 基準を満たす",
+    "playground.verdictFail":
+        "基準未達 — 見直しが必要",
+    "playground.next":
+        "次のゲーム",
+    "playground.play":
+        "今すぐ遊ぶ",
+    "playground.note":
+        "基準はこのページ内で実行 — 表示中のAPI呼び出しなし、データは端末から出ません。",
     "search.igdbTitle":
         "IGDB のゲーム",
     "game.unknownName":
@@ -18241,6 +18561,38 @@ const ko: Catalogue = {
         "전령",
     "passport.badge6Desc":
         "가족에게 여정 10개 보내기",
+    "nav.playground":
+        "플레이그라운드",
+    "playground.title":
+        "큐레이션 플레이그라운드",
+    "playground.subtitle":
+        "Game9K Portal가 5개 기준으로 게임을 심사 — 전부 기기에서, 카탈로그 데이터로.",
+    "playground.stepOf":
+        "스텝 {current}/{total}",
+    "playground.criteriaTitle":
+        "Portal 기준",
+    "playground.c1":
+        "프로필 완비 — 제목 + 설명",
+    "playground.c2":
+        "기술 또는 미덕 축이 있음",
+    "playground.c3":
+        "안전한 이미지 (HTTPS)",
+    "playground.c4":
+        "샌드박스 준비 (HTTPS)",
+    "playground.c5":
+        "설명에 실제 세부사항",
+    "playground.score":
+        "기준 {passed}/5 충족",
+    "playground.verdict":
+        "Game9K Portal 기준 충족",
+    "playground.verdictFail":
+        "기준 미달 — 재검토 필요",
+    "playground.next":
+        "다음 게임",
+    "playground.play":
+        "지금 시작",
+    "playground.note":
+        "기준은 이 페이지에서 실행 — 열람 중 API 호출 없음, 데이터가 기기를 떠나지 않음.",
     "search.igdbTitle":
         "IGDB 게임",
     "game.unknownName":
@@ -19928,6 +20280,38 @@ const it: Catalogue = {
         "Messaggero",
     "passport.badge6Desc":
         "Invia 10 viaggi in famiglia",
+    "nav.playground":
+        "Area di gioco",
+    "playground.title":
+        "Area di curatela",
+    "playground.subtitle":
+        "Game9K Portal valuta i giochi con 5 criteri — tutto sul dispositivo, dal catalogo.",
+    "playground.stepOf":
+        "Passo {current}/{total}",
+    "playground.criteriaTitle":
+        "Criteri Portal",
+    "playground.c1":
+        "Profilo completo — titolo + descrizione",
+    "playground.c2":
+        "Ha un asse abilità o virtù",
+    "playground.c3":
+        "Immagine sicura (HTTPS)",
+    "playground.c4":
+        "Pronto per sandbox (HTTPS)",
+    "playground.c5":
+        "Descrizione con dettagli reali",
+    "playground.score":
+        "{passed}/5 criteri soddisfatti",
+    "playground.verdict":
+        "Risponde allo standard Game9K Portal",
+    "playground.verdictFail":
+        "Sotto lo standard — da rivedere",
+    "playground.next":
+        "Gioco successivo",
+    "playground.play":
+        "Gioca ora",
+    "playground.note":
+        "I criteri girano in questa pagina — nessuna API durante la visione, nessun dato lascia il dispositivo.",
     "search.igdbTitle":
         "Giochi su IGDB",
     "game.unknownName":

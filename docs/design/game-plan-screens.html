@@ -214,6 +214,7 @@
   <a href="#s9">S9 · Link chia sẻ</a>
   <a href="#s10">S10 · Góc phụ huynh</a>
   <a href="#s11">S11 · Tìm 0 kết quả</a>
+  <a href="#s12">S12 · Playground</a>
   <a href="#approve">✅ Duyệt</a>
 </nav>
 
@@ -796,6 +797,47 @@
         <div class="anno"><b class="n">2</b> <b>Plan render trên cùng kệ kết quả</b> — trục <code>language</code> khớp thật (keyword “tiếng anh / english / word”), chặng lấy game theo <code>CATEGORY_AFFINITY.language</code> = quiz · puzzle. Không match tag nào → đúng flow S5 (ghi chú trung thực + plan dự phòng).</div>
         <div class="anno"><b class="n">3</b> <b>Copy trung thực khi 0 kết quả</b> — kết quả render server-side nên “đang tìm” không bao giờ đúng khi thẻ 0 hiện: <code>search.searchingFor</code> → key mới <code>search.noResultsLine</code> (“Đã tìm xong…”); <code>search.noGamesText</code> bỏ “Chúng tôi vẫn đang tìm” ×12 locale.</div>
         <div class="anno"><b class="n">4</b> <b>Không plan giả</b> — không bao giờ gọi game dự phòng là “khớp”; honesty 20/20 giữ nguyên.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S12 ═══════════════ -->
+<section class="screen" id="s12">
+  <div class="screen-head"><h2>S12 · Playground — Game9K Portal duyệt game như một nhà kiểm duyệt nghiêm túc</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Màn hình mới theo đúng nguồn cảm hứng bạn duyệt: <b>well-kept-secrets</b> (rail “Lesson 1 of 4 · Step n/10” + bộ đếm trạng thái sống), <b>ai9k Từ điển AI</b> (khám phá + panel đọc chi tiết), <b>ai-browser-games</b> (run-card iframe sandbox + dữ liệu cam kết, không gọi model lúc runtime). Bar “chất lượng kiểu Netflix” ở đây là <b>5 tiêu chí Portal</b> chấm trên field thật của catalogue 444 game — không bịa điểm số.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">game9khub.vercel.app/playground</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="muted" style="font-size:13px;"><b>Sân chơi Duyệt Game</b> — Game9K Portal duyệt theo 5 tiêu chí, chạy trên thiết bị.</div>
+          <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px;">
+            <div class="tip" style="border-color:#2563eb; background:#eff6ff;">
+              <b>Tiêu chí Portal · Bước 3/5</b>
+              <div style="margin-top:6px; font-size:13px;">✓ Hồ sơ đầy đủ — 34 từ mô tả<br>✓ Có trục kỹ năng (puzzle, logic)<br>✓ Ảnh an toàn (HTTPS)<br><span style="opacity:.55;">· Sẵn sàng sandbox</span><br><span style="opacity:.55;">· Mô tả đủ chi tiết</span></div>
+            </div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t1">🕹</div>
+                <div class="info"><div class="g-title">2048 — Blocks Destruction</div><div class="g-why">2048 · 3/5 tiêu chí — đang duyệt</div></div>
+                <a class="btn ghost small" href="#">Vào chơi</a>
+              </div>
+            </div>
+            <div class="muted" style="font-size:12px;">iframe sandbox (chuẩn CSP như trang /play) — xem game chạy thật trước khi chấm.</div>
+            <div class="tip" style="border-color:#16a34a; background:#f0fdf4;">🏅 <b>Đạt chuẩn Game9K Portal</b> — 4/5 tiêu chí · Game tiếp theo →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> <b>5 tiêu chí trên field thật</b> — hồ sơ (tên + mô tả ≥12 từ) · trục kỹ năng/nhân đức (parseIntent) · ảnh HTTPS · embed HTTPS · mô tả ≥25 từ. Đạt ≥4/5 = “Đạt chuẩn Portal”. Không có rating bịa, không có “AI đã xem”.</div>
+        <div class="anno"><b class="n">2</b> <b>Bước n/5 reveal từng tiêu chí</b> — rhythm của well-kept-secrets: học viên/duyệt viên thấy bằng chứng từng bước (số từ, trục match), không nhồi một bảng điểm cuối cùng.</div>
+        <div class="anno"><b class="n">3</b> <b>Iframe sandbox giống /play</b> — run-card pattern từ ai-browser-games: game chạy thật trong sandbox trước khi vào kho. Dữ liệu cam kết trong repo (248 KB JSON), runtime không gọi API — cùng triết lý benchmark offline.</div>
+        <div class="anno"><b class="n">4</b> <b>Phân loại tất định, không ngẫu nhiên</b> — xếp hạng theo số tiêu chí đạt, tie-break theo id: cùng link thấy cùng thứ tự (không Math.random, không trạng thái ẩn).</div>
+        <div class="anno"><b class="n">5</b> <b>🟡 AI discovery giai đoạn sau</b> — “tìm thêm game mới chất lượng kiểu Netflix đặt hàng” = pipeline offline kiểu ai-browser-games (generate → validate → commit → browse); Portal là nơi chấm duyệt. Đề xuất riêng, chưa nằm trong v1 này.</div>
       </div>
     </div>
   </div>
