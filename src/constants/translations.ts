@@ -2225,6 +2225,38 @@ const vi = {
         "Mới nhất",
     "games.sortPopular":
         "Nhiều người chơi tuần này",
+    "skills.title":
+        "Hồ sơ kỹ năng",
+    "skills.intro":
+        "Mỗi tuần, kỷ lục của bạn được so với mọi người chơi cùng game trong 28 ngày, trên thang 0–100. Không có điểm tổng.",
+    "skills.thisDevice":
+        "Hồ sơ của thiết bị này. Đăng nhập để giữ trên mọi máy.",
+    "skills.playMore":
+        "Chơi thêm để thấy",
+    "skills.latest":
+        "Tuần gần nhất",
+    "skills.week":
+        "Tuần {date}",
+    "skills.noScore":
+        "Chưa có điểm",
+    "skills.table":
+        "Xem dạng bảng",
+    "skills.weekCol":
+        "Tuần",
+    "skills.practiceTitle":
+        "Luyện {skill}",
+    "skills.practiceIntro":
+        "Đây là kỹ năng thấp nhất của bạn lúc này. Thử một lộ trình 3 chặng hoặc một game bạn chưa chơi:",
+    "skills.planCta":
+        "Lộ trình luyện {skill}",
+    "skills.empty":
+        "Chưa có điểm kỹ năng. Điểm được tính mỗi đêm, khi bạn chơi ít nhất 3 lượt các game có nhãn kỹ năng trong tuần.",
+    "skills.offline":
+        "Không tải được hồ sơ. Thử lại sau.",
+    "skills.chartLabel":
+        "{skill}: điểm 12 tuần",
+    "nav.skills":
+        "Kỹ năng",
 };
 
 const en: Catalogue = {
@@ -4390,6 +4422,38 @@ const en: Catalogue = {
         "Newest",
     "games.sortPopular":
         "Most played this week",
+    "skills.title":
+        "Skill profile",
+    "skills.intro":
+        "Each week your best scores are compared with everyone who played the same games in the last 28 days, on a 0–100 scale. There is no overall score.",
+    "skills.thisDevice":
+        "This device's profile. Sign in to keep it on every device.",
+    "skills.playMore":
+        "Play more to see",
+    "skills.latest":
+        "Latest week",
+    "skills.week":
+        "Week of {date}",
+    "skills.noScore":
+        "No score",
+    "skills.table":
+        "Show as a table",
+    "skills.weekCol":
+        "Week",
+    "skills.practiceTitle":
+        "Practise {skill}",
+    "skills.practiceIntro":
+        "This is your lowest skill right now. Try a 3-stage plan or a game you haven't played:",
+    "skills.planCta":
+        "{skill} practice plan",
+    "skills.empty":
+        "No skill scores yet. Scores are worked out every night once you play at least 3 rounds of skill-tagged games in a week.",
+    "skills.offline":
+        "Couldn't load the profile. Try again later.",
+    "skills.chartLabel":
+        "{skill}: 12-week scores",
+    "nav.skills":
+        "Skills",
 };
 
 const zh: Catalogue = {
@@ -6555,6 +6619,38 @@ const zh: Catalogue = {
         "最新",
     "games.sortPopular":
         "本周最多人玩",
+    "skills.title":
+        "技能档案",
+    "skills.intro":
+        "每周将你的最佳成绩与过去 28 天玩过同一游戏的所有玩家比较，按 0–100 计分。没有总分。",
+    "skills.thisDevice":
+        "这是本设备的档案。登录即可在所有设备上保留。",
+    "skills.playMore":
+        "多玩几局即可看到",
+    "skills.latest":
+        "最近一周",
+    "skills.week":
+        "{date} 当周",
+    "skills.noScore":
+        "暂无分数",
+    "skills.table":
+        "以表格查看",
+    "skills.weekCol":
+        "周",
+    "skills.practiceTitle":
+        "练习{skill}",
+    "skills.practiceIntro":
+        "这是你目前最弱的技能。试试三阶段计划，或一款没玩过的游戏：",
+    "skills.planCta":
+        "{skill}练习计划",
+    "skills.empty":
+        "还没有技能分数。每周玩至少 3 局带技能标签的游戏后，分数会在每晚计算。",
+    "skills.offline":
+        "无法加载档案，请稍后再试。",
+    "skills.chartLabel":
+        "{skill}：12 周分数",
+    "nav.skills":
+        "技能",
 };
 
 const es: Catalogue = {
@@ -8720,6 +8816,38 @@ const es: Catalogue = {
         "Más nuevos",
     "games.sortPopular":
         "Más jugados esta semana",
+    "skills.title":
+        "Perfil de habilidades",
+    "skills.intro":
+        "Cada semana tus mejores marcas se comparan con todos los que jugaron los mismos juegos en los últimos 28 días, en una escala de 0 a 100. No hay puntuación total.",
+    "skills.thisDevice":
+        "Perfil de este dispositivo. Inicia sesión para conservarlo en todos.",
+    "skills.playMore":
+        "Juega más para verlo",
+    "skills.latest":
+        "Última semana",
+    "skills.week":
+        "Semana del {date}",
+    "skills.noScore":
+        "Sin puntuación",
+    "skills.table":
+        "Ver como tabla",
+    "skills.weekCol":
+        "Semana",
+    "skills.practiceTitle":
+        "Practica {skill}",
+    "skills.practiceIntro":
+        "Es tu habilidad más baja ahora mismo. Prueba un plan de 3 etapas o un juego que no hayas jugado:",
+    "skills.planCta":
+        "Plan para {skill}",
+    "skills.empty":
+        "Aún no hay puntuaciones. Se calculan cada noche cuando juegas al menos 3 rondas de juegos con habilidad en una semana.",
+    "skills.offline":
+        "No se pudo cargar el perfil. Inténtalo más tarde.",
+    "skills.chartLabel":
+        "{skill}: puntuaciones de 12 semanas",
+    "nav.skills":
+        "Habilidades",
 };
 
 const hi: Catalogue = {
@@ -10885,6 +11013,38 @@ const hi: Catalogue = {
         "नवीनतम",
     "games.sortPopular":
         "इस हफ़्ते सबसे ज़्यादा खेले गए",
+    "skills.title":
+        "कौशल प्रोफ़ाइल",
+    "skills.intro":
+        "हर सप्ताह आपके सर्वश्रेष्ठ स्कोर की तुलना पिछले 28 दिनों में वही गेम खेलने वाले सभी खिलाड़ियों से 0–100 पैमाने पर की जाती है। कोई कुल स्कोर नहीं है।",
+    "skills.thisDevice":
+        "इस डिवाइस की प्रोफ़ाइल। हर डिवाइस पर रखने के लिए साइन इन करें।",
+    "skills.playMore":
+        "देखने के लिए और खेलें",
+    "skills.latest":
+        "पिछला सप्ताह",
+    "skills.week":
+        "{date} का सप्ताह",
+    "skills.noScore":
+        "कोई स्कोर नहीं",
+    "skills.table":
+        "तालिका के रूप में देखें",
+    "skills.weekCol":
+        "सप्ताह",
+    "skills.practiceTitle":
+        "{skill} का अभ्यास",
+    "skills.practiceIntro":
+        "यह अभी आपका सबसे कम कौशल है। 3 चरणों वाली योजना या ऐसा गेम आज़माएँ जो आपने नहीं खेला:",
+    "skills.planCta":
+        "{skill} अभ्यास योजना",
+    "skills.empty":
+        "अभी कोई कौशल स्कोर नहीं। सप्ताह में कौशल-टैग वाले गेम के कम से कम 3 राउंड खेलने पर स्कोर हर रात बनते हैं।",
+    "skills.offline":
+        "प्रोफ़ाइल लोड नहीं हुई। बाद में फिर कोशिश करें।",
+    "skills.chartLabel":
+        "{skill}: 12 सप्ताह के स्कोर",
+    "nav.skills":
+        "कौशल",
 };
 
 const ar: Catalogue = {
@@ -13050,6 +13210,38 @@ const ar: Catalogue = {
         "الأحدث",
     "games.sortPopular":
         "الأكثر لعبًا هذا الأسبوع",
+    "skills.title":
+        "ملف المهارات",
+    "skills.intro":
+        "كل أسبوع تُقارن أفضل نتائجك بكل من لعب الألعاب نفسها خلال آخر 28 يومًا، على مقياس من 0 إلى 100. لا توجد نتيجة إجمالية.",
+    "skills.thisDevice":
+        "ملف هذا الجهاز. سجّل الدخول للاحتفاظ به على كل الأجهزة.",
+    "skills.playMore":
+        "العب أكثر لترى",
+    "skills.latest":
+        "آخر أسبوع",
+    "skills.week":
+        "أسبوع {date}",
+    "skills.noScore":
+        "لا نتيجة",
+    "skills.table":
+        "عرض كجدول",
+    "skills.weekCol":
+        "الأسبوع",
+    "skills.practiceTitle":
+        "تدرّب على {skill}",
+    "skills.practiceIntro":
+        "هذه أضعف مهاراتك الآن. جرّب خطة من 3 مراحل أو لعبة لم تلعبها:",
+    "skills.planCta":
+        "خطة تدريب {skill}",
+    "skills.empty":
+        "لا توجد نتائج مهارات بعد. تُحسب كل ليلة عندما تلعب 3 جولات على الأقل من ألعاب ذات مهارة خلال الأسبوع.",
+    "skills.offline":
+        "تعذّر تحميل الملف. حاول لاحقًا.",
+    "skills.chartLabel":
+        "{skill}: نتائج 12 أسبوعًا",
+    "nav.skills":
+        "المهارات",
 };
 
 const fr: Catalogue = {
@@ -15215,6 +15407,38 @@ const fr: Catalogue = {
         "Nouveautés",
     "games.sortPopular":
         "Les plus joués cette semaine",
+    "skills.title":
+        "Profil de compétences",
+    "skills.intro":
+        "Chaque semaine, vos meilleurs scores sont comparés à tous ceux qui ont joué aux mêmes jeux ces 28 derniers jours, sur une échelle de 0 à 100. Il n'y a pas de score global.",
+    "skills.thisDevice":
+        "Profil de cet appareil. Connectez-vous pour le garder partout.",
+    "skills.playMore":
+        "Jouez encore pour voir",
+    "skills.latest":
+        "Dernière semaine",
+    "skills.week":
+        "Semaine du {date}",
+    "skills.noScore":
+        "Pas de score",
+    "skills.table":
+        "Voir en tableau",
+    "skills.weekCol":
+        "Semaine",
+    "skills.practiceTitle":
+        "Entraîner {skill}",
+    "skills.practiceIntro":
+        "C'est votre compétence la plus basse en ce moment. Essayez un parcours en 3 étapes ou un jeu inédit :",
+    "skills.planCta":
+        "Parcours {skill}",
+    "skills.empty":
+        "Pas encore de score. Les scores sont calculés chaque nuit dès 3 parties de jeux à compétence dans la semaine.",
+    "skills.offline":
+        "Impossible de charger le profil. Réessayez plus tard.",
+    "skills.chartLabel":
+        "{skill} : scores sur 12 semaines",
+    "nav.skills":
+        "Compétences",
 };
 
 const pt: Catalogue = {
@@ -17380,6 +17604,38 @@ const pt: Catalogue = {
         "Mais novos",
     "games.sortPopular":
         "Mais jogados da semana",
+    "skills.title":
+        "Perfil de habilidades",
+    "skills.intro":
+        "Toda semana suas melhores marcas são comparadas com todos que jogaram os mesmos jogos nos últimos 28 dias, numa escala de 0 a 100. Não há pontuação geral.",
+    "skills.thisDevice":
+        "Perfil deste dispositivo. Entre para mantê-lo em todos.",
+    "skills.playMore":
+        "Jogue mais para ver",
+    "skills.latest":
+        "Última semana",
+    "skills.week":
+        "Semana de {date}",
+    "skills.noScore":
+        "Sem pontuação",
+    "skills.table":
+        "Ver como tabela",
+    "skills.weekCol":
+        "Semana",
+    "skills.practiceTitle":
+        "Praticar {skill}",
+    "skills.practiceIntro":
+        "Esta é sua habilidade mais baixa agora. Tente um plano de 3 etapas ou um jogo que você não jogou:",
+    "skills.planCta":
+        "Plano de {skill}",
+    "skills.empty":
+        "Ainda sem pontuações. Elas são calculadas toda noite quando você joga pelo menos 3 rodadas de jogos com habilidade na semana.",
+    "skills.offline":
+        "Não foi possível carregar o perfil. Tente mais tarde.",
+    "skills.chartLabel":
+        "{skill}: pontuações de 12 semanas",
+    "nav.skills":
+        "Habilidades",
 };
 
 const ru: Catalogue = {
@@ -19545,6 +19801,38 @@ const ru: Catalogue = {
         "Новые",
     "games.sortPopular":
         "Популярное за неделю",
+    "skills.title":
+        "Профиль навыков",
+    "skills.intro":
+        "Каждую неделю ваши рекорды сравниваются со всеми, кто играл в те же игры за последние 28 дней, по шкале 0–100. Общего балла нет.",
+    "skills.thisDevice":
+        "Профиль этого устройства. Войдите, чтобы сохранить его везде.",
+    "skills.playMore":
+        "Играйте больше, чтобы увидеть",
+    "skills.latest":
+        "Последняя неделя",
+    "skills.week":
+        "Неделя {date}",
+    "skills.noScore":
+        "Нет балла",
+    "skills.table":
+        "Показать таблицей",
+    "skills.weekCol":
+        "Неделя",
+    "skills.practiceTitle":
+        "Тренируйте: {skill}",
+    "skills.practiceIntro":
+        "Сейчас это ваш самый слабый навык. Попробуйте план из 3 этапов или новую игру:",
+    "skills.planCta":
+        "План: {skill}",
+    "skills.empty":
+        "Пока нет баллов. Они считаются каждую ночь, когда вы сыграете хотя бы 3 раунда игр с навыком за неделю.",
+    "skills.offline":
+        "Не удалось загрузить профиль. Попробуйте позже.",
+    "skills.chartLabel":
+        "{skill}: баллы за 12 недель",
+    "nav.skills":
+        "Навыки",
 };
 
 const ja: Catalogue = {
@@ -21710,6 +21998,38 @@ const ja: Catalogue = {
         "新着",
     "games.sortPopular":
         "今週の人気",
+    "skills.title":
+        "スキルプロフィール",
+    "skills.intro":
+        "毎週、あなたのベスト記録を過去28日間に同じゲームを遊んだ全員と0〜100で比較します。総合スコアはありません。",
+    "skills.thisDevice":
+        "この端末のプロフィールです。ログインするとすべての端末で保持されます。",
+    "skills.playMore":
+        "もっと遊ぶと表示されます",
+    "skills.latest":
+        "直近の週",
+    "skills.week":
+        "{date} の週",
+    "skills.noScore":
+        "スコアなし",
+    "skills.table":
+        "表で見る",
+    "skills.weekCol":
+        "週",
+    "skills.practiceTitle":
+        "{skill}を鍛える",
+    "skills.practiceIntro":
+        "今いちばん低いスキルです。3ステップのプランか、まだ遊んでいないゲームを試しましょう：",
+    "skills.planCta":
+        "{skill}の練習プラン",
+    "skills.empty":
+        "まだスコアはありません。週にスキル付きゲームを3回以上遊ぶと、毎晩計算されます。",
+    "skills.offline":
+        "プロフィールを読み込めませんでした。後でもう一度お試しください。",
+    "skills.chartLabel":
+        "{skill}：12週間のスコア",
+    "nav.skills":
+        "スキル",
 };
 
 const ko: Catalogue = {
@@ -23875,6 +24195,38 @@ const ko: Catalogue = {
         "최신",
     "games.sortPopular":
         "이번 주 인기",
+    "skills.title":
+        "기술 프로필",
+    "skills.intro":
+        "매주 최고 기록을 최근 28일 동안 같은 게임을 한 모든 사람과 0–100 척도로 비교합니다. 종합 점수는 없습니다.",
+    "skills.thisDevice":
+        "이 기기의 프로필입니다. 로그인하면 모든 기기에 유지됩니다.",
+    "skills.playMore":
+        "더 플레이하면 볼 수 있어요",
+    "skills.latest":
+        "최근 주",
+    "skills.week":
+        "{date} 주",
+    "skills.noScore":
+        "점수 없음",
+    "skills.table":
+        "표로 보기",
+    "skills.weekCol":
+        "주",
+    "skills.practiceTitle":
+        "{skill} 연습",
+    "skills.practiceIntro":
+        "지금 가장 낮은 기술이에요. 3단계 플랜이나 아직 안 해 본 게임을 해 보세요:",
+    "skills.planCta":
+        "{skill} 연습 플랜",
+    "skills.empty":
+        "아직 기술 점수가 없어요. 한 주에 기술 태그 게임을 3판 이상 하면 매일 밤 계산돼요.",
+    "skills.offline":
+        "프로필을 불러오지 못했어요. 나중에 다시 시도해 주세요.",
+    "skills.chartLabel":
+        "{skill}: 12주 점수",
+    "nav.skills":
+        "기술",
 };
 
 const it: Catalogue = {
@@ -26040,6 +26392,38 @@ const it: Catalogue = {
         "Più recenti",
     "games.sortPopular":
         "I più giocati della settimana",
+    "skills.title":
+        "Profilo abilità",
+    "skills.intro":
+        "Ogni settimana i tuoi record vengono confrontati con tutti quelli che hanno giocato agli stessi giochi negli ultimi 28 giorni, su una scala da 0 a 100. Non c'è un punteggio totale.",
+    "skills.thisDevice":
+        "Profilo di questo dispositivo. Accedi per tenerlo su tutti.",
+    "skills.playMore":
+        "Gioca ancora per vederlo",
+    "skills.latest":
+        "Ultima settimana",
+    "skills.week":
+        "Settimana del {date}",
+    "skills.noScore":
+        "Nessun punteggio",
+    "skills.table":
+        "Mostra come tabella",
+    "skills.weekCol":
+        "Settimana",
+    "skills.practiceTitle":
+        "Allena {skill}",
+    "skills.practiceIntro":
+        "È la tua abilità più bassa ora. Prova un percorso in 3 tappe o un gioco che non hai ancora provato:",
+    "skills.planCta":
+        "Percorso {skill}",
+    "skills.empty":
+        "Nessun punteggio ancora. Vengono calcolati ogni notte quando giochi almeno 3 partite di giochi con abilità in una settimana.",
+    "skills.offline":
+        "Impossibile caricare il profilo. Riprova più tardi.",
+    "skills.chartLabel":
+        "{skill}: punteggi di 12 settimane",
+    "nav.skills":
+        "Abilità",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

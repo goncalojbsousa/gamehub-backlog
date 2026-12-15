@@ -13,7 +13,7 @@ import type { Writer } from '@/src/lib/player/server';
 
 const asDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
 
-async function playerIds(writer: Writer): Promise<string[]> {
+export async function playerIds(writer: Writer): Promise<string[]> {
     if (writer.kind === 'guest') return [writer.playerId];
     const rows = await prisma.player.findMany({ where: { userId: writer.userId }, select: { id: true } });
     const ids = rows.map((r) => r.id);
