@@ -32,6 +32,9 @@ export interface PlayerApi {
     pending: number;
     /** Set when the last sign-in folded guest progress into an existing account. */
     mergedOnSignIn: boolean;
+    /** Set once after this page linked the device on sign-in (A8 confirmation). */
+    signInSummary: { merged: boolean; rounds: number } | null;
+    clearSignInSummary: () => void;
     record: (body: EventBody, options?: { scoreOrder?: ScoreOrder }) => Promise<RecordResult | null>;
     flush: () => Promise<void>;
     refresh: () => Promise<void>;
@@ -47,6 +50,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const [progress, setProgress] = useState<ProgressSnapshot | null>(null);
     const [pending, setPending] = useState(0);
     const [mergedOnSignIn, setMergedOnSignIn] = useState(false);
+    const [signInSummary, setSignInSummary] = useState<PlayerApi['signInSummary']>(null);
     const [epoch, setEpoch] = useState(0);
     const identityRef = useRef<ActiveIdentity | null>(null);
     const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -92,6 +96,9 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
                 identityRef.current = outcome.identity;
                 setIdentity(outcome.identity);
                 if (outcome.merged) setMergedOnSignIn(true);
+                if (outcome.savedRounds !== undefined) {
+                    setSignInSummary({ merged: outcome.merged, rounds: outcome.savedRounds });
+                }
                 if (outcome.progress) setProgress(outcome.progress);
                 if (outcome.identity.kind === 'guest') await migrateLegacyStorage(outcome.identity.playerId);
                 setPending(await pendingCount(outcome.identity.playerId));
@@ -155,8 +162,18 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     );
 
     const value = useMemo<PlayerApi>(
-        () => ({ identity, progress, pending, mergedOnSignIn, record, flush: () => flush(), refresh }),
-        [identity, progress, pending, mergedOnSignIn, record, flush, refresh]
+        () => ({
+            identity,
+            progress,
+            pending,
+            mergedOnSignIn,
+            signInSummary,
+            clearSignInSummary: () => setSignInSummary(null),
+            record,
+            flush: () => flush(),
+            refresh,
+        }),
+        [identity, progress, pending, mergedOnSignIn, signInSummary, record, flush, refresh]
     );
 
     return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;

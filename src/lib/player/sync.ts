@@ -52,6 +52,8 @@ export async function registerGuest(identity: ActiveIdentity, fetchImpl: FetchLi
     });
     if (!res.ok) return false;
     await markGuestRegistered(identity.playerId);
+    // The caller keeps this object for later flushes: do not register twice.
+    identity.registered = true;
     return true;
 }
 

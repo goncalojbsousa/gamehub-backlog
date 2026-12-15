@@ -1,0 +1,155 @@
+/**
+ * Pure building blocks of the play screen (A3), kept free of React and the DOM
+ * so they can be tested in node:
+ *  - PlayClock: counts play time only while the page is visible and focused;
+ *  - parseSdkMessage: the postMessage bridge a game uses to report rounds;
+ *  - estimateXp: the XP line of the result card (A4) before the server answers;
+ *  - savePromptDue: when the "save your progress" sheet (A8) may show.
+ *
+ * Spec: docs/nghiep-vu/02-nghiep-vu-giai-doan-1.md §0.3, A3, A4, A8.
+ */
+
+import { MAX_PLAY_TIME_CHUNK_MS } from './schema';
+
+// ─── Play time ───────────────────────────────────────────────────────────────
+
+/** How often the screen samples visibility + focus. */
+export const PLAY_SAMPLE_MS = 5_000;
+/** A PLAY_TIME event is written once this much time is pending (and on leave). */
+export const PLAY_FLUSH_MS = MAX_PLAY_TIME_CHUNK_MS;
+/** Chunks shorter than this are dropped on leave: a glance is not play. */
+export const PLAY_MIN_CHUNK_MS = 1_000;
+/** "Round over?" button for games without the SDK: after this much play. */
+export const MANUAL_ROUND_AFTER_MS = 3 * 60_000;
+
+export class PlayClock {
+    private last: number | null = null;
+    private pending = 0;
+    private sinceRound = 0;
+
+    /**
+     * Record one sample. Time between two samples counts only when the page was
+     * active at this sample; a gap longer than two sample periods (device
+     * asleep, throttled timer) counts as two periods at most.
+     * Returns true when a PLAY_TIME chunk is due.
+     */
+    sample(now: number, active: boolean): boolean {
+        if (this.last !== null && active) {
+            const delta = Math.max(0, Math.min(now - this.last, PLAY_SAMPLE_MS * 2));
+            this.pending += delta;
+            this.sinceRound += delta;
+        }
+        this.last = now;
+        return this.pending >= PLAY_FLUSH_MS;
+    }
+
+    /** Stop counting until the next sample (page hidden, unmounted). */
+    pause(): void {
+        this.last = null;
+    }
+
+    /** Take up to one chunk of pending play time (0 when too little). */
+    take(minChunk = 0): number {
+        const chunk = Math.min(this.pending, PLAY_FLUSH_MS);
+        if (chunk < minChunk || chunk === 0) return 0;
+        this.pending -= chunk;
+        return Math.round(chunk);
+    }
+
+    /** Play time since the last finished round (drives the manual button). */
+    get msSinceRound(): number {
+        return this.sinceRound;
+    }
+
+    roundFinished(): void {
+        this.sinceRound = 0;
+    }
+}
+
+// ─── SDK bridge ──────────────────────────────────────────────────────────────
+
+export type SdkMessage = { type: 'round_start' } | { type: 'round_end'; score: number | null };
+
+const MAX_SCORE = 1e12;
+
+/** Origin a game's iframe posts from, or null when its URL cannot be parsed. */
+export function gameOrigin(url: string): string | null {
+    try {
+        return new URL(url).origin;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Accept `{type:'g9k:round_start'}` and `{type:'g9k:round_end', score?}` from
+ * the game's own origin only. Anything else (another origin, another shape,
+ * a non-integer or absurd score) is ignored: a score that is not a safe whole
+ * number still ends the round, without a score.
+ */
+export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: readonly string[]): SdkMessage | null {
+    if (!allowedOrigins.includes(origin)) return null;
+    if (!data || typeof data !== 'object') return null;
+    const type = (data as { type?: unknown }).type;
+    if (type === 'g9k:round_start') return { type: 'round_start' };
+    if (type === 'g9k:round_end') {
+        const raw = (data as { score?: unknown }).score;
+        const score =
+            typeof raw === 'number' && Number.isSafeInteger(raw) && Math.abs(raw) <= MAX_SCORE ? raw : null;
+        return { type: 'round_end', score };
+    }
+    return null;
+}
+
+// ─── XP estimate for the result card ─────────────────────────────────────────
+
+export const XP_RULES = {
+    ROUND_FINISHED: { xp: 2, dailyCap: 20 },
+    NEW_GAME_TRIED: { xp: 5, dailyCap: 5 },
+    PERSONAL_BEST: { xp: 5, dailyCap: 5 },
+} as const;
+
+export interface XpEstimateInput {
+    /** Rounds finished today on this device, this one included. */
+    roundsToday: number;
+    /** First time this game was ever played by this player. */
+    newGame: boolean;
+    /** New games tried today, this one included. */
+    newGamesToday: number;
+    /** Beat a personal best that existed before this round. */
+    beatPreviousBest: boolean;
+    /** Personal bests beaten today, this one included. */
+    bestsToday: number;
+}
+
+/** Same rules as app_private.ingest_events; the server's figure wins on sync. */
+export function estimateXp(input: XpEstimateInput): number {
+    let xp = 0;
+    if (input.roundsToday <= XP_RULES.ROUND_FINISHED.dailyCap) xp += XP_RULES.ROUND_FINISHED.xp;
+    if (input.newGame && input.newGamesToday <= XP_RULES.NEW_GAME_TRIED.dailyCap) xp += XP_RULES.NEW_GAME_TRIED.xp;
+    if (input.beatPreviousBest && input.bestsToday <= XP_RULES.PERSONAL_BEST.dailyCap) xp += XP_RULES.PERSONAL_BEST.xp;
+    return xp;
+}
+
+// ─── Save prompt (A8) ────────────────────────────────────────────────────────
+
+export const SAVE_PROMPT_MIN_ROUNDS = 3;
+export const SAVE_PROMPT_GAP_MS = 24 * 60 * 60_000;
+export const SAVE_PROMPT_LONG_GAP_MS = 7 * 24 * 60 * 60_000;
+export const SAVE_PROMPT_DISMISSALS_FOR_LONG_GAP = 3;
+
+export interface SavePromptState {
+    shownAt: number | null;
+    dismissals: number;
+}
+
+export function savePromptDue(
+    input: { isGuest: boolean; totalRounds: number; beatPreviousBest: boolean; now: number },
+    state: SavePromptState
+): boolean {
+    if (!input.isGuest) return false;
+    if (input.totalRounds < SAVE_PROMPT_MIN_ROUNDS && !input.beatPreviousBest) return false;
+    if (state.shownAt === null) return true;
+    const gap = state.dismissals >= SAVE_PROMPT_DISMISSALS_FOR_LONG_GAP ? SAVE_PROMPT_LONG_GAP_MS : SAVE_PROMPT_GAP_MS;
+    return input.now - state.shownAt >= gap;
+}

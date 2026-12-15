@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/src/context/languageContext";
 import { GameStatusProvider } from "@/src/context/gameStatusContext";
 import { PlayerProvider } from "@/src/context/playerContext";
 import BannedUserMessage from "@/src/components/banned-user-message";
+import { SignInSavedToast } from "@/src/components/sign-in-saved-toast";
 import LocaleCookieSync from "@/src/components/locale-cookie-sync";
 import { locales } from "@/src/constants/locales";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
@@ -100,6 +101,7 @@ export default async function RootLayout({
               <GameStatusProvider>
                 <PlayerProvider>
                   <BannedUserMessage />
+                  <SignInSavedToast />
                   {children}
                 </PlayerProvider>
               </GameStatusProvider>

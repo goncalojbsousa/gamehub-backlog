@@ -5,7 +5,7 @@
  * outbox. The server recomputes everything on sync; its numbers win.
  */
 
-import { inTx, req } from './db';
+import { getAllByPlayer, inTx, req } from './db';
 import { uuidv7, vnDay } from './ids';
 import type { EventBody, LocalDay, LocalGameStat, OutboxEvent, PlayEventBody, ScoreOrder } from './types';
 
@@ -18,6 +18,8 @@ export interface RecordResult {
     /** ROUND_END only: the score beat the previous personal best. */
     personalBest: boolean;
     previousBest: number | null;
+    /** First event ever recorded for this game by this player. */
+    newGame?: boolean;
 }
 
 export function betterScore(order: ScoreOrder, a: number | null, b: number | null): number | null {
@@ -114,6 +116,9 @@ export async function recordEvent(
         const days = tx.objectStore('days');
         const prevDay = (await req(days.get([playerId, dayKey]))) as LocalDay | undefined;
         const day = applyToDay(prevDay, playerId, body, dayKey);
+        const newGame = prevStat === undefined;
+        if (newGame) day.newGames = (day.newGames ?? 0) + 1;
+        if (personalBest && previousBest !== null) day.bests = (day.bests ?? 0) + 1;
         await req(days.put(day));
 
         if (body.type === 'GAME_LOAD' || body.type === 'ROUND_START') {
@@ -122,8 +127,27 @@ export async function recordEvent(
             const ids = [body.gameSlug, ...(row?.ids ?? []).filter((id) => id !== body.gameSlug)].slice(0, MAX_RECENT);
             await req(recent.put({ playerId, ids }));
         }
-        return { event, stat, day, personalBest, previousBest };
+        return { event, stat, day, personalBest, previousBest, newGame };
     });
+}
+
+/** Rounds finished on this device by this player, over every game. */
+export async function totalRounds(playerId: string): Promise<number> {
+    return inTx(['gameStats'], 'readonly', async (tx) => {
+        const rows = await getAllByPlayer<LocalGameStat>(tx, 'gameStats', playerId);
+        return rows.reduce((sum, row) => sum + row.rounds, 0);
+    });
+}
+
+export async function getMeta<T>(key: string): Promise<T | null> {
+    return inTx(['meta'], 'readonly', async (tx) => {
+        const row = (await req(tx.objectStore('meta').get(key))) as { key: string; value: T } | undefined;
+        return row ? row.value : null;
+    });
+}
+
+export async function setMeta<T>(key: string, value: T): Promise<void> {
+    await inTx(['meta'], 'readwrite', (tx) => req(tx.objectStore('meta').put({ key, value })));
 }
 
 export async function readRecent(playerId: string): Promise<string[]> {

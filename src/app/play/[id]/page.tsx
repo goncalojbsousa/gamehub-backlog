@@ -30,5 +30,22 @@ export default async function PlayGamePage({ params }: PageProps) {
     const game = getPlayComboGame(id);
     if (!game) notFound();
 
-    return <PlayGameFrame game={game} />;
+    // A3 slow-load hint: three other games of the same kind, computed here so
+    // the client bundle does not carry the whole catalogue.
+    const sameKind = playComboGames.filter((g) => g.id !== game.id && g.category === game.category);
+    const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...playComboGames.filter((g) => g.id !== game.id && g.category !== game.category)];
+    const start = pool.length ? hashIndex(game.id, pool.length) : 0;
+    const suggestions = [0, 1, 2]
+        .map((i) => pool[(start + i) % Math.max(pool.length, 1)])
+        .filter((g, i, all) => g && all.indexOf(g) === i)
+        .map((g) => ({ id: g.id, title: g.title, image: g.image }));
+
+    return <PlayGameFrame game={game} suggestions={suggestions} />;
+}
+
+/** Stable pick per game, so every page does not suggest the same three. */
+function hashIndex(id: string, size: number): number {
+    let h = 0;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    return h % size;
 }

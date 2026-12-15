@@ -75,6 +75,10 @@ export interface LocalDay {
     playMs: number;
     /** Per-game play time today, for the 60-minute rule (D3). */
     gameMs: Record<string, number>;
+    /** Games played for the first time today (NEW_GAME_TRIED cap). */
+    newGames?: number;
+    /** Personal bests beaten today (PERSONAL_BEST cap). */
+    bests?: number;
 }
 
 export type ScoreOrder = 'DESC' | 'ASC';

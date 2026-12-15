@@ -1785,6 +1785,54 @@ const vi = {
         "Bạn chưa cần bật góc gia đình để mời: phụ huynh không chia sẻ dữ liệu, chỉ người chơi mới cần bật trước khi nhận lời mời.",
     "home.aboutLink":
         "Tìm hiểu thêm về Game9K →",
+    "play.slowTitle":
+        "Tải chậm, thử game nhẹ hơn?",
+    "play.roundDoneAsk":
+        "Xong lượt?",
+    "result.title":
+        "Kết thúc lượt",
+    "result.score":
+        "Điểm lượt này",
+    "result.best":
+        "Kỷ lục cá nhân",
+    "result.newBest":
+        "Kỷ lục mới!",
+    "result.overBest":
+        "+{delta} so với kỷ lục cũ",
+    "result.firstBest":
+        "Kỷ lục đầu tiên của bạn ở game này",
+    "result.noScore":
+        "Game này chưa báo điểm. Lượt chơi vẫn được tính.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Chuỗi {days} ngày",
+    "result.playAgain":
+        "Chơi lại",
+    "result.challenge":
+        "Thách bạn",
+    "result.share":
+        "Chia sẻ",
+    "result.close":
+        "Đóng",
+    "result.offline":
+        "Đang ngoại tuyến · sẽ đồng bộ khi có mạng",
+    "result.linkCopied":
+        "Đã chép link",
+    "result.challengeText":
+        "Mình được {score} điểm ở {game} trên Game9K. Bạn vượt được không?",
+    "result.shareText":
+        "Chơi {game} ngay trên Game9K, không cần cài đặt.",
+    "save.text":
+        "Tiến trình của bạn đang lưu trên máy này. Đăng nhập để giữ kỷ lục và chuỗi ngày khi đổi máy.",
+    "save.signIn":
+        "Đăng nhập",
+    "save.later":
+        "Để sau",
+    "save.done":
+        "Đã lưu {count} lượt chơi vào tài khoản",
+    "save.doneNoRounds":
+        "Tiến trình trên máy này đã gắn vào tài khoản",
 };
 
 const en: Catalogue = {
@@ -3510,6 +3558,54 @@ const en: Catalogue = {
         "You don’t need to opt in to invite: a parent shares nothing. The player opts in before accepting.",
     "home.aboutLink":
         "Learn more about Game9K →",
+    "play.slowTitle":
+        "Loading slowly. Try a lighter game?",
+    "play.roundDoneAsk":
+        "Round over?",
+    "result.title":
+        "Round over",
+    "result.score":
+        "This round",
+    "result.best":
+        "Personal best",
+    "result.newBest":
+        "New personal best!",
+    "result.overBest":
+        "+{delta} over your old best",
+    "result.firstBest":
+        "Your first record in this game",
+    "result.noScore":
+        "This game doesn't report scores yet. The round still counts.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days}-day streak",
+    "result.playAgain":
+        "Play again",
+    "result.challenge":
+        "Challenge a friend",
+    "result.share":
+        "Share",
+    "result.close":
+        "Close",
+    "result.offline":
+        "Offline · will sync when you're back online",
+    "result.linkCopied":
+        "Link copied",
+    "result.challengeText":
+        "I scored {score} in {game} on Game9K. Can you beat it?",
+    "result.shareText":
+        "Play {game} instantly on Game9K, no install needed.",
+    "save.text":
+        "Your progress is saved on this device. Sign in to keep your records and streak on any device.",
+    "save.signIn":
+        "Sign in",
+    "save.later":
+        "Later",
+    "save.done":
+        "Saved {count} rounds to your account",
+    "save.doneNoRounds":
+        "This device's progress is now on your account",
 };
 
 const zh: Catalogue = {
@@ -5235,6 +5331,54 @@ const zh: Catalogue = {
         "邀请前无需开启：家长不分享任何数据，由玩家在接受邀请前开启。",
     "home.aboutLink":
         "进一步了解 Game9K →",
+    "play.slowTitle":
+        "加载较慢，试试更轻量的游戏？",
+    "play.roundDoneAsk":
+        "这一局结束了？",
+    "result.title":
+        "本局结束",
+    "result.score":
+        "本局得分",
+    "result.best":
+        "个人最佳",
+    "result.newBest":
+        "新的个人最佳！",
+    "result.overBest":
+        "比旧纪录高 {delta}",
+    "result.firstBest":
+        "这是你在本游戏的第一个纪录",
+    "result.noScore":
+        "该游戏暂不提供分数，本局仍计入。",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "连续 {days} 天",
+    "result.playAgain":
+        "再玩一次",
+    "result.challenge":
+        "挑战好友",
+    "result.share":
+        "分享",
+    "result.close":
+        "关闭",
+    "result.offline":
+        "离线中 · 联网后同步",
+    "result.linkCopied":
+        "链接已复制",
+    "result.challengeText":
+        "我在 Game9K 的 {game} 中得了 {score} 分，你能超过吗？",
+    "result.shareText":
+        "在 Game9K 上即玩 {game}，无需安装。",
+    "save.text":
+        "你的进度保存在本设备上。登录即可在任何设备上保留纪录和连续天数。",
+    "save.signIn":
+        "登录",
+    "save.later":
+        "稍后",
+    "save.done":
+        "已将 {count} 局保存到你的账户",
+    "save.doneNoRounds":
+        "本设备的进度已关联到你的账户",
 };
 
 const es: Catalogue = {
@@ -6960,6 +7104,54 @@ const es: Catalogue = {
         "No necesitas activarlo para invitar: un familiar no comparte nada; el jugador lo activa antes de aceptar.",
     "home.aboutLink":
         "Más sobre Game9K →",
+    "play.slowTitle":
+        "Carga lenta. ¿Probar un juego más ligero?",
+    "play.roundDoneAsk":
+        "¿Terminó la ronda?",
+    "result.title":
+        "Fin de la ronda",
+    "result.score":
+        "Esta ronda",
+    "result.best":
+        "Récord personal",
+    "result.newBest":
+        "¡Nuevo récord personal!",
+    "result.overBest":
+        "+{delta} sobre tu récord anterior",
+    "result.firstBest":
+        "Tu primer récord en este juego",
+    "result.noScore":
+        "Este juego aún no informa puntuaciones. La ronda cuenta igual.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Racha de {days} días",
+    "result.playAgain":
+        "Jugar otra vez",
+    "result.challenge":
+        "Reta a un amigo",
+    "result.share":
+        "Compartir",
+    "result.close":
+        "Cerrar",
+    "result.offline":
+        "Sin conexión · se sincronizará al volver",
+    "result.linkCopied":
+        "Enlace copiado",
+    "result.challengeText":
+        "Hice {score} puntos en {game} en Game9K. ¿Me superas?",
+    "result.shareText":
+        "Juega a {game} al instante en Game9K, sin instalar nada.",
+    "save.text":
+        "Tu progreso se guarda en este dispositivo. Inicia sesión para conservar récords y racha en cualquier dispositivo.",
+    "save.signIn":
+        "Iniciar sesión",
+    "save.later":
+        "Más tarde",
+    "save.done":
+        "{count} rondas guardadas en tu cuenta",
+    "save.doneNoRounds":
+        "El progreso de este dispositivo ya está en tu cuenta",
 };
 
 const hi: Catalogue = {
@@ -8685,6 +8877,54 @@ const hi: Catalogue = {
         "आमंत्रित करने के लिए सक्रिय करना ज़रूरी नहीं: अभिभावक कुछ साझा नहीं करते; स्वीकारने से पहले खिलाड़ी सक्रिय करता है।",
     "home.aboutLink":
         "Game9K के बारे में और जानें →",
+    "play.slowTitle":
+        "धीरे लोड हो रहा है। हल्का गेम आज़माएँ?",
+    "play.roundDoneAsk":
+        "राउंड ख़त्म?",
+    "result.title":
+        "राउंड समाप्त",
+    "result.score":
+        "इस राउंड का स्कोर",
+    "result.best":
+        "व्यक्तिगत सर्वश्रेष्ठ",
+    "result.newBest":
+        "नया व्यक्तिगत रिकॉर्ड!",
+    "result.overBest":
+        "पुराने रिकॉर्ड से +{delta}",
+    "result.firstBest":
+        "इस गेम में आपका पहला रिकॉर्ड",
+    "result.noScore":
+        "यह गेम अभी स्कोर नहीं बताता। राउंड फिर भी गिना जाएगा।",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days} दिन की लगातार श्रृंखला",
+    "result.playAgain":
+        "फिर से खेलें",
+    "result.challenge":
+        "दोस्त को चुनौती दें",
+    "result.share":
+        "शेयर करें",
+    "result.close":
+        "बंद करें",
+    "result.offline":
+        "ऑफ़लाइन · ऑनलाइन होने पर सिंक होगा",
+    "result.linkCopied":
+        "लिंक कॉपी हो गया",
+    "result.challengeText":
+        "मैंने Game9K पर {game} में {score} अंक बनाए। क्या आप हरा सकते हैं?",
+    "result.shareText":
+        "Game9K पर {game} तुरंत खेलें, इंस्टॉल की ज़रूरत नहीं।",
+    "save.text":
+        "आपकी प्रगति इस डिवाइस पर सहेजी है। किसी भी डिवाइस पर रिकॉर्ड और श्रृंखला रखने के लिए साइन इन करें।",
+    "save.signIn":
+        "साइन इन करें",
+    "save.later":
+        "बाद में",
+    "save.done":
+        "{count} राउंड आपके खाते में सहेजे गए",
+    "save.doneNoRounds":
+        "इस डिवाइस की प्रगति अब आपके खाते में है",
 };
 
 const ar: Catalogue = {
@@ -10410,6 +10650,54 @@ const ar: Catalogue = {
         "لا تحتاج إلى التفعيل للدعوة: الوالد/ة لا يشارك شيئًا، واللاعب يفعّل قبل القبول.",
     "home.aboutLink":
         "تعرّف أكثر على Game9K →",
+    "play.slowTitle":
+        "التحميل بطيء. هل تجرّب لعبة أخف؟",
+    "play.roundDoneAsk":
+        "انتهت الجولة؟",
+    "result.title":
+        "انتهت الجولة",
+    "result.score":
+        "نتيجة هذه الجولة",
+    "result.best":
+        "أفضل نتيجة شخصية",
+    "result.newBest":
+        "رقم شخصي جديد!",
+    "result.overBest":
+        "‎+{delta} عن رقمك السابق",
+    "result.firstBest":
+        "أول رقم لك في هذه اللعبة",
+    "result.noScore":
+        "هذه اللعبة لا ترسل النتائج بعد. الجولة محسوبة رغم ذلك.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "سلسلة {days} أيام",
+    "result.playAgain":
+        "العب مجددًا",
+    "result.challenge":
+        "تحدَّ صديقًا",
+    "result.share":
+        "مشاركة",
+    "result.close":
+        "إغلاق",
+    "result.offline":
+        "غير متصل · ستتم المزامنة عند عودة الاتصال",
+    "result.linkCopied":
+        "تم نسخ الرابط",
+    "result.challengeText":
+        "سجّلت {score} نقطة في {game} على Game9K. هل تتفوق عليّ؟",
+    "result.shareText":
+        "العب {game} فورًا على Game9K دون تثبيت.",
+    "save.text":
+        "تقدّمك محفوظ على هذا الجهاز. سجّل الدخول للاحتفاظ بأرقامك وسلسلتك على أي جهاز.",
+    "save.signIn":
+        "تسجيل الدخول",
+    "save.later":
+        "لاحقًا",
+    "save.done":
+        "تم حفظ {count} جولة في حسابك",
+    "save.doneNoRounds":
+        "أصبح تقدّم هذا الجهاز في حسابك",
 };
 
 const fr: Catalogue = {
@@ -12135,6 +12423,54 @@ const fr: Catalogue = {
         "Pas besoin d’activer pour inviter : un parent ne partage rien ; le joueur active avant d’accepter.",
     "home.aboutLink":
         "En savoir plus sur Game9K →",
+    "play.slowTitle":
+        "Chargement lent. Essayer un jeu plus léger ?",
+    "play.roundDoneAsk":
+        "Manche terminée ?",
+    "result.title":
+        "Fin de la manche",
+    "result.score":
+        "Cette manche",
+    "result.best":
+        "Record personnel",
+    "result.newBest":
+        "Nouveau record personnel !",
+    "result.overBest":
+        "+{delta} par rapport à l'ancien record",
+    "result.firstBest":
+        "Votre premier record dans ce jeu",
+    "result.noScore":
+        "Ce jeu ne transmet pas encore de score. La manche compte quand même.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Série de {days} jours",
+    "result.playAgain":
+        "Rejouer",
+    "result.challenge":
+        "Défier un ami",
+    "result.share":
+        "Partager",
+    "result.close":
+        "Fermer",
+    "result.offline":
+        "Hors ligne · synchronisation au retour du réseau",
+    "result.linkCopied":
+        "Lien copié",
+    "result.challengeText":
+        "J'ai fait {score} points à {game} sur Game9K. Tu fais mieux ?",
+    "result.shareText":
+        "Joue à {game} tout de suite sur Game9K, sans installation.",
+    "save.text":
+        "Votre progression est enregistrée sur cet appareil. Connectez-vous pour garder records et série partout.",
+    "save.signIn":
+        "Se connecter",
+    "save.later":
+        "Plus tard",
+    "save.done":
+        "{count} manches enregistrées sur votre compte",
+    "save.doneNoRounds":
+        "La progression de cet appareil est liée à votre compte",
 };
 
 const pt: Catalogue = {
@@ -13860,6 +14196,54 @@ const pt: Catalogue = {
         "Não precisas de ativar para convidar: um familiar não partilha nada; o jogador ativa antes de aceitar.",
     "home.aboutLink":
         "Saiba mais sobre o Game9K →",
+    "play.slowTitle":
+        "Carregando devagar. Tentar um jogo mais leve?",
+    "play.roundDoneAsk":
+        "Rodada terminou?",
+    "result.title":
+        "Fim da rodada",
+    "result.score":
+        "Esta rodada",
+    "result.best":
+        "Recorde pessoal",
+    "result.newBest":
+        "Novo recorde pessoal!",
+    "result.overBest":
+        "+{delta} acima do recorde anterior",
+    "result.firstBest":
+        "Seu primeiro recorde neste jogo",
+    "result.noScore":
+        "Este jogo ainda não informa pontuação. A rodada conta mesmo assim.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Sequência de {days} dias",
+    "result.playAgain":
+        "Jogar de novo",
+    "result.challenge":
+        "Desafiar um amigo",
+    "result.share":
+        "Compartilhar",
+    "result.close":
+        "Fechar",
+    "result.offline":
+        "Offline · sincroniza quando voltar a conexão",
+    "result.linkCopied":
+        "Link copiado",
+    "result.challengeText":
+        "Fiz {score} pontos em {game} no Game9K. Consegue me superar?",
+    "result.shareText":
+        "Jogue {game} na hora no Game9K, sem instalar nada.",
+    "save.text":
+        "Seu progresso está salvo neste aparelho. Entre para manter recordes e sequência em qualquer aparelho.",
+    "save.signIn":
+        "Entrar",
+    "save.later":
+        "Depois",
+    "save.done":
+        "{count} rodadas salvas na sua conta",
+    "save.doneNoRounds":
+        "O progresso deste aparelho agora está na sua conta",
 };
 
 const ru: Catalogue = {
@@ -15585,6 +15969,54 @@ const ru: Catalogue = {
         "Включать ничего не нужно, чтобы пригласить: родитель ничего не публикует, а игрок включает до принятия.",
     "home.aboutLink":
         "Подробнее о Game9K →",
+    "play.slowTitle":
+        "Медленная загрузка. Попробовать игру полегче?",
+    "play.roundDoneAsk":
+        "Раунд окончен?",
+    "result.title":
+        "Раунд окончен",
+    "result.score":
+        "Этот раунд",
+    "result.best":
+        "Личный рекорд",
+    "result.newBest":
+        "Новый личный рекорд!",
+    "result.overBest":
+        "+{delta} к прошлому рекорду",
+    "result.firstBest":
+        "Ваш первый рекорд в этой игре",
+    "result.noScore":
+        "Эта игра пока не передаёт очки. Раунд всё равно засчитан.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Серия: {days} дн.",
+    "result.playAgain":
+        "Сыграть ещё",
+    "result.challenge":
+        "Бросить вызов другу",
+    "result.share":
+        "Поделиться",
+    "result.close":
+        "Закрыть",
+    "result.offline":
+        "Нет сети · синхронизируем при подключении",
+    "result.linkCopied":
+        "Ссылка скопирована",
+    "result.challengeText":
+        "Я набрал {score} очков в {game} на Game9K. Сможешь больше?",
+    "result.shareText":
+        "Играй в {game} прямо сейчас на Game9K, без установки.",
+    "save.text":
+        "Ваш прогресс сохранён на этом устройстве. Войдите, чтобы сохранить рекорды и серию на любом устройстве.",
+    "save.signIn":
+        "Войти",
+    "save.later":
+        "Позже",
+    "save.done":
+        "{count} раунд(ов) сохранено в аккаунте",
+    "save.doneNoRounds":
+        "Прогресс этого устройства теперь в вашем аккаунте",
 };
 
 const ja: Catalogue = {
@@ -17310,6 +17742,54 @@ const ja: Catalogue = {
         "招待するだけならオンにする必要はありません。保護者は何も共有せず、プレイヤーが承認前にオンにします。",
     "home.aboutLink":
         "Game9K について詳しく →",
+    "play.slowTitle":
+        "読み込みが遅いです。軽いゲームを試しますか？",
+    "play.roundDoneAsk":
+        "ラウンド終了？",
+    "result.title":
+        "ラウンド終了",
+    "result.score":
+        "今回のスコア",
+    "result.best":
+        "自己ベスト",
+    "result.newBest":
+        "自己ベスト更新！",
+    "result.overBest":
+        "前回のベストより +{delta}",
+    "result.firstBest":
+        "このゲームで初めての記録",
+    "result.noScore":
+        "このゲームはまだスコアを送信しません。ラウンドはカウントされます。",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days}日連続",
+    "result.playAgain":
+        "もう一度",
+    "result.challenge":
+        "友だちに挑戦",
+    "result.share":
+        "シェア",
+    "result.close":
+        "閉じる",
+    "result.offline":
+        "オフライン・接続時に同期します",
+    "result.linkCopied":
+        "リンクをコピーしました",
+    "result.challengeText":
+        "Game9Kの{game}で{score}点取ったよ。超えられる？",
+    "result.shareText":
+        "Game9Kで{game}をすぐプレイ。インストール不要。",
+    "save.text":
+        "進行状況はこの端末に保存されています。ログインすると記録と連続日数をどの端末でも保持できます。",
+    "save.signIn":
+        "ログイン",
+    "save.later":
+        "あとで",
+    "save.done":
+        "{count}ラウンドをアカウントに保存しました",
+    "save.doneNoRounds":
+        "この端末の進行状況をアカウントに紐づけました",
 };
 
 const ko: Catalogue = {
@@ -19035,6 +19515,54 @@ const ko: Catalogue = {
         "초대만 하려면 켤 필요 없습니다. 보호자는 아무것도 공유하지 않고, 플레이어가 수락 전에 켭니다.",
     "home.aboutLink":
         "Game9K에 대해 더 알아보기 →",
+    "play.slowTitle":
+        "로딩이 느립니다. 더 가벼운 게임을 해볼까요?",
+    "play.roundDoneAsk":
+        "라운드 끝?",
+    "result.title":
+        "라운드 종료",
+    "result.score":
+        "이번 점수",
+    "result.best":
+        "개인 최고 기록",
+    "result.newBest":
+        "개인 최고 기록 경신!",
+    "result.overBest":
+        "이전 기록보다 +{delta}",
+    "result.firstBest":
+        "이 게임의 첫 기록",
+    "result.noScore":
+        "이 게임은 아직 점수를 보내지 않아요. 라운드는 기록됩니다.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days}일 연속",
+    "result.playAgain":
+        "다시 하기",
+    "result.challenge":
+        "친구에게 도전",
+    "result.share":
+        "공유",
+    "result.close":
+        "닫기",
+    "result.offline":
+        "오프라인 · 연결되면 동기화됩니다",
+    "result.linkCopied":
+        "링크 복사됨",
+    "result.challengeText":
+        "Game9K {game}에서 {score}점 냈어. 이길 수 있어?",
+    "result.shareText":
+        "Game9K에서 {game}을 바로 플레이하세요. 설치 필요 없음.",
+    "save.text":
+        "진행 상황이 이 기기에 저장되어 있어요. 로그인하면 기기를 바꿔도 기록과 연속 일수가 유지됩니다.",
+    "save.signIn":
+        "로그인",
+    "save.later":
+        "나중에",
+    "save.done":
+        "{count}개 라운드를 계정에 저장했어요",
+    "save.doneNoRounds":
+        "이 기기의 진행 상황이 계정에 연결됐어요",
 };
 
 const it: Catalogue = {
@@ -20760,6 +21288,54 @@ const it: Catalogue = {
         "Non serve attivarlo per invitare: un genitore non condivide nulla; il giocatore attiva prima di accettare.",
     "home.aboutLink":
         "Scopri di più su Game9K →",
+    "play.slowTitle":
+        "Caricamento lento. Provare un gioco più leggero?",
+    "play.roundDoneAsk":
+        "Turno finito?",
+    "result.title":
+        "Fine del turno",
+    "result.score":
+        "Questo turno",
+    "result.best":
+        "Record personale",
+    "result.newBest":
+        "Nuovo record personale!",
+    "result.overBest":
+        "+{delta} rispetto al record precedente",
+    "result.firstBest":
+        "Il tuo primo record in questo gioco",
+    "result.noScore":
+        "Questo gioco non invia ancora il punteggio. Il turno conta comunque.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Serie di {days} giorni",
+    "result.playAgain":
+        "Gioca ancora",
+    "result.challenge":
+        "Sfida un amico",
+    "result.share":
+        "Condividi",
+    "result.close":
+        "Chiudi",
+    "result.offline":
+        "Offline · si sincronizzerà al ritorno della rete",
+    "result.linkCopied":
+        "Link copiato",
+    "result.challengeText":
+        "Ho fatto {score} punti a {game} su Game9K. Riesci a battermi?",
+    "result.shareText":
+        "Gioca subito a {game} su Game9K, senza installare nulla.",
+    "save.text":
+        "I tuoi progressi sono salvati su questo dispositivo. Accedi per mantenere record e serie su ogni dispositivo.",
+    "save.signIn":
+        "Accedi",
+    "save.later":
+        "Più tardi",
+    "save.done":
+        "{count} turni salvati nel tuo account",
+    "save.doneNoRounds":
+        "I progressi di questo dispositivo sono ora nel tuo account",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

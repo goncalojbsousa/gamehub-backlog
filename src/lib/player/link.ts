@@ -19,6 +19,7 @@ import {
     resolveActiveIdentity,
     signOutDevice,
 } from './identity';
+import { totalRounds } from './record';
 import { flushOutbox } from './sync';
 import type { ActiveIdentity, GuestIdentity, ProgressSnapshot } from './types';
 
@@ -29,6 +30,8 @@ export interface LinkOutcome {
     progress?: ProgressSnapshot;
     /** The guest's progress was folded into an existing account player. */
     merged: boolean;
+    /** Set when this call linked the device: rounds the guest brought along. */
+    savedRounds?: number;
 }
 
 function guestIdentity(guest: GuestIdentity): ActiveIdentity {
@@ -63,9 +66,10 @@ export async function linkDevice(userId: string, fetchImpl: FetchLike = fetch): 
         if (!res.ok) throw new Error(`link failed: HTTP ${res.status}`);
 
         const data = (await res.json()) as { playerId: string; merged: boolean; progress?: ProgressSnapshot };
+        const savedRounds = await totalRounds(guest.playerId).catch(() => 0);
         await commitLink(guest.playerId, { playerId: data.playerId, userId, linkedAt: new Date().toISOString() });
         broadcastIdentityChange();
-        return { identity: await resolveActiveIdentity(userId), progress: data.progress, merged: data.merged };
+        return { identity: await resolveActiveIdentity(userId), progress: data.progress, merged: data.merged, savedRounds };
     }
     throw new Error('link failed: guest kept belonging to another account');
 }
