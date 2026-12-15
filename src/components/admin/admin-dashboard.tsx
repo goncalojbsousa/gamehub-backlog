@@ -9,13 +9,14 @@ import { SystemStats } from './system-stats';
 import { SecuritySettings } from './security-settings';
 import { AuditLogs } from './audit-logs';
 import { GrowthStats } from './growth-stats';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2 } from 'react-icons/fi';
+import { CurationPanel } from './curation-panel';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare } from 'react-icons/fi';
 
 /**
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
+type TabType = 'curation' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -29,7 +30,7 @@ export const AdminDashboard: React.FC = () => {
   const { t } = useLanguage();
 
   // State management for active tab and loading state
-  const [activeTab, setActiveTab] = useState<TabType>('users');
+  const [activeTab, setActiveTab] = useState<TabType>('curation');
   const [isLoading, setIsLoading] = useState(true);
 
   // Initialize dashboard on component mount
@@ -39,6 +40,8 @@ export const AdminDashboard: React.FC = () => {
 
   // Configuration for dashboard tabs
   const tabs = [
+    // E5: game review first - the daily job of an admin in phase 1.
+    { id: 'curation', name: t('adm.tabCuration'), icon: <FiCheckSquare /> },
     { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
     { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
     { id: 'reports', name: t('adm.tabReports'), icon: <FiFlag /> },
@@ -95,6 +98,7 @@ export const AdminDashboard: React.FC = () => {
         {activeTab === 'reviews' && <ReviewManagement />}
         {activeTab === 'reports' && <ReportManagement />}
         {activeTab === 'stats' && <SystemStats />}
+        {activeTab === 'curation' && <CurationPanel />}
         {activeTab === 'growth' && <GrowthStats />}
         {activeTab === 'security' && <SecuritySettings />}
         {activeTab === 'audit' && <AuditLogs />}

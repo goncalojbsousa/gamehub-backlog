@@ -2601,6 +2601,60 @@ const vi = {
         "Minh bạch, không câu người dùng bằng tiền",
     "about.reason10Text":
         "Công thức tuyển chọn công khai; không thưởng tiền cho giới thiệu, không số người dùng ảo.",
+    "adm.tabCuration":
+        "Duyệt game",
+    "cur.shelf.FEATURED":
+        "Nổi bật",
+    "cur.shelf.SHELF":
+        "Trên kệ",
+    "cur.shelf.TRIAL":
+        "Đang thử",
+    "cur.shelf.HIDDEN":
+        "Tạm ẩn",
+    "cur.shelf.REMOVED":
+        "Đã gỡ",
+    "cur.all":
+        "Tất cả",
+    "cur.search":
+        "Tìm theo tên game…",
+    "cur.snapshot":
+        "Điểm Q tính ngày {date}",
+    "cur.loadError":
+        "Không tải được danh sách.",
+    "cur.empty":
+        "Không có game nào khớp.",
+    "cur.page":
+        "Trang {page}/{pages}",
+    "cur.prev":
+        "Trước",
+    "cur.next":
+        "Sau",
+    "cur.sessions":
+        "{n} lượt tải / 28 ngày",
+    "cur.colShelf":
+        "Kệ",
+    "cur.colAge":
+        "Độ tuổi",
+    "cur.ageAll":
+        "Mọi lứa tuổi",
+    "cur.colSkill1":
+        "Kỹ năng chính",
+    "cur.colSkill2":
+        "Kỹ năng phụ",
+    "cur.noSkill":
+        "Không có",
+    "cur.colPanel":
+        "Điểm hội đồng P (0–100)",
+    "cur.reason":
+        "Lý do (lưu cho đội quản trị)",
+    "cur.save":
+        "Lưu",
+    "cur.saved":
+        "Đã lưu",
+    "cur.error":
+        "Không lưu được",
+    "cur.reasonRequired":
+        "Cần ghi lý do khi ẩn hoặc gỡ game",
 };
 
 const en: Catalogue = {
@@ -5142,6 +5196,60 @@ const en: Catalogue = {
         "Transparent, no cash for clicks",
     "about.reason10Text":
         "The curation formula is public; no cash rewards for referrals, no inflated user numbers.",
+    "adm.tabCuration":
+        "Game review",
+    "cur.shelf.FEATURED":
+        "Featured",
+    "cur.shelf.SHELF":
+        "On shelf",
+    "cur.shelf.TRIAL":
+        "Trial",
+    "cur.shelf.HIDDEN":
+        "Hidden",
+    "cur.shelf.REMOVED":
+        "Removed",
+    "cur.all":
+        "All",
+    "cur.search":
+        "Search by game name…",
+    "cur.snapshot":
+        "Q computed on {date}",
+    "cur.loadError":
+        "Couldn't load the list.",
+    "cur.empty":
+        "No games match.",
+    "cur.page":
+        "Page {page}/{pages}",
+    "cur.prev":
+        "Previous",
+    "cur.next":
+        "Next",
+    "cur.sessions":
+        "{n} loads / 28 days",
+    "cur.colShelf":
+        "Shelf",
+    "cur.colAge":
+        "Age",
+    "cur.ageAll":
+        "All ages",
+    "cur.colSkill1":
+        "Main skill",
+    "cur.colSkill2":
+        "Second skill",
+    "cur.noSkill":
+        "None",
+    "cur.colPanel":
+        "Panel score P (0–100)",
+    "cur.reason":
+        "Reason (kept for the admin team)",
+    "cur.save":
+        "Save",
+    "cur.saved":
+        "Saved",
+    "cur.error":
+        "Couldn't save",
+    "cur.reasonRequired":
+        "A reason is needed to hide or remove a game",
 };
 
 const zh: Catalogue = {
@@ -7683,6 +7791,60 @@ const zh: Catalogue = {
         "透明，不用现金诱导",
     "about.reason10Text":
         "精选公式公开；邀请不发现金，用户数不注水。",
+    "adm.tabCuration":
+        "游戏审核",
+    "cur.shelf.FEATURED":
+        "精选",
+    "cur.shelf.SHELF":
+        "已上架",
+    "cur.shelf.TRIAL":
+        "试运行",
+    "cur.shelf.HIDDEN":
+        "已隐藏",
+    "cur.shelf.REMOVED":
+        "已移除",
+    "cur.all":
+        "全部",
+    "cur.search":
+        "按游戏名搜索…",
+    "cur.snapshot":
+        "Q 计算于 {date}",
+    "cur.loadError":
+        "无法加载列表。",
+    "cur.empty":
+        "没有匹配的游戏。",
+    "cur.page":
+        "第 {page}/{pages} 页",
+    "cur.prev":
+        "上一页",
+    "cur.next":
+        "下一页",
+    "cur.sessions":
+        "{n} 次加载 / 28 天",
+    "cur.colShelf":
+        "货架",
+    "cur.colAge":
+        "年龄",
+    "cur.ageAll":
+        "所有年龄",
+    "cur.colSkill1":
+        "主要技能",
+    "cur.colSkill2":
+        "次要技能",
+    "cur.noSkill":
+        "无",
+    "cur.colPanel":
+        "评审分 P (0–100)",
+    "cur.reason":
+        "原因（供管理团队记录）",
+    "cur.save":
+        "保存",
+    "cur.saved":
+        "已保存",
+    "cur.error":
+        "保存失败",
+    "cur.reasonRequired":
+        "隐藏或移除游戏需要填写原因",
 };
 
 const es: Catalogue = {
@@ -10224,6 +10386,60 @@ const es: Catalogue = {
         "Transparente, sin pagar por clics",
     "about.reason10Text":
         "La fórmula de selección es pública; sin premios en dinero por invitar ni cifras infladas.",
+    "adm.tabCuration":
+        "Revisión de juegos",
+    "cur.shelf.FEATURED":
+        "Destacado",
+    "cur.shelf.SHELF":
+        "En estantería",
+    "cur.shelf.TRIAL":
+        "En prueba",
+    "cur.shelf.HIDDEN":
+        "Oculto",
+    "cur.shelf.REMOVED":
+        "Retirado",
+    "cur.all":
+        "Todos",
+    "cur.search":
+        "Buscar por nombre…",
+    "cur.snapshot":
+        "Q calculado el {date}",
+    "cur.loadError":
+        "No se pudo cargar la lista.",
+    "cur.empty":
+        "Ningún juego coincide.",
+    "cur.page":
+        "Página {page}/{pages}",
+    "cur.prev":
+        "Anterior",
+    "cur.next":
+        "Siguiente",
+    "cur.sessions":
+        "{n} cargas / 28 días",
+    "cur.colShelf":
+        "Estantería",
+    "cur.colAge":
+        "Edad",
+    "cur.ageAll":
+        "Todas las edades",
+    "cur.colSkill1":
+        "Habilidad principal",
+    "cur.colSkill2":
+        "Habilidad secundaria",
+    "cur.noSkill":
+        "Ninguna",
+    "cur.colPanel":
+        "Puntuación del panel P (0–100)",
+    "cur.reason":
+        "Motivo (para el equipo de administración)",
+    "cur.save":
+        "Guardar",
+    "cur.saved":
+        "Guardado",
+    "cur.error":
+        "No se pudo guardar",
+    "cur.reasonRequired":
+        "Hace falta un motivo para ocultar o retirar un juego",
 };
 
 const hi: Catalogue = {
@@ -12765,6 +12981,60 @@ const hi: Catalogue = {
         "पारदर्शी, क्लिक के बदले पैसा नहीं",
     "about.reason10Text":
         "चयन का फ़ॉर्मूला सार्वजनिक है; रेफ़रल पर नकद इनाम नहीं, बढ़ा-चढ़ाकर यूज़र संख्या नहीं।",
+    "adm.tabCuration":
+        "गेम समीक्षा",
+    "cur.shelf.FEATURED":
+        "फ़ीचर्ड",
+    "cur.shelf.SHELF":
+        "शेल्फ़ पर",
+    "cur.shelf.TRIAL":
+        "ट्रायल",
+    "cur.shelf.HIDDEN":
+        "छिपा",
+    "cur.shelf.REMOVED":
+        "हटाया गया",
+    "cur.all":
+        "सभी",
+    "cur.search":
+        "गेम के नाम से खोजें…",
+    "cur.snapshot":
+        "Q की गणना {date} को",
+    "cur.loadError":
+        "सूची लोड नहीं हो सकी।",
+    "cur.empty":
+        "कोई गेम मेल नहीं खाता।",
+    "cur.page":
+        "पेज {page}/{pages}",
+    "cur.prev":
+        "पिछला",
+    "cur.next":
+        "अगला",
+    "cur.sessions":
+        "{n} लोड / 28 दिन",
+    "cur.colShelf":
+        "शेल्फ़",
+    "cur.colAge":
+        "आयु",
+    "cur.ageAll":
+        "सभी आयु",
+    "cur.colSkill1":
+        "मुख्य कौशल",
+    "cur.colSkill2":
+        "दूसरा कौशल",
+    "cur.noSkill":
+        "कोई नहीं",
+    "cur.colPanel":
+        "पैनल स्कोर P (0–100)",
+    "cur.reason":
+        "कारण (एडमिन टीम के लिए)",
+    "cur.save":
+        "सेव करें",
+    "cur.saved":
+        "सेव हो गया",
+    "cur.error":
+        "सेव नहीं हुआ",
+    "cur.reasonRequired":
+        "गेम छिपाने या हटाने के लिए कारण ज़रूरी है",
 };
 
 const ar: Catalogue = {
@@ -15306,6 +15576,60 @@ const ar: Catalogue = {
         "شفافية بلا مكافآت مالية",
     "about.reason10Text":
         "معادلة الاختيار معلنة؛ لا مكافآت نقدية للإحالة ولا أرقام مستخدمين مضخّمة.",
+    "adm.tabCuration":
+        "مراجعة الألعاب",
+    "cur.shelf.FEATURED":
+        "مميّز",
+    "cur.shelf.SHELF":
+        "على الرف",
+    "cur.shelf.TRIAL":
+        "تجريبي",
+    "cur.shelf.HIDDEN":
+        "مخفي",
+    "cur.shelf.REMOVED":
+        "مُزال",
+    "cur.all":
+        "الكل",
+    "cur.search":
+        "ابحث باسم اللعبة…",
+    "cur.snapshot":
+        "حُسب Q في {date}",
+    "cur.loadError":
+        "تعذّر تحميل القائمة.",
+    "cur.empty":
+        "لا توجد ألعاب مطابقة.",
+    "cur.page":
+        "الصفحة {page}/{pages}",
+    "cur.prev":
+        "السابق",
+    "cur.next":
+        "التالي",
+    "cur.sessions":
+        "{n} تحميل / 28 يومًا",
+    "cur.colShelf":
+        "الرف",
+    "cur.colAge":
+        "العمر",
+    "cur.ageAll":
+        "كل الأعمار",
+    "cur.colSkill1":
+        "المهارة الرئيسية",
+    "cur.colSkill2":
+        "المهارة الثانوية",
+    "cur.noSkill":
+        "لا شيء",
+    "cur.colPanel":
+        "درجة اللجنة P (0–100)",
+    "cur.reason":
+        "السبب (لفريق الإدارة)",
+    "cur.save":
+        "حفظ",
+    "cur.saved":
+        "تم الحفظ",
+    "cur.error":
+        "تعذّر الحفظ",
+    "cur.reasonRequired":
+        "يلزم ذكر سبب لإخفاء لعبة أو إزالتها",
 };
 
 const fr: Catalogue = {
@@ -17847,6 +18171,60 @@ const fr: Catalogue = {
         "Transparent, pas d'argent contre des clics",
     "about.reason10Text":
         "La formule de sélection est publique ; pas de prime en argent au parrainage, pas de chiffres gonflés.",
+    "adm.tabCuration":
+        "Revue des jeux",
+    "cur.shelf.FEATURED":
+        "À la une",
+    "cur.shelf.SHELF":
+        "En rayon",
+    "cur.shelf.TRIAL":
+        "À l'essai",
+    "cur.shelf.HIDDEN":
+        "Masqué",
+    "cur.shelf.REMOVED":
+        "Retiré",
+    "cur.all":
+        "Tous",
+    "cur.search":
+        "Rechercher un jeu…",
+    "cur.snapshot":
+        "Q calculé le {date}",
+    "cur.loadError":
+        "Impossible de charger la liste.",
+    "cur.empty":
+        "Aucun jeu ne correspond.",
+    "cur.page":
+        "Page {page}/{pages}",
+    "cur.prev":
+        "Précédent",
+    "cur.next":
+        "Suivant",
+    "cur.sessions":
+        "{n} chargements / 28 j",
+    "cur.colShelf":
+        "Rayon",
+    "cur.colAge":
+        "Âge",
+    "cur.ageAll":
+        "Tout âge",
+    "cur.colSkill1":
+        "Compétence principale",
+    "cur.colSkill2":
+        "Compétence secondaire",
+    "cur.noSkill":
+        "Aucune",
+    "cur.colPanel":
+        "Note du jury P (0–100)",
+    "cur.reason":
+        "Motif (pour l'équipe d'administration)",
+    "cur.save":
+        "Enregistrer",
+    "cur.saved":
+        "Enregistré",
+    "cur.error":
+        "Échec de l'enregistrement",
+    "cur.reasonRequired":
+        "Un motif est requis pour masquer ou retirer un jeu",
 };
 
 const pt: Catalogue = {
@@ -20388,6 +20766,60 @@ const pt: Catalogue = {
         "Transparente, sem dinheiro por cliques",
     "about.reason10Text":
         "A fórmula de seleção é pública; sem prêmio em dinheiro por indicação, sem números inflados.",
+    "adm.tabCuration":
+        "Revisão de jogos",
+    "cur.shelf.FEATURED":
+        "Destaque",
+    "cur.shelf.SHELF":
+        "Na vitrine",
+    "cur.shelf.TRIAL":
+        "Em teste",
+    "cur.shelf.HIDDEN":
+        "Oculto",
+    "cur.shelf.REMOVED":
+        "Removido",
+    "cur.all":
+        "Todos",
+    "cur.search":
+        "Buscar pelo nome…",
+    "cur.snapshot":
+        "Q calculado em {date}",
+    "cur.loadError":
+        "Não foi possível carregar a lista.",
+    "cur.empty":
+        "Nenhum jogo corresponde.",
+    "cur.page":
+        "Página {page}/{pages}",
+    "cur.prev":
+        "Anterior",
+    "cur.next":
+        "Próxima",
+    "cur.sessions":
+        "{n} carregamentos / 28 dias",
+    "cur.colShelf":
+        "Vitrine",
+    "cur.colAge":
+        "Idade",
+    "cur.ageAll":
+        "Todas as idades",
+    "cur.colSkill1":
+        "Habilidade principal",
+    "cur.colSkill2":
+        "Habilidade secundária",
+    "cur.noSkill":
+        "Nenhuma",
+    "cur.colPanel":
+        "Nota do painel P (0–100)",
+    "cur.reason":
+        "Motivo (para a equipe de administração)",
+    "cur.save":
+        "Salvar",
+    "cur.saved":
+        "Salvo",
+    "cur.error":
+        "Não foi possível salvar",
+    "cur.reasonRequired":
+        "É preciso um motivo para ocultar ou remover um jogo",
 };
 
 const ru: Catalogue = {
@@ -22929,6 +23361,60 @@ const ru: Catalogue = {
         "Прозрачно, без денег за клики",
     "about.reason10Text":
         "Формула отбора открыта; никаких денежных бонусов за приглашения и накрученных цифр.",
+    "adm.tabCuration":
+        "Отбор игр",
+    "cur.shelf.FEATURED":
+        "Избранное",
+    "cur.shelf.SHELF":
+        "На витрине",
+    "cur.shelf.TRIAL":
+        "На пробе",
+    "cur.shelf.HIDDEN":
+        "Скрыто",
+    "cur.shelf.REMOVED":
+        "Удалено",
+    "cur.all":
+        "Все",
+    "cur.search":
+        "Поиск по названию…",
+    "cur.snapshot":
+        "Q рассчитан {date}",
+    "cur.loadError":
+        "Не удалось загрузить список.",
+    "cur.empty":
+        "Нет подходящих игр.",
+    "cur.page":
+        "Страница {page}/{pages}",
+    "cur.prev":
+        "Назад",
+    "cur.next":
+        "Далее",
+    "cur.sessions":
+        "{n} загрузок / 28 дн.",
+    "cur.colShelf":
+        "Витрина",
+    "cur.colAge":
+        "Возраст",
+    "cur.ageAll":
+        "Для всех",
+    "cur.colSkill1":
+        "Основной навык",
+    "cur.colSkill2":
+        "Доп. навык",
+    "cur.noSkill":
+        "Нет",
+    "cur.colPanel":
+        "Оценка жюри P (0–100)",
+    "cur.reason":
+        "Причина (для команды модераторов)",
+    "cur.save":
+        "Сохранить",
+    "cur.saved":
+        "Сохранено",
+    "cur.error":
+        "Не удалось сохранить",
+    "cur.reasonRequired":
+        "Чтобы скрыть или удалить игру, укажите причину",
 };
 
 const ja: Catalogue = {
@@ -25470,6 +25956,60 @@ const ja: Catalogue = {
         "透明性、現金で釣らない",
     "about.reason10Text":
         "厳選の計算式は公開。紹介で現金を配らず、ユーザー数を水増ししない。",
+    "adm.tabCuration":
+        "ゲーム審査",
+    "cur.shelf.FEATURED":
+        "注目",
+    "cur.shelf.SHELF":
+        "棚に掲載",
+    "cur.shelf.TRIAL":
+        "お試し",
+    "cur.shelf.HIDDEN":
+        "非表示",
+    "cur.shelf.REMOVED":
+        "削除済み",
+    "cur.all":
+        "すべて",
+    "cur.search":
+        "ゲーム名で検索…",
+    "cur.snapshot":
+        "Q算出日 {date}",
+    "cur.loadError":
+        "一覧を読み込めませんでした。",
+    "cur.empty":
+        "該当するゲームはありません。",
+    "cur.page":
+        "{page}/{pages} ページ",
+    "cur.prev":
+        "前へ",
+    "cur.next":
+        "次へ",
+    "cur.sessions":
+        "{n} 回読み込み / 28日",
+    "cur.colShelf":
+        "棚",
+    "cur.colAge":
+        "年齢",
+    "cur.ageAll":
+        "全年齢",
+    "cur.colSkill1":
+        "主スキル",
+    "cur.colSkill2":
+        "副スキル",
+    "cur.noSkill":
+        "なし",
+    "cur.colPanel":
+        "審査スコア P (0–100)",
+    "cur.reason":
+        "理由（管理チーム用の記録）",
+    "cur.save":
+        "保存",
+    "cur.saved":
+        "保存しました",
+    "cur.error":
+        "保存できませんでした",
+    "cur.reasonRequired":
+        "非表示・削除には理由が必要です",
 };
 
 const ko: Catalogue = {
@@ -28011,6 +28551,60 @@ const ko: Catalogue = {
         "투명함, 돈으로 유인하지 않음",
     "about.reason10Text":
         "선정 공식은 공개돼요. 추천 현금 보상도, 부풀린 사용자 수도 없어요.",
+    "adm.tabCuration":
+        "게임 심사",
+    "cur.shelf.FEATURED":
+        "추천",
+    "cur.shelf.SHELF":
+        "진열 중",
+    "cur.shelf.TRIAL":
+        "시험 중",
+    "cur.shelf.HIDDEN":
+        "숨김",
+    "cur.shelf.REMOVED":
+        "삭제됨",
+    "cur.all":
+        "전체",
+    "cur.search":
+        "게임 이름으로 검색…",
+    "cur.snapshot":
+        "Q 계산일 {date}",
+    "cur.loadError":
+        "목록을 불러오지 못했어요.",
+    "cur.empty":
+        "일치하는 게임이 없어요.",
+    "cur.page":
+        "{page}/{pages} 페이지",
+    "cur.prev":
+        "이전",
+    "cur.next":
+        "다음",
+    "cur.sessions":
+        "{n}회 로딩 / 28일",
+    "cur.colShelf":
+        "진열",
+    "cur.colAge":
+        "연령",
+    "cur.ageAll":
+        "전체 이용가",
+    "cur.colSkill1":
+        "주 기술",
+    "cur.colSkill2":
+        "보조 기술",
+    "cur.noSkill":
+        "없음",
+    "cur.colPanel":
+        "심사 점수 P (0–100)",
+    "cur.reason":
+        "사유 (관리팀 기록용)",
+    "cur.save":
+        "저장",
+    "cur.saved":
+        "저장됨",
+    "cur.error":
+        "저장하지 못했어요",
+    "cur.reasonRequired":
+        "숨기거나 삭제하려면 사유가 필요해요",
 };
 
 const it: Catalogue = {
@@ -30552,6 +31146,60 @@ const it: Catalogue = {
         "Trasparente, niente soldi per i clic",
     "about.reason10Text":
         "La formula di selezione è pubblica; niente premi in denaro per gli inviti, niente numeri gonfiati.",
+    "adm.tabCuration":
+        "Revisione giochi",
+    "cur.shelf.FEATURED":
+        "In evidenza",
+    "cur.shelf.SHELF":
+        "In scaffale",
+    "cur.shelf.TRIAL":
+        "In prova",
+    "cur.shelf.HIDDEN":
+        "Nascosto",
+    "cur.shelf.REMOVED":
+        "Rimosso",
+    "cur.all":
+        "Tutti",
+    "cur.search":
+        "Cerca per nome…",
+    "cur.snapshot":
+        "Q calcolato il {date}",
+    "cur.loadError":
+        "Impossibile caricare l'elenco.",
+    "cur.empty":
+        "Nessun gioco corrisponde.",
+    "cur.page":
+        "Pagina {page}/{pages}",
+    "cur.prev":
+        "Precedente",
+    "cur.next":
+        "Successivo",
+    "cur.sessions":
+        "{n} caricamenti / 28 giorni",
+    "cur.colShelf":
+        "Scaffale",
+    "cur.colAge":
+        "Età",
+    "cur.ageAll":
+        "Tutte le età",
+    "cur.colSkill1":
+        "Abilità principale",
+    "cur.colSkill2":
+        "Abilità secondaria",
+    "cur.noSkill":
+        "Nessuna",
+    "cur.colPanel":
+        "Punteggio giuria P (0–100)",
+    "cur.reason":
+        "Motivo (per il team di amministrazione)",
+    "cur.save":
+        "Salva",
+    "cur.saved":
+        "Salvato",
+    "cur.error":
+        "Salvataggio non riuscito",
+    "cur.reasonRequired":
+        "Serve un motivo per nascondere o rimuovere un gioco",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

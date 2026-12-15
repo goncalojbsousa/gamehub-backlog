@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { CURATION_TAG } from './tags';
 import { prisma } from '@/src/lib/prisma';
 import { vnDay } from '@/src/lib/player/ids';
 import { assembleShelves, catalogueShelves, withGames, type HomeShelves } from './home';
@@ -41,7 +42,7 @@ async function build(ageLimit: string): Promise<HomeShelves> {
 
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
 // The key outlives deployments in the data cache: bump it when the shelf logic changes.
-export const homeShelves = unstable_cache(build, ['home-shelves-v2'], { revalidate: SHELVES_TTL_S });
+export const homeShelves = unstable_cache(build, ['home-shelves-v2'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG] });
 
 /** A5 · Signals for the category doors (Q, P, rounds this week, hidden), cached 10 minutes. */
 export const categorySignals = unstable_cache(
@@ -69,7 +70,7 @@ export const categorySignals = unstable_cache(
         }
     },
     ['category-signals-v1'],
-    { revalidate: SHELVES_TTL_S }
+    { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG] }
 );
 
 /**
