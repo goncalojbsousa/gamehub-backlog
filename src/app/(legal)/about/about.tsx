@@ -3,8 +3,11 @@
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Logo } from "@/src/components/svg/logo";
-import { IntroFeatures, IntroCallToAction, emphasis } from "@/src/components/introduction-section";
 import { useLanguage } from "@/src/context/languageContext";
+import type { TranslationKey } from "@/src/constants/translations";
+import Link from "next/link";
+
+const REASONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 /**
  * AboutPage component - Displays information about the Game9K platform
@@ -58,27 +61,14 @@ export const AboutPage: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Moved from the homepage: the original introduction text, the
-                    six feature cards and the statistics panel. The homepage is
-                    now a game-first arcade lobby, so the explainer lives here. */}
-                <div className="container mx-auto px-4 lg:px-8 pt-8">
-                    <div className="max-w-4xl mx-auto text-center">
-                        <p className="text-xl lg:text-2xl text-color_text_sec mb-8 leading-relaxed">
-                            {emphasis(t('intro.subtitle')).map((run, index) =>
-                                run.bold ? (
-                                    <strong key={index} className="font-semibold text-color_text">
-                                        {run.text}
-                                    </strong>
-                                ) : (
-                                    <span key={index}>{run.text}</span>
-                                )
-                            )}
-                        </p>
-                        <IntroCallToAction />
-                    </div>
-                    <div className="max-w-5xl mx-auto mt-12">
-                        <IntroFeatures />
-                    </div>
+                {/* F3: the old "to-do list" introduction is gone; one way in. */}
+                <div className="container mx-auto px-4 lg:px-8 pt-4 text-center">
+                    <Link
+                        href="/play"
+                        className="inline-flex items-center justify-center rounded-lg bg-color_reverse_sec px-8 py-3 text-lg font-semibold text-color_main transition hover:bg-color_reverse"
+                    >
+                        {t('play.nav')}
+                    </Link>
                 </div>
 
                 {/* Content Sections - Main information blocks */}
@@ -98,52 +88,22 @@ export const AboutPage: React.FC = () => {
                             </div>
                         </div>
 
-                        {/* Community Section - Social aspects and user interaction */}
+                        {/* F3: ten reasons, each one something the product already does. */}
                         <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.6s' }}>
-                            <h2 className="text-3xl font-bold text-color_text mb-6">{t('about.communityTitle')}</h2>
-                            <div className="space-y-4 text-color_text">
-                                <p className="text-lg leading-relaxed">
-                                    {t('about.communityP1')}
-                                </p>
-                                <p className="leading-relaxed">
-                                    {t('about.communityP2')}
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Features Section - Platform capabilities overview */}
-                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.8s' }}>
-                            <h2 className="text-3xl font-bold text-color_text mb-6">{t('about.offerTitle')}</h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {/* Game Management feature */}
-                                <div className="space-y-3">
-                                    <h3 className="text-xl font-semibold text-color_text">{t('about.offer1Title')}</h3>
-                                    <p className="text-color_text_sec leading-relaxed">
-                                        {t('about.offer1Text')}
-                                    </p>
-                                </div>
-                                {/* Discovery feature */}
-                                <div className="space-y-3">
-                                    <h3 className="text-xl font-semibold text-color_text">{t('about.offer2Title')}</h3>
-                                    <p className="text-color_text_sec leading-relaxed">
-                                        {t('about.offer2Text')}
-                                    </p>
-                                </div>
-                                {/* Community feature */}
-                                <div className="space-y-3">
-                                    <h3 className="text-xl font-semibold text-color_text">{t('about.offer3Title')}</h3>
-                                    <p className="text-color_text_sec leading-relaxed">
-                                        {t('about.offer3Text')}
-                                    </p>
-                                </div>
-                                {/* Cross-platform feature */}
-                                <div className="space-y-3">
-                                    <h3 className="text-xl font-semibold text-color_text">{t('about.offer4Title')}</h3>
-                                    <p className="text-color_text_sec leading-relaxed">
-                                        {t('about.offer4Text')}
-                                    </p>
-                                </div>
-                            </div>
+                            <h2 className="text-3xl font-bold text-color_text mb-6">{t('about.reasonsTitle')}</h2>
+                            <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {REASONS.map((n) => (
+                                    <li key={n} className="flex gap-4">
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-color_reverse_sec font-bold text-color_main">
+                                            {n}
+                                        </span>
+                                        <div>
+                                            <h3 className="text-lg font-semibold text-color_text">{t(`about.reason${n}Title` as TranslationKey)}</h3>
+                                            <p className="mt-1 text-color_text_sec leading-relaxed">{t(`about.reason${n}Text` as TranslationKey)}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ol>
                         </div>
 
                         {/* Future Section - Development roadmap and vision */}
@@ -154,7 +114,8 @@ export const AboutPage: React.FC = () => {
                                     {t('about.futureP1')}
                                 </p>
                                 <p className="leading-relaxed">
-                                    {t('about.futureP2')}
+                                    {t('about.futureP2')}{' '}
+                                    <Link href="/roadmap" className="font-medium underline underline-offset-2">/roadmap</Link>
                                 </p>
                             </div>
                         </div>

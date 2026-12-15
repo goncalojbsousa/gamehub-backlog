@@ -1,0 +1,106 @@
+/**
+ * F3 · Vietnamese privacy policy, a DRAFT awaiting legal review. It describes
+ * what the code does today (anonymous player id, IndexedDB, play events, D3
+ * birth year); keep it in step when data handling changes.
+ */
+import { LegalDraftNotice } from './legal-draft-notice';
+
+const H2 = ({ children }: { children: React.ReactNode }) => (
+    <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">{children}</h2>
+);
+const UL = ({ children }: { children: React.ReactNode }) => <ul className="list-disc list-inside space-y-2 ml-4">{children}</ul>;
+
+const PrivacyVi = () => (
+    <div className="prose prose-lg max-w-none">
+        <h1 className="text-4xl font-bold mb-8 text-color_text">Chính sách quyền riêng tư</h1>
+        <LegalDraftNotice />
+        <div className="space-y-6 text-color_text">
+            <p className="text-lg leading-relaxed">
+                Chính sách này giải thích Game9K (game9k.com) thu thập những thông tin gì khi bạn chơi, dùng chúng vào việc gì, và bạn có những quyền gì với
+                dữ liệu của mình.
+            </p>
+
+            <H2>1. Khi bạn chơi mà chưa đăng nhập</H2>
+            <p className="leading-relaxed">
+                Bạn không cần tài khoản để chơi. Lần đầu mở Game9K, trình duyệt của bạn tạo một mã người chơi ngẫu nhiên. Mã này không chứa tên, email hay số
+                điện thoại. Tiến trình (kỷ lục, XP, chuỗi ngày, lộ trình) được lưu trên chính thiết bị của bạn, trong bộ nhớ của trình duyệt.
+            </p>
+            <p className="leading-relaxed">
+                Để giữ tiến trình khi bạn đổi máy và để tính thử thách hằng ngày, Game9K gửi lên máy chủ các sự kiện chơi gắn với mã ngẫu nhiên đó: game nào, bắt
+                đầu và kết thúc lượt, điểm số, thời gian chơi và thời gian tải game.
+            </p>
+
+            <H2>2. Khi bạn đăng nhập</H2>
+            <p className="leading-relaxed">Bạn đăng nhập bằng Zalo hoặc Google (và một số dịch vụ khác nếu được bật). Chúng tôi nhận và lưu:</p>
+            <UL>
+                <li>tên hiển thị và ảnh đại diện từ dịch vụ đăng nhập; email nếu dịch vụ đó cung cấp;</li>
+                <li>tên người dùng bạn chọn;</li>
+                <li>năm sinh bạn khai sau lần đăng nhập đầu (chỉ năm, không hỏi ngày tháng), dùng để áp giới hạn giờ chơi cho người dưới 18 tuổi;</li>
+                <li>tiến trình chơi trên thiết bị được gộp vào tài khoản của bạn.</li>
+            </UL>
+
+            <H2>3. Những gì bạn tự tạo ra</H2>
+            <UL>
+                <li>Đánh giá, số sao và trạng thái game (đang chơi, đã chơi…).</li>
+                <li>Link chia sẻ và link thách đấu: chứa tên game và điểm số; link thách đấu hết hạn sau 7 ngày.</li>
+                <li>Nhóm bạn: thành viên trong nhóm thấy điểm và chuỗi ngày của nhau, không có tin nhắn.</li>
+                <li>Báo cáo vi phạm bạn gửi cho chúng tôi.</li>
+            </UL>
+
+            <H2>4. Dữ liệu kỹ thuật</H2>
+            <p className="leading-relaxed">
+                Chúng tôi ghi địa chỉ IP để chống lạm dụng (giới hạn số lần gọi). Chúng tôi đếm các bước như bấm link chia sẻ, mở trang, bắt đầu chơi, để biết tính
+                năng nào thật sự được dùng. Những số liệu này gắn với mã người chơi ngẫu nhiên, không dùng để quảng cáo nhắm mục tiêu.
+            </p>
+
+            <H2>5. Cookie và bộ nhớ trình duyệt</H2>
+            <p className="leading-relaxed">
+                Cookie dùng để giữ phiên đăng nhập và nhớ ngôn ngữ bạn chọn. Bộ nhớ trình duyệt (IndexedDB) dùng để lưu tiến trình như mục 1. Game9K không dùng
+                cookie quảng cáo của bên thứ ba.
+            </p>
+
+            <H2>6. Người dưới 18 tuổi</H2>
+            <UL>
+                <li>Tài khoản dưới 18 tuổi bị giới hạn 60 phút mỗi game và 180 phút mỗi ngày, tính trên mọi thiết bị (Nghị định 147/2024/NĐ-CP).</li>
+                <li>Hồ sơ và đánh giá của tài khoản dưới 18 tuổi luôn ở chế độ riêng tư với người ngoài nhóm bạn.</li>
+                <li>Ảnh tổng kết và link chia sẻ không có thời gian chơi hay tên thật.</li>
+            </UL>
+
+            <H2>7. Ai thấy được thông tin của bạn</H2>
+            <p className="leading-relaxed">
+                Hồ sơ mặc định ở chế độ riêng tư; bạn tự bật công khai trong Cài đặt. Hồ sơ công khai chỉ hiện cấp độ, huy hiệu, chuỗi ngày dài nhất và kỷ lục bạn
+                ghim, không hiện thời gian chơi. Đánh giá công khai hiện kèm tên người dùng của bạn, trừ khi bạn tắt.
+            </p>
+            <p className="leading-relaxed">
+                Chúng tôi không bán dữ liệu cá nhân. Dữ liệu được lưu tại nhà cung cấp cơ sở dữ liệu và máy chủ mà Game9K thuê; họ chỉ xử lý theo yêu cầu của chúng
+                tôi. Chúng tôi chỉ cung cấp dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu.
+            </p>
+
+            <H2>8. Game của bên thứ ba</H2>
+            <p className="leading-relaxed">
+                Game chạy trong khung nhúng từ nhà phát hành. Bên trong khung đó, nhà phát hành có thể có quảng cáo và chính sách dữ liệu riêng; Game9K không đọc
+                được dữ liệu của họ và họ không nhận được tài khoản Game9K của bạn.
+            </p>
+
+            <H2>9. Lưu giữ và xoá</H2>
+            <UL>
+                <li>Tiến trình khách không hoạt động 400 ngày, dưới 100 XP và chưa từng tạo link chia sẻ sẽ bị xoá khỏi máy chủ.</li>
+                <li>Bạn có thể yêu cầu xem, sửa, xoá hoặc nhận bản sao dữ liệu của mình bằng cách gửi email cho chúng tôi.</li>
+                <li>Đăng xuất trên một thiết bị sẽ xoá tiến trình đã lưu trên thiết bị đó.</li>
+            </UL>
+
+            <H2>10. Thay đổi chính sách</H2>
+            <p className="leading-relaxed">Khi chính sách thay đổi, chúng tôi cập nhật trang này và ngày ở cuối trang.</p>
+
+            <H2>11. Liên hệ</H2>
+            <p className="leading-relaxed">
+                <a href="mailto:admin@game9k.com" className="text-color_accent hover:underline font-medium">admin@game9k.com</a>
+            </p>
+        </div>
+        <div className="mt-12 pt-6 border-t border-border_detail">
+            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026.</p>
+        </div>
+    </div>
+);
+
+export default PrivacyVi;
