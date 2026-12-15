@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { buildGamePlan, looksLikeIntent, planHash } from '@/src/lib/gamePlan';
+import { planHash, type GamePlan } from '@/src/lib/gamePlanIntent';
 import {
     isDone,
     loadProgress,
@@ -17,6 +17,8 @@ interface GamePlanPanelProps {
     term: string;
     /** Optional one-line note the sharer appended (`&note=`) — design S9. */
     note?: string | null;
+    /** Built on the server by `/search` (it needs the catalogue). */
+    plan: GamePlan | null;
 }
 
 /**
@@ -28,13 +30,12 @@ interface GamePlanPanelProps {
  * without a reload, and nothing about a child's progress is ever sent
  * anywhere (commitments #2 and #5).
  */
-export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note }) => {
+export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }) => {
     const { t } = useLanguage();
     const [copied, setCopied] = useState(false);
     const [progress, setProgress] = useState<PlanProgress | null>(null);
     const rootRef = useRef<HTMLElement>(null);
 
-    const plan = useMemo(() => (looksLikeIntent(term) ? buildGamePlan(term) : null), [term]);
     const hash = useMemo(() => planHash(term), [term]);
 
     // Progress is device-local; SSR and the first client render both show the

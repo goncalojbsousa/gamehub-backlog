@@ -17,9 +17,11 @@ export interface BadgeStats {
     personalBests: number;
     /** Invitees of the player's links that reached QUALIFIED. */
     qualifiedReferrals: number;
+    /** C5: challenge days done in Giáng Sinh 2026; absent before the event starts. */
+    christmas2026Days?: number;
 }
 
-export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide';
+export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026';
 
 export interface DataBadge {
     id: DataBadgeId;
@@ -38,10 +40,12 @@ const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: k
     { id: 'persistent', tiers: [7, 30, 100], metric: 'longestStreak' },
     { id: 'recorder', tiers: [20], metric: 'personalBests' },
     { id: 'guide', tiers: [3], metric: 'qualifiedReferrals' },
+    // Seasonal (C5): listed only once the server sends its number.
+    { id: 'christmas2026', tiers: [10], metric: 'christmas2026Days' },
 ];
 
 export function computeDataBadges(stats: BadgeStats): DataBadge[] {
-    return DEFS.map(({ id, tiers, metric }) => {
+    return DEFS.filter(({ metric }) => stats[metric] !== undefined).map(({ id, tiers, metric }) => {
         const value = Math.max(0, stats[metric] ?? 0);
         const tier = tiers.filter((t) => value >= t).length;
         return {

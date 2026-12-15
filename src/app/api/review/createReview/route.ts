@@ -6,7 +6,8 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
-import { isPlayComboId, targetFrom, targetData } from '@/src/lib/gameTarget';
+import { targetFrom, targetData } from '@/src/lib/gameTarget';
+import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { recordEvent } from '@/src/lib/gamification/award';
 
 // Initialize Prisma client for database operations

@@ -11,15 +11,11 @@ interface PageProps {
 }
 
 /**
- * Every game page is known at build time: the catalogue is a static module, so
- * there is no reason to render these per request.
+ * Rendered per request: the root layout reads the session, so the page cannot
+ * be prerendered or ISR-cached (that 500s with DYNAMIC_SERVER_USAGE). The
+ * curation lookup behind hiddenSlugs() is cached on the server for 10 minutes.
  */
-/** Curation (A2) can take a game off the shelf at any time. */
-export const revalidate = 600;
-
-export function generateStaticParams() {
-    return playComboGames.map((game) => ({ id: game.id }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id } = await params;

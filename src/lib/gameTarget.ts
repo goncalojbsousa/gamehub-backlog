@@ -1,4 +1,3 @@
-import { getPlayComboGame } from '@/src/data/playcombo-games';
 
 /**
  * The one thing every tracking/review call needs to know: which catalogue the
@@ -14,21 +13,8 @@ export type GameTarget =
     | { source: 'IGDB'; gameId: number }
     | { source: 'PLAYCOMBO'; playComboId: string };
 
-/** Arcade ids come from the static catalogue, so they are slugs, not free text. */
-const PLAYCOMBO_ID_PATTERN = /^[a-z0-9]{4,64}$/;
-
-/**
- * True only for an id that exists in the shipped catalogue. This is the gate
- * that keeps arbitrary strings out of the database: without it, a client could
- * write a status row for a game the site cannot render.
- */
-export function isPlayComboId(value: unknown): value is string {
-    return (
-        typeof value === 'string' &&
-        PLAYCOMBO_ID_PATTERN.test(value) &&
-        Boolean(getPlayComboGame(value))
-    );
-}
+/** Arcade ids are catalogue slugs: lower-case letters, digits and hyphens. */
+export const PLAYCOMBO_ID_PATTERN = /^[a-z0-9][a-z0-9-]{3,63}$/;
 
 /** Reads a target out of query params or a JSON body. Returns null when absent. */
 export function targetFrom(input: {
@@ -42,7 +28,7 @@ export function targetFrom(input: {
      * it is wrong - and it is still a PLAYCOMBO target. Returning null here used
      * to make the caller fall through to `gameId` and quietly answer a question
      * about a *different* game, so the tag is preserved and let the caller reject
-     * it with `isPlayComboId`.
+     * it with `isPlayComboId` (`gameTargetServer.ts`).
      */
     if (playComboId !== undefined && playComboId !== null && playComboId !== '') {
         if (typeof playComboId !== 'string') return null;

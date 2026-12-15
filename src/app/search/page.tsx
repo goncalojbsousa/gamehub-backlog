@@ -1,5 +1,6 @@
 import { fetchGamesBySearchFilter } from "@/src/services/igdbServices/searchGamesFilters";
 import { searchArcadeGames, PAGE_ARCADE_LIMIT } from "@/src/lib/searchArcade";
+import { buildGamePlan, looksLikeIntent } from "@/src/lib/gamePlan";
 import { SearchPage } from "@/src/app/search/search";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
@@ -43,6 +44,8 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     // no network - it is computed before the IGDB call on purpose, so the fast
     // source is never queued behind the slow one.
     const arcadeGames = term ? searchArcadeGames(term, PAGE_ARCADE_LIMIT) : [];
+    // The plan is built here because it picks from the whole catalogue.
+    const plan = term && looksLikeIntent(term) ? buildGamePlan(term) : null;
 
     let games = [] as Game[];
 
@@ -55,6 +58,7 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
             note={params.note ?? null}
             games={games}
             arcadeGames={arcadeGames}
+            plan={plan}
             initialFilters={filters}
         />
     );

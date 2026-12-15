@@ -12,7 +12,7 @@
  * *finds* new games is a later pipeline, not a claim this page makes.
  */
 
-import { parseIntent } from './gamePlan';
+import { parseIntent } from './gamePlanIntent';
 
 export interface CurationCheck {
     id: 'profile' | 'axis' | 'image' | 'sandbox' | 'detail';

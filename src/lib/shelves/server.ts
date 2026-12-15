@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { vnDay } from '@/src/lib/player/ids';
-import { assembleShelves, catalogueShelves, type HomeShelves } from './home';
+import { assembleShelves, catalogueShelves, withGames, type HomeShelves } from './home';
 
 export const SHELVES_TTL_S = 600;
 
@@ -32,7 +32,7 @@ async function build(ageLimit: string): Promise<HomeShelves> {
         const s = await readSignals();
         if (s.rows.length === 0) return catalogueShelves(ageLimit);
         const now = new Date();
-        return { generatedAt: now.toISOString(), source: 'db', shelves: assembleShelves(s.rows, s, now, ageLimit) };
+        return withGames({ generatedAt: now.toISOString(), source: 'db', shelves: assembleShelves(s.rows, s, now, ageLimit) });
     } catch (error) {
         console.error('home shelves: database read failed, using the catalogue', error);
         return catalogueShelves(ageLimit);
@@ -41,7 +41,7 @@ async function build(ageLimit: string): Promise<HomeShelves> {
 
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
 // The key outlives deployments in the data cache: bump it when the shelf logic changes.
-export const homeShelves = unstable_cache(build, ['home-shelves-v1'], { revalidate: SHELVES_TTL_S });
+export const homeShelves = unstable_cache(build, ['home-shelves-v2'], { revalidate: SHELVES_TTL_S });
 
 /** A5 · Signals for the category doors (Q, P, rounds this week, hidden), cached 10 minutes. */
 export const categorySignals = unstable_cache(

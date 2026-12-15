@@ -15,8 +15,8 @@ import { useLanguage } from "@/src/context/languageContext";
 import { targetKey } from '@/src/lib/gameTarget';
 import Link from "next/link";
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
-import { groupArcadeByCategory } from '@/src/lib/searchArcade';
-import { looksLikeIntent } from '@/src/lib/gamePlan';
+import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
+import { looksLikeIntent, type GamePlan } from '@/src/lib/gamePlanIntent';
 import { GamePlanPanel } from '@/src/components/search/game-plan-panel';
 
 interface SearchPageProps {
@@ -26,6 +26,8 @@ interface SearchPageProps {
     games?: Game[];
     /** Instant-play hits, resolved on the server before the IGDB request runs. */
     arcadeGames?: PlayComboGame[];
+    /** Game Plan for an intent-like term, built on the server. */
+    plan?: GamePlan | null;
     initialFilters: {
         genres: string[];
         themes: string[];
@@ -35,7 +37,7 @@ interface SearchPageProps {
     };
 }
 
-export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games, arcadeGames = [], initialFilters }) => {
+export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games, arcadeGames = [], plan = null, initialFilters }) => {
     const [searchTerm, setSearchTerm] = useState(term || "");
     const [selectedFilters, setSelectedFilters] = useState(initialFilters);
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
@@ -227,7 +229,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                 the answer to a goal query, the shelves below are backups. */}
             {term && looksLikeIntent(term) && (
                 <div className="container mx-auto px-4 lg:px-8 pt-4">
-                    <GamePlanPanel term={term} note={note} />
+                    <GamePlanPanel term={term} note={note} plan={plan} />
                 </div>
             )}
 

@@ -1,6 +1,6 @@
 # Tiến độ Giai đoạn 1
 
-Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`, PR #76. Mỗi màn đã có test tự động và được chạy thử trên trình duyệt với dữ liệu mẫu.
+Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`; PR #76 đã gộp vào `main`. Mỗi màn đã có test tự động và được chạy thử trên trình duyệt với dữ liệu mẫu.
 
 ## Đã xong
 
@@ -22,8 +22,11 @@ Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`, PR #76. Mỗi
 | A2 (thẻ) | Nhãn Q hoặc “Đang thử” trên thẻ game, bấm mở “Vì sao game này lên kệ” | `a4f745a` |
 | D4 | Tắt nhắc thử thách bằng một chạm (banner, `/daily`, cài đặt) | `139a301` |
 | B1 | Ghim tối đa 3 kỷ lục; hồ sơ công khai hiện cấp độ, chuỗi dài nhất, số game, kỷ lục ghim | `6f6c737` |
+| A2 (gỡ) | Gỡ hẳn 43 game bài và cá cược | `5b33685` |
+| A2 (kho) | Nhập 1519 game mới đã lọc chất lượng, vào kệ “Mới lên kệ”; `/play` tải dần qua `/api/arcade` | `b98de2b` |
+| C5 | Sự kiện Giáng Sinh 2026 (18–31/12): lịch 14 thử thách, điểm sự kiện, bảng nhóm bạn, huy hiệu, banner trang chủ | (commit này) |
 
-Cả 30 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum.
+Cả 33 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum. `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
 
 ## Quyết định đã tự đưa ra (có thể đổi)
 
@@ -32,14 +35,15 @@ Cả 30 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp
 - **Q phiên bản 1:** D, T, M chưa có nguồn đo, tạm để 50, 80, 50 và ghi rõ “chưa đo” trong sheet.
 - **Ảnh tổng kết năm và link chia sẻ** không có thời gian chơi, không có điểm kỹ năng, chỉ có tên người dùng (không có tên thật), theo D3.
 - **Hồ sơ dưới 18 tuổi:** thành viên cùng nhóm bạn xem được, trừ khi người đó đã tạm dừng chia sẻ trong nhóm.
+- **Lọc kho game mới:** ngưỡng điểm nhà phát hành và danh sách chặn nằm trong `tools/catalog/score.mjs` và `select.mjs`. Game nào bị chê có thể đặt `REMOVED` trong `/playground`.
 - **Bảng dữ liệu gia đình cũ** vẫn nằm trong database (không xoá dữ liệu); chỉ bỏ code và API.
 
 ## Việc cần chủ dự án làm
 
 1. **Vercel:** thêm biến môi trường `CRON_SECRET` (chuỗi ngẫu nhiên dài). Thiếu biến này, job đêm luôn từ chối chạy.
 2. **Zalo:** tạo ứng dụng Zalo, rồi điền `AUTH_ZALO_ID` và `AUTH_ZALO_SECRET` trên Vercel. Callback: `https://<tên miền>/api/auth/callback/zalo`.
-3. **Luật sư:** trả lời về game Bài (Nghị định 147). Khi được phép, bỏ `cards` khỏi `ON_HOLD_CATEGORIES` trong `src/data/playcombo.ts` và đổi `shelf` về `SHELF`.
 
 ## Chưa làm
 
-- **C5 (Tết):** phụ thuộc ý kiến luật sư.
+- **C4** (phòng chơi chung): ngoài phạm vi Giai đoạn 1.
+- **Sự kiện tiếp theo (Tết 2027):** chưa chốt; khung `/events/[slug]` dùng lại được.

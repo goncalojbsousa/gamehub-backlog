@@ -9,6 +9,7 @@ import type { HomeShelves as HomeShelvesData } from "@/src/lib/shelves/home";
 import { GameSectionSkeleton } from "@/src/components/skeleton";
 import { useLanguage } from "@/src/context/languageContext";
 import { DailyCard } from "@/src/components/daily/daily-card";
+import { EventBanner } from "@/src/components/events/event-banner";
 
 interface HomePageProps {
   /**
@@ -75,6 +76,7 @@ export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
           {/* A1 need shelves, with "Chơi tiếp" and the B3 challenge card on
               top. The card renders nothing until /api/daily answers, so the
               shelves never wait on it. */}
+          <EventBanner />
           <div className="mb-8 sm:mb-16">
             <HomeShelves data={shelves} daily={<DailyCard compact />} />
           </div>

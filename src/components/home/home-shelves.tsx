@@ -15,15 +15,16 @@ import type { TranslationKey } from "@/src/constants/translations";
 import {
   PLAYCOMBO_CATEGORIES,
   categoryLabel,
+  isRemovedGame,
   type PlayComboGame,
 } from "@/src/data/playcombo";
-import { playComboGames } from "@/src/data/playcombo-games";
+import { fetchArcadeGames } from "@/src/lib/arcadeClient";
 import {
   CATEGORY_SKILLS,
   SHELF_SIZE,
   type HomeShelves as HomeShelvesData,
   type ShelfGame,
-} from "@/src/lib/shelves/home";
+} from "@/src/lib/shelves/shared";
 import {
   orderShelf,
   skillWeights,
@@ -33,9 +34,8 @@ import { vnDay } from "@/src/lib/player/ids";
 import { GameRail } from "./game-rail";
 
 const CONTINUE_SIZE = 12;
-const byId = new Map(playComboGames.map((g) => [g.id, g]));
 
-function resolve(list: ShelfGame[]): PlayComboGame[] {
+function resolve(byId: Map<string, PlayComboGame>, list: ShelfGame[]): PlayComboGame[] {
   return list
     .map((g) => byId.get(g.slug))
     .filter((g): g is PlayComboGame => Boolean(g));
@@ -53,6 +53,14 @@ export function HomeShelves({
   const identity = player?.identity ?? null;
   const [recent, setRecent] = useState<string[]>([]);
   const [weights, setWeights] = useState<SkillWeights | null>(null);
+  // Card data comes with the shelves; games played here but not on a shelf
+  // (Chơi tiếp) are fetched from /api/arcade.
+  const [extra, setExtra] = useState<Map<string, PlayComboGame>>(new Map());
+  const byId = useMemo(() => {
+    const map = new Map(data.games.map((g) => [g.id, g]));
+    for (const [id, g] of extra) if (!map.has(id)) map.set(id, g);
+    return map;
+  }, [data.games, extra]);
 
   useEffect(() => {
     if (!identity || identity.ephemeral) return;
@@ -65,12 +73,13 @@ export function HomeShelves({
         readAllGameStats(identity.playerId),
       ]);
       if (cancelled) return;
+      const catalog = new Map(data.games.map((g) => [g.id, g]));
       const skillsOf = new Map<string, string[]>();
       for (const shelf of data.shelves)
         for (const g of shelf.games) skillsOf.set(g.slug, g.skills);
       const played = stats.map((s) => {
         const fallback = CATEGORY_SKILLS[
-          byId.get(s.gameSlug)?.category ?? "puzzle"
+          catalog.get(s.gameSlug)?.category ?? "puzzle"
         ] ?? ["LOGIC", null];
         const skills =
           skillsOf.get(s.gameSlug) ??
@@ -78,6 +87,12 @@ export function HomeShelves({
         return { skills, rounds: Math.max(1, s.rounds) };
       });
       setRecent(ids);
+      const known = new Set(data.games.map((g) => g.id));
+      const missing = [...new Set([...ids, ...stats.map((s) => s.gameSlug)])].filter((id) => !known.has(id));
+      if (missing.length) {
+        const found = await fetchArcadeGames(missing);
+        if (!cancelled) setExtra(new Map([...found].filter(([, g]) => !isRemovedGame(g))));
+      }
       setWeights(skillWeights(played));
     })().catch(() => undefined);
     return () => {
@@ -90,7 +105,7 @@ export function HomeShelves({
     () =>
       data.shelves.map((shelf) => ({
         id: shelf.id,
-        games: resolve(
+        games: resolve(byId,
           weights
             ? orderShelf(
                 shelf.games,
@@ -101,7 +116,7 @@ export function HomeShelves({
             : shelf.games.slice(0, SHELF_SIZE),
         ),
       })),
-    [data, weights, seed],
+    [data, weights, seed, byId],
   );
   const continueGames = useMemo(
     () =>
@@ -109,7 +124,7 @@ export function HomeShelves({
         .map((id) => byId.get(id))
         .filter((g): g is PlayComboGame => Boolean(g))
         .slice(0, CONTINUE_SIZE),
-    [recent],
+    [recent, byId],
   );
 
   const track = (shelf: string) => (game: PlayComboGame, position: number) =>

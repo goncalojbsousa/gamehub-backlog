@@ -1,0 +1,266 @@
+'use client';
+
+/**
+ * C5 · Giáng Sinh 2026 page: today's challenge, the player's points and badge
+ * progress, the 14-day calendar, and one board per friend group.
+ */
+
+import Link from 'next/link';
+import { useEffect, useRef } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import type { TranslationKey } from '@/src/constants/translations';
+import { cardImageUrl } from '@/src/data/playcombo';
+import { CHRISTMAS_2026, daysUntilStart } from '@/src/lib/events/christmas2026';
+import { useEvent, type EventData } from '@/src/components/events/use-event';
+
+type T = ReturnType<typeof useLanguage>['t'];
+
+function ratio(c: NonNullable<EventData['todayChallenge']>): number {
+    const p = c.progress;
+    if (!p) return 0;
+    if (p.done) return 1;
+    const value = c.goal === 'ROUNDS' ? p.rounds : c.goal === 'PLAY_MINUTES' ? p.playMs / 60_000 : (p.bestScore ?? 0);
+    return Math.max(0, Math.min(1, value / Math.max(1, c.target)));
+}
+
+export function EventView({ slug }: { slug: string }) {
+    const { t } = useLanguage();
+    const player = useOptionalPlayer();
+    const { data, failed } = useEvent(slug);
+    const viewed = useRef(false);
+
+    useEffect(() => {
+        if (!data || viewed.current || !player?.record) return;
+        viewed.current = true;
+        void player.record({ kind: 'track', name: 'event_view', props: { slug, phase: data.phase } });
+    }, [data, player, slug]);
+
+    return (
+        <div className="container mx-auto max-w-4xl px-4 py-6 lg:px-8">
+            <header className="overflow-hidden rounded-lg bg-gradient-to-br from-emerald-800 via-emerald-900 to-red-900 p-6 text-white sm:p-8">
+                <p className="text-sm font-semibold uppercase tracking-widest text-emerald-200">
+                    {data ? t(`event.phase.${data.phase}` as TranslationKey, { n: daysUntilStart(data.today) }) : ' '}
+                </p>
+                <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+                    <span aria-hidden="true">🎄 </span>
+                    {t('event.xmas.title')}
+                </h1>
+                <p className="mt-2 max-w-xl text-emerald-50">{t('event.xmas.subtitle')}</p>
+            </header>
+
+            {failed ? <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-6 text-color_text_sec">{t('event.error')}</p> : null}
+            {!data && !failed ? <div className="mt-6 h-48 animate-pulse rounded-lg border border-border_detail bg-color_sec" aria-busy="true" /> : null}
+
+            {data ? (
+                <>
+                    {data.phase === 'live' && data.todayChallenge ? <TodayCard data={data} t={t} /> : null}
+                    {data.phase === 'ended' ? (
+                        <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-6 text-color_text">{t('event.ended.note')}</p>
+                    ) : null}
+                    <ScoreCard data={data} t={t} />
+                    <Calendar data={data} t={t} />
+                    <Boards data={data} t={t} slug={slug} />
+                    <Rules t={t} />
+                </>
+            ) : null}
+        </div>
+    );
+}
+
+function TodayCard({ data, t }: { data: EventData; t: T }) {
+    const c = data.todayChallenge!;
+    const day = data.days.find((d) => d.day === c.day);
+    const game = day?.game;
+    if (!game) return null;
+    const r = ratio(c);
+    const done = Boolean(c.progress?.done);
+    return (
+        <section aria-labelledby="event-today" className="mt-6 grid grid-cols-[96px_1fr] gap-4 rounded-lg border border-border_detail bg-color_sec p-4 sm:grid-cols-[200px_1fr] sm:p-6">
+            <Link href={`/play/${game.id}`} className="relative block aspect-[4/3] overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800" tabIndex={-1} aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={cardImageUrl(game.image, 320)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            </Link>
+            <div className="min-w-0">
+                <p id="event-today" className="text-xs font-semibold uppercase tracking-wide text-color_accent">
+                    {t('event.today')}
+                </p>
+                <p className="mt-1 text-xl font-semibold text-color_text">
+                    {t(`daily.goal.${c.goal}` as TranslationKey, { target: c.target, game: game.title })}
+                </p>
+                <p className="mt-1 text-sm text-color_text_sec">{done ? t('event.todayDone') : t('event.rules.challenge')}</p>
+                {c.progress ? (
+                    <div
+                        className="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={Math.round(r * 100)}
+                    >
+                        <div className={`h-full rounded-full ${done ? 'bg-emerald-500' : 'bg-color_accent'}`} style={{ width: `${Math.round(r * 100)}%` }} />
+                    </div>
+                ) : null}
+                <Link
+                    href={`/play/${game.id}`}
+                    className="mt-4 inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                    {t('daily.play')}
+                </Link>
+            </div>
+        </section>
+    );
+}
+
+function ScoreCard({ data, t }: { data: EventData; t: T }) {
+    const score = data.score ?? { points: 0, daysDone: 0, badge: false };
+    const total = data.days.length;
+    const pct = Math.min(1, score.daysDone / CHRISTMAS_2026.badgeDays);
+    return (
+        <section aria-labelledby="event-score" className="mt-6 grid gap-4 rounded-lg border border-border_detail bg-color_sec p-4 sm:grid-cols-3 sm:p-6">
+            <h2 id="event-score" className="sr-only">
+                {t('event.myScore')}
+            </h2>
+            <div>
+                <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('event.myScore')}</p>
+                <p className="mt-1 text-3xl font-bold text-color_text">{score.points}</p>
+            </div>
+            <div>
+                <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('event.calendar')}</p>
+                <p className="mt-1 text-lg font-semibold text-color_text">{t('event.daysDone', { n: score.daysDone, total })}</p>
+            </div>
+            <div>
+                <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('badge.christmas2026.name')}</p>
+                <p className="mt-1 text-sm text-color_text">
+                    <span aria-hidden="true">{score.badge ? '🏅 ' : '🔒 '}</span>
+                    {score.badge ? t('event.badgeEarned') : t('event.badgeProgress', { target: CHRISTMAS_2026.badgeDays })}
+                </p>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
+                    <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.round(pct * 100)}%` }} />
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function Calendar({ data, t }: { data: EventData; t: T }) {
+    return (
+        <section aria-labelledby="event-calendar" className="mt-6">
+            <h2 id="event-calendar" className="text-xl font-bold text-color_text">
+                {t('event.calendar')}
+            </h2>
+            <ol className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-7">
+                {data.days.map((d) => {
+                    const isToday = d.day === data.today;
+                    const label = `${Number(d.day.slice(8, 10))}/12`;
+                    const body = (
+                        <>
+                            <div className="relative aspect-[4/3] bg-zinc-200 dark:bg-zinc-800">
+                                {d.game ? (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={cardImageUrl(d.game.image, 160)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                                ) : (
+                                    <span className="absolute inset-0 flex items-center justify-center text-3xl" aria-hidden="true">
+                                        🎁
+                                    </span>
+                                )}
+                                {d.done ? (
+                                    <span className="absolute end-1 top-1 rounded-full bg-emerald-500 px-1.5 text-xs font-bold text-white" aria-hidden="true">
+                                        ✓
+                                    </span>
+                                ) : null}
+                            </div>
+                            <div className="p-2">
+                                <p className="text-xs font-semibold text-color_text">{label}</p>
+                                <p className="truncate text-xs text-color_text_sec">{d.game ? d.game.title : t('event.locked')}</p>
+                                {d.points > 0 ? <p className="text-xs font-semibold text-color_accent">{t('event.points', { n: d.points })}</p> : null}
+                            </div>
+                        </>
+                    );
+                    const cls = `block overflow-hidden rounded-lg border bg-color_sec ${isToday ? 'border-color_accent ring-2 ring-color_accent' : 'border-border_detail'} ${d.game ? '' : 'opacity-70'}`;
+                    return (
+                        <li key={d.day} aria-current={isToday ? 'date' : undefined} aria-label={`${label}: ${d.done ? '✓' : d.game ? d.game.title : t('event.locked')}`}>
+                            {d.game ? (
+                                <Link href={`/play/${d.game.id}`} className={`${cls} hover:border-color_accent`}>
+                                    {body}
+                                </Link>
+                            ) : (
+                                <div className={cls}>{body}</div>
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
+            <p className="mt-2 text-xs text-color_text_sec">{t('daily.syncNote')}</p>
+        </section>
+    );
+}
+
+function Boards({ data, t, slug }: { data: EventData; t: T; slug: string }) {
+    return (
+        <section aria-labelledby="event-boards" className="mt-8">
+            <h2 id="event-boards" className="text-xl font-bold text-color_text">
+                {t('event.boards')}
+            </h2>
+            {!data.signedIn ? (
+                <p className="mt-3 rounded-lg border border-border_detail bg-color_sec p-4 text-color_text_sec">
+                    <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(`/events/${slug}`)}`} className="font-semibold text-color_accent hover:underline">
+                        {t('event.boards.signIn')}
+                    </Link>
+                </p>
+            ) : !data.boards || data.boards.length === 0 ? (
+                <p className="mt-3 rounded-lg border border-border_detail bg-color_sec p-4 text-color_text_sec">
+                    {t('event.boards.empty')}{' '}
+                    <Link href="/friends" className="font-semibold text-color_accent hover:underline">
+                        {t('event.boards.create')}
+                    </Link>
+                </p>
+            ) : (
+                <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                    {data.boards.map((board) => (
+                        <div key={board.groupId} className="rounded-lg border border-border_detail bg-color_sec p-4">
+                            <h3 className="font-semibold text-color_text">
+                                <Link href={`/friends/${board.groupId}`} className="hover:underline">
+                                    {board.name}
+                                </Link>
+                            </h3>
+                            <ol className="mt-2 divide-y divide-border_detail">
+                                {board.rows.map((row, i) => (
+                                    <li key={`${row.nickname}-${i}`} className={`flex items-center justify-between gap-3 py-2 text-sm ${row.me ? 'font-semibold' : ''}`}>
+                                        <span className="flex min-w-0 items-center gap-2">
+                                            <span className="w-5 text-end text-color_text_sec">{row.points === null ? '–' : i + 1}</span>
+                                            <span className="truncate text-color_text">
+                                                {row.nickname}
+                                                {row.me ? ` (${t('event.boards.you')})` : ''}
+                                            </span>
+                                        </span>
+                                        <span className="shrink-0 text-color_text_sec">
+                                            {row.points === null
+                                                ? t('event.boards.paused')
+                                                : `${t('event.points', { n: row.points })} · ${row.daysDone}/${data.days.length}`}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </section>
+    );
+}
+
+function Rules({ t }: { t: T }) {
+    return (
+        <section aria-labelledby="event-rules" className="mt-8 rounded-lg border border-border_detail bg-color_sec p-4 sm:p-6">
+            <h2 id="event-rules" className="font-bold text-color_text">
+                {t('event.rules.title')}
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-color_text_sec">
+                <li>{t('event.rules.challenge')}</li>
+                <li>{t('event.rules.rounds')}</li>
+                <li>{t('event.badgeProgress', { target: CHRISTMAS_2026.badgeDays })}</li>
+                <li>{t('event.rules.fair')}</li>
+            </ul>
+        </section>
+    );
+}

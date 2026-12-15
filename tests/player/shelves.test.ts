@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { ageAllowed, catalogueShelves, SHELF_SIZE, type ShelfGame } from '../../src/lib/shelves/home';
 import { DISCOVERY_SLOTS, orderShelf, skillWeights, taste } from '../../src/lib/shelves/taste';
 
-const game = (slug: string, skills: string[], q: number | null = null): ShelfGame => ({ slug, q, trend: 0, fresh: 0, skills, age: 'ALL' });
+const game = (slug: string, skills: string[], q: number | null = null): ShelfGame => ({ slug, q, trend: 0, fresh: 0, skills, age: 'ALL', rank: 0 });
 
 test('age limits keep older ratings out', () => {
     assert.equal(ageAllowed('ALL', 'ALL'), true);

@@ -16,7 +16,7 @@
  */
 
 import { loadAllProgress, type PlanProgress } from './gamePlanProgress';
-import { parseIntent } from './gamePlan';
+import { parseIntent } from './gamePlanIntent';
 import type { TranslationKey } from '@/src/constants/translations';
 
 export interface PassportBadge {

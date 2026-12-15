@@ -4,7 +4,8 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
-import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { isPlayComboId } from '@/src/lib/gameTargetServer';
 
 
 export async function GET(request: Request) {

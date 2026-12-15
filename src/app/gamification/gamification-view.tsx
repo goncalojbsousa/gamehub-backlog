@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { useArcadeGames } from '@/src/lib/arcadeClient';
 import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { BadgesPanel } from '@/src/components/progress/badges-panel';
 
@@ -76,6 +76,7 @@ export default function GamificationView({
 
   const [me, setMe] = useState<MeSnapshot | null>(initialMe);
   const [loadError, setLoadError] = useState(false);
+  const ledgerGames = useArcadeGames((me?.ledger ?? []).map((entry) => entry.playComboId).filter((id): id is string => Boolean(id)));
 
   const loadAll = useCallback(async () => {
     try {
@@ -148,7 +149,7 @@ export default function GamificationView({
                     ) : (
                       <ul className="mt-3 divide-y divide-border_detail">
                         {me.ledger.map((entry) => {
-                          const game = entry.playComboId ? getPlayComboGame(entry.playComboId) : undefined;
+                          const game = entry.playComboId ? ledgerGames.get(entry.playComboId) : undefined;
                           return (
                             <li key={entry.id} className="flex items-center justify-between gap-4 py-2 text-sm">
                               <span className="min-w-0 truncate text-color_text">

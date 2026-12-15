@@ -8,7 +8,8 @@ import { getUserRole } from '@/src/lib/auth/getUserRoleServerAction';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { auth } from '@/src/lib/auth/authConfig';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
-import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { isPlayComboId } from '@/src/lib/gameTargetServer';
 
 
 export async function DELETE(request: Request) {

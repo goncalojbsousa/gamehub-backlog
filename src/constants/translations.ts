@@ -2373,6 +2373,70 @@ const vi = {
         "Game đã gỡ",
     "play.removedText":
         "Game9K không có game bài và game mang yếu tố cá cược. Bạn thử một game khác nhé.",
+    "play.showMore":
+        "Xem thêm",
+    "event.xmas.title":
+        "Giáng Sinh 2026",
+    "event.xmas.subtitle":
+        "14 ngày, mỗi ngày một game mùa đông, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Giáng Sinh 2026.",
+    "event.phase.upcoming":
+        "Còn {n} ngày nữa bắt đầu",
+    "event.phase.live":
+        "Đang diễn ra",
+    "event.phase.ended":
+        "Đã kết thúc",
+    "event.today":
+        "Thử thách hôm nay",
+    "event.todayDone":
+        "Xong rồi! +100 điểm sự kiện. Hẹn bạn ngày mai.",
+    "event.calendar":
+        "Lịch 14 ngày",
+    "event.locked":
+        "Chưa mở",
+    "event.points":
+        "{n} điểm",
+    "event.myScore":
+        "Điểm của bạn",
+    "event.daysDone":
+        "{n}/{total} ngày hoàn thành",
+    "event.badgeProgress":
+        "Hoàn thành thử thách {target} ngày để nhận huy hiệu Giáng Sinh 2026",
+    "event.badgeEarned":
+        "Bạn đã có huy hiệu Giáng Sinh 2026",
+    "event.rules.title":
+        "Cách tính điểm",
+    "event.rules.challenge":
+        "Hoàn thành thử thách trong ngày: +100 điểm",
+    "event.rules.rounds":
+        "Mỗi lượt chơi trong ngày: +10 điểm, tối đa +50 mỗi ngày",
+    "event.rules.fair":
+        "Không giải thưởng, không mất phí, không cá cược. Điểm chỉ để so với nhóm bạn.",
+    "event.boards":
+        "Bảng nhóm bạn",
+    "event.boards.signIn":
+        "Đăng nhập để xem bảng xếp hạng với nhóm bạn",
+    "event.boards.empty":
+        "Bạn chưa có nhóm bạn nào. Tạo nhóm và rủ bạn cùng chơi.",
+    "event.boards.create":
+        "Tạo nhóm bạn",
+    "event.boards.paused":
+        "Đang tạm dừng chia sẻ",
+    "event.boards.you":
+        "bạn",
+    "event.banner.upcoming":
+        "Giáng Sinh 2026 bắt đầu sau {n} ngày: 14 ngày, 14 game mùa đông",
+    "event.banner.live":
+        "Giáng Sinh 2026 đang diễn ra: ngày {day}/{total}",
+    "event.banner.cta":
+        "Xem sự kiện",
+    "event.ended.note":
+        "Sự kiện đã kết thúc. Cảm ơn bạn đã chơi cùng Game9K!",
+    "event.error":
+        "Chưa tải được sự kiện. Thử lại sau ít phút.",
+    "badge.christmas2026.name":
+        "Giáng Sinh 2026",
+    "badge.christmas2026.desc":
+        "Hoàn thành thử thách {target} ngày trong sự kiện Giáng Sinh 2026",
 };
 
 const en: Catalogue = {
@@ -4686,6 +4750,70 @@ const en: Catalogue = {
         "Game removed",
     "play.removedText":
         "Game9K has no card games and no games built on gambling. Try another one.",
+    "play.showMore":
+        "Show more",
+    "event.xmas.title":
+        "Christmas 2026",
+    "event.xmas.subtitle":
+        "14 days, one winter game a day, from 18 to 31 December. Play with your friend group and earn the Christmas 2026 badge.",
+    "event.phase.upcoming":
+        "Starts in {n} days",
+    "event.phase.live":
+        "Happening now",
+    "event.phase.ended":
+        "Ended",
+    "event.today":
+        "Today's challenge",
+    "event.todayDone":
+        "Done! +100 event points. See you tomorrow.",
+    "event.calendar":
+        "14-day calendar",
+    "event.locked":
+        "Not open yet",
+    "event.points":
+        "{n} pts",
+    "event.myScore":
+        "Your points",
+    "event.daysDone":
+        "{n}/{total} days done",
+    "event.badgeProgress":
+        "Complete the challenge on {target} days to earn the Christmas 2026 badge",
+    "event.badgeEarned":
+        "You earned the Christmas 2026 badge",
+    "event.rules.title":
+        "How points work",
+    "event.rules.challenge":
+        "Complete the day's challenge: +100 points",
+    "event.rules.rounds":
+        "Each round you play that day: +10 points, up to +50 a day",
+    "event.rules.fair":
+        "No prizes, no fees, no betting. Points are only for comparing with your friend group.",
+    "event.boards":
+        "Friend group boards",
+    "event.boards.signIn":
+        "Sign in to see the board with your friend groups",
+    "event.boards.empty":
+        "You are not in a friend group yet. Create one and invite your friends.",
+    "event.boards.create":
+        "Create a group",
+    "event.boards.paused":
+        "Sharing paused",
+    "event.boards.you":
+        "you",
+    "event.banner.upcoming":
+        "Christmas 2026 starts in {n} days: 14 days, 14 winter games",
+    "event.banner.live":
+        "Christmas 2026 is on: day {day}/{total}",
+    "event.banner.cta":
+        "See the event",
+    "event.ended.note":
+        "The event has ended. Thanks for playing with Game9K!",
+    "event.error":
+        "Could not load the event. Try again in a few minutes.",
+    "badge.christmas2026.name":
+        "Christmas 2026",
+    "badge.christmas2026.desc":
+        "Complete the challenge on {target} days of Christmas 2026",
 };
 
 const zh: Catalogue = {
@@ -6999,6 +7127,70 @@ const zh: Catalogue = {
         "游戏已下架",
     "play.removedText":
         "Game9K 不提供纸牌游戏和带赌博元素的游戏。换个游戏试试吧。",
+    "play.showMore":
+        "显示更多",
+    "event.xmas.title":
+        "2026 圣诞节",
+    "event.xmas.subtitle":
+        "12 月 18 日至 31 日，共 14 天，每天一款冬季游戏。和好友群组一起玩，赢取 2026 圣诞徽章。",
+    "event.phase.upcoming":
+        "{n} 天后开始",
+    "event.phase.live":
+        "进行中",
+    "event.phase.ended":
+        "已结束",
+    "event.today":
+        "今日挑战",
+    "event.todayDone":
+        "完成！活动积分 +100。明天见。",
+    "event.calendar":
+        "14 天日历",
+    "event.locked":
+        "未开放",
+    "event.points":
+        "{n} 分",
+    "event.myScore":
+        "你的积分",
+    "event.daysDone":
+        "已完成 {n}/{total} 天",
+    "event.badgeProgress":
+        "完成 {target} 天的挑战即可获得 2026 圣诞徽章",
+    "event.badgeEarned":
+        "你已获得 2026 圣诞徽章",
+    "event.rules.title":
+        "积分规则",
+    "event.rules.challenge":
+        "完成当日挑战：+100 分",
+    "event.rules.rounds":
+        "当天每玩一局：+10 分，每天最多 +50",
+    "event.rules.fair":
+        "无奖品、无费用、无投注。积分仅用于和好友群组比较。",
+    "event.boards":
+        "好友群组排行",
+    "event.boards.signIn":
+        "登录以查看好友群组排行",
+    "event.boards.empty":
+        "你还没有好友群组。创建一个并邀请朋友吧。",
+    "event.boards.create":
+        "创建群组",
+    "event.boards.paused":
+        "已暂停分享",
+    "event.boards.you":
+        "你",
+    "event.banner.upcoming":
+        "2026 圣诞节 {n} 天后开始：14 天，14 款冬季游戏",
+    "event.banner.live":
+        "2026 圣诞节进行中：第 {day}/{total} 天",
+    "event.banner.cta":
+        "查看活动",
+    "event.ended.note":
+        "活动已结束。感谢你在 Game9K 游玩！",
+    "event.error":
+        "无法加载活动，请稍后再试。",
+    "badge.christmas2026.name":
+        "2026 圣诞节",
+    "badge.christmas2026.desc":
+        "在 2026 圣诞活动中完成 {target} 天挑战",
 };
 
 const es: Catalogue = {
@@ -9312,6 +9504,70 @@ const es: Catalogue = {
         "Juego retirado",
     "play.removedText":
         "Game9K no tiene juegos de cartas ni juegos basados en apuestas. Prueba otro.",
+    "play.showMore":
+        "Ver más",
+    "event.xmas.title":
+        "Navidad 2026",
+    "event.xmas.subtitle":
+        "14 días, un juego de invierno al día, del 18 al 31 de diciembre. Juega con tu grupo de amigos y gana la insignia Navidad 2026.",
+    "event.phase.upcoming":
+        "Empieza en {n} días",
+    "event.phase.live":
+        "En curso",
+    "event.phase.ended":
+        "Terminado",
+    "event.today":
+        "Reto de hoy",
+    "event.todayDone":
+        "¡Hecho! +100 puntos del evento. Hasta mañana.",
+    "event.calendar":
+        "Calendario de 14 días",
+    "event.locked":
+        "Aún no disponible",
+    "event.points":
+        "{n} pts",
+    "event.myScore":
+        "Tus puntos",
+    "event.daysDone":
+        "{n}/{total} días completados",
+    "event.badgeProgress":
+        "Completa el reto {target} días para ganar la insignia Navidad 2026",
+    "event.badgeEarned":
+        "Has ganado la insignia Navidad 2026",
+    "event.rules.title":
+        "Cómo se puntúa",
+    "event.rules.challenge":
+        "Completa el reto del día: +100 puntos",
+    "event.rules.rounds":
+        "Cada partida del día: +10 puntos, hasta +50 al día",
+    "event.rules.fair":
+        "Sin premios, sin pagos, sin apuestas. Los puntos solo sirven para compararte con tu grupo de amigos.",
+    "event.boards":
+        "Clasificación de grupos",
+    "event.boards.signIn":
+        "Inicia sesión para ver la clasificación con tus grupos",
+    "event.boards.empty":
+        "Aún no estás en un grupo de amigos. Crea uno e invita a tus amigos.",
+    "event.boards.create":
+        "Crear grupo",
+    "event.boards.paused":
+        "Compartir en pausa",
+    "event.boards.you":
+        "tú",
+    "event.banner.upcoming":
+        "Navidad 2026 empieza en {n} días: 14 días, 14 juegos de invierno",
+    "event.banner.live":
+        "Navidad 2026 en curso: día {day}/{total}",
+    "event.banner.cta":
+        "Ver evento",
+    "event.ended.note":
+        "El evento ha terminado. ¡Gracias por jugar en Game9K!",
+    "event.error":
+        "No se pudo cargar el evento. Inténtalo en unos minutos.",
+    "badge.christmas2026.name":
+        "Navidad 2026",
+    "badge.christmas2026.desc":
+        "Completa el reto {target} días en Navidad 2026",
 };
 
 const hi: Catalogue = {
@@ -11625,6 +11881,70 @@ const hi: Catalogue = {
         "गेम हटा दिया गया",
     "play.removedText":
         "Game9K पर ताश के खेल और जुए वाले खेल नहीं हैं। कोई दूसरा गेम आज़माएँ।",
+    "play.showMore":
+        "और दिखाएँ",
+    "event.xmas.title":
+        "क्रिसमस 2026",
+    "event.xmas.subtitle":
+        "18 से 31 दिसंबर तक 14 दिन, हर दिन एक सर्दियों का गेम। अपने दोस्तों के समूह के साथ खेलें और क्रिसमस 2026 बैज पाएँ।",
+    "event.phase.upcoming":
+        "{n} दिन में शुरू",
+    "event.phase.live":
+        "अभी चल रहा है",
+    "event.phase.ended":
+        "समाप्त",
+    "event.today":
+        "आज की चुनौती",
+    "event.todayDone":
+        "हो गया! +100 इवेंट पॉइंट। कल मिलते हैं।",
+    "event.calendar":
+        "14 दिन का कैलेंडर",
+    "event.locked":
+        "अभी नहीं खुला",
+    "event.points":
+        "{n} अंक",
+    "event.myScore":
+        "आपके अंक",
+    "event.daysDone":
+        "{n}/{total} दिन पूरे",
+    "event.badgeProgress":
+        "क्रिसमस 2026 बैज पाने के लिए {target} दिन चुनौती पूरी करें",
+    "event.badgeEarned":
+        "आपने क्रिसमस 2026 बैज पा लिया",
+    "event.rules.title":
+        "अंक कैसे मिलते हैं",
+    "event.rules.challenge":
+        "दिन की चुनौती पूरी करें: +100 अंक",
+    "event.rules.rounds":
+        "उस दिन हर राउंड: +10 अंक, रोज़ अधिकतम +50",
+    "event.rules.fair":
+        "कोई इनाम नहीं, कोई शुल्क नहीं, कोई दांव नहीं। अंक सिर्फ़ दोस्तों के समूह से तुलना के लिए हैं।",
+    "event.boards":
+        "दोस्तों के समूह की तालिका",
+    "event.boards.signIn":
+        "दोस्तों के समूह की तालिका देखने के लिए साइन इन करें",
+    "event.boards.empty":
+        "आप अभी किसी समूह में नहीं हैं। एक बनाएँ और दोस्तों को बुलाएँ।",
+    "event.boards.create":
+        "समूह बनाएँ",
+    "event.boards.paused":
+        "साझा करना रुका है",
+    "event.boards.you":
+        "आप",
+    "event.banner.upcoming":
+        "क्रिसमस 2026 {n} दिन में: 14 दिन, 14 सर्दियों के गेम",
+    "event.banner.live":
+        "क्रिसमस 2026 जारी: दिन {day}/{total}",
+    "event.banner.cta":
+        "इवेंट देखें",
+    "event.ended.note":
+        "इवेंट समाप्त हो गया। Game9K पर खेलने के लिए धन्यवाद!",
+    "event.error":
+        "इवेंट लोड नहीं हुआ। कुछ मिनट बाद फिर कोशिश करें।",
+    "badge.christmas2026.name":
+        "क्रिसमस 2026",
+    "badge.christmas2026.desc":
+        "क्रिसमस 2026 में {target} दिन चुनौती पूरी करें",
 };
 
 const ar: Catalogue = {
@@ -13938,6 +14258,70 @@ const ar: Catalogue = {
         "تمت إزالة اللعبة",
     "play.removedText":
         "لا يضم Game9K ألعاب الورق ولا الألعاب القائمة على المراهنة. جرّب لعبة أخرى.",
+    "play.showMore":
+        "عرض المزيد",
+    "event.xmas.title":
+        "عيد الميلاد 2026",
+    "event.xmas.subtitle":
+        "14 يومًا، لعبة شتوية كل يوم، من 18 إلى 31 ديسمبر. العب مع مجموعة أصدقائك واحصل على شارة عيد الميلاد 2026.",
+    "event.phase.upcoming":
+        "يبدأ بعد {n} أيام",
+    "event.phase.live":
+        "جارٍ الآن",
+    "event.phase.ended":
+        "انتهى",
+    "event.today":
+        "تحدي اليوم",
+    "event.todayDone":
+        "تم! +100 نقطة في الحدث. نراك غدًا.",
+    "event.calendar":
+        "تقويم 14 يومًا",
+    "event.locked":
+        "لم يُفتح بعد",
+    "event.points":
+        "{n} نقطة",
+    "event.myScore":
+        "نقاطك",
+    "event.daysDone":
+        "{n}/{total} أيام مكتملة",
+    "event.badgeProgress":
+        "أكمل التحدي في {target} أيام لتحصل على شارة عيد الميلاد 2026",
+    "event.badgeEarned":
+        "حصلت على شارة عيد الميلاد 2026",
+    "event.rules.title":
+        "كيف تُحسب النقاط",
+    "event.rules.challenge":
+        "أكمل تحدي اليوم: +100 نقطة",
+    "event.rules.rounds":
+        "كل جولة في ذلك اليوم: +10 نقاط، بحد أقصى +50 يوميًا",
+    "event.rules.fair":
+        "لا جوائز ولا رسوم ولا مراهنات. النقاط للمقارنة مع مجموعة أصدقائك فقط.",
+    "event.boards":
+        "لوحات مجموعات الأصدقاء",
+    "event.boards.signIn":
+        "سجّل الدخول لرؤية الترتيب مع مجموعات أصدقائك",
+    "event.boards.empty":
+        "لست في أي مجموعة أصدقاء بعد. أنشئ واحدة وادعُ أصدقاءك.",
+    "event.boards.create":
+        "أنشئ مجموعة",
+    "event.boards.paused":
+        "المشاركة متوقفة",
+    "event.boards.you":
+        "أنت",
+    "event.banner.upcoming":
+        "عيد الميلاد 2026 يبدأ بعد {n} أيام: 14 يومًا و14 لعبة شتوية",
+    "event.banner.live":
+        "عيد الميلاد 2026 جارٍ: اليوم {day}/{total}",
+    "event.banner.cta":
+        "عرض الحدث",
+    "event.ended.note":
+        "انتهى الحدث. شكرًا للعب على Game9K!",
+    "event.error":
+        "تعذّر تحميل الحدث. حاول بعد دقائق.",
+    "badge.christmas2026.name":
+        "عيد الميلاد 2026",
+    "badge.christmas2026.desc":
+        "أكمل التحدي في {target} أيام خلال عيد الميلاد 2026",
 };
 
 const fr: Catalogue = {
@@ -16251,6 +16635,70 @@ const fr: Catalogue = {
         "Jeu retiré",
     "play.removedText":
         "Game9K ne propose ni jeux de cartes ni jeux d'argent. Essayez-en un autre.",
+    "play.showMore":
+        "Voir plus",
+    "event.xmas.title":
+        "Noël 2026",
+    "event.xmas.subtitle":
+        "14 jours, un jeu d'hiver par jour, du 18 au 31 décembre. Jouez avec votre groupe d'amis et gagnez le badge Noël 2026.",
+    "event.phase.upcoming":
+        "Commence dans {n} jours",
+    "event.phase.live":
+        "En cours",
+    "event.phase.ended":
+        "Terminé",
+    "event.today":
+        "Défi du jour",
+    "event.todayDone":
+        "Fini ! +100 points d'événement. À demain.",
+    "event.calendar":
+        "Calendrier de 14 jours",
+    "event.locked":
+        "Pas encore ouvert",
+    "event.points":
+        "{n} pts",
+    "event.myScore":
+        "Vos points",
+    "event.daysDone":
+        "{n}/{total} jours réussis",
+    "event.badgeProgress":
+        "Réussissez le défi {target} jours pour gagner le badge Noël 2026",
+    "event.badgeEarned":
+        "Vous avez gagné le badge Noël 2026",
+    "event.rules.title":
+        "Comment marquer des points",
+    "event.rules.challenge":
+        "Réussissez le défi du jour : +100 points",
+    "event.rules.rounds":
+        "Chaque partie du jour : +10 points, jusqu'à +50 par jour",
+    "event.rules.fair":
+        "Pas de prix, pas de frais, pas de paris. Les points servent seulement à vous comparer à votre groupe d'amis.",
+    "event.boards":
+        "Classements entre amis",
+    "event.boards.signIn":
+        "Connectez-vous pour voir le classement avec vos groupes d'amis",
+    "event.boards.empty":
+        "Vous n'êtes dans aucun groupe d'amis. Créez-en un et invitez vos amis.",
+    "event.boards.create":
+        "Créer un groupe",
+    "event.boards.paused":
+        "Partage en pause",
+    "event.boards.you":
+        "vous",
+    "event.banner.upcoming":
+        "Noël 2026 commence dans {n} jours : 14 jours, 14 jeux d'hiver",
+    "event.banner.live":
+        "Noël 2026 en cours : jour {day}/{total}",
+    "event.banner.cta":
+        "Voir l'événement",
+    "event.ended.note":
+        "L'événement est terminé. Merci d'avoir joué sur Game9K !",
+    "event.error":
+        "Impossible de charger l'événement. Réessayez dans quelques minutes.",
+    "badge.christmas2026.name":
+        "Noël 2026",
+    "badge.christmas2026.desc":
+        "Réussissez le défi {target} jours pendant Noël 2026",
 };
 
 const pt: Catalogue = {
@@ -18564,6 +19012,70 @@ const pt: Catalogue = {
         "Jogo removido",
     "play.removedText":
         "O Game9K não tem jogos de cartas nem jogos de apostas. Experimente outro.",
+    "play.showMore":
+        "Ver mais",
+    "event.xmas.title":
+        "Natal 2026",
+    "event.xmas.subtitle":
+        "14 dias, um jogo de inverno por dia, de 18 a 31 de dezembro. Jogue com seu grupo de amigos e ganhe o emblema Natal 2026.",
+    "event.phase.upcoming":
+        "Começa em {n} dias",
+    "event.phase.live":
+        "Acontecendo agora",
+    "event.phase.ended":
+        "Encerrado",
+    "event.today":
+        "Desafio de hoje",
+    "event.todayDone":
+        "Feito! +100 pontos do evento. Até amanhã.",
+    "event.calendar":
+        "Calendário de 14 dias",
+    "event.locked":
+        "Ainda fechado",
+    "event.points":
+        "{n} pts",
+    "event.myScore":
+        "Seus pontos",
+    "event.daysDone":
+        "{n}/{total} dias concluídos",
+    "event.badgeProgress":
+        "Conclua o desafio em {target} dias para ganhar o emblema Natal 2026",
+    "event.badgeEarned":
+        "Você ganhou o emblema Natal 2026",
+    "event.rules.title":
+        "Como funcionam os pontos",
+    "event.rules.challenge":
+        "Conclua o desafio do dia: +100 pontos",
+    "event.rules.rounds":
+        "Cada rodada do dia: +10 pontos, até +50 por dia",
+    "event.rules.fair":
+        "Sem prêmios, sem taxas, sem apostas. Os pontos servem só para comparar com seu grupo de amigos.",
+    "event.boards":
+        "Placar dos grupos",
+    "event.boards.signIn":
+        "Entre para ver o placar com seus grupos de amigos",
+    "event.boards.empty":
+        "Você ainda não está em um grupo de amigos. Crie um e convide seus amigos.",
+    "event.boards.create":
+        "Criar grupo",
+    "event.boards.paused":
+        "Compartilhamento pausado",
+    "event.boards.you":
+        "você",
+    "event.banner.upcoming":
+        "Natal 2026 começa em {n} dias: 14 dias, 14 jogos de inverno",
+    "event.banner.live":
+        "Natal 2026 acontecendo: dia {day}/{total}",
+    "event.banner.cta":
+        "Ver evento",
+    "event.ended.note":
+        "O evento terminou. Obrigado por jogar no Game9K!",
+    "event.error":
+        "Não foi possível carregar o evento. Tente em alguns minutos.",
+    "badge.christmas2026.name":
+        "Natal 2026",
+    "badge.christmas2026.desc":
+        "Conclua o desafio em {target} dias no Natal 2026",
 };
 
 const ru: Catalogue = {
@@ -20877,6 +21389,70 @@ const ru: Catalogue = {
         "Игра удалена",
     "play.removedText":
         "На Game9K нет карточных игр и игр с элементами азарта. Попробуйте другую.",
+    "play.showMore":
+        "Показать ещё",
+    "event.xmas.title":
+        "Рождество 2026",
+    "event.xmas.subtitle":
+        "14 дней, каждый день — зимняя игра, с 18 по 31 декабря. Играйте с группой друзей и получите значок «Рождество 2026».",
+    "event.phase.upcoming":
+        "Начнётся через {n} дн.",
+    "event.phase.live":
+        "Идёт сейчас",
+    "event.phase.ended":
+        "Завершено",
+    "event.today":
+        "Задание дня",
+    "event.todayDone":
+        "Готово! +100 очков события. До завтра.",
+    "event.calendar":
+        "Календарь на 14 дней",
+    "event.locked":
+        "Ещё закрыто",
+    "event.points":
+        "{n} очк.",
+    "event.myScore":
+        "Ваши очки",
+    "event.daysDone":
+        "Выполнено дней: {n}/{total}",
+    "event.badgeProgress":
+        "Выполните задание {target} дней, чтобы получить значок «Рождество 2026»",
+    "event.badgeEarned":
+        "Вы получили значок «Рождество 2026»",
+    "event.rules.title":
+        "Как начисляются очки",
+    "event.rules.challenge":
+        "Выполните задание дня: +100 очков",
+    "event.rules.rounds":
+        "Каждый раунд за день: +10 очков, не более +50 в день",
+    "event.rules.fair":
+        "Без призов, без оплаты, без ставок. Очки нужны только для сравнения с группой друзей.",
+    "event.boards":
+        "Таблицы групп друзей",
+    "event.boards.signIn":
+        "Войдите, чтобы увидеть таблицу с группами друзей",
+    "event.boards.empty":
+        "Вы ещё не в группе друзей. Создайте её и пригласите друзей.",
+    "event.boards.create":
+        "Создать группу",
+    "event.boards.paused":
+        "Показ приостановлен",
+    "event.boards.you":
+        "вы",
+    "event.banner.upcoming":
+        "Рождество 2026 через {n} дн.: 14 дней, 14 зимних игр",
+    "event.banner.live":
+        "Рождество 2026 идёт: день {day}/{total}",
+    "event.banner.cta":
+        "К событию",
+    "event.ended.note":
+        "Событие завершилось. Спасибо, что играли в Game9K!",
+    "event.error":
+        "Не удалось загрузить событие. Попробуйте через несколько минут.",
+    "badge.christmas2026.name":
+        "Рождество 2026",
+    "badge.christmas2026.desc":
+        "Выполните задание {target} дней во время «Рождества 2026»",
 };
 
 const ja: Catalogue = {
@@ -23190,6 +23766,70 @@ const ja: Catalogue = {
         "ゲームは削除されました",
     "play.removedText":
         "Game9K にはカードゲームや賭けの要素があるゲームはありません。別のゲームをどうぞ。",
+    "play.showMore":
+        "もっと見る",
+    "event.xmas.title":
+        "クリスマス 2026",
+    "event.xmas.subtitle":
+        "12月18日から31日までの14日間、毎日ひとつの冬のゲーム。フレンドグループと遊んでクリスマス 2026 バッジを手に入れよう。",
+    "event.phase.upcoming":
+        "あと{n}日で開始",
+    "event.phase.live":
+        "開催中",
+    "event.phase.ended":
+        "終了",
+    "event.today":
+        "今日のチャレンジ",
+    "event.todayDone":
+        "クリア！イベントポイント +100。また明日。",
+    "event.calendar":
+        "14日間カレンダー",
+    "event.locked":
+        "まだ開いていません",
+    "event.points":
+        "{n} pt",
+    "event.myScore":
+        "あなたのポイント",
+    "event.daysDone":
+        "{n}/{total}日達成",
+    "event.badgeProgress":
+        "{target}日チャレンジを達成するとクリスマス 2026 バッジがもらえます",
+    "event.badgeEarned":
+        "クリスマス 2026 バッジを獲得しました",
+    "event.rules.title":
+        "ポイントのルール",
+    "event.rules.challenge":
+        "その日のチャレンジ達成：+100ポイント",
+    "event.rules.rounds":
+        "その日の1プレイごとに+10ポイント（1日最大+50）",
+    "event.rules.fair":
+        "賞品なし、料金なし、賭けなし。ポイントはフレンドグループとの比較のためだけです。",
+    "event.boards":
+        "フレンドグループの順位",
+    "event.boards.signIn":
+        "サインインしてフレンドグループの順位を見る",
+    "event.boards.empty":
+        "まだフレンドグループがありません。作って友だちを招待しよう。",
+    "event.boards.create":
+        "グループを作る",
+    "event.boards.paused":
+        "共有を一時停止中",
+    "event.boards.you":
+        "あなた",
+    "event.banner.upcoming":
+        "クリスマス 2026 まであと{n}日：14日間で14の冬のゲーム",
+    "event.banner.live":
+        "クリスマス 2026 開催中：{day}/{total}日目",
+    "event.banner.cta":
+        "イベントを見る",
+    "event.ended.note":
+        "イベントは終了しました。Game9K で遊んでくれてありがとう！",
+    "event.error":
+        "イベントを読み込めませんでした。数分後にもう一度お試しください。",
+    "badge.christmas2026.name":
+        "クリスマス 2026",
+    "badge.christmas2026.desc":
+        "クリスマス 2026 期間中に{target}日チャレンジを達成",
 };
 
 const ko: Catalogue = {
@@ -25503,6 +26143,70 @@ const ko: Catalogue = {
         "게임이 삭제되었어요",
     "play.removedText":
         "Game9K에는 카드 게임과 도박 요소가 있는 게임이 없어요. 다른 게임을 해 보세요.",
+    "play.showMore":
+        "더 보기",
+    "event.xmas.title":
+        "크리스마스 2026",
+    "event.xmas.subtitle":
+        "12월 18일부터 31일까지 14일 동안 매일 겨울 게임 하나. 친구 그룹과 함께 플레이하고 크리스마스 2026 배지를 받으세요.",
+    "event.phase.upcoming":
+        "{n}일 후 시작",
+    "event.phase.live":
+        "진행 중",
+    "event.phase.ended":
+        "종료",
+    "event.today":
+        "오늘의 도전",
+    "event.todayDone":
+        "완료! 이벤트 포인트 +100. 내일 만나요.",
+    "event.calendar":
+        "14일 캘린더",
+    "event.locked":
+        "아직 열리지 않음",
+    "event.points":
+        "{n}점",
+    "event.myScore":
+        "내 점수",
+    "event.daysDone":
+        "{n}/{total}일 완료",
+    "event.badgeProgress":
+        "{target}일 동안 도전을 완료하면 크리스마스 2026 배지를 받아요",
+    "event.badgeEarned":
+        "크리스마스 2026 배지를 받았어요",
+    "event.rules.title":
+        "점수 계산 방법",
+    "event.rules.challenge":
+        "그날의 도전 완료: +100점",
+    "event.rules.rounds":
+        "그날 판마다 +10점, 하루 최대 +50점",
+    "event.rules.fair":
+        "상품 없음, 요금 없음, 베팅 없음. 점수는 친구 그룹과 비교하는 용도일 뿐이에요.",
+    "event.boards":
+        "친구 그룹 순위",
+    "event.boards.signIn":
+        "로그인하면 친구 그룹 순위를 볼 수 있어요",
+    "event.boards.empty":
+        "아직 친구 그룹이 없어요. 그룹을 만들고 친구를 초대하세요.",
+    "event.boards.create":
+        "그룹 만들기",
+    "event.boards.paused":
+        "공유 일시 중지",
+    "event.boards.you":
+        "나",
+    "event.banner.upcoming":
+        "크리스마스 2026까지 {n}일: 14일, 14개의 겨울 게임",
+    "event.banner.live":
+        "크리스마스 2026 진행 중: {day}/{total}일째",
+    "event.banner.cta":
+        "이벤트 보기",
+    "event.ended.note":
+        "이벤트가 끝났어요. Game9K에서 함께해 주셔서 고마워요!",
+    "event.error":
+        "이벤트를 불러오지 못했어요. 몇 분 후 다시 시도하세요.",
+    "badge.christmas2026.name":
+        "크리스마스 2026",
+    "badge.christmas2026.desc":
+        "크리스마스 2026 동안 {target}일 도전 완료",
 };
 
 const it: Catalogue = {
@@ -27816,6 +28520,70 @@ const it: Catalogue = {
         "Gioco rimosso",
     "play.removedText":
         "Game9K non ha giochi di carte né giochi d'azzardo. Provane un altro.",
+    "play.showMore":
+        "Mostra altri",
+    "event.xmas.title":
+        "Natale 2026",
+    "event.xmas.subtitle":
+        "14 giorni, un gioco invernale al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Natale 2026.",
+    "event.phase.upcoming":
+        "Inizia tra {n} giorni",
+    "event.phase.live":
+        "In corso",
+    "event.phase.ended":
+        "Terminato",
+    "event.today":
+        "Sfida di oggi",
+    "event.todayDone":
+        "Fatto! +100 punti evento. A domani.",
+    "event.calendar":
+        "Calendario di 14 giorni",
+    "event.locked":
+        "Non ancora aperto",
+    "event.points":
+        "{n} pt",
+    "event.myScore":
+        "I tuoi punti",
+    "event.daysDone":
+        "{n}/{total} giorni completati",
+    "event.badgeProgress":
+        "Completa la sfida per {target} giorni per ottenere il badge Natale 2026",
+    "event.badgeEarned":
+        "Hai ottenuto il badge Natale 2026",
+    "event.rules.title":
+        "Come funzionano i punti",
+    "event.rules.challenge":
+        "Completa la sfida del giorno: +100 punti",
+    "event.rules.rounds":
+        "Ogni partita del giorno: +10 punti, fino a +50 al giorno",
+    "event.rules.fair":
+        "Niente premi, niente costi, niente scommesse. I punti servono solo per confrontarti con il tuo gruppo di amici.",
+    "event.boards":
+        "Classifiche dei gruppi",
+    "event.boards.signIn":
+        "Accedi per vedere la classifica con i tuoi gruppi",
+    "event.boards.empty":
+        "Non sei ancora in un gruppo di amici. Creane uno e invita i tuoi amici.",
+    "event.boards.create":
+        "Crea un gruppo",
+    "event.boards.paused":
+        "Condivisione in pausa",
+    "event.boards.you":
+        "tu",
+    "event.banner.upcoming":
+        "Natale 2026 inizia tra {n} giorni: 14 giorni, 14 giochi invernali",
+    "event.banner.live":
+        "Natale 2026 in corso: giorno {day}/{total}",
+    "event.banner.cta":
+        "Vedi evento",
+    "event.ended.note":
+        "L'evento è terminato. Grazie per aver giocato su Game9K!",
+    "event.error":
+        "Impossibile caricare l'evento. Riprova tra qualche minuto.",
+    "badge.christmas2026.name":
+        "Natale 2026",
+    "badge.christmas2026.desc":
+        "Completa la sfida per {target} giorni durante Natale 2026",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

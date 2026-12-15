@@ -10,13 +10,11 @@
  */
 
 import { playComboGames } from '@/src/data/playcombo-games';
-import type { PlayComboCategoryId } from '@/src/data/playcombo';
+import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
+import { CATEGORY_SKILLS, SHELF_MIN, SHELF_SIZE, baseScore, type HomeShelfId, type HomeShelves, type ShelfGame } from './shared';
 
-export type HomeShelfId = 'quick' | 'brain' | 'friends' | 'fresh';
-export const HOME_SHELF_IDS: HomeShelfId[] = ['quick', 'brain', 'friends', 'fresh'];
-export const SHELF_SIZE = 24;
-/** A shelf with fewer games than this is left out rather than shown half-empty. */
-export const SHELF_MIN = 4;
+export * from './shared';
+
 const QUICK_ROUND_MS = 5 * 60_000;
 const FRESH_DAYS = 30;
 const BRAIN_SKILLS = new Set(['MEMORY', 'LOGIC', 'MATH']);
@@ -24,42 +22,6 @@ const AGE_ORDER = ['ALL', '12+', '16+', '18+'];
 
 /** Categories whose rounds are short, used until measured round lengths exist. */
 const QUICK_CATEGORIES = new Set<PlayComboCategoryId>(['arcade', '2048', 'match3', 'quiz', 'sports', 'stickman']);
-
-/** Mirror of the curation seed, for when the database cannot be read. */
-export const CATEGORY_SKILLS: Record<PlayComboCategoryId, [string, string | null]> = {
-    puzzle: ['LOGIC', null],
-    '2048': ['LOGIC', 'MATH'],
-    mahjong: ['MEMORY', 'LOGIC'],
-    match3: ['LOGIC', 'MEMORY'],
-    cards: ['MEMORY', 'LOGIC'],
-    quiz: ['LANGUAGE', 'MEMORY'],
-    shooter: ['REFLEX', null],
-    stickman: ['REFLEX', null],
-    arcade: ['REFLEX', null],
-    racing: ['REFLEX', null],
-    sports: ['REFLEX', null],
-    platform: ['REFLEX', 'LOGIC'],
-    adventure: ['REFLEX', 'LOGIC'],
-    girls: ['CREATIVITY', null],
-};
-
-export interface ShelfGame {
-    slug: string;
-    /** Quality score 0..100, null until the nightly job has scored the game. */
-    q: number | null;
-    /** Rounds in the last 7 days, scaled 0..1 against the busiest game. */
-    trend: number;
-    /** 1 for a game added today, falling to 0 at 30 days. */
-    fresh: number;
-    skills: string[];
-    age: string;
-}
-
-export interface HomeShelves {
-    generatedAt: string;
-    source: 'db' | 'catalogue';
-    shelves: Array<{ id: HomeShelfId; games: ShelfGame[] }>;
-}
 
 interface CurationRow {
     gameSlug: string;
@@ -75,11 +37,6 @@ export function ageAllowed(rating: string, limit: string): boolean {
     const r = AGE_ORDER.indexOf(rating);
     const l = AGE_ORDER.indexOf(limit);
     return r >= 0 && l >= 0 && r <= l;
-}
-
-/** Base order before the client's taste: 0.30 Q + 0.15 trend + 0.10 freshness (taste is 0.45). */
-export function baseScore(g: ShelfGame): number {
-    return 0.3 * ((g.q ?? 50) / 100) + 0.15 * g.trend + 0.1 * g.fresh;
 }
 
 /**
@@ -99,7 +56,7 @@ const CATALOGUE_RANK = (() => {
 })();
 export const catalogueRank = (slug: string) => CATALOGUE_RANK.get(slug) ?? Number.MAX_SAFE_INTEGER;
 
-const byBase = (a: ShelfGame, b: ShelfGame) => baseScore(b) - baseScore(a) || catalogueRank(a.slug) - catalogueRank(b.slug);
+const byBase = (a: ShelfGame, b: ShelfGame) => baseScore(b) - baseScore(a) || a.rank - b.rank;
 
 export function assembleShelves(
     rows: CurationRow[],
@@ -121,6 +78,7 @@ export function assembleShelves(
             fresh: r.shelf === 'TRIAL' ? Math.max(0, 1 - ageDays / FRESH_DAYS) : 0,
             skills: [r.primarySkill, r.secondarySkill].filter((s): s is string => Boolean(s)),
             age: r.ageRating,
+            rank: catalogueRank(r.gameSlug),
         };
     };
 
@@ -156,5 +114,14 @@ export function catalogueShelves(ageLimit: string, now: Date = new Date()): Home
             updatedAt: new Date(0),
         }));
     const empty = { q: new Map(), rounds: new Map(), medianRoundMs: new Map() };
-    return { generatedAt: now.toISOString(), source: 'catalogue', shelves: assembleShelves(rows, empty, now, ageLimit) };
+    return withGames({ generatedAt: now.toISOString(), source: 'catalogue', shelves: assembleShelves(rows, empty, now, ageLimit) });
+}
+
+/** Attach card data for every shelf game (descriptions trimmed for the payload). */
+export function withGames(data: Omit<HomeShelves, 'games'>): HomeShelves {
+    const slugs = new Set(data.shelves.flatMap((s) => s.games.map((g) => g.slug)));
+    const games: PlayComboGame[] = playComboGames
+        .filter((g) => slugs.has(g.id))
+        .map((g) => ({ ...g, description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
+    return { ...data, games };
 }
