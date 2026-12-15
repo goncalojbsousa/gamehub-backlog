@@ -1927,6 +1927,30 @@ const vi = {
         "Toán",
     "skill.CREATIVITY":
         "Sáng tạo",
+    "home.shelf.continue":
+        "Chơi tiếp",
+    "home.shelf.quick":
+        "Giải trí 5 phút",
+    "home.shelf.quickSub":
+        "Vào là chơi, mỗi lượt chỉ vài phút.",
+    "home.shelf.brain":
+        "Rèn trí nhớ và logic",
+    "home.shelf.brainSub":
+        "Giải đố, ghép hình, mạt chược, tính nhẩm.",
+    "home.shelf.friends":
+        "Chơi cùng bạn",
+    "home.shelf.friendsSub":
+        "Có điểm số để thách bạn bè vượt qua.",
+    "home.shelf.fresh":
+        "Mới lên kệ",
+    "home.shelf.freshSub":
+        "Đang chơi thử 30 ngày, bạn chấm giúp nhé.",
+    "home.categories":
+        "Theo thể loại",
+    "home.allGames":
+        "Xem toàn bộ kho game",
+    "home.awaited":
+        "Game đáng chờ",
 };
 
 const en: Catalogue = {
@@ -3794,6 +3818,30 @@ const en: Catalogue = {
         "Math",
     "skill.CREATIVITY":
         "Creativity",
+    "home.shelf.continue":
+        "Continue playing",
+    "home.shelf.quick":
+        "5-minute breaks",
+    "home.shelf.quickSub":
+        "Jump in; each round takes a few minutes.",
+    "home.shelf.brain":
+        "Train memory and logic",
+    "home.shelf.brainSub":
+        "Puzzles, matching, mahjong and number games.",
+    "home.shelf.friends":
+        "Play with friends",
+    "home.shelf.friendsSub":
+        "Games with a score your friends can try to beat.",
+    "home.shelf.fresh":
+        "New on the shelf",
+    "home.shelf.freshSub":
+        "On a 30-day trial — your play helps decide.",
+    "home.categories":
+        "By category",
+    "home.allGames":
+        "See all games",
+    "home.awaited":
+        "Games worth waiting for",
 };
 
 const zh: Catalogue = {
@@ -5661,6 +5709,30 @@ const zh: Catalogue = {
         "数学",
     "skill.CREATIVITY":
         "创造力",
+    "home.shelf.continue":
+        "继续游戏",
+    "home.shelf.quick":
+        "5 分钟小憩",
+    "home.shelf.quickSub":
+        "即点即玩，每局只需几分钟。",
+    "home.shelf.brain":
+        "锻炼记忆与逻辑",
+    "home.shelf.brainSub":
+        "解谜、配对、麻将和数字游戏。",
+    "home.shelf.friends":
+        "和朋友一起玩",
+    "home.shelf.friendsSub":
+        "有分数，可挑战好友超越。",
+    "home.shelf.fresh":
+        "新上架",
+    "home.shelf.freshSub":
+        "30 天试玩中，你的游玩帮助决定去留。",
+    "home.categories":
+        "按类别",
+    "home.allGames":
+        "查看全部游戏",
+    "home.awaited":
+        "值得期待的游戏",
 };
 
 const es: Catalogue = {
@@ -7528,6 +7600,30 @@ const es: Catalogue = {
         "Matemáticas",
     "skill.CREATIVITY":
         "Creatividad",
+    "home.shelf.continue":
+        "Seguir jugando",
+    "home.shelf.quick":
+        "Pausas de 5 minutos",
+    "home.shelf.quickSub":
+        "Entra y juega; cada ronda dura unos minutos.",
+    "home.shelf.brain":
+        "Entrena memoria y lógica",
+    "home.shelf.brainSub":
+        "Puzles, parejas, mahjong y números.",
+    "home.shelf.friends":
+        "Juega con amigos",
+    "home.shelf.friendsSub":
+        "Con puntuación para retar a tus amigos.",
+    "home.shelf.fresh":
+        "Recién llegados",
+    "home.shelf.freshSub":
+        "En prueba 30 días: tu juego ayuda a decidir.",
+    "home.categories":
+        "Por categoría",
+    "home.allGames":
+        "Ver todos los juegos",
+    "home.awaited":
+        "Juegos muy esperados",
 };
 
 const hi: Catalogue = {
@@ -9395,6 +9491,30 @@ const hi: Catalogue = {
         "गणित",
     "skill.CREATIVITY":
         "रचनात्मकता",
+    "home.shelf.continue":
+        "खेलना जारी रखें",
+    "home.shelf.quick":
+        "5 मिनट का मनोरंजन",
+    "home.shelf.quickSub":
+        "तुरंत खेलें; हर राउंड कुछ मिनट का।",
+    "home.shelf.brain":
+        "स्मृति और तर्क का अभ्यास",
+    "home.shelf.brainSub":
+        "पहेलियाँ, मिलान, माहजोंग और संख्या खेल।",
+    "home.shelf.friends":
+        "दोस्तों के साथ खेलें",
+    "home.shelf.friendsSub":
+        "स्कोर वाले खेल, दोस्तों को चुनौती दें।",
+    "home.shelf.fresh":
+        "नए खेल",
+    "home.shelf.freshSub":
+        "30 दिन के परीक्षण में — आपका खेलना तय करेगा।",
+    "home.categories":
+        "श्रेणी के अनुसार",
+    "home.allGames":
+        "सभी गेम देखें",
+    "home.awaited":
+        "इंतज़ार के लायक गेम",
 };
 
 const ar: Catalogue = {
@@ -11262,6 +11382,30 @@ const ar: Catalogue = {
         "الرياضيات",
     "skill.CREATIVITY":
         "الإبداع",
+    "home.shelf.continue":
+        "تابع اللعب",
+    "home.shelf.quick":
+        "استراحة 5 دقائق",
+    "home.shelf.quickSub":
+        "ادخل والعب؛ كل جولة بضع دقائق.",
+    "home.shelf.brain":
+        "درّب الذاكرة والمنطق",
+    "home.shelf.brainSub":
+        "ألغاز ومطابقة وماجونغ وأرقام.",
+    "home.shelf.friends":
+        "العب مع الأصدقاء",
+    "home.shelf.friendsSub":
+        "ألعاب بنتيجة يتحدّاها أصدقاؤك.",
+    "home.shelf.fresh":
+        "جديد على الرف",
+    "home.shelf.freshSub":
+        "تجربة 30 يومًا، ولعبك يساعد في القرار.",
+    "home.categories":
+        "حسب الفئة",
+    "home.allGames":
+        "عرض كل الألعاب",
+    "home.awaited":
+        "ألعاب تستحق الانتظار",
 };
 
 const fr: Catalogue = {
@@ -13129,6 +13273,30 @@ const fr: Catalogue = {
         "Maths",
     "skill.CREATIVITY":
         "Créativité",
+    "home.shelf.continue":
+        "Reprendre",
+    "home.shelf.quick":
+        "Pauses de 5 minutes",
+    "home.shelf.quickSub":
+        "On lance et on joue : quelques minutes par manche.",
+    "home.shelf.brain":
+        "Mémoire et logique",
+    "home.shelf.brainSub":
+        "Énigmes, paires, mahjong et chiffres.",
+    "home.shelf.friends":
+        "À jouer entre amis",
+    "home.shelf.friendsSub":
+        "Avec un score que vos amis peuvent battre.",
+    "home.shelf.fresh":
+        "Nouveautés",
+    "home.shelf.freshSub":
+        "À l'essai 30 jours : vos parties aident à décider.",
+    "home.categories":
+        "Par catégorie",
+    "home.allGames":
+        "Voir tous les jeux",
+    "home.awaited":
+        "Jeux très attendus",
 };
 
 const pt: Catalogue = {
@@ -14996,6 +15164,30 @@ const pt: Catalogue = {
         "Matemática",
     "skill.CREATIVITY":
         "Criatividade",
+    "home.shelf.continue":
+        "Continuar jogando",
+    "home.shelf.quick":
+        "Pausas de 5 minutos",
+    "home.shelf.quickSub":
+        "Entre e jogue; cada rodada leva poucos minutos.",
+    "home.shelf.brain":
+        "Treine memória e lógica",
+    "home.shelf.brainSub":
+        "Quebra-cabeças, pares, mahjong e números.",
+    "home.shelf.friends":
+        "Jogue com amigos",
+    "home.shelf.friendsSub":
+        "Com pontuação para desafiar amigos.",
+    "home.shelf.fresh":
+        "Novidades",
+    "home.shelf.freshSub":
+        "Em teste por 30 dias: seu jogo ajuda a decidir.",
+    "home.categories":
+        "Por categoria",
+    "home.allGames":
+        "Ver todos os jogos",
+    "home.awaited":
+        "Jogos aguardados",
 };
 
 const ru: Catalogue = {
@@ -16863,6 +17055,30 @@ const ru: Catalogue = {
         "Математика",
     "skill.CREATIVITY":
         "Креативность",
+    "home.shelf.continue":
+        "Продолжить",
+    "home.shelf.quick":
+        "Отдых на 5 минут",
+    "home.shelf.quickSub":
+        "Сразу в игру: раунд занимает пару минут.",
+    "home.shelf.brain":
+        "Память и логика",
+    "home.shelf.brainSub":
+        "Головоломки, пары, маджонг и числа.",
+    "home.shelf.friends":
+        "Играйте с друзьями",
+    "home.shelf.friendsSub":
+        "Есть счёт — бросьте вызов друзьям.",
+    "home.shelf.fresh":
+        "Новинки",
+    "home.shelf.freshSub":
+        "На пробе 30 дней — ваша игра поможет решить.",
+    "home.categories":
+        "По жанрам",
+    "home.allGames":
+        "Все игры",
+    "home.awaited":
+        "Ожидаемые игры",
 };
 
 const ja: Catalogue = {
@@ -18730,6 +18946,30 @@ const ja: Catalogue = {
         "算数",
     "skill.CREATIVITY":
         "創造力",
+    "home.shelf.continue":
+        "続きから遊ぶ",
+    "home.shelf.quick":
+        "5分間の息抜き",
+    "home.shelf.quickSub":
+        "すぐ遊べて、1ラウンド数分。",
+    "home.shelf.brain":
+        "記憶力と論理を鍛える",
+    "home.shelf.brainSub":
+        "パズル、ペア合わせ、麻雀、数字。",
+    "home.shelf.friends":
+        "友だちと遊ぶ",
+    "home.shelf.friendsSub":
+        "スコアで友だちに挑戦できる。",
+    "home.shelf.fresh":
+        "新着",
+    "home.shelf.freshSub":
+        "30日間のお試し中。あなたのプレイが決め手に。",
+    "home.categories":
+        "カテゴリ別",
+    "home.allGames":
+        "すべてのゲーム",
+    "home.awaited":
+        "期待の新作",
 };
 
 const ko: Catalogue = {
@@ -20597,6 +20837,30 @@ const ko: Catalogue = {
         "수학",
     "skill.CREATIVITY":
         "창의력",
+    "home.shelf.continue":
+        "이어서 플레이",
+    "home.shelf.quick":
+        "5분 휴식",
+    "home.shelf.quickSub":
+        "바로 시작, 한 라운드 몇 분.",
+    "home.shelf.brain":
+        "기억력과 논리 훈련",
+    "home.shelf.brainSub":
+        "퍼즐, 짝 맞추기, 마작, 숫자 게임.",
+    "home.shelf.friends":
+        "친구와 함께",
+    "home.shelf.friendsSub":
+        "점수로 친구에게 도전하세요.",
+    "home.shelf.fresh":
+        "새로 들어온 게임",
+    "home.shelf.freshSub":
+        "30일 체험 중, 플레이가 결정에 도움돼요.",
+    "home.categories":
+        "카테고리별",
+    "home.allGames":
+        "전체 게임 보기",
+    "home.awaited":
+        "기대작",
 };
 
 const it: Catalogue = {
@@ -22464,6 +22728,30 @@ const it: Catalogue = {
         "Matematica",
     "skill.CREATIVITY":
         "Creatività",
+    "home.shelf.continue":
+        "Continua a giocare",
+    "home.shelf.quick":
+        "Pause da 5 minuti",
+    "home.shelf.quickSub":
+        "Entra e gioca: pochi minuti a turno.",
+    "home.shelf.brain":
+        "Allena memoria e logica",
+    "home.shelf.brainSub":
+        "Rompicapi, coppie, mahjong e numeri.",
+    "home.shelf.friends":
+        "Gioca con gli amici",
+    "home.shelf.friendsSub":
+        "Con un punteggio da far battere agli amici.",
+    "home.shelf.fresh":
+        "Novità",
+    "home.shelf.freshSub":
+        "In prova 30 giorni: il tuo gioco aiuta a decidere.",
+    "home.categories":
+        "Per categoria",
+    "home.allGames":
+        "Vedi tutti i giochi",
+    "home.awaited":
+        "Giochi attesi",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

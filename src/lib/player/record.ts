@@ -170,3 +170,8 @@ export async function readDay(playerId: string, day: string = vnDay()): Promise<
         return row ?? null;
     });
 }
+
+/** Every game this player has played on this device (A1 taste). */
+export async function readAllGameStats(playerId: string): Promise<LocalGameStat[]> {
+    return inTx(['gameStats'], 'readonly', (tx) => getAllByPlayer<LocalGameStat>(tx, 'gameStats', playerId));
+}

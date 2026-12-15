@@ -1,0 +1,51 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { ageAllowed, catalogueShelves, SHELF_SIZE, type ShelfGame } from '../../src/lib/shelves/home';
+import { DISCOVERY_SLOTS, orderShelf, skillWeights, taste } from '../../src/lib/shelves/taste';
+
+const game = (slug: string, skills: string[], q: number | null = null): ShelfGame => ({ slug, q, trend: 0, fresh: 0, skills, age: 'ALL' });
+
+test('age limits keep older ratings out', () => {
+    assert.equal(ageAllowed('ALL', 'ALL'), true);
+    assert.equal(ageAllowed('12+', 'ALL'), false);
+    assert.equal(ageAllowed('12+', '16+'), true);
+    assert.equal(ageAllowed('18+', '16+'), false);
+});
+
+test('catalogue fallback builds need shelves without hidden card games or 18+', () => {
+    const data = catalogueShelves('16+');
+    assert.equal(data.source, 'catalogue');
+    const ids = data.shelves.map((s) => s.id);
+    assert.ok(ids.includes('quick') && ids.includes('brain'));
+    // No SDK games and no trial games yet: those shelves stay out rather than half-empty.
+    assert.ok(!ids.includes('friends') && !ids.includes('fresh'));
+    const brain = data.shelves.find((s) => s.id === 'brain')!;
+    assert.ok(brain.games.every((g) => ['MEMORY', 'LOGIC', 'MATH'].includes(g.skills[0])));
+    assert.ok(data.shelves.every((s) => s.games.every((g) => g.age !== '18+')));
+    const shooterOutForKids = catalogueShelves('ALL').shelves.every((s) => s.games.every((g) => g.age === 'ALL'));
+    assert.ok(shooterOutForKids);
+});
+
+test('taste is neutral without play and follows played skills', () => {
+    assert.equal(taste(game('a', ['LOGIC']), new Map()), 0.5);
+    const w = skillWeights([{ skills: ['MEMORY', 'LOGIC'], rounds: 10 }, { skills: ['REFLEX'], rounds: 2 }]);
+    assert.equal(w.get('MEMORY'), 1);
+    assert.ok(taste(game('m', ['MEMORY']), w) > taste(game('r', ['REFLEX']), w));
+});
+
+test('ordering puts taste first, keeps the size, and is stable per seed', () => {
+    const games = [
+        ...Array.from({ length: 30 }, (_, i) => game(`r${String(i).padStart(2, '0')}`, ['REFLEX'])),
+        ...Array.from({ length: 30 }, (_, i) => game(`m${String(i).padStart(2, '0')}`, ['MEMORY'])),
+    ];
+    const w = skillWeights([{ skills: ['MEMORY'], rounds: 5 }]);
+    const a = orderShelf(games, w, SHELF_SIZE, 'p:2026-12-15:brain');
+    const b = orderShelf(games, w, SHELF_SIZE, 'p:2026-12-15:brain');
+    assert.equal(a.length, SHELF_SIZE);
+    assert.deepEqual(a.map((g) => g.slug), b.map((g) => g.slug));
+    assert.equal(new Set(a.map((g) => g.slug)).size, SHELF_SIZE);
+    const discovery = new Set(DISCOVERY_SLOTS);
+    a.forEach((g, i) => {
+        if (!discovery.has(i)) assert.ok(g.slug.startsWith('m'), `slot ${i} should follow taste`);
+    });
+});

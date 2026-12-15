@@ -1,0 +1,44 @@
+import { unstable_cache } from 'next/cache';
+import { prisma } from '@/src/lib/prisma';
+import { vnDay } from '@/src/lib/player/ids';
+import { assembleShelves, catalogueShelves, type HomeShelves } from './home';
+
+export const SHELVES_TTL_S = 600;
+
+async function readSignals() {
+    const since = new Date(`${vnDay()}T00:00:00.000Z`);
+    since.setUTCDate(since.getUTCDate() - 6);
+    const latest = await prisma.gameQualitySnapshot.findFirst({ orderBy: { computedOn: 'desc' }, select: { computedOn: true } });
+    const [rows, qRows, roundRows] = await Promise.all([
+        prisma.gameCuration.findMany({
+            select: { gameSlug: true, shelf: true, ageRating: true, primarySkill: true, secondarySkill: true, hasResultSdk: true, updatedAt: true },
+        }),
+        latest
+            ? prisma.gameQualitySnapshot.findMany({ where: { computedOn: latest.computedOn }, select: { gameSlug: true, q: true } })
+            : Promise.resolve([]),
+        prisma.playerGameDay.groupBy({ by: ['gameSlug'], where: { day: { gte: since } }, _sum: { rounds: true } }),
+    ]);
+    return {
+        rows,
+        q: new Map(qRows.filter((r) => r.q !== null).map((r) => [r.gameSlug, Number(r.q)])),
+        rounds: new Map(roundRows.map((r) => [r.gameSlug, Number(r._sum.rounds ?? 0)])),
+        // Measured round lengths arrive with the nightly job (A5); until then the category decides.
+        medianRoundMs: new Map<string, number>(),
+    };
+}
+
+async function build(ageLimit: string): Promise<HomeShelves> {
+    try {
+        const s = await readSignals();
+        if (s.rows.length === 0) return catalogueShelves(ageLimit);
+        const now = new Date();
+        return { generatedAt: now.toISOString(), source: 'db', shelves: assembleShelves(s.rows, s, now, ageLimit) };
+    } catch (error) {
+        console.error('home shelves: database read failed, using the catalogue', error);
+        return catalogueShelves(ageLimit);
+    }
+}
+
+/** Home shelves for an age limit, cached for 10 minutes across requests. */
+// The key outlives deployments in the data cache: bump it when the shelf logic changes.
+export const homeShelves = unstable_cache(build, ['home-shelves-v1'], { revalidate: SHELVES_TTL_S });
