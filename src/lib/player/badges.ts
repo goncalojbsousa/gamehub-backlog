@@ -19,9 +19,11 @@ export interface BadgeStats {
     qualifiedReferrals: number;
     /** C5: challenge days done in Giáng Sinh 2026; absent before the event starts. */
     christmas2026Days?: number;
+    /** C5: challenge days done in Tết 2027; absent before the event starts. */
+    tet2027Days?: number;
 }
 
-export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026';
+export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027';
 
 export interface DataBadge {
     id: DataBadgeId;
@@ -42,6 +44,7 @@ const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: k
     { id: 'guide', tiers: [3], metric: 'qualifiedReferrals' },
     // Seasonal (C5): listed only once the server sends its number.
     { id: 'christmas2026', tiers: [10], metric: 'christmas2026Days' },
+    { id: 'tet2027', tiers: [10], metric: 'tet2027Days' },
 ];
 
 export function computeDataBadges(stats: BadgeStats): DataBadge[] {

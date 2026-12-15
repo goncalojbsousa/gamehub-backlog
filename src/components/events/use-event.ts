@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
-import type { EventPhase } from '@/src/lib/events/christmas2026';
+import type { EventPhase } from '@/src/lib/events/seasonal';
 import type { DailyGoal } from '@/src/components/daily/use-daily';
 
 export interface EventData {

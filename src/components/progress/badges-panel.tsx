@@ -34,6 +34,7 @@ export function BadgesPanel() {
                 personalBests: progress?.stats?.personalBests ?? 0,
                 qualifiedReferrals: progress?.stats?.qualifiedReferrals ?? 0,
                 christmas2026Days: progress?.stats?.christmas2026Days,
+                tet2027Days: progress?.stats?.tet2027Days,
             }),
         [progress]
     );

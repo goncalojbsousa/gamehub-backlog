@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * C5 · Giáng Sinh 2026 page: today's challenge, the player's points and badge
+ * C5 · Seasonal event page (Giáng Sinh 2026, Tết 2027…): today's challenge, the player's points and badge
  * progress, the 14-day calendar, and one board per friend group.
  */
 
@@ -11,7 +11,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl } from '@/src/data/playcombo';
-import { CHRISTMAS_2026, daysUntilStart } from '@/src/lib/events/christmas2026';
+import { daysUntilStart, findSeasonalEvent, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
 
 type T = ReturnType<typeof useLanguage>['t'];
@@ -25,6 +25,8 @@ function ratio(c: NonNullable<EventData['todayChallenge']>): number {
 }
 
 export function EventView({ slug }: { slug: string }) {
+    // The page only renders known slugs (page.tsx), so the event is always found.
+    const event = findSeasonalEvent(slug)!;
     const { t } = useLanguage();
     const player = useOptionalPlayer();
     const { data, failed } = useEvent(slug);
@@ -38,15 +40,15 @@ export function EventView({ slug }: { slug: string }) {
 
     return (
         <div className="container mx-auto max-w-4xl px-4 py-6 lg:px-8">
-            <header className="overflow-hidden rounded-lg bg-gradient-to-br from-emerald-800 via-emerald-900 to-red-900 p-6 text-white sm:p-8">
-                <p className="text-sm font-semibold uppercase tracking-widest text-emerald-200">
-                    {data ? t(`event.phase.${data.phase}` as TranslationKey, { n: daysUntilStart(data.today) }) : ' '}
+            <header className={`overflow-hidden rounded-lg p-6 text-white sm:p-8 ${event.theme.header}`}>
+                <p className={`text-sm font-semibold uppercase tracking-widest ${event.theme.kicker}`}>
+                    {data ? t(`event.phase.${data.phase}` as TranslationKey, { n: daysUntilStart(data.today, event) }) : ' '}
                 </p>
                 <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-                    <span aria-hidden="true">🎄 </span>
-                    {t('event.xmas.title')}
+                    <span aria-hidden="true">{event.emoji} </span>
+                    {t(event.copy.title)}
                 </h1>
-                <p className="mt-2 max-w-xl text-emerald-50">{t('event.xmas.subtitle')}</p>
+                <p className={`mt-2 max-w-xl ${event.theme.subtitle}`}>{t(event.copy.subtitle)}</p>
             </header>
 
             {failed ? <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-6 text-color_text_sec">{t('event.error')}</p> : null}
@@ -58,10 +60,10 @@ export function EventView({ slug }: { slug: string }) {
                     {data.phase === 'ended' ? (
                         <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-6 text-color_text">{t('event.ended.note')}</p>
                     ) : null}
-                    <ScoreCard data={data} t={t} />
+                    <ScoreCard data={data} t={t} event={event} />
                     <Calendar data={data} t={t} />
                     <Boards data={data} t={t} slug={slug} />
-                    <Rules t={t} />
+                    <Rules t={t} event={event} />
                 </>
             ) : null}
         </div>
@@ -111,10 +113,10 @@ function TodayCard({ data, t }: { data: EventData; t: T }) {
     );
 }
 
-function ScoreCard({ data, t }: { data: EventData; t: T }) {
+function ScoreCard({ data, t, event }: { data: EventData; t: T; event: SeasonalEvent }) {
     const score = data.score ?? { points: 0, daysDone: 0, badge: false };
     const total = data.days.length;
-    const pct = Math.min(1, score.daysDone / CHRISTMAS_2026.badgeDays);
+    const pct = Math.min(1, score.daysDone / event.badgeDays);
     return (
         <section aria-labelledby="event-score" className="mt-6 grid gap-4 rounded-lg border border-border_detail bg-color_sec p-4 sm:grid-cols-3 sm:p-6">
             <h2 id="event-score" className="sr-only">
@@ -129,10 +131,10 @@ function ScoreCard({ data, t }: { data: EventData; t: T }) {
                 <p className="mt-1 text-lg font-semibold text-color_text">{t('event.daysDone', { n: score.daysDone, total })}</p>
             </div>
             <div>
-                <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('badge.christmas2026.name')}</p>
+                <p className="text-xs uppercase tracking-wide text-color_text_sec">{t(`badge.${event.badge}.name` as TranslationKey)}</p>
                 <p className="mt-1 text-sm text-color_text">
                     <span aria-hidden="true">{score.badge ? '🏅 ' : '🔒 '}</span>
-                    {score.badge ? t('event.badgeEarned') : t('event.badgeProgress', { target: CHRISTMAS_2026.badgeDays })}
+                    {score.badge ? t(event.copy.badgeEarned) : t(event.copy.badgeProgress, { target: event.badgeDays })}
                 </p>
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
                     <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.round(pct * 100)}%` }} />
@@ -151,7 +153,7 @@ function Calendar({ data, t }: { data: EventData; t: T }) {
             <ol className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-7">
                 {data.days.map((d) => {
                     const isToday = d.day === data.today;
-                    const label = `${Number(d.day.slice(8, 10))}/12`;
+                    const label = `${Number(d.day.slice(8, 10))}/${d.day.slice(5, 7)}`;
                     const body = (
                         <>
                             <div className="relative aspect-[4/3] bg-zinc-200 dark:bg-zinc-800">
@@ -249,7 +251,7 @@ function Boards({ data, t, slug }: { data: EventData; t: T; slug: string }) {
     );
 }
 
-function Rules({ t }: { t: T }) {
+function Rules({ t, event }: { t: T; event: SeasonalEvent }) {
     return (
         <section aria-labelledby="event-rules" className="mt-8 rounded-lg border border-border_detail bg-color_sec p-4 sm:p-6">
             <h2 id="event-rules" className="font-bold text-color_text">
@@ -258,7 +260,7 @@ function Rules({ t }: { t: T }) {
             <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-color_text_sec">
                 <li>{t('event.rules.challenge')}</li>
                 <li>{t('event.rules.rounds')}</li>
-                <li>{t('event.badgeProgress', { target: CHRISTMAS_2026.badgeDays })}</li>
+                <li>{t(event.copy.badgeProgress, { target: event.badgeDays })}</li>
                 <li>{t('event.rules.fair')}</li>
             </ul>
         </section>
