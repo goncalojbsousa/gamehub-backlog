@@ -102,6 +102,15 @@ export const NavbarLinks = () => {
                     {t('nav.playground')}
                 </Link>
 
+                {/* A7: the IGDB side (PC/console tracking, prices) lives behind
+                    this one entry; on narrower screens it is in the phone menu. */}
+                <Link
+                    href="/pc"
+                    className="hidden 2xl:inline-block whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                >
+                    {t('nav.pcConsole')}
+                </Link>
+
             </div>
 
             {/* MENU BUTTON */}
@@ -164,6 +173,14 @@ export const NavbarLinks = () => {
                             >
                                 <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">🕹</span>
                                 {t('nav.playground')}
+                            </Link>
+                            <Link
+                                href="/pc"
+                                onClick={toggleMobileMenu}
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
+                            >
+                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">🎮</span>
+                                {t('nav.pcConsole')}
                             </Link>
                             <Link
                                 href="/search"

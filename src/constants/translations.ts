@@ -2491,6 +2491,22 @@ const vi = {
         "Đăng nhập để đánh giá game này và giúp người khác chọn game hay.",
     "reviewPrompt.write":
         "Viết đánh giá",
+    "nav.pcConsole":
+        "Game PC/console",
+    "pc.title":
+        "Game PC/console",
+    "pc.lead":
+        "Theo dõi game PC/console bạn đang chơi hoặc định chơi, và so sánh giá trước khi mua.",
+    "pc.searchPlaceholder":
+        "Tìm game PC/console…",
+    "pc.popular":
+        "Đang được quan tâm",
+    "gamepage.foldInfo":
+        "Thông tin",
+    "gamepage.foldAbout":
+        "Giới thiệu",
+    "gamepage.foldRelated":
+        "Game liên quan",
 };
 
 const en: Catalogue = {
@@ -4922,6 +4938,22 @@ const en: Catalogue = {
         "Sign in to rate this game and help others find good ones.",
     "reviewPrompt.write":
         "Write a review",
+    "nav.pcConsole":
+        "PC/console games",
+    "pc.title":
+        "PC & console games",
+    "pc.lead":
+        "Track the PC and console games you play or plan to play, and compare prices before you buy.",
+    "pc.searchPlaceholder":
+        "Search PC/console games…",
+    "pc.popular":
+        "Popular right now",
+    "gamepage.foldInfo":
+        "Details",
+    "gamepage.foldAbout":
+        "About",
+    "gamepage.foldRelated":
+        "Related games",
 };
 
 const zh: Catalogue = {
@@ -7353,6 +7385,22 @@ const zh: Catalogue = {
         "登录后即可评价此游戏，帮助他人找到好游戏。",
     "reviewPrompt.write":
         "写评价",
+    "nav.pcConsole":
+        "PC/主机游戏",
+    "pc.title":
+        "PC 与主机游戏",
+    "pc.lead":
+        "记录你在玩或想玩的 PC/主机游戏，购买前比较价格。",
+    "pc.searchPlaceholder":
+        "搜索 PC/主机游戏…",
+    "pc.popular":
+        "当下热门",
+    "gamepage.foldInfo":
+        "详情",
+    "gamepage.foldAbout":
+        "简介",
+    "gamepage.foldRelated":
+        "相关游戏",
 };
 
 const es: Catalogue = {
@@ -9784,6 +9832,22 @@ const es: Catalogue = {
         "Inicia sesión para valorar este juego y ayudar a otros a elegir.",
     "reviewPrompt.write":
         "Escribir reseña",
+    "nav.pcConsole":
+        "Juegos de PC/consola",
+    "pc.title":
+        "Juegos de PC y consola",
+    "pc.lead":
+        "Sigue los juegos de PC y consola que juegas o quieres jugar, y compara precios antes de comprar.",
+    "pc.searchPlaceholder":
+        "Buscar juegos de PC/consola…",
+    "pc.popular":
+        "Populares ahora",
+    "gamepage.foldInfo":
+        "Detalles",
+    "gamepage.foldAbout":
+        "Acerca de",
+    "gamepage.foldRelated":
+        "Juegos relacionados",
 };
 
 const hi: Catalogue = {
@@ -12215,6 +12279,22 @@ const hi: Catalogue = {
         "इस गेम को रेट करने और दूसरों की मदद के लिए साइन इन करें।",
     "reviewPrompt.write":
         "समीक्षा लिखें",
+    "nav.pcConsole":
+        "PC/कंसोल गेम",
+    "pc.title":
+        "PC और कंसोल गेम",
+    "pc.lead":
+        "जिन PC/कंसोल गेम को आप खेल रहे हैं या खेलना चाहते हैं उन्हें ट्रैक करें और खरीदने से पहले दाम तुलना करें।",
+    "pc.searchPlaceholder":
+        "PC/कंसोल गेम खोजें…",
+    "pc.popular":
+        "अभी लोकप्रिय",
+    "gamepage.foldInfo":
+        "विवरण",
+    "gamepage.foldAbout":
+        "परिचय",
+    "gamepage.foldRelated":
+        "संबंधित गेम",
 };
 
 const ar: Catalogue = {
@@ -14646,6 +14726,22 @@ const ar: Catalogue = {
         "سجّل الدخول لتقييم هذه اللعبة ومساعدة الآخرين.",
     "reviewPrompt.write":
         "اكتب مراجعة",
+    "nav.pcConsole":
+        "ألعاب الحاسوب/المنصّات",
+    "pc.title":
+        "ألعاب الحاسوب والمنصّات",
+    "pc.lead":
+        "تابع ألعاب الحاسوب والمنصّات التي تلعبها أو تنوي لعبها، وقارن الأسعار قبل الشراء.",
+    "pc.searchPlaceholder":
+        "ابحث عن ألعاب الحاسوب/المنصّات…",
+    "pc.popular":
+        "الأكثر رواجًا الآن",
+    "gamepage.foldInfo":
+        "التفاصيل",
+    "gamepage.foldAbout":
+        "نبذة",
+    "gamepage.foldRelated":
+        "ألعاب ذات صلة",
 };
 
 const fr: Catalogue = {
@@ -17077,6 +17173,22 @@ const fr: Catalogue = {
         "Connectez-vous pour noter ce jeu et aider les autres à choisir.",
     "reviewPrompt.write":
         "Écrire un avis",
+    "nav.pcConsole":
+        "Jeux PC/console",
+    "pc.title":
+        "Jeux PC et console",
+    "pc.lead":
+        "Suivez les jeux PC et console auxquels vous jouez ou voulez jouer, et comparez les prix avant d'acheter.",
+    "pc.searchPlaceholder":
+        "Rechercher un jeu PC/console…",
+    "pc.popular":
+        "Populaires en ce moment",
+    "gamepage.foldInfo":
+        "Détails",
+    "gamepage.foldAbout":
+        "À propos",
+    "gamepage.foldRelated":
+        "Jeux associés",
 };
 
 const pt: Catalogue = {
@@ -19508,6 +19620,22 @@ const pt: Catalogue = {
         "Entre para avaliar este jogo e ajudar outros a escolher.",
     "reviewPrompt.write":
         "Escrever avaliação",
+    "nav.pcConsole":
+        "Jogos de PC/console",
+    "pc.title":
+        "Jogos de PC e console",
+    "pc.lead":
+        "Acompanhe os jogos de PC e console que você joga ou quer jogar e compare preços antes de comprar.",
+    "pc.searchPlaceholder":
+        "Buscar jogos de PC/console…",
+    "pc.popular":
+        "Populares agora",
+    "gamepage.foldInfo":
+        "Detalhes",
+    "gamepage.foldAbout":
+        "Sobre",
+    "gamepage.foldRelated":
+        "Jogos relacionados",
 };
 
 const ru: Catalogue = {
@@ -21939,6 +22067,22 @@ const ru: Catalogue = {
         "Войдите, чтобы оценить игру и помочь другим выбрать.",
     "reviewPrompt.write":
         "Написать отзыв",
+    "nav.pcConsole":
+        "Игры для ПК/консолей",
+    "pc.title":
+        "Игры для ПК и консолей",
+    "pc.lead":
+        "Отмечайте игры для ПК и консолей, в которые играете или хотите сыграть, и сравнивайте цены перед покупкой.",
+    "pc.searchPlaceholder":
+        "Поиск игр для ПК/консолей…",
+    "pc.popular":
+        "Популярное сейчас",
+    "gamepage.foldInfo":
+        "Сведения",
+    "gamepage.foldAbout":
+        "Об игре",
+    "gamepage.foldRelated":
+        "Похожие игры",
 };
 
 const ja: Catalogue = {
@@ -24370,6 +24514,22 @@ const ja: Catalogue = {
         "サインインしてこのゲームを評価し、みんなのゲーム選びを手伝おう。",
     "reviewPrompt.write":
         "レビューを書く",
+    "nav.pcConsole":
+        "PC/家庭用ゲーム",
+    "pc.title":
+        "PC・家庭用ゲーム",
+    "pc.lead":
+        "プレイ中・プレイ予定の PC/家庭用ゲームを記録し、購入前に価格を比較しよう。",
+    "pc.searchPlaceholder":
+        "PC/家庭用ゲームを検索…",
+    "pc.popular":
+        "いま人気",
+    "gamepage.foldInfo":
+        "詳細",
+    "gamepage.foldAbout":
+        "概要",
+    "gamepage.foldRelated":
+        "関連ゲーム",
 };
 
 const ko: Catalogue = {
@@ -26801,6 +26961,22 @@ const ko: Catalogue = {
         "로그인하고 이 게임을 평가해 다른 사람들을 도와주세요.",
     "reviewPrompt.write":
         "리뷰 쓰기",
+    "nav.pcConsole":
+        "PC/콘솔 게임",
+    "pc.title":
+        "PC·콘솔 게임",
+    "pc.lead":
+        "플레이 중이거나 할 예정인 PC·콘솔 게임을 기록하고 구매 전에 가격을 비교하세요.",
+    "pc.searchPlaceholder":
+        "PC/콘솔 게임 검색…",
+    "pc.popular":
+        "지금 인기",
+    "gamepage.foldInfo":
+        "정보",
+    "gamepage.foldAbout":
+        "소개",
+    "gamepage.foldRelated":
+        "관련 게임",
 };
 
 const it: Catalogue = {
@@ -29232,6 +29408,22 @@ const it: Catalogue = {
         "Accedi per valutare questo gioco e aiutare gli altri a scegliere.",
     "reviewPrompt.write":
         "Scrivi una recensione",
+    "nav.pcConsole":
+        "Giochi PC/console",
+    "pc.title":
+        "Giochi PC e console",
+    "pc.lead":
+        "Tieni traccia dei giochi PC e console che giochi o vuoi giocare e confronta i prezzi prima di comprare.",
+    "pc.searchPlaceholder":
+        "Cerca giochi PC/console…",
+    "pc.popular":
+        "Popolari ora",
+    "gamepage.foldInfo":
+        "Dettagli",
+    "gamepage.foldAbout":
+        "Informazioni",
+    "gamepage.foldRelated":
+        "Giochi correlati",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

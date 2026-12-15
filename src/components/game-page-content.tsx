@@ -7,12 +7,26 @@ import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
 import { formatPrice } from "@/src/utils/utils";
 import { targetKey } from '@/src/lib/gameTarget';
+import { MobileFold, type GameFold } from '@/src/components/mobile-fold';
 
 interface GameInfoProps {
     game: Game;
+    /** A7: which phone accordion panel is open, and how to toggle one. */
+    openFold: GameFold | null;
+    onToggleFold: (fold: GameFold) => void;
 }
 
-export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
+/** True when the game has anything for the "related games" panel. */
+export function hasRelatedGames(game: Game): boolean {
+    return Boolean(
+        game.parent_game ||
+            [game.expanded_games, game.expansions, game.dlcs, game.bundles, game.remakes, game.remasters, game.standalone_expansions, game.forks, game.similar_games].some(
+                (list) => list && list.length > 0,
+            ),
+    );
+}
+
+export const GamePageContent: React.FC<GameInfoProps> = ({ game, openFold, onToggleFold }) => {
     const [showAllDeals, setShowAllDeals] = useState(false);
     const { t, locale } = useLanguage();
     
@@ -47,7 +61,10 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
     };
 
     return (
-        <div className="space-y-8">
+        <div className="space-y-4 lg:space-y-8">
+            {(game.summary || game.storyline) && (
+            <MobileFold id="about" title={t('gamepage.foldAbout')} open={openFold === 'about'} onToggle={() => onToggleFold('about')}>
+            <div className="space-y-8">
             {/* Summary Section */}
             {game.summary && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
@@ -64,8 +81,13 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                 </div>
             )}
 
+            </div>
+            </MobileFold>
+            )}
+
             {/* Deals Section */}
             {game.deals && game.deals.length > 0 && (
+                <MobileFold id="deals" title={t('gamepage.bestDeals')} open={openFold === 'deals'} onToggle={() => onToggleFold('deals')}>
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
                     <h2 className="text-color_text text-2xl font-bold mb-6">{t('gamepage.bestDeals')}</h2>
                     <div className="space-y-4">
@@ -110,9 +132,12 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                         </button>
                     )}
                 </div>
+                </MobileFold>
             )}
 
             {/* Related Games Sections */}
+            {hasRelatedGames(game) && (
+            <MobileFold id="related" title={t('gamepage.foldRelated')} open={openFold === 'related'} onToggle={() => onToggleFold('related')}>
             <div className="space-y-8">
                 {/* Expanded Games */}
                 {game.expanded_games && game.expanded_games.length > 0 && (
@@ -214,6 +239,8 @@ export const GamePageContent: React.FC<GameInfoProps> = ({ game }) => {
                     </div>
                 )}
             </div>
+            </MobileFold>
+            )}
         </div>
     )
 }
