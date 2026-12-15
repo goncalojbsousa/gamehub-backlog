@@ -1877,6 +1877,56 @@ const vi = {
         "Người dẫn đường",
     "badge.guide.desc":
         "{target} người bạn mời quay lại chơi vào ngày khác",
+    "daily.title":
+        "Thử thách hôm nay",
+    "daily.subtitle":
+        "Mỗi ngày một game, một mục tiêu nhỏ. Xong là +20 XP và giữ chuỗi ngày.",
+    "daily.goal.ROUNDS":
+        "Chơi {target} lượt {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Chơi {game} trong {target} phút",
+    "daily.goal.SCORE":
+        "Đạt {target} điểm ở {game}",
+    "daily.reward":
+        "+20 XP khi hoàn thành",
+    "daily.play":
+        "Chơi ngay",
+    "daily.done":
+        "Đã hoàn thành hôm nay",
+    "daily.progressRounds":
+        "{n}/{target} lượt",
+    "daily.progressMinutes":
+        "{n}/{target} phút",
+    "daily.progressScore":
+        "Điểm cao nhất hôm nay: {n}",
+    "daily.none":
+        "Hôm nay chưa có thử thách. Quay lại sau nhé.",
+    "daily.week":
+        "7 ngày gần đây",
+    "daily.syncNote":
+        "Tiến độ cập nhật vài giây sau mỗi lượt chơi.",
+    "daily.reminder":
+        "Hôm nay bạn chưa chơi. Một lượt là giữ được chuỗi {days} ngày.",
+    "daily.reminderStart":
+        "Thử thách hôm nay đang chờ bạn.",
+    "daily.dismiss":
+        "Ẩn",
+    "daily.open":
+        "Xem thử thách",
+    "nav.daily":
+        "Thử thách",
+    "skill.MEMORY":
+        "Trí nhớ",
+    "skill.LOGIC":
+        "Logic",
+    "skill.REFLEX":
+        "Phản xạ",
+    "skill.LANGUAGE":
+        "Ngôn ngữ",
+    "skill.MATH":
+        "Toán",
+    "skill.CREATIVITY":
+        "Sáng tạo",
 };
 
 const en: Catalogue = {
@@ -3694,6 +3744,56 @@ const en: Catalogue = {
         "Guide",
     "badge.guide.desc":
         "{target} friends you invited come back on another day",
+    "daily.title":
+        "Today's challenge",
+    "daily.subtitle":
+        "One game, one small goal each day. Finish it for +20 XP and keep your streak.",
+    "daily.goal.ROUNDS":
+        "Play {target} rounds of {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Play {game} for {target} minutes",
+    "daily.goal.SCORE":
+        "Score {target} in {game}",
+    "daily.reward":
+        "+20 XP when done",
+    "daily.play":
+        "Play now",
+    "daily.done":
+        "Done for today",
+    "daily.progressRounds":
+        "{n}/{target} rounds",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Best today: {n}",
+    "daily.none":
+        "No challenge today yet. Check back soon.",
+    "daily.week":
+        "Last 7 days",
+    "daily.syncNote":
+        "Progress updates a few seconds after each round.",
+    "daily.reminder":
+        "You haven't played today. One round keeps your {days}-day streak.",
+    "daily.reminderStart":
+        "Today's challenge is waiting for you.",
+    "daily.dismiss":
+        "Hide",
+    "daily.open":
+        "See the challenge",
+    "nav.daily":
+        "Challenge",
+    "skill.MEMORY":
+        "Memory",
+    "skill.LOGIC":
+        "Logic",
+    "skill.REFLEX":
+        "Reflexes",
+    "skill.LANGUAGE":
+        "Language",
+    "skill.MATH":
+        "Math",
+    "skill.CREATIVITY":
+        "Creativity",
 };
 
 const zh: Catalogue = {
@@ -5511,6 +5611,56 @@ const zh: Catalogue = {
         "引路人",
     "badge.guide.desc":
         "你邀请的 {target} 位朋友在另一天回来玩",
+    "daily.title":
+        "今日挑战",
+    "daily.subtitle":
+        "每天一款游戏、一个小目标。完成可得 +20 XP 并保持连续天数。",
+    "daily.goal.ROUNDS":
+        "玩 {target} 局 {game}",
+    "daily.goal.PLAY_MINUTES":
+        "玩 {game} {target} 分钟",
+    "daily.goal.SCORE":
+        "在 {game} 中得到 {target} 分",
+    "daily.reward":
+        "完成可得 +20 XP",
+    "daily.play":
+        "立即开玩",
+    "daily.done":
+        "今日已完成",
+    "daily.progressRounds":
+        "{n}/{target} 局",
+    "daily.progressMinutes":
+        "{n}/{target} 分钟",
+    "daily.progressScore":
+        "今日最佳：{n}",
+    "daily.none":
+        "今天暂无挑战，稍后再来。",
+    "daily.week":
+        "最近 7 天",
+    "daily.syncNote":
+        "每局结束几秒后更新进度。",
+    "daily.reminder":
+        "你今天还没玩。玩一局即可保持 {days} 天连续。",
+    "daily.reminderStart":
+        "今日挑战正在等你。",
+    "daily.dismiss":
+        "隐藏",
+    "daily.open":
+        "查看挑战",
+    "nav.daily":
+        "挑战",
+    "skill.MEMORY":
+        "记忆",
+    "skill.LOGIC":
+        "逻辑",
+    "skill.REFLEX":
+        "反应",
+    "skill.LANGUAGE":
+        "语言",
+    "skill.MATH":
+        "数学",
+    "skill.CREATIVITY":
+        "创造力",
 };
 
 const es: Catalogue = {
@@ -7328,6 +7478,56 @@ const es: Catalogue = {
         "Guía",
     "badge.guide.desc":
         "{target} amigos invitados vuelven otro día",
+    "daily.title":
+        "Reto de hoy",
+    "daily.subtitle":
+        "Un juego y una meta pequeña al día. Complétalo: +20 XP y mantienes la racha.",
+    "daily.goal.ROUNDS":
+        "Juega {target} rondas de {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Juega a {game} durante {target} minutos",
+    "daily.goal.SCORE":
+        "Consigue {target} puntos en {game}",
+    "daily.reward":
+        "+20 XP al completarlo",
+    "daily.play":
+        "Jugar ahora",
+    "daily.done":
+        "Completado hoy",
+    "daily.progressRounds":
+        "{n}/{target} rondas",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Mejor de hoy: {n}",
+    "daily.none":
+        "Aún no hay reto hoy. Vuelve pronto.",
+    "daily.week":
+        "Últimos 7 días",
+    "daily.syncNote":
+        "El progreso se actualiza unos segundos después de cada ronda.",
+    "daily.reminder":
+        "Hoy no has jugado. Una ronda mantiene tu racha de {days} días.",
+    "daily.reminderStart":
+        "El reto de hoy te espera.",
+    "daily.dismiss":
+        "Ocultar",
+    "daily.open":
+        "Ver el reto",
+    "nav.daily":
+        "Reto",
+    "skill.MEMORY":
+        "Memoria",
+    "skill.LOGIC":
+        "Lógica",
+    "skill.REFLEX":
+        "Reflejos",
+    "skill.LANGUAGE":
+        "Lenguaje",
+    "skill.MATH":
+        "Matemáticas",
+    "skill.CREATIVITY":
+        "Creatividad",
 };
 
 const hi: Catalogue = {
@@ -9145,6 +9345,56 @@ const hi: Catalogue = {
         "मार्गदर्शक",
     "badge.guide.desc":
         "आपके बुलाए {target} दोस्त किसी और दिन लौटकर खेलें",
+    "daily.title":
+        "आज की चुनौती",
+    "daily.subtitle":
+        "हर दिन एक गेम, एक छोटा लक्ष्य। पूरा करें: +20 XP और श्रृंखला बनी रहे।",
+    "daily.goal.ROUNDS":
+        "{game} के {target} राउंड खेलें",
+    "daily.goal.PLAY_MINUTES":
+        "{game} को {target} मिनट खेलें",
+    "daily.goal.SCORE":
+        "{game} में {target} अंक पाएँ",
+    "daily.reward":
+        "पूरा होने पर +20 XP",
+    "daily.play":
+        "अभी खेलें",
+    "daily.done":
+        "आज पूरा हुआ",
+    "daily.progressRounds":
+        "{n}/{target} राउंड",
+    "daily.progressMinutes":
+        "{n}/{target} मिनट",
+    "daily.progressScore":
+        "आज का सर्वश्रेष्ठ: {n}",
+    "daily.none":
+        "आज अभी कोई चुनौती नहीं। जल्द लौटें।",
+    "daily.week":
+        "पिछले 7 दिन",
+    "daily.syncNote":
+        "हर राउंड के कुछ सेकंड बाद प्रगति अपडेट होती है।",
+    "daily.reminder":
+        "आज आपने नहीं खेला। एक राउंड से {days} दिन की श्रृंखला बनी रहेगी।",
+    "daily.reminderStart":
+        "आज की चुनौती आपका इंतज़ार कर रही है।",
+    "daily.dismiss":
+        "छिपाएँ",
+    "daily.open":
+        "चुनौती देखें",
+    "nav.daily":
+        "चुनौती",
+    "skill.MEMORY":
+        "स्मृति",
+    "skill.LOGIC":
+        "तर्क",
+    "skill.REFLEX":
+        "प्रतिक्रिया",
+    "skill.LANGUAGE":
+        "भाषा",
+    "skill.MATH":
+        "गणित",
+    "skill.CREATIVITY":
+        "रचनात्मकता",
 };
 
 const ar: Catalogue = {
@@ -10962,6 +11212,56 @@ const ar: Catalogue = {
         "المرشد",
     "badge.guide.desc":
         "{target} أصدقاء دعوتهم يعودون في يوم آخر",
+    "daily.title":
+        "تحدّي اليوم",
+    "daily.subtitle":
+        "لعبة وهدف صغير كل يوم. أكمله لتحصل على ‎+20 XP وتحافظ على سلسلتك.",
+    "daily.goal.ROUNDS":
+        "العب {target} جولات من {game}",
+    "daily.goal.PLAY_MINUTES":
+        "العب {game} لمدة {target} دقائق",
+    "daily.goal.SCORE":
+        "سجّل {target} نقطة في {game}",
+    "daily.reward":
+        "‎+20 XP عند الإكمال",
+    "daily.play":
+        "العب الآن",
+    "daily.done":
+        "اكتمل اليوم",
+    "daily.progressRounds":
+        "{n}/{target} جولات",
+    "daily.progressMinutes":
+        "{n}/{target} دقيقة",
+    "daily.progressScore":
+        "الأفضل اليوم: {n}",
+    "daily.none":
+        "لا يوجد تحدٍّ اليوم بعد. عُد قريبًا.",
+    "daily.week":
+        "آخر 7 أيام",
+    "daily.syncNote":
+        "يتحدّث التقدّم بعد ثوانٍ من كل جولة.",
+    "daily.reminder":
+        "لم تلعب اليوم. جولة واحدة تحافظ على سلسلة {days} أيام.",
+    "daily.reminderStart":
+        "تحدّي اليوم بانتظارك.",
+    "daily.dismiss":
+        "إخفاء",
+    "daily.open":
+        "عرض التحدّي",
+    "nav.daily":
+        "التحدّي",
+    "skill.MEMORY":
+        "الذاكرة",
+    "skill.LOGIC":
+        "المنطق",
+    "skill.REFLEX":
+        "ردّ الفعل",
+    "skill.LANGUAGE":
+        "اللغة",
+    "skill.MATH":
+        "الرياضيات",
+    "skill.CREATIVITY":
+        "الإبداع",
 };
 
 const fr: Catalogue = {
@@ -12779,6 +13079,56 @@ const fr: Catalogue = {
         "Guide",
     "badge.guide.desc":
         "{target} amis invités reviennent un autre jour",
+    "daily.title":
+        "Défi du jour",
+    "daily.subtitle":
+        "Un jeu, un petit objectif par jour. Réussi : +20 XP et votre série continue.",
+    "daily.goal.ROUNDS":
+        "Jouez {target} manches de {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Jouez à {game} pendant {target} minutes",
+    "daily.goal.SCORE":
+        "Marquez {target} points à {game}",
+    "daily.reward":
+        "+20 XP une fois réussi",
+    "daily.play":
+        "Jouer",
+    "daily.done":
+        "Réussi aujourd'hui",
+    "daily.progressRounds":
+        "{n}/{target} manches",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Meilleur du jour : {n}",
+    "daily.none":
+        "Pas encore de défi aujourd'hui. Revenez bientôt.",
+    "daily.week":
+        "7 derniers jours",
+    "daily.syncNote":
+        "La progression se met à jour quelques secondes après chaque manche.",
+    "daily.reminder":
+        "Vous n'avez pas joué aujourd'hui. Une manche garde votre série de {days} jours.",
+    "daily.reminderStart":
+        "Le défi du jour vous attend.",
+    "daily.dismiss":
+        "Masquer",
+    "daily.open":
+        "Voir le défi",
+    "nav.daily":
+        "Défi",
+    "skill.MEMORY":
+        "Mémoire",
+    "skill.LOGIC":
+        "Logique",
+    "skill.REFLEX":
+        "Réflexes",
+    "skill.LANGUAGE":
+        "Langage",
+    "skill.MATH":
+        "Maths",
+    "skill.CREATIVITY":
+        "Créativité",
 };
 
 const pt: Catalogue = {
@@ -14596,6 +14946,56 @@ const pt: Catalogue = {
         "Guia",
     "badge.guide.desc":
         "{target} amigos convidados voltam em outro dia",
+    "daily.title":
+        "Desafio de hoje",
+    "daily.subtitle":
+        "Um jogo e uma meta pequena por dia. Complete: +20 XP e mantenha a sequência.",
+    "daily.goal.ROUNDS":
+        "Jogue {target} rodadas de {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Jogue {game} por {target} minutos",
+    "daily.goal.SCORE":
+        "Faça {target} pontos em {game}",
+    "daily.reward":
+        "+20 XP ao concluir",
+    "daily.play":
+        "Jogar agora",
+    "daily.done":
+        "Concluído hoje",
+    "daily.progressRounds":
+        "{n}/{target} rodadas",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Melhor de hoje: {n}",
+    "daily.none":
+        "Ainda não há desafio hoje. Volte logo.",
+    "daily.week":
+        "Últimos 7 dias",
+    "daily.syncNote":
+        "O progresso atualiza alguns segundos após cada rodada.",
+    "daily.reminder":
+        "Você não jogou hoje. Uma rodada mantém sua sequência de {days} dias.",
+    "daily.reminderStart":
+        "O desafio de hoje está esperando.",
+    "daily.dismiss":
+        "Ocultar",
+    "daily.open":
+        "Ver o desafio",
+    "nav.daily":
+        "Desafio",
+    "skill.MEMORY":
+        "Memória",
+    "skill.LOGIC":
+        "Lógica",
+    "skill.REFLEX":
+        "Reflexos",
+    "skill.LANGUAGE":
+        "Linguagem",
+    "skill.MATH":
+        "Matemática",
+    "skill.CREATIVITY":
+        "Criatividade",
 };
 
 const ru: Catalogue = {
@@ -16413,6 +16813,56 @@ const ru: Catalogue = {
         "Проводник",
     "badge.guide.desc":
         "{target} приглашённых друзей вернулись в другой день",
+    "daily.title":
+        "Задание дня",
+    "daily.subtitle":
+        "Каждый день одна игра и небольшая цель. Выполните: +20 XP и серия продолжается.",
+    "daily.goal.ROUNDS":
+        "Сыграйте {target} раунда в {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Играйте в {game} {target} минут",
+    "daily.goal.SCORE":
+        "Наберите {target} очков в {game}",
+    "daily.reward":
+        "+20 XP за выполнение",
+    "daily.play":
+        "Играть",
+    "daily.done":
+        "Выполнено сегодня",
+    "daily.progressRounds":
+        "{n}/{target} раундов",
+    "daily.progressMinutes":
+        "{n}/{target} мин",
+    "daily.progressScore":
+        "Лучшее сегодня: {n}",
+    "daily.none":
+        "Сегодня задания пока нет. Загляните позже.",
+    "daily.week":
+        "Последние 7 дней",
+    "daily.syncNote":
+        "Прогресс обновляется через несколько секунд после раунда.",
+    "daily.reminder":
+        "Сегодня вы ещё не играли. Один раунд сохранит серию в {days} дн.",
+    "daily.reminderStart":
+        "Задание дня ждёт вас.",
+    "daily.dismiss":
+        "Скрыть",
+    "daily.open":
+        "Открыть задание",
+    "nav.daily":
+        "Задание",
+    "skill.MEMORY":
+        "Память",
+    "skill.LOGIC":
+        "Логика",
+    "skill.REFLEX":
+        "Реакция",
+    "skill.LANGUAGE":
+        "Язык",
+    "skill.MATH":
+        "Математика",
+    "skill.CREATIVITY":
+        "Креативность",
 };
 
 const ja: Catalogue = {
@@ -18230,6 +18680,56 @@ const ja: Catalogue = {
         "案内人",
     "badge.guide.desc":
         "招待した友だち{target}人が別の日にも遊ぶ",
+    "daily.title":
+        "今日のチャレンジ",
+    "daily.subtitle":
+        "毎日1つのゲームと小さな目標。達成で+20 XP、連続記録も継続。",
+    "daily.goal.ROUNDS":
+        "{game}を{target}ラウンド遊ぶ",
+    "daily.goal.PLAY_MINUTES":
+        "{game}を{target}分遊ぶ",
+    "daily.goal.SCORE":
+        "{game}で{target}点を取る",
+    "daily.reward":
+        "達成で+20 XP",
+    "daily.play":
+        "今すぐ遊ぶ",
+    "daily.done":
+        "今日は達成済み",
+    "daily.progressRounds":
+        "{n}/{target}ラウンド",
+    "daily.progressMinutes":
+        "{n}/{target}分",
+    "daily.progressScore":
+        "今日のベスト：{n}",
+    "daily.none":
+        "今日のチャレンジはまだありません。",
+    "daily.week":
+        "直近7日",
+    "daily.syncNote":
+        "進捗は各ラウンドの数秒後に更新されます。",
+    "daily.reminder":
+        "今日はまだ遊んでいません。1ラウンドで{days}日連続を守れます。",
+    "daily.reminderStart":
+        "今日のチャレンジが待っています。",
+    "daily.dismiss":
+        "非表示",
+    "daily.open":
+        "チャレンジを見る",
+    "nav.daily":
+        "チャレンジ",
+    "skill.MEMORY":
+        "記憶",
+    "skill.LOGIC":
+        "論理",
+    "skill.REFLEX":
+        "反射神経",
+    "skill.LANGUAGE":
+        "言語",
+    "skill.MATH":
+        "算数",
+    "skill.CREATIVITY":
+        "創造力",
 };
 
 const ko: Catalogue = {
@@ -20047,6 +20547,56 @@ const ko: Catalogue = {
         "길잡이",
     "badge.guide.desc":
         "초대한 친구 {target}명이 다른 날 다시 플레이",
+    "daily.title":
+        "오늘의 도전",
+    "daily.subtitle":
+        "매일 게임 하나, 작은 목표 하나. 완료하면 +20 XP, 연속 기록 유지.",
+    "daily.goal.ROUNDS":
+        "{game} {target}라운드 플레이",
+    "daily.goal.PLAY_MINUTES":
+        "{game} {target}분 플레이",
+    "daily.goal.SCORE":
+        "{game}에서 {target}점 달성",
+    "daily.reward":
+        "완료 시 +20 XP",
+    "daily.play":
+        "지금 플레이",
+    "daily.done":
+        "오늘 완료",
+    "daily.progressRounds":
+        "{n}/{target}라운드",
+    "daily.progressMinutes":
+        "{n}/{target}분",
+    "daily.progressScore":
+        "오늘 최고: {n}",
+    "daily.none":
+        "오늘의 도전이 아직 없어요. 곧 다시 와 주세요.",
+    "daily.week":
+        "최근 7일",
+    "daily.syncNote":
+        "진행 상황은 라운드 후 몇 초 뒤에 반영돼요.",
+    "daily.reminder":
+        "오늘 아직 안 했어요. 한 라운드면 {days}일 연속 기록을 지켜요.",
+    "daily.reminderStart":
+        "오늘의 도전이 기다리고 있어요.",
+    "daily.dismiss":
+        "숨기기",
+    "daily.open":
+        "도전 보기",
+    "nav.daily":
+        "도전",
+    "skill.MEMORY":
+        "기억력",
+    "skill.LOGIC":
+        "논리",
+    "skill.REFLEX":
+        "반사신경",
+    "skill.LANGUAGE":
+        "언어",
+    "skill.MATH":
+        "수학",
+    "skill.CREATIVITY":
+        "창의력",
 };
 
 const it: Catalogue = {
@@ -21864,6 +22414,56 @@ const it: Catalogue = {
         "Guida",
     "badge.guide.desc":
         "{target} amici invitati tornano un altro giorno",
+    "daily.title":
+        "Sfida di oggi",
+    "daily.subtitle":
+        "Ogni giorno un gioco e un piccolo obiettivo. Completalo: +20 XP e la serie continua.",
+    "daily.goal.ROUNDS":
+        "Gioca {target} turni di {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Gioca a {game} per {target} minuti",
+    "daily.goal.SCORE":
+        "Fai {target} punti a {game}",
+    "daily.reward":
+        "+20 XP al completamento",
+    "daily.play":
+        "Gioca ora",
+    "daily.done":
+        "Completata oggi",
+    "daily.progressRounds":
+        "{n}/{target} turni",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Migliore di oggi: {n}",
+    "daily.none":
+        "Ancora nessuna sfida oggi. Torna presto.",
+    "daily.week":
+        "Ultimi 7 giorni",
+    "daily.syncNote":
+        "I progressi si aggiornano pochi secondi dopo ogni turno.",
+    "daily.reminder":
+        "Oggi non hai ancora giocato. Un turno mantiene la serie di {days} giorni.",
+    "daily.reminderStart":
+        "La sfida di oggi ti aspetta.",
+    "daily.dismiss":
+        "Nascondi",
+    "daily.open":
+        "Vedi la sfida",
+    "nav.daily":
+        "Sfida",
+    "skill.MEMORY":
+        "Memoria",
+    "skill.LOGIC":
+        "Logica",
+    "skill.REFLEX":
+        "Riflessi",
+    "skill.LANGUAGE":
+        "Linguaggio",
+    "skill.MATH":
+        "Matematica",
+    "skill.CREATIVITY":
+        "Creatività",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

@@ -57,7 +57,7 @@ export const NavbarLinks = () => {
                 <Logo className="fill-color_icons h-9 w-auto shrink-0 sm:h-10" />
             </Link>
 
-            <div className="hidden md:flex items-center gap-1 lg:gap-2">
+            <div className="hidden md:flex shrink-0 items-center gap-1 lg:gap-2">
 
                 <Link 
                     href="/" 
@@ -76,11 +76,19 @@ export const NavbarLinks = () => {
                     {t('play.nav')}
                 </Link>
 
+                {/* B3: today's challenge, open to guests. */}
+                <Link
+                    href="/daily"
+                    className="whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                >
+                    {t('nav.daily')}
+                </Link>
+
                 {/* Level, XP, streak and badges (the former Passport) - open to
                     guests too, so the link is not gated on the session. */}
                 <Link
                     href="/gamification"
-                    className="whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                    className="hidden 2xl:inline-block whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
                 >
                     {t('nav.gamification')}
                 </Link>
@@ -132,6 +140,14 @@ export const NavbarLinks = () => {
                             >
                                 <PlayIcon className="mr-3 fill-color_icons w-5 h-5" />
                                 {t('play.nav')}
+                            </Link>
+                            <Link
+                                href="/daily"
+                                onClick={toggleMobileMenu}
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
+                            >
+                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">★</span>
+                                {t('nav.daily')}
                             </Link>
                             <Link
                                 href="/gamification"

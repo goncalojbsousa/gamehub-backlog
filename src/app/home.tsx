@@ -7,6 +7,7 @@ import Link from "next/link";
 import PlaycomboTeaser from "@/src/components/home/playcombo-teaser";
 import { GameSectionSkeleton } from "@/src/components/skeleton";
 import { useLanguage } from "@/src/context/languageContext";
+import { DailyCard } from "@/src/components/daily/daily-card";
 
 interface HomePageProps {
   /**
@@ -68,6 +69,12 @@ export default function HomePage({ igdbShelves }: HomePageProps) {
               the bundle. They come before the IGDB shelves because a visitor with
               no account can start one of these immediately, and the badge states
               the provenance so the two catalogues never look like one. */}
+          {/* B3: today's challenge sits above the shelves, one tap from play.
+              It renders nothing until /api/daily answers, and nothing at all
+              if there is no challenge, so the shelves never wait on it. */}
+          <div className="mb-6 sm:mb-8">
+            <DailyCard compact />
+          </div>
           <PlaycomboTeaser />
 
           {/* ── Slower source, streamed ─────────────────────────────────────

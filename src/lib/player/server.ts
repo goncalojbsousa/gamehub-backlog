@@ -100,3 +100,9 @@ export function dbErrorCode(error: unknown): string | null {
     return match ? match[1] : null;
 }
 
+
+/** The player behind a request when it carries credentials; null otherwise (public reads). */
+export async function optionalWriter(request: Request): Promise<Writer | null> {
+    const result = await resolveWriter(request, null);
+    return result instanceof NextResponse ? null : result;
+}
