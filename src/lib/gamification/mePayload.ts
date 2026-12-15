@@ -1,6 +1,5 @@
 import { prisma } from '@/src/lib/prisma';
 import { levelProgress } from '@/src/lib/gamification/rules';
-import { getFamilyProfile } from '@/src/lib/gamification/family';
 import { badgeStats, ensurePrimaryPlayer, progressSnapshot } from '@/src/lib/player/store';
 
 /**
@@ -14,10 +13,9 @@ import { badgeStats, ensurePrimaryPlayer, progressSnapshot } from '@/src/lib/pla
  */
 export async function buildMePayload(userId: string) {
     const playerId = await ensurePrimaryPlayer(userId);
-    const [snapshot, stats, familyProfile, ledger] = await Promise.all([
+    const [snapshot, stats, ledger] = await Promise.all([
         progressSnapshot(playerId),
         badgeStats(playerId),
-        getFamilyProfile(userId),
         prisma.xpLedgerEntry.findMany({
             where: { OR: [{ playerId }, { userId, playerId: null }] },
             orderBy: { createdAt: 'desc' },
@@ -38,7 +36,6 @@ export async function buildMePayload(userId: string) {
         ...snapshot,
         stats,
         ...levelProgress(snapshot.totalXp),
-        familyOptedIn: Boolean(familyProfile),
         ledger: ledger.map((entry) => ({
             ...entry,
             createdAt: entry.createdAt.toISOString(),

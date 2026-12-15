@@ -2,7 +2,7 @@
  * Validate a post-sign-in redirect target.
  *
  * The sign-in page accepts `?callbackUrl=` so a visitor arriving from a QR
- * invite link lands back on `/gamification?invite=...` after logging in.
+ * friend-group invite lands back on `/friends?code=...` after logging in.
  * Only a same-origin *path* is allowed: anything starting with `//`, a scheme
  * (`https:`, `javascript:`), a backslash or a control character is dropped and
  * the caller falls back to `/`. This is the same rule Auth.js applies in its
@@ -17,7 +17,7 @@ export function safeReturnPath(raw: unknown, fallback = '/'): string {
     // some browsers. Reject both, plus any control characters.
     if (value.startsWith('//') || value.startsWith('/\\')) return fallback;
     if (/[\u0000-\u001f\u007f]/.test(value)) return fallback;
-    // Cap the length: the longest legitimate path here is /gamification?invite=XXXX-XXXX.
+    // Cap the length: the longest legitimate path here is a /friends?code=... invite.
     if (value.length > 512) return fallback;
     return value;
 }

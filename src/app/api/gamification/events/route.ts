@@ -16,7 +16,6 @@ import { isPlayComboId, targetFrom, targetWhere, type GameTarget } from '@/src/l
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 import { getPlayComboGame } from '@/src/data/playcombo-games';
-import { recordParticipation } from '@/src/lib/gamification/family';
 
 /**
  * POST /api/gamification/events
@@ -85,14 +84,6 @@ export async function POST(request: Request) {
         // (when the player is opted in) - one point per game per UTC day, max
         // ten a day, in its own table. It is not completion and pays no XP
         // beyond the event above.
-        if (type === 'THINKING_GAME_PLAYED' && target.source === 'PLAYCOMBO') {
-            try {
-                await recordParticipation(auth.userId, target.playComboId);
-            } catch (participationError) {
-                console.error('Family participation failed (event still recorded):', participationError);
-            }
-        }
-
         return NextResponse.json(result, { status: 200 });
     } catch (error) {
         console.error('Error recording gamification event:', error);

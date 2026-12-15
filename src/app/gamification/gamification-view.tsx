@@ -31,7 +31,6 @@ interface MeSnapshot {
   xpIntoLevel: number;
   xpForNextLevel: number;
   progress: number;
-  familyOptedIn: boolean;
   ledger: Array<{
     id: number;
     eventType: string;
