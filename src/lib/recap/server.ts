@@ -4,13 +4,16 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
-import { getAnyPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { addDays, type WeekRecap, type YearRecap, type YearRecapPublic } from '@/src/lib/recap/window';
 
 const asDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
 /** Start of a Vietnam calendar day as an instant. */
 const vnStart = (day: string) => new Date(`${day}T00:00:00+07:00`);
-const titleOf = (slug: string) => getAnyPlayComboGame(slug)?.title ?? slug;
+/** Title of any game ever played, built-in or studio. */
+async function titleOf(slug: string): Promise<string> {
+    return (await gameLookup()).getAny(slug)?.title ?? slug;
+}
 
 export async function weekRecap(ids: string[], weekStart: string): Promise<WeekRecap> {
     const weekEnd = addDays(weekStart, 6);
@@ -69,7 +72,7 @@ export async function weekRecap(ids: string[], weekStart: string): Promise<WeekR
         rounds,
         minutes: Math.round(ms / 60_000),
         daysPlayed: dayset.size,
-        topGame: top ? { slug: top[0], title: titleOf(top[0]) } : null,
+        topGame: top ? { slug: top[0], title: await titleOf(top[0]) } : null,
         newRecords: count('PERSONAL_BEST'),
         newGames: count('NEW_GAME_TRIED'),
         improvedSkill,
@@ -108,10 +111,11 @@ export async function yearRecap(ids: string[], year: number): Promise<YearRecap>
         rounds += g._sum.rounds ?? 0;
         ms += Number(g._sum.playMs ?? 0);
     }
+    const games = await gameLookup();
     const topGames = [...perGame]
         .sort((a, b) => Number(b._sum.playMs ?? 0) - Number(a._sum.playMs ?? 0) || (b._sum.rounds ?? 0) - (a._sum.rounds ?? 0))
         .slice(0, 3)
-        .map((g) => ({ slug: g.gameSlug, title: titleOf(g.gameSlug) }));
+        .map((g) => ({ slug: g.gameSlug, title: games.getAny(g.gameSlug)?.title ?? g.gameSlug }));
     // The skill with the best average over weeks scored at least 3 times.
     const topSkill =
         [...skills]

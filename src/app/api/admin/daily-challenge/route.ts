@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { findGame } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
 
 /**
@@ -44,7 +44,7 @@ export async function PUT(request: Request) {
     if (!parsed.success) return NextResponse.json({ error: 'Invalid body', issues: parsed.error.issues }, { status: 400 });
     const { day, gameSlug, goal, target } = parsed.data;
     if (day < vnDay()) return NextResponse.json({ error: 'Past days cannot change' }, { status: 409 });
-    if (!getPlayComboGame(gameSlug)) return NextResponse.json({ error: 'Unknown game' }, { status: 400 });
+    if (!(await findGame(gameSlug))) return NextResponse.json({ error: 'Unknown game' }, { status: 400 });
     const curation = await prisma.gameCuration.findUnique({ where: { gameSlug }, select: { shelf: true, primarySkill: true } });
     if (curation && (curation.shelf === 'HIDDEN' || curation.shelf === 'REMOVED')) {
         return NextResponse.json({ error: 'Game is not on the shelf' }, { status: 409 });

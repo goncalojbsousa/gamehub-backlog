@@ -4,7 +4,7 @@ import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { z } from 'zod';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { cardImageUrl } from '@/src/data/playcombo';
 
 
@@ -92,9 +92,10 @@ export async function GET(request: Request) {
             gameDetails = await fetchGameDetailsByIds(gameIds);
         }
 
+        const games = await gameLookup();
         const combinedData = userGameStatuses.map((status) => {
             if (status.source === 'PLAYCOMBO') {
-                const arcade = status.playComboId ? getPlayComboGame(status.playComboId) : undefined;
+                const arcade = status.playComboId ? games.get(status.playComboId) : undefined;
                 return {
                     ...status,
                     gameDetails: null,

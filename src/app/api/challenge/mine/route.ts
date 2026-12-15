@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { resolveWriter } from '@/src/lib/player/server';
 import { myChallenges } from '@/src/lib/share/server';
 
@@ -8,7 +8,8 @@ export async function GET(request: Request) {
     const writer = await resolveWriter(request, null);
     if (writer instanceof NextResponse) return writer;
     const data = await myChallenges(writer.playerId);
-    const title = (slug: string) => getPlayComboGame(slug)?.title ?? slug;
+    const games = await gameLookup();
+    const title = (slug: string) => games.getAny(slug)?.title ?? slug;
     return NextResponse.json(
         {
             sent: data.sent.map((c) => ({ ...c, title: title(c.gameSlug) })),

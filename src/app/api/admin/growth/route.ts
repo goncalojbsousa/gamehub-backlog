@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { parseGrowthReport } from '@/src/lib/admin/growth';
-import { getAnyPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 
 /** GET /api/admin/growth?weeks=8 — E5 growth report (admins only). */
 export async function GET(request: Request) {
@@ -15,7 +15,8 @@ export async function GET(request: Request) {
     try {
         const rows = await prisma.$queryRaw<{ r: unknown }[]>`SELECT app_private.growth_report(now(), ${weeks}::int) AS r`;
         const report = parseGrowthReport(rows[0]?.r);
-        for (const row of report.retentionByGame) row.title = getAnyPlayComboGame(row.key)?.title ?? row.key;
+        const games = await gameLookup();
+        for (const row of report.retentionByGame) row.title = games.getAny(row.key)?.title ?? row.key;
         return NextResponse.json(report, { headers: { 'Cache-Control': 'private, no-store' } });
     } catch (error) {
         console.error('growth report failed', error);

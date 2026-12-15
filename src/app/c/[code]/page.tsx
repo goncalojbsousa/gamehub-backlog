@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { readShare } from '@/src/lib/share/server';
-import { requestBase, shareCopy } from '@/src/lib/share/meta';
+import { requestBase, shareCopy, shareGame } from '@/src/lib/share/meta';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { ChallengeView } from './challenge-view';
 
@@ -18,7 +17,7 @@ async function load(code: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { code } = await params;
-    const copy = shareCopy(await load(code));
+    const copy = await shareCopy(await load(code));
     return {
         metadataBase: await requestBase(),
         title: copy.title,
@@ -32,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ChallengePage({ params }: PageProps) {
     const { code } = await params;
     const link = await load(code);
-    const game = link?.gameSlug ? getPlayComboGame(link.gameSlug) : null;
+    const game = await shareGame(link);
     return (
         <main className="relative min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
             <Navbar />

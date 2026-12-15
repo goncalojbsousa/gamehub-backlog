@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { PlayComboGame } from '@/src/data/playcombo';
 import { playComboGames } from '@/src/data/playcombo-games';
-import { findAnyGame, studioGames } from '@/src/lib/catalog/studio';
+import { findAnyGame, searchStudioGames, studioGames } from '@/src/lib/catalog/studio';
 import { searchArcadeGames } from '@/src/lib/searchArcade';
 
 /**
@@ -47,10 +47,7 @@ export async function GET(request: Request) {
         const category = params.get('category');
         const offset = Math.max(0, Number(params.get('offset')) || 0);
         // E2: studio games match on title or description, ahead of the built-in catalogue.
-        const needle = q.slice(0, 80).trim().toLowerCase();
-        const studioHits = needle
-            ? (await studioGames()).filter((g) => g.title.toLowerCase().includes(needle) || g.description.toLowerCase().includes(needle))
-            : [];
+        const studioHits = await searchStudioGames(q);
         const hits = [...studioHits, ...searchArcadeGames(q.slice(0, 80), Number.MAX_SAFE_INTEGER)].filter((g) => !category || g.category === category);
         return NextResponse.json({ total: hits.length, games: hits.slice(offset, offset + limit).map(brief) }, { headers });
     }

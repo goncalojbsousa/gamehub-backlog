@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import type { PlayComboGame } from '@/src/data/playcombo';
+import { findGame } from '@/src/lib/catalog/studio';
 import type { ShareView } from './server';
 
 /** Absolute base URL of this request, for Open Graph tags on custom domains. */
@@ -14,8 +15,13 @@ export async function requestBase(): Promise<URL> {
  * Preview text for a share link, in Vietnamese: link crawlers (Zalo,
  * Facebook) send no language, and Vietnam is the first market.
  */
-export function shareCopy(link: ShareView | null): { title: string; description: string; gameTitle: string | null } {
-    const game = link?.gameSlug ? getPlayComboGame(link.gameSlug) : null;
+/** The game a share link points at, built-in or from a studio. */
+export async function shareGame(link: Pick<ShareView, 'gameSlug'> | null): Promise<PlayComboGame | null> {
+    return link?.gameSlug ? ((await findGame(link.gameSlug)) ?? null) : null;
+}
+
+export async function shareCopy(link: ShareView | null): Promise<{ title: string; description: string; gameTitle: string | null }> {
+    const game = await shareGame(link);
     const name = link?.nickname ?? 'Bạn của bạn';
     const score = link?.score === null || link?.score === undefined ? null : link.score.toLocaleString('vi-VN');
     if (!link || !game) {

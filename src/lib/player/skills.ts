@@ -4,7 +4,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { playerIds } from '@/src/lib/player/time';
 import type { Writer } from '@/src/lib/player/server';
 import { SKILLS, recentWeeks, weakestSkill, type Skill, type SkillReport, type SkillSeries } from '@/src/lib/player/skillMeta';
@@ -57,9 +57,10 @@ async function suggestFor(skill: Skill, ids: string[], week: string): Promise<Sk
            )
          ORDER BY (c."primarySkill" = ${skill}) DESC, q."q" DESC NULLS LAST, md5(c."gameSlug" || ${week})
          LIMIT 12`;
+    const games = await gameLookup();
     const out: SkillReport['suggestions'] = [];
     for (const r of rows) {
-        const game = getPlayComboGame(r.slug);
+        const game = games.get(r.slug);
         if (game) out.push({ slug: game.id, title: game.title, image: game.image });
         if (out.length === 3) break;
     }

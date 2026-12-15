@@ -10,6 +10,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
 
 export const SKILL_ROTATION = ['LOGIC', 'MEMORY', 'REFLEX', 'LANGUAGE', 'MATH', 'CREATIVITY'] as const;
@@ -67,7 +68,10 @@ export async function pickChallengeGame(day: string): Promise<{ gameSlug: string
         where: { shelf: { in: ['FEATURED', 'SHELF'] }, ageRating: 'ALL' },
         select: { gameSlug: true, primarySkill: true },
     });
-    const fresh = pool.filter((g) => !used.has(g.gameSlug));
+    // Only games that open today: a built-in game taken out of the catalogue
+    // or a studio game taken down can still have a curation row.
+    const games = await gameLookup();
+    const fresh = pool.filter((g) => !used.has(g.gameSlug) && games.get(g.gameSlug));
     if (fresh.length === 0) return null;
 
     // Latest quality score per game, when the nightly job has produced any.

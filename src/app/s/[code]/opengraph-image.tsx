@@ -1,9 +1,8 @@
 import { ImageResponse } from 'next/og';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { readShare } from '@/src/lib/share/server';
-import { shareCopy } from '@/src/lib/share/meta';
+import { shareCopy, shareGame } from '@/src/lib/share/meta';
 import { loadFont, loadImage } from '@/src/lib/og/assets';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapImage } from '@/src/lib/recap/card';
@@ -19,8 +18,8 @@ export default async function Image({ params }: { params: Promise<{ code: string
         const shared = await recapForShare(code).catch(() => null);
         if (shared) return recapImage(shared.recap, shared.nickname, 'og');
     }
-    const game = link?.gameSlug ? getPlayComboGame(link.gameSlug) : null;
-    const copy = shareCopy(link);
+    const game = await shareGame(link);
+    const copy = await shareCopy(link);
     const score = link?.score !== null && link?.score !== undefined && link.kind !== 'GAME' ? link.score.toLocaleString('vi-VN') : null;
     const headline = link?.kind === 'CHALLENGE' ? 'Bạn vượt được không?' : score ? 'điểm' : 'Chơi ngay, không cần cài đặt';
     const cover = game?.image ? await loadImage(cardImageUrl(game.image, 600)) : null;

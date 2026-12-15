@@ -9,7 +9,7 @@
 
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import {
     INVITE_MAX_USES,
     INVITE_TTL_MS,
@@ -232,6 +232,7 @@ export async function groupBoard(groupId: string, playerId: string): Promise<{ i
     const pinBy = new Map<string, { gameSlug: string; bestScore: bigint | null }>();
     for (const p of pins) if (!pinBy.has(p.playerId)) pinBy.set(p.playerId, p);
 
+    const games = await gameLookup();
     const rows: BoardRow[] = group.members.map((m) => {
         const visible = !m.sharePaused || m.playerId === playerId;
         const pin = visible ? pinBy.get(m.playerId) : undefined;
@@ -242,7 +243,7 @@ export async function groupBoard(groupId: string, playerId: string): Promise<{ i
             paused: m.sharePaused,
             weekXp: visible ? (xpBy.get(m.playerId) ?? 0) : null,
             streak: visible ? (streakBy.get(m.playerId) ?? 0) : null,
-            pinned: pin ? { gameSlug: pin.gameSlug, title: getPlayComboGame(pin.gameSlug)?.title ?? pin.gameSlug, score: Number(pin.bestScore) } : null,
+            pinned: pin ? { gameSlug: pin.gameSlug, title: games.getAny(pin.gameSlug)?.title ?? pin.gameSlug, score: Number(pin.bestScore) } : null,
         };
     });
     rows.sort((a, b) => (b.weekXp ?? -1) - (a.weekXp ?? -1) || a.nickname.localeCompare(b.nickname, 'vi', { numeric: true }));

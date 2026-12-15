@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
@@ -90,9 +90,10 @@ export async function GET(request: NextRequest) {
     // 5) Compose response. Arcade rows carry a `playComboGame` payload shaped
     // like the fields the profile grid reads, so the client can render them with
     // the arcade card without a second request.
+    const games = await gameLookup();
     const combinedGames = userGameStatuses.map(s => {
       if (s.source === 'PLAYCOMBO') {
-        const arcade = s.playComboId ? getPlayComboGame(s.playComboId) : undefined;
+        const arcade = s.playComboId ? games.get(s.playComboId) : undefined;
         return {
           ...s,
           gameDetails: null,

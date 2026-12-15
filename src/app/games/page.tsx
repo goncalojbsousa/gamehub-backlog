@@ -5,7 +5,7 @@ import { translations, type TranslationKey } from '@/src/constants/translations'
 import { PLAYCOMBO_CATEGORIES, categoryLabel, type PlayComboCategoryId } from '@/src/data/playcombo';
 import { parseSort, sortCategory } from '@/src/lib/shelves/category';
 import { categorySignals } from '@/src/lib/shelves/server';
-import { playComboGames } from '@/src/data/playcombo-games';
+import { playableGames } from '@/src/lib/catalog/studio';
 import { paginate } from '@/src/lib/paginate';
 import { GamesView } from './games-view';
 
@@ -61,7 +61,7 @@ export default async function GamesPage({
 
     const pageRaw = Number(params.page);
     const sort = parseSort(params.sort);
-    const all = sortCategory(playComboGames.filter((game) => game.category === category), sort, await categorySignals());
+    const all = sortCategory((await playableGames()).filter((game) => game.category === category), sort, await categorySignals());
     const { items, page, totalPages, total } = paginate(all, pageRaw, GAMES_PER_PAGE);
 
     const locale = await localeFromCookie();

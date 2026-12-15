@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { findGame } from '@/src/lib/catalog/studio';
 import { challengeProgress, ensureDailyChallenge, recentActiveDays } from '@/src/lib/daily/server';
 import { optionalWriter, progressSnapshot } from '@/src/lib/player/server';
 
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
         if (!challenge) {
             return NextResponse.json({ challenge: null }, { headers: { 'Cache-Control': 'private, no-store' } });
         }
-        const game = getPlayComboGame(challenge.gameSlug);
+        const game = await findGame(challenge.gameSlug);
         const writer = await optionalWriter(request);
         const [progress, week, snapshot] = writer
             ? await Promise.all([
