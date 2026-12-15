@@ -1,0 +1,175 @@
+'use client';
+
+/**
+ * C3 · `/friends`: my groups, create one, join with a code (`?code=` from a QR).
+ * Sign-in required. Up to 5 groups each; a group holds up to 50 people.
+ */
+
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { useSession } from 'next-auth/react';
+import { useLanguage } from '@/src/context/languageContext';
+import type { GroupSummary } from '@/src/lib/friends/server';
+import { SignInNeeded, api, card, input, primary, secondary, useFriendsError } from './friends-shared';
+
+const NICK_KEY = 'game9k.friendNickname';
+
+export function FriendsView() {
+    return (
+        <Suspense fallback={null}>
+            <Friends />
+        </Suspense>
+    );
+}
+
+function Friends() {
+    const { t } = useLanguage();
+    const { status } = useSession();
+    const router = useRouter();
+    const search = useSearchParams();
+    const errorText = useFriendsError();
+    const [groups, setGroups] = useState<GroupSummary[] | null>(null);
+    const [nickname, setNickname] = useState('');
+    const [name, setName] = useState('');
+    const [code, setCode] = useState(search.get('code') ?? '');
+    const [preview, setPreview] = useState<{ name: string; members: number; full: boolean } | null>(null);
+    const [message, setMessage] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+
+    useEffect(() => {
+        setNickname(localStorage.getItem(NICK_KEY) ?? '');
+    }, []);
+
+    const load = useCallback(async () => {
+        const r = await api<{ groups: GroupSummary[] }>('/api/friends');
+        if (r.ok) setGroups(r.data.groups);
+    }, []);
+
+    useEffect(() => {
+        if (status === 'authenticated') void load();
+    }, [status, load]);
+
+    // A code from a QR or a typed one: show which group it opens.
+    useEffect(() => {
+        const clean = code.toUpperCase().replace(/[\s-]/g, '');
+        if (status !== 'authenticated' || clean.length !== 8) {
+            setPreview(null);
+            return;
+        }
+        let live = true;
+        void api<{ group: { name: string; members: number; full: boolean } | null }>(`/api/friends/join?code=${clean}`).then((r) => {
+            if (live) setPreview(r.ok ? r.data.group : null);
+        });
+        return () => {
+            live = false;
+        };
+    }, [code, status]);
+
+    if (status === 'loading') return null;
+    if (status !== 'authenticated') {
+        const next = search.get('code') ? `/friends?code=${search.get('code')}` : '/friends';
+        return (
+            <div className="container mx-auto max-w-2xl px-4 py-6">
+                <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('friends.title')}</h1>
+                <p className="mt-2 text-color_text_sec">{t('friends.subtitle')}</p>
+                <SignInNeeded next={next} />
+            </div>
+        );
+    }
+
+    const remember = () => localStorage.setItem(NICK_KEY, nickname.trim());
+
+    const create = async () => {
+        setBusy(true);
+        setMessage(null);
+        const r = await api<GroupSummary>('/api/friends', { method: 'POST', body: JSON.stringify({ name, nickname }) });
+        setBusy(false);
+        if (!r.ok) return setMessage(errorText(r.data.code));
+        remember();
+        router.push(`/friends/${r.data.id}`);
+    };
+
+    const join = async () => {
+        setBusy(true);
+        setMessage(null);
+        const r = await api<{ groupId: string }>('/api/friends/join', { method: 'POST', body: JSON.stringify({ code, nickname }) });
+        setBusy(false);
+        if (!r.ok) return setMessage(errorText(r.data.code));
+        remember();
+        router.push(`/friends/${r.data.groupId}`);
+    };
+
+    const full = groups !== null && groups.length >= 5;
+
+    return (
+        <div className="container mx-auto max-w-2xl px-4 py-6">
+            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('friends.title')}</h1>
+            <p className="mt-2 text-color_text_sec">{t('friends.subtitle')}</p>
+
+            {groups && groups.length > 0 ? (
+                <ul className="mt-6 space-y-3">
+                    {groups.map((g) => (
+                        <li key={g.id}>
+                            <Link href={`/friends/${g.id}`} className={`${card} flex items-center justify-between gap-3 hover:bg-color_hover`}>
+                                <span className="min-w-0">
+                                    <span className="block truncate font-semibold text-color_text">{g.name}</span>
+                                    <span className="text-sm text-color_text_sec">
+                                        {t('friends.members', { n: g.members })} · {g.nickname}
+                                        {g.sharePaused ? ` · ${t('friends.paused')}` : ''}
+                                    </span>
+                                </span>
+                                <span aria-hidden className="text-color_text_sec">›</span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            ) : groups ? (
+                <p className="mt-6 text-color_text_sec">{t('friends.empty')}</p>
+            ) : null}
+
+            <div className={`${card} mt-6`}>
+                <label htmlFor="fr-nick" className="block text-sm font-medium text-color_text">{t('friends.nickname')}</label>
+                <input id="fr-nick" className={`${input} mt-2`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder={t('friends.nicknameHint')} />
+                <p className="mt-2 text-xs text-color_text_sec">{t('friends.privacy')}</p>
+            </div>
+
+            <section aria-labelledby="fr-join" className={`${card} mt-4`}>
+                <h2 id="fr-join" className="font-semibold text-color_text">{t('friends.joinTitle')}</h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                    <input
+                        aria-label={t('friends.code')}
+                        className={`${input} flex-1 font-mono uppercase tracking-widest`}
+                        maxLength={10}
+                        value={code}
+                        onChange={(e) => setCode(e.target.value)}
+                        placeholder="ABCD2345"
+                    />
+                    <button type="button" className={primary} disabled={busy || !nickname.trim() || !preview || preview.full} onClick={() => void join()}>
+                        {t('friends.join')}
+                    </button>
+                </div>
+                {preview ? (
+                    <p className="mt-2 text-sm text-color_text_sec">
+                        {preview.full ? t('friends.err.full') : t('friends.previewLine', { name: preview.name, n: preview.members })}
+                    </p>
+                ) : code.replace(/[\s-]/g, '').length === 8 ? (
+                    <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.invite')}</p>
+                ) : null}
+            </section>
+
+            <section aria-labelledby="fr-create" className={`${card} mt-4`}>
+                <h2 id="fr-create" className="font-semibold text-color_text">{t('friends.createTitle')}</h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                    <input aria-label={t('friends.groupName')} className={`${input} flex-1`} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('friends.groupNameHint')} />
+                    <button type="button" className={secondary} disabled={busy || full || !name.trim() || !nickname.trim()} onClick={() => void create()}>
+                        {t('friends.create')}
+                    </button>
+                </div>
+                {full ? <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.tooMany')}</p> : null}
+            </section>
+
+            {message ? <p role="alert" className="mt-4 text-sm text-red-600">{message}</p> : null}
+        </div>
+    );
+}

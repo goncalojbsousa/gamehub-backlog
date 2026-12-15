@@ -2117,6 +2117,100 @@ const vi = {
         "Đang chờ duyệt: năm {year}.",
     "age.tooSoon":
         "Bạn vừa sửa gần đây. Có thể sửa lại từ ngày {date}.",
+    "friends.title":
+        "Nhóm bạn",
+    "friends.subtitle":
+        "Đua XP mỗi tuần với bạn bè và gia đình. Không nhắn tin, không ai thấy thời gian chơi của bạn.",
+    "friends.signInText":
+        "Đăng nhập để tạo hoặc vào nhóm bạn.",
+    "friends.members":
+        "{n} người",
+    "friends.paused":
+        "đang tạm dừng chia sẻ",
+    "friends.empty":
+        "Bạn chưa ở nhóm nào. Tạo một nhóm hoặc nhập mã mời của bạn bè.",
+    "friends.nickname":
+        "Biệt danh trong nhóm",
+    "friends.nicknameHint":
+        "Ví dụ: Bé Na, Anh Tuấn",
+    "friends.privacy":
+        "Nhóm chỉ thấy biệt danh, chuỗi ngày, XP tuần này và kỷ lục bạn ghim.",
+    "friends.joinTitle":
+        "Vào nhóm bằng mã mời",
+    "friends.code":
+        "Mã mời",
+    "friends.join":
+        "Vào nhóm",
+    "friends.previewLine":
+        "Nhóm “{name}” · {n} người",
+    "friends.createTitle":
+        "Tạo nhóm mới",
+    "friends.groupName":
+        "Tên nhóm",
+    "friends.groupNameHint":
+        "Ví dụ: Lớp 10A, Cả nhà",
+    "friends.create":
+        "Tạo nhóm",
+    "friends.err.tooMany":
+        "Mỗi người tham gia tối đa 5 nhóm. Hãy rời một nhóm trước.",
+    "friends.err.full":
+        "Nhóm đã đủ 50 người, không thể vào thêm.",
+    "friends.err.invite":
+        "Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.",
+    "friends.err.name":
+        "Hãy nhập tên và biệt danh.",
+    "friends.err.notMember":
+        "Bạn không ở trong nhóm này.",
+    "friends.err.slow":
+        "Chậm lại một chút rồi thử lại nhé.",
+    "friends.err.generic":
+        "Có lỗi xảy ra. Vui lòng thử lại.",
+    "friends.back":
+        "Nhóm bạn",
+    "friends.weekNote":
+        "Bảng tuần tính từ thứ Hai",
+    "friends.board":
+        "XP tuần này",
+    "friends.owner":
+        "chủ nhóm",
+    "friends.you":
+        "bạn",
+    "friends.pausedOther":
+        "Đang tạm dừng chia sẻ",
+    "friends.streak":
+        "🔥 {n} ngày",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Mời thêm người",
+    "friends.inviteRule":
+        "Mã dùng được 24 giờ, tối đa 49 lượt. Bạn có thể thu hồi bất cứ lúc nào.",
+    "friends.qrLabel":
+        "Quét để vào nhóm",
+    "friends.expires":
+        "Hết hạn {time}",
+    "friends.copyLink":
+        "Sao chép link mời",
+    "friends.newCode":
+        "Tạo mã mời",
+    "friends.inviteLine":
+        "Mã đang dùng: {used}/{max} lượt · hết hạn {time}",
+    "friends.revoke":
+        "Thu hồi",
+    "friends.mySettings":
+        "Cài đặt của bạn",
+    "friends.pauseLabel":
+        "Tạm dừng chia sẻ XP, chuỗi ngày và kỷ lục với nhóm này",
+    "friends.leave":
+        "Rời nhóm",
+    "friends.leaveAsk":
+        "Rời nhóm này?",
+    "friends.leaveOwner":
+        "Rời nhóm? Quyền chủ nhóm sẽ chuyển cho người vào sớm nhất.",
+    "friends.leaveLast":
+        "Bạn là người cuối cùng. Rời nhóm sẽ xoá nhóm. Tiếp tục?",
+    "nav.friends":
+        "Nhóm bạn",
 };
 
 const en: Catalogue = {
@@ -4174,6 +4268,100 @@ const en: Catalogue = {
         "Waiting for approval: {year}.",
     "age.tooSoon":
         "You changed it recently. You can change it again from {date}.",
+    "friends.title":
+        "Friend groups",
+    "friends.subtitle":
+        "Race for XP every week with friends and family. No chat, and nobody sees your play time.",
+    "friends.signInText":
+        "Sign in to create or join a friend group.",
+    "friends.members":
+        "{n} members",
+    "friends.paused":
+        "sharing paused",
+    "friends.empty":
+        "You're not in any group yet. Create one or enter a friend's code.",
+    "friends.nickname":
+        "Nickname in the group",
+    "friends.nicknameHint":
+        "e.g. Mia, Uncle Tom",
+    "friends.privacy":
+        "The group only sees your nickname, streak, this week's XP and the record you pin.",
+    "friends.joinTitle":
+        "Join with a code",
+    "friends.code":
+        "Invite code",
+    "friends.join":
+        "Join",
+    "friends.previewLine":
+        "Group “{name}” · {n} members",
+    "friends.createTitle":
+        "Create a group",
+    "friends.groupName":
+        "Group name",
+    "friends.groupNameHint":
+        "e.g. Class 10A, The family",
+    "friends.create":
+        "Create",
+    "friends.err.tooMany":
+        "You can be in up to 5 groups. Leave one first.",
+    "friends.err.full":
+        "This group already has 50 members and is full.",
+    "friends.err.invite":
+        "That code is wrong, expired or revoked.",
+    "friends.err.name":
+        "Please enter a name and nickname.",
+    "friends.err.notMember":
+        "You're not in this group.",
+    "friends.err.slow":
+        "Slow down a little and try again.",
+    "friends.err.generic":
+        "Something went wrong. Please try again.",
+    "friends.back":
+        "Friend groups",
+    "friends.weekNote":
+        "Weekly board starts on Monday",
+    "friends.board":
+        "This week's XP",
+    "friends.owner":
+        "owner",
+    "friends.you":
+        "you",
+    "friends.pausedOther":
+        "Sharing paused",
+    "friends.streak":
+        "🔥 {n} days",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Invite people",
+    "friends.inviteRule":
+        "A code works for 24 hours and up to 49 uses. You can revoke it any time.",
+    "friends.qrLabel":
+        "Scan to join",
+    "friends.expires":
+        "Expires {time}",
+    "friends.copyLink":
+        "Copy invite link",
+    "friends.newCode":
+        "New invite code",
+    "friends.inviteLine":
+        "Live code: {used}/{max} uses · expires {time}",
+    "friends.revoke":
+        "Revoke",
+    "friends.mySettings":
+        "Your settings",
+    "friends.pauseLabel":
+        "Pause sharing XP, streak and records with this group",
+    "friends.leave":
+        "Leave group",
+    "friends.leaveAsk":
+        "Leave this group?",
+    "friends.leaveOwner":
+        "Leave? Ownership passes to the earliest member.",
+    "friends.leaveLast":
+        "You're the last member. Leaving deletes the group. Continue?",
+    "nav.friends":
+        "Friends",
 };
 
 const zh: Catalogue = {
@@ -6231,6 +6419,100 @@ const zh: Catalogue = {
         "待审核：{year} 年。",
     "age.tooSoon":
         "你最近修改过，{date} 起可再次修改。",
+    "friends.title":
+        "好友群组",
+    "friends.subtitle":
+        "每周和朋友家人比拼 XP。没有聊天，也没人看到你的游戏时间。",
+    "friends.signInText":
+        "登录后即可创建或加入好友群组。",
+    "friends.members":
+        "{n} 人",
+    "friends.paused":
+        "已暂停分享",
+    "friends.empty":
+        "你还没有加入任何群组。创建一个或输入朋友的邀请码。",
+    "friends.nickname":
+        "群内昵称",
+    "friends.nicknameHint":
+        "例如：小娜",
+    "friends.privacy":
+        "群组只能看到你的昵称、连续天数、本周 XP 和你置顶的纪录。",
+    "friends.joinTitle":
+        "用邀请码加入",
+    "friends.code":
+        "邀请码",
+    "friends.join":
+        "加入",
+    "friends.previewLine":
+        "群组“{name}” · {n} 人",
+    "friends.createTitle":
+        "创建群组",
+    "friends.groupName":
+        "群组名称",
+    "friends.groupNameHint":
+        "例如：10A 班",
+    "friends.create":
+        "创建",
+    "friends.err.tooMany":
+        "每人最多加入 5 个群组，请先退出一个。",
+    "friends.err.full":
+        "该群组已满 50 人。",
+    "friends.err.invite":
+        "邀请码错误、已过期或已撤销。",
+    "friends.err.name":
+        "请输入名称和昵称。",
+    "friends.err.notMember":
+        "你不在这个群组中。",
+    "friends.err.slow":
+        "请稍后再试。",
+    "friends.err.generic":
+        "出错了，请重试。",
+    "friends.back":
+        "好友群组",
+    "friends.weekNote":
+        "周榜从周一开始",
+    "friends.board":
+        "本周 XP",
+    "friends.owner":
+        "群主",
+    "friends.you":
+        "你",
+    "friends.pausedOther":
+        "暂停分享中",
+    "friends.streak":
+        "🔥 {n} 天",
+    "friends.pinned":
+        "📌 {game}：{score}",
+    "friends.inviteTitle":
+        "邀请他人",
+    "friends.inviteRule":
+        "邀请码有效 24 小时，最多使用 49 次，可随时撤销。",
+    "friends.qrLabel":
+        "扫码加入",
+    "friends.expires":
+        "{time} 过期",
+    "friends.copyLink":
+        "复制邀请链接",
+    "friends.newCode":
+        "生成邀请码",
+    "friends.inviteLine":
+        "有效邀请码：{used}/{max} 次 · {time} 过期",
+    "friends.revoke":
+        "撤销",
+    "friends.mySettings":
+        "你的设置",
+    "friends.pauseLabel":
+        "暂停向此群组分享 XP、连续天数和纪录",
+    "friends.leave":
+        "退出群组",
+    "friends.leaveAsk":
+        "退出此群组？",
+    "friends.leaveOwner":
+        "退出？群主将转给最早加入的成员。",
+    "friends.leaveLast":
+        "你是最后一位成员，退出将删除群组。继续？",
+    "nav.friends":
+        "好友",
 };
 
 const es: Catalogue = {
@@ -8288,6 +8570,100 @@ const es: Catalogue = {
         "Pendiente de aprobación: {year}.",
     "age.tooSoon":
         "Lo cambiaste hace poco. Podrás cambiarlo desde el {date}.",
+    "friends.title":
+        "Grupos de amigos",
+    "friends.subtitle":
+        "Compite por XP cada semana con amigos y familia. Sin chat y nadie ve tu tiempo de juego.",
+    "friends.signInText":
+        "Inicia sesión para crear o unirte a un grupo.",
+    "friends.members":
+        "{n} miembros",
+    "friends.paused":
+        "compartir en pausa",
+    "friends.empty":
+        "Aún no estás en ningún grupo. Crea uno o introduce el código de un amigo.",
+    "friends.nickname":
+        "Apodo en el grupo",
+    "friends.nicknameHint":
+        "p. ej.: Mia",
+    "friends.privacy":
+        "El grupo solo ve tu apodo, racha, XP de esta semana y el récord que fijes.",
+    "friends.joinTitle":
+        "Unirse con un código",
+    "friends.code":
+        "Código",
+    "friends.join":
+        "Unirse",
+    "friends.previewLine":
+        "Grupo «{name}» · {n} miembros",
+    "friends.createTitle":
+        "Crear un grupo",
+    "friends.groupName":
+        "Nombre del grupo",
+    "friends.groupNameHint":
+        "p. ej.: Clase 10A",
+    "friends.create":
+        "Crear",
+    "friends.err.tooMany":
+        "Puedes estar en 5 grupos como máximo. Sal de uno primero.",
+    "friends.err.full":
+        "Este grupo ya tiene 50 miembros y está lleno.",
+    "friends.err.invite":
+        "El código es incorrecto, caducó o fue revocado.",
+    "friends.err.name":
+        "Escribe un nombre y un apodo.",
+    "friends.err.notMember":
+        "No estás en este grupo.",
+    "friends.err.slow":
+        "Ve más despacio e inténtalo de nuevo.",
+    "friends.err.generic":
+        "Algo salió mal. Inténtalo de nuevo.",
+    "friends.back":
+        "Grupos",
+    "friends.weekNote":
+        "El ranking semanal empieza el lunes",
+    "friends.board":
+        "XP de esta semana",
+    "friends.owner":
+        "admin",
+    "friends.you":
+        "tú",
+    "friends.pausedOther":
+        "Compartir en pausa",
+    "friends.streak":
+        "🔥 {n} días",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Invitar",
+    "friends.inviteRule":
+        "El código vale 24 horas y hasta 49 usos. Puedes revocarlo cuando quieras.",
+    "friends.qrLabel":
+        "Escanea para unirte",
+    "friends.expires":
+        "Caduca {time}",
+    "friends.copyLink":
+        "Copiar enlace",
+    "friends.newCode":
+        "Nuevo código",
+    "friends.inviteLine":
+        "Código activo: {used}/{max} usos · caduca {time}",
+    "friends.revoke":
+        "Revocar",
+    "friends.mySettings":
+        "Tus ajustes",
+    "friends.pauseLabel":
+        "Pausar compartir XP, racha y récords con este grupo",
+    "friends.leave":
+        "Salir del grupo",
+    "friends.leaveAsk":
+        "¿Salir de este grupo?",
+    "friends.leaveOwner":
+        "¿Salir? El grupo pasará al miembro más antiguo.",
+    "friends.leaveLast":
+        "Eres el último. Salir borra el grupo. ¿Continuar?",
+    "nav.friends":
+        "Amigos",
 };
 
 const hi: Catalogue = {
@@ -10345,6 +10721,100 @@ const hi: Catalogue = {
         "मंज़ूरी बाकी: {year}।",
     "age.tooSoon":
         "आपने हाल ही में बदला है। {date} से फिर बदल सकते हैं।",
+    "friends.title":
+        "मित्र समूह",
+    "friends.subtitle":
+        "हर हफ़्ते दोस्तों और परिवार के साथ XP की दौड़। कोई चैट नहीं, आपका खेल-समय कोई नहीं देखता।",
+    "friends.signInText":
+        "समूह बनाने या जुड़ने के लिए साइन इन करें।",
+    "friends.members":
+        "{n} सदस्य",
+    "friends.paused":
+        "साझा करना रुका है",
+    "friends.empty":
+        "आप अभी किसी समूह में नहीं हैं। एक बनाएँ या दोस्त का कोड डालें।",
+    "friends.nickname":
+        "समूह में उपनाम",
+    "friends.nicknameHint":
+        "जैसे: मिया",
+    "friends.privacy":
+        "समूह केवल आपका उपनाम, स्ट्रीक, इस हफ़्ते का XP और पिन किया रिकॉर्ड देखता है।",
+    "friends.joinTitle":
+        "कोड से जुड़ें",
+    "friends.code":
+        "आमंत्रण कोड",
+    "friends.join":
+        "जुड़ें",
+    "friends.previewLine":
+        "समूह “{name}” · {n} सदस्य",
+    "friends.createTitle":
+        "समूह बनाएँ",
+    "friends.groupName":
+        "समूह का नाम",
+    "friends.groupNameHint":
+        "जैसे: कक्षा 10A",
+    "friends.create":
+        "बनाएँ",
+    "friends.err.tooMany":
+        "आप अधिकतम 5 समूहों में रह सकते हैं। पहले एक छोड़ें।",
+    "friends.err.full":
+        "इस समूह में पहले से 50 सदस्य हैं, यह भरा है।",
+    "friends.err.invite":
+        "कोड गलत है, समाप्त हो गया या रद्द किया गया।",
+    "friends.err.name":
+        "कृपया नाम और उपनाम दर्ज करें।",
+    "friends.err.notMember":
+        "आप इस समूह में नहीं हैं।",
+    "friends.err.slow":
+        "थोड़ा रुककर फिर कोशिश करें।",
+    "friends.err.generic":
+        "कुछ गलत हुआ। फिर कोशिश करें।",
+    "friends.back":
+        "मित्र समूह",
+    "friends.weekNote":
+        "साप्ताहिक बोर्ड सोमवार से",
+    "friends.board":
+        "इस हफ़्ते का XP",
+    "friends.owner":
+        "मालिक",
+    "friends.you":
+        "आप",
+    "friends.pausedOther":
+        "साझा करना रुका है",
+    "friends.streak":
+        "🔥 {n} दिन",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "लोगों को आमंत्रित करें",
+    "friends.inviteRule":
+        "कोड 24 घंटे और अधिकतम 49 बार चलता है। कभी भी रद्द कर सकते हैं।",
+    "friends.qrLabel":
+        "जुड़ने के लिए स्कैन करें",
+    "friends.expires":
+        "{time} पर समाप्त",
+    "friends.copyLink":
+        "आमंत्रण लिंक कॉपी करें",
+    "friends.newCode":
+        "नया कोड",
+    "friends.inviteLine":
+        "सक्रिय कोड: {used}/{max} उपयोग · {time} पर समाप्त",
+    "friends.revoke":
+        "रद्द करें",
+    "friends.mySettings":
+        "आपकी सेटिंग्स",
+    "friends.pauseLabel":
+        "इस समूह के साथ XP, स्ट्रीक और रिकॉर्ड साझा करना रोकें",
+    "friends.leave":
+        "समूह छोड़ें",
+    "friends.leaveAsk":
+        "यह समूह छोड़ें?",
+    "friends.leaveOwner":
+        "छोड़ें? स्वामित्व सबसे पुराने सदस्य को मिलेगा।",
+    "friends.leaveLast":
+        "आप अंतिम सदस्य हैं। छोड़ने पर समूह हट जाएगा। जारी रखें?",
+    "nav.friends":
+        "मित्र",
 };
 
 const ar: Catalogue = {
@@ -12402,6 +12872,100 @@ const ar: Catalogue = {
         "بانتظار الموافقة: {year}.",
     "age.tooSoon":
         "غيّرته مؤخرًا. يمكنك تغييره مجددًا من {date}.",
+    "friends.title":
+        "مجموعات الأصدقاء",
+    "friends.subtitle":
+        "تنافس على XP كل أسبوع مع الأصدقاء والعائلة. بلا دردشة، ولا يرى أحد وقت لعبك.",
+    "friends.signInText":
+        "سجّل الدخول لإنشاء مجموعة أو الانضمام إليها.",
+    "friends.members":
+        "{n} أعضاء",
+    "friends.paused":
+        "المشاركة متوقفة",
+    "friends.empty":
+        "لست في أي مجموعة بعد. أنشئ واحدة أو أدخل رمز صديق.",
+    "friends.nickname":
+        "الاسم المستعار في المجموعة",
+    "friends.nicknameHint":
+        "مثلًا: ميا",
+    "friends.privacy":
+        "ترى المجموعة اسمك المستعار وسلسلتك وXP هذا الأسبوع والرقم الذي تثبّته فقط.",
+    "friends.joinTitle":
+        "انضم برمز",
+    "friends.code":
+        "رمز الدعوة",
+    "friends.join":
+        "انضمام",
+    "friends.previewLine":
+        "مجموعة «{name}» · {n} أعضاء",
+    "friends.createTitle":
+        "إنشاء مجموعة",
+    "friends.groupName":
+        "اسم المجموعة",
+    "friends.groupNameHint":
+        "مثلًا: الصف 10A",
+    "friends.create":
+        "إنشاء",
+    "friends.err.tooMany":
+        "يمكنك الانضمام إلى 5 مجموعات كحد أقصى. غادر واحدة أولًا.",
+    "friends.err.full":
+        "هذه المجموعة ممتلئة بـ50 عضوًا.",
+    "friends.err.invite":
+        "الرمز خاطئ أو منتهٍ أو مُلغى.",
+    "friends.err.name":
+        "أدخل اسمًا واسمًا مستعارًا.",
+    "friends.err.notMember":
+        "لست في هذه المجموعة.",
+    "friends.err.slow":
+        "تمهّل قليلًا وحاول مجددًا.",
+    "friends.err.generic":
+        "حدث خطأ. حاول مجددًا.",
+    "friends.back":
+        "المجموعات",
+    "friends.weekNote":
+        "يبدأ الترتيب الأسبوعي يوم الاثنين",
+    "friends.board":
+        "XP هذا الأسبوع",
+    "friends.owner":
+        "المالك",
+    "friends.you":
+        "أنت",
+    "friends.pausedOther":
+        "المشاركة متوقفة",
+    "friends.streak":
+        "🔥 {n} أيام",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "ادعُ آخرين",
+    "friends.inviteRule":
+        "الرمز صالح 24 ساعة وحتى 49 استخدامًا. يمكنك إلغاؤه في أي وقت.",
+    "friends.qrLabel":
+        "امسح للانضمام",
+    "friends.expires":
+        "ينتهي {time}",
+    "friends.copyLink":
+        "نسخ رابط الدعوة",
+    "friends.newCode":
+        "رمز جديد",
+    "friends.inviteLine":
+        "رمز فعّال: {used}/{max} · ينتهي {time}",
+    "friends.revoke":
+        "إلغاء",
+    "friends.mySettings":
+        "إعداداتك",
+    "friends.pauseLabel":
+        "إيقاف مشاركة XP والسلسلة والأرقام مع هذه المجموعة",
+    "friends.leave":
+        "مغادرة المجموعة",
+    "friends.leaveAsk":
+        "مغادرة هذه المجموعة؟",
+    "friends.leaveOwner":
+        "مغادرة؟ ستنتقل الملكية لأقدم عضو.",
+    "friends.leaveLast":
+        "أنت آخر عضو. المغادرة تحذف المجموعة. متابعة؟",
+    "nav.friends":
+        "الأصدقاء",
 };
 
 const fr: Catalogue = {
@@ -14459,6 +15023,100 @@ const fr: Catalogue = {
         "En attente d'approbation : {year}.",
     "age.tooSoon":
         "Modifié récemment. Tu pourras le changer à partir du {date}.",
+    "friends.title":
+        "Groupes d'amis",
+    "friends.subtitle":
+        "Course à l'XP chaque semaine entre amis et en famille. Pas de chat, et personne ne voit ton temps de jeu.",
+    "friends.signInText":
+        "Connecte-toi pour créer ou rejoindre un groupe.",
+    "friends.members":
+        "{n} membres",
+    "friends.paused":
+        "partage en pause",
+    "friends.empty":
+        "Tu n'es dans aucun groupe. Crées-en un ou saisis le code d'un ami.",
+    "friends.nickname":
+        "Pseudo dans le groupe",
+    "friends.nicknameHint":
+        "ex. : Mia",
+    "friends.privacy":
+        "Le groupe voit seulement ton pseudo, ta série, l'XP de la semaine et le record épinglé.",
+    "friends.joinTitle":
+        "Rejoindre avec un code",
+    "friends.code":
+        "Code d'invitation",
+    "friends.join":
+        "Rejoindre",
+    "friends.previewLine":
+        "Groupe « {name} » · {n} membres",
+    "friends.createTitle":
+        "Créer un groupe",
+    "friends.groupName":
+        "Nom du groupe",
+    "friends.groupNameHint":
+        "ex. : Classe de 2nde A",
+    "friends.create":
+        "Créer",
+    "friends.err.tooMany":
+        "5 groupes maximum. Quitte d'abord un groupe.",
+    "friends.err.full":
+        "Ce groupe a déjà 50 membres, il est complet.",
+    "friends.err.invite":
+        "Code incorrect, expiré ou révoqué.",
+    "friends.err.name":
+        "Saisis un nom et un pseudo.",
+    "friends.err.notMember":
+        "Tu n'es pas dans ce groupe.",
+    "friends.err.slow":
+        "Doucement, réessaie dans un instant.",
+    "friends.err.generic":
+        "Une erreur s'est produite. Réessaie.",
+    "friends.back":
+        "Groupes",
+    "friends.weekNote":
+        "Classement hebdo dès lundi",
+    "friends.board":
+        "XP de la semaine",
+    "friends.owner":
+        "créateur",
+    "friends.you":
+        "toi",
+    "friends.pausedOther":
+        "Partage en pause",
+    "friends.streak":
+        "🔥 {n} jours",
+    "friends.pinned":
+        "📌 {game} : {score}",
+    "friends.inviteTitle":
+        "Inviter",
+    "friends.inviteRule":
+        "Un code vaut 24 h et 49 utilisations max. Révocable à tout moment.",
+    "friends.qrLabel":
+        "Scanne pour rejoindre",
+    "friends.expires":
+        "Expire {time}",
+    "friends.copyLink":
+        "Copier le lien",
+    "friends.newCode":
+        "Nouveau code",
+    "friends.inviteLine":
+        "Code actif : {used}/{max} · expire {time}",
+    "friends.revoke":
+        "Révoquer",
+    "friends.mySettings":
+        "Tes réglages",
+    "friends.pauseLabel":
+        "Mettre en pause le partage d'XP, série et records avec ce groupe",
+    "friends.leave":
+        "Quitter le groupe",
+    "friends.leaveAsk":
+        "Quitter ce groupe ?",
+    "friends.leaveOwner":
+        "Quitter ? Le groupe passera au membre le plus ancien.",
+    "friends.leaveLast":
+        "Tu es le dernier membre. Quitter supprime le groupe. Continuer ?",
+    "nav.friends":
+        "Amis",
 };
 
 const pt: Catalogue = {
@@ -16516,6 +17174,100 @@ const pt: Catalogue = {
         "Aguardando aprovação: {year}.",
     "age.tooSoon":
         "Você mudou recentemente. Pode mudar de novo a partir de {date}.",
+    "friends.title":
+        "Grupos de amigos",
+    "friends.subtitle":
+        "Dispute XP toda semana com amigos e família. Sem chat, e ninguém vê seu tempo de jogo.",
+    "friends.signInText":
+        "Entre para criar ou entrar em um grupo.",
+    "friends.members":
+        "{n} membros",
+    "friends.paused":
+        "compartilhamento pausado",
+    "friends.empty":
+        "Você ainda não está em nenhum grupo. Crie um ou digite o código de um amigo.",
+    "friends.nickname":
+        "Apelido no grupo",
+    "friends.nicknameHint":
+        "ex.: Mia",
+    "friends.privacy":
+        "O grupo só vê seu apelido, sequência, XP da semana e o recorde fixado.",
+    "friends.joinTitle":
+        "Entrar com código",
+    "friends.code":
+        "Código de convite",
+    "friends.join":
+        "Entrar",
+    "friends.previewLine":
+        "Grupo “{name}” · {n} membros",
+    "friends.createTitle":
+        "Criar grupo",
+    "friends.groupName":
+        "Nome do grupo",
+    "friends.groupNameHint":
+        "ex.: Turma 10A",
+    "friends.create":
+        "Criar",
+    "friends.err.tooMany":
+        "Você pode estar em até 5 grupos. Saia de um primeiro.",
+    "friends.err.full":
+        "Este grupo já tem 50 membros e está cheio.",
+    "friends.err.invite":
+        "Código errado, expirado ou revogado.",
+    "friends.err.name":
+        "Digite um nome e um apelido.",
+    "friends.err.notMember":
+        "Você não está neste grupo.",
+    "friends.err.slow":
+        "Calma, tente de novo em instantes.",
+    "friends.err.generic":
+        "Algo deu errado. Tente de novo.",
+    "friends.back":
+        "Grupos",
+    "friends.weekNote":
+        "Ranking semanal começa na segunda",
+    "friends.board":
+        "XP da semana",
+    "friends.owner":
+        "dono",
+    "friends.you":
+        "você",
+    "friends.pausedOther":
+        "Compartilhamento pausado",
+    "friends.streak":
+        "🔥 {n} dias",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Convidar",
+    "friends.inviteRule":
+        "O código vale 24 horas e até 49 usos. Pode revogar quando quiser.",
+    "friends.qrLabel":
+        "Escaneie para entrar",
+    "friends.expires":
+        "Expira {time}",
+    "friends.copyLink":
+        "Copiar link",
+    "friends.newCode":
+        "Novo código",
+    "friends.inviteLine":
+        "Código ativo: {used}/{max} usos · expira {time}",
+    "friends.revoke":
+        "Revogar",
+    "friends.mySettings":
+        "Suas configurações",
+    "friends.pauseLabel":
+        "Pausar compartilhamento de XP, sequência e recordes com este grupo",
+    "friends.leave":
+        "Sair do grupo",
+    "friends.leaveAsk":
+        "Sair deste grupo?",
+    "friends.leaveOwner":
+        "Sair? O grupo passa para o membro mais antigo.",
+    "friends.leaveLast":
+        "Você é o último. Sair apaga o grupo. Continuar?",
+    "nav.friends":
+        "Amigos",
 };
 
 const ru: Catalogue = {
@@ -18573,6 +19325,100 @@ const ru: Catalogue = {
         "Ожидает одобрения: {year}.",
     "age.tooSoon":
         "Вы недавно меняли. Снова можно с {date}.",
+    "friends.title":
+        "Группы друзей",
+    "friends.subtitle":
+        "Соревнуйтесь за XP каждую неделю с друзьями и семьёй. Без чата, время игры никто не видит.",
+    "friends.signInText":
+        "Войдите, чтобы создать группу или вступить в неё.",
+    "friends.members":
+        "Участников: {n}",
+    "friends.paused":
+        "обмен приостановлен",
+    "friends.empty":
+        "Вы пока не в группе. Создайте её или введите код друга.",
+    "friends.nickname":
+        "Ник в группе",
+    "friends.nicknameHint":
+        "например: Мия",
+    "friends.privacy":
+        "Группа видит только ник, серию, XP за неделю и закреплённый рекорд.",
+    "friends.joinTitle":
+        "Вступить по коду",
+    "friends.code":
+        "Код приглашения",
+    "friends.join":
+        "Вступить",
+    "friends.previewLine":
+        "Группа «{name}» · {n}",
+    "friends.createTitle":
+        "Создать группу",
+    "friends.groupName":
+        "Название группы",
+    "friends.groupNameHint":
+        "например: 10А",
+    "friends.create":
+        "Создать",
+    "friends.err.tooMany":
+        "Можно состоять максимум в 5 группах. Сначала выйдите из одной.",
+    "friends.err.full":
+        "В группе уже 50 человек, мест нет.",
+    "friends.err.invite":
+        "Код неверный, истёк или отозван.",
+    "friends.err.name":
+        "Введите название и ник.",
+    "friends.err.notMember":
+        "Вы не в этой группе.",
+    "friends.err.slow":
+        "Не так быстро, попробуйте снова.",
+    "friends.err.generic":
+        "Что-то пошло не так. Попробуйте снова.",
+    "friends.back":
+        "Группы",
+    "friends.weekNote":
+        "Неделя начинается с понедельника",
+    "friends.board":
+        "XP за неделю",
+    "friends.owner":
+        "владелец",
+    "friends.you":
+        "вы",
+    "friends.pausedOther":
+        "Обмен приостановлен",
+    "friends.streak":
+        "🔥 {n} дн.",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Пригласить",
+    "friends.inviteRule":
+        "Код действует 24 часа и до 49 раз. Можно отозвать в любой момент.",
+    "friends.qrLabel":
+        "Сканируйте, чтобы вступить",
+    "friends.expires":
+        "Истекает {time}",
+    "friends.copyLink":
+        "Скопировать ссылку",
+    "friends.newCode":
+        "Новый код",
+    "friends.inviteLine":
+        "Код: {used}/{max} · истекает {time}",
+    "friends.revoke":
+        "Отозвать",
+    "friends.mySettings":
+        "Ваши настройки",
+    "friends.pauseLabel":
+        "Приостановить показ XP, серии и рекордов этой группе",
+    "friends.leave":
+        "Выйти из группы",
+    "friends.leaveAsk":
+        "Выйти из группы?",
+    "friends.leaveOwner":
+        "Выйти? Группа перейдёт самому раннему участнику.",
+    "friends.leaveLast":
+        "Вы последний участник. Выход удалит группу. Продолжить?",
+    "nav.friends":
+        "Друзья",
 };
 
 const ja: Catalogue = {
@@ -20630,6 +21476,100 @@ const ja: Catalogue = {
         "承認待ち：{year}年",
     "age.tooSoon":
         "最近変更しました。{date}から再度変更できます。",
+    "friends.title":
+        "フレンドグループ",
+    "friends.subtitle":
+        "友だちや家族と毎週XPを競おう。チャットなし、プレイ時間は誰にも見えません。",
+    "friends.signInText":
+        "グループの作成・参加にはログインが必要です。",
+    "friends.members":
+        "{n}人",
+    "friends.paused":
+        "共有を一時停止中",
+    "friends.empty":
+        "まだグループがありません。作成するか友だちのコードを入力しよう。",
+    "friends.nickname":
+        "グループでのニックネーム",
+    "friends.nicknameHint":
+        "例：ミア",
+    "friends.privacy":
+        "グループに見えるのはニックネーム、連続日数、今週のXP、ピン留めした記録だけ。",
+    "friends.joinTitle":
+        "コードで参加",
+    "friends.code":
+        "招待コード",
+    "friends.join":
+        "参加",
+    "friends.previewLine":
+        "グループ「{name}」・{n}人",
+    "friends.createTitle":
+        "グループを作成",
+    "friends.groupName":
+        "グループ名",
+    "friends.groupNameHint":
+        "例：10年A組",
+    "friends.create":
+        "作成",
+    "friends.err.tooMany":
+        "参加できるのは最大5グループです。先に1つ退出してください。",
+    "friends.err.full":
+        "このグループは50人で満員です。",
+    "friends.err.invite":
+        "コードが違うか、期限切れか、取り消されています。",
+    "friends.err.name":
+        "名前とニックネームを入力してください。",
+    "friends.err.notMember":
+        "このグループのメンバーではありません。",
+    "friends.err.slow":
+        "少し待ってからもう一度。",
+    "friends.err.generic":
+        "エラーが発生しました。もう一度お試しください。",
+    "friends.back":
+        "グループ",
+    "friends.weekNote":
+        "週間ランキングは月曜から",
+    "friends.board":
+        "今週のXP",
+    "friends.owner":
+        "オーナー",
+    "friends.you":
+        "あなた",
+    "friends.pausedOther":
+        "共有一時停止中",
+    "friends.streak":
+        "🔥 {n}日",
+    "friends.pinned":
+        "📌 {game}：{score}",
+    "friends.inviteTitle":
+        "招待する",
+    "friends.inviteRule":
+        "コードは24時間・最大49回有効。いつでも取り消せます。",
+    "friends.qrLabel":
+        "スキャンして参加",
+    "friends.expires":
+        "{time}に期限切れ",
+    "friends.copyLink":
+        "招待リンクをコピー",
+    "friends.newCode":
+        "招待コードを作成",
+    "friends.inviteLine":
+        "有効なコード：{used}/{max}回・{time}まで",
+    "friends.revoke":
+        "取り消す",
+    "friends.mySettings":
+        "あなたの設定",
+    "friends.pauseLabel":
+        "このグループへのXP・連続日数・記録の共有を一時停止",
+    "friends.leave":
+        "グループを退出",
+    "friends.leaveAsk":
+        "このグループを退出しますか？",
+    "friends.leaveOwner":
+        "退出しますか？オーナー権限は最古参メンバーに移ります。",
+    "friends.leaveLast":
+        "最後のメンバーです。退出するとグループは削除されます。続けますか？",
+    "nav.friends":
+        "フレンド",
 };
 
 const ko: Catalogue = {
@@ -22687,6 +23627,100 @@ const ko: Catalogue = {
         "승인 대기 중: {year}년",
     "age.tooSoon":
         "최근에 바꿨어요. {date}부터 다시 바꿀 수 있어요.",
+    "friends.title":
+        "친구 그룹",
+    "friends.subtitle":
+        "친구, 가족과 매주 XP 경쟁. 채팅 없음, 플레이 시간은 아무도 못 봐요.",
+    "friends.signInText":
+        "그룹을 만들거나 참여하려면 로그인하세요.",
+    "friends.members":
+        "{n}명",
+    "friends.paused":
+        "공유 일시중지",
+    "friends.empty":
+        "아직 그룹이 없어요. 만들거나 친구 코드를 입력하세요.",
+    "friends.nickname":
+        "그룹 닉네임",
+    "friends.nicknameHint":
+        "예: 미아",
+    "friends.privacy":
+        "그룹에는 닉네임, 연속 기록, 이번 주 XP, 고정한 기록만 보여요.",
+    "friends.joinTitle":
+        "코드로 참여",
+    "friends.code":
+        "초대 코드",
+    "friends.join":
+        "참여",
+    "friends.previewLine":
+        "그룹 “{name}” · {n}명",
+    "friends.createTitle":
+        "그룹 만들기",
+    "friends.groupName":
+        "그룹 이름",
+    "friends.groupNameHint":
+        "예: 10학년 A반",
+    "friends.create":
+        "만들기",
+    "friends.err.tooMany":
+        "최대 5개 그룹까지 참여할 수 있어요. 먼저 하나를 나가세요.",
+    "friends.err.full":
+        "이 그룹은 50명으로 가득 찼어요.",
+    "friends.err.invite":
+        "코드가 틀렸거나 만료 또는 취소되었어요.",
+    "friends.err.name":
+        "이름과 닉네임을 입력하세요.",
+    "friends.err.notMember":
+        "이 그룹의 멤버가 아니에요.",
+    "friends.err.slow":
+        "잠시 후 다시 시도하세요.",
+    "friends.err.generic":
+        "문제가 생겼어요. 다시 시도하세요.",
+    "friends.back":
+        "친구 그룹",
+    "friends.weekNote":
+        "주간 순위는 월요일부터",
+    "friends.board":
+        "이번 주 XP",
+    "friends.owner":
+        "방장",
+    "friends.you":
+        "나",
+    "friends.pausedOther":
+        "공유 일시중지",
+    "friends.streak":
+        "🔥 {n}일",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "초대하기",
+    "friends.inviteRule":
+        "코드는 24시간, 최대 49회 사용 가능하며 언제든 취소할 수 있어요.",
+    "friends.qrLabel":
+        "스캔해서 참여",
+    "friends.expires":
+        "{time} 만료",
+    "friends.copyLink":
+        "초대 링크 복사",
+    "friends.newCode":
+        "초대 코드 만들기",
+    "friends.inviteLine":
+        "사용 중인 코드: {used}/{max}회 · {time} 만료",
+    "friends.revoke":
+        "취소",
+    "friends.mySettings":
+        "내 설정",
+    "friends.pauseLabel":
+        "이 그룹과 XP, 연속 기록, 기록 공유 일시중지",
+    "friends.leave":
+        "그룹 나가기",
+    "friends.leaveAsk":
+        "이 그룹을 나갈까요?",
+    "friends.leaveOwner":
+        "나갈까요? 방장 권한은 가장 먼저 들어온 멤버에게 넘어가요.",
+    "friends.leaveLast":
+        "마지막 멤버예요. 나가면 그룹이 삭제돼요. 계속할까요?",
+    "nav.friends":
+        "친구",
 };
 
 const it: Catalogue = {
@@ -24744,6 +25778,100 @@ const it: Catalogue = {
         "In attesa di approvazione: {year}.",
     "age.tooSoon":
         "L'hai cambiato di recente. Potrai cambiarlo dal {date}.",
+    "friends.title":
+        "Gruppi di amici",
+    "friends.subtitle":
+        "Gara di XP ogni settimana con amici e famiglia. Niente chat, nessuno vede il tuo tempo di gioco.",
+    "friends.signInText":
+        "Accedi per creare o entrare in un gruppo.",
+    "friends.members":
+        "{n} membri",
+    "friends.paused":
+        "condivisione in pausa",
+    "friends.empty":
+        "Non sei ancora in un gruppo. Creane uno o inserisci il codice di un amico.",
+    "friends.nickname":
+        "Soprannome nel gruppo",
+    "friends.nicknameHint":
+        "es. Mia",
+    "friends.privacy":
+        "Il gruppo vede solo soprannome, serie, XP della settimana e record fissato.",
+    "friends.joinTitle":
+        "Entra con un codice",
+    "friends.code":
+        "Codice invito",
+    "friends.join":
+        "Entra",
+    "friends.previewLine":
+        "Gruppo «{name}» · {n} membri",
+    "friends.createTitle":
+        "Crea un gruppo",
+    "friends.groupName":
+        "Nome del gruppo",
+    "friends.groupNameHint":
+        "es. Classe 10A",
+    "friends.create":
+        "Crea",
+    "friends.err.tooMany":
+        "Puoi stare in massimo 5 gruppi. Esci prima da uno.",
+    "friends.err.full":
+        "Il gruppo ha già 50 membri ed è pieno.",
+    "friends.err.invite":
+        "Codice errato, scaduto o revocato.",
+    "friends.err.name":
+        "Inserisci nome e soprannome.",
+    "friends.err.notMember":
+        "Non sei in questo gruppo.",
+    "friends.err.slow":
+        "Rallenta e riprova.",
+    "friends.err.generic":
+        "Qualcosa è andato storto. Riprova.",
+    "friends.back":
+        "Gruppi",
+    "friends.weekNote":
+        "La classifica settimanale parte lunedì",
+    "friends.board":
+        "XP della settimana",
+    "friends.owner":
+        "proprietario",
+    "friends.you":
+        "tu",
+    "friends.pausedOther":
+        "Condivisione in pausa",
+    "friends.streak":
+        "🔥 {n} giorni",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Invita",
+    "friends.inviteRule":
+        "Il codice vale 24 ore e fino a 49 usi. Puoi revocarlo quando vuoi.",
+    "friends.qrLabel":
+        "Scansiona per entrare",
+    "friends.expires":
+        "Scade {time}",
+    "friends.copyLink":
+        "Copia link",
+    "friends.newCode":
+        "Nuovo codice",
+    "friends.inviteLine":
+        "Codice attivo: {used}/{max} usi · scade {time}",
+    "friends.revoke":
+        "Revoca",
+    "friends.mySettings":
+        "Le tue impostazioni",
+    "friends.pauseLabel":
+        "Sospendi la condivisione di XP, serie e record con questo gruppo",
+    "friends.leave":
+        "Esci dal gruppo",
+    "friends.leaveAsk":
+        "Uscire da questo gruppo?",
+    "friends.leaveOwner":
+        "Uscire? Il gruppo passerà al membro più vecchio.",
+    "friends.leaveLast":
+        "Sei l'ultimo membro. Uscendo il gruppo verrà eliminato. Continuare?",
+    "nav.friends":
+        "Amici",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
