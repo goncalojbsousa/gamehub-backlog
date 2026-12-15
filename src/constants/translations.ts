@@ -2303,6 +2303,42 @@ const vi = {
         "Ảnh chia sẻ không có thời gian chơi và điểm kỹ năng.",
     "recap.signInToShare":
         "Đăng nhập để chia sẻ tổng kết năm.",
+    "quality.trial":
+        "Đang thử",
+    "quality.badgeLabel":
+        "Điểm chất lượng {q}. Vì sao game này lên kệ",
+    "quality.trialLabel":
+        "Game đang chạy thử. Vì sao game này lên kệ",
+    "quality.sheetTitle":
+        "Vì sao game này lên kệ",
+    "quality.sheetIntro":
+        "Q (0–100) tính mỗi đêm từ cách mọi người chơi game này trong 28 ngày, so với cả kho.",
+    "quality.trialBody":
+        "Game này chưa đủ 200 lượt mở trong 28 ngày để có điểm Q. Trong thời gian chạy thử, game vẫn qua đủ các cổng pháp lý, an toàn và kỹ thuật như mọi game trên kệ.",
+    "quality.E":
+        "Sức hút",
+    "quality.D":
+        "Phát triển bản thân",
+    "quality.S":
+        "Xã hội & lan truyền",
+    "quality.T":
+        "Kỹ thuật",
+    "quality.P":
+        "Trau chuốt & vui",
+    "quality.M":
+        "Sức khỏe kinh tế",
+    "quality.E.hint":
+        "Thời gian và số lượt mỗi người, tỷ lệ quay lại hôm sau",
+    "quality.S.hint":
+        "Số lần chia sẻ trên 1.000 lượt mở, có thẻ kết quả",
+    "quality.P.hint":
+        "Điểm của hội đồng tuyển chọn",
+    "quality.neutral":
+        "Chưa đo: tạm tính giá trị trung tính",
+    "quality.weight":
+        "trọng số {w}%",
+    "quality.close":
+        "Đóng",
 };
 
 const en: Catalogue = {
@@ -4546,6 +4582,42 @@ const en: Catalogue = {
         "The shared image leaves out play time and skill scores.",
     "recap.signInToShare":
         "Sign in to share your year.",
+    "quality.trial":
+        "On trial",
+    "quality.badgeLabel":
+        "Quality score {q}. Why this game is on the shelf",
+    "quality.trialLabel":
+        "Game on trial. Why this game is on the shelf",
+    "quality.sheetTitle":
+        "Why this game is on the shelf",
+    "quality.sheetIntro":
+        "Q (0–100) is worked out every night from how people played this game over 28 days, compared with the whole catalogue.",
+    "quality.trialBody":
+        "This game has fewer than 200 sessions in 28 days, not enough for a Q score. While on trial it still passes the same legal, safety and technical gates as every game on the shelf.",
+    "quality.E":
+        "Engagement",
+    "quality.D":
+        "Self-improvement",
+    "quality.S":
+        "Social & sharing",
+    "quality.T":
+        "Technical",
+    "quality.P":
+        "Polish & fun",
+    "quality.M":
+        "Economic health",
+    "quality.E.hint":
+        "Time and rounds per player, next-day return",
+    "quality.S.hint":
+        "Shares per 1,000 sessions, result cards",
+    "quality.P.hint":
+        "Curation panel score",
+    "quality.neutral":
+        "Not measured yet: neutral value for now",
+    "quality.weight":
+        "weight {w}%",
+    "quality.close":
+        "Close",
 };
 
 const zh: Catalogue = {
@@ -6789,6 +6861,42 @@ const zh: Catalogue = {
         "分享的图片不含游戏时长和技能分数。",
     "recap.signInToShare":
         "登录即可分享年度回顾。",
+    "quality.trial":
+        "试用中",
+    "quality.badgeLabel":
+        "质量分 {q}。为什么这款游戏上架",
+    "quality.trialLabel":
+        "游戏试运行中。为什么这款游戏上架",
+    "quality.sheetTitle":
+        "为什么这款游戏上架",
+    "quality.sheetIntro":
+        "Q（0–100）每晚根据过去 28 天大家玩这款游戏的情况与全库比较计算。",
+    "quality.trialBody":
+        "这款游戏 28 天内不足 200 次打开，还没有 Q 分。试运行期间，它同样通过了所有上架游戏的法律、安全和技术关卡。",
+    "quality.E":
+        "吸引力",
+    "quality.D":
+        "自我提升",
+    "quality.S":
+        "社交与传播",
+    "quality.T":
+        "技术",
+    "quality.P":
+        "精致与乐趣",
+    "quality.M":
+        "经济健康",
+    "quality.E.hint":
+        "人均时长与局数、次日回访",
+    "quality.S.hint":
+        "每千次打开的分享数、结果卡",
+    "quality.P.hint":
+        "评审团评分",
+    "quality.neutral":
+        "尚未测量：暂用中性值",
+    "quality.weight":
+        "权重 {w}%",
+    "quality.close":
+        "关闭",
 };
 
 const es: Catalogue = {
@@ -9032,6 +9140,42 @@ const es: Catalogue = {
         "La imagen compartida no incluye tiempo de juego ni puntuaciones.",
     "recap.signInToShare":
         "Inicia sesión para compartir tu año.",
+    "quality.trial":
+        "En prueba",
+    "quality.badgeLabel":
+        "Puntuación de calidad {q}. Por qué este juego está en la estantería",
+    "quality.trialLabel":
+        "Juego en prueba. Por qué está en la estantería",
+    "quality.sheetTitle":
+        "Por qué este juego está en la estantería",
+    "quality.sheetIntro":
+        "Q (0–100) se calcula cada noche según cómo se jugó este juego en 28 días, comparado con todo el catálogo.",
+    "quality.trialBody":
+        "Este juego tiene menos de 200 sesiones en 28 días, no basta para un Q. Mientras está en prueba pasa los mismos filtros legales, de seguridad y técnicos que todos.",
+    "quality.E":
+        "Enganche",
+    "quality.D":
+        "Superación",
+    "quality.S":
+        "Social y compartir",
+    "quality.T":
+        "Técnica",
+    "quality.P":
+        "Pulido y diversión",
+    "quality.M":
+        "Salud económica",
+    "quality.E.hint":
+        "Tiempo y rondas por jugador, regreso al día siguiente",
+    "quality.S.hint":
+        "Compartidos por cada 1.000 sesiones, tarjetas de resultado",
+    "quality.P.hint":
+        "Puntuación del panel",
+    "quality.neutral":
+        "Aún sin medir: valor neutro por ahora",
+    "quality.weight":
+        "peso {w}%",
+    "quality.close":
+        "Cerrar",
 };
 
 const hi: Catalogue = {
@@ -11275,6 +11419,42 @@ const hi: Catalogue = {
         "साझा छवि में खेलने का समय और कौशल स्कोर नहीं होते।",
     "recap.signInToShare":
         "अपना साल साझा करने के लिए साइन इन करें।",
+    "quality.trial":
+        "परीक्षण में",
+    "quality.badgeLabel":
+        "गुणवत्ता स्कोर {q}। यह गेम शेल्फ़ पर क्यों है",
+    "quality.trialLabel":
+        "गेम परीक्षण में है। यह शेल्फ़ पर क्यों है",
+    "quality.sheetTitle":
+        "यह गेम शेल्फ़ पर क्यों है",
+    "quality.sheetIntro":
+        "Q (0–100) हर रात पिछले 28 दिनों में लोगों के इस गेम को खेलने के तरीके से, पूरे कैटलॉग की तुलना में निकाला जाता है।",
+    "quality.trialBody":
+        "इस गेम के 28 दिनों में 200 से कम सत्र हैं, Q के लिए काफ़ी नहीं। परीक्षण के दौरान भी यह हर गेम जैसी कानूनी, सुरक्षा और तकनीकी जाँच पास करता है।",
+    "quality.E":
+        "आकर्षण",
+    "quality.D":
+        "आत्म-विकास",
+    "quality.S":
+        "सामाजिक और साझा",
+    "quality.T":
+        "तकनीकी",
+    "quality.P":
+        "निखार और मज़ा",
+    "quality.M":
+        "आर्थिक स्वास्थ्य",
+    "quality.E.hint":
+        "प्रति खिलाड़ी समय और राउंड, अगले दिन वापसी",
+    "quality.S.hint":
+        "प्रति 1,000 सत्र साझा, परिणाम कार्ड",
+    "quality.P.hint":
+        "चयन पैनल का स्कोर",
+    "quality.neutral":
+        "अभी मापा नहीं: फ़िलहाल तटस्थ मान",
+    "quality.weight":
+        "भार {w}%",
+    "quality.close":
+        "बंद करें",
 };
 
 const ar: Catalogue = {
@@ -13518,6 +13698,42 @@ const ar: Catalogue = {
         "الصورة المشتركة لا تتضمن وقت اللعب ولا نتائج المهارات.",
     "recap.signInToShare":
         "سجّل الدخول لمشاركة عامك.",
+    "quality.trial":
+        "قيد التجربة",
+    "quality.badgeLabel":
+        "درجة الجودة {q}. لماذا هذه اللعبة على الرف",
+    "quality.trialLabel":
+        "اللعبة قيد التجربة. لماذا هي على الرف",
+    "quality.sheetTitle":
+        "لماذا هذه اللعبة على الرف",
+    "quality.sheetIntro":
+        "يُحسب Q (0–100) كل ليلة من طريقة لعب الناس لهذه اللعبة خلال 28 يومًا مقارنةً بالكتالوج كله.",
+    "quality.trialBody":
+        "لدى هذه اللعبة أقل من 200 جلسة في 28 يومًا، وهذا لا يكفي لـ Q. وهي قيد التجربة تجتاز البوابات القانونية والأمنية والتقنية نفسها كغيرها.",
+    "quality.E":
+        "الجاذبية",
+    "quality.D":
+        "تطوير الذات",
+    "quality.S":
+        "اجتماعي ومشاركة",
+    "quality.T":
+        "الجانب التقني",
+    "quality.P":
+        "الإتقان والمتعة",
+    "quality.M":
+        "الصحة الاقتصادية",
+    "quality.E.hint":
+        "الوقت والجولات لكل لاعب، والعودة في اليوم التالي",
+    "quality.S.hint":
+        "المشاركات لكل 1000 جلسة، بطاقات النتيجة",
+    "quality.P.hint":
+        "تقييم لجنة الاختيار",
+    "quality.neutral":
+        "لم يُقَس بعد: قيمة محايدة مؤقتًا",
+    "quality.weight":
+        "الوزن {w}%",
+    "quality.close":
+        "إغلاق",
 };
 
 const fr: Catalogue = {
@@ -15761,6 +15977,42 @@ const fr: Catalogue = {
         "L'image partagée n'indique ni le temps de jeu ni les scores de compétence.",
     "recap.signInToShare":
         "Connectez-vous pour partager votre année.",
+    "quality.trial":
+        "En test",
+    "quality.badgeLabel":
+        "Score de qualité {q}. Pourquoi ce jeu est en rayon",
+    "quality.trialLabel":
+        "Jeu en test. Pourquoi il est en rayon",
+    "quality.sheetTitle":
+        "Pourquoi ce jeu est en rayon",
+    "quality.sheetIntro":
+        "Q (0–100) est calculé chaque nuit à partir de la façon dont on a joué à ce jeu sur 28 jours, comparé à tout le catalogue.",
+    "quality.trialBody":
+        "Ce jeu compte moins de 200 sessions sur 28 jours, pas assez pour un Q. Pendant le test, il passe les mêmes contrôles juridiques, de sécurité et techniques que les autres.",
+    "quality.E":
+        "Attrait",
+    "quality.D":
+        "Progression personnelle",
+    "quality.S":
+        "Social et partage",
+    "quality.T":
+        "Technique",
+    "quality.P":
+        "Finition et plaisir",
+    "quality.M":
+        "Santé économique",
+    "quality.E.hint":
+        "Temps et parties par joueur, retour le lendemain",
+    "quality.S.hint":
+        "Partages pour 1 000 sessions, cartes de résultat",
+    "quality.P.hint":
+        "Note du jury de sélection",
+    "quality.neutral":
+        "Pas encore mesuré : valeur neutre pour l'instant",
+    "quality.weight":
+        "poids {w} %",
+    "quality.close":
+        "Fermer",
 };
 
 const pt: Catalogue = {
@@ -18004,6 +18256,42 @@ const pt: Catalogue = {
         "A imagem compartilhada não mostra tempo de jogo nem pontuações.",
     "recap.signInToShare":
         "Entre para compartilhar seu ano.",
+    "quality.trial":
+        "Em teste",
+    "quality.badgeLabel":
+        "Nota de qualidade {q}. Por que este jogo está na prateleira",
+    "quality.trialLabel":
+        "Jogo em teste. Por que está na prateleira",
+    "quality.sheetTitle":
+        "Por que este jogo está na prateleira",
+    "quality.sheetIntro":
+        "Q (0–100) é calculado toda noite a partir de como as pessoas jogaram este jogo em 28 dias, comparado ao catálogo todo.",
+    "quality.trialBody":
+        "Este jogo tem menos de 200 sessões em 28 dias, não o bastante para um Q. Em teste, ele passa pelos mesmos filtros legais, de segurança e técnicos que os demais.",
+    "quality.E":
+        "Engajamento",
+    "quality.D":
+        "Desenvolvimento pessoal",
+    "quality.S":
+        "Social e compartilhamento",
+    "quality.T":
+        "Técnica",
+    "quality.P":
+        "Acabamento e diversão",
+    "quality.M":
+        "Saúde econômica",
+    "quality.E.hint":
+        "Tempo e rodadas por jogador, retorno no dia seguinte",
+    "quality.S.hint":
+        "Compartilhamentos por 1.000 sessões, cartões de resultado",
+    "quality.P.hint":
+        "Nota do painel de curadoria",
+    "quality.neutral":
+        "Ainda não medido: valor neutro por ora",
+    "quality.weight":
+        "peso {w}%",
+    "quality.close":
+        "Fechar",
 };
 
 const ru: Catalogue = {
@@ -20247,6 +20535,42 @@ const ru: Catalogue = {
         "В изображении нет времени игры и баллов навыков.",
     "recap.signInToShare":
         "Войдите, чтобы поделиться итогами года.",
+    "quality.trial":
+        "На пробе",
+    "quality.badgeLabel":
+        "Оценка качества {q}. Почему игра на полке",
+    "quality.trialLabel":
+        "Игра на пробе. Почему она на полке",
+    "quality.sheetTitle":
+        "Почему эта игра на полке",
+    "quality.sheetIntro":
+        "Q (0–100) считается каждую ночь по тому, как люди играли в эту игру за 28 дней, в сравнении со всем каталогом.",
+    "quality.trialBody":
+        "У этой игры меньше 200 сессий за 28 дней — для Q мало. На пробе она проходит те же юридические, защитные и технические проверки, что и все.",
+    "quality.E":
+        "Вовлечённость",
+    "quality.D":
+        "Саморазвитие",
+    "quality.S":
+        "Общение и репосты",
+    "quality.T":
+        "Техника",
+    "quality.P":
+        "Качество и веселье",
+    "quality.M":
+        "Экономика",
+    "quality.E.hint":
+        "Время и раунды на игрока, возврат на след. день",
+    "quality.S.hint":
+        "Репосты на 1000 сессий, карточки результата",
+    "quality.P.hint":
+        "Оценка отборочной комиссии",
+    "quality.neutral":
+        "Пока не измеряется: нейтральное значение",
+    "quality.weight":
+        "вес {w}%",
+    "quality.close":
+        "Закрыть",
 };
 
 const ja: Catalogue = {
@@ -22490,6 +22814,42 @@ const ja: Catalogue = {
         "シェア画像にはプレイ時間とスキルスコアは含まれません。",
     "recap.signInToShare":
         "ログインすると1年のまとめをシェアできます。",
+    "quality.trial":
+        "お試し中",
+    "quality.badgeLabel":
+        "品質スコア {q}。このゲームが棚にある理由",
+    "quality.trialLabel":
+        "お試し中のゲーム。棚にある理由",
+    "quality.sheetTitle":
+        "このゲームが棚にある理由",
+    "quality.sheetIntro":
+        "Q（0〜100）は、過去28日間の遊ばれ方をカタログ全体と比べて毎晩計算します。",
+    "quality.trialBody":
+        "このゲームは28日間で200セッション未満のため、まだQがありません。お試し中も、他のゲームと同じ法務・安全・技術の審査を通過しています。",
+    "quality.E":
+        "惹きつけ",
+    "quality.D":
+        "成長",
+    "quality.S":
+        "ソーシャル・共有",
+    "quality.T":
+        "技術",
+    "quality.P":
+        "完成度・楽しさ",
+    "quality.M":
+        "経済的健全性",
+    "quality.E.hint":
+        "1人あたりの時間と回数、翌日の再訪",
+    "quality.S.hint":
+        "1,000セッションあたりの共有、結果カード",
+    "quality.P.hint":
+        "選考パネルの評価",
+    "quality.neutral":
+        "未計測：当面は中立値",
+    "quality.weight":
+        "比重 {w}%",
+    "quality.close":
+        "閉じる",
 };
 
 const ko: Catalogue = {
@@ -24733,6 +25093,42 @@ const ko: Catalogue = {
         "공유 이미지에는 플레이 시간과 기술 점수가 없어요.",
     "recap.signInToShare":
         "로그인하면 한 해 요약을 공유할 수 있어요.",
+    "quality.trial":
+        "시험 중",
+    "quality.badgeLabel":
+        "품질 점수 {q}. 이 게임이 진열된 이유",
+    "quality.trialLabel":
+        "시험 중인 게임. 진열된 이유",
+    "quality.sheetTitle":
+        "이 게임이 진열된 이유",
+    "quality.sheetIntro":
+        "Q(0–100)는 최근 28일 동안 이 게임이 어떻게 플레이됐는지 전체 카탈로그와 비교해 매일 밤 계산해요.",
+    "quality.trialBody":
+        "이 게임은 28일 동안 200회 미만으로 열려 Q 점수가 아직 없어요. 시험 중에도 다른 게임과 같은 법률·안전·기술 기준을 통과했어요.",
+    "quality.E":
+        "몰입도",
+    "quality.D":
+        "자기 발전",
+    "quality.S":
+        "소셜·공유",
+    "quality.T":
+        "기술",
+    "quality.P":
+        "완성도·재미",
+    "quality.M":
+        "경제적 건전성",
+    "quality.E.hint":
+        "1인당 시간·판 수, 다음 날 재방문",
+    "quality.S.hint":
+        "1,000회당 공유 수, 결과 카드",
+    "quality.P.hint":
+        "선정 패널 점수",
+    "quality.neutral":
+        "아직 측정 전: 임시 중립값",
+    "quality.weight":
+        "가중치 {w}%",
+    "quality.close":
+        "닫기",
 };
 
 const it: Catalogue = {
@@ -26976,6 +27372,42 @@ const it: Catalogue = {
         "L'immagine condivisa non mostra tempo di gioco né punteggi.",
     "recap.signInToShare":
         "Accedi per condividere il tuo anno.",
+    "quality.trial":
+        "In prova",
+    "quality.badgeLabel":
+        "Punteggio qualità {q}. Perché questo gioco è sullo scaffale",
+    "quality.trialLabel":
+        "Gioco in prova. Perché è sullo scaffale",
+    "quality.sheetTitle":
+        "Perché questo gioco è sullo scaffale",
+    "quality.sheetIntro":
+        "Q (0–100) viene calcolato ogni notte da come si è giocato a questo gioco in 28 giorni, rispetto all'intero catalogo.",
+    "quality.trialBody":
+        "Questo gioco ha meno di 200 sessioni in 28 giorni, non basta per un Q. In prova supera comunque gli stessi controlli legali, di sicurezza e tecnici degli altri.",
+    "quality.E":
+        "Coinvolgimento",
+    "quality.D":
+        "Crescita personale",
+    "quality.S":
+        "Social e condivisione",
+    "quality.T":
+        "Tecnica",
+    "quality.P":
+        "Cura e divertimento",
+    "quality.M":
+        "Salute economica",
+    "quality.E.hint":
+        "Tempo e partite per giocatore, ritorno il giorno dopo",
+    "quality.S.hint":
+        "Condivisioni ogni 1.000 sessioni, schede risultato",
+    "quality.P.hint":
+        "Voto della giuria",
+    "quality.neutral":
+        "Non ancora misurato: valore neutro per ora",
+    "quality.weight":
+        "peso {w}%",
+    "quality.close":
+        "Chiudi",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
