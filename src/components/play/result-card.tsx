@@ -12,6 +12,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { PinButton } from '@/src/components/play/pin-button';
 
 export interface RoundResult {
     score: number | null;
@@ -40,6 +41,8 @@ interface ResultCardProps {
     onClose: () => void;
     onSaveSignIn: () => void;
     onSaveLater: () => void;
+    /** B1: signed-in players can pin this game's record from here. */
+    pinSlug?: string;
 }
 
 export function ResultCard(props: ResultCardProps) {
@@ -145,6 +148,7 @@ export function ResultCard(props: ResultCardProps) {
                         </span>
                     ) : null}
                     {props.offline ? <span className="text-color_text_sec">{t('result.offline')}</span> : null}
+                    {props.pinSlug ? <PinButton gameSlug={props.pinSlug} /> : null}
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2">

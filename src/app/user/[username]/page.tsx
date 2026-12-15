@@ -13,6 +13,7 @@ import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
 import { reviewViewer, visibleReviewWhere } from "@/src/lib/reviewVisibility";
+import { profileHighlights, type ProfileHighlights } from "@/src/lib/player/pins";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -72,6 +73,13 @@ export default async function Profile({ params }: Props) {
     // game details for the grid) keeps loading asynchronously on the client
     // through /api/profile/getInitialData. A failure here is non-fatal - that
     // client call fills the same numbers in later.
+    let highlights: ProfileHighlights | null = null;
+    try {
+      highlights = await profileHighlights(userData.id);
+    } catch (error) {
+      console.error("Error loading profile highlights:", error);
+    }
+
     let initialStatusCounts: Record<string, number> | undefined;
     let initialReviewCount: number | undefined;
     try {
@@ -108,6 +116,7 @@ export default async function Profile({ params }: Props) {
         isPrivateProfile={!userData.isProfilePublic}
         initialStatusCounts={initialStatusCounts}
         initialReviewCount={initialReviewCount}
+        highlights={highlights}
       />
     );
 

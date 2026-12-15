@@ -21,6 +21,7 @@ import { usePlaySession } from '@/src/components/play/use-play-session';
 import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
+import { PinButton } from '@/src/components/play/pin-button';
 
 /** A3: after this long without `load`, offer lighter games. */
 const SLOW_HINT_MS = 5000;
@@ -190,6 +191,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                                 {categoryLabel(game.category, t, locale)}
                             </span>
                             <span className="text-color_text_sec">{t('play.externalNote')}</span>
+                            <PinButton gameSlug={game.id} />
                         </div>
                     </div>
 
@@ -353,6 +355,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                     onClose={closeResult}
                     onSaveSignIn={signInToSave}
                     onSaveLater={() => void session.dismissSavePrompt()}
+                    pinSlug={session.result.best !== null ? game.id : undefined}
                 />
             ) : null}
 

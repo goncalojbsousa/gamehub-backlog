@@ -2345,6 +2345,30 @@ const vi = {
         "Từ 19:00, nếu hôm nay bạn chưa chơi, một dòng nhắc nhỏ hiện trong app. Không email, không thông báo đẩy. Lưu trên thiết bị này.",
     "reminder.off":
         "Tắt nhắc",
+    "pin.add":
+        "Ghim kỷ lục",
+    "pin.remove":
+        "Bỏ ghim",
+    "pin.done":
+        "Đã ghim lên hồ sơ.",
+    "pin.limit":
+        "Đã ghim đủ 3 game. Bỏ ghim một game trước.",
+    "pin.noRecord":
+        "Chưa có kỷ lục đã đồng bộ cho game này. Thử lại sau giây lát.",
+    "pin.error":
+        "Không ghim được. Thử lại sau.",
+    "profile.highlights":
+        "Thành tích",
+    "profile.level":
+        "Cấp độ",
+    "profile.longestStreak":
+        "ngày chuỗi dài nhất",
+    "profile.gamesPlayed":
+        "game đã chơi",
+    "profile.pinned":
+        "Kỷ lục được ghim",
+    "profile.points":
+        "{n} điểm",
 };
 
 const en: Catalogue = {
@@ -4630,6 +4654,30 @@ const en: Catalogue = {
         "From 7 pm, if you haven't played today, a small note shows in the app. No email, no push. Saved on this device.",
     "reminder.off":
         "Turn off",
+    "pin.add":
+        "Pin record",
+    "pin.remove":
+        "Unpin",
+    "pin.done":
+        "Pinned to your profile.",
+    "pin.limit":
+        "You've pinned 3 games. Unpin one first.",
+    "pin.noRecord":
+        "No synced record for this game yet. Try again in a moment.",
+    "pin.error":
+        "Couldn't pin. Try again later.",
+    "profile.highlights":
+        "Highlights",
+    "profile.level":
+        "Level",
+    "profile.longestStreak":
+        "longest streak (days)",
+    "profile.gamesPlayed":
+        "games played",
+    "profile.pinned":
+        "Pinned records",
+    "profile.points":
+        "{n} points",
 };
 
 const zh: Catalogue = {
@@ -6915,6 +6963,30 @@ const zh: Catalogue = {
         "晚上 7 点后若今天还没玩，应用内会出现一条小提示。不发邮件、不推送。保存在本设备。",
     "reminder.off":
         "关闭提醒",
+    "pin.add":
+        "置顶纪录",
+    "pin.remove":
+        "取消置顶",
+    "pin.done":
+        "已置顶到个人资料。",
+    "pin.limit":
+        "已置顶 3 款游戏，请先取消一个。",
+    "pin.noRecord":
+        "该游戏还没有已同步的纪录，请稍后再试。",
+    "pin.error":
+        "置顶失败，请稍后再试。",
+    "profile.highlights":
+        "成就",
+    "profile.level":
+        "等级",
+    "profile.longestStreak":
+        "最长连续天数",
+    "profile.gamesPlayed":
+        "玩过的游戏",
+    "profile.pinned":
+        "置顶纪录",
+    "profile.points":
+        "{n} 分",
 };
 
 const es: Catalogue = {
@@ -9200,6 +9272,30 @@ const es: Catalogue = {
         "Desde las 19:00, si hoy no has jugado, aparece un aviso discreto en la app. Sin email ni notificaciones. Se guarda en este dispositivo.",
     "reminder.off":
         "Desactivar",
+    "pin.add":
+        "Fijar récord",
+    "pin.remove":
+        "Quitar",
+    "pin.done":
+        "Fijado en tu perfil.",
+    "pin.limit":
+        "Ya tienes 3 juegos fijados. Quita uno primero.",
+    "pin.noRecord":
+        "Aún no hay un récord sincronizado. Inténtalo en un momento.",
+    "pin.error":
+        "No se pudo fijar. Inténtalo más tarde.",
+    "profile.highlights":
+        "Logros",
+    "profile.level":
+        "Nivel",
+    "profile.longestStreak":
+        "racha más larga (días)",
+    "profile.gamesPlayed":
+        "juegos jugados",
+    "profile.pinned":
+        "Récords fijados",
+    "profile.points":
+        "{n} puntos",
 };
 
 const hi: Catalogue = {
@@ -11485,6 +11581,30 @@ const hi: Catalogue = {
         "शाम 7 बजे के बाद, अगर आज नहीं खेला, तो ऐप में एक छोटा संदेश दिखता है। कोई ईमेल या पुश नहीं। इस डिवाइस पर सहेजा गया।",
     "reminder.off":
         "बंद करें",
+    "pin.add":
+        "रिकॉर्ड पिन करें",
+    "pin.remove":
+        "पिन हटाएँ",
+    "pin.done":
+        "आपकी प्रोफ़ाइल पर पिन हुआ।",
+    "pin.limit":
+        "आपने 3 गेम पिन किए हैं। पहले एक हटाएँ।",
+    "pin.noRecord":
+        "इस गेम का कोई सिंक रिकॉर्ड अभी नहीं। थोड़ी देर में फिर कोशिश करें।",
+    "pin.error":
+        "पिन नहीं हुआ। बाद में कोशिश करें।",
+    "profile.highlights":
+        "उपलब्धियाँ",
+    "profile.level":
+        "स्तर",
+    "profile.longestStreak":
+        "सबसे लंबी लड़ी (दिन)",
+    "profile.gamesPlayed":
+        "गेम खेले",
+    "profile.pinned":
+        "पिन किए रिकॉर्ड",
+    "profile.points":
+        "{n} अंक",
 };
 
 const ar: Catalogue = {
@@ -13770,6 +13890,30 @@ const ar: Catalogue = {
         "من الساعة 7 مساءً، إن لم تلعب اليوم تظهر ملاحظة صغيرة في التطبيق. بلا بريد ولا إشعارات. يُحفظ على هذا الجهاز.",
     "reminder.off":
         "إيقاف",
+    "pin.add":
+        "تثبيت الرقم القياسي",
+    "pin.remove":
+        "إلغاء التثبيت",
+    "pin.done":
+        "تم التثبيت في ملفك.",
+    "pin.limit":
+        "ثبّتَّ 3 ألعاب. ألغِ تثبيت واحدة أولًا.",
+    "pin.noRecord":
+        "لا يوجد رقم متزامن لهذه اللعبة بعد. حاول بعد قليل.",
+    "pin.error":
+        "تعذّر التثبيت. حاول لاحقًا.",
+    "profile.highlights":
+        "الإنجازات",
+    "profile.level":
+        "المستوى",
+    "profile.longestStreak":
+        "أطول سلسلة (أيام)",
+    "profile.gamesPlayed":
+        "ألعاب لُعبت",
+    "profile.pinned":
+        "أرقام مثبّتة",
+    "profile.points":
+        "{n} نقطة",
 };
 
 const fr: Catalogue = {
@@ -16055,6 +16199,30 @@ const fr: Catalogue = {
         "Dès 19 h, si vous n'avez pas joué aujourd'hui, un petit rappel s'affiche dans l'app. Ni e-mail ni notification. Enregistré sur cet appareil.",
     "reminder.off":
         "Désactiver",
+    "pin.add":
+        "Épingler le record",
+    "pin.remove":
+        "Désépingler",
+    "pin.done":
+        "Épinglé sur votre profil.",
+    "pin.limit":
+        "3 jeux déjà épinglés. Retirez-en un d'abord.",
+    "pin.noRecord":
+        "Pas encore de record synchronisé. Réessayez dans un instant.",
+    "pin.error":
+        "Impossible d'épingler. Réessayez plus tard.",
+    "profile.highlights":
+        "Points forts",
+    "profile.level":
+        "Niveau",
+    "profile.longestStreak":
+        "plus longue série (jours)",
+    "profile.gamesPlayed":
+        "jeux joués",
+    "profile.pinned":
+        "Records épinglés",
+    "profile.points":
+        "{n} points",
 };
 
 const pt: Catalogue = {
@@ -18340,6 +18508,30 @@ const pt: Catalogue = {
         "A partir das 19h, se você não jogou hoje, um aviso discreto aparece no app. Sem e-mail nem push. Salvo neste dispositivo.",
     "reminder.off":
         "Desativar",
+    "pin.add":
+        "Fixar recorde",
+    "pin.remove":
+        "Desafixar",
+    "pin.done":
+        "Fixado no seu perfil.",
+    "pin.limit":
+        "Você já fixou 3 jogos. Desafixe um antes.",
+    "pin.noRecord":
+        "Ainda não há recorde sincronizado. Tente em instantes.",
+    "pin.error":
+        "Não foi possível fixar. Tente mais tarde.",
+    "profile.highlights":
+        "Destaques",
+    "profile.level":
+        "Nível",
+    "profile.longestStreak":
+        "maior sequência (dias)",
+    "profile.gamesPlayed":
+        "jogos jogados",
+    "profile.pinned":
+        "Recordes fixados",
+    "profile.points":
+        "{n} pontos",
 };
 
 const ru: Catalogue = {
@@ -20625,6 +20817,30 @@ const ru: Catalogue = {
         "С 19:00, если вы сегодня не играли, в приложении появится короткая подсказка. Без писем и пушей. Хранится на этом устройстве.",
     "reminder.off":
         "Отключить",
+    "pin.add":
+        "Закрепить рекорд",
+    "pin.remove":
+        "Открепить",
+    "pin.done":
+        "Закреплено в профиле.",
+    "pin.limit":
+        "Уже закреплено 3 игры. Сначала открепите одну.",
+    "pin.noRecord":
+        "Рекорд ещё не синхронизирован. Попробуйте чуть позже.",
+    "pin.error":
+        "Не удалось закрепить. Попробуйте позже.",
+    "profile.highlights":
+        "Достижения",
+    "profile.level":
+        "Уровень",
+    "profile.longestStreak":
+        "самая длинная серия (дней)",
+    "profile.gamesPlayed":
+        "игр сыграно",
+    "profile.pinned":
+        "Закреплённые рекорды",
+    "profile.points":
+        "{n} очков",
 };
 
 const ja: Catalogue = {
@@ -22910,6 +23126,30 @@ const ja: Catalogue = {
         "19時以降、今日まだ遊んでいなければアプリ内に小さな案内が出ます。メールやプッシュ通知はなし。この端末に保存されます。",
     "reminder.off":
         "オフにする",
+    "pin.add":
+        "記録をピン留め",
+    "pin.remove":
+        "ピンを外す",
+    "pin.done":
+        "プロフィールにピン留めしました。",
+    "pin.limit":
+        "3本までです。先に1本外してください。",
+    "pin.noRecord":
+        "同期済みの記録がまだありません。少し後でお試しください。",
+    "pin.error":
+        "ピン留めできませんでした。後でお試しください。",
+    "profile.highlights":
+        "ハイライト",
+    "profile.level":
+        "レベル",
+    "profile.longestStreak":
+        "最長連続日数",
+    "profile.gamesPlayed":
+        "遊んだゲーム",
+    "profile.pinned":
+        "ピン留めした記録",
+    "profile.points":
+        "{n}点",
 };
 
 const ko: Catalogue = {
@@ -25195,6 +25435,30 @@ const ko: Catalogue = {
         "오후 7시부터 오늘 아직 플레이하지 않았다면 앱 안에 작은 알림이 떠요. 이메일·푸시 없음. 이 기기에 저장돼요.",
     "reminder.off":
         "끄기",
+    "pin.add":
+        "기록 고정",
+    "pin.remove":
+        "고정 해제",
+    "pin.done":
+        "프로필에 고정했어요.",
+    "pin.limit":
+        "이미 3개를 고정했어요. 먼저 하나를 해제하세요.",
+    "pin.noRecord":
+        "아직 동기화된 기록이 없어요. 잠시 후 다시 시도하세요.",
+    "pin.error":
+        "고정하지 못했어요. 나중에 다시 시도하세요.",
+    "profile.highlights":
+        "하이라이트",
+    "profile.level":
+        "레벨",
+    "profile.longestStreak":
+        "최장 연속 일수",
+    "profile.gamesPlayed":
+        "플레이한 게임",
+    "profile.pinned":
+        "고정한 기록",
+    "profile.points":
+        "{n}점",
 };
 
 const it: Catalogue = {
@@ -27480,6 +27744,30 @@ const it: Catalogue = {
         "Dalle 19, se oggi non hai giocato, compare un piccolo avviso nell'app. Niente email né notifiche push. Salvato su questo dispositivo.",
     "reminder.off":
         "Disattiva",
+    "pin.add":
+        "Fissa record",
+    "pin.remove":
+        "Rimuovi",
+    "pin.done":
+        "Fissato sul profilo.",
+    "pin.limit":
+        "Hai già fissato 3 giochi. Rimuovine uno prima.",
+    "pin.noRecord":
+        "Nessun record sincronizzato. Riprova tra poco.",
+    "pin.error":
+        "Impossibile fissare. Riprova più tardi.",
+    "profile.highlights":
+        "In evidenza",
+    "profile.level":
+        "Livello",
+    "profile.longestStreak":
+        "serie più lunga (giorni)",
+    "profile.gamesPlayed":
+        "giochi giocati",
+    "profile.pinned":
+        "Record fissati",
+    "profile.points":
+        "{n} punti",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
