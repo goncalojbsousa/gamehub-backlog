@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tính nhẩm 60 giây</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+.quiz { width: min(100%, 420px); text-align: center; }
+.sum { font-size: clamp(38px, 13vw, 60px); font-weight: 800; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+.note { height: 24px; color: var(--soft); margin-bottom: 14px; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.answers button { background: var(--panel); border-radius: 14px; padding: 18px 0; font-size: 28px; font-weight: 700; }
+.answers button.ok { background: var(--ok); color: #064e3b; }
+.answers button.bad { background: var(--bad); color: #4c0519; }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="time">60</b></div><div><small id="l2"></small><b id="combo">×1</b></div><div><small id="l3"></small><b id="score">0</b></div></div>
+<div class="stage"><div class="quiz"><p class="sum" id="sum">?</p><div class="note" id="note" role="status"></div><div class="answers" id="answers"></div></div></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="tinh-nham.js"></script>
+</body>
+</html>

@@ -98,10 +98,10 @@ export type SdkMessage = { type: 'round_start' } | { type: 'round_end'; score: n
 
 const MAX_SCORE = 1e12;
 
-/** Origin a game's iframe posts from, or null when its URL cannot be parsed. */
-export function gameOrigin(url: string): string | null {
+/** Origin a game's iframe posts from, or null when its URL cannot be parsed. `base` resolves Game9K's own games (/g/…). */
+export function gameOrigin(url: string, base?: string): string | null {
     try {
-        return new URL(url).origin;
+        return new URL(url, base).origin;
     } catch {
         return null;
     }

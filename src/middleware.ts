@@ -13,7 +13,9 @@ export function middleware(request: NextRequest) {
   
   // Apply essential security headers to all routes
   // These headers help protect against common web vulnerabilities
-  response.headers.set('X-Frame-Options', 'DENY'); // Prevents clickjacking attacks
+  // Game9K's own games (/g/) are played inside a frame of this site.
+  const ownGame = request.nextUrl.pathname.startsWith('/g/');
+  response.headers.set('X-Frame-Options', ownGame ? 'SAMEORIGIN' : 'DENY'); // Prevents clickjacking attacks
   response.headers.set('X-Content-Type-Options', 'nosniff'); // Prevents MIME type sniffing
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin'); // Controls referrer information
   // Camera is allowed for this origin only: the family-corner QR scanner uses

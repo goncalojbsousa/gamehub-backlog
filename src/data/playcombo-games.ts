@@ -1,4 +1,5 @@
 import catalog from './playcombo-games.json';
+import { ownGames } from './own-games';
 import { isRemovedGame, type PlayComboGame } from './playcombo';
 
 /**
@@ -67,8 +68,8 @@ function withUniqueIds(games: PlayComboGame[]): PlayComboGame[] {
     });
 }
 
-/** Every catalogue game, removed ones included: only for naming old history and pins. */
-export const allPlayComboGames: PlayComboGame[] = withUniqueIds(valid);
+/** Every catalogue game, Game9K's own first, removed ones included: only for naming old history and pins. */
+export const allPlayComboGames: PlayComboGame[] = withUniqueIds([...ownGames, ...valid]);
 
 /** The playable catalogue: card and gambling games are removed. */
 export const playComboGames: PlayComboGame[] = allPlayComboGames.filter((game) => !isRemovedGame(game));

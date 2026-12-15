@@ -201,7 +201,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
 
     // SDK bridge: only the game's own origin, only from our frame.
     useEffect(() => {
-        const origin = gameOrigin(gameUrl);
+        const origin = gameOrigin(gameUrl, window.location.href);
         if (!origin) return;
         const onMessage = (event: MessageEvent) => {
             const frameWindow = frameRef.current?.contentWindow;

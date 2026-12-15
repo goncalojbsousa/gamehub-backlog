@@ -215,6 +215,10 @@ function Submit() {
                     <input type="checkbox" checked={draft.usesSdk} onChange={(e) => set('usesSdk', e.target.checked)} className="h-4 w-4" />
                     {t('studio.f.sdk')}
                 </label>
+                <p className="-mt-2 text-xs text-color_text_sec">
+                    {t('studio.f.sdkHelp')}{' '}
+                    <a href="/g/g9k.js" target="_blank" rel="noopener noreferrer" className="underline">g9k.js</a>
+                </p>
 
                 <fieldset className="space-y-3 rounded-lg border border-border_detail p-3">
                     <legend className="px-1 text-sm font-semibold text-color_text">{t('studio.gatesTitle')}</legend>
