@@ -163,7 +163,11 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                                         {t('search.resultsFor', { count: (games?.length ?? 0) + arcadeGames.length, term })}
                                                     </>
                                                 ) : (
-                                                    <>{t('search.searchingFor', { term })}</>
+                                                    /* 0 results means the search is over (results are
+                                                        server-rendered, so there is no pending phase to
+                                                        report). The old "still searching" line was a lie —
+                                                        design S11. */
+                                                    <>{t('search.noResultsLine', { term })}</>
                                                 )}
                                             </span>
                                         </div>

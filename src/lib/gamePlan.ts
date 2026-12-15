@@ -178,13 +178,18 @@ export function parseIntent(rawText: string): GameIntent {
  * A verse reference always is; otherwise the text must be sentence-shaped
  * (several words) AND carry at least one intent tag — "candy crush" stays a
  * title search, "bé7 tuổi hay sợ bảng cửu chương" becomes a plan.
+ *
+ * The bar is ≥3 words (was ≥4): "học tiếng anh" carries the `language` tag
+ * but is exactly three words, and the stricter gate turned a real goal into
+ * a dead-end zero-results page (design S11). Two-word queries like
+ * "game 2048" still stay searches — the tag alone is not enough.
  */
 export function looksLikeIntent(rawText: string): boolean {
     const intent = parseIntent(rawText);
     const wordCount = intent.text.split(' ').length;
     const hasTags = intent.skills.length > 0 || intent.virtues.length > 0;
     if (intent.verse) return true;
-    return hasTags && wordCount >= 4;
+    return hasTags && wordCount >= 3;
 }
 
 interface ScoredGame {
