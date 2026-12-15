@@ -1,0 +1,36 @@
+# Type check, lint and tests for every PR and every push to main.
+# test:db replays all migrations on an in-memory PGlite, so no secret
+# and no Supabase connection is needed here.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate Prisma client
+        run: npx prisma generate
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Database tests
+        run: npm run test:db
+      - name: Player tests
+        run: npm run test:player
