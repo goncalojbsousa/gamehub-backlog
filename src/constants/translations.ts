@@ -2817,6 +2817,62 @@ const vi = {
         "Duyệt",
     "footer.forStudios":
         "Dành cho studio game",
+    "studio.f.image":
+        "Link ảnh bìa",
+    "studio.f.imageHint":
+        "Ảnh vuông, https://, tối thiểu 512×512. Ảnh này hiện trên thẻ game.",
+    "studio.viewStats":
+        "Xem số liệu",
+    "studio.openGame":
+        "Mở game",
+    "stq.inArcade":
+        "Đã vào kho, mở game",
+    "cur.studioGame":
+        "Game studio",
+    "cur.trialEnds":
+        "thử nghiệm đến {date}",
+    "sg.trialTitle":
+        "Thử nghiệm mềm 14 ngày",
+    "sg.trialDay":
+        "Ngày {day}/{total}, kết thúc {end}. Game được xếp vào kệ “Mới lên kệ” cùng các game đang thử.",
+    "sg.trialEnded":
+        "Thử nghiệm đã kết thúc ngày {end}. Đội Game9K sẽ quyết định kệ cho game.",
+    "sg.advice.running":
+        "đang thử nghiệm",
+    "sg.advice.shelf":
+        "gợi ý: lên kệ",
+    "sg.advice.extend":
+        "gợi ý: thử thêm 30 ngày",
+    "sg.advice.return":
+        "gợi ý: trả về kèm báo cáo",
+    "sg.advice.no_data":
+        "chưa đủ số liệu để chấm Q",
+    "sg.adviceRule":
+        "Quy tắc: Q từ 65 lên kệ, 50–64 thử thêm 30 ngày, dưới 50 trả về kèm báo cáo. Đội Game9K quyết định cuối cùng.",
+    "sg.numbersTitle":
+        "Số liệu từ {from} đến {to}",
+    "sg.m.loads":
+        "Lượt tải",
+    "sg.m.fastPct":
+        "Tải dưới 5 giây",
+    "sg.m.players":
+        "Người chơi",
+    "sg.m.rounds":
+        "Lượt chơi",
+    "sg.m.minutesPerPlayer":
+        "Phút chơi mỗi người",
+    "sg.m.d1Pct":
+        "Quay lại hôm sau (D1)",
+    "sg.m.shares":
+        "Lượt chia sẻ",
+    "sg.median":
+        "Trung vị thể loại",
+    "sg.above":
+        "cao hơn",
+    "sg.below":
+        "thấp hơn",
+    "sg.privacy":
+        "Trung vị chỉ hiện khi thể loại có từ 3 game khác có số liệu. Bảng này không bao giờ hiện số của một game khác.",
 };
 
 const en: Catalogue = {
@@ -5574,6 +5630,62 @@ const en: Catalogue = {
         "Approve",
     "footer.forStudios":
         "For game studios",
+    "studio.f.image":
+        "Cover image link",
+    "studio.f.imageHint":
+        "Square image, https://, at least 512×512. It is shown on the game card.",
+    "studio.viewStats":
+        "View numbers",
+    "studio.openGame":
+        "Open game",
+    "stq.inArcade":
+        "In the arcade, open it",
+    "cur.studioGame":
+        "Studio game",
+    "cur.trialEnds":
+        "trial until {date}",
+    "sg.trialTitle":
+        "14-day soft trial",
+    "sg.trialDay":
+        "Day {day} of {total}, ends {end}. The game sits on the “New on the shelf” row with other games on trial.",
+    "sg.trialEnded":
+        "The trial ended on {end}. The Game9K team will decide the game’s shelf.",
+    "sg.advice.running":
+        "trial running",
+    "sg.advice.shelf":
+        "suggestion: put on the shelf",
+    "sg.advice.extend":
+        "suggestion: 30 more days of trial",
+    "sg.advice.return":
+        "suggestion: return with a report",
+    "sg.advice.no_data":
+        "not enough data for Q yet",
+    "sg.adviceRule":
+        "Rule: Q of 65 or more goes on the shelf, 50–64 gets 30 more days, under 50 is returned with a report. The Game9K team makes the final call.",
+    "sg.numbersTitle":
+        "Numbers from {from} to {to}",
+    "sg.m.loads":
+        "Loads",
+    "sg.m.fastPct":
+        "Loaded under 5 s",
+    "sg.m.players":
+        "Players",
+    "sg.m.rounds":
+        "Rounds",
+    "sg.m.minutesPerPlayer":
+        "Minutes per player",
+    "sg.m.d1Pct":
+        "Came back next day (D1)",
+    "sg.m.shares":
+        "Shares",
+    "sg.median":
+        "Category median",
+    "sg.above":
+        "above",
+    "sg.below":
+        "below",
+    "sg.privacy":
+        "A median appears only when at least 3 other games in the category have data. This page never shows another game’s own numbers.",
 };
 
 const zh: Catalogue = {
@@ -8331,6 +8443,62 @@ const zh: Catalogue = {
         "通过",
     "footer.forStudios":
         "游戏工作室专区",
+    "studio.f.image":
+        "封面图片链接",
+    "studio.f.imageHint":
+        "方形图片，https://，至少 512×512。显示在游戏卡片上。",
+    "studio.viewStats":
+        "查看数据",
+    "studio.openGame":
+        "打开游戏",
+    "stq.inArcade":
+        "已上架，打开游戏",
+    "cur.studioGame":
+        "工作室游戏",
+    "cur.trialEnds":
+        "试运行至 {date}",
+    "sg.trialTitle":
+        "14 天软测试",
+    "sg.trialDay":
+        "第 {day}/{total} 天，{end} 结束。游戏与其他试运行游戏一起放在“新上架”栏。",
+    "sg.trialEnded":
+        "试运行已于 {end} 结束。Game9K 团队将决定游戏的上架位置。",
+    "sg.advice.running":
+        "试运行中",
+    "sg.advice.shelf":
+        "建议：上架",
+    "sg.advice.extend":
+        "建议：再试运行 30 天",
+    "sg.advice.return":
+        "建议：退回并附报告",
+    "sg.advice.no_data":
+        "数据不足，暂无法计算 Q",
+    "sg.adviceRule":
+        "规则：Q ≥ 65 上架，50–64 再试 30 天，低于 50 退回并附报告。最终由 Game9K 团队决定。",
+    "sg.numbersTitle":
+        "{from} 至 {to} 的数据",
+    "sg.m.loads":
+        "加载次数",
+    "sg.m.fastPct":
+        "5 秒内加载",
+    "sg.m.players":
+        "玩家数",
+    "sg.m.rounds":
+        "局数",
+    "sg.m.minutesPerPlayer":
+        "人均游玩分钟",
+    "sg.m.d1Pct":
+        "次日回访 (D1)",
+    "sg.m.shares":
+        "分享次数",
+    "sg.median":
+        "同类中位数",
+    "sg.above":
+        "高于",
+    "sg.below":
+        "低于",
+    "sg.privacy":
+        "仅当同类中至少有 3 款其他游戏有数据时才显示中位数。本页从不显示其他游戏的具体数据。",
 };
 
 const es: Catalogue = {
@@ -11088,6 +11256,62 @@ const es: Catalogue = {
         "Aprobar",
     "footer.forStudios":
         "Para estudios de juegos",
+    "studio.f.image":
+        "Enlace de la portada",
+    "studio.f.imageHint":
+        "Imagen cuadrada, https://, mínimo 512×512. Se muestra en la tarjeta del juego.",
+    "studio.viewStats":
+        "Ver datos",
+    "studio.openGame":
+        "Abrir juego",
+    "stq.inArcade":
+        "En el catálogo, abrir",
+    "cur.studioGame":
+        "Juego de estudio",
+    "cur.trialEnds":
+        "prueba hasta {date}",
+    "sg.trialTitle":
+        "Prueba suave de 14 días",
+    "sg.trialDay":
+        "Día {day} de {total}, termina el {end}. El juego está en la sección “Novedades” con otros juegos en prueba.",
+    "sg.trialEnded":
+        "La prueba terminó el {end}. El equipo de Game9K decidirá la sección del juego.",
+    "sg.advice.running":
+        "prueba en curso",
+    "sg.advice.shelf":
+        "sugerencia: pasar al catálogo",
+    "sg.advice.extend":
+        "sugerencia: 30 días más de prueba",
+    "sg.advice.return":
+        "sugerencia: devolver con un informe",
+    "sg.advice.no_data":
+        "aún no hay datos suficientes para Q",
+    "sg.adviceRule":
+        "Regla: Q de 65 o más pasa al catálogo, 50–64 tiene 30 días más, menos de 50 se devuelve con un informe. Decide el equipo de Game9K.",
+    "sg.numbersTitle":
+        "Datos del {from} al {to}",
+    "sg.m.loads":
+        "Cargas",
+    "sg.m.fastPct":
+        "Carga en menos de 5 s",
+    "sg.m.players":
+        "Jugadores",
+    "sg.m.rounds":
+        "Partidas",
+    "sg.m.minutesPerPlayer":
+        "Minutos por jugador",
+    "sg.m.d1Pct":
+        "Volvieron al día siguiente (D1)",
+    "sg.m.shares":
+        "Veces compartido",
+    "sg.median":
+        "Mediana de la categoría",
+    "sg.above":
+        "por encima",
+    "sg.below":
+        "por debajo",
+    "sg.privacy":
+        "La mediana solo aparece si al menos otros 3 juegos de la categoría tienen datos. Esta página nunca muestra los datos de otro juego.",
 };
 
 const hi: Catalogue = {
@@ -13845,6 +14069,62 @@ const hi: Catalogue = {
         "स्वीकृत करें",
     "footer.forStudios":
         "गेम स्टूडियो के लिए",
+    "studio.f.image":
+        "कवर इमेज लिंक",
+    "studio.f.imageHint":
+        "चौकोर इमेज, https://, कम से कम 512×512। यह गेम कार्ड पर दिखती है।",
+    "studio.viewStats":
+        "आँकड़े देखें",
+    "studio.openGame":
+        "गेम खोलें",
+    "stq.inArcade":
+        "कैटलॉग में है, खोलें",
+    "cur.studioGame":
+        "स्टूडियो गेम",
+    "cur.trialEnds":
+        "{date} तक ट्रायल",
+    "sg.trialTitle":
+        "14 दिन का सॉफ्ट ट्रायल",
+    "sg.trialDay":
+        "{total} में से दिन {day}, {end} को समाप्त। गेम “नए” शेल्फ़ पर अन्य ट्रायल गेम के साथ है।",
+    "sg.trialEnded":
+        "ट्रायल {end} को समाप्त हुआ। Game9K टीम गेम का शेल्फ़ तय करेगी।",
+    "sg.advice.running":
+        "ट्रायल जारी",
+    "sg.advice.shelf":
+        "सुझाव: शेल्फ़ पर रखें",
+    "sg.advice.extend":
+        "सुझाव: 30 दिन और ट्रायल",
+    "sg.advice.return":
+        "सुझाव: रिपोर्ट के साथ लौटाएँ",
+    "sg.advice.no_data":
+        "Q के लिए अभी पर्याप्त डेटा नहीं",
+    "sg.adviceRule":
+        "नियम: Q 65 या अधिक पर शेल्फ़, 50–64 पर 30 दिन और, 50 से कम पर रिपोर्ट के साथ वापसी। अंतिम निर्णय Game9K टीम का।",
+    "sg.numbersTitle":
+        "{from} से {to} तक के आँकड़े",
+    "sg.m.loads":
+        "लोड",
+    "sg.m.fastPct":
+        "5 सेकंड से कम में लोड",
+    "sg.m.players":
+        "खिलाड़ी",
+    "sg.m.rounds":
+        "राउंड",
+    "sg.m.minutesPerPlayer":
+        "प्रति खिलाड़ी मिनट",
+    "sg.m.d1Pct":
+        "अगले दिन लौटे (D1)",
+    "sg.m.shares":
+        "शेयर",
+    "sg.median":
+        "श्रेणी माध्यिका",
+    "sg.above":
+        "अधिक",
+    "sg.below":
+        "कम",
+    "sg.privacy":
+        "माध्यिका तभी दिखती है जब श्रेणी में कम से कम 3 अन्य गेम का डेटा हो। यह पेज किसी दूसरे गेम के आँकड़े कभी नहीं दिखाता।",
 };
 
 const ar: Catalogue = {
@@ -16602,6 +16882,62 @@ const ar: Catalogue = {
         "وافق",
     "footer.forStudios":
         "لاستوديوهات الألعاب",
+    "studio.f.image":
+        "رابط صورة الغلاف",
+    "studio.f.imageHint":
+        "صورة مربعة، https://، بحد أدنى 512×512. تظهر على بطاقة اللعبة.",
+    "studio.viewStats":
+        "عرض الأرقام",
+    "studio.openGame":
+        "افتح اللعبة",
+    "stq.inArcade":
+        "في المكتبة، افتحها",
+    "cur.studioGame":
+        "لعبة استوديو",
+    "cur.trialEnds":
+        "تجربة حتى {date}",
+    "sg.trialTitle":
+        "تجربة مبدئية لمدة 14 يومًا",
+    "sg.trialDay":
+        "اليوم {day} من {total}، ينتهي في {end}. تظهر اللعبة في رف “جديد” مع ألعاب أخرى قيد التجربة.",
+    "sg.trialEnded":
+        "انتهت التجربة في {end}. سيقرر فريق Game9K رف اللعبة.",
+    "sg.advice.running":
+        "التجربة جارية",
+    "sg.advice.shelf":
+        "الاقتراح: وضعها على الرف",
+    "sg.advice.extend":
+        "الاقتراح: 30 يومًا إضافية من التجربة",
+    "sg.advice.return":
+        "الاقتراح: إعادتها مع تقرير",
+    "sg.advice.no_data":
+        "لا تتوفر بيانات كافية لحساب Q بعد",
+    "sg.adviceRule":
+        "القاعدة: Q من 65 فأكثر للرف، و50–64 تجربة 30 يومًا إضافية، وأقل من 50 إعادة مع تقرير. القرار النهائي لفريق Game9K.",
+    "sg.numbersTitle":
+        "الأرقام من {from} إلى {to}",
+    "sg.m.loads":
+        "مرات التحميل",
+    "sg.m.fastPct":
+        "تحميل في أقل من 5 ث",
+    "sg.m.players":
+        "اللاعبون",
+    "sg.m.rounds":
+        "الجولات",
+    "sg.m.minutesPerPlayer":
+        "دقائق لكل لاعب",
+    "sg.m.d1Pct":
+        "عادوا في اليوم التالي (D1)",
+    "sg.m.shares":
+        "المشاركات",
+    "sg.median":
+        "وسيط الفئة",
+    "sg.above":
+        "أعلى",
+    "sg.below":
+        "أدنى",
+    "sg.privacy":
+        "يظهر الوسيط فقط عندما تتوفر بيانات لثلاث ألعاب أخرى على الأقل في الفئة. لا تعرض هذه الصفحة أرقام لعبة أخرى أبدًا.",
 };
 
 const fr: Catalogue = {
@@ -19359,6 +19695,62 @@ const fr: Catalogue = {
         "Approuver",
     "footer.forStudios":
         "Pour les studios de jeux",
+    "studio.f.image":
+        "Lien de l’image de couverture",
+    "studio.f.imageHint":
+        "Image carrée, https://, au moins 512×512. Elle s’affiche sur la carte du jeu.",
+    "studio.viewStats":
+        "Voir les chiffres",
+    "studio.openGame":
+        "Ouvrir le jeu",
+    "stq.inArcade":
+        "Dans le catalogue, ouvrir",
+    "cur.studioGame":
+        "Jeu de studio",
+    "cur.trialEnds":
+        "essai jusqu’au {date}",
+    "sg.trialTitle":
+        "Essai discret de 14 jours",
+    "sg.trialDay":
+        "Jour {day} sur {total}, fin le {end}. Le jeu est dans le rayon « Nouveautés » avec les autres jeux à l’essai.",
+    "sg.trialEnded":
+        "L’essai s’est terminé le {end}. L’équipe Game9K décidera du rayon du jeu.",
+    "sg.advice.running":
+        "essai en cours",
+    "sg.advice.shelf":
+        "suggestion : mettre en rayon",
+    "sg.advice.extend":
+        "suggestion : 30 jours d’essai de plus",
+    "sg.advice.return":
+        "suggestion : renvoyer avec un rapport",
+    "sg.advice.no_data":
+        "pas encore assez de données pour Q",
+    "sg.adviceRule":
+        "Règle : Q ≥ 65 en rayon, 50–64 encore 30 jours, moins de 50 renvoyé avec un rapport. L’équipe Game9K tranche.",
+    "sg.numbersTitle":
+        "Chiffres du {from} au {to}",
+    "sg.m.loads":
+        "Chargements",
+    "sg.m.fastPct":
+        "Chargé en moins de 5 s",
+    "sg.m.players":
+        "Joueurs",
+    "sg.m.rounds":
+        "Parties",
+    "sg.m.minutesPerPlayer":
+        "Minutes par joueur",
+    "sg.m.d1Pct":
+        "Revenus le lendemain (D1)",
+    "sg.m.shares":
+        "Partages",
+    "sg.median":
+        "Médiane de la catégorie",
+    "sg.above":
+        "au-dessus",
+    "sg.below":
+        "en dessous",
+    "sg.privacy":
+        "La médiane n’apparaît que si au moins 3 autres jeux de la catégorie ont des données. Cette page n’affiche jamais les chiffres d’un autre jeu.",
 };
 
 const pt: Catalogue = {
@@ -22116,6 +22508,62 @@ const pt: Catalogue = {
         "Aprovar",
     "footer.forStudios":
         "Para estúdios de jogos",
+    "studio.f.image":
+        "Link da imagem de capa",
+    "studio.f.imageHint":
+        "Imagem quadrada, https://, no mínimo 512×512. Aparece no card do jogo.",
+    "studio.viewStats":
+        "Ver números",
+    "studio.openGame":
+        "Abrir jogo",
+    "stq.inArcade":
+        "No catálogo, abrir",
+    "cur.studioGame":
+        "Jogo de estúdio",
+    "cur.trialEnds":
+        "teste até {date}",
+    "sg.trialTitle":
+        "Teste leve de 14 dias",
+    "sg.trialDay":
+        "Dia {day} de {total}, termina em {end}. O jogo fica na prateleira “Novos” com outros jogos em teste.",
+    "sg.trialEnded":
+        "O teste terminou em {end}. A equipe do Game9K vai decidir a prateleira do jogo.",
+    "sg.advice.running":
+        "teste em andamento",
+    "sg.advice.shelf":
+        "sugestão: ir para a prateleira",
+    "sg.advice.extend":
+        "sugestão: mais 30 dias de teste",
+    "sg.advice.return":
+        "sugestão: devolver com relatório",
+    "sg.advice.no_data":
+        "ainda sem dados suficientes para Q",
+    "sg.adviceRule":
+        "Regra: Q 65 ou mais vai para a prateleira, 50–64 ganha mais 30 dias, abaixo de 50 volta com relatório. A equipe do Game9K decide.",
+    "sg.numbersTitle":
+        "Números de {from} a {to}",
+    "sg.m.loads":
+        "Carregamentos",
+    "sg.m.fastPct":
+        "Carregou em menos de 5 s",
+    "sg.m.players":
+        "Jogadores",
+    "sg.m.rounds":
+        "Partidas",
+    "sg.m.minutesPerPlayer":
+        "Minutos por jogador",
+    "sg.m.d1Pct":
+        "Voltaram no dia seguinte (D1)",
+    "sg.m.shares":
+        "Compartilhamentos",
+    "sg.median":
+        "Mediana da categoria",
+    "sg.above":
+        "acima",
+    "sg.below":
+        "abaixo",
+    "sg.privacy":
+        "A mediana só aparece quando pelo menos 3 outros jogos da categoria têm dados. Esta página nunca mostra os números de outro jogo.",
 };
 
 const ru: Catalogue = {
@@ -24873,6 +25321,62 @@ const ru: Catalogue = {
         "Одобрить",
     "footer.forStudios":
         "Для игровых студий",
+    "studio.f.image":
+        "Ссылка на обложку",
+    "studio.f.imageHint":
+        "Квадратное изображение, https://, не меньше 512×512. Показывается на карточке игры.",
+    "studio.viewStats":
+        "Смотреть статистику",
+    "studio.openGame":
+        "Открыть игру",
+    "stq.inArcade":
+        "В каталоге, открыть",
+    "cur.studioGame":
+        "Игра студии",
+    "cur.trialEnds":
+        "тест до {date}",
+    "sg.trialTitle":
+        "Мягкий тест на 14 дней",
+    "sg.trialDay":
+        "День {day} из {total}, окончание {end}. Игра на полке «Новое» вместе с другими играми на тесте.",
+    "sg.trialEnded":
+        "Тест завершился {end}. Команда Game9K решит, на какую полку поставить игру.",
+    "sg.advice.running":
+        "тест идёт",
+    "sg.advice.shelf":
+        "рекомендация: поставить на полку",
+    "sg.advice.extend":
+        "рекомендация: ещё 30 дней теста",
+    "sg.advice.return":
+        "рекомендация: вернуть с отчётом",
+    "sg.advice.no_data":
+        "пока мало данных для Q",
+    "sg.adviceRule":
+        "Правило: Q от 65 — на полку, 50–64 — ещё 30 дней, ниже 50 — возврат с отчётом. Решение за командой Game9K.",
+    "sg.numbersTitle":
+        "Данные с {from} по {to}",
+    "sg.m.loads":
+        "Загрузки",
+    "sg.m.fastPct":
+        "Загрузка быстрее 5 с",
+    "sg.m.players":
+        "Игроки",
+    "sg.m.rounds":
+        "Раунды",
+    "sg.m.minutesPerPlayer":
+        "Минут на игрока",
+    "sg.m.d1Pct":
+        "Вернулись на следующий день (D1)",
+    "sg.m.shares":
+        "Репосты",
+    "sg.median":
+        "Медиана категории",
+    "sg.above":
+        "выше",
+    "sg.below":
+        "ниже",
+    "sg.privacy":
+        "Медиана показывается, только если в категории есть данные минимум по 3 другим играм. Цифры другой игры здесь никогда не показываются.",
 };
 
 const ja: Catalogue = {
@@ -27630,6 +28134,62 @@ const ja: Catalogue = {
         "承認",
     "footer.forStudios":
         "ゲームスタジオの方へ",
+    "studio.f.image":
+        "カバー画像のリンク",
+    "studio.f.imageHint":
+        "正方形、https://、512×512 以上。ゲームカードに表示されます。",
+    "studio.viewStats":
+        "数値を見る",
+    "studio.openGame":
+        "ゲームを開く",
+    "stq.inArcade":
+        "掲載済み、開く",
+    "cur.studioGame":
+        "スタジオのゲーム",
+    "cur.trialEnds":
+        "{date} まで試験公開",
+    "sg.trialTitle":
+        "14 日間のソフトテスト",
+    "sg.trialDay":
+        "{total} 日中 {day} 日目、{end} 終了。ほかの試験中ゲームと一緒に「新着」棚に並びます。",
+    "sg.trialEnded":
+        "試験公開は {end} に終了しました。Game9K チームが棚を決めます。",
+    "sg.advice.running":
+        "試験中",
+    "sg.advice.shelf":
+        "提案：棚に並べる",
+    "sg.advice.extend":
+        "提案：さらに 30 日試験",
+    "sg.advice.return":
+        "提案：レポート付きで差し戻し",
+    "sg.advice.no_data":
+        "Q を算出するデータがまだ不足",
+    "sg.adviceRule":
+        "ルール：Q 65 以上は棚へ、50〜64 はさらに 30 日、50 未満はレポート付きで差し戻し。最終判断は Game9K チーム。",
+    "sg.numbersTitle":
+        "{from}〜{to} の数値",
+    "sg.m.loads":
+        "読み込み数",
+    "sg.m.fastPct":
+        "5 秒未満で読み込み",
+    "sg.m.players":
+        "プレイヤー数",
+    "sg.m.rounds":
+        "ラウンド数",
+    "sg.m.minutesPerPlayer":
+        "1 人あたりの分数",
+    "sg.m.d1Pct":
+        "翌日に再訪 (D1)",
+    "sg.m.shares":
+        "シェア数",
+    "sg.median":
+        "カテゴリの中央値",
+    "sg.above":
+        "上回る",
+    "sg.below":
+        "下回る",
+    "sg.privacy":
+        "中央値はカテゴリ内でほかに 3 本以上のゲームにデータがある場合のみ表示されます。他のゲームの数値は表示しません。",
 };
 
 const ko: Catalogue = {
@@ -30387,6 +30947,62 @@ const ko: Catalogue = {
         "승인",
     "footer.forStudios":
         "게임 스튜디오용",
+    "studio.f.image":
+        "커버 이미지 링크",
+    "studio.f.imageHint":
+        "정사각형, https://, 최소 512×512. 게임 카드에 표시됩니다.",
+    "studio.viewStats":
+        "수치 보기",
+    "studio.openGame":
+        "게임 열기",
+    "stq.inArcade":
+        "카탈로그에 등록됨, 열기",
+    "cur.studioGame":
+        "스튜디오 게임",
+    "cur.trialEnds":
+        "{date}까지 시범",
+    "sg.trialTitle":
+        "14일 소프트 테스트",
+    "sg.trialDay":
+        "{total}일 중 {day}일째, {end} 종료. 다른 시범 게임과 함께 “신규” 선반에 노출됩니다.",
+    "sg.trialEnded":
+        "시범 기간이 {end}에 끝났습니다. Game9K 팀이 게임의 선반을 결정합니다.",
+    "sg.advice.running":
+        "시범 진행 중",
+    "sg.advice.shelf":
+        "제안: 선반에 올리기",
+    "sg.advice.extend":
+        "제안: 30일 더 시범",
+    "sg.advice.return":
+        "제안: 보고서와 함께 반려",
+    "sg.advice.no_data":
+        "Q를 계산할 데이터가 아직 부족",
+    "sg.adviceRule":
+        "규칙: Q 65 이상은 선반, 50–64는 30일 추가, 50 미만은 보고서와 함께 반려. 최종 결정은 Game9K 팀.",
+    "sg.numbersTitle":
+        "{from}부터 {to}까지의 수치",
+    "sg.m.loads":
+        "로드 수",
+    "sg.m.fastPct":
+        "5초 이내 로드",
+    "sg.m.players":
+        "플레이어 수",
+    "sg.m.rounds":
+        "라운드 수",
+    "sg.m.minutesPerPlayer":
+        "1인당 플레이 분",
+    "sg.m.d1Pct":
+        "다음 날 재방문 (D1)",
+    "sg.m.shares":
+        "공유 수",
+    "sg.median":
+        "카테고리 중앙값",
+    "sg.above":
+        "높음",
+    "sg.below":
+        "낮음",
+    "sg.privacy":
+        "중앙값은 카테고리에 데이터가 있는 다른 게임이 3개 이상일 때만 표시됩니다. 다른 게임의 수치는 절대 표시하지 않습니다.",
 };
 
 const it: Catalogue = {
@@ -33144,6 +33760,62 @@ const it: Catalogue = {
         "Approva",
     "footer.forStudios":
         "Per gli studi di giochi",
+    "studio.f.image":
+        "Link dell’immagine di copertina",
+    "studio.f.imageHint":
+        "Immagine quadrata, https://, almeno 512×512. Appare sulla scheda del gioco.",
+    "studio.viewStats":
+        "Vedi i numeri",
+    "studio.openGame":
+        "Apri il gioco",
+    "stq.inArcade":
+        "Nel catalogo, apri",
+    "cur.studioGame":
+        "Gioco di uno studio",
+    "cur.trialEnds":
+        "prova fino al {date}",
+    "sg.trialTitle":
+        "Prova soft di 14 giorni",
+    "sg.trialDay":
+        "Giorno {day} di {total}, termina il {end}. Il gioco è nello scaffale “Novità” con gli altri giochi in prova.",
+    "sg.trialEnded":
+        "La prova è terminata il {end}. Il team di Game9K deciderà lo scaffale del gioco.",
+    "sg.advice.running":
+        "prova in corso",
+    "sg.advice.shelf":
+        "suggerimento: mettere a scaffale",
+    "sg.advice.extend":
+        "suggerimento: altri 30 giorni di prova",
+    "sg.advice.return":
+        "suggerimento: restituire con un report",
+    "sg.advice.no_data":
+        "dati ancora insufficienti per Q",
+    "sg.adviceRule":
+        "Regola: Q da 65 in su va a scaffale, 50–64 altri 30 giorni, sotto 50 torna indietro con un report. Decide il team di Game9K.",
+    "sg.numbersTitle":
+        "Numeri dal {from} al {to}",
+    "sg.m.loads":
+        "Caricamenti",
+    "sg.m.fastPct":
+        "Caricato in meno di 5 s",
+    "sg.m.players":
+        "Giocatori",
+    "sg.m.rounds":
+        "Partite",
+    "sg.m.minutesPerPlayer":
+        "Minuti per giocatore",
+    "sg.m.d1Pct":
+        "Tornati il giorno dopo (D1)",
+    "sg.m.shares":
+        "Condivisioni",
+    "sg.median":
+        "Mediana della categoria",
+    "sg.above":
+        "sopra",
+    "sg.below":
+        "sotto",
+    "sg.privacy":
+        "La mediana compare solo se almeno altri 3 giochi della categoria hanno dati. Questa pagina non mostra mai i numeri di un altro gioco.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

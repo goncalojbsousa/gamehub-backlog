@@ -5,6 +5,7 @@
  */
 import { z } from 'zod';
 import { SKILLS } from '@/src/lib/player/skillMeta';
+import type { TrialAdvice } from '@/src/lib/catalog/shared';
 
 export const SHELVES = ['FEATURED', 'SHELF', 'TRIAL', 'HIDDEN', 'REMOVED'] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -48,15 +49,22 @@ export interface CurationRow {
     t: number | null;
     sessions: number;
     updatedAt: string;
+    /** E2: set for studio games (CatalogGame); the end-of-trial suggestion. */
+    studioTrialEndsAt?: string | null;
+    advice?: TrialAdvice | null;
 }
 
+const dueTrial = (r: CurationRow) => Boolean(r.advice && r.advice !== 'running');
+
 /**
- * Queue order: the most-played games first (they have the evidence to judge),
- * then those never scored by the panel, then by title.
+ * Queue order: studio games whose 14-day trial has ended (a decision is due),
+ * then the most-played games (they have the evidence to judge), then those
+ * never scored by the panel, then by title.
  */
 export function sortQueue(rows: CurationRow[]): CurationRow[] {
     return [...rows].sort(
         (a, b) =>
+            Number(dueTrial(b)) - Number(dueTrial(a)) ||
             b.sessions - a.sessions ||
             Number(a.panelScore !== null) - Number(b.panelScore !== null) ||
             a.title.localeCompare(b.title),

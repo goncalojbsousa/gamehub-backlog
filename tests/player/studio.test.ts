@@ -16,6 +16,7 @@ const good = {
     studioId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
     title: '  Rắn   săn mồi ',
     playUrl: 'https://games.example.vn/snake/index.html',
+    imageUrl: 'https://games.example.vn/snake/cover.png',
     category: 'arcade',
     description: 'Điều khiển con rắn ăn mồi và tránh đâm vào tường.',
     ageRating: 'ALL',
@@ -38,6 +39,7 @@ test('a submission needs all four gates, https and an allowed category', () => {
     assert.equal(submissionSchema.safeParse({ ...good, playUrl: 'javascript:alert(1)' }).success, false);
     assert.equal(submissionSchema.safeParse({ ...good, playUrl: 'https://user:pw@games.example.vn/' }).success, false);
     assert.equal(submissionSchema.safeParse({ ...good, category: 'cards' }).success, false);
+    assert.equal(submissionSchema.safeParse({ ...good, imageUrl: 'http://x.vn/a.png' }).success, false);
     assert.equal(submissionSchema.safeParse({ ...good, description: 'quá ngắn' }).success, false);
     assert.equal(submissionSchema.safeParse({ ...good, title: 'A' }).success, false);
     assert.equal(submissionSchema.safeParse({ ...good, status: 'APPROVED' }).success, false);
@@ -89,4 +91,12 @@ test('waiting time counts working days in Vietnam time', () => {
     assert.equal(workingDaysBetween(new Date('2026-12-15T03:00:00Z'), new Date('2026-12-15T09:00:00Z')), 0);
     // Friday 23:30 VN is still Friday: Sat/Sun don't count.
     assert.equal(workingDaysBetween(new Date('2026-12-11T16:30:00Z'), new Date('2026-12-13T16:30:00Z')), 0);
+});
+
+test('peer medians need at least three active peers', async () => {
+    const { peerMedians } = await import('../../src/lib/studio/stats');
+    const p = (players: number, loads: number) => ({ loads, fastPct: null, players, rounds: 0, minutesPerPlayer: null, d1Pct: null, shares: 0 });
+    assert.equal(peerMedians([p(1, 10), p(2, 20)]).loads, null);
+    assert.equal(peerMedians([p(1, 10), p(2, 20), p(0, 999), p(3, 30)]).loads, 20);
+    assert.equal(peerMedians([p(1, 10), p(2, 20), p(3, 30)]).fastPct, null);
 });

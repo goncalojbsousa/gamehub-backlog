@@ -20,6 +20,7 @@ import { StatusPill, StudioGate, TermsPending, api, card, input, primary, useStu
 interface Draft {
     title: string;
     playUrl: string;
+    imageUrl: string;
     category: string;
     description: string;
     ageRating: (typeof AGE_RATINGS)[number];
@@ -28,7 +29,7 @@ interface Draft {
     usesSdk: boolean;
 }
 
-const EMPTY: Draft = { title: '', playUrl: 'https://', category: STUDIO_CATEGORIES[0], description: '', ageRating: 'ALL', primarySkill: null, orientation: 'BOTH', usesSdk: false };
+const EMPTY: Draft = { title: '', playUrl: 'https://', imageUrl: 'https://', category: STUDIO_CATEGORIES[0], description: '', ageRating: 'ALL', primarySkill: null, orientation: 'BOTH', usesSdk: false };
 const NO_GATES: Record<Gate, boolean> = { legal: false, safety: false, fair: false, tech: false };
 
 export function SubmitView() {
@@ -66,9 +67,9 @@ function Submit() {
             if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
             if (!r.ok) return setBlocked('missing');
             if (!r.data.canResubmit) return setBlocked('locked');
-            const { title, playUrl, category, description, ageRating, primarySkill, orientation, usesSdk } = r.data;
+            const { title, playUrl, imageUrl, category, description, ageRating, primarySkill, orientation, usesSdk } = r.data;
             setStudioId(r.data.studioId);
-            setDraft({ title, playUrl, category, description, ageRating, primarySkill, orientation, usesSdk });
+            setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, usesSdk });
             setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote });
         });
     }, [status, editId, studioId]);
@@ -139,6 +140,11 @@ function Submit() {
                     {t('studio.f.url')}
                     <input type="url" inputMode="url" className={`${input} mt-1`} value={draft.playUrl} onChange={(e) => set('playUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
                     <span className="mt-1 block text-xs font-normal text-color_text_sec">{t('studio.f.urlHint')}</span>
+                </label>
+                <label className={label}>
+                    {t('studio.f.image')}
+                    <input type="url" inputMode="url" className={`${input} mt-1`} value={draft.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
+                    <span className="mt-1 block text-xs font-normal text-color_text_sec">{t('studio.f.imageHint')}</span>
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
                     <label className={label}>

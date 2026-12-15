@@ -16,6 +16,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         studioId: row.studioId,
         title: row.title,
         playUrl: row.playUrl,
+        imageUrl: row.imageUrl ?? '',
         category: row.category,
         description: row.description,
         ageRating: row.ageRating,

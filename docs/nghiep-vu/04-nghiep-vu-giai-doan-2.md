@@ -131,5 +131,5 @@ Cần thêm: kho game đọc từ database ngoài file JSON có sẵn, để gam
 | Việc | Trạng thái | Ghi chú |
 |---|---|---|
 | E1 cổng studio | **Xong** (16/12/2026) | Migration `20261216130000_studio_portal` (4 bảng `Studio`, `StudioMember`, `StudioInvite`, `GameSubmission`, RLS bật) đã áp lên Supabase. Trang `/studio`, `/studio/submit`; tab “Studio” trong `/admin`; link “Dành cho studio game” ở chân trang. Mã mời lưu SHA-256 với tiền tố riêng, nên mã nhóm bạn không mở được studio. Game `APPROVED` chưa tự vào kho: cần bước 2 (kho game đọc từ database). |
-| Kho game từ database, E2 | Chưa làm | |
+| Kho game từ database, E2 | **Xong** (16/12/2026) | Migration `20261216140000_studio_catalog` (bảng `CatalogGame`, ảnh bìa và `gameSlug` cho lượt nộp, hàm `app_private.game_raw_stats`) đã áp lên Supabase. Bấm “Duyệt” tạo game `st-xxxxxxxx` trong kho kèm dòng `GameCuration` TRIAL 14 ngày; game có ở `/play`, `/play/[id]`, tìm kiếm, kệ “Mới lên kệ” và Q đêm. Bảng số liệu `/studio/games/[slug]`: 7 chỉ số 14 ngày, mỗi chỉ số kèm trung vị thể loại (chỉ hiện khi có ít nhất 3 game khác có số liệu). Tab “Duyệt game” đưa game studio hết hạn thử lên đầu kèm gợi ý theo Q. Chưa nối: thử thách ngày, chia sẻ, tổng kết tuần vẫn chỉ đọc kho JSON (game studio hiện bằng slug nếu xuất hiện ở đó). |
 | E3, thông báo đẩy, E4, F1 | Chưa làm | E4/F1 chờ mục 0. |

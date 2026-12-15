@@ -36,7 +36,7 @@ export async function DELETE(request: Request) {
 
     // Admins delete via reviewId, so a missing target is only fatal for them
     // when they have not supplied one either.
-    if (target && target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId)) {
+    if (target && target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId))) {
       return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
     }
 

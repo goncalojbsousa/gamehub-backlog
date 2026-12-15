@@ -52,7 +52,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
                         take: 100,
-                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true },
+                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true },
                     },
                 },
             },
@@ -77,6 +77,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 submittedAt: s.submittedAt.toISOString(),
                 waitingDays: waiting ? workingDaysBetween(s.submittedAt, now) : 0,
                 canResubmit: studio.status === 'ACTIVE' && canResubmit(status, s.rejectedCount),
+                gameSlug: s.gameSlug,
             };
         }),
     }));

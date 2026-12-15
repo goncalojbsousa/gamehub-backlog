@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { getAnyPlayComboGame } from '@/src/data/playcombo-games';
+import { studioGames } from '@/src/lib/catalog/studio';
+import { trialAdvice } from '@/src/lib/catalog/shared';
 import { CURATION_PAGE, SHELVES, matchesQuery, sortQueue, type CurationRow } from '@/src/lib/admin/curation';
 
 /**
@@ -28,8 +30,11 @@ export async function GET(request: Request) {
             prisma.gameCuration.groupBy({ by: ['shelf'], _count: { _all: true } }),
         ]);
         const snap = new Map(snaps.map((s) => [s.gameSlug, s]));
+        const studio = new Map((await studioGames()).map((g) => [g.id, g]));
+        const now = new Date();
         const rows: CurationRow[] = cur.map((c) => {
-            const game = getAnyPlayComboGame(c.gameSlug);
+            const sg = studio.get(c.gameSlug);
+            const game = sg ?? getAnyPlayComboGame(c.gameSlug);
             const s = snap.get(c.gameSlug);
             return {
                 slug: c.gameSlug,
@@ -45,6 +50,8 @@ export async function GET(request: Request) {
                 t: s?.t ?? null,
                 sessions: s?.sampleSessions ?? 0,
                 updatedAt: c.updatedAt.toISOString(),
+                studioTrialEndsAt: sg?.trialEndsAt ?? null,
+                advice: sg && c.shelf === 'TRIAL' ? trialAdvice(s?.q ?? null, new Date(sg.trialEndsAt), now) : null,
             };
         });
         const matched = sortQueue(rows.filter((r) => matchesQuery(r, query)));

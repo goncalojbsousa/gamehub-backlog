@@ -16,7 +16,7 @@ import { targetFrom, targetWhere, type GameTarget } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { findGame } from '@/src/lib/catalog/studio';
 
 /**
  * POST /api/gamification/events
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
 
     const target = targetFrom(parsed.data);
     if (!target) return jsonError(400, 'A game target is required', ERROR_KEYS.VALIDATION);
-    if (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId)) {
+    if (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId))) {
         return jsonError(400, 'Unknown game', ERROR_KEYS.VALIDATION);
     }
 
@@ -102,7 +102,7 @@ async function verifyEvent(
         if (target.source !== 'PLAYCOMBO') {
             return { ok: false, error: 'SESSION_ABANDONED only applies to arcade games' };
         }
-        const game = getPlayComboGame(target.playComboId);
+        const game = await findGame(target.playComboId);
         if (!game || !isThinkingGame(game.category)) {
             return { ok: false, error: 'Not a thinking game' };
         }
@@ -134,7 +134,7 @@ async function verifyEvent(
         if (target.source !== 'PLAYCOMBO') {
             return { ok: false, error: 'THINKING_GAME_PLAYED only applies to arcade games' };
         }
-        const game = getPlayComboGame(target.playComboId);
+        const game = await findGame(target.playComboId);
         if (!game || !isThinkingGame(game.category)) {
             return { ok: false, error: 'Not a thinking game' };
         }

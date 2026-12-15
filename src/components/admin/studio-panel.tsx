@@ -26,6 +26,8 @@ interface Row {
     studioActive: boolean;
     title: string;
     playUrl: string;
+    imageUrl: string | null;
+    gameSlug: string | null;
     category: string;
     description: string;
     ageRating: string;
@@ -194,10 +196,19 @@ export function StudioPanel() {
                                     {r.usesSdk ? '✓' : '—'}
                                     {r.resubmitCount > 0 && ` · ${t('stq.resubmits', { n: r.resubmitCount })}`}
                                 </p>
-                                <p className="mt-2 whitespace-pre-line text-sm text-color_text">{r.description}</p>
+                                <div className="mt-2 flex gap-3">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    {r.imageUrl && <img src={r.imageUrl} alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-lg object-cover" />}
+                                    <p className="whitespace-pre-line text-sm text-color_text">{r.description}</p>
+                                </div>
                                 <a href={r.playUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-block break-all text-sm text-sky-700 underline dark:text-sky-300">
                                     {r.playUrl}
                                 </a>
+                                {r.gameSlug && (
+                                    <a href={`/play/${r.gameSlug}`} target="_blank" rel="noopener noreferrer" className="ml-3 text-sm text-sky-700 underline dark:text-sky-300">
+                                        {t('stq.inArcade')}
+                                    </a>
+                                )}
                                 {r.reviewerNote && (
                                     <p className="mt-2 text-sm text-color_text_sec">
                                         {t('stq.lastNote')}: {r.reviewerNote}

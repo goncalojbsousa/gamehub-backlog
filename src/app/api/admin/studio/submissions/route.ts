@@ -29,6 +29,8 @@ export async function GET(request: Request) {
             studioActive: r.studio.status === 'ACTIVE',
             title: r.title,
             playUrl: r.playUrl,
+            imageUrl: r.imageUrl,
+            gameSlug: r.gameSlug,
             category: r.category,
             description: r.description,
             ageRating: r.ageRating,

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { readJson } from '@/src/lib/gamification/http';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { findGame } from '@/src/lib/catalog/studio';
 import { syncBodySchema, syncEventSchema, type SyncEvent } from '@/src/lib/player/schema';
 import { dbErrorCode, playerError, progressSnapshot, resolveWriter, throttlePlayer } from '@/src/lib/player/server';
 
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
             if (id) rejected.push({ clientEventId: id, reason: 'invalid', permanent: true });
             continue;
         }
-        if (event.data.kind === 'play' && !getPlayComboGame(event.data.gameSlug)) {
+        if (event.data.kind === 'play' && !(await findGame(event.data.gameSlug))) {
             rejected.push({ clientEventId: event.data.clientEventId, reason: 'unknown_game', permanent: true });
             continue;
         }

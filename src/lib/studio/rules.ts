@@ -53,22 +53,24 @@ export const studioOpenSchema = z
     })
     .strict();
 
+/** An https address with a host and no credentials. */
+export function isHttpsUrl(v: string): boolean {
+    try {
+        const u = new URL(v);
+        return u.protocol === 'https:' && !!u.hostname && !u.username && !u.password;
+    } catch {
+        return false;
+    }
+}
+
+const httpsUrl = z.string().trim().max(500).refine(isHttpsUrl, 'https only');
+
 export const submissionSchema = z
     .object({
         studioId: z.uuid(),
         title: text(2, 80),
-        playUrl: z
-            .string()
-            .trim()
-            .max(500)
-            .refine((v) => {
-                try {
-                    const u = new URL(v);
-                    return u.protocol === 'https:' && !!u.hostname && !u.username && !u.password;
-                } catch {
-                    return false;
-                }
-            }, 'https only'),
+        playUrl: httpsUrl,
+        imageUrl: httpsUrl,
         category: z.enum(STUDIO_CATEGORIES as [string, ...string[]]),
         description: text(20, 500),
         ageRating: z.enum(AGE_RATINGS),
@@ -138,4 +140,6 @@ export interface StudioSubmissionView {
     submittedAt: string;
     waitingDays: number;
     canResubmit: boolean;
+    /** E2: set once approved; links to the dashboard. */
+    gameSlug: string | null;
 }

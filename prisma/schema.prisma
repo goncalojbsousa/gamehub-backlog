@@ -746,6 +746,7 @@ model Studio {
   members     StudioMember[]
   invites     StudioInvite[]
   submissions GameSubmission[]
+  games       CatalogGame[]
 }
 
 model StudioMember {
@@ -797,16 +798,43 @@ model GameSubmission {
   reviewedById  String?   @db.Uuid
   resubmitCount Int       @default(0) @db.SmallInt
   rejectedCount Int       @default(0) @db.SmallInt
+  imageUrl      String?   @db.VarChar(500) // E2: cover shown on cards
+  gameSlug      String?   @unique @db.VarChar(64) // E2: set when approved (CatalogGame.slug)
   submittedAt   DateTime  @default(now()) @db.Timestamptz
   reviewedAt    DateTime? @db.Timestamptz
   updatedAt     DateTime  @default(now()) @db.Timestamptz
 
-  studio      Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
-  submittedBy User?  @relation("GameSubmissionSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
-  reviewedBy  User?  @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  studio      Studio       @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  submittedBy User?        @relation("GameSubmissionSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy  User?        @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  catalogGame CatalogGame?
 
   @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")
   @@index([status, submittedAt], name: "idx_game_submission_queue")
   @@index([submittedById], name: "idx_game_submission_submitter")
   @@index([reviewedById], name: "idx_game_submission_reviewer")
+}
+
+// E2: a studio game in the arcade. Built-in games stay in playcombo-games.json;
+// these use slugs "st-xxxxxxxx" and get a GameCuration row (TRIAL) on approval.
+model CatalogGame {
+  slug           String   @id @db.VarChar(64)
+  submissionId   String?  @unique @db.Uuid
+  studioId       String?  @db.Uuid
+  title          String   @db.VarChar(80)
+  url            String   @db.VarChar(500)
+  image          String   @default("") @db.VarChar(500)
+  description    String   @db.VarChar(500)
+  category       String   @db.VarChar(20)
+  orientation    String   @default("BOTH") @db.VarChar(10)
+  active         Boolean  @default(true)
+  trialStartedAt DateTime @default(now()) @db.Timestamptz
+  trialEndsAt    DateTime @db.Timestamptz
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  updatedAt      DateTime @default(now()) @db.Timestamptz
+
+  submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
+
+  @@index([studioId], name: "idx_catalog_game_studio")
 }

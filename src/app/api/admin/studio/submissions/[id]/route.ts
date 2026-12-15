@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction } from '@/src/utils/adminLogger';
 import { reviewSchema, reviewTransition, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { clientIp } from '@/src/lib/studio/server';
+import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
+import { CURATION_TAG } from '@/src/lib/shelves/tags';
 
 /** PATCH /api/admin/studio/submissions/{id} {action, note} — take into QA, ask for changes, reject or approve. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -22,17 +25,56 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (!next.ok) return NextResponse.json({ error: next.error }, { status: next.error === 'bad_state' ? 409 : 400 });
 
     const now = new Date();
-    const done = await prisma.gameSubmission.updateMany({
-        where: { id, status: from },
-        data: {
-            status: next.to,
-            reviewedById: admin.id,
-            updatedAt: now,
-            ...(action === 'take' ? {} : { reviewedAt: now, reviewerNote: note?.trim() || null }),
-            ...(action === 'reject' ? { rejectedCount: { increment: 1 } } : {}),
-        },
-    });
-    if (done.count !== 1) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
+    const data = {
+        status: next.to,
+        reviewedById: admin.id,
+        updatedAt: now,
+        ...(action === 'take' ? {} : { reviewedAt: now, reviewerNote: note?.trim() || null }),
+        ...(action === 'reject' ? { rejectedCount: { increment: 1 } } : {}),
+    };
+
+    let gameSlug: string | null = null;
+    if (action === 'approve') {
+        // E2: the game joins the arcade as TRIAL for 14 days, in one transaction.
+        gameSlug = studioSlugFor(id);
+        const slug = gameSlug;
+        const ok = await prisma.$transaction(async (tx) => {
+            const moved = await tx.gameSubmission.updateMany({ where: { id, status: from }, data: { ...data, gameSlug: slug } });
+            if (moved.count !== 1) return false;
+            const sub = await tx.gameSubmission.findUniqueOrThrow({ where: { id } });
+            await tx.catalogGame.create({
+                data: {
+                    slug,
+                    submissionId: sub.id,
+                    studioId: sub.studioId,
+                    title: sub.title,
+                    url: sub.playUrl,
+                    image: sub.imageUrl ?? '',
+                    description: sub.description,
+                    category: sub.category,
+                    orientation: sub.orientation,
+                    trialStartedAt: now,
+                    trialEndsAt: new Date(now.getTime() + TRIAL_DAYS * 86_400_000),
+                },
+            });
+            const curation = {
+                shelf: 'TRIAL',
+                ageRating: sub.ageRating,
+                primarySkill: sub.primarySkill,
+                hasResultSdk: sub.usesSdk,
+                updatedAt: now,
+                updatedById: admin.id,
+            };
+            await tx.gameCuration.upsert({ where: { gameSlug: slug }, create: { gameSlug: slug, ...curation }, update: curation });
+            return true;
+        });
+        if (!ok) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
+        revalidateTag(CATALOG_TAG);
+        revalidateTag(CURATION_TAG);
+    } else {
+        const done = await prisma.gameSubmission.updateMany({ where: { id, status: from }, data });
+        if (done.count !== 1) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
+    }
 
     await logAdminAction({
         action: 'STUDIO_SUBMISSION_REVIEW',
@@ -40,9 +82,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         adminEmail: admin.email,
         targetId: id,
         targetType: 'GAME_SUBMISSION',
-        details: JSON.stringify({ title: row.title, from, to: next.to, note: note?.trim() || null }),
+        details: JSON.stringify({ title: row.title, from, to: next.to, note: note?.trim() || null, gameSlug }),
         ipAddress: clientIp(request),
         userAgent: request.headers.get('user-agent') ?? undefined,
     });
-    return NextResponse.json({ ok: true, status: next.to });
+    return NextResponse.json({ ok: true, status: next.to, gameSlug });
 }

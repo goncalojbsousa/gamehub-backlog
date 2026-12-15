@@ -116,6 +116,16 @@ export function StudioView() {
                                             {g.reviewerNote}
                                         </p>
                                     )}
+                                    {g.gameSlug && (
+                                        <div className="mt-2 flex flex-wrap gap-2">
+                                            <Link href={`/studio/games/${g.gameSlug}`} className={secondary}>
+                                                {t('studio.viewStats')}
+                                            </Link>
+                                            <Link href={`/play/${g.gameSlug}`} className={secondary}>
+                                                {t('studio.openGame')}
+                                            </Link>
+                                        </div>
+                                    )}
                                     {g.canResubmit && (
                                         <Link href={`/studio/submit?id=${g.id}`} className={`${secondary} mt-2 inline-block`}>
                                             {t(g.status === 'REJECTED' ? 'studio.resubmitOnce' : 'studio.resubmit')}

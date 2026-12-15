@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
-import { playComboCount, playComboGames } from '@/src/data/playcombo-games';
+import { playComboCount } from '@/src/data/playcombo-games';
+import { playableGames } from '@/src/lib/catalog/studio';
 
 /**
  * The arcade is a presentation layer over a static catalogue, so it can be
@@ -17,22 +18,28 @@ export const metadata: Metadata = {
 const ROW_SIZE = 12;
 
 const brief = (g: PlayComboGame): PlayComboGame => ({
-    ...g,
+    id: g.id,
+    title: g.title,
+    url: g.url,
+    image: g.image,
+    category: g.category,
     description: g.description.length > 220 ? `${g.description.slice(0, 217)}…` : g.description,
 });
 
-function initialData(): ArcadeInitial {
+async function initialData(): Promise<ArcadeInitial> {
+    // E2: approved studio games come first in their category.
+    const catalogue = await playableGames();
     const counts: ArcadeInitial['counts'] = {};
     const rows: ArcadeInitial['rows'] = {};
     for (const { id } of PLAYCOMBO_CATEGORIES) {
-        const games = playComboGames.filter((g) => g.category === id);
+        const games = catalogue.filter((g) => g.category === id);
         if (!games.length) continue;
         counts[id] = games.length;
         rows[id] = games.slice(0, ROW_SIZE).map(brief);
     }
-    return { total: playComboCount, counts, rows };
+    return { total: catalogue.length, counts, rows };
 }
 
-export default function PlayPage() {
-    return <PlayArcade initial={initialData()} />;
+export default async function PlayPage() {
+    return <PlayArcade initial={await initialData()} />;
 }
