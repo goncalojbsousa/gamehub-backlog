@@ -12,7 +12,8 @@ import {
     utcDayValue,
     type GamificationEventType,
 } from '@/src/lib/gamification/rules';
-import { isPlayComboId, targetFrom, targetWhere, type GameTarget } from '@/src/lib/gameTarget';
+import { targetFrom, targetWhere, type GameTarget } from '@/src/lib/gameTarget';
+import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 import { getPlayComboGame } from '@/src/data/playcombo-games';

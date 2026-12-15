@@ -6,7 +6,8 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
-import { isPlayComboId, targetFrom } from '@/src/lib/gameTarget';
+import { targetFrom } from '@/src/lib/gameTarget';
+import { isPlayComboId } from '@/src/lib/gameTargetServer';
 
 
 const updateReviewSchema = z

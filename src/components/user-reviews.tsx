@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { getUserReviews, UserReview } from '@/src/lib/getUserReviews';
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { targetKeyOf } from '@/src/lib/gameTarget';
 
@@ -87,19 +87,20 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
     /**
      * Resolves the game behind each review.
      *
-     * Arcade reviews need no network call at all - the catalogue ships with the
-     * bundle - so they are mapped locally and only the remaining IGDB ids are
-     * batched into one request. Keys are target strings ("igdb:12" /
+     * Arcade reviews are named through one `/api/arcade?ids=` call (the
+     * catalogue no longer ships with the bundle), and the IGDB ids are batched
+     * into one request. Keys are target strings ("igdb:12" /
      * "play:epicduck"), because the two catalogues do not share an id space.
      */
     const fetchGameDetails = async (reviewKeys: string[]) => {
         const map: Record<string, GameDetails> = {};
         const igdbIds: number[] = [];
 
+        const arcadeGames = await fetchArcadeGames(reviewKeys.filter((key) => key.startsWith('play:')).map((key) => key.slice(5)));
         for (const key of reviewKeys) {
             if (key.startsWith('play:')) {
                 const slug = key.slice(5);
-                const arcade = getPlayComboGame(slug);
+                const arcade = arcadeGames.get(slug);
                 if (arcade) {
                     map[key] = {
                         id: arcade.id,

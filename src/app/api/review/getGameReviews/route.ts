@@ -2,7 +2,8 @@
 
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
-import { isPlayComboId, targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
+import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 

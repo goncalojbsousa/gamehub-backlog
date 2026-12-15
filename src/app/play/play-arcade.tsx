@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
@@ -12,8 +12,8 @@ import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
     type PlayComboCategoryId,
+    type PlayComboGame,
 } from '@/src/data/playcombo';
-import { playComboGames, playComboCount } from '@/src/data/playcombo-games';
 
 /**
  * The arcade: every PlayCombo game, grouped by category, with the categories
@@ -36,68 +36,80 @@ import { playComboGames, playComboCount } from '@/src/data/playcombo-games';
  *    third-party games and they are *not* part of the IGDB backlog.
  */
 
-/**
- * Result order for a query, the same rule the navbar dropdown and `/search` use
- * (`searchArcadeGames`): a title match is what the visitor means, a description
- * match is a bonus, and the two are never interleaved.
- *
- * This page used to use a plain `includes` over the title *and* the description
- * with no ordering, so searching "candy" listed "Baby Panda Kids Crafts DIY"
- * above the Candy titles - it merely mentions candy canes in a paragraph. The
- * count is the same either way; what was wrong was the order.
- */
-const RANK = { titleStart: 0, titleWord: 1, title: 2, description: 3 } as const;
-
-const fold = (value: string): string =>
-    value
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase();
-
-function searchGames(query: string, category: PlayComboCategoryId | 'all') {
-    const needle = fold(query.trim());
-    const inCategory = (game: (typeof playComboGames)[number]) =>
-        category === 'all' || game.category === category;
-
-    if (!needle) {
-        return playComboGames.filter(inCategory).map((game) => ({ game, rank: -1 }));
-    }
-
-    const hits: Array<{ game: (typeof playComboGames)[number]; rank: number }> = [];
-    for (const game of playComboGames) {
-        if (!inCategory(game)) continue;
-        const title = fold(game.title);
-        let rank: number;
-        if (title.startsWith(needle)) rank = RANK.titleStart;
-        else if (title.includes(` ${needle}`)) rank = RANK.titleWord;
-        else if (title.includes(needle)) rank = RANK.title;
-        else if (fold(game.description).includes(needle)) rank = RANK.description;
-        else continue;
-        hits.push({ game, rank });
-    }
-
-    // Stable within a rank: the catalogue order is alphabetical per category, so
-    // equal-rank hits stay predictable instead of shuffling between renders.
-    hits.sort((a, b) => a.rank - b.rank);
-    return hits;
+/** First rows per category, rendered on the server; the rest comes from `/api/arcade`. */
+export interface ArcadeInitial {
+    total: number;
+    counts: Partial<Record<PlayComboCategoryId, number>>;
+    rows: Partial<Record<PlayComboCategoryId, PlayComboGame[]>>;
 }
 
-export default function PlayArcade() {
+const ROW_SIZE = 12;
+const PAGE_SIZE = 60;
+
+interface ArcadeList {
+    games: PlayComboGame[];
+    total: number;
+    loading: boolean;
+    more: () => void;
+}
+
+/**
+ * One list from `/api/arcade` (a query, a category or both), a page at a time.
+ * Search uses the same title-first rule as the navbar and `/search`, on the
+ * server, because the 2,000-game catalogue no longer ships to the browser.
+ */
+function useArcadeList(query: string, category: PlayComboCategoryId | 'all', enabled: boolean): ArcadeList {
+    const [state, setState] = useState<{ key: string; games: PlayComboGame[]; total: number; loading: boolean }>({ key: '', games: [], total: 0, loading: false });
+    const term = query.trim();
+    const key = enabled ? `${term}|${category}` : '';
+
+    const load = (offset: number, signal?: AbortSignal) => {
+        const params = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(offset) });
+        if (term) params.set('q', term);
+        if (category !== 'all') params.set('category', category);
+        setState((s) => ({ ...s, key, loading: true, ...(offset === 0 && s.key !== key ? { games: [], total: 0 } : {}) }));
+        fetch(`/api/arcade?${params}`, { signal })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+            .then((data: { total: number; games: PlayComboGame[] }) =>
+                setState((s) => (s.key !== key ? s : { key, total: data.total, games: offset === 0 ? data.games : [...s.games, ...data.games], loading: false }))
+            )
+            .catch((error: unknown) => {
+                if ((error as Error).name !== 'AbortError') setState((s) => (s.key !== key ? s : { ...s, loading: false }));
+            });
+    };
+
+    useEffect(() => {
+        if (!enabled) return;
+        const controller = new AbortController();
+        const timer = setTimeout(() => load(0, controller.signal), term ? 200 : 0);
+        return () => {
+            clearTimeout(timer);
+            controller.abort();
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [key]);
+
+    const current = state.key === key;
+    return {
+        games: current ? state.games : [],
+        total: current ? state.total : 0,
+        loading: !current || state.loading,
+        more: () => load(current ? state.games.length : 0),
+    };
+}
+
+export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
     const { t, locale } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
     const [query, setQuery] = useState('');
     const [expanded, setExpanded] = useState<PlayComboCategoryId | null>(null);
 
-    const counts = useMemo(() => {
-        const map = new Map<string, number>();
-        for (const game of playComboGames) {
-            map.set(game.category, (map.get(game.category) ?? 0) + 1);
-        }
-        return map;
-    }, []);
-
-    const results = useMemo(() => searchGames(query, active), [query, active]);
+    const counts = new Map(Object.entries(initial.counts));
+    const playComboCount = initial.total;
     const isSearching = query.trim().length > 0;
+    const filtered = isSearching || active !== 'all';
+    const results = useArcadeList(query, active, filtered);
+    const expandedList = useArcadeList('', expanded ?? 'all', !filtered && expanded !== null);
     const label = (id: PlayComboCategoryId) => categoryLabel(id, t, locale);
 
     /** Selecting a category keeps whatever is already in the search box. */
@@ -224,8 +236,12 @@ export default function PlayArcade() {
                 {/* The two controls compose: the same renderer answers "a query
                     inside a category", "a query across everything", and "no
                     query, one shelf". */}
-                {isSearching || active !== 'all' ? (
-                    results.length === 0 ? (
+                {filtered ? (
+                    results.loading && results.games.length === 0 ? (
+                        <p role="status" className="py-16 text-center text-color_text_sec">
+                            {t('play.loading')}
+                        </p>
+                    ) : results.total === 0 ? (
                         <p role="status" className="py-16 text-center text-color_text_sec">
                             {t('play.noResults')}
                         </p>
@@ -242,27 +258,29 @@ export default function PlayArcade() {
                             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
                                 <h2 className="text-xl font-semibold text-color_text">
                                     {isSearching
-                                        ? t('play.resultsFor', { count: results.length, term: query.trim() })
+                                        ? t('play.resultsFor', { count: results.total, term: query.trim() })
                                         : active === 'all'
                                           ? t('play.allGames')
                                           : label(active)}
                                 </h2>
                                 <span className="text-sm text-color_text_sec">
                                     {isSearching && active !== 'all'
-                                        ? `${t('play.gameCount', { count: results.length })} · ${label(active)}`
-                                        : t('play.gameCount', { count: results.length })}
+                                        ? `${t('play.gameCount', { count: results.total })} · ${label(active)}`
+                                        : t('play.gameCount', { count: results.total })}
                                 </span>
                             </div>
-                            <Grid games={results.map((hit) => hit.game)} />
+                            <Grid games={results.games} />
+                            <MoreButton list={results} label={t('play.showMore')} />
                         </section>
                     )
                 ) : (
                     // Every category gets its own row, in the editorial order.
                     PLAYCOMBO_CATEGORIES.map((category) => {
-                        const games = playComboGames.filter((game) => game.category === category.id);
-                        if (!games.length) return null;
+                        const first = initial.rows[category.id] ?? [];
+                        const count = counts.get(category.id) ?? 0;
+                        if (!first.length) return null;
                         const isExpanded = expanded === category.id;
-                        const shown = isExpanded ? games : games.slice(0, 12);
+                        const shown = isExpanded && expandedList.games.length ? expandedList.games : first;
                         return (
                             <section key={category.id} className="mb-12" aria-labelledby={`cat-${category.id}`}>
                                 <div className="mb-4 flex items-baseline justify-between gap-3">
@@ -270,11 +288,12 @@ export default function PlayArcade() {
                                         {label(category.id)}
                                     </h2>
                                     <span className="text-sm text-color_text_sec">
-                                        {t('play.gameCount', { count: games.length })}
+                                        {t('play.gameCount', { count })}
                                     </span>
                                 </div>
                                 <Grid games={shown} />
-                                {games.length > 12 && (
+                                {isExpanded ? <MoreButton list={expandedList} label={t('play.showMore')} /> : null}
+                                {count > ROW_SIZE && (
                                     <button
                                         type="button"
                                         onClick={() => setExpanded(isExpanded ? null : category.id)}
@@ -282,7 +301,7 @@ export default function PlayArcade() {
                                     >
                                         {isExpanded
                                             ? t('play.showLess')
-                                            : t('play.browseAll', { count: games.length })}
+                                            : t('play.browseAll', { count })}
                                     </button>
                                 )}
                             </section>
@@ -325,7 +344,22 @@ function ChevronDownIcon() {
     );
 }
 
-function Grid({ games }: { games: readonly { id: string; title: string; url: string; image: string; description: string; category: PlayComboCategoryId }[] }) {
+/** "Xem thêm" for a list that has more pages on the server. */
+function MoreButton({ list, label }: { list: ArcadeList; label: string }) {
+    if (list.games.length === 0 || list.games.length >= list.total) return null;
+    return (
+        <button
+            type="button"
+            onClick={list.more}
+            disabled={list.loading}
+            className="mt-4 rounded-lg border border-border_detail px-4 py-2 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
+        >
+            {label} ({list.games.length}/{list.total})
+        </button>
+    );
+}
+
+function Grid({ games }: { games: readonly PlayComboGame[] }) {
     return (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {games.map((game) => (

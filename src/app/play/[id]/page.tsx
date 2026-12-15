@@ -11,14 +11,14 @@ interface PageProps {
 }
 
 /**
- * Every game page is known at build time: the catalogue is a static module, so
- * there is no reason to render these per request.
+ * Pages render on first visit and are then cached (ISR): prerendering all
+ * 2,000+ games would slow every build for pages most visitors never open.
+ * Curation (A2) can take a game off the shelf at any time, hence revalidate.
  */
-/** Curation (A2) can take a game off the shelf at any time. */
 export const revalidate = 600;
 
 export function generateStaticParams() {
-    return playComboGames.map((game) => ({ id: game.id }));
+    return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

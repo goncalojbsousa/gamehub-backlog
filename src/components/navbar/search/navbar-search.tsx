@@ -1,12 +1,13 @@
 'use client'
 
 import { fetchGamesBySearch } from "@/src/services/igdbServices/searchGames";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { LoadingIndicator } from "./loading-indicator";
 import { NoResults } from "./no-results";
 import { SearchResults } from "./search-results";
 import { ArcadeSearchResults } from "./arcade-search-results";
-import { searchArcadeGames, NAVBAR_ARCADE_LIMIT } from "@/src/lib/searchArcade";
+import { NAVBAR_ARCADE_LIMIT } from "@/src/lib/arcadeGroups";
+import type { PlayComboGame } from "@/src/data/playcombo";
 import { ViewMoreButton } from "./view-more-button";
 import { sanitizeInput } from "@/src/utils/sanitizeInput";
 import { useRouter } from 'next/navigation';
@@ -33,13 +34,30 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
     const router = useRouter();
 
     /**
-     * Arcade hits are derived, not fetched: the catalogue is a static module that
-     * is already in this bundle, so this resolves during render. That is what
-     * makes the instant-play games the first thing shown - the IGDB request below
-     * is throttled (1/s, 5 per burst) and debounced (500 ms), and a visitor
-     * waiting on it would otherwise see a spinner while 444 matches sat in memory.
+     * Arcade hits come from `/api/arcade` (the 2,000-game catalogue stays on the
+     * server) with a short 150 ms debounce and a cached public response, so the
+     * instant-play games still show well before the throttled, 500 ms-debounced
+     * IGDB request below.
      */
-    const arcadeHits = useMemo(() => searchArcadeGames(searchTerm, NAVBAR_ARCADE_LIMIT), [searchTerm]);
+    const [arcadeHits, setArcadeHits] = useState<PlayComboGame[]>([]);
+    useEffect(() => {
+        const term = searchTerm.trim();
+        if (term.length < 2) {
+            setArcadeHits([]);
+            return;
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => {
+            fetch(`/api/arcade?q=${encodeURIComponent(term)}&limit=${NAVBAR_ARCADE_LIMIT}`, { signal: controller.signal })
+                .then((r) => (r.ok ? r.json() : { games: [] }))
+                .then((data: { games: PlayComboGame[] }) => setArcadeHits(data.games))
+                .catch(() => undefined);
+        }, 150);
+        return () => {
+            clearTimeout(timer);
+            controller.abort();
+        };
+    }, [searchTerm]);
 
     const throttledFetchGames = useCallback(async (term: string) => {
         const now = Date.now();

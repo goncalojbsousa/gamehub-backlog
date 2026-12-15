@@ -2373,6 +2373,8 @@ const vi = {
         "Game đã gỡ",
     "play.removedText":
         "Game9K không có game bài và game mang yếu tố cá cược. Bạn thử một game khác nhé.",
+    "play.showMore":
+        "Xem thêm",
 };
 
 const en: Catalogue = {
@@ -4686,6 +4688,8 @@ const en: Catalogue = {
         "Game removed",
     "play.removedText":
         "Game9K has no card games and no games built on gambling. Try another one.",
+    "play.showMore":
+        "Show more",
 };
 
 const zh: Catalogue = {
@@ -6999,6 +7003,8 @@ const zh: Catalogue = {
         "游戏已下架",
     "play.removedText":
         "Game9K 不提供纸牌游戏和带赌博元素的游戏。换个游戏试试吧。",
+    "play.showMore":
+        "显示更多",
 };
 
 const es: Catalogue = {
@@ -9312,6 +9318,8 @@ const es: Catalogue = {
         "Juego retirado",
     "play.removedText":
         "Game9K no tiene juegos de cartas ni juegos basados en apuestas. Prueba otro.",
+    "play.showMore":
+        "Ver más",
 };
 
 const hi: Catalogue = {
@@ -11625,6 +11633,8 @@ const hi: Catalogue = {
         "गेम हटा दिया गया",
     "play.removedText":
         "Game9K पर ताश के खेल और जुए वाले खेल नहीं हैं। कोई दूसरा गेम आज़माएँ।",
+    "play.showMore":
+        "और दिखाएँ",
 };
 
 const ar: Catalogue = {
@@ -13938,6 +13948,8 @@ const ar: Catalogue = {
         "تمت إزالة اللعبة",
     "play.removedText":
         "لا يضم Game9K ألعاب الورق ولا الألعاب القائمة على المراهنة. جرّب لعبة أخرى.",
+    "play.showMore":
+        "عرض المزيد",
 };
 
 const fr: Catalogue = {
@@ -16251,6 +16263,8 @@ const fr: Catalogue = {
         "Jeu retiré",
     "play.removedText":
         "Game9K ne propose ni jeux de cartes ni jeux d'argent. Essayez-en un autre.",
+    "play.showMore":
+        "Voir plus",
 };
 
 const pt: Catalogue = {
@@ -18564,6 +18578,8 @@ const pt: Catalogue = {
         "Jogo removido",
     "play.removedText":
         "O Game9K não tem jogos de cartas nem jogos de apostas. Experimente outro.",
+    "play.showMore":
+        "Ver mais",
 };
 
 const ru: Catalogue = {
@@ -20877,6 +20893,8 @@ const ru: Catalogue = {
         "Игра удалена",
     "play.removedText":
         "На Game9K нет карточных игр и игр с элементами азарта. Попробуйте другую.",
+    "play.showMore":
+        "Показать ещё",
 };
 
 const ja: Catalogue = {
@@ -23190,6 +23208,8 @@ const ja: Catalogue = {
         "ゲームは削除されました",
     "play.removedText":
         "Game9K にはカードゲームや賭けの要素があるゲームはありません。別のゲームをどうぞ。",
+    "play.showMore":
+        "もっと見る",
 };
 
 const ko: Catalogue = {
@@ -25503,6 +25523,8 @@ const ko: Catalogue = {
         "게임이 삭제되었어요",
     "play.removedText":
         "Game9K에는 카드 게임과 도박 요소가 있는 게임이 없어요. 다른 게임을 해 보세요.",
+    "play.showMore":
+        "더 보기",
 };
 
 const it: Catalogue = {
@@ -27816,6 +27838,8 @@ const it: Catalogue = {
         "Gioco rimosso",
     "play.removedText":
         "Game9K non ha giochi di carte né giochi d'azzardo. Provane un altro.",
+    "play.showMore":
+        "Mostra altri",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

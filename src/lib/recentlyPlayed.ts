@@ -1,5 +1,3 @@
-import { playComboGames } from '@/src/data/playcombo-games';
-import type { PlayComboGame } from '@/src/data/playcombo';
 
 /**
  * "Recently played" for the arcade, kept in the browser and nowhere else.
@@ -58,18 +56,4 @@ export function rememberPlayed(gameId: string): void {
     } catch {
         // Storage unavailable - the shelf simply stays empty for this visitor.
     }
-}
-
-/**
- * Resolve stored ids to catalogue games, newest first.
- *
- * An id the catalogue no longer knows is dropped rather than rendered as a
- * placeholder card, and because resolution happens on read, a game removed from
- * the source disappears from the shelf without any cleanup elsewhere.
- */
-export function recentlyPlayedGames(ids: string[]): PlayComboGame[] {
-    const byId = new Map(playComboGames.map((game) => [game.id, game]));
-    return ids
-        .map((id) => byId.get(id))
-        .filter((game): game is PlayComboGame => Boolean(game));
 }

@@ -135,6 +135,14 @@ Tên viết `snake_case`. `props` tối đa 2 KB và không chứa tên, email h
 
 **Nghiệm thu:** không game nào trong 43 game trên xuất hiện ở bất kỳ kệ, kết quả tìm kiếm, thử thách hay lộ trình. Vào `/play/[id]` của chúng trả trang “Game đã gỡ” và gợi ý game khác. Game do quản trị ẩn vẫn trả “Game tạm ẩn”.
 
+**Nhập thêm 1519 game (chủ dự án yêu cầu 15/12/2026, “lọc game xịn như Netflix”):**
+- Nguồn: các trang của repo `giochi-playcombo` (5040 game không trùng). Công cụ lọc ở `tools/catalog/` (`extract` → `score` → `select` → `build` → `migration`).
+- Loại bỏ: game đã có, game nhiều người chơi online, game đã gỡ khỏi nhà phát hành (link chết), game nhái thương hiệu (IP), game bài và cá cược, game người lớn hoặc bạo lực, game chữ không phải tiếng Anh, trang mô tả quá sơ sài.
+- Điểm chất lượng từ nhà phát hành: GamePix `quality_score` ≥ 0,45; GameMonetize `0,6 × hạng chơi nhiều + 0,4 × hạng hay nhất` ≥ 0,15. Mỗi series tối đa 3 game, mỗi nhóm tên tối đa 25 game.
+- Tất cả game mới vào `shelf = 'TRIAL'` (“Đang thử”) và hiện ở kệ “Mới lên kệ” 30 ngày. Q đêm quyết định game nào ở lại. Bắn súng gắn `12+`. Kỹ năng gán theo danh mục như seed.
+- Kho có 1963 game; 1920 game đang hiện (401 trên kệ, 1519 đang thử), 43 game đã gỡ.
+- Để trang nhẹ, danh mục không còn nằm trong bundle client: `/play` gửi 12 game đầu mỗi danh mục, phần còn lại tải qua `GET /api/arcade` (theo danh mục, theo từ khoá hoặc theo danh sách id; cache 10 phút). `/play/[id]` dựng khi có người mở (ISR 10 phút).
+
 ### A3 · Màn chơi `/play/[id]` — [sửa] `src/app/play/[id]/play-game-frame.tsx`
 
 **Thời gian tải:**

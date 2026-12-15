@@ -1,5 +1,5 @@
 import { playComboGames } from '@/src/data/playcombo-games';
-import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
+import type { PlayComboGame } from '@/src/data/playcombo';
 
 /**
  * Search over the instant-play arcade, shaped to sit alongside IGDB results.
@@ -7,28 +7,16 @@ import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
  * This is its own module, not a function inside `playcombo-games.ts`, for one
  * reason that matters at runtime: that file is reachable from `'use server'`
  * services, so anything imported through it would be a server action - and the
- * navbar dropdown, which is a client component, could not call it. Search has to
- * run on both sides: instantly on the client for the arcade (the catalogue is
- * already in the bundle), and on the server for `/search`, where it prevents the
- * first paint from waiting for IGDB.
+ * navbar dropdown, which is a client component, could not call it. Search runs
+ * on the server only: `/search` calls it directly, and the navbar and `/play`
+ * ask `/api/arcade`. The catalogue is 2,000+ games and must not ship to clients.
  *
  * No start-up cost, no network: the arcade is a static module, so the shelf can
  * be shown before IGDB answers - which is the point of searching it first.
  */
 
-/**
- * How many arcade hits the navbar dropdown shows before "see all".
- *
- * Was 3, which is why a search for "candy" looked smaller in the combobox than
- * on /play: the arcade holds more matches than that, and the dropdown was
- * truncating a result set it had already computed. The list is capped by height
- * now (it scrolls), so a wider window costs nothing - what it must not do is
- * disagree with the page it links to.
- */
-export const NAVBAR_ARCADE_LIMIT = 6;
-
-/** How many arcade hits the full search page shows above its IGDB grid. */
-export const PAGE_ARCADE_LIMIT = 24;
+export { NAVBAR_ARCADE_LIMIT, PAGE_ARCADE_LIMIT, groupArcadeByCategory } from '@/src/lib/arcadeGroups';
+import { PAGE_ARCADE_LIMIT } from '@/src/lib/arcadeGroups';
 
 /**
  * Display order of a hit, not a relevance score: same rule as the reference
@@ -69,25 +57,6 @@ export function searchArcadeGames(query: string, limit = PAGE_ARCADE_LIMIT): Pla
     // equal-rank hits stay in a predictable order instead of shuffling per call.
     hits.sort((a, b) => a.rank - b.rank);
     return hits.slice(0, limit).map((hit) => hit.game);
-}
-
-/**
- * Arcade hits grouped by category, in the catalogue's editorial category order.
- * Empty groups are dropped, so a caller never renders a heading with no cards.
- */
-export function groupArcadeByCategory(
-    games: PlayComboGame[]
-): Array<{ category: PlayComboCategoryId; games: PlayComboGame[] }> {
-    const order: PlayComboCategoryId[] = ['puzzle', 'arcade', 'match3', 'mahjong', 'cards', 'quiz', '2048', 'adventure', 'platform', 'shooter', 'racing', 'sports', 'stickman', 'girls'];
-    const groups = new Map<PlayComboCategoryId, PlayComboGame[]>();
-    for (const game of games) {
-        const bucket = groups.get(game.category) ?? [];
-        bucket.push(game);
-        groups.set(game.category, bucket);
-    }
-    return order
-        .filter((category) => groups.has(category))
-        .map((category) => ({ category, games: groups.get(category) ?? [] }));
 }
 
 /** Standalone probe: is there anything at all in the arcade for this term? */

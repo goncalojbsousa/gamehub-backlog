@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
-import { cardImageUrl } from '@/src/data/playcombo';
-import { readRecentlyPlayed, recentlyPlayedGames } from '@/src/lib/recentlyPlayed';
+import { cardImageUrl, isRemovedGame } from '@/src/data/playcombo';
+import { readRecentlyPlayed } from '@/src/lib/recentlyPlayed';
+import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import type { PlayComboGame } from '@/src/data/playcombo';
 
 /**
@@ -27,8 +28,18 @@ export default function RecentlyPlayed() {
     const [ready, setReady] = useState(false);
 
     useEffect(() => {
-        setGames(recentlyPlayedGames(readRecentlyPlayed()));
-        setReady(true);
+        const ids = readRecentlyPlayed();
+        if (ids.length === 0) return;
+        let live = true;
+        // An id the catalogue no longer knows (a removed game) is dropped.
+        fetchArcadeGames(ids).then((byId) => {
+            if (!live) return;
+            setGames(ids.map((id) => byId.get(id)).filter((g): g is PlayComboGame => Boolean(g) && !isRemovedGame(g!)));
+            setReady(true);
+        });
+        return () => {
+            live = false;
+        };
         // Deliberately once per mount: the shelf is written when a game page is
         // opened, so a later visit sees it, not this one mid-scroll.
     }, []);
