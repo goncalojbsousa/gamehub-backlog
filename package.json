@@ -6,7 +6,8 @@
     "dev": "next dev --experimental-https",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:db": "node tools/db-test/run.mjs"
   },
   "dependencies": {
     "@auth/pg-adapter": "^1.4.1",
@@ -33,6 +34,7 @@
     "zod": "^4.0.17"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/html-escaper": "^3.0.2",
     "@types/jsonwebtoken": "^9.0.6",
