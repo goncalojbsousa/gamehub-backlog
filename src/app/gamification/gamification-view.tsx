@@ -431,6 +431,7 @@ export default function GamificationView({
             <p className="mt-3 flex flex-wrap gap-4 text-sm">
               <Link href="/daily" className="font-medium text-color_accent hover:underline">{t('daily.title')}</Link>
               <Link href="/me/challenges" className="font-medium text-color_accent hover:underline">{t('mych.title')}</Link>
+              <Link href="/me/time" className="font-medium text-color_accent hover:underline">{t('time.title')}</Link>
             </p>
           </header>
 

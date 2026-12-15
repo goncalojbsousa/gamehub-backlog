@@ -51,6 +51,8 @@ model User {
   steamId          String?   @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
   birthYear        Int?      @db.SmallInt // D3: asked once after the first sign-in (Nghị định 147)
   birthYearSetAt   DateTime? @db.Timestamptz
+  birthYearRequested   Int?      @db.SmallInt // D3: minor → adult change waiting for an admin
+  birthYearRequestedAt DateTime? @db.Timestamptz
 
   // Relationships
   accounts         Account[] // OAuth account connections
@@ -89,6 +91,8 @@ model Account {
 
   // Ensure unique provider-account combinations
   @@unique([provider, providerAccountId])
+
+  @@index([userId], name: "idx_account_user")
 }
 
 // Verification token model - Email verification tokens
@@ -265,6 +269,7 @@ model Report {
   @@index([status, createdAt], name: "idx_report_status_created")
   @@index([targetType, targetId], name: "idx_report_target")
   @@index([reportedUserId], name: "idx_report_reported_user")
+  @@index([moderatorId], name: "idx_report_moderator")
 }
 
 // ============================================================================

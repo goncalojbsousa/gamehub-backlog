@@ -97,3 +97,29 @@ test('save prompt: 3 rounds or a beaten best, 24 h apart, 7 days after 3 dismiss
     const weekOld = { shownAt: now - SAVE_PROMPT_LONG_GAP_MS, dismissals: 3 };
     assert.equal(savePromptDue({ isGuest: true, totalRounds: 5, beatPreviousBest: false, now }, weekOld), true);
 });
+
+test('PlayClock: totalMs keeps counting after take(), a long pause restarts the continuous stretch', async () => {
+    const { PlayClock, PLAY_SAMPLE_MS } = await import('../../src/lib/player/playSession');
+    const { CONTINUOUS_RESET_MS } = await import('../../src/lib/player/age');
+    const c = new PlayClock();
+    let now = 1_000_000;
+    c.sample(now, true);
+    for (let i = 0; i < 12; i++) {
+        now += PLAY_SAMPLE_MS;
+        c.sample(now, true);
+    }
+    assert.equal(c.totalMs, 12 * PLAY_SAMPLE_MS);
+    c.take();
+    assert.equal(c.totalMs, 12 * PLAY_SAMPLE_MS, 'taking a chunk does not lower the total');
+    assert.equal(c.continuousMs, 12 * PLAY_SAMPLE_MS);
+    // Page hidden for longer than the reset window.
+    c.pause();
+    now += CONTINUOUS_RESET_MS + 1;
+    c.sample(now, true);
+    now += PLAY_SAMPLE_MS;
+    c.sample(now, true);
+    assert.equal(c.continuousMs, PLAY_SAMPLE_MS);
+    assert.equal(c.totalMs, 13 * PLAY_SAMPLE_MS);
+    c.resetContinuous();
+    assert.equal(c.continuousMs, 0);
+});

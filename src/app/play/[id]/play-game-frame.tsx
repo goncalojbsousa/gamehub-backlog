@@ -15,6 +15,8 @@ import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/play
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { ResultCard } from '@/src/components/play/result-card';
+import { useTimeGuard } from '@/src/components/play/use-time-guard';
+import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
 import { usePlaySession } from '@/src/components/play/use-play-session';
 import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
@@ -81,6 +83,11 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
             .catch(() => undefined);
     }, [game.id, identity]);
     const session = usePlaySession(game.id, game.url, frameRef);
+    // D3: under-18 limits and the guest break reminder.
+    const guard = useTimeGuard(game.id, session);
+    const stopped = guard.state.kind === 'hit';
+    // A minor waits for the all-device check before the game starts.
+    const waiting = guard.minor === true && guard.state.kind === 'checking';
 
     // The legacy recently-played shelf still reads localStorage until every
     // device has run the IndexedDB migration once; keep feeding it.
@@ -244,7 +251,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                     {/* Player + reviews */}
                     <div className="space-y-8 lg:col-span-3">
                         <div className="relative overflow-hidden rounded-xl border border-border_detail bg-color_sec">
-                            {state === 'loading' && (
+                            {state === 'loading' && !stopped && (
                                 <div role="status" className="p-6 text-center text-sm text-color_text_sec">
                                     <p>{t('play.loading')}</p>
                                     {slow && suggestions.length > 0 ? (
@@ -269,7 +276,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                                 </div>
                             )}
 
-                            {session.manualRoundAvailable && state === 'ready' && !session.result ? (
+                            {session.manualRoundAvailable && state === 'ready' && !session.result && !stopped ? (
                                 <button
                                     type="button"
                                     onClick={() => void session.finishRound(null)}
@@ -282,7 +289,9 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                             {/* The frame stays mounted while loading so a slow
                                 publisher still gets its chance; it is only
                                 replaced once we are sure the embed was refused. */}
-                            {state !== 'blocked' && (
+                            <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onSkipBreak={guard.skipBreak} />
+
+                            {state !== 'blocked' && !stopped && !waiting && (
                                 <iframe
                                     key={frameKey}
                                     ref={frameRef}
@@ -297,7 +306,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                                 />
                             )}
 
-                            {state === 'blocked' && (
+                            {state === 'blocked' && !stopped && (
                                 <div className="p-10 text-center">
                                     <h2 className="text-lg font-semibold text-color_text">{t('play.blockedTitle')}</h2>
                                     <p className="mx-auto mt-2 max-w-xl text-sm text-color_text_sec">

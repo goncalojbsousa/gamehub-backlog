@@ -10,6 +10,7 @@
  */
 
 import { MAX_PLAY_TIME_CHUNK_MS } from './schema';
+import { CONTINUOUS_RESET_MS } from './age';
 
 // ─── Play time ───────────────────────────────────────────────────────────────
 
@@ -26,6 +27,9 @@ export class PlayClock {
     private last: number | null = null;
     private pending = 0;
     private sinceRound = 0;
+    private counted = 0;
+    private streak = 0;
+    private lastActiveAt: number | null = null;
 
     /**
      * Record one sample. Time between two samples counts only when the page was
@@ -34,10 +38,17 @@ export class PlayClock {
      * Returns true when a PLAY_TIME chunk is due.
      */
     sample(now: number, active: boolean): boolean {
+        if (active) {
+            // D3: a long pause ends a continuous stretch (guest break reminder).
+            if (this.lastActiveAt !== null && now - this.lastActiveAt > CONTINUOUS_RESET_MS) this.streak = 0;
+            this.lastActiveAt = now;
+        }
         if (this.last !== null && active) {
             const delta = Math.max(0, Math.min(now - this.last, PLAY_SAMPLE_MS * 2));
             this.pending += delta;
             this.sinceRound += delta;
+            this.counted += delta;
+            this.streak += delta;
         }
         this.last = now;
         return this.pending >= PLAY_FLUSH_MS;
@@ -63,6 +74,21 @@ export class PlayClock {
 
     roundFinished(): void {
         this.sinceRound = 0;
+    }
+
+    /** All play time counted since this clock started (taken or not); D3 limits. */
+    get totalMs(): number {
+        return this.counted;
+    }
+
+    /** Play time in the current continuous stretch (D3 guest break). */
+    get continuousMs(): number {
+        return this.streak;
+    }
+
+    /** Start a new stretch (the player took the break or skipped it). */
+    resetContinuous(): void {
+        this.streak = 0;
     }
 }
 

@@ -2049,6 +2049,74 @@ const vi = {
         "Cách khác",
     "signIn.guestNote":
         "Tiến trình bạn đã chơi trên máy này sẽ được chuyển vào tài khoản.",
+    "time.warnGame":
+        "Còn {minutes} phút cho game này hôm nay",
+    "time.warnDay":
+        "Còn {minutes} phút cho hôm nay",
+    "time.ok":
+        "Đã hiểu",
+    "time.hitTitle":
+        "Hôm nay chơi vậy là đủ rồi",
+    "time.hitGame":
+        "Bạn đã chơi game này 60 phút hôm nay. Hẹn bạn ngày mai nhé!",
+    "time.hitDay":
+        "Bạn đã chơi đủ 180 phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
+    "time.ageTitle":
+        "Game này dành cho người trên 18 tuổi",
+    "time.ageBlocked":
+        "Hãy thử một game khác trên trang chủ nhé.",
+    "time.seeToday":
+        "Xem thời gian chơi",
+    "time.breakTitle":
+        "Nghỉ một chút nhé?",
+    "time.breakText":
+        "Bạn đã chơi liên tục 60 phút. Đứng dậy, uống nước, nhìn ra xa một lát rồi quay lại.",
+    "time.breakContinue":
+        "Chơi tiếp",
+    "time.title":
+        "Thời gian chơi",
+    "time.allDevices":
+        "Tính trên mọi máy bạn đăng nhập.",
+    "time.thisDevice":
+        "Tính trên máy này. Đăng nhập để gộp mọi máy.",
+    "time.today":
+        "Hôm nay",
+    "time.week":
+        "7 ngày qua",
+    "time.minutes":
+        "{n} phút",
+    "time.none":
+        "Hôm nay bạn chưa chơi game nào.",
+    "time.minorRule":
+        "Tài khoản dưới 18 tuổi: tối đa 60 phút mỗi game và 180 phút mỗi ngày (Nghị định 147).",
+    "age.title":
+        "Bạn sinh năm nào?",
+    "age.why":
+        "Game9K cần năm sinh để áp đúng quy định giờ chơi cho người dưới 18 tuổi. Chúng tôi không hỏi ngày, tháng và không hiển thị năm sinh cho ai.",
+    "age.yearLabel":
+        "Năm sinh",
+    "age.pick":
+        "Chọn năm",
+    "age.minorNote":
+        "Tài khoản của bạn sẽ có giới hạn 60 phút mỗi game và 180 phút mỗi ngày, hồ sơ được để riêng tư.",
+    "age.confirm":
+        "Xác nhận",
+    "age.changeRule":
+        "Bạn có thể sửa năm sinh 1 lần mỗi 30 ngày trong trang Thời gian chơi.",
+    "age.adminRule":
+        "Đổi sang trên 18 tuổi cần quản trị viên duyệt.",
+    "age.failed":
+        "Chưa lưu được. Vui lòng thử lại.",
+    "age.save":
+        "Lưu",
+    "age.saved":
+        "Đã lưu.",
+    "age.pendingAdmin":
+        "Đã gửi yêu cầu. Quản trị viên sẽ duyệt sớm.",
+    "age.pendingYear":
+        "Đang chờ duyệt: năm {year}.",
+    "age.tooSoon":
+        "Bạn vừa sửa gần đây. Có thể sửa lại từ ngày {date}.",
 };
 
 const en: Catalogue = {
@@ -4038,6 +4106,74 @@ const en: Catalogue = {
         "Other ways",
     "signIn.guestNote":
         "What you've played on this device moves into your account.",
+    "time.warnGame":
+        "{minutes} min left for this game today",
+    "time.warnDay":
+        "{minutes} min left for today",
+    "time.ok":
+        "Got it",
+    "time.hitTitle":
+        "That's enough play for today",
+    "time.hitGame":
+        "You've played this game for 60 minutes today. See you tomorrow!",
+    "time.hitDay":
+        "You've played 180 minutes on Game9K today. See you tomorrow!",
+    "time.ageTitle":
+        "This game is for players over 18",
+    "time.ageBlocked":
+        "Try another game from the home page.",
+    "time.seeToday":
+        "See play time",
+    "time.breakTitle":
+        "Time for a short break?",
+    "time.breakText":
+        "You've played for 60 minutes straight. Stand up, drink some water, rest your eyes, then come back.",
+    "time.breakContinue":
+        "Keep playing",
+    "time.title":
+        "Play time",
+    "time.allDevices":
+        "Counted across every device you sign in on.",
+    "time.thisDevice":
+        "Counted on this device. Sign in to combine all your devices.",
+    "time.today":
+        "Today",
+    "time.week":
+        "Last 7 days",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "You haven't played yet today.",
+    "time.minorRule":
+        "Under-18 accounts: up to 60 minutes per game and 180 minutes per day (Decree 147).",
+    "age.title":
+        "What year were you born?",
+    "age.why":
+        "Game9K needs your birth year to apply the play-time rules for under-18s. We don't ask for the day or month and never show your birth year to anyone.",
+    "age.yearLabel":
+        "Birth year",
+    "age.pick":
+        "Pick a year",
+    "age.minorNote":
+        "Your account will be limited to 60 minutes per game and 180 minutes per day, and your profile stays private.",
+    "age.confirm":
+        "Confirm",
+    "age.changeRule":
+        "You can change your birth year once every 30 days on the Play time page.",
+    "age.adminRule":
+        "Changing to over 18 needs an admin's approval.",
+    "age.failed":
+        "Couldn't save. Please try again.",
+    "age.save":
+        "Save",
+    "age.saved":
+        "Saved.",
+    "age.pendingAdmin":
+        "Request sent. An admin will review it soon.",
+    "age.pendingYear":
+        "Waiting for approval: {year}.",
+    "age.tooSoon":
+        "You changed it recently. You can change it again from {date}.",
 };
 
 const zh: Catalogue = {
@@ -6027,6 +6163,74 @@ const zh: Catalogue = {
         "其他方式",
     "signIn.guestNote":
         "你在此设备上的进度会转入你的账户。",
+    "time.warnGame":
+        "今天这个游戏还剩 {minutes} 分钟",
+    "time.warnDay":
+        "今天还剩 {minutes} 分钟",
+    "time.ok":
+        "知道了",
+    "time.hitTitle":
+        "今天玩得够多了",
+    "time.hitGame":
+        "你今天已经玩这个游戏 60 分钟了。明天见！",
+    "time.hitDay":
+        "你今天已在 Game9K 玩了 180 分钟。明天见！",
+    "time.ageTitle":
+        "此游戏仅限 18 岁以上玩家",
+    "time.ageBlocked":
+        "去首页试试别的游戏吧。",
+    "time.seeToday":
+        "查看游戏时间",
+    "time.breakTitle":
+        "休息一下吧？",
+    "time.breakText":
+        "你已经连续玩了 60 分钟。站起来喝点水，让眼睛休息一下再回来。",
+    "time.breakContinue":
+        "继续玩",
+    "time.title":
+        "游戏时间",
+    "time.allDevices":
+        "统计你登录的所有设备。",
+    "time.thisDevice":
+        "仅统计此设备。登录即可合并所有设备。",
+    "time.today":
+        "今天",
+    "time.week":
+        "过去 7 天",
+    "time.minutes":
+        "{n} 分钟",
+    "time.none":
+        "你今天还没玩过游戏。",
+    "time.minorRule":
+        "未满 18 岁账户：每个游戏最多 60 分钟，每天最多 180 分钟（第 147 号法令）。",
+    "age.title":
+        "你是哪一年出生的？",
+    "age.why":
+        "Game9K 需要你的出生年份来执行未满 18 岁的游戏时间规定。我们不询问日月，也不会向任何人显示。",
+    "age.yearLabel":
+        "出生年份",
+    "age.pick":
+        "选择年份",
+    "age.minorNote":
+        "你的账户将限制每个游戏 60 分钟、每天 180 分钟，资料保持私密。",
+    "age.confirm":
+        "确认",
+    "age.changeRule":
+        "你可以在“游戏时间”页面每 30 天修改一次出生年份。",
+    "age.adminRule":
+        "改为 18 岁以上需要管理员审核。",
+    "age.failed":
+        "保存失败，请重试。",
+    "age.save":
+        "保存",
+    "age.saved":
+        "已保存。",
+    "age.pendingAdmin":
+        "请求已发送，管理员会尽快审核。",
+    "age.pendingYear":
+        "待审核：{year} 年。",
+    "age.tooSoon":
+        "你最近修改过，{date} 起可再次修改。",
 };
 
 const es: Catalogue = {
@@ -8016,6 +8220,74 @@ const es: Catalogue = {
         "Otras opciones",
     "signIn.guestNote":
         "Lo que has jugado en este dispositivo pasará a tu cuenta.",
+    "time.warnGame":
+        "Quedan {minutes} min para este juego hoy",
+    "time.warnDay":
+        "Quedan {minutes} min por hoy",
+    "time.ok":
+        "Entendido",
+    "time.hitTitle":
+        "Suficiente por hoy",
+    "time.hitGame":
+        "Hoy has jugado 60 minutos a este juego. ¡Hasta mañana!",
+    "time.hitDay":
+        "Hoy has jugado 180 minutos en Game9K. ¡Hasta mañana!",
+    "time.ageTitle":
+        "Este juego es para mayores de 18",
+    "time.ageBlocked":
+        "Prueba otro juego desde la página de inicio.",
+    "time.seeToday":
+        "Ver tiempo de juego",
+    "time.breakTitle":
+        "¿Un descanso?",
+    "time.breakText":
+        "Llevas 60 minutos seguidos. Levántate, bebe agua, descansa la vista y vuelve.",
+    "time.breakContinue":
+        "Seguir jugando",
+    "time.title":
+        "Tiempo de juego",
+    "time.allDevices":
+        "Cuenta todos los dispositivos donde inicias sesión.",
+    "time.thisDevice":
+        "Cuenta este dispositivo. Inicia sesión para unir todos.",
+    "time.today":
+        "Hoy",
+    "time.week":
+        "Últimos 7 días",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Hoy aún no has jugado.",
+    "time.minorRule":
+        "Cuentas de menores de 18: hasta 60 min por juego y 180 min al día (Decreto 147).",
+    "age.title":
+        "¿En qué año naciste?",
+    "age.why":
+        "Game9K necesita tu año de nacimiento para aplicar las reglas de tiempo a menores de 18. No pedimos día ni mes y no lo mostramos a nadie.",
+    "age.yearLabel":
+        "Año de nacimiento",
+    "age.pick":
+        "Elige un año",
+    "age.minorNote":
+        "Tu cuenta tendrá un límite de 60 min por juego y 180 min al día, y tu perfil será privado.",
+    "age.confirm":
+        "Confirmar",
+    "age.changeRule":
+        "Puedes cambiar tu año de nacimiento una vez cada 30 días en Tiempo de juego.",
+    "age.adminRule":
+        "Cambiar a mayor de 18 requiere aprobación de un administrador.",
+    "age.failed":
+        "No se pudo guardar. Inténtalo de nuevo.",
+    "age.save":
+        "Guardar",
+    "age.saved":
+        "Guardado.",
+    "age.pendingAdmin":
+        "Solicitud enviada. Un administrador la revisará pronto.",
+    "age.pendingYear":
+        "Pendiente de aprobación: {year}.",
+    "age.tooSoon":
+        "Lo cambiaste hace poco. Podrás cambiarlo desde el {date}.",
 };
 
 const hi: Catalogue = {
@@ -10005,6 +10277,74 @@ const hi: Catalogue = {
         "अन्य तरीके",
     "signIn.guestNote":
         "इस डिवाइस पर आपकी प्रगति आपके खाते में चली जाएगी।",
+    "time.warnGame":
+        "आज इस गेम के लिए {minutes} मिनट बचे हैं",
+    "time.warnDay":
+        "आज के लिए {minutes} मिनट बचे हैं",
+    "time.ok":
+        "ठीक है",
+    "time.hitTitle":
+        "आज के लिए इतना काफ़ी है",
+    "time.hitGame":
+        "आज आपने यह गेम 60 मिनट खेला। कल मिलते हैं!",
+    "time.hitDay":
+        "आज आपने Game9K पर 180 मिनट खेला। कल मिलते हैं!",
+    "time.ageTitle":
+        "यह गेम 18 वर्ष से अधिक के लिए है",
+    "time.ageBlocked":
+        "होम पेज से कोई और गेम आज़माएँ।",
+    "time.seeToday":
+        "खेलने का समय देखें",
+    "time.breakTitle":
+        "थोड़ा आराम करें?",
+    "time.breakText":
+        "आप लगातार 60 मिनट से खेल रहे हैं। उठें, पानी पिएँ, आँखों को आराम दें, फिर लौटें।",
+    "time.breakContinue":
+        "खेलना जारी रखें",
+    "time.title":
+        "खेलने का समय",
+    "time.allDevices":
+        "आपके साइन-इन वाले सभी डिवाइस पर गिना गया।",
+    "time.thisDevice":
+        "इस डिवाइस पर गिना गया। सभी डिवाइस जोड़ने के लिए साइन इन करें।",
+    "time.today":
+        "आज",
+    "time.week":
+        "पिछले 7 दिन",
+    "time.minutes":
+        "{n} मिनट",
+    "time.none":
+        "आज आपने अभी तक नहीं खेला।",
+    "time.minorRule":
+        "18 से कम उम्र के खाते: प्रति गेम 60 मिनट और प्रतिदिन 180 मिनट तक (डिक्री 147)।",
+    "age.title":
+        "आप किस साल पैदा हुए?",
+    "age.why":
+        "18 से कम उम्र के लिए खेल-समय नियम लागू करने हेतु Game9K को जन्म वर्ष चाहिए। हम दिन-महीना नहीं पूछते और इसे किसी को नहीं दिखाते।",
+    "age.yearLabel":
+        "जन्म वर्ष",
+    "age.pick":
+        "वर्ष चुनें",
+    "age.minorNote":
+        "आपके खाते पर प्रति गेम 60 मिनट और प्रतिदिन 180 मिनट की सीमा होगी, प्रोफ़ाइल निजी रहेगी।",
+    "age.confirm":
+        "पुष्टि करें",
+    "age.changeRule":
+        "आप 'खेलने का समय' पेज पर हर 30 दिन में एक बार जन्म वर्ष बदल सकते हैं।",
+    "age.adminRule":
+        "18 से अधिक में बदलने के लिए एडमिन की मंज़ूरी चाहिए।",
+    "age.failed":
+        "सहेजा नहीं जा सका। फिर कोशिश करें।",
+    "age.save":
+        "सहेजें",
+    "age.saved":
+        "सहेजा गया।",
+    "age.pendingAdmin":
+        "अनुरोध भेजा गया। एडमिन जल्द समीक्षा करेंगे।",
+    "age.pendingYear":
+        "मंज़ूरी बाकी: {year}।",
+    "age.tooSoon":
+        "आपने हाल ही में बदला है। {date} से फिर बदल सकते हैं।",
 };
 
 const ar: Catalogue = {
@@ -11994,6 +12334,74 @@ const ar: Catalogue = {
         "طرق أخرى",
     "signIn.guestNote":
         "ستنتقل ما لعبته على هذا الجهاز إلى حسابك.",
+    "time.warnGame":
+        "تبقّى {minutes} دقيقة لهذه اللعبة اليوم",
+    "time.warnDay":
+        "تبقّى {minutes} دقيقة لليوم",
+    "time.ok":
+        "حسنًا",
+    "time.hitTitle":
+        "يكفي لعب اليوم",
+    "time.hitGame":
+        "لعبت هذه اللعبة 60 دقيقة اليوم. نراك غدًا!",
+    "time.hitDay":
+        "لعبت 180 دقيقة على Game9K اليوم. نراك غدًا!",
+    "time.ageTitle":
+        "هذه اللعبة لمن تجاوزوا 18 عامًا",
+    "time.ageBlocked":
+        "جرّب لعبة أخرى من الصفحة الرئيسية.",
+    "time.seeToday":
+        "عرض وقت اللعب",
+    "time.breakTitle":
+        "استراحة قصيرة؟",
+    "time.breakText":
+        "لعبت 60 دقيقة متواصلة. قم واشرب الماء وأرح عينيك ثم عد.",
+    "time.breakContinue":
+        "متابعة اللعب",
+    "time.title":
+        "وقت اللعب",
+    "time.allDevices":
+        "محسوب على كل الأجهزة التي سجّلت الدخول بها.",
+    "time.thisDevice":
+        "محسوب على هذا الجهاز. سجّل الدخول لجمع كل أجهزتك.",
+    "time.today":
+        "اليوم",
+    "time.week":
+        "آخر 7 أيام",
+    "time.minutes":
+        "{n} دقيقة",
+    "time.none":
+        "لم تلعب اليوم بعد.",
+    "time.minorRule":
+        "حسابات من هم دون 18: حتى 60 دقيقة لكل لعبة و180 دقيقة يوميًا (المرسوم 147).",
+    "age.title":
+        "في أي سنة وُلدت؟",
+    "age.why":
+        "يحتاج Game9K إلى سنة ميلادك لتطبيق قواعد وقت اللعب لمن هم دون 18. لا نسأل عن اليوم أو الشهر ولا نعرضها لأحد.",
+    "age.yearLabel":
+        "سنة الميلاد",
+    "age.pick":
+        "اختر سنة",
+    "age.minorNote":
+        "سيُحدَّد حسابك بـ60 دقيقة لكل لعبة و180 دقيقة يوميًا، ويبقى ملفك خاصًا.",
+    "age.confirm":
+        "تأكيد",
+    "age.changeRule":
+        "يمكنك تغيير سنة ميلادك مرة كل 30 يومًا من صفحة وقت اللعب.",
+    "age.adminRule":
+        "التغيير إلى أكثر من 18 يحتاج موافقة مشرف.",
+    "age.failed":
+        "تعذّر الحفظ. حاول مرة أخرى.",
+    "age.save":
+        "حفظ",
+    "age.saved":
+        "تم الحفظ.",
+    "age.pendingAdmin":
+        "أُرسل الطلب. سيراجعه مشرف قريبًا.",
+    "age.pendingYear":
+        "بانتظار الموافقة: {year}.",
+    "age.tooSoon":
+        "غيّرته مؤخرًا. يمكنك تغييره مجددًا من {date}.",
 };
 
 const fr: Catalogue = {
@@ -13983,6 +14391,74 @@ const fr: Catalogue = {
         "Autres options",
     "signIn.guestNote":
         "Votre progression sur cet appareil sera transférée sur votre compte.",
+    "time.warnGame":
+        "Encore {minutes} min pour ce jeu aujourd'hui",
+    "time.warnDay":
+        "Encore {minutes} min pour aujourd'hui",
+    "time.ok":
+        "Compris",
+    "time.hitTitle":
+        "Assez joué pour aujourd'hui",
+    "time.hitGame":
+        "Tu as joué 60 minutes à ce jeu aujourd'hui. À demain !",
+    "time.hitDay":
+        "Tu as joué 180 minutes sur Game9K aujourd'hui. À demain !",
+    "time.ageTitle":
+        "Ce jeu est réservé aux plus de 18 ans",
+    "time.ageBlocked":
+        "Essaie un autre jeu depuis l'accueil.",
+    "time.seeToday":
+        "Voir le temps de jeu",
+    "time.breakTitle":
+        "Une petite pause ?",
+    "time.breakText":
+        "Tu joues depuis 60 minutes d'affilée. Lève-toi, bois de l'eau, repose tes yeux, puis reviens.",
+    "time.breakContinue":
+        "Continuer",
+    "time.title":
+        "Temps de jeu",
+    "time.allDevices":
+        "Compté sur tous vos appareils connectés.",
+    "time.thisDevice":
+        "Compté sur cet appareil. Connectez-vous pour tout regrouper.",
+    "time.today":
+        "Aujourd'hui",
+    "time.week":
+        "7 derniers jours",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Tu n'as pas encore joué aujourd'hui.",
+    "time.minorRule":
+        "Comptes de moins de 18 ans : 60 min par jeu et 180 min par jour maximum (décret 147).",
+    "age.title":
+        "En quelle année es-tu né(e) ?",
+    "age.why":
+        "Game9K a besoin de ton année de naissance pour appliquer les règles de temps de jeu des moins de 18 ans. Ni jour ni mois, et elle n'est montrée à personne.",
+    "age.yearLabel":
+        "Année de naissance",
+    "age.pick":
+        "Choisir une année",
+    "age.minorNote":
+        "Ton compte sera limité à 60 min par jeu et 180 min par jour, et ton profil restera privé.",
+    "age.confirm":
+        "Confirmer",
+    "age.changeRule":
+        "Tu peux modifier ton année de naissance une fois tous les 30 jours dans Temps de jeu.",
+    "age.adminRule":
+        "Passer à plus de 18 ans nécessite l'accord d'un administrateur.",
+    "age.failed":
+        "Échec de l'enregistrement. Réessaie.",
+    "age.save":
+        "Enregistrer",
+    "age.saved":
+        "Enregistré.",
+    "age.pendingAdmin":
+        "Demande envoyée. Un administrateur l'examinera bientôt.",
+    "age.pendingYear":
+        "En attente d'approbation : {year}.",
+    "age.tooSoon":
+        "Modifié récemment. Tu pourras le changer à partir du {date}.",
 };
 
 const pt: Catalogue = {
@@ -15972,6 +16448,74 @@ const pt: Catalogue = {
         "Outras opções",
     "signIn.guestNote":
         "O que você jogou neste aparelho vai para a sua conta.",
+    "time.warnGame":
+        "Restam {minutes} min para este jogo hoje",
+    "time.warnDay":
+        "Restam {minutes} min por hoje",
+    "time.ok":
+        "Entendi",
+    "time.hitTitle":
+        "Chega de jogar por hoje",
+    "time.hitGame":
+        "Você jogou este jogo por 60 minutos hoje. Até amanhã!",
+    "time.hitDay":
+        "Você jogou 180 minutos no Game9K hoje. Até amanhã!",
+    "time.ageTitle":
+        "Este jogo é para maiores de 18",
+    "time.ageBlocked":
+        "Experimente outro jogo na página inicial.",
+    "time.seeToday":
+        "Ver tempo de jogo",
+    "time.breakTitle":
+        "Que tal uma pausa?",
+    "time.breakText":
+        "Você jogou 60 minutos seguidos. Levante, beba água, descanse os olhos e volte.",
+    "time.breakContinue":
+        "Continuar jogando",
+    "time.title":
+        "Tempo de jogo",
+    "time.allDevices":
+        "Contado em todos os aparelhos em que você entrou.",
+    "time.thisDevice":
+        "Contado neste aparelho. Entre para juntar todos.",
+    "time.today":
+        "Hoje",
+    "time.week":
+        "Últimos 7 dias",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Você ainda não jogou hoje.",
+    "time.minorRule":
+        "Contas de menores de 18: até 60 min por jogo e 180 min por dia (Decreto 147).",
+    "age.title":
+        "Em que ano você nasceu?",
+    "age.why":
+        "O Game9K precisa do seu ano de nascimento para aplicar as regras de tempo de jogo para menores de 18. Não pedimos dia nem mês e não mostramos a ninguém.",
+    "age.yearLabel":
+        "Ano de nascimento",
+    "age.pick":
+        "Escolha o ano",
+    "age.minorNote":
+        "Sua conta terá limite de 60 min por jogo e 180 min por dia, e seu perfil ficará privado.",
+    "age.confirm":
+        "Confirmar",
+    "age.changeRule":
+        "Você pode mudar o ano de nascimento uma vez a cada 30 dias em Tempo de jogo.",
+    "age.adminRule":
+        "Mudar para maior de 18 precisa da aprovação de um administrador.",
+    "age.failed":
+        "Não foi possível salvar. Tente de novo.",
+    "age.save":
+        "Salvar",
+    "age.saved":
+        "Salvo.",
+    "age.pendingAdmin":
+        "Pedido enviado. Um administrador vai analisar em breve.",
+    "age.pendingYear":
+        "Aguardando aprovação: {year}.",
+    "age.tooSoon":
+        "Você mudou recentemente. Pode mudar de novo a partir de {date}.",
 };
 
 const ru: Catalogue = {
@@ -17961,6 +18505,74 @@ const ru: Catalogue = {
         "Другие способы",
     "signIn.guestNote":
         "Прогресс на этом устройстве перейдёт в ваш аккаунт.",
+    "time.warnGame":
+        "Осталось {minutes} мин для этой игры сегодня",
+    "time.warnDay":
+        "На сегодня осталось {minutes} мин",
+    "time.ok":
+        "Понятно",
+    "time.hitTitle":
+        "На сегодня хватит",
+    "time.hitGame":
+        "Сегодня вы играли в эту игру 60 минут. До завтра!",
+    "time.hitDay":
+        "Сегодня вы играли в Game9K 180 минут. До завтра!",
+    "time.ageTitle":
+        "Эта игра для игроков старше 18 лет",
+    "time.ageBlocked":
+        "Попробуйте другую игру на главной.",
+    "time.seeToday":
+        "Время игры",
+    "time.breakTitle":
+        "Небольшой перерыв?",
+    "time.breakText":
+        "Вы играете 60 минут подряд. Встаньте, выпейте воды, дайте отдых глазам и возвращайтесь.",
+    "time.breakContinue":
+        "Продолжить",
+    "time.title":
+        "Время игры",
+    "time.allDevices":
+        "Учитываются все устройства, где вы вошли.",
+    "time.thisDevice":
+        "Учитывается это устройство. Войдите, чтобы объединить все.",
+    "time.today":
+        "Сегодня",
+    "time.week":
+        "Последние 7 дней",
+    "time.minutes":
+        "{n} мин",
+    "time.none":
+        "Сегодня вы ещё не играли.",
+    "time.minorRule":
+        "Аккаунты младше 18: до 60 минут на игру и 180 минут в день (Указ 147).",
+    "age.title":
+        "В каком году вы родились?",
+    "age.why":
+        "Game9K нужен год рождения, чтобы применять правила времени игры для младше 18. Мы не спрашиваем день и месяц и никому его не показываем.",
+    "age.yearLabel":
+        "Год рождения",
+    "age.pick":
+        "Выберите год",
+    "age.minorNote":
+        "У аккаунта будет лимит 60 минут на игру и 180 минут в день, профиль останется закрытым.",
+    "age.confirm":
+        "Подтвердить",
+    "age.changeRule":
+        "Год рождения можно менять раз в 30 дней на странице «Время игры».",
+    "age.adminRule":
+        "Изменение на старше 18 требует одобрения администратора.",
+    "age.failed":
+        "Не удалось сохранить. Попробуйте ещё раз.",
+    "age.save":
+        "Сохранить",
+    "age.saved":
+        "Сохранено.",
+    "age.pendingAdmin":
+        "Запрос отправлен. Администратор скоро его рассмотрит.",
+    "age.pendingYear":
+        "Ожидает одобрения: {year}.",
+    "age.tooSoon":
+        "Вы недавно меняли. Снова можно с {date}.",
 };
 
 const ja: Catalogue = {
@@ -19950,6 +20562,74 @@ const ja: Catalogue = {
         "その他の方法",
     "signIn.guestNote":
         "この端末での進行状況はアカウントに引き継がれます。",
+    "time.warnGame":
+        "今日このゲームはあと{minutes}分",
+    "time.warnDay":
+        "今日はあと{minutes}分",
+    "time.ok":
+        "わかった",
+    "time.hitTitle":
+        "今日はここまで",
+    "time.hitGame":
+        "今日はこのゲームを60分遊びました。また明日！",
+    "time.hitDay":
+        "今日はGame9Kで180分遊びました。また明日！",
+    "time.ageTitle":
+        "このゲームは18歳以上向けです",
+    "time.ageBlocked":
+        "ホームで別のゲームを試してみよう。",
+    "time.seeToday":
+        "プレイ時間を見る",
+    "time.breakTitle":
+        "ちょっと休憩しよう",
+    "time.breakText":
+        "60分続けて遊びました。立ち上がって水を飲み、目を休めてから戻ろう。",
+    "time.breakContinue":
+        "続ける",
+    "time.title":
+        "プレイ時間",
+    "time.allDevices":
+        "ログインしたすべての端末で集計。",
+    "time.thisDevice":
+        "この端末のみ集計。ログインで全端末を合算。",
+    "time.today":
+        "今日",
+    "time.week":
+        "過去7日間",
+    "time.minutes":
+        "{n}分",
+    "time.none":
+        "今日はまだ遊んでいません。",
+    "time.minorRule":
+        "18歳未満のアカウント：1ゲーム60分・1日180分まで（政令147号）。",
+    "age.title":
+        "生まれた年は？",
+    "age.why":
+        "18歳未満のプレイ時間ルールを適用するため、Game9Kは生まれ年が必要です。日月は聞かず、誰にも表示しません。",
+    "age.yearLabel":
+        "生まれ年",
+    "age.pick":
+        "年を選択",
+    "age.minorNote":
+        "1ゲーム60分・1日180分の制限がかかり、プロフィールは非公開になります。",
+    "age.confirm":
+        "確認",
+    "age.changeRule":
+        "生まれ年は「プレイ時間」ページで30日に1回変更できます。",
+    "age.adminRule":
+        "18歳以上への変更には管理者の承認が必要です。",
+    "age.failed":
+        "保存できませんでした。もう一度お試しください。",
+    "age.save":
+        "保存",
+    "age.saved":
+        "保存しました。",
+    "age.pendingAdmin":
+        "申請を送りました。管理者が確認します。",
+    "age.pendingYear":
+        "承認待ち：{year}年",
+    "age.tooSoon":
+        "最近変更しました。{date}から再度変更できます。",
 };
 
 const ko: Catalogue = {
@@ -21939,6 +22619,74 @@ const ko: Catalogue = {
         "다른 방법",
     "signIn.guestNote":
         "이 기기에서 플레이한 기록이 계정으로 옮겨집니다.",
+    "time.warnGame":
+        "오늘 이 게임은 {minutes}분 남았어요",
+    "time.warnDay":
+        "오늘은 {minutes}분 남았어요",
+    "time.ok":
+        "알겠어요",
+    "time.hitTitle":
+        "오늘은 여기까지",
+    "time.hitGame":
+        "오늘 이 게임을 60분 했어요. 내일 만나요!",
+    "time.hitDay":
+        "오늘 Game9K에서 180분 했어요. 내일 만나요!",
+    "time.ageTitle":
+        "이 게임은 18세 이상용이에요",
+    "time.ageBlocked":
+        "홈에서 다른 게임을 해 보세요.",
+    "time.seeToday":
+        "플레이 시간 보기",
+    "time.breakTitle":
+        "잠깐 쉬어 갈까요?",
+    "time.breakText":
+        "60분 연속으로 했어요. 일어나서 물 마시고 눈을 쉬게 한 뒤 돌아오세요.",
+    "time.breakContinue":
+        "계속하기",
+    "time.title":
+        "플레이 시간",
+    "time.allDevices":
+        "로그인한 모든 기기를 합산해요.",
+    "time.thisDevice":
+        "이 기기만 집계해요. 로그인하면 모든 기기를 합쳐요.",
+    "time.today":
+        "오늘",
+    "time.week":
+        "지난 7일",
+    "time.minutes":
+        "{n}분",
+    "time.none":
+        "오늘은 아직 플레이하지 않았어요.",
+    "time.minorRule":
+        "18세 미만 계정: 게임당 60분, 하루 180분까지(시행령 147호).",
+    "age.title":
+        "몇 년생인가요?",
+    "age.why":
+        "18세 미만 플레이 시간 규정을 적용하려면 출생 연도가 필요해요. 날짜와 월은 묻지 않으며 누구에게도 보여주지 않아요.",
+    "age.yearLabel":
+        "출생 연도",
+    "age.pick":
+        "연도 선택",
+    "age.minorNote":
+        "게임당 60분, 하루 180분 제한이 적용되고 프로필은 비공개로 유지돼요.",
+    "age.confirm":
+        "확인",
+    "age.changeRule":
+        "출생 연도는 플레이 시간 페이지에서 30일에 한 번 바꿀 수 있어요.",
+    "age.adminRule":
+        "18세 이상으로 바꾸려면 관리자 승인이 필요해요.",
+    "age.failed":
+        "저장하지 못했어요. 다시 시도해 주세요.",
+    "age.save":
+        "저장",
+    "age.saved":
+        "저장했어요.",
+    "age.pendingAdmin":
+        "요청을 보냈어요. 관리자가 곧 확인해요.",
+    "age.pendingYear":
+        "승인 대기 중: {year}년",
+    "age.tooSoon":
+        "최근에 바꿨어요. {date}부터 다시 바꿀 수 있어요.",
 };
 
 const it: Catalogue = {
@@ -23928,6 +24676,74 @@ const it: Catalogue = {
         "Altri metodi",
     "signIn.guestNote":
         "I progressi su questo dispositivo passeranno al tuo account.",
+    "time.warnGame":
+        "Restano {minutes} min per questo gioco oggi",
+    "time.warnDay":
+        "Restano {minutes} min per oggi",
+    "time.ok":
+        "Ho capito",
+    "time.hitTitle":
+        "Per oggi basta così",
+    "time.hitGame":
+        "Oggi hai giocato 60 minuti a questo gioco. A domani!",
+    "time.hitDay":
+        "Oggi hai giocato 180 minuti su Game9K. A domani!",
+    "time.ageTitle":
+        "Questo gioco è per maggiori di 18 anni",
+    "time.ageBlocked":
+        "Prova un altro gioco dalla home.",
+    "time.seeToday":
+        "Vedi tempo di gioco",
+    "time.breakTitle":
+        "Una piccola pausa?",
+    "time.breakText":
+        "Hai giocato 60 minuti di fila. Alzati, bevi acqua, riposa gli occhi e torna.",
+    "time.breakContinue":
+        "Continua",
+    "time.title":
+        "Tempo di gioco",
+    "time.allDevices":
+        "Conteggiato su tutti i dispositivi con accesso.",
+    "time.thisDevice":
+        "Conteggiato su questo dispositivo. Accedi per unirli tutti.",
+    "time.today":
+        "Oggi",
+    "time.week":
+        "Ultimi 7 giorni",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Oggi non hai ancora giocato.",
+    "time.minorRule":
+        "Account under 18: massimo 60 min per gioco e 180 min al giorno (Decreto 147).",
+    "age.title":
+        "In che anno sei nato/a?",
+    "age.why":
+        "Game9K ha bisogno dell'anno di nascita per applicare le regole sul tempo di gioco per i minori di 18 anni. Non chiediamo giorno e mese e non lo mostriamo a nessuno.",
+    "age.yearLabel":
+        "Anno di nascita",
+    "age.pick":
+        "Scegli l'anno",
+    "age.minorNote":
+        "Il tuo account avrà un limite di 60 min per gioco e 180 min al giorno, e il profilo resterà privato.",
+    "age.confirm":
+        "Conferma",
+    "age.changeRule":
+        "Puoi cambiare l'anno di nascita una volta ogni 30 giorni in Tempo di gioco.",
+    "age.adminRule":
+        "Passare a più di 18 anni richiede l'approvazione di un amministratore.",
+    "age.failed":
+        "Impossibile salvare. Riprova.",
+    "age.save":
+        "Salva",
+    "age.saved":
+        "Salvato.",
+    "age.pendingAdmin":
+        "Richiesta inviata. Un amministratore la esaminerà presto.",
+    "age.pendingYear":
+        "In attesa di approvazione: {year}.",
+    "age.tooSoon":
+        "L'hai cambiato di recente. Potrai cambiarlo dal {date}.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

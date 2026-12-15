@@ -1,0 +1,99 @@
+/**
+ * D3 · Server view of play time and age (no auth imports; callers resolve the writer).
+ *
+ * An account's devices all write as its primary player, but older LINKED
+ * players can still hold rows, so time is summed over every player of the
+ * account. A guest is only ever its own player.
+ */
+
+import { prisma } from '@/src/lib/prisma';
+import { vnDay } from '@/src/lib/player/ids';
+import { isMinor, type AgeInfo } from '@/src/lib/player/age';
+import type { Writer } from '@/src/lib/player/server';
+
+const asDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
+
+async function playerIds(writer: Writer): Promise<string[]> {
+    if (writer.kind === 'guest') return [writer.playerId];
+    const rows = await prisma.player.findMany({ where: { userId: writer.userId }, select: { id: true } });
+    const ids = rows.map((r) => r.id);
+    return ids.includes(writer.playerId) ? ids : [writer.playerId, ...ids];
+}
+
+/** Age and today's total for GET /api/player/me. Guests: no age, own time. */
+export async function ageInfo(writer: Writer): Promise<AgeInfo> {
+    const ids = await playerIds(writer);
+    const [user, day] = await Promise.all([
+        writer.kind === 'account'
+            ? prisma.user.findUnique({ where: { id: writer.userId }, select: { birthYear: true } })
+            : Promise.resolve(null),
+        prisma.playerDay.aggregate({ where: { playerId: { in: ids }, day: asDate(vnDay()) }, _sum: { playMs: true } }),
+    ]);
+    const birthYear = user?.birthYear ?? null;
+    return {
+        birthYear,
+        minor: isMinor(birthYear),
+        needsBirthYear: writer.kind === 'account' && birthYear == null,
+        dayMs: Number(day._sum.playMs ?? 0),
+    };
+}
+
+export interface TimeReport extends AgeInfo {
+    today: { day: string; games: { gameSlug: string; ms: number }[] };
+    /** Oldest first, `days` entries ending today; days without play are 0. */
+    history: { day: string; ms: number }[];
+    /** Today's time in `game`, when asked. */
+    gameMs: number | null;
+    pendingBirthYear: number | null;
+    /** The asked game is rated 18+ and this account is a minor. */
+    blockedByAge: boolean;
+}
+
+export async function timeReport(writer: Writer, opts: { game?: string | null; days?: number } = {}): Promise<TimeReport> {
+    const days = Math.min(Math.max(opts.days ?? 7, 1), 30);
+    const ids = await playerIds(writer);
+    const today = vnDay();
+    const from = vnDay(new Date(Date.now() - (days - 1) * 86_400_000));
+    const [user, perGame, perDay] = await Promise.all([
+        writer.kind === 'account'
+            ? prisma.user.findUnique({ where: { id: writer.userId }, select: { birthYear: true, birthYearRequested: true } })
+            : Promise.resolve(null),
+        prisma.playerGameDay.groupBy({
+            by: ['gameSlug'],
+            where: { playerId: { in: ids }, day: asDate(today) },
+            _sum: { playMs: true },
+        }),
+        prisma.playerDay.groupBy({
+            by: ['day'],
+            where: { playerId: { in: ids }, day: { gte: asDate(from), lte: asDate(today) } },
+            _sum: { playMs: true },
+        }),
+    ]);
+    const byDay = new Map(perDay.map((r) => [r.day.toISOString().slice(0, 10), Number(r._sum.playMs ?? 0)]));
+    const history: TimeReport['history'] = [];
+    for (let i = days - 1; i >= 0; i--) {
+        const d = vnDay(new Date(Date.now() - i * 86_400_000));
+        history.push({ day: d, ms: byDay.get(d) ?? 0 });
+    }
+    const games = perGame
+        .map((r) => ({ gameSlug: r.gameSlug, ms: Number(r._sum.playMs ?? 0) }))
+        .filter((g) => g.ms > 0)
+        .sort((a, b) => b.ms - a.ms);
+    const birthYear = user?.birthYear ?? null;
+    const minor = isMinor(birthYear);
+    const rating =
+        minor && opts.game
+            ? (await prisma.gameCuration.findUnique({ where: { gameSlug: opts.game }, select: { ageRating: true } }))?.ageRating
+            : null;
+    return {
+        birthYear,
+        minor,
+        needsBirthYear: writer.kind === 'account' && birthYear == null,
+        dayMs: byDay.get(today) ?? 0,
+        today: { day: today, games },
+        history,
+        gameMs: opts.game ? (games.find((g) => g.gameSlug === opts.game)?.ms ?? 0) : null,
+        pendingBirthYear: user?.birthYearRequested ?? null,
+        blockedByAge: rating === '18+',
+    };
+}

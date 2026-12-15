@@ -39,6 +39,13 @@ export interface PlaySession {
     dismissSavePrompt: () => Promise<void>;
     acceptSavePrompt: () => void;
     track: (name: string, props?: Record<string, string | number | boolean | null>) => void;
+    /** D3: play time counted on this screen so far (ms). */
+    playedMs: () => number;
+    /** D3: current continuous stretch (ms) and a way to restart it. */
+    continuousMs: () => number;
+    resetContinuous: () => void;
+    /** D3: stop (true) or resume counting, e.g. behind the break screen. */
+    halt: (on: boolean) => void;
 }
 
 function pageActive(): boolean {
@@ -54,6 +61,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     const sdkSeen = useRef(false);
     const newGameBonus = useRef(false);
     const resultOpen = useRef(false);
+    const halted = useRef(false);
     const [manualRoundAvailable, setManual] = useState(false);
     const [result, setResult] = useState<RoundResult | null>(null);
     const [savePrompt, setSavePrompt] = useState(false);
@@ -82,7 +90,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         sdkSeen.current = false;
         setManual(false);
         const timer = window.setInterval(() => {
-            const active = pageActive() && !resultOpen.current;
+            const active = pageActive() && !resultOpen.current && !halted.current;
             if (c.sample(Date.now(), active)) writePlayTime(0);
             if (!sdkSeen.current && !resultOpen.current && c.msSinceRound >= MANUAL_ROUND_AFTER_MS) setManual(true);
         }, PLAY_SAMPLE_MS);
@@ -218,6 +226,13 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         track('save_prompt_accept', { trigger: savePromptTrigger });
     }, [track, savePromptTrigger]);
 
+    const playedMs = useCallback(() => clock.current.totalMs, []);
+    const continuousMs = useCallback(() => clock.current.continuousMs, []);
+    const resetContinuous = useCallback(() => clock.current.resetContinuous(), []);
+    const halt = useCallback((on: boolean) => {
+        halted.current = on;
+    }, []);
+
     return {
         manualRoundAvailable,
         result,
@@ -229,5 +244,9 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         dismissSavePrompt,
         acceptSavePrompt,
         track,
+        playedMs,
+        continuousMs,
+        resetContinuous,
+        halt,
     };
 }

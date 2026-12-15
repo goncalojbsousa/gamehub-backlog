@@ -10,6 +10,7 @@ import { PlayerProvider } from "@/src/context/playerContext";
 import BannedUserMessage from "@/src/components/banned-user-message";
 import { SignInSavedToast } from "@/src/components/sign-in-saved-toast";
 import { DailyReminder } from "@/src/components/daily/daily-reminder";
+import { BirthYearSheet } from "@/src/components/age/birth-year-sheet";
 import LocaleCookieSync from "@/src/components/locale-cookie-sync";
 import { locales } from "@/src/constants/locales";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
@@ -104,6 +105,7 @@ export default async function RootLayout({
                   <BannedUserMessage />
                   <SignInSavedToast />
                   <DailyReminder />
+                  <BirthYearSheet />
                   {children}
                 </PlayerProvider>
               </GameStatusProvider>

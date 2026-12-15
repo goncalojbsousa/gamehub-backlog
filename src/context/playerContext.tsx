@@ -44,8 +44,8 @@ const PlayerContext = createContext<PlayerApi | null>(null);
 
 /** Sync answers carry no badge stats: keep the last ones /me sent. */
 function keepStats(prev: ProgressSnapshot | null, next: ProgressSnapshot): ProgressSnapshot {
-    if (next.stats || !prev?.stats || prev.playerId !== next.playerId) return next;
-    return { ...next, stats: prev.stats };
+    if (!prev || prev.playerId !== next.playerId) return next;
+    return { ...next, stats: next.stats ?? prev.stats, age: next.age ?? prev.age };
 }
 
 export function PlayerProvider({ children }: { children: ReactNode }) {

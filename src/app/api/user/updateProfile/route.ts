@@ -1,6 +1,7 @@
 'use server'
 
 import { NextResponse } from 'next/server';
+import { isMinor } from '@/src/lib/player/age';
 import { prisma } from '@/src/lib/prisma';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
@@ -127,6 +128,14 @@ export async function POST(request: Request) {
     }
     if (validatedInput.areReviewsPublic !== undefined) {
       updateData.areReviewsPublic = validatedInput.areReviewsPublic;
+    }
+    // D3: an under-18 account's profile and reviews always stay private.
+    if (updateData.isProfilePublic || updateData.areReviewsPublic) {
+      const owner = await prisma.user.findUnique({ where: { id: userId }, select: { birthYear: true } });
+      if (isMinor(owner?.birthYear)) {
+        updateData.isProfilePublic = false;
+        updateData.areReviewsPublic = false;
+      }
     }
 
     const updatedUser = await prisma.user.update({

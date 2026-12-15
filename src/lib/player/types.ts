@@ -1,3 +1,4 @@
+import type { AgeInfo } from './age';
 /**
  * Shapes shared by the device store, the outbox and the /api/player routes.
  * Spec: docs/nghiep-vu/01-kien-truc-du-lieu.md §3–4.
@@ -95,4 +96,6 @@ export interface ProgressSnapshot {
     today: { day: string; rounds: number; playMs: number; challengeDone: boolean };
     /** Badge inputs (B4); sent by GET /api/player/me. */
     stats?: { gamesPlayed: number; personalBests: number; qualifiedReferrals: number };
+    /** D3: birth year, minor flag and today's time on every device; sent by GET /api/player/me. */
+    age?: AgeInfo;
 }
