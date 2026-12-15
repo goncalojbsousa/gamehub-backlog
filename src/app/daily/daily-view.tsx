@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { DailyCard } from '@/src/components/daily/daily-card';
 import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { useLanguage } from '@/src/context/languageContext';
+import { ReminderSwitch } from '@/src/components/daily/reminder-switch';
 
 export function DailyView() {
     const { t } = useLanguage();
@@ -19,6 +20,7 @@ export function DailyView() {
             <div className="mt-6">
                 <ProgressPanel />
             </div>
+            <ReminderSwitch className="mt-6" />
             <p className="mt-4 text-sm">
                 <Link href="/gamification#badges" className="text-color_accent hover:underline">
                     {t('nav.gamification')}

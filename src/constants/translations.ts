@@ -2339,6 +2339,12 @@ const vi = {
         "trọng số {w}%",
     "quality.close":
         "Đóng",
+    "reminder.label":
+        "Nhắc thử thách hằng ngày",
+    "reminder.help":
+        "Từ 19:00, nếu hôm nay bạn chưa chơi, một dòng nhắc nhỏ hiện trong app. Không email, không thông báo đẩy. Lưu trên thiết bị này.",
+    "reminder.off":
+        "Tắt nhắc",
 };
 
 const en: Catalogue = {
@@ -4618,6 +4624,12 @@ const en: Catalogue = {
         "weight {w}%",
     "quality.close":
         "Close",
+    "reminder.label":
+        "Daily challenge reminder",
+    "reminder.help":
+        "From 7 pm, if you haven't played today, a small note shows in the app. No email, no push. Saved on this device.",
+    "reminder.off":
+        "Turn off",
 };
 
 const zh: Catalogue = {
@@ -6897,6 +6909,12 @@ const zh: Catalogue = {
         "权重 {w}%",
     "quality.close":
         "关闭",
+    "reminder.label":
+        "每日挑战提醒",
+    "reminder.help":
+        "晚上 7 点后若今天还没玩，应用内会出现一条小提示。不发邮件、不推送。保存在本设备。",
+    "reminder.off":
+        "关闭提醒",
 };
 
 const es: Catalogue = {
@@ -9176,6 +9194,12 @@ const es: Catalogue = {
         "peso {w}%",
     "quality.close":
         "Cerrar",
+    "reminder.label":
+        "Recordatorio del reto diario",
+    "reminder.help":
+        "Desde las 19:00, si hoy no has jugado, aparece un aviso discreto en la app. Sin email ni notificaciones. Se guarda en este dispositivo.",
+    "reminder.off":
+        "Desactivar",
 };
 
 const hi: Catalogue = {
@@ -11454,6 +11478,12 @@ const hi: Catalogue = {
     "quality.weight":
         "भार {w}%",
     "quality.close":
+        "बंद करें",
+    "reminder.label":
+        "दैनिक चुनौती रिमाइंडर",
+    "reminder.help":
+        "शाम 7 बजे के बाद, अगर आज नहीं खेला, तो ऐप में एक छोटा संदेश दिखता है। कोई ईमेल या पुश नहीं। इस डिवाइस पर सहेजा गया।",
+    "reminder.off":
         "बंद करें",
 };
 
@@ -13734,6 +13764,12 @@ const ar: Catalogue = {
         "الوزن {w}%",
     "quality.close":
         "إغلاق",
+    "reminder.label":
+        "تذكير التحدي اليومي",
+    "reminder.help":
+        "من الساعة 7 مساءً، إن لم تلعب اليوم تظهر ملاحظة صغيرة في التطبيق. بلا بريد ولا إشعارات. يُحفظ على هذا الجهاز.",
+    "reminder.off":
+        "إيقاف",
 };
 
 const fr: Catalogue = {
@@ -16013,6 +16049,12 @@ const fr: Catalogue = {
         "poids {w} %",
     "quality.close":
         "Fermer",
+    "reminder.label":
+        "Rappel du défi du jour",
+    "reminder.help":
+        "Dès 19 h, si vous n'avez pas joué aujourd'hui, un petit rappel s'affiche dans l'app. Ni e-mail ni notification. Enregistré sur cet appareil.",
+    "reminder.off":
+        "Désactiver",
 };
 
 const pt: Catalogue = {
@@ -18292,6 +18334,12 @@ const pt: Catalogue = {
         "peso {w}%",
     "quality.close":
         "Fechar",
+    "reminder.label":
+        "Lembrete do desafio diário",
+    "reminder.help":
+        "A partir das 19h, se você não jogou hoje, um aviso discreto aparece no app. Sem e-mail nem push. Salvo neste dispositivo.",
+    "reminder.off":
+        "Desativar",
 };
 
 const ru: Catalogue = {
@@ -20571,6 +20619,12 @@ const ru: Catalogue = {
         "вес {w}%",
     "quality.close":
         "Закрыть",
+    "reminder.label":
+        "Напоминание о задании дня",
+    "reminder.help":
+        "С 19:00, если вы сегодня не играли, в приложении появится короткая подсказка. Без писем и пушей. Хранится на этом устройстве.",
+    "reminder.off":
+        "Отключить",
 };
 
 const ja: Catalogue = {
@@ -22850,6 +22904,12 @@ const ja: Catalogue = {
         "比重 {w}%",
     "quality.close":
         "閉じる",
+    "reminder.label":
+        "デイリーチャレンジのリマインダー",
+    "reminder.help":
+        "19時以降、今日まだ遊んでいなければアプリ内に小さな案内が出ます。メールやプッシュ通知はなし。この端末に保存されます。",
+    "reminder.off":
+        "オフにする",
 };
 
 const ko: Catalogue = {
@@ -25129,6 +25189,12 @@ const ko: Catalogue = {
         "가중치 {w}%",
     "quality.close":
         "닫기",
+    "reminder.label":
+        "일일 챌린지 알림",
+    "reminder.help":
+        "오후 7시부터 오늘 아직 플레이하지 않았다면 앱 안에 작은 알림이 떠요. 이메일·푸시 없음. 이 기기에 저장돼요.",
+    "reminder.off":
+        "끄기",
 };
 
 const it: Catalogue = {
@@ -27408,6 +27474,12 @@ const it: Catalogue = {
         "peso {w}%",
     "quality.close":
         "Chiudi",
+    "reminder.label":
+        "Promemoria sfida del giorno",
+    "reminder.help":
+        "Dalle 19, se oggi non hai giocato, compare un piccolo avviso nell'app. Niente email né notifiche push. Salvato su questo dispositivo.",
+    "reminder.off":
+        "Disattiva",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

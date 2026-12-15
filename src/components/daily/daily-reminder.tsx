@@ -3,7 +3,8 @@
 /**
  * B3 · In-app reminder: from 19:00 Vietnam time, a player who has not played
  * today sees one quiet banner. No email, no push (phase 2). "Ẩn" hides it for
- * the rest of the day; meta `reminderDisabled` (D4 settings) turns it off.
+ * the rest of the day; meta `reminderDisabled` turns it off: "Tắt nhắc" here
+ * or the switch in /daily and /user/settings (D4).
  */
 
 import Link from 'next/link';
@@ -68,6 +69,12 @@ export function DailyReminder() {
         void player?.record({ kind: 'track', name: 'reminder_dismiss', props: { streak: progress.currentStreak } });
     };
 
+    const turnOff = () => {
+        setHidden(true);
+        void import('@/src/components/daily/reminder-switch').then(({ setReminderDisabled }) => setReminderDisabled(true)).catch(() => undefined);
+        void player?.record({ kind: 'track', name: 'reminder_off', props: { streak: progress.currentStreak } });
+    };
+
     return (
         <div
             role="status"
@@ -86,6 +93,9 @@ export function DailyReminder() {
                 </Link>
                 <button type="button" onClick={dismiss} className="rounded-md px-2 py-1.5 text-sm text-color_text_sec hover:bg-color_hover">
                     {t('daily.dismiss')}
+                </button>
+                <button type="button" onClick={turnOff} className="rounded-md px-2 py-1.5 text-sm text-color_text_sec hover:bg-color_hover">
+                    {t('reminder.off')}
                 </button>
             </div>
         </div>
