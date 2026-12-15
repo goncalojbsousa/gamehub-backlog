@@ -23,9 +23,10 @@ Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`; PR #76 đã g
 | D4 | Tắt nhắc thử thách bằng một chạm (banner, `/daily`, cài đặt) | `139a301` |
 | B1 | Ghim tối đa 3 kỷ lục; hồ sơ công khai hiện cấp độ, chuỗi dài nhất, số game, kỷ lục ghim | `6f6c737` |
 | A2 (gỡ) | Gỡ hẳn 43 game bài và cá cược | `5b33685` |
-| A2 (kho) | Nhập 1519 game mới đã lọc chất lượng, vào kệ “Mới lên kệ”; `/play` tải dần qua `/api/arcade` | (commit này) |
+| A2 (kho) | Nhập 1519 game mới đã lọc chất lượng, vào kệ “Mới lên kệ”; `/play` tải dần qua `/api/arcade` | `b98de2b` |
+| C5 | Sự kiện Giáng Sinh 2026 (18–31/12): lịch 14 thử thách, điểm sự kiện, bảng nhóm bạn, huy hiệu, banner trang chủ | (commit này) |
 
-Cả 32 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum.
+Cả 33 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum. `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
 
 ## Quyết định đã tự đưa ra (có thể đổi)
 
@@ -44,4 +45,5 @@ Cả 32 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp
 
 ## Chưa làm
 
-- **C5 (Giáng Sinh 2026):** đang làm.
+- **C4** (phòng chơi chung): ngoài phạm vi Giai đoạn 1.
+- **Sự kiện tiếp theo (Tết 2027):** chưa chốt; khung `/events/[slug]` dùng lại được.

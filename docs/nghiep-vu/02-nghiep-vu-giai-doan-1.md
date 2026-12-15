@@ -6,7 +6,7 @@ Ngày: 15/12/2026. Căn cứ:
 - Nghiên cứu: `reports/Game9K tính năng và lan truyền.md`.
 - Kiến trúc dữ liệu: `01-kien-truc-du-lieu.md`.
 
-Phạm vi gồm A1–A8, B1–B6, C1–C3, C5 (có điều kiện), D1 và D3. **Không làm C4** (phòng chơi chung) cho đến khi luật sư trả lời.
+Phạm vi gồm A1–A8, B1–B6, C1–C3, C5 (Giáng Sinh 2026), D1 và D3. **Không làm C4** (phòng chơi chung) cho đến khi luật sư trả lời.
 
 Ký hiệu trạng thái code: **[mới]** là code mới; **[sửa]** là sửa code có sẵn (ghi kèm file); **[giữ]** là không đổi.
 
@@ -368,15 +368,42 @@ Nút “Ghim” trên A4 và trên trang chi tiết game, tối đa 3 game, cầ
 - Rời nhóm thì biến mất khỏi bảng ngay.
 - Chủ nhóm rời thì quyền chủ chuyển cho thành viên vào sớm nhất. Nhóm hết người thì xoá.
 
-### C5 · Sự kiện Tết 2027 `/events/tet-2027` — [mới, có điều kiện]
+### C5 · Sự kiện Giáng Sinh 2026 `/events/giang-sinh-2026` — [mới]
 
-Chỉ làm khi B3 và C3 xong trước 10/1/2027 và luật sư duyệt thể lệ.
+Chủ dự án chốt 15/12/2026: sự kiện đầu tiên là Giáng Sinh 2026, không nhà tài trợ, không giải thưởng (thay cho Tết 2027 trong bản trước).
 
-**Nội dung:** 14 ngày, mỗi ngày một thử thách mang chủ đề Tết, dùng lại `DailyChallenge` với `skill`. Có bảng xếp hạng nhóm bạn và thẻ năm (B5).
+**Thời gian:** 18/12 → 31/12/2026 (14 ngày, giờ Việt Nam). Banner trang chủ hiện từ 7 ngày trước khi bắt đầu đến hết ngày cuối.
 
-**Dữ liệu:** dùng lại `DailyChallenge`, `PlayerDay`, `FriendGroup`. Bảng `Event` riêng chỉ tạo khi có nhà tài trợ (Giai đoạn 2).
+**Nội dung:**
+- Mỗi ngày một thử thách B3 với game Giáng Sinh hoặc mùa đông, nhãn tuổi ALL, xoay vòng kỹ năng. Lịch nằm trong `DailyChallenge` (migration `20261215210000_christmas_2026_challenges`); quản trị đổi game của một ngày như mọi thử thách khác.
 
-**Không có:** giải thưởng tiền mặt, quay số hay hộp quà ngẫu nhiên.
+| Ngày | Game | Mục tiêu |
+|---|---|---|
+| 18/12 | Christmas Connect | 3 lượt |
+| 19/12 | Santa Run | 10 phút |
+| 20/12 | Christmas Match 3 | 3 lượt |
+| 21/12 | Christmas Mysteries | 10 phút |
+| 22/12 | Kids and Snowman Dress Up | 10 phút |
+| 23/12 | Santa Gift Breaker | 3 lượt |
+| 24/12 | Christmas Snow Hidden Object | 10 phút |
+| 25/12 | Christmas Brain Teasers | 3 lượt |
+| 26/12 | Winter Mahjong | 3 lượt |
+| 27/12 | Downhill Christmas Dash | 3 lượt |
+| 28/12 | Christmas Merge | 10 phút |
+| 29/12 | Hex Link Christmas | 3 lượt |
+| 30/12 | Christmas Fishing | 10 phút |
+| 31/12 | Jewel Christmas Mania | 3 lượt |
+
+- **Lịch 14 ô:** ngày đã qua và hôm nay hiện game, dấu ✓ và điểm; ngày chưa tới hiện hộp quà “Chưa mở” (không lộ game trước).
+- **Điểm sự kiện:** +100 khi hoàn thành thử thách của ngày; +10 mỗi lượt chơi trong ngày, tối đa +50/ngày. Tính từ `PlayerDay` (`challengeDoneAt`, `rounds`), không lưu thêm bảng.
+- **Bảng nhóm bạn:** mỗi nhóm C3 một bảng, xếp theo điểm sự kiện. Chỉ thành viên nhóm xem được (cần đăng nhập), không có bảng công khai, nên thành viên dưới 18 tuổi không lộ ra ngoài nhóm. Thành viên tạm dừng chia sẻ chỉ hiện biệt danh.
+- **Huy hiệu “Giáng Sinh 2026”:** hoàn thành thử thách ít nhất 10/14 ngày. Huy hiệu tính lại từ dữ liệu (B4), chỉ hiện trong danh sách huy hiệu từ ngày 18/12.
+
+**API:** `GET /api/events/{slug}` trả lịch, thử thách hôm nay, điểm của người chơi (khách hoặc tài khoản) và bảng nhóm bạn (chỉ tài khoản).
+
+**Không có:** giải thưởng, phí tham gia, cá cược, quay số hay hộp quà ngẫu nhiên. Điểm không đổi được ra thứ gì.
+
+**Nghiệm thu:** banner hiện từ 11/12; trang hiện đúng giai đoạn (sắp bắt đầu, đang diễn ra, đã kết thúc); hoàn thành thử thách ngày → ô lịch có ✓ và +100 điểm trong vài giây; ngày chưa tới không lộ game; bảng nhóm không hiện điểm của người tạm dừng chia sẻ.
 
 ---
 
