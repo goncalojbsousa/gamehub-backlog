@@ -1,19 +1,17 @@
 import HomePage from "@/src/app/home";
 import IgdbShelves from "@/src/components/home/igdb-shelves";
+import { homeShelves } from "@/src/lib/shelves/server";
 
 /**
- * The homepage is deliberately NOT one big awaits-IGDB render.
- *
- * The route returns the shell (hero + the 444-game instant-play shelf, all of
- * which is static) and hands the IGDB shelves over as a streamed node. The
- * `Suspense` boundary is inside `home.tsx`, where the placeholder lives next to
- * the layout it stands in for.
- *
- * This is safe to prerender now: nothing in the shell depends on the session or
- * on IGDB, so a build-time snapshot is the real page rather than the "catalog
- * unavailable" error state that the old `force-dynamic` export was guarding
- * against. The dynamic data streams in per request.
+ * The homepage shell renders from the A1 shelves (one cached database read,
+ * falling back to the bundled catalogue) and streams the IGDB shelf in
+ * behind its own Suspense boundary in `home.tsx`. The page is regenerated
+ * every 10 minutes, the same lifetime as the shelf cache.
  */
-export default function Home() {
-  return <HomePage igdbShelves={<IgdbShelves />} />;
+export const revalidate = 600;
+
+export default async function Home() {
+  // Without a known age (D3) the home leaves out 18+ games.
+  const shelves = await homeShelves("16+");
+  return <HomePage igdbShelves={<IgdbShelves />} shelves={shelves} />;
 }

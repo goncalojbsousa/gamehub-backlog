@@ -56,7 +56,28 @@ export interface PlayComboCategory {
  * densest shelves so the first screen is never sparse. The translation keys live
  * in `translations.ts` under `play.category.*`.
  */
-export const PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [
+/**
+ * Removed for good (owner decision, 15/12/2026): every card game, and the
+ * games elsewhere whose play is built on cards, bluffing for stakes or a
+ * pachinko board. They stay in the JSON only so old history and pins can still
+ * name them; no shelf, search, plan, challenge or category door shows them,
+ * and `/play/[id]` answers "Game đã gỡ". The database marks the same slugs
+ * REMOVED (migration 20261215190000).
+ */
+export const REMOVED_CATEGORIES: ReadonlySet<PlayComboCategoryId> = new Set<PlayComboCategoryId>(['cards']);
+
+export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
+    'c5bmlj8mf', // Liar's Bar: card bluffing with a revolver at stake
+    'neuycpvel', // Merge Royal: playing-card solitaire
+    '3tocfzpb1', // Solitaire Puzzle 2048: playing-card solitaire
+    'ysoirfjty', // Foot Chinko World Cup: pachinko board
+]);
+
+export function isRemovedGame(game: Pick<PlayComboGame, 'id' | 'category'>): boolean {
+    return REMOVED_CATEGORIES.has(game.category) || REMOVED_GAME_IDS.has(game.id);
+}
+
+const ALL_PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [
     { id: 'puzzle', label: 'Puzzle' },
     { id: 'arcade', label: 'Arcade' },
     { id: 'match3', label: 'Match-3' },
@@ -70,8 +91,10 @@ export const PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [
     { id: 'racing', label: 'Racing' },
     { id: 'sports', label: 'Sports' },
     { id: 'stickman', label: 'Stickman' },
-    { id: 'girls', label: 'Girls' },
+    { id: 'girls', label: 'Fashion & Makeup' },
 ];
+
+export const PLAYCOMBO_CATEGORIES: PlayComboCategory[] = ALL_PLAYCOMBO_CATEGORIES.filter((c) => !REMOVED_CATEGORIES.has(c.id));
 
 export const PLAYCOMBO_TRANSLATION_PREFIX = 'play';
 

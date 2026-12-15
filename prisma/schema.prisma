@@ -8,12 +8,14 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 // User authentication roles
 // Defines the permission levels for users in the system
 enum AuthRole {
-  USER  // Standard user with basic permissions
+  USER // Standard user with basic permissions
   ADMIN // Administrator with full system access
 }
+
 // Which catalogue a status/review row belongs to.
 // IGDB rows keep the numeric gameId; PlayCombo rows carry the arcade slug in
 // playComboId. Both live in the same tables on purpose: moderation, reports,
@@ -23,69 +25,81 @@ enum GameSource {
   IGDB
   PLAYCOMBO
 }
+
 // Report status for content reporting workflow
 enum ReportStatus {
-  PENDING   // Newly created report, awaiting review
-  RESOLVED  // Addressed by a moderator/admin
+  PENDING // Newly created report, awaiting review
+  RESOLVED // Addressed by a moderator/admin
   DISMISSED // Considered invalid or not actionable
 }
+
 // User model - Core user entity for authentication and profile management
 // Stores user account information, authentication details, and profile settings
 model User {
-  id            String           @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  name          String?          @db.VarChar(255) // Display name for the user
-  email         String?          @unique @db.VarChar(255) // Unique email address for authentication
-  emailVerified DateTime?        @db.Timestamptz // Timestamp when email was verified
-  image         String?          // Profile image URL
-  role          AuthRole         @default(USER) // User's permission level
-  isBanned      Boolean          @default(false) // Flag to indicate if user is banned
-  createdAt     DateTime         @default(now()) // Account creation timestamp
-  username      String?          @unique @db.VarChar(255) // Unique username for profile URLs
-  bio           String?          @db.Text // User's biography/description
-  isProfilePublic Boolean        @default(true) // Controls profile visibility
-  areReviewsPublic Boolean       @default(true) // Controls whether the user's reviews are public, independent of profile visibility
-  steamId       String?          @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
-  
+  id               String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  name             String?   @db.VarChar(255) // Display name for the user
+  email            String?   @unique @db.VarChar(255) // Unique email address for authentication
+  emailVerified    DateTime? @db.Timestamptz // Timestamp when email was verified
+  image            String? // Profile image URL
+  role             AuthRole  @default(USER) // User's permission level
+  isBanned         Boolean   @default(false) // Flag to indicate if user is banned
+  createdAt        DateTime  @default(now()) // Account creation timestamp
+  username         String?   @unique @db.VarChar(255) // Unique username for profile URLs
+  bio              String?   @db.Text // User's biography/description
+  isProfilePublic  Boolean   @default(true) // Controls profile visibility
+  areReviewsPublic Boolean   @default(true) // Controls whether the user's reviews are public, independent of profile visibility
+  steamId          String?   @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
+  birthYear        Int?      @db.SmallInt // D3: asked once after the first sign-in (Nghị định 147)
+  birthYearSetAt   DateTime? @db.Timestamptz
+  birthYearRequested   Int?      @db.SmallInt // D3: minor → adult change waiting for an admin
+  birthYearRequestedAt DateTime? @db.Timestamptz
+
   // Relationships
-  accounts         Account[]        // OAuth account connections
+  accounts         Account[] // OAuth account connections
   gameStatus       UserGameStatus[] // User's game status tracking
-  reviews          Review[]         // User's game reviews
-  reportsReported  Report[]         @relation("ReportReporter") // Reports this user submitted
-  reportsModerated Report[]         @relation("ReportModerator") // Reports this user moderated
-  reportsAgainst   Report[]         @relation("ReportTargetUser") // Reports where this user is the reported target
-  userLogs         UserLog[]        // User's action logs for audit trail
+  reviews          Review[] // User's game reviews
+  reportsReported  Report[]             @relation("ReportReporter") // Reports this user submitted
+  reportsModerated Report[]             @relation("ReportModerator") // Reports this user moderated
+  reportsAgainst   Report[]             @relation("ReportTargetUser") // Reports where this user is the reported target
+  userLogs         UserLog[] // User's action logs for audit trail
   gamification     GamificationProfile? // XP/HP state (one row per user)
-  xpLedger         XpLedgerEntry[]  // Append-only XP ledger
-  familyProfile    FamilyProfile?   // Family opt-in state
+  xpLedger         XpLedgerEntry[] // Append-only XP ledger
+  familyProfile    FamilyProfile? // Family opt-in state
+  players          Player[] // Phase 1: the account's primary player + guests merged into it
+  curatedGames     GameCuration[]       @relation("GameCurationEditor")
+  dailyChallenges  DailyChallenge[]     @relation("DailyChallengeAuthor")
 }
+
 // Account model - OAuth provider connections
 // Links user accounts to external authentication providers (Google, etc.)
 model Account {
   id                String  @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   userId            String  @db.Uuid // Reference to the user
-  type              String  // OAuth account type
-  provider          String  // OAuth provider name (e.g., "google")
-  providerAccountId String  // Unique ID from the OAuth provider
+  type              String // OAuth account type
+  provider          String // OAuth provider name (e.g., "google")
+  providerAccountId String // Unique ID from the OAuth provider
   refresh_token     String? @db.Text // OAuth refresh token
   access_token      String? @db.Text // OAuth access token
-  expires_at        Int?    // Token expiration timestamp
+  expires_at        Int? // Token expiration timestamp
   token_type        String? // Type of OAuth token
   scope             String? // OAuth scope permissions
   id_token          String? @db.Text // OAuth ID token
   session_state     String? // OAuth session state
-  
+
   // Relationship to user
-  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Ensure unique provider-account combinations
   @@unique([provider, providerAccountId])
+
+  @@index([userId], name: "idx_account_user")
 }
 
 // Verification token model - Email verification tokens
 // Temporary tokens used for email verification during registration
 model VerificationToken {
-  identifier String   // Email or identifier being verified
-  token      String   // Verification token
+  identifier String // Email or identifier being verified
+  token      String // Verification token
   expires    DateTime @db.Timestamptz // Token expiration time
 
   @@id([identifier, token]) // Composite primary key
@@ -106,7 +120,7 @@ model RateLimitRequest {
 // Tracks repeated violations by IP address for progressive rate limiting
 model RateLimitViolation {
   ip         String @id @db.VarChar(45) // Client IP address
-  violations Int    // Number of violations committed
+  violations Int // Number of violations committed
 }
 
 // Rate limiting block list
@@ -119,71 +133,71 @@ model RateLimitBlock {
 // User game status tracking
 // Records user's status for individual games
 model UserGameStatus {
-  id        Int      @id @default(autoincrement())
-  userId    String   @db.Uuid // Reference to the user
-  gameId    Int?     // IGDB game identifier (null for arcade rows)
-  playComboId String? @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
-  source    GameSource @default(IGDB) // Which catalogue the row belongs to
-  status    String   @db.VarChar(20) // Game status (playing, completed, etc.)
-  createdAt DateTime @default(now()) @db.Timestamptz // Status creation time
-  updatedAt DateTime @default(now()) @db.Timestamptz // Last update time
-  
+  id          Int        @id @default(autoincrement())
+  userId      String     @db.Uuid // Reference to the user
+  gameId      Int? // IGDB game identifier (null for arcade rows)
+  playComboId String?    @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
+  source      GameSource @default(IGDB) // Which catalogue the row belongs to
+  status      String     @db.VarChar(20) // Game status (playing, completed, etc.)
+  createdAt   DateTime   @default(now()) @db.Timestamptz // Status creation time
+  updatedAt   DateTime   @default(now()) @db.Timestamptz // Last update time
+
   // Relationship to user
-  user      User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+  // Arcade rows: one status per user per arcade game. Enforced by a partial
+  // unique index created in SQL (see the migration) because Postgres treats
+  // NULLs as distinct, so @@unique cannot cover the nullable slug column.
 
   // Ensure one status per user per game
   @@unique([userId, gameId])
   // Index for efficient queries
   @@index([userId, gameId], name: "idx_user_game_status")
-  // Arcade rows: one status per user per arcade game. Enforced by a partial
-  // unique index created in SQL (see the migration) because Postgres treats
-  // NULLs as distinct, so @@unique cannot cover the nullable slug column.
 }
 
 // Game review model
 // Stores user reviews and ratings for games
 model Review {
-  id          Int      @id @default(autoincrement())
-  userId      String   @db.Uuid // Reference to the user
-  gameId      Int?     // IGDB game identifier (null for arcade rows)
-  playComboId String?  @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
+  id          Int        @id @default(autoincrement())
+  userId      String     @db.Uuid // Reference to the user
+  gameId      Int? // IGDB game identifier (null for arcade rows)
+  playComboId String?    @db.VarChar(64) // PlayCombo arcade slug (null on IGDB rows)
   source      GameSource @default(IGDB) // Which catalogue the review belongs to
-  rating      Int      @db.SmallInt // Rating from 1-5
-  content     String?  @db.Text // Review text content
-  isEdited    Boolean  @default(false) // Flag indicating if review was edited
-  createdAt   DateTime @default(now()) @db.Timestamptz // Review creation time
-  updatedAt   DateTime @updatedAt @db.Timestamptz // Last edit time
-  
+  rating      Int        @db.SmallInt // Rating from 1-5
+  content     String?    @db.Text // Review text content
+  isEdited    Boolean    @default(false) // Flag indicating if review was edited
+  createdAt   DateTime   @default(now()) @db.Timestamptz // Review creation time
+  updatedAt   DateTime   @updatedAt @db.Timestamptz // Last edit time
+
   // Relationship to user
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Arcade reviews: one per user per arcade game, enforced by the same kind of
+  // partial unique index in SQL, for the same NULL-distinct reason.
 
   // Ensure one review per user per game
   @@unique([userId, gameId])
   // Indexes for efficient queries
   @@index([userId, gameId], name: "idx_user_game_review")
   @@index([gameId], name: "idx_game_reviews")
-  // Arcade reviews: one per user per arcade game, enforced by the same kind of
-  // partial unique index in SQL, for the same NULL-distinct reason.
 }
 
 // User action logging
 // Audit trail for user actions performed in the system
 model UserLog {
-  id          String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  action      String   @db.VarChar(100) // Type of user action performed
-  userId      String   @db.Uuid // ID of the user who performed the action
-  userEmail   String?  @db.VarChar(255) // Email of the user for audit purposes
-  targetId    String?  @db.Uuid // ID of the target entity (user, review, etc.)
-  targetType  String?  @db.VarChar(50) // Type of target entity
-  details     String?  @db.Text // Additional details about the action
-  oldValue    String?  @db.Text // Previous value (for updates)
-  newValue    String?  @db.Text // New value (for updates)
-  ipAddress   String?  @db.VarChar(45) // IP address of the user
-  userAgent   String?  @db.Text // User agent string for security tracking
-  timestamp   DateTime @default(now()) @db.Timestamptz // Action timestamp
+  id         String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  action     String   @db.VarChar(100) // Type of user action performed
+  userId     String   @db.Uuid // ID of the user who performed the action
+  userEmail  String?  @db.VarChar(255) // Email of the user for audit purposes
+  targetId   String?  @db.Uuid // ID of the target entity (user, review, etc.)
+  targetType String?  @db.VarChar(50) // Type of target entity
+  details    String?  @db.Text // Additional details about the action
+  oldValue   String?  @db.Text // Previous value (for updates)
+  newValue   String?  @db.Text // New value (for updates)
+  ipAddress  String?  @db.VarChar(45) // IP address of the user
+  userAgent  String?  @db.Text // User agent string for security tracking
+  timestamp  DateTime @default(now()) @db.Timestamptz // Action timestamp
 
   // Relationship to user
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Indexes for efficient audit queries
   @@index([userId], name: "idx_user_log_user_id")
@@ -195,16 +209,16 @@ model UserLog {
 // Admin action logging
 // Audit trail for administrative actions performed in the system
 model AdminLog {
-  id          String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  action      String   @db.VarChar(100) // Type of admin action performed
-  adminId     String   @db.Uuid // ID of the admin who performed the action
-  adminEmail  String   @db.VarChar(255) // Email of the admin for audit purposes
-  targetId    String?  @db.Uuid // ID of the target entity (user, review, etc.)
-  targetType  String?  @db.VarChar(50) // Type of target entity
-  details     String?  @db.Text // Additional details about the action
-  ipAddress   String?  @db.VarChar(45) // IP address of the admin
-  userAgent   String?  @db.Text // User agent string for security tracking
-  timestamp   DateTime @default(now()) @db.Timestamptz // Action timestamp
+  id         String   @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  action     String   @db.VarChar(100) // Type of admin action performed
+  adminId    String   @db.Uuid // ID of the admin who performed the action
+  adminEmail String   @db.VarChar(255) // Email of the admin for audit purposes
+  targetId   String?  @db.Uuid // ID of the target entity (user, review, etc.)
+  targetType String?  @db.VarChar(50) // Type of target entity
+  details    String?  @db.Text // Additional details about the action
+  ipAddress  String?  @db.VarChar(45) // IP address of the admin
+  userAgent  String?  @db.Text // User agent string for security tracking
+  timestamp  DateTime @default(now()) @db.Timestamptz // Action timestamp
 
   // Indexes for efficient audit queries
   @@index([adminId], name: "idx_admin_log_admin_id")
@@ -228,26 +242,26 @@ model ApiToken {
 // Content Report model
 // Stores user reports against inappropriate or abusive content
 model Report {
-  id             Int           @id @default(autoincrement())
-  reporterId     String        @db.Uuid // User who reported
-  targetType     String        @db.VarChar(50) // e.g., 'REVIEW' (extensible)
-  targetId       Int                       // ID of the reported content (e.g., Review.id)
+  id              Int          @id @default(autoincrement())
+  reporterId      String       @db.Uuid // User who reported
+  targetType      String       @db.VarChar(50) // e.g., 'REVIEW' (extensible)
+  targetId        Int // ID of the reported content (e.g., Review.id)
   // Snapshot fields to preserve original content context
-  targetContent  String?      @db.Text     // Snapshot of content at report time
-  targetUrl      String?      @db.VarChar(255) // Optional URL to navigate to the content
-  reason         String        @db.VarChar(500) // Reason provided by reporter
-  status         ReportStatus  @default(PENDING)
-  createdAt      DateTime      @default(now()) @db.Timestamptz
-  resolvedAt     DateTime?     @db.Timestamptz
-  moderatorId    String?       @db.Uuid // Admin/moderator who handled
+  targetContent   String?      @db.Text // Snapshot of content at report time
+  targetUrl       String?      @db.VarChar(255) // Optional URL to navigate to the content
+  reason          String       @db.VarChar(500) // Reason provided by reporter
+  status          ReportStatus @default(PENDING)
+  createdAt       DateTime     @default(now()) @db.Timestamptz
+  resolvedAt      DateTime?    @db.Timestamptz
+  moderatorId     String?      @db.Uuid // Admin/moderator who handled
   resolutionNotes String?      @db.Text
   // The user who authored/owns the reported content (if applicable)
-  reportedUserId String?       @db.Uuid
+  reportedUserId  String?      @db.Uuid
 
   // Relationships
-  reporter       User          @relation("ReportReporter", fields: [reporterId], references: [id])
-  moderator      User?         @relation("ReportModerator", fields: [moderatorId], references: [id])
-  reportedUser   User?         @relation("ReportTargetUser", fields: [reportedUserId], references: [id])
+  reporter     User  @relation("ReportReporter", fields: [reporterId], references: [id])
+  moderator    User? @relation("ReportModerator", fields: [moderatorId], references: [id])
+  reportedUser User? @relation("ReportTargetUser", fields: [reportedUserId], references: [id])
 
   // Prevent duplicate reports by the same user on the same content
   @@unique([reporterId, targetType, targetId])
@@ -255,6 +269,7 @@ model Report {
   @@index([status, createdAt], name: "idx_report_status_created")
   @@index([targetType, targetId], name: "idx_report_target")
   @@index([reportedUserId], name: "idx_report_reported_user")
+  @@index([moderatorId], name: "idx_report_moderator")
 }
 
 // ============================================================================
@@ -283,14 +298,15 @@ model GamificationProfile {
   createdAt     DateTime  @default(now()) @db.Timestamptz
   updatedAt     DateTime  @default(now()) @db.Timestamptz
 
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // Append-only XP ledger. One row per *awarded* event; the unique key is what
 // makes a retry (or a double click) a no-op.
 model XpLedgerEntry {
   id             Int         @id @default(autoincrement())
-  userId         String      @db.Uuid
+  userId         String?     @db.Uuid // Pre-Phase-1 rows and linked players; null for guests
+  playerId       String?     @db.Uuid // Phase 1 owner (see Player)
   eventType      String      @db.VarChar(40) // GAME_STARTED / GAME_COMPLETED / REVIEW_CREATED / THINKING_GAME_PLAYED
   xp             Int
   source         GameSource? // Catalogue of the game the event is about, if any
@@ -300,9 +316,12 @@ model XpLedgerEntry {
   idempotencyKey String      @unique @db.VarChar(200)
   createdAt      DateTime    @default(now()) @db.Timestamptz
 
-  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  player Player? @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt], name: "idx_xp_ledger_user_created")
+  @@index([playerId, createdAt], name: "idx_xp_ledger_player_created")
+  @@index([playerId, eventType, utcDay], name: "idx_xp_ledger_player_event_day")
   @@index([userId, utcDay], name: "idx_xp_ledger_user_day")
   @@index([userId, eventType, utcDay], name: "idx_xp_ledger_user_event_day")
 }
@@ -311,13 +330,13 @@ model XpLedgerEntry {
 // opting out deletes it along with every family link, invite, suggestion and
 // participation row (the sibling repo's prototype decision, carried over).
 model FamilyProfile {
-  userId       String    @id @db.Uuid
-  epoch        Int       @default(1) // Bumped on every opt-in; stale requests cannot write across epochs
-  optedInAt    DateTime  @default(now()) @db.Timestamptz
-  consent      String    @default("v1") @db.VarChar(20) // Consent text version the player agreed to
-  updatedAt    DateTime  @default(now()) @db.Timestamptz
+  userId    String   @id @db.Uuid
+  epoch     Int      @default(1) // Bumped on every opt-in; stale requests cannot write across epochs
+  optedInAt DateTime @default(now()) @db.Timestamptz
+  consent   String   @default("v1") @db.VarChar(20) // Consent text version the player agreed to
+  updatedAt DateTime @default(now()) @db.Timestamptz
 
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 // One player <-> one parent link. Created only by accepting an invite code, and
@@ -331,7 +350,7 @@ model FamilyLink {
   sharePaused    Boolean  @default(false) // Player can pause activity sharing per link
   createdAt      DateTime @default(now()) @db.Timestamptz
 
-  suggestions    FamilySuggestion[]
+  suggestions FamilySuggestion[]
 
   @@unique([playerId, parentId])
   @@index([parentId], name: "idx_family_link_parent")
@@ -341,20 +360,20 @@ model FamilyLink {
 // A one-use bearer code, valid for 24 hours. Only the SHA-256 hash is stored,
 // so the raw code never sits in the database, logs or analytics.
 model FamilyInvite {
-  id          String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  codeHash    String    @unique @db.VarChar(64)
+  id             String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  codeHash       String    @unique @db.VarChar(64)
   // Raw code, kept only while the invite is live (unused, unexpired) so the
   // issuer can re-open the SAME code + QR for the full 24 h instead of being
   // forced to mint a new one on every visit. Cleared implicitly by expiry /
   // usage checks; never logged or placed in URLs.
-  code        String?   @db.VarChar(8)
-  issuedById  String    @db.Uuid
-  issuerRole  String    @db.VarChar(10) // PLAYER | PARENT - the role the issuer will take in the link
-  issuerNickname String @db.VarChar(40)
-  expiresAt   DateTime  @db.Timestamptz
-  usedAt      DateTime? @db.Timestamptz
-  usedById    String?   @db.Uuid
-  createdAt   DateTime  @default(now()) @db.Timestamptz
+  code           String?   @db.VarChar(8)
+  issuedById     String    @db.Uuid
+  issuerRole     String    @db.VarChar(10) // PLAYER | PARENT - the role the issuer will take in the link
+  issuerNickname String    @db.VarChar(40)
+  expiresAt      DateTime  @db.Timestamptz
+  usedAt         DateTime? @db.Timestamptz
+  usedById       String?   @db.Uuid
+  createdAt      DateTime  @default(now()) @db.Timestamptz
 
   @@index([issuedById], name: "idx_family_invite_issuer")
 }
@@ -379,18 +398,18 @@ model FamilyParticipation {
 // player's family links until the player restores it. Parents never see the
 // suppression list itself - only that a suggestion is no longer pending.
 model FamilySuggestion {
-  id          String      @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  linkId      String      @db.Uuid
-  parentId    String      @db.Uuid
-  playerId    String      @db.Uuid
-  source      GameSource  @default(PLAYCOMBO)
+  id          String     @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  linkId      String     @db.Uuid
+  parentId    String     @db.Uuid
+  playerId    String     @db.Uuid
+  source      GameSource @default(PLAYCOMBO)
   gameId      Int?
-  playComboId String?     @db.VarChar(64)
-  tone        String      @default("gentle") @db.VarChar(10) // gentle | direct
-  state       String      @default("PENDING") @db.VarChar(10) // PENDING | DISMISSED
-  createdAt   DateTime    @default(now()) @db.Timestamptz
+  playComboId String?    @db.VarChar(64)
+  tone        String     @default("gentle") @db.VarChar(10) // gentle | direct
+  state       String     @default("PENDING") @db.VarChar(10) // PENDING | DISMISSED
+  createdAt   DateTime   @default(now()) @db.Timestamptz
 
-  link        FamilyLink  @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  link FamilyLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
 
   @@index([playerId, state], name: "idx_family_suggestion_player_state")
   @@index([linkId], name: "idx_family_suggestion_link")
@@ -409,4 +428,305 @@ model FamilyDismissal {
 
   @@unique([playerId, gameId])
   @@index([playerId, playComboId], name: "idx_family_dismissal_player_playcombo")
+}
+
+// ============================================================================
+// Phase 1: anonymous-first player identity and progress
+// ============================================================================
+//
+// Spec: docs/nghiep-vu/01-kien-truc-du-lieu.md. Migration:
+// prisma/migrations/20261215120000_phase1_player_progress (check constraints,
+// partial unique indexes, RLS and the app_private.link_player / merge_player
+// functions live only in SQL, like the partial indexes above).
+//
+// Every row of progress belongs to a Player whose id the DEVICE generated on the
+// first visit (IndexedDB). Signing in links that player to the account, or
+// merges it into the account's primary player.
+
+// GUEST (no user, secretHash set) | LINKED (primary player of a user) |
+// MERGED (guest folded into mergedIntoId). One LINKED row per user.
+model Player {
+  id           String    @id @db.Uuid
+  status       String    @default("GUEST") @db.VarChar(10)
+  userId       String?   @db.Uuid
+  mergedIntoId String?   @db.Uuid
+  secretHash   String?   @db.Char(64) // sha256(device secret) hex; guests only
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  lastSeenAt   DateTime  @default(now()) @db.Timestamptz
+  linkedAt     DateTime? @db.Timestamptz
+  mergedAt     DateTime? @db.Timestamptz
+
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mergedInto Player?  @relation("PlayerMerge", fields: [mergedIntoId], references: [id], onDelete: Cascade)
+  mergedFrom Player[] @relation("PlayerMerge")
+
+  playEvents        PlayEvent[]
+  trackEvents       TrackEvent[]
+  gameStats         PlayerGameStat[]
+  gameDays          PlayerGameDay[]
+  days              PlayerDay[]
+  progress          PlayerProgress?
+  skillSnapshots    PlayerSkillSnapshot[]
+  xpLedger          XpLedgerEntry[]
+  shareLinks        ShareLink[]
+  referral          Referral?
+  challengeAttempts ChallengeAttempt[]
+  ownedGroups       FriendGroup[]
+  groupMemberships  FriendGroupMember[]
+  groupInvites      FriendGroupInvite[]
+
+  @@index([userId], name: "idx_player_user")
+  @@index([mergedIntoId], name: "idx_player_merged_into")
+}
+
+// Curation data per arcade game (A2, A5, B2, E3). gameSlug = playcombo-games.json id.
+model GameCuration {
+  gameSlug       String   @id @db.VarChar(64)
+  shelf          String   @default("TRIAL") @db.VarChar(10) // FEATURED | SHELF | TRIAL | REMOVED | HIDDEN
+  ageRating      String   @default("ALL") @db.VarChar(4) // ALL | 12+ | 16+ | 18+
+  primarySkill   String?  @db.VarChar(10) // MEMORY | LOGIC | REFLEX | LANGUAGE | MATH | CREATIVITY
+  secondarySkill String?  @db.VarChar(10)
+  scoreOrder     String   @default("DESC") @db.VarChar(4) // DESC higher is better · ASC lower is better
+  hasResultSdk   Boolean  @default(false)
+  panelScore     Int?     @db.SmallInt
+  hiddenReason   String?  @db.VarChar(200)
+  updatedAt      DateTime @default(now()) @db.Timestamptz
+  updatedById    String?  @db.Uuid
+
+  updatedBy User? @relation("GameCurationEditor", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([updatedById], name: "idx_game_curation_updated_by")
+}
+
+// Nightly Q score (E3): Q = 0.35E + 0.15D + 0.15S + 0.15T + 0.10P + 0.10M.
+model GameQualitySnapshot {
+  gameSlug       String   @db.VarChar(64)
+  computedOn     DateTime @db.Date
+  q              Int      @db.SmallInt
+  e              Int      @db.SmallInt
+  d              Int      @db.SmallInt
+  s              Int      @db.SmallInt
+  t              Int      @db.SmallInt
+  p              Int      @db.SmallInt
+  m              Int      @db.SmallInt
+  sampleSessions Int
+  createdAt      DateTime @default(now()) @db.Timestamptz
+
+  @@id([gameSlug, computedOn])
+}
+
+// Append-only play events from the device outbox. clientEventId is the idempotency key.
+model PlayEvent {
+  id             BigInt   @id @default(autoincrement())
+  clientEventId  String   @unique @db.Uuid
+  playerId       String   @db.Uuid
+  originPlayerId String   @db.Uuid
+  type           String   @db.VarChar(12) // GAME_LOAD | ROUND_START | ROUND_END | PLAY_TIME
+  gameSlug       String   @db.VarChar(64)
+  score          BigInt?
+  durationMs     Int?
+  day            DateTime @db.Date // Vietnam calendar day
+  occurredAt     DateTime @db.Timestamptz
+  receivedAt     DateTime @default(now()) @db.Timestamptz
+  flags          Int      @default(0) @db.SmallInt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([playerId, occurredAt(sort: Desc)], name: "idx_play_event_player_time")
+  @@index([gameSlug, day], name: "idx_play_event_game_day")
+}
+
+// First-party product analytics (share funnel, prompts, K factor).
+model TrackEvent {
+  id            BigInt   @id @default(autoincrement())
+  clientEventId String   @unique @db.Uuid
+  playerId      String   @db.Uuid
+  name          String   @db.VarChar(40)
+  props         Json     @default("{}")
+  day           DateTime @db.Date
+  occurredAt    DateTime @db.Timestamptz
+  receivedAt    DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([name, day], name: "idx_track_event_name_day")
+  @@index([playerId, occurredAt(sort: Desc)], name: "idx_track_event_player_time")
+}
+
+model PlayerGameStat {
+  playerId      String    @db.Uuid
+  gameSlug      String    @db.VarChar(64)
+  rounds        Int       @default(0)
+  playMs        BigInt    @default(0)
+  bestScore     BigInt?
+  bestScoreAt   DateTime? @db.Timestamptz
+  firstPlayedAt DateTime  @db.Timestamptz
+  lastPlayedAt  DateTime  @db.Timestamptz
+  favorite      Boolean   @default(false)
+  pinned        Boolean   @default(false)
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, gameSlug])
+}
+
+model PlayerGameDay {
+  playerId  String   @db.Uuid
+  gameSlug  String   @db.VarChar(64)
+  day       DateTime @db.Date
+  rounds    Int      @default(0)
+  playMs    BigInt   @default(0)
+  bestScore BigInt?
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day, gameSlug])
+}
+
+model PlayerDay {
+  playerId        String    @db.Uuid
+  day             DateTime  @db.Date
+  rounds          Int       @default(0)
+  playMs          BigInt    @default(0)
+  challengeDoneAt DateTime? @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day])
+}
+
+// Replaces GamificationProfile (HP dropped). Rebuilt by app_private.recompute_progress.
+model PlayerProgress {
+  playerId       String    @id @db.Uuid
+  totalXp        Int       @default(0)
+  currentStreak  Int       @default(0)
+  longestStreak  Int       @default(0)
+  lastActiveDay  DateTime? @db.Date
+  streakStartDay DateTime? @db.Date
+  updatedAt      DateTime  @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+}
+
+model PlayerSkillSnapshot {
+  playerId  String   @db.Uuid
+  skill     String   @db.VarChar(10)
+  weekStart DateTime @db.Date
+  score     Int      @db.SmallInt
+  samples   Int
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, skill, weekStart])
+}
+
+model DailyChallenge {
+  day         DateTime @id @db.Date
+  gameSlug    String   @db.VarChar(64)
+  goal        String   @db.VarChar(12) // SCORE | ROUNDS | PLAY_MINUTES
+  target      BigInt
+  skill       String?  @db.VarChar(10)
+  createdById String?  @db.Uuid
+  createdAt   DateTime @default(now()) @db.Timestamptz
+
+  createdBy User? @relation("DailyChallengeAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([createdById], name: "idx_daily_challenge_created_by")
+}
+
+model ShareLink {
+  code            String    @id @db.VarChar(12)
+  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN
+  creatorPlayerId String    @db.Uuid
+  channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
+  gameSlug        String?   @db.VarChar(64)
+  score           BigInt?
+  openCount       Int       @default(0)
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+  expiresAt       DateTime? @db.Timestamptz
+
+  creator   Player             @relation(fields: [creatorPlayerId], references: [id], onDelete: Cascade)
+  referrals Referral[]
+  attempts  ChallengeAttempt[]
+
+  @@index([creatorPlayerId, createdAt(sort: Desc)], name: "idx_share_link_creator")
+}
+
+model Referral {
+  id              BigInt    @id @default(autoincrement())
+  shareCode       String    @db.VarChar(12)
+  inviteePlayerId String    @unique @db.Uuid
+  status          String    @default("VISITED") @db.VarChar(20)
+  visitedAt       DateTime  @default(now()) @db.Timestamptz
+  firstPlayAt     DateTime? @db.Timestamptz
+  qualifiedAt     DateTime? @db.Timestamptz
+  rewardGrantedAt DateTime? @db.Timestamptz
+
+  shareLink ShareLink @relation(fields: [shareCode], references: [code], onDelete: Cascade)
+  invitee   Player    @relation(fields: [inviteePlayerId], references: [id], onDelete: Cascade)
+
+  @@index([shareCode], name: "idx_referral_share_code")
+  @@index([status, visitedAt], name: "idx_referral_status_visited")
+}
+
+model ChallengeAttempt {
+  shareCode String   @db.VarChar(12)
+  playerId  String   @db.Uuid
+  bestScore BigInt?
+  rounds    Int      @default(0)
+  firstAt   DateTime @default(now()) @db.Timestamptz
+  lastAt    DateTime @default(now()) @db.Timestamptz
+
+  shareLink ShareLink @relation(fields: [shareCode], references: [code], onDelete: Cascade)
+  player    Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([shareCode, playerId])
+  @@index([playerId], name: "idx_challenge_attempt_player")
+}
+
+model FriendGroup {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String   @db.VarChar(40)
+  ownerPlayerId String   @db.Uuid
+  createdAt     DateTime @default(now()) @db.Timestamptz
+
+  owner   Player              @relation(fields: [ownerPlayerId], references: [id], onDelete: Cascade)
+  members FriendGroupMember[]
+  invites FriendGroupInvite[]
+
+  @@index([ownerPlayerId], name: "idx_friend_group_owner")
+}
+
+model FriendGroupMember {
+  groupId     String   @db.Uuid
+  playerId    String   @db.Uuid
+  role        String   @default("MEMBER") @db.VarChar(6) // OWNER | MEMBER
+  nickname    String   @db.VarChar(24)
+  sharePaused Boolean  @default(false)
+  joinedAt    DateTime @default(now()) @db.Timestamptz
+
+  group  FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  player Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, playerId])
+  @@index([playerId], name: "idx_friend_group_member_player")
+}
+
+model FriendGroupInvite {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId          String    @db.Uuid
+  codeHash         String    @unique @db.Char(64)
+  issuedByPlayerId String    @db.Uuid
+  maxUses          Int       @default(49) @db.SmallInt
+  uses             Int       @default(0) @db.SmallInt
+  expiresAt        DateTime  @db.Timestamptz
+  revokedAt        DateTime? @db.Timestamptz
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+
+  group    FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  issuedBy Player      @relation(fields: [issuedByPlayerId], references: [id], onDelete: Cascade)
+
+  @@index([groupId], name: "idx_friend_group_invite_group")
+  @@index([issuedByPlayerId], name: "idx_friend_group_invite_issuer")
 }

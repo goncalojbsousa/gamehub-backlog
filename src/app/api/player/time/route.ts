@@ -1,0 +1,36 @@
+import { NextResponse } from 'next/server';
+import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { resolveWriter } from '@/src/lib/player/server';
+import { timeReport } from '@/src/lib/player/time';
+import { DAY_LIMIT_MS, GAME_LIMIT_MS, WARN_LEFT_MS } from '@/src/lib/player/age';
+
+/**
+ * GET /api/player/time?game=<slug>&days=7 — D3.
+ *
+ * Today's play time per game and the last days' totals, summed over every
+ * device of the account (a guest: this device). The play screen calls it on
+ * open with `game` and blocks when an under-18 account is already over a
+ * limit; `/me/time` shows the same numbers.
+ */
+export async function GET(request: Request) {
+    const writer = await resolveWriter(request, request.headers.get('x-player-id'));
+    if (writer instanceof NextResponse) return writer;
+    const url = new URL(request.url);
+    const game = url.searchParams.get('game');
+    const days = Number(url.searchParams.get('days') ?? 7);
+    if (game !== null && !/^[a-z0-9-]{1,64}$/.test(game)) {
+        return NextResponse.json({ error: 'Bad game', code: 'time.bad_game' }, { status: 400 });
+    }
+    const report = await timeReport(writer, { game, days: Number.isFinite(days) ? days : 7 });
+    return NextResponse.json(
+        {
+            ...report,
+            today: {
+                ...report.today,
+                games: report.today.games.map((g) => ({ ...g, title: getPlayComboGame(g.gameSlug)?.title ?? g.gameSlug })),
+            },
+            limits: { gameMs: GAME_LIMIT_MS, dayMs: DAY_LIMIT_MS, warnMs: WARN_LEFT_MS },
+        },
+        { headers: { 'Cache-Control': 'private, no-store' } }
+    );
+}

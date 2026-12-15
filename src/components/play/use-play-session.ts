@@ -1,0 +1,252 @@
+'use client';
+
+/**
+ * The play screen's session (A3): play time, the postMessage SDK bridge,
+ * GAME_LOAD timing and the end of a round, which opens the result card (A4)
+ * and, for a guest, may arm the save prompt (A8).
+ *
+ * Every event goes through the PlayerProvider into the IndexedDB outbox, so
+ * leaving mid-round loses nothing that was played.
+ */
+
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { getMeta, setMeta, totalRounds } from '@/src/lib/player/record';
+import {
+    MANUAL_ROUND_AFTER_MS,
+    PLAY_MIN_CHUNK_MS,
+    PLAY_SAMPLE_MS,
+    PlayClock,
+    estimateXp,
+    gameOrigin,
+    parseSdkMessage,
+    savePromptDue,
+    type SavePromptState,
+} from '@/src/lib/player/playSession';
+import type { RoundResult } from './result-card';
+
+const SAVE_PROMPT_META = 'savePrompt';
+
+export interface PlaySession {
+    /** Game without SDK: show the small "Round over?" button. */
+    manualRoundAvailable: boolean;
+    result: RoundResult | null;
+    savePrompt: boolean;
+    savePromptTrigger: 'round3' | 'first_best' | null;
+    frameLoaded: (loadMs: number) => void;
+    finishRound: (score: number | null) => Promise<void>;
+    closeResult: () => void;
+    dismissSavePrompt: () => Promise<void>;
+    acceptSavePrompt: () => void;
+    track: (name: string, props?: Record<string, string | number | boolean | null>) => void;
+    /** D3: play time counted on this screen so far (ms). */
+    playedMs: () => number;
+    /** D3: current continuous stretch (ms) and a way to restart it. */
+    continuousMs: () => number;
+    resetContinuous: () => void;
+    /** D3: stop (true) or resume counting, e.g. behind the break screen. */
+    halt: (on: boolean) => void;
+}
+
+function pageActive(): boolean {
+    return typeof document !== 'undefined' && document.visibilityState === 'visible' && document.hasFocus();
+}
+
+export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>): PlaySession {
+    const player = useOptionalPlayer();
+    const record = player?.record;
+    const identityKind = player?.identity?.kind ?? null;
+
+    const clock = useRef(new PlayClock());
+    const sdkSeen = useRef(false);
+    const newGameBonus = useRef(false);
+    const resultOpen = useRef(false);
+    const halted = useRef(false);
+    const [manualRoundAvailable, setManual] = useState(false);
+    const [result, setResult] = useState<RoundResult | null>(null);
+    const [savePrompt, setSavePrompt] = useState(false);
+    const [savePromptTrigger, setTrigger] = useState<'round3' | 'first_best' | null>(null);
+
+    const track = useCallback<PlaySession['track']>(
+        (name, props) => {
+            void record?.({ kind: 'track', name, props });
+        },
+        [record]
+    );
+
+    const writePlayTime = useCallback(
+        (minChunk: number) => {
+            const ms = clock.current.take(minChunk);
+            if (ms > 0) void record?.({ kind: 'play', type: 'PLAY_TIME', gameSlug, durationMs: ms });
+        },
+        [record, gameSlug]
+    );
+
+    // Play time: sampled while visible + focused (a click into the game frame
+    // keeps document.hasFocus() true), never while the result card is open.
+    useEffect(() => {
+        const c = new PlayClock();
+        clock.current = c;
+        sdkSeen.current = false;
+        setManual(false);
+        const timer = window.setInterval(() => {
+            const active = pageActive() && !resultOpen.current && !halted.current;
+            if (c.sample(Date.now(), active)) writePlayTime(0);
+            if (!sdkSeen.current && !resultOpen.current && c.msSinceRound >= MANUAL_ROUND_AFTER_MS) setManual(true);
+        }, PLAY_SAMPLE_MS);
+        c.sample(Date.now(), pageActive());
+
+        const onHide = () => {
+            if (document.visibilityState === 'hidden') {
+                c.sample(Date.now(), true);
+                writePlayTime(PLAY_MIN_CHUNK_MS);
+                c.pause();
+            }
+        };
+        const onPageHide = () => {
+            c.sample(Date.now(), true);
+            writePlayTime(PLAY_MIN_CHUNK_MS);
+            c.pause();
+        };
+        document.addEventListener('visibilitychange', onHide);
+        window.addEventListener('pagehide', onPageHide);
+        return () => {
+            window.clearInterval(timer);
+            document.removeEventListener('visibilitychange', onHide);
+            window.removeEventListener('pagehide', onPageHide);
+            c.sample(Date.now(), pageActive());
+            // Drain everything pending, one ≤ 5-minute chunk at a time.
+            for (let ms = c.take(PLAY_MIN_CHUNK_MS); ms > 0; ms = c.take(PLAY_MIN_CHUNK_MS)) {
+                void record?.({ kind: 'play', type: 'PLAY_TIME', gameSlug, durationMs: ms });
+            }
+        };
+    }, [gameSlug, record, writePlayTime]);
+
+    const finishRound = useCallback<PlaySession['finishRound']>(
+        async (score) => {
+            if (!record || resultOpen.current) return;
+            resultOpen.current = true;
+            setManual(false);
+            clock.current.roundFinished();
+            writePlayTime(PLAY_MIN_CHUNK_MS);
+
+            const r = await record({ kind: 'play', type: 'ROUND_END', gameSlug, ...(score !== null ? { score } : {}) });
+            if (!r) {
+                resultOpen.current = false;
+                return;
+            }
+            const beatPreviousBest = score !== null && r.personalBest && r.previousBest !== null;
+            const xp = estimateXp({
+                roundsToday: r.day?.rounds ?? 1,
+                newGame: newGameBonus.current || Boolean(r.newGame),
+                newGamesToday: r.day?.newGames ?? 1,
+                beatPreviousBest,
+                bestsToday: r.day?.bests ?? 1,
+            });
+            newGameBonus.current = false;
+            setResult({
+                score,
+                best: r.stat?.bestScore ?? null,
+                previousBest: r.previousBest,
+                personalBest: score !== null && r.personalBest,
+                xp,
+            });
+            track('result_card_view', { gameSlug, isBest: beatPreviousBest });
+
+            if (identityKind === 'guest') {
+                try {
+                    const state = (await getMeta<SavePromptState>(SAVE_PROMPT_META)) ?? { shownAt: null, dismissals: 0 };
+                    const rounds = await totalRounds(r.event.playerId);
+                    const now = Date.now();
+                    if (savePromptDue({ isGuest: true, totalRounds: rounds, beatPreviousBest, now }, state)) {
+                        const trigger = beatPreviousBest ? 'first_best' : 'round3';
+                        await setMeta<SavePromptState>(SAVE_PROMPT_META, { ...state, shownAt: now });
+                        setTrigger(trigger);
+                        setSavePrompt(true);
+                        track('save_prompt_view', { trigger });
+                    }
+                } catch {
+                    /* the prompt is optional */
+                }
+            }
+        },
+        [record, gameSlug, identityKind, track, writePlayTime]
+    );
+
+    // SDK bridge: only the game's own origin, only from our frame.
+    useEffect(() => {
+        const origin = gameOrigin(gameUrl);
+        if (!origin) return;
+        const onMessage = (event: MessageEvent) => {
+            const frameWindow = frameRef.current?.contentWindow;
+            if (frameWindow && event.source !== frameWindow) return;
+            const msg = parseSdkMessage(event.data, event.origin, [origin]);
+            if (!msg) return;
+            sdkSeen.current = true;
+            setManual(false);
+            if (msg.type === 'round_start') {
+                void record?.({ kind: 'play', type: 'ROUND_START', gameSlug });
+            } else {
+                void finishRound(msg.score);
+            }
+        };
+        window.addEventListener('message', onMessage);
+        return () => window.removeEventListener('message', onMessage);
+    }, [gameUrl, gameSlug, frameRef, record, finishRound]);
+
+    const frameLoaded = useCallback<PlaySession['frameLoaded']>(
+        (loadMs) => {
+            void record?.({ kind: 'play', type: 'GAME_LOAD', gameSlug, durationMs: Math.min(Math.max(0, Math.round(loadMs)), 3_600_000) }).then(
+                (r) => {
+                    if (r?.newGame) newGameBonus.current = true;
+                }
+            );
+        },
+        [record, gameSlug]
+    );
+
+    const closeResult = useCallback(() => {
+        resultOpen.current = false;
+        setResult(null);
+        setSavePrompt(false);
+    }, []);
+
+    const dismissSavePrompt = useCallback(async () => {
+        setSavePrompt(false);
+        track('save_prompt_dismiss', { trigger: savePromptTrigger });
+        try {
+            const state = (await getMeta<SavePromptState>(SAVE_PROMPT_META)) ?? { shownAt: Date.now(), dismissals: 0 };
+            await setMeta<SavePromptState>(SAVE_PROMPT_META, { ...state, dismissals: state.dismissals + 1 });
+        } catch {
+            /* optional */
+        }
+    }, [track, savePromptTrigger]);
+
+    const acceptSavePrompt = useCallback(() => {
+        track('save_prompt_accept', { trigger: savePromptTrigger });
+    }, [track, savePromptTrigger]);
+
+    const playedMs = useCallback(() => clock.current.totalMs, []);
+    const continuousMs = useCallback(() => clock.current.continuousMs, []);
+    const resetContinuous = useCallback(() => clock.current.resetContinuous(), []);
+    const halt = useCallback((on: boolean) => {
+        halted.current = on;
+    }, []);
+
+    return {
+        manualRoundAvailable,
+        result,
+        savePrompt,
+        savePromptTrigger,
+        frameLoaded,
+        finishRound,
+        closeResult,
+        dismissSavePrompt,
+        acceptSavePrompt,
+        track,
+        playedMs,
+        continuousMs,
+        resetContinuous,
+        halt,
+    };
+}

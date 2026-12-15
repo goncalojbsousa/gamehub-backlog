@@ -1,0 +1,45 @@
+# Tiến độ Giai đoạn 1
+
+Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`, PR #76. Mỗi màn đã có test tự động và được chạy thử trên trình duyệt với dữ liệu mẫu.
+
+## Đã xong
+
+| Màn | Nội dung chính | Commit |
+|---|---|---|
+| Nền dữ liệu | UUID ẩn danh làm khoá chính, IndexedDB + outbox, `register`/`sync`/`link`/`me`, gộp khi đăng nhập | `cdb144d`, `ece2413` |
+| A3/A4/A8 | Đo thời gian chơi, thẻ kết quả, mời lưu tiến trình | `ba774c7` |
+| B4 | Cấp độ, XP, huy hiệu cho mọi người chơi; bỏ HP; gộp `/passport` | `3d6a5f5` |
+| B3 | Thử thách hằng ngày, chuỗi ngày, nhắc lúc 19:00 | `bd4b27b` |
+| A1 | Kệ trang chủ theo nhu cầu, “Chơi tiếp” | `eb317cc` |
+| C1/C2 | Bảng chia sẻ, link `/s` và `/c`, giới thiệu bạn, thách đấu, lịch sử thách đấu | `67db939`, `59a0491` |
+| D1 | Đăng nhập Zalo trước, Google sau, cách khác gom lại | `67f7b7f` |
+| D3 | Năm sinh, giới hạn giờ chơi dưới 18 tuổi trên mọi thiết bị | `33276e4` |
+| C3 | Nhóm bạn thay góc gia đình; dữ liệu gia đình cũ đã chuyển sang nhóm | `4f8e40d`, `e20f736` |
+| A2/A5 | Tạm ẩn 39 game Bài, trang “Game tạm ẩn”, sắp xếp danh mục theo Q | `3054310` |
+| Job đêm | 02:00 giờ Việt Nam: điểm kỹ năng tuần, điểm Q, dọn guest (thứ Hai) | `a293e7d` |
+| B2 | `/me/skills`: 6 kỹ năng, 12 tuần, gợi ý lộ trình và 3 game cho kỹ năng yếu nhất | `39d9fb8` |
+| B5 | `/me/recap`: tổng kết tuần; tổng kết năm 15/12–15/2 với ảnh 1080×1920 để chia sẻ | `38b457c` |
+| A2 (thẻ) | Nhãn Q hoặc “Đang thử” trên thẻ game, bấm mở “Vì sao game này lên kệ” | `a4f745a` |
+| D4 | Tắt nhắc thử thách bằng một chạm (banner, `/daily`, cài đặt) | `139a301` |
+| B1 | Ghim tối đa 3 kỷ lục; hồ sơ công khai hiện cấp độ, chuỗi dài nhất, số game, kỷ lục ghim | `6f6c737` |
+
+Cả 30 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum.
+
+## Quyết định đã tự đưa ra (có thể đổi)
+
+- **Kỹ năng Tính nhẩm:** kho game không có danh mục toán, nên 48 game 2048 được gắn Toán làm kỹ năng phụ (trọng số 0,5). Sửa tay được trong `/playground`.
+- **Điểm kỹ năng:** một game cần ít nhất 5 người chơi trong 28 ngày mới được xếp phân vị; điểm cũ hơn 4 tuần ghi “Chơi thêm để thấy”.
+- **Q phiên bản 1:** D, T, M chưa có nguồn đo, tạm để 50, 80, 50 và ghi rõ “chưa đo” trong sheet.
+- **Ảnh tổng kết năm và link chia sẻ** không có thời gian chơi, không có điểm kỹ năng, chỉ có tên người dùng (không có tên thật), theo D3.
+- **Hồ sơ dưới 18 tuổi:** thành viên cùng nhóm bạn xem được, trừ khi người đó đã tạm dừng chia sẻ trong nhóm.
+- **Bảng dữ liệu gia đình cũ** vẫn nằm trong database (không xoá dữ liệu); chỉ bỏ code và API.
+
+## Việc cần chủ dự án làm
+
+1. **Vercel:** thêm biến môi trường `CRON_SECRET` (chuỗi ngẫu nhiên dài). Thiếu biến này, job đêm luôn từ chối chạy.
+2. **Zalo:** tạo ứng dụng Zalo, rồi điền `AUTH_ZALO_ID` và `AUTH_ZALO_SECRET` trên Vercel. Callback: `https://<tên miền>/api/auth/callback/zalo`.
+3. **Luật sư:** trả lời về game Bài (Nghị định 147). Khi được phép, bỏ `cards` khỏi `ON_HOLD_CATEGORIES` trong `src/data/playcombo.ts` và đổi `shelf` về `SHELF`.
+
+## Chưa làm
+
+- **C5 (Tết):** phụ thuộc ý kiến luật sư.

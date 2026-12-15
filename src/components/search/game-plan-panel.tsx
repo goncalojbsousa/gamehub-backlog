@@ -289,7 +289,7 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note }) => {
                             {t('search.plan.backToPlan')}
                         </button>
                         <Link
-                            href="/passport"
+                            href="/gamification#badges"
                             className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border_detail bg-color_sec px-6 py-3 font-medium text-color_text transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                         >
                             {t('passport.open')}

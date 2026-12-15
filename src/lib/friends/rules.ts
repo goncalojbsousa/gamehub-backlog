@@ -1,0 +1,42 @@
+/**
+ * C3 · Friend groups: pure rules shared by the server and the page.
+ */
+import { createHash, randomInt } from 'node:crypto';
+
+export const MAX_GROUPS_PER_PLAYER = 5;
+export const MAX_MEMBERS = 50;
+export const INVITE_TTL_MS = 24 * 60 * 60_000;
+export const INVITE_MAX_USES = 49;
+export const NAME_MAX = 40;
+export const NICKNAME_MAX = 24;
+
+/** No 0/O/1/I/L: the code is read aloud and typed from a QR caption. */
+const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const INVITE_CODE_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
+
+export function newInviteCode(): string {
+    let out = '';
+    for (let i = 0; i < 8; i++) out += ALPHABET[randomInt(ALPHABET.length)];
+    return out;
+}
+
+/** Typed codes: upper-case, drop spaces and dashes. */
+export function normaliseCode(input: string): string {
+    return input.toUpperCase().replace(/[\s-]/g, '');
+}
+
+export function hashInviteCode(code: string): string {
+    return createHash('sha256').update(`g9k-friend:${normaliseCode(code)}`).digest('hex');
+}
+
+/** Monday 00:00 Vietnam time of the week containing `now`, as a UTC instant. */
+export function vnWeekStart(now: Date = new Date()): Date {
+    const shifted = new Date(now.getTime() + 7 * 3_600_000);
+    const dow = (shifted.getUTCDay() + 6) % 7; // Monday = 0
+    const monday = Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(), shifted.getUTCDate() - dow);
+    return new Date(monday - 7 * 3_600_000);
+}
+
+export function cleanText(value: string, max: number): string {
+    return value.replace(/\s+/g, ' ').trim().slice(0, max);
+}

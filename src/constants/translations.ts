@@ -1586,7 +1586,7 @@ const vi = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Bạn gái",
+        "Thời trang & trang điểm",
     "play.showLess":
         "Thu gọn",
     "play.browseAll":
@@ -1610,15 +1610,15 @@ const vi = {
     "play.recentCount":
         "Đã chơi {count} game",
     "nav.gamification":
-        "XP/HP & Gia đình",
+        "Cấp độ & huy hiệu",
     "gamif.title":
         "Hành trình chơi game của bạn",
     "gamif.subtitle":
-        "XP cho việc bắt đầu và hoàn thành, HP để nghỉ ngơi hợp lý — không trừ vì thời gian chơi.",
+        "XP cho mỗi lượt chơi, game mới, kỷ lục và thử thách ngày. Chỉ so với chính bạn.",
     "gamif.signInTitle":
-        "Đăng nhập để xem XP/HP của bạn",
+        "Đăng nhập để dùng Góc gia đình",
     "gamif.signInText":
-        "XP và HP được tính trên máy chủ từ các sự kiện đã được kiểm chứng: bắt đầu chơi, hoàn thành, đánh giá và chơi game tư duy.",
+        "XP, chuỗi ngày và huy hiệu ở trên đã lưu trên máy này. Đăng nhập để giữ khi đổi máy và để xem lịch sử XP.",
     "gamif.hud.level":
         "Cấp độ",
     "gamif.hud.xp":
@@ -1785,6 +1785,594 @@ const vi = {
         "Bạn chưa cần bật góc gia đình để mời: phụ huynh không chia sẻ dữ liệu, chỉ người chơi mới cần bật trước khi nhận lời mời.",
     "home.aboutLink":
         "Tìm hiểu thêm về Game9K →",
+    "play.slowTitle":
+        "Tải chậm, thử game nhẹ hơn?",
+    "play.roundDoneAsk":
+        "Xong lượt?",
+    "result.title":
+        "Kết thúc lượt",
+    "result.score":
+        "Điểm lượt này",
+    "result.best":
+        "Kỷ lục cá nhân",
+    "result.newBest":
+        "Kỷ lục mới!",
+    "result.overBest":
+        "+{delta} so với kỷ lục cũ",
+    "result.firstBest":
+        "Kỷ lục đầu tiên của bạn ở game này",
+    "result.noScore":
+        "Game này chưa báo điểm. Lượt chơi vẫn được tính.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Chuỗi {days} ngày",
+    "result.playAgain":
+        "Chơi lại",
+    "result.challenge":
+        "Thách bạn",
+    "result.share":
+        "Chia sẻ",
+    "result.close":
+        "Đóng",
+    "result.offline":
+        "Đang ngoại tuyến · sẽ đồng bộ khi có mạng",
+    "result.linkCopied":
+        "Đã chép link",
+    "result.challengeText":
+        "Mình được {score} điểm ở {game} trên Game9K. Bạn vượt được không?",
+    "result.shareText":
+        "Chơi {game} ngay trên Game9K, không cần cài đặt.",
+    "save.text":
+        "Tiến trình của bạn đang lưu trên máy này. Đăng nhập để giữ kỷ lục và chuỗi ngày khi đổi máy.",
+    "save.signIn":
+        "Đăng nhập",
+    "save.later":
+        "Để sau",
+    "save.done":
+        "Đã lưu {count} lượt chơi vào tài khoản",
+    "save.doneNoRounds":
+        "Tiến trình trên máy này đã gắn vào tài khoản",
+    "gamif.event.ROUND_FINISHED":
+        "Xong một lượt chơi",
+    "gamif.event.NEW_GAME_TRIED":
+        "Thử một game mới",
+    "gamif.event.PERSONAL_BEST":
+        "Phá kỷ lục cá nhân",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Hoàn thành thử thách ngày",
+    "gamif.event.STREAK_MILESTONE":
+        "Mốc chuỗi ngày (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Bỏ phần thưởng trùng khi gộp tiến trình",
+    "gamif.rules.cap":
+        "tối đa {cap}/ngày",
+    "gamif.longestStreak":
+        "Dài nhất: {count} ngày",
+    "gamif.restDayNote":
+        "Mỗi tuần có 1 ngày nghỉ tự động không làm đứt chuỗi.",
+    "gamif.guestNote":
+        "Bạn đang chơi với tư cách khách: tiến trình lưu trên máy này.",
+    "badges.title":
+        "Huy hiệu",
+    "badges.next":
+        "Tiếp theo: {target}",
+    "badges.maxed":
+        "Đã đạt bậc cao nhất",
+    "badges.plans":
+        "Huy hiệu lộ trình luyện tập",
+    "badge.explorer.name":
+        "Người khám phá",
+    "badge.explorer.desc":
+        "Chơi {target} game khác nhau",
+    "badge.persistent.name":
+        "Bền bỉ",
+    "badge.persistent.desc":
+        "Giữ chuỗi {target} ngày",
+    "badge.recorder.name":
+        "Kỷ lục gia",
+    "badge.recorder.desc":
+        "Phá {target} kỷ lục cá nhân",
+    "badge.guide.name":
+        "Người dẫn đường",
+    "badge.guide.desc":
+        "{target} người bạn mời quay lại chơi vào ngày khác",
+    "daily.title":
+        "Thử thách hôm nay",
+    "daily.subtitle":
+        "Mỗi ngày một game, một mục tiêu nhỏ. Xong là +20 XP và giữ chuỗi ngày.",
+    "daily.goal.ROUNDS":
+        "Chơi {target} lượt {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Chơi {game} trong {target} phút",
+    "daily.goal.SCORE":
+        "Đạt {target} điểm ở {game}",
+    "daily.reward":
+        "+20 XP khi hoàn thành",
+    "daily.play":
+        "Chơi ngay",
+    "daily.done":
+        "Đã hoàn thành hôm nay",
+    "daily.progressRounds":
+        "{n}/{target} lượt",
+    "daily.progressMinutes":
+        "{n}/{target} phút",
+    "daily.progressScore":
+        "Điểm cao nhất hôm nay: {n}",
+    "daily.none":
+        "Hôm nay chưa có thử thách. Quay lại sau nhé.",
+    "daily.week":
+        "7 ngày gần đây",
+    "daily.syncNote":
+        "Tiến độ cập nhật vài giây sau mỗi lượt chơi.",
+    "daily.reminder":
+        "Hôm nay bạn chưa chơi. Một lượt là giữ được chuỗi {days} ngày.",
+    "daily.reminderStart":
+        "Thử thách hôm nay đang chờ bạn.",
+    "daily.dismiss":
+        "Ẩn",
+    "daily.open":
+        "Xem thử thách",
+    "nav.daily":
+        "Thử thách",
+    "skill.MEMORY":
+        "Trí nhớ",
+    "skill.LOGIC":
+        "Logic",
+    "skill.REFLEX":
+        "Phản xạ",
+    "skill.LANGUAGE":
+        "Ngôn ngữ",
+    "skill.MATH":
+        "Toán",
+    "skill.CREATIVITY":
+        "Sáng tạo",
+    "home.shelf.continue":
+        "Chơi tiếp",
+    "home.shelf.quick":
+        "Giải trí 5 phút",
+    "home.shelf.quickSub":
+        "Vào là chơi, mỗi lượt chỉ vài phút.",
+    "home.shelf.brain":
+        "Rèn trí nhớ và logic",
+    "home.shelf.brainSub":
+        "Giải đố, ghép hình, mạt chược, tính nhẩm.",
+    "home.shelf.friends":
+        "Chơi cùng bạn",
+    "home.shelf.friendsSub":
+        "Có điểm số để thách bạn bè vượt qua.",
+    "home.shelf.fresh":
+        "Mới lên kệ",
+    "home.shelf.freshSub":
+        "Đang chơi thử 30 ngày, bạn chấm giúp nhé.",
+    "home.categories":
+        "Theo thể loại",
+    "home.allGames":
+        "Xem toàn bộ kho game",
+    "home.awaited":
+        "Game đáng chờ",
+    "share.title":
+        "Chia sẻ",
+    "share.titleChallenge":
+        "Thách bạn bè",
+    "share.close":
+        "Đóng",
+    "share.copiedZalo":
+        "Đã sao chép link. Dán vào cuộc trò chuyện Zalo nhé.",
+    "share.copiedMessenger":
+        "Đã sao chép link. Dán vào Messenger nhé.",
+    "share.copiedTiktok":
+        "Đã sao chép link. Dán vào tin nhắn TikTok nhé.",
+    "share.failed":
+        "Chưa tạo được link. Thử lại nhé.",
+    "share.resultText":
+        "Mình vừa đạt {score} điểm ở {game} trên Game9K.",
+    "landing.opening":
+        "Đang mở {game}…",
+    "landing.openingHome":
+        "Đang mở Game9K…",
+    "landing.open":
+        "Mở ngay",
+    "landing.unknown":
+        "Link này không còn nữa, nhưng kho game vẫn chờ bạn.",
+    "landing.home":
+        "Về trang chủ",
+    "challenge.title":
+        "Thách đấu",
+    "challenge.friend":
+        "Bạn của bạn",
+    "challenge.headline":
+        "{name} đạt {score} điểm ở {game}. Bạn vượt được không?",
+    "challenge.lowerBetter":
+        "Ở game này, điểm càng thấp càng tốt.",
+    "challenge.accept":
+        "Nhận thách đấu",
+    "challenge.expired":
+        "Thách đấu này đã hết hạn.",
+    "challenge.playGame":
+        "Chơi game này",
+    "challenge.daysLeft":
+        "Còn {days} ngày",
+    "challenge.yourBest":
+        "Điểm tốt nhất của bạn: {score}",
+    "challenge.beaten":
+        "Bạn đã vượt qua {name}!",
+    "challenge.behind":
+        "Còn cách {n} điểm nữa.",
+    "challenge.rematch":
+        "Thách lại",
+    "challenge.own":
+        "Đây là thách đấu của bạn. Gửi link cho bạn bè nhé.",
+    "challenge.target":
+        "Điểm cần vượt: {score}",
+    "challenge.accepted":
+        "Đã nhận thách đấu. Mọi lượt chơi trong 7 ngày đều được tính.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Sao chép link",
+    "sheet.more":
+        "Khác…",
+    "sheet.copied":
+        "Đã sao chép link.",
+    "challenge.beatenAnon":
+        "Bạn đã vượt điểm thách đấu!",
+    "mych.title":
+        "Thách đấu của tôi",
+    "mych.sent":
+        "Bạn đã thách",
+    "mych.taken":
+        "Bạn đã nhận",
+    "mych.empty":
+        "Chưa có thách đấu nào. Chơi một game có điểm rồi bấm “Thách bạn”.",
+    "mych.stats":
+        "{n} người nhận · {b} người vượt",
+    "mych.guestNote":
+        "Bạn đang xem thách đấu của máy này. Đăng nhập để giữ lịch sử trên mọi máy.",
+    "mych.open":
+        "Mở",
+    "mych.expired":
+        "Hết hạn",
+    "mych.notPlayed":
+        "Chưa chơi",
+    "signIn.zalo":
+        "Đăng nhập bằng Zalo",
+    "signIn.tagline":
+        "Giữ kỷ lục và chuỗi ngày của bạn trên mọi máy",
+    "signIn.otherWays":
+        "Cách khác",
+    "signIn.guestNote":
+        "Tiến trình bạn đã chơi trên máy này sẽ được chuyển vào tài khoản.",
+    "time.warnGame":
+        "Còn {minutes} phút cho game này hôm nay",
+    "time.warnDay":
+        "Còn {minutes} phút cho hôm nay",
+    "time.ok":
+        "Đã hiểu",
+    "time.hitTitle":
+        "Hôm nay chơi vậy là đủ rồi",
+    "time.hitGame":
+        "Bạn đã chơi game này 60 phút hôm nay. Hẹn bạn ngày mai nhé!",
+    "time.hitDay":
+        "Bạn đã chơi đủ 180 phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
+    "time.ageTitle":
+        "Game này dành cho người trên 18 tuổi",
+    "time.ageBlocked":
+        "Hãy thử một game khác trên trang chủ nhé.",
+    "time.seeToday":
+        "Xem thời gian chơi",
+    "time.breakTitle":
+        "Nghỉ một chút nhé?",
+    "time.breakText":
+        "Bạn đã chơi liên tục 60 phút. Đứng dậy, uống nước, nhìn ra xa một lát rồi quay lại.",
+    "time.breakContinue":
+        "Chơi tiếp",
+    "time.title":
+        "Thời gian chơi",
+    "time.allDevices":
+        "Tính trên mọi máy bạn đăng nhập.",
+    "time.thisDevice":
+        "Tính trên máy này. Đăng nhập để gộp mọi máy.",
+    "time.today":
+        "Hôm nay",
+    "time.week":
+        "7 ngày qua",
+    "time.minutes":
+        "{n} phút",
+    "time.none":
+        "Hôm nay bạn chưa chơi game nào.",
+    "time.minorRule":
+        "Tài khoản dưới 18 tuổi: tối đa 60 phút mỗi game và 180 phút mỗi ngày (Nghị định 147).",
+    "age.title":
+        "Bạn sinh năm nào?",
+    "age.why":
+        "Game9K cần năm sinh để áp đúng quy định giờ chơi cho người dưới 18 tuổi. Chúng tôi không hỏi ngày, tháng và không hiển thị năm sinh cho ai.",
+    "age.yearLabel":
+        "Năm sinh",
+    "age.pick":
+        "Chọn năm",
+    "age.minorNote":
+        "Tài khoản của bạn sẽ có giới hạn 60 phút mỗi game và 180 phút mỗi ngày, hồ sơ được để riêng tư.",
+    "age.confirm":
+        "Xác nhận",
+    "age.changeRule":
+        "Bạn có thể sửa năm sinh 1 lần mỗi 30 ngày trong trang Thời gian chơi.",
+    "age.adminRule":
+        "Đổi sang trên 18 tuổi cần quản trị viên duyệt.",
+    "age.failed":
+        "Chưa lưu được. Vui lòng thử lại.",
+    "age.save":
+        "Lưu",
+    "age.saved":
+        "Đã lưu.",
+    "age.pendingAdmin":
+        "Đã gửi yêu cầu. Quản trị viên sẽ duyệt sớm.",
+    "age.pendingYear":
+        "Đang chờ duyệt: năm {year}.",
+    "age.tooSoon":
+        "Bạn vừa sửa gần đây. Có thể sửa lại từ ngày {date}.",
+    "friends.title":
+        "Nhóm bạn",
+    "friends.subtitle":
+        "Đua XP mỗi tuần với bạn bè và gia đình. Không nhắn tin, không ai thấy thời gian chơi của bạn.",
+    "friends.signInText":
+        "Đăng nhập để tạo hoặc vào nhóm bạn.",
+    "friends.members":
+        "{n} người",
+    "friends.paused":
+        "đang tạm dừng chia sẻ",
+    "friends.empty":
+        "Bạn chưa ở nhóm nào. Tạo một nhóm hoặc nhập mã mời của bạn bè.",
+    "friends.nickname":
+        "Biệt danh trong nhóm",
+    "friends.nicknameHint":
+        "Ví dụ: Bé Na, Anh Tuấn",
+    "friends.privacy":
+        "Nhóm chỉ thấy biệt danh, chuỗi ngày, XP tuần này và kỷ lục bạn ghim.",
+    "friends.joinTitle":
+        "Vào nhóm bằng mã mời",
+    "friends.code":
+        "Mã mời",
+    "friends.join":
+        "Vào nhóm",
+    "friends.previewLine":
+        "Nhóm “{name}” · {n} người",
+    "friends.createTitle":
+        "Tạo nhóm mới",
+    "friends.groupName":
+        "Tên nhóm",
+    "friends.groupNameHint":
+        "Ví dụ: Lớp 10A, Cả nhà",
+    "friends.create":
+        "Tạo nhóm",
+    "friends.err.tooMany":
+        "Mỗi người tham gia tối đa 5 nhóm. Hãy rời một nhóm trước.",
+    "friends.err.full":
+        "Nhóm đã đủ 50 người, không thể vào thêm.",
+    "friends.err.invite":
+        "Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.",
+    "friends.err.name":
+        "Hãy nhập tên và biệt danh.",
+    "friends.err.notMember":
+        "Bạn không ở trong nhóm này.",
+    "friends.err.slow":
+        "Chậm lại một chút rồi thử lại nhé.",
+    "friends.err.generic":
+        "Có lỗi xảy ra. Vui lòng thử lại.",
+    "friends.back":
+        "Nhóm bạn",
+    "friends.weekNote":
+        "Bảng tuần tính từ thứ Hai",
+    "friends.board":
+        "XP tuần này",
+    "friends.owner":
+        "chủ nhóm",
+    "friends.you":
+        "bạn",
+    "friends.pausedOther":
+        "Đang tạm dừng chia sẻ",
+    "friends.streak":
+        "🔥 {n} ngày",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Mời thêm người",
+    "friends.inviteRule":
+        "Mã dùng được 24 giờ, tối đa 49 lượt. Bạn có thể thu hồi bất cứ lúc nào.",
+    "friends.qrLabel":
+        "Quét để vào nhóm",
+    "friends.expires":
+        "Hết hạn {time}",
+    "friends.copyLink":
+        "Sao chép link mời",
+    "friends.newCode":
+        "Tạo mã mời",
+    "friends.inviteLine":
+        "Mã đang dùng: {used}/{max} lượt · hết hạn {time}",
+    "friends.revoke":
+        "Thu hồi",
+    "friends.mySettings":
+        "Cài đặt của bạn",
+    "friends.pauseLabel":
+        "Tạm dừng chia sẻ XP, chuỗi ngày và kỷ lục với nhóm này",
+    "friends.leave":
+        "Rời nhóm",
+    "friends.leaveAsk":
+        "Rời nhóm này?",
+    "friends.leaveOwner":
+        "Rời nhóm? Quyền chủ nhóm sẽ chuyển cho người vào sớm nhất.",
+    "friends.leaveLast":
+        "Bạn là người cuối cùng. Rời nhóm sẽ xoá nhóm. Tiếp tục?",
+    "nav.friends":
+        "Nhóm bạn",
+    "play.hiddenTitle":
+        "Game tạm ẩn",
+    "play.hiddenText":
+        "Game này đang được xem xét lại nên tạm thời không chơi được trên Game9K. Bạn thử một game khác nhé.",
+    "play.hiddenSuggest":
+        "Có thể bạn sẽ thích",
+    "games.sortBy":
+        "Sắp xếp",
+    "games.sortQ":
+        "Chất lượng",
+    "games.sortNew":
+        "Mới nhất",
+    "games.sortPopular":
+        "Nhiều người chơi tuần này",
+    "skills.title":
+        "Hồ sơ kỹ năng",
+    "skills.intro":
+        "Mỗi tuần, kỷ lục của bạn được so với mọi người chơi cùng game trong 28 ngày, trên thang 0–100. Không có điểm tổng.",
+    "skills.thisDevice":
+        "Hồ sơ của thiết bị này. Đăng nhập để giữ trên mọi máy.",
+    "skills.playMore":
+        "Chơi thêm để thấy",
+    "skills.latest":
+        "Tuần gần nhất",
+    "skills.week":
+        "Tuần {date}",
+    "skills.noScore":
+        "Chưa có điểm",
+    "skills.table":
+        "Xem dạng bảng",
+    "skills.weekCol":
+        "Tuần",
+    "skills.practiceTitle":
+        "Luyện {skill}",
+    "skills.practiceIntro":
+        "Đây là kỹ năng thấp nhất của bạn lúc này. Thử một lộ trình 3 chặng hoặc một game bạn chưa chơi:",
+    "skills.planCta":
+        "Lộ trình luyện {skill}",
+    "skills.empty":
+        "Chưa có điểm kỹ năng. Điểm được tính mỗi đêm, khi bạn chơi ít nhất 3 lượt các game có nhãn kỹ năng trong tuần.",
+    "skills.offline":
+        "Không tải được hồ sơ. Thử lại sau.",
+    "skills.chartLabel":
+        "{skill}: điểm 12 tuần",
+    "nav.skills":
+        "Kỹ năng",
+    "recap.title":
+        "Tổng kết",
+    "recap.weekTitle":
+        "Tuần {from} – {to}",
+    "recap.weekEmpty":
+        "Tuần trước bạn chưa chơi. Hẹn bạn tuần này!",
+    "recap.rounds":
+        "lượt chơi",
+    "recap.minutes":
+        "phút chơi",
+    "recap.days":
+        "ngày có chơi",
+    "recap.records":
+        "kỷ lục mới",
+    "recap.newGames":
+        "game mới thử",
+    "recap.streak":
+        "ngày chuỗi hiện tại",
+    "recap.topGame":
+        "Chơi nhiều nhất",
+    "recap.improved":
+        "Tiến bộ nhất: {skill} (+{n})",
+    "recap.yearTitle":
+        "Năm {year} của bạn",
+    "recap.yearOpen":
+        "Mở đến 15/2 — kịp khoe trong dịp Tết.",
+    "recap.gamesPlayed":
+        "game đã chơi",
+    "recap.longest":
+        "ngày chuỗi dài nhất",
+    "recap.topGames":
+        "Game chơi nhiều nhất",
+    "recap.topSkill":
+        "Kỹ năng nổi bật: {skill}",
+    "recap.cardAlt":
+        "Thẻ tổng kết năm {year}",
+    "recap.download":
+        "Tải ảnh",
+    "recap.share":
+        "Chia sẻ",
+    "recap.shareText":
+        "Năm {year} của mình trên Game9K: {rounds} lượt, {games} game. Còn bạn?",
+    "recap.publicNote":
+        "Ảnh chia sẻ không có thời gian chơi và điểm kỹ năng.",
+    "recap.signInToShare":
+        "Đăng nhập để chia sẻ tổng kết năm.",
+    "quality.trial":
+        "Đang thử",
+    "quality.badgeLabel":
+        "Điểm chất lượng {q}. Vì sao game này lên kệ",
+    "quality.trialLabel":
+        "Game đang chạy thử. Vì sao game này lên kệ",
+    "quality.sheetTitle":
+        "Vì sao game này lên kệ",
+    "quality.sheetIntro":
+        "Q (0–100) tính mỗi đêm từ cách mọi người chơi game này trong 28 ngày, so với cả kho.",
+    "quality.trialBody":
+        "Game này chưa đủ 200 lượt mở trong 28 ngày để có điểm Q. Trong thời gian chạy thử, game vẫn qua đủ các cổng pháp lý, an toàn và kỹ thuật như mọi game trên kệ.",
+    "quality.E":
+        "Sức hút",
+    "quality.D":
+        "Phát triển bản thân",
+    "quality.S":
+        "Xã hội & lan truyền",
+    "quality.T":
+        "Kỹ thuật",
+    "quality.P":
+        "Trau chuốt & vui",
+    "quality.M":
+        "Sức khỏe kinh tế",
+    "quality.E.hint":
+        "Thời gian và số lượt mỗi người, tỷ lệ quay lại hôm sau",
+    "quality.S.hint":
+        "Số lần chia sẻ trên 1.000 lượt mở, có thẻ kết quả",
+    "quality.P.hint":
+        "Điểm của hội đồng tuyển chọn",
+    "quality.neutral":
+        "Chưa đo: tạm tính giá trị trung tính",
+    "quality.weight":
+        "trọng số {w}%",
+    "quality.close":
+        "Đóng",
+    "reminder.label":
+        "Nhắc thử thách hằng ngày",
+    "reminder.help":
+        "Từ 19:00, nếu hôm nay bạn chưa chơi, một dòng nhắc nhỏ hiện trong app. Không email, không thông báo đẩy. Lưu trên thiết bị này.",
+    "reminder.off":
+        "Tắt nhắc",
+    "pin.add":
+        "Ghim kỷ lục",
+    "pin.remove":
+        "Bỏ ghim",
+    "pin.done":
+        "Đã ghim lên hồ sơ.",
+    "pin.limit":
+        "Đã ghim đủ 3 game. Bỏ ghim một game trước.",
+    "pin.noRecord":
+        "Chưa có kỷ lục đã đồng bộ cho game này. Thử lại sau giây lát.",
+    "pin.error":
+        "Không ghim được. Thử lại sau.",
+    "profile.highlights":
+        "Thành tích",
+    "profile.level":
+        "Cấp độ",
+    "profile.longestStreak":
+        "ngày chuỗi dài nhất",
+    "profile.gamesPlayed":
+        "game đã chơi",
+    "profile.pinned":
+        "Kỷ lục được ghim",
+    "profile.points":
+        "{n} điểm",
+    "play.removedTitle":
+        "Game đã gỡ",
+    "play.removedText":
+        "Game9K không có game bài và game mang yếu tố cá cược. Bạn thử một game khác nhé.",
 };
 
 const en: Catalogue = {
@@ -3311,7 +3899,7 @@ const en: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Girls",
+        "Fashion & Makeup",
     "play.showLess":
         "Show less",
     "play.browseAll":
@@ -3335,15 +3923,15 @@ const en: Catalogue = {
     "play.recentCount":
         "{count} games played",
     "nav.gamification":
-        "XP/HP & Family",
+        "Level & badges",
     "gamif.title":
         "Your gaming journey",
     "gamif.subtitle":
-        "XP for starting and finishing, HP for pacing yourself — never a penalty for playing.",
+        "XP for every round, new game, personal best and daily challenge. You only compete with yourself.",
     "gamif.signInTitle":
-        "Sign in to see your XP/HP",
+        "Sign in to use the family corner",
     "gamif.signInText":
-        "XP and HP are awarded on the server from verified events: starting a game, completing it, reviewing it and playing thinking games.",
+        "Your XP, streak and badges above are saved on this device. Sign in to keep them across devices and see your XP history.",
     "gamif.hud.level":
         "Level",
     "gamif.hud.xp":
@@ -3510,6 +4098,594 @@ const en: Catalogue = {
         "You don’t need to opt in to invite: a parent shares nothing. The player opts in before accepting.",
     "home.aboutLink":
         "Learn more about Game9K →",
+    "play.slowTitle":
+        "Loading slowly. Try a lighter game?",
+    "play.roundDoneAsk":
+        "Round over?",
+    "result.title":
+        "Round over",
+    "result.score":
+        "This round",
+    "result.best":
+        "Personal best",
+    "result.newBest":
+        "New personal best!",
+    "result.overBest":
+        "+{delta} over your old best",
+    "result.firstBest":
+        "Your first record in this game",
+    "result.noScore":
+        "This game doesn't report scores yet. The round still counts.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days}-day streak",
+    "result.playAgain":
+        "Play again",
+    "result.challenge":
+        "Challenge a friend",
+    "result.share":
+        "Share",
+    "result.close":
+        "Close",
+    "result.offline":
+        "Offline · will sync when you're back online",
+    "result.linkCopied":
+        "Link copied",
+    "result.challengeText":
+        "I scored {score} in {game} on Game9K. Can you beat it?",
+    "result.shareText":
+        "Play {game} instantly on Game9K, no install needed.",
+    "save.text":
+        "Your progress is saved on this device. Sign in to keep your records and streak on any device.",
+    "save.signIn":
+        "Sign in",
+    "save.later":
+        "Later",
+    "save.done":
+        "Saved {count} rounds to your account",
+    "save.doneNoRounds":
+        "This device's progress is now on your account",
+    "gamif.event.ROUND_FINISHED":
+        "Finished a round",
+    "gamif.event.NEW_GAME_TRIED":
+        "Tried a new game",
+    "gamif.event.PERSONAL_BEST":
+        "Beat a personal best",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Daily challenge done",
+    "gamif.event.STREAK_MILESTONE":
+        "Streak milestone (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Duplicate reward removed when merging progress",
+    "gamif.rules.cap":
+        "max {cap}/day",
+    "gamif.longestStreak":
+        "Longest: {count} days",
+    "gamif.restDayNote":
+        "One rest day a week is automatic and never breaks your streak.",
+    "gamif.guestNote":
+        "You're playing as a guest: progress is saved on this device.",
+    "badges.title":
+        "Badges",
+    "badges.next":
+        "Next: {target}",
+    "badges.maxed":
+        "Top tier reached",
+    "badges.plans":
+        "Practice plan badges",
+    "badge.explorer.name":
+        "Explorer",
+    "badge.explorer.desc":
+        "Play {target} different games",
+    "badge.persistent.name":
+        "Persistent",
+    "badge.persistent.desc":
+        "Keep a {target}-day streak",
+    "badge.recorder.name":
+        "Record breaker",
+    "badge.recorder.desc":
+        "Beat {target} personal bests",
+    "badge.guide.name":
+        "Guide",
+    "badge.guide.desc":
+        "{target} friends you invited come back on another day",
+    "daily.title":
+        "Today's challenge",
+    "daily.subtitle":
+        "One game, one small goal each day. Finish it for +20 XP and keep your streak.",
+    "daily.goal.ROUNDS":
+        "Play {target} rounds of {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Play {game} for {target} minutes",
+    "daily.goal.SCORE":
+        "Score {target} in {game}",
+    "daily.reward":
+        "+20 XP when done",
+    "daily.play":
+        "Play now",
+    "daily.done":
+        "Done for today",
+    "daily.progressRounds":
+        "{n}/{target} rounds",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Best today: {n}",
+    "daily.none":
+        "No challenge today yet. Check back soon.",
+    "daily.week":
+        "Last 7 days",
+    "daily.syncNote":
+        "Progress updates a few seconds after each round.",
+    "daily.reminder":
+        "You haven't played today. One round keeps your {days}-day streak.",
+    "daily.reminderStart":
+        "Today's challenge is waiting for you.",
+    "daily.dismiss":
+        "Hide",
+    "daily.open":
+        "See the challenge",
+    "nav.daily":
+        "Challenge",
+    "skill.MEMORY":
+        "Memory",
+    "skill.LOGIC":
+        "Logic",
+    "skill.REFLEX":
+        "Reflexes",
+    "skill.LANGUAGE":
+        "Language",
+    "skill.MATH":
+        "Math",
+    "skill.CREATIVITY":
+        "Creativity",
+    "home.shelf.continue":
+        "Continue playing",
+    "home.shelf.quick":
+        "5-minute breaks",
+    "home.shelf.quickSub":
+        "Jump in; each round takes a few minutes.",
+    "home.shelf.brain":
+        "Train memory and logic",
+    "home.shelf.brainSub":
+        "Puzzles, matching, mahjong and number games.",
+    "home.shelf.friends":
+        "Play with friends",
+    "home.shelf.friendsSub":
+        "Games with a score your friends can try to beat.",
+    "home.shelf.fresh":
+        "New on the shelf",
+    "home.shelf.freshSub":
+        "On a 30-day trial — your play helps decide.",
+    "home.categories":
+        "By category",
+    "home.allGames":
+        "See all games",
+    "home.awaited":
+        "Games worth waiting for",
+    "share.title":
+        "Share",
+    "share.titleChallenge":
+        "Challenge friends",
+    "share.close":
+        "Close",
+    "share.copiedZalo":
+        "Link copied. Paste it into a Zalo chat.",
+    "share.copiedMessenger":
+        "Link copied. Paste it into Messenger.",
+    "share.copiedTiktok":
+        "Link copied. Paste it into a TikTok message.",
+    "share.failed":
+        "Couldn't make the link. Please try again.",
+    "share.resultText":
+        "I just scored {score} in {game} on Game9K.",
+    "landing.opening":
+        "Opening {game}…",
+    "landing.openingHome":
+        "Opening Game9K…",
+    "landing.open":
+        "Open now",
+    "landing.unknown":
+        "This link no longer exists, but the games are still here.",
+    "landing.home":
+        "Go to the home page",
+    "challenge.title":
+        "Challenge",
+    "challenge.friend":
+        "Your friend",
+    "challenge.headline":
+        "{name} scored {score} in {game}. Can you beat it?",
+    "challenge.lowerBetter":
+        "In this game, lower is better.",
+    "challenge.accept":
+        "Accept the challenge",
+    "challenge.expired":
+        "This challenge has expired.",
+    "challenge.playGame":
+        "Play this game",
+    "challenge.daysLeft":
+        "{days} days left",
+    "challenge.yourBest":
+        "Your best: {score}",
+    "challenge.beaten":
+        "You beat {name}!",
+    "challenge.behind":
+        "{n} points to go.",
+    "challenge.rematch":
+        "Challenge back",
+    "challenge.own":
+        "This is your challenge. Send the link to friends.",
+    "challenge.target":
+        "Score to beat: {score}",
+    "challenge.accepted":
+        "Challenge accepted. Every round in the next 7 days counts.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copy link",
+    "sheet.more":
+        "More…",
+    "sheet.copied":
+        "Link copied.",
+    "challenge.beatenAnon":
+        "You beat the challenge score!",
+    "mych.title":
+        "My challenges",
+    "mych.sent":
+        "Sent",
+    "mych.taken":
+        "Accepted",
+    "mych.empty":
+        "No challenges yet. Play a game with a score, then tap “Challenge”.",
+    "mych.stats":
+        "{n} accepted · {b} beat you",
+    "mych.guestNote":
+        "These are this device's challenges. Sign in to keep your history on every device.",
+    "mych.open":
+        "Open",
+    "mych.expired":
+        "Expired",
+    "mych.notPlayed":
+        "Not played yet",
+    "signIn.zalo":
+        "Sign in with Zalo",
+    "signIn.tagline":
+        "Keep your records and streak on every device",
+    "signIn.otherWays":
+        "Other ways",
+    "signIn.guestNote":
+        "What you've played on this device moves into your account.",
+    "time.warnGame":
+        "{minutes} min left for this game today",
+    "time.warnDay":
+        "{minutes} min left for today",
+    "time.ok":
+        "Got it",
+    "time.hitTitle":
+        "That's enough play for today",
+    "time.hitGame":
+        "You've played this game for 60 minutes today. See you tomorrow!",
+    "time.hitDay":
+        "You've played 180 minutes on Game9K today. See you tomorrow!",
+    "time.ageTitle":
+        "This game is for players over 18",
+    "time.ageBlocked":
+        "Try another game from the home page.",
+    "time.seeToday":
+        "See play time",
+    "time.breakTitle":
+        "Time for a short break?",
+    "time.breakText":
+        "You've played for 60 minutes straight. Stand up, drink some water, rest your eyes, then come back.",
+    "time.breakContinue":
+        "Keep playing",
+    "time.title":
+        "Play time",
+    "time.allDevices":
+        "Counted across every device you sign in on.",
+    "time.thisDevice":
+        "Counted on this device. Sign in to combine all your devices.",
+    "time.today":
+        "Today",
+    "time.week":
+        "Last 7 days",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "You haven't played yet today.",
+    "time.minorRule":
+        "Under-18 accounts: up to 60 minutes per game and 180 minutes per day (Decree 147).",
+    "age.title":
+        "What year were you born?",
+    "age.why":
+        "Game9K needs your birth year to apply the play-time rules for under-18s. We don't ask for the day or month and never show your birth year to anyone.",
+    "age.yearLabel":
+        "Birth year",
+    "age.pick":
+        "Pick a year",
+    "age.minorNote":
+        "Your account will be limited to 60 minutes per game and 180 minutes per day, and your profile stays private.",
+    "age.confirm":
+        "Confirm",
+    "age.changeRule":
+        "You can change your birth year once every 30 days on the Play time page.",
+    "age.adminRule":
+        "Changing to over 18 needs an admin's approval.",
+    "age.failed":
+        "Couldn't save. Please try again.",
+    "age.save":
+        "Save",
+    "age.saved":
+        "Saved.",
+    "age.pendingAdmin":
+        "Request sent. An admin will review it soon.",
+    "age.pendingYear":
+        "Waiting for approval: {year}.",
+    "age.tooSoon":
+        "You changed it recently. You can change it again from {date}.",
+    "friends.title":
+        "Friend groups",
+    "friends.subtitle":
+        "Race for XP every week with friends and family. No chat, and nobody sees your play time.",
+    "friends.signInText":
+        "Sign in to create or join a friend group.",
+    "friends.members":
+        "{n} members",
+    "friends.paused":
+        "sharing paused",
+    "friends.empty":
+        "You're not in any group yet. Create one or enter a friend's code.",
+    "friends.nickname":
+        "Nickname in the group",
+    "friends.nicknameHint":
+        "e.g. Mia, Uncle Tom",
+    "friends.privacy":
+        "The group only sees your nickname, streak, this week's XP and the record you pin.",
+    "friends.joinTitle":
+        "Join with a code",
+    "friends.code":
+        "Invite code",
+    "friends.join":
+        "Join",
+    "friends.previewLine":
+        "Group “{name}” · {n} members",
+    "friends.createTitle":
+        "Create a group",
+    "friends.groupName":
+        "Group name",
+    "friends.groupNameHint":
+        "e.g. Class 10A, The family",
+    "friends.create":
+        "Create",
+    "friends.err.tooMany":
+        "You can be in up to 5 groups. Leave one first.",
+    "friends.err.full":
+        "This group already has 50 members and is full.",
+    "friends.err.invite":
+        "That code is wrong, expired or revoked.",
+    "friends.err.name":
+        "Please enter a name and nickname.",
+    "friends.err.notMember":
+        "You're not in this group.",
+    "friends.err.slow":
+        "Slow down a little and try again.",
+    "friends.err.generic":
+        "Something went wrong. Please try again.",
+    "friends.back":
+        "Friend groups",
+    "friends.weekNote":
+        "Weekly board starts on Monday",
+    "friends.board":
+        "This week's XP",
+    "friends.owner":
+        "owner",
+    "friends.you":
+        "you",
+    "friends.pausedOther":
+        "Sharing paused",
+    "friends.streak":
+        "🔥 {n} days",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Invite people",
+    "friends.inviteRule":
+        "A code works for 24 hours and up to 49 uses. You can revoke it any time.",
+    "friends.qrLabel":
+        "Scan to join",
+    "friends.expires":
+        "Expires {time}",
+    "friends.copyLink":
+        "Copy invite link",
+    "friends.newCode":
+        "New invite code",
+    "friends.inviteLine":
+        "Live code: {used}/{max} uses · expires {time}",
+    "friends.revoke":
+        "Revoke",
+    "friends.mySettings":
+        "Your settings",
+    "friends.pauseLabel":
+        "Pause sharing XP, streak and records with this group",
+    "friends.leave":
+        "Leave group",
+    "friends.leaveAsk":
+        "Leave this group?",
+    "friends.leaveOwner":
+        "Leave? Ownership passes to the earliest member.",
+    "friends.leaveLast":
+        "You're the last member. Leaving deletes the group. Continue?",
+    "nav.friends":
+        "Friends",
+    "play.hiddenTitle":
+        "Game temporarily hidden",
+    "play.hiddenText":
+        "This game is being reviewed and can't be played on Game9K for now. Try another one.",
+    "play.hiddenSuggest":
+        "You might like",
+    "games.sortBy":
+        "Sort by",
+    "games.sortQ":
+        "Quality",
+    "games.sortNew":
+        "Newest",
+    "games.sortPopular":
+        "Most played this week",
+    "skills.title":
+        "Skill profile",
+    "skills.intro":
+        "Each week your best scores are compared with everyone who played the same games in the last 28 days, on a 0–100 scale. There is no overall score.",
+    "skills.thisDevice":
+        "This device's profile. Sign in to keep it on every device.",
+    "skills.playMore":
+        "Play more to see",
+    "skills.latest":
+        "Latest week",
+    "skills.week":
+        "Week of {date}",
+    "skills.noScore":
+        "No score",
+    "skills.table":
+        "Show as a table",
+    "skills.weekCol":
+        "Week",
+    "skills.practiceTitle":
+        "Practise {skill}",
+    "skills.practiceIntro":
+        "This is your lowest skill right now. Try a 3-stage plan or a game you haven't played:",
+    "skills.planCta":
+        "{skill} practice plan",
+    "skills.empty":
+        "No skill scores yet. Scores are worked out every night once you play at least 3 rounds of skill-tagged games in a week.",
+    "skills.offline":
+        "Couldn't load the profile. Try again later.",
+    "skills.chartLabel":
+        "{skill}: 12-week scores",
+    "nav.skills":
+        "Skills",
+    "recap.title":
+        "Recap",
+    "recap.weekTitle":
+        "Week {from} – {to}",
+    "recap.weekEmpty":
+        "You didn't play last week. See you this week!",
+    "recap.rounds":
+        "rounds",
+    "recap.minutes":
+        "minutes played",
+    "recap.days":
+        "days played",
+    "recap.records":
+        "new records",
+    "recap.newGames":
+        "new games tried",
+    "recap.streak":
+        "day streak now",
+    "recap.topGame":
+        "Played most",
+    "recap.improved":
+        "Most improved: {skill} (+{n})",
+    "recap.yearTitle":
+        "Your {year}",
+    "recap.yearOpen":
+        "Open until 15 February — in time for Tết.",
+    "recap.gamesPlayed":
+        "games played",
+    "recap.longest":
+        "longest streak (days)",
+    "recap.topGames":
+        "Most played games",
+    "recap.topSkill":
+        "Standout skill: {skill}",
+    "recap.cardAlt":
+        "{year} recap card",
+    "recap.download":
+        "Download image",
+    "recap.share":
+        "Share",
+    "recap.shareText":
+        "My {year} on Game9K: {rounds} rounds, {games} games. How about you?",
+    "recap.publicNote":
+        "The shared image leaves out play time and skill scores.",
+    "recap.signInToShare":
+        "Sign in to share your year.",
+    "quality.trial":
+        "On trial",
+    "quality.badgeLabel":
+        "Quality score {q}. Why this game is on the shelf",
+    "quality.trialLabel":
+        "Game on trial. Why this game is on the shelf",
+    "quality.sheetTitle":
+        "Why this game is on the shelf",
+    "quality.sheetIntro":
+        "Q (0–100) is worked out every night from how people played this game over 28 days, compared with the whole catalogue.",
+    "quality.trialBody":
+        "This game has fewer than 200 sessions in 28 days, not enough for a Q score. While on trial it still passes the same legal, safety and technical gates as every game on the shelf.",
+    "quality.E":
+        "Engagement",
+    "quality.D":
+        "Self-improvement",
+    "quality.S":
+        "Social & sharing",
+    "quality.T":
+        "Technical",
+    "quality.P":
+        "Polish & fun",
+    "quality.M":
+        "Economic health",
+    "quality.E.hint":
+        "Time and rounds per player, next-day return",
+    "quality.S.hint":
+        "Shares per 1,000 sessions, result cards",
+    "quality.P.hint":
+        "Curation panel score",
+    "quality.neutral":
+        "Not measured yet: neutral value for now",
+    "quality.weight":
+        "weight {w}%",
+    "quality.close":
+        "Close",
+    "reminder.label":
+        "Daily challenge reminder",
+    "reminder.help":
+        "From 7 pm, if you haven't played today, a small note shows in the app. No email, no push. Saved on this device.",
+    "reminder.off":
+        "Turn off",
+    "pin.add":
+        "Pin record",
+    "pin.remove":
+        "Unpin",
+    "pin.done":
+        "Pinned to your profile.",
+    "pin.limit":
+        "You've pinned 3 games. Unpin one first.",
+    "pin.noRecord":
+        "No synced record for this game yet. Try again in a moment.",
+    "pin.error":
+        "Couldn't pin. Try again later.",
+    "profile.highlights":
+        "Highlights",
+    "profile.level":
+        "Level",
+    "profile.longestStreak":
+        "longest streak (days)",
+    "profile.gamesPlayed":
+        "games played",
+    "profile.pinned":
+        "Pinned records",
+    "profile.points":
+        "{n} points",
+    "play.removedTitle":
+        "Game removed",
+    "play.removedText":
+        "Game9K has no card games and no games built on gambling. Try another one.",
 };
 
 const zh: Catalogue = {
@@ -5036,7 +6212,7 @@ const zh: Catalogue = {
     "play.category.stickman":
         "火柴人",
     "play.category.girls":
-        "少女",
+        "时尚与化妆",
     "play.showLess":
         "收起",
     "play.browseAll":
@@ -5060,15 +6236,15 @@ const zh: Catalogue = {
     "play.recentCount":
         "已玩过 {count} 款",
     "nav.gamification":
-        "XP/HP 与家庭",
+        "等级与徽章",
     "gamif.title":
         "你的游戏旅程",
     "gamif.subtitle":
-        "开始与完成游戏获得 XP，HP 让你合理休息——绝不因游玩时长扣分。",
+        "每局、新游戏、个人最佳和每日挑战都能获得 XP。只和自己比。",
     "gamif.signInTitle":
-        "登录查看你的 XP/HP",
+        "登录以使用家庭角",
     "gamif.signInText":
-        "XP 与 HP 由服务器根据已验证的事件发放：开始游戏、完成、评价以及游玩思维类游戏。",
+        "上面的 XP、连续天数和徽章已保存在本设备。登录可跨设备保留并查看 XP 记录。",
     "gamif.hud.level":
         "等级",
     "gamif.hud.xp":
@@ -5235,6 +6411,594 @@ const zh: Catalogue = {
         "邀请前无需开启：家长不分享任何数据，由玩家在接受邀请前开启。",
     "home.aboutLink":
         "进一步了解 Game9K →",
+    "play.slowTitle":
+        "加载较慢，试试更轻量的游戏？",
+    "play.roundDoneAsk":
+        "这一局结束了？",
+    "result.title":
+        "本局结束",
+    "result.score":
+        "本局得分",
+    "result.best":
+        "个人最佳",
+    "result.newBest":
+        "新的个人最佳！",
+    "result.overBest":
+        "比旧纪录高 {delta}",
+    "result.firstBest":
+        "这是你在本游戏的第一个纪录",
+    "result.noScore":
+        "该游戏暂不提供分数，本局仍计入。",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "连续 {days} 天",
+    "result.playAgain":
+        "再玩一次",
+    "result.challenge":
+        "挑战好友",
+    "result.share":
+        "分享",
+    "result.close":
+        "关闭",
+    "result.offline":
+        "离线中 · 联网后同步",
+    "result.linkCopied":
+        "链接已复制",
+    "result.challengeText":
+        "我在 Game9K 的 {game} 中得了 {score} 分，你能超过吗？",
+    "result.shareText":
+        "在 Game9K 上即玩 {game}，无需安装。",
+    "save.text":
+        "你的进度保存在本设备上。登录即可在任何设备上保留纪录和连续天数。",
+    "save.signIn":
+        "登录",
+    "save.later":
+        "稍后",
+    "save.done":
+        "已将 {count} 局保存到你的账户",
+    "save.doneNoRounds":
+        "本设备的进度已关联到你的账户",
+    "gamif.event.ROUND_FINISHED":
+        "完成一局",
+    "gamif.event.NEW_GAME_TRIED":
+        "尝试新游戏",
+    "gamif.event.PERSONAL_BEST":
+        "刷新个人最佳",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "完成每日挑战",
+    "gamif.event.STREAK_MILESTONE":
+        "连续天数里程碑（7、30、100）",
+    "gamif.event.MERGE_DEDUP":
+        "合并进度时移除重复奖励",
+    "gamif.rules.cap":
+        "每天最多 {cap} 次",
+    "gamif.longestStreak":
+        "最长：{count} 天",
+    "gamif.restDayNote":
+        "每周自动有 1 天休息日，不会中断连续天数。",
+    "gamif.guestNote":
+        "你正以访客身份游玩：进度保存在本设备。",
+    "badges.title":
+        "徽章",
+    "badges.next":
+        "下一级：{target}",
+    "badges.maxed":
+        "已达最高级",
+    "badges.plans":
+        "练习路线徽章",
+    "badge.explorer.name":
+        "探索者",
+    "badge.explorer.desc":
+        "玩 {target} 款不同的游戏",
+    "badge.persistent.name":
+        "坚持不懈",
+    "badge.persistent.desc":
+        "保持连续 {target} 天",
+    "badge.recorder.name":
+        "纪录达人",
+    "badge.recorder.desc":
+        "刷新 {target} 次个人最佳",
+    "badge.guide.name":
+        "引路人",
+    "badge.guide.desc":
+        "你邀请的 {target} 位朋友在另一天回来玩",
+    "daily.title":
+        "今日挑战",
+    "daily.subtitle":
+        "每天一款游戏、一个小目标。完成可得 +20 XP 并保持连续天数。",
+    "daily.goal.ROUNDS":
+        "玩 {target} 局 {game}",
+    "daily.goal.PLAY_MINUTES":
+        "玩 {game} {target} 分钟",
+    "daily.goal.SCORE":
+        "在 {game} 中得到 {target} 分",
+    "daily.reward":
+        "完成可得 +20 XP",
+    "daily.play":
+        "立即开玩",
+    "daily.done":
+        "今日已完成",
+    "daily.progressRounds":
+        "{n}/{target} 局",
+    "daily.progressMinutes":
+        "{n}/{target} 分钟",
+    "daily.progressScore":
+        "今日最佳：{n}",
+    "daily.none":
+        "今天暂无挑战，稍后再来。",
+    "daily.week":
+        "最近 7 天",
+    "daily.syncNote":
+        "每局结束几秒后更新进度。",
+    "daily.reminder":
+        "你今天还没玩。玩一局即可保持 {days} 天连续。",
+    "daily.reminderStart":
+        "今日挑战正在等你。",
+    "daily.dismiss":
+        "隐藏",
+    "daily.open":
+        "查看挑战",
+    "nav.daily":
+        "挑战",
+    "skill.MEMORY":
+        "记忆",
+    "skill.LOGIC":
+        "逻辑",
+    "skill.REFLEX":
+        "反应",
+    "skill.LANGUAGE":
+        "语言",
+    "skill.MATH":
+        "数学",
+    "skill.CREATIVITY":
+        "创造力",
+    "home.shelf.continue":
+        "继续游戏",
+    "home.shelf.quick":
+        "5 分钟小憩",
+    "home.shelf.quickSub":
+        "即点即玩，每局只需几分钟。",
+    "home.shelf.brain":
+        "锻炼记忆与逻辑",
+    "home.shelf.brainSub":
+        "解谜、配对、麻将和数字游戏。",
+    "home.shelf.friends":
+        "和朋友一起玩",
+    "home.shelf.friendsSub":
+        "有分数，可挑战好友超越。",
+    "home.shelf.fresh":
+        "新上架",
+    "home.shelf.freshSub":
+        "30 天试玩中，你的游玩帮助决定去留。",
+    "home.categories":
+        "按类别",
+    "home.allGames":
+        "查看全部游戏",
+    "home.awaited":
+        "值得期待的游戏",
+    "share.title":
+        "分享",
+    "share.titleChallenge":
+        "挑战好友",
+    "share.close":
+        "关闭",
+    "share.copiedZalo":
+        "链接已复制，请粘贴到 Zalo 聊天中。",
+    "share.copiedMessenger":
+        "链接已复制，请粘贴到 Messenger。",
+    "share.copiedTiktok":
+        "链接已复制，请粘贴到 TikTok 私信。",
+    "share.failed":
+        "无法生成链接，请重试。",
+    "share.resultText":
+        "我刚在 Game9K 的 {game} 中得了 {score} 分。",
+    "landing.opening":
+        "正在打开 {game}…",
+    "landing.openingHome":
+        "正在打开 Game9K…",
+    "landing.open":
+        "立即打开",
+    "landing.unknown":
+        "此链接已失效，但游戏仍在等你。",
+    "landing.home":
+        "返回首页",
+    "challenge.title":
+        "挑战",
+    "challenge.friend":
+        "你的朋友",
+    "challenge.headline":
+        "{name} 在 {game} 中得了 {score} 分。你能超越吗？",
+    "challenge.lowerBetter":
+        "此游戏分数越低越好。",
+    "challenge.accept":
+        "接受挑战",
+    "challenge.expired":
+        "此挑战已过期。",
+    "challenge.playGame":
+        "玩这个游戏",
+    "challenge.daysLeft":
+        "还剩 {days} 天",
+    "challenge.yourBest":
+        "你的最佳：{score}",
+    "challenge.beaten":
+        "你超越了 {name}！",
+    "challenge.behind":
+        "还差 {n} 分。",
+    "challenge.rematch":
+        "反向挑战",
+    "challenge.own":
+        "这是你发起的挑战，把链接发给朋友吧。",
+    "challenge.target":
+        "目标分数：{score}",
+    "challenge.accepted":
+        "已接受挑战。7 天内的每局都计入。",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "复制链接",
+    "sheet.more":
+        "更多…",
+    "sheet.copied":
+        "链接已复制。",
+    "challenge.beatenAnon":
+        "你超越了挑战分数！",
+    "mych.title":
+        "我的挑战",
+    "mych.sent":
+        "我发起的",
+    "mych.taken":
+        "我接受的",
+    "mych.empty":
+        "还没有挑战。玩一局有分数的游戏，然后点“挑战好友”。",
+    "mych.stats":
+        "{n} 人接受 · {b} 人超越",
+    "mych.guestNote":
+        "这是本设备的挑战记录。登录可在所有设备上保留。",
+    "mych.open":
+        "打开",
+    "mych.expired":
+        "已过期",
+    "mych.notPlayed":
+        "尚未游玩",
+    "signIn.zalo":
+        "使用 Zalo 登录",
+    "signIn.tagline":
+        "在所有设备上保留你的纪录和连续天数",
+    "signIn.otherWays":
+        "其他方式",
+    "signIn.guestNote":
+        "你在此设备上的进度会转入你的账户。",
+    "time.warnGame":
+        "今天这个游戏还剩 {minutes} 分钟",
+    "time.warnDay":
+        "今天还剩 {minutes} 分钟",
+    "time.ok":
+        "知道了",
+    "time.hitTitle":
+        "今天玩得够多了",
+    "time.hitGame":
+        "你今天已经玩这个游戏 60 分钟了。明天见！",
+    "time.hitDay":
+        "你今天已在 Game9K 玩了 180 分钟。明天见！",
+    "time.ageTitle":
+        "此游戏仅限 18 岁以上玩家",
+    "time.ageBlocked":
+        "去首页试试别的游戏吧。",
+    "time.seeToday":
+        "查看游戏时间",
+    "time.breakTitle":
+        "休息一下吧？",
+    "time.breakText":
+        "你已经连续玩了 60 分钟。站起来喝点水，让眼睛休息一下再回来。",
+    "time.breakContinue":
+        "继续玩",
+    "time.title":
+        "游戏时间",
+    "time.allDevices":
+        "统计你登录的所有设备。",
+    "time.thisDevice":
+        "仅统计此设备。登录即可合并所有设备。",
+    "time.today":
+        "今天",
+    "time.week":
+        "过去 7 天",
+    "time.minutes":
+        "{n} 分钟",
+    "time.none":
+        "你今天还没玩过游戏。",
+    "time.minorRule":
+        "未满 18 岁账户：每个游戏最多 60 分钟，每天最多 180 分钟（第 147 号法令）。",
+    "age.title":
+        "你是哪一年出生的？",
+    "age.why":
+        "Game9K 需要你的出生年份来执行未满 18 岁的游戏时间规定。我们不询问日月，也不会向任何人显示。",
+    "age.yearLabel":
+        "出生年份",
+    "age.pick":
+        "选择年份",
+    "age.minorNote":
+        "你的账户将限制每个游戏 60 分钟、每天 180 分钟，资料保持私密。",
+    "age.confirm":
+        "确认",
+    "age.changeRule":
+        "你可以在“游戏时间”页面每 30 天修改一次出生年份。",
+    "age.adminRule":
+        "改为 18 岁以上需要管理员审核。",
+    "age.failed":
+        "保存失败，请重试。",
+    "age.save":
+        "保存",
+    "age.saved":
+        "已保存。",
+    "age.pendingAdmin":
+        "请求已发送，管理员会尽快审核。",
+    "age.pendingYear":
+        "待审核：{year} 年。",
+    "age.tooSoon":
+        "你最近修改过，{date} 起可再次修改。",
+    "friends.title":
+        "好友群组",
+    "friends.subtitle":
+        "每周和朋友家人比拼 XP。没有聊天，也没人看到你的游戏时间。",
+    "friends.signInText":
+        "登录后即可创建或加入好友群组。",
+    "friends.members":
+        "{n} 人",
+    "friends.paused":
+        "已暂停分享",
+    "friends.empty":
+        "你还没有加入任何群组。创建一个或输入朋友的邀请码。",
+    "friends.nickname":
+        "群内昵称",
+    "friends.nicknameHint":
+        "例如：小娜",
+    "friends.privacy":
+        "群组只能看到你的昵称、连续天数、本周 XP 和你置顶的纪录。",
+    "friends.joinTitle":
+        "用邀请码加入",
+    "friends.code":
+        "邀请码",
+    "friends.join":
+        "加入",
+    "friends.previewLine":
+        "群组“{name}” · {n} 人",
+    "friends.createTitle":
+        "创建群组",
+    "friends.groupName":
+        "群组名称",
+    "friends.groupNameHint":
+        "例如：10A 班",
+    "friends.create":
+        "创建",
+    "friends.err.tooMany":
+        "每人最多加入 5 个群组，请先退出一个。",
+    "friends.err.full":
+        "该群组已满 50 人。",
+    "friends.err.invite":
+        "邀请码错误、已过期或已撤销。",
+    "friends.err.name":
+        "请输入名称和昵称。",
+    "friends.err.notMember":
+        "你不在这个群组中。",
+    "friends.err.slow":
+        "请稍后再试。",
+    "friends.err.generic":
+        "出错了，请重试。",
+    "friends.back":
+        "好友群组",
+    "friends.weekNote":
+        "周榜从周一开始",
+    "friends.board":
+        "本周 XP",
+    "friends.owner":
+        "群主",
+    "friends.you":
+        "你",
+    "friends.pausedOther":
+        "暂停分享中",
+    "friends.streak":
+        "🔥 {n} 天",
+    "friends.pinned":
+        "📌 {game}：{score}",
+    "friends.inviteTitle":
+        "邀请他人",
+    "friends.inviteRule":
+        "邀请码有效 24 小时，最多使用 49 次，可随时撤销。",
+    "friends.qrLabel":
+        "扫码加入",
+    "friends.expires":
+        "{time} 过期",
+    "friends.copyLink":
+        "复制邀请链接",
+    "friends.newCode":
+        "生成邀请码",
+    "friends.inviteLine":
+        "有效邀请码：{used}/{max} 次 · {time} 过期",
+    "friends.revoke":
+        "撤销",
+    "friends.mySettings":
+        "你的设置",
+    "friends.pauseLabel":
+        "暂停向此群组分享 XP、连续天数和纪录",
+    "friends.leave":
+        "退出群组",
+    "friends.leaveAsk":
+        "退出此群组？",
+    "friends.leaveOwner":
+        "退出？群主将转给最早加入的成员。",
+    "friends.leaveLast":
+        "你是最后一位成员，退出将删除群组。继续？",
+    "nav.friends":
+        "好友",
+    "play.hiddenTitle":
+        "游戏暂时隐藏",
+    "play.hiddenText":
+        "该游戏正在复审，暂时无法在 Game9K 上玩。试试别的游戏吧。",
+    "play.hiddenSuggest":
+        "你可能会喜欢",
+    "games.sortBy":
+        "排序",
+    "games.sortQ":
+        "质量",
+    "games.sortNew":
+        "最新",
+    "games.sortPopular":
+        "本周最多人玩",
+    "skills.title":
+        "技能档案",
+    "skills.intro":
+        "每周将你的最佳成绩与过去 28 天玩过同一游戏的所有玩家比较，按 0–100 计分。没有总分。",
+    "skills.thisDevice":
+        "这是本设备的档案。登录即可在所有设备上保留。",
+    "skills.playMore":
+        "多玩几局即可看到",
+    "skills.latest":
+        "最近一周",
+    "skills.week":
+        "{date} 当周",
+    "skills.noScore":
+        "暂无分数",
+    "skills.table":
+        "以表格查看",
+    "skills.weekCol":
+        "周",
+    "skills.practiceTitle":
+        "练习{skill}",
+    "skills.practiceIntro":
+        "这是你目前最弱的技能。试试三阶段计划，或一款没玩过的游戏：",
+    "skills.planCta":
+        "{skill}练习计划",
+    "skills.empty":
+        "还没有技能分数。每周玩至少 3 局带技能标签的游戏后，分数会在每晚计算。",
+    "skills.offline":
+        "无法加载档案，请稍后再试。",
+    "skills.chartLabel":
+        "{skill}：12 周分数",
+    "nav.skills":
+        "技能",
+    "recap.title":
+        "回顾",
+    "recap.weekTitle":
+        "{from} – {to} 周",
+    "recap.weekEmpty":
+        "上周你没有玩。本周见！",
+    "recap.rounds":
+        "局",
+    "recap.minutes":
+        "游戏分钟",
+    "recap.days":
+        "游戏天数",
+    "recap.records":
+        "新纪录",
+    "recap.newGames":
+        "尝试的新游戏",
+    "recap.streak":
+        "当前连续天数",
+    "recap.topGame":
+        "玩得最多",
+    "recap.improved":
+        "进步最大：{skill}（+{n}）",
+    "recap.yearTitle":
+        "你的 {year} 年",
+    "recap.yearOpen":
+        "开放至 2 月 15 日，正好赶上春节。",
+    "recap.gamesPlayed":
+        "玩过的游戏",
+    "recap.longest":
+        "最长连续天数",
+    "recap.topGames":
+        "玩得最多的游戏",
+    "recap.topSkill":
+        "突出技能：{skill}",
+    "recap.cardAlt":
+        "{year} 年回顾卡片",
+    "recap.download":
+        "下载图片",
+    "recap.share":
+        "分享",
+    "recap.shareText":
+        "我在 Game9K 的 {year} 年：{rounds} 局，{games} 款游戏。你呢？",
+    "recap.publicNote":
+        "分享的图片不含游戏时长和技能分数。",
+    "recap.signInToShare":
+        "登录即可分享年度回顾。",
+    "quality.trial":
+        "试用中",
+    "quality.badgeLabel":
+        "质量分 {q}。为什么这款游戏上架",
+    "quality.trialLabel":
+        "游戏试运行中。为什么这款游戏上架",
+    "quality.sheetTitle":
+        "为什么这款游戏上架",
+    "quality.sheetIntro":
+        "Q（0–100）每晚根据过去 28 天大家玩这款游戏的情况与全库比较计算。",
+    "quality.trialBody":
+        "这款游戏 28 天内不足 200 次打开，还没有 Q 分。试运行期间，它同样通过了所有上架游戏的法律、安全和技术关卡。",
+    "quality.E":
+        "吸引力",
+    "quality.D":
+        "自我提升",
+    "quality.S":
+        "社交与传播",
+    "quality.T":
+        "技术",
+    "quality.P":
+        "精致与乐趣",
+    "quality.M":
+        "经济健康",
+    "quality.E.hint":
+        "人均时长与局数、次日回访",
+    "quality.S.hint":
+        "每千次打开的分享数、结果卡",
+    "quality.P.hint":
+        "评审团评分",
+    "quality.neutral":
+        "尚未测量：暂用中性值",
+    "quality.weight":
+        "权重 {w}%",
+    "quality.close":
+        "关闭",
+    "reminder.label":
+        "每日挑战提醒",
+    "reminder.help":
+        "晚上 7 点后若今天还没玩，应用内会出现一条小提示。不发邮件、不推送。保存在本设备。",
+    "reminder.off":
+        "关闭提醒",
+    "pin.add":
+        "置顶纪录",
+    "pin.remove":
+        "取消置顶",
+    "pin.done":
+        "已置顶到个人资料。",
+    "pin.limit":
+        "已置顶 3 款游戏，请先取消一个。",
+    "pin.noRecord":
+        "该游戏还没有已同步的纪录，请稍后再试。",
+    "pin.error":
+        "置顶失败，请稍后再试。",
+    "profile.highlights":
+        "成就",
+    "profile.level":
+        "等级",
+    "profile.longestStreak":
+        "最长连续天数",
+    "profile.gamesPlayed":
+        "玩过的游戏",
+    "profile.pinned":
+        "置顶纪录",
+    "profile.points":
+        "{n} 分",
+    "play.removedTitle":
+        "游戏已下架",
+    "play.removedText":
+        "Game9K 不提供纸牌游戏和带赌博元素的游戏。换个游戏试试吧。",
 };
 
 const es: Catalogue = {
@@ -6761,7 +8525,7 @@ const es: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Chicas",
+        "Moda y maquillaje",
     "play.showLess":
         "Mostrar menos",
     "play.browseAll":
@@ -6785,15 +8549,15 @@ const es: Catalogue = {
     "play.recentCount":
         "{count} juegos jugados",
     "nav.gamification":
-        "XP/HP y familia",
+        "Nivel e insignias",
     "gamif.title":
         "Tu trayectoria de juego",
     "gamif.subtitle":
-        "XP por empezar y terminar, HP para dosificarte: nunca una penalización por jugar.",
+        "XP por cada ronda, juego nuevo, récord y reto diario. Solo compites contigo.",
     "gamif.signInTitle":
-        "Inicia sesión para ver tu XP/HP",
+        "Inicia sesión para usar el rincón familiar",
     "gamif.signInText":
-        "El XP y el HP se conceden en el servidor a partir de eventos verificados: empezar, completar, reseñar y jugar títulos de ingenio.",
+        "Tu XP, racha e insignias se guardan en este dispositivo. Inicia sesión para conservarlos y ver tu historial de XP.",
     "gamif.hud.level":
         "Nivel",
     "gamif.hud.xp":
@@ -6960,6 +8724,594 @@ const es: Catalogue = {
         "No necesitas activarlo para invitar: un familiar no comparte nada; el jugador lo activa antes de aceptar.",
     "home.aboutLink":
         "Más sobre Game9K →",
+    "play.slowTitle":
+        "Carga lenta. ¿Probar un juego más ligero?",
+    "play.roundDoneAsk":
+        "¿Terminó la ronda?",
+    "result.title":
+        "Fin de la ronda",
+    "result.score":
+        "Esta ronda",
+    "result.best":
+        "Récord personal",
+    "result.newBest":
+        "¡Nuevo récord personal!",
+    "result.overBest":
+        "+{delta} sobre tu récord anterior",
+    "result.firstBest":
+        "Tu primer récord en este juego",
+    "result.noScore":
+        "Este juego aún no informa puntuaciones. La ronda cuenta igual.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Racha de {days} días",
+    "result.playAgain":
+        "Jugar otra vez",
+    "result.challenge":
+        "Reta a un amigo",
+    "result.share":
+        "Compartir",
+    "result.close":
+        "Cerrar",
+    "result.offline":
+        "Sin conexión · se sincronizará al volver",
+    "result.linkCopied":
+        "Enlace copiado",
+    "result.challengeText":
+        "Hice {score} puntos en {game} en Game9K. ¿Me superas?",
+    "result.shareText":
+        "Juega a {game} al instante en Game9K, sin instalar nada.",
+    "save.text":
+        "Tu progreso se guarda en este dispositivo. Inicia sesión para conservar récords y racha en cualquier dispositivo.",
+    "save.signIn":
+        "Iniciar sesión",
+    "save.later":
+        "Más tarde",
+    "save.done":
+        "{count} rondas guardadas en tu cuenta",
+    "save.doneNoRounds":
+        "El progreso de este dispositivo ya está en tu cuenta",
+    "gamif.event.ROUND_FINISHED":
+        "Terminaste una ronda",
+    "gamif.event.NEW_GAME_TRIED":
+        "Probaste un juego nuevo",
+    "gamif.event.PERSONAL_BEST":
+        "Superaste tu récord",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Reto diario completado",
+    "gamif.event.STREAK_MILESTONE":
+        "Hito de racha (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Recompensa duplicada eliminada al fusionar",
+    "gamif.rules.cap":
+        "máx. {cap}/día",
+    "gamif.longestStreak":
+        "Más larga: {count} días",
+    "gamif.restDayNote":
+        "Un día de descanso a la semana es automático y no rompe tu racha.",
+    "gamif.guestNote":
+        "Juegas como invitado: el progreso se guarda en este dispositivo.",
+    "badges.title":
+        "Insignias",
+    "badges.next":
+        "Siguiente: {target}",
+    "badges.maxed":
+        "Nivel máximo alcanzado",
+    "badges.plans":
+        "Insignias de planes de práctica",
+    "badge.explorer.name":
+        "Explorador",
+    "badge.explorer.desc":
+        "Juega {target} juegos distintos",
+    "badge.persistent.name":
+        "Constante",
+    "badge.persistent.desc":
+        "Mantén una racha de {target} días",
+    "badge.recorder.name":
+        "Rompe récords",
+    "badge.recorder.desc":
+        "Supera {target} récords personales",
+    "badge.guide.name":
+        "Guía",
+    "badge.guide.desc":
+        "{target} amigos invitados vuelven otro día",
+    "daily.title":
+        "Reto de hoy",
+    "daily.subtitle":
+        "Un juego y una meta pequeña al día. Complétalo: +20 XP y mantienes la racha.",
+    "daily.goal.ROUNDS":
+        "Juega {target} rondas de {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Juega a {game} durante {target} minutos",
+    "daily.goal.SCORE":
+        "Consigue {target} puntos en {game}",
+    "daily.reward":
+        "+20 XP al completarlo",
+    "daily.play":
+        "Jugar ahora",
+    "daily.done":
+        "Completado hoy",
+    "daily.progressRounds":
+        "{n}/{target} rondas",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Mejor de hoy: {n}",
+    "daily.none":
+        "Aún no hay reto hoy. Vuelve pronto.",
+    "daily.week":
+        "Últimos 7 días",
+    "daily.syncNote":
+        "El progreso se actualiza unos segundos después de cada ronda.",
+    "daily.reminder":
+        "Hoy no has jugado. Una ronda mantiene tu racha de {days} días.",
+    "daily.reminderStart":
+        "El reto de hoy te espera.",
+    "daily.dismiss":
+        "Ocultar",
+    "daily.open":
+        "Ver el reto",
+    "nav.daily":
+        "Reto",
+    "skill.MEMORY":
+        "Memoria",
+    "skill.LOGIC":
+        "Lógica",
+    "skill.REFLEX":
+        "Reflejos",
+    "skill.LANGUAGE":
+        "Lenguaje",
+    "skill.MATH":
+        "Matemáticas",
+    "skill.CREATIVITY":
+        "Creatividad",
+    "home.shelf.continue":
+        "Seguir jugando",
+    "home.shelf.quick":
+        "Pausas de 5 minutos",
+    "home.shelf.quickSub":
+        "Entra y juega; cada ronda dura unos minutos.",
+    "home.shelf.brain":
+        "Entrena memoria y lógica",
+    "home.shelf.brainSub":
+        "Puzles, parejas, mahjong y números.",
+    "home.shelf.friends":
+        "Juega con amigos",
+    "home.shelf.friendsSub":
+        "Con puntuación para retar a tus amigos.",
+    "home.shelf.fresh":
+        "Recién llegados",
+    "home.shelf.freshSub":
+        "En prueba 30 días: tu juego ayuda a decidir.",
+    "home.categories":
+        "Por categoría",
+    "home.allGames":
+        "Ver todos los juegos",
+    "home.awaited":
+        "Juegos muy esperados",
+    "share.title":
+        "Compartir",
+    "share.titleChallenge":
+        "Reta a tus amigos",
+    "share.close":
+        "Cerrar",
+    "share.copiedZalo":
+        "Enlace copiado. Pégalo en un chat de Zalo.",
+    "share.copiedMessenger":
+        "Enlace copiado. Pégalo en Messenger.",
+    "share.copiedTiktok":
+        "Enlace copiado. Pégalo en un mensaje de TikTok.",
+    "share.failed":
+        "No se pudo crear el enlace. Inténtalo de nuevo.",
+    "share.resultText":
+        "Acabo de sacar {score} puntos en {game} en Game9K.",
+    "landing.opening":
+        "Abriendo {game}…",
+    "landing.openingHome":
+        "Abriendo Game9K…",
+    "landing.open":
+        "Abrir ahora",
+    "landing.unknown":
+        "Este enlace ya no existe, pero los juegos siguen aquí.",
+    "landing.home":
+        "Ir al inicio",
+    "challenge.title":
+        "Reto",
+    "challenge.friend":
+        "Tu amigo",
+    "challenge.headline":
+        "{name} sacó {score} en {game}. ¿Puedes superarlo?",
+    "challenge.lowerBetter":
+        "En este juego, menos es mejor.",
+    "challenge.accept":
+        "Aceptar el reto",
+    "challenge.expired":
+        "Este reto ha caducado.",
+    "challenge.playGame":
+        "Jugar a este juego",
+    "challenge.daysLeft":
+        "Quedan {days} días",
+    "challenge.yourBest":
+        "Tu mejor marca: {score}",
+    "challenge.beaten":
+        "¡Superaste a {name}!",
+    "challenge.behind":
+        "Te faltan {n} puntos.",
+    "challenge.rematch":
+        "Devolver el reto",
+    "challenge.own":
+        "Este es tu reto. Envía el enlace a tus amigos.",
+    "challenge.target":
+        "Puntuación a superar: {score}",
+    "challenge.accepted":
+        "Reto aceptado. Cuentan todas las rondas de los próximos 7 días.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copiar enlace",
+    "sheet.more":
+        "Más…",
+    "sheet.copied":
+        "Enlace copiado.",
+    "challenge.beatenAnon":
+        "¡Superaste la puntuación del reto!",
+    "mych.title":
+        "Mis retos",
+    "mych.sent":
+        "Enviados",
+    "mych.taken":
+        "Aceptados",
+    "mych.empty":
+        "Aún no hay retos. Juega a algo con puntuación y pulsa «Retar».",
+    "mych.stats":
+        "{n} aceptaron · {b} te superaron",
+    "mych.guestNote":
+        "Son los retos de este dispositivo. Inicia sesión para conservarlos en todos.",
+    "mych.open":
+        "Abrir",
+    "mych.expired":
+        "Caducado",
+    "mych.notPlayed":
+        "Sin jugar",
+    "signIn.zalo":
+        "Iniciar sesión con Zalo",
+    "signIn.tagline":
+        "Conserva tus récords y tu racha en todos tus dispositivos",
+    "signIn.otherWays":
+        "Otras opciones",
+    "signIn.guestNote":
+        "Lo que has jugado en este dispositivo pasará a tu cuenta.",
+    "time.warnGame":
+        "Quedan {minutes} min para este juego hoy",
+    "time.warnDay":
+        "Quedan {minutes} min por hoy",
+    "time.ok":
+        "Entendido",
+    "time.hitTitle":
+        "Suficiente por hoy",
+    "time.hitGame":
+        "Hoy has jugado 60 minutos a este juego. ¡Hasta mañana!",
+    "time.hitDay":
+        "Hoy has jugado 180 minutos en Game9K. ¡Hasta mañana!",
+    "time.ageTitle":
+        "Este juego es para mayores de 18",
+    "time.ageBlocked":
+        "Prueba otro juego desde la página de inicio.",
+    "time.seeToday":
+        "Ver tiempo de juego",
+    "time.breakTitle":
+        "¿Un descanso?",
+    "time.breakText":
+        "Llevas 60 minutos seguidos. Levántate, bebe agua, descansa la vista y vuelve.",
+    "time.breakContinue":
+        "Seguir jugando",
+    "time.title":
+        "Tiempo de juego",
+    "time.allDevices":
+        "Cuenta todos los dispositivos donde inicias sesión.",
+    "time.thisDevice":
+        "Cuenta este dispositivo. Inicia sesión para unir todos.",
+    "time.today":
+        "Hoy",
+    "time.week":
+        "Últimos 7 días",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Hoy aún no has jugado.",
+    "time.minorRule":
+        "Cuentas de menores de 18: hasta 60 min por juego y 180 min al día (Decreto 147).",
+    "age.title":
+        "¿En qué año naciste?",
+    "age.why":
+        "Game9K necesita tu año de nacimiento para aplicar las reglas de tiempo a menores de 18. No pedimos día ni mes y no lo mostramos a nadie.",
+    "age.yearLabel":
+        "Año de nacimiento",
+    "age.pick":
+        "Elige un año",
+    "age.minorNote":
+        "Tu cuenta tendrá un límite de 60 min por juego y 180 min al día, y tu perfil será privado.",
+    "age.confirm":
+        "Confirmar",
+    "age.changeRule":
+        "Puedes cambiar tu año de nacimiento una vez cada 30 días en Tiempo de juego.",
+    "age.adminRule":
+        "Cambiar a mayor de 18 requiere aprobación de un administrador.",
+    "age.failed":
+        "No se pudo guardar. Inténtalo de nuevo.",
+    "age.save":
+        "Guardar",
+    "age.saved":
+        "Guardado.",
+    "age.pendingAdmin":
+        "Solicitud enviada. Un administrador la revisará pronto.",
+    "age.pendingYear":
+        "Pendiente de aprobación: {year}.",
+    "age.tooSoon":
+        "Lo cambiaste hace poco. Podrás cambiarlo desde el {date}.",
+    "friends.title":
+        "Grupos de amigos",
+    "friends.subtitle":
+        "Compite por XP cada semana con amigos y familia. Sin chat y nadie ve tu tiempo de juego.",
+    "friends.signInText":
+        "Inicia sesión para crear o unirte a un grupo.",
+    "friends.members":
+        "{n} miembros",
+    "friends.paused":
+        "compartir en pausa",
+    "friends.empty":
+        "Aún no estás en ningún grupo. Crea uno o introduce el código de un amigo.",
+    "friends.nickname":
+        "Apodo en el grupo",
+    "friends.nicknameHint":
+        "p. ej.: Mia",
+    "friends.privacy":
+        "El grupo solo ve tu apodo, racha, XP de esta semana y el récord que fijes.",
+    "friends.joinTitle":
+        "Unirse con un código",
+    "friends.code":
+        "Código",
+    "friends.join":
+        "Unirse",
+    "friends.previewLine":
+        "Grupo «{name}» · {n} miembros",
+    "friends.createTitle":
+        "Crear un grupo",
+    "friends.groupName":
+        "Nombre del grupo",
+    "friends.groupNameHint":
+        "p. ej.: Clase 10A",
+    "friends.create":
+        "Crear",
+    "friends.err.tooMany":
+        "Puedes estar en 5 grupos como máximo. Sal de uno primero.",
+    "friends.err.full":
+        "Este grupo ya tiene 50 miembros y está lleno.",
+    "friends.err.invite":
+        "El código es incorrecto, caducó o fue revocado.",
+    "friends.err.name":
+        "Escribe un nombre y un apodo.",
+    "friends.err.notMember":
+        "No estás en este grupo.",
+    "friends.err.slow":
+        "Ve más despacio e inténtalo de nuevo.",
+    "friends.err.generic":
+        "Algo salió mal. Inténtalo de nuevo.",
+    "friends.back":
+        "Grupos",
+    "friends.weekNote":
+        "El ranking semanal empieza el lunes",
+    "friends.board":
+        "XP de esta semana",
+    "friends.owner":
+        "admin",
+    "friends.you":
+        "tú",
+    "friends.pausedOther":
+        "Compartir en pausa",
+    "friends.streak":
+        "🔥 {n} días",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Invitar",
+    "friends.inviteRule":
+        "El código vale 24 horas y hasta 49 usos. Puedes revocarlo cuando quieras.",
+    "friends.qrLabel":
+        "Escanea para unirte",
+    "friends.expires":
+        "Caduca {time}",
+    "friends.copyLink":
+        "Copiar enlace",
+    "friends.newCode":
+        "Nuevo código",
+    "friends.inviteLine":
+        "Código activo: {used}/{max} usos · caduca {time}",
+    "friends.revoke":
+        "Revocar",
+    "friends.mySettings":
+        "Tus ajustes",
+    "friends.pauseLabel":
+        "Pausar compartir XP, racha y récords con este grupo",
+    "friends.leave":
+        "Salir del grupo",
+    "friends.leaveAsk":
+        "¿Salir de este grupo?",
+    "friends.leaveOwner":
+        "¿Salir? El grupo pasará al miembro más antiguo.",
+    "friends.leaveLast":
+        "Eres el último. Salir borra el grupo. ¿Continuar?",
+    "nav.friends":
+        "Amigos",
+    "play.hiddenTitle":
+        "Juego oculto temporalmente",
+    "play.hiddenText":
+        "Este juego está en revisión y no se puede jugar en Game9K por ahora. Prueba otro.",
+    "play.hiddenSuggest":
+        "Te puede gustar",
+    "games.sortBy":
+        "Ordenar",
+    "games.sortQ":
+        "Calidad",
+    "games.sortNew":
+        "Más nuevos",
+    "games.sortPopular":
+        "Más jugados esta semana",
+    "skills.title":
+        "Perfil de habilidades",
+    "skills.intro":
+        "Cada semana tus mejores marcas se comparan con todos los que jugaron los mismos juegos en los últimos 28 días, en una escala de 0 a 100. No hay puntuación total.",
+    "skills.thisDevice":
+        "Perfil de este dispositivo. Inicia sesión para conservarlo en todos.",
+    "skills.playMore":
+        "Juega más para verlo",
+    "skills.latest":
+        "Última semana",
+    "skills.week":
+        "Semana del {date}",
+    "skills.noScore":
+        "Sin puntuación",
+    "skills.table":
+        "Ver como tabla",
+    "skills.weekCol":
+        "Semana",
+    "skills.practiceTitle":
+        "Practica {skill}",
+    "skills.practiceIntro":
+        "Es tu habilidad más baja ahora mismo. Prueba un plan de 3 etapas o un juego que no hayas jugado:",
+    "skills.planCta":
+        "Plan para {skill}",
+    "skills.empty":
+        "Aún no hay puntuaciones. Se calculan cada noche cuando juegas al menos 3 rondas de juegos con habilidad en una semana.",
+    "skills.offline":
+        "No se pudo cargar el perfil. Inténtalo más tarde.",
+    "skills.chartLabel":
+        "{skill}: puntuaciones de 12 semanas",
+    "nav.skills":
+        "Habilidades",
+    "recap.title":
+        "Resumen",
+    "recap.weekTitle":
+        "Semana {from} – {to}",
+    "recap.weekEmpty":
+        "No jugaste la semana pasada. ¡Nos vemos esta semana!",
+    "recap.rounds":
+        "rondas",
+    "recap.minutes":
+        "minutos jugados",
+    "recap.days":
+        "días jugados",
+    "recap.records":
+        "nuevos récords",
+    "recap.newGames":
+        "juegos nuevos probados",
+    "recap.streak":
+        "días de racha actual",
+    "recap.topGame":
+        "Más jugado",
+    "recap.improved":
+        "Más mejorada: {skill} (+{n})",
+    "recap.yearTitle":
+        "Tu {year}",
+    "recap.yearOpen":
+        "Disponible hasta el 15 de febrero, a tiempo para el Tết.",
+    "recap.gamesPlayed":
+        "juegos jugados",
+    "recap.longest":
+        "racha más larga (días)",
+    "recap.topGames":
+        "Juegos más jugados",
+    "recap.topSkill":
+        "Habilidad destacada: {skill}",
+    "recap.cardAlt":
+        "Tarjeta del resumen {year}",
+    "recap.download":
+        "Descargar imagen",
+    "recap.share":
+        "Compartir",
+    "recap.shareText":
+        "Mi {year} en Game9K: {rounds} rondas, {games} juegos. ¿Y tú?",
+    "recap.publicNote":
+        "La imagen compartida no incluye tiempo de juego ni puntuaciones.",
+    "recap.signInToShare":
+        "Inicia sesión para compartir tu año.",
+    "quality.trial":
+        "En prueba",
+    "quality.badgeLabel":
+        "Puntuación de calidad {q}. Por qué este juego está en la estantería",
+    "quality.trialLabel":
+        "Juego en prueba. Por qué está en la estantería",
+    "quality.sheetTitle":
+        "Por qué este juego está en la estantería",
+    "quality.sheetIntro":
+        "Q (0–100) se calcula cada noche según cómo se jugó este juego en 28 días, comparado con todo el catálogo.",
+    "quality.trialBody":
+        "Este juego tiene menos de 200 sesiones en 28 días, no basta para un Q. Mientras está en prueba pasa los mismos filtros legales, de seguridad y técnicos que todos.",
+    "quality.E":
+        "Enganche",
+    "quality.D":
+        "Superación",
+    "quality.S":
+        "Social y compartir",
+    "quality.T":
+        "Técnica",
+    "quality.P":
+        "Pulido y diversión",
+    "quality.M":
+        "Salud económica",
+    "quality.E.hint":
+        "Tiempo y rondas por jugador, regreso al día siguiente",
+    "quality.S.hint":
+        "Compartidos por cada 1.000 sesiones, tarjetas de resultado",
+    "quality.P.hint":
+        "Puntuación del panel",
+    "quality.neutral":
+        "Aún sin medir: valor neutro por ahora",
+    "quality.weight":
+        "peso {w}%",
+    "quality.close":
+        "Cerrar",
+    "reminder.label":
+        "Recordatorio del reto diario",
+    "reminder.help":
+        "Desde las 19:00, si hoy no has jugado, aparece un aviso discreto en la app. Sin email ni notificaciones. Se guarda en este dispositivo.",
+    "reminder.off":
+        "Desactivar",
+    "pin.add":
+        "Fijar récord",
+    "pin.remove":
+        "Quitar",
+    "pin.done":
+        "Fijado en tu perfil.",
+    "pin.limit":
+        "Ya tienes 3 juegos fijados. Quita uno primero.",
+    "pin.noRecord":
+        "Aún no hay un récord sincronizado. Inténtalo en un momento.",
+    "pin.error":
+        "No se pudo fijar. Inténtalo más tarde.",
+    "profile.highlights":
+        "Logros",
+    "profile.level":
+        "Nivel",
+    "profile.longestStreak":
+        "racha más larga (días)",
+    "profile.gamesPlayed":
+        "juegos jugados",
+    "profile.pinned":
+        "Récords fijados",
+    "profile.points":
+        "{n} puntos",
+    "play.removedTitle":
+        "Juego retirado",
+    "play.removedText":
+        "Game9K no tiene juegos de cartas ni juegos basados en apuestas. Prueba otro.",
 };
 
 const hi: Catalogue = {
@@ -8486,7 +10838,7 @@ const hi: Catalogue = {
     "play.category.stickman":
         "स्टिकमैन",
     "play.category.girls":
-        "लड़कियाँ",
+        "फ़ैशन और मेकअप",
     "play.showLess":
         "कम दिखाएँ",
     "play.browseAll":
@@ -8510,15 +10862,15 @@ const hi: Catalogue = {
     "play.recentCount":
         "{count} गेम खेले",
     "nav.gamification":
-        "XP/HP और परिवार",
+        "लेवल और बैज",
     "gamif.title":
         "आपकी गेमिंग यात्रा",
     "gamif.subtitle":
-        "शुरू करने और पूरा करने पर XP, संतुलन के लिए HP — खेलने के समय पर कोई दंड नहीं।",
+        "हर राउंड, नए गेम, रिकॉर्ड और दैनिक चुनौती पर XP। मुकाबला सिर्फ़ ख़ुद से।",
     "gamif.signInTitle":
-        "अपना XP/HP देखने के लिए साइन इन करें",
+        "फ़ैमिली कॉर्नर के लिए साइन इन करें",
     "gamif.signInText":
-        "XP और HP सर्वर पर सत्यापित घटनाओं से मिलते हैं: गेम शुरू करना, पूरा करना, समीक्षा और सोच-वाले गेम खेलना।",
+        "ऊपर का XP, श्रृंखला और बैज इस डिवाइस पर सहेजे हैं। हर डिवाइस पर रखने और XP इतिहास देखने के लिए साइन इन करें।",
     "gamif.hud.level":
         "स्तर",
     "gamif.hud.xp":
@@ -8685,6 +11037,594 @@ const hi: Catalogue = {
         "आमंत्रित करने के लिए सक्रिय करना ज़रूरी नहीं: अभिभावक कुछ साझा नहीं करते; स्वीकारने से पहले खिलाड़ी सक्रिय करता है।",
     "home.aboutLink":
         "Game9K के बारे में और जानें →",
+    "play.slowTitle":
+        "धीरे लोड हो रहा है। हल्का गेम आज़माएँ?",
+    "play.roundDoneAsk":
+        "राउंड ख़त्म?",
+    "result.title":
+        "राउंड समाप्त",
+    "result.score":
+        "इस राउंड का स्कोर",
+    "result.best":
+        "व्यक्तिगत सर्वश्रेष्ठ",
+    "result.newBest":
+        "नया व्यक्तिगत रिकॉर्ड!",
+    "result.overBest":
+        "पुराने रिकॉर्ड से +{delta}",
+    "result.firstBest":
+        "इस गेम में आपका पहला रिकॉर्ड",
+    "result.noScore":
+        "यह गेम अभी स्कोर नहीं बताता। राउंड फिर भी गिना जाएगा।",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days} दिन की लगातार श्रृंखला",
+    "result.playAgain":
+        "फिर से खेलें",
+    "result.challenge":
+        "दोस्त को चुनौती दें",
+    "result.share":
+        "शेयर करें",
+    "result.close":
+        "बंद करें",
+    "result.offline":
+        "ऑफ़लाइन · ऑनलाइन होने पर सिंक होगा",
+    "result.linkCopied":
+        "लिंक कॉपी हो गया",
+    "result.challengeText":
+        "मैंने Game9K पर {game} में {score} अंक बनाए। क्या आप हरा सकते हैं?",
+    "result.shareText":
+        "Game9K पर {game} तुरंत खेलें, इंस्टॉल की ज़रूरत नहीं।",
+    "save.text":
+        "आपकी प्रगति इस डिवाइस पर सहेजी है। किसी भी डिवाइस पर रिकॉर्ड और श्रृंखला रखने के लिए साइन इन करें।",
+    "save.signIn":
+        "साइन इन करें",
+    "save.later":
+        "बाद में",
+    "save.done":
+        "{count} राउंड आपके खाते में सहेजे गए",
+    "save.doneNoRounds":
+        "इस डिवाइस की प्रगति अब आपके खाते में है",
+    "gamif.event.ROUND_FINISHED":
+        "एक राउंड पूरा किया",
+    "gamif.event.NEW_GAME_TRIED":
+        "नया गेम आज़माया",
+    "gamif.event.PERSONAL_BEST":
+        "व्यक्तिगत रिकॉर्ड तोड़ा",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "दैनिक चुनौती पूरी",
+    "gamif.event.STREAK_MILESTONE":
+        "श्रृंखला पड़ाव (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "प्रगति मिलाते समय दोहरा इनाम हटाया",
+    "gamif.rules.cap":
+        "अधिकतम {cap}/दिन",
+    "gamif.longestStreak":
+        "सबसे लंबी: {count} दिन",
+    "gamif.restDayNote":
+        "हर हफ़्ते एक आराम का दिन अपने आप मिलता है, श्रृंखला नहीं टूटती।",
+    "gamif.guestNote":
+        "आप मेहमान के रूप में खेल रहे हैं: प्रगति इस डिवाइस पर सहेजी है।",
+    "badges.title":
+        "बैज",
+    "badges.next":
+        "अगला: {target}",
+    "badges.maxed":
+        "सबसे ऊँचा स्तर पाया",
+    "badges.plans":
+        "अभ्यास योजना बैज",
+    "badge.explorer.name":
+        "खोजी",
+    "badge.explorer.desc":
+        "{target} अलग-अलग गेम खेलें",
+    "badge.persistent.name":
+        "लगनशील",
+    "badge.persistent.desc":
+        "{target} दिन की श्रृंखला बनाएँ",
+    "badge.recorder.name":
+        "रिकॉर्ड तोड़ने वाला",
+    "badge.recorder.desc":
+        "{target} व्यक्तिगत रिकॉर्ड तोड़ें",
+    "badge.guide.name":
+        "मार्गदर्शक",
+    "badge.guide.desc":
+        "आपके बुलाए {target} दोस्त किसी और दिन लौटकर खेलें",
+    "daily.title":
+        "आज की चुनौती",
+    "daily.subtitle":
+        "हर दिन एक गेम, एक छोटा लक्ष्य। पूरा करें: +20 XP और श्रृंखला बनी रहे।",
+    "daily.goal.ROUNDS":
+        "{game} के {target} राउंड खेलें",
+    "daily.goal.PLAY_MINUTES":
+        "{game} को {target} मिनट खेलें",
+    "daily.goal.SCORE":
+        "{game} में {target} अंक पाएँ",
+    "daily.reward":
+        "पूरा होने पर +20 XP",
+    "daily.play":
+        "अभी खेलें",
+    "daily.done":
+        "आज पूरा हुआ",
+    "daily.progressRounds":
+        "{n}/{target} राउंड",
+    "daily.progressMinutes":
+        "{n}/{target} मिनट",
+    "daily.progressScore":
+        "आज का सर्वश्रेष्ठ: {n}",
+    "daily.none":
+        "आज अभी कोई चुनौती नहीं। जल्द लौटें।",
+    "daily.week":
+        "पिछले 7 दिन",
+    "daily.syncNote":
+        "हर राउंड के कुछ सेकंड बाद प्रगति अपडेट होती है।",
+    "daily.reminder":
+        "आज आपने नहीं खेला। एक राउंड से {days} दिन की श्रृंखला बनी रहेगी।",
+    "daily.reminderStart":
+        "आज की चुनौती आपका इंतज़ार कर रही है।",
+    "daily.dismiss":
+        "छिपाएँ",
+    "daily.open":
+        "चुनौती देखें",
+    "nav.daily":
+        "चुनौती",
+    "skill.MEMORY":
+        "स्मृति",
+    "skill.LOGIC":
+        "तर्क",
+    "skill.REFLEX":
+        "प्रतिक्रिया",
+    "skill.LANGUAGE":
+        "भाषा",
+    "skill.MATH":
+        "गणित",
+    "skill.CREATIVITY":
+        "रचनात्मकता",
+    "home.shelf.continue":
+        "खेलना जारी रखें",
+    "home.shelf.quick":
+        "5 मिनट का मनोरंजन",
+    "home.shelf.quickSub":
+        "तुरंत खेलें; हर राउंड कुछ मिनट का।",
+    "home.shelf.brain":
+        "स्मृति और तर्क का अभ्यास",
+    "home.shelf.brainSub":
+        "पहेलियाँ, मिलान, माहजोंग और संख्या खेल।",
+    "home.shelf.friends":
+        "दोस्तों के साथ खेलें",
+    "home.shelf.friendsSub":
+        "स्कोर वाले खेल, दोस्तों को चुनौती दें।",
+    "home.shelf.fresh":
+        "नए खेल",
+    "home.shelf.freshSub":
+        "30 दिन के परीक्षण में — आपका खेलना तय करेगा।",
+    "home.categories":
+        "श्रेणी के अनुसार",
+    "home.allGames":
+        "सभी गेम देखें",
+    "home.awaited":
+        "इंतज़ार के लायक गेम",
+    "share.title":
+        "शेयर करें",
+    "share.titleChallenge":
+        "दोस्तों को चुनौती दें",
+    "share.close":
+        "बंद करें",
+    "share.copiedZalo":
+        "लिंक कॉपी हो गया। Zalo चैट में पेस्ट करें।",
+    "share.copiedMessenger":
+        "लिंक कॉपी हो गया। Messenger में पेस्ट करें।",
+    "share.copiedTiktok":
+        "लिंक कॉपी हो गया। TikTok संदेश में पेस्ट करें।",
+    "share.failed":
+        "लिंक नहीं बन सका। फिर से कोशिश करें।",
+    "share.resultText":
+        "मैंने Game9K पर {game} में {score} अंक बनाए।",
+    "landing.opening":
+        "{game} खुल रहा है…",
+    "landing.openingHome":
+        "Game9K खुल रहा है…",
+    "landing.open":
+        "अभी खोलें",
+    "landing.unknown":
+        "यह लिंक अब नहीं है, पर गेम अब भी यहाँ हैं।",
+    "landing.home":
+        "होम पेज पर जाएँ",
+    "challenge.title":
+        "चुनौती",
+    "challenge.friend":
+        "आपका दोस्त",
+    "challenge.headline":
+        "{name} ने {game} में {score} अंक बनाए। क्या आप आगे निकल सकते हैं?",
+    "challenge.lowerBetter":
+        "इस गेम में कम अंक बेहतर हैं।",
+    "challenge.accept":
+        "चुनौती स्वीकार करें",
+    "challenge.expired":
+        "यह चुनौती समाप्त हो गई है।",
+    "challenge.playGame":
+        "यह गेम खेलें",
+    "challenge.daysLeft":
+        "{days} दिन बाकी",
+    "challenge.yourBest":
+        "आपका सर्वश्रेष्ठ: {score}",
+    "challenge.beaten":
+        "आपने {name} को पीछे छोड़ दिया!",
+    "challenge.behind":
+        "{n} अंक और चाहिए।",
+    "challenge.rematch":
+        "वापस चुनौती दें",
+    "challenge.own":
+        "यह आपकी चुनौती है। दोस्तों को लिंक भेजें।",
+    "challenge.target":
+        "पार करने का स्कोर: {score}",
+    "challenge.accepted":
+        "चुनौती स्वीकार। अगले 7 दिनों का हर राउंड गिना जाएगा।",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "लिंक कॉपी करें",
+    "sheet.more":
+        "और…",
+    "sheet.copied":
+        "लिंक कॉपी हो गया।",
+    "challenge.beatenAnon":
+        "आपने चुनौती का स्कोर पार कर लिया!",
+    "mych.title":
+        "मेरी चुनौतियाँ",
+    "mych.sent":
+        "भेजी गईं",
+    "mych.taken":
+        "स्वीकार की गईं",
+    "mych.empty":
+        "अभी कोई चुनौती नहीं। स्कोर वाला गेम खेलें, फिर “चुनौती दें” दबाएँ।",
+    "mych.stats":
+        "{n} ने स्वीकार किया · {b} आगे निकले",
+    "mych.guestNote":
+        "ये इस डिवाइस की चुनौतियाँ हैं। हर डिवाइस पर रखने के लिए साइन इन करें।",
+    "mych.open":
+        "खोलें",
+    "mych.expired":
+        "समाप्त",
+    "mych.notPlayed":
+        "अभी नहीं खेला",
+    "signIn.zalo":
+        "Zalo से साइन इन करें",
+    "signIn.tagline":
+        "अपने रिकॉर्ड और स्ट्रीक हर डिवाइस पर रखें",
+    "signIn.otherWays":
+        "अन्य तरीके",
+    "signIn.guestNote":
+        "इस डिवाइस पर आपकी प्रगति आपके खाते में चली जाएगी।",
+    "time.warnGame":
+        "आज इस गेम के लिए {minutes} मिनट बचे हैं",
+    "time.warnDay":
+        "आज के लिए {minutes} मिनट बचे हैं",
+    "time.ok":
+        "ठीक है",
+    "time.hitTitle":
+        "आज के लिए इतना काफ़ी है",
+    "time.hitGame":
+        "आज आपने यह गेम 60 मिनट खेला। कल मिलते हैं!",
+    "time.hitDay":
+        "आज आपने Game9K पर 180 मिनट खेला। कल मिलते हैं!",
+    "time.ageTitle":
+        "यह गेम 18 वर्ष से अधिक के लिए है",
+    "time.ageBlocked":
+        "होम पेज से कोई और गेम आज़माएँ।",
+    "time.seeToday":
+        "खेलने का समय देखें",
+    "time.breakTitle":
+        "थोड़ा आराम करें?",
+    "time.breakText":
+        "आप लगातार 60 मिनट से खेल रहे हैं। उठें, पानी पिएँ, आँखों को आराम दें, फिर लौटें।",
+    "time.breakContinue":
+        "खेलना जारी रखें",
+    "time.title":
+        "खेलने का समय",
+    "time.allDevices":
+        "आपके साइन-इन वाले सभी डिवाइस पर गिना गया।",
+    "time.thisDevice":
+        "इस डिवाइस पर गिना गया। सभी डिवाइस जोड़ने के लिए साइन इन करें।",
+    "time.today":
+        "आज",
+    "time.week":
+        "पिछले 7 दिन",
+    "time.minutes":
+        "{n} मिनट",
+    "time.none":
+        "आज आपने अभी तक नहीं खेला।",
+    "time.minorRule":
+        "18 से कम उम्र के खाते: प्रति गेम 60 मिनट और प्रतिदिन 180 मिनट तक (डिक्री 147)।",
+    "age.title":
+        "आप किस साल पैदा हुए?",
+    "age.why":
+        "18 से कम उम्र के लिए खेल-समय नियम लागू करने हेतु Game9K को जन्म वर्ष चाहिए। हम दिन-महीना नहीं पूछते और इसे किसी को नहीं दिखाते।",
+    "age.yearLabel":
+        "जन्म वर्ष",
+    "age.pick":
+        "वर्ष चुनें",
+    "age.minorNote":
+        "आपके खाते पर प्रति गेम 60 मिनट और प्रतिदिन 180 मिनट की सीमा होगी, प्रोफ़ाइल निजी रहेगी।",
+    "age.confirm":
+        "पुष्टि करें",
+    "age.changeRule":
+        "आप 'खेलने का समय' पेज पर हर 30 दिन में एक बार जन्म वर्ष बदल सकते हैं।",
+    "age.adminRule":
+        "18 से अधिक में बदलने के लिए एडमिन की मंज़ूरी चाहिए।",
+    "age.failed":
+        "सहेजा नहीं जा सका। फिर कोशिश करें।",
+    "age.save":
+        "सहेजें",
+    "age.saved":
+        "सहेजा गया।",
+    "age.pendingAdmin":
+        "अनुरोध भेजा गया। एडमिन जल्द समीक्षा करेंगे।",
+    "age.pendingYear":
+        "मंज़ूरी बाकी: {year}।",
+    "age.tooSoon":
+        "आपने हाल ही में बदला है। {date} से फिर बदल सकते हैं।",
+    "friends.title":
+        "मित्र समूह",
+    "friends.subtitle":
+        "हर हफ़्ते दोस्तों और परिवार के साथ XP की दौड़। कोई चैट नहीं, आपका खेल-समय कोई नहीं देखता।",
+    "friends.signInText":
+        "समूह बनाने या जुड़ने के लिए साइन इन करें।",
+    "friends.members":
+        "{n} सदस्य",
+    "friends.paused":
+        "साझा करना रुका है",
+    "friends.empty":
+        "आप अभी किसी समूह में नहीं हैं। एक बनाएँ या दोस्त का कोड डालें।",
+    "friends.nickname":
+        "समूह में उपनाम",
+    "friends.nicknameHint":
+        "जैसे: मिया",
+    "friends.privacy":
+        "समूह केवल आपका उपनाम, स्ट्रीक, इस हफ़्ते का XP और पिन किया रिकॉर्ड देखता है।",
+    "friends.joinTitle":
+        "कोड से जुड़ें",
+    "friends.code":
+        "आमंत्रण कोड",
+    "friends.join":
+        "जुड़ें",
+    "friends.previewLine":
+        "समूह “{name}” · {n} सदस्य",
+    "friends.createTitle":
+        "समूह बनाएँ",
+    "friends.groupName":
+        "समूह का नाम",
+    "friends.groupNameHint":
+        "जैसे: कक्षा 10A",
+    "friends.create":
+        "बनाएँ",
+    "friends.err.tooMany":
+        "आप अधिकतम 5 समूहों में रह सकते हैं। पहले एक छोड़ें।",
+    "friends.err.full":
+        "इस समूह में पहले से 50 सदस्य हैं, यह भरा है।",
+    "friends.err.invite":
+        "कोड गलत है, समाप्त हो गया या रद्द किया गया।",
+    "friends.err.name":
+        "कृपया नाम और उपनाम दर्ज करें।",
+    "friends.err.notMember":
+        "आप इस समूह में नहीं हैं।",
+    "friends.err.slow":
+        "थोड़ा रुककर फिर कोशिश करें।",
+    "friends.err.generic":
+        "कुछ गलत हुआ। फिर कोशिश करें।",
+    "friends.back":
+        "मित्र समूह",
+    "friends.weekNote":
+        "साप्ताहिक बोर्ड सोमवार से",
+    "friends.board":
+        "इस हफ़्ते का XP",
+    "friends.owner":
+        "मालिक",
+    "friends.you":
+        "आप",
+    "friends.pausedOther":
+        "साझा करना रुका है",
+    "friends.streak":
+        "🔥 {n} दिन",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "लोगों को आमंत्रित करें",
+    "friends.inviteRule":
+        "कोड 24 घंटे और अधिकतम 49 बार चलता है। कभी भी रद्द कर सकते हैं।",
+    "friends.qrLabel":
+        "जुड़ने के लिए स्कैन करें",
+    "friends.expires":
+        "{time} पर समाप्त",
+    "friends.copyLink":
+        "आमंत्रण लिंक कॉपी करें",
+    "friends.newCode":
+        "नया कोड",
+    "friends.inviteLine":
+        "सक्रिय कोड: {used}/{max} उपयोग · {time} पर समाप्त",
+    "friends.revoke":
+        "रद्द करें",
+    "friends.mySettings":
+        "आपकी सेटिंग्स",
+    "friends.pauseLabel":
+        "इस समूह के साथ XP, स्ट्रीक और रिकॉर्ड साझा करना रोकें",
+    "friends.leave":
+        "समूह छोड़ें",
+    "friends.leaveAsk":
+        "यह समूह छोड़ें?",
+    "friends.leaveOwner":
+        "छोड़ें? स्वामित्व सबसे पुराने सदस्य को मिलेगा।",
+    "friends.leaveLast":
+        "आप अंतिम सदस्य हैं। छोड़ने पर समूह हट जाएगा। जारी रखें?",
+    "nav.friends":
+        "मित्र",
+    "play.hiddenTitle":
+        "गेम अस्थायी रूप से छिपा है",
+    "play.hiddenText":
+        "इस गेम की समीक्षा हो रही है, अभी Game9K पर नहीं खेल सकते। कोई और आज़माएँ।",
+    "play.hiddenSuggest":
+        "आपको पसंद आ सकता है",
+    "games.sortBy":
+        "क्रमबद्ध करें",
+    "games.sortQ":
+        "गुणवत्ता",
+    "games.sortNew":
+        "नवीनतम",
+    "games.sortPopular":
+        "इस हफ़्ते सबसे ज़्यादा खेले गए",
+    "skills.title":
+        "कौशल प्रोफ़ाइल",
+    "skills.intro":
+        "हर सप्ताह आपके सर्वश्रेष्ठ स्कोर की तुलना पिछले 28 दिनों में वही गेम खेलने वाले सभी खिलाड़ियों से 0–100 पैमाने पर की जाती है। कोई कुल स्कोर नहीं है।",
+    "skills.thisDevice":
+        "इस डिवाइस की प्रोफ़ाइल। हर डिवाइस पर रखने के लिए साइन इन करें।",
+    "skills.playMore":
+        "देखने के लिए और खेलें",
+    "skills.latest":
+        "पिछला सप्ताह",
+    "skills.week":
+        "{date} का सप्ताह",
+    "skills.noScore":
+        "कोई स्कोर नहीं",
+    "skills.table":
+        "तालिका के रूप में देखें",
+    "skills.weekCol":
+        "सप्ताह",
+    "skills.practiceTitle":
+        "{skill} का अभ्यास",
+    "skills.practiceIntro":
+        "यह अभी आपका सबसे कम कौशल है। 3 चरणों वाली योजना या ऐसा गेम आज़माएँ जो आपने नहीं खेला:",
+    "skills.planCta":
+        "{skill} अभ्यास योजना",
+    "skills.empty":
+        "अभी कोई कौशल स्कोर नहीं। सप्ताह में कौशल-टैग वाले गेम के कम से कम 3 राउंड खेलने पर स्कोर हर रात बनते हैं।",
+    "skills.offline":
+        "प्रोफ़ाइल लोड नहीं हुई। बाद में फिर कोशिश करें।",
+    "skills.chartLabel":
+        "{skill}: 12 सप्ताह के स्कोर",
+    "nav.skills":
+        "कौशल",
+    "recap.title":
+        "सारांश",
+    "recap.weekTitle":
+        "सप्ताह {from} – {to}",
+    "recap.weekEmpty":
+        "पिछले सप्ताह आपने नहीं खेला। इस सप्ताह मिलते हैं!",
+    "recap.rounds":
+        "राउंड",
+    "recap.minutes":
+        "मिनट खेले",
+    "recap.days":
+        "दिन खेले",
+    "recap.records":
+        "नए रिकॉर्ड",
+    "recap.newGames":
+        "नए गेम आज़माए",
+    "recap.streak":
+        "दिन की मौजूदा लड़ी",
+    "recap.topGame":
+        "सबसे ज़्यादा खेला",
+    "recap.improved":
+        "सबसे ज़्यादा सुधार: {skill} (+{n})",
+    "recap.yearTitle":
+        "आपका {year}",
+    "recap.yearOpen":
+        "15 फ़रवरी तक खुला — टेट के समय तक।",
+    "recap.gamesPlayed":
+        "गेम खेले",
+    "recap.longest":
+        "सबसे लंबी लड़ी (दिन)",
+    "recap.topGames":
+        "सबसे ज़्यादा खेले गए गेम",
+    "recap.topSkill":
+        "प्रमुख कौशल: {skill}",
+    "recap.cardAlt":
+        "{year} सारांश कार्ड",
+    "recap.download":
+        "छवि डाउनलोड करें",
+    "recap.share":
+        "साझा करें",
+    "recap.shareText":
+        "Game9K पर मेरा {year}: {rounds} राउंड, {games} गेम। आपका?",
+    "recap.publicNote":
+        "साझा छवि में खेलने का समय और कौशल स्कोर नहीं होते।",
+    "recap.signInToShare":
+        "अपना साल साझा करने के लिए साइन इन करें।",
+    "quality.trial":
+        "परीक्षण में",
+    "quality.badgeLabel":
+        "गुणवत्ता स्कोर {q}। यह गेम शेल्फ़ पर क्यों है",
+    "quality.trialLabel":
+        "गेम परीक्षण में है। यह शेल्फ़ पर क्यों है",
+    "quality.sheetTitle":
+        "यह गेम शेल्फ़ पर क्यों है",
+    "quality.sheetIntro":
+        "Q (0–100) हर रात पिछले 28 दिनों में लोगों के इस गेम को खेलने के तरीके से, पूरे कैटलॉग की तुलना में निकाला जाता है।",
+    "quality.trialBody":
+        "इस गेम के 28 दिनों में 200 से कम सत्र हैं, Q के लिए काफ़ी नहीं। परीक्षण के दौरान भी यह हर गेम जैसी कानूनी, सुरक्षा और तकनीकी जाँच पास करता है।",
+    "quality.E":
+        "आकर्षण",
+    "quality.D":
+        "आत्म-विकास",
+    "quality.S":
+        "सामाजिक और साझा",
+    "quality.T":
+        "तकनीकी",
+    "quality.P":
+        "निखार और मज़ा",
+    "quality.M":
+        "आर्थिक स्वास्थ्य",
+    "quality.E.hint":
+        "प्रति खिलाड़ी समय और राउंड, अगले दिन वापसी",
+    "quality.S.hint":
+        "प्रति 1,000 सत्र साझा, परिणाम कार्ड",
+    "quality.P.hint":
+        "चयन पैनल का स्कोर",
+    "quality.neutral":
+        "अभी मापा नहीं: फ़िलहाल तटस्थ मान",
+    "quality.weight":
+        "भार {w}%",
+    "quality.close":
+        "बंद करें",
+    "reminder.label":
+        "दैनिक चुनौती रिमाइंडर",
+    "reminder.help":
+        "शाम 7 बजे के बाद, अगर आज नहीं खेला, तो ऐप में एक छोटा संदेश दिखता है। कोई ईमेल या पुश नहीं। इस डिवाइस पर सहेजा गया।",
+    "reminder.off":
+        "बंद करें",
+    "pin.add":
+        "रिकॉर्ड पिन करें",
+    "pin.remove":
+        "पिन हटाएँ",
+    "pin.done":
+        "आपकी प्रोफ़ाइल पर पिन हुआ।",
+    "pin.limit":
+        "आपने 3 गेम पिन किए हैं। पहले एक हटाएँ।",
+    "pin.noRecord":
+        "इस गेम का कोई सिंक रिकॉर्ड अभी नहीं। थोड़ी देर में फिर कोशिश करें।",
+    "pin.error":
+        "पिन नहीं हुआ। बाद में कोशिश करें।",
+    "profile.highlights":
+        "उपलब्धियाँ",
+    "profile.level":
+        "स्तर",
+    "profile.longestStreak":
+        "सबसे लंबी लड़ी (दिन)",
+    "profile.gamesPlayed":
+        "गेम खेले",
+    "profile.pinned":
+        "पिन किए रिकॉर्ड",
+    "profile.points":
+        "{n} अंक",
+    "play.removedTitle":
+        "गेम हटा दिया गया",
+    "play.removedText":
+        "Game9K पर ताश के खेल और जुए वाले खेल नहीं हैं। कोई दूसरा गेम आज़माएँ।",
 };
 
 const ar: Catalogue = {
@@ -10211,7 +13151,7 @@ const ar: Catalogue = {
     "play.category.stickman":
         "ستيكمان",
     "play.category.girls":
-        "فتيات",
+        "الموضة والمكياج",
     "play.showLess":
         "عرض أقل",
     "play.browseAll":
@@ -10235,15 +13175,15 @@ const ar: Catalogue = {
     "play.recentCount":
         "لعبت {count} لعبة",
     "nav.gamification":
-        "XP/HP والعائلة",
+        "المستوى والشارات",
     "gamif.title":
         "رحلتك في اللعب",
     "gamif.subtitle":
-        "XP عند البدء والإنهاء، وHP لتنظيم الإيقاع — لا عقاب على وقت اللعب.",
+        "XP لكل جولة ولعبة جديدة ورقم شخصي وتحدٍّ يومي. تنافس نفسك فقط.",
     "gamif.signInTitle":
-        "سجّل الدخول لرؤية XP/HP",
+        "سجّل الدخول لاستخدام ركن العائلة",
     "gamif.signInText":
-        "يُمنح XP وHP على الخادم من أحداث موثّقة: بدء لعبة، إنهاؤها، تقييمها ولعب ألعاب التفكير.",
+        "نقاط XP والسلسلة والشارات أعلاه محفوظة على هذا الجهاز. سجّل الدخول للاحتفاظ بها على أي جهاز ولرؤية سجل XP.",
     "gamif.hud.level":
         "المستوى",
     "gamif.hud.xp":
@@ -10410,6 +13350,594 @@ const ar: Catalogue = {
         "لا تحتاج إلى التفعيل للدعوة: الوالد/ة لا يشارك شيئًا، واللاعب يفعّل قبل القبول.",
     "home.aboutLink":
         "تعرّف أكثر على Game9K →",
+    "play.slowTitle":
+        "التحميل بطيء. هل تجرّب لعبة أخف؟",
+    "play.roundDoneAsk":
+        "انتهت الجولة؟",
+    "result.title":
+        "انتهت الجولة",
+    "result.score":
+        "نتيجة هذه الجولة",
+    "result.best":
+        "أفضل نتيجة شخصية",
+    "result.newBest":
+        "رقم شخصي جديد!",
+    "result.overBest":
+        "‎+{delta} عن رقمك السابق",
+    "result.firstBest":
+        "أول رقم لك في هذه اللعبة",
+    "result.noScore":
+        "هذه اللعبة لا ترسل النتائج بعد. الجولة محسوبة رغم ذلك.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "سلسلة {days} أيام",
+    "result.playAgain":
+        "العب مجددًا",
+    "result.challenge":
+        "تحدَّ صديقًا",
+    "result.share":
+        "مشاركة",
+    "result.close":
+        "إغلاق",
+    "result.offline":
+        "غير متصل · ستتم المزامنة عند عودة الاتصال",
+    "result.linkCopied":
+        "تم نسخ الرابط",
+    "result.challengeText":
+        "سجّلت {score} نقطة في {game} على Game9K. هل تتفوق عليّ؟",
+    "result.shareText":
+        "العب {game} فورًا على Game9K دون تثبيت.",
+    "save.text":
+        "تقدّمك محفوظ على هذا الجهاز. سجّل الدخول للاحتفاظ بأرقامك وسلسلتك على أي جهاز.",
+    "save.signIn":
+        "تسجيل الدخول",
+    "save.later":
+        "لاحقًا",
+    "save.done":
+        "تم حفظ {count} جولة في حسابك",
+    "save.doneNoRounds":
+        "أصبح تقدّم هذا الجهاز في حسابك",
+    "gamif.event.ROUND_FINISHED":
+        "أنهيت جولة",
+    "gamif.event.NEW_GAME_TRIED":
+        "جرّبت لعبة جديدة",
+    "gamif.event.PERSONAL_BEST":
+        "حطّمت رقمك الشخصي",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "أكملت تحدي اليوم",
+    "gamif.event.STREAK_MILESTONE":
+        "محطة السلسلة (7، 30، 100)",
+    "gamif.event.MERGE_DEDUP":
+        "إزالة مكافأة مكررة عند دمج التقدّم",
+    "gamif.rules.cap":
+        "حتى {cap} يوميًا",
+    "gamif.longestStreak":
+        "الأطول: {count} يوم",
+    "gamif.restDayNote":
+        "يوم راحة واحد أسبوعيًا تلقائي ولا يقطع سلسلتك.",
+    "gamif.guestNote":
+        "أنت تلعب كضيف: التقدّم محفوظ على هذا الجهاز.",
+    "badges.title":
+        "الشارات",
+    "badges.next":
+        "التالي: {target}",
+    "badges.maxed":
+        "بلغت أعلى مستوى",
+    "badges.plans":
+        "شارات خطط التدريب",
+    "badge.explorer.name":
+        "المستكشف",
+    "badge.explorer.desc":
+        "العب {target} لعبة مختلفة",
+    "badge.persistent.name":
+        "المثابر",
+    "badge.persistent.desc":
+        "حافظ على سلسلة {target} يوم",
+    "badge.recorder.name":
+        "محطّم الأرقام",
+    "badge.recorder.desc":
+        "حطّم {target} أرقام شخصية",
+    "badge.guide.name":
+        "المرشد",
+    "badge.guide.desc":
+        "{target} أصدقاء دعوتهم يعودون في يوم آخر",
+    "daily.title":
+        "تحدّي اليوم",
+    "daily.subtitle":
+        "لعبة وهدف صغير كل يوم. أكمله لتحصل على ‎+20 XP وتحافظ على سلسلتك.",
+    "daily.goal.ROUNDS":
+        "العب {target} جولات من {game}",
+    "daily.goal.PLAY_MINUTES":
+        "العب {game} لمدة {target} دقائق",
+    "daily.goal.SCORE":
+        "سجّل {target} نقطة في {game}",
+    "daily.reward":
+        "‎+20 XP عند الإكمال",
+    "daily.play":
+        "العب الآن",
+    "daily.done":
+        "اكتمل اليوم",
+    "daily.progressRounds":
+        "{n}/{target} جولات",
+    "daily.progressMinutes":
+        "{n}/{target} دقيقة",
+    "daily.progressScore":
+        "الأفضل اليوم: {n}",
+    "daily.none":
+        "لا يوجد تحدٍّ اليوم بعد. عُد قريبًا.",
+    "daily.week":
+        "آخر 7 أيام",
+    "daily.syncNote":
+        "يتحدّث التقدّم بعد ثوانٍ من كل جولة.",
+    "daily.reminder":
+        "لم تلعب اليوم. جولة واحدة تحافظ على سلسلة {days} أيام.",
+    "daily.reminderStart":
+        "تحدّي اليوم بانتظارك.",
+    "daily.dismiss":
+        "إخفاء",
+    "daily.open":
+        "عرض التحدّي",
+    "nav.daily":
+        "التحدّي",
+    "skill.MEMORY":
+        "الذاكرة",
+    "skill.LOGIC":
+        "المنطق",
+    "skill.REFLEX":
+        "ردّ الفعل",
+    "skill.LANGUAGE":
+        "اللغة",
+    "skill.MATH":
+        "الرياضيات",
+    "skill.CREATIVITY":
+        "الإبداع",
+    "home.shelf.continue":
+        "تابع اللعب",
+    "home.shelf.quick":
+        "استراحة 5 دقائق",
+    "home.shelf.quickSub":
+        "ادخل والعب؛ كل جولة بضع دقائق.",
+    "home.shelf.brain":
+        "درّب الذاكرة والمنطق",
+    "home.shelf.brainSub":
+        "ألغاز ومطابقة وماجونغ وأرقام.",
+    "home.shelf.friends":
+        "العب مع الأصدقاء",
+    "home.shelf.friendsSub":
+        "ألعاب بنتيجة يتحدّاها أصدقاؤك.",
+    "home.shelf.fresh":
+        "جديد على الرف",
+    "home.shelf.freshSub":
+        "تجربة 30 يومًا، ولعبك يساعد في القرار.",
+    "home.categories":
+        "حسب الفئة",
+    "home.allGames":
+        "عرض كل الألعاب",
+    "home.awaited":
+        "ألعاب تستحق الانتظار",
+    "share.title":
+        "مشاركة",
+    "share.titleChallenge":
+        "تحدَّ أصدقاءك",
+    "share.close":
+        "إغلاق",
+    "share.copiedZalo":
+        "تم نسخ الرابط. الصقه في محادثة Zalo.",
+    "share.copiedMessenger":
+        "تم نسخ الرابط. الصقه في Messenger.",
+    "share.copiedTiktok":
+        "تم نسخ الرابط. الصقه في رسالة TikTok.",
+    "share.failed":
+        "تعذّر إنشاء الرابط. حاول مرة أخرى.",
+    "share.resultText":
+        "حصلت للتو على {score} في {game} على Game9K.",
+    "landing.opening":
+        "جارٍ فتح {game}…",
+    "landing.openingHome":
+        "جارٍ فتح Game9K…",
+    "landing.open":
+        "افتح الآن",
+    "landing.unknown":
+        "هذا الرابط لم يعد موجودًا، لكن الألعاب ما زالت هنا.",
+    "landing.home":
+        "الذهاب إلى الصفحة الرئيسية",
+    "challenge.title":
+        "تحدٍّ",
+    "challenge.friend":
+        "صديقك",
+    "challenge.headline":
+        "حصل {name} على {score} في {game}. هل تتفوّق عليه؟",
+    "challenge.lowerBetter":
+        "في هذه اللعبة، الأقل أفضل.",
+    "challenge.accept":
+        "اقبل التحدّي",
+    "challenge.expired":
+        "انتهت صلاحية هذا التحدّي.",
+    "challenge.playGame":
+        "العب هذه اللعبة",
+    "challenge.daysLeft":
+        "متبقٍّ {days} أيام",
+    "challenge.yourBest":
+        "أفضل نتيجة لك: {score}",
+    "challenge.beaten":
+        "لقد تفوّقت على {name}!",
+    "challenge.behind":
+        "تبقّى {n} نقطة.",
+    "challenge.rematch":
+        "ردّ التحدّي",
+    "challenge.own":
+        "هذا تحدّيك. أرسل الرابط لأصدقائك.",
+    "challenge.target":
+        "النتيجة المطلوب تجاوزها: {score}",
+    "challenge.accepted":
+        "تم قبول التحدّي. كل جولة خلال 7 أيام تُحتسب.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "نسخ الرابط",
+    "sheet.more":
+        "المزيد…",
+    "sheet.copied":
+        "تم نسخ الرابط.",
+    "challenge.beatenAnon":
+        "لقد تجاوزت نتيجة التحدّي!",
+    "mych.title":
+        "تحدّياتي",
+    "mych.sent":
+        "أرسلتها",
+    "mych.taken":
+        "قبلتها",
+    "mych.empty":
+        "لا تحدّيات بعد. العب لعبة بنتيجة ثم اضغط «تحدَّ».",
+    "mych.stats":
+        "{n} قبلوا · {b} تفوّقوا",
+    "mych.guestNote":
+        "هذه تحدّيات هذا الجهاز. سجّل الدخول للاحتفاظ بها على كل الأجهزة.",
+    "mych.open":
+        "فتح",
+    "mych.expired":
+        "منتهٍ",
+    "mych.notPlayed":
+        "لم تُلعب بعد",
+    "signIn.zalo":
+        "تسجيل الدخول عبر Zalo",
+    "signIn.tagline":
+        "احتفظ بأرقامك القياسية وسلسلة أيامك على كل جهاز",
+    "signIn.otherWays":
+        "طرق أخرى",
+    "signIn.guestNote":
+        "ستنتقل ما لعبته على هذا الجهاز إلى حسابك.",
+    "time.warnGame":
+        "تبقّى {minutes} دقيقة لهذه اللعبة اليوم",
+    "time.warnDay":
+        "تبقّى {minutes} دقيقة لليوم",
+    "time.ok":
+        "حسنًا",
+    "time.hitTitle":
+        "يكفي لعب اليوم",
+    "time.hitGame":
+        "لعبت هذه اللعبة 60 دقيقة اليوم. نراك غدًا!",
+    "time.hitDay":
+        "لعبت 180 دقيقة على Game9K اليوم. نراك غدًا!",
+    "time.ageTitle":
+        "هذه اللعبة لمن تجاوزوا 18 عامًا",
+    "time.ageBlocked":
+        "جرّب لعبة أخرى من الصفحة الرئيسية.",
+    "time.seeToday":
+        "عرض وقت اللعب",
+    "time.breakTitle":
+        "استراحة قصيرة؟",
+    "time.breakText":
+        "لعبت 60 دقيقة متواصلة. قم واشرب الماء وأرح عينيك ثم عد.",
+    "time.breakContinue":
+        "متابعة اللعب",
+    "time.title":
+        "وقت اللعب",
+    "time.allDevices":
+        "محسوب على كل الأجهزة التي سجّلت الدخول بها.",
+    "time.thisDevice":
+        "محسوب على هذا الجهاز. سجّل الدخول لجمع كل أجهزتك.",
+    "time.today":
+        "اليوم",
+    "time.week":
+        "آخر 7 أيام",
+    "time.minutes":
+        "{n} دقيقة",
+    "time.none":
+        "لم تلعب اليوم بعد.",
+    "time.minorRule":
+        "حسابات من هم دون 18: حتى 60 دقيقة لكل لعبة و180 دقيقة يوميًا (المرسوم 147).",
+    "age.title":
+        "في أي سنة وُلدت؟",
+    "age.why":
+        "يحتاج Game9K إلى سنة ميلادك لتطبيق قواعد وقت اللعب لمن هم دون 18. لا نسأل عن اليوم أو الشهر ولا نعرضها لأحد.",
+    "age.yearLabel":
+        "سنة الميلاد",
+    "age.pick":
+        "اختر سنة",
+    "age.minorNote":
+        "سيُحدَّد حسابك بـ60 دقيقة لكل لعبة و180 دقيقة يوميًا، ويبقى ملفك خاصًا.",
+    "age.confirm":
+        "تأكيد",
+    "age.changeRule":
+        "يمكنك تغيير سنة ميلادك مرة كل 30 يومًا من صفحة وقت اللعب.",
+    "age.adminRule":
+        "التغيير إلى أكثر من 18 يحتاج موافقة مشرف.",
+    "age.failed":
+        "تعذّر الحفظ. حاول مرة أخرى.",
+    "age.save":
+        "حفظ",
+    "age.saved":
+        "تم الحفظ.",
+    "age.pendingAdmin":
+        "أُرسل الطلب. سيراجعه مشرف قريبًا.",
+    "age.pendingYear":
+        "بانتظار الموافقة: {year}.",
+    "age.tooSoon":
+        "غيّرته مؤخرًا. يمكنك تغييره مجددًا من {date}.",
+    "friends.title":
+        "مجموعات الأصدقاء",
+    "friends.subtitle":
+        "تنافس على XP كل أسبوع مع الأصدقاء والعائلة. بلا دردشة، ولا يرى أحد وقت لعبك.",
+    "friends.signInText":
+        "سجّل الدخول لإنشاء مجموعة أو الانضمام إليها.",
+    "friends.members":
+        "{n} أعضاء",
+    "friends.paused":
+        "المشاركة متوقفة",
+    "friends.empty":
+        "لست في أي مجموعة بعد. أنشئ واحدة أو أدخل رمز صديق.",
+    "friends.nickname":
+        "الاسم المستعار في المجموعة",
+    "friends.nicknameHint":
+        "مثلًا: ميا",
+    "friends.privacy":
+        "ترى المجموعة اسمك المستعار وسلسلتك وXP هذا الأسبوع والرقم الذي تثبّته فقط.",
+    "friends.joinTitle":
+        "انضم برمز",
+    "friends.code":
+        "رمز الدعوة",
+    "friends.join":
+        "انضمام",
+    "friends.previewLine":
+        "مجموعة «{name}» · {n} أعضاء",
+    "friends.createTitle":
+        "إنشاء مجموعة",
+    "friends.groupName":
+        "اسم المجموعة",
+    "friends.groupNameHint":
+        "مثلًا: الصف 10A",
+    "friends.create":
+        "إنشاء",
+    "friends.err.tooMany":
+        "يمكنك الانضمام إلى 5 مجموعات كحد أقصى. غادر واحدة أولًا.",
+    "friends.err.full":
+        "هذه المجموعة ممتلئة بـ50 عضوًا.",
+    "friends.err.invite":
+        "الرمز خاطئ أو منتهٍ أو مُلغى.",
+    "friends.err.name":
+        "أدخل اسمًا واسمًا مستعارًا.",
+    "friends.err.notMember":
+        "لست في هذه المجموعة.",
+    "friends.err.slow":
+        "تمهّل قليلًا وحاول مجددًا.",
+    "friends.err.generic":
+        "حدث خطأ. حاول مجددًا.",
+    "friends.back":
+        "المجموعات",
+    "friends.weekNote":
+        "يبدأ الترتيب الأسبوعي يوم الاثنين",
+    "friends.board":
+        "XP هذا الأسبوع",
+    "friends.owner":
+        "المالك",
+    "friends.you":
+        "أنت",
+    "friends.pausedOther":
+        "المشاركة متوقفة",
+    "friends.streak":
+        "🔥 {n} أيام",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "ادعُ آخرين",
+    "friends.inviteRule":
+        "الرمز صالح 24 ساعة وحتى 49 استخدامًا. يمكنك إلغاؤه في أي وقت.",
+    "friends.qrLabel":
+        "امسح للانضمام",
+    "friends.expires":
+        "ينتهي {time}",
+    "friends.copyLink":
+        "نسخ رابط الدعوة",
+    "friends.newCode":
+        "رمز جديد",
+    "friends.inviteLine":
+        "رمز فعّال: {used}/{max} · ينتهي {time}",
+    "friends.revoke":
+        "إلغاء",
+    "friends.mySettings":
+        "إعداداتك",
+    "friends.pauseLabel":
+        "إيقاف مشاركة XP والسلسلة والأرقام مع هذه المجموعة",
+    "friends.leave":
+        "مغادرة المجموعة",
+    "friends.leaveAsk":
+        "مغادرة هذه المجموعة؟",
+    "friends.leaveOwner":
+        "مغادرة؟ ستنتقل الملكية لأقدم عضو.",
+    "friends.leaveLast":
+        "أنت آخر عضو. المغادرة تحذف المجموعة. متابعة؟",
+    "nav.friends":
+        "الأصدقاء",
+    "play.hiddenTitle":
+        "اللعبة مخفية مؤقتًا",
+    "play.hiddenText":
+        "هذه اللعبة قيد المراجعة ولا يمكن لعبها على Game9K حاليًا. جرّب لعبة أخرى.",
+    "play.hiddenSuggest":
+        "قد يعجبك",
+    "games.sortBy":
+        "ترتيب",
+    "games.sortQ":
+        "الجودة",
+    "games.sortNew":
+        "الأحدث",
+    "games.sortPopular":
+        "الأكثر لعبًا هذا الأسبوع",
+    "skills.title":
+        "ملف المهارات",
+    "skills.intro":
+        "كل أسبوع تُقارن أفضل نتائجك بكل من لعب الألعاب نفسها خلال آخر 28 يومًا، على مقياس من 0 إلى 100. لا توجد نتيجة إجمالية.",
+    "skills.thisDevice":
+        "ملف هذا الجهاز. سجّل الدخول للاحتفاظ به على كل الأجهزة.",
+    "skills.playMore":
+        "العب أكثر لترى",
+    "skills.latest":
+        "آخر أسبوع",
+    "skills.week":
+        "أسبوع {date}",
+    "skills.noScore":
+        "لا نتيجة",
+    "skills.table":
+        "عرض كجدول",
+    "skills.weekCol":
+        "الأسبوع",
+    "skills.practiceTitle":
+        "تدرّب على {skill}",
+    "skills.practiceIntro":
+        "هذه أضعف مهاراتك الآن. جرّب خطة من 3 مراحل أو لعبة لم تلعبها:",
+    "skills.planCta":
+        "خطة تدريب {skill}",
+    "skills.empty":
+        "لا توجد نتائج مهارات بعد. تُحسب كل ليلة عندما تلعب 3 جولات على الأقل من ألعاب ذات مهارة خلال الأسبوع.",
+    "skills.offline":
+        "تعذّر تحميل الملف. حاول لاحقًا.",
+    "skills.chartLabel":
+        "{skill}: نتائج 12 أسبوعًا",
+    "nav.skills":
+        "المهارات",
+    "recap.title":
+        "ملخّص",
+    "recap.weekTitle":
+        "الأسبوع {from} – {to}",
+    "recap.weekEmpty":
+        "لم تلعب الأسبوع الماضي. نراك هذا الأسبوع!",
+    "recap.rounds":
+        "جولات",
+    "recap.minutes":
+        "دقائق لعب",
+    "recap.days":
+        "أيام لعب",
+    "recap.records":
+        "أرقام قياسية جديدة",
+    "recap.newGames":
+        "ألعاب جديدة جُرّبت",
+    "recap.streak":
+        "أيام السلسلة الحالية",
+    "recap.topGame":
+        "الأكثر لعبًا",
+    "recap.improved":
+        "الأكثر تحسنًا: {skill} (+{n})",
+    "recap.yearTitle":
+        "عامك {year}",
+    "recap.yearOpen":
+        "متاح حتى 15 فبراير، في الوقت المناسب لعيد تيت.",
+    "recap.gamesPlayed":
+        "ألعاب لُعبت",
+    "recap.longest":
+        "أطول سلسلة (أيام)",
+    "recap.topGames":
+        "أكثر الألعاب لعبًا",
+    "recap.topSkill":
+        "المهارة الأبرز: {skill}",
+    "recap.cardAlt":
+        "بطاقة ملخّص {year}",
+    "recap.download":
+        "تنزيل الصورة",
+    "recap.share":
+        "مشاركة",
+    "recap.shareText":
+        "عامي {year} على Game9K: {rounds} جولة، {games} لعبة. وأنت؟",
+    "recap.publicNote":
+        "الصورة المشتركة لا تتضمن وقت اللعب ولا نتائج المهارات.",
+    "recap.signInToShare":
+        "سجّل الدخول لمشاركة عامك.",
+    "quality.trial":
+        "قيد التجربة",
+    "quality.badgeLabel":
+        "درجة الجودة {q}. لماذا هذه اللعبة على الرف",
+    "quality.trialLabel":
+        "اللعبة قيد التجربة. لماذا هي على الرف",
+    "quality.sheetTitle":
+        "لماذا هذه اللعبة على الرف",
+    "quality.sheetIntro":
+        "يُحسب Q (0–100) كل ليلة من طريقة لعب الناس لهذه اللعبة خلال 28 يومًا مقارنةً بالكتالوج كله.",
+    "quality.trialBody":
+        "لدى هذه اللعبة أقل من 200 جلسة في 28 يومًا، وهذا لا يكفي لـ Q. وهي قيد التجربة تجتاز البوابات القانونية والأمنية والتقنية نفسها كغيرها.",
+    "quality.E":
+        "الجاذبية",
+    "quality.D":
+        "تطوير الذات",
+    "quality.S":
+        "اجتماعي ومشاركة",
+    "quality.T":
+        "الجانب التقني",
+    "quality.P":
+        "الإتقان والمتعة",
+    "quality.M":
+        "الصحة الاقتصادية",
+    "quality.E.hint":
+        "الوقت والجولات لكل لاعب، والعودة في اليوم التالي",
+    "quality.S.hint":
+        "المشاركات لكل 1000 جلسة، بطاقات النتيجة",
+    "quality.P.hint":
+        "تقييم لجنة الاختيار",
+    "quality.neutral":
+        "لم يُقَس بعد: قيمة محايدة مؤقتًا",
+    "quality.weight":
+        "الوزن {w}%",
+    "quality.close":
+        "إغلاق",
+    "reminder.label":
+        "تذكير التحدي اليومي",
+    "reminder.help":
+        "من الساعة 7 مساءً، إن لم تلعب اليوم تظهر ملاحظة صغيرة في التطبيق. بلا بريد ولا إشعارات. يُحفظ على هذا الجهاز.",
+    "reminder.off":
+        "إيقاف",
+    "pin.add":
+        "تثبيت الرقم القياسي",
+    "pin.remove":
+        "إلغاء التثبيت",
+    "pin.done":
+        "تم التثبيت في ملفك.",
+    "pin.limit":
+        "ثبّتَّ 3 ألعاب. ألغِ تثبيت واحدة أولًا.",
+    "pin.noRecord":
+        "لا يوجد رقم متزامن لهذه اللعبة بعد. حاول بعد قليل.",
+    "pin.error":
+        "تعذّر التثبيت. حاول لاحقًا.",
+    "profile.highlights":
+        "الإنجازات",
+    "profile.level":
+        "المستوى",
+    "profile.longestStreak":
+        "أطول سلسلة (أيام)",
+    "profile.gamesPlayed":
+        "ألعاب لُعبت",
+    "profile.pinned":
+        "أرقام مثبّتة",
+    "profile.points":
+        "{n} نقطة",
+    "play.removedTitle":
+        "تمت إزالة اللعبة",
+    "play.removedText":
+        "لا يضم Game9K ألعاب الورق ولا الألعاب القائمة على المراهنة. جرّب لعبة أخرى.",
 };
 
 const fr: Catalogue = {
@@ -11936,7 +15464,7 @@ const fr: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Filles",
+        "Mode & maquillage",
     "play.showLess":
         "Réduire",
     "play.browseAll":
@@ -11960,15 +15488,15 @@ const fr: Catalogue = {
     "play.recentCount":
         "{count} jeux joués",
     "nav.gamification":
-        "XP/HP et famille",
+        "Niveau et badges",
     "gamif.title":
         "Votre parcours de jeu",
     "gamif.subtitle":
-        "De l’XP pour commencer et finir, des HP pour garder le rythme — jamais une sanction liée au temps de jeu.",
+        "Des XP pour chaque manche, nouveau jeu, record et défi du jour. Vous ne vous comparez qu'à vous-même.",
     "gamif.signInTitle":
-        "Connectez-vous pour voir vos XP/HP",
+        "Connectez-vous pour le coin famille",
     "gamif.signInText":
-        "Les XP et HP sont attribués par le serveur à partir d’événements vérifiés : commencer un jeu, le terminer, l’évaluer et jouer à des jeux de réflexion.",
+        "Vos XP, série et badges ci-dessus sont enregistrés sur cet appareil. Connectez-vous pour les garder partout et voir l'historique.",
     "gamif.hud.level":
         "Niveau",
     "gamif.hud.xp":
@@ -12135,6 +15663,594 @@ const fr: Catalogue = {
         "Pas besoin d’activer pour inviter : un parent ne partage rien ; le joueur active avant d’accepter.",
     "home.aboutLink":
         "En savoir plus sur Game9K →",
+    "play.slowTitle":
+        "Chargement lent. Essayer un jeu plus léger ?",
+    "play.roundDoneAsk":
+        "Manche terminée ?",
+    "result.title":
+        "Fin de la manche",
+    "result.score":
+        "Cette manche",
+    "result.best":
+        "Record personnel",
+    "result.newBest":
+        "Nouveau record personnel !",
+    "result.overBest":
+        "+{delta} par rapport à l'ancien record",
+    "result.firstBest":
+        "Votre premier record dans ce jeu",
+    "result.noScore":
+        "Ce jeu ne transmet pas encore de score. La manche compte quand même.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Série de {days} jours",
+    "result.playAgain":
+        "Rejouer",
+    "result.challenge":
+        "Défier un ami",
+    "result.share":
+        "Partager",
+    "result.close":
+        "Fermer",
+    "result.offline":
+        "Hors ligne · synchronisation au retour du réseau",
+    "result.linkCopied":
+        "Lien copié",
+    "result.challengeText":
+        "J'ai fait {score} points à {game} sur Game9K. Tu fais mieux ?",
+    "result.shareText":
+        "Joue à {game} tout de suite sur Game9K, sans installation.",
+    "save.text":
+        "Votre progression est enregistrée sur cet appareil. Connectez-vous pour garder records et série partout.",
+    "save.signIn":
+        "Se connecter",
+    "save.later":
+        "Plus tard",
+    "save.done":
+        "{count} manches enregistrées sur votre compte",
+    "save.doneNoRounds":
+        "La progression de cet appareil est liée à votre compte",
+    "gamif.event.ROUND_FINISHED":
+        "Manche terminée",
+    "gamif.event.NEW_GAME_TRIED":
+        "Nouveau jeu essayé",
+    "gamif.event.PERSONAL_BEST":
+        "Record personnel battu",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Défi du jour réussi",
+    "gamif.event.STREAK_MILESTONE":
+        "Palier de série (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Récompense en double retirée lors de la fusion",
+    "gamif.rules.cap":
+        "max {cap}/jour",
+    "gamif.longestStreak":
+        "Record : {count} jours",
+    "gamif.restDayNote":
+        "Un jour de repos par semaine est automatique et ne casse pas la série.",
+    "gamif.guestNote":
+        "Vous jouez en invité : la progression est enregistrée sur cet appareil.",
+    "badges.title":
+        "Badges",
+    "badges.next":
+        "Suivant : {target}",
+    "badges.maxed":
+        "Palier maximal atteint",
+    "badges.plans":
+        "Badges des parcours d'entraînement",
+    "badge.explorer.name":
+        "Explorateur",
+    "badge.explorer.desc":
+        "Jouez à {target} jeux différents",
+    "badge.persistent.name":
+        "Persévérant",
+    "badge.persistent.desc":
+        "Tenez une série de {target} jours",
+    "badge.recorder.name":
+        "Briseur de records",
+    "badge.recorder.desc":
+        "Battez {target} records personnels",
+    "badge.guide.name":
+        "Guide",
+    "badge.guide.desc":
+        "{target} amis invités reviennent un autre jour",
+    "daily.title":
+        "Défi du jour",
+    "daily.subtitle":
+        "Un jeu, un petit objectif par jour. Réussi : +20 XP et votre série continue.",
+    "daily.goal.ROUNDS":
+        "Jouez {target} manches de {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Jouez à {game} pendant {target} minutes",
+    "daily.goal.SCORE":
+        "Marquez {target} points à {game}",
+    "daily.reward":
+        "+20 XP une fois réussi",
+    "daily.play":
+        "Jouer",
+    "daily.done":
+        "Réussi aujourd'hui",
+    "daily.progressRounds":
+        "{n}/{target} manches",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Meilleur du jour : {n}",
+    "daily.none":
+        "Pas encore de défi aujourd'hui. Revenez bientôt.",
+    "daily.week":
+        "7 derniers jours",
+    "daily.syncNote":
+        "La progression se met à jour quelques secondes après chaque manche.",
+    "daily.reminder":
+        "Vous n'avez pas joué aujourd'hui. Une manche garde votre série de {days} jours.",
+    "daily.reminderStart":
+        "Le défi du jour vous attend.",
+    "daily.dismiss":
+        "Masquer",
+    "daily.open":
+        "Voir le défi",
+    "nav.daily":
+        "Défi",
+    "skill.MEMORY":
+        "Mémoire",
+    "skill.LOGIC":
+        "Logique",
+    "skill.REFLEX":
+        "Réflexes",
+    "skill.LANGUAGE":
+        "Langage",
+    "skill.MATH":
+        "Maths",
+    "skill.CREATIVITY":
+        "Créativité",
+    "home.shelf.continue":
+        "Reprendre",
+    "home.shelf.quick":
+        "Pauses de 5 minutes",
+    "home.shelf.quickSub":
+        "On lance et on joue : quelques minutes par manche.",
+    "home.shelf.brain":
+        "Mémoire et logique",
+    "home.shelf.brainSub":
+        "Énigmes, paires, mahjong et chiffres.",
+    "home.shelf.friends":
+        "À jouer entre amis",
+    "home.shelf.friendsSub":
+        "Avec un score que vos amis peuvent battre.",
+    "home.shelf.fresh":
+        "Nouveautés",
+    "home.shelf.freshSub":
+        "À l'essai 30 jours : vos parties aident à décider.",
+    "home.categories":
+        "Par catégorie",
+    "home.allGames":
+        "Voir tous les jeux",
+    "home.awaited":
+        "Jeux très attendus",
+    "share.title":
+        "Partager",
+    "share.titleChallenge":
+        "Défiez vos amis",
+    "share.close":
+        "Fermer",
+    "share.copiedZalo":
+        "Lien copié. Collez-le dans une discussion Zalo.",
+    "share.copiedMessenger":
+        "Lien copié. Collez-le dans Messenger.",
+    "share.copiedTiktok":
+        "Lien copié. Collez-le dans un message TikTok.",
+    "share.failed":
+        "Impossible de créer le lien. Réessayez.",
+    "share.resultText":
+        "Je viens de faire {score} à {game} sur Game9K.",
+    "landing.opening":
+        "Ouverture de {game}…",
+    "landing.openingHome":
+        "Ouverture de Game9K…",
+    "landing.open":
+        "Ouvrir",
+    "landing.unknown":
+        "Ce lien n'existe plus, mais les jeux sont toujours là.",
+    "landing.home":
+        "Aller à l'accueil",
+    "challenge.title":
+        "Défi",
+    "challenge.friend":
+        "Votre ami",
+    "challenge.headline":
+        "{name} a fait {score} à {game}. Saurez-vous faire mieux ?",
+    "challenge.lowerBetter":
+        "Dans ce jeu, moins c'est mieux.",
+    "challenge.accept":
+        "Relever le défi",
+    "challenge.expired":
+        "Ce défi a expiré.",
+    "challenge.playGame":
+        "Jouer à ce jeu",
+    "challenge.daysLeft":
+        "Encore {days} jours",
+    "challenge.yourBest":
+        "Votre meilleur : {score}",
+    "challenge.beaten":
+        "Vous avez battu {name} !",
+    "challenge.behind":
+        "Encore {n} points.",
+    "challenge.rematch":
+        "Relancer le défi",
+    "challenge.own":
+        "C'est votre défi. Envoyez le lien à vos amis.",
+    "challenge.target":
+        "Score à battre : {score}",
+    "challenge.accepted":
+        "Défi accepté. Chaque manche des 7 prochains jours compte.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copier le lien",
+    "sheet.more":
+        "Plus…",
+    "sheet.copied":
+        "Lien copié.",
+    "challenge.beatenAnon":
+        "Vous avez battu le score du défi !",
+    "mych.title":
+        "Mes défis",
+    "mych.sent":
+        "Envoyés",
+    "mych.taken":
+        "Acceptés",
+    "mych.empty":
+        "Aucun défi pour l'instant. Jouez à un jeu avec score, puis touchez « Défier ».",
+    "mych.stats":
+        "{n} acceptés · {b} vous ont battu",
+    "mych.guestNote":
+        "Ce sont les défis de cet appareil. Connectez-vous pour les garder partout.",
+    "mych.open":
+        "Ouvrir",
+    "mych.expired":
+        "Expiré",
+    "mych.notPlayed":
+        "Pas encore joué",
+    "signIn.zalo":
+        "Se connecter avec Zalo",
+    "signIn.tagline":
+        "Gardez vos records et votre série sur tous vos appareils",
+    "signIn.otherWays":
+        "Autres options",
+    "signIn.guestNote":
+        "Votre progression sur cet appareil sera transférée sur votre compte.",
+    "time.warnGame":
+        "Encore {minutes} min pour ce jeu aujourd'hui",
+    "time.warnDay":
+        "Encore {minutes} min pour aujourd'hui",
+    "time.ok":
+        "Compris",
+    "time.hitTitle":
+        "Assez joué pour aujourd'hui",
+    "time.hitGame":
+        "Tu as joué 60 minutes à ce jeu aujourd'hui. À demain !",
+    "time.hitDay":
+        "Tu as joué 180 minutes sur Game9K aujourd'hui. À demain !",
+    "time.ageTitle":
+        "Ce jeu est réservé aux plus de 18 ans",
+    "time.ageBlocked":
+        "Essaie un autre jeu depuis l'accueil.",
+    "time.seeToday":
+        "Voir le temps de jeu",
+    "time.breakTitle":
+        "Une petite pause ?",
+    "time.breakText":
+        "Tu joues depuis 60 minutes d'affilée. Lève-toi, bois de l'eau, repose tes yeux, puis reviens.",
+    "time.breakContinue":
+        "Continuer",
+    "time.title":
+        "Temps de jeu",
+    "time.allDevices":
+        "Compté sur tous vos appareils connectés.",
+    "time.thisDevice":
+        "Compté sur cet appareil. Connectez-vous pour tout regrouper.",
+    "time.today":
+        "Aujourd'hui",
+    "time.week":
+        "7 derniers jours",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Tu n'as pas encore joué aujourd'hui.",
+    "time.minorRule":
+        "Comptes de moins de 18 ans : 60 min par jeu et 180 min par jour maximum (décret 147).",
+    "age.title":
+        "En quelle année es-tu né(e) ?",
+    "age.why":
+        "Game9K a besoin de ton année de naissance pour appliquer les règles de temps de jeu des moins de 18 ans. Ni jour ni mois, et elle n'est montrée à personne.",
+    "age.yearLabel":
+        "Année de naissance",
+    "age.pick":
+        "Choisir une année",
+    "age.minorNote":
+        "Ton compte sera limité à 60 min par jeu et 180 min par jour, et ton profil restera privé.",
+    "age.confirm":
+        "Confirmer",
+    "age.changeRule":
+        "Tu peux modifier ton année de naissance une fois tous les 30 jours dans Temps de jeu.",
+    "age.adminRule":
+        "Passer à plus de 18 ans nécessite l'accord d'un administrateur.",
+    "age.failed":
+        "Échec de l'enregistrement. Réessaie.",
+    "age.save":
+        "Enregistrer",
+    "age.saved":
+        "Enregistré.",
+    "age.pendingAdmin":
+        "Demande envoyée. Un administrateur l'examinera bientôt.",
+    "age.pendingYear":
+        "En attente d'approbation : {year}.",
+    "age.tooSoon":
+        "Modifié récemment. Tu pourras le changer à partir du {date}.",
+    "friends.title":
+        "Groupes d'amis",
+    "friends.subtitle":
+        "Course à l'XP chaque semaine entre amis et en famille. Pas de chat, et personne ne voit ton temps de jeu.",
+    "friends.signInText":
+        "Connecte-toi pour créer ou rejoindre un groupe.",
+    "friends.members":
+        "{n} membres",
+    "friends.paused":
+        "partage en pause",
+    "friends.empty":
+        "Tu n'es dans aucun groupe. Crées-en un ou saisis le code d'un ami.",
+    "friends.nickname":
+        "Pseudo dans le groupe",
+    "friends.nicknameHint":
+        "ex. : Mia",
+    "friends.privacy":
+        "Le groupe voit seulement ton pseudo, ta série, l'XP de la semaine et le record épinglé.",
+    "friends.joinTitle":
+        "Rejoindre avec un code",
+    "friends.code":
+        "Code d'invitation",
+    "friends.join":
+        "Rejoindre",
+    "friends.previewLine":
+        "Groupe « {name} » · {n} membres",
+    "friends.createTitle":
+        "Créer un groupe",
+    "friends.groupName":
+        "Nom du groupe",
+    "friends.groupNameHint":
+        "ex. : Classe de 2nde A",
+    "friends.create":
+        "Créer",
+    "friends.err.tooMany":
+        "5 groupes maximum. Quitte d'abord un groupe.",
+    "friends.err.full":
+        "Ce groupe a déjà 50 membres, il est complet.",
+    "friends.err.invite":
+        "Code incorrect, expiré ou révoqué.",
+    "friends.err.name":
+        "Saisis un nom et un pseudo.",
+    "friends.err.notMember":
+        "Tu n'es pas dans ce groupe.",
+    "friends.err.slow":
+        "Doucement, réessaie dans un instant.",
+    "friends.err.generic":
+        "Une erreur s'est produite. Réessaie.",
+    "friends.back":
+        "Groupes",
+    "friends.weekNote":
+        "Classement hebdo dès lundi",
+    "friends.board":
+        "XP de la semaine",
+    "friends.owner":
+        "créateur",
+    "friends.you":
+        "toi",
+    "friends.pausedOther":
+        "Partage en pause",
+    "friends.streak":
+        "🔥 {n} jours",
+    "friends.pinned":
+        "📌 {game} : {score}",
+    "friends.inviteTitle":
+        "Inviter",
+    "friends.inviteRule":
+        "Un code vaut 24 h et 49 utilisations max. Révocable à tout moment.",
+    "friends.qrLabel":
+        "Scanne pour rejoindre",
+    "friends.expires":
+        "Expire {time}",
+    "friends.copyLink":
+        "Copier le lien",
+    "friends.newCode":
+        "Nouveau code",
+    "friends.inviteLine":
+        "Code actif : {used}/{max} · expire {time}",
+    "friends.revoke":
+        "Révoquer",
+    "friends.mySettings":
+        "Tes réglages",
+    "friends.pauseLabel":
+        "Mettre en pause le partage d'XP, série et records avec ce groupe",
+    "friends.leave":
+        "Quitter le groupe",
+    "friends.leaveAsk":
+        "Quitter ce groupe ?",
+    "friends.leaveOwner":
+        "Quitter ? Le groupe passera au membre le plus ancien.",
+    "friends.leaveLast":
+        "Tu es le dernier membre. Quitter supprime le groupe. Continuer ?",
+    "nav.friends":
+        "Amis",
+    "play.hiddenTitle":
+        "Jeu masqué temporairement",
+    "play.hiddenText":
+        "Ce jeu est en cours de révision et n'est pas jouable sur Game9K pour l'instant. Essaie-en un autre.",
+    "play.hiddenSuggest":
+        "Tu aimeras peut-être",
+    "games.sortBy":
+        "Trier",
+    "games.sortQ":
+        "Qualité",
+    "games.sortNew":
+        "Nouveautés",
+    "games.sortPopular":
+        "Les plus joués cette semaine",
+    "skills.title":
+        "Profil de compétences",
+    "skills.intro":
+        "Chaque semaine, vos meilleurs scores sont comparés à tous ceux qui ont joué aux mêmes jeux ces 28 derniers jours, sur une échelle de 0 à 100. Il n'y a pas de score global.",
+    "skills.thisDevice":
+        "Profil de cet appareil. Connectez-vous pour le garder partout.",
+    "skills.playMore":
+        "Jouez encore pour voir",
+    "skills.latest":
+        "Dernière semaine",
+    "skills.week":
+        "Semaine du {date}",
+    "skills.noScore":
+        "Pas de score",
+    "skills.table":
+        "Voir en tableau",
+    "skills.weekCol":
+        "Semaine",
+    "skills.practiceTitle":
+        "Entraîner {skill}",
+    "skills.practiceIntro":
+        "C'est votre compétence la plus basse en ce moment. Essayez un parcours en 3 étapes ou un jeu inédit :",
+    "skills.planCta":
+        "Parcours {skill}",
+    "skills.empty":
+        "Pas encore de score. Les scores sont calculés chaque nuit dès 3 parties de jeux à compétence dans la semaine.",
+    "skills.offline":
+        "Impossible de charger le profil. Réessayez plus tard.",
+    "skills.chartLabel":
+        "{skill} : scores sur 12 semaines",
+    "nav.skills":
+        "Compétences",
+    "recap.title":
+        "Bilan",
+    "recap.weekTitle":
+        "Semaine du {from} au {to}",
+    "recap.weekEmpty":
+        "Vous n'avez pas joué la semaine dernière. À cette semaine !",
+    "recap.rounds":
+        "parties",
+    "recap.minutes":
+        "minutes de jeu",
+    "recap.days":
+        "jours de jeu",
+    "recap.records":
+        "nouveaux records",
+    "recap.newGames":
+        "nouveaux jeux essayés",
+    "recap.streak":
+        "jours de série en cours",
+    "recap.topGame":
+        "Le plus joué",
+    "recap.improved":
+        "Plus grand progrès : {skill} (+{n})",
+    "recap.yearTitle":
+        "Votre année {year}",
+    "recap.yearOpen":
+        "Ouvert jusqu'au 15 février, à temps pour le Têt.",
+    "recap.gamesPlayed":
+        "jeux joués",
+    "recap.longest":
+        "plus longue série (jours)",
+    "recap.topGames":
+        "Jeux les plus joués",
+    "recap.topSkill":
+        "Compétence phare : {skill}",
+    "recap.cardAlt":
+        "Carte bilan {year}",
+    "recap.download":
+        "Télécharger l'image",
+    "recap.share":
+        "Partager",
+    "recap.shareText":
+        "Mon année {year} sur Game9K : {rounds} parties, {games} jeux. Et vous ?",
+    "recap.publicNote":
+        "L'image partagée n'indique ni le temps de jeu ni les scores de compétence.",
+    "recap.signInToShare":
+        "Connectez-vous pour partager votre année.",
+    "quality.trial":
+        "En test",
+    "quality.badgeLabel":
+        "Score de qualité {q}. Pourquoi ce jeu est en rayon",
+    "quality.trialLabel":
+        "Jeu en test. Pourquoi il est en rayon",
+    "quality.sheetTitle":
+        "Pourquoi ce jeu est en rayon",
+    "quality.sheetIntro":
+        "Q (0–100) est calculé chaque nuit à partir de la façon dont on a joué à ce jeu sur 28 jours, comparé à tout le catalogue.",
+    "quality.trialBody":
+        "Ce jeu compte moins de 200 sessions sur 28 jours, pas assez pour un Q. Pendant le test, il passe les mêmes contrôles juridiques, de sécurité et techniques que les autres.",
+    "quality.E":
+        "Attrait",
+    "quality.D":
+        "Progression personnelle",
+    "quality.S":
+        "Social et partage",
+    "quality.T":
+        "Technique",
+    "quality.P":
+        "Finition et plaisir",
+    "quality.M":
+        "Santé économique",
+    "quality.E.hint":
+        "Temps et parties par joueur, retour le lendemain",
+    "quality.S.hint":
+        "Partages pour 1 000 sessions, cartes de résultat",
+    "quality.P.hint":
+        "Note du jury de sélection",
+    "quality.neutral":
+        "Pas encore mesuré : valeur neutre pour l'instant",
+    "quality.weight":
+        "poids {w} %",
+    "quality.close":
+        "Fermer",
+    "reminder.label":
+        "Rappel du défi du jour",
+    "reminder.help":
+        "Dès 19 h, si vous n'avez pas joué aujourd'hui, un petit rappel s'affiche dans l'app. Ni e-mail ni notification. Enregistré sur cet appareil.",
+    "reminder.off":
+        "Désactiver",
+    "pin.add":
+        "Épingler le record",
+    "pin.remove":
+        "Désépingler",
+    "pin.done":
+        "Épinglé sur votre profil.",
+    "pin.limit":
+        "3 jeux déjà épinglés. Retirez-en un d'abord.",
+    "pin.noRecord":
+        "Pas encore de record synchronisé. Réessayez dans un instant.",
+    "pin.error":
+        "Impossible d'épingler. Réessayez plus tard.",
+    "profile.highlights":
+        "Points forts",
+    "profile.level":
+        "Niveau",
+    "profile.longestStreak":
+        "plus longue série (jours)",
+    "profile.gamesPlayed":
+        "jeux joués",
+    "profile.pinned":
+        "Records épinglés",
+    "profile.points":
+        "{n} points",
+    "play.removedTitle":
+        "Jeu retiré",
+    "play.removedText":
+        "Game9K ne propose ni jeux de cartes ni jeux d'argent. Essayez-en un autre.",
 };
 
 const pt: Catalogue = {
@@ -13661,7 +17777,7 @@ const pt: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Meninas",
+        "Moda e maquiagem",
     "play.showLess":
         "Mostrar menos",
     "play.browseAll":
@@ -13685,15 +17801,15 @@ const pt: Catalogue = {
     "play.recentCount":
         "{count} jogos jogados",
     "nav.gamification":
-        "XP/HP e família",
+        "Nível e emblemas",
     "gamif.title":
         "A sua jornada de jogo",
     "gamif.subtitle":
-        "XP por começar e concluir, HP para te dosear — nunca uma penalização pelo tempo de jogo.",
+        "XP por cada rodada, jogo novo, recorde e desafio diário. Você só compete consigo.",
     "gamif.signInTitle":
-        "Inicia sessão para ver o teu XP/HP",
+        "Entre para usar o cantinho da família",
     "gamif.signInText":
-        "XP e HP são atribuídos no servidor a partir de eventos verificados: começar, concluir, avaliar e jogar jogos de raciocínio.",
+        "Seu XP, sequência e emblemas acima estão salvos neste aparelho. Entre para mantê-los em qualquer aparelho e ver o histórico de XP.",
     "gamif.hud.level":
         "Nível",
     "gamif.hud.xp":
@@ -13860,6 +17976,594 @@ const pt: Catalogue = {
         "Não precisas de ativar para convidar: um familiar não partilha nada; o jogador ativa antes de aceitar.",
     "home.aboutLink":
         "Saiba mais sobre o Game9K →",
+    "play.slowTitle":
+        "Carregando devagar. Tentar um jogo mais leve?",
+    "play.roundDoneAsk":
+        "Rodada terminou?",
+    "result.title":
+        "Fim da rodada",
+    "result.score":
+        "Esta rodada",
+    "result.best":
+        "Recorde pessoal",
+    "result.newBest":
+        "Novo recorde pessoal!",
+    "result.overBest":
+        "+{delta} acima do recorde anterior",
+    "result.firstBest":
+        "Seu primeiro recorde neste jogo",
+    "result.noScore":
+        "Este jogo ainda não informa pontuação. A rodada conta mesmo assim.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Sequência de {days} dias",
+    "result.playAgain":
+        "Jogar de novo",
+    "result.challenge":
+        "Desafiar um amigo",
+    "result.share":
+        "Compartilhar",
+    "result.close":
+        "Fechar",
+    "result.offline":
+        "Offline · sincroniza quando voltar a conexão",
+    "result.linkCopied":
+        "Link copiado",
+    "result.challengeText":
+        "Fiz {score} pontos em {game} no Game9K. Consegue me superar?",
+    "result.shareText":
+        "Jogue {game} na hora no Game9K, sem instalar nada.",
+    "save.text":
+        "Seu progresso está salvo neste aparelho. Entre para manter recordes e sequência em qualquer aparelho.",
+    "save.signIn":
+        "Entrar",
+    "save.later":
+        "Depois",
+    "save.done":
+        "{count} rodadas salvas na sua conta",
+    "save.doneNoRounds":
+        "O progresso deste aparelho agora está na sua conta",
+    "gamif.event.ROUND_FINISHED":
+        "Terminou uma rodada",
+    "gamif.event.NEW_GAME_TRIED":
+        "Experimentou um jogo novo",
+    "gamif.event.PERSONAL_BEST":
+        "Bateu um recorde pessoal",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Desafio diário concluído",
+    "gamif.event.STREAK_MILESTONE":
+        "Marco de sequência (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Recompensa duplicada removida ao mesclar",
+    "gamif.rules.cap":
+        "máx. {cap}/dia",
+    "gamif.longestStreak":
+        "Maior: {count} dias",
+    "gamif.restDayNote":
+        "Um dia de descanso por semana é automático e não quebra a sequência.",
+    "gamif.guestNote":
+        "Você está jogando como convidado: o progresso fica salvo neste aparelho.",
+    "badges.title":
+        "Emblemas",
+    "badges.next":
+        "Próximo: {target}",
+    "badges.maxed":
+        "Nível máximo alcançado",
+    "badges.plans":
+        "Emblemas dos planos de treino",
+    "badge.explorer.name":
+        "Explorador",
+    "badge.explorer.desc":
+        "Jogue {target} jogos diferentes",
+    "badge.persistent.name":
+        "Persistente",
+    "badge.persistent.desc":
+        "Mantenha uma sequência de {target} dias",
+    "badge.recorder.name":
+        "Quebra-recordes",
+    "badge.recorder.desc":
+        "Bata {target} recordes pessoais",
+    "badge.guide.name":
+        "Guia",
+    "badge.guide.desc":
+        "{target} amigos convidados voltam em outro dia",
+    "daily.title":
+        "Desafio de hoje",
+    "daily.subtitle":
+        "Um jogo e uma meta pequena por dia. Complete: +20 XP e mantenha a sequência.",
+    "daily.goal.ROUNDS":
+        "Jogue {target} rodadas de {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Jogue {game} por {target} minutos",
+    "daily.goal.SCORE":
+        "Faça {target} pontos em {game}",
+    "daily.reward":
+        "+20 XP ao concluir",
+    "daily.play":
+        "Jogar agora",
+    "daily.done":
+        "Concluído hoje",
+    "daily.progressRounds":
+        "{n}/{target} rodadas",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Melhor de hoje: {n}",
+    "daily.none":
+        "Ainda não há desafio hoje. Volte logo.",
+    "daily.week":
+        "Últimos 7 dias",
+    "daily.syncNote":
+        "O progresso atualiza alguns segundos após cada rodada.",
+    "daily.reminder":
+        "Você não jogou hoje. Uma rodada mantém sua sequência de {days} dias.",
+    "daily.reminderStart":
+        "O desafio de hoje está esperando.",
+    "daily.dismiss":
+        "Ocultar",
+    "daily.open":
+        "Ver o desafio",
+    "nav.daily":
+        "Desafio",
+    "skill.MEMORY":
+        "Memória",
+    "skill.LOGIC":
+        "Lógica",
+    "skill.REFLEX":
+        "Reflexos",
+    "skill.LANGUAGE":
+        "Linguagem",
+    "skill.MATH":
+        "Matemática",
+    "skill.CREATIVITY":
+        "Criatividade",
+    "home.shelf.continue":
+        "Continuar jogando",
+    "home.shelf.quick":
+        "Pausas de 5 minutos",
+    "home.shelf.quickSub":
+        "Entre e jogue; cada rodada leva poucos minutos.",
+    "home.shelf.brain":
+        "Treine memória e lógica",
+    "home.shelf.brainSub":
+        "Quebra-cabeças, pares, mahjong e números.",
+    "home.shelf.friends":
+        "Jogue com amigos",
+    "home.shelf.friendsSub":
+        "Com pontuação para desafiar amigos.",
+    "home.shelf.fresh":
+        "Novidades",
+    "home.shelf.freshSub":
+        "Em teste por 30 dias: seu jogo ajuda a decidir.",
+    "home.categories":
+        "Por categoria",
+    "home.allGames":
+        "Ver todos os jogos",
+    "home.awaited":
+        "Jogos aguardados",
+    "share.title":
+        "Compartilhar",
+    "share.titleChallenge":
+        "Desafie amigos",
+    "share.close":
+        "Fechar",
+    "share.copiedZalo":
+        "Link copiado. Cole em uma conversa do Zalo.",
+    "share.copiedMessenger":
+        "Link copiado. Cole no Messenger.",
+    "share.copiedTiktok":
+        "Link copiado. Cole em uma mensagem do TikTok.",
+    "share.failed":
+        "Não foi possível criar o link. Tente de novo.",
+    "share.resultText":
+        "Acabei de fazer {score} pontos em {game} no Game9K.",
+    "landing.opening":
+        "Abrindo {game}…",
+    "landing.openingHome":
+        "Abrindo Game9K…",
+    "landing.open":
+        "Abrir agora",
+    "landing.unknown":
+        "Este link não existe mais, mas os jogos continuam aqui.",
+    "landing.home":
+        "Ir para o início",
+    "challenge.title":
+        "Desafio",
+    "challenge.friend":
+        "Seu amigo",
+    "challenge.headline":
+        "{name} fez {score} em {game}. Você consegue superar?",
+    "challenge.lowerBetter":
+        "Neste jogo, menos é melhor.",
+    "challenge.accept":
+        "Aceitar o desafio",
+    "challenge.expired":
+        "Este desafio expirou.",
+    "challenge.playGame":
+        "Jogar este jogo",
+    "challenge.daysLeft":
+        "Faltam {days} dias",
+    "challenge.yourBest":
+        "Seu melhor: {score}",
+    "challenge.beaten":
+        "Você superou {name}!",
+    "challenge.behind":
+        "Faltam {n} pontos.",
+    "challenge.rematch":
+        "Desafiar de volta",
+    "challenge.own":
+        "Este é o seu desafio. Envie o link aos amigos.",
+    "challenge.target":
+        "Pontuação a superar: {score}",
+    "challenge.accepted":
+        "Desafio aceito. Toda rodada nos próximos 7 dias conta.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copiar link",
+    "sheet.more":
+        "Mais…",
+    "sheet.copied":
+        "Link copiado.",
+    "challenge.beatenAnon":
+        "Você superou a pontuação do desafio!",
+    "mych.title":
+        "Meus desafios",
+    "mych.sent":
+        "Enviados",
+    "mych.taken":
+        "Aceitos",
+    "mych.empty":
+        "Nenhum desafio ainda. Jogue algo com pontuação e toque em “Desafiar”.",
+    "mych.stats":
+        "{n} aceitaram · {b} superaram",
+    "mych.guestNote":
+        "Estes são os desafios deste aparelho. Entre para mantê-los em todos.",
+    "mych.open":
+        "Abrir",
+    "mych.expired":
+        "Expirado",
+    "mych.notPlayed":
+        "Ainda não jogado",
+    "signIn.zalo":
+        "Entrar com Zalo",
+    "signIn.tagline":
+        "Mantenha seus recordes e sua sequência em todos os aparelhos",
+    "signIn.otherWays":
+        "Outras opções",
+    "signIn.guestNote":
+        "O que você jogou neste aparelho vai para a sua conta.",
+    "time.warnGame":
+        "Restam {minutes} min para este jogo hoje",
+    "time.warnDay":
+        "Restam {minutes} min por hoje",
+    "time.ok":
+        "Entendi",
+    "time.hitTitle":
+        "Chega de jogar por hoje",
+    "time.hitGame":
+        "Você jogou este jogo por 60 minutos hoje. Até amanhã!",
+    "time.hitDay":
+        "Você jogou 180 minutos no Game9K hoje. Até amanhã!",
+    "time.ageTitle":
+        "Este jogo é para maiores de 18",
+    "time.ageBlocked":
+        "Experimente outro jogo na página inicial.",
+    "time.seeToday":
+        "Ver tempo de jogo",
+    "time.breakTitle":
+        "Que tal uma pausa?",
+    "time.breakText":
+        "Você jogou 60 minutos seguidos. Levante, beba água, descanse os olhos e volte.",
+    "time.breakContinue":
+        "Continuar jogando",
+    "time.title":
+        "Tempo de jogo",
+    "time.allDevices":
+        "Contado em todos os aparelhos em que você entrou.",
+    "time.thisDevice":
+        "Contado neste aparelho. Entre para juntar todos.",
+    "time.today":
+        "Hoje",
+    "time.week":
+        "Últimos 7 dias",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Você ainda não jogou hoje.",
+    "time.minorRule":
+        "Contas de menores de 18: até 60 min por jogo e 180 min por dia (Decreto 147).",
+    "age.title":
+        "Em que ano você nasceu?",
+    "age.why":
+        "O Game9K precisa do seu ano de nascimento para aplicar as regras de tempo de jogo para menores de 18. Não pedimos dia nem mês e não mostramos a ninguém.",
+    "age.yearLabel":
+        "Ano de nascimento",
+    "age.pick":
+        "Escolha o ano",
+    "age.minorNote":
+        "Sua conta terá limite de 60 min por jogo e 180 min por dia, e seu perfil ficará privado.",
+    "age.confirm":
+        "Confirmar",
+    "age.changeRule":
+        "Você pode mudar o ano de nascimento uma vez a cada 30 dias em Tempo de jogo.",
+    "age.adminRule":
+        "Mudar para maior de 18 precisa da aprovação de um administrador.",
+    "age.failed":
+        "Não foi possível salvar. Tente de novo.",
+    "age.save":
+        "Salvar",
+    "age.saved":
+        "Salvo.",
+    "age.pendingAdmin":
+        "Pedido enviado. Um administrador vai analisar em breve.",
+    "age.pendingYear":
+        "Aguardando aprovação: {year}.",
+    "age.tooSoon":
+        "Você mudou recentemente. Pode mudar de novo a partir de {date}.",
+    "friends.title":
+        "Grupos de amigos",
+    "friends.subtitle":
+        "Dispute XP toda semana com amigos e família. Sem chat, e ninguém vê seu tempo de jogo.",
+    "friends.signInText":
+        "Entre para criar ou entrar em um grupo.",
+    "friends.members":
+        "{n} membros",
+    "friends.paused":
+        "compartilhamento pausado",
+    "friends.empty":
+        "Você ainda não está em nenhum grupo. Crie um ou digite o código de um amigo.",
+    "friends.nickname":
+        "Apelido no grupo",
+    "friends.nicknameHint":
+        "ex.: Mia",
+    "friends.privacy":
+        "O grupo só vê seu apelido, sequência, XP da semana e o recorde fixado.",
+    "friends.joinTitle":
+        "Entrar com código",
+    "friends.code":
+        "Código de convite",
+    "friends.join":
+        "Entrar",
+    "friends.previewLine":
+        "Grupo “{name}” · {n} membros",
+    "friends.createTitle":
+        "Criar grupo",
+    "friends.groupName":
+        "Nome do grupo",
+    "friends.groupNameHint":
+        "ex.: Turma 10A",
+    "friends.create":
+        "Criar",
+    "friends.err.tooMany":
+        "Você pode estar em até 5 grupos. Saia de um primeiro.",
+    "friends.err.full":
+        "Este grupo já tem 50 membros e está cheio.",
+    "friends.err.invite":
+        "Código errado, expirado ou revogado.",
+    "friends.err.name":
+        "Digite um nome e um apelido.",
+    "friends.err.notMember":
+        "Você não está neste grupo.",
+    "friends.err.slow":
+        "Calma, tente de novo em instantes.",
+    "friends.err.generic":
+        "Algo deu errado. Tente de novo.",
+    "friends.back":
+        "Grupos",
+    "friends.weekNote":
+        "Ranking semanal começa na segunda",
+    "friends.board":
+        "XP da semana",
+    "friends.owner":
+        "dono",
+    "friends.you":
+        "você",
+    "friends.pausedOther":
+        "Compartilhamento pausado",
+    "friends.streak":
+        "🔥 {n} dias",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Convidar",
+    "friends.inviteRule":
+        "O código vale 24 horas e até 49 usos. Pode revogar quando quiser.",
+    "friends.qrLabel":
+        "Escaneie para entrar",
+    "friends.expires":
+        "Expira {time}",
+    "friends.copyLink":
+        "Copiar link",
+    "friends.newCode":
+        "Novo código",
+    "friends.inviteLine":
+        "Código ativo: {used}/{max} usos · expira {time}",
+    "friends.revoke":
+        "Revogar",
+    "friends.mySettings":
+        "Suas configurações",
+    "friends.pauseLabel":
+        "Pausar compartilhamento de XP, sequência e recordes com este grupo",
+    "friends.leave":
+        "Sair do grupo",
+    "friends.leaveAsk":
+        "Sair deste grupo?",
+    "friends.leaveOwner":
+        "Sair? O grupo passa para o membro mais antigo.",
+    "friends.leaveLast":
+        "Você é o último. Sair apaga o grupo. Continuar?",
+    "nav.friends":
+        "Amigos",
+    "play.hiddenTitle":
+        "Jogo oculto temporariamente",
+    "play.hiddenText":
+        "Este jogo está em revisão e não pode ser jogado no Game9K por enquanto. Experimente outro.",
+    "play.hiddenSuggest":
+        "Você pode gostar",
+    "games.sortBy":
+        "Ordenar",
+    "games.sortQ":
+        "Qualidade",
+    "games.sortNew":
+        "Mais novos",
+    "games.sortPopular":
+        "Mais jogados da semana",
+    "skills.title":
+        "Perfil de habilidades",
+    "skills.intro":
+        "Toda semana suas melhores marcas são comparadas com todos que jogaram os mesmos jogos nos últimos 28 dias, numa escala de 0 a 100. Não há pontuação geral.",
+    "skills.thisDevice":
+        "Perfil deste dispositivo. Entre para mantê-lo em todos.",
+    "skills.playMore":
+        "Jogue mais para ver",
+    "skills.latest":
+        "Última semana",
+    "skills.week":
+        "Semana de {date}",
+    "skills.noScore":
+        "Sem pontuação",
+    "skills.table":
+        "Ver como tabela",
+    "skills.weekCol":
+        "Semana",
+    "skills.practiceTitle":
+        "Praticar {skill}",
+    "skills.practiceIntro":
+        "Esta é sua habilidade mais baixa agora. Tente um plano de 3 etapas ou um jogo que você não jogou:",
+    "skills.planCta":
+        "Plano de {skill}",
+    "skills.empty":
+        "Ainda sem pontuações. Elas são calculadas toda noite quando você joga pelo menos 3 rodadas de jogos com habilidade na semana.",
+    "skills.offline":
+        "Não foi possível carregar o perfil. Tente mais tarde.",
+    "skills.chartLabel":
+        "{skill}: pontuações de 12 semanas",
+    "nav.skills":
+        "Habilidades",
+    "recap.title":
+        "Retrospectiva",
+    "recap.weekTitle":
+        "Semana {from} – {to}",
+    "recap.weekEmpty":
+        "Você não jogou na semana passada. Até esta semana!",
+    "recap.rounds":
+        "rodadas",
+    "recap.minutes":
+        "minutos jogados",
+    "recap.days":
+        "dias jogados",
+    "recap.records":
+        "novos recordes",
+    "recap.newGames":
+        "jogos novos testados",
+    "recap.streak":
+        "dias de sequência atual",
+    "recap.topGame":
+        "Mais jogado",
+    "recap.improved":
+        "Maior evolução: {skill} (+{n})",
+    "recap.yearTitle":
+        "Seu {year}",
+    "recap.yearOpen":
+        "Aberto até 15 de fevereiro, a tempo do Tết.",
+    "recap.gamesPlayed":
+        "jogos jogados",
+    "recap.longest":
+        "maior sequência (dias)",
+    "recap.topGames":
+        "Jogos mais jogados",
+    "recap.topSkill":
+        "Habilidade de destaque: {skill}",
+    "recap.cardAlt":
+        "Cartão da retrospectiva {year}",
+    "recap.download":
+        "Baixar imagem",
+    "recap.share":
+        "Compartilhar",
+    "recap.shareText":
+        "Meu {year} no Game9K: {rounds} rodadas, {games} jogos. E você?",
+    "recap.publicNote":
+        "A imagem compartilhada não mostra tempo de jogo nem pontuações.",
+    "recap.signInToShare":
+        "Entre para compartilhar seu ano.",
+    "quality.trial":
+        "Em teste",
+    "quality.badgeLabel":
+        "Nota de qualidade {q}. Por que este jogo está na prateleira",
+    "quality.trialLabel":
+        "Jogo em teste. Por que está na prateleira",
+    "quality.sheetTitle":
+        "Por que este jogo está na prateleira",
+    "quality.sheetIntro":
+        "Q (0–100) é calculado toda noite a partir de como as pessoas jogaram este jogo em 28 dias, comparado ao catálogo todo.",
+    "quality.trialBody":
+        "Este jogo tem menos de 200 sessões em 28 dias, não o bastante para um Q. Em teste, ele passa pelos mesmos filtros legais, de segurança e técnicos que os demais.",
+    "quality.E":
+        "Engajamento",
+    "quality.D":
+        "Desenvolvimento pessoal",
+    "quality.S":
+        "Social e compartilhamento",
+    "quality.T":
+        "Técnica",
+    "quality.P":
+        "Acabamento e diversão",
+    "quality.M":
+        "Saúde econômica",
+    "quality.E.hint":
+        "Tempo e rodadas por jogador, retorno no dia seguinte",
+    "quality.S.hint":
+        "Compartilhamentos por 1.000 sessões, cartões de resultado",
+    "quality.P.hint":
+        "Nota do painel de curadoria",
+    "quality.neutral":
+        "Ainda não medido: valor neutro por ora",
+    "quality.weight":
+        "peso {w}%",
+    "quality.close":
+        "Fechar",
+    "reminder.label":
+        "Lembrete do desafio diário",
+    "reminder.help":
+        "A partir das 19h, se você não jogou hoje, um aviso discreto aparece no app. Sem e-mail nem push. Salvo neste dispositivo.",
+    "reminder.off":
+        "Desativar",
+    "pin.add":
+        "Fixar recorde",
+    "pin.remove":
+        "Desafixar",
+    "pin.done":
+        "Fixado no seu perfil.",
+    "pin.limit":
+        "Você já fixou 3 jogos. Desafixe um antes.",
+    "pin.noRecord":
+        "Ainda não há recorde sincronizado. Tente em instantes.",
+    "pin.error":
+        "Não foi possível fixar. Tente mais tarde.",
+    "profile.highlights":
+        "Destaques",
+    "profile.level":
+        "Nível",
+    "profile.longestStreak":
+        "maior sequência (dias)",
+    "profile.gamesPlayed":
+        "jogos jogados",
+    "profile.pinned":
+        "Recordes fixados",
+    "profile.points":
+        "{n} pontos",
+    "play.removedTitle":
+        "Jogo removido",
+    "play.removedText":
+        "O Game9K não tem jogos de cartas nem jogos de apostas. Experimente outro.",
 };
 
 const ru: Catalogue = {
@@ -15386,7 +20090,7 @@ const ru: Catalogue = {
     "play.category.stickman":
         "Стикмен",
     "play.category.girls":
-        "Для девочек",
+        "Мода и макияж",
     "play.showLess":
         "Свернуть",
     "play.browseAll":
@@ -15410,15 +20114,15 @@ const ru: Catalogue = {
     "play.recentCount":
         "Сыграно игр: {count}",
     "nav.gamification":
-        "XP/HP и семья",
+        "Уровень и значки",
     "gamif.title":
         "Ваш игровой путь",
     "gamif.subtitle":
-        "XP за начало и завершение, HP для ровного темпа — никаких штрафов за время игры.",
+        "XP за каждый раунд, новую игру, рекорд и ежедневное задание. Соревнуйтесь только с собой.",
     "gamif.signInTitle":
-        "Войдите, чтобы увидеть XP/HP",
+        "Войдите, чтобы открыть семейный уголок",
     "gamif.signInText":
-        "XP и HP начисляются на сервере по проверенным событиям: начать игру, пройти её, оставить отзыв и сыграть в игру для ума.",
+        "XP, серия и значки выше сохранены на этом устройстве. Войдите, чтобы сохранить их везде и видеть историю XP.",
     "gamif.hud.level":
         "Уровень",
     "gamif.hud.xp":
@@ -15585,6 +20289,594 @@ const ru: Catalogue = {
         "Включать ничего не нужно, чтобы пригласить: родитель ничего не публикует, а игрок включает до принятия.",
     "home.aboutLink":
         "Подробнее о Game9K →",
+    "play.slowTitle":
+        "Медленная загрузка. Попробовать игру полегче?",
+    "play.roundDoneAsk":
+        "Раунд окончен?",
+    "result.title":
+        "Раунд окончен",
+    "result.score":
+        "Этот раунд",
+    "result.best":
+        "Личный рекорд",
+    "result.newBest":
+        "Новый личный рекорд!",
+    "result.overBest":
+        "+{delta} к прошлому рекорду",
+    "result.firstBest":
+        "Ваш первый рекорд в этой игре",
+    "result.noScore":
+        "Эта игра пока не передаёт очки. Раунд всё равно засчитан.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Серия: {days} дн.",
+    "result.playAgain":
+        "Сыграть ещё",
+    "result.challenge":
+        "Бросить вызов другу",
+    "result.share":
+        "Поделиться",
+    "result.close":
+        "Закрыть",
+    "result.offline":
+        "Нет сети · синхронизируем при подключении",
+    "result.linkCopied":
+        "Ссылка скопирована",
+    "result.challengeText":
+        "Я набрал {score} очков в {game} на Game9K. Сможешь больше?",
+    "result.shareText":
+        "Играй в {game} прямо сейчас на Game9K, без установки.",
+    "save.text":
+        "Ваш прогресс сохранён на этом устройстве. Войдите, чтобы сохранить рекорды и серию на любом устройстве.",
+    "save.signIn":
+        "Войти",
+    "save.later":
+        "Позже",
+    "save.done":
+        "{count} раунд(ов) сохранено в аккаунте",
+    "save.doneNoRounds":
+        "Прогресс этого устройства теперь в вашем аккаунте",
+    "gamif.event.ROUND_FINISHED":
+        "Завершён раунд",
+    "gamif.event.NEW_GAME_TRIED":
+        "Новая игра",
+    "gamif.event.PERSONAL_BEST":
+        "Побит личный рекорд",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Ежедневное задание выполнено",
+    "gamif.event.STREAK_MILESTONE":
+        "Рубеж серии (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Повторная награда снята при объединении",
+    "gamif.rules.cap":
+        "до {cap} в день",
+    "gamif.longestStreak":
+        "Лучшая: {count} дн.",
+    "gamif.restDayNote":
+        "Один день отдыха в неделю автоматически и не прерывает серию.",
+    "gamif.guestNote":
+        "Вы играете как гость: прогресс сохранён на этом устройстве.",
+    "badges.title":
+        "Значки",
+    "badges.next":
+        "Далее: {target}",
+    "badges.maxed":
+        "Достигнут высший уровень",
+    "badges.plans":
+        "Значки планов тренировок",
+    "badge.explorer.name":
+        "Исследователь",
+    "badge.explorer.desc":
+        "Сыграйте в {target} разных игр",
+    "badge.persistent.name":
+        "Упорный",
+    "badge.persistent.desc":
+        "Держите серию {target} дн.",
+    "badge.recorder.name":
+        "Рекордсмен",
+    "badge.recorder.desc":
+        "Побейте {target} личных рекордов",
+    "badge.guide.name":
+        "Проводник",
+    "badge.guide.desc":
+        "{target} приглашённых друзей вернулись в другой день",
+    "daily.title":
+        "Задание дня",
+    "daily.subtitle":
+        "Каждый день одна игра и небольшая цель. Выполните: +20 XP и серия продолжается.",
+    "daily.goal.ROUNDS":
+        "Сыграйте {target} раунда в {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Играйте в {game} {target} минут",
+    "daily.goal.SCORE":
+        "Наберите {target} очков в {game}",
+    "daily.reward":
+        "+20 XP за выполнение",
+    "daily.play":
+        "Играть",
+    "daily.done":
+        "Выполнено сегодня",
+    "daily.progressRounds":
+        "{n}/{target} раундов",
+    "daily.progressMinutes":
+        "{n}/{target} мин",
+    "daily.progressScore":
+        "Лучшее сегодня: {n}",
+    "daily.none":
+        "Сегодня задания пока нет. Загляните позже.",
+    "daily.week":
+        "Последние 7 дней",
+    "daily.syncNote":
+        "Прогресс обновляется через несколько секунд после раунда.",
+    "daily.reminder":
+        "Сегодня вы ещё не играли. Один раунд сохранит серию в {days} дн.",
+    "daily.reminderStart":
+        "Задание дня ждёт вас.",
+    "daily.dismiss":
+        "Скрыть",
+    "daily.open":
+        "Открыть задание",
+    "nav.daily":
+        "Задание",
+    "skill.MEMORY":
+        "Память",
+    "skill.LOGIC":
+        "Логика",
+    "skill.REFLEX":
+        "Реакция",
+    "skill.LANGUAGE":
+        "Язык",
+    "skill.MATH":
+        "Математика",
+    "skill.CREATIVITY":
+        "Креативность",
+    "home.shelf.continue":
+        "Продолжить",
+    "home.shelf.quick":
+        "Отдых на 5 минут",
+    "home.shelf.quickSub":
+        "Сразу в игру: раунд занимает пару минут.",
+    "home.shelf.brain":
+        "Память и логика",
+    "home.shelf.brainSub":
+        "Головоломки, пары, маджонг и числа.",
+    "home.shelf.friends":
+        "Играйте с друзьями",
+    "home.shelf.friendsSub":
+        "Есть счёт — бросьте вызов друзьям.",
+    "home.shelf.fresh":
+        "Новинки",
+    "home.shelf.freshSub":
+        "На пробе 30 дней — ваша игра поможет решить.",
+    "home.categories":
+        "По жанрам",
+    "home.allGames":
+        "Все игры",
+    "home.awaited":
+        "Ожидаемые игры",
+    "share.title":
+        "Поделиться",
+    "share.titleChallenge":
+        "Бросить вызов друзьям",
+    "share.close":
+        "Закрыть",
+    "share.copiedZalo":
+        "Ссылка скопирована. Вставьте её в чат Zalo.",
+    "share.copiedMessenger":
+        "Ссылка скопирована. Вставьте её в Messenger.",
+    "share.copiedTiktok":
+        "Ссылка скопирована. Вставьте её в сообщение TikTok.",
+    "share.failed":
+        "Не удалось создать ссылку. Попробуйте ещё раз.",
+    "share.resultText":
+        "Я только что набрал {score} в {game} на Game9K.",
+    "landing.opening":
+        "Открываем {game}…",
+    "landing.openingHome":
+        "Открываем Game9K…",
+    "landing.open":
+        "Открыть",
+    "landing.unknown":
+        "Ссылка больше не действует, но игры по-прежнему здесь.",
+    "landing.home":
+        "На главную",
+    "challenge.title":
+        "Вызов",
+    "challenge.friend":
+        "Ваш друг",
+    "challenge.headline":
+        "{name} набрал {score} в {game}. Сможете лучше?",
+    "challenge.lowerBetter":
+        "В этой игре чем меньше, тем лучше.",
+    "challenge.accept":
+        "Принять вызов",
+    "challenge.expired":
+        "Срок вызова истёк.",
+    "challenge.playGame":
+        "Играть в эту игру",
+    "challenge.daysLeft":
+        "Осталось {days} дн.",
+    "challenge.yourBest":
+        "Ваш лучший: {score}",
+    "challenge.beaten":
+        "Вы обошли {name}!",
+    "challenge.behind":
+        "Осталось {n} очков.",
+    "challenge.rematch":
+        "Ответный вызов",
+    "challenge.own":
+        "Это ваш вызов. Отправьте ссылку друзьям.",
+    "challenge.target":
+        "Нужно побить: {score}",
+    "challenge.accepted":
+        "Вызов принят. Засчитываются все раунды за 7 дней.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Копировать ссылку",
+    "sheet.more":
+        "Ещё…",
+    "sheet.copied":
+        "Ссылка скопирована.",
+    "challenge.beatenAnon":
+        "Вы побили счёт вызова!",
+    "mych.title":
+        "Мои вызовы",
+    "mych.sent":
+        "Отправленные",
+    "mych.taken":
+        "Принятые",
+    "mych.empty":
+        "Вызовов пока нет. Сыграйте в игру со счётом и нажмите «Бросить вызов».",
+    "mych.stats":
+        "{n} приняли · {b} обошли",
+    "mych.guestNote":
+        "Это вызовы с этого устройства. Войдите, чтобы сохранить их везде.",
+    "mych.open":
+        "Открыть",
+    "mych.expired":
+        "Истёк",
+    "mych.notPlayed":
+        "Ещё не сыграно",
+    "signIn.zalo":
+        "Войти через Zalo",
+    "signIn.tagline":
+        "Сохраняйте рекорды и серию дней на всех устройствах",
+    "signIn.otherWays":
+        "Другие способы",
+    "signIn.guestNote":
+        "Прогресс на этом устройстве перейдёт в ваш аккаунт.",
+    "time.warnGame":
+        "Осталось {minutes} мин для этой игры сегодня",
+    "time.warnDay":
+        "На сегодня осталось {minutes} мин",
+    "time.ok":
+        "Понятно",
+    "time.hitTitle":
+        "На сегодня хватит",
+    "time.hitGame":
+        "Сегодня вы играли в эту игру 60 минут. До завтра!",
+    "time.hitDay":
+        "Сегодня вы играли в Game9K 180 минут. До завтра!",
+    "time.ageTitle":
+        "Эта игра для игроков старше 18 лет",
+    "time.ageBlocked":
+        "Попробуйте другую игру на главной.",
+    "time.seeToday":
+        "Время игры",
+    "time.breakTitle":
+        "Небольшой перерыв?",
+    "time.breakText":
+        "Вы играете 60 минут подряд. Встаньте, выпейте воды, дайте отдых глазам и возвращайтесь.",
+    "time.breakContinue":
+        "Продолжить",
+    "time.title":
+        "Время игры",
+    "time.allDevices":
+        "Учитываются все устройства, где вы вошли.",
+    "time.thisDevice":
+        "Учитывается это устройство. Войдите, чтобы объединить все.",
+    "time.today":
+        "Сегодня",
+    "time.week":
+        "Последние 7 дней",
+    "time.minutes":
+        "{n} мин",
+    "time.none":
+        "Сегодня вы ещё не играли.",
+    "time.minorRule":
+        "Аккаунты младше 18: до 60 минут на игру и 180 минут в день (Указ 147).",
+    "age.title":
+        "В каком году вы родились?",
+    "age.why":
+        "Game9K нужен год рождения, чтобы применять правила времени игры для младше 18. Мы не спрашиваем день и месяц и никому его не показываем.",
+    "age.yearLabel":
+        "Год рождения",
+    "age.pick":
+        "Выберите год",
+    "age.minorNote":
+        "У аккаунта будет лимит 60 минут на игру и 180 минут в день, профиль останется закрытым.",
+    "age.confirm":
+        "Подтвердить",
+    "age.changeRule":
+        "Год рождения можно менять раз в 30 дней на странице «Время игры».",
+    "age.adminRule":
+        "Изменение на старше 18 требует одобрения администратора.",
+    "age.failed":
+        "Не удалось сохранить. Попробуйте ещё раз.",
+    "age.save":
+        "Сохранить",
+    "age.saved":
+        "Сохранено.",
+    "age.pendingAdmin":
+        "Запрос отправлен. Администратор скоро его рассмотрит.",
+    "age.pendingYear":
+        "Ожидает одобрения: {year}.",
+    "age.tooSoon":
+        "Вы недавно меняли. Снова можно с {date}.",
+    "friends.title":
+        "Группы друзей",
+    "friends.subtitle":
+        "Соревнуйтесь за XP каждую неделю с друзьями и семьёй. Без чата, время игры никто не видит.",
+    "friends.signInText":
+        "Войдите, чтобы создать группу или вступить в неё.",
+    "friends.members":
+        "Участников: {n}",
+    "friends.paused":
+        "обмен приостановлен",
+    "friends.empty":
+        "Вы пока не в группе. Создайте её или введите код друга.",
+    "friends.nickname":
+        "Ник в группе",
+    "friends.nicknameHint":
+        "например: Мия",
+    "friends.privacy":
+        "Группа видит только ник, серию, XP за неделю и закреплённый рекорд.",
+    "friends.joinTitle":
+        "Вступить по коду",
+    "friends.code":
+        "Код приглашения",
+    "friends.join":
+        "Вступить",
+    "friends.previewLine":
+        "Группа «{name}» · {n}",
+    "friends.createTitle":
+        "Создать группу",
+    "friends.groupName":
+        "Название группы",
+    "friends.groupNameHint":
+        "например: 10А",
+    "friends.create":
+        "Создать",
+    "friends.err.tooMany":
+        "Можно состоять максимум в 5 группах. Сначала выйдите из одной.",
+    "friends.err.full":
+        "В группе уже 50 человек, мест нет.",
+    "friends.err.invite":
+        "Код неверный, истёк или отозван.",
+    "friends.err.name":
+        "Введите название и ник.",
+    "friends.err.notMember":
+        "Вы не в этой группе.",
+    "friends.err.slow":
+        "Не так быстро, попробуйте снова.",
+    "friends.err.generic":
+        "Что-то пошло не так. Попробуйте снова.",
+    "friends.back":
+        "Группы",
+    "friends.weekNote":
+        "Неделя начинается с понедельника",
+    "friends.board":
+        "XP за неделю",
+    "friends.owner":
+        "владелец",
+    "friends.you":
+        "вы",
+    "friends.pausedOther":
+        "Обмен приостановлен",
+    "friends.streak":
+        "🔥 {n} дн.",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Пригласить",
+    "friends.inviteRule":
+        "Код действует 24 часа и до 49 раз. Можно отозвать в любой момент.",
+    "friends.qrLabel":
+        "Сканируйте, чтобы вступить",
+    "friends.expires":
+        "Истекает {time}",
+    "friends.copyLink":
+        "Скопировать ссылку",
+    "friends.newCode":
+        "Новый код",
+    "friends.inviteLine":
+        "Код: {used}/{max} · истекает {time}",
+    "friends.revoke":
+        "Отозвать",
+    "friends.mySettings":
+        "Ваши настройки",
+    "friends.pauseLabel":
+        "Приостановить показ XP, серии и рекордов этой группе",
+    "friends.leave":
+        "Выйти из группы",
+    "friends.leaveAsk":
+        "Выйти из группы?",
+    "friends.leaveOwner":
+        "Выйти? Группа перейдёт самому раннему участнику.",
+    "friends.leaveLast":
+        "Вы последний участник. Выход удалит группу. Продолжить?",
+    "nav.friends":
+        "Друзья",
+    "play.hiddenTitle":
+        "Игра временно скрыта",
+    "play.hiddenText":
+        "Игра на проверке и пока недоступна на Game9K. Попробуйте другую.",
+    "play.hiddenSuggest":
+        "Вам может понравиться",
+    "games.sortBy":
+        "Сортировка",
+    "games.sortQ":
+        "Качество",
+    "games.sortNew":
+        "Новые",
+    "games.sortPopular":
+        "Популярное за неделю",
+    "skills.title":
+        "Профиль навыков",
+    "skills.intro":
+        "Каждую неделю ваши рекорды сравниваются со всеми, кто играл в те же игры за последние 28 дней, по шкале 0–100. Общего балла нет.",
+    "skills.thisDevice":
+        "Профиль этого устройства. Войдите, чтобы сохранить его везде.",
+    "skills.playMore":
+        "Играйте больше, чтобы увидеть",
+    "skills.latest":
+        "Последняя неделя",
+    "skills.week":
+        "Неделя {date}",
+    "skills.noScore":
+        "Нет балла",
+    "skills.table":
+        "Показать таблицей",
+    "skills.weekCol":
+        "Неделя",
+    "skills.practiceTitle":
+        "Тренируйте: {skill}",
+    "skills.practiceIntro":
+        "Сейчас это ваш самый слабый навык. Попробуйте план из 3 этапов или новую игру:",
+    "skills.planCta":
+        "План: {skill}",
+    "skills.empty":
+        "Пока нет баллов. Они считаются каждую ночь, когда вы сыграете хотя бы 3 раунда игр с навыком за неделю.",
+    "skills.offline":
+        "Не удалось загрузить профиль. Попробуйте позже.",
+    "skills.chartLabel":
+        "{skill}: баллы за 12 недель",
+    "nav.skills":
+        "Навыки",
+    "recap.title":
+        "Итоги",
+    "recap.weekTitle":
+        "Неделя {from} – {to}",
+    "recap.weekEmpty":
+        "На прошлой неделе вы не играли. Ждём на этой!",
+    "recap.rounds":
+        "раундов",
+    "recap.minutes":
+        "минут игры",
+    "recap.days":
+        "дней игры",
+    "recap.records":
+        "новых рекордов",
+    "recap.newGames":
+        "новых игр",
+    "recap.streak":
+        "дней серии сейчас",
+    "recap.topGame":
+        "Чаще всего",
+    "recap.improved":
+        "Больше всего вырос: {skill} (+{n})",
+    "recap.yearTitle":
+        "Ваш {year} год",
+    "recap.yearOpen":
+        "Открыто до 15 февраля — как раз к Тету.",
+    "recap.gamesPlayed":
+        "игр сыграно",
+    "recap.longest":
+        "самая длинная серия (дней)",
+    "recap.topGames":
+        "Самые любимые игры",
+    "recap.topSkill":
+        "Сильный навык: {skill}",
+    "recap.cardAlt":
+        "Карточка итогов {year}",
+    "recap.download":
+        "Скачать изображение",
+    "recap.share":
+        "Поделиться",
+    "recap.shareText":
+        "Мой {year} в Game9K: {rounds} раундов, {games} игр. А у вас?",
+    "recap.publicNote":
+        "В изображении нет времени игры и баллов навыков.",
+    "recap.signInToShare":
+        "Войдите, чтобы поделиться итогами года.",
+    "quality.trial":
+        "На пробе",
+    "quality.badgeLabel":
+        "Оценка качества {q}. Почему игра на полке",
+    "quality.trialLabel":
+        "Игра на пробе. Почему она на полке",
+    "quality.sheetTitle":
+        "Почему эта игра на полке",
+    "quality.sheetIntro":
+        "Q (0–100) считается каждую ночь по тому, как люди играли в эту игру за 28 дней, в сравнении со всем каталогом.",
+    "quality.trialBody":
+        "У этой игры меньше 200 сессий за 28 дней — для Q мало. На пробе она проходит те же юридические, защитные и технические проверки, что и все.",
+    "quality.E":
+        "Вовлечённость",
+    "quality.D":
+        "Саморазвитие",
+    "quality.S":
+        "Общение и репосты",
+    "quality.T":
+        "Техника",
+    "quality.P":
+        "Качество и веселье",
+    "quality.M":
+        "Экономика",
+    "quality.E.hint":
+        "Время и раунды на игрока, возврат на след. день",
+    "quality.S.hint":
+        "Репосты на 1000 сессий, карточки результата",
+    "quality.P.hint":
+        "Оценка отборочной комиссии",
+    "quality.neutral":
+        "Пока не измеряется: нейтральное значение",
+    "quality.weight":
+        "вес {w}%",
+    "quality.close":
+        "Закрыть",
+    "reminder.label":
+        "Напоминание о задании дня",
+    "reminder.help":
+        "С 19:00, если вы сегодня не играли, в приложении появится короткая подсказка. Без писем и пушей. Хранится на этом устройстве.",
+    "reminder.off":
+        "Отключить",
+    "pin.add":
+        "Закрепить рекорд",
+    "pin.remove":
+        "Открепить",
+    "pin.done":
+        "Закреплено в профиле.",
+    "pin.limit":
+        "Уже закреплено 3 игры. Сначала открепите одну.",
+    "pin.noRecord":
+        "Рекорд ещё не синхронизирован. Попробуйте чуть позже.",
+    "pin.error":
+        "Не удалось закрепить. Попробуйте позже.",
+    "profile.highlights":
+        "Достижения",
+    "profile.level":
+        "Уровень",
+    "profile.longestStreak":
+        "самая длинная серия (дней)",
+    "profile.gamesPlayed":
+        "игр сыграно",
+    "profile.pinned":
+        "Закреплённые рекорды",
+    "profile.points":
+        "{n} очков",
+    "play.removedTitle":
+        "Игра удалена",
+    "play.removedText":
+        "На Game9K нет карточных игр и игр с элементами азарта. Попробуйте другую.",
 };
 
 const ja: Catalogue = {
@@ -17111,7 +22403,7 @@ const ja: Catalogue = {
     "play.category.stickman":
         "スティックマン",
     "play.category.girls":
-        "ガールズ",
+        "ファッション＆メイク",
     "play.showLess":
         "折りたたむ",
     "play.browseAll":
@@ -17135,15 +22427,15 @@ const ja: Catalogue = {
     "play.recentCount":
         "{count} 本プレイ済み",
     "nav.gamification":
-        "XP/HPと家族",
+        "レベルとバッジ",
     "gamif.title":
         "あなたのゲームの歩み",
     "gamif.subtitle":
-        "始めるとクリアで XP、ペースを保つために HP — プレイ時間で罰することはありません。",
+        "ラウンド、新しいゲーム、自己ベスト、デイリーチャレンジでXP。比べるのは自分だけ。",
     "gamif.signInTitle":
-        "XP/HP を見るにはサインインしてください",
+        "ファミリーコーナーを使うにはログイン",
     "gamif.signInText":
-        "XP と HP はサーバーが検証済みのイベントから付与します：ゲームの開始、クリア、レビュー、思考系ゲームのプレイ。",
+        "上のXP・連続日数・バッジはこの端末に保存されています。ログインすると端末をまたいで保持し、XP履歴も見られます。",
     "gamif.hud.level":
         "レベル",
     "gamif.hud.xp":
@@ -17310,6 +22602,594 @@ const ja: Catalogue = {
         "招待するだけならオンにする必要はありません。保護者は何も共有せず、プレイヤーが承認前にオンにします。",
     "home.aboutLink":
         "Game9K について詳しく →",
+    "play.slowTitle":
+        "読み込みが遅いです。軽いゲームを試しますか？",
+    "play.roundDoneAsk":
+        "ラウンド終了？",
+    "result.title":
+        "ラウンド終了",
+    "result.score":
+        "今回のスコア",
+    "result.best":
+        "自己ベスト",
+    "result.newBest":
+        "自己ベスト更新！",
+    "result.overBest":
+        "前回のベストより +{delta}",
+    "result.firstBest":
+        "このゲームで初めての記録",
+    "result.noScore":
+        "このゲームはまだスコアを送信しません。ラウンドはカウントされます。",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days}日連続",
+    "result.playAgain":
+        "もう一度",
+    "result.challenge":
+        "友だちに挑戦",
+    "result.share":
+        "シェア",
+    "result.close":
+        "閉じる",
+    "result.offline":
+        "オフライン・接続時に同期します",
+    "result.linkCopied":
+        "リンクをコピーしました",
+    "result.challengeText":
+        "Game9Kの{game}で{score}点取ったよ。超えられる？",
+    "result.shareText":
+        "Game9Kで{game}をすぐプレイ。インストール不要。",
+    "save.text":
+        "進行状況はこの端末に保存されています。ログインすると記録と連続日数をどの端末でも保持できます。",
+    "save.signIn":
+        "ログイン",
+    "save.later":
+        "あとで",
+    "save.done":
+        "{count}ラウンドをアカウントに保存しました",
+    "save.doneNoRounds":
+        "この端末の進行状況をアカウントに紐づけました",
+    "gamif.event.ROUND_FINISHED":
+        "ラウンドを完了",
+    "gamif.event.NEW_GAME_TRIED":
+        "新しいゲームに挑戦",
+    "gamif.event.PERSONAL_BEST":
+        "自己ベスト更新",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "デイリーチャレンジ達成",
+    "gamif.event.STREAK_MILESTONE":
+        "連続日数の節目（7・30・100）",
+    "gamif.event.MERGE_DEDUP":
+        "進行状況の統合で重複報酬を削除",
+    "gamif.rules.cap":
+        "1日最大{cap}回",
+    "gamif.longestStreak":
+        "最長：{count}日",
+    "gamif.restDayNote":
+        "週に1日の休みは自動で、連続記録は途切れません。",
+    "gamif.guestNote":
+        "ゲストとしてプレイ中：進行状況はこの端末に保存されます。",
+    "badges.title":
+        "バッジ",
+    "badges.next":
+        "次：{target}",
+    "badges.maxed":
+        "最高ランク達成",
+    "badges.plans":
+        "練習プランのバッジ",
+    "badge.explorer.name":
+        "探検家",
+    "badge.explorer.desc":
+        "{target}種類のゲームを遊ぶ",
+    "badge.persistent.name":
+        "継続の達人",
+    "badge.persistent.desc":
+        "{target}日連続を達成",
+    "badge.recorder.name":
+        "記録破り",
+    "badge.recorder.desc":
+        "自己ベストを{target}回更新",
+    "badge.guide.name":
+        "案内人",
+    "badge.guide.desc":
+        "招待した友だち{target}人が別の日にも遊ぶ",
+    "daily.title":
+        "今日のチャレンジ",
+    "daily.subtitle":
+        "毎日1つのゲームと小さな目標。達成で+20 XP、連続記録も継続。",
+    "daily.goal.ROUNDS":
+        "{game}を{target}ラウンド遊ぶ",
+    "daily.goal.PLAY_MINUTES":
+        "{game}を{target}分遊ぶ",
+    "daily.goal.SCORE":
+        "{game}で{target}点を取る",
+    "daily.reward":
+        "達成で+20 XP",
+    "daily.play":
+        "今すぐ遊ぶ",
+    "daily.done":
+        "今日は達成済み",
+    "daily.progressRounds":
+        "{n}/{target}ラウンド",
+    "daily.progressMinutes":
+        "{n}/{target}分",
+    "daily.progressScore":
+        "今日のベスト：{n}",
+    "daily.none":
+        "今日のチャレンジはまだありません。",
+    "daily.week":
+        "直近7日",
+    "daily.syncNote":
+        "進捗は各ラウンドの数秒後に更新されます。",
+    "daily.reminder":
+        "今日はまだ遊んでいません。1ラウンドで{days}日連続を守れます。",
+    "daily.reminderStart":
+        "今日のチャレンジが待っています。",
+    "daily.dismiss":
+        "非表示",
+    "daily.open":
+        "チャレンジを見る",
+    "nav.daily":
+        "チャレンジ",
+    "skill.MEMORY":
+        "記憶",
+    "skill.LOGIC":
+        "論理",
+    "skill.REFLEX":
+        "反射神経",
+    "skill.LANGUAGE":
+        "言語",
+    "skill.MATH":
+        "算数",
+    "skill.CREATIVITY":
+        "創造力",
+    "home.shelf.continue":
+        "続きから遊ぶ",
+    "home.shelf.quick":
+        "5分間の息抜き",
+    "home.shelf.quickSub":
+        "すぐ遊べて、1ラウンド数分。",
+    "home.shelf.brain":
+        "記憶力と論理を鍛える",
+    "home.shelf.brainSub":
+        "パズル、ペア合わせ、麻雀、数字。",
+    "home.shelf.friends":
+        "友だちと遊ぶ",
+    "home.shelf.friendsSub":
+        "スコアで友だちに挑戦できる。",
+    "home.shelf.fresh":
+        "新着",
+    "home.shelf.freshSub":
+        "30日間のお試し中。あなたのプレイが決め手に。",
+    "home.categories":
+        "カテゴリ別",
+    "home.allGames":
+        "すべてのゲーム",
+    "home.awaited":
+        "期待の新作",
+    "share.title":
+        "シェア",
+    "share.titleChallenge":
+        "友だちに挑戦",
+    "share.close":
+        "閉じる",
+    "share.copiedZalo":
+        "リンクをコピーしました。Zaloのチャットに貼り付けてください。",
+    "share.copiedMessenger":
+        "リンクをコピーしました。Messengerに貼り付けてください。",
+    "share.copiedTiktok":
+        "リンクをコピーしました。TikTokのメッセージに貼り付けてください。",
+    "share.failed":
+        "リンクを作成できませんでした。もう一度お試しください。",
+    "share.resultText":
+        "Game9Kの{game}で{score}点を取りました。",
+    "landing.opening":
+        "{game}を開いています…",
+    "landing.openingHome":
+        "Game9Kを開いています…",
+    "landing.open":
+        "今すぐ開く",
+    "landing.unknown":
+        "このリンクは無効ですが、ゲームはここにあります。",
+    "landing.home":
+        "ホームへ",
+    "challenge.title":
+        "チャレンジ",
+    "challenge.friend":
+        "あなたの友だち",
+    "challenge.headline":
+        "{name}が{game}で{score}点。超えられる？",
+    "challenge.lowerBetter":
+        "このゲームは低いほど良いスコアです。",
+    "challenge.accept":
+        "挑戦を受ける",
+    "challenge.expired":
+        "このチャレンジは期限切れです。",
+    "challenge.playGame":
+        "このゲームで遊ぶ",
+    "challenge.daysLeft":
+        "残り{days}日",
+    "challenge.yourBest":
+        "あなたのベスト：{score}",
+    "challenge.beaten":
+        "{name}を超えました！",
+    "challenge.behind":
+        "あと{n}点。",
+    "challenge.rematch":
+        "挑戦し返す",
+    "challenge.own":
+        "これはあなたのチャレンジです。友だちにリンクを送りましょう。",
+    "challenge.target":
+        "目標スコア：{score}",
+    "challenge.accepted":
+        "挑戦を受けました。7日間のすべてのラウンドが対象です。",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "リンクをコピー",
+    "sheet.more":
+        "その他…",
+    "sheet.copied":
+        "リンクをコピーしました。",
+    "challenge.beatenAnon":
+        "チャレンジのスコアを超えました！",
+    "mych.title":
+        "マイチャレンジ",
+    "mych.sent":
+        "送った挑戦",
+    "mych.taken":
+        "受けた挑戦",
+    "mych.empty":
+        "まだ挑戦はありません。スコアのあるゲームで遊んで「挑戦」をタップ。",
+    "mych.stats":
+        "{n}人が受けた · {b}人が超えた",
+    "mych.guestNote":
+        "この端末の挑戦です。ログインするとすべての端末で残せます。",
+    "mych.open":
+        "開く",
+    "mych.expired":
+        "期限切れ",
+    "mych.notPlayed":
+        "未プレイ",
+    "signIn.zalo":
+        "Zaloでログイン",
+    "signIn.tagline":
+        "記録と連続日数をすべての端末で引き継ごう",
+    "signIn.otherWays":
+        "その他の方法",
+    "signIn.guestNote":
+        "この端末での進行状況はアカウントに引き継がれます。",
+    "time.warnGame":
+        "今日このゲームはあと{minutes}分",
+    "time.warnDay":
+        "今日はあと{minutes}分",
+    "time.ok":
+        "わかった",
+    "time.hitTitle":
+        "今日はここまで",
+    "time.hitGame":
+        "今日はこのゲームを60分遊びました。また明日！",
+    "time.hitDay":
+        "今日はGame9Kで180分遊びました。また明日！",
+    "time.ageTitle":
+        "このゲームは18歳以上向けです",
+    "time.ageBlocked":
+        "ホームで別のゲームを試してみよう。",
+    "time.seeToday":
+        "プレイ時間を見る",
+    "time.breakTitle":
+        "ちょっと休憩しよう",
+    "time.breakText":
+        "60分続けて遊びました。立ち上がって水を飲み、目を休めてから戻ろう。",
+    "time.breakContinue":
+        "続ける",
+    "time.title":
+        "プレイ時間",
+    "time.allDevices":
+        "ログインしたすべての端末で集計。",
+    "time.thisDevice":
+        "この端末のみ集計。ログインで全端末を合算。",
+    "time.today":
+        "今日",
+    "time.week":
+        "過去7日間",
+    "time.minutes":
+        "{n}分",
+    "time.none":
+        "今日はまだ遊んでいません。",
+    "time.minorRule":
+        "18歳未満のアカウント：1ゲーム60分・1日180分まで（政令147号）。",
+    "age.title":
+        "生まれた年は？",
+    "age.why":
+        "18歳未満のプレイ時間ルールを適用するため、Game9Kは生まれ年が必要です。日月は聞かず、誰にも表示しません。",
+    "age.yearLabel":
+        "生まれ年",
+    "age.pick":
+        "年を選択",
+    "age.minorNote":
+        "1ゲーム60分・1日180分の制限がかかり、プロフィールは非公開になります。",
+    "age.confirm":
+        "確認",
+    "age.changeRule":
+        "生まれ年は「プレイ時間」ページで30日に1回変更できます。",
+    "age.adminRule":
+        "18歳以上への変更には管理者の承認が必要です。",
+    "age.failed":
+        "保存できませんでした。もう一度お試しください。",
+    "age.save":
+        "保存",
+    "age.saved":
+        "保存しました。",
+    "age.pendingAdmin":
+        "申請を送りました。管理者が確認します。",
+    "age.pendingYear":
+        "承認待ち：{year}年",
+    "age.tooSoon":
+        "最近変更しました。{date}から再度変更できます。",
+    "friends.title":
+        "フレンドグループ",
+    "friends.subtitle":
+        "友だちや家族と毎週XPを競おう。チャットなし、プレイ時間は誰にも見えません。",
+    "friends.signInText":
+        "グループの作成・参加にはログインが必要です。",
+    "friends.members":
+        "{n}人",
+    "friends.paused":
+        "共有を一時停止中",
+    "friends.empty":
+        "まだグループがありません。作成するか友だちのコードを入力しよう。",
+    "friends.nickname":
+        "グループでのニックネーム",
+    "friends.nicknameHint":
+        "例：ミア",
+    "friends.privacy":
+        "グループに見えるのはニックネーム、連続日数、今週のXP、ピン留めした記録だけ。",
+    "friends.joinTitle":
+        "コードで参加",
+    "friends.code":
+        "招待コード",
+    "friends.join":
+        "参加",
+    "friends.previewLine":
+        "グループ「{name}」・{n}人",
+    "friends.createTitle":
+        "グループを作成",
+    "friends.groupName":
+        "グループ名",
+    "friends.groupNameHint":
+        "例：10年A組",
+    "friends.create":
+        "作成",
+    "friends.err.tooMany":
+        "参加できるのは最大5グループです。先に1つ退出してください。",
+    "friends.err.full":
+        "このグループは50人で満員です。",
+    "friends.err.invite":
+        "コードが違うか、期限切れか、取り消されています。",
+    "friends.err.name":
+        "名前とニックネームを入力してください。",
+    "friends.err.notMember":
+        "このグループのメンバーではありません。",
+    "friends.err.slow":
+        "少し待ってからもう一度。",
+    "friends.err.generic":
+        "エラーが発生しました。もう一度お試しください。",
+    "friends.back":
+        "グループ",
+    "friends.weekNote":
+        "週間ランキングは月曜から",
+    "friends.board":
+        "今週のXP",
+    "friends.owner":
+        "オーナー",
+    "friends.you":
+        "あなた",
+    "friends.pausedOther":
+        "共有一時停止中",
+    "friends.streak":
+        "🔥 {n}日",
+    "friends.pinned":
+        "📌 {game}：{score}",
+    "friends.inviteTitle":
+        "招待する",
+    "friends.inviteRule":
+        "コードは24時間・最大49回有効。いつでも取り消せます。",
+    "friends.qrLabel":
+        "スキャンして参加",
+    "friends.expires":
+        "{time}に期限切れ",
+    "friends.copyLink":
+        "招待リンクをコピー",
+    "friends.newCode":
+        "招待コードを作成",
+    "friends.inviteLine":
+        "有効なコード：{used}/{max}回・{time}まで",
+    "friends.revoke":
+        "取り消す",
+    "friends.mySettings":
+        "あなたの設定",
+    "friends.pauseLabel":
+        "このグループへのXP・連続日数・記録の共有を一時停止",
+    "friends.leave":
+        "グループを退出",
+    "friends.leaveAsk":
+        "このグループを退出しますか？",
+    "friends.leaveOwner":
+        "退出しますか？オーナー権限は最古参メンバーに移ります。",
+    "friends.leaveLast":
+        "最後のメンバーです。退出するとグループは削除されます。続けますか？",
+    "nav.friends":
+        "フレンド",
+    "play.hiddenTitle":
+        "ゲームは一時非公開です",
+    "play.hiddenText":
+        "このゲームは見直し中のため、現在Game9Kでは遊べません。別のゲームを試してね。",
+    "play.hiddenSuggest":
+        "こちらもおすすめ",
+    "games.sortBy":
+        "並べ替え",
+    "games.sortQ":
+        "品質",
+    "games.sortNew":
+        "新着",
+    "games.sortPopular":
+        "今週の人気",
+    "skills.title":
+        "スキルプロフィール",
+    "skills.intro":
+        "毎週、あなたのベスト記録を過去28日間に同じゲームを遊んだ全員と0〜100で比較します。総合スコアはありません。",
+    "skills.thisDevice":
+        "この端末のプロフィールです。ログインするとすべての端末で保持されます。",
+    "skills.playMore":
+        "もっと遊ぶと表示されます",
+    "skills.latest":
+        "直近の週",
+    "skills.week":
+        "{date} の週",
+    "skills.noScore":
+        "スコアなし",
+    "skills.table":
+        "表で見る",
+    "skills.weekCol":
+        "週",
+    "skills.practiceTitle":
+        "{skill}を鍛える",
+    "skills.practiceIntro":
+        "今いちばん低いスキルです。3ステップのプランか、まだ遊んでいないゲームを試しましょう：",
+    "skills.planCta":
+        "{skill}の練習プラン",
+    "skills.empty":
+        "まだスコアはありません。週にスキル付きゲームを3回以上遊ぶと、毎晩計算されます。",
+    "skills.offline":
+        "プロフィールを読み込めませんでした。後でもう一度お試しください。",
+    "skills.chartLabel":
+        "{skill}：12週間のスコア",
+    "nav.skills":
+        "スキル",
+    "recap.title":
+        "まとめ",
+    "recap.weekTitle":
+        "{from} – {to} の週",
+    "recap.weekEmpty":
+        "先週は遊んでいません。今週お待ちしています！",
+    "recap.rounds":
+        "回",
+    "recap.minutes":
+        "分プレイ",
+    "recap.days":
+        "日プレイ",
+    "recap.records":
+        "新記録",
+    "recap.newGames":
+        "新しく遊んだゲーム",
+    "recap.streak":
+        "日連続（現在）",
+    "recap.topGame":
+        "いちばん遊んだ",
+    "recap.improved":
+        "いちばん伸びた：{skill}（+{n}）",
+    "recap.yearTitle":
+        "あなたの{year}年",
+    "recap.yearOpen":
+        "2月15日まで公開。テトに間に合います。",
+    "recap.gamesPlayed":
+        "遊んだゲーム",
+    "recap.longest":
+        "最長連続日数",
+    "recap.topGames":
+        "よく遊んだゲーム",
+    "recap.topSkill":
+        "得意なスキル：{skill}",
+    "recap.cardAlt":
+        "{year}年まとめカード",
+    "recap.download":
+        "画像を保存",
+    "recap.share":
+        "シェア",
+    "recap.shareText":
+        "Game9Kでの私の{year}年：{rounds}回、{games}本。あなたは？",
+    "recap.publicNote":
+        "シェア画像にはプレイ時間とスキルスコアは含まれません。",
+    "recap.signInToShare":
+        "ログインすると1年のまとめをシェアできます。",
+    "quality.trial":
+        "お試し中",
+    "quality.badgeLabel":
+        "品質スコア {q}。このゲームが棚にある理由",
+    "quality.trialLabel":
+        "お試し中のゲーム。棚にある理由",
+    "quality.sheetTitle":
+        "このゲームが棚にある理由",
+    "quality.sheetIntro":
+        "Q（0〜100）は、過去28日間の遊ばれ方をカタログ全体と比べて毎晩計算します。",
+    "quality.trialBody":
+        "このゲームは28日間で200セッション未満のため、まだQがありません。お試し中も、他のゲームと同じ法務・安全・技術の審査を通過しています。",
+    "quality.E":
+        "惹きつけ",
+    "quality.D":
+        "成長",
+    "quality.S":
+        "ソーシャル・共有",
+    "quality.T":
+        "技術",
+    "quality.P":
+        "完成度・楽しさ",
+    "quality.M":
+        "経済的健全性",
+    "quality.E.hint":
+        "1人あたりの時間と回数、翌日の再訪",
+    "quality.S.hint":
+        "1,000セッションあたりの共有、結果カード",
+    "quality.P.hint":
+        "選考パネルの評価",
+    "quality.neutral":
+        "未計測：当面は中立値",
+    "quality.weight":
+        "比重 {w}%",
+    "quality.close":
+        "閉じる",
+    "reminder.label":
+        "デイリーチャレンジのリマインダー",
+    "reminder.help":
+        "19時以降、今日まだ遊んでいなければアプリ内に小さな案内が出ます。メールやプッシュ通知はなし。この端末に保存されます。",
+    "reminder.off":
+        "オフにする",
+    "pin.add":
+        "記録をピン留め",
+    "pin.remove":
+        "ピンを外す",
+    "pin.done":
+        "プロフィールにピン留めしました。",
+    "pin.limit":
+        "3本までです。先に1本外してください。",
+    "pin.noRecord":
+        "同期済みの記録がまだありません。少し後でお試しください。",
+    "pin.error":
+        "ピン留めできませんでした。後でお試しください。",
+    "profile.highlights":
+        "ハイライト",
+    "profile.level":
+        "レベル",
+    "profile.longestStreak":
+        "最長連続日数",
+    "profile.gamesPlayed":
+        "遊んだゲーム",
+    "profile.pinned":
+        "ピン留めした記録",
+    "profile.points":
+        "{n}点",
+    "play.removedTitle":
+        "ゲームは削除されました",
+    "play.removedText":
+        "Game9K にはカードゲームや賭けの要素があるゲームはありません。別のゲームをどうぞ。",
 };
 
 const ko: Catalogue = {
@@ -18836,7 +24716,7 @@ const ko: Catalogue = {
     "play.category.stickman":
         "스틱맨",
     "play.category.girls":
-        "걸즈",
+        "패션 & 메이크업",
     "play.showLess":
         "접기",
     "play.browseAll":
@@ -18860,15 +24740,15 @@ const ko: Catalogue = {
     "play.recentCount":
         "{count}개 플레이함",
     "nav.gamification":
-        "XP/HP 및 가족",
+        "레벨 & 배지",
     "gamif.title":
         "당신의 게임 여정",
     "gamif.subtitle":
-        "시작과 완료에 XP, 페이스 조절을 위한 HP — 플레이 시간으로 벌하지 않습니다.",
+        "라운드, 새 게임, 개인 기록, 오늘의 도전마다 XP. 경쟁 상대는 나 자신뿐.",
     "gamif.signInTitle":
-        "XP/HP를 보려면 로그인하세요",
+        "가족 코너를 쓰려면 로그인하세요",
     "gamif.signInText":
-        "XP와 HP는 서버가 검증된 이벤트에서 지급합니다: 게임 시작, 완료, 리뷰, 사고력 게임 플레이.",
+        "위의 XP, 연속 일수, 배지는 이 기기에 저장돼 있어요. 로그인하면 기기를 바꿔도 유지되고 XP 기록도 볼 수 있어요.",
     "gamif.hud.level":
         "레벨",
     "gamif.hud.xp":
@@ -19035,6 +24915,594 @@ const ko: Catalogue = {
         "초대만 하려면 켤 필요 없습니다. 보호자는 아무것도 공유하지 않고, 플레이어가 수락 전에 켭니다.",
     "home.aboutLink":
         "Game9K에 대해 더 알아보기 →",
+    "play.slowTitle":
+        "로딩이 느립니다. 더 가벼운 게임을 해볼까요?",
+    "play.roundDoneAsk":
+        "라운드 끝?",
+    "result.title":
+        "라운드 종료",
+    "result.score":
+        "이번 점수",
+    "result.best":
+        "개인 최고 기록",
+    "result.newBest":
+        "개인 최고 기록 경신!",
+    "result.overBest":
+        "이전 기록보다 +{delta}",
+    "result.firstBest":
+        "이 게임의 첫 기록",
+    "result.noScore":
+        "이 게임은 아직 점수를 보내지 않아요. 라운드는 기록됩니다.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days}일 연속",
+    "result.playAgain":
+        "다시 하기",
+    "result.challenge":
+        "친구에게 도전",
+    "result.share":
+        "공유",
+    "result.close":
+        "닫기",
+    "result.offline":
+        "오프라인 · 연결되면 동기화됩니다",
+    "result.linkCopied":
+        "링크 복사됨",
+    "result.challengeText":
+        "Game9K {game}에서 {score}점 냈어. 이길 수 있어?",
+    "result.shareText":
+        "Game9K에서 {game}을 바로 플레이하세요. 설치 필요 없음.",
+    "save.text":
+        "진행 상황이 이 기기에 저장되어 있어요. 로그인하면 기기를 바꿔도 기록과 연속 일수가 유지됩니다.",
+    "save.signIn":
+        "로그인",
+    "save.later":
+        "나중에",
+    "save.done":
+        "{count}개 라운드를 계정에 저장했어요",
+    "save.doneNoRounds":
+        "이 기기의 진행 상황이 계정에 연결됐어요",
+    "gamif.event.ROUND_FINISHED":
+        "라운드 완료",
+    "gamif.event.NEW_GAME_TRIED":
+        "새 게임 도전",
+    "gamif.event.PERSONAL_BEST":
+        "개인 기록 경신",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "오늘의 도전 완료",
+    "gamif.event.STREAK_MILESTONE":
+        "연속 기록 달성 (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "진행 병합 시 중복 보상 제거",
+    "gamif.rules.cap":
+        "하루 최대 {cap}회",
+    "gamif.longestStreak":
+        "최장: {count}일",
+    "gamif.restDayNote":
+        "매주 하루 쉬는 날이 자동으로 있어 연속 기록이 끊기지 않아요.",
+    "gamif.guestNote":
+        "게스트로 플레이 중: 진행 상황은 이 기기에 저장돼요.",
+    "badges.title":
+        "배지",
+    "badges.next":
+        "다음: {target}",
+    "badges.maxed":
+        "최고 단계 달성",
+    "badges.plans":
+        "연습 계획 배지",
+    "badge.explorer.name":
+        "탐험가",
+    "badge.explorer.desc":
+        "서로 다른 게임 {target}개 플레이",
+    "badge.persistent.name":
+        "꾸준함",
+    "badge.persistent.desc":
+        "{target}일 연속 달성",
+    "badge.recorder.name":
+        "기록 제조기",
+    "badge.recorder.desc":
+        "개인 기록 {target}회 경신",
+    "badge.guide.name":
+        "길잡이",
+    "badge.guide.desc":
+        "초대한 친구 {target}명이 다른 날 다시 플레이",
+    "daily.title":
+        "오늘의 도전",
+    "daily.subtitle":
+        "매일 게임 하나, 작은 목표 하나. 완료하면 +20 XP, 연속 기록 유지.",
+    "daily.goal.ROUNDS":
+        "{game} {target}라운드 플레이",
+    "daily.goal.PLAY_MINUTES":
+        "{game} {target}분 플레이",
+    "daily.goal.SCORE":
+        "{game}에서 {target}점 달성",
+    "daily.reward":
+        "완료 시 +20 XP",
+    "daily.play":
+        "지금 플레이",
+    "daily.done":
+        "오늘 완료",
+    "daily.progressRounds":
+        "{n}/{target}라운드",
+    "daily.progressMinutes":
+        "{n}/{target}분",
+    "daily.progressScore":
+        "오늘 최고: {n}",
+    "daily.none":
+        "오늘의 도전이 아직 없어요. 곧 다시 와 주세요.",
+    "daily.week":
+        "최근 7일",
+    "daily.syncNote":
+        "진행 상황은 라운드 후 몇 초 뒤에 반영돼요.",
+    "daily.reminder":
+        "오늘 아직 안 했어요. 한 라운드면 {days}일 연속 기록을 지켜요.",
+    "daily.reminderStart":
+        "오늘의 도전이 기다리고 있어요.",
+    "daily.dismiss":
+        "숨기기",
+    "daily.open":
+        "도전 보기",
+    "nav.daily":
+        "도전",
+    "skill.MEMORY":
+        "기억력",
+    "skill.LOGIC":
+        "논리",
+    "skill.REFLEX":
+        "반사신경",
+    "skill.LANGUAGE":
+        "언어",
+    "skill.MATH":
+        "수학",
+    "skill.CREATIVITY":
+        "창의력",
+    "home.shelf.continue":
+        "이어서 플레이",
+    "home.shelf.quick":
+        "5분 휴식",
+    "home.shelf.quickSub":
+        "바로 시작, 한 라운드 몇 분.",
+    "home.shelf.brain":
+        "기억력과 논리 훈련",
+    "home.shelf.brainSub":
+        "퍼즐, 짝 맞추기, 마작, 숫자 게임.",
+    "home.shelf.friends":
+        "친구와 함께",
+    "home.shelf.friendsSub":
+        "점수로 친구에게 도전하세요.",
+    "home.shelf.fresh":
+        "새로 들어온 게임",
+    "home.shelf.freshSub":
+        "30일 체험 중, 플레이가 결정에 도움돼요.",
+    "home.categories":
+        "카테고리별",
+    "home.allGames":
+        "전체 게임 보기",
+    "home.awaited":
+        "기대작",
+    "share.title":
+        "공유",
+    "share.titleChallenge":
+        "친구에게 도전",
+    "share.close":
+        "닫기",
+    "share.copiedZalo":
+        "링크를 복사했어요. Zalo 채팅에 붙여 넣으세요.",
+    "share.copiedMessenger":
+        "링크를 복사했어요. Messenger에 붙여 넣으세요.",
+    "share.copiedTiktok":
+        "링크를 복사했어요. TikTok 메시지에 붙여 넣으세요.",
+    "share.failed":
+        "링크를 만들지 못했어요. 다시 시도해 주세요.",
+    "share.resultText":
+        "Game9K {game}에서 {score}점을 받았어요.",
+    "landing.opening":
+        "{game} 여는 중…",
+    "landing.openingHome":
+        "Game9K 여는 중…",
+    "landing.open":
+        "지금 열기",
+    "landing.unknown":
+        "이 링크는 더 이상 없지만 게임은 그대로예요.",
+    "landing.home":
+        "홈으로",
+    "challenge.title":
+        "도전",
+    "challenge.friend":
+        "친구",
+    "challenge.headline":
+        "{name}님이 {game}에서 {score}점을 받았어요. 넘을 수 있나요?",
+    "challenge.lowerBetter":
+        "이 게임은 낮을수록 좋아요.",
+    "challenge.accept":
+        "도전 수락",
+    "challenge.expired":
+        "이 도전은 만료됐어요.",
+    "challenge.playGame":
+        "이 게임 플레이",
+    "challenge.daysLeft":
+        "{days}일 남음",
+    "challenge.yourBest":
+        "내 최고: {score}",
+    "challenge.beaten":
+        "{name}님을 넘었어요!",
+    "challenge.behind":
+        "{n}점 남았어요.",
+    "challenge.rematch":
+        "다시 도전장 보내기",
+    "challenge.own":
+        "내가 보낸 도전이에요. 친구에게 링크를 보내세요.",
+    "challenge.target":
+        "넘어야 할 점수: {score}",
+    "challenge.accepted":
+        "도전을 수락했어요. 7일 동안의 모든 라운드가 반영돼요.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "링크 복사",
+    "sheet.more":
+        "더보기…",
+    "sheet.copied":
+        "링크를 복사했어요.",
+    "challenge.beatenAnon":
+        "도전 점수를 넘었어요!",
+    "mych.title":
+        "내 도전",
+    "mych.sent":
+        "보낸 도전",
+    "mych.taken":
+        "받은 도전",
+    "mych.empty":
+        "아직 도전이 없어요. 점수가 있는 게임을 하고 ‘도전’을 누르세요.",
+    "mych.stats":
+        "{n}명 수락 · {b}명이 넘음",
+    "mych.guestNote":
+        "이 기기의 도전이에요. 로그인하면 모든 기기에 남아요.",
+    "mych.open":
+        "열기",
+    "mych.expired":
+        "만료",
+    "mych.notPlayed":
+        "아직 안 함",
+    "signIn.zalo":
+        "Zalo로 로그인",
+    "signIn.tagline":
+        "모든 기기에서 기록과 연속 기록을 유지하세요",
+    "signIn.otherWays":
+        "다른 방법",
+    "signIn.guestNote":
+        "이 기기에서 플레이한 기록이 계정으로 옮겨집니다.",
+    "time.warnGame":
+        "오늘 이 게임은 {minutes}분 남았어요",
+    "time.warnDay":
+        "오늘은 {minutes}분 남았어요",
+    "time.ok":
+        "알겠어요",
+    "time.hitTitle":
+        "오늘은 여기까지",
+    "time.hitGame":
+        "오늘 이 게임을 60분 했어요. 내일 만나요!",
+    "time.hitDay":
+        "오늘 Game9K에서 180분 했어요. 내일 만나요!",
+    "time.ageTitle":
+        "이 게임은 18세 이상용이에요",
+    "time.ageBlocked":
+        "홈에서 다른 게임을 해 보세요.",
+    "time.seeToday":
+        "플레이 시간 보기",
+    "time.breakTitle":
+        "잠깐 쉬어 갈까요?",
+    "time.breakText":
+        "60분 연속으로 했어요. 일어나서 물 마시고 눈을 쉬게 한 뒤 돌아오세요.",
+    "time.breakContinue":
+        "계속하기",
+    "time.title":
+        "플레이 시간",
+    "time.allDevices":
+        "로그인한 모든 기기를 합산해요.",
+    "time.thisDevice":
+        "이 기기만 집계해요. 로그인하면 모든 기기를 합쳐요.",
+    "time.today":
+        "오늘",
+    "time.week":
+        "지난 7일",
+    "time.minutes":
+        "{n}분",
+    "time.none":
+        "오늘은 아직 플레이하지 않았어요.",
+    "time.minorRule":
+        "18세 미만 계정: 게임당 60분, 하루 180분까지(시행령 147호).",
+    "age.title":
+        "몇 년생인가요?",
+    "age.why":
+        "18세 미만 플레이 시간 규정을 적용하려면 출생 연도가 필요해요. 날짜와 월은 묻지 않으며 누구에게도 보여주지 않아요.",
+    "age.yearLabel":
+        "출생 연도",
+    "age.pick":
+        "연도 선택",
+    "age.minorNote":
+        "게임당 60분, 하루 180분 제한이 적용되고 프로필은 비공개로 유지돼요.",
+    "age.confirm":
+        "확인",
+    "age.changeRule":
+        "출생 연도는 플레이 시간 페이지에서 30일에 한 번 바꿀 수 있어요.",
+    "age.adminRule":
+        "18세 이상으로 바꾸려면 관리자 승인이 필요해요.",
+    "age.failed":
+        "저장하지 못했어요. 다시 시도해 주세요.",
+    "age.save":
+        "저장",
+    "age.saved":
+        "저장했어요.",
+    "age.pendingAdmin":
+        "요청을 보냈어요. 관리자가 곧 확인해요.",
+    "age.pendingYear":
+        "승인 대기 중: {year}년",
+    "age.tooSoon":
+        "최근에 바꿨어요. {date}부터 다시 바꿀 수 있어요.",
+    "friends.title":
+        "친구 그룹",
+    "friends.subtitle":
+        "친구, 가족과 매주 XP 경쟁. 채팅 없음, 플레이 시간은 아무도 못 봐요.",
+    "friends.signInText":
+        "그룹을 만들거나 참여하려면 로그인하세요.",
+    "friends.members":
+        "{n}명",
+    "friends.paused":
+        "공유 일시중지",
+    "friends.empty":
+        "아직 그룹이 없어요. 만들거나 친구 코드를 입력하세요.",
+    "friends.nickname":
+        "그룹 닉네임",
+    "friends.nicknameHint":
+        "예: 미아",
+    "friends.privacy":
+        "그룹에는 닉네임, 연속 기록, 이번 주 XP, 고정한 기록만 보여요.",
+    "friends.joinTitle":
+        "코드로 참여",
+    "friends.code":
+        "초대 코드",
+    "friends.join":
+        "참여",
+    "friends.previewLine":
+        "그룹 “{name}” · {n}명",
+    "friends.createTitle":
+        "그룹 만들기",
+    "friends.groupName":
+        "그룹 이름",
+    "friends.groupNameHint":
+        "예: 10학년 A반",
+    "friends.create":
+        "만들기",
+    "friends.err.tooMany":
+        "최대 5개 그룹까지 참여할 수 있어요. 먼저 하나를 나가세요.",
+    "friends.err.full":
+        "이 그룹은 50명으로 가득 찼어요.",
+    "friends.err.invite":
+        "코드가 틀렸거나 만료 또는 취소되었어요.",
+    "friends.err.name":
+        "이름과 닉네임을 입력하세요.",
+    "friends.err.notMember":
+        "이 그룹의 멤버가 아니에요.",
+    "friends.err.slow":
+        "잠시 후 다시 시도하세요.",
+    "friends.err.generic":
+        "문제가 생겼어요. 다시 시도하세요.",
+    "friends.back":
+        "친구 그룹",
+    "friends.weekNote":
+        "주간 순위는 월요일부터",
+    "friends.board":
+        "이번 주 XP",
+    "friends.owner":
+        "방장",
+    "friends.you":
+        "나",
+    "friends.pausedOther":
+        "공유 일시중지",
+    "friends.streak":
+        "🔥 {n}일",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "초대하기",
+    "friends.inviteRule":
+        "코드는 24시간, 최대 49회 사용 가능하며 언제든 취소할 수 있어요.",
+    "friends.qrLabel":
+        "스캔해서 참여",
+    "friends.expires":
+        "{time} 만료",
+    "friends.copyLink":
+        "초대 링크 복사",
+    "friends.newCode":
+        "초대 코드 만들기",
+    "friends.inviteLine":
+        "사용 중인 코드: {used}/{max}회 · {time} 만료",
+    "friends.revoke":
+        "취소",
+    "friends.mySettings":
+        "내 설정",
+    "friends.pauseLabel":
+        "이 그룹과 XP, 연속 기록, 기록 공유 일시중지",
+    "friends.leave":
+        "그룹 나가기",
+    "friends.leaveAsk":
+        "이 그룹을 나갈까요?",
+    "friends.leaveOwner":
+        "나갈까요? 방장 권한은 가장 먼저 들어온 멤버에게 넘어가요.",
+    "friends.leaveLast":
+        "마지막 멤버예요. 나가면 그룹이 삭제돼요. 계속할까요?",
+    "nav.friends":
+        "친구",
+    "play.hiddenTitle":
+        "게임이 잠시 숨겨졌어요",
+    "play.hiddenText":
+        "이 게임은 검토 중이라 지금은 Game9K에서 할 수 없어요. 다른 게임을 해 보세요.",
+    "play.hiddenSuggest":
+        "이런 게임은 어때요",
+    "games.sortBy":
+        "정렬",
+    "games.sortQ":
+        "품질",
+    "games.sortNew":
+        "최신",
+    "games.sortPopular":
+        "이번 주 인기",
+    "skills.title":
+        "기술 프로필",
+    "skills.intro":
+        "매주 최고 기록을 최근 28일 동안 같은 게임을 한 모든 사람과 0–100 척도로 비교합니다. 종합 점수는 없습니다.",
+    "skills.thisDevice":
+        "이 기기의 프로필입니다. 로그인하면 모든 기기에 유지됩니다.",
+    "skills.playMore":
+        "더 플레이하면 볼 수 있어요",
+    "skills.latest":
+        "최근 주",
+    "skills.week":
+        "{date} 주",
+    "skills.noScore":
+        "점수 없음",
+    "skills.table":
+        "표로 보기",
+    "skills.weekCol":
+        "주",
+    "skills.practiceTitle":
+        "{skill} 연습",
+    "skills.practiceIntro":
+        "지금 가장 낮은 기술이에요. 3단계 플랜이나 아직 안 해 본 게임을 해 보세요:",
+    "skills.planCta":
+        "{skill} 연습 플랜",
+    "skills.empty":
+        "아직 기술 점수가 없어요. 한 주에 기술 태그 게임을 3판 이상 하면 매일 밤 계산돼요.",
+    "skills.offline":
+        "프로필을 불러오지 못했어요. 나중에 다시 시도해 주세요.",
+    "skills.chartLabel":
+        "{skill}: 12주 점수",
+    "nav.skills":
+        "기술",
+    "recap.title":
+        "요약",
+    "recap.weekTitle":
+        "{from} – {to} 주",
+    "recap.weekEmpty":
+        "지난주에는 플레이하지 않았어요. 이번 주에 만나요!",
+    "recap.rounds":
+        "판",
+    "recap.minutes":
+        "분 플레이",
+    "recap.days":
+        "일 플레이",
+    "recap.records":
+        "새 기록",
+    "recap.newGames":
+        "새로 해 본 게임",
+    "recap.streak":
+        "일 연속 (현재)",
+    "recap.topGame":
+        "가장 많이 플레이",
+    "recap.improved":
+        "가장 많이 성장: {skill} (+{n})",
+    "recap.yearTitle":
+        "나의 {year}년",
+    "recap.yearOpen":
+        "2월 15일까지 열려 있어요. 뗏(설) 시즌에 딱 맞춰요.",
+    "recap.gamesPlayed":
+        "플레이한 게임",
+    "recap.longest":
+        "최장 연속 일수",
+    "recap.topGames":
+        "가장 많이 한 게임",
+    "recap.topSkill":
+        "돋보인 기술: {skill}",
+    "recap.cardAlt":
+        "{year} 요약 카드",
+    "recap.download":
+        "이미지 저장",
+    "recap.share":
+        "공유",
+    "recap.shareText":
+        "Game9K에서 나의 {year}년: {rounds}판, {games}개 게임. 당신은?",
+    "recap.publicNote":
+        "공유 이미지에는 플레이 시간과 기술 점수가 없어요.",
+    "recap.signInToShare":
+        "로그인하면 한 해 요약을 공유할 수 있어요.",
+    "quality.trial":
+        "시험 중",
+    "quality.badgeLabel":
+        "품질 점수 {q}. 이 게임이 진열된 이유",
+    "quality.trialLabel":
+        "시험 중인 게임. 진열된 이유",
+    "quality.sheetTitle":
+        "이 게임이 진열된 이유",
+    "quality.sheetIntro":
+        "Q(0–100)는 최근 28일 동안 이 게임이 어떻게 플레이됐는지 전체 카탈로그와 비교해 매일 밤 계산해요.",
+    "quality.trialBody":
+        "이 게임은 28일 동안 200회 미만으로 열려 Q 점수가 아직 없어요. 시험 중에도 다른 게임과 같은 법률·안전·기술 기준을 통과했어요.",
+    "quality.E":
+        "몰입도",
+    "quality.D":
+        "자기 발전",
+    "quality.S":
+        "소셜·공유",
+    "quality.T":
+        "기술",
+    "quality.P":
+        "완성도·재미",
+    "quality.M":
+        "경제적 건전성",
+    "quality.E.hint":
+        "1인당 시간·판 수, 다음 날 재방문",
+    "quality.S.hint":
+        "1,000회당 공유 수, 결과 카드",
+    "quality.P.hint":
+        "선정 패널 점수",
+    "quality.neutral":
+        "아직 측정 전: 임시 중립값",
+    "quality.weight":
+        "가중치 {w}%",
+    "quality.close":
+        "닫기",
+    "reminder.label":
+        "일일 챌린지 알림",
+    "reminder.help":
+        "오후 7시부터 오늘 아직 플레이하지 않았다면 앱 안에 작은 알림이 떠요. 이메일·푸시 없음. 이 기기에 저장돼요.",
+    "reminder.off":
+        "끄기",
+    "pin.add":
+        "기록 고정",
+    "pin.remove":
+        "고정 해제",
+    "pin.done":
+        "프로필에 고정했어요.",
+    "pin.limit":
+        "이미 3개를 고정했어요. 먼저 하나를 해제하세요.",
+    "pin.noRecord":
+        "아직 동기화된 기록이 없어요. 잠시 후 다시 시도하세요.",
+    "pin.error":
+        "고정하지 못했어요. 나중에 다시 시도하세요.",
+    "profile.highlights":
+        "하이라이트",
+    "profile.level":
+        "레벨",
+    "profile.longestStreak":
+        "최장 연속 일수",
+    "profile.gamesPlayed":
+        "플레이한 게임",
+    "profile.pinned":
+        "고정한 기록",
+    "profile.points":
+        "{n}점",
+    "play.removedTitle":
+        "게임이 삭제되었어요",
+    "play.removedText":
+        "Game9K에는 카드 게임과 도박 요소가 있는 게임이 없어요. 다른 게임을 해 보세요.",
 };
 
 const it: Catalogue = {
@@ -20561,7 +27029,7 @@ const it: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Ragazze",
+        "Moda e trucco",
     "play.showLess":
         "Mostra meno",
     "play.browseAll":
@@ -20585,15 +27053,15 @@ const it: Catalogue = {
     "play.recentCount":
         "{count} giochi giocati",
     "nav.gamification":
-        "XP/HP e famiglia",
+        "Livello e badge",
     "gamif.title":
         "Il tuo percorso di gioco",
     "gamif.subtitle":
-        "XP per iniziare e completare, HP per mantenere il ritmo — mai una penalità per il tempo di gioco.",
+        "XP per ogni turno, gioco nuovo, record e sfida del giorno. Ti confronti solo con te stesso.",
     "gamif.signInTitle":
-        "Accedi per vedere i tuoi XP/HP",
+        "Accedi per usare l'angolo famiglia",
     "gamif.signInText":
-        "XP e HP sono assegnati dal server da eventi verificati: iniziare un gioco, completarlo, recensirlo e giocare a titoli di ragionamento.",
+        "XP, serie e badge qui sopra sono salvati su questo dispositivo. Accedi per tenerli ovunque e vedere la cronologia XP.",
     "gamif.hud.level":
         "Livello",
     "gamif.hud.xp":
@@ -20760,6 +27228,594 @@ const it: Catalogue = {
         "Non serve attivarlo per invitare: un genitore non condivide nulla; il giocatore attiva prima di accettare.",
     "home.aboutLink":
         "Scopri di più su Game9K →",
+    "play.slowTitle":
+        "Caricamento lento. Provare un gioco più leggero?",
+    "play.roundDoneAsk":
+        "Turno finito?",
+    "result.title":
+        "Fine del turno",
+    "result.score":
+        "Questo turno",
+    "result.best":
+        "Record personale",
+    "result.newBest":
+        "Nuovo record personale!",
+    "result.overBest":
+        "+{delta} rispetto al record precedente",
+    "result.firstBest":
+        "Il tuo primo record in questo gioco",
+    "result.noScore":
+        "Questo gioco non invia ancora il punteggio. Il turno conta comunque.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Serie di {days} giorni",
+    "result.playAgain":
+        "Gioca ancora",
+    "result.challenge":
+        "Sfida un amico",
+    "result.share":
+        "Condividi",
+    "result.close":
+        "Chiudi",
+    "result.offline":
+        "Offline · si sincronizzerà al ritorno della rete",
+    "result.linkCopied":
+        "Link copiato",
+    "result.challengeText":
+        "Ho fatto {score} punti a {game} su Game9K. Riesci a battermi?",
+    "result.shareText":
+        "Gioca subito a {game} su Game9K, senza installare nulla.",
+    "save.text":
+        "I tuoi progressi sono salvati su questo dispositivo. Accedi per mantenere record e serie su ogni dispositivo.",
+    "save.signIn":
+        "Accedi",
+    "save.later":
+        "Più tardi",
+    "save.done":
+        "{count} turni salvati nel tuo account",
+    "save.doneNoRounds":
+        "I progressi di questo dispositivo sono ora nel tuo account",
+    "gamif.event.ROUND_FINISHED":
+        "Turno completato",
+    "gamif.event.NEW_GAME_TRIED":
+        "Nuovo gioco provato",
+    "gamif.event.PERSONAL_BEST":
+        "Record personale battuto",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Sfida del giorno completata",
+    "gamif.event.STREAK_MILESTONE":
+        "Traguardo di serie (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Ricompensa duplicata rimossa nell'unione",
+    "gamif.rules.cap":
+        "max {cap}/giorno",
+    "gamif.longestStreak":
+        "Più lunga: {count} giorni",
+    "gamif.restDayNote":
+        "Un giorno di riposo a settimana è automatico e non interrompe la serie.",
+    "gamif.guestNote":
+        "Stai giocando come ospite: i progressi sono salvati su questo dispositivo.",
+    "badges.title":
+        "Badge",
+    "badges.next":
+        "Prossimo: {target}",
+    "badges.maxed":
+        "Livello massimo raggiunto",
+    "badges.plans":
+        "Badge dei percorsi di allenamento",
+    "badge.explorer.name":
+        "Esploratore",
+    "badge.explorer.desc":
+        "Gioca a {target} giochi diversi",
+    "badge.persistent.name":
+        "Costante",
+    "badge.persistent.desc":
+        "Mantieni una serie di {target} giorni",
+    "badge.recorder.name":
+        "Batti-record",
+    "badge.recorder.desc":
+        "Batti {target} record personali",
+    "badge.guide.name":
+        "Guida",
+    "badge.guide.desc":
+        "{target} amici invitati tornano un altro giorno",
+    "daily.title":
+        "Sfida di oggi",
+    "daily.subtitle":
+        "Ogni giorno un gioco e un piccolo obiettivo. Completalo: +20 XP e la serie continua.",
+    "daily.goal.ROUNDS":
+        "Gioca {target} turni di {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Gioca a {game} per {target} minuti",
+    "daily.goal.SCORE":
+        "Fai {target} punti a {game}",
+    "daily.reward":
+        "+20 XP al completamento",
+    "daily.play":
+        "Gioca ora",
+    "daily.done":
+        "Completata oggi",
+    "daily.progressRounds":
+        "{n}/{target} turni",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Migliore di oggi: {n}",
+    "daily.none":
+        "Ancora nessuna sfida oggi. Torna presto.",
+    "daily.week":
+        "Ultimi 7 giorni",
+    "daily.syncNote":
+        "I progressi si aggiornano pochi secondi dopo ogni turno.",
+    "daily.reminder":
+        "Oggi non hai ancora giocato. Un turno mantiene la serie di {days} giorni.",
+    "daily.reminderStart":
+        "La sfida di oggi ti aspetta.",
+    "daily.dismiss":
+        "Nascondi",
+    "daily.open":
+        "Vedi la sfida",
+    "nav.daily":
+        "Sfida",
+    "skill.MEMORY":
+        "Memoria",
+    "skill.LOGIC":
+        "Logica",
+    "skill.REFLEX":
+        "Riflessi",
+    "skill.LANGUAGE":
+        "Linguaggio",
+    "skill.MATH":
+        "Matematica",
+    "skill.CREATIVITY":
+        "Creatività",
+    "home.shelf.continue":
+        "Continua a giocare",
+    "home.shelf.quick":
+        "Pause da 5 minuti",
+    "home.shelf.quickSub":
+        "Entra e gioca: pochi minuti a turno.",
+    "home.shelf.brain":
+        "Allena memoria e logica",
+    "home.shelf.brainSub":
+        "Rompicapi, coppie, mahjong e numeri.",
+    "home.shelf.friends":
+        "Gioca con gli amici",
+    "home.shelf.friendsSub":
+        "Con un punteggio da far battere agli amici.",
+    "home.shelf.fresh":
+        "Novità",
+    "home.shelf.freshSub":
+        "In prova 30 giorni: il tuo gioco aiuta a decidere.",
+    "home.categories":
+        "Per categoria",
+    "home.allGames":
+        "Vedi tutti i giochi",
+    "home.awaited":
+        "Giochi attesi",
+    "share.title":
+        "Condividi",
+    "share.titleChallenge":
+        "Sfida gli amici",
+    "share.close":
+        "Chiudi",
+    "share.copiedZalo":
+        "Link copiato. Incollalo in una chat Zalo.",
+    "share.copiedMessenger":
+        "Link copiato. Incollalo in Messenger.",
+    "share.copiedTiktok":
+        "Link copiato. Incollalo in un messaggio TikTok.",
+    "share.failed":
+        "Impossibile creare il link. Riprova.",
+    "share.resultText":
+        "Ho appena fatto {score} punti a {game} su Game9K.",
+    "landing.opening":
+        "Apertura di {game}…",
+    "landing.openingHome":
+        "Apertura di Game9K…",
+    "landing.open":
+        "Apri ora",
+    "landing.unknown":
+        "Questo link non esiste più, ma i giochi sono ancora qui.",
+    "landing.home":
+        "Vai alla home",
+    "challenge.title":
+        "Sfida",
+    "challenge.friend":
+        "Il tuo amico",
+    "challenge.headline":
+        "{name} ha fatto {score} a {game}. Riesci a superarlo?",
+    "challenge.lowerBetter":
+        "In questo gioco, meno è meglio.",
+    "challenge.accept":
+        "Accetta la sfida",
+    "challenge.expired":
+        "Questa sfida è scaduta.",
+    "challenge.playGame":
+        "Gioca a questo gioco",
+    "challenge.daysLeft":
+        "Ancora {days} giorni",
+    "challenge.yourBest":
+        "Il tuo migliore: {score}",
+    "challenge.beaten":
+        "Hai battuto {name}!",
+    "challenge.behind":
+        "Mancano {n} punti.",
+    "challenge.rematch":
+        "Rilancia la sfida",
+    "challenge.own":
+        "Questa è la tua sfida. Invia il link agli amici.",
+    "challenge.target":
+        "Punteggio da battere: {score}",
+    "challenge.accepted":
+        "Sfida accettata. Contano tutti i turni dei prossimi 7 giorni.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copia link",
+    "sheet.more":
+        "Altro…",
+    "sheet.copied":
+        "Link copiato.",
+    "challenge.beatenAnon":
+        "Hai superato il punteggio della sfida!",
+    "mych.title":
+        "Le mie sfide",
+    "mych.sent":
+        "Inviate",
+    "mych.taken":
+        "Accettate",
+    "mych.empty":
+        "Nessuna sfida per ora. Gioca a un gioco con punteggio e tocca «Sfida».",
+    "mych.stats":
+        "{n} accettate · {b} ti hanno superato",
+    "mych.guestNote":
+        "Sono le sfide di questo dispositivo. Accedi per conservarle ovunque.",
+    "mych.open":
+        "Apri",
+    "mych.expired":
+        "Scaduta",
+    "mych.notPlayed":
+        "Non ancora giocata",
+    "signIn.zalo":
+        "Accedi con Zalo",
+    "signIn.tagline":
+        "Conserva record e serie su ogni dispositivo",
+    "signIn.otherWays":
+        "Altri metodi",
+    "signIn.guestNote":
+        "I progressi su questo dispositivo passeranno al tuo account.",
+    "time.warnGame":
+        "Restano {minutes} min per questo gioco oggi",
+    "time.warnDay":
+        "Restano {minutes} min per oggi",
+    "time.ok":
+        "Ho capito",
+    "time.hitTitle":
+        "Per oggi basta così",
+    "time.hitGame":
+        "Oggi hai giocato 60 minuti a questo gioco. A domani!",
+    "time.hitDay":
+        "Oggi hai giocato 180 minuti su Game9K. A domani!",
+    "time.ageTitle":
+        "Questo gioco è per maggiori di 18 anni",
+    "time.ageBlocked":
+        "Prova un altro gioco dalla home.",
+    "time.seeToday":
+        "Vedi tempo di gioco",
+    "time.breakTitle":
+        "Una piccola pausa?",
+    "time.breakText":
+        "Hai giocato 60 minuti di fila. Alzati, bevi acqua, riposa gli occhi e torna.",
+    "time.breakContinue":
+        "Continua",
+    "time.title":
+        "Tempo di gioco",
+    "time.allDevices":
+        "Conteggiato su tutti i dispositivi con accesso.",
+    "time.thisDevice":
+        "Conteggiato su questo dispositivo. Accedi per unirli tutti.",
+    "time.today":
+        "Oggi",
+    "time.week":
+        "Ultimi 7 giorni",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Oggi non hai ancora giocato.",
+    "time.minorRule":
+        "Account under 18: massimo 60 min per gioco e 180 min al giorno (Decreto 147).",
+    "age.title":
+        "In che anno sei nato/a?",
+    "age.why":
+        "Game9K ha bisogno dell'anno di nascita per applicare le regole sul tempo di gioco per i minori di 18 anni. Non chiediamo giorno e mese e non lo mostriamo a nessuno.",
+    "age.yearLabel":
+        "Anno di nascita",
+    "age.pick":
+        "Scegli l'anno",
+    "age.minorNote":
+        "Il tuo account avrà un limite di 60 min per gioco e 180 min al giorno, e il profilo resterà privato.",
+    "age.confirm":
+        "Conferma",
+    "age.changeRule":
+        "Puoi cambiare l'anno di nascita una volta ogni 30 giorni in Tempo di gioco.",
+    "age.adminRule":
+        "Passare a più di 18 anni richiede l'approvazione di un amministratore.",
+    "age.failed":
+        "Impossibile salvare. Riprova.",
+    "age.save":
+        "Salva",
+    "age.saved":
+        "Salvato.",
+    "age.pendingAdmin":
+        "Richiesta inviata. Un amministratore la esaminerà presto.",
+    "age.pendingYear":
+        "In attesa di approvazione: {year}.",
+    "age.tooSoon":
+        "L'hai cambiato di recente. Potrai cambiarlo dal {date}.",
+    "friends.title":
+        "Gruppi di amici",
+    "friends.subtitle":
+        "Gara di XP ogni settimana con amici e famiglia. Niente chat, nessuno vede il tuo tempo di gioco.",
+    "friends.signInText":
+        "Accedi per creare o entrare in un gruppo.",
+    "friends.members":
+        "{n} membri",
+    "friends.paused":
+        "condivisione in pausa",
+    "friends.empty":
+        "Non sei ancora in un gruppo. Creane uno o inserisci il codice di un amico.",
+    "friends.nickname":
+        "Soprannome nel gruppo",
+    "friends.nicknameHint":
+        "es. Mia",
+    "friends.privacy":
+        "Il gruppo vede solo soprannome, serie, XP della settimana e record fissato.",
+    "friends.joinTitle":
+        "Entra con un codice",
+    "friends.code":
+        "Codice invito",
+    "friends.join":
+        "Entra",
+    "friends.previewLine":
+        "Gruppo «{name}» · {n} membri",
+    "friends.createTitle":
+        "Crea un gruppo",
+    "friends.groupName":
+        "Nome del gruppo",
+    "friends.groupNameHint":
+        "es. Classe 10A",
+    "friends.create":
+        "Crea",
+    "friends.err.tooMany":
+        "Puoi stare in massimo 5 gruppi. Esci prima da uno.",
+    "friends.err.full":
+        "Il gruppo ha già 50 membri ed è pieno.",
+    "friends.err.invite":
+        "Codice errato, scaduto o revocato.",
+    "friends.err.name":
+        "Inserisci nome e soprannome.",
+    "friends.err.notMember":
+        "Non sei in questo gruppo.",
+    "friends.err.slow":
+        "Rallenta e riprova.",
+    "friends.err.generic":
+        "Qualcosa è andato storto. Riprova.",
+    "friends.back":
+        "Gruppi",
+    "friends.weekNote":
+        "La classifica settimanale parte lunedì",
+    "friends.board":
+        "XP della settimana",
+    "friends.owner":
+        "proprietario",
+    "friends.you":
+        "tu",
+    "friends.pausedOther":
+        "Condivisione in pausa",
+    "friends.streak":
+        "🔥 {n} giorni",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Invita",
+    "friends.inviteRule":
+        "Il codice vale 24 ore e fino a 49 usi. Puoi revocarlo quando vuoi.",
+    "friends.qrLabel":
+        "Scansiona per entrare",
+    "friends.expires":
+        "Scade {time}",
+    "friends.copyLink":
+        "Copia link",
+    "friends.newCode":
+        "Nuovo codice",
+    "friends.inviteLine":
+        "Codice attivo: {used}/{max} usi · scade {time}",
+    "friends.revoke":
+        "Revoca",
+    "friends.mySettings":
+        "Le tue impostazioni",
+    "friends.pauseLabel":
+        "Sospendi la condivisione di XP, serie e record con questo gruppo",
+    "friends.leave":
+        "Esci dal gruppo",
+    "friends.leaveAsk":
+        "Uscire da questo gruppo?",
+    "friends.leaveOwner":
+        "Uscire? Il gruppo passerà al membro più vecchio.",
+    "friends.leaveLast":
+        "Sei l'ultimo membro. Uscendo il gruppo verrà eliminato. Continuare?",
+    "nav.friends":
+        "Amici",
+    "play.hiddenTitle":
+        "Gioco temporaneamente nascosto",
+    "play.hiddenText":
+        "Questo gioco è in revisione e per ora non si può giocare su Game9K. Provane un altro.",
+    "play.hiddenSuggest":
+        "Potrebbe piacerti",
+    "games.sortBy":
+        "Ordina",
+    "games.sortQ":
+        "Qualità",
+    "games.sortNew":
+        "Più recenti",
+    "games.sortPopular":
+        "I più giocati della settimana",
+    "skills.title":
+        "Profilo abilità",
+    "skills.intro":
+        "Ogni settimana i tuoi record vengono confrontati con tutti quelli che hanno giocato agli stessi giochi negli ultimi 28 giorni, su una scala da 0 a 100. Non c'è un punteggio totale.",
+    "skills.thisDevice":
+        "Profilo di questo dispositivo. Accedi per tenerlo su tutti.",
+    "skills.playMore":
+        "Gioca ancora per vederlo",
+    "skills.latest":
+        "Ultima settimana",
+    "skills.week":
+        "Settimana del {date}",
+    "skills.noScore":
+        "Nessun punteggio",
+    "skills.table":
+        "Mostra come tabella",
+    "skills.weekCol":
+        "Settimana",
+    "skills.practiceTitle":
+        "Allena {skill}",
+    "skills.practiceIntro":
+        "È la tua abilità più bassa ora. Prova un percorso in 3 tappe o un gioco che non hai ancora provato:",
+    "skills.planCta":
+        "Percorso {skill}",
+    "skills.empty":
+        "Nessun punteggio ancora. Vengono calcolati ogni notte quando giochi almeno 3 partite di giochi con abilità in una settimana.",
+    "skills.offline":
+        "Impossibile caricare il profilo. Riprova più tardi.",
+    "skills.chartLabel":
+        "{skill}: punteggi di 12 settimane",
+    "nav.skills":
+        "Abilità",
+    "recap.title":
+        "Riepilogo",
+    "recap.weekTitle":
+        "Settimana {from} – {to}",
+    "recap.weekEmpty":
+        "La settimana scorsa non hai giocato. Ci vediamo questa settimana!",
+    "recap.rounds":
+        "partite",
+    "recap.minutes":
+        "minuti di gioco",
+    "recap.days":
+        "giorni di gioco",
+    "recap.records":
+        "nuovi record",
+    "recap.newGames":
+        "nuovi giochi provati",
+    "recap.streak":
+        "giorni di serie attuale",
+    "recap.topGame":
+        "Il più giocato",
+    "recap.improved":
+        "Più migliorata: {skill} (+{n})",
+    "recap.yearTitle":
+        "Il tuo {year}",
+    "recap.yearOpen":
+        "Aperto fino al 15 febbraio, in tempo per il Tết.",
+    "recap.gamesPlayed":
+        "giochi giocati",
+    "recap.longest":
+        "serie più lunga (giorni)",
+    "recap.topGames":
+        "Giochi più giocati",
+    "recap.topSkill":
+        "Abilità di spicco: {skill}",
+    "recap.cardAlt":
+        "Scheda riepilogo {year}",
+    "recap.download":
+        "Scarica immagine",
+    "recap.share":
+        "Condividi",
+    "recap.shareText":
+        "Il mio {year} su Game9K: {rounds} partite, {games} giochi. E tu?",
+    "recap.publicNote":
+        "L'immagine condivisa non mostra tempo di gioco né punteggi.",
+    "recap.signInToShare":
+        "Accedi per condividere il tuo anno.",
+    "quality.trial":
+        "In prova",
+    "quality.badgeLabel":
+        "Punteggio qualità {q}. Perché questo gioco è sullo scaffale",
+    "quality.trialLabel":
+        "Gioco in prova. Perché è sullo scaffale",
+    "quality.sheetTitle":
+        "Perché questo gioco è sullo scaffale",
+    "quality.sheetIntro":
+        "Q (0–100) viene calcolato ogni notte da come si è giocato a questo gioco in 28 giorni, rispetto all'intero catalogo.",
+    "quality.trialBody":
+        "Questo gioco ha meno di 200 sessioni in 28 giorni, non basta per un Q. In prova supera comunque gli stessi controlli legali, di sicurezza e tecnici degli altri.",
+    "quality.E":
+        "Coinvolgimento",
+    "quality.D":
+        "Crescita personale",
+    "quality.S":
+        "Social e condivisione",
+    "quality.T":
+        "Tecnica",
+    "quality.P":
+        "Cura e divertimento",
+    "quality.M":
+        "Salute economica",
+    "quality.E.hint":
+        "Tempo e partite per giocatore, ritorno il giorno dopo",
+    "quality.S.hint":
+        "Condivisioni ogni 1.000 sessioni, schede risultato",
+    "quality.P.hint":
+        "Voto della giuria",
+    "quality.neutral":
+        "Non ancora misurato: valore neutro per ora",
+    "quality.weight":
+        "peso {w}%",
+    "quality.close":
+        "Chiudi",
+    "reminder.label":
+        "Promemoria sfida del giorno",
+    "reminder.help":
+        "Dalle 19, se oggi non hai giocato, compare un piccolo avviso nell'app. Niente email né notifiche push. Salvato su questo dispositivo.",
+    "reminder.off":
+        "Disattiva",
+    "pin.add":
+        "Fissa record",
+    "pin.remove":
+        "Rimuovi",
+    "pin.done":
+        "Fissato sul profilo.",
+    "pin.limit":
+        "Hai già fissato 3 giochi. Rimuovine uno prima.",
+    "pin.noRecord":
+        "Nessun record sincronizzato. Riprova tra poco.",
+    "pin.error":
+        "Impossibile fissare. Riprova più tardi.",
+    "profile.highlights":
+        "In evidenza",
+    "profile.level":
+        "Livello",
+    "profile.longestStreak":
+        "serie più lunga (giorni)",
+    "profile.gamesPlayed":
+        "giochi giocati",
+    "profile.pinned":
+        "Record fissati",
+    "profile.points":
+        "{n} punti",
+    "play.removedTitle":
+        "Gioco rimosso",
+    "play.removedText":
+        "Game9K non ha giochi di carte né giochi d'azzardo. Provane un altro.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

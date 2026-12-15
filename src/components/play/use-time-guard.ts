@@ -1,0 +1,166 @@
+'use client';
+
+/**
+ * D3 · Play-time guard on the play screen.
+ *
+ * Under-18 accounts: 60 min per game and 180 min per day (Nghị định 147).
+ * The starting point is the larger of this device's IndexedDB day and the
+ * server's total over every device (GET /api/player/time), so a limit reached
+ * on another device holds here. Time played on this screen is then added from
+ * the PlayClock, which keeps counting offline. The minor flag is cached in
+ * IndexedDB so an offline signed-in device still enforces it.
+ *
+ * Guests: a skippable break reminder after 60 minutes of continuous play.
+ */
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { getMeta, readDay, setMeta } from '@/src/lib/player/record';
+import { authHeaders } from '@/src/lib/player/sync';
+import { GUEST_BREAK_MS, WARN_LEFT_MS, timeLeft, type LimitScope } from '@/src/lib/player/age';
+import { PLAY_SAMPLE_MS } from '@/src/lib/player/playSession';
+import type { PlaySession } from './use-play-session';
+
+export const AGE_GATE_META = 'ageGate';
+export interface AgeGateMeta {
+    userId: string;
+    minor: boolean;
+}
+
+export type GuardState =
+    | { kind: 'checking' }
+    | { kind: 'ok' }
+    | { kind: 'warn'; scope: LimitScope; leftMs: number }
+    | { kind: 'hit'; scope: LimitScope | 'age' }
+    | { kind: 'break' };
+
+interface Baseline {
+    gameMs: number;
+    dayMs: number;
+    /** session.playedMs() when the baseline was taken. */
+    at: number;
+}
+
+export function useTimeGuard(gameSlug: string, session: PlaySession) {
+    const player = useOptionalPlayer();
+    const identity = player?.identity ?? null;
+    const serverAge = player?.progress?.age;
+    const [minor, setMinor] = useState<boolean | null>(null);
+    const [state, setState] = useState<GuardState>({ kind: 'checking' });
+    const base = useRef<Baseline | null>(null);
+    const warned = useRef(false);
+    const hitSent = useRef(false);
+    const sessionRef = useRef(session);
+    sessionRef.current = session;
+
+    const userId = identity?.kind === 'account' ? identity.userId : null;
+
+    // Who is this? Server answer first, cached answer offline; guests are never "minor".
+    useEffect(() => {
+        if (!identity) return;
+        if (!userId) {
+            setMinor(false);
+            return;
+        }
+        if (serverAge) {
+            setMinor(serverAge.minor);
+            void setMeta<AgeGateMeta>(AGE_GATE_META, { userId, minor: serverAge.minor });
+            return;
+        }
+        let live = true;
+        void getMeta<AgeGateMeta>(AGE_GATE_META).then((m) => {
+            if (live && m && m.userId === userId) setMinor((prev) => prev ?? m.minor);
+        });
+        return () => {
+            live = false;
+        };
+    }, [identity, userId, serverAge]);
+
+    // Baseline: this device's day, raised to the server's all-device numbers.
+    useEffect(() => {
+        if (!identity || minor === null) return;
+        if (!minor) {
+            setState({ kind: 'ok' });
+            return;
+        }
+        let live = true;
+        const at = sessionRef.current.playedMs();
+        void (async () => {
+            const day = await readDay(identity.playerId).catch(() => null);
+            let gameMs = day?.gameMs?.[gameSlug] ?? 0;
+            let dayMs = day?.playMs ?? 0;
+            let ageBlocked = false;
+            try {
+                const res = await fetch(`/api/player/time?game=${encodeURIComponent(gameSlug)}&days=1`, {
+                    headers: authHeaders(identity),
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                });
+                if (res.ok) {
+                    const data = (await res.json()) as { gameMs: number | null; dayMs: number; minor: boolean; blockedByAge?: boolean };
+                    gameMs = Math.max(gameMs, data.gameMs ?? 0);
+                    dayMs = Math.max(dayMs, data.dayMs);
+                    ageBlocked = Boolean(data.blockedByAge);
+                }
+            } catch {
+                /* offline: the device's own count still applies */
+            }
+            if (!live) return;
+            base.current = { gameMs, dayMs, at };
+            if (ageBlocked) {
+                sessionRef.current.halt(true);
+                setState({ kind: 'hit', scope: 'age' });
+                return;
+            }
+            setState({ kind: 'ok' });
+        })();
+        return () => {
+            live = false;
+        };
+        // The baseline is taken once per game and identity.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [identity?.playerId, minor, gameSlug]);
+
+    // Tick: compare with the limits (minor) or the continuous stretch (guest).
+    useEffect(() => {
+        const tick = () => {
+            if (minor && base.current) {
+                const played = sessionRef.current.playedMs() - base.current.at;
+                const left = timeLeft(base.current.gameMs + played, base.current.dayMs + played);
+                if (left.leftMs <= 0) {
+                    sessionRef.current.halt(true);
+                    setState((s) => (s.kind === 'hit' ? s : { kind: 'hit', scope: left.scope }));
+                    if (!hitSent.current) {
+                        hitSent.current = true;
+                        sessionRef.current.track('time_limit_hit', { scope: left.scope });
+                    }
+                } else if (left.leftMs <= WARN_LEFT_MS) {
+                    if (!warned.current) {
+                        warned.current = true;
+                        sessionRef.current.track('time_limit_warn', { scope: left.scope });
+                        setState({ kind: 'warn', scope: left.scope, leftMs: left.leftMs });
+                    }
+                }
+                return;
+            }
+            if (identity && identity.kind !== 'account' && sessionRef.current.continuousMs() >= GUEST_BREAK_MS) {
+                sessionRef.current.halt(true);
+                setState((s) => (s.kind === 'break' ? s : { kind: 'break' }));
+            }
+        };
+        tick();
+        const timer = window.setInterval(tick, PLAY_SAMPLE_MS);
+        return () => window.clearInterval(timer);
+    }, [minor, identity]);
+
+    const dismissWarn = useCallback(() => setState((s) => (s.kind === 'warn' ? { kind: 'ok' } : s)), []);
+    const skipBreak = useCallback(() => {
+        const s = sessionRef.current;
+        s.resetContinuous();
+        s.halt(false);
+        s.track('break_skip', {});
+        setState({ kind: 'ok' });
+    }, []);
+
+    return { state, minor, dismissWarn, skipBreak };
+}

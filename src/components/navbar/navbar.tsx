@@ -41,14 +41,14 @@ export const Navbar = () => {
         <div className="bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col p-4 transition duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm lg:px-8">
             <div className="flex h-8 items-center justify-between">
                 {/* Left section - Navigation links */}
-                <div className="flex min-w-0 items-center">
+                <div className="flex shrink-0 items-center">
                     <NavbarLinks />
                 </div>
 
                 {/* Center section - Search functionality.
                     Full row only from `lg`; below that it moves to its own row
                     so it can use the whole width instead of the leftovers. */}
-                <div className="hidden lg:flex flex-grow justify-center max-w-2xl mx-8">
+                <div className="hidden lg:flex min-w-0 flex-grow justify-center max-w-2xl mx-4 2xl:mx-8">
                     <SearchInput />
                 </div>
 
@@ -73,7 +73,7 @@ export const Navbar = () => {
 
                     {/* XP / HP HUD: only renders when signed in, so the bar
                         keeps its width for signed-out visitors. */}
-                    <GamificationHud className="hidden md:inline-flex" />
+                    <GamificationHud className="hidden xl:inline-flex" />
 
                     {/* Language switcher */}
                     <div className="flex items-center">

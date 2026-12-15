@@ -1,0 +1,57 @@
+/**
+ * Data badges (B4): recomputed from the player's numbers on every read, never
+ * stored as an "unlocked" flag, so a merge or a recount can never leave a badge
+ * the data does not support. Cosmetic only: no badge gives XP or an advantage.
+ *
+ * Spec: docs/nghiep-vu/02-nghiep-vu-giai-doan-1.md B4.
+ */
+
+import type { TranslationKey } from '@/src/constants/translations';
+
+export interface BadgeStats {
+    /** Different games played (PlayerGameStat rows). */
+    gamesPlayed: number;
+    /** Longest streak ever (days). */
+    longestStreak: number;
+    /** PERSONAL_BEST awards in the ledger. */
+    personalBests: number;
+    /** Invitees of the player's links that reached QUALIFIED. */
+    qualifiedReferrals: number;
+}
+
+export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide';
+
+export interface DataBadge {
+    id: DataBadgeId;
+    nameKey: TranslationKey;
+    descKey: TranslationKey;
+    tiers: readonly number[];
+    value: number;
+    /** Tiers reached (0 = none). */
+    tier: number;
+    /** Next threshold, or null once every tier is reached. */
+    next: number | null;
+}
+
+const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: keyof BadgeStats }> = [
+    { id: 'explorer', tiers: [10, 50, 100], metric: 'gamesPlayed' },
+    { id: 'persistent', tiers: [7, 30, 100], metric: 'longestStreak' },
+    { id: 'recorder', tiers: [20], metric: 'personalBests' },
+    { id: 'guide', tiers: [3], metric: 'qualifiedReferrals' },
+];
+
+export function computeDataBadges(stats: BadgeStats): DataBadge[] {
+    return DEFS.map(({ id, tiers, metric }) => {
+        const value = Math.max(0, stats[metric] ?? 0);
+        const tier = tiers.filter((t) => value >= t).length;
+        return {
+            id,
+            nameKey: `badge.${id}.name` as TranslationKey,
+            descKey: `badge.${id}.desc` as TranslationKey,
+            tiers,
+            value,
+            tier,
+            next: tier < tiers.length ? tiers[tier] : null,
+        };
+    });
+}

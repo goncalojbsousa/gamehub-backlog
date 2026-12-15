@@ -1,0 +1,96 @@
+'use client';
+
+/**
+ * B4 · Badges, the former /passport merged in. Data badges are recomputed from
+ * the server's numbers; practice-plan badges from the plans on this device.
+ */
+
+import { useEffect, useMemo, useState } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { computeDataBadges } from '@/src/lib/player/badges';
+import { computePassport, type PassportData } from '@/src/lib/passport';
+
+export function BadgesPanel() {
+    const { t } = useLanguage();
+    const player = useOptionalPlayer();
+    const progress = player?.progress ?? null;
+    const [plans, setPlans] = useState<PassportData | null>(null);
+
+    useEffect(() => {
+        setPlans(computePassport());
+    }, []);
+
+    const badges = useMemo(
+        () =>
+            computeDataBadges({
+                gamesPlayed: progress?.stats?.gamesPlayed ?? 0,
+                longestStreak: progress?.longestStreak ?? 0,
+                personalBests: progress?.stats?.personalBests ?? 0,
+                qualifiedReferrals: progress?.stats?.qualifiedReferrals ?? 0,
+            }),
+        [progress]
+    );
+
+    return (
+        <section id="badges" aria-labelledby="badges-title" className="scroll-mt-28 rounded-lg border border-border_detail bg-color_sec p-6">
+            <h2 id="badges-title" className="text-xl font-bold text-color_text">
+                {t('badges.title')}
+            </h2>
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {badges.map((badge) => {
+                    const target = badge.next ?? badge.tiers[badge.tiers.length - 1];
+                    const pct = Math.min(1, badge.value / target);
+                    return (
+                        <li
+                            key={badge.id}
+                            className={`rounded-xl border p-4 ${badge.tier > 0 ? 'border-color_accent bg-color_main' : 'border-border_detail bg-color_main opacity-80'}`}
+                        >
+                            <div className="flex items-center justify-between">
+                                <span className="text-2xl" aria-hidden="true">
+                                    {badge.tier > 0 ? '🏅' : '🔒'}
+                                </span>
+                                <span className="text-sm tracking-widest text-color_accent" aria-label={`${badge.tier}/${badge.tiers.length}`}>
+                                    {'★'.repeat(badge.tier)}
+                                    <span className="text-color_text_sec">{'☆'.repeat(badge.tiers.length - badge.tier)}</span>
+                                </span>
+                            </div>
+                            <h3 className="mt-2 font-bold text-color_text">{t(badge.nameKey)}</h3>
+                            <p className="mt-1 text-xs text-color_text_sec">{t(badge.descKey, { target })}</p>
+                            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
+                                <div className="h-full rounded-full bg-color_accent" style={{ width: `${Math.round(pct * 100)}%` }} />
+                            </div>
+                            <p className="mt-1 text-xs text-color_text_sec">
+                                {badge.next !== null
+                                    ? `${Math.min(badge.value, target)}/${target} · ${t('badges.next', { target: badge.next })}`
+                                    : t('badges.maxed')}
+                            </p>
+                        </li>
+                    );
+                })}
+            </ul>
+
+            {plans && plans.plans > 0 ? (
+                <div className="mt-6">
+                    <h3 className="text-sm font-semibold text-color_text">{t('badges.plans')}</h3>
+                    <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                        {plans.badges.map((badge) => (
+                            <li
+                                key={badge.id}
+                                className={`rounded-xl border p-3 text-center ${badge.unlocked ? 'border-color_accent bg-color_main' : 'border-border_detail bg-color_main opacity-75'}`}
+                            >
+                                <span className="block text-2xl" aria-hidden="true">
+                                    {badge.unlocked ? '🏅' : '🔒'}
+                                </span>
+                                <p className="mt-1 text-xs font-bold text-color_text">{t(badge.nameKey)}</p>
+                                <p className="mt-1 text-xs text-color_text_sec">
+                                    {badge.unlocked ? '✓' : `${badge.progress}/${badge.target}`}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ) : null}
+        </section>
+    );
+}

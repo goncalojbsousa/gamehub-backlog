@@ -12,6 +12,7 @@ import { validateUsername, sanitizeUsername } from "@/src/utils/validationUtils"
 import type { UsernameValidationResult } from "@/src/utils/validationUtils";
 import { useLanguage } from "@/src/context/languageContext";
 import { apiErrorMessage } from "@/src/constants/errorCodes";
+import { ReminderSwitch } from "@/src/components/daily/reminder-switch";
 
 interface ProfileFormData {
   name: string;
@@ -435,6 +436,9 @@ export default function ProfileSettings() {
                       </button>
                     </div>
                   </div>
+
+                  {/* D4: daily reminder, a device setting saved at once */}
+                  <ReminderSwitch />
 
                   {/* Steam Linking */}
                   {STEAM_AUTH_ENABLED && !isSteamEmail && (

@@ -9,6 +9,7 @@ import {
     type GamificationEventType,
 } from './rules';
 import type { GameTarget } from '@/src/lib/gameTarget';
+import { ensurePrimaryPlayer } from '@/src/lib/player/store';
 
 /**
  * Server-side XP / HP awarding.
@@ -122,6 +123,9 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
     const key = buildIdempotencyKey(input.userId, input.type, input.target, day);
 
     const profile = await ensureProfile(input.userId, now);
+    // Phase 1: XP belongs to the account's primary player; PlayerProgress is
+    // the total the site shows (recomputed in the same transaction).
+    const playerId = await ensurePrimaryPlayer(input.userId);
     const regenerated = materialiseHp(profile.hp, profile.hpUpdatedAt, profile.lastActiveDay, now);
 
     const fail = (reason: AwardResult['reason']): AwardResult => ({
@@ -175,6 +179,7 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
             await tx.xpLedgerEntry.create({
                 data: {
                     userId: input.userId,
+                    playerId,
                     eventType: input.type,
                     xp: rule.xp,
                     source: targetSource,
@@ -184,6 +189,8 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
                     idempotencyKey: key,
                 },
             });
+
+            await tx.$executeRaw`SELECT app_private.recompute_progress(${playerId}::uuid)`;
 
             const nextHp = Math.max(0, Math.min(MAX_HP, hpNow.hp + rule.hpDelta));
             const updated = await tx.gamificationProfile.update({

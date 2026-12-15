@@ -26,6 +26,8 @@ import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import type { PlayComboCategoryId } from '@/src/data/playcombo';
 import { GameControlerIcon } from '@/src/components/svg/game-controler';
 import { FiAlertTriangle } from 'react-icons/fi';
+import { ProfileHighlights } from './profile-highlights';
+import type { ProfileHighlights as ProfileHighlightsData } from '@/src/lib/player/pins';
 
 interface UserProps {
     userId: string;
@@ -44,6 +46,8 @@ interface UserProps {
      */
     initialStatusCounts?: Record<string, number>;
     initialReviewCount?: number;
+    /** B1: level, streak, games played and pinned records (server-resolved). */
+    highlights?: ProfileHighlightsData | null;
 }
 
 /** The arcade fields the profile grid needs, shaped like IGDB card data. */
@@ -63,7 +67,7 @@ interface GameProps {
     playComboGame?: PlayComboCardData | null;
 }
 
-export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false, initialStatusCounts, initialReviewCount }) => {
+export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false, initialStatusCounts, initialReviewCount, highlights }) => {
     const { userRole } = useUser();
     const { t, locale } = useLanguage();
     const [imageError, setImageError] = useState(false);
@@ -414,6 +418,8 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
             {/* Main Content */}
             <div className="relative z-10">
                 <div className="container mx-auto px-4 lg:px-8 py-4">
+                    {highlights ? <ProfileHighlights data={highlights} /> : null}
+
                     {/* Tabs and Filters */}
                     <div className="mb-8">
                         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">

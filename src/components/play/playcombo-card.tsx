@@ -11,6 +11,7 @@ import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
 import { targetKey } from '@/src/lib/gameTarget';
 import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { QualityBadge } from '@/src/components/play/quality-badge';
 
 /**
  * The four backlog statuses, in the same order and with the same icons as the
@@ -154,7 +155,10 @@ export function PlayComboCard({
                         {game.title}
                     </h3>
                 </Link>
-                <p className="mt-1 text-xs text-color_text_sec">{categoryLabel(game.category, t, locale)}</p>
+                <div className="mt-1 flex items-center justify-between gap-2">
+                    <p className="truncate text-xs text-color_text_sec">{categoryLabel(game.category, t, locale)}</p>
+                    <QualityBadge slug={game.id} title={game.title} />
+                </div>
             </div>
         </div>
     );

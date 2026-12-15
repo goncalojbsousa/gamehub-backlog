@@ -4,12 +4,14 @@ import { Logo } from "@/src/components/svg/logo";
 import { handleGoogleSignIn } from "@/src/lib/auth/googleSignInServerAction";
 import { handleDiscordSignIn } from "@/src/lib/auth/discordSignInServerAction";
 import { handleSteamSignIn } from "@/src/lib/auth/steamSignInServerAction";
-import { useState } from "react";
+import { handleZaloSignIn } from "@/src/lib/auth/zaloSignInServerAction";
+import { useEffect, useRef, useState } from "react";
+import { useOptionalPlayer } from "@/src/context/playerContext";
 import type { AuthProviderAvailability } from "@/src/lib/auth/providerStatus";
 import { useLanguage } from "@/src/context/languageContext";
 import { FcGoogle } from "react-icons/fc";
 import { FaDiscord } from "react-icons/fa";
-import { SiSteam } from "react-icons/si";
+import { SiSteam, SiZalo } from "react-icons/si";
 import Link from "next/link";
 
 interface SignInPageProps {
@@ -24,13 +26,36 @@ interface SignInPageProps {
 }
 
 export const SignInPage: React.FC<SignInPageProps> = ({
-    providers = { google: true, discord: false, steam: false },
+    providers = { zalo: false, google: true, discord: false, steam: false },
     callbackUrl = '/',
 }) => {
     const { t } = useLanguage();
     // A stale tab can post a provider that has since been disabled; that case
     // gets a sentence instead of the generic configuration error page.
     const [error, setError] = useState<string | null>(null);
+    const player = useOptionalPlayer();
+    const primaryCount = Number(providers.zalo) + Number(providers.google);
+    const hasOthers = providers.discord || providers.steam;
+
+    // Funnel events (spec §B analytics): which providers were offered, which was picked.
+    const viewed = useRef(false);
+    useEffect(() => {
+        if (viewed.current || !player) return;
+        viewed.current = true;
+        const offered = (Object.keys(providers) as (keyof AuthProviderAvailability)[]).filter((k) => providers[k]);
+        void player.record({ kind: 'track', name: 'sign_in_view', props: { offered: offered.join(','), from: callbackUrl } });
+    }, [player, providers, callbackUrl]);
+
+    const start = async (provider: keyof AuthProviderAvailability, go: () => Promise<unknown>) => {
+        setError(null);
+        // Flush first so the guest's latest rounds are on the server before the
+        // link/merge that runs right after the OAuth round-trip.
+        if (player) {
+            void player.record({ kind: 'track', name: 'sign_in_start', props: { provider, from: callbackUrl } });
+            await Promise.race([player.flush(), new Promise((r) => setTimeout(r, 1500))]);
+        }
+        await go();
+    };
 
     const mainStyle = {
         backgroundImage: `
@@ -67,63 +92,81 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                                 {t('signIn.title')}
                                             </h1>
                                             <p className="text-color_text_sec text-lg">
-                                                {t('signIn.join')}
+                                                {t('signIn.tagline')}
                                             </p>
                                         </div>
 
-                                        {/* Sign In Buttons */}
-                                        <div className="space-y-6">
+                                        {/* Sign In Buttons — D1 order: Zalo, Google, then the rest under "Cách khác" */}
+                                        <div className="space-y-4">
+                                            {providers.zalo && (
+                                                <button
+                                                    onClick={() => start('zalo', () => handleZaloSignIn(callbackUrl))}
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail bg-[#0068ff] text-white hover:brightness-110"
+                                                >
+                                                    <SiZalo className="text-2xl" />
+                                                    <span className="text-base">{t('signIn.zalo')}</span>
+                                                </button>
+                                            )}
+
                                             {providers.google && (
-                                                <button 
-                                                    onClick={() => handleGoogleSignIn(callbackUrl)} 
-                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-color_reverse_sec text-color_main rounded-xl hover:bg-color_reverse transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
+                                                <button
+                                                    onClick={() => start('google', () => handleGoogleSignIn(callbackUrl))}
+                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail bg-color_reverse_sec text-color_main hover:bg-color_reverse"
                                                 >
                                                     <FcGoogle className="text-xl" />
                                                     <span className="text-base">{t('signIn.google')}</span>
                                                 </button>
                                             )}
 
-                                            {providers.discord && (
-                                                <button 
-                                                    onClick={async () => {
-                                                        setError(null);
-                                                        const result = await handleDiscordSignIn(callbackUrl);
-                                                        if (!result.ok) {
-                                                            setError(
-                                                                result.reason === 'not_configured'
-                                                                    ? t('signIn.discordUnavailable')
-                                                                    : t('signIn.failed')
-                                                            );
-                                                        }
-                                                    }} 
-                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#5865F2] text-white rounded-xl hover:brightness-110 transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
-                                                >
-                                                    <FaDiscord className="text-xl" />
-                                                    <span className="text-base">{t('signIn.discord')}</span>
-                                                </button>
+                                            {hasOthers && (
+                                                <details className="group text-left" open={!primaryCount}>
+                                                    <summary className="cursor-pointer list-none text-center text-sm text-color_text_sec hover:text-color_text">
+                                                        {t('signIn.otherWays')} <span className="inline-block transition-transform group-open:rotate-180">▾</span>
+                                                    </summary>
+                                                    <div className="mt-4 space-y-3">
+                                                        {providers.discord && (
+                                                            <button
+                                                                onClick={() => start('discord', async () => {
+                                                                    const result = await handleDiscordSignIn(callbackUrl);
+                                                                    if (!result.ok) {
+                                                                        setError(
+                                                                            result.reason === 'not_configured'
+                                                                                ? t('signIn.discordUnavailable')
+                                                                                : t('signIn.failed')
+                                                                        );
+                                                                    }
+                                                                })}
+                                                                className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail bg-[#5865F2] text-white hover:brightness-110"
+                                                            >
+                                                                <FaDiscord className="text-xl" />
+                                                                <span className="text-base">{t('signIn.discord')}</span>
+                                                            </button>
+                                                        )}
+
+                                                        {providers.steam && (
+                                                            <button
+                                                                onClick={() => start('steam', () => handleSteamSignIn(callbackUrl))}
+                                                                className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail bg-[#171a21] text-white hover:brightness-110"
+                                                            >
+                                                                <SiSteam className="text-xl" />
+                                                                <span className="text-base">{t('signIn.steam')}</span>
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                </details>
                                             )}
 
-                                            {providers.steam && (
-                                                <button 
-                                                    onClick={() => handleSteamSignIn(callbackUrl)} 
-                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-[#171a21] text-white rounded-xl hover:brightness-110 transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail"
-                                                >
-                                                    <SiSteam className="text-xl" />
-                                                    <span className="text-base">{t('signIn.steam')}</span>
-                                                </button>
+                                            {!primaryCount && !hasOthers && (
+                                                <p className="text-color_text_sec text-sm">{t('signIn.moreSoon')}</p>
                                             )}
-                                            
+
                                             {error && (
                                                 <p role="alert" className="rounded-lg border border-border_detail bg-color_main px-4 py-3 text-sm text-color_text">
                                                     {error}
                                                 </p>
                                             )}
 
-                                            <div className="text-center">
-                                                <p className="text-color_text_sec text-sm">
-                                                    {t('signIn.moreSoon')}
-                                                </p>
-                                            </div>
+                                            <p className="text-xs text-color_text_sec">{t('signIn.guestNote')}</p>
                                         </div>
 
                                         {/* Features Preview */}

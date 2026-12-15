@@ -1,23 +1,23 @@
 import { prisma } from '@/src/lib/prisma';
-import { getProfileSnapshot } from '@/src/lib/gamification/award';
 import { levelProgress } from '@/src/lib/gamification/rules';
-import { getFamilyProfile } from '@/src/lib/gamification/family';
+import { badgeStats, ensurePrimaryPlayer, progressSnapshot } from '@/src/lib/player/store';
 
 /**
  * The `/api/gamification/me` payload as a plain function.
  *
- * Shared by the API route and the `/gamification` page: the page runs it
- * during SSR so the XP/HP panel is part of the first paint instead of
- * waiting for a client fetch (and an API lambda cold start) after hydration.
- * Dates are serialised to ISO strings here so both callers return the exact
- * same JSON shape.
+ * Shared by the API route and the `/gamification` page (SSR). Since Phase 1
+ * the numbers come from the account's primary player (PlayerProgress, the
+ * same source as GET /api/player/me): XP, level, streak and the badge inputs.
+ * HP is gone (spec 02 §0.3, B4). Dates are ISO strings so both callers return
+ * the same JSON shape.
  */
 export async function buildMePayload(userId: string) {
-    const [snapshot, familyProfile, ledger] = await Promise.all([
-        getProfileSnapshot(userId),
-        getFamilyProfile(userId),
+    const playerId = await ensurePrimaryPlayer(userId);
+    const [snapshot, stats, ledger] = await Promise.all([
+        progressSnapshot(playerId),
+        badgeStats(playerId),
         prisma.xpLedgerEntry.findMany({
-            where: { userId },
+            where: { OR: [{ playerId }, { userId, playerId: null }] },
             orderBy: { createdAt: 'desc' },
             take: 20,
             select: {
@@ -34,8 +34,8 @@ export async function buildMePayload(userId: string) {
 
     return {
         ...snapshot,
+        stats,
         ...levelProgress(snapshot.totalXp),
-        familyOptedIn: Boolean(familyProfile),
         ledger: ledger.map((entry) => ({
             ...entry,
             createdAt: entry.createdAt.toISOString(),

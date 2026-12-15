@@ -23,6 +23,7 @@ export const isConfigured = (value: string | undefined): value is string => {
 }
 
 export interface AuthProviderAvailability {
+    zalo: boolean
     google: boolean
     discord: boolean
     steam: boolean
@@ -35,6 +36,9 @@ export interface AuthProviderAvailability {
  * decides what Auth.js actually registers, this one decides what is offered.
  */
 export const getProviderAvailability = (): AuthProviderAvailability => ({
+    zalo:
+        isConfigured(process.env.AUTH_ZALO_ID) &&
+        isConfigured(process.env.AUTH_ZALO_SECRET),
     google:
         isConfigured(process.env.AUTH_GOOGLE_ID) &&
         isConfigured(process.env.AUTH_GOOGLE_SECRET),

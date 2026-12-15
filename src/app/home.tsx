@@ -4,9 +4,11 @@ import { Suspense } from "react";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Footer } from "@/src/components/footer";
 import Link from "next/link";
-import PlaycomboTeaser from "@/src/components/home/playcombo-teaser";
+import { HomeShelves } from "@/src/components/home/home-shelves";
+import type { HomeShelves as HomeShelvesData } from "@/src/lib/shelves/home";
 import { GameSectionSkeleton } from "@/src/components/skeleton";
 import { useLanguage } from "@/src/context/languageContext";
+import { DailyCard } from "@/src/components/daily/daily-card";
 
 interface HomePageProps {
   /**
@@ -18,6 +20,8 @@ interface HomePageProps {
    * shell render (and the browser paint) before IGDB has answered.
    */
   igdbShelves: React.ReactNode;
+  /** A1 need-based shelves, built on the server (cached 10 minutes). */
+  shelves: HomeShelvesData;
 }
 
 /**
@@ -38,7 +42,7 @@ interface HomePageProps {
  * interactive. That is what removes both the "waiting" feeling at the top and
  * the jank of a late full-page re-render.
  */
-export default function HomePage({ igdbShelves }: HomePageProps) {
+export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
   const { t } = useLanguage();
   const mainStyle = {
     backgroundImage: `
@@ -68,7 +72,12 @@ export default function HomePage({ igdbShelves }: HomePageProps) {
               the bundle. They come before the IGDB shelves because a visitor with
               no account can start one of these immediately, and the badge states
               the provenance so the two catalogues never look like one. */}
-          <PlaycomboTeaser />
+          {/* A1 need shelves, with "Chơi tiếp" and the B3 challenge card on
+              top. The card renders nothing until /api/daily answers, so the
+              shelves never wait on it. */}
+          <div className="mb-8 sm:mb-16">
+            <HomeShelves data={shelves} daily={<DailyCard compact />} />
+          </div>
 
           {/* ── Slower source, streamed ─────────────────────────────────────
               Four IGDB queries behind one boundary: the placeholder covers only
@@ -106,9 +115,6 @@ export default function HomePage({ igdbShelves }: HomePageProps) {
 function IgdbShelvesFallback() {
   return (
     <>
-      <GameSectionSkeleton cardCount={6} />
-      <GameSectionSkeleton cardCount={6} />
-      <GameSectionSkeleton cardCount={6} />
       <GameSectionSkeleton cardCount={6} />
     </>
   );

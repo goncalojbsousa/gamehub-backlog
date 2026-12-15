@@ -1,0 +1,18 @@
+import { Navbar } from '@/src/components/navbar/navbar';
+import { Footer } from '@/src/components/footer';
+import { GroupView } from './group-view';
+
+export const metadata = { title: 'Nhóm bạn — Game9K', robots: { index: false } };
+
+export default async function GroupPage({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+    return (
+        <main className="relative min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
+            <Navbar />
+            <GroupView id={id} />
+            <div className="mt-16">
+                <Footer />
+            </div>
+        </main>
+    );
+}

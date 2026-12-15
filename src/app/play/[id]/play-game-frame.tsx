@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { GameReviews } from '@/src/components/game-reviews';
@@ -12,12 +13,26 @@ import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
-import { useUser } from '@/src/context/userContext';
-import { ABANDON_MIN_DWELL_SECONDS, isThinkingGame } from '@/src/lib/gamification/rules';
-import { targetKey } from '@/src/lib/gameTarget';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { ResultCard } from '@/src/components/play/result-card';
+import { useTimeGuard } from '@/src/components/play/use-time-guard';
+import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
+import { usePlaySession } from '@/src/components/play/use-play-session';
+import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet';
+import { beats, pointsToBeat } from '@/src/lib/share/compare';
+import { authHeaders } from '@/src/lib/player/sync';
+import { PinButton } from '@/src/components/play/pin-button';
 
+/** A3: after this long without `load`, offer lighter games. */
+const SLOW_HINT_MS = 5000;
 /** How long to wait before assuming a silent embed was refused. */
-const EMBED_TIMEOUT_MS = 6000;
+const EMBED_TIMEOUT_MS = 15000;
+
+export interface GameSuggestion {
+    id: string;
+    title: string;
+    image: string;
+}
 
 /**
  * One arcade game's page: the player, plus the same tracking and review surfaces
@@ -34,119 +49,126 @@ const EMBED_TIMEOUT_MS = 6000;
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
-export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
+export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGame; suggestions: GameSuggestion[] }) {
     const { t, locale } = useLanguage();
-    const { isAuthenticated } = useUser();
+    const router = useRouter();
+    const player = useOptionalPlayer();
     const [state, setState] = useState<'loading' | 'ready' | 'blocked'>('loading');
+    const [slow, setSlow] = useState(false);
+    const [frameKey, setFrameKey] = useState(0);
+    const [notice, setNotice] = useState<string | null>(null);
+    const [shareTarget, setShareTarget] = useState<ShareTarget | null>(null);
+    /** C2: the challenge this visit answers (`?c=` from /c/{code}). */
+    const [challenge, setChallenge] = useState<{ code: string; score: number; order: 'ASC' | 'DESC'; name: string | null } | null>(null);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const slowTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const mountedAt = useRef<number>(Date.now());
+    const frameRef = useRef<HTMLIFrameElement>(null);
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
-    const pageTargetKey = targetKey(target);
+    const identity = player?.identity ?? null;
 
-    // Session tracking for the HP side: a thinking game opened and left after
-    // at least two minutes WITHOUT any status change is an abandoned round and
-    // costs one heart. The server checks the matching THINKING_GAME_PLAYED
-    // ledger row from today, so this report cannot be forged from another page.
-    const openedAtRef = useRef<number>(Date.now());
-    const statusChangedRef = useRef(false);
-    const abandonSentRef = useRef(false);
-
+    // Read on the client so the page itself stays static.
     useEffect(() => {
-        openedAtRef.current = Date.now();
-        statusChangedRef.current = false;
-        abandonSentRef.current = false;
-
-        const onStatusChanged = (event: Event) => {
-            const detail = (event as CustomEvent<{ targetKey?: string }>).detail;
-            if (detail?.targetKey === pageTargetKey) statusChangedRef.current = true;
-        };
-        window.addEventListener('game9k:status-changed', onStatusChanged);
-        return () => window.removeEventListener('game9k:status-changed', onStatusChanged);
-    }, [pageTargetKey]);
-
-    useEffect(() => {
-        if (!isAuthenticated || !isThinkingGame(game.category)) return;
-
-        const reportAbandon = () => {
-            if (abandonSentRef.current || statusChangedRef.current) return;
-            const dwellSeconds = Math.floor((Date.now() - openedAtRef.current) / 1000);
-            if (dwellSeconds < ABANDON_MIN_DWELL_SECONDS) return;
-            abandonSentRef.current = true;
-            const payload = JSON.stringify({
-                type: 'SESSION_ABANDONED',
-                playComboId: game.id,
-                dwellSeconds,
-            });
-            // pagehide / unmount: a beacon survives the navigation, a fetch
-            // with keepalive is the fallback.
-            try {
-                if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-                    const blob = new Blob([payload], { type: 'application/json' });
-                    if (navigator.sendBeacon('/api/gamification/events', blob)) return;
+        const code = new URLSearchParams(window.location.search).get('c');
+        if (!code || !/^[A-Za-z0-9]{8,12}$/.test(code)) return;
+        const headers = identity && !identity.ephemeral ? authHeaders(identity) : undefined;
+        fetch(`/api/challenge/${code}`, { headers, credentials: 'same-origin', cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data: { link: { gameSlug: string; score: number | null; scoreOrder: 'ASC' | 'DESC'; nickname: string | null; expired: boolean } } | null) => {
+                const link = data?.link;
+                if (link && link.gameSlug === game.id && link.score !== null && !link.expired) {
+                    setChallenge({ code, score: link.score, order: link.scoreOrder, name: link.nickname });
                 }
-            } catch {
-                /* fall through to fetch */
-            }
-            fetch('/api/gamification/events', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: payload,
-                keepalive: true,
-            }).catch(() => { /* best-effort */ });
-        };
+            })
+            .catch(() => undefined);
+    }, [game.id, identity]);
+    const session = usePlaySession(game.id, game.url, frameRef);
+    // D3: under-18 limits and the guest break reminder.
+    const guard = useTimeGuard(game.id, session);
+    const stopped = guard.state.kind === 'hit';
+    // A minor waits for the all-device check before the game starts.
+    const waiting = guard.minor === true && guard.state.kind === 'checking';
 
-        window.addEventListener('pagehide', reportAbandon);
-        return () => {
-            window.removeEventListener('pagehide', reportAbandon);
-            reportAbandon();
-        };
-    }, [game.id, game.category, isAuthenticated]);
-
-    // Opening the game is the "play" event the recently-played shelf records -
-    // the same moment the reference catalogue's CHƠI NGAY button writes its
-    // localStorage entry. It is keyed on the slug so navigating from one game
-    // page to the next records the new one, not the one we arrived with.
+    // The legacy recently-played shelf still reads localStorage until every
+    // device has run the IndexedDB migration once; keep feeding it.
     useEffect(() => {
         rememberPlayed(game.id);
     }, [game.id]);
-
-    // Opening a thinking game is the "started a session" event for XP/HP (and
-    // a family participation point when the player opted in). The server checks
-    // the slug against the shipped catalogue and the daily cap; firing this on
-    // a non-thinking game would be a no-op, so it is gated on the category.
-    useEffect(() => {
-        if (!isAuthenticated || !isThinkingGame(game.category)) return;
-        let cancelled = false;
-        fetch('/api/gamification/events', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type: 'THINKING_GAME_PLAYED', playComboId: game.id }),
-        })
-            .then((res) => {
-                if (!cancelled && res.ok && typeof window !== 'undefined') {
-                    window.dispatchEvent(new CustomEvent('game9k:xp-awarded'));
-                }
-            })
-            .catch(() => { /* gamification is best-effort; never breaks play */ });
-        return () => { cancelled = true; };
-    }, [game.id, game.category, isAuthenticated]);
 
     useEffect(() => {
         // Several publishers refuse framing silently: no `load`, no error. A
         // timer is the only signal we get, so it is not a nicety - without it a
         // blocked embed is an empty rectangle with no explanation.
+        mountedAt.current = Date.now();
+        setState('loading');
+        setSlow(false);
+        slowTimer.current = setTimeout(() => setSlow(true), SLOW_HINT_MS);
         timer.current = setTimeout(() => {
             setState((current) => (current === 'loading' ? 'blocked' : current));
         }, EMBED_TIMEOUT_MS);
         return () => {
             if (timer.current) clearTimeout(timer.current);
+            if (slowTimer.current) clearTimeout(slowTimer.current);
         };
-    }, []);
+    }, [frameKey, game.id]);
 
-    const onLoad = () => {
+    const { frameLoaded } = session;
+    const onLoad = useCallback(() => {
         if (timer.current) clearTimeout(timer.current);
+        if (slowTimer.current) clearTimeout(slowTimer.current);
+        setSlow(false);
         setState('ready');
+        frameLoaded(Date.now() - mountedAt.current);
+    }, [frameLoaded]);
+
+    const playAgain = () => {
+        session.closeResult();
+        setFrameKey((k) => k + 1);
     };
+
+    const share = (kind: 'challenge' | 'game') => {
+        const score = session.result?.score ?? null;
+        const best = session.result?.best ?? score;
+        setNotice(null);
+        if (kind === 'challenge' && best !== null) {
+            setShareTarget({
+                kind: 'CHALLENGE',
+                gameSlug: game.id,
+                score: best,
+                title: game.title,
+                text: t('result.challengeText', { score: best.toLocaleString(locale), game: game.title }),
+            });
+        } else if (score !== null) {
+            setShareTarget({
+                kind: 'RESULT',
+                gameSlug: game.id,
+                score,
+                title: game.title,
+                text: t('share.resultText', { score: score.toLocaleString(locale), game: game.title }),
+            });
+        } else {
+            setShareTarget({ kind: 'GAME', gameSlug: game.id, title: game.title, text: t('result.shareText', { game: game.title }) });
+        }
+    };
+
+    const challengeLine = (() => {
+        const score = session.result?.score ?? null;
+        if (!challenge || score === null) return null;
+        return beats(challenge.order, score, challenge.score)
+            ? { text: challenge.name ? t('challenge.beaten', { name: challenge.name }) : t('challenge.beatenAnon'), beaten: true }
+            : { text: t('challenge.behind', { n: pointsToBeat(challenge.order, score, challenge.score).toLocaleString(locale) }), beaten: false };
+    })();
+
+    const signInToSave = () => {
+        session.acceptSavePrompt();
+        router.push(`/auth/sign-in?callbackUrl=${encodeURIComponent(`/play/${game.id}`)}`);
+    };
+
+    const closeResult = useCallback(() => {
+        setNotice(null);
+        session.closeResult();
+    }, [session]);
 
     const cover = cardImageUrl(game.image, 600);
 
@@ -169,6 +191,7 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
                                 {categoryLabel(game.category, t, locale)}
                             </span>
                             <span className="text-color_text_sec">{t('play.externalNote')}</span>
+                            <PinButton gameSlug={game.id} />
                         </div>
                     </div>
 
@@ -230,17 +253,50 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
                     {/* Player + reviews */}
                     <div className="space-y-8 lg:col-span-3">
                         <div className="relative overflow-hidden rounded-xl border border-border_detail bg-color_sec">
-                            {state === 'loading' && (
-                                <p role="status" className="p-10 text-center text-sm text-color_text_sec">
-                                    {t('play.loading')}
-                                </p>
+                            {state === 'loading' && !stopped && (
+                                <div role="status" className="p-6 text-center text-sm text-color_text_sec">
+                                    <p>{t('play.loading')}</p>
+                                    {slow && suggestions.length > 0 ? (
+                                        <div className="mt-4">
+                                            <p className="font-medium text-color_text">{t('play.slowTitle')}</p>
+                                            <ul className="mt-3 flex flex-wrap justify-center gap-3">
+                                                {suggestions.map((s) => (
+                                                    <li key={s.id}>
+                                                        <Link
+                                                            href={`/play/${s.id}`}
+                                                            className="flex items-center gap-2 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text hover:bg-color_hover"
+                                                        >
+                                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                            <img src={cardImageUrl(s.image, 80)} alt="" width={32} height={32} className="h-8 w-8 rounded" />
+                                                            <span className="max-w-[10rem] truncate">{s.title}</span>
+                                                        </Link>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ) : null}
+                                </div>
                             )}
+
+                            {session.manualRoundAvailable && state === 'ready' && !session.result && !stopped ? (
+                                <button
+                                    type="button"
+                                    onClick={() => void session.finishRound(null)}
+                                    className="absolute bottom-3 right-3 z-10 rounded-full bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main shadow-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                >
+                                    {t('play.roundDoneAsk')}
+                                </button>
+                            ) : null}
 
                             {/* The frame stays mounted while loading so a slow
                                 publisher still gets its chance; it is only
                                 replaced once we are sure the embed was refused. */}
-                            {state !== 'blocked' && (
+                            <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onSkipBreak={guard.skipBreak} />
+
+                            {state !== 'blocked' && !stopped && !waiting && (
                                 <iframe
+                                    key={frameKey}
+                                    ref={frameRef}
                                     src={game.url}
                                     title={game.title}
                                     onLoad={onLoad}
@@ -252,7 +308,7 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
                                 />
                             )}
 
-                            {state === 'blocked' && (
+                            {state === 'blocked' && !stopped && (
                                 <div className="p-10 text-center">
                                     <h2 className="text-lg font-semibold text-color_text">{t('play.blockedTitle')}</h2>
                                     <p className="mx-auto mt-2 max-w-xl text-sm text-color_text_sec">
@@ -281,6 +337,29 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
             {/* Armed only by ?plan=…&stage=… from a Game Plan link (S6);
                 a direct /play/… visit renders nothing. */}
             <PlanStageBar />
+
+            {session.result ? (
+                <ResultCard
+                    gameTitle={game.title}
+                    result={session.result}
+                    streak={player?.progress?.currentStreak ?? null}
+                    offline={typeof navigator !== 'undefined' && !navigator.onLine}
+                    notice={notice}
+                    showSavePrompt={session.savePrompt}
+                    onPlayAgain={playAgain}
+                    onChallenge={() => share('challenge')}
+                    onShare={() => share('game')}
+                    canChallenge={session.result.score !== null || session.result.best !== null}
+                    challengeLabel={challenge ? t('challenge.rematch') : undefined}
+                    challengeLine={challengeLine}
+                    onClose={closeResult}
+                    onSaveSignIn={signInToSave}
+                    onSaveLater={() => void session.dismissSavePrompt()}
+                    pinSlug={session.result.best !== null ? game.id : undefined}
+                />
+            ) : null}
+
+            {shareTarget ? <ShareSheet target={shareTarget} surface="A4" onClose={() => setShareTarget(null)} /> : null}
         </main>
     );
 }

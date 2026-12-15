@@ -1,0 +1,48 @@
+'use client';
+
+import Link from 'next/link';
+import { useLanguage } from '@/src/context/languageContext';
+import type { TranslationKey } from '@/src/constants/translations';
+
+export const card = 'rounded-lg border border-border_detail bg-color_sec p-4';
+export const input = 'w-full rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text';
+export const primary = 'rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90 disabled:opacity-50';
+export const secondary = 'rounded-lg border border-border_detail px-4 py-2 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50';
+
+const ERRORS: Record<string, TranslationKey> = {
+    'friends.too_many_groups': 'friends.err.tooMany',
+    'friends.full': 'friends.err.full',
+    'friends.invite_invalid': 'friends.err.invite',
+    'friends.name_required': 'friends.err.name',
+    'friends.not_member': 'friends.err.notMember',
+    'friends.slow_down': 'friends.err.slow',
+};
+
+/** Turn an API error code into a sentence. */
+export function useFriendsError() {
+    const { t } = useLanguage();
+    return (code: unknown) => t(ERRORS[String(code)] ?? 'friends.err.generic');
+}
+
+export async function api<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; status: number; data: T & { code?: string } }> {
+    const res = await fetch(url, {
+        ...init,
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: init?.body ? { 'Content-Type': 'application/json' } : undefined,
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
+}
+
+export function SignInNeeded({ next }: { next: string }) {
+    const { t } = useLanguage();
+    return (
+        <div className={`${card} mt-6 text-center`}>
+            <p className="text-color_text">{t('friends.signInText')}</p>
+            <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(next)}`} className={`${primary} mt-4 inline-block`}>
+                {t('nav.signIn')}
+            </Link>
+        </div>
+    );
+}
