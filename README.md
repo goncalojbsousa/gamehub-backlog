@@ -8,6 +8,10 @@
 
 > **Sứ mệnh dự án:** *Chơi trong Ánh sáng — Lớn lên trong Yêu thương* —
 > kim chỉ nam đầy đủ tại [docs/north-star-charter.md](docs/north-star-charter.md).
+>
+> **Bản thiết kế UI:** [docs/design/](docs/design/) — xem bản render tại
+> [xuankhanh1612.github.io/gamehub-backlog](https://xuankhanh1612.github.io/gamehub-backlog/)
+> (Game Plan S0–S10, tự động redeploy qua GitHub Pages khi push `main`).
 
 ---
 ## Table of Contents
