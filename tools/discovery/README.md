@@ -57,6 +57,10 @@ OPENROUTER_API_KEY=… node tools/discovery/scripts/generate.mjs   # manual, off
 - ✅ schema + validator + CI wired in `gamehub-backlog`
 - 🟡 generation script present but **dormant** — needs an OpenRouter or
   Together key and a human run (same operational model as ai-browser-games)
-- 🟡 this directory is **self-contained and ready to split** into its own
-  repo (`game9k-discovery`) once a token with `createRepository` is
-  available — move the folder, keep the paths in the workflow.
+- 📌 decision (2026-12-15): **stays in `gamehub-backlog`** — while
+  generation is manual, one repo is fine (no duplicated history, no
+  cross-repo copy for the Portal → catalogue import). The empty
+  [`game9k-discovery`](https://github.com/xuankhanh1612/game9k-discovery)
+  repo is reserved for the split **when automated pushes start**
+  (needs write permission first; then move the folder and keep the
+  workflow paths).
