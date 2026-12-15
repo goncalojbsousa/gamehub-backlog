@@ -69,6 +69,11 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             if (result.progress) setProgress((prev) => keepStats(prev, result.progress!));
             setPending(result.remaining);
             if (result.identityError) setEpoch((n) => n + 1); // re-resolve identity
+            // C1: share links made offline reach the server with the next flush.
+            if (!keepalive && !result.identityError) {
+                const { syncPendingShares } = await import('@/src/lib/share/client');
+                await syncPendingShares(current).catch(() => undefined);
+            }
         } catch {
             /* stays in the outbox; next trigger retries */
         }

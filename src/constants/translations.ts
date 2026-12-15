@@ -1951,6 +1951,78 @@ const vi = {
         "Xem toàn bộ kho game",
     "home.awaited":
         "Game đáng chờ",
+    "share.title":
+        "Chia sẻ",
+    "share.titleChallenge":
+        "Thách bạn bè",
+    "share.close":
+        "Đóng",
+    "share.copiedZalo":
+        "Đã sao chép link. Dán vào cuộc trò chuyện Zalo nhé.",
+    "share.copiedMessenger":
+        "Đã sao chép link. Dán vào Messenger nhé.",
+    "share.copiedTiktok":
+        "Đã sao chép link. Dán vào tin nhắn TikTok nhé.",
+    "share.failed":
+        "Chưa tạo được link. Thử lại nhé.",
+    "share.resultText":
+        "Mình vừa đạt {score} điểm ở {game} trên Game9K.",
+    "landing.opening":
+        "Đang mở {game}…",
+    "landing.openingHome":
+        "Đang mở Game9K…",
+    "landing.open":
+        "Mở ngay",
+    "landing.unknown":
+        "Link này không còn nữa, nhưng kho game vẫn chờ bạn.",
+    "landing.home":
+        "Về trang chủ",
+    "challenge.title":
+        "Thách đấu",
+    "challenge.friend":
+        "Bạn của bạn",
+    "challenge.headline":
+        "{name} đạt {score} điểm ở {game}. Bạn vượt được không?",
+    "challenge.lowerBetter":
+        "Ở game này, điểm càng thấp càng tốt.",
+    "challenge.accept":
+        "Nhận thách đấu",
+    "challenge.expired":
+        "Thách đấu này đã hết hạn.",
+    "challenge.playGame":
+        "Chơi game này",
+    "challenge.daysLeft":
+        "Còn {days} ngày",
+    "challenge.yourBest":
+        "Điểm tốt nhất của bạn: {score}",
+    "challenge.beaten":
+        "Bạn đã vượt qua {name}!",
+    "challenge.behind":
+        "Còn cách {n} điểm nữa.",
+    "challenge.rematch":
+        "Thách lại",
+    "challenge.own":
+        "Đây là thách đấu của bạn. Gửi link cho bạn bè nhé.",
+    "challenge.target":
+        "Điểm cần vượt: {score}",
+    "challenge.accepted":
+        "Đã nhận thách đấu. Mọi lượt chơi trong 7 ngày đều được tính.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Sao chép link",
+    "sheet.more":
+        "Khác…",
+    "sheet.copied":
+        "Đã sao chép link.",
+    "challenge.beatenAnon":
+        "Bạn đã vượt điểm thách đấu!",
 };
 
 const en: Catalogue = {
@@ -3842,6 +3914,78 @@ const en: Catalogue = {
         "See all games",
     "home.awaited":
         "Games worth waiting for",
+    "share.title":
+        "Share",
+    "share.titleChallenge":
+        "Challenge friends",
+    "share.close":
+        "Close",
+    "share.copiedZalo":
+        "Link copied. Paste it into a Zalo chat.",
+    "share.copiedMessenger":
+        "Link copied. Paste it into Messenger.",
+    "share.copiedTiktok":
+        "Link copied. Paste it into a TikTok message.",
+    "share.failed":
+        "Couldn't make the link. Please try again.",
+    "share.resultText":
+        "I just scored {score} in {game} on Game9K.",
+    "landing.opening":
+        "Opening {game}…",
+    "landing.openingHome":
+        "Opening Game9K…",
+    "landing.open":
+        "Open now",
+    "landing.unknown":
+        "This link no longer exists, but the games are still here.",
+    "landing.home":
+        "Go to the home page",
+    "challenge.title":
+        "Challenge",
+    "challenge.friend":
+        "Your friend",
+    "challenge.headline":
+        "{name} scored {score} in {game}. Can you beat it?",
+    "challenge.lowerBetter":
+        "In this game, lower is better.",
+    "challenge.accept":
+        "Accept the challenge",
+    "challenge.expired":
+        "This challenge has expired.",
+    "challenge.playGame":
+        "Play this game",
+    "challenge.daysLeft":
+        "{days} days left",
+    "challenge.yourBest":
+        "Your best: {score}",
+    "challenge.beaten":
+        "You beat {name}!",
+    "challenge.behind":
+        "{n} points to go.",
+    "challenge.rematch":
+        "Challenge back",
+    "challenge.own":
+        "This is your challenge. Send the link to friends.",
+    "challenge.target":
+        "Score to beat: {score}",
+    "challenge.accepted":
+        "Challenge accepted. Every round in the next 7 days counts.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copy link",
+    "sheet.more":
+        "More…",
+    "sheet.copied":
+        "Link copied.",
+    "challenge.beatenAnon":
+        "You beat the challenge score!",
 };
 
 const zh: Catalogue = {
@@ -5733,6 +5877,78 @@ const zh: Catalogue = {
         "查看全部游戏",
     "home.awaited":
         "值得期待的游戏",
+    "share.title":
+        "分享",
+    "share.titleChallenge":
+        "挑战好友",
+    "share.close":
+        "关闭",
+    "share.copiedZalo":
+        "链接已复制，请粘贴到 Zalo 聊天中。",
+    "share.copiedMessenger":
+        "链接已复制，请粘贴到 Messenger。",
+    "share.copiedTiktok":
+        "链接已复制，请粘贴到 TikTok 私信。",
+    "share.failed":
+        "无法生成链接，请重试。",
+    "share.resultText":
+        "我刚在 Game9K 的 {game} 中得了 {score} 分。",
+    "landing.opening":
+        "正在打开 {game}…",
+    "landing.openingHome":
+        "正在打开 Game9K…",
+    "landing.open":
+        "立即打开",
+    "landing.unknown":
+        "此链接已失效，但游戏仍在等你。",
+    "landing.home":
+        "返回首页",
+    "challenge.title":
+        "挑战",
+    "challenge.friend":
+        "你的朋友",
+    "challenge.headline":
+        "{name} 在 {game} 中得了 {score} 分。你能超越吗？",
+    "challenge.lowerBetter":
+        "此游戏分数越低越好。",
+    "challenge.accept":
+        "接受挑战",
+    "challenge.expired":
+        "此挑战已过期。",
+    "challenge.playGame":
+        "玩这个游戏",
+    "challenge.daysLeft":
+        "还剩 {days} 天",
+    "challenge.yourBest":
+        "你的最佳：{score}",
+    "challenge.beaten":
+        "你超越了 {name}！",
+    "challenge.behind":
+        "还差 {n} 分。",
+    "challenge.rematch":
+        "反向挑战",
+    "challenge.own":
+        "这是你发起的挑战，把链接发给朋友吧。",
+    "challenge.target":
+        "目标分数：{score}",
+    "challenge.accepted":
+        "已接受挑战。7 天内的每局都计入。",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "复制链接",
+    "sheet.more":
+        "更多…",
+    "sheet.copied":
+        "链接已复制。",
+    "challenge.beatenAnon":
+        "你超越了挑战分数！",
 };
 
 const es: Catalogue = {
@@ -7624,6 +7840,78 @@ const es: Catalogue = {
         "Ver todos los juegos",
     "home.awaited":
         "Juegos muy esperados",
+    "share.title":
+        "Compartir",
+    "share.titleChallenge":
+        "Reta a tus amigos",
+    "share.close":
+        "Cerrar",
+    "share.copiedZalo":
+        "Enlace copiado. Pégalo en un chat de Zalo.",
+    "share.copiedMessenger":
+        "Enlace copiado. Pégalo en Messenger.",
+    "share.copiedTiktok":
+        "Enlace copiado. Pégalo en un mensaje de TikTok.",
+    "share.failed":
+        "No se pudo crear el enlace. Inténtalo de nuevo.",
+    "share.resultText":
+        "Acabo de sacar {score} puntos en {game} en Game9K.",
+    "landing.opening":
+        "Abriendo {game}…",
+    "landing.openingHome":
+        "Abriendo Game9K…",
+    "landing.open":
+        "Abrir ahora",
+    "landing.unknown":
+        "Este enlace ya no existe, pero los juegos siguen aquí.",
+    "landing.home":
+        "Ir al inicio",
+    "challenge.title":
+        "Reto",
+    "challenge.friend":
+        "Tu amigo",
+    "challenge.headline":
+        "{name} sacó {score} en {game}. ¿Puedes superarlo?",
+    "challenge.lowerBetter":
+        "En este juego, menos es mejor.",
+    "challenge.accept":
+        "Aceptar el reto",
+    "challenge.expired":
+        "Este reto ha caducado.",
+    "challenge.playGame":
+        "Jugar a este juego",
+    "challenge.daysLeft":
+        "Quedan {days} días",
+    "challenge.yourBest":
+        "Tu mejor marca: {score}",
+    "challenge.beaten":
+        "¡Superaste a {name}!",
+    "challenge.behind":
+        "Te faltan {n} puntos.",
+    "challenge.rematch":
+        "Devolver el reto",
+    "challenge.own":
+        "Este es tu reto. Envía el enlace a tus amigos.",
+    "challenge.target":
+        "Puntuación a superar: {score}",
+    "challenge.accepted":
+        "Reto aceptado. Cuentan todas las rondas de los próximos 7 días.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copiar enlace",
+    "sheet.more":
+        "Más…",
+    "sheet.copied":
+        "Enlace copiado.",
+    "challenge.beatenAnon":
+        "¡Superaste la puntuación del reto!",
 };
 
 const hi: Catalogue = {
@@ -9515,6 +9803,78 @@ const hi: Catalogue = {
         "सभी गेम देखें",
     "home.awaited":
         "इंतज़ार के लायक गेम",
+    "share.title":
+        "शेयर करें",
+    "share.titleChallenge":
+        "दोस्तों को चुनौती दें",
+    "share.close":
+        "बंद करें",
+    "share.copiedZalo":
+        "लिंक कॉपी हो गया। Zalo चैट में पेस्ट करें।",
+    "share.copiedMessenger":
+        "लिंक कॉपी हो गया। Messenger में पेस्ट करें।",
+    "share.copiedTiktok":
+        "लिंक कॉपी हो गया। TikTok संदेश में पेस्ट करें।",
+    "share.failed":
+        "लिंक नहीं बन सका। फिर से कोशिश करें।",
+    "share.resultText":
+        "मैंने Game9K पर {game} में {score} अंक बनाए।",
+    "landing.opening":
+        "{game} खुल रहा है…",
+    "landing.openingHome":
+        "Game9K खुल रहा है…",
+    "landing.open":
+        "अभी खोलें",
+    "landing.unknown":
+        "यह लिंक अब नहीं है, पर गेम अब भी यहाँ हैं।",
+    "landing.home":
+        "होम पेज पर जाएँ",
+    "challenge.title":
+        "चुनौती",
+    "challenge.friend":
+        "आपका दोस्त",
+    "challenge.headline":
+        "{name} ने {game} में {score} अंक बनाए। क्या आप आगे निकल सकते हैं?",
+    "challenge.lowerBetter":
+        "इस गेम में कम अंक बेहतर हैं।",
+    "challenge.accept":
+        "चुनौती स्वीकार करें",
+    "challenge.expired":
+        "यह चुनौती समाप्त हो गई है।",
+    "challenge.playGame":
+        "यह गेम खेलें",
+    "challenge.daysLeft":
+        "{days} दिन बाकी",
+    "challenge.yourBest":
+        "आपका सर्वश्रेष्ठ: {score}",
+    "challenge.beaten":
+        "आपने {name} को पीछे छोड़ दिया!",
+    "challenge.behind":
+        "{n} अंक और चाहिए।",
+    "challenge.rematch":
+        "वापस चुनौती दें",
+    "challenge.own":
+        "यह आपकी चुनौती है। दोस्तों को लिंक भेजें।",
+    "challenge.target":
+        "पार करने का स्कोर: {score}",
+    "challenge.accepted":
+        "चुनौती स्वीकार। अगले 7 दिनों का हर राउंड गिना जाएगा।",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "लिंक कॉपी करें",
+    "sheet.more":
+        "और…",
+    "sheet.copied":
+        "लिंक कॉपी हो गया।",
+    "challenge.beatenAnon":
+        "आपने चुनौती का स्कोर पार कर लिया!",
 };
 
 const ar: Catalogue = {
@@ -11406,6 +11766,78 @@ const ar: Catalogue = {
         "عرض كل الألعاب",
     "home.awaited":
         "ألعاب تستحق الانتظار",
+    "share.title":
+        "مشاركة",
+    "share.titleChallenge":
+        "تحدَّ أصدقاءك",
+    "share.close":
+        "إغلاق",
+    "share.copiedZalo":
+        "تم نسخ الرابط. الصقه في محادثة Zalo.",
+    "share.copiedMessenger":
+        "تم نسخ الرابط. الصقه في Messenger.",
+    "share.copiedTiktok":
+        "تم نسخ الرابط. الصقه في رسالة TikTok.",
+    "share.failed":
+        "تعذّر إنشاء الرابط. حاول مرة أخرى.",
+    "share.resultText":
+        "حصلت للتو على {score} في {game} على Game9K.",
+    "landing.opening":
+        "جارٍ فتح {game}…",
+    "landing.openingHome":
+        "جارٍ فتح Game9K…",
+    "landing.open":
+        "افتح الآن",
+    "landing.unknown":
+        "هذا الرابط لم يعد موجودًا، لكن الألعاب ما زالت هنا.",
+    "landing.home":
+        "الذهاب إلى الصفحة الرئيسية",
+    "challenge.title":
+        "تحدٍّ",
+    "challenge.friend":
+        "صديقك",
+    "challenge.headline":
+        "حصل {name} على {score} في {game}. هل تتفوّق عليه؟",
+    "challenge.lowerBetter":
+        "في هذه اللعبة، الأقل أفضل.",
+    "challenge.accept":
+        "اقبل التحدّي",
+    "challenge.expired":
+        "انتهت صلاحية هذا التحدّي.",
+    "challenge.playGame":
+        "العب هذه اللعبة",
+    "challenge.daysLeft":
+        "متبقٍّ {days} أيام",
+    "challenge.yourBest":
+        "أفضل نتيجة لك: {score}",
+    "challenge.beaten":
+        "لقد تفوّقت على {name}!",
+    "challenge.behind":
+        "تبقّى {n} نقطة.",
+    "challenge.rematch":
+        "ردّ التحدّي",
+    "challenge.own":
+        "هذا تحدّيك. أرسل الرابط لأصدقائك.",
+    "challenge.target":
+        "النتيجة المطلوب تجاوزها: {score}",
+    "challenge.accepted":
+        "تم قبول التحدّي. كل جولة خلال 7 أيام تُحتسب.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "نسخ الرابط",
+    "sheet.more":
+        "المزيد…",
+    "sheet.copied":
+        "تم نسخ الرابط.",
+    "challenge.beatenAnon":
+        "لقد تجاوزت نتيجة التحدّي!",
 };
 
 const fr: Catalogue = {
@@ -13297,6 +13729,78 @@ const fr: Catalogue = {
         "Voir tous les jeux",
     "home.awaited":
         "Jeux très attendus",
+    "share.title":
+        "Partager",
+    "share.titleChallenge":
+        "Défiez vos amis",
+    "share.close":
+        "Fermer",
+    "share.copiedZalo":
+        "Lien copié. Collez-le dans une discussion Zalo.",
+    "share.copiedMessenger":
+        "Lien copié. Collez-le dans Messenger.",
+    "share.copiedTiktok":
+        "Lien copié. Collez-le dans un message TikTok.",
+    "share.failed":
+        "Impossible de créer le lien. Réessayez.",
+    "share.resultText":
+        "Je viens de faire {score} à {game} sur Game9K.",
+    "landing.opening":
+        "Ouverture de {game}…",
+    "landing.openingHome":
+        "Ouverture de Game9K…",
+    "landing.open":
+        "Ouvrir",
+    "landing.unknown":
+        "Ce lien n'existe plus, mais les jeux sont toujours là.",
+    "landing.home":
+        "Aller à l'accueil",
+    "challenge.title":
+        "Défi",
+    "challenge.friend":
+        "Votre ami",
+    "challenge.headline":
+        "{name} a fait {score} à {game}. Saurez-vous faire mieux ?",
+    "challenge.lowerBetter":
+        "Dans ce jeu, moins c'est mieux.",
+    "challenge.accept":
+        "Relever le défi",
+    "challenge.expired":
+        "Ce défi a expiré.",
+    "challenge.playGame":
+        "Jouer à ce jeu",
+    "challenge.daysLeft":
+        "Encore {days} jours",
+    "challenge.yourBest":
+        "Votre meilleur : {score}",
+    "challenge.beaten":
+        "Vous avez battu {name} !",
+    "challenge.behind":
+        "Encore {n} points.",
+    "challenge.rematch":
+        "Relancer le défi",
+    "challenge.own":
+        "C'est votre défi. Envoyez le lien à vos amis.",
+    "challenge.target":
+        "Score à battre : {score}",
+    "challenge.accepted":
+        "Défi accepté. Chaque manche des 7 prochains jours compte.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copier le lien",
+    "sheet.more":
+        "Plus…",
+    "sheet.copied":
+        "Lien copié.",
+    "challenge.beatenAnon":
+        "Vous avez battu le score du défi !",
 };
 
 const pt: Catalogue = {
@@ -15188,6 +15692,78 @@ const pt: Catalogue = {
         "Ver todos os jogos",
     "home.awaited":
         "Jogos aguardados",
+    "share.title":
+        "Compartilhar",
+    "share.titleChallenge":
+        "Desafie amigos",
+    "share.close":
+        "Fechar",
+    "share.copiedZalo":
+        "Link copiado. Cole em uma conversa do Zalo.",
+    "share.copiedMessenger":
+        "Link copiado. Cole no Messenger.",
+    "share.copiedTiktok":
+        "Link copiado. Cole em uma mensagem do TikTok.",
+    "share.failed":
+        "Não foi possível criar o link. Tente de novo.",
+    "share.resultText":
+        "Acabei de fazer {score} pontos em {game} no Game9K.",
+    "landing.opening":
+        "Abrindo {game}…",
+    "landing.openingHome":
+        "Abrindo Game9K…",
+    "landing.open":
+        "Abrir agora",
+    "landing.unknown":
+        "Este link não existe mais, mas os jogos continuam aqui.",
+    "landing.home":
+        "Ir para o início",
+    "challenge.title":
+        "Desafio",
+    "challenge.friend":
+        "Seu amigo",
+    "challenge.headline":
+        "{name} fez {score} em {game}. Você consegue superar?",
+    "challenge.lowerBetter":
+        "Neste jogo, menos é melhor.",
+    "challenge.accept":
+        "Aceitar o desafio",
+    "challenge.expired":
+        "Este desafio expirou.",
+    "challenge.playGame":
+        "Jogar este jogo",
+    "challenge.daysLeft":
+        "Faltam {days} dias",
+    "challenge.yourBest":
+        "Seu melhor: {score}",
+    "challenge.beaten":
+        "Você superou {name}!",
+    "challenge.behind":
+        "Faltam {n} pontos.",
+    "challenge.rematch":
+        "Desafiar de volta",
+    "challenge.own":
+        "Este é o seu desafio. Envie o link aos amigos.",
+    "challenge.target":
+        "Pontuação a superar: {score}",
+    "challenge.accepted":
+        "Desafio aceito. Toda rodada nos próximos 7 dias conta.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copiar link",
+    "sheet.more":
+        "Mais…",
+    "sheet.copied":
+        "Link copiado.",
+    "challenge.beatenAnon":
+        "Você superou a pontuação do desafio!",
 };
 
 const ru: Catalogue = {
@@ -17079,6 +17655,78 @@ const ru: Catalogue = {
         "Все игры",
     "home.awaited":
         "Ожидаемые игры",
+    "share.title":
+        "Поделиться",
+    "share.titleChallenge":
+        "Бросить вызов друзьям",
+    "share.close":
+        "Закрыть",
+    "share.copiedZalo":
+        "Ссылка скопирована. Вставьте её в чат Zalo.",
+    "share.copiedMessenger":
+        "Ссылка скопирована. Вставьте её в Messenger.",
+    "share.copiedTiktok":
+        "Ссылка скопирована. Вставьте её в сообщение TikTok.",
+    "share.failed":
+        "Не удалось создать ссылку. Попробуйте ещё раз.",
+    "share.resultText":
+        "Я только что набрал {score} в {game} на Game9K.",
+    "landing.opening":
+        "Открываем {game}…",
+    "landing.openingHome":
+        "Открываем Game9K…",
+    "landing.open":
+        "Открыть",
+    "landing.unknown":
+        "Ссылка больше не действует, но игры по-прежнему здесь.",
+    "landing.home":
+        "На главную",
+    "challenge.title":
+        "Вызов",
+    "challenge.friend":
+        "Ваш друг",
+    "challenge.headline":
+        "{name} набрал {score} в {game}. Сможете лучше?",
+    "challenge.lowerBetter":
+        "В этой игре чем меньше, тем лучше.",
+    "challenge.accept":
+        "Принять вызов",
+    "challenge.expired":
+        "Срок вызова истёк.",
+    "challenge.playGame":
+        "Играть в эту игру",
+    "challenge.daysLeft":
+        "Осталось {days} дн.",
+    "challenge.yourBest":
+        "Ваш лучший: {score}",
+    "challenge.beaten":
+        "Вы обошли {name}!",
+    "challenge.behind":
+        "Осталось {n} очков.",
+    "challenge.rematch":
+        "Ответный вызов",
+    "challenge.own":
+        "Это ваш вызов. Отправьте ссылку друзьям.",
+    "challenge.target":
+        "Нужно побить: {score}",
+    "challenge.accepted":
+        "Вызов принят. Засчитываются все раунды за 7 дней.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Копировать ссылку",
+    "sheet.more":
+        "Ещё…",
+    "sheet.copied":
+        "Ссылка скопирована.",
+    "challenge.beatenAnon":
+        "Вы побили счёт вызова!",
 };
 
 const ja: Catalogue = {
@@ -18970,6 +19618,78 @@ const ja: Catalogue = {
         "すべてのゲーム",
     "home.awaited":
         "期待の新作",
+    "share.title":
+        "シェア",
+    "share.titleChallenge":
+        "友だちに挑戦",
+    "share.close":
+        "閉じる",
+    "share.copiedZalo":
+        "リンクをコピーしました。Zaloのチャットに貼り付けてください。",
+    "share.copiedMessenger":
+        "リンクをコピーしました。Messengerに貼り付けてください。",
+    "share.copiedTiktok":
+        "リンクをコピーしました。TikTokのメッセージに貼り付けてください。",
+    "share.failed":
+        "リンクを作成できませんでした。もう一度お試しください。",
+    "share.resultText":
+        "Game9Kの{game}で{score}点を取りました。",
+    "landing.opening":
+        "{game}を開いています…",
+    "landing.openingHome":
+        "Game9Kを開いています…",
+    "landing.open":
+        "今すぐ開く",
+    "landing.unknown":
+        "このリンクは無効ですが、ゲームはここにあります。",
+    "landing.home":
+        "ホームへ",
+    "challenge.title":
+        "チャレンジ",
+    "challenge.friend":
+        "あなたの友だち",
+    "challenge.headline":
+        "{name}が{game}で{score}点。超えられる？",
+    "challenge.lowerBetter":
+        "このゲームは低いほど良いスコアです。",
+    "challenge.accept":
+        "挑戦を受ける",
+    "challenge.expired":
+        "このチャレンジは期限切れです。",
+    "challenge.playGame":
+        "このゲームで遊ぶ",
+    "challenge.daysLeft":
+        "残り{days}日",
+    "challenge.yourBest":
+        "あなたのベスト：{score}",
+    "challenge.beaten":
+        "{name}を超えました！",
+    "challenge.behind":
+        "あと{n}点。",
+    "challenge.rematch":
+        "挑戦し返す",
+    "challenge.own":
+        "これはあなたのチャレンジです。友だちにリンクを送りましょう。",
+    "challenge.target":
+        "目標スコア：{score}",
+    "challenge.accepted":
+        "挑戦を受けました。7日間のすべてのラウンドが対象です。",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "リンクをコピー",
+    "sheet.more":
+        "その他…",
+    "sheet.copied":
+        "リンクをコピーしました。",
+    "challenge.beatenAnon":
+        "チャレンジのスコアを超えました！",
 };
 
 const ko: Catalogue = {
@@ -20861,6 +21581,78 @@ const ko: Catalogue = {
         "전체 게임 보기",
     "home.awaited":
         "기대작",
+    "share.title":
+        "공유",
+    "share.titleChallenge":
+        "친구에게 도전",
+    "share.close":
+        "닫기",
+    "share.copiedZalo":
+        "링크를 복사했어요. Zalo 채팅에 붙여 넣으세요.",
+    "share.copiedMessenger":
+        "링크를 복사했어요. Messenger에 붙여 넣으세요.",
+    "share.copiedTiktok":
+        "링크를 복사했어요. TikTok 메시지에 붙여 넣으세요.",
+    "share.failed":
+        "링크를 만들지 못했어요. 다시 시도해 주세요.",
+    "share.resultText":
+        "Game9K {game}에서 {score}점을 받았어요.",
+    "landing.opening":
+        "{game} 여는 중…",
+    "landing.openingHome":
+        "Game9K 여는 중…",
+    "landing.open":
+        "지금 열기",
+    "landing.unknown":
+        "이 링크는 더 이상 없지만 게임은 그대로예요.",
+    "landing.home":
+        "홈으로",
+    "challenge.title":
+        "도전",
+    "challenge.friend":
+        "친구",
+    "challenge.headline":
+        "{name}님이 {game}에서 {score}점을 받았어요. 넘을 수 있나요?",
+    "challenge.lowerBetter":
+        "이 게임은 낮을수록 좋아요.",
+    "challenge.accept":
+        "도전 수락",
+    "challenge.expired":
+        "이 도전은 만료됐어요.",
+    "challenge.playGame":
+        "이 게임 플레이",
+    "challenge.daysLeft":
+        "{days}일 남음",
+    "challenge.yourBest":
+        "내 최고: {score}",
+    "challenge.beaten":
+        "{name}님을 넘었어요!",
+    "challenge.behind":
+        "{n}점 남았어요.",
+    "challenge.rematch":
+        "다시 도전장 보내기",
+    "challenge.own":
+        "내가 보낸 도전이에요. 친구에게 링크를 보내세요.",
+    "challenge.target":
+        "넘어야 할 점수: {score}",
+    "challenge.accepted":
+        "도전을 수락했어요. 7일 동안의 모든 라운드가 반영돼요.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "링크 복사",
+    "sheet.more":
+        "더보기…",
+    "sheet.copied":
+        "링크를 복사했어요.",
+    "challenge.beatenAnon":
+        "도전 점수를 넘었어요!",
 };
 
 const it: Catalogue = {
@@ -22752,6 +23544,78 @@ const it: Catalogue = {
         "Vedi tutti i giochi",
     "home.awaited":
         "Giochi attesi",
+    "share.title":
+        "Condividi",
+    "share.titleChallenge":
+        "Sfida gli amici",
+    "share.close":
+        "Chiudi",
+    "share.copiedZalo":
+        "Link copiato. Incollalo in una chat Zalo.",
+    "share.copiedMessenger":
+        "Link copiato. Incollalo in Messenger.",
+    "share.copiedTiktok":
+        "Link copiato. Incollalo in un messaggio TikTok.",
+    "share.failed":
+        "Impossibile creare il link. Riprova.",
+    "share.resultText":
+        "Ho appena fatto {score} punti a {game} su Game9K.",
+    "landing.opening":
+        "Apertura di {game}…",
+    "landing.openingHome":
+        "Apertura di Game9K…",
+    "landing.open":
+        "Apri ora",
+    "landing.unknown":
+        "Questo link non esiste più, ma i giochi sono ancora qui.",
+    "landing.home":
+        "Vai alla home",
+    "challenge.title":
+        "Sfida",
+    "challenge.friend":
+        "Il tuo amico",
+    "challenge.headline":
+        "{name} ha fatto {score} a {game}. Riesci a superarlo?",
+    "challenge.lowerBetter":
+        "In questo gioco, meno è meglio.",
+    "challenge.accept":
+        "Accetta la sfida",
+    "challenge.expired":
+        "Questa sfida è scaduta.",
+    "challenge.playGame":
+        "Gioca a questo gioco",
+    "challenge.daysLeft":
+        "Ancora {days} giorni",
+    "challenge.yourBest":
+        "Il tuo migliore: {score}",
+    "challenge.beaten":
+        "Hai battuto {name}!",
+    "challenge.behind":
+        "Mancano {n} punti.",
+    "challenge.rematch":
+        "Rilancia la sfida",
+    "challenge.own":
+        "Questa è la tua sfida. Invia il link agli amici.",
+    "challenge.target":
+        "Punteggio da battere: {score}",
+    "challenge.accepted":
+        "Sfida accettata. Contano tutti i turni dei prossimi 7 giorni.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copia link",
+    "sheet.more":
+        "Altro…",
+    "sheet.copied":
+        "Link copiato.",
+    "challenge.beatenAnon":
+        "Hai superato il punteggio della sfida!",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

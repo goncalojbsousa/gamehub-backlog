@@ -31,6 +31,12 @@ interface ResultCardProps {
     onPlayAgain: () => void;
     onChallenge: () => void;
     onShare: () => void;
+    /** C2: only a round with a score can be turned into a challenge. */
+    canChallenge: boolean;
+    /** "Thách lại" when this round answered someone's challenge. */
+    challengeLabel?: string;
+    /** C2: how this round compares with the challenge being answered. */
+    challengeLine?: { text: string; beaten: boolean } | null;
     onClose: () => void;
     onSaveSignIn: () => void;
     onSaveLater: () => void;
@@ -117,6 +123,16 @@ export function ResultCard(props: ResultCardProps) {
                     <p className="mt-5 rounded-xl bg-color_sec p-4 text-sm text-color_text_sec">{t('result.noScore')}</p>
                 )}
 
+                {props.challengeLine ? (
+                    <p
+                        className={`mt-3 rounded-xl px-4 py-3 text-sm font-semibold ${
+                            props.challengeLine.beaten ? 'bg-emerald-500/15 text-color_success' : 'bg-color_sec text-color_text'
+                        }`}
+                    >
+                        {props.challengeLine.text}
+                    </p>
+                ) : null}
+
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
                     {result.xp > 0 ? (
                         <span className="rounded-full bg-color_reverse_sec px-3 py-1 font-semibold text-color_main">
@@ -140,14 +156,16 @@ export function ResultCard(props: ResultCardProps) {
                     >
                         {t('result.playAgain')}
                     </button>
-                    <div className="grid grid-cols-2 gap-2">
-                        <button
-                            type="button"
-                            onClick={props.onChallenge}
-                            className="rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
-                        >
-                            {t('result.challenge')}
-                        </button>
+                    <div className={`grid gap-2 ${props.canChallenge ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                        {props.canChallenge ? (
+                            <button
+                                type="button"
+                                onClick={props.onChallenge}
+                                className="rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                            >
+                                {props.challengeLabel ?? t('result.challenge')}
+                            </button>
+                        ) : null}
                         <button
                             type="button"
                             onClick={props.onShare}

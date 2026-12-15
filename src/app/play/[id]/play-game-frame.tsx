@@ -16,7 +16,9 @@ import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { ResultCard } from '@/src/components/play/result-card';
 import { usePlaySession } from '@/src/components/play/use-play-session';
-import { quickShare } from '@/src/lib/player/quickShare';
+import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet';
+import { beats, pointsToBeat } from '@/src/lib/share/compare';
+import { authHeaders } from '@/src/lib/player/sync';
 
 /** A3: after this long without `load`, offer lighter games. */
 const SLOW_HINT_MS = 5000;
@@ -52,12 +54,32 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
     const [slow, setSlow] = useState(false);
     const [frameKey, setFrameKey] = useState(0);
     const [notice, setNotice] = useState<string | null>(null);
+    const [shareTarget, setShareTarget] = useState<ShareTarget | null>(null);
+    /** C2: the challenge this visit answers (`?c=` from /c/{code}). */
+    const [challenge, setChallenge] = useState<{ code: string; score: number; order: 'ASC' | 'DESC'; name: string | null } | null>(null);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const slowTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const mountedAt = useRef<number>(Date.now());
     const frameRef = useRef<HTMLIFrameElement>(null);
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
+    const identity = player?.identity ?? null;
+
+    // Read on the client so the page itself stays static.
+    useEffect(() => {
+        const code = new URLSearchParams(window.location.search).get('c');
+        if (!code || !/^[A-Za-z0-9]{8,12}$/.test(code)) return;
+        const headers = identity && !identity.ephemeral ? authHeaders(identity) : undefined;
+        fetch(`/api/challenge/${code}`, { headers, credentials: 'same-origin', cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data: { link: { gameSlug: string; score: number | null; scoreOrder: 'ASC' | 'DESC'; nickname: string | null; expired: boolean } } | null) => {
+                const link = data?.link;
+                if (link && link.gameSlug === game.id && link.score !== null && !link.expired) {
+                    setChallenge({ code, score: link.score, order: link.scoreOrder, name: link.nickname });
+                }
+            })
+            .catch(() => undefined);
+    }, [game.id, identity]);
     const session = usePlaySession(game.id, game.url, frameRef);
 
     // The legacy recently-played shelf still reads localStorage until every
@@ -97,20 +119,38 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
         setFrameKey((k) => k + 1);
     };
 
-    const share = async (kind: 'challenge' | 'game') => {
-        const url = `${window.location.origin}/play/${game.id}`;
-        const score = session.result?.best ?? session.result?.score ?? null;
-        const text =
-            kind === 'challenge' && score !== null
-                ? t('result.challengeText', { score: score.toLocaleString(locale), game: game.title })
-                : t('result.shareText', { game: game.title });
-        session.track('share_sheet_open', { surface: 'A4' });
-        const outcome = await quickShare({ title: game.title, text, url });
-        if (outcome === 'copied') setNotice(t('result.linkCopied'));
-        if (outcome === 'shared' || outcome === 'copied') {
-            session.track('share_click', { channel: outcome === 'shared' ? 'native' : 'copy', kind: kind === 'challenge' ? 'CHALLENGE' : 'GAME', code: null });
+    const share = (kind: 'challenge' | 'game') => {
+        const score = session.result?.score ?? null;
+        const best = session.result?.best ?? score;
+        setNotice(null);
+        if (kind === 'challenge' && best !== null) {
+            setShareTarget({
+                kind: 'CHALLENGE',
+                gameSlug: game.id,
+                score: best,
+                title: game.title,
+                text: t('result.challengeText', { score: best.toLocaleString(locale), game: game.title }),
+            });
+        } else if (score !== null) {
+            setShareTarget({
+                kind: 'RESULT',
+                gameSlug: game.id,
+                score,
+                title: game.title,
+                text: t('share.resultText', { score: score.toLocaleString(locale), game: game.title }),
+            });
+        } else {
+            setShareTarget({ kind: 'GAME', gameSlug: game.id, title: game.title, text: t('result.shareText', { game: game.title }) });
         }
     };
+
+    const challengeLine = (() => {
+        const score = session.result?.score ?? null;
+        if (!challenge || score === null) return null;
+        return beats(challenge.order, score, challenge.score)
+            ? { text: challenge.name ? t('challenge.beaten', { name: challenge.name }) : t('challenge.beatenAnon'), beaten: true }
+            : { text: t('challenge.behind', { n: pointsToBeat(challenge.order, score, challenge.score).toLocaleString(locale) }), beaten: false };
+    })();
 
     const signInToSave = () => {
         session.acceptSavePrompt();
@@ -296,13 +336,18 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                     notice={notice}
                     showSavePrompt={session.savePrompt}
                     onPlayAgain={playAgain}
-                    onChallenge={() => void share('challenge')}
-                    onShare={() => void share('game')}
+                    onChallenge={() => share('challenge')}
+                    onShare={() => share('game')}
+                    canChallenge={session.result.score !== null || session.result.best !== null}
+                    challengeLabel={challenge ? t('challenge.rematch') : undefined}
+                    challengeLine={challengeLine}
                     onClose={closeResult}
                     onSaveSignIn={signInToSave}
                     onSaveLater={() => void session.dismissSavePrompt()}
                 />
             ) : null}
+
+            {shareTarget ? <ShareSheet target={shareTarget} surface="A4" onClose={() => setShareTarget(null)} /> : null}
         </main>
     );
 }
