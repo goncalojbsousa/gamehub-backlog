@@ -11,15 +11,11 @@ interface PageProps {
 }
 
 /**
- * Pages render on first visit and are then cached (ISR): prerendering all
- * 2,000+ games would slow every build for pages most visitors never open.
- * Curation (A2) can take a game off the shelf at any time, hence revalidate.
+ * Rendered per request: the root layout reads the session, so the page cannot
+ * be prerendered or ISR-cached (that 500s with DYNAMIC_SERVER_USAGE). The
+ * curation lookup behind hiddenSlugs() is cached on the server for 10 minutes.
  */
-export const revalidate = 600;
-
-export function generateStaticParams() {
-    return [];
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id } = await params;
