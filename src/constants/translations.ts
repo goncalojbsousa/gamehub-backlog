@@ -2369,6 +2369,10 @@ const vi = {
         "Kỷ lục được ghim",
     "profile.points":
         "{n} điểm",
+    "play.removedTitle":
+        "Game đã gỡ",
+    "play.removedText":
+        "Game9K không có game bài và game mang yếu tố cá cược. Bạn thử một game khác nhé.",
 };
 
 const en: Catalogue = {
@@ -4678,6 +4682,10 @@ const en: Catalogue = {
         "Pinned records",
     "profile.points":
         "{n} points",
+    "play.removedTitle":
+        "Game removed",
+    "play.removedText":
+        "Game9K has no card games and no games built on gambling. Try another one.",
 };
 
 const zh: Catalogue = {
@@ -6987,6 +6995,10 @@ const zh: Catalogue = {
         "置顶纪录",
     "profile.points":
         "{n} 分",
+    "play.removedTitle":
+        "游戏已下架",
+    "play.removedText":
+        "Game9K 不提供纸牌游戏和带赌博元素的游戏。换个游戏试试吧。",
 };
 
 const es: Catalogue = {
@@ -9296,6 +9308,10 @@ const es: Catalogue = {
         "Récords fijados",
     "profile.points":
         "{n} puntos",
+    "play.removedTitle":
+        "Juego retirado",
+    "play.removedText":
+        "Game9K no tiene juegos de cartas ni juegos basados en apuestas. Prueba otro.",
 };
 
 const hi: Catalogue = {
@@ -11605,6 +11621,10 @@ const hi: Catalogue = {
         "पिन किए रिकॉर्ड",
     "profile.points":
         "{n} अंक",
+    "play.removedTitle":
+        "गेम हटा दिया गया",
+    "play.removedText":
+        "Game9K पर ताश के खेल और जुए वाले खेल नहीं हैं। कोई दूसरा गेम आज़माएँ।",
 };
 
 const ar: Catalogue = {
@@ -13914,6 +13934,10 @@ const ar: Catalogue = {
         "أرقام مثبّتة",
     "profile.points":
         "{n} نقطة",
+    "play.removedTitle":
+        "تمت إزالة اللعبة",
+    "play.removedText":
+        "لا يضم Game9K ألعاب الورق ولا الألعاب القائمة على المراهنة. جرّب لعبة أخرى.",
 };
 
 const fr: Catalogue = {
@@ -16223,6 +16247,10 @@ const fr: Catalogue = {
         "Records épinglés",
     "profile.points":
         "{n} points",
+    "play.removedTitle":
+        "Jeu retiré",
+    "play.removedText":
+        "Game9K ne propose ni jeux de cartes ni jeux d'argent. Essayez-en un autre.",
 };
 
 const pt: Catalogue = {
@@ -18532,6 +18560,10 @@ const pt: Catalogue = {
         "Recordes fixados",
     "profile.points":
         "{n} pontos",
+    "play.removedTitle":
+        "Jogo removido",
+    "play.removedText":
+        "O Game9K não tem jogos de cartas nem jogos de apostas. Experimente outro.",
 };
 
 const ru: Catalogue = {
@@ -20841,6 +20873,10 @@ const ru: Catalogue = {
         "Закреплённые рекорды",
     "profile.points":
         "{n} очков",
+    "play.removedTitle":
+        "Игра удалена",
+    "play.removedText":
+        "На Game9K нет карточных игр и игр с элементами азарта. Попробуйте другую.",
 };
 
 const ja: Catalogue = {
@@ -23150,6 +23186,10 @@ const ja: Catalogue = {
         "ピン留めした記録",
     "profile.points":
         "{n}点",
+    "play.removedTitle":
+        "ゲームは削除されました",
+    "play.removedText":
+        "Game9K にはカードゲームや賭けの要素があるゲームはありません。別のゲームをどうぞ。",
 };
 
 const ko: Catalogue = {
@@ -25459,6 +25499,10 @@ const ko: Catalogue = {
         "고정한 기록",
     "profile.points":
         "{n}점",
+    "play.removedTitle":
+        "게임이 삭제되었어요",
+    "play.removedText":
+        "Game9K에는 카드 게임과 도박 요소가 있는 게임이 없어요. 다른 게임을 해 보세요.",
 };
 
 const it: Catalogue = {
@@ -27768,6 +27812,10 @@ const it: Catalogue = {
         "Record fissati",
     "profile.points":
         "{n} punti",
+    "play.removedTitle":
+        "Gioco rimosso",
+    "play.removedText":
+        "Game9K non ha giochi di carte né giochi d'azzardo. Provane un altro.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

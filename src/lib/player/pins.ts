@@ -4,6 +4,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
+import { isRemovedGame } from '@/src/data/playcombo';
 import { getAnyPlayComboGame } from '@/src/data/playcombo-games';
 import { levelForXp } from '@/src/lib/gamification/rules';
 
@@ -48,7 +49,12 @@ export async function listPins(ids: string[]): Promise<PinnedRecord[]> {
         const prev = best.get(r.gameSlug);
         if (prev === undefined || (asc.has(r.gameSlug) ? score < prev : score > prev)) best.set(r.gameSlug, score);
     }
-    return [...best.entries()].slice(0, MAX_PINS).map(([gameSlug, score]) => ({
+    return [...best.entries()]
+        .filter(([gameSlug]) => {
+            const game = getAnyPlayComboGame(gameSlug);
+            return !game || !isRemovedGame(game);
+        })
+        .slice(0, MAX_PINS).map(([gameSlug, score]) => ({
         gameSlug,
         title: getAnyPlayComboGame(gameSlug)?.title ?? gameSlug,
         score,
@@ -69,6 +75,8 @@ export async function setPin(userId: string, primaryId: string, gameSlug: string
             await tx.playerGameStat.updateMany({ where: { playerId: { in: ids }, gameSlug }, data: { pinned: false } });
             return;
         }
+        const game = getAnyPlayComboGame(gameSlug);
+        if (!game || isRemovedGame(game)) throw new PinError('pin.no_record', 422);
         const stat = await tx.playerGameStat.findUnique({
             where: { playerId_gameSlug: { playerId: primaryId, gameSlug } },
             select: { bestScore: true, pinned: true },

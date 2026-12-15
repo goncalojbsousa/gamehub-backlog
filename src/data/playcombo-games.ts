@@ -1,5 +1,5 @@
 import catalog from './playcombo-games.json';
-import { ON_HOLD_CATEGORIES, type PlayComboGame } from './playcombo';
+import { isRemovedGame, type PlayComboGame } from './playcombo';
 
 /**
  * The mirrored PlayCombo catalog.
@@ -67,11 +67,11 @@ function withUniqueIds(games: PlayComboGame[]): PlayComboGame[] {
     });
 }
 
-/** Every catalogue game, including those on hold (A2); only `/play/[id]` needs these. */
+/** Every catalogue game, removed ones included: only for naming old history and pins. */
 export const allPlayComboGames: PlayComboGame[] = withUniqueIds(valid);
 
-/** The playable catalogue: on-hold categories (card games, Decree 147) are left out. */
-export const playComboGames: PlayComboGame[] = allPlayComboGames.filter((game) => !ON_HOLD_CATEGORIES.has(game.category));
+/** The playable catalogue: card and gambling games are removed. */
+export const playComboGames: PlayComboGame[] = allPlayComboGames.filter((game) => !isRemovedGame(game));
 
 export function gamesByCategory(category: PlayComboGame['category']): PlayComboGame[] {
     return playComboGames.filter((game) => game.category === category);
@@ -81,7 +81,7 @@ export function getPlayComboGame(id: string): PlayComboGame | undefined {
     return playComboGames.find((game) => game.id === id);
 }
 
-/** Any catalogue game, on hold or not (titles in history, the "Game tạm ẩn" page). */
+/** Any catalogue game, removed or not (titles in history and pins). */
 export function getAnyPlayComboGame(id: string): PlayComboGame | undefined {
     return allPlayComboGames.find((game) => game.id === id);
 }

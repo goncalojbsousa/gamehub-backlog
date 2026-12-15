@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { isRemovedGame } from '@/src/data/playcombo';
 import { getAnyPlayComboGame, getPlayComboGame, playComboGames } from '@/src/data/playcombo-games';
 import { hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { HiddenGame } from './hidden-game';
@@ -37,12 +38,12 @@ export default async function PlayGamePage({ params }: PageProps) {
     const game = listed ?? getAnyPlayComboGame(id);
     if (!game) notFound();
 
-    // A2: a game off the shelf (card games on hold, or hidden by an admin).
+    // A2: a game off the shelf (a removed card or gambling game, or hidden by an admin).
     if (!listed || blocked.includes(id)) {
         const others = playComboGames.filter((g) => g.id !== id && !blocked.includes(g.id));
         const at = others.length ? hashIndex(id, others.length) : 0;
         const picks = [0, 1, 2].map((i) => others[(at + i * 7) % others.length]).filter(Boolean);
-        return <HiddenGame suggestions={picks.map((g) => ({ id: g.id, title: g.title, image: g.image }))} />;
+        return <HiddenGame removed={isRemovedGame(game)} suggestions={picks.map((g) => ({ id: g.id, title: g.title, image: g.image }))} />;
     }
 
     // A3 slow-load hint: three other games of the same kind, computed here so

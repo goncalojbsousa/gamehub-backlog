@@ -81,7 +81,7 @@ Căn cứ: `reports/Game9K tính năng và lan truyền.md`.
 
 ## Việc cần luật sư xác nhận trước khi code
 
-- Danh mục Bài (39 game) theo Nghị định 147 (A2).
+- ~~Danh mục Bài (39 game) theo Nghị định 147 (A2).~~ Chủ dự án chốt 15/12/2026: gỡ hẳn mọi game bài và game cá cược.
 - Phòng chơi chung có bị xếp G1 không; phòng ngang hàng có thuộc G3 không (C4).
 - Khách chưa đăng nhập có phải đếm giờ theo Nghị định 147 không (D3).
-- Thể lệ sự kiện có tài trợ (C5); Điều khoản và Quyền riêng tư tiếng Việt (F3).
+- Thể lệ sự kiện có tài trợ (C5; sự kiện đầu tiên là Giáng Sinh 2026, không tài trợ, không giải thưởng); Điều khoản và Quyền riêng tư tiếng Việt (F3).

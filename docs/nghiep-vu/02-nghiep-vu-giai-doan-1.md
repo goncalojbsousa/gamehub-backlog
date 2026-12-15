@@ -127,7 +127,13 @@ Tên viết `snake_case`. `props` tối đa 2 KB và không chứa tên, email h
 - Kỹ năng gán theo danh mục: puzzle/2048 → LOGIC; memory → MEMORY; quiz → LANGUAGE; math → MATH; action/shooter → REFLEX; dress-up → CREATIVITY.
 - Quản trị sửa tay sau.
 
-**Nghiệm thu:** không game Bài nào xuất hiện ở bất kỳ kệ, kết quả tìm kiếm hay link trực tiếp. Vào `/play/[id]` của game bị ẩn sẽ trả trang “Game tạm ẩn” và gợi ý game khác.
+**Gỡ hẳn game bài và cá cược (chủ dự án chốt 15/12/2026):**
+- Gỡ cả danh mục Bài (39 game) và 4 game khác có yếu tố bài hoặc cá cược: Liar's Bar, Merge Royal, Solitaire Puzzle 2048, Foot Chinko World Cup. Tổng 43 game, `shelf = 'REMOVED'`.
+- Code loại chúng khỏi danh mục bằng `REMOVED_CATEGORIES` và `REMOVED_GAME_IDS` trong `src/data/playcombo.ts`, nên quản trị đổi `shelf` trong DB cũng không đưa chúng trở lại.
+- Kỷ lục đã ghim trên các game này bị bỏ ghim; không ghim mới được.
+- Game ghép xúc xắc kiểu 2048 (Merge Dice, 20482048) vẫn giữ vì không có cược.
+
+**Nghiệm thu:** không game nào trong 43 game trên xuất hiện ở bất kỳ kệ, kết quả tìm kiếm, thử thách hay lộ trình. Vào `/play/[id]` của chúng trả trang “Game đã gỡ” và gợi ý game khác. Game do quản trị ẩn vẫn trả “Game tạm ẩn”.
 
 ### A3 · Màn chơi `/play/[id]` — [sửa] `src/app/play/[id]/play-game-frame.tsx`
 
