@@ -196,9 +196,18 @@ Mặc định sắp theo Q giảm dần. Chưa có Q thì dùng `panelScore` (P)
 - Viết lại câu chữ S0–S12 cho người chơi đại chúng: bỏ giọng nói với trẻ em và phụ huynh.
 - Từ B2: kỹ năng yếu nhất có nút “Lộ trình luyện {kỹ năng}”, mở `/search?term=…` dựng sẵn.
 
+**Đã làm:**
+- `gamePlanProgress.ts` chỉ còn giữ bộ nhớ đệm trong tab. Dữ liệu thật nằm ở IndexedDB `plans` (`src/lib/player/plans.ts`), khoá `[playerId, termKey]`. Khi gộp hai nguồn, chặng nào đã ✓ ở một nơi thì giữ ✓.
+- `PlanSync` (gắn trong `layout.tsx`): đổi người chơi thì nạp lại. Bản ghi `localStorage` cũ (`g9k:plan:v1:*`) được chuyển sang IndexedDB một lần rồi xoá, đồng thời gửi lại thành sự kiện. Người có tài khoản thì kéo thêm từ `GET /api/player/plans`, nơi server dựng lại tiến độ từ `plan_stage_done` (hàm thuần `plansFromEvents`).
+- Câu chữ: “Hỏi con…” → “Ngẫm lại: Hôm nay thử thách nào…”, “Gửi cho bố mẹ” → “Gửi cho bạn bè”, “Người thân đã chia sẻ” → “Một người bạn đã chia sẻ”, huy hiệu Truyền tin “Chia sẻ 10 lộ trình với bạn bè”.
+
 ### A7 · Chi tiết game IGDB `/game/[slug]` — [giữ]
 
 Chỉ gom 4 tab trên điện thoại thành accordion và đưa lối vào xuống menu “Game PC/console”. Không đổi dữ liệu.
+
+**Đã làm:**
+- Dưới `lg`, 4 khối Thông tin, Giới thiệu, Giá tốt nhất và Game liên quan là accordion, mỗi lúc mở một khối. Mặc định mở Giới thiệu, hoặc Thông tin nếu game không có mô tả. Từ `lg` trở lên bố cục giữ nguyên.
+- Trang mới `/pc` có ô tìm kiếm và 3 danh sách IGDB: đang được quan tâm, mới phát hành, đáng chờ. Trên điện thoại vào từ menu “Game PC/console”; trên máy tính, mục này chỉ hiện ở màn rất rộng (`2xl`).
 
 ### A8 · Lưu tiến trình sau khi chơi khách (tấm trượt trên `/play/[id]`) — [mới]
 
@@ -292,6 +301,8 @@ Nút “Ghim” trên A4 và trên trang chi tiết game, tối đa 3 game, cầ
 - Gợi ý viết đánh giá sau lượt chơi xong thứ 3 của **cùng một game**, không hỏi sau lượt đầu. Tối đa 1 lần cho mỗi game.
 - Cần đăng nhập. Nếu là khách thì mở A8 với câu chữ “Đăng nhập để đánh giá”.
 - Điểm sao trung bình đi vào thành phần P của Q (E3), dùng trung bình Bayes với m = 50.
+
+**Đã làm:** `reviewPromptDue` (lượt thứ 3 của cùng game, mỗi game một lần, không hiện cùng lúc với lời mời lưu tiến trình). Khách bấm “Viết đánh giá” được đưa đi đăng nhập rồi quay về `#reviews-section`. Trong `compute_quality`, P = trung bình của điểm hội đồng và điểm sao Bayes (tiên nghiệm là trung bình sao toàn kho, mặc định 3); chỉ có một nguồn thì dùng nguồn đó.
 
 ---
 
