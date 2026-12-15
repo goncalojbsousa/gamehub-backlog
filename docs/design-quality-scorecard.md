@@ -187,9 +187,17 @@ Honesty stays 20/20 after the sweep.
 - **i18n contract: 21 keys (batch 1) + 12 keys (batch 2: S6/S7/S9 —
   `search.plan.progressChip|continueStage|completeTitle|completeSub|
   actionTitle|sendParents|backToPlan|sharedLabel|retrySearch`,
-  `play.planBar.stage|done|back`) = 820 keys × 12 = 9840 total**
-  (supersedes 787 × 12 = 9444; every key present in all 12 blocks, asserted
-  by the insert script and by `tsc`'s `Record<TranslationKey, string>`).
+  `play.planBar.stage|done|back`) + batch 3 (S8 passport: `nav.passport`,
+  9 `passport.*` shell keys, 6×2 badge name/desc = 21 keys) = **841 keys ×
+  12 = 10092 total** (supersedes 787 × 12 = 9444; every key present in all
+  12 blocks, asserted by the insert script and by `tsc`'s
+  `Record<TranslationKey, string>`).
+- **S8 passport** (PR #65): badges derived from plan records via
+  `src/lib/passport.ts` (definition table + thresholds adapted from
+  `dave-b-b/react-achievements` — locked shows `n/target`, no stored
+  counter to drift, no unlock event to miss); XP read from the real
+  `/api/gamification/me` and omitted for guests; weekly shield is stated
+  as a principle, not a metric; no leaderboard/compare anywhere.
 - **Honesty:** the UI never says "AI" — it says suggestions run on-device
   (`search.plan.privacy`), because v1 is a keyword matcher; stage reasons
   describe what actually happened (match vs deterministic fallback

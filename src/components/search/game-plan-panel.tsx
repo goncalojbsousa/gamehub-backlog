@@ -8,6 +8,7 @@ import {
     loadProgress,
     type PlanProgress,
 } from '@/src/lib/gamePlanProgress';
+import { recordShare } from '@/src/lib/passport';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
 
@@ -60,6 +61,10 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note }) => {
     const handleShare = async () => {
         try {
             await navigator.clipboard.writeText(window.location.href);
+            // Feeds the passport's "Truyền tin" badge — only a real copy
+            // counts, and the metric stays on this device like everything
+            // else in the passport (S8).
+            recordShare();
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch {
@@ -283,6 +288,12 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note }) => {
                         >
                             {t('search.plan.backToPlan')}
                         </button>
+                        <Link
+                            href="/passport"
+                            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border_detail bg-color_sec px-6 py-3 font-medium text-color_text transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                        >
+                            {t('passport.open')}
+                        </Link>
                     </div>
                 </div>
             )}

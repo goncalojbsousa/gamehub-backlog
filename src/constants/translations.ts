@@ -1327,6 +1327,48 @@ const vi = {
         "Đã chơi xong ✓",
     "play.planBar.back":
         "Quay lại lộ trình",
+    "nav.passport":
+        "Hộ chiếu",
+    "passport.title":
+        "Hộ chiếu Nhà Thám Hiểm",
+    "passport.subtitle":
+        "{plans} lộ trình đã đi trên thiết bị này",
+    "passport.badgesTitle":
+        "Huy hiệu",
+    "passport.shield":
+        "Khiên Nhịp Tuần — nghỉ ốm không mất gì",
+    "passport.xpNote":
+        "XP Loyalty — dùng để bình chọn game nhân văn tiếp theo trên Launchpad",
+    "passport.empty":
+        "Chưa có lộ trình nào trên thiết bị này — hãy thử tạo một Game Plan!",
+    "passport.cta":
+        "Tạo Game Plan",
+    "passport.open":
+        "Xem Hộ chiếu",
+    "passport.badge1Name":
+        "Khởi động viên",
+    "passport.badge1Desc":
+        "Hoàn thành lộ trình đầu tiên (3/3 chặng)",
+    "passport.badge2Name":
+        "Thần số học",
+    "passport.badge2Desc":
+        "5 lộ trình có trục Toán",
+    "passport.badge3Name":
+        "Bạn hiền",
+    "passport.badge3Desc":
+        "5 lộ trình có trục chia sẻ, hợp tác",
+    "passport.badge4Name":
+        "Người lắng nghe",
+    "passport.badge4Desc":
+        "3 lộ trình có trục lắng nghe (Lc 11,28)",
+    "passport.badge5Name":
+        "Người sáng tạo",
+    "passport.badge5Desc":
+        "3 lộ trình có trục sáng tạo (St 1,27)",
+    "passport.badge6Name":
+        "Truyền tin",
+    "passport.badge6Desc":
+        "Gửi 10 lộ trình cho gia đình",
     "search.igdbTitle":
         "Game trên IGDB",
     "game.unknownName":
@@ -2970,6 +3012,48 @@ const en: Catalogue = {
         "Finished ✓",
     "play.planBar.back":
         "Back to plan",
+    "nav.passport":
+        "Passport",
+    "passport.title":
+        "Explorer Passport",
+    "passport.subtitle":
+        "{plans} journeys taken on this device",
+    "passport.badgesTitle":
+        "Badges",
+    "passport.shield":
+        "Weekly Shield — sick days cost nothing",
+    "passport.xpNote":
+        "XP Loyalty — spend it voting for the next virtuous game on the Launchpad",
+    "passport.empty":
+        "No journeys on this device yet — try creating a Game Plan!",
+    "passport.cta":
+        "Create a Game Plan",
+    "passport.open":
+        "View Passport",
+    "passport.badge1Name":
+        "First Spark",
+    "passport.badge1Desc":
+        "Complete your first journey (3/3 stages)",
+    "passport.badge2Name":
+        "Number Wizard",
+    "passport.badge2Desc":
+        "5 journeys with the Math axis",
+    "passport.badge3Name":
+        "Good Friend",
+    "passport.badge3Desc":
+        "5 journeys with the sharing & teamwork axis",
+    "passport.badge4Name":
+        "Good Listener",
+    "passport.badge4Desc":
+        "3 journeys with the listening axis (Lc 11,28)",
+    "passport.badge5Name":
+        "Creator",
+    "passport.badge5Desc":
+        "3 journeys with the creativity axis (St 1,27)",
+    "passport.badge6Name":
+        "Messenger",
+    "passport.badge6Desc":
+        "Send 10 journeys to family",
     "search.igdbTitle":
         "Games on IGDB",
     "game.unknownName":
@@ -4613,6 +4697,48 @@ const zh: Catalogue = {
         "已完成 ✓",
     "play.planBar.back":
         "返回计划",
+    "nav.passport":
+        "护照",
+    "passport.title":
+        "探险家护照",
+    "passport.subtitle":
+        "本设备上已走过的 {plans} 段旅程",
+    "passport.badgesTitle":
+        "徽章",
+    "passport.shield":
+        "每周盾牌 — 生病休息不损失任何东西",
+    "passport.xpNote":
+        "XP Loyalty — 用于在 Launchpad 投票选出下一款善意游戏",
+    "passport.empty":
+        "本设备还没有旅程 — 先创建一个游戏计划吧！",
+    "passport.cta":
+        "创建游戏计划",
+    "passport.open":
+        "查看护照",
+    "passport.badge1Name":
+        "启程者",
+    "passport.badge1Desc":
+        "完成第一段旅程（3/3 站）",
+    "passport.badge2Name":
+        "数学小达人",
+    "passport.badge2Desc":
+        "5 段含数学轴的旅程",
+    "passport.badge3Name":
+        "好朋友",
+    "passport.badge3Desc":
+        "5 段含分享与协作轴的旅程",
+    "passport.badge4Name":
+        "好听众",
+    "passport.badge4Desc":
+        "3 段含聆听轴的旅程（Lc 11,28）",
+    "passport.badge5Name":
+        "创造者",
+    "passport.badge5Desc":
+        "3 段含创造轴的旅程（St 1,27）",
+    "passport.badge6Name":
+        "传信人",
+    "passport.badge6Desc":
+        "向家人发送 10 段旅程",
     "search.igdbTitle":
         "IGDB 游戏",
     "game.unknownName":
@@ -6256,6 +6382,48 @@ const es: Catalogue = {
         "Terminado ✓",
     "play.planBar.back":
         "Volver al plan",
+    "nav.passport":
+        "Pasaporte",
+    "passport.title":
+        "Pasaporte de Explorador",
+    "passport.subtitle":
+        "{plans} recorridos hechos en este dispositivo",
+    "passport.badgesTitle":
+        "Insignias",
+    "passport.shield":
+        "Escudo Semanal — enfermarte no cuesta nada",
+    "passport.xpNote":
+        "XP Loyalty — úsalo para votar el próximo juego virtuoso en el Launchpad",
+    "passport.empty":
+        "Aún no hay recorridos en este dispositivo — ¡crea un Plan de juego!",
+    "passport.cta":
+        "Crear un Plan de juego",
+    "passport.open":
+        "Ver pasaporte",
+    "passport.badge1Name":
+        "Primera chispa",
+    "passport.badge1Desc":
+        "Completa tu primer recorrido (3/3 etapas)",
+    "passport.badge2Name":
+        "Mago de los números",
+    "passport.badge2Desc":
+        "5 recorridos con el eje Matemáticas",
+    "passport.badge3Name":
+        "Buen amigo",
+    "passport.badge3Desc":
+        "5 recorridos con el eje compartir y colaborar",
+    "passport.badge4Name":
+        "Buen oyente",
+    "passport.badge4Desc":
+        "3 recorridos con el eje escucha (Lc 11,28)",
+    "passport.badge5Name":
+        "Creador",
+    "passport.badge5Desc":
+        "3 recorridos con el eje creatividad (St 1,27)",
+    "passport.badge6Name":
+        "Mensajero",
+    "passport.badge6Desc":
+        "Envía 10 recorridos a la familia",
     "search.igdbTitle":
         "Juegos de IGDB",
     "game.unknownName":
@@ -7899,6 +8067,48 @@ const hi: Catalogue = {
         "पूरा हुआ ✓",
     "play.planBar.back":
         "प्लान पर लौटें",
+    "nav.passport":
+        "पासपोर्ट",
+    "passport.title":
+        "खोजकर्ता पासपोर्ट",
+    "passport.subtitle":
+        "इस डिवाइस पर {plans} यात्राएँ",
+    "passport.badgesTitle":
+        "बैज",
+    "passport.shield":
+        "साप्ताहिक ढाल — बीमारी की छुट्टी का कोई नुकसान नहीं",
+    "passport.xpNote":
+        "XP Loyalty — Launchpad पर अगले नेक गेम के वोट में खर्च करें",
+    "passport.empty":
+        "इस डिवाइस पर अभी कोई यात्रा नहीं — गेम प्लान बनाकर देखें!",
+    "passport.cta":
+        "गेम प्लान बनाएं",
+    "passport.open":
+        "पासपोर्ट देखें",
+    "passport.badge1Name":
+        "पहली चिंगारी",
+    "passport.badge1Desc":
+        "पहली यात्रा पूरी करें (3/3 चरण)",
+    "passport.badge2Name":
+        "संख्या जादूगर",
+    "passport.badge2Desc":
+        "गणित-अक्ष वाली 5 यात्राएँ",
+    "passport.badge3Name":
+        "अच्छा दोस्त",
+    "passport.badge3Desc":
+        "साझा व टीमवर्क अक्ष वाली 5 यात्राएँ",
+    "passport.badge4Name":
+        "अच्छा श्रोता",
+    "passport.badge4Desc":
+        "श्रवण अक्ष वाली 3 यात्राएँ (Lc 11,28)",
+    "passport.badge5Name":
+        "रचनाकार",
+    "passport.badge5Desc":
+        "रचनात्मकता अक्ष वाली 3 यात्राएँ (St 1,27)",
+    "passport.badge6Name":
+        "संदेशवाहक",
+    "passport.badge6Desc":
+        "परिवार को 10 यात्राएँ भेजें",
     "search.igdbTitle":
         "IGDB के गेम",
     "game.unknownName":
@@ -9542,6 +9752,48 @@ const ar: Catalogue = {
         "اكتمل ✓",
     "play.planBar.back":
         "العودة إلى الخطة",
+    "nav.passport":
+        "الجواز",
+    "passport.title":
+        "جواز سفر المستكشف",
+    "passport.subtitle":
+        "{plans} رحلة على هذا الجهاز",
+    "passport.badgesTitle":
+        "أوسمة",
+    "passport.shield":
+        "درع الأسبوع — إجازة المرض بلا خسارة",
+    "passport.xpNote":
+        "XP Loyalty — استخدمها للتصويت على اللعبة الفاضلة التالية في Launchpad",
+    "passport.empty":
+        "لا رحلات على هذا الجهاز بعد — أنشئ خطة لعب!",
+    "passport.cta":
+        "إنشاء خطة لعب",
+    "passport.open":
+        "عرض الجواز",
+    "passport.badge1Name":
+        "الشعلة الأولى",
+    "passport.badge1Desc":
+        "أكمل رحلتك الأولى (3/3 مراحل)",
+    "passport.badge2Name":
+        "ساحر الأرقام",
+    "passport.badge2Desc":
+        "5 رحلات بمحور الرياضيات",
+    "passport.badge3Name":
+        "صديق طيب",
+    "passport.badge3Desc":
+        "5 رحلات بمحور المشاركة والتعاون",
+    "passport.badge4Name":
+        "المستمع الجيد",
+    "passport.badge4Desc":
+        "3 رحلات بمحور الإصغاء (Lc 11,28)",
+    "passport.badge5Name":
+        "المبدع",
+    "passport.badge5Desc":
+        "3 رحلات بمحور الإبداع (St 1,27)",
+    "passport.badge6Name":
+        "الرسول",
+    "passport.badge6Desc":
+        "أرسل 10 رحلات إلى العائلة",
     "search.igdbTitle":
         "ألعاب IGDB",
     "game.unknownName":
@@ -11185,6 +11437,48 @@ const fr: Catalogue = {
         "Terminé ✓",
     "play.planBar.back":
         "Retour au plan",
+    "nav.passport":
+        "Passeport",
+    "passport.title":
+        "Passeport d'Explorateur",
+    "passport.subtitle":
+        "{plans} parcours sur cet appareil",
+    "passport.badgesTitle":
+        "Badges",
+    "passport.shield":
+        "Bouclier Hebdo — un jour de maladie ne coûte rien",
+    "passport.xpNote":
+        "XP Loyalty — à dépenser pour voter le prochain jeu vertueux sur le Launchpad",
+    "passport.empty":
+        "Aucun parcours sur cet appareil — créez un plan de jeu !",
+    "passport.cta":
+        "Créer un plan de jeu",
+    "passport.open":
+        "Voir le passeport",
+    "passport.badge1Name":
+        "Première étincelle",
+    "passport.badge1Desc":
+        "Terminer son premier parcours (3/3 étapes)",
+    "passport.badge2Name":
+        "Mage des nombres",
+    "passport.badge2Desc":
+        "5 parcours avec l’axe Mathématiques",
+    "passport.badge3Name":
+        "Bon ami",
+    "passport.badge3Desc":
+        "5 parcours avec l’axe partage & coopération",
+    "passport.badge4Name":
+        "Bon auditeur",
+    "passport.badge4Desc":
+        "3 parcours avec l’axe écoute (Lc 11,28)",
+    "passport.badge5Name":
+        "Créateur",
+    "passport.badge5Desc":
+        "3 parcours avec l’axe créativité (St 1,27)",
+    "passport.badge6Name":
+        "Messager",
+    "passport.badge6Desc":
+        "Envoyer 10 parcours à la famille",
     "search.igdbTitle":
         "Jeux sur IGDB",
     "game.unknownName":
@@ -12828,6 +13122,48 @@ const pt: Catalogue = {
         "Concluído ✓",
     "play.planBar.back":
         "Voltar ao plano",
+    "nav.passport":
+        "Passaporte",
+    "passport.title":
+        "Passaporte de Explorador",
+    "passport.subtitle":
+        "{plans} jornadas neste dispositivo",
+    "passport.badgesTitle":
+        "Emblemas",
+    "passport.shield":
+        "Escudo Semanal — ficar doente não custa nada",
+    "passport.xpNote":
+        "XP Loyalty — use para votar no próximo jogo virtuoso no Launchpad",
+    "passport.empty":
+        "Nenhuma jornada neste dispositivo — crie um Plano de jogo!",
+    "passport.cta":
+        "Criar um Plano de jogo",
+    "passport.open":
+        "Ver passaporte",
+    "passport.badge1Name":
+        "Primeira faísca",
+    "passport.badge1Desc":
+        "Concluir a primeira jornada (3/3 etapas)",
+    "passport.badge2Name":
+        "Mago dos números",
+    "passport.badge2Desc":
+        "5 jornadas com o eixo Matemática",
+    "passport.badge3Name":
+        "Bom amigo",
+    "passport.badge3Desc":
+        "5 jornadas com o eixo partilha e cooperação",
+    "passport.badge4Name":
+        "Bom ouvinte",
+    "passport.badge4Desc":
+        "3 jornadas com o eixo escuta (Lc 11,28)",
+    "passport.badge5Name":
+        "Criador",
+    "passport.badge5Desc":
+        "3 jornadas com o eixo criatividade (St 1,27)",
+    "passport.badge6Name":
+        "Mensageiro",
+    "passport.badge6Desc":
+        "Enviar 10 jornadas para a família",
     "search.igdbTitle":
         "Jogos da IGDB",
     "game.unknownName":
@@ -14471,6 +14807,48 @@ const ru: Catalogue = {
         "Готово ✓",
     "play.planBar.back":
         "К плану",
+    "nav.passport":
+        "Паспорт",
+    "passport.title":
+        "Паспорт Искателя",
+    "passport.subtitle":
+        "{plans} путешествий на этом устройстве",
+    "passport.badgesTitle":
+        "Награды",
+    "passport.shield":
+        "Еженедельный щит — болезнь ничего не стоит",
+    "passport.xpNote":
+        "XP Loyalty — тратьте на голосование за следующую добрую игру в Launchpad",
+    "passport.empty":
+        "На этом устройстве пока нет путешествий — создайте план игры!",
+    "passport.cta":
+        "Создать план игры",
+    "passport.open":
+        "Открыть паспорт",
+    "passport.badge1Name":
+        "Первая искра",
+    "passport.badge1Desc":
+        "Пройти первое путешествие (3/3 этапа)",
+    "passport.badge2Name":
+        "Мастер чисел",
+    "passport.badge2Desc":
+        "5 путешествий с осью математики",
+    "passport.badge3Name":
+        "Хороший друг",
+    "passport.badge3Desc":
+        "5 путешествий с осью дружбы и команды",
+    "passport.badge4Name":
+        "Хороший слушатель",
+    "passport.badge4Desc":
+        "3 путешествия с осью слушания (Lc 11,28)",
+    "passport.badge5Name":
+        "Творец",
+    "passport.badge5Desc":
+        "3 путешествия с осью творчества (St 1,27)",
+    "passport.badge6Name":
+        "Вестник",
+    "passport.badge6Desc":
+        "Отправить 10 путешествий семье",
     "search.igdbTitle":
         "Игры IGDB",
     "game.unknownName":
@@ -16114,6 +16492,48 @@ const ja: Catalogue = {
         "完了 ✓",
     "play.planBar.back":
         "プランに戻る",
+    "nav.passport":
+        "パスポート",
+    "passport.title":
+        "探検家のパスポート",
+    "passport.subtitle":
+        "この端末での旅 {plans} 本",
+    "passport.badgesTitle":
+        "バッジ",
+    "passport.shield":
+        "週間シールド — 休んでもペナルティなし",
+    "passport.xpNote":
+        "XP Loyalty — Launchpadで次の善意のゲームに投票に使える",
+    "passport.empty":
+        "この端末にはまだ旅がありません — ゲームプランを作ってみて！",
+    "passport.cta":
+        "ゲームプランを作る",
+    "passport.open":
+        "パスポートを見る",
+    "passport.badge1Name":
+        "はじまりの火花",
+    "passport.badge1Desc":
+        "最初の旅を完了（3/3ステージ）",
+    "passport.badge2Name":
+        "数の魔法使い",
+    "passport.badge2Desc":
+        "数学の軸を持つ旅 5 本",
+    "passport.badge3Name":
+        "やさしい友",
+    "passport.badge3Desc":
+        "分かち合い・協力の軸を持つ旅 5 本",
+    "passport.badge4Name":
+        "聞き上手",
+    "passport.badge4Desc":
+        "傾聴の軸を持つ旅 3 本（Lc 11,28）",
+    "passport.badge5Name":
+        "創造主",
+    "passport.badge5Desc":
+        "創造の軸を持つ旅 3 本（St 1,27）",
+    "passport.badge6Name":
+        "伝令",
+    "passport.badge6Desc":
+        "家族に旅を 10 本送る",
     "search.igdbTitle":
         "IGDB のゲーム",
     "game.unknownName":
@@ -17757,6 +18177,48 @@ const ko: Catalogue = {
         "완료 ✓",
     "play.planBar.back":
         "플랜으로 돌아가기",
+    "nav.passport":
+        "여권",
+    "passport.title":
+        "탐험가 여권",
+    "passport.subtitle":
+        "이 기기에서 다닌 여정 {plans}개",
+    "passport.badgesTitle":
+        "배지",
+    "passport.shield":
+        "주간 실드 — 아파도 잃는 것 없음",
+    "passport.xpNote":
+        "XP Loyalty — 런치패드에서 다음 착한 게임에 투표에 사용",
+    "passport.empty":
+        "이 기기엔 아직 여정이 없어요 — 게임 플랜을 만들어 보세요!",
+    "passport.cta":
+        "게임 플랜 만들기",
+    "passport.open":
+        "여권 보기",
+    "passport.badge1Name":
+        "첫 불씨",
+    "passport.badge1Desc":
+        "첫 여정 완주 (3/3 스테이지)",
+    "passport.badge2Name":
+        "숫자 마법사",
+    "passport.badge2Desc":
+        "수학 축 여정 5개",
+    "passport.badge3Name":
+        "친절한 친구",
+    "passport.badge3Desc":
+        "나눔·협력 축 여정 5개",
+    "passport.badge4Name":
+        "좋은 청취자",
+    "passport.badge4Desc":
+        "경청 축 여정 3개 (Lc 11,28)",
+    "passport.badge5Name":
+        "창작자",
+    "passport.badge5Desc":
+        "창의 축 여정 3개 (St 1,27)",
+    "passport.badge6Name":
+        "전령",
+    "passport.badge6Desc":
+        "가족에게 여정 10개 보내기",
     "search.igdbTitle":
         "IGDB 게임",
     "game.unknownName":
@@ -19400,6 +19862,48 @@ const it: Catalogue = {
         "Fatto ✓",
     "play.planBar.back":
         "Torna al piano",
+    "nav.passport":
+        "Passaporto",
+    "passport.title":
+        "Passaporto dell’Esploratore",
+    "passport.subtitle":
+        "{plans} viaggi su questo dispositivo",
+    "passport.badgesTitle":
+        "Distintivi",
+    "passport.shield":
+        "Scudo Settimanale — ammalarsi non costa nulla",
+    "passport.xpNote":
+        "XP Loyalty — da spendere per votare il prossimo gioco virtuoso sul Launchpad",
+    "passport.empty":
+        "Nessun viaggio su questo dispositivo — crea un piano di gioco!",
+    "passport.cta":
+        "Crea un piano di gioco",
+    "passport.open":
+        "Vedi passaporto",
+    "passport.badge1Name":
+        "Prima scintilla",
+    "passport.badge1Desc":
+        "Completa il primo viaggio (3/3 fasi)",
+    "passport.badge2Name":
+        "Mago dei numeri",
+    "passport.badge2Desc":
+        "5 viaggi con l’asse Matematica",
+    "passport.badge3Name":
+        "Buon amico",
+    "passport.badge3Desc":
+        "5 viaggi con l’asse condivisione e cooperazione",
+    "passport.badge4Name":
+        "Buon ascoltatore",
+    "passport.badge4Desc":
+        "3 viaggi con l’asse ascolto (Lc 11,28)",
+    "passport.badge5Name":
+        "Creatore",
+    "passport.badge5Desc":
+        "3 viaggi con l’asse creatività (St 1,27)",
+    "passport.badge6Name":
+        "Messaggero",
+    "passport.badge6Desc":
+        "Invia 10 viaggi in famiglia",
     "search.igdbTitle":
         "Giochi su IGDB",
     "game.unknownName":
