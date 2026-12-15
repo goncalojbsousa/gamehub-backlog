@@ -1,0 +1,98 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { authHeaders } from '@/src/lib/player/sync';
+import { beats } from '@/src/lib/share/compare';
+import type { MyChallenges } from '@/src/lib/share/server';
+
+type WithTitle<T> = T & { title: string };
+type Data = { sent: WithTitle<MyChallenges['sent'][number]>[]; taken: WithTitle<MyChallenges['taken'][number]>[]; account: boolean };
+
+export function MyChallengesView() {
+    const { t, locale } = useLanguage();
+    const player = useOptionalPlayer();
+    const identity = player?.identity ?? null;
+    const [data, setData] = useState<Data | null>(null);
+
+    useEffect(() => {
+        if (!identity || identity.ephemeral) return;
+        fetch('/api/challenge/mine', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then(setData)
+            .catch(() => undefined);
+    }, [identity]);
+
+    const fmt = (n: number) => n.toLocaleString(locale);
+    const expired = (at: string | null) => Boolean(at && new Date(at).getTime() < Date.now());
+    const row = 'flex items-center justify-between gap-3 border-b border-border_detail py-3 last:border-0';
+
+    return (
+        <div className="container mx-auto max-w-2xl px-4 py-6">
+            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('mych.title')}</h1>
+            {data && !data.account ? <p className="mt-2 text-sm text-color_text_sec">{t('mych.guestNote')}</p> : null}
+            {data && data.sent.length === 0 && data.taken.length === 0 ? <p className="mt-6 text-color_text_sec">{t('mych.empty')}</p> : null}
+
+            {data && data.sent.length > 0 ? (
+                <section aria-labelledby="mych-sent" className="mt-6 rounded-lg border border-border_detail bg-color_sec px-4">
+                    <h2 id="mych-sent" className="pt-4 text-sm font-semibold uppercase tracking-wide text-color_text_sec">
+                        {t('mych.sent')}
+                    </h2>
+                    <ul>
+                        {data.sent.map((c) => (
+                            <li key={c.code} className={row}>
+                                <div className="min-w-0">
+                                    <p className="truncate font-medium text-color_text">
+                                        {c.title} · {fmt(c.score)}
+                                    </p>
+                                    <p className="text-xs text-color_text_sec">
+                                        {expired(c.expiresAt) ? `${t('mych.expired')} · ` : ''}
+                                        {t('mych.stats', { n: c.takers, b: c.beatenBy })}
+                                    </p>
+                                </div>
+                                <Link href={`/c/${c.code}`} className="shrink-0 text-sm font-medium text-color_accent hover:underline">
+                                    {t('mych.open')}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ) : null}
+
+            {data && data.taken.length > 0 ? (
+                <section aria-labelledby="mych-taken" className="mt-6 rounded-lg border border-border_detail bg-color_sec px-4">
+                    <h2 id="mych-taken" className="pt-4 text-sm font-semibold uppercase tracking-wide text-color_text_sec">
+                        {t('mych.taken')}
+                    </h2>
+                    <ul>
+                        {data.taken.map((c) => {
+                            const won = c.myBest !== null && beats(c.scoreOrder, c.myBest, c.score);
+                            return (
+                                <li key={c.code} className={row}>
+                                    <div className="min-w-0">
+                                        <p className="truncate font-medium text-color_text">
+                                            {c.title} · {t('challenge.target', { score: fmt(c.score) })}
+                                        </p>
+                                        <p className={`text-xs ${won ? 'text-color_success' : 'text-color_text_sec'}`}>
+                                            {expired(c.expiresAt) ? `${t('mych.expired')} · ` : ''}
+                                            {c.myBest === null
+                                                ? t('mych.notPlayed')
+                                                : won
+                                                  ? `${t('challenge.yourBest', { score: fmt(c.myBest) })} ✓`
+                                                  : t('challenge.yourBest', { score: fmt(c.myBest) })}
+                                        </p>
+                                    </div>
+                                    <Link href={`/c/${c.code}`} className="shrink-0 text-sm font-medium text-color_accent hover:underline">
+                                        {t('mych.open')}
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            ) : null}
+        </div>
+    );
+}

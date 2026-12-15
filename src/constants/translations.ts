@@ -2023,6 +2023,24 @@ const vi = {
         "Đã sao chép link.",
     "challenge.beatenAnon":
         "Bạn đã vượt điểm thách đấu!",
+    "mych.title":
+        "Thách đấu của tôi",
+    "mych.sent":
+        "Bạn đã thách",
+    "mych.taken":
+        "Bạn đã nhận",
+    "mych.empty":
+        "Chưa có thách đấu nào. Chơi một game có điểm rồi bấm “Thách bạn”.",
+    "mych.stats":
+        "{n} người nhận · {b} người vượt",
+    "mych.guestNote":
+        "Bạn đang xem thách đấu của máy này. Đăng nhập để giữ lịch sử trên mọi máy.",
+    "mych.open":
+        "Mở",
+    "mych.expired":
+        "Hết hạn",
+    "mych.notPlayed":
+        "Chưa chơi",
 };
 
 const en: Catalogue = {
@@ -3986,6 +4004,24 @@ const en: Catalogue = {
         "Link copied.",
     "challenge.beatenAnon":
         "You beat the challenge score!",
+    "mych.title":
+        "My challenges",
+    "mych.sent":
+        "Sent",
+    "mych.taken":
+        "Accepted",
+    "mych.empty":
+        "No challenges yet. Play a game with a score, then tap “Challenge”.",
+    "mych.stats":
+        "{n} accepted · {b} beat you",
+    "mych.guestNote":
+        "These are this device's challenges. Sign in to keep your history on every device.",
+    "mych.open":
+        "Open",
+    "mych.expired":
+        "Expired",
+    "mych.notPlayed":
+        "Not played yet",
 };
 
 const zh: Catalogue = {
@@ -5949,6 +5985,24 @@ const zh: Catalogue = {
         "链接已复制。",
     "challenge.beatenAnon":
         "你超越了挑战分数！",
+    "mych.title":
+        "我的挑战",
+    "mych.sent":
+        "我发起的",
+    "mych.taken":
+        "我接受的",
+    "mych.empty":
+        "还没有挑战。玩一局有分数的游戏，然后点“挑战好友”。",
+    "mych.stats":
+        "{n} 人接受 · {b} 人超越",
+    "mych.guestNote":
+        "这是本设备的挑战记录。登录可在所有设备上保留。",
+    "mych.open":
+        "打开",
+    "mych.expired":
+        "已过期",
+    "mych.notPlayed":
+        "尚未游玩",
 };
 
 const es: Catalogue = {
@@ -7912,6 +7966,24 @@ const es: Catalogue = {
         "Enlace copiado.",
     "challenge.beatenAnon":
         "¡Superaste la puntuación del reto!",
+    "mych.title":
+        "Mis retos",
+    "mych.sent":
+        "Enviados",
+    "mych.taken":
+        "Aceptados",
+    "mych.empty":
+        "Aún no hay retos. Juega a algo con puntuación y pulsa «Retar».",
+    "mych.stats":
+        "{n} aceptaron · {b} te superaron",
+    "mych.guestNote":
+        "Son los retos de este dispositivo. Inicia sesión para conservarlos en todos.",
+    "mych.open":
+        "Abrir",
+    "mych.expired":
+        "Caducado",
+    "mych.notPlayed":
+        "Sin jugar",
 };
 
 const hi: Catalogue = {
@@ -9875,6 +9947,24 @@ const hi: Catalogue = {
         "लिंक कॉपी हो गया।",
     "challenge.beatenAnon":
         "आपने चुनौती का स्कोर पार कर लिया!",
+    "mych.title":
+        "मेरी चुनौतियाँ",
+    "mych.sent":
+        "भेजी गईं",
+    "mych.taken":
+        "स्वीकार की गईं",
+    "mych.empty":
+        "अभी कोई चुनौती नहीं। स्कोर वाला गेम खेलें, फिर “चुनौती दें” दबाएँ।",
+    "mych.stats":
+        "{n} ने स्वीकार किया · {b} आगे निकले",
+    "mych.guestNote":
+        "ये इस डिवाइस की चुनौतियाँ हैं। हर डिवाइस पर रखने के लिए साइन इन करें।",
+    "mych.open":
+        "खोलें",
+    "mych.expired":
+        "समाप्त",
+    "mych.notPlayed":
+        "अभी नहीं खेला",
 };
 
 const ar: Catalogue = {
@@ -11838,6 +11928,24 @@ const ar: Catalogue = {
         "تم نسخ الرابط.",
     "challenge.beatenAnon":
         "لقد تجاوزت نتيجة التحدّي!",
+    "mych.title":
+        "تحدّياتي",
+    "mych.sent":
+        "أرسلتها",
+    "mych.taken":
+        "قبلتها",
+    "mych.empty":
+        "لا تحدّيات بعد. العب لعبة بنتيجة ثم اضغط «تحدَّ».",
+    "mych.stats":
+        "{n} قبلوا · {b} تفوّقوا",
+    "mych.guestNote":
+        "هذه تحدّيات هذا الجهاز. سجّل الدخول للاحتفاظ بها على كل الأجهزة.",
+    "mych.open":
+        "فتح",
+    "mych.expired":
+        "منتهٍ",
+    "mych.notPlayed":
+        "لم تُلعب بعد",
 };
 
 const fr: Catalogue = {
@@ -13801,6 +13909,24 @@ const fr: Catalogue = {
         "Lien copié.",
     "challenge.beatenAnon":
         "Vous avez battu le score du défi !",
+    "mych.title":
+        "Mes défis",
+    "mych.sent":
+        "Envoyés",
+    "mych.taken":
+        "Acceptés",
+    "mych.empty":
+        "Aucun défi pour l'instant. Jouez à un jeu avec score, puis touchez « Défier ».",
+    "mych.stats":
+        "{n} acceptés · {b} vous ont battu",
+    "mych.guestNote":
+        "Ce sont les défis de cet appareil. Connectez-vous pour les garder partout.",
+    "mych.open":
+        "Ouvrir",
+    "mych.expired":
+        "Expiré",
+    "mych.notPlayed":
+        "Pas encore joué",
 };
 
 const pt: Catalogue = {
@@ -15764,6 +15890,24 @@ const pt: Catalogue = {
         "Link copiado.",
     "challenge.beatenAnon":
         "Você superou a pontuação do desafio!",
+    "mych.title":
+        "Meus desafios",
+    "mych.sent":
+        "Enviados",
+    "mych.taken":
+        "Aceitos",
+    "mych.empty":
+        "Nenhum desafio ainda. Jogue algo com pontuação e toque em “Desafiar”.",
+    "mych.stats":
+        "{n} aceitaram · {b} superaram",
+    "mych.guestNote":
+        "Estes são os desafios deste aparelho. Entre para mantê-los em todos.",
+    "mych.open":
+        "Abrir",
+    "mych.expired":
+        "Expirado",
+    "mych.notPlayed":
+        "Ainda não jogado",
 };
 
 const ru: Catalogue = {
@@ -17727,6 +17871,24 @@ const ru: Catalogue = {
         "Ссылка скопирована.",
     "challenge.beatenAnon":
         "Вы побили счёт вызова!",
+    "mych.title":
+        "Мои вызовы",
+    "mych.sent":
+        "Отправленные",
+    "mych.taken":
+        "Принятые",
+    "mych.empty":
+        "Вызовов пока нет. Сыграйте в игру со счётом и нажмите «Бросить вызов».",
+    "mych.stats":
+        "{n} приняли · {b} обошли",
+    "mych.guestNote":
+        "Это вызовы с этого устройства. Войдите, чтобы сохранить их везде.",
+    "mych.open":
+        "Открыть",
+    "mych.expired":
+        "Истёк",
+    "mych.notPlayed":
+        "Ещё не сыграно",
 };
 
 const ja: Catalogue = {
@@ -19690,6 +19852,24 @@ const ja: Catalogue = {
         "リンクをコピーしました。",
     "challenge.beatenAnon":
         "チャレンジのスコアを超えました！",
+    "mych.title":
+        "マイチャレンジ",
+    "mych.sent":
+        "送った挑戦",
+    "mych.taken":
+        "受けた挑戦",
+    "mych.empty":
+        "まだ挑戦はありません。スコアのあるゲームで遊んで「挑戦」をタップ。",
+    "mych.stats":
+        "{n}人が受けた · {b}人が超えた",
+    "mych.guestNote":
+        "この端末の挑戦です。ログインするとすべての端末で残せます。",
+    "mych.open":
+        "開く",
+    "mych.expired":
+        "期限切れ",
+    "mych.notPlayed":
+        "未プレイ",
 };
 
 const ko: Catalogue = {
@@ -21653,6 +21833,24 @@ const ko: Catalogue = {
         "링크를 복사했어요.",
     "challenge.beatenAnon":
         "도전 점수를 넘었어요!",
+    "mych.title":
+        "내 도전",
+    "mych.sent":
+        "보낸 도전",
+    "mych.taken":
+        "받은 도전",
+    "mych.empty":
+        "아직 도전이 없어요. 점수가 있는 게임을 하고 ‘도전’을 누르세요.",
+    "mych.stats":
+        "{n}명 수락 · {b}명이 넘음",
+    "mych.guestNote":
+        "이 기기의 도전이에요. 로그인하면 모든 기기에 남아요.",
+    "mych.open":
+        "열기",
+    "mych.expired":
+        "만료",
+    "mych.notPlayed":
+        "아직 안 함",
 };
 
 const it: Catalogue = {
@@ -23616,6 +23814,24 @@ const it: Catalogue = {
         "Link copiato.",
     "challenge.beatenAnon":
         "Hai superato il punteggio della sfida!",
+    "mych.title":
+        "Le mie sfide",
+    "mych.sent":
+        "Inviate",
+    "mych.taken":
+        "Accettate",
+    "mych.empty":
+        "Nessuna sfida per ora. Gioca a un gioco con punteggio e tocca «Sfida».",
+    "mych.stats":
+        "{n} accettate · {b} ti hanno superato",
+    "mych.guestNote":
+        "Sono le sfide di questo dispositivo. Accedi per conservarle ovunque.",
+    "mych.open":
+        "Apri",
+    "mych.expired":
+        "Scaduta",
+    "mych.notPlayed":
+        "Non ancora giocata",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

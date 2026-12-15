@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
@@ -427,6 +428,10 @@ export default function GamificationView({
           <header className="mb-8">
             <h1 className="text-3xl font-bold text-color_text sm:text-4xl">{t('gamif.title')}</h1>
             <p className="mt-2 max-w-2xl text-color_text_sec">{t('gamif.subtitle')}</p>
+            <p className="mt-3 flex flex-wrap gap-4 text-sm">
+              <Link href="/daily" className="font-medium text-color_accent hover:underline">{t('daily.title')}</Link>
+              <Link href="/me/challenges" className="font-medium text-color_accent hover:underline">{t('mych.title')}</Link>
+            </p>
           </header>
 
           <div className="space-y-8">

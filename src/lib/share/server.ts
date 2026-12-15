@@ -137,3 +137,61 @@ export async function acceptChallenge(code: string, playerId: string): Promise<'
         ON CONFLICT ("shareCode", "playerId") DO NOTHING`;
     return 'ok';
 }
+
+export interface MyChallenges {
+    sent: Array<{ code: string; gameSlug: string; score: number; expiresAt: string | null; takers: number; beatenBy: number }>;
+    taken: Array<{ code: string; gameSlug: string; score: number; expiresAt: string | null; myBest: number | null; nickname: string | null; scoreOrder: 'ASC' | 'DESC' }>;
+}
+
+/** C2 history: challenges this player sent, and those they accepted. */
+export async function myChallenges(playerId: string, limit = 50): Promise<MyChallenges> {
+    const sent = await prisma.$queryRaw<
+        Array<{ code: string; gameSlug: string; score: bigint; expiresAt: Date | null; takers: bigint; beatenBy: bigint }>
+    >`
+        SELECT l."code", l."gameSlug", l."score", l."expiresAt",
+               count(a."playerId") AS takers,
+               count(a."playerId") FILTER (WHERE a."bestScore" IS NOT NULL AND
+                   CASE WHEN coalesce(c."scoreOrder", 'DESC') = 'ASC' THEN a."bestScore" < l."score" ELSE a."bestScore" > l."score" END) AS "beatenBy"
+          FROM "ShareLink" l
+          LEFT JOIN "ChallengeAttempt" a ON a."shareCode" = l."code"
+          LEFT JOIN "GameCuration" c ON c."gameSlug" = l."gameSlug"
+         WHERE l."creatorPlayerId" = ${playerId}::uuid AND l."kind" = 'CHALLENGE'
+         GROUP BY l."code", l."gameSlug", l."score", l."expiresAt", l."createdAt"
+         ORDER BY l."createdAt" DESC
+         LIMIT ${limit}`;
+    const taken = await prisma.challengeAttempt.findMany({
+        where: { playerId },
+        orderBy: { lastAt: 'desc' },
+        take: limit,
+        include: { shareLink: { include: { creator: { select: { user: { select: { username: true } } } } } } },
+    });
+    const orders = new Map(
+        (
+            await prisma.gameCuration.findMany({
+                where: { gameSlug: { in: taken.map((a) => a.shareLink.gameSlug).filter((s): s is string => Boolean(s)) } },
+                select: { gameSlug: true, scoreOrder: true },
+            })
+        ).map((c) => [c.gameSlug, c.scoreOrder])
+    );
+    return {
+        sent: sent.map((r) => ({
+            code: r.code,
+            gameSlug: r.gameSlug,
+            score: Number(r.score),
+            expiresAt: r.expiresAt?.toISOString() ?? null,
+            takers: Number(r.takers),
+            beatenBy: Number(r.beatenBy),
+        })),
+        taken: taken
+            .filter((a) => a.shareLink.gameSlug && a.shareLink.score !== null)
+            .map((a) => ({
+                code: a.shareCode,
+                gameSlug: a.shareLink.gameSlug!,
+                score: Number(a.shareLink.score),
+                expiresAt: a.shareLink.expiresAt?.toISOString() ?? null,
+                myBest: a.bestScore === null ? null : Number(a.bestScore),
+                nickname: a.shareLink.creator.user?.username ?? null,
+                scoreOrder: orders.get(a.shareLink.gameSlug!) === 'ASC' ? 'ASC' : 'DESC',
+            })),
+    };
+}
