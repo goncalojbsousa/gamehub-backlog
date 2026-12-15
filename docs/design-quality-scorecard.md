@@ -190,8 +190,9 @@ Honesty stays 20/20 after the sweep.
   `play.planBar.stage|done|back`) + batch 3 (S8 passport: `nav.passport`,
   9 `passport.*` shell keys, 6×2 badge name/desc = 21 keys) + batch 4 (S11:
   `search.noResultsLine` — honest 0-results line replacing the lying
-  `search.searchingFor` usage; `search.noGamesText` rewritten ×12) = **842
-  keys × 12 = 10104 total** (supersedes 787 × 12 = 9444; every key present
+  `search.searchingFor` usage; `search.noGamesText` rewritten ×12) + batch 5 (S12
+  playground: `nav.playground` + 15 `playground.*` keys = 16) = **858 keys ×
+  12 = 10296 total** (supersedes 787 × 12 = 9444; every key present
   in all 12 blocks, asserted by the insert script and by `tsc`'s
   `Record<TranslationKey, string>`).
 - **S8 passport** (PR #65): badges derived from plan records via
@@ -233,3 +234,14 @@ required — `game 2048`/`candy crush` stay searches), honest
 `search.noResultsLine` + rewritten `search.noGamesText` ×12, plan panel
 now renders real language-axis stages (quiz/puzzle affinity). Design S11
 documents the screen; intent checks 9/9.
+
+### Round 54 — S12 Playground (Portal curation)
+
+`/playground` reviews a catalogue game through five checks that read only
+real fields (profile words, skill axis via `parseIntent`, HTTPS image,
+HTTPS embed, ≥25-word description) — `src/lib/playgroundCuration.ts`,
+deterministic ranking (tie-break by id), sandboxed preview iframe with the
+same policy as `/play`. References: well-kept-secrets step rail, ai9k
+live counters, ai-browser-games committed-data run cards. The LLM
+discovery pipeline stays a 🟡 proposal — the page claims no AI it does
+not run (honesty 20/20).

@@ -95,6 +95,15 @@ export const NavbarLinks = () => {
                     {t('nav.passport')}
                 </Link>
 
+                {/* Playground: the Portal's curation walkthrough — reads only
+                    the bundled catalogue, so it needs no session either. */}
+                <Link
+                    href="/playground"
+                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                >
+                    {t('nav.playground')}
+                </Link>
+
             </div>
 
             {/* MENU BUTTON */}
@@ -149,6 +158,14 @@ export const NavbarLinks = () => {
                             >
                                 <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">🛂</span>
                                 {t('nav.passport')}
+                            </Link>
+                            <Link
+                                href="/playground"
+                                onClick={toggleMobileMenu}
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
+                            >
+                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">🕹</span>
+                                {t('nav.playground')}
                             </Link>
                             <Link
                                 href="/search"
