@@ -6,7 +6,7 @@ import { useLanguage } from "@/src/context/languageContext";
 import { PlayComboCard, PlayComboSourceBadge } from "@/src/components/play/playcombo-card";
 import { PLAYCOMBO_CATEGORIES, categoryLabel } from "@/src/data/playcombo";
 import { playComboGames, playComboCount } from "@/src/data/playcombo-games";
-import type { PlayComboGame } from "@/src/data/playcombo";
+import type { PlayComboGame, PlayComboCategoryId } from "@/src/data/playcombo";
 
 /**
  * How many category rows the homepage carries. Each row now holds its whole
@@ -53,6 +53,7 @@ export default function PlaycomboTeaser() {
         {PLAYCOMBO_CATEGORIES.slice(0, TEASER_CATEGORIES).map((category) => (
           <CategoryRail
             key={category.id}
+            categoryId={category.id}
             label={categoryLabel(category.id, t, locale)}
             games={playComboGames.filter((game) => game.category === category.id)}
           />
@@ -86,7 +87,15 @@ export default function PlaycomboTeaser() {
  * images have not loaded yet still has a scrollable width, and a disabled
  * button would look broken on first paint. The browser simply stops at the end.
  */
-function CategoryRail({ label, games }: { label: string; games: PlayComboGame[]; }) {
+function CategoryRail({
+  categoryId,
+  label,
+  games,
+}: {
+  categoryId: PlayComboCategoryId;
+  label: string;
+  games: PlayComboGame[];
+}) {
   const { t } = useLanguage();
   const railRef = useRef<HTMLUListElement>(null);
 
@@ -104,9 +113,20 @@ function CategoryRail({ label, games }: { label: string; games: PlayComboGame[];
   return (
     <div className="mb-5 last:mb-0 sm:mb-6">
       <div className="mb-2 flex items-center justify-between gap-3 sm:mb-3">
+        {/* The label + count IS the door to the full category listing
+            ("Giải đố 76" → /games?category=puzzle, all games, paginated —
+            the giochi-playcombo pattern). Underline on hover/focus makes the
+            text read as a link without turning the whole header into a
+            button-shaped target. */}
         <h3 className="text-base font-semibold text-color_text">
-          {label}
-          <span className="ml-2 text-sm font-normal text-color_text_sec">{games.length}</span>
+          <Link
+            href={`/games?category=${categoryId}`}
+            className="inline-flex items-baseline rounded text-color_text underline-offset-4 transition-colors hover:text-color_accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+          >
+            {label}
+            <span className="ml-2 text-sm font-normal text-color_text_sec">{games.length}</span>
+            <span aria-hidden="true" className="ml-1.5 text-color_accent">›</span>
+          </Link>
         </h3>
         {/* Hidden below `sm`: on a phone the rail is swiped natively, and a
             pair of 36px buttons is a worse target than a flick. */}

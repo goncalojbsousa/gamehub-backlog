@@ -191,8 +191,9 @@ Honesty stays 20/20 after the sweep.
   9 `passport.*` shell keys, 6×2 badge name/desc = 21 keys) + batch 4 (S11:
   `search.noResultsLine` — honest 0-results line replacing the lying
   `search.searchingFor` usage; `search.noGamesText` rewritten ×12) + batch 5 (S12
-  playground: `nav.playground` + 15 `playground.*` keys = 16) = **858 keys ×
-  12 = 10296 total** (supersedes 787 × 12 = 9444; every key present
+  playground: `nav.playground` + 15 `playground.*` keys = 16) + batch 6
+  (category listing: `pagination.prev|next|page` = 3) = **861 keys × 12 =
+  10332 total** (supersedes 787 × 12 = 9444; every key present
   in all 12 blocks, asserted by the insert script and by `tsc`'s
   `Record<TranslationKey, string>`).
 - **S8 passport** (PR #65): badges derived from plan records via
@@ -245,3 +246,11 @@ same policy as `/play`. References: well-kept-secrets step rail, ai9k
 live counters, ai-browser-games committed-data run cards. The LLM
 discovery pipeline stays a 🟡 proposal — the page claims no AI it does
 not run (honesty 20/20).
+
+### Round 55 — category doors on the homepage
+
+Every category label on the homepage ("Giải đố 76") is now a link to
+`/games?category=…` — a full listing of that category in a mobile-first
+grid (2 → 6 columns, same ladder as `/play`) with numbered pagination
+(44px targets, `aria-current`, clamped page math in `src/lib/paginate.ts`).
+Pattern from the `giochi-playcombo` reference portal.
