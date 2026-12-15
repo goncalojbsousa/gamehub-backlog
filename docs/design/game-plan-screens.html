@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game9K — Thiết kế màn hình Game Plan (chờ duyệt)</title>
+<title>Game9K — Thiết kế màn hình Game Plan (S0–S9 đã code · S10 chờ chốt)</title>
 <style>
   /* ===== Sheet tokens (mirror src/app/globals.css light theme) ===== */
   :root {
@@ -190,7 +190,7 @@
 <header class="sheet-head">
   <div class="wrap">
     <h1>🎮 Game9K — Màn hình tính năng <em>Game Plan</em> (Intent-to-Game-Plan)</h1>
-    <p><b>BẢN THIẾT KẾ CHỜ DUYỆT</b> — dựng trước khi code giai đoạn chuyên sâu. Đọc theo thứ tự S0→S10; mỗi màn hình có đánh số①②③… kèm chú thích ngay dưới. Cuối trang có <b>bảng câu hỏi duyệt</b> — tick để chốt.</p>
+    <p><b>BẢN THIẾT KẾ — S0→S9 ĐÃ CODE &amp; LÊN PRODUCTION</b> (tick ✅ trong từng màn), <b>S10 còn chờ chốt phạm vi</b>. Đọc theo thứ tự S0→S10; mỗi màn hình có đánh số①②③… kèm chú thích ngay dưới. Cuối trang có <b>bảng câu hỏi duyệt</b> — tick để chốt.</p>
     <p>Nguồn: North Star Charter §8.1 · Chiến lược Tái định vị Game9K (bản mới) · luồng 3 bước "Một ô nhập — ra ngay lộ trình chơi".</p>
     <div class="legend">
       <span class="tag mvp">✅ ĐÃ CODE (PR #63 + #64)</span>
@@ -780,7 +780,7 @@
 
 <div class="foot">
   <b>Ghi chú kỹ thuật chung:</b> toàn bộ mockup dùng token thật của site (zinc.50 / white / stone.800 / blue.600 · dark: stone.900 / blue.400) — khi code sẽ tự khớp light/dark. Text hiển thị đều map key i18n <code>search.plan.*</code> (21 key × 12 locales đã merge trong PR #63) + key mới cho S6–S10 sẽ được thêm theo cùng hợp đồng (808+N)×12. A11y: mọi nút ≥44px, focus-visible ring, aria-label cho thanh tiến độ, ảnh lazy có width/height. Ranh giới đạo đức: không streak đỏ, không penalty, không push hối thúc, không PII — mọi trạng thái tiến độ lưu local theo hash term.<br><br>
-  File design này là <b>tài liệu duyệt</b> — chưa commit vào repo; sau khi chốt, mình sẽ code đúng các màn hình được tick và kèm PR riêng cho từng đợt.
+  File design này nằm trong <b>docs/design/</b> trên repo và tự deploy lên <b>GitHub Pages</b> sau mỗi push vào <code>main</code> — màn nào tick ✅ thì đã có PR code riêng; S10 sẽ code ngay sau khi chốt phạm vi.
 </div>
 
 </main>
