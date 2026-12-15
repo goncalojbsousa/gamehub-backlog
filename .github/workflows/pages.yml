@@ -1,0 +1,44 @@
+# Publishes the static design mockups in docs/design/ to GitHub Pages,
+# so the review link survives sandbox lifecycles:
+#   https://xuankhanh1612.github.io/gamehub-backlog/
+# The project already has Pages enabled with build_type=workflow, so the
+# only job here is to ship the folder as the Pages artifact.
+
+name: Deploy design mockups to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/design/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never cancel a deployment mid-flight; queue the newest one instead.
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload mockups folder
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/design
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
