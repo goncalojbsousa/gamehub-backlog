@@ -119,7 +119,7 @@ export function CurationPanel() {
 }
 
 function CurationCard({ row, field }: { row: CurationRow; field: string }) {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const [saved, setSaved] = useState<Draft>(() => draftOf(row));
     const [draft, setDraft] = useState<Draft>(() => draftOf(row));
     const [state, setState] = useState<SaveState>('idle');
@@ -165,6 +165,13 @@ function CurationCard({ row, field }: { row: CurationRow; field: string }) {
                     Q {row.q ?? '–'} · T {row.t ?? '–'} · {t('cur.sessions', { n: row.sessions })}
                 </span>
             </div>
+            {row.advice && (
+                <p className="mt-1 text-xs text-color_text_sec">
+                    <span className="font-semibold text-color_text">{t('cur.studioGame')}</span>
+                    {row.studioTrialEndsAt && <> · {t('cur.trialEnds', { date: new Date(row.studioTrialEndsAt).toLocaleDateString(locale) })}</>} ·{' '}
+                    {t(`sg.advice.${row.advice}` as TranslationKey)}
+                </p>
+            )}
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <label className="flex flex-col gap-1">
                     <span className={label}>{t('cur.colShelf')}</span>

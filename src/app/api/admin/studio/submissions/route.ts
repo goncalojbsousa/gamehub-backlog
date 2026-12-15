@@ -1,0 +1,48 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/src/lib/prisma';
+import { requireAdmin } from '@/src/lib/admin/requireAdmin';
+import { SUBMISSION_STATUSES, workingDaysBetween } from '@/src/lib/studio/rules';
+
+/** GET /api/admin/studio/submissions?status=SUBMITTED — the QA queue, oldest first. */
+export async function GET(request: Request) {
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
+    const param = new URL(request.url).searchParams.get('status') ?? 'SUBMITTED';
+    const status = (SUBMISSION_STATUSES as readonly string[]).includes(param) ? param : 'SUBMITTED';
+    const done = status === 'APPROVED' || status === 'REJECTED' || status === 'CHANGES';
+
+    const [rows, counts] = await Promise.all([
+        prisma.gameSubmission.findMany({
+            where: { status },
+            orderBy: { submittedAt: done ? 'desc' : 'asc' },
+            take: 100,
+            include: { studio: { select: { name: true, status: true } } },
+        }),
+        prisma.gameSubmission.groupBy({ by: ['status'], _count: { _all: true } }),
+    ]);
+    const now = new Date();
+    return NextResponse.json({
+        counts: Object.fromEntries(counts.map((c) => [c.status, c._count._all])),
+        rows: rows.map((r) => ({
+            id: r.id,
+            studioName: r.studio.name,
+            studioActive: r.studio.status === 'ACTIVE',
+            title: r.title,
+            playUrl: r.playUrl,
+            imageUrl: r.imageUrl,
+            gameSlug: r.gameSlug,
+            category: r.category,
+            description: r.description,
+            ageRating: r.ageRating,
+            primarySkill: r.primarySkill,
+            orientation: r.orientation,
+            usesSdk: r.usesSdk,
+            status: r.status,
+            reviewerNote: r.reviewerNote,
+            resubmitCount: r.resubmitCount,
+            rejectedCount: r.rejectedCount,
+            submittedAt: r.submittedAt.toISOString(),
+            waitingDays: done ? 0 : workingDaysBetween(r.submittedAt, now),
+        })),
+    });
+}

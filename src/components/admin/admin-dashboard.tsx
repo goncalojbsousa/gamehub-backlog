@@ -10,13 +10,14 @@ import { SecuritySettings } from './security-settings';
 import { AuditLogs } from './audit-logs';
 import { GrowthStats } from './growth-stats';
 import { CurationPanel } from './curation-panel';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare } from 'react-icons/fi';
+import { StudioPanel } from './studio-panel';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage } from 'react-icons/fi';
 
 /**
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'curation' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
+type TabType = 'curation' | 'studio' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -42,6 +43,8 @@ export const AdminDashboard: React.FC = () => {
   const tabs = [
     // E5: game review first - the daily job of an admin in phase 1.
     { id: 'curation', name: t('adm.tabCuration'), icon: <FiCheckSquare /> },
+    // E1: studio invites and the QA queue for games studios send.
+    { id: 'studio', name: t('adm.tabStudio'), icon: <FiPackage /> },
     { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
     { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
     { id: 'reports', name: t('adm.tabReports'), icon: <FiFlag /> },
@@ -99,6 +102,7 @@ export const AdminDashboard: React.FC = () => {
         {activeTab === 'reports' && <ReportManagement />}
         {activeTab === 'stats' && <SystemStats />}
         {activeTab === 'curation' && <CurationPanel />}
+        {activeTab === 'studio' && <StudioPanel />}
         {activeTab === 'growth' && <GrowthStats />}
         {activeTab === 'security' && <SecuritySettings />}
         {activeTab === 'audit' && <AuditLogs />}

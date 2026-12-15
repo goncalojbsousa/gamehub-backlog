@@ -62,9 +62,11 @@ export function assembleShelves(
     rows: CurationRow[],
     signals: { q: Map<string, number>; rounds: Map<string, number>; medianRoundMs: Map<string, number> },
     now: Date,
-    ageLimit: string
+    ageLimit: string,
+    studio: PlayComboGame[] = []
 ): HomeShelves['shelves'] {
-    const category = new Map(playComboGames.map((g) => [g.id, g.category]));
+    // E2: approved studio games (TRIAL) take part like any other game.
+    const category = new Map([...studio, ...playComboGames].map((g) => [g.id, g.category]));
     const maxRounds = Math.max(1, ...signals.rounds.values());
     const visible = rows.filter(
         (r) => category.has(r.gameSlug) && ['FEATURED', 'SHELF', 'TRIAL'].includes(r.shelf) && ageAllowed(r.ageRating, ageLimit)
@@ -118,10 +120,10 @@ export function catalogueShelves(ageLimit: string, now: Date = new Date()): Home
 }
 
 /** Attach card data for every shelf game (descriptions trimmed for the payload). */
-export function withGames(data: Omit<HomeShelves, 'games'>): HomeShelves {
+export function withGames(data: Omit<HomeShelves, 'games'>, studio: PlayComboGame[] = []): HomeShelves {
     const slugs = new Set(data.shelves.flatMap((s) => s.games.map((g) => g.slug)));
-    const games: PlayComboGame[] = playComboGames
+    const games: PlayComboGame[] = [...studio, ...playComboGames]
         .filter((g) => slugs.has(g.id))
-        .map((g) => ({ ...g, description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
+        .map((g) => ({ id: g.id, title: g.title, url: g.url, image: g.image, category: g.category, description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
     return { ...data, games };
 }

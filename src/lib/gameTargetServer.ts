@@ -1,4 +1,4 @@
-import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { findGame } from '@/src/lib/catalog/studio';
 import { PLAYCOMBO_ID_PATTERN } from '@/src/lib/gameTarget';
 
 /**
@@ -7,10 +7,11 @@ import { PLAYCOMBO_ID_PATTERN } from '@/src/lib/gameTarget';
  */
 
 /**
- * True only for an id that exists in the shipped catalogue. This is the gate
+ * True only for an id that exists in the catalogue (shipped or approved studio game). This is the gate
  * that keeps arbitrary strings out of the database: without it, a client could
  * write a status row for a game the site cannot render.
  */
-export function isPlayComboId(value: unknown): value is string {
-    return typeof value === 'string' && PLAYCOMBO_ID_PATTERN.test(value) && Boolean(getPlayComboGame(value));
+export async function isPlayComboId(value: unknown): Promise<boolean> {
+    // E2: approved studio games (CatalogGame) count too.
+    return typeof value === 'string' && PLAYCOMBO_ID_PATTERN.test(value) && Boolean(await findGame(value));
 }

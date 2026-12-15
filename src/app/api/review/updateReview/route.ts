@@ -47,7 +47,7 @@ export async function PUT(request: Request) {
     }
 
     const target = targetFrom(validatedData);
-    if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
+    if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
       return NextResponse.json({ error: 'Unknown game', code: ERROR_KEYS.VALIDATION }, { status: 400 });
     }
 

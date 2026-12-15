@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isRemovedGame } from '@/src/data/playcombo';
-import { getAnyPlayComboGame, getPlayComboGame, playComboGames } from '@/src/data/playcombo-games';
+import { findAnyGame, findGame, playableGames } from '@/src/lib/catalog/studio';
 import { hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
@@ -21,7 +21,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id } = await params;
-    const game = getPlayComboGame(id);
+    const game = await findGame(id);
     if (!game) return { title: 'Game9K — Instant-play arcade', robots: { index: false } };
     return {
         title: `${game.title} — Game9K`,
@@ -31,14 +31,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PlayGamePage({ params }: PageProps) {
     const { id } = await params;
-    const listed = getPlayComboGame(id);
-    const blocked = await hiddenSlugs();
-    const game = listed ?? getAnyPlayComboGame(id);
+    const [listed, blocked, catalogue] = await Promise.all([findGame(id), hiddenSlugs(), playableGames()]);
+    const game = listed ?? (await findAnyGame(id));
     if (!game) notFound();
 
     // A2: a game off the shelf (a removed card or gambling game, or hidden by an admin).
     if (!listed || blocked.includes(id)) {
-        const others = playComboGames.filter((g) => g.id !== id && !blocked.includes(g.id));
+        const others = catalogue.filter((g) => g.id !== id && !blocked.includes(g.id));
         const at = others.length ? hashIndex(id, others.length) : 0;
         const picks = [0, 1, 2].map((i) => others[(at + i * 7) % others.length]).filter(Boolean);
         return <HiddenGame removed={isRemovedGame(game)} suggestions={picks.map((g) => ({ id: g.id, title: g.title, image: g.image }))} />;
@@ -47,8 +46,8 @@ export default async function PlayGamePage({ params }: PageProps) {
     // A3/F4 slow-load hint: three other games of the same kind, the fastest
     // loading first (T of Q), computed here so the client bundle does not carry
     // the whole catalogue.
-    const sameKind = playComboGames.filter((g) => g.id !== game.id && g.category === game.category && !blocked.includes(g.id));
-    const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...playComboGames.filter((g) => g.id !== game.id && g.category !== game.category && !blocked.includes(g.id))];
+    const sameKind = catalogue.filter((g) => g.id !== game.id && g.category === game.category && !blocked.includes(g.id));
+    const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...catalogue.filter((g) => g.id !== game.id && g.category !== game.category && !blocked.includes(g.id))];
     const suggestions = pickLighter(pool, await loadSpeed(), hashIndex(game.id, Math.max(pool.length, 1)), 3)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));
 
