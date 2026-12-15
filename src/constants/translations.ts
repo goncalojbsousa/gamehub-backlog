@@ -1278,7 +1278,7 @@ const vi = {
     "search.plan.stage3":
         "Chặng 3 — Thực hành & Gắn kết",
     "search.plan.stage3Desc":
-        "5 phút · nhiệm vụ ấm áp, khép lại bằng Thẻ Highlight cho cả nhà",
+        "5 phút · nhiệm vụ nhẹ nhàng, khép lại bằng Thẻ Highlight để chia sẻ",
     "search.plan.stageMinutes":
         "{minutes} phút",
     "search.plan.start":
@@ -1288,9 +1288,9 @@ const vi = {
     "search.plan.copied":
         "Đã sao chép đường dẫn!",
     "search.plan.familyTipTitle":
-        "Gợi ý bàn ăn:",
+        "Ngẫm lại:",
     "search.plan.familyTip":
-        "Hỏi con: hôm nay con đã kiên nhẫn với thử thách nào trong game?",
+        "Hôm nay thử thách nào trong game khiến bạn phải kiên nhẫn nhất?",
     "search.plan.empty":
         "Chưa đủ dữ liệu để dựng lộ trình — thử mô tả mục tiêu cụ thể hơn nhé.",
     "search.plan.badge":
@@ -1316,11 +1316,11 @@ const vi = {
     "search.plan.actionTitle":
         "Sống ngoài đời thực:",
     "search.plan.sendParents":
-        "Gửi cho bố mẹ",
+        "Gửi cho bạn bè",
     "search.plan.backToPlan":
         "Về lộ trình",
     "search.plan.sharedLabel":
-        "Người thân đã chia sẻ lộ trình này:",
+        "Một người bạn đã chia sẻ lộ trình này:",
     "search.plan.retrySearch":
         "Thử mô tả lại",
     "play.planBar.stage":
@@ -1370,7 +1370,7 @@ const vi = {
     "passport.badge6Name":
         "Truyền tin",
     "passport.badge6Desc":
-        "Gửi 10 lộ trình cho gia đình",
+        "Chia sẻ 10 lộ trình với bạn bè",
     "nav.playground":
         "Sân chơi",
     "playground.title":
@@ -3709,7 +3709,7 @@ const en: Catalogue = {
     "search.plan.stage3":
         "Stage 3 — Practice & Connection",
     "search.plan.stage3Desc":
-        "5 min · a warm task, closing with a Highlight card for the family",
+        "5 min · a gentle mission, wrapped up with a shareable Highlight Card",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -3719,9 +3719,9 @@ const en: Catalogue = {
     "search.plan.copied":
         "Link copied!",
     "search.plan.familyTipTitle":
-        "Table tip:",
+        "Reflect:",
     "search.plan.familyTip":
-        "Ask your child which challenge they stayed patient with in the game today.",
+        "Which challenge in today's games took the most patience?",
     "search.plan.empty":
         "Not enough signal to build a plan yet — try describing your goal more specifically.",
     "search.plan.badge":
@@ -3747,11 +3747,11 @@ const en: Catalogue = {
     "search.plan.actionTitle":
         "Live it out:",
     "search.plan.sendParents":
-        "Send to parents",
+        "Send to a friend",
     "search.plan.backToPlan":
         "Back to plan",
     "search.plan.sharedLabel":
-        "A family member shared this plan with you:",
+        "A friend shared this plan with you:",
     "search.plan.retrySearch":
         "Try describing again",
     "play.planBar.stage":
@@ -3801,7 +3801,7 @@ const en: Catalogue = {
     "passport.badge6Name":
         "Messenger",
     "passport.badge6Desc":
-        "Send 10 journeys to family",
+        "Share 10 plans with friends",
     "nav.playground":
         "Playground",
     "playground.title":
@@ -6140,7 +6140,7 @@ const zh: Catalogue = {
     "search.plan.stage3":
         "第 3 站 — 实践与连接",
     "search.plan.stage3Desc":
-        "5 分钟 · 温暖的小任务，以全家共享的 Highlight 卡收尾",
+        "5 分钟 · 轻松任务，以可分享的高光卡收尾",
     "search.plan.stageMinutes":
         "{minutes} 分钟",
     "search.plan.start":
@@ -6150,9 +6150,9 @@ const zh: Catalogue = {
     "search.plan.copied":
         "链接已复制！",
     "search.plan.familyTipTitle":
-        "餐桌提示：",
+        "回想一下：",
     "search.plan.familyTip":
-        "问问孩子今天在游戏中对哪个挑战保持了耐心。",
+        "今天游戏里哪个挑战最考验你的耐心？",
     "search.plan.empty":
         "信号不足，暂时无法生成计划 — 请更具体地描述你的目标。",
     "search.plan.badge":
@@ -6178,11 +6178,11 @@ const zh: Catalogue = {
     "search.plan.actionTitle":
         "在生活中实践：",
     "search.plan.sendParents":
-        "发给爸妈",
+        "发给朋友",
     "search.plan.backToPlan":
         "返回计划",
     "search.plan.sharedLabel":
-        "家人与你分享了这个计划：",
+        "一位朋友与你分享了这个路线：",
     "search.plan.retrySearch":
         "重新描述",
     "play.planBar.stage":
@@ -6232,7 +6232,7 @@ const zh: Catalogue = {
     "passport.badge6Name":
         "传信人",
     "passport.badge6Desc":
-        "向家人发送 10 段旅程",
+        "与朋友分享 10 条路线",
     "nav.playground":
         "游乐场",
     "playground.title":
@@ -8571,7 +8571,7 @@ const es: Catalogue = {
     "search.plan.stage3":
         "Etapa 3 — Práctica y conexión",
     "search.plan.stage3Desc":
-        "5 min · una tarea cálida, cerrando con una tarjeta Highlight para la familia",
+        "5 min · una misión tranquila que termina con una Tarjeta Destacada para compartir",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -8581,9 +8581,9 @@ const es: Catalogue = {
     "search.plan.copied":
         "¡Enlace copiado!",
     "search.plan.familyTipTitle":
-        "Consejo de mesa:",
+        "Para pensar:",
     "search.plan.familyTip":
-        "Pregunta a tu hijo con qué reto mantuvo la paciencia hoy en el juego.",
+        "¿Qué desafío de hoy te exigió más paciencia?",
     "search.plan.empty":
         "Aún no hay suficiente señal para crear un plan — describe tu objetivo con más detalle.",
     "search.plan.badge":
@@ -8609,11 +8609,11 @@ const es: Catalogue = {
     "search.plan.actionTitle":
         "Ponlo en práctica:",
     "search.plan.sendParents":
-        "Enviar a papá y mamá",
+        "Enviar a un amigo",
     "search.plan.backToPlan":
         "Volver al plan",
     "search.plan.sharedLabel":
-        "Un familiar compartió este plan contigo:",
+        "Un amigo compartió este plan contigo:",
     "search.plan.retrySearch":
         "Intentar describir de nuevo",
     "play.planBar.stage":
@@ -8663,7 +8663,7 @@ const es: Catalogue = {
     "passport.badge6Name":
         "Mensajero",
     "passport.badge6Desc":
-        "Envía 10 recorridos a la familia",
+        "Comparte 10 planes con amigos",
     "nav.playground":
         "Patio",
     "playground.title":
@@ -11002,7 +11002,7 @@ const hi: Catalogue = {
     "search.plan.stage3":
         "चरण 3 — अभ्यास और जुड़ाव",
     "search.plan.stage3Desc":
-        "5 मिनट · गर्मजोशी भरा काम, परिवार के लिए हाइलाइट कार्ड के साथ समापन",
+        "5 मिनट · हल्का मिशन, साझा करने लायक हाइलाइट कार्ड के साथ समापन",
     "search.plan.stageMinutes":
         "{minutes} मिनट",
     "search.plan.start":
@@ -11012,9 +11012,9 @@ const hi: Catalogue = {
     "search.plan.copied":
         "लिंक कॉपी हो गया!",
     "search.plan.familyTipTitle":
-        "डाइनिंग टिप:",
+        "सोचिए:",
     "search.plan.familyTip":
-        "बच्चे से पूछें कि आज खेल में किस चुनौती में उसने धैर्य बनाए रखा।",
+        "आज के खेल में किस चुनौती ने सबसे ज़्यादा धैर्य माँगा?",
     "search.plan.empty":
         "अभी प्लान बनाने के लिए पर्याप्त संकेत नहीं — अपना लक्ष्य और विस्तार से बताएं।",
     "search.plan.badge":
@@ -11040,11 +11040,11 @@ const hi: Catalogue = {
     "search.plan.actionTitle":
         "ज़िंदगी में उतारें:",
     "search.plan.sendParents":
-        "माता-पिता को भेजें",
+        "दोस्त को भेजें",
     "search.plan.backToPlan":
         "प्लान पर लौटें",
     "search.plan.sharedLabel":
-        "परिवार के किसी सदस्य ने यह प्लान साझा किया:",
+        "एक दोस्त ने यह प्लान आपके साथ साझा किया:",
     "search.plan.retrySearch":
         "फिर से वर्णन करें",
     "play.planBar.stage":
@@ -11094,7 +11094,7 @@ const hi: Catalogue = {
     "passport.badge6Name":
         "संदेशवाहक",
     "passport.badge6Desc":
-        "परिवार को 10 यात्राएँ भेजें",
+        "दोस्तों के साथ 10 प्लान साझा करें",
     "nav.playground":
         "प्लेग्राउंड",
     "playground.title":
@@ -13433,7 +13433,7 @@ const ar: Catalogue = {
     "search.plan.stage3":
         "المرحلة 3 — التطبيق والتواصل",
     "search.plan.stage3Desc":
-        "5 دقائق · مهمة دافئة تنتهي ببطاقة Highlight للعائلة",
+        "5 دقائق · مهمة خفيفة تنتهي ببطاقة لقطات قابلة للمشاركة",
     "search.plan.stageMinutes":
         "{minutes} دقائق",
     "search.plan.start":
@@ -13443,9 +13443,9 @@ const ar: Catalogue = {
     "search.plan.copied":
         "تم نسخ الرابط!",
     "search.plan.familyTipTitle":
-        "نصيحة المائدة:",
+        "تأمّل:",
     "search.plan.familyTip":
-        "اسأل طفلك أي تحدٍّ حافظ فيه على الصبر اليوم في اللعبة.",
+        "أي تحدٍّ في ألعاب اليوم تطلّب منك أكبر قدر من الصبر؟",
     "search.plan.empty":
         "لا توجد إشارة كافية لبناء خطة بعد — صف هدفك بوضوح أكبر.",
     "search.plan.badge":
@@ -13471,11 +13471,11 @@ const ar: Catalogue = {
     "search.plan.actionTitle":
         "طبّقه في الحياة:",
     "search.plan.sendParents":
-        "أرسل إلى الوالدين",
+        "أرسل إلى صديق",
     "search.plan.backToPlan":
         "العودة إلى الخطة",
     "search.plan.sharedLabel":
-        "شارك أحد أفراد العائلة هذه الخطة معك:",
+        "شاركك صديق هذه الخطة:",
     "search.plan.retrySearch":
         "حاول الوصف مجددًا",
     "play.planBar.stage":
@@ -13525,7 +13525,7 @@ const ar: Catalogue = {
     "passport.badge6Name":
         "الرسول",
     "passport.badge6Desc":
-        "أرسل 10 رحلات إلى العائلة",
+        "شارك 10 خطط مع الأصدقاء",
     "nav.playground":
         "ساحة اللعب",
     "playground.title":
@@ -15864,7 +15864,7 @@ const fr: Catalogue = {
     "search.plan.stage3":
         "Étape 3 — Pratique & lien",
     "search.plan.stage3Desc":
-        "5 min · une tâche chaleureuse, close par une carte Highlight pour la famille",
+        "5 min · une mission douce, conclue par une Carte Highlight à partager",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -15874,9 +15874,9 @@ const fr: Catalogue = {
     "search.plan.copied":
         "Lien copié !",
     "search.plan.familyTipTitle":
-        "Conseil de table :",
+        "À méditer :",
     "search.plan.familyTip":
-        "Demandez à votre enfant avec quel défi il est resté patient dans le jeu aujourd'hui.",
+        "Quel défi du jour vous a demandé le plus de patience ?",
     "search.plan.empty":
         "Pas encore assez de signal pour bâtir un plan — décrivez votre objectif plus précisément.",
     "search.plan.badge":
@@ -15902,11 +15902,11 @@ const fr: Catalogue = {
     "search.plan.actionTitle":
         "À vivre au quotidien :",
     "search.plan.sendParents":
-        "Envoyer aux parents",
+        "Envoyer à un ami",
     "search.plan.backToPlan":
         "Retour au plan",
     "search.plan.sharedLabel":
-        "Un membre de la famille a partagé ce plan avec vous :",
+        "Un ami vous a partagé ce parcours :",
     "search.plan.retrySearch":
         "Réessayer de décrire",
     "play.planBar.stage":
@@ -15956,7 +15956,7 @@ const fr: Catalogue = {
     "passport.badge6Name":
         "Messager",
     "passport.badge6Desc":
-        "Envoyer 10 parcours à la famille",
+        "Partagez 10 parcours avec des amis",
     "nav.playground":
         "Aire de jeu",
     "playground.title":
@@ -18295,7 +18295,7 @@ const pt: Catalogue = {
     "search.plan.stage3":
         "Etapa 3 — Prática e conexão",
     "search.plan.stage3Desc":
-        "5 min · uma tarefa acolhedora, fechando com um cartão Highlight para a família",
+        "5 min · uma missão leve, encerrada com um Cartão de Destaque para compartilhar",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -18305,9 +18305,9 @@ const pt: Catalogue = {
     "search.plan.copied":
         "Link copiado!",
     "search.plan.familyTipTitle":
-        "Dica de mesa:",
+        "Para refletir:",
     "search.plan.familyTip":
-        "Pergunte ao seu filho com qual desafio ele manteve a paciência hoje no jogo.",
+        "Qual desafio de hoje exigiu mais paciência?",
     "search.plan.empty":
         "Ainda não há sinal suficiente para montar um plano — descreva seu objetivo com mais detalhe.",
     "search.plan.badge":
@@ -18333,11 +18333,11 @@ const pt: Catalogue = {
     "search.plan.actionTitle":
         "Viva na prática:",
     "search.plan.sendParents":
-        "Enviar para os pais",
+        "Enviar para um amigo",
     "search.plan.backToPlan":
         "Voltar ao plano",
     "search.plan.sharedLabel":
-        "Um familiar compartilhou este plano com você:",
+        "Um amigo compartilhou este plano com você:",
     "search.plan.retrySearch":
         "Tentar descrever de novo",
     "play.planBar.stage":
@@ -18387,7 +18387,7 @@ const pt: Catalogue = {
     "passport.badge6Name":
         "Mensageiro",
     "passport.badge6Desc":
-        "Enviar 10 jornadas para a família",
+        "Compartilhe 10 planos com amigos",
     "nav.playground":
         "Pátio",
     "playground.title":
@@ -20726,7 +20726,7 @@ const ru: Catalogue = {
     "search.plan.stage3":
         "Этап 3 — Практика и связь",
     "search.plan.stage3Desc":
-        "5 мин · тёплое задание, завершение — карточка Highlight для семьи",
+        "5 мин · лёгкое задание и карточка-хайлайт, которой можно поделиться",
     "search.plan.stageMinutes":
         "{minutes} мин",
     "search.plan.start":
@@ -20736,9 +20736,9 @@ const ru: Catalogue = {
     "search.plan.copied":
         "Ссылка скопирована!",
     "search.plan.familyTipTitle":
-        "Совет за столом:",
+        "Подумайте:",
     "search.plan.familyTip":
-        "Спросите ребёнка, с каким вызовом он сегодня сохранял терпение в игре.",
+        "Какое испытание сегодня потребовало больше всего терпения?",
     "search.plan.empty":
         "Пока недостаточно данных для плана — опишите цель подробнее.",
     "search.plan.badge":
@@ -20764,11 +20764,11 @@ const ru: Catalogue = {
     "search.plan.actionTitle":
         "Примени в жизни:",
     "search.plan.sendParents":
-        "Отправить родителям",
+        "Отправить другу",
     "search.plan.backToPlan":
         "К плану",
     "search.plan.sharedLabel":
-        "Родственник поделился этим планом с вами:",
+        "Друг поделился с вами этим планом:",
     "search.plan.retrySearch":
         "Описать заново",
     "play.planBar.stage":
@@ -20818,7 +20818,7 @@ const ru: Catalogue = {
     "passport.badge6Name":
         "Вестник",
     "passport.badge6Desc":
-        "Отправить 10 путешествий семье",
+        "Поделитесь 10 планами с друзьями",
     "nav.playground":
         "Площадка",
     "playground.title":
@@ -23157,7 +23157,7 @@ const ja: Catalogue = {
     "search.plan.stage3":
         "ステージ3 — 実践とつながり",
     "search.plan.stage3Desc":
-        "5分 · あたたかい課題で、家族のハイライトカード締めくくり",
+        "5分 · 軽いミッション、シェアできるハイライトカードで締めくくり",
     "search.plan.stageMinutes":
         "{minutes}分",
     "search.plan.start":
@@ -23167,9 +23167,9 @@ const ja: Catalogue = {
     "search.plan.copied":
         "リンクをコピーしました！",
     "search.plan.familyTipTitle":
-        "食卓のヒント:",
+        "振り返り：",
     "search.plan.familyTip":
-        "今日どの課題に耐えたか、子さんに聞いてみてください。",
+        "今日のゲームで一番根気が必要だったチャレンジは？",
     "search.plan.empty":
         "まだプランを組める材料が不足 — 目標をもう少し具体的に。",
     "search.plan.badge":
@@ -23195,11 +23195,11 @@ const ja: Catalogue = {
     "search.plan.actionTitle":
         "暮らしの中で実践：",
     "search.plan.sendParents":
-        "保護者に送る",
+        "友だちに送る",
     "search.plan.backToPlan":
         "プランに戻る",
     "search.plan.sharedLabel":
-        "家族があなたにこのプランを共有しました：",
+        "友だちがこのプランをシェアしました：",
     "search.plan.retrySearch":
         "もう一度記述する",
     "play.planBar.stage":
@@ -23249,7 +23249,7 @@ const ja: Catalogue = {
     "passport.badge6Name":
         "伝令",
     "passport.badge6Desc":
-        "家族に旅を 10 本送る",
+        "10個のプランを友だちとシェア",
     "nav.playground":
         "プレイグラウンド",
     "playground.title":
@@ -25588,7 +25588,7 @@ const ko: Catalogue = {
     "search.plan.stage3":
         "스테이지 3 — 실천과 유대",
     "search.plan.stage3Desc":
-        "5분 · 따뜻한 미션을 가족 하이라이트 카드로 마무리",
+        "5분 · 가벼운 미션, 공유할 수 있는 하이라이트 카드로 마무리",
     "search.plan.stageMinutes":
         "{minutes}분",
     "search.plan.start":
@@ -25598,9 +25598,9 @@ const ko: Catalogue = {
     "search.plan.copied":
         "링크가 복사됐어요!",
     "search.plan.familyTipTitle":
-        "식탁 팁:",
+        "돌아보기:",
     "search.plan.familyTip":
-        "오늘 게임에서 어떤 도전에 끈기를냈는지 물어보세요.",
+        "오늘 게임에서 가장 인내심이 필요했던 도전은 무엇이었나요?",
     "search.plan.empty":
         "플랜을 만들 신호가 부족해요 — 목표를 더 구체적으로 적어주세요.",
     "search.plan.badge":
@@ -25626,11 +25626,11 @@ const ko: Catalogue = {
     "search.plan.actionTitle":
         "생활 속에서 실천:",
     "search.plan.sendParents":
-        "부모님께 보내기",
+        "친구에게 보내기",
     "search.plan.backToPlan":
         "플랜으로 돌아가기",
     "search.plan.sharedLabel":
-        "가족이 이 플랜을 공유했어요:",
+        "친구가 이 플랜을 공유했어요:",
     "search.plan.retrySearch":
         "다시 설명하기",
     "play.planBar.stage":
@@ -25680,7 +25680,7 @@ const ko: Catalogue = {
     "passport.badge6Name":
         "전령",
     "passport.badge6Desc":
-        "가족에게 여정 10개 보내기",
+        "친구와 플랜 10개 공유하기",
     "nav.playground":
         "플레이그라운드",
     "playground.title":
@@ -28019,7 +28019,7 @@ const it: Catalogue = {
     "search.plan.stage3":
         "Fase 3 — Pratica & connessione",
     "search.plan.stage3Desc":
-        "5 min · un’attività calda, chiusa con una card Highlight per la famiglia",
+        "5 min · una missione leggera che si chiude con una Scheda Highlight da condividere",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -28029,9 +28029,9 @@ const it: Catalogue = {
     "search.plan.copied":
         "Link copiato!",
     "search.plan.familyTipTitle":
-        "Consiglio a tavola:",
+        "Rifletti:",
     "search.plan.familyTip":
-        "Chiedi a tuo figlio con quale sfido ha mantenuto la pacienza oggi nel gioco.",
+        "Quale sfida di oggi ti ha richiesto più pazienza?",
     "search.plan.empty":
         "Segnali insufficienti per costruire un piano — descrivi l’obiettivo con più dettaglio.",
     "search.plan.badge":
@@ -28057,11 +28057,11 @@ const it: Catalogue = {
     "search.plan.actionTitle":
         "Vivila nella vita:",
     "search.plan.sendParents":
-        "Invia ai genitori",
+        "Invia a un amico",
     "search.plan.backToPlan":
         "Torna al piano",
     "search.plan.sharedLabel":
-        "Un familiare ha condiviso questo piano con te:",
+        "Un amico ha condiviso con te questo percorso:",
     "search.plan.retrySearch":
         "Riprova a descrivere",
     "play.planBar.stage":
@@ -28111,7 +28111,7 @@ const it: Catalogue = {
     "passport.badge6Name":
         "Messaggero",
     "passport.badge6Desc":
-        "Invia 10 viaggi in famiglia",
+        "Condividi 10 percorsi con gli amici",
     "nav.playground":
         "Area di gioco",
     "playground.title":
