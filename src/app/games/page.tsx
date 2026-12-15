@@ -7,8 +7,13 @@ import { playComboGames } from '@/src/data/playcombo-games';
 import { paginate } from '@/src/lib/paginate';
 import { GamesView } from './games-view';
 
-/** Games per page — 36 keeps a 76-game category at 3 pages and fills a phone grid. */
-export const GAMES_PER_PAGE = 36;
+/**
+ * Games per page — 36 keeps a 76-game category at 3 pages and fills a
+ * phone grid. Deliberately NOT exported: Next.js page files reject any
+ * named export besides the known route fields (build error: "GAMES_PER_PAGE
+ * is not a valid Page export field").
+ */
+const GAMES_PER_PAGE = 36;
 
 type Search = { category?: string; page?: string };
 
