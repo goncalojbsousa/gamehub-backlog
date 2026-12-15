@@ -2041,6 +2041,14 @@ const vi = {
         "Hết hạn",
     "mych.notPlayed":
         "Chưa chơi",
+    "signIn.zalo":
+        "Đăng nhập bằng Zalo",
+    "signIn.tagline":
+        "Giữ kỷ lục và chuỗi ngày của bạn trên mọi máy",
+    "signIn.otherWays":
+        "Cách khác",
+    "signIn.guestNote":
+        "Tiến trình bạn đã chơi trên máy này sẽ được chuyển vào tài khoản.",
 };
 
 const en: Catalogue = {
@@ -4022,6 +4030,14 @@ const en: Catalogue = {
         "Expired",
     "mych.notPlayed":
         "Not played yet",
+    "signIn.zalo":
+        "Sign in with Zalo",
+    "signIn.tagline":
+        "Keep your records and streak on every device",
+    "signIn.otherWays":
+        "Other ways",
+    "signIn.guestNote":
+        "What you've played on this device moves into your account.",
 };
 
 const zh: Catalogue = {
@@ -6003,6 +6019,14 @@ const zh: Catalogue = {
         "已过期",
     "mych.notPlayed":
         "尚未游玩",
+    "signIn.zalo":
+        "使用 Zalo 登录",
+    "signIn.tagline":
+        "在所有设备上保留你的纪录和连续天数",
+    "signIn.otherWays":
+        "其他方式",
+    "signIn.guestNote":
+        "你在此设备上的进度会转入你的账户。",
 };
 
 const es: Catalogue = {
@@ -7984,6 +8008,14 @@ const es: Catalogue = {
         "Caducado",
     "mych.notPlayed":
         "Sin jugar",
+    "signIn.zalo":
+        "Iniciar sesión con Zalo",
+    "signIn.tagline":
+        "Conserva tus récords y tu racha en todos tus dispositivos",
+    "signIn.otherWays":
+        "Otras opciones",
+    "signIn.guestNote":
+        "Lo que has jugado en este dispositivo pasará a tu cuenta.",
 };
 
 const hi: Catalogue = {
@@ -9965,6 +9997,14 @@ const hi: Catalogue = {
         "समाप्त",
     "mych.notPlayed":
         "अभी नहीं खेला",
+    "signIn.zalo":
+        "Zalo से साइन इन करें",
+    "signIn.tagline":
+        "अपने रिकॉर्ड और स्ट्रीक हर डिवाइस पर रखें",
+    "signIn.otherWays":
+        "अन्य तरीके",
+    "signIn.guestNote":
+        "इस डिवाइस पर आपकी प्रगति आपके खाते में चली जाएगी।",
 };
 
 const ar: Catalogue = {
@@ -11946,6 +11986,14 @@ const ar: Catalogue = {
         "منتهٍ",
     "mych.notPlayed":
         "لم تُلعب بعد",
+    "signIn.zalo":
+        "تسجيل الدخول عبر Zalo",
+    "signIn.tagline":
+        "احتفظ بأرقامك القياسية وسلسلة أيامك على كل جهاز",
+    "signIn.otherWays":
+        "طرق أخرى",
+    "signIn.guestNote":
+        "ستنتقل ما لعبته على هذا الجهاز إلى حسابك.",
 };
 
 const fr: Catalogue = {
@@ -13927,6 +13975,14 @@ const fr: Catalogue = {
         "Expiré",
     "mych.notPlayed":
         "Pas encore joué",
+    "signIn.zalo":
+        "Se connecter avec Zalo",
+    "signIn.tagline":
+        "Gardez vos records et votre série sur tous vos appareils",
+    "signIn.otherWays":
+        "Autres options",
+    "signIn.guestNote":
+        "Votre progression sur cet appareil sera transférée sur votre compte.",
 };
 
 const pt: Catalogue = {
@@ -15908,6 +15964,14 @@ const pt: Catalogue = {
         "Expirado",
     "mych.notPlayed":
         "Ainda não jogado",
+    "signIn.zalo":
+        "Entrar com Zalo",
+    "signIn.tagline":
+        "Mantenha seus recordes e sua sequência em todos os aparelhos",
+    "signIn.otherWays":
+        "Outras opções",
+    "signIn.guestNote":
+        "O que você jogou neste aparelho vai para a sua conta.",
 };
 
 const ru: Catalogue = {
@@ -17889,6 +17953,14 @@ const ru: Catalogue = {
         "Истёк",
     "mych.notPlayed":
         "Ещё не сыграно",
+    "signIn.zalo":
+        "Войти через Zalo",
+    "signIn.tagline":
+        "Сохраняйте рекорды и серию дней на всех устройствах",
+    "signIn.otherWays":
+        "Другие способы",
+    "signIn.guestNote":
+        "Прогресс на этом устройстве перейдёт в ваш аккаунт.",
 };
 
 const ja: Catalogue = {
@@ -19870,6 +19942,14 @@ const ja: Catalogue = {
         "期限切れ",
     "mych.notPlayed":
         "未プレイ",
+    "signIn.zalo":
+        "Zaloでログイン",
+    "signIn.tagline":
+        "記録と連続日数をすべての端末で引き継ごう",
+    "signIn.otherWays":
+        "その他の方法",
+    "signIn.guestNote":
+        "この端末での進行状況はアカウントに引き継がれます。",
 };
 
 const ko: Catalogue = {
@@ -21851,6 +21931,14 @@ const ko: Catalogue = {
         "만료",
     "mych.notPlayed":
         "아직 안 함",
+    "signIn.zalo":
+        "Zalo로 로그인",
+    "signIn.tagline":
+        "모든 기기에서 기록과 연속 기록을 유지하세요",
+    "signIn.otherWays":
+        "다른 방법",
+    "signIn.guestNote":
+        "이 기기에서 플레이한 기록이 계정으로 옮겨집니다.",
 };
 
 const it: Catalogue = {
@@ -23832,6 +23920,14 @@ const it: Catalogue = {
         "Scaduta",
     "mych.notPlayed":
         "Non ancora giocata",
+    "signIn.zalo":
+        "Accedi con Zalo",
+    "signIn.tagline":
+        "Conserva record e serie su ogni dispositivo",
+    "signIn.otherWays":
+        "Altri metodi",
+    "signIn.guestNote":
+        "I progressi su questo dispositivo passeranno al tuo account.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

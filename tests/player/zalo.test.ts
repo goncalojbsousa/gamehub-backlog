@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { zaloFetch, ZALO_TOKEN_URL, ZALO_PROFILE_URL } from '../../src/lib/auth/zaloProvider';
+
+type Call = { url: string; init?: RequestInit };
+
+function fake(reply: unknown, status = 200) {
+    const calls: Call[] = [];
+    const impl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        calls.push({ url: String(input), init });
+        return new Response(JSON.stringify(reply), { status, headers: { 'Content-Type': 'application/json' } });
+    }) as typeof fetch;
+    return { calls, impl };
+}
+
+test('token request is rewritten to Zalo form with secret_key header', async () => {
+    const { calls, impl } = fake({ access_token: 'AT', refresh_token: 'RT', expires_in: '3600' });
+    const f = zaloFetch('app1', 's3cret', impl);
+    const res = await f(ZALO_TOKEN_URL, {
+        method: 'POST',
+        body: new URLSearchParams({ code: 'C', grant_type: 'authorization_code', code_verifier: 'V', client_id: 'app1', client_secret: 's3cret' }).toString(),
+    });
+    const sent = calls[0];
+    const body = new URLSearchParams(sent.init?.body as URLSearchParams);
+    assert.equal(body.get('app_id'), 'app1');
+    assert.equal(body.get('code'), 'C');
+    assert.equal(body.get('code_verifier'), 'V');
+    assert.equal(body.get('client_secret'), null, 'the secret never goes in the body');
+    assert.equal((sent.init?.headers as Record<string, string>).secret_key, 's3cret');
+    const json = await res.json();
+    assert.deepEqual(json, { access_token: 'AT', refresh_token: 'RT', expires_in: 3600, token_type: 'bearer' });
+});
+
+test('Zalo error answered with HTTP 200 becomes an OAuth error', async () => {
+    const { impl } = fake({ error: -14014, error_name: 'Invalid code' });
+    const res = await zaloFetch('a', 'b', impl)(ZALO_TOKEN_URL, { method: 'POST', body: 'code=x' });
+    assert.equal(res.status, 400);
+    assert.equal((await res.json()).error, 'invalid_grant');
+});
+
+test('profile request sends the token in the access_token header', async () => {
+    const { calls, impl } = fake({ id: '123', name: 'An', picture: { data: { url: 'https://p/x.jpg' } } });
+    const res = await zaloFetch('a', 'b', impl)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+    assert.equal((calls[0].init?.headers as Record<string, string>).access_token, 'AT');
+    assert.equal((await res.json()).id, '123');
+});
+
+test('profile error (error != 0) is rejected', async () => {
+    const { impl } = fake({ error: 452, message: 'expired' });
+    const res = await zaloFetch('a', 'b', impl)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+    assert.equal(res.status, 401);
+});

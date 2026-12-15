@@ -3,6 +3,7 @@ import Google from "next-auth/providers/google";
 import Nodemailer from "next-auth/providers/nodemailer";
 import Discord from "next-auth/providers/discord";
 import SteamProvider from "authjs-steam-provider";
+import Zalo from "@/src/lib/auth/zaloProvider";
 import { clearStaleTokens } from "@/src/lib/auth/clearStaleTokenServerAction";
 import { setName } from "@/src/lib/auth/setNameServerAction";
 import { PrismaAdapter } from "@auth/prisma-adapter"
@@ -53,6 +54,13 @@ const isSteamWebApiKey = (value: string | undefined): value is string =>
  */
 const buildProviders = (req: Request | undefined) => {
     const providers = []
+
+    // D1: Zalo first — most Vietnamese players have it, and it asks for no email.
+    if (isConfigured(process.env.AUTH_ZALO_ID) && isConfigured(process.env.AUTH_ZALO_SECRET)) {
+        providers.push(Zalo({ clientId: process.env.AUTH_ZALO_ID, clientSecret: process.env.AUTH_ZALO_SECRET }))
+    } else {
+        console.warn('[Auth] Zalo sign-in disabled: AUTH_ZALO_ID / AUTH_ZALO_SECRET not configured (developers.zalo.me).')
+    }
 
     const steamSecret = process.env.NEXTAUTH_STEAM_SECRET
     if (isSteamWebApiKey(steamSecret)) {
