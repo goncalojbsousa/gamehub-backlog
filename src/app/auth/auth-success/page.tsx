@@ -35,7 +35,7 @@ const AuthSuccessPage: React.FC = () => {
             {t('auth.successBackPrefix')}
 
             <Link
-              href="/api/auth/signin"
+              href="/"
               style={{ cursor: "pointer", textDecoration: "underline" }}
             >
               {t('auth.clickHere')}

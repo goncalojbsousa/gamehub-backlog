@@ -1430,11 +1430,11 @@ const vi = {
     "auth.errorTitle":
         "Rất tiếc, đã có lỗi xảy ra.",
     "auth.errorBackPrefix":
-        "Để quay lại trang đăng nhập, ",
+        "Để thử đăng nhập lại, ",
     "auth.successTitle":
-        "Thành công! Vui lòng kiểm tra hộp thư để lấy liên kết đăng nhập.",
+        "Đăng nhập thành công!",
     "auth.successBackPrefix":
-        "Không nhận được email? Để quay lại trang đăng nhập và thử lại, ",
+        "Kỷ lục và chuỗi ngày của bạn giờ đã được giữ trên mọi máy. Để về trang chủ, ",
     "auth.clickHere":
         "nhấn vào đây",
     "modal.selectStatus":
@@ -3877,11 +3877,11 @@ const en: Catalogue = {
     "auth.errorTitle":
         "Oops, something went wrong.",
     "auth.errorBackPrefix":
-        "To go back to the sign in page, ",
+        "To try signing in again, ",
     "auth.successTitle":
-        "Success! Please check your email inbox for sign in link.",
+        "You're signed in!",
     "auth.successBackPrefix":
-        "Didn't receive an email? To go back to the sign-in page and try again, ",
+        "Your records and streak are now kept on every device. To go to the home page, ",
     "auth.clickHere":
         "click here",
     "modal.selectStatus":
@@ -6324,11 +6324,11 @@ const zh: Catalogue = {
     "auth.errorTitle":
         "抱歉，出了点问题。",
     "auth.errorBackPrefix":
-        "要返回登录页面，",
+        "要重新登录，",
     "auth.successTitle":
-        "成功！请查收邮箱中的登录链接。",
+        "登录成功！",
     "auth.successBackPrefix":
-        "没有收到邮件？要返回登录页面重试，",
+        "你的纪录和连续天数现在会在所有设备上保留。返回首页，",
     "auth.clickHere":
         "请点击此处",
     "modal.selectStatus":
@@ -8771,11 +8771,11 @@ const es: Catalogue = {
     "auth.errorTitle":
         "Vaya, algo salió mal.",
     "auth.errorBackPrefix":
-        "Para volver a la página de inicio de sesión, ",
+        "Para intentar iniciar sesión de nuevo, ",
     "auth.successTitle":
-        "¡Listo! Revisa tu correo para encontrar el enlace de inicio de sesión.",
+        "¡Has iniciado sesión!",
     "auth.successBackPrefix":
-        "¿No recibiste el correo? Para volver a la página de inicio de sesión e intentarlo otra vez, ",
+        "Tus récords y tu racha ahora se guardan en todos tus dispositivos. Para ir al inicio, ",
     "auth.clickHere":
         "haz clic aquí",
     "modal.selectStatus":
@@ -11218,11 +11218,11 @@ const hi: Catalogue = {
     "auth.errorTitle":
         "क्षमा करें, कुछ गड़बड़ हो गई।",
     "auth.errorBackPrefix":
-        "साइन इन पेज पर वापस जाने के लिए, ",
+        "फिर से साइन इन करने के लिए, ",
     "auth.successTitle":
-        "सफल! साइन इन लिंक के लिए कृपया अपना ईमेल इनबॉक्स जाँचें।",
+        "आप साइन इन हो गए!",
     "auth.successBackPrefix":
-        "ईमेल नहीं मिला? साइन इन पेज पर वापस जाकर फिर से प्रयास करने के लिए, ",
+        "आपके रिकॉर्ड और स्ट्रीक अब हर डिवाइस पर सुरक्षित हैं। होम पेज पर जाने के लिए, ",
     "auth.clickHere":
         "यहाँ क्लिक करें",
     "modal.selectStatus":
@@ -13665,11 +13665,11 @@ const ar: Catalogue = {
     "auth.errorTitle":
         "عذرًا، حدث خطأ ما.",
     "auth.errorBackPrefix":
-        "للعودة إلى صفحة تسجيل الدخول، ",
+        "لمحاولة تسجيل الدخول مرة أخرى، ",
     "auth.successTitle":
-        "تم بنجاح! تحقق من بريدك الإلكتروني للحصول على رابط تسجيل الدخول.",
+        "تم تسجيل الدخول!",
     "auth.successBackPrefix":
-        "لم يصلك بريد؟ للعودة إلى صفحة تسجيل الدخول والمحاولة مرة أخرى، ",
+        "أصبحت أرقامك القياسية وسلسلة أيامك محفوظة على كل الأجهزة. للانتقال إلى الصفحة الرئيسية، ",
     "auth.clickHere":
         "انقر هنا",
     "modal.selectStatus":
@@ -16112,11 +16112,11 @@ const fr: Catalogue = {
     "auth.errorTitle":
         "Oups, une erreur est survenue.",
     "auth.errorBackPrefix":
-        "Pour revenir à la page de connexion, ",
+        "Pour réessayer de vous connecter, ",
     "auth.successTitle":
-        "Succès ! Vérifiez votre boîte mail pour trouver le lien de connexion.",
+        "Vous êtes connecté !",
     "auth.successBackPrefix":
-        "Pas d'e-mail reçu ? Pour revenir à la page de connexion et réessayer, ",
+        "Vos records et votre série sont désormais conservés sur tous vos appareils. Pour revenir à l'accueil, ",
     "auth.clickHere":
         "cliquez ici",
     "modal.selectStatus":
@@ -18559,11 +18559,11 @@ const pt: Catalogue = {
     "auth.errorTitle":
         "Opa, algo deu errado.",
     "auth.errorBackPrefix":
-        "Para voltar à página de login, ",
+        "Para tentar entrar de novo, ",
     "auth.successTitle":
-        "Sucesso! Verifique sua caixa de entrada para encontrar o link de acesso.",
+        "Você entrou!",
     "auth.successBackPrefix":
-        "Não recebeu o e-mail? Para voltar à página de login e tentar novamente, ",
+        "Seus recordes e sua sequência agora ficam salvos em todos os aparelhos. Para ir à página inicial, ",
     "auth.clickHere":
         "clique aqui",
     "modal.selectStatus":
@@ -21006,11 +21006,11 @@ const ru: Catalogue = {
     "auth.errorTitle":
         "Увы, что-то пошло не так.",
     "auth.errorBackPrefix":
-        "Чтобы вернуться на страницу входа, ",
+        "Чтобы снова попробовать войти, ",
     "auth.successTitle":
-        "Готово! Проверьте почту — там ссылка для входа.",
+        "Вы вошли!",
     "auth.successBackPrefix":
-        "Не получили письмо? Чтобы вернуться на страницу входа и попробовать снова, ",
+        "Ваши рекорды и серия дней теперь сохраняются на всех устройствах. Чтобы перейти на главную, ",
     "auth.clickHere":
         "нажмите здесь",
     "modal.selectStatus":
@@ -23453,11 +23453,11 @@ const ja: Catalogue = {
     "auth.errorTitle":
         "問題が発生しました。",
     "auth.errorBackPrefix":
-        "サインインページに戻るには、",
+        "もう一度ログインするには、",
     "auth.successTitle":
-        "成功しました！サインイン用リンクをご確認ください。",
+        "ログインしました！",
     "auth.successBackPrefix":
-        "メールが届かない場合、サインインページに戻ってやり直すには、",
+        "記録と連続日数はすべての端末で保持されます。ホームに戻るには、",
     "auth.clickHere":
         "こちらをクリック",
     "modal.selectStatus":
@@ -25900,11 +25900,11 @@ const ko: Catalogue = {
     "auth.errorTitle":
         "죄송합니다. 문제가 발생했습니다.",
     "auth.errorBackPrefix":
-        "로그인 페이지로 돌아가려면 ",
+        "다시 로그인하려면 ",
     "auth.successTitle":
-        "성공했습니다! 로그인 링크는 이메일에서 확인하세요.",
+        "로그인되었어요!",
     "auth.successBackPrefix":
-        "메일을 받지 못하셨나요? 로그인 페이지로 돌아가 다시 시도하려면 ",
+        "기록과 연속 일수가 이제 모든 기기에 저장돼요. 홈으로 가려면 ",
     "auth.clickHere":
         "여기를 클릭하세요",
     "modal.selectStatus":
@@ -28347,11 +28347,11 @@ const it: Catalogue = {
     "auth.errorTitle":
         "Ops, qualcosa è andato storto.",
     "auth.errorBackPrefix":
-        "Per tornare alla pagina di accesso, ",
+        "Per riprovare ad accedere, ",
     "auth.successTitle":
-        "Fatto! Controlla la posta per il link di accesso.",
+        "Accesso effettuato!",
     "auth.successBackPrefix":
-        "Non hai ricevuto l'email? Per tornare alla pagina di accesso e riprovare, ",
+        "I tuoi record e la tua serie ora restano su ogni dispositivo. Per tornare alla home, ",
     "auth.clickHere":
         "clicca qui",
     "modal.selectStatus":
