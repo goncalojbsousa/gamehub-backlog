@@ -2437,6 +2437,54 @@ const vi = {
         "Giáng Sinh 2026",
     "badge.christmas2026.desc":
         "Hoàn thành thử thách {target} ngày trong sự kiện Giáng Sinh 2026",
+    "adm.tabGrowth":
+        "Lan truyền",
+    "growth.weekly":
+        "Hệ số K theo tuần",
+    "growth.kTarget":
+        "Mục tiêu K giai đoạn 1: {low}–{high}",
+    "growth.week":
+        "Tuần",
+    "growth.active":
+        "Người chơi hoạt động",
+    "growth.shareClicks":
+        "Lượt chia sẻ",
+    "growth.invitesPerActive":
+        "Lời mời/người",
+    "growth.firstPlays":
+        "Người mới chơi từ link",
+    "growth.conversion":
+        "Chuyển đổi",
+    "growth.kStrict":
+        "K chặt",
+    "growth.channels":
+        "Phễu chia sẻ theo kênh (8 tuần)",
+    "growth.channel":
+        "Kênh",
+    "growth.links":
+        "Link tạo ra",
+    "growth.opens":
+        "Lượt mở link",
+    "growth.qualified":
+        "Quay lại ngày khác",
+    "growth.retention":
+        "Tỷ lệ quay lại D1 / D7 / D30",
+    "growth.retentionNote":
+        "Người chơi mới trong 90 ngày qua; số trong ngoặc là số người đã đủ ngày để tính.",
+    "growth.bySource":
+        "Theo nguồn",
+    "growth.byGame":
+        "Theo game chơi đầu tiên",
+    "growth.source.link":
+        "Từ link chia sẻ",
+    "growth.source.direct":
+        "Tự vào",
+    "growth.players":
+        "Người chơi",
+    "growth.empty":
+        "Chưa có dữ liệu.",
+    "growth.error":
+        "Chưa tải được số liệu lan truyền.",
 };
 
 const en: Catalogue = {
@@ -4814,6 +4862,54 @@ const en: Catalogue = {
         "Christmas 2026",
     "badge.christmas2026.desc":
         "Complete the challenge on {target} days of Christmas 2026",
+    "adm.tabGrowth":
+        "Growth",
+    "growth.weekly":
+        "Weekly K-factor",
+    "growth.kTarget":
+        "Phase 1 K target: {low}–{high}",
+    "growth.week":
+        "Week",
+    "growth.active":
+        "Active players",
+    "growth.shareClicks":
+        "Shares",
+    "growth.invitesPerActive":
+        "Invites per player",
+    "growth.firstPlays":
+        "New players from links",
+    "growth.conversion":
+        "Conversion",
+    "growth.kStrict":
+        "Strict K",
+    "growth.channels":
+        "Share funnel by channel (8 weeks)",
+    "growth.channel":
+        "Channel",
+    "growth.links":
+        "Links created",
+    "growth.opens":
+        "Link opens",
+    "growth.qualified":
+        "Came back another day",
+    "growth.retention":
+        "Retention D1 / D7 / D30",
+    "growth.retentionNote":
+        "New players from the last 90 days; the number in brackets is how many are old enough to count.",
+    "growth.bySource":
+        "By source",
+    "growth.byGame":
+        "By first game played",
+    "growth.source.link":
+        "From a share link",
+    "growth.source.direct":
+        "Direct",
+    "growth.players":
+        "Players",
+    "growth.empty":
+        "No data yet.",
+    "growth.error":
+        "Could not load growth figures.",
 };
 
 const zh: Catalogue = {
@@ -7191,6 +7287,54 @@ const zh: Catalogue = {
         "2026 圣诞节",
     "badge.christmas2026.desc":
         "在 2026 圣诞活动中完成 {target} 天挑战",
+    "adm.tabGrowth":
+        "增长",
+    "growth.weekly":
+        "每周 K 系数",
+    "growth.kTarget":
+        "第一阶段 K 目标：{low}–{high}",
+    "growth.week":
+        "周",
+    "growth.active":
+        "活跃玩家",
+    "growth.shareClicks":
+        "分享次数",
+    "growth.invitesPerActive":
+        "人均邀请",
+    "growth.firstPlays":
+        "通过链接的新玩家",
+    "growth.conversion":
+        "转化率",
+    "growth.kStrict":
+        "严格 K",
+    "growth.channels":
+        "按渠道的分享漏斗（8 周）",
+    "growth.channel":
+        "渠道",
+    "growth.links":
+        "生成的链接",
+    "growth.opens":
+        "链接打开次数",
+    "growth.qualified":
+        "隔天回访",
+    "growth.retention":
+        "留存 D1 / D7 / D30",
+    "growth.retentionNote":
+        "过去 90 天的新玩家；括号内为可计算的人数。",
+    "growth.bySource":
+        "按来源",
+    "growth.byGame":
+        "按首个游戏",
+    "growth.source.link":
+        "来自分享链接",
+    "growth.source.direct":
+        "直接访问",
+    "growth.players":
+        "玩家",
+    "growth.empty":
+        "暂无数据。",
+    "growth.error":
+        "无法加载增长数据。",
 };
 
 const es: Catalogue = {
@@ -9568,6 +9712,54 @@ const es: Catalogue = {
         "Navidad 2026",
     "badge.christmas2026.desc":
         "Completa el reto {target} días en Navidad 2026",
+    "adm.tabGrowth":
+        "Crecimiento",
+    "growth.weekly":
+        "Factor K semanal",
+    "growth.kTarget":
+        "Objetivo de K fase 1: {low}–{high}",
+    "growth.week":
+        "Semana",
+    "growth.active":
+        "Jugadores activos",
+    "growth.shareClicks":
+        "Compartidos",
+    "growth.invitesPerActive":
+        "Invitaciones por jugador",
+    "growth.firstPlays":
+        "Nuevos jugadores por enlace",
+    "growth.conversion":
+        "Conversión",
+    "growth.kStrict":
+        "K estricto",
+    "growth.channels":
+        "Embudo de compartidos por canal (8 semanas)",
+    "growth.channel":
+        "Canal",
+    "growth.links":
+        "Enlaces creados",
+    "growth.opens":
+        "Aperturas",
+    "growth.qualified":
+        "Volvieron otro día",
+    "growth.retention":
+        "Retención D1 / D7 / D30",
+    "growth.retentionNote":
+        "Jugadores nuevos de los últimos 90 días; entre paréntesis, cuántos tienen edad suficiente para contar.",
+    "growth.bySource":
+        "Por origen",
+    "growth.byGame":
+        "Por primer juego",
+    "growth.source.link":
+        "Desde un enlace",
+    "growth.source.direct":
+        "Directo",
+    "growth.players":
+        "Jugadores",
+    "growth.empty":
+        "Aún no hay datos.",
+    "growth.error":
+        "No se pudieron cargar los datos de crecimiento.",
 };
 
 const hi: Catalogue = {
@@ -11945,6 +12137,54 @@ const hi: Catalogue = {
         "क्रिसमस 2026",
     "badge.christmas2026.desc":
         "क्रिसमस 2026 में {target} दिन चुनौती पूरी करें",
+    "adm.tabGrowth":
+        "वृद्धि",
+    "growth.weekly":
+        "साप्ताहिक K-फ़ैक्टर",
+    "growth.kTarget":
+        "चरण 1 K लक्ष्य: {low}–{high}",
+    "growth.week":
+        "सप्ताह",
+    "growth.active":
+        "सक्रिय खिलाड़ी",
+    "growth.shareClicks":
+        "शेयर",
+    "growth.invitesPerActive":
+        "प्रति खिलाड़ी आमंत्रण",
+    "growth.firstPlays":
+        "लिंक से नए खिलाड़ी",
+    "growth.conversion":
+        "रूपांतरण",
+    "growth.kStrict":
+        "सख़्त K",
+    "growth.channels":
+        "चैनल के अनुसार शेयर फ़नल (8 सप्ताह)",
+    "growth.channel":
+        "चैनल",
+    "growth.links":
+        "बनाए गए लिंक",
+    "growth.opens":
+        "लिंक खुले",
+    "growth.qualified":
+        "दूसरे दिन लौटे",
+    "growth.retention":
+        "रिटेंशन D1 / D7 / D30",
+    "growth.retentionNote":
+        "पिछले 90 दिनों के नए खिलाड़ी; कोष्ठक में गिनने योग्य संख्या है।",
+    "growth.bySource":
+        "स्रोत के अनुसार",
+    "growth.byGame":
+        "पहले खेले गए गेम के अनुसार",
+    "growth.source.link":
+        "शेयर लिंक से",
+    "growth.source.direct":
+        "सीधे",
+    "growth.players":
+        "खिलाड़ी",
+    "growth.empty":
+        "अभी कोई डेटा नहीं।",
+    "growth.error":
+        "वृद्धि के आँकड़े लोड नहीं हुए।",
 };
 
 const ar: Catalogue = {
@@ -14322,6 +14562,54 @@ const ar: Catalogue = {
         "عيد الميلاد 2026",
     "badge.christmas2026.desc":
         "أكمل التحدي في {target} أيام خلال عيد الميلاد 2026",
+    "adm.tabGrowth":
+        "النمو",
+    "growth.weekly":
+        "معامل K الأسبوعي",
+    "growth.kTarget":
+        "هدف K للمرحلة 1: {low}–{high}",
+    "growth.week":
+        "الأسبوع",
+    "growth.active":
+        "اللاعبون النشطون",
+    "growth.shareClicks":
+        "المشاركات",
+    "growth.invitesPerActive":
+        "دعوات لكل لاعب",
+    "growth.firstPlays":
+        "لاعبون جدد عبر الروابط",
+    "growth.conversion":
+        "التحويل",
+    "growth.kStrict":
+        "K الصارم",
+    "growth.channels":
+        "قمع المشاركة حسب القناة (8 أسابيع)",
+    "growth.channel":
+        "القناة",
+    "growth.links":
+        "روابط منشأة",
+    "growth.opens":
+        "فتحات الرابط",
+    "growth.qualified":
+        "عادوا في يوم آخر",
+    "growth.retention":
+        "الاحتفاظ D1 / D7 / D30",
+    "growth.retentionNote":
+        "لاعبون جدد خلال آخر 90 يومًا؛ الرقم بين القوسين هو عدد من مرّ عليهم وقت كافٍ.",
+    "growth.bySource":
+        "حسب المصدر",
+    "growth.byGame":
+        "حسب أول لعبة",
+    "growth.source.link":
+        "من رابط مشاركة",
+    "growth.source.direct":
+        "مباشر",
+    "growth.players":
+        "اللاعبون",
+    "growth.empty":
+        "لا توجد بيانات بعد.",
+    "growth.error":
+        "تعذّر تحميل أرقام النمو.",
 };
 
 const fr: Catalogue = {
@@ -16699,6 +16987,54 @@ const fr: Catalogue = {
         "Noël 2026",
     "badge.christmas2026.desc":
         "Réussissez le défi {target} jours pendant Noël 2026",
+    "adm.tabGrowth":
+        "Croissance",
+    "growth.weekly":
+        "Facteur K hebdomadaire",
+    "growth.kTarget":
+        "Objectif K phase 1 : {low}–{high}",
+    "growth.week":
+        "Semaine",
+    "growth.active":
+        "Joueurs actifs",
+    "growth.shareClicks":
+        "Partages",
+    "growth.invitesPerActive":
+        "Invitations par joueur",
+    "growth.firstPlays":
+        "Nouveaux joueurs via lien",
+    "growth.conversion":
+        "Conversion",
+    "growth.kStrict":
+        "K strict",
+    "growth.channels":
+        "Entonnoir de partage par canal (8 semaines)",
+    "growth.channel":
+        "Canal",
+    "growth.links":
+        "Liens créés",
+    "growth.opens":
+        "Ouvertures",
+    "growth.qualified":
+        "Revenus un autre jour",
+    "growth.retention":
+        "Rétention J1 / J7 / J30",
+    "growth.retentionNote":
+        "Nouveaux joueurs des 90 derniers jours ; entre parenthèses, ceux assez anciens pour compter.",
+    "growth.bySource":
+        "Par source",
+    "growth.byGame":
+        "Par premier jeu",
+    "growth.source.link":
+        "Via un lien partagé",
+    "growth.source.direct":
+        "Direct",
+    "growth.players":
+        "Joueurs",
+    "growth.empty":
+        "Pas encore de données.",
+    "growth.error":
+        "Impossible de charger les chiffres de croissance.",
 };
 
 const pt: Catalogue = {
@@ -19076,6 +19412,54 @@ const pt: Catalogue = {
         "Natal 2026",
     "badge.christmas2026.desc":
         "Conclua o desafio em {target} dias no Natal 2026",
+    "adm.tabGrowth":
+        "Crescimento",
+    "growth.weekly":
+        "Fator K semanal",
+    "growth.kTarget":
+        "Meta de K fase 1: {low}–{high}",
+    "growth.week":
+        "Semana",
+    "growth.active":
+        "Jogadores ativos",
+    "growth.shareClicks":
+        "Compartilhamentos",
+    "growth.invitesPerActive":
+        "Convites por jogador",
+    "growth.firstPlays":
+        "Novos jogadores por link",
+    "growth.conversion":
+        "Conversão",
+    "growth.kStrict":
+        "K estrito",
+    "growth.channels":
+        "Funil de compartilhamento por canal (8 semanas)",
+    "growth.channel":
+        "Canal",
+    "growth.links":
+        "Links criados",
+    "growth.opens":
+        "Aberturas",
+    "growth.qualified":
+        "Voltaram outro dia",
+    "growth.retention":
+        "Retenção D1 / D7 / D30",
+    "growth.retentionNote":
+        "Novos jogadores dos últimos 90 dias; entre parênteses, quantos já podem ser contados.",
+    "growth.bySource":
+        "Por origem",
+    "growth.byGame":
+        "Pelo primeiro jogo",
+    "growth.source.link":
+        "Por link compartilhado",
+    "growth.source.direct":
+        "Direto",
+    "growth.players":
+        "Jogadores",
+    "growth.empty":
+        "Ainda sem dados.",
+    "growth.error":
+        "Não foi possível carregar os números de crescimento.",
 };
 
 const ru: Catalogue = {
@@ -21453,6 +21837,54 @@ const ru: Catalogue = {
         "Рождество 2026",
     "badge.christmas2026.desc":
         "Выполните задание {target} дней во время «Рождества 2026»",
+    "adm.tabGrowth":
+        "Рост",
+    "growth.weekly":
+        "K-фактор по неделям",
+    "growth.kTarget":
+        "Цель K, этап 1: {low}–{high}",
+    "growth.week":
+        "Неделя",
+    "growth.active":
+        "Активные игроки",
+    "growth.shareClicks":
+        "Отправки",
+    "growth.invitesPerActive":
+        "Приглашений на игрока",
+    "growth.firstPlays":
+        "Новые игроки по ссылке",
+    "growth.conversion":
+        "Конверсия",
+    "growth.kStrict":
+        "Строгий K",
+    "growth.channels":
+        "Воронка отправок по каналам (8 недель)",
+    "growth.channel":
+        "Канал",
+    "growth.links":
+        "Создано ссылок",
+    "growth.opens":
+        "Открытия",
+    "growth.qualified":
+        "Вернулись в другой день",
+    "growth.retention":
+        "Удержание D1 / D7 / D30",
+    "growth.retentionNote":
+        "Новые игроки за 90 дней; в скобках — сколько из них можно учитывать.",
+    "growth.bySource":
+        "По источнику",
+    "growth.byGame":
+        "По первой игре",
+    "growth.source.link":
+        "По ссылке",
+    "growth.source.direct":
+        "Напрямую",
+    "growth.players":
+        "Игроки",
+    "growth.empty":
+        "Данных пока нет.",
+    "growth.error":
+        "Не удалось загрузить данные о росте.",
 };
 
 const ja: Catalogue = {
@@ -23830,6 +24262,54 @@ const ja: Catalogue = {
         "クリスマス 2026",
     "badge.christmas2026.desc":
         "クリスマス 2026 期間中に{target}日チャレンジを達成",
+    "adm.tabGrowth":
+        "成長",
+    "growth.weekly":
+        "週ごとのK係数",
+    "growth.kTarget":
+        "フェーズ1のK目標：{low}–{high}",
+    "growth.week":
+        "週",
+    "growth.active":
+        "アクティブプレイヤー",
+    "growth.shareClicks":
+        "シェア数",
+    "growth.invitesPerActive":
+        "1人あたり招待数",
+    "growth.firstPlays":
+        "リンク経由の新規プレイヤー",
+    "growth.conversion":
+        "コンバージョン",
+    "growth.kStrict":
+        "厳密K",
+    "growth.channels":
+        "チャネル別シェアファネル（8週間）",
+    "growth.channel":
+        "チャネル",
+    "growth.links":
+        "作成リンク",
+    "growth.opens":
+        "リンクを開いた数",
+    "growth.qualified":
+        "別の日に再訪",
+    "growth.retention":
+        "継続率 D1 / D7 / D30",
+    "growth.retentionNote":
+        "過去90日の新規プレイヤー。括弧内は集計対象になった人数。",
+    "growth.bySource":
+        "流入元別",
+    "growth.byGame":
+        "最初に遊んだゲーム別",
+    "growth.source.link":
+        "シェアリンクから",
+    "growth.source.direct":
+        "直接",
+    "growth.players":
+        "プレイヤー",
+    "growth.empty":
+        "データはまだありません。",
+    "growth.error":
+        "成長データを読み込めませんでした。",
 };
 
 const ko: Catalogue = {
@@ -26207,6 +26687,54 @@ const ko: Catalogue = {
         "크리스마스 2026",
     "badge.christmas2026.desc":
         "크리스마스 2026 동안 {target}일 도전 완료",
+    "adm.tabGrowth":
+        "성장",
+    "growth.weekly":
+        "주간 K 계수",
+    "growth.kTarget":
+        "1단계 K 목표: {low}–{high}",
+    "growth.week":
+        "주",
+    "growth.active":
+        "활성 플레이어",
+    "growth.shareClicks":
+        "공유 수",
+    "growth.invitesPerActive":
+        "1인당 초대",
+    "growth.firstPlays":
+        "링크로 온 신규 플레이어",
+    "growth.conversion":
+        "전환율",
+    "growth.kStrict":
+        "엄격한 K",
+    "growth.channels":
+        "채널별 공유 퍼널(8주)",
+    "growth.channel":
+        "채널",
+    "growth.links":
+        "생성된 링크",
+    "growth.opens":
+        "링크 열람",
+    "growth.qualified":
+        "다른 날 재방문",
+    "growth.retention":
+        "리텐션 D1 / D7 / D30",
+    "growth.retentionNote":
+        "최근 90일 신규 플레이어. 괄호 안은 집계 가능한 인원입니다.",
+    "growth.bySource":
+        "유입 경로별",
+    "growth.byGame":
+        "첫 게임별",
+    "growth.source.link":
+        "공유 링크로",
+    "growth.source.direct":
+        "직접 방문",
+    "growth.players":
+        "플레이어",
+    "growth.empty":
+        "아직 데이터가 없어요.",
+    "growth.error":
+        "성장 데이터를 불러오지 못했어요.",
 };
 
 const it: Catalogue = {
@@ -28584,6 +29112,54 @@ const it: Catalogue = {
         "Natale 2026",
     "badge.christmas2026.desc":
         "Completa la sfida per {target} giorni durante Natale 2026",
+    "adm.tabGrowth":
+        "Crescita",
+    "growth.weekly":
+        "Fattore K settimanale",
+    "growth.kTarget":
+        "Obiettivo K fase 1: {low}–{high}",
+    "growth.week":
+        "Settimana",
+    "growth.active":
+        "Giocatori attivi",
+    "growth.shareClicks":
+        "Condivisioni",
+    "growth.invitesPerActive":
+        "Inviti per giocatore",
+    "growth.firstPlays":
+        "Nuovi giocatori da link",
+    "growth.conversion":
+        "Conversione",
+    "growth.kStrict":
+        "K rigoroso",
+    "growth.channels":
+        "Funnel di condivisione per canale (8 settimane)",
+    "growth.channel":
+        "Canale",
+    "growth.links":
+        "Link creati",
+    "growth.opens":
+        "Aperture",
+    "growth.qualified":
+        "Tornati un altro giorno",
+    "growth.retention":
+        "Retention D1 / D7 / D30",
+    "growth.retentionNote":
+        "Nuovi giocatori degli ultimi 90 giorni; tra parentesi quanti sono conteggiabili.",
+    "growth.bySource":
+        "Per fonte",
+    "growth.byGame":
+        "Per primo gioco",
+    "growth.source.link":
+        "Da link condiviso",
+    "growth.source.direct":
+        "Diretto",
+    "growth.players":
+        "Giocatori",
+    "growth.empty":
+        "Ancora nessun dato.",
+    "growth.error":
+        "Impossibile caricare i dati di crescita.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

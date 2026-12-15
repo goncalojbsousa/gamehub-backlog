@@ -8,13 +8,14 @@ import { ReportManagement } from './report-management';
 import { SystemStats } from './system-stats';
 import { SecuritySettings } from './security-settings';
 import { AuditLogs } from './audit-logs';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList } from 'react-icons/fi';
+import { GrowthStats } from './growth-stats';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2 } from 'react-icons/fi';
 
 /**
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'users' | 'reviews' | 'reports' | 'stats' | 'security' | 'audit';
+type TabType = 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -42,6 +43,7 @@ export const AdminDashboard: React.FC = () => {
     { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
     { id: 'reports', name: t('adm.tabReports'), icon: <FiFlag /> },
     { id: 'stats', name: t('adm.tabStats'), icon: <FiBarChart2 /> },
+    { id: 'growth', name: t('adm.tabGrowth'), icon: <FiShare2 /> },
     { id: 'security', name: t('adm.tabSecurity'), icon: <FiLock /> },
     { id: 'audit', name: t('adm.tabAudit'), icon: <FiList /> }
   ];
@@ -66,12 +68,12 @@ export const AdminDashboard: React.FC = () => {
     <div className="space-y-6">
       {/* Tab navigation header */}
       <div className="bg-color_sec rounded-xl border border-border_detail overflow-hidden">
-        <div className="flex">
+        <div className="flex overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`flex-1 px-6 py-4 text-sm font-medium transition duration-200 ${
+              className={`flex-1 whitespace-nowrap px-4 py-4 text-sm font-medium transition duration-200 ${
                 activeTab === tab.id
                   ? 'bg-color_main text-color_text border-b-2 border-color_reverse_sec'
                   : 'text-color_text_sec hover:text-color_text hover:bg-color_hover'
@@ -93,6 +95,7 @@ export const AdminDashboard: React.FC = () => {
         {activeTab === 'reviews' && <ReviewManagement />}
         {activeTab === 'reports' && <ReportManagement />}
         {activeTab === 'stats' && <SystemStats />}
+        {activeTab === 'growth' && <GrowthStats />}
         {activeTab === 'security' && <SecuritySettings />}
         {activeTab === 'audit' && <AuditLogs />}
       </div>
