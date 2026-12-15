@@ -1303,6 +1303,30 @@ const vi = {
         "Ấm áp, sáng tạo — khép lại phiên chơi nhẹ nhàng",
     "search.plan.privacy":
         "Gợi ý chạy ngay trên thiết bị của bạn — không có dữ liệu nào rời khỏi điện thoại.",
+    "search.plan.progressChip":
+        "{done}/{total} chặng",
+    "search.plan.continueStage":
+        "Tiếp Chặng {n}",
+    "search.plan.completeTitle":
+        "🎉 Hoàn thành lộ trình!",
+    "search.plan.completeSub":
+        "{minutes} phút vui vẻ — đã đi hết 3 chặng.",
+    "search.plan.actionTitle":
+        "Sống ngoài đời thực:",
+    "search.plan.sendParents":
+        "Gửi cho bố mẹ",
+    "search.plan.backToPlan":
+        "Về lộ trình",
+    "search.plan.sharedLabel":
+        "Người thân đã chia sẻ lộ trình này:",
+    "search.plan.retrySearch":
+        "Thử mô tả lại",
+    "play.planBar.stage":
+        "Chặng {n}/3",
+    "play.planBar.done":
+        "Đã chơi xong ✓",
+    "play.planBar.back":
+        "Quay lại lộ trình",
     "search.igdbTitle":
         "Game trên IGDB",
     "game.unknownName":
@@ -2922,6 +2946,30 @@ const en: Catalogue = {
         "Warm and creative — a gentle close to the session",
     "search.plan.privacy":
         "Suggestions run on your device — no data leaves your phone.",
+    "search.plan.progressChip":
+        "{done}/{total} stages",
+    "search.plan.continueStage":
+        "Continue Stage {n}",
+    "search.plan.completeTitle":
+        "🎉 Journey complete!",
+    "search.plan.completeSub":
+        "{minutes} fun minutes — all 3 stages done.",
+    "search.plan.actionTitle":
+        "Live it out:",
+    "search.plan.sendParents":
+        "Send to parents",
+    "search.plan.backToPlan":
+        "Back to plan",
+    "search.plan.sharedLabel":
+        "A family member shared this plan with you:",
+    "search.plan.retrySearch":
+        "Try describing again",
+    "play.planBar.stage":
+        "Stage {n}/3",
+    "play.planBar.done":
+        "Finished ✓",
+    "play.planBar.back":
+        "Back to plan",
     "search.igdbTitle":
         "Games on IGDB",
     "game.unknownName":
@@ -4541,6 +4589,30 @@ const zh: Catalogue = {
         "温暖有创意 — 轻松收尾本次游玩",
     "search.plan.privacy":
         "建议在你的设备上运行 — 数据不会离开你的手机。",
+    "search.plan.progressChip":
+        "{done}/{total} 站",
+    "search.plan.continueStage":
+        "继续第 {n} 站",
+    "search.plan.completeTitle":
+        "🎉 路程完成！",
+    "search.plan.completeSub":
+        "{minutes} 分钟快乐时光 — 3 站全部完成。",
+    "search.plan.actionTitle":
+        "在生活中实践：",
+    "search.plan.sendParents":
+        "发给爸妈",
+    "search.plan.backToPlan":
+        "返回计划",
+    "search.plan.sharedLabel":
+        "家人与你分享了这个计划：",
+    "search.plan.retrySearch":
+        "重新描述",
+    "play.planBar.stage":
+        "第 {n}/3 站",
+    "play.planBar.done":
+        "已完成 ✓",
+    "play.planBar.back":
+        "返回计划",
     "search.igdbTitle":
         "IGDB 游戏",
     "game.unknownName":
@@ -6160,6 +6232,30 @@ const es: Catalogue = {
         "Cálido y creativo — un cierre suave de la sesión",
     "search.plan.privacy":
         "Las sugerencias se ejecutan en tu dispositivo — ningún dato sale de tu teléfono.",
+    "search.plan.progressChip":
+        "{done}/{total} etapas",
+    "search.plan.continueStage":
+        "Continuar Etapa {n}",
+    "search.plan.completeTitle":
+        "🎉 ¡Plan completado!",
+    "search.plan.completeSub":
+        "{minutes} minutos de diversión — 3 etapas completas.",
+    "search.plan.actionTitle":
+        "Ponlo en práctica:",
+    "search.plan.sendParents":
+        "Enviar a papá y mamá",
+    "search.plan.backToPlan":
+        "Volver al plan",
+    "search.plan.sharedLabel":
+        "Un familiar compartió este plan contigo:",
+    "search.plan.retrySearch":
+        "Intentar describir de nuevo",
+    "play.planBar.stage":
+        "Etapa {n}/3",
+    "play.planBar.done":
+        "Terminado ✓",
+    "play.planBar.back":
+        "Volver al plan",
     "search.igdbTitle":
         "Juegos de IGDB",
     "game.unknownName":
@@ -7779,6 +7875,30 @@ const hi: Catalogue = {
         "गर्मजोशी और रचनात्मक — सत्र का सहज अंत",
     "search.plan.privacy":
         "सुझाव आपके डिवाइस पर ही चलते हैं — कोई डेटा फ़ोन से बाहर नहीं जाता।",
+    "search.plan.progressChip":
+        "{done}/{total} चरण",
+    "search.plan.continueStage":
+        "चरण {n} जारी रखें",
+    "search.plan.completeTitle":
+        "🎉 यात्रा पूरी!",
+    "search.plan.completeSub":
+        "{minutes} मज़ेदार मिनट — तीनों चरण पूरे।",
+    "search.plan.actionTitle":
+        "ज़िंदगी में उतारें:",
+    "search.plan.sendParents":
+        "माता-पिता को भेजें",
+    "search.plan.backToPlan":
+        "प्लान पर लौटें",
+    "search.plan.sharedLabel":
+        "परिवार के किसी सदस्य ने यह प्लान साझा किया:",
+    "search.plan.retrySearch":
+        "फिर से वर्णन करें",
+    "play.planBar.stage":
+        "चरण {n}/3",
+    "play.planBar.done":
+        "पूरा हुआ ✓",
+    "play.planBar.back":
+        "प्लान पर लौटें",
     "search.igdbTitle":
         "IGDB के गेम",
     "game.unknownName":
@@ -9398,6 +9518,30 @@ const ar: Catalogue = {
         "دافئ وإبداعي — خاتمة هادئة للجلسة",
     "search.plan.privacy":
         "تعمل الاقتراحات على جهازك — لا تغادر أي بيانات هاتفك.",
+    "search.plan.progressChip":
+        "{done}/{total} مراحل",
+    "search.plan.continueStage":
+        "متابعة المرحلة {n}",
+    "search.plan.completeTitle":
+        "🎉 اكتملت الرحلة!",
+    "search.plan.completeSub":
+        "{minutes} دقيقة ممتعة — اكتملت المراحل الثلاث.",
+    "search.plan.actionTitle":
+        "طبّقه في الحياة:",
+    "search.plan.sendParents":
+        "أرسل إلى الوالدين",
+    "search.plan.backToPlan":
+        "العودة إلى الخطة",
+    "search.plan.sharedLabel":
+        "شارك أحد أفراد العائلة هذه الخطة معك:",
+    "search.plan.retrySearch":
+        "حاول الوصف مجددًا",
+    "play.planBar.stage":
+        "المرحلة {n}/3",
+    "play.planBar.done":
+        "اكتمل ✓",
+    "play.planBar.back":
+        "العودة إلى الخطة",
     "search.igdbTitle":
         "ألعاب IGDB",
     "game.unknownName":
@@ -11017,6 +11161,30 @@ const fr: Catalogue = {
         "Chaleureux et créatif — une fin de session en douceur",
     "search.plan.privacy":
         "Les suggestions s'exécutent sur votre appareil — aucune donnée ne quitte votre téléphone.",
+    "search.plan.progressChip":
+        "{done}/{total} étapes",
+    "search.plan.continueStage":
+        "Continuer l'étape {n}",
+    "search.plan.completeTitle":
+        "🎉 Parcours terminé !",
+    "search.plan.completeSub":
+        "{minutes} minutes de fun — les 3 étapes sont faites.",
+    "search.plan.actionTitle":
+        "À vivre au quotidien :",
+    "search.plan.sendParents":
+        "Envoyer aux parents",
+    "search.plan.backToPlan":
+        "Retour au plan",
+    "search.plan.sharedLabel":
+        "Un membre de la famille a partagé ce plan avec vous :",
+    "search.plan.retrySearch":
+        "Réessayer de décrire",
+    "play.planBar.stage":
+        "Étape {n}/3",
+    "play.planBar.done":
+        "Terminé ✓",
+    "play.planBar.back":
+        "Retour au plan",
     "search.igdbTitle":
         "Jeux sur IGDB",
     "game.unknownName":
@@ -12636,6 +12804,30 @@ const pt: Catalogue = {
         "Acolhedor e criativo — um fim de sessão suave",
     "search.plan.privacy":
         "As sugestões rodam no seu dispositivo — nenhum dado sai do seu telefone.",
+    "search.plan.progressChip":
+        "{done}/{total} etapas",
+    "search.plan.continueStage":
+        "Continuar Etapa {n}",
+    "search.plan.completeTitle":
+        "🎉 Jornada completa!",
+    "search.plan.completeSub":
+        "{minutes} minutos de diversão — 3 etapas concluídas.",
+    "search.plan.actionTitle":
+        "Viva na prática:",
+    "search.plan.sendParents":
+        "Enviar para os pais",
+    "search.plan.backToPlan":
+        "Voltar ao plano",
+    "search.plan.sharedLabel":
+        "Um familiar compartilhou este plano com você:",
+    "search.plan.retrySearch":
+        "Tentar descrever de novo",
+    "play.planBar.stage":
+        "Etapa {n}/3",
+    "play.planBar.done":
+        "Concluído ✓",
+    "play.planBar.back":
+        "Voltar ao plano",
     "search.igdbTitle":
         "Jogos da IGDB",
     "game.unknownName":
@@ -14255,6 +14447,30 @@ const ru: Catalogue = {
         "Тепло и творчество — мягкое завершение сессии",
     "search.plan.privacy":
         "Подсказки работают на вашем устройстве — данные не покидают телефон.",
+    "search.plan.progressChip":
+        "{done}/{total} этапов",
+    "search.plan.continueStage":
+        "Продолжить этап {n}",
+    "search.plan.completeTitle":
+        "🎉 Путь завершён!",
+    "search.plan.completeSub":
+        "{minutes} минут веселья — все 3 этапа пройдены.",
+    "search.plan.actionTitle":
+        "Примени в жизни:",
+    "search.plan.sendParents":
+        "Отправить родителям",
+    "search.plan.backToPlan":
+        "К плану",
+    "search.plan.sharedLabel":
+        "Родственник поделился этим планом с вами:",
+    "search.plan.retrySearch":
+        "Описать заново",
+    "play.planBar.stage":
+        "Этап {n}/3",
+    "play.planBar.done":
+        "Готово ✓",
+    "play.planBar.back":
+        "К плану",
     "search.igdbTitle":
         "Игры IGDB",
     "game.unknownName":
@@ -15874,6 +16090,30 @@ const ja: Catalogue = {
         "温かく創造的に — 遊びをやさしく締めくくる",
     "search.plan.privacy":
         "提案は端末内で動作 — データは電話から出ません。",
+    "search.plan.progressChip":
+        "{done}/{total} ステージ",
+    "search.plan.continueStage":
+        "ステージ {n} を続ける",
+    "search.plan.completeTitle":
+        "🎉 旅路完了！",
+    "search.plan.completeSub":
+        "{minutes}分の楽しさ — 3ステージ全部クリア。",
+    "search.plan.actionTitle":
+        "暮らしの中で実践：",
+    "search.plan.sendParents":
+        "保護者に送る",
+    "search.plan.backToPlan":
+        "プランに戻る",
+    "search.plan.sharedLabel":
+        "家族があなたにこのプランを共有しました：",
+    "search.plan.retrySearch":
+        "もう一度記述する",
+    "play.planBar.stage":
+        "ステージ {n}/3",
+    "play.planBar.done":
+        "完了 ✓",
+    "play.planBar.back":
+        "プランに戻る",
     "search.igdbTitle":
         "IGDB のゲーム",
     "game.unknownName":
@@ -17493,6 +17733,30 @@ const ko: Catalogue = {
         "따뜻하고 창의적으로 — 세션을 부드럽게 마무리",
     "search.plan.privacy":
         "제안은 기기에서 실행돼요 — 데이터는 휴대폰을 떠나지 않아요.",
+    "search.plan.progressChip":
+        "{done}/{total} 스테이지",
+    "search.plan.continueStage":
+        "스테이지 {n} 이어가기",
+    "search.plan.completeTitle":
+        "🎉 여정 완료!",
+    "search.plan.completeSub":
+        "{minutes}분의 즐거움 — 3스테이지 모두 완료.",
+    "search.plan.actionTitle":
+        "생활 속에서 실천:",
+    "search.plan.sendParents":
+        "부모님께 보내기",
+    "search.plan.backToPlan":
+        "플랜으로 돌아가기",
+    "search.plan.sharedLabel":
+        "가족이 이 플랜을 공유했어요:",
+    "search.plan.retrySearch":
+        "다시 설명하기",
+    "play.planBar.stage":
+        "스테이지 {n}/3",
+    "play.planBar.done":
+        "완료 ✓",
+    "play.planBar.back":
+        "플랜으로 돌아가기",
     "search.igdbTitle":
         "IGDB 게임",
     "game.unknownName":
@@ -19112,6 +19376,30 @@ const it: Catalogue = {
         "Caldo e creativo — una chiusura dolce della sessione",
     "search.plan.privacy":
         "I suggerimenti girano sul tuo dispositivo — nessun dato lascia il telefono.",
+    "search.plan.progressChip":
+        "{done}/{total} fasi",
+    "search.plan.continueStage":
+        "Continua Fase {n}",
+    "search.plan.completeTitle":
+        "🎉 Percorso completato!",
+    "search.plan.completeSub":
+        "{minutes} minuti di divertimento — 3 fasi fatte.",
+    "search.plan.actionTitle":
+        "Vivila nella vita:",
+    "search.plan.sendParents":
+        "Invia ai genitori",
+    "search.plan.backToPlan":
+        "Torna al piano",
+    "search.plan.sharedLabel":
+        "Un familiare ha condiviso questo piano con te:",
+    "search.plan.retrySearch":
+        "Riprova a descrivere",
+    "play.planBar.stage":
+        "Fase {n}/3",
+    "play.planBar.done":
+        "Fatto ✓",
+    "play.planBar.back":
+        "Torna al piano",
     "search.igdbTitle":
         "Giochi su IGDB",
     "game.unknownName":

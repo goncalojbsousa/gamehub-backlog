@@ -25,7 +25,9 @@ const fold = (value: string): string =>
 
 /** Intent vocabulary. Keywords ≥4 chars match as substrings; shorter ones as tokens. */
 const SKILL_KEYWORDS: Record<string, string[]> = {
-    math: ['so hoc', 'toan hoc', 'tuong phan', 'cua chuong', 'tinh nham', 'cong tru', 'nhan chia', 'dem so', 'number', 'math', 'multiplication', 'division', 'subtraction', 'addition', 'calculat', 'arithmetic', 'counting', '2048'],
+    // 'cửu chương' folds to 'cuu chuong' (c-ư-u), not 'cua' — the horn on ư
+    // strips to a plain u, so the old 'cua chuong' needle never matched.
+    math: ['so hoc', 'toan hoc', 'tuong phan', 'cuu chuong', 'cua chuong', 'tinh nham', 'cong tru', 'nhan chia', 'dem so', 'number', 'math', 'multiplication', 'division', 'subtraction', 'addition', 'calculat', 'arithmetic', 'counting', '2048'],
     logic: ['giai do', 'tri tue', 'suy luan', 'logic', 'puzzle', 'brain', 'reason', 'strateg', 'riddle'],
     language: ['chu cai', 'ngon ngu', 'doc hieu', 'viet van', 'spelling', 'reading', 'writing', 'alphabet', 'vocab', 'english', 'tieng anh', 'word'],
     science: ['khoa hoc', 'vu tru', 'thi nghiem', 'thien nhien', 'science', 'space', 'experiment', 'physics', 'chemistry', 'biology', 'nature'],
@@ -216,6 +218,18 @@ function seedFrom(text: string): number {
     let seed = 0;
     for (let i = 0; i < text.length; i++) seed = (seed * 31 + text.charCodeAt(i)) >>> 0;
     return seed;
+}
+
+/**
+ * Stable public hash of a term's intent — the plan's URL-safe identity.
+ *
+ * Same function on both sides of the app: the search panel puts it in
+ * `/play/{id}?plan=…` links, the play bar looks the record up by it, and the
+ * share button relies on `?term=` recomputing the exact same value, so a
+ * shared link and a local progress record always refer to one plan.
+ */
+export function planHash(term: string): string {
+    return seedFrom(fold(parseIntent(term).text)).toString(36);
 }
 
 function pickStable(pool: ScoredGame[], offset: number): PlayComboGame | null {

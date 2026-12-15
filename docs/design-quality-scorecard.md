@@ -184,7 +184,10 @@ Honesty stays 20/20 after the sweep.
   the term parses as a goal/verse/family context (`src/lib/gamePlan.ts`,
   deterministic client-side matcher — no network, no PII) and the navbar
   dropdown offers the plan door for inputs ≥ 12 chars.
-- **i18n contract: 21 new keys × 12 = 808 keys × 12 = 9696 total**
+- **i18n contract: 21 keys (batch 1) + 12 keys (batch 2: S6/S7/S9 —
+  `search.plan.progressChip|continueStage|completeTitle|completeSub|
+  actionTitle|sendParents|backToPlan|sharedLabel|retrySearch`,
+  `play.planBar.stage|done|back`) = 820 keys × 12 = 9840 total**
   (supersedes 787 × 12 = 9444; every key present in all 12 blocks, asserted
   by the insert script and by `tsc`'s `Record<TranslationKey, string>`).
 - **Honesty:** the UI never says "AI" — it says suggestions run on-device

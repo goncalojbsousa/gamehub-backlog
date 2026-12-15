@@ -8,6 +8,7 @@ import { GameReviews } from '@/src/components/game-reviews';
 import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
+import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
@@ -276,6 +277,10 @@ export default function PlayGameFrame({ game }: { game: PlayComboGame }) {
             <div className="mt-16">
                 <Footer />
             </div>
+
+            {/* Armed only by ?plan=…&stage=… from a Game Plan link (S6);
+                a direct /play/… visit renders nothing. */}
+            <PlanStageBar />
         </main>
     );
 }

@@ -21,6 +21,8 @@ import { GamePlanPanel } from '@/src/components/search/game-plan-panel';
 
 interface SearchPageProps {
     term?: string;
+    /** Shared-plan context line (`&note=`), rendered inert above the plan. */
+    note?: string | null;
     games?: Game[];
     /** Instant-play hits, resolved on the server before the IGDB request runs. */
     arcadeGames?: PlayComboGame[];
@@ -33,7 +35,7 @@ interface SearchPageProps {
     };
 }
 
-export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames = [], initialFilters }) => {
+export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games, arcadeGames = [], initialFilters }) => {
     const [searchTerm, setSearchTerm] = useState(term || "");
     const [selectedFilters, setSelectedFilters] = useState(initialFilters);
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
@@ -119,6 +121,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                                 <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-4">
                                     <div className="flex-1 relative">
                                         <input
+                                            id="plan-search-input"
                                             type="text"
                                             value={searchTerm}
                                             onChange={(e) => setSearchTerm(e.target.value)}
@@ -220,7 +223,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, games, arcadeGames
                 the answer to a goal query, the shelves below are backups. */}
             {term && looksLikeIntent(term) && (
                 <div className="container mx-auto px-4 lg:px-8 pt-4">
-                    <GamePlanPanel term={term} />
+                    <GamePlanPanel term={term} note={note} />
                 </div>
             )}
 

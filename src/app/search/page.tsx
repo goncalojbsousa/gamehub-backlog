@@ -12,6 +12,8 @@ interface SearchProps {
         platforms?: string;
         perspectives?: string;
         gameModes?: string;
+        /** Optional one-line context from whoever shared the plan (design S9). */
+        note?: string;
     }>;
 }
 
@@ -50,6 +52,7 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     return (
         <SearchPage
             term={term}
+            note={params.note ?? null}
             games={games}
             arcadeGames={arcadeGames}
             initialFilters={filters}
