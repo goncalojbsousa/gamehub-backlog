@@ -38,7 +38,7 @@ export const Navbar = () => {
     const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false);
 
     return (
-        <div className="bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col p-4 transition duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm lg:px-8">
+        <div className="bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col px-3 py-4 transition duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm sm:px-4 lg:px-8">
             <div className="flex h-8 items-center justify-between">
                 {/* Left section - Navigation links */}
                 <div className="flex shrink-0 items-center">
@@ -53,7 +53,7 @@ export const Navbar = () => {
                 </div>
 
                 {/* Right section - Theme toggle and user authentication */}
-                <div className="flex shrink-0 items-center gap-1.5 sm:gap-4">
+                <div className="flex shrink-0 items-center sm:gap-4">
                     {/* Phone-only search trigger. `sm:hidden` because from `sm`
                         up the field is permanently on screen below. */}
                     <button

@@ -14,8 +14,12 @@ import { levelProgress } from '@/src/lib/gamification/rules';
  * played (spec B4). HP is gone. Status changes and reviews still dispatch
  * `game9k:xp-awarded` / `game9k:status-changed`; the HUD asks the provider
  * for a fresh snapshot then.
+ *
+ * The caller sets the display class (`hidden xl:inline-flex` in the navbar):
+ * an `inline-flex` here would win over `hidden` and push the sign-in button
+ * off a phone screen.
  */
-export default function GamificationHud({ className = '' }: { className?: string }) {
+export default function GamificationHud({ className = 'inline-flex' }: { className?: string }) {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
     const progress = player?.progress ?? null;
@@ -38,7 +42,7 @@ export default function GamificationHud({ className = '' }: { className?: string
     return (
         <Link
             href="/gamification"
-            className={`group inline-flex items-center gap-3 rounded-full border border-border_detail bg-color_sec px-3 py-1.5 text-sm text-color_text transition-colors hover:bg-color_hover ${className}`}
+            className={`group items-center gap-3 rounded-full border border-border_detail bg-color_sec px-3 py-1.5 text-sm text-color_text transition-colors hover:bg-color_hover ${className}`}
             aria-label={t('gamif.title')}
         >
             <span className="flex items-center gap-1.5 font-semibold">

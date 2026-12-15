@@ -52,7 +52,7 @@ export const NavbarLinks = () => {
             <Link
                 href="/"
                 aria-label={t('a11y.homeLink')}
-                className="mr-6 flex items-center transition-transform duration-200 hover:scale-105"
+                className="mr-1 flex items-center sm:mr-6 transition-transform duration-200 hover:scale-105"
             >
                 <Logo className="fill-color_icons h-9 w-auto shrink-0 sm:h-10" />
             </Link>
