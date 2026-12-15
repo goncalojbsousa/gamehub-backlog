@@ -35,7 +35,7 @@ const AuthErrorPage: React.FC = () => {
             {t('auth.errorBackPrefix')}
 
             <Link
-              href="/api/auth/signin"
+              href="/auth/sign-in"
               style={{ cursor: "pointer", textDecoration: "underline" }}
             >
               {t('auth.clickHere')}

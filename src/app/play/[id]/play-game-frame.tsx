@@ -84,6 +84,8 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
             .catch(() => undefined);
     }, [game.id, identity]);
     const session = usePlaySession(game.id, game.url, frameRef);
+    const trackRef = useRef(session.track);
+    trackRef.current = session.track;
     // D3: under-18 limits and the guest break reminder.
     const guard = useTimeGuard(game.id, session);
     const stopped = guard.state.kind === 'hit';
@@ -105,6 +107,10 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
         setSlow(false);
         slowTimer.current = setTimeout(() => setSlow(true), SLOW_HINT_MS);
         timer.current = setTimeout(() => {
+            // onLoad clears this timer, so reaching it means the embed was
+            // refused or never finished. F4: track it - not as a GAME_LOAD,
+            // which would count as a play - so the admin funnel sees it.
+            trackRef.current('embed_blocked', { gameSlug: game.id });
             setState((current) => (current === 'loading' ? 'blocked' : current));
         }, EMBED_TIMEOUT_MS);
         return () => {

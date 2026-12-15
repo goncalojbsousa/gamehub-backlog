@@ -48,7 +48,7 @@ const Privacy = () => {
 
                 <ul className="list-disc list-inside space-y-2 ml-4">
                     <li>Through Google login authentication</li>
-                    <li>Through our magic link authentication process</li>
+                    <li>Through Zalo login authentication</li>
                     <li>Automatically when you use our service (such as IP address collection)</li>
                 </ul>
 

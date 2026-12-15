@@ -46,7 +46,7 @@ export default function ProfileSettings() {
     name: '',
     username: '',
     bio: '',
-    isProfilePublic: true,
+    isProfilePublic: false,
     areReviewsPublic: true,
   });
 

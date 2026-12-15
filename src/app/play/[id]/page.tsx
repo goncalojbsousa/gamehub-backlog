@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { isRemovedGame } from '@/src/data/playcombo';
 import { getAnyPlayComboGame, getPlayComboGame, playComboGames } from '@/src/data/playcombo-games';
 import { hiddenSlugs } from '@/src/lib/shelves/hidden';
+import { loadSpeed } from '@/src/lib/shelves/server';
+import { pickLighter } from '@/src/lib/shelves/lighter';
 import { HiddenGame } from './hidden-game';
 import PlayGameFrame from './play-game-frame';
 
@@ -42,14 +44,12 @@ export default async function PlayGamePage({ params }: PageProps) {
         return <HiddenGame removed={isRemovedGame(game)} suggestions={picks.map((g) => ({ id: g.id, title: g.title, image: g.image }))} />;
     }
 
-    // A3 slow-load hint: three other games of the same kind, computed here so
-    // the client bundle does not carry the whole catalogue.
-    const sameKind = playComboGames.filter((g) => g.id !== game.id && g.category === game.category);
-    const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...playComboGames.filter((g) => g.id !== game.id && g.category !== game.category)];
-    const start = pool.length ? hashIndex(game.id, pool.length) : 0;
-    const suggestions = [0, 1, 2]
-        .map((i) => pool[(start + i) % Math.max(pool.length, 1)])
-        .filter((g, i, all) => g && all.indexOf(g) === i)
+    // A3/F4 slow-load hint: three other games of the same kind, the fastest
+    // loading first (T of Q), computed here so the client bundle does not carry
+    // the whole catalogue.
+    const sameKind = playComboGames.filter((g) => g.id !== game.id && g.category === game.category && !blocked.includes(g.id));
+    const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...playComboGames.filter((g) => g.id !== game.id && g.category !== game.category && !blocked.includes(g.id))];
+    const suggestions = pickLighter(pool, await loadSpeed(), hashIndex(game.id, Math.max(pool.length, 1)), 3)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));
 
     return <PlayGameFrame game={game} suggestions={suggestions} />;

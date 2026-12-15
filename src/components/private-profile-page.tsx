@@ -4,6 +4,7 @@ import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { useLanguage } from "@/src/context/languageContext";
 import { FiLock } from 'react-icons/fi';
+import Link from 'next/link';
 
 /**
  * PrivateProfilePage component - Displays private profile message
@@ -44,6 +45,12 @@ export const PrivateProfilePage = () => {
                 <p className="text-color_text_sec">
                   {t('errors.privateProfileText')}
                 </p>
+                <Link
+                  href="/"
+                  className="mt-6 inline-flex items-center justify-center rounded-lg bg-color_reverse_sec px-5 py-3 font-medium text-color_main transition hover:bg-color_reverse"
+                >
+                  {t('error.home')}
+                </Link>
               </div>
             </div>
           </div>

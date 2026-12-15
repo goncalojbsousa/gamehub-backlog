@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
+import { CURATION_TAG } from './tags';
 
 /**
  * A2 · Slugs an admin took off the shelf (GameCuration HIDDEN / REMOVED).
@@ -19,5 +20,5 @@ export const hiddenSlugs = unstable_cache(
         }
     },
     ['hidden-slugs-v1'],
-    { revalidate: 600 }
+    { revalidate: 600, tags: [CURATION_TAG] }
 );

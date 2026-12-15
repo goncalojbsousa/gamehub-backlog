@@ -46,7 +46,7 @@ model User {
   createdAt        DateTime  @default(now()) // Account creation timestamp
   username         String?   @unique @db.VarChar(255) // Unique username for profile URLs
   bio              String?   @db.Text // User's biography/description
-  isProfilePublic  Boolean   @default(true) // Controls profile visibility
+  isProfilePublic  Boolean   @default(false) // Controls profile visibility (D4: private until the player turns it on)
   areReviewsPublic Boolean   @default(true) // Controls whether the user's reviews are public, independent of profile visibility
   steamId          String?   @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
   birthYear        Int?      @db.SmallInt // D3: asked once after the first sign-in (Nghị định 147)

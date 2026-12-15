@@ -1,6 +1,6 @@
 # Tiến độ Giai đoạn 1
 
-Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`; PR #76 và #77 đã gộp vào `main`; E5, B6, A6, A7 nằm trên nhánh, chưa gộp. Mỗi màn đã có test tự động và được chạy thử trên trình duyệt với dữ liệu mẫu.
+Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`; PR #76, #77 và #78 đã gộp vào `main`. Các dòng từ D2/D5 trở xuống nằm trên nhánh, chưa gộp. Mỗi màn đã có test tự động và được chạy thử trên trình duyệt với dữ liệu mẫu.
 
 ## Đã xong
 
@@ -29,17 +29,26 @@ Cập nhật: 15/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`; PR #76 và #7
 | B6 | Gợi ý đánh giá sau lượt 3 của cùng game, form tấm trượt trên điện thoại, điểm sao vào P của Q | `da9935a` |
 | A6 | Tiến độ lộ trình vào IndexedDB và đồng bộ theo tài khoản; câu chữ cho người chơi đại chúng | `0266167` |
 | A7 | Accordion trên điện thoại cho `/game/[slug]`, trang `/pc` và mục menu “Game PC/console” | `4beca5b` |
+| D2/D5 | Bỏ câu chữ magic-link ở trang đăng nhập; nút “Về trang chủ” cho hồ sơ riêng tư và bị khoá | `08b036b` |
+| F4 | Điểm T của Q đo từ thời gian tải thật (tỷ lệ lượt tải dưới 5 giây); gợi ý game tải nhanh khi một game tải chậm; ghi `embed_blocked` | `16b300e` |
+| E6 | `/roadmap` theo 3 giai đoạn | `fe300cb` |
+| F3 | Trang Giới thiệu theo 10 lý do; bản nháp tiếng Việt Điều khoản và Quyền riêng tư (chờ luật sư) | `aec13fe` |
+| D4 | Tài khoản mới có hồ sơ riêng tư mặc định | `d41e7d9` |
+| E5 (duyệt game) | Tab “Duyệt game” đứng đầu trang quản trị: sửa kệ, độ tuổi, kỹ năng, điểm P; ẩn/gỡ phải ghi lý do; có nhật ký quản trị | `cd03497` |
 
-Cả 35 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum. `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
+Cả 37 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum. `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
 
 ## Quyết định đã tự đưa ra (có thể đổi)
 
-- **Kỹ năng Tính nhẩm:** kho game không có danh mục toán, nên 48 game 2048 được gắn Toán làm kỹ năng phụ (trọng số 0,5). Sửa tay được trong `/playground`.
+- **Kỹ năng Tính nhẩm:** kho game không có danh mục toán, nên 48 game 2048 được gắn Toán làm kỹ năng phụ (trọng số 0,5). Sửa tay được trong tab “Duyệt game” của `/admin`.
 - **Điểm kỹ năng:** một game cần ít nhất 5 người chơi trong 28 ngày mới được xếp phân vị; điểm cũ hơn 4 tuần ghi “Chơi thêm để thấy”.
 - **Q phiên bản 1:** D, T, M chưa có nguồn đo, tạm để 50, 80, 50 và ghi rõ “chưa đo” trong sheet.
 - **Ảnh tổng kết năm và link chia sẻ** không có thời gian chơi, không có điểm kỹ năng, chỉ có tên người dùng (không có tên thật), theo D3.
 - **Hồ sơ dưới 18 tuổi:** thành viên cùng nhóm bạn xem được, trừ khi người đó đã tạm dừng chia sẻ trong nhóm.
-- **Lọc kho game mới:** ngưỡng điểm nhà phát hành và danh sách chặn nằm trong `tools/catalog/score.mjs` và `select.mjs`. Game nào bị chê có thể đặt `REMOVED` trong `/playground`.
+- **Lọc kho game mới:** ngưỡng điểm nhà phát hành và danh sách chặn nằm trong `tools/catalog/score.mjs` và `select.mjs`. Game nào bị chê có thể đặt “Đã gỡ” trong tab “Duyệt game” của `/admin`.
+- **Điểm T:** cần ít nhất 20 lượt tải có đo giờ trong 28 ngày; ít hơn thì T giữ 80 như trước.
+- **Lý do ẩn game** chỉ lưu cho đội quản trị, chưa hiện cho người chơi.
+- **Bản Điều khoản và Quyền riêng tư tiếng Anh** vẫn là bản cũ, có câu “phải trên 18 tuổi”, mâu thuẫn với D3. Cần luật sư quyết định bản nào là chính rồi sửa bản còn lại.
 - **Bảng dữ liệu gia đình cũ** vẫn nằm trong database (không xoá dữ liệu); chỉ bỏ code và API.
 
 ## Việc cần chủ dự án làm

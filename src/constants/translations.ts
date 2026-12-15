@@ -556,13 +556,13 @@ const vi = {
     "about.title":
         "Về Game9K",
     "about.subtitle":
-        "Người bạn đồng hành hoàn hảo để sắp xếp, khám phá và chia sẻ hành trình chơi game của bạn",
+        "Cổng game chơi ngay cho mọi người: mở là chơi, thấy mình tiến bộ, rủ bạn cùng chơi.",
     "about.missionTitle":
         "Sứ mệnh của chúng tôi",
     "about.missionP1":
-        "Chào mừng đến với Game9K! Chúng tôi rất vui khi có bạn ở đây. Về bản chất, Game9K là một to-do list game đáng chơi, giúp bạn quản lý thư viện game ngày càng lớn của mình.",
+        "Game9K chọn lọc những game web hay nhất để bạn chơi ngay trên điện thoại hay máy tính, không cài đặt và không cần tài khoản.",
     "about.missionP2":
-        "Chúng tôi hiểu rằng việc gom một danh sách game “để dành chơi sau” rất dễ, rồi đến lúc nhìn lại thì thấy quá tải. Game9K đơn giản hoá quá trình đó, để bạn sắp xếp, ưu tiên và quản lý game ở một nơi duy nhất.",
+        "Mỗi lượt chơi đều được tính: kỷ lục, chuỗi ngày và kỹ năng của bạn lớn dần qua mọi game, và một đường link là đủ để rủ bạn bè vào cùng.",
     "about.communityTitle":
         "Do cộng đồng xây dựng",
     "about.communityP1":
@@ -590,9 +590,9 @@ const vi = {
     "about.futureTitle":
         "Hướng tới tương lai",
     "about.futureP1":
-        "Hãy đồng hành cùng chúng tôi khi Game9K tiếp tục được nâng cấp, bổ sung tính năng mới và cải thiện dựa trên phản hồi của bạn.",
+        "Giai đoạn tiếp theo, Game9K mở cổng cho studio game Việt Nam: nộp game, xem số liệu thật và nhận phần lớn doanh thu.",
     "about.futureP2":
-        "Cùng nhau, hãy làm cho thế giới game ngăn nắp và thú vị hơn. Chúc bạn chơi game vui vẻ!",
+        "Bạn có thể xem toàn bộ kế hoạch trên trang Lộ trình. Chúc bạn chơi vui!",
     "about.contactTitle":
         "Liên hệ",
     "about.contactText":
@@ -1430,11 +1430,11 @@ const vi = {
     "auth.errorTitle":
         "Rất tiếc, đã có lỗi xảy ra.",
     "auth.errorBackPrefix":
-        "Để quay lại trang đăng nhập, ",
+        "Để thử đăng nhập lại, ",
     "auth.successTitle":
-        "Thành công! Vui lòng kiểm tra hộp thư để lấy liên kết đăng nhập.",
+        "Đăng nhập thành công!",
     "auth.successBackPrefix":
-        "Không nhận được email? Để quay lại trang đăng nhập và thử lại, ",
+        "Kỷ lục và chuỗi ngày của bạn giờ đã được giữ trên mọi máy. Để về trang chủ, ",
     "auth.clickHere":
         "nhấn vào đây",
     "modal.selectStatus":
@@ -2507,6 +2507,154 @@ const vi = {
         "Giới thiệu",
     "gamepage.foldRelated":
         "Game liên quan",
+    "roadmap.item.4.0.0.title":
+        "Giai đoạn 1 · Chơi ngay, tiến bộ, rủ bạn",
+    "roadmap.item.4.0.0.description":
+        "Game9K cho mọi người chơi: mở là chơi, thấy rõ mình tiến bộ, và rủ bạn qua một đường link.",
+    "roadmap.item.4.0.0.features.1":
+        "Hơn 1.500 game chơi ngay, tuyển chọn bằng điểm chất lượng Q",
+    "roadmap.item.4.0.0.features.2":
+        "Thẻ kết quả, kỷ lục và thách đấu bạn bè qua link",
+    "roadmap.item.4.0.0.features.3":
+        "Thử thách hằng ngày và chuỗi ngày có ngày nghỉ",
+    "roadmap.item.4.0.0.features.4":
+        "Cấp độ, XP, huy hiệu và hồ sơ 6 kỹ năng",
+    "roadmap.item.4.0.0.features.5":
+        "Nhóm bạn: chuỗi ngày và bảng điểm chung",
+    "roadmap.item.4.0.0.features.6":
+        "Tổng kết tuần và năm, có thẻ để chia sẻ",
+    "roadmap.item.4.0.0.features.7":
+        "Đăng nhập Zalo; tiến trình chơi khách được giữ khi đăng nhập",
+    "roadmap.item.4.0.0.features.8":
+        "Sự kiện Giáng Sinh 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Chia sẻ qua Zalo trước tiên; đo hệ số lan truyền K mỗi tuần",
+    "roadmap.item.4.0.0.improvements.2":
+        "Giới hạn giờ chơi cho người dưới 18 tuổi trên mọi thiết bị",
+    "roadmap.item.4.0.0.improvements.3":
+        "Gọn hơn trên điện thoại: tấm trượt, accordion, tải dần",
+    "roadmap.item.4.0.0.fixes.1":
+        "Gỡ toàn bộ game bài và game cá cược",
+    "roadmap.item.5.0.0.title":
+        "Giai đoạn 2 · Mở cho studio game",
+    "roadmap.item.5.0.0.description":
+        "Studio game Việt nộp game, xem số liệu và nhận doanh thu; gói Plus cho người chơi muốn ủng hộ.",
+    "roadmap.item.5.0.0.features.1":
+        "Cổng Studio: nộp game, studio nhận 65% doanh thu trên lưu lượng Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Bảng số liệu cho studio và thử nghiệm mềm trước khi lên kệ",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: hỗ trợ studio, giải ngân theo mốc",
+    "roadmap.item.5.0.0.features.4":
+        "Gói Game9K Plus: bỏ quảng cáo và giữ lịch sử đầy đủ",
+    "roadmap.item.5.0.0.features.5":
+        "Thông báo đẩy cho thử thách hằng ngày (tự chọn bật)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Phòng chơi chung qua link, sau khi có ý kiến luật sư",
+    "roadmap.item.6.0.0.title":
+        "Giai đoạn 3 · Game9K cho doanh nghiệp",
+    "roadmap.item.6.0.0.description":
+        "Đưa kho game đã tuyển chọn vào ứng dụng của đối tác (ví, ngân hàng, nhà mạng).",
+    "roadmap.item.6.0.0.features.1":
+        "Bản white-label cho 1–2 đối tác thử đầu tiên",
+    "roadmap.item.6.0.0.features.2":
+        "Trang Game9K cho doanh nghiệp công khai",
+    "about.reasonsTitle":
+        "10 lý do chơi trên Game9K",
+    "about.reason1Title":
+        "Tiếng Việt từ gốc",
+    "about.reason1Text":
+        "Giao diện, tìm kiếm và hướng dẫn bằng tiếng Việt, kèm 11 ngôn ngữ khác.",
+    "about.reason2Title":
+        "Game mở nhanh được ưu tiên",
+    "about.reason2Text":
+        "Thời gian tải được đo và tính vào điểm chất lượng; game chậm tự xuống kệ.",
+    "about.reason3Title":
+        "Làm cho điện thoại trước",
+    "about.reason3Text":
+        "Không cần cài đặt; trang tải dần, nút to, form mở dạng tấm trượt từ đáy.",
+    "about.reason4Title":
+        "Kệ game tuyển chọn, điểm công khai",
+    "about.reason4Text":
+        "Mỗi game có điểm Q; bấm vào để xem vì sao game được lên kệ.",
+    "about.reason5Title":
+        "Thấy mình tiến bộ",
+    "about.reason5Text":
+        "Cấp độ, kỷ lục, 6 kỹ năng, chuỗi ngày và tổng kết năm, gom từ mọi game bạn chơi.",
+    "about.reason6Title":
+        "Rủ bạn qua Zalo",
+    "about.reason6Text":
+        "Gửi thẻ kết quả hoặc link thách đấu; nhóm bạn có chuỗi ngày và bảng điểm chung.",
+    "about.reason7Title":
+        "Mỗi ngày một thử thách",
+    "about.reason7Text":
+        "Thử thách hằng ngày, chuỗi ngày có ngày nghỉ, và sự kiện theo mùa như Giáng Sinh.",
+    "about.reason8Title":
+        "Đúng luật Việt Nam",
+    "about.reason8Text":
+        "Giới hạn giờ chơi cho người dưới 18 tuổi; không game bài, không cá cược.",
+    "about.reason9Title":
+        "Chơi ngay, tài khoản để sau",
+    "about.reason9Text":
+        "Tiến trình lưu trên máy bạn; đăng nhập Zalo khi muốn giữ nó trên mọi thiết bị.",
+    "about.reason10Title":
+        "Minh bạch, không câu người dùng bằng tiền",
+    "about.reason10Text":
+        "Công thức tuyển chọn công khai; không thưởng tiền cho giới thiệu, không số người dùng ảo.",
+    "adm.tabCuration":
+        "Duyệt game",
+    "cur.shelf.FEATURED":
+        "Nổi bật",
+    "cur.shelf.SHELF":
+        "Trên kệ",
+    "cur.shelf.TRIAL":
+        "Đang thử",
+    "cur.shelf.HIDDEN":
+        "Tạm ẩn",
+    "cur.shelf.REMOVED":
+        "Đã gỡ",
+    "cur.all":
+        "Tất cả",
+    "cur.search":
+        "Tìm theo tên game…",
+    "cur.snapshot":
+        "Điểm Q tính ngày {date}",
+    "cur.loadError":
+        "Không tải được danh sách.",
+    "cur.empty":
+        "Không có game nào khớp.",
+    "cur.page":
+        "Trang {page}/{pages}",
+    "cur.prev":
+        "Trước",
+    "cur.next":
+        "Sau",
+    "cur.sessions":
+        "{n} lượt tải / 28 ngày",
+    "cur.colShelf":
+        "Kệ",
+    "cur.colAge":
+        "Độ tuổi",
+    "cur.ageAll":
+        "Mọi lứa tuổi",
+    "cur.colSkill1":
+        "Kỹ năng chính",
+    "cur.colSkill2":
+        "Kỹ năng phụ",
+    "cur.noSkill":
+        "Không có",
+    "cur.colPanel":
+        "Điểm hội đồng P (0–100)",
+    "cur.reason":
+        "Lý do (lưu cho đội quản trị)",
+    "cur.save":
+        "Lưu",
+    "cur.saved":
+        "Đã lưu",
+    "cur.error":
+        "Không lưu được",
+    "cur.reasonRequired":
+        "Cần ghi lý do khi ẩn hoặc gỡ game",
 };
 
 const en: Catalogue = {
@@ -3003,13 +3151,13 @@ const en: Catalogue = {
     "about.title":
         "About Game9K",
     "about.subtitle":
-        "Your ultimate gaming companion for organizing, discovering, and sharing your gaming journey",
+        "An instant-play game portal for everyone: open and play, see yourself improve, bring your friends.",
     "about.missionTitle":
         "Our Mission",
     "about.missionP1":
-        "Welcome to Game9K! We're thrilled to have you here. At its core, Game9K is a \"worth playing\" game to-do list designed to help you keep track of your ever-growing library of video games.",
+        "Game9K picks the best web games so you can play right away on a phone or computer, with nothing to install and no account needed.",
     "about.missionP2":
-        "We understand how easy it is to accumulate a list of games you plan to “play someday,” only to find it becoming overwhelming. Game9K simplifies the process, allowing you to organize, prioritize, and manage your games in one convenient location.",
+        "Every round counts: your records, streak and skills grow across every game, and one link is all it takes to bring friends along.",
     "about.communityTitle":
         "Community-Driven",
     "about.communityP1":
@@ -3037,9 +3185,9 @@ const en: Catalogue = {
     "about.futureTitle":
         "Looking Forward",
     "about.futureP1":
-        "Join us on this journey as we continue to enhance Game9K, adding new features and improving the platform based on your feedback.",
+        "Next, Game9K opens to Vietnamese game studios: submit games, see real numbers and keep most of the revenue.",
     "about.futureP2":
-        "Together, let's make the world of gaming more organized and enjoyable. Happy gaming!",
+        "The full plan is on the Roadmap page. Have fun playing!",
     "about.contactTitle":
         "Get in Touch",
     "about.contactText":
@@ -3877,11 +4025,11 @@ const en: Catalogue = {
     "auth.errorTitle":
         "Oops, something went wrong.",
     "auth.errorBackPrefix":
-        "To go back to the sign in page, ",
+        "To try signing in again, ",
     "auth.successTitle":
-        "Success! Please check your email inbox for sign in link.",
+        "You're signed in!",
     "auth.successBackPrefix":
-        "Didn't receive an email? To go back to the sign-in page and try again, ",
+        "Your records and streak are now kept on every device. To go to the home page, ",
     "auth.clickHere":
         "click here",
     "modal.selectStatus":
@@ -4954,6 +5102,154 @@ const en: Catalogue = {
         "About",
     "gamepage.foldRelated":
         "Related games",
+    "roadmap.item.4.0.0.title":
+        "Phase 1 · Play now, get better, bring friends",
+    "roadmap.item.4.0.0.description":
+        "Game9K for every player: open and play, see your progress, and bring friends with one link.",
+    "roadmap.item.4.0.0.features.1":
+        "1,500+ instant-play games, curated by a quality score Q",
+    "roadmap.item.4.0.0.features.2":
+        "Result cards, records and friend challenges by link",
+    "roadmap.item.4.0.0.features.3":
+        "Daily challenge and a streak with rest days",
+    "roadmap.item.4.0.0.features.4":
+        "Levels, XP, badges and a six-skill profile",
+    "roadmap.item.4.0.0.features.5":
+        "Friend groups: shared streaks and leaderboards",
+    "roadmap.item.4.0.0.features.6":
+        "Weekly and yearly recaps with a card to share",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo sign-in; guest progress is kept when you sign in",
+    "roadmap.item.4.0.0.features.8":
+        "Christmas 2026 event",
+    "roadmap.item.4.0.0.improvements.1":
+        "Zalo-first sharing; the K factor is measured weekly",
+    "roadmap.item.4.0.0.improvements.2":
+        "Play-time limits for under-18s on every device",
+    "roadmap.item.4.0.0.improvements.3":
+        "Tidier on phones: bottom sheets, accordions, progressive loading",
+    "roadmap.item.4.0.0.fixes.1":
+        "Removed every card and gambling game",
+    "roadmap.item.5.0.0.title":
+        "Phase 2 · Open to game studios",
+    "roadmap.item.5.0.0.description":
+        "Vietnamese studios submit games, see their numbers and earn revenue; a Plus plan for players who want to support.",
+    "roadmap.item.5.0.0.features.1":
+        "Studio portal: submit games, studios keep 65% of revenue on Game9K traffic",
+    "roadmap.item.5.0.0.features.2":
+        "Studio dashboard and a soft test before going on the shelf",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: studio funding released by milestones",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: no ads and full history",
+    "roadmap.item.5.0.0.features.5":
+        "Push reminders for the daily challenge (opt-in)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Play-together rooms by link, once legal review is done",
+    "roadmap.item.6.0.0.title":
+        "Phase 3 · Game9K for business",
+    "roadmap.item.6.0.0.description":
+        "Bringing the curated catalogue into partners' apps (wallets, banks, carriers).",
+    "roadmap.item.6.0.0.features.1":
+        "A white-label build for the first one or two pilot partners",
+    "roadmap.item.6.0.0.features.2":
+        "A public Game9K for business page",
+    "about.reasonsTitle":
+        "10 reasons to play on Game9K",
+    "about.reason1Title":
+        "Vietnamese at the core",
+    "about.reason1Text":
+        "Interface, search and help in Vietnamese, plus 11 other languages.",
+    "about.reason2Title":
+        "Fast games come first",
+    "about.reason2Text":
+        "Load time is measured and counts toward the quality score; slow games drop down the shelf.",
+    "about.reason3Title":
+        "Built for phones first",
+    "about.reason3Text":
+        "Nothing to install; pages load progressively, with big buttons and bottom-sheet forms.",
+    "about.reason4Title":
+        "A curated shelf with open scores",
+    "about.reason4Text":
+        "Every game carries a Q score; tap it to see why the game made the shelf.",
+    "about.reason5Title":
+        "See yourself improve",
+    "about.reason5Text":
+        "Levels, records, six skills, streaks and a yearly recap, gathered from every game you play.",
+    "about.reason6Title":
+        "Bring friends via Zalo",
+    "about.reason6Text":
+        "Send a result card or a challenge link; friend groups share streaks and leaderboards.",
+    "about.reason7Title":
+        "A challenge every day",
+    "about.reason7Text":
+        "A daily challenge, a streak with rest days, and seasonal events like Christmas.",
+    "about.reason8Title":
+        "Within Vietnamese law",
+    "about.reason8Text":
+        "Play-time limits for under-18s; no card games, no gambling.",
+    "about.reason9Title":
+        "Play now, account later",
+    "about.reason9Text":
+        "Progress is saved on your device; sign in with Zalo when you want it on every device.",
+    "about.reason10Title":
+        "Transparent, no cash for clicks",
+    "about.reason10Text":
+        "The curation formula is public; no cash rewards for referrals, no inflated user numbers.",
+    "adm.tabCuration":
+        "Game review",
+    "cur.shelf.FEATURED":
+        "Featured",
+    "cur.shelf.SHELF":
+        "On shelf",
+    "cur.shelf.TRIAL":
+        "Trial",
+    "cur.shelf.HIDDEN":
+        "Hidden",
+    "cur.shelf.REMOVED":
+        "Removed",
+    "cur.all":
+        "All",
+    "cur.search":
+        "Search by game name…",
+    "cur.snapshot":
+        "Q computed on {date}",
+    "cur.loadError":
+        "Couldn't load the list.",
+    "cur.empty":
+        "No games match.",
+    "cur.page":
+        "Page {page}/{pages}",
+    "cur.prev":
+        "Previous",
+    "cur.next":
+        "Next",
+    "cur.sessions":
+        "{n} loads / 28 days",
+    "cur.colShelf":
+        "Shelf",
+    "cur.colAge":
+        "Age",
+    "cur.ageAll":
+        "All ages",
+    "cur.colSkill1":
+        "Main skill",
+    "cur.colSkill2":
+        "Second skill",
+    "cur.noSkill":
+        "None",
+    "cur.colPanel":
+        "Panel score P (0–100)",
+    "cur.reason":
+        "Reason (kept for the admin team)",
+    "cur.save":
+        "Save",
+    "cur.saved":
+        "Saved",
+    "cur.error":
+        "Couldn't save",
+    "cur.reasonRequired":
+        "A reason is needed to hide or remove a game",
 };
 
 const zh: Catalogue = {
@@ -5450,13 +5746,13 @@ const zh: Catalogue = {
     "about.title":
         "关于 Game9K",
     "about.subtitle":
-        "整理、发现并分享你的游戏旅程的终极伙伴",
+        "面向所有人的即玩游戏门户：打开即玩，看见进步，约上朋友。",
     "about.missionTitle":
         "我们的使命",
     "about.missionP1":
-        "欢迎来到 Game9K！我们很高兴你的到来。Game9K 本质上是一份「值得玩」的游戏待办清单，帮助你管理不断增长的游戏库。",
+        "Game9K 精选最好的网页游戏，手机或电脑上即点即玩，无需安装，也无需账号。",
     "about.missionP2":
-        "我们明白，列出一堆“以后要玩”的游戏是多么容易，然后发现它变得让人不堪重负。Game9K 简化了这个过程，让你能在一个地方整理、排序和管理你的游戏。",
+        "每一局都算数：你的纪录、连续天数和技能在所有游戏中累积，一条链接就能约上朋友。",
     "about.communityTitle":
         "由社区驱动",
     "about.communityP1":
@@ -5484,9 +5780,9 @@ const zh: Catalogue = {
     "about.futureTitle":
         "展望未来",
     "about.futureP1":
-        "加入我们的旅程，我们会持续改进 Game9K，根据你的反馈添加新功能并优化平台。",
+        "接下来，Game9K 将向越南游戏工作室开放：提交游戏、查看真实数据、拿走大部分收入。",
     "about.futureP2":
-        "让我们一起让游戏世界更有条理、更有乐趣。祝你游戏愉快！",
+        "完整计划请见路线图页面。玩得开心！",
     "about.contactTitle":
         "联系我们",
     "about.contactText":
@@ -6324,11 +6620,11 @@ const zh: Catalogue = {
     "auth.errorTitle":
         "抱歉，出了点问题。",
     "auth.errorBackPrefix":
-        "要返回登录页面，",
+        "要重新登录，",
     "auth.successTitle":
-        "成功！请查收邮箱中的登录链接。",
+        "登录成功！",
     "auth.successBackPrefix":
-        "没有收到邮件？要返回登录页面重试，",
+        "你的纪录和连续天数现在会在所有设备上保留。返回首页，",
     "auth.clickHere":
         "请点击此处",
     "modal.selectStatus":
@@ -7401,6 +7697,154 @@ const zh: Catalogue = {
         "简介",
     "gamepage.foldRelated":
         "相关游戏",
+    "roadmap.item.4.0.0.title":
+        "第一阶段 · 即玩、进步、约朋友",
+    "roadmap.item.4.0.0.description":
+        "面向所有玩家的 Game9K：打开即玩，看见自己的进步，一条链接约朋友。",
+    "roadmap.item.4.0.0.features.1":
+        "1500+ 款即玩游戏，按质量分 Q 精选",
+    "roadmap.item.4.0.0.features.2":
+        "成绩卡、纪录和链接好友挑战",
+    "roadmap.item.4.0.0.features.3":
+        "每日挑战和带休息日的连续天数",
+    "roadmap.item.4.0.0.features.4":
+        "等级、XP、徽章和六项技能档案",
+    "roadmap.item.4.0.0.features.5":
+        "好友群组：共同连续天数和排行榜",
+    "roadmap.item.4.0.0.features.6":
+        "每周和年度总结，附可分享卡片",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo 登录；登录后保留游客进度",
+    "roadmap.item.4.0.0.features.8":
+        "2026 圣诞活动",
+    "roadmap.item.4.0.0.improvements.1":
+        "优先 Zalo 分享；每周衡量 K 系数",
+    "roadmap.item.4.0.0.improvements.2":
+        "18 岁以下玩家的全设备时长限制",
+    "roadmap.item.4.0.0.improvements.3":
+        "手机端更简洁：底部弹层、折叠面板、渐进加载",
+    "roadmap.item.4.0.0.fixes.1":
+        "移除所有棋牌和博彩类游戏",
+    "roadmap.item.5.0.0.title":
+        "第二阶段 · 向游戏工作室开放",
+    "roadmap.item.5.0.0.description":
+        "越南工作室提交游戏、查看数据并获得收入；为想支持的玩家推出 Plus 方案。",
+    "roadmap.item.5.0.0.features.1":
+        "工作室门户：提交游戏，Game9K 流量收入工作室得 65%",
+    "roadmap.item.5.0.0.features.2":
+        "工作室数据面板和上架前的软测试",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad：按里程碑拨款支持工作室",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus：去广告并保留完整历史",
+    "roadmap.item.5.0.0.features.5":
+        "每日挑战推送提醒（可选开启）",
+    "roadmap.item.5.0.0.improvements.1":
+        "法律审核完成后推出链接组队房间",
+    "roadmap.item.6.0.0.title":
+        "第三阶段 · 企业版 Game9K",
+    "roadmap.item.6.0.0.description":
+        "将精选游戏库接入合作伙伴应用（钱包、银行、运营商）。",
+    "roadmap.item.6.0.0.features.1":
+        "为首批 1–2 个试点合作伙伴提供白标版本",
+    "roadmap.item.6.0.0.features.2":
+        "公开的企业版 Game9K 页面",
+    "about.reasonsTitle":
+        "在 Game9K 上玩的 10 个理由",
+    "about.reason1Title":
+        "以越南语为本",
+    "about.reason1Text":
+        "界面、搜索和帮助均有越南语，另有 11 种语言。",
+    "about.reason2Title":
+        "加载快的游戏优先",
+    "about.reason2Text":
+        "加载时间被计入质量分；慢的游戏会自动下沉。",
+    "about.reason3Title":
+        "手机优先设计",
+    "about.reason3Text":
+        "无需安装；页面渐进加载，按钮大，表单从底部弹出。",
+    "about.reason4Title":
+        "精选货架，分数公开",
+    "about.reason4Text":
+        "每款游戏都有 Q 分；点开即可看到它为何上架。",
+    "about.reason5Title":
+        "看见自己的进步",
+    "about.reason5Text":
+        "等级、纪录、六项技能、连续天数和年度总结，汇总自你玩过的每款游戏。",
+    "about.reason6Title":
+        "通过 Zalo 约朋友",
+    "about.reason6Text":
+        "发送成绩卡或挑战链接；好友群组共享连续天数和排行榜。",
+    "about.reason7Title":
+        "每天一个挑战",
+    "about.reason7Text":
+        "每日挑战、带休息日的连续天数，以及圣诞等季节活动。",
+    "about.reason8Title":
+        "遵守越南法律",
+    "about.reason8Text":
+        "18 岁以下限制游戏时长；无棋牌、无博彩。",
+    "about.reason9Title":
+        "先玩，账号以后再说",
+    "about.reason9Text":
+        "进度保存在你的设备上；想在所有设备同步时再用 Zalo 登录。",
+    "about.reason10Title":
+        "透明，不用现金诱导",
+    "about.reason10Text":
+        "精选公式公开；邀请不发现金，用户数不注水。",
+    "adm.tabCuration":
+        "游戏审核",
+    "cur.shelf.FEATURED":
+        "精选",
+    "cur.shelf.SHELF":
+        "已上架",
+    "cur.shelf.TRIAL":
+        "试运行",
+    "cur.shelf.HIDDEN":
+        "已隐藏",
+    "cur.shelf.REMOVED":
+        "已移除",
+    "cur.all":
+        "全部",
+    "cur.search":
+        "按游戏名搜索…",
+    "cur.snapshot":
+        "Q 计算于 {date}",
+    "cur.loadError":
+        "无法加载列表。",
+    "cur.empty":
+        "没有匹配的游戏。",
+    "cur.page":
+        "第 {page}/{pages} 页",
+    "cur.prev":
+        "上一页",
+    "cur.next":
+        "下一页",
+    "cur.sessions":
+        "{n} 次加载 / 28 天",
+    "cur.colShelf":
+        "货架",
+    "cur.colAge":
+        "年龄",
+    "cur.ageAll":
+        "所有年龄",
+    "cur.colSkill1":
+        "主要技能",
+    "cur.colSkill2":
+        "次要技能",
+    "cur.noSkill":
+        "无",
+    "cur.colPanel":
+        "评审分 P (0–100)",
+    "cur.reason":
+        "原因（供管理团队记录）",
+    "cur.save":
+        "保存",
+    "cur.saved":
+        "已保存",
+    "cur.error":
+        "保存失败",
+    "cur.reasonRequired":
+        "隐藏或移除游戏需要填写原因",
 };
 
 const es: Catalogue = {
@@ -7897,13 +8341,13 @@ const es: Catalogue = {
     "about.title":
         "Sobre Game9K",
     "about.subtitle":
-        "Tu compañero definitivo para organizar, descubrir y compartir tu trayectoria como jugador",
+        "Un portal de juegos al instante para todos: abre y juega, mira cómo mejoras, invita a tus amigos.",
     "about.missionTitle":
         "Nuestra misión",
     "about.missionP1":
-        "¡Bienvenido a Game9K! Nos alegra tenerte aquí. En esencia, Game9K es una lista de tareas de juegos \"que valen la pena\" diseñada para ayudarte a controlar tu biblioteca de videojuegos, que no deja de crecer.",
+        "Game9K elige los mejores juegos web para que juegues al momento en el móvil o el ordenador, sin instalar nada ni crear cuenta.",
     "about.missionP2":
-        "Sabemos lo fácil que es acumular una lista de juegos que planeas “jugar algún día” y acabar sintiéndote desbordado. Game9K simplifica el proceso y te permite organizar, priorizar y gestionar tus juegos en un solo lugar.",
+        "Cada partida cuenta: tus récords, tu racha y tus habilidades crecen en todos los juegos, y basta un enlace para invitar a tus amigos.",
     "about.communityTitle":
         "Impulsado por la comunidad",
     "about.communityP1":
@@ -7931,9 +8375,9 @@ const es: Catalogue = {
     "about.futureTitle":
         "Mirando al futuro",
     "about.futureP1":
-        "Acompáñanos en este camino mientras seguimos mejorando Game9K, añadiendo funciones y perfeccionando la plataforma con tus comentarios.",
+        "Lo siguiente: Game9K se abre a los estudios vietnamitas para enviar juegos, ver datos reales y quedarse con la mayor parte de los ingresos.",
     "about.futureP2":
-        "Juntos haremos que el mundo de los videojuegos sea más ordenado y divertido. ¡Feliz partida!",
+        "El plan completo está en la página Hoja de ruta. ¡Diviértete!",
     "about.contactTitle":
         "Contacta con nosotros",
     "about.contactText":
@@ -8771,11 +9215,11 @@ const es: Catalogue = {
     "auth.errorTitle":
         "Vaya, algo salió mal.",
     "auth.errorBackPrefix":
-        "Para volver a la página de inicio de sesión, ",
+        "Para intentar iniciar sesión de nuevo, ",
     "auth.successTitle":
-        "¡Listo! Revisa tu correo para encontrar el enlace de inicio de sesión.",
+        "¡Has iniciado sesión!",
     "auth.successBackPrefix":
-        "¿No recibiste el correo? Para volver a la página de inicio de sesión e intentarlo otra vez, ",
+        "Tus récords y tu racha ahora se guardan en todos tus dispositivos. Para ir al inicio, ",
     "auth.clickHere":
         "haz clic aquí",
     "modal.selectStatus":
@@ -9848,6 +10292,154 @@ const es: Catalogue = {
         "Acerca de",
     "gamepage.foldRelated":
         "Juegos relacionados",
+    "roadmap.item.4.0.0.title":
+        "Fase 1 · Juega ya, mejora, invita amigos",
+    "roadmap.item.4.0.0.description":
+        "Game9K para todos: abre y juega, ve tu progreso e invita amigos con un enlace.",
+    "roadmap.item.4.0.0.features.1":
+        "Más de 1.500 juegos al instante, seleccionados por la puntuación de calidad Q",
+    "roadmap.item.4.0.0.features.2":
+        "Tarjetas de resultado, récords y retos a amigos por enlace",
+    "roadmap.item.4.0.0.features.3":
+        "Reto diario y racha con días de descanso",
+    "roadmap.item.4.0.0.features.4":
+        "Niveles, XP, insignias y perfil de seis habilidades",
+    "roadmap.item.4.0.0.features.5":
+        "Grupos de amigos: rachas y clasificaciones compartidas",
+    "roadmap.item.4.0.0.features.6":
+        "Resúmenes semanales y anuales con tarjeta para compartir",
+    "roadmap.item.4.0.0.features.7":
+        "Inicio de sesión con Zalo; el progreso de invitado se conserva",
+    "roadmap.item.4.0.0.features.8":
+        "Evento de Navidad 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Compartir primero por Zalo; el factor K se mide cada semana",
+    "roadmap.item.4.0.0.improvements.2":
+        "Límites de tiempo para menores de 18 en todos los dispositivos",
+    "roadmap.item.4.0.0.improvements.3":
+        "Más ordenado en el móvil: paneles inferiores, acordeones, carga progresiva",
+    "roadmap.item.4.0.0.fixes.1":
+        "Retirados todos los juegos de cartas y de apuestas",
+    "roadmap.item.5.0.0.title":
+        "Fase 2 · Abierto a estudios de juegos",
+    "roadmap.item.5.0.0.description":
+        "Los estudios vietnamitas envían juegos, ven sus datos y ganan ingresos; plan Plus para quien quiera apoyar.",
+    "roadmap.item.5.0.0.features.1":
+        "Portal de estudios: envía juegos; el estudio recibe el 65% de los ingresos del tráfico de Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Panel para estudios y prueba suave antes de publicar",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: financiación por hitos para estudios",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: sin anuncios e historial completo",
+    "roadmap.item.5.0.0.features.5":
+        "Avisos push del reto diario (opcionales)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Salas para jugar juntos por enlace, tras la revisión legal",
+    "roadmap.item.6.0.0.title":
+        "Fase 3 · Game9K para empresas",
+    "roadmap.item.6.0.0.description":
+        "Llevar el catálogo seleccionado a las apps de socios (billeteras, bancos, operadoras).",
+    "roadmap.item.6.0.0.features.1":
+        "Versión white-label para los primeros 1–2 socios piloto",
+    "roadmap.item.6.0.0.features.2":
+        "Página pública de Game9K para empresas",
+    "about.reasonsTitle":
+        "10 razones para jugar en Game9K",
+    "about.reason1Title":
+        "Vietnamita de origen",
+    "about.reason1Text":
+        "Interfaz, búsqueda y ayuda en vietnamita, y en otros 11 idiomas.",
+    "about.reason2Title":
+        "Primero los juegos rápidos",
+    "about.reason2Text":
+        "El tiempo de carga se mide y cuenta en la puntuación de calidad; los juegos lentos bajan.",
+    "about.reason3Title":
+        "Pensado primero para el móvil",
+    "about.reason3Text":
+        "Nada que instalar; páginas que cargan poco a poco, botones grandes y formularios en panel inferior.",
+    "about.reason4Title":
+        "Estantería seleccionada con puntuaciones abiertas",
+    "about.reason4Text":
+        "Cada juego tiene una puntuación Q; tócala para ver por qué está en la estantería.",
+    "about.reason5Title":
+        "Mira cómo mejoras",
+    "about.reason5Text":
+        "Niveles, récords, seis habilidades, rachas y resumen anual, de todos los juegos que juegas.",
+    "about.reason6Title":
+        "Invita amigos por Zalo",
+    "about.reason6Text":
+        "Envía una tarjeta de resultado o un enlace de reto; los grupos comparten rachas y clasificaciones.",
+    "about.reason7Title":
+        "Un reto cada día",
+    "about.reason7Text":
+        "Reto diario, racha con días de descanso y eventos de temporada como Navidad.",
+    "about.reason8Title":
+        "Dentro de la ley vietnamita",
+    "about.reason8Text":
+        "Límites de tiempo para menores de 18; sin juegos de cartas ni apuestas.",
+    "about.reason9Title":
+        "Juega ya, la cuenta después",
+    "about.reason9Text":
+        "El progreso se guarda en tu dispositivo; inicia sesión con Zalo cuando lo quieras en todos.",
+    "about.reason10Title":
+        "Transparente, sin pagar por clics",
+    "about.reason10Text":
+        "La fórmula de selección es pública; sin premios en dinero por invitar ni cifras infladas.",
+    "adm.tabCuration":
+        "Revisión de juegos",
+    "cur.shelf.FEATURED":
+        "Destacado",
+    "cur.shelf.SHELF":
+        "En estantería",
+    "cur.shelf.TRIAL":
+        "En prueba",
+    "cur.shelf.HIDDEN":
+        "Oculto",
+    "cur.shelf.REMOVED":
+        "Retirado",
+    "cur.all":
+        "Todos",
+    "cur.search":
+        "Buscar por nombre…",
+    "cur.snapshot":
+        "Q calculado el {date}",
+    "cur.loadError":
+        "No se pudo cargar la lista.",
+    "cur.empty":
+        "Ningún juego coincide.",
+    "cur.page":
+        "Página {page}/{pages}",
+    "cur.prev":
+        "Anterior",
+    "cur.next":
+        "Siguiente",
+    "cur.sessions":
+        "{n} cargas / 28 días",
+    "cur.colShelf":
+        "Estantería",
+    "cur.colAge":
+        "Edad",
+    "cur.ageAll":
+        "Todas las edades",
+    "cur.colSkill1":
+        "Habilidad principal",
+    "cur.colSkill2":
+        "Habilidad secundaria",
+    "cur.noSkill":
+        "Ninguna",
+    "cur.colPanel":
+        "Puntuación del panel P (0–100)",
+    "cur.reason":
+        "Motivo (para el equipo de administración)",
+    "cur.save":
+        "Guardar",
+    "cur.saved":
+        "Guardado",
+    "cur.error":
+        "No se pudo guardar",
+    "cur.reasonRequired":
+        "Hace falta un motivo para ocultar o retirar un juego",
 };
 
 const hi: Catalogue = {
@@ -10344,13 +10936,13 @@ const hi: Catalogue = {
     "about.title":
         "Game9K के बारे में",
     "about.subtitle":
-        "आपकी गेमिंग यात्रा को व्यवस्थित करने, खोजने और साझा करने का बेहतरीन साथी",
+        "सबके लिए तुरंत खेलने वाला गेम पोर्टल: खोलें और खेलें, अपनी प्रगति देखें, दोस्तों को बुलाएँ।",
     "about.missionTitle":
         "हमारा मिशन",
     "about.missionP1":
-        "Game9K में आपका स्वागत है! हमें खुशी है कि आप यहाँ हैं। मूल रूप से Game9K \"खेलने लायक\" गेम की to-do सूची है, जो आपकी लगातार बढ़ती वीडियो गेम लाइब्रेरी को संभालने में मदद करती है।",
+        "Game9K सबसे अच्छे वेब गेम चुनता है ताकि आप फ़ोन या कंप्यूटर पर तुरंत खेल सकें, बिना इंस्टॉल और बिना अकाउंट।",
     "about.missionP2":
-        "हम समझते हैं कि “कभी तो खेलेंगे” वाले गेम की सूची बनाना कितना आसान है, और फिर वह कितनी भारी लगने लगती है। Game9K इस प्रक्रिया को आसान बनाता है, ताकि आप अपने गेम एक ही जगह पर व्यवस्थित, प्राथमिकता-अनुसार और प्रबंधित कर सकें।",
+        "हर राउंड मायने रखता है: आपके रिकॉर्ड, स्ट्रीक और कौशल हर गेम में बढ़ते हैं, और दोस्तों को बुलाने के लिए एक लिंक काफ़ी है।",
     "about.communityTitle":
         "समुदाय-संचालित",
     "about.communityP1":
@@ -10378,9 +10970,9 @@ const hi: Catalogue = {
     "about.futureTitle":
         "आगे की ओर",
     "about.futureP1":
-        "इस सफ़र में हमारे साथ रहें, जब हम Game9K को बेहतर बनाते रहेंगे, आपकी प्रतिक्रिया के आधार पर नई सुविधाएँ जोड़ते और मंच सुधारते रहेंगे।",
+        "आगे Game9K वियतनामी गेम स्टूडियो के लिए खुलेगा: गेम भेजें, असली आँकड़े देखें और कमाई का बड़ा हिस्सा पाएँ।",
     "about.futureP2":
-        "मिलकर गेमिंग की दुनिया को और व्यवस्थित और मज़ेदार बनाएँ। खेलते रहें!",
+        "पूरा प्लान रोडमैप पेज पर है। मज़े से खेलें!",
     "about.contactTitle":
         "संपर्क करें",
     "about.contactText":
@@ -11218,11 +11810,11 @@ const hi: Catalogue = {
     "auth.errorTitle":
         "क्षमा करें, कुछ गड़बड़ हो गई।",
     "auth.errorBackPrefix":
-        "साइन इन पेज पर वापस जाने के लिए, ",
+        "फिर से साइन इन करने के लिए, ",
     "auth.successTitle":
-        "सफल! साइन इन लिंक के लिए कृपया अपना ईमेल इनबॉक्स जाँचें।",
+        "आप साइन इन हो गए!",
     "auth.successBackPrefix":
-        "ईमेल नहीं मिला? साइन इन पेज पर वापस जाकर फिर से प्रयास करने के लिए, ",
+        "आपके रिकॉर्ड और स्ट्रीक अब हर डिवाइस पर सुरक्षित हैं। होम पेज पर जाने के लिए, ",
     "auth.clickHere":
         "यहाँ क्लिक करें",
     "modal.selectStatus":
@@ -12295,6 +12887,154 @@ const hi: Catalogue = {
         "परिचय",
     "gamepage.foldRelated":
         "संबंधित गेम",
+    "roadmap.item.4.0.0.title":
+        "चरण 1 · तुरंत खेलें, बेहतर बनें, दोस्तों को लाएँ",
+    "roadmap.item.4.0.0.description":
+        "हर खिलाड़ी के लिए Game9K: खोलें और खेलें, अपनी प्रगति देखें, एक लिंक से दोस्तों को बुलाएँ।",
+    "roadmap.item.4.0.0.features.1":
+        "1,500+ तुरंत खेलने वाले गेम, गुणवत्ता स्कोर Q से चुने गए",
+    "roadmap.item.4.0.0.features.2":
+        "रिज़ल्ट कार्ड, रिकॉर्ड और लिंक से दोस्तों को चुनौती",
+    "roadmap.item.4.0.0.features.3":
+        "रोज़ की चुनौती और आराम वाले दिनों के साथ स्ट्रीक",
+    "roadmap.item.4.0.0.features.4":
+        "लेवल, XP, बैज और छह कौशलों वाली प्रोफ़ाइल",
+    "roadmap.item.4.0.0.features.5":
+        "दोस्तों के समूह: साझा स्ट्रीक और लीडरबोर्ड",
+    "roadmap.item.4.0.0.features.6":
+        "साझा करने लायक कार्ड के साथ साप्ताहिक और सालाना सारांश",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo से साइन इन; साइन इन करने पर गेस्ट प्रगति बनी रहती है",
+    "roadmap.item.4.0.0.features.8":
+        "क्रिसमस 2026 इवेंट",
+    "roadmap.item.4.0.0.improvements.1":
+        "पहले Zalo से साझा; K फ़ैक्टर हर हफ़्ते मापा जाता है",
+    "roadmap.item.4.0.0.improvements.2":
+        "18 से कम उम्र वालों के लिए हर डिवाइस पर खेलने की समय सीमा",
+    "roadmap.item.4.0.0.improvements.3":
+        "फ़ोन पर ज़्यादा साफ़: बॉटम शीट, अकॉर्डियन, धीरे-धीरे लोडिंग",
+    "roadmap.item.4.0.0.fixes.1":
+        "सभी कार्ड और जुए वाले गेम हटाए गए",
+    "roadmap.item.5.0.0.title":
+        "चरण 2 · गेम स्टूडियो के लिए खुला",
+    "roadmap.item.5.0.0.description":
+        "वियतनामी स्टूडियो गेम भेजें, आँकड़े देखें और कमाएँ; सपोर्ट करने वालों के लिए Plus प्लान।",
+    "roadmap.item.5.0.0.features.1":
+        "स्टूडियो पोर्टल: गेम भेजें, Game9K ट्रैफ़िक की कमाई का 65% स्टूडियो को",
+    "roadmap.item.5.0.0.features.2":
+        "स्टूडियो डैशबोर्ड और शेल्फ़ पर आने से पहले सॉफ़्ट टेस्ट",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: माइलस्टोन के हिसाब से स्टूडियो फ़ंडिंग",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: बिना विज्ञापन और पूरी हिस्ट्री",
+    "roadmap.item.5.0.0.features.5":
+        "रोज़ की चुनौती के पुश रिमाइंडर (चाहें तो चालू करें)",
+    "roadmap.item.5.0.0.improvements.1":
+        "कानूनी समीक्षा के बाद लिंक से साथ खेलने वाले रूम",
+    "roadmap.item.6.0.0.title":
+        "चरण 3 · व्यवसायों के लिए Game9K",
+    "roadmap.item.6.0.0.description":
+        "चुने हुए गेम कैटलॉग को पार्टनर ऐप्स (वॉलेट, बैंक, टेलीकॉम) में लाना।",
+    "roadmap.item.6.0.0.features.1":
+        "पहले 1–2 पायलट पार्टनर के लिए व्हाइट-लेबल बिल्ड",
+    "roadmap.item.6.0.0.features.2":
+        "व्यवसायों के लिए Game9K का सार्वजनिक पेज",
+    "about.reasonsTitle":
+        "Game9K पर खेलने के 10 कारण",
+    "about.reason1Title":
+        "मूल रूप से वियतनामी",
+    "about.reason1Text":
+        "इंटरफ़ेस, खोज और मदद वियतनामी में, साथ में 11 और भाषाएँ।",
+    "about.reason2Title":
+        "तेज़ गेम पहले",
+    "about.reason2Text":
+        "लोड समय मापा जाता है और गुणवत्ता स्कोर में गिना जाता है; धीमे गेम नीचे चले जाते हैं।",
+    "about.reason3Title":
+        "पहले फ़ोन के लिए बना",
+    "about.reason3Text":
+        "कुछ इंस्टॉल नहीं करना; पेज धीरे-धीरे लोड होते हैं, बड़े बटन और नीचे से खुलने वाले फ़ॉर्म।",
+    "about.reason4Title":
+        "चुनी हुई शेल्फ़, खुले स्कोर",
+    "about.reason4Text":
+        "हर गेम का Q स्कोर है; टैप करके देखें कि गेम शेल्फ़ पर क्यों है।",
+    "about.reason5Title":
+        "अपनी प्रगति देखें",
+    "about.reason5Text":
+        "लेवल, रिकॉर्ड, छह कौशल, स्ट्रीक और सालाना सारांश — आपके खेले हर गेम से।",
+    "about.reason6Title":
+        "Zalo से दोस्तों को बुलाएँ",
+    "about.reason6Text":
+        "रिज़ल्ट कार्ड या चुनौती लिंक भेजें; दोस्तों के समूह में साझा स्ट्रीक और लीडरबोर्ड।",
+    "about.reason7Title":
+        "हर दिन एक चुनौती",
+    "about.reason7Text":
+        "रोज़ की चुनौती, आराम वाले दिनों के साथ स्ट्रीक, और क्रिसमस जैसे मौसमी इवेंट।",
+    "about.reason8Title":
+        "वियतनामी क़ानून के भीतर",
+    "about.reason8Text":
+        "18 से कम उम्र वालों के लिए समय सीमा; कोई कार्ड गेम नहीं, कोई जुआ नहीं।",
+    "about.reason9Title":
+        "अभी खेलें, अकाउंट बाद में",
+    "about.reason9Text":
+        "प्रगति आपके डिवाइस पर सेव होती है; हर डिवाइस पर चाहिए तो Zalo से साइन इन करें।",
+    "about.reason10Title":
+        "पारदर्शी, क्लिक के बदले पैसा नहीं",
+    "about.reason10Text":
+        "चयन का फ़ॉर्मूला सार्वजनिक है; रेफ़रल पर नकद इनाम नहीं, बढ़ा-चढ़ाकर यूज़र संख्या नहीं।",
+    "adm.tabCuration":
+        "गेम समीक्षा",
+    "cur.shelf.FEATURED":
+        "फ़ीचर्ड",
+    "cur.shelf.SHELF":
+        "शेल्फ़ पर",
+    "cur.shelf.TRIAL":
+        "ट्रायल",
+    "cur.shelf.HIDDEN":
+        "छिपा",
+    "cur.shelf.REMOVED":
+        "हटाया गया",
+    "cur.all":
+        "सभी",
+    "cur.search":
+        "गेम के नाम से खोजें…",
+    "cur.snapshot":
+        "Q की गणना {date} को",
+    "cur.loadError":
+        "सूची लोड नहीं हो सकी।",
+    "cur.empty":
+        "कोई गेम मेल नहीं खाता।",
+    "cur.page":
+        "पेज {page}/{pages}",
+    "cur.prev":
+        "पिछला",
+    "cur.next":
+        "अगला",
+    "cur.sessions":
+        "{n} लोड / 28 दिन",
+    "cur.colShelf":
+        "शेल्फ़",
+    "cur.colAge":
+        "आयु",
+    "cur.ageAll":
+        "सभी आयु",
+    "cur.colSkill1":
+        "मुख्य कौशल",
+    "cur.colSkill2":
+        "दूसरा कौशल",
+    "cur.noSkill":
+        "कोई नहीं",
+    "cur.colPanel":
+        "पैनल स्कोर P (0–100)",
+    "cur.reason":
+        "कारण (एडमिन टीम के लिए)",
+    "cur.save":
+        "सेव करें",
+    "cur.saved":
+        "सेव हो गया",
+    "cur.error":
+        "सेव नहीं हुआ",
+    "cur.reasonRequired":
+        "गेम छिपाने या हटाने के लिए कारण ज़रूरी है",
 };
 
 const ar: Catalogue = {
@@ -12791,13 +13531,13 @@ const ar: Catalogue = {
     "about.title":
         "حول Game9K",
     "about.subtitle":
-        "رفيقك المثالي لتنظيم رحلتك في الألعاب واكتشافها ومشاركتها",
+        "بوابة ألعاب فورية للجميع: افتح والعب، شاهد تقدّمك، وادعُ أصدقاءك.",
     "about.missionTitle":
         "مهمتنا",
     "about.missionP1":
-        "مرحبًا بك في Game9K! يسعدنا وجودك هنا. في جوهره، Game9K قائمة مهام لألعاب \"تستحق اللعب\"، صُممت لمساعدتك في إدارة مكتبتك المتنامية من ألعاب الفيديو.",
+        "يختار Game9K أفضل ألعاب الويب لتلعبها فورًا على الهاتف أو الحاسوب، دون تثبيت ودون حساب.",
     "about.missionP2":
-        "ندرك كم هو سهل أن تجمع قائمة ألعاب تنوي ”لعبها يومًا ما“ ثم تجدها مرهقة. يبسّط Game9K هذه العملية، ليتيح لك التنظيم والترتيب حسب الأولوية وإدارة ألعابك في مكان واحد.",
+        "كل جولة محسوبة: أرقامك وسلسلتك ومهاراتك تنمو عبر كل الألعاب، ورابط واحد يكفي لدعوة أصدقائك.",
     "about.communityTitle":
         "بمحرّك المجتمع",
     "about.communityP1":
@@ -12825,9 +13565,9 @@ const ar: Catalogue = {
     "about.futureTitle":
         "نظرة إلى المستقبل",
     "about.futureP1":
-        "انضم إلينا في هذه الرحلة بينما نواصل تطوير Game9K، بإضافة ميزات وتحسين المنصة وفقًا لملاحظاتك.",
+        "في المرحلة التالية ينفتح Game9K على استوديوهات الألعاب الفيتنامية: تقديم الألعاب ورؤية الأرقام الحقيقية والحصول على معظم الإيرادات.",
     "about.futureP2":
-        "لنعمل معًا على جعل عالم الألعاب أكثر تنظيمًا ومتعة. لعبًا ممتعًا!",
+        "الخطة كاملة في صفحة خارطة الطريق. استمتع باللعب!",
     "about.contactTitle":
         "تواصل معنا",
     "about.contactText":
@@ -13665,11 +14405,11 @@ const ar: Catalogue = {
     "auth.errorTitle":
         "عذرًا، حدث خطأ ما.",
     "auth.errorBackPrefix":
-        "للعودة إلى صفحة تسجيل الدخول، ",
+        "لمحاولة تسجيل الدخول مرة أخرى، ",
     "auth.successTitle":
-        "تم بنجاح! تحقق من بريدك الإلكتروني للحصول على رابط تسجيل الدخول.",
+        "تم تسجيل الدخول!",
     "auth.successBackPrefix":
-        "لم يصلك بريد؟ للعودة إلى صفحة تسجيل الدخول والمحاولة مرة أخرى، ",
+        "أصبحت أرقامك القياسية وسلسلة أيامك محفوظة على كل الأجهزة. للانتقال إلى الصفحة الرئيسية، ",
     "auth.clickHere":
         "انقر هنا",
     "modal.selectStatus":
@@ -14742,6 +15482,154 @@ const ar: Catalogue = {
         "نبذة",
     "gamepage.foldRelated":
         "ألعاب ذات صلة",
+    "roadmap.item.4.0.0.title":
+        "المرحلة 1 · العب فورًا، تقدّم، ادعُ أصدقاءك",
+    "roadmap.item.4.0.0.description":
+        "Game9K لكل لاعب: افتح والعب، شاهد تقدّمك، وادعُ أصدقاءك برابط واحد.",
+    "roadmap.item.4.0.0.features.1":
+        "أكثر من 1500 لعبة فورية مختارة بمؤشر الجودة Q",
+    "roadmap.item.4.0.0.features.2":
+        "بطاقات النتائج والأرقام القياسية وتحدّي الأصدقاء برابط",
+    "roadmap.item.4.0.0.features.3":
+        "تحدٍّ يومي وسلسلة أيام مع أيام راحة",
+    "roadmap.item.4.0.0.features.4":
+        "مستويات ونقاط خبرة وشارات وملف من ست مهارات",
+    "roadmap.item.4.0.0.features.5":
+        "مجموعات الأصدقاء: سلاسل وترتيب مشترك",
+    "roadmap.item.4.0.0.features.6":
+        "ملخصات أسبوعية وسنوية مع بطاقة للمشاركة",
+    "roadmap.item.4.0.0.features.7":
+        "تسجيل الدخول عبر Zalo؛ يُحفظ تقدّم الضيف عند الدخول",
+    "roadmap.item.4.0.0.features.8":
+        "فعالية عيد الميلاد 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "المشاركة عبر Zalo أولًا؛ يُقاس معامل K أسبوعيًا",
+    "roadmap.item.4.0.0.improvements.2":
+        "حدود وقت اللعب لمن هم دون 18 على كل الأجهزة",
+    "roadmap.item.4.0.0.improvements.3":
+        "أرتب على الهاتف: ألواح سفلية وقوائم قابلة للطي وتحميل تدريجي",
+    "roadmap.item.4.0.0.fixes.1":
+        "إزالة جميع ألعاب الورق والقمار",
+    "roadmap.item.5.0.0.title":
+        "المرحلة 2 · الانفتاح على استوديوهات الألعاب",
+    "roadmap.item.5.0.0.description":
+        "تقدّم الاستوديوهات الفيتنامية ألعابها وترى أرقامها وتحقق الإيرادات؛ وخطة Plus لمن يريد الدعم.",
+    "roadmap.item.5.0.0.features.1":
+        "بوابة الاستوديو: قدّم ألعابك واحصل على 65% من إيرادات زيارات Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "لوحة بيانات للاستوديو واختبار تمهيدي قبل العرض",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: تمويل الاستوديوهات على مراحل",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: بلا إعلانات مع السجل الكامل",
+    "roadmap.item.5.0.0.features.5":
+        "تنبيهات للتحدي اليومي (اختيارية)",
+    "roadmap.item.5.0.0.improvements.1":
+        "غرف لعب جماعي برابط بعد المراجعة القانونية",
+    "roadmap.item.6.0.0.title":
+        "المرحلة 3 · Game9K للأعمال",
+    "roadmap.item.6.0.0.description":
+        "إدخال المكتبة المختارة في تطبيقات الشركاء (المحافظ والبنوك وشركات الاتصالات).",
+    "roadmap.item.6.0.0.features.1":
+        "نسخة بعلامة الشريك لأول شريك أو شريكين تجريبيين",
+    "roadmap.item.6.0.0.features.2":
+        "صفحة عامة لـ Game9K للأعمال",
+    "about.reasonsTitle":
+        "10 أسباب للعب على Game9K",
+    "about.reason1Title":
+        "الفيتنامية من الأساس",
+    "about.reason1Text":
+        "الواجهة والبحث والمساعدة بالفيتنامية، مع 11 لغة أخرى.",
+    "about.reason2Title":
+        "الألعاب السريعة أولًا",
+    "about.reason2Text":
+        "يُقاس زمن التحميل ويدخل في مؤشر الجودة؛ وتتراجع الألعاب البطيئة.",
+    "about.reason3Title":
+        "مصمّم للهاتف أولًا",
+    "about.reason3Text":
+        "لا حاجة للتثبيت؛ صفحات تُحمَّل تدريجيًا وأزرار كبيرة ونماذج تنبثق من الأسفل.",
+    "about.reason4Title":
+        "رفّ مختار بدرجات معلنة",
+    "about.reason4Text":
+        "لكل لعبة درجة Q؛ اضغط عليها لترى سبب اختيارها.",
+    "about.reason5Title":
+        "شاهد تقدّمك",
+    "about.reason5Text":
+        "مستويات وأرقام قياسية وست مهارات وسلاسل وملخص سنوي من كل لعبة تلعبها.",
+    "about.reason6Title":
+        "ادعُ أصدقاءك عبر Zalo",
+    "about.reason6Text":
+        "أرسل بطاقة نتيجة أو رابط تحدٍّ؛ وتتشارك مجموعات الأصدقاء السلاسل والترتيب.",
+    "about.reason7Title":
+        "تحدٍّ كل يوم",
+    "about.reason7Text":
+        "تحدٍّ يومي وسلسلة بأيام راحة وفعاليات موسمية مثل عيد الميلاد.",
+    "about.reason8Title":
+        "ملتزم بالقانون الفيتنامي",
+    "about.reason8Text":
+        "حدود وقت للّاعبين دون 18؛ لا ألعاب ورق ولا قمار.",
+    "about.reason9Title":
+        "العب الآن والحساب لاحقًا",
+    "about.reason9Text":
+        "يُحفظ تقدّمك على جهازك؛ سجّل الدخول عبر Zalo متى أردته على كل الأجهزة.",
+    "about.reason10Title":
+        "شفافية بلا مكافآت مالية",
+    "about.reason10Text":
+        "معادلة الاختيار معلنة؛ لا مكافآت نقدية للإحالة ولا أرقام مستخدمين مضخّمة.",
+    "adm.tabCuration":
+        "مراجعة الألعاب",
+    "cur.shelf.FEATURED":
+        "مميّز",
+    "cur.shelf.SHELF":
+        "على الرف",
+    "cur.shelf.TRIAL":
+        "تجريبي",
+    "cur.shelf.HIDDEN":
+        "مخفي",
+    "cur.shelf.REMOVED":
+        "مُزال",
+    "cur.all":
+        "الكل",
+    "cur.search":
+        "ابحث باسم اللعبة…",
+    "cur.snapshot":
+        "حُسب Q في {date}",
+    "cur.loadError":
+        "تعذّر تحميل القائمة.",
+    "cur.empty":
+        "لا توجد ألعاب مطابقة.",
+    "cur.page":
+        "الصفحة {page}/{pages}",
+    "cur.prev":
+        "السابق",
+    "cur.next":
+        "التالي",
+    "cur.sessions":
+        "{n} تحميل / 28 يومًا",
+    "cur.colShelf":
+        "الرف",
+    "cur.colAge":
+        "العمر",
+    "cur.ageAll":
+        "كل الأعمار",
+    "cur.colSkill1":
+        "المهارة الرئيسية",
+    "cur.colSkill2":
+        "المهارة الثانوية",
+    "cur.noSkill":
+        "لا شيء",
+    "cur.colPanel":
+        "درجة اللجنة P (0–100)",
+    "cur.reason":
+        "السبب (لفريق الإدارة)",
+    "cur.save":
+        "حفظ",
+    "cur.saved":
+        "تم الحفظ",
+    "cur.error":
+        "تعذّر الحفظ",
+    "cur.reasonRequired":
+        "يلزم ذكر سبب لإخفاء لعبة أو إزالتها",
 };
 
 const fr: Catalogue = {
@@ -15238,13 +16126,13 @@ const fr: Catalogue = {
     "about.title":
         "À propos de Game9K",
     "about.subtitle":
-        "Votre compagnon idéal pour organiser, découvrir et partager votre parcours de joueur",
+        "Un portail de jeux instantanés pour tous : ouvrez et jouez, progressez, invitez vos amis.",
     "about.missionTitle":
         "Notre mission",
     "about.missionP1":
-        "Bienvenue sur Game9K ! Nous sommes ravis de vous accueillir. Au fond, Game9K est une to-do list de jeux \"qui valent le coup\" conçue pour vous aider à gérer votre ludothèque qui ne cesse de grandir.",
+        "Game9K sélectionne les meilleurs jeux web pour jouer tout de suite sur téléphone ou ordinateur, sans installation ni compte.",
     "about.missionP2":
-        "Nous savons à quel point il est facile d'accumuler une liste de jeux que vous prévoyez de « jouer un jour », avant de la trouver écrasante. Game9K simplifie ce processus et vous permet d'organiser, de prioriser et de gérer vos jeux au même endroit.",
+        "Chaque partie compte : records, série et compétences progressent sur tous les jeux, et un lien suffit pour inviter vos amis.",
     "about.communityTitle":
         "Porté par la communauté",
     "about.communityP1":
@@ -15272,9 +16160,9 @@ const fr: Catalogue = {
     "about.futureTitle":
         "Vers l'avenir",
     "about.futureP1":
-        "Rejoignez-nous dans cette aventure tandis que nous continuons d'améliorer Game9K, en ajoutant des fonctionnalités et en perfectionnant la plateforme selon vos retours.",
+        "Prochaine étape : Game9K s'ouvre aux studios vietnamiens pour soumettre leurs jeux, voir de vrais chiffres et garder l'essentiel des revenus.",
     "about.futureP2":
-        "Ensemble, rendons le monde du jeu vidéo plus ordonné et plus agréable. Bon jeu !",
+        "Le plan complet est sur la page Feuille de route. Bon jeu !",
     "about.contactTitle":
         "Nous contacter",
     "about.contactText":
@@ -16112,11 +17000,11 @@ const fr: Catalogue = {
     "auth.errorTitle":
         "Oups, une erreur est survenue.",
     "auth.errorBackPrefix":
-        "Pour revenir à la page de connexion, ",
+        "Pour réessayer de vous connecter, ",
     "auth.successTitle":
-        "Succès ! Vérifiez votre boîte mail pour trouver le lien de connexion.",
+        "Vous êtes connecté !",
     "auth.successBackPrefix":
-        "Pas d'e-mail reçu ? Pour revenir à la page de connexion et réessayer, ",
+        "Vos records et votre série sont désormais conservés sur tous vos appareils. Pour revenir à l'accueil, ",
     "auth.clickHere":
         "cliquez ici",
     "modal.selectStatus":
@@ -17189,6 +18077,154 @@ const fr: Catalogue = {
         "À propos",
     "gamepage.foldRelated":
         "Jeux associés",
+    "roadmap.item.4.0.0.title":
+        "Phase 1 · Jouer tout de suite, progresser, inviter ses amis",
+    "roadmap.item.4.0.0.description":
+        "Game9K pour tous : ouvrez et jouez, voyez vos progrès, invitez vos amis avec un lien.",
+    "roadmap.item.4.0.0.features.1":
+        "Plus de 1 500 jeux instantanés, sélectionnés par un score de qualité Q",
+    "roadmap.item.4.0.0.features.2":
+        "Cartes de résultat, records et défis entre amis par lien",
+    "roadmap.item.4.0.0.features.3":
+        "Défi du jour et série avec jours de repos",
+    "roadmap.item.4.0.0.features.4":
+        "Niveaux, XP, badges et profil à six compétences",
+    "roadmap.item.4.0.0.features.5":
+        "Groupes d'amis : séries et classements partagés",
+    "roadmap.item.4.0.0.features.6":
+        "Récaps hebdomadaires et annuels avec carte à partager",
+    "roadmap.item.4.0.0.features.7":
+        "Connexion Zalo ; la progression invitée est conservée",
+    "roadmap.item.4.0.0.features.8":
+        "Événement de Noël 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Partage Zalo d'abord ; facteur K mesuré chaque semaine",
+    "roadmap.item.4.0.0.improvements.2":
+        "Limites de temps de jeu pour les moins de 18 ans sur tous les appareils",
+    "roadmap.item.4.0.0.improvements.3":
+        "Plus clair sur mobile : panneaux, accordéons, chargement progressif",
+    "roadmap.item.4.0.0.fixes.1":
+        "Retrait de tous les jeux de cartes et d'argent",
+    "roadmap.item.5.0.0.title":
+        "Phase 2 · Ouverture aux studios",
+    "roadmap.item.5.0.0.description":
+        "Les studios vietnamiens soumettent leurs jeux, voient leurs chiffres et touchent des revenus ; une offre Plus pour qui veut soutenir.",
+    "roadmap.item.5.0.0.features.1":
+        "Portail studio : soumettez vos jeux, 65 % des revenus du trafic Game9K pour le studio",
+    "roadmap.item.5.0.0.features.2":
+        "Tableau de bord studio et test discret avant la mise en rayon",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad : financement des studios par étapes",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus : sans pub et historique complet",
+    "roadmap.item.5.0.0.features.5":
+        "Rappels push du défi du jour (sur activation)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Salons de jeu par lien, après avis juridique",
+    "roadmap.item.6.0.0.title":
+        "Phase 3 · Game9K pour les entreprises",
+    "roadmap.item.6.0.0.description":
+        "Intégrer le catalogue sélectionné aux applis partenaires (portefeuilles, banques, opérateurs).",
+    "roadmap.item.6.0.0.features.1":
+        "Version marque blanche pour les 1 ou 2 premiers partenaires pilotes",
+    "roadmap.item.6.0.0.features.2":
+        "Page publique Game9K pour les entreprises",
+    "about.reasonsTitle":
+        "10 raisons de jouer sur Game9K",
+    "about.reason1Title":
+        "Le vietnamien d'abord",
+    "about.reason1Text":
+        "Interface, recherche et aide en vietnamien, plus 11 autres langues.",
+    "about.reason2Title":
+        "Les jeux rapides d'abord",
+    "about.reason2Text":
+        "Le temps de chargement est mesuré et compte dans le score de qualité ; les jeux lents descendent.",
+    "about.reason3Title":
+        "Pensé d'abord pour le mobile",
+    "about.reason3Text":
+        "Rien à installer ; chargement progressif, gros boutons, formulaires en panneau bas.",
+    "about.reason4Title":
+        "Une sélection aux scores publics",
+    "about.reason4Text":
+        "Chaque jeu a un score Q ; touchez-le pour voir pourquoi il a été retenu.",
+    "about.reason5Title":
+        "Voyez vos progrès",
+    "about.reason5Text":
+        "Niveaux, records, six compétences, séries et récap annuel, sur tous vos jeux.",
+    "about.reason6Title":
+        "Invitez vos amis via Zalo",
+    "about.reason6Text":
+        "Envoyez une carte de résultat ou un lien de défi ; les groupes partagent séries et classements.",
+    "about.reason7Title":
+        "Un défi chaque jour",
+    "about.reason7Text":
+        "Défi du jour, série avec jours de repos et événements de saison comme Noël.",
+    "about.reason8Title":
+        "Dans le respect du droit vietnamien",
+    "about.reason8Text":
+        "Limites de temps pour les moins de 18 ans ; ni jeux de cartes ni jeux d'argent.",
+    "about.reason9Title":
+        "Jouez maintenant, le compte plus tard",
+    "about.reason9Text":
+        "La progression reste sur votre appareil ; connectez-vous avec Zalo pour l'avoir partout.",
+    "about.reason10Title":
+        "Transparent, pas d'argent contre des clics",
+    "about.reason10Text":
+        "La formule de sélection est publique ; pas de prime en argent au parrainage, pas de chiffres gonflés.",
+    "adm.tabCuration":
+        "Revue des jeux",
+    "cur.shelf.FEATURED":
+        "À la une",
+    "cur.shelf.SHELF":
+        "En rayon",
+    "cur.shelf.TRIAL":
+        "À l'essai",
+    "cur.shelf.HIDDEN":
+        "Masqué",
+    "cur.shelf.REMOVED":
+        "Retiré",
+    "cur.all":
+        "Tous",
+    "cur.search":
+        "Rechercher un jeu…",
+    "cur.snapshot":
+        "Q calculé le {date}",
+    "cur.loadError":
+        "Impossible de charger la liste.",
+    "cur.empty":
+        "Aucun jeu ne correspond.",
+    "cur.page":
+        "Page {page}/{pages}",
+    "cur.prev":
+        "Précédent",
+    "cur.next":
+        "Suivant",
+    "cur.sessions":
+        "{n} chargements / 28 j",
+    "cur.colShelf":
+        "Rayon",
+    "cur.colAge":
+        "Âge",
+    "cur.ageAll":
+        "Tout âge",
+    "cur.colSkill1":
+        "Compétence principale",
+    "cur.colSkill2":
+        "Compétence secondaire",
+    "cur.noSkill":
+        "Aucune",
+    "cur.colPanel":
+        "Note du jury P (0–100)",
+    "cur.reason":
+        "Motif (pour l'équipe d'administration)",
+    "cur.save":
+        "Enregistrer",
+    "cur.saved":
+        "Enregistré",
+    "cur.error":
+        "Échec de l'enregistrement",
+    "cur.reasonRequired":
+        "Un motif est requis pour masquer ou retirer un jeu",
 };
 
 const pt: Catalogue = {
@@ -17685,13 +18721,13 @@ const pt: Catalogue = {
     "about.title":
         "Sobre o Game9K",
     "about.subtitle":
-        "Seu companheiro definitivo para organizar, descobrir e compartilhar sua jornada nos games",
+        "Um portal de jogos instantâneos para todos: abra e jogue, veja sua evolução, chame os amigos.",
     "about.missionTitle":
         "Nossa missão",
     "about.missionP1":
-        "Bem-vindo ao Game9K! Ficamos felizes com sua presença. No fundo, o Game9K é uma lista de tarefas de jogos \"que valem a pena\" criada para ajudar você a administrar sua biblioteca de jogos, que só cresce.",
+        "O Game9K escolhe os melhores jogos web para você jogar na hora, no celular ou no computador, sem instalar nada e sem conta.",
     "about.missionP2":
-        "Sabemos como é fácil acumular uma lista de jogos que você planeja “jogar algum dia” e depois sentir que é demais. O Game9K simplifica o processo, permitindo organizar, priorizar e gerenciar seus jogos em um só lugar.",
+        "Cada partida conta: seus recordes, sequência e habilidades crescem em todos os jogos, e um link basta para chamar os amigos.",
     "about.communityTitle":
         "Feito pela comunidade",
     "about.communityP1":
@@ -17719,9 +18755,9 @@ const pt: Catalogue = {
     "about.futureTitle":
         "Olhando adiante",
     "about.futureP1":
-        "Junte-se a nós nesta jornada enquanto continuamos melhorando o Game9K, adicionando recursos e aprimorando a plataforma com base no seu feedback.",
+        "A seguir, o Game9K se abre aos estúdios vietnamitas: enviar jogos, ver números reais e ficar com a maior parte da receita.",
     "about.futureP2":
-        "Juntos, vamos tornar o mundo dos games mais organizado e divertido. Boa jogatina!",
+        "O plano completo está na página Roteiro. Divirta-se!",
     "about.contactTitle":
         "Fale conosco",
     "about.contactText":
@@ -18559,11 +19595,11 @@ const pt: Catalogue = {
     "auth.errorTitle":
         "Opa, algo deu errado.",
     "auth.errorBackPrefix":
-        "Para voltar à página de login, ",
+        "Para tentar entrar de novo, ",
     "auth.successTitle":
-        "Sucesso! Verifique sua caixa de entrada para encontrar o link de acesso.",
+        "Você entrou!",
     "auth.successBackPrefix":
-        "Não recebeu o e-mail? Para voltar à página de login e tentar novamente, ",
+        "Seus recordes e sua sequência agora ficam salvos em todos os aparelhos. Para ir à página inicial, ",
     "auth.clickHere":
         "clique aqui",
     "modal.selectStatus":
@@ -19636,6 +20672,154 @@ const pt: Catalogue = {
         "Sobre",
     "gamepage.foldRelated":
         "Jogos relacionados",
+    "roadmap.item.4.0.0.title":
+        "Fase 1 · Jogue já, evolua, chame os amigos",
+    "roadmap.item.4.0.0.description":
+        "Game9K para todos: abra e jogue, veja seu progresso e chame amigos com um link.",
+    "roadmap.item.4.0.0.features.1":
+        "Mais de 1.500 jogos instantâneos, selecionados pela nota de qualidade Q",
+    "roadmap.item.4.0.0.features.2":
+        "Cartões de resultado, recordes e desafios entre amigos por link",
+    "roadmap.item.4.0.0.features.3":
+        "Desafio diário e sequência com dias de folga",
+    "roadmap.item.4.0.0.features.4":
+        "Níveis, XP, insígnias e perfil de seis habilidades",
+    "roadmap.item.4.0.0.features.5":
+        "Grupos de amigos: sequências e placares compartilhados",
+    "roadmap.item.4.0.0.features.6":
+        "Resumos semanais e anuais com cartão para compartilhar",
+    "roadmap.item.4.0.0.features.7":
+        "Login com Zalo; o progresso de convidado é mantido",
+    "roadmap.item.4.0.0.features.8":
+        "Evento de Natal 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Compartilhamento pelo Zalo primeiro; fator K medido toda semana",
+    "roadmap.item.4.0.0.improvements.2":
+        "Limite de tempo de jogo para menores de 18 em todos os aparelhos",
+    "roadmap.item.4.0.0.improvements.3":
+        "Mais organizado no celular: painéis inferiores, acordeões, carregamento gradual",
+    "roadmap.item.4.0.0.fixes.1":
+        "Removidos todos os jogos de cartas e de apostas",
+    "roadmap.item.5.0.0.title":
+        "Fase 2 · Aberto para estúdios de jogos",
+    "roadmap.item.5.0.0.description":
+        "Estúdios vietnamitas enviam jogos, veem seus números e recebem receita; plano Plus para quem quiser apoiar.",
+    "roadmap.item.5.0.0.features.1":
+        "Portal de estúdios: envie jogos; o estúdio fica com 65% da receita do tráfego do Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Painel para estúdios e teste suave antes de ir para a vitrine",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: financiamento de estúdios por marcos",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: sem anúncios e histórico completo",
+    "roadmap.item.5.0.0.features.5":
+        "Lembretes push do desafio diário (opcional)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Salas para jogar junto por link, após análise jurídica",
+    "roadmap.item.6.0.0.title":
+        "Fase 3 · Game9K para empresas",
+    "roadmap.item.6.0.0.description":
+        "Levar o catálogo selecionado aos apps de parceiros (carteiras, bancos, operadoras).",
+    "roadmap.item.6.0.0.features.1":
+        "Versão white-label para os primeiros 1–2 parceiros-piloto",
+    "roadmap.item.6.0.0.features.2":
+        "Página pública do Game9K para empresas",
+    "about.reasonsTitle":
+        "10 motivos para jogar no Game9K",
+    "about.reason1Title":
+        "Vietnamita de origem",
+    "about.reason1Text":
+        "Interface, busca e ajuda em vietnamita, além de outros 11 idiomas.",
+    "about.reason2Title":
+        "Jogos rápidos primeiro",
+    "about.reason2Text":
+        "O tempo de carregamento é medido e entra na nota de qualidade; jogos lentos descem na vitrine.",
+    "about.reason3Title":
+        "Feito primeiro para o celular",
+    "about.reason3Text":
+        "Nada para instalar; páginas carregam aos poucos, botões grandes e formulários em painel inferior.",
+    "about.reason4Title":
+        "Vitrine selecionada com notas abertas",
+    "about.reason4Text":
+        "Cada jogo tem uma nota Q; toque para ver por que ele está na vitrine.",
+    "about.reason5Title":
+        "Veja sua evolução",
+    "about.reason5Text":
+        "Níveis, recordes, seis habilidades, sequências e resumo anual, de todos os seus jogos.",
+    "about.reason6Title":
+        "Chame amigos pelo Zalo",
+    "about.reason6Text":
+        "Envie um cartão de resultado ou link de desafio; grupos de amigos compartilham sequências e placares.",
+    "about.reason7Title":
+        "Um desafio por dia",
+    "about.reason7Text":
+        "Desafio diário, sequência com folgas e eventos sazonais como o Natal.",
+    "about.reason8Title":
+        "Dentro da lei vietnamita",
+    "about.reason8Text":
+        "Limite de tempo para menores de 18; sem jogos de cartas, sem apostas.",
+    "about.reason9Title":
+        "Jogue agora, conta depois",
+    "about.reason9Text":
+        "O progresso fica no seu aparelho; entre com o Zalo quando quiser em todos.",
+    "about.reason10Title":
+        "Transparente, sem dinheiro por cliques",
+    "about.reason10Text":
+        "A fórmula de seleção é pública; sem prêmio em dinheiro por indicação, sem números inflados.",
+    "adm.tabCuration":
+        "Revisão de jogos",
+    "cur.shelf.FEATURED":
+        "Destaque",
+    "cur.shelf.SHELF":
+        "Na vitrine",
+    "cur.shelf.TRIAL":
+        "Em teste",
+    "cur.shelf.HIDDEN":
+        "Oculto",
+    "cur.shelf.REMOVED":
+        "Removido",
+    "cur.all":
+        "Todos",
+    "cur.search":
+        "Buscar pelo nome…",
+    "cur.snapshot":
+        "Q calculado em {date}",
+    "cur.loadError":
+        "Não foi possível carregar a lista.",
+    "cur.empty":
+        "Nenhum jogo corresponde.",
+    "cur.page":
+        "Página {page}/{pages}",
+    "cur.prev":
+        "Anterior",
+    "cur.next":
+        "Próxima",
+    "cur.sessions":
+        "{n} carregamentos / 28 dias",
+    "cur.colShelf":
+        "Vitrine",
+    "cur.colAge":
+        "Idade",
+    "cur.ageAll":
+        "Todas as idades",
+    "cur.colSkill1":
+        "Habilidade principal",
+    "cur.colSkill2":
+        "Habilidade secundária",
+    "cur.noSkill":
+        "Nenhuma",
+    "cur.colPanel":
+        "Nota do painel P (0–100)",
+    "cur.reason":
+        "Motivo (para a equipe de administração)",
+    "cur.save":
+        "Salvar",
+    "cur.saved":
+        "Salvo",
+    "cur.error":
+        "Não foi possível salvar",
+    "cur.reasonRequired":
+        "É preciso um motivo para ocultar ou remover um jogo",
 };
 
 const ru: Catalogue = {
@@ -20132,13 +21316,13 @@ const ru: Catalogue = {
     "about.title":
         "О Game9K",
     "about.subtitle":
-        "Ваш идеальный спутник для организации, поиска и обмена своим игровым опытом",
+        "Портал мгновенных игр для всех: открыл и играешь, видишь свой рост, зовёшь друзей.",
     "about.missionTitle":
         "Наша миссия",
     "about.missionP1":
-        "Добро пожаловать в Game9K! Мы рады видеть вас здесь. По сути, Game9K — это список дел из игр, «в которые стоит сыграть», созданный помочь вам управлять постоянно растущей библиотекой видеоигр.",
+        "Game9K отбирает лучшие веб-игры, чтобы вы играли сразу на телефоне или компьютере — без установки и без аккаунта.",
     "about.missionP2":
-        "Мы понимаем, как легко накопить список игр, которые вы планируете «когда-нибудь пройти», а потом понять, что он подавляет. Game9K упрощает процесс: вы можете упорядочивать, расставлять приоритеты и управлять играми в одном месте.",
+        "Каждый раунд на счету: рекорды, серия и навыки растут во всех играх, а чтобы позвать друзей, хватит одной ссылки.",
     "about.communityTitle":
         "Создано сообществом",
     "about.communityP1":
@@ -20166,9 +21350,9 @@ const ru: Catalogue = {
     "about.futureTitle":
         "Взгляд вперёд",
     "about.futureP1":
-        "Присоединяйтесь к нам: мы продолжаем улучшать Game9K, добавляем функции и дорабатываем платформу с учётом ваших отзывов.",
+        "Дальше Game9K откроется для вьетнамских студий: публикация игр, реальная статистика и большая часть дохода.",
     "about.futureP2":
-        "Вместе сделаем мир игр более организованным и приятным. Удачной игры!",
+        "Весь план — на странице «Дорожная карта». Приятной игры!",
     "about.contactTitle":
         "Связаться с нами",
     "about.contactText":
@@ -21006,11 +22190,11 @@ const ru: Catalogue = {
     "auth.errorTitle":
         "Увы, что-то пошло не так.",
     "auth.errorBackPrefix":
-        "Чтобы вернуться на страницу входа, ",
+        "Чтобы снова попробовать войти, ",
     "auth.successTitle":
-        "Готово! Проверьте почту — там ссылка для входа.",
+        "Вы вошли!",
     "auth.successBackPrefix":
-        "Не получили письмо? Чтобы вернуться на страницу входа и попробовать снова, ",
+        "Ваши рекорды и серия дней теперь сохраняются на всех устройствах. Чтобы перейти на главную, ",
     "auth.clickHere":
         "нажмите здесь",
     "modal.selectStatus":
@@ -22083,6 +23267,154 @@ const ru: Catalogue = {
         "Об игре",
     "gamepage.foldRelated":
         "Похожие игры",
+    "roadmap.item.4.0.0.title":
+        "Этап 1 · Играй сразу, расти, зови друзей",
+    "roadmap.item.4.0.0.description":
+        "Game9K для всех: открыл и играешь, видишь свой прогресс, зовёшь друзей одной ссылкой.",
+    "roadmap.item.4.0.0.features.1":
+        "Более 1500 мгновенных игр, отобранных по оценке качества Q",
+    "roadmap.item.4.0.0.features.2":
+        "Карточки результатов, рекорды и вызовы друзьям по ссылке",
+    "roadmap.item.4.0.0.features.3":
+        "Ежедневное испытание и серия дней с днями отдыха",
+    "roadmap.item.4.0.0.features.4":
+        "Уровни, опыт, значки и профиль из шести навыков",
+    "roadmap.item.4.0.0.features.5":
+        "Группы друзей: общие серии и таблицы лидеров",
+    "roadmap.item.4.0.0.features.6":
+        "Итоги недели и года с карточкой для публикации",
+    "roadmap.item.4.0.0.features.7":
+        "Вход через Zalo; прогресс гостя сохраняется при входе",
+    "roadmap.item.4.0.0.features.8":
+        "Рождественское событие 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Сначала Zalo; коэффициент K измеряется каждую неделю",
+    "roadmap.item.4.0.0.improvements.2":
+        "Ограничение времени игры для младше 18 на всех устройствах",
+    "roadmap.item.4.0.0.improvements.3":
+        "Аккуратнее на телефоне: нижние панели, аккордеоны, постепенная загрузка",
+    "roadmap.item.4.0.0.fixes.1":
+        "Удалены все карточные и азартные игры",
+    "roadmap.item.5.0.0.title":
+        "Этап 2 · Открыто для игровых студий",
+    "roadmap.item.5.0.0.description":
+        "Вьетнамские студии публикуют игры, видят статистику и зарабатывают; подписка Plus для тех, кто хочет поддержать.",
+    "roadmap.item.5.0.0.features.1":
+        "Портал студий: публикуйте игры, студии получают 65% дохода с трафика Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Панель студии и мягкий тест перед выходом на витрину",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: финансирование студий по этапам",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: без рекламы и с полной историей",
+    "roadmap.item.5.0.0.features.5":
+        "Push-напоминания о ежедневном испытании (по желанию)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Комнаты для совместной игры по ссылке — после юридической проверки",
+    "roadmap.item.6.0.0.title":
+        "Этап 3 · Game9K для бизнеса",
+    "roadmap.item.6.0.0.description":
+        "Встраивание отобранного каталога в приложения партнёров (кошельки, банки, операторы).",
+    "roadmap.item.6.0.0.features.1":
+        "White-label-версия для первых 1–2 пилотных партнёров",
+    "roadmap.item.6.0.0.features.2":
+        "Публичная страница Game9K для бизнеса",
+    "about.reasonsTitle":
+        "10 причин играть на Game9K",
+    "about.reason1Title":
+        "Вьетнамский в основе",
+    "about.reason1Text":
+        "Интерфейс, поиск и справка на вьетнамском и ещё 11 языках.",
+    "about.reason2Title":
+        "Быстрые игры — в приоритете",
+    "about.reason2Text":
+        "Время загрузки измеряется и входит в оценку качества; медленные игры опускаются ниже.",
+    "about.reason3Title":
+        "Сначала — для телефона",
+    "about.reason3Text":
+        "Ничего не нужно устанавливать; страницы грузятся постепенно, крупные кнопки, формы снизу экрана.",
+    "about.reason4Title":
+        "Отобранная витрина с открытыми оценками",
+    "about.reason4Text":
+        "У каждой игры есть оценка Q — нажмите, чтобы узнать, почему её выбрали.",
+    "about.reason5Title":
+        "Видите свой рост",
+    "about.reason5Text":
+        "Уровни, рекорды, шесть навыков, серии и итоги года — по всем вашим играм.",
+    "about.reason6Title":
+        "Зовите друзей через Zalo",
+    "about.reason6Text":
+        "Отправьте карточку результата или ссылку-вызов; группы друзей делят серии и таблицы лидеров.",
+    "about.reason7Title":
+        "Испытание каждый день",
+    "about.reason7Text":
+        "Ежедневное испытание, серия с днями отдыха и сезонные события вроде Рождества.",
+    "about.reason8Title":
+        "В рамках закона Вьетнама",
+    "about.reason8Text":
+        "Ограничение времени для младше 18; без карточных и азартных игр.",
+    "about.reason9Title":
+        "Играйте сейчас, аккаунт потом",
+    "about.reason9Text":
+        "Прогресс хранится на устройстве; войдите через Zalo, чтобы он был на всех устройствах.",
+    "about.reason10Title":
+        "Прозрачно, без денег за клики",
+    "about.reason10Text":
+        "Формула отбора открыта; никаких денежных бонусов за приглашения и накрученных цифр.",
+    "adm.tabCuration":
+        "Отбор игр",
+    "cur.shelf.FEATURED":
+        "Избранное",
+    "cur.shelf.SHELF":
+        "На витрине",
+    "cur.shelf.TRIAL":
+        "На пробе",
+    "cur.shelf.HIDDEN":
+        "Скрыто",
+    "cur.shelf.REMOVED":
+        "Удалено",
+    "cur.all":
+        "Все",
+    "cur.search":
+        "Поиск по названию…",
+    "cur.snapshot":
+        "Q рассчитан {date}",
+    "cur.loadError":
+        "Не удалось загрузить список.",
+    "cur.empty":
+        "Нет подходящих игр.",
+    "cur.page":
+        "Страница {page}/{pages}",
+    "cur.prev":
+        "Назад",
+    "cur.next":
+        "Далее",
+    "cur.sessions":
+        "{n} загрузок / 28 дн.",
+    "cur.colShelf":
+        "Витрина",
+    "cur.colAge":
+        "Возраст",
+    "cur.ageAll":
+        "Для всех",
+    "cur.colSkill1":
+        "Основной навык",
+    "cur.colSkill2":
+        "Доп. навык",
+    "cur.noSkill":
+        "Нет",
+    "cur.colPanel":
+        "Оценка жюри P (0–100)",
+    "cur.reason":
+        "Причина (для команды модераторов)",
+    "cur.save":
+        "Сохранить",
+    "cur.saved":
+        "Сохранено",
+    "cur.error":
+        "Не удалось сохранить",
+    "cur.reasonRequired":
+        "Чтобы скрыть или удалить игру, укажите причину",
 };
 
 const ja: Catalogue = {
@@ -22579,13 +23911,13 @@ const ja: Catalogue = {
     "about.title":
         "Game9K について",
     "about.subtitle":
-        "ゲームの歩みを整理し、発見し、共有するための最高の相棒",
+        "みんなのためのすぐ遊べるゲームポータル：開いて遊び、上達を実感し、友だちを誘おう。",
     "about.missionTitle":
         "私たちの使命",
     "about.missionP1":
-        "Game9K へようこそ！お越しいただき嬉しく思います。Game9K は本質的に「プレイする価値あり」ゲームの to-do リストで、増え続けるビデオゲームのライブラリを管理するためのツールです。",
+        "Game9K は最高のウェブゲームを厳選。スマホでもPCでも、インストール不要・アカウント不要ですぐ遊べます。",
     "about.missionP2":
-        "「いつかやろう」と思ってゲームを積んでいき、気づけば手に負えなくなる——その大変さはよく分かっています。Game9K はその流れをシンプルにし、一か所で整理・優先順位づけ・管理ができるようにします。",
+        "1回1回が記録に：記録、連続日数、スキルはすべてのゲームで積み上がり、リンク一つで友だちを誘えます。",
     "about.communityTitle":
         "コミュニティ主導",
     "about.communityP1":
@@ -22613,9 +23945,9 @@ const ja: Catalogue = {
     "about.futureTitle":
         "これから",
     "about.futureP1":
-        "これからも Game9K を改善し、皆さんのフィードバックをもとに新機能の追加とプラットフォームの向上を続けます。ぜひ一緒に歩んでください。",
+        "次は、ベトナムのゲームスタジオに開放します。ゲームを投稿し、実際の数値を見て、収益の大部分を受け取れます。",
     "about.futureP2":
-        "一緒にゲームの世界をもっと整理された楽しい場所にしましょう。よいゲームライフを！",
+        "計画の全体はロードマップのページにあります。楽しく遊んでね！",
     "about.contactTitle":
         "お問い合わせ",
     "about.contactText":
@@ -23453,11 +24785,11 @@ const ja: Catalogue = {
     "auth.errorTitle":
         "問題が発生しました。",
     "auth.errorBackPrefix":
-        "サインインページに戻るには、",
+        "もう一度ログインするには、",
     "auth.successTitle":
-        "成功しました！サインイン用リンクをご確認ください。",
+        "ログインしました！",
     "auth.successBackPrefix":
-        "メールが届かない場合、サインインページに戻ってやり直すには、",
+        "記録と連続日数はすべての端末で保持されます。ホームに戻るには、",
     "auth.clickHere":
         "こちらをクリック",
     "modal.selectStatus":
@@ -24530,6 +25862,154 @@ const ja: Catalogue = {
         "概要",
     "gamepage.foldRelated":
         "関連ゲーム",
+    "roadmap.item.4.0.0.title":
+        "フェーズ1 · すぐ遊ぶ、上達する、友だちを誘う",
+    "roadmap.item.4.0.0.description":
+        "すべてのプレイヤーのための Game9K：開いてすぐ遊び、上達を実感し、リンク一つで友だちを誘える。",
+    "roadmap.item.4.0.0.features.1":
+        "1,500本以上のすぐ遊べるゲームを品質スコアQで厳選",
+    "roadmap.item.4.0.0.features.2":
+        "リザルトカード、記録、リンクで友だちに挑戦",
+    "roadmap.item.4.0.0.features.3":
+        "デイリーチャレンジと休みの日がある連続記録",
+    "roadmap.item.4.0.0.features.4":
+        "レベル、XP、バッジ、6つのスキルプロフィール",
+    "roadmap.item.4.0.0.features.5":
+        "友だちグループ：共有の連続記録とランキング",
+    "roadmap.item.4.0.0.features.6":
+        "シェアできるカード付きの週・年まとめ",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo ログイン；ゲストの進行状況はログイン時に引き継ぎ",
+    "roadmap.item.4.0.0.features.8":
+        "クリスマス2026イベント",
+    "roadmap.item.4.0.0.improvements.1":
+        "Zalo優先の共有；K係数を毎週計測",
+    "roadmap.item.4.0.0.improvements.2":
+        "18歳未満のプレイ時間制限（全端末）",
+    "roadmap.item.4.0.0.improvements.3":
+        "スマホでより見やすく：ボトムシート、アコーディオン、段階的読み込み",
+    "roadmap.item.4.0.0.fixes.1":
+        "カード・ギャンブル系ゲームをすべて削除",
+    "roadmap.item.5.0.0.title":
+        "フェーズ2 · ゲームスタジオに開放",
+    "roadmap.item.5.0.0.description":
+        "ベトナムのスタジオがゲームを投稿し、数値を見て収益を得る；応援したいプレイヤー向けの Plus。",
+    "roadmap.item.5.0.0.features.1":
+        "スタジオポータル：ゲームを投稿、Game9K流入の収益の65%をスタジオへ",
+    "roadmap.item.5.0.0.features.2":
+        "スタジオ用ダッシュボードと棚に並ぶ前のソフトテスト",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad：マイルストーンごとのスタジオ支援",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus：広告なし・全履歴",
+    "roadmap.item.5.0.0.features.5":
+        "デイリーチャレンジのプッシュ通知（任意）",
+    "roadmap.item.5.0.0.improvements.1":
+        "法的確認後にリンクで一緒に遊べるルーム",
+    "roadmap.item.6.0.0.title":
+        "フェーズ3 · 企業向け Game9K",
+    "roadmap.item.6.0.0.description":
+        "厳選カタログをパートナーのアプリ（ウォレット、銀行、通信会社）へ。",
+    "roadmap.item.6.0.0.features.1":
+        "最初の1〜2社のパイロット向けホワイトラベル版",
+    "roadmap.item.6.0.0.features.2":
+        "企業向け Game9K の公開ページ",
+    "about.reasonsTitle":
+        "Game9K で遊ぶ10の理由",
+    "about.reason1Title":
+        "ベトナム語ファースト",
+    "about.reason1Text":
+        "画面・検索・ヘルプはベトナム語、ほか11言語に対応。",
+    "about.reason2Title":
+        "速いゲームを優先",
+    "about.reason2Text":
+        "読み込み時間を計測して品質スコアに反映。遅いゲームは棚の下へ。",
+    "about.reason3Title":
+        "スマホ優先の設計",
+    "about.reason3Text":
+        "インストール不要。段階的に読み込み、大きなボタン、下から開くフォーム。",
+    "about.reason4Title":
+        "厳選の棚とスコア公開",
+    "about.reason4Text":
+        "各ゲームにQスコア。タップすると棚に並んだ理由がわかります。",
+    "about.reason5Title":
+        "上達が見える",
+    "about.reason5Text":
+        "レベル、記録、6つのスキル、連続日数、年間まとめを全ゲームから集計。",
+    "about.reason6Title":
+        "Zaloで友だちを誘う",
+    "about.reason6Text":
+        "リザルトカードや挑戦リンクを送ろう。友だちグループで連続記録とランキングを共有。",
+    "about.reason7Title":
+        "毎日ひとつのチャレンジ",
+    "about.reason7Text":
+        "デイリーチャレンジ、休める連続記録、クリスマスなどの季節イベント。",
+    "about.reason8Title":
+        "ベトナムの法律を順守",
+    "about.reason8Text":
+        "18歳未満はプレイ時間を制限。カードゲーム・ギャンブルなし。",
+    "about.reason9Title":
+        "今すぐ遊んで、アカウントは後で",
+    "about.reason9Text":
+        "進行状況は端末に保存。全端末で使いたくなったら Zalo でログイン。",
+    "about.reason10Title":
+        "透明性、現金で釣らない",
+    "about.reason10Text":
+        "厳選の計算式は公開。紹介で現金を配らず、ユーザー数を水増ししない。",
+    "adm.tabCuration":
+        "ゲーム審査",
+    "cur.shelf.FEATURED":
+        "注目",
+    "cur.shelf.SHELF":
+        "棚に掲載",
+    "cur.shelf.TRIAL":
+        "お試し",
+    "cur.shelf.HIDDEN":
+        "非表示",
+    "cur.shelf.REMOVED":
+        "削除済み",
+    "cur.all":
+        "すべて",
+    "cur.search":
+        "ゲーム名で検索…",
+    "cur.snapshot":
+        "Q算出日 {date}",
+    "cur.loadError":
+        "一覧を読み込めませんでした。",
+    "cur.empty":
+        "該当するゲームはありません。",
+    "cur.page":
+        "{page}/{pages} ページ",
+    "cur.prev":
+        "前へ",
+    "cur.next":
+        "次へ",
+    "cur.sessions":
+        "{n} 回読み込み / 28日",
+    "cur.colShelf":
+        "棚",
+    "cur.colAge":
+        "年齢",
+    "cur.ageAll":
+        "全年齢",
+    "cur.colSkill1":
+        "主スキル",
+    "cur.colSkill2":
+        "副スキル",
+    "cur.noSkill":
+        "なし",
+    "cur.colPanel":
+        "審査スコア P (0–100)",
+    "cur.reason":
+        "理由（管理チーム用の記録）",
+    "cur.save":
+        "保存",
+    "cur.saved":
+        "保存しました",
+    "cur.error":
+        "保存できませんでした",
+    "cur.reasonRequired":
+        "非表示・削除には理由が必要です",
 };
 
 const ko: Catalogue = {
@@ -25026,13 +26506,13 @@ const ko: Catalogue = {
     "about.title":
         "Game9K 소개",
     "about.subtitle":
-        "게임 여정을 정리하고 발견하고 공유하는 최고의 동반자",
+        "모두를 위한 즉시 플레이 게임 포털: 열면 바로 플레이, 성장 확인, 친구 초대.",
     "about.missionTitle":
         "우리의 사명",
     "about.missionP1":
-        "Game9K에 오신 것을 환영합니다! 이 자리에 계셔서 기쁩니다. 본질적으로 Game9K는 \"해 볼 만한\" 게임 to-do 리스트로, 계속 늘어나는 비디오 게임 라이브러리를 관리하도록 돕습니다.",
+        "Game9K는 최고의 웹 게임을 골라 휴대폰이나 컴퓨터에서 설치도 계정도 없이 바로 즐길 수 있게 합니다.",
     "about.missionP2":
-        "“언젠가 하지” 하며 게임 목록을 쌓아두다가 어느새 벅차지는 경험, 잘 압니다. Game9K는 그 과정을 단순하게 만들어 한곳에서 정리하고 우선순위를 정하고 관리할 수 있게 합니다.",
+        "모든 판이 쌓입니다: 기록, 연속 일수, 기술이 모든 게임에서 자라고, 링크 하나면 친구를 부를 수 있어요.",
     "about.communityTitle":
         "커뮤니티 중심",
     "about.communityP1":
@@ -25060,9 +26540,9 @@ const ko: Catalogue = {
     "about.futureTitle":
         "앞으로",
     "about.futureP1":
-        "Game9K를 계속 개선하며 여러분의 피드백을 바탕으로 새 기능을 추가하고 플랫폼을 발전시켜 나가겠습니다. 함께해 주세요.",
+        "다음 단계로 Game9K는 베트남 게임 스튜디오에 문을 엽니다: 게임 제출, 실제 지표 확인, 수익 대부분 지급.",
     "about.futureP2":
-        "함께 게임 세상을 더 정돈되고 즐거운 곳으로 만들어요. 즐거운 게임 되세요!",
+        "전체 계획은 로드맵 페이지에 있어요. 즐겁게 플레이하세요!",
     "about.contactTitle":
         "문의하기",
     "about.contactText":
@@ -25900,11 +27380,11 @@ const ko: Catalogue = {
     "auth.errorTitle":
         "죄송합니다. 문제가 발생했습니다.",
     "auth.errorBackPrefix":
-        "로그인 페이지로 돌아가려면 ",
+        "다시 로그인하려면 ",
     "auth.successTitle":
-        "성공했습니다! 로그인 링크는 이메일에서 확인하세요.",
+        "로그인되었어요!",
     "auth.successBackPrefix":
-        "메일을 받지 못하셨나요? 로그인 페이지로 돌아가 다시 시도하려면 ",
+        "기록과 연속 일수가 이제 모든 기기에 저장돼요. 홈으로 가려면 ",
     "auth.clickHere":
         "여기를 클릭하세요",
     "modal.selectStatus":
@@ -26977,6 +28457,154 @@ const ko: Catalogue = {
         "소개",
     "gamepage.foldRelated":
         "관련 게임",
+    "roadmap.item.4.0.0.title":
+        "1단계 · 바로 플레이, 성장, 친구 초대",
+    "roadmap.item.4.0.0.description":
+        "모두를 위한 Game9K: 열면 바로 플레이, 성장이 보이고, 링크 하나로 친구 초대.",
+    "roadmap.item.4.0.0.features.1":
+        "품질 점수 Q로 고른 즉시 플레이 게임 1,500개 이상",
+    "roadmap.item.4.0.0.features.2":
+        "결과 카드, 기록, 링크로 친구에게 도전",
+    "roadmap.item.4.0.0.features.3":
+        "일일 도전과 휴식일이 있는 연속 기록",
+    "roadmap.item.4.0.0.features.4":
+        "레벨, XP, 배지, 6가지 기술 프로필",
+    "roadmap.item.4.0.0.features.5":
+        "친구 그룹: 함께하는 연속 기록과 순위표",
+    "roadmap.item.4.0.0.features.6":
+        "공유 카드가 있는 주간·연간 결산",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo 로그인; 로그인하면 게스트 진행 상황이 유지돼요",
+    "roadmap.item.4.0.0.features.8":
+        "2026 크리스마스 이벤트",
+    "roadmap.item.4.0.0.improvements.1":
+        "Zalo 우선 공유; K 계수를 매주 측정",
+    "roadmap.item.4.0.0.improvements.2":
+        "모든 기기에서 18세 미만 플레이 시간 제한",
+    "roadmap.item.4.0.0.improvements.3":
+        "휴대폰에서 더 깔끔하게: 하단 시트, 아코디언, 점진적 로딩",
+    "roadmap.item.4.0.0.fixes.1":
+        "카드·도박 게임 전부 삭제",
+    "roadmap.item.5.0.0.title":
+        "2단계 · 게임 스튜디오에 개방",
+    "roadmap.item.5.0.0.description":
+        "베트남 스튜디오가 게임을 제출하고 지표를 보고 수익을 얻어요; 응원하고 싶은 플레이어를 위한 Plus.",
+    "roadmap.item.5.0.0.features.1":
+        "스튜디오 포털: 게임 제출, Game9K 트래픽 수익의 65%는 스튜디오에",
+    "roadmap.item.5.0.0.features.2":
+        "스튜디오 대시보드와 진열 전 소프트 테스트",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: 마일스톤별 스튜디오 지원금",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: 광고 없음, 전체 기록",
+    "roadmap.item.5.0.0.features.5":
+        "일일 도전 푸시 알림(선택)",
+    "roadmap.item.5.0.0.improvements.1":
+        "법률 검토 후 링크로 함께 하는 방",
+    "roadmap.item.6.0.0.title":
+        "3단계 · 기업용 Game9K",
+    "roadmap.item.6.0.0.description":
+        "엄선된 카탈로그를 파트너 앱(지갑, 은행, 통신사)에 제공.",
+    "roadmap.item.6.0.0.features.1":
+        "첫 1–2개 파일럿 파트너용 화이트 라벨 버전",
+    "roadmap.item.6.0.0.features.2":
+        "기업용 Game9K 공개 페이지",
+    "about.reasonsTitle":
+        "Game9K에서 플레이할 10가지 이유",
+    "about.reason1Title":
+        "베트남어 중심",
+    "about.reason1Text":
+        "인터페이스, 검색, 도움말을 베트남어와 11개 언어로 제공.",
+    "about.reason2Title":
+        "빠른 게임 우선",
+    "about.reason2Text":
+        "로딩 시간을 측정해 품질 점수에 반영하고, 느린 게임은 아래로 내려가요.",
+    "about.reason3Title":
+        "휴대폰 우선 설계",
+    "about.reason3Text":
+        "설치 필요 없음; 점진적 로딩, 큰 버튼, 하단 시트 양식.",
+    "about.reason4Title":
+        "엄선된 진열대와 공개 점수",
+    "about.reason4Text":
+        "모든 게임에 Q 점수가 있어요. 눌러서 진열된 이유를 확인하세요.",
+    "about.reason5Title":
+        "성장을 눈으로",
+    "about.reason5Text":
+        "레벨, 기록, 6가지 기술, 연속 기록, 연간 결산을 모든 게임에서 모아요.",
+    "about.reason6Title":
+        "Zalo로 친구 초대",
+    "about.reason6Text":
+        "결과 카드나 도전 링크를 보내세요. 친구 그룹은 연속 기록과 순위표를 함께해요.",
+    "about.reason7Title":
+        "매일 하나의 도전",
+    "about.reason7Text":
+        "일일 도전, 휴식일 있는 연속 기록, 크리스마스 같은 시즌 이벤트.",
+    "about.reason8Title":
+        "베트남 법 준수",
+    "about.reason8Text":
+        "18세 미만 플레이 시간 제한; 카드 게임·도박 없음.",
+    "about.reason9Title":
+        "지금 플레이, 계정은 나중에",
+    "about.reason9Text":
+        "진행 상황은 기기에 저장돼요. 모든 기기에서 쓰려면 Zalo로 로그인하세요.",
+    "about.reason10Title":
+        "투명함, 돈으로 유인하지 않음",
+    "about.reason10Text":
+        "선정 공식은 공개돼요. 추천 현금 보상도, 부풀린 사용자 수도 없어요.",
+    "adm.tabCuration":
+        "게임 심사",
+    "cur.shelf.FEATURED":
+        "추천",
+    "cur.shelf.SHELF":
+        "진열 중",
+    "cur.shelf.TRIAL":
+        "시험 중",
+    "cur.shelf.HIDDEN":
+        "숨김",
+    "cur.shelf.REMOVED":
+        "삭제됨",
+    "cur.all":
+        "전체",
+    "cur.search":
+        "게임 이름으로 검색…",
+    "cur.snapshot":
+        "Q 계산일 {date}",
+    "cur.loadError":
+        "목록을 불러오지 못했어요.",
+    "cur.empty":
+        "일치하는 게임이 없어요.",
+    "cur.page":
+        "{page}/{pages} 페이지",
+    "cur.prev":
+        "이전",
+    "cur.next":
+        "다음",
+    "cur.sessions":
+        "{n}회 로딩 / 28일",
+    "cur.colShelf":
+        "진열",
+    "cur.colAge":
+        "연령",
+    "cur.ageAll":
+        "전체 이용가",
+    "cur.colSkill1":
+        "주 기술",
+    "cur.colSkill2":
+        "보조 기술",
+    "cur.noSkill":
+        "없음",
+    "cur.colPanel":
+        "심사 점수 P (0–100)",
+    "cur.reason":
+        "사유 (관리팀 기록용)",
+    "cur.save":
+        "저장",
+    "cur.saved":
+        "저장됨",
+    "cur.error":
+        "저장하지 못했어요",
+    "cur.reasonRequired":
+        "숨기거나 삭제하려면 사유가 필요해요",
 };
 
 const it: Catalogue = {
@@ -27473,13 +29101,13 @@ const it: Catalogue = {
     "about.title":
         "Informazioni su Game9K",
     "about.subtitle":
-        "Il compagno definitivo per organizzare, scoprire e condividere il tuo percorso videoludico",
+        "Un portale di giochi istantanei per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici.",
     "about.missionTitle":
         "La nostra missione",
     "about.missionP1":
-        "Benvenuto in Game9K! Siamo felici di averti qui. In sostanza, Game9K è una to-do list di giochi \"che meritano\", pensata per aiutarti a gestire la tua libreria di videogiochi in continua crescita.",
+        "Game9K sceglie i migliori giochi web da giocare subito su telefono o computer, senza installare nulla e senza account.",
     "about.missionP2":
-        "Sappiamo quanto sia facile accumulare una lista di giochi che intendi “giocare un giorno” e poi sentirsi sopraffatti. Game9K semplifica il processo, permettendoti di organizzare, dare priorità e gestire i tuoi giochi in un unico posto.",
+        "Ogni partita conta: record, serie e abilità crescono in tutti i giochi, e basta un link per invitare gli amici.",
     "about.communityTitle":
         "Guidato dalla community",
     "about.communityP1":
@@ -27507,9 +29135,9 @@ const it: Catalogue = {
     "about.futureTitle":
         "Guardando avanti",
     "about.futureP1":
-        "Unisciti a noi in questo viaggio mentre continuiamo a migliorare Game9K, aggiungendo nuove funzionalità e perfezionando la piattaforma in base ai tuoi feedback.",
+        "Prossimo passo: Game9K si apre agli studi vietnamiti per inviare giochi, vedere dati reali e tenere gran parte dei ricavi.",
     "about.futureP2":
-        "Insieme, rendiamo il mondo dei videogiochi più ordinato e divertente. Buon gaming!",
+        "Il piano completo è nella pagina Roadmap. Buon divertimento!",
     "about.contactTitle":
         "Contattaci",
     "about.contactText":
@@ -28347,11 +29975,11 @@ const it: Catalogue = {
     "auth.errorTitle":
         "Ops, qualcosa è andato storto.",
     "auth.errorBackPrefix":
-        "Per tornare alla pagina di accesso, ",
+        "Per riprovare ad accedere, ",
     "auth.successTitle":
-        "Fatto! Controlla la posta per il link di accesso.",
+        "Accesso effettuato!",
     "auth.successBackPrefix":
-        "Non hai ricevuto l'email? Per tornare alla pagina di accesso e riprovare, ",
+        "I tuoi record e la tua serie ora restano su ogni dispositivo. Per tornare alla home, ",
     "auth.clickHere":
         "clicca qui",
     "modal.selectStatus":
@@ -29424,6 +31052,154 @@ const it: Catalogue = {
         "Informazioni",
     "gamepage.foldRelated":
         "Giochi correlati",
+    "roadmap.item.4.0.0.title":
+        "Fase 1 · Gioca subito, migliora, invita gli amici",
+    "roadmap.item.4.0.0.description":
+        "Game9K per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici con un link.",
+    "roadmap.item.4.0.0.features.1":
+        "Oltre 1.500 giochi istantanei, selezionati con il punteggio di qualità Q",
+    "roadmap.item.4.0.0.features.2":
+        "Schede risultato, record e sfide agli amici via link",
+    "roadmap.item.4.0.0.features.3":
+        "Sfida quotidiana e serie con giorni di riposo",
+    "roadmap.item.4.0.0.features.4":
+        "Livelli, XP, badge e profilo a sei abilità",
+    "roadmap.item.4.0.0.features.5":
+        "Gruppi di amici: serie e classifiche condivise",
+    "roadmap.item.4.0.0.features.6":
+        "Riepiloghi settimanali e annuali con scheda da condividere",
+    "roadmap.item.4.0.0.features.7":
+        "Accesso con Zalo; i progressi da ospite restano all'accesso",
+    "roadmap.item.4.0.0.features.8":
+        "Evento di Natale 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Condivisione prima su Zalo; fattore K misurato ogni settimana",
+    "roadmap.item.4.0.0.improvements.2":
+        "Limiti di tempo di gioco per i minori di 18 anni su ogni dispositivo",
+    "roadmap.item.4.0.0.improvements.3":
+        "Più ordinato sul telefono: pannelli, fisarmoniche, caricamento progressivo",
+    "roadmap.item.4.0.0.fixes.1":
+        "Rimossi tutti i giochi di carte e d'azzardo",
+    "roadmap.item.5.0.0.title":
+        "Fase 2 · Aperto agli studi di giochi",
+    "roadmap.item.5.0.0.description":
+        "Gli studi vietnamiti inviano giochi, vedono i dati e guadagnano; piano Plus per chi vuole sostenere.",
+    "roadmap.item.5.0.0.features.1":
+        "Portale studi: invia giochi, allo studio il 65% dei ricavi dal traffico Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Dashboard per studi e test leggero prima dello scaffale",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: finanziamento agli studi per traguardi",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: senza pubblicità e cronologia completa",
+    "roadmap.item.5.0.0.features.5":
+        "Notifiche push per la sfida quotidiana (facoltative)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Stanze per giocare insieme via link, dopo la verifica legale",
+    "roadmap.item.6.0.0.title":
+        "Fase 3 · Game9K per le aziende",
+    "roadmap.item.6.0.0.description":
+        "Portare il catalogo selezionato nelle app dei partner (wallet, banche, operatori).",
+    "roadmap.item.6.0.0.features.1":
+        "Versione white-label per i primi 1–2 partner pilota",
+    "roadmap.item.6.0.0.features.2":
+        "Pagina pubblica Game9K per le aziende",
+    "about.reasonsTitle":
+        "10 motivi per giocare su Game9K",
+    "about.reason1Title":
+        "Vietnamita alla base",
+    "about.reason1Text":
+        "Interfaccia, ricerca e guida in vietnamita, più altre 11 lingue.",
+    "about.reason2Title":
+        "Prima i giochi veloci",
+    "about.reason2Text":
+        "Il tempo di caricamento è misurato e conta nel punteggio di qualità; i giochi lenti scendono.",
+    "about.reason3Title":
+        "Pensato prima per il telefono",
+    "about.reason3Text":
+        "Niente da installare; caricamento progressivo, pulsanti grandi, moduli dal basso.",
+    "about.reason4Title":
+        "Scaffale selezionato con punteggi pubblici",
+    "about.reason4Text":
+        "Ogni gioco ha un punteggio Q; toccalo per vedere perché è in scaffale.",
+    "about.reason5Title":
+        "Guarda i tuoi progressi",
+    "about.reason5Text":
+        "Livelli, record, sei abilità, serie e riepilogo annuale da tutti i tuoi giochi.",
+    "about.reason6Title":
+        "Invita amici su Zalo",
+    "about.reason6Text":
+        "Invia una scheda risultato o un link sfida; i gruppi condividono serie e classifiche.",
+    "about.reason7Title":
+        "Una sfida ogni giorno",
+    "about.reason7Text":
+        "Sfida quotidiana, serie con giorni di riposo ed eventi stagionali come il Natale.",
+    "about.reason8Title":
+        "Nel rispetto della legge vietnamita",
+    "about.reason8Text":
+        "Limiti di tempo per i minori di 18 anni; niente giochi di carte né d'azzardo.",
+    "about.reason9Title":
+        "Gioca ora, l'account dopo",
+    "about.reason9Text":
+        "I progressi restano sul dispositivo; accedi con Zalo quando li vuoi ovunque.",
+    "about.reason10Title":
+        "Trasparente, niente soldi per i clic",
+    "about.reason10Text":
+        "La formula di selezione è pubblica; niente premi in denaro per gli inviti, niente numeri gonfiati.",
+    "adm.tabCuration":
+        "Revisione giochi",
+    "cur.shelf.FEATURED":
+        "In evidenza",
+    "cur.shelf.SHELF":
+        "In scaffale",
+    "cur.shelf.TRIAL":
+        "In prova",
+    "cur.shelf.HIDDEN":
+        "Nascosto",
+    "cur.shelf.REMOVED":
+        "Rimosso",
+    "cur.all":
+        "Tutti",
+    "cur.search":
+        "Cerca per nome…",
+    "cur.snapshot":
+        "Q calcolato il {date}",
+    "cur.loadError":
+        "Impossibile caricare l'elenco.",
+    "cur.empty":
+        "Nessun gioco corrisponde.",
+    "cur.page":
+        "Pagina {page}/{pages}",
+    "cur.prev":
+        "Precedente",
+    "cur.next":
+        "Successivo",
+    "cur.sessions":
+        "{n} caricamenti / 28 giorni",
+    "cur.colShelf":
+        "Scaffale",
+    "cur.colAge":
+        "Età",
+    "cur.ageAll":
+        "Tutte le età",
+    "cur.colSkill1":
+        "Abilità principale",
+    "cur.colSkill2":
+        "Abilità secondaria",
+    "cur.noSkill":
+        "Nessuna",
+    "cur.colPanel":
+        "Punteggio giuria P (0–100)",
+    "cur.reason":
+        "Motivo (per il team di amministrazione)",
+    "cur.save":
+        "Salva",
+    "cur.saved":
+        "Salvato",
+    "cur.error":
+        "Salvataggio non riuscito",
+    "cur.reasonRequired":
+        "Serve un motivo per nascondere o rimuovere un gioco",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
