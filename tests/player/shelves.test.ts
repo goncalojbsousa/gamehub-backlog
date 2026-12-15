@@ -49,3 +49,20 @@ test('ordering puts taste first, keeps the size, and is stable per seed', () => 
         if (!discovery.has(i)) assert.ok(g.slug.startsWith('m'), `slot ${i} should follow taste`);
     });
 });
+
+test('A5 category order: Q, then P, then name; hidden games left out', async () => {
+    const { sortCategory, parseSort } = await import('../../src/lib/shelves/category');
+    const games = [
+        { id: 'a', title: 'Zeta' },
+        { id: 'b', title: 'Alpha' },
+        { id: 'c', title: 'Beta' },
+        { id: 'd', title: 'Gamma' },
+        { id: 'e', title: 'Hidden' },
+    ];
+    const s = { q: { c: 70, d: 90 }, panel: { a: 99 }, rounds: { b: 50, a: 10 }, hidden: ['e'] };
+    assert.deepEqual(sortCategory(games, 'q', s).map((g) => g.id), ['d', 'c', 'a', 'b']);
+    assert.deepEqual(sortCategory(games, 'new', s).map((g) => g.id), ['a', 'b', 'c', 'd']);
+    assert.deepEqual(sortCategory(games, 'popular', s).map((g) => g.id), ['b', 'a', 'c', 'd']);
+    assert.equal(parseSort('popular'), 'popular');
+    assert.equal(parseSort('nope'), 'q');
+});

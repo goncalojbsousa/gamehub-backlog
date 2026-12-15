@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { localeFromCookie } from '@/src/lib/localeFromCookie';
 import { translations, type TranslationKey } from '@/src/constants/translations';
 import { PLAYCOMBO_CATEGORIES, categoryLabel, type PlayComboCategoryId } from '@/src/data/playcombo';
+import { parseSort, sortCategory } from '@/src/lib/shelves/category';
+import { categorySignals } from '@/src/lib/shelves/server';
 import { playComboGames } from '@/src/data/playcombo-games';
 import { paginate } from '@/src/lib/paginate';
 import { GamesView } from './games-view';
@@ -15,7 +17,7 @@ import { GamesView } from './games-view';
  */
 const GAMES_PER_PAGE = 36;
 
-type Search = { category?: string; page?: string };
+type Search = { category?: string; page?: string; sort?: string };
 
 function isCategoryId(value: string): value is PlayComboCategoryId {
     return PLAYCOMBO_CATEGORIES.some((category) => category.id === value);
@@ -58,7 +60,8 @@ export default async function GamesPage({
     if (!isCategoryId(category)) notFound();
 
     const pageRaw = Number(params.page);
-    const all = playComboGames.filter((game) => game.category === category);
+    const sort = parseSort(params.sort);
+    const all = sortCategory(playComboGames.filter((game) => game.category === category), sort, await categorySignals());
     const { items, page, totalPages, total } = paginate(all, pageRaw, GAMES_PER_PAGE);
 
     const locale = await localeFromCookie();
@@ -68,6 +71,7 @@ export default async function GamesPage({
     return (
         <GamesView
             categoryId={category}
+            sort={sort}
             label={label}
             games={items}
             page={page}

@@ -56,7 +56,14 @@ export interface PlayComboCategory {
  * densest shelves so the first screen is never sparse. The translation keys live
  * in `translations.ts` under `play.category.*`.
  */
-export const PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [
+/**
+ * A2: categories held back until the lawyer answers on Decree 147 (card games).
+ * Their games are left out of `playComboGames`, so no shelf, search, plan or
+ * category door can show them; `/play/[id]` answers "Game tạm ẩn".
+ */
+export const ON_HOLD_CATEGORIES: ReadonlySet<PlayComboCategoryId> = new Set<PlayComboCategoryId>(['cards']);
+
+const ALL_PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [
     { id: 'puzzle', label: 'Puzzle' },
     { id: 'arcade', label: 'Arcade' },
     { id: 'match3', label: 'Match-3' },
@@ -70,8 +77,10 @@ export const PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [
     { id: 'racing', label: 'Racing' },
     { id: 'sports', label: 'Sports' },
     { id: 'stickman', label: 'Stickman' },
-    { id: 'girls', label: 'Girls' },
+    { id: 'girls', label: 'Fashion & Makeup' },
 ];
+
+export const PLAYCOMBO_CATEGORIES: PlayComboCategory[] = ALL_PLAYCOMBO_CATEGORIES.filter((c) => !ON_HOLD_CATEGORIES.has(c.id));
 
 export const PLAYCOMBO_TRANSLATION_PREFIX = 'play';
 

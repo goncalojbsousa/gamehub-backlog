@@ -6,6 +6,10 @@ import { Footer } from '@/src/components/footer';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import { useLanguage } from '@/src/context/languageContext';
 import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
+import { CATEGORY_SORTS, type CategorySort } from '@/src/lib/shelves/category';
+import type { TranslationKey } from '@/src/constants/translations';
+
+const SORT_LABEL: Record<CategorySort, TranslationKey> = { q: 'games.sortQ', new: 'games.sortNew', popular: 'games.sortPopular' };
 
 /**
  * Category listing view — full grid of one arcade category plus numbered
@@ -15,6 +19,7 @@ import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
  */
 export function GamesView({
     categoryId,
+    sort = 'q',
     label,
     games,
     page,
@@ -22,6 +27,7 @@ export function GamesView({
     total,
 }: {
     categoryId: PlayComboCategoryId;
+    sort?: CategorySort;
     label: string;
     games: PlayComboGame[];
     page: number;
@@ -30,8 +36,9 @@ export function GamesView({
 }) {
     const { t } = useLanguage();
 
-    const pageHref = (n: number) =>
-        n === 1 ? `/games?category=${categoryId}` : `/games?category=${categoryId}&page=${n}`;
+    const href = (n: number, by: CategorySort) =>
+        `/games?category=${categoryId}${by !== 'q' ? `&sort=${by}` : ''}${n > 1 ? `&page=${n}` : ''}`;
+    const pageHref = (n: number) => href(n, sort);
 
     return (
         <main className="min-h-screen bg-background pt-36 transition-colors duration-200 sm:pt-32 lg:pt-24">
@@ -59,6 +66,20 @@ export function GamesView({
                         {t('pagination.page', { n: page })} / {totalPages}
                     </p>
                 </div>
+
+                {/* A5: sort choices; the default is Q (then P, then the name). */}
+                <nav aria-label={t('games.sortBy')} className="mb-4 flex flex-wrap gap-2">
+                    {CATEGORY_SORTS.map((by) => (
+                        <Link
+                            key={by}
+                            href={href(1, by)}
+                            aria-current={by === sort ? 'page' : undefined}
+                            className={`rounded-full border px-3 py-1.5 text-sm ${by === sort ? 'border-color_text bg-color_reverse text-color_main' : 'border-border_detail text-color_text hover:bg-color_hover'}`}
+                        >
+                            {t(SORT_LABEL[by])}
+                        </Link>
+                    ))}
+                </nav>
 
                 {/* Same mobile-first grid as /play: 2 cols on a phone, growing
                     with the viewport — cards keep their 4:3 covers so the

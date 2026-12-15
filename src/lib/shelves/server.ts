@@ -42,3 +42,32 @@ async function build(ageLimit: string): Promise<HomeShelves> {
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
 // The key outlives deployments in the data cache: bump it when the shelf logic changes.
 export const homeShelves = unstable_cache(build, ['home-shelves-v1'], { revalidate: SHELVES_TTL_S });
+
+/** A5 · Signals for the category doors (Q, P, rounds this week, hidden), cached 10 minutes. */
+export const categorySignals = unstable_cache(
+    async (): Promise<import('./category').CategorySignals> => {
+        try {
+            const since = new Date(`${vnDay()}T00:00:00.000Z`);
+            since.setUTCDate(since.getUTCDate() - 6);
+            const latest = await prisma.gameQualitySnapshot.findFirst({ orderBy: { computedOn: 'desc' }, select: { computedOn: true } });
+            const [cur, qRows, roundRows] = await Promise.all([
+                prisma.gameCuration.findMany({ select: { gameSlug: true, shelf: true, panelScore: true } }),
+                latest
+                    ? prisma.gameQualitySnapshot.findMany({ where: { computedOn: latest.computedOn, sampleSessions: { gte: 200 } }, select: { gameSlug: true, q: true } })
+                    : Promise.resolve([]),
+                prisma.playerGameDay.groupBy({ by: ['gameSlug'], where: { day: { gte: since } }, _sum: { rounds: true } }),
+            ]);
+            return {
+                q: Object.fromEntries(qRows.map((r) => [r.gameSlug, r.q])),
+                panel: Object.fromEntries(cur.filter((r) => r.panelScore !== null).map((r) => [r.gameSlug, r.panelScore as number])),
+                rounds: Object.fromEntries(roundRows.map((r) => [r.gameSlug, Number(r._sum.rounds ?? 0)])),
+                hidden: cur.filter((r) => r.shelf === 'HIDDEN' || r.shelf === 'REMOVED').map((r) => r.gameSlug),
+            };
+        } catch (error) {
+            console.error('category signals: database read failed', error);
+            return { q: {}, panel: {}, rounds: {}, hidden: [] };
+        }
+    },
+    ['category-signals-v1'],
+    { revalidate: SHELVES_TTL_S }
+);

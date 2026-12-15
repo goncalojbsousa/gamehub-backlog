@@ -1586,7 +1586,7 @@ const vi = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Bạn gái",
+        "Thời trang & trang điểm",
     "play.showLess":
         "Thu gọn",
     "play.browseAll":
@@ -2211,6 +2211,20 @@ const vi = {
         "Bạn là người cuối cùng. Rời nhóm sẽ xoá nhóm. Tiếp tục?",
     "nav.friends":
         "Nhóm bạn",
+    "play.hiddenTitle":
+        "Game tạm ẩn",
+    "play.hiddenText":
+        "Game này đang được xem xét lại nên tạm thời không chơi được trên Game9K. Bạn thử một game khác nhé.",
+    "play.hiddenSuggest":
+        "Có thể bạn sẽ thích",
+    "games.sortBy":
+        "Sắp xếp",
+    "games.sortQ":
+        "Chất lượng",
+    "games.sortNew":
+        "Mới nhất",
+    "games.sortPopular":
+        "Nhiều người chơi tuần này",
 };
 
 const en: Catalogue = {
@@ -3737,7 +3751,7 @@ const en: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Girls",
+        "Fashion & Makeup",
     "play.showLess":
         "Show less",
     "play.browseAll":
@@ -4362,6 +4376,20 @@ const en: Catalogue = {
         "You're the last member. Leaving deletes the group. Continue?",
     "nav.friends":
         "Friends",
+    "play.hiddenTitle":
+        "Game temporarily hidden",
+    "play.hiddenText":
+        "This game is being reviewed and can't be played on Game9K for now. Try another one.",
+    "play.hiddenSuggest":
+        "You might like",
+    "games.sortBy":
+        "Sort by",
+    "games.sortQ":
+        "Quality",
+    "games.sortNew":
+        "Newest",
+    "games.sortPopular":
+        "Most played this week",
 };
 
 const zh: Catalogue = {
@@ -5888,7 +5916,7 @@ const zh: Catalogue = {
     "play.category.stickman":
         "火柴人",
     "play.category.girls":
-        "少女",
+        "时尚与化妆",
     "play.showLess":
         "收起",
     "play.browseAll":
@@ -6513,6 +6541,20 @@ const zh: Catalogue = {
         "你是最后一位成员，退出将删除群组。继续？",
     "nav.friends":
         "好友",
+    "play.hiddenTitle":
+        "游戏暂时隐藏",
+    "play.hiddenText":
+        "该游戏正在复审，暂时无法在 Game9K 上玩。试试别的游戏吧。",
+    "play.hiddenSuggest":
+        "你可能会喜欢",
+    "games.sortBy":
+        "排序",
+    "games.sortQ":
+        "质量",
+    "games.sortNew":
+        "最新",
+    "games.sortPopular":
+        "本周最多人玩",
 };
 
 const es: Catalogue = {
@@ -8039,7 +8081,7 @@ const es: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Chicas",
+        "Moda y maquillaje",
     "play.showLess":
         "Mostrar menos",
     "play.browseAll":
@@ -8664,6 +8706,20 @@ const es: Catalogue = {
         "Eres el último. Salir borra el grupo. ¿Continuar?",
     "nav.friends":
         "Amigos",
+    "play.hiddenTitle":
+        "Juego oculto temporalmente",
+    "play.hiddenText":
+        "Este juego está en revisión y no se puede jugar en Game9K por ahora. Prueba otro.",
+    "play.hiddenSuggest":
+        "Te puede gustar",
+    "games.sortBy":
+        "Ordenar",
+    "games.sortQ":
+        "Calidad",
+    "games.sortNew":
+        "Más nuevos",
+    "games.sortPopular":
+        "Más jugados esta semana",
 };
 
 const hi: Catalogue = {
@@ -10190,7 +10246,7 @@ const hi: Catalogue = {
     "play.category.stickman":
         "स्टिकमैन",
     "play.category.girls":
-        "लड़कियाँ",
+        "फ़ैशन और मेकअप",
     "play.showLess":
         "कम दिखाएँ",
     "play.browseAll":
@@ -10815,6 +10871,20 @@ const hi: Catalogue = {
         "आप अंतिम सदस्य हैं। छोड़ने पर समूह हट जाएगा। जारी रखें?",
     "nav.friends":
         "मित्र",
+    "play.hiddenTitle":
+        "गेम अस्थायी रूप से छिपा है",
+    "play.hiddenText":
+        "इस गेम की समीक्षा हो रही है, अभी Game9K पर नहीं खेल सकते। कोई और आज़माएँ।",
+    "play.hiddenSuggest":
+        "आपको पसंद आ सकता है",
+    "games.sortBy":
+        "क्रमबद्ध करें",
+    "games.sortQ":
+        "गुणवत्ता",
+    "games.sortNew":
+        "नवीनतम",
+    "games.sortPopular":
+        "इस हफ़्ते सबसे ज़्यादा खेले गए",
 };
 
 const ar: Catalogue = {
@@ -12341,7 +12411,7 @@ const ar: Catalogue = {
     "play.category.stickman":
         "ستيكمان",
     "play.category.girls":
-        "فتيات",
+        "الموضة والمكياج",
     "play.showLess":
         "عرض أقل",
     "play.browseAll":
@@ -12966,6 +13036,20 @@ const ar: Catalogue = {
         "أنت آخر عضو. المغادرة تحذف المجموعة. متابعة؟",
     "nav.friends":
         "الأصدقاء",
+    "play.hiddenTitle":
+        "اللعبة مخفية مؤقتًا",
+    "play.hiddenText":
+        "هذه اللعبة قيد المراجعة ولا يمكن لعبها على Game9K حاليًا. جرّب لعبة أخرى.",
+    "play.hiddenSuggest":
+        "قد يعجبك",
+    "games.sortBy":
+        "ترتيب",
+    "games.sortQ":
+        "الجودة",
+    "games.sortNew":
+        "الأحدث",
+    "games.sortPopular":
+        "الأكثر لعبًا هذا الأسبوع",
 };
 
 const fr: Catalogue = {
@@ -14492,7 +14576,7 @@ const fr: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Filles",
+        "Mode & maquillage",
     "play.showLess":
         "Réduire",
     "play.browseAll":
@@ -15117,6 +15201,20 @@ const fr: Catalogue = {
         "Tu es le dernier membre. Quitter supprime le groupe. Continuer ?",
     "nav.friends":
         "Amis",
+    "play.hiddenTitle":
+        "Jeu masqué temporairement",
+    "play.hiddenText":
+        "Ce jeu est en cours de révision et n'est pas jouable sur Game9K pour l'instant. Essaie-en un autre.",
+    "play.hiddenSuggest":
+        "Tu aimeras peut-être",
+    "games.sortBy":
+        "Trier",
+    "games.sortQ":
+        "Qualité",
+    "games.sortNew":
+        "Nouveautés",
+    "games.sortPopular":
+        "Les plus joués cette semaine",
 };
 
 const pt: Catalogue = {
@@ -16643,7 +16741,7 @@ const pt: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Meninas",
+        "Moda e maquiagem",
     "play.showLess":
         "Mostrar menos",
     "play.browseAll":
@@ -17268,6 +17366,20 @@ const pt: Catalogue = {
         "Você é o último. Sair apaga o grupo. Continuar?",
     "nav.friends":
         "Amigos",
+    "play.hiddenTitle":
+        "Jogo oculto temporariamente",
+    "play.hiddenText":
+        "Este jogo está em revisão e não pode ser jogado no Game9K por enquanto. Experimente outro.",
+    "play.hiddenSuggest":
+        "Você pode gostar",
+    "games.sortBy":
+        "Ordenar",
+    "games.sortQ":
+        "Qualidade",
+    "games.sortNew":
+        "Mais novos",
+    "games.sortPopular":
+        "Mais jogados da semana",
 };
 
 const ru: Catalogue = {
@@ -18794,7 +18906,7 @@ const ru: Catalogue = {
     "play.category.stickman":
         "Стикмен",
     "play.category.girls":
-        "Для девочек",
+        "Мода и макияж",
     "play.showLess":
         "Свернуть",
     "play.browseAll":
@@ -19419,6 +19531,20 @@ const ru: Catalogue = {
         "Вы последний участник. Выход удалит группу. Продолжить?",
     "nav.friends":
         "Друзья",
+    "play.hiddenTitle":
+        "Игра временно скрыта",
+    "play.hiddenText":
+        "Игра на проверке и пока недоступна на Game9K. Попробуйте другую.",
+    "play.hiddenSuggest":
+        "Вам может понравиться",
+    "games.sortBy":
+        "Сортировка",
+    "games.sortQ":
+        "Качество",
+    "games.sortNew":
+        "Новые",
+    "games.sortPopular":
+        "Популярное за неделю",
 };
 
 const ja: Catalogue = {
@@ -20945,7 +21071,7 @@ const ja: Catalogue = {
     "play.category.stickman":
         "スティックマン",
     "play.category.girls":
-        "ガールズ",
+        "ファッション＆メイク",
     "play.showLess":
         "折りたたむ",
     "play.browseAll":
@@ -21570,6 +21696,20 @@ const ja: Catalogue = {
         "最後のメンバーです。退出するとグループは削除されます。続けますか？",
     "nav.friends":
         "フレンド",
+    "play.hiddenTitle":
+        "ゲームは一時非公開です",
+    "play.hiddenText":
+        "このゲームは見直し中のため、現在Game9Kでは遊べません。別のゲームを試してね。",
+    "play.hiddenSuggest":
+        "こちらもおすすめ",
+    "games.sortBy":
+        "並べ替え",
+    "games.sortQ":
+        "品質",
+    "games.sortNew":
+        "新着",
+    "games.sortPopular":
+        "今週の人気",
 };
 
 const ko: Catalogue = {
@@ -23096,7 +23236,7 @@ const ko: Catalogue = {
     "play.category.stickman":
         "스틱맨",
     "play.category.girls":
-        "걸즈",
+        "패션 & 메이크업",
     "play.showLess":
         "접기",
     "play.browseAll":
@@ -23721,6 +23861,20 @@ const ko: Catalogue = {
         "마지막 멤버예요. 나가면 그룹이 삭제돼요. 계속할까요?",
     "nav.friends":
         "친구",
+    "play.hiddenTitle":
+        "게임이 잠시 숨겨졌어요",
+    "play.hiddenText":
+        "이 게임은 검토 중이라 지금은 Game9K에서 할 수 없어요. 다른 게임을 해 보세요.",
+    "play.hiddenSuggest":
+        "이런 게임은 어때요",
+    "games.sortBy":
+        "정렬",
+    "games.sortQ":
+        "품질",
+    "games.sortNew":
+        "최신",
+    "games.sortPopular":
+        "이번 주 인기",
 };
 
 const it: Catalogue = {
@@ -25247,7 +25401,7 @@ const it: Catalogue = {
     "play.category.stickman":
         "Stickman",
     "play.category.girls":
-        "Ragazze",
+        "Moda e trucco",
     "play.showLess":
         "Mostra meno",
     "play.browseAll":
@@ -25872,6 +26026,20 @@ const it: Catalogue = {
         "Sei l'ultimo membro. Uscendo il gruppo verrà eliminato. Continuare?",
     "nav.friends":
         "Amici",
+    "play.hiddenTitle":
+        "Gioco temporaneamente nascosto",
+    "play.hiddenText":
+        "Questo gioco è in revisione e per ora non si può giocare su Game9K. Provane un altro.",
+    "play.hiddenSuggest":
+        "Potrebbe piacerti",
+    "games.sortBy":
+        "Ordina",
+    "games.sortQ":
+        "Qualità",
+    "games.sortNew":
+        "Più recenti",
+    "games.sortPopular":
+        "I più giocati della settimana",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
