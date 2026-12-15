@@ -17,6 +17,8 @@ export * from './shared';
 
 const QUICK_ROUND_MS = 5 * 60_000;
 const FRESH_DAYS = 30;
+/** Trial games sent beyond a shelf's 48 ranked games. */
+const MAX_TRIAL_EXTRA = 12;
 const BRAIN_SKILLS = new Set(['MEMORY', 'LOGIC', 'MATH']);
 const AGE_ORDER = ['ALL', '12+', '16+', '18+'];
 
@@ -81,6 +83,7 @@ export function assembleShelves(
             skills: [r.primarySkill, r.secondarySkill].filter((s): s is string => Boolean(s)),
             age: r.ageRating,
             rank: catalogueRank(r.gameSlug),
+            ...(r.shelf === 'TRIAL' ? { trial: true } : {}),
         };
     };
 
@@ -92,7 +95,13 @@ export function assembleShelves(
     const friends = visible.filter((r) => r.hasResultSdk);
     const fresh = visible.filter((r) => r.shelf === 'TRIAL' && now.getTime() - r.updatedAt.getTime() <= FRESH_DAYS * 86_400_000);
 
-    const pick = (list: CurationRow[]) => list.map(toGame).sort(byBase).slice(0, SHELF_SIZE * 2);
+    // Trial games below the cut still ride along (a few at most), so the client
+    // can give them the discovery slots (E2: 10–15% of a shelf).
+    const pick = (list: CurationRow[]) => {
+        const sorted = list.map(toGame).sort(byBase);
+        const top = sorted.slice(0, SHELF_SIZE * 2);
+        return [...top, ...sorted.slice(SHELF_SIZE * 2).filter((g) => g.trial).slice(0, MAX_TRIAL_EXTRA)];
+    };
     const all: HomeShelves['shelves'] = [
         { id: 'quick', games: pick(quick) },
         { id: 'brain', games: pick(brain) },

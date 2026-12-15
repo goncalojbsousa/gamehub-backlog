@@ -50,6 +50,23 @@ test('ordering puts taste first, keeps the size, and is stable per seed', () => 
     });
 });
 
+test('E2: trial games take the discovery slots before high-Q games', () => {
+    const games = [
+        ...Array.from({ length: 30 }, (_, i) => game(`m${String(i).padStart(2, '0')}`, ['MEMORY'], 80)),
+        ...Array.from({ length: 10 }, (_, i) => game(`h${i}`, ['REFLEX'], 90)),
+        { ...game('t0', ['REFLEX']), trial: true },
+        { ...game('t1', ['REFLEX']), trial: true },
+    ];
+    const w = skillWeights([{ skills: ['MEMORY'], rounds: 5 }]);
+    const out = orderShelf(games, w, SHELF_SIZE, 'p:2026-12-16:quick');
+    assert.equal(out.length, SHELF_SIZE);
+    const picks = DISCOVERY_SLOTS.map((i) => out[i].slug);
+    // Two trial games fill the first two discovery slots; the third falls back to a Q ≥ 65 game.
+    assert.deepEqual(picks.slice(0, 2).sort(), ['t0', 't1']);
+    assert.ok(!picks[2].startsWith('t'));
+    assert.ok((games.find((g) => g.slug === picks[2])?.q ?? 0) >= 65);
+});
+
 test('A5 category order: Q, then P, then name; hidden games left out', async () => {
     const { sortCategory, parseSort } = await import('../../src/lib/shelves/category');
     const games = [
