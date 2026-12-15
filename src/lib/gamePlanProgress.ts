@@ -127,3 +127,34 @@ export function markStageDone(hash: string, term: string, stage: number): PlanPr
 export function isDone(progress: PlanProgress | null, stage: number): boolean {
     return !!progress && progress.done.includes(stage);
 }
+
+/**
+ * Every plan record on this device — the passport's data source (design S8).
+ *
+ * Scans the versioned prefix in localStorage AND the in-memory fallback map,
+ * so a visitor in private browsing still sees their own journey for the
+ * session. Deduped by hash; newest first.
+ */
+export function loadAllProgress(): Array<{ hash: string; progress: PlanProgress }> {
+    if (typeof window === 'undefined') return [];
+    const found = new Map<string, PlanProgress>();
+    try {
+        for (let i = 0; i < window.localStorage.length; i++) {
+            const key = window.localStorage.key(i);
+            if (!key || !key.startsWith(KEY_PREFIX)) continue;
+            const record = parse(window.localStorage.getItem(key));
+            if (record) found.set(key.slice(KEY_PREFIX.length), record);
+        }
+    } catch {
+        /* blocked storage — the memory map below still has the session */
+    }
+    for (const [key, raw] of memory) {
+        if (!key.startsWith(KEY_PREFIX)) continue;
+        if (found.has(key.slice(KEY_PREFIX.length))) continue;
+        const record = parse(raw);
+        if (record) found.set(key.slice(KEY_PREFIX.length), record);
+    }
+    return [...found.entries()]
+        .map(([hash, progress]) => ({ hash, progress }))
+        .sort((a, b) => b.progress.updated - a.progress.updated);
+}

@@ -86,6 +86,15 @@ export const NavbarLinks = () => {
                     {t('nav.gamification')}
                 </Link>
 
+                {/* Explorer Passport: device-local badges, no ranking — safe
+                    to expose to signed-out visitors like the plan itself. */}
+                <Link
+                    href="/passport"
+                    className="text-color_text text-base font-medium px-4 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
+                >
+                    {t('nav.passport')}
+                </Link>
+
             </div>
 
             {/* MENU BUTTON */}
@@ -133,8 +142,16 @@ export const NavbarLinks = () => {
                                 <span className="mr-3 flex h-5 w-5 items-center justify-center text-xs font-bold text-color_accent">XP</span>
                                 {t('nav.gamification')}
                             </Link>
-                            <Link 
-                                href="/search" 
+                            <Link
+                                href="/passport"
+                                onClick={toggleMobileMenu}
+                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
+                            >
+                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">🛂</span>
+                                {t('nav.passport')}
+                            </Link>
+                            <Link
+                                href="/search"
                                 onClick={toggleMobileMenu} 
                                 className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
                             >
