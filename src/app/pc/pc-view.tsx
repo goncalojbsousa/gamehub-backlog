@@ -59,13 +59,13 @@ export function PcView({ popular, recent, upcoming, failed }: PcViewProps) {
                 </div>
             )}
 
-            {shelves.map(({ key, games }) => (
+            {!failed && shelves.map(({ key, games }) => (
                 <div key={key} className="mb-10 sm:mb-16">
                     <GameSection
                         titleKey={key}
                         games={games}
                         coverImageUrl={games[0]?.screenshots?.[0]?.url ?? ''}
-                        isLoading={!failed && games.length === 0}
+                        isLoading={games.length === 0}
                     />
                 </div>
             ))}
