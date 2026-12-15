@@ -800,6 +800,7 @@ model GameSubmission {
   rejectedCount Int       @default(0) @db.SmallInt
   imageUrl      String?   @db.VarChar(500) // E2: cover shown on cards
   gameSlug      String?   @unique @db.VarChar(64) // E2: set when approved (CatalogGame.slug)
+  qaGates       Json      @default("{}") // E3: {legal|safety|fair|tech: pass|fail}; APPROVED needs all four pass
   submittedAt   DateTime  @default(now()) @db.Timestamptz
   reviewedAt    DateTime? @db.Timestamptz
   updatedAt     DateTime  @default(now()) @db.Timestamptz

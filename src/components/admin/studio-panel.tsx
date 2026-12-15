@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { QA_WORKING_DAYS, SUBMISSION_STATUSES, reviewTransition, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
 
 interface Invite {
     id: string;
@@ -28,6 +28,7 @@ interface Row {
     playUrl: string;
     imageUrl: string | null;
     gameSlug: string | null;
+    qaGates: QaGates;
     category: string;
     description: string;
     ageRating: string;
@@ -45,6 +46,7 @@ interface Row {
 const field = 'rounded-lg border border-border_detail bg-color_main px-2 py-1.5 text-sm text-color_text';
 const btn = 'rounded-lg border border-border_detail px-3 py-1.5 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50';
 const ACTIONS: ReviewAction[] = ['take', 'changes', 'reject', 'approve'];
+const ERR: Record<string, TranslationKey> = { note_required: 'stq.noteRequired', gates_required: 'stq.gatesRequired' };
 
 async function call<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; data: T & { error?: string } }> {
     const res = await fetch(url, {
@@ -65,6 +67,7 @@ export function StudioPanel() {
     const [note, setNote] = useState('');
     const [fresh, setFresh] = useState<{ code: string; expiresAt: string } | null>(null);
     const [notes, setNotes] = useState<Record<string, string>>({});
+    const [verdicts, setVerdicts] = useState<Record<string, QaGates>>({});
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState<string | null>(null);
 
@@ -103,16 +106,17 @@ export function StudioPanel() {
 
     async function review(row: Row, action: ReviewAction) {
         const text = notes[row.id]?.trim() ?? '';
-        const check = reviewTransition(row.status, action, text);
-        if (!check.ok) return setError(t(check.error === 'note_required' ? 'stq.noteRequired' : 'cur.error'));
+        const patch = verdicts[row.id];
+        const check = reviewTransition(row.status, action, text, mergeQaGates(row.qaGates, patch));
+        if (!check.ok) return setError(t(ERR[check.error] ?? 'cur.error'));
         setBusy(row.id);
         setError(null);
         const r = await call<{ status: string }>(`/api/admin/studio/submissions/${row.id}`, {
             method: 'PATCH',
-            body: JSON.stringify(text ? { action, note: text } : { action }),
+            body: JSON.stringify({ action, ...(text ? { note: text } : {}), ...(patch ? { gates: patch } : {}) }),
         });
         setBusy(null);
-        if (!r.ok) return setError(t(r.data.error === 'note_required' ? 'stq.noteRequired' : 'cur.error'));
+        if (!r.ok) return setError(t(ERR[r.data.error ?? ''] ?? 'cur.error'));
         void loadQueue();
     }
 
@@ -216,6 +220,40 @@ export function StudioPanel() {
                                 )}
                                 {open && (
                                     <div className="mt-3 space-y-2">
+                                        <fieldset className="rounded-lg border border-border_detail p-2">
+                                            <legend className="px-1 text-xs font-semibold text-color_text">{t('stq.gatesTitle')}</legend>
+                                            <div className="grid gap-2 sm:grid-cols-2">
+                                                {GATES.map((g) => {
+                                                    const value = mergeQaGates(r.qaGates, verdicts[r.id])[g];
+                                                    return (
+                                                        <div key={g} role="radiogroup" aria-label={t(`studio.gate.${g}` as TranslationKey)} className="flex items-center justify-between gap-2 text-sm text-color_text">
+                                                            <span>{t(`studio.gate.${g}` as TranslationKey)}</span>
+                                                            <span className="flex gap-1">
+                                                                {GATE_VERDICTS.map((v) => (
+                                                                    <button
+                                                                        key={v}
+                                                                        type="button"
+                                                                        role="radio"
+                                                                        aria-checked={value === v}
+                                                                        onClick={() => setVerdicts((all) => ({ ...all, [r.id]: { ...all[r.id], [g]: v } }))}
+                                                                        className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
+                                                                            value === v
+                                                                                ? v === 'pass'
+                                                                                    ? 'border-emerald-600 bg-emerald-600 text-white'
+                                                                                    : 'border-rose-600 bg-rose-600 text-white'
+                                                                                : 'border-border_detail text-color_text hover:bg-color_hover'
+                                                                        }`}
+                                                                    >
+                                                                        {v === 'pass' ? '✓ ' : '✕ '}
+                                                                        {t(`stq.verdict.${v}` as TranslationKey)}
+                                                                    </button>
+                                                                ))}
+                                                            </span>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </fieldset>
                                         <textarea
                                             className={`${field} w-full`}
                                             rows={2}

@@ -50,7 +50,7 @@ function Submit() {
     const [studioId, setStudioId] = useState(search.get('studio') ?? '');
     const [draft, setDraft] = useState<Draft>(EMPTY);
     const [gates, setGates] = useState(NO_GATES);
-    const [previous, setPrevious] = useState<{ status: 'CHANGES' | 'REJECTED'; note: string | null } | null>(null);
+    const [previous, setPrevious] = useState<{ status: 'CHANGES' | 'REJECTED'; note: string | null; failed: Gate[] } | null>(null);
     const [blocked, setBlocked] = useState<'age' | 'locked' | 'missing' | null>(null);
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -61,7 +61,7 @@ function Submit() {
             if (!studioId) setBlocked('missing');
             return;
         }
-        void api<Draft & { studioId: string; status: string; reviewerNote: string | null; canResubmit: boolean; error?: string }>(
+        void api<Draft & { studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; canResubmit: boolean; error?: string }>(
             `/api/studio/submissions/${encodeURIComponent(editId)}`,
         ).then((r) => {
             if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
@@ -70,7 +70,7 @@ function Submit() {
             const { title, playUrl, imageUrl, category, description, ageRating, primarySkill, orientation, usesSdk } = r.data;
             setStudioId(r.data.studioId);
             setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, usesSdk });
-            setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote });
+            setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote, failed: r.data.failedGates ?? [] });
         });
     }, [status, editId, studioId]);
 
@@ -128,6 +128,12 @@ function Submit() {
                 <div className={`${card} mt-4`}>
                     <StatusPill status={previous.status} />
                     {previous.note && <p className="mt-2 whitespace-pre-line text-sm text-color_text">{previous.note}</p>}
+                    {previous.failed.length > 0 && (
+                        <p className="mt-2 text-sm text-color_text">
+                            <span className="font-semibold">{t('studio.failedGates')}: </span>
+                            {previous.failed.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
+                        </p>
+                    )}
                     {previous.status === 'REJECTED' && <p className="mt-2 text-sm text-color_text_sec">{t('studio.lastChance')}</p>}
                 </div>
             )}

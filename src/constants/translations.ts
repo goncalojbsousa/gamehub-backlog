@@ -2873,6 +2873,16 @@ const vi = {
         "thấp hơn",
     "sg.privacy":
         "Trung vị chỉ hiện khi thể loại có từ 3 game khác có số liệu. Bảng này không bao giờ hiện số của một game khác.",
+    "stq.gatesTitle":
+        "Kiểm 4 cam kết",
+    "stq.verdict.pass":
+        "Đạt",
+    "stq.verdict.fail":
+        "Trượt",
+    "stq.gatesRequired":
+        "Chỉ duyệt được khi cả 4 cam kết được đánh dấu Đạt.",
+    "studio.failedGates":
+        "Cam kết chưa đạt",
 };
 
 const en: Catalogue = {
@@ -5686,6 +5696,16 @@ const en: Catalogue = {
         "below",
     "sg.privacy":
         "A median appears only when at least 3 other games in the category have data. This page never shows another game’s own numbers.",
+    "stq.gatesTitle":
+        "Check the 4 commitments",
+    "stq.verdict.pass":
+        "Pass",
+    "stq.verdict.fail":
+        "Fail",
+    "stq.gatesRequired":
+        "Approve only once all 4 commitments are marked Pass.",
+    "studio.failedGates":
+        "Commitments not met",
 };
 
 const zh: Catalogue = {
@@ -8499,6 +8519,16 @@ const zh: Catalogue = {
         "低于",
     "sg.privacy":
         "仅当同类中至少有 3 款其他游戏有数据时才显示中位数。本页从不显示其他游戏的具体数据。",
+    "stq.gatesTitle":
+        "核查 4 项承诺",
+    "stq.verdict.pass":
+        "通过",
+    "stq.verdict.fail":
+        "未通过",
+    "stq.gatesRequired":
+        "只有 4 项承诺全部标记为“通过”才能批准。",
+    "studio.failedGates":
+        "未达标的承诺",
 };
 
 const es: Catalogue = {
@@ -11312,6 +11342,16 @@ const es: Catalogue = {
         "por debajo",
     "sg.privacy":
         "La mediana solo aparece si al menos otros 3 juegos de la categoría tienen datos. Esta página nunca muestra los datos de otro juego.",
+    "stq.gatesTitle":
+        "Comprobar los 4 compromisos",
+    "stq.verdict.pass":
+        "Cumple",
+    "stq.verdict.fail":
+        "No cumple",
+    "stq.gatesRequired":
+        "Solo se puede aprobar cuando los 4 compromisos están marcados como Cumple.",
+    "studio.failedGates":
+        "Compromisos no cumplidos",
 };
 
 const hi: Catalogue = {
@@ -14125,6 +14165,16 @@ const hi: Catalogue = {
         "कम",
     "sg.privacy":
         "माध्यिका तभी दिखती है जब श्रेणी में कम से कम 3 अन्य गेम का डेटा हो। यह पेज किसी दूसरे गेम के आँकड़े कभी नहीं दिखाता।",
+    "stq.gatesTitle":
+        "4 प्रतिबद्धताएँ जाँचें",
+    "stq.verdict.pass":
+        "पास",
+    "stq.verdict.fail":
+        "फ़ेल",
+    "stq.gatesRequired":
+        "चारों प्रतिबद्धताएँ पास होने पर ही स्वीकृति दें।",
+    "studio.failedGates":
+        "पूरी न हुई प्रतिबद्धताएँ",
 };
 
 const ar: Catalogue = {
@@ -16938,6 +16988,16 @@ const ar: Catalogue = {
         "أدنى",
     "sg.privacy":
         "يظهر الوسيط فقط عندما تتوفر بيانات لثلاث ألعاب أخرى على الأقل في الفئة. لا تعرض هذه الصفحة أرقام لعبة أخرى أبدًا.",
+    "stq.gatesTitle":
+        "تحقق من الالتزامات الأربعة",
+    "stq.verdict.pass":
+        "مستوفى",
+    "stq.verdict.fail":
+        "غير مستوفى",
+    "stq.gatesRequired":
+        "لا يمكن الموافقة إلا بعد تحديد الالتزامات الأربعة كمستوفاة.",
+    "studio.failedGates":
+        "التزامات غير مستوفاة",
 };
 
 const fr: Catalogue = {
@@ -19751,6 +19811,16 @@ const fr: Catalogue = {
         "en dessous",
     "sg.privacy":
         "La médiane n’apparaît que si au moins 3 autres jeux de la catégorie ont des données. Cette page n’affiche jamais les chiffres d’un autre jeu.",
+    "stq.gatesTitle":
+        "Vérifier les 4 engagements",
+    "stq.verdict.pass":
+        "Conforme",
+    "stq.verdict.fail":
+        "Non conforme",
+    "stq.gatesRequired":
+        "Approbation possible seulement si les 4 engagements sont conformes.",
+    "studio.failedGates":
+        "Engagements non respectés",
 };
 
 const pt: Catalogue = {
@@ -22564,6 +22634,16 @@ const pt: Catalogue = {
         "abaixo",
     "sg.privacy":
         "A mediana só aparece quando pelo menos 3 outros jogos da categoria têm dados. Esta página nunca mostra os números de outro jogo.",
+    "stq.gatesTitle":
+        "Verificar os 4 compromissos",
+    "stq.verdict.pass":
+        "Atende",
+    "stq.verdict.fail":
+        "Não atende",
+    "stq.gatesRequired":
+        "Só é possível aprovar quando os 4 compromissos estão marcados como Atende.",
+    "studio.failedGates":
+        "Compromissos não atendidos",
 };
 
 const ru: Catalogue = {
@@ -25377,6 +25457,16 @@ const ru: Catalogue = {
         "ниже",
     "sg.privacy":
         "Медиана показывается, только если в категории есть данные минимум по 3 другим играм. Цифры другой игры здесь никогда не показываются.",
+    "stq.gatesTitle":
+        "Проверить 4 обязательства",
+    "stq.verdict.pass":
+        "Пройдено",
+    "stq.verdict.fail":
+        "Не пройдено",
+    "stq.gatesRequired":
+        "Одобрить можно, только когда все 4 обязательства отмечены как пройденные.",
+    "studio.failedGates":
+        "Невыполненные обязательства",
 };
 
 const ja: Catalogue = {
@@ -28190,6 +28280,16 @@ const ja: Catalogue = {
         "下回る",
     "sg.privacy":
         "中央値はカテゴリ内でほかに 3 本以上のゲームにデータがある場合のみ表示されます。他のゲームの数値は表示しません。",
+    "stq.gatesTitle":
+        "4 つの約束を確認",
+    "stq.verdict.pass":
+        "合格",
+    "stq.verdict.fail":
+        "不合格",
+    "stq.gatesRequired":
+        "4 つの約束がすべて合格のときだけ承認できます。",
+    "studio.failedGates":
+        "満たしていない約束",
 };
 
 const ko: Catalogue = {
@@ -31003,6 +31103,16 @@ const ko: Catalogue = {
         "낮음",
     "sg.privacy":
         "중앙값은 카테고리에 데이터가 있는 다른 게임이 3개 이상일 때만 표시됩니다. 다른 게임의 수치는 절대 표시하지 않습니다.",
+    "stq.gatesTitle":
+        "4가지 약속 확인",
+    "stq.verdict.pass":
+        "통과",
+    "stq.verdict.fail":
+        "미통과",
+    "stq.gatesRequired":
+        "4가지 약속이 모두 통과로 표시되어야 승인할 수 있습니다.",
+    "studio.failedGates":
+        "충족하지 못한 약속",
 };
 
 const it: Catalogue = {
@@ -33816,6 +33926,16 @@ const it: Catalogue = {
         "sotto",
     "sg.privacy":
         "La mediana compare solo se almeno altri 3 giochi della categoria hanno dati. Questa pagina non mostra mai i numeri di un altro gioco.",
+    "stq.gatesTitle":
+        "Verifica i 4 impegni",
+    "stq.verdict.pass":
+        "Conforme",
+    "stq.verdict.fail":
+        "Non conforme",
+    "stq.gatesRequired":
+        "Si può approvare solo quando tutti e 4 gli impegni sono conformi.",
+    "studio.failedGates":
+        "Impegni non rispettati",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

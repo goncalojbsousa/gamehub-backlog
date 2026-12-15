@@ -95,7 +95,7 @@ Cần thêm: kho game đọc từ database ngoài file JSON có sẵn, để gam
 
 ## E3 · Chấm tuyển chọn — [sửa]
 
-- Thêm cổng 4 cổng vào tab “Duyệt game”: quản trị đánh dấu từng cổng đạt hay trượt khi QA.
+- Thêm 4 cổng vào bước QA: quản trị đánh dấu từng cổng đạt hay trượt trên thẻ lượt nộp ở tab “Studio” (nơi QA diễn ra). Chỉ duyệt được khi cả 4 đạt; cổng trượt hiện cho studio cùng ghi chú. Gửi lại thì chấm lại từ đầu.
 - Sau 3 tháng có dữ liệu: hồi quy trọng số Q theo D30 (đã chốt trong thiết kế v2).
 
 ## E4 · Launchpad — [mới, sau khi có Điều khoản studio]
@@ -132,4 +132,5 @@ Cần thêm: kho game đọc từ database ngoài file JSON có sẵn, để gam
 |---|---|---|
 | E1 cổng studio | **Xong** (16/12/2026) | Migration `20261216130000_studio_portal` (4 bảng `Studio`, `StudioMember`, `StudioInvite`, `GameSubmission`, RLS bật) đã áp lên Supabase. Trang `/studio`, `/studio/submit`; tab “Studio” trong `/admin`; link “Dành cho studio game” ở chân trang. Mã mời lưu SHA-256 với tiền tố riêng, nên mã nhóm bạn không mở được studio. Game `APPROVED` chưa tự vào kho: cần bước 2 (kho game đọc từ database). |
 | Kho game từ database, E2 | **Xong** (16/12/2026) | Migration `20261216140000_studio_catalog` (bảng `CatalogGame`, ảnh bìa và `gameSlug` cho lượt nộp, hàm `app_private.game_raw_stats`) đã áp lên Supabase. Bấm “Duyệt” tạo game `st-xxxxxxxx` trong kho kèm dòng `GameCuration` TRIAL 14 ngày; game có ở `/play`, `/play/[id]`, tìm kiếm, kệ “Mới lên kệ” và Q đêm. Bảng số liệu `/studio/games/[slug]`: 7 chỉ số 14 ngày, mỗi chỉ số kèm trung vị thể loại (chỉ hiện khi có ít nhất 3 game khác có số liệu). Tab “Duyệt game” đưa game studio hết hạn thử lên đầu kèm gợi ý theo Q. Chưa nối: thử thách ngày, chia sẻ, tổng kết tuần vẫn chỉ đọc kho JSON (game studio hiện bằng slug nếu xuất hiện ở đó). |
-| E3, thông báo đẩy, E4, F1 | Chưa làm | E4/F1 chờ mục 0. |
+| E3 cổng QA | **Xong** (16/12/2026) | Migration `20261216150000_qa_gates` (cột `qaGates`, ràng buộc APPROVED cần cả 4 `pass`) đã áp lên Supabase. Hồi quy trọng số Q theo D30 làm sau 3 tháng có dữ liệu. |
+| Thông báo đẩy, E4, F1 | Chưa làm | E4/F1 chờ mục 0. |

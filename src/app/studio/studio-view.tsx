@@ -110,6 +110,12 @@ export function StudioView() {
                                             {t('studio.waiting', { n: g.waitingDays, max: QA_WORKING_DAYS })}
                                         </p>
                                     )}
+                                    {g.failedGates.length > 0 && (
+                                        <p className="mt-2 text-sm text-color_text">
+                                            <span className="font-semibold">{t('studio.failedGates')}: </span>
+                                            {g.failedGates.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
+                                        </p>
+                                    )}
                                     {g.reviewerNote && (
                                         <p className="mt-2 whitespace-pre-line rounded-md bg-color_main px-3 py-2 text-sm text-color_text">
                                             <span className="font-semibold">{t('studio.note')}: </span>

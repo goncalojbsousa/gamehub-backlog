@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/src/lib/auth/authConfig';
 import { prisma } from '@/src/lib/prisma';
-import { canResubmit, isStudioAge, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
+import { canResubmit, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
 export interface StudioUser {
     id: string;
@@ -52,7 +52,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
                         take: 100,
-                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true },
+                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true, qaGates: true },
                     },
                 },
             },
@@ -78,6 +78,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 waitingDays: waiting ? workingDaysBetween(s.submittedAt, now) : 0,
                 canResubmit: studio.status === 'ACTIVE' && canResubmit(status, s.rejectedCount),
                 gameSlug: s.gameSlug,
+                failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(s.qaGates)) : [],
             };
         }),
     }));
