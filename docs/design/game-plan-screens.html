@@ -213,6 +213,7 @@
   <a href="#s8">S8 · Hộ chiếu</a>
   <a href="#s9">S9 · Link chia sẻ</a>
   <a href="#s10">S10 · Góc phụ huynh</a>
+  <a href="#s11">S11 · Tìm 0 kết quả</a>
   <a href="#approve">✅ Duyệt</a>
 </nav>
 
@@ -745,6 +746,56 @@
         <div class="anno"><b class="n">a</b> Dữ liệu plan của trẻ gắn với <b>hồ sơ phụ huynh</b> (Parent-First, Cam kết #3) — chưa có dual-profile thì giai đoạn 1 chỉ aggregate trên cùng tài khoản.</div>
         <div class="anno"><b class="n">b</b> <b>Không push notification hối thúc</b> — 1 email/tuân, đúng nhịp Parent Cue.</div>
         <div class="anno"><b class="n">c</b> <b>Câu hỏi #9:</b> đợt này có làm email bundle không, hay để sang đợt sau và chỉ giữ nút "Gửi cho bố mẹ" (S7)?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S11 ═══════════════ -->
+<section class="screen" id="s11">
+  <div class="screen-head"><h2>S11 · Tìm 0 kết quả — cánh cửa Game Plan thay vì ngõ cụt</h2><span class="tag mvp">✅ ĐÃ CODE</span></div>
+  <p class="screen-sub">Trường hợp thật khi duyệt: <code>/search?term=học tiếng anh</code> → 0 game khớp tên, không có plan (gate cũ đòi ≥4 từ trong khi trục <code>language</code> đã bắt đúng “tiếng anh”), dòng phụ còn nói “vẫn đang tìm” dù tìm kiếm đã xong. Ba chỗ sửa gộp trong một màn.</p>
+  <div class="frames">
+    <div>
+      <div class="frame-label">game9khub.vercel.app/search?term=học+tiếng+anh</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="body">
+          <div class="muted" style="font-size:13px; margin-bottom:8px;">🔍 <b>học tiếng anh</b> — Đã tìm xong — chưa có game nào khớp “học tiếng anh”</div>
+          <div class="plan">
+            <div class="row"><h3>Lộ trình Chơi Cá nhân hóa</h3><span class="chip">Dành cho: học tiếng anh</span></div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t1">🎮</div>
+                <div class="info"><div class="g-title">Chặng 1 — Khởi động · 5′</div><div class="g-why">Quiz vui, màn đầu dễ thắng để tự tin</div></div>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t2">🔢</div>
+                <div class="info"><div class="g-title">Chặng 2 — Rèn luyện · 10′</div><div class="g-why">Puzzle/luyện chữ theo trục language (quiz · puzzle)</div></div>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="game-row">
+                <div class="thumb t3">💝</div>
+                <div class="info"><div class="g-title">Chặng 3 — Gắn kết · 5′</div><div class="g-why">Khép lại phiên chơi, chia sẻ với gia đình</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tip" style="border-color:#dc2626; background:#fef2f2; margin-top:12px;">
+            ⚠️ <b>Chưa thấy kết quả</b> — Không có game nào khớp “học tiếng anh”. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.
+            <div style="margin-top:8px;"><span class="btn ghost small">Xoá tìm kiếm</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px;">
+      <div class="anno-grid" style="grid-template-columns:1fr;">
+        <div class="anno"><b class="n">1</b> <b>Gate ý định hạ còn ≥3 từ</b> — <code>looksLikeIntent</code>: trục tag vẫn bắt buộc nên “game 2048” / “candy crush” (≤2 từ) vẫn là tìm game; “học tiếng anh” = tag ✓ + 3 từ → vào được plan.</div>
+        <div class="anno"><b class="n">2</b> <b>Plan render trên cùng kệ kết quả</b> — trục <code>language</code> khớp thật (keyword “tiếng anh / english / word”), chặng lấy game theo <code>CATEGORY_AFFINITY.language</code> = quiz · puzzle. Không match tag nào → đúng flow S5 (ghi chú trung thực + plan dự phòng).</div>
+        <div class="anno"><b class="n">3</b> <b>Copy trung thực khi 0 kết quả</b> — kết quả render server-side nên “đang tìm” không bao giờ đúng khi thẻ 0 hiện: <code>search.searchingFor</code> → key mới <code>search.noResultsLine</code> (“Đã tìm xong…”); <code>search.noGamesText</code> bỏ “Chúng tôi vẫn đang tìm” ×12 locale.</div>
+        <div class="anno"><b class="n">4</b> <b>Không plan giả</b> — không bao giờ gọi game dự phòng là “khớp”; honesty 20/20 giữ nguyên.</div>
       </div>
     </div>
   </div>

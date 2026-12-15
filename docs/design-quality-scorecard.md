@@ -188,9 +188,11 @@ Honesty stays 20/20 after the sweep.
   `search.plan.progressChip|continueStage|completeTitle|completeSub|
   actionTitle|sendParents|backToPlan|sharedLabel|retrySearch`,
   `play.planBar.stage|done|back`) + batch 3 (S8 passport: `nav.passport`,
-  9 `passport.*` shell keys, 6×2 badge name/desc = 21 keys) = **841 keys ×
-  12 = 10092 total** (supersedes 787 × 12 = 9444; every key present in all
-  12 blocks, asserted by the insert script and by `tsc`'s
+  9 `passport.*` shell keys, 6×2 badge name/desc = 21 keys) + batch 4 (S11:
+  `search.noResultsLine` — honest 0-results line replacing the lying
+  `search.searchingFor` usage; `search.noGamesText` rewritten ×12) = **842
+  keys × 12 = 10104 total** (supersedes 787 × 12 = 9444; every key present
+  in all 12 blocks, asserted by the insert script and by `tsc`'s
   `Record<TranslationKey, string>`).
 - **S8 passport** (PR #65): badges derived from plan records via
   `src/lib/passport.ts` (definition table + thresholds adapted from
@@ -221,3 +223,13 @@ that must never wrap):
 
 All six are now of the answered kinds **and** discoverable/semantic.
 **Craft 25/25 → total 100/100**, Floor 0.
+
+### Round 53 — S11 "0 kết quả" dead end closed
+
+`/search?term=học tiếng anh` matched the `language` tag but failed the
+≥4-word intent gate, so the term fell through to a zero-result page whose
+copy still claimed "still searching". Fixed: gate ≥3 words (tag still
+required — `game 2048`/`candy crush` stay searches), honest
+`search.noResultsLine` + rewritten `search.noGamesText` ×12, plan panel
+now renders real language-axis stages (quiz/puzzle affinity). Design S11
+documents the screen; intent checks 9/9.
