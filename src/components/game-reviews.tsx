@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ReviewCard } from "@/src/components/review-card";
 import { ReviewForm } from "@/src/components/review-form";
@@ -18,12 +19,17 @@ import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
  */
 interface GameReviewsProps {
   target: GameTarget;
+  /** B6: bump to open the form (no-op for guests or a player who already reviewed). */
+  openSignal?: number;
+  /** B6: tells the play screen whether this player has a review, to skip the prompt. */
+  onReviewedChange?: (reviewed: boolean) => void;
 }
 
-export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
+export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0, onReviewedChange }) => {
   const targetQueryString = targetQuery(target);
   const { data: session, status } = useSession();
   const { t } = useLanguage();
+  const pathname = usePathname() ?? '/';
   const [reviews, setReviews] = useState<Review[]>([]);
   const [userReview, setUserReview] = useState<Review | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -190,6 +196,16 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
     }
   };
 
+  useEffect(() => {
+    onReviewedChange?.(Boolean(userReview));
+  }, [userReview, onReviewedChange]);
+
+  useEffect(() => {
+    if (!openSignal || !isAuthenticated || userReview) return;
+    setShowForm(true);
+    document.getElementById('reviews-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [openSignal, isAuthenticated, userReview]);
+
   const handleEditReview = () => {
     setIsEditing(true);
     setShowForm(true);
@@ -266,7 +282,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
             ) : (
               allReviews.length === 0 ? (
                 <Link
-                  href="/auth/sign-in"
+                  href={`/auth/sign-in?callbackUrl=${encodeURIComponent(`${pathname}#reviews-section`)}`}
                   className="bg-color_reverse_sec text-color_main font-semibold py-3 px-6 rounded-xl hover:bg-color_reverse transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
                 >
                   {t('reviews.loginToWrite')}
@@ -290,8 +306,23 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target }) => {
       )}
 
       {/* Review Form */}
+      {/* B6: on phones the form is a bottom sheet over a dimmed page; from
+          the sm breakpoint up it sits in the flow as before. */}
       {showForm && (
-        <div className="bg-gradient-to-br from-color_sec to-color_main rounded-xl border border-border_detail shadow-lg overflow-hidden">
+        <div
+          className="fixed inset-0 z-40 bg-black/40 sm:hidden"
+          aria-hidden="true"
+          onClick={handleCancelForm}
+        />
+      )}
+      {showForm && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isEditing ? t('reviews.title') : t('reviews.write')}
+          className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] overflow-y-auto rounded-t-2xl border border-border_detail bg-gradient-to-br from-color_sec to-color_main shadow-2xl sm:static sm:z-auto sm:max-h-none sm:overflow-hidden sm:rounded-xl sm:shadow-lg"
+        >
+          <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-color_hover sm:hidden" aria-hidden="true" />
           <ReviewForm
             gameId={target.source === 'IGDB' ? target.gameId : 0}
             initialRating={userReview?.rating || 0}

@@ -2485,6 +2485,12 @@ const vi = {
         "Chưa có dữ liệu.",
     "growth.error":
         "Chưa tải được số liệu lan truyền.",
+    "reviewPrompt.text":
+        "Bạn đã chơi {game} 3 lượt. Cho game này mấy sao?",
+    "reviewPrompt.guest":
+        "Đăng nhập để đánh giá game này và giúp người khác chọn game hay.",
+    "reviewPrompt.write":
+        "Viết đánh giá",
 };
 
 const en: Catalogue = {
@@ -4910,6 +4916,12 @@ const en: Catalogue = {
         "No data yet.",
     "growth.error":
         "Could not load growth figures.",
+    "reviewPrompt.text":
+        "You've played {game} 3 times. How many stars would you give it?",
+    "reviewPrompt.guest":
+        "Sign in to rate this game and help others find good ones.",
+    "reviewPrompt.write":
+        "Write a review",
 };
 
 const zh: Catalogue = {
@@ -7335,6 +7347,12 @@ const zh: Catalogue = {
         "暂无数据。",
     "growth.error":
         "无法加载增长数据。",
+    "reviewPrompt.text":
+        "你已玩了 {game} 3 局。给它几颗星？",
+    "reviewPrompt.guest":
+        "登录后即可评价此游戏，帮助他人找到好游戏。",
+    "reviewPrompt.write":
+        "写评价",
 };
 
 const es: Catalogue = {
@@ -9760,6 +9778,12 @@ const es: Catalogue = {
         "Aún no hay datos.",
     "growth.error":
         "No se pudieron cargar los datos de crecimiento.",
+    "reviewPrompt.text":
+        "Has jugado {game} 3 veces. ¿Cuántas estrellas le das?",
+    "reviewPrompt.guest":
+        "Inicia sesión para valorar este juego y ayudar a otros a elegir.",
+    "reviewPrompt.write":
+        "Escribir reseña",
 };
 
 const hi: Catalogue = {
@@ -12185,6 +12209,12 @@ const hi: Catalogue = {
         "अभी कोई डेटा नहीं।",
     "growth.error":
         "वृद्धि के आँकड़े लोड नहीं हुए।",
+    "reviewPrompt.text":
+        "आपने {game} 3 बार खेला। इसे कितने स्टार देंगे?",
+    "reviewPrompt.guest":
+        "इस गेम को रेट करने और दूसरों की मदद के लिए साइन इन करें।",
+    "reviewPrompt.write":
+        "समीक्षा लिखें",
 };
 
 const ar: Catalogue = {
@@ -14610,6 +14640,12 @@ const ar: Catalogue = {
         "لا توجد بيانات بعد.",
     "growth.error":
         "تعذّر تحميل أرقام النمو.",
+    "reviewPrompt.text":
+        "لعبت {game} 3 مرات. كم نجمة تعطيها؟",
+    "reviewPrompt.guest":
+        "سجّل الدخول لتقييم هذه اللعبة ومساعدة الآخرين.",
+    "reviewPrompt.write":
+        "اكتب مراجعة",
 };
 
 const fr: Catalogue = {
@@ -17035,6 +17071,12 @@ const fr: Catalogue = {
         "Pas encore de données.",
     "growth.error":
         "Impossible de charger les chiffres de croissance.",
+    "reviewPrompt.text":
+        "Vous avez joué 3 parties de {game}. Combien d'étoiles lui donnez-vous ?",
+    "reviewPrompt.guest":
+        "Connectez-vous pour noter ce jeu et aider les autres à choisir.",
+    "reviewPrompt.write":
+        "Écrire un avis",
 };
 
 const pt: Catalogue = {
@@ -19460,6 +19502,12 @@ const pt: Catalogue = {
         "Ainda sem dados.",
     "growth.error":
         "Não foi possível carregar os números de crescimento.",
+    "reviewPrompt.text":
+        "Você jogou {game} 3 vezes. Quantas estrelas você dá?",
+    "reviewPrompt.guest":
+        "Entre para avaliar este jogo e ajudar outros a escolher.",
+    "reviewPrompt.write":
+        "Escrever avaliação",
 };
 
 const ru: Catalogue = {
@@ -21885,6 +21933,12 @@ const ru: Catalogue = {
         "Данных пока нет.",
     "growth.error":
         "Не удалось загрузить данные о росте.",
+    "reviewPrompt.text":
+        "Вы сыграли в {game} 3 раза. Сколько звёзд поставите?",
+    "reviewPrompt.guest":
+        "Войдите, чтобы оценить игру и помочь другим выбрать.",
+    "reviewPrompt.write":
+        "Написать отзыв",
 };
 
 const ja: Catalogue = {
@@ -24310,6 +24364,12 @@ const ja: Catalogue = {
         "データはまだありません。",
     "growth.error":
         "成長データを読み込めませんでした。",
+    "reviewPrompt.text":
+        "{game}を3回プレイしました。星いくつ？",
+    "reviewPrompt.guest":
+        "サインインしてこのゲームを評価し、みんなのゲーム選びを手伝おう。",
+    "reviewPrompt.write":
+        "レビューを書く",
 };
 
 const ko: Catalogue = {
@@ -26735,6 +26795,12 @@ const ko: Catalogue = {
         "아직 데이터가 없어요.",
     "growth.error":
         "성장 데이터를 불러오지 못했어요.",
+    "reviewPrompt.text":
+        "{game}을(를) 3판 했어요. 별 몇 개를 줄까요?",
+    "reviewPrompt.guest":
+        "로그인하고 이 게임을 평가해 다른 사람들을 도와주세요.",
+    "reviewPrompt.write":
+        "리뷰 쓰기",
 };
 
 const it: Catalogue = {
@@ -29160,6 +29226,12 @@ const it: Catalogue = {
         "Ancora nessun dato.",
     "growth.error":
         "Impossibile caricare i dati di crescita.",
+    "reviewPrompt.text":
+        "Hai giocato a {game} 3 volte. Quante stelle gli dai?",
+    "reviewPrompt.guest":
+        "Accedi per valutare questo gioco e aiutare gli altri a scegliere.",
+    "reviewPrompt.write":
+        "Scrivi una recensione",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

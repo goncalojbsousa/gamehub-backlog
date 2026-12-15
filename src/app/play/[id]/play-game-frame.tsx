@@ -170,6 +170,24 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
         session.closeResult();
     }, [session]);
 
+    // B6: the review form opens below the player (a bottom sheet on phones).
+    const [reviewSignal, setReviewSignal] = useState(0);
+    const [hasReviewed, setHasReviewed] = useState(false);
+    const signedIn = identity?.kind === 'account';
+    const writeReview = () => {
+        session.track('review_prompt_accept', { gameSlug: game.id, signedIn });
+        if (!signedIn) {
+            router.push(`/auth/sign-in?callbackUrl=${encodeURIComponent(`/play/${game.id}#reviews-section`)}`);
+            return;
+        }
+        closeResult();
+        setReviewSignal((n) => n + 1);
+    };
+    const reviewLater = () => {
+        session.track('review_prompt_dismiss', { gameSlug: game.id, signedIn });
+        session.dismissReviewPrompt();
+    };
+
     const cover = cardImageUrl(game.image, 600);
 
     return (
@@ -325,7 +343,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                             </div>
                         ) : null}
 
-                        <GameReviews target={target} />
+                        <GameReviews target={target} openSignal={reviewSignal} onReviewedChange={setHasReviewed} />
                     </div>
                 </div>
             </div>
@@ -355,6 +373,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                     onClose={closeResult}
                     onSaveSignIn={signInToSave}
                     onSaveLater={() => void session.dismissSavePrompt()}
+                    reviewPrompt={session.reviewPrompt && !hasReviewed ? { signedIn, onWrite: writeReview, onLater: reviewLater } : null}
                     pinSlug={session.result.best !== null ? game.id : undefined}
                 />
             ) : null}
