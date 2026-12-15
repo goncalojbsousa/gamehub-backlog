@@ -3,6 +3,8 @@ import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { readShare } from '@/src/lib/share/server';
 import { requestBase, shareCopy, shareTarget } from '@/src/lib/share/meta';
 import { ShareLanding } from './share-landing';
+import { recapForShare } from '@/src/lib/recap/server';
+import { recapCopy } from '@/src/lib/recap/copy';
 
 interface PageProps {
     params: Promise<{ code: string }>;
@@ -19,7 +21,9 @@ async function load(code: string) {
  */
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { code } = await params;
-    const copy = shareCopy(await load(code));
+    const link = await load(code);
+    const shared = link?.kind === 'RECAP' ? await recapForShare(code).catch(() => null) : null;
+    const copy = shared ? recapCopy(shared.recap, shared.nickname) : shareCopy(link);
     return {
         metadataBase: await requestBase(),
         title: copy.title,

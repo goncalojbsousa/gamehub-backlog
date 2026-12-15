@@ -2257,6 +2257,52 @@ const vi = {
         "{skill}: điểm 12 tuần",
     "nav.skills":
         "Kỹ năng",
+    "recap.title":
+        "Tổng kết",
+    "recap.weekTitle":
+        "Tuần {from} – {to}",
+    "recap.weekEmpty":
+        "Tuần trước bạn chưa chơi. Hẹn bạn tuần này!",
+    "recap.rounds":
+        "lượt chơi",
+    "recap.minutes":
+        "phút chơi",
+    "recap.days":
+        "ngày có chơi",
+    "recap.records":
+        "kỷ lục mới",
+    "recap.newGames":
+        "game mới thử",
+    "recap.streak":
+        "ngày chuỗi hiện tại",
+    "recap.topGame":
+        "Chơi nhiều nhất",
+    "recap.improved":
+        "Tiến bộ nhất: {skill} (+{n})",
+    "recap.yearTitle":
+        "Năm {year} của bạn",
+    "recap.yearOpen":
+        "Mở đến 15/2 — kịp khoe trong dịp Tết.",
+    "recap.gamesPlayed":
+        "game đã chơi",
+    "recap.longest":
+        "ngày chuỗi dài nhất",
+    "recap.topGames":
+        "Game chơi nhiều nhất",
+    "recap.topSkill":
+        "Kỹ năng nổi bật: {skill}",
+    "recap.cardAlt":
+        "Thẻ tổng kết năm {year}",
+    "recap.download":
+        "Tải ảnh",
+    "recap.share":
+        "Chia sẻ",
+    "recap.shareText":
+        "Năm {year} của mình trên Game9K: {rounds} lượt, {games} game. Còn bạn?",
+    "recap.publicNote":
+        "Ảnh chia sẻ không có thời gian chơi và điểm kỹ năng.",
+    "recap.signInToShare":
+        "Đăng nhập để chia sẻ tổng kết năm.",
 };
 
 const en: Catalogue = {
@@ -4454,6 +4500,52 @@ const en: Catalogue = {
         "{skill}: 12-week scores",
     "nav.skills":
         "Skills",
+    "recap.title":
+        "Recap",
+    "recap.weekTitle":
+        "Week {from} – {to}",
+    "recap.weekEmpty":
+        "You didn't play last week. See you this week!",
+    "recap.rounds":
+        "rounds",
+    "recap.minutes":
+        "minutes played",
+    "recap.days":
+        "days played",
+    "recap.records":
+        "new records",
+    "recap.newGames":
+        "new games tried",
+    "recap.streak":
+        "day streak now",
+    "recap.topGame":
+        "Played most",
+    "recap.improved":
+        "Most improved: {skill} (+{n})",
+    "recap.yearTitle":
+        "Your {year}",
+    "recap.yearOpen":
+        "Open until 15 February — in time for Tết.",
+    "recap.gamesPlayed":
+        "games played",
+    "recap.longest":
+        "longest streak (days)",
+    "recap.topGames":
+        "Most played games",
+    "recap.topSkill":
+        "Standout skill: {skill}",
+    "recap.cardAlt":
+        "{year} recap card",
+    "recap.download":
+        "Download image",
+    "recap.share":
+        "Share",
+    "recap.shareText":
+        "My {year} on Game9K: {rounds} rounds, {games} games. How about you?",
+    "recap.publicNote":
+        "The shared image leaves out play time and skill scores.",
+    "recap.signInToShare":
+        "Sign in to share your year.",
 };
 
 const zh: Catalogue = {
@@ -6651,6 +6743,52 @@ const zh: Catalogue = {
         "{skill}：12 周分数",
     "nav.skills":
         "技能",
+    "recap.title":
+        "回顾",
+    "recap.weekTitle":
+        "{from} – {to} 周",
+    "recap.weekEmpty":
+        "上周你没有玩。本周见！",
+    "recap.rounds":
+        "局",
+    "recap.minutes":
+        "游戏分钟",
+    "recap.days":
+        "游戏天数",
+    "recap.records":
+        "新纪录",
+    "recap.newGames":
+        "尝试的新游戏",
+    "recap.streak":
+        "当前连续天数",
+    "recap.topGame":
+        "玩得最多",
+    "recap.improved":
+        "进步最大：{skill}（+{n}）",
+    "recap.yearTitle":
+        "你的 {year} 年",
+    "recap.yearOpen":
+        "开放至 2 月 15 日，正好赶上春节。",
+    "recap.gamesPlayed":
+        "玩过的游戏",
+    "recap.longest":
+        "最长连续天数",
+    "recap.topGames":
+        "玩得最多的游戏",
+    "recap.topSkill":
+        "突出技能：{skill}",
+    "recap.cardAlt":
+        "{year} 年回顾卡片",
+    "recap.download":
+        "下载图片",
+    "recap.share":
+        "分享",
+    "recap.shareText":
+        "我在 Game9K 的 {year} 年：{rounds} 局，{games} 款游戏。你呢？",
+    "recap.publicNote":
+        "分享的图片不含游戏时长和技能分数。",
+    "recap.signInToShare":
+        "登录即可分享年度回顾。",
 };
 
 const es: Catalogue = {
@@ -8848,6 +8986,52 @@ const es: Catalogue = {
         "{skill}: puntuaciones de 12 semanas",
     "nav.skills":
         "Habilidades",
+    "recap.title":
+        "Resumen",
+    "recap.weekTitle":
+        "Semana {from} – {to}",
+    "recap.weekEmpty":
+        "No jugaste la semana pasada. ¡Nos vemos esta semana!",
+    "recap.rounds":
+        "rondas",
+    "recap.minutes":
+        "minutos jugados",
+    "recap.days":
+        "días jugados",
+    "recap.records":
+        "nuevos récords",
+    "recap.newGames":
+        "juegos nuevos probados",
+    "recap.streak":
+        "días de racha actual",
+    "recap.topGame":
+        "Más jugado",
+    "recap.improved":
+        "Más mejorada: {skill} (+{n})",
+    "recap.yearTitle":
+        "Tu {year}",
+    "recap.yearOpen":
+        "Disponible hasta el 15 de febrero, a tiempo para el Tết.",
+    "recap.gamesPlayed":
+        "juegos jugados",
+    "recap.longest":
+        "racha más larga (días)",
+    "recap.topGames":
+        "Juegos más jugados",
+    "recap.topSkill":
+        "Habilidad destacada: {skill}",
+    "recap.cardAlt":
+        "Tarjeta del resumen {year}",
+    "recap.download":
+        "Descargar imagen",
+    "recap.share":
+        "Compartir",
+    "recap.shareText":
+        "Mi {year} en Game9K: {rounds} rondas, {games} juegos. ¿Y tú?",
+    "recap.publicNote":
+        "La imagen compartida no incluye tiempo de juego ni puntuaciones.",
+    "recap.signInToShare":
+        "Inicia sesión para compartir tu año.",
 };
 
 const hi: Catalogue = {
@@ -11045,6 +11229,52 @@ const hi: Catalogue = {
         "{skill}: 12 सप्ताह के स्कोर",
     "nav.skills":
         "कौशल",
+    "recap.title":
+        "सारांश",
+    "recap.weekTitle":
+        "सप्ताह {from} – {to}",
+    "recap.weekEmpty":
+        "पिछले सप्ताह आपने नहीं खेला। इस सप्ताह मिलते हैं!",
+    "recap.rounds":
+        "राउंड",
+    "recap.minutes":
+        "मिनट खेले",
+    "recap.days":
+        "दिन खेले",
+    "recap.records":
+        "नए रिकॉर्ड",
+    "recap.newGames":
+        "नए गेम आज़माए",
+    "recap.streak":
+        "दिन की मौजूदा लड़ी",
+    "recap.topGame":
+        "सबसे ज़्यादा खेला",
+    "recap.improved":
+        "सबसे ज़्यादा सुधार: {skill} (+{n})",
+    "recap.yearTitle":
+        "आपका {year}",
+    "recap.yearOpen":
+        "15 फ़रवरी तक खुला — टेट के समय तक।",
+    "recap.gamesPlayed":
+        "गेम खेले",
+    "recap.longest":
+        "सबसे लंबी लड़ी (दिन)",
+    "recap.topGames":
+        "सबसे ज़्यादा खेले गए गेम",
+    "recap.topSkill":
+        "प्रमुख कौशल: {skill}",
+    "recap.cardAlt":
+        "{year} सारांश कार्ड",
+    "recap.download":
+        "छवि डाउनलोड करें",
+    "recap.share":
+        "साझा करें",
+    "recap.shareText":
+        "Game9K पर मेरा {year}: {rounds} राउंड, {games} गेम। आपका?",
+    "recap.publicNote":
+        "साझा छवि में खेलने का समय और कौशल स्कोर नहीं होते।",
+    "recap.signInToShare":
+        "अपना साल साझा करने के लिए साइन इन करें।",
 };
 
 const ar: Catalogue = {
@@ -13242,6 +13472,52 @@ const ar: Catalogue = {
         "{skill}: نتائج 12 أسبوعًا",
     "nav.skills":
         "المهارات",
+    "recap.title":
+        "ملخّص",
+    "recap.weekTitle":
+        "الأسبوع {from} – {to}",
+    "recap.weekEmpty":
+        "لم تلعب الأسبوع الماضي. نراك هذا الأسبوع!",
+    "recap.rounds":
+        "جولات",
+    "recap.minutes":
+        "دقائق لعب",
+    "recap.days":
+        "أيام لعب",
+    "recap.records":
+        "أرقام قياسية جديدة",
+    "recap.newGames":
+        "ألعاب جديدة جُرّبت",
+    "recap.streak":
+        "أيام السلسلة الحالية",
+    "recap.topGame":
+        "الأكثر لعبًا",
+    "recap.improved":
+        "الأكثر تحسنًا: {skill} (+{n})",
+    "recap.yearTitle":
+        "عامك {year}",
+    "recap.yearOpen":
+        "متاح حتى 15 فبراير، في الوقت المناسب لعيد تيت.",
+    "recap.gamesPlayed":
+        "ألعاب لُعبت",
+    "recap.longest":
+        "أطول سلسلة (أيام)",
+    "recap.topGames":
+        "أكثر الألعاب لعبًا",
+    "recap.topSkill":
+        "المهارة الأبرز: {skill}",
+    "recap.cardAlt":
+        "بطاقة ملخّص {year}",
+    "recap.download":
+        "تنزيل الصورة",
+    "recap.share":
+        "مشاركة",
+    "recap.shareText":
+        "عامي {year} على Game9K: {rounds} جولة، {games} لعبة. وأنت؟",
+    "recap.publicNote":
+        "الصورة المشتركة لا تتضمن وقت اللعب ولا نتائج المهارات.",
+    "recap.signInToShare":
+        "سجّل الدخول لمشاركة عامك.",
 };
 
 const fr: Catalogue = {
@@ -15439,6 +15715,52 @@ const fr: Catalogue = {
         "{skill} : scores sur 12 semaines",
     "nav.skills":
         "Compétences",
+    "recap.title":
+        "Bilan",
+    "recap.weekTitle":
+        "Semaine du {from} au {to}",
+    "recap.weekEmpty":
+        "Vous n'avez pas joué la semaine dernière. À cette semaine !",
+    "recap.rounds":
+        "parties",
+    "recap.minutes":
+        "minutes de jeu",
+    "recap.days":
+        "jours de jeu",
+    "recap.records":
+        "nouveaux records",
+    "recap.newGames":
+        "nouveaux jeux essayés",
+    "recap.streak":
+        "jours de série en cours",
+    "recap.topGame":
+        "Le plus joué",
+    "recap.improved":
+        "Plus grand progrès : {skill} (+{n})",
+    "recap.yearTitle":
+        "Votre année {year}",
+    "recap.yearOpen":
+        "Ouvert jusqu'au 15 février, à temps pour le Têt.",
+    "recap.gamesPlayed":
+        "jeux joués",
+    "recap.longest":
+        "plus longue série (jours)",
+    "recap.topGames":
+        "Jeux les plus joués",
+    "recap.topSkill":
+        "Compétence phare : {skill}",
+    "recap.cardAlt":
+        "Carte bilan {year}",
+    "recap.download":
+        "Télécharger l'image",
+    "recap.share":
+        "Partager",
+    "recap.shareText":
+        "Mon année {year} sur Game9K : {rounds} parties, {games} jeux. Et vous ?",
+    "recap.publicNote":
+        "L'image partagée n'indique ni le temps de jeu ni les scores de compétence.",
+    "recap.signInToShare":
+        "Connectez-vous pour partager votre année.",
 };
 
 const pt: Catalogue = {
@@ -17636,6 +17958,52 @@ const pt: Catalogue = {
         "{skill}: pontuações de 12 semanas",
     "nav.skills":
         "Habilidades",
+    "recap.title":
+        "Retrospectiva",
+    "recap.weekTitle":
+        "Semana {from} – {to}",
+    "recap.weekEmpty":
+        "Você não jogou na semana passada. Até esta semana!",
+    "recap.rounds":
+        "rodadas",
+    "recap.minutes":
+        "minutos jogados",
+    "recap.days":
+        "dias jogados",
+    "recap.records":
+        "novos recordes",
+    "recap.newGames":
+        "jogos novos testados",
+    "recap.streak":
+        "dias de sequência atual",
+    "recap.topGame":
+        "Mais jogado",
+    "recap.improved":
+        "Maior evolução: {skill} (+{n})",
+    "recap.yearTitle":
+        "Seu {year}",
+    "recap.yearOpen":
+        "Aberto até 15 de fevereiro, a tempo do Tết.",
+    "recap.gamesPlayed":
+        "jogos jogados",
+    "recap.longest":
+        "maior sequência (dias)",
+    "recap.topGames":
+        "Jogos mais jogados",
+    "recap.topSkill":
+        "Habilidade de destaque: {skill}",
+    "recap.cardAlt":
+        "Cartão da retrospectiva {year}",
+    "recap.download":
+        "Baixar imagem",
+    "recap.share":
+        "Compartilhar",
+    "recap.shareText":
+        "Meu {year} no Game9K: {rounds} rodadas, {games} jogos. E você?",
+    "recap.publicNote":
+        "A imagem compartilhada não mostra tempo de jogo nem pontuações.",
+    "recap.signInToShare":
+        "Entre para compartilhar seu ano.",
 };
 
 const ru: Catalogue = {
@@ -19833,6 +20201,52 @@ const ru: Catalogue = {
         "{skill}: баллы за 12 недель",
     "nav.skills":
         "Навыки",
+    "recap.title":
+        "Итоги",
+    "recap.weekTitle":
+        "Неделя {from} – {to}",
+    "recap.weekEmpty":
+        "На прошлой неделе вы не играли. Ждём на этой!",
+    "recap.rounds":
+        "раундов",
+    "recap.minutes":
+        "минут игры",
+    "recap.days":
+        "дней игры",
+    "recap.records":
+        "новых рекордов",
+    "recap.newGames":
+        "новых игр",
+    "recap.streak":
+        "дней серии сейчас",
+    "recap.topGame":
+        "Чаще всего",
+    "recap.improved":
+        "Больше всего вырос: {skill} (+{n})",
+    "recap.yearTitle":
+        "Ваш {year} год",
+    "recap.yearOpen":
+        "Открыто до 15 февраля — как раз к Тету.",
+    "recap.gamesPlayed":
+        "игр сыграно",
+    "recap.longest":
+        "самая длинная серия (дней)",
+    "recap.topGames":
+        "Самые любимые игры",
+    "recap.topSkill":
+        "Сильный навык: {skill}",
+    "recap.cardAlt":
+        "Карточка итогов {year}",
+    "recap.download":
+        "Скачать изображение",
+    "recap.share":
+        "Поделиться",
+    "recap.shareText":
+        "Мой {year} в Game9K: {rounds} раундов, {games} игр. А у вас?",
+    "recap.publicNote":
+        "В изображении нет времени игры и баллов навыков.",
+    "recap.signInToShare":
+        "Войдите, чтобы поделиться итогами года.",
 };
 
 const ja: Catalogue = {
@@ -22030,6 +22444,52 @@ const ja: Catalogue = {
         "{skill}：12週間のスコア",
     "nav.skills":
         "スキル",
+    "recap.title":
+        "まとめ",
+    "recap.weekTitle":
+        "{from} – {to} の週",
+    "recap.weekEmpty":
+        "先週は遊んでいません。今週お待ちしています！",
+    "recap.rounds":
+        "回",
+    "recap.minutes":
+        "分プレイ",
+    "recap.days":
+        "日プレイ",
+    "recap.records":
+        "新記録",
+    "recap.newGames":
+        "新しく遊んだゲーム",
+    "recap.streak":
+        "日連続（現在）",
+    "recap.topGame":
+        "いちばん遊んだ",
+    "recap.improved":
+        "いちばん伸びた：{skill}（+{n}）",
+    "recap.yearTitle":
+        "あなたの{year}年",
+    "recap.yearOpen":
+        "2月15日まで公開。テトに間に合います。",
+    "recap.gamesPlayed":
+        "遊んだゲーム",
+    "recap.longest":
+        "最長連続日数",
+    "recap.topGames":
+        "よく遊んだゲーム",
+    "recap.topSkill":
+        "得意なスキル：{skill}",
+    "recap.cardAlt":
+        "{year}年まとめカード",
+    "recap.download":
+        "画像を保存",
+    "recap.share":
+        "シェア",
+    "recap.shareText":
+        "Game9Kでの私の{year}年：{rounds}回、{games}本。あなたは？",
+    "recap.publicNote":
+        "シェア画像にはプレイ時間とスキルスコアは含まれません。",
+    "recap.signInToShare":
+        "ログインすると1年のまとめをシェアできます。",
 };
 
 const ko: Catalogue = {
@@ -24227,6 +24687,52 @@ const ko: Catalogue = {
         "{skill}: 12주 점수",
     "nav.skills":
         "기술",
+    "recap.title":
+        "요약",
+    "recap.weekTitle":
+        "{from} – {to} 주",
+    "recap.weekEmpty":
+        "지난주에는 플레이하지 않았어요. 이번 주에 만나요!",
+    "recap.rounds":
+        "판",
+    "recap.minutes":
+        "분 플레이",
+    "recap.days":
+        "일 플레이",
+    "recap.records":
+        "새 기록",
+    "recap.newGames":
+        "새로 해 본 게임",
+    "recap.streak":
+        "일 연속 (현재)",
+    "recap.topGame":
+        "가장 많이 플레이",
+    "recap.improved":
+        "가장 많이 성장: {skill} (+{n})",
+    "recap.yearTitle":
+        "나의 {year}년",
+    "recap.yearOpen":
+        "2월 15일까지 열려 있어요. 뗏(설) 시즌에 딱 맞춰요.",
+    "recap.gamesPlayed":
+        "플레이한 게임",
+    "recap.longest":
+        "최장 연속 일수",
+    "recap.topGames":
+        "가장 많이 한 게임",
+    "recap.topSkill":
+        "돋보인 기술: {skill}",
+    "recap.cardAlt":
+        "{year} 요약 카드",
+    "recap.download":
+        "이미지 저장",
+    "recap.share":
+        "공유",
+    "recap.shareText":
+        "Game9K에서 나의 {year}년: {rounds}판, {games}개 게임. 당신은?",
+    "recap.publicNote":
+        "공유 이미지에는 플레이 시간과 기술 점수가 없어요.",
+    "recap.signInToShare":
+        "로그인하면 한 해 요약을 공유할 수 있어요.",
 };
 
 const it: Catalogue = {
@@ -26424,6 +26930,52 @@ const it: Catalogue = {
         "{skill}: punteggi di 12 settimane",
     "nav.skills":
         "Abilità",
+    "recap.title":
+        "Riepilogo",
+    "recap.weekTitle":
+        "Settimana {from} – {to}",
+    "recap.weekEmpty":
+        "La settimana scorsa non hai giocato. Ci vediamo questa settimana!",
+    "recap.rounds":
+        "partite",
+    "recap.minutes":
+        "minuti di gioco",
+    "recap.days":
+        "giorni di gioco",
+    "recap.records":
+        "nuovi record",
+    "recap.newGames":
+        "nuovi giochi provati",
+    "recap.streak":
+        "giorni di serie attuale",
+    "recap.topGame":
+        "Il più giocato",
+    "recap.improved":
+        "Più migliorata: {skill} (+{n})",
+    "recap.yearTitle":
+        "Il tuo {year}",
+    "recap.yearOpen":
+        "Aperto fino al 15 febbraio, in tempo per il Tết.",
+    "recap.gamesPlayed":
+        "giochi giocati",
+    "recap.longest":
+        "serie più lunga (giorni)",
+    "recap.topGames":
+        "Giochi più giocati",
+    "recap.topSkill":
+        "Abilità di spicco: {skill}",
+    "recap.cardAlt":
+        "Scheda riepilogo {year}",
+    "recap.download":
+        "Scarica immagine",
+    "recap.share":
+        "Condividi",
+    "recap.shareText":
+        "Il mio {year} su Game9K: {rounds} partite, {games} giochi. E tu?",
+    "recap.publicNote":
+        "L'immagine condivisa non mostra tempo di gioco né punteggi.",
+    "recap.signInToShare":
+        "Accedi per condividere il tuo anno.",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

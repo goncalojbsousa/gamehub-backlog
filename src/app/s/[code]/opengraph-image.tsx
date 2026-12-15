@@ -4,38 +4,21 @@ import { cardImageUrl } from '@/src/data/playcombo';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { readShare } from '@/src/lib/share/server';
 import { shareCopy } from '@/src/lib/share/meta';
+import { loadFont, loadImage } from '@/src/lib/og/assets';
+import { recapForShare } from '@/src/lib/recap/server';
+import { recapImage } from '@/src/lib/recap/card';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const alt = 'Game9K';
 
-/** Vietnamese needs glyphs the default font lacks: load just the ones used. */
-async function loadFont(text: string): Promise<ArrayBuffer | null> {
-    try {
-        const css = await (
-            await fetch(`https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700&text=${encodeURIComponent(text)}`)
-        ).text();
-        const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
-        return url ? await (await fetch(url)).arrayBuffer() : null;
-    } catch {
-        return null;
-    }
-}
-
-async function loadImage(url: string): Promise<string | null> {
-    try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
-        if (!res.ok) return null;
-        const type = res.headers.get('content-type') ?? 'image/jpeg';
-        return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}`;
-    } catch {
-        return null;
-    }
-}
-
 export default async function Image({ params }: { params: Promise<{ code: string }> }) {
     const { code } = await params;
     const link = SHARE_CODE_RE.test(code) ? await readShare(code).catch(() => null) : null;
+    if (link?.kind === 'RECAP') {
+        const shared = await recapForShare(code).catch(() => null);
+        if (shared) return recapImage(shared.recap, shared.nickname, 'og');
+    }
     const game = link?.gameSlug ? getPlayComboGame(link.gameSlug) : null;
     const copy = shareCopy(link);
     const score = link?.score !== null && link?.score !== undefined && link.kind !== 'GAME' ? link.score.toLocaleString('vi-VN') : null;
