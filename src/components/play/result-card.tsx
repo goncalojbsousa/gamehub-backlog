@@ -41,6 +41,8 @@ interface ResultCardProps {
     onClose: () => void;
     onSaveSignIn: () => void;
     onSaveLater: () => void;
+    /** B6: ask "how many stars?" after the third round of this game. */
+    reviewPrompt?: { signedIn: boolean; onWrite: () => void; onLater: () => void } | null;
     /** B1: signed-in players can pin this game's record from here. */
     pinSlug?: string;
 }
@@ -184,6 +186,30 @@ export function ResultCard(props: ResultCardProps) {
                         </p>
                     ) : null}
                 </div>
+
+                {props.reviewPrompt && !props.showSavePrompt ? (
+                    <div className="mt-5 rounded-xl border border-border_detail bg-color_sec p-4">
+                        <p className="text-sm text-color_text">
+                            {props.reviewPrompt.signedIn ? t('reviewPrompt.text', { game: props.gameTitle }) : t('reviewPrompt.guest')}
+                        </p>
+                        <div className="mt-3 flex gap-2">
+                            <button
+                                type="button"
+                                onClick={props.reviewPrompt.onWrite}
+                                className="rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                            >
+                                {props.reviewPrompt.signedIn ? t('reviewPrompt.write') : t('save.signIn')}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={props.reviewPrompt.onLater}
+                                className="rounded-lg px-4 py-2 text-sm text-color_text_sec hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                            >
+                                {t('save.later')}
+                            </button>
+                        </div>
+                    </div>
+                ) : null}
 
                 {props.showSavePrompt ? (
                     <div className="mt-5 rounded-xl border border-border_detail bg-color_sec p-4">

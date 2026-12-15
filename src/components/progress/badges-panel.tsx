@@ -10,6 +10,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { computeDataBadges } from '@/src/lib/player/badges';
 import { computePassport, type PassportData } from '@/src/lib/passport';
+import { PLAN_EVENT } from '@/src/lib/gamePlanProgress';
 
 export function BadgesPanel() {
     const { t } = useLanguage();
@@ -18,7 +19,11 @@ export function BadgesPanel() {
     const [plans, setPlans] = useState<PassportData | null>(null);
 
     useEffect(() => {
-        setPlans(computePassport());
+        const update = () => setPlans(computePassport());
+        update();
+        // A6: plans arrive from IndexedDB and the server after the first render.
+        window.addEventListener(PLAN_EVENT, update);
+        return () => window.removeEventListener(PLAN_EVENT, update);
     }, []);
 
     const badges = useMemo(

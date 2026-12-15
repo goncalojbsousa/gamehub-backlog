@@ -1,3 +1,4 @@
+import { PlanSync } from '@/src/components/plan/plan-sync';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -106,6 +107,7 @@ export default async function RootLayout({
                   <SignInSavedToast />
                   <DailyReminder />
                   <BirthYearSheet />
+                  <PlanSync />
                   {children}
                 </PlayerProvider>
               </GameStatusProvider>

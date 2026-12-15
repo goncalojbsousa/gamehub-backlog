@@ -1,17 +1,15 @@
 /**
- * Device-local progress for a Game Plan's three stages (design S6).
+ * Progress for a Game Plan's three stages (design S6, spec 02 A6).
  *
- * Patterns taken from two open-source references the user pointed at:
- *  - `ta-falado#19` — one small typed storage module wrapped in try/catch
- *    with an in-memory fallback, so private browsing / blocked storage
- *    degrades to "no persistence" instead of a crash;
- *  - `javascript-react-learning-hub` — a versioned key and a validated
- *    shape on read, so a future format change can't render NaN on screen.
+ * Reads stay synchronous for the panel and the play bar: they come from an
+ * in-tab cache. The durable copy lives in the IndexedDB store `plans` under
+ * the player's id, and every finished stage is also sent to the server as a
+ * `plan_stage_done` track event, so a player who signs in on another device
+ * gets their ✓ marks back. `PlanSync` (mounted by the PlayerProvider) does the
+ * IndexedDB and server half; this module only fires and listens to events.
  *
- * Deliberately NOT server state: Zero-Tracking (charter commitment #2) means
- * a child's stage completions never leave the device — there is nothing to
- * leak, delete, or sync, and a shared link still reproduces the plan itself
- * (the plan is a function of `?term=`; only the ✓ marks are local).
+ * Records written by the old localStorage version are moved into IndexedDB
+ * once (see `takeLegacyRecords`).
  */
 
 export interface PlanProgress {
@@ -23,35 +21,28 @@ export interface PlanProgress {
     done: number[];
     /** The stage currently in flight (1–3); 4 = all three complete. */
     current: number;
-    /** Epoch ms of the last write — lets a future cleanup ignore stale rows. */
+    /** Epoch ms of the last write. */
     updated: number;
 }
 
-const KEY_PREFIX = 'g9k:plan:v1:';
-
-/**
- * In-memory stand-in used when localStorage throws (Safari private mode,
- * iframe sandbox, quota). Progress then survives navigation within the tab
- * session but not a reload — which is exactly the documented degradation.
- */
-const memory = new Map<string, string>();
-
-function readRaw(key: string): string | null {
-    const fromMemory = memory.get(key);
-    if (fromMemory !== undefined) return fromMemory;
-    try {
-        return window.localStorage.getItem(key);
-    } catch {
-        return null;
-    }
+/** Fired on window whenever the cache changes; `stage` is set for a new ✓ by this player. */
+export const PLAN_EVENT = 'game9k:plan-progress';
+export interface PlanEventDetail {
+    hash: string | null;
+    term?: string;
+    stage?: number;
 }
 
-function writeRaw(key: string, value: string): void {
-    memory.set(key, value);
+const LEGACY_PREFIX = 'g9k:plan:v1:';
+
+/** The in-tab cache: plan hash → record. */
+const memory = new Map<string, PlanProgress>();
+
+function emit(detail: PlanEventDetail): void {
     try {
-        window.localStorage.setItem(key, value);
+        window.dispatchEvent(new CustomEvent<PlanEventDetail>(PLAN_EVENT, { detail }));
     } catch {
-        /* memory copy already saved — best effort is the whole contract */
+        /* CustomEvent unavailable — listeners re-read on their next render */
     }
 }
 
@@ -63,32 +54,107 @@ function parse(raw: string | null): PlanProgress | null {
     if (!raw) return null;
     try {
         const data = JSON.parse(raw) as Partial<PlanProgress>;
-        if (
-            data.v !== 1 ||
-            typeof data.term !== 'string' ||
-            !Array.isArray(data.done) ||
-            !data.done.every(isStage) ||
-            !isStage(data.current) && data.current !== 4 ||
-            typeof data.updated !== 'number'
-        ) {
-            return null;
-        }
-        return {
-            v: 1,
-            term: data.term,
-            done: [...new Set(data.done)].sort(),
-            current: data.current,
-            updated: data.updated,
-        };
+        return validate(data);
     } catch {
         return null;
     }
 }
 
+/** Accepts a stored or received record only when every field is sane. */
+export function validate(data: Partial<PlanProgress> | null | undefined): PlanProgress | null {
+    if (
+        !data ||
+        data.v !== 1 ||
+        typeof data.term !== 'string' ||
+        !Array.isArray(data.done) ||
+        !data.done.every(isStage) ||
+        (!isStage(data.current) && data.current !== 4) ||
+        typeof data.updated !== 'number'
+    ) {
+        return null;
+    }
+    return {
+        v: 1,
+        term: data.term,
+        done: [...new Set(data.done)].sort(),
+        current: data.current,
+        updated: data.updated,
+    };
+}
+
+/** Stage in flight: the first one not done, 4 when all three are. */
+export function currentStage(done: readonly number[]): number {
+    return ([1, 2, 3] as const).find((s) => !done.includes(s)) ?? 4;
+}
+
+/** Union of two records of the same plan: a ✓ is never lost. */
+export function mergeProgress(a: PlanProgress | null, b: PlanProgress | null): PlanProgress | null {
+    if (!a) return b;
+    if (!b) return a;
+    const done = [...new Set([...a.done, ...b.done])].filter(isStage).sort();
+    return {
+        v: 1,
+        term: a.term || b.term,
+        done,
+        current: currentStage(done),
+        updated: Math.max(a.updated, b.updated),
+    };
+}
+
 /** Read the progress record for a plan hash, or null when none/invalid. */
 export function loadProgress(hash: string): PlanProgress | null {
     if (typeof window === 'undefined') return null;
-    return parse(readRaw(KEY_PREFIX + hash));
+    return memory.get(hash) ?? null;
+}
+
+/**
+ * Merge records from IndexedDB or the server into the cache. Returns the
+ * hashes whose record changed, and tells the listeners once.
+ */
+export function hydrateProgress(records: Array<{ hash: string; progress: PlanProgress }>): string[] {
+    if (typeof window === 'undefined') return [];
+    const changed: string[] = [];
+    for (const { hash, progress } of records) {
+        const before = memory.get(hash) ?? null;
+        const next = mergeProgress(before, progress);
+        if (next && (!before || next.done.length !== before.done.length || next.term !== before.term)) {
+            memory.set(hash, next);
+            changed.push(hash);
+        }
+    }
+    if (changed.length) emit({ hash: null });
+    return changed;
+}
+
+/** Forget the cache (sign-out or a switch of player on this device). */
+export function resetProgressCache(): void {
+    if (typeof window === 'undefined') return;
+    memory.clear();
+    emit({ hash: null });
+}
+
+/**
+ * Records left by the localStorage version: returned once, then removed, so
+ * the caller can move them into IndexedDB.
+ */
+export function takeLegacyRecords(): Array<{ hash: string; progress: PlanProgress }> {
+    if (typeof window === 'undefined') return [];
+    const found: Array<{ hash: string; progress: PlanProgress }> = [];
+    try {
+        const keys: string[] = [];
+        for (let i = 0; i < window.localStorage.length; i++) {
+            const key = window.localStorage.key(i);
+            if (key && key.startsWith(LEGACY_PREFIX)) keys.push(key);
+        }
+        for (const key of keys) {
+            const record = parse(window.localStorage.getItem(key));
+            if (record) found.push({ hash: key.slice(LEGACY_PREFIX.length), progress: record });
+            window.localStorage.removeItem(key);
+        }
+    } catch {
+        /* blocked storage: nothing to move */
+    }
+    return found;
 }
 
 /**
@@ -101,25 +167,17 @@ export function loadProgress(hash: string): PlanProgress | null {
 export function markStageDone(hash: string, term: string, stage: number): PlanProgress | null {
     if (typeof window === 'undefined' || !isStage(stage)) return null;
     const existing = loadProgress(hash);
-    const done = new Set(existing?.done ?? []);
-    done.add(stage);
-    const doneList = [...done].sort();
-    const current = ([1, 2, 3] as const).find((s) => !doneList.includes(s)) ?? 4;
+    const done = [...new Set([...(existing?.done ?? []), stage])].sort();
     const next: PlanProgress = {
         v: 1,
         term: existing?.term ?? term,
-        done: doneList,
-        current,
+        done,
+        current: currentStage(done),
         updated: Date.now(),
     };
-    writeRaw(KEY_PREFIX + hash, JSON.stringify(next));
-    // Tell the panel (same tab) without a reload — pattern from ta-falado#19
-    // "Finished marks update without a full reload".
-    try {
-        window.dispatchEvent(new CustomEvent('game9k:plan-progress', { detail: { hash } }));
-    } catch {
-        /* CustomEvent unavailable — the listener on next focus still catches it */
-    }
+    memory.set(hash, next);
+    // The panel and the bar re-read; PlanSync saves it and tells the server.
+    emit({ hash, term: next.term, stage });
     return next;
 }
 
@@ -128,33 +186,10 @@ export function isDone(progress: PlanProgress | null, stage: number): boolean {
     return !!progress && progress.done.includes(stage);
 }
 
-/**
- * Every plan record on this device — the passport's data source (design S8).
- *
- * Scans the versioned prefix in localStorage AND the in-memory fallback map,
- * so a visitor in private browsing still sees their own journey for the
- * session. Deduped by hash; newest first.
- */
+/** Every plan record of the current player, newest first (badges, design S8). */
 export function loadAllProgress(): Array<{ hash: string; progress: PlanProgress }> {
     if (typeof window === 'undefined') return [];
-    const found = new Map<string, PlanProgress>();
-    try {
-        for (let i = 0; i < window.localStorage.length; i++) {
-            const key = window.localStorage.key(i);
-            if (!key || !key.startsWith(KEY_PREFIX)) continue;
-            const record = parse(window.localStorage.getItem(key));
-            if (record) found.set(key.slice(KEY_PREFIX.length), record);
-        }
-    } catch {
-        /* blocked storage — the memory map below still has the session */
-    }
-    for (const [key, raw] of memory) {
-        if (!key.startsWith(KEY_PREFIX)) continue;
-        if (found.has(key.slice(KEY_PREFIX.length))) continue;
-        const record = parse(raw);
-        if (record) found.set(key.slice(KEY_PREFIX.length), record);
-    }
-    return [...found.entries()]
+    return [...memory.entries()]
         .map(([hash, progress]) => ({ hash, progress }))
         .sort((a, b) => b.progress.updated - a.progress.updated);
 }

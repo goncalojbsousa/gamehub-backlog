@@ -3,6 +3,7 @@
 import { Footer } from "@/src/components/footer";
 import { GameInfo } from "@/src/components/game-info";
 import { GamePageContent } from "@/src/components/game-page-content";
+import { MobileFold, type GameFold } from "@/src/components/mobile-fold";
 import ScreenshotViewer from "@/src/components/game-screenshot-viewer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { ShareButtons } from "@/src/components/share-buttons";
@@ -30,6 +31,9 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
     const [currentStatus, setCurrentStatus] = useState(userGameStatus?.status || '');
     const [isUpdating, setIsUpdating] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
+    // A7: on phones the four blocks are an accordion, one open at a time.
+    const [openFold, setOpenFold] = useState<GameFold | null>(game.summary || game.storyline ? 'about' : 'info');
+    const toggleFold = (fold: GameFold) => setOpenFold((cur) => (cur === fold ? null : fold));
 
     const handleStatusUpdate = async (newStatus: string) => {
         if (isUpdating || !isAuthenticated) return;
@@ -218,10 +222,12 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
 
                 {/* Main Content */}
                 <div className="container mx-auto px-4 lg:px-8 py-4">
-                    <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-8">
                         {/* Game Info Sidebar */}
                         <div className="lg:col-span-1">
-                            <GameInfo game={game} />
+                            <MobileFold id="info" title={t('gamepage.foldInfo')} open={openFold === 'info'} onToggle={() => toggleFold('info')}>
+                                <GameInfo game={game} />
+                            </MobileFold>
                         </div>
 
                         {/* Main Content Area */}
@@ -238,7 +244,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                             )}
                             
                             {/* Game Content */}
-                            <GamePageContent game={game} />
+                            <GamePageContent game={game} openFold={openFold} onToggleFold={toggleFold} />
                             
                             {/* Reviews Section */}
                             <GameReviews target={{ source: 'IGDB', gameId: game.id }} />

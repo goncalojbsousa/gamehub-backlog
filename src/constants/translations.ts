@@ -1278,7 +1278,7 @@ const vi = {
     "search.plan.stage3":
         "Chặng 3 — Thực hành & Gắn kết",
     "search.plan.stage3Desc":
-        "5 phút · nhiệm vụ ấm áp, khép lại bằng Thẻ Highlight cho cả nhà",
+        "5 phút · nhiệm vụ nhẹ nhàng, khép lại bằng Thẻ Highlight để chia sẻ",
     "search.plan.stageMinutes":
         "{minutes} phút",
     "search.plan.start":
@@ -1288,9 +1288,9 @@ const vi = {
     "search.plan.copied":
         "Đã sao chép đường dẫn!",
     "search.plan.familyTipTitle":
-        "Gợi ý bàn ăn:",
+        "Ngẫm lại:",
     "search.plan.familyTip":
-        "Hỏi con: hôm nay con đã kiên nhẫn với thử thách nào trong game?",
+        "Hôm nay thử thách nào trong game khiến bạn phải kiên nhẫn nhất?",
     "search.plan.empty":
         "Chưa đủ dữ liệu để dựng lộ trình — thử mô tả mục tiêu cụ thể hơn nhé.",
     "search.plan.badge":
@@ -1316,11 +1316,11 @@ const vi = {
     "search.plan.actionTitle":
         "Sống ngoài đời thực:",
     "search.plan.sendParents":
-        "Gửi cho bố mẹ",
+        "Gửi cho bạn bè",
     "search.plan.backToPlan":
         "Về lộ trình",
     "search.plan.sharedLabel":
-        "Người thân đã chia sẻ lộ trình này:",
+        "Một người bạn đã chia sẻ lộ trình này:",
     "search.plan.retrySearch":
         "Thử mô tả lại",
     "play.planBar.stage":
@@ -1370,7 +1370,7 @@ const vi = {
     "passport.badge6Name":
         "Truyền tin",
     "passport.badge6Desc":
-        "Gửi 10 lộ trình cho gia đình",
+        "Chia sẻ 10 lộ trình với bạn bè",
     "nav.playground":
         "Sân chơi",
     "playground.title":
@@ -2437,6 +2437,76 @@ const vi = {
         "Giáng Sinh 2026",
     "badge.christmas2026.desc":
         "Hoàn thành thử thách {target} ngày trong sự kiện Giáng Sinh 2026",
+    "adm.tabGrowth":
+        "Lan truyền",
+    "growth.weekly":
+        "Hệ số K theo tuần",
+    "growth.kTarget":
+        "Mục tiêu K giai đoạn 1: {low}–{high}",
+    "growth.week":
+        "Tuần",
+    "growth.active":
+        "Người chơi hoạt động",
+    "growth.shareClicks":
+        "Lượt chia sẻ",
+    "growth.invitesPerActive":
+        "Lời mời/người",
+    "growth.firstPlays":
+        "Người mới chơi từ link",
+    "growth.conversion":
+        "Chuyển đổi",
+    "growth.kStrict":
+        "K chặt",
+    "growth.channels":
+        "Phễu chia sẻ theo kênh (8 tuần)",
+    "growth.channel":
+        "Kênh",
+    "growth.links":
+        "Link tạo ra",
+    "growth.opens":
+        "Lượt mở link",
+    "growth.qualified":
+        "Quay lại ngày khác",
+    "growth.retention":
+        "Tỷ lệ quay lại D1 / D7 / D30",
+    "growth.retentionNote":
+        "Người chơi mới trong 90 ngày qua; số trong ngoặc là số người đã đủ ngày để tính.",
+    "growth.bySource":
+        "Theo nguồn",
+    "growth.byGame":
+        "Theo game chơi đầu tiên",
+    "growth.source.link":
+        "Từ link chia sẻ",
+    "growth.source.direct":
+        "Tự vào",
+    "growth.players":
+        "Người chơi",
+    "growth.empty":
+        "Chưa có dữ liệu.",
+    "growth.error":
+        "Chưa tải được số liệu lan truyền.",
+    "reviewPrompt.text":
+        "Bạn đã chơi {game} 3 lượt. Cho game này mấy sao?",
+    "reviewPrompt.guest":
+        "Đăng nhập để đánh giá game này và giúp người khác chọn game hay.",
+    "reviewPrompt.write":
+        "Viết đánh giá",
+    "nav.pcConsole":
+        "Game PC/console",
+    "pc.title":
+        "Game PC/console",
+    "pc.lead":
+        "Theo dõi game PC/console bạn đang chơi hoặc định chơi, và so sánh giá trước khi mua.",
+    "pc.searchPlaceholder":
+        "Tìm game PC/console…",
+    "pc.popular":
+        "Đang được quan tâm",
+    "gamepage.foldInfo":
+        "Thông tin",
+    "gamepage.foldAbout":
+        "Giới thiệu",
+    "gamepage.foldRelated":
+        "Game liên quan",
 };
 
 const en: Catalogue = {
@@ -3655,7 +3725,7 @@ const en: Catalogue = {
     "search.plan.stage3":
         "Stage 3 — Practice & Connection",
     "search.plan.stage3Desc":
-        "5 min · a warm task, closing with a Highlight card for the family",
+        "5 min · a gentle mission, wrapped up with a shareable Highlight Card",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -3665,9 +3735,9 @@ const en: Catalogue = {
     "search.plan.copied":
         "Link copied!",
     "search.plan.familyTipTitle":
-        "Table tip:",
+        "Reflect:",
     "search.plan.familyTip":
-        "Ask your child which challenge they stayed patient with in the game today.",
+        "Which challenge in today's games took the most patience?",
     "search.plan.empty":
         "Not enough signal to build a plan yet — try describing your goal more specifically.",
     "search.plan.badge":
@@ -3693,11 +3763,11 @@ const en: Catalogue = {
     "search.plan.actionTitle":
         "Live it out:",
     "search.plan.sendParents":
-        "Send to parents",
+        "Send to a friend",
     "search.plan.backToPlan":
         "Back to plan",
     "search.plan.sharedLabel":
-        "A family member shared this plan with you:",
+        "A friend shared this plan with you:",
     "search.plan.retrySearch":
         "Try describing again",
     "play.planBar.stage":
@@ -3747,7 +3817,7 @@ const en: Catalogue = {
     "passport.badge6Name":
         "Messenger",
     "passport.badge6Desc":
-        "Send 10 journeys to family",
+        "Share 10 plans with friends",
     "nav.playground":
         "Playground",
     "playground.title":
@@ -4814,6 +4884,76 @@ const en: Catalogue = {
         "Christmas 2026",
     "badge.christmas2026.desc":
         "Complete the challenge on {target} days of Christmas 2026",
+    "adm.tabGrowth":
+        "Growth",
+    "growth.weekly":
+        "Weekly K-factor",
+    "growth.kTarget":
+        "Phase 1 K target: {low}–{high}",
+    "growth.week":
+        "Week",
+    "growth.active":
+        "Active players",
+    "growth.shareClicks":
+        "Shares",
+    "growth.invitesPerActive":
+        "Invites per player",
+    "growth.firstPlays":
+        "New players from links",
+    "growth.conversion":
+        "Conversion",
+    "growth.kStrict":
+        "Strict K",
+    "growth.channels":
+        "Share funnel by channel (8 weeks)",
+    "growth.channel":
+        "Channel",
+    "growth.links":
+        "Links created",
+    "growth.opens":
+        "Link opens",
+    "growth.qualified":
+        "Came back another day",
+    "growth.retention":
+        "Retention D1 / D7 / D30",
+    "growth.retentionNote":
+        "New players from the last 90 days; the number in brackets is how many are old enough to count.",
+    "growth.bySource":
+        "By source",
+    "growth.byGame":
+        "By first game played",
+    "growth.source.link":
+        "From a share link",
+    "growth.source.direct":
+        "Direct",
+    "growth.players":
+        "Players",
+    "growth.empty":
+        "No data yet.",
+    "growth.error":
+        "Could not load growth figures.",
+    "reviewPrompt.text":
+        "You've played {game} 3 times. How many stars would you give it?",
+    "reviewPrompt.guest":
+        "Sign in to rate this game and help others find good ones.",
+    "reviewPrompt.write":
+        "Write a review",
+    "nav.pcConsole":
+        "PC/console games",
+    "pc.title":
+        "PC & console games",
+    "pc.lead":
+        "Track the PC and console games you play or plan to play, and compare prices before you buy.",
+    "pc.searchPlaceholder":
+        "Search PC/console games…",
+    "pc.popular":
+        "Popular right now",
+    "gamepage.foldInfo":
+        "Details",
+    "gamepage.foldAbout":
+        "About",
+    "gamepage.foldRelated":
+        "Related games",
 };
 
 const zh: Catalogue = {
@@ -6032,7 +6172,7 @@ const zh: Catalogue = {
     "search.plan.stage3":
         "第 3 站 — 实践与连接",
     "search.plan.stage3Desc":
-        "5 分钟 · 温暖的小任务，以全家共享的 Highlight 卡收尾",
+        "5 分钟 · 轻松任务，以可分享的高光卡收尾",
     "search.plan.stageMinutes":
         "{minutes} 分钟",
     "search.plan.start":
@@ -6042,9 +6182,9 @@ const zh: Catalogue = {
     "search.plan.copied":
         "链接已复制！",
     "search.plan.familyTipTitle":
-        "餐桌提示：",
+        "回想一下：",
     "search.plan.familyTip":
-        "问问孩子今天在游戏中对哪个挑战保持了耐心。",
+        "今天游戏里哪个挑战最考验你的耐心？",
     "search.plan.empty":
         "信号不足，暂时无法生成计划 — 请更具体地描述你的目标。",
     "search.plan.badge":
@@ -6070,11 +6210,11 @@ const zh: Catalogue = {
     "search.plan.actionTitle":
         "在生活中实践：",
     "search.plan.sendParents":
-        "发给爸妈",
+        "发给朋友",
     "search.plan.backToPlan":
         "返回计划",
     "search.plan.sharedLabel":
-        "家人与你分享了这个计划：",
+        "一位朋友与你分享了这个路线：",
     "search.plan.retrySearch":
         "重新描述",
     "play.planBar.stage":
@@ -6124,7 +6264,7 @@ const zh: Catalogue = {
     "passport.badge6Name":
         "传信人",
     "passport.badge6Desc":
-        "向家人发送 10 段旅程",
+        "与朋友分享 10 条路线",
     "nav.playground":
         "游乐场",
     "playground.title":
@@ -7191,6 +7331,76 @@ const zh: Catalogue = {
         "2026 圣诞节",
     "badge.christmas2026.desc":
         "在 2026 圣诞活动中完成 {target} 天挑战",
+    "adm.tabGrowth":
+        "增长",
+    "growth.weekly":
+        "每周 K 系数",
+    "growth.kTarget":
+        "第一阶段 K 目标：{low}–{high}",
+    "growth.week":
+        "周",
+    "growth.active":
+        "活跃玩家",
+    "growth.shareClicks":
+        "分享次数",
+    "growth.invitesPerActive":
+        "人均邀请",
+    "growth.firstPlays":
+        "通过链接的新玩家",
+    "growth.conversion":
+        "转化率",
+    "growth.kStrict":
+        "严格 K",
+    "growth.channels":
+        "按渠道的分享漏斗（8 周）",
+    "growth.channel":
+        "渠道",
+    "growth.links":
+        "生成的链接",
+    "growth.opens":
+        "链接打开次数",
+    "growth.qualified":
+        "隔天回访",
+    "growth.retention":
+        "留存 D1 / D7 / D30",
+    "growth.retentionNote":
+        "过去 90 天的新玩家；括号内为可计算的人数。",
+    "growth.bySource":
+        "按来源",
+    "growth.byGame":
+        "按首个游戏",
+    "growth.source.link":
+        "来自分享链接",
+    "growth.source.direct":
+        "直接访问",
+    "growth.players":
+        "玩家",
+    "growth.empty":
+        "暂无数据。",
+    "growth.error":
+        "无法加载增长数据。",
+    "reviewPrompt.text":
+        "你已玩了 {game} 3 局。给它几颗星？",
+    "reviewPrompt.guest":
+        "登录后即可评价此游戏，帮助他人找到好游戏。",
+    "reviewPrompt.write":
+        "写评价",
+    "nav.pcConsole":
+        "PC/主机游戏",
+    "pc.title":
+        "PC 与主机游戏",
+    "pc.lead":
+        "记录你在玩或想玩的 PC/主机游戏，购买前比较价格。",
+    "pc.searchPlaceholder":
+        "搜索 PC/主机游戏…",
+    "pc.popular":
+        "当下热门",
+    "gamepage.foldInfo":
+        "详情",
+    "gamepage.foldAbout":
+        "简介",
+    "gamepage.foldRelated":
+        "相关游戏",
 };
 
 const es: Catalogue = {
@@ -8409,7 +8619,7 @@ const es: Catalogue = {
     "search.plan.stage3":
         "Etapa 3 — Práctica y conexión",
     "search.plan.stage3Desc":
-        "5 min · una tarea cálida, cerrando con una tarjeta Highlight para la familia",
+        "5 min · una misión tranquila que termina con una Tarjeta Destacada para compartir",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -8419,9 +8629,9 @@ const es: Catalogue = {
     "search.plan.copied":
         "¡Enlace copiado!",
     "search.plan.familyTipTitle":
-        "Consejo de mesa:",
+        "Para pensar:",
     "search.plan.familyTip":
-        "Pregunta a tu hijo con qué reto mantuvo la paciencia hoy en el juego.",
+        "¿Qué desafío de hoy te exigió más paciencia?",
     "search.plan.empty":
         "Aún no hay suficiente señal para crear un plan — describe tu objetivo con más detalle.",
     "search.plan.badge":
@@ -8447,11 +8657,11 @@ const es: Catalogue = {
     "search.plan.actionTitle":
         "Ponlo en práctica:",
     "search.plan.sendParents":
-        "Enviar a papá y mamá",
+        "Enviar a un amigo",
     "search.plan.backToPlan":
         "Volver al plan",
     "search.plan.sharedLabel":
-        "Un familiar compartió este plan contigo:",
+        "Un amigo compartió este plan contigo:",
     "search.plan.retrySearch":
         "Intentar describir de nuevo",
     "play.planBar.stage":
@@ -8501,7 +8711,7 @@ const es: Catalogue = {
     "passport.badge6Name":
         "Mensajero",
     "passport.badge6Desc":
-        "Envía 10 recorridos a la familia",
+        "Comparte 10 planes con amigos",
     "nav.playground":
         "Patio",
     "playground.title":
@@ -9568,6 +9778,76 @@ const es: Catalogue = {
         "Navidad 2026",
     "badge.christmas2026.desc":
         "Completa el reto {target} días en Navidad 2026",
+    "adm.tabGrowth":
+        "Crecimiento",
+    "growth.weekly":
+        "Factor K semanal",
+    "growth.kTarget":
+        "Objetivo de K fase 1: {low}–{high}",
+    "growth.week":
+        "Semana",
+    "growth.active":
+        "Jugadores activos",
+    "growth.shareClicks":
+        "Compartidos",
+    "growth.invitesPerActive":
+        "Invitaciones por jugador",
+    "growth.firstPlays":
+        "Nuevos jugadores por enlace",
+    "growth.conversion":
+        "Conversión",
+    "growth.kStrict":
+        "K estricto",
+    "growth.channels":
+        "Embudo de compartidos por canal (8 semanas)",
+    "growth.channel":
+        "Canal",
+    "growth.links":
+        "Enlaces creados",
+    "growth.opens":
+        "Aperturas",
+    "growth.qualified":
+        "Volvieron otro día",
+    "growth.retention":
+        "Retención D1 / D7 / D30",
+    "growth.retentionNote":
+        "Jugadores nuevos de los últimos 90 días; entre paréntesis, cuántos tienen edad suficiente para contar.",
+    "growth.bySource":
+        "Por origen",
+    "growth.byGame":
+        "Por primer juego",
+    "growth.source.link":
+        "Desde un enlace",
+    "growth.source.direct":
+        "Directo",
+    "growth.players":
+        "Jugadores",
+    "growth.empty":
+        "Aún no hay datos.",
+    "growth.error":
+        "No se pudieron cargar los datos de crecimiento.",
+    "reviewPrompt.text":
+        "Has jugado {game} 3 veces. ¿Cuántas estrellas le das?",
+    "reviewPrompt.guest":
+        "Inicia sesión para valorar este juego y ayudar a otros a elegir.",
+    "reviewPrompt.write":
+        "Escribir reseña",
+    "nav.pcConsole":
+        "Juegos de PC/consola",
+    "pc.title":
+        "Juegos de PC y consola",
+    "pc.lead":
+        "Sigue los juegos de PC y consola que juegas o quieres jugar, y compara precios antes de comprar.",
+    "pc.searchPlaceholder":
+        "Buscar juegos de PC/consola…",
+    "pc.popular":
+        "Populares ahora",
+    "gamepage.foldInfo":
+        "Detalles",
+    "gamepage.foldAbout":
+        "Acerca de",
+    "gamepage.foldRelated":
+        "Juegos relacionados",
 };
 
 const hi: Catalogue = {
@@ -10786,7 +11066,7 @@ const hi: Catalogue = {
     "search.plan.stage3":
         "चरण 3 — अभ्यास और जुड़ाव",
     "search.plan.stage3Desc":
-        "5 मिनट · गर्मजोशी भरा काम, परिवार के लिए हाइलाइट कार्ड के साथ समापन",
+        "5 मिनट · हल्का मिशन, साझा करने लायक हाइलाइट कार्ड के साथ समापन",
     "search.plan.stageMinutes":
         "{minutes} मिनट",
     "search.plan.start":
@@ -10796,9 +11076,9 @@ const hi: Catalogue = {
     "search.plan.copied":
         "लिंक कॉपी हो गया!",
     "search.plan.familyTipTitle":
-        "डाइनिंग टिप:",
+        "सोचिए:",
     "search.plan.familyTip":
-        "बच्चे से पूछें कि आज खेल में किस चुनौती में उसने धैर्य बनाए रखा।",
+        "आज के खेल में किस चुनौती ने सबसे ज़्यादा धैर्य माँगा?",
     "search.plan.empty":
         "अभी प्लान बनाने के लिए पर्याप्त संकेत नहीं — अपना लक्ष्य और विस्तार से बताएं।",
     "search.plan.badge":
@@ -10824,11 +11104,11 @@ const hi: Catalogue = {
     "search.plan.actionTitle":
         "ज़िंदगी में उतारें:",
     "search.plan.sendParents":
-        "माता-पिता को भेजें",
+        "दोस्त को भेजें",
     "search.plan.backToPlan":
         "प्लान पर लौटें",
     "search.plan.sharedLabel":
-        "परिवार के किसी सदस्य ने यह प्लान साझा किया:",
+        "एक दोस्त ने यह प्लान आपके साथ साझा किया:",
     "search.plan.retrySearch":
         "फिर से वर्णन करें",
     "play.planBar.stage":
@@ -10878,7 +11158,7 @@ const hi: Catalogue = {
     "passport.badge6Name":
         "संदेशवाहक",
     "passport.badge6Desc":
-        "परिवार को 10 यात्राएँ भेजें",
+        "दोस्तों के साथ 10 प्लान साझा करें",
     "nav.playground":
         "प्लेग्राउंड",
     "playground.title":
@@ -11945,6 +12225,76 @@ const hi: Catalogue = {
         "क्रिसमस 2026",
     "badge.christmas2026.desc":
         "क्रिसमस 2026 में {target} दिन चुनौती पूरी करें",
+    "adm.tabGrowth":
+        "वृद्धि",
+    "growth.weekly":
+        "साप्ताहिक K-फ़ैक्टर",
+    "growth.kTarget":
+        "चरण 1 K लक्ष्य: {low}–{high}",
+    "growth.week":
+        "सप्ताह",
+    "growth.active":
+        "सक्रिय खिलाड़ी",
+    "growth.shareClicks":
+        "शेयर",
+    "growth.invitesPerActive":
+        "प्रति खिलाड़ी आमंत्रण",
+    "growth.firstPlays":
+        "लिंक से नए खिलाड़ी",
+    "growth.conversion":
+        "रूपांतरण",
+    "growth.kStrict":
+        "सख़्त K",
+    "growth.channels":
+        "चैनल के अनुसार शेयर फ़नल (8 सप्ताह)",
+    "growth.channel":
+        "चैनल",
+    "growth.links":
+        "बनाए गए लिंक",
+    "growth.opens":
+        "लिंक खुले",
+    "growth.qualified":
+        "दूसरे दिन लौटे",
+    "growth.retention":
+        "रिटेंशन D1 / D7 / D30",
+    "growth.retentionNote":
+        "पिछले 90 दिनों के नए खिलाड़ी; कोष्ठक में गिनने योग्य संख्या है।",
+    "growth.bySource":
+        "स्रोत के अनुसार",
+    "growth.byGame":
+        "पहले खेले गए गेम के अनुसार",
+    "growth.source.link":
+        "शेयर लिंक से",
+    "growth.source.direct":
+        "सीधे",
+    "growth.players":
+        "खिलाड़ी",
+    "growth.empty":
+        "अभी कोई डेटा नहीं।",
+    "growth.error":
+        "वृद्धि के आँकड़े लोड नहीं हुए।",
+    "reviewPrompt.text":
+        "आपने {game} 3 बार खेला। इसे कितने स्टार देंगे?",
+    "reviewPrompt.guest":
+        "इस गेम को रेट करने और दूसरों की मदद के लिए साइन इन करें।",
+    "reviewPrompt.write":
+        "समीक्षा लिखें",
+    "nav.pcConsole":
+        "PC/कंसोल गेम",
+    "pc.title":
+        "PC और कंसोल गेम",
+    "pc.lead":
+        "जिन PC/कंसोल गेम को आप खेल रहे हैं या खेलना चाहते हैं उन्हें ट्रैक करें और खरीदने से पहले दाम तुलना करें।",
+    "pc.searchPlaceholder":
+        "PC/कंसोल गेम खोजें…",
+    "pc.popular":
+        "अभी लोकप्रिय",
+    "gamepage.foldInfo":
+        "विवरण",
+    "gamepage.foldAbout":
+        "परिचय",
+    "gamepage.foldRelated":
+        "संबंधित गेम",
 };
 
 const ar: Catalogue = {
@@ -13163,7 +13513,7 @@ const ar: Catalogue = {
     "search.plan.stage3":
         "المرحلة 3 — التطبيق والتواصل",
     "search.plan.stage3Desc":
-        "5 دقائق · مهمة دافئة تنتهي ببطاقة Highlight للعائلة",
+        "5 دقائق · مهمة خفيفة تنتهي ببطاقة لقطات قابلة للمشاركة",
     "search.plan.stageMinutes":
         "{minutes} دقائق",
     "search.plan.start":
@@ -13173,9 +13523,9 @@ const ar: Catalogue = {
     "search.plan.copied":
         "تم نسخ الرابط!",
     "search.plan.familyTipTitle":
-        "نصيحة المائدة:",
+        "تأمّل:",
     "search.plan.familyTip":
-        "اسأل طفلك أي تحدٍّ حافظ فيه على الصبر اليوم في اللعبة.",
+        "أي تحدٍّ في ألعاب اليوم تطلّب منك أكبر قدر من الصبر؟",
     "search.plan.empty":
         "لا توجد إشارة كافية لبناء خطة بعد — صف هدفك بوضوح أكبر.",
     "search.plan.badge":
@@ -13201,11 +13551,11 @@ const ar: Catalogue = {
     "search.plan.actionTitle":
         "طبّقه في الحياة:",
     "search.plan.sendParents":
-        "أرسل إلى الوالدين",
+        "أرسل إلى صديق",
     "search.plan.backToPlan":
         "العودة إلى الخطة",
     "search.plan.sharedLabel":
-        "شارك أحد أفراد العائلة هذه الخطة معك:",
+        "شاركك صديق هذه الخطة:",
     "search.plan.retrySearch":
         "حاول الوصف مجددًا",
     "play.planBar.stage":
@@ -13255,7 +13605,7 @@ const ar: Catalogue = {
     "passport.badge6Name":
         "الرسول",
     "passport.badge6Desc":
-        "أرسل 10 رحلات إلى العائلة",
+        "شارك 10 خطط مع الأصدقاء",
     "nav.playground":
         "ساحة اللعب",
     "playground.title":
@@ -14322,6 +14672,76 @@ const ar: Catalogue = {
         "عيد الميلاد 2026",
     "badge.christmas2026.desc":
         "أكمل التحدي في {target} أيام خلال عيد الميلاد 2026",
+    "adm.tabGrowth":
+        "النمو",
+    "growth.weekly":
+        "معامل K الأسبوعي",
+    "growth.kTarget":
+        "هدف K للمرحلة 1: {low}–{high}",
+    "growth.week":
+        "الأسبوع",
+    "growth.active":
+        "اللاعبون النشطون",
+    "growth.shareClicks":
+        "المشاركات",
+    "growth.invitesPerActive":
+        "دعوات لكل لاعب",
+    "growth.firstPlays":
+        "لاعبون جدد عبر الروابط",
+    "growth.conversion":
+        "التحويل",
+    "growth.kStrict":
+        "K الصارم",
+    "growth.channels":
+        "قمع المشاركة حسب القناة (8 أسابيع)",
+    "growth.channel":
+        "القناة",
+    "growth.links":
+        "روابط منشأة",
+    "growth.opens":
+        "فتحات الرابط",
+    "growth.qualified":
+        "عادوا في يوم آخر",
+    "growth.retention":
+        "الاحتفاظ D1 / D7 / D30",
+    "growth.retentionNote":
+        "لاعبون جدد خلال آخر 90 يومًا؛ الرقم بين القوسين هو عدد من مرّ عليهم وقت كافٍ.",
+    "growth.bySource":
+        "حسب المصدر",
+    "growth.byGame":
+        "حسب أول لعبة",
+    "growth.source.link":
+        "من رابط مشاركة",
+    "growth.source.direct":
+        "مباشر",
+    "growth.players":
+        "اللاعبون",
+    "growth.empty":
+        "لا توجد بيانات بعد.",
+    "growth.error":
+        "تعذّر تحميل أرقام النمو.",
+    "reviewPrompt.text":
+        "لعبت {game} 3 مرات. كم نجمة تعطيها؟",
+    "reviewPrompt.guest":
+        "سجّل الدخول لتقييم هذه اللعبة ومساعدة الآخرين.",
+    "reviewPrompt.write":
+        "اكتب مراجعة",
+    "nav.pcConsole":
+        "ألعاب الحاسوب/المنصّات",
+    "pc.title":
+        "ألعاب الحاسوب والمنصّات",
+    "pc.lead":
+        "تابع ألعاب الحاسوب والمنصّات التي تلعبها أو تنوي لعبها، وقارن الأسعار قبل الشراء.",
+    "pc.searchPlaceholder":
+        "ابحث عن ألعاب الحاسوب/المنصّات…",
+    "pc.popular":
+        "الأكثر رواجًا الآن",
+    "gamepage.foldInfo":
+        "التفاصيل",
+    "gamepage.foldAbout":
+        "نبذة",
+    "gamepage.foldRelated":
+        "ألعاب ذات صلة",
 };
 
 const fr: Catalogue = {
@@ -15540,7 +15960,7 @@ const fr: Catalogue = {
     "search.plan.stage3":
         "Étape 3 — Pratique & lien",
     "search.plan.stage3Desc":
-        "5 min · une tâche chaleureuse, close par une carte Highlight pour la famille",
+        "5 min · une mission douce, conclue par une Carte Highlight à partager",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -15550,9 +15970,9 @@ const fr: Catalogue = {
     "search.plan.copied":
         "Lien copié !",
     "search.plan.familyTipTitle":
-        "Conseil de table :",
+        "À méditer :",
     "search.plan.familyTip":
-        "Demandez à votre enfant avec quel défi il est resté patient dans le jeu aujourd'hui.",
+        "Quel défi du jour vous a demandé le plus de patience ?",
     "search.plan.empty":
         "Pas encore assez de signal pour bâtir un plan — décrivez votre objectif plus précisément.",
     "search.plan.badge":
@@ -15578,11 +15998,11 @@ const fr: Catalogue = {
     "search.plan.actionTitle":
         "À vivre au quotidien :",
     "search.plan.sendParents":
-        "Envoyer aux parents",
+        "Envoyer à un ami",
     "search.plan.backToPlan":
         "Retour au plan",
     "search.plan.sharedLabel":
-        "Un membre de la famille a partagé ce plan avec vous :",
+        "Un ami vous a partagé ce parcours :",
     "search.plan.retrySearch":
         "Réessayer de décrire",
     "play.planBar.stage":
@@ -15632,7 +16052,7 @@ const fr: Catalogue = {
     "passport.badge6Name":
         "Messager",
     "passport.badge6Desc":
-        "Envoyer 10 parcours à la famille",
+        "Partagez 10 parcours avec des amis",
     "nav.playground":
         "Aire de jeu",
     "playground.title":
@@ -16699,6 +17119,76 @@ const fr: Catalogue = {
         "Noël 2026",
     "badge.christmas2026.desc":
         "Réussissez le défi {target} jours pendant Noël 2026",
+    "adm.tabGrowth":
+        "Croissance",
+    "growth.weekly":
+        "Facteur K hebdomadaire",
+    "growth.kTarget":
+        "Objectif K phase 1 : {low}–{high}",
+    "growth.week":
+        "Semaine",
+    "growth.active":
+        "Joueurs actifs",
+    "growth.shareClicks":
+        "Partages",
+    "growth.invitesPerActive":
+        "Invitations par joueur",
+    "growth.firstPlays":
+        "Nouveaux joueurs via lien",
+    "growth.conversion":
+        "Conversion",
+    "growth.kStrict":
+        "K strict",
+    "growth.channels":
+        "Entonnoir de partage par canal (8 semaines)",
+    "growth.channel":
+        "Canal",
+    "growth.links":
+        "Liens créés",
+    "growth.opens":
+        "Ouvertures",
+    "growth.qualified":
+        "Revenus un autre jour",
+    "growth.retention":
+        "Rétention J1 / J7 / J30",
+    "growth.retentionNote":
+        "Nouveaux joueurs des 90 derniers jours ; entre parenthèses, ceux assez anciens pour compter.",
+    "growth.bySource":
+        "Par source",
+    "growth.byGame":
+        "Par premier jeu",
+    "growth.source.link":
+        "Via un lien partagé",
+    "growth.source.direct":
+        "Direct",
+    "growth.players":
+        "Joueurs",
+    "growth.empty":
+        "Pas encore de données.",
+    "growth.error":
+        "Impossible de charger les chiffres de croissance.",
+    "reviewPrompt.text":
+        "Vous avez joué 3 parties de {game}. Combien d'étoiles lui donnez-vous ?",
+    "reviewPrompt.guest":
+        "Connectez-vous pour noter ce jeu et aider les autres à choisir.",
+    "reviewPrompt.write":
+        "Écrire un avis",
+    "nav.pcConsole":
+        "Jeux PC/console",
+    "pc.title":
+        "Jeux PC et console",
+    "pc.lead":
+        "Suivez les jeux PC et console auxquels vous jouez ou voulez jouer, et comparez les prix avant d'acheter.",
+    "pc.searchPlaceholder":
+        "Rechercher un jeu PC/console…",
+    "pc.popular":
+        "Populaires en ce moment",
+    "gamepage.foldInfo":
+        "Détails",
+    "gamepage.foldAbout":
+        "À propos",
+    "gamepage.foldRelated":
+        "Jeux associés",
 };
 
 const pt: Catalogue = {
@@ -17917,7 +18407,7 @@ const pt: Catalogue = {
     "search.plan.stage3":
         "Etapa 3 — Prática e conexão",
     "search.plan.stage3Desc":
-        "5 min · uma tarefa acolhedora, fechando com um cartão Highlight para a família",
+        "5 min · uma missão leve, encerrada com um Cartão de Destaque para compartilhar",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -17927,9 +18417,9 @@ const pt: Catalogue = {
     "search.plan.copied":
         "Link copiado!",
     "search.plan.familyTipTitle":
-        "Dica de mesa:",
+        "Para refletir:",
     "search.plan.familyTip":
-        "Pergunte ao seu filho com qual desafio ele manteve a paciência hoje no jogo.",
+        "Qual desafio de hoje exigiu mais paciência?",
     "search.plan.empty":
         "Ainda não há sinal suficiente para montar um plano — descreva seu objetivo com mais detalhe.",
     "search.plan.badge":
@@ -17955,11 +18445,11 @@ const pt: Catalogue = {
     "search.plan.actionTitle":
         "Viva na prática:",
     "search.plan.sendParents":
-        "Enviar para os pais",
+        "Enviar para um amigo",
     "search.plan.backToPlan":
         "Voltar ao plano",
     "search.plan.sharedLabel":
-        "Um familiar compartilhou este plano com você:",
+        "Um amigo compartilhou este plano com você:",
     "search.plan.retrySearch":
         "Tentar descrever de novo",
     "play.planBar.stage":
@@ -18009,7 +18499,7 @@ const pt: Catalogue = {
     "passport.badge6Name":
         "Mensageiro",
     "passport.badge6Desc":
-        "Enviar 10 jornadas para a família",
+        "Compartilhe 10 planos com amigos",
     "nav.playground":
         "Pátio",
     "playground.title":
@@ -19076,6 +19566,76 @@ const pt: Catalogue = {
         "Natal 2026",
     "badge.christmas2026.desc":
         "Conclua o desafio em {target} dias no Natal 2026",
+    "adm.tabGrowth":
+        "Crescimento",
+    "growth.weekly":
+        "Fator K semanal",
+    "growth.kTarget":
+        "Meta de K fase 1: {low}–{high}",
+    "growth.week":
+        "Semana",
+    "growth.active":
+        "Jogadores ativos",
+    "growth.shareClicks":
+        "Compartilhamentos",
+    "growth.invitesPerActive":
+        "Convites por jogador",
+    "growth.firstPlays":
+        "Novos jogadores por link",
+    "growth.conversion":
+        "Conversão",
+    "growth.kStrict":
+        "K estrito",
+    "growth.channels":
+        "Funil de compartilhamento por canal (8 semanas)",
+    "growth.channel":
+        "Canal",
+    "growth.links":
+        "Links criados",
+    "growth.opens":
+        "Aberturas",
+    "growth.qualified":
+        "Voltaram outro dia",
+    "growth.retention":
+        "Retenção D1 / D7 / D30",
+    "growth.retentionNote":
+        "Novos jogadores dos últimos 90 dias; entre parênteses, quantos já podem ser contados.",
+    "growth.bySource":
+        "Por origem",
+    "growth.byGame":
+        "Pelo primeiro jogo",
+    "growth.source.link":
+        "Por link compartilhado",
+    "growth.source.direct":
+        "Direto",
+    "growth.players":
+        "Jogadores",
+    "growth.empty":
+        "Ainda sem dados.",
+    "growth.error":
+        "Não foi possível carregar os números de crescimento.",
+    "reviewPrompt.text":
+        "Você jogou {game} 3 vezes. Quantas estrelas você dá?",
+    "reviewPrompt.guest":
+        "Entre para avaliar este jogo e ajudar outros a escolher.",
+    "reviewPrompt.write":
+        "Escrever avaliação",
+    "nav.pcConsole":
+        "Jogos de PC/console",
+    "pc.title":
+        "Jogos de PC e console",
+    "pc.lead":
+        "Acompanhe os jogos de PC e console que você joga ou quer jogar e compare preços antes de comprar.",
+    "pc.searchPlaceholder":
+        "Buscar jogos de PC/console…",
+    "pc.popular":
+        "Populares agora",
+    "gamepage.foldInfo":
+        "Detalhes",
+    "gamepage.foldAbout":
+        "Sobre",
+    "gamepage.foldRelated":
+        "Jogos relacionados",
 };
 
 const ru: Catalogue = {
@@ -20294,7 +20854,7 @@ const ru: Catalogue = {
     "search.plan.stage3":
         "Этап 3 — Практика и связь",
     "search.plan.stage3Desc":
-        "5 мин · тёплое задание, завершение — карточка Highlight для семьи",
+        "5 мин · лёгкое задание и карточка-хайлайт, которой можно поделиться",
     "search.plan.stageMinutes":
         "{minutes} мин",
     "search.plan.start":
@@ -20304,9 +20864,9 @@ const ru: Catalogue = {
     "search.plan.copied":
         "Ссылка скопирована!",
     "search.plan.familyTipTitle":
-        "Совет за столом:",
+        "Подумайте:",
     "search.plan.familyTip":
-        "Спросите ребёнка, с каким вызовом он сегодня сохранял терпение в игре.",
+        "Какое испытание сегодня потребовало больше всего терпения?",
     "search.plan.empty":
         "Пока недостаточно данных для плана — опишите цель подробнее.",
     "search.plan.badge":
@@ -20332,11 +20892,11 @@ const ru: Catalogue = {
     "search.plan.actionTitle":
         "Примени в жизни:",
     "search.plan.sendParents":
-        "Отправить родителям",
+        "Отправить другу",
     "search.plan.backToPlan":
         "К плану",
     "search.plan.sharedLabel":
-        "Родственник поделился этим планом с вами:",
+        "Друг поделился с вами этим планом:",
     "search.plan.retrySearch":
         "Описать заново",
     "play.planBar.stage":
@@ -20386,7 +20946,7 @@ const ru: Catalogue = {
     "passport.badge6Name":
         "Вестник",
     "passport.badge6Desc":
-        "Отправить 10 путешествий семье",
+        "Поделитесь 10 планами с друзьями",
     "nav.playground":
         "Площадка",
     "playground.title":
@@ -21453,6 +22013,76 @@ const ru: Catalogue = {
         "Рождество 2026",
     "badge.christmas2026.desc":
         "Выполните задание {target} дней во время «Рождества 2026»",
+    "adm.tabGrowth":
+        "Рост",
+    "growth.weekly":
+        "K-фактор по неделям",
+    "growth.kTarget":
+        "Цель K, этап 1: {low}–{high}",
+    "growth.week":
+        "Неделя",
+    "growth.active":
+        "Активные игроки",
+    "growth.shareClicks":
+        "Отправки",
+    "growth.invitesPerActive":
+        "Приглашений на игрока",
+    "growth.firstPlays":
+        "Новые игроки по ссылке",
+    "growth.conversion":
+        "Конверсия",
+    "growth.kStrict":
+        "Строгий K",
+    "growth.channels":
+        "Воронка отправок по каналам (8 недель)",
+    "growth.channel":
+        "Канал",
+    "growth.links":
+        "Создано ссылок",
+    "growth.opens":
+        "Открытия",
+    "growth.qualified":
+        "Вернулись в другой день",
+    "growth.retention":
+        "Удержание D1 / D7 / D30",
+    "growth.retentionNote":
+        "Новые игроки за 90 дней; в скобках — сколько из них можно учитывать.",
+    "growth.bySource":
+        "По источнику",
+    "growth.byGame":
+        "По первой игре",
+    "growth.source.link":
+        "По ссылке",
+    "growth.source.direct":
+        "Напрямую",
+    "growth.players":
+        "Игроки",
+    "growth.empty":
+        "Данных пока нет.",
+    "growth.error":
+        "Не удалось загрузить данные о росте.",
+    "reviewPrompt.text":
+        "Вы сыграли в {game} 3 раза. Сколько звёзд поставите?",
+    "reviewPrompt.guest":
+        "Войдите, чтобы оценить игру и помочь другим выбрать.",
+    "reviewPrompt.write":
+        "Написать отзыв",
+    "nav.pcConsole":
+        "Игры для ПК/консолей",
+    "pc.title":
+        "Игры для ПК и консолей",
+    "pc.lead":
+        "Отмечайте игры для ПК и консолей, в которые играете или хотите сыграть, и сравнивайте цены перед покупкой.",
+    "pc.searchPlaceholder":
+        "Поиск игр для ПК/консолей…",
+    "pc.popular":
+        "Популярное сейчас",
+    "gamepage.foldInfo":
+        "Сведения",
+    "gamepage.foldAbout":
+        "Об игре",
+    "gamepage.foldRelated":
+        "Похожие игры",
 };
 
 const ja: Catalogue = {
@@ -22671,7 +23301,7 @@ const ja: Catalogue = {
     "search.plan.stage3":
         "ステージ3 — 実践とつながり",
     "search.plan.stage3Desc":
-        "5分 · あたたかい課題で、家族のハイライトカード締めくくり",
+        "5分 · 軽いミッション、シェアできるハイライトカードで締めくくり",
     "search.plan.stageMinutes":
         "{minutes}分",
     "search.plan.start":
@@ -22681,9 +23311,9 @@ const ja: Catalogue = {
     "search.plan.copied":
         "リンクをコピーしました！",
     "search.plan.familyTipTitle":
-        "食卓のヒント:",
+        "振り返り：",
     "search.plan.familyTip":
-        "今日どの課題に耐えたか、子さんに聞いてみてください。",
+        "今日のゲームで一番根気が必要だったチャレンジは？",
     "search.plan.empty":
         "まだプランを組める材料が不足 — 目標をもう少し具体的に。",
     "search.plan.badge":
@@ -22709,11 +23339,11 @@ const ja: Catalogue = {
     "search.plan.actionTitle":
         "暮らしの中で実践：",
     "search.plan.sendParents":
-        "保護者に送る",
+        "友だちに送る",
     "search.plan.backToPlan":
         "プランに戻る",
     "search.plan.sharedLabel":
-        "家族があなたにこのプランを共有しました：",
+        "友だちがこのプランをシェアしました：",
     "search.plan.retrySearch":
         "もう一度記述する",
     "play.planBar.stage":
@@ -22763,7 +23393,7 @@ const ja: Catalogue = {
     "passport.badge6Name":
         "伝令",
     "passport.badge6Desc":
-        "家族に旅を 10 本送る",
+        "10個のプランを友だちとシェア",
     "nav.playground":
         "プレイグラウンド",
     "playground.title":
@@ -23830,6 +24460,76 @@ const ja: Catalogue = {
         "クリスマス 2026",
     "badge.christmas2026.desc":
         "クリスマス 2026 期間中に{target}日チャレンジを達成",
+    "adm.tabGrowth":
+        "成長",
+    "growth.weekly":
+        "週ごとのK係数",
+    "growth.kTarget":
+        "フェーズ1のK目標：{low}–{high}",
+    "growth.week":
+        "週",
+    "growth.active":
+        "アクティブプレイヤー",
+    "growth.shareClicks":
+        "シェア数",
+    "growth.invitesPerActive":
+        "1人あたり招待数",
+    "growth.firstPlays":
+        "リンク経由の新規プレイヤー",
+    "growth.conversion":
+        "コンバージョン",
+    "growth.kStrict":
+        "厳密K",
+    "growth.channels":
+        "チャネル別シェアファネル（8週間）",
+    "growth.channel":
+        "チャネル",
+    "growth.links":
+        "作成リンク",
+    "growth.opens":
+        "リンクを開いた数",
+    "growth.qualified":
+        "別の日に再訪",
+    "growth.retention":
+        "継続率 D1 / D7 / D30",
+    "growth.retentionNote":
+        "過去90日の新規プレイヤー。括弧内は集計対象になった人数。",
+    "growth.bySource":
+        "流入元別",
+    "growth.byGame":
+        "最初に遊んだゲーム別",
+    "growth.source.link":
+        "シェアリンクから",
+    "growth.source.direct":
+        "直接",
+    "growth.players":
+        "プレイヤー",
+    "growth.empty":
+        "データはまだありません。",
+    "growth.error":
+        "成長データを読み込めませんでした。",
+    "reviewPrompt.text":
+        "{game}を3回プレイしました。星いくつ？",
+    "reviewPrompt.guest":
+        "サインインしてこのゲームを評価し、みんなのゲーム選びを手伝おう。",
+    "reviewPrompt.write":
+        "レビューを書く",
+    "nav.pcConsole":
+        "PC/家庭用ゲーム",
+    "pc.title":
+        "PC・家庭用ゲーム",
+    "pc.lead":
+        "プレイ中・プレイ予定の PC/家庭用ゲームを記録し、購入前に価格を比較しよう。",
+    "pc.searchPlaceholder":
+        "PC/家庭用ゲームを検索…",
+    "pc.popular":
+        "いま人気",
+    "gamepage.foldInfo":
+        "詳細",
+    "gamepage.foldAbout":
+        "概要",
+    "gamepage.foldRelated":
+        "関連ゲーム",
 };
 
 const ko: Catalogue = {
@@ -25048,7 +25748,7 @@ const ko: Catalogue = {
     "search.plan.stage3":
         "스테이지 3 — 실천과 유대",
     "search.plan.stage3Desc":
-        "5분 · 따뜻한 미션을 가족 하이라이트 카드로 마무리",
+        "5분 · 가벼운 미션, 공유할 수 있는 하이라이트 카드로 마무리",
     "search.plan.stageMinutes":
         "{minutes}분",
     "search.plan.start":
@@ -25058,9 +25758,9 @@ const ko: Catalogue = {
     "search.plan.copied":
         "링크가 복사됐어요!",
     "search.plan.familyTipTitle":
-        "식탁 팁:",
+        "돌아보기:",
     "search.plan.familyTip":
-        "오늘 게임에서 어떤 도전에 끈기를냈는지 물어보세요.",
+        "오늘 게임에서 가장 인내심이 필요했던 도전은 무엇이었나요?",
     "search.plan.empty":
         "플랜을 만들 신호가 부족해요 — 목표를 더 구체적으로 적어주세요.",
     "search.plan.badge":
@@ -25086,11 +25786,11 @@ const ko: Catalogue = {
     "search.plan.actionTitle":
         "생활 속에서 실천:",
     "search.plan.sendParents":
-        "부모님께 보내기",
+        "친구에게 보내기",
     "search.plan.backToPlan":
         "플랜으로 돌아가기",
     "search.plan.sharedLabel":
-        "가족이 이 플랜을 공유했어요:",
+        "친구가 이 플랜을 공유했어요:",
     "search.plan.retrySearch":
         "다시 설명하기",
     "play.planBar.stage":
@@ -25140,7 +25840,7 @@ const ko: Catalogue = {
     "passport.badge6Name":
         "전령",
     "passport.badge6Desc":
-        "가족에게 여정 10개 보내기",
+        "친구와 플랜 10개 공유하기",
     "nav.playground":
         "플레이그라운드",
     "playground.title":
@@ -26207,6 +26907,76 @@ const ko: Catalogue = {
         "크리스마스 2026",
     "badge.christmas2026.desc":
         "크리스마스 2026 동안 {target}일 도전 완료",
+    "adm.tabGrowth":
+        "성장",
+    "growth.weekly":
+        "주간 K 계수",
+    "growth.kTarget":
+        "1단계 K 목표: {low}–{high}",
+    "growth.week":
+        "주",
+    "growth.active":
+        "활성 플레이어",
+    "growth.shareClicks":
+        "공유 수",
+    "growth.invitesPerActive":
+        "1인당 초대",
+    "growth.firstPlays":
+        "링크로 온 신규 플레이어",
+    "growth.conversion":
+        "전환율",
+    "growth.kStrict":
+        "엄격한 K",
+    "growth.channels":
+        "채널별 공유 퍼널(8주)",
+    "growth.channel":
+        "채널",
+    "growth.links":
+        "생성된 링크",
+    "growth.opens":
+        "링크 열람",
+    "growth.qualified":
+        "다른 날 재방문",
+    "growth.retention":
+        "리텐션 D1 / D7 / D30",
+    "growth.retentionNote":
+        "최근 90일 신규 플레이어. 괄호 안은 집계 가능한 인원입니다.",
+    "growth.bySource":
+        "유입 경로별",
+    "growth.byGame":
+        "첫 게임별",
+    "growth.source.link":
+        "공유 링크로",
+    "growth.source.direct":
+        "직접 방문",
+    "growth.players":
+        "플레이어",
+    "growth.empty":
+        "아직 데이터가 없어요.",
+    "growth.error":
+        "성장 데이터를 불러오지 못했어요.",
+    "reviewPrompt.text":
+        "{game}을(를) 3판 했어요. 별 몇 개를 줄까요?",
+    "reviewPrompt.guest":
+        "로그인하고 이 게임을 평가해 다른 사람들을 도와주세요.",
+    "reviewPrompt.write":
+        "리뷰 쓰기",
+    "nav.pcConsole":
+        "PC/콘솔 게임",
+    "pc.title":
+        "PC·콘솔 게임",
+    "pc.lead":
+        "플레이 중이거나 할 예정인 PC·콘솔 게임을 기록하고 구매 전에 가격을 비교하세요.",
+    "pc.searchPlaceholder":
+        "PC/콘솔 게임 검색…",
+    "pc.popular":
+        "지금 인기",
+    "gamepage.foldInfo":
+        "정보",
+    "gamepage.foldAbout":
+        "소개",
+    "gamepage.foldRelated":
+        "관련 게임",
 };
 
 const it: Catalogue = {
@@ -27425,7 +28195,7 @@ const it: Catalogue = {
     "search.plan.stage3":
         "Fase 3 — Pratica & connessione",
     "search.plan.stage3Desc":
-        "5 min · un’attività calda, chiusa con una card Highlight per la famiglia",
+        "5 min · una missione leggera che si chiude con una Scheda Highlight da condividere",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -27435,9 +28205,9 @@ const it: Catalogue = {
     "search.plan.copied":
         "Link copiato!",
     "search.plan.familyTipTitle":
-        "Consiglio a tavola:",
+        "Rifletti:",
     "search.plan.familyTip":
-        "Chiedi a tuo figlio con quale sfido ha mantenuto la pacienza oggi nel gioco.",
+        "Quale sfida di oggi ti ha richiesto più pazienza?",
     "search.plan.empty":
         "Segnali insufficienti per costruire un piano — descrivi l’obiettivo con più dettaglio.",
     "search.plan.badge":
@@ -27463,11 +28233,11 @@ const it: Catalogue = {
     "search.plan.actionTitle":
         "Vivila nella vita:",
     "search.plan.sendParents":
-        "Invia ai genitori",
+        "Invia a un amico",
     "search.plan.backToPlan":
         "Torna al piano",
     "search.plan.sharedLabel":
-        "Un familiare ha condiviso questo piano con te:",
+        "Un amico ha condiviso con te questo percorso:",
     "search.plan.retrySearch":
         "Riprova a descrivere",
     "play.planBar.stage":
@@ -27517,7 +28287,7 @@ const it: Catalogue = {
     "passport.badge6Name":
         "Messaggero",
     "passport.badge6Desc":
-        "Invia 10 viaggi in famiglia",
+        "Condividi 10 percorsi con gli amici",
     "nav.playground":
         "Area di gioco",
     "playground.title":
@@ -28584,6 +29354,76 @@ const it: Catalogue = {
         "Natale 2026",
     "badge.christmas2026.desc":
         "Completa la sfida per {target} giorni durante Natale 2026",
+    "adm.tabGrowth":
+        "Crescita",
+    "growth.weekly":
+        "Fattore K settimanale",
+    "growth.kTarget":
+        "Obiettivo K fase 1: {low}–{high}",
+    "growth.week":
+        "Settimana",
+    "growth.active":
+        "Giocatori attivi",
+    "growth.shareClicks":
+        "Condivisioni",
+    "growth.invitesPerActive":
+        "Inviti per giocatore",
+    "growth.firstPlays":
+        "Nuovi giocatori da link",
+    "growth.conversion":
+        "Conversione",
+    "growth.kStrict":
+        "K rigoroso",
+    "growth.channels":
+        "Funnel di condivisione per canale (8 settimane)",
+    "growth.channel":
+        "Canale",
+    "growth.links":
+        "Link creati",
+    "growth.opens":
+        "Aperture",
+    "growth.qualified":
+        "Tornati un altro giorno",
+    "growth.retention":
+        "Retention D1 / D7 / D30",
+    "growth.retentionNote":
+        "Nuovi giocatori degli ultimi 90 giorni; tra parentesi quanti sono conteggiabili.",
+    "growth.bySource":
+        "Per fonte",
+    "growth.byGame":
+        "Per primo gioco",
+    "growth.source.link":
+        "Da link condiviso",
+    "growth.source.direct":
+        "Diretto",
+    "growth.players":
+        "Giocatori",
+    "growth.empty":
+        "Ancora nessun dato.",
+    "growth.error":
+        "Impossibile caricare i dati di crescita.",
+    "reviewPrompt.text":
+        "Hai giocato a {game} 3 volte. Quante stelle gli dai?",
+    "reviewPrompt.guest":
+        "Accedi per valutare questo gioco e aiutare gli altri a scegliere.",
+    "reviewPrompt.write":
+        "Scrivi una recensione",
+    "nav.pcConsole":
+        "Giochi PC/console",
+    "pc.title":
+        "Giochi PC e console",
+    "pc.lead":
+        "Tieni traccia dei giochi PC e console che giochi o vuoi giocare e confronta i prezzi prima di comprare.",
+    "pc.searchPlaceholder":
+        "Cerca giochi PC/console…",
+    "pc.popular":
+        "Popolari ora",
+    "gamepage.foldInfo":
+        "Dettagli",
+    "gamepage.foldAbout":
+        "Informazioni",
+    "gamepage.foldRelated":
+        "Giochi correlati",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

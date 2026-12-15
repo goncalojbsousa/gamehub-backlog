@@ -179,3 +179,20 @@ export function savePromptDue(
     const gap = state.dismissals >= SAVE_PROMPT_DISMISSALS_FOR_LONG_GAP ? SAVE_PROMPT_LONG_GAP_MS : SAVE_PROMPT_GAP_MS;
     return input.now - state.shownAt >= gap;
 }
+
+/**
+ * B6 · Ask for a review after the third finished round of the same game, once
+ * per game, and never on the same result card as the save prompt (A8). A
+ * player who missed it at round 3 is asked at their next round instead.
+ */
+export const REVIEW_PROMPT_ROUNDS = 3;
+export const REVIEW_PROMPT_MEMORY = 300;
+
+export function reviewPromptDue(input: { gameRounds: number; alreadyAsked: boolean; savePromptShowing: boolean }): boolean {
+    return input.gameRounds >= REVIEW_PROMPT_ROUNDS && !input.alreadyAsked && !input.savePromptShowing;
+}
+
+/** Remember a game as asked; the list keeps only the most recent games. */
+export function rememberAsked(asked: readonly string[], gameSlug: string): string[] {
+    return [gameSlug, ...asked.filter((s) => s !== gameSlug)].slice(0, REVIEW_PROMPT_MEMORY);
+}

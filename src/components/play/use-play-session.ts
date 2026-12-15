@@ -20,12 +20,15 @@ import {
     estimateXp,
     gameOrigin,
     parseSdkMessage,
+    rememberAsked,
+    reviewPromptDue,
     savePromptDue,
     type SavePromptState,
 } from '@/src/lib/player/playSession';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
+const REVIEW_PROMPT_META = 'reviewPrompted';
 
 export interface PlaySession {
     /** Game without SDK: show the small "Round over?" button. */
@@ -33,6 +36,9 @@ export interface PlaySession {
     result: RoundResult | null;
     savePrompt: boolean;
     savePromptTrigger: 'round3' | 'first_best' | null;
+    /** B6: ask for a review on this result card. */
+    reviewPrompt: boolean;
+    dismissReviewPrompt: () => void;
     frameLoaded: (loadMs: number) => void;
     finishRound: (score: number | null) => Promise<void>;
     closeResult: () => void;
@@ -66,6 +72,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     const [result, setResult] = useState<RoundResult | null>(null);
     const [savePrompt, setSavePrompt] = useState(false);
     const [savePromptTrigger, setTrigger] = useState<'round3' | 'first_best' | null>(null);
+    const [reviewPrompt, setReviewPrompt] = useState(false);
 
     const track = useCallback<PlaySession['track']>(
         (name, props) => {
@@ -153,6 +160,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             });
             track('result_card_view', { gameSlug, isBest: beatPreviousBest });
 
+            let saveShowing = false;
             if (identityKind === 'guest') {
                 try {
                     const state = (await getMeta<SavePromptState>(SAVE_PROMPT_META)) ?? { shownAt: null, dismissals: 0 };
@@ -163,11 +171,29 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                         await setMeta<SavePromptState>(SAVE_PROMPT_META, { ...state, shownAt: now });
                         setTrigger(trigger);
                         setSavePrompt(true);
+                        saveShowing = true;
                         track('save_prompt_view', { trigger });
                     }
                 } catch {
                     /* the prompt is optional */
                 }
+            }
+
+            // B6: third round of this game → ask for a review, once per game.
+            try {
+                const asked = (await getMeta<string[]>(REVIEW_PROMPT_META)) ?? [];
+                const due = reviewPromptDue({
+                    gameRounds: r.stat?.rounds ?? 0,
+                    alreadyAsked: asked.includes(gameSlug),
+                    savePromptShowing: saveShowing,
+                });
+                if (due) {
+                    await setMeta<string[]>(REVIEW_PROMPT_META, rememberAsked(asked, gameSlug));
+                    setReviewPrompt(true);
+                    track('review_prompt_view', { gameSlug, signedIn: identityKind !== 'guest' });
+                }
+            } catch {
+                /* the prompt is optional */
             }
         },
         [record, gameSlug, identityKind, track, writePlayTime]
@@ -209,7 +235,10 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         resultOpen.current = false;
         setResult(null);
         setSavePrompt(false);
+        setReviewPrompt(false);
     }, []);
+
+    const dismissReviewPrompt = useCallback(() => setReviewPrompt(false), []);
 
     const dismissSavePrompt = useCallback(async () => {
         setSavePrompt(false);
@@ -238,6 +267,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         result,
         savePrompt,
         savePromptTrigger,
+        reviewPrompt,
+        dismissReviewPrompt,
         frameLoaded,
         finishRound,
         closeResult,
