@@ -36,38 +36,42 @@ enum ReportStatus {
 // User model - Core user entity for authentication and profile management
 // Stores user account information, authentication details, and profile settings
 model User {
-  id               String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
-  name             String?   @db.VarChar(255) // Display name for the user
-  email            String?   @unique @db.VarChar(255) // Unique email address for authentication
-  emailVerified    DateTime? @db.Timestamptz // Timestamp when email was verified
-  image            String? // Profile image URL
-  role             AuthRole  @default(USER) // User's permission level
-  isBanned         Boolean   @default(false) // Flag to indicate if user is banned
-  createdAt        DateTime  @default(now()) // Account creation timestamp
-  username         String?   @unique @db.VarChar(255) // Unique username for profile URLs
-  bio              String?   @db.Text // User's biography/description
-  isProfilePublic  Boolean   @default(false) // Controls profile visibility (D4: private until the player turns it on)
-  areReviewsPublic Boolean   @default(true) // Controls whether the user's reviews are public, independent of profile visibility
-  steamId          String?   @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
-  birthYear        Int?      @db.SmallInt // D3: asked once after the first sign-in (Nghị định 147)
-  birthYearSetAt   DateTime? @db.Timestamptz
+  id                   String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  name                 String?   @db.VarChar(255) // Display name for the user
+  email                String?   @unique @db.VarChar(255) // Unique email address for authentication
+  emailVerified        DateTime? @db.Timestamptz // Timestamp when email was verified
+  image                String? // Profile image URL
+  role                 AuthRole  @default(USER) // User's permission level
+  isBanned             Boolean   @default(false) // Flag to indicate if user is banned
+  createdAt            DateTime  @default(now()) // Account creation timestamp
+  username             String?   @unique @db.VarChar(255) // Unique username for profile URLs
+  bio                  String?   @db.Text // User's biography/description
+  isProfilePublic      Boolean   @default(false) // Controls profile visibility (D4: private until the player turns it on)
+  areReviewsPublic     Boolean   @default(true) // Controls whether the user's reviews are public, independent of profile visibility
+  steamId              String?   @unique @db.VarChar(32) // Linked Steam 64 ID for account linking
+  birthYear            Int?      @db.SmallInt // D3: asked once after the first sign-in (Nghị định 147)
+  birthYearSetAt       DateTime? @db.Timestamptz
   birthYearRequested   Int?      @db.SmallInt // D3: minor → adult change waiting for an admin
   birthYearRequestedAt DateTime? @db.Timestamptz
 
   // Relationships
-  accounts         Account[] // OAuth account connections
-  gameStatus       UserGameStatus[] // User's game status tracking
-  reviews          Review[] // User's game reviews
-  reportsReported  Report[]             @relation("ReportReporter") // Reports this user submitted
-  reportsModerated Report[]             @relation("ReportModerator") // Reports this user moderated
-  reportsAgainst   Report[]             @relation("ReportTargetUser") // Reports where this user is the reported target
-  userLogs         UserLog[] // User's action logs for audit trail
-  gamification     GamificationProfile? // XP/HP state (one row per user)
-  xpLedger         XpLedgerEntry[] // Append-only XP ledger
-  familyProfile    FamilyProfile? // Family opt-in state
-  players          Player[] // Phase 1: the account's primary player + guests merged into it
-  curatedGames     GameCuration[]       @relation("GameCurationEditor")
-  dailyChallenges  DailyChallenge[]     @relation("DailyChallengeAuthor")
+  accounts            Account[] // OAuth account connections
+  gameStatus          UserGameStatus[] // User's game status tracking
+  reviews             Review[] // User's game reviews
+  reportsReported     Report[]             @relation("ReportReporter") // Reports this user submitted
+  reportsModerated    Report[]             @relation("ReportModerator") // Reports this user moderated
+  reportsAgainst      Report[]             @relation("ReportTargetUser") // Reports where this user is the reported target
+  userLogs            UserLog[] // User's action logs for audit trail
+  gamification        GamificationProfile? // XP/HP state (one row per user)
+  xpLedger            XpLedgerEntry[] // Append-only XP ledger
+  familyProfile       FamilyProfile? // Family opt-in state
+  players             Player[] // Phase 1: the account's primary player + guests merged into it
+  curatedGames        GameCuration[]       @relation("GameCurationEditor")
+  dailyChallenges     DailyChallenge[]     @relation("DailyChallengeAuthor")
+  studioMembers       StudioMember[] // E1: studios this adult belongs to (max 3)
+  studioInvites       StudioInvite[]       @relation("StudioInviteCreator")
+  submissions         GameSubmission[]     @relation("GameSubmissionSubmitter")
+  reviewedSubmissions GameSubmission[]     @relation("GameSubmissionReviewer")
 }
 
 // Account model - OAuth provider connections
@@ -91,7 +95,6 @@ model Account {
 
   // Ensure unique provider-account combinations
   @@unique([provider, providerAccountId])
-
   @@index([userId], name: "idx_account_user")
 }
 
@@ -729,4 +732,81 @@ model FriendGroupInvite {
 
   @@index([groupId], name: "idx_friend_group_invite_group")
   @@index([issuedByPlayerId], name: "idx_friend_group_invite_issuer")
+}
+
+// ─── Phase 2 · E1 studio portal (spec 04) ────────────────────────────────────
+
+model Studio {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name         String   @db.VarChar(60)
+  contactEmail String   @db.VarChar(255)
+  status       String   @default("ACTIVE") @db.VarChar(10) // ACTIVE | SUSPENDED
+  createdAt    DateTime @default(now()) @db.Timestamptz
+
+  members     StudioMember[]
+  invites     StudioInvite[]
+  submissions GameSubmission[]
+}
+
+model StudioMember {
+  studioId String   @db.Uuid
+  userId   String   @db.Uuid
+  role     String   @default("MEMBER") @db.VarChar(6) // OWNER | MEMBER
+  joinedAt DateTime @default(now()) @db.Timestamptz
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([studioId, userId])
+  @@index([userId], name: "idx_studio_member_user")
+}
+
+// Admin-made, single use, 30 days. Only the SHA-256 of the code is kept.
+model StudioInvite {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  codeHash    String    @unique @db.Char(64)
+  note        String    @default("") @db.VarChar(80)
+  createdById String?   @db.Uuid
+  expiresAt   DateTime  @db.Timestamptz
+  usedAt      DateTime? @db.Timestamptz
+  studioId    String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  createdBy User?   @relation("StudioInviteCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  studio    Studio? @relation(fields: [studioId], references: [id], onDelete: SetNull)
+
+  @@index([createdById], name: "idx_studio_invite_creator")
+  @@index([studioId], name: "idx_studio_invite_studio")
+}
+
+model GameSubmission {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId      String    @db.Uuid
+  submittedById String?   @db.Uuid
+  title         String    @db.VarChar(80)
+  playUrl       String    @db.VarChar(500)
+  category      String    @db.VarChar(20)
+  description   String    @db.VarChar(500)
+  ageRating     String    @default("ALL") @db.VarChar(4)
+  primarySkill  String?   @db.VarChar(12)
+  orientation   String    @default("BOTH") @db.VarChar(10) // PORTRAIT | LANDSCAPE | BOTH
+  usesSdk       Boolean   @default(false)
+  gates         Json      @default("{}")
+  status        String    @default("SUBMITTED") @db.VarChar(10) // SUBMITTED | IN_QA | APPROVED | CHANGES | REJECTED
+  reviewerNote  String?   @db.VarChar(1000)
+  reviewedById  String?   @db.Uuid
+  resubmitCount Int       @default(0) @db.SmallInt
+  rejectedCount Int       @default(0) @db.SmallInt
+  submittedAt   DateTime  @default(now()) @db.Timestamptz
+  reviewedAt    DateTime? @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  studio      Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  submittedBy User?  @relation("GameSubmissionSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy  User?  @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")
+  @@index([status, submittedAt], name: "idx_game_submission_queue")
+  @@index([submittedById], name: "idx_game_submission_submitter")
+  @@index([reviewedById], name: "idx_game_submission_reviewer")
 }

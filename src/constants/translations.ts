@@ -2655,6 +2655,168 @@ const vi = {
         "Không lưu được",
     "cur.reasonRequired":
         "Cần ghi lý do khi ẩn hoặc gỡ game",
+    "adm.tabStudio":
+        "Studio",
+    "studio.title":
+        "Cổng studio",
+    "studio.lead":
+        "Đưa game HTML5 của studio bạn lên Game9K. Đội Game9K kiểm tra từng game trước khi người chơi thấy.",
+    "studio.signIn":
+        "Đăng nhập để mở studio hoặc nộp game.",
+    "studio.ageOnly":
+        "Cổng studio dành cho người từ 18 tuổi. Hãy nhập năm sinh của bạn trước.",
+    "studio.setBirthYear":
+        "Nhập năm sinh",
+    "studio.termsPending":
+        "Điều khoản studio đang chờ luật sư duyệt. Trong lúc này cổng chỉ mở bằng mã mời, và Game9K chưa chia doanh thu.",
+    "studio.roleOwner":
+        "Chủ studio",
+    "studio.roleMember":
+        "Thành viên",
+    "studio.suspended":
+        "Đang tạm khoá",
+    "studio.submitGame":
+        "Nộp game",
+    "studio.noGames":
+        "Studio chưa nộp game nào.",
+    "studio.waiting":
+        "Đã chờ {n} ngày làm việc (cam kết tối đa {max})",
+    "studio.note":
+        "Ghi chú của Game9K",
+    "studio.resubmit":
+        "Sửa và gửi lại",
+    "studio.resubmitOnce":
+        "Gửi lại (còn 1 lần)",
+    "studio.openTitle":
+        "Mở studio",
+    "studio.openAnother":
+        "Mở thêm studio",
+    "studio.openLead":
+        "Nhập mã mời 8 ký tự Game9K gửi cho bạn. Mỗi mã dùng một lần, hết hạn sau 30 ngày. Mỗi người thuộc tối đa 3 studio.",
+    "studio.code":
+        "Mã mời",
+    "studio.name":
+        "Tên studio",
+    "studio.email":
+        "Email liên hệ",
+    "studio.open":
+        "Mở studio",
+    "studio.opened":
+        "Đã mở studio. Bạn có thể nộp game ngay.",
+    "studio.submitTitle":
+        "Nộp game",
+    "studio.resubmitTitle":
+        "Gửi lại game",
+    "studio.lastChance":
+        "Đây là lần gửi lại duy nhất sau khi bị từ chối. Hãy sửa hết các điểm trong ghi chú.",
+    "studio.f.title":
+        "Tên game",
+    "studio.f.url":
+        "Link chơi",
+    "studio.f.urlHint":
+        "Bắt đầu bằng https:// và mở được trong khung nhúng (không chặn iframe).",
+    "studio.f.category":
+        "Danh mục",
+    "studio.f.age":
+        "Độ tuổi",
+    "studio.f.skill":
+        "Kỹ năng chính",
+    "studio.f.orientation":
+        "Hướng màn hình",
+    "studio.f.desc":
+        "Mô tả ngắn (tiếng Việt, 20–500 ký tự)",
+    "studio.f.sdk":
+        "Game gửi điểm qua SDK của Game9K",
+    "studio.orient.PORTRAIT":
+        "Dọc",
+    "studio.orient.LANDSCAPE":
+        "Ngang",
+    "studio.orient.BOTH":
+        "Cả hai",
+    "studio.status.SUBMITTED":
+        "Đã nộp",
+    "studio.status.IN_QA":
+        "Đang kiểm tra",
+    "studio.status.APPROVED":
+        "Đã duyệt",
+    "studio.status.CHANGES":
+        "Cần sửa",
+    "studio.status.REJECTED":
+        "Từ chối",
+    "studio.gatesTitle":
+        "4 cam kết của studio",
+    "studio.gatesNote":
+        "Đội Game9K kiểm tra lại cả 4 điểm khi duyệt. Khai sai thì game bị từ chối.",
+    "studio.gate.legal":
+        "Pháp lý và nội dung",
+    "studio.gate.legalText":
+        "không cờ bạc, không game bài, không giải thưởng quy ra tiền.",
+    "studio.gate.safety":
+        "An toàn",
+    "studio.gate.safetyText":
+        "không chat mở với người lạ; không SDK theo dõi khi người chơi chưa đồng ý.",
+    "studio.gate.fair":
+        "Công bằng",
+    "studio.gate.fairText":
+        "không quảng cáo trước lần chơi đầu, không quảng cáo chen giữa màn; không loot box trả tiền.",
+    "studio.gate.tech":
+        "Kỹ thuật",
+    "studio.gate.techText":
+        "tải xong trong 5 giây trên điện thoại Android tầm trung qua 4G; chơi được trên điện thoại.",
+    "studio.send":
+        "Gửi để kiểm tra",
+    "studio.sendAgain":
+        "Gửi lại để kiểm tra",
+    "studio.err.code":
+        "Mã mời không đúng, đã dùng hoặc đã hết hạn.",
+    "studio.err.limit":
+        "Bạn đã thuộc 3 studio, mức tối đa.",
+    "studio.err.locked":
+        "Lượt nộp này không gửi lại được nữa.",
+    "studio.err.missing":
+        "Không tìm thấy studio hoặc lượt nộp. Hãy mở lại từ trang Cổng studio.",
+    "studio.err.gates":
+        "Hãy đánh dấu đủ 4 cam kết trước khi gửi.",
+    "studio.err.input":
+        "Có trường chưa đúng. Kiểm tra độ dài, link https:// và danh mục.",
+    "studio.err.generic":
+        "Có lỗi xảy ra. Vui lòng thử lại.",
+    "stq.invitesTitle":
+        "Mã mời studio",
+    "stq.notePlaceholder":
+        "Ghi chú (tên studio dự kiến)",
+    "stq.makeInvite":
+        "Tạo mã mời",
+    "stq.codeOnce":
+        "Mã chỉ hiện một lần, hãy gửi ngay cho studio:",
+    "stq.expires":
+        "hết hạn",
+    "stq.expired":
+        "Đã hết hạn",
+    "stq.used":
+        "Đã dùng",
+    "stq.queueTitle":
+        "Game studio đã nộp",
+    "stq.waitingDays":
+        "chờ {n} ngày làm việc",
+    "stq.resubmits":
+        "gửi lại {n} lần",
+    "stq.lastNote":
+        "Ghi chú lần trước",
+    "stq.notePlaceholderReview":
+        "Ghi chú cho studio (bắt buộc khi yêu cầu sửa hoặc từ chối)",
+    "stq.noteRequired":
+        "Yêu cầu sửa hoặc từ chối cần có ghi chú cho studio.",
+    "stq.action.take":
+        "Nhận kiểm tra",
+    "stq.action.changes":
+        "Yêu cầu sửa",
+    "stq.action.reject":
+        "Từ chối",
+    "stq.action.approve":
+        "Duyệt",
+    "footer.forStudios":
+        "Dành cho studio game",
 };
 
 const en: Catalogue = {
@@ -5250,6 +5412,168 @@ const en: Catalogue = {
         "Couldn't save",
     "cur.reasonRequired":
         "A reason is needed to hide or remove a game",
+    "adm.tabStudio":
+        "Studios",
+    "studio.title":
+        "Studio portal",
+    "studio.lead":
+        "Bring your studio’s HTML5 games to Game9K. The Game9K team checks every game before players see it.",
+    "studio.signIn":
+        "Sign in to open a studio or send a game.",
+    "studio.ageOnly":
+        "The studio portal is for people aged 18 and over. Please enter your birth year first.",
+    "studio.setBirthYear":
+        "Enter birth year",
+    "studio.termsPending":
+        "The studio terms are waiting for legal review. Until then the portal opens by invite code only, and Game9K does not share revenue yet.",
+    "studio.roleOwner":
+        "Owner",
+    "studio.roleMember":
+        "Member",
+    "studio.suspended":
+        "Suspended",
+    "studio.submitGame":
+        "Send a game",
+    "studio.noGames":
+        "This studio has not sent any games yet.",
+    "studio.waiting":
+        "Waiting {n} working days (we aim for {max} at most)",
+    "studio.note":
+        "Note from Game9K",
+    "studio.resubmit":
+        "Fix and send again",
+    "studio.resubmitOnce":
+        "Send again (1 try left)",
+    "studio.openTitle":
+        "Open a studio",
+    "studio.openAnother":
+        "Open another studio",
+    "studio.openLead":
+        "Enter the 8-character invite code Game9K sent you. Each code works once and expires after 30 days. You can belong to up to 3 studios.",
+    "studio.code":
+        "Invite code",
+    "studio.name":
+        "Studio name",
+    "studio.email":
+        "Contact email",
+    "studio.open":
+        "Open studio",
+    "studio.opened":
+        "Studio opened. You can send a game now.",
+    "studio.submitTitle":
+        "Send a game",
+    "studio.resubmitTitle":
+        "Send the game again",
+    "studio.lastChance":
+        "This is the only resend after a rejection. Please fix every point in the note.",
+    "studio.f.title":
+        "Game title",
+    "studio.f.url":
+        "Play link",
+    "studio.f.urlHint":
+        "Starts with https:// and must open inside an embed (iframes not blocked).",
+    "studio.f.category":
+        "Category",
+    "studio.f.age":
+        "Age rating",
+    "studio.f.skill":
+        "Main skill",
+    "studio.f.orientation":
+        "Screen orientation",
+    "studio.f.desc":
+        "Short description (Vietnamese, 20–500 characters)",
+    "studio.f.sdk":
+        "The game sends scores through the Game9K SDK",
+    "studio.orient.PORTRAIT":
+        "Portrait",
+    "studio.orient.LANDSCAPE":
+        "Landscape",
+    "studio.orient.BOTH":
+        "Both",
+    "studio.status.SUBMITTED":
+        "Sent",
+    "studio.status.IN_QA":
+        "In review",
+    "studio.status.APPROVED":
+        "Approved",
+    "studio.status.CHANGES":
+        "Changes needed",
+    "studio.status.REJECTED":
+        "Rejected",
+    "studio.gatesTitle":
+        "The studio’s 4 commitments",
+    "studio.gatesNote":
+        "The Game9K team checks all 4 during review. A false statement gets the game rejected.",
+    "studio.gate.legal":
+        "Legal and content",
+    "studio.gate.legalText":
+        "no gambling, no card games, no prizes that turn into money.",
+    "studio.gate.safety":
+        "Safety",
+    "studio.gate.safetyText":
+        "no open chat with strangers; no tracking SDK before the player agrees.",
+    "studio.gate.fair":
+        "Fair play",
+    "studio.gate.fairText":
+        "no ad before the first play, no ads in the middle of a level; no paid loot boxes.",
+    "studio.gate.tech":
+        "Technical",
+    "studio.gate.techText":
+        "loads within 5 seconds on a mid-range Android phone over 4G; playable on a phone.",
+    "studio.send":
+        "Send for review",
+    "studio.sendAgain":
+        "Send again for review",
+    "studio.err.code":
+        "The invite code is wrong, used or expired.",
+    "studio.err.limit":
+        "You already belong to 3 studios, the maximum.",
+    "studio.err.locked":
+        "This submission can no longer be sent again.",
+    "studio.err.missing":
+        "Studio or submission not found. Please start again from the studio portal.",
+    "studio.err.gates":
+        "Tick all 4 commitments before sending.",
+    "studio.err.input":
+        "Some fields are not valid. Check the lengths, the https:// link and the category.",
+    "studio.err.generic":
+        "Something went wrong. Please try again.",
+    "stq.invitesTitle":
+        "Studio invite codes",
+    "stq.notePlaceholder":
+        "Note (expected studio name)",
+    "stq.makeInvite":
+        "Create invite code",
+    "stq.codeOnce":
+        "This code is shown once, send it to the studio now:",
+    "stq.expires":
+        "expires",
+    "stq.expired":
+        "Expired",
+    "stq.used":
+        "Used",
+    "stq.queueTitle":
+        "Games sent by studios",
+    "stq.waitingDays":
+        "waiting {n} working days",
+    "stq.resubmits":
+        "sent again {n}×",
+    "stq.lastNote":
+        "Previous note",
+    "stq.notePlaceholderReview":
+        "Note for the studio (required to ask for changes or reject)",
+    "stq.noteRequired":
+        "Asking for changes or rejecting needs a note for the studio.",
+    "stq.action.take":
+        "Take into review",
+    "stq.action.changes":
+        "Ask for changes",
+    "stq.action.reject":
+        "Reject",
+    "stq.action.approve":
+        "Approve",
+    "footer.forStudios":
+        "For game studios",
 };
 
 const zh: Catalogue = {
@@ -7845,6 +8169,168 @@ const zh: Catalogue = {
         "保存失败",
     "cur.reasonRequired":
         "隐藏或移除游戏需要填写原因",
+    "adm.tabStudio":
+        "工作室",
+    "studio.title":
+        "工作室门户",
+    "studio.lead":
+        "把你工作室的 HTML5 游戏带到 Game9K。每款游戏在玩家看到前都由 Game9K 团队检查。",
+    "studio.signIn":
+        "登录后即可开设工作室或提交游戏。",
+    "studio.ageOnly":
+        "工作室门户仅限 18 岁及以上用户。请先填写出生年份。",
+    "studio.setBirthYear":
+        "填写出生年份",
+    "studio.termsPending":
+        "工作室条款正在等待律师审核。在此之前，门户仅凭邀请码开放，Game9K 暂不分成。",
+    "studio.roleOwner":
+        "所有者",
+    "studio.roleMember":
+        "成员",
+    "studio.suspended":
+        "已暂停",
+    "studio.submitGame":
+        "提交游戏",
+    "studio.noGames":
+        "该工作室尚未提交游戏。",
+    "studio.waiting":
+        "已等待 {n} 个工作日（承诺最多 {max} 天）",
+    "studio.note":
+        "Game9K 的说明",
+    "studio.resubmit":
+        "修改后重新提交",
+    "studio.resubmitOnce":
+        "重新提交（剩 1 次）",
+    "studio.openTitle":
+        "开设工作室",
+    "studio.openAnother":
+        "再开设一个工作室",
+    "studio.openLead":
+        "输入 Game9K 发给你的 8 位邀请码。每个码只能用一次，30 天后失效。每人最多加入 3 个工作室。",
+    "studio.code":
+        "邀请码",
+    "studio.name":
+        "工作室名称",
+    "studio.email":
+        "联系邮箱",
+    "studio.open":
+        "开设工作室",
+    "studio.opened":
+        "工作室已开设。现在可以提交游戏了。",
+    "studio.submitTitle":
+        "提交游戏",
+    "studio.resubmitTitle":
+        "重新提交游戏",
+    "studio.lastChance":
+        "这是被拒后唯一一次重新提交的机会。请修正说明中的所有问题。",
+    "studio.f.title":
+        "游戏名称",
+    "studio.f.url":
+        "游戏链接",
+    "studio.f.urlHint":
+        "以 https:// 开头，且必须能在嵌入框中打开（不拦截 iframe）。",
+    "studio.f.category":
+        "分类",
+    "studio.f.age":
+        "年龄分级",
+    "studio.f.skill":
+        "主要技能",
+    "studio.f.orientation":
+        "屏幕方向",
+    "studio.f.desc":
+        "简短描述（越南语，20–500 字）",
+    "studio.f.sdk":
+        "游戏通过 Game9K SDK 上报分数",
+    "studio.orient.PORTRAIT":
+        "竖屏",
+    "studio.orient.LANDSCAPE":
+        "横屏",
+    "studio.orient.BOTH":
+        "均可",
+    "studio.status.SUBMITTED":
+        "已提交",
+    "studio.status.IN_QA":
+        "审核中",
+    "studio.status.APPROVED":
+        "已通过",
+    "studio.status.CHANGES":
+        "需要修改",
+    "studio.status.REJECTED":
+        "已拒绝",
+    "studio.gatesTitle":
+        "工作室的 4 项承诺",
+    "studio.gatesNote":
+        "Game9K 团队审核时会逐项核查这 4 点。虚假声明将导致游戏被拒。",
+    "studio.gate.legal":
+        "法律与内容",
+    "studio.gate.legalText":
+        "无赌博、无纸牌游戏、无可兑换现金的奖励。",
+    "studio.gate.safety":
+        "安全",
+    "studio.gate.safetyText":
+        "不与陌生人开放聊天；玩家同意前不使用追踪 SDK。",
+    "studio.gate.fair":
+        "公平",
+    "studio.gate.fairText":
+        "首次游玩前无广告，关卡中途不插广告；无付费开箱。",
+    "studio.gate.tech":
+        "技术",
+    "studio.gate.techText":
+        "在中端 Android 手机 4G 网络下 5 秒内加载完成；可在手机上游玩。",
+    "studio.send":
+        "提交审核",
+    "studio.sendAgain":
+        "重新提交审核",
+    "studio.err.code":
+        "邀请码错误、已使用或已过期。",
+    "studio.err.limit":
+        "你已加入 3 个工作室，已达上限。",
+    "studio.err.locked":
+        "此提交已无法再次提交。",
+    "studio.err.missing":
+        "未找到工作室或提交记录。请从工作室门户重新进入。",
+    "studio.err.gates":
+        "提交前请勾选全部 4 项承诺。",
+    "studio.err.input":
+        "部分字段无效。请检查长度、https:// 链接和分类。",
+    "studio.err.generic":
+        "出了点问题，请重试。",
+    "stq.invitesTitle":
+        "工作室邀请码",
+    "stq.notePlaceholder":
+        "备注（预计的工作室名称）",
+    "stq.makeInvite":
+        "生成邀请码",
+    "stq.codeOnce":
+        "此码只显示一次，请立即发给工作室：",
+    "stq.expires":
+        "到期",
+    "stq.expired":
+        "已过期",
+    "stq.used":
+        "已使用",
+    "stq.queueTitle":
+        "工作室提交的游戏",
+    "stq.waitingDays":
+        "已等待 {n} 个工作日",
+    "stq.resubmits":
+        "重新提交 {n} 次",
+    "stq.lastNote":
+        "上次说明",
+    "stq.notePlaceholderReview":
+        "给工作室的说明（要求修改或拒绝时必填）",
+    "stq.noteRequired":
+        "要求修改或拒绝时需填写给工作室的说明。",
+    "stq.action.take":
+        "开始审核",
+    "stq.action.changes":
+        "要求修改",
+    "stq.action.reject":
+        "拒绝",
+    "stq.action.approve":
+        "通过",
+    "footer.forStudios":
+        "游戏工作室专区",
 };
 
 const es: Catalogue = {
@@ -10440,6 +10926,168 @@ const es: Catalogue = {
         "No se pudo guardar",
     "cur.reasonRequired":
         "Hace falta un motivo para ocultar o retirar un juego",
+    "adm.tabStudio":
+        "Estudios",
+    "studio.title":
+        "Portal de estudios",
+    "studio.lead":
+        "Lleva los juegos HTML5 de tu estudio a Game9K. El equipo de Game9K revisa cada juego antes de que lo vean los jugadores.",
+    "studio.signIn":
+        "Inicia sesión para abrir un estudio o enviar un juego.",
+    "studio.ageOnly":
+        "El portal de estudios es para mayores de 18 años. Indica primero tu año de nacimiento.",
+    "studio.setBirthYear":
+        "Indicar año de nacimiento",
+    "studio.termsPending":
+        "Los términos para estudios esperan revisión legal. Mientras tanto, el portal solo se abre con código de invitación y Game9K aún no reparte ingresos.",
+    "studio.roleOwner":
+        "Propietario",
+    "studio.roleMember":
+        "Miembro",
+    "studio.suspended":
+        "Suspendido",
+    "studio.submitGame":
+        "Enviar un juego",
+    "studio.noGames":
+        "Este estudio aún no ha enviado juegos.",
+    "studio.waiting":
+        "{n} días hábiles de espera (máximo previsto {max})",
+    "studio.note":
+        "Nota de Game9K",
+    "studio.resubmit":
+        "Corregir y reenviar",
+    "studio.resubmitOnce":
+        "Reenviar (queda 1 intento)",
+    "studio.openTitle":
+        "Abrir un estudio",
+    "studio.openAnother":
+        "Abrir otro estudio",
+    "studio.openLead":
+        "Escribe el código de invitación de 8 caracteres que te envió Game9K. Cada código sirve una vez y caduca a los 30 días. Puedes pertenecer a 3 estudios como máximo.",
+    "studio.code":
+        "Código de invitación",
+    "studio.name":
+        "Nombre del estudio",
+    "studio.email":
+        "Correo de contacto",
+    "studio.open":
+        "Abrir estudio",
+    "studio.opened":
+        "Estudio abierto. Ya puedes enviar un juego.",
+    "studio.submitTitle":
+        "Enviar un juego",
+    "studio.resubmitTitle":
+        "Reenviar el juego",
+    "studio.lastChance":
+        "Es el único reenvío posible tras un rechazo. Corrige todos los puntos de la nota.",
+    "studio.f.title":
+        "Título del juego",
+    "studio.f.url":
+        "Enlace de juego",
+    "studio.f.urlHint":
+        "Empieza por https:// y debe abrirse dentro de un marco incrustado (sin bloquear iframes).",
+    "studio.f.category":
+        "Categoría",
+    "studio.f.age":
+        "Clasificación por edad",
+    "studio.f.skill":
+        "Habilidad principal",
+    "studio.f.orientation":
+        "Orientación de pantalla",
+    "studio.f.desc":
+        "Descripción breve (en vietnamita, 20–500 caracteres)",
+    "studio.f.sdk":
+        "El juego envía puntuaciones mediante el SDK de Game9K",
+    "studio.orient.PORTRAIT":
+        "Vertical",
+    "studio.orient.LANDSCAPE":
+        "Horizontal",
+    "studio.orient.BOTH":
+        "Ambas",
+    "studio.status.SUBMITTED":
+        "Enviado",
+    "studio.status.IN_QA":
+        "En revisión",
+    "studio.status.APPROVED":
+        "Aprobado",
+    "studio.status.CHANGES":
+        "Requiere cambios",
+    "studio.status.REJECTED":
+        "Rechazado",
+    "studio.gatesTitle":
+        "Los 4 compromisos del estudio",
+    "studio.gatesNote":
+        "El equipo de Game9K comprueba los 4 puntos en la revisión. Una declaración falsa supone el rechazo.",
+    "studio.gate.legal":
+        "Legal y contenido",
+    "studio.gate.legalText":
+        "sin apuestas, sin juegos de cartas, sin premios canjeables por dinero.",
+    "studio.gate.safety":
+        "Seguridad",
+    "studio.gate.safetyText":
+        "sin chat abierto con desconocidos; sin SDK de rastreo antes de que el jugador acepte.",
+    "studio.gate.fair":
+        "Juego limpio",
+    "studio.gate.fairText":
+        "sin anuncios antes de la primera partida ni a mitad de nivel; sin cajas de botín de pago.",
+    "studio.gate.tech":
+        "Técnico",
+    "studio.gate.techText":
+        "carga en 5 segundos en un Android de gama media con 4G; se puede jugar en el móvil.",
+    "studio.send":
+        "Enviar a revisión",
+    "studio.sendAgain":
+        "Reenviar a revisión",
+    "studio.err.code":
+        "El código no es válido, ya se usó o caducó.",
+    "studio.err.limit":
+        "Ya perteneces a 3 estudios, el máximo.",
+    "studio.err.locked":
+        "Este envío ya no se puede reenviar.",
+    "studio.err.missing":
+        "No se encontró el estudio o el envío. Vuelve a empezar desde el portal.",
+    "studio.err.gates":
+        "Marca los 4 compromisos antes de enviar.",
+    "studio.err.input":
+        "Hay campos no válidos. Revisa las longitudes, el enlace https:// y la categoría.",
+    "studio.err.generic":
+        "Algo salió mal. Inténtalo de nuevo.",
+    "stq.invitesTitle":
+        "Códigos de invitación",
+    "stq.notePlaceholder":
+        "Nota (nombre previsto del estudio)",
+    "stq.makeInvite":
+        "Crear código",
+    "stq.codeOnce":
+        "El código solo se muestra una vez; envíalo al estudio ahora:",
+    "stq.expires":
+        "caduca",
+    "stq.expired":
+        "Caducado",
+    "stq.used":
+        "Usado",
+    "stq.queueTitle":
+        "Juegos enviados por estudios",
+    "stq.waitingDays":
+        "{n} días hábiles de espera",
+    "stq.resubmits":
+        "reenviado {n} veces",
+    "stq.lastNote":
+        "Nota anterior",
+    "stq.notePlaceholderReview":
+        "Nota para el estudio (obligatoria para pedir cambios o rechazar)",
+    "stq.noteRequired":
+        "Pedir cambios o rechazar requiere una nota para el estudio.",
+    "stq.action.take":
+        "Tomar para revisión",
+    "stq.action.changes":
+        "Pedir cambios",
+    "stq.action.reject":
+        "Rechazar",
+    "stq.action.approve":
+        "Aprobar",
+    "footer.forStudios":
+        "Para estudios de juegos",
 };
 
 const hi: Catalogue = {
@@ -13035,6 +13683,168 @@ const hi: Catalogue = {
         "सेव नहीं हुआ",
     "cur.reasonRequired":
         "गेम छिपाने या हटाने के लिए कारण ज़रूरी है",
+    "adm.tabStudio":
+        "स्टूडियो",
+    "studio.title":
+        "स्टूडियो पोर्टल",
+    "studio.lead":
+        "अपने स्टूडियो के HTML5 गेम Game9K पर लाएँ। हर गेम खिलाड़ियों तक पहुँचने से पहले Game9K टीम जाँचती है।",
+    "studio.signIn":
+        "स्टूडियो खोलने या गेम भेजने के लिए साइन इन करें।",
+    "studio.ageOnly":
+        "स्टूडियो पोर्टल 18 वर्ष और उससे अधिक उम्र के लोगों के लिए है। पहले अपना जन्म वर्ष दर्ज करें।",
+    "studio.setBirthYear":
+        "जन्म वर्ष दर्ज करें",
+    "studio.termsPending":
+        "स्टूडियो शर्तें कानूनी समीक्षा की प्रतीक्षा में हैं। तब तक पोर्टल केवल आमंत्रण कोड से खुलता है, और Game9K अभी राजस्व साझा नहीं करता।",
+    "studio.roleOwner":
+        "मालिक",
+    "studio.roleMember":
+        "सदस्य",
+    "studio.suspended":
+        "निलंबित",
+    "studio.submitGame":
+        "गेम भेजें",
+    "studio.noGames":
+        "इस स्टूडियो ने अभी कोई गेम नहीं भेजा।",
+    "studio.waiting":
+        "{n} कार्यदिवस से प्रतीक्षा ({max} तक का लक्ष्य)",
+    "studio.note":
+        "Game9K की टिप्पणी",
+    "studio.resubmit":
+        "सुधारें और फिर भेजें",
+    "studio.resubmitOnce":
+        "फिर भेजें (1 मौका बाकी)",
+    "studio.openTitle":
+        "स्टूडियो खोलें",
+    "studio.openAnother":
+        "एक और स्टूडियो खोलें",
+    "studio.openLead":
+        "Game9K द्वारा भेजा गया 8 अक्षरों का आमंत्रण कोड दर्ज करें। हर कोड एक बार चलता है और 30 दिन में समाप्त होता है। आप अधिकतम 3 स्टूडियो में रह सकते हैं।",
+    "studio.code":
+        "आमंत्रण कोड",
+    "studio.name":
+        "स्टूडियो का नाम",
+    "studio.email":
+        "संपर्क ईमेल",
+    "studio.open":
+        "स्टूडियो खोलें",
+    "studio.opened":
+        "स्टूडियो खुल गया। अब आप गेम भेज सकते हैं।",
+    "studio.submitTitle":
+        "गेम भेजें",
+    "studio.resubmitTitle":
+        "गेम फिर भेजें",
+    "studio.lastChance":
+        "अस्वीकृति के बाद यह एकमात्र दोबारा भेजने का मौका है। टिप्पणी के सभी बिंदु ठीक करें।",
+    "studio.f.title":
+        "गेम का नाम",
+    "studio.f.url":
+        "खेलने का लिंक",
+    "studio.f.urlHint":
+        "https:// से शुरू हो और एम्बेड में खुले (iframe ब्लॉक न हो)।",
+    "studio.f.category":
+        "श्रेणी",
+    "studio.f.age":
+        "आयु रेटिंग",
+    "studio.f.skill":
+        "मुख्य कौशल",
+    "studio.f.orientation":
+        "स्क्रीन दिशा",
+    "studio.f.desc":
+        "संक्षिप्त विवरण (वियतनामी, 20–500 अक्षर)",
+    "studio.f.sdk":
+        "गेम Game9K SDK से स्कोर भेजता है",
+    "studio.orient.PORTRAIT":
+        "पोर्ट्रेट",
+    "studio.orient.LANDSCAPE":
+        "लैंडस्केप",
+    "studio.orient.BOTH":
+        "दोनों",
+    "studio.status.SUBMITTED":
+        "भेजा गया",
+    "studio.status.IN_QA":
+        "समीक्षा में",
+    "studio.status.APPROVED":
+        "स्वीकृत",
+    "studio.status.CHANGES":
+        "बदलाव ज़रूरी",
+    "studio.status.REJECTED":
+        "अस्वीकृत",
+    "studio.gatesTitle":
+        "स्टूडियो की 4 प्रतिबद्धताएँ",
+    "studio.gatesNote":
+        "समीक्षा में Game9K टीम चारों बिंदु जाँचती है। गलत घोषणा पर गेम अस्वीकार होगा।",
+    "studio.gate.legal":
+        "कानूनी और सामग्री",
+    "studio.gate.legalText":
+        "कोई जुआ नहीं, कोई ताश का खेल नहीं, पैसे में बदलने वाले इनाम नहीं।",
+    "studio.gate.safety":
+        "सुरक्षा",
+    "studio.gate.safetyText":
+        "अजनबियों से खुली चैट नहीं; खिलाड़ी की सहमति से पहले ट्रैकिंग SDK नहीं।",
+    "studio.gate.fair":
+        "निष्पक्षता",
+    "studio.gate.fairText":
+        "पहली बार खेलने से पहले विज्ञापन नहीं, लेवल के बीच विज्ञापन नहीं; पैसे वाले लूट बॉक्स नहीं।",
+    "studio.gate.tech":
+        "तकनीकी",
+    "studio.gate.techText":
+        "मिड-रेंज Android फ़ोन पर 4G में 5 सेकंड में लोड; फ़ोन पर खेलने योग्य।",
+    "studio.send":
+        "समीक्षा के लिए भेजें",
+    "studio.sendAgain":
+        "फिर से समीक्षा के लिए भेजें",
+    "studio.err.code":
+        "आमंत्रण कोड गलत है, उपयोग हो चुका है या समाप्त हो गया है।",
+    "studio.err.limit":
+        "आप पहले से 3 स्टूडियो में हैं, जो अधिकतम है।",
+    "studio.err.locked":
+        "यह सबमिशन अब दोबारा नहीं भेजा जा सकता।",
+    "studio.err.missing":
+        "स्टूडियो या सबमिशन नहीं मिला। स्टूडियो पोर्टल से फिर शुरू करें।",
+    "studio.err.gates":
+        "भेजने से पहले चारों प्रतिबद्धताएँ चुनें।",
+    "studio.err.input":
+        "कुछ फ़ील्ड सही नहीं हैं। लंबाई, https:// लिंक और श्रेणी जाँचें।",
+    "studio.err.generic":
+        "कुछ गलत हो गया। फिर से कोशिश करें।",
+    "stq.invitesTitle":
+        "स्टूडियो आमंत्रण कोड",
+    "stq.notePlaceholder":
+        "टिप्पणी (संभावित स्टूडियो नाम)",
+    "stq.makeInvite":
+        "आमंत्रण कोड बनाएँ",
+    "stq.codeOnce":
+        "यह कोड केवल एक बार दिखेगा, अभी स्टूडियो को भेजें:",
+    "stq.expires":
+        "समाप्ति",
+    "stq.expired":
+        "समाप्त",
+    "stq.used":
+        "उपयोग हुआ",
+    "stq.queueTitle":
+        "स्टूडियो द्वारा भेजे गए गेम",
+    "stq.waitingDays":
+        "{n} कार्यदिवस से प्रतीक्षा",
+    "stq.resubmits":
+        "{n} बार फिर भेजा",
+    "stq.lastNote":
+        "पिछली टिप्पणी",
+    "stq.notePlaceholderReview":
+        "स्टूडियो के लिए टिप्पणी (बदलाव माँगने या अस्वीकार करने पर ज़रूरी)",
+    "stq.noteRequired":
+        "बदलाव माँगने या अस्वीकार करने के लिए स्टूडियो को टिप्पणी ज़रूरी है।",
+    "stq.action.take":
+        "समीक्षा शुरू करें",
+    "stq.action.changes":
+        "बदलाव माँगें",
+    "stq.action.reject":
+        "अस्वीकार करें",
+    "stq.action.approve":
+        "स्वीकृत करें",
+    "footer.forStudios":
+        "गेम स्टूडियो के लिए",
 };
 
 const ar: Catalogue = {
@@ -15630,6 +16440,168 @@ const ar: Catalogue = {
         "تعذّر الحفظ",
     "cur.reasonRequired":
         "يلزم ذكر سبب لإخفاء لعبة أو إزالتها",
+    "adm.tabStudio":
+        "الاستوديوهات",
+    "studio.title":
+        "بوابة الاستوديوهات",
+    "studio.lead":
+        "انشر ألعاب HTML5 الخاصة باستوديوك على Game9K. يراجع فريق Game9K كل لعبة قبل أن يراها اللاعبون.",
+    "studio.signIn":
+        "سجّل الدخول لفتح استوديو أو إرسال لعبة.",
+    "studio.ageOnly":
+        "بوابة الاستوديوهات لمن هم في سن 18 عامًا فأكثر. يُرجى إدخال سنة ميلادك أولًا.",
+    "studio.setBirthYear":
+        "أدخل سنة الميلاد",
+    "studio.termsPending":
+        "شروط الاستوديوهات بانتظار المراجعة القانونية. حتى ذلك الحين تُفتح البوابة برمز دعوة فقط، ولا يتقاسم Game9K الإيرادات بعد.",
+    "studio.roleOwner":
+        "المالك",
+    "studio.roleMember":
+        "عضو",
+    "studio.suspended":
+        "موقوف",
+    "studio.submitGame":
+        "أرسل لعبة",
+    "studio.noGames":
+        "لم يرسل هذا الاستوديو أي لعبة بعد.",
+    "studio.waiting":
+        "قيد الانتظار منذ {n} أيام عمل (الحد المستهدف {max})",
+    "studio.note":
+        "ملاحظة من Game9K",
+    "studio.resubmit":
+        "عدّل وأعد الإرسال",
+    "studio.resubmitOnce":
+        "أعد الإرسال (تبقّت محاولة واحدة)",
+    "studio.openTitle":
+        "افتح استوديو",
+    "studio.openAnother":
+        "افتح استوديو آخر",
+    "studio.openLead":
+        "أدخل رمز الدعوة المكوّن من 8 أحرف الذي أرسله لك Game9K. يعمل كل رمز مرة واحدة وينتهي بعد 30 يومًا. يمكنك الانتماء إلى 3 استوديوهات كحد أقصى.",
+    "studio.code":
+        "رمز الدعوة",
+    "studio.name":
+        "اسم الاستوديو",
+    "studio.email":
+        "البريد الإلكتروني للتواصل",
+    "studio.open":
+        "افتح الاستوديو",
+    "studio.opened":
+        "تم فتح الاستوديو. يمكنك إرسال لعبة الآن.",
+    "studio.submitTitle":
+        "إرسال لعبة",
+    "studio.resubmitTitle":
+        "إعادة إرسال اللعبة",
+    "studio.lastChance":
+        "هذه إعادة الإرسال الوحيدة بعد الرفض. يُرجى إصلاح كل نقطة في الملاحظة.",
+    "studio.f.title":
+        "اسم اللعبة",
+    "studio.f.url":
+        "رابط اللعب",
+    "studio.f.urlHint":
+        "يبدأ بـ https:// ويجب أن يعمل داخل إطار مضمّن (دون حظر iframe).",
+    "studio.f.category":
+        "الفئة",
+    "studio.f.age":
+        "التصنيف العمري",
+    "studio.f.skill":
+        "المهارة الرئيسية",
+    "studio.f.orientation":
+        "اتجاه الشاشة",
+    "studio.f.desc":
+        "وصف قصير (بالفيتنامية، 20–500 حرف)",
+    "studio.f.sdk":
+        "ترسل اللعبة النتائج عبر SDK الخاص بـ Game9K",
+    "studio.orient.PORTRAIT":
+        "عمودي",
+    "studio.orient.LANDSCAPE":
+        "أفقي",
+    "studio.orient.BOTH":
+        "كلاهما",
+    "studio.status.SUBMITTED":
+        "مُرسَل",
+    "studio.status.IN_QA":
+        "قيد المراجعة",
+    "studio.status.APPROVED":
+        "مقبول",
+    "studio.status.CHANGES":
+        "يلزم تعديل",
+    "studio.status.REJECTED":
+        "مرفوض",
+    "studio.gatesTitle":
+        "التزامات الاستوديو الأربعة",
+    "studio.gatesNote":
+        "يتحقق فريق Game9K من النقاط الأربع أثناء المراجعة. أي تصريح غير صحيح يؤدي إلى رفض اللعبة.",
+    "studio.gate.legal":
+        "القانون والمحتوى",
+    "studio.gate.legalText":
+        "لا قمار، ولا ألعاب ورق، ولا جوائز تتحول إلى مال.",
+    "studio.gate.safety":
+        "الأمان",
+    "studio.gate.safetyText":
+        "لا دردشة مفتوحة مع الغرباء؛ ولا SDK للتتبع قبل موافقة اللاعب.",
+    "studio.gate.fair":
+        "اللعب النظيف",
+    "studio.gate.fairText":
+        "لا إعلان قبل أول لعب ولا إعلانات وسط المرحلة؛ ولا صناديق غنائم مدفوعة.",
+    "studio.gate.tech":
+        "التقنية",
+    "studio.gate.techText":
+        "يكتمل التحميل خلال 5 ثوانٍ على هاتف Android متوسط عبر 4G؛ ويمكن لعبها على الهاتف.",
+    "studio.send":
+        "أرسل للمراجعة",
+    "studio.sendAgain":
+        "أعد الإرسال للمراجعة",
+    "studio.err.code":
+        "رمز الدعوة غير صحيح أو مستخدم أو منتهٍ.",
+    "studio.err.limit":
+        "أنت عضو في 3 استوديوهات بالفعل، وهو الحد الأقصى.",
+    "studio.err.locked":
+        "لم يعد بالإمكان إعادة إرسال هذا الطلب.",
+    "studio.err.missing":
+        "لم يُعثر على الاستوديو أو الطلب. ابدأ من جديد من بوابة الاستوديوهات.",
+    "studio.err.gates":
+        "حدّد الالتزامات الأربعة قبل الإرسال.",
+    "studio.err.input":
+        "بعض الحقول غير صالحة. تحقّق من الأطوال ورابط https:// والفئة.",
+    "studio.err.generic":
+        "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "stq.invitesTitle":
+        "رموز دعوة الاستوديوهات",
+    "stq.notePlaceholder":
+        "ملاحظة (اسم الاستوديو المتوقع)",
+    "stq.makeInvite":
+        "أنشئ رمز دعوة",
+    "stq.codeOnce":
+        "يظهر الرمز مرة واحدة فقط، أرسله إلى الاستوديو الآن:",
+    "stq.expires":
+        "ينتهي",
+    "stq.expired":
+        "منتهٍ",
+    "stq.used":
+        "مستخدَم",
+    "stq.queueTitle":
+        "ألعاب أرسلتها الاستوديوهات",
+    "stq.waitingDays":
+        "قيد الانتظار منذ {n} أيام عمل",
+    "stq.resubmits":
+        "أُعيد إرساله {n} مرة",
+    "stq.lastNote":
+        "الملاحظة السابقة",
+    "stq.notePlaceholderReview":
+        "ملاحظة للاستوديو (مطلوبة عند طلب تعديل أو الرفض)",
+    "stq.noteRequired":
+        "طلب التعديل أو الرفض يتطلب ملاحظة للاستوديو.",
+    "stq.action.take":
+        "ابدأ المراجعة",
+    "stq.action.changes":
+        "اطلب تعديلًا",
+    "stq.action.reject":
+        "ارفض",
+    "stq.action.approve":
+        "وافق",
+    "footer.forStudios":
+        "لاستوديوهات الألعاب",
 };
 
 const fr: Catalogue = {
@@ -18225,6 +19197,168 @@ const fr: Catalogue = {
         "Échec de l'enregistrement",
     "cur.reasonRequired":
         "Un motif est requis pour masquer ou retirer un jeu",
+    "adm.tabStudio":
+        "Studios",
+    "studio.title":
+        "Portail studios",
+    "studio.lead":
+        "Publie les jeux HTML5 de ton studio sur Game9K. L’équipe Game9K vérifie chaque jeu avant que les joueurs le voient.",
+    "studio.signIn":
+        "Connecte-toi pour ouvrir un studio ou envoyer un jeu.",
+    "studio.ageOnly":
+        "Le portail studios est réservé aux 18 ans et plus. Indique d’abord ton année de naissance.",
+    "studio.setBirthYear":
+        "Indiquer l’année de naissance",
+    "studio.termsPending":
+        "Les conditions studios attendent une relecture juridique. D’ici là, le portail s’ouvre uniquement sur code d’invitation et Game9K ne partage pas encore de revenus.",
+    "studio.roleOwner":
+        "Propriétaire",
+    "studio.roleMember":
+        "Membre",
+    "studio.suspended":
+        "Suspendu",
+    "studio.submitGame":
+        "Envoyer un jeu",
+    "studio.noGames":
+        "Ce studio n’a encore envoyé aucun jeu.",
+    "studio.waiting":
+        "En attente depuis {n} jours ouvrés (objectif {max} au plus)",
+    "studio.note":
+        "Note de Game9K",
+    "studio.resubmit":
+        "Corriger et renvoyer",
+    "studio.resubmitOnce":
+        "Renvoyer (1 essai restant)",
+    "studio.openTitle":
+        "Ouvrir un studio",
+    "studio.openAnother":
+        "Ouvrir un autre studio",
+    "studio.openLead":
+        "Saisis le code d’invitation de 8 caractères envoyé par Game9K. Chaque code sert une fois et expire après 30 jours. Tu peux appartenir à 3 studios au maximum.",
+    "studio.code":
+        "Code d’invitation",
+    "studio.name":
+        "Nom du studio",
+    "studio.email":
+        "E-mail de contact",
+    "studio.open":
+        "Ouvrir le studio",
+    "studio.opened":
+        "Studio ouvert. Tu peux envoyer un jeu dès maintenant.",
+    "studio.submitTitle":
+        "Envoyer un jeu",
+    "studio.resubmitTitle":
+        "Renvoyer le jeu",
+    "studio.lastChance":
+        "C’est le seul renvoi possible après un refus. Corrige chaque point de la note.",
+    "studio.f.title":
+        "Titre du jeu",
+    "studio.f.url":
+        "Lien de jeu",
+    "studio.f.urlHint":
+        "Commence par https:// et doit s’ouvrir dans un cadre intégré (iframes non bloquées).",
+    "studio.f.category":
+        "Catégorie",
+    "studio.f.age":
+        "Classification d’âge",
+    "studio.f.skill":
+        "Compétence principale",
+    "studio.f.orientation":
+        "Orientation de l’écran",
+    "studio.f.desc":
+        "Description courte (en vietnamien, 20–500 caractères)",
+    "studio.f.sdk":
+        "Le jeu envoie les scores via le SDK Game9K",
+    "studio.orient.PORTRAIT":
+        "Portrait",
+    "studio.orient.LANDSCAPE":
+        "Paysage",
+    "studio.orient.BOTH":
+        "Les deux",
+    "studio.status.SUBMITTED":
+        "Envoyé",
+    "studio.status.IN_QA":
+        "En vérification",
+    "studio.status.APPROVED":
+        "Approuvé",
+    "studio.status.CHANGES":
+        "Modifications demandées",
+    "studio.status.REJECTED":
+        "Refusé",
+    "studio.gatesTitle":
+        "Les 4 engagements du studio",
+    "studio.gatesNote":
+        "L’équipe Game9K vérifie les 4 points lors de la revue. Une fausse déclaration entraîne le refus.",
+    "studio.gate.legal":
+        "Légal et contenu",
+    "studio.gate.legalText":
+        "pas de jeux d’argent, pas de jeux de cartes, pas de lots convertibles en argent.",
+    "studio.gate.safety":
+        "Sécurité",
+    "studio.gate.safetyText":
+        "pas de chat ouvert avec des inconnus ; pas de SDK de pistage avant l’accord du joueur.",
+    "studio.gate.fair":
+        "Équité",
+    "studio.gate.fairText":
+        "pas de pub avant la première partie ni en plein niveau ; pas de loot box payante.",
+    "studio.gate.tech":
+        "Technique",
+    "studio.gate.techText":
+        "se charge en 5 secondes sur un Android milieu de gamme en 4G ; jouable sur téléphone.",
+    "studio.send":
+        "Envoyer pour vérification",
+    "studio.sendAgain":
+        "Renvoyer pour vérification",
+    "studio.err.code":
+        "Le code est incorrect, déjà utilisé ou expiré.",
+    "studio.err.limit":
+        "Tu fais déjà partie de 3 studios, le maximum.",
+    "studio.err.locked":
+        "Cet envoi ne peut plus être renvoyé.",
+    "studio.err.missing":
+        "Studio ou envoi introuvable. Recommence depuis le portail studios.",
+    "studio.err.gates":
+        "Coche les 4 engagements avant d’envoyer.",
+    "studio.err.input":
+        "Certains champs ne sont pas valides. Vérifie les longueurs, le lien https:// et la catégorie.",
+    "studio.err.generic":
+        "Une erreur est survenue. Réessaie.",
+    "stq.invitesTitle":
+        "Codes d’invitation studios",
+    "stq.notePlaceholder":
+        "Note (nom prévu du studio)",
+    "stq.makeInvite":
+        "Créer un code",
+    "stq.codeOnce":
+        "Ce code ne s’affiche qu’une fois, envoie-le au studio maintenant :",
+    "stq.expires":
+        "expire le",
+    "stq.expired":
+        "Expiré",
+    "stq.used":
+        "Utilisé",
+    "stq.queueTitle":
+        "Jeux envoyés par les studios",
+    "stq.waitingDays":
+        "en attente depuis {n} jours ouvrés",
+    "stq.resubmits":
+        "renvoyé {n} fois",
+    "stq.lastNote":
+        "Note précédente",
+    "stq.notePlaceholderReview":
+        "Note pour le studio (obligatoire pour demander des modifications ou refuser)",
+    "stq.noteRequired":
+        "Demander des modifications ou refuser nécessite une note pour le studio.",
+    "stq.action.take":
+        "Prendre en charge",
+    "stq.action.changes":
+        "Demander des modifications",
+    "stq.action.reject":
+        "Refuser",
+    "stq.action.approve":
+        "Approuver",
+    "footer.forStudios":
+        "Pour les studios de jeux",
 };
 
 const pt: Catalogue = {
@@ -20820,6 +21954,168 @@ const pt: Catalogue = {
         "Não foi possível salvar",
     "cur.reasonRequired":
         "É preciso um motivo para ocultar ou remover um jogo",
+    "adm.tabStudio":
+        "Estúdios",
+    "studio.title":
+        "Portal de estúdios",
+    "studio.lead":
+        "Leve os jogos HTML5 do seu estúdio para o Game9K. A equipe do Game9K verifica cada jogo antes que os jogadores o vejam.",
+    "studio.signIn":
+        "Entre para abrir um estúdio ou enviar um jogo.",
+    "studio.ageOnly":
+        "O portal de estúdios é para maiores de 18 anos. Informe primeiro seu ano de nascimento.",
+    "studio.setBirthYear":
+        "Informar ano de nascimento",
+    "studio.termsPending":
+        "Os termos para estúdios aguardam revisão jurídica. Até lá, o portal abre só com código de convite e o Game9K ainda não divide receita.",
+    "studio.roleOwner":
+        "Proprietário",
+    "studio.roleMember":
+        "Membro",
+    "studio.suspended":
+        "Suspenso",
+    "studio.submitGame":
+        "Enviar um jogo",
+    "studio.noGames":
+        "Este estúdio ainda não enviou jogos.",
+    "studio.waiting":
+        "Aguardando há {n} dias úteis (meta de até {max})",
+    "studio.note":
+        "Nota do Game9K",
+    "studio.resubmit":
+        "Corrigir e reenviar",
+    "studio.resubmitOnce":
+        "Reenviar (resta 1 tentativa)",
+    "studio.openTitle":
+        "Abrir um estúdio",
+    "studio.openAnother":
+        "Abrir outro estúdio",
+    "studio.openLead":
+        "Digite o código de convite de 8 caracteres que o Game9K enviou. Cada código vale uma vez e expira em 30 dias. Você pode participar de até 3 estúdios.",
+    "studio.code":
+        "Código de convite",
+    "studio.name":
+        "Nome do estúdio",
+    "studio.email":
+        "E-mail de contato",
+    "studio.open":
+        "Abrir estúdio",
+    "studio.opened":
+        "Estúdio aberto. Você já pode enviar um jogo.",
+    "studio.submitTitle":
+        "Enviar um jogo",
+    "studio.resubmitTitle":
+        "Reenviar o jogo",
+    "studio.lastChance":
+        "Este é o único reenvio após uma recusa. Corrija todos os pontos da nota.",
+    "studio.f.title":
+        "Título do jogo",
+    "studio.f.url":
+        "Link para jogar",
+    "studio.f.urlHint":
+        "Começa com https:// e deve abrir dentro de um embed (sem bloquear iframes).",
+    "studio.f.category":
+        "Categoria",
+    "studio.f.age":
+        "Classificação etária",
+    "studio.f.skill":
+        "Habilidade principal",
+    "studio.f.orientation":
+        "Orientação da tela",
+    "studio.f.desc":
+        "Descrição curta (em vietnamita, 20–500 caracteres)",
+    "studio.f.sdk":
+        "O jogo envia pontuações pelo SDK do Game9K",
+    "studio.orient.PORTRAIT":
+        "Retrato",
+    "studio.orient.LANDSCAPE":
+        "Paisagem",
+    "studio.orient.BOTH":
+        "Ambas",
+    "studio.status.SUBMITTED":
+        "Enviado",
+    "studio.status.IN_QA":
+        "Em análise",
+    "studio.status.APPROVED":
+        "Aprovado",
+    "studio.status.CHANGES":
+        "Precisa de ajustes",
+    "studio.status.REJECTED":
+        "Recusado",
+    "studio.gatesTitle":
+        "Os 4 compromissos do estúdio",
+    "studio.gatesNote":
+        "A equipe do Game9K verifica os 4 pontos na análise. Uma declaração falsa leva à recusa.",
+    "studio.gate.legal":
+        "Legal e conteúdo",
+    "studio.gate.legalText":
+        "sem apostas, sem jogos de cartas, sem prêmios conversíveis em dinheiro.",
+    "studio.gate.safety":
+        "Segurança",
+    "studio.gate.safetyText":
+        "sem chat aberto com estranhos; sem SDK de rastreamento antes do consentimento do jogador.",
+    "studio.gate.fair":
+        "Jogo justo",
+    "studio.gate.fairText":
+        "sem anúncio antes da primeira partida nem no meio da fase; sem loot box paga.",
+    "studio.gate.tech":
+        "Técnico",
+    "studio.gate.techText":
+        "carrega em 5 segundos num Android intermediário com 4G; jogável no celular.",
+    "studio.send":
+        "Enviar para análise",
+    "studio.sendAgain":
+        "Reenviar para análise",
+    "studio.err.code":
+        "O código está errado, já foi usado ou expirou.",
+    "studio.err.limit":
+        "Você já participa de 3 estúdios, o máximo.",
+    "studio.err.locked":
+        "Este envio não pode mais ser reenviado.",
+    "studio.err.missing":
+        "Estúdio ou envio não encontrado. Recomece pelo portal de estúdios.",
+    "studio.err.gates":
+        "Marque os 4 compromissos antes de enviar.",
+    "studio.err.input":
+        "Alguns campos são inválidos. Confira os tamanhos, o link https:// e a categoria.",
+    "studio.err.generic":
+        "Algo deu errado. Tente novamente.",
+    "stq.invitesTitle":
+        "Códigos de convite",
+    "stq.notePlaceholder":
+        "Nota (nome previsto do estúdio)",
+    "stq.makeInvite":
+        "Criar código",
+    "stq.codeOnce":
+        "O código aparece só uma vez; envie ao estúdio agora:",
+    "stq.expires":
+        "expira",
+    "stq.expired":
+        "Expirado",
+    "stq.used":
+        "Usado",
+    "stq.queueTitle":
+        "Jogos enviados por estúdios",
+    "stq.waitingDays":
+        "aguardando {n} dias úteis",
+    "stq.resubmits":
+        "reenviado {n} vezes",
+    "stq.lastNote":
+        "Nota anterior",
+    "stq.notePlaceholderReview":
+        "Nota para o estúdio (obrigatória para pedir ajustes ou recusar)",
+    "stq.noteRequired":
+        "Pedir ajustes ou recusar exige uma nota para o estúdio.",
+    "stq.action.take":
+        "Assumir análise",
+    "stq.action.changes":
+        "Pedir ajustes",
+    "stq.action.reject":
+        "Recusar",
+    "stq.action.approve":
+        "Aprovar",
+    "footer.forStudios":
+        "Para estúdios de jogos",
 };
 
 const ru: Catalogue = {
@@ -23415,6 +24711,168 @@ const ru: Catalogue = {
         "Не удалось сохранить",
     "cur.reasonRequired":
         "Чтобы скрыть или удалить игру, укажите причину",
+    "adm.tabStudio":
+        "Студии",
+    "studio.title":
+        "Портал студий",
+    "studio.lead":
+        "Размещайте HTML5-игры вашей студии на Game9K. Команда Game9K проверяет каждую игру до того, как её увидят игроки.",
+    "studio.signIn":
+        "Войдите, чтобы открыть студию или отправить игру.",
+    "studio.ageOnly":
+        "Портал студий доступен с 18 лет. Сначала укажите год рождения.",
+    "studio.setBirthYear":
+        "Указать год рождения",
+    "studio.termsPending":
+        "Условия для студий ждут проверки юристом. До этого портал открывается только по коду-приглашению, и Game9K пока не делится доходом.",
+    "studio.roleOwner":
+        "Владелец",
+    "studio.roleMember":
+        "Участник",
+    "studio.suspended":
+        "Приостановлена",
+    "studio.submitGame":
+        "Отправить игру",
+    "studio.noGames":
+        "Студия ещё не отправила ни одной игры.",
+    "studio.waiting":
+        "Ожидание {n} раб. дн. (цель — не более {max})",
+    "studio.note":
+        "Комментарий Game9K",
+    "studio.resubmit":
+        "Исправить и отправить снова",
+    "studio.resubmitOnce":
+        "Отправить снова (осталась 1 попытка)",
+    "studio.openTitle":
+        "Открыть студию",
+    "studio.openAnother":
+        "Открыть ещё одну студию",
+    "studio.openLead":
+        "Введите 8-значный код-приглашение от Game9K. Код действует один раз и истекает через 30 дней. Можно состоять максимум в 3 студиях.",
+    "studio.code":
+        "Код-приглашение",
+    "studio.name":
+        "Название студии",
+    "studio.email":
+        "Контактный e-mail",
+    "studio.open":
+        "Открыть студию",
+    "studio.opened":
+        "Студия открыта. Теперь можно отправить игру.",
+    "studio.submitTitle":
+        "Отправить игру",
+    "studio.resubmitTitle":
+        "Повторная отправка игры",
+    "studio.lastChance":
+        "Это единственная повторная отправка после отказа. Исправьте все пункты из комментария.",
+    "studio.f.title":
+        "Название игры",
+    "studio.f.url":
+        "Ссылка на игру",
+    "studio.f.urlHint":
+        "Начинается с https:// и должна открываться во встроенном фрейме (iframe не блокируется).",
+    "studio.f.category":
+        "Категория",
+    "studio.f.age":
+        "Возрастной рейтинг",
+    "studio.f.skill":
+        "Основной навык",
+    "studio.f.orientation":
+        "Ориентация экрана",
+    "studio.f.desc":
+        "Краткое описание (на вьетнамском, 20–500 символов)",
+    "studio.f.sdk":
+        "Игра передаёт очки через SDK Game9K",
+    "studio.orient.PORTRAIT":
+        "Портретная",
+    "studio.orient.LANDSCAPE":
+        "Альбомная",
+    "studio.orient.BOTH":
+        "Обе",
+    "studio.status.SUBMITTED":
+        "Отправлено",
+    "studio.status.IN_QA":
+        "На проверке",
+    "studio.status.APPROVED":
+        "Одобрено",
+    "studio.status.CHANGES":
+        "Нужны правки",
+    "studio.status.REJECTED":
+        "Отклонено",
+    "studio.gatesTitle":
+        "4 обязательства студии",
+    "studio.gatesNote":
+        "Команда Game9K проверяет все 4 пункта. Ложное заявление — отказ.",
+    "studio.gate.legal":
+        "Право и контент",
+    "studio.gate.legalText":
+        "без азартных игр, без карточных игр, без призов, обмениваемых на деньги.",
+    "studio.gate.safety":
+        "Безопасность",
+    "studio.gate.safetyText":
+        "никакого открытого чата с незнакомцами; никаких SDK слежения без согласия игрока.",
+    "studio.gate.fair":
+        "Честность",
+    "studio.gate.fairText":
+        "без рекламы до первой игры и посреди уровня; без платных лутбоксов.",
+    "studio.gate.tech":
+        "Техника",
+    "studio.gate.techText":
+        "загружается за 5 секунд на Android среднего класса по 4G; играбельна на телефоне.",
+    "studio.send":
+        "Отправить на проверку",
+    "studio.sendAgain":
+        "Отправить на проверку снова",
+    "studio.err.code":
+        "Код неверный, уже использован или истёк.",
+    "studio.err.limit":
+        "Вы уже состоите в 3 студиях — это максимум.",
+    "studio.err.locked":
+        "Эту заявку больше нельзя отправить повторно.",
+    "studio.err.missing":
+        "Студия или заявка не найдены. Начните заново с портала студий.",
+    "studio.err.gates":
+        "Отметьте все 4 обязательства перед отправкой.",
+    "studio.err.input":
+        "Некоторые поля заполнены неверно. Проверьте длину, ссылку https:// и категорию.",
+    "studio.err.generic":
+        "Что-то пошло не так. Попробуйте ещё раз.",
+    "stq.invitesTitle":
+        "Коды-приглашения студий",
+    "stq.notePlaceholder":
+        "Заметка (ожидаемое название студии)",
+    "stq.makeInvite":
+        "Создать код",
+    "stq.codeOnce":
+        "Код показывается один раз — отправьте его студии сейчас:",
+    "stq.expires":
+        "истекает",
+    "stq.expired":
+        "Истёк",
+    "stq.used":
+        "Использован",
+    "stq.queueTitle":
+        "Игры от студий",
+    "stq.waitingDays":
+        "ждёт {n} раб. дн.",
+    "stq.resubmits":
+        "повторно {n} раз",
+    "stq.lastNote":
+        "Прошлый комментарий",
+    "stq.notePlaceholderReview":
+        "Комментарий для студии (обязателен при запросе правок или отказе)",
+    "stq.noteRequired":
+        "Для запроса правок или отказа нужен комментарий для студии.",
+    "stq.action.take":
+        "Взять на проверку",
+    "stq.action.changes":
+        "Запросить правки",
+    "stq.action.reject":
+        "Отклонить",
+    "stq.action.approve":
+        "Одобрить",
+    "footer.forStudios":
+        "Для игровых студий",
 };
 
 const ja: Catalogue = {
@@ -26010,6 +27468,168 @@ const ja: Catalogue = {
         "保存できませんでした",
     "cur.reasonRequired":
         "非表示・削除には理由が必要です",
+    "adm.tabStudio":
+        "スタジオ",
+    "studio.title":
+        "スタジオポータル",
+    "studio.lead":
+        "あなたのスタジオの HTML5 ゲームを Game9K に。プレイヤーに公開する前に Game9K チームが全ゲームを確認します。",
+    "studio.signIn":
+        "スタジオの開設やゲームの提出にはログインが必要です。",
+    "studio.ageOnly":
+        "スタジオポータルは 18 歳以上が対象です。先に生まれた年を入力してください。",
+    "studio.setBirthYear":
+        "生まれた年を入力",
+    "studio.termsPending":
+        "スタジオ規約は弁護士の確認待ちです。それまでポータルは招待コードでのみ利用でき、Game9K はまだ収益を分配しません。",
+    "studio.roleOwner":
+        "オーナー",
+    "studio.roleMember":
+        "メンバー",
+    "studio.suspended":
+        "停止中",
+    "studio.submitGame":
+        "ゲームを提出",
+    "studio.noGames":
+        "このスタジオはまだゲームを提出していません。",
+    "studio.waiting":
+        "{n} 営業日待機中（目標は最大 {max} 日）",
+    "studio.note":
+        "Game9K からのメモ",
+    "studio.resubmit":
+        "修正して再提出",
+    "studio.resubmitOnce":
+        "再提出（残り 1 回）",
+    "studio.openTitle":
+        "スタジオを開設",
+    "studio.openAnother":
+        "別のスタジオを開設",
+    "studio.openLead":
+        "Game9K から届いた 8 文字の招待コードを入力してください。コードは 1 回限りで、30 日後に失効します。所属できるスタジオは最大 3 つです。",
+    "studio.code":
+        "招待コード",
+    "studio.name":
+        "スタジオ名",
+    "studio.email":
+        "連絡先メール",
+    "studio.open":
+        "開設する",
+    "studio.opened":
+        "スタジオを開設しました。ゲームを提出できます。",
+    "studio.submitTitle":
+        "ゲームを提出",
+    "studio.resubmitTitle":
+        "ゲームを再提出",
+    "studio.lastChance":
+        "却下後の再提出はこの 1 回だけです。メモの指摘をすべて直してください。",
+    "studio.f.title":
+        "ゲーム名",
+    "studio.f.url":
+        "プレイ用リンク",
+    "studio.f.urlHint":
+        "https:// で始まり、埋め込み枠（iframe）内で開けること。",
+    "studio.f.category":
+        "カテゴリ",
+    "studio.f.age":
+        "対象年齢",
+    "studio.f.skill":
+        "主なスキル",
+    "studio.f.orientation":
+        "画面の向き",
+    "studio.f.desc":
+        "短い説明（ベトナム語、20〜500 文字）",
+    "studio.f.sdk":
+        "ゲームは Game9K SDK でスコアを送信する",
+    "studio.orient.PORTRAIT":
+        "縦",
+    "studio.orient.LANDSCAPE":
+        "横",
+    "studio.orient.BOTH":
+        "両方",
+    "studio.status.SUBMITTED":
+        "提出済み",
+    "studio.status.IN_QA":
+        "審査中",
+    "studio.status.APPROVED":
+        "承認",
+    "studio.status.CHANGES":
+        "要修正",
+    "studio.status.REJECTED":
+        "却下",
+    "studio.gatesTitle":
+        "スタジオの 4 つの約束",
+    "studio.gatesNote":
+        "審査で Game9K チームが 4 点すべてを確認します。虚偽の申告は却下されます。",
+    "studio.gate.legal":
+        "法令と内容",
+    "studio.gate.legalText":
+        "ギャンブルなし、カードゲームなし、換金できる賞品なし。",
+    "studio.gate.safety":
+        "安全",
+    "studio.gate.safetyText":
+        "知らない人とのオープンチャットなし。同意前の追跡 SDK なし。",
+    "studio.gate.fair":
+        "公正",
+    "studio.gate.fairText":
+        "初回プレイ前とステージ途中の広告なし。有料ガチャなし。",
+    "studio.gate.tech":
+        "技術",
+    "studio.gate.techText":
+        "中価格帯の Android で 4G 回線でも 5 秒以内に読み込み完了。スマホで遊べる。",
+    "studio.send":
+        "審査に提出",
+    "studio.sendAgain":
+        "再審査に提出",
+    "studio.err.code":
+        "招待コードが違うか、使用済みか、期限切れです。",
+    "studio.err.limit":
+        "すでに上限の 3 スタジオに所属しています。",
+    "studio.err.locked":
+        "この提出はもう再提出できません。",
+    "studio.err.missing":
+        "スタジオまたは提出が見つかりません。スタジオポータルからやり直してください。",
+    "studio.err.gates":
+        "送信前に 4 つの約束すべてにチェックしてください。",
+    "studio.err.input":
+        "一部の項目が正しくありません。文字数、https:// リンク、カテゴリを確認してください。",
+    "studio.err.generic":
+        "問題が発生しました。もう一度お試しください。",
+    "stq.invitesTitle":
+        "スタジオ招待コード",
+    "stq.notePlaceholder":
+        "メモ（予定のスタジオ名）",
+    "stq.makeInvite":
+        "招待コードを作成",
+    "stq.codeOnce":
+        "コードは一度しか表示されません。今すぐスタジオに送ってください：",
+    "stq.expires":
+        "期限",
+    "stq.expired":
+        "期限切れ",
+    "stq.used":
+        "使用済み",
+    "stq.queueTitle":
+        "スタジオから提出されたゲーム",
+    "stq.waitingDays":
+        "{n} 営業日待機",
+    "stq.resubmits":
+        "再提出 {n} 回",
+    "stq.lastNote":
+        "前回のメモ",
+    "stq.notePlaceholderReview":
+        "スタジオへのメモ（修正依頼・却下時は必須）",
+    "stq.noteRequired":
+        "修正依頼や却下にはスタジオへのメモが必要です。",
+    "stq.action.take":
+        "審査を開始",
+    "stq.action.changes":
+        "修正を依頼",
+    "stq.action.reject":
+        "却下",
+    "stq.action.approve":
+        "承認",
+    "footer.forStudios":
+        "ゲームスタジオの方へ",
 };
 
 const ko: Catalogue = {
@@ -28605,6 +30225,168 @@ const ko: Catalogue = {
         "저장하지 못했어요",
     "cur.reasonRequired":
         "숨기거나 삭제하려면 사유가 필요해요",
+    "adm.tabStudio":
+        "스튜디오",
+    "studio.title":
+        "스튜디오 포털",
+    "studio.lead":
+        "스튜디오의 HTML5 게임을 Game9K에 올리세요. 모든 게임은 플레이어에게 공개되기 전에 Game9K 팀이 확인합니다.",
+    "studio.signIn":
+        "스튜디오를 열거나 게임을 제출하려면 로그인하세요.",
+    "studio.ageOnly":
+        "스튜디오 포털은 18세 이상만 이용할 수 있습니다. 먼저 출생 연도를 입력하세요.",
+    "studio.setBirthYear":
+        "출생 연도 입력",
+    "studio.termsPending":
+        "스튜디오 약관은 법률 검토를 기다리고 있습니다. 그때까지 포털은 초대 코드로만 열리며, Game9K는 아직 수익을 나누지 않습니다.",
+    "studio.roleOwner":
+        "소유자",
+    "studio.roleMember":
+        "멤버",
+    "studio.suspended":
+        "정지됨",
+    "studio.submitGame":
+        "게임 제출",
+    "studio.noGames":
+        "이 스튜디오는 아직 게임을 제출하지 않았습니다.",
+    "studio.waiting":
+        "{n}영업일째 대기 중 (최대 {max}일 목표)",
+    "studio.note":
+        "Game9K 메모",
+    "studio.resubmit":
+        "수정 후 다시 제출",
+    "studio.resubmitOnce":
+        "다시 제출 (1회 남음)",
+    "studio.openTitle":
+        "스튜디오 열기",
+    "studio.openAnother":
+        "스튜디오 하나 더 열기",
+    "studio.openLead":
+        "Game9K가 보낸 8자리 초대 코드를 입력하세요. 코드는 한 번만 쓸 수 있고 30일 후 만료됩니다. 최대 3개 스튜디오에 속할 수 있습니다.",
+    "studio.code":
+        "초대 코드",
+    "studio.name":
+        "스튜디오 이름",
+    "studio.email":
+        "연락처 이메일",
+    "studio.open":
+        "스튜디오 열기",
+    "studio.opened":
+        "스튜디오가 열렸습니다. 이제 게임을 제출할 수 있습니다.",
+    "studio.submitTitle":
+        "게임 제출",
+    "studio.resubmitTitle":
+        "게임 다시 제출",
+    "studio.lastChance":
+        "거절 후 다시 제출할 수 있는 유일한 기회입니다. 메모의 모든 항목을 고쳐 주세요.",
+    "studio.f.title":
+        "게임 제목",
+    "studio.f.url":
+        "플레이 링크",
+    "studio.f.urlHint":
+        "https://로 시작하고 임베드(iframe) 안에서 열려야 합니다.",
+    "studio.f.category":
+        "카테고리",
+    "studio.f.age":
+        "연령 등급",
+    "studio.f.skill":
+        "주요 능력",
+    "studio.f.orientation":
+        "화면 방향",
+    "studio.f.desc":
+        "짧은 설명 (베트남어, 20–500자)",
+    "studio.f.sdk":
+        "게임이 Game9K SDK로 점수를 보냅니다",
+    "studio.orient.PORTRAIT":
+        "세로",
+    "studio.orient.LANDSCAPE":
+        "가로",
+    "studio.orient.BOTH":
+        "둘 다",
+    "studio.status.SUBMITTED":
+        "제출됨",
+    "studio.status.IN_QA":
+        "검토 중",
+    "studio.status.APPROVED":
+        "승인됨",
+    "studio.status.CHANGES":
+        "수정 필요",
+    "studio.status.REJECTED":
+        "거절됨",
+    "studio.gatesTitle":
+        "스튜디오의 4가지 약속",
+    "studio.gatesNote":
+        "Game9K 팀이 검토 때 4가지를 모두 확인합니다. 거짓이면 게임이 거절됩니다.",
+    "studio.gate.legal":
+        "법률 및 콘텐츠",
+    "studio.gate.legalText":
+        "도박 없음, 카드 게임 없음, 현금화되는 상품 없음.",
+    "studio.gate.safety":
+        "안전",
+    "studio.gate.safetyText":
+        "낯선 사람과의 공개 채팅 없음, 동의 전 추적 SDK 없음.",
+    "studio.gate.fair":
+        "공정",
+    "studio.gate.fairText":
+        "첫 플레이 전 광고와 레벨 중간 광고 없음, 유료 랜덤박스 없음.",
+    "studio.gate.tech":
+        "기술",
+    "studio.gate.techText":
+        "중급 Android 폰에서 4G로 5초 안에 로드, 휴대폰에서 플레이 가능.",
+    "studio.send":
+        "검토 요청",
+    "studio.sendAgain":
+        "다시 검토 요청",
+    "studio.err.code":
+        "초대 코드가 틀렸거나 이미 사용되었거나 만료되었습니다.",
+    "studio.err.limit":
+        "이미 최대치인 3개 스튜디오에 속해 있습니다.",
+    "studio.err.locked":
+        "이 제출은 더 이상 다시 보낼 수 없습니다.",
+    "studio.err.missing":
+        "스튜디오 또는 제출을 찾을 수 없습니다. 스튜디오 포털에서 다시 시작하세요.",
+    "studio.err.gates":
+        "제출 전에 4가지 약속을 모두 체크하세요.",
+    "studio.err.input":
+        "일부 항목이 올바르지 않습니다. 길이, https:// 링크, 카테고리를 확인하세요.",
+    "studio.err.generic":
+        "문제가 발생했습니다. 다시 시도하세요.",
+    "stq.invitesTitle":
+        "스튜디오 초대 코드",
+    "stq.notePlaceholder":
+        "메모 (예상 스튜디오 이름)",
+    "stq.makeInvite":
+        "초대 코드 만들기",
+    "stq.codeOnce":
+        "코드는 한 번만 표시됩니다. 지금 스튜디오에 보내세요:",
+    "stq.expires":
+        "만료",
+    "stq.expired":
+        "만료됨",
+    "stq.used":
+        "사용됨",
+    "stq.queueTitle":
+        "스튜디오가 제출한 게임",
+    "stq.waitingDays":
+        "{n}영업일 대기",
+    "stq.resubmits":
+        "{n}회 재제출",
+    "stq.lastNote":
+        "이전 메모",
+    "stq.notePlaceholderReview":
+        "스튜디오에 보낼 메모 (수정 요청이나 거절 시 필수)",
+    "stq.noteRequired":
+        "수정 요청이나 거절에는 스튜디오에 보낼 메모가 필요합니다.",
+    "stq.action.take":
+        "검토 시작",
+    "stq.action.changes":
+        "수정 요청",
+    "stq.action.reject":
+        "거절",
+    "stq.action.approve":
+        "승인",
+    "footer.forStudios":
+        "게임 스튜디오용",
 };
 
 const it: Catalogue = {
@@ -31200,6 +32982,168 @@ const it: Catalogue = {
         "Salvataggio non riuscito",
     "cur.reasonRequired":
         "Serve un motivo per nascondere o rimuovere un gioco",
+    "adm.tabStudio":
+        "Studi",
+    "studio.title":
+        "Portale studi",
+    "studio.lead":
+        "Porta i giochi HTML5 del tuo studio su Game9K. Il team di Game9K controlla ogni gioco prima che i giocatori lo vedano.",
+    "studio.signIn":
+        "Accedi per aprire uno studio o inviare un gioco.",
+    "studio.ageOnly":
+        "Il portale studi è per maggiori di 18 anni. Inserisci prima il tuo anno di nascita.",
+    "studio.setBirthYear":
+        "Inserisci anno di nascita",
+    "studio.termsPending":
+        "I termini per gli studi attendono la revisione legale. Fino ad allora il portale si apre solo con codice d’invito e Game9K non condivide ancora i ricavi.",
+    "studio.roleOwner":
+        "Proprietario",
+    "studio.roleMember":
+        "Membro",
+    "studio.suspended":
+        "Sospeso",
+    "studio.submitGame":
+        "Invia un gioco",
+    "studio.noGames":
+        "Questo studio non ha ancora inviato giochi.",
+    "studio.waiting":
+        "In attesa da {n} giorni lavorativi (obiettivo massimo {max})",
+    "studio.note":
+        "Nota di Game9K",
+    "studio.resubmit":
+        "Correggi e reinvia",
+    "studio.resubmitOnce":
+        "Reinvia (1 tentativo rimasto)",
+    "studio.openTitle":
+        "Apri uno studio",
+    "studio.openAnother":
+        "Apri un altro studio",
+    "studio.openLead":
+        "Inserisci il codice d’invito di 8 caratteri che ti ha inviato Game9K. Ogni codice vale una volta e scade dopo 30 giorni. Puoi far parte di al massimo 3 studi.",
+    "studio.code":
+        "Codice d’invito",
+    "studio.name":
+        "Nome dello studio",
+    "studio.email":
+        "Email di contatto",
+    "studio.open":
+        "Apri studio",
+    "studio.opened":
+        "Studio aperto. Ora puoi inviare un gioco.",
+    "studio.submitTitle":
+        "Invia un gioco",
+    "studio.resubmitTitle":
+        "Reinvia il gioco",
+    "studio.lastChance":
+        "È l’unico reinvio possibile dopo un rifiuto. Correggi ogni punto della nota.",
+    "studio.f.title":
+        "Titolo del gioco",
+    "studio.f.url":
+        "Link di gioco",
+    "studio.f.urlHint":
+        "Inizia con https:// e deve aprirsi in un riquadro incorporato (iframe non bloccati).",
+    "studio.f.category":
+        "Categoria",
+    "studio.f.age":
+        "Classificazione per età",
+    "studio.f.skill":
+        "Abilità principale",
+    "studio.f.orientation":
+        "Orientamento schermo",
+    "studio.f.desc":
+        "Descrizione breve (in vietnamita, 20–500 caratteri)",
+    "studio.f.sdk":
+        "Il gioco invia i punteggi tramite l’SDK di Game9K",
+    "studio.orient.PORTRAIT":
+        "Verticale",
+    "studio.orient.LANDSCAPE":
+        "Orizzontale",
+    "studio.orient.BOTH":
+        "Entrambi",
+    "studio.status.SUBMITTED":
+        "Inviato",
+    "studio.status.IN_QA":
+        "In verifica",
+    "studio.status.APPROVED":
+        "Approvato",
+    "studio.status.CHANGES":
+        "Modifiche richieste",
+    "studio.status.REJECTED":
+        "Rifiutato",
+    "studio.gatesTitle":
+        "I 4 impegni dello studio",
+    "studio.gatesNote":
+        "Il team di Game9K verifica tutti e 4 i punti in revisione. Una dichiarazione falsa comporta il rifiuto.",
+    "studio.gate.legal":
+        "Legale e contenuti",
+    "studio.gate.legalText":
+        "niente gioco d’azzardo, niente giochi di carte, nessun premio convertibile in denaro.",
+    "studio.gate.safety":
+        "Sicurezza",
+    "studio.gate.safetyText":
+        "nessuna chat aperta con sconosciuti; nessun SDK di tracciamento prima del consenso del giocatore.",
+    "studio.gate.fair":
+        "Correttezza",
+    "studio.gate.fairText":
+        "nessuna pubblicità prima della prima partita né a metà livello; niente loot box a pagamento.",
+    "studio.gate.tech":
+        "Tecnica",
+    "studio.gate.techText":
+        "si carica in 5 secondi su un Android di fascia media in 4G; giocabile da telefono.",
+    "studio.send":
+        "Invia per la verifica",
+    "studio.sendAgain":
+        "Reinvia per la verifica",
+    "studio.err.code":
+        "Il codice è errato, già usato o scaduto.",
+    "studio.err.limit":
+        "Fai già parte di 3 studi, il massimo.",
+    "studio.err.locked":
+        "Questo invio non può più essere reinviato.",
+    "studio.err.missing":
+        "Studio o invio non trovato. Ricomincia dal portale studi.",
+    "studio.err.gates":
+        "Spunta tutti e 4 gli impegni prima di inviare.",
+    "studio.err.input":
+        "Alcuni campi non sono validi. Controlla lunghezze, link https:// e categoria.",
+    "studio.err.generic":
+        "Qualcosa è andato storto. Riprova.",
+    "stq.invitesTitle":
+        "Codici d’invito studi",
+    "stq.notePlaceholder":
+        "Nota (nome previsto dello studio)",
+    "stq.makeInvite":
+        "Crea codice",
+    "stq.codeOnce":
+        "Il codice appare una sola volta, invialo subito allo studio:",
+    "stq.expires":
+        "scade",
+    "stq.expired":
+        "Scaduto",
+    "stq.used":
+        "Usato",
+    "stq.queueTitle":
+        "Giochi inviati dagli studi",
+    "stq.waitingDays":
+        "in attesa da {n} giorni lavorativi",
+    "stq.resubmits":
+        "reinviato {n} volte",
+    "stq.lastNote":
+        "Nota precedente",
+    "stq.notePlaceholderReview":
+        "Nota per lo studio (obbligatoria per chiedere modifiche o rifiutare)",
+    "stq.noteRequired":
+        "Per chiedere modifiche o rifiutare serve una nota per lo studio.",
+    "stq.action.take":
+        "Prendi in carico",
+    "stq.action.changes":
+        "Chiedi modifiche",
+    "stq.action.reject":
+        "Rifiuta",
+    "stq.action.approve":
+        "Approva",
+    "footer.forStudios":
+        "Per gli studi di giochi",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {
