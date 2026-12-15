@@ -35,7 +35,7 @@ HP bị bỏ: không trừ, không hiện. `SESSION_ABANDONED` ngừng ghi.
 
 | Sự kiện | XP | Trần | Ghi chú |
 |---|---|---|---|
-| `ROUND_FINISHED` | +2 | 20 lượt/ngày (40 XP) | Chỉ khi game báo hết lượt (A4), hoặc khi có một khúc `PLAY_TIME` từ 60 giây trở lên với game chưa có SDK. |
+| `ROUND_FINISHED` | +2 | 20 lượt/ngày (40 XP) | Mỗi `ROUND_END`: game báo hết lượt qua SDK, hoặc người chơi bấm “Xong lượt?” ở game chưa có SDK (A3). |
 | `NEW_GAME_TRIED` | +5 | 5 game/ngày | Lần đầu chơi một game, để thưởng khám phá. |
 | `PERSONAL_BEST` | +5 | 5 lần/ngày | Phá kỷ lục cá nhân của một game. Điểm bị cờ “bất thường” không tính. |
 | `DAILY_CHALLENGE_DONE` | +20 | 1/ngày | B3. |

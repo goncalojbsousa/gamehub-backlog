@@ -24,7 +24,7 @@ Tài liệu nguồn là `docs/UID_RULE_AUDIT.md`, `public/device-identity.js` v�
 | Tài khoản mới liên kết thì **giữ nguyên** guest UID | Giữ nguyên. `link_player` biến guest thành player chính của tài khoản. |
 | Tài khoản đã có thì trả về UID đã liên kết; không tự gộp hai người | **Khác.** Chủ dự án muốn tiến trình chơi khách đi theo tài khoản, nên guest trên máy này được **gộp** vào player chính (`merge_player`). Điều kiện: chỉ gộp guest chưa thuộc ai và chứng minh được bằng device secret. |
 | Đăng xuất: tái dùng guest đang chờ; chỉ tạo UID mới nếu guest cũ đã được liên kết | Giữ nguyên. |
-| Không tự sinh UID tạm khi IndexedDB lỗi | Sửa nhẹ: tạo UID **tạm trong bộ nhớ**, đánh dấu `ephemeral`, **không bao giờ đăng ký lên máy chủ**. Người chơi vẫn chơi được và thấy lời nhắc “Đăng nhập để lưu”. Lúc đăng nhập, sự kiện của phiên đó được gửi kèm một lần rồi bỏ. |
+| Không tự sinh UID tạm khi IndexedDB lỗi | Sửa nhẹ: tạo UID **tạm trong bộ nhớ**, đánh dấu `ephemeral`, **không bao giờ đăng ký lên máy chủ**. Người chơi vẫn chơi được, thẻ kết quả vẫn tính ngay trên máy, và thấy lời nhắc “Trình duyệt đang chặn lưu dữ liệu”. Tiến trình của phiên đó **không được lưu** (không gửi bù khi đăng nhập), để không sinh danh tính mồ côi. |
 | Web Locks cho thao tác danh tính; tab khác đổi danh tính thì tải lại | Giữ nguyên, thêm `BroadcastChannel('game9k-identity')`. |
 | Secret thiết bị: server lưu `hash(secret)`, ai giữ secret mới được ghi vào UUID đó | Giữ nguyên cho guest. Khi đã liên kết, secret hết hiệu lực; quyền ghi chuyển sang phiên đăng nhập (NextAuth). |
 | Outbox IndexedDB, gửi lại khi `online`, server idempotent, không báo “đã lưu” giả | Giữ nguyên. Mỗi sự kiện có `clientEventId` (UUIDv7) là khoá idempotent. |

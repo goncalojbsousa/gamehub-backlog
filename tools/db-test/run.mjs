@@ -34,12 +34,17 @@ for (const d of dirs) {
 console.log(`${dirs.length} migrations applied`);
 
 for (const f of fs.readdirSync(here).filter((f) => f.endsWith('.test.sql')).sort()) {
+  // Each file runs in its own transaction and is rolled back: tests never see
+  // each other's rows.
   try {
+    await db.exec('begin');
     await db.exec(fs.readFileSync(path.join(here, f), 'utf8'));
     console.log(`pass ${f}`);
   } catch (e) {
     failed = true;
     console.error(`FAIL ${f}: ${e.message}`);
+  } finally {
+    await db.exec('rollback');
   }
 }
 process.exit(failed ? 1 : 0);

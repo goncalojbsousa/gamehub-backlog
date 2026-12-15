@@ -1,0 +1,64 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/src/lib/prisma';
+import { readJson } from '@/src/lib/gamification/http';
+import { getPlayComboGame } from '@/src/data/playcombo-games';
+import { syncBodySchema, syncEventSchema, type SyncEvent } from '@/src/lib/player/schema';
+import { dbErrorCode, playerError, progressSnapshot, resolveWriter, throttlePlayer } from '@/src/lib/player/server';
+
+/**
+ * POST /api/player/sync { playerId, events: [...] }  (≤ 100 events)
+ *
+ * Writes a batch from the device outbox. Shape is checked here; the rules
+ * (idempotency, caps, projections, XP, daily challenge, referrals) run in one
+ * transaction in app_private.ingest_events. Response:
+ *   { accepted: [clientEventId], rejected: [{clientEventId, reason, permanent}], progress }
+ * Rows the server refuses for good come back `permanent: true` so the device
+ * drops them instead of retrying forever.
+ */
+export async function POST(request: Request) {
+    const parsed = syncBodySchema.safeParse(await readJson(request));
+    if (!parsed.success) return playerError(400, 'player.invalid', 'Invalid sync body');
+
+    const writer = await resolveWriter(request, parsed.data.playerId);
+    if (writer instanceof NextResponse) return writer;
+
+    if (!(await throttlePlayer(writer.playerId))) {
+        return playerError(429, 'player.too_fast', 'Too many syncs; retry shortly');
+    }
+
+    const valid: SyncEvent[] = [];
+    const rejected: { clientEventId: string; reason: string; permanent: boolean }[] = [];
+    for (const raw of parsed.data.events) {
+        const event = syncEventSchema.safeParse(raw);
+        const id = typeof (raw as { clientEventId?: unknown })?.clientEventId === 'string'
+            ? (raw as { clientEventId: string }).clientEventId
+            : '';
+        if (!event.success) {
+            if (id) rejected.push({ clientEventId: id, reason: 'invalid', permanent: true });
+            continue;
+        }
+        if (event.data.kind === 'play' && !getPlayComboGame(event.data.gameSlug)) {
+            rejected.push({ clientEventId: event.data.clientEventId, reason: 'unknown_game', permanent: true });
+            continue;
+        }
+        valid.push(event.data);
+    }
+
+    let accepted: string[] = [];
+    if (valid.length) {
+        try {
+            const rows = await prisma.$queryRaw<{ result: string }[]>`
+                SELECT app_private.ingest_events(${writer.playerId}::uuid, ${JSON.stringify(valid)}::jsonb)::text AS result`;
+            const result = JSON.parse(rows[0].result) as { accepted: string[]; rejected: typeof rejected };
+            accepted = result.accepted;
+            rejected.push(...result.rejected);
+        } catch (error) {
+            const code = dbErrorCode(error);
+            if (code === 'player_not_writable') return playerError(409, 'player.not_writable', 'Player was merged; sign in');
+            console.error('[player/sync] ingest failed', error);
+            return playerError(500, 'player.sync_failed', 'Sync failed; retry later');
+        }
+    }
+
+    return NextResponse.json({ accepted, rejected, progress: await progressSnapshot(writer.playerId) });
+}

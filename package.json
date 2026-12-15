@@ -7,7 +7,8 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
-    "test:db": "node tools/db-test/run.mjs"
+    "test:db": "node tools/db-test/run.mjs",
+    "test:player": "node --import tsx --test tests/player/*.test.ts"
   },
   "dependencies": {
     "@auth/pg-adapter": "^1.4.1",
@@ -45,8 +46,10 @@
     "@types/react-dom": "^19.1.7",
     "eslint": "^9",
     "eslint-config-next": "^15.4.6",
+    "fake-indexeddb": "^6.2.9",
     "postcss": "^8",
     "tailwindcss": "^4.1.12",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

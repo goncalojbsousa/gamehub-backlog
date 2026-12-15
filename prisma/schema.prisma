@@ -316,6 +316,7 @@ model XpLedgerEntry {
 
   @@index([userId, createdAt], name: "idx_xp_ledger_user_created")
   @@index([playerId, createdAt], name: "idx_xp_ledger_player_created")
+  @@index([playerId, eventType, utcDay], name: "idx_xp_ledger_player_event_day")
   @@index([userId, utcDay], name: "idx_xp_ledger_user_day")
   @@index([userId, eventType, utcDay], name: "idx_xp_ledger_user_event_day")
 }
@@ -592,12 +593,13 @@ model PlayerDay {
 
 // Replaces GamificationProfile (HP dropped). Rebuilt by app_private.recompute_progress.
 model PlayerProgress {
-  playerId      String    @id @db.Uuid
-  totalXp       Int       @default(0)
-  currentStreak Int       @default(0)
-  longestStreak Int       @default(0)
-  lastActiveDay DateTime? @db.Date
-  updatedAt     DateTime  @default(now()) @db.Timestamptz
+  playerId       String    @id @db.Uuid
+  totalXp        Int       @default(0)
+  currentStreak  Int       @default(0)
+  longestStreak  Int       @default(0)
+  lastActiveDay  DateTime? @db.Date
+  streakStartDay DateTime? @db.Date
+  updatedAt      DateTime  @default(now()) @db.Timestamptz
 
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 }
