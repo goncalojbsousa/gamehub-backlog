@@ -61,7 +61,7 @@ Cả 42 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp
 
 ## Chưa làm
 
-- **Chấm điểm bất thường:** cờ `PlayEvent.flags & 2` đã được đọc ở nhiều chỗ (kỷ lục, link thách đấu) nhưng chưa có luật nào đặt cờ này. Server đang tin điểm client gửi lên.
-
+- **Chấm điểm bất thường:** đã viết ở PR #90, chờ duyệt và áp migration `20261217100000_implausible_scores`.
+- **Bốn game tự làm có gửi điểm:** đã viết ở PR #88, chờ duyệt và áp migration `20261217090000_own_games`.
 - **C4** (phòng chơi chung): ngoài phạm vi Giai đoạn 1.
 - **Sự kiện Tết Đinh Mùi 2027:** đã làm (16/12/2026), `/events/tet-2027`, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027), 14 thử thách lên lịch bằng migration `20261216170000_tet_2027_challenges`, huy hiệu `tet2027` (10 ngày). Khung sự kiện nay là danh sách `SEASONAL_EVENTS` trong `src/lib/events/seasonal.ts`: thêm sự kiện mới = thêm một mục (ngày, màu, câu chữ, huy hiệu) và một migration lịch thử thách. Chủ dự án có thể đổi game từng ngày ở tab quản trị “Thử thách ngày” trước khi ngày đó tới.
