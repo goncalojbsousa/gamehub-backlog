@@ -84,6 +84,9 @@ export default function RootLayout({
   return (
     <html lang={defaultLocale} dir="ltr" suppressHydrationWarning>
       <head>
+        {/* Nearly every page shows game covers from these two image hosts. */}
+        <link rel="preconnect" href="https://img.gamepix.com" />
+        <link rel="preconnect" href="https://img.gamemonetize.com" />
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{

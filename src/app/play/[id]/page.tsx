@@ -13,6 +13,8 @@ import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
 import { HiddenGame } from './hidden-game';
 import PlayGameFrame from './play-game-frame';
+import { preconnect } from 'react-dom';
+import { gameOrigin } from '@/src/lib/perf/warm';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 
 /** Games in the "more like this" row under the player. */
@@ -61,6 +63,10 @@ export default async function PlayGamePage({ params }: PageProps) {
     if (!game) notFound();
 
     // A2: a game off the shelf (a removed card or gambling game, or hidden by an admin).
+    // The iframe is the page's main content: start its connection with the HTML.
+    const origin = gameOrigin(game.url);
+    if (origin) preconnect(origin);
+
     if (!listed || blocked.includes(id)) {
         const others = catalogue.filter((g) => g.id !== id && !blocked.includes(g.id));
         const at = others.length ? hashIndex(id, others.length) : 0;

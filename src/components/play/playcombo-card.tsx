@@ -14,6 +14,7 @@ import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
 import { QualityBadge } from '@/src/components/play/quality-badge';
+import { warmGame } from '@/src/lib/perf/warm';
 
 /**
  * The four backlog statuses, in the same order and with the same icons as the
@@ -93,8 +94,15 @@ export function PlayComboCard({
         }
     };
 
+    const warm = () => warmGame(game.url);
+
     return (
-        <div className="group relative block overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+        <div
+            className="group relative block overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl"
+            onPointerEnter={warm}
+            onFocusCapture={warm}
+            onTouchStart={warm}
+        >
             <div className="relative">
                 {/* Backlog controls: same four statuses, same behaviour as GameCard */}
                 {isAuthenticated && (
