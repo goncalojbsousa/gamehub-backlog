@@ -2,6 +2,7 @@ import { PlanSync } from '@/src/components/plan/plan-sync';
 import { SeasonFx } from '@/src/components/season/season-fx';
 import { ChatLauncher } from '@/src/components/chat/chat-launcher';
 import { WebVitals } from '@/src/components/perf/web-vitals';
+import OfflineReady from '@/src/components/perf/offline-ready';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -129,6 +130,7 @@ export default function RootLayout({
                   {children}
                   <ChatLauncher />
                   <WebVitals />
+                  <OfflineReady />
                 </PlayerProvider>
               </GameStatusProvider>
             </UserProvider>
