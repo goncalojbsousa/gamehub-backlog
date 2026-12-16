@@ -3009,6 +3009,8 @@ const es: Catalogue = {
         "Juego al azar",
     "play.randomSame":
         "Otro parecido",
+    "play.keysHint":
+        "Atajos: F pantalla completa · N siguiente juego · haz clic en el juego para jugar con el teclado",
 };
 
 export default es;

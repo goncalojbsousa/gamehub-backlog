@@ -3009,6 +3009,8 @@ const it: Catalogue = {
         "Gioco a caso",
     "play.randomSame":
         "Un altro simile",
+    "play.keysHint":
+        "Scorciatoie: F schermo intero · N gioco successivo · clicca sul gioco per giocare con la tastiera",
 };
 
 export default it;

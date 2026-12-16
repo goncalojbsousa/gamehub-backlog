@@ -3011,6 +3011,8 @@ const vi = {
         "Chơi ngẫu nhiên",
     "play.randomSame":
         "Game cùng loại khác",
+    "play.keysHint":
+        "Phím tắt: F toàn màn hình · N game tiếp theo · bấm vào game để chơi bằng bàn phím",
 };
 
 export type TranslationKey = keyof typeof vi;

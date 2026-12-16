@@ -89,6 +89,27 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         document.addEventListener('fullscreenchange', onChange);
         return () => document.removeEventListener('fullscreenchange', onChange);
     }, []);
+    // F: fullscreen, N: the suggested next game. Only while our page has focus:
+    // once the player clicks into the game, keys go to the game, never to us.
+    const keysRef = useRef({ fullscreen, next: more[0]?.id ?? null });
+    keysRef.current = { fullscreen, next: more[0]?.id ?? null };
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+            const el = event.target as HTMLElement | null;
+            if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+            const key = event.key.toLowerCase();
+            if (key === 'f') {
+                event.preventDefault();
+                keysRef.current.fullscreen();
+            } else if (key === 'n' && keysRef.current.next) {
+                event.preventDefault();
+                router.push(playPath(keysRef.current.next));
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [router]);
     /**
      * The frame is mounted on the client only. In server HTML it could finish
      * loading before React attaches onLoad: the load would go unseen and the
@@ -417,6 +438,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </Link>
                             )}
                         </div>
+                        {/* Keyboard players only: touch screens have no use for it. */}
+                        <p className="mt-2 hidden text-xs text-color_text_sec pointer-fine:block">{t('play.keysHint')}</p>
                         </div>
 
                         {/* More like this: the next game is one tap away, never auto-started. */}

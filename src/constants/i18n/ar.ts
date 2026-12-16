@@ -3009,6 +3009,8 @@ const ar: Catalogue = {
         "لعبة عشوائية",
     "play.randomSame":
         "لعبة أخرى مشابهة",
+    "play.keysHint":
+        "اختصارات: F ملء الشاشة · N اللعبة التالية · انقر على اللعبة للعب بلوحة المفاتيح",
 };
 
 export default ar;

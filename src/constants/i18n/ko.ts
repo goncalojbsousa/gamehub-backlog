@@ -3009,6 +3009,8 @@ const ko: Catalogue = {
         "랜덤 게임",
     "play.randomSame":
         "비슷한 다른 게임",
+    "play.keysHint":
+        "단축키: F 전체 화면 · N 다음 게임 · 키보드로 하려면 게임을 클릭하세요",
 };
 
 export default ko;

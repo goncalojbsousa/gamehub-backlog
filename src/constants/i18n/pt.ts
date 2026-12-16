@@ -3009,6 +3009,8 @@ const pt: Catalogue = {
         "Jogo aleatório",
     "play.randomSame":
         "Outro do mesmo tipo",
+    "play.keysHint":
+        "Atalhos: F tela cheia · N próximo jogo · clique no jogo para jogar com o teclado",
 };
 
 export default pt;

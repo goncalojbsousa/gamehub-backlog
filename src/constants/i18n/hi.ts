@@ -3009,6 +3009,8 @@ const hi: Catalogue = {
         "कोई भी गेम",
     "play.randomSame":
         "ऐसा ही कोई और",
+    "play.keysHint":
+        "शॉर्टकट: F फ़ुल स्क्रीन · N अगला गेम · कीबोर्ड से खेलने के लिए गेम पर क्लिक करें",
 };
 
 export default hi;

@@ -3009,6 +3009,8 @@ const ja: Catalogue = {
         "ランダムで遊ぶ",
     "play.randomSame":
         "同じジャンルで別のゲーム",
+    "play.keysHint":
+        "ショートカット：F 全画面 · N 次のゲーム · キーボードで遊ぶにはゲームをクリック",
 };
 
 export default ja;

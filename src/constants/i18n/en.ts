@@ -3009,6 +3009,8 @@ const en: Catalogue = {
         "Random game",
     "play.randomSame":
         "Another like it",
+    "play.keysHint":
+        "Shortcuts: F full screen · N next game · click the game to play with the keyboard",
 };
 
 export default en;

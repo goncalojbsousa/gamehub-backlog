@@ -3009,6 +3009,8 @@ const fr: Catalogue = {
         "Jeu au hasard",
     "play.randomSame":
         "Un autre du même genre",
+    "play.keysHint":
+        "Raccourcis : F plein écran · N jeu suivant · clique sur le jeu pour jouer au clavier",
 };
 
 export default fr;

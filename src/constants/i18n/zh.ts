@@ -3009,6 +3009,8 @@ const zh: Catalogue = {
         "随机来一个",
     "play.randomSame":
         "换一个同类游戏",
+    "play.keysHint":
+        "快捷键：F 全屏 · N 下一个游戏 · 点击游戏后用键盘游玩",
 };
 
 export default zh;
