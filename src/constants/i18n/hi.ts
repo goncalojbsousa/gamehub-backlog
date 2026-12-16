@@ -3064,6 +3064,88 @@ const hi: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "चिप की कहानी",
+    "story.chapter":
+        "अध्याय {n}",
+    "story.new":
+        "नया",
+    "story.read":
+        "पढ़ लिया",
+    "story.readNow":
+        "अध्याय पढ़ें",
+    "story.all":
+        "सभी अध्याय",
+    "story.locked":
+        "स्तर {level} पर खुलेगा",
+    "story.level":
+        "ग्रह स्तर {level}",
+    "story.nextAt":
+        "ग्रह के स्तर {level} पर पहुँचने पर अगला अध्याय खुलेगा। साथ खेलकर साप्ताहिक लक्ष्य पूरा करें।",
+    "story.allOpen":
+        "आपके समूह ने अब तक के सभी अध्याय खोल लिए हैं। नए अध्याय अगले भाग के साथ आएँगे।",
+    "story.optional":
+        "पढ़ना वैकल्पिक है: न पढ़ें तो भी सामान्य रूप से खेलें, कुछ नहीं खोते।",
+    "story.playToday":
+        "आज का गेम खेलें",
+    "story.later":
+        "बाद में",
+    "story.back":
+        "समूह पर लौटें",
+    "story.prev":
+        "पिछला अध्याय",
+    "story.next":
+        "अगला अध्याय",
+    "story.viOnly":
+        "कहानी अभी केवल वियतनामी में है।",
+    "story.signIn":
+        "समूह की कहानी पढ़ने के लिए साइन इन करें।",
+    "story.notMember":
+        "आप इस समूह में नहीं हैं, या यह अब मौजूद नहीं है।",
+    "story.noChapter":
+        "ऐसा कोई अध्याय नहीं है।",
+    "story.lockedText":
+        "यह अध्याय आपके ग्रह के स्तर {level} तक पहुँचने का इंतज़ार कर रहा है।",
+    "story.chipAlt":
+        "चिप, स्टेशन 9K का नेविगेटर रोबोट",
+    "story.tet.title":
+        "{group} का टेट लक्ष्य",
+    "story.tet.count":
+        "{n} / {goal} दिन",
+    "story.tet.short":
+        "टेट: {n}/{goal} दिन पर्याप्त खिलाड़ी",
+    "story.tet.rule":
+        "14 में से 9 दिन, कम से कम आधा समूह उस दिन का गेम खेले।",
+    "story.tet.reward":
+        "9 दिन पूरे: पूरे पहले चंद्र माह ग्रह पर लालटेन और सबको टेट 2027 बैज।",
+    "story.tet.todayMet":
+        "आज समूह के पर्याप्त लोग खेल चुके हैं।",
+    "story.tet.todayNeed":
+        "आज कम से कम आधे समूह को दिन का गेम खेलना है।",
+    "story.tet.reached":
+        "समूह ने टेट लक्ष्य पूरा किया! ग्रह पर लालटेन लगी हैं।",
+    "story.tet.badge":
+        "समूह बैज · टेट 2027",
+    "story.tet.upcoming":
+        "समूह का टेट लक्ष्य {date} को शुरू होगा।",
+    "story.tet.ended":
+        "टेट समाप्त: समूह के {n} दिन पर्याप्त खिलाड़ी रहे।",
+    "story.tet.day":
+        "दिन {n}: {state}",
+    "story.tet.state.met":
+        "पर्याप्त खिलाड़ी",
+    "story.tet.state.missed":
+        "पर्याप्त नहीं",
+    "story.tet.state.today":
+        "आज",
+    "story.tet.state.future":
+        "आने वाला",
+    "story.tet.noGroup":
+        "किसी समूह में नहीं? फिर भी इवेंट खेलें और अपना बैज पाएँ।",
+    "story.tet.open":
+        "समूह की कहानी देखें",
+    "story.lanterns":
+        "ग्रह पर टेट की लालटेन",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

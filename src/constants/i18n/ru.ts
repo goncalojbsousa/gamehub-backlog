@@ -3064,6 +3064,88 @@ const ru: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "История Чипа",
+    "story.chapter":
+        "Глава {n}",
+    "story.new":
+        "Новое",
+    "story.read":
+        "Прочитано",
+    "story.readNow":
+        "Читать главу",
+    "story.all":
+        "Все главы",
+    "story.locked":
+        "Откроется на уровне {level}",
+    "story.level":
+        "Планета, уровень {level}",
+    "story.nextAt":
+        "Следующая глава откроется, когда планета достигнет уровня {level}. Играйте вместе, чтобы выполнить цель недели.",
+    "story.allOpen":
+        "Ваша группа открыла все главы. Новые появятся в следующей части.",
+    "story.optional":
+        "Читать необязательно: можно просто играть, ничего не теряя.",
+    "story.playToday":
+        "Играть в игру дня",
+    "story.later":
+        "Позже",
+    "story.back":
+        "Назад к группе",
+    "story.prev":
+        "Предыдущая глава",
+    "story.next":
+        "Следующая глава",
+    "story.viOnly":
+        "Пока история доступна только на вьетнамском.",
+    "story.signIn":
+        "Войдите, чтобы читать историю группы.",
+    "story.notMember":
+        "Вы не в этой группе, или её больше нет.",
+    "story.noChapter":
+        "Такой главы нет.",
+    "story.lockedText":
+        "Эта глава ждёт, когда планета достигнет уровня {level}.",
+    "story.chipAlt":
+        "Чип, робот-штурман Станции 9K",
+    "story.tet.title":
+        "Цель Тета группы {group}",
+    "story.tet.count":
+        "{n} / {goal} дн.",
+    "story.tet.short":
+        "Тет: {n}/{goal} дн. с нужным числом игроков",
+    "story.tet.rule":
+        "В 9 из 14 дней хотя бы половина группы играет в игру дня.",
+    "story.tet.reward":
+        "9 дней: фонарики на планете весь первый лунный месяц и значок «Тет 2027» для всей группы.",
+    "story.tet.todayMet":
+        "Сегодня сыграло достаточно участников.",
+    "story.tet.todayNeed":
+        "Сегодня хотя бы половине группы нужно сыграть в игру дня.",
+    "story.tet.reached":
+        "Группа выполнила цель Тета! На планете висят фонарики.",
+    "story.tet.badge":
+        "Значок группы · Тет 2027",
+    "story.tet.upcoming":
+        "Цель Тета группы начнётся {date}.",
+    "story.tet.ended":
+        "Тет закончился: у группы {n} дн. с нужным числом игроков.",
+    "story.tet.day":
+        "День {n}: {state}",
+    "story.tet.state.met":
+        "игроков достаточно",
+    "story.tet.state.missed":
+        "недостаточно",
+    "story.tet.state.today":
+        "сегодня",
+    "story.tet.state.future":
+        "впереди",
+    "story.tet.noGroup":
+        "Нет группы? Всё равно можно играть в событие и получить личный значок.",
+    "story.tet.open":
+        "Открыть историю группы",
+    "story.lanterns":
+        "На планете висят фонарики Тета",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

@@ -3064,6 +3064,88 @@ const es: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "La historia de Chíp",
+    "story.chapter":
+        "Capítulo {n}",
+    "story.new":
+        "Nuevo",
+    "story.read":
+        "Leído",
+    "story.readNow":
+        "Leer el capítulo",
+    "story.all":
+        "Todos los capítulos",
+    "story.locked":
+        "Se abre en el nivel {level}",
+    "story.level":
+        "Planeta nivel {level}",
+    "story.nextAt":
+        "El siguiente capítulo se abre cuando el planeta llegue al nivel {level}. Jugad juntos para cumplir la meta semanal.",
+    "story.allOpen":
+        "Tu grupo ya abrió todos los capítulos disponibles. Llegarán más con la próxima parte.",
+    "story.optional":
+        "Leer es opcional: si no lees, juegas igual y no pierdes nada.",
+    "story.playToday":
+        "Jugar al juego de hoy",
+    "story.later":
+        "Más tarde",
+    "story.back":
+        "Volver al grupo",
+    "story.prev":
+        "Capítulo anterior",
+    "story.next":
+        "Capítulo siguiente",
+    "story.viOnly":
+        "Por ahora la historia solo está en vietnamita.",
+    "story.signIn":
+        "Inicia sesión para leer la historia de tu grupo.",
+    "story.notMember":
+        "No estás en este grupo o ya no existe.",
+    "story.noChapter":
+        "Ese capítulo no existe.",
+    "story.lockedText":
+        "Este capítulo espera a que el planeta llegue al nivel {level}.",
+    "story.chipAlt":
+        "Chíp, el robot navegante de la Estación 9K",
+    "story.tet.title":
+        "Meta de Tết de {group}",
+    "story.tet.count":
+        "{n} / {goal} días",
+    "story.tet.short":
+        "Tết: {n}/{goal} días con jugadores suficientes",
+    "story.tet.rule":
+        "En 9 de los 14 días, al menos la mitad del grupo juega al juego del día.",
+    "story.tet.reward":
+        "Con 9 días: el planeta lucirá farolillos todo el primer mes lunar y todo el grupo recibe la insignia Tết 2027.",
+    "story.tet.todayMet":
+        "Hoy ya han jugado suficientes del grupo.",
+    "story.tet.todayNeed":
+        "Hoy hace falta que al menos la mitad del grupo juegue al juego del día.",
+    "story.tet.reached":
+        "¡Tu grupo cumplió la meta de Tết! Hay farolillos en el planeta.",
+    "story.tet.badge":
+        "Insignia de grupo · Tết 2027",
+    "story.tet.upcoming":
+        "La meta de Tết del grupo empieza el {date}.",
+    "story.tet.ended":
+        "Tết ha terminado: tu grupo tuvo {n} días con jugadores suficientes.",
+    "story.tet.day":
+        "Día {n}: {state}",
+    "story.tet.state.met":
+        "suficientes jugadores",
+    "story.tet.state.missed":
+        "no suficientes",
+    "story.tet.state.today":
+        "hoy",
+    "story.tet.state.future":
+        "próximamente",
+    "story.tet.noGroup":
+        "¿Sin grupo? Puedes jugar el evento y ganar tu insignia personal como siempre.",
+    "story.tet.open":
+        "Ver la historia del grupo",
+    "story.lanterns":
+        "Farolillos de Tết en el planeta",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

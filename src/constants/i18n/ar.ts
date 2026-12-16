@@ -3064,6 +3064,88 @@ const ar: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "قصة تشيب",
+    "story.chapter":
+        "الفصل {n}",
+    "story.new":
+        "جديد",
+    "story.read":
+        "مقروء",
+    "story.readNow":
+        "اقرأ الفصل",
+    "story.all":
+        "كل الفصول",
+    "story.locked":
+        "يُفتح عند المستوى {level}",
+    "story.level":
+        "الكوكب في المستوى {level}",
+    "story.nextAt":
+        "يُفتح الفصل التالي عندما يصل الكوكب إلى المستوى {level}. العبوا معًا لتحقيق هدف الأسبوع.",
+    "story.allOpen":
+        "فتحت مجموعتكم كل الفصول المتاحة. تأتي فصول جديدة مع الجزء القادم.",
+    "story.optional":
+        "القراءة اختيارية: يمكنك اللعب كالمعتاد دون أن تخسر شيئًا.",
+    "story.playToday":
+        "العب لعبة اليوم",
+    "story.later":
+        "لاحقًا",
+    "story.back":
+        "العودة إلى المجموعة",
+    "story.prev":
+        "الفصل السابق",
+    "story.next":
+        "الفصل التالي",
+    "story.viOnly":
+        "القصة متاحة بالفيتنامية فقط حاليًا.",
+    "story.signIn":
+        "سجّل الدخول لقراءة قصة مجموعتك.",
+    "story.notMember":
+        "أنت لست في هذه المجموعة، أو لم تعد موجودة.",
+    "story.noChapter":
+        "لا يوجد هذا الفصل.",
+    "story.lockedText":
+        "هذا الفصل بانتظار وصول كوكبكم إلى المستوى {level}.",
+    "story.chipAlt":
+        "تشيب، الروبوت الملّاح في محطة 9K",
+    "story.tet.title":
+        "هدف تيت لمجموعة {group}",
+    "story.tet.count":
+        "{n} / {goal} أيام",
+    "story.tet.short":
+        "تيت: {n}/{goal} أيام بعدد كافٍ",
+    "story.tet.rule":
+        "في 9 من 14 يومًا، يلعب نصف المجموعة على الأقل لعبة اليوم.",
+    "story.tet.reward":
+        "عند 9 أيام: تُعلَّق الفوانيس على الكوكب طوال الشهر القمري الأول وتنال المجموعة شارة تيت 2027.",
+    "story.tet.todayMet":
+        "لعب عدد كافٍ من المجموعة اليوم.",
+    "story.tet.todayNeed":
+        "اليوم يلزم أن يلعب نصف المجموعة على الأقل لعبة اليوم.",
+    "story.tet.reached":
+        "حققت مجموعتكم هدف تيت! الفوانيس معلّقة على كوكبكم.",
+    "story.tet.badge":
+        "شارة المجموعة · تيت 2027",
+    "story.tet.upcoming":
+        "يبدأ هدف تيت للمجموعة في {date}.",
+    "story.tet.ended":
+        "انتهى تيت: كان لمجموعتكم {n} أيام بعدد كافٍ.",
+    "story.tet.day":
+        "اليوم {n}: {state}",
+    "story.tet.state.met":
+        "عدد كافٍ",
+    "story.tet.state.missed":
+        "غير كافٍ",
+    "story.tet.state.today":
+        "اليوم",
+    "story.tet.state.future":
+        "قادم",
+    "story.tet.noGroup":
+        "لست في مجموعة؟ ما زال بإمكانك لعب الحدث ونيل شارتك الشخصية.",
+    "story.tet.open":
+        "اعرض قصة المجموعة",
+    "story.lanterns":
+        "فوانيس تيت معلّقة على الكوكب",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

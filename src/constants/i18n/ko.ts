@@ -3064,6 +3064,88 @@ const ko: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "칩의 이야기",
+    "story.chapter":
+        "{n}장",
+    "story.new":
+        "새 장",
+    "story.read":
+        "읽음",
+    "story.readNow":
+        "이 장 읽기",
+    "story.all":
+        "모든 장",
+    "story.locked":
+        "{level}레벨에 열려요",
+    "story.level":
+        "행성 {level}레벨",
+    "story.nextAt":
+        "행성이 {level}레벨이 되면 다음 장이 열려요. 함께 플레이해 주간 목표를 채워요.",
+    "story.allOpen":
+        "지금 있는 장을 모두 열었어요. 새 장은 다음 편과 함께 와요.",
+    "story.optional":
+        "읽기는 선택이에요. 안 읽어도 평소처럼 플레이하고 잃는 건 없어요.",
+    "story.playToday":
+        "오늘의 게임 하기",
+    "story.later":
+        "나중에",
+    "story.back":
+        "그룹으로 돌아가기",
+    "story.prev":
+        "이전 장",
+    "story.next":
+        "다음 장",
+    "story.viOnly":
+        "이야기는 지금은 베트남어로만 있어요.",
+    "story.signIn":
+        "로그인하고 그룹 이야기를 읽어요.",
+    "story.notMember":
+        "이 그룹의 멤버가 아니거나 그룹이 없어졌어요.",
+    "story.noChapter":
+        "이 장은 없어요.",
+    "story.lockedText":
+        "이 장은 행성이 {level}레벨이 되기를 기다려요.",
+    "story.chipAlt":
+        "9K 기지의 길잡이 로봇 칩",
+    "story.tet.title":
+        "{group}의 뗏 목표",
+    "story.tet.count":
+        "{n} / {goal}일",
+    "story.tet.short":
+        "뗏: {n}/{goal}일 인원 달성",
+    "story.tet.rule":
+        "14일 중 9일, 그룹의 절반 이상이 그날의 게임을 해요.",
+    "story.tet.reward":
+        "9일 달성: 음력 1월 내내 행성에 등불이 걸리고 모두 뗏 2027 배지를 받아요.",
+    "story.tet.todayMet":
+        "오늘은 인원이 다 찼어요.",
+    "story.tet.todayNeed":
+        "오늘은 그룹의 절반 이상이 그날의 게임을 해야 해요.",
+    "story.tet.reached":
+        "뗏 목표 달성! 행성에 등불이 걸렸어요.",
+    "story.tet.badge":
+        "그룹 배지 · 뗏 2027",
+    "story.tet.upcoming":
+        "그룹의 뗏 목표는 {date}에 시작해요.",
+    "story.tet.ended":
+        "뗏이 끝났어요: 인원이 찬 날은 {n}일이에요.",
+    "story.tet.day":
+        "{n}일차: {state}",
+    "story.tet.state.met":
+        "인원 달성",
+    "story.tet.state.missed":
+        "미달",
+    "story.tet.state.today":
+        "오늘",
+    "story.tet.state.future":
+        "예정",
+    "story.tet.noGroup":
+        "그룹이 없어도 이벤트를 하고 개인 배지를 받을 수 있어요.",
+    "story.tet.open":
+        "그룹 이야기 보기",
+    "story.lanterns":
+        "행성에 뗏 등불이 걸려 있어요",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

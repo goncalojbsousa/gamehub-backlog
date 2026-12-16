@@ -3064,6 +3064,88 @@ const ja: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "チップの物語",
+    "story.chapter":
+        "第{n}章",
+    "story.new":
+        "新着",
+    "story.read":
+        "既読",
+    "story.readNow":
+        "章を読む",
+    "story.all":
+        "すべての章",
+    "story.locked":
+        "レベル{level}で開放",
+    "story.level":
+        "惑星レベル{level}",
+    "story.nextAt":
+        "惑星がレベル{level}になると次の章が開きます。みんなで遊んで週の目標を達成しよう。",
+    "story.allOpen":
+        "今ある章はすべて開きました。新しい章は次のパートで届きます。",
+    "story.optional":
+        "読むのは自由です。読まなくても普段どおり遊べて、何も失いません。",
+    "story.playToday":
+        "今日のゲームで遊ぶ",
+    "story.later":
+        "あとで",
+    "story.back":
+        "グループに戻る",
+    "story.prev":
+        "前の章",
+    "story.next":
+        "次の章",
+    "story.viOnly":
+        "物語は今のところベトナム語のみです。",
+    "story.signIn":
+        "ログインしてグループの物語を読もう。",
+    "story.notMember":
+        "このグループのメンバーではないか、グループがもうありません。",
+    "story.noChapter":
+        "この章はありません。",
+    "story.lockedText":
+        "この章は惑星がレベル{level}になるのを待っています。",
+    "story.chipAlt":
+        "9Kステーションの案内ロボット、チップ",
+    "story.tet.title":
+        "{group}のテト目標",
+    "story.tet.count":
+        "{n} / {goal} 日",
+    "story.tet.short":
+        "テト：{n}/{goal}日 人数達成",
+    "story.tet.rule":
+        "14日のうち9日、グループの半数以上がその日のゲームで遊ぶ。",
+    "story.tet.reward":
+        "9日達成で、旧暦1月のあいだ惑星にちょうちんが灯り、全員にテト2027バッジ。",
+    "story.tet.todayMet":
+        "今日は人数が達成されました。",
+    "story.tet.todayNeed":
+        "今日はグループの半数以上がその日のゲームで遊ぶ必要があります。",
+    "story.tet.reached":
+        "テト目標達成！惑星にちょうちんが灯っています。",
+    "story.tet.badge":
+        "グループバッジ・テト2027",
+    "story.tet.upcoming":
+        "グループのテト目標は{date}に始まります。",
+    "story.tet.ended":
+        "テトは終了：人数達成は{n}日でした。",
+    "story.tet.day":
+        "{n}日目：{state}",
+    "story.tet.state.met":
+        "人数達成",
+    "story.tet.state.missed":
+        "未達成",
+    "story.tet.state.today":
+        "今日",
+    "story.tet.state.future":
+        "これから",
+    "story.tet.noGroup":
+        "グループに入っていなくても、イベントで遊んで個人バッジをもらえます。",
+    "story.tet.open":
+        "グループの物語を見る",
+    "story.lanterns":
+        "惑星にテトのちょうちん",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

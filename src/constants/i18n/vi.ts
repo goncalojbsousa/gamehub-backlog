@@ -3066,6 +3066,88 @@ const vi = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "Truyện của Chíp",
+    "story.chapter":
+        "Chương {n}",
+    "story.new":
+        "Mới",
+    "story.read":
+        "Đã đọc",
+    "story.readNow":
+        "Đọc chương",
+    "story.all":
+        "Mọi chương",
+    "story.locked":
+        "Mở ở cấp {level}",
+    "story.level":
+        "Hành tinh cấp {level}",
+    "story.nextAt":
+        "Chương sau mở khi hành tinh lên cấp {level}. Cùng chơi để đạt mục tiêu tuần nhé.",
+    "story.allOpen":
+        "Nhóm đã mở hết các chương hiện có. Chương mới sẽ đến cùng Khúc sau.",
+    "story.optional":
+        "Đọc là tuỳ chọn: không đọc vẫn chơi game bình thường, không mất gì.",
+    "story.playToday":
+        "Chơi game hôm nay",
+    "story.later":
+        "Để sau",
+    "story.back":
+        "Về trang nhóm",
+    "story.prev":
+        "Chương trước",
+    "story.next":
+        "Chương sau",
+    "story.viOnly":
+        "Truyện hiện chỉ có bằng tiếng Việt.",
+    "story.signIn":
+        "Đăng nhập để đọc truyện của nhóm.",
+    "story.notMember":
+        "Bạn không ở nhóm này, hoặc nhóm không còn nữa.",
+    "story.noChapter":
+        "Không có chương này.",
+    "story.lockedText":
+        "Chương này đang chờ hành tinh của nhóm lên cấp {level}.",
+    "story.chipAlt":
+        "Chíp, robot hoa tiêu của Trạm 9K",
+    "story.tet.title":
+        "Mục tiêu Tết của {group}",
+    "story.tet.count":
+        "{n} / {goal} ngày",
+    "story.tet.short":
+        "Tết: {n}/{goal} ngày đủ người",
+    "story.tet.rule":
+        "9 trong 14 ngày có ít nhất một nửa nhóm chơi game của ngày.",
+    "story.tet.reward":
+        "Đủ 9 ngày: hành tinh treo đèn lồng suốt tháng Giêng và cả nhóm nhận huy hiệu Tết 2027.",
+    "story.tet.todayMet":
+        "Hôm nay nhóm đã đủ người chơi.",
+    "story.tet.todayNeed":
+        "Hôm nay cần ít nhất một nửa nhóm chơi game của ngày.",
+    "story.tet.reached":
+        "Nhóm đã đạt mục tiêu Tết! Hành tinh đang treo đèn lồng.",
+    "story.tet.badge":
+        "Huy hiệu Tết 2027 của nhóm",
+    "story.tet.upcoming":
+        "Mục tiêu Tết của nhóm bắt đầu ngày {date}.",
+    "story.tet.ended":
+        "Lễ Tết đã kết thúc: nhóm có {n} ngày đủ người.",
+    "story.tet.day":
+        "Ngày {n}: {state}",
+    "story.tet.state.met":
+        "đủ người",
+    "story.tet.state.missed":
+        "chưa đủ",
+    "story.tet.state.today":
+        "hôm nay",
+    "story.tet.state.future":
+        "chưa tới",
+    "story.tet.noGroup":
+        "Chưa ở nhóm nào? Vẫn chơi sự kiện và nhận huy hiệu cá nhân như bình thường.",
+    "story.tet.open":
+        "Xem truyện của nhóm",
+    "story.lanterns":
+        "Hành tinh đang treo đèn lồng Tết",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

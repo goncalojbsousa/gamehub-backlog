@@ -3064,6 +3064,88 @@ const zh: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "奇普的故事",
+    "story.chapter":
+        "第 {n} 章",
+    "story.new":
+        "新",
+    "story.read":
+        "已读",
+    "story.readNow":
+        "阅读本章",
+    "story.all":
+        "全部章节",
+    "story.locked":
+        "{level} 级开启",
+    "story.level":
+        "星球等级 {level}",
+    "story.nextAt":
+        "星球达到 {level} 级时开启下一章。一起玩，完成每周目标吧。",
+    "story.allOpen":
+        "你们已开启目前所有章节。新章节将随下一部分到来。",
+    "story.optional":
+        "阅读是可选的：不读也照常玩游戏，不会失去任何东西。",
+    "story.playToday":
+        "玩今天的游戏",
+    "story.later":
+        "稍后",
+    "story.back":
+        "返回群组",
+    "story.prev":
+        "上一章",
+    "story.next":
+        "下一章",
+    "story.viOnly":
+        "故事目前只有越南语版本。",
+    "story.signIn":
+        "登录后阅读群组的故事。",
+    "story.notMember":
+        "你不在这个群组中，或该群组已不存在。",
+    "story.noChapter":
+        "没有这一章。",
+    "story.lockedText":
+        "本章等待你们的星球达到 {level} 级。",
+    "story.chipAlt":
+        "奇普，9K 站的领航机器人",
+    "story.tet.title":
+        "{group} 的春节目标",
+    "story.tet.count":
+        "{n} / {goal} 天",
+    "story.tet.short":
+        "春节：{n}/{goal} 天人数达标",
+    "story.tet.rule":
+        "14 天中有 9 天，至少一半成员玩当天的游戏。",
+    "story.tet.reward":
+        "达成 9 天：星球整个正月挂上灯笼，全组获得 2027 春节徽章。",
+    "story.tet.todayMet":
+        "今天小组人数已达标。",
+    "story.tet.todayNeed":
+        "今天需要至少一半成员玩当天的游戏。",
+    "story.tet.reached":
+        "小组完成了春节目标！星球已挂上灯笼。",
+    "story.tet.badge":
+        "小组徽章 · 2027 春节",
+    "story.tet.upcoming":
+        "小组春节目标将于 {date} 开始。",
+    "story.tet.ended":
+        "春节活动已结束：小组有 {n} 天人数达标。",
+    "story.tet.day":
+        "第 {n} 天：{state}",
+    "story.tet.state.met":
+        "人数达标",
+    "story.tet.state.missed":
+        "未达标",
+    "story.tet.state.today":
+        "今天",
+    "story.tet.state.future":
+        "未到",
+    "story.tet.noGroup":
+        "还没加入群组？照样可以参加活动并获得个人徽章。",
+    "story.tet.open":
+        "查看小组故事",
+    "story.lanterns":
+        "星球上挂着春节灯笼",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──

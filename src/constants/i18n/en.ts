@@ -3064,6 +3064,88 @@ const en: Catalogue = {
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "Chíp's story",
+    "story.chapter":
+        "Chapter {n}",
+    "story.new":
+        "New",
+    "story.read":
+        "Read",
+    "story.readNow":
+        "Read the chapter",
+    "story.all":
+        "All chapters",
+    "story.locked":
+        "Opens at level {level}",
+    "story.level":
+        "Planet level {level}",
+    "story.nextAt":
+        "The next chapter opens when the planet reaches level {level}. Play together to hit the weekly goal.",
+    "story.allOpen":
+        "Your group has opened every chapter so far. New chapters come with the next part.",
+    "story.optional":
+        "Reading is optional: skip it and play as usual, you lose nothing.",
+    "story.playToday":
+        "Play today's game",
+    "story.later":
+        "Later",
+    "story.back":
+        "Back to the group",
+    "story.prev":
+        "Previous chapter",
+    "story.next":
+        "Next chapter",
+    "story.viOnly":
+        "The story is in Vietnamese for now.",
+    "story.signIn":
+        "Sign in to read your group's story.",
+    "story.notMember":
+        "You are not in this group, or it no longer exists.",
+    "story.noChapter":
+        "There is no such chapter.",
+    "story.lockedText":
+        "This chapter is waiting for your planet to reach level {level}.",
+    "story.chipAlt":
+        "Chíp, the navigator robot of Station 9K",
+    "story.tet.title":
+        "{group}'s Tết goal",
+    "story.tet.count":
+        "{n} / {goal} days",
+    "story.tet.short":
+        "Tết: {n}/{goal} days with enough players",
+    "story.tet.rule":
+        "On 9 of the 14 days, at least half the group plays the day's game.",
+    "story.tet.reward":
+        "Reach 9 days: lanterns hang on your planet all through the first lunar month and everyone gets the Tết 2027 badge.",
+    "story.tet.todayMet":
+        "Enough of the group has played today.",
+    "story.tet.todayNeed":
+        "Today, at least half the group needs to play the day's game.",
+    "story.tet.reached":
+        "Your group reached the Tết goal! Lanterns are up on your planet.",
+    "story.tet.badge":
+        "Group badge · Tết 2027",
+    "story.tet.upcoming":
+        "The group's Tết goal starts on {date}.",
+    "story.tet.ended":
+        "Tết is over: your group had {n} days with enough players.",
+    "story.tet.day":
+        "Day {n}: {state}",
+    "story.tet.state.met":
+        "enough players",
+    "story.tet.state.missed":
+        "not enough",
+    "story.tet.state.today":
+        "today",
+    "story.tet.state.future":
+        "coming up",
+    "story.tet.noGroup":
+        "Not in a group? You can still play the event and earn your own badge as usual.",
+    "story.tet.open":
+        "See your group's story",
+    "story.lanterns":
+        "Tết lanterns hang on the planet",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
