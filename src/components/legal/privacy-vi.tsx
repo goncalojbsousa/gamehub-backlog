@@ -68,6 +68,10 @@ const PrivacyVi = () => (
             <UL>
                 <li>Tài khoản dưới 18 tuổi bị giới hạn 60 phút mỗi game và 180 phút mỗi ngày, tính trên mọi thiết bị (Nghị định 147/2024/NĐ-CP).</li>
                 <li>Hồ sơ và đánh giá của tài khoản dưới 18 tuổi luôn ở chế độ riêng tư với người ngoài nhóm bạn.</li>
+                <li>
+                    Trong nhóm gia đình, người dưới 18 tuổi có thể tự bật “Cho ba mẹ đồng hành”. Khi đó những người được chủ nhóm đặt làm ba mẹ (từ 18 tuổi theo năm
+                    sinh đã khai) thấy game và số phút đã chơi trong 7 ngày, và đặt được số phút mỗi ngày. Tắt mục này hoặc rời nhóm là ngừng chia sẻ ngay.
+                </li>
                 <li>Ảnh tổng kết và link chia sẻ không có thời gian chơi hay tên thật.</li>
             </UL>
 

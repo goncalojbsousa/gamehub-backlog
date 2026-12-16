@@ -12,8 +12,9 @@ import { PlayIcon } from "@/src/components/svg/navigation/play-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import { NAV_ITEMS, activeNav, type NavHref } from "@/src/lib/activeNav";
 
-/** Entries that fit beside the logo from `md` up; the rest need `2xl`. */
-const ALWAYS_SHOWN = 3;
+/** Entries that fit beside the logo from `md` up, and from `2xl` up. The rest are in the menu button, so the search field keeps its width. */
+const SHOWN_MD = 3;
+const SHOWN_2XL = 5;
 
 /** The entry of the page being viewed: filled with the accent colour, so it reads at a glance in both themes. */
 const ACTIVE = "bg-color_accent font-semibold text-white shadow-sm dark:text-background";
@@ -22,6 +23,8 @@ const ICONS: Record<NavHref, ReactNode> = {
     "/": <HomeIcon className="h-5 w-5 fill-current" />,
     "/play": <PlayIcon className="h-5 w-5 fill-current" />,
     "/daily": "★",
+    "/friends": "👥",
+    "/family": "🏠",
     "/gamification": <span className="text-xs font-bold">XP</span>,
     "/playground": "🕹",
     "/pc": "🎮",
@@ -31,9 +34,14 @@ const ICONS: Record<NavHref, ReactNode> = {
 export const NavbarLinks = () => {
     const { t } = useLanguage();
     const active = activeNav(usePathname());
-    /** From `md` to `2xl` the current entry can be inside the menu button: the button takes the colour then. */
-    const activeInMenu = NAV_ITEMS.findIndex((item) => item.href === active) >= ALWAYS_SHOWN;
-    const iconFill = activeInMenu ? 'fill-color_icons md:fill-white md:dark:fill-background' : 'fill-color_icons';
+    /** From `md` up the current entry can be inside the menu button: the button takes the colour then. */
+    const position = NAV_ITEMS.findIndex((item) => item.href === active);
+    const inMenu = position < SHOWN_MD ? 'no' : position < SHOWN_2XL ? 'below2xl' : 'yes';
+    const iconFill = {
+        no: 'fill-color_icons',
+        below2xl: 'fill-color_icons md:fill-white md:dark:fill-background 2xl:fill-color_icons 2xl:dark:fill-color_icons',
+        yes: 'fill-color_icons md:fill-white md:dark:fill-background',
+    }[inMenu];
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const menuIconRef = useRef<HTMLImageElement>(null);
@@ -78,15 +86,14 @@ export const NavbarLinks = () => {
                 <Logo className="fill-color_icons h-9 w-auto shrink-0 sm:h-10" />
             </Link>
 
-            {/* The first three always fit; the rest join them on wide screens
-                and are in the menu button everywhere else. */}
+            {/* The first entries, as many as fit; the menu button has them all. */}
             <div className="hidden md:flex shrink-0 items-center gap-1 lg:gap-2">
-                {NAV_ITEMS.filter((item) => item.href !== '/search').map((item, i) => (
+                {NAV_ITEMS.slice(0, SHOWN_2XL).map((item, i) => (
                     <Link
                         key={item.href}
                         href={item.href}
                         aria-current={item.href === active ? 'page' : undefined}
-                        className={`${i < ALWAYS_SHOWN ? '' : 'hidden 2xl:inline-block '}whitespace-nowrap rounded-lg px-3 py-2 text-base transition duration-200 select-none ${
+                        className={`${i < SHOWN_MD ? '' : 'hidden 2xl:inline-block '}whitespace-nowrap rounded-lg px-3 py-2 text-base transition duration-200 select-none ${
                             item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover hover:shadow-md'
                         }`}
                     >
@@ -96,10 +103,10 @@ export const NavbarLinks = () => {
             </div>
 
             {/* MENU BUTTON */}
-            <div className="flex items-center 2xl:hidden" ref={menuIconRef}>
+            <div className="flex items-center" ref={menuIconRef}>
                 <button
-                    className={`flex h-11 w-11 items-center justify-center rounded-lg transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
-                        activeInMenu ? "hover:bg-color_hover md:bg-color_accent" : "hover:bg-color_hover"
+                    className={`flex h-11 w-11 items-center justify-center rounded-lg hover:bg-color_hover transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
+                        { no: "", below2xl: "md:bg-color_accent 2xl:bg-transparent", yes: "md:bg-color_accent" }[inMenu]
                     }`}
                     onClick={toggleMobileMenu}
                     aria-label={t('nav.menu')}
@@ -115,7 +122,7 @@ export const NavbarLinks = () => {
 
             {/* MENU MOBILE */}
             {isMobileMenuOpen && (
-                <div className="absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50 2xl:hidden" ref={menuRef}>
+                <div className="absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50" ref={menuRef}>
                     <div className="container mx-auto px-4 py-4">
                         <div className="flex flex-col gap-1 sm:grid sm:grid-cols-2 sm:gap-2">
                             {NAV_ITEMS.map((item) => (

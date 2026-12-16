@@ -38,7 +38,7 @@ export function TimeGuardPanel({ state, onDismissWarn, onSkipBreak }: Props) {
             <div role="alert" className="flex min-h-[420px] flex-col items-center justify-center gap-4 p-10 text-center">
                 <div aria-hidden className="text-5xl">🌙</div>
                 <h2 className="text-xl font-bold text-color_text">{t(state.scope === 'age' ? 'time.ageTitle' : 'time.hitTitle', { age: state.age ?? 18 })}</h2>
-                <p className="max-w-md text-sm text-color_text_sec">{t(key)}</p>
+                <p className="max-w-md text-sm text-color_text_sec">{t(key, { minutes: state.dayMinutes ?? 180 })}</p>
                 <div className="flex flex-wrap justify-center gap-3">
                     <Link href="/me/time" className="rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90">
                         {t('time.seeToday')}

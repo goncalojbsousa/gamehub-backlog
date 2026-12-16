@@ -1930,7 +1930,7 @@ const ja: Catalogue = {
     "time.hitGame":
         "今日はこのゲームを60分遊びました。また明日！",
     "time.hitDay":
-        "今日はGame9Kで180分遊びました。また明日！",
+        "今日はGame9Kで{minutes}分遊びました。また明日！",
     "time.ageTitle":
         "このゲームは{age}歳以上が対象です",
     "time.ageBlocked":
@@ -1990,7 +1990,7 @@ const ja: Catalogue = {
     "friends.title":
         "フレンドグループ",
     "friends.subtitle":
-        "友だちや家族と毎週XPを競おう。チャットなし、プレイ時間は誰にも見えません。",
+        "友だちと毎週XPを競おう。チャットなし、プレイ時間は誰にも見えません。",
     "friends.signInText":
         "グループの作成・参加にはログインが必要です。",
     "friends.members":
@@ -2035,8 +2035,6 @@ const ja: Catalogue = {
         "少し待ってからもう一度。",
     "friends.err.generic":
         "エラーが発生しました。もう一度お試しください。",
-    "friends.back":
-        "グループ",
     "friends.weekNote":
         "週間ランキングは月曜から",
     "friends.board":
@@ -2081,6 +2079,20 @@ const ja: Catalogue = {
         "最後のメンバーです。退出するとグループは削除されます。続けますか？",
     "nav.friends":
         "フレンド",
+    "nav.family":
+        "家族",
+    "family.title":
+        "家族",
+    "family.subtitle":
+        "毎週XPを競い、家族にゲームを送り、保護者が見守れます。チャットなし。",
+    "family.empty":
+        "家族グループがまだありません。作成してコードを家族に送りましょう。",
+    "family.groupNameHint":
+        "例：わが家",
+    "family.limitNote":
+        "18歳未満のアカウントは1ゲーム60分、1日180分まで遊べます。",
+    "family.limitLink":
+        "自分のプレイ時間を見る",
     "play.hiddenTitle":
         "ゲームは一時非公開です",
     "play.hiddenText":
@@ -2458,9 +2470,9 @@ const ja: Catalogue = {
     "about.reason6Text":
         "家族のグループを作り、毎週競って、お互いの記録を更新しよう。",
     "about.reason7Title":
-        "リンク1つで子どもにゲームを送る",
+        "直接でもリンクでも、子どもにゲームを送れる",
     "about.reason7Text":
-        "Zalo、Messenger、またはリンクのコピーで。タップするだけ、アカウント不要。",
+        "家族グループなら、ゲームが子どものホームに直接表示されます。ZaloやMessengerでリンクを送ってもOK。タップするだけ、アカウント不要。",
     "about.reason8Title":
         "開いてすぐ遊べる",
     "about.reason8Text":

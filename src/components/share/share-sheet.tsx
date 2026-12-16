@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
+import { SendToFamily } from './send-to-family';
 import { createShare, shareUrl, type ShareChannel, type ShareKind } from '@/src/lib/share/client';
 
 export interface ShareTarget {
@@ -115,7 +116,7 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="share-title"
-                className="w-full max-w-md rounded-t-2xl bg-color_sec p-5 shadow-2xl sm:rounded-2xl"
+                className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-color_sec p-5 shadow-2xl sm:rounded-2xl"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="mb-4 flex items-center justify-between">
@@ -165,6 +166,7 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
                         {notice}
                     </p>
                 ) : null}
+                {target.gameSlug ? <SendToFamily gameSlug={target.gameSlug} /> : null}
             </div>
         </div>
     );

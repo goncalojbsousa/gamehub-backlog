@@ -41,7 +41,7 @@ Cập nhật: 16/12/2026. Các dòng trong bảng đã gộp vào `main` (PR #76
 | Mạt chược | Gỡ hẳn 129 game mạt chược (bị xem là cờ bạc); trò trí nhớ có nhóm riêng “Trí nhớ”; tự chặn khi nhập game mới | `20261217120000_remove_mahjong_games` |
 | Tải trang | Trang dựng sẵn, phần còn lại tải song song, lỗi thì ẩn; chỉ tải ngôn ngữ đang dùng (`docs/async-first-loading.md`) | PR #94 |
 
-45 migration đầu đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum (đối chiếu ngày 16/12/2026). Migration thứ 46 (`20261217120000_remove_mahjong_games`) và 47 (`20261217130000_studio_legal`) chờ chủ dự án duyệt. `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
+48 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum (đối chiếu ngày 16/12/2026). `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
 
 ## Quyết định đã tự đưa ra (có thể đổi)
 

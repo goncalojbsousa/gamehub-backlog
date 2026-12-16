@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * C3 · `/friends/[id]`: this week's board (XP since Monday, streak, pinned
+ * C3 · `/friends/[id]` and `/family/[id]`: this week's board (XP since Monday, streak, pinned
  * record), invites with QR, and my own settings (nickname, pause sharing, leave).
- * No chat, no play time: only what the spec lets friends see.
+ * No chat and, among friends, no play time. A family group adds FamilyPanel.
  */
 
 import Link from 'next/link';
@@ -13,7 +13,9 @@ import { useSession } from 'next-auth/react';
 import QrCode from '@/src/components/qr-code';
 import { useLanguage } from '@/src/context/languageContext';
 import type { BoardRow } from '@/src/lib/friends/server';
-import { SignInNeeded, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
+import type { GroupKind } from '@/src/lib/friends/rules';
+import { FamilyPanel } from '../../family/family-panel';
+import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
 interface Invite {
     id: string;
@@ -26,12 +28,13 @@ interface Invite {
 interface Board {
     id: string;
     name: string;
+    kind: GroupKind;
     weekStart: string;
     rows: BoardRow[];
     invites: Invite[];
 }
 
-export function GroupView({ id }: { id: string }) {
+export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKind }) {
     const { t, locale } = useLanguage();
     const { status } = useSession();
     const router = useRouter();
@@ -48,9 +51,11 @@ export function GroupView({ id }: { id: string }) {
         const r = await api<Board>(`/api/friends/${id}`);
         if (r.ok) {
             setBoard(r.data);
+            // An address kept from before the two menus were split.
+            if (r.data.kind !== kind) router.replace(`${BASE[r.data.kind]}/${id}`);
             setNickname((n) => n || r.data.rows.find((x) => x.me)?.nickname || '');
         } else if (r.status === 404 || r.status === 400) setMissing(true);
-    }, [id]);
+    }, [id, kind, router]);
 
     useEffect(() => {
         if (status === 'authenticated') void load();
@@ -60,7 +65,7 @@ export function GroupView({ id }: { id: string }) {
     if (status !== 'authenticated') {
         return (
             <div className="container mx-auto max-w-2xl px-4 py-6">
-                <SignInNeeded next={`/friends/${id}`} />
+                <SignInNeeded next={`${BASE[kind]}/${id}`} />
             </div>
         );
     }
@@ -68,7 +73,7 @@ export function GroupView({ id }: { id: string }) {
         return (
             <div className="container mx-auto max-w-2xl px-4 py-6">
                 <p className="text-color_text">{t('friends.err.notMember')}</p>
-                <Link href="/friends" className={`${secondary} mt-4 inline-block`}>{t('friends.back')}</Link>
+                <Link href={BASE[kind]} className={`${secondary} mt-4 inline-block`}>{t(TITLE[kind])}</Link>
             </div>
         );
     }
@@ -76,7 +81,7 @@ export function GroupView({ id }: { id: string }) {
 
     const me = board.rows.find((r) => r.me);
     const owner = me?.role === 'OWNER';
-    const joinUrl = fresh ? `${window.location.origin}/friends?code=${fresh.code}` : '';
+    const joinUrl = fresh ? `${window.location.origin}${BASE[board.kind]}?code=${fresh.code}` : '';
     const time = (iso: string) => new Date(iso).toLocaleString(locale, { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' });
 
     const run = async (fn: () => Promise<{ ok: boolean; data: { code?: string } }>) => {
@@ -103,13 +108,13 @@ export function GroupView({ id }: { id: string }) {
     const leave = async () => {
         if (!window.confirm(t(board.rows.length === 1 ? 'friends.leaveLast' : owner ? 'friends.leaveOwner' : 'friends.leaveAsk'))) return;
         const r = await api(`/api/friends/${id}/leave`, { method: 'POST' });
-        if (r.ok) router.push('/friends');
+        if (r.ok) router.push(BASE[kind]);
         else setMessage(errorText(r.data.code));
     };
 
     return (
         <div className="container mx-auto max-w-2xl px-4 py-6">
-            <Link href="/friends" className="text-sm text-color_text_sec hover:text-color_text">← {t('friends.back')}</Link>
+            <Link href={BASE[kind]} className="text-sm text-color_text_sec hover:text-color_text">← {t(TITLE[kind])}</Link>
             <h1 className="mt-2 text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
             <p className="mt-1 text-sm text-color_text_sec">{t('friends.members', { n: board.rows.length })} · {t('friends.weekNote')}</p>
 
@@ -141,6 +146,8 @@ export function GroupView({ id }: { id: string }) {
                     ))}
                 </ol>
             </section>
+
+            {board.kind === 'FAMILY' ? <FamilyPanel id={id} /> : null}
 
             <section aria-labelledby="fr-invite" className={`${card} mt-4`}>
                 <h2 id="fr-invite" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>

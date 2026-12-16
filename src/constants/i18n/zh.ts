@@ -1930,7 +1930,7 @@ const zh: Catalogue = {
     "time.hitGame":
         "你今天已经玩这个游戏 60 分钟了。明天见！",
     "time.hitDay":
-        "你今天已在 Game9K 玩了 180 分钟。明天见！",
+        "你今天已在 Game9K 玩了 {minutes} 分钟。明天见！",
     "time.ageTitle":
         "此游戏适合 {age} 岁及以上玩家",
     "time.ageBlocked":
@@ -1990,7 +1990,7 @@ const zh: Catalogue = {
     "friends.title":
         "好友群组",
     "friends.subtitle":
-        "每周和朋友家人比拼 XP。没有聊天，也没人看到你的游戏时间。",
+        "每周和朋友比拼 XP。没有聊天，也没人看到你的游戏时间。",
     "friends.signInText":
         "登录后即可创建或加入好友群组。",
     "friends.members":
@@ -2035,8 +2035,6 @@ const zh: Catalogue = {
         "请稍后再试。",
     "friends.err.generic":
         "出错了，请重试。",
-    "friends.back":
-        "好友群组",
     "friends.weekNote":
         "周榜从周一开始",
     "friends.board":
@@ -2081,6 +2079,20 @@ const zh: Catalogue = {
         "你是最后一位成员，退出将删除群组。继续？",
     "nav.friends":
         "好友",
+    "nav.family":
+        "家庭",
+    "family.title":
+        "家庭",
+    "family.subtitle":
+        "每周比拼 XP，互送游戏，父母陪伴孩子。没有聊天。",
+    "family.empty":
+        "你还没有家庭群组。创建一个并把邀请码发给家人。",
+    "family.groupNameHint":
+        "例如：我们家",
+    "family.limitNote":
+        "未满 18 岁的账号每个游戏最多玩 60 分钟，每天最多 180 分钟。",
+    "family.limitLink":
+        "查看我的游戏时间",
     "play.hiddenTitle":
         "游戏暂时隐藏",
     "play.hiddenText":
@@ -2458,9 +2470,9 @@ const zh: Catalogue = {
     "about.reason6Text":
         "为家人建一个小组，每周比一比，刷新彼此的纪录。",
     "about.reason7Title":
-        "一个链接把游戏发给孩子",
+        "直接或用链接把游戏发给孩子",
     "about.reason7Text":
-        "通过 Zalo、Messenger 或复制链接。点一下就能玩，无需账号。",
+        "在家庭小组里，游戏会直接出现在孩子的首页。也可以通过 Zalo、Messenger 发链接：点一下就能玩，无需账号。",
     "about.reason8Title":
         "打开就玩",
     "about.reason8Text":

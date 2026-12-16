@@ -1930,7 +1930,7 @@ const it: Catalogue = {
     "time.hitGame":
         "Oggi hai giocato 60 minuti a questo gioco. A domani!",
     "time.hitDay":
-        "Oggi hai giocato 180 minuti su Game9K. A domani!",
+        "Oggi hai giocato {minutes} minuti su Game9K. A domani!",
     "time.ageTitle":
         "Questo gioco è per chi ha almeno {age} anni",
     "time.ageBlocked":
@@ -1990,7 +1990,7 @@ const it: Catalogue = {
     "friends.title":
         "Gruppi di amici",
     "friends.subtitle":
-        "Gara di XP ogni settimana con amici e famiglia. Niente chat, nessuno vede il tuo tempo di gioco.",
+        "Gara di XP ogni settimana con amici. Niente chat, nessuno vede il tuo tempo di gioco.",
     "friends.signInText":
         "Accedi per creare o entrare in un gruppo.",
     "friends.members":
@@ -2035,8 +2035,6 @@ const it: Catalogue = {
         "Rallenta e riprova.",
     "friends.err.generic":
         "Qualcosa è andato storto. Riprova.",
-    "friends.back":
-        "Gruppi",
     "friends.weekNote":
         "La classifica settimanale parte lunedì",
     "friends.board":
@@ -2081,6 +2079,20 @@ const it: Catalogue = {
         "Sei l'ultimo membro. Uscendo il gruppo verrà eliminato. Continuare?",
     "nav.friends":
         "Amici",
+    "nav.family":
+        "Famiglia",
+    "family.title":
+        "Famiglia",
+    "family.subtitle":
+        "Gara di XP ogni settimana, giochi inviati in famiglia, genitori accanto ai figli. Niente chat.",
+    "family.empty":
+        "Non hai ancora un gruppo famiglia. Creane uno e invia il codice ai tuoi.",
+    "family.groupNameHint":
+        "es. Casa nostra",
+    "family.limitNote":
+        "Gli account sotto i 18 anni possono giocare fino a 60 minuti per gioco e 180 al giorno.",
+    "family.limitLink":
+        "Vedi il mio tempo di gioco",
     "play.hiddenTitle":
         "Gioco temporaneamente nascosto",
     "play.hiddenText":
@@ -2458,9 +2470,9 @@ const it: Catalogue = {
     "about.reason6Text":
         "Crea un gruppo per la famiglia, gareggiate ogni settimana e battete i vostri record.",
     "about.reason7Title":
-        "Manda un gioco a tuo figlio con un link",
+        "Manda giochi a tuo figlio, direttamente o con un link",
     "about.reason7Text":
-        "Con Zalo, Messenger o copiando il link. Un tocco e gioca, senza account.",
+        "In un gruppo famiglia, il gioco appare nella home di tuo figlio. Oppure manda un link con Zalo o Messenger: un tocco e gioca, senza account.",
     "about.reason8Title":
         "Apri e gioca",
     "about.reason8Text":

@@ -19,6 +19,7 @@ interface Report {
     birthYear: number | null;
     minor: boolean;
     pendingBirthYear: number | null;
+    dayLimitMs?: number;
     today: { day: string; games: { gameSlug: string; title: string; ms: number }[] };
     history: { day: string; ms: number }[];
 }
@@ -76,6 +77,7 @@ export function MyTimeView() {
     }, [local, server]);
 
     const minor = server?.minor ?? player?.progress?.age?.minor ?? false;
+    const dayLimit = server?.dayLimitMs ?? player?.progress?.age?.dayLimitMs ?? DAY_LIMIT_MS;
     const maxDay = Math.max(DAY_LIMIT_MS / 3, ...view.days.map((d) => d.ms));
     const weekday = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short' });
 
@@ -90,9 +92,9 @@ export function MyTimeView() {
                 <h2 id="time-today" className="text-sm font-semibold uppercase tracking-wide text-color_text_sec">{t('time.today')}</h2>
                 <p className="mt-2 text-3xl font-bold text-color_text">
                     {t('time.minutes', { n: minutes(view.total) })}
-                    {minor ? <span className="ml-2 text-base font-normal text-color_text_sec">/ {t('time.minutes', { n: minutes(DAY_LIMIT_MS) })}</span> : null}
+                    {minor ? <span className="ml-2 text-base font-normal text-color_text_sec">/ {t('time.minutes', { n: minutes(dayLimit) })}</span> : null}
                 </p>
-                {minor ? <Bar value={view.total} max={DAY_LIMIT_MS} /> : null}
+                {minor ? <Bar value={view.total} max={dayLimit} /> : null}
                 {view.list.length === 0 ? <p className="mt-4 text-sm text-color_text_sec">{t('time.none')}</p> : null}
                 <ul className="mt-4 space-y-3">
                     {view.list.map((g) => (

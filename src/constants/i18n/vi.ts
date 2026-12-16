@@ -1932,7 +1932,7 @@ const vi = {
     "time.hitGame":
         "Bạn đã chơi game này 60 phút hôm nay. Hẹn bạn ngày mai nhé!",
     "time.hitDay":
-        "Bạn đã chơi đủ 180 phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
+        "Bạn đã chơi đủ {minutes} phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
     "time.ageTitle":
         "Game này dành cho người từ {age} tuổi",
     "time.ageBlocked":
@@ -1992,7 +1992,7 @@ const vi = {
     "friends.title":
         "Nhóm bạn",
     "friends.subtitle":
-        "Đua XP mỗi tuần với bạn bè và gia đình. Không nhắn tin, không ai thấy thời gian chơi của bạn.",
+        "Đua XP mỗi tuần với bạn bè. Không nhắn tin, không ai thấy thời gian chơi của bạn.",
     "friends.signInText":
         "Đăng nhập để tạo hoặc vào nhóm bạn.",
     "friends.members":
@@ -2020,7 +2020,7 @@ const vi = {
     "friends.groupName":
         "Tên nhóm",
     "friends.groupNameHint":
-        "Ví dụ: Lớp 10A, Cả nhà",
+        "Ví dụ: Lớp 10A, Hội đá bóng",
     "friends.create":
         "Tạo nhóm",
     "friends.err.tooMany":
@@ -2037,8 +2037,6 @@ const vi = {
         "Chậm lại một chút rồi thử lại nhé.",
     "friends.err.generic":
         "Có lỗi xảy ra. Vui lòng thử lại.",
-    "friends.back":
-        "Nhóm bạn",
     "friends.weekNote":
         "Bảng tuần tính từ thứ Hai",
     "friends.board":
@@ -2083,6 +2081,20 @@ const vi = {
         "Bạn là người cuối cùng. Rời nhóm sẽ xoá nhóm. Tiếp tục?",
     "nav.friends":
         "Nhóm bạn",
+    "nav.family":
+        "Nhóm gia đình",
+    "family.title":
+        "Nhóm gia đình",
+    "family.subtitle":
+        "Đua XP mỗi tuần, gửi game cho nhau, ba mẹ đồng hành với con. Không nhắn tin.",
+    "family.empty":
+        "Bạn chưa có nhóm gia đình. Tạo một nhóm rồi gửi mã mời cho người nhà.",
+    "family.groupNameHint":
+        "Ví dụ: Cả nhà, Nhà ngoại",
+    "family.limitNote":
+        "Tài khoản dưới 18 tuổi được chơi tối đa 60 phút mỗi game và 180 phút mỗi ngày.",
+    "family.limitLink":
+        "Xem giờ chơi của tôi",
     "play.hiddenTitle":
         "Game tạm ẩn",
     "play.hiddenText":
@@ -2460,9 +2472,9 @@ const vi = {
     "about.reason6Text":
         "Lập nhóm cho cả nhà, cùng đua điểm mỗi tuần và vượt kỷ lục của nhau.",
     "about.reason7Title":
-        "Gửi game cho con bằng một link",
+        "Gửi game cho con, trực tiếp hoặc qua link",
     "about.reason7Text":
-        "Qua Zalo, Messenger hoặc sao chép link. Con bấm là chơi, không cần tài khoản.",
+        "Trong nhóm gia đình, game hiện thẳng ở trang chủ của con. Hoặc gửi link qua Zalo, Messenger: con bấm là chơi, không cần tài khoản.",
     "about.reason8Title":
         "Mở là chơi",
     "about.reason8Text":

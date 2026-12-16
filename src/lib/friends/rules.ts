@@ -3,6 +3,17 @@
  */
 import { createHash, randomInt } from 'node:crypto';
 
+export const GROUP_KINDS = ['FRIENDS', 'FAMILY'] as const;
+export type GroupKind = (typeof GROUP_KINDS)[number];
+
+/** Ready-made lines that go with a game sent inside the family; there is no free text. */
+export const GIFT_NOTES = ['TRY', 'TOGETHER', 'BEAT', 'RELAX'] as const;
+export type GiftNote = (typeof GIFT_NOTES)[number];
+/** Day limits a parent can choose (180 is the legal maximum for under-18s). */
+export const DAILY_MINUTES = [30, 60, 90, 120, 180] as const;
+/** Games one person can send per group in 24 hours. */
+export const GIFTS_PER_DAY = 20;
+
 export const MAX_GROUPS_PER_PLAYER = 5;
 export const MAX_MEMBERS = 50;
 export const INVITE_TTL_MS = 24 * 60 * 60_000;

@@ -1930,7 +1930,7 @@ const ko: Catalogue = {
     "time.hitGame":
         "오늘 이 게임을 60분 했어요. 내일 만나요!",
     "time.hitDay":
-        "오늘 Game9K에서 180분 했어요. 내일 만나요!",
+        "오늘 Game9K에서 {minutes}분 했어요. 내일 만나요!",
     "time.ageTitle":
         "이 게임은 {age}세 이상용이에요",
     "time.ageBlocked":
@@ -1990,7 +1990,7 @@ const ko: Catalogue = {
     "friends.title":
         "친구 그룹",
     "friends.subtitle":
-        "친구, 가족과 매주 XP 경쟁. 채팅 없음, 플레이 시간은 아무도 못 봐요.",
+        "친구와 매주 XP 경쟁. 채팅 없음, 플레이 시간은 아무도 못 봐요.",
     "friends.signInText":
         "그룹을 만들거나 참여하려면 로그인하세요.",
     "friends.members":
@@ -2035,8 +2035,6 @@ const ko: Catalogue = {
         "잠시 후 다시 시도하세요.",
     "friends.err.generic":
         "문제가 생겼어요. 다시 시도하세요.",
-    "friends.back":
-        "친구 그룹",
     "friends.weekNote":
         "주간 순위는 월요일부터",
     "friends.board":
@@ -2081,6 +2079,20 @@ const ko: Catalogue = {
         "마지막 멤버예요. 나가면 그룹이 삭제돼요. 계속할까요?",
     "nav.friends":
         "친구",
+    "nav.family":
+        "가족",
+    "family.title":
+        "가족",
+    "family.subtitle":
+        "매주 XP로 겨루고, 가족에게 게임을 보내고, 부모가 함께해요. 채팅 없음.",
+    "family.empty":
+        "아직 가족 그룹이 없어요. 그룹을 만들고 가족에게 코드를 보내세요.",
+    "family.groupNameHint":
+        "예: 우리 집",
+    "family.limitNote":
+        "18세 미만 계정은 게임당 60분, 하루 180분까지 플레이할 수 있어요.",
+    "family.limitLink":
+        "내 플레이 시간 보기",
     "play.hiddenTitle":
         "게임이 잠시 숨겨졌어요",
     "play.hiddenText":
@@ -2458,9 +2470,9 @@ const ko: Catalogue = {
     "about.reason6Text":
         "가족 그룹을 만들어 매주 겨루고 서로의 기록을 깨 보세요.",
     "about.reason7Title":
-        "링크 하나로 아이에게 게임 보내기",
+        "아이에게 게임을 바로, 또는 링크로 보내기",
     "about.reason7Text":
-        "Zalo, Messenger 또는 링크 복사로. 한 번 누르면 바로 플레이, 계정이 필요 없어요.",
+        "가족 그룹에서는 게임이 아이의 홈 화면에 바로 나타나요. Zalo나 Messenger로 링크를 보내도 돼요. 한 번 누르면 플레이, 계정이 필요 없어요.",
     "about.reason8Title":
         "열면 바로 플레이",
     "about.reason8Text":

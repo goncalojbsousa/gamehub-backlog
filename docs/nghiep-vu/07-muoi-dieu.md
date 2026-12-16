@@ -12,7 +12,7 @@ Ngày: 16/12/2026. Chủ dự án yêu cầu: mọi tính năng phải bám 10 �
 | 4 | Chơi cùng nhóm bạn | `/friends`, link thách đấu; không có chat |
 | 5 | Cha mẹ yên tâm | 60 phút mỗi game, 180 phút mỗi ngày; hồ sơ riêng tư; nhãn tuổi 12+, 16+ và 18+ chặn theo năm sinh |
 | 6 | Cả nhà cùng chơi | Nhóm gia đình, bảng tuần |
-| 7 | Gửi game cho con | Gián tiếp: nút “Chia sẻ” ngay trên trang chơi. Trực tiếp vào trang chủ của con: có trong PR Nhóm gia đình |
+| 7 | Gửi game cho con | Gián tiếp: nút “Chia sẻ” ngay trên trang chơi. Trực tiếp: gửi trong nhóm gia đình, game hiện ở trang chủ của con |
 | 8 | Mở là chơi | Không cài, không tài khoản; trên điện thoại khung game nằm ngay dưới tên game |
 | 9 | Tự làm game, gửi game | `/playground`, `/studio` |
 | 10 | Nói thật, làm rõ | Công thức Q công khai; không thưởng tiền; không số người dùng ảo |

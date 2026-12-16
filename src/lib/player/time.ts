@@ -10,7 +10,7 @@ import { prisma } from '@/src/lib/prisma';
 import { minAge } from '@/src/data/age-ratings';
 import { findAnyGame } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
-import { isMinor, safeAge, type AgeInfo } from '@/src/lib/player/age';
+import { DAY_LIMIT_MS, isMinor, safeAge, type AgeInfo } from '@/src/lib/player/age';
 import type { Writer } from '@/src/lib/player/server';
 
 const asDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
@@ -22,10 +22,20 @@ export async function playerIds(writer: Writer): Promise<string[]> {
     return ids.includes(writer.playerId) ? ids : [writer.playerId, ...ids];
 }
 
+/** The day limit of these players: the smallest one a parent set while "guided" is on, else the legal 180 minutes. */
+async function dayLimit(ids: string[]): Promise<number> {
+    const set = await prisma.friendGroupMember.aggregate({
+        where: { playerId: { in: ids }, guided: true, dailyMinutes: { not: null }, group: { kind: 'FAMILY' } },
+        _min: { dailyMinutes: true },
+    });
+    return Math.min(DAY_LIMIT_MS, (set._min.dailyMinutes ?? Infinity) * 60_000);
+}
+
 /** Age and today's total for GET /api/player/me. Guests: no age, own time. */
 export async function ageInfo(writer: Writer): Promise<AgeInfo> {
     const ids = await playerIds(writer);
-    const [user, day] = await Promise.all([
+    const [limit, user, day] = await Promise.all([
+        writer.kind === 'account' ? dayLimit(ids) : Promise.resolve(DAY_LIMIT_MS),
         writer.kind === 'account'
             ? prisma.user.findUnique({ where: { id: writer.userId }, select: { birthYear: true } })
             : Promise.resolve(null),
@@ -37,6 +47,7 @@ export async function ageInfo(writer: Writer): Promise<AgeInfo> {
         minor: isMinor(birthYear),
         needsBirthYear: writer.kind === 'account' && birthYear == null,
         dayMs: Number(day._sum.playMs ?? 0),
+        dayLimitMs: limit,
     };
 }
 
@@ -57,7 +68,8 @@ export async function timeReport(writer: Writer, opts: { game?: string | null; d
     const ids = await playerIds(writer);
     const today = vnDay();
     const from = vnDay(new Date(Date.now() - (days - 1) * 86_400_000));
-    const [user, perGame, perDay] = await Promise.all([
+    const [limit, user, perGame, perDay] = await Promise.all([
+        writer.kind === 'account' ? dayLimit(ids) : Promise.resolve(DAY_LIMIT_MS),
         writer.kind === 'account'
             ? prisma.user.findUnique({ where: { id: writer.userId }, select: { birthYear: true, birthYearRequested: true } })
             : Promise.resolve(null),
@@ -97,6 +109,7 @@ export async function timeReport(writer: Writer, opts: { game?: string | null; d
         minor,
         needsBirthYear: writer.kind === 'account' && birthYear == null,
         dayMs: byDay.get(today) ?? 0,
+        dayLimitMs: limit,
         today: { day: today, games },
         history,
         gameMs: opts.game ? (games.find((g) => g.gameSlug === opts.game)?.ms ?? 0) : null,

@@ -1930,7 +1930,7 @@ const en: Catalogue = {
     "time.hitGame":
         "You've played this game for 60 minutes today. See you tomorrow!",
     "time.hitDay":
-        "You've played 180 minutes on Game9K today. See you tomorrow!",
+        "You've played {minutes} minutes on Game9K today. See you tomorrow!",
     "time.ageTitle":
         "This game is for ages {age} and up",
     "time.ageBlocked":
@@ -1990,7 +1990,7 @@ const en: Catalogue = {
     "friends.title":
         "Friend groups",
     "friends.subtitle":
-        "Race for XP every week with friends and family. No chat, and nobody sees your play time.",
+        "Race for XP every week with friends. No chat, and nobody sees your play time.",
     "friends.signInText":
         "Sign in to create or join a friend group.",
     "friends.members":
@@ -2018,7 +2018,7 @@ const en: Catalogue = {
     "friends.groupName":
         "Group name",
     "friends.groupNameHint":
-        "e.g. Class 10A, The family",
+        "e.g. Class 10A, Football club",
     "friends.create":
         "Create",
     "friends.err.tooMany":
@@ -2035,8 +2035,6 @@ const en: Catalogue = {
         "Slow down a little and try again.",
     "friends.err.generic":
         "Something went wrong. Please try again.",
-    "friends.back":
-        "Friend groups",
     "friends.weekNote":
         "Weekly board starts on Monday",
     "friends.board":
@@ -2081,6 +2079,20 @@ const en: Catalogue = {
         "You're the last member. Leaving deletes the group. Continue?",
     "nav.friends":
         "Friends",
+    "nav.family":
+        "Family",
+    "family.title":
+        "Family",
+    "family.subtitle":
+        "Race for XP every week, send each other games, and let parents follow along. No chat.",
+    "family.empty":
+        "You have no family group yet. Create one and send the code to your family.",
+    "family.groupNameHint":
+        "e.g. Our home, Grandparents",
+    "family.limitNote":
+        "Accounts under 18 can play up to 60 minutes per game and 180 minutes a day.",
+    "family.limitLink":
+        "See my play time",
     "play.hiddenTitle":
         "Game temporarily hidden",
     "play.hiddenText":
@@ -2458,9 +2470,9 @@ const en: Catalogue = {
     "about.reason6Text":
         "Start a group for your family, race each week and beat each other's records.",
     "about.reason7Title":
-        "Send your child a game with one link",
+        "Send your child games, directly or by link",
     "about.reason7Text":
-        "By Zalo, Messenger or a copied link. One tap and they play, no account needed.",
+        "In a family group, the game appears on your child's home page. Or send a link by Zalo or Messenger: one tap and they play, no account needed.",
     "about.reason8Title":
         "Open and play",
     "about.reason8Text":

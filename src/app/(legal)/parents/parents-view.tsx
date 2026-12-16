@@ -14,13 +14,14 @@ import { useLanguage } from '@/src/context/languageContext';
 const vi = {
     title: 'Dành cho phụ huynh',
     lead: 'Con chơi gì, chơi bao lâu, ai liên lạc được với con, và ba mẹ làm được gì.',
-    startTitle: 'Bắt đầu trong 3 bước',
+    startTitle: 'Bắt đầu trong 4 bước',
     start: [
         ['Cùng con tạo tài khoản và khai đúng năm sinh của con.', 'Giới hạn giờ chơi và nhãn tuổi chỉ áp dụng khi Game9K biết con dưới 18 tuổi.'],
-        ['Tạo một nhóm cho cả nhà.', 'Gửi mã mời cho con. Mỗi tuần cả nhà đua điểm với nhau.'],
-        ['Gửi cho con một game bạn chọn.', 'Mở game, bấm “Chia sẻ”, gửi qua Zalo hoặc Messenger. Con bấm là chơi.'],
+        ['Tạo nhóm gia đình.', 'Gửi mã mời cho con, rồi đặt bạn làm ba mẹ. Mỗi tuần cả nhà đua điểm với nhau.'],
+        ['Cùng con bật “Cho ba mẹ đồng hành”.', 'Từ đó bạn thấy hôm nay con chơi game nào, bao nhiêu phút, và đặt số phút mỗi ngày.'],
+        ['Gửi cho con một game bạn chọn.', 'Mở game, bấm “Chia sẻ”, chọn tên con: game hiện ở trang chủ của con. Hoặc gửi link qua Zalo, Messenger.'],
     ],
-    startButton: 'Tạo nhóm cho cả nhà',
+    startButton: 'Tạo nhóm gia đình',
     sections: [
         {
             title: 'Con chơi game gì?',
@@ -33,7 +34,7 @@ const vi = {
         {
             title: 'Con chơi bao lâu?',
             lines: [
-                'Dưới 18 tuổi: tối đa 60 phút mỗi game và 180 phút mỗi ngày, cộng trên mọi thiết bị của tài khoản.',
+                'Dưới 18 tuổi: tối đa 60 phút mỗi game và 180 phút mỗi ngày, cộng trên mọi thiết bị của tài khoản. Trong nhóm gia đình, ba mẹ đặt được mức thấp hơn.',
                 'Còn 10 phút thì trang báo trước. Hết giờ thì game dừng và không có nút chơi thêm.',
                 'Chuỗi ngày có ngày nghỉ tự động, nên con nghỉ một hôm không mất chuỗi.',
                 'Con chơi không đăng nhập thì chỉ được nhắc nghỉ sau 60 phút, không bị dừng.',
@@ -66,11 +67,12 @@ const vi = {
 const en: typeof vi = {
     title: 'For parents',
     lead: 'What your child plays, for how long, who can reach them, and what you can do.',
-    startTitle: 'Start in 3 steps',
+    startTitle: 'Start in 4 steps',
     start: [
         ['Create the account together, with your child’s real birth year.', 'Play-time limits and age labels work only when Game9K knows your child is under 18.'],
-        ['Start a group for your family.', 'Send your child the invite code. Race each other for points every week.'],
-        ['Send your child a game you picked.', 'Open a game, press “Share”, and send it by Zalo or Messenger. One tap and they play.'],
+        ['Start a family group.', 'Send your child the invite code, then set yourself as a parent. Race each other for points every week.'],
+        ['Turn on “Let my parents follow along” together.', 'You then see which games your child played today, for how many minutes, and can set a daily limit.'],
+        ['Send your child a game you picked.', 'Open a game, press “Share”, and pick your child’s name: it appears on their home page. Or send a link by Zalo or Messenger.'],
     ],
     startButton: 'Start a family group',
     sections: [
@@ -85,7 +87,7 @@ const en: typeof vi = {
         {
             title: 'For how long?',
             lines: [
-                'Under 18: up to 60 minutes per game and 180 minutes a day, added up over every device of the account.',
+                'Under 18: up to 60 minutes per game and 180 minutes a day, added up over every device of the account. In a family group, parents can set less.',
                 'A notice appears 10 minutes before the end. Then the game stops, with no “play more” button.',
                 'The day streak has automatic rest days, so a day off does not break it.',
                 'Without signing in, a child only gets a reminder to rest after 60 minutes; the game is not stopped.',
@@ -139,7 +141,7 @@ export function ParentsPage() {
                             </li>
                         ))}
                     </ol>
-                    <Link href="/friends" className="mt-5 inline-block rounded-lg bg-color_reverse px-5 py-3 font-semibold text-color_main hover:opacity-90">{c.startButton}</Link>
+                    <Link href="/family" className="mt-5 inline-block rounded-lg bg-color_reverse px-5 py-3 font-semibold text-color_main hover:opacity-90">{c.startButton}</Link>
                 </section>
 
                 {c.sections.map((s) => (

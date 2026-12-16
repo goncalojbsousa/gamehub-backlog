@@ -103,9 +103,10 @@ export interface TimeLeft {
     scope: LimitScope;
 }
 
-export function timeLeft(gameMs: number, dayMs: number): TimeLeft {
+/** `dayLimitMs`: a parent may set less than the legal day limit, never more. */
+export function timeLeft(gameMs: number, dayMs: number, dayLimitMs: number = DAY_LIMIT_MS): TimeLeft {
     const game = GAME_LIMIT_MS - gameMs;
-    const day = DAY_LIMIT_MS - dayMs;
+    const day = Math.min(dayLimitMs, DAY_LIMIT_MS) - dayMs;
     return game <= day ? { leftMs: game, scope: 'game' } : { leftMs: day, scope: 'day' };
 }
 
@@ -117,4 +118,6 @@ export interface AgeInfo {
     needsBirthYear: boolean;
     /** Today's play time across every device of the account (ms). */
     dayMs: number;
+    /** Today's limit for an under-18 account: 180 minutes, or less when a parent set so (ms). */
+    dayLimitMs: number;
 }
