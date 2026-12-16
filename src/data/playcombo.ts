@@ -71,6 +71,15 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
     'neuycpvel', // Merge Royal: playing-card solitaire
     '3tocfzpb1', // Solitaire Puzzle 2048: playing-card solitaire
     'ysoirfjty', // Foot Chinko World Cup: pachinko board
+    // Catalogue check of 16/12/2026 (tools/catalog/check-live.mjs), migration 20261217110000.
+    'christmassno', // Christmas Snow Hidden Object: host down
+    'hauntedhallo', // Haunted Halloween Hidden Object: host down
+    'hiddenobject-hidden-object-haunted-mansion-estate', // host down
+    'gtamanmemory', // GTA Man Memory: withdrawn by GamePix
+    'wordle', // Wordle: withdrawn by GamePix
+    'zkljs434g', // Penalty Kick Wiz: withdrawn by GamePix
+    'kids-and-snowman-dress-up', // frames an "adult-puzzles.com" ad
+    'hunting-frog', // loads an adult ad network with push prompts
 ]);
 
 export function isRemovedGame(game: Pick<PlayComboGame, 'id' | 'category'>): boolean {
