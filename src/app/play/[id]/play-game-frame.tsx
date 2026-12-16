@@ -26,8 +26,8 @@ import { PinButton } from '@/src/components/play/pin-button';
 
 /** A3: after this long without `load`, offer lighter games. */
 const SLOW_HINT_MS = 5000;
-/** How long to wait before assuming a silent embed was refused. */
-const EMBED_TIMEOUT_MS = 15000;
+/** After this long the note says the wait is unusual; the frame keeps loading. */
+const LATE_MS = 15000;
 
 export interface GameSuggestion {
     id: string;
@@ -45,8 +45,8 @@ export interface GameSuggestion {
  * muscle memory rather than by reading a second, slightly different page.
  *
  * What is genuinely different, and stays different:
- *  - the game runs in a third-party iframe, so there is a silent-refusal
- *    fallback (see below);
+ *  - the game runs in a third-party iframe, which may load slowly or never
+ *    (see the timers below);
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
@@ -54,8 +54,9 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
-    const [state, setState] = useState<'loading' | 'ready' | 'blocked'>('loading');
+    const [state, setState] = useState<'loading' | 'ready'>('loading');
     const [slow, setSlow] = useState(false);
+    const [late, setLate] = useState(false);
     const [frameKey, setFrameKey] = useState(0);
     const [notice, setNotice] = useState<string | null>(null);
     const [shareTarget, setShareTarget] = useState<ShareTarget | null>(null);
@@ -67,8 +68,8 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
     const frameRef = useRef<HTMLIFrameElement>(null);
     /**
      * The frame is mounted on the client only. In server HTML it could finish
-     * loading before React attaches onLoad: the load would go unseen, and the
-     * timeout below would then remove a game that works. It also kept a minor's
+     * loading before React attaches onLoad: the load would go unseen and the
+     * loading note would stay over a game that works. It also kept a minor's
      * game from waiting for the D3 check.
      */
     const [mounted, setMounted] = useState(false);
@@ -108,20 +109,22 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
     }, [game.id]);
 
     useEffect(() => {
-        // Several publishers refuse framing silently: no `load`, no error. A
-        // timer is the only signal we get, so it is not a nicety - without it a
-        // blocked embed is an empty rectangle with no explanation.
+        // No `load` after a while means a slow network or an embed that never
+        // answers, and nothing tells the two apart. So the timers only explain
+        // and offer other games; they never take the frame away, because a slow
+        // game would be lost just before it opened.
         mountedAt.current = Date.now();
         setState('loading');
         setSlow(false);
+        setLate(false);
         slowTimer.current = setTimeout(() => setSlow(true), SLOW_HINT_MS);
         timer.current = setTimeout(() => {
-            // onLoad clears this timer, so reaching it means the embed was
-            // refused or never finished. F4: track it - not as a GAME_LOAD,
-            // which would count as a play - so the admin funnel sees it.
+            // F4: track it - not as a GAME_LOAD, which would count as a play -
+            // so the admin funnel sees it. The name predates slow games keeping
+            // their frame: a GAME_LOAD may still follow.
             trackRef.current('embed_blocked', { gameSlug: game.id });
-            setState((current) => (current === 'loading' ? 'blocked' : current));
-        }, EMBED_TIMEOUT_MS);
+            setLate(true);
+        }, LATE_MS);
         return () => {
             if (timer.current) clearTimeout(timer.current);
             if (slowTimer.current) clearTimeout(slowTimer.current);
@@ -288,7 +291,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                         <div className="relative overflow-hidden rounded-xl border border-border_detail bg-color_sec">
                             {state === 'loading' && !stopped && (
                                 <div role="status" className="p-6 text-center text-sm text-color_text_sec">
-                                    <p>{t('play.loading')}</p>
+                                    <p>{t(late ? 'play.lateText' : 'play.loading')}</p>
                                     {slow && suggestions.length > 0 ? (
                                         <div className="mt-4">
                                             <p className="font-medium text-color_text">{t('play.slowTitle')}</p>
@@ -321,12 +324,10 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                                 </button>
                             ) : null}
 
-                            {/* The frame stays mounted while loading so a slow
-                                publisher still gets its chance; it is only
-                                replaced once we are sure the embed was refused. */}
                             <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onSkipBreak={guard.skipBreak} />
 
-                            {mounted && state !== 'blocked' && !stopped && !waiting && (
+                            {/* The frame stays mounted however long it loads. */}
+                            {mounted && !stopped && !waiting && (
                                 <iframe
                                     key={frameKey}
                                     ref={frameRef}
@@ -339,15 +340,6 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                                     sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
                                     className="h-[70vh] min-h-[420px] w-full border-0"
                                 />
-                            )}
-
-                            {state === 'blocked' && !stopped && (
-                                <div className="p-10 text-center">
-                                    <h2 className="text-lg font-semibold text-color_text">{t('play.blockedTitle')}</h2>
-                                    <p className="mx-auto mt-2 max-w-xl text-sm text-color_text_sec">
-                                        {t('play.blockedText')}
-                                    </p>
-                                </div>
                             )}
                         </div>
 

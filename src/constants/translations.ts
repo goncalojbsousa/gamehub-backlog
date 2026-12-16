@@ -1545,10 +1545,8 @@ const vi = {
         "Chơi",
     "play.loading":
         "Đang tải game…",
-    "play.blockedTitle":
-        "Game này chặn nhúng",
-    "play.blockedText":
-        "Nhà phát hành đặt X-Frame-Options nên game không chạy trong khung.",
+    "play.lateText":
+        "Game tải lâu hơn bình thường. Bạn cứ chờ thêm một chút nhé.",
     "play.backToCatalog":
         "Quay lại danh mục",
     "play.allGames":
@@ -4404,10 +4402,8 @@ const en: Catalogue = {
         "Play",
     "play.loading":
         "Loading the game…",
-    "play.blockedTitle":
-        "This game blocks embedding",
-    "play.blockedText":
-        "The publisher sets X-Frame-Options, so the game cannot run in a frame.",
+    "play.lateText":
+        "This game is taking longer than usual. Please wait a little more.",
     "play.backToCatalog":
         "Back to the catalogue",
     "play.allGames":
@@ -7263,10 +7259,8 @@ const zh: Catalogue = {
         "开始游戏",
     "play.loading":
         "正在加载游戏…",
-    "play.blockedTitle":
-        "该游戏不允许内嵌",
-    "play.blockedText":
-        "发行方设置了 X-Frame-Options，游戏无法在框架中运行。",
+    "play.lateText":
+        "游戏加载时间比平时长，请再稍等一下。",
     "play.backToCatalog":
         "返回目录",
     "play.allGames":
@@ -10122,10 +10116,8 @@ const es: Catalogue = {
         "Jugar",
     "play.loading":
         "Cargando el juego…",
-    "play.blockedTitle":
-        "Este juego bloquea la inserción",
-    "play.blockedText":
-        "El editor establece X-Frame-Options, así que el juego no puede ejecutarse en un marco.",
+    "play.lateText":
+        "El juego está tardando más de lo habitual. Espera un poco más.",
     "play.backToCatalog":
         "Volver al catálogo",
     "play.allGames":
@@ -12981,10 +12973,8 @@ const hi: Catalogue = {
         "खेलें",
     "play.loading":
         "गेम लोड हो रहा है…",
-    "play.blockedTitle":
-        "यह गेम एम्बेड करने की अनुमति नहीं देता",
-    "play.blockedText":
-        "प्रकाशक X-Frame-Options सेट करता है, इसलिए गेम फ़्रेम में नहीं चल सकता।",
+    "play.lateText":
+        "गेम लोड होने में सामान्य से ज़्यादा समय लग रहा है। कृपया थोड़ा और इंतज़ार करें।",
     "play.backToCatalog":
         "कैटलॉग पर लौटें",
     "play.allGames":
@@ -15840,10 +15830,8 @@ const ar: Catalogue = {
         "العب",
     "play.loading":
         "جارٍ تحميل اللعبة…",
-    "play.blockedTitle":
-        "هذه اللعبة تمنع التضمين",
-    "play.blockedText":
-        "الناشر يضبط X-Frame-Options، لذا لا يمكن تشغيل اللعبة داخل إطار.",
+    "play.lateText":
+        "يستغرق تحميل اللعبة وقتًا أطول من المعتاد. يُرجى الانتظار قليلًا.",
     "play.backToCatalog":
         "العودة إلى الكتالوج",
     "play.allGames":
@@ -18699,10 +18687,8 @@ const fr: Catalogue = {
         "Jouer",
     "play.loading":
         "Chargement du jeu…",
-    "play.blockedTitle":
-        "Ce jeu refuse l’intégration",
-    "play.blockedText":
-        "L’éditeur définit X-Frame-Options : le jeu ne peut pas s’afficher dans un cadre.",
+    "play.lateText":
+        "Le jeu met plus de temps que d’habitude à charger. Patientez encore un peu.",
     "play.backToCatalog":
         "Retour au catalogue",
     "play.allGames":
@@ -21558,10 +21544,8 @@ const pt: Catalogue = {
         "Jogar",
     "play.loading":
         "Carregando o jogo…",
-    "play.blockedTitle":
-        "Este jogo bloqueia a incorporação",
-    "play.blockedText":
-        "O publicador define X-Frame-Options, então o jogo não roda em um quadro.",
+    "play.lateText":
+        "O jogo está demorando mais que o normal. Espere mais um pouco.",
     "play.backToCatalog":
         "Voltar ao catálogo",
     "play.allGames":
@@ -24417,10 +24401,8 @@ const ru: Catalogue = {
         "Играть",
     "play.loading":
         "Загрузка игры…",
-    "play.blockedTitle":
-        "Эта игра запрещает встраивание",
-    "play.blockedText":
-        "Издатель задаёт X-Frame-Options, поэтому игра не запускается внутри рамки.",
+    "play.lateText":
+        "Игра загружается дольше обычного. Подождите ещё немного.",
     "play.backToCatalog":
         "Назад к каталогу",
     "play.allGames":
@@ -27276,10 +27258,8 @@ const ja: Catalogue = {
         "プレイ",
     "play.loading":
         "ゲームを読み込み中…",
-    "play.blockedTitle":
-        "このゲームは埋め込みを許可していません",
-    "play.blockedText":
-        "配信元が X-Frame-Options を設定しているため、フレーム内では動作しません。",
+    "play.lateText":
+        "読み込みに通常より時間がかかっています。もう少しお待ちください。",
     "play.backToCatalog":
         "カタログに戻る",
     "play.allGames":
@@ -30135,10 +30115,8 @@ const ko: Catalogue = {
         "플레이",
     "play.loading":
         "게임을 불러오는 중…",
-    "play.blockedTitle":
-        "이 게임은 임베드를 차단합니다",
-    "play.blockedText":
-        "배급사가 X-Frame-Options를 설정해 프레임 안에서는 실행되지 않습니다.",
+    "play.lateText":
+        "게임을 불러오는 데 평소보다 오래 걸리고 있어요. 조금만 더 기다려 주세요.",
     "play.backToCatalog":
         "카탈로그로 돌아가기",
     "play.allGames":
@@ -32994,10 +32972,8 @@ const it: Catalogue = {
         "Gioca",
     "play.loading":
         "Caricamento del gioco…",
-    "play.blockedTitle":
-        "Questo gioco blocca l’incorporamento",
-    "play.blockedText":
-        "L’editore imposta X-Frame-Options, quindi il gioco non funziona in un riquadro.",
+    "play.lateText":
+        "Il gioco sta impiegando più tempo del solito. Attendi ancora un po’.",
     "play.backToCatalog":
         "Torna al catalogo",
     "play.allGames":
