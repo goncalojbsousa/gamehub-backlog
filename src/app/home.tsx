@@ -70,6 +70,11 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
           statistics panel) now lives on /about. The homepage opens directly on
           the games: a visitor who came to play should see playable cards, not
           an explainer - the same thing Poki puts above the fold. */}
+      {/* The page opens on games, not a headline; the heading is still there
+          for search engines and screen readers. */}
+      <h1 className="sr-only">
+        {t("home.title")} — {t("play.title")}
+      </h1>
       <div className="relative z-10">
         <div className="container mx-auto px-4 lg:px-8 py-4">
           {/* ── Second game source, first on the page, and always available ──

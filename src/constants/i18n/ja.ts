@@ -260,7 +260,7 @@ const ja: Catalogue = {
     "error.home":
         "ホームに戻る",
     "notFound.title":
-        "404 - ページが見つかりません",
+        "ページが見つかりません",
     "notFound.text":
         "申し訳ありません。お探しのページは見つかりませんでした。",
     "roadmap.title":
@@ -2240,7 +2240,7 @@ const ja: Catalogue = {
     "reminder.label":
         "デイリーチャレンジのリマインダー",
     "reminder.help":
-        "19時以降、今日まだ遊んでいなければアプリ内に小さな案内が出ます。メールやプッシュ通知はなし。この端末に保存されます。",
+        "19:00 以降、今日まだ遊んでいなければ、Game9K を開いたときに小さなお知らせが出ます。メールは送りません。この端末に保存されます。",
     "reminder.off":
         "オフにする",
     "pin.add":
@@ -2796,9 +2796,9 @@ const ja: Catalogue = {
     "push.dailyTitle":
         "今日のチャレンジが待っています",
     "push.dailyBody":
-        "{game} · クリアして連続記録をキープ。",
+        "{game} · 小さな目標ひとつ、+20 XP。",
     "push.dailyBodyNoGame":
-        "クリアして連続記録をキープ。",
+        "小さな目標ひとつ、+20 XP。",
     "event.tet.title":
         "旧正月 2027",
     "event.tet.subtitle":
@@ -2871,6 +2871,140 @@ const ja: Catalogue = {
         "ゲームのカテゴリー",
     "events.upcoming":
         "近日開催",
+    "finder.title":
+        "今日は何で遊びたい？",
+    "finder.lead":
+        "メッセージのように入力してください：何分あるか、誰と遊ぶか、のんびりかスリルか。厳選ライブラリから選び、理由も伝えます。",
+    "finder.example1":
+        "5分だけ、のんびりしたい",
+    "finder.example2":
+        "1台で2人で遊べるゲーム",
+    "finder.example3":
+        "6歳の子の記憶力トレーニング",
+    "finder.example4":
+        "一晩中遊べる熱いレース",
+    "finder.group.mood":
+        "気分",
+    "finder.group.time":
+        "時間",
+    "finder.group.company":
+        "誰と",
+    "finder.group.skill":
+        "鍛える",
+    "finder.say.mood.chill":
+        "のんびり",
+    "finder.say.mood.thrill":
+        "スリル満点",
+    "finder.say.time.short":
+        "5分だけ",
+    "finder.say.time.long":
+        "一晩じっくり",
+    "finder.say.company.two":
+        "1台で2人",
+    "finder.say.company.kid":
+        "子ども向け",
+    "finder.say.skill.MEMORY":
+        "記憶力を鍛える",
+    "finder.say.skill.LOGIC":
+        "頭を使う挑戦",
+    "finder.say.skill.MATH":
+        "暗算の練習",
+    "finder.say.skill.LANGUAGE":
+        "英単語を覚える",
+    "finder.say.skill.REFLEX":
+        "反射神経を鍛える",
+    "finder.say.skill.CREATIVITY":
+        "つくって飾る",
+    "finder.say.path.on":
+        "ステップ別プラン",
+    "finder.kidAge":
+        "{age}歳向け",
+    "finder.why.mood.chill":
+        "ゆったりペース",
+    "finder.why.mood.thrill":
+        "速いテンポ、反射神経",
+    "finder.why.time.short":
+        "1回が短い",
+    "finder.why.time.long":
+        "ステージが多い",
+    "finder.why.company.two":
+        "1台で2人プレイ",
+    "finder.why.company.kid":
+        "年齢制限なし",
+    "finder.why.topic":
+        "「{topic}」に一致",
+    "finder.you":
+        "あなた",
+    "finder.bot":
+        "ゲームさがし",
+    "finder.understood":
+        "こう理解しました：",
+    "finder.found":
+        "ぴったりの {count} 本。最初が一番合っています。",
+    "finder.none":
+        "全部に合うゲームはまだありません。上の条件をひとつ外してみて。",
+    "finder.remove":
+        "外す：{label}",
+    "finder.more":
+        "さらに絞る",
+    "finder.playFirst":
+        "今すぐ遊ぶ",
+    "finder.typing":
+        "読み取り中",
+    "finder.planBelow":
+        "ステップ別プランはすぐ下です。",
+    "finder.note":
+        "厳選ライブラリのジャンル・年齢・タイトルから選んでいます。あなたの個人データは使いません。",
+    "finder.reset":
+        "別の質問",
+    "finder.tryAsking":
+        "聞いてみて",
+    "chat.open":
+        "チップに聞く",
+    "chat.title":
+        "チップ · ゲームさがし",
+    "chat.subtitle":
+        "好みに合うゲームを選びます",
+    "chat.greeting":
+        "やあ、チップだよ！今日は何で遊ぶ？気分や時間、誰と遊ぶかを教えてね。",
+    "chat.placeholder":
+        "チップにメッセージ…",
+    "chat.send":
+        "送信",
+    "chat.close":
+        "閉じる",
+    "chat.clear":
+        "最初から",
+    "chat.thinking":
+        "チップが選んでいます…",
+    "chat.titleHits":
+        "似た名前のゲームがあったよ：",
+    "chat.nothing":
+        "まだ見つからないよ。気分や時間、誰と遊ぶかで聞いてみて？",
+    "chat.error":
+        "通信が切れました。もう一度どうぞ。",
+    "chat.retry":
+        "再試行",
+    "chat.seeAll":
+        "すべて見る",
+    "chat.privacy":
+        "タブを閉じるまでこの端末だけに保存。",
+    "chat.aiLabel":
+        "Claude AI が読み取り · ゲームは厳選ライブラリから",
+    "play.fullscreen":
+        "全画面",
+    "play.restart":
+        "再読み込み",
+    "play.moreLike":
+        "似ているゲーム",
+    "result.next":
+        "次に遊ぶ",
+    "daily.failed":
+        "今日のチャレンジを読み込めませんでした。",
+    "daily.meanwhile":
+        "今すぐゲームで遊ぶ",
+    "gamif.firstStep":
+        "どれか1回遊びきると最初のXPがもらえ、連続日数が始まります。",
 };
 
 export default ja;

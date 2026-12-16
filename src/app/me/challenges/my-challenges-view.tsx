@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyNext } from '@/src/components/ui/empty-next';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -16,14 +17,19 @@ export function MyChallengesView() {
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const [data, setData] = useState<Data | null>(null);
+    const [done, setDone] = useState(false);
 
     useEffect(() => {
         if (!identity || identity.ephemeral) return;
         fetch('/api/challenge/mine', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
             .then(setData)
-            .catch(() => undefined);
+            .catch(() => undefined)
+            .finally(() => setDone(true));
     }, [identity]);
+    // Nothing to show (no challenges yet, a private window, or the list did not
+    // load): the page still points at a game to start one from.
+    const empty = (done || identity?.ephemeral) && (!data || (data.sent.length === 0 && data.taken.length === 0));
 
     const fmt = (n: number) => n.toLocaleString(locale);
     const expired = (at: string | null) => Boolean(at && new Date(at).getTime() < Date.now());
@@ -33,7 +39,7 @@ export function MyChallengesView() {
         <div className="container mx-auto max-w-2xl px-4 py-6">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('mych.title')}</h1>
             {data && !data.account ? <p className="mt-2 text-sm text-color_text_sec">{t('mych.guestNote')}</p> : null}
-            {data && data.sent.length === 0 && data.taken.length === 0 ? <p className="mt-6 text-color_text_sec">{t('mych.empty')}</p> : null}
+            {empty ? <EmptyNext text={t('mych.empty')} /> : null}
 
             {data && data.sent.length > 0 ? (
                 <section aria-labelledby="mych-sent" className="mt-6 rounded-lg border border-border_detail bg-color_sec px-4">

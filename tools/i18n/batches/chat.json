@@ -1,0 +1,30 @@
+{
+  "chat.open": ["Hỏi Chíp chơi gì", "Ask Chip what to play", "问 Chip 玩什么", "Pregunta a Chip", "Chip से पूछें", "اسأل تشيب", "Demande à Chip", "Pergunte ao Chip", "Спросить Чипа", "チップに聞く", "칩에게 묻기", "Chiedi a Chip"],
+  "chat.title": ["Chíp · Trợ lý tìm game", "Chip · Game finder", "Chip · 找游戏助手", "Chip · Buscador de juegos", "Chip · गेम खोजक", "تشيب · مساعد الألعاب", "Chip · Assistant de jeux", "Chip · Assistente de jogos", "Чип · Подбор игр", "チップ · ゲームさがし", "칩 · 게임 찾기 도우미", "Chip · Trova giochi"],
+  "chat.subtitle": ["Chọn game theo sở thích của bạn", "Picks games to suit you", "按你的喜好挑游戏", "Elige juegos a tu gusto", "आपकी पसंद के गेम", "يختار ألعابًا تناسبك", "Choisit des jeux à ton goût", "Escolhe jogos do seu jeito", "Подберёт игры по вкусу", "好みに合うゲームを選びます", "취향에 맞는 게임을 골라요", "Sceglie giochi su misura"],
+  "chat.greeting": [
+    "Chào bạn, mình là Chíp! Hôm nay bạn muốn chơi gì? Kể mình nghe tâm trạng, bạn có bao nhiêu phút hay đang chơi cùng ai nhé.",
+    "Hi, I'm Chip! What do you feel like playing? Tell me your mood, how many minutes you have, or who you're playing with.",
+    "你好，我是 Chip！今天想玩什么？告诉我你的心情、有几分钟、或和谁一起玩。",
+    "¡Hola, soy Chip! ¿Qué te apetece jugar? Cuéntame tu ánimo, cuántos minutos tienes o con quién juegas.",
+    "नमस्ते, मैं Chip हूँ! आज क्या खेलना है? अपना मूड, कितने मिनट हैं या किसके साथ खेल रहे हैं, बताइए।",
+    "مرحبًا، أنا تشيب! ماذا تريد أن تلعب؟ أخبرني بمزاجك أو كم دقيقة لديك أو مع من تلعب.",
+    "Salut, moi c'est Chip ! Tu as envie de jouer à quoi ? Dis-moi ton humeur, combien de minutes tu as, ou avec qui tu joues.",
+    "Oi, eu sou o Chip! O que você quer jogar? Me conte seu humor, quantos minutos tem ou com quem vai jogar.",
+    "Привет, я Чип! Во что хочется поиграть? Расскажите о настроении, сколько у вас минут или с кем играете.",
+    "やあ、チップだよ！今日は何で遊ぶ？気分や時間、誰と遊ぶかを教えてね。",
+    "안녕, 나는 칩이야! 오늘 뭐 하고 싶어? 기분이나 남은 시간, 누구랑 하는지 알려 줘.",
+    "Ciao, sono Chip! A cosa ti va di giocare? Dimmi l'umore, quanti minuti hai o con chi giochi."
+  ],
+  "chat.placeholder": ["Nhắn cho Chíp…", "Message Chip…", "给 Chip 发消息…", "Escribe a Chip…", "Chip को लिखें…", "راسل تشيب…", "Écris à Chip…", "Escreva para o Chip…", "Напишите Чипу…", "チップにメッセージ…", "칩에게 메시지…", "Scrivi a Chip…"],
+  "chat.send": ["Gửi", "Send", "发送", "Enviar", "भेजें", "إرسال", "Envoyer", "Enviar", "Отправить", "送信", "보내기", "Invia"],
+  "chat.close": ["Đóng trợ lý", "Close the finder", "关闭助手", "Cerrar", "बंद करें", "إغلاق", "Fermer", "Fechar", "Закрыть", "閉じる", "닫기", "Chiudi"],
+  "chat.clear": ["Bắt đầu lại", "Start over", "重新开始", "Empezar de nuevo", "फिर से शुरू", "ابدأ من جديد", "Recommencer", "Recomeçar", "Заново", "最初から", "처음부터", "Ricomincia"],
+  "chat.thinking": ["Chíp đang chọn game…", "Chip is picking games…", "Chip 正在挑游戏…", "Chip está eligiendo…", "Chip गेम चुन रहा है…", "تشيب يختار الألعاب…", "Chip choisit…", "Chip está escolhendo…", "Чип подбирает игры…", "チップが選んでいます…", "칩이 고르는 중…", "Chip sta scegliendo…"],
+  "chat.titleHits": ["Mình tìm thấy mấy game có tên gần giống:", "I found games with a similar name:", "找到了名字相近的游戏：", "Encontré juegos con un nombre parecido:", "मिलते-जुलते नाम वाले गेम मिले:", "وجدت ألعابًا باسم مشابه:", "J'ai trouvé des jeux au nom proche :", "Achei jogos com nome parecido:", "Нашёл игры с похожим названием:", "似た名前のゲームがあったよ：", "비슷한 이름의 게임을 찾았어요:", "Ho trovato giochi con un nome simile:"],
+  "chat.nothing": ["Mình chưa tìm được game nào cho câu này. Thử kể theo tâm trạng, thời gian hoặc chơi cùng ai xem?", "I couldn't find a game for that yet. Try telling me your mood, your time, or who you're with?", "这句话我还没找到游戏。试试说心情、时间或和谁一起玩？", "Aún no encontré nada. ¿Prueba con tu ánimo, tu tiempo o con quién juegas?", "इसके लिए अभी गेम नहीं मिला। मूड, समय या साथी बताकर देखें?", "لم أجد لعبة لذلك بعد. جرّب ذكر مزاجك أو وقتك أو مع من تلعب؟", "Je n'ai rien trouvé. Essaie ton humeur, ton temps ou avec qui tu joues ?", "Ainda não achei nada. Tente seu humor, seu tempo ou com quem joga?", "Пока ничего не нашёл. Расскажите о настроении, времени или компании?", "まだ見つからないよ。気分や時間、誰と遊ぶかで聞いてみて？", "아직 못 찾았어요. 기분, 시간, 함께할 사람으로 말해 볼래요?", "Non ho trovato nulla. Prova con l'umore, il tempo o con chi giochi?"],
+  "chat.error": ["Mạng đang chập chờn nên mình chưa chọn được. Thử lại nhé.", "The connection dropped, so I couldn't pick yet. Try again.", "网络不稳，暂时没能挑选。请重试。", "Falló la conexión. Inténtalo de nuevo.", "कनेक्शन टूट गया। फिर कोशिश करें।", "انقطع الاتصال. حاول مجددًا.", "La connexion a coupé. Réessaie.", "A conexão caiu. Tente de novo.", "Связь прервалась. Попробуйте ещё раз.", "通信が切れました。もう一度どうぞ。", "연결이 끊겼어요. 다시 시도해 주세요.", "Connessione persa. Riprova."],
+  "chat.retry": ["Thử lại", "Try again", "重试", "Reintentar", "फिर कोशिश करें", "أعد المحاولة", "Réessayer", "Tentar de novo", "Повторить", "再試行", "다시 시도", "Riprova"],
+  "chat.seeAll": ["Xem đầy đủ", "See all", "查看全部", "Ver todo", "सब देखें", "عرض الكل", "Tout voir", "Ver tudo", "Смотреть всё", "すべて見る", "전체 보기", "Vedi tutto"],
+  "chat.privacy": ["Chỉ lưu trên thiết bị này tới khi đóng thẻ.", "Kept on this device until you close the tab.", "仅保存在本设备，关闭标签页即清除。", "Se guarda en este dispositivo hasta cerrar la pestaña.", "टैब बंद होने तक इसी डिवाइस पर।", "يُحفظ على هذا الجهاز حتى تغلق الصفحة.", "Gardé sur cet appareil jusqu'à la fermeture de l'onglet.", "Fica neste aparelho até fechar a aba.", "Хранится на устройстве до закрытия вкладки.", "タブを閉じるまでこの端末だけに保存。", "탭을 닫을 때까지 이 기기에만 저장돼요.", "Resta su questo dispositivo finché chiudi la scheda."]
+}

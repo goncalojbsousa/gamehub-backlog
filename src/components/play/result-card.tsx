@@ -10,7 +10,10 @@
  * Spec: docs/nghiep-vu/02-nghiep-vu-giai-doan-1.md A4, A8.
  */
 
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
+import { playPath } from '@/src/data/own-games';
+import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
 import { PinButton } from '@/src/components/play/pin-button';
 
@@ -45,6 +48,8 @@ interface ResultCardProps {
     reviewPrompt?: { signedIn: boolean; onWrite: () => void; onLater: () => void } | null;
     /** B1: signed-in players can pin this game's record from here. */
     pinSlug?: string;
+    /** A game of the same kind to go on with: offered, never started by itself. */
+    next?: { id: string; title: string; image: string } | null;
 }
 
 export function ResultCard(props: ResultCardProps) {
@@ -162,6 +167,20 @@ export function ResultCard(props: ResultCardProps) {
                     >
                         {t('result.playAgain')}
                     </button>
+                    {props.next ? (
+                        <Link
+                            href={playPath(props.next.id)}
+                            className="flex items-center gap-3 rounded-xl border border-border_detail p-2 pr-4 text-left text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={cardImageUrl(props.next.image, 120)} alt="" width={48} height={48} className="h-12 w-12 rounded-lg object-cover" />
+                            <span className="min-w-0 flex-1">
+                                <span className="block text-xs text-color_text_sec">{t('result.next')}</span>
+                                <span className="block truncate font-semibold">{props.next.title}</span>
+                            </span>
+                            <span aria-hidden className="text-color_text_sec">→</span>
+                        </Link>
+                    ) : null}
                     <div className={`grid gap-2 ${props.canChallenge ? 'grid-cols-2' : 'grid-cols-1'}`}>
                         {props.canChallenge ? (
                             <button

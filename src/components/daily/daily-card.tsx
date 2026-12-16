@@ -28,7 +28,7 @@ function progressLabel(data: DailyData, t: ReturnType<typeof useLanguage>['t']):
 export function DailyCard({ compact = false }: { compact?: boolean }) {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
-    const { data, loading, failed } = useDaily();
+    const { data, loading, failed, retry } = useDaily();
     const viewed = useRef(false);
 
     useEffect(() => {
@@ -41,8 +41,29 @@ export function DailyCard({ compact = false }: { compact?: boolean }) {
         return <div className="h-40 animate-pulse rounded-lg border border-border_detail bg-color_sec" aria-busy="true" />;
     }
     if (failed || !data?.challenge || !data.game) {
+        // Never a dead end: say what happened, offer a retry when it was an
+        // error, and a way straight into a game either way.
         return compact ? null : (
-            <p className="rounded-lg border border-border_detail bg-color_sec p-6 text-color_text_sec">{t('daily.none')}</p>
+            <div className="rounded-lg border border-border_detail bg-color_sec p-6">
+                <p role="status" className="text-color_text_sec">{t(failed ? 'daily.failed' : 'daily.none')}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                    {failed ? (
+                        <button
+                            type="button"
+                            onClick={retry}
+                            className="inline-flex min-h-11 items-center rounded-full border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                        >
+                            {t('chat.retry')}
+                        </button>
+                    ) : null}
+                    <Link
+                        href="/play"
+                        className="inline-flex min-h-11 items-center rounded-full bg-color_accent px-4 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent dark:text-background"
+                    >
+                        {t('daily.meanwhile')}
+                    </Link>
+                </div>
+            </div>
         );
     }
 

@@ -260,7 +260,7 @@ const ru: Catalogue = {
     "error.home":
         "Вернуться на главную",
     "notFound.title":
-        "404 — Страница не найдена",
+        "Страница не найдена",
     "notFound.text":
         "Извините, мы не смогли найти страницу, которую вы ищете.",
     "roadmap.title":
@@ -2240,7 +2240,7 @@ const ru: Catalogue = {
     "reminder.label":
         "Напоминание о задании дня",
     "reminder.help":
-        "С 19:00, если вы сегодня не играли, в приложении появится короткая подсказка. Без писем и пушей. Хранится на этом устройстве.",
+        "С 19:00, если ты сегодня ещё не играл, при открытии Game9K появится небольшая заметка. Без писем. Сохраняется на этом устройстве.",
     "reminder.off":
         "Отключить",
     "pin.add":
@@ -2796,9 +2796,9 @@ const ru: Catalogue = {
     "push.dailyTitle":
         "Сегодняшнее испытание ждёт",
     "push.dailyBody":
-        "{game} · пройдите, чтобы сохранить серию.",
+        "{game} · одна небольшая цель, +20 XP.",
     "push.dailyBodyNoGame":
-        "Пройдите, чтобы сохранить серию.",
+        "Одна небольшая цель, +20 XP.",
     "event.tet.title":
         "Лунный Новый год 2027",
     "event.tet.subtitle":
@@ -2871,6 +2871,140 @@ const ru: Catalogue = {
         "Категории игр",
     "events.upcoming":
         "Скоро",
+    "finder.title":
+        "Во что хочется поиграть?",
+    "finder.lead":
+        "Напишите как сообщение: сколько у вас минут, с кем играете, спокойно или азартно. Помощник выберет из отобранной библиотеки и объяснит почему.",
+    "finder.example1":
+        "У меня 5 минут, что-нибудь спокойное",
+    "finder.example2":
+        "Игра на двоих на одном устройстве",
+    "finder.example3":
+        "Тренировка памяти для ребёнка 6 лет",
+    "finder.example4":
+        "Азартные гонки на весь вечер",
+    "finder.group.mood":
+        "Настроение",
+    "finder.group.time":
+        "Время",
+    "finder.group.company":
+        "С кем",
+    "finder.group.skill":
+        "Тренировка",
+    "finder.say.mood.chill":
+        "Что-то спокойное",
+    "finder.say.mood.thrill":
+        "Быстро и азартно",
+    "finder.say.time.short":
+        "Всего 5 минут",
+    "finder.say.time.long":
+        "Весь вечер",
+    "finder.say.company.two":
+        "Вдвоём на одном устройстве",
+    "finder.say.company.kid":
+        "Для ребёнка",
+    "finder.say.skill.MEMORY":
+        "Тренировать память",
+    "finder.say.skill.LOGIC":
+        "Головоломка посложнее",
+    "finder.say.skill.MATH":
+        "Устный счёт",
+    "finder.say.skill.LANGUAGE":
+        "Учить английские слова",
+    "finder.say.skill.REFLEX":
+        "Тренировать реакцию",
+    "finder.say.skill.CREATIVITY":
+        "Творить и украшать",
+    "finder.say.path.on":
+        "Пошаговый план",
+    "finder.kidAge":
+        "Для {age} лет",
+    "finder.why.mood.chill":
+        "Неспешный темп",
+    "finder.why.mood.thrill":
+        "Быстрый темп, реакция",
+    "finder.why.time.short":
+        "Короткие раунды",
+    "finder.why.time.long":
+        "Много уровней",
+    "finder.why.company.two":
+        "Двое на одном устройстве",
+    "finder.why.company.kid":
+        "Без возрастных ограничений",
+    "finder.why.topic":
+        "По теме «{topic}»",
+    "finder.you":
+        "Вы",
+    "finder.bot":
+        "Подбор игр",
+    "finder.understood":
+        "Я понял так:",
+    "finder.found":
+        "{count} лучших совпадений. Первая подходит больше всех.",
+    "finder.none":
+        "Пока ничего не подходит под всё. Уберите одно условие выше.",
+    "finder.remove":
+        "Убрать: {label}",
+    "finder.more":
+        "Уточнить",
+    "finder.playFirst":
+        "Играть",
+    "finder.typing":
+        "Понимаю как",
+    "finder.planBelow":
+        "Пошаговый план чуть ниже.",
+    "finder.note":
+        "Подбор основан на жанре, возрасте и названии игр из отобранной библиотеки. Ваши личные данные не используются.",
+    "finder.reset":
+        "Спросить другое",
+    "finder.tryAsking":
+        "Попробуйте",
+    "chat.open":
+        "Спросить Чипа",
+    "chat.title":
+        "Чип · Подбор игр",
+    "chat.subtitle":
+        "Подберёт игры по вкусу",
+    "chat.greeting":
+        "Привет, я Чип! Во что хочется поиграть? Расскажите о настроении, сколько у вас минут или с кем играете.",
+    "chat.placeholder":
+        "Напишите Чипу…",
+    "chat.send":
+        "Отправить",
+    "chat.close":
+        "Закрыть",
+    "chat.clear":
+        "Заново",
+    "chat.thinking":
+        "Чип подбирает игры…",
+    "chat.titleHits":
+        "Нашёл игры с похожим названием:",
+    "chat.nothing":
+        "Пока ничего не нашёл. Расскажите о настроении, времени или компании?",
+    "chat.error":
+        "Связь прервалась. Попробуйте ещё раз.",
+    "chat.retry":
+        "Повторить",
+    "chat.seeAll":
+        "Смотреть всё",
+    "chat.privacy":
+        "Хранится на устройстве до закрытия вкладки.",
+    "chat.aiLabel":
+        "Прочитано ИИ Claude · игры из отобранной библиотеки",
+    "play.fullscreen":
+        "Во весь экран",
+    "play.restart":
+        "Перезагрузить",
+    "play.moreLike":
+        "Похожие игры",
+    "result.next":
+        "Дальше",
+    "daily.failed":
+        "Задание дня не загрузилось.",
+    "daily.meanwhile":
+        "Сыграть прямо сейчас",
+    "gamif.firstStep":
+        "Пройди любой раунд — получишь первый XP и начнёшь серию дней.",
 };
 
 export default ru;

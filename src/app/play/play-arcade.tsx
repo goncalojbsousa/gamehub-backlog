@@ -7,6 +7,7 @@ import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard, PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
+import { GameRail } from '@/src/components/home/game-rail';
 import { SearchIcon } from '@/src/components/svg/search-icon';
 import {
     PLAYCOMBO_CATEGORIES,
@@ -43,7 +44,6 @@ export interface ArcadeInitial {
     rows: Partial<Record<PlayComboCategoryId, PlayComboGame[]>>;
 }
 
-const ROW_SIZE = 12;
 const PAGE_SIZE = 60;
 
 interface ArcadeList {
@@ -132,7 +132,9 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     <p className="mt-3 max-w-3xl text-color_text_sec">
                         {t('play.subtitle', { count: playComboCount })}
                     </p>
-                    <p className="mt-2 text-sm text-color_text_sec">
+                    {/* The badge above says the same on phones, where games should
+                        reach the first screen. */}
+                    <p className="mt-2 hidden text-sm text-color_text_sec sm:block">
                         {t('play.externalNote')}
                     </p>
                 </header>
@@ -168,7 +170,8 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                         />
                         <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
                     </div>
-                    <div className="relative w-full sm:w-auto sm:shrink-0">
+                    {/* Phones get the chip rail below instead: same choice, one tap. */}
+                    <div className="relative hidden sm:block sm:w-auto sm:shrink-0">
                         <select
                             id="play-category"
                             value={active}
@@ -271,37 +274,22 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                         </section>
                     )
                 ) : (
-                    // Every category gets its own row, in the editorial order.
+                    // Every category is one swipeable row, in the editorial order:
+                    // a browse page of rows, not twelve walls of tiles, so the
+                    // whole catalogue fits in a few screens.
                     PLAYCOMBO_CATEGORIES.map((category) => {
                         const first = initial.rows[category.id] ?? [];
                         const count = counts.get(category.id) ?? 0;
                         if (!first.length) return null;
                         return (
-                            <section key={category.id} className="mb-12" aria-labelledby={`cat-${category.id}`}>
-                                <div className="mb-4 flex items-baseline justify-between gap-3">
-                                    <h2 id={`cat-${category.id}`} className="text-xl font-semibold text-color_text">
-                                        <Link
-                                            href={`/games?category=${category.id}`}
-                                            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-color_accent hover:underline"
-                                        >
-                                            {label(category.id)}
-                                            <span aria-hidden="true" className="ml-1.5 text-color_accent">›</span>
-                                        </Link>
-                                    </h2>
-                                    <span className="text-sm text-color_text_sec">
-                                        {t('play.gameCount', { count })}
-                                    </span>
-                                </div>
-                                <Grid games={first} />
-                                {count > ROW_SIZE && (
-                                    <Link
-                                        href={`/games?category=${category.id}`}
-                                        className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-border_detail px-4 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
-                                    >
-                                        {t('play.browseAll', { count })}
-                                    </Link>
-                                )}
-                            </section>
+                            <GameRail
+                                key={category.id}
+                                id={`cat-${category.id}`}
+                                title={label(category.id)}
+                                subtitle={t('play.gameCount', { count })}
+                                href={`/games?category=${category.id}`}
+                                games={first}
+                            />
                         );
                     })
                 )}

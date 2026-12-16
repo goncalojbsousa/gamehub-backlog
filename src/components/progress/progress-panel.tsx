@@ -5,6 +5,7 @@
  * come from the PlayerProvider snapshot (GET /api/player/me, then every sync).
  */
 
+import Link from 'next/link';
 import { useEffect } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -32,8 +33,20 @@ export function ProgressPanel() {
             {identityKind === 'guest' || identityKind === 'ephemeral' ? (
                 <p className="mb-4 text-sm text-color_text_sec">{t('gamif.guestNote')}</p>
             ) : null}
-            <div className="grid gap-6 sm:grid-cols-3">
-                <div>
+            {/* A new player sees a first step, not a row of zeros. */}
+            {progress && totalXp === 0 ? (
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-color_accent/10 p-4">
+                    <p className="min-w-0 flex-1 text-sm font-medium text-color_text">{t('gamif.firstStep')}</p>
+                    <Link
+                        href="/play"
+                        className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-color_accent px-4 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent dark:text-background"
+                    >
+                        {t('daily.meanwhile')}
+                    </Link>
+                </div>
+            ) : null}
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
+                <div className="col-span-2 sm:col-span-1">
                     <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('gamif.hud.level')}</p>
                     <p className="mt-1 text-3xl font-bold text-color_text">{lp.level}</p>
                     <p className="mt-1 text-xs text-color_text_sec">

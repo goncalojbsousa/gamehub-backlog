@@ -1,0 +1,6 @@
+{
+  "play.fullscreen": ["Toàn màn hình", "Full screen", "全屏", "Pantalla completa", "फ़ुल स्क्रीन", "ملء الشاشة", "Plein écran", "Tela cheia", "Во весь экран", "全画面", "전체 화면", "Schermo intero"],
+  "play.restart": ["Tải lại game", "Reload game", "重新加载", "Recargar juego", "गेम फिर लोड करें", "أعد تحميل اللعبة", "Recharger le jeu", "Recarregar jogo", "Перезагрузить", "再読み込み", "다시 불러오기", "Ricarica gioco"],
+  "play.moreLike": ["Game giống thế này", "More like this", "类似游戏", "Más como este", "ऐसे और गेम", "ألعاب مشابهة", "Dans le même genre", "Mais como este", "Похожие игры", "似ているゲーム", "비슷한 게임", "Simili a questo"],
+  "result.next": ["Chơi tiếp", "Up next", "接着玩", "Siguiente", "अगला गेम", "التالي", "À suivre", "A seguir", "Дальше", "次に遊ぶ", "다음 게임", "Prossimo"]
+}

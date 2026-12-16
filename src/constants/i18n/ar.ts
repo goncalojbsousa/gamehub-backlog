@@ -260,7 +260,7 @@ const ar: Catalogue = {
     "error.home":
         "العودة إلى الرئيسية",
     "notFound.title":
-        "404 - الصفحة غير موجودة",
+        "الصفحة غير موجودة",
     "notFound.text":
         "عذرًا، لم نتمكن من العثور على الصفحة التي تبحث عنها.",
     "roadmap.title":
@@ -2240,7 +2240,7 @@ const ar: Catalogue = {
     "reminder.label":
         "تذكير التحدي اليومي",
     "reminder.help":
-        "من الساعة 7 مساءً، إن لم تلعب اليوم تظهر ملاحظة صغيرة في التطبيق. بلا بريد ولا إشعارات. يُحفظ على هذا الجهاز.",
+        "من الساعة 19:00، إن لم تلعب اليوم، تظهر ملاحظة صغيرة عند فتح Game9K. بلا بريد إلكتروني. تُحفظ على هذا الجهاز.",
     "reminder.off":
         "إيقاف",
     "pin.add":
@@ -2796,9 +2796,9 @@ const ar: Catalogue = {
     "push.dailyTitle":
         "تحدي اليوم بانتظارك",
     "push.dailyBody":
-        "{game} · أكمله لتحافظ على سلسلتك.",
+        "{game} · هدف صغير واحد، +20 XP.",
     "push.dailyBodyNoGame":
-        "أكمله لتحافظ على سلسلتك.",
+        "هدف صغير واحد، +20 XP.",
     "event.tet.title":
         "رأس السنة القمرية 2027",
     "event.tet.subtitle":
@@ -2871,6 +2871,140 @@ const ar: Catalogue = {
         "فئات الألعاب",
     "events.upcoming":
         "قريبًا",
+    "finder.title":
+        "ماذا تريد أن تلعب اليوم؟",
+    "finder.lead":
+        "اكتبها كرسالة: كم دقيقة لديك، مع من ستلعب، هادئة أم حماسية. يختار المساعد من المكتبة المنتقاة ويقول السبب.",
+    "finder.example1":
+        "لدي 5 دقائق، شيء هادئ",
+    "finder.example2":
+        "لعبة لشخصين على جهاز واحد",
+    "finder.example3":
+        "تمرين ذاكرة لطفلي ذي 6 سنوات",
+    "finder.example4":
+        "سباق حماسي طوال المساء",
+    "finder.group.mood":
+        "المزاج",
+    "finder.group.time":
+        "الوقت",
+    "finder.group.company":
+        "مع من",
+    "finder.group.skill":
+        "تدريب مهارة",
+    "finder.say.mood.chill":
+        "شيء هادئ",
+    "finder.say.mood.thrill":
+        "سريع وحماسي",
+    "finder.say.time.short":
+        "5 دقائق فقط",
+    "finder.say.time.long":
+        "طوال المساء",
+    "finder.say.company.two":
+        "اثنان على جهاز واحد",
+    "finder.say.company.kid":
+        "لطفلي",
+    "finder.say.skill.MEMORY":
+        "تقوية الذاكرة",
+    "finder.say.skill.LOGIC":
+        "تحدٍّ للعقل",
+    "finder.say.skill.MATH":
+        "تمرين الحساب الذهني",
+    "finder.say.skill.LANGUAGE":
+        "تعلم كلمات إنجليزية",
+    "finder.say.skill.REFLEX":
+        "تقوية ردود الفعل",
+    "finder.say.skill.CREATIVITY":
+        "إبداع وتزيين",
+    "finder.say.path.on":
+        "خطة خطوة بخطوة",
+    "finder.kidAge":
+        "لعمر {age} سنوات",
+    "finder.why.mood.chill":
+        "إيقاع هادئ بلا عجلة",
+    "finder.why.mood.thrill":
+        "إيقاع سريع وردود فعل",
+    "finder.why.time.short":
+        "جولات قصيرة بدقائق",
+    "finder.why.time.long":
+        "مستويات كثيرة للعب طويلًا",
+    "finder.why.company.two":
+        "لاعبان على جهاز واحد",
+    "finder.why.company.kid":
+        "بلا حد للعمر",
+    "finder.why.topic":
+        "يطابق «{topic}»",
+    "finder.you":
+        "أنت",
+    "finder.bot":
+        "مساعد إيجاد الألعاب",
+    "finder.understood":
+        "هذا ما فهمته:",
+    "finder.found":
+        "أفضل {count} تطابقات. الأولى هي الأنسب.",
+    "finder.none":
+        "لا شيء يطابق كل ذلك بعد. جرّب حذف أحد الشروط أعلاه.",
+    "finder.remove":
+        "إزالة: {label}",
+    "finder.more":
+        "تضييق الاختيار",
+    "finder.playFirst":
+        "العب الآن",
+    "finder.typing":
+        "أفهم",
+    "finder.planBelow":
+        "خطتك خطوة بخطوة أدناه مباشرة.",
+    "finder.note":
+        "تعتمد الاقتراحات على فئة اللعبة وعمرها واسمها في المكتبة المنتقاة. لا تُستخدم بياناتك الشخصية.",
+    "finder.reset":
+        "اسأل شيئًا آخر",
+    "finder.tryAsking":
+        "جرّب أن تسأل",
+    "chat.open":
+        "اسأل تشيب",
+    "chat.title":
+        "تشيب · المساعد",
+    "chat.subtitle":
+        "يختار ألعابًا تناسبك",
+    "chat.greeting":
+        "مرحبًا، أنا تشيب! ماذا تريد أن تلعب؟ أخبرني بمزاجك أو كم دقيقة لديك أو مع من تلعب.",
+    "chat.placeholder":
+        "راسل تشيب…",
+    "chat.send":
+        "إرسال",
+    "chat.close":
+        "إغلاق",
+    "chat.clear":
+        "ابدأ من جديد",
+    "chat.thinking":
+        "تشيب يختار الألعاب…",
+    "chat.titleHits":
+        "وجدت ألعابًا باسم مشابه:",
+    "chat.nothing":
+        "لم أجد لعبة لذلك بعد. جرّب ذكر مزاجك أو وقتك أو مع من تلعب؟",
+    "chat.error":
+        "انقطع الاتصال. حاول مجددًا.",
+    "chat.retry":
+        "أعد المحاولة",
+    "chat.seeAll":
+        "عرض الكل",
+    "chat.privacy":
+        "يُحفظ على هذا الجهاز حتى تغلق الصفحة.",
+    "chat.aiLabel":
+        "قرأه ذكاء Claude · الألعاب من المكتبة المنتقاة",
+    "play.fullscreen":
+        "ملء الشاشة",
+    "play.restart":
+        "أعد تحميل اللعبة",
+    "play.moreLike":
+        "ألعاب مشابهة",
+    "result.next":
+        "التالي",
+    "daily.failed":
+        "لم يتم تحميل تحدي اليوم.",
+    "daily.meanwhile":
+        "العب لعبة الآن",
+    "gamif.firstStep":
+        "أنهِ أي جولة لتحصل على أول نقاط خبرة وتبدأ سلسلة أيامك.",
 };
 
 export default ar;

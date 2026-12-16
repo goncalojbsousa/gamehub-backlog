@@ -69,17 +69,6 @@ export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(),
     return { pick: pick && trim(pick), featured: featured.map(trim), top: top.map(trim), together: together.length >= SHELF_MIN ? together.map(trim) : [], rows };
 }
 
-const NEW_DAYS = 30;
-/** The selection opened on this day with 194 games at once: those are the catalogue, not arrivals. */
-const SELECTION_OPENED = '2026-12-16';
-
-/**
- * True when the game joined the selection after it opened, less than 30 days
- * before `today` (YYYY-MM-DD): its tile says "Mới". A mark on most tiles would
- * mean nothing, so the opening batch never wears it.
- */
-export function isNewGame(game: Pick<PlayComboGame, 'added'>, today: string): boolean {
-    if (!game.added || game.added <= SELECTION_OPENED) return false;
-    const age = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${game.added}T00:00:00Z`)) / 86_400_000;
-    return age >= 0 && age < NEW_DAYS;
-}
+// isNewGame lives in ./shared: it runs in the browser, and this module
+// imports the whole catalogue.
+export { isNewGame } from './shared';

@@ -260,7 +260,7 @@ const en: Catalogue = {
     "error.home":
         "Go back to Home",
     "notFound.title":
-        "404 - Page Not Found",
+        "Page Not Found",
     "notFound.text":
         "Sorry, we couldn't find the page you're looking for.",
     "roadmap.title":
@@ -2240,7 +2240,7 @@ const en: Catalogue = {
     "reminder.label":
         "Daily challenge reminder",
     "reminder.help":
-        "From 7 pm, if you haven't played today, a small note shows in the app. No email, no push. Saved on this device.",
+        "From 19:00, if you haven't played today, a small note shows when you open Game9K. No email. Saved on this device.",
     "reminder.off":
         "Turn off",
     "pin.add":
@@ -2796,9 +2796,9 @@ const en: Catalogue = {
     "push.dailyTitle":
         "Today’s challenge is waiting",
     "push.dailyBody":
-        "{game} · finish it to keep your streak.",
+        "{game} · one small goal, +20 XP.",
     "push.dailyBodyNoGame":
-        "Finish it to keep your streak.",
+        "One small goal, +20 XP.",
     "event.tet.title":
         "Lunar New Year 2027",
     "event.tet.subtitle":
@@ -2871,6 +2871,140 @@ const en: Catalogue = {
         "Game categories",
     "events.upcoming":
         "Coming up",
+    "finder.title":
+        "What do you feel like playing?",
+    "finder.lead":
+        "Type it like a message: how many minutes you have, who you're playing with, calm or intense. The finder picks from the hand-picked library and says why.",
+    "finder.example1":
+        "I have 5 minutes, something relaxing",
+    "finder.example2":
+        "A game for two on one device",
+    "finder.example3":
+        "Memory training for my 6 year old",
+    "finder.example4":
+        "An intense racing game for the whole evening",
+    "finder.group.mood":
+        "Mood",
+    "finder.group.time":
+        "Time",
+    "finder.group.company":
+        "Playing with",
+    "finder.group.skill":
+        "Train a skill",
+    "finder.say.mood.chill":
+        "Something relaxing",
+    "finder.say.mood.thrill":
+        "Fast and intense",
+    "finder.say.time.short":
+        "Only 5 minutes",
+    "finder.say.time.long":
+        "The whole evening",
+    "finder.say.company.two":
+        "Two on one device",
+    "finder.say.company.kid":
+        "For my kid",
+    "finder.say.skill.MEMORY":
+        "Train memory",
+    "finder.say.skill.LOGIC":
+        "A brain challenge",
+    "finder.say.skill.MATH":
+        "Practise mental maths",
+    "finder.say.skill.LANGUAGE":
+        "Learn English words",
+    "finder.say.skill.REFLEX":
+        "Sharpen reflexes",
+    "finder.say.skill.CREATIVITY":
+        "Create and decorate",
+    "finder.say.path.on":
+        "Step-by-step plan",
+    "finder.kidAge":
+        "For a {age} year old",
+    "finder.why.mood.chill":
+        "Slow pace, no rush",
+    "finder.why.mood.thrill":
+        "Fast pace, quick reflexes",
+    "finder.why.time.short":
+        "Short rounds, done in minutes",
+    "finder.why.time.long":
+        "Lots of levels to get through",
+    "finder.why.company.two":
+        "Two players on one device",
+    "finder.why.company.kid":
+        "No age limit",
+    "finder.why.topic":
+        "Matches “{topic}”",
+    "finder.you":
+        "You",
+    "finder.bot":
+        "Game finder",
+    "finder.understood":
+        "Here's what I understood:",
+    "finder.found":
+        "{count} best matches. The first one fits the most.",
+    "finder.none":
+        "Nothing fits all of that yet. Try dropping one of the points above.",
+    "finder.remove":
+        "Drop: {label}",
+    "finder.more":
+        "Narrow it down",
+    "finder.playFirst":
+        "Play now",
+    "finder.typing":
+        "Reading as",
+    "finder.planBelow":
+        "Your step-by-step plan is right below.",
+    "finder.note":
+        "Picks come from each game's shelf, age rating and title in the hand-picked library. Nothing personal about you is used.",
+    "finder.reset":
+        "Ask something else",
+    "finder.tryAsking":
+        "Try asking",
+    "chat.open":
+        "Ask Chip what to play",
+    "chat.title":
+        "Chip · Game finder",
+    "chat.subtitle":
+        "Picks games to suit you",
+    "chat.greeting":
+        "Hi, I'm Chip! What do you feel like playing? Tell me your mood, how many minutes you have, or who you're playing with.",
+    "chat.placeholder":
+        "Message Chip…",
+    "chat.send":
+        "Send",
+    "chat.close":
+        "Close the finder",
+    "chat.clear":
+        "Start over",
+    "chat.thinking":
+        "Chip is picking games…",
+    "chat.titleHits":
+        "I found games with a similar name:",
+    "chat.nothing":
+        "I couldn't find a game for that yet. Try telling me your mood, your time, or who you're with?",
+    "chat.error":
+        "The connection dropped, so I couldn't pick yet. Try again.",
+    "chat.retry":
+        "Try again",
+    "chat.seeAll":
+        "See all",
+    "chat.privacy":
+        "Kept on this device until you close the tab.",
+    "chat.aiLabel":
+        "Read by Claude AI · games from the hand-picked library",
+    "play.fullscreen":
+        "Full screen",
+    "play.restart":
+        "Reload game",
+    "play.moreLike":
+        "More like this",
+    "result.next":
+        "Up next",
+    "daily.failed":
+        "Today's challenge didn't load.",
+    "daily.meanwhile":
+        "Play a game now",
+    "gamif.firstStep":
+        "Finish any round to earn your first XP and start your streak.",
 };
 
 export default en;

@@ -1,0 +1,30 @@
+{
+  "daily.failed": [
+    "Chưa tải được thử thách hôm nay.",
+    "Today's challenge didn't load.",
+    "今天的挑战没有加载出来。",
+    "El reto de hoy no se ha cargado.",
+    "आज की चुनौती लोड नहीं हुई।",
+    "لم يتم تحميل تحدي اليوم.",
+    "Le défi du jour n'a pas pu se charger.",
+    "O desafio de hoje não carregou.",
+    "Задание дня не загрузилось.",
+    "今日のチャレンジを読み込めませんでした。",
+    "오늘의 도전을 불러오지 못했어요.",
+    "La sfida di oggi non si è caricata."
+  ],
+  "daily.meanwhile": [
+    "Chơi một game ngay",
+    "Play a game now",
+    "现在就玩一个游戏",
+    "Jugar a un juego ya",
+    "अभी एक गेम खेलें",
+    "العب لعبة الآن",
+    "Jouer à un jeu maintenant",
+    "Jogar um jogo agora",
+    "Сыграть прямо сейчас",
+    "今すぐゲームで遊ぶ",
+    "지금 게임하기",
+    "Gioca subito"
+  ]
+}

@@ -260,7 +260,7 @@ const fr: Catalogue = {
     "error.home":
         "Retour à l'accueil",
     "notFound.title":
-        "404 - Page introuvable",
+        "Page introuvable",
     "notFound.text":
         "Désolé, nous n'avons pas trouvé la page que vous cherchez.",
     "roadmap.title":
@@ -2240,7 +2240,7 @@ const fr: Catalogue = {
     "reminder.label":
         "Rappel du défi du jour",
     "reminder.help":
-        "Dès 19 h, si vous n'avez pas joué aujourd'hui, un petit rappel s'affiche dans l'app. Ni e-mail ni notification. Enregistré sur cet appareil.",
+        "À partir de 19 h, si tu n'as pas joué aujourd'hui, un petit mot s'affiche quand tu ouvres Game9K. Pas d'e-mail. Enregistré sur cet appareil.",
     "reminder.off":
         "Désactiver",
     "pin.add":
@@ -2796,9 +2796,9 @@ const fr: Catalogue = {
     "push.dailyTitle":
         "Le défi du jour t’attend",
     "push.dailyBody":
-        "{game} · termine-le pour garder ta série.",
+        "{game} · un petit objectif, +20 XP.",
     "push.dailyBodyNoGame":
-        "Termine-le pour garder ta série.",
+        "Un petit objectif, +20 XP.",
     "event.tet.title":
         "Nouvel An lunaire 2027",
     "event.tet.subtitle":
@@ -2871,6 +2871,140 @@ const fr: Catalogue = {
         "Catégories de jeux",
     "events.upcoming":
         "À venir",
+    "finder.title":
+        "Tu as envie de jouer à quoi ?",
+    "finder.lead":
+        "Écris comme un message : combien de minutes tu as, avec qui tu joues, calme ou intense. L'assistant choisit dans la sélection et dit pourquoi.",
+    "finder.example1":
+        "J'ai 5 minutes, un truc relaxant",
+    "finder.example2":
+        "Un jeu à deux sur un seul appareil",
+    "finder.example3":
+        "Travailler la mémoire de mon enfant de 6 ans",
+    "finder.example4":
+        "Une course intense pour toute la soirée",
+    "finder.group.mood":
+        "Humeur",
+    "finder.group.time":
+        "Temps",
+    "finder.group.company":
+        "Avec qui",
+    "finder.group.skill":
+        "S'entraîner",
+    "finder.say.mood.chill":
+        "Un truc relaxant",
+    "finder.say.mood.thrill":
+        "Rapide et intense",
+    "finder.say.time.short":
+        "Juste 5 minutes",
+    "finder.say.time.long":
+        "Toute la soirée",
+    "finder.say.company.two":
+        "À deux sur un appareil",
+    "finder.say.company.kid":
+        "Pour mon enfant",
+    "finder.say.skill.MEMORY":
+        "Travailler la mémoire",
+    "finder.say.skill.LOGIC":
+        "Un défi de réflexion",
+    "finder.say.skill.MATH":
+        "S'entraîner au calcul",
+    "finder.say.skill.LANGUAGE":
+        "Apprendre des mots anglais",
+    "finder.say.skill.REFLEX":
+        "Affûter ses réflexes",
+    "finder.say.skill.CREATIVITY":
+        "Créer et décorer",
+    "finder.say.path.on":
+        "Parcours pas à pas",
+    "finder.kidAge":
+        "Pour {age} ans",
+    "finder.why.mood.chill":
+        "Rythme lent, sans pression",
+    "finder.why.mood.thrill":
+        "Rythme rapide, réflexes",
+    "finder.why.time.short":
+        "Parties courtes, quelques minutes",
+    "finder.why.time.long":
+        "Beaucoup de niveaux",
+    "finder.why.company.two":
+        "Deux joueurs, un appareil",
+    "finder.why.company.kid":
+        "Sans limite d'âge",
+    "finder.why.topic":
+        "Correspond à « {topic} »",
+    "finder.you":
+        "Toi",
+    "finder.bot":
+        "Assistant de jeux",
+    "finder.understood":
+        "Voilà ce que j'ai compris :",
+    "finder.found":
+        "{count} meilleurs choix. Le premier colle le mieux.",
+    "finder.none":
+        "Rien ne correspond à tout ça. Retire un critère ci-dessus.",
+    "finder.remove":
+        "Retirer : {label}",
+    "finder.more":
+        "Affiner",
+    "finder.playFirst":
+        "Jouer",
+    "finder.typing":
+        "Je comprends",
+    "finder.planBelow":
+        "Ton parcours pas à pas est juste en dessous.",
+    "finder.note":
+        "Les suggestions viennent du rayon, de l'âge et du titre de chaque jeu sélectionné. Rien de personnel n'est utilisé.",
+    "finder.reset":
+        "Demander autre chose",
+    "finder.tryAsking":
+        "Essaie",
+    "chat.open":
+        "Demande à Chip",
+    "chat.title":
+        "Chip · Assistant",
+    "chat.subtitle":
+        "Choisit des jeux à ton goût",
+    "chat.greeting":
+        "Salut, moi c'est Chip ! Tu as envie de jouer à quoi ? Dis-moi ton humeur, combien de minutes tu as, ou avec qui tu joues.",
+    "chat.placeholder":
+        "Écris à Chip…",
+    "chat.send":
+        "Envoyer",
+    "chat.close":
+        "Fermer",
+    "chat.clear":
+        "Recommencer",
+    "chat.thinking":
+        "Chip choisit…",
+    "chat.titleHits":
+        "J'ai trouvé des jeux au nom proche :",
+    "chat.nothing":
+        "Je n'ai rien trouvé. Essaie ton humeur, ton temps ou avec qui tu joues ?",
+    "chat.error":
+        "La connexion a coupé. Réessaie.",
+    "chat.retry":
+        "Réessayer",
+    "chat.seeAll":
+        "Tout voir",
+    "chat.privacy":
+        "Gardé sur cet appareil jusqu'à la fermeture de l'onglet.",
+    "chat.aiLabel":
+        "Lu par l'IA Claude · jeux de la sélection",
+    "play.fullscreen":
+        "Plein écran",
+    "play.restart":
+        "Recharger le jeu",
+    "play.moreLike":
+        "Dans le même genre",
+    "result.next":
+        "À suivre",
+    "daily.failed":
+        "Le défi du jour n'a pas pu se charger.",
+    "daily.meanwhile":
+        "Jouer à un jeu maintenant",
+    "gamif.firstStep":
+        "Termine une partie, n'importe laquelle, pour gagner tes premiers XP et lancer ta série.",
 };
 
 export default fr;

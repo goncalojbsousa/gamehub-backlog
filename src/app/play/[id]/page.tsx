@@ -13,6 +13,10 @@ import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
 import { HiddenGame } from './hidden-game';
 import PlayGameFrame from './play-game-frame';
+import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
+
+/** Games in the "more like this" row under the player. */
+const MORE = 8;
 
 interface PageProps {
     params: Promise<{ id: string }>;
@@ -75,11 +79,25 @@ export default async function PlayGamePage({ params }: PageProps) {
     const suggestions = pickLighter(pool, await loadSpeed(), hashIndex(game.id, Math.max(pool.length, 1)), 3)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));
 
+    // "More like this": the same shelf first, then games that train the same
+    // skill, in the selection's order turned a little per game so neighbours
+    // do not all show the same eight.
+    const skill = CATEGORY_SKILLS[game.category]?.[0];
+    const near = others.filter((g) => g.category !== game.category && CATEGORY_SKILLS[g.category]?.[0] === skill);
+    const turn = (list: typeof others) => {
+        const at = list.length ? hashIndex(game.id, list.length) : 0;
+        return [...list.slice(at), ...list.slice(0, at)];
+    };
+    const more = [...turn(sameKind), ...turn(near)]
+        .filter((g, i, all) => all.findIndex((o) => o.id === g.id) === i)
+        .slice(0, MORE)
+        .map((g) => ({ id: g.id, title: g.title, image: g.image }));
+
     const credit = await gameCredit(id);
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key)) }} />
-            <PlayGameFrame game={game} suggestions={suggestions} credit={credit} age={age} />
+            <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} />
         </>
     );
 }

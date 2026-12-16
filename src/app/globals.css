@@ -377,3 +377,16 @@ body {
 .season-glow {
   animation: season-glow 2.8s ease-in-out infinite;
 }
+
+/* Chíp, the game finder's face (components/chat/mascot.tsx). */
+@keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
+@keyframes mascot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes mascot-talk { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes mascot-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.mascot .mascot-bob { animation: mascot-bob 3.2s ease-in-out infinite; }
+.mascot .mascot-eyes { transform-box: fill-box; transform-origin: center; animation: mascot-blink 4.6s infinite; }
+.mascot .mascot-talk { transform-box: fill-box; transform-origin: center; animation: mascot-talk 0.26s ease-in-out infinite; }
+.mascot .mascot-antenna { animation: mascot-glow 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot .mascot-bob, .mascot .mascot-eyes, .mascot .mascot-talk, .mascot .mascot-antenna { animation: none; }
+}
