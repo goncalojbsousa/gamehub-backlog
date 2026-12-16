@@ -30,6 +30,22 @@ export async function generateMetadata({ searchParams }: SearchProps) {
     };
 }
 
+/**
+ * IGDB is the one source here that can be down. Its failure is reported to the
+ * page instead of thrown, so the arcade hits and the plan still render.
+ */
+async function loadIgdbGames(
+    term: string,
+    filters: Parameters<typeof fetchGamesBySearchFilter>[1],
+): Promise<{ games: Game[]; failed: boolean }> {
+    try {
+        return { games: await fetchGamesBySearchFilter(term, filters), failed: false };
+    } catch (error) {
+        console.error('[search] Unable to load games from IGDB:', error instanceof Error ? error.message : error);
+        return { games: [], failed: true };
+    }
+}
+
 const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     const params = await searchParams;
     const term = params.term || "";
@@ -52,16 +68,16 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     // The plan is built here because it picks from the whole catalogue.
     const plan = term && looksLikeIntent(term) ? buildGamePlan(term, await hiddenSlugs()) : null;
 
-    let games = [] as Game[];
+    const { games, failed: igdbFailed } = term
+        ? await loadIgdbGames(term, filters)
+        : { games: [], failed: false };
 
-    if (term) {
-        games = await fetchGamesBySearchFilter(term, filters);
-    }
     return (
         <SearchPage
             term={term}
             note={params.note ?? null}
             games={games}
+            igdbFailed={igdbFailed}
             arcadeGames={arcadeGames}
             plan={plan}
             initialFilters={filters}

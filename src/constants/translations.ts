@@ -1411,6 +1411,10 @@ const vi = {
         "Trang {n}",
     "search.igdbTitle":
         "Game trên IGDB",
+    "search.igdbUnavailableTitle":
+        "Chưa lấy được kết quả game PC/console",
+    "search.igdbUnavailableText":
+        "Phần này đang tạm gián đoạn, bạn thử lại sau vài phút nhé. Game chơi ngay vẫn hoạt động bình thường.",
     "game.unknownName":
         "Không rõ tên",
     "game.unknownCategory":
@@ -4268,6 +4272,10 @@ const en: Catalogue = {
         "Page {n}",
     "search.igdbTitle":
         "Games on IGDB",
+    "search.igdbUnavailableTitle":
+        "PC/console results are unavailable right now",
+    "search.igdbUnavailableText":
+        "This part is temporarily down — please try again in a few minutes. Instant-play games still work normally.",
     "game.unknownName":
         "Unknown Name",
     "game.unknownCategory":
@@ -7125,6 +7133,10 @@ const zh: Catalogue = {
         "第 {n} 页",
     "search.igdbTitle":
         "IGDB 游戏",
+    "search.igdbUnavailableTitle":
+        "暂时无法获取 PC/主机游戏结果",
+    "search.igdbUnavailableText":
+        "这部分暂时中断，请几分钟后重试。即玩小游戏仍可正常使用。",
     "game.unknownName":
         "未知名称",
     "game.unknownCategory":
@@ -9982,6 +9994,10 @@ const es: Catalogue = {
         "Página {n}",
     "search.igdbTitle":
         "Juegos de IGDB",
+    "search.igdbUnavailableTitle":
+        "Los resultados de PC/consola no están disponibles ahora",
+    "search.igdbUnavailableText":
+        "Esta parte no funciona por el momento; inténtalo de nuevo en unos minutos. Los juegos para jugar ya siguen funcionando con normalidad.",
     "game.unknownName":
         "Nombre desconocido",
     "game.unknownCategory":
@@ -12839,6 +12855,10 @@ const hi: Catalogue = {
         "पृष्ठ {n}",
     "search.igdbTitle":
         "IGDB के गेम",
+    "search.igdbUnavailableTitle":
+        "PC/कंसोल गेम के नतीजे अभी उपलब्ध नहीं हैं",
+    "search.igdbUnavailableText":
+        "यह हिस्सा कुछ समय के लिए बंद है — कृपया कुछ मिनट बाद फिर कोशिश करें। तुरंत खेले जाने वाले गेम सामान्य रूप से चल रहे हैं।",
     "game.unknownName":
         "अज्ञात नाम",
     "game.unknownCategory":
@@ -15696,6 +15716,10 @@ const ar: Catalogue = {
         "صفحة {n}",
     "search.igdbTitle":
         "ألعاب IGDB",
+    "search.igdbUnavailableTitle":
+        "نتائج ألعاب الحاسوب/المنصّات غير متاحة الآن",
+    "search.igdbUnavailableText":
+        "هذا القسم متوقف مؤقتًا — يُرجى المحاولة بعد بضع دقائق. ألعاب اللعب الفوري ما زالت تعمل بشكل طبيعي.",
     "game.unknownName":
         "اسم غير معروف",
     "game.unknownCategory":
@@ -18553,6 +18577,10 @@ const fr: Catalogue = {
         "Page {n}",
     "search.igdbTitle":
         "Jeux sur IGDB",
+    "search.igdbUnavailableTitle":
+        "Les résultats PC/console sont indisponibles pour le moment",
+    "search.igdbUnavailableText":
+        "Cette partie est momentanément en panne — réessayez dans quelques minutes. Les jeux jouables tout de suite fonctionnent normalement.",
     "game.unknownName":
         "Nom inconnu",
     "game.unknownCategory":
@@ -21410,6 +21438,10 @@ const pt: Catalogue = {
         "Página {n}",
     "search.igdbTitle":
         "Jogos da IGDB",
+    "search.igdbUnavailableTitle":
+        "Os resultados de PC/console não estão disponíveis agora",
+    "search.igdbUnavailableText":
+        "Esta parte está temporariamente fora do ar — tente novamente em alguns minutos. Os jogos para jogar já continuam funcionando normalmente.",
     "game.unknownName":
         "Nome desconhecido",
     "game.unknownCategory":
@@ -24267,6 +24299,10 @@ const ru: Catalogue = {
         "Страница {n}",
     "search.igdbTitle":
         "Игры IGDB",
+    "search.igdbUnavailableTitle":
+        "Результаты по играм для ПК/консолей сейчас недоступны",
+    "search.igdbUnavailableText":
+        "Этот раздел временно не работает — попробуйте через несколько минут. Игры, в которые можно играть сразу, работают как обычно.",
     "game.unknownName":
         "Название неизвестно",
     "game.unknownCategory":
@@ -27124,6 +27160,10 @@ const ja: Catalogue = {
         "{n} ページ目",
     "search.igdbTitle":
         "IGDB のゲーム",
+    "search.igdbUnavailableTitle":
+        "PC/家庭用ゲームの検索結果は現在表示できません",
+    "search.igdbUnavailableText":
+        "この部分は一時的に利用できません。数分後にもう一度お試しください。すぐ遊べるゲームは通常どおり利用できます。",
     "game.unknownName":
         "名前不明",
     "game.unknownCategory":
@@ -29981,6 +30021,10 @@ const ko: Catalogue = {
         "{n} 페이지",
     "search.igdbTitle":
         "IGDB 게임",
+    "search.igdbUnavailableTitle":
+        "지금은 PC/콘솔 게임 결과를 불러올 수 없어요",
+    "search.igdbUnavailableText":
+        "이 부분이 일시적으로 중단되었어요. 몇 분 후 다시 시도해 주세요. 바로 플레이 게임은 정상적으로 이용할 수 있어요.",
     "game.unknownName":
         "이름 없음",
     "game.unknownCategory":
@@ -32838,6 +32882,10 @@ const it: Catalogue = {
         "Pagina {n}",
     "search.igdbTitle":
         "Giochi su IGDB",
+    "search.igdbUnavailableTitle":
+        "I risultati PC/console non sono disponibili al momento",
+    "search.igdbUnavailableText":
+        "Questa parte è temporaneamente fuori servizio — riprova tra qualche minuto. I giochi da giocare subito funzionano normalmente.",
     "game.unknownName":
         "Nome sconosciuto",
     "game.unknownCategory":
