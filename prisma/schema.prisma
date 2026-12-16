@@ -519,6 +519,15 @@ model GameQualitySnapshot {
   @@id([gameSlug, computedOn])
 }
 
+// Nightly 99.9th percentile per game: a score past it gets PlayEvent.flags & 2.
+model GameScoreLimit {
+  gameSlug   String   @id @db.VarChar(64)
+  scoreOrder String   @db.VarChar(4) // ASC | DESC
+  limitScore BigInt
+  samples    Int
+  computedOn DateTime @db.Date
+}
+
 // Append-only play events from the device outbox. clientEventId is the idempotency key.
 model PlayEvent {
   id             BigInt   @id @default(autoincrement())

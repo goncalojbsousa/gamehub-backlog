@@ -141,6 +141,9 @@ Hàm idempotent: gộp lại lần nữa vào cùng tài khoản thì không đ�
   - `PLAY_TIME` mỗi khúc tối đa 5 phút.
   - Tổng một ngày tối đa 24 giờ.
   - Điểm vượt phân vị 99,9 của game thì bật cờ `flags & 2`: vẫn lưu, nhưng không lên bảng thách đấu và không tính thưởng.
+    - Ngưỡng nằm ở bảng `GameScoreLimit`, job đêm tính lại từ 90 ngày gần nhất. Mỗi mẫu là điểm tốt nhất trong ngày của một người chơi.
+    - Game có dưới 1000 mẫu thì chưa có ngưỡng, nên chưa chặn điểm nào. Game tính điểm thấp là tốt dùng phân vị 0,1.
+    - Điểm bị cờ không lên kỷ lục, không cộng XP kỷ lục, không hoàn thành thử thách điểm. Lượt chơi vẫn được đếm và vẫn cộng XP lượt.
 - **Projection:** cùng transaction, cập nhật `PlayerGameStat`, `PlayerGameDay`, `PlayerDay`, XP, rồi `recompute_progress`.
 - **Trả về:** `{ accepted: [ids], rejected: [{id, reason}], progress: {...} }`. Client xoá khỏi outbox các id đã accepted hoặc rejected-vĩnh-viễn, giữ lại id lỗi tạm thời và gửi lại theo backoff 2ⁿ giây, tối đa 10 phút.
 
