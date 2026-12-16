@@ -2847,6 +2847,30 @@ const ru: Catalogue = {
         "Календарь на 14 дней",
     "season.giftHint":
         "Откроется через {time}",
+    "nav.events":
+        "События",
+    "events.title":
+        "События",
+    "events.subtitle":
+        "Сезон испытаний к каждому празднику: 14 дней, каждый день отобранная игра, вместе с группой друзей. Без призов, без оплаты, без ставок.",
+    "events.all":
+        "Все события",
+    "events.dayOf":
+        "День {day} из {total}",
+    "events.open":
+        "Открыть",
+    "events.featured":
+        "В центре внимания",
+    "events.none":
+        "Пока нет предстоящих событий.",
+    "home.featured":
+        "Лучшее сегодня",
+    "home.new":
+        "Новое",
+    "home.categoryNav":
+        "Категории игр",
+    "events.upcoming":
+        "Скоро",
 };
 
 export default ru;

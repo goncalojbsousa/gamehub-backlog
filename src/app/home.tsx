@@ -10,8 +10,9 @@ import type { PlayComboCategoryId } from "@/src/data/playcombo";
 import { useLanguage } from "@/src/context/languageContext";
 import { DailyCard } from "@/src/components/daily/daily-card";
 import { FamilyInbox } from "@/src/components/home/family-inbox";
-import { Billboard } from "@/src/components/home/billboard";
-import { SeasonHero } from "@/src/components/season/season-hero";
+import { FeaturedMosaic } from "@/src/components/home/featured-mosaic";
+import { CategoryStrip } from "@/src/components/home/category-strip";
+import { SeasonRail } from "@/src/components/season/season-rail";
 import type { PlayComboGame } from "@/src/data/playcombo";
 
 interface HomePageProps {
@@ -29,6 +30,8 @@ interface HomePageProps {
   categories: PlayComboCategoryId[];
   /** Each seasonal event's festive row (by event slug), already filtered to playable games. */
   seasonPicks: Record<string, PlayComboGame[]>;
+  /** The Vietnam day the page was built for (marks games new to the selection). */
+  today: string;
 }
 
 /**
@@ -45,7 +48,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ igdbShelves, shelves, lobby, categories, seasonPicks }: HomePageProps) {
+export default function HomePage({ igdbShelves, shelves, lobby, categories, seasonPicks, today }: HomePageProps) {
   const { t } = useLanguage();
   const mainStyle = {
     backgroundImage: `
@@ -79,11 +82,15 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
               top. The card renders nothing until /api/daily answers, so the
               shelves never wait on it. */}
           <FamilyInbox />
-          {/* In season the event showcase leads; the billboard follows it. */}
-          <SeasonHero picks={seasonPicks} />
-          {lobby.pick ? <Billboard game={lobby.pick} /> : null}
+          {/* Poki and CrazyGames open on games, not on a banner: categories
+              first, then a tight grid with today's pick in it, so the first
+              screen is playable. The season is one festive row; its full
+              showcase is on /events. */}
+          <CategoryStrip categories={categories} />
+          {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} /> : null}
+          <SeasonRail picks={seasonPicks} />
           <div className="mb-8 sm:mb-16">
-            <HomeShelves data={shelves} lobby={lobby} categories={categories} daily={<DailyCard compact />} />
+            <HomeShelves data={shelves} lobby={lobby} daily={<DailyCard compact />} />
           </div>
 
           {/* ── Slower source, last ─────────────────────────────────────────

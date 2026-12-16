@@ -2847,6 +2847,30 @@ const en: Catalogue = {
         "See the 14-day calendar",
     "season.giftHint":
         "Opens in {time}",
+    "nav.events":
+        "Events",
+    "events.title":
+        "Events",
+    "events.subtitle":
+        "A season of challenges for every holiday: 14 days, one hand-picked game a day, played with your friend group. No prizes, no fees, no betting.",
+    "events.all":
+        "All events",
+    "events.dayOf":
+        "Day {day} of {total}",
+    "events.open":
+        "Open event",
+    "events.featured":
+        "In the spotlight",
+    "events.none":
+        "No events coming up yet.",
+    "home.featured":
+        "Today's highlights",
+    "home.new":
+        "New",
+    "home.categoryNav":
+        "Game categories",
+    "events.upcoming":
+        "Coming up",
 };
 
 export default en;

@@ -2847,6 +2847,30 @@ const ja: Catalogue = {
         "14日間のカレンダー",
     "season.giftHint":
         "{time} 後に開く",
+    "nav.events":
+        "イベント",
+    "events.title":
+        "イベント",
+    "events.subtitle":
+        "祝日ごとのチャレンジシーズン：14日間、毎日ひとつの厳選ゲームをフレンドグループと。賞品なし、料金なし、賭けなし。",
+    "events.all":
+        "すべてのイベント",
+    "events.dayOf":
+        "{total}日中 {day}日目",
+    "events.open":
+        "イベントを見る",
+    "events.featured":
+        "注目",
+    "events.none":
+        "予定されたイベントはまだありません。",
+    "home.featured":
+        "今日の注目",
+    "home.new":
+        "新作",
+    "home.categoryNav":
+        "ゲームのカテゴリー",
+    "events.upcoming":
+        "近日開催",
 };
 
 export default ja;

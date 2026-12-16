@@ -2847,6 +2847,30 @@ const es: Catalogue = {
         "Ver el calendario de 14 días",
     "season.giftHint":
         "Se abre en {time}",
+    "nav.events":
+        "Eventos",
+    "events.title":
+        "Eventos",
+    "events.subtitle":
+        "Una temporada de retos en cada fiesta: 14 días, un juego seleccionado al día, con tu grupo de amigos. Sin premios, sin pagos, sin apuestas.",
+    "events.all":
+        "Todos los eventos",
+    "events.dayOf":
+        "Día {day} de {total}",
+    "events.open":
+        "Ver evento",
+    "events.featured":
+        "Destacado",
+    "events.none":
+        "Aún no hay eventos próximos.",
+    "home.featured":
+        "Lo destacado de hoy",
+    "home.new":
+        "Nuevo",
+    "home.categoryNav":
+        "Categorías de juegos",
+    "events.upcoming":
+        "Próximamente",
 };
 
 export default es;

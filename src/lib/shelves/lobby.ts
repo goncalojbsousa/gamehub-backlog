@@ -10,6 +10,8 @@ import { SHELF_MIN } from './shared';
 
 export interface Lobby {
     pick: PlayComboGame | null;
+    /** Small tiles around the billboard, so the first screen is full of games (as Poki and CrazyGames do). */
+    featured: PlayComboGame[];
     top: PlayComboGame[];
     /** Games for two on one device. */
     together: PlayComboGame[];
@@ -18,6 +20,7 @@ export interface Lobby {
 }
 
 const TOP = 10;
+const FEATURED = 6;
 const MAX_PER_CATEGORY = 2;
 /** The billboard turns through this many of the best games before one comes back. */
 const BILLBOARD_POOL = 60;
@@ -54,8 +57,29 @@ export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(),
     const dayNumber = Math.floor(Date.parse(`${day}T00:00:00.000Z`) / 86_400_000);
     // A step that shares no factor with the pool, so neighbours in the ranking are days apart.
     const pick = pool.length ? pool[(dayNumber * 37) % pool.length] : null;
+    // The tiles turn with the day too, and never repeat the billboard or the top ten.
+    const taken = new Set([pick?.id, ...top.map((g) => g.id)]);
+    const rest = pool.filter((g) => !taken.has(g.id));
+    const featured = rest.length
+        ? Array.from({ length: Math.min(FEATURED, rest.length) }, (_, i) => rest[(dayNumber * 11 + i * 7) % rest.length]).filter((g, i, all) => all.indexOf(g) === i)
+        : [];
     const shown = playComboGames.filter((g) => !hidden.has(g.id) && age(g) <= parseInt(PROMOTED_AGE, 10));
     const rows = ROWS.map((category) => ({ category, games: shown.filter((g) => g.category === category).slice(0, ROW_SIZE).map(trim) })).filter((r) => r.games.length >= SHELF_MIN);
     const together = TOGETHER_IDS.map((id) => shown.find((g) => g.id === id)).filter((g): g is PlayComboGame => Boolean(g));
-    return { pick: pick && trim(pick), top: top.map(trim), together: together.length >= SHELF_MIN ? together.map(trim) : [], rows };
+    return { pick: pick && trim(pick), featured: featured.map(trim), top: top.map(trim), together: together.length >= SHELF_MIN ? together.map(trim) : [], rows };
+}
+
+const NEW_DAYS = 30;
+/** The selection opened on this day with 194 games at once: those are the catalogue, not arrivals. */
+const SELECTION_OPENED = '2026-12-16';
+
+/**
+ * True when the game joined the selection after it opened, less than 30 days
+ * before `today` (YYYY-MM-DD): its tile says "Mới". A mark on most tiles would
+ * mean nothing, so the opening batch never wears it.
+ */
+export function isNewGame(game: Pick<PlayComboGame, 'added'>, today: string): boolean {
+    if (!game.added || game.added <= SELECTION_OPENED) return false;
+    const age = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${game.added}T00:00:00Z`)) / 86_400_000;
+    return age >= 0 && age < NEW_DAYS;
 }

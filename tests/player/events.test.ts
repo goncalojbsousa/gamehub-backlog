@@ -16,6 +16,7 @@ import {
     splitDuration,
     vnDayStart,
     SEASONAL_EVENTS,
+    orderEvents,
 } from '../../src/lib/events/seasonal';
 import selection from '../../src/data/selection.json';
 import { computeDataBadges } from '../../src/lib/player/badges';
@@ -103,4 +104,14 @@ test('every season pick is a selected game, and each event has its own row', () 
         assert.equal(new Set(e.picks).size, e.picks.length, e.slug);
         assert.deepEqual(e.picks.filter((id) => !selected.has(id)), [], e.slug);
     }
+});
+
+test('the events page puts the live event, else the nearest one, in the spotlight', () => {
+    assert.deepEqual(orderEvents('2026-12-22').map((e) => e.slug), [X.slug, TET_2027.slug]);
+    assert.deepEqual(orderEvents('2026-12-01').map((e) => e.slug), [X.slug, TET_2027.slug]);
+    // Between the two: Tết is next, Christmas has ended.
+    assert.deepEqual(orderEvents('2027-01-05').map((e) => e.slug), [TET_2027.slug, X.slug]);
+    assert.deepEqual(orderEvents('2027-02-01').map((e) => e.slug), [TET_2027.slug, X.slug]);
+    // After both: the latest ended first.
+    assert.deepEqual(orderEvents('2027-06-01').map((e) => e.slug), [TET_2027.slug, X.slug]);
 });

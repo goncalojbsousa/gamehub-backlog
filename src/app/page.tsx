@@ -23,7 +23,8 @@ export const revalidate = 600;
 export default async function Home() {
   // Without a known age (D3) the home leaves out 18+ games.
   const [shelves, hidden, ratings, games] = await Promise.all([homeShelves(PROMOTED_AGE), hiddenSlugs(), ageRatings(), playableGames()]);
-  const lobby = buildLobby(vnDay(), new Set(hidden), ratings);
+  const today = vnDay();
+  const lobby = buildLobby(today, new Set(hidden), ratings);
   // A door that opens on a near-empty page is worse than no door.
   // Each season's festive row, resolved here so only playable games reach the page.
   const byId = new Map(games.map((g) => [g.id, g]));
@@ -42,6 +43,7 @@ export default async function Home() {
       lobby={lobby}
       categories={categories}
       seasonPicks={seasonPicks}
+      today={today}
     />
   );
 }

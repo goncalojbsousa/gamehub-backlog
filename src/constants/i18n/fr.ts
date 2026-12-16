@@ -2847,6 +2847,30 @@ const fr: Catalogue = {
         "Voir le calendrier des 14 jours",
     "season.giftHint":
         "S'ouvre dans {time}",
+    "nav.events":
+        "Événements",
+    "events.title":
+        "Événements",
+    "events.subtitle":
+        "Une saison de défis à chaque fête : 14 jours, un jeu sélectionné par jour, avec ton groupe d'amis. Ni prix, ni frais, ni paris.",
+    "events.all":
+        "Tous les événements",
+    "events.dayOf":
+        "Jour {day} sur {total}",
+    "events.open":
+        "Voir l'événement",
+    "events.featured":
+        "À l'affiche",
+    "events.none":
+        "Aucun événement à venir pour l'instant.",
+    "home.featured":
+        "À la une aujourd'hui",
+    "home.new":
+        "Nouveau",
+    "home.categoryNav":
+        "Catégories de jeux",
+    "events.upcoming":
+        "À venir",
 };
 
 export default fr;

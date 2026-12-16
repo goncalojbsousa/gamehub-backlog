@@ -2847,6 +2847,30 @@ const ar: Catalogue = {
         "اعرض تقويم 14 يومًا",
     "season.giftHint":
         "يُفتح بعد {time}",
+    "nav.events":
+        "الفعاليات",
+    "events.title":
+        "الفعاليات",
+    "events.subtitle":
+        "موسم تحديات لكل مناسبة: 14 يومًا، لعبة مختارة كل يوم، مع مجموعة أصدقائك. بلا جوائز ولا رسوم ولا رهانات.",
+    "events.all":
+        "كل الفعاليات",
+    "events.dayOf":
+        "اليوم {day} من {total}",
+    "events.open":
+        "افتح الفعالية",
+    "events.featured":
+        "في الواجهة",
+    "events.none":
+        "لا فعاليات قادمة بعد.",
+    "home.featured":
+        "أبرز ألعاب اليوم",
+    "home.new":
+        "جديد",
+    "home.categoryNav":
+        "فئات الألعاب",
+    "events.upcoming":
+        "قريبًا",
 };
 
 export default ar;

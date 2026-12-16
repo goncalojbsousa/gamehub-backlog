@@ -1,0 +1,93 @@
+'use client';
+
+/**
+ * The first screen of the home page: today's pick, large, with six more games
+ * around it in one tight grid. Portals such as Poki and CrazyGames open on
+ * playable tiles rather than on a banner, so a visitor can start a game in one
+ * tap without scrolling; the pick keeps the curated, Netflix-like "one game we
+ * stand behind today".
+ *
+ * Tiles carry the title as text (shown on touch screens, on hover or focus
+ * elsewhere) and a "Mới" mark for games added in the last 30 days.
+ */
+
+import Link from 'next/link';
+import { useLanguage } from '@/src/context/languageContext';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { playPath } from '@/src/data/own-games';
+import { isNewGame } from '@/src/lib/shelves/lobby';
+
+export function FeaturedMosaic({ pick, games, today }: { pick: PlayComboGame; games: PlayComboGame[]; today: string }) {
+    const { t } = useLanguage();
+    const player = useOptionalPlayer();
+    const track = (gameSlug: string, position: number) =>
+        void player?.record({ kind: 'track', name: 'shelf_click', props: { shelf: position === 0 ? 'billboard' : 'featured', gameSlug, position } });
+
+    return (
+        <section aria-labelledby="featured-title" className="mb-6 sm:mb-8">
+            <h2 id="featured-title" className="sr-only">
+                {t('home.featured')}
+            </h2>
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
+                <li className="col-span-2 row-span-2">
+                    <Link
+                        href={playPath(pick.id)}
+                        onClick={() => track(pick.id, 0)}
+                        className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={cardImageUrl(pick.image, 800)}
+                            alt=""
+                            width={800}
+                            height={500}
+                            fetchPriority="high"
+                            decoding="async"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+                        />
+                        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+                            <span className="min-w-0">
+                                <span className="block text-xs font-semibold uppercase tracking-wide text-amber-200">{t('home.pick')}</span>
+                                <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{pick.title}</span>
+                                <span className="block text-sm text-zinc-300">{categoryLabel(pick.category, t)}</span>
+                            </span>
+                            <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-zinc-950 group-hover:bg-zinc-200 sm:px-5 sm:text-base">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                                {t('daily.play')}
+                            </span>
+                        </span>
+                    </Link>
+                </li>
+                {games.map((g, i) => (
+                    // Phones and tablets show four tiles, wide screens six: each grid closes without a gap.
+                    <li key={g.id} className={i >= 4 ? 'hidden lg:block' : undefined}>
+                        <Link
+                            href={playPath(g.id)}
+                            onClick={() => track(g.id, i + 1)}
+                            className="group relative block aspect-[8/5] overflow-hidden rounded-xl bg-zinc-800 shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                                src={cardImageUrl(g.image, 320)}
+                                alt=""
+                                loading={i < 4 ? 'eager' : 'lazy'}
+                                decoding="async"
+                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
+                            />
+                            {isNewGame(g, today) ? (
+                                <span className="absolute start-2 top-2 rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-bold uppercase text-white shadow">{t('home.new')}</span>
+                            ) : null}
+                            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 text-sm font-semibold text-white transition-opacity duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100">
+                                <span className="line-clamp-1">{g.title}</span>
+                            </span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}

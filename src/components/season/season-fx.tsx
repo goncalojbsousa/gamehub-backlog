@@ -1,11 +1,11 @@
 'use client';
 
 /**
- * Snow at Christmas, peach petals at Tết: a light canvas over the site while a
- * seasonal event is near or live.
+ * Snow at Christmas, peach petals at Tết: a light canvas over the events pages
+ * while a seasonal event is near or live.
  *
  * Kept deliberately quiet so it never competes with the games:
- * - at most 40 particles, small and translucent, and never on a play page;
+ * - only on the events pages, with at most 40 small, translucent particles;
  * - no clicks or focus (pointer-events: none, aria-hidden);
  * - stops for prefers-reduced-motion (followed live), for the visitor's own
  *   switch, and while the tab is hidden (no work in the background).
@@ -73,9 +73,10 @@ export function SeasonFx() {
     const canvas = useRef<HTMLCanvasElement>(null);
 
     const season = event?.season ?? null;
-    // A game deserves the whole screen; the admin works, it does not celebrate.
-    const quietRoute = pathname.startsWith('/play/') || pathname.startsWith('/admin');
-    const running = Boolean(season) && fxOn && !reduced && !quietRoute;
+    // Only on the events pages: the rest of the site stays a clean grid of games
+    // (as on Poki and CrazyGames), and a game deserves the whole screen.
+    const eventRoute = pathname === '/events' || pathname.startsWith('/events/');
+    const running = Boolean(season) && fxOn && !reduced && eventRoute;
 
     useEffect(() => {
         const root = document.documentElement;
