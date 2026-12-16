@@ -155,3 +155,11 @@ function signerOf({ signerKind, legalName, country, signerName }: Partial<Declar
 export function clientIp(request: Request): string | undefined {
     return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined;
 }
+
+/** The database refused a change that would leave a studio without an owner (migration 20261218100000). */
+export function isLastOwnerError(e: unknown): boolean {
+    return e instanceof Error && e.message.includes('would have no owner');
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const isUuid = (v: string) => UUID_RE.test(v);
