@@ -89,6 +89,7 @@ async function doFlush(
 
     let sent = 0;
     let progress: ProgressSnapshot | undefined;
+    let reRegistered = false;
     // Drain in batches; stop at the first batch that does not fully succeed.
     for (;;) {
         const all = await pendingFor(identity.playerId);
@@ -122,6 +123,13 @@ async function doFlush(
 
         if (res.status === 401 || res.status === 403 || res.status === 409) {
             const text = await res.text().catch(() => '');
+            // The server lost this guest (clean-up, restored database) while the
+            // device still thinks it is registered: introduce it again, once.
+            if (identity.kind === 'guest' && !reRegistered && text.includes('"player.unknown"')) {
+                reRegistered = true;
+                identity.registered = false;
+                if (await registerGuest(identity, fetchImpl)) continue;
+            }
             return { sent, remaining: all.length, progress, identityError: `${res.status} ${text}`.trim() };
         }
         if (!res.ok) {

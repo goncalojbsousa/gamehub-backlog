@@ -1,6 +1,6 @@
 'use client'
 
-import React, { createContext, useState, useContext, useEffect, useCallback, useMemo } from 'react';
+import React, { createContext, useState, useContext, useEffect, useCallback, useMemo, useRef } from 'react';
 import {
     defaultLocale,
     isLocaleCode,
@@ -8,7 +8,8 @@ import {
     LOCALE_STORAGE_KEY,
     type LocaleCode,
 } from '@/src/constants/locales';
-import { translations, type TranslationKey } from '@/src/constants/translations';
+import vi, { type Catalogue, type TranslationKey } from '@/src/constants/i18n/vi';
+import { loadCatalogue } from '@/src/constants/i18n/load';
 
 /**
  * Values substituted into `{placeholder}` tokens inside a translated string.
@@ -32,64 +33,86 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 /**
  * LanguageProvider - Manages the active UI language
  *
+ * Vietnamese is part of every page. Another language is downloaded when it is
+ * chosen, or right after the page opens when it was chosen before, and the
+ * interface switches once the strings are here; if they cannot be fetched it
+ * stays as it is.
+ *
  * Persists the choice in localStorage (key: `language`), keeps <html lang> and
  * <html dir> in sync, and listens for changes made in other browser tabs.
- * Defaults to Vietnamese.
  */
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [locale, setLocaleState] = useState<LocaleCode>(defaultLocale);
-    const [mounted, setMounted] = useState(false); // Prevents hydration mismatch
+    const [active, setActive] = useState<{ locale: LocaleCode; strings: Catalogue }>({ locale: defaultLocale, strings: vi });
+    const { locale, strings } = active;
+    // The latest choice wins when two downloads overlap.
+    const wanted = useRef<LocaleCode>(defaultLocale);
+    // Until the stored choice is applied, the inline script in the layout has
+    // already set the right <html lang/dir>: do not reset it to the default.
+    const [settled, setSettled] = useState(false);
+
+    const show = useCallback(async (next: LocaleCode): Promise<boolean> => {
+        wanted.current = next;
+        try {
+            const loaded = await loadCatalogue(next);
+            if (wanted.current !== next) return false;
+            setActive({ locale: next, strings: loaded });
+            return true;
+        } catch (error) {
+            console.error(`Language "${next}" could not be loaded`, error);
+            return false;
+        } finally {
+            setSettled(true);
+        }
+    }, []);
 
     // Restore the stored language and keep multiple tabs in sync
     useEffect(() => {
+        let stored: string | null = null;
         try {
-            const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
-            if (isLocaleCode(stored)) {
-                setLocaleState(stored);
-            }
+            stored = localStorage.getItem(LOCALE_STORAGE_KEY);
         } catch {
             // localStorage unavailable (private mode, blocked cookies) - keep default
         }
-        setMounted(true);
+        void show(isLocaleCode(stored) ? stored : defaultLocale);
 
         const handleStorage = (event: StorageEvent) => {
-            if (event.key === LOCALE_STORAGE_KEY && isLocaleCode(event.newValue)) {
-                setLocaleState(event.newValue);
-            }
+            if (event.key === LOCALE_STORAGE_KEY && isLocaleCode(event.newValue)) void show(event.newValue);
         };
         window.addEventListener('storage', handleStorage);
         return () => window.removeEventListener('storage', handleStorage);
-    }, []);
+    }, [show]);
 
     // Reflect the language on the document so screen readers and CSS can react
     useEffect(() => {
-        const meta = locales.find((l) => l.code === locale);
+        if (!settled) return;
         document.documentElement.lang = locale;
-        document.documentElement.dir = meta?.dir ?? 'ltr';
+        document.documentElement.dir = locales.find((l) => l.code === locale)?.dir ?? 'ltr';
+    }, [locale, settled]);
 
-        if (mounted) {
-            try {
-                localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-            } catch {
-                // Ignore write failures - the UI still works for this session
-            }
-        }
-    }, [locale, mounted]);
-
-    const setLocale = useCallback((next: LocaleCode) => {
-        setLocaleState(next);
-    }, []);
+    const setLocale = useCallback(
+        (next: LocaleCode) => {
+            void show(next).then((shown) => {
+                if (!shown) return;
+                try {
+                    localStorage.setItem(LOCALE_STORAGE_KEY, next);
+                } catch {
+                    // Ignore write failures - the UI still works for this session
+                }
+            });
+        },
+        [show]
+    );
 
     const t = useCallback(
         (key: TranslationKey, params?: TranslateParams) => {
-            const template = translations[locale][key] ?? translations[defaultLocale][key];
+            const template = strings[key] ?? vi[key];
             if (!params) return template;
             // Replace every {token} that has a matching entry; unknown tokens stay visible
             return template.replace(/\{(\w+)\}/g, (match, name: string) =>
                 Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match
             );
         },
-        [locale]
+        [strings]
     );
 
     const dir = useMemo(

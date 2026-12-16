@@ -1,0 +1,2856 @@
+import type { Catalogue } from './vi';
+
+const ko: Catalogue = {
+    "nav.home":
+        "홈",
+    "nav.search":
+        "검색",
+    "nav.openSearch":
+        "검색 열기",
+    "nav.closeSearch":
+        "검색 닫기",
+    "nav.menu":
+        "메뉴",
+    "nav.searchPlaceholder":
+        "게임 검색...",
+    "nav.signIn":
+        "로그인",
+    "nav.language":
+        "언어",
+    "nav.languageChange":
+        "언어 변경",
+    "theme.enableLight":
+        "라이트 모드 켜기",
+    "theme.enableDark":
+        "다크 모드 켜기",
+    "footer.navigation":
+        "탐색",
+    "footer.legal":
+        "법적 고지",
+    "footer.about":
+        "소개",
+    "footer.terms":
+        "서비스 약관",
+    "footer.privacy":
+        "개인정보 처리방침",
+    "footer.aboutGame9K":
+        "Game9K 소개",
+    "footer.roadmap":
+        "로드맵",
+    "footer.rights":
+        "모든 권리 보유.",
+    "footer.poweredBy":
+        "게임 데이터 제공",
+    "home.title":
+        "Game9K",
+    "home.trending":
+        "지금 인기",
+    "home.bestOf2024":
+        "2026 최고작",
+    "home.recentlyReleased":
+        "최근 출시",
+    "home.comingSoon":
+        "출시 예정",
+    "game.openLater":
+        "지금은 이 게임 페이지를 열 수 없어요. 그동안 아래 게임을 즐겨 보세요.",
+    "games.none":
+        "게임을 찾을 수 없습니다",
+    "intro.subtitle":
+        "**이미 보유하고 있거나 플레이할 예정이지만 아직 시작하거나 끝낼 시간이 없는 \"해 볼 만한\" 게임의 to-do 리스트**입니다. **개인 라이브러리를 관리**하고 어떤 게임을 먼저, 어떤 게임을 나중에 할지 정할 수 있어 부담스럽지 않고 놓치는 게임도 없습니다. 주로 **플레이 전이나 플레이 중**에 사용합니다(진행 상황 추적: 시작 전, 플레이 중, 완료, 일시정지).",
+    "intro.joinGamers":
+        "게이머 커뮤니티에 함께하세요",
+    "intro.openBacklog":
+        "내 to-do 리스트 열기",
+    "intro.f1Title":
+        "\"해 볼 만한\" 게임 to-do 리스트",
+    "intro.f1Text":
+        "계속 늘어나는 게임 컬렉션을 손쉽게 정리하세요",
+    "intro.f2Title":
+        "진행 상황 추적",
+    "intro.f2Text":
+        "게임 여정과 완료 상태를 모니터링하세요",
+    "intro.f3Title":
+        "게임 발견",
+    "intro.f3Text":
+        "방대한 데이터베이스에서 다음 최애 게임을 찾아보세요",
+    "intro.f4Title":
+        "XP와 패밀리",
+    "intro.f4Text":
+        "XP를 얻고 레벨업하며 친구들과 패밀리에서 함께 플레이",
+    "intro.f5Title":
+        "플레이어와 소통",
+    "intro.f5Text":
+        "게임 경험을 커뮤니티와 공유하세요",
+    "intro.f6Title":
+        "게임 리뷰",
+    "intro.f6Text":
+        "리뷰를 읽고 작성하여 다른 게이머의 선택을 도우세요",
+    "intro.gamesInDatabase":
+        "아케이드 게임",
+    "intro.priceMonitoring":
+        "언제 어디서나 플레이",
+    "intro.free":
+        "무료",
+    "intro.forever":
+        "영구 무료",
+    "signIn.title":
+        "Game9K에 오신 것을 환영합니다",
+    "signIn.join":
+        "게이밍 커뮤니티에 참여하세요",
+    "signIn.google":
+        "Google로 로그인",
+    "signIn.discord":
+        "Discord로 로그인",
+    "signIn.backHome":
+        "홈으로 돌아가기",
+    "signIn.discordUnavailable":
+        "Game9K에 Discord가 아직 설정되지 않았습니다. Google로 로그인해 주세요.",
+    "signIn.failed":
+        "로그인에 실패했습니다. 다시 시도해 주세요.",
+    "signIn.moreSoon":
+        "더 많은 로그인 방법이 곧 제공됩니다!",
+    "signIn.featureProgress":
+        "게임 진행 상황 추적",
+    "signIn.featureDiscover":
+        "새로운 게임 발견",
+    "signIn.featureShare":
+        "게임 여정 공유",
+    "status.played":
+        "완료",
+    "status.playing":
+        "플레이 중",
+    "status.dropped":
+        "일시정지",
+    "status.planToPlay":
+        "시작 전",
+    "status.set":
+        "다음으로 설정:",
+    "status.remove":
+        "클릭하여 상태 해제",
+    "search.title":
+        "게임 검색",
+    "search.placeholder":
+        "게임, 장르, 테마 검색...",
+    "search.button":
+        "검색",
+    "search.resultsFor":
+        "“{term}” 검색 결과 {count}개",
+    "search.searchingFor":
+        "“{term}”에 대한 결과를 계속 찾는 중입니다",
+    "search.filtersActive":
+        "활성 필터 {count}개",
+    "search.filters":
+        "필터",
+    "search.openFilters":
+        "필터 열기",
+    "search.applyFilters":
+        "필터 적용",
+    "search.noResultsLine":
+        "검색 완료 — “{term}”에 맞는 게임이 아직 없어요",
+    "search.noGamesTitle":
+        "아직 결과 없음",
+    "search.noGamesText":
+        "“{term}”에 맞는 게임이 없어요. 다른 검색어를 쓰거나 필터를 줄여 보세요.",
+    "search.clear":
+        "검색 지우기",
+    "search.startTitle":
+        "검색을 시작하세요",
+    "search.startText":
+        "게임 이름, 장르 또는 테마를 입력해 멋진 게임을 찾아보세요.",
+    "filters.genres":
+        "장르",
+    "filters.themes":
+        "테마",
+    "filters.platforms":
+        "플랫폼",
+    "filters.perspectives":
+        "시점",
+    "filters.gameModes":
+        "게임 모드",
+    "profile.memberSince":
+        "{date}부터 활동",
+    "profile.allStatuses":
+        "전체",
+    "profile.games":
+        "게임",
+    "profile.reviews":
+        "리뷰",
+    "profile.searchPlaceholder":
+        "게임 검색...",
+    "profile.noGamesYetTitle":
+        "아직 게임이 없습니다",
+    "profile.noGamesYetText":
+        "이 사용자는 아직 컬렉션에 게임을 추가하지 않았습니다.",
+    "profile.noGamesFoundTitle":
+        "게임을 찾을 수 없습니다",
+    "profile.noGamesFoundSearch":
+        "{category}에서 “{term}”에 해당하는 게임이 없습니다.",
+    "profile.noGamesInCategory":
+        "{category}에 아직 게임이 없습니다.",
+    "profile.loadingGames":
+        "게임 불러오는 중...",
+    "profile.previous":
+        "이전",
+    "profile.next":
+        "다음",
+    "profile.pageOf":
+        "{total}페이지 중 {page}페이지",
+    "profile.suspended":
+        "계정 정지됨",
+    "profile.suspendedText":
+        "이 사용자는 차단되어 사이트에 접근할 수 없습니다.",
+    "profile.unknown":
+        "알 수 없음",
+    "settings.title":
+        "프로필 설정",
+    "settings.displayName":
+        "표시 이름",
+    "settings.displayNamePlaceholder":
+        "표시 이름을 입력하세요",
+    "settings.displayNameHelp":
+        "다른 사용자에게 이 이름으로 표시됩니다",
+    "settings.username":
+        "사용자 이름",
+    "settings.usernamePlaceholder":
+        "사용자 이름을 입력하세요",
+    "settings.usernameAvailable":
+        "사용 가능한 사용자 이름입니다",
+    "settings.usernameTaken":
+        "이미 사용 중인 사용자 이름입니다",
+    "settings.usernameHelp":
+        "3~255자여야 합니다. 영문자, 숫자, 밑줄(_), 하이픈(-)만 허용되며 공백은 사용할 수 없습니다.",
+    "settings.bio":
+        "소개",
+    "settings.bioPlaceholder":
+        "자신을 소개해 주세요...",
+    "settings.bioCounter":
+        "{count}/500자",
+    "settings.publicProfile":
+        "내 프로필 공개하기",
+    "settings.publicProfileHelp":
+        "켜면 다른 사용자가 내 프로필과 게임 컬렉션을 볼 수 있습니다",
+    "settings.publicReviews":
+        "내 리뷰 모두 공개하기",
+    "settings.publicReviewsHelp":
+        "켜면 게임 페이지에 작성한 리뷰를 다른 사람이 읽을 수 있습니다. 끄면 본인과 관리자만 볼 수 있으며, 위의 프로필 설정과는 별개입니다.",
+    "settings.save":
+        "변경사항 저장",
+    "settings.saving":
+        "저장 중...",
+    "settings.loading":
+        "불러오는 중...",
+    "settings.updated":
+        "프로필이 업데이트되었습니다!",
+    "settings.updateFailed":
+        "프로필 업데이트에 실패했습니다",
+    "settings.updateError":
+        "프로필을 업데이트하는 중 오류가 발생했습니다",
+    "settings.invalidUsername":
+        "사용자 이름 형식이 올바르지 않습니다",
+    "settings.invalidResponse":
+        "서버 오류: 응답 형식이 올바르지 않습니다",
+    "error.title":
+        "문제가 발생했습니다!",
+    "error.text":
+        "예기치 않은 오류가 발생했습니다: {name}",
+    "error.retry":
+        "다시 시도",
+    "error.or":
+        "또는",
+    "error.home":
+        "홈으로 돌아가기",
+    "notFound.title":
+        "404 - 페이지를 찾을 수 없습니다",
+    "notFound.text":
+        "죄송합니다. 찾으시는 페이지를 찾을 수 없습니다.",
+    "roadmap.title":
+        "Game9K 로드맵",
+    "roadmap.subtitle":
+        "시간순 업데이트로 Game9K의 발전 과정을 확인하세요. 첫 출시부터 앞으로의 기능까지.",
+    "roadmap.statusCompleted":
+        "완료",
+    "roadmap.statusInProgress":
+        "진행 중",
+    "roadmap.statusPlanned":
+        "예정",
+    "roadmap.categoryMajor":
+        "주요",
+    "roadmap.categoryMinor":
+        "부수",
+    "roadmap.categoryPatch":
+        "패치",
+    "roadmap.newFeatures":
+        "새 기능",
+    "roadmap.improvements":
+        "개선",
+    "roadmap.fixes":
+        "수정",
+    "roadmap.contribute":
+        "Game9K 개발에 기여하고 싶으신가요?",
+    "roadmap.item.3.0.0.title":
+        "향후 기능",
+    "roadmap.item.3.0.0.description":
+        "다음 메이저 버전에 예정된 기능입니다.",
+    "roadmap.item.3.0.0.features.1":
+        "소셜 기능과 친구 시스템",
+    "roadmap.item.3.0.0.features.2":
+        "\"해 볼 만한\" 게임 to-do 리스트 내보내기",
+    "roadmap.item.3.0.0.features.3":
+        "사용자 지정 업적 시스템",
+    "roadmap.item.3.0.0.features.4":
+        "더 많은 게임 플랫폼 연동",
+    "roadmap.item.3.0.0.features.5":
+        "고급 게임 분석과 통계",
+    "roadmap.item.3.0.0.features.6":
+        "사용자 지정 태그 시스템",
+    "roadmap.item.3.0.0.features.7":
+        "취향에 맞춘 게임 추천",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP 및 연속 기록 시스템(게이미피케이션)",
+    "roadmap.item.3.0.0.features.9":
+        "패밀리 코너: 플레이어 진행 상황을 함께 보는 보호자 뷰",
+    "roadmap.item.3.0.0.improvements.1":
+        "더 개인화된 사용자 대시보드",
+    "roadmap.item.3.0.0.improvements.2":
+        "모바일 경험 개선",
+    "roadmap.item.3.0.0.improvements.3":
+        "고급 필터와 검색",
+    "roadmap.item.2.0.0.title":
+        "플랫폼 전면 리뉴얼",
+    "roadmap.item.2.0.0.description":
+        "현대적인 디자인으로 전면 개편하고 기능을 확장했으며, 사용자 관리와 리뷰 시스템을 갖췄습니다.",
+    "roadmap.item.2.0.0.features.1":
+        "현대적인 UI로 전면 디자인 개편",
+    "roadmap.item.2.0.0.features.2":
+        "텍스트 리뷰와 1~5점 별점을 지원하는 리뷰 시스템",
+    "roadmap.item.2.0.0.features.3":
+        "관리자 대시보드",
+    "roadmap.item.2.0.0.features.4":
+        "리뷰와 프로필 신고 시스템",
+    "roadmap.item.2.0.0.features.5":
+        "새로운 로그인 방식: Discord, Steam",
+    "roadmap.item.2.0.0.features.6":
+        "소개글과 공개 범위 설정이 있는 프로필",
+    "roadmap.item.2.0.0.features.7":
+        "프로필 공개·비공개 선택",
+    "roadmap.item.2.0.0.features.8":
+        "프로필에서 리뷰 기록 확인",
+    "roadmap.item.2.0.0.features.9":
+        "신고 처리를 위한 관리자 티켓",
+    "roadmap.item.2.0.0.features.10":
+        "사용자 차단·정지 시스템",
+    "roadmap.item.2.0.0.features.11":
+        "이용약관 및 개인정보 처리방침 개정",
+    "roadmap.item.2.0.0.features.12":
+        "발전 과정을 볼 수 있는 새 로드맵 페이지",
+    "roadmap.item.2.0.0.improvements.1":
+        "to-do 리스트를 4개 상태로 단순화",
+    "roadmap.item.2.0.0.improvements.2":
+        "게임 상태를 더 적은 단계로 선택",
+    "roadmap.item.2.0.0.improvements.3":
+        "게임 페이지를 열지 않고 카드에서 상태 변경",
+    "roadmap.item.2.0.0.improvements.4":
+        "편집 항목이 늘어난 프로필 개편",
+    "roadmap.item.2.0.0.improvements.5":
+        "처음 온 사용자를 위한 홈 화면 개선",
+    "roadmap.item.2.0.0.improvements.6":
+        "내비게이션과 사용성 개선",
+    "roadmap.item.2.0.0.improvements.7":
+        "모바일 대응 개선",
+    "roadmap.item.2.0.0.improvements.8":
+        "성능과 로딩 시간 최적화",
+    "roadmap.item.2.0.0.fixes.1":
+        "여러 UI 불일치 수정",
+    "roadmap.item.2.0.0.fixes.2":
+        "로그인 예외 상황 수정",
+    "roadmap.item.2.0.0.fixes.3":
+        "오류 처리와 안내 문구 개선",
+    "roadmap.item.2.0.0.fixes.4":
+        "데이터베이스 최적화",
+    "roadmap.item.1.0.0.title":
+        "실시간 가격 비교 출시",
+    "roadmap.item.1.0.0.description":
+        "실시간 가격 비교와 사용성 개선을 담은 정식 버전입니다.",
+    "roadmap.item.1.0.0.features.1":
+        "실시간 가격 비교 시스템",
+    "roadmap.item.1.0.0.features.2":
+        "성공·오류 알림",
+    "roadmap.item.1.0.0.features.3":
+        "기본 사용자 이미지",
+    "roadmap.item.1.0.0.features.4":
+        "서버에서 사용자 데이터 불러오기",
+    "roadmap.item.1.0.0.improvements.1":
+        "게임 상태 변경 창 개선",
+    "roadmap.item.1.0.0.improvements.2":
+        "프로필 페이지와 사용자 메뉴 개선",
+    "roadmap.item.1.0.0.improvements.3":
+        "서버 로딩으로 성능 최적화",
+    "roadmap.item.1.0.0.fixes.1":
+        "불필요한 파일 정리",
+    "roadmap.item.1.0.0.fixes.2":
+        "UI와 반응형 수정",
+    "roadmap.item.beta-6.title":
+        "법적 고지와 정책",
+    "roadmap.item.beta-6.description":
+        "법적 고지 페이지와 개인정보 처리방침을 추가했습니다.",
+    "roadmap.item.beta-6.features.1":
+        "이용약관",
+    "roadmap.item.beta-6.features.2":
+        "개인정보 처리방침",
+    "roadmap.item.beta-6.features.3":
+        "푸터의 개발자 정보",
+    "roadmap.item.beta-6.improvements.1":
+        "법적 페이지 내비게이션 구조 개선",
+    "roadmap.item.beta-6.improvements.2":
+        "푸터 정보 보완",
+    "roadmap.item.beta-5.title":
+        "게임 관리 시스템",
+    "roadmap.item.beta-5.description":
+        "게임 상태 관리 시스템을 완성했습니다.",
+    "roadmap.item.beta-5.features.1":
+        "사용자별 게임 상태 조회 API",
+    "roadmap.item.beta-5.features.2":
+        "게임 목록에 IGDB 데이터 연동",
+    "roadmap.item.beta-5.features.3":
+        "재사용 가능한 게임 카드 컴포넌트",
+    "roadmap.item.beta-5.features.4":
+        "게임 목록 페이지네이션",
+    "roadmap.item.beta-5.improvements.1":
+        "요청 제한 최적화(분당 60회)",
+    "roadmap.item.beta-5.improvements.2":
+        "컴포넌트 구조 개선",
+    "roadmap.item.beta-5.fixes.1":
+        "배포와 이미지 설정 수정",
+    "roadmap.item.beta-5.fixes.2":
+        "데이터베이스 쿼리 최적화",
+    "roadmap.item.beta-4.title":
+        "사용자 프로필 시스템",
+    "roadmap.item.beta-4.description":
+        "사용자 프로필 시스템을 구현했습니다.",
+    "roadmap.item.beta-4.features.1":
+        "사용자 프로필 페이지",
+    "roadmap.item.beta-4.features.2":
+        "고유 사용자 이름 시스템",
+    "roadmap.item.beta-4.features.3":
+        "개인화된 홈 화면",
+    "roadmap.item.beta-4.features.4":
+        "사용자 설정 페이지",
+    "roadmap.item.beta-4.improvements.1":
+        "로그인 화면 개선",
+    "roadmap.item.beta-4.improvements.2":
+        "더 나은 내비게이션 경험",
+    "roadmap.item.beta-4.fixes.1":
+        "설정 페이지 빌드 오류 수정",
+    "roadmap.item.beta-4.fixes.2":
+        "모든 경로에서 로그인 검사",
+    "roadmap.item.beta-3.title":
+        "Prisma 마이그레이션",
+    "roadmap.item.beta-3.description":
+        "데이터베이스를 Prisma ORM으로 전면 이전했습니다.",
+    "roadmap.item.beta-3.features.1":
+        "Prisma ORM 완전 연동",
+    "roadmap.item.beta-3.features.2":
+        "최적화된 데이터베이스 스키마",
+    "roadmap.item.beta-3.features.3":
+        "Prisma 기반 NextAuth.js 어댑터",
+    "roadmap.item.beta-3.improvements.1":
+        "데이터베이스 연결 관리 개선",
+    "roadmap.item.beta-3.improvements.2":
+        "성능을 위한 쿼리 최적화",
+    "roadmap.item.beta-3.fixes.1":
+        "Prisma 배포 문제 수정",
+    "roadmap.item.beta-3.fixes.2":
+        "API에서 로그인 검사",
+    "roadmap.item.beta-2.title":
+        "성능과 UI 개선",
+    "roadmap.item.beta-2.description":
+        "성능을 최적화하고 UI를 개선했습니다.",
+    "roadmap.item.beta-2.improvements.1":
+        "img 태그를 Next.js Image로 교체",
+    "roadmap.item.beta-2.improvements.2":
+        "빈 결과 컴포넌트 개선",
+    "roadmap.item.beta-2.improvements.3":
+        "데이터베이스 연결 최적화",
+    "roadmap.item.beta-2.fixes.1":
+        "배포와 IGDB 프록시 설정 수정",
+    "roadmap.item.beta-2.fixes.2":
+        "창에서 게임 상태 자동 채우기",
+    "roadmap.item.beta-1.title":
+        "첫 베타 버전",
+    "roadmap.item.beta-1.description":
+        "기본 로그인과 내비게이션을 갖춘 Game9K의 첫 베타 버전입니다.",
+    "roadmap.item.beta-1.features.1":
+        "기본 Google OAuth 로그인",
+    "roadmap.item.beta-1.features.2":
+        "반응형 내비게이션 바",
+    "roadmap.item.beta-1.features.3":
+        "IGDB API 연동 게임 검색",
+    "roadmap.item.beta-1.features.4":
+        "게임 상세 페이지",
+    "roadmap.item.beta-1.features.5":
+        "게임 상태 변경 시스템",
+    "about.title":
+        "Game9K 소개",
+    "about.subtitle":
+        "모두를 위한 즉시 플레이 게임 포털: 열면 바로 플레이, 성장 확인, 친구 초대.",
+    "about.missionTitle":
+        "우리의 사명",
+    "about.missionP1":
+        "Game9K는 최고의 웹 게임을 골라 휴대폰이나 컴퓨터에서 설치도 계정도 없이 바로 즐길 수 있게 합니다.",
+    "about.missionP2":
+        "모든 판이 쌓입니다: 기록, 연속 일수, 기술이 모든 게임에서 자라고, 링크 하나면 친구를 부를 수 있어요.",
+    "about.communityTitle":
+        "커뮤니티 중심",
+    "about.communityP1":
+        "하지만 Game9K는 개인용 트래커 그 이상입니다. 플레이어가 플레이어를 위해 만든 커뮤니티 중심 플랫폼입니다.",
+    "about.communityP2":
+        "새로운 작품을 찾든, 기존 컬렉션을 분류하든, 친구와 게임 목록을 공유하든 Game9K가 도와드립니다. 우리의 목표는 게이머를 하나로 모으고, 경험을 나누고 새로운 경험을 발견하는 공간을 만드는 것입니다.",
+    "about.offerTitle":
+        "제공하는 것",
+    "about.offer1Title":
+        "게임 관리",
+    "about.offer1Text":
+        "사용자 지정 상태, 진행 상황 추적, 개인화된 분류로 게임 컬렉션을 정리하세요.",
+    "about.offer2Title":
+        "발견",
+    "about.offer2Text":
+        "고급 검색 필터, 인기 작품, 맞춤 추천으로 수천 개의 게임을 탐색하세요.",
+    "about.offer3Title":
+        "커뮤니티",
+    "about.offer3Text":
+        "다른 게이머와 연결되고 게임 여정을 공유하며 커뮤니티 기능으로 새 작품을 발견하세요.",
+    "about.offer4Title":
+        "크로스 플랫폼",
+    "about.offer4Text":
+        "모든 기기에서 작동하는 반응형 디자인으로 어디서나 게임 라이브러리에 접속하세요.",
+    "about.futureTitle":
+        "앞으로",
+    "about.futureP1":
+        "다음 단계로 Game9K는 베트남 게임 스튜디오에 문을 엽니다: 게임 제출, 실제 지표 확인, 수익 대부분 지급.",
+    "about.futureP2":
+        "전체 계획은 로드맵 페이지에 있어요. 즐겁게 플레이하세요!",
+    "about.contactTitle":
+        "문의하기",
+    "about.contactText":
+        "제안이나 의견이 있으시거나 그냥 인사를 하고 싶으신가요? 언제든 들려주세요!",
+    "about.contactButton":
+        "문의하기",
+    "nav.profile":
+        "프로필",
+    "nav.settings":
+        "설정",
+    "nav.adminPanel":
+        "관리자 패널",
+    "nav.logout":
+        "로그아웃",
+    "settings.steamAccount":
+        "Steam 계정",
+    "settings.steamLinked":
+        "Steam이 연동되었습니다.",
+    "settings.steamNotLinkedText":
+        "Steam 계정을 연동하면 Steam으로 로그인하고 관련 기능을 사용할 수 있습니다.",
+    "settings.steamLink":
+        "Steam 연동",
+    "settings.steamUnlink":
+        "Steam 연동 해제",
+    "settings.steamUnlinked":
+        "Steam 연동이 해제되었습니다.",
+    "settings.steamLinkFailed":
+        "Steam 계정 연동에 실패했습니다.",
+    "settings.steamLinkError":
+        "Steam 연동 중 예기치 않은 오류가 발생했습니다.",
+    "settings.steamUnlinkFailed":
+        "Steam 연동 해제에 실패했습니다.",
+    "settings.steamUnlinkError":
+        "Steam 연동 해제 중 예기치 않은 오류가 발생했습니다.",
+    "settings.steamAlreadyLinked":
+        "이 Steam 계정은 이미 다른 계정에 연동되어 있습니다.",
+    "gameinfo.ratings":
+        "평점",
+    "gameinfo.igdbCommunity":
+        "IGDB 커뮤니티",
+    "gameinfo.igdbCritics":
+        "IGDB 평론",
+    "gameinfo.igdbRating":
+        "IGDB 평점",
+    "gameinfo.userReviews":
+        "플레이어 리뷰",
+    "gameinfo.gameDetails":
+        "게임 정보",
+    "gameinfo.genres":
+        "장르",
+    "gameinfo.themes":
+        "테마",
+    "gameinfo.perspective":
+        "시점",
+    "gameinfo.gameModes":
+        "게임 모드",
+    "gameinfo.releaseDate":
+        "출시일",
+    "gameinfo.platforms":
+        "플랫폼",
+    "gameinfo.languageSupport":
+        "지원 언어",
+    "gameinfo.filterLanguages":
+        "언어 필터...",
+    "gameinfo.noLanguages":
+        "언어를 찾을 수 없습니다.",
+    "gameinfo.involvedCompanies":
+        "참여 기업",
+    "gameinfo.developer":
+        "개발",
+    "gameinfo.porting":
+        "이식",
+    "gameinfo.publisher":
+        "배급",
+    "gameinfo.supporting":
+        "지원",
+    "gameinfo.shareThisGame":
+        "이 게임 공유하기",
+    "gamepage.summary":
+        "요약",
+    "gamepage.story":
+        "스토리",
+    "gamepage.bestDeals":
+        "최고의 할인",
+    "gamepage.viewAllDeals":
+        "할인 {count}개 모두 보기",
+    "gamepage.expandedGames":
+        "확장 게임",
+    "gamepage.expansions":
+        "확장팩",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "번들",
+    "gamepage.remakes":
+        "리메이크",
+    "gamepage.remasters":
+        "리마스터",
+    "gamepage.parentGame":
+        "원작 게임",
+    "gamepage.standaloneExpansions":
+        "독립 확장팩",
+    "gamepage.forks":
+        "파생작",
+    "gamepage.similarGames":
+        "비슷한 게임",
+    "reviews.title":
+        "리뷰",
+    "reviews.count":
+        "이 게임의 리뷰 {count}개",
+    "reviews.write":
+        "리뷰 작성",
+    "reviews.loginToWrite":
+        "로그인하고 리뷰 작성하기",
+    "reviews.emptyTitle":
+        "첫 리뷰를 남겨 보세요!",
+    "reviews.emptyText":
+        "의견을 공유해 다른 플레이어가 이 게임을 발견하도록 도와주세요.",
+    "reviews.loadingTitle":
+        "리뷰 불러오는 중",
+    "reviews.loadingText":
+        "최신 리뷰를 가져오는 중...",
+    "reviews.errorTitle":
+        "리뷰를 불러오지 못했습니다",
+    "reviews.tryAgain":
+        "다시 시도",
+    "reviews.noneTitle":
+        "아직 리뷰가 없습니다",
+    "reviews.noneText":
+        "{username}님이 아직 리뷰를 작성하지 않았습니다.",
+    "reviews.updating":
+        "업데이트 중...",
+    "reviews.sortDate":
+        "날짜",
+    "reviews.sortRating":
+        "평점",
+    "reviews.pageOf":
+        "{total}페이지 중 {page}페이지",
+    "reviews.previous":
+        "이전",
+    "reviews.next":
+        "다음",
+    "reviews.edited":
+        "수정됨",
+    "reviews.noText":
+        "리뷰 내용이 없습니다",
+    "review.edit":
+        "수정",
+    "review.delete":
+        "삭제",
+    "review.deleteAsAdmin":
+        "관리자로 삭제",
+    "review.report":
+        "신고",
+    "review.ban":
+        "차단",
+    "review.deleteTitle":
+        "리뷰 삭제",
+    "review.cannotUndo":
+        "이 작업은 되돌릴 수 없습니다",
+    "review.deleteConfirm":
+        "이 리뷰를 삭제하시겠습니까? 이 작업은 영구적이며 되돌릴 수 없습니다.",
+    "review.deleteConfirmAdmin":
+        "관리자 권한으로 이 리뷰를 삭제하시겠습니까? 이 작업은 영구적이며 되돌릴 수 없습니다.",
+    "review.showLess":
+        "접기",
+    "review.showMore":
+        "더 보기",
+    "review.reportTitle":
+        "리뷰 신고",
+    "review.reportSubtitle":
+        "이 리뷰가 부적절하거나 모욕적인 이유를 알려주세요.",
+    "review.reportReason":
+        "사유",
+    "review.reportPlaceholder":
+        "문제를 설명해 주세요 (예: 괴롭힘, 혐오 발언, 스팸 등)",
+    "review.reportSubmitted":
+        "신고가 접수되었습니다. 커뮤니티 안전에 도움을 주셔서 감사합니다.",
+    "review.reportSubmit":
+        "신고 접수",
+    "review.reporting":
+        "전송 중...",
+    "review.banTitle":
+        "사용자 차단",
+    "review.banPermanent":
+        "이 작업은 영구적입니다",
+    "review.banConfirm":
+        "{name} 사용자를 차단하시겠습니까? 이 작업을 하면 사용자는 사이트의 모든 기능에 접근할 수 없습니다.",
+    "review.banReasonLabel":
+        "차단 사유:",
+    "review.banReasonPlaceholder":
+        "차단 사유를 입력하세요...",
+    "review.banning":
+        "차단 중...",
+    "review.banAction":
+        "사용자 차단",
+    "review.banFailed":
+        "사용자를 차단하지 못했습니다",
+    "review.counter":
+        "{count}/500자",
+    "reviewform.editTitle":
+        "리뷰 수정",
+    "reviewform.writeTitle":
+        "리뷰 작성",
+    "reviewform.editSubtitle":
+        "이 게임에 대한 의견을 업데이트하세요",
+    "reviewform.writeSubtitle":
+        "이 게임에 대한 의견을 공유하세요",
+    "reviewform.ratingLabel":
+        "평점 *",
+    "reviewform.opinionLabel":
+        "의견 (선택)",
+    "reviewform.opinionPlaceholder":
+        "이 게임에 대한 의견을 공유하세요... (최대 2000자)",
+    "reviewform.opinionHelp":
+        "좋았던 점이나 아쉬웠던 점, 게임성, 그래픽, 스토리 등을 적어 주세요.",
+    "reviewform.publish":
+        "리뷰 게시",
+    "reviewform.update":
+        "리뷰 업데이트",
+    "reviewform.saving":
+        "저장 중...",
+    "reviewform.selectRating":
+        "평점을 선택해 주세요.",
+    "share.text":
+        "Game9K에서 {title}을(를) 확인해 보세요!",
+    "share.twitter":
+        "Twitter에 공유",
+    "share.facebook":
+        "Facebook에 공유",
+    "share.reddit":
+        "Reddit에 공유",
+    "share.whatsapp":
+        "WhatsApp에 공유",
+    "share.copy":
+        "링크 복사",
+    "share.copied":
+        "링크가 복사되었습니다",
+    "errors.gameNotFoundTitle":
+        "앗! 게임을 찾을 수 없습니다",
+    "errors.gameNotFoundText":
+        "죄송합니다. 찾으시는 게임을 찾을 수 없습니다.",
+    "errors.userNotFoundTitle":
+        "앗! 사용자를 찾을 수 없습니다",
+    "errors.userNotFoundText":
+        "죄송합니다. 찾으시는 사용자를 찾을 수 없습니다.",
+    "errors.privateProfileTitle":
+        "비공개 프로필",
+    "errors.privateProfileText":
+        "이 프로필은 비공개라 볼 수 없습니다.",
+    "banned.title":
+        "계정 정지됨",
+    "banned.text":
+        "이용 약관을 위반하여 계정이 정지되었습니다. 사이트의 어떤 기능도 사용할 수 없습니다.",
+    "banned.contact":
+        "오류라고 생각되면 지원팀에 문의하세요.",
+    "banned.signOut":
+        "로그아웃",
+    "adminView.title":
+        "관리자 보기: 비공개 프로필입니다",
+    "adminView.text":
+        "관리자는 공개 설정과 관계없이 모든 프로필을 볼 수 있습니다.",
+    "legal.navTerms":
+        "이용 약관",
+    "legal.navPrivacy":
+        "개인정보 처리방침",
+    "cancel":
+        "취소",
+    "review.close":
+        "닫기",
+    "reviews.errorCreating":
+        "리뷰 작성 중 오류",
+    "reviews.errorUpdating":
+        "리뷰 수정 중 오류",
+    "reviews.errorDeleting":
+        "리뷰 삭제 중 오류",
+    "reviews.pageLabel":
+        "페이지",
+    "reviews.pageOfTail":
+        "/ {total}",
+    "modal.trackProgress":
+        "진행 상황 기록",
+    "modal.trackSubtitle":
+        "이 게임과의 기록을 남겨 보세요!",
+    "modal.status":
+        "상태",
+    "modal.update":
+        "상태 업데이트",
+    "modal.updating":
+        "업데이트 중...",
+    "modal.updateSuccess":
+        "게임 상태가 업데이트되었습니다",
+    "modal.updateFailed":
+        "게임 상태 업데이트에 실패했습니다. 다시 시도해 주세요.",
+    "adm.pageTitle":
+        "관리자 대시보드",
+    "adm.pageSubtitle":
+        "사용자, 리뷰 및 시스템 설정을 관리합니다",
+    "adm.tabUsers":
+        "사용자 관리",
+    "adm.tabReviews":
+        "리뷰 관리",
+    "adm.tabReports":
+        "신고",
+    "adm.tabStats":
+        "시스템 통계",
+    "adm.tabSecurity":
+        "보안 설정",
+    "adm.tabAudit":
+        "감사 로그",
+    "adm.loading":
+        "불러오는 중...",
+    "adm.searchUsers":
+        "사용자 검색...",
+    "adm.allRoles":
+        "모든 역할",
+    "adm.roleUsers":
+        "사용자",
+    "adm.roleAdmins":
+        "관리자",
+    "adm.allStatus":
+        "모든 상태",
+    "adm.statusActive":
+        "활성",
+    "adm.statusBanned":
+        "차단됨",
+    "adm.usersFound":
+        "사용자 {count}명 찾음",
+    "adm.adminBadge":
+        "관리자",
+    "adm.bannedBadge":
+        "차단됨",
+    "adm.joined":
+        "{when} 가입",
+    "adm.reviewsCount":
+        "리뷰 {count}개",
+    "adm.gamesCount":
+        "게임 {count}개",
+    "adm.banUser":
+        "사용자 차단",
+    "adm.unbanUser":
+        "차단 해제",
+    "adm.banTitle":
+        "사용자 차단",
+    "adm.banWillBan":
+        "{name}님을 영구적으로 차단합니다",
+    "adm.banReasonLabel":
+        "차단 사유:",
+    "adm.banReasonPlaceholder":
+        "이 사용자를 차단하는 사유를 입력하세요...",
+    "adm.banning":
+        "차단 중...",
+    "adm.searchReviews":
+        "리뷰 검색...",
+    "adm.allRatings":
+        "모든 평점",
+    "adm.stars":
+        "별점 {count}개",
+    "adm.allReviews":
+        "모든 리뷰",
+    "adm.edited":
+        "수정됨",
+    "adm.original":
+        "원본",
+    "adm.reviewsFound":
+        "리뷰 {count}개 찾음",
+    "adm.reviewForGame":
+        "게임 ID 리뷰:",
+    "adm.deleteReview":
+        "리뷰 삭제",
+    "adm.reports":
+        "신고",
+    "adm.filterAll":
+        "전체",
+    "adm.filterPending":
+        "대기 중",
+    "adm.filterResolved":
+        "해결됨",
+    "adm.filterDismissed":
+        "기각됨",
+    "adm.colReporter":
+        "신고자",
+    "adm.colTarget":
+        "대상",
+    "adm.colReportedUser":
+        "신고된 사용자",
+    "adm.colReason":
+        "사유",
+    "adm.colStatus":
+        "상태",
+    "adm.colCreated":
+        "생성일",
+    "adm.colNotes":
+        "메모",
+    "adm.colActions":
+        "작업",
+    "adm.noReports":
+        "신고가 없습니다",
+    "adm.openTarget":
+        "대상 열기 ↗",
+    "adm.viewNotes":
+        "메모 보기",
+    "adm.resolve":
+        "해결",
+    "adm.dismiss":
+        "기각",
+    "adm.total":
+        "전체: {count}",
+    "adm.prev":
+        "이전",
+    "adm.next":
+        "다음",
+    "adm.pageOf":
+        "{total}페이지 중 {page}페이지",
+    "adm.resolveReport":
+        "신고 해결",
+    "adm.dismissReport":
+        "신고 기각",
+    "adm.addNotes":
+        "결정을 기록할 선택적 메모를 추가하세요.",
+    "adm.resolutionNotes":
+        "해결 메모",
+    "adm.resolutionPlaceholder":
+        "취한 조치를 설명하거나 맥락을 제공하세요 (선택)",
+    "adm.charsCounter":
+        "{count}/1000자",
+    "adm.saving":
+        "저장 중...",
+    "adm.notesTitle":
+        "해결 메모",
+    "adm.notesSubtitle":
+        "해결 또는 기각 시 운영자가 작성합니다.",
+    "adm.close":
+        "닫기",
+    "adm.reportResolved":
+        "신고가 해결되었습니다",
+    "adm.reportDismissed":
+        "신고가 기각되었습니다",
+    "adm.reportUpdateFailed":
+        "신고를 업데이트하지 못했습니다",
+    "adm.reportLoadFailed":
+        "신고를 불러오지 못했습니다",
+    "adm.statsTitle":
+        "시스템 통계",
+    "adm.statsSubtitle":
+        "플랫폼 활동과 사용자 참여 개요",
+    "adm.statsFailed":
+        "통계를 불러오지 못했습니다",
+    "adm.totalUsers":
+        "총 사용자",
+    "adm.registeredUsers":
+        "등록된 사용자",
+    "adm.activeUsers":
+        "활성 사용자",
+    "adm.nonBanned":
+        "차단되지 않은 사용자",
+    "adm.bannedUsers":
+        "차단된 사용자",
+    "adm.suspendedAccounts":
+        "정지된 계정",
+    "adm.totalReviews":
+        "총 리뷰",
+    "adm.allReviewsLabel":
+        "모든 리뷰",
+    "adm.gamesTracked":
+        "추적 중인 게임",
+    "adm.gamesWithStatus":
+        "상태가 있는 게임",
+    "adm.averageRating":
+        "평균 평점",
+    "adm.overallRating":
+        "전체 평점",
+    "adm.reviewsThisMonth":
+        "이번 달 리뷰",
+    "adm.newReviews":
+        "새 리뷰",
+    "adm.newUsersThisMonth":
+        "이번 달 신규 사용자",
+    "adm.recentRegistrations":
+        "최근 가입",
+    "adm.userActivity":
+        "사용자 활동",
+    "adm.activeVsBanned":
+        "활성 대 차단",
+    "adm.percentActive":
+        "{value}% 활성",
+    "adm.reviewActivity":
+        "리뷰 활동",
+    "adm.reviewsPerUser":
+        "사용자당 리뷰",
+    "adm.avgSuffix":
+        "평균",
+    "adm.monthlyGrowth":
+        "월간 성장",
+    "adm.reviewsAdded":
+        "+{count} 리뷰",
+    "adm.securityTitle":
+        "보안 설정",
+    "adm.securitySubtitle":
+        "보안 기능을 모니터링하고 보호 메커니즘을 테스트합니다",
+    "adm.activeFeatures":
+        "활성 보안 기능",
+    "adm.securityTests":
+        "보안 테스트",
+    "adm.expected":
+        "예상 결과:",
+    "adm.runTest":
+        "테스트 실행",
+    "adm.testing":
+        "테스트 중...",
+    "adm.recommendations":
+        "보안 권장 사항",
+    "adm.f1Title":
+        "XSS 보호",
+    "adm.f1Desc":
+        "모든 사용자 생성 콘텐츠에 DOMPurify 정화 적용",
+    "adm.f2Title":
+        "입력 검증",
+    "adm.f2Desc":
+        "Zod 스키마를 사용한 서버 측 검증",
+    "adm.f3Title":
+        "역할 기반 접근 제어",
+    "adm.f3Desc":
+        "서버 측 검증을 동반한 관리자 전용 작업",
+    "adm.f4Title":
+        "사용자 차단 시스템",
+    "adm.f4Desc":
+        "데이터 정리를 동반한 완전한 계정 정지",
+    "adm.f5Title":
+        "콘텐츠 정화",
+    "adm.f5Desc":
+        "위험한 HTML/JavaScript 자동 제거",
+    "adm.f6Title":
+        "세션 관리",
+    "adm.f6Desc":
+        "NextAuth.js를 통한 안전한 인증",
+    "adm.featureStatus":
+        "활성",
+    "adm.t1Name":
+        "XSS 스크립트 주입",
+    "adm.t1Desc":
+        "<script> 태그 주입 테스트",
+    "adm.t1Expected":
+        "차단 및 정화됨",
+    "adm.t2Name":
+        "JavaScript 프로토콜",
+    "adm.t2Desc":
+        "링크의 javascript: 프로토콜 테스트",
+    "adm.t2Expected":
+        "프로토콜 제거됨",
+    "adm.t3Name":
+        "이벤트 핸들러",
+    "adm.t3Desc":
+        "onclick, onerror 핸들러 테스트",
+    "adm.t3Expected":
+        "핸들러 제거됨",
+    "adm.t4Name":
+        "iframe 주입",
+    "adm.t4Desc":
+        "iframe 태그 주입 테스트",
+    "adm.t4Expected":
+        "iframe 태그 제거됨",
+    "adm.testPassed":
+        "테스트 통과! 정화된 콘텐츠: {content}",
+    "adm.testFailed":
+        "테스트 실패: {error}",
+    "adm.testError":
+        "보안 테스트 실행 중 오류 발생",
+    "adm.r1Title":
+        "정기 보안 감사",
+    "adm.r1Desc":
+        "정기적인 보안 검토와 모의 해킹을 수행하세요",
+    "adm.r2Title":
+        "사용자 활동 모니터링",
+    "adm.r2Desc":
+        "의심스러운 패턴과 비정상적인 행동을 추적하세요",
+    "adm.r3Title":
+        "의존성 최신화 유지",
+    "adm.r3Desc":
+        "모든 패키지와 의존성을 정기적으로 업데이트하세요",
+    "adm.r4Title":
+        "백업 전략",
+    "adm.r4Desc":
+        "정기적인 데이터베이스 백업과 재해 복구 계획을 수립하세요",
+    "adm.auditTitle":
+        "감사 로그",
+    "adm.auditSubtitle":
+        "보안 및 규정 준수를 위해 모든 관리자 작업을 확인합니다",
+    "adm.filterByAction":
+        "작업으로 필터링...",
+    "adm.filterByAdminId":
+        "관리자 ID로 필터링 (UUID 형식)...",
+    "adm.invalidUuid":
+        "UUID 형식이 올바르지 않습니다. 예상: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "모든 유형",
+    "adm.typeUser":
+        "사용자",
+    "adm.typeReview":
+        "리뷰",
+    "adm.typeSystem":
+        "시스템",
+    "adm.logsFound":
+        "로그 {count}개 • {total}페이지 중 {page}페이지",
+    "adm.labelAdmin":
+        "관리자:",
+    "adm.labelTarget":
+        "대상:",
+    "adm.labelDetails":
+        "세부 정보:",
+    "adm.banError":
+        "사용자를 차단하지 못했습니다",
+    "adm.unbanError":
+        "사용자 차단을 해제하지 못했습니다",
+    "adm.deleteReviewError":
+        "리뷰를 삭제하지 못했습니다",
+    "adm.actionUserBanned":
+        "사용자 차단",
+    "adm.actionUserUnbanned":
+        "사용자 차단 해제",
+    "adm.actionReviewDeleted":
+        "리뷰 삭제",
+    "adm.actionAdminLogin":
+        "관리자 로그인",
+    "adm.typeGame":
+        "게임",
+    "adm.previous":
+        "이전",
+    "a11y.homeLink":
+        "홈 페이지로 이동",
+    "a11y.profilePicture":
+        "프로필 사진",
+    "a11y.userProfileImage":
+        "{name} — 프로필 이미지",
+    "a11y.gameScreenshot":
+        "게임 스크린샷",
+    "a11y.screenshotIndex":
+        "스크린샷 {index}",
+    "a11y.prevScreenshots":
+        "이전 스크린샷",
+    "a11y.nextScreenshots":
+        "다음 스크린샷",
+    "rating.clickToViewReviews":
+        "클릭하여 리뷰 보기",
+    "rating.reviewCount":
+        "(리뷰 {count}개)",
+    "rating.excellent":
+        "최고",
+    "rating.veryGood":
+        "매우 좋음",
+    "rating.good":
+        "좋음",
+    "rating.regular":
+        "보통",
+    "rating.bad":
+        "나쁨",
+    "search.loading":
+        "불러오는 중...",
+    "search.minChars":
+        "검색하려면 3자 이상 입력하세요.",
+    "search.viewMore":
+        "결과 더 보기...",
+    "search.shortcut":
+        "단축키: {key} + K",
+    "search.arcadeTitle":
+        "바로 플레이 게임",
+    "search.arcadeCount":
+        "바로 플레이 게임 {count}개",
+    "search.arcadeHeading":
+        "바로 플레이 게임 ({count})",
+    "search.plan.heading":
+        "맞춤형 게임 플랜",
+    "search.plan.forTerm":
+        "대상: {term}",
+    "search.plan.stage1":
+        "스테이지 1 — 워밍업과 첫 영감",
+    "search.plan.stage1Desc":
+        "5분 · 쉬운 시작, 첫 화면은 거의 항상 이길 수 있어요",
+    "search.plan.stage2":
+        "스테이지 2 — 핵심 기술",
+    "search.plan.stage2Desc":
+        "10분 · 필요한 기술을 그대로 담은 게임",
+    "search.plan.stage3":
+        "스테이지 3 — 실천과 유대",
+    "search.plan.stage3Desc":
+        "5분 · 가벼운 미션, 공유할 수 있는 하이라이트 카드로 마무리",
+    "search.plan.stageMinutes":
+        "{minutes}분",
+    "search.plan.start":
+        "스테이지 1 지금 시작",
+    "search.plan.share":
+        "이 플랜 공유",
+    "search.plan.copied":
+        "링크가 복사됐어요!",
+    "search.plan.familyTipTitle":
+        "돌아보기:",
+    "search.plan.familyTip":
+        "오늘 게임에서 가장 인내심이 필요했던 도전은 무엇이었나요?",
+    "search.plan.empty":
+        "플랜을 만들 신호가 부족해요 — 목표를 더 구체적으로 적어주세요.",
+    "search.plan.badge":
+        "이 설명으로 게임 플랜 만들기 →",
+    "search.plan.verseCard":
+        "빛의 카드 · {ref}",
+    "search.plan.pick1":
+        "바로 플레이, 첫 화면은 거의 항상 이길 수 있어요",
+    "search.plan.pick2":
+        "설명한 기술에 딱 맞아요",
+    "search.plan.pick3":
+        "따뜻하고 창의적으로 — 세션을 부드럽게 마무리",
+    "search.plan.privacy":
+        "제안은 기기에서 실행돼요 — 데이터는 휴대폰을 떠나지 않아요.",
+    "search.plan.progressChip":
+        "{done}/{total} 스테이지",
+    "search.plan.continueStage":
+        "스테이지 {n} 이어가기",
+    "search.plan.completeTitle":
+        "🎉 여정 완료!",
+    "search.plan.completeSub":
+        "{minutes}분의 즐거움 — 3스테이지 모두 완료.",
+    "search.plan.actionTitle":
+        "생활 속에서 실천:",
+    "search.plan.sendParents":
+        "친구에게 보내기",
+    "search.plan.backToPlan":
+        "플랜으로 돌아가기",
+    "search.plan.sharedLabel":
+        "친구가 이 플랜을 공유했어요:",
+    "search.plan.retrySearch":
+        "다시 설명하기",
+    "play.planBar.stage":
+        "스테이지 {n}/3",
+    "play.planBar.done":
+        "완료 ✓",
+    "play.planBar.back":
+        "플랜으로 돌아가기",
+    "nav.passport":
+        "여권",
+    "passport.title":
+        "탐험가 여권",
+    "passport.subtitle":
+        "이 기기에서 다닌 여정 {plans}개",
+    "passport.badgesTitle":
+        "배지",
+    "passport.shield":
+        "주간 실드 — 아파도 잃는 것 없음",
+    "passport.xpNote":
+        "XP Loyalty — 런치패드에서 다음 착한 게임에 투표에 사용",
+    "passport.empty":
+        "이 기기엔 아직 여정이 없어요 — 게임 플랜을 만들어 보세요!",
+    "passport.cta":
+        "게임 플랜 만들기",
+    "passport.open":
+        "여권 보기",
+    "passport.badge1Name":
+        "첫 불씨",
+    "passport.badge1Desc":
+        "첫 여정 완주 (3/3 스테이지)",
+    "passport.badge2Name":
+        "숫자 마법사",
+    "passport.badge2Desc":
+        "수학 축 여정 5개",
+    "passport.badge3Name":
+        "친절한 친구",
+    "passport.badge3Desc":
+        "나눔·협력 축 여정 5개",
+    "passport.badge4Name":
+        "좋은 청취자",
+    "passport.badge4Desc":
+        "경청 축 여정 3개 (Lc 11,28)",
+    "passport.badge5Name":
+        "창작자",
+    "passport.badge5Desc":
+        "창의 축 여정 3개 (St 1,27)",
+    "passport.badge6Name":
+        "전령",
+    "passport.badge6Desc":
+        "친구와 플랜 10개 공유하기",
+    "nav.playground":
+        "플레이그라운드",
+    "playground.title":
+        "큐레이션 플레이그라운드",
+    "playground.subtitle":
+        "Game9K Portal가 5개 기준으로 게임을 심사 — 전부 기기에서, 카탈로그 데이터로.",
+    "playground.stepOf":
+        "스텝 {current}/{total}",
+    "playground.criteriaTitle":
+        "Portal 기준",
+    "playground.c1":
+        "프로필 완비 — 제목 + 설명",
+    "playground.c2":
+        "기술 또는 미덕 축이 있음",
+    "playground.c3":
+        "안전한 이미지 (HTTPS)",
+    "playground.c4":
+        "샌드박스 준비 (HTTPS)",
+    "playground.c5":
+        "설명에 실제 세부사항",
+    "playground.score":
+        "기준 {passed}/5 충족",
+    "playground.verdict":
+        "Game9K Portal 기준 충족",
+    "playground.verdictFail":
+        "기준 미달 — 재검토 필요",
+    "playground.next":
+        "다음 게임",
+    "playground.play":
+        "지금 시작",
+    "playground.note":
+        "기준은 이 페이지에서 실행 — 열람 중 API 호출 없음, 데이터가 기기를 떠나지 않음.",
+    "pagination.prev":
+        "이전 페이지",
+    "pagination.next":
+        "다음 페이지",
+    "pagination.page":
+        "{n} 페이지",
+    "search.igdbTitle":
+        "IGDB 게임",
+    "game.unknownName":
+        "이름 없음",
+    "game.unknownCategory":
+        "분류 없음",
+    "game.unknownGenre":
+        "장르 없음",
+    "game.unknownPlatforms":
+        "플랫폼 없음",
+    "game.unknownReleaseDate":
+        "출시일 없음",
+    "game.releasedOn":
+        "출시: {date}",
+    "game.releasedYear":
+        "{year}년 출시",
+    "signIn.steam":
+        "Steam으로 로그인",
+    "auth.errorTitle":
+        "죄송합니다. 문제가 발생했습니다.",
+    "auth.errorBackPrefix":
+        "다시 로그인하려면 ",
+    "auth.successTitle":
+        "로그인되었어요!",
+    "auth.successBackPrefix":
+        "기록과 연속 일수가 이제 모든 기기에 저장돼요. 홈으로 가려면 ",
+    "auth.clickHere":
+        "여기를 클릭하세요",
+    "modal.selectStatus":
+        "상태를 선택하세요",
+    "error.profileLoad":
+        "프로필을 불러오는 중 오류가 발생했습니다. 나중에 다시 시도하세요.",
+    "review.you":
+        "나",
+    "review.adminView":
+        "관리자 보기",
+    "review.anonymousUser":
+        "익명 사용자",
+    "review.unknownUser":
+        "사용자",
+    "review.reportSubmitFailed":
+        "신고를 보내지 못했습니다",
+    "review.reportSubmitError":
+        "신고 전송 중 오류 발생",
+    "review.reportSubmitSuccess":
+        "신고가 접수되었습니다. 커뮤니티 안전에 도움을 주셔서 감사합니다.",
+    "settings.usernameRequired":
+        "사용자 이름을 입력하세요",
+    "settings.usernameTooShort":
+        "사용자 이름은 3자 이상이어야 합니다",
+    "settings.usernameTooLong":
+        "사용자 이름은 255자 미만이어야 합니다",
+    "settings.usernameCharset":
+        "사용자 이름에는 문자, 숫자, 밑줄(_), 하이픈(-)만 사용할 수 있습니다. 공백은 사용할 수 없습니다.",
+    "settings.usernameStart":
+        "사용자 이름은 문자나 숫자로 시작해야 합니다",
+    "settings.usernameEnd":
+        "사용자 이름은 문자나 숫자로 끝나야 합니다",
+    "a11y.gameCover":
+        "{name} 커버 이미지",
+    "a11y.storeLogo":
+        "{name} 로고",
+    "err.reviewExists":
+        "이미 이 게임을 평가했습니다",
+    "err.reviewNotFound":
+        "리뷰를 찾을 수 없습니다",
+    "err.reviewInvalid":
+        "리뷰 내용이 올바르지 않습니다",
+    "err.reviewTooLong":
+        "리뷰는 2000자를 넘을 수 없습니다",
+    "err.reviewDangerous":
+        "리뷰에 위험할 수 있는 코드가 포함되어 있습니다",
+    "err.reviewRewritten":
+        "정리 과정에서 리뷰가 너무 많이 변경되었습니다",
+    "err.reportDuplicate":
+        "이미 이 콘텐츠를 신고했습니다",
+    "err.reportTargetMissing":
+        "신고된 콘텐츠를 찾을 수 없습니다",
+    "err.banAdmin":
+        "관리자 계정은 정지할 수 없습니다",
+    "err.banAlready":
+        "이미 정지된 계정입니다",
+    "err.unbanNotBanned":
+        "정지되지 않은 계정입니다",
+    "err.userNotFound":
+        "사용자를 찾을 수 없습니다",
+    "err.usernameTaken":
+        "이미 사용 중인 사용자 이름입니다",
+    "err.unauthorized":
+        "실행하려면 로그인하세요",
+    "err.forbidden":
+        "이 작업을 수행할 권한이 없습니다",
+    "err.generic":
+        "문제가 발생했습니다. 나중에 다시 시도하세요.",
+    "err.validation":
+        "보낸 데이터가 올바르지 않습니다",
+    "err.jsonBody":
+        "요청을 읽을 수 없습니다",
+    "err.reviewsLoadFailed":
+        "리뷰를 불러오지 못했습니다. 나중에 다시 시도하세요.",
+    "meta.title":
+        "Game9K — \"해 볼 만한\" 게임 to-do 리스트",
+    "meta.description":
+        "Game9K는 게임 라이브러리를 \"해 볼 만한\" 게임 to-do 리스트로 바꿔 줍니다. 시작 전, 플레이 중, 완료, 일시정지로 표시하고 무엇을 먼저 할지 정하며, 구매 전에 가격을 비교하세요.",
+    "meta.keywordBacklog":
+        "게임 to-do 리스트",
+    "meta.keywordVideoGames":
+        "비디오 게임",
+    "meta.keywordTracker":
+        "게임 트래커",
+    "a11y.ogImage":
+        "Game9K 로고",
+    "confirm":
+        "확인",
+    "working":
+        "처리 중…",
+    "a11y.profileMenu":
+        "프로필 메뉴 열기",
+    "play.title":
+        "바로 플레이 아케이드",
+    "play.subtitle":
+        "설치 없이 즐기는 무료 브라우저 게임 {count}개. 두 번째 카탈로그이지만 IGDB 게임처럼 \"해 볼 만한\" 게임 to-do 리스트에 추가하고 리뷰할 수 있습니다.",
+    "play.nav":
+        "플레이",
+    "play.sourceArcade":
+        "출처: Game9K — 임베드 게임이지만 to-do 리스트 추가와 리뷰가 가능합니다",
+    "play.sourceIgdb":
+        "출처: IGDB — to-do 리스트에서 관리하는 게임",
+    "play.searchPlaceholder":
+        "바로 플레이 게임 검색...",
+    "play.noResults":
+        "검색과 일치하는 게임이 없습니다.",
+    "play.play":
+        "플레이",
+    "play.loading":
+        "게임을 불러오는 중…",
+    "play.lateText":
+        "게임을 불러오는 데 평소보다 오래 걸리고 있어요. 조금만 더 기다려 주세요.",
+    "play.backToCatalog":
+        "카탈로그로 돌아가기",
+    "play.allGames":
+        "전체",
+    "play.gameCount":
+        "{count}개",
+    "play.notFound":
+        "해당 게임을 찾을 수 없습니다.",
+    "play.externalNote":
+        "게임은 배급사의 인프라에서 실행되며 Game9K의 인프라가 아닙니다.",
+    "play.category.puzzle":
+        "퍼즐",
+    "play.category.arcade":
+        "아케이드",
+    "play.category.match3":
+        "매치 3",
+    "play.category.mahjong":
+        "마작",
+    "play.category.cards":
+        "카드와 기억",
+    "play.category.quiz":
+        "퀴즈",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "어드벤처",
+    "play.category.platform":
+        "플랫포머",
+    "play.category.shooter":
+        "슈팅",
+    "play.category.racing":
+        "레이싱",
+    "play.category.sports":
+        "스포츠",
+    "play.category.stickman":
+        "스틱맨",
+    "play.category.girls":
+        "패션 & 메이크업",
+    "play.showLess":
+        "접기",
+    "play.browseAll":
+        "게임 {count}개 모두 보기",
+    "play.scrollPrev":
+        "왼쪽으로 스크롤",
+    "play.scrollNext":
+        "오른쪽으로 스크롤",
+    "play.resultsFor":
+        "“{term}” 검색 결과 {count}개",
+    "play.chooseCategory":
+        "카테고리 선택",
+    "play.chooseCategoryAll":
+        "모든 카테고리 ({count}개)",
+    "play.categoryLabel":
+        "카테고리",
+    "play.sourceLabel":
+        "출처",
+    "play.recentTitle":
+        "이 사이트에서 최근 플레이한 게임:",
+    "play.recentCount":
+        "{count}개 플레이함",
+    "nav.gamification":
+        "레벨 & 배지",
+    "gamif.title":
+        "당신의 게임 여정",
+    "gamif.subtitle":
+        "라운드, 새 게임, 개인 기록, 오늘의 도전마다 XP. 경쟁 상대는 나 자신뿐.",
+    "gamif.signInTitle":
+        "가족 코너를 쓰려면 로그인하세요",
+    "gamif.signInText":
+        "위의 XP, 연속 일수, 배지는 이 기기에 저장돼 있어요. 로그인하면 기기를 바꿔도 유지되고 XP 기록도 볼 수 있어요.",
+    "gamif.hud.level":
+        "레벨",
+    "gamif.hud.xp":
+        "총 XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "연속 일수",
+    "gamif.hud.hpNote":
+        "하트 5개, 30분마다 1개 회복. HP는 부드러운 예산이라 0이어도 목록을 보고 편집할 수 있습니다.",
+    "gamif.hud.levelProgress":
+        "다음 레벨까지 {xp} / {next} XP",
+    "gamif.hud.streakDays":
+        "{count}일 연속",
+    "gamif.rules.title":
+        "XP 획득 방법",
+    "gamif.rules.note":
+        "모든 점수는 멱등 키와 함께 서버에서 지급됩니다 — 두 번 눌러도 두 배가 되지 않습니다.",
+    "gamif.ledger.title":
+        "최근 활동",
+    "gamif.ledger.empty":
+        "아직 활동이 없습니다. 게임을 '플레이 중'으로 바꾸면 XP를 받기 시작합니다.",
+    "gamif.family.title":
+        "패밀리 코너",
+    "gamif.family.subtitle":
+        "보호자가 진행 상황을 볼 수 있도록 켭니다 — 선택할 때만, 통제권은 본인에게 있습니다.",
+    "gamif.family.hint13":
+        "13세 이상 대상. 공개 순위표나 상세 세션 기록은 없습니다.",
+    "gamif.family.optIn":
+        "패밀리 코너 켜기",
+    "gamif.family.optedIn":
+        "켜짐",
+    "gamif.family.optOut":
+        "끄고 가족 데이터 삭제",
+    "gamif.family.nickname":
+        "닉네임",
+    "gamif.family.nicknamePlaceholder":
+        "가족에게 보이는 이름(실명 아니어도 됨)",
+    "gamif.family.inviteTitle":
+        "초대 코드 만들기",
+    "gamif.family.invitePlayer":
+        "나는 플레이어",
+    "gamif.family.inviteParent":
+        "나는 보호자",
+    "gamif.family.generate":
+        "코드 생성",
+    "gamif.family.codeNote":
+        "1회용 코드, 24시간 후 만료. 직접 또는 비밀 메시지로 공유하고 URL에는 넣지 마세요.",
+    "gamif.family.codeActiveUntil":
+        "{time}까지 유효 — 이 코드가 만료되었거나 사용된 후에만 새 코드를 만들 수 있습니다.",
+    "gamif.family.acceptTitle":
+        "초대 코드 입력",
+    "gamif.family.accept":
+        "수락",
+    "gamif.family.linksTitle":
+        "가족 연결",
+    "gamif.family.linksEmpty":
+        "아직 연결이 없습니다.",
+    "gamif.family.asPlayer":
+        "연결된 보호자",
+    "gamif.family.asParent":
+        "함께 보는 플레이어",
+    "gamif.family.pause":
+        "공유 일시중지",
+    "gamif.family.resume":
+        "공유 재개",
+    "gamif.family.unlink":
+        "연결 해제",
+    "gamif.family.paused":
+        "공유 일시중지됨",
+    "gamif.family.suggestionsTitle":
+        "나를 위한 제안",
+    "gamif.family.suggestionsEmpty":
+        "아직 제안이 없습니다.",
+    "gamif.family.dismiss":
+        "무시",
+    "gamif.family.dismissedTitle":
+        "무시한 게임",
+    "gamif.family.restore":
+        "복원",
+    "gamif.family.overviewTitle":
+        "플레이어 개요",
+    "gamif.family.overviewButton":
+        "개요 보기",
+    "gamif.family.overviewEmpty":
+        "아직 개요 데이터가 없습니다.",
+    "gamif.family.participation":
+        "참여 점수",
+    "gamif.family.participationNote":
+        "UTC 기준 하루 게임당 1점, 하루 최대 10점. 참여 기록이며 완료가 아닙니다.",
+    "gamif.family.suggestTitle":
+        "게임 제안",
+    "gamif.family.toneGentle":
+        "부드럽게",
+    "gamif.family.toneDirect":
+        "직접",
+    "gamif.family.suggestButton":
+        "제안 보내기",
+    "gamif.family.suggested":
+        "제안을 보냈습니다",
+    "gamif.loading":
+        "불러오는 중…",
+    "gamif.event.GAME_STARTED":
+        "플레이 시작",
+    "gamif.event.GAME_COMPLETED":
+        "게임 완료",
+    "gamif.event.REVIEW_CREATED":
+        "리뷰 작성",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "사고력 게임 플레이",
+    "gamif.event.SESSION_ABANDONED":
+        "세션 중단",
+    "gamif.hud.hpDecayNote":
+        "하루 종일 활동이 없으면 −1 하트. 사고력 게임을 2분 이상 하고 상태를 바꾸지 않고 나가면 −1 하트. 0 아래로는 내려가지 않습니다.",
+    "settings.gamificationTitle":
+        "XP/HP 및 패밀리 코너",
+    "settings.gamificationHelp":
+        "레벨과 하트를 보고 보호자 패밀리 코너를 켜거나 끕니다.",
+    "settings.gamificationOpen":
+        "열기",
+    "gamif.family.qrLabel":
+        "가족 초대 QR 코드",
+    "gamif.family.qrHint":
+        "카메라로 스캔: 미가입자는 이 초대로 회원가입하고, 이미 회원이면 코드가 준비되어 한 번 탭으로 가족 연결을 적용합니다.",
+    "gamif.family.scanButton":
+        "카메라로 스캔",
+    "gamif.family.scanTitle":
+        "초대 QR 코드 스캔",
+    "gamif.family.scanClose":
+        "닫기",
+    "gamif.family.scanHint":
+        "QR 코드를 틀 안에 맞추세요.",
+    "gamif.family.scanStarting":
+        "카메라 여는 중…",
+    "gamif.family.scanNotInvite":
+        "이 QR 코드는 가족 초대 코드가 아닙니다.",
+    "gamif.family.scanPermissionDenied":
+        "카메라 권한이 거부되었습니다. 브라우저 설정에서 허용한 뒤 다시 시도하세요.",
+    "gamif.family.scanNoCamera":
+        "이 기기에서 카메라를 찾을 수 없습니다.",
+    "gamif.family.scanUnsupported":
+        "이 브라우저는 카메라 스캔을 지원하지 않습니다.",
+    "gamif.family.scanInsecure":
+        "카메라는 보안 연결(HTTPS)에서만 작동합니다.",
+    "gamif.family.scanError":
+        "카메라를 열지 못했습니다. 다시 시도하세요.",
+    "gamif.family.refreshLinks":
+        "새로고침",
+    "gamif.family.thinkingPlayed":
+        "플레이한 사고력 게임",
+    "gamif.family.listSummary":
+        "목록 요약",
+    "gamif.family.suggestionSummary":
+        "게임 제안",
+    "gamif.family.suggestionPendingCount":
+        "대기 중",
+    "gamif.family.suggestionPlayedCount":
+        "플레이함",
+    "gamif.family.suggestionDismissedCount":
+        "무시됨",
+    "gamif.family.parentInviteHint":
+        "초대만 하려면 켤 필요 없습니다. 보호자는 아무것도 공유하지 않고, 플레이어가 수락 전에 켭니다.",
+    "home.aboutLink":
+        "Game9K에 대해 더 알아보기 →",
+    "play.slowTitle":
+        "로딩이 느립니다. 더 가벼운 게임을 해볼까요?",
+    "play.roundDoneAsk":
+        "라운드 끝?",
+    "result.title":
+        "라운드 종료",
+    "result.score":
+        "이번 점수",
+    "result.best":
+        "개인 최고 기록",
+    "result.newBest":
+        "개인 최고 기록 경신!",
+    "result.overBest":
+        "이전 기록보다 +{delta}",
+    "result.firstBest":
+        "이 게임의 첫 기록",
+    "result.noScore":
+        "이 게임은 아직 점수를 보내지 않아요. 라운드는 기록됩니다.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days}일 연속",
+    "result.playAgain":
+        "다시 하기",
+    "result.challenge":
+        "친구에게 도전",
+    "result.share":
+        "공유",
+    "result.close":
+        "닫기",
+    "result.offline":
+        "오프라인 · 연결되면 동기화됩니다",
+    "result.linkCopied":
+        "링크 복사됨",
+    "result.challengeText":
+        "Game9K {game}에서 {score}점 냈어. 이길 수 있어?",
+    "result.shareText":
+        "Game9K에서 {game}을 바로 플레이하세요. 설치 필요 없음.",
+    "save.text":
+        "진행 상황이 이 기기에 저장되어 있어요. 로그인하면 기기를 바꿔도 기록과 연속 일수가 유지됩니다.",
+    "save.signIn":
+        "로그인",
+    "save.later":
+        "나중에",
+    "save.done":
+        "{count}개 라운드를 계정에 저장했어요",
+    "save.doneNoRounds":
+        "이 기기의 진행 상황이 계정에 연결됐어요",
+    "gamif.event.ROUND_FINISHED":
+        "라운드 완료",
+    "gamif.event.NEW_GAME_TRIED":
+        "새 게임 도전",
+    "gamif.event.PERSONAL_BEST":
+        "개인 기록 경신",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "오늘의 도전 완료",
+    "gamif.event.STREAK_MILESTONE":
+        "연속 기록 달성 (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "진행 병합 시 중복 보상 제거",
+    "gamif.rules.cap":
+        "하루 최대 {cap}회",
+    "gamif.longestStreak":
+        "최장: {count}일",
+    "gamif.restDayNote":
+        "매주 하루 쉬는 날이 자동으로 있어 연속 기록이 끊기지 않아요.",
+    "gamif.guestNote":
+        "게스트로 플레이 중: 진행 상황은 이 기기에 저장돼요.",
+    "badges.title":
+        "배지",
+    "badges.next":
+        "다음: {target}",
+    "badges.maxed":
+        "최고 단계 달성",
+    "badges.plans":
+        "연습 계획 배지",
+    "badge.explorer.name":
+        "탐험가",
+    "badge.explorer.desc":
+        "서로 다른 게임 {target}개 플레이",
+    "badge.persistent.name":
+        "꾸준함",
+    "badge.persistent.desc":
+        "{target}일 연속 달성",
+    "badge.recorder.name":
+        "기록 제조기",
+    "badge.recorder.desc":
+        "개인 기록 {target}회 경신",
+    "badge.guide.name":
+        "길잡이",
+    "badge.guide.desc":
+        "초대한 친구 {target}명이 다른 날 다시 플레이",
+    "daily.title":
+        "오늘의 도전",
+    "daily.subtitle":
+        "매일 게임 하나, 작은 목표 하나. 완료하면 +20 XP, 연속 기록 유지.",
+    "daily.goal.ROUNDS":
+        "{game} {target}라운드 플레이",
+    "daily.goal.PLAY_MINUTES":
+        "{game} {target}분 플레이",
+    "daily.goal.SCORE":
+        "{game}에서 {target}점 달성",
+    "daily.reward":
+        "완료 시 +20 XP",
+    "daily.play":
+        "지금 플레이",
+    "daily.done":
+        "오늘 완료",
+    "daily.progressRounds":
+        "{n}/{target}라운드",
+    "daily.progressMinutes":
+        "{n}/{target}분",
+    "daily.progressScore":
+        "오늘 최고: {n}",
+    "daily.none":
+        "오늘의 도전이 아직 없어요. 곧 다시 와 주세요.",
+    "daily.week":
+        "최근 7일",
+    "daily.syncNote":
+        "진행 상황은 라운드 후 몇 초 뒤에 반영돼요.",
+    "daily.reminder":
+        "오늘 아직 안 했어요. 한 라운드면 {days}일 연속 기록을 지켜요.",
+    "daily.reminderStart":
+        "오늘의 도전이 기다리고 있어요.",
+    "daily.dismiss":
+        "숨기기",
+    "daily.open":
+        "도전 보기",
+    "nav.daily":
+        "도전",
+    "skill.MEMORY":
+        "기억력",
+    "skill.LOGIC":
+        "논리",
+    "skill.REFLEX":
+        "반사신경",
+    "skill.LANGUAGE":
+        "언어",
+    "skill.MATH":
+        "수학",
+    "skill.CREATIVITY":
+        "창의력",
+    "home.shelf.continue":
+        "이어서 플레이",
+    "home.shelf.quick":
+        "5분 휴식",
+    "home.shelf.quickSub":
+        "바로 시작, 한 라운드 몇 분.",
+    "home.shelf.brain":
+        "기억력과 논리 훈련",
+    "home.shelf.brainSub":
+        "퍼즐, 짝 맞추기, 마작, 숫자 게임.",
+    "home.shelf.friends":
+        "친구와 함께",
+    "home.shelf.friendsSub":
+        "점수로 친구에게 도전하세요.",
+    "home.shelf.fresh":
+        "새로 들어온 게임",
+    "home.shelf.freshSub":
+        "30일 체험 중, 플레이가 결정에 도움돼요.",
+    "home.categories":
+        "카테고리별",
+    "home.allGames":
+        "전체 게임 보기",
+    "home.awaited":
+        "기대작",
+    "share.title":
+        "공유",
+    "share.titleChallenge":
+        "친구에게 도전",
+    "share.close":
+        "닫기",
+    "share.copiedZalo":
+        "링크를 복사했어요. Zalo 채팅에 붙여 넣으세요.",
+    "share.copiedMessenger":
+        "링크를 복사했어요. Messenger에 붙여 넣으세요.",
+    "share.copiedTiktok":
+        "링크를 복사했어요. TikTok 메시지에 붙여 넣으세요.",
+    "share.failed":
+        "링크를 만들지 못했어요. 다시 시도해 주세요.",
+    "share.resultText":
+        "Game9K {game}에서 {score}점을 받았어요.",
+    "landing.opening":
+        "{game} 여는 중…",
+    "landing.openingHome":
+        "Game9K 여는 중…",
+    "landing.open":
+        "지금 열기",
+    "landing.unknown":
+        "이 링크는 더 이상 없지만 게임은 그대로예요.",
+    "landing.home":
+        "홈으로",
+    "challenge.title":
+        "도전",
+    "challenge.friend":
+        "친구",
+    "challenge.headline":
+        "{name}님이 {game}에서 {score}점을 받았어요. 넘을 수 있나요?",
+    "challenge.lowerBetter":
+        "이 게임은 낮을수록 좋아요.",
+    "challenge.accept":
+        "도전 수락",
+    "challenge.expired":
+        "이 도전은 만료됐어요.",
+    "challenge.playGame":
+        "이 게임 플레이",
+    "challenge.daysLeft":
+        "{days}일 남음",
+    "challenge.yourBest":
+        "내 최고: {score}",
+    "challenge.beaten":
+        "{name}님을 넘었어요!",
+    "challenge.behind":
+        "{n}점 남았어요.",
+    "challenge.rematch":
+        "다시 도전장 보내기",
+    "challenge.own":
+        "내가 보낸 도전이에요. 친구에게 링크를 보내세요.",
+    "challenge.target":
+        "넘어야 할 점수: {score}",
+    "challenge.accepted":
+        "도전을 수락했어요. 7일 동안의 모든 라운드가 반영돼요.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "링크 복사",
+    "sheet.more":
+        "더보기…",
+    "sheet.copied":
+        "링크를 복사했어요.",
+    "challenge.beatenAnon":
+        "도전 점수를 넘었어요!",
+    "mych.title":
+        "내 도전",
+    "mych.sent":
+        "보낸 도전",
+    "mych.taken":
+        "받은 도전",
+    "mych.empty":
+        "아직 도전이 없어요. 점수가 있는 게임을 하고 ‘도전’을 누르세요.",
+    "mych.stats":
+        "{n}명 수락 · {b}명이 넘음",
+    "mych.guestNote":
+        "이 기기의 도전이에요. 로그인하면 모든 기기에 남아요.",
+    "mych.open":
+        "열기",
+    "mych.expired":
+        "만료",
+    "mych.notPlayed":
+        "아직 안 함",
+    "signIn.zalo":
+        "Zalo로 로그인",
+    "signIn.tagline":
+        "모든 기기에서 기록과 연속 기록을 유지하세요",
+    "signIn.otherWays":
+        "다른 방법",
+    "signIn.guestNote":
+        "이 기기에서 플레이한 기록이 계정으로 옮겨집니다.",
+    "time.warnGame":
+        "오늘 이 게임은 {minutes}분 남았어요",
+    "time.warnDay":
+        "오늘은 {minutes}분 남았어요",
+    "time.ok":
+        "알겠어요",
+    "time.hitTitle":
+        "오늘은 여기까지",
+    "time.hitGame":
+        "오늘 이 게임을 60분 했어요. 내일 만나요!",
+    "time.hitDay":
+        "오늘 Game9K에서 180분 했어요. 내일 만나요!",
+    "time.ageTitle":
+        "이 게임은 18세 이상용이에요",
+    "time.ageBlocked":
+        "홈에서 다른 게임을 해 보세요.",
+    "time.seeToday":
+        "플레이 시간 보기",
+    "time.breakTitle":
+        "잠깐 쉬어 갈까요?",
+    "time.breakText":
+        "60분 연속으로 했어요. 일어나서 물 마시고 눈을 쉬게 한 뒤 돌아오세요.",
+    "time.breakContinue":
+        "계속하기",
+    "time.title":
+        "플레이 시간",
+    "time.allDevices":
+        "로그인한 모든 기기를 합산해요.",
+    "time.thisDevice":
+        "이 기기만 집계해요. 로그인하면 모든 기기를 합쳐요.",
+    "time.today":
+        "오늘",
+    "time.week":
+        "지난 7일",
+    "time.minutes":
+        "{n}분",
+    "time.none":
+        "오늘은 아직 플레이하지 않았어요.",
+    "time.minorRule":
+        "18세 미만 계정: 게임당 60분, 하루 180분까지(시행령 147호).",
+    "age.title":
+        "몇 년생인가요?",
+    "age.why":
+        "18세 미만 플레이 시간 규정을 적용하려면 출생 연도가 필요해요. 날짜와 월은 묻지 않으며 누구에게도 보여주지 않아요.",
+    "age.yearLabel":
+        "출생 연도",
+    "age.pick":
+        "연도 선택",
+    "age.minorNote":
+        "게임당 60분, 하루 180분 제한이 적용되고 프로필은 비공개로 유지돼요.",
+    "age.confirm":
+        "확인",
+    "age.changeRule":
+        "출생 연도는 플레이 시간 페이지에서 30일에 한 번 바꿀 수 있어요.",
+    "age.adminRule":
+        "18세 이상으로 바꾸려면 관리자 승인이 필요해요.",
+    "age.failed":
+        "저장하지 못했어요. 다시 시도해 주세요.",
+    "age.save":
+        "저장",
+    "age.saved":
+        "저장했어요.",
+    "age.pendingAdmin":
+        "요청을 보냈어요. 관리자가 곧 확인해요.",
+    "age.pendingYear":
+        "승인 대기 중: {year}년",
+    "age.tooSoon":
+        "최근에 바꿨어요. {date}부터 다시 바꿀 수 있어요.",
+    "friends.title":
+        "친구 그룹",
+    "friends.subtitle":
+        "친구, 가족과 매주 XP 경쟁. 채팅 없음, 플레이 시간은 아무도 못 봐요.",
+    "friends.signInText":
+        "그룹을 만들거나 참여하려면 로그인하세요.",
+    "friends.members":
+        "{n}명",
+    "friends.paused":
+        "공유 일시중지",
+    "friends.empty":
+        "아직 그룹이 없어요. 만들거나 친구 코드를 입력하세요.",
+    "friends.nickname":
+        "그룹 닉네임",
+    "friends.nicknameHint":
+        "예: 미아",
+    "friends.privacy":
+        "그룹에는 닉네임, 연속 기록, 이번 주 XP, 고정한 기록만 보여요.",
+    "friends.joinTitle":
+        "코드로 참여",
+    "friends.code":
+        "초대 코드",
+    "friends.join":
+        "참여",
+    "friends.previewLine":
+        "그룹 “{name}” · {n}명",
+    "friends.createTitle":
+        "그룹 만들기",
+    "friends.groupName":
+        "그룹 이름",
+    "friends.groupNameHint":
+        "예: 10학년 A반",
+    "friends.create":
+        "만들기",
+    "friends.err.tooMany":
+        "최대 5개 그룹까지 참여할 수 있어요. 먼저 하나를 나가세요.",
+    "friends.err.full":
+        "이 그룹은 50명으로 가득 찼어요.",
+    "friends.err.invite":
+        "코드가 틀렸거나 만료 또는 취소되었어요.",
+    "friends.err.name":
+        "이름과 닉네임을 입력하세요.",
+    "friends.err.notMember":
+        "이 그룹의 멤버가 아니에요.",
+    "friends.err.slow":
+        "잠시 후 다시 시도하세요.",
+    "friends.err.generic":
+        "문제가 생겼어요. 다시 시도하세요.",
+    "friends.back":
+        "친구 그룹",
+    "friends.weekNote":
+        "주간 순위는 월요일부터",
+    "friends.board":
+        "이번 주 XP",
+    "friends.owner":
+        "방장",
+    "friends.you":
+        "나",
+    "friends.pausedOther":
+        "공유 일시중지",
+    "friends.streak":
+        "🔥 {n}일",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "초대하기",
+    "friends.inviteRule":
+        "코드는 24시간, 최대 49회 사용 가능하며 언제든 취소할 수 있어요.",
+    "friends.qrLabel":
+        "스캔해서 참여",
+    "friends.expires":
+        "{time} 만료",
+    "friends.copyLink":
+        "초대 링크 복사",
+    "friends.newCode":
+        "초대 코드 만들기",
+    "friends.inviteLine":
+        "사용 중인 코드: {used}/{max}회 · {time} 만료",
+    "friends.revoke":
+        "취소",
+    "friends.mySettings":
+        "내 설정",
+    "friends.pauseLabel":
+        "이 그룹과 XP, 연속 기록, 기록 공유 일시중지",
+    "friends.leave":
+        "그룹 나가기",
+    "friends.leaveAsk":
+        "이 그룹을 나갈까요?",
+    "friends.leaveOwner":
+        "나갈까요? 방장 권한은 가장 먼저 들어온 멤버에게 넘어가요.",
+    "friends.leaveLast":
+        "마지막 멤버예요. 나가면 그룹이 삭제돼요. 계속할까요?",
+    "nav.friends":
+        "친구",
+    "play.hiddenTitle":
+        "게임이 잠시 숨겨졌어요",
+    "play.hiddenText":
+        "이 게임은 검토 중이라 지금은 Game9K에서 할 수 없어요. 다른 게임을 해 보세요.",
+    "play.hiddenSuggest":
+        "이런 게임은 어때요",
+    "games.sortBy":
+        "정렬",
+    "games.sortQ":
+        "품질",
+    "games.sortNew":
+        "최신",
+    "games.sortPopular":
+        "이번 주 인기",
+    "skills.title":
+        "기술 프로필",
+    "skills.intro":
+        "매주 최고 기록을 최근 28일 동안 같은 게임을 한 모든 사람과 0–100 척도로 비교합니다. 종합 점수는 없습니다.",
+    "skills.thisDevice":
+        "이 기기의 프로필입니다. 로그인하면 모든 기기에 유지됩니다.",
+    "skills.playMore":
+        "더 플레이하면 볼 수 있어요",
+    "skills.latest":
+        "최근 주",
+    "skills.week":
+        "{date} 주",
+    "skills.noScore":
+        "점수 없음",
+    "skills.table":
+        "표로 보기",
+    "skills.weekCol":
+        "주",
+    "skills.practiceTitle":
+        "{skill} 연습",
+    "skills.practiceIntro":
+        "지금 가장 낮은 기술이에요. 3단계 플랜이나 아직 안 해 본 게임을 해 보세요:",
+    "skills.planCta":
+        "{skill} 연습 플랜",
+    "skills.empty":
+        "아직 기술 점수가 없어요. 한 주에 기술 태그 게임을 3판 이상 하면 매일 밤 계산돼요.",
+    "skills.offline":
+        "프로필을 불러오지 못했어요. 나중에 다시 시도해 주세요.",
+    "skills.chartLabel":
+        "{skill}: 12주 점수",
+    "nav.skills":
+        "기술",
+    "recap.title":
+        "요약",
+    "recap.weekTitle":
+        "{from} – {to} 주",
+    "recap.weekEmpty":
+        "지난주에는 플레이하지 않았어요. 이번 주에 만나요!",
+    "recap.rounds":
+        "판",
+    "recap.minutes":
+        "분 플레이",
+    "recap.days":
+        "일 플레이",
+    "recap.records":
+        "새 기록",
+    "recap.newGames":
+        "새로 해 본 게임",
+    "recap.streak":
+        "일 연속 (현재)",
+    "recap.topGame":
+        "가장 많이 플레이",
+    "recap.improved":
+        "가장 많이 성장: {skill} (+{n})",
+    "recap.yearTitle":
+        "나의 {year}년",
+    "recap.yearOpen":
+        "2월 15일까지 열려 있어요. 뗏(설) 시즌에 딱 맞춰요.",
+    "recap.gamesPlayed":
+        "플레이한 게임",
+    "recap.longest":
+        "최장 연속 일수",
+    "recap.topGames":
+        "가장 많이 한 게임",
+    "recap.topSkill":
+        "돋보인 기술: {skill}",
+    "recap.cardAlt":
+        "{year} 요약 카드",
+    "recap.download":
+        "이미지 저장",
+    "recap.share":
+        "공유",
+    "recap.shareText":
+        "Game9K에서 나의 {year}년: {rounds}판, {games}개 게임. 당신은?",
+    "recap.publicNote":
+        "공유 이미지에는 플레이 시간과 기술 점수가 없어요.",
+    "recap.signInToShare":
+        "로그인하면 한 해 요약을 공유할 수 있어요.",
+    "quality.trial":
+        "시험 중",
+    "quality.badgeLabel":
+        "품질 점수 {q}. 이 게임이 진열된 이유",
+    "quality.trialLabel":
+        "시험 중인 게임. 진열된 이유",
+    "quality.sheetTitle":
+        "이 게임이 진열된 이유",
+    "quality.sheetIntro":
+        "Q(0–100)는 최근 28일 동안 이 게임이 어떻게 플레이됐는지 전체 카탈로그와 비교해 매일 밤 계산해요.",
+    "quality.trialBody":
+        "이 게임은 28일 동안 200회 미만으로 열려 Q 점수가 아직 없어요. 시험 중에도 다른 게임과 같은 법률·안전·기술 기준을 통과했어요.",
+    "quality.E":
+        "몰입도",
+    "quality.D":
+        "자기 발전",
+    "quality.S":
+        "소셜·공유",
+    "quality.T":
+        "기술",
+    "quality.P":
+        "완성도·재미",
+    "quality.M":
+        "경제적 건전성",
+    "quality.E.hint":
+        "1인당 시간·판 수, 다음 날 재방문",
+    "quality.S.hint":
+        "1,000회당 공유 수, 결과 카드",
+    "quality.P.hint":
+        "선정 패널 점수",
+    "quality.neutral":
+        "아직 측정 전: 임시 중립값",
+    "quality.weight":
+        "가중치 {w}%",
+    "quality.close":
+        "닫기",
+    "reminder.label":
+        "일일 챌린지 알림",
+    "reminder.help":
+        "오후 7시부터 오늘 아직 플레이하지 않았다면 앱 안에 작은 알림이 떠요. 이메일·푸시 없음. 이 기기에 저장돼요.",
+    "reminder.off":
+        "끄기",
+    "pin.add":
+        "기록 고정",
+    "pin.remove":
+        "고정 해제",
+    "pin.done":
+        "프로필에 고정했어요.",
+    "pin.limit":
+        "이미 3개를 고정했어요. 먼저 하나를 해제하세요.",
+    "pin.noRecord":
+        "아직 동기화된 기록이 없어요. 잠시 후 다시 시도하세요.",
+    "pin.error":
+        "고정하지 못했어요. 나중에 다시 시도하세요.",
+    "profile.highlights":
+        "하이라이트",
+    "profile.level":
+        "레벨",
+    "profile.longestStreak":
+        "최장 연속 일수",
+    "profile.gamesPlayed":
+        "플레이한 게임",
+    "profile.guideFrame":
+        "길잡이 프레임: 초대한 친구가 다시 플레이했어요",
+    "profile.pinned":
+        "고정한 기록",
+    "profile.points":
+        "{n}점",
+    "play.removedTitle":
+        "게임이 삭제되었어요",
+    "play.removedText":
+        "Game9K에는 카드 게임과 도박 요소가 있는 게임이 없어요. 다른 게임을 해 보세요.",
+    "play.showMore":
+        "더 보기",
+    "event.xmas.title":
+        "크리스마스 2026",
+    "event.xmas.subtitle":
+        "12월 18일부터 31일까지 14일 동안 매일 겨울 게임 하나. 친구 그룹과 함께 플레이하고 크리스마스 2026 배지를 받으세요.",
+    "event.phase.upcoming":
+        "{n}일 후 시작",
+    "event.phase.live":
+        "진행 중",
+    "event.phase.ended":
+        "종료",
+    "event.today":
+        "오늘의 도전",
+    "event.todayDone":
+        "완료! 이벤트 포인트 +100. 내일 만나요.",
+    "event.calendar":
+        "14일 캘린더",
+    "event.locked":
+        "아직 열리지 않음",
+    "event.points":
+        "{n}점",
+    "event.myScore":
+        "내 점수",
+    "event.daysDone":
+        "{n}/{total}일 완료",
+    "event.badgeProgress":
+        "{target}일 동안 도전을 완료하면 크리스마스 2026 배지를 받아요",
+    "event.badgeEarned":
+        "크리스마스 2026 배지를 받았어요",
+    "event.rules.title":
+        "점수 계산 방법",
+    "event.rules.challenge":
+        "그날의 도전 완료: +100점",
+    "event.rules.rounds":
+        "그날 판마다 +10점, 하루 최대 +50점",
+    "event.rules.fair":
+        "상품 없음, 요금 없음, 베팅 없음. 점수는 친구 그룹과 비교하는 용도일 뿐이에요.",
+    "event.boards":
+        "친구 그룹 순위",
+    "event.boards.signIn":
+        "로그인하면 친구 그룹 순위를 볼 수 있어요",
+    "event.boards.empty":
+        "아직 친구 그룹이 없어요. 그룹을 만들고 친구를 초대하세요.",
+    "event.boards.create":
+        "그룹 만들기",
+    "event.boards.paused":
+        "공유 일시 중지",
+    "event.boards.you":
+        "나",
+    "event.banner.upcoming":
+        "크리스마스 2026까지 {n}일: 14일, 14개의 겨울 게임",
+    "event.banner.live":
+        "크리스마스 2026 진행 중: {day}/{total}일째",
+    "event.banner.cta":
+        "이벤트 보기",
+    "event.ended.note":
+        "이벤트가 끝났어요. Game9K에서 함께해 주셔서 고마워요!",
+    "event.error":
+        "이벤트를 불러오지 못했어요. 몇 분 후 다시 시도하세요.",
+    "badge.christmas2026.name":
+        "크리스마스 2026",
+    "badge.christmas2026.desc":
+        "크리스마스 2026 동안 {target}일 도전 완료",
+    "adm.tabGrowth":
+        "성장",
+    "growth.weekly":
+        "주간 K 계수",
+    "growth.kTarget":
+        "1단계 K 목표: {low}–{high}",
+    "growth.week":
+        "주",
+    "growth.active":
+        "활성 플레이어",
+    "growth.shareClicks":
+        "공유 수",
+    "growth.invitesPerActive":
+        "1인당 초대",
+    "growth.firstPlays":
+        "링크로 온 신규 플레이어",
+    "growth.conversion":
+        "전환율",
+    "growth.kStrict":
+        "엄격한 K",
+    "growth.channels":
+        "채널별 공유 퍼널(8주)",
+    "growth.channel":
+        "채널",
+    "growth.links":
+        "생성된 링크",
+    "growth.opens":
+        "링크 열람",
+    "growth.qualified":
+        "다른 날 재방문",
+    "growth.retention":
+        "리텐션 D1 / D7 / D30",
+    "growth.retentionNote":
+        "최근 90일 신규 플레이어. 괄호 안은 집계 가능한 인원입니다.",
+    "growth.bySource":
+        "유입 경로별",
+    "growth.byGame":
+        "첫 게임별",
+    "growth.source.link":
+        "공유 링크로",
+    "growth.source.direct":
+        "직접 방문",
+    "growth.players":
+        "플레이어",
+    "growth.empty":
+        "아직 데이터가 없어요.",
+    "growth.error":
+        "성장 데이터를 불러오지 못했어요.",
+    "reviewPrompt.text":
+        "{game}을(를) 3판 했어요. 별 몇 개를 줄까요?",
+    "reviewPrompt.guest":
+        "로그인하고 이 게임을 평가해 다른 사람들을 도와주세요.",
+    "reviewPrompt.write":
+        "리뷰 쓰기",
+    "nav.pcConsole":
+        "PC/콘솔 게임",
+    "pc.title":
+        "PC·콘솔 게임",
+    "pc.lead":
+        "플레이 중이거나 할 예정인 PC·콘솔 게임을 기록하고 구매 전에 가격을 비교하세요.",
+    "pc.searchPlaceholder":
+        "PC/콘솔 게임 검색…",
+    "pc.popular":
+        "지금 인기",
+    "gamepage.foldInfo":
+        "정보",
+    "gamepage.foldAbout":
+        "소개",
+    "gamepage.foldRelated":
+        "관련 게임",
+    "roadmap.item.4.0.0.title":
+        "1단계 · 바로 플레이, 성장, 친구 초대",
+    "roadmap.item.4.0.0.description":
+        "모두를 위한 Game9K: 열면 바로 플레이, 성장이 보이고, 링크 하나로 친구 초대.",
+    "roadmap.item.4.0.0.features.1":
+        "품질 점수 Q로 고른 즉시 플레이 게임 1,500개 이상",
+    "roadmap.item.4.0.0.features.2":
+        "결과 카드, 기록, 링크로 친구에게 도전",
+    "roadmap.item.4.0.0.features.3":
+        "일일 도전과 휴식일이 있는 연속 기록",
+    "roadmap.item.4.0.0.features.4":
+        "레벨, XP, 배지, 6가지 기술 프로필",
+    "roadmap.item.4.0.0.features.5":
+        "친구 그룹: 함께하는 연속 기록과 순위표",
+    "roadmap.item.4.0.0.features.6":
+        "공유 카드가 있는 주간·연간 결산",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo 로그인; 로그인하면 게스트 진행 상황이 유지돼요",
+    "roadmap.item.4.0.0.features.8":
+        "2026 크리스마스 이벤트",
+    "roadmap.item.4.0.0.improvements.1":
+        "Zalo 우선 공유; K 계수를 매주 측정",
+    "roadmap.item.4.0.0.improvements.2":
+        "모든 기기에서 18세 미만 플레이 시간 제한",
+    "roadmap.item.4.0.0.improvements.3":
+        "휴대폰에서 더 깔끔하게: 하단 시트, 아코디언, 점진적 로딩",
+    "roadmap.item.4.0.0.fixes.1":
+        "카드·도박 게임 전부 삭제",
+    "roadmap.item.5.0.0.title":
+        "2단계 · 게임 스튜디오에 개방",
+    "roadmap.item.5.0.0.description":
+        "베트남 스튜디오가 게임을 제출하고 지표를 보고 수익을 얻어요; 응원하고 싶은 플레이어를 위한 Plus.",
+    "roadmap.item.5.0.0.features.1":
+        "스튜디오 포털: 게임 제출, Game9K 트래픽 수익의 65%는 스튜디오에",
+    "roadmap.item.5.0.0.features.2":
+        "스튜디오 대시보드와 진열 전 소프트 테스트",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: 마일스톤별 스튜디오 지원금",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: 광고 없음, 전체 기록",
+    "roadmap.item.5.0.0.features.5":
+        "일일 도전 푸시 알림(선택)",
+    "roadmap.item.5.0.0.improvements.1":
+        "법률 검토 후 링크로 함께 하는 방",
+    "roadmap.item.6.0.0.title":
+        "3단계 · 기업용 Game9K",
+    "roadmap.item.6.0.0.description":
+        "엄선된 카탈로그를 파트너 앱(지갑, 은행, 통신사)에 제공.",
+    "roadmap.item.6.0.0.features.1":
+        "첫 1–2개 파일럿 파트너용 화이트 라벨 버전",
+    "roadmap.item.6.0.0.features.2":
+        "기업용 Game9K 공개 페이지",
+    "about.reasonsTitle":
+        "Game9K에서 플레이할 10가지 이유",
+    "about.reason1Title":
+        "베트남어 중심",
+    "about.reason1Text":
+        "인터페이스, 검색, 도움말을 베트남어와 11개 언어로 제공.",
+    "about.reason2Title":
+        "빠른 게임 우선",
+    "about.reason2Text":
+        "로딩 시간을 측정해 품질 점수에 반영하고, 느린 게임은 아래로 내려가요.",
+    "about.reason3Title":
+        "휴대폰 우선 설계",
+    "about.reason3Text":
+        "설치 필요 없음; 점진적 로딩, 큰 버튼, 하단 시트 양식.",
+    "about.reason4Title":
+        "엄선된 진열대와 공개 점수",
+    "about.reason4Text":
+        "모든 게임에 Q 점수가 있어요. 눌러서 진열된 이유를 확인하세요.",
+    "about.reason5Title":
+        "성장을 눈으로",
+    "about.reason5Text":
+        "레벨, 기록, 6가지 기술, 연속 기록, 연간 결산을 모든 게임에서 모아요.",
+    "about.reason6Title":
+        "Zalo로 친구 초대",
+    "about.reason6Text":
+        "결과 카드나 도전 링크를 보내세요. 친구 그룹은 연속 기록과 순위표를 함께해요.",
+    "about.reason7Title":
+        "매일 하나의 도전",
+    "about.reason7Text":
+        "일일 도전, 휴식일 있는 연속 기록, 크리스마스 같은 시즌 이벤트.",
+    "about.reason8Title":
+        "베트남 법 준수",
+    "about.reason8Text":
+        "18세 미만 플레이 시간 제한; 카드 게임·도박 없음.",
+    "about.reason9Title":
+        "지금 플레이, 계정은 나중에",
+    "about.reason9Text":
+        "진행 상황은 기기에 저장돼요. 모든 기기에서 쓰려면 Zalo로 로그인하세요.",
+    "about.reason10Title":
+        "투명함, 돈으로 유인하지 않음",
+    "about.reason10Text":
+        "선정 공식은 공개돼요. 추천 현금 보상도, 부풀린 사용자 수도 없어요.",
+    "adm.tabCuration":
+        "게임 심사",
+    "cur.shelf.FEATURED":
+        "추천",
+    "cur.shelf.SHELF":
+        "진열 중",
+    "cur.shelf.TRIAL":
+        "시험 중",
+    "cur.shelf.HIDDEN":
+        "숨김",
+    "cur.shelf.REMOVED":
+        "삭제됨",
+    "cur.all":
+        "전체",
+    "cur.search":
+        "게임 이름으로 검색…",
+    "cur.snapshot":
+        "Q 계산일 {date}",
+    "cur.loadError":
+        "목록을 불러오지 못했어요.",
+    "cur.empty":
+        "일치하는 게임이 없어요.",
+    "cur.page":
+        "{page}/{pages} 페이지",
+    "cur.prev":
+        "이전",
+    "cur.next":
+        "다음",
+    "cur.sessions":
+        "{n}회 로딩 / 28일",
+    "cur.colShelf":
+        "진열",
+    "cur.colAge":
+        "연령",
+    "cur.ageAll":
+        "전체 이용가",
+    "cur.colSkill1":
+        "주 기술",
+    "cur.colSkill2":
+        "보조 기술",
+    "cur.noSkill":
+        "없음",
+    "cur.colPanel":
+        "심사 점수 P (0–100)",
+    "cur.reason":
+        "사유 (관리팀 기록용)",
+    "cur.save":
+        "저장",
+    "cur.saved":
+        "저장됨",
+    "cur.error":
+        "저장하지 못했어요",
+    "cur.reasonRequired":
+        "숨기거나 삭제하려면 사유가 필요해요",
+    "adm.tabStudio":
+        "스튜디오",
+    "studio.title":
+        "스튜디오 포털",
+    "studio.lead":
+        "스튜디오의 HTML5 게임을 Game9K에 올리세요. 모든 게임은 플레이어에게 공개되기 전에 Game9K 팀이 확인합니다.",
+    "studio.signIn":
+        "스튜디오를 열거나 게임을 제출하려면 로그인하세요.",
+    "studio.ageOnly":
+        "스튜디오 포털은 18세 이상만 이용할 수 있습니다. 먼저 출생 연도를 입력하세요.",
+    "studio.setBirthYear":
+        "출생 연도 입력",
+    "studio.termsPending":
+        "스튜디오 약관은 법률 검토를 기다리고 있습니다. 그때까지 포털은 초대 코드로만 열리며, Game9K는 아직 수익을 나누지 않습니다.",
+    "studio.roleOwner":
+        "소유자",
+    "studio.roleMember":
+        "멤버",
+    "studio.suspended":
+        "정지됨",
+    "studio.submitGame":
+        "게임 제출",
+    "studio.noGames":
+        "이 스튜디오는 아직 게임을 제출하지 않았습니다.",
+    "studio.waiting":
+        "{n}영업일째 대기 중 (최대 {max}일 목표)",
+    "studio.note":
+        "Game9K 메모",
+    "studio.resubmit":
+        "수정 후 다시 제출",
+    "studio.resubmitOnce":
+        "다시 제출 (1회 남음)",
+    "studio.openTitle":
+        "스튜디오 열기",
+    "studio.openAnother":
+        "스튜디오 하나 더 열기",
+    "studio.openLead":
+        "Game9K가 보낸 8자리 초대 코드를 입력하세요. 코드는 한 번만 쓸 수 있고 30일 후 만료됩니다. 최대 3개 스튜디오에 속할 수 있습니다.",
+    "studio.code":
+        "초대 코드",
+    "studio.name":
+        "스튜디오 이름",
+    "studio.email":
+        "연락처 이메일",
+    "studio.open":
+        "스튜디오 열기",
+    "studio.opened":
+        "스튜디오가 열렸습니다. 이제 게임을 제출할 수 있습니다.",
+    "studio.submitTitle":
+        "게임 제출",
+    "studio.resubmitTitle":
+        "게임 다시 제출",
+    "studio.lastChance":
+        "거절 후 다시 제출할 수 있는 유일한 기회입니다. 메모의 모든 항목을 고쳐 주세요.",
+    "studio.f.title":
+        "게임 제목",
+    "studio.f.url":
+        "플레이 링크",
+    "studio.f.urlHint":
+        "https://로 시작하고 임베드(iframe) 안에서 열려야 합니다.",
+    "studio.f.category":
+        "카테고리",
+    "studio.f.age":
+        "연령 등급",
+    "studio.f.skill":
+        "주요 능력",
+    "studio.f.orientation":
+        "화면 방향",
+    "studio.f.desc":
+        "짧은 설명 (베트남어, 20–500자)",
+    "studio.f.sdk":
+        "게임이 Game9K SDK로 점수를 보냅니다",
+    "studio.orient.PORTRAIT":
+        "세로",
+    "studio.orient.LANDSCAPE":
+        "가로",
+    "studio.orient.BOTH":
+        "둘 다",
+    "studio.status.SUBMITTED":
+        "제출됨",
+    "studio.status.IN_QA":
+        "검토 중",
+    "studio.status.APPROVED":
+        "승인됨",
+    "studio.status.CHANGES":
+        "수정 필요",
+    "studio.status.REJECTED":
+        "거절됨",
+    "studio.gatesTitle":
+        "스튜디오의 4가지 약속",
+    "studio.gatesNote":
+        "Game9K 팀이 검토 때 4가지를 모두 확인합니다. 거짓이면 게임이 거절됩니다.",
+    "studio.gate.legal":
+        "법률 및 콘텐츠",
+    "studio.gate.legalText":
+        "도박 없음, 카드 게임 없음, 현금화되는 상품 없음.",
+    "studio.gate.safety":
+        "안전",
+    "studio.gate.safetyText":
+        "낯선 사람과의 공개 채팅 없음, 동의 전 추적 SDK 없음.",
+    "studio.gate.fair":
+        "공정",
+    "studio.gate.fairText":
+        "첫 플레이 전 광고와 레벨 중간 광고 없음, 유료 랜덤박스 없음.",
+    "studio.gate.tech":
+        "기술",
+    "studio.gate.techText":
+        "중급 Android 폰에서 4G로 5초 안에 로드, 휴대폰에서 플레이 가능.",
+    "studio.send":
+        "검토 요청",
+    "studio.sendAgain":
+        "다시 검토 요청",
+    "studio.err.code":
+        "초대 코드가 틀렸거나 이미 사용되었거나 만료되었습니다.",
+    "studio.err.limit":
+        "이미 최대치인 3개 스튜디오에 속해 있습니다.",
+    "studio.err.locked":
+        "이 제출은 더 이상 다시 보낼 수 없습니다.",
+    "studio.err.missing":
+        "스튜디오 또는 제출을 찾을 수 없습니다. 스튜디오 포털에서 다시 시작하세요.",
+    "studio.err.gates":
+        "제출 전에 4가지 약속을 모두 체크하세요.",
+    "studio.err.input":
+        "일부 항목이 올바르지 않습니다. 길이, https:// 링크, 카테고리를 확인하세요.",
+    "studio.err.generic":
+        "문제가 발생했습니다. 다시 시도하세요.",
+    "stq.invitesTitle":
+        "스튜디오 초대 코드",
+    "stq.notePlaceholder":
+        "메모 (예상 스튜디오 이름)",
+    "stq.makeInvite":
+        "초대 코드 만들기",
+    "stq.codeOnce":
+        "코드는 한 번만 표시됩니다. 지금 스튜디오에 보내세요:",
+    "stq.expires":
+        "만료",
+    "stq.expired":
+        "만료됨",
+    "stq.used":
+        "사용됨",
+    "stq.queueTitle":
+        "스튜디오가 제출한 게임",
+    "stq.waitingDays":
+        "{n}영업일 대기",
+    "stq.resubmits":
+        "{n}회 재제출",
+    "stq.lastNote":
+        "이전 메모",
+    "stq.notePlaceholderReview":
+        "스튜디오에 보낼 메모 (수정 요청이나 거절 시 필수)",
+    "stq.noteRequired":
+        "수정 요청이나 거절에는 스튜디오에 보낼 메모가 필요합니다.",
+    "stq.action.take":
+        "검토 시작",
+    "stq.action.changes":
+        "수정 요청",
+    "stq.action.reject":
+        "거절",
+    "stq.action.approve":
+        "승인",
+    "footer.forStudios":
+        "게임 스튜디오용",
+    "studio.f.image":
+        "커버 이미지 링크",
+    "studio.f.imageHint":
+        "정사각형, https://, 최소 512×512. 게임 카드에 표시됩니다.",
+    "studio.viewStats":
+        "수치 보기",
+    "studio.openGame":
+        "게임 열기",
+    "stq.inArcade":
+        "카탈로그에 등록됨, 열기",
+    "cur.studioGame":
+        "스튜디오 게임",
+    "cur.trialEnds":
+        "{date}까지 시범",
+    "sg.trialTitle":
+        "14일 소프트 테스트",
+    "sg.trialDay":
+        "{total}일 중 {day}일째, {end} 종료. 다른 시범 게임과 함께 “신규” 선반에 노출됩니다.",
+    "sg.trialEnded":
+        "시범 기간이 {end}에 끝났습니다. Game9K 팀이 게임의 선반을 결정합니다.",
+    "sg.advice.running":
+        "시범 진행 중",
+    "sg.advice.shelf":
+        "제안: 선반에 올리기",
+    "sg.advice.extend":
+        "제안: 30일 더 시범",
+    "sg.advice.return":
+        "제안: 보고서와 함께 반려",
+    "sg.advice.no_data":
+        "Q를 계산할 데이터가 아직 부족",
+    "sg.adviceRule":
+        "규칙: Q 65 이상은 선반, 50–64는 30일 추가, 50 미만은 보고서와 함께 반려. 최종 결정은 Game9K 팀.",
+    "sg.numbersTitle":
+        "{from}부터 {to}까지의 수치",
+    "sg.m.loads":
+        "로드 수",
+    "sg.m.fastPct":
+        "5초 이내 로드",
+    "sg.m.players":
+        "플레이어 수",
+    "sg.m.rounds":
+        "라운드 수",
+    "sg.m.minutesPerPlayer":
+        "1인당 플레이 분",
+    "sg.m.d1Pct":
+        "다음 날 재방문 (D1)",
+    "sg.m.shares":
+        "공유 수",
+    "sg.median":
+        "카테고리 중앙값",
+    "sg.above":
+        "높음",
+    "sg.below":
+        "낮음",
+    "sg.privacy":
+        "중앙값은 카테고리에 데이터가 있는 다른 게임이 3개 이상일 때만 표시됩니다. 다른 게임의 수치는 절대 표시하지 않습니다.",
+    "stq.gatesTitle":
+        "4가지 약속 확인",
+    "stq.verdict.pass":
+        "통과",
+    "stq.verdict.fail":
+        "미통과",
+    "stq.gatesRequired":
+        "4가지 약속이 모두 통과로 표시되어야 승인할 수 있습니다.",
+    "studio.failedGates":
+        "충족하지 못한 약속",
+    "push.label":
+        "이 기기에서 19:00에 알림 받기",
+    "push.help":
+        "아직 챌린지를 안 했다면 하루 한 번 알려 드려요. 언제든 끌 수 있어요.",
+    "push.denied":
+        "브라우저가 Game9K 알림을 차단하고 있어요. 브라우저 설정에서 허용해 주세요.",
+    "push.error":
+        "알림을 켜지 못했어요. 나중에 다시 시도해 주세요.",
+    "push.dailyTitle":
+        "오늘의 챌린지가 기다려요",
+    "push.dailyBody":
+        "{game} · 완료하고 연속 기록을 이어가세요.",
+    "push.dailyBodyNoGame":
+        "완료하고 연속 기록을 이어가세요.",
+    "event.tet.title":
+        "설날 2027",
+    "event.tet.subtitle":
+        "음력 12월 23일부터 새해 7일까지(1월 30일~2월 12일) 14일 동안 매일 게임 하나. 친구 그룹과 함께 플레이하고 설날 2027 배지를 받으세요.",
+    "event.tet.banner.upcoming":
+        "설날 2027까지 {n}일: 14일, 14개의 명절 게임",
+    "event.tet.banner.live":
+        "설날 2027 진행 중: {day}/{total}일째",
+    "event.tet.badgeProgress":
+        "{target}일 동안 도전을 완료하고 설날 2027 배지를 받으세요",
+    "event.tet.badgeEarned":
+        "설날 2027 배지를 받았어요",
+    "badge.tet2027.name":
+        "설날 2027",
+    "badge.tet2027.desc":
+        "설날 2027 기간에 {target}일 동안 도전 완료",
+    "play.ownNote":
+        "Game9K가 만든 게임입니다. 점수가 기록되고 친구에게 도전할 수 있어요.",
+    "studio.f.sdkHelp":
+        "라운드 시작 시 G9K.roundStart(), 종료 시 G9K.roundEnd(score)를 호출하세요. 파일:",
+};
+
+export default ko;

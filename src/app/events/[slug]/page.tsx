@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
-import { findSeasonalEvent } from '@/src/lib/events/seasonal';
+import { findSeasonalEvent, SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import { EventView } from './event-view';
+
+/** Every event is known at build time; its numbers load in the browser. */
+export const generateStaticParams = () => SEASONAL_EVENTS.map(({ slug }) => ({ slug }));
 
 interface PageProps {
     params: Promise<{ slug: string }>;

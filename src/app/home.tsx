@@ -1,24 +1,19 @@
 'use client'
 
-import { Suspense } from "react";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Footer } from "@/src/components/footer";
 import Link from "next/link";
 import { HomeShelves } from "@/src/components/home/home-shelves";
 import type { HomeShelves as HomeShelvesData } from "@/src/lib/shelves/home";
-import { GameSectionSkeleton } from "@/src/components/skeleton";
 import { useLanguage } from "@/src/context/languageContext";
 import { DailyCard } from "@/src/components/daily/daily-card";
 import { EventBanner } from "@/src/components/events/event-banner";
 
 interface HomePageProps {
   /**
-   * The four IGDB shelves arrive as a server-rendered stream, not as props.
-   *
-   * They are the slowest thing on the page - four authenticated IGDB queries -
-   * and the least urgent, because the visitor can already play something from
-   * the arcade shelf above them. Keeping them out of the props is what lets this
-   * shell render (and the browser paint) before IGDB has answered.
+   * The IGDB shelf, already wrapped in its Suspense boundary. The slowest and
+   * least urgent part of the page: the visitor can play something from the
+   * arcade shelves above it.
    */
   igdbShelves: React.ReactNode;
   /** A1 need-based shelves, built on the server (cached 10 minutes). */
@@ -36,12 +31,8 @@ interface HomePageProps {
  * /about - the homepage is a game-first lobby, so its first paint is playable
  * cards rather than an explainer.
  *
- * The first two blocks are fully renderable on the server the moment the route
- * runs, so the visitor gets a branded, clickable page instead of a skeleton. The
- * IGDB block streams in behind its own `Suspense` boundary; while it is pending,
- * only that block shows a placeholder, and the rest of the page stays
- * interactive. That is what removes both the "waiting" feeling at the top and
- * the jank of a late full-page re-render.
+ * The page is prebuilt, so the visitor gets playable cards at once. Anything
+ * that fails to load is left out rather than reported.
  */
 export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
   const { t } = useLanguage();
@@ -81,13 +72,10 @@ export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
             <HomeShelves data={shelves} daily={<DailyCard compact />} />
           </div>
 
-          {/* ── Slower source, streamed ─────────────────────────────────────
-              Four IGDB queries behind one boundary: the placeholder covers only
-              these shelves, so the arcade above stays painted and clickable while
-              the API is still answering. */}
-          <Suspense fallback={<IgdbShelvesFallback />}>
-            {igdbShelves}
-          </Suspense>
+          {/* ── Slower source, last ─────────────────────────────────────────
+              Behind its own boundary in page.tsx, and absent when IGDB has
+              nothing to show. */}
+          {igdbShelves}
         </div>
       </div>
 
@@ -104,20 +92,5 @@ export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
         <Footer />
       </div>
     </main>
-  );
-}
-
-/**
- * Placeholder for the streamed IGDB block.
- *
- * Deliberately a skeleton and not an error state: it is shown only while the
- * shelves are in flight, and it is sized like the real thing so the page does
- * not jump when they arrive.
- */
-function IgdbShelvesFallback() {
-  return (
-    <>
-      <GameSectionSkeleton cardCount={6} />
-    </>
   );
 }

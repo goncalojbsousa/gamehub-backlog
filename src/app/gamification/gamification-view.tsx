@@ -72,19 +72,17 @@ export default function GamificationView({
   initialMe?: MeSnapshot | null;
 }) {
   const { t } = useLanguage();
-  const { isAuthenticated } = useUser();
+  const { isAuthenticated, isLoading } = useUser();
 
   const [me, setMe] = useState<MeSnapshot | null>(initialMe);
-  const [loadError, setLoadError] = useState(false);
   const ledgerGames = useArcadeGames((me?.ledger ?? []).map((entry) => entry.playComboId).filter((id): id is string => Boolean(id)));
 
   const loadAll = useCallback(async () => {
     try {
       const meRes = await fetch('/api/gamification/me', { credentials: 'same-origin' });
       if (meRes.ok) setMe(await meRes.json());
-      setLoadError(false);
     } catch {
-      setLoadError(true);
+      /* the ledger is an extra: left out, and asked for again by the poll */
     }
   }, []);
 
@@ -121,7 +119,7 @@ export default function GamificationView({
             <ProgressPanel />
             <BadgesPanel />
 
-          {!isAuthenticated ? (
+          {isLoading && !me ? null : !isAuthenticated && !isLoading ? (
             <div className="rounded-lg border border-border_detail bg-color_sec p-8 text-center">
               <h2 className="text-xl font-semibold text-color_text">{t('gamif.signInTitle')}</h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-color_text_sec">{t('gamif.signInText')}</p>
@@ -134,12 +132,6 @@ export default function GamificationView({
             </div>
           ) : (
             <div className="space-y-8">
-              {loadError && (
-                <p className="rounded-md border border-border_detail bg-color_sec px-4 py-3 text-sm text-color_error">
-                  {t('gamif.error')}
-                </p>
-              )}
-
               {/* ---------------- Ledger (signed in) ---------------- */}
               {me ? (
                 <section className="rounded-lg border border-border_detail bg-color_sec p-6">

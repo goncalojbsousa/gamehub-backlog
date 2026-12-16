@@ -53,7 +53,7 @@ export function PlayComboCard({
     onStatusChange?: () => void;
 }) {
     const { isAuthenticated } = useUser();
-    const { t, locale } = useLanguage();
+    const { t } = useLanguage();
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
 
     const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([], [game.id]);
@@ -156,7 +156,7 @@ export function PlayComboCard({
                     </h3>
                 </Link>
                 <div className="mt-1 flex items-center justify-between gap-2">
-                    <p className="truncate text-xs text-color_text_sec">{categoryLabel(game.category, t, locale)}</p>
+                    <p className="truncate text-xs text-color_text_sec">{categoryLabel(game.category, t)}</p>
                     <QualityBadge slug={game.id} title={game.title} />
                 </div>
             </div>

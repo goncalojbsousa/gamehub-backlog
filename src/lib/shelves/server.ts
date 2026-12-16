@@ -3,6 +3,7 @@ import { CURATION_TAG } from './tags';
 import { CATALOG_TAG } from '@/src/lib/catalog/shared';
 import { studioGames } from '@/src/lib/catalog/studio';
 import { prisma } from '@/src/lib/prisma';
+import type { PlayComboGame } from '@/src/data/playcombo';
 import { vnDay } from '@/src/lib/player/ids';
 import { assembleShelves, catalogueShelves, withGames, type HomeShelves } from './home';
 
@@ -83,3 +84,14 @@ export const loadSpeed = cachedRead(
     ['load-speed-v1'],
     { revalidate: SHELVES_TTL_S }
 );
+
+/** A handful of quick games for places whose own content is missing (search without hits, IGDB down). */
+export async function playNowGames(count = 12): Promise<PlayComboGame[]> {
+    const { shelves, games } = await homeShelves('16+');
+    const byId = new Map(games.map((g) => [g.id, g]));
+    const quick = shelves.find((s) => s.id === 'quick') ?? shelves[0];
+    return (quick?.games ?? [])
+        .map((g) => byId.get(g.slug))
+        .filter((g): g is PlayComboGame => Boolean(g))
+        .slice(0, count);
+}

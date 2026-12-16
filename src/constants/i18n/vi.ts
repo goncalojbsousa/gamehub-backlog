@@ -1,0 +1,2864 @@
+/**
+ * Vietnamese: the default language, part of every page, and the list of keys
+ * every other catalogue must define (a missing key is a compile error).
+ */
+const vi = {
+    "nav.home":
+        "Trang chủ",
+    "nav.search":
+        "Tìm kiếm",
+    "nav.openSearch":
+        "Mở tìm kiếm",
+    "nav.closeSearch":
+        "Đóng tìm kiếm",
+    "nav.menu":
+        "Menu",
+    "nav.searchPlaceholder":
+        "Tìm game...",
+    "nav.signIn":
+        "Đăng nhập",
+    "nav.language":
+        "Ngôn ngữ",
+    "nav.languageChange":
+        "Đổi ngôn ngữ",
+    "theme.enableLight":
+        "Bật chế độ sáng",
+    "theme.enableDark":
+        "Bật chế độ tối",
+    "footer.navigation":
+        "Điều hướng",
+    "footer.legal":
+        "Pháp lý",
+    "footer.about":
+        "Giới thiệu",
+    "footer.terms":
+        "Điều khoản dịch vụ",
+    "footer.privacy":
+        "Chính sách bảo mật",
+    "footer.aboutGame9K":
+        "Về Game9K",
+    "footer.roadmap":
+        "Lộ trình",
+    "footer.rights":
+        "Bảo lưu mọi quyền.",
+    "footer.poweredBy":
+        "Dữ liệu game được cung cấp bởi",
+    "home.title":
+        "Game9K",
+    "home.trending":
+        "Xu hướng hiện nay",
+    "home.bestOf2024":
+        "Hay nhất 2026",
+    "home.recentlyReleased":
+        "Mới phát hành",
+    "home.comingSoon":
+        "Sắp ra mắt",
+    "game.openLater":
+        "Trang game này chưa mở được. Trong lúc chờ, bạn chơi thử mấy game dưới đây nhé.",
+    "games.none":
+        "Không tìm thấy game nào",
+    "intro.subtitle":
+        "**Danh sách game \"đáng chơi\"** mà bạn đã sở hữu hoặc dự định sẽ chơi nhưng chưa có thời gian bắt đầu hoặc chưa hoàn thành. Giúp bạn **quản lý thư viện** cá nhân, sắp xếp thứ tự ưu tiên game nào chơi trước, game nào chơi sau để không bị \"ngợp\" hoặc bỏ sót. Thường dùng **trước hoặc trong khi** chơi (theo dõi tiến độ: Chưa chơi, Đang chơi, Đã hoàn thành, Tạm dừng).",
+    "intro.joinGamers":
+        "Tham gia cộng đồng game thủ",
+    "intro.openBacklog":
+        "Mở to-do list của tôi",
+    "intro.f1Title":
+        "To-do list game đáng chơi",
+    "intro.f1Text":
+        "Sắp xếp bộ sưu tập game ngày càng lớn của bạn một cách dễ dàng",
+    "intro.f2Title":
+        "Theo dõi tiến độ",
+    "intro.f2Text":
+        "Theo dõi hành trình chơi game và tình trạng hoàn thành của bạn",
+    "intro.f3Title":
+        "Khám phá game",
+    "intro.f3Text":
+        "Tìm tựa game yêu thích tiếp theo từ cơ sở dữ liệu phong phú của chúng tôi",
+    "intro.f4Title":
+        "XP & Gia đình",
+    "intro.f4Text":
+        "Kiếm XP, lên cấp độ và chơi cùng bạn bè trong gia đình chung",
+    "intro.f5Title":
+        "Kết nối với người chơi",
+    "intro.f5Text":
+        "Chia sẻ trải nghiệm chơi game của bạn với cộng đồng",
+    "intro.f6Title":
+        "Đánh giá game",
+    "intro.f6Text":
+        "Đọc và viết đánh giá để giúp người chơi khác quyết định",
+    "intro.gamesInDatabase":
+        "Game arcade",
+    "intro.priceMonitoring":
+        "Chơi mọi lúc mọi nơi",
+    "intro.free":
+        "Miễn phí",
+    "intro.forever":
+        "Mãi mãi",
+    "signIn.title":
+        "Chào mừng đến Game9K",
+    "signIn.join":
+        "Tham gia cộng đồng game thủ của chúng tôi",
+    "signIn.google":
+        "Đăng nhập bằng Google",
+    "signIn.discord":
+        "Đăng nhập bằng Discord",
+    "signIn.backHome":
+        "Về trang chủ",
+    "signIn.discordUnavailable":
+        "Discord hiện chưa được cấu hình trên Game9K. Vui lòng đăng nhập bằng Google.",
+    "signIn.failed":
+        "Đăng nhập thất bại. Vui lòng thử lại.",
+    "signIn.moreSoon":
+        "Các phương thức đăng nhập khác sẽ sớm ra mắt!",
+    "signIn.featureProgress":
+        "Theo dõi tiến độ chơi game",
+    "signIn.featureDiscover":
+        "Khám phá game mới",
+    "signIn.featureShare":
+        "Chia sẻ hành trình chơi game",
+    "status.played":
+        "Đã hoàn thành",
+    "status.playing":
+        "Đang chơi",
+    "status.dropped":
+        "Tạm dừng",
+    "status.planToPlay":
+        "Chưa chơi",
+    "status.set":
+        "Đặt thành",
+    "status.remove":
+        "Nhấn để bỏ trạng thái",
+    "search.title":
+        "Tìm kiếm game",
+    "search.placeholder":
+        "Tìm game, thể loại hoặc chủ đề...",
+    "search.button":
+        "Tìm",
+    "search.resultsFor":
+        "{count} kết quả cho “{term}”",
+    "search.searchingFor":
+        "Vẫn đang tìm kết quả cho “{term}”",
+    "search.filtersActive":
+        "{count} bộ lọc đang bật",
+    "search.filters":
+        "Bộ lọc",
+    "search.openFilters":
+        "Mở bộ lọc",
+    "search.applyFilters":
+        "Áp dụng bộ lọc",
+    "search.noResultsLine":
+        "Đã tìm xong — chưa có game nào khớp “{term}”",
+    "search.noGamesTitle":
+        "Chưa thấy kết quả",
+    "search.noGamesText":
+        "Không có game nào khớp “{term}”. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.",
+    "search.clear":
+        "Xoá tìm kiếm",
+    "search.startTitle":
+        "Bắt đầu tìm kiếm",
+    "search.startText":
+        "Nhập tên game, thể loại hoặc chủ đề để khám phá những tựa game tuyệt vời.",
+    "filters.genres":
+        "Thể loại",
+    "filters.themes":
+        "Chủ đề",
+    "filters.platforms":
+        "Nền tảng",
+    "filters.perspectives":
+        "Góc nhìn",
+    "filters.gameModes":
+        "Chế độ chơi",
+    "profile.memberSince":
+        "Thành viên từ {date}",
+    "profile.allStatuses":
+        "Tất cả",
+    "profile.games":
+        "Game",
+    "profile.reviews":
+        "Đánh giá",
+    "profile.searchPlaceholder":
+        "Tìm game...",
+    "profile.noGamesYetTitle":
+        "Chưa có game nào",
+    "profile.noGamesYetText":
+        "Người dùng này chưa thêm game nào vào bộ sưu tập.",
+    "profile.noGamesFoundTitle":
+        "Không tìm thấy game",
+    "profile.noGamesFoundSearch":
+        "Không tìm thấy game nào cho “{term}” trong {category}.",
+    "profile.noGamesInCategory":
+        "Chưa có game nào trong {category}.",
+    "profile.loadingGames":
+        "Đang tải game...",
+    "profile.previous":
+        "Trước",
+    "profile.next":
+        "Tiếp",
+    "profile.pageOf":
+        "Trang {page} / {total}",
+    "profile.suspended":
+        "Tài khoản bị tạm khoá",
+    "profile.suspendedText":
+        "Người dùng này đã bị cấm và không thể truy cập trang.",
+    "profile.unknown":
+        "Không rõ",
+    "settings.title":
+        "Cài đặt hồ sơ",
+    "settings.displayName":
+        "Tên hiển thị",
+    "settings.displayNamePlaceholder":
+        "Nhập tên hiển thị của bạn",
+    "settings.displayNameHelp":
+        "Đây là tên mà người dùng khác sẽ thấy",
+    "settings.username":
+        "Tên người dùng",
+    "settings.usernamePlaceholder":
+        "Nhập tên người dùng của bạn",
+    "settings.usernameAvailable":
+        "Tên người dùng có thể sử dụng",
+    "settings.usernameTaken":
+        "Tên người dùng đã được sử dụng",
+    "settings.usernameHelp":
+        "Phải từ 3-255 ký tự. Chỉ cho phép chữ, số, dấu gạch dưới (_) và gạch nối (-). Không có khoảng trắng.",
+    "settings.bio":
+        "Giới thiệu",
+    "settings.bioPlaceholder":
+        "Giới thiệu đôi điều về bạn...",
+    "settings.bioCounter":
+        "{count}/500 ký tự",
+    "settings.publicProfile":
+        "Đặt hồ sơ của tôi ở chế độ công khai",
+    "settings.publicProfileHelp":
+        "Khi bật, người dùng khác có thể xem hồ sơ và bộ sưu tập game của bạn",
+    "settings.publicReviews":
+        "Đặt tất cả review của tôi ở chế độ công khai",
+    "settings.publicReviewsHelp":
+        "Khi bật, người khác có thể đọc các review bạn viết ở trang game. Tắt đi thì chỉ bạn và quản trị viên xem được — độc lập với thiết lập hồ sơ ở trên.",
+    "settings.save":
+        "Lưu thay đổi",
+    "settings.saving":
+        "Đang lưu...",
+    "settings.loading":
+        "Đang tải...",
+    "settings.updated":
+        "Cập nhật hồ sơ thành công!",
+    "settings.updateFailed":
+        "Cập nhật hồ sơ thất bại",
+    "settings.updateError":
+        "Đã xảy ra lỗi khi cập nhật hồ sơ của bạn",
+    "settings.invalidUsername":
+        "Tên người dùng không hợp lệ",
+    "settings.invalidResponse":
+        "Lỗi máy chủ: định dạng phản hồi không hợp lệ",
+    "error.title":
+        "Đã xảy ra lỗi!",
+    "error.text":
+        "Chúng tôi gặp một lỗi không mong muốn: {name}",
+    "error.retry":
+        "Thử lại",
+    "error.or":
+        "hoặc",
+    "error.home":
+        "Về trang chủ",
+    "notFound.title":
+        "404 - Không tìm thấy trang",
+    "notFound.text":
+        "Xin lỗi, chúng tôi không tìm thấy trang bạn đang tìm.",
+    "roadmap.title":
+        "Lộ trình Game9K",
+    "roadmap.subtitle":
+        "Theo dõi quá trình phát triển của Game9K qua từng bản cập nhật theo thời gian. Từ phiên bản đầu tiên đến những tính năng sắp ra mắt.",
+    "roadmap.statusCompleted":
+        "Hoàn thành",
+    "roadmap.statusInProgress":
+        "Đang thực hiện",
+    "roadmap.statusPlanned":
+        "Dự kiến",
+    "roadmap.categoryMajor":
+        "Lớn",
+    "roadmap.categoryMinor":
+        "Nhỏ",
+    "roadmap.categoryPatch":
+        "Vá lỗi",
+    "roadmap.newFeatures":
+        "Tính năng mới",
+    "roadmap.improvements":
+        "Cải tiến",
+    "roadmap.fixes":
+        "Sửa lỗi",
+    "roadmap.contribute":
+        "Muốn đóng góp cho Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Tính năng tương lai",
+    "roadmap.item.3.0.0.description":
+        "Các tính năng dự kiến cho phiên bản lớn tiếp theo.",
+    "roadmap.item.3.0.0.features.1":
+        "Tính năng xã hội và hệ thống bạn bè",
+    "roadmap.item.3.0.0.features.2":
+        "Xuất to-do list game đáng chơi ra tệp",
+    "roadmap.item.3.0.0.features.3":
+        "Hệ thống thành tựu tuỳ chỉnh",
+    "roadmap.item.3.0.0.features.4":
+        "Tích hợp thêm nhiều nền tảng game",
+    "roadmap.item.3.0.0.features.5":
+        "Phân tích và thống kê game nâng cao",
+    "roadmap.item.3.0.0.features.6":
+        "Hệ thống thẻ tuỳ chỉnh",
+    "roadmap.item.3.0.0.features.7":
+        "Gợi ý game dựa trên sở thích",
+    "roadmap.item.3.0.0.features.8":
+        "Hệ thống XP/HP và chuỗi ngày chơi (gamification)",
+    "roadmap.item.3.0.0.features.9":
+        "Góc gia đình: phụ huynh đồng hành cùng tiến độ của người chơi",
+    "roadmap.item.3.0.0.improvements.1":
+        "Bảng điều khiển cá nhân hoá sâu hơn",
+    "roadmap.item.3.0.0.improvements.2":
+        "Trải nghiệm trên điện thoại tốt hơn",
+    "roadmap.item.3.0.0.improvements.3":
+        "Bộ lọc và tìm kiếm nâng cao",
+    "roadmap.item.2.0.0.title":
+        "Đại tu toàn bộ nền tảng",
+    "roadmap.item.2.0.0.description":
+        "Thiết kế lại toàn diện và mở rộng tính năng, kèm hệ thống quản lý người dùng và đánh giá hoàn chỉnh.",
+    "roadmap.item.2.0.0.features.1":
+        "Thiết kế lại toàn bộ với giao diện hiện đại",
+    "roadmap.item.2.0.0.features.2":
+        "Hệ thống đánh giá nâng cao với nội dung và điểm 1-5 sao",
+    "roadmap.item.2.0.0.features.3":
+        "Bảng quản trị đầy đủ",
+    "roadmap.item.2.0.0.features.4":
+        "Hệ thống báo cáo người dùng và đánh giá",
+    "roadmap.item.2.0.0.features.5":
+        "Thêm phương thức đăng nhập Discord và Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Trang cá nhân có tiểu sử và cài đặt riêng tư",
+    "roadmap.item.2.0.0.features.7":
+        "Lựa chọn trang cá nhân công khai hoặc riêng tư",
+    "roadmap.item.2.0.0.features.8":
+        "Lịch sử đánh giá hiển thị trên trang cá nhân",
+    "roadmap.item.2.0.0.features.9":
+        "Hệ thống phiếu xử lý báo cáo cho quản trị viên",
+    "roadmap.item.2.0.0.features.10":
+        "Hệ thống cấm và tạm ngưng người dùng",
+    "roadmap.item.2.0.0.features.11":
+        "Cập nhật Điều khoản dịch vụ và Chính sách bảo mật",
+    "roadmap.item.2.0.0.features.12":
+        "Trang lộ trình mới để theo dõi quá trình phát triển",
+    "roadmap.item.2.0.0.improvements.1":
+        "Hệ thống to-do list gọn hơn, chỉ còn 4 trạng thái",
+    "roadmap.item.2.0.0.improvements.2":
+        "Rút gọn thao tác chọn trạng thái game",
+    "roadmap.item.2.0.0.improvements.3":
+        "Chọn trạng thái ngay trên thẻ game, không cần mở trang game",
+    "roadmap.item.2.0.0.improvements.4":
+        "Trang cá nhân được làm lại với nhiều tuỳ chọn chỉnh sửa",
+    "roadmap.item.2.0.0.improvements.5":
+        "Trang chủ tốt hơn cho người dùng mới",
+    "roadmap.item.2.0.0.improvements.6":
+        "Điều hướng và trải nghiệm người dùng tốt hơn",
+    "roadmap.item.2.0.0.improvements.7":
+        "Hiển thị tốt hơn trên thiết bị di động",
+    "roadmap.item.2.0.0.improvements.8":
+        "Tối ưu hiệu năng và thời gian tải",
+    "roadmap.item.2.0.0.fixes.1":
+        "Khắc phục nhiều điểm chưa nhất quán trong giao diện",
+    "roadmap.item.2.0.0.fixes.2":
+        "Sửa các trường hợp biên khi đăng nhập",
+    "roadmap.item.2.0.0.fixes.3":
+        "Xử lý lỗi và phản hồi người dùng tốt hơn",
+    "roadmap.item.2.0.0.fixes.4":
+        "Tối ưu cơ sở dữ liệu",
+    "roadmap.item.1.0.0.title":
+        "Ra mắt tính năng so sánh giá thời gian thực",
+    "roadmap.item.1.0.0.description":
+        "Bản phát hành chính thức với tính năng so sánh giá thời gian thực và nhiều cải thiện đáng kể về trải nghiệm.",
+    "roadmap.item.1.0.0.features.1":
+        "Hệ thống so sánh giá thời gian thực",
+    "roadmap.item.1.0.0.features.2":
+        "Thông báo thành công và lỗi",
+    "roadmap.item.1.0.0.features.3":
+        "Ảnh đại diện mặc định cho người dùng",
+    "roadmap.item.1.0.0.features.4":
+        "Tải dữ liệu người dùng từ phía máy chủ",
+    "roadmap.item.1.0.0.improvements.1":
+        "Giao diện cập nhật trạng thái game dễ dùng hơn",
+    "roadmap.item.1.0.0.improvements.2":
+        "Cải thiện trang cá nhân và menu người dùng",
+    "roadmap.item.1.0.0.improvements.3":
+        "Tối ưu hiệu năng khi tải dữ liệu từ máy chủ",
+    "roadmap.item.1.0.0.fixes.1":
+        "Dọn dẹp các tệp không cần thiết",
+    "roadmap.item.1.0.0.fixes.2":
+        "Sửa lỗi giao diện và hiển thị trên di động",
+    "roadmap.item.beta-6.title":
+        "Pháp lý và chính sách",
+    "roadmap.item.beta-6.description":
+        "Bổ sung các trang pháp lý và chính sách bảo mật.",
+    "roadmap.item.beta-6.features.1":
+        "Điều khoản dịch vụ",
+    "roadmap.item.beta-6.features.2":
+        "Chính sách bảo mật",
+    "roadmap.item.beta-6.features.3":
+        "Thông tin nhà phát triển ở chân trang",
+    "roadmap.item.beta-6.improvements.1":
+        "Cấu trúc điều hướng pháp lý rõ ràng hơn",
+    "roadmap.item.beta-6.improvements.2":
+        "Hoàn thiện thông tin ở chân trang",
+    "roadmap.item.beta-5.title":
+        "Hệ thống quản lý game",
+    "roadmap.item.beta-5.description":
+        "Hoàn thiện hệ thống quản lý trạng thái game.",
+    "roadmap.item.beta-5.features.1":
+        "API lấy trạng thái game theo người dùng",
+    "roadmap.item.beta-5.features.2":
+        "Tích hợp dữ liệu IGDB cho danh sách game",
+    "roadmap.item.beta-5.features.3":
+        "Thành phần thẻ game dùng lại được",
+    "roadmap.item.beta-5.features.4":
+        "Hệ thống phân trang cho danh sách game",
+    "roadmap.item.beta-5.improvements.1":
+        "Tối ưu giới hạn tần suất (60 yêu cầu/phút)",
+    "roadmap.item.beta-5.improvements.2":
+        "Tổ chức thành phần gọn gàng hơn",
+    "roadmap.item.beta-5.fixes.1":
+        "Sửa lỗi triển khai và cấu hình hình ảnh",
+    "roadmap.item.beta-5.fixes.2":
+        "Tối ưu truy vấn cơ sở dữ liệu",
+    "roadmap.item.beta-4.title":
+        "Hệ thống trang cá nhân",
+    "roadmap.item.beta-4.description":
+        "Hoàn thiện hệ thống trang cá nhân người dùng.",
+    "roadmap.item.beta-4.features.1":
+        "Trang cá nhân người dùng",
+    "roadmap.item.beta-4.features.2":
+        "Hệ thống tên người dùng duy nhất",
+    "roadmap.item.beta-4.features.3":
+        "Trang chủ cá nhân hoá",
+    "roadmap.item.beta-4.features.4":
+        "Trang cài đặt người dùng",
+    "roadmap.item.beta-4.improvements.1":
+        "Giao diện đăng nhập dễ dùng hơn",
+    "roadmap.item.beta-4.improvements.2":
+        "Trải nghiệm điều hướng tốt hơn",
+    "roadmap.item.beta-4.fixes.1":
+        "Sửa lỗi build trang cài đặt",
+    "roadmap.item.beta-4.fixes.2":
+        "Kiểm tra đăng nhập ở mọi tuyến đường",
+    "roadmap.item.beta-3.title":
+        "Chuyển sang Prisma",
+    "roadmap.item.beta-3.description":
+        "Chuyển toàn bộ hệ thống cơ sở dữ liệu sang Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Tích hợp đầy đủ Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Lược đồ cơ sở dữ liệu tối ưu",
+    "roadmap.item.beta-3.features.3":
+        "Bộ chuyển đổi NextAuth.js với Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Quản lý kết nối cơ sở dữ liệu tốt hơn",
+    "roadmap.item.beta-3.improvements.2":
+        "Tối ưu truy vấn để tăng hiệu năng",
+    "roadmap.item.beta-3.fixes.1":
+        "Sửa lỗi triển khai Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Kiểm tra đăng nhập trong các API",
+    "roadmap.item.beta-2.title":
+        "Cải thiện hiệu năng và giao diện",
+    "roadmap.item.beta-2.description":
+        "Tối ưu hiệu năng và cải thiện giao diện người dùng.",
+    "roadmap.item.beta-2.improvements.1":
+        "Thay thẻ img bằng Next.js Image để tải nhanh hơn",
+    "roadmap.item.beta-2.improvements.2":
+        "Cải thiện thành phần hiển thị khi không có kết quả",
+    "roadmap.item.beta-2.improvements.3":
+        "Tối ưu kết nối cơ sở dữ liệu",
+    "roadmap.item.beta-2.fixes.1":
+        "Sửa lỗi triển khai và cấu hình proxy IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Tự động điền sẵn trạng thái trong hộp thoại",
+    "roadmap.item.beta-1.title":
+        "Bản beta đầu tiên",
+    "roadmap.item.beta-1.description":
+        "Phiên bản beta đầu tiên của Game9K với đăng nhập và điều hướng cơ bản.",
+    "roadmap.item.beta-1.features.1":
+        "Đăng nhập Google OAuth cơ bản",
+    "roadmap.item.beta-1.features.2":
+        "Thanh điều hướng responsive",
+    "roadmap.item.beta-1.features.3":
+        "Tìm kiếm game tích hợp IGDB API",
+    "roadmap.item.beta-1.features.4":
+        "Trang chi tiết game",
+    "roadmap.item.beta-1.features.5":
+        "Cập nhật trạng thái game",
+    "about.title":
+        "Về Game9K",
+    "about.subtitle":
+        "Cổng game chơi ngay cho mọi người: mở là chơi, thấy mình tiến bộ, rủ bạn cùng chơi.",
+    "about.missionTitle":
+        "Sứ mệnh của chúng tôi",
+    "about.missionP1":
+        "Game9K chọn lọc những game web hay nhất để bạn chơi ngay trên điện thoại hay máy tính, không cài đặt và không cần tài khoản.",
+    "about.missionP2":
+        "Mỗi lượt chơi đều được tính: kỷ lục, chuỗi ngày và kỹ năng của bạn lớn dần qua mọi game, và một đường link là đủ để rủ bạn bè vào cùng.",
+    "about.communityTitle":
+        "Do cộng đồng xây dựng",
+    "about.communityP1":
+        "Nhưng Game9K không chỉ là công cụ cá nhân; đây là nền tảng do người chơi xây dựng, vì người chơi.",
+    "about.communityP2":
+        "Dù bạn muốn khám phá tựa game mới, phân loại bộ sưu tập hiện có hay chia sẻ danh sách game với bạn bè, Game9K đều đáp ứng được. Mục tiêu của chúng tôi là gắn kết game thủ, tạo nên không gian để bạn chia sẻ trải nghiệm và tìm ra trải nghiệm mới.",
+    "about.offerTitle":
+        "Chúng tôi mang lại gì",
+    "about.offer1Title":
+        "Quản lý game",
+    "about.offer1Text":
+        "Sắp xếp bộ sưu tập game với trạng thái tuỳ chỉnh, theo dõi tiến độ và phân loại cá nhân hoá.",
+    "about.offer2Title":
+        "Khám phá",
+    "about.offer2Text":
+        "Khám phá hàng nghìn game với bộ lọc tìm kiếm nâng cao, tựa game xu hướng và gợi ý cá nhân hoá.",
+    "about.offer3Title":
+        "Cộng đồng",
+    "about.offer3Text":
+        "Kết nối với game thủ khác, chia sẻ hành trình chơi game và khám phá tựa game mới qua các tính năng cộng đồng.",
+    "about.offer4Title":
+        "Đa nền tảng",
+    "about.offer4Text":
+        "Truy cập thư viện game từ bất cứ đâu nhờ thiết kế responsive hoạt động trên mọi thiết bị.",
+    "about.futureTitle":
+        "Hướng tới tương lai",
+    "about.futureP1":
+        "Giai đoạn tiếp theo, Game9K mở cổng cho studio game Việt Nam: nộp game, xem số liệu thật và nhận phần lớn doanh thu.",
+    "about.futureP2":
+        "Bạn có thể xem toàn bộ kế hoạch trên trang Lộ trình. Chúc bạn chơi vui!",
+    "about.contactTitle":
+        "Liên hệ",
+    "about.contactText":
+        "Bạn có góp ý, phản hồi hay chỉ muốn chào một câu? Chúng tôi rất mong nhận được tin từ bạn!",
+    "about.contactButton":
+        "Liên hệ với chúng tôi",
+    "nav.profile":
+        "Hồ sơ",
+    "nav.settings":
+        "Cài đặt",
+    "nav.adminPanel":
+        "Bảng quản trị",
+    "nav.logout":
+        "Đăng xuất",
+    "settings.steamAccount":
+        "Tài khoản Steam",
+    "settings.steamLinked":
+        "Liên kết Steam thành công.",
+    "settings.steamNotLinkedText":
+        "Liên kết tài khoản Steam để đăng nhập bằng Steam và dùng các tính năng dựa trên Steam.",
+    "settings.steamLink":
+        "Liên kết Steam",
+    "settings.steamUnlink":
+        "Bỏ liên kết Steam",
+    "settings.steamUnlinked":
+        "Đã bỏ liên kết Steam.",
+    "settings.steamLinkFailed":
+        "Không thể liên kết tài khoản Steam.",
+    "settings.steamLinkError":
+        "Lỗi không mong muốn khi liên kết Steam.",
+    "settings.steamUnlinkFailed":
+        "Không thể bỏ liên kết Steam.",
+    "settings.steamUnlinkError":
+        "Lỗi không mong muốn khi bỏ liên kết Steam.",
+    "settings.steamAlreadyLinked":
+        "Tài khoản Steam này đã được liên kết với tài khoản khác.",
+    "gameinfo.ratings":
+        "Điểm đánh giá",
+    "gameinfo.igdbCommunity":
+        "Cộng đồng IGDB",
+    "gameinfo.igdbCritics":
+        "Chuyên gia IGDB",
+    "gameinfo.igdbRating":
+        "Điểm IGDB",
+    "gameinfo.userReviews":
+        "Đánh giá của người chơi",
+    "gameinfo.gameDetails":
+        "Thông tin game",
+    "gameinfo.genres":
+        "Thể loại",
+    "gameinfo.themes":
+        "Chủ đề",
+    "gameinfo.perspective":
+        "Góc nhìn",
+    "gameinfo.gameModes":
+        "Chế độ chơi",
+    "gameinfo.releaseDate":
+        "Ngày phát hành",
+    "gameinfo.platforms":
+        "Nền tảng",
+    "gameinfo.languageSupport":
+        "Ngôn ngữ hỗ trợ",
+    "gameinfo.filterLanguages":
+        "Lọc ngôn ngữ...",
+    "gameinfo.noLanguages":
+        "Không tìm thấy ngôn ngữ nào.",
+    "gameinfo.involvedCompanies":
+        "Các công ty tham gia",
+    "gameinfo.developer":
+        "Phát triển",
+    "gameinfo.porting":
+        "Chuyển hệ",
+    "gameinfo.publisher":
+        "Phát hành",
+    "gameinfo.supporting":
+        "Hỗ trợ",
+    "gameinfo.shareThisGame":
+        "Chia sẻ game này",
+    "gamepage.summary":
+        "Tóm tắt",
+    "gamepage.story":
+        "Cốt truyện",
+    "gamepage.bestDeals":
+        "Ưu đãi tốt nhất",
+    "gamepage.viewAllDeals":
+        "Xem tất cả {count} ưu đãi",
+    "gamepage.expandedGames":
+        "Game mở rộng",
+    "gamepage.expansions":
+        "Bản mở rộng",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Gói bundle",
+    "gamepage.remakes":
+        "Bản làm lại",
+    "gamepage.remasters":
+        "Bản remaster",
+    "gamepage.parentGame":
+        "Game gốc",
+    "gamepage.standaloneExpansions":
+        "Bản mở rộng độc lập",
+    "gamepage.forks":
+        "Bản phái sinh",
+    "gamepage.similarGames":
+        "Game tương tự",
+    "reviews.title":
+        "Đánh giá",
+    "reviews.count":
+        "{count} đánh giá cho game này",
+    "reviews.write":
+        "Viết đánh giá",
+    "reviews.loginToWrite":
+        "Đăng nhập để viết đánh giá",
+    "reviews.emptyTitle":
+        "Hãy là người đầu tiên đánh giá!",
+    "reviews.emptyText":
+        "Chia sẻ cảm nhận của bạn và giúp người chơi khác khám phá game này.",
+    "reviews.loadingTitle":
+        "Đang tải đánh giá",
+    "reviews.loadingText":
+        "Đang lấy các đánh giá mới nhất...",
+    "reviews.errorTitle":
+        "Không tải được đánh giá",
+    "reviews.tryAgain":
+        "Thử lại",
+    "reviews.noneTitle":
+        "Chưa có đánh giá nào",
+    "reviews.noneText":
+        "{username} chưa viết đánh giá nào.",
+    "reviews.updating":
+        "Đang cập nhật...",
+    "reviews.sortDate":
+        "Ngày",
+    "reviews.sortRating":
+        "Điểm",
+    "reviews.pageOf":
+        "Trang {page} / {total}",
+    "reviews.previous":
+        "Trước",
+    "reviews.next":
+        "Tiếp",
+    "reviews.edited":
+        "đã chỉnh sửa",
+    "reviews.noText":
+        "Không có nội dung đánh giá",
+    "review.edit":
+        "Sửa",
+    "review.delete":
+        "Xoá",
+    "review.deleteAsAdmin":
+        "Xoá với quyền quản trị",
+    "review.report":
+        "Báo cáo",
+    "review.ban":
+        "Cấm",
+    "review.deleteTitle":
+        "Xoá đánh giá",
+    "review.cannotUndo":
+        "Hành động này không thể hoàn tác",
+    "review.deleteConfirm":
+        "Bạn có chắc muốn xoá đánh giá này? Hành động này là vĩnh viễn và không thể hoàn tác.",
+    "review.deleteConfirmAdmin":
+        "Bạn có chắc muốn xoá đánh giá này với quyền quản trị? Hành động này là vĩnh viễn và không thể hoàn tác.",
+    "review.showLess":
+        "Thu gọn",
+    "review.showMore":
+        "Xem thêm",
+    "review.reportTitle":
+        "Báo cáo đánh giá",
+    "review.reportSubtitle":
+        "Cho chúng tôi biết vì sao đánh giá này không phù hợp hoặc mang tính xúc phạm.",
+    "review.reportReason":
+        "Lý do",
+    "review.reportPlaceholder":
+        "Mô tả vấn đề (ví dụ: quấy rối, ngôn từ thù địch, spam...)",
+    "review.reportSubmitted":
+        "Đã gửi báo cáo. Cảm ơn bạn đã giúp cộng đồng an toàn hơn.",
+    "review.reportSubmit":
+        "Gửi báo cáo",
+    "review.reporting":
+        "Đang gửi...",
+    "review.banTitle":
+        "Cấm người dùng",
+    "review.banPermanent":
+        "Hành động này là vĩnh viễn",
+    "review.banConfirm":
+        "Bạn có chắc muốn cấm người dùng {name}? Hành động này sẽ chặn người dùng truy cập mọi chức năng của trang.",
+    "review.banReasonLabel":
+        "Lý do cấm:",
+    "review.banReasonPlaceholder":
+        "Nhập lý do cấm...",
+    "review.banning":
+        "Đang cấm...",
+    "review.banAction":
+        "Cấm người dùng",
+    "review.banFailed":
+        "Không thể cấm người dùng",
+    "review.counter":
+        "{count}/500 ký tự",
+    "reviewform.editTitle":
+        "Sửa đánh giá",
+    "reviewform.writeTitle":
+        "Viết đánh giá",
+    "reviewform.editSubtitle":
+        "Cập nhật cảm nhận của bạn về game này",
+    "reviewform.writeSubtitle":
+        "Chia sẻ cảm nhận của bạn về game này",
+    "reviewform.ratingLabel":
+        "Điểm *",
+    "reviewform.opinionLabel":
+        "Cảm nhận (không bắt buộc)",
+    "reviewform.opinionPlaceholder":
+        "Chia sẻ cảm nhận của bạn về game này... (tối đa 2000 ký tự)",
+    "reviewform.opinionHelp":
+        "Mô tả điều bạn thích hoặc không thích: cơ chế chơi, đồ hoạ, cốt truyện...",
+    "reviewform.publish":
+        "Đăng đánh giá",
+    "reviewform.update":
+        "Cập nhật đánh giá",
+    "reviewform.saving":
+        "Đang lưu...",
+    "reviewform.selectRating":
+        "Vui lòng chọn số điểm.",
+    "share.text":
+        "Xem {title} trên Game9K!",
+    "share.twitter":
+        "Chia sẻ lên Twitter",
+    "share.facebook":
+        "Chia sẻ lên Facebook",
+    "share.reddit":
+        "Chia sẻ lên Reddit",
+    "share.whatsapp":
+        "Chia sẻ lên WhatsApp",
+    "share.copy":
+        "Sao chép liên kết",
+    "share.copied":
+        "Đã sao chép liên kết",
+    "errors.gameNotFoundTitle":
+        "Ối! Không tìm thấy game",
+    "errors.gameNotFoundText":
+        "Xin lỗi, chúng tôi không tìm thấy game bạn đang tìm.",
+    "errors.userNotFoundTitle":
+        "Ối! Không tìm thấy người dùng",
+    "errors.userNotFoundText":
+        "Xin lỗi, chúng tôi không tìm thấy người dùng bạn đang tìm.",
+    "errors.privateProfileTitle":
+        "Hồ sơ riêng tư",
+    "errors.privateProfileText":
+        "Hồ sơ này ở chế độ riêng tư và không thể xem.",
+    "banned.title":
+        "Tài khoản bị tạm khoá",
+    "banned.text":
+        "Tài khoản của bạn đã bị tạm khoá do vi phạm điều khoản sử dụng. Bạn không thể truy cập bất kỳ chức năng nào của trang.",
+    "banned.contact":
+        "Nếu bạn cho rằng đây là sai sót, hãy liên hệ đội hỗ trợ.",
+    "banned.signOut":
+        "Đăng xuất",
+    "adminView.title":
+        "Chế độ quản trị: Đây là hồ sơ riêng tư",
+    "adminView.text":
+        "Với quyền quản trị viên, bạn có thể xem mọi hồ sơ bất kể cài đặt riêng tư.",
+    "legal.navTerms":
+        "Điều khoản dịch vụ",
+    "legal.navPrivacy":
+        "Chính sách bảo mật",
+    "cancel":
+        "Huỷ",
+    "review.close":
+        "Đóng",
+    "reviews.errorCreating":
+        "Lỗi khi tạo đánh giá",
+    "reviews.errorUpdating":
+        "Lỗi khi cập nhật đánh giá",
+    "reviews.errorDeleting":
+        "Lỗi khi xoá đánh giá",
+    "reviews.pageLabel":
+        "Trang",
+    "reviews.pageOfTail":
+        "/ {total}",
+    "modal.trackProgress":
+        "Theo dõi tiến độ của bạn",
+    "modal.trackSubtitle":
+        "Ghi lại hành trình chơi game của bạn!",
+    "modal.status":
+        "Trạng thái",
+    "modal.update":
+        "Cập nhật trạng thái",
+    "modal.updating":
+        "Đang cập nhật...",
+    "modal.updateSuccess":
+        "Cập nhật trạng thái game thành công",
+    "modal.updateFailed":
+        "Cập nhật trạng thái game thất bại. Vui lòng thử lại.",
+    "adm.pageTitle":
+        "Bảng quản trị",
+    "adm.pageSubtitle":
+        "Quản lý người dùng, đánh giá và cài đặt hệ thống",
+    "adm.tabUsers":
+        "Quản lý người dùng",
+    "adm.tabReviews":
+        "Quản lý đánh giá",
+    "adm.tabReports":
+        "Báo cáo",
+    "adm.tabStats":
+        "Thống kê hệ thống",
+    "adm.tabSecurity":
+        "Cài đặt bảo mật",
+    "adm.tabAudit":
+        "Nhật ký kiểm toán",
+    "adm.loading":
+        "Đang tải...",
+    "adm.searchUsers":
+        "Tìm người dùng...",
+    "adm.allRoles":
+        "Mọi vai trò",
+    "adm.roleUsers":
+        "Người dùng",
+    "adm.roleAdmins":
+        "Quản trị viên",
+    "adm.allStatus":
+        "Mọi trạng thái",
+    "adm.statusActive":
+        "Đang hoạt động",
+    "adm.statusBanned":
+        "Bị cấm",
+    "adm.usersFound":
+        "Tìm thấy {count} người dùng",
+    "adm.adminBadge":
+        "Quản trị",
+    "adm.bannedBadge":
+        "Bị cấm",
+    "adm.joined":
+        "Tham gia {when}",
+    "adm.reviewsCount":
+        "{count} đánh giá",
+    "adm.gamesCount":
+        "{count} game",
+    "adm.banUser":
+        "Cấm người dùng",
+    "adm.unbanUser":
+        "Bỏ cấm",
+    "adm.banTitle":
+        "Cấm người dùng",
+    "adm.banWillBan":
+        "Thao tác này sẽ cấm vĩnh viễn {name}",
+    "adm.banReasonLabel":
+        "Lý do cấm:",
+    "adm.banReasonPlaceholder":
+        "Nhập lý do cấm người dùng này...",
+    "adm.banning":
+        "Đang cấm...",
+    "adm.searchReviews":
+        "Tìm đánh giá...",
+    "adm.allRatings":
+        "Mọi mức điểm",
+    "adm.stars":
+        "{count} sao",
+    "adm.allReviews":
+        "Mọi đánh giá",
+    "adm.edited":
+        "Đã chỉnh sửa",
+    "adm.original":
+        "Nguyên bản",
+    "adm.reviewsFound":
+        "Tìm thấy {count} đánh giá",
+    "adm.reviewForGame":
+        "Đánh giá cho game ID:",
+    "adm.deleteReview":
+        "Xoá đánh giá",
+    "adm.reports":
+        "Báo cáo",
+    "adm.filterAll":
+        "Tất cả",
+    "adm.filterPending":
+        "Chờ xử lý",
+    "adm.filterResolved":
+        "Đã xử lý",
+    "adm.filterDismissed":
+        "Đã bỏ qua",
+    "adm.colReporter":
+        "Người báo cáo",
+    "adm.colTarget":
+        "Đối tượng",
+    "adm.colReportedUser":
+        "Người bị báo cáo",
+    "adm.colReason":
+        "Lý do",
+    "adm.colStatus":
+        "Trạng thái",
+    "adm.colCreated":
+        "Thời điểm",
+    "adm.colNotes":
+        "Ghi chú",
+    "adm.colActions":
+        "Thao tác",
+    "adm.noReports":
+        "Không có báo cáo nào",
+    "adm.openTarget":
+        "Mở đối tượng ↗",
+    "adm.viewNotes":
+        "Xem ghi chú",
+    "adm.resolve":
+        "Xử lý",
+    "adm.dismiss":
+        "Bỏ qua",
+    "adm.total":
+        "Tổng: {count}",
+    "adm.prev":
+        "Trước",
+    "adm.next":
+        "Tiếp",
+    "adm.pageOf":
+        "Trang {page} / {total}",
+    "adm.resolveReport":
+        "Xử lý báo cáo",
+    "adm.dismissReport":
+        "Bỏ qua báo cáo",
+    "adm.addNotes":
+        "Thêm ghi chú (không bắt buộc) để ghi lại quyết định của bạn.",
+    "adm.resolutionNotes":
+        "Ghi chú xử lý",
+    "adm.resolutionPlaceholder":
+        "Mô tả hành động đã thực hiện hoặc bổ sung bối cảnh (không bắt buộc)",
+    "adm.charsCounter":
+        "{count}/1000 ký tự",
+    "adm.saving":
+        "Đang lưu...",
+    "adm.notesTitle":
+        "Ghi chú xử lý",
+    "adm.notesSubtitle":
+        "Do người kiểm duyệt cung cấp khi xử lý/bỏ qua.",
+    "adm.close":
+        "Đóng",
+    "adm.reportResolved":
+        "Đã xử lý báo cáo",
+    "adm.reportDismissed":
+        "Đã bỏ qua báo cáo",
+    "adm.reportUpdateFailed":
+        "Cập nhật báo cáo thất bại",
+    "adm.statsTitle":
+        "Thống kê hệ thống",
+    "adm.statsSubtitle":
+        "Tổng quan về hoạt động của nền tảng và mức độ tương tác",
+    "adm.statsFailed":
+        "Không tải được thống kê",
+    "adm.totalUsers":
+        "Tổng người dùng",
+    "adm.registeredUsers":
+        "Người dùng đã đăng ký",
+    "adm.activeUsers":
+        "Người dùng đang hoạt động",
+    "adm.nonBanned":
+        "Người dùng không bị cấm",
+    "adm.bannedUsers":
+        "Người dùng bị cấm",
+    "adm.suspendedAccounts":
+        "Tài khoản bị tạm khoá",
+    "adm.totalReviews":
+        "Tổng đánh giá",
+    "adm.allReviewsLabel":
+        "Toàn bộ đánh giá",
+    "adm.gamesTracked":
+        "Game được theo dõi",
+    "adm.gamesWithStatus":
+        "Game có trạng thái",
+    "adm.averageRating":
+        "Điểm trung bình",
+    "adm.overallRating":
+        "Điểm tổng thể",
+    "adm.reviewsThisMonth":
+        "Đánh giá tháng này",
+    "adm.newReviews":
+        "Đánh giá mới",
+    "adm.newUsersThisMonth":
+        "Người dùng mới tháng này",
+    "adm.recentRegistrations":
+        "Đăng ký gần đây",
+    "adm.userActivity":
+        "Hoạt động người dùng",
+    "adm.activeVsBanned":
+        "Đang hoạt động so với bị cấm",
+    "adm.percentActive":
+        "{value}% đang hoạt động",
+    "adm.reviewActivity":
+        "Hoạt động đánh giá",
+    "adm.reviewsPerUser":
+        "Đánh giá mỗi người dùng",
+    "adm.avgSuffix":
+        "trung bình",
+    "adm.monthlyGrowth":
+        "Tăng trưởng theo tháng",
+    "adm.reviewsAdded":
+        "+{count} đánh giá",
+    "adm.securityTitle":
+        "Cài đặt bảo mật",
+    "adm.securitySubtitle":
+        "Theo dõi và quản lý các tính năng bảo mật, kiểm thử cơ chế bảo vệ",
+    "adm.activeFeatures":
+        "Tính năng bảo mật đang bật",
+    "adm.securityTests":
+        "Kiểm thử bảo mật",
+    "adm.expected":
+        "Mong đợi:",
+    "adm.runTest":
+        "Chạy kiểm thử",
+    "adm.testing":
+        "Đang kiểm thử...",
+    "adm.recommendations":
+        "Khuyến nghị bảo mật",
+    "adm.f1Title":
+        "Chống XSS",
+    "adm.f1Desc":
+        "Làm sạch mọi nội dung do người dùng tạo bằng DOMPurify",
+    "adm.f2Title":
+        "Kiểm tra dữ liệu đầu vào",
+    "adm.f2Desc":
+        "Xác thực phía máy chủ bằng schema Zod",
+    "adm.f3Title":
+        "Kiểm soát truy cập theo vai trò",
+    "adm.f3Desc":
+        "Hành động chỉ dành cho admin, có xác minh phía máy chủ",
+    "adm.f4Title":
+        "Hệ thống cấm người dùng",
+    "adm.f4Desc":
+        "Tạm khoá tài khoản hoàn toàn kèm dọn dẹp dữ liệu",
+    "adm.f5Title":
+        "Làm sạch nội dung",
+    "adm.f5Desc":
+        "Tự động loại bỏ HTML/JavaScript nguy hiểm",
+    "adm.f6Title":
+        "Quản lý phiên",
+    "adm.f6Desc":
+        "Xác thực an toàn với NextAuth.js",
+    "adm.featureStatus":
+        "Đang bật",
+    "adm.t1Name":
+        "Chèn script XSS",
+    "adm.t1Desc":
+        "Kiểm tra chèn thẻ <script>",
+    "adm.t1Expected":
+        "Bị chặn và làm sạch",
+    "adm.t2Name":
+        "Giao thức JavaScript",
+    "adm.t2Desc":
+        "Kiểm tra giao thức javascript: trong liên kết",
+    "adm.t2Expected":
+        "Giao thức bị loại bỏ",
+    "adm.t3Name":
+        "Trình xử lý sự kiện",
+    "adm.t3Desc":
+        "Kiểm tra thuộc tính onclick, onerror",
+    "adm.t3Expected":
+        "Trình xử lý sự kiện bị loại bỏ",
+    "adm.t4Name":
+        "Chèn iframe",
+    "adm.t4Desc":
+        "Kiểm tra chèn thẻ iframe",
+    "adm.t4Expected":
+        "Thẻ iframe bị loại bỏ",
+    "adm.testPassed":
+        "Kiểm thử đạt! Nội dung sau khi làm sạch: {content}",
+    "adm.testFailed":
+        "Kiểm thử thất bại: {error}",
+    "adm.testError":
+        "Lỗi khi chạy kiểm thử bảo mật",
+    "adm.r1Title":
+        "Kiểm toán bảo mật định kỳ",
+    "adm.r1Desc":
+        "Thực hiện rà soát bảo mật và kiểm thử xâm nhập định kỳ",
+    "adm.r2Title":
+        "Theo dõi hoạt động người dùng",
+    "adm.r2Desc":
+        "Phát hiện mẫu hành vi đáng ngờ và bất thường",
+    "adm.r3Title":
+        "Cập nhật phụ thuộc",
+    "adm.r3Desc":
+        "Thường xuyên cập nhật toàn bộ gói và thư viện phụ thuộc",
+    "adm.r4Title":
+        "Chiến lược sao lưu",
+    "adm.r4Desc":
+        "Triển khai sao lưu cơ sở dữ liệu định kỳ và kế hoạch phục hồi sau thảm hoạ",
+    "adm.auditTitle":
+        "Nhật ký kiểm toán",
+    "adm.auditSubtitle":
+        "Xem mọi hành động của admin phục vụ bảo mật và tuân thủ",
+    "adm.filterByAction":
+        "Lọc theo hành động...",
+    "adm.filterByAdminId":
+        "Lọc theo admin ID (định dạng UUID)...",
+    "adm.invalidUuid":
+        "Định dạng UUID không hợp lệ. Ví dụ: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Mọi loại",
+    "adm.typeUser":
+        "Người dùng",
+    "adm.typeReview":
+        "Đánh giá",
+    "adm.typeSystem":
+        "Hệ thống",
+    "adm.logsFound":
+        "Tìm thấy {count} bản ghi • Trang {page} / {total}",
+    "adm.labelAdmin":
+        "Admin:",
+    "adm.labelTarget":
+        "Đối tượng:",
+    "adm.labelDetails":
+        "Chi tiết:",
+    "adm.reportLoadFailed":
+        "Không tải được danh sách báo cáo",
+    "adm.banError":
+        "Lỗi khi cấm người dùng",
+    "adm.unbanError":
+        "Lỗi khi bỏ cấm người dùng",
+    "adm.deleteReviewError":
+        "Lỗi khi xoá đánh giá",
+    "adm.actionUserBanned":
+        "Đã cấm người dùng",
+    "adm.actionUserUnbanned":
+        "Đã bỏ cấm người dùng",
+    "adm.actionReviewDeleted":
+        "Đã xoá đánh giá",
+    "adm.actionAdminLogin":
+        "Đăng nhập quản trị",
+    "adm.typeGame":
+        "Game",
+    "adm.previous":
+        "Trước",
+    "a11y.homeLink":
+        "Về trang chủ",
+    "a11y.profilePicture":
+        "Ảnh đại diện",
+    "a11y.userProfileImage":
+        "{name} — ảnh hồ sơ",
+    "a11y.gameScreenshot":
+        "Ảnh chụp màn hình game",
+    "a11y.screenshotIndex":
+        "Ảnh chụp màn hình {index}",
+    "a11y.prevScreenshots":
+        "Ảnh chụp trước",
+    "a11y.nextScreenshots":
+        "Ảnh chụp tiếp theo",
+    "rating.clickToViewReviews":
+        "Nhấn để xem đánh giá",
+    "rating.reviewCount":
+        "({count} đánh giá)",
+    "rating.excellent":
+        "Xuất sắc",
+    "rating.veryGood":
+        "Rất tốt",
+    "rating.good":
+        "Tốt",
+    "rating.regular":
+        "Tạm được",
+    "rating.bad":
+        "Kém",
+    "search.loading":
+        "Đang tải...",
+    "search.minChars":
+        "Vui lòng nhập ít nhất 3 ký tự để tìm kiếm.",
+    "search.viewMore":
+        "Xem thêm kết quả...",
+    "search.shortcut":
+        "Phím tắt: {key} + K",
+    "search.arcadeTitle":
+        "Game chơi ngay",
+    "search.arcadeCount":
+        "{count} game chơi ngay",
+    "search.arcadeHeading":
+        "Game chơi ngay ({count})",
+    "search.plan.heading":
+        "Lộ trình Chơi Cá nhân hóa",
+    "search.plan.forTerm":
+        "Dành cho: {term}",
+    "search.plan.stage1":
+        "Chặng 1 — Khởi động & Chạm Cảm hứng",
+    "search.plan.stage1Desc":
+        "5 phút · độ khó nhẹ, màn đầu dễ thắng để tự tin ngay",
+    "search.plan.stage2":
+        "Chặng 2 — Rèn luyện Cốt lõi",
+    "search.plan.stage2Desc":
+        "10 phút · game lồng đúng kỹ năng bạn cần rèn",
+    "search.plan.stage3":
+        "Chặng 3 — Thực hành & Gắn kết",
+    "search.plan.stage3Desc":
+        "5 phút · nhiệm vụ nhẹ nhàng, khép lại bằng Thẻ Highlight để chia sẻ",
+    "search.plan.stageMinutes":
+        "{minutes} phút",
+    "search.plan.start":
+        "Bắt đầu Chặng 1 ngay",
+    "search.plan.share":
+        "Chia sẻ lộ trình",
+    "search.plan.copied":
+        "Đã sao chép đường dẫn!",
+    "search.plan.familyTipTitle":
+        "Ngẫm lại:",
+    "search.plan.familyTip":
+        "Hôm nay thử thách nào trong game khiến bạn phải kiên nhẫn nhất?",
+    "search.plan.empty":
+        "Chưa đủ dữ liệu để dựng lộ trình — thử mô tả mục tiêu cụ thể hơn nhé.",
+    "search.plan.badge":
+        "Tạo Game Plan từ mô tả này →",
+    "search.plan.verseCard":
+        "Thẻ Ánh Sáng · {ref}",
+    "search.plan.pick1":
+        "Vào chơi tức thì, màn đầu gần như luôn thắng",
+    "search.plan.pick2":
+        "Khớp đúng kỹ năng trong mô tả của bạn",
+    "search.plan.pick3":
+        "Ấm áp, sáng tạo — khép lại phiên chơi nhẹ nhàng",
+    "search.plan.privacy":
+        "Gợi ý chạy ngay trên thiết bị của bạn — không có dữ liệu nào rời khỏi điện thoại.",
+    "search.plan.progressChip":
+        "{done}/{total} chặng",
+    "search.plan.continueStage":
+        "Tiếp Chặng {n}",
+    "search.plan.completeTitle":
+        "🎉 Hoàn thành lộ trình!",
+    "search.plan.completeSub":
+        "{minutes} phút vui vẻ — đã đi hết 3 chặng.",
+    "search.plan.actionTitle":
+        "Sống ngoài đời thực:",
+    "search.plan.sendParents":
+        "Gửi cho bạn bè",
+    "search.plan.backToPlan":
+        "Về lộ trình",
+    "search.plan.sharedLabel":
+        "Một người bạn đã chia sẻ lộ trình này:",
+    "search.plan.retrySearch":
+        "Thử mô tả lại",
+    "play.planBar.stage":
+        "Chặng {n}/3",
+    "play.planBar.done":
+        "Đã chơi xong ✓",
+    "play.planBar.back":
+        "Quay lại lộ trình",
+    "nav.passport":
+        "Hộ chiếu",
+    "passport.title":
+        "Hộ chiếu Nhà Thám Hiểm",
+    "passport.subtitle":
+        "{plans} lộ trình đã đi trên thiết bị này",
+    "passport.badgesTitle":
+        "Huy hiệu",
+    "passport.shield":
+        "Khiên Nhịp Tuần — nghỉ ốm không mất gì",
+    "passport.xpNote":
+        "XP Loyalty — dùng để bình chọn game nhân văn tiếp theo trên Launchpad",
+    "passport.empty":
+        "Chưa có lộ trình nào trên thiết bị này — hãy thử tạo một Game Plan!",
+    "passport.cta":
+        "Tạo Game Plan",
+    "passport.open":
+        "Xem Hộ chiếu",
+    "passport.badge1Name":
+        "Khởi động viên",
+    "passport.badge1Desc":
+        "Hoàn thành lộ trình đầu tiên (3/3 chặng)",
+    "passport.badge2Name":
+        "Thần số học",
+    "passport.badge2Desc":
+        "5 lộ trình có trục Toán",
+    "passport.badge3Name":
+        "Bạn hiền",
+    "passport.badge3Desc":
+        "5 lộ trình có trục chia sẻ, hợp tác",
+    "passport.badge4Name":
+        "Người lắng nghe",
+    "passport.badge4Desc":
+        "3 lộ trình có trục lắng nghe (Lc 11,28)",
+    "passport.badge5Name":
+        "Người sáng tạo",
+    "passport.badge5Desc":
+        "3 lộ trình có trục sáng tạo (St 1,27)",
+    "passport.badge6Name":
+        "Truyền tin",
+    "passport.badge6Desc":
+        "Chia sẻ 10 lộ trình với bạn bè",
+    "nav.playground":
+        "Sân chơi",
+    "playground.title":
+        "Sân chơi Duyệt Game",
+    "playground.subtitle":
+        "Game9K Portal duyệt game theo 5 tiêu chí — chạy ngay trên thiết bị, dữ liệu từ catalogue.",
+    "playground.stepOf":
+        "Bước {current}/{total}",
+    "playground.criteriaTitle":
+        "Tiêu chí Portal",
+    "playground.c1":
+        "Hồ sơ đầy đủ — tên + mô tả",
+    "playground.c2":
+        "Có trục kỹ năng hoặc nhân đức",
+    "playground.c3":
+        "Ảnh an toàn (HTTPS)",
+    "playground.c4":
+        "Sẵn sàng sandbox (HTTPS)",
+    "playground.c5":
+        "Mô tả đủ chi tiết",
+    "playground.score":
+        "{passed}/5 tiêu chí đạt",
+    "playground.verdict":
+        "Đạt chuẩn Game9K Portal",
+    "playground.verdictFail":
+        "Chưa đạt chuẩn — cần xem lại",
+    "playground.next":
+        "Game tiếp theo",
+    "playground.play":
+        "Vào chơi",
+    "playground.note":
+        "Bộ tiêu chí chạy trên chính trang này — không gọi API nào lúc xem, không dữ liệu rời khỏi thiết bị.",
+    "pagination.prev":
+        "Trang trước",
+    "pagination.next":
+        "Trang sau",
+    "pagination.page":
+        "Trang {n}",
+    "search.igdbTitle":
+        "Game trên IGDB",
+    "game.unknownName":
+        "Không rõ tên",
+    "game.unknownCategory":
+        "Không rõ loại",
+    "game.unknownGenre":
+        "Không rõ thể loại",
+    "game.unknownPlatforms":
+        "Không rõ nền tảng",
+    "game.unknownReleaseDate":
+        "Không rõ ngày phát hành",
+    "game.releasedOn":
+        "Phát hành: {date}",
+    "game.releasedYear":
+        "Phát hành {year}",
+    "signIn.steam":
+        "Đăng nhập bằng Steam",
+    "auth.errorTitle":
+        "Rất tiếc, đã có lỗi xảy ra.",
+    "auth.errorBackPrefix":
+        "Để thử đăng nhập lại, ",
+    "auth.successTitle":
+        "Đăng nhập thành công!",
+    "auth.successBackPrefix":
+        "Kỷ lục và chuỗi ngày của bạn giờ đã được giữ trên mọi máy. Để về trang chủ, ",
+    "auth.clickHere":
+        "nhấn vào đây",
+    "modal.selectStatus":
+        "Vui lòng chọn một trạng thái",
+    "error.profileLoad":
+        "Đã xảy ra lỗi khi tải hồ sơ. Vui lòng thử lại sau.",
+    "review.you":
+        "Bạn",
+    "review.adminView":
+        "Xem với quyền quản trị",
+    "review.anonymousUser":
+        "Người dùng ẩn danh",
+    "review.unknownUser":
+        "Người dùng",
+    "review.reportSubmitFailed":
+        "Không thể gửi báo cáo",
+    "review.reportSubmitError":
+        "Lỗi khi gửi báo cáo",
+    "review.reportSubmitSuccess":
+        "Đã gửi báo cáo. Cảm ơn bạn đã giúp cộng đồng an toàn hơn.",
+    "settings.usernameRequired":
+        "Vui lòng nhập tên người dùng",
+    "settings.usernameTooShort":
+        "Tên người dùng phải có ít nhất 3 ký tự",
+    "settings.usernameTooLong":
+        "Tên người dùng phải dưới 255 ký tự",
+    "settings.usernameCharset":
+        "Tên người dùng chỉ được chứa chữ cái, số, dấu gạch dưới (_) và dấu gạch ngang (-). Không được có dấu cách.",
+    "settings.usernameStart":
+        "Tên người dùng phải bắt đầu bằng chữ cái hoặc số",
+    "settings.usernameEnd":
+        "Tên người dùng phải kết thúc bằng chữ cái hoặc số",
+    "a11y.gameCover":
+        "{name} — ảnh bìa",
+    "a11y.storeLogo":
+        "Logo {name}",
+    "err.reviewExists":
+        "Bạn đã đánh giá game này rồi",
+    "err.reviewNotFound":
+        "Không tìm thấy đánh giá",
+    "err.reviewInvalid":
+        "Nội dung đánh giá không hợp lệ",
+    "err.reviewTooLong":
+        "Nội dung đánh giá không được vượt quá 2000 ký tự",
+    "err.reviewDangerous":
+        "Nội dung đánh giá chứa mã có thể gây hại",
+    "err.reviewRewritten":
+        "Nội dung đánh giá bị thay đổi quá nhiều khi làm sạch",
+    "err.reportDuplicate":
+        "Bạn đã báo cáo nội dung này rồi",
+    "err.reportTargetMissing":
+        "Không tìm thấy nội dung được báo cáo",
+    "err.banAdmin":
+        "Không thể tạm khoá tài khoản quản trị viên",
+    "err.banAlready":
+        "Tài khoản này đã bị tạm khoá",
+    "err.unbanNotBanned":
+        "Tài khoản này không bị tạm khoá",
+    "err.userNotFound":
+        "Không tìm thấy người dùng",
+    "err.usernameTaken":
+        "Tên người dùng đã được sử dụng",
+    "err.unauthorized":
+        "Bạn cần đăng nhập để thực hiện thao tác này",
+    "err.forbidden":
+        "Bạn không có quyền thực hiện thao tác này",
+    "err.generic":
+        "Đã xảy ra lỗi. Vui lòng thử lại sau.",
+    "err.validation":
+        "Dữ liệu gửi lên không hợp lệ",
+    "err.jsonBody":
+        "Không đọc được dữ liệu gửi lên",
+    "err.reviewsLoadFailed":
+        "Không tải được đánh giá. Vui lòng thử lại sau.",
+    "meta.title":
+        "Game9K — To-do list game đáng chơi của bạn",
+    "meta.description":
+        "Game9K giúp bạn quản lý to-do list game đáng chơi: đánh dấu game chưa chơi, đang chơi, đã hoàn thành hoặc tạm dừng, sắp xếp thứ tự ưu tiên và so sánh giá trước khi mua.",
+    "meta.keywordBacklog":
+        "to-do list game đáng chơi",
+    "meta.keywordVideoGames":
+        "trò chơi điện tử",
+    "meta.keywordTracker":
+        "quản lý game",
+    "a11y.ogImage":
+        "Logo Game9K",
+    "confirm":
+        "Xác nhận",
+    "working":
+        "Đang xử lý…",
+    "a11y.profileMenu":
+        "Mở menu hồ sơ",
+    "play.title":
+        "Kho game chơi ngay",
+    "play.subtitle":
+        "{count} game trình duyệt miễn phí, không cần cài đặt. Đây là nguồn thứ hai — bạn vẫn thêm vào to-do list game đáng chơi và đánh giá như game IGDB.",
+    "play.nav":
+        "Chơi ngay",
+    "play.sourceArcade":
+        "Nguồn: Game9K — game nhúng, có lưu vào to-do list và đánh giá được",
+    "play.sourceIgdb":
+        "Nguồn: IGDB — game bạn theo dõi trong to-do list",
+    "play.searchPlaceholder":
+        "Tìm game chơi ngay...",
+    "play.noResults":
+        "Không tìm thấy game nào khớp.",
+    "play.play":
+        "Chơi",
+    "play.loading":
+        "Đang tải game…",
+    "play.lateText":
+        "Game tải lâu hơn bình thường. Bạn cứ chờ thêm một chút nhé.",
+    "play.backToCatalog":
+        "Quay lại danh mục",
+    "play.allGames":
+        "Tất cả",
+    "play.gameCount":
+        "{count} game",
+    "play.notFound":
+        "Không tìm thấy game này.",
+    "play.externalNote":
+        "Game chạy trên hạ tầng của nhà phát hành, không phải của Game9K.",
+    "play.category.puzzle":
+        "Giải đố",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Ghép 3",
+    "play.category.mahjong":
+        "Mạt chược",
+    "play.category.cards":
+        "Bài và trí nhớ",
+    "play.category.quiz":
+        "Đố vui",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Phiêu lưu",
+    "play.category.platform":
+        "Đi cảnh",
+    "play.category.shooter":
+        "Bắn súng",
+    "play.category.racing":
+        "Đua xe",
+    "play.category.sports":
+        "Thể thao",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Thời trang & trang điểm",
+    "play.showLess":
+        "Thu gọn",
+    "play.browseAll":
+        "Xem toàn bộ {count} game",
+    "play.scrollPrev":
+        "Cuộn sang trái",
+    "play.scrollNext":
+        "Cuộn sang phải",
+    "play.resultsFor":
+        "{count} kết quả cho “{term}”",
+    "play.chooseCategory":
+        "Chọn thể loại",
+    "play.chooseCategoryAll":
+        "Tất cả thể loại ({count} game)",
+    "play.categoryLabel":
+        "Thể loại",
+    "play.sourceLabel":
+        "Nguồn dữ liệu",
+    "play.recentTitle":
+        "Chơi gần đây trên trang này:",
+    "play.recentCount":
+        "Đã chơi {count} game",
+    "nav.gamification":
+        "Cấp độ & huy hiệu",
+    "gamif.title":
+        "Hành trình chơi game của bạn",
+    "gamif.subtitle":
+        "XP cho mỗi lượt chơi, game mới, kỷ lục và thử thách ngày. Chỉ so với chính bạn.",
+    "gamif.signInTitle":
+        "Đăng nhập để dùng Góc gia đình",
+    "gamif.signInText":
+        "XP, chuỗi ngày và huy hiệu ở trên đã lưu trên máy này. Đăng nhập để giữ khi đổi máy và để xem lịch sử XP.",
+    "gamif.hud.level":
+        "Cấp độ",
+    "gamif.hud.xp":
+        "XP tổng",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Chuỗi ngày",
+    "gamif.hud.hpNote":
+        "5 tim, mỗi 30 phút hồi 1 tim. HP là ngân sách nhẹ nhàng — hết tim bạn vẫn xem và sửa danh sách bình thường.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP để lên cấp tiếp theo",
+    "gamif.hud.streakDays":
+        "{count} ngày liên tiếp",
+    "gamif.rules.title":
+        "Cách kiếm XP",
+    "gamif.rules.note":
+        "Mọi điểm đều được cấp trên máy chủ, có khóa chống trùng — bấm nhiều lần không bao giờ cộng hai lần.",
+    "gamif.ledger.title":
+        "Hoạt động gần đây",
+    "gamif.ledger.empty":
+        "Chưa có hoạt động nào. Đặt một game sang “Đang chơi” để bắt đầu nhận XP.",
+    "gamif.family.title":
+        "Góc gia đình",
+    "gamif.family.subtitle":
+        "Bật để phụ huynh đồng hành cùng tiến độ — chỉ khi bạn chọn bật, và bạn luôn kiểm soát được.",
+    "gamif.family.hint13":
+        "Dành cho người từ 13 tuổi trở lên. Không có bảng xếp hạng công khai, không ghi lại phiên chơi chi tiết.",
+    "gamif.family.optIn":
+        "Bật góc gia đình",
+    "gamif.family.optedIn":
+        "Đang bật",
+    "gamif.family.optOut":
+        "Tắt và xoá dữ liệu gia đình",
+    "gamif.family.nickname":
+        "Biệt danh",
+    "gamif.family.nicknamePlaceholder":
+        "Tên hiển thị với gia đình (không cần tên thật)",
+    "gamif.family.inviteTitle":
+        "Tạo mã mời",
+    "gamif.family.invitePlayer":
+        "Tôi là người chơi",
+    "gamif.family.inviteParent":
+        "Tôi là phụ huynh",
+    "gamif.family.generate":
+        "Tạo mã",
+    "gamif.family.codeNote":
+        "Mã dùng một lần, hết hạn sau 24 giờ. Chỉ chia sẻ trực tiếp hoặc qua tin nhắn riêng — không đưa vào URL.",
+    "gamif.family.codeActiveUntil":
+        "Còn hiệu lực tới {time} — mã mới chỉ tạo sau khi mã này hết hạn hoặc đã dùng.",
+    "gamif.family.acceptTitle":
+        "Nhập mã mời",
+    "gamif.family.accept":
+        "Chấp nhận",
+    "gamif.family.linksTitle":
+        "Liên kết gia đình",
+    "gamif.family.linksEmpty":
+        "Chưa có liên kết nào.",
+    "gamif.family.asPlayer":
+        "Liên kết với phụ huynh",
+    "gamif.family.asParent":
+        "Người chơi bạn đồng hành",
+    "gamif.family.pause":
+        "Tạm dừng chia sẻ",
+    "gamif.family.resume":
+        "Tiếp tục chia sẻ",
+    "gamif.family.unlink":
+        "Hủy liên kết",
+    "gamif.family.paused":
+        "Đã tạm dừng chia sẻ",
+    "gamif.family.suggestionsTitle":
+        "Gợi ý dành cho bạn",
+    "gamif.family.suggestionsEmpty":
+        "Chưa có gợi ý nào.",
+    "gamif.family.dismiss":
+        "Bỏ qua",
+    "gamif.family.dismissedTitle":
+        "Game bạn đã bỏ qua",
+    "gamif.family.restore":
+        "Khôi phục",
+    "gamif.family.overviewTitle":
+        "Tổng quan của người chơi",
+    "gamif.family.overviewButton":
+        "Xem tổng quan",
+    "gamif.family.overviewEmpty":
+        "Chưa có dữ liệu tổng quan.",
+    "gamif.family.participation":
+        "Điểm tham gia",
+    "gamif.family.participationNote":
+        "Một điểm cho mỗi game mỗi ngày (UTC), tối đa 10 điểm/ngày. Đây là ghi nhận tham gia, không phải hoàn thành.",
+    "gamif.family.suggestTitle":
+        "Gợi ý một game",
+    "gamif.family.toneGentle":
+        "Nhẹ nhàng",
+    "gamif.family.toneDirect":
+        "Trực tiếp",
+    "gamif.family.suggestButton":
+        "Gửi gợi ý",
+    "gamif.family.suggested":
+        "Đã gửi gợi ý",
+    "gamif.loading":
+        "Đang tải…",
+    "gamif.event.GAME_STARTED":
+        "Bắt đầu chơi",
+    "gamif.event.GAME_COMPLETED":
+        "Hoàn thành game",
+    "gamif.event.REVIEW_CREATED":
+        "Viết đánh giá",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Chơi game tư duy",
+    "gamif.event.SESSION_ABANDONED":
+        "Bỏ dở phiên chơi",
+    "gamif.hud.hpDecayNote":
+        "Nghỉ trọn một ngày không hoạt động: −1 tim. Rời game tư duy sau hơn 2 phút mà không đổi trạng thái: −1 tim. Không bao giờ xuống dưới 0.",
+    "settings.gamificationTitle":
+        "XP/HP & góc gia đình",
+    "settings.gamificationHelp":
+        "Xem cấp độ, tim và bật/tắt góc gia đình cho phụ huynh.",
+    "settings.gamificationOpen":
+        "Mở",
+    "gamif.family.qrLabel":
+        "Mã QR mời gia đình",
+    "gamif.family.qrHint":
+        "Quét bằng camera: chưa đăng ký sẽ đăng ký thành viên kèm lời mời này; đã đăng ký thì mở sẵn mã để áp dụng kết nối gia đình ngay.",
+    "gamif.family.scanButton":
+        "Quét bằng camera",
+    "gamif.family.scanTitle":
+        "Quét mã QR mời",
+    "gamif.family.scanClose":
+        "Đóng",
+    "gamif.family.scanHint":
+        "Đưa mã QR vào giữa khung hình.",
+    "gamif.family.scanStarting":
+        "Đang mở camera…",
+    "gamif.family.scanNotInvite":
+        "Mã QR này không phải mã mời gia đình.",
+    "gamif.family.scanPermissionDenied":
+        "Bạn chưa cho phép dùng camera. Hãy bật quyền camera trong cài đặt trình duyệt rồi thử lại.",
+    "gamif.family.scanNoCamera":
+        "Không tìm thấy camera trên thiết bị này.",
+    "gamif.family.scanUnsupported":
+        "Trình duyệt này không hỗ trợ quét camera.",
+    "gamif.family.scanInsecure":
+        "Camera chỉ hoạt động trên kết nối an toàn (HTTPS).",
+    "gamif.family.scanError":
+        "Không mở được camera. Hãy thử lại.",
+    "gamif.family.refreshLinks":
+        "Làm mới",
+    "gamif.family.thinkingPlayed":
+        "Game tư duy đã chơi",
+    "gamif.family.listSummary":
+        "Tóm tắt danh sách",
+    "gamif.family.suggestionSummary":
+        "Gợi ý game",
+    "gamif.family.suggestionPendingCount":
+        "Đang chờ",
+    "gamif.family.suggestionPlayedCount":
+        "Đã chơi",
+    "gamif.family.suggestionDismissedCount":
+        "Đã bỏ qua",
+    "gamif.family.parentInviteHint":
+        "Bạn chưa cần bật góc gia đình để mời: phụ huynh không chia sẻ dữ liệu, chỉ người chơi mới cần bật trước khi nhận lời mời.",
+    "home.aboutLink":
+        "Tìm hiểu thêm về Game9K →",
+    "play.slowTitle":
+        "Tải chậm, thử game nhẹ hơn?",
+    "play.roundDoneAsk":
+        "Xong lượt?",
+    "result.title":
+        "Kết thúc lượt",
+    "result.score":
+        "Điểm lượt này",
+    "result.best":
+        "Kỷ lục cá nhân",
+    "result.newBest":
+        "Kỷ lục mới!",
+    "result.overBest":
+        "+{delta} so với kỷ lục cũ",
+    "result.firstBest":
+        "Kỷ lục đầu tiên của bạn ở game này",
+    "result.noScore":
+        "Game này chưa báo điểm. Lượt chơi vẫn được tính.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Chuỗi {days} ngày",
+    "result.playAgain":
+        "Chơi lại",
+    "result.challenge":
+        "Thách bạn",
+    "result.share":
+        "Chia sẻ",
+    "result.close":
+        "Đóng",
+    "result.offline":
+        "Đang ngoại tuyến · sẽ đồng bộ khi có mạng",
+    "result.linkCopied":
+        "Đã chép link",
+    "result.challengeText":
+        "Mình được {score} điểm ở {game} trên Game9K. Bạn vượt được không?",
+    "result.shareText":
+        "Chơi {game} ngay trên Game9K, không cần cài đặt.",
+    "save.text":
+        "Tiến trình của bạn đang lưu trên máy này. Đăng nhập để giữ kỷ lục và chuỗi ngày khi đổi máy.",
+    "save.signIn":
+        "Đăng nhập",
+    "save.later":
+        "Để sau",
+    "save.done":
+        "Đã lưu {count} lượt chơi vào tài khoản",
+    "save.doneNoRounds":
+        "Tiến trình trên máy này đã gắn vào tài khoản",
+    "gamif.event.ROUND_FINISHED":
+        "Xong một lượt chơi",
+    "gamif.event.NEW_GAME_TRIED":
+        "Thử một game mới",
+    "gamif.event.PERSONAL_BEST":
+        "Phá kỷ lục cá nhân",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Hoàn thành thử thách ngày",
+    "gamif.event.STREAK_MILESTONE":
+        "Mốc chuỗi ngày (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Bỏ phần thưởng trùng khi gộp tiến trình",
+    "gamif.rules.cap":
+        "tối đa {cap}/ngày",
+    "gamif.longestStreak":
+        "Dài nhất: {count} ngày",
+    "gamif.restDayNote":
+        "Mỗi tuần có 1 ngày nghỉ tự động không làm đứt chuỗi.",
+    "gamif.guestNote":
+        "Bạn đang chơi với tư cách khách: tiến trình lưu trên máy này.",
+    "badges.title":
+        "Huy hiệu",
+    "badges.next":
+        "Tiếp theo: {target}",
+    "badges.maxed":
+        "Đã đạt bậc cao nhất",
+    "badges.plans":
+        "Huy hiệu lộ trình luyện tập",
+    "badge.explorer.name":
+        "Người khám phá",
+    "badge.explorer.desc":
+        "Chơi {target} game khác nhau",
+    "badge.persistent.name":
+        "Bền bỉ",
+    "badge.persistent.desc":
+        "Giữ chuỗi {target} ngày",
+    "badge.recorder.name":
+        "Kỷ lục gia",
+    "badge.recorder.desc":
+        "Phá {target} kỷ lục cá nhân",
+    "badge.guide.name":
+        "Người dẫn đường",
+    "badge.guide.desc":
+        "{target} người bạn mời quay lại chơi vào ngày khác",
+    "daily.title":
+        "Thử thách hôm nay",
+    "daily.subtitle":
+        "Mỗi ngày một game, một mục tiêu nhỏ. Xong là +20 XP và giữ chuỗi ngày.",
+    "daily.goal.ROUNDS":
+        "Chơi {target} lượt {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Chơi {game} trong {target} phút",
+    "daily.goal.SCORE":
+        "Đạt {target} điểm ở {game}",
+    "daily.reward":
+        "+20 XP khi hoàn thành",
+    "daily.play":
+        "Chơi ngay",
+    "daily.done":
+        "Đã hoàn thành hôm nay",
+    "daily.progressRounds":
+        "{n}/{target} lượt",
+    "daily.progressMinutes":
+        "{n}/{target} phút",
+    "daily.progressScore":
+        "Điểm cao nhất hôm nay: {n}",
+    "daily.none":
+        "Hôm nay chưa có thử thách. Quay lại sau nhé.",
+    "daily.week":
+        "7 ngày gần đây",
+    "daily.syncNote":
+        "Tiến độ cập nhật vài giây sau mỗi lượt chơi.",
+    "daily.reminder":
+        "Hôm nay bạn chưa chơi. Một lượt là giữ được chuỗi {days} ngày.",
+    "daily.reminderStart":
+        "Thử thách hôm nay đang chờ bạn.",
+    "daily.dismiss":
+        "Ẩn",
+    "daily.open":
+        "Xem thử thách",
+    "nav.daily":
+        "Thử thách",
+    "skill.MEMORY":
+        "Trí nhớ",
+    "skill.LOGIC":
+        "Logic",
+    "skill.REFLEX":
+        "Phản xạ",
+    "skill.LANGUAGE":
+        "Ngôn ngữ",
+    "skill.MATH":
+        "Toán",
+    "skill.CREATIVITY":
+        "Sáng tạo",
+    "home.shelf.continue":
+        "Chơi tiếp",
+    "home.shelf.quick":
+        "Giải trí 5 phút",
+    "home.shelf.quickSub":
+        "Vào là chơi, mỗi lượt chỉ vài phút.",
+    "home.shelf.brain":
+        "Rèn trí nhớ và logic",
+    "home.shelf.brainSub":
+        "Giải đố, ghép hình, mạt chược, tính nhẩm.",
+    "home.shelf.friends":
+        "Chơi cùng bạn",
+    "home.shelf.friendsSub":
+        "Có điểm số để thách bạn bè vượt qua.",
+    "home.shelf.fresh":
+        "Mới lên kệ",
+    "home.shelf.freshSub":
+        "Đang chơi thử 30 ngày, bạn chấm giúp nhé.",
+    "home.categories":
+        "Theo thể loại",
+    "home.allGames":
+        "Xem toàn bộ kho game",
+    "home.awaited":
+        "Game đáng chờ",
+    "share.title":
+        "Chia sẻ",
+    "share.titleChallenge":
+        "Thách bạn bè",
+    "share.close":
+        "Đóng",
+    "share.copiedZalo":
+        "Đã sao chép link. Dán vào cuộc trò chuyện Zalo nhé.",
+    "share.copiedMessenger":
+        "Đã sao chép link. Dán vào Messenger nhé.",
+    "share.copiedTiktok":
+        "Đã sao chép link. Dán vào tin nhắn TikTok nhé.",
+    "share.failed":
+        "Chưa tạo được link. Thử lại nhé.",
+    "share.resultText":
+        "Mình vừa đạt {score} điểm ở {game} trên Game9K.",
+    "landing.opening":
+        "Đang mở {game}…",
+    "landing.openingHome":
+        "Đang mở Game9K…",
+    "landing.open":
+        "Mở ngay",
+    "landing.unknown":
+        "Link này không còn nữa, nhưng kho game vẫn chờ bạn.",
+    "landing.home":
+        "Về trang chủ",
+    "challenge.title":
+        "Thách đấu",
+    "challenge.friend":
+        "Bạn của bạn",
+    "challenge.headline":
+        "{name} đạt {score} điểm ở {game}. Bạn vượt được không?",
+    "challenge.lowerBetter":
+        "Ở game này, điểm càng thấp càng tốt.",
+    "challenge.accept":
+        "Nhận thách đấu",
+    "challenge.expired":
+        "Thách đấu này đã hết hạn.",
+    "challenge.playGame":
+        "Chơi game này",
+    "challenge.daysLeft":
+        "Còn {days} ngày",
+    "challenge.yourBest":
+        "Điểm tốt nhất của bạn: {score}",
+    "challenge.beaten":
+        "Bạn đã vượt qua {name}!",
+    "challenge.behind":
+        "Còn cách {n} điểm nữa.",
+    "challenge.rematch":
+        "Thách lại",
+    "challenge.own":
+        "Đây là thách đấu của bạn. Gửi link cho bạn bè nhé.",
+    "challenge.target":
+        "Điểm cần vượt: {score}",
+    "challenge.accepted":
+        "Đã nhận thách đấu. Mọi lượt chơi trong 7 ngày đều được tính.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Sao chép link",
+    "sheet.more":
+        "Khác…",
+    "sheet.copied":
+        "Đã sao chép link.",
+    "challenge.beatenAnon":
+        "Bạn đã vượt điểm thách đấu!",
+    "mych.title":
+        "Thách đấu của tôi",
+    "mych.sent":
+        "Bạn đã thách",
+    "mych.taken":
+        "Bạn đã nhận",
+    "mych.empty":
+        "Chưa có thách đấu nào. Chơi một game có điểm rồi bấm “Thách bạn”.",
+    "mych.stats":
+        "{n} người nhận · {b} người vượt",
+    "mych.guestNote":
+        "Bạn đang xem thách đấu của máy này. Đăng nhập để giữ lịch sử trên mọi máy.",
+    "mych.open":
+        "Mở",
+    "mych.expired":
+        "Hết hạn",
+    "mych.notPlayed":
+        "Chưa chơi",
+    "signIn.zalo":
+        "Đăng nhập bằng Zalo",
+    "signIn.tagline":
+        "Giữ kỷ lục và chuỗi ngày của bạn trên mọi máy",
+    "signIn.otherWays":
+        "Cách khác",
+    "signIn.guestNote":
+        "Tiến trình bạn đã chơi trên máy này sẽ được chuyển vào tài khoản.",
+    "time.warnGame":
+        "Còn {minutes} phút cho game này hôm nay",
+    "time.warnDay":
+        "Còn {minutes} phút cho hôm nay",
+    "time.ok":
+        "Đã hiểu",
+    "time.hitTitle":
+        "Hôm nay chơi vậy là đủ rồi",
+    "time.hitGame":
+        "Bạn đã chơi game này 60 phút hôm nay. Hẹn bạn ngày mai nhé!",
+    "time.hitDay":
+        "Bạn đã chơi đủ 180 phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
+    "time.ageTitle":
+        "Game này dành cho người trên 18 tuổi",
+    "time.ageBlocked":
+        "Hãy thử một game khác trên trang chủ nhé.",
+    "time.seeToday":
+        "Xem thời gian chơi",
+    "time.breakTitle":
+        "Nghỉ một chút nhé?",
+    "time.breakText":
+        "Bạn đã chơi liên tục 60 phút. Đứng dậy, uống nước, nhìn ra xa một lát rồi quay lại.",
+    "time.breakContinue":
+        "Chơi tiếp",
+    "time.title":
+        "Thời gian chơi",
+    "time.allDevices":
+        "Tính trên mọi máy bạn đăng nhập.",
+    "time.thisDevice":
+        "Tính trên máy này. Đăng nhập để gộp mọi máy.",
+    "time.today":
+        "Hôm nay",
+    "time.week":
+        "7 ngày qua",
+    "time.minutes":
+        "{n} phút",
+    "time.none":
+        "Hôm nay bạn chưa chơi game nào.",
+    "time.minorRule":
+        "Tài khoản dưới 18 tuổi: tối đa 60 phút mỗi game và 180 phút mỗi ngày (Nghị định 147).",
+    "age.title":
+        "Bạn sinh năm nào?",
+    "age.why":
+        "Game9K cần năm sinh để áp đúng quy định giờ chơi cho người dưới 18 tuổi. Chúng tôi không hỏi ngày, tháng và không hiển thị năm sinh cho ai.",
+    "age.yearLabel":
+        "Năm sinh",
+    "age.pick":
+        "Chọn năm",
+    "age.minorNote":
+        "Tài khoản của bạn sẽ có giới hạn 60 phút mỗi game và 180 phút mỗi ngày, hồ sơ được để riêng tư.",
+    "age.confirm":
+        "Xác nhận",
+    "age.changeRule":
+        "Bạn có thể sửa năm sinh 1 lần mỗi 30 ngày trong trang Thời gian chơi.",
+    "age.adminRule":
+        "Đổi sang trên 18 tuổi cần quản trị viên duyệt.",
+    "age.failed":
+        "Chưa lưu được. Vui lòng thử lại.",
+    "age.save":
+        "Lưu",
+    "age.saved":
+        "Đã lưu.",
+    "age.pendingAdmin":
+        "Đã gửi yêu cầu. Quản trị viên sẽ duyệt sớm.",
+    "age.pendingYear":
+        "Đang chờ duyệt: năm {year}.",
+    "age.tooSoon":
+        "Bạn vừa sửa gần đây. Có thể sửa lại từ ngày {date}.",
+    "friends.title":
+        "Nhóm bạn",
+    "friends.subtitle":
+        "Đua XP mỗi tuần với bạn bè và gia đình. Không nhắn tin, không ai thấy thời gian chơi của bạn.",
+    "friends.signInText":
+        "Đăng nhập để tạo hoặc vào nhóm bạn.",
+    "friends.members":
+        "{n} người",
+    "friends.paused":
+        "đang tạm dừng chia sẻ",
+    "friends.empty":
+        "Bạn chưa ở nhóm nào. Tạo một nhóm hoặc nhập mã mời của bạn bè.",
+    "friends.nickname":
+        "Biệt danh trong nhóm",
+    "friends.nicknameHint":
+        "Ví dụ: Bé Na, Anh Tuấn",
+    "friends.privacy":
+        "Nhóm chỉ thấy biệt danh, chuỗi ngày, XP tuần này và kỷ lục bạn ghim.",
+    "friends.joinTitle":
+        "Vào nhóm bằng mã mời",
+    "friends.code":
+        "Mã mời",
+    "friends.join":
+        "Vào nhóm",
+    "friends.previewLine":
+        "Nhóm “{name}” · {n} người",
+    "friends.createTitle":
+        "Tạo nhóm mới",
+    "friends.groupName":
+        "Tên nhóm",
+    "friends.groupNameHint":
+        "Ví dụ: Lớp 10A, Cả nhà",
+    "friends.create":
+        "Tạo nhóm",
+    "friends.err.tooMany":
+        "Mỗi người tham gia tối đa 5 nhóm. Hãy rời một nhóm trước.",
+    "friends.err.full":
+        "Nhóm đã đủ 50 người, không thể vào thêm.",
+    "friends.err.invite":
+        "Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.",
+    "friends.err.name":
+        "Hãy nhập tên và biệt danh.",
+    "friends.err.notMember":
+        "Bạn không ở trong nhóm này.",
+    "friends.err.slow":
+        "Chậm lại một chút rồi thử lại nhé.",
+    "friends.err.generic":
+        "Có lỗi xảy ra. Vui lòng thử lại.",
+    "friends.back":
+        "Nhóm bạn",
+    "friends.weekNote":
+        "Bảng tuần tính từ thứ Hai",
+    "friends.board":
+        "XP tuần này",
+    "friends.owner":
+        "chủ nhóm",
+    "friends.you":
+        "bạn",
+    "friends.pausedOther":
+        "Đang tạm dừng chia sẻ",
+    "friends.streak":
+        "🔥 {n} ngày",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Mời thêm người",
+    "friends.inviteRule":
+        "Mã dùng được 24 giờ, tối đa 49 lượt. Bạn có thể thu hồi bất cứ lúc nào.",
+    "friends.qrLabel":
+        "Quét để vào nhóm",
+    "friends.expires":
+        "Hết hạn {time}",
+    "friends.copyLink":
+        "Sao chép link mời",
+    "friends.newCode":
+        "Tạo mã mời",
+    "friends.inviteLine":
+        "Mã đang dùng: {used}/{max} lượt · hết hạn {time}",
+    "friends.revoke":
+        "Thu hồi",
+    "friends.mySettings":
+        "Cài đặt của bạn",
+    "friends.pauseLabel":
+        "Tạm dừng chia sẻ XP, chuỗi ngày và kỷ lục với nhóm này",
+    "friends.leave":
+        "Rời nhóm",
+    "friends.leaveAsk":
+        "Rời nhóm này?",
+    "friends.leaveOwner":
+        "Rời nhóm? Quyền chủ nhóm sẽ chuyển cho người vào sớm nhất.",
+    "friends.leaveLast":
+        "Bạn là người cuối cùng. Rời nhóm sẽ xoá nhóm. Tiếp tục?",
+    "nav.friends":
+        "Nhóm bạn",
+    "play.hiddenTitle":
+        "Game tạm ẩn",
+    "play.hiddenText":
+        "Game này đang được xem xét lại nên tạm thời không chơi được trên Game9K. Bạn thử một game khác nhé.",
+    "play.hiddenSuggest":
+        "Có thể bạn sẽ thích",
+    "games.sortBy":
+        "Sắp xếp",
+    "games.sortQ":
+        "Chất lượng",
+    "games.sortNew":
+        "Mới nhất",
+    "games.sortPopular":
+        "Nhiều người chơi tuần này",
+    "skills.title":
+        "Hồ sơ kỹ năng",
+    "skills.intro":
+        "Mỗi tuần, kỷ lục của bạn được so với mọi người chơi cùng game trong 28 ngày, trên thang 0–100. Không có điểm tổng.",
+    "skills.thisDevice":
+        "Hồ sơ của thiết bị này. Đăng nhập để giữ trên mọi máy.",
+    "skills.playMore":
+        "Chơi thêm để thấy",
+    "skills.latest":
+        "Tuần gần nhất",
+    "skills.week":
+        "Tuần {date}",
+    "skills.noScore":
+        "Chưa có điểm",
+    "skills.table":
+        "Xem dạng bảng",
+    "skills.weekCol":
+        "Tuần",
+    "skills.practiceTitle":
+        "Luyện {skill}",
+    "skills.practiceIntro":
+        "Đây là kỹ năng thấp nhất của bạn lúc này. Thử một lộ trình 3 chặng hoặc một game bạn chưa chơi:",
+    "skills.planCta":
+        "Lộ trình luyện {skill}",
+    "skills.empty":
+        "Chưa có điểm kỹ năng. Điểm được tính mỗi đêm, khi bạn chơi ít nhất 3 lượt các game có nhãn kỹ năng trong tuần.",
+    "skills.offline":
+        "Không tải được hồ sơ. Thử lại sau.",
+    "skills.chartLabel":
+        "{skill}: điểm 12 tuần",
+    "nav.skills":
+        "Kỹ năng",
+    "recap.title":
+        "Tổng kết",
+    "recap.weekTitle":
+        "Tuần {from} – {to}",
+    "recap.weekEmpty":
+        "Tuần trước bạn chưa chơi. Hẹn bạn tuần này!",
+    "recap.rounds":
+        "lượt chơi",
+    "recap.minutes":
+        "phút chơi",
+    "recap.days":
+        "ngày có chơi",
+    "recap.records":
+        "kỷ lục mới",
+    "recap.newGames":
+        "game mới thử",
+    "recap.streak":
+        "ngày chuỗi hiện tại",
+    "recap.topGame":
+        "Chơi nhiều nhất",
+    "recap.improved":
+        "Tiến bộ nhất: {skill} (+{n})",
+    "recap.yearTitle":
+        "Năm {year} của bạn",
+    "recap.yearOpen":
+        "Mở đến 15/2 — kịp khoe trong dịp Tết.",
+    "recap.gamesPlayed":
+        "game đã chơi",
+    "recap.longest":
+        "ngày chuỗi dài nhất",
+    "recap.topGames":
+        "Game chơi nhiều nhất",
+    "recap.topSkill":
+        "Kỹ năng nổi bật: {skill}",
+    "recap.cardAlt":
+        "Thẻ tổng kết năm {year}",
+    "recap.download":
+        "Tải ảnh",
+    "recap.share":
+        "Chia sẻ",
+    "recap.shareText":
+        "Năm {year} của mình trên Game9K: {rounds} lượt, {games} game. Còn bạn?",
+    "recap.publicNote":
+        "Ảnh chia sẻ không có thời gian chơi và điểm kỹ năng.",
+    "recap.signInToShare":
+        "Đăng nhập để chia sẻ tổng kết năm.",
+    "quality.trial":
+        "Đang thử",
+    "quality.badgeLabel":
+        "Điểm chất lượng {q}. Vì sao game này lên kệ",
+    "quality.trialLabel":
+        "Game đang chạy thử. Vì sao game này lên kệ",
+    "quality.sheetTitle":
+        "Vì sao game này lên kệ",
+    "quality.sheetIntro":
+        "Q (0–100) tính mỗi đêm từ cách mọi người chơi game này trong 28 ngày, so với cả kho.",
+    "quality.trialBody":
+        "Game này chưa đủ 200 lượt mở trong 28 ngày để có điểm Q. Trong thời gian chạy thử, game vẫn qua đủ các cổng pháp lý, an toàn và kỹ thuật như mọi game trên kệ.",
+    "quality.E":
+        "Sức hút",
+    "quality.D":
+        "Phát triển bản thân",
+    "quality.S":
+        "Xã hội & lan truyền",
+    "quality.T":
+        "Kỹ thuật",
+    "quality.P":
+        "Trau chuốt & vui",
+    "quality.M":
+        "Sức khỏe kinh tế",
+    "quality.E.hint":
+        "Thời gian và số lượt mỗi người, tỷ lệ quay lại hôm sau",
+    "quality.S.hint":
+        "Số lần chia sẻ trên 1.000 lượt mở, có thẻ kết quả",
+    "quality.P.hint":
+        "Điểm của hội đồng tuyển chọn",
+    "quality.neutral":
+        "Chưa đo: tạm tính giá trị trung tính",
+    "quality.weight":
+        "trọng số {w}%",
+    "quality.close":
+        "Đóng",
+    "reminder.label":
+        "Nhắc thử thách hằng ngày",
+    "reminder.help":
+        "Từ 19:00, nếu hôm nay bạn chưa chơi, một dòng nhắc nhỏ hiện trong app. Không email, không thông báo đẩy. Lưu trên thiết bị này.",
+    "reminder.off":
+        "Tắt nhắc",
+    "pin.add":
+        "Ghim kỷ lục",
+    "pin.remove":
+        "Bỏ ghim",
+    "pin.done":
+        "Đã ghim lên hồ sơ.",
+    "pin.limit":
+        "Đã ghim đủ 3 game. Bỏ ghim một game trước.",
+    "pin.noRecord":
+        "Chưa có kỷ lục đã đồng bộ cho game này. Thử lại sau giây lát.",
+    "pin.error":
+        "Không ghim được. Thử lại sau.",
+    "profile.highlights":
+        "Thành tích",
+    "profile.level":
+        "Cấp độ",
+    "profile.longestStreak":
+        "ngày chuỗi dài nhất",
+    "profile.gamesPlayed":
+        "game đã chơi",
+    "profile.guideFrame":
+        "Khung Người dẫn đường: đã mời được bạn quay lại chơi",
+    "profile.pinned":
+        "Kỷ lục được ghim",
+    "profile.points":
+        "{n} điểm",
+    "play.removedTitle":
+        "Game đã gỡ",
+    "play.removedText":
+        "Game9K không có game bài và game mang yếu tố cá cược. Bạn thử một game khác nhé.",
+    "play.showMore":
+        "Xem thêm",
+    "event.xmas.title":
+        "Giáng Sinh 2026",
+    "event.xmas.subtitle":
+        "14 ngày, mỗi ngày một game mùa đông, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Giáng Sinh 2026.",
+    "event.phase.upcoming":
+        "Còn {n} ngày nữa bắt đầu",
+    "event.phase.live":
+        "Đang diễn ra",
+    "event.phase.ended":
+        "Đã kết thúc",
+    "event.today":
+        "Thử thách hôm nay",
+    "event.todayDone":
+        "Xong rồi! +100 điểm sự kiện. Hẹn bạn ngày mai.",
+    "event.calendar":
+        "Lịch 14 ngày",
+    "event.locked":
+        "Chưa mở",
+    "event.points":
+        "{n} điểm",
+    "event.myScore":
+        "Điểm của bạn",
+    "event.daysDone":
+        "{n}/{total} ngày hoàn thành",
+    "event.badgeProgress":
+        "Hoàn thành thử thách {target} ngày để nhận huy hiệu Giáng Sinh 2026",
+    "event.badgeEarned":
+        "Bạn đã có huy hiệu Giáng Sinh 2026",
+    "event.rules.title":
+        "Cách tính điểm",
+    "event.rules.challenge":
+        "Hoàn thành thử thách trong ngày: +100 điểm",
+    "event.rules.rounds":
+        "Mỗi lượt chơi trong ngày: +10 điểm, tối đa +50 mỗi ngày",
+    "event.rules.fair":
+        "Không giải thưởng, không mất phí, không cá cược. Điểm chỉ để so với nhóm bạn.",
+    "event.boards":
+        "Bảng nhóm bạn",
+    "event.boards.signIn":
+        "Đăng nhập để xem bảng xếp hạng với nhóm bạn",
+    "event.boards.empty":
+        "Bạn chưa có nhóm bạn nào. Tạo nhóm và rủ bạn cùng chơi.",
+    "event.boards.create":
+        "Tạo nhóm bạn",
+    "event.boards.paused":
+        "Đang tạm dừng chia sẻ",
+    "event.boards.you":
+        "bạn",
+    "event.banner.upcoming":
+        "Giáng Sinh 2026 bắt đầu sau {n} ngày: 14 ngày, 14 game mùa đông",
+    "event.banner.live":
+        "Giáng Sinh 2026 đang diễn ra: ngày {day}/{total}",
+    "event.banner.cta":
+        "Xem sự kiện",
+    "event.ended.note":
+        "Sự kiện đã kết thúc. Cảm ơn bạn đã chơi cùng Game9K!",
+    "event.error":
+        "Chưa tải được sự kiện. Thử lại sau ít phút.",
+    "badge.christmas2026.name":
+        "Giáng Sinh 2026",
+    "badge.christmas2026.desc":
+        "Hoàn thành thử thách {target} ngày trong sự kiện Giáng Sinh 2026",
+    "adm.tabGrowth":
+        "Lan truyền",
+    "growth.weekly":
+        "Hệ số K theo tuần",
+    "growth.kTarget":
+        "Mục tiêu K giai đoạn 1: {low}–{high}",
+    "growth.week":
+        "Tuần",
+    "growth.active":
+        "Người chơi hoạt động",
+    "growth.shareClicks":
+        "Lượt chia sẻ",
+    "growth.invitesPerActive":
+        "Lời mời/người",
+    "growth.firstPlays":
+        "Người mới chơi từ link",
+    "growth.conversion":
+        "Chuyển đổi",
+    "growth.kStrict":
+        "K chặt",
+    "growth.channels":
+        "Phễu chia sẻ theo kênh (8 tuần)",
+    "growth.channel":
+        "Kênh",
+    "growth.links":
+        "Link tạo ra",
+    "growth.opens":
+        "Lượt mở link",
+    "growth.qualified":
+        "Quay lại ngày khác",
+    "growth.retention":
+        "Tỷ lệ quay lại D1 / D7 / D30",
+    "growth.retentionNote":
+        "Người chơi mới trong 90 ngày qua; số trong ngoặc là số người đã đủ ngày để tính.",
+    "growth.bySource":
+        "Theo nguồn",
+    "growth.byGame":
+        "Theo game chơi đầu tiên",
+    "growth.source.link":
+        "Từ link chia sẻ",
+    "growth.source.direct":
+        "Tự vào",
+    "growth.players":
+        "Người chơi",
+    "growth.empty":
+        "Chưa có dữ liệu.",
+    "growth.error":
+        "Chưa tải được số liệu lan truyền.",
+    "reviewPrompt.text":
+        "Bạn đã chơi {game} 3 lượt. Cho game này mấy sao?",
+    "reviewPrompt.guest":
+        "Đăng nhập để đánh giá game này và giúp người khác chọn game hay.",
+    "reviewPrompt.write":
+        "Viết đánh giá",
+    "nav.pcConsole":
+        "Game PC/console",
+    "pc.title":
+        "Game PC/console",
+    "pc.lead":
+        "Theo dõi game PC/console bạn đang chơi hoặc định chơi, và so sánh giá trước khi mua.",
+    "pc.searchPlaceholder":
+        "Tìm game PC/console…",
+    "pc.popular":
+        "Đang được quan tâm",
+    "gamepage.foldInfo":
+        "Thông tin",
+    "gamepage.foldAbout":
+        "Giới thiệu",
+    "gamepage.foldRelated":
+        "Game liên quan",
+    "roadmap.item.4.0.0.title":
+        "Giai đoạn 1 · Chơi ngay, tiến bộ, rủ bạn",
+    "roadmap.item.4.0.0.description":
+        "Game9K cho mọi người chơi: mở là chơi, thấy rõ mình tiến bộ, và rủ bạn qua một đường link.",
+    "roadmap.item.4.0.0.features.1":
+        "Hơn 1.500 game chơi ngay, tuyển chọn bằng điểm chất lượng Q",
+    "roadmap.item.4.0.0.features.2":
+        "Thẻ kết quả, kỷ lục và thách đấu bạn bè qua link",
+    "roadmap.item.4.0.0.features.3":
+        "Thử thách hằng ngày và chuỗi ngày có ngày nghỉ",
+    "roadmap.item.4.0.0.features.4":
+        "Cấp độ, XP, huy hiệu và hồ sơ 6 kỹ năng",
+    "roadmap.item.4.0.0.features.5":
+        "Nhóm bạn: chuỗi ngày và bảng điểm chung",
+    "roadmap.item.4.0.0.features.6":
+        "Tổng kết tuần và năm, có thẻ để chia sẻ",
+    "roadmap.item.4.0.0.features.7":
+        "Đăng nhập Zalo; tiến trình chơi khách được giữ khi đăng nhập",
+    "roadmap.item.4.0.0.features.8":
+        "Sự kiện Giáng Sinh 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Chia sẻ qua Zalo trước tiên; đo hệ số lan truyền K mỗi tuần",
+    "roadmap.item.4.0.0.improvements.2":
+        "Giới hạn giờ chơi cho người dưới 18 tuổi trên mọi thiết bị",
+    "roadmap.item.4.0.0.improvements.3":
+        "Gọn hơn trên điện thoại: tấm trượt, accordion, tải dần",
+    "roadmap.item.4.0.0.fixes.1":
+        "Gỡ toàn bộ game bài và game cá cược",
+    "roadmap.item.5.0.0.title":
+        "Giai đoạn 2 · Mở cho studio game",
+    "roadmap.item.5.0.0.description":
+        "Studio game Việt nộp game, xem số liệu và nhận doanh thu; gói Plus cho người chơi muốn ủng hộ.",
+    "roadmap.item.5.0.0.features.1":
+        "Cổng Studio: nộp game, studio nhận 65% doanh thu trên lưu lượng Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Bảng số liệu cho studio và thử nghiệm mềm trước khi lên kệ",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: hỗ trợ studio, giải ngân theo mốc",
+    "roadmap.item.5.0.0.features.4":
+        "Gói Game9K Plus: bỏ quảng cáo và giữ lịch sử đầy đủ",
+    "roadmap.item.5.0.0.features.5":
+        "Thông báo đẩy cho thử thách hằng ngày (tự chọn bật)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Phòng chơi chung qua link, sau khi có ý kiến luật sư",
+    "roadmap.item.6.0.0.title":
+        "Giai đoạn 3 · Game9K cho doanh nghiệp",
+    "roadmap.item.6.0.0.description":
+        "Đưa kho game đã tuyển chọn vào ứng dụng của đối tác (ví, ngân hàng, nhà mạng).",
+    "roadmap.item.6.0.0.features.1":
+        "Bản white-label cho 1–2 đối tác thử đầu tiên",
+    "roadmap.item.6.0.0.features.2":
+        "Trang Game9K cho doanh nghiệp công khai",
+    "about.reasonsTitle":
+        "10 lý do chơi trên Game9K",
+    "about.reason1Title":
+        "Tiếng Việt từ gốc",
+    "about.reason1Text":
+        "Giao diện, tìm kiếm và hướng dẫn bằng tiếng Việt, kèm 11 ngôn ngữ khác.",
+    "about.reason2Title":
+        "Game mở nhanh được ưu tiên",
+    "about.reason2Text":
+        "Thời gian tải được đo và tính vào điểm chất lượng; game chậm tự xuống kệ.",
+    "about.reason3Title":
+        "Làm cho điện thoại trước",
+    "about.reason3Text":
+        "Không cần cài đặt; trang tải dần, nút to, form mở dạng tấm trượt từ đáy.",
+    "about.reason4Title":
+        "Kệ game tuyển chọn, điểm công khai",
+    "about.reason4Text":
+        "Mỗi game có điểm Q; bấm vào để xem vì sao game được lên kệ.",
+    "about.reason5Title":
+        "Thấy mình tiến bộ",
+    "about.reason5Text":
+        "Cấp độ, kỷ lục, 6 kỹ năng, chuỗi ngày và tổng kết năm, gom từ mọi game bạn chơi.",
+    "about.reason6Title":
+        "Rủ bạn qua Zalo",
+    "about.reason6Text":
+        "Gửi thẻ kết quả hoặc link thách đấu; nhóm bạn có chuỗi ngày và bảng điểm chung.",
+    "about.reason7Title":
+        "Mỗi ngày một thử thách",
+    "about.reason7Text":
+        "Thử thách hằng ngày, chuỗi ngày có ngày nghỉ, và sự kiện theo mùa như Giáng Sinh.",
+    "about.reason8Title":
+        "Đúng luật Việt Nam",
+    "about.reason8Text":
+        "Giới hạn giờ chơi cho người dưới 18 tuổi; không game bài, không cá cược.",
+    "about.reason9Title":
+        "Chơi ngay, tài khoản để sau",
+    "about.reason9Text":
+        "Tiến trình lưu trên máy bạn; đăng nhập Zalo khi muốn giữ nó trên mọi thiết bị.",
+    "about.reason10Title":
+        "Minh bạch, không câu người dùng bằng tiền",
+    "about.reason10Text":
+        "Công thức tuyển chọn công khai; không thưởng tiền cho giới thiệu, không số người dùng ảo.",
+    "adm.tabCuration":
+        "Duyệt game",
+    "cur.shelf.FEATURED":
+        "Nổi bật",
+    "cur.shelf.SHELF":
+        "Trên kệ",
+    "cur.shelf.TRIAL":
+        "Đang thử",
+    "cur.shelf.HIDDEN":
+        "Tạm ẩn",
+    "cur.shelf.REMOVED":
+        "Đã gỡ",
+    "cur.all":
+        "Tất cả",
+    "cur.search":
+        "Tìm theo tên game…",
+    "cur.snapshot":
+        "Điểm Q tính ngày {date}",
+    "cur.loadError":
+        "Không tải được danh sách.",
+    "cur.empty":
+        "Không có game nào khớp.",
+    "cur.page":
+        "Trang {page}/{pages}",
+    "cur.prev":
+        "Trước",
+    "cur.next":
+        "Sau",
+    "cur.sessions":
+        "{n} lượt tải / 28 ngày",
+    "cur.colShelf":
+        "Kệ",
+    "cur.colAge":
+        "Độ tuổi",
+    "cur.ageAll":
+        "Mọi lứa tuổi",
+    "cur.colSkill1":
+        "Kỹ năng chính",
+    "cur.colSkill2":
+        "Kỹ năng phụ",
+    "cur.noSkill":
+        "Không có",
+    "cur.colPanel":
+        "Điểm hội đồng P (0–100)",
+    "cur.reason":
+        "Lý do (lưu cho đội quản trị)",
+    "cur.save":
+        "Lưu",
+    "cur.saved":
+        "Đã lưu",
+    "cur.error":
+        "Không lưu được",
+    "cur.reasonRequired":
+        "Cần ghi lý do khi ẩn hoặc gỡ game",
+    "adm.tabStudio":
+        "Studio",
+    "studio.title":
+        "Cổng studio",
+    "studio.lead":
+        "Đưa game HTML5 của studio bạn lên Game9K. Đội Game9K kiểm tra từng game trước khi người chơi thấy.",
+    "studio.signIn":
+        "Đăng nhập để mở studio hoặc nộp game.",
+    "studio.ageOnly":
+        "Cổng studio dành cho người từ 18 tuổi. Hãy nhập năm sinh của bạn trước.",
+    "studio.setBirthYear":
+        "Nhập năm sinh",
+    "studio.termsPending":
+        "Điều khoản studio đang chờ luật sư duyệt. Trong lúc này cổng chỉ mở bằng mã mời, và Game9K chưa chia doanh thu.",
+    "studio.roleOwner":
+        "Chủ studio",
+    "studio.roleMember":
+        "Thành viên",
+    "studio.suspended":
+        "Đang tạm khoá",
+    "studio.submitGame":
+        "Nộp game",
+    "studio.noGames":
+        "Studio chưa nộp game nào.",
+    "studio.waiting":
+        "Đã chờ {n} ngày làm việc (cam kết tối đa {max})",
+    "studio.note":
+        "Ghi chú của Game9K",
+    "studio.resubmit":
+        "Sửa và gửi lại",
+    "studio.resubmitOnce":
+        "Gửi lại (còn 1 lần)",
+    "studio.openTitle":
+        "Mở studio",
+    "studio.openAnother":
+        "Mở thêm studio",
+    "studio.openLead":
+        "Nhập mã mời 8 ký tự Game9K gửi cho bạn. Mỗi mã dùng một lần, hết hạn sau 30 ngày. Mỗi người thuộc tối đa 3 studio.",
+    "studio.code":
+        "Mã mời",
+    "studio.name":
+        "Tên studio",
+    "studio.email":
+        "Email liên hệ",
+    "studio.open":
+        "Mở studio",
+    "studio.opened":
+        "Đã mở studio. Bạn có thể nộp game ngay.",
+    "studio.submitTitle":
+        "Nộp game",
+    "studio.resubmitTitle":
+        "Gửi lại game",
+    "studio.lastChance":
+        "Đây là lần gửi lại duy nhất sau khi bị từ chối. Hãy sửa hết các điểm trong ghi chú.",
+    "studio.f.title":
+        "Tên game",
+    "studio.f.url":
+        "Link chơi",
+    "studio.f.urlHint":
+        "Bắt đầu bằng https:// và mở được trong khung nhúng (không chặn iframe).",
+    "studio.f.category":
+        "Danh mục",
+    "studio.f.age":
+        "Độ tuổi",
+    "studio.f.skill":
+        "Kỹ năng chính",
+    "studio.f.orientation":
+        "Hướng màn hình",
+    "studio.f.desc":
+        "Mô tả ngắn (tiếng Việt, 20–500 ký tự)",
+    "studio.f.sdk":
+        "Game gửi điểm qua SDK của Game9K",
+    "studio.orient.PORTRAIT":
+        "Dọc",
+    "studio.orient.LANDSCAPE":
+        "Ngang",
+    "studio.orient.BOTH":
+        "Cả hai",
+    "studio.status.SUBMITTED":
+        "Đã nộp",
+    "studio.status.IN_QA":
+        "Đang kiểm tra",
+    "studio.status.APPROVED":
+        "Đã duyệt",
+    "studio.status.CHANGES":
+        "Cần sửa",
+    "studio.status.REJECTED":
+        "Từ chối",
+    "studio.gatesTitle":
+        "4 cam kết của studio",
+    "studio.gatesNote":
+        "Đội Game9K kiểm tra lại cả 4 điểm khi duyệt. Khai sai thì game bị từ chối.",
+    "studio.gate.legal":
+        "Pháp lý và nội dung",
+    "studio.gate.legalText":
+        "không cờ bạc, không game bài, không giải thưởng quy ra tiền.",
+    "studio.gate.safety":
+        "An toàn",
+    "studio.gate.safetyText":
+        "không chat mở với người lạ; không SDK theo dõi khi người chơi chưa đồng ý.",
+    "studio.gate.fair":
+        "Công bằng",
+    "studio.gate.fairText":
+        "không quảng cáo trước lần chơi đầu, không quảng cáo chen giữa màn; không loot box trả tiền.",
+    "studio.gate.tech":
+        "Kỹ thuật",
+    "studio.gate.techText":
+        "tải xong trong 5 giây trên điện thoại Android tầm trung qua 4G; chơi được trên điện thoại.",
+    "studio.send":
+        "Gửi để kiểm tra",
+    "studio.sendAgain":
+        "Gửi lại để kiểm tra",
+    "studio.err.code":
+        "Mã mời không đúng, đã dùng hoặc đã hết hạn.",
+    "studio.err.limit":
+        "Bạn đã thuộc 3 studio, mức tối đa.",
+    "studio.err.locked":
+        "Lượt nộp này không gửi lại được nữa.",
+    "studio.err.missing":
+        "Không tìm thấy studio hoặc lượt nộp. Hãy mở lại từ trang Cổng studio.",
+    "studio.err.gates":
+        "Hãy đánh dấu đủ 4 cam kết trước khi gửi.",
+    "studio.err.input":
+        "Có trường chưa đúng. Kiểm tra độ dài, link https:// và danh mục.",
+    "studio.err.generic":
+        "Có lỗi xảy ra. Vui lòng thử lại.",
+    "stq.invitesTitle":
+        "Mã mời studio",
+    "stq.notePlaceholder":
+        "Ghi chú (tên studio dự kiến)",
+    "stq.makeInvite":
+        "Tạo mã mời",
+    "stq.codeOnce":
+        "Mã chỉ hiện một lần, hãy gửi ngay cho studio:",
+    "stq.expires":
+        "hết hạn",
+    "stq.expired":
+        "Đã hết hạn",
+    "stq.used":
+        "Đã dùng",
+    "stq.queueTitle":
+        "Game studio đã nộp",
+    "stq.waitingDays":
+        "chờ {n} ngày làm việc",
+    "stq.resubmits":
+        "gửi lại {n} lần",
+    "stq.lastNote":
+        "Ghi chú lần trước",
+    "stq.notePlaceholderReview":
+        "Ghi chú cho studio (bắt buộc khi yêu cầu sửa hoặc từ chối)",
+    "stq.noteRequired":
+        "Yêu cầu sửa hoặc từ chối cần có ghi chú cho studio.",
+    "stq.action.take":
+        "Nhận kiểm tra",
+    "stq.action.changes":
+        "Yêu cầu sửa",
+    "stq.action.reject":
+        "Từ chối",
+    "stq.action.approve":
+        "Duyệt",
+    "footer.forStudios":
+        "Dành cho studio game",
+    "studio.f.image":
+        "Link ảnh bìa",
+    "studio.f.imageHint":
+        "Ảnh vuông, https://, tối thiểu 512×512. Ảnh này hiện trên thẻ game.",
+    "studio.viewStats":
+        "Xem số liệu",
+    "studio.openGame":
+        "Mở game",
+    "stq.inArcade":
+        "Đã vào kho, mở game",
+    "cur.studioGame":
+        "Game studio",
+    "cur.trialEnds":
+        "thử nghiệm đến {date}",
+    "sg.trialTitle":
+        "Thử nghiệm mềm 14 ngày",
+    "sg.trialDay":
+        "Ngày {day}/{total}, kết thúc {end}. Game được xếp vào kệ “Mới lên kệ” cùng các game đang thử.",
+    "sg.trialEnded":
+        "Thử nghiệm đã kết thúc ngày {end}. Đội Game9K sẽ quyết định kệ cho game.",
+    "sg.advice.running":
+        "đang thử nghiệm",
+    "sg.advice.shelf":
+        "gợi ý: lên kệ",
+    "sg.advice.extend":
+        "gợi ý: thử thêm 30 ngày",
+    "sg.advice.return":
+        "gợi ý: trả về kèm báo cáo",
+    "sg.advice.no_data":
+        "chưa đủ số liệu để chấm Q",
+    "sg.adviceRule":
+        "Quy tắc: Q từ 65 lên kệ, 50–64 thử thêm 30 ngày, dưới 50 trả về kèm báo cáo. Đội Game9K quyết định cuối cùng.",
+    "sg.numbersTitle":
+        "Số liệu từ {from} đến {to}",
+    "sg.m.loads":
+        "Lượt tải",
+    "sg.m.fastPct":
+        "Tải dưới 5 giây",
+    "sg.m.players":
+        "Người chơi",
+    "sg.m.rounds":
+        "Lượt chơi",
+    "sg.m.minutesPerPlayer":
+        "Phút chơi mỗi người",
+    "sg.m.d1Pct":
+        "Quay lại hôm sau (D1)",
+    "sg.m.shares":
+        "Lượt chia sẻ",
+    "sg.median":
+        "Trung vị thể loại",
+    "sg.above":
+        "cao hơn",
+    "sg.below":
+        "thấp hơn",
+    "sg.privacy":
+        "Trung vị chỉ hiện khi thể loại có từ 3 game khác có số liệu. Bảng này không bao giờ hiện số của một game khác.",
+    "stq.gatesTitle":
+        "Kiểm 4 cam kết",
+    "stq.verdict.pass":
+        "Đạt",
+    "stq.verdict.fail":
+        "Trượt",
+    "stq.gatesRequired":
+        "Chỉ duyệt được khi cả 4 cam kết được đánh dấu Đạt.",
+    "studio.failedGates":
+        "Cam kết chưa đạt",
+    "push.label":
+        "Thông báo lúc 19:00 trên máy này",
+    "push.help":
+        "Một thông báo mỗi ngày nếu bạn chưa làm thử thách. Tắt lúc nào cũng được.",
+    "push.denied":
+        "Trình duyệt đang chặn thông báo của Game9K. Hãy cho phép trong cài đặt trình duyệt để bật.",
+    "push.error":
+        "Chưa bật được thông báo. Thử lại sau.",
+    "push.dailyTitle":
+        "Thử thách hôm nay đang chờ bạn",
+    "push.dailyBody":
+        "{game} · làm xong để giữ chuỗi ngày.",
+    "push.dailyBodyNoGame":
+        "Làm xong để giữ chuỗi ngày.",
+    "event.tet.title":
+        "Tết Đinh Mùi 2027",
+    "event.tet.subtitle":
+        "14 ngày vui Tết, từ 23 tháng Chạp đến mùng 7 (30/01–12/02), mỗi ngày một game. Chơi cùng nhóm bạn và nhận huy hiệu Tết 2027.",
+    "event.tet.banner.upcoming":
+        "Tết 2027 bắt đầu sau {n} ngày: 14 ngày, 14 game vui Tết",
+    "event.tet.banner.live":
+        "Tết 2027 đang diễn ra: ngày {day}/{total}",
+    "event.tet.badgeProgress":
+        "Hoàn thành thử thách {target} ngày để nhận huy hiệu Tết 2027",
+    "event.tet.badgeEarned":
+        "Bạn đã có huy hiệu Tết 2027",
+    "badge.tet2027.name":
+        "Tết 2027",
+    "badge.tet2027.desc":
+        "Hoàn thành thử thách {target} ngày trong sự kiện Tết 2027",
+    "play.ownNote":
+        "Game do Game9K làm, có tính điểm và thách bạn được.",
+    "studio.f.sdkHelp":
+        "Gọi G9K.roundStart() khi bắt đầu lượt và G9K.roundEnd(điểm) khi hết lượt. Tải file:",
+};
+
+export type TranslationKey = keyof typeof vi;
+export type Catalogue = Record<TranslationKey, string>;
+
+/** Whether a key exists (some labels are built from data, e.g. `play.category.<id>`). */
+export const isTranslationKey = (key: string): key is TranslationKey => Object.prototype.hasOwnProperty.call(vi, key);
+
+export default vi;

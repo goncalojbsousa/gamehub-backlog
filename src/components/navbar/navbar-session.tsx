@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SignInButton } from "@/src/components/sign-in-button";
 import { ProfileIcon } from "@/src/components/svg/navigation/profile-icon";
@@ -12,34 +11,18 @@ import { useUser } from "@/src/context/userContext";
  * The session-dependent corner of the navbar: either the account menu or the
  * sign-in button.
  *
- * It used to be inlined in `Navbar`, which meant every page's server render had
- * to resolve the session before it could flush any HTML - including the homepage,
- * whose hero and 444 instant-play games need nothing from the session. Pulling it
- * into its own component lets the page wrap it in `<Suspense>`: the navbar, the
- * wordmark and the arcade shelf go out immediately, and this chip fills in when
- * the session cookie has been read.
- *
- * Nothing else about the behaviour changes - the same context, the same
- * authenticated/guest split, the same user menu.
+ * Pages are prebuilt and shared by everybody, so this corner starts as a
+ * placeholder of the same size and fills in when the session request answers.
  */
 export default function NavbarSession() {
-    const { username, usernameSlug, userImage, userRole, isAuthenticated } = useUser();
+    const { username, usernameSlug, userImage, userRole, isAuthenticated, isLoading } = useUser();
     const { t } = useLanguage();
     const router = useRouter();
 
-    // Local state to handle client-side authentication synchronization
-    const [clientIsAuthenticated, setClientIsAuthenticated] = useState(isAuthenticated);
-
-    /**
-     * Synchronize client-side authentication state with context
-     * Ensures UI updates properly when authentication status changes
-     */
-    useEffect(() => {
-        setClientIsAuthenticated(isAuthenticated);
-    }, [isAuthenticated]);
-
     // Additional verification: if no valid user data exists, consider as not authenticated
-    const shouldShowUser = clientIsAuthenticated && username && usernameSlug;
+    const shouldShowUser = isAuthenticated && username && usernameSlug;
+
+    if (isLoading) return <NavbarSessionFallback />;
 
     if (shouldShowUser) {
         return <NavbarUser userImage={userImage} usernameSlug={usernameSlug} userRole={userRole} />;

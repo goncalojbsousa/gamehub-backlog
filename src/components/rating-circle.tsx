@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 
 interface RatingCircleProps {
@@ -75,7 +75,8 @@ export const RatingCircle: React.FC<RatingCircleProps> = ({
     return ['#EF4444', '#DC2626'];
   };
 
-  const [gradientId] = useState(`gradient-${Math.random().toString(36).substr(2, 9)}`);
+  // The same on the server and in the browser, unlike a random one.
+  const gradientId = `gradient-${useId().replace(/:/g, '')}`;
 
   return (
     <div 

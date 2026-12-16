@@ -1,0 +1,2856 @@
+import type { Catalogue } from './vi';
+
+const hi: Catalogue = {
+    "nav.home":
+        "होम",
+    "nav.search":
+        "खोजें",
+    "nav.openSearch":
+        "खोज खोलें",
+    "nav.closeSearch":
+        "खोज बंद करें",
+    "nav.menu":
+        "मेन्यू",
+    "nav.searchPlaceholder":
+        "गेम खोजें...",
+    "nav.signIn":
+        "साइन इन करें",
+    "nav.language":
+        "भाषा",
+    "nav.languageChange":
+        "भाषा बदलें",
+    "theme.enableLight":
+        "लाइट मोड चालू करें",
+    "theme.enableDark":
+        "डार्क मोड चालू करें",
+    "footer.navigation":
+        "नेविगेशन",
+    "footer.legal":
+        "कानूनी",
+    "footer.about":
+        "परिचय",
+    "footer.terms":
+        "सेवा की शर्तें",
+    "footer.privacy":
+        "गोपनीयता नीति",
+    "footer.aboutGame9K":
+        "Game9K के बारे में",
+    "footer.roadmap":
+        "रोडमैप",
+    "footer.rights":
+        "सर्वाधिकार सुरक्षित।",
+    "footer.poweredBy":
+        "गेम डेटा यहाँ से प्राप्त",
+    "home.title":
+        "Game9K",
+    "home.trending":
+        "अभी ट्रेंडिंग",
+    "home.bestOf2024":
+        "2026 के सर्वश्रेष्ठ",
+    "home.recentlyReleased":
+        "हाल ही में रिलीज़",
+    "home.comingSoon":
+        "जल्द आ रहा है",
+    "game.openLater":
+        "इस गेम का पेज अभी नहीं खुल रहा है। तब तक नीचे दिए गए गेम खेलकर देखें।",
+    "games.none":
+        "कोई गेम नहीं मिला",
+    "intro.subtitle":
+        "**\"खेलने लायक\" गेम की एक to-do सूची**, जो आपके पास पहले से हैं या जिन्हें आप खेलने की सोच रखते हैं, पर शुरू करने या पूरा करने का समय नहीं मिला। यह आपकी **निजी लाइब्रेरी संभालने** और तय करने में मदद करती है कि कौन-सा गेम पहले खेलें और कौन-सा बाद में, ताकि न अधिक बोझ लगे और न कोई गेम छूटे। आमतौर पर **खेलने से पहले या खेलते समय** उपयोगी (प्रगति ट्रैक करें: शुरू नहीं किया, खेल रहे हैं, पूरा हुआ, रुका हुआ)।",
+    "intro.joinGamers":
+        "गेमर समुदाय से जुड़ें",
+    "intro.openBacklog":
+        "मेरी to-do सूची खोलें",
+    "intro.f1Title":
+        "\"खेलने लायक\" गेम की to-do सूची",
+    "intro.f1Text":
+        "अपने बढ़ते गेम संग्रह को आसानी से व्यवस्थित करें",
+    "intro.f2Title":
+        "प्रगति ट्रैक करें",
+    "intro.f2Text":
+        "अपनी गेमिंग यात्रा और पूर्णता स्थिति पर नज़र रखें",
+    "intro.f3Title":
+        "गेम खोजें",
+    "intro.f3Text":
+        "हमारे विस्तृत डेटाबेस से अपना अगला पसंदीदा गेम खोजें",
+    "intro.f4Title":
+        "XP और परिवार",
+    "intro.f4Text":
+        "XP कमाएँ, लेवल बढ़ें और दोस्तों के साथ परिवार में खेलें",
+    "intro.f5Title":
+        "खिलाड़ियों से जुड़ें",
+    "intro.f5Text":
+        "अपने गेमिंग अनुभव समुदाय के साथ साझा करें",
+    "intro.f6Title":
+        "गेम समीक्षाएँ",
+    "intro.f6Text":
+        "अन्य गेमर्स को निर्णय लेने में मदद करने के लिए समीक्षाएँ पढ़ें और लिखें",
+    "intro.gamesInDatabase":
+        "आर्केड गेम",
+    "intro.priceMonitoring":
+        "कभी भी कहीं भी खेलें",
+    "intro.free":
+        "मुफ़्त",
+    "intro.forever":
+        "हमेशा के लिए",
+    "signIn.title":
+        "Game9K में आपका स्वागत है",
+    "signIn.join":
+        "हमारे गेमिंग समुदाय से जुड़ें",
+    "signIn.google":
+        "Google से साइन इन करें",
+    "signIn.discord":
+        "Discord से साइन इन करें",
+    "signIn.backHome":
+        "होम पर वापस जाएँ",
+    "signIn.discordUnavailable":
+        "Game9K पर Discord अभी कॉन्फ़िगर नहीं है। कृपया Google से साइन इन करें।",
+    "signIn.failed":
+        "साइन इन विफल रहा। कृपया फिर से प्रयास करें।",
+    "signIn.moreSoon":
+        "और साइन-इन तरीके जल्द आ रहे हैं!",
+    "signIn.featureProgress":
+        "अपनी गेमिंग प्रगति ट्रैक करें",
+    "signIn.featureDiscover":
+        "नए गेम खोजें",
+    "signIn.featureShare":
+        "अपनी गेमिंग यात्रा साझा करें",
+    "status.played":
+        "पूरा हुआ",
+    "status.playing":
+        "खेल रहे हैं",
+    "status.dropped":
+        "रुका हुआ",
+    "status.planToPlay":
+        "शुरू नहीं किया",
+    "status.set":
+        "इस रूप में सेट करें",
+    "status.remove":
+        "स्थिति हटाने के लिए क्लिक करें",
+    "search.title":
+        "गेम खोजें",
+    "search.placeholder":
+        "गेम, शैली या थीम खोजें...",
+    "search.button":
+        "खोजें",
+    "search.resultsFor":
+        "“{term}” के लिए {count} परिणाम",
+    "search.searchingFor":
+        "“{term}” के लिए अभी भी परिणाम खोजे जा रहे हैं",
+    "search.filtersActive":
+        "{count} फ़िल्टर सक्रिय",
+    "search.filters":
+        "फ़िल्टर",
+    "search.openFilters":
+        "फ़िल्टर खोलें",
+    "search.applyFilters":
+        "फ़िल्टर लागू करें",
+    "search.noResultsLine":
+        "खोज पूरी हुई — “{term}” से कोई गेम मेल नहीं खाता",
+    "search.noGamesTitle":
+        "अभी कोई परिणाम नहीं",
+    "search.noGamesText":
+        "“{term}” से कोई गेम मेल नहीं खाता। दूसरा शब्द आज़माएँ या फ़िल्टर हटाएँ।",
+    "search.clear":
+        "खोज साफ़ करें",
+    "search.startTitle":
+        "खोज शुरू करें",
+    "search.startText":
+        "शानदार गेम खोजने के लिए गेम का नाम, शैली या थीम दर्ज करें।",
+    "filters.genres":
+        "शैलियाँ",
+    "filters.themes":
+        "थीम",
+    "filters.platforms":
+        "प्लेटफ़ॉर्म",
+    "filters.perspectives":
+        "दृष्टिकोण",
+    "filters.gameModes":
+        "गेम मोड",
+    "profile.memberSince":
+        "{date} से सदस्य",
+    "profile.allStatuses":
+        "सभी",
+    "profile.games":
+        "गेम",
+    "profile.reviews":
+        "समीक्षाएँ",
+    "profile.searchPlaceholder":
+        "गेम खोजें...",
+    "profile.noGamesYetTitle":
+        "अभी कोई गेम नहीं",
+    "profile.noGamesYetText":
+        "इस उपयोगकर्ता ने अभी तक अपने संग्रह में कोई गेम नहीं जोड़ा है।",
+    "profile.noGamesFoundTitle":
+        "कोई गेम नहीं मिला",
+    "profile.noGamesFoundSearch":
+        "{category} में “{term}” के लिए कोई गेम नहीं मिला।",
+    "profile.noGamesInCategory":
+        "{category} में अभी कोई गेम नहीं है।",
+    "profile.loadingGames":
+        "गेम लोड हो रहे हैं...",
+    "profile.previous":
+        "पिछला",
+    "profile.next":
+        "अगला",
+    "profile.pageOf":
+        "पृष्ठ {page} / {total}",
+    "profile.suspended":
+        "खाता निलंबित",
+    "profile.suspendedText":
+        "यह उपयोगकर्ता प्रतिबंधित है और साइट नहीं खोल सकता।",
+    "profile.unknown":
+        "अज्ञात",
+    "settings.title":
+        "प्रोफ़ाइल सेटिंग्स",
+    "settings.displayName":
+        "प्रदर्शित नाम",
+    "settings.displayNamePlaceholder":
+        "अपना प्रदर्शित नाम दर्ज करें",
+    "settings.displayNameHelp":
+        "अन्य उपयोगकर्ताओं को आपका नाम इस तरह दिखेगा",
+    "settings.username":
+        "उपयोगकर्ता नाम",
+    "settings.usernamePlaceholder":
+        "अपना उपयोगकर्ता नाम दर्ज करें",
+    "settings.usernameAvailable":
+        "उपयोगकर्ता नाम उपलब्ध है",
+    "settings.usernameTaken":
+        "उपयोगकर्ता नाम पहले से लिया गया है",
+    "settings.usernameHelp":
+        "3-255 अक्षर होने चाहिए। केवल अक्षर, अंक, अंडरस्कोर (_) और हाइफ़न (-) की अनुमति है। कोई स्पेस नहीं।",
+    "settings.bio":
+        "परिचय",
+    "settings.bioPlaceholder":
+        "अपने बारे में कुछ बताएँ...",
+    "settings.bioCounter":
+        "{count}/500 अक्षर",
+    "settings.publicProfile":
+        "मेरी प्रोफ़ाइल सार्वजनिक करें",
+    "settings.publicProfileHelp":
+        "चालू होने पर अन्य उपयोगकर्ता आपकी प्रोफ़ाइल और गेम संग्रह देख सकते हैं",
+    "settings.publicReviews":
+        "मेरी सभी समीक्षाएँ सार्वजनिक करें",
+    "settings.publicReviewsHelp":
+        "चालू होने पर दूसरे लोग गेम पेजों पर लिखी आपकी समीक्षाएँ पढ़ सकते हैं। बंद होने पर केवल आप और एडमिन उन्हें देख सकते हैं — ऊपर की प्रोफ़ाइल सेटिंग से स्वतंत्र।",
+    "settings.save":
+        "परिवर्तन सहेजें",
+    "settings.saving":
+        "सहेजा जा रहा है...",
+    "settings.loading":
+        "लोड हो रहा है...",
+    "settings.updated":
+        "प्रोफ़ाइल सफलतापूर्वक अपडेट हुई!",
+    "settings.updateFailed":
+        "प्रोफ़ाइल अपडेट नहीं हो सकी",
+    "settings.updateError":
+        "आपकी प्रोफ़ाइल अपडेट करते समय त्रुटि हुई",
+    "settings.invalidUsername":
+        "उपयोगकर्ता नाम का प्रारूप अमान्य है",
+    "settings.invalidResponse":
+        "सर्वर त्रुटि: अमान्य प्रतिक्रिया प्रारूप",
+    "error.title":
+        "कुछ गड़बड़ हो गई!",
+    "error.text":
+        "हमें एक अप्रत्याशित त्रुटि मिली: {name}",
+    "error.retry":
+        "पुनः प्रयास करें",
+    "error.or":
+        "या",
+    "error.home":
+        "होम पर वापस जाएँ",
+    "notFound.title":
+        "404 - पृष्ठ नहीं मिला",
+    "notFound.text":
+        "क्षमा करें, आप जो पृष्ठ खोज रहे हैं वह हमें नहीं मिला।",
+    "roadmap.title":
+        "Game9K रोडमैप",
+    "roadmap.subtitle":
+        "कालक्रम के अनुसार अपडेट के ज़रिये Game9K के विकास को देखें। पहले रिलीज़ से लेकर आने वाली सुविधाओं तक।",
+    "roadmap.statusCompleted":
+        "पूर्ण",
+    "roadmap.statusInProgress":
+        "प्रगति पर",
+    "roadmap.statusPlanned":
+        "योजनाबद्ध",
+    "roadmap.categoryMajor":
+        "प्रमुख",
+    "roadmap.categoryMinor":
+        "गौण",
+    "roadmap.categoryPatch":
+        "पैच",
+    "roadmap.newFeatures":
+        "नई सुविधाएँ",
+    "roadmap.improvements":
+        "सुधार",
+    "roadmap.fixes":
+        "ठीक किए गए",
+    "roadmap.contribute":
+        "Game9K के विकास में योगदान देना चाहते हैं?",
+    "roadmap.item.3.0.0.title":
+        "भविष्य की सुविधाएँ",
+    "roadmap.item.3.0.0.description":
+        "अगले बड़े संस्करण के लिए नियोजित सुविधाएँ।",
+    "roadmap.item.3.0.0.features.1":
+        "सोशल सुविधाएँ और मित्र सिस्टम",
+    "roadmap.item.3.0.0.features.2":
+        "\"खेलने लायक\" गेम to-do सूची निर्यात करना",
+    "roadmap.item.3.0.0.features.3":
+        "मनपसंद उपलब्धियों वाला सिस्टम",
+    "roadmap.item.3.0.0.features.4":
+        "और भी गेमिंग प्लेटफ़ॉर्म जोड़ना",
+    "roadmap.item.3.0.0.features.5":
+        "उन्नत गेम विश्लेषण और आँकड़े",
+    "roadmap.item.3.0.0.features.6":
+        "अपने टैग बनाने वाला सिस्टम",
+    "roadmap.item.3.0.0.features.7":
+        "पसंद के आधार पर गेम सुझाव",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP और दैनिक स्ट्रीक प्रणाली (गेमिफ़िकेशन)",
+    "roadmap.item.3.0.0.features.9":
+        "परिवार कोना: खिलाड़ी की प्रगति के साथ अभिभावक दृश्य",
+    "roadmap.item.3.0.0.improvements.1":
+        "अधिक निजीकृत यूज़र डैशबोर्ड",
+    "roadmap.item.3.0.0.improvements.2":
+        "मोबाइल पर बेहतर अनुभव",
+    "roadmap.item.3.0.0.improvements.3":
+        "उन्नत फ़िल्टर और खोज",
+    "roadmap.item.2.0.0.title":
+        "प्लेटफ़ॉर्म का पूर्ण नवीनीकरण",
+    "roadmap.item.2.0.0.description":
+        "पूरी तरह नया डिज़ाइन और विस्तारित सुविधाएँ, साथ में यूज़र प्रबंधन और समीक्षा सिस्टम।",
+    "roadmap.item.2.0.0.features.1":
+        "आधुनिक इंटरफ़ेस के साथ पूरा नया डिज़ाइन",
+    "roadmap.item.2.0.0.features.2":
+        "लिखित समीक्षा और 1-5 स्टार रेटिंग वाला उन्नत सिस्टम",
+    "roadmap.item.2.0.0.features.3":
+        "पूरा प्रशासन डैशबोर्ड",
+    "roadmap.item.2.0.0.features.4":
+        "समीक्षाओं और प्रोफ़ाइल की रिपोर्ट करने की सुविधा",
+    "roadmap.item.2.0.0.features.5":
+        "लॉगिन के नए तरीके: Discord और Steam",
+    "roadmap.item.2.0.0.features.6":
+        "जीवनी और प्राइवेसी सेटिंग वाली प्रोफ़ाइल",
+    "roadmap.item.2.0.0.features.7":
+        "प्रोफ़ाइल सार्वजनिक या निजी रखने का विकल्प",
+    "roadmap.item.2.0.0.features.8":
+        "प्रोफ़ाइल में समीक्षाओं का इतिहास",
+    "roadmap.item.2.0.0.features.9":
+        "रिपोर्ट संभालने के लिए एडमिन टिकट सिस्टम",
+    "roadmap.item.2.0.0.features.10":
+        "यूज़र को बैन या निलंबित करने की सुविधा",
+    "roadmap.item.2.0.0.features.11":
+        "अद्यतन सेवा शर्तें और गोपनीयता नीति",
+    "roadmap.item.2.0.0.features.12":
+        "विकास को दिखाने वाला नया रोडमैप पेज",
+    "roadmap.item.2.0.0.improvements.1":
+        "to-do सूची प्रणाली सरल, केवल 4 स्थितियाँ",
+    "roadmap.item.2.0.0.improvements.2":
+        "गेम की स्थिति चुनने की प्रक्रिया आसान",
+    "roadmap.item.2.0.0.improvements.3":
+        "गेम पेज खोले बिना कार्ड से ही स्थिति बदलना",
+    "roadmap.item.2.0.0.improvements.4":
+        "अधिक संपादन विकल्पों वाली नई प्रोफ़ाइल",
+    "roadmap.item.2.0.0.improvements.5":
+        "नए यूज़र के लिए बेहतर होम पेज",
+    "roadmap.item.2.0.0.improvements.6":
+        "बेहतर नेविगेशन और अनुभव",
+    "roadmap.item.2.0.0.improvements.7":
+        "मोबाइल पर बेहतर अनुकूलन",
+    "roadmap.item.2.0.0.improvements.8":
+        "प्रदर्शन और लोड समय में सुधार",
+    "roadmap.item.2.0.0.fixes.1":
+        "इंटरफ़ेस की कई असंगतियाँ ठीक कीं",
+    "roadmap.item.2.0.0.fixes.2":
+        "लॉगिन की विशेष स्थितियाँ ठीक कीं",
+    "roadmap.item.2.0.0.fixes.3":
+        "त्रुटि प्रबंधन और संदेश बेहतर किए",
+    "roadmap.item.2.0.0.fixes.4":
+        "डेटाबेस का अनुकूलन",
+    "roadmap.item.1.0.0.title":
+        "रीयल-टाइम कीमत तुलना की रिलीज़",
+    "roadmap.item.1.0.0.description":
+        "आधिकारिक रिलीज़, जिसमें रीयल-टाइम कीमत तुलना और अनुभव में बड़े सुधार हैं।",
+    "roadmap.item.1.0.0.features.1":
+        "रीयल-टाइम कीमत तुलना सिस्टम",
+    "roadmap.item.1.0.0.features.2":
+        "सफलता और त्रुटि की सूचनाएँ",
+    "roadmap.item.1.0.0.features.3":
+        "डिफ़ॉल्ट यूज़र तस्वीर",
+    "roadmap.item.1.0.0.features.4":
+        "सर्वर से यूज़र डेटा लाना",
+    "roadmap.item.1.0.0.improvements.1":
+        "गेम स्थिति अपडेट विंडो बेहतर",
+    "roadmap.item.1.0.0.improvements.2":
+        "प्रोफ़ाइल पेज और यूज़र मेनू में सुधार",
+    "roadmap.item.1.0.0.improvements.3":
+        "सर्वर से डेटा लाकर प्रदर्शन सुधारा",
+    "roadmap.item.1.0.0.fixes.1":
+        "अनावश्यक फ़ाइलों की सफ़ाई",
+    "roadmap.item.1.0.0.fixes.2":
+        "इंटरफ़ेस और मोबाइल दृश्य की मरम्मत",
+    "roadmap.item.beta-6.title":
+        "कानूनी जानकारी और नीतियाँ",
+    "roadmap.item.beta-6.description":
+        "कानूनी पेज और गोपनीयता नीतियाँ जोड़ी गईं।",
+    "roadmap.item.beta-6.features.1":
+        "सेवा शर्तें",
+    "roadmap.item.beta-6.features.2":
+        "गोपनीयता नीति",
+    "roadmap.item.beta-6.features.3":
+        "फ़ुटर में डेवलपर की जानकारी",
+    "roadmap.item.beta-6.improvements.1":
+        "कानूनी पेजों का बेहतर ढाँचा",
+    "roadmap.item.beta-6.improvements.2":
+        "फ़ुटर की पूरी जानकारी",
+    "roadmap.item.beta-5.title":
+        "गेम प्रबंधन सिस्टम",
+    "roadmap.item.beta-5.description":
+        "गेम की स्थिति प्रबंधन का पूरा सिस्टम बनाया गया।",
+    "roadmap.item.beta-5.features.1":
+        "यूज़र के अनुसार गेम की स्थिति देने वाला API",
+    "roadmap.item.beta-5.features.2":
+        "गेम सूचियों के लिए IGDB डेटा",
+    "roadmap.item.beta-5.features.3":
+        "दोबारा इस्तेमाल होने वाला गेम कार्ड",
+    "roadmap.item.beta-5.features.4":
+        "गेम सूचियों में पेजिंग",
+    "roadmap.item.beta-5.improvements.1":
+        "अनुरोध सीमा का अनुकूलन (60 प्रति मिनट)",
+    "roadmap.item.beta-5.improvements.2":
+        "कंपोनेंट का बेहतर संगठन",
+    "roadmap.item.beta-5.fixes.1":
+        "डिप्लॉय और इमेज कॉन्फ़िगरेशन की मरम्मत",
+    "roadmap.item.beta-5.fixes.2":
+        "डेटाबेस क्वेरी का अनुकूलन",
+    "roadmap.item.beta-4.title":
+        "यूज़र प्रोफ़ाइल सिस्टम",
+    "roadmap.item.beta-4.description":
+        "यूज़र प्रोफ़ाइल सिस्टम पूरा बनाया गया।",
+    "roadmap.item.beta-4.features.1":
+        "यूज़र प्रोफ़ाइल पेज",
+    "roadmap.item.beta-4.features.2":
+        "अद्वितीय यूज़रनेम सिस्टम",
+    "roadmap.item.beta-4.features.3":
+        "व्यक्तिगत होम पेज",
+    "roadmap.item.beta-4.features.4":
+        "यूज़र सेटिंग्स पेज",
+    "roadmap.item.beta-4.improvements.1":
+        "लॉगिन इंटरफ़ेस बेहतर",
+    "roadmap.item.beta-4.improvements.2":
+        "बेहतर नेविगेशन अनुभव",
+    "roadmap.item.beta-4.fixes.1":
+        "सेटिंग्स पेज के बिल्ड की मरम्मत",
+    "roadmap.item.beta-4.fixes.2":
+        "हर रूट पर लॉगिन की जाँच",
+    "roadmap.item.beta-3.title":
+        "Prisma पर स्थानांतरण",
+    "roadmap.item.beta-3.description":
+        "डेटाबेस को पूरी तरह Prisma ORM पर ले जाया गया।",
+    "roadmap.item.beta-3.features.1":
+        "Prisma ORM का पूरा एकीकरण",
+    "roadmap.item.beta-3.features.2":
+        "अनुकूलित डेटाबेस स्कीमा",
+    "roadmap.item.beta-3.features.3":
+        "Prisma के साथ NextAuth.js अडैप्टर",
+    "roadmap.item.beta-3.improvements.1":
+        "डेटाबेस कनेक्शन का बेहतर प्रबंधन",
+    "roadmap.item.beta-3.improvements.2":
+        "प्रदर्शन के लिए क्वेरी अनुकूलित",
+    "roadmap.item.beta-3.fixes.1":
+        "Prisma डिप्लॉय की मरम्मत",
+    "roadmap.item.beta-3.fixes.2":
+        "API में लॉगिन की जाँच",
+    "roadmap.item.beta-2.title":
+        "प्रदर्शन और इंटरफ़ेस सुधार",
+    "roadmap.item.beta-2.description":
+        "प्रदर्शन का अनुकूलन और इंटरफ़ेस में सुधार।",
+    "roadmap.item.beta-2.improvements.1":
+        "बेहतर प्रदर्शन के लिए img की जगह Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "खाली परिणाम वाला कंपोनेंट बेहतर",
+    "roadmap.item.beta-2.improvements.3":
+        "डेटाबेस कनेक्शन का अनुकूलन",
+    "roadmap.item.beta-2.fixes.1":
+        "डिप्लॉय और IGDB प्रॉक्सी की मरम्मत",
+    "roadmap.item.beta-2.fixes.2":
+        "विंडो में स्थिति का ऑटो-फ़िल",
+    "roadmap.item.beta-1.title":
+        "पहला बीटा संस्करण",
+    "roadmap.item.beta-1.description":
+        "Game9K का पहला बीटा संस्करण, साथ में बुनियादी लॉगिन और नेविगेशन।",
+    "roadmap.item.beta-1.features.1":
+        "बुनियादी Google OAuth लॉगिन",
+    "roadmap.item.beta-1.features.2":
+        "रेस्पॉन्सिव नेविगेशन बार",
+    "roadmap.item.beta-1.features.3":
+        "IGDB API से जुड़ी गेम खोज",
+    "roadmap.item.beta-1.features.4":
+        "गेम विवरण पेज",
+    "roadmap.item.beta-1.features.5":
+        "गेम स्थिति अपडेट सिस्टम",
+    "about.title":
+        "Game9K के बारे में",
+    "about.subtitle":
+        "सबके लिए तुरंत खेलने वाला गेम पोर्टल: खोलें और खेलें, अपनी प्रगति देखें, दोस्तों को बुलाएँ।",
+    "about.missionTitle":
+        "हमारा मिशन",
+    "about.missionP1":
+        "Game9K सबसे अच्छे वेब गेम चुनता है ताकि आप फ़ोन या कंप्यूटर पर तुरंत खेल सकें, बिना इंस्टॉल और बिना अकाउंट।",
+    "about.missionP2":
+        "हर राउंड मायने रखता है: आपके रिकॉर्ड, स्ट्रीक और कौशल हर गेम में बढ़ते हैं, और दोस्तों को बुलाने के लिए एक लिंक काफ़ी है।",
+    "about.communityTitle":
+        "समुदाय-संचालित",
+    "about.communityP1":
+        "लेकिन Game9K सिर्फ़ निजी ट्रैकर नहीं है; यह खिलाड़ियों द्वारा खिलाड़ियों के लिए बनाया गया समुदाय-संचालित मंच है।",
+    "about.communityP2":
+        "चाहे आप नए गेम खोजना चाहें, अपना मौजूदा संग्रह वर्गीकृत करना चाहें, या दोस्तों के साथ अपनी गेम सूची साझा करना चाहें, Game9K आपके लिए है। हमारा लक्ष्य गेमर्स को जोड़ना है, ऐसी जगह बनाना जहाँ आप अपने अनुभव साझा करें और नए अनुभव खोजें।",
+    "about.offerTitle":
+        "हम क्या देते हैं",
+    "about.offer1Title":
+        "गेम प्रबंधन",
+    "about.offer1Text":
+        "कस्टम स्थिति ट्रैकिंग, प्रगति निगरानी और व्यक्तिगत श्रेणियों के साथ अपना गेम संग्रह व्यवस्थित करें।",
+    "about.offer2Title":
+        "खोज",
+    "about.offer2Text":
+        "उन्नत खोज फ़िल्टर, ट्रेंडिंग गेम और व्यक्तिगत सुझावों के साथ हज़ारों गेम खोजें।",
+    "about.offer3Title":
+        "समुदाय",
+    "about.offer3Text":
+        "साथी गेमर्स से जुड़ें, अपनी गेमिंग यात्रा साझा करें और समुदाय सुविधाओं से नए गेम खोजें।",
+    "about.offer4Title":
+        "क्रॉस-प्लेटफ़ॉर्म",
+    "about.offer4Text":
+        "हमारे रिस्पॉन्सिव डिज़ाइन के साथ कहीं से भी अपनी गेम लाइब्रेरी खोलें, जो हर डिवाइस पर काम करता है।",
+    "about.futureTitle":
+        "आगे की ओर",
+    "about.futureP1":
+        "आगे Game9K वियतनामी गेम स्टूडियो के लिए खुलेगा: गेम भेजें, असली आँकड़े देखें और कमाई का बड़ा हिस्सा पाएँ।",
+    "about.futureP2":
+        "पूरा प्लान रोडमैप पेज पर है। मज़े से खेलें!",
+    "about.contactTitle":
+        "संपर्क करें",
+    "about.contactText":
+        "सुझाव, प्रतिक्रिया है, या बस हैलो कहना है? हमें आपसे सुनना अच्छा लगेगा!",
+    "about.contactButton":
+        "हमसे संपर्क करें",
+    "nav.profile":
+        "प्रोफ़ाइल",
+    "nav.settings":
+        "सेटिंग्स",
+    "nav.adminPanel":
+        "एडमिन पैनल",
+    "nav.logout":
+        "लॉग आउट",
+    "settings.steamAccount":
+        "Steam खाता",
+    "settings.steamLinked":
+        "Steam सफलतापूर्वक जुड़ा।",
+    "settings.steamNotLinkedText":
+        "Steam से साइन इन करने और Steam आधारित सुविधाएँ पाने के लिए अपना Steam खाता जोड़ें।",
+    "settings.steamLink":
+        "Steam जोड़ें",
+    "settings.steamUnlink":
+        "Steam हटाएँ",
+    "settings.steamUnlinked":
+        "Steam सफलतापूर्वक हटाया गया।",
+    "settings.steamLinkFailed":
+        "Steam खाता जोड़ना विफल रहा।",
+    "settings.steamLinkError":
+        "Steam जोड़ते समय अप्रत्याशित त्रुटि।",
+    "settings.steamUnlinkFailed":
+        "Steam हटाना विफल रहा।",
+    "settings.steamUnlinkError":
+        "Steam हटाते समय अप्रत्याशित त्रुटि।",
+    "settings.steamAlreadyLinked":
+        "यह Steam खाता पहले से किसी दूसरे खाते से जुड़ा है।",
+    "gameinfo.ratings":
+        "रेटिंग",
+    "gameinfo.igdbCommunity":
+        "IGDB समुदाय",
+    "gameinfo.igdbCritics":
+        "IGDB समीक्षक",
+    "gameinfo.igdbRating":
+        "IGDB रेटिंग",
+    "gameinfo.userReviews":
+        "उपयोगकर्ता समीक्षाएँ",
+    "gameinfo.gameDetails":
+        "गेम विवरण",
+    "gameinfo.genres":
+        "शैलियाँ",
+    "gameinfo.themes":
+        "थीम",
+    "gameinfo.perspective":
+        "दृष्टिकोण",
+    "gameinfo.gameModes":
+        "गेम मोड",
+    "gameinfo.releaseDate":
+        "रिलीज़ तिथि",
+    "gameinfo.platforms":
+        "प्लेटफ़ॉर्म",
+    "gameinfo.languageSupport":
+        "भाषा समर्थन",
+    "gameinfo.filterLanguages":
+        "भाषाएँ फ़िल्टर करें...",
+    "gameinfo.noLanguages":
+        "कोई भाषा नहीं मिली।",
+    "gameinfo.involvedCompanies":
+        "शामिल कंपनियाँ",
+    "gameinfo.developer":
+        "डेवलपर",
+    "gameinfo.porting":
+        "पोर्टिंग",
+    "gameinfo.publisher":
+        "प्रकाशक",
+    "gameinfo.supporting":
+        "सहायक",
+    "gameinfo.shareThisGame":
+        "यह गेम साझा करें",
+    "gamepage.summary":
+        "सारांश",
+    "gamepage.story":
+        "कहानी",
+    "gamepage.bestDeals":
+        "सबसे अच्छे ऑफ़र",
+    "gamepage.viewAllDeals":
+        "सभी {count} ऑफ़र देखें",
+    "gamepage.expandedGames":
+        "विस्तारित गेम",
+    "gamepage.expansions":
+        "विस्तार",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "बंडल",
+    "gamepage.remakes":
+        "रीमेक",
+    "gamepage.remasters":
+        "रीमास्टर",
+    "gamepage.parentGame":
+        "मूल गेम",
+    "gamepage.standaloneExpansions":
+        "स्वतंत्र विस्तार",
+    "gamepage.forks":
+        "शाखाएँ",
+    "gamepage.similarGames":
+        "मिलते-जुलते गेम",
+    "reviews.title":
+        "समीक्षाएँ",
+    "reviews.count":
+        "इस गेम की {count} समीक्षाएँ",
+    "reviews.write":
+        "समीक्षा लिखें",
+    "reviews.loginToWrite":
+        "समीक्षा लिखने के लिए साइन इन करें",
+    "reviews.emptyTitle":
+        "पहली समीक्षा आप लिखें!",
+    "reviews.emptyText":
+        "अपनी राय साझा करें और दूसरे खिलाड़ियों को यह गेम खोजने में मदद करें।",
+    "reviews.loadingTitle":
+        "समीक्षाएँ लोड हो रही हैं",
+    "reviews.loadingText":
+        "नवीनतम समीक्षाएँ लाई जा रही हैं...",
+    "reviews.errorTitle":
+        "समीक्षाएँ लोड नहीं हो सकीं",
+    "reviews.tryAgain":
+        "पुनः प्रयास करें",
+    "reviews.noneTitle":
+        "अभी कोई समीक्षा नहीं",
+    "reviews.noneText":
+        "{username} ने अभी तक कोई समीक्षा नहीं लिखी है।",
+    "reviews.updating":
+        "अपडेट हो रहा है...",
+    "reviews.sortDate":
+        "तिथि",
+    "reviews.sortRating":
+        "रेटिंग",
+    "reviews.pageOf":
+        "पृष्ठ {page} / {total}",
+    "reviews.previous":
+        "पिछला",
+    "reviews.next":
+        "अगला",
+    "reviews.edited":
+        "संपादित",
+    "reviews.noText":
+        "कोई समीक्षा पाठ नहीं दिया गया",
+    "review.edit":
+        "संपादित करें",
+    "review.delete":
+        "हटाएँ",
+    "review.deleteAsAdmin":
+        "एडमिन के रूप में हटाएँ",
+    "review.report":
+        "रिपोर्ट करें",
+    "review.ban":
+        "प्रतिबंध",
+    "review.deleteTitle":
+        "समीक्षा हटाएँ",
+    "review.cannotUndo":
+        "यह क्रिया पूर्ववत नहीं की जा सकती",
+    "review.deleteConfirm":
+        "क्या आप वाकई यह समीक्षा हटाना चाहते हैं? यह क्रिया स्थायी है और पूर्ववत नहीं हो सकती।",
+    "review.deleteConfirmAdmin":
+        "क्या आप वाकई एडमिन के रूप में यह समीक्षा हटाना चाहते हैं? यह क्रिया स्थायी है और पूर्ववत नहीं हो सकती।",
+    "review.showLess":
+        "कम दिखाएँ",
+    "review.showMore":
+        "और दिखाएँ",
+    "review.reportTitle":
+        "समीक्षा रिपोर्ट करें",
+    "review.reportSubtitle":
+        "बताएँ कि यह समीक्षा अनुचित या अपमानजनक क्यों है।",
+    "review.reportReason":
+        "कारण",
+    "review.reportPlaceholder":
+        "समस्या का वर्णन करें (जैसे उत्पीड़न, घृणास्पद भाषण, स्पैम आदि)",
+    "review.reportSubmitted":
+        "रिपोर्ट भेज दी गई। समुदाय को सुरक्षित रखने में मदद के लिए धन्यवाद।",
+    "review.reportSubmit":
+        "रिपोर्ट भेजें",
+    "review.reporting":
+        "भेजा जा रहा है...",
+    "review.banTitle":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "review.banPermanent":
+        "यह क्रिया स्थायी है",
+    "review.banConfirm":
+        "क्या आप वाकई उपयोगकर्ता {name} पर प्रतिबंध लगाना चाहते हैं? इससे उपयोगकर्ता साइट की किसी भी सुविधा का उपयोग नहीं कर पाएगा।",
+    "review.banReasonLabel":
+        "प्रतिबंध का कारण:",
+    "review.banReasonPlaceholder":
+        "प्रतिबंध का कारण लिखें...",
+    "review.banning":
+        "प्रतिबंध लगाया जा रहा है...",
+    "review.banAction":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "review.banFailed":
+        "उपयोगकर्ता पर प्रतिबंध नहीं लगाया जा सका",
+    "review.counter":
+        "{count}/500 अक्षर",
+    "reviewform.editTitle":
+        "समीक्षा संपादित करें",
+    "reviewform.writeTitle":
+        "समीक्षा लिखें",
+    "reviewform.editSubtitle":
+        "इस गेम के बारे में अपनी राय अपडेट करें",
+    "reviewform.writeSubtitle":
+        "इस गेम के बारे में अपनी राय साझा करें",
+    "reviewform.ratingLabel":
+        "रेटिंग *",
+    "reviewform.opinionLabel":
+        "राय (वैकल्पिक)",
+    "reviewform.opinionPlaceholder":
+        "इस गेम के बारे में अपनी राय साझा करें... (अधिकतम 2000 अक्षर)",
+    "reviewform.opinionHelp":
+        "बताएँ कि आपको क्या पसंद आया या नहीं: गेमप्ले, ग्राफ़िक्स, कहानी आदि।",
+    "reviewform.publish":
+        "समीक्षा प्रकाशित करें",
+    "reviewform.update":
+        "समीक्षा अपडेट करें",
+    "reviewform.saving":
+        "सहेजा जा रहा है...",
+    "reviewform.selectRating":
+        "कृपया रेटिंग चुनें।",
+    "share.text":
+        "Game9K पर {title} देखें!",
+    "share.twitter":
+        "Twitter पर साझा करें",
+    "share.facebook":
+        "Facebook पर साझा करें",
+    "share.reddit":
+        "Reddit पर साझा करें",
+    "share.whatsapp":
+        "WhatsApp पर साझा करें",
+    "share.copy":
+        "लिंक कॉपी करें",
+    "share.copied":
+        "लिंक कॉपी हो गया",
+    "errors.gameNotFoundTitle":
+        "ओह! गेम नहीं मिला",
+    "errors.gameNotFoundText":
+        "क्षमा करें, आप जो गेम खोज रहे हैं वह हमें नहीं मिला।",
+    "errors.userNotFoundTitle":
+        "ओह! उपयोगकर्ता नहीं मिला",
+    "errors.userNotFoundText":
+        "क्षमा करें, आप जो उपयोगकर्ता खोज रहे हैं वह हमें नहीं मिला।",
+    "errors.privateProfileTitle":
+        "निजी प्रोफ़ाइल",
+    "errors.privateProfileText":
+        "यह प्रोफ़ाइल निजी है और इसे देखा नहीं जा सकता।",
+    "banned.title":
+        "खाता निलंबित",
+    "banned.text":
+        "उपयोग की शर्तों का उल्लंघन करने के कारण आपका खाता निलंबित कर दिया गया है। आप साइट की किसी भी सुविधा का उपयोग नहीं कर सकते।",
+    "banned.contact":
+        "यदि आपको लगता है कि यह गलती से हुआ है, तो सहायता टीम से संपर्क करें।",
+    "banned.signOut":
+        "लॉग आउट",
+    "adminView.title":
+        "एडमिन दृश्य: यह एक निजी प्रोफ़ाइल है",
+    "adminView.text":
+        "एडमिनिस्ट्रेटर के रूप में आप गोपनीयता सेटिंग्स की परवाह किए बिना सभी प्रोफ़ाइल देख सकते हैं।",
+    "legal.navTerms":
+        "सेवा की शर्तें",
+    "legal.navPrivacy":
+        "गोपनीयता नीति",
+    "cancel":
+        "रद्द करें",
+    "review.close":
+        "बंद करें",
+    "reviews.errorCreating":
+        "समीक्षा बनाने में त्रुटि",
+    "reviews.errorUpdating":
+        "समीक्षा अपडेट करने में त्रुटि",
+    "reviews.errorDeleting":
+        "समीक्षा हटाने में त्रुटि",
+    "reviews.pageLabel":
+        "पृष्ठ",
+    "reviews.pageOfTail":
+        "/ {total}",
+    "modal.trackProgress":
+        "अपनी प्रगति ट्रैक करें",
+    "modal.trackSubtitle":
+        "इस गेम के साथ अपना इतिहास दर्ज करें!",
+    "modal.status":
+        "स्थिति",
+    "modal.update":
+        "स्थिति अपडेट करें",
+    "modal.updating":
+        "अपडेट हो रहा है...",
+    "modal.updateSuccess":
+        "गेम स्थिति सफलतापूर्वक अपडेट हुई",
+    "modal.updateFailed":
+        "गेम स्थिति अपडेट नहीं हो सकी। कृपया पुनः प्रयास करें।",
+    "adm.pageTitle":
+        "एडमिन डैशबोर्ड",
+    "adm.pageSubtitle":
+        "उपयोगकर्ता, समीक्षाएँ और सिस्टम सेटिंग्स प्रबंधित करें",
+    "adm.tabUsers":
+        "उपयोगकर्ता प्रबंधन",
+    "adm.tabReviews":
+        "समीक्षा प्रबंधन",
+    "adm.tabReports":
+        "रिपोर्ट",
+    "adm.tabStats":
+        "सिस्टम आँकड़े",
+    "adm.tabSecurity":
+        "सुरक्षा सेटिंग्स",
+    "adm.tabAudit":
+        "ऑडिट लॉग",
+    "adm.loading":
+        "लोड हो रहा है...",
+    "adm.searchUsers":
+        "उपयोगकर्ता खोजें...",
+    "adm.allRoles":
+        "सभी भूमिकाएँ",
+    "adm.roleUsers":
+        "उपयोगकर्ता",
+    "adm.roleAdmins":
+        "एडमिन",
+    "adm.allStatus":
+        "सभी स्थितियाँ",
+    "adm.statusActive":
+        "सक्रिय",
+    "adm.statusBanned":
+        "प्रतिबंधित",
+    "adm.usersFound":
+        "{count} उपयोगकर्ता मिले",
+    "adm.adminBadge":
+        "एडमिन",
+    "adm.bannedBadge":
+        "प्रतिबंधित",
+    "adm.joined":
+        "{when} को जुड़े",
+    "adm.reviewsCount":
+        "{count} समीक्षाएँ",
+    "adm.gamesCount":
+        "{count} गेम",
+    "adm.banUser":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "adm.unbanUser":
+        "प्रतिबंध हटाएँ",
+    "adm.banTitle":
+        "उपयोगकर्ता पर प्रतिबंध",
+    "adm.banWillBan":
+        "इससे {name} पर स्थायी रूप से प्रतिबंध लग जाएगा",
+    "adm.banReasonLabel":
+        "प्रतिबंध का कारण:",
+    "adm.banReasonPlaceholder":
+        "इस उपयोगकर्ता पर प्रतिबंध लगाने का कारण दर्ज करें...",
+    "adm.banning":
+        "प्रतिबंध लगाया जा रहा है...",
+    "adm.searchReviews":
+        "समीक्षाएँ खोजें...",
+    "adm.allRatings":
+        "सभी रेटिंग",
+    "adm.stars":
+        "{count} स्टार",
+    "adm.allReviews":
+        "सभी समीक्षाएँ",
+    "adm.edited":
+        "संपादित",
+    "adm.original":
+        "मूल",
+    "adm.reviewsFound":
+        "{count} समीक्षाएँ मिलीं",
+    "adm.reviewForGame":
+        "गेम ID की समीक्षा:",
+    "adm.deleteReview":
+        "समीक्षा हटाएँ",
+    "adm.reports":
+        "रिपोर्ट",
+    "adm.filterAll":
+        "सभी",
+    "adm.filterPending":
+        "लंबित",
+    "adm.filterResolved":
+        "निपटाई गई",
+    "adm.filterDismissed":
+        "खारिज",
+    "adm.colReporter":
+        "रिपोर्ट करने वाला",
+    "adm.colTarget":
+        "लक्ष्य",
+    "adm.colReportedUser":
+        "रिपोर्ट किया गया उपयोगकर्ता",
+    "adm.colReason":
+        "कारण",
+    "adm.colStatus":
+        "स्थिति",
+    "adm.colCreated":
+        "बनाई गई",
+    "adm.colNotes":
+        "नोट्स",
+    "adm.colActions":
+        "क्रियाएँ",
+    "adm.noReports":
+        "कोई रिपोर्ट नहीं मिली",
+    "adm.openTarget":
+        "लक्ष्य खोलें ↗",
+    "adm.viewNotes":
+        "नोट्स देखें",
+    "adm.resolve":
+        "निपटाएँ",
+    "adm.dismiss":
+        "खारिज करें",
+    "adm.total":
+        "कुल: {count}",
+    "adm.prev":
+        "पिछला",
+    "adm.next":
+        "अगला",
+    "adm.pageOf":
+        "पृष्ठ {page} / {total}",
+    "adm.resolveReport":
+        "रिपोर्ट निपटाएँ",
+    "adm.dismissReport":
+        "रिपोर्ट खारिज करें",
+    "adm.addNotes":
+        "अपने निर्णय को दर्ज करने के लिए वैकल्पिक नोट्स जोड़ें।",
+    "adm.resolutionNotes":
+        "निपटान नोट्स",
+    "adm.resolutionPlaceholder":
+        "की गई कार्रवाई का वर्णन करें या संदर्भ दें (वैकल्पिक)",
+    "adm.charsCounter":
+        "{count}/1000 अक्षर",
+    "adm.saving":
+        "सहेजा जा रहा है...",
+    "adm.notesTitle":
+        "निपटान नोट्स",
+    "adm.notesSubtitle":
+        "निपटाते/खारिज करते समय मॉडरेटर द्वारा दिए गए।",
+    "adm.close":
+        "बंद करें",
+    "adm.reportResolved":
+        "रिपोर्ट सफलतापूर्वक निपटाई गई",
+    "adm.reportDismissed":
+        "रिपोर्ट सफलतापूर्वक खारिज की गई",
+    "adm.reportUpdateFailed":
+        "रिपोर्ट अपडेट नहीं हो सकी",
+    "adm.statsTitle":
+        "सिस्टम आँकड़े",
+    "adm.statsSubtitle":
+        "प्लेटफ़ॉर्म गतिविधि और उपयोगकर्ता सहभागिता का अवलोकन",
+    "adm.statsFailed":
+        "आँकड़े लोड नहीं हो सके",
+    "adm.totalUsers":
+        "कुल उपयोगकर्ता",
+    "adm.registeredUsers":
+        "पंजीकृत उपयोगकर्ता",
+    "adm.activeUsers":
+        "सक्रिय उपयोगकर्ता",
+    "adm.nonBanned":
+        "गैर-प्रतिबंधित उपयोगकर्ता",
+    "adm.bannedUsers":
+        "प्रतिबंधित उपयोगकर्ता",
+    "adm.suspendedAccounts":
+        "निलंबित खाते",
+    "adm.totalReviews":
+        "कुल समीक्षाएँ",
+    "adm.allReviewsLabel":
+        "सभी समीक्षाएँ",
+    "adm.gamesTracked":
+        "ट्रैक किए गए गेम",
+    "adm.gamesWithStatus":
+        "स्थिति वाले गेम",
+    "adm.averageRating":
+        "औसत रेटिंग",
+    "adm.overallRating":
+        "समग्र रेटिंग",
+    "adm.reviewsThisMonth":
+        "इस माह की समीक्षाएँ",
+    "adm.newReviews":
+        "नई समीक्षाएँ",
+    "adm.newUsersThisMonth":
+        "इस माह के नए उपयोगकर्ता",
+    "adm.recentRegistrations":
+        "हाल के पंजीकरण",
+    "adm.userActivity":
+        "उपयोगकर्ता गतिविधि",
+    "adm.activeVsBanned":
+        "सक्रिय बनाम प्रतिबंधित उपयोगकर्ता",
+    "adm.percentActive":
+        "{value}% सक्रिय",
+    "adm.reviewActivity":
+        "समीक्षा गतिविधि",
+    "adm.reviewsPerUser":
+        "प्रति उपयोगकर्ता समीक्षाएँ",
+    "adm.avgSuffix":
+        "औसत",
+    "adm.monthlyGrowth":
+        "मासिक वृद्धि",
+    "adm.reviewsAdded":
+        "+{count} समीक्षाएँ",
+    "adm.securityTitle":
+        "सुरक्षा सेटिंग्स",
+    "adm.securitySubtitle":
+        "सुरक्षा सुविधाओं की निगरानी करें और सुरक्षा तंत्र का परीक्षण करें",
+    "adm.activeFeatures":
+        "सक्रिय सुरक्षा सुविधाएँ",
+    "adm.securityTests":
+        "सुरक्षा परीक्षण",
+    "adm.expected":
+        "अपेक्षित:",
+    "adm.runTest":
+        "परीक्षण चलाएँ",
+    "adm.testing":
+        "परीक्षण हो रहा है...",
+    "adm.recommendations":
+        "सुरक्षा सुझाव",
+    "adm.f1Title":
+        "XSS सुरक्षा",
+    "adm.f1Desc":
+        "सभी उपयोगकर्ता-जनित सामग्री के लिए DOMPurify सैनिटाइज़ेशन",
+    "adm.f2Title":
+        "इनपुट सत्यापन",
+    "adm.f2Desc":
+        "Zod स्कीमा के साथ सर्वर-साइड सत्यापन",
+    "adm.f3Title":
+        "भूमिका-आधारित पहुँच नियंत्रण",
+    "adm.f3Desc":
+        "केवल एडमिन के लिए क्रियाएँ, सर्वर-साइड सत्यापन के साथ",
+    "adm.f4Title":
+        "उपयोगकर्ता प्रतिबंध प्रणाली",
+    "adm.f4Desc":
+        "डेटा सफ़ाई के साथ पूर्ण खाता निलंबन",
+    "adm.f5Title":
+        "सामग्री सैनिटाइज़ेशन",
+    "adm.f5Desc":
+        "खतरनाक HTML/JavaScript का स्वचालित निष्कासन",
+    "adm.f6Title":
+        "सत्र प्रबंधन",
+    "adm.f6Desc":
+        "NextAuth.js के साथ सुरक्षित प्रमाणीकरण",
+    "adm.featureStatus":
+        "सक्रिय",
+    "adm.t1Name":
+        "XSS स्क्रिप्ट इंजेक्शन",
+    "adm.t1Desc":
+        "<script> टैग इंजेक्शन का परीक्षण",
+    "adm.t1Expected":
+        "अवरुद्ध और सैनिटाइज़्ड",
+    "adm.t2Name":
+        "JavaScript प्रोटोकॉल",
+    "adm.t2Desc":
+        "लिंक में javascript: प्रोटोकॉल का परीक्षण",
+    "adm.t2Expected":
+        "प्रोटोकॉल हटाया गया",
+    "adm.t3Name":
+        "इवेंट हैंडलर",
+    "adm.t3Desc":
+        "onclick, onerror हैंडलर का परीक्षण",
+    "adm.t3Expected":
+        "इवेंट हैंडलर हटाए गए",
+    "adm.t4Name":
+        "Iframe इंजेक्शन",
+    "adm.t4Desc":
+        "iframe टैग इंजेक्शन का परीक्षण",
+    "adm.t4Expected":
+        "iframe टैग हटाया गया",
+    "adm.testPassed":
+        "परीक्षण सफल! सैनिटाइज़्ड सामग्री: {content}",
+    "adm.testFailed":
+        "परीक्षण विफल: {error}",
+    "adm.testError":
+        "सुरक्षा परीक्षण चलाते समय त्रुटि",
+    "adm.r1Title":
+        "नियमित सुरक्षा ऑडिट",
+    "adm.r1Desc":
+        "समय-समय पर सुरक्षा समीक्षा और पेनेट्रेशन परीक्षण करें",
+    "adm.r2Title":
+        "उपयोगकर्ता गतिविधि पर नज़र",
+    "adm.r2Desc":
+        "संदिग्ध पैटर्न और असामान्य व्यवहार ट्रैक करें",
+    "adm.r3Title":
+        "निर्भरताएँ अद्यतन रखें",
+    "adm.r3Desc":
+        "सभी पैकेज और निर्भरताएँ नियमित रूप से अपडेट करें",
+    "adm.r4Title":
+        "बैकअप रणनीति",
+    "adm.r4Desc":
+        "नियमित डेटाबेस बैकअप और आपदा रिकवरी योजना लागू करें",
+    "adm.auditTitle":
+        "ऑडिट लॉग",
+    "adm.auditSubtitle":
+        "सुरक्षा और अनुपालन के लिए सभी एडमिन क्रियाएँ देखें",
+    "adm.filterByAction":
+        "क्रिया से फ़िल्टर करें...",
+    "adm.filterByAdminId":
+        "एडमिन ID से फ़िल्टर करें (UUID प्रारूप)...",
+    "adm.invalidUuid":
+        "अमान्य UUID प्रारूप। अपेक्षित: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "सभी प्रकार",
+    "adm.typeUser":
+        "उपयोगकर्ता",
+    "adm.typeReview":
+        "समीक्षा",
+    "adm.typeSystem":
+        "सिस्टम",
+    "adm.logsFound":
+        "{count} लॉग मिले • पृष्ठ {page} / {total}",
+    "adm.labelAdmin":
+        "एडमिन:",
+    "adm.labelTarget":
+        "लक्ष्य:",
+    "adm.labelDetails":
+        "विवरण:",
+    "adm.reportLoadFailed":
+        "रिपोर्ट लोड नहीं हो सकीं",
+    "adm.banError":
+        "उपयोगकर्ता पर प्रतिबंध लगाने में त्रुटि",
+    "adm.unbanError":
+        "प्रतिबंध हटाने में त्रुटि",
+    "adm.deleteReviewError":
+        "समीक्षा हटाने में त्रुटि",
+    "adm.actionUserBanned":
+        "उपयोगकर्ता प्रतिबंधित",
+    "adm.actionUserUnbanned":
+        "प्रतिबंध हटाया गया",
+    "adm.actionReviewDeleted":
+        "समीक्षा हटाई गई",
+    "adm.actionAdminLogin":
+        "एडमिन लॉगिन",
+    "adm.typeGame":
+        "गेम",
+    "adm.previous":
+        "पिछला",
+    "a11y.homeLink":
+        "होम पेज पर जाएँ",
+    "a11y.profilePicture":
+        "प्रोफ़ाइल तस्वीर",
+    "a11y.userProfileImage":
+        "{name} — प्रोफ़ाइल छवि",
+    "a11y.gameScreenshot":
+        "गेम स्क्रीनशॉट",
+    "a11y.screenshotIndex":
+        "गेम स्क्रीनशॉट {index}",
+    "a11y.prevScreenshots":
+        "पिछले स्क्रीनशॉट",
+    "a11y.nextScreenshots":
+        "अगले स्क्रीनशॉट",
+    "rating.clickToViewReviews":
+        "समीक्षाएँ देखने के लिए क्लिक करें",
+    "rating.reviewCount":
+        "({count} समीक्षाएँ)",
+    "rating.excellent":
+        "बेहतरीन",
+    "rating.veryGood":
+        "बहुत अच्छा",
+    "rating.good":
+        "अच्छा",
+    "rating.regular":
+        "साधारण",
+    "rating.bad":
+        "खराब",
+    "search.loading":
+        "लोड हो रहा है...",
+    "search.minChars":
+        "खोजने के लिए कम से कम 3 अक्षर दर्ज करें।",
+    "search.viewMore":
+        "और परिणाम देखें...",
+    "search.shortcut":
+        "शॉर्टकट: {key} + K",
+    "search.arcadeTitle":
+        "तुरंत खेलें",
+    "search.arcadeCount":
+        "{count} तुरंत खेलने वाले गेम",
+    "search.arcadeHeading":
+        "तुरंत खेलें ({count})",
+    "search.plan.heading":
+        "व्यक्तिगत गेम प्लान",
+    "search.plan.forTerm":
+        "के लिए: {term}",
+    "search.plan.stage1":
+        "चरण 1 — वार्म-अप और पहली चिंगारी",
+    "search.plan.stage1Desc":
+        "5 मिनट · आसान शुरुआत, पहली स्क्रीन लगभग हमेशा जीतने योग्य",
+    "search.plan.stage2":
+        "चरण 2 — मुख्य कौशल",
+    "search.plan.stage2Desc":
+        "10 मिनट · ऐसे गेम जो ठीक वही कौशल सिखाते हैं जिनकी आपको ज़रूरत है",
+    "search.plan.stage3":
+        "चरण 3 — अभ्यास और जुड़ाव",
+    "search.plan.stage3Desc":
+        "5 मिनट · हल्का मिशन, साझा करने लायक हाइलाइट कार्ड के साथ समापन",
+    "search.plan.stageMinutes":
+        "{minutes} मिनट",
+    "search.plan.start":
+        "अभी चरण 1 शुरू करें",
+    "search.plan.share":
+        "यह प्लान साझा करें",
+    "search.plan.copied":
+        "लिंक कॉपी हो गया!",
+    "search.plan.familyTipTitle":
+        "सोचिए:",
+    "search.plan.familyTip":
+        "आज के खेल में किस चुनौती ने सबसे ज़्यादा धैर्य माँगा?",
+    "search.plan.empty":
+        "अभी प्लान बनाने के लिए पर्याप्त संकेत नहीं — अपना लक्ष्य और विस्तार से बताएं।",
+    "search.plan.badge":
+        "इस विवरण से गेम प्लान बनाएं →",
+    "search.plan.verseCard":
+        "लाइट कार्ड · {ref}",
+    "search.plan.pick1":
+        "तुरंत खेलें, पहली स्क्रीन लगभग हमेशा जीतने योग्य",
+    "search.plan.pick2":
+        "आपके विवरण के कौशलों से मेल",
+    "search.plan.pick3":
+        "गर्मजोशी और रचनात्मक — सत्र का सहज अंत",
+    "search.plan.privacy":
+        "सुझाव आपके डिवाइस पर ही चलते हैं — कोई डेटा फ़ोन से बाहर नहीं जाता।",
+    "search.plan.progressChip":
+        "{done}/{total} चरण",
+    "search.plan.continueStage":
+        "चरण {n} जारी रखें",
+    "search.plan.completeTitle":
+        "🎉 यात्रा पूरी!",
+    "search.plan.completeSub":
+        "{minutes} मज़ेदार मिनट — तीनों चरण पूरे।",
+    "search.plan.actionTitle":
+        "ज़िंदगी में उतारें:",
+    "search.plan.sendParents":
+        "दोस्त को भेजें",
+    "search.plan.backToPlan":
+        "प्लान पर लौटें",
+    "search.plan.sharedLabel":
+        "एक दोस्त ने यह प्लान आपके साथ साझा किया:",
+    "search.plan.retrySearch":
+        "फिर से वर्णन करें",
+    "play.planBar.stage":
+        "चरण {n}/3",
+    "play.planBar.done":
+        "पूरा हुआ ✓",
+    "play.planBar.back":
+        "प्लान पर लौटें",
+    "nav.passport":
+        "पासपोर्ट",
+    "passport.title":
+        "खोजकर्ता पासपोर्ट",
+    "passport.subtitle":
+        "इस डिवाइस पर {plans} यात्राएँ",
+    "passport.badgesTitle":
+        "बैज",
+    "passport.shield":
+        "साप्ताहिक ढाल — बीमारी की छुट्टी का कोई नुकसान नहीं",
+    "passport.xpNote":
+        "XP Loyalty — Launchpad पर अगले नेक गेम के वोट में खर्च करें",
+    "passport.empty":
+        "इस डिवाइस पर अभी कोई यात्रा नहीं — गेम प्लान बनाकर देखें!",
+    "passport.cta":
+        "गेम प्लान बनाएं",
+    "passport.open":
+        "पासपोर्ट देखें",
+    "passport.badge1Name":
+        "पहली चिंगारी",
+    "passport.badge1Desc":
+        "पहली यात्रा पूरी करें (3/3 चरण)",
+    "passport.badge2Name":
+        "संख्या जादूगर",
+    "passport.badge2Desc":
+        "गणित-अक्ष वाली 5 यात्राएँ",
+    "passport.badge3Name":
+        "अच्छा दोस्त",
+    "passport.badge3Desc":
+        "साझा व टीमवर्क अक्ष वाली 5 यात्राएँ",
+    "passport.badge4Name":
+        "अच्छा श्रोता",
+    "passport.badge4Desc":
+        "श्रवण अक्ष वाली 3 यात्राएँ (Lc 11,28)",
+    "passport.badge5Name":
+        "रचनाकार",
+    "passport.badge5Desc":
+        "रचनात्मकता अक्ष वाली 3 यात्राएँ (St 1,27)",
+    "passport.badge6Name":
+        "संदेशवाहक",
+    "passport.badge6Desc":
+        "दोस्तों के साथ 10 प्लान साझा करें",
+    "nav.playground":
+        "प्लेग्राउंड",
+    "playground.title":
+        "क्यूरेशन प्लेग्राउंड",
+    "playground.subtitle":
+        "Game9K Portal 5 मानदंडों से गेम की समीक्षा करता है — सब कुछ डिवाइस पर, कैटलॉग से।",
+    "playground.stepOf":
+        "चरण {current}/{total}",
+    "playground.criteriaTitle":
+        "Portal मानदंड",
+    "playground.c1":
+        "पूरा प्रोफ़ाइल — नाम + विवरण",
+    "playground.c2":
+        "कौशल या सद्गुण अक्ष हो",
+    "playground.c3":
+        "सुरक्षित छवि (HTTPS)",
+    "playground.c4":
+        "सैंडबॉक्स-तैयार (HTTPS)",
+    "playground.c5":
+        "विवरण में असली बारीकी",
+    "playground.score":
+        "{passed}/5 मानदंड पूरे",
+    "playground.verdict":
+        "Game9K Portal मानक पूरा",
+    "playground.verdictFail":
+        "मानक पूरा नहीं — दोबारा देखें",
+    "playground.next":
+        "अगला गेम",
+    "playground.play":
+        "अभी खेलें",
+    "playground.note":
+        "मानदंड इसी पेज पर चलते हैं — देखते समय कोई API कॉल नहीं, डेटा डिवाइस से बाहर नहीं जाता।",
+    "pagination.prev":
+        "पिछला पृष्ठ",
+    "pagination.next":
+        "अगला पृष्ठ",
+    "pagination.page":
+        "पृष्ठ {n}",
+    "search.igdbTitle":
+        "IGDB के गेम",
+    "game.unknownName":
+        "अज्ञात नाम",
+    "game.unknownCategory":
+        "अज्ञात श्रेणी",
+    "game.unknownGenre":
+        "अज्ञात विधा",
+    "game.unknownPlatforms":
+        "अज्ञात प्लेटफ़ॉर्म",
+    "game.unknownReleaseDate":
+        "अज्ञात रिलीज़ तिथि",
+    "game.releasedOn":
+        "रिलीज़: {date}",
+    "game.releasedYear":
+        "{year} में रिलीज़",
+    "signIn.steam":
+        "Steam से साइन इन करें",
+    "auth.errorTitle":
+        "क्षमा करें, कुछ गड़बड़ हो गई।",
+    "auth.errorBackPrefix":
+        "फिर से साइन इन करने के लिए, ",
+    "auth.successTitle":
+        "आप साइन इन हो गए!",
+    "auth.successBackPrefix":
+        "आपके रिकॉर्ड और स्ट्रीक अब हर डिवाइस पर सुरक्षित हैं। होम पेज पर जाने के लिए, ",
+    "auth.clickHere":
+        "यहाँ क्लिक करें",
+    "modal.selectStatus":
+        "कृपया एक स्थिति चुनें",
+    "error.profileLoad":
+        "प्रोफ़ाइल लोड करते समय त्रुटि हुई। कृपया बाद में पुनः प्रयास करें।",
+    "review.you":
+        "आप",
+    "review.adminView":
+        "एडमिन दृश्य",
+    "review.anonymousUser":
+        "अनाम उपयोगकर्ता",
+    "review.unknownUser":
+        "उपयोगकर्ता",
+    "review.reportSubmitFailed":
+        "रिपोर्ट सबमिट नहीं हो सकी",
+    "review.reportSubmitError":
+        "रिपोर्ट सबमिट करने में त्रुटि",
+    "review.reportSubmitSuccess":
+        "रिपोर्ट सबमिट हो गई। समुदाय को सुरक्षित रखने में मदद के लिए धन्यवाद।",
+    "settings.usernameRequired":
+        "उपयोगकर्ता नाम आवश्यक है",
+    "settings.usernameTooShort":
+        "उपयोगकर्ता नाम कम से कम 3 अक्षरों का होना चाहिए",
+    "settings.usernameTooLong":
+        "उपयोगकर्ता नाम 255 अक्षरों से कम होना चाहिए",
+    "settings.usernameCharset":
+        "उपयोगकर्ता नाम में केवल अक्षर, संख्याएँ, अंडरस्कोर (_) और हाइफ़न (-) हो सकते हैं। स्पेस की अनुमति नहीं है।",
+    "settings.usernameStart":
+        "उपयोगकर्ता नाम अक्षर या संख्या से शुरू होना चाहिए",
+    "settings.usernameEnd":
+        "उपयोगकर्ता नाम अक्षर या संख्या पर समाप्त होना चाहिए",
+    "a11y.gameCover":
+        "{name} कवर चित्र",
+    "a11y.storeLogo":
+        "{name} लोगो",
+    "err.reviewExists":
+        "आप इस गेम की समीक्षा पहले ही कर चुके हैं",
+    "err.reviewNotFound":
+        "समीक्षा नहीं मिली",
+    "err.reviewInvalid":
+        "समीक्षा की सामग्री मान्य नहीं है",
+    "err.reviewTooLong":
+        "समीक्षा 2000 अक्षरों से अधिक नहीं हो सकती",
+    "err.reviewDangerous":
+        "समीक्षा में संभावित हानिकारक कोड है",
+    "err.reviewRewritten":
+        "साफ़ करते समय समीक्षा बहुत अधिक बदल गई",
+    "err.reportDuplicate":
+        "आप इस सामग्री की शिकायत पहले ही कर चुके हैं",
+    "err.reportTargetMissing":
+        "शिकायत की गई सामग्री नहीं मिली",
+    "err.banAdmin":
+        "एडमिन खाते निलंबित नहीं किए जा सकते",
+    "err.banAlready":
+        "यह खाता पहले से निलंबित है",
+    "err.unbanNotBanned":
+        "यह खाता निलंबित नहीं है",
+    "err.userNotFound":
+        "उपयोगकर्ता नहीं मिला",
+    "err.usernameTaken":
+        "यह उपयोगकर्ता नाम पहले से लिया जा चुका है",
+    "err.unauthorized":
+        "यह करने के लिए साइन इन करें",
+    "err.forbidden":
+        "आपके पास यह करने की अनुमति नहीं है",
+    "err.generic":
+        "कुछ गलत हो गया। कृपया बाद में पुनः प्रयास करें।",
+    "err.validation":
+        "भेजा गया डेटा मान्य नहीं है",
+    "err.jsonBody":
+        "अनुरोध पढ़ा नहीं जा सका",
+    "err.reviewsLoadFailed":
+        "समीक्षाएँ लोड नहीं हो सकीं। कृपया बाद में पुनः प्रयास करें।",
+    "meta.title":
+        "Game9K — आपकी \"खेलने लायक\" गेम to-do सूची",
+    "meta.description":
+        "Game9K आपकी गेम लाइब्रेरी को \"खेलने लायक\" गेम to-do सूची बनाता है: खेल को शुरू नहीं किया, खेल रहे हैं, पूरा हुआ या रुका हुआ चिह्नित करें, तय करें कि पहले कौन-सा खेलें और खरीदने से पहले कीमतों की तुलना करें।",
+    "meta.keywordBacklog":
+        "गेम to-do सूची",
+    "meta.keywordVideoGames":
+        "वीडियो गेम",
+    "meta.keywordTracker":
+        "गेम ट्रैकर",
+    "a11y.ogImage":
+        "Game9K लोगो",
+    "confirm":
+        "पुष्टि करें",
+    "working":
+        "प्रोसेस हो रहा है…",
+    "a11y.profileMenu":
+        "प्रोफ़ाइल मेनू खोलें",
+    "play.title":
+        "तुरंत खेलें आर्केड",
+    "play.subtitle":
+        "{count} मुफ़्त ब्राउज़र गेम, इंस्टॉल की ज़रूरत नहीं। यह दूसरा कैटलॉग है — इन्हें भी आप IGDB गेम की तरह \"खेलने लायक\" गेम to-do सूची में जोड़ और समीक्षा कर सकते हैं।",
+    "play.nav":
+        "खेलें",
+    "play.sourceArcade":
+        "स्रोत: Game9K — एम्बेडेड गेम, इन्हें भी to-do सूची में जोड़ा और समीक्षा किया जा सकता है",
+    "play.sourceIgdb":
+        "स्रोत: IGDB — वे गेम जिन्हें आप to-do सूची में ट्रैक करते हैं",
+    "play.searchPlaceholder":
+        "तुरंत खेलें गेम खोजें...",
+    "play.noResults":
+        "इस खोज से कोई गेम नहीं मिला।",
+    "play.play":
+        "खेलें",
+    "play.loading":
+        "गेम लोड हो रहा है…",
+    "play.lateText":
+        "गेम लोड होने में सामान्य से ज़्यादा समय लग रहा है। कृपया थोड़ा और इंतज़ार करें।",
+    "play.backToCatalog":
+        "कैटलॉग पर लौटें",
+    "play.allGames":
+        "सभी",
+    "play.gameCount":
+        "{count} गेम",
+    "play.notFound":
+        "वह गेम नहीं मिला।",
+    "play.externalNote":
+        "यह गेम प्रकाशक के इंफ़्रास्ट्रक्चर पर चलता है, Game9K पर नहीं।",
+    "play.category.puzzle":
+        "पहेली",
+    "play.category.arcade":
+        "आर्केड",
+    "play.category.match3":
+        "मैच-3",
+    "play.category.mahjong":
+        "महजोंग",
+    "play.category.cards":
+        "कार्ड और स्मृति",
+    "play.category.quiz":
+        "सामान्य ज्ञान",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "रोमांच",
+    "play.category.platform":
+        "प्लेटफ़ॉर्मर",
+    "play.category.shooter":
+        "शूटर",
+    "play.category.racing":
+        "रेसिंग",
+    "play.category.sports":
+        "खेल",
+    "play.category.stickman":
+        "स्टिकमैन",
+    "play.category.girls":
+        "फ़ैशन और मेकअप",
+    "play.showLess":
+        "कम दिखाएँ",
+    "play.browseAll":
+        "सभी {count} गेम देखें",
+    "play.scrollPrev":
+        "बाईं ओर स्क्रॉल करें",
+    "play.scrollNext":
+        "दाईं ओर स्क्रॉल करें",
+    "play.resultsFor":
+        "“{term}” के लिए {count} परिणाम",
+    "play.chooseCategory":
+        "श्रेणी चुनें",
+    "play.chooseCategoryAll":
+        "सभी श्रेणियाँ ({count} गेम)",
+    "play.categoryLabel":
+        "श्रेणी",
+    "play.sourceLabel":
+        "स्रोत",
+    "play.recentTitle":
+        "हाल में खेले गए गेम:",
+    "play.recentCount":
+        "{count} गेम खेले",
+    "nav.gamification":
+        "लेवल और बैज",
+    "gamif.title":
+        "आपकी गेमिंग यात्रा",
+    "gamif.subtitle":
+        "हर राउंड, नए गेम, रिकॉर्ड और दैनिक चुनौती पर XP। मुकाबला सिर्फ़ ख़ुद से।",
+    "gamif.signInTitle":
+        "फ़ैमिली कॉर्नर के लिए साइन इन करें",
+    "gamif.signInText":
+        "ऊपर का XP, श्रृंखला और बैज इस डिवाइस पर सहेजे हैं। हर डिवाइस पर रखने और XP इतिहास देखने के लिए साइन इन करें।",
+    "gamif.hud.level":
+        "स्तर",
+    "gamif.hud.xp":
+        "कुल XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "लगातार दिन",
+    "gamif.hud.hpNote":
+        "5 दिल, हर 30 मिनट में एक वापस। HP एक सौम्य बजट है — शून्य होने पर भी आप सूची देख और बदल सकते हैं।",
+    "gamif.hud.levelProgress":
+        "अगले स्तर तक {xp} / {next} XP",
+    "gamif.hud.streakDays":
+        "लगातार {count} दिन",
+    "gamif.rules.title":
+        "XP कैसे मिलता है",
+    "gamif.rules.note":
+        "हर अंक सर्वर पर idempotency key के साथ मिलता है — दो बार क्लिक करने पर दोगुना नहीं मिलता।",
+    "gamif.ledger.title":
+        "हाल की गतिविधि",
+    "gamif.ledger.empty":
+        "अभी कोई गतिविधि नहीं। XP पाने के लिए कोई गेम “खेल रहे हैं” पर सेट करें।",
+    "gamif.family.title":
+        "परिवार कोना",
+    "gamif.family.subtitle":
+        "सक्रिय करें ताकि अभिभावक आपकी प्रगति देख सकें — केवल जब आप चुनें, नियंत्रण आपके पास।",
+    "gamif.family.hint13":
+        "13 वर्ष और उससे ऊपर के लिए। कोई सार्वजनिक लीडरबोर्ड नहीं, न ही विस्तृत सत्र लॉग।",
+    "gamif.family.optIn":
+        "परिवार कोना चालू करें",
+    "gamif.family.optedIn":
+        "चालू है",
+    "gamif.family.optOut":
+        "बंद करें और परिवार डेटा हटाएँ",
+    "gamif.family.nickname":
+        "उपनाम",
+    "gamif.family.nicknamePlaceholder":
+        "परिवार को दिखने वाला नाम (असली नाम ज़रूरी नहीं)",
+    "gamif.family.inviteTitle":
+        "आमंत्रण कोड बनाएँ",
+    "gamif.family.invitePlayer":
+        "मैं खिलाड़ी हूँ",
+    "gamif.family.inviteParent":
+        "मैं अभिभावक हूँ",
+    "gamif.family.generate":
+        "कोड बनाएँ",
+    "gamif.family.codeNote":
+        "एक बार का कोड, 24 घंटे में समाप्त। आमने-सामने या निजी संदेश में साझा करें — URL में कभी नहीं।",
+    "gamif.family.codeActiveUntil":
+        "{time} तक मान्य — यह कोड समाप्त या उपयोग होने के बाद ही नया कोड बन सकता है।",
+    "gamif.family.acceptTitle":
+        "आमंत्रण कोड दर्ज करें",
+    "gamif.family.accept":
+        "स्वीकार करें",
+    "gamif.family.linksTitle":
+        "परिवार लिंक",
+    "gamif.family.linksEmpty":
+        "अभी कोई लिंक नहीं।",
+    "gamif.family.asPlayer":
+        "अभिभावक से जुड़ा",
+    "gamif.family.asParent":
+        "आपके खिलाड़ी",
+    "gamif.family.pause":
+        "साझा करना रोकें",
+    "gamif.family.resume":
+        "साझा करना फिर शुरू करें",
+    "gamif.family.unlink":
+        "लिंक हटाएँ",
+    "gamif.family.paused":
+        "साझा करना रुका है",
+    "gamif.family.suggestionsTitle":
+        "आपके लिए सुझाव",
+    "gamif.family.suggestionsEmpty":
+        "अभी कोई सुझाव नहीं।",
+    "gamif.family.dismiss":
+        "अनदेखा करें",
+    "gamif.family.dismissedTitle":
+        "आपके द्वारा हटाए गए गेम",
+    "gamif.family.restore":
+        "बहाल करें",
+    "gamif.family.overviewTitle":
+        "खिलाड़ी का अवलोकन",
+    "gamif.family.overviewButton":
+        "अवलोकन देखें",
+    "gamif.family.overviewEmpty":
+        "अभी अवलोकन डेटा नहीं।",
+    "gamif.family.participation":
+        "भागीदारी अंक",
+    "gamif.family.participationNote":
+        "प्रति गेम प्रति UTC दिन एक अंक, अधिकतम 10/दिन। यह भागीदारी है, पूर्णता नहीं।",
+    "gamif.family.suggestTitle":
+        "गेम सुझाएँ",
+    "gamif.family.toneGentle":
+        "सौम्य",
+    "gamif.family.toneDirect":
+        "सीधा",
+    "gamif.family.suggestButton":
+        "सुझाव भेजें",
+    "gamif.family.suggested":
+        "सुझाव भेजा गया",
+    "gamif.loading":
+        "लोड हो रहा है…",
+    "gamif.event.GAME_STARTED":
+        "खेलना शुरू किया",
+    "gamif.event.GAME_COMPLETED":
+        "गेम पूरा किया",
+    "gamif.event.REVIEW_CREATED":
+        "समीक्षा लिखी",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "सोच-वाला गेम खेला",
+    "gamif.event.SESSION_ABANDONED":
+        "सत्र छोड़ दिया",
+    "gamif.hud.hpDecayNote":
+        "पूरे दिन कोई गतिविधि नहीं: −1 दिल। 2+ मिनट बाद सोच-वाला गेम बिना स्थिति बदले छोड़ना: −1 दिल। कभी 0 से नीचे नहीं।",
+    "settings.gamificationTitle":
+        "XP/HP और परिवार कोना",
+    "settings.gamificationHelp":
+        "अपना स्तर, दिल देखें और अभिभावक परिवार कोना चालू/बंद करें।",
+    "settings.gamificationOpen":
+        "खोलें",
+    "gamif.family.qrLabel":
+        "परिवार आमंत्रण QR कोड",
+    "gamif.family.qrHint":
+        "कैमरे से स्कैन करें: जिसने अभी पंजीकरण नहीं किया है वह इस निमंत्रण के साथ सदस्य बनेगा; पहले से सदस्य होने पर कोड तैयार मिलेगा — एक टैप में परिवार लिंक लागू करें।",
+    "gamif.family.scanButton":
+        "कैमरे से स्कैन करें",
+    "gamif.family.scanTitle":
+        "आमंत्रण QR स्कैन करें",
+    "gamif.family.scanClose":
+        "बंद करें",
+    "gamif.family.scanHint":
+        "QR कोड को फ़्रेम के बीच रखें।",
+    "gamif.family.scanStarting":
+        "कैमरा खुल रहा है…",
+    "gamif.family.scanNotInvite":
+        "यह QR कोड परिवार का आमंत्रण नहीं है।",
+    "gamif.family.scanPermissionDenied":
+        "कैमरा अनुमति अस्वीकृत। ब्राउज़र सेटिंग में फ़ोटो अनुमति दें फिर पुनः प्रयास करें।",
+    "gamif.family.scanNoCamera":
+        "इस डिवाइस पर कोई कैमरा नहीं मिला।",
+    "gamif.family.scanUnsupported":
+        "यह ब्राउज़र कैमरा स्कैन का समर्थन नहीं करता।",
+    "gamif.family.scanInsecure":
+        "कैमरा केवल सुरक्षित कनेक्शन (HTTPS) पर काम करता है।",
+    "gamif.family.scanError":
+        "कैमरा नहीं खुल सका। कृपया पुनः प्रयास करें।",
+    "gamif.family.refreshLinks":
+        "रीफ़्रेश करें",
+    "gamif.family.thinkingPlayed":
+        "खेले गए सोच-वाले गेम",
+    "gamif.family.listSummary":
+        "सूची का सार",
+    "gamif.family.suggestionSummary":
+        "गेम सुझाव",
+    "gamif.family.suggestionPendingCount":
+        "लंबित",
+    "gamif.family.suggestionPlayedCount":
+        "खेले गए",
+    "gamif.family.suggestionDismissedCount":
+        "अनदेखे किए",
+    "gamif.family.parentInviteHint":
+        "आमंत्रित करने के लिए सक्रिय करना ज़रूरी नहीं: अभिभावक कुछ साझा नहीं करते; स्वीकारने से पहले खिलाड़ी सक्रिय करता है।",
+    "home.aboutLink":
+        "Game9K के बारे में और जानें →",
+    "play.slowTitle":
+        "धीरे लोड हो रहा है। हल्का गेम आज़माएँ?",
+    "play.roundDoneAsk":
+        "राउंड ख़त्म?",
+    "result.title":
+        "राउंड समाप्त",
+    "result.score":
+        "इस राउंड का स्कोर",
+    "result.best":
+        "व्यक्तिगत सर्वश्रेष्ठ",
+    "result.newBest":
+        "नया व्यक्तिगत रिकॉर्ड!",
+    "result.overBest":
+        "पुराने रिकॉर्ड से +{delta}",
+    "result.firstBest":
+        "इस गेम में आपका पहला रिकॉर्ड",
+    "result.noScore":
+        "यह गेम अभी स्कोर नहीं बताता। राउंड फिर भी गिना जाएगा।",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "{days} दिन की लगातार श्रृंखला",
+    "result.playAgain":
+        "फिर से खेलें",
+    "result.challenge":
+        "दोस्त को चुनौती दें",
+    "result.share":
+        "शेयर करें",
+    "result.close":
+        "बंद करें",
+    "result.offline":
+        "ऑफ़लाइन · ऑनलाइन होने पर सिंक होगा",
+    "result.linkCopied":
+        "लिंक कॉपी हो गया",
+    "result.challengeText":
+        "मैंने Game9K पर {game} में {score} अंक बनाए। क्या आप हरा सकते हैं?",
+    "result.shareText":
+        "Game9K पर {game} तुरंत खेलें, इंस्टॉल की ज़रूरत नहीं।",
+    "save.text":
+        "आपकी प्रगति इस डिवाइस पर सहेजी है। किसी भी डिवाइस पर रिकॉर्ड और श्रृंखला रखने के लिए साइन इन करें।",
+    "save.signIn":
+        "साइन इन करें",
+    "save.later":
+        "बाद में",
+    "save.done":
+        "{count} राउंड आपके खाते में सहेजे गए",
+    "save.doneNoRounds":
+        "इस डिवाइस की प्रगति अब आपके खाते में है",
+    "gamif.event.ROUND_FINISHED":
+        "एक राउंड पूरा किया",
+    "gamif.event.NEW_GAME_TRIED":
+        "नया गेम आज़माया",
+    "gamif.event.PERSONAL_BEST":
+        "व्यक्तिगत रिकॉर्ड तोड़ा",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "दैनिक चुनौती पूरी",
+    "gamif.event.STREAK_MILESTONE":
+        "श्रृंखला पड़ाव (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "प्रगति मिलाते समय दोहरा इनाम हटाया",
+    "gamif.rules.cap":
+        "अधिकतम {cap}/दिन",
+    "gamif.longestStreak":
+        "सबसे लंबी: {count} दिन",
+    "gamif.restDayNote":
+        "हर हफ़्ते एक आराम का दिन अपने आप मिलता है, श्रृंखला नहीं टूटती।",
+    "gamif.guestNote":
+        "आप मेहमान के रूप में खेल रहे हैं: प्रगति इस डिवाइस पर सहेजी है।",
+    "badges.title":
+        "बैज",
+    "badges.next":
+        "अगला: {target}",
+    "badges.maxed":
+        "सबसे ऊँचा स्तर पाया",
+    "badges.plans":
+        "अभ्यास योजना बैज",
+    "badge.explorer.name":
+        "खोजी",
+    "badge.explorer.desc":
+        "{target} अलग-अलग गेम खेलें",
+    "badge.persistent.name":
+        "लगनशील",
+    "badge.persistent.desc":
+        "{target} दिन की श्रृंखला बनाएँ",
+    "badge.recorder.name":
+        "रिकॉर्ड तोड़ने वाला",
+    "badge.recorder.desc":
+        "{target} व्यक्तिगत रिकॉर्ड तोड़ें",
+    "badge.guide.name":
+        "मार्गदर्शक",
+    "badge.guide.desc":
+        "आपके बुलाए {target} दोस्त किसी और दिन लौटकर खेलें",
+    "daily.title":
+        "आज की चुनौती",
+    "daily.subtitle":
+        "हर दिन एक गेम, एक छोटा लक्ष्य। पूरा करें: +20 XP और श्रृंखला बनी रहे।",
+    "daily.goal.ROUNDS":
+        "{game} के {target} राउंड खेलें",
+    "daily.goal.PLAY_MINUTES":
+        "{game} को {target} मिनट खेलें",
+    "daily.goal.SCORE":
+        "{game} में {target} अंक पाएँ",
+    "daily.reward":
+        "पूरा होने पर +20 XP",
+    "daily.play":
+        "अभी खेलें",
+    "daily.done":
+        "आज पूरा हुआ",
+    "daily.progressRounds":
+        "{n}/{target} राउंड",
+    "daily.progressMinutes":
+        "{n}/{target} मिनट",
+    "daily.progressScore":
+        "आज का सर्वश्रेष्ठ: {n}",
+    "daily.none":
+        "आज अभी कोई चुनौती नहीं। जल्द लौटें।",
+    "daily.week":
+        "पिछले 7 दिन",
+    "daily.syncNote":
+        "हर राउंड के कुछ सेकंड बाद प्रगति अपडेट होती है।",
+    "daily.reminder":
+        "आज आपने नहीं खेला। एक राउंड से {days} दिन की श्रृंखला बनी रहेगी।",
+    "daily.reminderStart":
+        "आज की चुनौती आपका इंतज़ार कर रही है।",
+    "daily.dismiss":
+        "छिपाएँ",
+    "daily.open":
+        "चुनौती देखें",
+    "nav.daily":
+        "चुनौती",
+    "skill.MEMORY":
+        "स्मृति",
+    "skill.LOGIC":
+        "तर्क",
+    "skill.REFLEX":
+        "प्रतिक्रिया",
+    "skill.LANGUAGE":
+        "भाषा",
+    "skill.MATH":
+        "गणित",
+    "skill.CREATIVITY":
+        "रचनात्मकता",
+    "home.shelf.continue":
+        "खेलना जारी रखें",
+    "home.shelf.quick":
+        "5 मिनट का मनोरंजन",
+    "home.shelf.quickSub":
+        "तुरंत खेलें; हर राउंड कुछ मिनट का।",
+    "home.shelf.brain":
+        "स्मृति और तर्क का अभ्यास",
+    "home.shelf.brainSub":
+        "पहेलियाँ, मिलान, माहजोंग और संख्या खेल।",
+    "home.shelf.friends":
+        "दोस्तों के साथ खेलें",
+    "home.shelf.friendsSub":
+        "स्कोर वाले खेल, दोस्तों को चुनौती दें।",
+    "home.shelf.fresh":
+        "नए खेल",
+    "home.shelf.freshSub":
+        "30 दिन के परीक्षण में — आपका खेलना तय करेगा।",
+    "home.categories":
+        "श्रेणी के अनुसार",
+    "home.allGames":
+        "सभी गेम देखें",
+    "home.awaited":
+        "इंतज़ार के लायक गेम",
+    "share.title":
+        "शेयर करें",
+    "share.titleChallenge":
+        "दोस्तों को चुनौती दें",
+    "share.close":
+        "बंद करें",
+    "share.copiedZalo":
+        "लिंक कॉपी हो गया। Zalo चैट में पेस्ट करें।",
+    "share.copiedMessenger":
+        "लिंक कॉपी हो गया। Messenger में पेस्ट करें।",
+    "share.copiedTiktok":
+        "लिंक कॉपी हो गया। TikTok संदेश में पेस्ट करें।",
+    "share.failed":
+        "लिंक नहीं बन सका। फिर से कोशिश करें।",
+    "share.resultText":
+        "मैंने Game9K पर {game} में {score} अंक बनाए।",
+    "landing.opening":
+        "{game} खुल रहा है…",
+    "landing.openingHome":
+        "Game9K खुल रहा है…",
+    "landing.open":
+        "अभी खोलें",
+    "landing.unknown":
+        "यह लिंक अब नहीं है, पर गेम अब भी यहाँ हैं।",
+    "landing.home":
+        "होम पेज पर जाएँ",
+    "challenge.title":
+        "चुनौती",
+    "challenge.friend":
+        "आपका दोस्त",
+    "challenge.headline":
+        "{name} ने {game} में {score} अंक बनाए। क्या आप आगे निकल सकते हैं?",
+    "challenge.lowerBetter":
+        "इस गेम में कम अंक बेहतर हैं।",
+    "challenge.accept":
+        "चुनौती स्वीकार करें",
+    "challenge.expired":
+        "यह चुनौती समाप्त हो गई है।",
+    "challenge.playGame":
+        "यह गेम खेलें",
+    "challenge.daysLeft":
+        "{days} दिन बाकी",
+    "challenge.yourBest":
+        "आपका सर्वश्रेष्ठ: {score}",
+    "challenge.beaten":
+        "आपने {name} को पीछे छोड़ दिया!",
+    "challenge.behind":
+        "{n} अंक और चाहिए।",
+    "challenge.rematch":
+        "वापस चुनौती दें",
+    "challenge.own":
+        "यह आपकी चुनौती है। दोस्तों को लिंक भेजें।",
+    "challenge.target":
+        "पार करने का स्कोर: {score}",
+    "challenge.accepted":
+        "चुनौती स्वीकार। अगले 7 दिनों का हर राउंड गिना जाएगा।",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "लिंक कॉपी करें",
+    "sheet.more":
+        "और…",
+    "sheet.copied":
+        "लिंक कॉपी हो गया।",
+    "challenge.beatenAnon":
+        "आपने चुनौती का स्कोर पार कर लिया!",
+    "mych.title":
+        "मेरी चुनौतियाँ",
+    "mych.sent":
+        "भेजी गईं",
+    "mych.taken":
+        "स्वीकार की गईं",
+    "mych.empty":
+        "अभी कोई चुनौती नहीं। स्कोर वाला गेम खेलें, फिर “चुनौती दें” दबाएँ।",
+    "mych.stats":
+        "{n} ने स्वीकार किया · {b} आगे निकले",
+    "mych.guestNote":
+        "ये इस डिवाइस की चुनौतियाँ हैं। हर डिवाइस पर रखने के लिए साइन इन करें।",
+    "mych.open":
+        "खोलें",
+    "mych.expired":
+        "समाप्त",
+    "mych.notPlayed":
+        "अभी नहीं खेला",
+    "signIn.zalo":
+        "Zalo से साइन इन करें",
+    "signIn.tagline":
+        "अपने रिकॉर्ड और स्ट्रीक हर डिवाइस पर रखें",
+    "signIn.otherWays":
+        "अन्य तरीके",
+    "signIn.guestNote":
+        "इस डिवाइस पर आपकी प्रगति आपके खाते में चली जाएगी।",
+    "time.warnGame":
+        "आज इस गेम के लिए {minutes} मिनट बचे हैं",
+    "time.warnDay":
+        "आज के लिए {minutes} मिनट बचे हैं",
+    "time.ok":
+        "ठीक है",
+    "time.hitTitle":
+        "आज के लिए इतना काफ़ी है",
+    "time.hitGame":
+        "आज आपने यह गेम 60 मिनट खेला। कल मिलते हैं!",
+    "time.hitDay":
+        "आज आपने Game9K पर 180 मिनट खेला। कल मिलते हैं!",
+    "time.ageTitle":
+        "यह गेम 18 वर्ष से अधिक के लिए है",
+    "time.ageBlocked":
+        "होम पेज से कोई और गेम आज़माएँ।",
+    "time.seeToday":
+        "खेलने का समय देखें",
+    "time.breakTitle":
+        "थोड़ा आराम करें?",
+    "time.breakText":
+        "आप लगातार 60 मिनट से खेल रहे हैं। उठें, पानी पिएँ, आँखों को आराम दें, फिर लौटें।",
+    "time.breakContinue":
+        "खेलना जारी रखें",
+    "time.title":
+        "खेलने का समय",
+    "time.allDevices":
+        "आपके साइन-इन वाले सभी डिवाइस पर गिना गया।",
+    "time.thisDevice":
+        "इस डिवाइस पर गिना गया। सभी डिवाइस जोड़ने के लिए साइन इन करें।",
+    "time.today":
+        "आज",
+    "time.week":
+        "पिछले 7 दिन",
+    "time.minutes":
+        "{n} मिनट",
+    "time.none":
+        "आज आपने अभी तक नहीं खेला।",
+    "time.minorRule":
+        "18 से कम उम्र के खाते: प्रति गेम 60 मिनट और प्रतिदिन 180 मिनट तक (डिक्री 147)।",
+    "age.title":
+        "आप किस साल पैदा हुए?",
+    "age.why":
+        "18 से कम उम्र के लिए खेल-समय नियम लागू करने हेतु Game9K को जन्म वर्ष चाहिए। हम दिन-महीना नहीं पूछते और इसे किसी को नहीं दिखाते।",
+    "age.yearLabel":
+        "जन्म वर्ष",
+    "age.pick":
+        "वर्ष चुनें",
+    "age.minorNote":
+        "आपके खाते पर प्रति गेम 60 मिनट और प्रतिदिन 180 मिनट की सीमा होगी, प्रोफ़ाइल निजी रहेगी।",
+    "age.confirm":
+        "पुष्टि करें",
+    "age.changeRule":
+        "आप 'खेलने का समय' पेज पर हर 30 दिन में एक बार जन्म वर्ष बदल सकते हैं।",
+    "age.adminRule":
+        "18 से अधिक में बदलने के लिए एडमिन की मंज़ूरी चाहिए।",
+    "age.failed":
+        "सहेजा नहीं जा सका। फिर कोशिश करें।",
+    "age.save":
+        "सहेजें",
+    "age.saved":
+        "सहेजा गया।",
+    "age.pendingAdmin":
+        "अनुरोध भेजा गया। एडमिन जल्द समीक्षा करेंगे।",
+    "age.pendingYear":
+        "मंज़ूरी बाकी: {year}।",
+    "age.tooSoon":
+        "आपने हाल ही में बदला है। {date} से फिर बदल सकते हैं।",
+    "friends.title":
+        "मित्र समूह",
+    "friends.subtitle":
+        "हर हफ़्ते दोस्तों और परिवार के साथ XP की दौड़। कोई चैट नहीं, आपका खेल-समय कोई नहीं देखता।",
+    "friends.signInText":
+        "समूह बनाने या जुड़ने के लिए साइन इन करें।",
+    "friends.members":
+        "{n} सदस्य",
+    "friends.paused":
+        "साझा करना रुका है",
+    "friends.empty":
+        "आप अभी किसी समूह में नहीं हैं। एक बनाएँ या दोस्त का कोड डालें।",
+    "friends.nickname":
+        "समूह में उपनाम",
+    "friends.nicknameHint":
+        "जैसे: मिया",
+    "friends.privacy":
+        "समूह केवल आपका उपनाम, स्ट्रीक, इस हफ़्ते का XP और पिन किया रिकॉर्ड देखता है।",
+    "friends.joinTitle":
+        "कोड से जुड़ें",
+    "friends.code":
+        "आमंत्रण कोड",
+    "friends.join":
+        "जुड़ें",
+    "friends.previewLine":
+        "समूह “{name}” · {n} सदस्य",
+    "friends.createTitle":
+        "समूह बनाएँ",
+    "friends.groupName":
+        "समूह का नाम",
+    "friends.groupNameHint":
+        "जैसे: कक्षा 10A",
+    "friends.create":
+        "बनाएँ",
+    "friends.err.tooMany":
+        "आप अधिकतम 5 समूहों में रह सकते हैं। पहले एक छोड़ें।",
+    "friends.err.full":
+        "इस समूह में पहले से 50 सदस्य हैं, यह भरा है।",
+    "friends.err.invite":
+        "कोड गलत है, समाप्त हो गया या रद्द किया गया।",
+    "friends.err.name":
+        "कृपया नाम और उपनाम दर्ज करें।",
+    "friends.err.notMember":
+        "आप इस समूह में नहीं हैं।",
+    "friends.err.slow":
+        "थोड़ा रुककर फिर कोशिश करें।",
+    "friends.err.generic":
+        "कुछ गलत हुआ। फिर कोशिश करें।",
+    "friends.back":
+        "मित्र समूह",
+    "friends.weekNote":
+        "साप्ताहिक बोर्ड सोमवार से",
+    "friends.board":
+        "इस हफ़्ते का XP",
+    "friends.owner":
+        "मालिक",
+    "friends.you":
+        "आप",
+    "friends.pausedOther":
+        "साझा करना रुका है",
+    "friends.streak":
+        "🔥 {n} दिन",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "लोगों को आमंत्रित करें",
+    "friends.inviteRule":
+        "कोड 24 घंटे और अधिकतम 49 बार चलता है। कभी भी रद्द कर सकते हैं।",
+    "friends.qrLabel":
+        "जुड़ने के लिए स्कैन करें",
+    "friends.expires":
+        "{time} पर समाप्त",
+    "friends.copyLink":
+        "आमंत्रण लिंक कॉपी करें",
+    "friends.newCode":
+        "नया कोड",
+    "friends.inviteLine":
+        "सक्रिय कोड: {used}/{max} उपयोग · {time} पर समाप्त",
+    "friends.revoke":
+        "रद्द करें",
+    "friends.mySettings":
+        "आपकी सेटिंग्स",
+    "friends.pauseLabel":
+        "इस समूह के साथ XP, स्ट्रीक और रिकॉर्ड साझा करना रोकें",
+    "friends.leave":
+        "समूह छोड़ें",
+    "friends.leaveAsk":
+        "यह समूह छोड़ें?",
+    "friends.leaveOwner":
+        "छोड़ें? स्वामित्व सबसे पुराने सदस्य को मिलेगा।",
+    "friends.leaveLast":
+        "आप अंतिम सदस्य हैं। छोड़ने पर समूह हट जाएगा। जारी रखें?",
+    "nav.friends":
+        "मित्र",
+    "play.hiddenTitle":
+        "गेम अस्थायी रूप से छिपा है",
+    "play.hiddenText":
+        "इस गेम की समीक्षा हो रही है, अभी Game9K पर नहीं खेल सकते। कोई और आज़माएँ।",
+    "play.hiddenSuggest":
+        "आपको पसंद आ सकता है",
+    "games.sortBy":
+        "क्रमबद्ध करें",
+    "games.sortQ":
+        "गुणवत्ता",
+    "games.sortNew":
+        "नवीनतम",
+    "games.sortPopular":
+        "इस हफ़्ते सबसे ज़्यादा खेले गए",
+    "skills.title":
+        "कौशल प्रोफ़ाइल",
+    "skills.intro":
+        "हर सप्ताह आपके सर्वश्रेष्ठ स्कोर की तुलना पिछले 28 दिनों में वही गेम खेलने वाले सभी खिलाड़ियों से 0–100 पैमाने पर की जाती है। कोई कुल स्कोर नहीं है।",
+    "skills.thisDevice":
+        "इस डिवाइस की प्रोफ़ाइल। हर डिवाइस पर रखने के लिए साइन इन करें।",
+    "skills.playMore":
+        "देखने के लिए और खेलें",
+    "skills.latest":
+        "पिछला सप्ताह",
+    "skills.week":
+        "{date} का सप्ताह",
+    "skills.noScore":
+        "कोई स्कोर नहीं",
+    "skills.table":
+        "तालिका के रूप में देखें",
+    "skills.weekCol":
+        "सप्ताह",
+    "skills.practiceTitle":
+        "{skill} का अभ्यास",
+    "skills.practiceIntro":
+        "यह अभी आपका सबसे कम कौशल है। 3 चरणों वाली योजना या ऐसा गेम आज़माएँ जो आपने नहीं खेला:",
+    "skills.planCta":
+        "{skill} अभ्यास योजना",
+    "skills.empty":
+        "अभी कोई कौशल स्कोर नहीं। सप्ताह में कौशल-टैग वाले गेम के कम से कम 3 राउंड खेलने पर स्कोर हर रात बनते हैं।",
+    "skills.offline":
+        "प्रोफ़ाइल लोड नहीं हुई। बाद में फिर कोशिश करें।",
+    "skills.chartLabel":
+        "{skill}: 12 सप्ताह के स्कोर",
+    "nav.skills":
+        "कौशल",
+    "recap.title":
+        "सारांश",
+    "recap.weekTitle":
+        "सप्ताह {from} – {to}",
+    "recap.weekEmpty":
+        "पिछले सप्ताह आपने नहीं खेला। इस सप्ताह मिलते हैं!",
+    "recap.rounds":
+        "राउंड",
+    "recap.minutes":
+        "मिनट खेले",
+    "recap.days":
+        "दिन खेले",
+    "recap.records":
+        "नए रिकॉर्ड",
+    "recap.newGames":
+        "नए गेम आज़माए",
+    "recap.streak":
+        "दिन की मौजूदा लड़ी",
+    "recap.topGame":
+        "सबसे ज़्यादा खेला",
+    "recap.improved":
+        "सबसे ज़्यादा सुधार: {skill} (+{n})",
+    "recap.yearTitle":
+        "आपका {year}",
+    "recap.yearOpen":
+        "15 फ़रवरी तक खुला — टेट के समय तक।",
+    "recap.gamesPlayed":
+        "गेम खेले",
+    "recap.longest":
+        "सबसे लंबी लड़ी (दिन)",
+    "recap.topGames":
+        "सबसे ज़्यादा खेले गए गेम",
+    "recap.topSkill":
+        "प्रमुख कौशल: {skill}",
+    "recap.cardAlt":
+        "{year} सारांश कार्ड",
+    "recap.download":
+        "छवि डाउनलोड करें",
+    "recap.share":
+        "साझा करें",
+    "recap.shareText":
+        "Game9K पर मेरा {year}: {rounds} राउंड, {games} गेम। आपका?",
+    "recap.publicNote":
+        "साझा छवि में खेलने का समय और कौशल स्कोर नहीं होते।",
+    "recap.signInToShare":
+        "अपना साल साझा करने के लिए साइन इन करें।",
+    "quality.trial":
+        "परीक्षण में",
+    "quality.badgeLabel":
+        "गुणवत्ता स्कोर {q}। यह गेम शेल्फ़ पर क्यों है",
+    "quality.trialLabel":
+        "गेम परीक्षण में है। यह शेल्फ़ पर क्यों है",
+    "quality.sheetTitle":
+        "यह गेम शेल्फ़ पर क्यों है",
+    "quality.sheetIntro":
+        "Q (0–100) हर रात पिछले 28 दिनों में लोगों के इस गेम को खेलने के तरीके से, पूरे कैटलॉग की तुलना में निकाला जाता है।",
+    "quality.trialBody":
+        "इस गेम के 28 दिनों में 200 से कम सत्र हैं, Q के लिए काफ़ी नहीं। परीक्षण के दौरान भी यह हर गेम जैसी कानूनी, सुरक्षा और तकनीकी जाँच पास करता है।",
+    "quality.E":
+        "आकर्षण",
+    "quality.D":
+        "आत्म-विकास",
+    "quality.S":
+        "सामाजिक और साझा",
+    "quality.T":
+        "तकनीकी",
+    "quality.P":
+        "निखार और मज़ा",
+    "quality.M":
+        "आर्थिक स्वास्थ्य",
+    "quality.E.hint":
+        "प्रति खिलाड़ी समय और राउंड, अगले दिन वापसी",
+    "quality.S.hint":
+        "प्रति 1,000 सत्र साझा, परिणाम कार्ड",
+    "quality.P.hint":
+        "चयन पैनल का स्कोर",
+    "quality.neutral":
+        "अभी मापा नहीं: फ़िलहाल तटस्थ मान",
+    "quality.weight":
+        "भार {w}%",
+    "quality.close":
+        "बंद करें",
+    "reminder.label":
+        "दैनिक चुनौती रिमाइंडर",
+    "reminder.help":
+        "शाम 7 बजे के बाद, अगर आज नहीं खेला, तो ऐप में एक छोटा संदेश दिखता है। कोई ईमेल या पुश नहीं। इस डिवाइस पर सहेजा गया।",
+    "reminder.off":
+        "बंद करें",
+    "pin.add":
+        "रिकॉर्ड पिन करें",
+    "pin.remove":
+        "पिन हटाएँ",
+    "pin.done":
+        "आपकी प्रोफ़ाइल पर पिन हुआ।",
+    "pin.limit":
+        "आपने 3 गेम पिन किए हैं। पहले एक हटाएँ।",
+    "pin.noRecord":
+        "इस गेम का कोई सिंक रिकॉर्ड अभी नहीं। थोड़ी देर में फिर कोशिश करें।",
+    "pin.error":
+        "पिन नहीं हुआ। बाद में कोशिश करें।",
+    "profile.highlights":
+        "उपलब्धियाँ",
+    "profile.level":
+        "स्तर",
+    "profile.longestStreak":
+        "सबसे लंबी लड़ी (दिन)",
+    "profile.gamesPlayed":
+        "गेम खेले",
+    "profile.guideFrame":
+        "गाइड फ़्रेम: बुलाया गया दोस्त फिर खेलने आया",
+    "profile.pinned":
+        "पिन किए रिकॉर्ड",
+    "profile.points":
+        "{n} अंक",
+    "play.removedTitle":
+        "गेम हटा दिया गया",
+    "play.removedText":
+        "Game9K पर ताश के खेल और जुए वाले खेल नहीं हैं। कोई दूसरा गेम आज़माएँ।",
+    "play.showMore":
+        "और दिखाएँ",
+    "event.xmas.title":
+        "क्रिसमस 2026",
+    "event.xmas.subtitle":
+        "18 से 31 दिसंबर तक 14 दिन, हर दिन एक सर्दियों का गेम। अपने दोस्तों के समूह के साथ खेलें और क्रिसमस 2026 बैज पाएँ।",
+    "event.phase.upcoming":
+        "{n} दिन में शुरू",
+    "event.phase.live":
+        "अभी चल रहा है",
+    "event.phase.ended":
+        "समाप्त",
+    "event.today":
+        "आज की चुनौती",
+    "event.todayDone":
+        "हो गया! +100 इवेंट पॉइंट। कल मिलते हैं।",
+    "event.calendar":
+        "14 दिन का कैलेंडर",
+    "event.locked":
+        "अभी नहीं खुला",
+    "event.points":
+        "{n} अंक",
+    "event.myScore":
+        "आपके अंक",
+    "event.daysDone":
+        "{n}/{total} दिन पूरे",
+    "event.badgeProgress":
+        "क्रिसमस 2026 बैज पाने के लिए {target} दिन चुनौती पूरी करें",
+    "event.badgeEarned":
+        "आपने क्रिसमस 2026 बैज पा लिया",
+    "event.rules.title":
+        "अंक कैसे मिलते हैं",
+    "event.rules.challenge":
+        "दिन की चुनौती पूरी करें: +100 अंक",
+    "event.rules.rounds":
+        "उस दिन हर राउंड: +10 अंक, रोज़ अधिकतम +50",
+    "event.rules.fair":
+        "कोई इनाम नहीं, कोई शुल्क नहीं, कोई दांव नहीं। अंक सिर्फ़ दोस्तों के समूह से तुलना के लिए हैं।",
+    "event.boards":
+        "दोस्तों के समूह की तालिका",
+    "event.boards.signIn":
+        "दोस्तों के समूह की तालिका देखने के लिए साइन इन करें",
+    "event.boards.empty":
+        "आप अभी किसी समूह में नहीं हैं। एक बनाएँ और दोस्तों को बुलाएँ।",
+    "event.boards.create":
+        "समूह बनाएँ",
+    "event.boards.paused":
+        "साझा करना रुका है",
+    "event.boards.you":
+        "आप",
+    "event.banner.upcoming":
+        "क्रिसमस 2026 {n} दिन में: 14 दिन, 14 सर्दियों के गेम",
+    "event.banner.live":
+        "क्रिसमस 2026 जारी: दिन {day}/{total}",
+    "event.banner.cta":
+        "इवेंट देखें",
+    "event.ended.note":
+        "इवेंट समाप्त हो गया। Game9K पर खेलने के लिए धन्यवाद!",
+    "event.error":
+        "इवेंट लोड नहीं हुआ। कुछ मिनट बाद फिर कोशिश करें।",
+    "badge.christmas2026.name":
+        "क्रिसमस 2026",
+    "badge.christmas2026.desc":
+        "क्रिसमस 2026 में {target} दिन चुनौती पूरी करें",
+    "adm.tabGrowth":
+        "वृद्धि",
+    "growth.weekly":
+        "साप्ताहिक K-फ़ैक्टर",
+    "growth.kTarget":
+        "चरण 1 K लक्ष्य: {low}–{high}",
+    "growth.week":
+        "सप्ताह",
+    "growth.active":
+        "सक्रिय खिलाड़ी",
+    "growth.shareClicks":
+        "शेयर",
+    "growth.invitesPerActive":
+        "प्रति खिलाड़ी आमंत्रण",
+    "growth.firstPlays":
+        "लिंक से नए खिलाड़ी",
+    "growth.conversion":
+        "रूपांतरण",
+    "growth.kStrict":
+        "सख़्त K",
+    "growth.channels":
+        "चैनल के अनुसार शेयर फ़नल (8 सप्ताह)",
+    "growth.channel":
+        "चैनल",
+    "growth.links":
+        "बनाए गए लिंक",
+    "growth.opens":
+        "लिंक खुले",
+    "growth.qualified":
+        "दूसरे दिन लौटे",
+    "growth.retention":
+        "रिटेंशन D1 / D7 / D30",
+    "growth.retentionNote":
+        "पिछले 90 दिनों के नए खिलाड़ी; कोष्ठक में गिनने योग्य संख्या है।",
+    "growth.bySource":
+        "स्रोत के अनुसार",
+    "growth.byGame":
+        "पहले खेले गए गेम के अनुसार",
+    "growth.source.link":
+        "शेयर लिंक से",
+    "growth.source.direct":
+        "सीधे",
+    "growth.players":
+        "खिलाड़ी",
+    "growth.empty":
+        "अभी कोई डेटा नहीं।",
+    "growth.error":
+        "वृद्धि के आँकड़े लोड नहीं हुए।",
+    "reviewPrompt.text":
+        "आपने {game} 3 बार खेला। इसे कितने स्टार देंगे?",
+    "reviewPrompt.guest":
+        "इस गेम को रेट करने और दूसरों की मदद के लिए साइन इन करें।",
+    "reviewPrompt.write":
+        "समीक्षा लिखें",
+    "nav.pcConsole":
+        "PC/कंसोल गेम",
+    "pc.title":
+        "PC और कंसोल गेम",
+    "pc.lead":
+        "जिन PC/कंसोल गेम को आप खेल रहे हैं या खेलना चाहते हैं उन्हें ट्रैक करें और खरीदने से पहले दाम तुलना करें।",
+    "pc.searchPlaceholder":
+        "PC/कंसोल गेम खोजें…",
+    "pc.popular":
+        "अभी लोकप्रिय",
+    "gamepage.foldInfo":
+        "विवरण",
+    "gamepage.foldAbout":
+        "परिचय",
+    "gamepage.foldRelated":
+        "संबंधित गेम",
+    "roadmap.item.4.0.0.title":
+        "चरण 1 · तुरंत खेलें, बेहतर बनें, दोस्तों को लाएँ",
+    "roadmap.item.4.0.0.description":
+        "हर खिलाड़ी के लिए Game9K: खोलें और खेलें, अपनी प्रगति देखें, एक लिंक से दोस्तों को बुलाएँ।",
+    "roadmap.item.4.0.0.features.1":
+        "1,500+ तुरंत खेलने वाले गेम, गुणवत्ता स्कोर Q से चुने गए",
+    "roadmap.item.4.0.0.features.2":
+        "रिज़ल्ट कार्ड, रिकॉर्ड और लिंक से दोस्तों को चुनौती",
+    "roadmap.item.4.0.0.features.3":
+        "रोज़ की चुनौती और आराम वाले दिनों के साथ स्ट्रीक",
+    "roadmap.item.4.0.0.features.4":
+        "लेवल, XP, बैज और छह कौशलों वाली प्रोफ़ाइल",
+    "roadmap.item.4.0.0.features.5":
+        "दोस्तों के समूह: साझा स्ट्रीक और लीडरबोर्ड",
+    "roadmap.item.4.0.0.features.6":
+        "साझा करने लायक कार्ड के साथ साप्ताहिक और सालाना सारांश",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo से साइन इन; साइन इन करने पर गेस्ट प्रगति बनी रहती है",
+    "roadmap.item.4.0.0.features.8":
+        "क्रिसमस 2026 इवेंट",
+    "roadmap.item.4.0.0.improvements.1":
+        "पहले Zalo से साझा; K फ़ैक्टर हर हफ़्ते मापा जाता है",
+    "roadmap.item.4.0.0.improvements.2":
+        "18 से कम उम्र वालों के लिए हर डिवाइस पर खेलने की समय सीमा",
+    "roadmap.item.4.0.0.improvements.3":
+        "फ़ोन पर ज़्यादा साफ़: बॉटम शीट, अकॉर्डियन, धीरे-धीरे लोडिंग",
+    "roadmap.item.4.0.0.fixes.1":
+        "सभी कार्ड और जुए वाले गेम हटाए गए",
+    "roadmap.item.5.0.0.title":
+        "चरण 2 · गेम स्टूडियो के लिए खुला",
+    "roadmap.item.5.0.0.description":
+        "वियतनामी स्टूडियो गेम भेजें, आँकड़े देखें और कमाएँ; सपोर्ट करने वालों के लिए Plus प्लान।",
+    "roadmap.item.5.0.0.features.1":
+        "स्टूडियो पोर्टल: गेम भेजें, Game9K ट्रैफ़िक की कमाई का 65% स्टूडियो को",
+    "roadmap.item.5.0.0.features.2":
+        "स्टूडियो डैशबोर्ड और शेल्फ़ पर आने से पहले सॉफ़्ट टेस्ट",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: माइलस्टोन के हिसाब से स्टूडियो फ़ंडिंग",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: बिना विज्ञापन और पूरी हिस्ट्री",
+    "roadmap.item.5.0.0.features.5":
+        "रोज़ की चुनौती के पुश रिमाइंडर (चाहें तो चालू करें)",
+    "roadmap.item.5.0.0.improvements.1":
+        "कानूनी समीक्षा के बाद लिंक से साथ खेलने वाले रूम",
+    "roadmap.item.6.0.0.title":
+        "चरण 3 · व्यवसायों के लिए Game9K",
+    "roadmap.item.6.0.0.description":
+        "चुने हुए गेम कैटलॉग को पार्टनर ऐप्स (वॉलेट, बैंक, टेलीकॉम) में लाना।",
+    "roadmap.item.6.0.0.features.1":
+        "पहले 1–2 पायलट पार्टनर के लिए व्हाइट-लेबल बिल्ड",
+    "roadmap.item.6.0.0.features.2":
+        "व्यवसायों के लिए Game9K का सार्वजनिक पेज",
+    "about.reasonsTitle":
+        "Game9K पर खेलने के 10 कारण",
+    "about.reason1Title":
+        "मूल रूप से वियतनामी",
+    "about.reason1Text":
+        "इंटरफ़ेस, खोज और मदद वियतनामी में, साथ में 11 और भाषाएँ।",
+    "about.reason2Title":
+        "तेज़ गेम पहले",
+    "about.reason2Text":
+        "लोड समय मापा जाता है और गुणवत्ता स्कोर में गिना जाता है; धीमे गेम नीचे चले जाते हैं।",
+    "about.reason3Title":
+        "पहले फ़ोन के लिए बना",
+    "about.reason3Text":
+        "कुछ इंस्टॉल नहीं करना; पेज धीरे-धीरे लोड होते हैं, बड़े बटन और नीचे से खुलने वाले फ़ॉर्म।",
+    "about.reason4Title":
+        "चुनी हुई शेल्फ़, खुले स्कोर",
+    "about.reason4Text":
+        "हर गेम का Q स्कोर है; टैप करके देखें कि गेम शेल्फ़ पर क्यों है।",
+    "about.reason5Title":
+        "अपनी प्रगति देखें",
+    "about.reason5Text":
+        "लेवल, रिकॉर्ड, छह कौशल, स्ट्रीक और सालाना सारांश — आपके खेले हर गेम से।",
+    "about.reason6Title":
+        "Zalo से दोस्तों को बुलाएँ",
+    "about.reason6Text":
+        "रिज़ल्ट कार्ड या चुनौती लिंक भेजें; दोस्तों के समूह में साझा स्ट्रीक और लीडरबोर्ड।",
+    "about.reason7Title":
+        "हर दिन एक चुनौती",
+    "about.reason7Text":
+        "रोज़ की चुनौती, आराम वाले दिनों के साथ स्ट्रीक, और क्रिसमस जैसे मौसमी इवेंट।",
+    "about.reason8Title":
+        "वियतनामी क़ानून के भीतर",
+    "about.reason8Text":
+        "18 से कम उम्र वालों के लिए समय सीमा; कोई कार्ड गेम नहीं, कोई जुआ नहीं।",
+    "about.reason9Title":
+        "अभी खेलें, अकाउंट बाद में",
+    "about.reason9Text":
+        "प्रगति आपके डिवाइस पर सेव होती है; हर डिवाइस पर चाहिए तो Zalo से साइन इन करें।",
+    "about.reason10Title":
+        "पारदर्शी, क्लिक के बदले पैसा नहीं",
+    "about.reason10Text":
+        "चयन का फ़ॉर्मूला सार्वजनिक है; रेफ़रल पर नकद इनाम नहीं, बढ़ा-चढ़ाकर यूज़र संख्या नहीं।",
+    "adm.tabCuration":
+        "गेम समीक्षा",
+    "cur.shelf.FEATURED":
+        "फ़ीचर्ड",
+    "cur.shelf.SHELF":
+        "शेल्फ़ पर",
+    "cur.shelf.TRIAL":
+        "ट्रायल",
+    "cur.shelf.HIDDEN":
+        "छिपा",
+    "cur.shelf.REMOVED":
+        "हटाया गया",
+    "cur.all":
+        "सभी",
+    "cur.search":
+        "गेम के नाम से खोजें…",
+    "cur.snapshot":
+        "Q की गणना {date} को",
+    "cur.loadError":
+        "सूची लोड नहीं हो सकी।",
+    "cur.empty":
+        "कोई गेम मेल नहीं खाता।",
+    "cur.page":
+        "पेज {page}/{pages}",
+    "cur.prev":
+        "पिछला",
+    "cur.next":
+        "अगला",
+    "cur.sessions":
+        "{n} लोड / 28 दिन",
+    "cur.colShelf":
+        "शेल्फ़",
+    "cur.colAge":
+        "आयु",
+    "cur.ageAll":
+        "सभी आयु",
+    "cur.colSkill1":
+        "मुख्य कौशल",
+    "cur.colSkill2":
+        "दूसरा कौशल",
+    "cur.noSkill":
+        "कोई नहीं",
+    "cur.colPanel":
+        "पैनल स्कोर P (0–100)",
+    "cur.reason":
+        "कारण (एडमिन टीम के लिए)",
+    "cur.save":
+        "सेव करें",
+    "cur.saved":
+        "सेव हो गया",
+    "cur.error":
+        "सेव नहीं हुआ",
+    "cur.reasonRequired":
+        "गेम छिपाने या हटाने के लिए कारण ज़रूरी है",
+    "adm.tabStudio":
+        "स्टूडियो",
+    "studio.title":
+        "स्टूडियो पोर्टल",
+    "studio.lead":
+        "अपने स्टूडियो के HTML5 गेम Game9K पर लाएँ। हर गेम खिलाड़ियों तक पहुँचने से पहले Game9K टीम जाँचती है।",
+    "studio.signIn":
+        "स्टूडियो खोलने या गेम भेजने के लिए साइन इन करें।",
+    "studio.ageOnly":
+        "स्टूडियो पोर्टल 18 वर्ष और उससे अधिक उम्र के लोगों के लिए है। पहले अपना जन्म वर्ष दर्ज करें।",
+    "studio.setBirthYear":
+        "जन्म वर्ष दर्ज करें",
+    "studio.termsPending":
+        "स्टूडियो शर्तें कानूनी समीक्षा की प्रतीक्षा में हैं। तब तक पोर्टल केवल आमंत्रण कोड से खुलता है, और Game9K अभी राजस्व साझा नहीं करता।",
+    "studio.roleOwner":
+        "मालिक",
+    "studio.roleMember":
+        "सदस्य",
+    "studio.suspended":
+        "निलंबित",
+    "studio.submitGame":
+        "गेम भेजें",
+    "studio.noGames":
+        "इस स्टूडियो ने अभी कोई गेम नहीं भेजा।",
+    "studio.waiting":
+        "{n} कार्यदिवस से प्रतीक्षा ({max} तक का लक्ष्य)",
+    "studio.note":
+        "Game9K की टिप्पणी",
+    "studio.resubmit":
+        "सुधारें और फिर भेजें",
+    "studio.resubmitOnce":
+        "फिर भेजें (1 मौका बाकी)",
+    "studio.openTitle":
+        "स्टूडियो खोलें",
+    "studio.openAnother":
+        "एक और स्टूडियो खोलें",
+    "studio.openLead":
+        "Game9K द्वारा भेजा गया 8 अक्षरों का आमंत्रण कोड दर्ज करें। हर कोड एक बार चलता है और 30 दिन में समाप्त होता है। आप अधिकतम 3 स्टूडियो में रह सकते हैं।",
+    "studio.code":
+        "आमंत्रण कोड",
+    "studio.name":
+        "स्टूडियो का नाम",
+    "studio.email":
+        "संपर्क ईमेल",
+    "studio.open":
+        "स्टूडियो खोलें",
+    "studio.opened":
+        "स्टूडियो खुल गया। अब आप गेम भेज सकते हैं।",
+    "studio.submitTitle":
+        "गेम भेजें",
+    "studio.resubmitTitle":
+        "गेम फिर भेजें",
+    "studio.lastChance":
+        "अस्वीकृति के बाद यह एकमात्र दोबारा भेजने का मौका है। टिप्पणी के सभी बिंदु ठीक करें।",
+    "studio.f.title":
+        "गेम का नाम",
+    "studio.f.url":
+        "खेलने का लिंक",
+    "studio.f.urlHint":
+        "https:// से शुरू हो और एम्बेड में खुले (iframe ब्लॉक न हो)।",
+    "studio.f.category":
+        "श्रेणी",
+    "studio.f.age":
+        "आयु रेटिंग",
+    "studio.f.skill":
+        "मुख्य कौशल",
+    "studio.f.orientation":
+        "स्क्रीन दिशा",
+    "studio.f.desc":
+        "संक्षिप्त विवरण (वियतनामी, 20–500 अक्षर)",
+    "studio.f.sdk":
+        "गेम Game9K SDK से स्कोर भेजता है",
+    "studio.orient.PORTRAIT":
+        "पोर्ट्रेट",
+    "studio.orient.LANDSCAPE":
+        "लैंडस्केप",
+    "studio.orient.BOTH":
+        "दोनों",
+    "studio.status.SUBMITTED":
+        "भेजा गया",
+    "studio.status.IN_QA":
+        "समीक्षा में",
+    "studio.status.APPROVED":
+        "स्वीकृत",
+    "studio.status.CHANGES":
+        "बदलाव ज़रूरी",
+    "studio.status.REJECTED":
+        "अस्वीकृत",
+    "studio.gatesTitle":
+        "स्टूडियो की 4 प्रतिबद्धताएँ",
+    "studio.gatesNote":
+        "समीक्षा में Game9K टीम चारों बिंदु जाँचती है। गलत घोषणा पर गेम अस्वीकार होगा।",
+    "studio.gate.legal":
+        "कानूनी और सामग्री",
+    "studio.gate.legalText":
+        "कोई जुआ नहीं, कोई ताश का खेल नहीं, पैसे में बदलने वाले इनाम नहीं।",
+    "studio.gate.safety":
+        "सुरक्षा",
+    "studio.gate.safetyText":
+        "अजनबियों से खुली चैट नहीं; खिलाड़ी की सहमति से पहले ट्रैकिंग SDK नहीं।",
+    "studio.gate.fair":
+        "निष्पक्षता",
+    "studio.gate.fairText":
+        "पहली बार खेलने से पहले विज्ञापन नहीं, लेवल के बीच विज्ञापन नहीं; पैसे वाले लूट बॉक्स नहीं।",
+    "studio.gate.tech":
+        "तकनीकी",
+    "studio.gate.techText":
+        "मिड-रेंज Android फ़ोन पर 4G में 5 सेकंड में लोड; फ़ोन पर खेलने योग्य।",
+    "studio.send":
+        "समीक्षा के लिए भेजें",
+    "studio.sendAgain":
+        "फिर से समीक्षा के लिए भेजें",
+    "studio.err.code":
+        "आमंत्रण कोड गलत है, उपयोग हो चुका है या समाप्त हो गया है।",
+    "studio.err.limit":
+        "आप पहले से 3 स्टूडियो में हैं, जो अधिकतम है।",
+    "studio.err.locked":
+        "यह सबमिशन अब दोबारा नहीं भेजा जा सकता।",
+    "studio.err.missing":
+        "स्टूडियो या सबमिशन नहीं मिला। स्टूडियो पोर्टल से फिर शुरू करें।",
+    "studio.err.gates":
+        "भेजने से पहले चारों प्रतिबद्धताएँ चुनें।",
+    "studio.err.input":
+        "कुछ फ़ील्ड सही नहीं हैं। लंबाई, https:// लिंक और श्रेणी जाँचें।",
+    "studio.err.generic":
+        "कुछ गलत हो गया। फिर से कोशिश करें।",
+    "stq.invitesTitle":
+        "स्टूडियो आमंत्रण कोड",
+    "stq.notePlaceholder":
+        "टिप्पणी (संभावित स्टूडियो नाम)",
+    "stq.makeInvite":
+        "आमंत्रण कोड बनाएँ",
+    "stq.codeOnce":
+        "यह कोड केवल एक बार दिखेगा, अभी स्टूडियो को भेजें:",
+    "stq.expires":
+        "समाप्ति",
+    "stq.expired":
+        "समाप्त",
+    "stq.used":
+        "उपयोग हुआ",
+    "stq.queueTitle":
+        "स्टूडियो द्वारा भेजे गए गेम",
+    "stq.waitingDays":
+        "{n} कार्यदिवस से प्रतीक्षा",
+    "stq.resubmits":
+        "{n} बार फिर भेजा",
+    "stq.lastNote":
+        "पिछली टिप्पणी",
+    "stq.notePlaceholderReview":
+        "स्टूडियो के लिए टिप्पणी (बदलाव माँगने या अस्वीकार करने पर ज़रूरी)",
+    "stq.noteRequired":
+        "बदलाव माँगने या अस्वीकार करने के लिए स्टूडियो को टिप्पणी ज़रूरी है।",
+    "stq.action.take":
+        "समीक्षा शुरू करें",
+    "stq.action.changes":
+        "बदलाव माँगें",
+    "stq.action.reject":
+        "अस्वीकार करें",
+    "stq.action.approve":
+        "स्वीकृत करें",
+    "footer.forStudios":
+        "गेम स्टूडियो के लिए",
+    "studio.f.image":
+        "कवर इमेज लिंक",
+    "studio.f.imageHint":
+        "चौकोर इमेज, https://, कम से कम 512×512। यह गेम कार्ड पर दिखती है।",
+    "studio.viewStats":
+        "आँकड़े देखें",
+    "studio.openGame":
+        "गेम खोलें",
+    "stq.inArcade":
+        "कैटलॉग में है, खोलें",
+    "cur.studioGame":
+        "स्टूडियो गेम",
+    "cur.trialEnds":
+        "{date} तक ट्रायल",
+    "sg.trialTitle":
+        "14 दिन का सॉफ्ट ट्रायल",
+    "sg.trialDay":
+        "{total} में से दिन {day}, {end} को समाप्त। गेम “नए” शेल्फ़ पर अन्य ट्रायल गेम के साथ है।",
+    "sg.trialEnded":
+        "ट्रायल {end} को समाप्त हुआ। Game9K टीम गेम का शेल्फ़ तय करेगी।",
+    "sg.advice.running":
+        "ट्रायल जारी",
+    "sg.advice.shelf":
+        "सुझाव: शेल्फ़ पर रखें",
+    "sg.advice.extend":
+        "सुझाव: 30 दिन और ट्रायल",
+    "sg.advice.return":
+        "सुझाव: रिपोर्ट के साथ लौटाएँ",
+    "sg.advice.no_data":
+        "Q के लिए अभी पर्याप्त डेटा नहीं",
+    "sg.adviceRule":
+        "नियम: Q 65 या अधिक पर शेल्फ़, 50–64 पर 30 दिन और, 50 से कम पर रिपोर्ट के साथ वापसी। अंतिम निर्णय Game9K टीम का।",
+    "sg.numbersTitle":
+        "{from} से {to} तक के आँकड़े",
+    "sg.m.loads":
+        "लोड",
+    "sg.m.fastPct":
+        "5 सेकंड से कम में लोड",
+    "sg.m.players":
+        "खिलाड़ी",
+    "sg.m.rounds":
+        "राउंड",
+    "sg.m.minutesPerPlayer":
+        "प्रति खिलाड़ी मिनट",
+    "sg.m.d1Pct":
+        "अगले दिन लौटे (D1)",
+    "sg.m.shares":
+        "शेयर",
+    "sg.median":
+        "श्रेणी माध्यिका",
+    "sg.above":
+        "अधिक",
+    "sg.below":
+        "कम",
+    "sg.privacy":
+        "माध्यिका तभी दिखती है जब श्रेणी में कम से कम 3 अन्य गेम का डेटा हो। यह पेज किसी दूसरे गेम के आँकड़े कभी नहीं दिखाता।",
+    "stq.gatesTitle":
+        "4 प्रतिबद्धताएँ जाँचें",
+    "stq.verdict.pass":
+        "पास",
+    "stq.verdict.fail":
+        "फ़ेल",
+    "stq.gatesRequired":
+        "चारों प्रतिबद्धताएँ पास होने पर ही स्वीकृति दें।",
+    "studio.failedGates":
+        "पूरी न हुई प्रतिबद्धताएँ",
+    "push.label":
+        "इस डिवाइस पर 19:00 बजे सूचना दें",
+    "push.help":
+        "अगर आपने चुनौती नहीं की है तो दिन में एक सूचना। कभी भी बंद करें।",
+    "push.denied":
+        "आपका ब्राउज़र Game9K सूचनाएँ रोक रहा है। चालू करने के लिए ब्राउज़र सेटिंग में अनुमति दें।",
+    "push.error":
+        "सूचनाएँ चालू नहीं हो सकीं। बाद में फिर कोशिश करें।",
+    "push.dailyTitle":
+        "आज की चुनौती आपका इंतज़ार कर रही है",
+    "push.dailyBody":
+        "{game} · अपनी स्ट्रीक बचाने के लिए पूरा करें।",
+    "push.dailyBodyNoGame":
+        "अपनी स्ट्रीक बचाने के लिए पूरा करें।",
+    "event.tet.title":
+        "चंद्र नव वर्ष 2027",
+    "event.tet.subtitle":
+        "चंद्र वर्ष के अंतिम महीने की 23 तारीख से नए साल के 7वें दिन तक (30 जनवरी–12 फरवरी) 14 दिन, हर दिन एक गेम। अपने दोस्तों के समूह के साथ खेलें और चंद्र नव वर्ष 2027 बैज पाएँ।",
+    "event.tet.banner.upcoming":
+        "चंद्र नव वर्ष 2027 {n} दिन में: 14 दिन, 14 त्योहारी गेम",
+    "event.tet.banner.live":
+        "चंद्र नव वर्ष 2027 जारी: दिन {day}/{total}",
+    "event.tet.badgeProgress":
+        "चंद्र नव वर्ष 2027 बैज पाने के लिए {target} दिन चुनौती पूरी करें",
+    "event.tet.badgeEarned":
+        "आपने चंद्र नव वर्ष 2027 बैज पा लिया",
+    "badge.tet2027.name":
+        "चंद्र नव वर्ष 2027",
+    "badge.tet2027.desc":
+        "चंद्र नव वर्ष 2027 के दौरान {target} दिन चुनौती पूरी करें",
+    "play.ownNote":
+        "Game9K का बनाया गेम: स्कोर दर्ज होता है और दोस्त को चुनौती दे सकते हैं।",
+    "studio.f.sdkHelp":
+        "राउंड शुरू होने पर G9K.roundStart() और ख़त्म होने पर G9K.roundEnd(score) कॉल करें। फ़ाइल:",
+};
+
+export default hi;

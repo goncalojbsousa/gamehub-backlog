@@ -21,8 +21,8 @@ export default function BannedUserMessage() {
 
   useEffect(() => {
     // A signed-out visitor has no ban to check: asking the session-only endpoint
-    // anyway produced a 401 in every anonymous page's console. The server-rendered
-    // user context already knows whether there is a session, so only ask when there is.
+    // anyway produced a 401 in every anonymous page's console. The user
+    // context knows whether there is a session, so only ask when there is.
     if (!isAuthenticated) {
       setIsBanned(false);
       setIsLoading(false);

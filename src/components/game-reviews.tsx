@@ -36,6 +36,8 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
   const [showForm, setShowForm] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // The list could not be loaded: "0 reviews" would be untrue, so the block is left out.
+  const [unavailable, setUnavailable] = useState(false);
   const [userRole, setUserRole] = useState<string | null>(null);
 
   const isAuthenticated = status === "authenticated";
@@ -47,8 +49,10 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
         const data = await response.json();
         setReviews(data);
       }
+      setUnavailable(!response.ok);
     } catch (error) {
       console.error("Erro ao buscar reviews:", error);
+      setUnavailable(true);
     }
   }, [targetQueryString]);
 
@@ -251,6 +255,8 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
       </div>
     );
   }
+
+  if (unavailable && reviews.length === 0) return null;
 
   const allReviews = userReview 
     ? [userReview, ...reviews.filter(review => review.userId !== userReview?.userId)]

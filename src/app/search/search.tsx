@@ -1,34 +1,32 @@
 'use client'
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Footer } from "@/src/components/footer";
-import { GameCard } from "@/src/components/game-card";
 import { Navbar } from "@/src/components/navbar/navbar";
-import { ErrorIcon } from "@/src/components/svg/alert/error-icon";
 import Filters from "@/src/components/filters";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { FiltersIcon } from "@/src/components/svg/filter-icon";
-import { getCoverImageUrl } from "@/src/utils/utils";
-import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
-import { targetKey } from '@/src/lib/gameTarget';
 import Link from "next/link";
-import IgdbUnavailable from '@/src/components/home/igdb-unavailable';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
 import { looksLikeIntent, type GamePlan } from '@/src/lib/gamePlanIntent';
+import { IgdbResults, ResultSummary, type IgdbSearch } from '@/src/components/search/igdb-results';
+import { PlayNow } from '@/src/components/home/play-now';
+import { GameSectionSkeleton } from '@/src/components/skeleton';
 import { GamePlanPanel } from '@/src/components/search/game-plan-panel';
 
 interface SearchPageProps {
     term?: string;
     /** Shared-plan context line (`&note=`), rendered inert above the plan. */
     note?: string | null;
-    games?: Game[];
-    /** IGDB could not be reached: `games` is empty because it is unknown, not because nothing matched. */
-    igdbFailed?: boolean;
+    /** PC/console hits, still on their way; null without a search term. */
+    igdb?: IgdbSearch | null;
     /** Instant-play hits, resolved on the server before the IGDB request runs. */
     arcadeGames?: PlayComboGame[];
+    /** Games to play when the arcade has no hit. */
+    suggestions?: PlayComboGame[];
     /** Game Plan for an intent-like term, built on the server. */
     plan?: GamePlan | null;
     initialFilters: {
@@ -40,24 +38,23 @@ interface SearchPageProps {
     };
 }
 
-export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games, igdbFailed = false, arcadeGames = [], plan = null, initialFilters }) => {
+export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb = null, arcadeGames = [], suggestions = [], plan = null, initialFilters }) => {
     const [searchTerm, setSearchTerm] = useState(term || "");
     const [selectedFilters, setSelectedFilters] = useState(initialFilters);
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const router = useRouter();
-    const { t, locale } = useLanguage();
+    const { t } = useLanguage();
 
     // Grouped so the arcade block reads like the arcade page instead of one
     // undifferentiated wall, and empty categories are already dropped.
     const arcadeGroups = groupArcadeByCategory(arcadeGames);
     
-    const resultCount = (games?.length ?? 0) + arcadeGames.length;
-
-    // Get game IDs for status tracking
-    const gameIds = games ? games.map(game => game.id) : [];
-    
-    // Use the optimized game status hook
-    const { gameStatuses } = useGameStatusOptimized(gameIds);
+    const arcadeCount = arcadeGames.length;
+    const activeFilters = Object.values(selectedFilters).reduce((total, values) => total + values.length, 0);
+    const clearSearch = () => {
+        setSearchTerm('');
+        router.push('/search');
+    };
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -106,18 +103,6 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                     <div className="container mx-auto px-4 lg:px-8 py-8">
                         {/* Search Header */}
                         <div className="bg-color_sec rounded-xl p-5 shadow-lg border border-border_detail relative overflow-hidden mb-8 sm:p-8">
-                            {/* Background Image Overlay */}
-                            {games && games.length > 0 && (
-                                <div className="absolute top-0 right-0 w-1/3 h-full opacity-10">
-                                    <div
-                                        className="absolute top-0 right-0 w-full h-full bg-cover bg-center rounded-xl"
-                                        style={{
-                                            backgroundImage: `url(${getCoverImageUrl(`https://${games[0]?.screenshots?.[0]?.url || ''}`)})`,
-                                        }}
-                                    ></div>
-                                </div>
-                            )}
-                            
                             {/* Content */}
                             <div className="relative z-10">
                                 <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-color_text mb-6">
@@ -152,40 +137,25 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                     </button>
                                 </form>
 
-                                {/* Search Results Summary. Left out when IGDB failed and
-                                    nothing else matched: "no games match" would be a claim
-                                    we cannot make, and the notice below says what happened. */}
-                                {term && !(igdbFailed && resultCount === 0) && (
+                                {/* Results summary: the arcade count at once, the total
+                                    when IGDB has answered. */}
+                                {term && igdb && (
                                     <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-color_text_sec text-sm">
-                                                {/* The count is the sum of what the page actually
-                                                    shows: arcade hits plus IGDB hits. Reporting only
-                                                    the IGDB number would have said "no results" above a
-                                                    block of visible ones. */}
-                                                {/* Same wording as the navbar dropdown: a
-                                                    server-rendered page cannot know that a title
-                                                    does not exist anywhere, and this line used to
-                                                    state exactly that. */}
-                                                {resultCount > 0 ? (
-                                                    <>
-                                                        {t('search.resultsFor', { count: resultCount, term })}
-                                                    </>
-                                                ) : (
-                                                    /* 0 results means the search is over (results are
-                                                        server-rendered, so there is no pending phase to
-                                                        report). The old "still searching" line was a lie —
-                                                        design S11. */
-                                                    <>{t('search.noResultsLine', { term })}</>
-                                                )}
+                                        <span className="text-color_text_sec text-sm" role="status">
+                                            <Suspense
+                                                fallback={
+                                                    arcadeCount > 0
+                                                        ? t('search.resultsFor', { count: arcadeCount, term })
+                                                        : t('search.searchingFor', { term })
+                                                }
+                                            >
+                                                <ResultSummary igdb={igdb} arcadeCount={arcadeCount} term={term} />
+                                            </Suspense>
+                                        </span>
+                                        {activeFilters > 0 && (
+                                            <span className="self-start text-xs text-color_text_sec bg-color_main px-2 py-1 rounded-full sm:self-auto">
+                                                {t('search.filtersActive', { count: activeFilters })}
                                             </span>
-                                        </div>
-                                        {resultCount > 0 && (
-                                            <div className="flex items-center gap-2">
-                                                <span className="text-xs text-color_text_sec bg-color_main px-2 py-1 rounded-full">
-                                                    {t('search.filtersActive', { count: Object.values(selectedFilters).reduce((total, filters) => total + filters.length, 0) })}
-                                                </span>
-                                            </div>
                                         )}
                                     </div>
                                 )}
@@ -271,23 +241,11 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
 
                         {/* Games Results */}
                         <div className="flex-1">
-                            {/* Above the hits, not in the IGDB grid's place: that spot can
-                                be several screens down, under the arcade block. */}
-                            {igdbFailed && (
-                                <div role="status" className="mb-8 rounded-xl border border-border_detail bg-color_sec px-4 py-3 text-sm text-color_text">
-                                    <IgdbUnavailable
-                                        titleKey="search.igdbUnavailableTitle"
-                                        textKey="search.igdbUnavailableText"
-                                    />
-                                </div>
-                            )}
-
                             {/* ── Fast source first ───────────────────────────────
                                 The arcade block sits above the IGDB grid because it is
-                                the source that can answer immediately: its 444 games
-                                are a static module already in this bundle, while the
-                                IGDB grid above the fold is the product of an
-                                authenticated API round trip. Same rule as the navbar
+                                the source that can answer immediately, while the IGDB
+                                grid is the product of an API round trip and streams in
+                                below. Same rule as the navbar
                                 dropdown, so the two surfaces agree.
 
                                 Provenance is stated in the heading rather than left to
@@ -311,7 +269,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                         {arcadeGroups.map((group) => (
                                             <div key={group.category} className="mb-5 last:mb-0">
                                                 <h3 className="mb-2 text-base font-semibold text-color_text">
-                                                    {categoryLabel(group.category, t, locale)}
+                                                    {categoryLabel(group.category, t)}
                                                 </h3>
                                                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
                                                     {group.games.map((game) => (
@@ -344,55 +302,30 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                 </section>
                             )}
 
-                            {/* ── Slower source, labelled ───────────────────────── */}
-                            {games && games.length > 0 ? (
-                                <div className="animate-slide-in-up">
-                                    {arcadeGroups.length > 0 && (
-                                        <h2 className="mb-4 text-xl font-bold text-color_text">{t('search.igdbTitle')}</h2>
-                                    )}
-                                    <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-                                        {games.map(game => {
-                                            const statusKey = targetKey({ source: 'IGDB', gameId: game.id });
-                                            const userGameStatus = gameStatuses[statusKey] ? { status: gameStatuses[statusKey] } : null;
-                                            return (
-                                                <GameCard 
-                                                    key={game.id} 
-                                                    game={game} 
-                                                    userGameStatus={userGameStatus}
-                                                />
-                                            );
-                                        })}
-                                    </div>
-                                </div>
-                            ) : igdbFailed ? null : term && arcadeGroups.length === 0 ? (
-                                <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up sm:py-16">
-                                    <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
-                                        <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
-                                        <h3 className="text-xl font-bold text-color_text mb-2">{t('search.noGamesTitle')}</h3>
-                                        <p className="text-color_text_sec mb-4">
-                                            {t('search.noGamesText', { term })}
-                                        </p>
-                                        <button
-                                            onClick={() => {
-                                                setSearchTerm("");
-                                                router.push("/search");
-                                            }}
-                                            className="px-6 py-3 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium"
-                                        >
-                                            {t('search.clear')}
-                                        </button>
-                                    </div>
-                                </div>
+                            {/* ── Slower source, streamed ───────────────────────── */}
+                            {term && igdb ? (
+                                <Suspense fallback={<GameSectionSkeleton cardCount={6} />}>
+                                    <IgdbResults
+                                        igdb={igdb}
+                                        term={term}
+                                        hasArcade={arcadeCount > 0}
+                                        suggestions={suggestions}
+                                        onClear={clearSearch}
+                                    />
+                                </Suspense>
                             ) : (
-                                <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up sm:py-16">
-                                    <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
-                                        <SearchIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
-                                        <h3 className="text-xl font-bold text-color_text mb-2">{t('search.startTitle')}</h3>
-                                        <p className="text-color_text_sec">
-                                            {t('search.startText')}
-                                        </p>
+                                <>
+                                    <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up sm:py-16">
+                                        <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
+                                            <SearchIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
+                                            <h3 className="text-xl font-bold text-color_text mb-2">{t('search.startTitle')}</h3>
+                                            <p className="text-color_text_sec">
+                                                {t('search.startText')}
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
+                                    <PlayNow games={suggestions} />
+                                </>
                             )}
                         </div>
                     </div>

@@ -5,6 +5,8 @@ import { headers } from 'next/headers';
 import { fetchAllDeals } from '../cheapsharkServices/getAllDeals';
 import { fetchAllStores } from '../cheapsharkServices/getAllStores';
 import { getIgdbAccessToken } from './tokenManager';
+import { unstable_cache } from 'next/cache';
+import { optional } from '@/src/lib/within';
 
 interface Website {
     url: string;
@@ -35,6 +37,13 @@ export const fetchGameDetails = async (query: string) => {
         throw new Error('Limit rate exceeded. Try again later.');
     }
 
+    // IGDB slugs only: the value goes into the query text and into a cache key.
+    if (!/^[a-z0-9-]{1,200}$/i.test(query)) return [];
+    return loadGameDetails(query);
+};
+
+/** One game's facts change rarely: kept for an hour. A failure throws, so it is never stored. */
+const loadGameDetails = unstable_cache(async (query: string) => {
     try {
         const IGDB_API_URL = `${process.env.IGDB_API_URL}v4/games`;
         const origin = process.env.NEXTAUTH_URL;
@@ -153,6 +162,7 @@ export const fetchGameDetails = async (query: string) => {
                 involved_companies;
             where slug = "${query}";
         `,
+            signal: AbortSignal.timeout(8000),
         });
 
         if (!response.ok) {
@@ -178,15 +188,18 @@ export const fetchGameDetails = async (query: string) => {
         console.log(`[DEBUG] Game: ${data[0]?.name || 'Unknown'}, Steam IDs found:`, steamId);
 
         // Only fetch deals if we have valid Steam IDs
+        // Prices and store names are extras, asked for together and within a
+        // time limit: the game page must not wait for CheapShark.
         let deals: Deal[] = [];
+        const stores = optional(3000, fetchAllStores(), []);
         if (steamId.length > 0) {
-            deals = await fetchAllDeals(steamId);
+            deals = await optional(3000, fetchAllDeals(steamId), []);
             console.log(`[DEBUG] Found ${deals.length} deals for Steam IDs:`, steamId);
         } else {
             console.log(`[DEBUG] No Steam IDs found for game: ${data[0]?.name || 'Unknown'}`);
         }
 
-        const allStores = await fetchAllStores();
+        const allStores = await stores;
 
         if (data.length === 1) {
             // ADD STORE INFO TO DEAL
@@ -209,4 +222,4 @@ export const fetchGameDetails = async (query: string) => {
         console.error('Error fetching game from IGDB:', error);
         throw new Error('An error occurred while fetching game. Please try again later.');
     }
-};
+}, ['igdb-game-details-v1'], { revalidate: 3600 });

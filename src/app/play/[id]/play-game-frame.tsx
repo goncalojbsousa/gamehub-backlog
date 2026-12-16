@@ -224,7 +224,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                         </div>
                         <div className="flex flex-wrap items-center gap-4 text-sm">
                             <span className="rounded-full bg-color_reverse_sec px-3 py-1 font-medium text-color_main">
-                                {categoryLabel(game.category, t, locale)}
+                                {categoryLabel(game.category, t)}
                             </span>
                             <span className="text-color_text_sec">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</span>
                             <PinButton gameSlug={game.id} />
@@ -269,7 +269,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                             <div>
                                 <h3 className="mb-2 font-medium text-color_text">{t('play.categoryLabel')}</h3>
                                 <span className="rounded-full border border-border_detail bg-color_main px-3 py-1 text-sm text-color_text">
-                                    {categoryLabel(game.category, t, locale)}
+                                    {categoryLabel(game.category, t)}
                                 </span>
                             </div>
                             <div>

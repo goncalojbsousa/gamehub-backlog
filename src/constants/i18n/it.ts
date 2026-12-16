@@ -1,0 +1,2856 @@
+import type { Catalogue } from './vi';
+
+const it: Catalogue = {
+    "nav.home":
+        "Home",
+    "nav.search":
+        "Cerca",
+    "nav.openSearch":
+        "Apri ricerca",
+    "nav.closeSearch":
+        "Chiudi ricerca",
+    "nav.menu":
+        "Menu",
+    "nav.searchPlaceholder":
+        "Cerca giochi...",
+    "nav.signIn":
+        "Accedi",
+    "nav.language":
+        "Lingua",
+    "nav.languageChange":
+        "Cambia lingua",
+    "theme.enableLight":
+        "Attiva modalità chiara",
+    "theme.enableDark":
+        "Attiva modalità scura",
+    "footer.navigation":
+        "Navigazione",
+    "footer.legal":
+        "Note legali",
+    "footer.about":
+        "Informazioni",
+    "footer.terms":
+        "Termini di servizio",
+    "footer.privacy":
+        "Informativa sulla privacy",
+    "footer.aboutGame9K":
+        "Informazioni su Game9K",
+    "footer.roadmap":
+        "Roadmap",
+    "footer.rights":
+        "Tutti i diritti riservati.",
+    "footer.poweredBy":
+        "I dati sui giochi sono forniti da",
+    "home.title":
+        "Game9K",
+    "home.trending":
+        "Di tendenza ora",
+    "home.bestOf2024":
+        "Il meglio del 2026",
+    "home.recentlyReleased":
+        "Usciti di recente",
+    "home.comingSoon":
+        "In arrivo",
+    "game.openLater":
+        "La pagina di questo gioco non si apre al momento. Nel frattempo, prova uno dei giochi qui sotto.",
+    "games.none":
+        "Nessun gioco trovato",
+    "intro.subtitle":
+        "**Una to-do list di giochi \"che meritano\"**: quelli che possiedi già o che intendi giocare ma non hai ancora avuto tempo di iniziare o finire. Ti aiuta a **gestire la tua libreria personale** e a decidere quale gioco fare prima e quale dopo, per non sentirti sopraffatto e non perdere nulla. Si usa soprattutto **prima o durante** il gioco (monitora i progressi: Non iniziato, In corso, Completato, In pausa).",
+    "intro.joinGamers":
+        "Unisciti alla community di gamer",
+    "intro.openBacklog":
+        "Apri la mia to-do list",
+    "intro.f1Title":
+        "La tua to-do list di giochi \"che meritano\"",
+    "intro.f1Text":
+        "Organizza facilmente la tua collezione di giochi sempre più ampia",
+    "intro.f2Title":
+        "Monitora i progressi",
+    "intro.f2Text":
+        "Segui il tuo percorso di gioco e lo stato di completamento",
+    "intro.f3Title":
+        "Scopri giochi",
+    "intro.f3Text":
+        "Trova il tuo prossimo gioco preferito nella nostra ampia banca dati",
+    "intro.f4Title":
+        "XP e famiglia",
+    "intro.f4Text":
+        "Guadagna XP, sali di livello e gioca insieme agli amici in una famiglia condivisa",
+    "intro.f5Title":
+        "Connettiti con i giocatori",
+    "intro.f5Text":
+        "Condividi le tue esperienze di gioco con la community",
+    "intro.f6Title":
+        "Recensioni dei giochi",
+    "intro.f6Text":
+        "Leggi e scrivi recensioni per aiutare altri giocatori a scegliere",
+    "intro.gamesInDatabase":
+        "Giochi arcade",
+    "intro.priceMonitoring":
+        "Gioca quando e dove vuoi",
+    "intro.free":
+        "Gratis",
+    "intro.forever":
+        "Per sempre",
+    "signIn.title":
+        "Benvenuto su Game9K",
+    "signIn.join":
+        "Unisciti alla nostra community di giocatori",
+    "signIn.google":
+        "Accedi con Google",
+    "signIn.discord":
+        "Accedi con Discord",
+    "signIn.backHome":
+        "Torna alla home",
+    "signIn.discordUnavailable":
+        "Discord non è ancora configurato su Game9K. Accedi con Google.",
+    "signIn.failed":
+        "Accesso non riuscito. Riprova.",
+    "signIn.moreSoon":
+        "Altri metodi di accesso in arrivo!",
+    "signIn.featureProgress":
+        "Monitora i tuoi progressi di gioco",
+    "signIn.featureDiscover":
+        "Scopri nuovi giochi",
+    "signIn.featureShare":
+        "Condividi il tuo percorso di gioco",
+    "status.played":
+        "Completato",
+    "status.playing":
+        "In corso",
+    "status.dropped":
+        "In pausa",
+    "status.planToPlay":
+        "Non iniziato",
+    "status.set":
+        "Imposta come",
+    "status.remove":
+        "Clicca per rimuovere lo stato",
+    "search.title":
+        "Cerca giochi",
+    "search.placeholder":
+        "Cerca giochi, generi o temi...",
+    "search.button":
+        "Cerca",
+    "search.resultsFor":
+        "{count} risultati per “{term}”",
+    "search.searchingFor":
+        "Sto ancora cercando risultati per “{term}”",
+    "search.filtersActive":
+        "{count} filtri attivi",
+    "search.filters":
+        "Filtri",
+    "search.openFilters":
+        "Apri filtri",
+    "search.applyFilters":
+        "Applica filtri",
+    "search.noResultsLine":
+        "Ricerca terminata: nessun gioco corrisponde a “{term}”",
+    "search.noGamesTitle":
+        "Ancora nessun risultato",
+    "search.noGamesText":
+        "Nessun gioco corrisponde a “{term}”. Prova un'altra parola o rimuovi filtri.",
+    "search.clear":
+        "Cancella ricerca",
+    "search.startTitle":
+        "Inizia la ricerca",
+    "search.startText":
+        "Inserisci il nome di un gioco, un genere o un tema per scoprire giochi fantastici.",
+    "filters.genres":
+        "Generi",
+    "filters.themes":
+        "Temi",
+    "filters.platforms":
+        "Piattaforme",
+    "filters.perspectives":
+        "Prospettive",
+    "filters.gameModes":
+        "Modalità di gioco",
+    "profile.memberSince":
+        "Membro dal {date}",
+    "profile.allStatuses":
+        "Tutti",
+    "profile.games":
+        "Giochi",
+    "profile.reviews":
+        "Recensioni",
+    "profile.searchPlaceholder":
+        "Cerca giochi...",
+    "profile.noGamesYetTitle":
+        "Ancora nessun gioco",
+    "profile.noGamesYetText":
+        "Questo utente non ha ancora aggiunto giochi alla sua collezione.",
+    "profile.noGamesFoundTitle":
+        "Nessun gioco trovato",
+    "profile.noGamesFoundSearch":
+        "Nessun gioco trovato per “{term}” in {category}.",
+    "profile.noGamesInCategory":
+        "Ancora nessun gioco in {category}.",
+    "profile.loadingGames":
+        "Caricamento giochi...",
+    "profile.previous":
+        "Precedente",
+    "profile.next":
+        "Successivo",
+    "profile.pageOf":
+        "Pagina {page} di {total}",
+    "profile.suspended":
+        "Account sospeso",
+    "profile.suspendedText":
+        "Questo utente è stato bannato e non può accedere al sito.",
+    "profile.unknown":
+        "Sconosciuto",
+    "settings.title":
+        "Impostazioni profilo",
+    "settings.displayName":
+        "Nome visualizzato",
+    "settings.displayNamePlaceholder":
+        "Inserisci il tuo nome visualizzato",
+    "settings.displayNameHelp":
+        "È così che il tuo nome apparirà agli altri utenti",
+    "settings.username":
+        "Nome utente",
+    "settings.usernamePlaceholder":
+        "Inserisci il tuo nome utente",
+    "settings.usernameAvailable":
+        "Nome utente disponibile",
+    "settings.usernameTaken":
+        "Nome utente già in uso",
+    "settings.usernameHelp":
+        "Deve contenere da 3 a 255 caratteri. Sono ammessi solo lettere, numeri, trattini bassi (_) e trattini (-). Nessuno spazio.",
+    "settings.bio":
+        "Bio",
+    "settings.bioPlaceholder":
+        "Racconta qualcosa di te...",
+    "settings.bioCounter":
+        "{count}/500 caratteri",
+    "settings.publicProfile":
+        "Rendi pubblico il mio profilo",
+    "settings.publicProfileHelp":
+        "Se attivo, gli altri utenti possono vedere il tuo profilo e la tua collezione di giochi",
+    "settings.publicReviews":
+        "Rendi pubblica tutte le mie recensioni",
+    "settings.publicReviewsHelp":
+        "Se attivo, altre persone possono leggere le recensioni che scrivi nelle pagine dei giochi. Se disattivo, solo tu e gli amministratori potete vederle — indipendentemente dall'impostazione del profilo qui sopra.",
+    "settings.save":
+        "Salva modifiche",
+    "settings.saving":
+        "Salvataggio...",
+    "settings.loading":
+        "Caricamento...",
+    "settings.updated":
+        "Profilo aggiornato con successo!",
+    "settings.updateFailed":
+        "Impossibile aggiornare il profilo",
+    "settings.updateError":
+        "Si è verificato un errore durante l'aggiornamento del profilo",
+    "settings.invalidUsername":
+        "Formato del nome utente non valido",
+    "settings.invalidResponse":
+        "Errore del server: formato di risposta non valido",
+    "error.title":
+        "Qualcosa è andato storto!",
+    "error.text":
+        "Si è verificato un errore imprevisto: {name}",
+    "error.retry":
+        "Riprova",
+    "error.or":
+        "oppure",
+    "error.home":
+        "Torna alla home",
+    "notFound.title":
+        "404 - Pagina non trovata",
+    "notFound.text":
+        "Spiacenti, non abbiamo trovato la pagina che cerchi.",
+    "roadmap.title":
+        "Roadmap di Game9K",
+    "roadmap.subtitle":
+        "Segui l'evoluzione di Game9K attraverso i nostri aggiornamenti cronologici. Dal rilascio iniziale alle funzionalità in arrivo.",
+    "roadmap.statusCompleted":
+        "Completato",
+    "roadmap.statusInProgress":
+        "In corso",
+    "roadmap.statusPlanned":
+        "Pianificato",
+    "roadmap.categoryMajor":
+        "Maggiore",
+    "roadmap.categoryMinor":
+        "Minore",
+    "roadmap.categoryPatch":
+        "Patch",
+    "roadmap.newFeatures":
+        "Nuove funzionalità",
+    "roadmap.improvements":
+        "Miglioramenti",
+    "roadmap.fixes":
+        "Correzioni",
+    "roadmap.contribute":
+        "Vuoi contribuire allo sviluppo di Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Funzionalità future",
+    "roadmap.item.3.0.0.description":
+        "Funzionalità previste per la prossima versione principale.",
+    "roadmap.item.3.0.0.features.1":
+        "Funzioni social e sistema di amici",
+    "roadmap.item.3.0.0.features.2":
+        "Esportazione della to-do list di giochi \"che meritano\"",
+    "roadmap.item.3.0.0.features.3":
+        "Sistema di obiettivi personalizzati",
+    "roadmap.item.3.0.0.features.4":
+        "Integrazione con altre piattaforme di gioco",
+    "roadmap.item.3.0.0.features.5":
+        "Analisi e statistiche avanzate",
+    "roadmap.item.3.0.0.features.6":
+        "Sistema di etichette personalizzate",
+    "roadmap.item.3.0.0.features.7":
+        "Consigli basati sui tuoi gusti",
+    "roadmap.item.3.0.0.features.8":
+        "Sistema XP/HP e serie giornaliera (gamification)",
+    "roadmap.item.3.0.0.features.9":
+        "Angolo famiglia: vista per i genitori accanto ai progressi del giocatore",
+    "roadmap.item.3.0.0.improvements.1":
+        "Pannello utente con dati più personalizzati",
+    "roadmap.item.3.0.0.improvements.2":
+        "Migliore esperienza su mobile",
+    "roadmap.item.3.0.0.improvements.3":
+        "Filtri e ricerca avanzati",
+    "roadmap.item.2.0.0.title":
+        "Restyling completo della piattaforma",
+    "roadmap.item.2.0.0.description":
+        "Ridisegno completo ed espansione delle funzionalità, con gestione utenti e sistema di recensioni.",
+    "roadmap.item.2.0.0.features.1":
+        "Ridisegno completo con un'interfaccia moderna",
+    "roadmap.item.2.0.0.features.2":
+        "Sistema di recensioni avanzato con testo e voto da 1 a 5 stelle",
+    "roadmap.item.2.0.0.features.3":
+        "Pannello di amministrazione completo",
+    "roadmap.item.2.0.0.features.4":
+        "Sistema di segnalazione di recensioni e profili",
+    "roadmap.item.2.0.0.features.5":
+        "Nuovi metodi di accesso: Discord e Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Profilo con biografia e impostazioni sulla privacy",
+    "roadmap.item.2.0.0.features.7":
+        "Profilo pubblico o privato",
+    "roadmap.item.2.0.0.features.8":
+        "Cronologia delle recensioni nel profilo",
+    "roadmap.item.2.0.0.features.9":
+        "Sistema di ticket per gestire le segnalazioni",
+    "roadmap.item.2.0.0.features.10":
+        "Sistema di ban e sospensione degli utenti",
+    "roadmap.item.2.0.0.features.11":
+        "Termini di servizio e Informativa sulla privacy aggiornati",
+    "roadmap.item.2.0.0.features.12":
+        "Nuova pagina della roadmap per seguire l'evoluzione",
+    "roadmap.item.2.0.0.improvements.1":
+        "To-do list semplificata, solo 4 stati",
+    "roadmap.item.2.0.0.improvements.2":
+        "Scelta dello stato più rapida",
+    "roadmap.item.2.0.0.improvements.3":
+        "Cambio di stato dalla scheda del gioco senza aprire la pagina",
+    "roadmap.item.2.0.0.improvements.4":
+        "Profilo rinnovato con più opzioni di modifica",
+    "roadmap.item.2.0.0.improvements.5":
+        "Home page pensata per chi arriva la prima volta",
+    "roadmap.item.2.0.0.improvements.6":
+        "Navigazione ed esperienza migliorate",
+    "roadmap.item.2.0.0.improvements.7":
+        "Migliore adattamento al mobile",
+    "roadmap.item.2.0.0.improvements.8":
+        "Prestazioni e tempi di caricamento ottimizzati",
+    "roadmap.item.2.0.0.fixes.1":
+        "Corrette diverse incoerenze dell'interfaccia",
+    "roadmap.item.2.0.0.fixes.2":
+        "Corretti i casi limite di autenticazione",
+    "roadmap.item.2.0.0.fixes.3":
+        "Gestione degli errori e messaggi migliorata",
+    "roadmap.item.2.0.0.fixes.4":
+        "Ottimizzazione del database",
+    "roadmap.item.1.0.0.title":
+        "Rilascio del confronto prezzi in tempo reale",
+    "roadmap.item.1.0.0.description":
+        "Versione ufficiale con confronto prezzi in tempo reale e netti miglioramenti dell'esperienza.",
+    "roadmap.item.1.0.0.features.1":
+        "Confronto prezzi in tempo reale",
+    "roadmap.item.1.0.0.features.2":
+        "Notifiche di successo e di errore",
+    "roadmap.item.1.0.0.features.3":
+        "Immagine utente predefinita",
+    "roadmap.item.1.0.0.features.4":
+        "Recupero dei dati utente lato server",
+    "roadmap.item.1.0.0.improvements.1":
+        "Finestra di aggiornamento dello stato più chiara",
+    "roadmap.item.1.0.0.improvements.2":
+        "Miglioramenti al profilo e al menu utente",
+    "roadmap.item.1.0.0.improvements.3":
+        "Prestazioni ottimizzate con il caricamento lato server",
+    "roadmap.item.1.0.0.fixes.1":
+        "Rimozione di file inutili",
+    "roadmap.item.1.0.0.fixes.2":
+        "Correzioni di interfaccia e responsive",
+    "roadmap.item.beta-6.title":
+        "Note legali e informative",
+    "roadmap.item.beta-6.description":
+        "Aggiunta delle pagine legali e delle informative sulla privacy.",
+    "roadmap.item.beta-6.features.1":
+        "Termini di servizio",
+    "roadmap.item.beta-6.features.2":
+        "Informativa sulla privacy",
+    "roadmap.item.beta-6.features.3":
+        "Informazioni sullo sviluppatore nel footer",
+    "roadmap.item.beta-6.improvements.1":
+        "Struttura di navigazione legale più chiara",
+    "roadmap.item.beta-6.improvements.2":
+        "Informazioni complete nel footer",
+    "roadmap.item.beta-5.title":
+        "Sistema di gestione dei giochi",
+    "roadmap.item.beta-5.description":
+        "Implementazione completa del sistema di stati dei giochi.",
+    "roadmap.item.beta-5.features.1":
+        "API per ottenere lo stato di un gioco per utente",
+    "roadmap.item.beta-5.features.2":
+        "Integrazione dei dati IGDB negli elenchi",
+    "roadmap.item.beta-5.features.3":
+        "Componente scheda gioco riutilizzabile",
+    "roadmap.item.beta-5.features.4":
+        "Paginazione degli elenchi di giochi",
+    "roadmap.item.beta-5.improvements.1":
+        "Limite di richieste ottimizzato (60 al minuto)",
+    "roadmap.item.beta-5.improvements.2":
+        "Migliore organizzazione dei componenti",
+    "roadmap.item.beta-5.fixes.1":
+        "Correzioni di deploy e configurazione immagini",
+    "roadmap.item.beta-5.fixes.2":
+        "Ottimizzazione delle query al database",
+    "roadmap.item.beta-4.title":
+        "Sistema di profilo utente",
+    "roadmap.item.beta-4.description":
+        "Implementazione completa del sistema di profili.",
+    "roadmap.item.beta-4.features.1":
+        "Pagine profilo",
+    "roadmap.item.beta-4.features.2":
+        "Sistema di nome utente univoco",
+    "roadmap.item.beta-4.features.3":
+        "Home page personalizzata",
+    "roadmap.item.beta-4.features.4":
+        "Pagina delle impostazioni",
+    "roadmap.item.beta-4.improvements.1":
+        "Interfaccia di accesso migliorata",
+    "roadmap.item.beta-4.improvements.2":
+        "Migliore esperienza di navigazione",
+    "roadmap.item.beta-4.fixes.1":
+        "Correzioni di build nelle impostazioni",
+    "roadmap.item.beta-4.fixes.2":
+        "Verifica della sessione in tutte le rotte",
+    "roadmap.item.beta-3.title":
+        "Migrazione a Prisma",
+    "roadmap.item.beta-3.description":
+        "Migrazione completa del database a Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Integrazione completa di Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Schema del database ottimizzato",
+    "roadmap.item.beta-3.features.3":
+        "Adapter NextAuth.js con Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Migliore gestione delle connessioni",
+    "roadmap.item.beta-3.improvements.2":
+        "Query ottimizzate per le prestazioni",
+    "roadmap.item.beta-3.fixes.1":
+        "Correzioni di deploy di Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Verifica della sessione nelle API",
+    "roadmap.item.beta-2.title":
+        "Miglioramenti a prestazioni e interfaccia",
+    "roadmap.item.beta-2.description":
+        "Ottimizzazioni delle prestazioni e miglioramenti dell'interfaccia.",
+    "roadmap.item.beta-2.improvements.1":
+        "Tag img sostituiti da Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "Componente dei risultati vuoti migliorato",
+    "roadmap.item.beta-2.improvements.3":
+        "Ottimizzazione della connessione al database",
+    "roadmap.item.beta-2.fixes.1":
+        "Correzioni di deploy e del proxy IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Precompilazione dello stato nella finestra",
+    "roadmap.item.beta-1.title":
+        "Prima versione beta",
+    "roadmap.item.beta-1.description":
+        "Prima versione beta di Game9K con accesso e navigazione di base.",
+    "roadmap.item.beta-1.features.1":
+        "Accesso di base con Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "Barra di navigazione responsive",
+    "roadmap.item.beta-1.features.3":
+        "Ricerca giochi integrata con l'API IGDB",
+    "roadmap.item.beta-1.features.4":
+        "Pagina di dettaglio del gioco",
+    "roadmap.item.beta-1.features.5":
+        "Sistema di aggiornamento dello stato",
+    "about.title":
+        "Informazioni su Game9K",
+    "about.subtitle":
+        "Un portale di giochi istantanei per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici.",
+    "about.missionTitle":
+        "La nostra missione",
+    "about.missionP1":
+        "Game9K sceglie i migliori giochi web da giocare subito su telefono o computer, senza installare nulla e senza account.",
+    "about.missionP2":
+        "Ogni partita conta: record, serie e abilità crescono in tutti i giochi, e basta un link per invitare gli amici.",
+    "about.communityTitle":
+        "Guidato dalla community",
+    "about.communityP1":
+        "Ma Game9K è più di un semplice tracker personale: è una piattaforma guidata dalla community, creata dai giocatori per i giocatori.",
+    "about.communityP2":
+        "Che tu voglia scoprire nuovi titoli, classificare la tua collezione o condividere le tue liste con gli amici, Game9K fa per te. Il nostro obiettivo è unire i giocatori, creando uno spazio in cui condividere le tue esperienze e scoprirne di nuove.",
+    "about.offerTitle":
+        "Cosa offriamo",
+    "about.offer1Title":
+        "Gestione dei giochi",
+    "about.offer1Text":
+        "Organizza la tua collezione con stati personalizzati, monitoraggio dei progressi e categorie su misura.",
+    "about.offer2Title":
+        "Scoperta",
+    "about.offer2Text":
+        "Esplora migliaia di giochi con filtri di ricerca avanzati, titoli di tendenza e consigli personalizzati.",
+    "about.offer3Title":
+        "Community",
+    "about.offer3Text":
+        "Connettiti con altri giocatori, condividi il tuo percorso e scopri nuovi titoli grazie alle funzioni della community.",
+    "about.offer4Title":
+        "Multipiattaforma",
+    "about.offer4Text":
+        "Accedi alla tua libreria da ovunque con il nostro design responsive che funziona su tutti i dispositivi.",
+    "about.futureTitle":
+        "Guardando avanti",
+    "about.futureP1":
+        "Prossimo passo: Game9K si apre agli studi vietnamiti per inviare giochi, vedere dati reali e tenere gran parte dei ricavi.",
+    "about.futureP2":
+        "Il piano completo è nella pagina Roadmap. Buon divertimento!",
+    "about.contactTitle":
+        "Contattaci",
+    "about.contactText":
+        "Hai suggerimenti, feedback o vuoi solo salutarci? Ci farebbe piacere sentirti!",
+    "about.contactButton":
+        "Contattaci",
+    "nav.profile":
+        "Profilo",
+    "nav.settings":
+        "Impostazioni",
+    "nav.adminPanel":
+        "Pannello di amministrazione",
+    "nav.logout":
+        "Esci",
+    "settings.steamAccount":
+        "Account Steam",
+    "settings.steamLinked":
+        "Steam collegato con successo.",
+    "settings.steamNotLinkedText":
+        "Collega il tuo account Steam per accedere con Steam e usare le funzioni correlate.",
+    "settings.steamLink":
+        "Collega Steam",
+    "settings.steamUnlink":
+        "Scollega Steam",
+    "settings.steamUnlinked":
+        "Steam scollegato con successo.",
+    "settings.steamLinkFailed":
+        "Impossibile collegare l'account Steam.",
+    "settings.steamLinkError":
+        "Errore imprevisto durante il collegamento di Steam.",
+    "settings.steamUnlinkFailed":
+        "Impossibile scollegare Steam.",
+    "settings.steamUnlinkError":
+        "Errore imprevisto durante lo scollegamento di Steam.",
+    "settings.steamAlreadyLinked":
+        "Questo account Steam è già collegato a un altro account.",
+    "gameinfo.ratings":
+        "Valutazioni",
+    "gameinfo.igdbCommunity":
+        "Community IGDB",
+    "gameinfo.igdbCritics":
+        "Critica IGDB",
+    "gameinfo.igdbRating":
+        "Voto IGDB",
+    "gameinfo.userReviews":
+        "Recensioni dei giocatori",
+    "gameinfo.gameDetails":
+        "Dettagli del gioco",
+    "gameinfo.genres":
+        "Generi",
+    "gameinfo.themes":
+        "Temi",
+    "gameinfo.perspective":
+        "Prospettiva",
+    "gameinfo.gameModes":
+        "Modalità di gioco",
+    "gameinfo.releaseDate":
+        "Data di uscita",
+    "gameinfo.platforms":
+        "Piattaforme",
+    "gameinfo.languageSupport":
+        "Lingue supportate",
+    "gameinfo.filterLanguages":
+        "Filtra le lingue...",
+    "gameinfo.noLanguages":
+        "Nessuna lingua trovata.",
+    "gameinfo.involvedCompanies":
+        "Aziende coinvolte",
+    "gameinfo.developer":
+        "Sviluppo",
+    "gameinfo.porting":
+        "Porting",
+    "gameinfo.publisher":
+        "Pubblicazione",
+    "gameinfo.supporting":
+        "Supporto",
+    "gameinfo.shareThisGame":
+        "Condividi questo gioco",
+    "gamepage.summary":
+        "Riassunto",
+    "gamepage.story":
+        "Storia",
+    "gamepage.bestDeals":
+        "Migliori offerte",
+    "gamepage.viewAllDeals":
+        "Vedi tutte le {count} offerte",
+    "gamepage.expandedGames":
+        "Giochi estesi",
+    "gamepage.expansions":
+        "Espansioni",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Bundle",
+    "gamepage.remakes":
+        "Remake",
+    "gamepage.remasters":
+        "Remaster",
+    "gamepage.parentGame":
+        "Gioco originale",
+    "gamepage.standaloneExpansions":
+        "Espansioni autonome",
+    "gamepage.forks":
+        "Derivati",
+    "gamepage.similarGames":
+        "Giochi simili",
+    "reviews.title":
+        "Recensioni",
+    "reviews.count":
+        "{count} recensioni per questo gioco",
+    "reviews.write":
+        "Scrivi una recensione",
+    "reviews.loginToWrite":
+        "Accedi per scrivere una recensione",
+    "reviews.emptyTitle":
+        "Scrivi la prima recensione!",
+    "reviews.emptyText":
+        "Condividi la tua opinione e aiuta altri giocatori a scoprire questo gioco.",
+    "reviews.loadingTitle":
+        "Caricamento recensioni",
+    "reviews.loadingText":
+        "Recupero delle recensioni più recenti...",
+    "reviews.errorTitle":
+        "Errore nel caricamento delle recensioni",
+    "reviews.tryAgain":
+        "Riprova",
+    "reviews.noneTitle":
+        "Ancora nessuna recensione",
+    "reviews.noneText":
+        "{username} non ha ancora scritto recensioni.",
+    "reviews.updating":
+        "Aggiornamento...",
+    "reviews.sortDate":
+        "Data",
+    "reviews.sortRating":
+        "Voto",
+    "reviews.pageOf":
+        "Pagina {page} di {total}",
+    "reviews.previous":
+        "Precedente",
+    "reviews.next":
+        "Successiva",
+    "reviews.edited":
+        "modificata",
+    "reviews.noText":
+        "Nessun testo della recensione",
+    "review.edit":
+        "Modifica",
+    "review.delete":
+        "Elimina",
+    "review.deleteAsAdmin":
+        "Elimina come admin",
+    "review.report":
+        "Segnala",
+    "review.ban":
+        "Banna",
+    "review.deleteTitle":
+        "Elimina recensione",
+    "review.cannotUndo":
+        "Questa azione non può essere annullata",
+    "review.deleteConfirm":
+        "Vuoi davvero eliminare questa recensione? L'azione è permanente e irreversibile.",
+    "review.deleteConfirmAdmin":
+        "Vuoi davvero eliminare questa recensione come amministratore? L'azione è permanente e irreversibile.",
+    "review.showLess":
+        "Mostra meno",
+    "review.showMore":
+        "Mostra di più",
+    "review.reportTitle":
+        "Segnala recensione",
+    "review.reportSubtitle":
+        "Dicci perché questa recensione è inappropriata o offensiva.",
+    "review.reportReason":
+        "Motivo",
+    "review.reportPlaceholder":
+        "Descrivi il problema (es. molestie, incitamento all'odio, spam...)",
+    "review.reportSubmitted":
+        "Segnalazione inviata. Grazie per aiutarci a mantenere sicura la community.",
+    "review.reportSubmit":
+        "Invia segnalazione",
+    "review.reporting":
+        "Invio...",
+    "review.banTitle":
+        "Banna utente",
+    "review.banPermanent":
+        "Questa azione è permanente",
+    "review.banConfirm":
+        "Vuoi davvero bannare l'utente {name}? Questa azione gli impedirà di accedere a qualsiasi funzione del sito.",
+    "review.banReasonLabel":
+        "Motivo del ban:",
+    "review.banReasonPlaceholder":
+        "Scrivi il motivo del ban...",
+    "review.banning":
+        "Ban in corso...",
+    "review.banAction":
+        "Banna utente",
+    "review.banFailed":
+        "Impossibile bannare l'utente",
+    "review.counter":
+        "{count}/500 caratteri",
+    "reviewform.editTitle":
+        "Modifica recensione",
+    "reviewform.writeTitle":
+        "Scrivi recensione",
+    "reviewform.editSubtitle":
+        "Aggiorna la tua opinione su questo gioco",
+    "reviewform.writeSubtitle":
+        "Condividi la tua opinione su questo gioco",
+    "reviewform.ratingLabel":
+        "Voto *",
+    "reviewform.opinionLabel":
+        "Opinione (facoltativa)",
+    "reviewform.opinionPlaceholder":
+        "Condividi la tua opinione su questo gioco... (massimo 2000 caratteri)",
+    "reviewform.opinionHelp":
+        "Descrivi cosa ti è piaciuto o meno: gameplay, grafica, storia, ecc.",
+    "reviewform.publish":
+        "Pubblica recensione",
+    "reviewform.update":
+        "Aggiorna recensione",
+    "reviewform.saving":
+        "Salvataggio...",
+    "reviewform.selectRating":
+        "Seleziona un voto.",
+    "share.text":
+        "Dai un'occhiata a {title} su Game9K!",
+    "share.twitter":
+        "Condividi su Twitter",
+    "share.facebook":
+        "Condividi su Facebook",
+    "share.reddit":
+        "Condividi su Reddit",
+    "share.whatsapp":
+        "Condividi su WhatsApp",
+    "share.copy":
+        "Copia link",
+    "share.copied":
+        "Link copiato",
+    "errors.gameNotFoundTitle":
+        "Ops! Gioco non trovato",
+    "errors.gameNotFoundText":
+        "Spiacenti, non abbiamo trovato il gioco che cerchi.",
+    "errors.userNotFoundTitle":
+        "Ops! Utente non trovato",
+    "errors.userNotFoundText":
+        "Spiacenti, non abbiamo trovato l'utente che cerchi.",
+    "errors.privateProfileTitle":
+        "Profilo privato",
+    "errors.privateProfileText":
+        "Questo profilo è privato e non può essere visualizzato.",
+    "banned.title":
+        "Account sospeso",
+    "banned.text":
+        "Il tuo account è stato sospeso per violazione dei termini d'uso. Non puoi accedere a nessuna funzione del sito.",
+    "banned.contact":
+        "Se ritieni che si tratti di un errore, contatta il team di supporto.",
+    "banned.signOut":
+        "Esci",
+    "adminView.title":
+        "Vista amministratore: questo è un profilo privato",
+    "adminView.text":
+        "Come amministratore puoi vedere tutti i profili indipendentemente dalle impostazioni di privacy.",
+    "legal.navTerms":
+        "Termini di servizio",
+    "legal.navPrivacy":
+        "Informativa sulla privacy",
+    "cancel":
+        "Annulla",
+    "review.close":
+        "Chiudi",
+    "reviews.errorCreating":
+        "Errore nella creazione della recensione",
+    "reviews.errorUpdating":
+        "Errore nell'aggiornamento della recensione",
+    "reviews.errorDeleting":
+        "Errore nell'eliminazione della recensione",
+    "reviews.pageLabel":
+        "Pagina",
+    "reviews.pageOfTail":
+        "di {total}",
+    "modal.trackProgress":
+        "Monitora i tuoi progressi",
+    "modal.trackSubtitle":
+        "Registra la tua storia con questo gioco!",
+    "modal.status":
+        "Stato",
+    "modal.update":
+        "Aggiorna stato",
+    "modal.updating":
+        "Aggiornamento...",
+    "modal.updateSuccess":
+        "Stato del gioco aggiornato",
+    "modal.updateFailed":
+        "Impossibile aggiornare lo stato del gioco. Riprova.",
+    "adm.pageTitle":
+        "Pannello di amministrazione",
+    "adm.pageSubtitle":
+        "Gestisci utenti, recensioni e impostazioni di sistema",
+    "adm.tabUsers":
+        "Gestione utenti",
+    "adm.tabReviews":
+        "Gestione recensioni",
+    "adm.tabReports":
+        "Segnalazioni",
+    "adm.tabStats":
+        "Statistiche di sistema",
+    "adm.tabSecurity":
+        "Impostazioni di sicurezza",
+    "adm.tabAudit":
+        "Log di audit",
+    "adm.loading":
+        "Caricamento...",
+    "adm.searchUsers":
+        "Cerca utenti...",
+    "adm.allRoles":
+        "Tutti i ruoli",
+    "adm.roleUsers":
+        "Utenti",
+    "adm.roleAdmins":
+        "Amministratori",
+    "adm.allStatus":
+        "Tutti gli stati",
+    "adm.statusActive":
+        "Attivo",
+    "adm.statusBanned":
+        "Bannato",
+    "adm.usersFound":
+        "{count} utenti trovati",
+    "adm.adminBadge":
+        "Admin",
+    "adm.bannedBadge":
+        "Bannato",
+    "adm.joined":
+        "Iscritto {when}",
+    "adm.reviewsCount":
+        "{count} recensioni",
+    "adm.gamesCount":
+        "{count} giochi",
+    "adm.banUser":
+        "Banna utente",
+    "adm.unbanUser":
+        "Rimuovi ban",
+    "adm.banTitle":
+        "Banna utente",
+    "adm.banWillBan":
+        "Questo bannerà definitivamente {name}",
+    "adm.banReasonLabel":
+        "Motivo del ban:",
+    "adm.banReasonPlaceholder":
+        "Inserisci il motivo del ban di questo utente...",
+    "adm.banning":
+        "Ban in corso...",
+    "adm.searchReviews":
+        "Cerca recensioni...",
+    "adm.allRatings":
+        "Tutti i voti",
+    "adm.stars":
+        "{count} stelle",
+    "adm.allReviews":
+        "Tutte le recensioni",
+    "adm.edited":
+        "Modificata",
+    "adm.original":
+        "Originale",
+    "adm.reviewsFound":
+        "{count} recensioni trovate",
+    "adm.reviewForGame":
+        "Recensione per il gioco ID:",
+    "adm.deleteReview":
+        "Elimina recensione",
+    "adm.reports":
+        "Segnalazioni",
+    "adm.filterAll":
+        "Tutte",
+    "adm.filterPending":
+        "In attesa",
+    "adm.filterResolved":
+        "Risolte",
+    "adm.filterDismissed":
+        "Archiviate",
+    "adm.colReporter":
+        "Segnalante",
+    "adm.colTarget":
+        "Destinazione",
+    "adm.colReportedUser":
+        "Utente segnalato",
+    "adm.colReason":
+        "Motivo",
+    "adm.colStatus":
+        "Stato",
+    "adm.colCreated":
+        "Creata",
+    "adm.colNotes":
+        "Note",
+    "adm.colActions":
+        "Azioni",
+    "adm.noReports":
+        "Nessuna segnalazione trovata",
+    "adm.openTarget":
+        "Apri destinazione ↗",
+    "adm.viewNotes":
+        "Vedi note",
+    "adm.resolve":
+        "Risolvi",
+    "adm.dismiss":
+        "Archivia",
+    "adm.total":
+        "Totale: {count}",
+    "adm.prev":
+        "Prec.",
+    "adm.next":
+        "Succ.",
+    "adm.pageOf":
+        "Pagina {page} / {total}",
+    "adm.resolveReport":
+        "Risolvi segnalazione",
+    "adm.dismissReport":
+        "Archivia segnalazione",
+    "adm.addNotes":
+        "Aggiungi note facoltative per documentare la tua decisione.",
+    "adm.resolutionNotes":
+        "Note di risoluzione",
+    "adm.resolutionPlaceholder":
+        "Descrivi l'azione intrapresa o aggiungi contesto (facoltativo)",
+    "adm.charsCounter":
+        "{count}/1000 caratteri",
+    "adm.saving":
+        "Salvataggio...",
+    "adm.notesTitle":
+        "Note di risoluzione",
+    "adm.notesSubtitle":
+        "Fornite dal moderatore al momento della risoluzione o dell'archiviazione.",
+    "adm.close":
+        "Chiudi",
+    "adm.reportResolved":
+        "Segnalazione risolta correttamente",
+    "adm.reportDismissed":
+        "Segnalazione archiviata correttamente",
+    "adm.reportUpdateFailed":
+        "Impossibile aggiornare la segnalazione",
+    "adm.reportLoadFailed":
+        "Impossibile caricare le segnalazioni",
+    "adm.statsTitle":
+        "Statistiche di sistema",
+    "adm.statsSubtitle":
+        "Panoramica dell'attività della piattaforma e del coinvolgimento degli utenti",
+    "adm.statsFailed":
+        "Impossibile caricare le statistiche",
+    "adm.totalUsers":
+        "Utenti totali",
+    "adm.registeredUsers":
+        "Utenti registrati",
+    "adm.activeUsers":
+        "Utenti attivi",
+    "adm.nonBanned":
+        "Utenti non bannati",
+    "adm.bannedUsers":
+        "Utenti bannati",
+    "adm.suspendedAccounts":
+        "Account sospesi",
+    "adm.totalReviews":
+        "Recensioni totali",
+    "adm.allReviewsLabel":
+        "Tutte le recensioni",
+    "adm.gamesTracked":
+        "Giochi monitorati",
+    "adm.gamesWithStatus":
+        "Giochi con stato",
+    "adm.averageRating":
+        "Voto medio",
+    "adm.overallRating":
+        "Voto complessivo",
+    "adm.reviewsThisMonth":
+        "Recensioni di questo mese",
+    "adm.newReviews":
+        "Nuove recensioni",
+    "adm.newUsersThisMonth":
+        "Nuovi utenti di questo mese",
+    "adm.recentRegistrations":
+        "Registrazioni recenti",
+    "adm.userActivity":
+        "Attività degli utenti",
+    "adm.activeVsBanned":
+        "Attivi vs bannati",
+    "adm.percentActive":
+        "{value}% attivi",
+    "adm.reviewActivity":
+        "Attività delle recensioni",
+    "adm.reviewsPerUser":
+        "Recensioni per utente",
+    "adm.avgSuffix":
+        "media",
+    "adm.monthlyGrowth":
+        "Crescita mensile",
+    "adm.reviewsAdded":
+        "+{count} recensioni",
+    "adm.securityTitle":
+        "Impostazioni di sicurezza",
+    "adm.securitySubtitle":
+        "Monitora e gestisci le funzioni di sicurezza e testa i meccanismi di protezione",
+    "adm.activeFeatures":
+        "Funzioni di sicurezza attive",
+    "adm.securityTests":
+        "Test di sicurezza",
+    "adm.expected":
+        "Previsto:",
+    "adm.runTest":
+        "Esegui test",
+    "adm.testing":
+        "Test in corso...",
+    "adm.recommendations":
+        "Raccomandazioni di sicurezza",
+    "adm.f1Title":
+        "Protezione XSS",
+    "adm.f1Desc":
+        "Sanificazione DOMPurify per tutti i contenuti generati dagli utenti",
+    "adm.f2Title":
+        "Validazione dell'input",
+    "adm.f2Desc":
+        "Validazione lato server con schemi Zod",
+    "adm.f3Title":
+        "Controllo degli accessi per ruolo",
+    "adm.f3Desc":
+        "Azioni riservate agli admin con verifica lato server",
+    "adm.f4Title":
+        "Sistema di ban degli utenti",
+    "adm.f4Desc":
+        "Sospensione completa dell'account con pulizia dei dati",
+    "adm.f5Title":
+        "Sanificazione dei contenuti",
+    "adm.f5Desc":
+        "Rimozione automatica di HTML/JavaScript pericolosi",
+    "adm.f6Title":
+        "Gestione delle sessioni",
+    "adm.f6Desc":
+        "Autenticazione sicura con NextAuth.js",
+    "adm.featureStatus":
+        "Attivo",
+    "adm.t1Name":
+        "Iniezione di script XSS",
+    "adm.t1Desc":
+        "Test di iniezione del tag <script>",
+    "adm.t1Expected":
+        "Bloccato e sanificato",
+    "adm.t2Name":
+        "Protocollo JavaScript",
+    "adm.t2Desc":
+        "Test del protocollo javascript: nei link",
+    "adm.t2Expected":
+        "Protocollo rimosso",
+    "adm.t3Name":
+        "Gestori di eventi",
+    "adm.t3Desc":
+        "Test dei gestori onclick, onerror",
+    "adm.t3Expected":
+        "Gestori rimossi",
+    "adm.t4Name":
+        "Iniezione di iframe",
+    "adm.t4Desc":
+        "Test di iniezione del tag iframe",
+    "adm.t4Expected":
+        "Tag iframe rimosso",
+    "adm.testPassed":
+        "Test superato! Contenuto sanificato: {content}",
+    "adm.testFailed":
+        "Test fallito: {error}",
+    "adm.testError":
+        "Errore durante l'esecuzione del test di sicurezza",
+    "adm.r1Title":
+        "Audit di sicurezza regolari",
+    "adm.r1Desc":
+        "Esegui revisioni di sicurezza e penetration test periodici",
+    "adm.r2Title":
+        "Monitora l'attività degli utenti",
+    "adm.r2Desc":
+        "Tieni traccia di schemi sospetti e comportamenti insoliti",
+    "adm.r3Title":
+        "Mantieni aggiornate le dipendenze",
+    "adm.r3Desc":
+        "Aggiorna regolarmente tutti i pacchetti e le dipendenze",
+    "adm.r4Title":
+        "Strategia di backup",
+    "adm.r4Desc":
+        "Implementa backup regolari del database e piani di disaster recovery",
+    "adm.auditTitle":
+        "Log di audit",
+    "adm.auditSubtitle":
+        "Visualizza tutte le azioni degli amministratori per sicurezza e conformità",
+    "adm.filterByAction":
+        "Filtra per azione...",
+    "adm.filterByAdminId":
+        "Filtra per ID admin (formato UUID)...",
+    "adm.invalidUuid":
+        "Formato UUID non valido. Previsto: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Tutti i tipi",
+    "adm.typeUser":
+        "Utente",
+    "adm.typeReview":
+        "Recensione",
+    "adm.typeSystem":
+        "Sistema",
+    "adm.logsFound":
+        "{count} log trovati • Pagina {page} di {total}",
+    "adm.labelAdmin":
+        "Admin:",
+    "adm.labelTarget":
+        "Destinazione:",
+    "adm.labelDetails":
+        "Dettagli:",
+    "adm.banError":
+        "Impossibile bannare l'utente",
+    "adm.unbanError":
+        "Impossibile rimuovere il ban",
+    "adm.deleteReviewError":
+        "Impossibile eliminare la recensione",
+    "adm.actionUserBanned":
+        "Utente bannato",
+    "adm.actionUserUnbanned":
+        "Ban rimosso",
+    "adm.actionReviewDeleted":
+        "Recensione eliminata",
+    "adm.actionAdminLogin":
+        "Accesso admin",
+    "adm.typeGame":
+        "Gioco",
+    "adm.previous":
+        "Precedente",
+    "a11y.homeLink":
+        "Vai alla pagina iniziale",
+    "a11y.profilePicture":
+        "Immagine del profilo",
+    "a11y.userProfileImage":
+        "{name} — immagine del profilo",
+    "a11y.gameScreenshot":
+        "Screenshot del gioco",
+    "a11y.screenshotIndex":
+        "Screenshot {index}",
+    "a11y.prevScreenshots":
+        "Screenshot precedenti",
+    "a11y.nextScreenshots":
+        "Screenshot successivi",
+    "rating.clickToViewReviews":
+        "Clicca per vedere le recensioni",
+    "rating.reviewCount":
+        "({count} recensioni)",
+    "rating.excellent":
+        "Eccellente",
+    "rating.veryGood":
+        "Molto buono",
+    "rating.good":
+        "Buono",
+    "rating.regular":
+        "Nella media",
+    "rating.bad":
+        "Scarso",
+    "search.loading":
+        "Caricamento...",
+    "search.minChars":
+        "Inserisci almeno 3 caratteri per cercare.",
+    "search.viewMore":
+        "Vedi altri risultati...",
+    "search.shortcut":
+        "Scorciatoia: {key} + K",
+    "search.arcadeTitle":
+        "Giochi da giocare subito",
+    "search.arcadeCount":
+        "{count} giochi da giocare subito",
+    "search.arcadeHeading":
+        "Giochi da giocare subito ({count})",
+    "search.plan.heading":
+        "Piano di gioco personalizzato",
+    "search.plan.forTerm":
+        "Per: {term}",
+    "search.plan.stage1":
+        "Fase 1 — Riscaldamento & prima scintilla",
+    "search.plan.stage1Desc":
+        "5 min · inizio facile, il primo schermo si vince quasi sempre",
+    "search.plan.stage2":
+        "Fase 2 — Competenze chiave",
+    "search.plan.stage2Desc":
+        "10 min · giochi che integrano esattamente le skills cercate",
+    "search.plan.stage3":
+        "Fase 3 — Pratica & connessione",
+    "search.plan.stage3Desc":
+        "5 min · una missione leggera che si chiude con una Scheda Highlight da condividere",
+    "search.plan.stageMinutes":
+        "{minutes} min",
+    "search.plan.start":
+        "Inizia Fase 1 ora",
+    "search.plan.share":
+        "Condividi questo piano",
+    "search.plan.copied":
+        "Link copiato!",
+    "search.plan.familyTipTitle":
+        "Rifletti:",
+    "search.plan.familyTip":
+        "Quale sfida di oggi ti ha richiesto più pazienza?",
+    "search.plan.empty":
+        "Segnali insufficienti per costruire un piano — descrivi l’obiettivo con più dettaglio.",
+    "search.plan.badge":
+        "Crea un piano di gioco da questa descrizione →",
+    "search.plan.verseCard":
+        "Card di Luce · {ref}",
+    "search.plan.pick1":
+        "Gioco istantaneo, il primo schermo si vince quasi sempre",
+    "search.plan.pick2":
+        "Corrisponde alle skill della tua descrizione",
+    "search.plan.pick3":
+        "Caldo e creativo — una chiusura dolce della sessione",
+    "search.plan.privacy":
+        "I suggerimenti girano sul tuo dispositivo — nessun dato lascia il telefono.",
+    "search.plan.progressChip":
+        "{done}/{total} fasi",
+    "search.plan.continueStage":
+        "Continua Fase {n}",
+    "search.plan.completeTitle":
+        "🎉 Percorso completato!",
+    "search.plan.completeSub":
+        "{minutes} minuti di divertimento — 3 fasi fatte.",
+    "search.plan.actionTitle":
+        "Vivila nella vita:",
+    "search.plan.sendParents":
+        "Invia a un amico",
+    "search.plan.backToPlan":
+        "Torna al piano",
+    "search.plan.sharedLabel":
+        "Un amico ha condiviso con te questo percorso:",
+    "search.plan.retrySearch":
+        "Riprova a descrivere",
+    "play.planBar.stage":
+        "Fase {n}/3",
+    "play.planBar.done":
+        "Fatto ✓",
+    "play.planBar.back":
+        "Torna al piano",
+    "nav.passport":
+        "Passaporto",
+    "passport.title":
+        "Passaporto dell’Esploratore",
+    "passport.subtitle":
+        "{plans} viaggi su questo dispositivo",
+    "passport.badgesTitle":
+        "Distintivi",
+    "passport.shield":
+        "Scudo Settimanale — ammalarsi non costa nulla",
+    "passport.xpNote":
+        "XP Loyalty — da spendere per votare il prossimo gioco virtuoso sul Launchpad",
+    "passport.empty":
+        "Nessun viaggio su questo dispositivo — crea un piano di gioco!",
+    "passport.cta":
+        "Crea un piano di gioco",
+    "passport.open":
+        "Vedi passaporto",
+    "passport.badge1Name":
+        "Prima scintilla",
+    "passport.badge1Desc":
+        "Completa il primo viaggio (3/3 fasi)",
+    "passport.badge2Name":
+        "Mago dei numeri",
+    "passport.badge2Desc":
+        "5 viaggi con l’asse Matematica",
+    "passport.badge3Name":
+        "Buon amico",
+    "passport.badge3Desc":
+        "5 viaggi con l’asse condivisione e cooperazione",
+    "passport.badge4Name":
+        "Buon ascoltatore",
+    "passport.badge4Desc":
+        "3 viaggi con l’asse ascolto (Lc 11,28)",
+    "passport.badge5Name":
+        "Creatore",
+    "passport.badge5Desc":
+        "3 viaggi con l’asse creatività (St 1,27)",
+    "passport.badge6Name":
+        "Messaggero",
+    "passport.badge6Desc":
+        "Condividi 10 percorsi con gli amici",
+    "nav.playground":
+        "Area di gioco",
+    "playground.title":
+        "Area di curatela",
+    "playground.subtitle":
+        "Game9K Portal valuta i giochi con 5 criteri — tutto sul dispositivo, dal catalogo.",
+    "playground.stepOf":
+        "Passo {current}/{total}",
+    "playground.criteriaTitle":
+        "Criteri Portal",
+    "playground.c1":
+        "Profilo completo — titolo + descrizione",
+    "playground.c2":
+        "Ha un asse abilità o virtù",
+    "playground.c3":
+        "Immagine sicura (HTTPS)",
+    "playground.c4":
+        "Pronto per sandbox (HTTPS)",
+    "playground.c5":
+        "Descrizione con dettagli reali",
+    "playground.score":
+        "{passed}/5 criteri soddisfatti",
+    "playground.verdict":
+        "Risponde allo standard Game9K Portal",
+    "playground.verdictFail":
+        "Sotto lo standard — da rivedere",
+    "playground.next":
+        "Gioco successivo",
+    "playground.play":
+        "Gioca ora",
+    "playground.note":
+        "I criteri girano in questa pagina — nessuna API durante la visione, nessun dato lascia il dispositivo.",
+    "pagination.prev":
+        "Pagina precedente",
+    "pagination.next":
+        "Pagina successiva",
+    "pagination.page":
+        "Pagina {n}",
+    "search.igdbTitle":
+        "Giochi su IGDB",
+    "game.unknownName":
+        "Nome sconosciuto",
+    "game.unknownCategory":
+        "Categoria sconosciuta",
+    "game.unknownGenre":
+        "Genere sconosciuto",
+    "game.unknownPlatforms":
+        "Piattaforme sconosciute",
+    "game.unknownReleaseDate":
+        "Data di uscita sconosciuta",
+    "game.releasedOn":
+        "Uscito: {date}",
+    "game.releasedYear":
+        "Uscito nel {year}",
+    "signIn.steam":
+        "Accedi con Steam",
+    "auth.errorTitle":
+        "Ops, qualcosa è andato storto.",
+    "auth.errorBackPrefix":
+        "Per riprovare ad accedere, ",
+    "auth.successTitle":
+        "Accesso effettuato!",
+    "auth.successBackPrefix":
+        "I tuoi record e la tua serie ora restano su ogni dispositivo. Per tornare alla home, ",
+    "auth.clickHere":
+        "clicca qui",
+    "modal.selectStatus":
+        "Seleziona uno stato",
+    "error.profileLoad":
+        "Si è verificato un errore durante il caricamento del profilo. Riprova più tardi.",
+    "review.you":
+        "Tu",
+    "review.adminView":
+        "Vista amministratore",
+    "review.anonymousUser":
+        "Utente anonimo",
+    "review.unknownUser":
+        "Utente",
+    "review.reportSubmitFailed":
+        "Impossibile inviare la segnalazione",
+    "review.reportSubmitError":
+        "Errore durante l'invio della segnalazione",
+    "review.reportSubmitSuccess":
+        "Segnalazione inviata. Grazie per aiutarci a mantenere sicura la community.",
+    "settings.usernameRequired":
+        "Il nome utente è obbligatorio",
+    "settings.usernameTooShort":
+        "Il nome utente deve contenere almeno 3 caratteri",
+    "settings.usernameTooLong":
+        "Il nome utente deve contenere meno di 255 caratteri",
+    "settings.usernameCharset":
+        "Il nome utente può contenere solo lettere, numeri, trattini bassi (_) e trattini (-). Gli spazi non sono consentiti.",
+    "settings.usernameStart":
+        "Il nome utente deve iniziare con una lettera o un numero",
+    "settings.usernameEnd":
+        "Il nome utente deve terminare con una lettera o un numero",
+    "a11y.gameCover":
+        "Copertina di {name}",
+    "a11y.storeLogo":
+        "Logo di {name}",
+    "err.reviewExists":
+        "Hai già recensito questo gioco",
+    "err.reviewNotFound":
+        "Recensione non trovata",
+    "err.reviewInvalid":
+        "Il contenuto della recensione non è valido",
+    "err.reviewTooLong":
+        "La recensione non può superare i 2000 caratteri",
+    "err.reviewDangerous":
+        "La recensione contiene codice potenzialmente dannoso",
+    "err.reviewRewritten":
+        "La recensione è stata modificata troppo durante la pulizia",
+    "err.reportDuplicate":
+        "Hai già segnalato questo contenuto",
+    "err.reportTargetMissing":
+        "Contenuto segnalato non trovato",
+    "err.banAdmin":
+        "Gli account amministratore non possono essere sospesi",
+    "err.banAlready":
+        "Questo account è già sospeso",
+    "err.unbanNotBanned":
+        "Questo account non è sospeso",
+    "err.userNotFound":
+        "Utente non trovato",
+    "err.usernameTaken":
+        "Questo nome utente è già in uso",
+    "err.unauthorized":
+        "Accedi per eseguire questa azione",
+    "err.forbidden":
+        "Non hai il permesso di farlo",
+    "err.generic":
+        "Si è verificato un problema. Riprova più tardi.",
+    "err.validation":
+        "I dati inviati non sono validi",
+    "err.jsonBody":
+        "Impossibile leggere la richiesta",
+    "err.reviewsLoadFailed":
+        "Impossibile caricare le recensioni. Riprova più tardi.",
+    "meta.title":
+        "Game9K — la tua to-do list di giochi \"che meritano\"",
+    "meta.description":
+        "Game9K trasforma la tua libreria di giochi in una to-do list di giochi \"che meritano\": segna Non iniziato, In corso, Completato o In pausa, decidi quale giocare prima e confronta i prezzi prima di acquistare.",
+    "meta.keywordBacklog":
+        "to-do list di giochi",
+    "meta.keywordVideoGames":
+        "videogiochi",
+    "meta.keywordTracker":
+        "gestore di giochi",
+    "a11y.ogImage":
+        "Logo di Game9K",
+    "confirm":
+        "Conferma",
+    "working":
+        "Elaborazione…",
+    "a11y.profileMenu":
+        "Apri il menu del profilo",
+    "play.title":
+        "Arcade da giocare subito",
+    "play.subtitle":
+        "{count} giochi browser gratuiti, senza installazione. Un secondo catalogo: puoi comunque aggiungerli alla tua to-do list di giochi \"che meritano\" e recensirli come un gioco IGDB.",
+    "play.nav":
+        "Gioca",
+    "play.sourceArcade":
+        "Fonte: Game9K — giochi incorporati, anche loro aggiungibili alla to-do list e recensibili",
+    "play.sourceIgdb":
+        "Fonte: IGDB — giochi che segui nella tua to-do list",
+    "play.searchPlaceholder":
+        "Cerca giochi istantanei...",
+    "play.noResults":
+        "Nessun gioco corrisponde alla ricerca.",
+    "play.play":
+        "Gioca",
+    "play.loading":
+        "Caricamento del gioco…",
+    "play.lateText":
+        "Il gioco sta impiegando più tempo del solito. Attendi ancora un po’.",
+    "play.backToCatalog":
+        "Torna al catalogo",
+    "play.allGames":
+        "Tutti",
+    "play.gameCount":
+        "{count} giochi",
+    "play.notFound":
+        "Impossibile trovare quel gioco.",
+    "play.externalNote":
+        "Il gioco gira sull’infrastruttura dell’editore, non su quella di Game9K.",
+    "play.category.puzzle":
+        "Rompicapo",
+    "play.category.arcade":
+        "Arcade",
+    "play.category.match3":
+        "Match-3",
+    "play.category.mahjong":
+        "Mahjong",
+    "play.category.cards":
+        "Carte e memoria",
+    "play.category.quiz":
+        "Quiz",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Avventura",
+    "play.category.platform":
+        "Piattaforme",
+    "play.category.shooter":
+        "Sparatutto",
+    "play.category.racing":
+        "Corse",
+    "play.category.sports":
+        "Sport",
+    "play.category.stickman":
+        "Stickman",
+    "play.category.girls":
+        "Moda e trucco",
+    "play.showLess":
+        "Mostra meno",
+    "play.browseAll":
+        "Sfoglia tutti i {count} giochi",
+    "play.scrollPrev":
+        "Scorri a sinistra",
+    "play.scrollNext":
+        "Scorri a destra",
+    "play.resultsFor":
+        "{count} risultati per “{term}”",
+    "play.chooseCategory":
+        "Scegli una categoria",
+    "play.chooseCategoryAll":
+        "Tutte le categorie ({count} giochi)",
+    "play.categoryLabel":
+        "Categoria",
+    "play.sourceLabel":
+        "Fonte",
+    "play.recentTitle":
+        "Ultimi giocati in questo sito:",
+    "play.recentCount":
+        "{count} giochi giocati",
+    "nav.gamification":
+        "Livello e badge",
+    "gamif.title":
+        "Il tuo percorso di gioco",
+    "gamif.subtitle":
+        "XP per ogni turno, gioco nuovo, record e sfida del giorno. Ti confronti solo con te stesso.",
+    "gamif.signInTitle":
+        "Accedi per usare l'angolo famiglia",
+    "gamif.signInText":
+        "XP, serie e badge qui sopra sono salvati su questo dispositivo. Accedi per tenerli ovunque e vedere la cronologia XP.",
+    "gamif.hud.level":
+        "Livello",
+    "gamif.hud.xp":
+        "XP totali",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Serie",
+    "gamif.hud.hpNote":
+        "5 cuori, uno si rigenera ogni 30 minuti. Gli HP sono un budget morbido: a zero puoi comunque sfogliare e modificare la lista.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP al livello successivo",
+    "gamif.hud.streakDays":
+        "{count} giorni di fila",
+    "gamif.rules.title":
+        "Come si guadagna XP",
+    "gamif.rules.note":
+        "Ogni punto è assegnato lato server con chiave di idempotenza: due clic non pagano mai due volte.",
+    "gamif.ledger.title":
+        "Attività recente",
+    "gamif.ledger.empty":
+        "Ancora nessuna attività. Imposta un gioco su «In corso» per iniziare a guadagnare XP.",
+    "gamif.family.title":
+        "Angolo famiglia",
+    "gamif.family.subtitle":
+        "Attivalo perché un genitore segua i tuoi progressi: solo se lo scegli tu e sempre sotto il tuo controllo.",
+    "gamif.family.hint13":
+        "Dai 13 anni in su. Nessuna classifica pubblica, nessun registro dettagliato delle sessioni.",
+    "gamif.family.optIn":
+        "Attiva l’angolo famiglia",
+    "gamif.family.optedIn":
+        "Attivo",
+    "gamif.family.optOut":
+        "Disattiva ed elimina i dati famiglia",
+    "gamif.family.nickname":
+        "Soprannome",
+    "gamif.family.nicknamePlaceholder":
+        "Nome mostrato alla famiglia (non serve il vero nome)",
+    "gamif.family.inviteTitle":
+        "Crea un codice d’invito",
+    "gamif.family.invitePlayer":
+        "Sono il giocatore",
+    "gamif.family.inviteParent":
+        "Sono il genitore",
+    "gamif.family.generate":
+        "Genera codice",
+    "gamif.family.codeNote":
+        "Codice monouso, scade in 24 ore. Condividilo di persona o in un messaggio privato, mai in un URL.",
+    "gamif.family.codeActiveUntil":
+        "Valido fino a {time} — un nuovo codice può essere creato solo dopo la scadenza o l'uso di questo.",
+    "gamif.family.acceptTitle":
+        "Inserisci un codice d’invito",
+    "gamif.family.accept":
+        "Accetta",
+    "gamif.family.linksTitle":
+        "Collegamenti famiglia",
+    "gamif.family.linksEmpty":
+        "Ancora nessun collegamento.",
+    "gamif.family.asPlayer":
+        "Collegato a un genitore",
+    "gamif.family.asParent":
+        "Giocatori che segui",
+    "gamif.family.pause":
+        "Sospendi condivisione",
+    "gamif.family.resume":
+        "Riprendi condivisione",
+    "gamif.family.unlink":
+        "Scollega",
+    "gamif.family.paused":
+        "Condivisione in pausa",
+    "gamif.family.suggestionsTitle":
+        "Suggerimenti per te",
+    "gamif.family.suggestionsEmpty":
+        "Ancora nessun suggerimento.",
+    "gamif.family.dismiss":
+        "Ignora",
+    "gamif.family.dismissedTitle":
+        "Giochi che hai ignorato",
+    "gamif.family.restore":
+        "Ripristina",
+    "gamif.family.overviewTitle":
+        "Panoramica del giocatore",
+    "gamif.family.overviewButton":
+        "Vedi panoramica",
+    "gamif.family.overviewEmpty":
+        "Ancora nessun dato.",
+    "gamif.family.participation":
+        "Punti partecipazione",
+    "gamif.family.participationNote":
+        "Un punto per gioco al giorno UTC, max 10/giorno. Conta la partecipazione, non il completamento.",
+    "gamif.family.suggestTitle":
+        "Suggerisci un gioco",
+    "gamif.family.toneGentle":
+        "Delicato",
+    "gamif.family.toneDirect":
+        "Diretto",
+    "gamif.family.suggestButton":
+        "Invia suggerimento",
+    "gamif.family.suggested":
+        "Suggerimento inviato",
+    "gamif.loading":
+        "Caricamento…",
+    "gamif.event.GAME_STARTED":
+        "Iniziato a giocare",
+    "gamif.event.GAME_COMPLETED":
+        "Gioco completato",
+    "gamif.event.REVIEW_CREATED":
+        "Recensione scritta",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Giocato a un gioco di ragionamento",
+    "gamif.event.SESSION_ABANDONED":
+        "Sessione abbandonata",
+    "gamif.hud.hpDecayNote":
+        "Un giorno intero senza attività: −1 cuore. Lasciare un gioco di ragionamento dopo 2+ minuti senza cambiarne lo stato: −1 cuore. Mai sotto 0.",
+    "settings.gamificationTitle":
+        "XP/HP e angolo famiglia",
+    "settings.gamificationHelp":
+        "Vedi livello, cuori e attiva o disattiva l’angolo famiglia.",
+    "settings.gamificationOpen":
+        "Apri",
+    "gamif.family.qrLabel":
+        "Codice QR invito famiglia",
+    "gamif.family.qrHint":
+        "Scansiona con la fotocamera: chi non è ancora iscritto si registra con questo invito; chi è già membro apre il codice pronto per applicare il collegamento familiare con un tocco.",
+    "gamif.family.scanButton":
+        "Scansiona con la fotocamera",
+    "gamif.family.scanTitle":
+        "Scansiona il QR d’invito",
+    "gamif.family.scanClose":
+        "Chiudi",
+    "gamif.family.scanHint":
+        "Inquadra il QR nel riquadro.",
+    "gamif.family.scanStarting":
+        "Apertura fotocamera…",
+    "gamif.family.scanNotInvite":
+        "Questo QR non è un invito famiglia.",
+    "gamif.family.scanPermissionDenied":
+        "Permesso fotocamera negato. Abilitalo nelle impostazioni del browser e riprova.",
+    "gamif.family.scanNoCamera":
+        "Nessuna fotocamera trovata su questo dispositivo.",
+    "gamif.family.scanUnsupported":
+        "Questo browser non supporta la scansione con fotocamera.",
+    "gamif.family.scanInsecure":
+        "La fotocamera funziona solo su connessione sicura (HTTPS).",
+    "gamif.family.scanError":
+        "Impossibile aprire la fotocamera. Riprova.",
+    "gamif.family.refreshLinks":
+        "Aggiorna",
+    "gamif.family.thinkingPlayed":
+        "Giochi di ragionamento giocati",
+    "gamif.family.listSummary":
+        "Riepilogo della lista",
+    "gamif.family.suggestionSummary":
+        "Suggerimenti di giochi",
+    "gamif.family.suggestionPendingCount":
+        "In attesa",
+    "gamif.family.suggestionPlayedCount":
+        "Giocati",
+    "gamif.family.suggestionDismissedCount":
+        "Ignorati",
+    "gamif.family.parentInviteHint":
+        "Non serve attivarlo per invitare: un genitore non condivide nulla; il giocatore attiva prima di accettare.",
+    "home.aboutLink":
+        "Scopri di più su Game9K →",
+    "play.slowTitle":
+        "Caricamento lento. Provare un gioco più leggero?",
+    "play.roundDoneAsk":
+        "Turno finito?",
+    "result.title":
+        "Fine del turno",
+    "result.score":
+        "Questo turno",
+    "result.best":
+        "Record personale",
+    "result.newBest":
+        "Nuovo record personale!",
+    "result.overBest":
+        "+{delta} rispetto al record precedente",
+    "result.firstBest":
+        "Il tuo primo record in questo gioco",
+    "result.noScore":
+        "Questo gioco non invia ancora il punteggio. Il turno conta comunque.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Serie di {days} giorni",
+    "result.playAgain":
+        "Gioca ancora",
+    "result.challenge":
+        "Sfida un amico",
+    "result.share":
+        "Condividi",
+    "result.close":
+        "Chiudi",
+    "result.offline":
+        "Offline · si sincronizzerà al ritorno della rete",
+    "result.linkCopied":
+        "Link copiato",
+    "result.challengeText":
+        "Ho fatto {score} punti a {game} su Game9K. Riesci a battermi?",
+    "result.shareText":
+        "Gioca subito a {game} su Game9K, senza installare nulla.",
+    "save.text":
+        "I tuoi progressi sono salvati su questo dispositivo. Accedi per mantenere record e serie su ogni dispositivo.",
+    "save.signIn":
+        "Accedi",
+    "save.later":
+        "Più tardi",
+    "save.done":
+        "{count} turni salvati nel tuo account",
+    "save.doneNoRounds":
+        "I progressi di questo dispositivo sono ora nel tuo account",
+    "gamif.event.ROUND_FINISHED":
+        "Turno completato",
+    "gamif.event.NEW_GAME_TRIED":
+        "Nuovo gioco provato",
+    "gamif.event.PERSONAL_BEST":
+        "Record personale battuto",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Sfida del giorno completata",
+    "gamif.event.STREAK_MILESTONE":
+        "Traguardo di serie (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Ricompensa duplicata rimossa nell'unione",
+    "gamif.rules.cap":
+        "max {cap}/giorno",
+    "gamif.longestStreak":
+        "Più lunga: {count} giorni",
+    "gamif.restDayNote":
+        "Un giorno di riposo a settimana è automatico e non interrompe la serie.",
+    "gamif.guestNote":
+        "Stai giocando come ospite: i progressi sono salvati su questo dispositivo.",
+    "badges.title":
+        "Badge",
+    "badges.next":
+        "Prossimo: {target}",
+    "badges.maxed":
+        "Livello massimo raggiunto",
+    "badges.plans":
+        "Badge dei percorsi di allenamento",
+    "badge.explorer.name":
+        "Esploratore",
+    "badge.explorer.desc":
+        "Gioca a {target} giochi diversi",
+    "badge.persistent.name":
+        "Costante",
+    "badge.persistent.desc":
+        "Mantieni una serie di {target} giorni",
+    "badge.recorder.name":
+        "Batti-record",
+    "badge.recorder.desc":
+        "Batti {target} record personali",
+    "badge.guide.name":
+        "Guida",
+    "badge.guide.desc":
+        "{target} amici invitati tornano un altro giorno",
+    "daily.title":
+        "Sfida di oggi",
+    "daily.subtitle":
+        "Ogni giorno un gioco e un piccolo obiettivo. Completalo: +20 XP e la serie continua.",
+    "daily.goal.ROUNDS":
+        "Gioca {target} turni di {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Gioca a {game} per {target} minuti",
+    "daily.goal.SCORE":
+        "Fai {target} punti a {game}",
+    "daily.reward":
+        "+20 XP al completamento",
+    "daily.play":
+        "Gioca ora",
+    "daily.done":
+        "Completata oggi",
+    "daily.progressRounds":
+        "{n}/{target} turni",
+    "daily.progressMinutes":
+        "{n}/{target} min",
+    "daily.progressScore":
+        "Migliore di oggi: {n}",
+    "daily.none":
+        "Ancora nessuna sfida oggi. Torna presto.",
+    "daily.week":
+        "Ultimi 7 giorni",
+    "daily.syncNote":
+        "I progressi si aggiornano pochi secondi dopo ogni turno.",
+    "daily.reminder":
+        "Oggi non hai ancora giocato. Un turno mantiene la serie di {days} giorni.",
+    "daily.reminderStart":
+        "La sfida di oggi ti aspetta.",
+    "daily.dismiss":
+        "Nascondi",
+    "daily.open":
+        "Vedi la sfida",
+    "nav.daily":
+        "Sfida",
+    "skill.MEMORY":
+        "Memoria",
+    "skill.LOGIC":
+        "Logica",
+    "skill.REFLEX":
+        "Riflessi",
+    "skill.LANGUAGE":
+        "Linguaggio",
+    "skill.MATH":
+        "Matematica",
+    "skill.CREATIVITY":
+        "Creatività",
+    "home.shelf.continue":
+        "Continua a giocare",
+    "home.shelf.quick":
+        "Pause da 5 minuti",
+    "home.shelf.quickSub":
+        "Entra e gioca: pochi minuti a turno.",
+    "home.shelf.brain":
+        "Allena memoria e logica",
+    "home.shelf.brainSub":
+        "Rompicapi, coppie, mahjong e numeri.",
+    "home.shelf.friends":
+        "Gioca con gli amici",
+    "home.shelf.friendsSub":
+        "Con un punteggio da far battere agli amici.",
+    "home.shelf.fresh":
+        "Novità",
+    "home.shelf.freshSub":
+        "In prova 30 giorni: il tuo gioco aiuta a decidere.",
+    "home.categories":
+        "Per categoria",
+    "home.allGames":
+        "Vedi tutti i giochi",
+    "home.awaited":
+        "Giochi attesi",
+    "share.title":
+        "Condividi",
+    "share.titleChallenge":
+        "Sfida gli amici",
+    "share.close":
+        "Chiudi",
+    "share.copiedZalo":
+        "Link copiato. Incollalo in una chat Zalo.",
+    "share.copiedMessenger":
+        "Link copiato. Incollalo in Messenger.",
+    "share.copiedTiktok":
+        "Link copiato. Incollalo in un messaggio TikTok.",
+    "share.failed":
+        "Impossibile creare il link. Riprova.",
+    "share.resultText":
+        "Ho appena fatto {score} punti a {game} su Game9K.",
+    "landing.opening":
+        "Apertura di {game}…",
+    "landing.openingHome":
+        "Apertura di Game9K…",
+    "landing.open":
+        "Apri ora",
+    "landing.unknown":
+        "Questo link non esiste più, ma i giochi sono ancora qui.",
+    "landing.home":
+        "Vai alla home",
+    "challenge.title":
+        "Sfida",
+    "challenge.friend":
+        "Il tuo amico",
+    "challenge.headline":
+        "{name} ha fatto {score} a {game}. Riesci a superarlo?",
+    "challenge.lowerBetter":
+        "In questo gioco, meno è meglio.",
+    "challenge.accept":
+        "Accetta la sfida",
+    "challenge.expired":
+        "Questa sfida è scaduta.",
+    "challenge.playGame":
+        "Gioca a questo gioco",
+    "challenge.daysLeft":
+        "Ancora {days} giorni",
+    "challenge.yourBest":
+        "Il tuo migliore: {score}",
+    "challenge.beaten":
+        "Hai battuto {name}!",
+    "challenge.behind":
+        "Mancano {n} punti.",
+    "challenge.rematch":
+        "Rilancia la sfida",
+    "challenge.own":
+        "Questa è la tua sfida. Invia il link agli amici.",
+    "challenge.target":
+        "Punteggio da battere: {score}",
+    "challenge.accepted":
+        "Sfida accettata. Contano tutti i turni dei prossimi 7 giorni.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Copia link",
+    "sheet.more":
+        "Altro…",
+    "sheet.copied":
+        "Link copiato.",
+    "challenge.beatenAnon":
+        "Hai superato il punteggio della sfida!",
+    "mych.title":
+        "Le mie sfide",
+    "mych.sent":
+        "Inviate",
+    "mych.taken":
+        "Accettate",
+    "mych.empty":
+        "Nessuna sfida per ora. Gioca a un gioco con punteggio e tocca «Sfida».",
+    "mych.stats":
+        "{n} accettate · {b} ti hanno superato",
+    "mych.guestNote":
+        "Sono le sfide di questo dispositivo. Accedi per conservarle ovunque.",
+    "mych.open":
+        "Apri",
+    "mych.expired":
+        "Scaduta",
+    "mych.notPlayed":
+        "Non ancora giocata",
+    "signIn.zalo":
+        "Accedi con Zalo",
+    "signIn.tagline":
+        "Conserva record e serie su ogni dispositivo",
+    "signIn.otherWays":
+        "Altri metodi",
+    "signIn.guestNote":
+        "I progressi su questo dispositivo passeranno al tuo account.",
+    "time.warnGame":
+        "Restano {minutes} min per questo gioco oggi",
+    "time.warnDay":
+        "Restano {minutes} min per oggi",
+    "time.ok":
+        "Ho capito",
+    "time.hitTitle":
+        "Per oggi basta così",
+    "time.hitGame":
+        "Oggi hai giocato 60 minuti a questo gioco. A domani!",
+    "time.hitDay":
+        "Oggi hai giocato 180 minuti su Game9K. A domani!",
+    "time.ageTitle":
+        "Questo gioco è per maggiori di 18 anni",
+    "time.ageBlocked":
+        "Prova un altro gioco dalla home.",
+    "time.seeToday":
+        "Vedi tempo di gioco",
+    "time.breakTitle":
+        "Una piccola pausa?",
+    "time.breakText":
+        "Hai giocato 60 minuti di fila. Alzati, bevi acqua, riposa gli occhi e torna.",
+    "time.breakContinue":
+        "Continua",
+    "time.title":
+        "Tempo di gioco",
+    "time.allDevices":
+        "Conteggiato su tutti i dispositivi con accesso.",
+    "time.thisDevice":
+        "Conteggiato su questo dispositivo. Accedi per unirli tutti.",
+    "time.today":
+        "Oggi",
+    "time.week":
+        "Ultimi 7 giorni",
+    "time.minutes":
+        "{n} min",
+    "time.none":
+        "Oggi non hai ancora giocato.",
+    "time.minorRule":
+        "Account under 18: massimo 60 min per gioco e 180 min al giorno (Decreto 147).",
+    "age.title":
+        "In che anno sei nato/a?",
+    "age.why":
+        "Game9K ha bisogno dell'anno di nascita per applicare le regole sul tempo di gioco per i minori di 18 anni. Non chiediamo giorno e mese e non lo mostriamo a nessuno.",
+    "age.yearLabel":
+        "Anno di nascita",
+    "age.pick":
+        "Scegli l'anno",
+    "age.minorNote":
+        "Il tuo account avrà un limite di 60 min per gioco e 180 min al giorno, e il profilo resterà privato.",
+    "age.confirm":
+        "Conferma",
+    "age.changeRule":
+        "Puoi cambiare l'anno di nascita una volta ogni 30 giorni in Tempo di gioco.",
+    "age.adminRule":
+        "Passare a più di 18 anni richiede l'approvazione di un amministratore.",
+    "age.failed":
+        "Impossibile salvare. Riprova.",
+    "age.save":
+        "Salva",
+    "age.saved":
+        "Salvato.",
+    "age.pendingAdmin":
+        "Richiesta inviata. Un amministratore la esaminerà presto.",
+    "age.pendingYear":
+        "In attesa di approvazione: {year}.",
+    "age.tooSoon":
+        "L'hai cambiato di recente. Potrai cambiarlo dal {date}.",
+    "friends.title":
+        "Gruppi di amici",
+    "friends.subtitle":
+        "Gara di XP ogni settimana con amici e famiglia. Niente chat, nessuno vede il tuo tempo di gioco.",
+    "friends.signInText":
+        "Accedi per creare o entrare in un gruppo.",
+    "friends.members":
+        "{n} membri",
+    "friends.paused":
+        "condivisione in pausa",
+    "friends.empty":
+        "Non sei ancora in un gruppo. Creane uno o inserisci il codice di un amico.",
+    "friends.nickname":
+        "Soprannome nel gruppo",
+    "friends.nicknameHint":
+        "es. Mia",
+    "friends.privacy":
+        "Il gruppo vede solo soprannome, serie, XP della settimana e record fissato.",
+    "friends.joinTitle":
+        "Entra con un codice",
+    "friends.code":
+        "Codice invito",
+    "friends.join":
+        "Entra",
+    "friends.previewLine":
+        "Gruppo «{name}» · {n} membri",
+    "friends.createTitle":
+        "Crea un gruppo",
+    "friends.groupName":
+        "Nome del gruppo",
+    "friends.groupNameHint":
+        "es. Classe 10A",
+    "friends.create":
+        "Crea",
+    "friends.err.tooMany":
+        "Puoi stare in massimo 5 gruppi. Esci prima da uno.",
+    "friends.err.full":
+        "Il gruppo ha già 50 membri ed è pieno.",
+    "friends.err.invite":
+        "Codice errato, scaduto o revocato.",
+    "friends.err.name":
+        "Inserisci nome e soprannome.",
+    "friends.err.notMember":
+        "Non sei in questo gruppo.",
+    "friends.err.slow":
+        "Rallenta e riprova.",
+    "friends.err.generic":
+        "Qualcosa è andato storto. Riprova.",
+    "friends.back":
+        "Gruppi",
+    "friends.weekNote":
+        "La classifica settimanale parte lunedì",
+    "friends.board":
+        "XP della settimana",
+    "friends.owner":
+        "proprietario",
+    "friends.you":
+        "tu",
+    "friends.pausedOther":
+        "Condivisione in pausa",
+    "friends.streak":
+        "🔥 {n} giorni",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Invita",
+    "friends.inviteRule":
+        "Il codice vale 24 ore e fino a 49 usi. Puoi revocarlo quando vuoi.",
+    "friends.qrLabel":
+        "Scansiona per entrare",
+    "friends.expires":
+        "Scade {time}",
+    "friends.copyLink":
+        "Copia link",
+    "friends.newCode":
+        "Nuovo codice",
+    "friends.inviteLine":
+        "Codice attivo: {used}/{max} usi · scade {time}",
+    "friends.revoke":
+        "Revoca",
+    "friends.mySettings":
+        "Le tue impostazioni",
+    "friends.pauseLabel":
+        "Sospendi la condivisione di XP, serie e record con questo gruppo",
+    "friends.leave":
+        "Esci dal gruppo",
+    "friends.leaveAsk":
+        "Uscire da questo gruppo?",
+    "friends.leaveOwner":
+        "Uscire? Il gruppo passerà al membro più vecchio.",
+    "friends.leaveLast":
+        "Sei l'ultimo membro. Uscendo il gruppo verrà eliminato. Continuare?",
+    "nav.friends":
+        "Amici",
+    "play.hiddenTitle":
+        "Gioco temporaneamente nascosto",
+    "play.hiddenText":
+        "Questo gioco è in revisione e per ora non si può giocare su Game9K. Provane un altro.",
+    "play.hiddenSuggest":
+        "Potrebbe piacerti",
+    "games.sortBy":
+        "Ordina",
+    "games.sortQ":
+        "Qualità",
+    "games.sortNew":
+        "Più recenti",
+    "games.sortPopular":
+        "I più giocati della settimana",
+    "skills.title":
+        "Profilo abilità",
+    "skills.intro":
+        "Ogni settimana i tuoi record vengono confrontati con tutti quelli che hanno giocato agli stessi giochi negli ultimi 28 giorni, su una scala da 0 a 100. Non c'è un punteggio totale.",
+    "skills.thisDevice":
+        "Profilo di questo dispositivo. Accedi per tenerlo su tutti.",
+    "skills.playMore":
+        "Gioca ancora per vederlo",
+    "skills.latest":
+        "Ultima settimana",
+    "skills.week":
+        "Settimana del {date}",
+    "skills.noScore":
+        "Nessun punteggio",
+    "skills.table":
+        "Mostra come tabella",
+    "skills.weekCol":
+        "Settimana",
+    "skills.practiceTitle":
+        "Allena {skill}",
+    "skills.practiceIntro":
+        "È la tua abilità più bassa ora. Prova un percorso in 3 tappe o un gioco che non hai ancora provato:",
+    "skills.planCta":
+        "Percorso {skill}",
+    "skills.empty":
+        "Nessun punteggio ancora. Vengono calcolati ogni notte quando giochi almeno 3 partite di giochi con abilità in una settimana.",
+    "skills.offline":
+        "Impossibile caricare il profilo. Riprova più tardi.",
+    "skills.chartLabel":
+        "{skill}: punteggi di 12 settimane",
+    "nav.skills":
+        "Abilità",
+    "recap.title":
+        "Riepilogo",
+    "recap.weekTitle":
+        "Settimana {from} – {to}",
+    "recap.weekEmpty":
+        "La settimana scorsa non hai giocato. Ci vediamo questa settimana!",
+    "recap.rounds":
+        "partite",
+    "recap.minutes":
+        "minuti di gioco",
+    "recap.days":
+        "giorni di gioco",
+    "recap.records":
+        "nuovi record",
+    "recap.newGames":
+        "nuovi giochi provati",
+    "recap.streak":
+        "giorni di serie attuale",
+    "recap.topGame":
+        "Il più giocato",
+    "recap.improved":
+        "Più migliorata: {skill} (+{n})",
+    "recap.yearTitle":
+        "Il tuo {year}",
+    "recap.yearOpen":
+        "Aperto fino al 15 febbraio, in tempo per il Tết.",
+    "recap.gamesPlayed":
+        "giochi giocati",
+    "recap.longest":
+        "serie più lunga (giorni)",
+    "recap.topGames":
+        "Giochi più giocati",
+    "recap.topSkill":
+        "Abilità di spicco: {skill}",
+    "recap.cardAlt":
+        "Scheda riepilogo {year}",
+    "recap.download":
+        "Scarica immagine",
+    "recap.share":
+        "Condividi",
+    "recap.shareText":
+        "Il mio {year} su Game9K: {rounds} partite, {games} giochi. E tu?",
+    "recap.publicNote":
+        "L'immagine condivisa non mostra tempo di gioco né punteggi.",
+    "recap.signInToShare":
+        "Accedi per condividere il tuo anno.",
+    "quality.trial":
+        "In prova",
+    "quality.badgeLabel":
+        "Punteggio qualità {q}. Perché questo gioco è sullo scaffale",
+    "quality.trialLabel":
+        "Gioco in prova. Perché è sullo scaffale",
+    "quality.sheetTitle":
+        "Perché questo gioco è sullo scaffale",
+    "quality.sheetIntro":
+        "Q (0–100) viene calcolato ogni notte da come si è giocato a questo gioco in 28 giorni, rispetto all'intero catalogo.",
+    "quality.trialBody":
+        "Questo gioco ha meno di 200 sessioni in 28 giorni, non basta per un Q. In prova supera comunque gli stessi controlli legali, di sicurezza e tecnici degli altri.",
+    "quality.E":
+        "Coinvolgimento",
+    "quality.D":
+        "Crescita personale",
+    "quality.S":
+        "Social e condivisione",
+    "quality.T":
+        "Tecnica",
+    "quality.P":
+        "Cura e divertimento",
+    "quality.M":
+        "Salute economica",
+    "quality.E.hint":
+        "Tempo e partite per giocatore, ritorno il giorno dopo",
+    "quality.S.hint":
+        "Condivisioni ogni 1.000 sessioni, schede risultato",
+    "quality.P.hint":
+        "Voto della giuria",
+    "quality.neutral":
+        "Non ancora misurato: valore neutro per ora",
+    "quality.weight":
+        "peso {w}%",
+    "quality.close":
+        "Chiudi",
+    "reminder.label":
+        "Promemoria sfida del giorno",
+    "reminder.help":
+        "Dalle 19, se oggi non hai giocato, compare un piccolo avviso nell'app. Niente email né notifiche push. Salvato su questo dispositivo.",
+    "reminder.off":
+        "Disattiva",
+    "pin.add":
+        "Fissa record",
+    "pin.remove":
+        "Rimuovi",
+    "pin.done":
+        "Fissato sul profilo.",
+    "pin.limit":
+        "Hai già fissato 3 giochi. Rimuovine uno prima.",
+    "pin.noRecord":
+        "Nessun record sincronizzato. Riprova tra poco.",
+    "pin.error":
+        "Impossibile fissare. Riprova più tardi.",
+    "profile.highlights":
+        "In evidenza",
+    "profile.level":
+        "Livello",
+    "profile.longestStreak":
+        "serie più lunga (giorni)",
+    "profile.gamesPlayed":
+        "giochi giocati",
+    "profile.guideFrame":
+        "Cornice Guida: un amico invitato è tornato a giocare",
+    "profile.pinned":
+        "Record fissati",
+    "profile.points":
+        "{n} punti",
+    "play.removedTitle":
+        "Gioco rimosso",
+    "play.removedText":
+        "Game9K non ha giochi di carte né giochi d'azzardo. Provane un altro.",
+    "play.showMore":
+        "Mostra altri",
+    "event.xmas.title":
+        "Natale 2026",
+    "event.xmas.subtitle":
+        "14 giorni, un gioco invernale al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Natale 2026.",
+    "event.phase.upcoming":
+        "Inizia tra {n} giorni",
+    "event.phase.live":
+        "In corso",
+    "event.phase.ended":
+        "Terminato",
+    "event.today":
+        "Sfida di oggi",
+    "event.todayDone":
+        "Fatto! +100 punti evento. A domani.",
+    "event.calendar":
+        "Calendario di 14 giorni",
+    "event.locked":
+        "Non ancora aperto",
+    "event.points":
+        "{n} pt",
+    "event.myScore":
+        "I tuoi punti",
+    "event.daysDone":
+        "{n}/{total} giorni completati",
+    "event.badgeProgress":
+        "Completa la sfida per {target} giorni per ottenere il badge Natale 2026",
+    "event.badgeEarned":
+        "Hai ottenuto il badge Natale 2026",
+    "event.rules.title":
+        "Come funzionano i punti",
+    "event.rules.challenge":
+        "Completa la sfida del giorno: +100 punti",
+    "event.rules.rounds":
+        "Ogni partita del giorno: +10 punti, fino a +50 al giorno",
+    "event.rules.fair":
+        "Niente premi, niente costi, niente scommesse. I punti servono solo per confrontarti con il tuo gruppo di amici.",
+    "event.boards":
+        "Classifiche dei gruppi",
+    "event.boards.signIn":
+        "Accedi per vedere la classifica con i tuoi gruppi",
+    "event.boards.empty":
+        "Non sei ancora in un gruppo di amici. Creane uno e invita i tuoi amici.",
+    "event.boards.create":
+        "Crea un gruppo",
+    "event.boards.paused":
+        "Condivisione in pausa",
+    "event.boards.you":
+        "tu",
+    "event.banner.upcoming":
+        "Natale 2026 inizia tra {n} giorni: 14 giorni, 14 giochi invernali",
+    "event.banner.live":
+        "Natale 2026 in corso: giorno {day}/{total}",
+    "event.banner.cta":
+        "Vedi evento",
+    "event.ended.note":
+        "L'evento è terminato. Grazie per aver giocato su Game9K!",
+    "event.error":
+        "Impossibile caricare l'evento. Riprova tra qualche minuto.",
+    "badge.christmas2026.name":
+        "Natale 2026",
+    "badge.christmas2026.desc":
+        "Completa la sfida per {target} giorni durante Natale 2026",
+    "adm.tabGrowth":
+        "Crescita",
+    "growth.weekly":
+        "Fattore K settimanale",
+    "growth.kTarget":
+        "Obiettivo K fase 1: {low}–{high}",
+    "growth.week":
+        "Settimana",
+    "growth.active":
+        "Giocatori attivi",
+    "growth.shareClicks":
+        "Condivisioni",
+    "growth.invitesPerActive":
+        "Inviti per giocatore",
+    "growth.firstPlays":
+        "Nuovi giocatori da link",
+    "growth.conversion":
+        "Conversione",
+    "growth.kStrict":
+        "K rigoroso",
+    "growth.channels":
+        "Funnel di condivisione per canale (8 settimane)",
+    "growth.channel":
+        "Canale",
+    "growth.links":
+        "Link creati",
+    "growth.opens":
+        "Aperture",
+    "growth.qualified":
+        "Tornati un altro giorno",
+    "growth.retention":
+        "Retention D1 / D7 / D30",
+    "growth.retentionNote":
+        "Nuovi giocatori degli ultimi 90 giorni; tra parentesi quanti sono conteggiabili.",
+    "growth.bySource":
+        "Per fonte",
+    "growth.byGame":
+        "Per primo gioco",
+    "growth.source.link":
+        "Da link condiviso",
+    "growth.source.direct":
+        "Diretto",
+    "growth.players":
+        "Giocatori",
+    "growth.empty":
+        "Ancora nessun dato.",
+    "growth.error":
+        "Impossibile caricare i dati di crescita.",
+    "reviewPrompt.text":
+        "Hai giocato a {game} 3 volte. Quante stelle gli dai?",
+    "reviewPrompt.guest":
+        "Accedi per valutare questo gioco e aiutare gli altri a scegliere.",
+    "reviewPrompt.write":
+        "Scrivi una recensione",
+    "nav.pcConsole":
+        "Giochi PC/console",
+    "pc.title":
+        "Giochi PC e console",
+    "pc.lead":
+        "Tieni traccia dei giochi PC e console che giochi o vuoi giocare e confronta i prezzi prima di comprare.",
+    "pc.searchPlaceholder":
+        "Cerca giochi PC/console…",
+    "pc.popular":
+        "Popolari ora",
+    "gamepage.foldInfo":
+        "Dettagli",
+    "gamepage.foldAbout":
+        "Informazioni",
+    "gamepage.foldRelated":
+        "Giochi correlati",
+    "roadmap.item.4.0.0.title":
+        "Fase 1 · Gioca subito, migliora, invita gli amici",
+    "roadmap.item.4.0.0.description":
+        "Game9K per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici con un link.",
+    "roadmap.item.4.0.0.features.1":
+        "Oltre 1.500 giochi istantanei, selezionati con il punteggio di qualità Q",
+    "roadmap.item.4.0.0.features.2":
+        "Schede risultato, record e sfide agli amici via link",
+    "roadmap.item.4.0.0.features.3":
+        "Sfida quotidiana e serie con giorni di riposo",
+    "roadmap.item.4.0.0.features.4":
+        "Livelli, XP, badge e profilo a sei abilità",
+    "roadmap.item.4.0.0.features.5":
+        "Gruppi di amici: serie e classifiche condivise",
+    "roadmap.item.4.0.0.features.6":
+        "Riepiloghi settimanali e annuali con scheda da condividere",
+    "roadmap.item.4.0.0.features.7":
+        "Accesso con Zalo; i progressi da ospite restano all'accesso",
+    "roadmap.item.4.0.0.features.8":
+        "Evento di Natale 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Condivisione prima su Zalo; fattore K misurato ogni settimana",
+    "roadmap.item.4.0.0.improvements.2":
+        "Limiti di tempo di gioco per i minori di 18 anni su ogni dispositivo",
+    "roadmap.item.4.0.0.improvements.3":
+        "Più ordinato sul telefono: pannelli, fisarmoniche, caricamento progressivo",
+    "roadmap.item.4.0.0.fixes.1":
+        "Rimossi tutti i giochi di carte e d'azzardo",
+    "roadmap.item.5.0.0.title":
+        "Fase 2 · Aperto agli studi di giochi",
+    "roadmap.item.5.0.0.description":
+        "Gli studi vietnamiti inviano giochi, vedono i dati e guadagnano; piano Plus per chi vuole sostenere.",
+    "roadmap.item.5.0.0.features.1":
+        "Portale studi: invia giochi, allo studio il 65% dei ricavi dal traffico Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Dashboard per studi e test leggero prima dello scaffale",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: finanziamento agli studi per traguardi",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: senza pubblicità e cronologia completa",
+    "roadmap.item.5.0.0.features.5":
+        "Notifiche push per la sfida quotidiana (facoltative)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Stanze per giocare insieme via link, dopo la verifica legale",
+    "roadmap.item.6.0.0.title":
+        "Fase 3 · Game9K per le aziende",
+    "roadmap.item.6.0.0.description":
+        "Portare il catalogo selezionato nelle app dei partner (wallet, banche, operatori).",
+    "roadmap.item.6.0.0.features.1":
+        "Versione white-label per i primi 1–2 partner pilota",
+    "roadmap.item.6.0.0.features.2":
+        "Pagina pubblica Game9K per le aziende",
+    "about.reasonsTitle":
+        "10 motivi per giocare su Game9K",
+    "about.reason1Title":
+        "Vietnamita alla base",
+    "about.reason1Text":
+        "Interfaccia, ricerca e guida in vietnamita, più altre 11 lingue.",
+    "about.reason2Title":
+        "Prima i giochi veloci",
+    "about.reason2Text":
+        "Il tempo di caricamento è misurato e conta nel punteggio di qualità; i giochi lenti scendono.",
+    "about.reason3Title":
+        "Pensato prima per il telefono",
+    "about.reason3Text":
+        "Niente da installare; caricamento progressivo, pulsanti grandi, moduli dal basso.",
+    "about.reason4Title":
+        "Scaffale selezionato con punteggi pubblici",
+    "about.reason4Text":
+        "Ogni gioco ha un punteggio Q; toccalo per vedere perché è in scaffale.",
+    "about.reason5Title":
+        "Guarda i tuoi progressi",
+    "about.reason5Text":
+        "Livelli, record, sei abilità, serie e riepilogo annuale da tutti i tuoi giochi.",
+    "about.reason6Title":
+        "Invita amici su Zalo",
+    "about.reason6Text":
+        "Invia una scheda risultato o un link sfida; i gruppi condividono serie e classifiche.",
+    "about.reason7Title":
+        "Una sfida ogni giorno",
+    "about.reason7Text":
+        "Sfida quotidiana, serie con giorni di riposo ed eventi stagionali come il Natale.",
+    "about.reason8Title":
+        "Nel rispetto della legge vietnamita",
+    "about.reason8Text":
+        "Limiti di tempo per i minori di 18 anni; niente giochi di carte né d'azzardo.",
+    "about.reason9Title":
+        "Gioca ora, l'account dopo",
+    "about.reason9Text":
+        "I progressi restano sul dispositivo; accedi con Zalo quando li vuoi ovunque.",
+    "about.reason10Title":
+        "Trasparente, niente soldi per i clic",
+    "about.reason10Text":
+        "La formula di selezione è pubblica; niente premi in denaro per gli inviti, niente numeri gonfiati.",
+    "adm.tabCuration":
+        "Revisione giochi",
+    "cur.shelf.FEATURED":
+        "In evidenza",
+    "cur.shelf.SHELF":
+        "In scaffale",
+    "cur.shelf.TRIAL":
+        "In prova",
+    "cur.shelf.HIDDEN":
+        "Nascosto",
+    "cur.shelf.REMOVED":
+        "Rimosso",
+    "cur.all":
+        "Tutti",
+    "cur.search":
+        "Cerca per nome…",
+    "cur.snapshot":
+        "Q calcolato il {date}",
+    "cur.loadError":
+        "Impossibile caricare l'elenco.",
+    "cur.empty":
+        "Nessun gioco corrisponde.",
+    "cur.page":
+        "Pagina {page}/{pages}",
+    "cur.prev":
+        "Precedente",
+    "cur.next":
+        "Successivo",
+    "cur.sessions":
+        "{n} caricamenti / 28 giorni",
+    "cur.colShelf":
+        "Scaffale",
+    "cur.colAge":
+        "Età",
+    "cur.ageAll":
+        "Tutte le età",
+    "cur.colSkill1":
+        "Abilità principale",
+    "cur.colSkill2":
+        "Abilità secondaria",
+    "cur.noSkill":
+        "Nessuna",
+    "cur.colPanel":
+        "Punteggio giuria P (0–100)",
+    "cur.reason":
+        "Motivo (per il team di amministrazione)",
+    "cur.save":
+        "Salva",
+    "cur.saved":
+        "Salvato",
+    "cur.error":
+        "Salvataggio non riuscito",
+    "cur.reasonRequired":
+        "Serve un motivo per nascondere o rimuovere un gioco",
+    "adm.tabStudio":
+        "Studi",
+    "studio.title":
+        "Portale studi",
+    "studio.lead":
+        "Porta i giochi HTML5 del tuo studio su Game9K. Il team di Game9K controlla ogni gioco prima che i giocatori lo vedano.",
+    "studio.signIn":
+        "Accedi per aprire uno studio o inviare un gioco.",
+    "studio.ageOnly":
+        "Il portale studi è per maggiori di 18 anni. Inserisci prima il tuo anno di nascita.",
+    "studio.setBirthYear":
+        "Inserisci anno di nascita",
+    "studio.termsPending":
+        "I termini per gli studi attendono la revisione legale. Fino ad allora il portale si apre solo con codice d’invito e Game9K non condivide ancora i ricavi.",
+    "studio.roleOwner":
+        "Proprietario",
+    "studio.roleMember":
+        "Membro",
+    "studio.suspended":
+        "Sospeso",
+    "studio.submitGame":
+        "Invia un gioco",
+    "studio.noGames":
+        "Questo studio non ha ancora inviato giochi.",
+    "studio.waiting":
+        "In attesa da {n} giorni lavorativi (obiettivo massimo {max})",
+    "studio.note":
+        "Nota di Game9K",
+    "studio.resubmit":
+        "Correggi e reinvia",
+    "studio.resubmitOnce":
+        "Reinvia (1 tentativo rimasto)",
+    "studio.openTitle":
+        "Apri uno studio",
+    "studio.openAnother":
+        "Apri un altro studio",
+    "studio.openLead":
+        "Inserisci il codice d’invito di 8 caratteri che ti ha inviato Game9K. Ogni codice vale una volta e scade dopo 30 giorni. Puoi far parte di al massimo 3 studi.",
+    "studio.code":
+        "Codice d’invito",
+    "studio.name":
+        "Nome dello studio",
+    "studio.email":
+        "Email di contatto",
+    "studio.open":
+        "Apri studio",
+    "studio.opened":
+        "Studio aperto. Ora puoi inviare un gioco.",
+    "studio.submitTitle":
+        "Invia un gioco",
+    "studio.resubmitTitle":
+        "Reinvia il gioco",
+    "studio.lastChance":
+        "È l’unico reinvio possibile dopo un rifiuto. Correggi ogni punto della nota.",
+    "studio.f.title":
+        "Titolo del gioco",
+    "studio.f.url":
+        "Link di gioco",
+    "studio.f.urlHint":
+        "Inizia con https:// e deve aprirsi in un riquadro incorporato (iframe non bloccati).",
+    "studio.f.category":
+        "Categoria",
+    "studio.f.age":
+        "Classificazione per età",
+    "studio.f.skill":
+        "Abilità principale",
+    "studio.f.orientation":
+        "Orientamento schermo",
+    "studio.f.desc":
+        "Descrizione breve (in vietnamita, 20–500 caratteri)",
+    "studio.f.sdk":
+        "Il gioco invia i punteggi tramite l’SDK di Game9K",
+    "studio.orient.PORTRAIT":
+        "Verticale",
+    "studio.orient.LANDSCAPE":
+        "Orizzontale",
+    "studio.orient.BOTH":
+        "Entrambi",
+    "studio.status.SUBMITTED":
+        "Inviato",
+    "studio.status.IN_QA":
+        "In verifica",
+    "studio.status.APPROVED":
+        "Approvato",
+    "studio.status.CHANGES":
+        "Modifiche richieste",
+    "studio.status.REJECTED":
+        "Rifiutato",
+    "studio.gatesTitle":
+        "I 4 impegni dello studio",
+    "studio.gatesNote":
+        "Il team di Game9K verifica tutti e 4 i punti in revisione. Una dichiarazione falsa comporta il rifiuto.",
+    "studio.gate.legal":
+        "Legale e contenuti",
+    "studio.gate.legalText":
+        "niente gioco d’azzardo, niente giochi di carte, nessun premio convertibile in denaro.",
+    "studio.gate.safety":
+        "Sicurezza",
+    "studio.gate.safetyText":
+        "nessuna chat aperta con sconosciuti; nessun SDK di tracciamento prima del consenso del giocatore.",
+    "studio.gate.fair":
+        "Correttezza",
+    "studio.gate.fairText":
+        "nessuna pubblicità prima della prima partita né a metà livello; niente loot box a pagamento.",
+    "studio.gate.tech":
+        "Tecnica",
+    "studio.gate.techText":
+        "si carica in 5 secondi su un Android di fascia media in 4G; giocabile da telefono.",
+    "studio.send":
+        "Invia per la verifica",
+    "studio.sendAgain":
+        "Reinvia per la verifica",
+    "studio.err.code":
+        "Il codice è errato, già usato o scaduto.",
+    "studio.err.limit":
+        "Fai già parte di 3 studi, il massimo.",
+    "studio.err.locked":
+        "Questo invio non può più essere reinviato.",
+    "studio.err.missing":
+        "Studio o invio non trovato. Ricomincia dal portale studi.",
+    "studio.err.gates":
+        "Spunta tutti e 4 gli impegni prima di inviare.",
+    "studio.err.input":
+        "Alcuni campi non sono validi. Controlla lunghezze, link https:// e categoria.",
+    "studio.err.generic":
+        "Qualcosa è andato storto. Riprova.",
+    "stq.invitesTitle":
+        "Codici d’invito studi",
+    "stq.notePlaceholder":
+        "Nota (nome previsto dello studio)",
+    "stq.makeInvite":
+        "Crea codice",
+    "stq.codeOnce":
+        "Il codice appare una sola volta, invialo subito allo studio:",
+    "stq.expires":
+        "scade",
+    "stq.expired":
+        "Scaduto",
+    "stq.used":
+        "Usato",
+    "stq.queueTitle":
+        "Giochi inviati dagli studi",
+    "stq.waitingDays":
+        "in attesa da {n} giorni lavorativi",
+    "stq.resubmits":
+        "reinviato {n} volte",
+    "stq.lastNote":
+        "Nota precedente",
+    "stq.notePlaceholderReview":
+        "Nota per lo studio (obbligatoria per chiedere modifiche o rifiutare)",
+    "stq.noteRequired":
+        "Per chiedere modifiche o rifiutare serve una nota per lo studio.",
+    "stq.action.take":
+        "Prendi in carico",
+    "stq.action.changes":
+        "Chiedi modifiche",
+    "stq.action.reject":
+        "Rifiuta",
+    "stq.action.approve":
+        "Approva",
+    "footer.forStudios":
+        "Per gli studi di giochi",
+    "studio.f.image":
+        "Link dell’immagine di copertina",
+    "studio.f.imageHint":
+        "Immagine quadrata, https://, almeno 512×512. Appare sulla scheda del gioco.",
+    "studio.viewStats":
+        "Vedi i numeri",
+    "studio.openGame":
+        "Apri il gioco",
+    "stq.inArcade":
+        "Nel catalogo, apri",
+    "cur.studioGame":
+        "Gioco di uno studio",
+    "cur.trialEnds":
+        "prova fino al {date}",
+    "sg.trialTitle":
+        "Prova soft di 14 giorni",
+    "sg.trialDay":
+        "Giorno {day} di {total}, termina il {end}. Il gioco è nello scaffale “Novità” con gli altri giochi in prova.",
+    "sg.trialEnded":
+        "La prova è terminata il {end}. Il team di Game9K deciderà lo scaffale del gioco.",
+    "sg.advice.running":
+        "prova in corso",
+    "sg.advice.shelf":
+        "suggerimento: mettere a scaffale",
+    "sg.advice.extend":
+        "suggerimento: altri 30 giorni di prova",
+    "sg.advice.return":
+        "suggerimento: restituire con un report",
+    "sg.advice.no_data":
+        "dati ancora insufficienti per Q",
+    "sg.adviceRule":
+        "Regola: Q da 65 in su va a scaffale, 50–64 altri 30 giorni, sotto 50 torna indietro con un report. Decide il team di Game9K.",
+    "sg.numbersTitle":
+        "Numeri dal {from} al {to}",
+    "sg.m.loads":
+        "Caricamenti",
+    "sg.m.fastPct":
+        "Caricato in meno di 5 s",
+    "sg.m.players":
+        "Giocatori",
+    "sg.m.rounds":
+        "Partite",
+    "sg.m.minutesPerPlayer":
+        "Minuti per giocatore",
+    "sg.m.d1Pct":
+        "Tornati il giorno dopo (D1)",
+    "sg.m.shares":
+        "Condivisioni",
+    "sg.median":
+        "Mediana della categoria",
+    "sg.above":
+        "sopra",
+    "sg.below":
+        "sotto",
+    "sg.privacy":
+        "La mediana compare solo se almeno altri 3 giochi della categoria hanno dati. Questa pagina non mostra mai i numeri di un altro gioco.",
+    "stq.gatesTitle":
+        "Verifica i 4 impegni",
+    "stq.verdict.pass":
+        "Conforme",
+    "stq.verdict.fail":
+        "Non conforme",
+    "stq.gatesRequired":
+        "Si può approvare solo quando tutti e 4 gli impegni sono conformi.",
+    "studio.failedGates":
+        "Impegni non rispettati",
+    "push.label":
+        "Avvisami alle 19:00 su questo dispositivo",
+    "push.help":
+        "Una notifica al giorno se non hai ancora fatto la sfida. Disattivala quando vuoi.",
+    "push.denied":
+        "Il browser blocca le notifiche di Game9K. Consentile nelle impostazioni del browser per attivarle.",
+    "push.error":
+        "Impossibile attivare le notifiche. Riprova più tardi.",
+    "push.dailyTitle":
+        "La sfida di oggi ti aspetta",
+    "push.dailyBody":
+        "{game} · completala per mantenere la serie.",
+    "push.dailyBodyNoGame":
+        "Completala per mantenere la serie.",
+    "event.tet.title":
+        "Capodanno lunare 2027",
+    "event.tet.subtitle":
+        "14 giorni di Tết, dal 23 dell'ultimo mese lunare al 7° giorno del nuovo anno (30 gen–12 feb), un gioco al giorno. Gioca con il tuo gruppo di amici e ottieni il badge Capodanno lunare 2027.",
+    "event.tet.banner.upcoming":
+        "Capodanno lunare 2027 inizia tra {n} giorni: 14 giorni, 14 giochi di festa",
+    "event.tet.banner.live":
+        "Capodanno lunare 2027 in corso: giorno {day}/{total}",
+    "event.tet.badgeProgress":
+        "Completa la sfida per {target} giorni per ottenere il badge Capodanno lunare 2027",
+    "event.tet.badgeEarned":
+        "Hai ottenuto il badge Capodanno lunare 2027",
+    "badge.tet2027.name":
+        "Capodanno lunare 2027",
+    "badge.tet2027.desc":
+        "Completa la sfida per {target} giorni durante il Capodanno lunare 2027",
+    "play.ownNote":
+        "Creato da Game9K: salva il punteggio e puoi sfidare un amico.",
+    "studio.f.sdkHelp":
+        "Chiama G9K.roundStart() all'inizio del round e G9K.roundEnd(punteggio) alla fine. File:",
+};
+
+export default it;
