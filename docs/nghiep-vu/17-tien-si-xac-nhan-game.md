@@ -234,7 +234,7 @@ Mã lỗi: `unauthorized`, `forbidden`, `not_found`, `invalid`, `locked` (đề 
 | `npx prisma generate` | OK |
 | `npx tsc --noEmit` | OK |
 | `npm run lint` | Không lỗi, không cảnh báo |
-| `npm run test:db` | 55 migration, mọi file test đạt (có `s4_expert.test.sql`) |
+| `npm run test:db` | 54 migration, mọi file test đạt (có `s4_expert.test.sql`) |
 | `npm run test:player` | Đạt hết (có `s4-expert.test.ts`, 10 test) |
 | `npm run build` | OK (lỗi `DATABASE_URL` trong log là bình thường) |
 | `npm run perf:budget` | Đạt; `/play/[id]` 219,0/235 kB |
