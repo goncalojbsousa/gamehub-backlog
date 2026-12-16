@@ -11,7 +11,8 @@ import { useLanguage } from "@/src/context/languageContext";
 import { DailyCard } from "@/src/components/daily/daily-card";
 import { FamilyInbox } from "@/src/components/home/family-inbox";
 import { Billboard } from "@/src/components/home/billboard";
-import { EventBanner } from "@/src/components/events/event-banner";
+import { SeasonHero } from "@/src/components/season/season-hero";
+import type { PlayComboGame } from "@/src/data/playcombo";
 
 interface HomePageProps {
   /**
@@ -26,6 +27,8 @@ interface HomePageProps {
   lobby: Lobby;
   /** Categories with enough games to open a page for. */
   categories: PlayComboCategoryId[];
+  /** Each seasonal event's festive row (by event slug), already filtered to playable games. */
+  seasonPicks: Record<string, PlayComboGame[]>;
 }
 
 /**
@@ -42,7 +45,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ igdbShelves, shelves, lobby, categories }: HomePageProps) {
+export default function HomePage({ igdbShelves, shelves, lobby, categories, seasonPicks }: HomePageProps) {
   const { t } = useLanguage();
   const mainStyle = {
     backgroundImage: `
@@ -76,8 +79,9 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories }: Ho
               top. The card renders nothing until /api/daily answers, so the
               shelves never wait on it. */}
           <FamilyInbox />
+          {/* In season the event showcase leads; the billboard follows it. */}
+          <SeasonHero picks={seasonPicks} />
           {lobby.pick ? <Billboard game={lobby.pick} /> : null}
-          <EventBanner />
           <div className="mb-8 sm:mb-16">
             <HomeShelves data={shelves} lobby={lobby} categories={categories} daily={<DailyCard compact />} />
           </div>

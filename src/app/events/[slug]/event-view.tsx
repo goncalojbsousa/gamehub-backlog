@@ -11,8 +11,11 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl } from '@/src/data/playcombo';
-import { daysUntilStart, findSeasonalEvent, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { clockText, daysUntilStart, findSeasonalEvent, nextVnMidnight, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
+import { SeasonScene } from '@/src/components/season/season-scene';
+import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
+import { useNow } from '@/src/components/season/use-season';
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -40,15 +43,24 @@ export function EventView({ slug }: { slug: string }) {
 
     return (
         <div className="container mx-auto max-w-4xl px-4 py-6 lg:px-8">
-            <header className={`overflow-hidden rounded-lg p-6 text-white sm:p-8 ${event.theme.header}`}>
-                <p className={`text-sm font-semibold uppercase tracking-widest ${event.theme.kicker}`}>
-                    {data ? t(`event.phase.${data.phase}` as TranslationKey, { n: daysUntilStart(data.today, event) }) : ' '}
-                </p>
-                <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-                    <span aria-hidden="true">{event.emoji} </span>
-                    {t(event.copy.title)}
-                </h1>
-                <p className={`mt-2 max-w-xl ${event.theme.subtitle}`}>{t(event.copy.subtitle)}</p>
+            <header className={`relative overflow-hidden rounded-xl text-white shadow-lg ${event.theme.header}`}>
+                <SeasonScene season={event.season} />
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent sm:bg-gradient-to-r sm:from-black/75 sm:via-black/35 sm:via-50% sm:to-transparent rtl:sm:bg-gradient-to-l"
+                />
+                <div className="relative flex min-h-[18rem] flex-col justify-end p-6 pt-16 sm:min-h-[16rem] sm:max-w-[65%] sm:justify-center sm:p-8">
+                    <p className={`text-sm font-semibold uppercase tracking-widest ${event.theme.kicker}`}>
+                        {data ? t(`event.phase.${data.phase}` as TranslationKey, { n: daysUntilStart(data.today, event) }) : '\u00a0'}
+                    </p>
+                    <h1 className="mt-2 text-3xl font-extrabold tracking-tight drop-shadow sm:text-5xl">
+                        <span aria-hidden="true">{event.emoji} </span>
+                        {t(event.copy.title)}
+                    </h1>
+                    <p className={`mt-2 max-w-xl ${event.theme.subtitle}`}>{t(event.copy.subtitle)}</p>
+                    {data ? <HeaderTimer event={event} today={data.today} /> : null}
+                </div>
+                <FxToggle season={event.season} t={t} />
             </header>
 
             {!data && !failed ? <div className="mt-6 h-48 animate-pulse rounded-lg border border-border_detail bg-color_sec" aria-busy="true" /> : null}
@@ -60,12 +72,26 @@ export function EventView({ slug }: { slug: string }) {
                         <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-6 text-color_text">{t('event.ended.note')}</p>
                     ) : null}
                     <ScoreCard data={data} t={t} event={event} />
-                    <Calendar data={data} t={t} />
+                    <Calendar data={data} t={t} event={event} />
                     <Boards data={data} t={t} slug={slug} />
                 </>
             ) : null}
             <Rules t={t} event={event} />
         </div>
+    );
+}
+
+function HeaderTimer({ event, today }: { event: SeasonalEvent; today: string }) {
+    const timer = useSeasonTimer(event, today, useNow());
+    return (
+        <p role="timer" className="mt-3 min-h-5 text-sm font-medium tabular-nums text-zinc-100">
+            {timer ? (
+                <>
+                    <span aria-hidden="true">⏳ </span>
+                    {timer}
+                </>
+            ) : null}
+        </p>
     );
 }
 
@@ -143,26 +169,50 @@ function ScoreCard({ data, t, event }: { data: EventData; t: T; event: SeasonalE
     );
 }
 
-function Calendar({ data, t }: { data: EventData; t: T }) {
+/** A locked day, wrapped like the season's gift: a ribboned box at Christmas, a red envelope at Tết. */
+function LockedGift({ season, index }: { season: SeasonalEvent['season']; index: number }) {
+    if (season === 'tet') {
+        return (
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-red-600 to-red-800">
+                <span className="absolute inset-x-0 top-0 h-1/3 rounded-b-[50%] bg-red-700/80 shadow-[0_2px_0_rgba(0,0,0,0.15)]" />
+                <span className="absolute left-1/2 top-1/3 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-amber-300 text-lg text-red-700 ring-2 ring-amber-200">
+                    ✿
+                </span>
+            </span>
+        );
+    }
+    const box = index % 2 === 0 ? 'from-red-600 to-red-800' : 'from-emerald-600 to-emerald-800';
+    return (
+        <span aria-hidden="true" className={`absolute inset-0 bg-gradient-to-br ${box}`}>
+            <span className="absolute inset-y-0 left-1/2 w-2.5 -translate-x-1/2 bg-amber-300/90" />
+            <span className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 bg-amber-300/90" />
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl">🎀</span>
+        </span>
+    );
+}
+
+function Calendar({ data, t, event }: { data: EventData; t: T; event: SeasonalEvent }) {
+    const now = useNow();
+    // The next gift to open is the first locked day after today.
+    const nextLocked = data.phase === 'live' ? data.days.find((d) => d.day > data.today && !d.game)?.day : undefined;
+    const hint = now ? clockText(nextVnMidnight(now).getTime() - now.getTime()) : null;
     return (
         <section aria-labelledby="event-calendar" className="mt-6">
             <h2 id="event-calendar" className="text-xl font-bold text-color_text">
                 {t('event.calendar')}
             </h2>
             <ol className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-7">
-                {data.days.map((d) => {
+                {data.days.map((d, index) => {
                     const isToday = d.day === data.today;
                     const label = `${Number(d.day.slice(8, 10))}/${d.day.slice(5, 7)}`;
                     const body = (
                         <>
-                            <div className="relative aspect-[4/3] bg-zinc-200 dark:bg-zinc-800">
+                            <div className="relative aspect-[4/3] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
                                 {d.game ? (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img src={cardImageUrl(d.game.image, 160)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                                 ) : (
-                                    <span className="absolute inset-0 flex items-center justify-center text-3xl" aria-hidden="true">
-                                        🎁
-                                    </span>
+                                    <LockedGift season={event.season} index={index} />
                                 )}
                                 {d.done ? (
                                     <span className="absolute end-1 top-1 rounded-full bg-emerald-500 px-1.5 text-xs font-bold text-white" aria-hidden="true">
@@ -172,12 +222,14 @@ function Calendar({ data, t }: { data: EventData; t: T }) {
                             </div>
                             <div className="p-2">
                                 <p className="text-xs font-semibold text-color_text">{label}</p>
-                                <p className="truncate text-xs text-color_text_sec">{d.game ? d.game.title : t('event.locked')}</p>
+                                <p className="truncate text-xs text-color_text_sec">
+                                    {d.game ? d.game.title : d.day === nextLocked && hint ? t('season.giftHint', { time: hint }) : t('event.locked')}
+                                </p>
                                 {d.points > 0 ? <p className="text-xs font-semibold text-color_accent">{t('event.points', { n: d.points })}</p> : null}
                             </div>
                         </>
                     );
-                    const cls = `block overflow-hidden rounded-lg border bg-color_sec ${isToday ? 'border-color_accent ring-2 ring-color_accent' : 'border-border_detail'} ${d.game ? '' : 'opacity-70'}`;
+                    const cls = `block overflow-hidden rounded-lg border bg-color_sec ${isToday ? 'season-glow border-amber-400 ring-2 ring-amber-400' : 'border-border_detail'}`;
                     return (
                         <li key={d.day} aria-current={isToday ? 'date' : undefined} aria-label={`${label}: ${d.done ? '✓' : d.game ? d.game.title : t('event.locked')}`}>
                             {d.game ? (

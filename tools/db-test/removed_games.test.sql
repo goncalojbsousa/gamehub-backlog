@@ -9,5 +9,6 @@ begin
    where c.shelf in ('REMOVED', 'HIDDEN') and d.day between '2026-12-18' and '2027-02-12';
   if s is not null then raise exception 'R2 scheduled but removed: %', s; end if;
   select string_agg("gameSlug" || ' ' || goal || ' ' || skill, ', ' order by day) into s from "DailyChallenge" where day in ('2026-12-22', '2026-12-24');
-  if s <> 'rotate-puzzle-winter-fun PLAY_MINUTES LOGIC, christmas-buster PLAY_MINUTES LOGIC' then raise exception 'R3 replacements: %', s; end if;
+  -- Since 20261217160000_season_selected_games these days hold selected games.
+  if s <> 'ski-king-2022 ROUNDS REFLEX, cut-the-rope ROUNDS LOGIC' then raise exception 'R3 replacements: %', s; end if;
 end $$;
