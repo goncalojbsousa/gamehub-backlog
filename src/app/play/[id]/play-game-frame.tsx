@@ -128,7 +128,6 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
     // Screen stays on while the game is open (20 minutes, renewed by our controls).
-    const { renew: renewAwake } = useScreenAwake(mounted);
     const [colorVision, setColorVision] = useColorVision();
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
@@ -155,6 +154,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     // D3: under-18 limits and the guest break reminder.
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
+    // The screen may sleep again during a break or once today's time is up.
+    const { renew: renewAwake } = useScreenAwake(mounted && !stopped && guard.state.kind !== 'break');
     // A minor waits for the all-device check before the game starts.
     const waiting = guard.minor === true && guard.state.kind === 'checking';
 
