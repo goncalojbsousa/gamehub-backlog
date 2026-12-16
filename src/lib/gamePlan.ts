@@ -57,7 +57,8 @@ function pickStable(pool: ScoredGame[], offset: number): PlayComboGame | null {
  * instead of rendering an empty card, and `isEmpty` tells the panel to say
  * so honestly rather than pretend the match was meaningful.
  */
-export function buildGamePlan(rawText: string): GamePlan {
+export function buildGamePlan(rawText: string, hidden: readonly string[] = []): GamePlan {
+    const catalogue = hidden.length ? playComboGames.filter((g) => !hidden.includes(g.id)) : playComboGames;
     const intent = parseIntent(rawText);
     const axes = [...intent.skills, ...intent.virtues];
 
@@ -68,13 +69,13 @@ export function buildGamePlan(rawText: string): GamePlan {
         return game;
     };
 
-    const scored: ScoredGame[] = playComboGames
+    const scored: ScoredGame[] = catalogue
         .map((game) => ({ game, score: scoreGame(game, axes) }))
         .filter((entry) => entry.score > 0)
         .sort((a, b) => b.score - a.score || a.game.title.localeCompare(b.game.title));
 
     const seed = seedFrom(fold(intent.text));
-    const fallbackOffset = seed % playComboGames.length;
+    const fallbackOffset = seed % catalogue.length;
 
     // Chặng 2 — core: the two best matches (one when only one matched).
     // When nothing matched, fall back to the deterministic rotation so the
@@ -86,8 +87,8 @@ export function buildGamePlan(rawText: string): GamePlan {
         const game = take(entry.game);
         if (game) corePicks.push({ game, reasonKey: 'search.plan.pick2' });
     }
-    for (let i = 0; corePicks.length < 2 && i < playComboGames.length; i++) {
-        const game = playComboGames[(fallbackOffset + 13 + i) % playComboGames.length];
+    for (let i = 0; corePicks.length < 2 && i < catalogue.length; i++) {
+        const game = catalogue[(fallbackOffset + 13 + i) % catalogue.length];
         if (used.has(game.id)) continue;
         used.add(game.id);
         corePicks.push({ game, reasonKey: 'search.plan.pick2' });
@@ -95,25 +96,25 @@ export function buildGamePlan(rawText: string): GamePlan {
 
     // Chặng 1 — warm-up: light shelf first, then any unused game.
     const warmupPool: ScoredGame[] = [];
-    for (let i = 0; i < playComboGames.length; i++) {
-        const game = playComboGames[(fallbackOffset + i) % playComboGames.length];
+    for (let i = 0; i < catalogue.length; i++) {
+        const game = catalogue[(fallbackOffset + i) % catalogue.length];
         if (used.has(game.id)) continue;
         if (WARMUP_CATEGORIES.includes(game.category)) warmupPool.push({ game, score: 0 });
     }
     const warmupGame = take(pickStable(warmupPool, 0)) ?? take(pickStable(
-        playComboGames.map((game) => ({ game, score: 0 })),
+        catalogue.map((game) => ({ game, score: 0 })),
         fallbackOffset,
     ));
 
     // Chặng 3 — warm closer: preference for the gentle shelves, any unused game.
     const closingPool: ScoredGame[] = [];
-    for (let i = 0; i < playComboGames.length; i++) {
-        const game = playComboGames[(fallbackOffset + 7 + i) % playComboGames.length];
+    for (let i = 0; i < catalogue.length; i++) {
+        const game = catalogue[(fallbackOffset + 7 + i) % catalogue.length];
         if (used.has(game.id)) continue;
         if (CLOSING_CATEGORIES.includes(game.category)) closingPool.push({ game, score: 0 });
     }
     const closingGame = take(pickStable(closingPool, 0)) ?? take(pickStable(
-        playComboGames.map((game) => ({ game, score: 0 })),
+        catalogue.map((game) => ({ game, score: 0 })),
         fallbackOffset + 3,
     ));
 

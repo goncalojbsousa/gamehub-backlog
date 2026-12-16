@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { cachedRead } from '@/src/lib/cachedRead';
 import { CURATION_TAG } from './tags';
 import { CATALOG_TAG } from '@/src/lib/catalog/shared';
 import { studioGames } from '@/src/lib/catalog/studio';
@@ -31,46 +31,38 @@ async function readSignals() {
 }
 
 async function build(ageLimit: string): Promise<HomeShelves> {
-    try {
-        const [s, studio] = await Promise.all([readSignals(), studioGames()]);
-        if (s.rows.length === 0) return catalogueShelves(ageLimit);
-        const now = new Date();
-        return withGames({ generatedAt: now.toISOString(), source: 'db', shelves: assembleShelves(s.rows, s, now, ageLimit, studio) }, studio);
-    } catch (error) {
-        console.error('home shelves: database read failed, using the catalogue', error);
-        return catalogueShelves(ageLimit);
-    }
+    const [s, studio] = await Promise.all([readSignals(), studioGames()]);
+    if (s.rows.length === 0) return catalogueShelves(ageLimit);
+    const now = new Date();
+    return withGames({ generatedAt: now.toISOString(), source: 'db', shelves: assembleShelves(s.rows, s, now, ageLimit, studio) }, studio);
 }
 
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
 // The key outlives deployments in the data cache: bump it when the shelf logic changes.
-export const homeShelves = unstable_cache(build, ['home-shelves-v4'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
+export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v4'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
 
 /** A5 · Signals for the category doors (Q, P, rounds this week, hidden), cached 10 minutes. */
-export const categorySignals = unstable_cache(
+export const categorySignals = cachedRead(
+    'categorySignals',
     async (): Promise<import('./category').CategorySignals> => {
-        try {
-            const since = new Date(`${vnDay()}T00:00:00.000Z`);
-            since.setUTCDate(since.getUTCDate() - 6);
-            const latest = await prisma.gameQualitySnapshot.findFirst({ orderBy: { computedOn: 'desc' }, select: { computedOn: true } });
-            const [cur, qRows, roundRows] = await Promise.all([
-                prisma.gameCuration.findMany({ select: { gameSlug: true, shelf: true, panelScore: true } }),
-                latest
-                    ? prisma.gameQualitySnapshot.findMany({ where: { computedOn: latest.computedOn, sampleSessions: { gte: 200 } }, select: { gameSlug: true, q: true } })
-                    : Promise.resolve([]),
-                prisma.playerGameDay.groupBy({ by: ['gameSlug'], where: { day: { gte: since } }, _sum: { rounds: true } }),
-            ]);
-            return {
-                q: Object.fromEntries(qRows.map((r) => [r.gameSlug, r.q])),
-                panel: Object.fromEntries(cur.filter((r) => r.panelScore !== null).map((r) => [r.gameSlug, r.panelScore as number])),
-                rounds: Object.fromEntries(roundRows.map((r) => [r.gameSlug, Number(r._sum.rounds ?? 0)])),
-                hidden: cur.filter((r) => r.shelf === 'HIDDEN' || r.shelf === 'REMOVED').map((r) => r.gameSlug),
-            };
-        } catch (error) {
-            console.error('category signals: database read failed', error);
-            return { q: {}, panel: {}, rounds: {}, hidden: [] };
-        }
+        const since = new Date(`${vnDay()}T00:00:00.000Z`);
+        since.setUTCDate(since.getUTCDate() - 6);
+        const latest = await prisma.gameQualitySnapshot.findFirst({ orderBy: { computedOn: 'desc' }, select: { computedOn: true } });
+        const [cur, qRows, roundRows] = await Promise.all([
+            prisma.gameCuration.findMany({ select: { gameSlug: true, shelf: true, panelScore: true } }),
+            latest
+                ? prisma.gameQualitySnapshot.findMany({ where: { computedOn: latest.computedOn, sampleSessions: { gte: 200 } }, select: { gameSlug: true, q: true } })
+                : Promise.resolve([]),
+            prisma.playerGameDay.groupBy({ by: ['gameSlug'], where: { day: { gte: since } }, _sum: { rounds: true } }),
+        ]);
+        return {
+            q: Object.fromEntries(qRows.map((r) => [r.gameSlug, r.q])),
+            panel: Object.fromEntries(cur.filter((r) => r.panelScore !== null).map((r) => [r.gameSlug, r.panelScore as number])),
+            rounds: Object.fromEntries(roundRows.map((r) => [r.gameSlug, Number(r._sum.rounds ?? 0)])),
+            hidden: cur.filter((r) => r.shelf === 'HIDDEN' || r.shelf === 'REMOVED').map((r) => r.gameSlug),
+        };
     },
+    () => ({ q: {}, panel: {}, rounds: {}, hidden: [] }),
     ['category-signals-v1'],
     { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG] }
 );
@@ -79,18 +71,15 @@ export const categorySignals = unstable_cache(
  * F4 · Load-speed part T of Q per game (share of frame loads within 5 s), from
  * the latest snapshot, cached 10 minutes. Games without a snapshot are absent.
  */
-export const loadSpeed = unstable_cache(
+export const loadSpeed = cachedRead(
+    'loadSpeed',
     async (): Promise<Record<string, number>> => {
-        try {
-            const latest = await prisma.gameQualitySnapshot.findFirst({ orderBy: { computedOn: 'desc' }, select: { computedOn: true } });
-            if (!latest) return {};
-            const rows = await prisma.gameQualitySnapshot.findMany({ where: { computedOn: latest.computedOn }, select: { gameSlug: true, t: true } });
-            return Object.fromEntries(rows.map((r) => [r.gameSlug, r.t]));
-        } catch (error) {
-            console.error('load speed: database read failed', error);
-            return {};
-        }
+        const latest = await prisma.gameQualitySnapshot.findFirst({ orderBy: { computedOn: 'desc' }, select: { computedOn: true } });
+        if (!latest) return {};
+        const rows = await prisma.gameQualitySnapshot.findMany({ where: { computedOn: latest.computedOn }, select: { gameSlug: true, t: true } });
+        return Object.fromEntries(rows.map((r) => [r.gameSlug, r.t]));
     },
+    () => ({}),
     ['load-speed-v1'],
     { revalidate: SHELVES_TTL_S }
 );

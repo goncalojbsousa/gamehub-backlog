@@ -4,10 +4,11 @@
  * read once per 5 minutes (tag CATALOG_TAG, revalidated on approval); a
  * database hiccup just means no studio games, never a broken arcade.
  */
-import { unstable_cache } from 'next/cache';
+import { cachedRead } from '@/src/lib/cachedRead';
 import { prisma } from '@/src/lib/prisma';
 import type { PlayComboGame } from '@/src/data/playcombo';
 import { getAnyPlayComboGame, getPlayComboGame, playComboGames } from '@/src/data/playcombo-games';
+import { withoutHidden } from '@/src/lib/shelves/hidden';
 import { CATALOG_TAG, isStudioSlug } from './shared';
 
 export { CATALOG_TAG, isStudioSlug };
@@ -19,26 +20,23 @@ export interface StudioGame extends PlayComboGame {
 }
 
 /** Every studio game, taken-down ones too (history, recap and pins still need their titles). */
-const studioCatalog = unstable_cache(
+const studioCatalog = cachedRead(
+    'studioCatalog',
     async (): Promise<StudioGame[]> => {
-        try {
-            const rows = await prisma.catalogGame.findMany({ orderBy: { createdAt: 'desc' } });
-            return rows.map((r) => ({
-                id: r.slug,
-                title: r.title,
-                url: r.url,
-                image: r.image,
-                description: r.description,
-                category: r.category as PlayComboGame['category'],
-                studioId: r.studioId,
-                trialEndsAt: r.trialEndsAt.toISOString(),
-                active: r.active,
-            }));
-        } catch (error) {
-            console.error('[catalog] studio games unavailable', error);
-            return [];
-        }
+        const rows = await prisma.catalogGame.findMany({ orderBy: { createdAt: 'desc' } });
+        return rows.map((r) => ({
+            id: r.slug,
+            title: r.title,
+            url: r.url,
+            image: r.image,
+            description: r.description,
+            category: r.category as PlayComboGame['category'],
+            studioId: r.studioId,
+            trialEndsAt: r.trialEndsAt.toISOString(),
+            active: r.active,
+        }));
     },
+    () => [],
     ['studio-games-v2'],
     { revalidate: 300, tags: [CATALOG_TAG] }
 );
@@ -87,7 +85,7 @@ export async function searchStudioGames(query: string): Promise<StudioGame[]> {
     return (await studioGames()).filter((g) => fold(g.title).includes(needle) || fold(g.description).includes(needle));
 }
 
-/** Every playable game, studio games first (they are few and new). */
+/** Every playable game, studio games first (they are few and new); games hidden by an admin are left out. */
 export async function playableGames(): Promise<PlayComboGame[]> {
-    return [...(await studioGames()), ...playComboGames];
+    return withoutHidden([...(await studioGames()), ...playComboGames]);
 }
