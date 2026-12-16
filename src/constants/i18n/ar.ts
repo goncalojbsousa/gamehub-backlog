@@ -3047,6 +3047,20 @@ const ar: Catalogue = {
         "جارٍ إنشاء الرمز…",
     "play.exitFullscreen":
         "الخروج من ملء الشاشة",
+    "planet.label":
+        "كوكب المجموعة",
+    "planet.view3d":
+        "عرض ثلاثي الأبعاد",
+    "planet.alt":
+        "الكوكب {name} لمجموعة {group}",
+    "planet.loading":
+        "جارٍ تحميل الكوكب ثلاثي الأبعاد…",
+    "planet.failed":
+        "تعذّر على هذا الجهاز فتح الكوكب ثلاثي الأبعاد. الصورة ما زالت في صفحة المجموعة.",
+    "planet.close":
+        "إغلاق",
+    "planet.hint":
+        "اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة",
 };
 
 export default ar;

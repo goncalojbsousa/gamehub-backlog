@@ -3049,6 +3049,20 @@ const vi = {
         "Đang tạo mã…",
     "play.exitFullscreen":
         "Thoát toàn màn hình",
+    "planet.label":
+        "Hành tinh của nhóm",
+    "planet.view3d":
+        "Xem 3D",
+    "planet.alt":
+        "Hành tinh {name} của nhóm {group}",
+    "planet.loading":
+        "Đang tải hành tinh 3D…",
+    "planet.failed":
+        "Máy này chưa mở được hành tinh 3D. Ảnh hành tinh vẫn xem được ở trang nhóm.",
+    "planet.close":
+        "Đóng",
+    "planet.hint":
+        "Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng to",
 };
 
 export type TranslationKey = keyof typeof vi;

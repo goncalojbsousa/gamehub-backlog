@@ -3047,6 +3047,20 @@ const es: Catalogue = {
         "Creando el código…",
     "play.exitFullscreen":
         "Salir de pantalla completa",
+    "planet.label":
+        "El planeta del grupo",
+    "planet.view3d":
+        "Ver en 3D",
+    "planet.alt":
+        "Planeta {name} del grupo {group}",
+    "planet.loading":
+        "Cargando el planeta 3D…",
+    "planet.failed":
+        "Este dispositivo no pudo abrir el planeta 3D. La imagen sigue en la página del grupo.",
+    "planet.close":
+        "Cerrar",
+    "planet.hint":
+        "Arrastra para girar; pellizca o usa la rueda para acercar",
 };
 
 export default es;

@@ -4,6 +4,8 @@
  * C3 · `/friends/[id]` and `/family/[id]`: this week's board (XP since Monday, streak, pinned
  * record), invites with QR, and my own settings (nickname, pause sharing, leave).
  * No chat and, among friends, no play time. A family group adds FamilyPanel.
+ * Every group has a planet from the 3D Pocket World (PlanetStage), picked from its id until
+ * groups choose their own.
  */
 
 import Link from 'next/link';
@@ -14,6 +16,8 @@ import QrCode from '@/src/components/qr-code';
 import { useLanguage } from '@/src/context/languageContext';
 import type { BoardRow } from '@/src/lib/friends/server';
 import type { GroupKind } from '@/src/lib/friends/rules';
+import { PlanetStage } from '@/src/components/planet/planet-stage';
+import { groupPlanetTheme } from '@/src/lib/planet/themes';
 import { FamilyPanel } from '../../family/family-panel';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
@@ -117,6 +121,10 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
             <Link href={BASE[kind]} className="text-sm text-color_text_sec hover:text-color_text">← {t(TITLE[kind])}</Link>
             <h1 className="mt-2 text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
             <p className="mt-1 text-sm text-color_text_sec">{t('friends.members', { n: board.rows.length })} · {t('friends.weekNote')}</p>
+
+            <div className="mt-4">
+                <PlanetStage theme={groupPlanetTheme(board.id)} groupName={board.name} />
+            </div>
 
             <section aria-labelledby="fr-board" className={`${card} mt-6`}>
                 <h2 id="fr-board" className="text-sm font-semibold uppercase tracking-wide text-color_text_sec">{t('friends.board')}</h2>

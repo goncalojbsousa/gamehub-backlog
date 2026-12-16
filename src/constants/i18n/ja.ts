@@ -3047,6 +3047,20 @@ const ja: Catalogue = {
         "コードを作成中…",
     "play.exitFullscreen":
         "全画面を終了",
+    "planet.label":
+        "グループの惑星",
+    "planet.view3d":
+        "3Dで見る",
+    "planet.alt":
+        "グループ {group} の惑星 {name}",
+    "planet.loading":
+        "3D惑星を読み込み中…",
+    "planet.failed":
+        "この端末では3D惑星を開けませんでした。画像はグループページで見られます。",
+    "planet.close":
+        "閉じる",
+    "planet.hint":
+        "ドラッグで回転、ピンチかスクロールで拡大",
 };
 
 export default ja;

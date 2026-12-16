@@ -3047,6 +3047,20 @@ const zh: Catalogue = {
         "正在生成…",
     "play.exitFullscreen":
         "退出全屏",
+    "planet.label":
+        "小组的星球",
+    "planet.view3d":
+        "查看 3D",
+    "planet.alt":
+        "小组 {group} 的星球 {name}",
+    "planet.loading":
+        "正在加载 3D 星球…",
+    "planet.failed":
+        "此设备无法打开 3D 星球。小组页面上仍可查看星球图片。",
+    "planet.close":
+        "关闭",
+    "planet.hint":
+        "拖动旋转，双指或滚轮缩放",
 };
 
 export default zh;

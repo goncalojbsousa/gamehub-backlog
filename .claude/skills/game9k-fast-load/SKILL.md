@@ -16,7 +16,7 @@ Người chơi web bỏ đi nếu game chưa chạy sau vài giây. Ghi chú ngh
 | Ổn | ≤ 20 kB | ≤ 220 kB |
 | Phải tìm nguyên nhân | > 50 kB | > 260 kB |
 
-Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`: không được có tệp nào.
+Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`: chỉ được có một tệp, là three.js của hành tinh 3D (tải khi bấm "Xem 3D", không nằm trong lần tải đầu của trang nào).
 
 ## 1. Kho game không bao giờ xuống trình duyệt
 
@@ -55,6 +55,7 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 ## 5. Phần nặng tải khi cần
 
 - Panel chỉ mở khi bấm (chat, bảng chia sẻ...) dùng `dynamic(() => import(...), { ssr: false })` và chỉ render sau lần bấm đầu: xem `src/components/chat/chat-launcher.tsx`.
+- Hành tinh 3D (`src/features/pocket-world`, three.js khoảng 200 kB gzip) không bao giờ nằm trong lần tải đầu: trang hiện ảnh HD `public/planets/<chủ đề>-600.webp` / `-1200.webp`, chỉ máy đủ mạnh (`canRender3d()`: WebGL 2, ≥ 4 GB RAM, ≥ 4 nhân, không tiết kiệm dữ liệu) mới có nút "Xem 3D" và chỉ tải cảnh 3D khi bấm. Đổi cảnh hay chủ đề thì chạy lại `node tools/planets/shoot.mjs`.
 - Trang tĩnh được thì để tĩnh (`○` trong bảng build) hoặc `revalidate`; phần riêng của người chơi tải ở trình duyệt sau.
 
 ## 6. Service worker (việc tiếp theo)

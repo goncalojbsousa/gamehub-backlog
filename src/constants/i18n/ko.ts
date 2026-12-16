@@ -3047,6 +3047,20 @@ const ko: Catalogue = {
         "코드 만드는 중…",
     "play.exitFullscreen":
         "전체 화면 종료",
+    "planet.label":
+        "그룹의 행성",
+    "planet.view3d":
+        "3D로 보기",
+    "planet.alt":
+        "그룹 {group}의 행성 {name}",
+    "planet.loading":
+        "3D 행성을 불러오는 중…",
+    "planet.failed":
+        "이 기기에서는 3D 행성을 열 수 없습니다. 행성 사진은 그룹 페이지에서 볼 수 있습니다.",
+    "planet.close":
+        "닫기",
+    "planet.hint":
+        "드래그해서 돌리고, 두 손가락이나 스크롤로 확대하세요",
 };
 
 export default ko;

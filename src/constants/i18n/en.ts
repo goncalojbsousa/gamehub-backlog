@@ -3047,6 +3047,20 @@ const en: Catalogue = {
         "Making the code…",
     "play.exitFullscreen":
         "Exit full screen",
+    "planet.label":
+        "Your group's planet",
+    "planet.view3d":
+        "View in 3D",
+    "planet.alt":
+        "Planet {name} of the group {group}",
+    "planet.loading":
+        "Loading the 3D planet…",
+    "planet.failed":
+        "This device could not open the 3D planet. The picture is still on the group page.",
+    "planet.close":
+        "Close",
+    "planet.hint":
+        "Drag to turn, pinch or scroll to zoom",
 };
 
 export default en;

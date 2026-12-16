@@ -3047,6 +3047,20 @@ const hi: Catalogue = {
         "कोड बन रहा है…",
     "play.exitFullscreen":
         "फ़ुल स्क्रीन से बाहर निकलें",
+    "planet.label":
+        "समूह का ग्रह",
+    "planet.view3d":
+        "3D में देखें",
+    "planet.alt":
+        "समूह {group} का ग्रह {name}",
+    "planet.loading":
+        "3D ग्रह लोड हो रहा है…",
+    "planet.failed":
+        "यह डिवाइस 3D ग्रह नहीं खोल सका। ग्रह की तस्वीर समूह पेज पर अब भी है।",
+    "planet.close":
+        "बंद करें",
+    "planet.hint":
+        "घुमाने के लिए खींचें, ज़ूम के लिए पिंच या स्क्रॉल करें",
 };
 
 export default hi;
