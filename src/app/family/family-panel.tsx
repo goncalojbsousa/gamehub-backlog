@@ -106,7 +106,7 @@ export function FamilyPanel({ id }: { id: string }) {
                                 {m.time.week.map((d) => (
                                     <li key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1 text-xs text-color_text_sec">
                                         {minutes(d.ms)}
-                                        <span aria-hidden className="w-full rounded-t bg-color_accent" style={{ height: `${Math.max(3, Math.min(1, d.ms / (180 * 60_000)) * 60)}%`, opacity: d.ms ? 1 : 0.25 }} />
+                                        <span aria-hidden className="w-full rounded-t bg-color_accent" style={{ height: `${Math.max(3, Math.min(1, d.ms / (180 * 60_000)) * 65)}%`, opacity: d.ms ? 1 : 0.25 }} />
                                         {weekday(d.day)}
                                     </li>
                                 ))}

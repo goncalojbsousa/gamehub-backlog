@@ -360,6 +360,8 @@ Nút “Ghim” trên A4 và trên trang chi tiết game, tối đa 3 game, cầ
 
 **Hai menu (chủ dự án yêu cầu 16/12/2026):** “Nhóm bạn” ở `/friends`, “Nhóm gia đình” ở `/family`. Cùng một cơ chế nhóm, phân biệt bằng `FriendGroup.kind` (`FRIENDS`, `FAMILY`), chọn khi tạo nhóm và không đổi. Mã mời dùng được ở cả hai trang, vào xong mở đúng trang của nhóm. Giới hạn 5 nhóm tính chung.
 
+Nhóm gia đình có thêm ba việc, xem [06-nhom-gia-dinh.md](06-nhom-gia-dinh.md): ba mẹ đồng hành (giờ chơi, giới hạn mỗi ngày), gửi game cho nhau.
+
 **Giới hạn:**
 - Cần đăng nhập.
 - Mỗi người tối đa 5 nhóm; mỗi nhóm tối đa 50 người.
