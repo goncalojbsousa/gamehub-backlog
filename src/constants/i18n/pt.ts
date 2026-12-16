@@ -3011,6 +3011,16 @@ const pt: Catalogue = {
         "Outro do mesmo tipo",
     "play.keysHint":
         "Atalhos: F tela cheia · N próximo jogo · clique no jogo para jogar com o teclado",
+    "play.colorVision":
+        "Ajuda de cores",
+    "play.colorVision.off":
+        "Cores originais",
+    "play.colorVision.deutan":
+        "Vermelho–verde, deutan (o mais comum)",
+    "play.colorVision.protan":
+        "Vermelho–verde, protan (o vermelho parece escuro)",
+    "play.colorVision.tritan":
+        "Azul–amarelo, tritan",
 };
 
 export default pt;

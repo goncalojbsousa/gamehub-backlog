@@ -3011,6 +3011,16 @@ const zh: Catalogue = {
         "换一个同类游戏",
     "play.keysHint":
         "快捷键：F 全屏 · N 下一个游戏 · 点击游戏后用键盘游玩",
+    "play.colorVision":
+        "色觉辅助",
+    "play.colorVision.off":
+        "原始颜色",
+    "play.colorVision.deutan":
+        "红绿色弱·绿色型（最常见）",
+    "play.colorVision.protan":
+        "红绿色弱·红色型（红色偏暗）",
+    "play.colorVision.tritan":
+        "蓝黄色弱",
 };
 
 export default zh;

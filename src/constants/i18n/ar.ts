@@ -3011,6 +3011,16 @@ const ar: Catalogue = {
         "لعبة أخرى مشابهة",
     "play.keysHint":
         "اختصارات: F ملء الشاشة · N اللعبة التالية · انقر على اللعبة للعب بلوحة المفاتيح",
+    "play.colorVision":
+        "مساعدة رؤية الألوان",
+    "play.colorVision.off":
+        "الألوان الأصلية",
+    "play.colorVision.deutan":
+        "أحمر–أخضر، ديوتان (الأكثر شيوعًا)",
+    "play.colorVision.protan":
+        "أحمر–أخضر، بروتان (الأحمر يبدو داكنًا)",
+    "play.colorVision.tritan":
+        "أزرق–أصفر، تريتان",
 };
 
 export default ar;

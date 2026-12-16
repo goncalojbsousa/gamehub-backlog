@@ -3011,6 +3011,16 @@ const es: Catalogue = {
         "Otro parecido",
     "play.keysHint":
         "Atajos: F pantalla completa · N siguiente juego · haz clic en el juego para jugar con el teclado",
+    "play.colorVision":
+        "Visión del color",
+    "play.colorVision.off":
+        "Colores originales",
+    "play.colorVision.deutan":
+        "Rojo–verde, deutan (el más común)",
+    "play.colorVision.protan":
+        "Rojo–verde, protan (el rojo se ve oscuro)",
+    "play.colorVision.tritan":
+        "Azul–amarillo, tritan",
 };
 
 export default es;

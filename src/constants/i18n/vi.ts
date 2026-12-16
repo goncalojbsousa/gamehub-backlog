@@ -3013,6 +3013,16 @@ const vi = {
         "Game cùng loại khác",
     "play.keysHint":
         "Phím tắt: F toàn màn hình · N game tiếp theo · bấm vào game để chơi bằng bàn phím",
+    "play.colorVision":
+        "Hỗ trợ màu",
+    "play.colorVision.off":
+        "Màu gốc",
+    "play.colorVision.deutan":
+        "Đỏ – lục (hay gặp nhất)",
+    "play.colorVision.protan":
+        "Đỏ – lục (đỏ trông tối)",
+    "play.colorVision.tritan":
+        "Lam – vàng",
 };
 
 export type TranslationKey = keyof typeof vi;

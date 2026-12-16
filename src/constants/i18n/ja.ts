@@ -3011,6 +3011,16 @@ const ja: Catalogue = {
         "同じジャンルで別のゲーム",
     "play.keysHint":
         "ショートカット：F 全画面 · N 次のゲーム · キーボードで遊ぶにはゲームをクリック",
+    "play.colorVision":
+        "色覚サポート",
+    "play.colorVision.off":
+        "元の色",
+    "play.colorVision.deutan":
+        "赤緑・2型（最も多い）",
+    "play.colorVision.protan":
+        "赤緑・1型（赤が暗く見える）",
+    "play.colorVision.tritan":
+        "青黄・3型",
 };
 
 export default ja;

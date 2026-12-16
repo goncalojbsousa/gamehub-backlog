@@ -3011,6 +3011,16 @@ const hi: Catalogue = {
         "ऐसा ही कोई और",
     "play.keysHint":
         "शॉर्टकट: F फ़ुल स्क्रीन · N अगला गेम · कीबोर्ड से खेलने के लिए गेम पर क्लिक करें",
+    "play.colorVision":
+        "रंग दृष्टि सहायता",
+    "play.colorVision.off":
+        "मूल रंग",
+    "play.colorVision.deutan":
+        "लाल–हरा, ड्यूटन (सबसे आम)",
+    "play.colorVision.protan":
+        "लाल–हरा, प्रोटन (लाल गहरा दिखता है)",
+    "play.colorVision.tritan":
+        "नीला–पीला, ट्राइटन",
 };
 
 export default hi;

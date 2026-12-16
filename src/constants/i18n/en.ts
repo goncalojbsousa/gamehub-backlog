@@ -3011,6 +3011,16 @@ const en: Catalogue = {
         "Another like it",
     "play.keysHint":
         "Shortcuts: F full screen · N next game · click the game to play with the keyboard",
+    "play.colorVision":
+        "Colour help",
+    "play.colorVision.off":
+        "Original colours",
+    "play.colorVision.deutan":
+        "Red–green (most common)",
+    "play.colorVision.protan":
+        "Red–green (reds look dark)",
+    "play.colorVision.tritan":
+        "Blue–yellow",
 };
 
 export default en;

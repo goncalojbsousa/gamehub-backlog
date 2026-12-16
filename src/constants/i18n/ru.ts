@@ -3011,6 +3011,16 @@ const ru: Catalogue = {
         "Другая похожая",
     "play.keysHint":
         "Клавиши: F — во весь экран · N — следующая игра · нажми на игру, чтобы играть с клавиатуры",
+    "play.colorVision":
+        "Помощь с цветами",
+    "play.colorVision.off":
+        "Исходные цвета",
+    "play.colorVision.deutan":
+        "Красный–зелёный, дейтан (чаще всего)",
+    "play.colorVision.protan":
+        "Красный–зелёный, протан (красный кажется тёмным)",
+    "play.colorVision.tritan":
+        "Синий–жёлтый, тритан",
 };
 
 export default ru;

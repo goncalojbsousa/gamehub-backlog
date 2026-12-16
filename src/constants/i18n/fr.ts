@@ -3011,6 +3011,16 @@ const fr: Catalogue = {
         "Un autre du même genre",
     "play.keysHint":
         "Raccourcis : F plein écran · N jeu suivant · clique sur le jeu pour jouer au clavier",
+    "play.colorVision":
+        "Aide aux couleurs",
+    "play.colorVision.off":
+        "Couleurs d’origine",
+    "play.colorVision.deutan":
+        "Rouge–vert, deutan (le plus courant)",
+    "play.colorVision.protan":
+        "Rouge–vert, protan (le rouge paraît sombre)",
+    "play.colorVision.tritan":
+        "Bleu–jaune, tritan",
 };
 
 export default fr;

@@ -3011,6 +3011,16 @@ const ko: Catalogue = {
         "비슷한 다른 게임",
     "play.keysHint":
         "단축키: F 전체 화면 · N 다음 게임 · 키보드로 하려면 게임을 클릭하세요",
+    "play.colorVision":
+        "색각 보정",
+    "play.colorVision.off":
+        "원래 색",
+    "play.colorVision.deutan":
+        "적록, 녹색형 (가장 흔함)",
+    "play.colorVision.protan":
+        "적록, 적색형 (빨강이 어둡게 보임)",
+    "play.colorVision.tritan":
+        "청황색형",
 };
 
 export default ko;

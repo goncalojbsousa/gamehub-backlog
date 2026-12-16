@@ -26,6 +26,7 @@ import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
 import { PinButton } from '@/src/components/play/pin-button';
+import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
 import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
 
 /** A3: after this long without `load`, offer lighter games. */
@@ -120,6 +121,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     useEffect(() => setMounted(true), []);
     // Screen stays on while the game is open (20 minutes, renewed by our controls).
     const { renew: renewAwake } = useScreenAwake(mounted);
+    const [colorVision, setColorVision] = useColorVision();
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
     const identity = player?.identity ?? null;
@@ -390,6 +392,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     referrerPolicy="no-referrer-when-downgrade"
                                     sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
                                     className="h-[70vh] min-h-[420px] w-full border-0"
+                                    style={{ filter: colorVisionFilter(colorVision) }}
                                 />
                             )}
                         </div>
@@ -438,8 +441,12 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </Link>
                             )}
                         </div>
-                        {/* Keyboard players only: touch screens have no use for it. */}
-                        <p className="mt-2 hidden text-xs text-color_text_sec pointer-fine:block">{t('play.keysHint')}</p>
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                            {/* Keyboard players only: touch screens have no use for it. */}
+                            <p className="hidden text-xs text-color_text_sec pointer-fine:block">{t('play.keysHint')}</p>
+                            <ColorVisionPicker mode={colorVision} onChange={setColorVision} />
+                            <ColorVisionFilters />
+                        </div>
                         </div>
 
                         {/* More like this: the next game is one tap away, never auto-started. */}

@@ -26,7 +26,7 @@ Nguồn: `docs/research/nguoi-choi-2026-12.md` (người chơi web, trẻ em, đ
 - **Chơi ngẫu nhiên** (`/play/random`, `?category=`, `?not=`): chỉ bốc trong kho tuyển chọn, đúng độ tuổi, không game ẩn. Dùng thẻ `<a>` thường, không `<Link>`, để không prefetch mất tính ngẫu nhiên.
 - **Phím tắt** F (toàn màn hình), N (game gợi ý tiếp) chỉ khi trang đang giữ focus; bấm vào game thì phím thuộc về game.
 - Trên điện thoại, nút phụ chỉ còn biểu tượng (có `aria-label`) để các nút nằm gọn một hàng.
-- Việc nên làm tiếp (xem `docs/research/oss-toi-uu-2026-12.md`): nhận điểm từ game GamePix (`update_score`, kiểm tra cả `origin` lẫn `event.source`), tay cầm Gamepad để duyệt lưới, bộ lọc màu cho người mù màu áp lên iframe, chơi offline game nhà làm.
+- Việc nên làm tiếp (xem `docs/research/oss-toi-uu-2026-12.md`): nhận điểm từ game GamePix (`update_score`, kiểm tra cả `origin` lẫn `event.source`), tay cầm Gamepad để duyệt lưới. Đã có: chơi offline 4 game nhà làm (`public/sw.js` + `/offline.html`), "🎨 Hỗ trợ màu" dưới game (`color-vision.tsx`, bộ lọc SVG daltonize áp lên iframe, lưu trên máy).
 
 ## Không trang cụt
 
