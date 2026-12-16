@@ -14,6 +14,7 @@ import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
 import { reviewViewer, visibleReviewWhere } from "@/src/lib/reviewVisibility";
 import { profileHighlights } from "@/src/lib/player/pins";
+import { loadGroupBadges } from "@/src/app/gamification/group-badges/data";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -79,7 +80,7 @@ export default async function Profile({ params }: Props) {
     // game details for the grid) keeps loading asynchronously on the client
     // through /api/profile/getInitialData. A failure here is non-fatal - that
     // client call fills the same numbers in later.
-    const [highlights, statusGroups, initialReviewCount] = await Promise.all([
+    const [highlights, statusGroups, initialReviewCount, groupBadges] = await Promise.all([
       profileHighlights(userData.id).catch(skip("highlights")),
       prisma.userGameStatus
         .groupBy({ by: ["status"], where: { userId: userData.id }, _count: { status: true } })
@@ -87,6 +88,8 @@ export default async function Profile({ params }: Props) {
       reviewViewer()
         .then((viewer) => prisma.review.count({ where: { userId: userData.id, ...visibleReviewWhere(viewer) } }))
         .catch(skip("review count")),
+      // S7: only on a public profile, and without group names (doc 20 §3.2).
+      userData.isProfilePublic ? loadGroupBadges(userData.id, "public").catch(skip("group badges")) : null,
     ]);
     const initialStatusCounts = statusGroups
       ? Object.fromEntries(statusGroups.map((group) => [group.status, group._count.status]))
@@ -106,6 +109,7 @@ export default async function Profile({ params }: Props) {
         initialStatusCounts={initialStatusCounts}
         initialReviewCount={initialReviewCount ?? undefined}
         highlights={highlights}
+        groupBadges={userData.isProfilePublic ? groupBadges : null}
       />
     );
 

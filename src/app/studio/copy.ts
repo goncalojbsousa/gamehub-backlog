@@ -179,6 +179,23 @@ const vi = {
     declSigned: 'Ký bởi',
     declProof: 'Giấy tờ hoặc mã nguồn',
     declPrivacy: 'Chính sách quyền riêng tư',
+    // S7 · expert track, read only (doc 20 §1)
+    xTitle: 'Tiến sĩ và thử nghiệm',
+    xBriefs: 'Đề bài mời studio báo giá',
+    xBriefsLead: 'Đề bài đã khoá: chỉ đọc. Muốn đổi điều gì, hãy trả lời email mời của Game9K.',
+    xBriefVersion: 'phiên bản {v}',
+    xAudience: 'Người chơi',
+    xMinDevice: 'Máy tối thiểu',
+    xVerbs: 'Hành động chính',
+    xLoop: 'Vòng chơi {n} giây',
+    xRetention: 'Ngưỡng giữ chân: D1 {d1}% · D7 {d7}%',
+    xRequirements: 'Yêu cầu',
+    xDecisions: 'Kết quả thử nghiệm mềm',
+    xDecidedOn: 'ngày {date}',
+    xReason: 'Lý do',
+    xThreshold: 'ngưỡng {t}',
+    xChanges: 'Phiếu xác nhận: cần sửa',
+    xChangesLead: 'Ghi chú của hội đồng chuyên môn cho bản {v}. Sửa xong, gửi bản mới để được xem lại.',
 };
 
 const en: typeof vi = {
@@ -353,6 +370,23 @@ const en: typeof vi = {
     declSigned: 'Signed by',
     declProof: 'Permission or source code',
     declPrivacy: 'Privacy policy',
+    // S7 · expert track, read only (doc 20 §1)
+    xTitle: 'Experts and test launch',
+    xBriefs: 'Briefs you are invited to quote on',
+    xBriefsLead: 'Locked briefs: read only. To ask for a change, reply to Game9K’s invitation email.',
+    xBriefVersion: 'version {v}',
+    xAudience: 'Players',
+    xMinDevice: 'Minimum device',
+    xVerbs: 'Main actions',
+    xLoop: '{n}-second loop',
+    xRetention: 'Retention targets: D1 {d1}% · D7 {d7}%',
+    xRequirements: 'Requirements',
+    xDecisions: 'Soft-launch result',
+    xDecidedOn: 'on {date}',
+    xReason: 'Reason',
+    xThreshold: 'target {t}',
+    xChanges: 'Verification form: changes needed',
+    xChangesLead: 'The expert panel’s note on build {v}. Once fixed, send a new build to be looked at again.',
 };
 
 export type StudioCopy = typeof vi;

@@ -3953,6 +3953,15 @@ const ar: Catalogue = {
         "يجب اعتماد لعبة الاستوديو أولًا في مسار الإرسال.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "شارات المجموعة",
+    "s7.badges.planet":
+        "{name} · كوكب المستوى {level}",
+    "s7.badges.planetPublic":
+        "كوكب المجموعة المستوى {level}",
+    "s7.admin.planetsTab":
+        "بلاغات الكواكب",
 };
 
 export default ar;

@@ -4,6 +4,7 @@ import { auth } from '@/src/lib/auth/authConfig';
 import { prisma } from '@/src/lib/prisma';
 import { canObject, objectionDaysLeft, type ClaimStatus } from '@/src/lib/copyright/rules';
 import { readDeclaration, type Declaration } from './declaration';
+import { studioExpert, type StudioExpertView } from './expert';
 import { canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
 export interface StudioUser {
@@ -68,6 +69,8 @@ export interface StudioView {
     claims: StudioClaimView[];
     /** Who signed last time, to fill the next form. */
     signer: Partial<Declaration> | null;
+    /** S7: locked briefs to quote on, soft-launch decisions, "changes needed" notes. */
+    expert: StudioExpertView;
 }
 
 export async function studiosOf(userId: string, now: Date = new Date()): Promise<StudioView[]> {
@@ -82,7 +85,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     name: true,
                     contactEmail: true,
                     status: true,
-                    games: { select: { slug: true } },
+                    games: { select: { slug: true, title: true } },
                     declarations: { orderBy: { createdAt: 'desc' }, take: 1, select: { declaration: true } },
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
@@ -102,8 +105,10 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
               take: 50,
           })
         : [];
-    return rows.map(({ role, studio }) => ({
+    const expert = await Promise.all(rows.map(({ studio }) => studioExpert(studio.id, studio.status === 'ACTIVE', studio.games.slice(0, 50))));
+    return rows.map(({ role, studio }, i) => ({
         id: studio.id,
+        expert: expert[i],
         name: studio.name,
         contactEmail: studio.contactEmail,
         status: studio.status,

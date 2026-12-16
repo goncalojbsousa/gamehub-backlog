@@ -38,6 +38,10 @@ const BUDGETS = {
     // S2 · 9K map: plain SVG, no three.js; the visit page loads the 3D scene only on "Xem 3D".
     '/universe/page': 210,
     '/universe/[groupId]/page': 210,
+    // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
+    '/studio/page': 230,
+    '/gamification/page': 210,
+    '/(legal)/parents/page': 210,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

@@ -3953,6 +3953,15 @@ const hi: Catalogue = {
         "स्टूडियो गेम पहले जमा प्रक्रिया में मंज़ूर हो।",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "समूह बैज",
+    "s7.badges.planet":
+        "{name} · ग्रह स्तर {level}",
+    "s7.badges.planetPublic":
+        "समूह ग्रह स्तर {level}",
+    "s7.admin.planetsTab":
+        "ग्रह रिपोर्ट",
 };
 
 export default hi;

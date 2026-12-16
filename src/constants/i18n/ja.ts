@@ -3953,6 +3953,15 @@ const ja: Catalogue = {
         "スタジオのゲームは先に提出フローで承認が必要。",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "グループバッジ",
+    "s7.badges.planet":
+        "{name} · 惑星レベル {level}",
+    "s7.badges.planetPublic":
+        "グループ惑星 レベル {level}",
+    "s7.admin.planetsTab":
+        "惑星の報告",
 };
 
 export default ja;

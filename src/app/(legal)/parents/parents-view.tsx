@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
+import { catalogueLine } from './verified-line';
 
 const vi = {
     title: 'Dành cho phụ huynh',
@@ -120,9 +121,11 @@ const en: typeof vi = {
     ],
 };
 
-export function ParentsPage() {
+/** `verifiedGames`: games an expert panel verified (S7, doc 20 §4); the line changes from 10 up. */
+export function ParentsPage({ verifiedGames = 0 }: { verifiedGames?: number }) {
     const { locale } = useLanguage();
-    const c = locale.startsWith('vi') ? vi : en;
+    const lang = locale.startsWith('vi') ? 'vi' : 'en';
+    const c = lang === 'vi' ? vi : en;
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
@@ -151,7 +154,7 @@ export function ParentsPage() {
                         <h2 className="text-xl font-semibold text-color_text">{s.title}</h2>
                         <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-color_text">
                             {s.lines.map((line) => (
-                                <li key={line}>{line}</li>
+                                <li key={line}>{catalogueLine(line, lang, verifiedGames)}</li>
                             ))}
                         </ul>
                         {'link' in s && s.link ? (

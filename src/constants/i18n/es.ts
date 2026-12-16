@@ -3953,6 +3953,15 @@ const es: Catalogue = {
         "El juego del estudio debe aprobarse antes en el envío.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "Insignias de grupo",
+    "s7.badges.planet":
+        "{name} · Planeta nivel {level}",
+    "s7.badges.planetPublic":
+        "Planeta de grupo nivel {level}",
+    "s7.admin.planetsTab":
+        "Informes de planetas",
 };
 
 export default es;
