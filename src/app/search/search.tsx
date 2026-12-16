@@ -215,8 +215,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb 
                             </button>
                         </div>
 
-                        {/* Games Results */}
-                        <div className="flex-1">
+                        {/* Games Results. min-w-0: the "play now" rail scrolls sideways and
+                            must not stretch this column past the screen. */}
+                        <div className="min-w-0 flex-1">
                             {/* ── Fast source first ───────────────────────────────
                                 The arcade block sits above the IGDB grid because it is
                                 the source that can answer immediately, while the IGDB
