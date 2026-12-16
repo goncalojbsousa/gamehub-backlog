@@ -2056,7 +2056,7 @@ const vi = {
     "friends.title":
         "Nhóm bạn",
     "friends.subtitle":
-        "Đua XP mỗi tuần với bạn bè và gia đình. Không nhắn tin, không ai thấy thời gian chơi của bạn.",
+        "Đua XP mỗi tuần với bạn bè. Không nhắn tin, không ai thấy thời gian chơi của bạn.",
     "friends.signInText":
         "Đăng nhập để tạo hoặc vào nhóm bạn.",
     "friends.members":
@@ -2084,7 +2084,7 @@ const vi = {
     "friends.groupName":
         "Tên nhóm",
     "friends.groupNameHint":
-        "Ví dụ: Lớp 10A, Cả nhà",
+        "Ví dụ: Lớp 10A, Hội đá bóng",
     "friends.create":
         "Tạo nhóm",
     "friends.err.tooMany":
@@ -2101,8 +2101,6 @@ const vi = {
         "Chậm lại một chút rồi thử lại nhé.",
     "friends.err.generic":
         "Có lỗi xảy ra. Vui lòng thử lại.",
-    "friends.back":
-        "Nhóm bạn",
     "friends.weekNote":
         "Bảng tuần tính từ thứ Hai",
     "friends.board":
@@ -2147,6 +2145,20 @@ const vi = {
         "Bạn là người cuối cùng. Rời nhóm sẽ xoá nhóm. Tiếp tục?",
     "nav.friends":
         "Nhóm bạn",
+    "nav.family":
+        "Nhóm gia đình",
+    "family.title":
+        "Nhóm gia đình",
+    "family.subtitle":
+        "Cả nhà cùng đua XP mỗi tuần. Không nhắn tin, không ai thấy thời gian chơi của nhau.",
+    "family.empty":
+        "Bạn chưa có nhóm gia đình. Tạo một nhóm rồi gửi mã mời cho người nhà.",
+    "family.groupNameHint":
+        "Ví dụ: Cả nhà, Nhà ngoại",
+    "family.limitNote":
+        "Tài khoản dưới 18 tuổi được chơi tối đa 60 phút mỗi game và 180 phút mỗi ngày.",
+    "family.limitLink":
+        "Xem giờ chơi của tôi",
     "play.hiddenTitle":
         "Game tạm ẩn",
     "play.hiddenText":

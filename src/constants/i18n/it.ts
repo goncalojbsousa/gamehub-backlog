@@ -2054,7 +2054,7 @@ const it: Catalogue = {
     "friends.title":
         "Gruppi di amici",
     "friends.subtitle":
-        "Gara di XP ogni settimana con amici e famiglia. Niente chat, nessuno vede il tuo tempo di gioco.",
+        "Gara di XP ogni settimana con amici. Niente chat, nessuno vede il tuo tempo di gioco.",
     "friends.signInText":
         "Accedi per creare o entrare in un gruppo.",
     "friends.members":
@@ -2099,8 +2099,6 @@ const it: Catalogue = {
         "Rallenta e riprova.",
     "friends.err.generic":
         "Qualcosa è andato storto. Riprova.",
-    "friends.back":
-        "Gruppi",
     "friends.weekNote":
         "La classifica settimanale parte lunedì",
     "friends.board":
@@ -2145,6 +2143,20 @@ const it: Catalogue = {
         "Sei l'ultimo membro. Uscendo il gruppo verrà eliminato. Continuare?",
     "nav.friends":
         "Amici",
+    "nav.family":
+        "Famiglia",
+    "family.title":
+        "Famiglia",
+    "family.subtitle":
+        "Tutta la famiglia gareggia per gli XP ogni settimana. Niente chat, e nessuno vede il tempo di gioco degli altri.",
+    "family.empty":
+        "Non hai ancora un gruppo famiglia. Creane uno e invia il codice ai tuoi.",
+    "family.groupNameHint":
+        "es. Casa nostra",
+    "family.limitNote":
+        "Gli account sotto i 18 anni possono giocare fino a 60 minuti per gioco e 180 al giorno.",
+    "family.limitLink":
+        "Vedi il mio tempo di gioco",
     "play.hiddenTitle":
         "Gioco temporaneamente nascosto",
     "play.hiddenText":

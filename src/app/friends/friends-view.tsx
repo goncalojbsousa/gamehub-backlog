@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * C3 · `/friends`: my groups, create one, join with a code (`?code=` from a QR).
+ * C3 · `/friends` and `/family`: my groups of that kind, create one, join with a
+ * code (`?code=` from a QR; a code opens its group whatever the page).
  * Sign-in required. Up to 5 groups each; a group holds up to 50 people.
  */
 
@@ -11,21 +12,23 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { GroupSummary } from '@/src/lib/friends/server';
-import { SignInNeeded, api, card, input, primary, secondary, useFriendsError } from './friends-shared';
+import type { GroupKind } from '@/src/lib/friends/rules';
+import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from './friends-shared';
 
 const NICK_KEY = 'game9k.friendNickname';
 
-export function FriendsView() {
+export function FriendsView({ kind = 'FRIENDS' }: { kind?: GroupKind }) {
     return (
         <Suspense fallback={null}>
-            <Friends />
+            <Friends kind={kind} />
         </Suspense>
     );
 }
 
-function Friends() {
+function Friends({ kind }: { kind: GroupKind }) {
     const { t } = useLanguage();
     const { status } = useSession();
+    const family = kind === 'FAMILY';
     const router = useRouter();
     const search = useSearchParams();
     const errorText = useFriendsError();
@@ -68,11 +71,11 @@ function Friends() {
 
     if (status === 'loading') return null;
     if (status !== 'authenticated') {
-        const next = search.get('code') ? `/friends?code=${search.get('code')}` : '/friends';
+        const next = search.get('code') ? `${BASE[kind]}?code=${search.get('code')}` : BASE[kind];
         return (
             <div className="container mx-auto max-w-2xl px-4 py-6">
-                <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('friends.title')}</h1>
-                <p className="mt-2 text-color_text_sec">{t('friends.subtitle')}</p>
+                <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
+                <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
                 <SignInNeeded next={next} />
             </div>
         );
@@ -83,35 +86,36 @@ function Friends() {
     const create = async () => {
         setBusy(true);
         setMessage(null);
-        const r = await api<GroupSummary>('/api/friends', { method: 'POST', body: JSON.stringify({ name, nickname }) });
+        const r = await api<GroupSummary>('/api/friends', { method: 'POST', body: JSON.stringify({ name, nickname, kind }) });
         setBusy(false);
         if (!r.ok) return setMessage(errorText(r.data.code));
         remember();
-        router.push(`/friends/${r.data.id}`);
+        router.push(`${BASE[kind]}/${r.data.id}`);
     };
 
     const join = async () => {
         setBusy(true);
         setMessage(null);
-        const r = await api<{ groupId: string }>('/api/friends/join', { method: 'POST', body: JSON.stringify({ code, nickname }) });
+        const r = await api<{ groupId: string; kind: GroupKind }>('/api/friends/join', { method: 'POST', body: JSON.stringify({ code, nickname }) });
         setBusy(false);
         if (!r.ok) return setMessage(errorText(r.data.code));
         remember();
-        router.push(`/friends/${r.data.groupId}`);
+        router.push(`${BASE[r.data.kind]}/${r.data.groupId}`);
     };
 
     const full = groups !== null && groups.length >= 5;
+    const mine = groups?.filter((g) => g.kind === kind) ?? null;
 
     return (
         <div className="container mx-auto max-w-2xl px-4 py-6">
-            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('friends.title')}</h1>
-            <p className="mt-2 text-color_text_sec">{t('friends.subtitle')}</p>
+            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
+            <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
 
-            {groups && groups.length > 0 ? (
+            {mine && mine.length > 0 ? (
                 <ul className="mt-6 space-y-3">
-                    {groups.map((g) => (
+                    {mine.map((g) => (
                         <li key={g.id}>
-                            <Link href={`/friends/${g.id}`} className={`${card} flex items-center justify-between gap-3 hover:bg-color_hover`}>
+                            <Link href={`${BASE[kind]}/${g.id}`} className={`${card} flex items-center justify-between gap-3 hover:bg-color_hover`}>
                                 <span className="min-w-0">
                                     <span className="block truncate font-semibold text-color_text">{g.name}</span>
                                     <span className="text-sm text-color_text_sec">
@@ -124,8 +128,8 @@ function Friends() {
                         </li>
                     ))}
                 </ul>
-            ) : groups ? (
-                <p className="mt-6 text-color_text_sec">{t('friends.empty')}</p>
+            ) : mine ? (
+                <p className="mt-6 text-color_text_sec">{t(family ? 'family.empty' : 'friends.empty')}</p>
             ) : null}
 
             <div className={`${card} mt-6`}>
@@ -161,13 +165,20 @@ function Friends() {
             <section aria-labelledby="fr-create" className={`${card} mt-4`}>
                 <h2 id="fr-create" className="font-semibold text-color_text">{t('friends.createTitle')}</h2>
                 <div className="mt-3 flex flex-wrap gap-2">
-                    <input aria-label={t('friends.groupName')} className={`${input} flex-1`} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('friends.groupNameHint')} />
+                    <input aria-label={t('friends.groupName')} className={`${input} flex-1`} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder={t(family ? 'family.groupNameHint' : 'friends.groupNameHint')} />
                     <button type="button" className={secondary} disabled={busy || full || !name.trim() || !nickname.trim()} onClick={() => void create()}>
                         {t('friends.create')}
                     </button>
                 </div>
                 {full ? <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.tooMany')}</p> : null}
             </section>
+
+            {family ? (
+                <p className="mt-4 text-sm text-color_text_sec">
+                    {t('family.limitNote')}{' '}
+                    <Link href="/me/time" className="font-medium text-color_accent hover:underline">{t('family.limitLink')}</Link>
+                </p>
+            ) : null}
 
             {message ? <p role="alert" className="mt-4 text-sm text-red-600">{message}</p> : null}
         </div>

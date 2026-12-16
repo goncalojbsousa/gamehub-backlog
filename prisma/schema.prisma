@@ -704,6 +704,7 @@ model ChallengeAttempt {
 model FriendGroup {
   id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name          String   @db.VarChar(40)
+  kind          String   @default("FRIENDS") @db.VarChar(7) // FRIENDS | FAMILY
   ownerPlayerId String   @db.Uuid
   createdAt     DateTime @default(now()) @db.Timestamptz
 

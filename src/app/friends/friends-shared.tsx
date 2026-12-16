@@ -3,6 +3,11 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
+import type { GroupKind } from '@/src/lib/friends/rules';
+
+/** Friends and family share the same groups; each has its own menu and address. */
+export const BASE: Record<GroupKind, '/friends' | '/family'> = { FRIENDS: '/friends', FAMILY: '/family' };
+export const TITLE: Record<GroupKind, TranslationKey> = { FRIENDS: 'friends.title', FAMILY: 'family.title' };
 
 export const card = 'rounded-lg border border-border_detail bg-color_sec p-4';
 export const input = 'w-full rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text';

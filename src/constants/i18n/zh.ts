@@ -2054,7 +2054,7 @@ const zh: Catalogue = {
     "friends.title":
         "好友群组",
     "friends.subtitle":
-        "每周和朋友家人比拼 XP。没有聊天，也没人看到你的游戏时间。",
+        "每周和朋友比拼 XP。没有聊天，也没人看到你的游戏时间。",
     "friends.signInText":
         "登录后即可创建或加入好友群组。",
     "friends.members":
@@ -2099,8 +2099,6 @@ const zh: Catalogue = {
         "请稍后再试。",
     "friends.err.generic":
         "出错了，请重试。",
-    "friends.back":
-        "好友群组",
     "friends.weekNote":
         "周榜从周一开始",
     "friends.board":
@@ -2145,6 +2143,20 @@ const zh: Catalogue = {
         "你是最后一位成员，退出将删除群组。继续？",
     "nav.friends":
         "好友",
+    "nav.family":
+        "家庭",
+    "family.title":
+        "家庭",
+    "family.subtitle":
+        "全家每周一起比拼 XP。没有聊天，也没人看到彼此的游戏时间。",
+    "family.empty":
+        "你还没有家庭群组。创建一个并把邀请码发给家人。",
+    "family.groupNameHint":
+        "例如：我们家",
+    "family.limitNote":
+        "未满 18 岁的账号每个游戏最多玩 60 分钟，每天最多 180 分钟。",
+    "family.limitLink":
+        "查看我的游戏时间",
     "play.hiddenTitle":
         "游戏暂时隐藏",
     "play.hiddenText":

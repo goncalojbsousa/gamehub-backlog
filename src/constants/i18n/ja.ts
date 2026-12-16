@@ -2054,7 +2054,7 @@ const ja: Catalogue = {
     "friends.title":
         "フレンドグループ",
     "friends.subtitle":
-        "友だちや家族と毎週XPを競おう。チャットなし、プレイ時間は誰にも見えません。",
+        "友だちと毎週XPを競おう。チャットなし、プレイ時間は誰にも見えません。",
     "friends.signInText":
         "グループの作成・参加にはログインが必要です。",
     "friends.members":
@@ -2099,8 +2099,6 @@ const ja: Catalogue = {
         "少し待ってからもう一度。",
     "friends.err.generic":
         "エラーが発生しました。もう一度お試しください。",
-    "friends.back":
-        "グループ",
     "friends.weekNote":
         "週間ランキングは月曜から",
     "friends.board":
@@ -2145,6 +2143,20 @@ const ja: Catalogue = {
         "最後のメンバーです。退出するとグループは削除されます。続けますか？",
     "nav.friends":
         "フレンド",
+    "nav.family":
+        "家族",
+    "family.title":
+        "家族",
+    "family.subtitle":
+        "家族みんなで毎週XPを競おう。チャットなし、お互いのプレイ時間は見えません。",
+    "family.empty":
+        "家族グループがまだありません。作成してコードを家族に送りましょう。",
+    "family.groupNameHint":
+        "例：わが家",
+    "family.limitNote":
+        "18歳未満のアカウントは1ゲーム60分、1日180分まで遊べます。",
+    "family.limitLink":
+        "自分のプレイ時間を見る",
     "play.hiddenTitle":
         "ゲームは一時非公開です",
     "play.hiddenText":

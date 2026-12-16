@@ -21,7 +21,10 @@ import {
     hashInviteCode,
     newInviteCode,
     vnWeekStart,
+    type GroupKind,
 } from './rules';
+
+const asKind = (kind: string): GroupKind => (kind === 'FAMILY' ? 'FAMILY' : 'FRIENDS');
 
 export class FriendsError extends Error {
     constructor(public code: string, public status: number) {
@@ -43,6 +46,7 @@ async function membership(tx: Tx | typeof prisma, groupId: string, playerId: str
 export interface GroupSummary {
     id: string;
     name: string;
+    kind: GroupKind;
     role: 'OWNER' | 'MEMBER';
     nickname: string;
     sharePaused: boolean;
@@ -57,12 +61,13 @@ export async function listGroups(playerId: string): Promise<GroupSummary[]> {
             role: true,
             nickname: true,
             sharePaused: true,
-            group: { select: { id: true, name: true, _count: { select: { members: true } } } },
+            group: { select: { id: true, name: true, kind: true, _count: { select: { members: true } } } },
         },
     });
     return rows.map((r) => ({
         id: r.group.id,
         name: r.group.name,
+        kind: asKind(r.group.kind),
         role: r.role === 'OWNER' ? 'OWNER' : 'MEMBER',
         nickname: r.nickname,
         sharePaused: r.sharePaused,
@@ -70,7 +75,7 @@ export async function listGroups(playerId: string): Promise<GroupSummary[]> {
     }));
 }
 
-export async function createGroup(playerId: string, name: string, nickname: string): Promise<GroupSummary> {
+export async function createGroup(playerId: string, name: string, nickname: string, kind: GroupKind = 'FRIENDS'): Promise<GroupSummary> {
     const groupName = cleanText(name, NAME_MAX);
     const nick = cleanText(nickname, NICKNAME_MAX);
     if (!groupName || !nick) throw new FriendsError('friends.name_required', 400);
@@ -79,9 +84,9 @@ export async function createGroup(playerId: string, name: string, nickname: stri
         await tx.$queryRaw`SELECT "id" FROM "Player" WHERE "id" = ${playerId}::uuid FOR UPDATE`;
         const count = await tx.friendGroupMember.count({ where: { playerId } });
         if (count >= MAX_GROUPS_PER_PLAYER) throw new FriendsError('friends.too_many_groups', 409);
-        const group = await tx.friendGroup.create({ data: { name: groupName, ownerPlayerId: playerId } });
+        const group = await tx.friendGroup.create({ data: { name: groupName, kind, ownerPlayerId: playerId } });
         await tx.friendGroupMember.create({ data: { groupId: group.id, playerId, role: 'OWNER', nickname: nick } });
-        return { id: group.id, name: group.name, role: 'OWNER' as const, nickname: nick, sharePaused: false, members: 1 };
+        return { id: group.id, name: group.name, kind, role: 'OWNER' as const, nickname: nick, sharePaused: false, members: 1 };
     });
 }
 
@@ -137,17 +142,17 @@ export async function previewInvite(code: string) {
     return { groupId: invite.group.id, name: invite.group.name, members: invite.group._count.members, full: invite.group._count.members >= MAX_MEMBERS };
 }
 
-export async function joinByCode(code: string, playerId: string, nickname: string): Promise<{ groupId: string; already: boolean }> {
+export async function joinByCode(code: string, playerId: string, nickname: string): Promise<{ groupId: string; kind: GroupKind; already: boolean }> {
     const nick = cleanText(nickname, NICKNAME_MAX);
     if (!nick) throw new FriendsError('friends.name_required', 400);
     const codeHash = hashInviteCode(code);
     return prisma.$transaction(async (tx) => {
-        const invite = await tx.friendGroupInvite.findUnique({ where: { codeHash } });
+        const invite = await tx.friendGroupInvite.findUnique({ where: { codeHash }, include: { group: { select: { kind: true } } } });
         if (!invite || invite.revokedAt || invite.expiresAt <= new Date() || invite.uses >= invite.maxUses) {
             throw new FriendsError('friends.invite_invalid', 404);
         }
         if (!(await lockGroup(tx, invite.groupId))) throw new FriendsError('friends.invite_invalid', 404);
-        if (await membership(tx, invite.groupId, playerId)) return { groupId: invite.groupId, already: true };
+        if (await membership(tx, invite.groupId, playerId)) return { groupId: invite.groupId, kind: asKind(invite.group.kind), already: true };
         await tx.$queryRaw`SELECT "id" FROM "Player" WHERE "id" = ${playerId}::uuid FOR UPDATE`;
         const mine = await tx.friendGroupMember.count({ where: { playerId } });
         if (mine >= MAX_GROUPS_PER_PLAYER) throw new FriendsError('friends.too_many_groups', 409);
@@ -155,7 +160,7 @@ export async function joinByCode(code: string, playerId: string, nickname: strin
         if (members >= MAX_MEMBERS) throw new FriendsError('friends.full', 409);
         await tx.friendGroupMember.create({ data: { groupId: invite.groupId, playerId, role: 'MEMBER', nickname: nick } });
         await tx.friendGroupInvite.update({ where: { id: invite.id }, data: { uses: { increment: 1 } } });
-        return { groupId: invite.groupId, already: false };
+        return { groupId: invite.groupId, kind: asKind(invite.group.kind), already: false };
     });
 }
 
@@ -210,10 +215,10 @@ export interface BoardRow {
 }
 
 /** Weekly board (XP since Monday 00:00 VN). Paused members show only their nickname. */
-export async function groupBoard(groupId: string, playerId: string): Promise<{ id: string; name: string; weekStart: string; rows: BoardRow[] }> {
+export async function groupBoard(groupId: string, playerId: string): Promise<{ id: string; name: string; kind: GroupKind; weekStart: string; rows: BoardRow[] }> {
     const group = await prisma.friendGroup.findUnique({
         where: { id: groupId },
-        select: { id: true, name: true, members: { select: { playerId: true, nickname: true, role: true, sharePaused: true, joinedAt: true } } },
+        select: { id: true, name: true, kind: true, members: { select: { playerId: true, nickname: true, role: true, sharePaused: true, joinedAt: true } } },
     });
     if (!group || !group.members.some((m) => m.playerId === playerId)) throw new FriendsError('friends.not_member', 404);
     const ids = group.members.filter((m) => !m.sharePaused || m.playerId === playerId).map((m) => m.playerId);
@@ -247,5 +252,5 @@ export async function groupBoard(groupId: string, playerId: string): Promise<{ i
         };
     });
     rows.sort((a, b) => (b.weekXp ?? -1) - (a.weekXp ?? -1) || a.nickname.localeCompare(b.nickname, 'vi', { numeric: true }));
-    return { id: group.id, name: group.name, weekStart: since.toISOString(), rows };
+    return { id: group.id, name: group.name, kind: asKind(group.kind), weekStart: since.toISOString(), rows };
 }

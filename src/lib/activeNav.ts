@@ -3,6 +3,8 @@ export const NAV_ITEMS = [
     { href: '/', label: 'nav.home' },
     { href: '/play', label: 'play.nav', also: ['/games'] },
     { href: '/daily', label: 'nav.daily', also: ['/events'] },
+    { href: '/friends', label: 'nav.friends' },
+    { href: '/family', label: 'nav.family' },
     { href: '/gamification', label: 'nav.gamification' },
     { href: '/playground', label: 'nav.playground' },
     { href: '/pc', label: 'nav.pcConsole', also: ['/game'] },

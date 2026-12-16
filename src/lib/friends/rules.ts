@@ -3,6 +3,9 @@
  */
 import { createHash, randomInt } from 'node:crypto';
 
+export const GROUP_KINDS = ['FRIENDS', 'FAMILY'] as const;
+export type GroupKind = (typeof GROUP_KINDS)[number];
+
 export const MAX_GROUPS_PER_PLAYER = 5;
 export const MAX_MEMBERS = 50;
 export const INVITE_TTL_MS = 24 * 60 * 60_000;

@@ -2054,7 +2054,7 @@ const ko: Catalogue = {
     "friends.title":
         "친구 그룹",
     "friends.subtitle":
-        "친구, 가족과 매주 XP 경쟁. 채팅 없음, 플레이 시간은 아무도 못 봐요.",
+        "친구와 매주 XP 경쟁. 채팅 없음, 플레이 시간은 아무도 못 봐요.",
     "friends.signInText":
         "그룹을 만들거나 참여하려면 로그인하세요.",
     "friends.members":
@@ -2099,8 +2099,6 @@ const ko: Catalogue = {
         "잠시 후 다시 시도하세요.",
     "friends.err.generic":
         "문제가 생겼어요. 다시 시도하세요.",
-    "friends.back":
-        "친구 그룹",
     "friends.weekNote":
         "주간 순위는 월요일부터",
     "friends.board":
@@ -2145,6 +2143,20 @@ const ko: Catalogue = {
         "마지막 멤버예요. 나가면 그룹이 삭제돼요. 계속할까요?",
     "nav.friends":
         "친구",
+    "nav.family":
+        "가족",
+    "family.title":
+        "가족",
+    "family.subtitle":
+        "온 가족이 매주 XP로 겨뤄요. 채팅 없음, 서로의 플레이 시간은 보이지 않아요.",
+    "family.empty":
+        "아직 가족 그룹이 없어요. 그룹을 만들고 가족에게 코드를 보내세요.",
+    "family.groupNameHint":
+        "예: 우리 집",
+    "family.limitNote":
+        "18세 미만 계정은 게임당 60분, 하루 180분까지 플레이할 수 있어요.",
+    "family.limitLink":
+        "내 플레이 시간 보기",
     "play.hiddenTitle":
         "게임이 잠시 숨겨졌어요",
     "play.hiddenText":
