@@ -262,7 +262,7 @@ const vi = {
     "error.home":
         "Về trang chủ",
     "notFound.title":
-        "404 - Không tìm thấy trang",
+        "Không tìm thấy trang",
     "notFound.text":
         "Xin lỗi, chúng tôi không tìm thấy trang bạn đang tìm.",
     "roadmap.title":
@@ -3001,6 +3001,12 @@ const vi = {
         "Game giống thế này",
     "result.next":
         "Chơi tiếp",
+    "daily.failed":
+        "Chưa tải được thử thách hôm nay.",
+    "daily.meanwhile":
+        "Chơi một game ngay",
+    "gamif.firstStep":
+        "Chơi xong một lượt bất kỳ là có XP đầu tiên và bắt đầu chuỗi ngày.",
 };
 
 export type TranslationKey = keyof typeof vi;

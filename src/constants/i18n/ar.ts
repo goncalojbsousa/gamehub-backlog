@@ -260,7 +260,7 @@ const ar: Catalogue = {
     "error.home":
         "العودة إلى الرئيسية",
     "notFound.title":
-        "404 - الصفحة غير موجودة",
+        "الصفحة غير موجودة",
     "notFound.text":
         "عذرًا، لم نتمكن من العثور على الصفحة التي تبحث عنها.",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const ar: Catalogue = {
         "ألعاب مشابهة",
     "result.next":
         "التالي",
+    "daily.failed":
+        "لم يتم تحميل تحدي اليوم.",
+    "daily.meanwhile":
+        "العب لعبة الآن",
+    "gamif.firstStep":
+        "أنهِ أي جولة لتحصل على أول نقاط خبرة وتبدأ سلسلة أيامك.",
 };
 
 export default ar;

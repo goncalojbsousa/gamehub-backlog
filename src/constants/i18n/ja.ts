@@ -260,7 +260,7 @@ const ja: Catalogue = {
     "error.home":
         "ホームに戻る",
     "notFound.title":
-        "404 - ページが見つかりません",
+        "ページが見つかりません",
     "notFound.text":
         "申し訳ありません。お探しのページは見つかりませんでした。",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const ja: Catalogue = {
         "似ているゲーム",
     "result.next":
         "次に遊ぶ",
+    "daily.failed":
+        "今日のチャレンジを読み込めませんでした。",
+    "daily.meanwhile":
+        "今すぐゲームで遊ぶ",
+    "gamif.firstStep":
+        "どれか1回遊びきると最初のXPがもらえ、連続日数が始まります。",
 };
 
 export default ja;

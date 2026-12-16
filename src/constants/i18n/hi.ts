@@ -260,7 +260,7 @@ const hi: Catalogue = {
     "error.home":
         "होम पर वापस जाएँ",
     "notFound.title":
-        "404 - पृष्ठ नहीं मिला",
+        "पृष्ठ नहीं मिला",
     "notFound.text":
         "क्षमा करें, आप जो पृष्ठ खोज रहे हैं वह हमें नहीं मिला।",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const hi: Catalogue = {
         "ऐसे और गेम",
     "result.next":
         "अगला गेम",
+    "daily.failed":
+        "आज की चुनौती लोड नहीं हुई।",
+    "daily.meanwhile":
+        "अभी एक गेम खेलें",
+    "gamif.firstStep":
+        "कोई भी एक राउंड पूरा करें, पहला XP मिलेगा और आपकी स्ट्रीक शुरू होगी।",
 };
 
 export default hi;

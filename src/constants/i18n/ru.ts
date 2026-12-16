@@ -260,7 +260,7 @@ const ru: Catalogue = {
     "error.home":
         "Вернуться на главную",
     "notFound.title":
-        "404 — Страница не найдена",
+        "Страница не найдена",
     "notFound.text":
         "Извините, мы не смогли найти страницу, которую вы ищете.",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const ru: Catalogue = {
         "Похожие игры",
     "result.next":
         "Дальше",
+    "daily.failed":
+        "Задание дня не загрузилось.",
+    "daily.meanwhile":
+        "Сыграть прямо сейчас",
+    "gamif.firstStep":
+        "Пройди любой раунд — получишь первый XP и начнёшь серию дней.",
 };
 
 export default ru;

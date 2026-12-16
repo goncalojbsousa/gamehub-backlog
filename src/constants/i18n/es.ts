@@ -260,7 +260,7 @@ const es: Catalogue = {
     "error.home":
         "Volver al inicio",
     "notFound.title":
-        "404 - Página no encontrada",
+        "Página no encontrada",
     "notFound.text":
         "Lo sentimos, no encontramos la página que buscas.",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const es: Catalogue = {
         "Más como este",
     "result.next":
         "Siguiente",
+    "daily.failed":
+        "El reto de hoy no se ha cargado.",
+    "daily.meanwhile":
+        "Jugar a un juego ya",
+    "gamif.firstStep":
+        "Termina cualquier partida para ganar tu primer XP y empezar tu racha.",
 };
 
 export default es;

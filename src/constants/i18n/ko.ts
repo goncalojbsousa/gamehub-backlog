@@ -260,7 +260,7 @@ const ko: Catalogue = {
     "error.home":
         "홈으로 돌아가기",
     "notFound.title":
-        "404 - 페이지를 찾을 수 없습니다",
+        "페이지를 찾을 수 없습니다",
     "notFound.text":
         "죄송합니다. 찾으시는 페이지를 찾을 수 없습니다.",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const ko: Catalogue = {
         "비슷한 게임",
     "result.next":
         "다음 게임",
+    "daily.failed":
+        "오늘의 도전을 불러오지 못했어요.",
+    "daily.meanwhile":
+        "지금 게임하기",
+    "gamif.firstStep":
+        "아무 판이나 한 번 끝내면 첫 XP를 받고 연속 기록이 시작돼요.",
 };
 
 export default ko;

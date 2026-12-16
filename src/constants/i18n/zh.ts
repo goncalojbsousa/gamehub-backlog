@@ -260,7 +260,7 @@ const zh: Catalogue = {
     "error.home":
         "返回首页",
     "notFound.title":
-        "404 - 页面未找到",
+        "页面未找到",
     "notFound.text":
         "抱歉，我们找不到你要找的页面。",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const zh: Catalogue = {
         "类似游戏",
     "result.next":
         "接着玩",
+    "daily.failed":
+        "今天的挑战没有加载出来。",
+    "daily.meanwhile":
+        "现在就玩一个游戏",
+    "gamif.firstStep":
+        "完成任意一局即可获得第一份 XP，并开始连续天数。",
 };
 
 export default zh;

@@ -20,12 +20,13 @@ export interface DailyData {
     streak: { current: number; longest: number } | null;
 }
 
-export function useDaily(): { data: DailyData | null; loading: boolean; failed: boolean } {
+export function useDaily(): { data: DailyData | null; loading: boolean; failed: boolean; retry: () => void } {
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const version = player?.progress ? `${player.progress.totalXp}:${player.progress.currentStreak}` : '';
     const [data, setData] = useState<DailyData | null>(null);
     const [failed, setFailed] = useState(false);
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
         let cancelled = false;
@@ -44,9 +45,13 @@ export function useDaily(): { data: DailyData | null; loading: boolean; failed: 
         return () => {
             cancelled = true;
         };
-    }, [identity, version]);
+    }, [identity, version, attempt]);
 
-    return { data, loading: !data && !failed, failed };
+    const retry = () => {
+        setFailed(false);
+        setAttempt((n) => n + 1);
+    };
+    return { data, loading: !data && !failed, failed, retry };
 }
 
 /** Progress toward the goal, 0..1. */

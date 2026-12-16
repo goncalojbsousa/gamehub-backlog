@@ -260,7 +260,7 @@ const fr: Catalogue = {
     "error.home":
         "Retour à l'accueil",
     "notFound.title":
-        "404 - Page introuvable",
+        "Page introuvable",
     "notFound.text":
         "Désolé, nous n'avons pas trouvé la page que vous cherchez.",
     "roadmap.title":
@@ -2999,6 +2999,12 @@ const fr: Catalogue = {
         "Dans le même genre",
     "result.next":
         "À suivre",
+    "daily.failed":
+        "Le défi du jour n'a pas pu se charger.",
+    "daily.meanwhile":
+        "Jouer à un jeu maintenant",
+    "gamif.firstStep":
+        "Termine une partie, n'importe laquelle, pour gagner tes premiers XP et lancer ta série.",
 };
 
 export default fr;
