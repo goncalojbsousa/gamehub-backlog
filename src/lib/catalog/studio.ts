@@ -94,7 +94,7 @@ export async function gameLookup(): Promise<GameLookup> {
 
 /** Studio games whose title or description holds the query (accent-insensitive); they are few, so a scan is fine. */
 export async function searchStudioGames(query: string): Promise<StudioGame[]> {
-    const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd');
     const needle = fold(query.slice(0, 80).trim());
     if (!needle) return [];
     return (await studioGames()).filter((g) => fold(g.title).includes(needle) || fold(g.description).includes(needle));
