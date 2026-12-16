@@ -6,7 +6,7 @@ import type { PlayComboGame } from './playcombo';
  * the "Chơi cùng bạn" shelf work with them; publishers' embeds send no score.
  *
  * The URL is a path on this site. GameCuration rows (skills, hasResultSdk) come
- * from migration 20261217090000_own_games.
+ * from migrations 20261217090000_own_games and 20261224090000_own_game_snow_plow.
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -39,6 +39,14 @@ export const ownGames: PlayComboGame[] = [
         url: '/g/quick-tap.html',
         image: '/g/covers/quick-tap.png',
         description: 'Chạm hình tròn xanh thật nhanh và tránh ô đỏ trong 45 giây. Càng phản xạ nhanh càng nhiều điểm. Reaction game.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-xe-ui-tuyet',
+        title: 'Xe ủi tuyết',
+        url: '/g/snow-plow.html',
+        image: '/g/covers/snow-plow.png',
+        description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. 3D snow plow game.',
         category: 'arcade',
     },
 ];
@@ -76,4 +84,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-tinh-nham': ['MATH'],
     'g9k-2048': ['LOGIC', 'MATH'],
     'g9k-cham-nhanh': ['REFLEX'],
+    'g9k-xe-ui-tuyet': ['REFLEX', 'LOGIC'],
 };
