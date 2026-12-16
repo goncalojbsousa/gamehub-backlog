@@ -3065,6 +3065,498 @@ const es: Catalogue = {
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "Expertos",
+    "xp.title":
+        "Expertos: verificación y dirección de juegos",
+    "xp.subtitle":
+        "Los expertos redactan briefs, revisan hitos y firman verificaciones. Al jugar, solo se ve el juego.",
+    "xp.backAdmin":
+        "Administración",
+    "xp.role.expert":
+        "Rol: experto {tier} · {field}",
+    "xp.role.admin":
+        "Rol: ADMIN",
+    "xp.pendingChanges":
+        "{n} solicitud(es) de cambio pendiente(s)",
+    "xp.view.brief":
+        "Brief del juego",
+    "xp.view.gates":
+        "Hitos",
+    "xp.view.verify":
+        "Verificación",
+    "xp.view.soft":
+        "Lanzamiento suave",
+    "xp.view.experts":
+        "Expertos",
+    "xp.version":
+        "v{v}",
+    "xp.saved":
+        "Guardado.",
+    "xp.remove":
+        "Quitar",
+    "xp.open":
+        "Abrir",
+    "xp.you":
+        "tú",
+    "xp.kills":
+        "Criterios de exclusión",
+    "xp.kill.gambling":
+        "Apuestas, azar, ruletas o cajas de botín de pago",
+    "xp.kill.strangers":
+        "Chat abierto con desconocidos o SDK de seguimiento sin consentimiento",
+    "xp.kill.highEnd":
+        "Solo funciona en equipos potentes o en el del creador",
+    "xp.kill.unlicensed":
+        "Usa arte, música o personajes sin licencia",
+    "xp.thresholds":
+        "Umbrales para ampliar tras el lanzamiento suave",
+    "xp.metric.crashFreePct":
+        "Sin fallos",
+    "xp.metric.loadSec":
+        "Tiempo de carga (mediana)",
+    "xp.metric.firstRoundPct":
+        "Completaron la primera ronda",
+    "xp.metric.likePct":
+        "Gusta",
+    "xp.metric.d1Pct":
+        "Vuelta al día 1",
+    "xp.metric.d7Pct":
+        "Vuelta al día 7",
+    "xp.verb.steer":
+        "Conducir",
+    "xp.verb.fix":
+        "Reparar",
+    "xp.verb.build":
+        "Construir",
+    "xp.verb.dodge":
+        "Esquivar",
+    "xp.verb.match":
+        "Emparejar",
+    "xp.verb.explore":
+        "Explorar",
+    "xp.brief.new":
+        "Nuevo brief",
+    "xp.brief.titleHint":
+        "Nombre del juego, p. ej. Puente Estelar",
+    "xp.brief.create":
+        "Crear brief",
+    "xp.brief.none":
+        "Aún no hay briefs.",
+    "xp.brief.pick":
+        "Elige un brief a la izquierda.",
+    "xp.brief.status.DRAFT":
+        "borrador",
+    "xp.brief.status.LOCKED":
+        "cerrado en G0",
+    "xp.brief.status.CANCELLED":
+        "cancelado",
+    "xp.brief.title":
+        "Nombre del juego",
+    "xp.brief.audience":
+        "Jugadores principales",
+    "xp.brief.minDevice":
+        "Dispositivo mínimo",
+    "xp.brief.verbs":
+        "Verbos de juego (elige 1–3)",
+    "xp.brief.loop":
+        "Bucle de {s} segundos",
+    "xp.brief.loopText":
+        "Qué pasa en un bucle",
+    "xp.brief.reqs":
+        "Requisitos con código",
+    "xp.brief.reqKind":
+        "Grupo de requisito",
+    "xp.brief.reqText":
+        "Requisito",
+    "xp.brief.reqOwner":
+        "Responsable",
+    "xp.brief.addReq":
+        "+ Añadir requisito",
+    "xp.brief.extraKill":
+        "Criterio de exclusión extra",
+    "xp.brief.addKill":
+        "+ Añadir criterio",
+    "xp.brief.studio":
+        "Estudio invitado a leer y cotizar",
+    "xp.brief.missing":
+        "Falta: {list}",
+    "xp.brief.miss.audience":
+        "jugadores",
+    "xp.brief.miss.minDevice":
+        "dispositivo",
+    "xp.brief.miss.verbs":
+        "verbos",
+    "xp.brief.miss.loopText":
+        "bucle",
+    "xp.brief.miss.requirements":
+        "requisitos",
+    "xp.brief.save":
+        "Guardar borrador",
+    "xp.brief.submit":
+        "Enviar a G0",
+    "xp.brief.sent":
+        "Enviado a G0; espera a un admin.",
+    "xp.brief.submitted":
+        "Un experto lo envió a G0.",
+    "xp.brief.lock":
+        "Cerrar G0",
+    "xp.brief.lockedOk":
+        "Brief cerrado como versión 1.0.",
+    "xp.change.title":
+        "Solicitudes de cambio",
+    "xp.change.rule":
+        "Un brief cerrado solo cambia con una solicitud aprobada por otro admin; cada cambio sube la versión.",
+    "xp.change.reason":
+        "Motivo del cambio",
+    "xp.change.loop":
+        "Nuevo bucle (vacío para mantener)",
+    "xp.change.add":
+        "Añadir requisito (opcional)",
+    "xp.change.retire":
+        "Retirar {code}",
+    "xp.change.send":
+        "Enviar solicitud",
+    "xp.change.sent":
+        "Enviado; espera a un admin.",
+    "xp.change.approve":
+        "Aprobar y aplicar",
+    "xp.change.reject":
+        "Rechazar",
+    "xp.change.approved":
+        "Aprobado; el brief tiene nueva versión.",
+    "xp.change.rejected":
+        "Rechazado.",
+    "xp.gate.subject":
+        "Juego",
+    "xp.gate.ordered":
+        "Juegos encargados (G0–G4)",
+    "xp.gate.selfSent":
+        "Juegos enviados por estudios (G3–G4)",
+    "xp.gate.openTrack":
+        "Abrir G3–G4 para un juego aprobado",
+    "xp.gate.G0":
+        "Brief cerrado",
+    "xp.gate.G1":
+        "Primera versión jugable",
+    "xp.gate.G2":
+        "Bucle cerrado",
+    "xp.gate.G3":
+        "Listo para lanzamiento suave",
+    "xp.gate.G4":
+        "Lanzamiento",
+    "xp.gate.G0.need":
+        "Brief, jugadores, bucle, exclusiones, umbrales.",
+    "xp.gate.G1.need":
+        "Un bucle completo en 2 móviles reales. Los vídeos no cuentan.",
+    "xp.gate.G2.need":
+        "Niveles, dificultad, contenido; los 4 compromisos.",
+    "xp.gate.G3.need":
+        "Verificación aprobada (1 o 2 firmas).",
+    "xp.gate.G4.need":
+        "Umbrales cumplidos; decisión «Ampliar».",
+    "xp.gate.who":
+        "sin revisor aún",
+    "xp.gate.payout":
+        "Se abre un pago del {pct}% al aprobar",
+    "xp.gate.paid":
+        "{pct}% pagado",
+    "xp.gate.passed":
+        "Aprobado",
+    "xp.gate.changes":
+        "Requiere cambios",
+    "xp.gate.notYet":
+        "Aún no",
+    "xp.gate.reviewing":
+        "En revisión",
+    "xp.gate.evidenceFor":
+        "Pruebas para {gate}",
+    "xp.gate.decide":
+        "Decisión",
+    "xp.gate.stopTitle":
+        "Regla de parada",
+    "xp.gate.stopRule":
+        "Si G1 falla: rediseñar o cambiar de estudio, nunca añadir trabajo.",
+    "xp.gate.approve":
+        "{gate} aprobado",
+    "xp.gate.approved":
+        "Tu aprobación quedó registrada.",
+    "xp.gate.note":
+        "Nota: qué debe cambiar",
+    "xp.gate.needsWork":
+        "Requiere cambios",
+    "xp.gate.g0Hint":
+        "G0 se aprueba cuando un experto F1 lo envía y un admin lo cierra en «Brief del juego».",
+    "xp.gate.markPaid":
+        "Marcar {pct}% pagado",
+    "xp.gate.payoutRule":
+        "Los juegos encargados se pagan por hito aprobado; Game9K solo lo registra.",
+    "xp.stop.REDESIGN":
+        "Rediseñar",
+    "xp.stop.SWITCH_STUDIO":
+        "Cambiar de estudio",
+    "xp.ev.BUILD":
+        "Build",
+    "xp.ev.DEVICE":
+        "Prueba en dispositivo real",
+    "xp.ev.METRIC":
+        "Medición",
+    "xp.ev.PLAYTEST":
+        "Prueba supervisada",
+    "xp.ev.DOC":
+        "Documento",
+    "xp.ev.VIDEO":
+        "Vídeo",
+    "xp.ev.SLIDE":
+        "Diapositivas",
+    "xp.ev.st.PENDING":
+        "Por revisar",
+    "xp.ev.st.OK":
+        "Correcto",
+    "xp.ev.st.REVIEW":
+        "Revisar",
+    "xp.ev.reference":
+        "Solo de referencia; no cuenta como prueba.",
+    "xp.ev.none":
+        "Aún no hay pruebas.",
+    "xp.ev.kind":
+        "Tipo de prueba",
+    "xp.ev.title":
+        "Título, p. ej. Build 0.4.1",
+    "xp.ev.device":
+        "Móvil, p. ej. Samsung A15",
+    "xp.ev.detail":
+        "Detalles (carga de 3,8 s en 4G…)",
+    "xp.ev.url":
+        "Enlace (https)",
+    "xp.ev.add":
+        "Añadir prueba",
+    "xp.ev.status":
+        "Resultado",
+    "xp.form.progress":
+        "{n}/{total} juegos seleccionados verificados",
+    "xp.form.deadline":
+        "Meta: todo verificado antes del 31/3/2027.",
+    "xp.form.new":
+        "Nueva verificación",
+    "xp.form.game":
+        "ID del juego (slug)",
+    "xp.form.version":
+        "Versión, p. ej. 1.4.2",
+    "xp.form.hash":
+        "Hash del build",
+    "xp.form.brief":
+        "Brief",
+    "xp.form.noBrief":
+        "Sin brief (juego existente)",
+    "xp.form.create":
+        "Crear verificación",
+    "xp.form.none":
+        "Aún no hay verificaciones.",
+    "xp.form.pick":
+        "Elige una verificación o crea una.",
+    "xp.form.risk":
+        "alto riesgo",
+    "xp.form.signs":
+        "{n}/{of} firmas",
+    "xp.form.st.VERIFIED":
+        "Verificado",
+    "xp.form.st.SUPERSEDED":
+        "Versión anterior",
+    "xp.form.st.CHANGES":
+        "Requiere cambios",
+    "xp.form.play":
+        "Probar el juego",
+    "xp.form.devices":
+        "Dispositivos probados",
+    "xp.form.riskHigh":
+        "Juego de alto riesgo (2 firmas)",
+    "xp.form.riskHint":
+        "Para menores de 13, con contenido de jugadores, juego con otros o compras.",
+    "xp.form.commitments":
+        "Los 4 compromisos del estudio",
+    "xp.form.noKill":
+        "Ningún criterio",
+    "xp.form.signers":
+        "Firmas",
+    "xp.form.scale":
+        "Escala de experiencia · {n} jugadores",
+    "xp.form.under":
+        "{n} por debajo de 4",
+    "xp.form.playtesters":
+        "Jugadores observados (≥ {min})",
+    "xp.score.learn":
+        "Se entiende sin leer",
+    "xp.score.impact":
+        "Las acciones cambian el mundo",
+    "xp.score.snappy":
+        "Respuesta rápida, sin esperas",
+    "xp.score.agency":
+        "El jugador decide",
+    "xp.score.retry":
+        "Perder no frustra; reintento inmediato",
+    "xp.score.midrange":
+        "Claro y bonito en gama media",
+    "xp.score.age":
+        "Apto para la edad indicada",
+    "xp.score.noBait":
+        "Sin cebos ni anuncios forzados",
+    "xp.form.note":
+        "Nota para el estudio",
+    "xp.form.problem.commitments":
+        "No pasan los 4 compromisos",
+    "xp.form.problem.kills":
+        "Se cumple un criterio de exclusión",
+    "xp.form.problem.scores":
+        "Algún punto bajo 4/5 o sin nota",
+    "xp.form.problem.playtesters":
+        "Menos de {min} jugadores observados",
+    "xp.form.changes":
+        "Requiere cambios · avisar al estudio",
+    "xp.form.changesSent":
+        "Pasó a «Requiere cambios».",
+    "xp.form.sign":
+        "Firmar",
+    "xp.form.resend":
+        "Enviar otro código",
+    "xp.form.codeSent":
+        "Enviamos un código de 6 cifras a tu correo; caduca en {min} minutos.",
+    "xp.form.code":
+        "Código de 6 cifras",
+    "xp.form.confirm":
+        "Firmar",
+    "xp.form.signed":
+        "Firmado. Gracias.",
+    "xp.form.needs":
+        "Este juego necesita {n} experto(s) distinto(s).",
+    "xp.form.verifiedOn":
+        "Verificado el {date}",
+    "xp.form.newBuild":
+        "Nueva versión: verificar de nuevo",
+    "xp.form.superseded":
+        "La insignia se oculta hasta una nueva verificación.",
+    "xp.soft.game":
+        "Juego en lanzamiento suave",
+    "xp.soft.none":
+        "Ningún juego en lanzamiento suave.",
+    "xp.soft.title":
+        "{game} · lanzamiento suave",
+    "xp.soft.sample":
+        "{players} jugadores · {loads} aperturas",
+    "xp.soft.few":
+        "Menos de 30 jugadores: las cifras automáticas aún no cuentan.",
+    "xp.soft.metric":
+        "Métrica",
+    "xp.soft.result":
+        "Resultado",
+    "xp.soft.threshold":
+        "Umbral",
+    "xp.soft.manual":
+        "manual, del informe del estudio",
+    "xp.soft.pass":
+        "Cumple",
+    "xp.soft.fail":
+        "No cumple",
+    "xp.soft.decision":
+        "Decisión",
+    "xp.soft.reason":
+        "Motivo y qué corregir si no cumple",
+    "xp.decision.EXPAND":
+        "Ampliar",
+    "xp.decision.FIX_RETRY":
+        "Corregir y reintentar",
+    "xp.decision.STOP":
+        "Detener",
+    "xp.soft.noExpand":
+        "«Ampliar» solo si todas las cifras cumplen.",
+    "xp.soft.adminDecides":
+        "Decide un admin; los expertos ven la misma tabla.",
+    "xp.soft.studioSees":
+        "El estudio ve la misma tabla y el motivo en su página.",
+    "xp.soft.defaults":
+        "Umbrales de retorno por defecto",
+    "xp.soft.defaultsHint":
+        "Sugerido 30% y 12%; ajustar tras 2 meses de datos. Los briefs cerrados conservan los suyos.",
+    "xp.ex.invite":
+        "Invitar a un experto",
+    "xp.ex.email":
+        "Correo de la cuenta Game9K",
+    "xp.ex.field":
+        "Campo",
+    "xp.ex.fieldHint":
+        "Diseño de juegos, Psicología…",
+    "xp.ex.tier":
+        "Nivel",
+    "xp.ex.f1":
+        "F1 · redacta briefs, firma hitos",
+    "xp.ex.f2":
+        "F2 · firma verificaciones",
+    "xp.ex.note":
+        "Necesita una cuenta Game9K. En público solo se ve el campo, nunca nombre ni correo.",
+    "xp.ex.inviteBtn":
+        "Invitar",
+    "xp.ex.list":
+        "Expertos activos: {n}",
+    "xp.ex.none":
+        "Aún no hay invitados.",
+    "xp.ex.revoke":
+        "Revocar",
+    "xp.ex.restore":
+        "Restaurar",
+    "xp.ex.revoked":
+        "revocado",
+    "xp.badge.title":
+        "Expertos verificaron este juego",
+    "xp.badge.smooth":
+        "Va fluido en móviles de gama media",
+    "xp.badge.noReading":
+        "Se entiende sin leer",
+    "xp.badge.age":
+        "Apto para la edad indicada, sin apuestas",
+    "xp.badge.who":
+        "{who} · {date} · v{v}",
+    "xp.badge.short":
+        "Verificado por expertos",
+    "xp.err.unauthorized":
+        "Inicia sesión.",
+    "xp.err.forbidden":
+        "No tienes permiso.",
+    "xp.err.not_found":
+        "No encontrado.",
+    "xp.err.invalid":
+        "No se pudo. Revisa los datos e inténtalo de nuevo.",
+    "xp.err.locked":
+        "El brief está cerrado: usa una solicitud de cambio.",
+    "xp.err.order":
+        "El hito anterior no está aprobado.",
+    "xp.err.evidence":
+        "Faltan pruebas válidas (vídeos y diapositivas no cuentan).",
+    "xp.err.devices":
+        "G1 requiere 2 móviles reales distintos.",
+    "xp.err.stop_rule":
+        "Regla de parada: si G1 falla, rediseñar o cambiar de estudio, sin nuevos requisitos.",
+    "xp.err.not_ready":
+        "Aún no está listo (ver líneas en rojo).",
+    "xp.err.signed":
+        "Ya firmado: no se puede editar o ya firmaste.",
+    "xp.err.code":
+        "Código incorrecto o caducado. Pide otro.",
+    "xp.err.mail":
+        "No se pudo enviar el correo. Prueba más tarde o avisa a un admin.",
+    "xp.err.conflict":
+        "Conflicto de interés: perteneces al estudio de este juego.",
+    "xp.err.thresholds":
+        "No se puede ampliar: una cifra no cumple.",
+    "xp.err.same_person":
+        "Debe aprobar otra persona.",
+    "xp.err.open_change":
+        "Ya hay una solicitud pendiente.",
+    "xp.err.verified":
+        "El juego necesita una verificación aprobada.",
+    "xp.err.expand":
+        "Requiere la decisión «Ampliar».",
+    "xp.err.approved":
+        "El juego del estudio debe aprobarse antes en el envío.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };

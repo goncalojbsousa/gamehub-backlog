@@ -11,7 +11,8 @@ import { AuditLogs } from './audit-logs';
 import { GrowthStats } from './growth-stats';
 import { CurationPanel } from './curation-panel';
 import { StudioPanel } from './studio-panel';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage } from 'react-icons/fi';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward } from 'react-icons/fi';
+import Link from 'next/link';
 
 /**
  * TabType - Available admin dashboard tabs
@@ -91,6 +92,8 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </button>
           ))}
+          {/* S4: the expert area has its own page (docs/nghiep-vu/17-tien-si-xac-nhan-game.md). */}
+          <Link href="/admin/expert" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiAward /></span><span>{t('xp.tab')}</span></Link>
         </div>
       </div>
 

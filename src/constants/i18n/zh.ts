@@ -3065,6 +3065,498 @@ const zh: Catalogue = {
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "专家",
+    "xp.title":
+        "专家：游戏认证与方向",
+    "xp.subtitle":
+        "专家撰写需求、审核关口、签署认证表。玩家游戏时只看到游戏。",
+    "xp.backAdmin":
+        "管理",
+    "xp.role.expert":
+        "角色：专家 {tier} · {field}",
+    "xp.role.admin":
+        "角色：管理员",
+    "xp.pendingChanges":
+        "{n} 个变更请求待审",
+    "xp.view.brief":
+        "游戏需求",
+    "xp.view.gates":
+        "审核关口",
+    "xp.view.verify":
+        "认证表",
+    "xp.view.soft":
+        "小规模测试",
+    "xp.view.experts":
+        "专家",
+    "xp.version":
+        "版本 {v}",
+    "xp.saved":
+        "已保存。",
+    "xp.remove":
+        "删除",
+    "xp.open":
+        "打开",
+    "xp.you":
+        "你",
+    "xp.kills":
+        "一票否决条件",
+    "xp.kill.gambling":
+        "含赌博、博彩、转盘或付费宝箱",
+    "xp.kill.strangers":
+        "与陌生人开放聊天，或未经同意的追踪 SDK",
+    "xp.kill.highEnd":
+        "只能在高端设备或开发者自己的设备上运行",
+    "xp.kill.unlicensed":
+        "使用无授权的图片、音乐或角色",
+    "xp.thresholds":
+        "小规模测试后扩大的门槛",
+    "xp.metric.crashFreePct":
+        "无崩溃",
+    "xp.metric.loadSec":
+        "加载时间（中位数）",
+    "xp.metric.firstRoundPct":
+        "完成首局",
+    "xp.metric.likePct":
+        "喜欢",
+    "xp.metric.d1Pct":
+        "次日回访",
+    "xp.metric.d7Pct":
+        "第七天回访",
+    "xp.verb.steer":
+        "操控",
+    "xp.verb.fix":
+        "修理",
+    "xp.verb.build":
+        "建造",
+    "xp.verb.dodge":
+        "躲避",
+    "xp.verb.match":
+        "配对",
+    "xp.verb.explore":
+        "探索",
+    "xp.brief.new":
+        "新需求",
+    "xp.brief.titleHint":
+        "游戏名称，例如：星桥",
+    "xp.brief.create":
+        "创建需求",
+    "xp.brief.none":
+        "还没有需求。",
+    "xp.brief.pick":
+        "请在左侧选择一个需求。",
+    "xp.brief.status.DRAFT":
+        "草稿",
+    "xp.brief.status.LOCKED":
+        "已在 G0 锁定",
+    "xp.brief.status.CANCELLED":
+        "已取消",
+    "xp.brief.title":
+        "游戏名称",
+    "xp.brief.audience":
+        "主要玩家",
+    "xp.brief.minDevice":
+        "最低设备",
+    "xp.brief.verbs":
+        "玩法动词（选 1–3 个）",
+    "xp.brief.loop":
+        "核心循环 {s} 秒",
+    "xp.brief.loopText":
+        "一个循环中发生什么",
+    "xp.brief.reqs":
+        "编号需求",
+    "xp.brief.reqKind":
+        "需求类别",
+    "xp.brief.reqText":
+        "需求内容",
+    "xp.brief.reqOwner":
+        "负责人",
+    "xp.brief.addReq":
+        "+ 添加需求",
+    "xp.brief.extraKill":
+        "额外否决条件",
+    "xp.brief.addKill":
+        "+ 添加条件",
+    "xp.brief.studio":
+        "受邀阅读并报价的工作室",
+    "xp.brief.missing":
+        "尚缺：{list}",
+    "xp.brief.miss.audience":
+        "玩家",
+    "xp.brief.miss.minDevice":
+        "设备",
+    "xp.brief.miss.verbs":
+        "玩法动词",
+    "xp.brief.miss.loopText":
+        "循环",
+    "xp.brief.miss.requirements":
+        "编号需求",
+    "xp.brief.save":
+        "保存草稿",
+    "xp.brief.submit":
+        "提交 G0 锁定",
+    "xp.brief.sent":
+        "已提交 G0，等待管理员。",
+    "xp.brief.submitted":
+        "专家已提交 G0。",
+    "xp.brief.lock":
+        "锁定 G0",
+    "xp.brief.lockedOk":
+        "需求已锁定为 1.0 版。",
+    "xp.change.title":
+        "变更请求",
+    "xp.change.rule":
+        "已锁定的需求只能通过非申请人的管理员批准的请求修改；每次修改都会升级版本。",
+    "xp.change.reason":
+        "变更理由",
+    "xp.change.loop":
+        "新循环（留空则不变）",
+    "xp.change.add":
+        "添加需求（可选）",
+    "xp.change.retire":
+        "停用 {code}",
+    "xp.change.send":
+        "提交变更请求",
+    "xp.change.sent":
+        "已提交，等待管理员审批。",
+    "xp.change.approve":
+        "批准并应用",
+    "xp.change.reject":
+        "拒绝",
+    "xp.change.approved":
+        "已批准，需求已升级版本。",
+    "xp.change.rejected":
+        "已拒绝。",
+    "xp.gate.subject":
+        "游戏",
+    "xp.gate.ordered":
+        "定制游戏（G0–G4）",
+    "xp.gate.selfSent":
+        "工作室自荐游戏（G3–G4）",
+    "xp.gate.openTrack":
+        "为已通过的游戏开启 G3–G4",
+    "xp.gate.G0":
+        "锁定需求",
+    "xp.gate.G1":
+        "首个可玩版本",
+    "xp.gate.G2":
+        "锁定循环",
+    "xp.gate.G3":
+        "可进行小规模测试",
+    "xp.gate.G4":
+        "正式上线",
+    "xp.gate.G0.need":
+        "需求、玩家、循环、否决条件、门槛。",
+    "xp.gate.G1.need":
+        "在 2 台真机上跑通完整循环。视频不算。",
+    "xp.gate.G2.need":
+        "关卡、难度、内容齐全；通过 4 项承诺。",
+    "xp.gate.G3.need":
+        "认证表通过（1 或 2 位专家签名）。",
+    "xp.gate.G4.need":
+        "小规模测试后达标，决定“扩大”。",
+    "xp.gate.who":
+        "尚无人审核",
+    "xp.gate.payout":
+        "通过后开放 {pct}% 付款",
+    "xp.gate.paid":
+        "已付 {pct}%",
+    "xp.gate.passed":
+        "通过",
+    "xp.gate.changes":
+        "需修改",
+    "xp.gate.notYet":
+        "未到",
+    "xp.gate.reviewing":
+        "审核中",
+    "xp.gate.evidenceFor":
+        "{gate} 的证据",
+    "xp.gate.decide":
+        "决定",
+    "xp.gate.stopTitle":
+        "停止规则",
+    "xp.gate.stopRule":
+        "G1 未通过：修改设计或更换工作室，不得增加新工作来弥补。",
+    "xp.gate.approve":
+        "{gate} 通过",
+    "xp.gate.approved":
+        "已记录你的批准。",
+    "xp.gate.note":
+        "备注：需要修改什么",
+    "xp.gate.needsWork":
+        "需修改",
+    "xp.gate.g0Hint":
+        "F1 专家提交、管理员在“游戏需求”中锁定后，G0 通过。",
+    "xp.gate.markPaid":
+        "标记已付 {pct}%",
+    "xp.gate.payoutRule":
+        "定制游戏按通过的关口付款；Game9K 只记录，不转账。",
+    "xp.stop.REDESIGN":
+        "修改设计",
+    "xp.stop.SWITCH_STUDIO":
+        "更换工作室",
+    "xp.ev.BUILD":
+        "构建版本",
+    "xp.ev.DEVICE":
+        "真机运行",
+    "xp.ev.METRIC":
+        "测量数据",
+    "xp.ev.PLAYTEST":
+        "有监督的试玩",
+    "xp.ev.DOC":
+        "文档",
+    "xp.ev.VIDEO":
+        "视频",
+    "xp.ev.SLIDE":
+        "幻灯片",
+    "xp.ev.st.PENDING":
+        "待查看",
+    "xp.ev.st.OK":
+        "通过",
+    "xp.ev.st.REVIEW":
+        "需再看",
+    "xp.ev.reference":
+        "仅供参考，不算证据。",
+    "xp.ev.none":
+        "还没有证据。",
+    "xp.ev.kind":
+        "证据类型",
+    "xp.ev.title":
+        "标题，例如：构建 0.4.1",
+    "xp.ev.device":
+        "手机，例如：Samsung A15",
+    "xp.ev.detail":
+        "详情（4G 下加载 3.8 秒…）",
+    "xp.ev.url":
+        "链接（https）",
+    "xp.ev.add":
+        "添加证据",
+    "xp.ev.status":
+        "查看结果",
+    "xp.form.progress":
+        "{n}/{total} 款精选游戏已认证",
+    "xp.form.deadline":
+        "目标：2027 年 3 月 31 日前全部认证。",
+    "xp.form.new":
+        "新认证表",
+    "xp.form.game":
+        "游戏 ID（slug）",
+    "xp.form.version":
+        "版本号，例如 1.4.2",
+    "xp.form.hash":
+        "构建哈希",
+    "xp.form.brief":
+        "需求",
+    "xp.form.noBrief":
+        "无需求（现有游戏）",
+    "xp.form.create":
+        "创建认证表",
+    "xp.form.none":
+        "还没有认证表。",
+    "xp.form.pick":
+        "选择或新建一个认证表。",
+    "xp.form.risk":
+        "高风险",
+    "xp.form.signs":
+        "{n}/{of} 个签名",
+    "xp.form.st.VERIFIED":
+        "已认证",
+    "xp.form.st.SUPERSEDED":
+        "旧版本",
+    "xp.form.st.CHANGES":
+        "需修改",
+    "xp.form.play":
+        "试玩",
+    "xp.form.devices":
+        "在哪些设备上试过",
+    "xp.form.riskHigh":
+        "高风险游戏（需 2 位专家签名）",
+    "xp.form.riskHint":
+        "面向 13 岁以下、含玩家创作内容或多人互动、或有内购。",
+    "xp.form.commitments":
+        "工作室的 4 项承诺",
+    "xp.form.noKill":
+        "未触及任何条件",
+    "xp.form.signers":
+        "签名",
+    "xp.form.scale":
+        "体验量表 · {n} 名试玩者",
+    "xp.form.under":
+        "{n} 项低于 4",
+    "xp.form.playtesters":
+        "观察的试玩人数（≥ {min}）",
+    "xp.score.learn":
+        "无需阅读即可上手",
+    "xp.score.impact":
+        "操作会改变世界",
+    "xp.score.snappy":
+        "反馈快，不用等",
+    "xp.score.agency":
+        "玩家自己做决定",
+    "xp.score.retry":
+        "输了不气馁，马上重来",
+    "xp.score.midrange":
+        "在中端手机上清晰美观",
+    "xp.score.age":
+        "符合标注年龄",
+    "xp.score.noBait":
+        "不诱导，不强制看广告",
+    "xp.form.note":
+        "给工作室的备注",
+    "xp.form.problem.commitments":
+        "4 项承诺未全部通过",
+    "xp.form.problem.kills":
+        "触及一票否决条件",
+    "xp.form.problem.scores":
+        "有项目低于 4/5 或未评分",
+    "xp.form.problem.playtesters":
+        "观察的试玩者少于 {min} 人",
+    "xp.form.changes":
+        "需修改 · 通知工作室",
+    "xp.form.changesSent":
+        "已改回“需修改”。",
+    "xp.form.sign":
+        "签名认证",
+    "xp.form.resend":
+        "重新发送验证码",
+    "xp.form.codeSent":
+        "6 位验证码已发送到你的邮箱，{min} 分钟后失效。",
+    "xp.form.code":
+        "6 位验证码",
+    "xp.form.confirm":
+        "签名",
+    "xp.form.signed":
+        "已签名，谢谢。",
+    "xp.form.needs":
+        "该游戏需要 {n} 位不同专家签名。",
+    "xp.form.verifiedOn":
+        "于 {date} 认证",
+    "xp.form.newBuild":
+        "新版本，需重新认证",
+    "xp.form.superseded":
+        "在新认证表通过前，徽章已隐藏。",
+    "xp.soft.game":
+        "小规模测试中的游戏",
+    "xp.soft.none":
+        "目前没有小规模测试中的游戏。",
+    "xp.soft.title":
+        "{game} · 小规模测试",
+    "xp.soft.sample":
+        "{players} 名玩家 · {loads} 次打开",
+    "xp.soft.few":
+        "玩家不足 30 人：自动数据暂不计入结果。",
+    "xp.soft.metric":
+        "指标",
+    "xp.soft.result":
+        "结果",
+    "xp.soft.threshold":
+        "门槛",
+    "xp.soft.manual":
+        "依工作室报告手动填写",
+    "xp.soft.pass":
+        "达标",
+    "xp.soft.fail":
+        "未达标",
+    "xp.soft.decision":
+        "决定",
+    "xp.soft.reason":
+        "理由，以及未达标时要修改什么",
+    "xp.decision.EXPAND":
+        "扩大",
+    "xp.decision.FIX_RETRY":
+        "修改后重试",
+    "xp.decision.STOP":
+        "停止",
+    "xp.soft.noExpand":
+        "只有所有指标达标才能“扩大”。",
+    "xp.soft.adminDecides":
+        "由管理员决定；专家查看同一表格。",
+    "xp.soft.studioSees":
+        "工作室在其页面看到同样的表格和理由。",
+    "xp.soft.defaults":
+        "默认回访门槛",
+    "xp.soft.defaultsHint":
+        "建议 30% 和 12%；有 2 个月数据后再调整。已锁定的需求保留自身门槛。",
+    "xp.ex.invite":
+        "邀请专家",
+    "xp.ex.email":
+        "Game9K 账号邮箱",
+    "xp.ex.field":
+        "领域",
+    "xp.ex.fieldHint":
+        "游戏设计、心理学…",
+    "xp.ex.tier":
+        "层级",
+    "xp.ex.f1":
+        "F1 · 撰写需求、签署关口",
+    "xp.ex.f2":
+        "F2 · 签署认证表",
+    "xp.ex.note":
+        "受邀者需有 Game9K 账号。公开处只显示领域，不显示姓名或邮箱。",
+    "xp.ex.inviteBtn":
+        "邀请",
+    "xp.ex.list":
+        "在职专家：{n}",
+    "xp.ex.none":
+        "尚未邀请任何人。",
+    "xp.ex.revoke":
+        "撤销",
+    "xp.ex.restore":
+        "恢复",
+    "xp.ex.revoked":
+        "已撤销",
+    "xp.badge.title":
+        "专家已认证此游戏",
+    "xp.badge.smooth":
+        "在中端手机上流畅运行",
+    "xp.badge.noReading":
+        "无需阅读即可上手",
+    "xp.badge.age":
+        "符合标注年龄，无赌博元素",
+    "xp.badge.who":
+        "{who} · {date} · 版本 {v}",
+    "xp.badge.short":
+        "专家认证",
+    "xp.err.unauthorized":
+        "请登录。",
+    "xp.err.forbidden":
+        "你没有权限这样做。",
+    "xp.err.not_found":
+        "未找到。",
+    "xp.err.invalid":
+        "未成功。请检查信息后重试。",
+    "xp.err.locked":
+        "需求已锁定：只能通过变更请求修改。",
+    "xp.err.order":
+        "前一关口尚未通过。",
+    "xp.err.evidence":
+        "缺少有效证据（视频和幻灯片不算）。",
+    "xp.err.devices":
+        "G1 需要在 2 台不同真机上运行。",
+    "xp.err.stop_rule":
+        "停止规则：G1 需修改时选择改设计或换工作室，且不得新增需求。",
+    "xp.err.not_ready":
+        "尚未满足条件（见红字）。",
+    "xp.err.signed":
+        "已有签名：无法再修改，或你已签过。",
+    "xp.err.code":
+        "验证码错误或已过期。请重新发送。",
+    "xp.err.mail":
+        "验证码邮件未能发送。请稍后重试或联系管理员。",
+    "xp.err.conflict":
+        "利益冲突：你是该游戏工作室的成员。",
+    "xp.err.thresholds":
+        "无法扩大：仍有指标未达标。",
+    "xp.err.same_person":
+        "需要他人审批（不能审批自己的）。",
+    "xp.err.open_change":
+        "已有变更请求在等待。",
+    "xp.err.verified":
+        "该游戏需要通过的认证表。",
+    "xp.err.expand":
+        "需要小规模测试后的“扩大”决定。",
+    "xp.err.approved":
+        "工作室游戏需先在提交流程中通过。",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };

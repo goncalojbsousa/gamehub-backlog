@@ -3067,6 +3067,498 @@ const vi = {
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "Chuyên môn",
+    "xp.title":
+        "Chuyên môn: xác nhận và định hướng game",
+    "xp.subtitle":
+        "Tiến sĩ viết đề bài, duyệt cổng, ký phiếu xác nhận. Khi người chơi chơi thì chỉ có game.",
+    "xp.backAdmin":
+        "Quản trị",
+    "xp.role.expert":
+        "Vai trò: tiến sĩ {tier} · {field}",
+    "xp.role.admin":
+        "Vai trò: ADMIN",
+    "xp.pendingChanges":
+        "{n} yêu cầu thay đổi chờ duyệt",
+    "xp.view.brief":
+        "Đề bài game",
+    "xp.view.gates":
+        "Cổng duyệt",
+    "xp.view.verify":
+        "Phiếu xác nhận",
+    "xp.view.soft":
+        "Thử nghiệm mềm",
+    "xp.view.experts":
+        "Tiến sĩ",
+    "xp.version":
+        "bản {v}",
+    "xp.saved":
+        "Đã lưu.",
+    "xp.remove":
+        "Bỏ",
+    "xp.open":
+        "Mở",
+    "xp.you":
+        "bạn",
+    "xp.kills":
+        "Điều kiện loại ngay",
+    "xp.kill.gambling":
+        "Có yếu tố cờ bạc, đỏ đen, vòng quay hay hộp quà trả tiền",
+    "xp.kill.strangers":
+        "Chat mở với người lạ, hoặc SDK theo dõi khi chưa đồng ý",
+    "xp.kill.highEnd":
+        "Chỉ chạy trên máy mạnh hoặc máy của người làm",
+    "xp.kill.unlicensed":
+        "Dùng hình, nhạc, nhân vật không có bản quyền",
+    "xp.thresholds":
+        "Ngưỡng để mở rộng sau thử nghiệm mềm",
+    "xp.metric.crashFreePct":
+        "Không lỗi văng",
+    "xp.metric.loadSec":
+        "Tải xong (trung vị)",
+    "xp.metric.firstRoundPct":
+        "Xong lượt đầu",
+    "xp.metric.likePct":
+        "Thích",
+    "xp.metric.d1Pct":
+        "Quay lại ngày 1",
+    "xp.metric.d7Pct":
+        "Quay lại ngày 7",
+    "xp.verb.steer":
+        "Điều khiển",
+    "xp.verb.fix":
+        "Sửa",
+    "xp.verb.build":
+        "Xây",
+    "xp.verb.dodge":
+        "Né",
+    "xp.verb.match":
+        "Ghép",
+    "xp.verb.explore":
+        "Khám phá",
+    "xp.brief.new":
+        "Đề bài mới",
+    "xp.brief.titleHint":
+        "Tên game, ví dụ: Cầu Vượt Sao",
+    "xp.brief.create":
+        "Tạo đề bài",
+    "xp.brief.none":
+        "Chưa có đề bài nào.",
+    "xp.brief.pick":
+        "Chọn một đề bài bên trái.",
+    "xp.brief.status.DRAFT":
+        "nháp",
+    "xp.brief.status.LOCKED":
+        "đã chốt G0",
+    "xp.brief.status.CANCELLED":
+        "đã huỷ",
+    "xp.brief.title":
+        "Tên game",
+    "xp.brief.audience":
+        "Người chơi chính",
+    "xp.brief.minDevice":
+        "Thiết bị tối thiểu",
+    "xp.brief.verbs":
+        "Động từ chơi (chọn 1–3)",
+    "xp.brief.loop":
+        "Vòng chơi {s} giây",
+    "xp.brief.loopText":
+        "Một vòng chơi diễn ra thế nào",
+    "xp.brief.reqs":
+        "Yêu cầu có mã",
+    "xp.brief.reqKind":
+        "Nhóm yêu cầu",
+    "xp.brief.reqText":
+        "Nội dung yêu cầu",
+    "xp.brief.reqOwner":
+        "Người phụ trách",
+    "xp.brief.addReq":
+        "+ Thêm yêu cầu",
+    "xp.brief.extraKill":
+        "Điều kiện loại riêng",
+    "xp.brief.addKill":
+        "+ Thêm điều kiện riêng",
+    "xp.brief.studio":
+        "Studio được mời đọc và báo giá",
+    "xp.brief.missing":
+        "Còn thiếu: {list}",
+    "xp.brief.miss.audience":
+        "người chơi",
+    "xp.brief.miss.minDevice":
+        "thiết bị",
+    "xp.brief.miss.verbs":
+        "động từ chơi",
+    "xp.brief.miss.loopText":
+        "vòng chơi",
+    "xp.brief.miss.requirements":
+        "yêu cầu có mã",
+    "xp.brief.save":
+        "Lưu nháp",
+    "xp.brief.submit":
+        "Gửi chốt G0",
+    "xp.brief.sent":
+        "Đã gửi chốt G0, chờ ADMIN.",
+    "xp.brief.submitted":
+        "Tiến sĩ đã gửi chốt G0.",
+    "xp.brief.lock":
+        "Chốt G0",
+    "xp.brief.lockedOk":
+        "Đã chốt đề bài, bản 1.0.",
+    "xp.change.title":
+        "Yêu cầu thay đổi",
+    "xp.change.rule":
+        "Đề bài đã chốt chỉ đổi qua yêu cầu được ADMIN khác người xin duyệt; mỗi lần đổi tăng phiên bản.",
+    "xp.change.reason":
+        "Lý do thay đổi",
+    "xp.change.loop":
+        "Vòng chơi mới (bỏ trống nếu giữ nguyên)",
+    "xp.change.add":
+        "Thêm một yêu cầu (tuỳ chọn)",
+    "xp.change.retire":
+        "Bỏ {code}",
+    "xp.change.send":
+        "Gửi yêu cầu thay đổi",
+    "xp.change.sent":
+        "Đã gửi, chờ ADMIN duyệt.",
+    "xp.change.approve":
+        "Duyệt và áp",
+    "xp.change.reject":
+        "Từ chối",
+    "xp.change.approved":
+        "Đã duyệt, đề bài lên bản mới.",
+    "xp.change.rejected":
+        "Đã từ chối.",
+    "xp.gate.subject":
+        "Game",
+    "xp.gate.ordered":
+        "Game đặt hàng (G0–G4)",
+    "xp.gate.selfSent":
+        "Game studio tự nộp (G3–G4)",
+    "xp.gate.openTrack":
+        "Mở G3–G4 cho game đã duyệt",
+    "xp.gate.G0":
+        "Chốt đề bài",
+    "xp.gate.G1":
+        "Bản chơi được đầu tiên",
+    "xp.gate.G2":
+        "Chốt vòng chơi",
+    "xp.gate.G3":
+        "Sẵn sàng thử nghiệm mềm",
+    "xp.gate.G4":
+        "Ra mắt",
+    "xp.gate.G0.need":
+        "Đề bài, người chơi, vòng chơi, điều kiện loại ngay, ngưỡng mở rộng.",
+    "xp.gate.G1.need":
+        "Một vòng chơi trọn vẹn chạy trên 2 điện thoại thật. Video không tính.",
+    "xp.gate.G2.need":
+        "Đủ màn, độ khó, nội dung; qua 4 cam kết.",
+    "xp.gate.G3.need":
+        "Phiếu xác nhận đạt (1 hoặc 2 tiến sĩ ký).",
+    "xp.gate.G4.need":
+        "Đạt ngưỡng sau thử nghiệm mềm, quyết định \"Mở rộng\".",
+    "xp.gate.who":
+        "chưa ai duyệt",
+    "xp.gate.payout":
+        "Đợt thanh toán {pct}% mở khi đạt",
+    "xp.gate.paid":
+        "Đã trả {pct}%",
+    "xp.gate.passed":
+        "Đạt",
+    "xp.gate.changes":
+        "Cần sửa",
+    "xp.gate.notYet":
+        "Chưa tới",
+    "xp.gate.reviewing":
+        "Đang xét",
+    "xp.gate.evidenceFor":
+        "Bằng chứng cho {gate}",
+    "xp.gate.decide":
+        "Quyết định",
+    "xp.gate.stopTitle":
+        "Luật dừng",
+    "xp.gate.stopRule":
+        "G1 không đạt thì sửa thiết kế hoặc đổi studio, không thêm việc mới để bù.",
+    "xp.gate.approve":
+        "{gate} đạt",
+    "xp.gate.approved":
+        "Đã ghi duyệt của bạn.",
+    "xp.gate.note":
+        "Ghi chú: phải sửa gì",
+    "xp.gate.needsWork":
+        "Cần sửa",
+    "xp.gate.g0Hint":
+        "G0 đạt khi tiến sĩ F1 gửi chốt và ADMIN chốt đề bài ở thẻ \"Đề bài game\".",
+    "xp.gate.markPaid":
+        "Ghi đã trả {pct}%",
+    "xp.gate.payoutRule":
+        "Game đặt hàng trả tiền theo cổng đã đạt; Game9K chỉ ghi lại, không chuyển tiền.",
+    "xp.stop.REDESIGN":
+        "Sửa thiết kế",
+    "xp.stop.SWITCH_STUDIO":
+        "Đổi studio",
+    "xp.ev.BUILD":
+        "Bản build",
+    "xp.ev.DEVICE":
+        "Chạy trên máy thật",
+    "xp.ev.METRIC":
+        "Số đo",
+    "xp.ev.PLAYTEST":
+        "Người chơi thử có giám sát",
+    "xp.ev.DOC":
+        "Tài liệu",
+    "xp.ev.VIDEO":
+        "Video",
+    "xp.ev.SLIDE":
+        "Slide",
+    "xp.ev.st.PENDING":
+        "Chờ xem",
+    "xp.ev.st.OK":
+        "Đạt",
+    "xp.ev.st.REVIEW":
+        "Cần xem",
+    "xp.ev.reference":
+        "Chỉ để tham khảo, không tính là bằng chứng.",
+    "xp.ev.none":
+        "Chưa có bằng chứng.",
+    "xp.ev.kind":
+        "Loại bằng chứng",
+    "xp.ev.title":
+        "Tên, ví dụ: Bản build 0.4.1",
+    "xp.ev.device":
+        "Điện thoại, ví dụ: Samsung A15",
+    "xp.ev.detail":
+        "Chi tiết (tải 3,8 giây qua 4G…)",
+    "xp.ev.url":
+        "Link (https)",
+    "xp.ev.add":
+        "Thêm bằng chứng",
+    "xp.ev.status":
+        "Kết quả xem",
+    "xp.form.progress":
+        "{n}/{total} game tuyển chọn đã xác nhận",
+    "xp.form.deadline":
+        "Mục tiêu: xác nhận đủ trước 31/3/2027.",
+    "xp.form.new":
+        "Phiếu mới",
+    "xp.form.game":
+        "Mã game (slug)",
+    "xp.form.version":
+        "Số bản, ví dụ 1.4.2",
+    "xp.form.hash":
+        "Mã bản (hash)",
+    "xp.form.brief":
+        "Đề bài",
+    "xp.form.noBrief":
+        "Không có đề bài (game có sẵn)",
+    "xp.form.create":
+        "Tạo phiếu",
+    "xp.form.none":
+        "Chưa có phiếu nào.",
+    "xp.form.pick":
+        "Chọn một phiếu, hoặc tạo phiếu mới.",
+    "xp.form.risk":
+        "rủi ro cao",
+    "xp.form.signs":
+        "{n}/{of} chữ ký",
+    "xp.form.st.VERIFIED":
+        "Đã xác nhận",
+    "xp.form.st.SUPERSEDED":
+        "Bản cũ",
+    "xp.form.st.CHANGES":
+        "Cần sửa",
+    "xp.form.play":
+        "Chơi thử",
+    "xp.form.devices":
+        "Đã thử trên máy nào",
+    "xp.form.riskHigh":
+        "Game rủi ro cao (cần 2 tiến sĩ ký)",
+    "xp.form.riskHint":
+        "Nhắm trẻ dưới 13 tuổi, có nội dung người chơi tạo hay chơi cùng người khác, hoặc có mua trong game.",
+    "xp.form.commitments":
+        "4 cam kết studio",
+    "xp.form.noKill":
+        "Không dính điều kiện nào",
+    "xp.form.signers":
+        "Chữ ký",
+    "xp.form.scale":
+        "Thang trải nghiệm · {n} người chơi thử",
+    "xp.form.under":
+        "{n} mục dưới 4",
+    "xp.form.playtesters":
+        "Số người chơi thử đã xem (≥ {min})",
+    "xp.score.learn":
+        "Hiểu cách chơi không cần đọc",
+    "xp.score.impact":
+        "Thao tác làm thế giới thay đổi",
+    "xp.score.snappy":
+        "Phản hồi nhanh, không chờ",
+    "xp.score.agency":
+        "Người chơi tự quyết",
+    "xp.score.retry":
+        "Thua không nản, thử lại ngay",
+    "xp.score.midrange":
+        "Rõ, đẹp trên máy tầm trung",
+    "xp.score.age":
+        "Hợp lứa tuổi đã ghi (8+)",
+    "xp.score.noBait":
+        "Không mồi chài, không ép xem quảng cáo",
+    "xp.form.note":
+        "Ghi chú cho studio",
+    "xp.form.problem.commitments":
+        "Chưa đủ 4 cam kết đạt",
+    "xp.form.problem.kills":
+        "Dính điều kiện loại ngay",
+    "xp.form.problem.scores":
+        "Còn mục dưới 4/5 hoặc chưa chấm",
+    "xp.form.problem.playtesters":
+        "Chưa xem đủ {min} người chơi thử",
+    "xp.form.changes":
+        "Cần sửa · gửi studio",
+    "xp.form.changesSent":
+        "Đã chuyển về \"Cần sửa\".",
+    "xp.form.sign":
+        "Ký xác nhận",
+    "xp.form.resend":
+        "Gửi lại mã",
+    "xp.form.codeSent":
+        "Đã gửi mã 6 số tới email của bạn, hết hạn sau {min} phút.",
+    "xp.form.code":
+        "Mã 6 số",
+    "xp.form.confirm":
+        "Ký",
+    "xp.form.signed":
+        "Đã ký. Cảm ơn bạn.",
+    "xp.form.needs":
+        "Game này cần {n} tiến sĩ khác nhau ký.",
+    "xp.form.verifiedOn":
+        "Đã xác nhận ngày {date}",
+    "xp.form.newBuild":
+        "Bản mới, cần xác nhận lại",
+    "xp.form.superseded":
+        "Huy hiệu đã tắt cho tới khi có phiếu mới.",
+    "xp.soft.game":
+        "Game đang thử nghiệm mềm",
+    "xp.soft.none":
+        "Chưa có game nào đang thử nghiệm mềm.",
+    "xp.soft.title":
+        "{game} · thử nghiệm mềm",
+    "xp.soft.sample":
+        "{players} người chơi · {loads} lượt mở",
+    "xp.soft.few":
+        "Chưa đủ 30 người chơi: số tự động chưa được tính là kết quả.",
+    "xp.soft.metric":
+        "Chỉ số",
+    "xp.soft.result":
+        "Kết quả",
+    "xp.soft.threshold":
+        "Ngưỡng",
+    "xp.soft.manual":
+        "nhập tay từ báo cáo studio",
+    "xp.soft.pass":
+        "Đạt",
+    "xp.soft.fail":
+        "Chưa đạt",
+    "xp.soft.decision":
+        "Quyết định",
+    "xp.soft.reason":
+        "Lý do, và phải sửa gì nếu chưa đạt",
+    "xp.decision.EXPAND":
+        "Mở rộng",
+    "xp.decision.FIX_RETRY":
+        "Sửa rồi thử lại",
+    "xp.decision.STOP":
+        "Dừng",
+    "xp.soft.noExpand":
+        "\"Mở rộng\" chỉ bấm được khi mọi chỉ số đạt ngưỡng.",
+    "xp.soft.adminDecides":
+        "ADMIN quyết định; tiến sĩ xem cùng bảng này.",
+    "xp.soft.studioSees":
+        "Studio thấy cùng bảng và lý do này trong trang studio.",
+    "xp.soft.defaults":
+        "Ngưỡng quay lại mặc định",
+    "xp.soft.defaultsHint":
+        "Đề xuất 30% và 12%; chỉnh lại sau 2 tháng có dữ liệu. Đề bài đã chốt giữ ngưỡng của mình.",
+    "xp.ex.invite":
+        "Mời tiến sĩ",
+    "xp.ex.email":
+        "Email tài khoản Game9K",
+    "xp.ex.field":
+        "Lĩnh vực",
+    "xp.ex.fieldHint":
+        "Thiết kế game, Tâm lý học…",
+    "xp.ex.tier":
+        "Tầng",
+    "xp.ex.f1":
+        "F1 · viết đề bài, ký cổng",
+    "xp.ex.f2":
+        "F2 · ký phiếu xác nhận",
+    "xp.ex.note":
+        "Người được mời cần có tài khoản Game9K. Nơi công khai chỉ hiện lĩnh vực, không hiện tên hay email.",
+    "xp.ex.inviteBtn":
+        "Mời",
+    "xp.ex.list":
+        "Tiến sĩ đang hoạt động: {n}",
+    "xp.ex.none":
+        "Chưa mời ai.",
+    "xp.ex.revoke":
+        "Thu hồi",
+    "xp.ex.restore":
+        "Khôi phục",
+    "xp.ex.revoked":
+        "đã thu hồi",
+    "xp.badge.title":
+        "Tiến sĩ đã xác nhận game này",
+    "xp.badge.smooth":
+        "Chơi mượt trên điện thoại tầm trung",
+    "xp.badge.noReading":
+        "Hiểu cách chơi không cần đọc chữ",
+    "xp.badge.age":
+        "Hợp lứa tuổi đã ghi, không yếu tố cờ bạc",
+    "xp.badge.who":
+        "{who} · {date} · bản {v}",
+    "xp.badge.short":
+        "Tiến sĩ xác nhận",
+    "xp.err.unauthorized":
+        "Hãy đăng nhập.",
+    "xp.err.forbidden":
+        "Bạn không có quyền làm việc này.",
+    "xp.err.not_found":
+        "Không tìm thấy.",
+    "xp.err.invalid":
+        "Chưa làm được. Kiểm tra lại thông tin rồi thử lại.",
+    "xp.err.locked":
+        "Đề bài đã chốt: chỉ đổi qua yêu cầu thay đổi.",
+    "xp.err.order":
+        "Cổng trước chưa đạt.",
+    "xp.err.evidence":
+        "Thiếu bằng chứng được tính (video, slide không tính).",
+    "xp.err.devices":
+        "G1 cần chạy được trên 2 điện thoại thật khác nhau.",
+    "xp.err.stop_rule":
+        "Luật dừng: G1 cần sửa thì chọn sửa thiết kế hoặc đổi studio, và không thêm yêu cầu mới.",
+    "xp.err.not_ready":
+        "Chưa đủ điều kiện (xem các dòng đỏ).",
+    "xp.err.signed":
+        "Đã có chữ ký: không sửa được nữa, hoặc bạn đã ký rồi.",
+    "xp.err.code":
+        "Mã sai hoặc đã hết hạn. Gửi lại mã mới.",
+    "xp.err.mail":
+        "Chưa gửi được email chứa mã. Thử lại sau, hoặc báo ADMIN.",
+    "xp.err.conflict":
+        "Xung đột lợi ích: bạn là thành viên studio của game này.",
+    "xp.err.thresholds":
+        "Chưa thể mở rộng: còn chỉ số chưa đạt ngưỡng.",
+    "xp.err.same_person":
+        "Cần một người khác duyệt (không tự duyệt việc của mình).",
+    "xp.err.open_change":
+        "Đã có một yêu cầu thay đổi đang chờ.",
+    "xp.err.verified":
+        "Cần phiếu xác nhận đạt cho game.",
+    "xp.err.expand":
+        "Cần quyết định \"Mở rộng\" sau thử nghiệm mềm.",
+    "xp.err.approved":
+        "Game studio cần được duyệt ở luồng nộp trước.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };
