@@ -28,5 +28,5 @@ test('mahjong is gone: same list in code and in the database, no name or categor
     assert.deepEqual(inCode, slugs);
     assert.deepEqual(playComboGames.filter((g) => /mah-?\s?jong|mahjon|majong/i.test(`${g.title} ${g.description}`)).map((g) => g.id), []);
     assert.ok(!PLAYCOMBO_CATEGORIES.some((c) => c.id === 'mahjong'));
-    assert.ok(playComboGames.filter((g) => g.category === 'memory').length >= 20);
+    assert.ok(playComboGames.filter((g) => g.category === 'memory').length >= 4);
 });

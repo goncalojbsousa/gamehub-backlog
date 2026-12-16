@@ -1,0 +1,52 @@
+/**
+ * The top of the home page: one game a day on the billboard, and the ten best
+ * of the selection. Both come from `src/data/selection.json` (best first, on
+ * the publisher's real votes and engagement), so they cost no database read.
+ */
+import { PROMOTED_AGE, minAge } from '@/src/data/age-ratings';
+import { playComboGames } from '@/src/data/playcombo-games';
+import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
+import { SHELF_MIN } from './shared';
+
+export interface Lobby {
+    pick: PlayComboGame | null;
+    top: PlayComboGame[];
+    /** One rail per category the need-based shelves hardly reach. */
+    rows: Array<{ category: PlayComboCategoryId; games: PlayComboGame[] }>;
+}
+
+const TOP = 10;
+const MAX_PER_CATEGORY = 2;
+/** The billboard turns through this many of the best games before one comes back. */
+const BILLBOARD_POOL = 60;
+
+const ROWS: PlayComboCategoryId[] = ['sports', 'racing', 'adventure', 'girls'];
+const ROW_SIZE = 12;
+
+/** Only games with numbers behind them can be ranked; the hand-picked classics and our own have none. */
+const isRanked = (g: PlayComboGame) => g.url.startsWith('https://play.gamepix.com/');
+const trim = (g: PlayComboGame): PlayComboGame => ({ ...g, description: '' });
+
+export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(), ratings: Record<string, string> = {}): Lobby {
+    const ranked = playComboGames.filter((g) => isRanked(g) && !hidden.has(g.id));
+    const age = (g: PlayComboGame) => minAge(g, ratings[g.id]);
+
+    const perCategory = new Map<string, number>();
+    const top = ranked
+        .filter((g) => age(g) <= parseInt(PROMOTED_AGE, 10))
+        .filter((g) => {
+            const n = perCategory.get(g.category) ?? 0;
+            perCategory.set(g.category, n + 1);
+            return n < MAX_PER_CATEGORY;
+        })
+        .slice(0, TOP);
+
+    // The billboard is the first thing a child sees: games for everyone only.
+    const pool = ranked.filter((g) => age(g) === 0).slice(0, BILLBOARD_POOL);
+    const dayNumber = Math.floor(Date.parse(`${day}T00:00:00.000Z`) / 86_400_000);
+    // A step that shares no factor with the pool, so neighbours in the ranking are days apart.
+    const pick = pool.length ? pool[(dayNumber * 37) % pool.length] : null;
+    const shown = playComboGames.filter((g) => !hidden.has(g.id) && age(g) <= parseInt(PROMOTED_AGE, 10));
+    const rows = ROWS.map((category) => ({ category, games: shown.filter((g) => g.category === category).slice(0, ROW_SIZE).map(trim) })).filter((r) => r.games.length >= SHELF_MIN);
+    return { pick: pick && trim(pick), top: top.map(trim), rows };
+}

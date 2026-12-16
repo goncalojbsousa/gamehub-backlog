@@ -6,7 +6,8 @@ import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cardImageUrl, categoryLabel, isRemovedGame } from '@/src/data/playcombo';
-import { findAnyGame, findGame, gameCredit, playableGames } from '@/src/lib/catalog/studio';
+import { findAnyGame, findGame, gameCredit, isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
+import { isSelectedGame } from '@/src/data/playcombo-games';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
@@ -34,6 +35,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title,
         description: game.description.slice(0, 160),
         alternates: { canonical: playPath(game.id) },
+        // An older game still opens from its link, but only the selection is offered to search engines.
+        ...(isStudioSlug(game.id) || isSelectedGame(game.id) ? {} : { robots: { index: false } }),
         // A link sent in a chat shows this game, not the site.
         openGraph: {
             title: game.title,

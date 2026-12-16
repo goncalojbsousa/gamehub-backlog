@@ -1,0 +1,72 @@
+import { strict as assert } from 'node:assert';
+import { test } from 'node:test';
+import { REMOVED_CATEGORIES, cardImageUrl } from '../../src/data/playcombo';
+import { minAge } from '../../src/data/age-ratings';
+import selection from '../../src/data/selection.json';
+import { addedOrder, allPlayComboGames, getPlayComboGame, isSelectedGame, playComboGames } from '../../src/data/playcombo-games';
+import { buildLobby } from '../../src/lib/shelves/lobby';
+import { assembleShelves, catalogueLists } from '../../src/lib/shelves/home';
+import { searchArcadeGames } from '../../src/lib/searchArcade';
+
+const noSignals = { q: new Map(), rounds: new Map(), medianRoundMs: new Map() };
+
+test('the selection is small, real and shown whole', () => {
+    const known = new Set(allPlayComboGames.map((g) => g.id));
+    assert.deepEqual((selection as string[]).filter((id) => !known.has(id)), []);
+    assert.equal(new Set(selection).size, selection.length);
+    // "about 300" is what /about, /parents and /play say.
+    assert.ok(playComboGames.length >= 250 && playComboGames.length <= 350, String(playComboGames.length));
+    for (const id of selection as string[]) assert.ok(isSelectedGame(id), id);
+});
+
+test('what the selection keeps out stays out', () => {
+    for (const g of playComboGames) {
+        assert.ok(!REMOVED_CATEGORIES.has(g.category) && g.category !== 'shooter', g.title);
+        assert.ok(minAge(g) < 16, g.title);
+        assert.ok(g.description.length >= 40 || g.id.startsWith('studio-'), g.title);
+        assert.doesNotMatch(g.url, /gamemonetize/, g.title); // that publisher gives no numbers to judge by
+    }
+});
+
+test('an older game is not listed or searched, but its link still opens', () => {
+    const old = allPlayComboGames.find((g) => g.url.includes('gamemonetize') && getPlayComboGame(g.id))!;
+    assert.equal(isSelectedGame(old.id), false);
+    assert.equal(getPlayComboGame(old.id)?.url, old.url);
+    assert.equal(searchArcadeGames(old.title, 1000).some((g) => g.id === old.id), false);
+});
+
+test('a selected game without a curation row is on the shelves; one the admin hid is not', () => {
+    const row = (gameSlug: string, shelf: string) => ({ gameSlug, shelf, ageRating: 'ALL', primarySkill: 'LOGIC', secondarySkill: null, hasResultSdk: false, updatedAt: new Date(0) });
+    const [hidden, fresh] = playComboGames.filter((g) => g.category === 'puzzle').map((g) => g.id);
+    const brain = assembleShelves([row(hidden, 'HIDDEN')], noSignals, new Date(), '12+', [], true).find((s) => s.id === 'brain')!.games.map((g) => g.slug);
+    assert.ok(brain.includes(fresh));
+    assert.ok(!brain.includes(hidden));
+});
+
+test('the billboard changes every day and is for everyone; the top ten is varied', () => {
+    const days = Array.from({ length: 30 }, (_, i) => new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10));
+    const picks = days.map((d) => buildLobby(d).pick!);
+    assert.equal(new Set(picks.map((g) => g.id)).size, 30);
+    for (const g of picks) {
+        assert.equal(minAge(g), 0, g.title);
+        assert.match(cardImageUrl(g.image, 800), /\/cover\/.+w=800$/);
+    }
+    const { top } = buildLobby(days[0]);
+    assert.equal(top.length, 10);
+    const per = new Map<string, number>();
+    for (const g of top) per.set(g.category, (per.get(g.category) ?? 0) + 1);
+    assert.ok(Math.max(...per.values()) <= 2);
+    assert.ok(!buildLobby(days[0], new Set([top[0].id])).top.some((g) => g.id === top[0].id));
+});
+
+test('a game added later counts as newer', () => {
+    assert.ok(addedOrder('st-12345678') > addedOrder(allPlayComboGames.at(-1)!.id));
+});
+
+test('"new on the shelf" holds games added in the last 30 days, then empties', () => {
+    const at = (day: string) => catalogueLists('12+', new Date(`${day}T12:00:00Z`)).fresh ?? [];
+    const added = new Set(allPlayComboGames.filter((g) => g.added).map((g) => g.id));
+    assert.ok(at('2026-12-20').length >= 100);
+    assert.ok(at('2026-12-20').every((id) => added.has(id)));
+    assert.equal(at('2027-03-01').length, 0);
+});

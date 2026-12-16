@@ -113,7 +113,7 @@ export function GameScan({ url, title = '', onReport }: { url: string; title?: s
                     <ul className="mt-2 space-y-2">
                         {wrong.map((id) => (
                             <li key={id}>
-                                <span className={`mr-2 rounded-full px-2 py-0.5 text-xs font-medium ${BLOCKING.includes(id) ? 'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-50' : 'bg-amber-200 text-amber-900 dark:bg-amber-800 dark:text-amber-50'}`}>
+                                <span className={`mr-2 rounded-full px-2 py-0.5 text-xs font-medium ${BLOCKING.includes(id) ? 'bg-rose-700 text-white' : 'bg-amber-200 text-amber-900 dark:bg-amber-800 dark:text-amber-50'}`}>
                                     {BLOCKING.includes(id) ? c.must : c.should}
                                 </span>
                                 {id === 'rounds' && done.rounds === 'portal' ? c.portal : c.fix[id]}

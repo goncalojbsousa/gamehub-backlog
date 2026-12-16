@@ -27,6 +27,8 @@ export interface PlayComboGame {
     image: string;
     description: string;
     category: PlayComboCategoryId;
+    /** Day (YYYY-MM-DD) the game joined the selection; absent for the first catalogue. */
+    added?: string;
 }
 
 export type PlayComboCategoryId =
@@ -149,6 +151,10 @@ export function cardImageUrl(image: string, width = 260): string {
     if (image.startsWith('/')) return image;
     try {
         const url = new URL(image);
+        // GamePix keeps a small square icon and a wide cover per game; only tiny thumbnails want the icon.
+        if (url.hostname === 'img.gamepix.com' && width > 100) {
+            url.pathname = url.pathname.replace('/icon/', '/cover/');
+        }
         if (url.hostname === 'img.gamepix.com' || url.hostname === 'img.gamemonetize.com') {
             url.searchParams.set('w', String(width));
         }

@@ -18,10 +18,9 @@ test('catalogue fallback builds need shelves without hidden card games or 18+', 
     assert.equal(data.source, 'catalogue');
     const ids = data.shelves.map((s) => s.id);
     assert.ok(ids.includes('quick') && ids.includes('brain'));
-    // Only Game9K's own games send scores; no trial games in the fallback, so that shelf stays out.
+    // Only Game9K's own games send scores.
     const friends = data.shelves.find((s) => s.id === 'friends')!;
     assert.deepEqual(friends.games.map((g) => g.slug).sort(), ownGames.map((g) => g.id).sort());
-    assert.ok(!ids.includes('fresh'));
     const brain = data.shelves.find((s) => s.id === 'brain')!;
     assert.ok(brain.games.every((g) => ['MEMORY', 'LOGIC', 'MATH'].includes(g.skills[0])));
     assert.ok(data.shelves.every((s) => s.games.every((g) => g.age !== '18+')));

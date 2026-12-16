@@ -4,6 +4,12 @@ import HomePage from "@/src/app/home";
 import IgdbShelf from "@/src/components/home/igdb-shelf";
 import { GameSectionSkeleton } from "@/src/components/skeleton";
 import { homeShelves } from "@/src/lib/shelves/server";
+import { ageRatings, hiddenSlugs } from "@/src/lib/shelves/hidden";
+import { buildLobby } from "@/src/lib/shelves/lobby";
+import { vnDay } from "@/src/lib/player/ids";
+import { PLAYCOMBO_CATEGORIES } from "@/src/data/playcombo";
+import { playableGames } from "@/src/lib/catalog/studio";
+import { SHELF_MIN } from "@/src/lib/shelves/shared";
 
 /**
  * Prebuilt and served from the cache, rebuilt in the background every 10
@@ -15,7 +21,10 @@ export const revalidate = 600;
 
 export default async function Home() {
   // Without a known age (D3) the home leaves out 18+ games.
-  const shelves = await homeShelves(PROMOTED_AGE);
+  const [shelves, hidden, ratings, games] = await Promise.all([homeShelves(PROMOTED_AGE), hiddenSlugs(), ageRatings(), playableGames()]);
+  const lobby = buildLobby(vnDay(), new Set(hidden), ratings);
+  // A door that opens on a near-empty page is worse than no door.
+  const categories = PLAYCOMBO_CATEGORIES.map((c) => c.id).filter((id) => games.filter((g) => g.category === id).length >= SHELF_MIN);
   return (
     <HomePage
       igdbShelves={
@@ -24,6 +33,8 @@ export default async function Home() {
         </Suspense>
       }
       shelves={shelves}
+      lobby={lobby}
+      categories={categories}
     />
   );
 }

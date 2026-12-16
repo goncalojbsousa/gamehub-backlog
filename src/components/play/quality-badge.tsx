@@ -1,38 +1,47 @@
 'use client';
 
 /**
- * A2 · Q on a game card: "Q 82" once a game has 200+ sessions in 28 days,
- * "On trial" before. Tapping it opens "Why this game is on the shelf" with
+ * A2 · Q on a game card: "Q 82" once a game has 200+ sessions in 28 days;
+ * before that the share of players who liked it at the publisher, and "On
+ * trial" for a studio's new game. A game with none of these has no badge.
+ * Tapping it opens "Why this game is on the shelf" with
  * the six parts of Q. The map is fetched once per page load and shared by
  * every card.
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { FaThumbsUp } from 'react-icons/fa6';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
+import { isStudioSlug } from '@/src/lib/catalog/shared';
 import type { QualityRow } from '@/src/lib/shelves/quality';
 
-type QualityMap = Record<string, QualityRow>;
+/** [share of likes in %, number of votes] at the publisher. */
+type Votes = [number, number];
+interface QualityData {
+    games: Record<string, QualityRow>;
+    votes: Record<string, Votes>;
+}
 
-let cache: Promise<QualityMap> | null = null;
+let cache: Promise<QualityData> | null = null;
 
-function loadQuality(): Promise<QualityMap> {
+function loadQuality(): Promise<QualityData> {
     cache ??= fetch('/api/quality')
-        .then((res) => (res.ok ? res.json() : { games: {} }))
-        .then((data: { games?: QualityMap }) => data.games ?? {})
+        .then((res) => (res.ok ? res.json() : {}))
+        .then((data: Partial<QualityData>) => ({ games: data.games ?? {}, votes: data.votes ?? {} }))
         .catch(() => {
             cache = null; // try again on the next card mount
-            return {};
+            return { games: {}, votes: {} };
         });
     return cache;
 }
 
-export function useQuality(slug: string): { ready: boolean; row: QualityRow | null } {
-    const [state, setState] = useState<{ ready: boolean; row: QualityRow | null }>({ ready: false, row: null });
+function useQuality(slug: string): { ready: boolean; row: QualityRow | null; votes: Votes | null } {
+    const [state, setState] = useState<{ ready: boolean; row: QualityRow | null; votes: Votes | null }>({ ready: false, row: null, votes: null });
     useEffect(() => {
         let alive = true;
         void loadQuality().then((map) => {
-            if (alive) setState({ ready: true, row: map[slug] ?? null });
+            if (alive) setState({ ready: true, row: map.games[slug] ?? null, votes: map.votes[slug] ?? null });
         });
         return () => {
             alive = false;
@@ -52,27 +61,43 @@ const PARTS: Array<{ key: 'E' | 'D' | 'S' | 'T' | 'P' | 'M'; weight: number; mea
 ];
 
 export function QualityBadge({ slug, title }: { slug: string; title: string }) {
-    const { t } = useLanguage();
-    const { ready, row } = useQuality(slug);
+    const { t, locale } = useLanguage();
+    const { ready, row, votes } = useQuality(slug);
     const dialogRef = useRef<HTMLDialogElement>(null);
+    // The sheet is only in the page while it is open: there is a card per game.
+    const [open, setOpen] = useState(false);
+    useEffect(() => {
+        if (open) dialogRef.current?.showModal();
+    }, [open]);
 
-    if (!ready) return null;
+    if (!ready || (!row && !votes && !isStudioSlug(slug))) return null;
     const q = row?.[0] ?? null;
+    const liked = votes ? t('quality.liked', { p: votes[0], n: votes[1].toLocaleString(locale) }) : null;
 
     return (
         <>
             <button
                 type="button"
-                onClick={() => dialogRef.current?.showModal()}
-                aria-label={q != null ? t('quality.badgeLabel', { q }) : t('quality.trialLabel')}
+                onClick={() => setOpen(true)}
+                aria-label={q != null ? t('quality.badgeLabel', { q }) : liked ?? t('quality.trialLabel')}
                 className={`inline-flex min-h-6 shrink-0 items-center rounded-full border px-2 text-[11px] font-semibold tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                     q != null ? 'border-color_text bg-color_reverse text-color_main' : 'border-border_detail text-color_text_sec hover:bg-color_hover'
                 }`}
             >
-                {q != null ? `Q ${q}` : t('quality.trial')}
+                {q != null ? (
+                    `Q ${q}`
+                ) : votes ? (
+                    <>
+                        <FaThumbsUp aria-hidden="true" className="me-1 h-2.5 w-2.5" />
+                        {votes[0]}%
+                    </>
+                ) : (
+                    t('quality.trial')
+                )}
             </button>
-            <dialog
+            {open ? <dialog
                 ref={dialogRef}
+                onClose={() => setOpen(false)}
                 aria-labelledby={`q-${slug}-title`}
                 className="m-auto w-[min(92vw,26rem)] rounded-xl border border-border_detail bg-color_sec p-0 text-color_text shadow-2xl backdrop:bg-black/60"
                 onClick={(e) => {
@@ -89,6 +114,7 @@ export function QualityBadge({ slug, title }: { slug: string; title: string }) {
                         {t('quality.sheetTitle')}
                         {q != null ? <span className="ml-2 tabular-nums">· Q {q}</span> : null}
                     </h2>
+                    {liked ? <p className="mt-3 text-sm font-medium">{liked}</p> : null}
                     {row ? (
                         <>
                             <p className="mt-2 text-sm text-color_text_sec">{t('quality.sheetIntro')}</p>
@@ -122,7 +148,7 @@ export function QualityBadge({ slug, title }: { slug: string; title: string }) {
                             </ul>
                         </>
                     ) : (
-                        <p className="mt-2 text-sm text-color_text_sec">{t('quality.trialBody')}</p>
+                        <p className="mt-2 text-sm text-color_text_sec">{votes ? t('quality.likedBody') : t('quality.trialBody')}</p>
                     )}
                     <form method="dialog" className="mt-5 flex justify-end">
                         <button type="submit" className="min-h-11 rounded-lg bg-color_reverse px-4 text-sm font-semibold text-color_main hover:opacity-90">
@@ -130,7 +156,7 @@ export function QualityBadge({ slug, title }: { slug: string; title: string }) {
                         </button>
                     </form>
                 </div>
-            </dialog>
+            </dialog> : null}
         </>
     );
 }

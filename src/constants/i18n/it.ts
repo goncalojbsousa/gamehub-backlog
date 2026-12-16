@@ -1404,7 +1404,7 @@ const it: Catalogue = {
     "play.title":
         "Arcade da giocare subito",
     "play.subtitle":
-        "{count} giochi gratis, apri e gioca, senza installare. Niente azzardo né carte.",
+        "{count} giochi gratis scelti tra oltre 20.000. Apri e gioca, senza installare. Niente azzardo né carte.",
     "play.nav":
         "Gioca",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const it: Catalogue = {
         "Matematica",
     "skill.CREATIVITY":
         "Creatività",
+    "home.pick":
+        "La scelta di oggi",
+    "home.top10":
+        "Top 10 della nostra selezione",
+    "home.top10Sub":
+        "In ordine di voti dei giocatori e classifica dell'editore.",
+    "home.because":
+        "Perché hai giocato a {game}",
     "home.shelf.continue":
         "Continua a giocare",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const it: Catalogue = {
     "home.shelf.fresh":
         "Novità",
     "home.shelf.freshSub":
-        "In prova 30 giorni: il tuo gioco aiuta a decidere.",
+        "Aggiunti negli ultimi 30 giorni.",
     "home.categories":
         "Per categoria",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const it: Catalogue = {
         "Accedi per condividere il tuo anno.",
     "quality.trial":
         "In prova",
+    "quality.liked":
+        "Piace al {p}% dei giocatori, su {n} voti su GamePix.",
+    "quality.likedBody":
+        "Scelto tra oltre 20.000 giochi in base ai voti reali dei giocatori, poi ricontrollato per titolo, descrizione e copertina. Dopo 200 sessioni su Game9K in 28 giorni riceve anche il punteggio Q di Game9K.",
     "quality.badgeLabel":
         "Punteggio qualità {q}. Perché questo gioco è sullo scaffale",
     "quality.trialLabel":
@@ -2452,7 +2464,7 @@ const it: Catalogue = {
     "about.reason2Title":
         "Giochi scelti",
     "about.reason2Text":
-        "Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
+        "Solo circa 300 giochi arrivano sugli scaffali, su oltre 20.000 degli editori. Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
     "about.reason3Title":
         "Gioca e vedi i tuoi progressi",
     "about.reason3Text":

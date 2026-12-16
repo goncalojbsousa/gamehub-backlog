@@ -18,7 +18,7 @@ const FRAMES = { phone: [360, 640], wide: [640, 360], tablet: [768, 1024], full:
 type FrameId = keyof typeof FRAMES;
 const BADGE: Record<CheckState, string> = {
     pass: 'bg-emerald-200 text-emerald-900 dark:bg-emerald-800 dark:text-emerald-50',
-    fail: 'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-50',
+    fail: 'bg-rose-700 text-white',
     wait: 'bg-color_main text-color_text_sec',
 };
 

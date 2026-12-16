@@ -11,7 +11,8 @@
 
 import { minAge } from '@/src/data/age-ratings';
 import { prisma } from '@/src/lib/prisma';
-import { gameLookup } from '@/src/lib/catalog/studio';
+import { gameLookup, isStudioSlug } from '@/src/lib/catalog/studio';
+import { isSelectedGame } from '@/src/data/playcombo-games';
 import { vnDay } from '@/src/lib/player/ids';
 
 export const SKILL_ROTATION = ['LOGIC', 'MEMORY', 'REFLEX', 'LANGUAGE', 'MATH', 'CREATIVITY'] as const;
@@ -74,7 +75,7 @@ export async function pickChallengeGame(day: string): Promise<{ gameSlug: string
     const games = await gameLookup();
     const fresh = pool.filter((g) => {
         const game = games.get(g.gameSlug);
-        return game && !used.has(g.gameSlug) && minAge(game) === 0; // everyone gets the same challenge
+        return game && (isStudioSlug(g.gameSlug) || isSelectedGame(g.gameSlug)) && !used.has(g.gameSlug) && minAge(game) === 0; // everyone gets the same challenge
     });
     if (fresh.length === 0) return null;
 
