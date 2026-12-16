@@ -174,6 +174,13 @@ export function HomeShelves({
           onOpen={track("top10")}
           ranked
         />
+        <GameRail
+          id="together"
+          title={t("home.together")}
+          subtitle={t("home.togetherSub")}
+          games={lobby.together}
+          onOpen={track("together")}
+        />
         {last && because.length >= SHELF_MIN ? (
           <GameRail
             id="because"

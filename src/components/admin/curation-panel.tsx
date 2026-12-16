@@ -172,6 +172,7 @@ function CurationCard({ row, field }: { row: CurationRow; field: string }) {
                     {t(`sg.advice.${row.advice}` as TranslationKey)}
                 </p>
             )}
+            {row.outside ? <p className="mt-1 text-xs text-color_text_sec">{t('cur.outside')}</p> : null}
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <label className="flex flex-col gap-1">
                     <span className={label}>{t('cur.colShelf')}</span>

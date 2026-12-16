@@ -1803,6 +1803,10 @@ const en: Catalogue = {
         "Top 10 of our selection",
     "home.top10Sub":
         "Ranked by player votes and the publisher's own ranking.",
+    "home.together":
+        "Two players, one device",
+    "home.togetherSub":
+        "A parent and a child, or two friends. A few games need a keyboard.",
     "home.because":
         "Because you played {game}",
     "home.shelf.continue":
@@ -2499,6 +2503,8 @@ const en: Catalogue = {
         "The scoring is public, inviting friends earns no money, and we never invent user numbers.",
     "adm.tabCuration":
         "Game review",
+    "cur.outside":
+        "Outside the selection: choose “Featured” to list it",
     "cur.shelf.FEATURED":
         "Featured",
     "cur.shelf.SHELF":

@@ -4,7 +4,7 @@ import { REMOVED_CATEGORIES, cardImageUrl } from '../../src/data/playcombo';
 import { minAge } from '../../src/data/age-ratings';
 import selection from '../../src/data/selection.json';
 import { addedOrder, allPlayComboGames, getPlayComboGame, isSelectedGame, playComboGames } from '../../src/data/playcombo-games';
-import { buildLobby } from '../../src/lib/shelves/lobby';
+import { TOGETHER_IDS, buildLobby } from '../../src/lib/shelves/lobby';
 import { assembleShelves, catalogueLists } from '../../src/lib/shelves/home';
 import { searchArcadeGames } from '../../src/lib/searchArcade';
 
@@ -69,4 +69,8 @@ test('"new on the shelf" holds games added in the last 30 days, then empties', (
     assert.ok(at('2026-12-20').length >= 100);
     assert.ok(at('2026-12-20').every((id) => added.has(id)));
     assert.equal(at('2027-03-01').length, 0);
+});
+
+test('the two-player row holds only selected games', () => {
+    assert.deepEqual(buildLobby('2026-12-16').together.map((g) => g.id), TOGETHER_IDS);
 });

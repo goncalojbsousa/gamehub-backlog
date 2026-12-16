@@ -1803,6 +1803,10 @@ const fr: Catalogue = {
         "Top 10 de notre sélection",
     "home.top10Sub":
         "Classés selon les votes des joueurs et le classement de l'éditeur.",
+    "home.together":
+        "À deux sur un appareil",
+    "home.togetherSub":
+        "Un parent et un enfant, ou deux amis. Quelques jeux demandent un clavier.",
     "home.because":
         "Parce que vous avez joué à {game}",
     "home.shelf.continue":
@@ -2499,6 +2503,8 @@ const fr: Catalogue = {
         "La notation est publique, inviter des amis ne rapporte pas d'argent, et nous n'inventons aucun chiffre.",
     "adm.tabCuration":
         "Revue des jeux",
+    "cur.outside":
+        "Hors sélection : choisissez « À la une » pour l'afficher",
     "cur.shelf.FEATURED":
         "À la une",
     "cur.shelf.SHELF":
