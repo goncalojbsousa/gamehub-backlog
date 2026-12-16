@@ -3062,6 +3062,216 @@ const ko: Catalogue = {
     "planet.hint":
         "드래그해서 돌리고, 두 손가락이나 스크롤로 확대하세요",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "각 그룹은 9K 우주의 행성이에요. 함께 플레이해서 행성을 키워요.",
+    "s1.yourGroups":
+        "내 그룹 · {n}/{max}",
+    "s1.level":
+        "레벨 {n}",
+    "s1.signLine":
+        "{zodiac}자리 · {element} · {season}",
+    "s1.coordsAria":
+        "좌표 X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "이번 주 공동 목표",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "이번 주 목표 달성",
+    "s1.newCoords":
+        "새 그룹은 무작위 좌표를 받아요.",
+    "s1.goalTitle":
+        "주간 목표",
+    "s1.goalLeft":
+        "{days}일 남음 · 달성하면 레벨 {level}",
+    "s1.goalDone":
+        "달성! 행성이 이번 주 레벨 {level}이 됐어요.",
+    "s1.goalRule":
+        "250 XP × 지난주 플레이한 사람 수 (최소 500). 한 사람당 하루 최대 60 XP.",
+    "s1.givenTitle":
+        "이번 주 기여한 사람",
+    "s1.playCta":
+        "게임하고 XP 보태기",
+    "s1.streakTitle":
+        "그룹 연속 기록",
+    "s1.streakDays":
+        "{n}일",
+    "s1.streakToday":
+        "오늘: {played}/{need}명 필요",
+    "s1.streakKept":
+        "오늘 연속 기록 유지 ✓",
+    "s1.streakRule":
+        "지난주 플레이한 사람의 절반이 하면 연속 기록이 이어져요. 매주 하루는 자동 휴식.",
+    "s1.restUsed":
+        "이번 주 휴식일은 사용했어요.",
+    "s1.restFree":
+        "이번 주 휴식일이 1일 남았어요.",
+    "s1.playedToday":
+        "오늘 플레이함",
+    "s1.dailyTitle":
+        "내 그룹의 연속 기록",
+    "s1.decorTitle":
+        "장식",
+    "s1.decorSparkling":
+        "반짝이는 {name}",
+    "s1.decorNone":
+        "첫 주간 목표를 달성하면 행성에 첫 장식이 생겨요.",
+    "s1.decor.banyan":
+        "반얀나무",
+    "s1.decor.stilt_house":
+        "수상 가옥",
+    "s1.decor.moon":
+        "달",
+    "s1.decor.lantern":
+        "등불",
+    "s1.decor.rainbow":
+        "무지개",
+    "s1.decor.wind_chime":
+        "풍경",
+    "s1.decor.fountain":
+        "분수",
+    "s1.decor.bridge":
+        "다리",
+    "s1.decor.flower_garden":
+        "꽃밭",
+    "s1.deputy":
+        "부그룹장",
+    "s1.born":
+        "행성 {name}이(가) ({x}, {y}, {z})에서 태어났어요!",
+    "s1.bornInvite":
+        "친구 초대",
+    "s1.move":
+        "좌표 바꾸기",
+    "s1.moveHint":
+        "{time}까지 한 번 바꿀 수 있어요. 새 좌표도 무작위예요.",
+    "s1.moveAsk":
+        "다른 무작위 좌표로 옮길까요? 한 번만 할 수 있어요.",
+    "s1.lvTitle":
+        "행성이 레벨 {level}이 됐어요!",
+    "s1.lvCredit":
+        "{n}명이 {days}일 동안 함께 {xp} XP를 모았어요",
+    "s1.lvRewards":
+        "그룹 모두의 보상",
+    "s1.lvDecor":
+        "새 장식: {name}",
+    "s1.lvStory":
+        "그룹의 새 이야기 챕터가 열렸어요",
+    "s1.lvBadge":
+        "그룹 배지: {group} · 레벨 {level}",
+    "s1.lvShare":
+        "공유",
+    "s1.lvShareText":
+        "행성 {group}이(가) Game9K에서 레벨 {level}이 됐어요! 그룹에 들어와 같이 놀아요.",
+    "s1.setTitle":
+        "행성 설정",
+    "s1.setWho":
+        "그룹장과 부그룹장이 바꿀 수 있어요. 모든 변경은 그룹 모두가 보는 기록에 남아요.",
+    "s1.setTheme":
+        "행성 모습",
+    "s1.setThemeLocked":
+        "{open}/{all}개 장면 열림. 레벨을 올리면 더 열려요.",
+    "s1.setGreeting":
+        "인사말",
+    "s1.setGreetingHint":
+        "방문자에게 보여요. 최대 120자, 링크 불가.",
+    "s1.setMap":
+        "9K 지도에 표시",
+    "s1.setMapHint":
+        "기본은 꺼짐. 다른 사람은 행성 이름, 레벨, 좌표, 인사말만 보고 누구의 이름이나 이메일도 못 봐요.",
+    "s1.setDeputies":
+        "부그룹장 (최대 2명)",
+    "s1.makeDeputy":
+        "부그룹장으로",
+    "s1.removeDeputy":
+        "부그룹장 해제",
+    "s1.saved":
+        "저장됨",
+    "s1.retry":
+        "다시 시도",
+    "s1.logTitle":
+        "행성 기록",
+    "s1.logEmpty":
+        "아직 변경이 없어요.",
+    "s1.log.BORN":
+        "행성이 ({detail})에서 탄생",
+    "s1.log.MOVED":
+        "좌표 변경: {detail}",
+    "s1.log.THEME":
+        "모습 변경: {detail}",
+    "s1.log.GREETING":
+        "인사말 변경: “{detail}”",
+    "s1.log.MAP_ON":
+        "지도 표시 켬",
+    "s1.log.MAP_OFF":
+        "지도 표시 끔",
+    "s1.log.DEPUTY_ADD":
+        "{detail}을(를) 부그룹장으로",
+    "s1.log.DEPUTY_REMOVE":
+        "부그룹장 해제: {detail}",
+    "s1.log.LEVEL_UP":
+        "행성이 레벨 {detail}이 됨",
+    "s1.log.NAME":
+        "그룹 이름 변경: {detail}",
+    "s1.err.forbidden":
+        "그룹장이나 부그룹장만 할 수 있어요.",
+    "s1.err.themeLocked":
+        "이 장면은 아직 열리지 않았어요.",
+    "s1.err.deputiesFull":
+        "부그룹장이 이미 2명이에요.",
+    "s1.err.moveClosed":
+        "더 바꿀 수 없어요 (처음 24시간 안에 한 번만).",
+    "s1.err.busy":
+        "빈자리를 못 찾았어요. 몇 분 뒤 다시 해 보세요.",
+    "s1.giveTitle":
+        "{group}에 보태기",
+    "s1.giveLeft":
+        "{xp} XP만 더 모으면 행성이 레벨 {level}",
+    "s1.giveDone":
+        "행성 {group}이(가) 이번 주 레벨업했어요 🎉",
+    "s1.giveCap":
+        "오늘은 그룹에 60 XP를 다 보탰어요. 내일 또 해요.",
+    "s1.z.ty":
+        "쥐",
+    "s1.z.suu":
+        "소",
+    "s1.z.dan":
+        "호랑이",
+    "s1.z.mao":
+        "고양이",
+    "s1.z.thin":
+        "용",
+    "s1.z.ty_ran":
+        "뱀",
+    "s1.z.ngo":
+        "말",
+    "s1.z.mui":
+        "염소",
+    "s1.z.than":
+        "원숭이",
+    "s1.z.dau":
+        "닭",
+    "s1.z.tuat":
+        "개",
+    "s1.z.hoi":
+        "돼지",
+    "s1.e.thuy":
+        "수(물)",
+    "s1.e.moc":
+        "목(나무)",
+    "s1.e.hoa":
+        "화(불)",
+    "s1.e.tho":
+        "토(흙)",
+    "s1.e.kim":
+        "금(쇠)",
+    "s1.s.summer":
+        "여름",
+    "s1.s.spring":
+        "봄",
+    "s1.s.autumn":
+        "가을",
+    "s1.s.winter":
+        "겨울",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":

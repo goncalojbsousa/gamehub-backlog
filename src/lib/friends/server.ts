@@ -26,6 +26,9 @@ import {
 } from './rules';
 
 const asKind = (kind: string): GroupKind => (kind === 'FAMILY' ? 'FAMILY' : 'FRIENDS');
+/** S1: a group has an owner, up to two deputies (planet settings) and members. */
+export type GroupRole = 'OWNER' | 'DEPUTY' | 'MEMBER';
+const asRole = (role: string): GroupRole => (role === 'OWNER' ? 'OWNER' : role === 'DEPUTY' ? 'DEPUTY' : 'MEMBER');
 
 export class FriendsError extends Error {
     constructor(public code: string, public status: number) {
@@ -48,7 +51,7 @@ export interface GroupSummary {
     id: string;
     name: string;
     kind: GroupKind;
-    role: 'OWNER' | 'MEMBER';
+    role: GroupRole;
     nickname: string;
     sharePaused: boolean;
     members: number;
@@ -69,7 +72,7 @@ export async function listGroups(playerId: string): Promise<GroupSummary[]> {
         id: r.group.id,
         name: r.group.name,
         kind: asKind(r.group.kind),
-        role: r.role === 'OWNER' ? 'OWNER' : 'MEMBER',
+        role: asRole(r.role),
         nickname: r.nickname,
         sharePaused: r.sharePaused,
         members: r.group._count.members,
@@ -218,14 +221,17 @@ export async function joinByCode(code: string, playerId: string, nickname: strin
     });
 }
 
-/** Leave; an owner hands over to the earliest member; the last one out deletes the group. */
+/** Leave; an owner hands over to the earliest deputy, else the earliest member; the last one out deletes the group. */
 export async function leaveGroup(groupId: string, playerId: string): Promise<{ deleted: boolean; newOwner: string | null }> {
     return prisma.$transaction(async (tx) => {
         if (!(await lockGroup(tx, groupId))) throw new FriendsError('friends.not_member', 404);
         const me = await membership(tx, groupId, playerId);
         if (!me) throw new FriendsError('friends.not_member', 404);
         await tx.friendGroupMember.delete({ where: { groupId_playerId: { groupId, playerId } } });
-        const next = await tx.friendGroupMember.findFirst({ where: { groupId }, orderBy: [{ joinedAt: 'asc' }, { playerId: 'asc' }] });
+        const order = [{ joinedAt: 'asc' as const }, { playerId: 'asc' as const }];
+        const next =
+            (me.role === 'OWNER' ? await tx.friendGroupMember.findFirst({ where: { groupId, role: 'DEPUTY' }, orderBy: order }) : null) ??
+            (await tx.friendGroupMember.findFirst({ where: { groupId }, orderBy: order }));
         if (!next) {
             await tx.friendGroup.delete({ where: { id: groupId } });
             return { deleted: true, newOwner: null };
@@ -254,7 +260,11 @@ export async function updateMembership(groupId: string, playerId: string, patch:
         if (me.role !== 'OWNER') throw new FriendsError('friends.forbidden', 403);
         const name = cleanText(patch.name, NAME_MAX);
         if (!name) throw new FriendsError('friends.name_required', 400);
-        await prisma.friendGroup.update({ where: { id: groupId }, data: { name } });
+        await prisma.$transaction([
+            prisma.friendGroup.update({ where: { id: groupId }, data: { name } }),
+            // S1: the group's name is its planet's name; the change goes in the planet log.
+            prisma.groupPlanetLog.create({ data: { groupId, playerId, nickname: data.nickname ?? me.nickname, action: 'NAME', detail: name } }),
+        ]);
     }
 }
 
@@ -263,15 +273,20 @@ export interface BoardRow {
     /** Sign-in email, in family groups only (friend groups never show it); null for a guest. */
     email: string | null;
     me: boolean;
-    role: 'OWNER' | 'MEMBER';
+    role: GroupRole;
     paused: boolean;
     weekXp: number | null;
+    /** S1: XP given to the planet this week (60 a day cap); null when hidden or not asked for. */
+    given: number | null;
     streak: number | null;
     pinned: { gameSlug: string; title: string; score: number } | null;
 }
 
-/** Weekly board (XP since Monday 00:00 VN). Paused members show only their nickname. */
-export async function groupBoard(groupId: string, playerId: string): Promise<{ id: string; name: string; kind: GroupKind; weekStart: string; rows: BoardRow[] }> {
+/**
+ * Weekly board (XP since Monday 00:00 VN). Paused members show only their nickname.
+ * `givenBy` (S1): XP each member gave the planet this week; the board then sorts by it.
+ */
+export async function groupBoard(groupId: string, playerId: string, givenBy?: Map<string, number>): Promise<{ id: string; name: string; kind: GroupKind; weekStart: string; rows: BoardRow[] }> {
     const group = await prisma.friendGroup.findUnique({
         where: { id: groupId },
         select: {
@@ -306,13 +321,14 @@ export async function groupBoard(groupId: string, playerId: string): Promise<{ i
             nickname: m.nickname,
             email: group.kind === 'FAMILY' ? (m.player.user?.email ?? null) : null,
             me: m.playerId === playerId,
-            role: m.role === 'OWNER' ? 'OWNER' : 'MEMBER',
+            role: asRole(m.role),
             paused: m.sharePaused,
+            given: givenBy && visible && !m.sharePaused ? (givenBy.get(m.playerId) ?? 0) : null,
             weekXp: visible ? (xpBy.get(m.playerId) ?? 0) : null,
             streak: visible ? (streakBy.get(m.playerId) ?? 0) : null,
             pinned: pin ? { gameSlug: pin.gameSlug, title: games.getAny(pin.gameSlug)?.title ?? pin.gameSlug, score: Number(pin.bestScore) } : null,
         };
     });
-    rows.sort((a, b) => (b.weekXp ?? -1) - (a.weekXp ?? -1) || a.nickname.localeCompare(b.nickname, 'vi', { numeric: true }));
+    rows.sort((a, b) => (givenBy ? (b.given ?? -1) - (a.given ?? -1) : 0) || (b.weekXp ?? -1) - (a.weekXp ?? -1) || a.nickname.localeCompare(b.nickname, 'vi', { numeric: true }));
     return { id: group.id, name: group.name, kind: asKind(group.kind), weekStart: since.toISOString(), rows };
 }

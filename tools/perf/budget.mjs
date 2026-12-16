@@ -33,6 +33,8 @@ const BUDGETS = {
     // S3 storyline: text chapters, no planet scene.
     '/friends/[id]/story/page': 230,
     '/friends/[id]/story/[chapter]/page': 230,
+    // S1: the group list shows each planet's picture, level, place and weekly goal.
+    '/friends/page': 230,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

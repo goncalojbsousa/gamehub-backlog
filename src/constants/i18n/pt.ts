@@ -3062,6 +3062,216 @@ const pt: Catalogue = {
     "planet.hint":
         "Arraste para girar; faça pinça ou role para ampliar",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "Cada grupo é um planeta no universo 9K. Joguem juntos para ele crescer.",
+    "s1.yourGroups":
+        "Seus grupos · {n}/{max}",
+    "s1.level":
+        "Nível {n}",
+    "s1.signLine":
+        "Signo {zodiac} · {element} · {season}",
+    "s1.coordsAria":
+        "Coordenadas X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "Meta semanal em conjunto",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "Meta semanal alcançada",
+    "s1.newCoords":
+        "Um grupo novo recebe coordenadas aleatórias.",
+    "s1.goalTitle":
+        "Meta da semana",
+    "s1.goalLeft":
+        "Faltam {days} dias · ao alcançar, nível {level}",
+    "s1.goalDone":
+        "Conseguiram! O planeta chegou ao nível {level} esta semana.",
+    "s1.goalRule":
+        "250 XP × jogadores da semana passada (mínimo 500). Cada pessoa dá até 60 XP por dia.",
+    "s1.givenTitle":
+        "Quem contribuiu esta semana",
+    "s1.playCta":
+        "Jogue e contribua com XP",
+    "s1.streakTitle":
+        "Sequência do grupo",
+    "s1.streakDays":
+        "{n} dias",
+    "s1.streakToday":
+        "Hoje: {played}/{need} pessoas necessárias",
+    "s1.streakKept":
+        "Hoje a sequência continua ✓",
+    "s1.streakRule":
+        "Metade dos jogadores da semana passada mantém a sequência. Um dia de folga automático por semana.",
+    "s1.restUsed":
+        "A folga desta semana já foi usada.",
+    "s1.restFree":
+        "Esta semana ainda tem uma folga.",
+    "s1.playedToday":
+        "Jogou hoje",
+    "s1.dailyTitle":
+        "Sequências dos seus grupos",
+    "s1.decorTitle":
+        "Decorações",
+    "s1.decorSparkling":
+        "{name} cintilante",
+    "s1.decorNone":
+        "Alcancem a primeira meta semanal para a primeira decoração do planeta.",
+    "s1.decor.banyan":
+        "Figueira-de-bengala",
+    "s1.decor.stilt_house":
+        "Casa sobre palafitas",
+    "s1.decor.moon":
+        "Lua",
+    "s1.decor.lantern":
+        "Lanterna",
+    "s1.decor.rainbow":
+        "Arco-íris",
+    "s1.decor.wind_chime":
+        "Sino dos ventos",
+    "s1.decor.fountain":
+        "Fonte",
+    "s1.decor.bridge":
+        "Ponte",
+    "s1.decor.flower_garden":
+        "Jardim de flores",
+    "s1.deputy":
+        "vice",
+    "s1.born":
+        "O planeta {name} acabou de nascer em ({x}, {y}, {z})!",
+    "s1.bornInvite":
+        "Convidar",
+    "s1.move":
+        "Trocar coordenadas",
+    "s1.moveHint":
+        "Uma troca permitida, até {time}. O novo lugar também é aleatório.",
+    "s1.moveAsk":
+        "Ir para outro lugar aleatório? Só dá para fazer uma vez.",
+    "s1.lvTitle":
+        "O planeta chegou ao nível {level}!",
+    "s1.lvCredit":
+        "{n} pessoas deram juntas {xp} XP em {days} dias",
+    "s1.lvRewards":
+        "Recompensas para o grupo todo",
+    "s1.lvDecor":
+        "Nova decoração: {name}",
+    "s1.lvStory":
+        "Um novo capítulo da história do grupo foi aberto",
+    "s1.lvBadge":
+        "Emblema do grupo: {group} · Nível {level}",
+    "s1.lvShare":
+        "Compartilhar",
+    "s1.lvShareText":
+        "O planeta {group} chegou ao nível {level} no Game9K! Entre no grupo e jogue com a gente.",
+    "s1.setTitle":
+        "Configurações do planeta",
+    "s1.setWho":
+        "O dono e os vices podem editar. Cada mudança fica no registro que o grupo todo vê.",
+    "s1.setTheme":
+        "Visual do planeta",
+    "s1.setThemeLocked":
+        "{open}/{all} cenários abertos. Subam de nível para abrir mais.",
+    "s1.setGreeting":
+        "Saudação",
+    "s1.setGreetingHint":
+        "Aparece para visitantes. Até 120 caracteres, sem links.",
+    "s1.setMap":
+        "Mostrar no mapa 9K",
+    "s1.setMapHint":
+        "Desligado por padrão. Os outros só veem nome do planeta, nível, coordenadas e saudação; nunca nomes ou e-mails.",
+    "s1.setDeputies":
+        "Vices (até 2)",
+    "s1.makeDeputy":
+        "Tornar vice",
+    "s1.removeDeputy":
+        "Remover vice",
+    "s1.saved":
+        "Salvo",
+    "s1.retry":
+        "Tentar de novo",
+    "s1.logTitle":
+        "Registro do planeta",
+    "s1.logEmpty":
+        "Nenhuma mudança ainda.",
+    "s1.log.BORN":
+        "planeta nasceu em ({detail})",
+    "s1.log.MOVED":
+        "trocou as coordenadas: {detail}",
+    "s1.log.THEME":
+        "trocou o visual: {detail}",
+    "s1.log.GREETING":
+        "trocou a saudação: “{detail}”",
+    "s1.log.MAP_ON":
+        "ativou mostrar no mapa",
+    "s1.log.MAP_OFF":
+        "desativou mostrar no mapa",
+    "s1.log.DEPUTY_ADD":
+        "tornou {detail} vice",
+    "s1.log.DEPUTY_REMOVE":
+        "removeu vice: {detail}",
+    "s1.log.LEVEL_UP":
+        "o planeta chegou ao nível {detail}",
+    "s1.log.NAME":
+        "renomeou o grupo: {detail}",
+    "s1.err.forbidden":
+        "Só o dono ou um vice pode fazer isso.",
+    "s1.err.themeLocked":
+        "Este cenário ainda não foi desbloqueado.",
+    "s1.err.deputiesFull":
+        "O grupo já tem 2 vices.",
+    "s1.err.moveClosed":
+        "Não dá mais para trocar (só uma vez nas primeiras 24 horas).",
+    "s1.err.busy":
+        "Ainda não há lugar livre, tente de novo em alguns minutos.",
+    "s1.giveTitle":
+        "Contribuindo para {group}",
+    "s1.giveLeft":
+        "Mais {xp} XP e o planeta chega ao nível {level}",
+    "s1.giveDone":
+        "O planeta {group} subiu de nível esta semana 🎉",
+    "s1.giveCap":
+        "Você já deu seus 60 XP ao grupo hoje. Amanhã tem mais.",
+    "s1.z.ty":
+        "Rato",
+    "s1.z.suu":
+        "Búfalo",
+    "s1.z.dan":
+        "Tigre",
+    "s1.z.mao":
+        "Gato",
+    "s1.z.thin":
+        "Dragão",
+    "s1.z.ty_ran":
+        "Serpente",
+    "s1.z.ngo":
+        "Cavalo",
+    "s1.z.mui":
+        "Cabra",
+    "s1.z.than":
+        "Macaco",
+    "s1.z.dau":
+        "Galo",
+    "s1.z.tuat":
+        "Cão",
+    "s1.z.hoi":
+        "Porco",
+    "s1.e.thuy":
+        "Água",
+    "s1.e.moc":
+        "Madeira",
+    "s1.e.hoa":
+        "Fogo",
+    "s1.e.tho":
+        "Terra",
+    "s1.e.kim":
+        "Metal",
+    "s1.s.summer":
+        "Verão",
+    "s1.s.spring":
+        "Primavera",
+    "s1.s.autumn":
+        "Outono",
+    "s1.s.winter":
+        "Inverno",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":

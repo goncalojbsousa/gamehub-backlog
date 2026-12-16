@@ -3064,6 +3064,216 @@ const vi = {
     "planet.hint":
         "Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng to",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "Mỗi nhóm là một hành tinh trong vũ trụ 9K. Cùng chơi để hành tinh lớn lên.",
+    "s1.yourGroups":
+        "Nhóm của bạn · {n}/{max}",
+    "s1.level":
+        "Cấp {n}",
+    "s1.signLine":
+        "Cung {zodiac} · Hành {element} · Mùa {season}",
+    "s1.coordsAria":
+        "Toạ độ X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "Mục tiêu chung tuần",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "Đã đạt mục tiêu tuần",
+    "s1.newCoords":
+        "Nhóm mới được cấp toạ độ ngẫu nhiên.",
+    "s1.goalTitle":
+        "Mục tiêu tuần",
+    "s1.goalLeft":
+        "Còn {days} ngày · đạt thì lên cấp {level}",
+    "s1.goalDone":
+        "Đã đạt! Hành tinh lên cấp {level} tuần này.",
+    "s1.goalRule":
+        "250 XP × số người đã chơi tuần trước (ít nhất 500). Mỗi người góp tối đa 60 XP/ngày.",
+    "s1.givenTitle":
+        "Ai đã góp tuần này",
+    "s1.playCta":
+        "Chơi game góp XP",
+    "s1.streakTitle":
+        "Chuỗi nhóm",
+    "s1.streakDays":
+        "{n} ngày",
+    "s1.streakToday":
+        "Hôm nay: {played}/{need} người cần",
+    "s1.streakKept":
+        "Hôm nay đã giữ chuỗi ✓",
+    "s1.streakRule":
+        "Đủ một nửa số người đã chơi tuần trước là giữ chuỗi. Mỗi tuần có 1 ngày nghỉ tự động.",
+    "s1.restUsed":
+        "Tuần này đã dùng ngày nghỉ.",
+    "s1.restFree":
+        "Tuần này còn 1 ngày nghỉ.",
+    "s1.playedToday":
+        "Đã chơi hôm nay",
+    "s1.dailyTitle":
+        "Chuỗi của nhóm",
+    "s1.decorTitle":
+        "Vật trang trí",
+    "s1.decorSparkling":
+        "{name} lấp lánh",
+    "s1.decorNone":
+        "Đạt mục tiêu tuần đầu tiên để hành tinh có vật trang trí đầu tiên.",
+    "s1.decor.banyan":
+        "Cây đa",
+    "s1.decor.stilt_house":
+        "Nhà sàn",
+    "s1.decor.moon":
+        "Mặt trăng",
+    "s1.decor.lantern":
+        "Đèn lồng",
+    "s1.decor.rainbow":
+        "Cầu vồng",
+    "s1.decor.wind_chime":
+        "Chuông gió",
+    "s1.decor.fountain":
+        "Đài phun nước",
+    "s1.decor.bridge":
+        "Cây cầu",
+    "s1.decor.flower_garden":
+        "Vườn hoa",
+    "s1.deputy":
+        "phó nhóm",
+    "s1.born":
+        "Hành tinh {name} vừa ra đời tại ({x}, {y}, {z})!",
+    "s1.bornInvite":
+        "Mời bạn",
+    "s1.move":
+        "Đổi toạ độ",
+    "s1.moveHint":
+        "Được đổi 1 lần, tới {time}. Toạ độ mới cũng ngẫu nhiên.",
+    "s1.moveAsk":
+        "Đổi sang một toạ độ ngẫu nhiên khác? Chỉ đổi được 1 lần.",
+    "s1.lvTitle":
+        "Hành tinh lên cấp {level}!",
+    "s1.lvCredit":
+        "{n} người cùng góp {xp} XP trong {days} ngày",
+    "s1.lvRewards":
+        "Phần thưởng của cả nhóm",
+    "s1.lvDecor":
+        "Vật trang trí mới: {name}",
+    "s1.lvStory":
+        "Chương truyện mới của nhóm đã mở",
+    "s1.lvBadge":
+        "Huy hiệu nhóm: {group} · Cấp {level}",
+    "s1.lvShare":
+        "Chia sẻ",
+    "s1.lvShareText":
+        "Hành tinh {group} vừa lên cấp {level} trên Game9K! Vào nhóm chơi cùng nhé.",
+    "s1.setTitle":
+        "Cài đặt hành tinh",
+    "s1.setWho":
+        "Chủ nhóm và phó nhóm sửa được. Mọi thay đổi được ghi vào nhật ký cả nhóm xem.",
+    "s1.setTheme":
+        "Giao diện hành tinh",
+    "s1.setThemeLocked":
+        "Đã mở {open}/{all} cảnh. Lên cấp để mở thêm.",
+    "s1.setGreeting":
+        "Lời chào",
+    "s1.setGreetingHint":
+        "Hiện khi người khác ghé thăm. Tối đa 120 ký tự, không gắn link.",
+    "s1.setMap":
+        "Hiện trên bản đồ 9K",
+    "s1.setMapHint":
+        "Mặc định tắt. Người ngoài chỉ thấy tên hành tinh, cấp, toạ độ và lời chào; không thấy tên hay email ai.",
+    "s1.setDeputies":
+        "Phó nhóm (tối đa 2)",
+    "s1.makeDeputy":
+        "Cử làm phó nhóm",
+    "s1.removeDeputy":
+        "Bỏ phó nhóm",
+    "s1.saved":
+        "Đã lưu",
+    "s1.retry":
+        "Thử lại",
+    "s1.logTitle":
+        "Nhật ký hành tinh",
+    "s1.logEmpty":
+        "Chưa có thay đổi nào.",
+    "s1.log.BORN":
+        "hành tinh ra đời tại ({detail})",
+    "s1.log.MOVED":
+        "đổi toạ độ: {detail}",
+    "s1.log.THEME":
+        "đổi giao diện: {detail}",
+    "s1.log.GREETING":
+        "đổi lời chào: “{detail}”",
+    "s1.log.MAP_ON":
+        "bật hiện trên bản đồ",
+    "s1.log.MAP_OFF":
+        "tắt hiện trên bản đồ",
+    "s1.log.DEPUTY_ADD":
+        "cử {detail} làm phó nhóm",
+    "s1.log.DEPUTY_REMOVE":
+        "bỏ phó nhóm: {detail}",
+    "s1.log.LEVEL_UP":
+        "hành tinh lên cấp {detail}",
+    "s1.log.NAME":
+        "đổi tên nhóm: {detail}",
+    "s1.err.forbidden":
+        "Chỉ chủ nhóm hoặc phó nhóm làm được việc này.",
+    "s1.err.themeLocked":
+        "Cảnh này chưa mở khoá.",
+    "s1.err.deputiesFull":
+        "Nhóm đã có 2 phó nhóm.",
+    "s1.err.moveClosed":
+        "Hết lượt đổi toạ độ (chỉ 1 lần trong 24 giờ đầu).",
+    "s1.err.busy":
+        "Chưa tìm được chỗ trống, thử lại sau ít phút.",
+    "s1.giveTitle":
+        "Góp cho {group}",
+    "s1.giveLeft":
+        "Còn {xp} XP nữa là hành tinh lên cấp {level}",
+    "s1.giveDone":
+        "Hành tinh {group} đã lên cấp tuần này 🎉",
+    "s1.giveCap":
+        "Hôm nay bạn đã góp đủ 60 XP cho nhóm. Mai góp tiếp nhé.",
+    "s1.z.ty":
+        "Tý",
+    "s1.z.suu":
+        "Sửu",
+    "s1.z.dan":
+        "Dần",
+    "s1.z.mao":
+        "Mão",
+    "s1.z.thin":
+        "Thìn",
+    "s1.z.ty_ran":
+        "Tỵ",
+    "s1.z.ngo":
+        "Ngọ",
+    "s1.z.mui":
+        "Mùi",
+    "s1.z.than":
+        "Thân",
+    "s1.z.dau":
+        "Dậu",
+    "s1.z.tuat":
+        "Tuất",
+    "s1.z.hoi":
+        "Hợi",
+    "s1.e.thuy":
+        "Thủy",
+    "s1.e.moc":
+        "Mộc",
+    "s1.e.hoa":
+        "Hỏa",
+    "s1.e.tho":
+        "Thổ",
+    "s1.e.kim":
+        "Kim",
+    "s1.s.summer":
+        "Hạ",
+    "s1.s.spring":
+        "Xuân",
+    "s1.s.autumn":
+        "Thu",
+    "s1.s.winter":
+        "Đông",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
