@@ -18,6 +18,33 @@ export const OWN_GAME_SLUGS = [
     ['g9k-cham-nhanh', 'g9k-quick-tap'],
 ];
 
+/**
+ * `/games?category=…&sort=…&page=…` and `/games?shelf=…` are served from the
+ * cached route `/games/v/<list>/<sort>/<page>` (ISR, like `/play/[id]`); the
+ * address bar keeps the query. Values outside these patterns match nothing:
+ * a bad page or sort opens page 1 or the default order, a bad list is a 404.
+ */
+const GAMES_VALUE = {
+    list: '(?<list>[a-z0-9-]{1,40})',
+    sort: '(?<sort>[a-z]{1,12})',
+    page: '(?<page>[0-9]{1,3})',
+};
+export const GAMES_REWRITES = ['shelf', 'category', null].flatMap((kind) =>
+    [true, false].flatMap((sort) =>
+        [true, false].map((page) => ({
+            source: '/games',
+            has: [
+                ...(kind ? [{ type: 'query', key: kind, value: GAMES_VALUE.list }] : []),
+                ...(sort ? [{ type: 'query', key: 'sort', value: GAMES_VALUE.sort }] : []),
+                ...(page ? [{ type: 'query', key: 'page', value: GAMES_VALUE.page }] : []),
+            ],
+            // A shelf wins over a category; no list at all opens the first category.
+            missing: kind === 'shelf' ? [] : kind === 'category' ? [{ type: 'query', key: 'shelf' }] : [{ type: 'query', key: 'shelf' }, { type: 'query', key: 'category' }],
+            destination: `/games/v/${kind ? `${kind}.:list` : 'category'}/${sort ? ':sort' : 'q'}/${page ? ':page' : '1'}`,
+        })),
+    ),
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
@@ -62,7 +89,7 @@ const nextConfig = {
         ];
     },
     async rewrites() {
-        return OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${slug}`, destination: `/play/${id}` }));
+        return [...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${slug}`, destination: `/play/${id}` })), ...GAMES_REWRITES];
     },
 };
 

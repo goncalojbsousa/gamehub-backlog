@@ -6,7 +6,8 @@ import { Footer } from '@/src/components/footer';
 import { Pager } from '@/src/components/pager';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import { useLanguage } from '@/src/context/languageContext';
-import type { PlayComboGame } from '@/src/data/playcombo';
+import { categoryLabel, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
+import type { HomeShelfId } from '@/src/lib/shelves/shared';
 import { CATEGORY_SORTS, type CategorySort } from '@/src/lib/shelves/category';
 import type { TranslationKey } from '@/src/constants/translations';
 
@@ -21,8 +22,7 @@ const SORT_LABEL: Record<CategorySort, TranslationKey> = { q: 'games.sortQ', new
 export function GamesView({
     list,
     sort = 'q',
-    label,
-    subtitle,
+    heading,
     games,
     page,
     totalPages,
@@ -31,14 +31,16 @@ export function GamesView({
     /** What is listed: the query that names it, e.g. `category=puzzle` or `shelf=quick`. */
     list: string;
     sort?: CategorySort;
-    label: string;
-    subtitle?: string;
+    /** Named on the client, in the player's language: the page itself is cached for everyone. */
+    heading: { shelf: HomeShelfId } | { category: PlayComboCategoryId };
     games: PlayComboGame[];
     page: number;
     totalPages: number;
     total: number;
 }) {
     const { t } = useLanguage();
+    const label = 'shelf' in heading ? t(`home.shelf.${heading.shelf}` as TranslationKey) : categoryLabel(heading.category, t);
+    const subtitle = 'shelf' in heading ? t(`home.shelf.${heading.shelf}Sub` as TranslationKey) : undefined;
 
     const href = (n: number, by: CategorySort) =>
         `/games?${list}${by !== 'q' ? `&sort=${by}` : ''}${n > 1 ? `&page=${n}` : ''}`;
