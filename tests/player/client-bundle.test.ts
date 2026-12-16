@@ -1,0 +1,66 @@
+/**
+ * Guards the fast-load rule (skill game9k-fast-load): no browser code may pull
+ * in the whole catalogue. Follows every value import from each 'use client'
+ * file (type-only imports are erased, so they are skipped) and fails when one
+ * reaches a server-only data module. The bug this catches shipped 2,000+ games
+ * with descriptions in the home page's JavaScript (315 kB → 9.4 kB once fixed).
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(__dirname, '../..');
+const HEAVY = ['src/data/playcombo-games.ts', 'src/data/playcombo-games.json', 'src/data/player-votes.json'];
+
+function files(dir: string): string[] {
+    return readdirSync(dir).flatMap((name) => {
+        const full = path.join(dir, name);
+        return statSync(full).isDirectory() ? files(full) : /\.(ts|tsx)$/.test(name) ? [full] : [];
+    });
+}
+
+function resolve(from: string, spec: string): string | null {
+    let base: string;
+    if (spec.startsWith('@/')) base = path.join(ROOT, spec.slice(2));
+    else if (spec.startsWith('.')) base = path.resolve(path.dirname(from), spec);
+    else return null; // a package
+    for (const candidate of [base, `${base}.ts`, `${base}.tsx`, path.join(base, 'index.ts'), path.join(base, 'index.tsx')]) {
+        if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
+    }
+    return null;
+}
+
+/** Value imports and re-exports of a file (skips `import type` and `export type`). */
+function imports(file: string): string[] {
+    const source = readFileSync(file, 'utf8');
+    const specs: string[] = [];
+    const re = /^\s*(?:import|export)\s+(?!type\s)(?:[\s\S]*?\sfrom\s+)?['"]([^'"]+)['"]/gm;
+    for (const m of source.matchAll(re)) specs.push(m[1]);
+    return specs;
+}
+
+test('no client component reaches the full game catalogue', () => {
+    const clients = files(path.join(ROOT, 'src')).filter((f) => /^\s*['"]use client['"]/.test(readFileSync(f, 'utf8')));
+    assert.ok(clients.length > 50, 'found the client components');
+    const heavy = new Set(HEAVY.map((h) => path.join(ROOT, h)));
+    const problems: string[] = [];
+    for (const start of clients) {
+        const seen = new Map<string, string | null>([[start, null]]);
+        const queue = [start];
+        while (queue.length) {
+            const file = queue.shift()!;
+            for (const spec of imports(file)) {
+                const next = resolve(file, spec);
+                if (!next || seen.has(next)) continue;
+                seen.set(next, file);
+                if (heavy.has(next)) {
+                    const chain: string[] = [];
+                    for (let at: string | null | undefined = next; at; at = seen.get(at)) chain.unshift(path.relative(ROOT, at));
+                    problems.push(chain.join(' → '));
+                } else if (!next.endsWith('.json')) queue.push(next);
+            }
+        }
+    }
+    assert.deepEqual(problems, [], `client code imports the catalogue:\n${problems.join('\n')}`);
+});
