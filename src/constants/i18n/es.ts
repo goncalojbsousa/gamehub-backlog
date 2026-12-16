@@ -2240,7 +2240,7 @@ const es: Catalogue = {
     "reminder.label":
         "Recordatorio del reto diario",
     "reminder.help":
-        "Desde las 19:00, si hoy no has jugado, aparece un aviso discreto en la app. Sin email ni notificaciones. Se guarda en este dispositivo.",
+        "Desde las 19:00, si hoy no has jugado, aparece una pequeña nota al abrir Game9K. Sin correos. Se guarda en este dispositivo.",
     "reminder.off":
         "Desactivar",
     "pin.add":
@@ -2796,9 +2796,9 @@ const es: Catalogue = {
     "push.dailyTitle":
         "El reto de hoy te espera",
     "push.dailyBody":
-        "{game} · complétalo para mantener tu racha.",
+        "{game} · un pequeño objetivo, +20 XP.",
     "push.dailyBodyNoGame":
-        "Complétalo para mantener tu racha.",
+        "Un pequeño objetivo, +20 XP.",
     "event.tet.title":
         "Año Nuevo Lunar 2027",
     "event.tet.subtitle":

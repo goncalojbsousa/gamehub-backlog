@@ -2242,7 +2242,7 @@ const vi = {
     "reminder.label":
         "Nhắc thử thách hằng ngày",
     "reminder.help":
-        "Từ 19:00, nếu hôm nay bạn chưa chơi, một dòng nhắc nhỏ hiện trong app. Không email, không thông báo đẩy. Lưu trên thiết bị này.",
+        "Từ 19:00, nếu hôm nay bạn chưa chơi, một dòng nhắc nhỏ hiện khi bạn mở Game9K. Không email. Lưu trên thiết bị này.",
     "reminder.off":
         "Tắt nhắc",
     "pin.add":
@@ -2798,9 +2798,9 @@ const vi = {
     "push.dailyTitle":
         "Thử thách hôm nay đang chờ bạn",
     "push.dailyBody":
-        "{game} · làm xong để giữ chuỗi ngày.",
+        "{game} · một mục tiêu nhỏ, +20 XP.",
     "push.dailyBodyNoGame":
-        "Làm xong để giữ chuỗi ngày.",
+        "Một mục tiêu nhỏ, +20 XP.",
     "event.tet.title":
         "Tết Đinh Mùi 2027",
     "event.tet.subtitle":

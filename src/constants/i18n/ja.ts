@@ -2240,7 +2240,7 @@ const ja: Catalogue = {
     "reminder.label":
         "デイリーチャレンジのリマインダー",
     "reminder.help":
-        "19時以降、今日まだ遊んでいなければアプリ内に小さな案内が出ます。メールやプッシュ通知はなし。この端末に保存されます。",
+        "19:00 以降、今日まだ遊んでいなければ、Game9K を開いたときに小さなお知らせが出ます。メールは送りません。この端末に保存されます。",
     "reminder.off":
         "オフにする",
     "pin.add":
@@ -2796,9 +2796,9 @@ const ja: Catalogue = {
     "push.dailyTitle":
         "今日のチャレンジが待っています",
     "push.dailyBody":
-        "{game} · クリアして連続記録をキープ。",
+        "{game} · 小さな目標ひとつ、+20 XP。",
     "push.dailyBodyNoGame":
-        "クリアして連続記録をキープ。",
+        "小さな目標ひとつ、+20 XP。",
     "event.tet.title":
         "旧正月 2027",
     "event.tet.subtitle":

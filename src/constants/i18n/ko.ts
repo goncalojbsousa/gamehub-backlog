@@ -2240,7 +2240,7 @@ const ko: Catalogue = {
     "reminder.label":
         "일일 챌린지 알림",
     "reminder.help":
-        "오후 7시부터 오늘 아직 플레이하지 않았다면 앱 안에 작은 알림이 떠요. 이메일·푸시 없음. 이 기기에 저장돼요.",
+        "19:00부터 오늘 아직 안 했다면 Game9K를 열 때 작은 알림이 보여요. 이메일은 없어요. 이 기기에 저장돼요.",
     "reminder.off":
         "끄기",
     "pin.add":
@@ -2796,9 +2796,9 @@ const ko: Catalogue = {
     "push.dailyTitle":
         "오늘의 챌린지가 기다려요",
     "push.dailyBody":
-        "{game} · 완료하고 연속 기록을 이어가세요.",
+        "{game} · 작은 목표 하나, +20 XP.",
     "push.dailyBodyNoGame":
-        "완료하고 연속 기록을 이어가세요.",
+        "작은 목표 하나, +20 XP.",
     "event.tet.title":
         "설날 2027",
     "event.tet.subtitle":

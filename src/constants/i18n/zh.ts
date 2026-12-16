@@ -2240,7 +2240,7 @@ const zh: Catalogue = {
     "reminder.label":
         "每日挑战提醒",
     "reminder.help":
-        "晚上 7 点后若今天还没玩，应用内会出现一条小提示。不发邮件、不推送。保存在本设备。",
+        "19:00 起，如果你今天还没玩，打开 Game9K 时会出现一条小提示。不发邮件。保存在本设备上。",
     "reminder.off":
         "关闭提醒",
     "pin.add":
@@ -2796,9 +2796,9 @@ const zh: Catalogue = {
     "push.dailyTitle":
         "今日挑战等你来",
     "push.dailyBody":
-        "{game} · 完成即可保持连续天数。",
+        "{game} · 一个小目标，+20 XP。",
     "push.dailyBodyNoGame":
-        "完成即可保持连续天数。",
+        "一个小目标，+20 XP。",
     "event.tet.title":
         "2027 春节",
     "event.tet.subtitle":

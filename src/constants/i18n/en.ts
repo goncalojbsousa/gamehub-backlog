@@ -2240,7 +2240,7 @@ const en: Catalogue = {
     "reminder.label":
         "Daily challenge reminder",
     "reminder.help":
-        "From 7 pm, if you haven't played today, a small note shows in the app. No email, no push. Saved on this device.",
+        "From 19:00, if you haven't played today, a small note shows when you open Game9K. No email. Saved on this device.",
     "reminder.off":
         "Turn off",
     "pin.add":
@@ -2796,9 +2796,9 @@ const en: Catalogue = {
     "push.dailyTitle":
         "Today’s challenge is waiting",
     "push.dailyBody":
-        "{game} · finish it to keep your streak.",
+        "{game} · one small goal, +20 XP.",
     "push.dailyBodyNoGame":
-        "Finish it to keep your streak.",
+        "One small goal, +20 XP.",
     "event.tet.title":
         "Lunar New Year 2027",
     "event.tet.subtitle":

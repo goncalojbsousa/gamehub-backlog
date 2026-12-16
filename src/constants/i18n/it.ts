@@ -2240,7 +2240,7 @@ const it: Catalogue = {
     "reminder.label":
         "Promemoria sfida del giorno",
     "reminder.help":
-        "Dalle 19, se oggi non hai giocato, compare un piccolo avviso nell'app. Niente email né notifiche push. Salvato su questo dispositivo.",
+        "Dalle 19:00, se oggi non hai ancora giocato, quando apri Game9K compare un piccolo promemoria. Niente e-mail. Salvato su questo dispositivo.",
     "reminder.off":
         "Disattiva",
     "pin.add":
@@ -2796,9 +2796,9 @@ const it: Catalogue = {
     "push.dailyTitle":
         "La sfida di oggi ti aspetta",
     "push.dailyBody":
-        "{game} · completala per mantenere la serie.",
+        "{game} · un piccolo obiettivo, +20 XP.",
     "push.dailyBodyNoGame":
-        "Completala per mantenere la serie.",
+        "Un piccolo obiettivo, +20 XP.",
     "event.tet.title":
         "Capodanno lunare 2027",
     "event.tet.subtitle":

@@ -2240,7 +2240,7 @@ const fr: Catalogue = {
     "reminder.label":
         "Rappel du défi du jour",
     "reminder.help":
-        "Dès 19 h, si vous n'avez pas joué aujourd'hui, un petit rappel s'affiche dans l'app. Ni e-mail ni notification. Enregistré sur cet appareil.",
+        "À partir de 19 h, si tu n'as pas joué aujourd'hui, un petit mot s'affiche quand tu ouvres Game9K. Pas d'e-mail. Enregistré sur cet appareil.",
     "reminder.off":
         "Désactiver",
     "pin.add":
@@ -2796,9 +2796,9 @@ const fr: Catalogue = {
     "push.dailyTitle":
         "Le défi du jour t’attend",
     "push.dailyBody":
-        "{game} · termine-le pour garder ta série.",
+        "{game} · un petit objectif, +20 XP.",
     "push.dailyBodyNoGame":
-        "Termine-le pour garder ta série.",
+        "Un petit objectif, +20 XP.",
     "event.tet.title":
         "Nouvel An lunaire 2027",
     "event.tet.subtitle":
