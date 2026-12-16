@@ -33,6 +33,7 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 - Thẻ game mới (ngoài `PlayComboCard`) phải gọi `warmGame` ở `onPointerEnter`, `onFocusCapture`, `onTouchStart`.
 - Host ảnh bìa đã preconnect sẵn trong `src/app/layout.tsx`. Thêm host ảnh mới thì thêm một dòng ở đó, không thêm quá 4 host.
 - `lowData()` (cùng file): khi người chơi bật tiết kiệm dữ liệu hoặc mạng 2G thì bỏ hâm nóng lúc chỉ rê chuột (quy tắc của quicklink).
+- `/play/[id]` là ISR (`revalidate = 600`, dựng ở lượt xem đầu): CDN trả ngay và trình duyệt giữ được trang trong bfcache khi bấm Quay lại. Đừng đọc cookie/header/session ở trang này hay layout, vì đọc là trang thành no-store.
 - **Không prerender `/play/[id]`** (Speculation Rules hay prefetch thủ công): sẽ tải cả game nặng ở nền dù người chơi có thể không bấm. `<Link>` của Next đã prefetch HTML; quicklink, instant.page là thừa.
 
 ## 3. Ảnh

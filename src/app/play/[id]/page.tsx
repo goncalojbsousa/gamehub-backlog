@@ -25,11 +25,16 @@ interface PageProps {
 }
 
 /**
- * Rendered per request: the root layout reads the session, so the page cannot
- * be prerendered or ISR-cached (that 500s with DYNAMIC_SERVER_USAGE). The
- * curation lookup behind hiddenSlugs() is cached on the server for 10 minutes.
+ * Cached per game for 10 minutes (ISR, built on first visit), like the
+ * curation lookup behind hiddenSlugs(). Nothing here depends on the visitor:
+ * the session, language and progress are read in the browser. A cached page is
+ * served from the edge and can be kept by the browser's back/forward cache,
+ * which a no-store page cannot.
  */
-export const dynamic = 'force-dynamic';
+export const revalidate = 600;
+export function generateStaticParams(): Array<{ id: string }> {
+    return [];
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id } = await params;
