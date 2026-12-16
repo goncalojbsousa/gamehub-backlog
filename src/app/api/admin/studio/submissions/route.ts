@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
+import { readDeclaration } from '@/src/lib/studio/declaration';
 import { SUBMISSION_STATUSES, parseQaGates, workingDaysBetween } from '@/src/lib/studio/rules';
 
 /** GET /api/admin/studio/submissions?status=SUBMITTED — the QA queue, oldest first. */
@@ -9,14 +10,14 @@ export async function GET(request: Request) {
     if (admin instanceof NextResponse) return admin;
     const param = new URL(request.url).searchParams.get('status') ?? 'SUBMITTED';
     const status = (SUBMISSION_STATUSES as readonly string[]).includes(param) ? param : 'SUBMITTED';
-    const done = status === 'APPROVED' || status === 'REJECTED' || status === 'CHANGES';
+    const done = status === 'APPROVED' || status === 'REJECTED' || status === 'CHANGES' || status === 'WITHDRAWN';
 
     const [rows, counts] = await Promise.all([
         prisma.gameSubmission.findMany({
             where: { status },
             orderBy: { submittedAt: done ? 'desc' : 'asc' },
             take: 100,
-            include: { studio: { select: { name: true, status: true } } },
+            include: { studio: { select: { name: true, status: true, contactEmail: true } }, declarations: { orderBy: { createdAt: 'desc' }, take: 1 } },
         }),
         prisma.gameSubmission.groupBy({ by: ['status'], _count: { _all: true } }),
     ]);
@@ -26,6 +27,8 @@ export async function GET(request: Request) {
         rows: rows.map((r) => ({
             id: r.id,
             studioName: r.studio.name,
+            studioEmail: r.studio.contactEmail,
+            declaration: r.declarations[0] ? { ...readDeclaration(r.declarations[0].declaration), signedAt: r.declarations[0].createdAt.toISOString() } : null,
             studioActive: r.studio.status === 'ACTIVE',
             title: r.title,
             playUrl: r.playUrl,

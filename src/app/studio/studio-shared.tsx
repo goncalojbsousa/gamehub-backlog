@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { SubmissionStatus } from '@/src/lib/studio/rules';
+import { useStudioCopy } from './copy';
 import { card, primary } from '../friends/friends-shared';
 
 export { api, card, input, primary, secondary } from '../friends/friends-shared';
@@ -13,6 +14,7 @@ export const STATUS_STYLE: Record<SubmissionStatus, string> = {
     IN_QA: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
     APPROVED: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
     CHANGES: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
+    WITHDRAWN: 'bg-color_hover text-color_text_sec',
     REJECTED: 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
 };
 
@@ -41,16 +43,6 @@ export function StudioGate({ kind, next }: { kind: 'signin' | 'age'; next: strin
     );
 }
 
-/** Phase 2 runs on invite only until the lawyer has read the studio terms. */
-export function TermsPending() {
-    const { t } = useLanguage();
-    return (
-        <p role="note" className="mt-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-color_text">
-            {t('studio.termsPending')}
-        </p>
-    );
-}
-
 const ERRORS: Record<string, TranslationKey> = {
     code: 'studio.err.code',
     limit: 'studio.err.limit',
@@ -61,5 +53,6 @@ const ERRORS: Record<string, TranslationKey> = {
 
 export function useStudioError() {
     const { t } = useLanguage();
-    return (code: unknown) => t(ERRORS[String(code)] ?? 'studio.err.generic');
+    const c = useStudioCopy();
+    return (code: unknown) => code === 'waiting' ? c.errWaiting : code === 'owner' ? c.errOwner : t(ERRORS[String(code)] ?? 'studio.err.generic');
 }

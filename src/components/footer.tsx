@@ -64,6 +64,12 @@ export const Footer = () => {
                             >
                                 {t('footer.privacy')}
                             </Link>
+                            <Link 
+                                href="/copyright" 
+                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
+                            >
+                                {t('footer.copyright')}
+                            </Link>
                         </div>
                     </div>
 

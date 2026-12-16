@@ -11,7 +11,7 @@ export async function GET() {
     return NextResponse.json({ studios: await studiosOf(user.id) }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
-/** POST /api/studio {code, name, contactEmail} — E1: open a studio with an admin invite code. */
+/** POST /api/studio {code, name, contactEmail} — E1: open a studio. The invite code is optional: every game is reviewed before players see it. */
 export async function POST(request: Request) {
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
@@ -26,15 +26,17 @@ export async function POST(request: Request) {
             if (count >= MAX_STUDIOS_PER_USER) throw new StudioError('limit');
 
             const now = new Date();
-            const invite = await tx.studioInvite.findUnique({ where: { codeHash: hashStudioCode(code) }, select: { id: true } });
-            if (!invite) throw new StudioError('code');
+            const invite = code && (await tx.studioInvite.findUnique({ where: { codeHash: hashStudioCode(code) }, select: { id: true } }));
+            if (code && !invite) throw new StudioError('code');
             const created = await tx.studio.create({ data: { name, contactEmail }, select: { id: true } });
-            // Single use: only an unused, unexpired invite flips; a race loses here.
-            const claimed = await tx.studioInvite.updateMany({
-                where: { id: invite.id, usedAt: null, expiresAt: { gt: now } },
-                data: { usedAt: now, studioId: created.id },
-            });
-            if (claimed.count !== 1) throw new StudioError('code');
+            if (invite) {
+                // Single use: only an unused, unexpired invite flips; a race loses here.
+                const claimed = await tx.studioInvite.updateMany({
+                    where: { id: invite.id, usedAt: null, expiresAt: { gt: now } },
+                    data: { usedAt: now, studioId: created.id },
+                });
+                if (claimed.count !== 1) throw new StudioError('code');
+            }
             await tx.studioMember.create({ data: { studioId: created.id, userId: user.id, role: 'OWNER' } });
             return created;
         });

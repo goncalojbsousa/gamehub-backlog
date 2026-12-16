@@ -2,7 +2,9 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/src/lib/auth/authConfig';
 import { prisma } from '@/src/lib/prisma';
-import { canResubmit, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
+import { canObject, objectionDaysLeft, type ClaimStatus } from '@/src/lib/copyright/rules';
+import { readDeclaration, type Declaration } from './declaration';
+import { canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
 export interface StudioUser {
     id: string;
@@ -28,6 +30,34 @@ export async function studioRole(userId: string, studioId: string): Promise<'OWN
     return m.role === 'OWNER' ? 'OWNER' : 'MEMBER';
 }
 
+/** The row that proves who declared what, and under which terms. */
+export function signature(declaration: Declaration, by: { studioId: string; userId: string; title: string; playUrl: string }) {
+    return {
+        studioId: by.studioId,
+        userId: by.userId,
+        gameTitle: by.title,
+        playUrl: by.playUrl,
+        termsVersion: declaration.termsVersion,
+        signerName: declaration.signerName,
+        declaration,
+    };
+}
+
+/** A copyright claim on one of the studio's games, without the claimant's private details. */
+export interface StudioClaimView {
+    id: string;
+    gameTitle: string;
+    claimantName: string;
+    work: string;
+    ownership: string;
+    infringement: string;
+    evidenceUrl: string | null;
+    status: ClaimStatus;
+    daysLeft: number;
+    canObject: boolean;
+    note: string | null;
+}
+
 export interface StudioView {
     id: string;
     name: string;
@@ -35,6 +65,9 @@ export interface StudioView {
     status: string;
     role: 'OWNER' | 'MEMBER';
     submissions: StudioSubmissionView[];
+    claims: StudioClaimView[];
+    /** Who signed last time, to fill the next form. */
+    signer: Partial<Declaration> | null;
 }
 
 export async function studiosOf(userId: string, now: Date = new Date()): Promise<StudioView[]> {
@@ -49,6 +82,8 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     name: true,
                     contactEmail: true,
                     status: true,
+                    games: { select: { slug: true } },
+                    declarations: { orderBy: { createdAt: 'desc' }, take: 1, select: { declaration: true } },
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
                         take: 100,
@@ -58,12 +93,40 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
             },
         },
     });
+    const slugs = rows.flatMap((r) => r.studio.games.map((g) => g.slug));
+    // A claim reaches the studio once the team has hidden the game: until then it may be incomplete.
+    const claims = slugs.length
+        ? await prisma.copyrightClaim.findMany({
+              where: { gameSlug: { in: slugs }, status: { in: ['HIDDEN', 'RESTORED', 'REMOVED'] } },
+              orderBy: { receivedAt: 'desc' },
+              take: 50,
+          })
+        : [];
     return rows.map(({ role, studio }) => ({
         id: studio.id,
         name: studio.name,
         contactEmail: studio.contactEmail,
         status: studio.status,
         role: role === 'OWNER' ? 'OWNER' : 'MEMBER',
+        signer: studio.declarations[0] ? signerOf(readDeclaration(studio.declarations[0].declaration)) : null,
+        claims: claims
+            .filter((c) => studio.games.some((g) => g.slug === c.gameSlug))
+            .map((c) => {
+                const clock = { ...c, status: c.status as ClaimStatus };
+                return {
+                    id: c.id,
+                    gameTitle: c.gameTitle,
+                    claimantName: c.claimantName,
+                    work: c.work,
+                    ownership: c.ownership,
+                    infringement: c.infringement,
+                    evidenceUrl: c.evidenceUrl,
+                    status: clock.status,
+                    daysLeft: objectionDaysLeft(clock, now),
+                    canObject: canObject(clock),
+                    note: c.note,
+                };
+            }),
         submissions: studio.submissions.map((s) => {
             const status = s.status as SubmissionStatus;
             const waiting = status === 'SUBMITTED' || status === 'IN_QA';
@@ -77,11 +140,16 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 submittedAt: s.submittedAt.toISOString(),
                 waitingDays: waiting ? workingDaysBetween(s.submittedAt, now) : 0,
                 canResubmit: studio.status === 'ACTIVE' && canResubmit(status, s.rejectedCount),
+                canWithdraw: role === 'OWNER' && studio.status === 'ACTIVE' && canWithdraw(status),
                 gameSlug: s.gameSlug,
                 failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(s.qaGates)) : [],
             };
         }),
     }));
+}
+
+function signerOf({ signerKind, legalName, country, signerName }: Partial<Declaration>): Partial<Declaration> {
+    return { signerKind, legalName, country, signerName };
 }
 
 export function clientIp(request: Request): string | undefined {

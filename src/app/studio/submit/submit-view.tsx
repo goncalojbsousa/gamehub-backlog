@@ -15,7 +15,10 @@ import type { TranslationKey } from '@/src/constants/translations';
 import { AGE_RATINGS } from '@/src/lib/admin/curation';
 import { SKILLS } from '@/src/lib/player/skillMeta';
 import { GATES, ORIENTATIONS, STUDIO_CATEGORIES, type Gate } from '@/src/lib/studio/rules';
-import { StatusPill, StudioGate, TermsPending, api, card, input, primary, useStudioError } from '../studio-shared';
+import { StatusPill, StudioGate, api, card, input, primary, useStudioError } from '../studio-shared';
+import type { StudioView } from '@/src/lib/studio/server';
+import { isRestrictiveLicence, type Declaration } from '@/src/lib/studio/declaration';
+import { RightsFields, rightsFrom, toDeclaration } from './rights-fields';
 
 interface Draft {
     title: string;
@@ -49,6 +52,7 @@ function Submit() {
     const editId = search.get('id');
     const [studioId, setStudioId] = useState(search.get('studio') ?? '');
     const [draft, setDraft] = useState<Draft>(EMPTY);
+    const [rights, setRights] = useState(() => rightsFrom(null));
     const [gates, setGates] = useState(NO_GATES);
     const [previous, setPrevious] = useState<{ status: 'CHANGES' | 'REJECTED'; note: string | null; failed: Gate[] } | null>(null);
     const [blocked, setBlocked] = useState<'age' | 'locked' | 'missing' | null>(null);
@@ -58,10 +62,17 @@ function Submit() {
     useEffect(() => {
         if (status !== 'authenticated') return;
         if (!editId) {
-            if (!studioId) setBlocked('missing');
+            if (!studioId) return setBlocked('missing');
+            // Who signed last time, so a studio does not type it for every game.
+            void api<{ studios?: StudioView[]; error?: string }>('/api/studio').then((r) => {
+                if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
+                const studio = r.data.studios?.find((s) => s.id === studioId);
+                if (r.ok && !studio) return setBlocked('missing');
+                if (studio?.signer) setRights(rightsFrom(studio.signer));
+            });
             return;
         }
-        void api<Draft & { studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; canResubmit: boolean; error?: string }>(
+        void api<Draft & { studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; canResubmit: boolean; declaration: Partial<Declaration> | null; error?: string }>(
             `/api/studio/submissions/${encodeURIComponent(editId)}`,
         ).then((r) => {
             if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
@@ -70,6 +81,7 @@ function Submit() {
             const { title, playUrl, imageUrl, category, description, ageRating, primarySkill, orientation, usesSdk } = r.data;
             setStudioId(r.data.studioId);
             setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, usesSdk });
+            setRights(rightsFrom(r.data.declaration));
             setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote, failed: r.data.failedGates ?? [] });
         });
     }, [status, editId, studioId]);
@@ -103,6 +115,7 @@ function Submit() {
 
     const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((d) => ({ ...d, [key]: value }));
     const allGates = GATES.every((g) => gates[g]);
+    const ready = allGates && rights.noConflict && rights.acceptTerms && !(rights.basis === 'OPEN_SOURCE' && isRestrictiveLicence(rights.licence));
     const descLen = draft.description.trim().length;
 
     async function send(e: React.FormEvent) {
@@ -110,7 +123,7 @@ function Submit() {
         if (!allGates) return setMessage(t('studio.err.gates'));
         setBusy(true);
         setMessage(null);
-        const body = { ...draft, gates: { legal: true, safety: true, fair: true, tech: true } };
+        const body = { ...draft, gates: { legal: true, safety: true, fair: true, tech: true }, declaration: toDeclaration(rights) };
         const r = editId
             ? await api<{ error?: string }>(`/api/studio/submissions/${encodeURIComponent(editId)}`, { method: 'PUT', body: JSON.stringify(body) })
             : await api<{ error?: string }>('/api/studio/submissions', { method: 'POST', body: JSON.stringify({ ...body, studioId }) });
@@ -123,7 +136,6 @@ function Submit() {
     return (
         <div className="container mx-auto max-w-2xl px-4 py-6">
             {header}
-            <TermsPending />
             {previous && (
                 <div className={`${card} mt-4`}>
                     <StatusPill status={previous.status} />
@@ -239,7 +251,9 @@ function Submit() {
                     <p className="text-xs text-color_text_sec">{t('studio.gatesNote')}</p>
                 </fieldset>
 
-                <button type="submit" className={primary} disabled={busy || !allGates}>
+                <RightsFields value={rights} onChange={setRights} />
+
+                <button type="submit" className={`${primary} min-h-11`} disabled={busy || !ready}>
                     {t(editId ? 'studio.sendAgain' : 'studio.send')}
                 </button>
                 {message && (

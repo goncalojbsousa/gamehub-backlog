@@ -17,13 +17,21 @@ export interface StudioGame extends PlayComboGame {
     studioId: string | null;
     trialEndsAt: string;
     active: boolean;
+    credit: GameCredit;
+}
+
+/** Who made a studio game and, for open-source ones, the licence and source the licence asks to show. */
+export interface GameCredit {
+    studio: string | null;
+    licence: string | null;
+    sourceUrl: string | null;
 }
 
 /** Every studio game, taken-down ones too (history, recap and pins still need their titles). */
 const studioCatalog = cachedRead(
     'studioCatalog',
     async (): Promise<StudioGame[]> => {
-        const rows = await prisma.catalogGame.findMany({ orderBy: { createdAt: 'desc' } });
+        const rows = await prisma.catalogGame.findMany({ orderBy: { createdAt: 'desc' }, include: { studio: { select: { name: true } } } });
         return rows.map((r) => ({
             id: r.slug,
             title: r.title,
@@ -34,10 +42,11 @@ const studioCatalog = cachedRead(
             studioId: r.studioId,
             trialEndsAt: r.trialEndsAt.toISOString(),
             active: r.active,
+            credit: { studio: r.studio?.name ?? null, licence: r.licence, sourceUrl: r.sourceUrl },
         }));
     },
     () => [],
-    ['studio-games-v2'],
+    ['studio-games-v3'],
     { revalidate: 300, tags: [CATALOG_TAG] }
 );
 
@@ -50,6 +59,12 @@ export async function studioGames(): Promise<StudioGame[]> {
 export async function findGame(id: string): Promise<PlayComboGame | undefined> {
     if (!isStudioSlug(id)) return getPlayComboGame(id);
     return (await studioGames()).find((g) => g.id === id);
+}
+
+/** Maker and licence of a studio game, null for a built-in one. */
+export async function gameCredit(id: string): Promise<GameCredit | null> {
+    if (!isStudioSlug(id)) return null;
+    return (await studioGames()).find((g) => g.id === id)?.credit ?? null;
 }
 
 /** Like findGame, but built-in games taken out of the catalogue still resolve (history, pins). */

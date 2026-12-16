@@ -4,6 +4,7 @@ import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction } from '@/src/utils/adminLogger';
 import { mergeQaGates, parseQaGates, reviewSchema, reviewTransition, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { openSourceCredit, readDeclaration } from '@/src/lib/studio/declaration';
 import { clientIp } from '@/src/lib/studio/server';
 import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
@@ -18,12 +19,16 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (!parsed.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
     const { action, note, gates: gatePatch } = parsed.data;
 
-    const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { status: true, title: true, qaGates: true } }).catch(() => null);
+    const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { status: true, title: true, qaGates: true, declarations: { orderBy: { createdAt: 'desc' }, take: 1, select: { declaration: true } } } }).catch(() => null);
     if (!row) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     const from = row.status as SubmissionStatus;
     const gates = mergeQaGates(parseQaGates(row.qaGates), gatePatch);
     const next = reviewTransition(from, action, note, gates);
     if (!next.ok) return NextResponse.json({ error: next.error }, { status: next.error === 'bad_state' ? 409 : 400 });
+
+    // No signed rights declaration (sent before the terms existed): ask the studio to send it again.
+    const declaration = row.declarations[0]?.declaration;
+    if (action === 'approve' && !declaration) return NextResponse.json({ error: 'declaration_required' }, { status: 400 });
 
     const now = new Date();
     const data = {
@@ -55,6 +60,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
                     description: sub.description,
                     category: sub.category,
                     orientation: sub.orientation,
+                    ...openSourceCredit(readDeclaration(declaration)),
                     trialStartedAt: now,
                     trialEndsAt: new Date(now.getTime() + TRIAL_DAYS * 86_400_000),
                 },

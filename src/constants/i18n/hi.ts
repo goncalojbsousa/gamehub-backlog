@@ -2603,8 +2603,6 @@ const hi: Catalogue = {
         "स्टूडियो पोर्टल 18 वर्ष और उससे अधिक उम्र के लोगों के लिए है। पहले अपना जन्म वर्ष दर्ज करें।",
     "studio.setBirthYear":
         "जन्म वर्ष दर्ज करें",
-    "studio.termsPending":
-        "स्टूडियो शर्तें कानूनी समीक्षा की प्रतीक्षा में हैं। तब तक पोर्टल केवल आमंत्रण कोड से खुलता है, और Game9K अभी राजस्व साझा नहीं करता।",
     "studio.roleOwner":
         "मालिक",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const hi: Catalogue = {
         "स्टूडियो खोलें",
     "studio.openAnother":
         "एक और स्टूडियो खोलें",
-    "studio.openLead":
-        "Game9K द्वारा भेजा गया 8 अक्षरों का आमंत्रण कोड दर्ज करें। हर कोड एक बार चलता है और 30 दिन में समाप्त होता है। आप अधिकतम 3 स्टूडियो में रह सकते हैं।",
-    "studio.code":
-        "आमंत्रण कोड",
     "studio.name":
         "स्टूडियो का नाम",
     "studio.email":
@@ -2679,6 +2673,8 @@ const hi: Catalogue = {
         "बदलाव ज़रूरी",
     "studio.status.REJECTED":
         "अस्वीकृत",
+    "studio.status.WITHDRAWN":
+        "वापस लिया गया",
     "studio.gatesTitle":
         "स्टूडियो की 4 प्रतिबद्धताएँ",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const hi: Catalogue = {
         "स्वीकृत करें",
     "footer.forStudios":
         "गेम स्टूडियो के लिए",
+    "footer.copyright":
+        "कॉपीराइट शिकायत",
     "studio.f.image":
         "कवर इमेज लिंक",
     "studio.f.imageHint":

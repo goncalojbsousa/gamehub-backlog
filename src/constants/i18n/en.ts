@@ -2603,8 +2603,6 @@ const en: Catalogue = {
         "The studio portal is for people aged 18 and over. Please enter your birth year first.",
     "studio.setBirthYear":
         "Enter birth year",
-    "studio.termsPending":
-        "The studio terms are waiting for legal review. Until then the portal opens by invite code only, and Game9K does not share revenue yet.",
     "studio.roleOwner":
         "Owner",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const en: Catalogue = {
         "Open a studio",
     "studio.openAnother":
         "Open another studio",
-    "studio.openLead":
-        "Enter the 8-character invite code Game9K sent you. Each code works once and expires after 30 days. You can belong to up to 3 studios.",
-    "studio.code":
-        "Invite code",
     "studio.name":
         "Studio name",
     "studio.email":
@@ -2679,6 +2673,8 @@ const en: Catalogue = {
         "Changes needed",
     "studio.status.REJECTED":
         "Rejected",
+    "studio.status.WITHDRAWN":
+        "Withdrawn",
     "studio.gatesTitle":
         "The studio’s 4 commitments",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const en: Catalogue = {
         "Approve",
     "footer.forStudios":
         "For game studios",
+    "footer.copyright":
+        "Copyright claims",
     "studio.f.image":
         "Cover image link",
     "studio.f.imageHint":

@@ -8,6 +8,8 @@ import { SKILLS } from '@/src/lib/player/skillMeta';
 import { AGE_RATINGS } from '@/src/lib/admin/curation';
 import { PLAYCOMBO_CATEGORIES } from '@/src/data/playcombo';
 import { isMinor } from '@/src/lib/player/age';
+import { declarationSchema } from './declaration';
+import { httpsUrl, text } from './fields';
 
 /** Same alphabet as friend codes (no 0/O/1/I/L); hashing lives in ./codes (server only). */
 export const INVITE_CODE_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
@@ -20,10 +22,12 @@ export const STUDIO_INVITE_TTL_MS = 30 * 24 * 60 * 60_000;
 export const MAX_STUDIOS_PER_USER = 3;
 /** Committed QA time (spec 04 §E1). */
 export const QA_WORKING_DAYS = 5;
+/** Games one studio may have waiting for review at once. */
+export const MAX_WAITING = 5;
 /** One resubmission after a rejection. */
 export const MAX_REJECTIONS = 2;
 
-export const SUBMISSION_STATUSES = ['SUBMITTED', 'IN_QA', 'APPROVED', 'CHANGES', 'REJECTED'] as const;
+export const SUBMISSION_STATUSES = ['SUBMITTED', 'IN_QA', 'APPROVED', 'CHANGES', 'REJECTED', 'WITHDRAWN'] as const;
 export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
 export const ORIENTATIONS = ['PORTRAIT', 'LANDSCAPE', 'BOTH'] as const;
 export const GATES = ['legal', 'safety', 'fair', 'tech'] as const;
@@ -37,33 +41,16 @@ export function isStudioAge(birthYear: number | null | undefined, year?: number)
     return birthYear != null && !isMinor(birthYear, year);
 }
 
-const text = (min: number, max: number) =>
-    z
-        .string()
-        .transform((v) => v.replace(/\s+/g, ' ').trim())
-        .pipe(z.string().min(min).max(max));
-
 export const inviteCreateSchema = z.object({ note: z.string().trim().max(80).default('') }).strict();
 
 export const studioOpenSchema = z
     .object({
-        code: z.string().transform(normaliseCode).pipe(z.string().regex(INVITE_CODE_RE)),
+        /** Optional since the portal opened: every game is reviewed before players see it. */
+        code: z.string().transform(normaliseCode).pipe(z.union([z.literal(''), z.string().regex(INVITE_CODE_RE)])).default(''),
         name: text(2, 60),
         contactEmail: z.string().trim().toLowerCase().pipe(z.email().max(255)),
     })
     .strict();
-
-/** An https address with a host and no credentials. */
-export function isHttpsUrl(v: string): boolean {
-    try {
-        const u = new URL(v);
-        return u.protocol === 'https:' && !!u.hostname && !u.username && !u.password;
-    } catch {
-        return false;
-    }
-}
-
-const httpsUrl = z.string().trim().max(500).refine(isHttpsUrl, 'https only');
 
 export const submissionSchema = z
     .object({
@@ -78,6 +65,7 @@ export const submissionSchema = z
         orientation: z.enum(ORIENTATIONS),
         usesSdk: z.boolean(),
         gates: z.object({ legal: z.literal(true), safety: z.literal(true), fair: z.literal(true), tech: z.literal(true) }).strict(),
+        declaration: declarationSchema,
     })
     .strict();
 
@@ -143,6 +131,11 @@ export function canResubmit(status: SubmissionStatus, rejectedCount: number): bo
     return false;
 }
 
+/** A studio can take its game back at any point, until it was turned down or already withdrawn. */
+export function canWithdraw(status: SubmissionStatus): boolean {
+    return status !== 'REJECTED' && status !== 'WITHDRAWN';
+}
+
 /** Working days (Mon–Fri, Vietnam time) between two instants, counting whole days passed. */
 export function workingDaysBetween(from: Date, to: Date = new Date()): number {
     const day = 86_400_000;
@@ -166,6 +159,7 @@ export interface StudioSubmissionView {
     submittedAt: string;
     waitingDays: number;
     canResubmit: boolean;
+    canWithdraw: boolean;
     /** E2: set once approved; links to the dashboard. */
     gameSlug: string | null;
     /** E3: gates the team found failing, shown with the note after CHANGES / REJECTED. */

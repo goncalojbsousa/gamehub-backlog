@@ -9,6 +9,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
+import { useStudioCopy } from '@/src/app/studio/copy';
+import type { Declaration } from '@/src/lib/studio/declaration';
+import { ClaimsSection } from './claims-section';
 import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
 
 interface Invite {
@@ -24,6 +27,8 @@ interface Row {
     id: string;
     studioName: string;
     studioActive: boolean;
+    studioEmail: string;
+    declaration: (Partial<Declaration> & { signedAt: string }) | null;
     title: string;
     playUrl: string;
     imageUrl: string | null;
@@ -60,6 +65,7 @@ async function call<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; 
 
 export function StudioPanel() {
     const { t, locale } = useLanguage();
+    const c = useStudioCopy();
     const [status, setStatus] = useState<SubmissionStatus>('SUBMITTED');
     const [rows, setRows] = useState<Row[] | null>(null);
     const [counts, setCounts] = useState<Record<string, number>>({});
@@ -116,12 +122,13 @@ export function StudioPanel() {
             body: JSON.stringify({ action, ...(text ? { note: text } : {}), ...(patch ? { gates: patch } : {}) }),
         });
         setBusy(null);
-        if (!r.ok) return setError(t(ERR[r.data.error ?? ''] ?? 'cur.error'));
+        if (!r.ok) return setError(r.data.error === 'declaration_required' ? c.declNone : t(ERR[r.data.error ?? ''] ?? 'cur.error'));
         void loadQueue();
     }
 
     return (
         <div className="space-y-6 p-4 sm:p-6">
+            <ClaimsSection />
             <section aria-labelledby="stq-invites" className="space-y-3">
                 <h2 id="stq-invites" className="text-lg font-semibold text-color_text">
                     {t('stq.invitesTitle')}
@@ -213,6 +220,7 @@ export function StudioPanel() {
                                         {t('stq.inArcade')}
                                     </a>
                                 )}
+                                <RightsSummary row={r} />
                                 {r.reviewerNote && (
                                     <p className="mt-2 text-sm text-color_text_sec">
                                         {t('stq.lastNote')}: {r.reviewerNote}
@@ -276,6 +284,42 @@ export function StudioPanel() {
                     })}
                 </ul>
             </section>
+        </div>
+    );
+}
+
+/** What the studio signed: the reviewer checks it before passing the "legal" gate. */
+function RightsSummary({ row }: { row: Row }) {
+    const c = useStudioCopy();
+    const { locale } = useLanguage();
+    const d = row.declaration;
+    if (!d) return <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">{c.declNone}</p>;
+    const url = (href: string | undefined, label: string) =>
+        href ? (
+            <a href={href} target="_blank" rel="noopener noreferrer nofollow" className="mr-3 inline-flex min-h-11 items-center text-sky-700 underline dark:text-sky-300">
+                {label}
+            </a>
+        ) : null;
+    return (
+        <div className="mt-2 rounded-lg border border-border_detail p-2 text-sm text-color_text">
+            <p className="font-semibold">{c.declTitle}</p>
+            <p>
+                {d.basis && c[d.basis]}
+                {d.licence && ` · ${d.licence}`} · {d.legalName} ({d.signerKind && c[d.signerKind]}, {d.country}) · {row.studioEmail}
+            </p>
+            <p className="whitespace-pre-line">
+                {c.thirdParty}: {d.thirdParty}
+            </p>
+            <p className="whitespace-pre-line">
+                {c.ai}: {d.ai && c[d.ai]}
+                {d.aiNote && ` · ${d.aiNote}`}
+            </p>
+            {d.collectsData && <p>{c.collects}</p>}
+            {url(d.proofUrl, c.declProof)}
+            {url(d.privacyUrl, c.declPrivacy)}
+            <p className="text-color_text_sec">
+                {c.declSigned} {d.signerName} · {new Date(d.signedAt).toLocaleString(locale)} · {d.termsVersion}
+            </p>
         </div>
     );
 }

@@ -45,6 +45,11 @@ const PrivacyVi = () => (
                 <li>Link chia sẻ và link thách đấu: chứa tên game và điểm số; link thách đấu hết hạn sau 7 ngày.</li>
                 <li>Nhóm bạn: thành viên trong nhóm thấy điểm và chuỗi ngày của nhau, không có tin nhắn.</li>
                 <li>Báo cáo vi phạm bạn gửi cho chúng tôi.</li>
+                <li>
+                    Khiếu nại bản quyền: tên, địa chỉ, email, điện thoại, số giấy tờ (nếu bạn nhập) và chứng cứ. Bên đưa game chỉ nhận tên, tác phẩm, căn cứ và chứng cứ của
+                    bạn. Hồ sơ được giữ để giải quyết tranh chấp.
+                </li>
+                <li>Bản khai quyền của studio: tên pháp lý, quốc gia, họ tên người ký, thời điểm ký. Chỉ đội Game9K xem.</li>
             </UL>
 
             <H2>4. Dữ liệu kỹ thuật</H2>

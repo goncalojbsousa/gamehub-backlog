@@ -2603,8 +2603,6 @@ const pt: Catalogue = {
         "O portal de estúdios é para maiores de 18 anos. Informe primeiro seu ano de nascimento.",
     "studio.setBirthYear":
         "Informar ano de nascimento",
-    "studio.termsPending":
-        "Os termos para estúdios aguardam revisão jurídica. Até lá, o portal abre só com código de convite e o Game9K ainda não divide receita.",
     "studio.roleOwner":
         "Proprietário",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const pt: Catalogue = {
         "Abrir um estúdio",
     "studio.openAnother":
         "Abrir outro estúdio",
-    "studio.openLead":
-        "Digite o código de convite de 8 caracteres que o Game9K enviou. Cada código vale uma vez e expira em 30 dias. Você pode participar de até 3 estúdios.",
-    "studio.code":
-        "Código de convite",
     "studio.name":
         "Nome do estúdio",
     "studio.email":
@@ -2679,6 +2673,8 @@ const pt: Catalogue = {
         "Precisa de ajustes",
     "studio.status.REJECTED":
         "Recusado",
+    "studio.status.WITHDRAWN":
+        "Retirado",
     "studio.gatesTitle":
         "Os 4 compromissos do estúdio",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const pt: Catalogue = {
         "Aprovar",
     "footer.forStudios":
         "Para estúdios de jogos",
+    "footer.copyright":
+        "Reclamações de direitos autorais",
     "studio.f.image":
         "Link da imagem de capa",
     "studio.f.imageHint":

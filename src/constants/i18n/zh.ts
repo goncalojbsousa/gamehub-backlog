@@ -2603,8 +2603,6 @@ const zh: Catalogue = {
         "工作室门户仅限 18 岁及以上用户。请先填写出生年份。",
     "studio.setBirthYear":
         "填写出生年份",
-    "studio.termsPending":
-        "工作室条款正在等待律师审核。在此之前，门户仅凭邀请码开放，Game9K 暂不分成。",
     "studio.roleOwner":
         "所有者",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const zh: Catalogue = {
         "开设工作室",
     "studio.openAnother":
         "再开设一个工作室",
-    "studio.openLead":
-        "输入 Game9K 发给你的 8 位邀请码。每个码只能用一次，30 天后失效。每人最多加入 3 个工作室。",
-    "studio.code":
-        "邀请码",
     "studio.name":
         "工作室名称",
     "studio.email":
@@ -2679,6 +2673,8 @@ const zh: Catalogue = {
         "需要修改",
     "studio.status.REJECTED":
         "已拒绝",
+    "studio.status.WITHDRAWN":
+        "已撤回",
     "studio.gatesTitle":
         "工作室的 4 项承诺",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const zh: Catalogue = {
         "通过",
     "footer.forStudios":
         "游戏工作室专区",
+    "footer.copyright":
+        "版权投诉",
     "studio.f.image":
         "封面图片链接",
     "studio.f.imageHint":

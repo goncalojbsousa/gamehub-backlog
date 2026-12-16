@@ -2605,8 +2605,6 @@ const vi = {
         "Cổng studio dành cho người từ 18 tuổi. Hãy nhập năm sinh của bạn trước.",
     "studio.setBirthYear":
         "Nhập năm sinh",
-    "studio.termsPending":
-        "Điều khoản studio đang chờ luật sư duyệt. Trong lúc này cổng chỉ mở bằng mã mời, và Game9K chưa chia doanh thu.",
     "studio.roleOwner":
         "Chủ studio",
     "studio.roleMember":
@@ -2629,10 +2627,6 @@ const vi = {
         "Mở studio",
     "studio.openAnother":
         "Mở thêm studio",
-    "studio.openLead":
-        "Nhập mã mời 8 ký tự Game9K gửi cho bạn. Mỗi mã dùng một lần, hết hạn sau 30 ngày. Mỗi người thuộc tối đa 3 studio.",
-    "studio.code":
-        "Mã mời",
     "studio.name":
         "Tên studio",
     "studio.email":
@@ -2681,6 +2675,8 @@ const vi = {
         "Cần sửa",
     "studio.status.REJECTED":
         "Từ chối",
+    "studio.status.WITHDRAWN":
+        "Đã rút",
     "studio.gatesTitle":
         "4 cam kết của studio",
     "studio.gatesNote":
@@ -2755,6 +2751,8 @@ const vi = {
         "Duyệt",
     "footer.forStudios":
         "Dành cho studio game",
+    "footer.copyright":
+        "Khiếu nại bản quyền",
     "studio.f.image":
         "Link ảnh bìa",
     "studio.f.imageHint":

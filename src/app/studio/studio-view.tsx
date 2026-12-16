@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * E1 · `/studio`: open a studio with an admin invite code, then follow each
+ * E1 · `/studio`: how the portal works, open a studio, then follow each
  * game the studio sent (status, review note, working days waited).
  * Signed-in adults only; up to 3 studios each.
  */
@@ -13,10 +13,14 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { MAX_STUDIOS_PER_USER, QA_WORKING_DAYS } from '@/src/lib/studio/rules';
 import type { StudioView as Studio } from '@/src/lib/studio/server';
-import { StatusPill, StudioGate, TermsPending, api, card, input, primary, secondary, useStudioError } from './studio-shared';
+import { StatusPill, StudioGate, api, card, input, primary, secondary, useStudioError } from './studio-shared';
+import { StudioClaims } from './studio-claims';
+import { StudioGuide } from './studio-guide';
+import { useStudioCopy } from './copy';
 
 export function StudioView() {
     const { t } = useLanguage();
+    const c = useStudioCopy();
     const { status } = useSession();
     const errorText = useStudioError();
     const [studios, setStudios] = useState<Studio[] | null>(null);
@@ -50,6 +54,7 @@ export function StudioView() {
             <div className="container mx-auto max-w-3xl px-4 py-6">
                 {header}
                 <StudioGate kind={blocked ?? 'signin'} next="/studio" />
+                <StudioGuide />
             </div>
         );
     }
@@ -67,12 +72,20 @@ export function StudioView() {
         } else setMessage(errorText(r.data.error));
     }
 
+    async function withdraw(id: string) {
+        if (!window.confirm(c.withdrawConfirm)) return;
+        setBusy(true);
+        const r = await api<{ error?: string }>(`/api/studio/submissions/${id}/withdraw`, { method: 'POST' });
+        setBusy(false);
+        if (r.ok) void load();
+        else setMessage(errorText(r.data.error));
+    }
+
     const canOpen = (studios?.length ?? 0) < MAX_STUDIOS_PER_USER;
 
     return (
         <div className="container mx-auto max-w-3xl px-4 py-6">
             {header}
-            <TermsPending />
             {failed && <p className="mt-4 text-sm text-red-600">{t('studio.err.generic')}</p>}
 
             {studios?.map((s) => (
@@ -122,7 +135,7 @@ export function StudioView() {
                                             {g.reviewerNote}
                                         </p>
                                     )}
-                                    {g.gameSlug && (
+                                    {g.gameSlug && g.status === 'APPROVED' && (
                                         <div className="mt-2 flex flex-wrap gap-2">
                                             <Link href={`/studio/games/${g.gameSlug}`} className={secondary}>
                                                 {t('studio.viewStats')}
@@ -137,10 +150,16 @@ export function StudioView() {
                                             {t(g.status === 'REJECTED' ? 'studio.resubmitOnce' : 'studio.resubmit')}
                                         </Link>
                                     )}
+                                    {g.canWithdraw && (
+                                        <button type="button" disabled={busy} onClick={() => void withdraw(g.id)} className="mt-1 block min-h-11 text-sm text-color_text_sec underline underline-offset-4 hover:text-color_text">
+                                            {c.withdraw}
+                                        </button>
+                                    )}
                                 </li>
                             ))}
                         </ul>
                     )}
+                    <StudioClaims claims={s.claims} onChange={() => void load()} />
                 </section>
             ))}
 
@@ -149,18 +168,7 @@ export function StudioView() {
                     <h2 id="open-studio" className="text-lg font-semibold text-color_text">
                         {t(studios.length ? 'studio.openAnother' : 'studio.openTitle')}
                     </h2>
-                    <p className="text-sm text-color_text_sec">{t('studio.openLead')}</p>
-                    <label className="block text-sm font-medium text-color_text">
-                        {t('studio.code')}
-                        <input
-                            className={`${input} mt-1 font-mono uppercase tracking-widest`}
-                            value={form.code}
-                            onChange={(e) => setForm({ ...form, code: e.target.value })}
-                            autoComplete="off"
-                            maxLength={12}
-                            required
-                        />
-                    </label>
+                    <p className="text-sm text-color_text_sec">{c.openLead}</p>
                     <label className="block text-sm font-medium text-color_text">
                         {t('studio.name')}
                         <input className={`${input} mt-1`} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} minLength={2} maxLength={60} required />
@@ -176,6 +184,16 @@ export function StudioView() {
                             required
                         />
                     </label>
+                    <label className="block text-sm font-medium text-color_text">
+                        {c.code}
+                        <input
+                            className={`${input} mt-1 font-mono uppercase tracking-widest`}
+                            value={form.code}
+                            onChange={(e) => setForm({ ...form, code: e.target.value })}
+                            autoComplete="off"
+                            maxLength={12}
+                        />
+                    </label>
                     <button type="submit" className={primary} disabled={busy}>
                         {t('studio.open')}
                     </button>
@@ -187,6 +205,7 @@ export function StudioView() {
                     {message}
                 </p>
             )}
+            {studios && <StudioGuide />}
         </div>
     );
 }
