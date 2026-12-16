@@ -1,7 +1,10 @@
+import { gameJsonLd } from '@/src/lib/catalog/jsonld';
+import { defaultLocale } from '@/src/constants/locales';
+import { translations } from '@/src/constants/translations';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { isRemovedGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, isRemovedGame } from '@/src/data/playcombo';
 import { findAnyGame, findGame, gameCredit, playableGames } from '@/src/lib/catalog/studio';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { loadSpeed } from '@/src/lib/shelves/server';
@@ -24,9 +27,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { id } = await params;
     const game = await findGame(id);
     if (!game) return { title: 'Game9K — Instant-play arcade', robots: { index: false } };
+    const title = `${game.title} — Game9K`;
+    const image = cardImageUrl(game.image, 600);
     return {
-        title: `${game.title} — Game9K`,
+        title,
         description: game.description.slice(0, 160),
+        alternates: { canonical: `/play/${game.id}` },
+        // A link sent in a chat shows this game, not the site.
+        openGraph: {
+            title: game.title,
+            description: `Chơi ngay trên Game9K, không cần cài đặt. ${game.description}`.slice(0, 200),
+            siteName: 'Game9K',
+            type: 'website',
+            url: `/play/${game.id}`,
+            images: [{ url: image || '/url-image.webp', alt: game.title }],
+        },
+        twitter: { card: 'summary' }, // covers are square or 4:3
     };
 }
 
@@ -55,7 +71,13 @@ export default async function PlayGamePage({ params }: PageProps) {
     const suggestions = pickLighter(pool, await loadSpeed(), hashIndex(game.id, Math.max(pool.length, 1)), 3)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));
 
-    return <PlayGameFrame game={game} suggestions={suggestions} credit={await gameCredit(id)} age={age} />;
+    const credit = await gameCredit(id);
+    return (
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key)) }} />
+            <PlayGameFrame game={game} suggestions={suggestions} credit={credit} age={age} />
+        </>
+    );
 }
 
 /** Stable pick per game, so every page does not suggest the same three. */

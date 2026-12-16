@@ -7,6 +7,7 @@ import { parseSort, sortCategory } from '@/src/lib/shelves/category';
 import { HOME_SHELF_IDS, type HomeShelfId } from '@/src/lib/shelves/shared';
 import { categorySignals, shelfLists } from '@/src/lib/shelves/server';
 import { playableGames } from '@/src/lib/catalog/studio';
+import { PROMOTED_AGE } from '@/src/data/age-ratings';
 import { paginate } from '@/src/lib/paginate';
 import { GamesView } from './games-view';
 
@@ -17,8 +18,6 @@ import { GamesView } from './games-view';
  * is not a valid Page export field").
  */
 const GAMES_PER_PAGE = 36;
-/** Same limit as the homepage rails: without a known age (D3), no 18+ games. */
-const SHELF_AGE_LIMIT = '16+';
 
 type Search = { category?: string; shelf?: string; page?: string; sort?: string };
 
@@ -83,7 +82,7 @@ export default async function GamesPage({
         list = `shelf=${shelf}`;
         label = t[`home.shelf.${shelf}` as TranslationKey];
         subtitle = t[`home.shelf.${shelf}Sub` as TranslationKey];
-        const slugs = (await shelfLists(SHELF_AGE_LIMIT))[shelf] ?? [];
+        const slugs = (await shelfLists(PROMOTED_AGE))[shelf] ?? [];
         const byId = new Map(playable.map((game) => [game.id, game]));
         const games = slugs.map((slug) => byId.get(slug)).filter((game): game is PlayComboGame => Boolean(game));
         // The default is the shelf's own order, so page 1 opens like the rail did.
