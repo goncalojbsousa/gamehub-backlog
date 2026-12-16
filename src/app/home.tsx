@@ -81,13 +81,19 @@ export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
         </div>
       </div>
 
-      {/* One quiet pointer to the explainer for anyone who wants the story. */}
+      {/* Quiet pointers: why Game9K, for parents, for studios. */}
       <div className="container mx-auto px-4 lg:px-8">
-        <p className="text-center text-sm text-color_text_sec">
-          <Link href="/about" className="text-color_accent hover:underline">
-            {t('home.aboutLink')}
+        <nav aria-label="Game9K" className="flex flex-wrap justify-center gap-x-8 text-sm">
+          <Link href="/about" className="inline-flex min-h-11 items-center text-color_accent hover:underline">
+            {t('about.reasonsTitle')}
           </Link>
-        </p>
+          <Link href="/parents" className="inline-flex min-h-11 items-center text-color_accent hover:underline">
+            {t('footer.forParents')}
+          </Link>
+          <Link href="/studio" className="inline-flex min-h-11 items-center text-color_accent hover:underline">
+            {t('footer.forStudios')}
+          </Link>
+        </nav>
       </div>
 
       <div className="mt-16">

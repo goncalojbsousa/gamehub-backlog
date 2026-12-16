@@ -16,7 +16,7 @@ Ngày: 16/12/2026. Phục vụ ba điều chủ dự án muốn Game9K làm tố
 - **Con phải tự bật.** Người lạ dụ trẻ vào một nhóm “gia đình” không thấy gì. Khi con tắt, ba mẹ thấy là đã tắt và giới hạn của ba mẹ ngừng áp dụng; giới hạn theo luật (60 phút mỗi game, 180 phút mỗi ngày) vẫn giữ.
 - Giới hạn của ba mẹ chỉ **ngắn hơn** luật. Ở nhiều nhóm thì lấy số nhỏ nhất. Máy nhớ giới hạn gần nhất nên khi mất mạng vẫn áp dụng.
 - Thành viên khác (cô, bác, bạn) không thấy ai dưới 18 tuổi và không thấy giờ chơi.
-- **Gửi trực tiếp:** nút “Chia sẻ” của game → chọn người nhà → game hiện ở trang chủ người nhận. Kèm 1 trong 4 câu có sẵn, không có chữ tự do. Tối đa 20 game mỗi người mỗi ngày. Không gửi được game 18+ cho người dưới 18 tuổi hoặc chưa khai năm sinh.
+- **Gửi trực tiếp:** nút “Chia sẻ” của game → chọn người nhà → game hiện ở trang chủ người nhận. Kèm 1 trong 4 câu có sẵn, không có chữ tự do. Tối đa 20 game mỗi người mỗi ngày. Không gửi được game có nhãn tuổi cao hơn tuổi người nhận; người chưa khai năm sinh thì không nhận được game 18+.
 - **Gửi gián tiếp:** link Zalo, Messenger hoặc sao chép, người nhận không cần tài khoản.
 - Người gửi thấy “Đã chơi” khi người nhận mở game sau lúc gửi.
 

@@ -494,43 +494,7 @@ const vi = {
     "about.title":
         "Về Game9K",
     "about.subtitle":
-        "Cổng game chơi ngay cho mọi người: mở là chơi, thấy mình tiến bộ, rủ bạn cùng chơi.",
-    "about.missionTitle":
-        "Sứ mệnh của chúng tôi",
-    "about.missionP1":
-        "Game9K chọn lọc những game web hay nhất để bạn chơi ngay trên điện thoại hay máy tính, không cài đặt và không cần tài khoản.",
-    "about.missionP2":
-        "Mỗi lượt chơi đều được tính: kỷ lục, chuỗi ngày và kỹ năng của bạn lớn dần qua mọi game, và một đường link là đủ để rủ bạn bè vào cùng.",
-    "about.communityTitle":
-        "Do cộng đồng xây dựng",
-    "about.communityP1":
-        "Nhưng Game9K không chỉ là công cụ cá nhân; đây là nền tảng do người chơi xây dựng, vì người chơi.",
-    "about.communityP2":
-        "Dù bạn muốn khám phá tựa game mới, phân loại bộ sưu tập hiện có hay chia sẻ danh sách game với bạn bè, Game9K đều đáp ứng được. Mục tiêu của chúng tôi là gắn kết game thủ, tạo nên không gian để bạn chia sẻ trải nghiệm và tìm ra trải nghiệm mới.",
-    "about.offerTitle":
-        "Chúng tôi mang lại gì",
-    "about.offer1Title":
-        "Quản lý game",
-    "about.offer1Text":
-        "Sắp xếp bộ sưu tập game với trạng thái tuỳ chỉnh, theo dõi tiến độ và phân loại cá nhân hoá.",
-    "about.offer2Title":
-        "Khám phá",
-    "about.offer2Text":
-        "Khám phá hàng nghìn game với bộ lọc tìm kiếm nâng cao, tựa game xu hướng và gợi ý cá nhân hoá.",
-    "about.offer3Title":
-        "Cộng đồng",
-    "about.offer3Text":
-        "Kết nối với game thủ khác, chia sẻ hành trình chơi game và khám phá tựa game mới qua các tính năng cộng đồng.",
-    "about.offer4Title":
-        "Đa nền tảng",
-    "about.offer4Text":
-        "Truy cập thư viện game từ bất cứ đâu nhờ thiết kế responsive hoạt động trên mọi thiết bị.",
-    "about.futureTitle":
-        "Hướng tới tương lai",
-    "about.futureP1":
-        "Giai đoạn tiếp theo, Game9K mở cổng cho studio game Việt Nam: nộp game, xem số liệu thật và nhận phần lớn doanh thu.",
-    "about.futureP2":
-        "Bạn có thể xem toàn bộ kế hoạch trên trang Lộ trình. Chúc bạn chơi vui!",
+        "Game hay đã chọn lọc, chơi ngay trên điện thoại. Bạn thấy mình tiến bộ, cả nhà chơi cùng nhau, cha mẹ yên tâm.",
     "about.contactTitle":
         "Liên hệ",
     "about.contactText":
@@ -1422,11 +1386,11 @@ const vi = {
     "err.reviewsLoadFailed":
         "Không tải được đánh giá. Vui lòng thử lại sau.",
     "meta.title":
-        "Game9K — To-do list game đáng chơi của bạn",
+        "Game9K — Game hay chọn lọc, cả nhà cùng chơi",
     "meta.description":
-        "Game9K giúp bạn quản lý to-do list game đáng chơi: đánh dấu game chưa chơi, đang chơi, đã hoàn thành hoặc tạm dừng, sắp xếp thứ tự ưu tiên và so sánh giá trước khi mua.",
+        "Chơi ngay game lành mạnh trên điện thoại và máy tính, không cài đặt. Có cấp độ, chuỗi ngày, nhóm bạn, nhóm gia đình và giới hạn giờ chơi cho người dưới 18 tuổi.",
     "meta.keywordBacklog":
-        "to-do list game đáng chơi",
+        "game lành mạnh cho gia đình",
     "meta.keywordVideoGames":
         "trò chơi điện tử",
     "meta.keywordTracker":
@@ -1442,11 +1406,11 @@ const vi = {
     "play.title":
         "Kho game chơi ngay",
     "play.subtitle":
-        "{count} game trình duyệt miễn phí, không cần cài đặt. Đây là nguồn thứ hai — bạn vẫn thêm vào to-do list game đáng chơi và đánh giá như game IGDB.",
+        "{count} game miễn phí, mở là chơi, không cần cài đặt. Không có cờ bạc hay game bài.",
     "play.nav":
         "Chơi ngay",
     "play.sourceArcade":
-        "Nguồn: Game9K — game nhúng, có lưu vào to-do list và đánh giá được",
+        "Game9K, game chạy từ máy chủ của nhà phát hành",
     "play.sourceIgdb":
         "Nguồn: IGDB — game bạn theo dõi trong to-do list",
     "play.searchPlaceholder":
@@ -1693,8 +1657,6 @@ const vi = {
         "Đã bỏ qua",
     "gamif.family.parentInviteHint":
         "Bạn chưa cần bật góc gia đình để mời: phụ huynh không chia sẻ dữ liệu, chỉ người chơi mới cần bật trước khi nhận lời mời.",
-    "home.aboutLink":
-        "Tìm hiểu thêm về Game9K →",
     "play.slowTitle":
         "Tải chậm, thử game nhẹ hơn?",
     "play.roundDoneAsk":
@@ -1972,7 +1934,7 @@ const vi = {
     "time.hitDay":
         "Bạn đã chơi đủ {minutes} phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
     "time.ageTitle":
-        "Game này dành cho người trên 18 tuổi",
+        "Game này dành cho người từ {age} tuổi",
     "time.ageBlocked":
         "Hãy thử một game khác trên trang chủ nhé.",
     "time.seeToday":
@@ -2484,47 +2446,47 @@ const vi = {
     "roadmap.item.6.0.0.features.2":
         "Trang Game9K cho doanh nghiệp công khai",
     "about.reasonsTitle":
-        "10 lý do chơi trên Game9K",
+        "10 điều làm nên Game9K",
     "about.reason1Title":
-        "Tiếng Việt từ gốc",
+        "Chỉ giải trí lành mạnh",
     "about.reason1Text":
-        "Giao diện, tìm kiếm và hướng dẫn bằng tiếng Việt, kèm 11 ngôn ngữ khác.",
+        "Không cờ bạc, game bài, mạt chược hay cá cược. Game9K đã gỡ hết khỏi kho và không nhận loại này từ studio.",
     "about.reason2Title":
-        "Game mở nhanh được ưu tiên",
+        "Game được chọn lọc",
     "about.reason2Text":
-        "Thời gian tải được đo và tính vào điểm chất lượng; game chậm tự xuống kệ.",
+        "Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
     "about.reason3Title":
-        "Làm cho điện thoại trước",
+        "Chơi mà thấy mình tiến bộ",
     "about.reason3Text":
-        "Không cần cài đặt; trang tải dần, nút to, form mở dạng tấm trượt từ đáy.",
+        "Cấp độ, huy hiệu, 6 kỹ năng và chuỗi ngày có ngày nghỉ, gom từ mọi game bạn chơi.",
     "about.reason4Title":
-        "Kệ game tuyển chọn, điểm công khai",
+        "Chơi cùng nhóm bạn",
     "about.reason4Text":
-        "Mỗi game có điểm Q; bấm vào để xem vì sao game được lên kệ.",
+        "Đua XP mỗi tuần trong nhóm, gửi link thách đấu. Không có chat nên không có người lạ nhắn tin.",
     "about.reason5Title":
-        "Thấy mình tiến bộ",
+        "Cha mẹ yên tâm",
     "about.reason5Text":
-        "Cấp độ, kỷ lục, 6 kỹ năng, chuỗi ngày và tổng kết năm, gom từ mọi game bạn chơi.",
+        "Tài khoản dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày, hồ sơ riêng tư, không mở được game quá tuổi.",
     "about.reason6Title":
-        "Rủ bạn qua Zalo",
+        "Cả nhà cùng chơi",
     "about.reason6Text":
-        "Gửi thẻ kết quả hoặc link thách đấu; nhóm bạn có chuỗi ngày và bảng điểm chung.",
+        "Lập nhóm cho cả nhà, cùng đua điểm mỗi tuần và vượt kỷ lục của nhau.",
     "about.reason7Title":
-        "Mỗi ngày một thử thách",
+        "Gửi game cho con, trực tiếp hoặc qua link",
     "about.reason7Text":
-        "Thử thách hằng ngày, chuỗi ngày có ngày nghỉ, và sự kiện theo mùa như Giáng Sinh.",
+        "Trong nhóm gia đình, game hiện thẳng ở trang chủ của con. Hoặc gửi link qua Zalo, Messenger: con bấm là chơi, không cần tài khoản.",
     "about.reason8Title":
-        "Đúng luật Việt Nam",
+        "Mở là chơi",
     "about.reason8Text":
-        "Giới hạn giờ chơi cho người dưới 18 tuổi; không game bài, không cá cược.",
+        "Không cài đặt, không cần tài khoản. Làm cho điện thoại trước, có tiếng Việt và 11 ngôn ngữ khác.",
     "about.reason9Title":
-        "Chơi ngay, tài khoản để sau",
+        "Tự làm game, gửi game",
     "about.reason9Text":
-        "Tiến trình lưu trên máy bạn; đăng nhập Zalo khi muốn giữ nó trên mọi thiết bị.",
+        "Vẽ màn chơi của bạn rồi thách bạn bè. Studio gửi game mà vẫn giữ bản quyền.",
     "about.reason10Title":
-        "Minh bạch, không câu người dùng bằng tiền",
+        "Nói thật, làm rõ",
     "about.reason10Text":
-        "Công thức tuyển chọn công khai; không thưởng tiền cho giới thiệu, không số người dùng ảo.",
+        "Cách chấm điểm công khai, không thưởng tiền khi mời bạn, không số người dùng ảo.",
     "adm.tabCuration":
         "Duyệt game",
     "cur.shelf.FEATURED":
@@ -2735,6 +2697,8 @@ const vi = {
         "Từ chối",
     "stq.action.approve":
         "Duyệt",
+    "footer.forParents":
+        "Dành cho phụ huynh",
     "footer.forStudios":
         "Dành cho studio game",
     "footer.copyright":

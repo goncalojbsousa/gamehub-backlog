@@ -36,11 +36,16 @@ export function isMinor(birthYear: number | null | undefined, year: number = vnY
     return year - birthYear <= 18;
 }
 
+/** Full years, on the safe side: the birthday is taken as still to come this year. */
+export function safeAge(birthYear: number, year: number = vnYear()): number {
+    return year - birthYear - 1;
+}
+
 export type AgeBucket = '<13' | '13-15' | '16-17' | '18+';
 
 /** Analytics bucket (spec §B: the year itself is never sent). */
 export function ageBucket(birthYear: number, year: number = vnYear()): AgeBucket {
-    const age = year - birthYear - 1; // safe side, as isMinor
+    const age = safeAge(birthYear, year);
     if (age < 13) return '<13';
     if (age < 16) return '13-15';
     if (age < 18) return '16-17';

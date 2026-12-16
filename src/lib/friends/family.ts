@@ -13,7 +13,8 @@
 
 import { prisma } from '@/src/lib/prisma';
 import { findGame, gameLookup } from '@/src/lib/catalog/studio';
-import { isMinor } from '@/src/lib/player/age';
+import { minAge } from '@/src/data/age-ratings';
+import { isMinor, safeAge } from '@/src/lib/player/age';
 import { vnDay } from '@/src/lib/player/ids';
 import { GIFTS_PER_DAY, type GiftNote } from './rules';
 import { FriendsError } from './server';
@@ -228,7 +229,9 @@ export async function sendGift(playerId: string, gift: { groupId: string; to: st
         prisma.gameCuration.findUnique({ where: { gameSlug: gift.gameSlug }, select: { shelf: true, ageRating: true } }),
     ]);
     if (!game || curation?.shelf === 'HIDDEN' || curation?.shelf === 'REMOVED') throw new FriendsError('family.no_game', 404);
-    if (curation?.ageRating === '18+' && !isAdult(to)) throw new FriendsError('family.too_old', 403);
+    // No birth year (a guest): only 18+ games are held back, as on the play page.
+    const need = minAge(game, curation?.ageRating);
+    if (to.birthYear === null ? need >= 18 : safeAge(to.birthYear) < need) throw new FriendsError('family.too_old', 403);
     await prisma.$transaction(async (tx) => {
         // One sender at a time, so the daily cap holds.
         await tx.$queryRaw`SELECT "id" FROM "Player" WHERE "id" = ${playerId}::uuid FOR UPDATE`;

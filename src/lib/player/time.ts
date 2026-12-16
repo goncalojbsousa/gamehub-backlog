@@ -7,8 +7,10 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
+import { minAge } from '@/src/data/age-ratings';
+import { findAnyGame } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
-import { DAY_LIMIT_MS, isMinor, type AgeInfo } from '@/src/lib/player/age';
+import { DAY_LIMIT_MS, isMinor, safeAge, type AgeInfo } from '@/src/lib/player/age';
 import type { Writer } from '@/src/lib/player/server';
 
 const asDate = (day: string) => new Date(`${day}T00:00:00.000Z`);
@@ -56,8 +58,9 @@ export interface TimeReport extends AgeInfo {
     /** Today's time in `game`, when asked. */
     gameMs: number | null;
     pendingBirthYear: number | null;
-    /** The asked game is rated 18+ and this account is a minor. */
+    /** The asked game is for older players than this under-18 account; `requiredAge` says from what age. */
     blockedByAge: boolean;
+    requiredAge: number;
 }
 
 export async function timeReport(writer: Writer, opts: { game?: string | null; days?: number } = {}): Promise<TimeReport> {
@@ -93,10 +96,14 @@ export async function timeReport(writer: Writer, opts: { game?: string | null; d
         .sort((a, b) => b.ms - a.ms);
     const birthYear = user?.birthYear ?? null;
     const minor = isMinor(birthYear);
-    const rating =
-        minor && opts.game
-            ? (await prisma.gameCuration.findUnique({ where: { gameSlug: opts.game }, select: { ageRating: true } }))?.ageRating
-            : null;
+    let requiredAge = 0;
+    if (minor && opts.game) {
+        const [game, row] = await Promise.all([
+            findAnyGame(opts.game),
+            prisma.gameCuration.findUnique({ where: { gameSlug: opts.game }, select: { ageRating: true } }),
+        ]);
+        if (game) requiredAge = minAge(game, row?.ageRating);
+    }
     return {
         birthYear,
         minor,
@@ -107,6 +114,7 @@ export async function timeReport(writer: Writer, opts: { game?: string | null; d
         history,
         gameMs: opts.game ? (games.find((g) => g.gameSlug === opts.game)?.ms ?? 0) : null,
         pendingBirthYear: user?.birthYearRequested ?? null,
-        blockedByAge: rating === '18+',
+        blockedByAge: requiredAge > 0 && birthYear !== null && safeAge(birthYear) < requiredAge,
+        requiredAge,
     };
 }
