@@ -58,6 +58,25 @@ function pageActive(): boolean {
     return typeof document !== 'undefined' && document.visibilityState === 'visible' && document.hasFocus();
 }
 
+/**
+ * A guest's progress (XP, bests, streak) lives in IndexedDB until they sign in.
+ * After their first finished round, ask the browser not to clear it when the
+ * device runs short of space. Chromium and Safari decide silently from how
+ * much the site is used. Firefox would show a permission prompt instead, which
+ * a child should not meet after a round, so it is not asked there. Once per page view.
+ */
+let persistAsked = false;
+function keepProgress() {
+    if (persistAsked) return;
+    persistAsked = true;
+    if (/Firefox\//.test(navigator.userAgent)) return;
+    try {
+        void navigator.storage?.persist?.().catch(() => undefined);
+    } catch {
+        /* not supported */
+    }
+}
+
 export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>): PlaySession {
     const player = useOptionalPlayer();
     const record = player?.record;
@@ -147,6 +166,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 resultOpen.current = false;
                 return;
             }
+            keepProgress();
             const beatPreviousBest = score !== null && r.personalBest && r.previousBest !== null;
             const xp = estimateXp({
                 roundsToday: r.day?.rounds ?? 1,
