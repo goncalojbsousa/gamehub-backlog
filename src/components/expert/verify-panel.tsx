@@ -138,7 +138,7 @@ function FormDetail({ id, data, reloadAll }: { id: string; data: Overview; reloa
     return (
         <div className="grid gap-4 xl:grid-cols-[16rem_1fr_1.2fr]">
             <section className="space-y-2">
-                <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-neutral-800">
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-neutral-800 xl:aspect-[3/4]">
                     {play && f.gameUrl ? (
                         <iframe src={f.gameUrl} title={f.gameTitle} className="h-full w-full" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-pointer-lock" />
                     ) : (

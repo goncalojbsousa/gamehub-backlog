@@ -227,6 +227,23 @@ Mã lỗi: `unauthorized`, `forbidden`, `not_found`, `invalid`, `locked` (đề 
 - `tools/db-test/s4_expert.test.sql`: các ràng buộc ở mục 4.2.
 - `tests/player/s4-expert.test.ts`: luật thuần (`src/lib/expert/rules.ts`): đánh số mã, phiên bản, điều kiện đạt phiếu, số chữ ký, so ngưỡng, luật cổng, hàm gửi mail giả, huy hiệu không vào khung chơi.
 
+### 8.1 Đã chạy (16/12/2026)
+
+| Lệnh | Kết quả |
+|---|---|
+| `npx prisma generate` | OK |
+| `npx tsc --noEmit` | OK |
+| `npm run lint` | Không lỗi, không cảnh báo |
+| `npm run test:db` | 55 migration, mọi file test đạt (có `s4_expert.test.sql`) |
+| `npm run test:player` | Đạt hết (có `s4-expert.test.ts`, 10 test) |
+| `npm run build` | OK (lỗi `DATABASE_URL` trong log là bình thường) |
+| `npm run perf:budget` | Đạt; `/play/[id]` 219,0/235 kB |
+| `npm run test:mobile` | 60/60 |
+
+Màn hình X1–X4 và huy hiệu X5 đã chụp trên điện thoại 390×844 và desktop 1280×900 bằng một trang xem trước tạm (dữ liệu giả qua Playwright, không commit, vì trang thật cần đăng nhập và database): không lỗi JavaScript, không tràn ngang.
+
+**Ngân sách tải:** khoá dịch tiếng Việt nằm sẵn trong mọi trang, nên 246 khoá `xp.*` của S4 thêm khoảng 4,8 kB gzip vào mọi trang (phần lớn là chữ của trang quản trị). Nếu các luồng khác cũng thêm nhiều khoá và trang chạm ngân sách, PM có thể tách khoá chỉ dùng ở trang quản trị ra một gói riêng tải khi mở `/admin`.
+
 ## 9. Việc cần PM nối
 
 1. **Thẻ game trên lưới** (`src/components/...` thẻ game của kệ, không thuộc S4): thêm `<ExpertMark />` ở góc trái trên khi `slug` nằm trong `expertVerifiedSlugs()`. Trang/kệ là server thì truyền tập slug xuống; component không có JS phía trình duyệt.
@@ -239,6 +256,7 @@ Mã lỗi: `unauthorized`, `forbidden`, `not_found`, `invalid`, `locked` (đề 
 5. **Biến môi trường** (chủ dự án đặt trên Vercel): `RESEND_API_KEY`, `EXPERT_MAIL_FROM` để gửi mã ký. Chưa đặt thì tiến sĩ không ký được ở production.
 6. Áp migration `20261223090000_expert_verification` lên Supabase ở đợt cuối, ghi `_prisma_migrations` kèm SHA-256.
 7. Nếu muốn huy hiệu cả trên `/game/[slug]` (trang IGDB): 1 import + `<ExpertBadge gameSlug=... />`.
+8. Kế hoạch ghi "thêm 1 tab vào `src/app/admin/page.tsx`", còn phiếu giao việc ghi `admin-dashboard.tsx`: S4 thêm đúng một mục link "Chuyên môn" vào thanh tab trong `src/components/admin/admin-dashboard.tsx` (dẫn sang `/admin/expert`), không sửa `src/app/admin/page.tsx`.
 
 ## 10. Quyết định đã chọn khi chưa rõ (không hỏi lại chủ dự án)
 

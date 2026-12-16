@@ -78,12 +78,12 @@ export function SoftLaunchPanel({ data, reload }: { data: Overview; reload: () =
                         <p className="mt-1 text-sm text-color_text_sec">{t('xp.soft.sample', { players: b.players, loads: b.loads })}</p>
                         {!b.enoughPlayers && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">{t('xp.soft.few')}</p>}
                         <div className="mt-3 overflow-x-auto">
-                            <table className="w-full text-sm">
+                            <table className="w-full text-xs sm:text-sm">
                                 <thead>
                                     <tr className="text-left text-xs text-color_text_sec">
                                         <th className="py-2 font-medium">{t('xp.soft.metric')}</th>
-                                        <th className="py-2 text-right font-medium">{t('xp.soft.result')}</th>
-                                        <th className="py-2 text-right font-medium">{t('xp.soft.threshold')}</th>
+                                        <th className="px-1 py-2 text-right font-medium">{t('xp.soft.result')}</th>
+                                        <th className="px-1 py-2 text-right font-medium">{t('xp.soft.threshold')}</th>
                                         <th className="py-2" />
                                     </tr>
                                 </thead>
@@ -97,14 +97,14 @@ export function SoftLaunchPanel({ data, reload }: { data: Overview; reload: () =
                                                     {t(`xp.metric.${k}` as TranslationKey)}
                                                     {manualKey && <span className="block text-xs text-color_text_sec">{t('xp.soft.manual')}</span>}
                                                 </td>
-                                                <td className={`py-2 text-right font-semibold ${pass ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}`}>
+                                                <td className={`px-1 py-2 text-right font-semibold ${pass ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}`}>
                                                     {manualKey && data.viewer.isAdmin ? (
-                                                        <input inputMode="decimal" aria-label={t(`xp.metric.${k}` as TranslationKey)} value={manual[manualKey]} onChange={(e) => setManual({ ...manual, [manualKey]: e.target.value })} className={`${field} ml-auto w-24 text-right`} />
+                                                        <input inputMode="decimal" aria-label={t(`xp.metric.${k}` as TranslationKey)} value={manual[manualKey]} onChange={(e) => setManual({ ...manual, [manualKey]: e.target.value })} className={`${field} ml-auto w-16 px-2 text-right sm:w-24`} />
                                                     ) : (
                                                         fmt(k, metrics[k])
                                                     )}
                                                 </td>
-                                                <td className="py-2 text-right text-color_text_sec">{limit(k, b.thresholds[k])}</td>
+                                                <td className="whitespace-nowrap px-1 py-2 text-right text-color_text_sec">{limit(k, b.thresholds[k])}</td>
                                                 <td className="py-2 pl-2 text-right">{pass ? <Pill tone="ok">{t('xp.soft.pass')}</Pill> : <Pill tone="bad">{t('xp.soft.fail')}</Pill>}</td>
                                             </tr>
                                         );

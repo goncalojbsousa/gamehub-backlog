@@ -167,10 +167,10 @@ function BriefEditor({ id, data, reloadAll }: { id: string; data: Overview; relo
                         {!canEdit ? (
                             <ul className="mt-1 divide-y divide-border_detail">
                                 {b.requirements.map((r) => (
-                                    <li key={r.code} className={`flex flex-wrap gap-x-3 py-2 text-sm ${r.retired ? 'line-through opacity-60' : ''}`}>
-                                        <span className="w-28 shrink-0 font-mono text-xs font-semibold text-color_accent">{r.code}</span>
-                                        <span className="min-w-0 flex-1 text-color_text">{r.text}</span>
-                                        <span className="text-xs text-color_text_sec">{r.owner}</span>
+                                    <li key={r.code} className={`grid grid-cols-[auto_1fr] gap-x-3 py-2 text-sm sm:grid-cols-[7rem_1fr_auto] ${r.retired ? 'line-through opacity-60' : ''}`}>
+                                        <span className="font-mono text-xs font-semibold leading-5 text-color_accent">{r.code}</span>
+                                        <span className="text-right text-xs leading-5 text-color_text_sec sm:order-last">{r.owner}</span>
+                                        <span className="col-span-2 min-w-0 text-color_text sm:col-span-1">{r.text}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -272,6 +272,24 @@ function BriefEditor({ id, data, reloadAll }: { id: string; data: Overview; relo
     );
 }
 
+const PATCH_LABELS: Record<string, TranslationKey> = {
+    title: 'xp.brief.title', audience: 'xp.brief.audience', minDevice: 'xp.brief.minDevice', verbs: 'xp.brief.verbs', loopText: 'xp.brief.loopText',
+    extraKills: 'xp.kills', d1Pct: 'xp.metric.d1Pct', d7Pct: 'xp.metric.d7Pct',
+};
+
+/** A change request in words: new values, requirements added, codes retired. */
+function patchLines(patch: Record<string, unknown>, t: (k: TranslationKey, p?: Record<string, string | number>) => string): string[] {
+    const out: string[] = [];
+    for (const [k, v] of Object.entries(patch)) {
+        if (k === 'add' && Array.isArray(v)) for (const r of v as { kind: string; text: string }[]) out.push(`+ G9-${r.kind}: ${r.text}`);
+        else if (k === 'retire' && Array.isArray(v)) for (const c of v as string[]) out.push(`− ${t('xp.change.retire', { code: c })}`);
+        else if (k === 'loopSeconds') out.push(t('xp.brief.loop', { s: Number(v) }));
+        else if (k === 'verbs' && Array.isArray(v)) out.push(`${t('xp.brief.verbs')}: ${(v as string[]).map((x) => t(`xp.verb.${x}` as TranslationKey)).join(', ')}`);
+        else if (PATCH_LABELS[k]) out.push(`${t(PATCH_LABELS[k])}: ${Array.isArray(v) ? v.join('; ') : String(v)}`);
+    }
+    return out;
+}
+
 function ChangeBox({ b, data, run }: { b: BriefView; data: Overview; run: (p: Promise<{ ok: boolean; error?: string }>, done: TranslationKey) => Promise<boolean> }) {
     const { t } = useLanguage();
     const [reason, setReason] = useState('');
@@ -301,7 +319,9 @@ function ChangeBox({ b, data, run }: { b: BriefView; data: Overview; run: (p: Pr
             {pending && (
                 <div className="rounded-lg bg-amber-50 p-3 text-sm dark:bg-amber-900/30">
                     <p className="text-color_text">{pending.reason}</p>
-                    <pre className="mt-1 overflow-x-auto whitespace-pre-wrap text-xs text-color_text_sec">{JSON.stringify(pending.patch, null, 1)}</pre>
+                    <ul className="mt-1 space-y-0.5 text-xs text-color_text_sec">
+                        {patchLines(pending.patch, t).map((l, i) => <li key={i}>{l}</li>)}
+                    </ul>
                     <p className="mt-1 text-xs text-color_text_sec">{pending.requestedBy}</p>
                     {data.viewer.isAdmin && !pending.mine && (
                         <div className="mt-2 flex gap-2">
