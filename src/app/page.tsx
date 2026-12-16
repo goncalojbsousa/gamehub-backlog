@@ -1,3 +1,4 @@
+import { PROMOTED_AGE } from "@/src/data/age-ratings";
 import { Suspense } from "react";
 import HomePage from "@/src/app/home";
 import IgdbShelf from "@/src/components/home/igdb-shelf";
@@ -14,7 +15,7 @@ export const revalidate = 600;
 
 export default async function Home() {
   // Without a known age (D3) the home leaves out 18+ games.
-  const shelves = await homeShelves("16+");
+  const shelves = await homeShelves(PROMOTED_AGE);
   return (
     <HomePage
       igdbShelves={

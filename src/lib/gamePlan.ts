@@ -1,5 +1,6 @@
 import { playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboGame } from '@/src/data/playcombo';
+import { minAge } from '@/src/data/age-ratings';
 import {
     CATEGORY_AFFINITY,
     CLOSING_CATEGORIES,
@@ -58,7 +59,7 @@ function pickStable(pool: ScoredGame[], offset: number): PlayComboGame | null {
  * so honestly rather than pretend the match was meaningful.
  */
 export function buildGamePlan(rawText: string, hidden: readonly string[] = []): GamePlan {
-    const catalogue = hidden.length ? playComboGames.filter((g) => !hidden.includes(g.id)) : playComboGames;
+    const catalogue = playComboGames.filter((g) => !hidden.includes(g.id) && minAge(g) < 16);
     const intent = parseIntent(rawText);
     const axes = [...intent.skills, ...intent.virtues];
 

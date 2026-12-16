@@ -4,6 +4,7 @@ import { CATALOG_TAG } from '@/src/lib/catalog/shared';
 import { studioGames } from '@/src/lib/catalog/studio';
 import { prisma } from '@/src/lib/prisma';
 import type { PlayComboGame } from '@/src/data/playcombo';
+import { PROMOTED_AGE } from '@/src/data/age-ratings';
 import { vnDay } from '@/src/lib/player/ids';
 import { assembleShelves, catalogueLists, catalogueShelves, toLists, withGames, type HomeShelves, type ShelfLists } from './home';
 
@@ -40,7 +41,7 @@ async function build(ageLimit: string): Promise<HomeShelves> {
 
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
 // The key outlives deployments in the data cache: bump it when the shelf logic or the removed games change.
-export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v5'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
+export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v6'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
 
 async function buildLists(ageLimit: string): Promise<ShelfLists> {
     const [s, studio] = await Promise.all([readSignals(), studioGames()]);
@@ -49,7 +50,7 @@ async function buildLists(ageLimit: string): Promise<ShelfLists> {
 }
 
 /** Every game of each home shelf (slugs only), for `/games?shelf=…`. Same cache life as the rails. */
-export const shelfLists = cachedRead('shelfLists', buildLists, (ageLimit: string) => catalogueLists(ageLimit), ['shelf-lists-v1'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
+export const shelfLists = cachedRead('shelfLists', buildLists, (ageLimit: string) => catalogueLists(ageLimit), ['shelf-lists-v2'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
 
 /** A5 · Signals for the category doors (Q, P, rounds this week, hidden), cached 10 minutes. */
 export const categorySignals = cachedRead(
@@ -96,7 +97,7 @@ export const loadSpeed = cachedRead(
 
 /** A handful of quick games for places whose own content is missing (search without hits, IGDB down). */
 export async function playNowGames(count = 12): Promise<PlayComboGame[]> {
-    const { shelves, games } = await homeShelves('16+');
+    const { shelves, games } = await homeShelves(PROMOTED_AGE);
     const byId = new Map(games.map((g) => [g.id, g]));
     const quick = shelves.find((s) => s.id === 'quick') ?? shelves[0];
     return (quick?.games ?? [])
