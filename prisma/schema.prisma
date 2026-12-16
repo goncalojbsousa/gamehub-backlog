@@ -1125,6 +1125,46 @@ model GroupPlanetLog {
 
 // ── S2 Vũ trụ 9K: thêm model của S2 ngay dưới dòng này ──
 
+// A heart for a planet on the 9K map (N10). "weekStart" = Monday, Vietnam time.
+// SQL only (trigger app_private.planet_heart_guard): 3 per player per week, never to a
+// group the player is in, only to planets on the map. FKs to Player/FriendGroup exist in
+// SQL only, so the shared models stay untouched.
+model PlanetHeart {
+  playerId  String   @db.Uuid
+  weekStart DateTime @db.Date
+  groupId   String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([playerId, weekStart, groupId])
+  @@index([weekStart, groupId], name: "idx_planet_heart_week_group")
+  @@index([groupId], name: "idx_planet_heart_group")
+}
+
+// Hành tinh tuần: top 3 by hearts of the week before "weekStart", picked by
+// app_private.pick_planets_of_week. SQL only: once per planet per calendar quarter.
+model PlanetOfWeek {
+  weekStart DateTime @db.Date
+  rank      Int      @db.SmallInt
+  groupId   String   @db.Uuid
+  hearts    Int
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([weekStart, rank])
+  @@unique([weekStart, groupId], map: "PlanetOfWeek_week_group_key")
+}
+
+// A visitor's report about a planet; one per player and planet, no free text.
+model PlanetReport {
+  groupId   String   @db.Uuid
+  playerId  String   @db.Uuid
+  reason    String   @db.VarChar(5) // NAME | SCAM | ADULT | OTHER
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([groupId, playerId])
+  @@index([playerId], name: "idx_planet_report_player")
+  @@index([createdAt(sort: Desc)], name: "idx_planet_report_time")
+}
+
 // ── S3 Mạch truyện: thêm model của S3 ngay dưới dòng này ──
 // Storyline (docs/nghiep-vu/16-mach-truyen.md). Foreign keys live in the migration
 // (20261222090000_story); no back-relations, so the shared models stay untouched.

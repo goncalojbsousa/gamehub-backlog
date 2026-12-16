@@ -3273,6 +3273,108 @@ const ja: Catalogue = {
     "s1.s.winter":
         "冬",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9Kマップ",
+    "universe.intro":
+        "マップへの表示を選んだフレンドグループの惑星です。見えるのは惑星の名前だけで、誰かの名前やメールは表示されません。",
+    "universe.sortLabel":
+        "並べ替え",
+    "universe.sort.near":
+        "自分のグループの近く",
+    "universe.sort.new":
+        "新しい順",
+    "universe.sort.level":
+        "レベル上昇中",
+    "universe.sort.hearts":
+        "ハートが多い順",
+    "universe.mapLabel":
+        "上から見た9Kユニバース。中心は9Kステーション",
+    "universe.legend":
+        "上から見た図 · 大きく明るい点ほどZ軸であなたに近い",
+    "universe.you":
+        "あなた",
+    "universe.level":
+        "レベル{n}",
+    "universe.members":
+        "{n}人",
+    "universe.membersFew":
+        "5人未満",
+    "universe.hearts":
+        "今週のハート {n}",
+    "universe.heartsLeft":
+        "今週の残りハート {n}",
+    "universe.visit":
+        "訪問する",
+    "universe.visitTitle":
+        "惑星を訪問",
+    "universe.heartLeft":
+        "ハートを送る · 残り{n}",
+    "universe.hearted":
+        "今週はハートを送りました",
+    "universe.noHearts":
+        "来週ハートが3つ戻ります",
+    "universe.own":
+        "あなたの惑星です",
+    "universe.heartNote":
+        "ハートは毎週3つ、1つの惑星に1つまで。ハートは賞品ではなく、ほめ言葉です。",
+    "universe.week":
+        "今週の惑星",
+    "universe.weekNote":
+        "先週ハートが最も多かった3つの惑星",
+    "universe.list":
+        "惑星",
+    "universe.more":
+        "もっと見る",
+    "universe.empty":
+        "まだマップに表示されている惑星はありません。",
+    "universe.emptyHint":
+        "フレンドグループのオーナーはグループ設定で「マップに表示」をオンにできます。",
+    "universe.myGroups":
+        "マイグループ",
+    "universe.play":
+        "ゲームで遊ぶ",
+    "universe.signIn":
+        "9Kマップを見て惑星を訪問するにはログインしてください。",
+    "universe.unavailable":
+        "マップを修理中です。後でまた来てください。",
+    "universe.retry":
+        "再試行",
+    "universe.back":
+        "9Kマップ",
+    "universe.coords":
+        "座標",
+    "universe.notFound":
+        "この惑星は訪問者に公開されていません。",
+    "universe.games":
+        "このグループがよく遊ぶゲーム",
+    "universe.gamesNone":
+        "最近このグループに共通のゲームはありません。",
+    "universe.report":
+        "この惑星を報告",
+    "universe.reportAsk":
+        "この惑星は9Kユニバースのどのルールに違反していますか？",
+    "universe.reason.NAME":
+        "不快な名前",
+    "universe.reason.SCAM":
+        "詐欺や広告",
+    "universe.reason.ADULT":
+        "成人向けの内容",
+    "universe.reason.OTHER":
+        "その他",
+    "universe.reportSend":
+        "報告を送る",
+    "universe.reportCancel":
+        "やめる",
+    "universe.reported":
+        "報告を受け付けました。ありがとうございます。",
+    "universe.err.heartLimit":
+        "今週のハート3つを使い切りました。",
+    "universe.err.heartTwice":
+        "今週この惑星にはもうハートを送りました。",
+    "universe.err.heartOwn":
+        "自分のグループにはハートを送れません。",
+    "universe.err.generic":
+        "エラーが発生しました。もう一度お試しください。",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
         "チップの物語",

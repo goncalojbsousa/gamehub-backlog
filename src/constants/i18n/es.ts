@@ -3273,6 +3273,108 @@ const es: Catalogue = {
     "s1.s.winter":
         "Invierno",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "Mapa 9K",
+    "universe.intro":
+        "Planetas de grupos de amigos que eligieron mostrarse en el mapa. Ves el nombre del planeta, nunca el nombre ni el correo de nadie.",
+    "universe.sortLabel":
+        "Ordenar planetas",
+    "universe.sort.near":
+        "Cerca de mi grupo",
+    "universe.sort.new":
+        "Más nuevos",
+    "universe.sort.level":
+        "Subiendo de nivel",
+    "universe.sort.hearts":
+        "Más corazones",
+    "universe.mapLabel":
+        "El universo 9K visto desde arriba, con la Estación 9K en el centro",
+    "universe.legend":
+        "Visto desde arriba · los puntos más grandes y claros están más cerca en el eje Z",
+    "universe.you":
+        "tú",
+    "universe.level":
+        "Nivel {n}",
+    "universe.members":
+        "{n} personas",
+    "universe.membersFew":
+        "Menos de 5 personas",
+    "universe.hearts":
+        "{n} corazones esta semana",
+    "universe.heartsLeft":
+        "Te quedan {n} corazones esta semana",
+    "universe.visit":
+        "Visitar",
+    "universe.visitTitle":
+        "Visitar un planeta",
+    "universe.heartLeft":
+        "Dar corazón · quedan {n}",
+    "universe.hearted":
+        "Corazón dado esta semana",
+    "universe.noHearts":
+        "3 corazones nuevos la próxima semana",
+    "universe.own":
+        "Este es tu planeta",
+    "universe.heartNote":
+        "Tienes 3 corazones por semana, uno por planeta. Un corazón es un elogio, nunca un premio.",
+    "universe.week":
+        "Planetas de la semana",
+    "universe.weekNote":
+        "Los 3 planetas con más corazones la semana pasada",
+    "universe.list":
+        "Planetas",
+    "universe.more":
+        "Ver más",
+    "universe.empty":
+        "Aún no hay planetas en el mapa.",
+    "universe.emptyHint":
+        "El dueño de un grupo de amigos puede activar “Mostrar en el mapa” en los ajustes del grupo.",
+    "universe.myGroups":
+        "Mis grupos",
+    "universe.play":
+        "Jugar",
+    "universe.signIn":
+        "Inicia sesión para ver el mapa 9K y visitar planetas.",
+    "universe.unavailable":
+        "El mapa se está arreglando. Vuelve más tarde.",
+    "universe.retry":
+        "Reintentar",
+    "universe.back":
+        "Mapa 9K",
+    "universe.coords":
+        "Coordenadas",
+    "universe.notFound":
+        "Este planeta no está abierto a visitantes.",
+    "universe.games":
+        "Juegos que este grupo juega",
+    "universe.gamesNone":
+        "Este grupo no tiene juegos en común últimamente.",
+    "universe.report":
+        "Denunciar este planeta",
+    "universe.reportAsk":
+        "¿Qué regla del Universo 9K incumple este planeta?",
+    "universe.reason.NAME":
+        "Nombre ofensivo",
+    "universe.reason.SCAM":
+        "Estafa o publicidad",
+    "universe.reason.ADULT":
+        "Contenido para adultos",
+    "universe.reason.OTHER":
+        "Otro motivo",
+    "universe.reportSend":
+        "Enviar denuncia",
+    "universe.reportCancel":
+        "Cancelar",
+    "universe.reported":
+        "Denuncia recibida. Gracias.",
+    "universe.err.heartLimit":
+        "Ya usaste tus 3 corazones esta semana.",
+    "universe.err.heartTwice":
+        "Ya le diste un corazón a este planeta esta semana.",
+    "universe.err.heartOwn":
+        "No puedes dar un corazón a tu propio grupo.",
+    "universe.err.generic":
+        "Algo salió mal, inténtalo de nuevo.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
         "La historia de Chíp",

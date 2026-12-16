@@ -35,6 +35,9 @@ const BUDGETS = {
     '/friends/[id]/story/[chapter]/page': 230,
     // S1: the group list shows each planet's picture, level, place and weekly goal.
     '/friends/page': 230,
+    // S2 · 9K map: plain SVG, no three.js; the visit page loads the 3D scene only on "Xem 3D".
+    '/universe/page': 210,
+    '/universe/[groupId]/page': 210,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

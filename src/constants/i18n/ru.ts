@@ -3273,6 +3273,108 @@ const ru: Catalogue = {
     "s1.s.winter":
         "Зима",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "Карта 9K",
+    "universe.intro":
+        "Планеты групп друзей, которые решили показаться на карте. Видно название планеты, но не имена и не почту участников.",
+    "universe.sortLabel":
+        "Сортировка",
+    "universe.sort.near":
+        "Рядом с моей группой",
+    "universe.sort.new":
+        "Новые",
+    "universe.sort.level":
+        "Растут в уровне",
+    "universe.sort.hearts":
+        "Больше сердец",
+    "universe.mapLabel":
+        "Вселенная 9K сверху, в центре — Станция 9K",
+    "universe.legend":
+        "Вид сверху · крупные и яркие точки ближе к вам по оси Z",
+    "universe.you":
+        "вы",
+    "universe.level":
+        "Уровень {n}",
+    "universe.members":
+        "{n} чел.",
+    "universe.membersFew":
+        "Меньше 5 человек",
+    "universe.hearts":
+        "{n} сердец на этой неделе",
+    "universe.heartsLeft":
+        "Осталось сердец на неделю: {n}",
+    "universe.visit":
+        "В гости",
+    "universe.visitTitle":
+        "В гостях у планеты",
+    "universe.heartLeft":
+        "Подарить сердце · осталось {n}",
+    "universe.hearted":
+        "Сердце подарено на этой неделе",
+    "universe.noHearts":
+        "3 новых сердца на следующей неделе",
+    "universe.own":
+        "Это ваша планета",
+    "universe.heartNote":
+        "У вас 3 сердца в неделю, по одному на планету. Сердце — это похвала, а не приз.",
+    "universe.week":
+        "Планеты недели",
+    "universe.weekNote":
+        "3 планеты с наибольшим числом сердец за прошлую неделю",
+    "universe.list":
+        "Планеты",
+    "universe.more":
+        "Показать ещё",
+    "universe.empty":
+        "На карте пока нет ни одной планеты.",
+    "universe.emptyHint":
+        "Владелец группы друзей может включить «Показывать на карте» в настройках группы.",
+    "universe.myGroups":
+        "Мои группы",
+    "universe.play":
+        "Играть",
+    "universe.signIn":
+        "Войдите, чтобы увидеть карту 9K и посетить планеты.",
+    "universe.unavailable":
+        "Карта на ремонте. Загляните позже.",
+    "universe.retry":
+        "Повторить",
+    "universe.back":
+        "Карта 9K",
+    "universe.coords":
+        "Координаты",
+    "universe.notFound":
+        "Эта планета закрыта для гостей.",
+    "universe.games":
+        "Во что играет эта группа",
+    "universe.gamesNone":
+        "У этой группы пока нет общих игр.",
+    "universe.report":
+        "Пожаловаться на планету",
+    "universe.reportAsk":
+        "Какое правило Вселенной 9K нарушает эта планета?",
+    "universe.reason.NAME":
+        "Оскорбительное название",
+    "universe.reason.SCAM":
+        "Мошенничество или реклама",
+    "universe.reason.ADULT":
+        "Контент для взрослых",
+    "universe.reason.OTHER":
+        "Другая причина",
+    "universe.reportSend":
+        "Отправить",
+    "universe.reportCancel":
+        "Отмена",
+    "universe.reported":
+        "Жалоба получена. Спасибо.",
+    "universe.err.heartLimit":
+        "Вы уже потратили 3 сердца на этой неделе.",
+    "universe.err.heartTwice":
+        "Вы уже дарили сердце этой планете на этой неделе.",
+    "universe.err.heartOwn":
+        "Нельзя дарить сердце своей группе.",
+    "universe.err.generic":
+        "Что-то пошло не так, попробуйте ещё раз.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
         "История Чипа",
