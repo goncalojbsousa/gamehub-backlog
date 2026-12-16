@@ -1,8 +1,7 @@
 'use client';
 
 /**
- * The seasonal event's showcase on the home page, from a week before it opens
- * to its last day: an illustrated scene, today's challenge with the player's
+ * A seasonal event in the spotlight of /events: an illustrated scene, today's challenge with the player's
  * own progress, a live countdown to the next game, the steps left to the
  * badge, and a row of hand-picked games for the season.
  *
@@ -21,7 +20,7 @@ import { playPath } from '@/src/data/own-games';
 import { clockText, daysUntilStart, eventDays, eventPhase, nextVnMidnight, splitDuration, vnDayStart, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
 import { SeasonScene } from '@/src/components/season/season-scene';
-import { useNow, useReducedMotion, useSeason, useSeasonFx } from '@/src/components/season/use-season';
+import { useNow, useReducedMotion, useSeasonFx } from '@/src/components/season/use-season';
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -33,13 +32,8 @@ function progressRatio(c: NonNullable<EventData['todayChallenge']>): number {
     return Math.max(0, Math.min(1, value / Math.max(1, c.target)));
 }
 
-export function SeasonHero({ picks }: { picks: Record<string, PlayComboGame[]> }) {
-    const { today, event } = useSeason();
-    if (!today || !event) return null;
-    return <Hero key={event.slug} event={event} today={today} picks={picks[event.slug] ?? []} />;
-}
-
-function Hero({ event, today, picks }: { event: SeasonalEvent; today: string; picks: PlayComboGame[] }) {
+/** The spotlight of /events: one event, in full. */
+export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; today: string; picks: PlayComboGame[] }) {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
     const { data } = useEvent(event.slug);
@@ -71,7 +65,7 @@ function Hero({ event, today, picks }: { event: SeasonalEvent; today: string; pi
                 />
                 <div className="relative flex min-h-[26rem] flex-col justify-end p-5 pt-16 sm:min-h-[21rem] sm:max-w-[62%] sm:justify-center sm:p-8">
                     <p className="text-xs font-semibold uppercase tracking-widest text-amber-200 sm:text-sm">
-                        {live ? `${t('event.phase.live')} · ${dayNo}/${days.length}` : t('event.phase.upcoming', { n: daysUntilStart(today, event) })}
+                        {live ? `${t('event.phase.live')} · ${dayNo}/${days.length}` : eventPhase(today, event) === 'ended' ? t('event.phase.ended') : t('event.phase.upcoming', { n: daysUntilStart(today, event) })}
                     </p>
                     <h2 id="season-title" className="mt-1 text-3xl font-extrabold tracking-tight drop-shadow sm:text-5xl">
                         <span aria-hidden="true">{event.emoji} </span>

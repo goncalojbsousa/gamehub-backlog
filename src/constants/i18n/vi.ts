@@ -2849,6 +2849,30 @@ const vi = {
         "Xem lịch 14 ngày",
     "season.giftHint":
         "Mở sau {time}",
+    "nav.events":
+        "Sự kiện",
+    "events.title":
+        "Sự kiện",
+    "events.subtitle":
+        "Mỗi dịp lễ một mùa thử thách: 14 ngày, mỗi ngày một game tuyển chọn, chơi cùng nhóm bạn. Không giải thưởng, không phí, không cá cược.",
+    "events.all":
+        "Tất cả sự kiện",
+    "events.dayOf":
+        "Ngày {day}/{total}",
+    "events.open":
+        "Xem sự kiện",
+    "events.featured":
+        "Tâm điểm",
+    "events.none":
+        "Chưa có sự kiện nào sắp diễn ra.",
+    "home.featured":
+        "Nổi bật hôm nay",
+    "home.new":
+        "Mới",
+    "home.categoryNav":
+        "Thể loại game",
+    "events.upcoming":
+        "Sắp diễn ra",
 };
 
 export type TranslationKey = keyof typeof vi;

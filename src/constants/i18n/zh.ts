@@ -2847,6 +2847,30 @@ const zh: Catalogue = {
         "查看 14 天日历",
     "season.giftHint":
         "{time} 后开启",
+    "nav.events":
+        "活动",
+    "events.title":
+        "活动",
+    "events.subtitle":
+        "每个节日一季挑战：14 天，每天一款精选游戏，和好友群组一起玩。无奖品、无费用、无赌博。",
+    "events.all":
+        "全部活动",
+    "events.dayOf":
+        "第 {day}/{total} 天",
+    "events.open":
+        "查看活动",
+    "events.featured":
+        "焦点",
+    "events.none":
+        "暂无即将举行的活动。",
+    "home.featured":
+        "今日精选",
+    "home.new":
+        "新",
+    "home.categoryNav":
+        "游戏分类",
+    "events.upcoming":
+        "即将开始",
 };
 
 export default zh;

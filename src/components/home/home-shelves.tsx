@@ -2,12 +2,12 @@
 
 /**
  * A1 · Need-based home shelves: "Chơi tiếp" from this device, then the
- * server's shelves re-ordered by this device's taste, then the category chips.
+ * server's shelves re-ordered by this device's taste. The categories are at the
+ * top of the page (CategoryStrip).
  * The first paint uses the server order; local data re-orders after mount, so
  * server and client HTML always agree.
  */
 
-import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLanguage } from "@/src/context/languageContext";
 import { useOptionalPlayer } from "@/src/context/playerContext";
@@ -15,7 +15,6 @@ import type { TranslationKey } from "@/src/constants/translations";
 import {
   categoryLabel,
   isRemovedGame,
-  type PlayComboCategoryId,
   type PlayComboGame,
 } from "@/src/data/playcombo";
 import { fetchArcadeGames } from "@/src/lib/arcadeClient";
@@ -46,12 +45,10 @@ function resolve(byId: Map<string, PlayComboGame>, list: ShelfGame[]): PlayCombo
 export function HomeShelves({
   data,
   lobby,
-  categories,
   daily,
 }: {
   data: HomeShelvesData;
   lobby: Lobby;
-  categories: PlayComboCategoryId[];
   daily?: ReactNode;
 }) {
   const { t } = useLanguage();
@@ -210,37 +207,6 @@ export function HomeShelves({
             onOpen={track(row.category)}
           />
         ))}
-        <nav
-          aria-labelledby="home-categories"
-          className="mt-2 border-t border-border_detail pt-5"
-        >
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              id="home-categories"
-              className="text-base font-semibold text-color_text"
-            >
-              {t("home.categories")}
-            </h2>
-            <Link
-              href="/play"
-              className="text-sm font-medium text-color_accent hover:underline"
-            >
-              {t("home.allGames")}
-            </Link>
-          </div>
-          <ul className="flex flex-wrap gap-2">
-            {categories.map((id) => (
-              <li key={id}>
-                <Link
-                  href={`/games?category=${id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-border_detail px-4 text-sm text-color_text hover:bg-color_hover"
-                >
-                  {categoryLabel(id, t)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </>
   );

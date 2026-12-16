@@ -5,7 +5,7 @@ import { REMOVED_CATEGORIES, cardImageUrl } from '../../src/data/playcombo';
 import { minAge } from '../../src/data/age-ratings';
 import selection from '../../src/data/selection.json';
 import { addedOrder, allPlayComboGames, getPlayComboGame, isSelectedGame, playComboGames } from '../../src/data/playcombo-games';
-import { TOGETHER_IDS, buildLobby } from '../../src/lib/shelves/lobby';
+import { TOGETHER_IDS, buildLobby, isNewGame } from '../../src/lib/shelves/lobby';
 import { assembleShelves, catalogueLists } from '../../src/lib/shelves/home';
 import { searchArcadeGames } from '../../src/lib/searchArcade';
 
@@ -58,6 +58,25 @@ test('the billboard changes every day and is for everyone; the top ten is varied
     for (const g of top) per.set(g.category, (per.get(g.category) ?? 0) + 1);
     assert.ok(Math.max(...per.values()) <= 2);
     assert.ok(!buildLobby(days[0], new Set([top[0].id])).top.some((g) => g.id === top[0].id));
+});
+
+test('the tiles beside the billboard fill the first screen without repeats', () => {
+    for (const day of ['2026-12-01', '2026-12-22', '2027-02-07']) {
+        const { pick, top, featured } = buildLobby(day);
+        assert.equal(featured.length, 6, day);
+        const shown = [pick!.id, ...top.map((g) => g.id)];
+        assert.equal(new Set(featured.map((g) => g.id)).size, 6, day);
+        assert.ok(featured.every((g) => !shown.includes(g.id) && minAge(g) === 0), day);
+    }
+    assert.notDeepEqual(buildLobby('2026-12-01').featured, buildLobby('2026-12-02').featured);
+});
+
+test('a game added after the selection opened is marked new for 30 days', () => {
+    assert.ok(isNewGame({ added: '2026-12-20' }, '2026-12-22'));
+    assert.ok(!isNewGame({ added: '2026-12-20' }, '2027-01-25'));
+    // The opening batch of the selection is the catalogue, not news.
+    assert.ok(!isNewGame({ added: '2026-12-16' }, '2026-12-22'));
+    assert.ok(!isNewGame({}, '2026-12-22'));
 });
 
 test('a game added later counts as newer', () => {

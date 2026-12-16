@@ -19,6 +19,7 @@ export function GameRail({
     games,
     onOpen,
     ranked = false,
+    tone = 'default',
 }: {
     id: string;
     title: string;
@@ -28,6 +29,8 @@ export function GameRail({
     onOpen?: (game: PlayComboGame, position: number) => void;
     /** Number the cards: the order of this rail means something. */
     ranked?: boolean;
+    /** `dark`: the rail sits on a dark, coloured panel (the season row). */
+    tone?: 'default' | 'dark';
 }) {
     const { t } = useLanguage();
     const railRef = useRef<HTMLOListElement>(null);
@@ -50,17 +53,17 @@ export function GameRail({
         <section aria-labelledby={`rail-${id}`} className="mb-6 last:mb-0 sm:mb-8">
             <div className="mb-2 flex items-end justify-between gap-3 sm:mb-3">
                 <div className="min-w-0">
-                    <h2 id={`rail-${id}`} className="text-lg font-bold text-color_text sm:text-xl">
+                    <h2 id={`rail-${id}`} className={`text-lg font-bold sm:text-xl ${tone === 'dark' ? 'text-white' : 'text-color_text'}`}>
                         {href ? (
-                            <Link href={href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-color_accent hover:underline">
+                            <Link href={href} className={`inline-flex min-h-11 items-center underline-offset-4 hover:underline ${tone === 'dark' ? 'hover:text-amber-200' : 'hover:text-color_accent'}`}>
                                 {title}
-                                <span aria-hidden="true" className="ml-1.5 text-color_accent">›</span>
+                                <span aria-hidden="true" className={`ml-1.5 ${tone === 'dark' ? 'text-amber-200' : 'text-color_accent'}`}>›</span>
                             </Link>
                         ) : (
                             title
                         )}
                     </h2>
-                    {subtitle ? <p className="text-sm text-color_text_sec">{subtitle}</p> : null}
+                    {subtitle ? <p className={`text-sm ${tone === 'dark' ? 'text-zinc-200' : 'text-color_text_sec'}`}>{subtitle}</p> : null}
                 </div>
                 <div className="hidden shrink-0 items-center gap-2 sm:flex">
                     <button type="button" onClick={() => scrollBy(-1)} aria-label={t('play.scrollPrev')} className={arrow}>

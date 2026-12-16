@@ -29,11 +29,13 @@ test('the menu entry of the page being viewed', () => {
     assert.equal(activeNav('/'), '/');
     assert.equal(activeNav('/play/g9k-2048'), '/play');
     assert.equal(activeNav('/games'), '/play');
+    assert.equal(activeNav('/events'), '/events');
+    assert.equal(activeNav('/events/christmas-2026'), '/events');
+    assert.equal(activeNav('/daily'), '/daily');
     assert.equal(activeNav('/playground'), '/playground');
     assert.equal(activeNav('/pc/popular'), '/pc');
     assert.equal(activeNav('/game/hades'), '/pc');
     assert.equal(activeNav('/gamification'), '/gamification');
-    assert.equal(activeNav('/events/christmas-2026'), '/daily');
     assert.equal(activeNav('/friends/abc'), '/friends');
     assert.equal(activeNav('/family'), '/family');
     assert.equal(activeNav('/user/settings'), null);

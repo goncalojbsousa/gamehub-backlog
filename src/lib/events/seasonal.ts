@@ -213,3 +213,20 @@ export function clockText(ms: number): string {
     const { h, m, s } = splitDuration(ms);
     return [h, m, s].map((n) => String(n).padStart(2, '0')).join(':');
 }
+
+/**
+ * The events page's order: live events first (the one ending soonest on top),
+ * then upcoming ones (the nearest first), then ended ones (the latest first).
+ * The first entry is the one the page puts in the spotlight.
+ */
+export function orderEvents(today: string, events: readonly SeasonalEvent[] = SEASONAL_EVENTS): SeasonalEvent[] {
+    const rank = { live: 0, upcoming: 1, ended: 2 } as const;
+    return [...events].sort((a, b) => {
+        const pa = eventPhase(today, a);
+        const pb = eventPhase(today, b);
+        if (pa !== pb) return rank[pa] - rank[pb];
+        if (pa === 'live') return a.end.localeCompare(b.end);
+        if (pa === 'upcoming') return a.start.localeCompare(b.start);
+        return b.end.localeCompare(a.end);
+    });
+}

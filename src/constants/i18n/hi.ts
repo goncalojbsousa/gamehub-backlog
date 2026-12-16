@@ -2847,6 +2847,30 @@ const hi: Catalogue = {
         "14 दिन का कैलेंडर देखें",
     "season.giftHint":
         "{time} में खुलेगा",
+    "nav.events":
+        "इवेंट",
+    "events.title":
+        "इवेंट",
+    "events.subtitle":
+        "हर त्योहार पर चुनौतियों का एक मौसम: 14 दिन, हर दिन एक चुना हुआ गेम, दोस्तों के समूह के साथ। कोई इनाम नहीं, कोई शुल्क नहीं, कोई दांव नहीं।",
+    "events.all":
+        "सभी इवेंट",
+    "events.dayOf":
+        "दिन {day}/{total}",
+    "events.open":
+        "इवेंट देखें",
+    "events.featured":
+        "सुर्ख़ियों में",
+    "events.none":
+        "अभी कोई आगामी इवेंट नहीं है।",
+    "home.featured":
+        "आज की ख़ास पसंद",
+    "home.new":
+        "नया",
+    "home.categoryNav":
+        "गेम श्रेणियाँ",
+    "events.upcoming":
+        "जल्द आ रहा है",
 };
 
 export default hi;

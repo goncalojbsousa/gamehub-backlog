@@ -2847,6 +2847,30 @@ const ko: Catalogue = {
         "14일 달력 보기",
     "season.giftHint":
         "{time} 후 열림",
+    "nav.events":
+        "이벤트",
+    "events.title":
+        "이벤트",
+    "events.subtitle":
+        "명절마다 챌린지 시즌: 14일 동안 매일 엄선한 게임 하나를 친구 그룹과 함께. 상품 없음, 요금 없음, 베팅 없음.",
+    "events.all":
+        "모든 이벤트",
+    "events.dayOf":
+        "{total}일 중 {day}일째",
+    "events.open":
+        "이벤트 보기",
+    "events.featured":
+        "주목",
+    "events.none":
+        "예정된 이벤트가 아직 없어요.",
+    "home.featured":
+        "오늘의 추천",
+    "home.new":
+        "신규",
+    "home.categoryNav":
+        "게임 카테고리",
+    "events.upcoming":
+        "곧 시작",
 };
 
 export default ko;
