@@ -1308,37 +1308,11 @@ const es: Catalogue = {
     "passport.badge6Desc":
         "Comparte 10 planes con amigos",
     "nav.playground":
-        "Patio",
+        "Crear juego",
     "playground.title":
-        "Patio de Curaduría",
+        "Crea tu juego",
     "playground.subtitle":
-        "Game9K Portal revisa juegos con 5 criterios — todo en el dispositivo, desde el catálogo.",
-    "playground.stepOf":
-        "Paso {current}/{total}",
-    "playground.criteriaTitle":
-        "Criterios Portal",
-    "playground.c1":
-        "Perfil completo — título + descripción",
-    "playground.c2":
-        "Tiene eje de habilidad o virtud",
-    "playground.c3":
-        "Imagen segura (HTTPS)",
-    "playground.c4":
-        "Listo para sandbox (HTTPS)",
-    "playground.c5":
-        "Descripción con detalle real",
-    "playground.score":
-        "{passed}/5 criterios cumplidos",
-    "playground.verdict":
-        "Cumple el estándar de Game9K Portal",
-    "playground.verdictFail":
-        "No cumple — hay que revisarlo",
-    "playground.next":
-        "Siguiente juego",
-    "playground.play":
-        "Jugar ahora",
-    "playground.note":
-        "Los criterios corren en esta misma página — sin llamadas API al ver, sin datos fuera del dispositivo.",
+        "Dibuja tus niveles y envía el enlace a tus amigos. Los estudios pueden probar aquí su juego antes de enviarlo.",
     "pagination.prev":
         "Página anterior",
     "pagination.next":

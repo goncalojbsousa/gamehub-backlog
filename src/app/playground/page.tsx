@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { localeFromCookie } from '@/src/lib/localeFromCookie';
 import { translations } from '@/src/constants/translations';
-import { PlaygroundView } from './playground-view';
+import { PlaygroundHome } from './playground-home';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = translations[await localeFromCookie()];
@@ -12,13 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * /playground — the Portal's curation walkthrough (design S12).
- *
- * Static shell: the catalogue JSON ships with the client bundle (already
- * true for /play and /search), criteria evaluate on-device, and the
- * preview iframe is the same sandboxed embed used on game pages. No
- * server data, no force-dynamic, no runtime model calls.
+ * /playground: "Tự làm game". Players draw small levels and share them by link;
+ * studios test a build before sending it. Everything runs on the device.
  */
 export default function PlaygroundPage() {
-    return <PlaygroundView />;
+    return <PlaygroundHome />;
 }

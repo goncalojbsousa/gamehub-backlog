@@ -1308,37 +1308,11 @@ const ar: Catalogue = {
     "passport.badge6Desc":
         "شارك 10 خطط مع الأصدقاء",
     "nav.playground":
-        "ساحة اللعب",
+        "اصنع لعبة",
     "playground.title":
-        "ساحة التقييم",
+        "اصنع لعبتك",
     "playground.subtitle":
-        "يراجع Game9K Portal الألعاب بـ 5 معايير — كل شيء على الجهاز، من الفهرس.",
-    "playground.stepOf":
-        "الخطوة {current}/{total}",
-    "playground.criteriaTitle":
-        "معايير Portal",
-    "playground.c1":
-        "ملف مكتمل — اسم + وصف",
-    "playground.c2":
-        "يحمل محور مهارة أو فضيلة",
-    "playground.c3":
-        "صورة آمنة (HTTPS)",
-    "playground.c4":
-        "جاهز للسندبوكس (HTTPS)",
-    "playground.c5":
-        "وصف بتفاصيل حقيقية",
-    "playground.score":
-        "{passed}/5 معايير محقق",
-    "playground.verdict":
-        "يحقق معيار Game9K Portal",
-    "playground.verdictFail":
-        "لا يحقق المعيار — يحتاج مراجعة",
-    "playground.next":
-        "اللعبة التالية",
-    "playground.play":
-        "العب الآن",
-    "playground.note":
-        "المعايير تعمل في هذه الصفحة نفسها — بلا نداءات API أثناء المشاهدة، وبلا بيانات تغادر الجهاز.",
+        "ارسم مراحلك وأرسل الرابط لأصدقائك. يمكن للاستوديوهات تجربة اللعبة هنا قبل إرسالها.",
     "pagination.prev":
         "الصفحة السابقة",
     "pagination.next":

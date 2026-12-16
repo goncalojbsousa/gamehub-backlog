@@ -1308,37 +1308,11 @@ const en: Catalogue = {
     "passport.badge6Desc":
         "Share 10 plans with friends",
     "nav.playground":
-        "Playground",
+        "Make a game",
     "playground.title":
-        "Curation Playground",
+        "Make a game",
     "playground.subtitle":
-        "Game9K Portal reviews games against 5 criteria — all on-device, straight from the catalogue.",
-    "playground.stepOf":
-        "Step {current}/{total}",
-    "playground.criteriaTitle":
-        "Portal criteria",
-    "playground.c1":
-        "Complete profile — title + description",
-    "playground.c2":
-        "Carries a skill or virtue axis",
-    "playground.c3":
-        "Safe image (HTTPS)",
-    "playground.c4":
-        "Sandbox-ready (HTTPS)",
-    "playground.c5":
-        "Description has real detail",
-    "playground.score":
-        "{passed}/5 criteria met",
-    "playground.verdict":
-        "Meets the Game9K Portal bar",
-    "playground.verdictFail":
-        "Below the bar — needs another look",
-    "playground.next":
-        "Next game",
-    "playground.play":
-        "Play now",
-    "playground.note":
-        "The criteria run on this very page — no API calls while viewing, no data leaves the device.",
+        "Draw your own levels and send friends a link to play them. Studios can test a game here before sending it.",
     "pagination.prev":
         "Previous page",
     "pagination.next":

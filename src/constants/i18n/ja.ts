@@ -1308,37 +1308,11 @@ const ja: Catalogue = {
     "passport.badge6Desc":
         "10個のプランを友だちとシェア",
     "nav.playground":
-        "プレイグラウンド",
+        "ゲームを作る",
     "playground.title":
-        "キュレーション Playground",
+        "自分のゲームを作る",
     "playground.subtitle":
-        "Game9K Portal が5つの基準でゲームを審査 — すべて端末上で、カタログから。",
-    "playground.stepOf":
-        "ステップ {current}/{total}",
-    "playground.criteriaTitle":
-        "Portal の基準",
-    "playground.c1":
-        "プロフィール完備 — タイトル＋説明",
-    "playground.c2":
-        "スキル/美徳の軸がある",
-    "playground.c3":
-        "画像は安全（HTTPS）",
-    "playground.c4":
-        "サンドボックス対応（HTTPS）",
-    "playground.c5":
-        "説明に具体的な詳細",
-    "playground.score":
-        "{passed}/5 基準を満たす",
-    "playground.verdict":
-        "Game9K Portal 基準を満たす",
-    "playground.verdictFail":
-        "基準未達 — 見直しが必要",
-    "playground.next":
-        "次のゲーム",
-    "playground.play":
-        "今すぐ遊ぶ",
-    "playground.note":
-        "基準はこのページ内で実行 — 表示中のAPI呼び出しなし、データは端末から出ません。",
+        "自分でステージを描いて、リンクを友だちに送ろう。スタジオは提出前にここでゲームを試せます。",
     "pagination.prev":
         "前のページ",
     "pagination.next":
