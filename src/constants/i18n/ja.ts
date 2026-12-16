@@ -2991,6 +2991,14 @@ const ja: Catalogue = {
         "タブを閉じるまでこの端末だけに保存。",
     "chat.aiLabel":
         "Claude AI が読み取り · ゲームは厳選ライブラリから",
+    "play.fullscreen":
+        "全画面",
+    "play.restart":
+        "再読み込み",
+    "play.moreLike":
+        "似ているゲーム",
+    "result.next":
+        "次に遊ぶ",
 };
 
 export default ja;

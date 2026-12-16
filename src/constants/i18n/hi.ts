@@ -2991,6 +2991,14 @@ const hi: Catalogue = {
         "टैब बंद होने तक इसी डिवाइस पर।",
     "chat.aiLabel":
         "Claude AI ने पढ़ा · गेम चुनी हुई लाइब्रेरी से",
+    "play.fullscreen":
+        "फ़ुल स्क्रीन",
+    "play.restart":
+        "गेम फिर लोड करें",
+    "play.moreLike":
+        "ऐसे और गेम",
+    "result.next":
+        "अगला गेम",
 };
 
 export default hi;

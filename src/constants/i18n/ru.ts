@@ -2991,6 +2991,14 @@ const ru: Catalogue = {
         "Хранится на устройстве до закрытия вкладки.",
     "chat.aiLabel":
         "Прочитано ИИ Claude · игры из отобранной библиотеки",
+    "play.fullscreen":
+        "Во весь экран",
+    "play.restart":
+        "Перезагрузить",
+    "play.moreLike":
+        "Похожие игры",
+    "result.next":
+        "Дальше",
 };
 
 export default ru;

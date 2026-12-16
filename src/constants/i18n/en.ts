@@ -2991,6 +2991,14 @@ const en: Catalogue = {
         "Kept on this device until you close the tab.",
     "chat.aiLabel":
         "Read by Claude AI · games from the hand-picked library",
+    "play.fullscreen":
+        "Full screen",
+    "play.restart":
+        "Reload game",
+    "play.moreLike":
+        "More like this",
+    "result.next":
+        "Up next",
 };
 
 export default en;

@@ -2991,6 +2991,14 @@ const ar: Catalogue = {
         "يُحفظ على هذا الجهاز حتى تغلق الصفحة.",
     "chat.aiLabel":
         "قرأه ذكاء Claude · الألعاب من المكتبة المنتقاة",
+    "play.fullscreen":
+        "ملء الشاشة",
+    "play.restart":
+        "أعد تحميل اللعبة",
+    "play.moreLike":
+        "ألعاب مشابهة",
+    "result.next":
+        "التالي",
 };
 
 export default ar;

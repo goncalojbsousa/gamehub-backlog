@@ -2993,6 +2993,14 @@ const vi = {
         "Chỉ lưu trên thiết bị này tới khi đóng thẻ.",
     "chat.aiLabel":
         "AI Claude đọc câu hỏi · game chọn từ kho tuyển chọn",
+    "play.fullscreen":
+        "Toàn màn hình",
+    "play.restart":
+        "Tải lại game",
+    "play.moreLike":
+        "Game giống thế này",
+    "result.next":
+        "Chơi tiếp",
 };
 
 export type TranslationKey = keyof typeof vi;

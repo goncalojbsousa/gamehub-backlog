@@ -10,7 +10,6 @@ import { Footer } from '@/src/components/footer';
 import { GameReviews } from '@/src/components/game-reviews';
 import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
-import { PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
 import { isOwnGame } from '@/src/data/own-games';
@@ -54,7 +53,7 @@ export interface GameSuggestion {
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
-export default function PlayGameFrame({ game, suggestions, credit, age }: { game: PlayComboGame; suggestions: GameSuggestion[]; credit?: GameCredit | null; age: MinAge }) {
+export default function PlayGameFrame({ game, suggestions, more = [], credit, age }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -70,6 +69,16 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
     const slowTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const mountedAt = useRef<number>(Date.now());
     const frameRef = useRef<HTMLIFrameElement>(null);
+    const stageRef = useRef<HTMLDivElement>(null);
+    /** Theater: the game alone on the screen, Esc or the button to come back. */
+    const fullscreen = () => {
+        const el = stageRef.current;
+        if (!el) return;
+        if (document.fullscreenElement) void document.exitFullscreen();
+        else if (el.requestFullscreen) void el.requestFullscreen().catch(() => undefined);
+        else frameRef.current?.scrollIntoView({ block: 'start' }); // iPhone Safari: no element fullscreen
+        session.track('fullscreen', { gameSlug: game.id });
+    };
     /**
      * The frame is mounted on the client only. In server HTML it could finish
      * loading before React attaches onLoad: the load would go unseen and the
@@ -210,8 +219,6 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
         session.dismissReviewPrompt();
     };
 
-    const cover = cardImageUrl(game.image, 600);
-
     return (
         <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
@@ -225,7 +232,6 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
                             <h1 className="text-3xl font-bold leading-tight text-color_text lg:text-4xl">
                                 {game.title}
                             </h1>
-                            <span className="hidden sm:contents"><PlayComboSourceBadge /></span>
                         </div>
                         <div className="flex flex-wrap items-center gap-4 text-sm">
                             <span className="rounded-full bg-color_reverse_sec px-3 py-1 font-medium text-color_main">
@@ -234,7 +240,6 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
                             {age > 0 ? (
                                 <span className="rounded-full border border-border_detail px-3 py-1 font-medium text-color_text">{age}+</span>
                             ) : null}
-                            <span className="hidden text-color_text_sec sm:inline">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</span>
                             <PinButton gameSlug={game.id} />
                             <button
                                 type="button"
@@ -266,20 +271,6 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
                 <div className="order-2 grid grid-cols-1 gap-8 lg:order-none lg:grid-cols-4">
                     {/* Facts column, mirroring the IGDB page's sidebar */}
                     <aside className="order-last space-y-6 lg:order-none lg:col-span-1">
-                        {cover ? (
-                            <div className="overflow-hidden rounded-xl border border-border_detail bg-color_sec shadow-lg">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={cover}
-                                    alt={t('a11y.gameCover', { name: game.title })}
-                                    width={600}
-                                    height={450}
-                                    className="h-auto w-full"
-                                    draggable={false}
-                                />
-                            </div>
-                        ) : null}
-
                         <div className="space-y-4 rounded-xl border border-border_detail bg-color_sec p-6 shadow-lg">
                             <h2 className="text-lg font-semibold text-color_text">{t('gameinfo.gameDetails')}</h2>
                             <div>
@@ -291,6 +282,7 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
                             <div>
                                 <h3 className="mb-2 font-medium text-color_text">{t('play.sourceLabel')}</h3>
                                 <p className="text-sm text-color_text_sec">{credit?.studio ?? t('play.sourceArcade')}</p>
+                                <p className="mt-1 text-xs text-color_text_sec">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</p>
                                 {credit?.licence && credit.sourceUrl ? (
                                     <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-flex min-h-11 items-center text-sm text-color_accent underline underline-offset-4">
                                         {credit.licence}
@@ -312,7 +304,8 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
 
                     {/* Player + reviews */}
                     <div className="space-y-8 lg:col-span-3">
-                        <div className="relative overflow-hidden rounded-xl border border-border_detail bg-color_sec">
+                        <div>
+                        <div ref={stageRef} className="relative overflow-hidden rounded-xl border border-border_detail bg-color_sec [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen_iframe]:h-screen">
                             {state === 'loading' && !stopped && (
                                 <div role="status" className="p-6 text-center text-sm text-color_text_sec">
                                     <p>{t(late ? 'play.lateText' : 'play.loading')}</p>
@@ -367,6 +360,61 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
                             )}
                         </div>
 
+                        {/* Controls under the game, as on Poki: big enough for a thumb. */}
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={fullscreen}
+                                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-color_reverse_sec px-4 text-sm font-semibold text-color_main transition hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                            >
+                                <span aria-hidden>⛶</span>
+                                {t('play.fullscreen')}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={playAgain}
+                                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                            >
+                                <span aria-hidden>↻</span>
+                                {t('play.restart')}
+                            </button>
+                            {more[0] && (
+                                <Link
+                                    href={playPath(more[0].id)}
+                                    className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail py-1 pl-1 pr-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                >
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img src={cardImageUrl(more[0].image, 80)} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
+                                    <span className="text-color_text_sec">{t('result.next')}:</span>
+                                    <span className="max-w-[10rem] truncate">{more[0].title}</span>
+                                </Link>
+                            )}
+                        </div>
+                        </div>
+
+                        {/* More like this: the next game is one tap away, never auto-started. */}
+                        {more.length > 0 && (
+                            <section aria-labelledby="more-like-title">
+                                <h2 id="more-like-title" className="mb-3 text-xl font-bold text-color_text">
+                                    {t('play.moreLike')}
+                                </h2>
+                                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                                    {more.map((g) => (
+                                        <li key={g.id}>
+                                            <Link
+                                                href={playPath(g.id)}
+                                                className="group block overflow-hidden rounded-lg border border-border_detail bg-color_sec transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
+                                            >
+                                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                <img src={cardImageUrl(g.image, 320)} alt="" width={320} height={240} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" draggable={false} />
+                                                <span className="line-clamp-1 block px-2 py-2 text-sm font-semibold text-color_text">{g.title}</span>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
                         {game.description ? (
                             <div className="rounded-xl border border-border_detail bg-color_sec p-6 shadow-lg">
                                 <h2 className="mb-4 text-2xl font-bold text-color_text">{t('gamepage.summary')}</h2>
@@ -406,6 +454,7 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
                     onSaveLater={() => void session.dismissSavePrompt()}
                     reviewPrompt={session.reviewPrompt && !hasReviewed ? { signedIn, onWrite: writeReview, onLater: reviewLater } : null}
                     pinSlug={session.result.best !== null ? game.id : undefined}
+                    next={more[0] ?? null}
                 />
             ) : null}
 

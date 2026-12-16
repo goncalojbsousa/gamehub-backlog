@@ -2991,6 +2991,14 @@ const es: Catalogue = {
         "Se guarda en este dispositivo hasta cerrar la pestaña.",
     "chat.aiLabel":
         "Leído por la IA Claude · juegos de la selección",
+    "play.fullscreen":
+        "Pantalla completa",
+    "play.restart":
+        "Recargar juego",
+    "play.moreLike":
+        "Más como este",
+    "result.next":
+        "Siguiente",
 };
 
 export default es;

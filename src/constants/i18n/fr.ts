@@ -2991,6 +2991,14 @@ const fr: Catalogue = {
         "Gardé sur cet appareil jusqu'à la fermeture de l'onglet.",
     "chat.aiLabel":
         "Lu par l'IA Claude · jeux de la sélection",
+    "play.fullscreen":
+        "Plein écran",
+    "play.restart":
+        "Recharger le jeu",
+    "play.moreLike":
+        "Dans le même genre",
+    "result.next":
+        "À suivre",
 };
 
 export default fr;

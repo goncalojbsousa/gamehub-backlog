@@ -2991,6 +2991,14 @@ const it: Catalogue = {
         "Resta su questo dispositivo finché chiudi la scheda.",
     "chat.aiLabel":
         "Letto dall'IA Claude · giochi dalla selezione",
+    "play.fullscreen":
+        "Schermo intero",
+    "play.restart":
+        "Ricarica gioco",
+    "play.moreLike":
+        "Simili a questo",
+    "result.next":
+        "Prossimo",
 };
 
 export default it;

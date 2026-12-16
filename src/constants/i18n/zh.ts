@@ -2991,6 +2991,14 @@ const zh: Catalogue = {
         "仅保存在本设备，关闭标签页即清除。",
     "chat.aiLabel":
         "由 Claude AI 理解 · 游戏来自精选库",
+    "play.fullscreen":
+        "全屏",
+    "play.restart":
+        "重新加载",
+    "play.moreLike":
+        "类似游戏",
+    "result.next":
+        "接着玩",
 };
 
 export default zh;

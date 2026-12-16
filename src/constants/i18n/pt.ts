@@ -2991,6 +2991,14 @@ const pt: Catalogue = {
         "Fica neste aparelho até fechar a aba.",
     "chat.aiLabel":
         "Lido pela IA Claude · jogos da seleção",
+    "play.fullscreen":
+        "Tela cheia",
+    "play.restart":
+        "Recarregar jogo",
+    "play.moreLike":
+        "Mais como este",
+    "result.next":
+        "A seguir",
 };
 
 export default pt;
