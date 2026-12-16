@@ -3,6 +3,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod/v4';
 import { ASK_VALUES, type Ask, type AskValue, type Skill } from './ask';
+import { modelFor, type Provider } from './finder-model';
 
 /**
  * Optional: a language model reads the chat message, so slang, typos and long
@@ -22,7 +23,6 @@ import { ASK_VALUES, type Ask, type AskValue, type Skill } from './ask';
  * word reader: the chat never waits on it.
  */
 
-type Provider = 'groq' | 'claude';
 const TIMEOUT_MS = Number(process.env.FINDER_TIMEOUT_MS) || 6000;
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
@@ -36,7 +36,6 @@ function provider(): Provider | null {
     return groq ? 'groq' : claude ? 'claude' : null;
 }
 
-const modelFor = (p: Provider) => process.env.FINDER_MODEL || (p === 'groq' ? 'openai/gpt-oss-120b' : 'claude-opus-5-5');
 
 export const aiEnabled = (): boolean => provider() !== null;
 
