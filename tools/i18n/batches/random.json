@@ -1,0 +1,4 @@
+{
+  "play.random": ["Chơi ngẫu nhiên", "Random game", "随机来一个", "Juego al azar", "कोई भी गेम", "لعبة عشوائية", "Jeu au hasard", "Jogo aleatório", "Случайная игра", "ランダムで遊ぶ", "랜덤 게임", "Gioco a caso"],
+  "play.randomSame": ["Game cùng loại khác", "Another like it", "换一个同类游戏", "Otro parecido", "ऐसा ही कोई और", "لعبة أخرى مشابهة", "Un autre du même genre", "Outro do mesmo tipo", "Другая похожая", "同じジャンルで別のゲーム", "비슷한 다른 게임", "Un altro simile"]
+}

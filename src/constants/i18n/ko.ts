@@ -3005,6 +3005,10 @@ const ko: Catalogue = {
         "지금 게임하기",
     "gamif.firstStep":
         "아무 판이나 한 번 끝내면 첫 XP를 받고 연속 기록이 시작돼요.",
+    "play.random":
+        "랜덤 게임",
+    "play.randomSame":
+        "비슷한 다른 게임",
 };
 
 export default ko;

@@ -3005,6 +3005,10 @@ const zh: Catalogue = {
         "现在就玩一个游戏",
     "gamif.firstStep":
         "完成任意一局即可获得第一份 XP，并开始连续天数。",
+    "play.random":
+        "随机来一个",
+    "play.randomSame":
+        "换一个同类游戏",
 };
 
 export default zh;

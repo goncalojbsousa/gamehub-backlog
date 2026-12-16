@@ -3005,6 +3005,10 @@ const fr: Catalogue = {
         "Jouer à un jeu maintenant",
     "gamif.firstStep":
         "Termine une partie, n'importe laquelle, pour gagner tes premiers XP et lancer ta série.",
+    "play.random":
+        "Jeu au hasard",
+    "play.randomSame":
+        "Un autre du même genre",
 };
 
 export default fr;

@@ -3005,6 +3005,10 @@ const ar: Catalogue = {
         "العب لعبة الآن",
     "gamif.firstStep":
         "أنهِ أي جولة لتحصل على أول نقاط خبرة وتبدأ سلسلة أيامك.",
+    "play.random":
+        "لعبة عشوائية",
+    "play.randomSame":
+        "لعبة أخرى مشابهة",
 };
 
 export default ar;

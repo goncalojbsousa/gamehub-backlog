@@ -3005,6 +3005,10 @@ const en: Catalogue = {
         "Play a game now",
     "gamif.firstStep":
         "Finish any round to earn your first XP and start your streak.",
+    "play.random":
+        "Random game",
+    "play.randomSame":
+        "Another like it",
 };
 
 export default en;

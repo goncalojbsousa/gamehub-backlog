@@ -378,6 +378,15 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 <span aria-hidden>↻</span>
                                 {t('play.restart')}
                             </button>
+                            {/* A plain link: the address answers with a different game each time, so it must not be prefetched. */}
+                            <a
+                                href={`/play/random?not=${encodeURIComponent(game.id)}&category=${encodeURIComponent(game.category)}`}
+                                onClick={() => session.track('random_game', { gameSlug: game.id, where: 'play' })}
+                                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                            >
+                                <span aria-hidden>🎲</span>
+                                {t('play.randomSame')}
+                            </a>
                             {more[0] && (
                                 <Link
                                     href={playPath(more[0].id)}

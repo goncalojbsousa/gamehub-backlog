@@ -3005,6 +3005,10 @@ const ru: Catalogue = {
         "Сыграть прямо сейчас",
     "gamif.firstStep":
         "Пройди любой раунд — получишь первый XP и начнёшь серию дней.",
+    "play.random":
+        "Случайная игра",
+    "play.randomSame":
+        "Другая похожая",
 };
 
 export default ru;

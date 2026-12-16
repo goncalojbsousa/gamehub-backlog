@@ -3005,6 +3005,10 @@ const it: Catalogue = {
         "Gioca subito",
     "gamif.firstStep":
         "Finisci una partita qualsiasi per ottenere i primi XP e iniziare la tua serie.",
+    "play.random":
+        "Gioco a caso",
+    "play.randomSame":
+        "Un altro simile",
 };
 
 export default it;

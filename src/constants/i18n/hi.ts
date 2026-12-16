@@ -3005,6 +3005,10 @@ const hi: Catalogue = {
         "अभी एक गेम खेलें",
     "gamif.firstStep":
         "कोई भी एक राउंड पूरा करें, पहला XP मिलेगा और आपकी स्ट्रीक शुरू होगी।",
+    "play.random":
+        "कोई भी गेम",
+    "play.randomSame":
+        "ऐसा ही कोई और",
 };
 
 export default hi;

@@ -3007,6 +3007,10 @@ const vi = {
         "Chơi một game ngay",
     "gamif.firstStep":
         "Chơi xong một lượt bất kỳ là có XP đầu tiên và bắt đầu chuỗi ngày.",
+    "play.random":
+        "Chơi ngẫu nhiên",
+    "play.randomSame":
+        "Game cùng loại khác",
 };
 
 export type TranslationKey = keyof typeof vi;

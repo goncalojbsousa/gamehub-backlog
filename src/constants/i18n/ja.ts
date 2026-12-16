@@ -3005,6 +3005,10 @@ const ja: Catalogue = {
         "今すぐゲームで遊ぶ",
     "gamif.firstStep":
         "どれか1回遊びきると最初のXPがもらえ、連続日数が始まります。",
+    "play.random":
+        "ランダムで遊ぶ",
+    "play.randomSame":
+        "同じジャンルで別のゲーム",
 };
 
 export default ja;
