@@ -1,5 +1,5 @@
 -- The selection of 16/12/2026 (docs/nghiep-vu/09-tuyen-chon-game.md, src/data/selection.json).
--- 195 games new to Game9K get a curation row, so playing them counts towards
+-- 194 games new to Game9K get a curation row, so playing them counts towards
 -- skills and the nightly job can score them. Skills follow the category, ages
 -- follow src/data/age-ratings.ts. Rows an admin already made are never overwritten.
 INSERT INTO "GameCuration" ("gameSlug", "shelf", "ageRating", "primarySkill", "secondarySkill")
@@ -62,7 +62,6 @@ FROM (VALUES
     ('defend-the-castle', 'ALL', 'REFLEX', NULL),
     ('diamond-painting-by-number', 'ALL', 'CREATIVITY', NULL),
     ('dinosaur-runner-3d', 'ALL', 'REFLEX', 'LOGIC'),
-    ('domino-block', 'ALL', 'LOGIC', NULL),
     ('donutosaur', 'ALL', 'LOGIC', NULL),
     ('donutosaur-2', 'ALL', 'LOGIC', NULL),
     ('draw-save-puzzle', 'ALL', 'LOGIC', NULL),
