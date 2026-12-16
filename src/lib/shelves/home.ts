@@ -11,7 +11,7 @@
 
 import { playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
-import { minAge } from '@/src/data/age-ratings';
+import { ageLabel } from '@/src/data/age-ratings';
 import { isOwnGame, OWN_GAME_SKILLS } from '@/src/data/own-games';
 import { CATEGORY_SKILLS, SHELF_MIN, SHELF_SIZE, baseScore, type HomeShelfId, type HomeShelves, type ShelfGame } from './shared';
 
@@ -74,9 +74,11 @@ export function assembleShelves(
     // E2: approved studio games (TRIAL) take part like any other game.
     const category = new Map([...studio, ...playComboGames].map((g) => [g.id, g.category]));
     const maxRounds = Math.max(1, ...signals.rounds.values());
-    const visible = rows.filter(
-        (r) => category.has(r.gameSlug) && ['FEATURED', 'SHELF', 'TRIAL'].includes(r.shelf) && ageAllowed(r.ageRating, ageLimit)
-    );
+    const visible = rows
+        .filter((r) => category.has(r.gameSlug) && ['FEATURED', 'SHELF', 'TRIAL'].includes(r.shelf))
+        // The floor in data/age-ratings.ts counts even where the admin left "ALL".
+        .map((r) => ({ ...r, ageRating: ageLabel({ id: r.gameSlug, category: category.get(r.gameSlug)! }, r.ageRating) ?? 'ALL' }))
+        .filter((r) => ageAllowed(r.ageRating, ageLimit));
     const toGame = (r: CurationRow): ShelfGame => {
         const ageDays = (now.getTime() - r.updatedAt.getTime()) / 86_400_000;
         return {
@@ -121,7 +123,7 @@ function catalogueRows(): CurationRow[] {
     return playComboGames.map((g) => ({
         gameSlug: g.id,
         shelf: 'SHELF',
-        ageRating: minAge(g) ? `${minAge(g)}+` : 'ALL',
+        ageRating: ageLabel(g) ?? 'ALL',
         primarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[0] ?? null,
         secondarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[1] ?? null,
         hasResultSdk: isOwnGame(g.id),

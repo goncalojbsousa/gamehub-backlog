@@ -25,6 +25,6 @@ Ngày: 16/12/2026. Chủ dự án yêu cầu: mọi tính năng phải bám 10 �
 
 ## Nhãn tuổi
 
-`src/data/age-ratings.ts` đặt mức sàn theo tên, mô tả và thể loại: mọi game bắn súng từ 12+, 33 game bắn người thật, máu me hoặc hẹn hò 16+. Admin chỉ nâng được, không hạ được dưới mức sàn. Tuổi tính theo phía an toàn (coi như chưa tới sinh nhật). Đây là đánh giá ban đầu, chưa ai chơi thử từng game.
+`src/data/age-ratings.ts` đặt mức sàn theo tên, mô tả và thể loại: mọi game bắn súng từ 12+, 33 game bắn người thật, máu me hoặc hẹn hò 16+. Admin chỉ nâng được, không hạ được dưới mức sàn. Tuổi tính theo phía an toàn (coi như chưa tới sinh nhật). Trang chủ, gợi ý và kế hoạch chơi không đưa game 16+ ra; thử thách hằng ngày chỉ chọn game cho mọi lứa tuổi. Game 16+ vẫn tìm được trong danh mục, có nhãn trên thẻ. Đây là đánh giá ban đầu, chưa ai chơi thử từng game.
 
 Đã gỡ thêm *Stand Modes and Cases 3D*: game mở hòm ăn may rồi mua bán vật phẩm, thực chất là mô phỏng cờ bạc.
