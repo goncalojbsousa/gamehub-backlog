@@ -29,6 +29,7 @@ export const PAGES = [
     '/pc',
     '/friends',
     '/family',
+    '/universe',
     '/studio',
     '/launchpad',
     '/roadmap',

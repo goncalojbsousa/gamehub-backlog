@@ -24,10 +24,12 @@ interface Props {
     theme: string;
     decoration: PlacedDecoration | null;
     shareUrl: string;
+    /** The group's story page (S3); the reward line links there. */
+    storyHref?: string;
     onClose: () => void;
 }
 
-export default function LevelUp({ groupName, level, theme, decoration, shareUrl, onClose }: Props) {
+export default function LevelUp({ groupName, level, theme, decoration, shareUrl, storyHref, onClose }: Props) {
     const { t, locale } = useLanguage();
     const [copied, setCopied] = useState(false);
     const closeRef = useRef<HTMLButtonElement>(null);
@@ -84,7 +86,11 @@ export default function LevelUp({ groupName, level, theme, decoration, shareUrl,
                     ) : null}
                     <li className="flex items-center gap-3">
                         <span aria-hidden className="text-xl">📖</span>
-                        {t('s1.lvStory')}
+                        {storyHref ? (
+                            <Link href={storyHref} className="font-medium text-color_accent hover:underline">{t('s1.lvStory')}</Link>
+                        ) : (
+                            t('s1.lvStory')
+                        )}
                     </li>
                     <li className="flex items-center gap-3">
                         <span aria-hidden className="text-xl">🏅</span>

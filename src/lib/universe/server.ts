@@ -168,12 +168,13 @@ export async function visitPlanet(playerId: string, groupId: string, now = new D
     const row = await visiblePlanet(groupId, week);
     // Missing, hidden and family groups look the same from outside.
     if (!row) throw new UniverseError('universe.not_found', 404);
-    const [me, games, report] = await Promise.all([
+    const [me, games, report, greet] = await Promise.all([
         myState(playerId, week),
         groupGames(groupId),
         prisma.planetReport.findUnique({ where: { groupId_playerId: { groupId, playerId } }, select: { groupId: true } }),
+        prisma.friendGroup.findUnique({ where: { id: groupId }, select: { planetGreeting: true } }),
     ]);
-    return { planet: toPublic(row, me.mine, me.hearted), games, heartsLeft: me.heartsLeft, reported: Boolean(report) };
+    return { planet: toPublic(row, me.mine, me.hearted), games, heartsLeft: me.heartsLeft, reported: Boolean(report), greeting: greet?.planetGreeting ?? null };
 }
 
 /** One heart for a planet this week. The database refuses a 4th heart, a 2nd one to the same planet and one to my own group. */

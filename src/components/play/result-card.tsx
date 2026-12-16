@@ -16,6 +16,7 @@ import { playPath } from '@/src/data/own-games';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
 import { PinButton } from '@/src/components/play/pin-button';
+import { GroupContribution } from '@/src/components/group/group-contribution';
 
 export interface RoundResult {
     score: number | null;
@@ -157,6 +158,8 @@ export function ResultCard(props: ResultCardProps) {
                     {props.offline ? <span className="text-color_text_sec">{t('result.offline')}</span> : null}
                     {props.pinSlug ? <PinButton gameSlug={props.pinSlug} /> : null}
                 </div>
+                {/* N6: XP this round gave to the group nearest its goal (signed in only; hides itself with no group). */}
+                {props.pinSlug ? <GroupContribution /> : null}
 
                 <div className="mt-6 flex flex-col gap-2">
                     <button

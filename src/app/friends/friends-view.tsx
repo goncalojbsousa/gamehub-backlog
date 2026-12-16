@@ -120,6 +120,11 @@ function Friends({ kind }: { kind: GroupKind }) {
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
             <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
             <p className="mt-1 text-sm text-color_text_sec">{t('s1.listHint')}</p>
+            {!family ? (
+                <Link href="/universe" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-color_accent hover:underline">
+                    <span aria-hidden>🌌</span> {t('universe.title')}
+                </Link>
+            ) : null}
 
             {mine && mine.length > 0 ? (
                 <>

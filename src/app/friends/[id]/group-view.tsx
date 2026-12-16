@@ -29,6 +29,8 @@ import { posText } from '@/src/lib/planet/coords';
 import { DECORATION_ICON } from '@/src/lib/friends/planet-rewards';
 import { CoordChips, GoalBar, SignLine } from '@/src/components/group/planet-bits';
 import { PlanetLog } from '@/src/components/group/planet-log';
+import { StoryEntry } from '@/src/components/story/story-entry';
+import { StoryLanterns } from '@/src/components/story/story-lanterns';
 import { FamilyPanel } from '../../family/family-panel';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
@@ -206,7 +208,15 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
 
             <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-6">
                 <div>
-                    <PlanetStage theme={theme} groupName={board.name} />
+                    <div className="relative">
+                        <PlanetStage theme={theme} groupName={board.name} />
+                        <StoryLanterns groupId={board.id} />
+                    </div>
+                    {board.kind === 'FRIENDS' ? (
+                        <Link href="/universe" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-color_accent hover:underline">
+                            <span aria-hidden>🌌</span> {t('universe.title')}
+                        </Link>
+                    ) : null}
                     <section aria-labelledby="fr-decor" className="mt-3">
                         <h2 id="fr-decor" className="sr-only">{t('s1.decorTitle')}</h2>
                         {planet.decorations.length ? (
@@ -314,7 +324,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         <span aria-hidden>▶</span> {t('s1.playCta')}
                     </Link>
 
-                    {/* PM: <StoryEntry groupId={board.id} /> của S3 gắn ở đây (docs/nghiep-vu/14-hanh-tinh-nhom.md mục 8). */}
+                    <StoryEntry groupId={board.id} />
                 </div>
             </div>
 
@@ -392,6 +402,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
             {celebrate && last ? (
                 <LevelUp
                     groupName={board.name}
+                    storyHref={`/friends/${board.id}/story`}
                     kind={board.kind}
                     level={last}
                     theme={theme.id}

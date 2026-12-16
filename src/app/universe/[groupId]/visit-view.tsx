@@ -112,6 +112,7 @@ export function VisitView({ id }: { id: string }) {
         <div className="container mx-auto max-w-2xl px-4 py-6">
             {back}
             <h1 className="mt-1 break-words text-2xl font-bold text-color_text sm:text-3xl">{p.name}</h1>
+            {visit.greeting ? <p className="mt-1 break-words text-color_text_sec">“{visit.greeting}”</p> : null}
             <div className="mt-2 flex flex-wrap items-center gap-2">
                 <Coords x={p.x} y={p.y} z={p.z} />
                 <span className="rounded-md bg-color_main px-2 py-0.5 text-sm text-color_text">{t('universe.level', { n: p.level })}</span>

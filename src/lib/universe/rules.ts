@@ -145,4 +145,6 @@ export interface PlanetVisit {
     games: GroupGame[];
     heartsLeft: number;
     reported: boolean;
+    /** The group's one-line greeting, set in the planet settings (S1, N11). */
+    greeting: string | null;
 }
