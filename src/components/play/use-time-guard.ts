@@ -17,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, readDay, setMeta } from '@/src/lib/player/record';
 import { authHeaders } from '@/src/lib/player/sync';
-import { GUEST_BREAK_MS, WARN_LEFT_MS, timeLeft, type LimitScope } from '@/src/lib/player/age';
+import { GUEST_BREAK_MS, WARN_LEFT_MS, safeAge, timeLeft, type LimitScope } from '@/src/lib/player/age';
 import { PLAY_SAMPLE_MS } from '@/src/lib/player/playSession';
 import type { PlaySession } from './use-play-session';
 
@@ -25,13 +25,15 @@ export const AGE_GATE_META = 'ageGate';
 export interface AgeGateMeta {
     userId: string;
     minor: boolean;
+    /** Full years on the safe side, so age labels hold when the server does not answer. */
+    age?: number;
 }
 
 export type GuardState =
     | { kind: 'checking' }
     | { kind: 'ok' }
     | { kind: 'warn'; scope: LimitScope; leftMs: number }
-    | { kind: 'hit'; scope: LimitScope | 'age' }
+    | { kind: 'hit'; scope: LimitScope | 'age'; age?: number }
     | { kind: 'break' };
 
 interface Baseline {
@@ -41,7 +43,8 @@ interface Baseline {
     at: number;
 }
 
-export function useTimeGuard(gameSlug: string, session: PlaySession) {
+/** `gameAge`: the age this game asks for, known with the page; the server's own check can only raise it. */
+export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0) {
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const serverAge = player?.progress?.age;
@@ -64,7 +67,11 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
         }
         if (serverAge) {
             setMinor(serverAge.minor);
-            void setMeta<AgeGateMeta>(AGE_GATE_META, { userId, minor: serverAge.minor });
+            void setMeta<AgeGateMeta>(AGE_GATE_META, {
+                userId,
+                minor: serverAge.minor,
+                age: serverAge.birthYear == null ? undefined : safeAge(serverAge.birthYear),
+            });
             return;
         }
         let live = true;
@@ -89,7 +96,10 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
             const day = await readDay(identity.playerId).catch(() => null);
             let gameMs = day?.gameMs?.[gameSlug] ?? 0;
             let dayMs = day?.playMs ?? 0;
-            let ageBlocked = false;
+            const known = await getMeta<AgeGateMeta>(AGE_GATE_META).catch(() => undefined);
+            const myAge = serverAge?.birthYear != null ? safeAge(serverAge.birthYear) : known && known.userId === userId ? known.age : undefined;
+            let ageBlocked = myAge !== undefined && myAge < gameAge;
+            let age = gameAge;
             try {
                 const res = await fetch(`/api/player/time?game=${encodeURIComponent(gameSlug)}&days=1`, {
                     headers: authHeaders(identity),
@@ -97,10 +107,13 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
                     cache: 'no-store',
                 });
                 if (res.ok) {
-                    const data = (await res.json()) as { gameMs: number | null; dayMs: number; minor: boolean; blockedByAge?: boolean };
+                    const data = (await res.json()) as { gameMs: number | null; dayMs: number; minor: boolean; blockedByAge?: boolean; requiredAge?: number };
                     gameMs = Math.max(gameMs, data.gameMs ?? 0);
                     dayMs = Math.max(dayMs, data.dayMs);
-                    ageBlocked = Boolean(data.blockedByAge);
+                    if (data.blockedByAge) {
+                        ageBlocked = true;
+                        age = Math.max(age, data.requiredAge ?? 0);
+                    }
                 }
             } catch {
                 /* offline: the device's own count still applies */
@@ -109,7 +122,7 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
             base.current = { gameMs, dayMs, at };
             if (ageBlocked) {
                 sessionRef.current.halt(true);
-                setState({ kind: 'hit', scope: 'age' });
+                setState({ kind: 'hit', scope: 'age', age });
                 return;
             }
             setState({ kind: 'ok' });

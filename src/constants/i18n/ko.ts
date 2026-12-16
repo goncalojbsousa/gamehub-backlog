@@ -492,43 +492,7 @@ const ko: Catalogue = {
     "about.title":
         "Game9K 소개",
     "about.subtitle":
-        "모두를 위한 즉시 플레이 게임 포털: 열면 바로 플레이, 성장 확인, 친구 초대.",
-    "about.missionTitle":
-        "우리의 사명",
-    "about.missionP1":
-        "Game9K는 최고의 웹 게임을 골라 휴대폰이나 컴퓨터에서 설치도 계정도 없이 바로 즐길 수 있게 합니다.",
-    "about.missionP2":
-        "모든 판이 쌓입니다: 기록, 연속 일수, 기술이 모든 게임에서 자라고, 링크 하나면 친구를 부를 수 있어요.",
-    "about.communityTitle":
-        "커뮤니티 중심",
-    "about.communityP1":
-        "하지만 Game9K는 개인용 트래커 그 이상입니다. 플레이어가 플레이어를 위해 만든 커뮤니티 중심 플랫폼입니다.",
-    "about.communityP2":
-        "새로운 작품을 찾든, 기존 컬렉션을 분류하든, 친구와 게임 목록을 공유하든 Game9K가 도와드립니다. 우리의 목표는 게이머를 하나로 모으고, 경험을 나누고 새로운 경험을 발견하는 공간을 만드는 것입니다.",
-    "about.offerTitle":
-        "제공하는 것",
-    "about.offer1Title":
-        "게임 관리",
-    "about.offer1Text":
-        "사용자 지정 상태, 진행 상황 추적, 개인화된 분류로 게임 컬렉션을 정리하세요.",
-    "about.offer2Title":
-        "발견",
-    "about.offer2Text":
-        "고급 검색 필터, 인기 작품, 맞춤 추천으로 수천 개의 게임을 탐색하세요.",
-    "about.offer3Title":
-        "커뮤니티",
-    "about.offer3Text":
-        "다른 게이머와 연결되고 게임 여정을 공유하며 커뮤니티 기능으로 새 작품을 발견하세요.",
-    "about.offer4Title":
-        "크로스 플랫폼",
-    "about.offer4Text":
-        "모든 기기에서 작동하는 반응형 디자인으로 어디서나 게임 라이브러리에 접속하세요.",
-    "about.futureTitle":
-        "앞으로",
-    "about.futureP1":
-        "다음 단계로 Game9K는 베트남 게임 스튜디오에 문을 엽니다: 게임 제출, 실제 지표 확인, 수익 대부분 지급.",
-    "about.futureP2":
-        "전체 계획은 로드맵 페이지에 있어요. 즐겁게 플레이하세요!",
+        "엄선한 게임을 휴대폰에서 바로. 성장을 확인하고, 가족과 함께 즐기고, 부모님도 안심하세요.",
     "about.contactTitle":
         "문의하기",
     "about.contactText":
@@ -1420,11 +1384,11 @@ const ko: Catalogue = {
     "err.reviewsLoadFailed":
         "리뷰를 불러오지 못했습니다. 나중에 다시 시도하세요.",
     "meta.title":
-        "Game9K — \"해 볼 만한\" 게임 to-do 리스트",
+        "Game9K — 온 가족이 즐기는 엄선한 게임",
     "meta.description":
-        "Game9K는 게임 라이브러리를 \"해 볼 만한\" 게임 to-do 리스트로 바꿔 줍니다. 시작 전, 플레이 중, 완료, 일시정지로 표시하고 무엇을 먼저 할지 정하며, 구매 전에 가격을 비교하세요.",
+        "휴대폰과 컴퓨터에서 건전한 게임을 설치 없이 바로. 레벨, 연속 기록, 친구·가족 그룹, 18세 미만 시간 제한이 있어요.",
     "meta.keywordBacklog":
-        "게임 to-do 리스트",
+        "가족을 위한 건전한 게임",
     "meta.keywordVideoGames":
         "비디오 게임",
     "meta.keywordTracker":
@@ -1440,11 +1404,11 @@ const ko: Catalogue = {
     "play.title":
         "바로 플레이 아케이드",
     "play.subtitle":
-        "설치 없이 즐기는 무료 브라우저 게임 {count}개. 두 번째 카탈로그이지만 IGDB 게임처럼 \"해 볼 만한\" 게임 to-do 리스트에 추가하고 리뷰할 수 있습니다.",
+        "무료 게임 {count}개, 열면 바로 플레이, 설치 없음. 도박·카드 게임 없음.",
     "play.nav":
         "플레이",
     "play.sourceArcade":
-        "출처: Game9K — 임베드 게임이지만 to-do 리스트 추가와 리뷰가 가능합니다",
+        "Game9K, 게임은 배급사 서버에서 실행돼요",
     "play.sourceIgdb":
         "출처: IGDB — to-do 리스트에서 관리하는 게임",
     "play.searchPlaceholder":
@@ -1691,8 +1655,6 @@ const ko: Catalogue = {
         "무시됨",
     "gamif.family.parentInviteHint":
         "초대만 하려면 켤 필요 없습니다. 보호자는 아무것도 공유하지 않고, 플레이어가 수락 전에 켭니다.",
-    "home.aboutLink":
-        "Game9K에 대해 더 알아보기 →",
     "play.slowTitle":
         "로딩이 느립니다. 더 가벼운 게임을 해볼까요?",
     "play.roundDoneAsk":
@@ -1970,7 +1932,7 @@ const ko: Catalogue = {
     "time.hitDay":
         "오늘 Game9K에서 180분 했어요. 내일 만나요!",
     "time.ageTitle":
-        "이 게임은 18세 이상용이에요",
+        "이 게임은 {age}세 이상용이에요",
     "time.ageBlocked":
         "홈에서 다른 게임을 해 보세요.",
     "time.seeToday":
@@ -2470,47 +2432,47 @@ const ko: Catalogue = {
     "roadmap.item.6.0.0.features.2":
         "기업용 Game9K 공개 페이지",
     "about.reasonsTitle":
-        "Game9K에서 플레이할 10가지 이유",
+        "Game9K를 만드는 10가지",
     "about.reason1Title":
-        "베트남어 중심",
+        "건전한 놀이만",
     "about.reason1Text":
-        "인터페이스, 검색, 도움말을 베트남어와 11개 언어로 제공.",
+        "도박, 카드, 마작, 베팅이 없어요. Game9K는 모두 내렸고 스튜디오에서도 받지 않아요.",
     "about.reason2Title":
-        "빠른 게임 우선",
+        "엄선한 게임",
     "about.reason2Text":
-        "로딩 시간을 측정해 품질 점수에 반영하고, 느린 게임은 아래로 내려가요.",
+        "품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
     "about.reason3Title":
-        "휴대폰 우선 설계",
+        "놀면서 성장이 보여요",
     "about.reason3Text":
-        "설치 필요 없음; 점진적 로딩, 큰 버튼, 하단 시트 양식.",
+        "레벨, 배지, 6가지 능력, 쉬는 날이 있는 연속 기록을 모든 게임에서 모아요.",
     "about.reason4Title":
-        "엄선된 진열대와 공개 점수",
+        "친구와 함께",
     "about.reason4Text":
-        "모든 게임에 Q 점수가 있어요. 눌러서 진열된 이유를 확인하세요.",
+        "매주 그룹에서 XP를 겨루고 도전 링크를 보내요. 채팅이 없어서 낯선 사람의 메시지도 없어요.",
     "about.reason5Title":
-        "성장을 눈으로",
+        "부모님도 안심",
     "about.reason5Text":
-        "레벨, 기록, 6가지 기술, 연속 기록, 연간 결산을 모든 게임에서 모아요.",
+        "18세 미만 계정은 게임당 60분, 하루 180분까지. 프로필은 비공개이고 나이에 맞지 않는 게임은 열리지 않아요.",
     "about.reason6Title":
-        "Zalo로 친구 초대",
+        "온 가족이 함께",
     "about.reason6Text":
-        "결과 카드나 도전 링크를 보내세요. 친구 그룹은 연속 기록과 순위표를 함께해요.",
+        "가족 그룹을 만들어 매주 겨루고 서로의 기록을 깨 보세요.",
     "about.reason7Title":
-        "매일 하나의 도전",
+        "링크 하나로 아이에게 게임 보내기",
     "about.reason7Text":
-        "일일 도전, 휴식일 있는 연속 기록, 크리스마스 같은 시즌 이벤트.",
+        "Zalo, Messenger 또는 링크 복사로. 한 번 누르면 바로 플레이, 계정이 필요 없어요.",
     "about.reason8Title":
-        "베트남 법 준수",
+        "열면 바로 플레이",
     "about.reason8Text":
-        "18세 미만 플레이 시간 제한; 카드 게임·도박 없음.",
+        "설치도 계정도 필요 없어요. 휴대폰 우선, 베트남어와 11개 언어 지원.",
     "about.reason9Title":
-        "지금 플레이, 계정은 나중에",
+        "게임을 만들고 보내기",
     "about.reason9Text":
-        "진행 상황은 기기에 저장돼요. 모든 기기에서 쓰려면 Zalo로 로그인하세요.",
+        "나만의 스테이지를 그려 친구에게 도전하세요. 스튜디오는 권리를 지키며 게임을 보내요.",
     "about.reason10Title":
-        "투명함, 돈으로 유인하지 않음",
+        "정직하고 분명하게",
     "about.reason10Text":
-        "선정 공식은 공개돼요. 추천 현금 보상도, 부풀린 사용자 수도 없어요.",
+        "채점 방식은 공개되고, 친구 초대에 현금 보상이 없으며, 이용자 수를 꾸며 내지 않아요.",
     "adm.tabCuration":
         "게임 심사",
     "cur.shelf.FEATURED":
@@ -2721,6 +2683,8 @@ const ko: Catalogue = {
         "거절",
     "stq.action.approve":
         "승인",
+    "footer.forParents":
+        "부모님께",
     "footer.forStudios":
         "게임 스튜디오용",
     "footer.copyright":

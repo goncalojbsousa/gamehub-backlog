@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { BsShare } from 'react-icons/bs';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { GameReviews } from '@/src/components/game-reviews';
@@ -12,6 +13,7 @@ import { PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
 import { isOwnGame } from '@/src/data/own-games';
+import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
@@ -51,7 +53,7 @@ export interface GameSuggestion {
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
-export default function PlayGameFrame({ game, suggestions, credit }: { game: PlayComboGame; suggestions: GameSuggestion[]; credit?: GameCredit | null }) {
+export default function PlayGameFrame({ game, suggestions, credit, age }: { game: PlayComboGame; suggestions: GameSuggestion[]; credit?: GameCredit | null; age: MinAge }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -98,7 +100,7 @@ export default function PlayGameFrame({ game, suggestions, credit }: { game: Pla
     const trackRef = useRef(session.track);
     trackRef.current = session.track;
     // D3: under-18 limits and the guest break reminder.
-    const guard = useTimeGuard(game.id, session);
+    const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
     // A minor waits for the all-device check before the game starts.
     const waiting = guard.minor === true && guard.state.kind === 'checking';
@@ -213,26 +215,38 @@ export default function PlayGameFrame({ game, suggestions, credit }: { game: Pla
         <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
 
-            <div className="container mx-auto px-4 py-6 lg:px-8">
+            {/* On phones the game comes right after its title; controls and facts follow it. */}
+            <div className="container mx-auto flex flex-col px-4 py-6 lg:block lg:px-8">
                 {/* Header: title, provenance, backlog controls */}
-                <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                    <div className="flex-1">
+                <div className="contents lg:mb-6 lg:flex lg:items-start lg:justify-between lg:gap-4">
+                    <div className="mb-4 flex-1 lg:mb-0">
                         <div className="mb-2 flex flex-wrap items-center gap-3">
                             <h1 className="text-3xl font-bold leading-tight text-color_text lg:text-4xl">
                                 {game.title}
                             </h1>
-                            <PlayComboSourceBadge />
+                            <span className="hidden sm:contents"><PlayComboSourceBadge /></span>
                         </div>
                         <div className="flex flex-wrap items-center gap-4 text-sm">
                             <span className="rounded-full bg-color_reverse_sec px-3 py-1 font-medium text-color_main">
                                 {categoryLabel(game.category, t)}
                             </span>
-                            <span className="text-color_text_sec">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</span>
+                            {age > 0 ? (
+                                <span className="rounded-full border border-border_detail px-3 py-1 font-medium text-color_text">{age}+</span>
+                            ) : null}
+                            <span className="hidden text-color_text_sec sm:inline">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</span>
                             <PinButton gameSlug={game.id} />
+                            <button
+                                type="button"
+                                onClick={() => share('game')}
+                                className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border_detail px-3 py-1 font-medium text-color_text hover:bg-color_hover"
+                            >
+                                <BsShare aria-hidden />
+                                {t('share.title')}
+                            </button>
                         </div>
                     </div>
 
-                    <div className="flex flex-col gap-3">
+                    <div className="order-3 mt-8 flex flex-col gap-3 lg:order-none lg:mt-0">
                         <GameStatusControls target={target} />
                         <div className="flex flex-wrap items-center gap-2">
                             {/* Deliberately no "Mở tab mới" link here: the game is meant to be
@@ -248,9 +262,9 @@ export default function PlayGameFrame({ game, suggestions, credit }: { game: Pla
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
+                <div className="order-2 grid grid-cols-1 gap-8 lg:order-none lg:grid-cols-4">
                     {/* Facts column, mirroring the IGDB page's sidebar */}
-                    <aside className="space-y-6 lg:col-span-1">
+                    <aside className="order-last space-y-6 lg:order-none lg:col-span-1">
                         {cover ? (
                             <div className="overflow-hidden rounded-xl border border-border_detail bg-color_sec shadow-lg">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}

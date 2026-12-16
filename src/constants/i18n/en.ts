@@ -492,43 +492,7 @@ const en: Catalogue = {
     "about.title":
         "About Game9K",
     "about.subtitle":
-        "An instant-play game portal for everyone: open and play, see yourself improve, bring your friends.",
-    "about.missionTitle":
-        "Our Mission",
-    "about.missionP1":
-        "Game9K picks the best web games so you can play right away on a phone or computer, with nothing to install and no account needed.",
-    "about.missionP2":
-        "Every round counts: your records, streak and skills grow across every game, and one link is all it takes to bring friends along.",
-    "about.communityTitle":
-        "Community-Driven",
-    "about.communityP1":
-        "But Game9K is more than just a personal tracker; it's a community-driven platform built by players, for players.",
-    "about.communityP2":
-        "Whether you're looking to discover new titles, categorize your existing collection, or share your game lists with friends, Game9K has you covered. Our goal is to bring gamers together, fostering a space where you can share your gaming experiences and discover new ones.",
-    "about.offerTitle":
-        "What We Offer",
-    "about.offer1Title":
-        "Game Management",
-    "about.offer1Text":
-        "Organize your game collection with custom status tracking, progress monitoring, and personalized categories.",
-    "about.offer2Title":
-        "Discovery",
-    "about.offer2Text":
-        "Explore thousands of games with advanced search filters, trending titles, and personalized recommendations.",
-    "about.offer3Title":
-        "Community",
-    "about.offer3Text":
-        "Connect with fellow gamers, share your gaming journey, and discover new titles through community features.",
-    "about.offer4Title":
-        "Cross-Platform",
-    "about.offer4Text":
-        "Access your gaming library from anywhere with our responsive design that works on all devices.",
-    "about.futureTitle":
-        "Looking Forward",
-    "about.futureP1":
-        "Next, Game9K opens to Vietnamese game studios: submit games, see real numbers and keep most of the revenue.",
-    "about.futureP2":
-        "The full plan is on the Roadmap page. Have fun playing!",
+        "Good games, hand-picked, ready to play on your phone. See yourself improve, play as a family, and let parents relax.",
     "about.contactTitle":
         "Get in Touch",
     "about.contactText":
@@ -1420,11 +1384,11 @@ const en: Catalogue = {
     "err.reviewsLoadFailed":
         "Reviews could not be loaded. Please try again later.",
     "meta.title":
-        "Game9K — Your \"worth playing\" game to-do list",
+        "Game9K — Good games, picked for the whole family",
     "meta.description":
-        "Game9K turns your ever-growing game library into a \"worth playing\" to-do list: mark games as Not started, Playing, Completed or Paused, decide what to play first and compare prices before you buy.",
+        "Play wholesome games on your phone or computer, nothing to install. Levels, streaks, friend and family groups, and play-time limits for under-18s.",
     "meta.keywordBacklog":
-        "game to-do list",
+        "wholesome games for families",
     "meta.keywordVideoGames":
         "video games",
     "meta.keywordTracker":
@@ -1440,11 +1404,11 @@ const en: Catalogue = {
     "play.title":
         "Instant-play arcade",
     "play.subtitle":
-        "{count} free browser games, no install. A second catalogue — you can still add them to your \"worth playing\" to-do list and review them like any IGDB game.",
+        "{count} free games, open and play, nothing to install. No gambling or card games.",
     "play.nav":
         "Play",
     "play.sourceArcade":
-        "Source: Game9K — embedded games you can still add to your to-do list and review",
+        "Game9K, running on the publisher's servers",
     "play.sourceIgdb":
         "Source: IGDB — games you track in your to-do list",
     "play.searchPlaceholder":
@@ -1691,8 +1655,6 @@ const en: Catalogue = {
         "Dismissed",
     "gamif.family.parentInviteHint":
         "You don’t need to opt in to invite: a parent shares nothing. The player opts in before accepting.",
-    "home.aboutLink":
-        "Learn more about Game9K →",
     "play.slowTitle":
         "Loading slowly. Try a lighter game?",
     "play.roundDoneAsk":
@@ -1970,7 +1932,7 @@ const en: Catalogue = {
     "time.hitDay":
         "You've played 180 minutes on Game9K today. See you tomorrow!",
     "time.ageTitle":
-        "This game is for players over 18",
+        "This game is for ages {age} and up",
     "time.ageBlocked":
         "Try another game from the home page.",
     "time.seeToday":
@@ -2470,47 +2432,47 @@ const en: Catalogue = {
     "roadmap.item.6.0.0.features.2":
         "A public Game9K for business page",
     "about.reasonsTitle":
-        "10 reasons to play on Game9K",
+        "10 things that make Game9K",
     "about.reason1Title":
-        "Vietnamese at the core",
+        "Wholesome fun only",
     "about.reason1Text":
-        "Interface, search and help in Vietnamese, plus 11 other languages.",
+        "No gambling, card games, mahjong or betting. Game9K removed them all and does not accept them from studios.",
     "about.reason2Title":
-        "Fast games come first",
+        "Hand-picked games",
     "about.reason2Text":
-        "Load time is measured and counts toward the quality score; slow games drop down the shelf.",
+        "The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
     "about.reason3Title":
-        "Built for phones first",
+        "Play and see yourself improve",
     "about.reason3Text":
-        "Nothing to install; pages load progressively, with big buttons and bottom-sheet forms.",
+        "Levels, badges, 6 skills and a day streak with rest days, gathered from every game you play.",
     "about.reason4Title":
-        "A curated shelf with open scores",
+        "Play with friends",
     "about.reason4Text":
-        "Every game carries a Q score; tap it to see why the game made the shelf.",
+        "Race for XP in your group every week and send challenge links. There is no chat, so no messages from strangers.",
     "about.reason5Title":
-        "See yourself improve",
+        "Parents can relax",
     "about.reason5Text":
-        "Levels, records, six skills, streaks and a yearly recap, gathered from every game you play.",
+        "Accounts under 18: up to 60 minutes per game and 180 minutes a day, a private profile, and no games above their age.",
     "about.reason6Title":
-        "Bring friends via Zalo",
+        "The whole family plays",
     "about.reason6Text":
-        "Send a result card or a challenge link; friend groups share streaks and leaderboards.",
+        "Start a group for your family, race each week and beat each other's records.",
     "about.reason7Title":
-        "A challenge every day",
+        "Send your child a game with one link",
     "about.reason7Text":
-        "A daily challenge, a streak with rest days, and seasonal events like Christmas.",
+        "By Zalo, Messenger or a copied link. One tap and they play, no account needed.",
     "about.reason8Title":
-        "Within Vietnamese law",
+        "Open and play",
     "about.reason8Text":
-        "Play-time limits for under-18s; no card games, no gambling.",
+        "No install, no account. Made for phones first, in Vietnamese and 11 other languages.",
     "about.reason9Title":
-        "Play now, account later",
+        "Make games, send games",
     "about.reason9Text":
-        "Progress is saved on your device; sign in with Zalo when you want it on every device.",
+        "Draw your own level and challenge friends. Studios send games and keep their rights.",
     "about.reason10Title":
-        "Transparent, no cash for clicks",
+        "Honest and clear",
     "about.reason10Text":
-        "The curation formula is public; no cash rewards for referrals, no inflated user numbers.",
+        "The scoring is public, inviting friends earns no money, and we never invent user numbers.",
     "adm.tabCuration":
         "Game review",
     "cur.shelf.FEATURED":
@@ -2721,6 +2683,8 @@ const en: Catalogue = {
         "Reject",
     "stq.action.approve":
         "Approve",
+    "footer.forParents":
+        "For parents",
     "footer.forStudios":
         "For game studios",
     "footer.copyright":
