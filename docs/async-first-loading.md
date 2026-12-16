@@ -21,7 +21,7 @@ restructure it.
 ## Static first (since 16/12/2026)
 
 Pages are prebuilt and shared by everybody; personal data loads in the browser
-in parallel. Four rules keep it that way:
+in parallel. Five rules keep it that way:
 
 1. **The root layout reads nothing from the request.** No `cookies()`,
    `headers()` or `auth()` in `src/app/layout.tsx` or anything it renders on the
@@ -40,7 +40,11 @@ in parallel. Four rules keep it that way:
    player pressed must say that it failed, and a page about the player's own data
    must not look as if the data were gone. Never replace "could not ask" by
    "does not exist".
-4. **One language per visitor.** Strings live in `src/constants/i18n/<locale>.ts`.
+4. **The server sits next to the database.** Supabase is in Singapore
+   (`ap-southeast-1`), so `vercel.json` pins the functions to `sin1`. Vercel's
+   default is Washington, where every query cost a trip around the world and
+   `/api/daily` took 2.5-4.5 s (measured 16/12/2026). Move one, move both.
+5. **One language per visitor.** Strings live in `src/constants/i18n/<locale>.ts`.
    Importing `translations` as a value in a client component puts all 12 (1 MB)
    into every page; use `useLanguage()`.
 
