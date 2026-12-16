@@ -3037,6 +3037,14 @@ const hi: Catalogue = {
         "खींचें और छोड़ें",
     "play.install":
         "Game9K इंस्टॉल करें (ऑफ़लाइन भी)",
+    "share.qrTitle":
+        "खेलने के लिए स्कैन करें",
+    "share.qrHint":
+        "पास वाले व्यक्ति को फ़ोन कैमरे से स्कैन करने दें।",
+    "share.qrLabel":
+        "शेयर लिंक का QR कोड",
+    "share.qrMaking":
+        "कोड बन रहा है…",
 };
 
 export default hi;

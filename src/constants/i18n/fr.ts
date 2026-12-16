@@ -3037,6 +3037,14 @@ const fr: Catalogue = {
         "Glisser-déposer",
     "play.install":
         "Installer Game9K (joue aussi hors ligne)",
+    "share.qrTitle":
+        "Scannez pour jouer",
+    "share.qrHint":
+        "Faites-le scanner avec l’appareil photo d’un téléphone.",
+    "share.qrLabel":
+        "Code QR du lien de partage",
+    "share.qrMaking":
+        "Création du code…",
 };
 
 export default fr;

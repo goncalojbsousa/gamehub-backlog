@@ -3037,6 +3037,14 @@ const it: Catalogue = {
         "Trascina e rilascia",
     "play.install":
         "Installa Game9K (anche offline)",
+    "share.qrTitle":
+        "Scansiona per giocare",
+    "share.qrHint":
+        "Fallo scansionare con la fotocamera del telefono.",
+    "share.qrLabel":
+        "Codice QR del link",
+    "share.qrMaking":
+        "Creo il codice…",
 };
 
 export default it;

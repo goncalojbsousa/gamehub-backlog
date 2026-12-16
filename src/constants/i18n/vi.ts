@@ -3039,6 +3039,14 @@ const vi = {
         "Kéo thả",
     "play.install":
         "Cài Game9K (chơi cả khi mất mạng)",
+    "share.qrTitle":
+        "Quét mã để chơi",
+    "share.qrHint":
+        "Đưa màn hình cho người bên cạnh quét bằng camera điện thoại.",
+    "share.qrLabel":
+        "Mã QR mở link chia sẻ",
+    "share.qrMaking":
+        "Đang tạo mã…",
 };
 
 export type TranslationKey = keyof typeof vi;

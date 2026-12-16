@@ -206,6 +206,8 @@ export async function updateMembership(groupId: string, playerId: string, patch:
 
 export interface BoardRow {
     nickname: string;
+    /** Sign-in email, in family groups only (friend groups never show it); null for a guest. */
+    email: string | null;
     me: boolean;
     role: 'OWNER' | 'MEMBER';
     paused: boolean;
@@ -218,7 +220,12 @@ export interface BoardRow {
 export async function groupBoard(groupId: string, playerId: string): Promise<{ id: string; name: string; kind: GroupKind; weekStart: string; rows: BoardRow[] }> {
     const group = await prisma.friendGroup.findUnique({
         where: { id: groupId },
-        select: { id: true, name: true, kind: true, members: { select: { playerId: true, nickname: true, role: true, sharePaused: true, joinedAt: true } } },
+        select: {
+            id: true,
+            name: true,
+            kind: true,
+            members: { select: { playerId: true, nickname: true, role: true, sharePaused: true, joinedAt: true, player: { select: { user: { select: { email: true } } } } } },
+        },
     });
     if (!group || !group.members.some((m) => m.playerId === playerId)) throw new FriendsError('friends.not_member', 404);
     const ids = group.members.filter((m) => !m.sharePaused || m.playerId === playerId).map((m) => m.playerId);
@@ -243,6 +250,7 @@ export async function groupBoard(groupId: string, playerId: string): Promise<{ i
         const pin = visible ? pinBy.get(m.playerId) : undefined;
         return {
             nickname: m.nickname,
+            email: group.kind === 'FAMILY' ? (m.player.user?.email ?? null) : null,
             me: m.playerId === playerId,
             role: m.role === 'OWNER' ? 'OWNER' : 'MEMBER',
             paused: m.sharePaused,

@@ -3037,6 +3037,14 @@ const zh: Catalogue = {
         "拖放",
     "play.install":
         "安装 Game9K（离线也能玩）",
+    "share.qrTitle":
+        "扫码即玩",
+    "share.qrHint":
+        "让身边的人用手机相机扫一扫。",
+    "share.qrLabel":
+        "分享链接二维码",
+    "share.qrMaking":
+        "正在生成…",
 };
 
 export default zh;

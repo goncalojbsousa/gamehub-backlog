@@ -9,11 +9,16 @@
  * credentials). Until NEXT_PUBLIC_ZALO_OA_ID is set, the Zalo button uses the
  * system share sheet on phones (Zalo is in it) and, on computers, copies the
  * link and opens Zalo Web to paste it.
+ *
+ * A QR code of the link is always shown, so a friend sitting nearby scans it
+ * with their camera. Its ShareLink (channel `qr`) is made once, when the sheet
+ * opens, so the funnel counts QR shares apart from the buttons.
  */
 
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
+import QrCode from '@/src/components/qr-code';
 import { SendToFamily } from './send-to-family';
 import { createShare, shareUrl, type ShareChannel, type ShareKind } from '@/src/lib/share/client';
 
@@ -55,6 +60,8 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
     const [phone, setPhone] = useState(false);
     const [canNative, setCanNative] = useState(false);
     const firstRef = useRef<HTMLButtonElement>(null);
+    const [qrUrl, setQrUrl] = useState<string | null>(null);
+    const qrMade = useRef(false);
 
     useEffect(() => {
         setPhone(isPhone());
@@ -66,6 +73,23 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
         return () => window.removeEventListener('keydown', onKey);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    // One QR link per opening, as soon as the player's identity is known.
+    const identity = player?.identity;
+    useEffect(() => {
+        if (!identity || !player || qrMade.current) return;
+        qrMade.current = true;
+        void (async () => {
+            try {
+                if (target.kind === 'CHALLENGE') await player.flush();
+                const link = await createShare(identity, { kind: target.kind, channel: 'qr', gameSlug: target.gameSlug, score: target.score });
+                setQrUrl(shareUrl(link.code));
+            } catch {
+                qrMade.current = false;
+            }
+        })();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [identity]);
 
     const share = async (channel: ShareChannel) => {
         const identity = player?.identity;
@@ -161,6 +185,19 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
                         </li>
                     ) : null}
                 </ul>
+                <div className="mt-4 flex items-center gap-4 rounded-xl bg-color_main p-3">
+                    {qrUrl ? (
+                        <QrCode value={qrUrl} size={120} label={t('share.qrLabel')} className="shrink-0" />
+                    ) : (
+                        <div className="flex h-[120px] w-[120px] shrink-0 items-center justify-center rounded-lg bg-white/60 text-center text-xs text-zinc-600 dark:bg-white/10 dark:text-zinc-300" aria-live="polite">
+                            {t('share.qrMaking')}
+                        </div>
+                    )}
+                    <div className="min-w-0">
+                        <p className="font-semibold text-color_text">{t('share.qrTitle')}</p>
+                        <p className="mt-1 text-sm text-color_text_sec">{t('share.qrHint')}</p>
+                    </div>
+                </div>
                 {notice ? (
                     <p role="status" className="mt-4 break-all rounded-lg bg-color_main px-3 py-2 text-center text-sm text-color_text">
                         {notice}
