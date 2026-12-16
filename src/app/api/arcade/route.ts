@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import type { PlayComboGame } from '@/src/data/playcombo';
-import { playComboGames } from '@/src/data/playcombo-games';
-import { findAnyGame, searchStudioGames, studioGames } from '@/src/lib/catalog/studio';
+import { findAnyGame, playableGames, searchStudioGames } from '@/src/lib/catalog/studio';
 import { searchArcadeGames } from '@/src/lib/searchArcade';
+import { withoutHidden } from '@/src/lib/shelves/hidden';
 
 /**
  * GET /api/arcade — the catalogue for client components, which no longer
@@ -48,13 +48,13 @@ export async function GET(request: Request) {
         const offset = Math.max(0, Number(params.get('offset')) || 0);
         // E2: studio games match on title or description, ahead of the built-in catalogue.
         const studioHits = await searchStudioGames(q);
-        const hits = [...studioHits, ...searchArcadeGames(q.slice(0, 80), Number.MAX_SAFE_INTEGER)].filter((g) => !category || g.category === category);
+        const hits = (await withoutHidden([...studioHits, ...searchArcadeGames(q.slice(0, 80), Number.MAX_SAFE_INTEGER)])).filter((g) => !category || g.category === category);
         return NextResponse.json({ total: hits.length, games: hits.slice(offset, offset + limit).map(brief) }, { headers });
     }
 
     const category = params.get('category');
     const offset = Math.max(0, Number(params.get('offset')) || 0);
-    const all = [...(await studioGames()), ...playComboGames];
+    const all = await playableGames();
     const list = category ? all.filter((g) => g.category === category) : all;
     return NextResponse.json({ total: list.length, games: list.slice(offset, offset + limit).map(brief) }, { headers });
 }

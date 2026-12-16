@@ -1,5 +1,6 @@
 import { fetchGamesBySearchFilter } from "@/src/services/igdbServices/searchGamesFilters";
 import { searchArcadeGames, PAGE_ARCADE_LIMIT } from "@/src/lib/searchArcade";
+import { hiddenSlugs, withoutHidden } from "@/src/lib/shelves/hidden";
 import { searchStudioGames } from "@/src/lib/catalog/studio";
 import { buildGamePlan, looksLikeIntent } from "@/src/lib/gamePlan";
 import { SearchPage } from "@/src/app/search/search";
@@ -46,10 +47,10 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     // source is never queued behind the slow one.
     // E2: studio games (a few rows from the database, cached) lead the hits.
     const arcadeGames = term
-        ? [...(await searchStudioGames(term)), ...searchArcadeGames(term, PAGE_ARCADE_LIMIT)].slice(0, PAGE_ARCADE_LIMIT)
+        ? (await withoutHidden([...(await searchStudioGames(term)), ...searchArcadeGames(term, Number.MAX_SAFE_INTEGER)])).slice(0, PAGE_ARCADE_LIMIT)
         : [];
     // The plan is built here because it picks from the whole catalogue.
-    const plan = term && looksLikeIntent(term) ? buildGamePlan(term) : null;
+    const plan = term && looksLikeIntent(term) ? buildGamePlan(term, await hiddenSlugs()) : null;
 
     let games = [] as Game[];
 

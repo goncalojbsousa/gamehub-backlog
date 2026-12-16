@@ -1,24 +1,27 @@
-import { unstable_cache } from 'next/cache';
+import { cachedRead } from '@/src/lib/cachedRead';
 import { prisma } from '@/src/lib/prisma';
 import { CURATION_TAG } from './tags';
 
 /**
  * A2 · Slugs an admin took off the shelf (GameCuration HIDDEN / REMOVED).
- * Cached 10 minutes like the shelves; a database hiccup hides nothing.
+ * Cached 10 minutes like the shelves; a database hiccup keeps the last list.
  */
-export const hiddenSlugs = unstable_cache(
+export const hiddenSlugs = cachedRead(
+    'hiddenSlugs',
     async (): Promise<string[]> => {
-        try {
-            const rows = await prisma.gameCuration.findMany({
-                where: { shelf: { in: ['HIDDEN', 'REMOVED'] } },
-                select: { gameSlug: true },
-            });
-            return rows.map((r) => r.gameSlug);
-        } catch (error) {
-            console.error('[hiddenSlugs] curation lookup failed', error);
-            return [];
-        }
+        const rows = await prisma.gameCuration.findMany({
+            where: { shelf: { in: ['HIDDEN', 'REMOVED'] } },
+            select: { gameSlug: true },
+        });
+        return rows.map((r) => r.gameSlug);
     },
-    ['hidden-slugs-v1'],
+    () => [],
+    ['hidden-slugs-v2'],
     { revalidate: 600, tags: [CURATION_TAG] }
 );
+
+/** Drops the hidden games from a list about to be shown. */
+export async function withoutHidden<T extends { id: string }>(games: T[]): Promise<T[]> {
+    const hidden = new Set(await hiddenSlugs());
+    return hidden.size ? games.filter((g) => !hidden.has(g.id)) : games;
+}

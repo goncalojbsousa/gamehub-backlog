@@ -30,3 +30,11 @@ test('every skill plan term builds a 3-stage plan', () => {
         assert.ok(buildGamePlan(term).stages.length > 0, `${skill}: empty plan`);
     }
 });
+
+test('a plan never picks a hidden game', () => {
+    const picked = (hidden: string[]) =>
+        buildGamePlan(SKILL_PLAN_TERMS.LOGIC, hidden).stages.flatMap((s) => s.picks.map((p) => p.game.id));
+    const first = picked([]);
+    assert.ok(first.length > 0);
+    for (const id of picked(first)) assert.ok(!first.includes(id), id);
+});
