@@ -1310,37 +1310,11 @@ const vi = {
     "passport.badge6Desc":
         "Chia sẻ 10 lộ trình với bạn bè",
     "nav.playground":
-        "Sân chơi",
+        "Tự làm game",
     "playground.title":
-        "Sân chơi Duyệt Game",
+        "Tự làm game",
     "playground.subtitle":
-        "Game9K Portal duyệt game theo 5 tiêu chí — chạy ngay trên thiết bị, dữ liệu từ catalogue.",
-    "playground.stepOf":
-        "Bước {current}/{total}",
-    "playground.criteriaTitle":
-        "Tiêu chí Portal",
-    "playground.c1":
-        "Hồ sơ đầy đủ — tên + mô tả",
-    "playground.c2":
-        "Có trục kỹ năng hoặc nhân đức",
-    "playground.c3":
-        "Ảnh an toàn (HTTPS)",
-    "playground.c4":
-        "Sẵn sàng sandbox (HTTPS)",
-    "playground.c5":
-        "Mô tả đủ chi tiết",
-    "playground.score":
-        "{passed}/5 tiêu chí đạt",
-    "playground.verdict":
-        "Đạt chuẩn Game9K Portal",
-    "playground.verdictFail":
-        "Chưa đạt chuẩn — cần xem lại",
-    "playground.next":
-        "Game tiếp theo",
-    "playground.play":
-        "Vào chơi",
-    "playground.note":
-        "Bộ tiêu chí chạy trên chính trang này — không gọi API nào lúc xem, không dữ liệu rời khỏi thiết bị.",
+        "Vẽ màn chơi của riêng bạn, gửi link cho bạn bè chơi thử. Studio có thể thử game ở đây trước khi gửi.",
     "pagination.prev":
         "Trang trước",
     "pagination.next":

@@ -1308,37 +1308,11 @@ const zh: Catalogue = {
     "passport.badge6Desc":
         "与朋友分享 10 条路线",
     "nav.playground":
-        "游乐场",
+        "自制游戏",
     "playground.title":
-        "游戏评审游乐场",
+        "制作你的游戏",
     "playground.subtitle":
-        "Game9K Portal 按 5 条标准评审游戏 — 全程在设备上运行，数据来自游戏目录。",
-    "playground.stepOf":
-        "第 {current}/{total} 步",
-    "playground.criteriaTitle":
-        "Portal 标准",
-    "playground.c1":
-        "资料完整 — 标题 + 简介",
-    "playground.c2":
-        "带技能或美德轴",
-    "playground.c3":
-        "图片安全（HTTPS）",
-    "playground.c4":
-        "可沙箱运行（HTTPS）",
-    "playground.c5":
-        "简介足够详细",
-    "playground.score":
-        "达到 {passed}/5 条标准",
-    "playground.verdict":
-        "达到 Game9K Portal 标准",
-    "playground.verdictFail":
-        "未达标 — 需再检查",
-    "playground.next":
-        "下一个游戏",
-    "playground.play":
-        "开始游戏",
-    "playground.note":
-        "标准就在本页运行 — 查看时不调用任何 API，数据不离开设备。",
+        "绘制自己的关卡，把链接发给朋友玩。工作室也可以在提交前在这里测试游戏。",
     "pagination.prev":
         "上一页",
     "pagination.next":

@@ -120,7 +120,7 @@ Tên viết `snake_case`. `props` tối đa 2 KB và không chứa tên, email h
 
 **Thẻ game:**
 - Hiện Q (nếu có đủ 200 phiên trở lên) hoặc nhãn “Đang thử”.
-- Bấm vào Q mở sheet “Vì sao game này lên kệ”, gồm 6 thành phần E, D, S, T, P, M lấy từ `/playground`.
+- Bấm vào Q mở sheet “Vì sao game này lên kệ”, gồm 6 thành phần E, D, S, T, P, M.
 
 **Seed:** migration dữ liệu ban đầu tạo 444 dòng `GameCuration`:
 - `shelf = 'SHELF'`, trừ danh mục Bài là `HIDDEN`.

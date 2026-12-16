@@ -1,0 +1,168 @@
+'use client';
+
+/**
+ * "Thử game trước khi gửi": opens a studio's build in the play page's own frame
+ * settings and reports what can be told from outside it. The address is never
+ * read from the page's link: only what the visitor pastes is opened.
+ */
+
+import Link from 'next/link';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { gameUrl, inspect, readFrameEvent, type CheckId, type CheckState, type FrameEvent } from '@/src/lib/playground/inspector';
+import { put, usePlaygroundCopy } from '../copy';
+import { PlaygroundShell, card, input, primary } from '../shared';
+
+const FRAMES = { phone: [360, 640], wide: [640, 360], tablet: [768, 1024], full: [0, 640] } as const;
+type FrameId = keyof typeof FRAMES;
+const BADGE: Record<CheckState, string> = {
+    pass: 'bg-emerald-200 text-emerald-900 dark:bg-emerald-800 dark:text-emerald-50',
+    fail: 'bg-red-200 text-red-900 dark:bg-red-800 dark:text-red-50',
+    wait: 'bg-color_main text-color_text_sec',
+};
+
+export function InspectorView() {
+    const c = usePlaygroundCopy();
+    const [typed, setTyped] = useState('https://');
+    const [game, setGame] = useState<{ url: string; run: number } | null>(null);
+    const [bad, setBad] = useState(false);
+    const [frame, setFrame] = useState<FrameId>('phone');
+    const [loadMs, setLoadMs] = useState<number | null>(null);
+    const [events, setEvents] = useState<FrameEvent[]>([]);
+    const frameRef = useRef<HTMLIFrameElement>(null);
+    const openedAt = useRef(0);
+
+    useEffect(() => {
+        if (!game) return;
+        const onMessage = (e: MessageEvent) => {
+            if (e.source !== frameRef.current?.contentWindow) return;
+            const event = readFrameEvent(e.data, Math.round(performance.now() - openedAt.current));
+            if (event) setEvents((list) => [...list, event].slice(-50));
+        };
+        window.addEventListener('message', onMessage);
+        return () => window.removeEventListener('message', onMessage);
+    }, [game]);
+
+    const open = (e: FormEvent) => {
+        e.preventDefault();
+        const url = gameUrl(typed);
+        setBad(!url);
+        if (!url) return;
+        openedAt.current = performance.now();
+        setLoadMs(null);
+        setEvents([]);
+        setGame((g) => ({ url, run: (g?.run ?? 0) + 1 }));
+    };
+
+    const result = game ? inspect(game.url, loadMs, events) : null;
+    const [w, h] = FRAMES[frame];
+
+    return (
+        <PlaygroundShell title={c.testTitle} lead={c.testLead} wide>
+            <form onSubmit={open} className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-end">
+                <label className="min-w-0 flex-1 text-sm font-medium text-color_text">
+                    {c.testUrl}
+                    <input className={`${input} mt-2`} type="url" inputMode="url" maxLength={500} value={typed} onChange={(e) => setTyped(e.target.value)} aria-invalid={bad} />
+                </label>
+                <button type="submit" className={primary}>{c.testOpen}</button>
+            </form>
+            {bad ? <p role="alert" className="mt-2 text-sm text-red-600">{c.testBadUrl}</p> : null}
+
+            <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+                <div className="min-w-0">
+                    {game ? (
+                        <>
+                            <div role="radiogroup" aria-label={c.testTitle} className="flex flex-wrap gap-2">
+                                {(Object.keys(FRAMES) as FrameId[]).map((id) => (
+                                    <button
+                                        key={id}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={frame === id}
+                                        onClick={() => setFrame(id)}
+                                        className={`rounded-full border px-3 py-1.5 text-sm ${frame === id ? 'border-color_accent bg-color_accent font-semibold text-white dark:text-background' : 'border-border_detail text-color_text'}`}
+                                    >
+                                        {c.frames[id]}
+                                        {FRAMES[id][0] ? ` ${FRAMES[id][0]}×${FRAMES[id][1]}` : ''}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="mt-3 overflow-x-auto rounded-lg border border-border_detail bg-color_sec p-2">
+                                <iframe
+                                    key={game.run}
+                                    ref={frameRef}
+                                    src={game.url}
+                                    title={c.testTitle}
+                                    onLoad={() => setLoadMs((ms) => ms ?? Math.round(performance.now() - openedAt.current))}
+                                    allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+                                    allowFullScreen
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
+                                    className="mx-auto block border-0 bg-white"
+                                    style={{ width: w || '100%', height: h }}
+                                />
+                            </div>
+                            <p className="mt-2 text-xs text-color_text_sec">{c.blankNote}</p>
+                        </>
+                    ) : (
+                        <p className="hidden min-h-80 items-center justify-center rounded-lg border-2 border-dashed border-border_detail text-color_text_sec lg:flex">{c.testEmpty}</p>
+                    )}
+                </div>
+
+                <aside className="space-y-4">
+                    <section aria-labelledby="pg-auto" className={card}>
+                        <h2 id="pg-auto" className="font-semibold text-color_text">{c.autoTitle}</h2>
+                        <ul aria-live="polite" className="mt-3 space-y-3">
+                            {(Object.keys(c.checks) as CheckId[]).map((id) => {
+                                const state = result?.[id] ?? 'wait';
+                                const [name, help] = c.checks[id];
+                                return (
+                                    <li key={id} className="flex items-start gap-3">
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block text-sm font-medium text-color_text">{name}</span>
+                                            <span className="block text-xs text-color_text_sec">{id === 'load' && loadMs !== null ? `${put(c.loadTime, (loadMs / 1000).toFixed(1))}. ${help}` : help}</span>
+                                        </span>
+                                        <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${BADGE[state]}`}>{c.states[state]}</span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                        <p className="mt-4 text-xs text-color_text_sec">
+                            {c.sdkNote} <a href="/g/g9k.js" target="_blank" rel="noopener noreferrer" className="text-color_accent underline">{c.sdkFile}</a>
+                        </p>
+                    </section>
+
+                    <section aria-labelledby="pg-log" className={card}>
+                        <h2 id="pg-log" className="font-semibold text-color_text">{c.log}</h2>
+                        {events.length === 0 ? (
+                            <p className="mt-2 text-sm text-color_text_sec">{c.logEmpty}</p>
+                        ) : (
+                            <ol className="mt-2 max-h-48 space-y-1 overflow-y-auto font-mono text-xs text-color_text">
+                                {events.map((e, i) => (
+                                    <li key={i}>
+                                        {(e.at / 1000).toFixed(1)}s · {e.type === 'round_start' ? c.logStart : c.logEnd}
+                                        {e.score !== undefined ? ` · ${put(c.logScore, e.score)}` : ''}
+                                    </li>
+                                ))}
+                            </ol>
+                        )}
+                    </section>
+
+                    <section aria-labelledby="pg-manual" className={card}>
+                        <h2 id="pg-manual" className="font-semibold text-color_text">{c.manualTitle}</h2>
+                        <ul className="mt-3 space-y-2">
+                            {c.manual.map((line) => (
+                                <li key={line}>
+                                    <label className="flex gap-3 text-sm text-color_text">
+                                        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" />
+                                        {line}
+                                    </label>
+                                </li>
+                            ))}
+                        </ul>
+                        <Link href="/studio" className="mt-4 inline-block text-sm font-medium text-color_accent hover:underline">{c.sendGame} →</Link>
+                    </section>
+                </aside>
+            </div>
+        </PlaygroundShell>
+    );
+}

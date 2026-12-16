@@ -1308,37 +1308,11 @@ const ru: Catalogue = {
     "passport.badge6Desc":
         "Поделитесь 10 планами с друзьями",
     "nav.playground":
-        "Площадка",
+        "Создать игру",
     "playground.title":
-        "Площадка отбора",
+        "Создай свою игру",
     "playground.subtitle":
-        "Game9K Portal оценивает игры по 5 критериям — на устройстве, прямо из каталога.",
-    "playground.stepOf":
-        "Шаг {current}/{total}",
-    "playground.criteriaTitle":
-        "Критерии Portal",
-    "playground.c1":
-        "Полное описание — название + текст",
-    "playground.c2":
-        "Есть ось навыка или добродетели",
-    "playground.c3":
-        "Безопасная картинка (HTTPS)",
-    "playground.c4":
-        "Готово к sandbox (HTTPS)",
-    "playground.c5":
-        "В описании есть детали",
-    "playground.score":
-        "{passed}/5 критериев выполнено",
-    "playground.verdict":
-        "Соответствует стандарту Game9K Portal",
-    "playground.verdictFail":
-        "Ниже стандарта — нужен повторный просмотр",
-    "playground.next":
-        "Следующая игра",
-    "playground.play":
-        "Играть",
-    "playground.note":
-        "Критерии работают на этой же странице — без API-запросов при просмотре, данные не покидают устройство.",
+        "Рисуйте свои уровни и отправляйте друзьям ссылку. Студии могут проверить здесь игру перед отправкой.",
     "pagination.prev":
         "Предыдущая страница",
     "pagination.next":
