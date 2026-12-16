@@ -3062,6 +3062,216 @@ const en: Catalogue = {
     "planet.hint":
         "Drag to turn, pinch or scroll to zoom",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "Each group is a planet in the 9K universe. Play together to make it grow.",
+    "s1.yourGroups":
+        "Your groups · {n}/{max}",
+    "s1.level":
+        "Level {n}",
+    "s1.signLine":
+        "{zodiac} sign · {element} · {season}",
+    "s1.coordsAria":
+        "Coordinates X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "Shared weekly goal",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "Weekly goal reached",
+    "s1.newCoords":
+        "A new group gets random coordinates.",
+    "s1.goalTitle":
+        "Weekly goal",
+    "s1.goalLeft":
+        "{days} days left · reach it for level {level}",
+    "s1.goalDone":
+        "Done! The planet reached level {level} this week.",
+    "s1.goalRule":
+        "250 XP × players of last week (at least 500). Each person gives up to 60 XP a day.",
+    "s1.givenTitle":
+        "Who gave this week",
+    "s1.playCta":
+        "Play to give XP",
+    "s1.streakTitle":
+        "Group streak",
+    "s1.streakDays":
+        "{n} days",
+    "s1.streakToday":
+        "Today: {played}/{need} players needed",
+    "s1.streakKept":
+        "Today keeps the streak ✓",
+    "s1.streakRule":
+        "Half of last week's players keep the streak going. One day off each week, automatically.",
+    "s1.restUsed":
+        "This week's day off is used.",
+    "s1.restFree":
+        "This week still has its day off.",
+    "s1.playedToday":
+        "Played today",
+    "s1.dailyTitle":
+        "Your groups' streaks",
+    "s1.decorTitle":
+        "Decorations",
+    "s1.decorSparkling":
+        "Sparkling {name}",
+    "s1.decorNone":
+        "Reach the first weekly goal to get the planet's first decoration.",
+    "s1.decor.banyan":
+        "Banyan tree",
+    "s1.decor.stilt_house":
+        "Stilt house",
+    "s1.decor.moon":
+        "Moon",
+    "s1.decor.lantern":
+        "Lantern",
+    "s1.decor.rainbow":
+        "Rainbow",
+    "s1.decor.wind_chime":
+        "Wind chime",
+    "s1.decor.fountain":
+        "Fountain",
+    "s1.decor.bridge":
+        "Bridge",
+    "s1.decor.flower_garden":
+        "Flower garden",
+    "s1.deputy":
+        "deputy",
+    "s1.born":
+        "Planet {name} was just born at ({x}, {y}, {z})!",
+    "s1.bornInvite":
+        "Invite friends",
+    "s1.move":
+        "New coordinates",
+    "s1.moveHint":
+        "One change allowed, until {time}. The new place is random too.",
+    "s1.moveAsk":
+        "Move to another random place? You can only do this once.",
+    "s1.lvTitle":
+        "The planet reached level {level}!",
+    "s1.lvCredit":
+        "{n} people gave {xp} XP together in {days} days",
+    "s1.lvRewards":
+        "Rewards for the whole group",
+    "s1.lvDecor":
+        "New decoration: {name}",
+    "s1.lvStory":
+        "A new story chapter is open for the group",
+    "s1.lvBadge":
+        "Group badge: {group} · Level {level}",
+    "s1.lvShare":
+        "Share",
+    "s1.lvShareText":
+        "Planet {group} just reached level {level} on Game9K! Join the group and play with us.",
+    "s1.setTitle":
+        "Planet settings",
+    "s1.setWho":
+        "The owner and deputies can edit. Every change goes in the log the whole group can read.",
+    "s1.setTheme":
+        "Planet look",
+    "s1.setThemeLocked":
+        "{open}/{all} scenes open. Level up to open more.",
+    "s1.setGreeting":
+        "Greeting",
+    "s1.setGreetingHint":
+        "Shown to visitors. Up to 120 characters, no links.",
+    "s1.setMap":
+        "Show on the 9K map",
+    "s1.setMapHint":
+        "Off by default. Others see only the planet's name, level, coordinates and greeting, never anyone's name or email.",
+    "s1.setDeputies":
+        "Deputies (up to 2)",
+    "s1.makeDeputy":
+        "Make deputy",
+    "s1.removeDeputy":
+        "Remove deputy",
+    "s1.saved":
+        "Saved",
+    "s1.retry":
+        "Try again",
+    "s1.logTitle":
+        "Planet log",
+    "s1.logEmpty":
+        "No changes yet.",
+    "s1.log.BORN":
+        "planet born at ({detail})",
+    "s1.log.MOVED":
+        "moved: {detail}",
+    "s1.log.THEME":
+        "changed the look: {detail}",
+    "s1.log.GREETING":
+        "changed the greeting: “{detail}”",
+    "s1.log.MAP_ON":
+        "turned on showing on the map",
+    "s1.log.MAP_OFF":
+        "turned off showing on the map",
+    "s1.log.DEPUTY_ADD":
+        "made {detail} a deputy",
+    "s1.log.DEPUTY_REMOVE":
+        "removed deputy: {detail}",
+    "s1.log.LEVEL_UP":
+        "planet reached level {detail}",
+    "s1.log.NAME":
+        "renamed the group: {detail}",
+    "s1.err.forbidden":
+        "Only the owner or a deputy can do this.",
+    "s1.err.themeLocked":
+        "This scene is not unlocked yet.",
+    "s1.err.deputiesFull":
+        "The group already has 2 deputies.",
+    "s1.err.moveClosed":
+        "No more moves (only once in the first 24 hours).",
+    "s1.err.busy":
+        "No free spot found yet, try again in a few minutes.",
+    "s1.giveTitle":
+        "Giving to {group}",
+    "s1.giveLeft":
+        "{xp} XP more and the planet reaches level {level}",
+    "s1.giveDone":
+        "Planet {group} levelled up this week 🎉",
+    "s1.giveCap":
+        "You gave your 60 XP to the group today. More tomorrow.",
+    "s1.z.ty":
+        "Rat",
+    "s1.z.suu":
+        "Ox",
+    "s1.z.dan":
+        "Tiger",
+    "s1.z.mao":
+        "Cat",
+    "s1.z.thin":
+        "Dragon",
+    "s1.z.ty_ran":
+        "Snake",
+    "s1.z.ngo":
+        "Horse",
+    "s1.z.mui":
+        "Goat",
+    "s1.z.than":
+        "Monkey",
+    "s1.z.dau":
+        "Rooster",
+    "s1.z.tuat":
+        "Dog",
+    "s1.z.hoi":
+        "Pig",
+    "s1.e.thuy":
+        "Water",
+    "s1.e.moc":
+        "Wood",
+    "s1.e.hoa":
+        "Fire",
+    "s1.e.tho":
+        "Earth",
+    "s1.e.kim":
+        "Metal",
+    "s1.s.summer":
+        "Summer",
+    "s1.s.spring":
+        "Spring",
+    "s1.s.autumn":
+        "Autumn",
+    "s1.s.winter":
+        "Winter",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──

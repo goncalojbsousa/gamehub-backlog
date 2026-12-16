@@ -33,7 +33,7 @@ Mỗi nhóm bạn (và nhóm gia đình) là một hành tinh:
 
 - **Cung Con Giáp**: góc phương vị trong mặt phẳng XY, đo theo chiều kim đồng hồ từ hướng Bắc, chia 12 phần 30°, phần thứ nhất *căn giữa* hướng Bắc. Theo la bàn truyền thống: Tý ở Bắc, Mão ở Đông, Ngọ ở Nam, Dậu ở Tây. Điểm nằm đúng trên trục Z (x = y = 0) tính là Tý.
 - **Hành**: độ cao Z chia 5 tầng đều nhau trên −99…99: Thủy (thấp nhất) → Mộc → Hỏa → Thổ → Kim (cao nhất).
-- **Mùa**: khoảng cách tới (0,0,0): dưới 70 là Hạ, dưới 100 là Xuân, dưới 125 là Thu, còn lại là Đông. Mốc chọn để bốn mùa có số điểm gần ngang nhau trong khối (kiểm bằng test).
+- **Mùa**: khoảng cách tới (0,0,0): dưới 78 là Hạ, dưới 98 là Xuân, dưới 116 là Thu, còn lại là Đông. Mốc chọn để bốn mùa có số điểm gần ngang nhau trong khối (kiểm bằng test).
 
 Ảnh thiết kế N2 ghi ví dụ (12, −4, 7) là "Cung Dần · Hành Mộc · Mùa Xuân"; đó là số minh hoạ, không theo một công thức nào. Code theo luật trên và test giữ luật đó.
 
@@ -67,7 +67,7 @@ Mỗi nhóm bạn (và nhóm gia đình) là một hành tinh:
 
 Ba phần thưởng, đều **không mua bán được**, không quảng cáo, không quà vật chất, không may rủi:
 
-1. **Vật trang trí** theo cấp, cố định trong code (`src/lib/friends/planet-rewards.ts`): cấp 2 Cây đa, 3 Nhà sàn, 4 Mặt trăng, 5 Đèn lồng, 6 Cầu vồng, 7 Cối xay gió, 8 Hải đăng, 9 Cầu tre, 10 Vườn hoa, rồi lặp lại theo vòng (bản đẹp hơn: "… lấp lánh"). Hiện thành hàng vật trang trí dưới hành tinh. Ảnh hành tinh 2D có sẵn chưa vẽ được vật trang trí lên mặt cầu; việc vẽ thật trong cảnh 3D để đợt B (ghi ở mục 8).
+1. **Vật trang trí** theo cấp, cố định trong code (`src/lib/friends/planet-rewards.ts`): cấp 2 Cây đa, 3 Nhà sàn, 4 Mặt trăng, 5 Đèn lồng, 6 Cầu vồng, 7 Chuông gió, 8 Đài phun nước, 9 Cây cầu, 10 Vườn hoa, rồi lặp lại theo vòng (bản đẹp hơn: "… lấp lánh"). Hiện thành hàng vật trang trí dưới hành tinh. Ảnh hành tinh 2D có sẵn chưa vẽ được vật trang trí lên mặt cầu; việc vẽ thật trong cảnh 3D để đợt B (ghi ở mục 8).
 2. **Chương truyện mới**: luồng S3 mở chương theo `planetLevel`. S1 chỉ báo "Chương mới của nhóm đã mở" và chừa chỗ gắn `<StoryEntry groupId>` (mục 8).
 3. **Huy hiệu nhóm**: "Hành tinh {tên} · Cấp {n}", hiện trên menu Nhóm bạn của mỗi thành viên; gắn lên hồ sơ cần PM nối (mục 8).
 

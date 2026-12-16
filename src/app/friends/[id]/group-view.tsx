@@ -1,25 +1,39 @@
 'use client';
 
 /**
- * C3 · `/friends/[id]` and `/family/[id]`: this week's board (XP since Monday, streak, pinned
- * record), invites with QR, and my own settings (nickname, pause sharing, leave).
- * No chat and, among friends, no play time. A family group adds FamilyPanel.
- * Every group has a planet from the 3D Pocket World (PlanetStage), picked from its id until
- * groups choose their own.
+ * C3 · `/friends/[id]` and `/family/[id]`: the group is a planet (S1 · design v5 N4, N5).
+ *
+ * Top: the planet (HD picture, "Xem 3D" on a device that can carry it), its coordinates,
+ * sign and decorations; the weekly goal the whole group fills, the group streak, who gave
+ * what this week (no ranks: nobody is last) and one big "Play to give XP" button.
+ * Below, as before: invites with QR, the family panel, my settings and leaving; plus the
+ * planet settings (owner and deputies) and the planet log (everyone).
+ * On a wide screen the planet and the goal sit side by side (N5). The level-up screen and
+ * the settings load only when needed. No chat and, among friends, no play time.
  */
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import QrCode from '@/src/components/qr-code';
 import { useLanguage } from '@/src/context/languageContext';
+import type { TranslationKey } from '@/src/constants/translations';
 import type { BoardRow } from '@/src/lib/friends/server';
+import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
-import { groupPlanetTheme } from '@/src/lib/planet/themes';
+import { PLANET_THEMES, groupPlanetTheme } from '@/src/lib/planet/themes';
+import { posText } from '@/src/lib/planet/coords';
+import { DECORATION_ICON } from '@/src/lib/friends/planet-rewards';
+import { CoordChips, GoalBar, SignLine } from '@/src/components/group/planet-bits';
+import { PlanetLog } from '@/src/components/group/planet-log';
 import { FamilyPanel } from '../../family/family-panel';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
+
+const PlanetSettings = dynamic(() => import('@/src/components/group/planet-settings'), { ssr: false });
+const LevelUp = dynamic(() => import('@/src/components/group/level-up'), { ssr: false });
 
 interface Invite {
     id: string;
@@ -37,7 +51,12 @@ interface Board {
     rows: BoardRow[];
     /** The group's one live code, the same for every member; null when there is none. */
     invite: Invite | null;
+    planet: PlanetView;
 }
+
+const LEVEL_SEEN = (id: string) => `game9k.planetSeen.${id}`;
+/** A level-up older than this is not celebrated any more. */
+const CELEBRATE_MS = 14 * 86_400_000;
 
 export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKind }) {
     const { t, locale } = useLanguage();
@@ -50,6 +69,8 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
     const [copied, setCopied] = useState(false);
+    const [born, setBorn] = useState(false);
+    const [celebrate, setCelebrate] = useState(false);
 
     const load = useCallback(async () => {
         const r = await api<Board>(`/api/friends/${id}`);
@@ -64,6 +85,24 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     useEffect(() => {
         if (status === 'authenticated') void load();
     }, [status, load]);
+
+    // N3: just created → "your planet is born" card, once.
+    useEffect(() => {
+        if (new URLSearchParams(window.location.search).get('born') === '1') {
+            setBorn(true);
+            router.replace(`${BASE[kind]}/${id}`, { scroll: false });
+        }
+    }, [id, kind, router]);
+
+    // N7: a level this device has not celebrated yet.
+    const last = board?.planet.lastLevelUp ?? null;
+    useEffect(() => {
+        if (!last) return;
+        const seen = Number(localStorage.getItem(LEVEL_SEEN(id)) ?? 0);
+        if (seen >= last.level) return;
+        if (Date.now() - Date.parse(last.reachedAt) > CELEBRATE_MS) localStorage.setItem(LEVEL_SEEN(id), String(last.level));
+        else setCelebrate(true);
+    }, [id, last]);
 
     if (status === 'loading') return null;
     if (status !== 'authenticated') {
@@ -83,11 +122,19 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     }
     if (!board) return null;
 
+    const planet = board.planet;
     const me = board.rows.find((r) => r.me);
     const owner = me?.role === 'OWNER';
+    const editor = owner || me?.role === 'DEPUTY';
     const live = board.invite;
-    const joinUrl = live ? `${window.location.origin}${BASE[board.kind]}?code=${live.code}` : '';
+    const at = planet.pos ? `&at=${posText(planet.pos)}` : '';
+    const joinUrl = live ? `${window.location.origin}${BASE[board.kind]}?code=${live.code}${at}` : '';
     const time = (iso: string) => new Date(iso).toLocaleString(locale, { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' });
+    const fmt = (n: number) => n.toLocaleString(locale);
+    const theme = PLANET_THEMES.find((x) => x.id === planet.theme) ?? groupPlanetTheme(board.id);
+    const maxGiven = Math.max(1, ...board.rows.map((r) => r.given ?? 0));
+    const week = planet.week;
+    const pct = Math.min(100, Math.round((week.xp / Math.max(1, week.goal)) * 100));
 
     const run = async (fn: () => Promise<{ ok: boolean; data: { code?: string } }>) => {
         setBusy(true);
@@ -116,109 +163,243 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
         else setMessage(errorText(r.data.code));
     };
 
+    const move = async () => {
+        if (!window.confirm(t('s1.moveAsk'))) return;
+        await run(() => api(`/api/friends/${id}/planet/move`, { method: 'POST' }));
+    };
+
+    const closeCelebration = () => {
+        if (last) localStorage.setItem(LEVEL_SEEN(id), String(last.level));
+        setCelebrate(false);
+    };
+
+    const goToInvite = () => document.getElementById('fr-invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
     return (
-        <div className="container mx-auto max-w-2xl px-4 py-6">
+        <div className="container mx-auto max-w-2xl px-4 py-6 lg:max-w-6xl lg:px-8">
             <Link href={BASE[kind]} className="text-sm text-color_text_sec hover:text-color_text">← {t(TITLE[kind])}</Link>
-            <h1 className="mt-2 text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
-            <p className="mt-1 text-sm text-color_text_sec">{t('friends.members', { n: board.rows.length })} · {t('friends.weekNote')}</p>
-
-            <div className="mt-4">
-                <PlanetStage theme={groupPlanetTheme(board.id)} groupName={board.name} />
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h1 className="min-w-0 break-words text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
+                <p className="text-sm text-color_text_sec">
+                    {t('friends.members', { n: board.rows.length })} · {t('s1.level', { n: planet.level })}
+                </p>
             </div>
+            {planet.pos ? (
+                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <CoordChips pos={planet.pos} />
+                    {planet.sign ? <SignLine sign={planet.sign} /> : null}
+                </p>
+            ) : null}
 
-            <section aria-labelledby="fr-board" className={`${card} mt-6`}>
-                <h2 id="fr-board" className="text-sm font-semibold uppercase tracking-wide text-color_text_sec">{t('friends.board')}</h2>
-                <ol className="mt-3 divide-y divide-border_detail">
-                    {board.rows.map((r, i) => (
-                        <li key={`${r.nickname}-${i}`} className={`flex items-center gap-3 py-3 ${r.me ? 'font-semibold' : ''}`}>
-                            <span className="w-6 text-right text-color_text_sec">{r.weekXp === null ? '–' : i + 1}</span>
-                            <span className="min-w-0 flex-1">
-                                <span className="block truncate text-color_text">
-                                    {r.nickname}
-                                    {r.role === 'OWNER' ? <span className="ml-2 text-xs font-normal text-color_text_sec">{t('friends.owner')}</span> : null}
-                                    {r.me ? <span className="ml-2 text-xs font-normal text-color_text_sec">({t('friends.you')})</span> : null}
-                                </span>
-                                {r.email ? <span className="block truncate text-xs font-normal text-color_text_sec">{r.email}</span> : null}
-                                <span className="block truncate text-xs font-normal text-color_text_sec">
-                                    {r.paused && !r.me
-                                        ? t('friends.pausedOther')
-                                        : [
-                                              r.streak ? t('friends.streak', { n: r.streak }) : null,
-                                              r.pinned ? t('friends.pinned', { game: r.pinned.title, score: r.pinned.score.toLocaleString(locale) }) : null,
-                                          ]
-                                              .filter(Boolean)
-                                              .join(' · ')}
-                                </span>
-                            </span>
-                            <span className="shrink-0 text-color_text">{r.weekXp === null ? '' : `${r.weekXp.toLocaleString(locale)} XP`}</span>
-                        </li>
-                    ))}
-                </ol>
-            </section>
+            {born && planet.pos ? (
+                <section aria-live="polite" className="mt-4 rounded-xl border border-violet-400/40 bg-violet-500/10 p-4">
+                    <p className="font-semibold text-color_text">{t('s1.born', { name: board.name, x: planet.pos.x, y: planet.pos.y, z: planet.pos.z })}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        <button type="button" className={primary} onClick={goToInvite}>{t('s1.bornInvite')}</button>
+                        {planet.canMove ? (
+                            <button type="button" className={secondary} disabled={busy} onClick={() => void move()}>{t('s1.move')}</button>
+                        ) : null}
+                        <button type="button" className="px-2 text-sm text-color_text_sec hover:underline" onClick={() => setBorn(false)}>{t('planet.close')}</button>
+                    </div>
+                </section>
+            ) : null}
+
+            <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-6">
+                <div>
+                    <PlanetStage theme={theme} groupName={board.name} />
+                    <section aria-labelledby="fr-decor" className="mt-3">
+                        <h2 id="fr-decor" className="sr-only">{t('s1.decorTitle')}</h2>
+                        {planet.decorations.length ? (
+                            <ul className="flex flex-wrap gap-2">
+                                {planet.decorations.map((d) => (
+                                    <li key={d.level} className="flex items-center gap-1 rounded-full border border-border_detail px-3 py-1 text-xs text-color_text">
+                                        <span aria-hidden>{DECORATION_ICON[d.id]}</span>
+                                        {d.sparkling ? t('s1.decorSparkling', { name: t(`s1.decor.${d.id}` as TranslationKey) }) : t(`s1.decor.${d.id}` as TranslationKey)}
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="text-xs text-color_text_sec">{t('s1.decorNone')}</p>
+                        )}
+                    </section>
+                </div>
+
+                <div className="mt-4 space-y-4 lg:mt-0">
+                    <section aria-labelledby="fr-goal" className={`${card} flex items-center gap-4`}>
+                        <svg viewBox="0 0 36 36" className="h-20 w-20 flex-none -rotate-90" aria-hidden>
+                            <circle cx="18" cy="18" r="15.9" fill="none" strokeWidth="3.5" className="stroke-color_hover" />
+                            <circle
+                                cx="18"
+                                cy="18"
+                                r="15.9"
+                                fill="none"
+                                strokeWidth="3.5"
+                                strokeLinecap="round"
+                                strokeDasharray={`${pct} 100`}
+                                pathLength={100}
+                                className="stroke-emerald-500 transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
+                            />
+                            <text x="18" y="18" transform="rotate(90 18 18)" textAnchor="middle" dominantBaseline="central" className="fill-color_text text-[9px] font-bold">
+                                {pct}%
+                            </text>
+                        </svg>
+                        <div className="min-w-0">
+                            <h2 id="fr-goal" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.goalTitle')}</h2>
+                            <p className="mt-1 text-xl font-bold text-color_text">{t('s1.weekXp', { xp: fmt(week.xp), goal: fmt(week.goal) })}</p>
+                            <p className="mt-1 text-sm text-color_text_sec">
+                                {week.reached ? t('s1.goalDone', { level: planet.level }) : t('s1.goalLeft', { days: week.daysLeft, level: Math.min(99, planet.level + 1) })}
+                            </p>
+                            <p className="mt-1 text-xs text-color_text_sec">{t('s1.goalRule')}</p>
+                        </div>
+                    </section>
+
+                    <section aria-labelledby="fr-streak" className={card}>
+                        <div className="flex items-baseline justify-between gap-3">
+                            <h2 id="fr-streak" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.streakTitle')}</h2>
+                            <p className="text-lg font-bold text-color_text">🔥 {t('s1.streakDays', { n: planet.streak.days })}</p>
+                        </div>
+                        <p className="mt-1 text-sm text-color_text">
+                            {planet.streak.keptToday ? t('s1.streakKept') : t('s1.streakToday', { played: planet.streak.playedToday, need: planet.streak.need })}
+                        </p>
+                        <p className="mt-1 text-xs text-color_text_sec">
+                            {t('s1.streakRule')} {planet.streak.restUsed ? t('s1.restUsed') : t('s1.restFree')}
+                        </p>
+                    </section>
+
+                    <section aria-labelledby="fr-board" className={card}>
+                        <div className="flex items-baseline justify-between gap-3">
+                            <h2 id="fr-board" className="font-semibold text-color_text">{t('s1.givenTitle')}</h2>
+                            <span className="text-xs text-color_text_sec">{t('friends.weekNote')}</span>
+                        </div>
+                        <ul className="mt-2 divide-y divide-border_detail">
+                            {board.rows.map((r, i) => (
+                                <li key={`${r.nickname}-${i}`} className="py-3">
+                                    <div className="flex items-center gap-3">
+                                        <span aria-hidden className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-violet-500/15 text-sm font-semibold text-violet-700 dark:text-violet-300">
+                                            {r.nickname.slice(0, 1).toUpperCase()}
+                                        </span>
+                                        <span className="min-w-0 flex-1">
+                                            <span className="flex items-baseline justify-between gap-2">
+                                                <span className={`truncate text-color_text ${r.me ? 'font-semibold' : ''}`}>
+                                                    {r.nickname}
+                                                    {r.role === 'OWNER' ? <span className="ml-2 text-xs font-normal text-color_text_sec">{t('friends.owner')}</span> : null}
+                                                    {r.role === 'DEPUTY' ? <span className="ml-2 text-xs font-normal text-color_text_sec">{t('s1.deputy')}</span> : null}
+                                                    {r.me ? <span className="ml-2 text-xs font-normal text-color_text_sec">({t('friends.you')})</span> : null}
+                                                </span>
+                                                <span className="flex-none text-sm text-color_text">{r.given === null ? '' : `${fmt(r.given)} XP`}</span>
+                                            </span>
+                                            {r.given !== null ? <GoalBar xp={r.given} goal={maxGiven} label={r.nickname} className="mt-1 h-1.5" /> : null}
+                                        </span>
+                                    </div>
+                                    {r.email ? <p className="ml-11 truncate text-xs text-color_text_sec">{r.email}</p> : null}
+                                    <p className="ml-11 truncate text-xs text-color_text_sec">
+                                        {r.paused && !r.me
+                                            ? t('friends.pausedOther')
+                                            : [
+                                                  r.streak ? t('friends.streak', { n: r.streak }) : null,
+                                                  r.pinned ? t('friends.pinned', { game: r.pinned.title, score: r.pinned.score.toLocaleString(locale) }) : null,
+                                              ]
+                                                  .filter(Boolean)
+                                                  .join(' · ')}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    <Link
+                        href="/daily"
+                        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    >
+                        <span aria-hidden>▶</span> {t('s1.playCta')}
+                    </Link>
+
+                    {/* PM: <StoryEntry groupId={board.id} /> của S3 gắn ở đây (docs/nghiep-vu/14-hanh-tinh-nhom.md mục 8). */}
+                </div>
+            </div>
 
             {board.kind === 'FAMILY' ? <FamilyPanel id={id} /> : null}
 
-            <section aria-labelledby="fr-invite" className={`${card} mt-4`}>
-                <h2 id="fr-invite" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>
-                <p className="mt-1 text-sm text-color_text_sec">{t('friends.inviteRule')}</p>
-                {live ? (
-                    <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-                        <QrCode value={joinUrl} size={160} label={t('friends.qrLabel')} />
-                        <div className="text-center sm:text-left">
-                            <p className="font-mono text-3xl font-bold tracking-[0.3em] text-color_text">{live.code}</p>
-                            <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
-                            <div className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-                                <button
-                                    type="button"
-                                    className={secondary}
-                                    onClick={() => void navigator.clipboard?.writeText(joinUrl).then(() => setCopied(true))}
-                                >
-                                    {copied ? t('sheet.copied') : t('friends.copyLink')}
-                                </button>
-                                {live.canRevoke ? (
+            <div className="lg:mt-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
+                <section aria-labelledby="fr-invite-title" id="fr-invite" className={`${card} mt-4 scroll-mt-24`}>
+                    <h2 id="fr-invite-title" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>
+                    <p className="mt-1 text-sm text-color_text_sec">{t('friends.inviteRule')}</p>
+                    {live ? (
+                        <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
+                            <QrCode value={joinUrl} size={160} label={t('friends.qrLabel')} />
+                            <div className="text-center sm:text-left">
+                                <p className="font-mono text-3xl font-bold tracking-[0.3em] text-color_text">{live.code}</p>
+                                <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
+                                <div className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
                                     <button
                                         type="button"
-                                        className="text-sm text-red-600 hover:underline"
-                                        disabled={busy}
-                                        onClick={() => void run(() => api(`/api/friends/invites/${live.id}`, { method: 'DELETE' }))}
+                                        className={secondary}
+                                        onClick={() => void navigator.clipboard?.writeText(joinUrl).then(() => setCopied(true))}
                                     >
-                                        {t('friends.revoke')}
+                                        {copied ? t('sheet.copied') : t('friends.copyLink')}
                                     </button>
-                                ) : null}
+                                    {live.canRevoke ? (
+                                        <button
+                                            type="button"
+                                            className="text-sm text-red-600 hover:underline"
+                                            disabled={busy}
+                                            onClick={() => void run(() => api(`/api/friends/invites/${live.id}`, { method: 'DELETE' }))}
+                                        >
+                                            {t('friends.revoke')}
+                                        </button>
+                                    ) : null}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ) : (
-                    <button type="button" className={`${primary} mt-4`} disabled={busy || board.rows.length >= 50} onClick={() => void invite()}>
-                        {t('friends.newCode')}
-                    </button>
-                )}
-            </section>
+                    ) : (
+                        <button type="button" className={`${primary} mt-4`} disabled={busy || board.rows.length >= 50} onClick={() => void invite()}>
+                            {t('friends.newCode')}
+                        </button>
+                    )}
+                </section>
 
-            <section aria-labelledby="fr-me" className={`${card} mt-4`}>
-                <h2 id="fr-me" className="font-semibold text-color_text">{t('friends.mySettings')}</h2>
-                <label htmlFor="fr-nick2" className="mt-3 block text-sm text-color_text">{t('friends.nickname')}</label>
-                <div className="mt-1 flex gap-2">
-                    <input id="fr-nick2" className={`${input} flex-1`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} />
-                    <button type="button" className={secondary} disabled={busy || !nickname.trim() || nickname === me?.nickname} onClick={() => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ nickname }) }))}>
-                        {t('age.save')}
-                    </button>
+                <div>
+                    {editor ? <PlanetSettings groupId={id} kind={board.kind} owner={owner} planet={planet} onChanged={load} onMove={move} busy={busy} /> : null}
+                    <PlanetLog groupId={id} />
                 </div>
-                <label className="mt-4 flex items-center gap-3 text-sm text-color_text">
-                    <input
-                        type="checkbox"
-                        checked={Boolean(me?.paused)}
-                        disabled={busy}
-                        onChange={(e) => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ sharePaused: e.target.checked }) }))}
-                    />
-                    {t('friends.pauseLabel')}
-                </label>
-                <button type="button" className="mt-4 text-sm text-red-600 hover:underline" onClick={() => void leave()}>
-                    {t('friends.leave')}
-                </button>
-            </section>
+
+                <section aria-labelledby="fr-me" className={`${card} mt-4`}>
+                    <h2 id="fr-me" className="font-semibold text-color_text">{t('friends.mySettings')}</h2>
+                    <label htmlFor="fr-nick2" className="mt-3 block text-sm text-color_text">{t('friends.nickname')}</label>
+                    <div className="mt-1 flex gap-2">
+                        <input id="fr-nick2" className={`${input} flex-1`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+                        <button type="button" className={secondary} disabled={busy || !nickname.trim() || nickname === me?.nickname} onClick={() => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ nickname }) }))}>
+                            {t('age.save')}
+                        </button>
+                    </div>
+                    <label className="mt-4 flex items-center gap-3 text-sm text-color_text">
+                        <input
+                            type="checkbox"
+                            checked={Boolean(me?.paused)}
+                            disabled={busy}
+                            onChange={(e) => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ sharePaused: e.target.checked }) }))}
+                        />
+                        {t('friends.pauseLabel')}
+                    </label>
+                    <button type="button" className="mt-4 text-sm text-red-600 hover:underline" onClick={() => void leave()}>
+                        {t('friends.leave')}
+                    </button>
+                </section>
+            </div>
 
             {message ? <p role="alert" className="mt-4 text-sm text-red-600">{message}</p> : null}
+
+            {celebrate && last ? (
+                <LevelUp
+                    groupName={board.name}
+                    kind={board.kind}
+                    level={last}
+                    theme={theme.id}
+                    decoration={planet.decorations.find((d) => d.level === last.level) ?? null}
+                    shareUrl={board.kind === 'FRIENDS' && joinUrl ? joinUrl : `${window.location.origin}${BASE[board.kind]}`}
+                    onClose={closeCelebration}
+                />
+            ) : null}
         </div>
     );
 }

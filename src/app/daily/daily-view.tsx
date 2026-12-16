@@ -6,6 +6,7 @@ import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { useLanguage } from '@/src/context/languageContext';
 import { ReminderSwitch } from '@/src/components/daily/reminder-switch';
 import { PushSwitch } from '@/src/components/daily/push-switch';
+import { GroupStreaks } from '@/src/components/group/group-streaks';
 
 export function DailyView() {
     const { t } = useLanguage();
@@ -18,6 +19,8 @@ export function DailyView() {
             <div className="mt-6">
                 <DailyCard />
             </div>
+            {/* S1 · N8: streaks of my groups (hidden without a group). */}
+            <GroupStreaks className="mt-6" />
             <div className="mt-6">
                 <ProgressPanel />
             </div>

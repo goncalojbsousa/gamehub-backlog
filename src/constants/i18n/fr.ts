@@ -3062,6 +3062,216 @@ const fr: Catalogue = {
     "planet.hint":
         "Faites glisser pour tourner, pincez ou faites défiler pour zoomer",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "Chaque groupe est une planète de l'univers 9K. Jouez ensemble pour la faire grandir.",
+    "s1.yourGroups":
+        "Vos groupes · {n}/{max}",
+    "s1.level":
+        "Niveau {n}",
+    "s1.signLine":
+        "Signe {zodiac} · {element} · {season}",
+    "s1.coordsAria":
+        "Coordonnées X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "Objectif commun de la semaine",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "Objectif de la semaine atteint",
+    "s1.newCoords":
+        "Un nouveau groupe reçoit des coordonnées au hasard.",
+    "s1.goalTitle":
+        "Objectif de la semaine",
+    "s1.goalLeft":
+        "Encore {days} jours · atteint, niveau {level}",
+    "s1.goalDone":
+        "C'est fait ! La planète est passée au niveau {level} cette semaine.",
+    "s1.goalRule":
+        "250 XP × joueurs de la semaine passée (500 au moins). Chacun donne au plus 60 XP par jour.",
+    "s1.givenTitle":
+        "Qui a contribué cette semaine",
+    "s1.playCta":
+        "Jouer pour donner de l'XP",
+    "s1.streakTitle":
+        "Série du groupe",
+    "s1.streakDays":
+        "{n} jours",
+    "s1.streakToday":
+        "Aujourd'hui : {played}/{need} joueurs requis",
+    "s1.streakKept":
+        "Aujourd'hui, la série continue ✓",
+    "s1.streakRule":
+        "La moitié des joueurs de la semaine passée suffit pour garder la série. Un jour de repos automatique par semaine.",
+    "s1.restUsed":
+        "Le jour de repos de la semaine est utilisé.",
+    "s1.restFree":
+        "Il reste un jour de repos cette semaine.",
+    "s1.playedToday":
+        "A joué aujourd'hui",
+    "s1.dailyTitle":
+        "Séries de vos groupes",
+    "s1.decorTitle":
+        "Décorations",
+    "s1.decorSparkling":
+        "{name} scintillant",
+    "s1.decorNone":
+        "Atteignez le premier objectif hebdo pour la première décoration de la planète.",
+    "s1.decor.banyan":
+        "Banian",
+    "s1.decor.stilt_house":
+        "Maison sur pilotis",
+    "s1.decor.moon":
+        "Lune",
+    "s1.decor.lantern":
+        "Lanterne",
+    "s1.decor.rainbow":
+        "Arc-en-ciel",
+    "s1.decor.wind_chime":
+        "Carillon à vent",
+    "s1.decor.fountain":
+        "Fontaine",
+    "s1.decor.bridge":
+        "Pont",
+    "s1.decor.flower_garden":
+        "Jardin fleuri",
+    "s1.deputy":
+        "adjoint",
+    "s1.born":
+        "La planète {name} vient de naître en ({x}, {y}, {z}) !",
+    "s1.bornInvite":
+        "Inviter",
+    "s1.move":
+        "Changer de coordonnées",
+    "s1.moveHint":
+        "Un seul changement, jusqu'à {time}. Le nouvel endroit est aussi au hasard.",
+    "s1.moveAsk":
+        "Aller à un autre endroit au hasard ? Une seule fois possible.",
+    "s1.lvTitle":
+        "La planète passe au niveau {level} !",
+    "s1.lvCredit":
+        "{n} personnes ont donné ensemble {xp} XP en {days} jours",
+    "s1.lvRewards":
+        "Récompenses pour tout le groupe",
+    "s1.lvDecor":
+        "Nouvelle décoration : {name}",
+    "s1.lvStory":
+        "Un nouveau chapitre de l'histoire du groupe est ouvert",
+    "s1.lvBadge":
+        "Badge de groupe : {group} · Niveau {level}",
+    "s1.lvShare":
+        "Partager",
+    "s1.lvShareText":
+        "La planète {group} vient de passer au niveau {level} sur Game9K ! Rejoins le groupe pour jouer avec nous.",
+    "s1.setTitle":
+        "Réglages de la planète",
+    "s1.setWho":
+        "Le propriétaire et les adjoints peuvent modifier. Chaque changement est noté dans le journal visible par tout le groupe.",
+    "s1.setTheme":
+        "Apparence de la planète",
+    "s1.setThemeLocked":
+        "{open}/{all} décors ouverts. Montez de niveau pour en ouvrir d'autres.",
+    "s1.setGreeting":
+        "Message d'accueil",
+    "s1.setGreetingHint":
+        "Visible par les visiteurs. 120 caractères au plus, sans lien.",
+    "s1.setMap":
+        "Afficher sur la carte 9K",
+    "s1.setMapHint":
+        "Désactivé par défaut. Les autres ne voient que le nom de la planète, son niveau, ses coordonnées et l'accueil ; jamais de nom ni d'e-mail.",
+    "s1.setDeputies":
+        "Adjoints (2 au plus)",
+    "s1.makeDeputy":
+        "Nommer adjoint",
+    "s1.removeDeputy":
+        "Retirer adjoint",
+    "s1.saved":
+        "Enregistré",
+    "s1.retry":
+        "Réessayer",
+    "s1.logTitle":
+        "Journal de la planète",
+    "s1.logEmpty":
+        "Aucun changement pour l'instant.",
+    "s1.log.BORN":
+        "planète née en ({detail})",
+    "s1.log.MOVED":
+        "a changé de coordonnées : {detail}",
+    "s1.log.THEME":
+        "a changé l'apparence : {detail}",
+    "s1.log.GREETING":
+        "a changé l'accueil : « {detail} »",
+    "s1.log.MAP_ON":
+        "a activé l'affichage sur la carte",
+    "s1.log.MAP_OFF":
+        "a désactivé l'affichage sur la carte",
+    "s1.log.DEPUTY_ADD":
+        "a nommé {detail} adjoint",
+    "s1.log.DEPUTY_REMOVE":
+        "a retiré l'adjoint : {detail}",
+    "s1.log.LEVEL_UP":
+        "la planète passe au niveau {detail}",
+    "s1.log.NAME":
+        "a renommé le groupe : {detail}",
+    "s1.err.forbidden":
+        "Seuls le propriétaire ou un adjoint peuvent le faire.",
+    "s1.err.themeLocked":
+        "Ce décor n'est pas encore débloqué.",
+    "s1.err.deputiesFull":
+        "Le groupe a déjà 2 adjoints.",
+    "s1.err.moveClosed":
+        "Plus de changement possible (une seule fois dans les 24 premières heures).",
+    "s1.err.busy":
+        "Pas encore de place libre, réessayez dans quelques minutes.",
+    "s1.giveTitle":
+        "Pour {group}",
+    "s1.giveLeft":
+        "Encore {xp} XP et la planète passe au niveau {level}",
+    "s1.giveDone":
+        "La planète {group} a gagné un niveau cette semaine 🎉",
+    "s1.giveCap":
+        "Vous avez donné vos 60 XP au groupe aujourd'hui. La suite demain.",
+    "s1.z.ty":
+        "Rat",
+    "s1.z.suu":
+        "Buffle",
+    "s1.z.dan":
+        "Tigre",
+    "s1.z.mao":
+        "Chat",
+    "s1.z.thin":
+        "Dragon",
+    "s1.z.ty_ran":
+        "Serpent",
+    "s1.z.ngo":
+        "Cheval",
+    "s1.z.mui":
+        "Chèvre",
+    "s1.z.than":
+        "Singe",
+    "s1.z.dau":
+        "Coq",
+    "s1.z.tuat":
+        "Chien",
+    "s1.z.hoi":
+        "Cochon",
+    "s1.e.thuy":
+        "Eau",
+    "s1.e.moc":
+        "Bois",
+    "s1.e.hoa":
+        "Feu",
+    "s1.e.tho":
+        "Terre",
+    "s1.e.kim":
+        "Métal",
+    "s1.s.summer":
+        "Été",
+    "s1.s.spring":
+        "Printemps",
+    "s1.s.autumn":
+        "Automne",
+    "s1.s.winter":
+        "Hiver",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──

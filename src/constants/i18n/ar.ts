@@ -3062,6 +3062,216 @@ const ar: Catalogue = {
     "planet.hint":
         "اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "كل مجموعة كوكب في كون 9K. العبوا معًا ليكبر الكوكب.",
+    "s1.yourGroups":
+        "مجموعاتك · {n}/{max}",
+    "s1.level":
+        "المستوى {n}",
+    "s1.signLine":
+        "برج {zodiac} · {element} · {season}",
+    "s1.coordsAria":
+        "الإحداثيات X {x}، Y {y}، Z {z}",
+    "s1.weekGoal":
+        "الهدف الأسبوعي المشترك",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "تحقق الهدف الأسبوعي",
+    "s1.newCoords":
+        "تحصل المجموعة الجديدة على إحداثيات عشوائية.",
+    "s1.goalTitle":
+        "هدف الأسبوع",
+    "s1.goalLeft":
+        "باقٍ {days} أيام · عند تحقيقه المستوى {level}",
+    "s1.goalDone":
+        "تم! وصل الكوكب إلى المستوى {level} هذا الأسبوع.",
+    "s1.goalRule":
+        "250 XP × لاعبي الأسبوع الماضي (500 على الأقل). يساهم كل شخص بـ60 XP يوميًا كحد أقصى.",
+    "s1.givenTitle":
+        "من ساهم هذا الأسبوع",
+    "s1.playCta":
+        "العب وساهم بـXP",
+    "s1.streakTitle":
+        "سلسلة المجموعة",
+    "s1.streakDays":
+        "{n} يوم",
+    "s1.streakToday":
+        "اليوم: {played}/{need} من المطلوب",
+    "s1.streakKept":
+        "اليوم حافظ على السلسلة ✓",
+    "s1.streakRule":
+        "يكفي أن يلعب نصف لاعبي الأسبوع الماضي لتستمر السلسلة. يوم راحة تلقائي كل أسبوع.",
+    "s1.restUsed":
+        "استُخدم يوم الراحة لهذا الأسبوع.",
+    "s1.restFree":
+        "ما زال لهذا الأسبوع يوم راحة.",
+    "s1.playedToday":
+        "لعب اليوم",
+    "s1.dailyTitle":
+        "سلاسل مجموعاتك",
+    "s1.decorTitle":
+        "الزينة",
+    "s1.decorSparkling":
+        "{name} لامع",
+    "s1.decorNone":
+        "حققوا أول هدف أسبوعي ليحصل الكوكب على أول زينة.",
+    "s1.decor.banyan":
+        "شجرة البانيان",
+    "s1.decor.stilt_house":
+        "بيت على ركائز",
+    "s1.decor.moon":
+        "قمر",
+    "s1.decor.lantern":
+        "فانوس",
+    "s1.decor.rainbow":
+        "قوس قزح",
+    "s1.decor.wind_chime":
+        "أجراس الريح",
+    "s1.decor.fountain":
+        "نافورة",
+    "s1.decor.bridge":
+        "جسر",
+    "s1.decor.flower_garden":
+        "حديقة زهور",
+    "s1.deputy":
+        "نائب",
+    "s1.born":
+        "وُلد الكوكب {name} للتو عند ({x}، {y}، {z})!",
+    "s1.bornInvite":
+        "ادعُ أصدقاءك",
+    "s1.move":
+        "تغيير الإحداثيات",
+    "s1.moveHint":
+        "تغيير واحد مسموح حتى {time}. المكان الجديد عشوائي أيضًا.",
+    "s1.moveAsk":
+        "الانتقال إلى مكان عشوائي آخر؟ يمكن ذلك مرة واحدة فقط.",
+    "s1.lvTitle":
+        "وصل الكوكب إلى المستوى {level}!",
+    "s1.lvCredit":
+        "ساهم {n} أشخاص معًا بـ{xp} XP خلال {days} أيام",
+    "s1.lvRewards":
+        "مكافآت المجموعة كلها",
+    "s1.lvDecor":
+        "زينة جديدة: {name}",
+    "s1.lvStory":
+        "فُتح فصل جديد من قصة المجموعة",
+    "s1.lvBadge":
+        "شارة المجموعة: {group} · المستوى {level}",
+    "s1.lvShare":
+        "مشاركة",
+    "s1.lvShareText":
+        "وصل الكوكب {group} إلى المستوى {level} على Game9K! انضم إلى المجموعة والعب معنا.",
+    "s1.setTitle":
+        "إعدادات الكوكب",
+    "s1.setWho":
+        "يمكن للمالك والنواب التعديل. يُسجَّل كل تغيير في سجل تراه المجموعة كلها.",
+    "s1.setTheme":
+        "مظهر الكوكب",
+    "s1.setThemeLocked":
+        "{open}/{all} مشاهد مفتوحة. ارفعوا المستوى لفتح المزيد.",
+    "s1.setGreeting":
+        "رسالة ترحيب",
+    "s1.setGreetingHint":
+        "يظهر للزوار. حتى 120 حرفًا، بلا روابط.",
+    "s1.setMap":
+        "الظهور على خريطة 9K",
+    "s1.setMapHint":
+        "مغلق افتراضيًا. يرى الآخرون اسم الكوكب ومستواه وإحداثياته ورسالته فقط، دون أسماء أو بريد أحد.",
+    "s1.setDeputies":
+        "النواب (2 كحد أقصى)",
+    "s1.makeDeputy":
+        "تعيين نائبًا",
+    "s1.removeDeputy":
+        "إلغاء النيابة",
+    "s1.saved":
+        "تم الحفظ",
+    "s1.retry":
+        "إعادة المحاولة",
+    "s1.logTitle":
+        "سجل الكوكب",
+    "s1.logEmpty":
+        "لا تغييرات بعد.",
+    "s1.log.BORN":
+        "وُلد الكوكب عند ({detail})",
+    "s1.log.MOVED":
+        "غيّر الإحداثيات: {detail}",
+    "s1.log.THEME":
+        "غيّر المظهر: {detail}",
+    "s1.log.GREETING":
+        "غيّر رسالة الترحيب: “{detail}”",
+    "s1.log.MAP_ON":
+        "فعّل الظهور على الخريطة",
+    "s1.log.MAP_OFF":
+        "أوقف الظهور على الخريطة",
+    "s1.log.DEPUTY_ADD":
+        "عيّن {detail} نائبًا",
+    "s1.log.DEPUTY_REMOVE":
+        "ألغى نيابة: {detail}",
+    "s1.log.LEVEL_UP":
+        "وصل الكوكب إلى المستوى {detail}",
+    "s1.log.NAME":
+        "غيّر اسم المجموعة: {detail}",
+    "s1.err.forbidden":
+        "يمكن للمالك أو النائب فقط فعل ذلك.",
+    "s1.err.themeLocked":
+        "هذا المشهد غير مفتوح بعد.",
+    "s1.err.deputiesFull":
+        "للمجموعة نائبان بالفعل.",
+    "s1.err.moveClosed":
+        "لا يمكن التغيير بعد الآن (مرة واحدة في أول 24 ساعة).",
+    "s1.err.busy":
+        "لم نجد مكانًا شاغرًا بعد، حاول بعد دقائق.",
+    "s1.giveTitle":
+        "مساهمة لـ{group}",
+    "s1.giveLeft":
+        "{xp} XP إضافية ويصل الكوكب إلى المستوى {level}",
+    "s1.giveDone":
+        "ارتفع مستوى الكوكب {group} هذا الأسبوع 🎉",
+    "s1.giveCap":
+        "قدّمت اليوم 60 XP كاملة للمجموعة. المزيد غدًا.",
+    "s1.z.ty":
+        "الفأر",
+    "s1.z.suu":
+        "الجاموس",
+    "s1.z.dan":
+        "النمر",
+    "s1.z.mao":
+        "القط",
+    "s1.z.thin":
+        "التنين",
+    "s1.z.ty_ran":
+        "الثعبان",
+    "s1.z.ngo":
+        "الحصان",
+    "s1.z.mui":
+        "الماعز",
+    "s1.z.than":
+        "القرد",
+    "s1.z.dau":
+        "الديك",
+    "s1.z.tuat":
+        "الكلب",
+    "s1.z.hoi":
+        "الخنزير",
+    "s1.e.thuy":
+        "الماء",
+    "s1.e.moc":
+        "الخشب",
+    "s1.e.hoa":
+        "النار",
+    "s1.e.tho":
+        "التراب",
+    "s1.e.kim":
+        "المعدن",
+    "s1.s.summer":
+        "الصيف",
+    "s1.s.spring":
+        "الربيع",
+    "s1.s.autumn":
+        "الخريف",
+    "s1.s.winter":
+        "الشتاء",
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
