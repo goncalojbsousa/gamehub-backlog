@@ -25,12 +25,15 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 - Bài học thật (12/2026): `featured-mosaic.tsx` import `isNewGame` từ `shelves/lobby.ts`, mà `lobby.ts` import cả kho: JS trang chủ 315 kB. Chuyển hàm sang `shared.ts` thì còn 9,4 kB.
 - Cần một hàm nhỏ từ module nặng: chuyển hàm đó sang module sạch và để module cũ re-export.
 - Dữ liệu cho client đi qua props đã cắt gọn (`brief()`, `trim()`: bỏ mô tả) hoặc qua `/api/arcade`.
+- Test `tests/player/client-bundle.test.ts` (chạy trong CI) lần theo mọi import từ các file `'use client'` và báo lỗi kèm chuỗi import nếu chạm tới kho. Thêm module dữ liệu nặng mới thì thêm vào danh sách `HEAVY` của test.
 
 ## 2. Hâm nóng kết nối tới host game
 
 - `warmGame(url)` (`src/lib/perf/warm.ts`) gọi `preconnect` của React tới origin của game khi trỏ, focus hoặc chạm vào thẻ; trang `/play/[id]` preconnect ngay từ server.
 - Thẻ game mới (ngoài `PlayComboCard`) phải gọi `warmGame` ở `onPointerEnter`, `onFocusCapture`, `onTouchStart`.
 - Host ảnh bìa đã preconnect sẵn trong `src/app/layout.tsx`. Thêm host ảnh mới thì thêm một dòng ở đó, không thêm quá 4 host.
+- `lowData()` (cùng file): khi người chơi bật tiết kiệm dữ liệu hoặc mạng 2G thì bỏ hâm nóng lúc chỉ rê chuột (quy tắc của quicklink).
+- **Không prerender `/play/[id]`** (Speculation Rules hay prefetch thủ công): sẽ tải cả game nặng ở nền dù người chơi có thể không bấm. `<Link>` của Next đã prefetch HTML; quicklink, instant.page là thừa.
 
 ## 3. Ảnh
 
@@ -40,6 +43,9 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 
 ## 4. Iframe game
 
+- Ở Việt Nam băng thông di động không phải nút thắt (trung vị khoảng 230 Mbps, Ookla 09/2026); nút thắt là CPU máy Android tầm trung và **độ nặng của chính game**. Poki khuyên tải đầu dưới 8 MB, tốt nhất 5 MB; CrazyGames chỉ đưa lên trang chủ mobile game ≤ 20 MB. Chọn và xếp game nhẹ là đòn bẩy lớn nhất.
+- Thời gian tải thật của từng game đã có: sự kiện `GAME_LOAD` (`durationMs`) → điểm `t` trong `GameQualitySnapshot` → `loadSpeed()` và `pickLighter()`. Dùng nó khi xếp kệ cho điện thoại.
+- Đo bằng máy (Playwright giả lập điện thoại) chỉ đúng khi mạng của phiên cho phép cả host tài nguyên của game: GamePix tải game từ `games.assets.gamepix.com` và `games.builds.gamepix.com`.
 - Chỉ một iframe mỗi trang; không tải iframe trước khi người chơi mở trang chơi.
 - Giữ cảnh báo tải chậm sau 5 giây và gợi ý game nhẹ hơn (F4, sự kiện `slow_load`).
 - Không chèn quảng cáo trước hoặc trong lượt chơi đầu.
@@ -49,7 +55,11 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 - Panel chỉ mở khi bấm (chat, bảng chia sẻ...) dùng `dynamic(() => import(...), { ssr: false })` và chỉ render sau lần bấm đầu: xem `src/components/chat/chat-launcher.tsx`.
 - Trang tĩnh được thì để tĩnh (`○` trong bảng build) hoặc `revalidate`; phần riêng của người chơi tải ở trình duyệt sau.
 
-## 6. Đo
+## 6. Service worker (việc tiếp theo)
+
+- Hiện `public/sw.js` chỉ lo thông báo đẩy, không cache gì. Khi thêm cache: dùng Serwist (`@serwist/next`, MIT), giữ nguyên handler `push` và `notificationclick`, precache vỏ trang và game nhà làm `/g/*.html` để chơi offline, có trang offline. **Không cache iframe game bên thứ ba.**
+
+## 7. Đo
 
 - Người chơi thật: `src/components/perf/web-vitals.tsx` gửi LCP, INP, CLS, FCP, TTFB từ 10% lượt xem thành sự kiện `web_vital` (props: `metric`, `value`, `rating`, `route`). Đích: LCP < 2,5 s, INP < 200 ms, CLS < 0,1 ở phân vị 75.
 - Máy chạy thử: bảng build ở trên, và skill `game9k-screen-check` để nhìn trang.

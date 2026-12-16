@@ -20,6 +20,14 @@ Nguồn: `docs/research/nguoi-choi-2026-12.md` (người chơi web, trẻ em, đ
 - Người mới không thấy hàng số 0: thấy một bước đầu ("Chơi xong một lượt là có XP đầu tiên") và một nút vào game.
 - Màn chơi: game lớn nhất có thể; dưới game là toàn màn hình, tải lại, "Chơi tiếp: <game>"; dưới nữa là "Game giống thế này".
 
+## Trong lúc chơi (điểm hơn Poki/CrazyGames)
+
+- **Màn hình không tắt** khi đang mở game (`useScreenAwake`, Wake Lock 20 phút, gia hạn khi bấm nút của mình); **khoá xoay** theo hướng đang cầm khi vào toàn màn hình, không bao giờ ép màn ngang.
+- **Chơi ngẫu nhiên** (`/play/random`, `?category=`, `?not=`): chỉ bốc trong kho tuyển chọn, đúng độ tuổi, không game ẩn. Dùng thẻ `<a>` thường, không `<Link>`, để không prefetch mất tính ngẫu nhiên.
+- **Phím tắt** F (toàn màn hình), N (game gợi ý tiếp) chỉ khi trang đang giữ focus; bấm vào game thì phím thuộc về game.
+- Trên điện thoại, nút phụ chỉ còn biểu tượng (có `aria-label`) để các nút nằm gọn một hàng.
+- Việc nên làm tiếp (xem `docs/research/oss-toi-uu-2026-12.md`): nhận điểm từ game GamePix (`update_score`, kiểm tra cả `origin` lẫn `event.source`), tay cầm Gamepad để duyệt lưới, bộ lọc màu cho người mù màu áp lên iframe, chơi offline game nhà làm.
+
 ## Không trang cụt
 
 Mọi trạng thái trống, lỗi, chưa đăng nhập, 404 đều có **một lối vào game** (dùng `EmptyNext` ở `src/components/ui/empty-next.tsx`) và, nếu là lỗi, nút **Thử lại**. Trang 404 có ô tìm kiếm.
