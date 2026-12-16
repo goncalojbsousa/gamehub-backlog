@@ -1501,6 +1501,8 @@ const vi = {
         "Arcade",
     "play.category.match3":
         "Ghép 3",
+    "play.category.memory":
+        "Trí nhớ",
     "play.category.mahjong":
         "Mạt chược",
     "play.category.cards":
@@ -1870,7 +1872,7 @@ const vi = {
     "home.shelf.brain":
         "Rèn trí nhớ và logic",
     "home.shelf.brainSub":
-        "Giải đố, ghép hình, mạt chược, tính nhẩm.",
+        "Giải đố, ghép hình, trí nhớ, tính nhẩm.",
     "home.shelf.friends":
         "Chơi cùng bạn",
     "home.shelf.friendsSub":
@@ -1884,7 +1886,7 @@ const vi = {
     "home.allGames":
         "Xem toàn bộ kho game",
     "home.awaited":
-        "Game đáng chờ",
+        "Game đáng chờ (Sắp ra mắt)",
     "share.title":
         "Chia sẻ",
     "share.titleChallenge":

@@ -1499,6 +1499,8 @@ const hi: Catalogue = {
         "आर्केड",
     "play.category.match3":
         "मैच-3",
+    "play.category.memory":
+        "स्मृति",
     "play.category.mahjong":
         "महजोंग",
     "play.category.cards":
@@ -1868,7 +1870,7 @@ const hi: Catalogue = {
     "home.shelf.brain":
         "स्मृति और तर्क का अभ्यास",
     "home.shelf.brainSub":
-        "पहेलियाँ, मिलान, माहजोंग और संख्या खेल।",
+        "पहेलियाँ, मिलान, याददाश्त और संख्या खेल।",
     "home.shelf.friends":
         "दोस्तों के साथ खेलें",
     "home.shelf.friendsSub":
@@ -1882,7 +1884,7 @@ const hi: Catalogue = {
     "home.allGames":
         "सभी गेम देखें",
     "home.awaited":
-        "इंतज़ार के लायक गेम",
+        "इंतज़ार के लायक गेम (जल्द आ रहे हैं)",
     "share.title":
         "शेयर करें",
     "share.titleChallenge":

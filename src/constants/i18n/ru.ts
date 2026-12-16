@@ -1499,6 +1499,8 @@ const ru: Catalogue = {
         "Аркада",
     "play.category.match3":
         "Три в ряд",
+    "play.category.memory":
+        "Память",
     "play.category.mahjong":
         "Маджонг",
     "play.category.cards":
@@ -1868,7 +1870,7 @@ const ru: Catalogue = {
     "home.shelf.brain":
         "Память и логика",
     "home.shelf.brainSub":
-        "Головоломки, пары, маджонг и числа.",
+        "Головоломки, пары, память и числа.",
     "home.shelf.friends":
         "Играйте с друзьями",
     "home.shelf.friendsSub":
@@ -1882,7 +1884,7 @@ const ru: Catalogue = {
     "home.allGames":
         "Все игры",
     "home.awaited":
-        "Ожидаемые игры",
+        "Ожидаемые игры (Скоро выйдут)",
     "share.title":
         "Поделиться",
     "share.titleChallenge":

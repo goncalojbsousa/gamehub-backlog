@@ -390,18 +390,18 @@ Chủ dự án chốt 15/12/2026: sự kiện đầu tiên là Giáng Sinh 2026,
 
 | Ngày | Game | Mục tiêu |
 |---|---|---|
-| 18/12 | Christmas Connect | 3 lượt |
+| 18/12 | Christmas Matching Game | 3 lượt |
 | 19/12 | Santa Run | 10 phút |
 | 20/12 | Christmas Match 3 | 3 lượt |
 | 21/12 | Christmas Mysteries | 10 phút |
-| 22/12 | Kids and Snowman Dress Up | 10 phút |
+| 22/12 | Rotate Puzzle - Winter Fun | 10 phút |
 | 23/12 | Santa Gift Breaker | 3 lượt |
-| 24/12 | Christmas Snow Hidden Object | 10 phút |
+| 24/12 | Christmas Buster | 10 phút |
 | 25/12 | Christmas Brain Teasers | 3 lượt |
-| 26/12 | Winter Mahjong | 3 lượt |
+| 26/12 | Winter Blast | 3 lượt |
 | 27/12 | Downhill Christmas Dash | 3 lượt |
 | 28/12 | Christmas Merge | 10 phút |
-| 29/12 | Hex Link Christmas | 3 lượt |
+| 29/12 | Jewel Christmas Story | 3 lượt |
 | 30/12 | Christmas Fishing | 10 phút |
 | 31/12 | Jewel Christmas Mania | 3 lượt |
 

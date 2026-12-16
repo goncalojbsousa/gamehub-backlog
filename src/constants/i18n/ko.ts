@@ -1499,6 +1499,8 @@ const ko: Catalogue = {
         "아케이드",
     "play.category.match3":
         "매치 3",
+    "play.category.memory":
+        "기억력",
     "play.category.mahjong":
         "마작",
     "play.category.cards":
@@ -1868,7 +1870,7 @@ const ko: Catalogue = {
     "home.shelf.brain":
         "기억력과 논리 훈련",
     "home.shelf.brainSub":
-        "퍼즐, 짝 맞추기, 마작, 숫자 게임.",
+        "퍼즐, 짝 맞추기, 기억력, 숫자 게임.",
     "home.shelf.friends":
         "친구와 함께",
     "home.shelf.friendsSub":
@@ -1882,7 +1884,7 @@ const ko: Catalogue = {
     "home.allGames":
         "전체 게임 보기",
     "home.awaited":
-        "기대작",
+        "기대작 (출시 예정)",
     "share.title":
         "공유",
     "share.titleChallenge":

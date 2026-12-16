@@ -13,7 +13,7 @@
  *    on every read, so the shelf can only ever show games that still exist.
  *  - **One shelf, not one per category.** The visitor is browsing the arcade,
  *    not a category; splitting the list by category would hide the three games
- *    they just played because they moved from Puzzle to Mahjong.
+ *    they just played because they moved from Puzzle to Memory.
  *
  * It is a local UI convenience, never a record: this list is not the backlog and
  * is not sent anywhere. A signed-in visitor who wants a record uses the status

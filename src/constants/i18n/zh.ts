@@ -1499,6 +1499,8 @@ const zh: Catalogue = {
         "街机",
     "play.category.match3":
         "三消",
+    "play.category.memory":
+        "记忆",
     "play.category.mahjong":
         "麻将",
     "play.category.cards":
@@ -1868,7 +1870,7 @@ const zh: Catalogue = {
     "home.shelf.brain":
         "锻炼记忆与逻辑",
     "home.shelf.brainSub":
-        "解谜、配对、麻将和数字游戏。",
+        "解谜、配对、记忆和数字游戏。",
     "home.shelf.friends":
         "和朋友一起玩",
     "home.shelf.friendsSub":
@@ -1882,7 +1884,7 @@ const zh: Catalogue = {
     "home.allGames":
         "查看全部游戏",
     "home.awaited":
-        "值得期待的游戏",
+        "值得期待的游戏（即将推出）",
     "share.title":
         "分享",
     "share.titleChallenge":

@@ -39,8 +39,8 @@ async function build(ageLimit: string): Promise<HomeShelves> {
 }
 
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
-// The key outlives deployments in the data cache: bump it when the shelf logic changes.
-export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v4'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
+// The key outlives deployments in the data cache: bump it when the shelf logic or the removed games change.
+export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v5'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
 
 /** A5 · Signals for the category doors (Q, P, rounds this week, hidden), cached 10 minutes. */
 export const categorySignals = cachedRead(

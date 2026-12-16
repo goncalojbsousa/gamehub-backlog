@@ -1499,6 +1499,8 @@ const ar: Catalogue = {
         "أركيد",
     "play.category.match3":
         "مطابقة ٣",
+    "play.category.memory":
+        "الذاكرة",
     "play.category.mahjong":
         "ماه جونغ",
     "play.category.cards":
@@ -1868,7 +1870,7 @@ const ar: Catalogue = {
     "home.shelf.brain":
         "درّب الذاكرة والمنطق",
     "home.shelf.brainSub":
-        "ألغاز ومطابقة وماجونغ وأرقام.",
+        "ألغاز ومطابقة وذاكرة وأرقام.",
     "home.shelf.friends":
         "العب مع الأصدقاء",
     "home.shelf.friendsSub":
@@ -1882,7 +1884,7 @@ const ar: Catalogue = {
     "home.allGames":
         "عرض كل الألعاب",
     "home.awaited":
-        "ألعاب تستحق الانتظار",
+        "ألعاب تستحق الانتظار (قريبًا)",
     "share.title":
         "مشاركة",
     "share.titleChallenge":

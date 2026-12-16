@@ -1499,6 +1499,8 @@ const ja: Catalogue = {
         "アーケード",
     "play.category.match3":
         "マッチ3",
+    "play.category.memory":
+        "記憶",
     "play.category.mahjong":
         "麻雀",
     "play.category.cards":
@@ -1868,7 +1870,7 @@ const ja: Catalogue = {
     "home.shelf.brain":
         "記憶力と論理を鍛える",
     "home.shelf.brainSub":
-        "パズル、ペア合わせ、麻雀、数字。",
+        "パズル、ペア合わせ、記憶、数字。",
     "home.shelf.friends":
         "友だちと遊ぶ",
     "home.shelf.friendsSub":
@@ -1882,7 +1884,7 @@ const ja: Catalogue = {
     "home.allGames":
         "すべてのゲーム",
     "home.awaited":
-        "期待の新作",
+        "期待の新作（近日発売）",
     "share.title":
         "シェア",
     "share.titleChallenge":

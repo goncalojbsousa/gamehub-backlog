@@ -47,7 +47,7 @@ if (!apiKey) {
 const PROMPT = `You are producing a candidate entry for the Game9K arcade catalogue.
 Reply with ONE JSON object only (no fences): { "title", "description", "category", "playUrl", "imageUrl" }.
 Game idea: ${gameIdea}.
-Rules: category must be one of puzzle|arcade|match3|mahjong|cards|quiz|2048|adventure|platform|shooter|racing|sports|stickman|girls.
+Rules: category must be one of puzzle|arcade|match3|memory|quiz|2048|adventure|platform|shooter|racing|sports|stickman|girls.
 description: 25+ words, honest, no "best game ever" hype. playUrl and imageUrl must be https URLs of a real, embeddable browser game you are confident exists. No commentary.`;
 
 const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {

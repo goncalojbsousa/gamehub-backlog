@@ -59,18 +59,18 @@ const VERSE_MAP: Record<string, string[]> = {
 /** Category affinity: which arcade shelves tend to carry which intent. */
 export const CATEGORY_AFFINITY: Record<string, PlayComboCategoryId[]> = {
     math: ['2048', 'puzzle', 'quiz'],
-    logic: ['puzzle', '2048', 'mahjong'],
+    logic: ['puzzle', '2048', 'memory'],
     language: ['quiz', 'puzzle'],
     science: ['puzzle', 'arcade'],
-    focus: ['puzzle', 'mahjong', 'cards'],
-    patience: ['mahjong', 'cards', 'puzzle'],
+    focus: ['puzzle', 'memory', 'match3'],
+    patience: ['puzzle', 'memory', 'match3'],
     creativity: ['girls', 'arcade', 'match3'],
-    memory: ['mahjong', 'cards', 'match3'],
+    memory: ['memory', 'match3', 'puzzle'],
     courage: ['adventure', 'platform', 'stickman'],
     forgiveness: ['girls', 'quiz'],
     sharing: ['quiz', 'girls'],
     friendship: ['quiz', 'girls', 'sports'],
-    peace: ['mahjong', 'cards', 'match3'],
+    peace: ['match3', 'memory', 'puzzle'],
     listening: ['quiz', 'puzzle'],
 };
 
