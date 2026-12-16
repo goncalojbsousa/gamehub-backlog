@@ -1,8 +1,9 @@
+import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isRemovedGame } from '@/src/data/playcombo';
 import { findAnyGame, findGame, gameCredit, playableGames } from '@/src/lib/catalog/studio';
-import { hiddenSlugs } from '@/src/lib/shelves/hidden';
+import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
 import { HiddenGame } from './hidden-game';
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PlayGamePage({ params }: PageProps) {
     const { id } = await params;
-    const [listed, blocked, catalogue] = await Promise.all([findGame(id), hiddenSlugs(), playableGames()]);
+    const [listed, blocked, catalogue, ratings] = await Promise.all([findGame(id), hiddenSlugs(), playableGames(), ageRatings()]);
     const game = listed ?? (await findAnyGame(id));
     if (!game) notFound();
 
@@ -46,12 +47,15 @@ export default async function PlayGamePage({ params }: PageProps) {
     // A3/F4 slow-load hint: three other games of the same kind, the fastest
     // loading first (T of Q), computed here so the client bundle does not carry
     // the whole catalogue.
-    const sameKind = catalogue.filter((g) => g.id !== game.id && g.category === game.category && !blocked.includes(g.id));
-    const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...catalogue.filter((g) => g.id !== game.id && g.category !== game.category && !blocked.includes(g.id))];
+    // Never a game for older players than this one.
+    const age = minAge(game, ratings[id]);
+    const others = catalogue.filter((g) => g.id !== game.id && !blocked.includes(g.id) && minAge(g, ratings[g.id]) <= age);
+    const sameKind = others.filter((g) => g.category === game.category);
+    const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...others.filter((g) => g.category !== game.category)];
     const suggestions = pickLighter(pool, await loadSpeed(), hashIndex(game.id, Math.max(pool.length, 1)), 3)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));
 
-    return <PlayGameFrame game={game} suggestions={suggestions} credit={await gameCredit(id)} />;
+    return <PlayGameFrame game={game} suggestions={suggestions} credit={await gameCredit(id)} age={age} />;
 }
 
 /** Stable pick per game, so every page does not suggest the same three. */

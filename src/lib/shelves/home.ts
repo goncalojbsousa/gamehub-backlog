@@ -11,6 +11,7 @@
 
 import { playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
+import { minAge } from '@/src/data/age-ratings';
 import { isOwnGame, OWN_GAME_SKILLS } from '@/src/data/own-games';
 import { CATEGORY_SKILLS, SHELF_MIN, SHELF_SIZE, baseScore, type HomeShelfId, type HomeShelves, type ShelfGame } from './shared';
 
@@ -120,7 +121,7 @@ function catalogueRows(): CurationRow[] {
     return playComboGames.map((g) => ({
         gameSlug: g.id,
         shelf: 'SHELF',
-        ageRating: g.category === 'shooter' ? '12+' : 'ALL',
+        ageRating: minAge(g) ? `${minAge(g)}+` : 'ALL',
         primarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[0] ?? null,
         secondarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[1] ?? null,
         hasResultSdk: isOwnGame(g.id),

@@ -492,43 +492,7 @@ const zh: Catalogue = {
     "about.title":
         "关于 Game9K",
     "about.subtitle":
-        "面向所有人的即玩游戏门户：打开即玩，看见进步，约上朋友。",
-    "about.missionTitle":
-        "我们的使命",
-    "about.missionP1":
-        "Game9K 精选最好的网页游戏，手机或电脑上即点即玩，无需安装，也无需账号。",
-    "about.missionP2":
-        "每一局都算数：你的纪录、连续天数和技能在所有游戏中累积，一条链接就能约上朋友。",
-    "about.communityTitle":
-        "由社区驱动",
-    "about.communityP1":
-        "但 Game9K 不只是一个个人工具；它是一个由玩家打造、为玩家服务的社区平台。",
-    "about.communityP2":
-        "无论你想发现新游戏、整理已有收藏，还是与朋友分享游戏清单，Game9K 都能满足你。我们的目标是把玩家聚在一起，打造一个分享游戏体验、发现新体验的空间。",
-    "about.offerTitle":
-        "我们提供什么",
-    "about.offer1Title":
-        "游戏管理",
-    "about.offer1Text":
-        "通过自定义状态跟踪、进度监控和个性化分类来整理你的游戏收藏。",
-    "about.offer2Title":
-        "发现",
-    "about.offer2Text":
-        "通过高级搜索筛选、热门游戏和个性化推荐探索数千款游戏。",
-    "about.offer3Title":
-        "社区",
-    "about.offer3Text":
-        "与其他玩家交流，分享你的游戏旅程，并通过社区功能发现新游戏。",
-    "about.offer4Title":
-        "跨平台",
-    "about.offer4Text":
-        "我们的响应式设计适用于所有设备，随时随地访问你的游戏库。",
-    "about.futureTitle":
-        "展望未来",
-    "about.futureP1":
-        "接下来，Game9K 将向越南游戏工作室开放：提交游戏、查看真实数据、拿走大部分收入。",
-    "about.futureP2":
-        "完整计划请见路线图页面。玩得开心！",
+        "精选好游戏，手机上打开就玩。看到自己的进步，全家一起玩，父母也放心。",
     "about.contactTitle":
         "联系我们",
     "about.contactText":
@@ -1420,11 +1384,11 @@ const zh: Catalogue = {
     "err.reviewsLoadFailed":
         "无法加载评价，请稍后重试。",
     "meta.title":
-        "Game9K — 你的「值得玩」游戏待办清单",
+        "Game9K — 精选好游戏，全家一起玩",
     "meta.description":
-        "Game9K 把你的游戏库变成「值得玩」的待办清单：标记未开始、正在玩、已完成或已暂停的游戏，决定先玩哪款，并在购买前比较价格。",
+        "在手机和电脑上玩健康的游戏，无需安装。有等级、连续天数、好友小组、家庭小组，以及未满 18 岁的时间限制。",
     "meta.keywordBacklog":
-        "游戏待办清单",
+        "适合家庭的健康游戏",
     "meta.keywordVideoGames":
         "电子游戏",
     "meta.keywordTracker":
@@ -1440,11 +1404,11 @@ const zh: Catalogue = {
     "play.title":
         "即玩游戏厅",
     "play.subtitle":
-        "{count} 款免费浏览器游戏，无需安装。这是第二个目录——你同样可以把它们加入「值得玩」游戏待办清单并评价，就像 IGDB 游戏一样。",
+        "{count} 款免费游戏，打开就玩，无需安装。没有赌博和纸牌游戏。",
     "play.nav":
         "即玩",
     "play.sourceArcade":
-        "来源：Game9K — 内嵌游戏，同样可以加入待办清单并评价",
+        "Game9K，游戏运行在发行商的服务器上",
     "play.sourceIgdb":
         "来源：IGDB — 你在待办清单中跟踪的游戏",
     "play.searchPlaceholder":
@@ -1691,8 +1655,6 @@ const zh: Catalogue = {
         "已忽略",
     "gamif.family.parentInviteHint":
         "邀请前无需开启：家长不分享任何数据，由玩家在接受邀请前开启。",
-    "home.aboutLink":
-        "进一步了解 Game9K →",
     "play.slowTitle":
         "加载较慢，试试更轻量的游戏？",
     "play.roundDoneAsk":
@@ -1970,7 +1932,7 @@ const zh: Catalogue = {
     "time.hitDay":
         "你今天已在 Game9K 玩了 180 分钟。明天见！",
     "time.ageTitle":
-        "此游戏仅限 18 岁以上玩家",
+        "此游戏适合 {age} 岁及以上玩家",
     "time.ageBlocked":
         "去首页试试别的游戏吧。",
     "time.seeToday":
@@ -2470,47 +2432,47 @@ const zh: Catalogue = {
     "roadmap.item.6.0.0.features.2":
         "公开的企业版 Game9K 页面",
     "about.reasonsTitle":
-        "在 Game9K 上玩的 10 个理由",
+        "Game9K 的 10 个特点",
     "about.reason1Title":
-        "以越南语为本",
+        "只有健康的娱乐",
     "about.reason1Text":
-        "界面、搜索和帮助均有越南语，另有 11 种语言。",
+        "没有赌博、纸牌、麻将或投注。Game9K 已全部下架，也不接受工作室提交此类游戏。",
     "about.reason2Title":
-        "加载快的游戏优先",
+        "精选游戏",
     "about.reason2Text":
-        "加载时间被计入质量分；慢的游戏会自动下沉。",
+        "质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
     "about.reason3Title":
-        "手机优先设计",
+        "边玩边看到进步",
     "about.reason3Text":
-        "无需安装；页面渐进加载，按钮大，表单从底部弹出。",
+        "等级、徽章、6 项技能和带休息日的连续天数，汇总你玩过的所有游戏。",
     "about.reason4Title":
-        "精选货架，分数公开",
+        "和朋友一起玩",
     "about.reason4Text":
-        "每款游戏都有 Q 分；点开即可看到它为何上架。",
+        "每周在小组里比拼 XP，发送挑战链接。没有聊天，也就没有陌生人发消息。",
     "about.reason5Title":
-        "看见自己的进步",
+        "父母放心",
     "about.reason5Text":
-        "等级、纪录、六项技能、连续天数和年度总结，汇总自你玩过的每款游戏。",
+        "未满 18 岁的账号：每款游戏最多 60 分钟，每天最多 180 分钟，资料不公开，无法打开超龄游戏。",
     "about.reason6Title":
-        "通过 Zalo 约朋友",
+        "全家一起玩",
     "about.reason6Text":
-        "发送成绩卡或挑战链接；好友群组共享连续天数和排行榜。",
+        "为家人建一个小组，每周比一比，刷新彼此的纪录。",
     "about.reason7Title":
-        "每天一个挑战",
+        "一个链接把游戏发给孩子",
     "about.reason7Text":
-        "每日挑战、带休息日的连续天数，以及圣诞等季节活动。",
+        "通过 Zalo、Messenger 或复制链接。点一下就能玩，无需账号。",
     "about.reason8Title":
-        "遵守越南法律",
+        "打开就玩",
     "about.reason8Text":
-        "18 岁以下限制游戏时长；无棋牌、无博彩。",
+        "无需安装，无需账号。优先为手机设计，支持越南语和另外 11 种语言。",
     "about.reason9Title":
-        "先玩，账号以后再说",
+        "自己做游戏，提交游戏",
     "about.reason9Text":
-        "进度保存在你的设备上；想在所有设备同步时再用 Zalo 登录。",
+        "画出自己的关卡，挑战朋友。工作室提交游戏并保留版权。",
     "about.reason10Title":
-        "透明，不用现金诱导",
+        "诚实、清楚",
     "about.reason10Text":
-        "精选公式公开；邀请不发现金，用户数不注水。",
+        "评分方法公开，邀请朋友没有现金奖励，也不编造用户数。",
     "adm.tabCuration":
         "游戏审核",
     "cur.shelf.FEATURED":
@@ -2721,6 +2683,8 @@ const zh: Catalogue = {
         "拒绝",
     "stq.action.approve":
         "通过",
+    "footer.forParents":
+        "家长专区",
     "footer.forStudios":
         "游戏工作室专区",
     "footer.copyright":

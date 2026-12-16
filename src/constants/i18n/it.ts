@@ -492,43 +492,7 @@ const it: Catalogue = {
     "about.title":
         "Informazioni su Game9K",
     "about.subtitle":
-        "Un portale di giochi istantanei per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici.",
-    "about.missionTitle":
-        "La nostra missione",
-    "about.missionP1":
-        "Game9K sceglie i migliori giochi web da giocare subito su telefono o computer, senza installare nulla e senza account.",
-    "about.missionP2":
-        "Ogni partita conta: record, serie e abilità crescono in tutti i giochi, e basta un link per invitare gli amici.",
-    "about.communityTitle":
-        "Guidato dalla community",
-    "about.communityP1":
-        "Ma Game9K è più di un semplice tracker personale: è una piattaforma guidata dalla community, creata dai giocatori per i giocatori.",
-    "about.communityP2":
-        "Che tu voglia scoprire nuovi titoli, classificare la tua collezione o condividere le tue liste con gli amici, Game9K fa per te. Il nostro obiettivo è unire i giocatori, creando uno spazio in cui condividere le tue esperienze e scoprirne di nuove.",
-    "about.offerTitle":
-        "Cosa offriamo",
-    "about.offer1Title":
-        "Gestione dei giochi",
-    "about.offer1Text":
-        "Organizza la tua collezione con stati personalizzati, monitoraggio dei progressi e categorie su misura.",
-    "about.offer2Title":
-        "Scoperta",
-    "about.offer2Text":
-        "Esplora migliaia di giochi con filtri di ricerca avanzati, titoli di tendenza e consigli personalizzati.",
-    "about.offer3Title":
-        "Community",
-    "about.offer3Text":
-        "Connettiti con altri giocatori, condividi il tuo percorso e scopri nuovi titoli grazie alle funzioni della community.",
-    "about.offer4Title":
-        "Multipiattaforma",
-    "about.offer4Text":
-        "Accedi alla tua libreria da ovunque con il nostro design responsive che funziona su tutti i dispositivi.",
-    "about.futureTitle":
-        "Guardando avanti",
-    "about.futureP1":
-        "Prossimo passo: Game9K si apre agli studi vietnamiti per inviare giochi, vedere dati reali e tenere gran parte dei ricavi.",
-    "about.futureP2":
-        "Il piano completo è nella pagina Roadmap. Buon divertimento!",
+        "Bei giochi scelti, pronti sul telefono. Migliora, gioca in famiglia e i genitori stanno tranquilli.",
     "about.contactTitle":
         "Contattaci",
     "about.contactText":
@@ -1420,11 +1384,11 @@ const it: Catalogue = {
     "err.reviewsLoadFailed":
         "Impossibile caricare le recensioni. Riprova più tardi.",
     "meta.title":
-        "Game9K — la tua to-do list di giochi \"che meritano\"",
+        "Game9K — Bei giochi per tutta la famiglia",
     "meta.description":
-        "Game9K trasforma la tua libreria di giochi in una to-do list di giochi \"che meritano\": segna Non iniziato, In corso, Completato o In pausa, decidi quale giocare prima e confronta i prezzi prima di acquistare.",
+        "Gioca sano su telefono o computer, senza installare. Livelli, serie, gruppi di amici e famiglia, e limiti di tempo per i minori di 18 anni.",
     "meta.keywordBacklog":
-        "to-do list di giochi",
+        "giochi sani per la famiglia",
     "meta.keywordVideoGames":
         "videogiochi",
     "meta.keywordTracker":
@@ -1440,11 +1404,11 @@ const it: Catalogue = {
     "play.title":
         "Arcade da giocare subito",
     "play.subtitle":
-        "{count} giochi browser gratuiti, senza installazione. Un secondo catalogo: puoi comunque aggiungerli alla tua to-do list di giochi \"che meritano\" e recensirli come un gioco IGDB.",
+        "{count} giochi gratis, apri e gioca, senza installare. Niente azzardo né carte.",
     "play.nav":
         "Gioca",
     "play.sourceArcade":
-        "Fonte: Game9K — giochi incorporati, anche loro aggiungibili alla to-do list e recensibili",
+        "Game9K, sui server dell'editore",
     "play.sourceIgdb":
         "Fonte: IGDB — giochi che segui nella tua to-do list",
     "play.searchPlaceholder":
@@ -1691,8 +1655,6 @@ const it: Catalogue = {
         "Ignorati",
     "gamif.family.parentInviteHint":
         "Non serve attivarlo per invitare: un genitore non condivide nulla; il giocatore attiva prima di accettare.",
-    "home.aboutLink":
-        "Scopri di più su Game9K →",
     "play.slowTitle":
         "Caricamento lento. Provare un gioco più leggero?",
     "play.roundDoneAsk":
@@ -1970,7 +1932,7 @@ const it: Catalogue = {
     "time.hitDay":
         "Oggi hai giocato 180 minuti su Game9K. A domani!",
     "time.ageTitle":
-        "Questo gioco è per maggiori di 18 anni",
+        "Questo gioco è per chi ha almeno {age} anni",
     "time.ageBlocked":
         "Prova un altro gioco dalla home.",
     "time.seeToday":
@@ -2470,47 +2432,47 @@ const it: Catalogue = {
     "roadmap.item.6.0.0.features.2":
         "Pagina pubblica Game9K per le aziende",
     "about.reasonsTitle":
-        "10 motivi per giocare su Game9K",
+        "10 cose che fanno Game9K",
     "about.reason1Title":
-        "Vietnamita alla base",
+        "Solo divertimento sano",
     "about.reason1Text":
-        "Interfaccia, ricerca e guida in vietnamita, più altre 11 lingue.",
+        "Niente azzardo, carte, mahjong o scommesse. Game9K li ha rimossi tutti e non li accetta dagli studi.",
     "about.reason2Title":
-        "Prima i giochi veloci",
+        "Giochi scelti",
     "about.reason2Text":
-        "Il tempo di caricamento è misurato e conta nel punteggio di qualità; i giochi lenti scendono.",
+        "Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
     "about.reason3Title":
-        "Pensato prima per il telefono",
+        "Gioca e vedi i tuoi progressi",
     "about.reason3Text":
-        "Niente da installare; caricamento progressivo, pulsanti grandi, moduli dal basso.",
+        "Livelli, badge, 6 abilità e una serie con giorni di riposo, raccolti da tutti i tuoi giochi.",
     "about.reason4Title":
-        "Scaffale selezionato con punteggi pubblici",
+        "Gioca con gli amici",
     "about.reason4Text":
-        "Ogni gioco ha un punteggio Q; toccalo per vedere perché è in scaffale.",
+        "Gara di XP ogni settimana nel gruppo e link di sfida. Non c'è chat, quindi nessuno sconosciuto ti scrive.",
     "about.reason5Title":
-        "Guarda i tuoi progressi",
+        "Genitori tranquilli",
     "about.reason5Text":
-        "Livelli, record, sei abilità, serie e riepilogo annuale da tutti i tuoi giochi.",
+        "Account sotto i 18 anni: al massimo 60 minuti per gioco e 180 al giorno, profilo privato, nessun gioco oltre la loro età.",
     "about.reason6Title":
-        "Invita amici su Zalo",
+        "Gioca tutta la famiglia",
     "about.reason6Text":
-        "Invia una scheda risultato o un link sfida; i gruppi condividono serie e classifiche.",
+        "Crea un gruppo per la famiglia, gareggiate ogni settimana e battete i vostri record.",
     "about.reason7Title":
-        "Una sfida ogni giorno",
+        "Manda un gioco a tuo figlio con un link",
     "about.reason7Text":
-        "Sfida quotidiana, serie con giorni di riposo ed eventi stagionali come il Natale.",
+        "Con Zalo, Messenger o copiando il link. Un tocco e gioca, senza account.",
     "about.reason8Title":
-        "Nel rispetto della legge vietnamita",
+        "Apri e gioca",
     "about.reason8Text":
-        "Limiti di tempo per i minori di 18 anni; niente giochi di carte né d'azzardo.",
+        "Niente da installare, nessun account. Pensato prima per il telefono, in vietnamita e altre 11 lingue.",
     "about.reason9Title":
-        "Gioca ora, l'account dopo",
+        "Crea e invia giochi",
     "about.reason9Text":
-        "I progressi restano sul dispositivo; accedi con Zalo quando li vuoi ovunque.",
+        "Disegna il tuo livello e sfida gli amici. Gli studi inviano giochi e tengono i diritti.",
     "about.reason10Title":
-        "Trasparente, niente soldi per i clic",
+        "Onesto e chiaro",
     "about.reason10Text":
-        "La formula di selezione è pubblica; niente premi in denaro per gli inviti, niente numeri gonfiati.",
+        "Il punteggio è pubblico, invitare amici non dà denaro e non inventiamo numeri di utenti.",
     "adm.tabCuration":
         "Revisione giochi",
     "cur.shelf.FEATURED":
@@ -2721,6 +2683,8 @@ const it: Catalogue = {
         "Rifiuta",
     "stq.action.approve":
         "Approva",
+    "footer.forParents":
+        "Per i genitori",
     "footer.forStudios":
         "Per gli studi di giochi",
     "footer.copyright":

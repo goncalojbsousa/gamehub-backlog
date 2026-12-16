@@ -90,6 +90,12 @@ export const Footer = () => {
                                 {t('footer.roadmap')}
                             </Link>
                             <Link 
+                                href="/parents" 
+                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
+                            >
+                                {t('footer.forParents')}
+                            </Link>
+                            <Link 
                                 href="/studio" 
                                 className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
                             >

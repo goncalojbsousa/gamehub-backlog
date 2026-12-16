@@ -78,6 +78,7 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
     'neuycpvel', // Merge Royal: playing-card solitaire
     '3tocfzpb1', // Solitaire Puzzle 2048: playing-card solitaire
     'ysoirfjty', // Foot Chinko World Cup: pachinko board
+    'stand-modes-and-cases-3d', // opening paid cases and trading the prizes: gambling in all but name
     // Catalogue check of 16/12/2026 (tools/catalog/check-live.mjs), migration 20261217110000.
     'christmassno', // Christmas Snow Hidden Object: host down
     'hauntedhallo', // Haunted Halloween Hidden Object: host down
