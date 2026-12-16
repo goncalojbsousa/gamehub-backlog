@@ -7,6 +7,7 @@
  * the card and the link preview carry public numbers only.
  */
 
+import { EmptyNext } from '@/src/components/ui/empty-next';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -86,9 +87,7 @@ export function MyRecapView() {
             ) : null}
 
             {load.state === 'ok' ? <Week week={load.data.week} nf={nf} shortDate={shortDate} skillName={skillName} /> : null}
-            {load.state === 'none' ? (
-                <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4 text-sm text-color_text">{t('recap.weekEmpty')}</p>
-            ) : null}
+            {load.state === 'none' ? <EmptyNext text={t('recap.weekEmpty')} /> : null}
 
             {year && year.rounds > 0 ? (
                 <section aria-labelledby="recap-year" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4">

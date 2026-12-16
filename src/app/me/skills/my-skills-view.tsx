@@ -7,6 +7,7 @@
  * Guests see their own device's profile; no one else can.
  */
 
+import { EmptyNext } from '@/src/components/ui/empty-next';
 import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -78,7 +79,7 @@ export function MySkillsView() {
             ) : null}
 
             {report && !hasAny ? (
-                <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4 text-sm text-color_text">{t('skills.empty')}</p>
+                <EmptyNext text={t('skills.empty')} />
             ) : null}
 
             {report && report.weakest ? (
