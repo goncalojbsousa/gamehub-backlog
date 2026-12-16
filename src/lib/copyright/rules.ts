@@ -6,6 +6,7 @@
  *  - a written request from an enforcement agency or court: take down within 24 hours.
  * Client-safe.
  */
+import { idFromSlug } from '@/src/data/own-games';
 import { z } from 'zod';
 import { optionalUrl, paragraph, text } from '@/src/lib/studio/fields';
 import { SIGNER_KINDS } from '@/src/lib/studio/declaration';
@@ -45,7 +46,7 @@ export type ClaimInput = z.infer<typeof claimSchema>;
 export function slugFromInput(input: string): string | null {
     const path = input.match(/\/play\/([a-z0-9-]{1,64})(?:[/?#]|$)/i)?.[1];
     const slug = path ?? (/^[a-z0-9-]{1,64}$/i.test(input) ? input : null);
-    return slug ? slug.toLowerCase() : null;
+    return slug ? idFromSlug(slug.toLowerCase()) : null;
 }
 
 export const counterSchema = z

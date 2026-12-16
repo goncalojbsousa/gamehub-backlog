@@ -1,5 +1,6 @@
 'use client'
 
+import { playPath } from '@/src/data/own-games';
 import Link from 'next/link';
 import { useState } from 'react';
 import { IoGameControllerOutline } from 'react-icons/io5';
@@ -63,7 +64,7 @@ export function PlayComboCard({
     const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
 
     const image = cardImageUrl(game.image, 320);
-    const href = `/play/${game.id}`;
+    const href = playPath(game.id);
     const age = ageLabel(game);
 
     /**

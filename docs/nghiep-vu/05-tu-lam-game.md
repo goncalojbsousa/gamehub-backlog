@@ -4,9 +4,9 @@ Ngày: 16/12/2026. Chủ dự án yêu cầu làm rõ Sân chơi dùng để là
 
 | Công cụ | Cho ai | Học từ |
 |---|---|---|
-| `/playground/day-hop` Vẽ màn đẩy hộp | Người chơi | PuzzleScript (MIT): vẽ theo ô, chia sẻ bằng link |
-| `/playground/lat-the` Bộ lật thẻ của tôi | Người chơi, gia đình | Bitsy (MIT): chọn hình là có game |
-| `/playground/thu-game` Thử game trước khi gửi | Studio | Poki Inspector: khung máy, nhật ký SDK, danh sách tự kiểm tra |
+| `/playground/box-puzzle` Vẽ màn đẩy hộp | Người chơi | PuzzleScript (MIT): vẽ theo ô, chia sẻ bằng link |
+| `/playground/memory-cards` Bộ lật thẻ của tôi | Người chơi, gia đình | Bitsy (MIT): chọn hình là có game |
+| `/playground/test-game` Thử game trước khi gửi | Studio | Poki Inspector: khung máy, nhật ký SDK, danh sách tự kiểm tra |
 
 Không chép mã của các dự án trên.
 

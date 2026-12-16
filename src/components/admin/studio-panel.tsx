@@ -6,6 +6,7 @@
  * approve. Changes and rejections need a note the studio will read.
  */
 
+import { GameScan } from '@/src/components/studio/game-scan';
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
@@ -221,6 +222,11 @@ export function StudioPanel() {
                                     <a href={`/play/${r.gameSlug}`} target="_blank" rel="noopener noreferrer" className="ml-3 text-sm text-sky-700 underline dark:text-sky-300">
                                         {t('stq.inArcade')}
                                     </a>
+                                )}
+                                {open && (
+                                    <div className="mt-2">
+                                        <GameScan url={r.playUrl} title={r.title} />
+                                    </div>
                                 )}
                                 <RightsSummary row={r} />
                                 {r.reviewerNote && (

@@ -1,3 +1,4 @@
+import { playPath } from '@/src/data/own-games';
 import { gameJsonLd } from '@/src/lib/catalog/jsonld';
 import { defaultLocale } from '@/src/constants/locales';
 import { translations } from '@/src/constants/translations';
@@ -32,14 +33,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
         title,
         description: game.description.slice(0, 160),
-        alternates: { canonical: `/play/${game.id}` },
+        alternates: { canonical: playPath(game.id) },
         // A link sent in a chat shows this game, not the site.
         openGraph: {
             title: game.title,
             description: `Chơi ngay trên Game9K, không cần cài đặt. ${game.description}`.slice(0, 200),
             siteName: 'Game9K',
             type: 'website',
-            url: `/play/${game.id}`,
+            url: playPath(game.id),
             images: [{ url: image || '/url-image.webp', alt: game.title }],
         },
         twitter: { card: 'summary' }, // covers are square or 4:3

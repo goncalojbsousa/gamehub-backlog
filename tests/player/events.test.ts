@@ -62,17 +62,17 @@ test('Tết 2027 runs 23 tháng Chạp → mùng 7 (30/01–12/02/2027) with its
     assert.equal(days[0], '2027-01-30');
     assert.equal(days[7], '2027-02-06'); // mùng 1
     assert.equal(days[13], '2027-02-12');
-    assert.equal(findSeasonalEvent('tet-2027'), TET_2027);
+    assert.equal(findSeasonalEvent('lunar-new-year-2027'), TET_2027);
     assert.equal(findSeasonalEvent('nope'), null);
     const base = { gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0 };
     assert.equal(computeDataBadges({ ...base, tet2027Days: 10 }).find((b) => b.id === 'tet2027')?.tier, 1);
 });
 
 test('the home banner picks whichever event is near, never two at once', () => {
-    assert.equal(bannerEvent('2026-12-20')?.slug, 'giang-sinh-2026');
+    assert.equal(bannerEvent('2026-12-20')?.slug, 'christmas-2026');
     assert.equal(bannerEvent('2027-01-10'), null);
     assert.equal(bannerEvent('2027-01-22'), null);
-    assert.equal(bannerEvent('2027-01-23')?.slug, 'tet-2027');
-    assert.equal(bannerEvent('2027-02-12')?.slug, 'tet-2027');
+    assert.equal(bannerEvent('2027-01-23')?.slug, 'lunar-new-year-2027');
+    assert.equal(bannerEvent('2027-02-12')?.slug, 'lunar-new-year-2027');
     assert.equal(bannerEvent('2027-02-13'), null);
 });

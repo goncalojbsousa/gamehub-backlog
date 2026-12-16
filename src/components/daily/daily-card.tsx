@@ -5,6 +5,7 @@
  * 7 days. `compact` is the home-page version; the full one lives on /daily.
  */
 
+import { playPath } from '@/src/data/own-games';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -61,7 +62,7 @@ export function DailyCard({ compact = false }: { compact?: boolean }) {
         >
             <div className={compact ? 'flex gap-4 p-4' : 'grid gap-6 p-6 sm:grid-cols-[240px_1fr]'}>
                 <Link
-                    href={`/play/${game.id}`}
+                    href={playPath(game.id)}
                     onClick={onStart}
                     className={`relative block shrink-0 overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800 ${compact ? 'h-24 w-32' : 'aspect-[4/3] w-full'}`}
                     tabIndex={-1}
@@ -107,7 +108,7 @@ export function DailyCard({ compact = false }: { compact?: boolean }) {
 
                     <div className="mt-4 flex flex-wrap items-center gap-3">
                         <Link
-                            href={`/play/${game.id}`}
+                            href={playPath(game.id)}
                             onClick={onStart}
                             className="inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                         >

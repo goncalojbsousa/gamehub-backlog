@@ -264,7 +264,7 @@ export function SokobanView() {
                 </div>
             )}
 
-            {best && best.code === levelCode ? <ShareBox path={`/playground/day-hop?m=${best.code}&t=${best.moves}`} text={put(c.sharedTarget, best.moves)} /> : null}
+            {best && best.code === levelCode ? <ShareBox path={`/playground/box-puzzle?m=${best.code}&t=${best.moves}`} text={put(c.sharedTarget, best.moves)} /> : null}
 
             <section aria-labelledby="pg-samples" className="mt-8">
                 <h2 id="pg-samples" className="font-semibold text-color_text">{c.samples}</h2>

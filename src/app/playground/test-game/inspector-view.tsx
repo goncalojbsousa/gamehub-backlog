@@ -8,9 +8,11 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { gameUrl, inspect, readFrameEvent, type CheckId, type CheckState, type FrameEvent } from '@/src/lib/playground/inspector';
+import { GameScan } from '@/src/components/studio/game-scan';
+import { TESTED_KEY, gameUrl, inspect, readFrameEvent, type CheckId, type CheckState, type FrameEvent } from '@/src/lib/playground/inspector';
 import { put, usePlaygroundCopy } from '../copy';
 import { PlaygroundShell, card, input, primary } from '../shared';
+import { SdkKit } from './sdk-kit';
 
 const FRAMES = { phone: [360, 640], wide: [640, 360], tablet: [768, 1024], full: [0, 640] } as const;
 type FrameId = keyof typeof FRAMES;
@@ -20,7 +22,7 @@ const BADGE: Record<CheckState, string> = {
     wait: 'bg-color_main text-color_text_sec',
 };
 
-export function InspectorView() {
+export function InspectorView({ site }: { site: string }) {
     const c = usePlaygroundCopy();
     const [typed, setTyped] = useState('https://');
     const [game, setGame] = useState<{ url: string; run: number } | null>(null);
@@ -28,6 +30,7 @@ export function InspectorView() {
     const [frame, setFrame] = useState<FrameId>('phone');
     const [loadMs, setLoadMs] = useState<number | null>(null);
     const [events, setEvents] = useState<FrameEvent[]>([]);
+    const [portal, setPortal] = useState(false);
     const frameRef = useRef<HTMLIFrameElement>(null);
     const openedAt = useRef(0);
 
@@ -50,6 +53,12 @@ export function InspectorView() {
         openedAt.current = performance.now();
         setLoadMs(null);
         setEvents([]);
+        setPortal(false);
+        try {
+            sessionStorage.setItem(TESTED_KEY, url);
+        } catch {
+            /* storage is off: the studio types the link again */
+        }
         setGame((g) => ({ url, run: (g?.run ?? 0) + 1 }));
     };
 
@@ -109,6 +118,7 @@ export function InspectorView() {
                 </div>
 
                 <aside className="space-y-4">
+                    {game ? <GameScan url={game.url} onReport={(r) => setPortal(r.rounds === 'portal')} /> : null}
                     <section aria-labelledby="pg-auto" className={card}>
                         <h2 id="pg-auto" className="font-semibold text-color_text">{c.autoTitle}</h2>
                         <ul aria-live="polite" className="mt-3 space-y-3">
@@ -127,7 +137,7 @@ export function InspectorView() {
                             })}
                         </ul>
                         <p className="mt-4 text-xs text-color_text_sec">
-                            {c.sdkNote} <a href="/g/g9k.js" target="_blank" rel="noopener noreferrer" className="text-color_accent underline">{c.sdkFile}</a>
+                            {c.sdkNote} <a href="#report-rounds" className="text-color_accent underline">{c.sdkFile}</a>
                         </p>
                     </section>
 
@@ -163,6 +173,7 @@ export function InspectorView() {
                     </section>
                 </aside>
             </div>
+            <SdkKit portal={portal} site={site} />
         </PlaygroundShell>
     );
 }

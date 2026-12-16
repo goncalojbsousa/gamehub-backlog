@@ -383,7 +383,7 @@ Nhóm gia đình có thêm ba việc, xem [06-nhom-gia-dinh.md](06-nhom-gia-dinh
 - Rời nhóm thì biến mất khỏi bảng ngay.
 - Chủ nhóm rời thì quyền chủ chuyển cho thành viên vào sớm nhất. Nhóm hết người thì xoá.
 
-### C5 · Sự kiện Giáng Sinh 2026 `/events/giang-sinh-2026` — [mới]
+### C5 · Sự kiện Giáng Sinh 2026 `/events/christmas-2026` — [mới]
 
 Chủ dự án chốt 15/12/2026: sự kiện đầu tiên là Giáng Sinh 2026, không nhà tài trợ, không giải thưởng (thay cho Tết 2027 trong bản trước).
 

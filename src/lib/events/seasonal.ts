@@ -45,7 +45,7 @@ export interface SeasonalEvent {
 const POINTS = { pointsPerChallenge: 100, pointsPerRound: 10, roundPointsCap: 50 } as const;
 
 export const CHRISTMAS_2026: SeasonalEvent = {
-    slug: 'giang-sinh-2026',
+    slug: 'christmas-2026',
     start: '2026-12-18',
     end: '2026-12-31',
     announceDays: 7,
@@ -79,7 +79,7 @@ export const CHRISTMAS_2026: SeasonalEvent = {
  * giao thừa falls on the night of 05/02.
  */
 export const TET_2027: SeasonalEvent = {
-    slug: 'tet-2027',
+    slug: 'lunar-new-year-2027',
     start: '2027-01-30',
     end: '2027-02-12',
     announceDays: 7,

@@ -11,6 +11,9 @@ export interface FrameEvent {
 export type CheckId = 'https' | 'load' | 'start' | 'end' | 'order';
 export type CheckState = 'pass' | 'fail' | 'wait';
 
+/** sessionStorage: the last address opened on the tester, for the submit form. */
+export const TESTED_KEY = 'g9k.testedUrl';
+
 /** Same limit as the studio guide: 5 seconds. */
 export const LOAD_LIMIT_MS = 5_000;
 

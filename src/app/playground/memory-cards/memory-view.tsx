@@ -118,7 +118,7 @@ export function MemoryView() {
                 </div>
             )}
 
-            {best && best.code === code ? <ShareBox path={`/playground/lat-the?e=${best.code}&t=${best.turns}`} text={put(c.memTarget, best.turns)} /> : null}
+            {best && best.code === code ? <ShareBox path={`/playground/memory-cards?e=${best.code}&t=${best.turns}`} text={put(c.memTarget, best.turns)} /> : null}
         </PlaygroundShell>
     );
 }
