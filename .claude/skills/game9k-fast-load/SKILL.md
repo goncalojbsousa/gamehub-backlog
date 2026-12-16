@@ -63,4 +63,5 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 
 - Người chơi thật: `src/components/perf/web-vitals.tsx` gửi LCP, INP, CLS, FCP, TTFB từ 10% lượt xem thành sự kiện `web_vital` (props: `metric`, `value`, `rating`, `route`). Đích: LCP < 2,5 s, INP < 200 ms, CLS < 0,1 ở phân vị 75.
 - Máy chạy thử: bảng build ở trên, và skill `game9k-screen-check` để nhìn trang.
+- Ngân sách: sau `npx next build`, chạy `npm run perf:budget` (`tools/perf/budget.mjs`). Lệnh báo lỗi khi một trang chính vượt ngưỡng JS tải đầu (gzip). Thêm trang mới vào `BUDGETS`; chỉ nâng ngưỡng khi có lý do ghi trong commit.
 - Ghi số trước và sau vào thông điệp commit (ví dụ "315 kB → 9,4 kB").

@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+/**
+ * First-load JavaScript budget for the pages players open most.
+ *
+ *   npx next build && npm run perf:budget
+ *
+ * Reads .next/app-build-manifest.json (every chunk a route loads, layout and
+ * shared chunks included), gzips each chunk and adds them up, the same way
+ * "First Load JS" is counted in the build log, give or take a few kB. Fails
+ * when a page is over its budget, so a client import that pulls the catalogue
+ * or a heavy library into a page is caught before it ships. Raise a budget only
+ * with a reason in the commit message; see .claude/skills/game9k-fast-load.
+ */
+import { readFileSync, existsSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const next = path.join(root, '.next');
+
+/** kB gzip. Measured 2026-12-16: / 206, /play/[id] 252, /search 206. */
+const BUDGETS = {
+    '/page': 230,
+    '/play/[id]/page': 275,
+    '/search/page': 230,
+    '/events/page': 240,
+    '/daily/page': 250,
+    '/games/page': 240,
+    '/me/time/page': 240,
+};
+
+const manifestPath = path.join(next, 'app-build-manifest.json');
+if (!existsSync(manifestPath)) {
+    console.error('No build found: run `npx next build` first.');
+    process.exit(2);
+}
+const pages = JSON.parse(readFileSync(manifestPath, 'utf8')).pages;
+const sizes = new Map();
+const gz = (file) => {
+    if (!sizes.has(file)) sizes.set(file, gzipSync(readFileSync(path.join(next, file))).length / 1024);
+    return sizes.get(file);
+};
+
+let failed = 0;
+for (const [route, budget] of Object.entries(BUDGETS)) {
+    const files = pages[route];
+    if (!files) {
+        console.log(`?  ${route}: not in this build`);
+        continue;
+    }
+    const kb = files.filter((f) => f.endsWith('.js')).reduce((sum, f) => sum + gz(f), 0);
+    const over = kb > budget;
+    if (over) failed++;
+    console.log(`${over ? '✗' : '✓'}  ${route.replace(/\/page$/, '') || '/'}: ${kb.toFixed(1)} kB / ${budget} kB`);
+}
+if (failed) {
+    console.error(`\n${failed} page(s) over budget. Check the new 'use client' imports of that route; tests/player/client-bundle.test.ts lists the data that must never reach the browser.`);
+    process.exit(1);
+}
