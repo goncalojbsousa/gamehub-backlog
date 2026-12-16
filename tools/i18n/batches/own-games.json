@@ -1,0 +1,30 @@
+{
+  "play.ownNote": [
+    "Game do Game9K làm, có tính điểm và thách bạn được.",
+    "Made by Game9K: it keeps your score and you can challenge a friend.",
+    "由 Game9K 制作，会记录分数，可向好友发起挑战。",
+    "Hecho por Game9K: guarda tu puntuación y puedes retar a un amigo.",
+    "Game9K का बनाया गेम: स्कोर दर्ज होता है और दोस्त को चुनौती दे सकते हैं।",
+    "من صنع Game9K: تُحفظ نتيجتك ويمكنك تحدي صديق.",
+    "Créé par Game9K : ton score est gardé et tu peux défier un ami.",
+    "Feito pela Game9K: guarda sua pontuação e você pode desafiar um amigo.",
+    "Игра от Game9K: счёт сохраняется, можно бросить вызов другу.",
+    "Game9K 制作。スコアが記録され、友だちに挑戦できます。",
+    "Game9K가 만든 게임입니다. 점수가 기록되고 친구에게 도전할 수 있어요.",
+    "Creato da Game9K: salva il punteggio e puoi sfidare un amico."
+  ],
+  "studio.f.sdkHelp": [
+    "Gọi G9K.roundStart() khi bắt đầu lượt và G9K.roundEnd(điểm) khi hết lượt. Tải file:",
+    "Call G9K.roundStart() when a round starts and G9K.roundEnd(score) when it ends. Get the file:",
+    "回合开始时调用 G9K.roundStart()，结束时调用 G9K.roundEnd(分数)。下载文件：",
+    "Llama a G9K.roundStart() al empezar la ronda y a G9K.roundEnd(puntuación) al terminar. Archivo:",
+    "राउंड शुरू होने पर G9K.roundStart() और ख़त्म होने पर G9K.roundEnd(score) कॉल करें। फ़ाइल:",
+    "استدعِ G9K.roundStart() عند بدء الجولة وG9K.roundEnd(score) عند نهايتها. الملف:",
+    "Appelle G9K.roundStart() au début de la manche et G9K.roundEnd(score) à la fin. Fichier :",
+    "Chame G9K.roundStart() no início da rodada e G9K.roundEnd(pontuação) no fim. Arquivo:",
+    "Вызывайте G9K.roundStart() в начале раунда и G9K.roundEnd(score) в конце. Файл:",
+    "ラウンド開始時に G9K.roundStart()、終了時に G9K.roundEnd(score) を呼びます。ファイル：",
+    "라운드 시작 시 G9K.roundStart(), 종료 시 G9K.roundEnd(score)를 호출하세요. 파일:",
+    "Chiama G9K.roundStart() all'inizio del round e G9K.roundEnd(punteggio) alla fine. File:"
+  ]
+}

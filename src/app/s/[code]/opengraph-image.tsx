@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { readShare } from '@/src/lib/share/server';
-import { shareCopy, shareGame } from '@/src/lib/share/meta';
+import { requestBase, shareCopy, shareGame } from '@/src/lib/share/meta';
 import { loadFont, loadImage } from '@/src/lib/og/assets';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapImage } from '@/src/lib/recap/card';
@@ -22,7 +22,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
     const copy = await shareCopy(link);
     const score = link?.score !== null && link?.score !== undefined && link.kind !== 'GAME' ? link.score.toLocaleString('vi-VN') : null;
     const headline = link?.kind === 'CHALLENGE' ? 'Bạn vượt được không?' : score ? 'điểm' : 'Chơi ngay, không cần cài đặt';
-    const cover = game?.image ? await loadImage(cardImageUrl(game.image, 600)) : null;
+    const cover = game?.image ? await loadImage(new URL(cardImageUrl(game.image, 600), await requestBase()).toString()) : null;
     const text = `GAME9K điểm ${copy.gameTitle ?? ''} ${score ?? ''} ${headline} ${link?.nickname ?? 'Bạn của bạn'} thách bạn 0123456789.`;
     const font = await loadFont(text);
 

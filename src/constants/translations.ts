@@ -2913,6 +2913,10 @@ const vi = {
         "Tết 2027",
     "badge.tet2027.desc":
         "Hoàn thành thử thách {target} ngày trong sự kiện Tết 2027",
+    "play.ownNote":
+        "Game do Game9K làm, có tính điểm và thách bạn được.",
+    "studio.f.sdkHelp":
+        "Gọi G9K.roundStart() khi bắt đầu lượt và G9K.roundEnd(điểm) khi hết lượt. Tải file:",
 };
 
 const en: Catalogue = {
@@ -5766,6 +5770,10 @@ const en: Catalogue = {
         "Lunar New Year 2027",
     "badge.tet2027.desc":
         "Complete the challenge on {target} days during Lunar New Year 2027",
+    "play.ownNote":
+        "Made by Game9K: it keeps your score and you can challenge a friend.",
+    "studio.f.sdkHelp":
+        "Call G9K.roundStart() when a round starts and G9K.roundEnd(score) when it ends. Get the file:",
 };
 
 const zh: Catalogue = {
@@ -8619,6 +8627,10 @@ const zh: Catalogue = {
         "2027 春节",
     "badge.tet2027.desc":
         "在 2027 春节活动中完成 {target} 天的挑战",
+    "play.ownNote":
+        "由 Game9K 制作，会记录分数，可向好友发起挑战。",
+    "studio.f.sdkHelp":
+        "回合开始时调用 G9K.roundStart()，结束时调用 G9K.roundEnd(分数)。下载文件：",
 };
 
 const es: Catalogue = {
@@ -11472,6 +11484,10 @@ const es: Catalogue = {
         "Año Nuevo Lunar 2027",
     "badge.tet2027.desc":
         "Completa el reto {target} días durante Año Nuevo Lunar 2027",
+    "play.ownNote":
+        "Hecho por Game9K: guarda tu puntuación y puedes retar a un amigo.",
+    "studio.f.sdkHelp":
+        "Llama a G9K.roundStart() al empezar la ronda y a G9K.roundEnd(puntuación) al terminar. Archivo:",
 };
 
 const hi: Catalogue = {
@@ -14325,6 +14341,10 @@ const hi: Catalogue = {
         "चंद्र नव वर्ष 2027",
     "badge.tet2027.desc":
         "चंद्र नव वर्ष 2027 के दौरान {target} दिन चुनौती पूरी करें",
+    "play.ownNote":
+        "Game9K का बनाया गेम: स्कोर दर्ज होता है और दोस्त को चुनौती दे सकते हैं।",
+    "studio.f.sdkHelp":
+        "राउंड शुरू होने पर G9K.roundStart() और ख़त्म होने पर G9K.roundEnd(score) कॉल करें। फ़ाइल:",
 };
 
 const ar: Catalogue = {
@@ -17178,6 +17198,10 @@ const ar: Catalogue = {
         "رأس السنة القمرية 2027",
     "badge.tet2027.desc":
         "أكمل التحدي في {target} أيام خلال رأس السنة القمرية 2027",
+    "play.ownNote":
+        "من صنع Game9K: تُحفظ نتيجتك ويمكنك تحدي صديق.",
+    "studio.f.sdkHelp":
+        "استدعِ G9K.roundStart() عند بدء الجولة وG9K.roundEnd(score) عند نهايتها. الملف:",
 };
 
 const fr: Catalogue = {
@@ -20031,6 +20055,10 @@ const fr: Catalogue = {
         "Nouvel An lunaire 2027",
     "badge.tet2027.desc":
         "Réussissez le défi {target} jours pendant le Nouvel An lunaire 2027",
+    "play.ownNote":
+        "Créé par Game9K : ton score est gardé et tu peux défier un ami.",
+    "studio.f.sdkHelp":
+        "Appelle G9K.roundStart() au début de la manche et G9K.roundEnd(score) à la fin. Fichier :",
 };
 
 const pt: Catalogue = {
@@ -22884,6 +22912,10 @@ const pt: Catalogue = {
         "Ano Novo Lunar 2027",
     "badge.tet2027.desc":
         "Complete o desafio em {target} dias durante o Ano Novo Lunar 2027",
+    "play.ownNote":
+        "Feito pela Game9K: guarda sua pontuação e você pode desafiar um amigo.",
+    "studio.f.sdkHelp":
+        "Chame G9K.roundStart() no início da rodada e G9K.roundEnd(pontuação) no fim. Arquivo:",
 };
 
 const ru: Catalogue = {
@@ -25737,6 +25769,10 @@ const ru: Catalogue = {
         "Лунный Новый год 2027",
     "badge.tet2027.desc":
         "Выполните задание {target} дней во время события «Лунный Новый год 2027»",
+    "play.ownNote":
+        "Игра от Game9K: счёт сохраняется, можно бросить вызов другу.",
+    "studio.f.sdkHelp":
+        "Вызывайте G9K.roundStart() в начале раунда и G9K.roundEnd(score) в конце. Файл:",
 };
 
 const ja: Catalogue = {
@@ -28590,6 +28626,10 @@ const ja: Catalogue = {
         "旧正月 2027",
     "badge.tet2027.desc":
         "旧正月 2027 の期間中に{target}日間チャレンジを達成",
+    "play.ownNote":
+        "Game9K 制作。スコアが記録され、友だちに挑戦できます。",
+    "studio.f.sdkHelp":
+        "ラウンド開始時に G9K.roundStart()、終了時に G9K.roundEnd(score) を呼びます。ファイル：",
 };
 
 const ko: Catalogue = {
@@ -31443,6 +31483,10 @@ const ko: Catalogue = {
         "설날 2027",
     "badge.tet2027.desc":
         "설날 2027 기간에 {target}일 동안 도전 완료",
+    "play.ownNote":
+        "Game9K가 만든 게임입니다. 점수가 기록되고 친구에게 도전할 수 있어요.",
+    "studio.f.sdkHelp":
+        "라운드 시작 시 G9K.roundStart(), 종료 시 G9K.roundEnd(score)를 호출하세요. 파일:",
 };
 
 const it: Catalogue = {
@@ -34296,6 +34340,10 @@ const it: Catalogue = {
         "Capodanno lunare 2027",
     "badge.tet2027.desc":
         "Completa la sfida per {target} giorni durante il Capodanno lunare 2027",
+    "play.ownNote":
+        "Creato da Game9K: salva il punteggio e puoi sfidare un amico.",
+    "studio.f.sdkHelp":
+        "Chiama G9K.roundStart() all'inizio del round e G9K.roundEnd(punteggio) alla fine. File:",
 };
 
 export const translations: Record<LocaleCode, Catalogue> = {

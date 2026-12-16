@@ -131,6 +131,8 @@ export function categoryLabel(
 /** Rewrites the source thumbnails to a width that matches the card slot. */
 export function cardImageUrl(image: string, width = 260): string {
     if (!image) return '';
+    // Game9K's own covers are files on this site.
+    if (image.startsWith('/')) return image;
     try {
         const url = new URL(image);
         if (url.hostname === 'img.gamepix.com' || url.hostname === 'img.gamemonetize.com') {

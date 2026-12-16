@@ -11,6 +11,7 @@ import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
+import { isOwnGame } from '@/src/data/own-games';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -222,7 +223,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                             <span className="rounded-full bg-color_reverse_sec px-3 py-1 font-medium text-color_main">
                                 {categoryLabel(game.category, t, locale)}
                             </span>
-                            <span className="text-color_text_sec">{t('play.externalNote')}</span>
+                            <span className="text-color_text_sec">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</span>
                             <PinButton gameSlug={game.id} />
                         </div>
                     </div>

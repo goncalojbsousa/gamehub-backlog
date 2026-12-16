@@ -11,6 +11,7 @@
 
 import { playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
+import { isOwnGame, OWN_GAME_SKILLS } from '@/src/data/own-games';
 import { CATEGORY_SKILLS, SHELF_MIN, SHELF_SIZE, baseScore, type HomeShelfId, type HomeShelves, type ShelfGame } from './shared';
 
 export * from './shared';
@@ -119,9 +120,9 @@ export function catalogueShelves(ageLimit: string, now: Date = new Date()): Home
             gameSlug: g.id,
             shelf: 'SHELF',
             ageRating: g.category === 'shooter' ? '12+' : 'ALL',
-            primarySkill: CATEGORY_SKILLS[g.category]?.[0] ?? null,
-            secondarySkill: CATEGORY_SKILLS[g.category]?.[1] ?? null,
-            hasResultSdk: false,
+            primarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[0] ?? null,
+            secondarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[1] ?? null,
+            hasResultSdk: isOwnGame(g.id),
             updatedAt: new Date(0),
         }));
     const empty = { q: new Map(), rounds: new Map(), medianRoundMs: new Map() };
