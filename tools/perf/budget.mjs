@@ -30,6 +30,8 @@ const BUDGETS = {
     '/me/time/page': 240,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 240,
+    // S1: the group list shows each planet's picture, level, place and weekly goal.
+    '/friends/page': 230,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

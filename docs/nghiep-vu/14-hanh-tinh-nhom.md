@@ -67,7 +67,7 @@ Mỗi nhóm bạn (và nhóm gia đình) là một hành tinh:
 
 Ba phần thưởng, đều **không mua bán được**, không quảng cáo, không quà vật chất, không may rủi:
 
-1. **Vật trang trí** theo cấp, cố định trong code (`src/lib/friends/planet-rewards.ts`): cấp 2 Cây đa, 3 Nhà sàn, 4 Mặt trăng, 5 Đèn lồng, 6 Cầu vồng, 7 Chuông gió, 8 Đài phun nước, 9 Cây cầu, 10 Vườn hoa, rồi lặp lại theo vòng (bản đẹp hơn: "… lấp lánh"). Hiện thành hàng vật trang trí dưới hành tinh. Ảnh hành tinh 2D có sẵn chưa vẽ được vật trang trí lên mặt cầu; việc vẽ thật trong cảnh 3D để đợt B (ghi ở mục 8).
+1. **Vật trang trí** theo cấp, cố định trong code (`src/lib/friends/planet-rewards.ts`): cấp 2 Cây đa, 3 Nhà sàn, 4 Mặt trăng, 5 Đèn lồng, 6 Cầu vồng, 7 Chuông gió, 8 Đài phun nước, 9 Cây cầu, 10 Vườn hoa, rồi lặp lại theo vòng (bản đẹp hơn: "… lấp lánh"). Hiện thành hàng vật trang trí dưới hành tinh. Ảnh hành tinh 2D có sẵn chưa vẽ được vật trang trí lên mặt cầu; việc vẽ thật trong cảnh 3D để đợt B (ghi ở mục 9).
 2. **Chương truyện mới**: luồng S3 mở chương theo `planetLevel`. S1 chỉ báo "Chương mới của nhóm đã mở" và chừa chỗ gắn `<StoryEntry groupId>` (mục 8).
 3. **Huy hiệu nhóm**: "Hành tinh {tên} · Cấp {n}", hiện trên menu Nhóm bạn của mỗi thành viên; gắn lên hồ sơ cần PM nối (mục 8).
 
