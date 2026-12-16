@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { checkGame } from '@/src/lib/studio/fetch-game';
+import { blockers } from '@/src/lib/studio/scan';
 import { MAX_WAITING, submissionSchema } from '@/src/lib/studio/rules';
 import { requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
 
@@ -17,8 +19,13 @@ export async function POST(request: Request) {
     const waiting = await prisma.gameSubmission.count({ where: { studioId, status: { in: ['SUBMITTED', 'IN_QA'] } } });
     if (waiting >= MAX_WAITING) return NextResponse.json({ error: 'waiting' }, { status: 429 });
 
+    // A game that does not open, refuses frames or brings adult ads never reaches a reviewer.
+    const report = await checkGame(game.playUrl, game.title);
+    const failed = blockers(report);
+    if (failed.length) return NextResponse.json({ error: 'check', failed }, { status: 422 });
+
     const created = await prisma.gameSubmission.create({
-        data: { ...game, studioId, submittedById: user.id, declarations: { create: signature(declaration, { studioId, userId: user.id, title: game.title, playUrl: game.playUrl }) } },
+        data: { ...game, usesSdk: game.usesSdk || report.rounds === 'g9k', studioId, submittedById: user.id, declarations: { create: signature(declaration, { studioId, userId: user.id, title: game.title, playUrl: game.playUrl }) } },
         select: { id: true },
     });
     return NextResponse.json({ ok: true, id: created.id }, { status: 201 });

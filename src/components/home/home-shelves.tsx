@@ -13,14 +13,15 @@ import { useLanguage } from "@/src/context/languageContext";
 import { useOptionalPlayer } from "@/src/context/playerContext";
 import type { TranslationKey } from "@/src/constants/translations";
 import {
-  PLAYCOMBO_CATEGORIES,
   categoryLabel,
   isRemovedGame,
+  type PlayComboCategoryId,
   type PlayComboGame,
 } from "@/src/data/playcombo";
 import { fetchArcadeGames } from "@/src/lib/arcadeClient";
 import {
   CATEGORY_SKILLS,
+  SHELF_MIN,
   SHELF_SIZE,
   type HomeShelves as HomeShelvesData,
   type ShelfGame,
@@ -31,6 +32,7 @@ import {
   type SkillWeights,
 } from "@/src/lib/shelves/taste";
 import { vnDay } from "@/src/lib/player/ids";
+import type { Lobby } from "@/src/lib/shelves/lobby";
 import { GameRail } from "./game-rail";
 
 const CONTINUE_SIZE = 12;
@@ -43,9 +45,13 @@ function resolve(byId: Map<string, PlayComboGame>, list: ShelfGame[]): PlayCombo
 
 export function HomeShelves({
   data,
+  lobby,
+  categories,
   daily,
 }: {
   data: HomeShelvesData;
+  lobby: Lobby;
+  categories: PlayComboCategoryId[];
   daily?: ReactNode;
 }) {
   const { t } = useLanguage();
@@ -127,6 +133,15 @@ export function HomeShelves({
     [recent, byId],
   );
 
+  // "Because you played…": same category as the latest game, best first, nothing already played here.
+  const last = continueGames[0];
+  const because = useMemo(() => {
+    if (!last) return [];
+    const seen = new Set(recent);
+    const pool = new Map([...lobby.rows.flatMap((r) => r.games), ...data.games].map((g) => [g.id, g]));
+    return [...pool.values()].filter((g) => g.category === last.category && !seen.has(g.id)).slice(0, CONTINUE_SIZE);
+  }, [data.games, lobby.rows, last, recent]);
+
   const track = (shelf: string) => (game: PlayComboGame, position: number) =>
     void player?.record({
       kind: "track",
@@ -151,6 +166,22 @@ export function HomeShelves({
       ) : null}
       {daily ? <div className="mb-6 sm:mb-8">{daily}</div> : null}
       <div className={box}>
+        <GameRail
+          id="top10"
+          title={t("home.top10")}
+          subtitle={t("home.top10Sub")}
+          games={lobby.top}
+          onOpen={track("top10")}
+          ranked
+        />
+        {last && because.length >= SHELF_MIN ? (
+          <GameRail
+            id="because"
+            title={t("home.because", { game: last.title })}
+            games={because}
+            onOpen={track("because")}
+          />
+        ) : null}
         {shelves.map((shelf) => (
           <GameRail
             key={shelf.id}
@@ -160,6 +191,16 @@ export function HomeShelves({
             href={`/games?shelf=${shelf.id}`}
             games={shelf.games}
             onOpen={track(shelf.id)}
+          />
+        ))}
+        {lobby.rows.map((row) => (
+          <GameRail
+            key={row.category}
+            id={row.category}
+            title={categoryLabel(row.category, t)}
+            href={`/games?category=${row.category}`}
+            games={row.games}
+            onOpen={track(row.category)}
           />
         ))}
         <nav
@@ -181,13 +222,13 @@ export function HomeShelves({
             </Link>
           </div>
           <ul className="flex flex-wrap gap-2">
-            {PLAYCOMBO_CATEGORIES.filter((c) => c.id !== "cards").map((c) => (
-              <li key={c.id}>
+            {categories.map((id) => (
+              <li key={id}>
                 <Link
-                  href={`/games?category=${c.id}`}
+                  href={`/games?category=${id}`}
                   className="inline-flex min-h-11 items-center rounded-full border border-border_detail px-4 text-sm text-color_text hover:bg-color_hover"
                 >
-                  {categoryLabel(c.id, t)}
+                  {categoryLabel(id, t)}
                 </Link>
               </li>
             ))}

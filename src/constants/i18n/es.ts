@@ -1404,7 +1404,7 @@ const es: Catalogue = {
     "play.title":
         "Arcade para jugar al instante",
     "play.subtitle":
-        "{count} juegos gratis, abrir y jugar, sin instalar. Sin apuestas ni cartas.",
+        "{count} juegos gratis elegidos entre más de 20 000. Abrir y jugar, sin instalar. Sin apuestas ni cartas.",
     "play.nav":
         "Jugar",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const es: Catalogue = {
         "Matemáticas",
     "skill.CREATIVITY":
         "Creatividad",
+    "home.pick":
+        "La elección de hoy",
+    "home.top10":
+        "Top 10 de nuestra selección",
+    "home.top10Sub":
+        "Ordenados por los votos de los jugadores y la clasificación del editor.",
+    "home.because":
+        "Porque jugaste a {game}",
     "home.shelf.continue":
         "Seguir jugando",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const es: Catalogue = {
     "home.shelf.fresh":
         "Recién llegados",
     "home.shelf.freshSub":
-        "En prueba 30 días: tu juego ayuda a decidir.",
+        "Añadidos en los últimos 30 días.",
     "home.categories":
         "Por categoría",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const es: Catalogue = {
         "Inicia sesión para compartir tu año.",
     "quality.trial":
         "En prueba",
+    "quality.liked":
+        "Gustó al {p} % de los jugadores, de {n} votos en GamePix.",
+    "quality.likedBody":
+        "Elegido entre más de 20 000 juegos por los votos reales de los jugadores; después se revisaron título, descripción y portada. Con 200 sesiones en Game9K en 28 días recibe también la puntuación Q propia de Game9K.",
     "quality.badgeLabel":
         "Puntuación de calidad {q}. Por qué este juego está en la estantería",
     "quality.trialLabel":
@@ -2452,7 +2464,7 @@ const es: Catalogue = {
     "about.reason2Title":
         "Juegos seleccionados",
     "about.reason2Text":
-        "La puntuación de calidad sale de cómo juega la gente y de la velocidad de carga; tócala para ver por qué. Una persona revisa cada juego de los estudios.",
+        "Solo unos 300 juegos llegan a los estantes, de más de 20 000 de los editores. La puntuación de calidad sale de cómo juega la gente y de la velocidad de carga; tócala para ver por qué. Una persona revisa cada juego de los estudios.",
     "about.reason3Title":
         "Juega y mira cómo mejoras",
     "about.reason3Text":

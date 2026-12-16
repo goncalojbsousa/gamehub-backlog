@@ -1404,7 +1404,7 @@ const ja: Catalogue = {
     "play.title":
         "すぐ遊べるアーケード",
     "play.subtitle":
-        "無料ゲーム{count}本。開いてすぐ遊べて、インストール不要。ギャンブルやカードゲームはありません。",
+        "2万本以上から選んだ無料ゲーム{count}本。開いてすぐ遊べて、インストール不要。ギャンブルやカードゲームはありません。",
     "play.nav":
         "遊ぶ",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const ja: Catalogue = {
         "算数",
     "skill.CREATIVITY":
         "創造力",
+    "home.pick":
+        "今日のおすすめ",
+    "home.top10":
+        "セレクション トップ10",
+    "home.top10Sub":
+        "プレイヤーの評価と配信元のランキング順です。",
+    "home.because":
+        "「{game}」をプレイしたあなたへ",
     "home.shelf.continue":
         "続きから遊ぶ",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const ja: Catalogue = {
     "home.shelf.fresh":
         "新着",
     "home.shelf.freshSub":
-        "30日間のお試し中。あなたのプレイが決め手に。",
+        "この30日間に追加されたゲーム。",
     "home.categories":
         "カテゴリ別",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const ja: Catalogue = {
         "ログインすると1年のまとめをシェアできます。",
     "quality.trial":
         "お試し中",
+    "quality.liked":
+        "GamePixの{n}票のうち、{p}%が「好き」と評価。",
+    "quality.likedBody":
+        "2万本以上からプレイヤーの実際の投票で選び、タイトル・説明・カバーを確認しました。Game9Kで28日間に200セッションに達すると、Game9K独自のQスコアも付きます。",
     "quality.badgeLabel":
         "品質スコア {q}。このゲームが棚にある理由",
     "quality.trialLabel":
@@ -2452,7 +2464,7 @@ const ja: Catalogue = {
     "about.reason2Title":
         "選び抜いたゲーム",
     "about.reason2Text":
-        "品質スコアは実際の遊ばれ方と読み込み速度から計算。タップすると理由が見られます。スタジオのゲームは人が審査します。",
+        "配信元の2万本以上から、棚に並ぶのは約300本だけ。品質スコアは実際の遊ばれ方と読み込み速度から計算。タップすると理由が見られます。スタジオのゲームは人が審査します。",
     "about.reason3Title":
         "遊びながら成長が見える",
     "about.reason3Text":

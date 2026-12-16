@@ -1404,7 +1404,7 @@ const ko: Catalogue = {
     "play.title":
         "바로 플레이 아케이드",
     "play.subtitle":
-        "무료 게임 {count}개, 열면 바로 플레이, 설치 없음. 도박·카드 게임 없음.",
+        "2만여 개 중에서 고른 무료 게임 {count}개, 열면 바로 플레이, 설치 없음. 도박·카드 게임 없음.",
     "play.nav":
         "플레이",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const ko: Catalogue = {
         "수학",
     "skill.CREATIVITY":
         "창의력",
+    "home.pick":
+        "오늘의 추천 게임",
+    "home.top10":
+        "엄선 게임 톱 10",
+    "home.top10Sub":
+        "플레이어 투표와 배급사 순위를 기준으로 정렬했습니다.",
+    "home.because":
+        "{game}을(를) 플레이하셨다면",
     "home.shelf.continue":
         "이어서 플레이",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const ko: Catalogue = {
     "home.shelf.fresh":
         "새로 들어온 게임",
     "home.shelf.freshSub":
-        "30일 체험 중, 플레이가 결정에 도움돼요.",
+        "최근 30일 동안 새로 들어온 게임이에요.",
     "home.categories":
         "카테고리별",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const ko: Catalogue = {
         "로그인하면 한 해 요약을 공유할 수 있어요.",
     "quality.trial":
         "시험 중",
+    "quality.liked":
+        "GamePix 투표 {n}표 중 {p}%가 좋아했어요.",
+    "quality.likedBody":
+        "2만여 개 게임 중 실제 플레이어 투표로 고르고, 제목·설명·표지를 다시 확인했어요. Game9K에서 28일 동안 200회 열리면 Game9K만의 Q 점수도 생겨요.",
     "quality.badgeLabel":
         "품질 점수 {q}. 이 게임이 진열된 이유",
     "quality.trialLabel":
@@ -2452,7 +2464,7 @@ const ko: Catalogue = {
     "about.reason2Title":
         "엄선한 게임",
     "about.reason2Text":
-        "품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
+        "배급사의 2만여 개 게임 중 약 300개만 진열해요. 품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
     "about.reason3Title":
         "놀면서 성장이 보여요",
     "about.reason3Text":

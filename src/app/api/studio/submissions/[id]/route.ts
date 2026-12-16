@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { checkGame } from '@/src/lib/studio/fetch-game';
+import { blockers } from '@/src/lib/studio/scan';
 import { canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
 import { requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
@@ -46,6 +48,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     if (!canResubmit(row.status as SubmissionStatus, row.rejectedCount)) return NextResponse.json({ error: 'locked' }, { status: 409 });
 
     const { declaration, ...game } = parsed.data;
+    const report = await checkGame(game.playUrl, game.title);
+    const failed = blockers(report);
+    if (failed.length) return NextResponse.json({ error: 'check', failed }, { status: 422 });
 
     // Guard on the status read above, so a review landing in between wins.
     const ok = await prisma.$transaction(async (tx) => {
@@ -53,6 +58,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         where: { id, status: row.status },
         data: {
             ...game,
+            usesSdk: game.usesSdk || report.rounds === 'g9k',
             status: 'SUBMITTED',
             // E3: a new version is checked again from scratch.
             qaGates: {},

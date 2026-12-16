@@ -1406,7 +1406,7 @@ const vi = {
     "play.title":
         "Kho game chơi ngay",
     "play.subtitle":
-        "{count} game miễn phí, mở là chơi, không cần cài đặt. Không có cờ bạc hay game bài.",
+        "{count} game miễn phí chọn từ hơn 20.000 game, mở là chơi, không cần cài đặt. Không có cờ bạc hay game bài.",
     "play.nav":
         "Chơi ngay",
     "play.sourceArcade":
@@ -1799,6 +1799,14 @@ const vi = {
         "Toán",
     "skill.CREATIVITY":
         "Sáng tạo",
+    "home.pick":
+        "Game chọn hôm nay",
+    "home.top10":
+        "Top 10 trong kho tuyển chọn",
+    "home.top10Sub":
+        "Xếp theo lượt thích của người chơi và điểm xếp hạng của nhà phát hành.",
+    "home.because":
+        "Vì bạn đã chơi {game}",
     "home.shelf.continue":
         "Chơi tiếp",
     "home.shelf.quick":
@@ -1816,7 +1824,7 @@ const vi = {
     "home.shelf.fresh":
         "Mới lên kệ",
     "home.shelf.freshSub":
-        "Đang chơi thử 30 ngày, bạn chấm giúp nhé.",
+        "Mới vào kho trong 30 ngày qua.",
     "home.categories":
         "Theo thể loại",
     "home.allGames":
@@ -2189,6 +2197,10 @@ const vi = {
         "Đăng nhập để chia sẻ tổng kết năm.",
     "quality.trial":
         "Đang thử",
+    "quality.liked":
+        "{p}% người chơi thích, trong {n} lượt chấm trên GamePix.",
+    "quality.likedBody":
+        "Game được chọn từ hơn 20.000 game theo lượt chấm thật của người chơi, rồi được xem lại tên, mô tả và bìa. Khi đủ 200 lượt mở trong 28 ngày tại Game9K, game có thêm điểm Q của riêng Game9K.",
     "quality.badgeLabel":
         "Điểm chất lượng {q}. Vì sao game này lên kệ",
     "quality.trialLabel":
@@ -2454,7 +2466,7 @@ const vi = {
     "about.reason2Title":
         "Game được chọn lọc",
     "about.reason2Text":
-        "Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
+        "Chỉ khoảng 300 game được lên kệ, chọn từ hơn 20.000 game của nhà phát hành. Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
     "about.reason3Title":
         "Chơi mà thấy mình tiến bộ",
     "about.reason3Text":

@@ -1,3 +1,4 @@
+import { playPath } from '@/src/data/own-games';
 import { cardImageUrl, type PlayComboGame } from '@/src/data/playcombo';
 import type { MinAge } from '@/src/data/age-ratings';
 import { SITE_URL } from '@/src/lib/site';
@@ -10,7 +11,7 @@ export function gameJsonLd(game: PlayComboGame, age: MinAge, genre: string): str
         '@type': ['VideoGame', 'WebApplication'],
         name: game.title,
         description: game.description,
-        url: `${SITE_URL}/play/${game.id}`,
+        url: `${SITE_URL}${playPath(game.id)}`,
         ...(image ? { image: new URL(image, SITE_URL).href } : {}),
         genre,
         gamePlatform: 'Web browser',

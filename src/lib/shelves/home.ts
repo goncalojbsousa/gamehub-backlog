@@ -9,7 +9,7 @@
  * Spec: docs/nghiep-vu/02-nghiep-vu-giai-doan-1.md A1.
  */
 
-import { playComboGames } from '@/src/data/playcombo-games';
+import { isSelectedGame, openPlayComboGames, playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
 import { isOwnGame, OWN_GAME_SKILLS } from '@/src/data/own-games';
@@ -44,8 +44,8 @@ export function ageAllowed(rating: string, limit: string): boolean {
 }
 
 /**
- * Tie-break while signals are empty: the provider's order within each
- * category, interleaved across categories (1st of each, then 2nd of each…),
+ * Tie-break while signals are empty: the selection's order (best first) within
+ * each category, interleaved across categories (1st of each, then 2nd of each…),
  * so a shelf opens on a mix rather than on one category.
  */
 const CATALOGUE_RANK = (() => {
@@ -72,10 +72,19 @@ export function assembleShelves(
     whole = false
 ): HomeShelves['shelves'] {
     // E2: approved studio games (TRIAL) take part like any other game.
-    const category = new Map([...studio, ...playComboGames].map((g) => [g.id, g.category]));
+    // An admin can feature a game that is not in the selection; otherwise only the selection is shown.
+    const catalogue = [...studio, ...openPlayComboGames];
+    const category = new Map(catalogue.map((g) => [g.id, g.category]));
+    const added = new Map(catalogue.flatMap((g) => (g.added ? [[g.id, Date.parse(g.added)] as const] : [])));
+    const studioIds = new Set(studio.map((g) => g.id));
+    // A trial is a studio's new game; the old catalogue import also used that shelf name.
+    const onTrial = (r: CurationRow) => r.shelf === 'TRIAL' && studioIds.has(r.gameSlug);
+    const listed = (r: CurationRow) => r.shelf === 'FEATURED' || isSelectedGame(r.gameSlug) || studioIds.has(r.gameSlug);
     const maxRounds = Math.max(1, ...signals.rounds.values());
-    const visible = rows
-        .filter((r) => category.has(r.gameSlug) && ['FEATURED', 'SHELF', 'TRIAL'].includes(r.shelf))
+    const known = new Set(rows.map((r) => r.gameSlug));
+    // A newly selected game shows before it has a curation row of its own.
+    const visible = [...rows, ...catalogueRows().filter((r) => !known.has(r.gameSlug))]
+        .filter((r) => category.has(r.gameSlug) && listed(r) && ['FEATURED', 'SHELF', 'TRIAL'].includes(r.shelf))
         // The floor in data/age-ratings.ts counts even where the admin left "ALL".
         .map((r) => ({ ...r, ageRating: ageLabel({ id: r.gameSlug, category: category.get(r.gameSlug)! }, r.ageRating) ?? 'ALL' }))
         .filter((r) => ageAllowed(r.ageRating, ageLimit));
@@ -85,11 +94,12 @@ export function assembleShelves(
             slug: r.gameSlug,
             q: signals.q.get(r.gameSlug) ?? null,
             trend: (signals.rounds.get(r.gameSlug) ?? 0) / maxRounds,
-            fresh: r.shelf === 'TRIAL' ? Math.max(0, 1 - ageDays / FRESH_DAYS) : 0,
+            fresh: onTrial(r) ? Math.max(0, 1 - ageDays / FRESH_DAYS) : 0,
             skills: [r.primarySkill, r.secondarySkill].filter((s): s is string => Boolean(s)),
             age: r.ageRating,
-            rank: catalogueRank(r.gameSlug),
-            ...(r.shelf === 'TRIAL' ? { trial: true } : {}),
+            // What the admin features leads among games of equal score.
+            rank: r.shelf === 'FEATURED' ? -1 : catalogueRank(r.gameSlug),
+            ...(onTrial(r) ? { trial: true } : {}),
         };
     };
 
@@ -99,7 +109,7 @@ export function assembleShelves(
     });
     const brain = visible.filter((r) => r.primarySkill !== null && BRAIN_SKILLS.has(r.primarySkill));
     const friends = visible.filter((r) => r.hasResultSdk);
-    const fresh = visible.filter((r) => r.shelf === 'TRIAL' && now.getTime() - r.updatedAt.getTime() <= FRESH_DAYS * 86_400_000);
+    const fresh = visible.filter((r) => now.getTime() - (onTrial(r) ? r.updatedAt.getTime() : added.get(r.gameSlug) ?? 0) <= FRESH_DAYS * 86_400_000);
 
     // Trial games below the cut still ride along (a few at most), so the client
     // can give them the discovery slots (E2: 10–15% of a shelf).
@@ -146,7 +156,7 @@ export const catalogueLists = (ageLimit: string, now: Date = new Date()): ShelfL
 /** Attach card data for every shelf game (descriptions trimmed for the payload). */
 export function withGames(data: Omit<HomeShelves, 'games'>, studio: PlayComboGame[] = []): HomeShelves {
     const slugs = new Set(data.shelves.flatMap((s) => s.games.map((g) => g.slug)));
-    const games: PlayComboGame[] = [...studio, ...playComboGames]
+    const games: PlayComboGame[] = [...studio, ...openPlayComboGames]
         .filter((g) => slugs.has(g.id))
         .map((g) => ({ id: g.id, title: g.title, url: g.url, image: g.image, category: g.category, description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
     return { ...data, games };

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { localeFromCookie } from '@/src/lib/localeFromCookie';
 import { translations, type TranslationKey } from '@/src/constants/translations';
 import { PLAYCOMBO_CATEGORIES, categoryLabel, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
@@ -7,6 +7,7 @@ import { parseSort, sortCategory } from '@/src/lib/shelves/category';
 import { HOME_SHELF_IDS, type HomeShelfId } from '@/src/lib/shelves/shared';
 import { categorySignals, shelfLists } from '@/src/lib/shelves/server';
 import { playableGames } from '@/src/lib/catalog/studio';
+import { addedOrder } from '@/src/data/playcombo-games';
 import { PROMOTED_AGE } from '@/src/data/age-ratings';
 import { paginate } from '@/src/lib/paginate';
 import { GamesView } from './games-view';
@@ -87,13 +88,16 @@ export default async function GamesPage({
         const games = slugs.map((slug) => byId.get(slug)).filter((game): game is PlayComboGame => Boolean(game));
         // The default is the shelf's own order, so page 1 opens like the rail did.
         const hidden = new Set(signals.hidden);
-        all = sort === 'q' ? games.filter((game) => !hidden.has(game.id)) : sortCategory(games, sort, signals);
+        all = sort === 'q' ? games.filter((game) => !hidden.has(game.id)) : sortCategory(games, sort, signals, addedOrder);
     } else {
         const category = params.category ?? PLAYCOMBO_CATEGORIES[0].id;
         if (!isCategoryId(category)) notFound();
         list = `category=${category}`;
         label = categoryLabel(category, (key: TranslationKey) => t[key] ?? key);
-        all = sortCategory(playable.filter((game) => game.category === category), sort, signals);
+        const inCategory = playable.filter((game) => game.category === category);
+        // Categories the selection left empty: old links go to the whole arcade.
+        if (!inCategory.length) redirect('/play');
+        all = sortCategory(inCategory, sort, signals, addedOrder);
     }
     const { items, page, totalPages, total } = paginate(all, Number(params.page), GAMES_PER_PAGE);
 

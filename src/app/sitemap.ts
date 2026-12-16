@@ -1,3 +1,4 @@
+import { playPath } from '@/src/data/own-games';
 import type { MetadataRoute } from 'next';
 import { PLAYCOMBO_CATEGORIES, cardImageUrl } from '@/src/data/playcombo';
 import { playableGames } from '@/src/lib/catalog/studio';
@@ -7,7 +8,7 @@ import { SITE_URL } from '@/src/lib/site';
 /** Rebuilt at most once a day; games an admin hides leave at the next build of it. */
 export const revalidate = 86400;
 
-const PAGES = ['', '/play', '/daily', '/playground', '/playground/day-hop', '/playground/lat-the', '/about', '/parents', '/studio', '/roadmap'];
+const PAGES = ['', '/play', '/daily', '/playground', '/playground/box-puzzle', '/playground/memory-cards', '/about', '/parents', '/studio', '/roadmap'];
 const xml = (url: string) => url.replace(/&/g, '&amp;');
 
 /** GET /sitemap.xml — the public pages, the categories and every playable game, for search engines. */
@@ -19,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...categories.map((c) => ({ url: `${SITE_URL}/games?category=${c.id}` })),
         ...games.map((g) => {
             const image = cardImageUrl(g.image, 600);
-            return { url: `${SITE_URL}/play/${g.id}`, ...(image ? { images: [xml(new URL(image, SITE_URL).href)] } : {}) };
+            return { url: `${SITE_URL}${playPath(g.id)}`, ...(image ? { images: [xml(new URL(image, SITE_URL).href)] } : {}) };
         }),
     ];
 }

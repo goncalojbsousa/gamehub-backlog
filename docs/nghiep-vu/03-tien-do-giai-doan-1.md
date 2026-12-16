@@ -41,7 +41,7 @@ Cập nhật: 16/12/2026. Các dòng trong bảng đã gộp vào `main` (PR #76
 | Mạt chược | Gỡ hẳn 129 game mạt chược (bị xem là cờ bạc); trò trí nhớ có nhóm riêng “Trí nhớ”; tự chặn khi nhập game mới | `20261217120000_remove_mahjong_games` |
 | Tải trang | Trang dựng sẵn, phần còn lại tải song song, lỗi thì ẩn; chỉ tải ngôn ngữ đang dùng (`docs/async-first-loading.md`) | PR #94 |
 
-48 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum (đối chiếu ngày 16/12/2026). `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
+49 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum (đối chiếu ngày 16/12/2026). `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
 
 ## Quyết định đã tự đưa ra (có thể đổi)
 
@@ -67,4 +67,4 @@ Cập nhật: 16/12/2026. Các dòng trong bảng đã gộp vào `main` (PR #76
 ## Chưa làm
 
 - **C4** (phòng chơi chung): ngoài phạm vi Giai đoạn 1.
-- **Sự kiện Tết Đinh Mùi 2027:** đã làm (16/12/2026), `/events/tet-2027`, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027), 14 thử thách lên lịch bằng migration `20261216170000_tet_2027_challenges`, huy hiệu `tet2027` (10 ngày). Khung sự kiện nay là danh sách `SEASONAL_EVENTS` trong `src/lib/events/seasonal.ts`: thêm sự kiện mới = thêm một mục (ngày, màu, câu chữ, huy hiệu) và một migration lịch thử thách. Chủ dự án có thể đổi game từng ngày ở tab quản trị “Thử thách ngày” trước khi ngày đó tới.
+- **Sự kiện Tết Đinh Mùi 2027:** đã làm (16/12/2026), `/events/lunar-new-year-2027`, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027), 14 thử thách lên lịch bằng migration `20261216170000_tet_2027_challenges`, huy hiệu `tet2027` (10 ngày). Khung sự kiện nay là danh sách `SEASONAL_EVENTS` trong `src/lib/events/seasonal.ts`: thêm sự kiện mới = thêm một mục (ngày, màu, câu chữ, huy hiệu) và một migration lịch thử thách. Chủ dự án có thể đổi game từng ngày ở tab quản trị “Thử thách ngày” trước khi ngày đó tới.

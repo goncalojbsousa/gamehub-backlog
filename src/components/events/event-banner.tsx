@@ -29,15 +29,15 @@ export function EventBanner() {
     return (
         <Link
             href={`/events/${event.slug}`}
-            className={`mb-6 flex items-center justify-between gap-4 rounded-lg border px-4 py-3 text-white shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${event.theme.banner}`}
+            className={`mb-6 flex items-center justify-between gap-3 sm:gap-4 rounded-lg border px-4 py-3 text-white shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${event.theme.banner}`}
         >
             <span className="flex items-center gap-3">
                 <span className="text-2xl" aria-hidden="true">
                     {event.emoji}
                 </span>
-                <span className="font-semibold">{text}</span>
+                <span className="text-sm font-semibold sm:text-base">{text}</span>
             </span>
-            <span className="shrink-0 rounded-md bg-white/15 px-3 py-1 text-sm font-semibold">{t('event.banner.cta')}</span>
+            <span className="hidden shrink-0 rounded-md bg-white/15 px-3 py-1 text-sm font-semibold sm:inline">{t('event.banner.cta')}</span>
         </Link>
     );
 }

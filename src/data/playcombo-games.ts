@@ -1,4 +1,5 @@
 import catalog from './playcombo-games.json';
+import selection from './selection.json';
 import { ownGames } from './own-games';
 import { isRemovedGame, type PlayComboGame } from './playcombo';
 
@@ -71,20 +72,45 @@ function withUniqueIds(games: PlayComboGame[]): PlayComboGame[] {
 /** Every catalogue game, Game9K's own first, removed ones included: only for naming old history and pins. */
 export const allPlayComboGames: PlayComboGame[] = withUniqueIds([...ownGames, ...valid]);
 
-/** The playable catalogue: card and gambling games are removed. */
-export const playComboGames: PlayComboGame[] = allPlayComboGames.filter((game) => !isRemovedGame(game));
+const byId = new Map(allPlayComboGames.map((game) => [game.id, game]));
+
+/** The owner's own 3D campus: always in, though it has no publisher numbers. */
+const CAMPUS_3D = 'studio-dda3ef34-52d8-4447-b0f4-9536d464b522';
+
+/**
+ * The games Game9K puts forward: few and good rather than everything there is.
+ * Every list, search, suggestion and count uses this one: our own, then best first.
+ * Chosen by `tools/catalog/curate.mjs`; the rules are in docs/nghiep-vu/08-tuyen-chon-game.md.
+ */
+export const playComboGames: PlayComboGame[] = [...ownGames.map((game) => game.id), ...(selection as string[]), CAMPUS_3D]
+    .map((id) => byId.get(id))
+    .filter((game): game is PlayComboGame => game !== undefined && !isRemovedGame(game));
+
+/** Position in the catalogue file, where new games are appended; a studio game (not in the file) counts as newest. */
+const filePosition = new Map(allPlayComboGames.map((game, i) => [game.id, i]));
+export const addedOrder = (id: string): number => filePosition.get(id) ?? allPlayComboGames.length;
+
+const selected = new Set(playComboGames.map((game) => game.id));
+export const isSelectedGame = (id: string): boolean => selected.has(id);
+
+/**
+ * Games that open from their own link: the selection, plus the older catalogue
+ * that is no longer listed, so shared links, history and favourites keep working.
+ */
+export const openPlayComboGames: PlayComboGame[] = allPlayComboGames.filter((game) => !isRemovedGame(game));
 
 export function gamesByCategory(category: PlayComboGame['category']): PlayComboGame[] {
     return playComboGames.filter((game) => game.category === category);
 }
 
 export function getPlayComboGame(id: string): PlayComboGame | undefined {
-    return playComboGames.find((game) => game.id === id);
+    const game = byId.get(id);
+    return game && !isRemovedGame(game) ? game : undefined;
 }
 
 /** Any catalogue game, removed or not (titles in history and pins). */
 export function getAnyPlayComboGame(id: string): PlayComboGame | undefined {
-    return allPlayComboGames.find((game) => game.id === id);
+    return byId.get(id);
 }
 
 /** Case- and accent-insensitive search; the catalog is English and so is search. */

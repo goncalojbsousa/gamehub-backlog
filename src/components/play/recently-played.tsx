@@ -1,5 +1,6 @@
 'use client';
 
+import { playPath } from '@/src/data/own-games';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -65,7 +66,7 @@ export default function RecentlyPlayed() {
                     {games.map((game) => (
                         <li key={game.id} className="w-24 shrink-0 snap-start sm:w-28">
                             <Link
-                                href={`/play/${game.id}`}
+                                href={playPath(game.id)}
                                 title={game.title}
                                 className="group block rounded-lg border border-border_detail bg-color_main p-1 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
                             >

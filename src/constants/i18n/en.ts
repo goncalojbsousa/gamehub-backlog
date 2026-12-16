@@ -1404,7 +1404,7 @@ const en: Catalogue = {
     "play.title":
         "Instant-play arcade",
     "play.subtitle":
-        "{count} free games, open and play, nothing to install. No gambling or card games.",
+        "{count} free games chosen from more than 20,000. Open and play, nothing to install. No gambling or card games.",
     "play.nav":
         "Play",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const en: Catalogue = {
         "Math",
     "skill.CREATIVITY":
         "Creativity",
+    "home.pick":
+        "Today's pick",
+    "home.top10":
+        "Top 10 of our selection",
+    "home.top10Sub":
+        "Ranked by player votes and the publisher's own ranking.",
+    "home.because":
+        "Because you played {game}",
     "home.shelf.continue":
         "Continue playing",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const en: Catalogue = {
     "home.shelf.fresh":
         "New on the shelf",
     "home.shelf.freshSub":
-        "On a 30-day trial — your play helps decide.",
+        "Added in the last 30 days.",
     "home.categories":
         "By category",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const en: Catalogue = {
         "Sign in to share your year.",
     "quality.trial":
         "On trial",
+    "quality.liked":
+        "{p}% of players liked it, out of {n} votes on GamePix.",
+    "quality.likedBody":
+        "Chosen from more than 20,000 games by real player votes, then checked again by title, description and cover. After 200 sessions on Game9K in 28 days it also gets Game9K's own Q score.",
     "quality.badgeLabel":
         "Quality score {q}. Why this game is on the shelf",
     "quality.trialLabel":
@@ -2450,9 +2462,9 @@ const en: Catalogue = {
     "about.reason1Text":
         "No gambling, card games, mahjong or betting. Game9K removed them all and does not accept them from studios.",
     "about.reason2Title":
-        "Hand-picked games",
+        "Carefully chosen games",
     "about.reason2Text":
-        "The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
+        "Only about 300 games make the shelves, out of more than 20,000 from publishers. The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
     "about.reason3Title":
         "Play and see yourself improve",
     "about.reason3Text":

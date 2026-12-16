@@ -22,7 +22,7 @@ test('a shelf page holds every game of the shelf and opens like its rail', () =>
         assert.equal(new Set(whole).size, whole.length, `${shelf.id}: no repeats`);
         assert.deepEqual(whole.slice(0, SHELF_SIZE), shelf.games.slice(0, SHELF_SIZE).map((g) => g.slug), shelf.id);
     }
-    assert.ok(lists.quick!.length > 500, 'far more than the rail shows');
+    assert.ok(lists.quick!.length > SHELF_SIZE * 2, 'more than the rail shows');
 });
 
 test('the menu entry of the page being viewed', () => {
@@ -33,7 +33,7 @@ test('the menu entry of the page being viewed', () => {
     assert.equal(activeNav('/pc/popular'), '/pc');
     assert.equal(activeNav('/game/hades'), '/pc');
     assert.equal(activeNav('/gamification'), '/gamification');
-    assert.equal(activeNav('/events/giang-sinh-2026'), '/daily');
+    assert.equal(activeNav('/events/christmas-2026'), '/daily');
     assert.equal(activeNav('/friends/abc'), '/friends');
     assert.equal(activeNav('/family'), '/family');
     assert.equal(activeNav('/user/settings'), null);

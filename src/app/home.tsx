@@ -5,9 +5,12 @@ import { Footer } from "@/src/components/footer";
 import Link from "next/link";
 import { HomeShelves } from "@/src/components/home/home-shelves";
 import type { HomeShelves as HomeShelvesData } from "@/src/lib/shelves/home";
+import type { Lobby } from "@/src/lib/shelves/lobby";
+import type { PlayComboCategoryId } from "@/src/data/playcombo";
 import { useLanguage } from "@/src/context/languageContext";
 import { DailyCard } from "@/src/components/daily/daily-card";
 import { FamilyInbox } from "@/src/components/home/family-inbox";
+import { Billboard } from "@/src/components/home/billboard";
 import { EventBanner } from "@/src/components/events/event-banner";
 
 interface HomePageProps {
@@ -19,6 +22,10 @@ interface HomePageProps {
   igdbShelves: React.ReactNode;
   /** A1 need-based shelves, built on the server (cached 10 minutes). */
   shelves: HomeShelvesData;
+  /** Today's billboard game and the ten best of the selection. */
+  lobby: Lobby;
+  /** Categories with enough games to open a page for. */
+  categories: PlayComboCategoryId[];
 }
 
 /**
@@ -26,7 +33,7 @@ interface HomePageProps {
  *
  * Order is a performance statement, not just a layout choice:
  *
- *   arcade shelves (static 444-game module) -> IGDB shelves (streamed)
+ *   billboard and arcade shelves (static selection) -> IGDB shelves (streamed)
  *
  * The old text hero (intro copy, six feature cards, statistics) moved to
  * /about - the homepage is a game-first lobby, so its first paint is playable
@@ -35,7 +42,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
+export default function HomePage({ igdbShelves, shelves, lobby, categories }: HomePageProps) {
   const { t } = useLanguage();
   const mainStyle = {
     backgroundImage: `
@@ -69,9 +76,10 @@ export default function HomePage({ igdbShelves, shelves }: HomePageProps) {
               top. The card renders nothing until /api/daily answers, so the
               shelves never wait on it. */}
           <FamilyInbox />
+          {lobby.pick ? <Billboard game={lobby.pick} /> : null}
           <EventBanner />
           <div className="mb-8 sm:mb-16">
-            <HomeShelves data={shelves} daily={<DailyCard compact />} />
+            <HomeShelves data={shelves} lobby={lobby} categories={categories} daily={<DailyCard compact />} />
           </div>
 
           {/* ── Slower source, last ─────────────────────────────────────────

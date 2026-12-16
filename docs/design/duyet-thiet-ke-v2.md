@@ -39,7 +39,7 @@ Căn cứ: `reports/Game9K tính năng và lan truyền.md`.
 | C2 | Mở link thách đấu | `/c/[code] (đề xuất)` | Đề xuất · chưa code | Link thách đấu có cần người gửi đăng nhập không? | Không: khách cũng tạo được link (lưu trên máy). Đăng nhập chỉ để xem lịch sử thách đấu. Link hết hạn sau 7 ngày. |
 | C3 | Nhóm bạn · chuỗi ngày cùng bạn | `/friends (đổi từ Góc gia đình /gamification#family)` | Đã code một phần | Biến Góc gia đình thành “Nhóm bạn” dùng chung cơ chế mã mời? | Có. Mỗi người tối đa 5 nhóm, mỗi nhóm tối đa 50 người, chỉ thấy điểm và chuỗi ngày, không nhắn tin. Người dưới 18 tuổi chỉ vào nhóm bằng mã mời. |
 | C4 | Phòng chơi chung bằng link | `/room/[code] (đề xuất)` | Cần chốt phạm vi | Làm phòng chơi chung ở giai đoạn 1 không? | Chưa. Giai đoạn 1 chỉ dùng cơ chế không cần chơi cùng lúc (A4, C2, C3, B3). Hỏi luật sư: phòng ngang hàng, không qua máy chủ game, có thuộc G3 không. Chốt thiết kế ngay để sẵn sàng. |
-| C5 | Sự kiện theo mùa & giải có tài trợ | `/events/giang-sinh-2026` | Đã code (Giáng Sinh 2026) | Làm sự kiện Tết 2027 làm sự kiện đầu tiên? | Có, nếu B3 (thử thách hằng ngày) và C3 (nhóm bạn) xong trước tháng 1/2027. Tìm 1 nhà tài trợ từ nhóm ví, ngân hàng, nhà mạng (F2). Thể lệ cần luật sư xem. |
+| C5 | Sự kiện theo mùa & giải có tài trợ | `/events/christmas-2026` | Đã code (Giáng Sinh 2026) | Làm sự kiện Tết 2027 làm sự kiện đầu tiên? | Có, nếu B3 (thử thách hằng ngày) và C3 (nhóm bạn) xong trước tháng 1/2027. Tìm 1 nhà tài trợ từ nhóm ví, ngân hàng, nhà mạng (F2). Thể lệ cần luật sư xem. |
 
 ## D · Tài khoản & người dưới 18 tuổi
 

@@ -1404,7 +1404,7 @@ const fr: Catalogue = {
     "play.title":
         "Arcade à jouer immédiatement",
     "play.subtitle":
-        "{count} jeux gratuits, ouvrir et jouer, sans installation. Ni jeux d'argent ni cartes.",
+        "{count} jeux gratuits choisis parmi plus de 20 000. Ouvrir et jouer, sans installation. Ni jeux d'argent ni cartes.",
     "play.nav":
         "Jouer",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const fr: Catalogue = {
         "Maths",
     "skill.CREATIVITY":
         "Créativité",
+    "home.pick":
+        "Le jeu du jour",
+    "home.top10":
+        "Top 10 de notre sélection",
+    "home.top10Sub":
+        "Classés selon les votes des joueurs et le classement de l'éditeur.",
+    "home.because":
+        "Parce que vous avez joué à {game}",
     "home.shelf.continue":
         "Reprendre",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const fr: Catalogue = {
     "home.shelf.fresh":
         "Nouveautés",
     "home.shelf.freshSub":
-        "À l'essai 30 jours : vos parties aident à décider.",
+        "Ajoutés ces 30 derniers jours.",
     "home.categories":
         "Par catégorie",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const fr: Catalogue = {
         "Connectez-vous pour partager votre année.",
     "quality.trial":
         "En test",
+    "quality.liked":
+        "{p} % des joueurs ont aimé, sur {n} votes sur GamePix.",
+    "quality.likedBody":
+        "Choisi parmi plus de 20 000 jeux selon les vrais votes des joueurs, puis revu : titre, description et couverture. Après 200 sessions sur Game9K en 28 jours, il reçoit aussi la note Q de Game9K.",
     "quality.badgeLabel":
         "Score de qualité {q}. Pourquoi ce jeu est en rayon",
     "quality.trialLabel":
@@ -2452,7 +2464,7 @@ const fr: Catalogue = {
     "about.reason2Title":
         "Des jeux choisis",
     "about.reason2Text":
-        "La note de qualité vient de la façon dont les gens jouent et de la vitesse de chargement ; touche-la pour voir pourquoi. Une personne vérifie chaque jeu envoyé par un studio.",
+        "Environ 300 jeux seulement sont retenus, sur plus de 20 000 proposés par les éditeurs. La note de qualité vient de la façon dont les gens jouent et de la vitesse de chargement ; touche-la pour voir pourquoi. Une personne vérifie chaque jeu envoyé par un studio.",
     "about.reason3Title":
         "Joue et vois tes progrès",
     "about.reason3Text":

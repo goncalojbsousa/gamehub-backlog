@@ -17,6 +17,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { playComboGames } from '../../src/data/playcombo-games.ts';
+import { UNSAFE_ADS } from '../../src/lib/studio/scan.ts';
 
 const PARALLEL = 8;
 const TIMEOUT_MS = 20_000;
@@ -24,9 +25,6 @@ const TRIES = 3;
 
 const [out, ...only] = process.argv.slice(2);
 const games = only.length ? playComboGames.filter((g) => only.includes(g.id)) : playComboGames;
-
-/** Adult, pop-up and push-prompt ad networks, plus adult-puzzles.com frames. */
-const UNSAFE = /\b(?:pemsrv|magsrv|exosrv|realsrv|exoclick|juicyads|trafficjunky|popads|popcash|propellerads|adsterra|highperformanceformat|adult-puzzles)\.(?:com|net|org)/i;
 
 async function get(url) {
     let last = 'unknown';
@@ -75,7 +73,7 @@ async function check(game) {
     if (!page.ok) return page.why;
     const blocked = frameBlocked(page.headers);
     if (blocked) return blocked;
-    const unsafe = page.body.match(UNSAFE);
+    const unsafe = page.body.match(UNSAFE_ADS);
     if (unsafe) return `unsafe ads: ${unsafe[0]}`;
     const inner = innerUrl(page.body, game.url);
     if (!inner) return null;

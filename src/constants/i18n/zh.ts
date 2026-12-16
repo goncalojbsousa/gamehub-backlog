@@ -1404,7 +1404,7 @@ const zh: Catalogue = {
     "play.title":
         "即玩游戏厅",
     "play.subtitle":
-        "{count} 款免费游戏，打开就玩，无需安装。没有赌博和纸牌游戏。",
+        "从两万多款中选出的 {count} 款免费游戏，打开就玩，无需安装。没有赌博和纸牌游戏。",
     "play.nav":
         "即玩",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const zh: Catalogue = {
         "数学",
     "skill.CREATIVITY":
         "创造力",
+    "home.pick":
+        "今日推荐",
+    "home.top10":
+        "精选前十",
+    "home.top10Sub":
+        "按玩家投票和发行商排名排序。",
+    "home.because":
+        "因为你玩过《{game}》",
     "home.shelf.continue":
         "继续游戏",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const zh: Catalogue = {
     "home.shelf.fresh":
         "新上架",
     "home.shelf.freshSub":
-        "30 天试玩中，你的游玩帮助决定去留。",
+        "最近 30 天内新上架。",
     "home.categories":
         "按类别",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const zh: Catalogue = {
         "登录即可分享年度回顾。",
     "quality.trial":
         "试用中",
+    "quality.liked":
+        "{p}% 的玩家喜欢，来自 GamePix 上的 {n} 次投票。",
+    "quality.likedBody":
+        "按玩家真实投票从两万多款游戏中选出，再逐一核对名称、简介和封面。28 天内在 Game9K 打开满 200 次后，还会有 Game9K 自己的 Q 分。",
     "quality.badgeLabel":
         "质量分 {q}。为什么这款游戏上架",
     "quality.trialLabel":
@@ -2452,7 +2464,7 @@ const zh: Catalogue = {
     "about.reason2Title":
         "精选游戏",
     "about.reason2Text":
-        "质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
+        "从发行商的两万多款游戏中，只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
     "about.reason3Title":
         "边玩边看到进步",
     "about.reason3Text":

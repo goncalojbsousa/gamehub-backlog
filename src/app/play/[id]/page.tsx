@@ -1,3 +1,4 @@
+import { playPath } from '@/src/data/own-games';
 import { gameJsonLd } from '@/src/lib/catalog/jsonld';
 import { defaultLocale } from '@/src/constants/locales';
 import { translations } from '@/src/constants/translations';
@@ -5,7 +6,8 @@ import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cardImageUrl, categoryLabel, isRemovedGame } from '@/src/data/playcombo';
-import { findAnyGame, findGame, gameCredit, playableGames } from '@/src/lib/catalog/studio';
+import { findAnyGame, findGame, gameCredit, isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
+import { isSelectedGame } from '@/src/data/playcombo-games';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
@@ -32,14 +34,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
         title,
         description: game.description.slice(0, 160),
-        alternates: { canonical: `/play/${game.id}` },
+        alternates: { canonical: playPath(game.id) },
+        // An older game still opens from its link, but only the selection is offered to search engines.
+        ...(isStudioSlug(game.id) || isSelectedGame(game.id) ? {} : { robots: { index: false } }),
         // A link sent in a chat shows this game, not the site.
         openGraph: {
             title: game.title,
             description: `Chơi ngay trên Game9K, không cần cài đặt. ${game.description}`.slice(0, 200),
             siteName: 'Game9K',
             type: 'website',
-            url: `/play/${game.id}`,
+            url: playPath(game.id),
             images: [{ url: image || '/url-image.webp', alt: game.title }],
         },
         twitter: { card: 'summary' }, // covers are square or 4:3

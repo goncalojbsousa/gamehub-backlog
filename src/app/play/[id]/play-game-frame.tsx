@@ -1,5 +1,6 @@
 'use client'
 
+import { playPath } from '@/src/data/own-games';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -322,7 +323,7 @@ export default function PlayGameFrame({ game, suggestions, credit, age }: { game
                                                 {suggestions.map((s) => (
                                                     <li key={s.id}>
                                                         <Link
-                                                            href={`/play/${s.id}`}
+                                                            href={playPath(s.id)}
                                                             className="flex items-center gap-2 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text hover:bg-color_hover"
                                                         >
                                                             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,5 +1,6 @@
 'use client'
 
+import { playPath } from '@/src/data/own-games';
 import Link from 'next/link';
 import { useState } from 'react';
 import { IoGameControllerOutline } from 'react-icons/io5';
@@ -32,7 +33,7 @@ const STATUS_OPTIONS = [
  *
  * Two things stay deliberately different from `GameCard`:
  *  - the data is static (no IGDB lookup), so the card is cheap to render 444 of;
- *  - the cover is 4:3 like the source catalogue, not 3:4 poster art.
+ *  - the cover is wide (8:5) like the publishers' own covers, not 3:4 poster art.
  *
  * Everything the *visitor* can do is identical: set a status from the hover
  * overlay, and open the game's own page where reviews live.
@@ -63,7 +64,7 @@ export function PlayComboCard({
     const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
 
     const image = cardImageUrl(game.image, 320);
-    const href = `/play/${game.id}`;
+    const href = playPath(game.id);
     const age = ageLabel(game);
 
     /**
@@ -127,7 +128,7 @@ export function PlayComboCard({
                 )}
 
                 <Link href={href} className="block">
-                    <div className="aspect-[4/3] overflow-hidden">
+                    <div className="aspect-[8/5] overflow-hidden">
                         {image ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
@@ -136,7 +137,7 @@ export function PlayComboCard({
                                 loading="lazy"
                                 decoding="async"
                                 width={320}
-                                height={240}
+                                height={200}
                                 className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
                             />
                         ) : null}

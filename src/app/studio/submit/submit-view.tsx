@@ -18,6 +18,8 @@ import { GATES, ORIENTATIONS, STUDIO_CATEGORIES, type Gate } from '@/src/lib/stu
 import { StatusPill, StudioGate, api, card, input, primary, useStudioError } from '../studio-shared';
 import type { StudioView } from '@/src/lib/studio/server';
 import { isRestrictiveLicence, type Declaration } from '@/src/lib/studio/declaration';
+import { GameScan } from '@/src/components/studio/game-scan';
+import { TESTED_KEY } from '@/src/lib/playground/inspector';
 import { RightsFields, rightsFrom, toDeclaration } from './rights-fields';
 
 interface Draft {
@@ -58,6 +60,17 @@ function Submit() {
     const [blocked, setBlocked] = useState<'age' | 'locked' | 'missing' | null>(null);
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+
+    // The link just tried on /playground/test-game, so it is not typed twice.
+    useEffect(() => {
+        if (editId) return;
+        try {
+            const tested = sessionStorage.getItem(TESTED_KEY);
+            if (tested) setDraft((d) => (d.playUrl === EMPTY.playUrl ? { ...d, playUrl: tested } : d));
+        } catch {
+            /* storage is off */
+        }
+    }, [editId]);
 
     useEffect(() => {
         if (status !== 'authenticated') return;
@@ -159,6 +172,7 @@ function Submit() {
                     <input type="url" inputMode="url" className={`${input} mt-1`} value={draft.playUrl} onChange={(e) => set('playUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
                     <span className="mt-1 block text-xs font-normal text-color_text_sec">{t('studio.f.urlHint')}</span>
                 </label>
+                <GameScan url={draft.playUrl} title={draft.title} onReport={(r) => r.rounds === 'g9k' && set('usesSdk', true)} />
                 <label className={label}>
                     {t('studio.f.image')}
                     <input type="url" inputMode="url" className={`${input} mt-1`} value={draft.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
@@ -229,7 +243,7 @@ function Submit() {
                 </label>
                 <p className="-mt-2 text-xs text-color_text_sec">
                     {t('studio.f.sdkHelp')}{' '}
-                    <a href="/g/g9k.js" target="_blank" rel="noopener noreferrer" className="underline">g9k.js</a>
+                    <Link href="/playground/test-game#report-rounds" target="_blank" className="underline">g9k.js</Link>
                 </p>
 
                 <fieldset className="space-y-3 rounded-lg border border-border_detail p-3">

@@ -18,6 +18,7 @@ export function GameRail({
     href,
     games,
     onOpen,
+    ranked = false,
 }: {
     id: string;
     title: string;
@@ -25,9 +26,11 @@ export function GameRail({
     href?: string;
     games: PlayComboGame[];
     onOpen?: (game: PlayComboGame, position: number) => void;
+    /** Number the cards: the order of this rail means something. */
+    ranked?: boolean;
 }) {
     const { t } = useLanguage();
-    const railRef = useRef<HTMLUListElement>(null);
+    const railRef = useRef<HTMLOListElement>(null);
     // Taste re-orders the rail after mount; scroll anchoring would otherwise
     // keep an old card in view and leave the rail part-scrolled.
     useEffect(() => {
@@ -68,13 +71,16 @@ export function GameRail({
                     </button>
                 </div>
             </div>
-            <ul ref={railRef} className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4">
+            <ol ref={railRef} className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4">
                 {games.map((game, i) => (
-                    <li key={game.id} className="w-36 shrink-0 snap-start sm:w-40" onClickCapture={() => onOpen?.(game, i)}>
+                    <li key={game.id} className={`relative shrink-0 snap-start ${ranked ? 'w-44 ps-8 sm:w-56 sm:ps-12' : 'w-44 sm:w-52'}`} onClickCapture={() => onOpen?.(game, i)}>
+                        {ranked ? (
+                            <span className="absolute bottom-16 start-0 text-5xl font-black leading-none tracking-tighter text-color_text/80 sm:text-7xl">{i + 1}</span>
+                        ) : null}
                         <PlayComboCard game={game} />
                     </li>
                 ))}
-            </ul>
+            </ol>
         </section>
     );
 }

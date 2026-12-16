@@ -1,7 +1,8 @@
 /**
  * A5 · Order of a category door (`/games?category=…`).
- *  - `q` (default): Q descending; without Q, the panel score P; then the name.
- *  - `new`: newest in the catalogue first (provider order).
+ *  - `q` (default): Q descending; without Q, the panel score P; then the order
+ *    given, which is the selection's (best first).
+ *  - `new`: the games added last come first.
  *  - `popular`: rounds played this week across Game9K.
  */
 export type CategorySort = 'q' | 'new' | 'popular';
@@ -18,19 +19,25 @@ export interface CategorySignals {
     hidden: string[];
 }
 
-export function sortCategory<G extends { id: string; title: string }>(games: G[], sort: CategorySort, s: CategorySignals): G[] {
+export function sortCategory<G extends { id: string }>(
+    games: G[],
+    sort: CategorySort,
+    s: CategorySignals,
+    /** Higher for a game added later; without it the order given stands for newest first. */
+    added?: (id: string) => number
+): G[] {
     const index = new Map(games.map((g, i) => [g.id, i]));
-    const byName = (a: G, b: G) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base', numeric: true });
+    const given = (a: G, b: G) => index.get(a.id)! - index.get(b.id)!;
     const hidden = new Set(s.hidden);
     const list = games.filter((g) => !hidden.has(g.id));
-    if (sort === 'new') return list.sort((a, b) => index.get(a.id)! - index.get(b.id)!);
-    if (sort === 'popular') return list.sort((a, b) => (s.rounds[b.id] ?? 0) - (s.rounds[a.id] ?? 0) || byName(a, b));
-    // Tiers: games with Q, then with P only, then neither (by name).
+    if (sort === 'new') return list.sort((a, b) => (added ? added(b.id) - added(a.id) : 0) || given(a, b));
+    if (sort === 'popular') return list.sort((a, b) => (s.rounds[b.id] ?? 0) - (s.rounds[a.id] ?? 0) || given(a, b));
+    // Tiers: games with Q, then with P only, then neither.
     const key = (g: G): [number, number] =>
         s.q[g.id] !== undefined ? [2, s.q[g.id]] : s.panel[g.id] !== undefined ? [1, s.panel[g.id]] : [0, 0];
     return list.sort((a, b) => {
         const [ta, va] = key(a);
         const [tb, vb] = key(b);
-        return tb - ta || vb - va || byName(a, b);
+        return tb - ta || vb - va || given(a, b);
     });
 }

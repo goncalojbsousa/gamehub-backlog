@@ -1404,7 +1404,7 @@ const pt: Catalogue = {
     "play.title":
         "Arcade para jogar na hora",
     "play.subtitle":
-        "{count} jogos grátis, abrir e jogar, sem instalar. Sem apostas nem cartas.",
+        "{count} jogos grátis escolhidos entre mais de 20 mil. Abrir e jogar, sem instalar. Sem apostas nem cartas.",
     "play.nav":
         "Jogar",
     "play.sourceArcade":
@@ -1797,6 +1797,14 @@ const pt: Catalogue = {
         "Matemática",
     "skill.CREATIVITY":
         "Criatividade",
+    "home.pick":
+        "Escolha de hoje",
+    "home.top10":
+        "Top 10 da nossa seleção",
+    "home.top10Sub":
+        "Ordenados pelos votos dos jogadores e pela classificação da editora.",
+    "home.because":
+        "Porque você jogou {game}",
     "home.shelf.continue":
         "Continuar jogando",
     "home.shelf.quick":
@@ -1814,7 +1822,7 @@ const pt: Catalogue = {
     "home.shelf.fresh":
         "Novidades",
     "home.shelf.freshSub":
-        "Em teste por 30 dias: seu jogo ajuda a decidir.",
+        "Adicionados nos últimos 30 dias.",
     "home.categories":
         "Por categoria",
     "home.allGames":
@@ -2187,6 +2195,10 @@ const pt: Catalogue = {
         "Entre para compartilhar seu ano.",
     "quality.trial":
         "Em teste",
+    "quality.liked":
+        "{p}% dos jogadores gostaram, em {n} votos no GamePix.",
+    "quality.likedBody":
+        "Escolhido entre mais de 20 mil jogos pelos votos reais dos jogadores, depois conferido por título, descrição e capa. Com 200 sessões no Game9K em 28 dias, recebe também a nota Q do próprio Game9K.",
     "quality.badgeLabel":
         "Nota de qualidade {q}. Por que este jogo está na prateleira",
     "quality.trialLabel":
@@ -2452,7 +2464,7 @@ const pt: Catalogue = {
     "about.reason2Title":
         "Jogos selecionados",
     "about.reason2Text":
-        "A nota de qualidade vem de como as pessoas jogam e da velocidade de carregamento; toque para ver por quê. Uma pessoa revisa cada jogo enviado pelos estúdios.",
+        "Só cerca de 300 jogos chegam às prateleiras, entre mais de 20 mil das editoras. A nota de qualidade vem de como as pessoas jogam e da velocidade de carregamento; toque para ver por quê. Uma pessoa revisa cada jogo enviado pelos estúdios.",
     "about.reason3Title":
         "Jogue e veja sua evolução",
     "about.reason3Text":

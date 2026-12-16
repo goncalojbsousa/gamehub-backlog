@@ -52,6 +52,9 @@ const TWELVE: ReadonlySet<string> = new Set([
     'rock-monster-warrior', 'gorilla-monster-fight', 'stickman-dragon-fighting', 'stickman-bullets-ragdoll', 'stickman-cannon-shooter',
     'stickman-shooter-bros', 'shadow-stickman-fight', 'stickman-merge-battle-arena', 'archer-warrior-stickman-war', 'stickman-prison-warriors',
     'fight-stickman',
+    // Selected on 16/12/2026.
+    'knights-vs-dragons-battle-simulator', 'i6dn1ac5j', 'merge-battle-tactics', 'car-defender', 'demolition-derby-life', 'ninja-hero-cats',
+    '12-minibattles-two-players', 'boing-bang', 'magic-finger-3d',
 ]);
 
 export type MinAge = 0 | 12 | 16 | 18;
