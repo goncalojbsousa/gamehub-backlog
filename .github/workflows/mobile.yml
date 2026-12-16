@@ -1,0 +1,72 @@
+# Phone checks: builds the site, serves it, and runs tests/mobile on emulated
+# iPhones and an Android phone, in Chromium and in WebKit (the engine of every
+# browser on iPhone). Catches pages wider than the screen, fields that make
+# iPhone zoom in, buttons too small for a thumb, fullscreen that does nothing
+# on iPhone, and the chat sliding away under the keyboard.
+# No database or secret: the catalogue is built in, and the values below are
+# placeholders that only let the build start.
+name: Mobile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/none
+      AUTH_SECRET: ci-placeholder-not-a-secret
+      NEXTAUTH_URL: http://localhost:3005
+      AUTH_TRUST_HOST: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install browser
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Generate Prisma client
+        run: npx prisma generate
+      - name: Build
+        run: npx next build
+      - name: Serve
+        run: |
+          npx next start -p 3005 > serve.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:3005/ && exit 0
+            sleep 2
+          done
+          cat serve.log
+          exit 1
+      - name: Phone tests
+        run: npm run test:mobile
+        env:
+          MOBILE_ENGINES: ${{ matrix.engine }}
+          MOBILE_SHOTS: mobile-shots
+      - name: Screenshots of failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-shots-${{ matrix.engine }}
+          path: mobile-shots
+          if-no-files-found: ignore
