@@ -1,7 +1,8 @@
 'use client'
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Logo } from "@/src/components/svg/logo";
 import { MenuOpen } from "@/src/components/svg/menu/menu-open";
 import { MenuClose } from "@/src/components/svg/menu/menu-close";
@@ -9,10 +10,30 @@ import { HomeIcon } from "@/src/components/svg/navigation/home-icon";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { PlayIcon } from "@/src/components/svg/navigation/play-icon";
 import { useLanguage } from "@/src/context/languageContext";
+import { NAV_ITEMS, activeNav, type NavHref } from "@/src/lib/activeNav";
 
+/** Entries that fit beside the logo from `md` up; the rest need `2xl`. */
+const ALWAYS_SHOWN = 3;
+
+/** The entry of the page being viewed: filled with the accent colour, so it reads at a glance in both themes. */
+const ACTIVE = "bg-color_accent font-semibold text-white shadow-sm dark:text-background";
+
+const ICONS: Record<NavHref, ReactNode> = {
+    "/": <HomeIcon className="h-5 w-5 fill-current" />,
+    "/play": <PlayIcon className="h-5 w-5 fill-current" />,
+    "/daily": "★",
+    "/gamification": <span className="text-xs font-bold">XP</span>,
+    "/playground": "🕹",
+    "/pc": "🎮",
+    "/search": <SearchIcon className="h-5 w-5 fill-current" />,
+};
 
 export const NavbarLinks = () => {
     const { t } = useLanguage();
+    const active = activeNav(usePathname());
+    /** From `md` to `2xl` the current entry can be inside the menu button: the button takes the colour then. */
+    const activeInMenu = NAV_ITEMS.findIndex((item) => item.href === active) >= ALWAYS_SHOWN;
+    const iconFill = activeInMenu ? 'fill-color_icons md:fill-white md:dark:fill-background' : 'fill-color_icons';
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const menuIconRef = useRef<HTMLImageElement>(null);
@@ -57,140 +78,62 @@ export const NavbarLinks = () => {
                 <Logo className="fill-color_icons h-9 w-auto shrink-0 sm:h-10" />
             </Link>
 
+            {/* The first three always fit; the rest join them on wide screens
+                and are in the menu button everywhere else. */}
             <div className="hidden md:flex shrink-0 items-center gap-1 lg:gap-2">
-
-                <Link 
-                    href="/" 
-                    className="whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
-                >
-                    {t('nav.home')}
-                </Link>
-
-                {/* Second game source: instant-play arcade. Kept next to Home,
-                    not buried in a submenu, because it is the only place a
-                    visitor can play something without an account. */}
-                <Link
-                    href="/play"
-                    className="whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
-                >
-                    {t('play.nav')}
-                </Link>
-
-                {/* B3: today's challenge, open to guests. */}
-                <Link
-                    href="/daily"
-                    className="whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
-                >
-                    {t('nav.daily')}
-                </Link>
-
-                {/* Level, XP, streak and badges (the former Passport) - open to
-                    guests too, so the link is not gated on the session. */}
-                <Link
-                    href="/gamification"
-                    className="hidden 2xl:inline-block whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
-                >
-                    {t('nav.gamification')}
-                </Link>
-
-                {/* Playground: the Portal's curation walkthrough — reads only
-                    the bundled catalogue, so it needs no session either. */}
-                <Link
-                    href="/playground"
-                    className="hidden 2xl:inline-block whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
-                >
-                    {t('nav.playground')}
-                </Link>
-
-                {/* A7: the IGDB side (PC/console tracking, prices) lives behind
-                    this one entry; on narrower screens it is in the phone menu. */}
-                <Link
-                    href="/pc"
-                    className="hidden 2xl:inline-block whitespace-nowrap text-color_text text-base font-medium px-3 py-2 rounded-lg transition duration-200 hover:bg-color_hover hover:text-color_text hover:shadow-md select-none"
-                >
-                    {t('nav.pcConsole')}
-                </Link>
-
+                {NAV_ITEMS.filter((item) => item.href !== '/search').map((item, i) => (
+                    <Link
+                        key={item.href}
+                        href={item.href}
+                        aria-current={item.href === active ? 'page' : undefined}
+                        className={`${i < ALWAYS_SHOWN ? '' : 'hidden 2xl:inline-block '}whitespace-nowrap rounded-lg px-3 py-2 text-base transition duration-200 select-none ${
+                            item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover hover:shadow-md'
+                        }`}
+                    >
+                        {t(item.label)}
+                    </Link>
+                ))}
             </div>
 
             {/* MENU BUTTON */}
-            <div className="md:hidden flex items-center" ref={menuIconRef}>
+            <div className="flex items-center 2xl:hidden" ref={menuIconRef}>
                 <button
-                    className="text-color_text p-2 rounded-lg transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                    className={`flex h-11 w-11 items-center justify-center rounded-lg transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
+                        activeInMenu ? "hover:bg-color_hover md:bg-color_accent" : "hover:bg-color_hover"
+                    }`}
                     onClick={toggleMobileMenu}
                     aria-label={t('nav.menu')}
                     aria-expanded={isMobileMenuOpen}
                 >
                     {isMobileMenuOpen ? (
-                        <MenuOpen className="fill-color_icons w-6 h-6" />
+                        <MenuOpen className={`h-6 w-6 ${iconFill}`} />
                     ) : (
-                        <MenuClose className="fill-color_icons w-6 h-6" />
+                        <MenuClose className={`h-6 w-6 ${iconFill}`} />
                     )}
                 </button>
             </div>
 
             {/* MENU MOBILE */}
             {isMobileMenuOpen && (
-                <div className="md:hidden absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50" ref={menuRef}>
+                <div className="absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50 2xl:hidden" ref={menuRef}>
                     <div className="container mx-auto px-4 py-4">
-                        <div className="flex flex-col gap-2">
-                            <Link 
-                                href="/" 
-                                onClick={toggleMobileMenu} 
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
-                            >
-                                <HomeIcon className="mr-3 fill-color_icons w-5 h-5"/>
-                                {t('nav.home')}
-                            </Link>
-                            <Link
-                                href="/play"
-                                onClick={toggleMobileMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
-                            >
-                                <PlayIcon className="mr-3 fill-color_icons w-5 h-5" />
-                                {t('play.nav')}
-                            </Link>
-                            <Link
-                                href="/daily"
-                                onClick={toggleMobileMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
-                            >
-                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">★</span>
-                                {t('nav.daily')}
-                            </Link>
-                            <Link
-                                href="/gamification"
-                                onClick={toggleMobileMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
-                            >
-                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-xs font-bold text-color_accent">XP</span>
-                                {t('nav.gamification')}
-                            </Link>
-                            <Link
-                                href="/playground"
-                                onClick={toggleMobileMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
-                            >
-                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">🕹</span>
-                                {t('nav.playground')}
-                            </Link>
-                            <Link
-                                href="/pc"
-                                onClick={toggleMobileMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
-                            >
-                                <span className="mr-3 flex h-5 w-5 items-center justify-center text-sm">🎮</span>
-                                {t('nav.pcConsole')}
-                            </Link>
-                            <Link
-                                href="/search"
-                                onClick={toggleMobileMenu} 
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 select-none font-medium"
-                            >
-                                <SearchIcon className="mr-3 fill-color_icons w-5 h-5" />
-                                {t('nav.search')}
-                            </Link>
-
+                        <div className="flex flex-col gap-1 sm:grid sm:grid-cols-2 sm:gap-2">
+                            {NAV_ITEMS.map((item) => (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={toggleMobileMenu}
+                                    aria-current={item.href === active ? 'page' : undefined}
+                                    className={`flex min-h-12 items-center rounded-lg px-4 py-3 transition duration-200 select-none ${
+                                        item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover'
+                                    }`}
+                                >
+                                    <span aria-hidden="true" className="mr-3 flex h-5 w-5 shrink-0 items-center justify-center text-sm">
+                                        {ICONS[item.href]}
+                                    </span>
+                                    {t(item.label)}
+                                </Link>
+                            ))}
                         </div>
                     </div>
                 </div>

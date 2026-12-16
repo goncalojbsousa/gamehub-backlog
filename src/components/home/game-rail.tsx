@@ -49,7 +49,7 @@ export function GameRail({
                 <div className="min-w-0">
                     <h2 id={`rail-${id}`} className="text-lg font-bold text-color_text sm:text-xl">
                         {href ? (
-                            <Link href={href} className="underline-offset-4 hover:text-color_accent hover:underline">
+                            <Link href={href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-color_accent hover:underline">
                                 {title}
                                 <span aria-hidden="true" className="ml-1.5 text-color_accent">›</span>
                             </Link>
@@ -57,7 +57,7 @@ export function GameRail({
                             title
                         )}
                     </h2>
-                    {subtitle ? <p className="mt-0.5 text-sm text-color_text_sec">{subtitle}</p> : null}
+                    {subtitle ? <p className="text-sm text-color_text_sec">{subtitle}</p> : null}
                 </div>
                 <div className="hidden shrink-0 items-center gap-2 sm:flex">
                     <button type="button" onClick={() => scrollBy(-1)} aria-label={t('play.scrollPrev')} className={arrow}>

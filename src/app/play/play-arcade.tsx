@@ -102,20 +102,17 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
     const { t } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
     const [query, setQuery] = useState('');
-    const [expanded, setExpanded] = useState<PlayComboCategoryId | null>(null);
 
     const counts = new Map(Object.entries(initial.counts));
     const playComboCount = initial.total;
     const isSearching = query.trim().length > 0;
     const filtered = isSearching || active !== 'all';
     const results = useArcadeList(query, active, filtered);
-    const expandedList = useArcadeList('', expanded ?? 'all', !filtered && expanded !== null);
     const label = (id: PlayComboCategoryId) => categoryLabel(id, t);
 
     /** Selecting a category keeps whatever is already in the search box. */
     const selectCategory = (id: PlayComboCategoryId | 'all') => {
         setActive(id);
-        setExpanded(null);
     };
 
     return (
@@ -279,30 +276,30 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                         const first = initial.rows[category.id] ?? [];
                         const count = counts.get(category.id) ?? 0;
                         if (!first.length) return null;
-                        const isExpanded = expanded === category.id;
-                        const shown = isExpanded && expandedList.games.length ? expandedList.games : first;
                         return (
                             <section key={category.id} className="mb-12" aria-labelledby={`cat-${category.id}`}>
                                 <div className="mb-4 flex items-baseline justify-between gap-3">
                                     <h2 id={`cat-${category.id}`} className="text-xl font-semibold text-color_text">
-                                        {label(category.id)}
+                                        <Link
+                                            href={`/games?category=${category.id}`}
+                                            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-color_accent hover:underline"
+                                        >
+                                            {label(category.id)}
+                                            <span aria-hidden="true" className="ml-1.5 text-color_accent">›</span>
+                                        </Link>
                                     </h2>
                                     <span className="text-sm text-color_text_sec">
                                         {t('play.gameCount', { count })}
                                     </span>
                                 </div>
-                                <Grid games={shown} />
-                                {isExpanded ? <MoreButton list={expandedList} label={t('play.showMore')} /> : null}
+                                <Grid games={first} />
                                 {count > ROW_SIZE && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setExpanded(isExpanded ? null : category.id)}
-                                        className="mt-4 rounded-lg border border-border_detail px-4 py-2 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
+                                    <Link
+                                        href={`/games?category=${category.id}`}
+                                        className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-border_detail px-4 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
                                     >
-                                        {isExpanded
-                                            ? t('play.showLess')
-                                            : t('play.browseAll', { count })}
-                                    </button>
+                                        {t('play.browseAll', { count })}
+                                    </Link>
                                 )}
                             </section>
                         );

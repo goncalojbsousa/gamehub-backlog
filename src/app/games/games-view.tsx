@@ -3,32 +3,36 @@
 import Link from 'next/link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
+import { Pager } from '@/src/components/pager';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import { useLanguage } from '@/src/context/languageContext';
-import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
+import type { PlayComboGame } from '@/src/data/playcombo';
 import { CATEGORY_SORTS, type CategorySort } from '@/src/lib/shelves/category';
 import type { TranslationKey } from '@/src/constants/translations';
 
 const SORT_LABEL: Record<CategorySort, TranslationKey> = { q: 'games.sortQ', new: 'games.sortNew', popular: 'games.sortPopular' };
 
 /**
- * Category listing view — full grid of one arcade category plus numbered
- * pagination, modelled on the `giochi-playcombo` reference (dense grid,
+ * Listing view — every game of one arcade category or of one home shelf, plus
+ * numbered pagination, modelled on the `giochi-playcombo` reference (dense grid,
  * ◄ 1 2 ► at the bottom) and tuned for phones first: 2 columns, then
  * 3/4/5/6 as the viewport grows, every pager target ≥44px.
  */
 export function GamesView({
-    categoryId,
+    list,
     sort = 'q',
     label,
+    subtitle,
     games,
     page,
     totalPages,
     total,
 }: {
-    categoryId: PlayComboCategoryId;
+    /** What is listed: the query that names it, e.g. `category=puzzle` or `shelf=quick`. */
+    list: string;
     sort?: CategorySort;
     label: string;
+    subtitle?: string;
     games: PlayComboGame[];
     page: number;
     totalPages: number;
@@ -37,7 +41,7 @@ export function GamesView({
     const { t } = useLanguage();
 
     const href = (n: number, by: CategorySort) =>
-        `/games?category=${categoryId}${by !== 'q' ? `&sort=${by}` : ''}${n > 1 ? `&page=${n}` : ''}`;
+        `/games?${list}${by !== 'q' ? `&sort=${by}` : ''}${n > 1 ? `&page=${n}` : ''}`;
     const pageHref = (n: number) => href(n, sort);
 
     return (
@@ -55,7 +59,7 @@ export function GamesView({
                     </span>
                 </nav>
 
-                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h1 className="text-xl font-bold text-color_text sm:text-2xl lg:text-3xl">
                         {label}
                         <span className="ml-2 text-sm font-normal text-color_text_sec sm:text-base">
@@ -67,14 +71,16 @@ export function GamesView({
                     </p>
                 </div>
 
+                {subtitle ? <p className="mt-1 text-sm text-color_text_sec">{subtitle}</p> : null}
+
                 {/* A5: sort choices; the default is Q (then P, then the name). */}
-                <nav aria-label={t('games.sortBy')} className="mb-4 flex flex-wrap gap-2">
+                <nav aria-label={t('games.sortBy')} className="-mx-4 my-4 flex gap-2 overflow-x-auto px-4 scrollbar-hide sm:mx-0 sm:flex-wrap sm:px-0">
                     {CATEGORY_SORTS.map((by) => (
                         <Link
                             key={by}
                             href={href(1, by)}
                             aria-current={by === sort ? 'page' : undefined}
-                            className={`rounded-full border px-3 py-1.5 text-sm ${by === sort ? 'border-color_text bg-color_reverse text-color_main' : 'border-border_detail text-color_text hover:bg-color_hover'}`}
+                            className={`flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm ${by === sort ? 'border-color_accent bg-color_accent font-semibold text-white dark:text-background' : 'border-border_detail text-color_text hover:bg-color_hover'}`}
                         >
                             {t(SORT_LABEL[by])}
                         </Link>
@@ -92,69 +98,12 @@ export function GamesView({
                     ))}
                 </ul>
 
-                {totalPages > 1 && (
-                    <nav
-                        aria-label={t('play.browseAll', { count: total })}
-                        className="mt-8 flex items-center justify-center gap-1.5 sm:gap-2"
-                    >
-                        <PageArrow href={page > 1 ? pageHref(page - 1) : undefined} direction="prev" label={t('pagination.prev')} />
-
-                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                            <Link
-                                key={n}
-                                href={pageHref(n)}
-                                aria-current={n === page ? 'page' : undefined}
-                                aria-label={t('pagination.page', { n })}
-                                className={`flex h-11 min-w-[44px] items-center justify-center rounded-lg px-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
-                                    n === page
-                                        ? 'bg-color_reverse_sec text-color_main'
-                                        : 'border border-border_detail bg-color_sec text-color_text hover:bg-color_hover'
-                                }`}
-                            >
-                                {n}
-                            </Link>
-                        ))}
-
-                        <PageArrow
-                            href={page < totalPages ? pageHref(page + 1) : undefined}
-                            direction="next"
-                            label={t('pagination.next')}
-                        />
-                    </nav>
-                )}
+                <Pager page={page} totalPages={totalPages} href={pageHref} label={t('play.browseAll', { count: total })} />
             </div>
 
             <div className="mt-16">
                 <Footer />
             </div>
         </main>
-    );
-}
-
-/** Prev/next pager button — a Link when there is a target, a disabled twin when not. */
-function PageArrow({
-    href,
-    direction,
-    label,
-}: {
-    href?: string;
-    direction: 'prev' | 'next';
-    label: string;
-}) {
-    const glyph = direction === 'prev' ? '‹' : '›';
-    const className =
-        'flex h-11 w-11 items-center justify-center rounded-lg border border-border_detail bg-color_sec text-lg text-color_text transition hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
-
-    if (!href) {
-        return (
-            <span aria-hidden="true" className={`${className} opacity-40`}>
-                {glyph}
-            </span>
-        );
-    }
-    return (
-        <Link href={href} aria-label={label} className={className}>
-            <span aria-hidden="true">{glyph}</span>
-        </Link>
     );
 }

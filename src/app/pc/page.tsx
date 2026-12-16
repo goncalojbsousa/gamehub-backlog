@@ -7,7 +7,8 @@ import { GameSectionSkeleton } from '@/src/components/skeleton';
 import { defaultLocale } from '@/src/constants/locales';
 import { translations } from '@/src/constants/translations';
 import { playNowGames } from '@/src/lib/shelves/server';
-import { igdbList } from '@/src/services/igdbServices/lists';
+import { IGDB_LIST_TYPES, igdbList } from '@/src/services/igdbServices/lists';
+import { PC_LIST_TITLES } from './lists';
 import { PcView } from './pc-view';
 
 /**
@@ -22,15 +23,9 @@ export const revalidate = 600;
 const t = translations[defaultLocale];
 export const metadata = { title: `${t['pc.title']} | Game9K`, description: t['pc.lead'] };
 
-const SHELVES = [
-    { type: 'popular', titleKey: 'pc.popular' },
-    { type: 'recent', titleKey: 'home.recentlyReleased' },
-    { type: 'upcoming', titleKey: 'home.awaited' },
-] as const;
-
 /** Games to play when none of the lists could be loaded. */
 async function NothingFromIgdb() {
-    const lists = await Promise.all(SHELVES.map(({ type }) => igdbList(type)));
+    const lists = await Promise.all(IGDB_LIST_TYPES.map((type) => igdbList(type)));
     if (lists.some((games) => games.length > 0)) return null;
     return <PlayNow games={await playNowGames()} />;
 }
@@ -40,9 +35,9 @@ export default function PcPage() {
         <main className="relative min-h-screen bg-background pt-20 sm:pt-36 lg:pt-24">
             <Navbar />
             <PcView>
-                {SHELVES.map(({ type, titleKey }) => (
+                {IGDB_LIST_TYPES.map((type) => (
                     <Suspense key={type} fallback={<GameSectionSkeleton cardCount={6} />}>
-                        <IgdbShelf type={type} titleKey={titleKey} />
+                        <IgdbShelf type={type} titleKey={PC_LIST_TITLES[type]} />
                     </Suspense>
                 ))}
                 <Suspense fallback={null}>

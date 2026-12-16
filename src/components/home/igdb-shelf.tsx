@@ -12,7 +12,7 @@ export default async function IgdbShelf({ type, titleKey }: { type: IgdbListType
     if (games.length === 0) return null;
     return (
         <div className="mb-10 sm:mb-16">
-            <GameSection titleKey={titleKey} games={games} coverImageUrl={games[0]?.screenshots?.[0]?.url ?? ''} />
+            <GameSection titleKey={titleKey} href={`/pc/${type}`} games={games} coverImageUrl={games[0]?.screenshots?.[0]?.url ?? ''} />
         </div>
     );
 }

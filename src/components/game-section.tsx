@@ -4,6 +4,7 @@
 // hook, so it must own the directive now that its parent (the IGDB shelves)
 // runs on the server and streams it in.
 import React from 'react';
+import Link from 'next/link';
 import { GameCard } from '@/src/components/game-card';
 import { GameCardSkeleton } from '@/src/components/skeleton';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
@@ -18,13 +19,15 @@ interface GameSectionProps {
    * also means the heading re-renders correctly on a language switch.
    */
   titleKey: TranslationKey;
+  /** Page with the whole list; the heading links to it. */
+  href?: string;
   games: Game[];
   coverImageUrl: string;
   className?: string;
   isLoading?: boolean;
 }
 
-const GameSection: React.FC<GameSectionProps> = ({ titleKey, games, coverImageUrl, className, isLoading = false }) => {
+const GameSection: React.FC<GameSectionProps> = ({ titleKey, href, games, coverImageUrl, className, isLoading = false }) => {
   const { t } = useLanguage();
   // Get game IDs for status tracking
   const gameIds = games.map(game => game.id);
@@ -52,7 +55,14 @@ const GameSection: React.FC<GameSectionProps> = ({ titleKey, games, coverImageUr
           {/* Content */}
           <div className="relative z-10">
             <h2 className="text-2xl font-bold text-color_text sm:text-3xl lg:text-4xl">
-              {t(titleKey)}
+              {href ? (
+                <Link href={href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-color_accent hover:underline">
+                  {t(titleKey)}
+                  <span aria-hidden="true" className="ml-2 text-color_accent">›</span>
+                </Link>
+              ) : (
+                t(titleKey)
+              )}
             </h2>
           </div>
         </div>

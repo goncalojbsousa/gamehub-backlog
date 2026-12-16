@@ -5,7 +5,7 @@ import { studioGames } from '@/src/lib/catalog/studio';
 import { prisma } from '@/src/lib/prisma';
 import type { PlayComboGame } from '@/src/data/playcombo';
 import { vnDay } from '@/src/lib/player/ids';
-import { assembleShelves, catalogueShelves, withGames, type HomeShelves } from './home';
+import { assembleShelves, catalogueLists, catalogueShelves, toLists, withGames, type HomeShelves, type ShelfLists } from './home';
 
 export const SHELVES_TTL_S = 600;
 
@@ -41,6 +41,15 @@ async function build(ageLimit: string): Promise<HomeShelves> {
 /** Home shelves for an age limit, cached for 10 minutes across requests. */
 // The key outlives deployments in the data cache: bump it when the shelf logic or the removed games change.
 export const homeShelves = cachedRead('homeShelves', build, catalogueShelves, ['home-shelves-v5'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
+
+async function buildLists(ageLimit: string): Promise<ShelfLists> {
+    const [s, studio] = await Promise.all([readSignals(), studioGames()]);
+    if (s.rows.length === 0) return catalogueLists(ageLimit);
+    return toLists(assembleShelves(s.rows, s, new Date(), ageLimit, studio, true));
+}
+
+/** Every game of each home shelf (slugs only), for `/games?shelf=…`. Same cache life as the rails. */
+export const shelfLists = cachedRead('shelfLists', buildLists, (ageLimit: string) => catalogueLists(ageLimit), ['shelf-lists-v1'], { revalidate: SHELVES_TTL_S, tags: [CURATION_TAG, CATALOG_TAG] });
 
 /** A5 · Signals for the category doors (Q, P, rounds this week, hidden), cached 10 minutes. */
 export const categorySignals = cachedRead(
