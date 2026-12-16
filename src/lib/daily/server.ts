@@ -9,6 +9,7 @@
  * Spec: docs/nghiep-vu/02-nghiep-vu-giai-doan-1.md B3.
  */
 
+import { minAge } from '@/src/data/age-ratings';
 import { prisma } from '@/src/lib/prisma';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
@@ -71,7 +72,10 @@ export async function pickChallengeGame(day: string): Promise<{ gameSlug: string
     // Only games that open today: a built-in game taken out of the catalogue
     // or a studio game taken down can still have a curation row.
     const games = await gameLookup();
-    const fresh = pool.filter((g) => !used.has(g.gameSlug) && games.get(g.gameSlug));
+    const fresh = pool.filter((g) => {
+        const game = games.get(g.gameSlug);
+        return game && !used.has(g.gameSlug) && minAge(game) === 0; // everyone gets the same challenge
+    });
     if (fresh.length === 0) return null;
 
     // Latest quality score per game, when the nightly job has produced any.

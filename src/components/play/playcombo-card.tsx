@@ -11,6 +11,7 @@ import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
 import { targetKey } from '@/src/lib/gameTarget';
 import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { ageLabel } from '@/src/data/age-ratings';
 import { QualityBadge } from '@/src/components/play/quality-badge';
 
 /**
@@ -63,6 +64,7 @@ export function PlayComboCard({
 
     const image = cardImageUrl(game.image, 320);
     const href = `/play/${game.id}`;
+    const age = ageLabel(game);
 
     /**
      * Clicking the active status clears it, matching the IGDB card: one control
@@ -141,9 +143,13 @@ export function PlayComboCard({
                     </div>
                 </Link>
 
+                {age && (
+                    <span className="absolute bottom-2 right-2 rounded-md bg-black/75 px-1.5 py-0.5 text-xs font-bold text-white">{age}</span>
+                )}
+
                 {/* An already-tracked arcade game says so without needing hover */}
                 {currentStatus ? (
-                    <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-color_reverse_sec px-2 py-0.5 text-[11px] font-semibold text-color_main shadow">
+                    <span className="absolute bottom-2 left-2 max-w-[calc(100%-3.5rem)] truncate rounded-full bg-color_reverse_sec px-2 py-0.5 text-[11px] font-semibold text-color_main shadow">
                         {gameStatusLabel(currentStatus, t)}
                     </span>
                 ) : null}

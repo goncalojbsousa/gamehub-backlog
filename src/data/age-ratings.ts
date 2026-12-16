@@ -58,6 +58,15 @@ export type MinAge = 0 | 12 | 16 | 18;
 
 const RATING_AGE: Record<string, MinAge> = { ALL: 0, '12+': 12, '16+': 16, '18+': 18 };
 
+/** What Game9K puts forward by itself (home, suggestions) stays at or under this age: children share the page. */
+export const PROMOTED_AGE = '12+';
+
+/** The label on a card, or null for a game for everyone. */
+export const ageLabel = (game: Pick<PlayComboGame, 'id' | 'category'>, rating?: string | null): string | null => {
+    const age = minAge(game, rating);
+    return age ? `${age}+` : null;
+};
+
 /** The age a game asks for: the higher of the floor here and the admin's rating. */
 export function minAge(game: Pick<PlayComboGame, 'id' | 'category'>, rating?: string | null): MinAge {
     const floor = SIXTEEN.has(game.id) ? 16 : game.category === 'shooter' || TWELVE.has(game.id) ? 12 : 0;

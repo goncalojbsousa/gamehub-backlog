@@ -19,8 +19,8 @@ interface LogoProps extends SVGProps<SVGSVGElement> {
  * Arial Black being installed.
  *
  * Colour works in two layers on purpose:
- *  - "GAME" is `fill-current`, so call sites keep driving it with `fill-…` and it
- *    stays legible in both themes.
+ *  - "GAME" inherits the `fill-…` class of the call site, so it stays legible in
+ *    both themes. (`fill-current` took the page's text colour, black on dark pages.)
  *  - "9K" takes `--logo-accent`, which is defined per theme in globals.css. A
  *    single hardcoded value cannot clear WCAG AA on both the zinc-50 page and the
  *    stone-900 one, and the whole point of the two-tone mark is that "9K" reads
@@ -78,7 +78,7 @@ export function Logo({ className, variant = 'lockup', ...props }: LogoProps) {
             {gradient}
             <rect x="0" y="14.50" width="35" height="35" rx="9" fill={`url(#${gradientId})`} />
             <path d="M12.25 25.91L22.75 32.00L12.25 38.09Z" fill="#ffffff" />
-            <g className="fill-current">
+            <g>
                 <path transform="translate(49.000 43.331) scale(0.015179 -0.015179)" d="M1530 111Q1386 41 1231.0 6.0Q1076 -29 911 -29Q538 -29 320.0 179.5Q102 388 102 745Q102 1106 324.0 1313.0Q546 1520 932 1520Q1081 1520 1217.5 1492.0Q1354 1464 1475 1409V1100Q1350 1171 1226.5 1206.0Q1103 1241 979 1241Q749 1241 624.5 1112.5Q500 984 500 745Q500 508 620.0 379.0Q740 250 961 250Q1021 250 1072.5 257.5Q1124 265 1165 281V571H930V829H1530Z" />
                 <path transform="translate(74.515 43.331) scale(0.015179 -0.015179)" d="M1094 272H492L397 0H10L563 1493H1022L1575 0H1188ZM588 549H997L793 1143Z" />
                 <path transform="translate(98.573 43.331) scale(0.015179 -0.015179)" d="M188 1493H678L1018 694L1360 1493H1849V0H1485V1092L1141 287H897L553 1092V0H188Z" />
