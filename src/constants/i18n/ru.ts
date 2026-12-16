@@ -3045,6 +3045,8 @@ const ru: Catalogue = {
         "QR-код ссылки",
     "share.qrMaking":
         "Создаём код…",
+    "play.exitFullscreen":
+        "Выйти из полноэкранного режима",
 };
 
 export default ru;

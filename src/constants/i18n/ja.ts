@@ -3045,6 +3045,8 @@ const ja: Catalogue = {
         "共有リンクのQRコード",
     "share.qrMaking":
         "コードを作成中…",
+    "play.exitFullscreen":
+        "全画面を終了",
 };
 
 export default ja;

@@ -165,7 +165,7 @@ export function PlayComboCard({
             </div>
 
             <div className="p-3">
-                <Link href={href}>
+                <Link href={href} className="block py-1">
                     <h3 className="line-clamp-2 text-sm font-semibold text-color_text transition-colors group-hover:text-color_reverse_sec">
                         {game.title}
                     </h3>

@@ -3045,6 +3045,8 @@ const hi: Catalogue = {
         "शेयर लिंक का QR कोड",
     "share.qrMaking":
         "कोड बन रहा है…",
+    "play.exitFullscreen":
+        "फ़ुल स्क्रीन से बाहर निकलें",
 };
 
 export default hi;

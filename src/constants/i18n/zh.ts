@@ -3045,6 +3045,8 @@ const zh: Catalogue = {
         "分享链接二维码",
     "share.qrMaking":
         "正在生成…",
+    "play.exitFullscreen":
+        "退出全屏",
 };
 
 export default zh;

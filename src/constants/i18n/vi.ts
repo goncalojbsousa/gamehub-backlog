@@ -3047,6 +3047,8 @@ const vi = {
         "Mã QR mở link chia sẻ",
     "share.qrMaking":
         "Đang tạo mã…",
+    "play.exitFullscreen":
+        "Thoát toàn màn hình",
 };
 
 export type TranslationKey = keyof typeof vi;

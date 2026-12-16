@@ -3045,6 +3045,8 @@ const ar: Catalogue = {
         "رمز QR لرابط المشاركة",
     "share.qrMaking":
         "جارٍ إنشاء الرمز…",
+    "play.exitFullscreen":
+        "الخروج من ملء الشاشة",
 };
 
 export default ar;

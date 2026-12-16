@@ -3045,6 +3045,8 @@ const es: Catalogue = {
         "Código QR del enlace",
     "share.qrMaking":
         "Creando el código…",
+    "play.exitFullscreen":
+        "Salir de pantalla completa",
 };
 
 export default es;

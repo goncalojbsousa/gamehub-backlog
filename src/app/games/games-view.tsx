@@ -52,7 +52,7 @@ export function GamesView({
 
             <div className="container mx-auto px-4 py-6 lg:px-8">
                 <nav aria-label="breadcrumb" className="mb-3 text-sm text-color_text_sec">
-                    <Link href="/" className="hover:underline">
+                    <Link href="/" className="inline-flex min-h-6 items-center hover:underline">
                         {t('nav.home')}
                     </Link>
                     <span aria-hidden="true"> › </span>

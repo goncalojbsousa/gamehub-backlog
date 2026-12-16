@@ -4,7 +4,7 @@ import { ChatLauncher } from '@/src/components/chat/chat-launcher';
 import { WebVitals } from '@/src/components/perf/web-vitals';
 import OfflineReady from '@/src/components/perf/offline-ready';
 import { GamepadReady } from '@/src/components/perf/gamepad-ready';
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
@@ -24,6 +24,17 @@ import { OG_LOCALES } from "@/src/constants/ogLocales";
 import { SITE_URL } from "@/src/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
+
+/**
+ * Phones: with `resizes-content`, Android Chrome shrinks the page when the
+ * soft keyboard opens, so fixed sheets (Chíp's chat) stay above it instead of
+ * being scrolled off the top. iPhone ignores it; there useVisibleBox does the job.
+ */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-content",
+};
 
 /**
  * Metadata in the default language: reading the visitor's language here would

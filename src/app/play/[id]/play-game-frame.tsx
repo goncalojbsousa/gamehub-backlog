@@ -30,6 +30,7 @@ import { controlsFor, type Control } from '@/src/lib/catalog/controls';
 import { useInstall } from '@/src/lib/perf/install';
 import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
 import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
+import { useScrollLock } from '@/src/lib/mobile/use-visible-box';
 
 // Below the game, or opened on demand: loaded after the page is up, so the
 // reviews (date-fns, DOMPurify) and the share sheet never delay the game.
@@ -92,24 +93,60 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const mountedAt = useRef<number>(Date.now());
     const frameRef = useRef<HTMLIFrameElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
-    /** Theater: the game alone on the screen, Esc or the button to come back. */
+    /**
+     * Theater: the game alone on the screen, Esc or the button to come back.
+     * Real fullscreen where the browser has it for a page element (Android,
+     * desktop, iPad as `webkit…`). iPhone Safari has none, and some in-app
+     * browsers refuse it: there the stage covers the screen instead (`theater`).
+     */
+    const [theater, setTheater] = useState(false);
+    const [nativeFull, setNativeFull] = useState(false);
+    useScrollLock(theater);
     const fullscreen = () => {
-        const el = stageRef.current;
+        const el = stageRef.current as (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void }) | null;
         if (!el) return;
         renewAwake();
-        if (document.fullscreenElement) void document.exitFullscreen();
-        else if (el.requestFullscreen) void el.requestFullscreen().then(lockCurrentOrientation).catch(() => undefined);
-        else frameRef.current?.scrollIntoView({ block: 'start' }); // iPhone Safari: no element fullscreen
+        const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
+        if (theater) {
+            setTheater(false);
+            return;
+        }
+        if (document.fullscreenElement || doc.webkitFullscreenElement) {
+            if (document.exitFullscreen) void document.exitFullscreen().catch(() => undefined);
+            else doc.webkitExitFullscreen?.();
+            return;
+        }
         session.track('fullscreen', { gameSlug: game.id });
+        const request = el.requestFullscreen?.bind(el) ?? el.webkitRequestFullscreen?.bind(el);
+        if (!request) return setTheater(true);
+        try {
+            const done = request();
+            if (done && typeof done.then === 'function') done.then(lockCurrentOrientation).catch(() => setTheater(true));
+        } catch {
+            setTheater(true);
+        }
     };
     // Leaving fullscreen by Esc or the system back gesture also frees rotation.
     useEffect(() => {
         const onChange = () => {
-            if (!document.fullscreenElement) unlockOrientation();
+            const doc = document as Document & { webkitFullscreenElement?: Element | null };
+            const full = Boolean(document.fullscreenElement || doc.webkitFullscreenElement);
+            setNativeFull(full);
+            if (!full) unlockOrientation();
         };
         document.addEventListener('fullscreenchange', onChange);
-        return () => document.removeEventListener('fullscreenchange', onChange);
+        document.addEventListener('webkitfullscreenchange', onChange);
+        return () => {
+            document.removeEventListener('fullscreenchange', onChange);
+            document.removeEventListener('webkitfullscreenchange', onChange);
+        };
     }, []);
+    useEffect(() => {
+        if (!theater) return;
+        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setTheater(false);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [theater]);
     // F: fullscreen, N: the suggested next game. Only while our page has focus:
     // once the player clicks into the game, keys go to the game, never to us.
     const keysRef = useRef({ fullscreen, next: more[0]?.id ?? null });
@@ -364,7 +401,26 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     {/* Player + reviews */}
                     <div className="space-y-8 lg:col-span-3">
                         <div>
-                        <div ref={stageRef} className="relative overflow-hidden rounded-xl border border-border_detail bg-color_sec [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen_iframe]:h-screen">
+                        <div
+                            ref={stageRef}
+                            data-testid="game-stage"
+                            data-theater={theater ? 'on' : undefined}
+                            className={`overflow-hidden [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen_iframe]:h-screen ${
+                                theater ? 'fixed inset-0 z-[100] flex h-[100dvh] flex-col bg-black' : 'relative rounded-xl border border-border_detail bg-color_sec'
+                            }`}
+                        >
+                            {theater || nativeFull ? (
+                                <button
+                                    type="button"
+                                    data-testid="fullscreen-exit"
+                                    onClick={fullscreen}
+                                    aria-label={t('play.exitFullscreen')}
+                                    className="absolute left-2 top-2 z-20 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-black/60 px-3 text-lg font-semibold text-white backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                                    style={{ marginTop: 'env(safe-area-inset-top)', marginLeft: 'env(safe-area-inset-left)' }}
+                                >
+                                    <span aria-hidden>✕</span>
+                                </button>
+                            ) : null}
                             {state === 'loading' && !stopped && (
                                 <div role="status" className="p-6 text-center text-sm text-color_text_sec">
                                     <p>{t(late ? 'play.lateText' : 'play.loading')}</p>
@@ -414,7 +470,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     allowFullScreen
                                     referrerPolicy="no-referrer-when-downgrade"
                                     sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
-                                    className="h-[70vh] min-h-[420px] w-full border-0"
+                                    className={theater ? 'min-h-0 w-full flex-1 border-0' : 'h-[70vh] min-h-[420px] w-full border-0'}
                                     style={{ filter: colorVisionFilter(colorVision) }}
                                 />
                             )}
@@ -424,6 +480,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                             <button
                                 type="button"
+                                data-testid="fullscreen"
                                 onClick={fullscreen}
                                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-color_reverse_sec px-4 text-sm font-semibold text-color_main transition hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                             >

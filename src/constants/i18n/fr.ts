@@ -3045,6 +3045,8 @@ const fr: Catalogue = {
         "Code QR du lien de partage",
     "share.qrMaking":
         "Création du code…",
+    "play.exitFullscreen":
+        "Quitter le plein écran",
 };
 
 export default fr;

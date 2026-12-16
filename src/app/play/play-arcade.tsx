@@ -307,7 +307,7 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     <p className="text-sm text-color_text_sec">{t('play.sourceIgdb')}</p>
                     <Link
                         href="/"
-                        className="mt-2 inline-block text-sm font-medium text-color_accent underline underline-offset-4"
+                        className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-color_accent underline underline-offset-4"
                     >
                         {t('play.backToCatalog')}
                     </Link>

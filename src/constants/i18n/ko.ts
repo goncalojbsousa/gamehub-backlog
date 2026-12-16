@@ -3045,6 +3045,8 @@ const ko: Catalogue = {
         "공유 링크 QR 코드",
     "share.qrMaking":
         "코드 만드는 중…",
+    "play.exitFullscreen":
+        "전체 화면 종료",
 };
 
 export default ko;

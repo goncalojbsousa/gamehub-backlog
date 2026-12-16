@@ -65,6 +65,7 @@ export function ChatLauncher() {
             <button
                     ref={buttonRef}
                     type="button"
+                    data-testid="chat-open"
                     onClick={show}
                     aria-haspopup="dialog"
                     aria-expanded={open}
