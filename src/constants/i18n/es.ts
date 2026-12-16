@@ -2603,8 +2603,6 @@ const es: Catalogue = {
         "El portal de estudios es para mayores de 18 años. Indica primero tu año de nacimiento.",
     "studio.setBirthYear":
         "Indicar año de nacimiento",
-    "studio.termsPending":
-        "Los términos para estudios esperan revisión legal. Mientras tanto, el portal solo se abre con código de invitación y Game9K aún no reparte ingresos.",
     "studio.roleOwner":
         "Propietario",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const es: Catalogue = {
         "Abrir un estudio",
     "studio.openAnother":
         "Abrir otro estudio",
-    "studio.openLead":
-        "Escribe el código de invitación de 8 caracteres que te envió Game9K. Cada código sirve una vez y caduca a los 30 días. Puedes pertenecer a 3 estudios como máximo.",
-    "studio.code":
-        "Código de invitación",
     "studio.name":
         "Nombre del estudio",
     "studio.email":
@@ -2679,6 +2673,8 @@ const es: Catalogue = {
         "Requiere cambios",
     "studio.status.REJECTED":
         "Rechazado",
+    "studio.status.WITHDRAWN":
+        "Retirado",
     "studio.gatesTitle":
         "Los 4 compromisos del estudio",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const es: Catalogue = {
         "Aprobar",
     "footer.forStudios":
         "Para estudios de juegos",
+    "footer.copyright":
+        "Reclamaciones de derechos de autor",
     "studio.f.image":
         "Enlace de la portada",
     "studio.f.imageHint":

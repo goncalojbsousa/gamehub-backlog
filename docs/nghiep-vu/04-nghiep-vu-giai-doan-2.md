@@ -16,12 +16,13 @@ Ký hiệu: **[mới]** là code mới; **[sửa]** là sửa code có sẵn.
 
 | Việc | Ai làm | Chặn phần nào |
 |---|---|---|
-| Luật sư duyệt **Điều khoản studio** (chia doanh thu, độc quyền, gỡ game, thanh toán) | Chủ dự án | Mở E1 cho studio ngoài; E4 |
-| Luật sư duyệt **Điều khoản và Quyền riêng tư** người chơi (F3) | Chủ dự án | Mở E1 cho studio ngoài |
+| ~~Luật sư duyệt **Điều khoản studio**~~ | Chủ dự án chốt 16/12/2026: không chờ luật sư, làm theo quy trình của các cổng game quốc tế | (đã mở E1) |
+| Số điện thoại đầu mối bản quyền (`COPYRIGHT_CONTACT_PHONE`) và báo đầu mối cho Cục Bản quyền tác giả (NĐ 17/2023, Điều 111) | Chủ dự án | Thủ tục khiếu nại bản quyền |
+| Giấy chứng nhận và xác nhận thông báo phát hành game G2/G3/G4 (NĐ 147/2024, Điều 37, 48, 52) | Chủ dự án | Vận hành cổng game ở Việt Nam |
 | Chọn cách trả tiền cho studio (chuyển khoản ngân hàng Việt Nam, kỳ tháng) | Chủ dự án | E4, chia doanh thu |
 | Có nguồn doanh thu (quảng cáo có thưởng hoặc Plus) | Chủ dự án | Báo cáo doanh thu trong E2 |
 
-Trước khi các việc trên xong, cổng studio vẫn được code và chạy, nhưng **chỉ mở bằng mã mời** do quản trị tạo, và trang nộp game ghi rõ “Điều khoản studio đang chờ luật sư duyệt”.
+Cổng studio mở cho mọi người từ 18 tuổi, không cần mã mời: game nào cũng qua kiểm tra trước khi người chơi thấy. Mã mời vẫn dùng được. Game9K chưa chia doanh thu; điều khoản ghi rõ việc này.
 
 ### 0.1 Vai trò mới
 
@@ -36,11 +37,44 @@ Thành viên studio phải là người chơi đã đăng nhập và **đủ 18 
 
 ## E1 · Cổng studio: nộp game `/studio` — [mới]
 
-### Mở studio bằng mã mời
+### Mở studio
 
-1. Quản trị tạo mã mời trong tab “Studio” của `/admin`, kèm ghi chú (tên studio dự kiến). Mã 8 ký tự, hết hạn sau 30 ngày, dùng một lần. Server chỉ lưu SHA-256 của mã.
-2. Studio đăng nhập, mở `/studio`, nhập mã, tên studio và email liên hệ. Hệ thống tạo `Studio` và gắn người nhập làm `OWNER`.
-3. Mỗi người thuộc tối đa 3 studio.
+1. Người từ 18 tuổi đăng nhập, mở `/studio`, nhập tên studio và email liên hệ. Hệ thống tạo `Studio` và gắn người nhập làm `OWNER`.
+2. Mã mời là tuỳ chọn: quản trị tạo trong tab “Studio” của `/admin`, 8 ký tự, hết hạn sau 30 ngày, dùng một lần. Server chỉ lưu SHA-256 của mã.
+3. Mỗi người thuộc tối đa 3 studio. Mỗi studio có tối đa 5 game đang chờ kiểm tra.
+
+### Điều khoản và bản khai quyền
+
+Mỗi lần gửi hoặc gửi lại, studio ký điều khoản (`/studio/terms`, phiên bản `STUDIO_TERMS_VERSION`) và một bản khai. Mỗi chữ ký là một dòng riêng trong `SubmissionDeclaration`, không sửa. Đổi nội dung điều khoản thì phải đổi phiên bản.
+
+| Mục khai | Ràng buộc | Cổng khác cũng yêu cầu |
+|---|---|---|
+| Căn cứ: tự làm, được cho phép, mã nguồn mở | Được cho phép: cần link văn bản. Mã nguồn mở: cần tên giấy phép và link mã nguồn; không nhận NC, ND | Poki, itch.io, F-Droid, Flathub |
+| Hình, âm thanh, phông, thư viện của người khác | Bắt buộc, ghi “Không có” nếu không dùng | Poki, CrazyGames, F-Droid |
+| Dùng AI | Không, một phần, phần lớn; có dùng thì ghi công cụ | Poki, Flathub |
+| Thu thập dữ liệu người chơi | Có thì cần link chính sách quyền riêng tư | Poki, CrazyGames |
+| Tên pháp lý, quốc gia, người ký; không vướng độc quyền; đồng ý điều khoản | Bắt buộc | Poki, CrazyGames, itch.io |
+
+Game mã nguồn mở hiện tên giấy phép và link mã nguồn ở trang chơi. Văn bản cho phép chỉ quản trị thấy. Lượt nộp chưa có bản khai thì không duyệt được.
+
+Điều khoản chính: không độc quyền, studio giữ bản quyền, rút game bất cứ lúc nào (Poki mặc định độc quyền web 5 năm; CrazyGames và itch.io không độc quyền).
+
+### Rút game
+
+Chủ studio bấm “Rút game”: lượt nộp sang `WITHDRAWN`, game đang chạy ngừng hiện ngay. Muốn đưa lên lại thì gửi từ đầu.
+
+### Khiếu nại bản quyền (NĐ 17/2023, Điều 111–114)
+
+Trang `/copyright`, không cần tài khoản, nhận khiếu nại với mọi game. Hàng chờ ở đầu tab “Studio” của `/admin`, việc gấp nhất lên đầu.
+
+```
+RECEIVED → HIDDEN (trong 72 giờ) → REMOVED (10 ngày làm việc không có phản đối)
+                                 → RESTORED (có phản đối; trong 72 giờ)
+         → REJECTED (hồ sơ không đủ)
+Văn bản của toà án, cơ quan: → REMOVED ở mọi bước (trong 24 giờ)
+```
+
+Studio thấy khiếu nại và gửi một phản đối có chữ ký ở `/studio`; không thấy email, điện thoại, địa chỉ, số giấy tờ của bên khiếu nại. Hệ thống chưa tự gửi email: quản trị bấm “Soạn email” để báo hai bên.
 
 ### Nộp game
 
@@ -118,7 +152,7 @@ Cần thêm: kho game đọc từ database ngoài file JSON có sẵn, để gam
 
 ## Thứ tự làm
 
-1. E1 cổng studio theo lời mời (không phụ thuộc luật sư, vì chưa mở công khai).
+1. E1 cổng studio.
 2. Kho game đọc từ database, rồi E2 thử nghiệm mềm và bảng số liệu.
 3. E3 cổng trong tab “Duyệt game”.
 4. Thông báo đẩy.
@@ -135,4 +169,5 @@ Cần thêm: kho game đọc từ database ngoài file JSON có sẵn, để gam
 | E3 cổng QA | **Xong** (16/12/2026) | Migration `20261216150000_qa_gates` (cột `qaGates`, ràng buộc APPROVED cần cả 4 `pass`) đã áp lên Supabase. Hồi quy trọng số Q theo D30 làm sau 3 tháng có dữ liệu. |
 | Thông báo đẩy | Xong (chờ khóa VAPID) | Bảng PushSubscription, `/api/push`, cron `/api/cron/daily-push` 12:00 UTC (19:00 giờ VN), công tắc ở `/daily`, mặc định tắt. Không gửi cho trẻ vị thành niên từ 22:00 đến 06:00. Chủ dự án cần đặt `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` trên Vercel. |
 | Game studio ở mọi nơi | Xong | Thử thách ngày (chỉ chọn game đang mở được), trang chia sẻ và ảnh xem trước, lịch sự kiện, bảng bạn bè, ghim kỷ lục, gợi ý kỹ năng, tổng kết tuần/năm, giờ chơi, `/search`, `/games` đều nhận game studio. Game studio đã gỡ vẫn hiện đúng tên trong lịch sử. |
+| Điều khoản studio, khai quyền, rút game, khiếu nại bản quyền | Code xong, chờ áp migration | Migration `20261217130000_studio_legal` (bảng `SubmissionDeclaration`, `CopyrightClaim`; trạng thái `WITHDRAWN`; giấy phép và link mã nguồn của game) chờ chủ dự án duyệt. |
 | E4, F1 | Chưa làm | Chờ mục 0. |

@@ -2603,8 +2603,6 @@ const ru: Catalogue = {
         "Портал студий доступен с 18 лет. Сначала укажите год рождения.",
     "studio.setBirthYear":
         "Указать год рождения",
-    "studio.termsPending":
-        "Условия для студий ждут проверки юристом. До этого портал открывается только по коду-приглашению, и Game9K пока не делится доходом.",
     "studio.roleOwner":
         "Владелец",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const ru: Catalogue = {
         "Открыть студию",
     "studio.openAnother":
         "Открыть ещё одну студию",
-    "studio.openLead":
-        "Введите 8-значный код-приглашение от Game9K. Код действует один раз и истекает через 30 дней. Можно состоять максимум в 3 студиях.",
-    "studio.code":
-        "Код-приглашение",
     "studio.name":
         "Название студии",
     "studio.email":
@@ -2679,6 +2673,8 @@ const ru: Catalogue = {
         "Нужны правки",
     "studio.status.REJECTED":
         "Отклонено",
+    "studio.status.WITHDRAWN":
+        "Отозвана",
     "studio.gatesTitle":
         "4 обязательства студии",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const ru: Catalogue = {
         "Одобрить",
     "footer.forStudios":
         "Для игровых студий",
+    "footer.copyright":
+        "Жалобы на нарушение авторских прав",
     "studio.f.image":
         "Ссылка на обложку",
     "studio.f.imageHint":

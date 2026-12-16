@@ -33,6 +33,8 @@ const Privacy = () => {
                     <li>Your username (if you choose to create one)</li>
                     <li>Details of your use of Game9K including, but not limited to: information about your game collection and your preferences</li>
                     <li>Reviews, ratings, and comments you submit about games</li>
+                    <li>Copyright claims you send: your name, address, email, phone, ID number (if given) and evidence. Whoever supplied the game receives only your name, work, basis and evidence</li>
+                    <li>Studio rights declarations: legal name, country, signer and time of signing, seen only by the Game9K team</li>
                     <li>Any other information which you supply us with</li>
                 </ul>
 

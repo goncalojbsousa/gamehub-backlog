@@ -2603,8 +2603,6 @@ const ko: Catalogue = {
         "스튜디오 포털은 18세 이상만 이용할 수 있습니다. 먼저 출생 연도를 입력하세요.",
     "studio.setBirthYear":
         "출생 연도 입력",
-    "studio.termsPending":
-        "스튜디오 약관은 법률 검토를 기다리고 있습니다. 그때까지 포털은 초대 코드로만 열리며, Game9K는 아직 수익을 나누지 않습니다.",
     "studio.roleOwner":
         "소유자",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const ko: Catalogue = {
         "스튜디오 열기",
     "studio.openAnother":
         "스튜디오 하나 더 열기",
-    "studio.openLead":
-        "Game9K가 보낸 8자리 초대 코드를 입력하세요. 코드는 한 번만 쓸 수 있고 30일 후 만료됩니다. 최대 3개 스튜디오에 속할 수 있습니다.",
-    "studio.code":
-        "초대 코드",
     "studio.name":
         "스튜디오 이름",
     "studio.email":
@@ -2679,6 +2673,8 @@ const ko: Catalogue = {
         "수정 필요",
     "studio.status.REJECTED":
         "거절됨",
+    "studio.status.WITHDRAWN":
+        "철회됨",
     "studio.gatesTitle":
         "스튜디오의 4가지 약속",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const ko: Catalogue = {
         "승인",
     "footer.forStudios":
         "게임 스튜디오용",
+    "footer.copyright":
+        "저작권 신고",
     "studio.f.image":
         "커버 이미지 링크",
     "studio.f.imageHint":

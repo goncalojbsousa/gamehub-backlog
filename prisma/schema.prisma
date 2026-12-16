@@ -72,6 +72,9 @@ model User {
   studioInvites       StudioInvite[]       @relation("StudioInviteCreator")
   submissions         GameSubmission[]     @relation("GameSubmissionSubmitter")
   reviewedSubmissions GameSubmission[]     @relation("GameSubmissionReviewer")
+  declarations        SubmissionDeclaration[]
+  counteredClaims     CopyrightClaim[]     @relation("ClaimCounter")
+  handledClaims       CopyrightClaim[]     @relation("ClaimHandler")
 }
 
 // Account model - OAuth provider connections
@@ -757,6 +760,7 @@ model Studio {
   invites     StudioInvite[]
   submissions GameSubmission[]
   games       CatalogGame[]
+  declarations SubmissionDeclaration[]
 }
 
 model StudioMember {
@@ -803,7 +807,7 @@ model GameSubmission {
   orientation   String    @default("BOTH") @db.VarChar(10) // PORTRAIT | LANDSCAPE | BOTH
   usesSdk       Boolean   @default(false)
   gates         Json      @default("{}")
-  status        String    @default("SUBMITTED") @db.VarChar(10) // SUBMITTED | IN_QA | APPROVED | CHANGES | REJECTED
+  status        String    @default("SUBMITTED") @db.VarChar(10) // SUBMITTED | IN_QA | APPROVED | CHANGES | REJECTED | WITHDRAWN
   reviewerNote  String?   @db.VarChar(1000)
   reviewedById  String?   @db.Uuid
   resubmitCount Int       @default(0) @db.SmallInt
@@ -819,6 +823,7 @@ model GameSubmission {
   submittedBy User?        @relation("GameSubmissionSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
   reviewedBy  User?        @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
   catalogGame CatalogGame?
+  declarations SubmissionDeclaration[]
 
   @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")
   @@index([status, submittedAt], name: "idx_game_submission_queue")
@@ -841,6 +846,8 @@ model CatalogGame {
   active         Boolean  @default(true)
   trialStartedAt DateTime @default(now()) @db.Timestamptz
   trialEndsAt    DateTime @db.Timestamptz
+  licence        String?  @db.VarChar(40) // open-source games: shown with the source link
+  sourceUrl      String?  @db.VarChar(500)
   createdAt      DateTime @default(now()) @db.Timestamptz
   updatedAt      DateTime @default(now()) @db.Timestamptz
 
@@ -848,6 +855,68 @@ model CatalogGame {
   studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
 
   @@index([studioId], name: "idx_catalog_game_studio")
+}
+
+// One row per signature, never updated: what a studio declared about its rights, under which terms.
+model SubmissionDeclaration {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId String?  @db.Uuid
+  studioId     String?  @db.Uuid
+  userId       String?  @db.Uuid
+  gameTitle    String   @db.VarChar(80)
+  playUrl      String   @db.VarChar(500)
+  termsVersion String   @db.VarChar(10)
+  signerName   String   @db.VarChar(120)
+  declaration  Json
+  createdAt    DateTime @default(now()) @db.Timestamptz
+
+  submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
+  user       User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([submissionId, createdAt(sort: Desc)], name: "idx_declaration_submission")
+  @@index([studioId, createdAt(sort: Desc)], name: "idx_declaration_studio")
+  @@index([userId], name: "idx_declaration_user")
+}
+
+// A rights holder's claim on any game (Decree 17/2023, Art. 111 and 114).
+model CopyrightClaim {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug      String    @db.VarChar(64)
+  gameTitle     String    @db.VarChar(200)
+  claimantKind  String    @db.VarChar(10) // INDIVIDUAL | COMPANY
+  claimantName  String    @db.VarChar(120)
+  claimantId    String?   @db.VarChar(40) // ID, passport or business number; admins only
+  address       String    @db.VarChar(200)
+  email         String    @db.VarChar(255)
+  phone         String    @db.VarChar(30)
+  work          String    @db.VarChar(500)
+  ownership     String    @db.VarChar(1000)
+  infringement  String    @db.VarChar(2000)
+  evidenceUrl   String?   @db.VarChar(500)
+  signerName    String    @db.VarChar(120)
+  status        String    @default("RECEIVED") @db.VarChar(10) // RECEIVED | HIDDEN | RESTORED | REMOVED | REJECTED
+  receivedAt    DateTime  @default(now()) @db.Timestamptz
+  hiddenAt      DateTime? @db.Timestamptz
+  previousShelf String?   @db.VarChar(10) // GameCuration.shelf to go back to
+  counterText   String?   @db.VarChar(2000)
+  counterUrl    String?   @db.VarChar(500)
+  counterSigner String?   @db.VarChar(120)
+  counterById   String?   @db.Uuid
+  counterAt     DateTime? @db.Timestamptz
+  resolvedAt    DateTime? @db.Timestamptz
+  note          String?   @db.VarChar(1000)
+  handledById   String?   @db.Uuid
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  counterBy User? @relation("ClaimCounter", fields: [counterById], references: [id], onDelete: SetNull)
+  handledBy User? @relation("ClaimHandler", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([status, receivedAt], name: "idx_claim_queue")
+  @@index([gameSlug], name: "idx_claim_game")
+  @@index([email, receivedAt], name: "idx_claim_email")
+  @@index([counterById], name: "idx_claim_counter_by")
+  @@index([handledById], name: "idx_claim_handled_by")
 }
 
 // Opt-in daily-challenge reminders (spec 04 "Thông báo đẩy"). Web Push keys only, no other data.

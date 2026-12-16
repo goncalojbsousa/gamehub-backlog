@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isRemovedGame } from '@/src/data/playcombo';
-import { findAnyGame, findGame, playableGames } from '@/src/lib/catalog/studio';
+import { findAnyGame, findGame, gameCredit, playableGames } from '@/src/lib/catalog/studio';
 import { hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
@@ -51,7 +51,7 @@ export default async function PlayGamePage({ params }: PageProps) {
     const suggestions = pickLighter(pool, await loadSpeed(), hashIndex(game.id, Math.max(pool.length, 1)), 3)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));
 
-    return <PlayGameFrame game={game} suggestions={suggestions} />;
+    return <PlayGameFrame game={game} suggestions={suggestions} credit={await gameCredit(id)} />;
 }
 
 /** Stable pick per game, so every page does not suggest the same three. */

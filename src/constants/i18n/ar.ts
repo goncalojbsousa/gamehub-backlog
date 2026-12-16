@@ -2603,8 +2603,6 @@ const ar: Catalogue = {
         "بوابة الاستوديوهات لمن هم في سن 18 عامًا فأكثر. يُرجى إدخال سنة ميلادك أولًا.",
     "studio.setBirthYear":
         "أدخل سنة الميلاد",
-    "studio.termsPending":
-        "شروط الاستوديوهات بانتظار المراجعة القانونية. حتى ذلك الحين تُفتح البوابة برمز دعوة فقط، ولا يتقاسم Game9K الإيرادات بعد.",
     "studio.roleOwner":
         "المالك",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const ar: Catalogue = {
         "افتح استوديو",
     "studio.openAnother":
         "افتح استوديو آخر",
-    "studio.openLead":
-        "أدخل رمز الدعوة المكوّن من 8 أحرف الذي أرسله لك Game9K. يعمل كل رمز مرة واحدة وينتهي بعد 30 يومًا. يمكنك الانتماء إلى 3 استوديوهات كحد أقصى.",
-    "studio.code":
-        "رمز الدعوة",
     "studio.name":
         "اسم الاستوديو",
     "studio.email":
@@ -2679,6 +2673,8 @@ const ar: Catalogue = {
         "يلزم تعديل",
     "studio.status.REJECTED":
         "مرفوض",
+    "studio.status.WITHDRAWN":
+        "تم السحب",
     "studio.gatesTitle":
         "التزامات الاستوديو الأربعة",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const ar: Catalogue = {
         "وافق",
     "footer.forStudios":
         "لاستوديوهات الألعاب",
+    "footer.copyright":
+        "شكاوى حقوق النشر",
     "studio.f.image":
         "رابط صورة الغلاف",
     "studio.f.imageHint":

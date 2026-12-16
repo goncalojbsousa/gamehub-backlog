@@ -12,6 +12,7 @@ import { PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
 import { isOwnGame } from '@/src/data/own-games';
+import type { GameCredit } from '@/src/lib/catalog/studio';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -50,7 +51,7 @@ export interface GameSuggestion {
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
-export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGame; suggestions: GameSuggestion[] }) {
+export default function PlayGameFrame({ game, suggestions, credit }: { game: PlayComboGame; suggestions: GameSuggestion[]; credit?: GameCredit | null }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -274,7 +275,15 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                             </div>
                             <div>
                                 <h3 className="mb-2 font-medium text-color_text">{t('play.sourceLabel')}</h3>
-                                <p className="text-sm text-color_text_sec">{t('play.sourceArcade')}</p>
+                                <p className="text-sm text-color_text_sec">{credit?.studio ?? t('play.sourceArcade')}</p>
+                                {credit?.licence && credit.sourceUrl ? (
+                                    <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-flex min-h-11 items-center text-sm text-color_accent underline underline-offset-4">
+                                        {credit.licence}
+                                    </a>
+                                ) : null}
+                                <Link href={`/copyright?game=${game.id}`} className="inline-flex min-h-11 items-center text-sm text-color_text_sec underline underline-offset-4 hover:text-color_text">
+                                    {t('footer.copyright')}
+                                </Link>
                             </div>
                             {/* Site reviews average, exactly like the IGDB sidebar */}
                             <div className="border-t border-border_detail pt-4">

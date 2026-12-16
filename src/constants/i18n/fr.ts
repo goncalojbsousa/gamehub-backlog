@@ -2603,8 +2603,6 @@ const fr: Catalogue = {
         "Le portail studios est réservé aux 18 ans et plus. Indique d’abord ton année de naissance.",
     "studio.setBirthYear":
         "Indiquer l’année de naissance",
-    "studio.termsPending":
-        "Les conditions studios attendent une relecture juridique. D’ici là, le portail s’ouvre uniquement sur code d’invitation et Game9K ne partage pas encore de revenus.",
     "studio.roleOwner":
         "Propriétaire",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const fr: Catalogue = {
         "Ouvrir un studio",
     "studio.openAnother":
         "Ouvrir un autre studio",
-    "studio.openLead":
-        "Saisis le code d’invitation de 8 caractères envoyé par Game9K. Chaque code sert une fois et expire après 30 jours. Tu peux appartenir à 3 studios au maximum.",
-    "studio.code":
-        "Code d’invitation",
     "studio.name":
         "Nom du studio",
     "studio.email":
@@ -2679,6 +2673,8 @@ const fr: Catalogue = {
         "Modifications demandées",
     "studio.status.REJECTED":
         "Refusé",
+    "studio.status.WITHDRAWN":
+        "Retiré",
     "studio.gatesTitle":
         "Les 4 engagements du studio",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const fr: Catalogue = {
         "Approuver",
     "footer.forStudios":
         "Pour les studios de jeux",
+    "footer.copyright":
+        "Réclamations de droits d’auteur",
     "studio.f.image":
         "Lien de l’image de couverture",
     "studio.f.imageHint":

@@ -2603,8 +2603,6 @@ const ja: Catalogue = {
         "スタジオポータルは 18 歳以上が対象です。先に生まれた年を入力してください。",
     "studio.setBirthYear":
         "生まれた年を入力",
-    "studio.termsPending":
-        "スタジオ規約は弁護士の確認待ちです。それまでポータルは招待コードでのみ利用でき、Game9K はまだ収益を分配しません。",
     "studio.roleOwner":
         "オーナー",
     "studio.roleMember":
@@ -2627,10 +2625,6 @@ const ja: Catalogue = {
         "スタジオを開設",
     "studio.openAnother":
         "別のスタジオを開設",
-    "studio.openLead":
-        "Game9K から届いた 8 文字の招待コードを入力してください。コードは 1 回限りで、30 日後に失効します。所属できるスタジオは最大 3 つです。",
-    "studio.code":
-        "招待コード",
     "studio.name":
         "スタジオ名",
     "studio.email":
@@ -2679,6 +2673,8 @@ const ja: Catalogue = {
         "要修正",
     "studio.status.REJECTED":
         "却下",
+    "studio.status.WITHDRAWN":
+        "取り下げ済み",
     "studio.gatesTitle":
         "スタジオの 4 つの約束",
     "studio.gatesNote":
@@ -2753,6 +2749,8 @@ const ja: Catalogue = {
         "承認",
     "footer.forStudios":
         "ゲームスタジオの方へ",
+    "footer.copyright":
+        "著作権に関する申し立て",
     "studio.f.image":
         "カバー画像のリンク",
     "studio.f.imageHint":

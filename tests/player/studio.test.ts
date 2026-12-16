@@ -3,14 +3,35 @@ import assert from 'node:assert/strict';
 import {
     STUDIO_CATEGORIES,
     canResubmit,
+    canWithdraw,
     isStudioAge,
     reviewTransition,
     studioOpenSchema,
     submissionSchema,
     workingDaysBetween,
 } from '../../src/lib/studio/rules';
+import { STUDIO_TERMS_VERSION, declarationSchema, isRestrictiveLicence, openSourceCredit } from '../../src/lib/studio/declaration';
+import { STUDIO_TERMS } from '../../src/components/legal/studio-terms';
 import { hashStudioCode } from '../../src/lib/studio/codes';
 import { hashInviteCode } from '../../src/lib/friends/rules';
+
+const declaration = {
+    signerKind: 'COMPANY',
+    legalName: 'Công ty TNHH Studio Sen',
+    country: 'Việt Nam',
+    signerName: 'Nguyễn Văn A',
+    basis: 'OWN',
+    licence: '',
+    proofUrl: '',
+    thirdParty: 'Không có',
+    ai: 'NONE',
+    aiNote: '',
+    collectsData: false,
+    privacyUrl: '',
+    noConflict: true,
+    acceptTerms: true,
+    termsVersion: STUDIO_TERMS_VERSION,
+};
 
 const good = {
     studioId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
@@ -24,6 +45,7 @@ const good = {
     orientation: 'BOTH',
     usesSdk: false,
     gates: { legal: true, safety: true, fair: true, tech: true },
+    declaration,
 };
 
 test('a full submission passes and its text is tidied', () => {
@@ -113,4 +135,52 @@ test('QA gate verdicts merge and report failures', async () => {
     assert.deepEqual(failedGates(g), ['fair']);
     assert.equal(reviewSchema.safeParse({ action: 'approve', gates: { legal: 'maybe' } }).success, false);
     assert.equal(reviewSchema.safeParse({ action: 'changes', note: 'x', gates: { fair: 'fail' } }).success, true);
+});
+
+test('a studio opens without an invite code, but a wrong one is still refused', () => {
+    const open = (code?: string) => studioOpenSchema.safeParse({ ...(code === undefined ? {} : { code }), name: 'Studio Sen', contactEmail: 'a@b.vn' });
+    assert.equal(open().success, true);
+    assert.equal(open('').success, true);
+    assert.equal(open('ABC').success, false);
+});
+
+test('the rights declaration asks for what its answers call for', () => {
+    const bad = (patch: object) => {
+        const r = declarationSchema.safeParse({ ...declaration, ...patch });
+        return r.success ? [] : r.error.issues.map((i) => i.path[0]);
+    };
+    assert.deepEqual(bad({}), []);
+    assert.deepEqual(bad({ basis: 'LICENSED' }), ['proofUrl']);
+    assert.deepEqual(bad({ basis: 'OPEN_SOURCE', proofUrl: 'https://github.com/a/b' }), ['licence']);
+    assert.deepEqual(bad({ basis: 'OPEN_SOURCE', proofUrl: 'https://github.com/a/b', licence: 'CC BY-NC 4.0' }), ['licence']);
+    assert.deepEqual(bad({ basis: 'OPEN_SOURCE', proofUrl: 'https://github.com/a/b', licence: 'MIT' }), []);
+    assert.deepEqual(bad({ ai: 'ASSISTED' }), ['aiNote']);
+    assert.deepEqual(bad({ collectsData: true }), ['privacyUrl']);
+    assert.deepEqual(bad({ acceptTerms: false }), ['acceptTerms']);
+    assert.deepEqual(bad({ noConflict: false }), ['noConflict']);
+    assert.deepEqual(bad({ termsVersion: '2020-01-01' }), ['termsVersion']);
+    assert.equal(submissionSchema.safeParse({ ...good, declaration: undefined }).success, false);
+});
+
+test('only licences that allow redistribution, credited where the game is played', () => {
+    for (const ok of ['MIT', 'Apache-2.0', 'GPL-3.0', 'CC BY 4.0', 'CC0']) assert.equal(isRestrictiveLicence(ok), false, ok);
+    for (const no of ['CC BY-NC 4.0', 'CC-BY-NC-SA', 'CC BY-ND 4.0', 'Non-Commercial', 'No Derivatives']) assert.equal(isRestrictiveLicence(no), true, no);
+    assert.deepEqual(openSourceCredit({ basis: 'OPEN_SOURCE', licence: 'MIT', proofUrl: 'https://x.vn/s' }), { licence: 'MIT', sourceUrl: 'https://x.vn/s' });
+    // A private permission letter must never reach the play page.
+    assert.deepEqual(openSourceCredit({ basis: 'LICENSED', licence: '', proofUrl: 'https://x.vn/letter' }), { licence: null, sourceUrl: null });
+});
+
+test('both languages of the terms have the same sections and carry the signed version', () => {
+    const { vi, en } = STUDIO_TERMS;
+    assert.deepEqual(vi.sections.map((s) => s.blocks.map((b) => (typeof b === 'string' ? 1 : b.length))), en.sections.map((s) => s.blocks.map((b) => (typeof b === 'string' ? 1 : b.length))));
+    const [y, m, d] = STUDIO_TERMS_VERSION.split('-');
+    assert.ok(vi.updated.includes(`${d}/${m}/${y}`));
+});
+
+test('a studio may take its game back unless it was turned down', () => {
+    assert.equal(canWithdraw('APPROVED'), true);
+    assert.equal(canWithdraw('SUBMITTED'), true);
+    assert.equal(canWithdraw('REJECTED'), false);
+    assert.equal(canWithdraw('WITHDRAWN'), false);
+    assert.equal(canResubmit('WITHDRAWN', 0), false);
 });
