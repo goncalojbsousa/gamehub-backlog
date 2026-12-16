@@ -2280,7 +2280,7 @@ const vi = {
     "event.xmas.title":
         "Giáng Sinh 2026",
     "event.xmas.subtitle":
-        "14 ngày, mỗi ngày một game mùa đông, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Giáng Sinh 2026.",
+        "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Giáng Sinh 2026.",
     "event.phase.upcoming":
         "Còn {n} ngày nữa bắt đầu",
     "event.phase.live":
@@ -2326,7 +2326,7 @@ const vi = {
     "event.boards.you":
         "bạn",
     "event.banner.upcoming":
-        "Giáng Sinh 2026 bắt đầu sau {n} ngày: 14 ngày, 14 game mùa đông",
+        "Giáng Sinh 2026 bắt đầu sau {n} ngày: 14 ngày, 14 game tuyển chọn",
     "event.banner.live":
         "Giáng Sinh 2026 đang diễn ra: ngày {day}/{total}",
     "event.banner.cta":
@@ -2821,6 +2821,34 @@ const vi = {
         "Game do Game9K làm, có tính điểm và thách bạn được.",
     "studio.f.sdkHelp":
         "Gọi G9K.roundStart() khi bắt đầu lượt và G9K.roundEnd(điểm) khi hết lượt. Tải file:",
+    "season.playToday":
+        "Chơi thử thách hôm nay",
+    "season.nextIn":
+        "Game mới mở sau {time}",
+    "season.startsIn":
+        "Bắt đầu sau {time}",
+    "season.startsInDays":
+        "Bắt đầu sau {d} ngày {time}",
+    "season.badgeLeft":
+        "Thêm {n} ngày nữa là bạn có huy hiệu",
+    "season.daysDone":
+        "Bạn đã xong {n}/{total} ngày",
+    "season.picks.christmas":
+        "Game Giáng Sinh tuyển chọn",
+    "season.picks.tet":
+        "Game vui Tết tuyển chọn",
+    "season.fxOff.christmas":
+        "Tắt tuyết rơi",
+    "season.fxOn.christmas":
+        "Bật tuyết rơi",
+    "season.fxOff.tet":
+        "Tắt hoa rơi",
+    "season.fxOn.tet":
+        "Bật hoa rơi",
+    "season.seeCalendar":
+        "Xem lịch 14 ngày",
+    "season.giftHint":
+        "Mở sau {time}",
 };
 
 export type TranslationKey = keyof typeof vi;

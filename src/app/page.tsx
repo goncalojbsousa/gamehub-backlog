@@ -10,6 +10,7 @@ import { vnDay } from "@/src/lib/player/ids";
 import { PLAYCOMBO_CATEGORIES } from "@/src/data/playcombo";
 import { playableGames } from "@/src/lib/catalog/studio";
 import { SHELF_MIN } from "@/src/lib/shelves/shared";
+import { SEASONAL_EVENTS } from "@/src/lib/events/seasonal";
 
 /**
  * Prebuilt and served from the cache, rebuilt in the background every 10
@@ -24,6 +25,11 @@ export default async function Home() {
   const [shelves, hidden, ratings, games] = await Promise.all([homeShelves(PROMOTED_AGE), hiddenSlugs(), ageRatings(), playableGames()]);
   const lobby = buildLobby(vnDay(), new Set(hidden), ratings);
   // A door that opens on a near-empty page is worse than no door.
+  // Each season's festive row, resolved here so only playable games reach the page.
+  const byId = new Map(games.map((g) => [g.id, g]));
+  const seasonPicks = Object.fromEntries(
+    SEASONAL_EVENTS.map((e) => [e.slug, e.picks.map((id) => byId.get(id)).filter((g) => g !== undefined)]),
+  );
   const categories = PLAYCOMBO_CATEGORIES.map((c) => c.id).filter((id) => games.filter((g) => g.category === id).length >= SHELF_MIN);
   return (
     <HomePage
@@ -35,6 +41,7 @@ export default async function Home() {
       shelves={shelves}
       lobby={lobby}
       categories={categories}
+      seasonPicks={seasonPicks}
     />
   );
 }

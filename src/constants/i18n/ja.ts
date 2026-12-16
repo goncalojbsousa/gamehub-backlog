@@ -2278,7 +2278,7 @@ const ja: Catalogue = {
     "event.xmas.title":
         "クリスマス 2026",
     "event.xmas.subtitle":
-        "12月18日から31日までの14日間、毎日ひとつの冬のゲーム。フレンドグループと遊んでクリスマス 2026 バッジを手に入れよう。",
+        "12月18日から31日までの14日間、毎日ひとつの厳選ゲーム。フレンドグループと遊んでクリスマス 2026 バッジを手に入れよう。",
     "event.phase.upcoming":
         "あと{n}日で開始",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const ja: Catalogue = {
     "event.boards.you":
         "あなた",
     "event.banner.upcoming":
-        "クリスマス 2026 まであと{n}日：14日間で14の冬のゲーム",
+        "クリスマス 2026 まであと{n}日：14日間で14の厳選ゲーム",
     "event.banner.live":
         "クリスマス 2026 開催中：{day}/{total}日目",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const ja: Catalogue = {
         "Game9K 制作。スコアが記録され、友だちに挑戦できます。",
     "studio.f.sdkHelp":
         "ラウンド開始時に G9K.roundStart()、終了時に G9K.roundEnd(score) を呼びます。ファイル：",
+    "season.playToday":
+        "今日のチャレンジをプレイ",
+    "season.nextIn":
+        "次のゲームまで {time}",
+    "season.startsIn":
+        "開始まで {time}",
+    "season.startsInDays":
+        "開始まで {d}日 {time}",
+    "season.badgeLeft":
+        "あと{n}日でバッジ獲得",
+    "season.daysDone":
+        "{total}日中 {n}日 達成",
+    "season.picks.christmas":
+        "厳選クリスマスゲーム",
+    "season.picks.tet":
+        "厳選旧正月ゲーム",
+    "season.fxOff.christmas":
+        "雪を止める",
+    "season.fxOn.christmas":
+        "雪を降らせる",
+    "season.fxOff.tet":
+        "花びらを止める",
+    "season.fxOn.tet":
+        "花びらを降らせる",
+    "season.seeCalendar":
+        "14日間のカレンダー",
+    "season.giftHint":
+        "{time} 後に開く",
 };
 
 export default ja;

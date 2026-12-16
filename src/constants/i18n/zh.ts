@@ -2278,7 +2278,7 @@ const zh: Catalogue = {
     "event.xmas.title":
         "2026 圣诞节",
     "event.xmas.subtitle":
-        "12 月 18 日至 31 日，共 14 天，每天一款冬季游戏。和好友群组一起玩，赢取 2026 圣诞徽章。",
+        "12 月 18 日至 31 日，共 14 天，每天一款精选游戏。和好友群组一起玩，赢取 2026 圣诞徽章。",
     "event.phase.upcoming":
         "{n} 天后开始",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const zh: Catalogue = {
     "event.boards.you":
         "你",
     "event.banner.upcoming":
-        "2026 圣诞节 {n} 天后开始：14 天，14 款冬季游戏",
+        "2026 圣诞节 {n} 天后开始：14 天，14 款精选游戏",
     "event.banner.live":
         "2026 圣诞节进行中：第 {day}/{total} 天",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const zh: Catalogue = {
         "由 Game9K 制作，会记录分数，可向好友发起挑战。",
     "studio.f.sdkHelp":
         "回合开始时调用 G9K.roundStart()，结束时调用 G9K.roundEnd(分数)。下载文件：",
+    "season.playToday":
+        "开始今日挑战",
+    "season.nextIn":
+        "下一款游戏 {time} 后开启",
+    "season.startsIn":
+        "{time} 后开始",
+    "season.startsInDays":
+        "{d} 天 {time} 后开始",
+    "season.badgeLeft":
+        "再完成 {n} 天即可获得徽章",
+    "season.daysDone":
+        "你已完成 {n}/{total} 天",
+    "season.picks.christmas":
+        "精选圣诞游戏",
+    "season.picks.tet":
+        "精选新春游戏",
+    "season.fxOff.christmas":
+        "关闭飘雪",
+    "season.fxOn.christmas":
+        "开启飘雪",
+    "season.fxOff.tet":
+        "关闭飘花",
+    "season.fxOn.tet":
+        "开启飘花",
+    "season.seeCalendar":
+        "查看 14 天日历",
+    "season.giftHint":
+        "{time} 后开启",
 };
 
 export default zh;

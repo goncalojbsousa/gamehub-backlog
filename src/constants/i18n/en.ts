@@ -2278,7 +2278,7 @@ const en: Catalogue = {
     "event.xmas.title":
         "Christmas 2026",
     "event.xmas.subtitle":
-        "14 days, one winter game a day, from 18 to 31 December. Play with your friend group and earn the Christmas 2026 badge.",
+        "14 days, one hand-picked game a day, from 18 to 31 December. Play with your friend group and earn the Christmas 2026 badge.",
     "event.phase.upcoming":
         "Starts in {n} days",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const en: Catalogue = {
     "event.boards.you":
         "you",
     "event.banner.upcoming":
-        "Christmas 2026 starts in {n} days: 14 days, 14 winter games",
+        "Christmas 2026 starts in {n} days: 14 days, 14 hand-picked games",
     "event.banner.live":
         "Christmas 2026 is on: day {day}/{total}",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const en: Catalogue = {
         "Made by Game9K: it keeps your score and you can challenge a friend.",
     "studio.f.sdkHelp":
         "Call G9K.roundStart() when a round starts and G9K.roundEnd(score) when it ends. Get the file:",
+    "season.playToday":
+        "Play today's challenge",
+    "season.nextIn":
+        "Next game opens in {time}",
+    "season.startsIn":
+        "Starts in {time}",
+    "season.startsInDays":
+        "Starts in {d} d {time}",
+    "season.badgeLeft":
+        "{n} more days to earn the badge",
+    "season.daysDone":
+        "You've done {n} of {total} days",
+    "season.picks.christmas":
+        "Hand-picked Christmas games",
+    "season.picks.tet":
+        "Hand-picked Lunar New Year games",
+    "season.fxOff.christmas":
+        "Stop the snow",
+    "season.fxOn.christmas":
+        "Let it snow",
+    "season.fxOff.tet":
+        "Stop the petals",
+    "season.fxOn.tet":
+        "Let the petals fall",
+    "season.seeCalendar":
+        "See the 14-day calendar",
+    "season.giftHint":
+        "Opens in {time}",
 };
 
 export default en;

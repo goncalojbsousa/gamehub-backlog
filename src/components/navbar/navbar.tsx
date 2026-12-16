@@ -10,6 +10,7 @@ import ThemeToggle from "../theme-toggle";
 import LanguageToggle from "@/src/components/language-toggle";
 import GamificationHud from "@/src/components/gamification-hud";
 import { useLanguage } from "@/src/context/languageContext";
+import { SeasonLights } from '@/src/components/season/season-lights';
 
 /**
  * Main navigation bar component
@@ -38,6 +39,7 @@ export const Navbar = () => {
 
     return (
         <div className="bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col px-3 py-4 transition duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm sm:px-4 lg:px-8">
+            <SeasonLights />
             <div className="flex h-8 items-center justify-between">
                 {/* Left section - Navigation links */}
                 <div className="flex shrink-0 items-center">

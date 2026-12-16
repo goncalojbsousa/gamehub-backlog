@@ -1,4 +1,5 @@
 import { PlanSync } from '@/src/components/plan/plan-sync';
+import { SeasonFx } from '@/src/components/season/season-fx';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -119,6 +120,7 @@ export default function RootLayout({
                   <DailyReminder />
                   <BirthYearSheet />
                   <PlanSync />
+                  <SeasonFx />
                   {children}
                 </PlayerProvider>
               </GameStatusProvider>

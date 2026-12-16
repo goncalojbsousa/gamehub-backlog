@@ -2278,7 +2278,7 @@ const ko: Catalogue = {
     "event.xmas.title":
         "크리스마스 2026",
     "event.xmas.subtitle":
-        "12월 18일부터 31일까지 14일 동안 매일 겨울 게임 하나. 친구 그룹과 함께 플레이하고 크리스마스 2026 배지를 받으세요.",
+        "12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구 그룹과 함께 플레이하고 크리스마스 2026 배지를 받으세요.",
     "event.phase.upcoming":
         "{n}일 후 시작",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const ko: Catalogue = {
     "event.boards.you":
         "나",
     "event.banner.upcoming":
-        "크리스마스 2026까지 {n}일: 14일, 14개의 겨울 게임",
+        "크리스마스 2026까지 {n}일: 14일, 엄선한 게임 14개",
     "event.banner.live":
         "크리스마스 2026 진행 중: {day}/{total}일째",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const ko: Catalogue = {
         "Game9K가 만든 게임입니다. 점수가 기록되고 친구에게 도전할 수 있어요.",
     "studio.f.sdkHelp":
         "라운드 시작 시 G9K.roundStart(), 종료 시 G9K.roundEnd(score)를 호출하세요. 파일:",
+    "season.playToday":
+        "오늘의 챌린지 플레이",
+    "season.nextIn":
+        "다음 게임까지 {time}",
+    "season.startsIn":
+        "{time} 후 시작",
+    "season.startsInDays":
+        "{d}일 {time} 후 시작",
+    "season.badgeLeft":
+        "{n}일만 더 하면 배지 획득",
+    "season.daysDone":
+        "{total}일 중 {n}일 완료",
+    "season.picks.christmas":
+        "엄선한 크리스마스 게임",
+    "season.picks.tet":
+        "엄선한 설날 게임",
+    "season.fxOff.christmas":
+        "눈 끄기",
+    "season.fxOn.christmas":
+        "눈 켜기",
+    "season.fxOff.tet":
+        "꽃잎 끄기",
+    "season.fxOn.tet":
+        "꽃잎 켜기",
+    "season.seeCalendar":
+        "14일 달력 보기",
+    "season.giftHint":
+        "{time} 후 열림",
 };
 
 export default ko;
