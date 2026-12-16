@@ -3037,6 +3037,14 @@ const ru: Catalogue = {
         "Перетаскивание",
     "play.install":
         "Установить Game9K (работает и офлайн)",
+    "share.qrTitle":
+        "Сканируйте, чтобы играть",
+    "share.qrHint":
+        "Пусть кто-то рядом отсканирует камерой телефона.",
+    "share.qrLabel":
+        "QR-код ссылки",
+    "share.qrMaking":
+        "Создаём код…",
 };
 
 export default ru;

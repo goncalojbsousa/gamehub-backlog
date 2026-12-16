@@ -49,7 +49,6 @@ export default function QrCode({ value, size = 192, label, className = '' }: QrC
             style={{ width: size, height: size }}
             role="img"
             aria-label={label ?? value}
-            aria-hidden="true"
             // The SVG string comes from qrcode-generator (integers + escaped text).
             dangerouslySetInnerHTML={{ __html: svg }}
         />

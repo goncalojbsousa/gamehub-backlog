@@ -3037,6 +3037,14 @@ const ja: Catalogue = {
         "ドラッグ＆ドロップ",
     "play.install":
         "Game9K をインストール（オフラインでも遊べる）",
+    "share.qrTitle":
+        "スキャンして遊ぶ",
+    "share.qrHint":
+        "近くの人にスマホのカメラで読み取ってもらいましょう。",
+    "share.qrLabel":
+        "共有リンクのQRコード",
+    "share.qrMaking":
+        "コードを作成中…",
 };
 
 export default ja;

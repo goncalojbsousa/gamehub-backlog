@@ -3037,6 +3037,14 @@ const ko: Catalogue = {
         "끌어서 놓기",
     "play.install":
         "Game9K 설치 (오프라인에서도 플레이)",
+    "share.qrTitle":
+        "스캔해서 플레이",
+    "share.qrHint":
+        "옆 사람이 휴대폰 카메라로 스캔하면 돼요.",
+    "share.qrLabel":
+        "공유 링크 QR 코드",
+    "share.qrMaking":
+        "코드 만드는 중…",
 };
 
 export default ko;

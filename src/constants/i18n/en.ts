@@ -3037,6 +3037,14 @@ const en: Catalogue = {
         "Drag and drop",
     "play.install":
         "Install Game9K (plays offline too)",
+    "share.qrTitle":
+        "Scan to play",
+    "share.qrHint":
+        "Let someone nearby scan this with their phone camera.",
+    "share.qrLabel":
+        "QR code for the share link",
+    "share.qrMaking":
+        "Making the code…",
 };
 
 export default en;

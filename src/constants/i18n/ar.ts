@@ -3037,6 +3037,14 @@ const ar: Catalogue = {
         "اسحب وأفلت",
     "play.install":
         "ثبّت Game9K (يعمل دون اتصال أيضًا)",
+    "share.qrTitle":
+        "امسح للعب",
+    "share.qrHint":
+        "دع من بجانبك يمسحه بكاميرا هاتفه.",
+    "share.qrLabel":
+        "رمز QR لرابط المشاركة",
+    "share.qrMaking":
+        "جارٍ إنشاء الرمز…",
 };
 
 export default ar;
