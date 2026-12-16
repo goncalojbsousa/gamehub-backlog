@@ -72,15 +72,14 @@ test('"new on the shelf" holds games added in the last 30 days, then empties', (
     assert.equal(at('2027-03-01').length, 0);
 });
 
-<<<<<<< HEAD
 test('the migration of 18/12/2026 gives every selected game its row', () => {
     const sql = readFileSync('prisma/migrations/20261218090000_selected_games/migration.sql', 'utf8');
     const listed = new Set([...sql.matchAll(/^ {4}\(?'([a-z0-9-]+)'/gm)].map((m) => m[1]));
     const added = new Map(allPlayComboGames.map((g) => [g.id, g.added ?? '']));
     // Games selected later need a migration of their own.
     assert.deepEqual((selection as string[]).filter((id) => added.get(id)! <= '2026-12-16' && !listed.has(id)), []);
-=======
+});
+
 test('the two-player row holds only selected games', () => {
     assert.deepEqual(buildLobby('2026-12-16').together.map((g) => g.id), TOGETHER_IDS);
->>>>>>> feat/cung-choi-mot-may
 });
