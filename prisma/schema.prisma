@@ -1216,6 +1216,218 @@ model StoryBadge {
 
 // ── S4 Tiến sĩ xác nhận game: thêm model của S4 ngay dưới dòng này ──
 
+// S4 · docs/nghiep-vu/17-tien-si-xac-nhan-game.md. User ids are plain columns
+// here (the foreign keys live in SQL) so no existing model is touched.
+model Expert {
+  userId      String    @id @db.Uuid
+  field       String    @db.VarChar(60)
+  tier        String    @default("F1") @db.VarChar(2) // F1 | F2
+  invitedById String?   @db.Uuid
+  invitedAt   DateTime  @default(now()) @db.Timestamptz
+  revokedAt   DateTime? @db.Timestamptz
+  revokedById String?   @db.Uuid
+
+  @@index([invitedById], name: "idx_expert_invited_by")
+  @@index([revokedById], name: "idx_expert_revoked_by")
+}
+
+model ExpertBrief {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String    @unique @db.VarChar(16) // G9-DB-YYYY-NNN
+  title       String    @db.VarChar(80)
+  major       Int       @default(0) @db.SmallInt
+  minor       Int       @default(1) @db.SmallInt
+  status      String    @default("DRAFT") @db.VarChar(9) // DRAFT | LOCKED | CANCELLED
+  audience    String    @default("") @db.VarChar(120)
+  minDevice   String    @default("") @db.VarChar(120)
+  verbs       String[]  @default([])
+  loopSeconds Int       @default(75) @db.SmallInt
+  loopText    String    @default("") @db.VarChar(500)
+  extraKills  String[]  @default([])
+  d1Pct       Int       @default(30) @db.SmallInt
+  d7Pct       Int       @default(12) @db.SmallInt
+  studioId    String?   @db.Uuid
+  gameSlug    String?   @db.VarChar(64)
+  authorId    String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+  updatedAt   DateTime  @default(now()) @db.Timestamptz
+  lockedAt    DateTime? @db.Timestamptz
+
+  requirements  ExpertRequirement[]
+  changes       ExpertChangeRequest[]
+  gates         ExpertGate[]
+  verifications ExpertVerification[]
+  decisions     ExpertSoftLaunchDecision[]
+
+  @@index([studioId], name: "idx_expert_brief_studio")
+  @@index([authorId], name: "idx_expert_brief_author")
+  @@index([gameSlug], name: "idx_expert_brief_game")
+}
+
+model ExpertRequirement {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId    String    @db.Uuid
+  code       String    @db.VarChar(12) // G9-GAME-001 | G9-SAFE-001 | G9-TECH-001
+  text       String    @db.VarChar(300)
+  owner      String    @default("") @db.VarChar(40)
+  sinceMinor Int       @default(0) @db.SmallInt
+  retiredAt  DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  brief ExpertBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
+
+  @@unique([briefId, code], map: "ExpertRequirement_code_key")
+}
+
+model ExpertChangeRequest {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId       String    @db.Uuid
+  reason        String    @db.VarChar(500)
+  patch         Json      @default("{}")
+  status        String    @default("PENDING") @db.VarChar(8) // PENDING | APPROVED | REJECTED
+  requestedById String?   @db.Uuid
+  decidedById   String?   @db.Uuid
+  decidedAt     DateTime? @db.Timestamptz
+  toMinor       Int?      @db.SmallInt
+  appliedAt     DateTime? @db.Timestamptz
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+
+  brief ExpertBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
+
+  @@index([briefId, createdAt], name: "idx_expert_change_brief")
+  @@index([requestedById], name: "idx_expert_change_requested_by")
+  @@index([decidedById], name: "idx_expert_change_decided_by")
+}
+
+model ExpertGate {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId    String?   @db.Uuid
+  gameSlug   String?   @db.VarChar(64) // a self-sent studio game: G3 and G4 only
+  gate       String    @db.VarChar(2) // G0..G4
+  status     String    @default("PENDING") @db.VarChar(7) // PENDING | PASSED | CHANGES
+  stopAction String?   @db.VarChar(13) // REDESIGN | SWITCH_STUDIO (failed G1)
+  note       String?   @db.VarChar(500)
+  expertById String?   @db.Uuid
+  adminById  String?   @db.Uuid
+  passedAt   DateTime? @db.Timestamptz
+  payoutPct  Int       @default(0) @db.SmallInt
+  paidAt     DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  updatedAt  DateTime  @default(now()) @db.Timestamptz
+
+  brief    ExpertBrief?         @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  evidence ExpertGateEvidence[]
+
+  @@index([expertById], name: "idx_expert_gate_expert")
+  @@index([adminById], name: "idx_expert_gate_admin")
+}
+
+model ExpertGateEvidence {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gateId    String   @db.Uuid
+  kind      String   @db.VarChar(8) // BUILD | DEVICE | METRIC | PLAYTEST | DOC | VIDEO | SLIDE
+  title     String   @db.VarChar(120)
+  detail    String   @default("") @db.VarChar(300)
+  url       String?  @db.VarChar(500)
+  device    String?  @db.VarChar(60)
+  status    String   @default("PENDING") @db.VarChar(7) // PENDING | OK | REVIEW
+  addedById String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  gate ExpertGate @relation(fields: [gateId], references: [id], onDelete: Cascade)
+
+  @@index([gateId, createdAt], name: "idx_expert_gate_evidence_gate")
+  @@index([addedById], name: "idx_expert_gate_evidence_by")
+}
+
+model ExpertVerification {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  briefId      String?   @db.Uuid
+  buildVersion String    @db.VarChar(20)
+  buildHash    String    @db.VarChar(64)
+  devices      String    @default("") @db.VarChar(200)
+  riskHigh     Boolean   @default(false)
+  playtesters  Int       @default(0) @db.SmallInt
+  commitments  Json      @default("{}") // {legal|safety|fair|tech: pass|fail}
+  killHits     String[]  @default([])
+  scores       Json      @default("{}") // 8 items, 1–5
+  note         String?   @db.VarChar(1000)
+  status       String    @default("DRAFT") @db.VarChar(10) // DRAFT | CHANGES | VERIFIED | SUPERSEDED
+  createdById  String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+  verifiedAt   DateTime? @db.Timestamptz
+  supersededAt DateTime? @db.Timestamptz
+
+  brief      ExpertBrief?      @relation(fields: [briefId], references: [id], onDelete: SetNull)
+  codes      ExpertSignCode[]
+  signatures ExpertSignature[]
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_expert_verification_game")
+  @@index([briefId], name: "idx_expert_verification_brief")
+  @@index([createdById], name: "idx_expert_verification_creator")
+}
+
+model ExpertSignCode {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  verificationId String    @db.Uuid
+  userId         String    @db.Uuid
+  codeHash       String    @unique @db.Char(64) // SHA-256 of the six digits, never the code
+  expiresAt      DateTime  @db.Timestamptz
+  attempts       Int       @default(0) @db.SmallInt
+  usedAt         DateTime? @db.Timestamptz
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+
+  verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  signature    ExpertSignature?
+
+  @@index([verificationId, userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_target")
+  @@index([userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_user")
+}
+
+model ExpertSignature {
+  verificationId String   @db.Uuid
+  expertId       String   @db.Uuid
+  codeId         String   @unique @db.Uuid
+  signedAt       DateTime @default(now()) @db.Timestamptz
+
+  verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  code         ExpertSignCode     @relation(fields: [codeId], references: [id], onDelete: Restrict)
+
+  @@id([verificationId, expertId])
+  @@index([expertId], name: "idx_expert_signature_expert")
+}
+
+model ExpertSoftLaunchDecision {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug    String   @db.VarChar(64)
+  briefId     String?  @db.Uuid
+  decision    String   @db.VarChar(9) // EXPAND | FIX_RETRY | STOP
+  reason      String   @db.VarChar(500)
+  metrics     Json
+  thresholds  Json
+  players     Int      @default(0)
+  fromDay     DateTime @db.Date
+  toDay       DateTime @db.Date
+  decidedById String?  @db.Uuid
+  decidedAt   DateTime @default(now()) @db.Timestamptz
+
+  brief ExpertBrief? @relation(fields: [briefId], references: [id], onDelete: SetNull)
+
+  @@index([gameSlug, decidedAt(sort: Desc)], name: "idx_expert_decision_game")
+  @@index([briefId], name: "idx_expert_decision_brief")
+  @@index([decidedById], name: "idx_expert_decision_by")
+}
+
+model ExpertLaunchDefaults {
+  id          Int      @id @default(1) @db.SmallInt
+  d1Pct       Int      @default(30) @db.SmallInt
+  d7Pct       Int      @default(12) @db.SmallInt
+  updatedById String?  @db.Uuid
+  updatedAt   DateTime @default(now()) @db.Timestamptz
+}
+
 // ── S5 Trang chủ: thêm model của S5 ngay dưới dòng này ──
 
 // ── S6 Game Xe ủi tuyết: thêm model của S6 ngay dưới dòng này ──

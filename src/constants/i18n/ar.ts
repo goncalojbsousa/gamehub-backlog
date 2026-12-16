@@ -3459,6 +3459,498 @@ const ar: Catalogue = {
     "story.lanterns":
         "فوانيس تيت معلّقة على الكوكب",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "الخبراء",
+    "xp.title":
+        "الخبراء: اعتماد الألعاب وتوجيهها",
+    "xp.subtitle":
+        "يكتب الخبراء المواصفات ويراجعون المراحل ويوقّعون نماذج الاعتماد. أثناء اللعب لا يظهر إلا اللعبة.",
+    "xp.backAdmin":
+        "الإدارة",
+    "xp.role.expert":
+        "الدور: خبير {tier} · {field}",
+    "xp.role.admin":
+        "الدور: مشرف",
+    "xp.pendingChanges":
+        "{n} طلب تغيير بانتظار المراجعة",
+    "xp.view.brief":
+        "مواصفات اللعبة",
+    "xp.view.gates":
+        "المراحل",
+    "xp.view.verify":
+        "الاعتماد",
+    "xp.view.soft":
+        "إطلاق تجريبي",
+    "xp.view.experts":
+        "الخبراء",
+    "xp.version":
+        "الإصدار {v}",
+    "xp.saved":
+        "تم الحفظ.",
+    "xp.remove":
+        "إزالة",
+    "xp.open":
+        "فتح",
+    "xp.you":
+        "أنت",
+    "xp.kills":
+        "شروط الاستبعاد الفوري",
+    "xp.kill.gambling":
+        "قمار أو حظ أو عجلات دوّارة أو صناديق جوائز مدفوعة",
+    "xp.kill.strangers":
+        "دردشة مفتوحة مع الغرباء أو أدوات تتبّع دون موافقة",
+    "xp.kill.highEnd":
+        "لا تعمل إلا على أجهزة قوية أو جهاز المطوّر",
+    "xp.kill.unlicensed":
+        "يستخدم صورًا أو موسيقى أو شخصيات دون ترخيص",
+    "xp.thresholds":
+        "حدود التوسّع بعد الإطلاق التجريبي",
+    "xp.metric.crashFreePct":
+        "بدون أعطال",
+    "xp.metric.loadSec":
+        "زمن التحميل (الوسيط)",
+    "xp.metric.firstRoundPct":
+        "أنهوا الجولة الأولى",
+    "xp.metric.likePct":
+        "إعجاب",
+    "xp.metric.d1Pct":
+        "العودة في اليوم 1",
+    "xp.metric.d7Pct":
+        "العودة في اليوم 7",
+    "xp.verb.steer":
+        "قيادة",
+    "xp.verb.fix":
+        "إصلاح",
+    "xp.verb.build":
+        "بناء",
+    "xp.verb.dodge":
+        "تفادي",
+    "xp.verb.match":
+        "مطابقة",
+    "xp.verb.explore":
+        "استكشاف",
+    "xp.brief.new":
+        "مواصفات جديدة",
+    "xp.brief.titleHint":
+        "اسم اللعبة، مثل: جسر النجوم",
+    "xp.brief.create":
+        "إنشاء المواصفات",
+    "xp.brief.none":
+        "لا توجد مواصفات بعد.",
+    "xp.brief.pick":
+        "اختر مواصفات من اليسار.",
+    "xp.brief.status.DRAFT":
+        "مسودة",
+    "xp.brief.status.LOCKED":
+        "مُعتمد في G0",
+    "xp.brief.status.CANCELLED":
+        "ملغاة",
+    "xp.brief.title":
+        "اسم اللعبة",
+    "xp.brief.audience":
+        "اللاعبون الأساسيون",
+    "xp.brief.minDevice":
+        "الحد الأدنى للجهاز",
+    "xp.brief.verbs":
+        "أفعال اللعب (اختر 1–3)",
+    "xp.brief.loop":
+        "حلقة لعب {s} ثانية",
+    "xp.brief.loopText":
+        "ماذا يحدث في حلقة واحدة",
+    "xp.brief.reqs":
+        "متطلبات مرمّزة",
+    "xp.brief.reqKind":
+        "فئة المتطلب",
+    "xp.brief.reqText":
+        "المتطلب",
+    "xp.brief.reqOwner":
+        "المسؤول",
+    "xp.brief.addReq":
+        "+ إضافة متطلب",
+    "xp.brief.extraKill":
+        "شرط استبعاد إضافي",
+    "xp.brief.addKill":
+        "+ إضافة شرط",
+    "xp.brief.studio":
+        "الاستوديو المدعو للقراءة والتسعير",
+    "xp.brief.missing":
+        "ما زال ناقصًا: {list}",
+    "xp.brief.miss.audience":
+        "اللاعبون",
+    "xp.brief.miss.minDevice":
+        "الجهاز",
+    "xp.brief.miss.verbs":
+        "أفعال اللعب",
+    "xp.brief.miss.loopText":
+        "الحلقة",
+    "xp.brief.miss.requirements":
+        "المتطلبات",
+    "xp.brief.save":
+        "حفظ المسودة",
+    "xp.brief.submit":
+        "إرسال لاعتماد G0",
+    "xp.brief.sent":
+        "أُرسل لاعتماد G0 بانتظار المشرف.",
+    "xp.brief.submitted":
+        "أرسلها خبير لاعتماد G0.",
+    "xp.brief.lock":
+        "اعتماد G0",
+    "xp.brief.lockedOk":
+        "اعتُمدت المواصفات كإصدار 1.0.",
+    "xp.change.title":
+        "طلبات التغيير",
+    "xp.change.rule":
+        "لا تتغير المواصفات المعتمدة إلا بطلب يوافق عليه مشرف آخر؛ وكل تغيير يرفع الإصدار.",
+    "xp.change.reason":
+        "سبب التغيير",
+    "xp.change.loop":
+        "حلقة جديدة (اتركها فارغة للإبقاء)",
+    "xp.change.add":
+        "إضافة متطلب (اختياري)",
+    "xp.change.retire":
+        "إيقاف {code}",
+    "xp.change.send":
+        "إرسال طلب التغيير",
+    "xp.change.sent":
+        "أُرسل بانتظار المشرف.",
+    "xp.change.approve":
+        "الموافقة والتطبيق",
+    "xp.change.reject":
+        "رفض",
+    "xp.change.approved":
+        "تمت الموافقة؛ للمواصفات إصدار جديد.",
+    "xp.change.rejected":
+        "تم الرفض.",
+    "xp.gate.subject":
+        "اللعبة",
+    "xp.gate.ordered":
+        "ألعاب مطلوبة (G0–G4)",
+    "xp.gate.selfSent":
+        "ألعاب أرسلتها الاستوديوهات (G3–G4)",
+    "xp.gate.openTrack":
+        "فتح G3–G4 للعبة معتمدة",
+    "xp.gate.G0":
+        "اعتماد المواصفات",
+    "xp.gate.G1":
+        "أول نسخة قابلة للعب",
+    "xp.gate.G2":
+        "اعتماد الحلقة",
+    "xp.gate.G3":
+        "جاهزة للإطلاق التجريبي",
+    "xp.gate.G4":
+        "الإطلاق",
+    "xp.gate.G0.need":
+        "المواصفات واللاعبون والحلقة وشروط الاستبعاد والحدود.",
+    "xp.gate.G1.need":
+        "حلقة كاملة على هاتفين حقيقيين. الفيديو لا يُحتسب.",
+    "xp.gate.G2.need":
+        "المراحل والصعوبة والمحتوى؛ الالتزامات الأربعة.",
+    "xp.gate.G3.need":
+        "نموذج معتمد (توقيع خبير أو اثنين).",
+    "xp.gate.G4.need":
+        "تحقق الحدود بعد الإطلاق التجريبي وقرار «التوسيع».",
+    "xp.gate.who":
+        "لا مراجع بعد",
+    "xp.gate.payout":
+        "تُفتح دفعة {pct}% عند النجاح",
+    "xp.gate.paid":
+        "تم دفع {pct}%",
+    "xp.gate.passed":
+        "ناجح",
+    "xp.gate.changes":
+        "يحتاج تعديلًا",
+    "xp.gate.notYet":
+        "لم يحن بعد",
+    "xp.gate.reviewing":
+        "قيد المراجعة",
+    "xp.gate.evidenceFor":
+        "أدلة {gate}",
+    "xp.gate.decide":
+        "القرار",
+    "xp.gate.stopTitle":
+        "قاعدة الإيقاف",
+    "xp.gate.stopRule":
+        "إن لم تنجح G1: أعد التصميم أو غيّر الاستوديو، دون إضافة عمل جديد.",
+    "xp.gate.approve":
+        "نجاح {gate}",
+    "xp.gate.approved":
+        "سُجّلت موافقتك.",
+    "xp.gate.note":
+        "ملاحظة: ما يجب تغييره",
+    "xp.gate.needsWork":
+        "يحتاج تعديلًا",
+    "xp.gate.g0Hint":
+        "تنجح G0 عندما يرسل خبير F1 المواصفات ويعتمدها مشرف في «مواصفات اللعبة».",
+    "xp.gate.markPaid":
+        "تسجيل دفع {pct}%",
+    "xp.gate.payoutRule":
+        "تُدفع الألعاب المطلوبة حسب المراحل الناجحة؛ Game9K يسجّل فقط.",
+    "xp.stop.REDESIGN":
+        "إعادة التصميم",
+    "xp.stop.SWITCH_STUDIO":
+        "تغيير الاستوديو",
+    "xp.ev.BUILD":
+        "نسخة",
+    "xp.ev.DEVICE":
+        "تشغيل على جهاز حقيقي",
+    "xp.ev.METRIC":
+        "قياس",
+    "xp.ev.PLAYTEST":
+        "تجربة لعب بإشراف",
+    "xp.ev.DOC":
+        "مستند",
+    "xp.ev.VIDEO":
+        "فيديو",
+    "xp.ev.SLIDE":
+        "شرائح",
+    "xp.ev.st.PENDING":
+        "للمراجعة",
+    "xp.ev.st.OK":
+        "مقبول",
+    "xp.ev.st.REVIEW":
+        "يحتاج مراجعة",
+    "xp.ev.reference":
+        "للاطلاع فقط؛ لا يُعدّ دليلًا.",
+    "xp.ev.none":
+        "لا أدلة بعد.",
+    "xp.ev.kind":
+        "نوع الدليل",
+    "xp.ev.title":
+        "العنوان، مثل: النسخة 0.4.1",
+    "xp.ev.device":
+        "الهاتف، مثل: Samsung A15",
+    "xp.ev.detail":
+        "التفاصيل (تحميل 3.8 ث عبر 4G…)",
+    "xp.ev.url":
+        "رابط (https)",
+    "xp.ev.add":
+        "إضافة دليل",
+    "xp.ev.status":
+        "نتيجة المراجعة",
+    "xp.form.progress":
+        "{n}/{total} من الألعاب المختارة معتمدة",
+    "xp.form.deadline":
+        "الهدف: اعتماد الجميع قبل 31/3/2027.",
+    "xp.form.new":
+        "نموذج جديد",
+    "xp.form.game":
+        "معرّف اللعبة (slug)",
+    "xp.form.version":
+        "الإصدار، مثل 1.4.2",
+    "xp.form.hash":
+        "رمز النسخة",
+    "xp.form.brief":
+        "المواصفات",
+    "xp.form.noBrief":
+        "بدون مواصفات (لعبة موجودة)",
+    "xp.form.create":
+        "إنشاء النموذج",
+    "xp.form.none":
+        "لا نماذج بعد.",
+    "xp.form.pick":
+        "اختر نموذجًا أو أنشئ واحدًا.",
+    "xp.form.risk":
+        "مخاطر عالية",
+    "xp.form.signs":
+        "{n}/{of} توقيع",
+    "xp.form.st.VERIFIED":
+        "معتمد",
+    "xp.form.st.SUPERSEDED":
+        "نسخة قديمة",
+    "xp.form.st.CHANGES":
+        "يحتاج تعديلًا",
+    "xp.form.play":
+        "جرّب اللعبة",
+    "xp.form.devices":
+        "الأجهزة المجرَّبة",
+    "xp.form.riskHigh":
+        "لعبة عالية المخاطر (توقيع خبيرين)",
+    "xp.form.riskHint":
+        "موجهة لمن دون 13، أو فيها محتوى من اللاعبين أو لعب مع آخرين، أو مشتريات.",
+    "xp.form.commitments":
+        "التزامات الاستوديو الأربعة",
+    "xp.form.noKill":
+        "لا ينطبق أي شرط",
+    "xp.form.signers":
+        "التوقيعات",
+    "xp.form.scale":
+        "مقياس التجربة · {n} مختبِرين",
+    "xp.form.under":
+        "{n} أقل من 4",
+    "xp.form.playtesters":
+        "عدد المختبِرين (≥ {min})",
+    "xp.score.learn":
+        "يُفهم دون قراءة",
+    "xp.score.impact":
+        "الأفعال تغيّر العالم",
+    "xp.score.snappy":
+        "استجابة سريعة بلا انتظار",
+    "xp.score.agency":
+        "اللاعب يقرّر",
+    "xp.score.retry":
+        "الخسارة لا تُحبِط، إعادة فورية",
+    "xp.score.midrange":
+        "واضحة وجميلة على الهواتف المتوسطة",
+    "xp.score.age":
+        "مناسب للعمر المذكور",
+    "xp.score.noBait":
+        "لا إغراء ولا إعلانات إجبارية",
+    "xp.form.note":
+        "ملاحظة للاستوديو",
+    "xp.form.problem.commitments":
+        "لم تتحقق الالتزامات الأربعة",
+    "xp.form.problem.kills":
+        "ينطبق شرط استبعاد",
+    "xp.form.problem.scores":
+        "بند أقل من 4/5 أو بلا تقييم",
+    "xp.form.problem.playtesters":
+        "أقل من {min} مختبِرين",
+    "xp.form.changes":
+        "يحتاج تعديلًا · أبلغ الاستوديو",
+    "xp.form.changesSent":
+        "أُعيد إلى «يحتاج تعديلًا».",
+    "xp.form.sign":
+        "وقّع",
+    "xp.form.resend":
+        "إرسال رمز جديد",
+    "xp.form.codeSent":
+        "أُرسل رمز من 6 أرقام إلى بريدك، ينتهي بعد {min} دقائق.",
+    "xp.form.code":
+        "رمز من 6 أرقام",
+    "xp.form.confirm":
+        "توقيع",
+    "xp.form.signed":
+        "تم التوقيع. شكرًا.",
+    "xp.form.needs":
+        "تحتاج هذه اللعبة إلى توقيع {n} خبير مختلف.",
+    "xp.form.verifiedOn":
+        "اعتُمدت في {date}",
+    "xp.form.newBuild":
+        "نسخة جديدة، تحتاج اعتمادًا جديدًا",
+    "xp.form.superseded":
+        "الشارة متوقفة حتى اعتماد نموذج جديد.",
+    "xp.soft.game":
+        "لعبة في الإطلاق التجريبي",
+    "xp.soft.none":
+        "لا توجد لعبة في الإطلاق التجريبي.",
+    "xp.soft.title":
+        "{game} · إطلاق تجريبي",
+    "xp.soft.sample":
+        "{players} لاعب · {loads} فتح",
+    "xp.soft.few":
+        "أقل من 30 لاعبًا: لا تُحتسب الأرقام الآلية بعد.",
+    "xp.soft.metric":
+        "المؤشر",
+    "xp.soft.result":
+        "النتيجة",
+    "xp.soft.threshold":
+        "الحد",
+    "xp.soft.manual":
+        "يدويًا من تقرير الاستوديو",
+    "xp.soft.pass":
+        "محقّق",
+    "xp.soft.fail":
+        "غير محقّق",
+    "xp.soft.decision":
+        "القرار",
+    "xp.soft.reason":
+        "السبب، وما يجب إصلاحه إن لم يتحقق",
+    "xp.decision.EXPAND":
+        "التوسيع",
+    "xp.decision.FIX_RETRY":
+        "أصلح ثم أعد المحاولة",
+    "xp.decision.STOP":
+        "إيقاف",
+    "xp.soft.noExpand":
+        "«التوسيع» متاح فقط عند تحقق كل الحدود.",
+    "xp.soft.adminDecides":
+        "يقرّر المشرف؛ ويرى الخبراء الجدول نفسه.",
+    "xp.soft.studioSees":
+        "يرى الاستوديو الجدول والسبب نفسيهما في صفحته.",
+    "xp.soft.defaults":
+        "حدود العودة الافتراضية",
+    "xp.soft.defaultsHint":
+        "المقترح 30% و12%؛ تُعدَّل بعد شهرين من البيانات. تحتفظ المواصفات المعتمدة بحدودها.",
+    "xp.ex.invite":
+        "دعوة خبير",
+    "xp.ex.email":
+        "بريد حساب Game9K",
+    "xp.ex.field":
+        "المجال",
+    "xp.ex.fieldHint":
+        "تصميم الألعاب، علم النفس…",
+    "xp.ex.tier":
+        "المستوى",
+    "xp.ex.f1":
+        "F1 · يكتب المواصفات ويوقّع المراحل",
+    "xp.ex.f2":
+        "F2 · يوقّع نماذج الاعتماد",
+    "xp.ex.note":
+        "يحتاج الشخص إلى حساب Game9K. يظهر المجال فقط علنًا، دون الاسم أو البريد.",
+    "xp.ex.inviteBtn":
+        "دعوة",
+    "xp.ex.list":
+        "الخبراء النشطون: {n}",
+    "xp.ex.none":
+        "لم تتم دعوة أحد بعد.",
+    "xp.ex.revoke":
+        "إلغاء",
+    "xp.ex.restore":
+        "استعادة",
+    "xp.ex.revoked":
+        "ملغى",
+    "xp.badge.title":
+        "اعتمد خبراء هذه اللعبة",
+    "xp.badge.smooth":
+        "تعمل بسلاسة على الهواتف المتوسطة",
+    "xp.badge.noReading":
+        "تُفهم دون قراءة",
+    "xp.badge.age":
+        "مناسبة للعمر المذكور، بلا قمار",
+    "xp.badge.who":
+        "{who} · {date} · الإصدار {v}",
+    "xp.badge.short":
+        "معتمد من خبراء",
+    "xp.err.unauthorized":
+        "يرجى تسجيل الدخول.",
+    "xp.err.forbidden":
+        "لا تملك صلاحية ذلك.",
+    "xp.err.not_found":
+        "غير موجود.",
+    "xp.err.invalid":
+        "لم ينجح ذلك. تحقّق من البيانات وأعد المحاولة.",
+    "xp.err.locked":
+        "المواصفات معتمدة: غيّرها عبر طلب تغيير.",
+    "xp.err.order":
+        "المرحلة السابقة لم تنجح.",
+    "xp.err.evidence":
+        "تنقص أدلة معتبرة (الفيديو والشرائح لا تُحتسب).",
+    "xp.err.devices":
+        "تحتاج G1 إلى هاتفين حقيقيين مختلفين.",
+    "xp.err.stop_rule":
+        "قاعدة الإيقاف: عند فشل G1 اختر إعادة التصميم أو تغيير الاستوديو دون متطلبات جديدة.",
+    "xp.err.not_ready":
+        "غير جاهز بعد (انظر الأسطر الحمراء).",
+    "xp.err.signed":
+        "موقَّع بالفعل: لا يمكن التعديل، أو وقّعت مسبقًا.",
+    "xp.err.code":
+        "الرمز خاطئ أو منتهٍ. اطلب رمزًا جديدًا.",
+    "xp.err.mail":
+        "تعذّر إرسال بريد الرمز. حاول لاحقًا أو أبلغ المشرف.",
+    "xp.err.conflict":
+        "تضارب مصالح: أنت عضو في استوديو هذه اللعبة.",
+    "xp.err.thresholds":
+        "لا يمكن التوسيع: مؤشر دون الحد.",
+    "xp.err.same_person":
+        "يجب أن يوافق شخص آخر.",
+    "xp.err.open_change":
+        "هناك طلب تغيير قيد الانتظار.",
+    "xp.err.verified":
+        "تحتاج اللعبة إلى نموذج معتمد.",
+    "xp.err.expand":
+        "يلزم قرار «التوسيع» بعد الإطلاق التجريبي.",
+    "xp.err.approved":
+        "يجب اعتماد لعبة الاستوديو أولًا في مسار الإرسال.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };

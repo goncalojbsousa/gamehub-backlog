@@ -3459,6 +3459,498 @@ const ko: Catalogue = {
     "story.lanterns":
         "행성에 뗏 등불이 걸려 있어요",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "전문가",
+    "xp.title":
+        "전문가: 게임 인증과 방향",
+    "xp.subtitle":
+        "전문가가 기획서를 쓰고 단계를 검토하며 인증서에 서명합니다. 플레이 중에는 게임만 보입니다.",
+    "xp.backAdmin":
+        "관리",
+    "xp.role.expert":
+        "역할: 전문가 {tier} · {field}",
+    "xp.role.admin":
+        "역할: 관리자",
+    "xp.pendingChanges":
+        "변경 요청 {n}건 대기 중",
+    "xp.view.brief":
+        "게임 기획서",
+    "xp.view.gates":
+        "단계 검토",
+    "xp.view.verify":
+        "인증서",
+    "xp.view.soft":
+        "소프트 런칭",
+    "xp.view.experts":
+        "전문가",
+    "xp.version":
+        "v{v}",
+    "xp.saved":
+        "저장했습니다.",
+    "xp.remove":
+        "삭제",
+    "xp.open":
+        "열기",
+    "xp.you":
+        "나",
+    "xp.kills":
+        "즉시 탈락 조건",
+    "xp.kill.gambling":
+        "도박, 사행성, 룰렛, 유료 상자",
+    "xp.kill.strangers":
+        "낯선 사람과의 채팅, 동의 없는 추적 SDK",
+    "xp.kill.highEnd":
+        "고사양 기기나 제작자 기기에서만 실행",
+    "xp.kill.unlicensed":
+        "저작권 없는 그림, 음악, 캐릭터 사용",
+    "xp.thresholds":
+        "소프트 런칭 후 확대 기준",
+    "xp.metric.crashFreePct":
+        "충돌 없음",
+    "xp.metric.loadSec":
+        "로딩 시간(중앙값)",
+    "xp.metric.firstRoundPct":
+        "첫 판 완료",
+    "xp.metric.likePct":
+        "좋아요",
+    "xp.metric.d1Pct":
+        "1일차 재방문",
+    "xp.metric.d7Pct":
+        "7일차 재방문",
+    "xp.verb.steer":
+        "조종",
+    "xp.verb.fix":
+        "고치기",
+    "xp.verb.build":
+        "짓기",
+    "xp.verb.dodge":
+        "피하기",
+    "xp.verb.match":
+        "맞추기",
+    "xp.verb.explore":
+        "탐험",
+    "xp.brief.new":
+        "새 기획서",
+    "xp.brief.titleHint":
+        "게임 이름(예: 별다리)",
+    "xp.brief.create":
+        "기획서 만들기",
+    "xp.brief.none":
+        "아직 기획서가 없습니다.",
+    "xp.brief.pick":
+        "왼쪽에서 기획서를 고르세요.",
+    "xp.brief.status.DRAFT":
+        "초안",
+    "xp.brief.status.LOCKED":
+        "G0 확정",
+    "xp.brief.status.CANCELLED":
+        "취소됨",
+    "xp.brief.title":
+        "게임 이름",
+    "xp.brief.audience":
+        "주요 플레이어",
+    "xp.brief.minDevice":
+        "최소 기기",
+    "xp.brief.verbs":
+        "플레이 동사(1–3개)",
+    "xp.brief.loop":
+        "핵심 루프 {s}초",
+    "xp.brief.loopText":
+        "한 루프에서 일어나는 일",
+    "xp.brief.reqs":
+        "코드가 붙은 요구사항",
+    "xp.brief.reqKind":
+        "요구사항 분류",
+    "xp.brief.reqText":
+        "요구사항",
+    "xp.brief.reqOwner":
+        "담당",
+    "xp.brief.addReq":
+        "+ 요구사항 추가",
+    "xp.brief.extraKill":
+        "추가 탈락 조건",
+    "xp.brief.addKill":
+        "+ 조건 추가",
+    "xp.brief.studio":
+        "읽고 견적을 낼 스튜디오",
+    "xp.brief.missing":
+        "부족: {list}",
+    "xp.brief.miss.audience":
+        "플레이어",
+    "xp.brief.miss.minDevice":
+        "기기",
+    "xp.brief.miss.verbs":
+        "동사",
+    "xp.brief.miss.loopText":
+        "루프",
+    "xp.brief.miss.requirements":
+        "요구사항",
+    "xp.brief.save":
+        "초안 저장",
+    "xp.brief.submit":
+        "G0 확정 요청",
+    "xp.brief.sent":
+        "G0 요청 완료, 관리자 대기 중.",
+    "xp.brief.submitted":
+        "전문가가 G0 확정을 요청했습니다.",
+    "xp.brief.lock":
+        "G0 확정",
+    "xp.brief.lockedOk":
+        "기획서를 1.0으로 확정했습니다.",
+    "xp.change.title":
+        "변경 요청",
+    "xp.change.rule":
+        "확정된 기획서는 요청자가 아닌 관리자가 승인한 요청으로만 바뀌며, 바뀔 때마다 버전이 올라갑니다.",
+    "xp.change.reason":
+        "변경 이유",
+    "xp.change.loop":
+        "새 루프(비우면 유지)",
+    "xp.change.add":
+        "요구사항 추가(선택)",
+    "xp.change.retire":
+        "{code} 폐지",
+    "xp.change.send":
+        "변경 요청 보내기",
+    "xp.change.sent":
+        "보냈습니다. 관리자 승인 대기 중.",
+    "xp.change.approve":
+        "승인하고 적용",
+    "xp.change.reject":
+        "거절",
+    "xp.change.approved":
+        "승인했습니다. 기획서가 새 버전이 되었습니다.",
+    "xp.change.rejected":
+        "거절했습니다.",
+    "xp.gate.subject":
+        "게임",
+    "xp.gate.ordered":
+        "주문 게임(G0–G4)",
+    "xp.gate.selfSent":
+        "스튜디오 자체 제출(G3–G4)",
+    "xp.gate.openTrack":
+        "승인된 게임에 G3–G4 열기",
+    "xp.gate.G0":
+        "기획서 확정",
+    "xp.gate.G1":
+        "첫 플레이 가능 버전",
+    "xp.gate.G2":
+        "루프 확정",
+    "xp.gate.G3":
+        "소프트 런칭 준비",
+    "xp.gate.G4":
+        "출시",
+    "xp.gate.G0.need":
+        "기획서, 플레이어, 루프, 탈락 조건, 기준.",
+    "xp.gate.G1.need":
+        "실제 폰 2대에서 한 루프 완주. 영상은 인정 안 됨.",
+    "xp.gate.G2.need":
+        "스테이지, 난이도, 콘텐츠; 4가지 약속.",
+    "xp.gate.G3.need":
+        "인증서 통과(전문가 1~2명 서명).",
+    "xp.gate.G4.need":
+        "기준 충족, \"확대\" 결정.",
+    "xp.gate.who":
+        "아직 검토자 없음",
+    "xp.gate.payout":
+        "통과 시 {pct}% 지급",
+    "xp.gate.paid":
+        "{pct}% 지급 완료",
+    "xp.gate.passed":
+        "통과",
+    "xp.gate.changes":
+        "수정 필요",
+    "xp.gate.notYet":
+        "아직",
+    "xp.gate.reviewing":
+        "검토 중",
+    "xp.gate.evidenceFor":
+        "{gate} 증거",
+    "xp.gate.decide":
+        "결정",
+    "xp.gate.stopTitle":
+        "중단 규칙",
+    "xp.gate.stopRule":
+        "G1 실패 시 설계를 고치거나 스튜디오를 바꾸고, 일을 더하지 않습니다.",
+    "xp.gate.approve":
+        "{gate} 통과",
+    "xp.gate.approved":
+        "승인이 기록되었습니다.",
+    "xp.gate.note":
+        "메모: 고칠 점",
+    "xp.gate.needsWork":
+        "수정 필요",
+    "xp.gate.g0Hint":
+        "F1 전문가가 요청하고 관리자가 \"게임 기획서\"에서 확정하면 G0 통과.",
+    "xp.gate.markPaid":
+        "{pct}% 지급 기록",
+    "xp.gate.payoutRule":
+        "주문 게임은 통과한 단계마다 지급; Game9K는 기록만 합니다.",
+    "xp.stop.REDESIGN":
+        "설계 수정",
+    "xp.stop.SWITCH_STUDIO":
+        "스튜디오 변경",
+    "xp.ev.BUILD":
+        "빌드",
+    "xp.ev.DEVICE":
+        "실기기 실행",
+    "xp.ev.METRIC":
+        "측정값",
+    "xp.ev.PLAYTEST":
+        "관찰 플레이테스트",
+    "xp.ev.DOC":
+        "문서",
+    "xp.ev.VIDEO":
+        "영상",
+    "xp.ev.SLIDE":
+        "슬라이드",
+    "xp.ev.st.PENDING":
+        "확인 대기",
+    "xp.ev.st.OK":
+        "통과",
+    "xp.ev.st.REVIEW":
+        "재확인",
+    "xp.ev.reference":
+        "참고용이며 증거로 인정되지 않습니다.",
+    "xp.ev.none":
+        "아직 증거가 없습니다.",
+    "xp.ev.kind":
+        "증거 종류",
+    "xp.ev.title":
+        "제목(예: 빌드 0.4.1)",
+    "xp.ev.device":
+        "폰(예: Samsung A15)",
+    "xp.ev.detail":
+        "세부(4G에서 3.8초…)",
+    "xp.ev.url":
+        "링크(https)",
+    "xp.ev.add":
+        "증거 추가",
+    "xp.ev.status":
+        "확인 결과",
+    "xp.form.progress":
+        "엄선 게임 {total}개 중 {n}개 인증",
+    "xp.form.deadline":
+        "목표: 2027년 3월 31일까지 모두 인증.",
+    "xp.form.new":
+        "새 인증서",
+    "xp.form.game":
+        "게임 ID(slug)",
+    "xp.form.version":
+        "버전(예: 1.4.2)",
+    "xp.form.hash":
+        "빌드 해시",
+    "xp.form.brief":
+        "기획서",
+    "xp.form.noBrief":
+        "기획서 없음(기존 게임)",
+    "xp.form.create":
+        "인증서 만들기",
+    "xp.form.none":
+        "아직 인증서가 없습니다.",
+    "xp.form.pick":
+        "인증서를 고르거나 새로 만드세요.",
+    "xp.form.risk":
+        "고위험",
+    "xp.form.signs":
+        "서명 {n}/{of}",
+    "xp.form.st.VERIFIED":
+        "인증됨",
+    "xp.form.st.SUPERSEDED":
+        "이전 버전",
+    "xp.form.st.CHANGES":
+        "수정 필요",
+    "xp.form.play":
+        "체험하기",
+    "xp.form.devices":
+        "테스트한 기기",
+    "xp.form.riskHigh":
+        "고위험 게임(전문가 2명 서명)",
+    "xp.form.riskHint":
+        "13세 미만 대상, 사용자 제작·함께 플레이, 인앱 구매가 있는 경우.",
+    "xp.form.commitments":
+        "스튜디오의 4가지 약속",
+    "xp.form.noKill":
+        "해당 조건 없음",
+    "xp.form.signers":
+        "서명",
+    "xp.form.scale":
+        "경험 척도 · 플레이테스터 {n}명",
+    "xp.form.under":
+        "4 미만 {n}개",
+    "xp.form.playtesters":
+        "관찰한 플레이테스터 수(≥ {min})",
+    "xp.score.learn":
+        "읽지 않아도 이해된다",
+    "xp.score.impact":
+        "조작이 세계를 바꾼다",
+    "xp.score.snappy":
+        "빠른 반응, 기다림 없음",
+    "xp.score.agency":
+        "플레이어가 결정한다",
+    "xp.score.retry":
+        "져도 지치지 않고 바로 재도전",
+    "xp.score.midrange":
+        "중급 폰에서도 선명하고 보기 좋다",
+    "xp.score.age":
+        "표시된 연령에 맞다",
+    "xp.score.noBait":
+        "낚시·강제 광고 없음",
+    "xp.form.note":
+        "스튜디오에 남길 메모",
+    "xp.form.problem.commitments":
+        "4가지 약속이 모두 통과하지 않음",
+    "xp.form.problem.kills":
+        "탈락 조건에 해당",
+    "xp.form.problem.scores":
+        "4/5 미만이거나 미채점 항목 있음",
+    "xp.form.problem.playtesters":
+        "플레이테스터 {min}명 미만",
+    "xp.form.changes":
+        "수정 필요 · 스튜디오에 보내기",
+    "xp.form.changesSent":
+        "\"수정 필요\"로 돌렸습니다.",
+    "xp.form.sign":
+        "서명하기",
+    "xp.form.resend":
+        "코드 다시 보내기",
+    "xp.form.codeSent":
+        "6자리 코드를 이메일로 보냈습니다. {min}분 후 만료됩니다.",
+    "xp.form.code":
+        "6자리 코드",
+    "xp.form.confirm":
+        "서명",
+    "xp.form.signed":
+        "서명했습니다. 감사합니다.",
+    "xp.form.needs":
+        "이 게임은 서로 다른 전문가 {n}명의 서명이 필요합니다.",
+    "xp.form.verifiedOn":
+        "{date} 인증",
+    "xp.form.newBuild":
+        "새 버전, 다시 인증 필요",
+    "xp.form.superseded":
+        "새 인증 전까지 배지가 꺼집니다.",
+    "xp.soft.game":
+        "소프트 런칭 중인 게임",
+    "xp.soft.none":
+        "소프트 런칭 중인 게임이 없습니다.",
+    "xp.soft.title":
+        "{game} · 소프트 런칭",
+    "xp.soft.sample":
+        "플레이어 {players}명 · 실행 {loads}회",
+    "xp.soft.few":
+        "플레이어 30명 미만: 자동 수치는 아직 반영되지 않습니다.",
+    "xp.soft.metric":
+        "지표",
+    "xp.soft.result":
+        "결과",
+    "xp.soft.threshold":
+        "기준",
+    "xp.soft.manual":
+        "스튜디오 보고서에서 직접 입력",
+    "xp.soft.pass":
+        "달성",
+    "xp.soft.fail":
+        "미달",
+    "xp.soft.decision":
+        "결정",
+    "xp.soft.reason":
+        "이유와 미달 시 고칠 점",
+    "xp.decision.EXPAND":
+        "확대",
+    "xp.decision.FIX_RETRY":
+        "고친 뒤 재시도",
+    "xp.decision.STOP":
+        "중단",
+    "xp.soft.noExpand":
+        "모든 지표가 기준을 넘어야 \"확대\"할 수 있습니다.",
+    "xp.soft.adminDecides":
+        "관리자가 결정하며 전문가도 같은 표를 봅니다.",
+    "xp.soft.studioSees":
+        "스튜디오도 자기 페이지에서 같은 표와 이유를 봅니다.",
+    "xp.soft.defaults":
+        "기본 재방문 기준",
+    "xp.soft.defaultsHint":
+        "제안값 30%와 12%, 데이터 2개월 후 조정. 확정된 기획서는 자기 기준을 유지합니다.",
+    "xp.ex.invite":
+        "전문가 초대",
+    "xp.ex.email":
+        "Game9K 계정 이메일",
+    "xp.ex.field":
+        "분야",
+    "xp.ex.fieldHint":
+        "게임 디자인, 심리학…",
+    "xp.ex.tier":
+        "등급",
+    "xp.ex.f1":
+        "F1 · 기획서 작성, 단계 서명",
+    "xp.ex.f2":
+        "F2 · 인증서 서명",
+    "xp.ex.note":
+        "Game9K 계정이 필요합니다. 공개 화면에는 분야만 보이고 이름·이메일은 보이지 않습니다.",
+    "xp.ex.inviteBtn":
+        "초대",
+    "xp.ex.list":
+        "활동 중인 전문가: {n}",
+    "xp.ex.none":
+        "아직 초대한 사람이 없습니다.",
+    "xp.ex.revoke":
+        "해제",
+    "xp.ex.restore":
+        "복원",
+    "xp.ex.revoked":
+        "해제됨",
+    "xp.badge.title":
+        "전문가가 인증한 게임",
+    "xp.badge.smooth":
+        "중급 폰에서도 부드럽게 실행",
+    "xp.badge.noReading":
+        "글을 읽지 않아도 이해된다",
+    "xp.badge.age":
+        "표시 연령에 맞고 도박 요소 없음",
+    "xp.badge.who":
+        "{who} · {date} · v{v}",
+    "xp.badge.short":
+        "전문가 인증",
+    "xp.err.unauthorized":
+        "로그인하세요.",
+    "xp.err.forbidden":
+        "권한이 없습니다.",
+    "xp.err.not_found":
+        "찾을 수 없습니다.",
+    "xp.err.invalid":
+        "실패했습니다. 내용을 확인하고 다시 시도하세요.",
+    "xp.err.locked":
+        "확정된 기획서입니다: 변경 요청으로 바꾸세요.",
+    "xp.err.order":
+        "이전 단계가 통과되지 않았습니다.",
+    "xp.err.evidence":
+        "인정되는 증거가 없습니다(영상·슬라이드 제외).",
+    "xp.err.devices":
+        "G1은 서로 다른 실제 폰 2대가 필요합니다.",
+    "xp.err.stop_rule":
+        "중단 규칙: G1 수정 시 설계 수정이나 스튜디오 변경, 새 요구사항 추가 불가.",
+    "xp.err.not_ready":
+        "아직 조건이 맞지 않습니다(빨간 줄 참고).",
+    "xp.err.signed":
+        "이미 서명됨: 수정할 수 없거나 이미 서명했습니다.",
+    "xp.err.code":
+        "코드가 틀렸거나 만료되었습니다. 새로 받으세요.",
+    "xp.err.mail":
+        "코드 이메일을 보내지 못했습니다. 나중에 다시 하거나 관리자에게 알리세요.",
+    "xp.err.conflict":
+        "이해 충돌: 이 게임 스튜디오의 멤버입니다.",
+    "xp.err.thresholds":
+        "확대 불가: 기준 미달 지표가 있습니다.",
+    "xp.err.same_person":
+        "다른 사람이 승인해야 합니다.",
+    "xp.err.open_change":
+        "이미 대기 중인 변경 요청이 있습니다.",
+    "xp.err.verified":
+        "게임에 통과한 인증서가 필요합니다.",
+    "xp.err.expand":
+        "소프트 런칭 후 \"확대\" 결정이 필요합니다.",
+    "xp.err.approved":
+        "스튜디오 게임은 먼저 제출 과정에서 승인되어야 합니다.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };

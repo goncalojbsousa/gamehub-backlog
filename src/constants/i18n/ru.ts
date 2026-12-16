@@ -3459,6 +3459,498 @@ const ru: Catalogue = {
     "story.lanterns":
         "На планете висят фонарики Тета",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "Эксперты",
+    "xp.title":
+        "Эксперты: проверка и направление игр",
+    "xp.subtitle":
+        "Эксперты пишут ТЗ, проверяют этапы и подписывают формы. Во время игры видна только игра.",
+    "xp.backAdmin":
+        "Админка",
+    "xp.role.expert":
+        "Роль: эксперт {tier} · {field}",
+    "xp.role.admin":
+        "Роль: ADMIN",
+    "xp.pendingChanges":
+        "Ждут решения запросов на изменение: {n}",
+    "xp.view.brief":
+        "ТЗ игры",
+    "xp.view.gates":
+        "Этапы",
+    "xp.view.verify":
+        "Проверка",
+    "xp.view.soft":
+        "Мягкий запуск",
+    "xp.view.experts":
+        "Эксперты",
+    "xp.version":
+        "версия {v}",
+    "xp.saved":
+        "Сохранено.",
+    "xp.remove":
+        "Убрать",
+    "xp.open":
+        "Открыть",
+    "xp.you":
+        "вы",
+    "xp.kills":
+        "Условия немедленного отказа",
+    "xp.kill.gambling":
+        "Азартные элементы, колёса удачи или платные лутбоксы",
+    "xp.kill.strangers":
+        "Открытый чат с незнакомцами или трекинг без согласия",
+    "xp.kill.highEnd":
+        "Работает только на мощных устройствах или у автора",
+    "xp.kill.unlicensed":
+        "Графика, музыка или персонажи без лицензии",
+    "xp.thresholds":
+        "Пороги расширения после мягкого запуска",
+    "xp.metric.crashFreePct":
+        "Без сбоев",
+    "xp.metric.loadSec":
+        "Загрузка (медиана)",
+    "xp.metric.firstRoundPct":
+        "Закончили первый раунд",
+    "xp.metric.likePct":
+        "Понравилось",
+    "xp.metric.d1Pct":
+        "Возврат на 1-й день",
+    "xp.metric.d7Pct":
+        "Возврат на 7-й день",
+    "xp.verb.steer":
+        "Управлять",
+    "xp.verb.fix":
+        "Чинить",
+    "xp.verb.build":
+        "Строить",
+    "xp.verb.dodge":
+        "Уклоняться",
+    "xp.verb.match":
+        "Совмещать",
+    "xp.verb.explore":
+        "Исследовать",
+    "xp.brief.new":
+        "Новое ТЗ",
+    "xp.brief.titleHint":
+        "Название, напр. Звёздный мост",
+    "xp.brief.create":
+        "Создать ТЗ",
+    "xp.brief.none":
+        "ТЗ пока нет.",
+    "xp.brief.pick":
+        "Выберите ТЗ слева.",
+    "xp.brief.status.DRAFT":
+        "черновик",
+    "xp.brief.status.LOCKED":
+        "зафиксировано на G0",
+    "xp.brief.status.CANCELLED":
+        "отменено",
+    "xp.brief.title":
+        "Название игры",
+    "xp.brief.audience":
+        "Основные игроки",
+    "xp.brief.minDevice":
+        "Минимальное устройство",
+    "xp.brief.verbs":
+        "Игровые глаголы (1–3)",
+    "xp.brief.loop":
+        "Цикл {s} секунд",
+    "xp.brief.loopText":
+        "Что происходит за цикл",
+    "xp.brief.reqs":
+        "Требования с кодами",
+    "xp.brief.reqKind":
+        "Группа требования",
+    "xp.brief.reqText":
+        "Требование",
+    "xp.brief.reqOwner":
+        "Ответственный",
+    "xp.brief.addReq":
+        "+ Добавить требование",
+    "xp.brief.extraKill":
+        "Дополнительное условие отказа",
+    "xp.brief.addKill":
+        "+ Добавить условие",
+    "xp.brief.studio":
+        "Студия, приглашённая к оценке",
+    "xp.brief.missing":
+        "Не хватает: {list}",
+    "xp.brief.miss.audience":
+        "игроки",
+    "xp.brief.miss.minDevice":
+        "устройство",
+    "xp.brief.miss.verbs":
+        "глаголы",
+    "xp.brief.miss.loopText":
+        "цикл",
+    "xp.brief.miss.requirements":
+        "требования",
+    "xp.brief.save":
+        "Сохранить",
+    "xp.brief.submit":
+        "Отправить на G0",
+    "xp.brief.sent":
+        "Отправлено на G0, ждёт администратора.",
+    "xp.brief.submitted":
+        "Эксперт отправил на G0.",
+    "xp.brief.lock":
+        "Зафиксировать G0",
+    "xp.brief.lockedOk":
+        "ТЗ зафиксировано как версия 1.0.",
+    "xp.change.title":
+        "Запросы на изменение",
+    "xp.change.rule":
+        "Зафиксированное ТЗ меняется только по запросу, одобренному другим администратором; версия растёт.",
+    "xp.change.reason":
+        "Причина изменения",
+    "xp.change.loop":
+        "Новый цикл (пусто — без изменений)",
+    "xp.change.add":
+        "Добавить требование (необязательно)",
+    "xp.change.retire":
+        "Снять {code}",
+    "xp.change.send":
+        "Отправить запрос",
+    "xp.change.sent":
+        "Отправлено, ждёт администратора.",
+    "xp.change.approve":
+        "Одобрить и применить",
+    "xp.change.reject":
+        "Отклонить",
+    "xp.change.approved":
+        "Одобрено; у ТЗ новая версия.",
+    "xp.change.rejected":
+        "Отклонено.",
+    "xp.gate.subject":
+        "Игра",
+    "xp.gate.ordered":
+        "Заказные игры (G0–G4)",
+    "xp.gate.selfSent":
+        "Игры, присланные студиями (G3–G4)",
+    "xp.gate.openTrack":
+        "Открыть G3–G4 для одобренной игры",
+    "xp.gate.G0":
+        "ТЗ зафиксировано",
+    "xp.gate.G1":
+        "Первая играбельная версия",
+    "xp.gate.G2":
+        "Цикл зафиксирован",
+    "xp.gate.G3":
+        "Готово к мягкому запуску",
+    "xp.gate.G4":
+        "Запуск",
+    "xp.gate.G0.need":
+        "ТЗ, игроки, цикл, условия отказа, пороги.",
+    "xp.gate.G1.need":
+        "Полный цикл на 2 реальных телефонах. Видео не считается.",
+    "xp.gate.G2.need":
+        "Уровни, сложность, контент; 4 обязательства.",
+    "xp.gate.G3.need":
+        "Проверенная форма (1 или 2 подписи).",
+    "xp.gate.G4.need":
+        "Пороги выполнены, решение «Расширить».",
+    "xp.gate.who":
+        "пока никто",
+    "xp.gate.payout":
+        "После прохождения откроется оплата {pct}%",
+    "xp.gate.paid":
+        "Оплачено {pct}%",
+    "xp.gate.passed":
+        "Пройдено",
+    "xp.gate.changes":
+        "Нужны правки",
+    "xp.gate.notYet":
+        "Ещё не время",
+    "xp.gate.reviewing":
+        "На проверке",
+    "xp.gate.evidenceFor":
+        "Доказательства для {gate}",
+    "xp.gate.decide":
+        "Решение",
+    "xp.gate.stopTitle":
+        "Правило остановки",
+    "xp.gate.stopRule":
+        "Если G1 не пройден: переделать дизайн или сменить студию, без новых задач.",
+    "xp.gate.approve":
+        "{gate} пройден",
+    "xp.gate.approved":
+        "Ваше одобрение записано.",
+    "xp.gate.note":
+        "Заметка: что исправить",
+    "xp.gate.needsWork":
+        "Нужны правки",
+    "xp.gate.g0Hint":
+        "G0 пройден, когда эксперт F1 отправил ТЗ, а администратор зафиксировал его.",
+    "xp.gate.markPaid":
+        "Отметить оплату {pct}%",
+    "xp.gate.payoutRule":
+        "Заказные игры оплачиваются по пройденным этапам; Game9K только записывает.",
+    "xp.stop.REDESIGN":
+        "Переделать дизайн",
+    "xp.stop.SWITCH_STUDIO":
+        "Сменить студию",
+    "xp.ev.BUILD":
+        "Сборка",
+    "xp.ev.DEVICE":
+        "Запуск на устройстве",
+    "xp.ev.METRIC":
+        "Замер",
+    "xp.ev.PLAYTEST":
+        "Плейтест под наблюдением",
+    "xp.ev.DOC":
+        "Документ",
+    "xp.ev.VIDEO":
+        "Видео",
+    "xp.ev.SLIDE":
+        "Слайды",
+    "xp.ev.st.PENDING":
+        "Ждёт проверки",
+    "xp.ev.st.OK":
+        "Принято",
+    "xp.ev.st.REVIEW":
+        "Проверить снова",
+    "xp.ev.reference":
+        "Только для справки; не засчитывается.",
+    "xp.ev.none":
+        "Доказательств пока нет.",
+    "xp.ev.kind":
+        "Тип доказательства",
+    "xp.ev.title":
+        "Название, напр. Сборка 0.4.1",
+    "xp.ev.device":
+        "Телефон, напр. Samsung A15",
+    "xp.ev.detail":
+        "Детали (загрузка 3,8 с по 4G…)",
+    "xp.ev.url":
+        "Ссылка (https)",
+    "xp.ev.add":
+        "Добавить доказательство",
+    "xp.ev.status":
+        "Результат",
+    "xp.form.progress":
+        "Проверено {n}/{total} отобранных игр",
+    "xp.form.deadline":
+        "Цель: проверить все до 31.03.2027.",
+    "xp.form.new":
+        "Новая форма",
+    "xp.form.game":
+        "ID игры (slug)",
+    "xp.form.version":
+        "Версия, напр. 1.4.2",
+    "xp.form.hash":
+        "Хеш сборки",
+    "xp.form.brief":
+        "ТЗ",
+    "xp.form.noBrief":
+        "Без ТЗ (готовая игра)",
+    "xp.form.create":
+        "Создать форму",
+    "xp.form.none":
+        "Форм пока нет.",
+    "xp.form.pick":
+        "Выберите форму или создайте новую.",
+    "xp.form.risk":
+        "высокий риск",
+    "xp.form.signs":
+        "Подписей: {n}/{of}",
+    "xp.form.st.VERIFIED":
+        "Подтверждено",
+    "xp.form.st.SUPERSEDED":
+        "Старая версия",
+    "xp.form.st.CHANGES":
+        "Нужны правки",
+    "xp.form.play":
+        "Попробовать",
+    "xp.form.devices":
+        "На каких устройствах",
+    "xp.form.riskHigh":
+        "Игра высокого риска (2 эксперта)",
+    "xp.form.riskHint":
+        "Для детей до 13, контент игроков, игра с другими или покупки.",
+    "xp.form.commitments":
+        "4 обязательства студии",
+    "xp.form.noKill":
+        "Ни одно условие не нарушено",
+    "xp.form.signers":
+        "Подписи",
+    "xp.form.scale":
+        "Шкала опыта · {n} тестеров",
+    "xp.form.under":
+        "Ниже 4: {n}",
+    "xp.form.playtesters":
+        "Тестеров просмотрено (≥ {min})",
+    "xp.score.learn":
+        "Понятно без чтения",
+    "xp.score.impact":
+        "Действия меняют мир",
+    "xp.score.snappy":
+        "Быстрый отклик без ожидания",
+    "xp.score.agency":
+        "Игрок решает сам",
+    "xp.score.retry":
+        "Проигрыш не злит, повтор сразу",
+    "xp.score.midrange":
+        "Чётко и красиво на среднем телефоне",
+    "xp.score.age":
+        "Подходит заявленному возрасту",
+    "xp.score.noBait":
+        "Без приманок и навязанной рекламы",
+    "xp.form.note":
+        "Заметка для студии",
+    "xp.form.problem.commitments":
+        "Не все 4 обязательства выполнены",
+    "xp.form.problem.kills":
+        "Нарушено условие отказа",
+    "xp.form.problem.scores":
+        "Есть пункт ниже 4/5 или без оценки",
+    "xp.form.problem.playtesters":
+        "Меньше {min} тестеров",
+    "xp.form.changes":
+        "Нужны правки · сообщить студии",
+    "xp.form.changesSent":
+        "Возвращено в «Нужны правки».",
+    "xp.form.sign":
+        "Подписать",
+    "xp.form.resend":
+        "Отправить новый код",
+    "xp.form.codeSent":
+        "Код из 6 цифр отправлен на почту; действует {min} минут.",
+    "xp.form.code":
+        "Код из 6 цифр",
+    "xp.form.confirm":
+        "Подписать",
+    "xp.form.signed":
+        "Подписано. Спасибо.",
+    "xp.form.needs":
+        "Нужно подписей разных экспертов: {n}.",
+    "xp.form.verifiedOn":
+        "Подтверждено {date}",
+    "xp.form.newBuild":
+        "Новая версия, проверить снова",
+    "xp.form.superseded":
+        "Значок скрыт до новой проверки.",
+    "xp.soft.game":
+        "Игра в мягком запуске",
+    "xp.soft.none":
+        "Нет игр в мягком запуске.",
+    "xp.soft.title":
+        "{game} · мягкий запуск",
+    "xp.soft.sample":
+        "Игроков: {players} · открытий: {loads}",
+    "xp.soft.few":
+        "Меньше 30 игроков: автоматические цифры пока не учитываются.",
+    "xp.soft.metric":
+        "Показатель",
+    "xp.soft.result":
+        "Результат",
+    "xp.soft.threshold":
+        "Порог",
+    "xp.soft.manual":
+        "вручную из отчёта студии",
+    "xp.soft.pass":
+        "Выполнено",
+    "xp.soft.fail":
+        "Не выполнено",
+    "xp.soft.decision":
+        "Решение",
+    "xp.soft.reason":
+        "Причина и что исправить",
+    "xp.decision.EXPAND":
+        "Расширить",
+    "xp.decision.FIX_RETRY":
+        "Исправить и повторить",
+    "xp.decision.STOP":
+        "Остановить",
+    "xp.soft.noExpand":
+        "«Расширить» — только если все пороги выполнены.",
+    "xp.soft.adminDecides":
+        "Решает администратор; эксперты видят ту же таблицу.",
+    "xp.soft.studioSees":
+        "Студия видит ту же таблицу и причину у себя.",
+    "xp.soft.defaults":
+        "Пороги возврата по умолчанию",
+    "xp.soft.defaultsHint":
+        "Предложено 30% и 12%; уточнить через 2 месяца. Зафиксированные ТЗ сохраняют свои.",
+    "xp.ex.invite":
+        "Пригласить эксперта",
+    "xp.ex.email":
+        "Email аккаунта Game9K",
+    "xp.ex.field":
+        "Область",
+    "xp.ex.fieldHint":
+        "Геймдизайн, психология…",
+    "xp.ex.tier":
+        "Уровень",
+    "xp.ex.f1":
+        "F1 · пишет ТЗ, подписывает этапы",
+    "xp.ex.f2":
+        "F2 · подписывает формы",
+    "xp.ex.note":
+        "Нужен аккаунт Game9K. Публично видна только область, без имени и почты.",
+    "xp.ex.inviteBtn":
+        "Пригласить",
+    "xp.ex.list":
+        "Активные эксперты: {n}",
+    "xp.ex.none":
+        "Пока никого не пригласили.",
+    "xp.ex.revoke":
+        "Отозвать",
+    "xp.ex.restore":
+        "Восстановить",
+    "xp.ex.revoked":
+        "отозван",
+    "xp.badge.title":
+        "Эксперты проверили эту игру",
+    "xp.badge.smooth":
+        "Плавно работает на средних телефонах",
+    "xp.badge.noReading":
+        "Понятно без чтения",
+    "xp.badge.age":
+        "Подходит возрасту, без азартных элементов",
+    "xp.badge.who":
+        "{who} · {date} · версия {v}",
+    "xp.badge.short":
+        "Проверено экспертами",
+    "xp.err.unauthorized":
+        "Войдите в аккаунт.",
+    "xp.err.forbidden":
+        "Нет прав на это действие.",
+    "xp.err.not_found":
+        "Не найдено.",
+    "xp.err.invalid":
+        "Не получилось. Проверьте данные и повторите.",
+    "xp.err.locked":
+        "ТЗ зафиксировано: меняйте через запрос.",
+    "xp.err.order":
+        "Предыдущий этап не пройден.",
+    "xp.err.evidence":
+        "Нет засчитываемых доказательств (видео и слайды не считаются).",
+    "xp.err.devices":
+        "Для G1 нужны 2 разных реальных телефона.",
+    "xp.err.stop_rule":
+        "Правило остановки: при провале G1 — переделать дизайн или сменить студию, без новых требований.",
+    "xp.err.not_ready":
+        "Ещё не готово (см. красные строки).",
+    "xp.err.signed":
+        "Уже подписано: изменить нельзя, или вы уже подписали.",
+    "xp.err.code":
+        "Неверный или просроченный код. Запросите новый.",
+    "xp.err.mail":
+        "Письмо с кодом не отправлено. Попробуйте позже или сообщите администратору.",
+    "xp.err.conflict":
+        "Конфликт интересов: вы в студии этой игры.",
+    "xp.err.thresholds":
+        "Нельзя расширить: порог не выполнен.",
+    "xp.err.same_person":
+        "Одобрить должен другой человек.",
+    "xp.err.open_change":
+        "Запрос на изменение уже ждёт.",
+    "xp.err.verified":
+        "Нужна подтверждённая форма игры.",
+    "xp.err.expand":
+        "Нужно решение «Расширить».",
+    "xp.err.approved":
+        "Сначала игра студии должна пройти приём.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };

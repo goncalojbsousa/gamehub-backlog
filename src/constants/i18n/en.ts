@@ -3459,6 +3459,498 @@ const en: Catalogue = {
     "story.lanterns":
         "Tết lanterns hang on the planet",
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "Experts",
+    "xp.title":
+        "Experts: game verification and direction",
+    "xp.subtitle":
+        "Experts write briefs, review gates and sign verification forms. While playing, players only see the game.",
+    "xp.backAdmin":
+        "Admin",
+    "xp.role.expert":
+        "Role: expert {tier} · {field}",
+    "xp.role.admin":
+        "Role: ADMIN",
+    "xp.pendingChanges":
+        "{n} change request(s) waiting",
+    "xp.view.brief":
+        "Game brief",
+    "xp.view.gates":
+        "Gates",
+    "xp.view.verify":
+        "Verification",
+    "xp.view.soft":
+        "Soft launch",
+    "xp.view.experts":
+        "Experts",
+    "xp.version":
+        "v{v}",
+    "xp.saved":
+        "Saved.",
+    "xp.remove":
+        "Remove",
+    "xp.open":
+        "Open",
+    "xp.you":
+        "you",
+    "xp.kills":
+        "Knock-out criteria",
+    "xp.kill.gambling":
+        "Gambling, games of chance, spin wheels or paid loot boxes",
+    "xp.kill.strangers":
+        "Open chat with strangers, or tracking SDKs without consent",
+    "xp.kill.highEnd":
+        "Only runs on high-end devices or the maker’s own device",
+    "xp.kill.unlicensed":
+        "Uses art, music or characters without a licence",
+    "xp.thresholds":
+        "Thresholds to expand after the soft launch",
+    "xp.metric.crashFreePct":
+        "Crash-free",
+    "xp.metric.loadSec":
+        "Load time (median)",
+    "xp.metric.firstRoundPct":
+        "Finished a first round",
+    "xp.metric.likePct":
+        "Liked",
+    "xp.metric.d1Pct":
+        "Day-1 return",
+    "xp.metric.d7Pct":
+        "Day-7 return",
+    "xp.verb.steer":
+        "Steer",
+    "xp.verb.fix":
+        "Fix",
+    "xp.verb.build":
+        "Build",
+    "xp.verb.dodge":
+        "Dodge",
+    "xp.verb.match":
+        "Match",
+    "xp.verb.explore":
+        "Explore",
+    "xp.brief.new":
+        "New brief",
+    "xp.brief.titleHint":
+        "Game name, e.g. Star Bridge",
+    "xp.brief.create":
+        "Create brief",
+    "xp.brief.none":
+        "No briefs yet.",
+    "xp.brief.pick":
+        "Pick a brief on the left.",
+    "xp.brief.status.DRAFT":
+        "draft",
+    "xp.brief.status.LOCKED":
+        "locked at G0",
+    "xp.brief.status.CANCELLED":
+        "cancelled",
+    "xp.brief.title":
+        "Game name",
+    "xp.brief.audience":
+        "Main players",
+    "xp.brief.minDevice":
+        "Minimum device",
+    "xp.brief.verbs":
+        "Play verbs (pick 1–3)",
+    "xp.brief.loop":
+        "Core loop {s} seconds",
+    "xp.brief.loopText":
+        "What happens in one loop",
+    "xp.brief.reqs":
+        "Coded requirements",
+    "xp.brief.reqKind":
+        "Requirement group",
+    "xp.brief.reqText":
+        "Requirement",
+    "xp.brief.reqOwner":
+        "Owner",
+    "xp.brief.addReq":
+        "+ Add requirement",
+    "xp.brief.extraKill":
+        "Extra knock-out criterion",
+    "xp.brief.addKill":
+        "+ Add a criterion",
+    "xp.brief.studio":
+        "Studio invited to read and quote",
+    "xp.brief.missing":
+        "Still missing: {list}",
+    "xp.brief.miss.audience":
+        "players",
+    "xp.brief.miss.minDevice":
+        "device",
+    "xp.brief.miss.verbs":
+        "play verbs",
+    "xp.brief.miss.loopText":
+        "loop",
+    "xp.brief.miss.requirements":
+        "coded requirements",
+    "xp.brief.save":
+        "Save draft",
+    "xp.brief.submit":
+        "Send for G0",
+    "xp.brief.sent":
+        "Sent for G0, waiting for an admin.",
+    "xp.brief.submitted":
+        "An expert sent this for G0.",
+    "xp.brief.lock":
+        "Lock G0",
+    "xp.brief.lockedOk":
+        "Brief locked as version 1.0.",
+    "xp.change.title":
+        "Change requests",
+    "xp.change.rule":
+        "A locked brief changes only through a request approved by an admin other than the requester; each change raises the version.",
+    "xp.change.reason":
+        "Reason for the change",
+    "xp.change.loop":
+        "New loop (leave empty to keep)",
+    "xp.change.add":
+        "Add a requirement (optional)",
+    "xp.change.retire":
+        "Retire {code}",
+    "xp.change.send":
+        "Send change request",
+    "xp.change.sent":
+        "Sent, waiting for an admin.",
+    "xp.change.approve":
+        "Approve and apply",
+    "xp.change.reject":
+        "Reject",
+    "xp.change.approved":
+        "Approved; the brief has a new version.",
+    "xp.change.rejected":
+        "Rejected.",
+    "xp.gate.subject":
+        "Game",
+    "xp.gate.ordered":
+        "Commissioned games (G0–G4)",
+    "xp.gate.selfSent":
+        "Games studios sent on their own (G3–G4)",
+    "xp.gate.openTrack":
+        "Open G3–G4 for an approved game",
+    "xp.gate.G0":
+        "Brief locked",
+    "xp.gate.G1":
+        "First playable",
+    "xp.gate.G2":
+        "Loop locked",
+    "xp.gate.G3":
+        "Ready for soft launch",
+    "xp.gate.G4":
+        "Launch",
+    "xp.gate.G0.need":
+        "Brief, players, loop, knock-out criteria, thresholds.",
+    "xp.gate.G1.need":
+        "A full loop running on 2 real phones. Videos do not count.",
+    "xp.gate.G2.need":
+        "Levels, difficulty, content; the 4 commitments.",
+    "xp.gate.G3.need":
+        "A verified form (1 or 2 expert signatures).",
+    "xp.gate.G4.need":
+        "Thresholds met after the soft launch, decision \"Expand\".",
+    "xp.gate.who":
+        "no reviewer yet",
+    "xp.gate.payout":
+        "{pct}% payment opens when passed",
+    "xp.gate.paid":
+        "{pct}% paid",
+    "xp.gate.passed":
+        "Passed",
+    "xp.gate.changes":
+        "Needs work",
+    "xp.gate.notYet":
+        "Not yet",
+    "xp.gate.reviewing":
+        "In review",
+    "xp.gate.evidenceFor":
+        "Evidence for {gate}",
+    "xp.gate.decide":
+        "Decision",
+    "xp.gate.stopTitle":
+        "Stop rule",
+    "xp.gate.stopRule":
+        "If G1 fails: redesign or change studio, never add work to make up for it.",
+    "xp.gate.approve":
+        "{gate} passes",
+    "xp.gate.approved":
+        "Your approval is recorded.",
+    "xp.gate.note":
+        "Note: what must change",
+    "xp.gate.needsWork":
+        "Needs work",
+    "xp.gate.g0Hint":
+        "G0 passes when an F1 expert sends the brief and an admin locks it in \"Game brief\".",
+    "xp.gate.markPaid":
+        "Mark {pct}% paid",
+    "xp.gate.payoutRule":
+        "Commissioned games are paid per passed gate; Game9K only records it and moves no money.",
+    "xp.stop.REDESIGN":
+        "Redesign",
+    "xp.stop.SWITCH_STUDIO":
+        "Change studio",
+    "xp.ev.BUILD":
+        "Build",
+    "xp.ev.DEVICE":
+        "Real device run",
+    "xp.ev.METRIC":
+        "Measurement",
+    "xp.ev.PLAYTEST":
+        "Supervised playtest",
+    "xp.ev.DOC":
+        "Document",
+    "xp.ev.VIDEO":
+        "Video",
+    "xp.ev.SLIDE":
+        "Slides",
+    "xp.ev.st.PENDING":
+        "To review",
+    "xp.ev.st.OK":
+        "OK",
+    "xp.ev.st.REVIEW":
+        "Check again",
+    "xp.ev.reference":
+        "For reference only; does not count as evidence.",
+    "xp.ev.none":
+        "No evidence yet.",
+    "xp.ev.kind":
+        "Evidence type",
+    "xp.ev.title":
+        "Title, e.g. Build 0.4.1",
+    "xp.ev.device":
+        "Phone, e.g. Samsung A15",
+    "xp.ev.detail":
+        "Details (3.8 s load on 4G…)",
+    "xp.ev.url":
+        "Link (https)",
+    "xp.ev.add":
+        "Add evidence",
+    "xp.ev.status":
+        "Review result",
+    "xp.form.progress":
+        "{n}/{total} selected games verified",
+    "xp.form.deadline":
+        "Goal: all verified by 31 March 2027.",
+    "xp.form.new":
+        "New form",
+    "xp.form.game":
+        "Game id (slug)",
+    "xp.form.version":
+        "Version, e.g. 1.4.2",
+    "xp.form.hash":
+        "Build hash",
+    "xp.form.brief":
+        "Brief",
+    "xp.form.noBrief":
+        "No brief (existing game)",
+    "xp.form.create":
+        "Create form",
+    "xp.form.none":
+        "No forms yet.",
+    "xp.form.pick":
+        "Pick a form, or create one.",
+    "xp.form.risk":
+        "high risk",
+    "xp.form.signs":
+        "{n}/{of} signatures",
+    "xp.form.st.VERIFIED":
+        "Verified",
+    "xp.form.st.SUPERSEDED":
+        "Old build",
+    "xp.form.st.CHANGES":
+        "Needs work",
+    "xp.form.play":
+        "Try the game",
+    "xp.form.devices":
+        "Tried on which devices",
+    "xp.form.riskHigh":
+        "High-risk game (needs 2 experts)",
+    "xp.form.riskHint":
+        "Aimed at under-13s, has player-made content or play with others, or in-game purchases.",
+    "xp.form.commitments":
+        "The studio’s 4 commitments",
+    "xp.form.noKill":
+        "No criterion hit",
+    "xp.form.signers":
+        "Signatures",
+    "xp.form.scale":
+        "Experience scale · {n} playtesters",
+    "xp.form.under":
+        "{n} item(s) under 4",
+    "xp.form.playtesters":
+        "Playtesters watched (≥ {min})",
+    "xp.score.learn":
+        "Understood without reading",
+    "xp.score.impact":
+        "Actions change the world",
+    "xp.score.snappy":
+        "Fast feedback, no waiting",
+    "xp.score.agency":
+        "The player decides",
+    "xp.score.retry":
+        "Losing is fine, retry at once",
+    "xp.score.midrange":
+        "Clear and good-looking on mid-range phones",
+    "xp.score.age":
+        "Fits the stated age",
+    "xp.score.noBait":
+        "No baiting, no forced ads",
+    "xp.form.note":
+        "Note for the studio",
+    "xp.form.problem.commitments":
+        "Not all 4 commitments pass",
+    "xp.form.problem.kills":
+        "A knock-out criterion is hit",
+    "xp.form.problem.scores":
+        "An item is under 4/5 or unscored",
+    "xp.form.problem.playtesters":
+        "Fewer than {min} playtesters watched",
+    "xp.form.changes":
+        "Needs work · tell the studio",
+    "xp.form.changesSent":
+        "Moved back to \"Needs work\".",
+    "xp.form.sign":
+        "Sign",
+    "xp.form.resend":
+        "Send a new code",
+    "xp.form.codeSent":
+        "A 6-digit code was sent to your email; it expires in {min} minutes.",
+    "xp.form.code":
+        "6-digit code",
+    "xp.form.confirm":
+        "Sign",
+    "xp.form.signed":
+        "Signed. Thank you.",
+    "xp.form.needs":
+        "This game needs {n} different expert(s) to sign.",
+    "xp.form.verifiedOn":
+        "Verified on {date}",
+    "xp.form.newBuild":
+        "New build, verify again",
+    "xp.form.superseded":
+        "The badge is off until a new form is verified.",
+    "xp.soft.game":
+        "Game in soft launch",
+    "xp.soft.none":
+        "No game is in soft launch.",
+    "xp.soft.title":
+        "{game} · soft launch",
+    "xp.soft.sample":
+        "{players} players · {loads} opens",
+    "xp.soft.few":
+        "Fewer than 30 players: automatic numbers do not count yet.",
+    "xp.soft.metric":
+        "Metric",
+    "xp.soft.result":
+        "Result",
+    "xp.soft.threshold":
+        "Threshold",
+    "xp.soft.manual":
+        "entered by hand from the studio report",
+    "xp.soft.pass":
+        "Met",
+    "xp.soft.fail":
+        "Not met",
+    "xp.soft.decision":
+        "Decision",
+    "xp.soft.reason":
+        "Reason, and what to fix if not met",
+    "xp.decision.EXPAND":
+        "Expand",
+    "xp.decision.FIX_RETRY":
+        "Fix and retry",
+    "xp.decision.STOP":
+        "Stop",
+    "xp.soft.noExpand":
+        "\"Expand\" is only possible when every number meets its threshold.",
+    "xp.soft.adminDecides":
+        "An admin decides; experts see the same board.",
+    "xp.soft.studioSees":
+        "The studio sees the same board and reason on its page.",
+    "xp.soft.defaults":
+        "Default return thresholds",
+    "xp.soft.defaultsHint":
+        "Suggested 30% and 12%; adjust after 2 months of data. Locked briefs keep their own.",
+    "xp.ex.invite":
+        "Invite an expert",
+    "xp.ex.email":
+        "Game9K account email",
+    "xp.ex.field":
+        "Field",
+    "xp.ex.fieldHint":
+        "Game design, Psychology…",
+    "xp.ex.tier":
+        "Tier",
+    "xp.ex.f1":
+        "F1 · writes briefs, signs gates",
+    "xp.ex.f2":
+        "F2 · signs verification forms",
+    "xp.ex.note":
+        "The person needs a Game9K account. Public places show only the field, never a name or email.",
+    "xp.ex.inviteBtn":
+        "Invite",
+    "xp.ex.list":
+        "Active experts: {n}",
+    "xp.ex.none":
+        "Nobody invited yet.",
+    "xp.ex.revoke":
+        "Revoke",
+    "xp.ex.restore":
+        "Restore",
+    "xp.ex.revoked":
+        "revoked",
+    "xp.badge.title":
+        "Experts have verified this game",
+    "xp.badge.smooth":
+        "Runs smoothly on mid-range phones",
+    "xp.badge.noReading":
+        "Easy to pick up without reading",
+    "xp.badge.age":
+        "Fits the stated age, nothing like gambling",
+    "xp.badge.who":
+        "{who} · {date} · v{v}",
+    "xp.badge.short":
+        "Expert verified",
+    "xp.err.unauthorized":
+        "Please sign in.",
+    "xp.err.forbidden":
+        "You may not do this.",
+    "xp.err.not_found":
+        "Not found.",
+    "xp.err.invalid":
+        "That did not work. Check the details and try again.",
+    "xp.err.locked":
+        "The brief is locked: change it through a change request.",
+    "xp.err.order":
+        "The previous gate has not passed.",
+    "xp.err.evidence":
+        "Evidence that counts is missing (videos and slides do not count).",
+    "xp.err.devices":
+        "G1 needs runs on 2 different real phones.",
+    "xp.err.stop_rule":
+        "Stop rule: when G1 needs work, pick redesign or change studio, and add no new requirements.",
+    "xp.err.not_ready":
+        "Not ready yet (see the lines in red).",
+    "xp.err.signed":
+        "Already signed: it cannot be edited, or you signed already.",
+    "xp.err.code":
+        "Wrong or expired code. Send a new one.",
+    "xp.err.mail":
+        "The code email could not be sent. Try later or tell an admin.",
+    "xp.err.conflict":
+        "Conflict of interest: you belong to this game’s studio.",
+    "xp.err.thresholds":
+        "Cannot expand: a number is under its threshold.",
+    "xp.err.same_person":
+        "Someone else must approve (no approving your own work).",
+    "xp.err.open_change":
+        "A change request is already waiting.",
+    "xp.err.verified":
+        "The game needs a verified form.",
+    "xp.err.expand":
+        "Needs the decision \"Expand\" after the soft launch.",
+    "xp.err.approved":
+        "The studio game must first be approved in the submission flow.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };
