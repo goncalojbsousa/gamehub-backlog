@@ -2278,7 +2278,7 @@ const ar: Catalogue = {
     "event.xmas.title":
         "عيد الميلاد 2026",
     "event.xmas.subtitle":
-        "14 يومًا، لعبة شتوية كل يوم، من 18 إلى 31 ديسمبر. العب مع مجموعة أصدقائك واحصل على شارة عيد الميلاد 2026.",
+        "14 يومًا، لعبة مختارة كل يوم، من 18 إلى 31 ديسمبر. العب مع مجموعة أصدقائك واحصل على شارة عيد الميلاد 2026.",
     "event.phase.upcoming":
         "يبدأ بعد {n} أيام",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const ar: Catalogue = {
     "event.boards.you":
         "أنت",
     "event.banner.upcoming":
-        "عيد الميلاد 2026 يبدأ بعد {n} أيام: 14 يومًا و14 لعبة شتوية",
+        "عيد الميلاد 2026 يبدأ بعد {n} أيام: 14 يومًا و14 لعبة مختارة",
     "event.banner.live":
         "عيد الميلاد 2026 جارٍ: اليوم {day}/{total}",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const ar: Catalogue = {
         "من صنع Game9K: تُحفظ نتيجتك ويمكنك تحدي صديق.",
     "studio.f.sdkHelp":
         "استدعِ G9K.roundStart() عند بدء الجولة وG9K.roundEnd(score) عند نهايتها. الملف:",
+    "season.playToday":
+        "العب تحدي اليوم",
+    "season.nextIn":
+        "اللعبة التالية تُفتح بعد {time}",
+    "season.startsIn":
+        "يبدأ بعد {time}",
+    "season.startsInDays":
+        "يبدأ بعد {d} يوم {time}",
+    "season.badgeLeft":
+        "{n} أيام أخرى لتحصل على الشارة",
+    "season.daysDone":
+        "أنجزت {n} من {total} أيام",
+    "season.picks.christmas":
+        "ألعاب عيد الميلاد المختارة",
+    "season.picks.tet":
+        "ألعاب رأس السنة القمرية المختارة",
+    "season.fxOff.christmas":
+        "أوقف الثلج",
+    "season.fxOn.christmas":
+        "شغّل الثلج",
+    "season.fxOff.tet":
+        "أوقف البتلات",
+    "season.fxOn.tet":
+        "شغّل البتلات",
+    "season.seeCalendar":
+        "اعرض تقويم 14 يومًا",
+    "season.giftHint":
+        "يُفتح بعد {time}",
 };
 
 export default ar;

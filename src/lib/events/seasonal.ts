@@ -13,6 +13,9 @@ import type { TranslationKey } from '@/src/constants/translations';
 
 export type SeasonalBadgeId = 'christmas2026' | 'tet2027';
 
+/** The look of the whole portal while an event is near: snow and fir trees, or peach blossom and lanterns. */
+export type Season = 'christmas' | 'tet';
+
 export interface SeasonalEvent {
     slug: string;
     /** First and last event day, Vietnam time, inclusive. */
@@ -27,14 +30,18 @@ export interface SeasonalEvent {
     /** Round points per day are capped, so the board rewards showing up, not grinding. */
     roundPointsCap: number;
     badge: SeasonalBadgeId;
+    season: Season;
+    /**
+     * Festive games from the selected catalogue (src/data/selection.json), shown
+     * as the season row on the home page. Only selected games open on /play.
+     */
+    picks: readonly string[];
     emoji: string;
-    /** Tailwind classes: home banner background, page header background, header kicker and subtitle text. */
-    theme: { banner: string; header: string; kicker: string; subtitle: string };
+    /** Tailwind classes: page header background, header kicker and subtitle text. */
+    theme: { header: string; kicker: string; subtitle: string };
     copy: {
         title: TranslationKey;
         subtitle: TranslationKey;
-        bannerUpcoming: TranslationKey;
-        bannerLive: TranslationKey;
         badgeProgress: TranslationKey;
         badgeEarned: TranslationKey;
     };
@@ -52,9 +59,10 @@ export const CHRISTMAS_2026: SeasonalEvent = {
     badgeDays: 10,
     ...POINTS,
     badge: 'christmas2026',
+    season: 'christmas',
+    picks: ['jewel-christmas-mania', 'mr-santa-run-2', 'bff-christmas-cookie-challeng', 'block-ice-puzzle', 'ski-king-2022', 'hockey-hero', 'super-candy-jewels', 'cut-the-rope'],
     emoji: '🎄',
     theme: {
-        banner: 'border-emerald-700/40 bg-gradient-to-r from-emerald-800 to-red-800',
         header: 'bg-gradient-to-br from-emerald-800 via-emerald-900 to-red-900',
         kicker: 'text-emerald-200',
         subtitle: 'text-emerald-50',
@@ -62,14 +70,12 @@ export const CHRISTMAS_2026: SeasonalEvent = {
     copy: {
         title: 'event.xmas.title',
         subtitle: 'event.xmas.subtitle',
-        bannerUpcoming: 'event.banner.upcoming',
-        bannerLive: 'event.banner.live',
         badgeProgress: 'event.badgeProgress',
         badgeEarned: 'event.badgeEarned',
     },
     meta: {
         title: 'Giáng Sinh 2026 — Game9K',
-        description: '14 ngày, mỗi ngày một game mùa đông, từ 18/12 đến 31/12/2026. Chơi cùng nhóm bạn, nhận huy hiệu Giáng Sinh 2026.',
+        description: '14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12/2026. Chơi cùng nhóm bạn, nhận huy hiệu Giáng Sinh 2026.',
     },
 };
 
@@ -86,9 +92,10 @@ export const TET_2027: SeasonalEvent = {
     badgeDays: 10,
     ...POINTS,
     badge: 'tet2027',
+    season: 'tet',
+    picks: ['cute-little-dragon-creator', 'orange-ranch', 'super-watermelon', 'fruit-flip', 'ludo-legend', 'gobang', 'snakes-and-ladders', 'checkers-legend'],
     emoji: '🌸',
     theme: {
-        banner: 'border-red-700/40 bg-gradient-to-r from-red-700 to-amber-600',
         header: 'bg-gradient-to-br from-red-700 via-red-800 to-amber-700',
         kicker: 'text-amber-200',
         subtitle: 'text-amber-50',
@@ -96,8 +103,6 @@ export const TET_2027: SeasonalEvent = {
     copy: {
         title: 'event.tet.title',
         subtitle: 'event.tet.subtitle',
-        bannerUpcoming: 'event.tet.banner.upcoming',
-        bannerLive: 'event.tet.banner.live',
         badgeProgress: 'event.tet.badgeProgress',
         badgeEarned: 'event.tet.badgeEarned',
     },
@@ -181,4 +186,30 @@ export function eventScore(results: EventDayResult[], event: SeasonalEvent): Eve
         if (r.challengeDone) daysDone += 1;
     }
     return { points, daysDone, badge: daysDone >= event.badgeDays };
+}
+
+/** Vietnam is UTC+7 all year. */
+const VN_OFFSET_MS = 7 * 3_600_000;
+
+/** The next Vietnam midnight after `now`: when the next event day (and its game) opens. */
+export function nextVnMidnight(now: Date): Date {
+    const day = 86_400_000;
+    return new Date(Math.floor((now.getTime() + VN_OFFSET_MS) / day + 1) * day - VN_OFFSET_MS);
+}
+
+/** Midnight (Vietnam) at the start of a calendar day. */
+export function vnDayStart(day: string): Date {
+    return new Date(Date.parse(`${day}T00:00:00Z`) - VN_OFFSET_MS);
+}
+
+/** Split a duration into days, hours, minutes and seconds (never negative). */
+export function splitDuration(ms: number): { d: number; h: number; m: number; s: number } {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    return { d: Math.floor(total / 86_400), h: Math.floor((total % 86_400) / 3600), m: Math.floor((total % 3600) / 60), s: total % 60 };
+}
+
+/** "HH:MM:SS" for the hours, minutes and seconds of a duration (days left out). */
+export function clockText(ms: number): string {
+    const { h, m, s } = splitDuration(ms);
+    return [h, m, s].map((n) => String(n).padStart(2, '0')).join(':');
 }

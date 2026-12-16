@@ -2278,7 +2278,7 @@ const hi: Catalogue = {
     "event.xmas.title":
         "क्रिसमस 2026",
     "event.xmas.subtitle":
-        "18 से 31 दिसंबर तक 14 दिन, हर दिन एक सर्दियों का गेम। अपने दोस्तों के समूह के साथ खेलें और क्रिसमस 2026 बैज पाएँ।",
+        "18 से 31 दिसंबर तक 14 दिन, हर दिन एक चुना हुआ गेम। अपने दोस्तों के समूह के साथ खेलें और क्रिसमस 2026 बैज पाएँ।",
     "event.phase.upcoming":
         "{n} दिन में शुरू",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const hi: Catalogue = {
     "event.boards.you":
         "आप",
     "event.banner.upcoming":
-        "क्रिसमस 2026 {n} दिन में: 14 दिन, 14 सर्दियों के गेम",
+        "क्रिसमस 2026 {n} दिन में: 14 दिन, 14 चुने हुए गेम",
     "event.banner.live":
         "क्रिसमस 2026 जारी: दिन {day}/{total}",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const hi: Catalogue = {
         "Game9K का बनाया गेम: स्कोर दर्ज होता है और दोस्त को चुनौती दे सकते हैं।",
     "studio.f.sdkHelp":
         "राउंड शुरू होने पर G9K.roundStart() और ख़त्म होने पर G9K.roundEnd(score) कॉल करें। फ़ाइल:",
+    "season.playToday":
+        "आज की चुनौती खेलें",
+    "season.nextIn":
+        "अगला गेम {time} में खुलेगा",
+    "season.startsIn":
+        "{time} में शुरू",
+    "season.startsInDays":
+        "{d} दिन {time} में शुरू",
+    "season.badgeLeft":
+        "बैज पाने के लिए {n} दिन और",
+    "season.daysDone":
+        "आपने {total} में से {n} दिन पूरे किए",
+    "season.picks.christmas":
+        "चुने हुए क्रिसमस गेम",
+    "season.picks.tet":
+        "चुने हुए चंद्र नववर्ष गेम",
+    "season.fxOff.christmas":
+        "बर्फ़ रोकें",
+    "season.fxOn.christmas":
+        "बर्फ़ गिरने दें",
+    "season.fxOff.tet":
+        "पंखुड़ियाँ रोकें",
+    "season.fxOn.tet":
+        "पंखुड़ियाँ गिरने दें",
+    "season.seeCalendar":
+        "14 दिन का कैलेंडर देखें",
+    "season.giftHint":
+        "{time} में खुलेगा",
 };
 
 export default hi;

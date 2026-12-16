@@ -16,7 +16,7 @@ Không xóa gì. Game cũ vẫn mở được từ link đã chia sẻ, lịch s
 
 1. Lấy 5% đầu của GamePix theo thứ tự chất lượng họ công bố (10% với game trí tuệ), trong 20.514 game.
 2. Chấm lại bằng số thật từng game: nửa điểm từ cận dưới của tỷ lệ thích (ít lượt chấm thì điểm thấp), nửa điểm từ hạng tương tác của GamePix. Cần ít nhất 60 lượt chấm, 40 lượt chơi; lượt chấm nhiều bất thường so với lượt chơi thì loại. Điểm từ 0,7 (game trí tuệ: 0,6).
-3. Loại: không chơi được trên điện thoại, cờ bạc, game bài, súng, máu me, kinh dị, nhái thương hiệu, chat hoặc chơi với người lạ.
+3. Loại: không chơi được trên điện thoại, cờ bạc và đỏ đen (cả mạt chược, domino), game bài, súng, máu me, kinh dị, nhái thương hiệu, chat hoặc chơi với người lạ.
 4. Xem từng tên, mô tả, bìa: `LEAVE_OUT` trong `tools/catalog/editorial.mjs` ghi game bị bỏ.
 5. HTMLGames không công bố số liệu nên chỉ chọn 34 game trí tuệ kinh điển, sau khi mở từng game xem (`HAND_PICKED`). GameMonetize cũng không có số liệu nên không lấy game nào.
 

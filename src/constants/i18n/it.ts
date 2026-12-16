@@ -2278,7 +2278,7 @@ const it: Catalogue = {
     "event.xmas.title":
         "Natale 2026",
     "event.xmas.subtitle":
-        "14 giorni, un gioco invernale al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Natale 2026.",
+        "14 giorni, un gioco selezionato al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Natale 2026.",
     "event.phase.upcoming":
         "Inizia tra {n} giorni",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const it: Catalogue = {
     "event.boards.you":
         "tu",
     "event.banner.upcoming":
-        "Natale 2026 inizia tra {n} giorni: 14 giorni, 14 giochi invernali",
+        "Natale 2026 inizia tra {n} giorni: 14 giorni, 14 giochi selezionati",
     "event.banner.live":
         "Natale 2026 in corso: giorno {day}/{total}",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const it: Catalogue = {
         "Creato da Game9K: salva il punteggio e puoi sfidare un amico.",
     "studio.f.sdkHelp":
         "Chiama G9K.roundStart() all'inizio del round e G9K.roundEnd(punteggio) alla fine. File:",
+    "season.playToday":
+        "Gioca la sfida di oggi",
+    "season.nextIn":
+        "Il prossimo gioco si apre tra {time}",
+    "season.startsIn":
+        "Inizia tra {time}",
+    "season.startsInDays":
+        "Inizia tra {d} g {time}",
+    "season.badgeLeft":
+        "Ancora {n} giorni per il badge",
+    "season.daysDone":
+        "Hai completato {n} giorni su {total}",
+    "season.picks.christmas":
+        "Giochi di Natale selezionati",
+    "season.picks.tet":
+        "Giochi del Capodanno lunare selezionati",
+    "season.fxOff.christmas":
+        "Ferma la neve",
+    "season.fxOn.christmas":
+        "Fai nevicare",
+    "season.fxOff.tet":
+        "Ferma i petali",
+    "season.fxOn.tet":
+        "Fai cadere i petali",
+    "season.seeCalendar":
+        "Vedi il calendario di 14 giorni",
+    "season.giftHint":
+        "Si apre tra {time}",
 };
 
 export default it;

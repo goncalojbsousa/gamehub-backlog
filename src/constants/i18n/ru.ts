@@ -2278,7 +2278,7 @@ const ru: Catalogue = {
     "event.xmas.title":
         "Рождество 2026",
     "event.xmas.subtitle":
-        "14 дней, каждый день — зимняя игра, с 18 по 31 декабря. Играйте с группой друзей и получите значок «Рождество 2026».",
+        "14 дней, каждый день — отобранная игра, с 18 по 31 декабря. Играйте с группой друзей и получите значок «Рождество 2026».",
     "event.phase.upcoming":
         "Начнётся через {n} дн.",
     "event.phase.live":
@@ -2324,7 +2324,7 @@ const ru: Catalogue = {
     "event.boards.you":
         "вы",
     "event.banner.upcoming":
-        "Рождество 2026 через {n} дн.: 14 дней, 14 зимних игр",
+        "Рождество 2026 через {n} дн.: 14 дней, 14 отобранных игр",
     "event.banner.live":
         "Рождество 2026 идёт: день {day}/{total}",
     "event.banner.cta":
@@ -2819,6 +2819,34 @@ const ru: Catalogue = {
         "Игра от Game9K: счёт сохраняется, можно бросить вызов другу.",
     "studio.f.sdkHelp":
         "Вызывайте G9K.roundStart() в начале раунда и G9K.roundEnd(score) в конце. Файл:",
+    "season.playToday":
+        "Пройти испытание дня",
+    "season.nextIn":
+        "Следующая игра через {time}",
+    "season.startsIn":
+        "Начало через {time}",
+    "season.startsInDays":
+        "Начало через {d} дн. {time}",
+    "season.badgeLeft":
+        "Ещё {n} дн. до значка",
+    "season.daysDone":
+        "Пройдено {n} из {total} дн.",
+    "season.picks.christmas":
+        "Рождественские игры на выбор редакции",
+    "season.picks.tet":
+        "Игры к Лунному Новому году на выбор редакции",
+    "season.fxOff.christmas":
+        "Убрать снег",
+    "season.fxOn.christmas":
+        "Включить снег",
+    "season.fxOff.tet":
+        "Убрать лепестки",
+    "season.fxOn.tet":
+        "Включить лепестки",
+    "season.seeCalendar":
+        "Календарь на 14 дней",
+    "season.giftHint":
+        "Откроется через {time}",
 };
 
 export default ru;

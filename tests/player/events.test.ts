@@ -11,7 +11,13 @@ import {
     eventPhase,
     eventScore,
     findSeasonalEvent,
+    clockText,
+    nextVnMidnight,
+    splitDuration,
+    vnDayStart,
+    SEASONAL_EVENTS,
 } from '../../src/lib/events/seasonal';
+import selection from '../../src/data/selection.json';
 import { computeDataBadges } from '../../src/lib/player/badges';
 
 test('Giáng Sinh 2026 runs 14 days, 18–31/12', () => {
@@ -75,4 +81,26 @@ test('the home banner picks whichever event is near, never two at once', () => {
     assert.equal(bannerEvent('2027-01-23')?.slug, 'lunar-new-year-2027');
     assert.equal(bannerEvent('2027-02-12')?.slug, 'lunar-new-year-2027');
     assert.equal(bannerEvent('2027-02-13'), null);
+});
+
+test('countdowns run on Vietnam time', () => {
+    // 23:59:30 in Hà Nội on 20/12 is 16:59:30 UTC.
+    const now = new Date('2026-12-20T16:59:30Z');
+    assert.equal(nextVnMidnight(now).toISOString(), '2026-12-20T17:00:00.000Z');
+    assert.equal(clockText(nextVnMidnight(now).getTime() - now.getTime()), '00:00:30');
+    // Just after midnight the next one is a whole day away.
+    assert.equal(nextVnMidnight(new Date('2026-12-20T17:00:00Z')).toISOString(), '2026-12-21T17:00:00.000Z');
+    assert.equal(vnDayStart('2026-12-18').toISOString(), '2026-12-17T17:00:00.000Z');
+    assert.deepEqual(splitDuration(2 * 86_400_000 + 3 * 3_600_000 + 4 * 60_000 + 5_000), { d: 2, h: 3, m: 4, s: 5 });
+    assert.deepEqual(splitDuration(-5), { d: 0, h: 0, m: 0, s: 0 });
+    assert.equal(clockText(26 * 3_600_000 + 61_000), '02:01:01');
+});
+
+test('every season pick is a selected game, and each event has its own row', () => {
+    const selected = new Set(selection as string[]);
+    for (const e of SEASONAL_EVENTS) {
+        assert.ok(e.picks.length >= 6, e.slug);
+        assert.equal(new Set(e.picks).size, e.picks.length, e.slug);
+        assert.deepEqual(e.picks.filter((id) => !selected.has(id)), [], e.slug);
+    }
 });
