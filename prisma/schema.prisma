@@ -723,11 +723,36 @@ model FriendGroupMember {
   sharePaused Boolean  @default(false)
   joinedAt    DateTime @default(now()) @db.Timestamptz
 
-  group  FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  player Player      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  guardian     Boolean @default(false) // FAMILY: an adult the owner named as a parent
+  guided       Boolean @default(false) // FAMILY: this under-18 member lets guardians see play time and set dailyMinutes
+  dailyMinutes Int?    @db.SmallInt // 30 | 60 | 90 | 120 | 180, counts only while guided
+
+  group         FriendGroup      @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  player        Player           @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  giftsSent     FamilyGameGift[] @relation("GiftFrom")
+  giftsReceived FamilyGameGift[] @relation("GiftTo")
 
   @@id([groupId, playerId])
   @@index([playerId], name: "idx_friend_group_member_player")
+}
+
+// A game one family member sends to another; "note" is a ready-made line, never free text.
+// SQL only: one open gift per group, receiver and game (partial unique index).
+model FamilyGameGift {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId      String    @db.Uuid
+  fromPlayerId String    @db.Uuid
+  toPlayerId   String    @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  note         String    @default("TRY") @db.VarChar(8) // TRY | TOGETHER | BEAT | RELAX
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  closedAt     DateTime? @db.Timestamptz
+
+  from FriendGroupMember @relation("GiftFrom", fields: [groupId, fromPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "FamilyGameGift_from_fkey")
+  to   FriendGroupMember @relation("GiftTo", fields: [groupId, toPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "FamilyGameGift_to_fkey")
+
+  @@index([toPlayerId, createdAt(sort: Desc)], name: "idx_family_gift_to")
+  @@index([groupId, fromPlayerId, createdAt(sort: Desc)], name: "idx_family_gift_from")
 }
 
 model FriendGroupInvite {

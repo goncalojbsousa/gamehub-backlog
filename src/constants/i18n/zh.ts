@@ -1994,7 +1994,7 @@ const zh: Catalogue = {
     "time.hitGame":
         "你今天已经玩这个游戏 60 分钟了。明天见！",
     "time.hitDay":
-        "你今天已在 Game9K 玩了 180 分钟。明天见！",
+        "你今天已在 Game9K 玩了 {minutes} 分钟。明天见！",
     "time.ageTitle":
         "此游戏仅限 18 岁以上玩家",
     "time.ageBlocked":
@@ -2148,7 +2148,7 @@ const zh: Catalogue = {
     "family.title":
         "家庭",
     "family.subtitle":
-        "全家每周一起比拼 XP。没有聊天，也没人看到彼此的游戏时间。",
+        "每周比拼 XP，互送游戏，父母陪伴孩子。没有聊天。",
     "family.empty":
         "你还没有家庭群组。创建一个并把邀请码发给家人。",
     "family.groupNameHint":

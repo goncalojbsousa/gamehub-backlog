@@ -1996,7 +1996,7 @@ const vi = {
     "time.hitGame":
         "Bạn đã chơi game này 60 phút hôm nay. Hẹn bạn ngày mai nhé!",
     "time.hitDay":
-        "Bạn đã chơi đủ 180 phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
+        "Bạn đã chơi đủ {minutes} phút hôm nay trên Game9K. Hẹn bạn ngày mai nhé!",
     "time.ageTitle":
         "Game này dành cho người trên 18 tuổi",
     "time.ageBlocked":
@@ -2150,7 +2150,7 @@ const vi = {
     "family.title":
         "Nhóm gia đình",
     "family.subtitle":
-        "Cả nhà cùng đua XP mỗi tuần. Không nhắn tin, không ai thấy thời gian chơi của nhau.",
+        "Đua XP mỗi tuần, gửi game cho nhau, ba mẹ đồng hành với con. Không nhắn tin.",
     "family.empty":
         "Bạn chưa có nhóm gia đình. Tạo một nhóm rồi gửi mã mời cho người nhà.",
     "family.groupNameHint":

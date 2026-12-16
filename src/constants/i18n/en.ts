@@ -1994,7 +1994,7 @@ const en: Catalogue = {
     "time.hitGame":
         "You've played this game for 60 minutes today. See you tomorrow!",
     "time.hitDay":
-        "You've played 180 minutes on Game9K today. See you tomorrow!",
+        "You've played {minutes} minutes on Game9K today. See you tomorrow!",
     "time.ageTitle":
         "This game is for players over 18",
     "time.ageBlocked":
@@ -2148,7 +2148,7 @@ const en: Catalogue = {
     "family.title":
         "Family",
     "family.subtitle":
-        "The whole family races for XP every week. No chat, and nobody sees anyone's play time.",
+        "Race for XP every week, send each other games, and let parents follow along. No chat.",
     "family.empty":
         "You have no family group yet. Create one and send the code to your family.",
     "family.groupNameHint":

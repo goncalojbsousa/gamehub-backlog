@@ -75,6 +75,12 @@ const Privacy = () => {
                     We store your information on secure servers and implement appropriate technical and operational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.
                 </p>
 
+                <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Family Groups</h2>
+
+                <p className="leading-relaxed">
+                    In a family group, a member under 18 can turn on “Let my parents follow along”. The members the group’s owner named as parents (18 or older by the birth year they gave) then see the games and minutes played over the last 7 days and can set the minutes per day. Turning it off or leaving the group stops the sharing at once.
+                </p>
+
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Cookies</h2>
 
                 <p className="leading-relaxed">

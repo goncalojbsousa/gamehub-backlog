@@ -1994,7 +1994,7 @@ const fr: Catalogue = {
     "time.hitGame":
         "Tu as joué 60 minutes à ce jeu aujourd'hui. À demain !",
     "time.hitDay":
-        "Tu as joué 180 minutes sur Game9K aujourd'hui. À demain !",
+        "Tu as joué {minutes} minutes sur Game9K aujourd'hui. À demain !",
     "time.ageTitle":
         "Ce jeu est réservé aux plus de 18 ans",
     "time.ageBlocked":
@@ -2148,7 +2148,7 @@ const fr: Catalogue = {
     "family.title":
         "Famille",
     "family.subtitle":
-        "Toute la famille fait la course à l'XP chaque semaine. Pas de chat, et personne ne voit le temps de jeu des autres.",
+        "Course à l'XP chaque semaine, jeux envoyés en famille, parents à côté de leurs enfants. Pas de chat.",
     "family.empty":
         "Tu n'as pas encore de groupe familial. Crées-en un et envoie le code à ta famille.",
     "family.groupNameHint":

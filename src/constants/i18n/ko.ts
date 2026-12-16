@@ -1994,7 +1994,7 @@ const ko: Catalogue = {
     "time.hitGame":
         "오늘 이 게임을 60분 했어요. 내일 만나요!",
     "time.hitDay":
-        "오늘 Game9K에서 180분 했어요. 내일 만나요!",
+        "오늘 Game9K에서 {minutes}분 했어요. 내일 만나요!",
     "time.ageTitle":
         "이 게임은 18세 이상용이에요",
     "time.ageBlocked":
@@ -2148,7 +2148,7 @@ const ko: Catalogue = {
     "family.title":
         "가족",
     "family.subtitle":
-        "온 가족이 매주 XP로 겨뤄요. 채팅 없음, 서로의 플레이 시간은 보이지 않아요.",
+        "매주 XP로 겨루고, 가족에게 게임을 보내고, 부모가 함께해요. 채팅 없음.",
     "family.empty":
         "아직 가족 그룹이 없어요. 그룹을 만들고 가족에게 코드를 보내세요.",
     "family.groupNameHint":

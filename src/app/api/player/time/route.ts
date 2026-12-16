@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { resolveWriter } from '@/src/lib/player/server';
 import { timeReport } from '@/src/lib/player/time';
-import { DAY_LIMIT_MS, GAME_LIMIT_MS, WARN_LEFT_MS } from '@/src/lib/player/age';
+import { GAME_LIMIT_MS, WARN_LEFT_MS } from '@/src/lib/player/age';
 
 /**
  * GET /api/player/time?game=<slug>&days=7 — D3.
@@ -29,7 +29,7 @@ export async function GET(request: Request) {
                 ...report.today,
                 games: report.today.games.map((g) => ({ ...g, title: games.getAny(g.gameSlug)?.title ?? g.gameSlug })),
             },
-            limits: { gameMs: GAME_LIMIT_MS, dayMs: DAY_LIMIT_MS, warnMs: WARN_LEFT_MS },
+            limits: { gameMs: GAME_LIMIT_MS, dayMs: report.dayLimitMs, warnMs: WARN_LEFT_MS },
         },
         { headers: { 'Cache-Control': 'private, no-store' } }
     );

@@ -3,7 +3,7 @@
 /**
  * C3 · `/friends/[id]` and `/family/[id]`: this week's board (XP since Monday, streak, pinned
  * record), invites with QR, and my own settings (nickname, pause sharing, leave).
- * No chat, no play time: only what the spec lets friends see.
+ * No chat and, among friends, no play time. A family group adds FamilyPanel.
  */
 
 import Link from 'next/link';
@@ -14,6 +14,7 @@ import QrCode from '@/src/components/qr-code';
 import { useLanguage } from '@/src/context/languageContext';
 import type { BoardRow } from '@/src/lib/friends/server';
 import type { GroupKind } from '@/src/lib/friends/rules';
+import { FamilyPanel } from '../../family/family-panel';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
 interface Invite {
@@ -145,6 +146,8 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                     ))}
                 </ol>
             </section>
+
+            {board.kind === 'FAMILY' ? <FamilyPanel id={id} /> : null}
 
             <section aria-labelledby="fr-invite" className={`${card} mt-4`}>
                 <h2 id="fr-invite" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>

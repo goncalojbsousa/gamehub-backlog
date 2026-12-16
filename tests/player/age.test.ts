@@ -53,4 +53,7 @@ test('timeLeft picks the closer limit', () => {
     assert.deepEqual(timeLeft(0, 0), { leftMs: GAME_LIMIT_MS, scope: 'game' });
     assert.deepEqual(timeLeft(10 * 60_000, 170 * 60_000), { leftMs: DAY_LIMIT_MS - 170 * 60_000, scope: 'day' });
     assert.equal(timeLeft(60 * 60_000, 60 * 60_000).leftMs, 0);
+    // A parent may shorten the day, never lengthen it.
+    assert.deepEqual(timeLeft(20 * 60_000, 25 * 60_000, 30 * 60_000), { leftMs: 5 * 60_000, scope: 'day' });
+    assert.equal(timeLeft(0, 170 * 60_000, 999 * 60_000).leftMs, 10 * 60_000);
 });

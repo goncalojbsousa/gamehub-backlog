@@ -10,6 +10,8 @@
  * the PlayClock, which keeps counting offline. The minor flag is cached in
  * IndexedDB so an offline signed-in device still enforces it.
  *
+ * A parent in a family group may set a shorter day; it comes with both answers.
+ *
  * Guests: a skippable break reminder after 60 minutes of continuous play.
  */
 
@@ -17,7 +19,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, readDay, setMeta } from '@/src/lib/player/record';
 import { authHeaders } from '@/src/lib/player/sync';
-import { GUEST_BREAK_MS, WARN_LEFT_MS, timeLeft, type LimitScope } from '@/src/lib/player/age';
+import { DAY_LIMIT_MS, GUEST_BREAK_MS, WARN_LEFT_MS, timeLeft, type LimitScope } from '@/src/lib/player/age';
 import { PLAY_SAMPLE_MS } from '@/src/lib/player/playSession';
 import type { PlaySession } from './use-play-session';
 
@@ -25,18 +27,20 @@ export const AGE_GATE_META = 'ageGate';
 export interface AgeGateMeta {
     userId: string;
     minor: boolean;
+    dayLimitMs?: number;
 }
 
 export type GuardState =
     | { kind: 'checking' }
     | { kind: 'ok' }
     | { kind: 'warn'; scope: LimitScope; leftMs: number }
-    | { kind: 'hit'; scope: LimitScope | 'age' }
+    | { kind: 'hit'; scope: LimitScope | 'age'; dayMinutes?: number }
     | { kind: 'break' };
 
 interface Baseline {
     gameMs: number;
     dayMs: number;
+    dayLimitMs: number;
     /** session.playedMs() when the baseline was taken. */
     at: number;
 }
@@ -64,7 +68,7 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
         }
         if (serverAge) {
             setMinor(serverAge.minor);
-            void setMeta<AgeGateMeta>(AGE_GATE_META, { userId, minor: serverAge.minor });
+            void setMeta<AgeGateMeta>(AGE_GATE_META, { userId, minor: serverAge.minor, dayLimitMs: serverAge.dayLimitMs });
             return;
         }
         let live = true;
@@ -90,6 +94,9 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
             let gameMs = day?.gameMs?.[gameSlug] ?? 0;
             let dayMs = day?.playMs ?? 0;
             let ageBlocked = false;
+            // The last limit the server gave, so a parent's setting also holds offline.
+            const known = await getMeta<AgeGateMeta>(AGE_GATE_META).catch(() => undefined);
+            let dayLimitMs = (known && known.userId === userId && known.dayLimitMs) || DAY_LIMIT_MS;
             try {
                 const res = await fetch(`/api/player/time?game=${encodeURIComponent(gameSlug)}&days=1`, {
                     headers: authHeaders(identity),
@@ -97,16 +104,17 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
                     cache: 'no-store',
                 });
                 if (res.ok) {
-                    const data = (await res.json()) as { gameMs: number | null; dayMs: number; minor: boolean; blockedByAge?: boolean };
+                    const data = (await res.json()) as { gameMs: number | null; dayMs: number; dayLimitMs?: number; minor: boolean; blockedByAge?: boolean };
                     gameMs = Math.max(gameMs, data.gameMs ?? 0);
                     dayMs = Math.max(dayMs, data.dayMs);
+                    dayLimitMs = data.dayLimitMs ?? dayLimitMs;
                     ageBlocked = Boolean(data.blockedByAge);
                 }
             } catch {
                 /* offline: the device's own count still applies */
             }
             if (!live) return;
-            base.current = { gameMs, dayMs, at };
+            base.current = { gameMs, dayMs, dayLimitMs, at };
             if (ageBlocked) {
                 sessionRef.current.halt(true);
                 setState({ kind: 'hit', scope: 'age' });
@@ -126,10 +134,10 @@ export function useTimeGuard(gameSlug: string, session: PlaySession) {
         const tick = () => {
             if (minor && base.current) {
                 const played = sessionRef.current.playedMs() - base.current.at;
-                const left = timeLeft(base.current.gameMs + played, base.current.dayMs + played);
+                const left = timeLeft(base.current.gameMs + played, base.current.dayMs + played, base.current.dayLimitMs);
                 if (left.leftMs <= 0) {
                     sessionRef.current.halt(true);
-                    setState((s) => (s.kind === 'hit' ? s : { kind: 'hit', scope: left.scope }));
+                    setState((s) => (s.kind === 'hit' ? s : { kind: 'hit', scope: left.scope, dayMinutes: Math.round((base.current?.dayLimitMs ?? DAY_LIMIT_MS) / 60_000) }));
                     if (!hitSent.current) {
                         hitSent.current = true;
                         sessionRef.current.track('time_limit_hit', { scope: left.scope });
