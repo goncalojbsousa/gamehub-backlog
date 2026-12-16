@@ -2990,7 +2990,7 @@ const zh: Catalogue = {
     "chat.privacy":
         "仅保存在本设备，关闭标签页即清除。",
     "chat.aiLabel":
-        "由 Claude AI 理解 · 游戏来自精选库",
+        "由 AI 理解 · 游戏来自精选库",
     "play.fullscreen":
         "全屏",
     "play.restart":
@@ -3005,6 +3005,38 @@ const zh: Catalogue = {
         "现在就玩一个游戏",
     "gamif.firstStep":
         "完成任意一局即可获得第一份 XP，并开始连续天数。",
+    "play.random":
+        "随机来一个",
+    "play.randomSame":
+        "换一个同类游戏",
+    "play.keysHint":
+        "快捷键：F 全屏 · N 下一个游戏 · 点击游戏后用键盘游玩",
+    "play.colorVision":
+        "色觉辅助",
+    "play.colorVision.off":
+        "原始颜色",
+    "play.colorVision.deutan":
+        "红绿色弱·绿色型（最常见）",
+    "play.colorVision.protan":
+        "红绿色弱·红色型（红色偏暗）",
+    "play.colorVision.tritan":
+        "蓝黄色弱",
+    "play.controls":
+        "操作",
+    "play.control.arrows":
+        "方向键",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "空格键",
+    "play.control.mouse":
+        "鼠标",
+    "play.control.touch":
+        "点击、滑动",
+    "play.control.drag":
+        "拖放",
+    "play.install":
+        "安装 Game9K（离线也能玩）",
 };
 
 export default zh;

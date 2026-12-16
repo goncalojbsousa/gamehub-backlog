@@ -2990,7 +2990,7 @@ const pt: Catalogue = {
     "chat.privacy":
         "Fica neste aparelho até fechar a aba.",
     "chat.aiLabel":
-        "Lido pela IA Claude · jogos da seleção",
+        "Lido pela IA · jogos da seleção",
     "play.fullscreen":
         "Tela cheia",
     "play.restart":
@@ -3005,6 +3005,38 @@ const pt: Catalogue = {
         "Jogar um jogo agora",
     "gamif.firstStep":
         "Termine qualquer rodada para ganhar seu primeiro XP e começar sua sequência.",
+    "play.random":
+        "Jogo aleatório",
+    "play.randomSame":
+        "Outro do mesmo tipo",
+    "play.keysHint":
+        "Atalhos: F tela cheia · N próximo jogo · clique no jogo para jogar com o teclado",
+    "play.colorVision":
+        "Ajuda de cores",
+    "play.colorVision.off":
+        "Cores originais",
+    "play.colorVision.deutan":
+        "Vermelho–verde, deutan (o mais comum)",
+    "play.colorVision.protan":
+        "Vermelho–verde, protan (o vermelho parece escuro)",
+    "play.colorVision.tritan":
+        "Azul–amarelo, tritan",
+    "play.controls":
+        "Controles",
+    "play.control.arrows":
+        "Setas",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Barra de espaço",
+    "play.control.mouse":
+        "Mouse",
+    "play.control.touch":
+        "Toque, deslize",
+    "play.control.drag":
+        "Arrastar e soltar",
+    "play.install":
+        "Instalar o Game9K (funciona offline)",
 };
 
 export default pt;

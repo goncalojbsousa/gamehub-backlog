@@ -13,6 +13,8 @@ import { loadSpeed } from '@/src/lib/shelves/server';
 import { pickLighter } from '@/src/lib/shelves/lighter';
 import { HiddenGame } from './hidden-game';
 import PlayGameFrame from './play-game-frame';
+import { preconnect } from 'react-dom';
+import { gameOrigin } from '@/src/lib/perf/warm';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 
 /** Games in the "more like this" row under the player. */
@@ -23,11 +25,16 @@ interface PageProps {
 }
 
 /**
- * Rendered per request: the root layout reads the session, so the page cannot
- * be prerendered or ISR-cached (that 500s with DYNAMIC_SERVER_USAGE). The
- * curation lookup behind hiddenSlugs() is cached on the server for 10 minutes.
+ * Cached per game for 10 minutes (ISR, built on first visit), like the
+ * curation lookup behind hiddenSlugs(). Nothing here depends on the visitor:
+ * the session, language and progress are read in the browser. A cached page is
+ * served from the edge and can be kept by the browser's back/forward cache,
+ * which a no-store page cannot.
  */
-export const dynamic = 'force-dynamic';
+export const revalidate = 600;
+export function generateStaticParams(): Array<{ id: string }> {
+    return [];
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id } = await params;
@@ -61,6 +68,10 @@ export default async function PlayGamePage({ params }: PageProps) {
     if (!game) notFound();
 
     // A2: a game off the shelf (a removed card or gambling game, or hidden by an admin).
+    // The iframe is the page's main content: start its connection with the HTML.
+    const origin = gameOrigin(game.url);
+    if (origin) preconnect(origin);
+
     if (!listed || blocked.includes(id)) {
         const others = catalogue.filter((g) => g.id !== id && !blocked.includes(g.id));
         const at = others.length ? hashIndex(id, others.length) : 0;

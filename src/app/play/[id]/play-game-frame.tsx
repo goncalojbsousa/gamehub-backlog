@@ -3,11 +3,11 @@
 import { playPath } from '@/src/data/own-games';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { BsShare } from 'react-icons/bs';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
-import { GameReviews } from '@/src/components/game-reviews';
 import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
@@ -22,10 +22,32 @@ import { ResultCard } from '@/src/components/play/result-card';
 import { useTimeGuard } from '@/src/components/play/use-time-guard';
 import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
 import { usePlaySession } from '@/src/components/play/use-play-session';
-import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet';
+import type { ShareTarget } from '@/src/components/share/share-sheet';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
 import { PinButton } from '@/src/components/play/pin-button';
+import { controlsFor, type Control } from '@/src/lib/catalog/controls';
+import { useInstall } from '@/src/lib/perf/install';
+import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
+import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
+
+// Below the game, or opened on demand: loaded after the page is up, so the
+// reviews (date-fns, DOMPurify) and the share sheet never delay the game.
+const GameReviews = dynamic(() => import('@/src/components/game-reviews').then((m) => m.GameReviews), {
+    ssr: false,
+    loading: () => <div id="reviews-section" className="min-h-40" aria-hidden />,
+});
+const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
+
+const CONTROL_ICON: Record<Control, string> = { arrows: '⬆️', wasd: '⌨️', space: '␣', mouse: '🖱️', touch: '👆', drag: '✋' };
+const CONTROL_KEY = {
+    arrows: 'play.control.arrows',
+    wasd: 'play.control.wasd',
+    space: 'play.control.space',
+    mouse: 'play.control.mouse',
+    touch: 'play.control.touch',
+    drag: 'play.control.drag',
+} as const satisfies Record<Control, string>;
 
 /** A3: after this long without `load`, offer lighter games. */
 const SLOW_HINT_MS = 5000;
@@ -74,11 +96,41 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const fullscreen = () => {
         const el = stageRef.current;
         if (!el) return;
+        renewAwake();
         if (document.fullscreenElement) void document.exitFullscreen();
-        else if (el.requestFullscreen) void el.requestFullscreen().catch(() => undefined);
+        else if (el.requestFullscreen) void el.requestFullscreen().then(lockCurrentOrientation).catch(() => undefined);
         else frameRef.current?.scrollIntoView({ block: 'start' }); // iPhone Safari: no element fullscreen
         session.track('fullscreen', { gameSlug: game.id });
     };
+    // Leaving fullscreen by Esc or the system back gesture also frees rotation.
+    useEffect(() => {
+        const onChange = () => {
+            if (!document.fullscreenElement) unlockOrientation();
+        };
+        document.addEventListener('fullscreenchange', onChange);
+        return () => document.removeEventListener('fullscreenchange', onChange);
+    }, []);
+    // F: fullscreen, N: the suggested next game. Only while our page has focus:
+    // once the player clicks into the game, keys go to the game, never to us.
+    const keysRef = useRef({ fullscreen, next: more[0]?.id ?? null });
+    keysRef.current = { fullscreen, next: more[0]?.id ?? null };
+    useEffect(() => {
+        const onKey = (event: KeyboardEvent) => {
+            if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+            const el = event.target as HTMLElement | null;
+            if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+            const key = event.key.toLowerCase();
+            if (key === 'f') {
+                event.preventDefault();
+                keysRef.current.fullscreen();
+            } else if (key === 'n' && keysRef.current.next) {
+                event.preventDefault();
+                router.push(playPath(keysRef.current.next));
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [router]);
     /**
      * The frame is mounted on the client only. In server HTML it could finish
      * loading before React attaches onLoad: the load would go unseen and the
@@ -87,6 +139,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
      */
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
+    // Screen stays on while the game is open (20 minutes, renewed by our controls).
+    const [colorVision, setColorVision] = useColorVision();
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
     const identity = player?.identity ?? null;
@@ -112,6 +166,10 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     // D3: under-18 limits and the guest break reminder.
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
+    const controls = controlsFor(game.description);
+    const installer = useInstall();
+    // The screen may sleep again during a break or once today's time is up.
+    const { renew: renewAwake } = useScreenAwake(mounted && !stopped && guard.state.kind !== 'break');
     // A minor waits for the all-device check before the game starts.
     const waiting = guard.minor === true && guard.state.kind === 'checking';
 
@@ -154,6 +212,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     }, [frameLoaded]);
 
     const playAgain = () => {
+        renewAwake();
         session.closeResult();
         setFrameKey((k) => k + 1);
     };
@@ -320,7 +379,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                                             className="flex items-center gap-2 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text hover:bg-color_hover"
                                                         >
                                                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                            <img src={cardImageUrl(s.image, 80)} alt="" width={32} height={32} className="h-8 w-8 rounded" />
+                                                            <img src={cardImageUrl(s.image, 80)} alt="" width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 rounded" />
                                                             <span className="max-w-[10rem] truncate">{s.title}</span>
                                                         </Link>
                                                     </li>
@@ -356,6 +415,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     referrerPolicy="no-referrer-when-downgrade"
                                     sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
                                     className="h-[70vh] min-h-[420px] w-full border-0"
+                                    style={{ filter: colorVisionFilter(colorVision) }}
                                 />
                             )}
                         </div>
@@ -373,11 +433,25 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             <button
                                 type="button"
                                 onClick={playAgain}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                aria-label={t('play.restart')}
+                                title={t('play.restart')}
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text sm:px-4"
                             >
                                 <span aria-hidden>↻</span>
-                                {t('play.restart')}
+                                {/* Icon only on phones, so the four controls fit on one or two rows. */}
+                                <span aria-hidden className="hidden sm:inline">{t('play.restart')}</span>
                             </button>
+                            {/* A plain link: the address answers with a different game each time, so it must not be prefetched. */}
+                            <a
+                                href={`/play/random?not=${encodeURIComponent(game.id)}&category=${encodeURIComponent(game.category)}`}
+                                onClick={() => session.track('random_game', { gameSlug: game.id, where: 'play' })}
+                                aria-label={t('play.randomSame')}
+                                title={t('play.randomSame')}
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text sm:px-4"
+                            >
+                                <span aria-hidden>🎲</span>
+                                <span aria-hidden className="hidden sm:inline">{t('play.randomSame')}</span>
+                            </a>
                             {more[0] && (
                                 <Link
                                     href={playPath(more[0].id)}
@@ -389,6 +463,38 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     <span className="max-w-[10rem] truncate">{more[0].title}</span>
                                 </Link>
                             )}
+                        </div>
+                        {controls.length > 0 ? (
+                            <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-color_text_sec">
+                                <span className="font-medium text-color_text">{t('play.controls')}:</span>
+                                {controls.map((c) => (
+                                    <span key={c} className="inline-flex items-center gap-1 rounded-full border border-border_detail px-2 py-0.5 text-color_text">
+                                        <span aria-hidden>{CONTROL_ICON[c]}</span>
+                                        {t(CONTROL_KEY[c])}
+                                    </span>
+                                ))}
+                            </p>
+                        ) : null}
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                            {/* Keyboard players only: touch screens have no use for it. */}
+                            <p className="hidden text-xs text-color_text_sec pointer-fine:block">{t('play.keysHint')}</p>
+                            <div className="flex flex-wrap items-center gap-3">
+                                <ColorVisionPicker mode={colorVision} onChange={setColorVision} />
+                                {installer.available ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            session.track('install_app', { gameSlug: game.id });
+                                            void installer.install();
+                                        }}
+                                        className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border_detail px-2 text-xs font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                    >
+                                        <span aria-hidden>📲</span>
+                                        {t('play.install')}
+                                    </button>
+                                ) : null}
+                            </div>
+                            <ColorVisionFilters />
                         </div>
                         </div>
 

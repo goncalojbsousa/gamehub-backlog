@@ -173,7 +173,7 @@ export function ResultCard(props: ResultCardProps) {
                             className="flex items-center gap-3 rounded-xl border border-border_detail p-2 pr-4 text-left text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={cardImageUrl(props.next.image, 120)} alt="" width={48} height={48} className="h-12 w-12 rounded-lg object-cover" />
+                            <img src={cardImageUrl(props.next.image, 120)} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 rounded-lg object-cover" />
                             <span className="min-w-0 flex-1">
                                 <span className="block text-xs text-color_text_sec">{t('result.next')}</span>
                                 <span className="block truncate font-semibold">{props.next.title}</span>

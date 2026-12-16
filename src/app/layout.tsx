@@ -1,6 +1,9 @@
 import { PlanSync } from '@/src/components/plan/plan-sync';
 import { SeasonFx } from '@/src/components/season/season-fx';
 import { ChatLauncher } from '@/src/components/chat/chat-launcher';
+import { WebVitals } from '@/src/components/perf/web-vitals';
+import OfflineReady from '@/src/components/perf/offline-ready';
+import { GamepadReady } from '@/src/components/perf/gamepad-ready';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -84,6 +87,9 @@ export default function RootLayout({
   return (
     <html lang={defaultLocale} dir="ltr" suppressHydrationWarning>
       <head>
+        {/* Nearly every page shows game covers from these two image hosts. */}
+        <link rel="preconnect" href="https://img.gamepix.com" />
+        <link rel="preconnect" href="https://img.gamemonetize.com" />
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
@@ -124,6 +130,9 @@ export default function RootLayout({
                   <SeasonFx />
                   {children}
                   <ChatLauncher />
+                  <WebVitals />
+                  <OfflineReady />
+                  <GamepadReady />
                 </PlayerProvider>
               </GameStatusProvider>
             </UserProvider>

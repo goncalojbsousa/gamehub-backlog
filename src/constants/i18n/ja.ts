@@ -2990,7 +2990,7 @@ const ja: Catalogue = {
     "chat.privacy":
         "タブを閉じるまでこの端末だけに保存。",
     "chat.aiLabel":
-        "Claude AI が読み取り · ゲームは厳選ライブラリから",
+        "AI が読み取り · ゲームは厳選ライブラリから",
     "play.fullscreen":
         "全画面",
     "play.restart":
@@ -3005,6 +3005,38 @@ const ja: Catalogue = {
         "今すぐゲームで遊ぶ",
     "gamif.firstStep":
         "どれか1回遊びきると最初のXPがもらえ、連続日数が始まります。",
+    "play.random":
+        "ランダムで遊ぶ",
+    "play.randomSame":
+        "同じジャンルで別のゲーム",
+    "play.keysHint":
+        "ショートカット：F 全画面 · N 次のゲーム · キーボードで遊ぶにはゲームをクリック",
+    "play.colorVision":
+        "色覚サポート",
+    "play.colorVision.off":
+        "元の色",
+    "play.colorVision.deutan":
+        "赤緑・2型（最も多い）",
+    "play.colorVision.protan":
+        "赤緑・1型（赤が暗く見える）",
+    "play.colorVision.tritan":
+        "青黄・3型",
+    "play.controls":
+        "操作方法",
+    "play.control.arrows":
+        "矢印キー",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "スペースキー",
+    "play.control.mouse":
+        "マウス",
+    "play.control.touch":
+        "タップ・スワイプ",
+    "play.control.drag":
+        "ドラッグ＆ドロップ",
+    "play.install":
+        "Game9K をインストール（オフラインでも遊べる）",
 };
 
 export default ja;

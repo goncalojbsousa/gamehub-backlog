@@ -2992,7 +2992,7 @@ const vi = {
     "chat.privacy":
         "Chỉ lưu trên thiết bị này tới khi đóng thẻ.",
     "chat.aiLabel":
-        "AI Claude đọc câu hỏi · game chọn từ kho tuyển chọn",
+        "AI đọc câu hỏi · game chọn từ kho tuyển chọn",
     "play.fullscreen":
         "Toàn màn hình",
     "play.restart":
@@ -3007,6 +3007,38 @@ const vi = {
         "Chơi một game ngay",
     "gamif.firstStep":
         "Chơi xong một lượt bất kỳ là có XP đầu tiên và bắt đầu chuỗi ngày.",
+    "play.random":
+        "Chơi ngẫu nhiên",
+    "play.randomSame":
+        "Game cùng loại khác",
+    "play.keysHint":
+        "Phím tắt: F toàn màn hình · N game tiếp theo · bấm vào game để chơi bằng bàn phím",
+    "play.colorVision":
+        "Hỗ trợ màu",
+    "play.colorVision.off":
+        "Màu gốc",
+    "play.colorVision.deutan":
+        "Đỏ – lục (hay gặp nhất)",
+    "play.colorVision.protan":
+        "Đỏ – lục (đỏ trông tối)",
+    "play.colorVision.tritan":
+        "Lam – vàng",
+    "play.controls":
+        "Điều khiển",
+    "play.control.arrows":
+        "Phím mũi tên",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Phím cách",
+    "play.control.mouse":
+        "Chuột",
+    "play.control.touch":
+        "Chạm, vuốt",
+    "play.control.drag":
+        "Kéo thả",
+    "play.install":
+        "Cài Game9K (chơi cả khi mất mạng)",
 };
 
 export type TranslationKey = keyof typeof vi;

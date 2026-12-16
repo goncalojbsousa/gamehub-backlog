@@ -2990,7 +2990,7 @@ const ar: Catalogue = {
     "chat.privacy":
         "يُحفظ على هذا الجهاز حتى تغلق الصفحة.",
     "chat.aiLabel":
-        "قرأه ذكاء Claude · الألعاب من المكتبة المنتقاة",
+        "قرأه الذكاء الاصطناعي · الألعاب من المكتبة المنتقاة",
     "play.fullscreen":
         "ملء الشاشة",
     "play.restart":
@@ -3005,6 +3005,38 @@ const ar: Catalogue = {
         "العب لعبة الآن",
     "gamif.firstStep":
         "أنهِ أي جولة لتحصل على أول نقاط خبرة وتبدأ سلسلة أيامك.",
+    "play.random":
+        "لعبة عشوائية",
+    "play.randomSame":
+        "لعبة أخرى مشابهة",
+    "play.keysHint":
+        "اختصارات: F ملء الشاشة · N اللعبة التالية · انقر على اللعبة للعب بلوحة المفاتيح",
+    "play.colorVision":
+        "مساعدة رؤية الألوان",
+    "play.colorVision.off":
+        "الألوان الأصلية",
+    "play.colorVision.deutan":
+        "أحمر–أخضر، ديوتان (الأكثر شيوعًا)",
+    "play.colorVision.protan":
+        "أحمر–أخضر، بروتان (الأحمر يبدو داكنًا)",
+    "play.colorVision.tritan":
+        "أزرق–أصفر، تريتان",
+    "play.controls":
+        "التحكم",
+    "play.control.arrows":
+        "مفاتيح الأسهم",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "مفتاح المسافة",
+    "play.control.mouse":
+        "الفأرة",
+    "play.control.touch":
+        "انقر، اسحب",
+    "play.control.drag":
+        "اسحب وأفلت",
+    "play.install":
+        "ثبّت Game9K (يعمل دون اتصال أيضًا)",
 };
 
 export default ar;

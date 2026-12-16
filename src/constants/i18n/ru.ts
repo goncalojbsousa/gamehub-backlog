@@ -2990,7 +2990,7 @@ const ru: Catalogue = {
     "chat.privacy":
         "Хранится на устройстве до закрытия вкладки.",
     "chat.aiLabel":
-        "Прочитано ИИ Claude · игры из отобранной библиотеки",
+        "Прочитано ИИ · игры из отобранной библиотеки",
     "play.fullscreen":
         "Во весь экран",
     "play.restart":
@@ -3005,6 +3005,38 @@ const ru: Catalogue = {
         "Сыграть прямо сейчас",
     "gamif.firstStep":
         "Пройди любой раунд — получишь первый XP и начнёшь серию дней.",
+    "play.random":
+        "Случайная игра",
+    "play.randomSame":
+        "Другая похожая",
+    "play.keysHint":
+        "Клавиши: F — во весь экран · N — следующая игра · нажми на игру, чтобы играть с клавиатуры",
+    "play.colorVision":
+        "Помощь с цветами",
+    "play.colorVision.off":
+        "Исходные цвета",
+    "play.colorVision.deutan":
+        "Красный–зелёный, дейтан (чаще всего)",
+    "play.colorVision.protan":
+        "Красный–зелёный, протан (красный кажется тёмным)",
+    "play.colorVision.tritan":
+        "Синий–жёлтый, тритан",
+    "play.controls":
+        "Управление",
+    "play.control.arrows":
+        "Стрелки",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Пробел",
+    "play.control.mouse":
+        "Мышь",
+    "play.control.touch":
+        "Касание, свайп",
+    "play.control.drag":
+        "Перетаскивание",
+    "play.install":
+        "Установить Game9K (работает и офлайн)",
 };
 
 export default ru;

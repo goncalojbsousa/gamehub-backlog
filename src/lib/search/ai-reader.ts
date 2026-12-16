@@ -3,25 +3,44 @@ import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod/v4';
 import { ASK_VALUES, type Ask, type AskValue, type Skill } from './ask';
+import { modelFor, type Provider } from './finder-model';
 
 /**
- * Optional: Claude reads the chat message when an API key is configured, so
- * slang, typos and long sentences ("chán quá có game nào chơi lúc nghỉ trưa
- * ko") are understood in any language. The model only *reads*: it returns the
- * same values `ask.ts` produces, plus one friendly line. Games are still
- * picked by `finder.ts` from the selection, so it cannot invent a game.
+ * Optional: a language model reads the chat message, so slang, typos and long
+ * sentences ("chán quá có game nào chơi lúc nghỉ trưa ko") are understood in
+ * any language. The model only *reads*: it returns the same values `ask.ts`
+ * produces, plus one friendly line. Games are still picked by `finder.ts` from
+ * the selection, so it cannot invent a game.
  *
- * Off when no key is set, and every failure (timeout, rate limit, refusal,
- * bad output) falls back to the word reader: the chat never waits on it.
+ * Providers, chosen by which key is set (or forced with FINDER_AI=groq|claude):
+ *  - Groq, free tier, no credit card (GROQ_API_KEY from console.groq.com):
+ *    OpenAI-compatible endpoint, default model `openai/gpt-oss-120b`, the
+ *    same free setup as the ai-doctor-admin project. Preferred when present.
+ *  - Claude (ANTHROPIC_API_KEY), default `claude-opus-5-5` at low effort.
+ * `FINDER_MODEL` overrides the model, FINDER_AI=off turns reading off.
  *
- * Model: `FINDER_MODEL`, default `claude-opus-5-5` at low effort. For the
- * lowest latency and cost on phones, `claude-haiku-5-5` is the one to try.
+ * Every failure (timeout, rate limit, refusal, bad output) falls back to the
+ * word reader: the chat never waits on it.
  */
 
-const MODEL = process.env.FINDER_MODEL || 'claude-opus-5-5';
 const TIMEOUT_MS = Number(process.env.FINDER_TIMEOUT_MS) || 6000;
+const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
-export const aiEnabled = (): boolean => Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) && process.env.FINDER_AI !== 'off';
+function provider(): Provider | null {
+    const mode = process.env.FINDER_AI;
+    if (mode === 'off') return null;
+    const groq = Boolean(process.env.GROQ_API_KEY);
+    const claude = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+    if (mode === 'groq') return groq ? 'groq' : null;
+    if (mode === 'claude') return claude ? 'claude' : null;
+    return groq ? 'groq' : claude ? 'claude' : null;
+}
+
+
+export const aiEnabled = (): boolean => provider() !== null;
+
+/** Which reader answered, for the chat's small label. */
+export const aiProvider = (): Provider | null => provider();
 
 const Reading = z.object({
     values: z.array(z.enum(ASK_VALUES as unknown as [AskValue, ...AskValue[]])),
@@ -56,37 +75,91 @@ export interface AiReading {
     reply: string;
 }
 
-/** Reads `message` with Claude; null when off, slow, or anything goes wrong. */
-export async function aiRead(message: string): Promise<AiReading | null> {
-    if (!aiEnabled()) return null;
+/** The model's JSON, turned into the word reader's shape. */
+function toReading(out: z.infer<typeof Reading>): AiReading {
+    const read: Ask = { mood: null, time: null, company: null, age: null, skill: null, path: false, rest: '' };
+    for (const v of out.values) {
+        const [facet, value] = v.split('.');
+        if (facet === 'mood' && !read.mood) read.mood = value as Ask['mood'];
+        else if (facet === 'time' && !read.time) read.time = value as Ask['time'];
+        else if (facet === 'company' && !read.company) read.company = value as Ask['company'];
+        else if (facet === 'skill' && !read.skill) read.skill = value as Skill;
+        else if (facet === 'path') read.path = true;
+    }
+    if (out.age !== null && out.age >= 2 && out.age <= 17) read.age = out.age;
+    read.rest = out.topic.replace(/[^\p{L}\p{N} ]+/gu, ' ').trim().slice(0, 40);
+    return { read, reply: out.reply.trim().slice(0, 280) };
+}
+
+const JSON_SHAPE = `
+
+Answer with one JSON object and nothing else, exactly these keys: {"values": [strings from the list], "age": integer or null, "topic": string, "reply": string}.`;
+
+/** Groq's OpenAI-compatible chat endpoint in JSON mode; the output is checked against `Reading`. */
+async function groqRead(message: string): Promise<AiReading | null> {
+    const res = await fetch(GROQ_URL, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            model: modelFor('groq'),
+            messages: [
+                { role: 'system', content: SYSTEM + JSON_SHAPE },
+                { role: 'user', content: message.slice(0, 200) },
+            ],
+            response_format: { type: 'json_object' },
+            temperature: 0.2,
+            max_completion_tokens: 1024,
+            // gpt-oss models think before answering; a little is enough to read one message.
+            ...(modelFor('groq').startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
+        }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) {
+        console.warn(`[finder] groq error ${res.status}; word reader used`);
+        return null;
+    }
+    const data = (await res.json()) as { choices?: { message?: { content?: string | null } }[] };
+    const text = data.choices?.[0]?.message?.content;
+    if (!text) return null;
+    let json: unknown;
+    try {
+        json = JSON.parse(text);
+    } catch {
+        return null;
+    }
+    const parsed = Reading.safeParse(json);
+    return parsed.success ? toReading(parsed.data) : null;
+}
+
+async function claudeRead(message: string): Promise<AiReading | null> {
     client ??= new Anthropic({ timeout: TIMEOUT_MS, maxRetries: 0 });
     try {
         const response = await client.messages.parse({
-            model: MODEL,
+            model: modelFor('claude'),
             max_tokens: 1024,
             output_config: { effort: 'low', format: zodOutputFormat(Reading) },
             system: SYSTEM,
             messages: [{ role: 'user', content: message.slice(0, 200) }],
         });
         if (response.stop_reason === 'refusal' || !response.parsed_output) return null;
-        const out = response.parsed_output;
-
-        const read: Ask = { mood: null, time: null, company: null, age: null, skill: null, path: false, rest: '' };
-        for (const v of out.values) {
-            const [facet, value] = v.split('.');
-            if (facet === 'mood' && !read.mood) read.mood = value as Ask['mood'];
-            else if (facet === 'time' && !read.time) read.time = value as Ask['time'];
-            else if (facet === 'company' && !read.company) read.company = value as Ask['company'];
-            else if (facet === 'skill' && !read.skill) read.skill = value as Skill;
-            else if (facet === 'path') read.path = true;
-        }
-        if (out.age !== null && out.age >= 2 && out.age <= 17) read.age = out.age;
-        read.rest = out.topic.replace(/[^\p{L}\p{N} ]+/gu, ' ').trim().slice(0, 40);
-        return { read, reply: out.reply.trim().slice(0, 280) };
+        return toReading(response.parsed_output);
     } catch (error) {
         if (error instanceof Anthropic.RateLimitError) console.warn('[finder] model rate limited; word reader used');
         else if (error instanceof Anthropic.APIError) console.warn(`[finder] model error ${error.status}; word reader used`);
         else console.warn('[finder] model unavailable; word reader used');
+        return null;
+    }
+}
+
+/** Reads `message` with the configured model; null when off, slow, or anything goes wrong. */
+export async function aiRead(message: string): Promise<AiReading | null> {
+    const p = provider();
+    if (!p) return null;
+    if (p === 'claude') return claudeRead(message);
+    try {
+        return await groqRead(message);
+    } catch {
+        console.warn('[finder] groq unavailable; word reader used');
         return null;
     }
 }

@@ -2990,7 +2990,7 @@ const hi: Catalogue = {
     "chat.privacy":
         "टैब बंद होने तक इसी डिवाइस पर।",
     "chat.aiLabel":
-        "Claude AI ने पढ़ा · गेम चुनी हुई लाइब्रेरी से",
+        "AI ने पढ़ा · गेम चुनी हुई लाइब्रेरी से",
     "play.fullscreen":
         "फ़ुल स्क्रीन",
     "play.restart":
@@ -3005,6 +3005,38 @@ const hi: Catalogue = {
         "अभी एक गेम खेलें",
     "gamif.firstStep":
         "कोई भी एक राउंड पूरा करें, पहला XP मिलेगा और आपकी स्ट्रीक शुरू होगी।",
+    "play.random":
+        "कोई भी गेम",
+    "play.randomSame":
+        "ऐसा ही कोई और",
+    "play.keysHint":
+        "शॉर्टकट: F फ़ुल स्क्रीन · N अगला गेम · कीबोर्ड से खेलने के लिए गेम पर क्लिक करें",
+    "play.colorVision":
+        "रंग दृष्टि सहायता",
+    "play.colorVision.off":
+        "मूल रंग",
+    "play.colorVision.deutan":
+        "लाल–हरा, ड्यूटन (सबसे आम)",
+    "play.colorVision.protan":
+        "लाल–हरा, प्रोटन (लाल गहरा दिखता है)",
+    "play.colorVision.tritan":
+        "नीला–पीला, ट्राइटन",
+    "play.controls":
+        "नियंत्रण",
+    "play.control.arrows":
+        "एरो कुंजियाँ",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "स्पेस बार",
+    "play.control.mouse":
+        "माउस",
+    "play.control.touch":
+        "टैप, स्वाइप",
+    "play.control.drag":
+        "खींचें और छोड़ें",
+    "play.install":
+        "Game9K इंस्टॉल करें (ऑफ़लाइन भी)",
 };
 
 export default hi;

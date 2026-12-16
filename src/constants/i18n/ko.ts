@@ -2990,7 +2990,7 @@ const ko: Catalogue = {
     "chat.privacy":
         "탭을 닫을 때까지 이 기기에만 저장돼요.",
     "chat.aiLabel":
-        "Claude AI가 이해 · 게임은 엄선 라이브러리에서",
+        "AI가 이해 · 게임은 엄선 라이브러리에서",
     "play.fullscreen":
         "전체 화면",
     "play.restart":
@@ -3005,6 +3005,38 @@ const ko: Catalogue = {
         "지금 게임하기",
     "gamif.firstStep":
         "아무 판이나 한 번 끝내면 첫 XP를 받고 연속 기록이 시작돼요.",
+    "play.random":
+        "랜덤 게임",
+    "play.randomSame":
+        "비슷한 다른 게임",
+    "play.keysHint":
+        "단축키: F 전체 화면 · N 다음 게임 · 키보드로 하려면 게임을 클릭하세요",
+    "play.colorVision":
+        "색각 보정",
+    "play.colorVision.off":
+        "원래 색",
+    "play.colorVision.deutan":
+        "적록, 녹색형 (가장 흔함)",
+    "play.colorVision.protan":
+        "적록, 적색형 (빨강이 어둡게 보임)",
+    "play.colorVision.tritan":
+        "청황색형",
+    "play.controls":
+        "조작",
+    "play.control.arrows":
+        "방향키",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "스페이스 바",
+    "play.control.mouse":
+        "마우스",
+    "play.control.touch":
+        "탭, 스와이프",
+    "play.control.drag":
+        "끌어서 놓기",
+    "play.install":
+        "Game9K 설치 (오프라인에서도 플레이)",
 };
 
 export default ko;

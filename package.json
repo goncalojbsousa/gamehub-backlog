@@ -9,7 +9,8 @@
     "lint": "next lint",
     "check:games": "node --import tsx tools/catalog/check-live.mjs",
     "test:db": "node tools/db-test/run.mjs",
-    "test:player": "node --import tsx --test tests/player/*.test.ts"
+    "test:player": "node --import tsx --test tests/player/*.test.ts",
+    "perf:budget": "node tools/perf/budget.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

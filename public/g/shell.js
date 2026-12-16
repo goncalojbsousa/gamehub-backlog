@@ -6,7 +6,9 @@
             // Same origin as the Game9K page, which keeps <html lang> on the chosen language.
             if (window.parent !== window) return window.parent.document.documentElement.lang;
         } catch (e) { /* framed by another site */ }
-        return navigator.language || 'vi';
+        // Opened on its own (offline page, shared link): the language chosen on Game9K.
+        var chosen = /(?:^|;\s*)language=([a-z]{2})/.exec(document.cookie);
+        return (chosen && chosen[1]) || navigator.language || 'vi';
     }
     var vi = /^vi/i.test(language());
     document.documentElement.lang = vi ? 'vi' : 'en';

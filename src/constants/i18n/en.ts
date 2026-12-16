@@ -2990,7 +2990,7 @@ const en: Catalogue = {
     "chat.privacy":
         "Kept on this device until you close the tab.",
     "chat.aiLabel":
-        "Read by Claude AI · games from the hand-picked library",
+        "Read by AI · games from the hand-picked library",
     "play.fullscreen":
         "Full screen",
     "play.restart":
@@ -3005,6 +3005,38 @@ const en: Catalogue = {
         "Play a game now",
     "gamif.firstStep":
         "Finish any round to earn your first XP and start your streak.",
+    "play.random":
+        "Random game",
+    "play.randomSame":
+        "Another like it",
+    "play.keysHint":
+        "Shortcuts: F full screen · N next game · click the game to play with the keyboard",
+    "play.colorVision":
+        "Colour help",
+    "play.colorVision.off":
+        "Original colours",
+    "play.colorVision.deutan":
+        "Red–green (most common)",
+    "play.colorVision.protan":
+        "Red–green (reds look dark)",
+    "play.colorVision.tritan":
+        "Blue–yellow",
+    "play.controls":
+        "Controls",
+    "play.control.arrows":
+        "Arrow keys",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Space bar",
+    "play.control.mouse":
+        "Mouse",
+    "play.control.touch":
+        "Tap, swipe",
+    "play.control.drag":
+        "Drag and drop",
+    "play.install":
+        "Install Game9K (plays offline too)",
 };
 
 export default en;

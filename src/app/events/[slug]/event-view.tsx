@@ -210,7 +210,7 @@ function Calendar({ data, t, event }: { data: EventData; t: T; event: SeasonalEv
                             <div className="relative aspect-[4/3] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
                                 {d.game ? (
                                     // eslint-disable-next-line @next/next/no-img-element
-                                    <img src={cardImageUrl(d.game.image, 160)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                                    <img src={cardImageUrl(d.game.image, 160)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                                 ) : (
                                     <LockedGift season={event.season} index={index} />
                                 )}

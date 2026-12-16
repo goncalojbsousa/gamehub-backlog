@@ -199,6 +199,14 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                 {/* 3. Same choice as chips, at the top by design. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">
                     <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                        {/* A plain link: each visit lands on a different game, so no prefetch. */}
+                        <a
+                            href={active === 'all' ? '/play/random' : `/play/random?category=${active}`}
+                            className="shrink-0 rounded-lg border border-color_accent px-3 py-2 text-sm font-semibold text-color_accent transition-colors hover:bg-color_accent hover:text-white dark:hover:text-background"
+                        >
+                            <span aria-hidden>🎲 </span>
+                            {t('play.random')}
+                        </a>
                         <button
                             type="button"
                             onClick={() => selectCategory('all')}
