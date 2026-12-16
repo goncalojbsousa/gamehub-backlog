@@ -2990,7 +2990,7 @@ const it: Catalogue = {
     "chat.privacy":
         "Resta su questo dispositivo finché chiudi la scheda.",
     "chat.aiLabel":
-        "Letto dall'IA Claude · giochi dalla selezione",
+        "Letto dall'IA · giochi dalla selezione",
     "play.fullscreen":
         "Schermo intero",
     "play.restart":

@@ -2990,7 +2990,7 @@ const fr: Catalogue = {
     "chat.privacy":
         "Gardé sur cet appareil jusqu'à la fermeture de l'onglet.",
     "chat.aiLabel":
-        "Lu par l'IA Claude · jeux de la sélection",
+        "Lu par l'IA · jeux de la sélection",
     "play.fullscreen":
         "Plein écran",
     "play.restart":

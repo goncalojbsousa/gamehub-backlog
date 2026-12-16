@@ -2990,7 +2990,7 @@ const ja: Catalogue = {
     "chat.privacy":
         "タブを閉じるまでこの端末だけに保存。",
     "chat.aiLabel":
-        "Claude AI が読み取り · ゲームは厳選ライブラリから",
+        "AI が読み取り · ゲームは厳選ライブラリから",
     "play.fullscreen":
         "全画面",
     "play.restart":

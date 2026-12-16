@@ -2990,7 +2990,7 @@ const en: Catalogue = {
     "chat.privacy":
         "Kept on this device until you close the tab.",
     "chat.aiLabel":
-        "Read by Claude AI · games from the hand-picked library",
+        "Read by AI · games from the hand-picked library",
     "play.fullscreen":
         "Full screen",
     "play.restart":

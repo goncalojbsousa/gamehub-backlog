@@ -2992,7 +2992,7 @@ const vi = {
     "chat.privacy":
         "Chỉ lưu trên thiết bị này tới khi đóng thẻ.",
     "chat.aiLabel":
-        "AI Claude đọc câu hỏi · game chọn từ kho tuyển chọn",
+        "AI đọc câu hỏi · game chọn từ kho tuyển chọn",
     "play.fullscreen":
         "Toàn màn hình",
     "play.restart":

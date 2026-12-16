@@ -2990,7 +2990,7 @@ const ko: Catalogue = {
     "chat.privacy":
         "탭을 닫을 때까지 이 기기에만 저장돼요.",
     "chat.aiLabel":
-        "Claude AI가 이해 · 게임은 엄선 라이브러리에서",
+        "AI가 이해 · 게임은 엄선 라이브러리에서",
     "play.fullscreen":
         "전체 화면",
     "play.restart":

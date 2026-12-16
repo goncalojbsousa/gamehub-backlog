@@ -2990,7 +2990,7 @@ const zh: Catalogue = {
     "chat.privacy":
         "仅保存在本设备，关闭标签页即清除。",
     "chat.aiLabel":
-        "由 Claude AI 理解 · 游戏来自精选库",
+        "由 AI 理解 · 游戏来自精选库",
     "play.fullscreen":
         "全屏",
     "play.restart":

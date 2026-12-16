@@ -2990,7 +2990,7 @@ const es: Catalogue = {
     "chat.privacy":
         "Se guarda en este dispositivo hasta cerrar la pestaña.",
     "chat.aiLabel":
-        "Leído por la IA Claude · juegos de la selección",
+        "Leído por IA · juegos de la selección",
     "play.fullscreen":
         "Pantalla completa",
     "play.restart":

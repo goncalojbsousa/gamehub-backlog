@@ -2990,7 +2990,7 @@ const hi: Catalogue = {
     "chat.privacy":
         "टैब बंद होने तक इसी डिवाइस पर।",
     "chat.aiLabel":
-        "Claude AI ने पढ़ा · गेम चुनी हुई लाइब्रेरी से",
+        "AI ने पढ़ा · गेम चुनी हुई लाइब्रेरी से",
     "play.fullscreen":
         "फ़ुल स्क्रीन",
     "play.restart":
