@@ -26,7 +26,7 @@ const BUDGETS = {
     '/search/page': 230,
     '/events/page': 240,
     '/daily/page': 250,
-    '/games/page': 240,
+    '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,
 };
 

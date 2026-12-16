@@ -55,29 +55,31 @@ model User {
   birthYearRequestedAt DateTime? @db.Timestamptz
 
   // Relationships
-  accounts            Account[] // OAuth account connections
-  gameStatus          UserGameStatus[] // User's game status tracking
-  reviews             Review[] // User's game reviews
-  reportsReported     Report[]             @relation("ReportReporter") // Reports this user submitted
-  reportsModerated    Report[]             @relation("ReportModerator") // Reports this user moderated
-  reportsAgainst      Report[]             @relation("ReportTargetUser") // Reports where this user is the reported target
-  userLogs            UserLog[] // User's action logs for audit trail
-  gamification        GamificationProfile? // XP/HP state (one row per user)
-  xpLedger            XpLedgerEntry[] // Append-only XP ledger
-  familyProfile       FamilyProfile? // Family opt-in state
-  players             Player[] // Phase 1: the account's primary player + guests merged into it
-  curatedGames        GameCuration[]       @relation("GameCurationEditor")
-  dailyChallenges     DailyChallenge[]     @relation("DailyChallengeAuthor")
-  studioMembers       StudioMember[] // E1: studios this adult belongs to (max 3)
-  studioInvites       StudioInvite[]       @relation("StudioInviteCreator")
-  submissions         GameSubmission[]     @relation("GameSubmissionSubmitter")
-  reviewedSubmissions GameSubmission[]     @relation("GameSubmissionReviewer")
-  declarations        SubmissionDeclaration[]
-  counteredClaims     CopyrightClaim[]     @relation("ClaimCounter")
-  handledClaims       CopyrightClaim[]     @relation("ClaimHandler")
-  versionRounds       VersionRound[]       @relation("VersionRoundCreator")
-  reviewedRounds      VersionRound[]       @relation("VersionRoundReviewer")
-  roundSupports       RoundSupport[]
+  accounts                Account[] // OAuth account connections
+  gameStatus              UserGameStatus[] // User's game status tracking
+  reviews                 Review[] // User's game reviews
+  reportsReported         Report[]                @relation("ReportReporter") // Reports this user submitted
+  reportsModerated        Report[]                @relation("ReportModerator") // Reports this user moderated
+  reportsAgainst          Report[]                @relation("ReportTargetUser") // Reports where this user is the reported target
+  userLogs                UserLog[] // User's action logs for audit trail
+  gamification            GamificationProfile? // XP/HP state (one row per user)
+  xpLedger                XpLedgerEntry[] // Append-only XP ledger
+  familyProfile           FamilyProfile? // Family opt-in state
+  players                 Player[] // Phase 1: the account's primary player + guests merged into it
+  curatedGames            GameCuration[]          @relation("GameCurationEditor")
+  dailyChallenges         DailyChallenge[]        @relation("DailyChallengeAuthor")
+  studioMembers           StudioMember[] // E1: studios this adult belongs to (max 3)
+  studioInvites           StudioInvite[]          @relation("StudioInviteCreator")
+  studioMemberInvitesMade StudioMemberInvite[]    @relation("StudioMemberInviteCreator")
+  studioMemberInvitesUsed StudioMemberInvite[]    @relation("StudioMemberInviteUser")
+  submissions             GameSubmission[]        @relation("GameSubmissionSubmitter")
+  reviewedSubmissions     GameSubmission[]        @relation("GameSubmissionReviewer")
+  declarations            SubmissionDeclaration[]
+  counteredClaims         CopyrightClaim[]        @relation("ClaimCounter")
+  handledClaims           CopyrightClaim[]        @relation("ClaimHandler")
+  versionRounds           VersionRound[]          @relation("VersionRoundCreator")
+  reviewedRounds          VersionRound[]          @relation("VersionRoundReviewer")
+  roundSupports           RoundSupport[]
 }
 
 // Account model - OAuth provider connections
@@ -785,12 +787,13 @@ model Studio {
   status       String   @default("ACTIVE") @db.VarChar(10) // ACTIVE | SUSPENDED
   createdAt    DateTime @default(now()) @db.Timestamptz
 
-  members     StudioMember[]
-  invites     StudioInvite[]
-  submissions GameSubmission[]
-  games       CatalogGame[]
-  declarations SubmissionDeclaration[]
-  rounds      VersionRound[]
+  members       StudioMember[]
+  invites       StudioInvite[]
+  memberInvites StudioMemberInvite[]
+  submissions   GameSubmission[]
+  games         CatalogGame[]
+  declarations  SubmissionDeclaration[]
+  rounds        VersionRound[]
 }
 
 model StudioMember {
@@ -824,6 +827,27 @@ model StudioInvite {
   @@index([studioId], name: "idx_studio_invite_studio")
 }
 
+// Owner-made code to join a studio as MEMBER. Single use, at most 30 days; only the SHA-256 is kept.
+model StudioMemberInvite {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId    String    @db.Uuid
+  codeHash    String    @unique @db.Char(64)
+  createdById String?   @db.Uuid
+  expiresAt   DateTime  @db.Timestamptz
+  usedAt      DateTime? @db.Timestamptz
+  usedById    String?   @db.Uuid
+  revokedAt   DateTime? @db.Timestamptz
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  studio    Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  createdBy User?  @relation("StudioMemberInviteCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  usedBy    User?  @relation("StudioMemberInviteUser", fields: [usedById], references: [id], onDelete: SetNull)
+
+  @@index([studioId], name: "idx_studio_member_invite_studio")
+  @@index([createdById], name: "idx_studio_member_invite_creator")
+  @@index([usedById], name: "idx_studio_member_invite_used_by")
+}
+
 model GameSubmission {
   id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   studioId      String    @db.Uuid
@@ -849,10 +873,10 @@ model GameSubmission {
   reviewedAt    DateTime? @db.Timestamptz
   updatedAt     DateTime  @default(now()) @db.Timestamptz
 
-  studio      Studio       @relation(fields: [studioId], references: [id], onDelete: Cascade)
-  submittedBy User?        @relation("GameSubmissionSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
-  reviewedBy  User?        @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
-  catalogGame CatalogGame?
+  studio       Studio                  @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  submittedBy  User?                   @relation("GameSubmissionSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy   User?                   @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  catalogGame  CatalogGame?
   declarations SubmissionDeclaration[]
 
   @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")

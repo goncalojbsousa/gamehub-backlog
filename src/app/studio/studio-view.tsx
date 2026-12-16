@@ -3,7 +3,8 @@
 /**
  * E1 · `/studio`: how the portal works, open a studio, then follow each
  * game the studio sent (status, review note, working days waited).
- * Signed-in adults only; up to 3 studios each.
+ * Signed-in adults only; up to 3 studios each. The owner edits the studio
+ * and invites members; `?join=CODE` opens the join form first.
  */
 
 import Link from 'next/link';
@@ -16,6 +17,7 @@ import type { StudioView as Studio } from '@/src/lib/studio/server';
 import { StatusPill, StudioGate, api, card, input, primary, secondary, useStudioError } from './studio-shared';
 import { StudioClaims } from './studio-claims';
 import { StudioGuide } from './studio-guide';
+import { StudioEdit, StudioJoin, StudioMembers } from './studio-members';
 import { useStudioCopy } from './copy';
 
 export function StudioView() {
@@ -29,6 +31,8 @@ export function StudioView() {
     const [form, setForm] = useState({ code: '', name: '', contactEmail: '' });
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const [joinLink, setJoinLink] = useState(false);
+    const [here, setHere] = useState('/studio');
 
     const load = useCallback(async () => {
         const r = await api<{ studios: Studio[]; error?: string }>('/api/studio');
@@ -40,6 +44,11 @@ export function StudioView() {
     useEffect(() => {
         if (status === 'authenticated') void load();
     }, [status, load]);
+
+    useEffect(() => {
+        setJoinLink(new URLSearchParams(window.location.search).has('join'));
+        setHere(window.location.pathname + window.location.search);
+    }, []);
 
     if (status === 'loading') return null;
 
@@ -53,7 +62,7 @@ export function StudioView() {
         return (
             <div className="container mx-auto max-w-3xl px-4 py-6">
                 {header}
-                <StudioGate kind={blocked ?? 'signin'} next="/studio" />
+                <StudioGate kind={blocked ?? 'signin'} next={here} />
                 <StudioGuide />
             </div>
         );
@@ -87,6 +96,7 @@ export function StudioView() {
         <div className="container mx-auto max-w-3xl px-4 py-6">
             {header}
             {failed && <p className="mt-4 text-sm text-red-600">{t('studio.err.generic')}</p>}
+            {studios && canOpen && joinLink && <StudioJoin onJoined={() => void load()} />}
 
             {studios?.map((s) => (
                 <section key={s.id} className={`${card} mt-6`} aria-labelledby={`studio-${s.id}`}>
@@ -99,6 +109,7 @@ export function StudioView() {
                                 {t(s.role === 'OWNER' ? 'studio.roleOwner' : 'studio.roleMember')} · {s.contactEmail}
                                 {s.status !== 'ACTIVE' && <> · {t('studio.suspended')}</>}
                             </p>
+                            {s.role === 'OWNER' && s.status === 'ACTIVE' && <StudioEdit studio={s} onSaved={() => void load()} />}
                         </div>
                         {s.status === 'ACTIVE' && (
                             <Link href={`/studio/submit?studio=${s.id}`} className={primary}>
@@ -165,6 +176,7 @@ export function StudioView() {
                         </p>
                     )}
                     <StudioClaims claims={s.claims} onChange={() => void load()} />
+                    {s.status === 'ACTIVE' && <StudioMembers studioId={s.id} onChange={() => void load()} />}
                 </section>
             ))}
 
@@ -204,6 +216,7 @@ export function StudioView() {
                     </button>
                 </form>
             )}
+            {studios && canOpen && !joinLink && <StudioJoin onJoined={() => void load()} />}
             {studios && !canOpen && <p className="mt-6 text-sm text-color_text_sec">{t('studio.err.limit')}</p>}
             {message && (
                 <p role="status" className="mt-3 text-sm text-color_text">
