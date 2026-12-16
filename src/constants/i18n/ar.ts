@@ -3063,6 +3063,110 @@ const ar: Catalogue = {
         "اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "خريطة 9K",
+    "universe.intro":
+        "كواكب مجموعات الأصدقاء التي اختارت الظهور على الخريطة. ترى اسم الكوكب فقط، ولا ترى اسم أو بريد أي شخص.",
+    "universe.sortLabel":
+        "ترتيب الكواكب",
+    "universe.sort.near":
+        "قرب مجموعتي",
+    "universe.sort.new":
+        "الأحدث",
+    "universe.sort.level":
+        "ترتفع مستوياتها",
+    "universe.sort.hearts":
+        "الأكثر قلوبًا",
+    "universe.mapLabel":
+        "كون 9K من الأعلى، ومحطة 9K في المركز",
+    "universe.legend":
+        "منظر من الأعلى · النقاط الأكبر والأوضح أقرب إليك على محور Z",
+    "universe.you":
+        "أنت",
+    "universe.level":
+        "المستوى {n}",
+    "universe.members":
+        "{n} أشخاص",
+    "universe.membersFew":
+        "أقل من 5 أشخاص",
+    "universe.hearts":
+        "{n} قلوب هذا الأسبوع",
+    "universe.heartsLeft":
+        "بقي لك {n} قلوب هذا الأسبوع",
+    "universe.visit":
+        "زيارة",
+    "universe.visitTitle":
+        "زيارة كوكب",
+    "universe.heartLeft":
+        "أرسل قلبًا · بقي {n}",
+    "universe.hearted":
+        "أرسلت قلبًا هذا الأسبوع",
+    "universe.noHearts":
+        "3 قلوب جديدة الأسبوع القادم",
+    "universe.own":
+        "هذا كوكبك",
+    "universe.heartNote":
+        "لديك 3 قلوب كل أسبوع، قلب واحد لكل كوكب. القلب مجاملة وليس جائزة.",
+    "universe.week":
+        "كواكب الأسبوع",
+    "universe.weekNote":
+        "أكثر 3 كواكب حصلت على قلوب الأسبوع الماضي",
+    "universe.list":
+        "الكواكب",
+    "universe.more":
+        "عرض المزيد",
+    "universe.empty":
+        "لا يوجد كوكب على الخريطة بعد.",
+    "universe.emptyHint":
+        "يمكن لمالك مجموعة الأصدقاء تفعيل «الظهور على الخريطة» من إعدادات المجموعة.",
+    "universe.myGroups":
+        "مجموعاتي",
+    "universe.play":
+        "العب",
+    "universe.signIn":
+        "سجّل الدخول لرؤية خريطة 9K وزيارة الكواكب.",
+    "universe.unavailable":
+        "الخريطة قيد الإصلاح. عد لاحقًا.",
+    "universe.retry":
+        "أعد المحاولة",
+    "universe.back":
+        "خريطة 9K",
+    "universe.coords":
+        "الإحداثيات",
+    "universe.notFound":
+        "هذا الكوكب غير مفتوح للزوار.",
+    "universe.games":
+        "ألعاب تلعبها هذه المجموعة",
+    "universe.gamesNone":
+        "لا توجد ألعاب مشتركة لهذه المجموعة مؤخرًا.",
+    "universe.theme":
+        "الكوكب",
+    "universe.report":
+        "الإبلاغ عن هذا الكوكب",
+    "universe.reportAsk":
+        "أي قاعدة من قواعد كون 9K يخالفها هذا الكوكب؟",
+    "universe.reason.NAME":
+        "اسم مسيء",
+    "universe.reason.SCAM":
+        "احتيال أو إعلان",
+    "universe.reason.ADULT":
+        "محتوى للبالغين",
+    "universe.reason.OTHER":
+        "سبب آخر",
+    "universe.reportSend":
+        "إرسال البلاغ",
+    "universe.reportCancel":
+        "إلغاء",
+    "universe.reported":
+        "تم استلام البلاغ. شكرًا لك.",
+    "universe.err.heartLimit":
+        "استخدمت قلوبك الثلاثة هذا الأسبوع.",
+    "universe.err.heartTwice":
+        "أرسلت قلبًا لهذا الكوكب هذا الأسبوع بالفعل.",
+    "universe.err.heartOwn":
+        "لا يمكنك إرسال قلب لمجموعتك.",
+    "universe.err.generic":
+        "حدث خطأ، حاول مرة أخرى.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──

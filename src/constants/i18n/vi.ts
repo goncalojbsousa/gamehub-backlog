@@ -3065,6 +3065,110 @@ const vi = {
         "Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng to",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "Bản đồ 9K",
+    "universe.intro":
+        "Hành tinh của các nhóm bạn đã bật hiện trên bản đồ. Chỉ thấy tên hành tinh, không thấy tên hay email của ai.",
+    "universe.sortLabel":
+        "Xếp hành tinh",
+    "universe.sort.near":
+        "Gần nhóm tôi",
+    "universe.sort.new":
+        "Mới tạo",
+    "universe.sort.level":
+        "Đang lên cấp",
+    "universe.sort.hearts":
+        "Nhiều tim",
+    "universe.mapLabel":
+        "Bản đồ vũ trụ 9K nhìn từ trên xuống, Trạm 9K ở giữa",
+    "universe.legend":
+        "Nhìn từ trên xuống · chấm to và rõ là gần bạn hơn theo trục Z",
+    "universe.you":
+        "bạn",
+    "universe.level":
+        "Cấp {n}",
+    "universe.members":
+        "{n} người",
+    "universe.membersFew":
+        "Dưới 5 người",
+    "universe.hearts":
+        "{n} tim tuần này",
+    "universe.heartsLeft":
+        "Còn {n} tim tuần này",
+    "universe.visit":
+        "Ghé thăm",
+    "universe.visitTitle":
+        "Ghé thăm hành tinh",
+    "universe.heartLeft":
+        "Thả tim · còn {n}",
+    "universe.hearted":
+        "Đã thả tim tuần này",
+    "universe.noHearts":
+        "Tuần sau có lại 3 tim",
+    "universe.own":
+        "Đây là hành tinh của bạn",
+    "universe.heartNote":
+        "Mỗi tuần bạn có 3 tim, mỗi hành tinh một tim. Tim chỉ là lời khen, không đổi ra quà.",
+    "universe.week":
+        "Hành tinh tuần",
+    "universe.weekNote":
+        "3 hành tinh nhiều tim nhất tuần trước",
+    "universe.list":
+        "Các hành tinh",
+    "universe.more":
+        "Xem thêm",
+    "universe.empty":
+        "Chưa có hành tinh nào bật hiện trên bản đồ.",
+    "universe.emptyHint":
+        "Chủ nhóm bạn bè bật “Hiện trên bản đồ” trong cài đặt nhóm.",
+    "universe.myGroups":
+        "Nhóm của tôi",
+    "universe.play":
+        "Chơi game",
+    "universe.signIn":
+        "Đăng nhập để xem bản đồ 9K và ghé thăm các hành tinh.",
+    "universe.unavailable":
+        "Bản đồ đang được sửa. Quay lại sau nhé.",
+    "universe.retry":
+        "Thử lại",
+    "universe.back":
+        "Bản đồ 9K",
+    "universe.coords":
+        "Toạ độ",
+    "universe.notFound":
+        "Hành tinh này không mở cho khách.",
+    "universe.games":
+        "Game nhóm này hay chơi",
+    "universe.gamesNone":
+        "Nhóm này chưa có game chung nào gần đây.",
+    "universe.theme":
+        "Hành tinh",
+    "universe.report":
+        "Báo cáo hành tinh này",
+    "universe.reportAsk":
+        "Hành tinh này vi phạm Luật Vũ Trụ 9K ở điểm nào?",
+    "universe.reason.NAME":
+        "Tên phản cảm",
+    "universe.reason.SCAM":
+        "Lừa đảo hoặc quảng cáo",
+    "universe.reason.ADULT":
+        "Nội dung người lớn",
+    "universe.reason.OTHER":
+        "Lý do khác",
+    "universe.reportSend":
+        "Gửi báo cáo",
+    "universe.reportCancel":
+        "Thôi",
+    "universe.reported":
+        "Đã nhận báo cáo. Cảm ơn bạn.",
+    "universe.err.heartLimit":
+        "Bạn đã dùng hết 3 tim tuần này.",
+    "universe.err.heartTwice":
+        "Bạn đã thả tim cho hành tinh này tuần này.",
+    "universe.err.heartOwn":
+        "Không thả tim cho nhóm của mình được.",
+    "universe.err.generic":
+        "Có lỗi, thử lại sau nhé.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──

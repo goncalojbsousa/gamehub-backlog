@@ -3063,6 +3063,110 @@ const hi: Catalogue = {
         "घुमाने के लिए खींचें, ज़ूम के लिए पिंच या स्क्रॉल करें",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9K मानचित्र",
+    "universe.intro":
+        "उन मित्र समूहों के ग्रह जिन्होंने मानचित्र पर दिखना चुना। आप ग्रह का नाम देखते हैं, किसी का नाम या ईमेल कभी नहीं।",
+    "universe.sortLabel":
+        "ग्रह क्रम",
+    "universe.sort.near":
+        "मेरे समूह के पास",
+    "universe.sort.new":
+        "नए",
+    "universe.sort.level":
+        "लेवल बढ़ रहे",
+    "universe.sort.hearts":
+        "सबसे ज़्यादा दिल",
+    "universe.mapLabel":
+        "ऊपर से दिखता 9K ब्रह्मांड, बीच में 9K स्टेशन",
+    "universe.legend":
+        "ऊपर से दृश्य · बड़े और चमकीले बिंदु Z अक्ष पर आपके ज़्यादा पास हैं",
+    "universe.you":
+        "आप",
+    "universe.level":
+        "लेवल {n}",
+    "universe.members":
+        "{n} लोग",
+    "universe.membersFew":
+        "5 से कम लोग",
+    "universe.hearts":
+        "इस हफ़्ते {n} दिल",
+    "universe.heartsLeft":
+        "इस हफ़्ते {n} दिल बाकी",
+    "universe.visit":
+        "घूमने जाएँ",
+    "universe.visitTitle":
+        "ग्रह की सैर",
+    "universe.heartLeft":
+        "दिल दें · {n} बाकी",
+    "universe.hearted":
+        "इस हफ़्ते दिल दे दिया",
+    "universe.noHearts":
+        "अगले हफ़्ते 3 नए दिल",
+    "universe.own":
+        "यह आपका ग्रह है",
+    "universe.heartNote":
+        "हर हफ़्ते आपके पास 3 दिल हैं, हर ग्रह को एक। दिल एक तारीफ़ है, इनाम नहीं।",
+    "universe.week":
+        "हफ़्ते के ग्रह",
+    "universe.weekNote":
+        "पिछले हफ़्ते सबसे ज़्यादा दिल पाने वाले 3 ग्रह",
+    "universe.list":
+        "ग्रह",
+    "universe.more":
+        "और देखें",
+    "universe.empty":
+        "अभी मानचित्र पर कोई ग्रह नहीं है।",
+    "universe.emptyHint":
+        "मित्र समूह का मालिक समूह सेटिंग में “मानचित्र पर दिखाएँ” चालू कर सकता है।",
+    "universe.myGroups":
+        "मेरे समूह",
+    "universe.play":
+        "गेम खेलें",
+    "universe.signIn":
+        "9K मानचित्र देखने और ग्रहों पर जाने के लिए साइन इन करें।",
+    "universe.unavailable":
+        "मानचित्र ठीक किया जा रहा है। बाद में आएँ।",
+    "universe.retry":
+        "फिर कोशिश करें",
+    "universe.back":
+        "9K मानचित्र",
+    "universe.coords":
+        "निर्देशांक",
+    "universe.notFound":
+        "यह ग्रह मेहमानों के लिए खुला नहीं है।",
+    "universe.games":
+        "यह समूह क्या खेलता है",
+    "universe.gamesNone":
+        "इस समूह के हाल में कोई साझा गेम नहीं हैं।",
+    "universe.theme":
+        "ग्रह",
+    "universe.report":
+        "इस ग्रह की रिपोर्ट करें",
+    "universe.reportAsk":
+        "यह ग्रह 9K ब्रह्मांड का कौन सा नियम तोड़ता है?",
+    "universe.reason.NAME":
+        "आपत्तिजनक नाम",
+    "universe.reason.SCAM":
+        "धोखा या विज्ञापन",
+    "universe.reason.ADULT":
+        "वयस्क सामग्री",
+    "universe.reason.OTHER":
+        "कोई और कारण",
+    "universe.reportSend":
+        "रिपोर्ट भेजें",
+    "universe.reportCancel":
+        "रहने दें",
+    "universe.reported":
+        "रिपोर्ट मिल गई। धन्यवाद।",
+    "universe.err.heartLimit":
+        "आपने इस हफ़्ते के 3 दिल दे दिए हैं।",
+    "universe.err.heartTwice":
+        "आप इस हफ़्ते इस ग्रह को दिल दे चुके हैं।",
+    "universe.err.heartOwn":
+        "अपने ही समूह को दिल नहीं दे सकते।",
+    "universe.err.generic":
+        "कुछ गड़बड़ हुई, फिर कोशिश करें।",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──

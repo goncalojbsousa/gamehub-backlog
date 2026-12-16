@@ -3063,6 +3063,110 @@ const en: Catalogue = {
         "Drag to turn, pinch or scroll to zoom",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9K Map",
+    "universe.intro":
+        "Planets of friend groups that chose to show on the map. You see the planet's name, never anyone's name or email.",
+    "universe.sortLabel":
+        "Sort planets",
+    "universe.sort.near":
+        "Near my group",
+    "universe.sort.new":
+        "Newest",
+    "universe.sort.level":
+        "Levelling up",
+    "universe.sort.hearts":
+        "Most hearts",
+    "universe.mapLabel":
+        "The 9K universe seen from above, with 9K Station in the centre",
+    "universe.legend":
+        "Seen from above · bigger, brighter dots are closer to you on the Z axis",
+    "universe.you":
+        "you",
+    "universe.level":
+        "Level {n}",
+    "universe.members":
+        "{n} people",
+    "universe.membersFew":
+        "Under 5 people",
+    "universe.hearts":
+        "{n} hearts this week",
+    "universe.heartsLeft":
+        "{n} hearts left this week",
+    "universe.visit":
+        "Visit",
+    "universe.visitTitle":
+        "Visit a planet",
+    "universe.heartLeft":
+        "Give a heart · {n} left",
+    "universe.hearted":
+        "Heart given this week",
+    "universe.noHearts":
+        "3 new hearts next week",
+    "universe.own":
+        "This is your planet",
+    "universe.heartNote":
+        "You get 3 hearts a week, one per planet. A heart is a compliment, never a prize.",
+    "universe.week":
+        "Planets of the week",
+    "universe.weekNote":
+        "The 3 planets with the most hearts last week",
+    "universe.list":
+        "Planets",
+    "universe.more":
+        "Show more",
+    "universe.empty":
+        "No planet is showing on the map yet.",
+    "universe.emptyHint":
+        "The owner of a friend group can turn on “Show on map” in the group settings.",
+    "universe.myGroups":
+        "My groups",
+    "universe.play":
+        "Play games",
+    "universe.signIn":
+        "Sign in to see the 9K map and visit planets.",
+    "universe.unavailable":
+        "The map is being fixed. Please come back later.",
+    "universe.retry":
+        "Try again",
+    "universe.back":
+        "9K Map",
+    "universe.coords":
+        "Coordinates",
+    "universe.notFound":
+        "This planet is not open to visitors.",
+    "universe.games":
+        "Games this group plays",
+    "universe.gamesNone":
+        "This group has no shared games lately.",
+    "universe.theme":
+        "Planet",
+    "universe.report":
+        "Report this planet",
+    "universe.reportAsk":
+        "Which 9K Universe rule does this planet break?",
+    "universe.reason.NAME":
+        "Offensive name",
+    "universe.reason.SCAM":
+        "Scam or advertising",
+    "universe.reason.ADULT":
+        "Adult content",
+    "universe.reason.OTHER":
+        "Something else",
+    "universe.reportSend":
+        "Send report",
+    "universe.reportCancel":
+        "Cancel",
+    "universe.reported":
+        "Report received. Thank you.",
+    "universe.err.heartLimit":
+        "You have used your 3 hearts this week.",
+    "universe.err.heartTwice":
+        "You already gave this planet a heart this week.",
+    "universe.err.heartOwn":
+        "You cannot give a heart to your own group.",
+    "universe.err.generic":
+        "Something went wrong, please try again.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──

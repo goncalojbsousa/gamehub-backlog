@@ -3063,6 +3063,110 @@ const ko: Catalogue = {
         "드래그해서 돌리고, 두 손가락이나 스크롤로 확대하세요",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9K 지도",
+    "universe.intro":
+        "지도에 표시하기로 한 친구 그룹의 행성입니다. 행성 이름만 보이고 누구의 이름이나 이메일도 보이지 않아요.",
+    "universe.sortLabel":
+        "행성 정렬",
+    "universe.sort.near":
+        "내 그룹 근처",
+    "universe.sort.new":
+        "최신",
+    "universe.sort.level":
+        "레벨 상승 중",
+    "universe.sort.hearts":
+        "하트 많은 순",
+    "universe.mapLabel":
+        "위에서 본 9K 우주, 가운데는 9K 스테이션",
+    "universe.legend":
+        "위에서 본 모습 · 크고 선명한 점일수록 Z축에서 나와 가까워요",
+    "universe.you":
+        "나",
+    "universe.level":
+        "레벨 {n}",
+    "universe.members":
+        "{n}명",
+    "universe.membersFew":
+        "5명 미만",
+    "universe.hearts":
+        "이번 주 하트 {n}개",
+    "universe.heartsLeft":
+        "이번 주 남은 하트 {n}개",
+    "universe.visit":
+        "방문하기",
+    "universe.visitTitle":
+        "행성 방문",
+    "universe.heartLeft":
+        "하트 보내기 · {n}개 남음",
+    "universe.hearted":
+        "이번 주 하트를 보냈어요",
+    "universe.noHearts":
+        "다음 주에 하트 3개가 다시 생겨요",
+    "universe.own":
+        "내 행성이에요",
+    "universe.heartNote":
+        "매주 하트 3개, 행성마다 하나씩 보낼 수 있어요. 하트는 상품이 아니라 칭찬이에요.",
+    "universe.week":
+        "이번 주의 행성",
+    "universe.weekNote":
+        "지난주 하트를 가장 많이 받은 행성 3개",
+    "universe.list":
+        "행성",
+    "universe.more":
+        "더 보기",
+    "universe.empty":
+        "아직 지도에 표시된 행성이 없어요.",
+    "universe.emptyHint":
+        "친구 그룹의 방장은 그룹 설정에서 “지도에 표시”를 켤 수 있어요.",
+    "universe.myGroups":
+        "내 그룹",
+    "universe.play":
+        "게임하기",
+    "universe.signIn":
+        "9K 지도를 보고 행성을 방문하려면 로그인하세요.",
+    "universe.unavailable":
+        "지도를 고치는 중이에요. 나중에 다시 와 주세요.",
+    "universe.retry":
+        "다시 시도",
+    "universe.back":
+        "9K 지도",
+    "universe.coords":
+        "좌표",
+    "universe.notFound":
+        "이 행성은 방문객에게 열려 있지 않아요.",
+    "universe.games":
+        "이 그룹이 자주 하는 게임",
+    "universe.gamesNone":
+        "최근 이 그룹이 함께 한 게임이 없어요.",
+    "universe.theme":
+        "행성",
+    "universe.report":
+        "이 행성 신고하기",
+    "universe.reportAsk":
+        "이 행성이 9K 우주 규칙 중 무엇을 어겼나요?",
+    "universe.reason.NAME":
+        "불쾌한 이름",
+    "universe.reason.SCAM":
+        "사기 또는 광고",
+    "universe.reason.ADULT":
+        "성인용 콘텐츠",
+    "universe.reason.OTHER":
+        "기타 사유",
+    "universe.reportSend":
+        "신고 보내기",
+    "universe.reportCancel":
+        "취소",
+    "universe.reported":
+        "신고가 접수되었어요. 고마워요.",
+    "universe.err.heartLimit":
+        "이번 주 하트 3개를 모두 썼어요.",
+    "universe.err.heartTwice":
+        "이번 주에 이미 이 행성에 하트를 보냈어요.",
+    "universe.err.heartOwn":
+        "내 그룹에는 하트를 보낼 수 없어요.",
+    "universe.err.generic":
+        "문제가 생겼어요. 다시 시도해 주세요.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──

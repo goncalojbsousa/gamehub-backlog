@@ -3063,6 +3063,110 @@ const zh: Catalogue = {
         "拖动旋转，双指或滚轮缩放",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9K 地图",
+    "universe.intro":
+        "选择在地图上显示的好友小组的星球。你只能看到星球名称，看不到任何人的名字或邮箱。",
+    "universe.sortLabel":
+        "星球排序",
+    "universe.sort.near":
+        "离我的小组近",
+    "universe.sort.new":
+        "最新",
+    "universe.sort.level":
+        "正在升级",
+    "universe.sort.hearts":
+        "爱心最多",
+    "universe.mapLabel":
+        "从上方俯瞰的 9K 宇宙，中心是 9K 空间站",
+    "universe.legend":
+        "俯视图 · 越大越亮的点在 Z 轴上离你越近",
+    "universe.you":
+        "你",
+    "universe.level":
+        "等级 {n}",
+    "universe.members":
+        "{n} 人",
+    "universe.membersFew":
+        "少于 5 人",
+    "universe.hearts":
+        "本周 {n} 颗爱心",
+    "universe.heartsLeft":
+        "本周还剩 {n} 颗爱心",
+    "universe.visit":
+        "去拜访",
+    "universe.visitTitle":
+        "拜访星球",
+    "universe.heartLeft":
+        "送爱心 · 还剩 {n}",
+    "universe.hearted":
+        "本周已送爱心",
+    "universe.noHearts":
+        "下周会有 3 颗新爱心",
+    "universe.own":
+        "这是你的星球",
+    "universe.heartNote":
+        "每周你有 3 颗爱心，每个星球一颗。爱心只是称赞，不是奖品。",
+    "universe.week":
+        "本周星球",
+    "universe.weekNote":
+        "上周爱心最多的 3 个星球",
+    "universe.list":
+        "星球",
+    "universe.more":
+        "查看更多",
+    "universe.empty":
+        "地图上还没有星球。",
+    "universe.emptyHint":
+        "好友小组的组长可以在小组设置中打开“在地图上显示”。",
+    "universe.myGroups":
+        "我的小组",
+    "universe.play":
+        "玩游戏",
+    "universe.signIn":
+        "登录后即可查看 9K 地图并拜访星球。",
+    "universe.unavailable":
+        "地图正在维修，请稍后再来。",
+    "universe.retry":
+        "重试",
+    "universe.back":
+        "9K 地图",
+    "universe.coords":
+        "坐标",
+    "universe.notFound":
+        "这个星球不对访客开放。",
+    "universe.games":
+        "这个小组常玩的游戏",
+    "universe.gamesNone":
+        "这个小组最近没有共同玩的游戏。",
+    "universe.theme":
+        "星球",
+    "universe.report":
+        "举报这个星球",
+    "universe.reportAsk":
+        "这个星球违反了 9K 宇宙的哪条规则？",
+    "universe.reason.NAME":
+        "名称冒犯",
+    "universe.reason.SCAM":
+        "诈骗或广告",
+    "universe.reason.ADULT":
+        "成人内容",
+    "universe.reason.OTHER":
+        "其他原因",
+    "universe.reportSend":
+        "提交举报",
+    "universe.reportCancel":
+        "取消",
+    "universe.reported":
+        "已收到举报，谢谢你。",
+    "universe.err.heartLimit":
+        "你本周的 3 颗爱心已经用完了。",
+    "universe.err.heartTwice":
+        "你本周已经给这个星球送过爱心了。",
+    "universe.err.heartOwn":
+        "不能给自己的小组送爱心。",
+    "universe.err.generic":
+        "出错了，请稍后再试。",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──

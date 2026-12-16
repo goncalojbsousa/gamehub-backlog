@@ -3063,6 +3063,110 @@ const pt: Catalogue = {
         "Arraste para girar; faça pinça ou role para ampliar",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "Mapa 9K",
+    "universe.intro":
+        "Planetas de grupos de amigos que escolheram aparecer no mapa. Você vê o nome do planeta, nunca o nome ou e-mail de alguém.",
+    "universe.sortLabel":
+        "Ordenar planetas",
+    "universe.sort.near":
+        "Perto do meu grupo",
+    "universe.sort.new":
+        "Mais novos",
+    "universe.sort.level":
+        "Subindo de nível",
+    "universe.sort.hearts":
+        "Mais corações",
+    "universe.mapLabel":
+        "O universo 9K visto de cima, com a Estação 9K no centro",
+    "universe.legend":
+        "Visto de cima · pontos maiores e mais nítidos estão mais perto no eixo Z",
+    "universe.you":
+        "você",
+    "universe.level":
+        "Nível {n}",
+    "universe.members":
+        "{n} pessoas",
+    "universe.membersFew":
+        "Menos de 5 pessoas",
+    "universe.hearts":
+        "{n} corações esta semana",
+    "universe.heartsLeft":
+        "Restam {n} corações esta semana",
+    "universe.visit":
+        "Visitar",
+    "universe.visitTitle":
+        "Visitar um planeta",
+    "universe.heartLeft":
+        "Dar coração · restam {n}",
+    "universe.hearted":
+        "Coração dado esta semana",
+    "universe.noHearts":
+        "3 corações novos na próxima semana",
+    "universe.own":
+        "Este é o seu planeta",
+    "universe.heartNote":
+        "Você tem 3 corações por semana, um por planeta. Um coração é um elogio, nunca um prêmio.",
+    "universe.week":
+        "Planetas da semana",
+    "universe.weekNote":
+        "Os 3 planetas com mais corações na semana passada",
+    "universe.list":
+        "Planetas",
+    "universe.more":
+        "Ver mais",
+    "universe.empty":
+        "Ainda não há planetas no mapa.",
+    "universe.emptyHint":
+        "O dono de um grupo de amigos pode ativar “Mostrar no mapa” nas configurações do grupo.",
+    "universe.myGroups":
+        "Meus grupos",
+    "universe.play":
+        "Jogar",
+    "universe.signIn":
+        "Entre para ver o mapa 9K e visitar planetas.",
+    "universe.unavailable":
+        "O mapa está em manutenção. Volte mais tarde.",
+    "universe.retry":
+        "Tentar de novo",
+    "universe.back":
+        "Mapa 9K",
+    "universe.coords":
+        "Coordenadas",
+    "universe.notFound":
+        "Este planeta não está aberto a visitantes.",
+    "universe.games":
+        "Jogos que este grupo joga",
+    "universe.gamesNone":
+        "Este grupo não tem jogos em comum ultimamente.",
+    "universe.theme":
+        "Planeta",
+    "universe.report":
+        "Denunciar este planeta",
+    "universe.reportAsk":
+        "Qual regra do Universo 9K este planeta quebra?",
+    "universe.reason.NAME":
+        "Nome ofensivo",
+    "universe.reason.SCAM":
+        "Golpe ou publicidade",
+    "universe.reason.ADULT":
+        "Conteúdo adulto",
+    "universe.reason.OTHER":
+        "Outro motivo",
+    "universe.reportSend":
+        "Enviar denúncia",
+    "universe.reportCancel":
+        "Cancelar",
+    "universe.reported":
+        "Denúncia recebida. Obrigado.",
+    "universe.err.heartLimit":
+        "Você já usou seus 3 corações esta semana.",
+    "universe.err.heartTwice":
+        "Você já deu um coração a este planeta esta semana.",
+    "universe.err.heartOwn":
+        "Você não pode dar um coração ao seu próprio grupo.",
+    "universe.err.generic":
+        "Algo deu errado, tente de novo.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──

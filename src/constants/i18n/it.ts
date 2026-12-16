@@ -3063,6 +3063,110 @@ const it: Catalogue = {
         "Trascina per ruotare; pizzica o scorri per ingrandire",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "Mappa 9K",
+    "universe.intro":
+        "I pianeti dei gruppi di amici che hanno scelto di apparire sulla mappa. Vedi il nome del pianeta, mai il nome o l’email di qualcuno.",
+    "universe.sortLabel":
+        "Ordina pianeti",
+    "universe.sort.near":
+        "Vicino al mio gruppo",
+    "universe.sort.new":
+        "Più nuovi",
+    "universe.sort.level":
+        "In crescita",
+    "universe.sort.hearts":
+        "Più cuori",
+    "universe.mapLabel":
+        "L’universo 9K visto dall’alto, con la Stazione 9K al centro",
+    "universe.legend":
+        "Visto dall’alto · i punti più grandi e nitidi sono più vicini sull’asse Z",
+    "universe.you":
+        "tu",
+    "universe.level":
+        "Livello {n}",
+    "universe.members":
+        "{n} persone",
+    "universe.membersFew":
+        "Meno di 5 persone",
+    "universe.hearts":
+        "{n} cuori questa settimana",
+    "universe.heartsLeft":
+        "Ti restano {n} cuori questa settimana",
+    "universe.visit":
+        "Visita",
+    "universe.visitTitle":
+        "Visita un pianeta",
+    "universe.heartLeft":
+        "Dai un cuore · ne restano {n}",
+    "universe.hearted":
+        "Cuore dato questa settimana",
+    "universe.noHearts":
+        "3 cuori nuovi la prossima settimana",
+    "universe.own":
+        "Questo è il tuo pianeta",
+    "universe.heartNote":
+        "Hai 3 cuori a settimana, uno per pianeta. Un cuore è un complimento, mai un premio.",
+    "universe.week":
+        "Pianeti della settimana",
+    "universe.weekNote":
+        "I 3 pianeti con più cuori la settimana scorsa",
+    "universe.list":
+        "Pianeti",
+    "universe.more":
+        "Mostra altri",
+    "universe.empty":
+        "Nessun pianeta è ancora sulla mappa.",
+    "universe.emptyHint":
+        "Il proprietario di un gruppo di amici può attivare “Mostra sulla mappa” nelle impostazioni del gruppo.",
+    "universe.myGroups":
+        "I miei gruppi",
+    "universe.play":
+        "Gioca",
+    "universe.signIn":
+        "Accedi per vedere la mappa 9K e visitare i pianeti.",
+    "universe.unavailable":
+        "La mappa è in manutenzione. Torna più tardi.",
+    "universe.retry":
+        "Riprova",
+    "universe.back":
+        "Mappa 9K",
+    "universe.coords":
+        "Coordinate",
+    "universe.notFound":
+        "Questo pianeta non è aperto ai visitatori.",
+    "universe.games":
+        "Giochi di questo gruppo",
+    "universe.gamesNone":
+        "Questo gruppo non ha giochi in comune di recente.",
+    "universe.theme":
+        "Pianeta",
+    "universe.report":
+        "Segnala questo pianeta",
+    "universe.reportAsk":
+        "Quale regola dell’Universo 9K viola questo pianeta?",
+    "universe.reason.NAME":
+        "Nome offensivo",
+    "universe.reason.SCAM":
+        "Truffa o pubblicità",
+    "universe.reason.ADULT":
+        "Contenuti per adulti",
+    "universe.reason.OTHER":
+        "Altro motivo",
+    "universe.reportSend":
+        "Invia segnalazione",
+    "universe.reportCancel":
+        "Annulla",
+    "universe.reported":
+        "Segnalazione ricevuta. Grazie.",
+    "universe.err.heartLimit":
+        "Hai usato i tuoi 3 cuori questa settimana.",
+    "universe.err.heartTwice":
+        "Hai già dato un cuore a questo pianeta questa settimana.",
+    "universe.err.heartOwn":
+        "Non puoi dare un cuore al tuo gruppo.",
+    "universe.err.generic":
+        "Qualcosa è andato storto, riprova.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
