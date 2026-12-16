@@ -1076,6 +1076,53 @@ model RoundSupport {
 // ── S2 Vũ trụ 9K: thêm model của S2 ngay dưới dòng này ──
 
 // ── S3 Mạch truyện: thêm model của S3 ngay dưới dòng này ──
+// Storyline (docs/nghiep-vu/16-mach-truyen.md). Foreign keys live in the migration
+// (20261222090000_story); no back-relations, so the shared models stay untouched.
+// A member read a chapter of the group's story.
+model StoryChapterRead {
+  playerId String   @db.Uuid
+  groupId  String   @db.Uuid
+  chapter  Int      @db.SmallInt
+  readAt   DateTime @default(now()) @db.Timestamptz
+
+  @@id([playerId, groupId, chapter])
+  @@index([groupId], map: "idx_story_read_group")
+}
+
+// One day of a group festival goal (Tết 2027); a met day stays met (trigger).
+model StoryFestivalDay {
+  groupId   String   @db.Uuid
+  festival  String   @db.VarChar(40)
+  day       DateTime @db.Date
+  players   Int      @default(0) @db.SmallInt
+  members   Int      @default(0) @db.SmallInt
+  met       Boolean  @default(false)
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([groupId, festival, day])
+}
+
+// The group reached a festival goal: lanterns on its planet until lanternUntil.
+model StoryFestivalReward {
+  groupId      String   @db.Uuid
+  festival     String   @db.VarChar(40)
+  metDays      Int      @db.SmallInt
+  earnedAt     DateTime @default(now()) @db.Timestamptz
+  lanternUntil DateTime @db.Date
+
+  @@id([groupId, festival])
+}
+
+// A badge earned with a group; kept after leaving (groupId set to NULL if the group goes).
+model StoryBadge {
+  playerId String   @db.Uuid
+  badge    String   @db.VarChar(32)
+  groupId  String?  @db.Uuid
+  earnedAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([playerId, badge])
+}
+
 
 // ── S4 Tiến sĩ xác nhận game: thêm model của S4 ngay dưới dòng này ──
 
