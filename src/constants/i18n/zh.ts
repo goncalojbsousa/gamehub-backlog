@@ -1803,6 +1803,10 @@ const zh: Catalogue = {
         "精选前十",
     "home.top10Sub":
         "按玩家投票和发行商排名排序。",
+    "home.together":
+        "两人同玩一台设备",
+    "home.togetherSub":
+        "家长和孩子，或者两个朋友。少数游戏需要键盘。",
     "home.because":
         "因为你玩过《{game}》",
     "home.shelf.continue":
@@ -2499,6 +2503,8 @@ const zh: Catalogue = {
         "评分方法公开，邀请朋友没有现金奖励，也不编造用户数。",
     "adm.tabCuration":
         "游戏审核",
+    "cur.outside":
+        "不在精选范围内：选择“精选”才会上架",
     "cur.shelf.FEATURED":
         "精选",
     "cur.shelf.SHELF":

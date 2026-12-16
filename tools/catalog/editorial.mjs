@@ -11,6 +11,9 @@ export const KEEP = new Set(['ragdoll-mega-dunk', 'penalty-shooters', 'bois-d-ar
 
 /** Good numbers, wrong place: fights, horror, alcohol, betting games, or someone else's brand. By GamePix name. */
 export const LEAVE_OUT = new Set([
+    // Played online against strangers, says the description.
+    'formula-car-racing-games-real', // Formula Car Racing Games Real
+    'penalty-challenge-multiplayer', // Penalty Kick
     // The cover shows someone else's character, or something unfit for a family page.
     'cat-clicker', // Cat Clicker
     'super-willie-world', // Super Willie World

@@ -1803,6 +1803,10 @@ const it: Catalogue = {
         "Top 10 della nostra selezione",
     "home.top10Sub":
         "In ordine di voti dei giocatori e classifica dell'editore.",
+    "home.together":
+        "In due su un dispositivo",
+    "home.togetherSub":
+        "Genitore e figlio, o due amici. Alcuni giochi richiedono la tastiera.",
     "home.because":
         "Perché hai giocato a {game}",
     "home.shelf.continue":
@@ -2499,6 +2503,8 @@ const it: Catalogue = {
         "Il punteggio è pubblico, invitare amici non dà denaro e non inventiamo numeri di utenti.",
     "adm.tabCuration":
         "Revisione giochi",
+    "cur.outside":
+        "Fuori selezione: scegli «In evidenza» per mostrarlo",
     "cur.shelf.FEATURED":
         "In evidenza",
     "cur.shelf.SHELF":

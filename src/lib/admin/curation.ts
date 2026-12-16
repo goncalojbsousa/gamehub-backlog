@@ -52,6 +52,8 @@ export interface CurationRow {
     /** E2: set for studio games (CatalogGame); the end-of-trial suggestion. */
     studioTrialEndsAt?: string | null;
     advice?: TrialAdvice | null;
+    /** A built-in game that is not in the selection: hidden from every list unless FEATURED. */
+    outside?: boolean;
 }
 
 const dueTrial = (r: CurationRow) => Boolean(r.advice && r.advice !== 'running');
@@ -59,12 +61,13 @@ const dueTrial = (r: CurationRow) => Boolean(r.advice && r.advice !== 'running')
 /**
  * Queue order: studio games whose 14-day trial has ended (a decision is due),
  * then the most-played games (they have the evidence to judge), then those
- * never scored by the panel, then by title.
+ * never scored by the panel, then by title. Games outside the selection come last.
  */
 export function sortQueue(rows: CurationRow[]): CurationRow[] {
     return [...rows].sort(
         (a, b) =>
             Number(dueTrial(b)) - Number(dueTrial(a)) ||
+            Number(Boolean(a.outside)) - Number(Boolean(b.outside)) ||
             b.sessions - a.sessions ||
             Number(a.panelScore !== null) - Number(b.panelScore !== null) ||
             a.title.localeCompare(b.title),

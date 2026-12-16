@@ -1,5 +1,5 @@
 -- The selection of 16/12/2026 (docs/nghiep-vu/09-tuyen-chon-game.md, src/data/selection.json).
--- 196 games new to Game9K get a curation row, so playing them counts towards
+-- 195 games new to Game9K get a curation row, so playing them counts towards
 -- skills and the nightly job can score them. Skills follow the category, ages
 -- follow src/data/age-ratings.ts. Rows an admin already made are never overwritten.
 INSERT INTO "GameCuration" ("gameSlug", "shelf", "ageRating", "primarySkill", "secondarySkill")
@@ -142,7 +142,6 @@ FROM (VALUES
     ('nut-sort-color-puzzle-game', 'ALL', 'LOGIC', NULL),
     ('ocean-crash', 'ALL', 'LOGIC', 'MEMORY'),
     ('ocean-kids-back-to-school', 'ALL', 'CREATIVITY', NULL),
-    ('penalty-challenge-multiplayer', 'ALL', 'REFLEX', NULL),
     ('penalty-nations', 'ALL', 'REFLEX', NULL),
     ('pilot-life', 'ALL', 'REFLEX', 'LOGIC'),
     ('poly-art', 'ALL', 'LOGIC', NULL),
@@ -249,7 +248,6 @@ WHERE "shelf" = 'TRIAL' AND "updatedById" IS NULL AND "gameSlug" = ANY(ARRAY[
     'escape-the-forest',
     'essnlfy5s',
     'f8d30vp4u',
-    'formula-car-racing-games-real',
     'fri7bkn3r',
     'fruit-flip',
     'gfi3w1fvz',
