@@ -3952,6 +3952,14 @@ const es: Catalogue = {
     "xp.err.approved":
         "El juego del estudio debe aprobarse antes en el envío.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "Novedades · Verificado por expertos",
+    "s5.verifiedSub":
+        "Juegos nuevos que pasaron la revisión de un experto",
+    "s5.stripFriends":
+        "Tu grupo · {n} jugadores · quedan {days} días",
+    "s5.stripFamily":
+        "Familia · {n} miembros · quedan {days} días",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };
 

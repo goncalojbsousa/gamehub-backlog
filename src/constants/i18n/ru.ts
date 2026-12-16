@@ -3952,6 +3952,14 @@ const ru: Catalogue = {
     "xp.err.approved":
         "Сначала игра студии должна пройти приём.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "Новинки · Проверено экспертами",
+    "s5.verifiedSub":
+        "Новые игры, прошедшие проверку эксперта",
+    "s5.stripFriends":
+        "Ваша группа · {n} игроков · осталось {days} дн.",
+    "s5.stripFamily":
+        "Семья · {n} чел. · осталось {days} дн.",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };
 

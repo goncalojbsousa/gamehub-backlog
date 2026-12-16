@@ -17,10 +17,12 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { playPath } from '@/src/data/own-games';
 import { isNewGame } from '@/src/lib/shelves/shared';
+import { useVerified, VerifiedMark } from './verified';
 
 export function FeaturedMosaic({ pick, games, today }: { pick: PlayComboGame; games: PlayComboGame[]; today: string }) {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
+    const verified = useVerified();
     const track = (gameSlug: string, position: number) =>
         void player?.record({ kind: 'track', name: 'shelf_click', props: { shelf: position === 0 ? 'billboard' : 'featured', gameSlug, position } });
 
@@ -47,6 +49,7 @@ export function FeaturedMosaic({ pick, games, today }: { pick: PlayComboGame; ga
                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
                         />
                         <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                        <VerifiedMark slug={pick.id} />
                         <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
                             <span className="min-w-0">
                                 <span className="block text-xs font-semibold uppercase tracking-wide text-amber-200">{t('home.pick')}</span>
@@ -78,8 +81,9 @@ export function FeaturedMosaic({ pick, games, today }: { pick: PlayComboGame; ga
                                 decoding="async"
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                             />
+                            <VerifiedMark slug={g.id} />
                             {isNewGame(g, today) ? (
-                                <span className="absolute start-2 top-2 rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-bold uppercase text-white shadow">{t('home.new')}</span>
+                                <span className={`absolute top-2 ${verified.has(g.id) ? 'end-2' : 'start-2'} rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-bold uppercase text-white shadow`}>{t('home.new')}</span>
                             ) : null}
                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 text-sm font-semibold text-white transition-opacity duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100">
                                 <span className="line-clamp-1">{g.title}</span>

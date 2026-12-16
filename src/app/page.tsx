@@ -11,6 +11,8 @@ import { PLAYCOMBO_CATEGORIES } from "@/src/data/playcombo";
 import { playableGames } from "@/src/lib/catalog/studio";
 import { SHELF_MIN } from "@/src/lib/shelves/shared";
 import { SEASONAL_EVENTS } from "@/src/lib/events/seasonal";
+import { expertVerifiedSlugs } from "@/src/lib/expert/verified";
+import { verifiedRow } from "@/src/lib/shelves/verified";
 
 /**
  * Prebuilt and served from the cache, rebuilt in the background every 10
@@ -22,7 +24,14 @@ export const revalidate = 600;
 
 export default async function Home() {
   // Without a known age (D3) the home leaves out 18+ games.
-  const [shelves, hidden, ratings, games] = await Promise.all([homeShelves(PROMOTED_AGE), hiddenSlugs(), ageRatings(), playableGames()]);
+  const [shelves, hidden, ratings, games, verified] = await Promise.all([
+    homeShelves(PROMOTED_AGE),
+    hiddenSlugs(),
+    ageRatings(),
+    playableGames(),
+    // S5 · S4's cached read; a failure answers [] (no row, no marks).
+    expertVerifiedSlugs().catch(() => [] as string[]),
+  ]);
   const today = vnDay();
   const lobby = buildLobby(today, new Set(hidden), ratings);
   // A door that opens on a near-empty page is worse than no door.
@@ -31,6 +40,8 @@ export default async function Home() {
   const seasonPicks = Object.fromEntries(
     SEASONAL_EVENTS.map((e) => [e.slug, e.picks.map((id) => byId.get(id)).filter((g) => g !== undefined)]),
   );
+  // S5 · N1: verified games still on the shelf, newest verification first; none → no row.
+  const verifiedGames = verifiedRow(verified, games, ratings);
   const categories = PLAYCOMBO_CATEGORIES.map((c) => c.id).filter((id) => games.filter((g) => g.category === id).length >= SHELF_MIN);
   return (
     <HomePage
@@ -44,6 +55,8 @@ export default async function Home() {
       categories={categories}
       seasonPicks={seasonPicks}
       today={today}
+      verifiedSlugs={verified}
+      verifiedGames={verifiedGames}
     />
   );
 }

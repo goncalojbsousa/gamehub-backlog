@@ -10,6 +10,7 @@ import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import type { PlayComboGame } from '@/src/data/playcombo';
+import { VerifiedMark } from './verified';
 
 export function GameRail({
     id,
@@ -80,7 +81,13 @@ export function GameRail({
                         {ranked ? (
                             <span className="absolute bottom-16 start-0 text-5xl font-black leading-none tracking-tighter text-color_text/80 sm:text-7xl">{i + 1}</span>
                         ) : null}
-                        <PlayComboCard game={game} />
+                        {/* S5: expert-verified corner mark (fades on hover, where the status buttons sit). */}
+                        <div className="group/card relative">
+                            <PlayComboCard game={game} />
+                            <span className="transition-opacity [@media(hover:hover)]:group-hover/card:opacity-0">
+                                <VerifiedMark slug={game.id} />
+                            </span>
+                        </div>
                     </li>
                 ))}
             </ol>
