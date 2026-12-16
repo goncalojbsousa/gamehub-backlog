@@ -50,6 +50,7 @@ const PrivacyVi = () => (
                     bạn. Hồ sơ được giữ để giải quyết tranh chấp.
                 </li>
                 <li>Bản khai quyền của studio: tên pháp lý, quốc gia, họ tên người ký, thời điểm ký. Chỉ đội Game9K xem.</li>
+                <li>Kế hoạch bạn theo dõi ở Launchpad, mức bạn nói sẽ ủng hộ và việc muốn chơi thử. Studio chỉ thấy tổng số, không thấy tên bạn. Đây không phải khoản thanh toán.</li>
             </UL>
 
             <H2>4. Dữ liệu kỹ thuật</H2>

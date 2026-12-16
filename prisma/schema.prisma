@@ -75,6 +75,9 @@ model User {
   declarations        SubmissionDeclaration[]
   counteredClaims     CopyrightClaim[]     @relation("ClaimCounter")
   handledClaims       CopyrightClaim[]     @relation("ClaimHandler")
+  versionRounds       VersionRound[]       @relation("VersionRoundCreator")
+  reviewedRounds      VersionRound[]       @relation("VersionRoundReviewer")
+  roundSupports       RoundSupport[]
 }
 
 // Account model - OAuth provider connections
@@ -787,6 +790,7 @@ model Studio {
   submissions GameSubmission[]
   games       CatalogGame[]
   declarations SubmissionDeclaration[]
+  rounds      VersionRound[]
 }
 
 model StudioMember {
@@ -879,6 +883,7 @@ model CatalogGame {
 
   submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
   studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
+  rounds     VersionRound[]
 
   @@index([studioId], name: "idx_catalog_game_studio")
 }
@@ -960,4 +965,75 @@ model PushSubscription {
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
   @@index([playerId], name: "idx_push_subscription_player")
+}
+
+// Launchpad: the plan for one version of a studio game. At most one active per game
+// (partial unique index in the migration). No payment is stored here.
+model VersionRound {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId     String    @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  createdById  String?   @db.Uuid
+  version      String    @db.VarChar(20)
+  title        String    @db.VarChar(80)
+  goals        String    @db.VarChar(1500)
+  budgetVnd    BigInt
+  budgetUse    String    @db.VarChar(1000)
+  risks        String    @db.VarChar(1000)
+  status       String    @default("REVIEW") @db.VarChar(10) // REVIEW | CHANGES | OPEN | BUILDING | DELIVERED | CANCELLED | REJECTED
+  funding      String?   @db.VarChar(8) // SELF | GAME9K | SPONSOR, set when work starts
+  reviewNote   String?   @db.VarChar(1000)
+  closingNote  String?   @db.VarChar(1000)
+  reviewedById String?   @db.Uuid
+  submittedAt  DateTime  @default(now()) @db.Timestamptz
+  openedAt     DateTime? @db.Timestamptz
+  closedAt     DateTime? @db.Timestamptz
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+
+  studio     Studio           @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  game       CatalogGame      @relation(fields: [gameSlug], references: [slug], onDelete: Cascade)
+  createdBy  User?            @relation("VersionRoundCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  reviewedBy User?            @relation("VersionRoundReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  milestones RoundMilestone[]
+  supports   RoundSupport[]
+
+  @@index([gameSlug, submittedAt(sort: Desc)], name: "idx_version_round_game")
+  @@index([studioId, submittedAt(sort: Desc)], name: "idx_version_round_studio")
+  @@index([status, submittedAt], name: "idx_version_round_queue")
+  @@index([createdById], name: "idx_version_round_creator")
+  @@index([reviewedById], name: "idx_version_round_reviewer")
+}
+
+model RoundMilestone {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  roundId     String    @db.Uuid
+  position    Int       @db.SmallInt // 1–5, done in order
+  deliverable String    @db.VarChar(300)
+  percent     Int       @db.SmallInt // share of the budget paid once accepted; a round adds up to 100
+  dueOn       DateTime  @db.Date
+  status      String    @default("PLANNED") @db.VarChar(9) // PLANNED | SUBMITTED | CHANGES | ACCEPTED
+  evidenceUrl String?   @db.VarChar(500)
+  report      String?   @db.VarChar(1000)
+  reviewNote  String?   @db.VarChar(1000)
+  submittedAt DateTime? @db.Timestamptz
+  acceptedAt  DateTime? @db.Timestamptz
+
+  round VersionRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@unique([roundId, position], map: "RoundMilestone_position_key")
+}
+
+// A player following a round; "amountVnd" is an intention, never a payment. Under 18: always 0 and no testing.
+model RoundSupport {
+  roundId   String   @db.Uuid
+  userId    String   @db.Uuid
+  amountVnd Int      @default(0)
+  wantsTest Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  round VersionRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roundId, userId])
+  @@index([userId], name: "idx_round_support_user")
 }
