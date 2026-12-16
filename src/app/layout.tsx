@@ -16,6 +16,7 @@ import LocaleCookieSync from "@/src/components/locale-cookie-sync";
 import { defaultLocale, locales, LOCALE_STORAGE_KEY } from "@/src/constants/locales";
 import { translations } from "@/src/constants/translations";
 import { OG_LOCALES } from "@/src/constants/ogLocales";
+import { SITE_URL } from "@/src/lib/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,13 +26,13 @@ const inter = Inter({ subsets: ["latin"] });
  * have always seen this version.
  */
 export function generateMetadata(): Metadata {
-  const baseUrl = process.env.NEXTAUTH_URL || "game9khub.vercel.app";
   const locale = defaultLocale;
   const t = translations[locale];
   const title = t["meta.title"];
   const description = t["meta.description"];
 
   return {
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     keywords: [t["meta.keywordBacklog"], t["meta.keywordVideoGames"], t["meta.keywordTracker"], "Game9K"],
@@ -46,13 +47,9 @@ export function generateMetadata(): Metadata {
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
     },
     applicationName: "Game9K",
-    // Tell crawlers every language this page exists in
-    alternates: {
-      languages: Object.fromEntries(locales.map((l) => [l.code, `${baseUrl}/`])),
-    },
+    // No hreflang: every language lives at the same address (the choice is stored on the device).
+    // No title or description here: each page's own ones are used in its share preview.
     openGraph: {
-      title,
-      description,
       // Share cards otherwise show the host name, not the product
       siteName: "Game9K",
       // Open Graph wants a region-qualified tag (pt_BR), not a bare language
@@ -60,7 +57,7 @@ export function generateMetadata(): Metadata {
       alternateLocale: locales.filter((l) => l.code !== locale).map((l) => OG_LOCALES[l.code]),
       images: [
         {
-          url: `${baseUrl}/url-image.webp`,
+          url: "/url-image.webp",
           width: 1200,
           height: 630,
           alt: t["a11y.ogImage"],
