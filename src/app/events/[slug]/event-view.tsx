@@ -6,6 +6,7 @@
  */
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -16,6 +17,9 @@ import { useEvent, type EventData } from '@/src/components/events/use-event';
 import { SeasonScene } from '@/src/components/season/season-scene';
 import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
 import { useNow } from '@/src/components/season/use-season';
+
+// T2: the Tết goal of the player's groups, only on the Tết 2027 page.
+const TetGroupGoals = dynamic(() => import('@/src/components/story/tet-group-goals').then((m) => m.TetGroupGoals), { ssr: false });
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -68,6 +72,7 @@ export function EventView({ slug }: { slug: string }) {
             {data ? (
                 <>
                     {data.phase === 'live' && data.todayChallenge ? <TodayCard data={data} t={t} /> : null}
+                    {slug === 'lunar-new-year-2027' ? <TetGroupGoals /> : null}
                     {data.phase === 'ended' ? (
                         <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-6 text-color_text">{t('event.ended.note')}</p>
                     ) : null}
