@@ -1,4 +1,5 @@
 import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { REMOVED_CATEGORIES, cardImageUrl } from '../../src/data/playcombo';
 import { minAge } from '../../src/data/age-ratings';
@@ -69,4 +70,12 @@ test('"new on the shelf" holds games added in the last 30 days, then empties', (
     assert.ok(at('2026-12-20').length >= 100);
     assert.ok(at('2026-12-20').every((id) => added.has(id)));
     assert.equal(at('2027-03-01').length, 0);
+});
+
+test('the migration of 18/12/2026 gives every selected game its row', () => {
+    const sql = readFileSync('prisma/migrations/20261218090000_selected_games/migration.sql', 'utf8');
+    const listed = new Set([...sql.matchAll(/^ {4}\(?'([a-z0-9-]+)'/gm)].map((m) => m[1]));
+    const added = new Map(allPlayComboGames.map((g) => [g.id, g.added ?? '']));
+    // Games selected later need a migration of their own.
+    assert.deepEqual((selection as string[]).filter((id) => added.get(id)! <= '2026-12-16' && !listed.has(id)), []);
 });
