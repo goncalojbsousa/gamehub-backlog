@@ -22,6 +22,17 @@ const BADGE: Record<CheckState, string> = {
     wait: 'bg-color_main text-color_text_sec',
 };
 
+/** A message as short text: JSON when it can be, cut to 200 characters. Shown as text, never as HTML. */
+function describe(data: unknown): string {
+    let text: string;
+    try {
+        text = typeof data === 'string' ? data : JSON.stringify(data) ?? String(data);
+    } catch {
+        text = String(data);
+    }
+    return text.length > 200 ? `${text.slice(0, 200)}…` : text;
+}
+
 export function InspectorView({ site }: { site: string }) {
     const c = usePlaygroundCopy();
     const [typed, setTyped] = useState('https://');
@@ -30,6 +41,7 @@ export function InspectorView({ site }: { site: string }) {
     const [frame, setFrame] = useState<FrameId>('phone');
     const [loadMs, setLoadMs] = useState<number | null>(null);
     const [events, setEvents] = useState<FrameEvent[]>([]);
+    const [raw, setRaw] = useState<Array<{ at: number; origin: string; text: string }>>([]);
     const [portal, setPortal] = useState(false);
     const frameRef = useRef<HTMLIFrameElement>(null);
     const openedAt = useRef(0);
@@ -38,8 +50,10 @@ export function InspectorView({ site }: { site: string }) {
         if (!game) return;
         const onMessage = (e: MessageEvent) => {
             if (e.source !== frameRef.current?.contentWindow) return;
-            const event = readFrameEvent(e.data, Math.round(performance.now() - openedAt.current));
+            const at = Math.round(performance.now() - openedAt.current);
+            const event = readFrameEvent(e.data, at);
             if (event) setEvents((list) => [...list, event].slice(-50));
+            else setRaw((list) => [...list, { at, origin: e.origin, text: describe(e.data) }].slice(-30));
         };
         window.addEventListener('message', onMessage);
         return () => window.removeEventListener('message', onMessage);
@@ -53,6 +67,7 @@ export function InspectorView({ site }: { site: string }) {
         openedAt.current = performance.now();
         setLoadMs(null);
         setEvents([]);
+        setRaw([]);
         setPortal(false);
         try {
             sessionStorage.setItem(TESTED_KEY, url);
@@ -151,6 +166,22 @@ export function InspectorView({ site }: { site: string }) {
                                     <li key={i}>
                                         {(e.at / 1000).toFixed(1)}s · {e.type === 'round_start' ? c.logStart : c.logEnd}
                                         {e.score !== undefined ? ` · ${put(c.logScore, e.score)}` : ''}
+                                    </li>
+                                ))}
+                            </ol>
+                        )}
+                    </section>
+
+                    <section aria-labelledby="pg-raw" className={card}>
+                        <h2 id="pg-raw" className="font-semibold text-color_text">{c.rawTitle}</h2>
+                        <p className="mt-1 text-xs text-color_text_sec">{c.rawNote}</p>
+                        {raw.length === 0 ? (
+                            <p className="mt-2 text-sm text-color_text_sec">{c.rawEmpty}</p>
+                        ) : (
+                            <ol className="mt-2 max-h-48 space-y-1 overflow-y-auto break-all font-mono text-xs text-color_text">
+                                {raw.map((m, i) => (
+                                    <li key={i}>
+                                        {(m.at / 1000).toFixed(1)}s · {m.origin} · {m.text}
                                     </li>
                                 ))}
                             </ol>
