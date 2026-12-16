@@ -30,7 +30,7 @@ import { findGame } from '@/src/lib/catalog/studio';
  *     game the player never touched.
  *   - REVIEW_CREATED: a review by this user for that game must exist.
  *   - THINKING_GAME_PLAYED: the target must be an arcade slug from the shipped
- *     catalogue, in a "thinking" category (puzzle / match-3 / mahjong / cards /
+ *     catalogue, in a "thinking" category (puzzle / match-3 / memory /
  *     quiz / 2048).
  *
  * Idempotency and caps live in `recordEvent()`; this route only reports the

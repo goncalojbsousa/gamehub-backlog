@@ -44,7 +44,7 @@ A first, deliberately small ruleset that maps onto what Game9K already stores
 | Set a game to **Đang chơi** (from Chưa chơi) | +5 | — | once per game per day |
 | Move to **Đã hoàn thành** | +30 | +5 (refill) | once per game, forever |
 | Write a review | +10 | — | once per game |
-| Play a **thinking** arcade game (Giải đố, Ghép 3, Mạt chược, Bài và trí nhớ, 2048, Đố vui) | +2 | — | max 10/day, idempotent per game per UTC day |
+| Play a **thinking** arcade game (Giải đố, Ghép 3, Trí nhớ, 2048, Đố vui) | +2 | — | max 10/day, idempotent per game per UTC day |
 | **Đã hoàn thành** verified in-game signal (none exists yet) | 0 | — | *not claimed until a trusted signal exists* |
 | Set a game to **Tạm dừng** | 0 | 0 | neutral — pausing is a valid choice |
 | Skip a day with no activity | 0 | −1 (floor 0) | never below 0, and never blocks play |
@@ -172,8 +172,8 @@ Deliberately different from the table above, and why:
   cancel the decay), and a streak never breaks because of HP.
 - **No XP negative events.** `SESSION_ABANDONED` carries `xp: 0`; the total only
   grows, so a ledger replay can never move it.
-- **Thinking-game tagging** is a category set (`puzzle, 2048, match3, mahjong,
-  cards, quiz`) in `rules.ts` rather than a `thinking: true` field in the JSON
+- **Thinking-game tagging** is a category set (`puzzle, 2048, match3, memory,
+  quiz`) in `rules.ts` rather than a `thinking: true` field in the JSON
   catalogue, so a catalogue refresh cannot silently drop the flag.
 - **Completion points** are still not claimed beyond the user's own "Đã hoàn
   thành" status; there is no in-game completion signal to verify against.

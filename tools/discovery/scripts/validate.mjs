@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CANDIDATES_DIR = join(ROOT, 'candidates');
 
 const CATEGORIES = new Set([
-  'puzzle', 'arcade', 'match3', 'mahjong', 'cards', 'quiz', '2048',
+  'puzzle', 'arcade', 'match3', 'memory', 'quiz', '2048',
   'adventure', 'platform', 'shooter', 'racing', 'sports', 'stickman', 'girls',
 ]);
 

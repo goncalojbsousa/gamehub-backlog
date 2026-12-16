@@ -75,7 +75,7 @@ export const EVENT_RULES: Record<GamificationEventType, EventRule> = {
         dailyCap: 10,
         lifetimeCapPerGame: false,
         perGame: true,
-        description: 'Played a thinking game from the arcade (puzzle, match-3, mahjong, cards, quiz, 2048). Max 10/day.',
+        description: 'Played a thinking game from the arcade (puzzle, match-3, memory, quiz, 2048). Max 10/day.',
     },
     SESSION_ABANDONED: {
         type: 'SESSION_ABANDONED',
@@ -222,7 +222,7 @@ export function levelProgress(totalXp: number): {
  * Arcade categories that count as "games that develop thinking".
  *
  * These are the categories where the game is a puzzle or a strategy problem
- * rather than reflexes: puzzle, match-3, mahjong, cards-and-memory, quiz and
+ * rather than reflexes: puzzle, match-3, memory, quiz and
  * 2048. A game from one of these shelves is what the THINKING_GAME_PLAYED
  * event is for; everything else in the arcade still tracks, it just does not
  * pay XP for opening.
@@ -230,6 +230,7 @@ export function levelProgress(totalXp: number): {
 export const THINKING_CATEGORIES = new Set([
     'puzzle',
     'match3',
+    'memory',
     'mahjong',
     'cards',
     'quiz',

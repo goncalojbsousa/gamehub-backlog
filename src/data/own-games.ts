@@ -15,7 +15,7 @@ export const ownGames: PlayComboGame[] = [
         url: '/g/lat-the.html',
         image: '/g/covers/lat-the.png',
         description: 'Lật hai thẻ giống nhau để ghi điểm qua 3 bàn. Càng ít lật sai và càng nhanh thì điểm càng cao. Memory matching game.',
-        category: 'puzzle',
+        category: 'memory',
     },
     {
         id: 'g9k-tinh-nham',

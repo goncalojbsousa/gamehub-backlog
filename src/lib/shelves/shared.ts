@@ -16,6 +16,7 @@ export const SHELF_MIN = 4;
 export const CATEGORY_SKILLS: Record<PlayComboCategoryId, [string, string | null]> = {
     puzzle: ['LOGIC', null],
     '2048': ['LOGIC', 'MATH'],
+    memory: ['MEMORY', 'LOGIC'],
     mahjong: ['MEMORY', 'LOGIC'],
     match3: ['LOGIC', 'MEMORY'],
     cards: ['MEMORY', 'LOGIC'],

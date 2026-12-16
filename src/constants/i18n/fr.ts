@@ -1499,6 +1499,8 @@ const fr: Catalogue = {
         "Arcade",
     "play.category.match3":
         "Match-3",
+    "play.category.memory":
+        "Mémoire",
     "play.category.mahjong":
         "Mahjong",
     "play.category.cards":
@@ -1868,7 +1870,7 @@ const fr: Catalogue = {
     "home.shelf.brain":
         "Mémoire et logique",
     "home.shelf.brainSub":
-        "Énigmes, paires, mahjong et chiffres.",
+        "Énigmes, paires, mémoire et chiffres.",
     "home.shelf.friends":
         "À jouer entre amis",
     "home.shelf.friendsSub":
@@ -1882,7 +1884,7 @@ const fr: Catalogue = {
     "home.allGames":
         "Voir tous les jeux",
     "home.awaited":
-        "Jeux très attendus",
+        "Jeux très attendus (Bientôt disponibles)",
     "share.title":
         "Partager",
     "share.titleChallenge":

@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 const [, , catalogPath, from, out] = process.argv;
 const added = JSON.parse(fs.readFileSync(catalogPath)).slice(Number(from));
-const SK = { puzzle: ['LOGIC', null], '2048': ['LOGIC', 'MATH'], mahjong: ['MEMORY', 'LOGIC'], match3: ['LOGIC', 'MEMORY'], quiz: ['LANGUAGE', 'MEMORY'], shooter: ['REFLEX', null], stickman: ['REFLEX', null], arcade: ['REFLEX', null], racing: ['REFLEX', null], sports: ['REFLEX', null], platform: ['REFLEX', 'LOGIC'], adventure: ['REFLEX', 'LOGIC'], girls: ['CREATIVITY', null] };
+const SK = { puzzle: ['LOGIC', null], '2048': ['LOGIC', 'MATH'], memory: ['MEMORY', 'LOGIC'], match3: ['LOGIC', 'MEMORY'], quiz: ['LANGUAGE', 'MEMORY'], shooter: ['REFLEX', null], stickman: ['REFLEX', null], arcade: ['REFLEX', null], racing: ['REFLEX', null], sports: ['REFLEX', null], platform: ['REFLEX', 'LOGIC'], adventure: ['REFLEX', 'LOGIC'], girls: ['CREATIVITY', null] };
 const by = {};
 for (const g of added) (by[g.category] ||= []).push(g.id);
 const q = (s) => (s === null ? 'NULL' : `'${s}'`);

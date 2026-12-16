@@ -34,6 +34,7 @@ export type PlayComboCategoryId =
     | 'arcade'
     | 'match3'
     | 'mahjong'
+    | 'memory'
     | 'quiz'
     | 'girls'
     | 'sports'
@@ -63,8 +64,14 @@ export interface PlayComboCategory {
  * name them; no shelf, search, plan, challenge or category door shows them,
  * and `/play/[id]` answers "Game đã gỡ". The database marks the same slugs
  * REMOVED (migration 20261215190000).
+ *
+ * Mahjong joined them on 16/12/2026 (owner decision, migration 20261217120000):
+ * players read it as gambling. The category holds every game whose publisher
+ * files it under mahjong, including picture-matching ones: those open on a
+ * full-screen "Mahjong" splash. Memory games that used to share the shelf now
+ * have their own, `memory`.
  */
-export const REMOVED_CATEGORIES: ReadonlySet<PlayComboCategoryId> = new Set<PlayComboCategoryId>(['cards']);
+export const REMOVED_CATEGORIES: ReadonlySet<PlayComboCategoryId> = new Set<PlayComboCategoryId>(['cards', 'mahjong']);
 
 export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
     'c5bmlj8mf', // Liar's Bar: card bluffing with a revolver at stake
@@ -90,6 +97,7 @@ const ALL_PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [
     { id: 'puzzle', label: 'Puzzle' },
     { id: 'arcade', label: 'Arcade' },
     { id: 'match3', label: 'Match-3' },
+    { id: 'memory', label: 'Memory' },
     { id: 'mahjong', label: 'Mahjong' },
     { id: 'cards', label: 'Cards & Memory' },
     { id: 'quiz', label: 'Trivia' },

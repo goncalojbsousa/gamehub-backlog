@@ -13,7 +13,7 @@ export const NAVBAR_ARCADE_LIMIT = 6;
 export const PAGE_ARCADE_LIMIT = 24;
 
 /** Editorial category order shared by the arcade and search. */
-export const ARCADE_CATEGORY_ORDER: PlayComboCategoryId[] = ['puzzle', 'arcade', 'match3', 'mahjong', 'cards', 'quiz', '2048', 'adventure', 'platform', 'shooter', 'racing', 'sports', 'stickman', 'girls'];
+export const ARCADE_CATEGORY_ORDER: PlayComboCategoryId[] = ['puzzle', 'arcade', 'match3', 'memory', 'mahjong', 'cards', 'quiz', '2048', 'adventure', 'platform', 'shooter', 'racing', 'sports', 'stickman', 'girls'];
 
 /**
  * Arcade hits grouped by category, in the catalogue's editorial category order.

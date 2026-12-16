@@ -12,15 +12,16 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&mdash;/g, '—').replac
 const norm = (t) => decode(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 const PAGE = { '2048.html': '2048', 'Giochi shooting.html': 'shooter', 'Stickman.html': 'stickman', 'arcade.html': 'arcade', 'avventura.html': 'adventure', 'corse.html': 'racing', 'girls.html': 'girls', 'mahjong.html': 'mahjong', 'match-3.html': 'match3', 'platform.html': 'platform', 'puzzle.html': 'puzzle', 'quizzzz!.html': 'quiz', 'sparabolle.html': 'match3', 'sport.html': 'sports', 'super bubble shoots.html': 'match3', 'carte e memori.html': 'memory' };
-const LABEL = { arcade: 'arcade', memory: 'mahjong', trivia: 'quiz', 'match-3': 'match3', platformer: 'platform', sports: 'sports', soccer: 'sports', stickman: 'stickman', girls: 'girls', puzzle: 'puzzle', racing: 'racing', mahjong: 'mahjong', '2048': '2048', adventure: 'adventure', shooting: 'shooter' };
+const LABEL = { arcade: 'arcade', memory: 'memory', trivia: 'quiz', 'match-3': 'match3', platformer: 'platform', sports: 'sports', soccer: 'sports', stickman: 'stickman', girls: 'girls', puzzle: 'puzzle', racing: 'racing', mahjong: 'mahjong', '2048': '2048', adventure: 'adventure', shooting: 'shooter' };
 function category(g) {
   if (g.file === 'home.html' || g.file === 'index.html') return LABEL[g.categoria.toLowerCase()] ?? null;
   const c = PAGE[g.file];
-  if (c === 'memory') return /memory|puzzle|match/i.test(g.categoria) ? 'mahjong' : null;
+  if (c === 'memory') return /memory|puzzle|match/i.test(g.categoria) ? 'memory' : null;
   return c ?? null;
 }
 
 const BLOCK = [
+  ['mahjong', /mah-?\s?jong|majong|shisen|kyodai/i],
   ['card/gambling', /\b(cards?|solitaire|klondike|spider sol|freecell|poker|blackjack|black jack|casino|slots?|roulette|bingo|lotto|lottery|gambl\w*|jackpot|pachinko|plinko|baccarat|craps|scratch card|betting|wager|rummy|uno|hold.?em|tri ?peaks|pyramid sol|mahjong connect cards|tarot|three cups|cups game|cup game|shell game|thimble|higher or lower|hi ?lo)\b/i],
   ['ip knockoff', /\b(minecraft|minecaft|steve|noob|roblox|skibidi|huggy|wuggy|poppy playtime|sprunki|incredibox|squid game|gta|among us|amogus|impostor|mario|luigi|sonic|pokemon|pikachu|brainrot|fnaf|freddy|spongebob|peppa|paw patrol|elsa|frozen|barbie|disney|marvel|spider.?man|batman|superman|hello kitty|ladybug|miraculous|naruto|dragon ball|goku|pou|talking tom|subway surfers?|fortnite|pubg|free fire|cocomelon|bluey|baby shark|labubu|stumble guys|fall guys|geometry dash|angry birds|cut the rope|tom and jerry|shin ?chan|doraemon|wolfoo|baby hazel|ben 10|mickey|minion|lego|nerf|hot wheels|toca|sakura school|tung tung|sahur|ballerina cappuccina|tralalero|poppy|gardenscapes|homescapes|candy crush|counter.?strike|counter sniper|cs ?1\.6|bejeweled|zuma|tetris|pac.?man|flappy bird|clash of clans|plants vs|fruit ninja|temple run|crossy road|hill climb|terminator|fast furious|trials frontier|gears of war|doom|bioshock|halo|call of duty|wick|hitman|counter terror|pac|rainbow friends|obby|grimace|fnf|friday night funkin|nailong|tiktok|trump|biden|putin|subway|count masters|mob control|nextbot|obunga|hello neighbor|granny|siren head|cartoon cat)\b/i],
   ['adult/violence', /\b(sexy|sex|kiss\w*|dating|girlfriend|boyfriend|bikini|pregnan\w*|surgery|blood\w*|gore|murder|kill(?:er|ing)?|torture|horror|scary|creepy|backrooms|zombie\w*|serial|drunk|drink\w*|love test\w*|handgun|gun simulator|rob a bank|robbery|heist|assassin\w*|evil inside|beer|alcohol|vodka|cigarette|smok\w*|weapon shop|prank|toilet|slap|crush love|love tester|wedding night|nightclub|strip)\b/i],
