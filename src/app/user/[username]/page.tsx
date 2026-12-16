@@ -13,7 +13,7 @@ import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
 import { reviewViewer, visibleReviewWhere } from "@/src/lib/reviewVisibility";
-import { profileHighlights, type ProfileHighlights } from "@/src/lib/player/pins";
+import { profileHighlights } from "@/src/lib/player/pins";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -33,6 +33,12 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
     description: t["meta.description"],
   };
 }
+
+/** For the parts a profile can do without: log, and go on with null. */
+const skip = (what: string) => (error: unknown) => {
+  console.error(`Profile ${what} failed:`, error);
+  return null;
+};
 
 export default async function Profile({ params }: Props) {
   const { username } = await params;
@@ -73,35 +79,18 @@ export default async function Profile({ params }: Props) {
     // game details for the grid) keeps loading asynchronously on the client
     // through /api/profile/getInitialData. A failure here is non-fatal - that
     // client call fills the same numbers in later.
-    let highlights: ProfileHighlights | null = null;
-    try {
-      highlights = await profileHighlights(userData.id);
-    } catch (error) {
-      console.error("Error loading profile highlights:", error);
-    }
-
-    let initialStatusCounts: Record<string, number> | undefined;
-    let initialReviewCount: number | undefined;
-    try {
-      const [statusGroups, viewer] = await Promise.all([
-        prisma.userGameStatus.groupBy({
-          by: ["status"],
-          where: { userId: userData.id },
-          _count: { status: true },
-        }),
-        reviewViewer(),
-      ]);
-      const counts: Record<string, number> = {};
-      statusGroups.forEach((g) => {
-        counts[g.status] = g._count.status;
-      });
-      initialStatusCounts = counts;
-      initialReviewCount = await prisma.review.count({
-        where: { userId: userData.id, ...visibleReviewWhere(viewer) },
-      });
-    } catch (error) {
-      console.error("Error prefetching profile stats:", error);
-    }
+    const [highlights, statusGroups, initialReviewCount] = await Promise.all([
+      profileHighlights(userData.id).catch(skip("highlights")),
+      prisma.userGameStatus
+        .groupBy({ by: ["status"], where: { userId: userData.id }, _count: { status: true } })
+        .catch(skip("status counts")),
+      reviewViewer()
+        .then((viewer) => prisma.review.count({ where: { userId: userData.id, ...visibleReviewWhere(viewer) } }))
+        .catch(skip("review count")),
+    ]);
+    const initialStatusCounts = statusGroups
+      ? Object.fromEntries(statusGroups.map((group) => [group.status, group._count.status]))
+      : undefined;
 
     return (
       <ProfilePage
@@ -115,7 +104,7 @@ export default async function Profile({ params }: Props) {
         isProfilePublic={userData.isProfilePublic}
         isPrivateProfile={!userData.isProfilePublic}
         initialStatusCounts={initialStatusCounts}
-        initialReviewCount={initialReviewCount}
+        initialReviewCount={initialReviewCount ?? undefined}
         highlights={highlights}
       />
     );

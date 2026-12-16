@@ -37,7 +37,7 @@ async function NothingFromIgdb() {
 
 export default function PcPage() {
     return (
-        <main className="relative min-h-screen bg-background pt-20">
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-36 lg:pt-24">
             <Navbar />
             <PcView>
                 {SHELVES.map(({ type, titleKey }) => (

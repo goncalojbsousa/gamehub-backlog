@@ -100,13 +100,13 @@ exists for external consumers.
 A client component that starts with `loading = true` and only fills from a
 fetch shows a spinner for data the server could have resolved during SSR.
 
+Only for pages that are rendered per request anyway (a profile): a page that can
+be prebuilt must stay so, and loads personal data in the browser (rule 1 above;
+`/gamification` does).
+
 **Fix:** SSR-prefetch the early part in `page.tsx`, pass it as
 `initialX` props, seed `useState` with it, and let the existing client fetch
 run as *revalidation* (or load only the heavy part). Examples:
-- `/gamification`: `buildMePayload` + `buildLinksPayload` run in
-  `src/app/gamification/page.tsx` during SSR; the client keeps its 60 s poll.
-  The API routes call the **same builders** (`src/lib/gamification/mePayload.ts`,
-  `linksPayload.ts`) so the JSON shape cannot drift.
 - Profile header counts: prefetched in `src/app/user/[username]/page.tsx`,
   seeded into `profile.tsx` state; the IGDB grid still loads async after.
 

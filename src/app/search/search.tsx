@@ -93,7 +93,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb 
     };
 
     return (
-        <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
+        <main className="transition-colors duration-200 pt-20 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
             <Navbar />
 
             {/* Hero Section with Search */}

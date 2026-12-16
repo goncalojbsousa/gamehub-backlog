@@ -119,7 +119,7 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
     };
 
     return (
-        <main className="min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24 transition-colors duration-200">
+        <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
 
             <div className="container mx-auto px-4 lg:px-8 py-8">

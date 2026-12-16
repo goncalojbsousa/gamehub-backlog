@@ -60,21 +60,11 @@ function eventLabel(t: (key: never) => string, type: string): string {
   return key ? t(key as never) : type;
 }
 
-/**
- * `initialMe` arrives from the page's SSR run of the same builder the API
- * route uses, so a signed-in visitor's first paint already carries the data -
- * no post-hydration wait on the API lambda. The client still re-validates on
- * the 60 s poll.
- */
-export default function GamificationView({
-  initialMe = null,
-}: {
-  initialMe?: MeSnapshot | null;
-}) {
+export default function GamificationView() {
   const { t } = useLanguage();
   const { isAuthenticated, isLoading } = useUser();
 
-  const [me, setMe] = useState<MeSnapshot | null>(initialMe);
+  const [me, setMe] = useState<MeSnapshot | null>(null);
   const ledgerGames = useArcadeGames((me?.ledger ?? []).map((entry) => entry.playComboId).filter((id): id is string => Boolean(id)));
 
   const loadAll = useCallback(async () => {
@@ -88,18 +78,15 @@ export default function GamificationView({
 
   useEffect(() => {
     if (!isAuthenticated) return;
-    // SSR already painted the data when it was passed in; the first network
-    // round trip is only needed when it was not (and always afterwards as
-    // the freshness poll).
-    if (!initialMe) void loadAll();
+    void loadAll();
     const id = setInterval(loadAll, 60_000);
     return () => clearInterval(id);
-  }, [isAuthenticated, loadAll, initialMe]);
+  }, [isAuthenticated, loadAll]);
 
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-background pt-24">
+      <div className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
         <div className="container mx-auto max-w-5xl px-4 py-8">
           <header className="mb-8">
             <h1 className="text-3xl font-bold text-color_text sm:text-4xl">{t('gamif.title')}</h1>

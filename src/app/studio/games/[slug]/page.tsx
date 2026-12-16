@@ -7,7 +7,7 @@ export const metadata = { title: 'Số liệu game — Game9K', robots: { index:
 export default async function StudioGamePage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     return (
-        <main className="relative min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <GameStatsView slug={slug} />
             <div className="mt-16">

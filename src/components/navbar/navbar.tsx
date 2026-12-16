@@ -84,10 +84,7 @@ export const Navbar = () => {
                         <ThemeToggle />
                     </div>
 
-                    {/* The account menu or the sign-in button. Behind its own
-                        boundary: it is the only part of the navbar that needs the
-                        session, and holding the whole document back for it was
-                        costing the homepage its first paint. */}
+                    {/* The account menu or the sign-in button, once the session is known. */}
                     <NavbarSession />
                 </div>
             </div>

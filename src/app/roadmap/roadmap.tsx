@@ -147,7 +147,7 @@ const Roadmap = () => {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-background pt-20">
+      <div className="min-h-screen bg-background pt-20 sm:pt-36 lg:pt-20">
         <div className="container mx-auto px-4 py-8">
           {/* Header */}
           <div className="text-center mb-12">

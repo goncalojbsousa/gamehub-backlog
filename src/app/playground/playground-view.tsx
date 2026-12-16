@@ -44,7 +44,7 @@ export const PlaygroundView: React.FC = () => {
     };
 
     return (
-        <main className="relative min-h-screen bg-background pt-36 transition-colors duration-200 sm:pt-32 lg:pt-24" style={mainStyle}>
+        <main className="relative min-h-screen bg-background pt-20 transition-colors duration-200 sm:pt-32 lg:pt-24" style={mainStyle}>
             <Navbar />
 
             <div className="container mx-auto px-4 py-8 lg:px-8">

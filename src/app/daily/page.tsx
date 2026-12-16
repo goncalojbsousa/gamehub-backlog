@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function DailyPage() {
     return (
-        <main className="relative min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <DailyView />
             <div className="mt-16">

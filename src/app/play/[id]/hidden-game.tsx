@@ -13,7 +13,7 @@ import { cardImageUrl } from '@/src/data/playcombo';
 export function HiddenGame({ suggestions, removed = false }: { suggestions: { id: string; title: string; image: string }[]; removed?: boolean }) {
     const { t } = useLanguage();
     return (
-        <main className="min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
+        <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <div className="container mx-auto max-w-2xl px-4 py-10 text-center">
                 <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(removed ? 'play.removedTitle' : 'play.hiddenTitle')}</h1>

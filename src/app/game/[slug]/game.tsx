@@ -101,7 +101,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
     } : {};
 
     return (
-        <main className="transition-colors duration-200 pt-16 relative min-h-screen" style={mainStyle}>
+        <main className="transition-colors duration-200 pt-16 sm:pt-32 lg:pt-16 relative min-h-screen" style={mainStyle}>
             <Navbar />
             <div className="relative z-10">
                 {/* Hero Section */}

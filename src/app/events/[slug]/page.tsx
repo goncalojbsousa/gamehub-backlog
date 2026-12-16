@@ -23,7 +23,7 @@ export default async function EventPage({ params }: PageProps) {
     const { slug } = await params;
     if (!findSeasonalEvent(slug)) notFound();
     return (
-        <main className="relative min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <EventView slug={slug} />
             <div className="mt-16">

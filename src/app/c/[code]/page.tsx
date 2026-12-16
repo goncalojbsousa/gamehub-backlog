@@ -33,7 +33,7 @@ export default async function ChallengePage({ params }: PageProps) {
     const link = await load(code);
     const game = await shareGame(link);
     return (
-        <main className="relative min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <ChallengeView link={link} game={game ? { id: game.id, title: game.title, image: game.image } : null} />
         </main>

@@ -47,7 +47,7 @@ export default function RecentlyPlayed() {
     if (!ready || games.length === 0) return null;
 
     return (
-        <section className="mb-8 animate-on-load animate-slide-in-up" aria-labelledby="recent-title">
+        <section className="mb-8 animate-slide-in-up" aria-labelledby="recent-title">
             <div className="bg-color_sec border border-border_detail rounded-xl p-6 shadow-lg">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
                     <h2 id="recent-title" className="text-base font-semibold text-color_text">

@@ -32,7 +32,7 @@ export const AboutPage: React.FC = () => {
     };
 
     return (
-        <main className="transition-colors duration-200 pt-16 relative min-h-screen bg-background" style={mainStyle}>
+        <main className="transition-colors duration-200 pt-16 sm:pt-32 lg:pt-16 relative min-h-screen bg-background" style={mainStyle}>
             {/* Navigation bar */}
             <Navbar />
             
@@ -47,14 +47,14 @@ export const AboutPage: React.FC = () => {
                     <div className="container mx-auto px-4 lg:px-8 py-12">
                         <div className="max-w-4xl mx-auto text-center">
                             {/* Logo and title with animation */}
-                            <div className="flex items-center justify-center mb-6 animate-on-load animate-slide-in-up">
+                            <div className="flex items-center justify-center mb-6 animate-slide-in-up">
                                 <Logo className="fill-color_icons mr-4 h-11 w-auto shrink-0" />
                                 <h1 className="text-4xl lg:text-5xl font-bold text-color_text leading-tight">
                                     {t('about.title')}
                                 </h1>
                             </div>
                             {/* Subtitle with delayed animation */}
-                            <p className="text-xl text-color_text_sec leading-relaxed max-w-3xl mx-auto animate-on-load animate-slide-in-up" style={{ animationDelay: '0.2s' }}>
+                            <p className="text-xl text-color_text_sec leading-relaxed max-w-3xl mx-auto animate-slide-in-up">
                                 {t('about.subtitle')}
                             </p>
                         </div>
@@ -76,7 +76,7 @@ export const AboutPage: React.FC = () => {
                     <div className="max-w-4xl mx-auto space-y-12">
                         
                         {/* Mission Section - Platform purpose and goals */}
-                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.4s' }}>
+                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-slide-in-up">
                             <h2 className="text-3xl font-bold text-color_text mb-6">{t('about.missionTitle')}</h2>
                             <div className="space-y-4 text-color_text">
                                 <p className="text-lg leading-relaxed">
@@ -89,7 +89,7 @@ export const AboutPage: React.FC = () => {
                         </div>
 
                         {/* F3: ten reasons, each one something the product already does. */}
-                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-on-load animate-slide-in-up" style={{ animationDelay: '0.6s' }}>
+                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-slide-in-up">
                             <h2 className="text-3xl font-bold text-color_text mb-6">{t('about.reasonsTitle')}</h2>
                             <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {REASONS.map((n) => (
@@ -107,7 +107,7 @@ export const AboutPage: React.FC = () => {
                         </div>
 
                         {/* Future Section - Development roadmap and vision */}
-                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-on-load animate-slide-in-up" style={{ animationDelay: '1s' }}>
+                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-slide-in-up">
                             <h2 className="text-3xl font-bold text-color_text mb-6">{t('about.futureTitle')}</h2>
                             <div className="space-y-4 text-color_text">
                                 <p className="text-lg leading-relaxed">
@@ -121,7 +121,7 @@ export const AboutPage: React.FC = () => {
                         </div>
 
                         {/* Contact Section - User feedback and communication */}
-                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-on-load animate-slide-in-up" style={{ animationDelay: '1.2s' }}>
+                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-slide-in-up">
                             <h2 className="text-3xl font-bold text-color_text mb-6">{t('about.contactTitle')}</h2>
                             <div className="text-center space-y-4">
                                 <p className="text-color_text_sec leading-relaxed">

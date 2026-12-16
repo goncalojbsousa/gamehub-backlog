@@ -209,7 +209,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
     const cover = cardImageUrl(game.image, 600);
 
     return (
-        <main className="min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24 transition-colors duration-200">
+        <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
 
             <div className="container mx-auto px-4 py-6 lg:px-8">
