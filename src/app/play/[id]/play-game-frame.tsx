@@ -373,19 +373,24 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             <button
                                 type="button"
                                 onClick={playAgain}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                aria-label={t('play.restart')}
+                                title={t('play.restart')}
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text sm:px-4"
                             >
                                 <span aria-hidden>↻</span>
-                                {t('play.restart')}
+                                {/* Icon only on phones, so the four controls fit on one or two rows. */}
+                                <span aria-hidden className="hidden sm:inline">{t('play.restart')}</span>
                             </button>
                             {/* A plain link: the address answers with a different game each time, so it must not be prefetched. */}
                             <a
                                 href={`/play/random?not=${encodeURIComponent(game.id)}&category=${encodeURIComponent(game.category)}`}
                                 onClick={() => session.track('random_game', { gameSlug: game.id, where: 'play' })}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                aria-label={t('play.randomSame')}
+                                title={t('play.randomSame')}
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text sm:px-4"
                             >
                                 <span aria-hidden>🎲</span>
-                                {t('play.randomSame')}
+                                <span aria-hidden className="hidden sm:inline">{t('play.randomSame')}</span>
                             </a>
                             {more[0] && (
                                 <Link
