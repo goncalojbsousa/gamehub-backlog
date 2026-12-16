@@ -3035,6 +3035,8 @@ const hi: Catalogue = {
         "टैप, स्वाइप",
     "play.control.drag":
         "खींचें और छोड़ें",
+    "play.install":
+        "Game9K इंस्टॉल करें (ऑफ़लाइन भी)",
 };
 
 export default hi;

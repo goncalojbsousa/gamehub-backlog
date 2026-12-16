@@ -27,6 +27,7 @@ import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
 import { PinButton } from '@/src/components/play/pin-button';
 import { controlsFor, type Control } from '@/src/lib/catalog/controls';
+import { useInstall } from '@/src/lib/perf/install';
 import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
 import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
 
@@ -166,6 +167,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
     const controls = controlsFor(game.description);
+    const installer = useInstall();
     // The screen may sleep again during a break or once today's time is up.
     const { renew: renewAwake } = useScreenAwake(mounted && !stopped && guard.state.kind !== 'break');
     // A minor waits for the all-device check before the game starts.
@@ -476,7 +478,22 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                             {/* Keyboard players only: touch screens have no use for it. */}
                             <p className="hidden text-xs text-color_text_sec pointer-fine:block">{t('play.keysHint')}</p>
-                            <ColorVisionPicker mode={colorVision} onChange={setColorVision} />
+                            <div className="flex flex-wrap items-center gap-3">
+                                <ColorVisionPicker mode={colorVision} onChange={setColorVision} />
+                                {installer.available ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            session.track('install_app', { gameSlug: game.id });
+                                            void installer.install();
+                                        }}
+                                        className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border_detail px-2 text-xs font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                    >
+                                        <span aria-hidden>📲</span>
+                                        {t('play.install')}
+                                    </button>
+                                ) : null}
+                            </div>
                             <ColorVisionFilters />
                         </div>
                         </div>

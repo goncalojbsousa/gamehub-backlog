@@ -3035,6 +3035,8 @@ const it: Catalogue = {
         "Tocca, scorri",
     "play.control.drag":
         "Trascina e rilascia",
+    "play.install":
+        "Installa Game9K (anche offline)",
 };
 
 export default it;

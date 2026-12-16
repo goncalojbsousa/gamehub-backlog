@@ -3035,6 +3035,8 @@ const ko: Catalogue = {
         "탭, 스와이프",
     "play.control.drag":
         "끌어서 놓기",
+    "play.install":
+        "Game9K 설치 (오프라인에서도 플레이)",
 };
 
 export default ko;

@@ -3035,6 +3035,8 @@ const es: Catalogue = {
         "Toca, desliza",
     "play.control.drag":
         "Arrastrar y soltar",
+    "play.install":
+        "Instalar Game9K (también sin conexión)",
 };
 
 export default es;

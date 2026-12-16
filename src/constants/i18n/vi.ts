@@ -3037,6 +3037,8 @@ const vi = {
         "Chạm, vuốt",
     "play.control.drag":
         "Kéo thả",
+    "play.install":
+        "Cài Game9K (chơi cả khi mất mạng)",
 };
 
 export type TranslationKey = keyof typeof vi;

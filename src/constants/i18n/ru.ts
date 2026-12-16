@@ -3035,6 +3035,8 @@ const ru: Catalogue = {
         "Касание, свайп",
     "play.control.drag":
         "Перетаскивание",
+    "play.install":
+        "Установить Game9K (работает и офлайн)",
 };
 
 export default ru;

@@ -3035,6 +3035,8 @@ const pt: Catalogue = {
         "Toque, deslize",
     "play.control.drag":
         "Arrastar e soltar",
+    "play.install":
+        "Instalar o Game9K (funciona offline)",
 };
 
 export default pt;

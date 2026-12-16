@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { captureInstall } from '@/src/lib/perf/install';
 
 /**
  * Registers public/sw.js for every visitor once the page is idle, so Game9K's
@@ -11,6 +12,7 @@ import { useEffect } from 'react';
  */
 export default function OfflineReady() {
     useEffect(() => {
+        captureInstall();
         if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
         const register = () => {
             navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => undefined);

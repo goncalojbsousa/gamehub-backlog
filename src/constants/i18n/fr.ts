@@ -3035,6 +3035,8 @@ const fr: Catalogue = {
         "Toucher, glisser",
     "play.control.drag":
         "Glisser-déposer",
+    "play.install":
+        "Installer Game9K (joue aussi hors ligne)",
 };
 
 export default fr;

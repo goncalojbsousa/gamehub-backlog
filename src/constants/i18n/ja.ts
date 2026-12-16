@@ -3035,6 +3035,8 @@ const ja: Catalogue = {
         "タップ・スワイプ",
     "play.control.drag":
         "ドラッグ＆ドロップ",
+    "play.install":
+        "Game9K をインストール（オフラインでも遊べる）",
 };
 
 export default ja;

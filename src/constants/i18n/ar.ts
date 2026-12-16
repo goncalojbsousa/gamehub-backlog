@@ -3035,6 +3035,8 @@ const ar: Catalogue = {
         "انقر، اسحب",
     "play.control.drag":
         "اسحب وأفلت",
+    "play.install":
+        "ثبّت Game9K (يعمل دون اتصال أيضًا)",
 };
 
 export default ar;

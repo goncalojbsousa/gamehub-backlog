@@ -3035,6 +3035,8 @@ const en: Catalogue = {
         "Tap, swipe",
     "play.control.drag":
         "Drag and drop",
+    "play.install":
+        "Install Game9K (plays offline too)",
 };
 
 export default en;

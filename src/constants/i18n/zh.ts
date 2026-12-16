@@ -3035,6 +3035,8 @@ const zh: Catalogue = {
         "点击、滑动",
     "play.control.drag":
         "拖放",
+    "play.install":
+        "安装 Game9K（离线也能玩）",
 };
 
 export default zh;
