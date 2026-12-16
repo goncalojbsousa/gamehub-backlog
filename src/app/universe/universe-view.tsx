@@ -131,7 +131,7 @@ export function UniverseView() {
                                                 <div className="mt-1"><Stats p={current} /></div>
                                             </div>
                                         </div>
-                                        <div className="mt-3 flex gap-2">
+                                        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                                             <Link href={`/universe/${current.id}`} className={`${primary} flex-1`}>{t('universe.visit')}</Link>
                                             <HeartButton key={current.id} planet={current} heartsLeft={data.heartsLeft} onGiven={given(current.id)} />
                                         </div>

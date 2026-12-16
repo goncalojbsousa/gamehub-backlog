@@ -3139,8 +3139,6 @@ const zh: Catalogue = {
         "这个小组常玩的游戏",
     "universe.gamesNone":
         "这个小组最近没有共同玩的游戏。",
-    "universe.theme":
-        "星球",
     "universe.report":
         "举报这个星球",
     "universe.reportAsk":

@@ -54,7 +54,7 @@ export function HeartButton({
 
     return (
         <span className={`${width} flex flex-col`}>
-            <button type="button" onClick={give} disabled={busy} className={`${wide ? primary : secondary} w-full gap-2`}>
+            <button type="button" onClick={give} disabled={busy} className={`${wide ? primary : secondary} w-full gap-2 whitespace-nowrap px-3`}>
                 <FaRegHeart aria-hidden /> {t('universe.heartLeft', { n: heartsLeft })}
             </button>
             {error ? <span role="alert" className="mt-1 text-center text-xs text-rose-600">{error}</span> : null}

@@ -124,3 +124,10 @@ Hành tinh tuần được chọn "lười": lần đầu có người mở bả
 3. Xem báo cáo hành tinh (`PlanetReport`) trong trang admin: chưa có tab; cần một tab nhỏ hoặc truy vấn tay.
 4. Thêm `/universe` vào `PAGES` của `tests/mobile/helpers.mjs` nếu PM muốn test điện thoại chạy cả trang này (file dùng chung, S2 không sửa).
 5. Áp migration `20261221090000_universe_hearts` lên Supabase ở đợt cuối.
+
+## 10. Kiểm tra đã chạy (16/12/2026)
+
+- `npm run test:db`: 25 file pass, gồm `tools/db-test/s2_universe_hearts.test.sql` (3 tim/tuần, 1 tim/hành tinh/người/tuần, không tự thả cho nhóm mình, chỉ hành tinh trên bản đồ, không nhóm gia đình, Hành tinh tuần top 3 + bằng tim thì ai đạt trước đứng trước, 1 lần mỗi quý, hành tinh tắt hiện không được chọn, báo cáo 1 lần, xoá nhóm thì xoá theo, RLS bật không policy).
+- `npm run test:player`: 197 pass, gồm `tests/player/s2-universe.test.ts` (tuần giờ VN, chiếu toạ độ, làm tròn số người, mã lỗi, không trả biệt danh/email, không ghi cột hành tinh, không three.js trên bản đồ, đủ khoá dịch 12 ngôn ngữ).
+- `npm run perf:budget`: `/universe` 185,5 kB, `/universe/[groupId]` 185,9 kB (ngân sách 210 kB).
+- `npm run test:mobile`: 60 pass. Hai trang mới chưa nằm trong `PAGES` (file chung); đã tự kiểm bằng Playwright với dữ liệu giả: điện thoại 390×844 và desktop 1280×900, có `<h1>`, không kéo ngang, không vùng bấm dưới 24 px, không lỗi JavaScript.

@@ -3139,8 +3139,6 @@ const es: Catalogue = {
         "Juegos que este grupo juega",
     "universe.gamesNone":
         "Este grupo no tiene juegos en común últimamente.",
-    "universe.theme":
-        "Planeta",
     "universe.report":
         "Denunciar este planeta",
     "universe.reportAsk":

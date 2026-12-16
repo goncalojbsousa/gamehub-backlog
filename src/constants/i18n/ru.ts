@@ -3139,8 +3139,6 @@ const ru: Catalogue = {
         "Во что играет эта группа",
     "universe.gamesNone":
         "У этой группы пока нет общих игр.",
-    "universe.theme":
-        "Планета",
     "universe.report":
         "Пожаловаться на планету",
     "universe.reportAsk":

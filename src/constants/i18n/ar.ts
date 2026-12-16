@@ -3139,8 +3139,6 @@ const ar: Catalogue = {
         "ألعاب تلعبها هذه المجموعة",
     "universe.gamesNone":
         "لا توجد ألعاب مشتركة لهذه المجموعة مؤخرًا.",
-    "universe.theme":
-        "الكوكب",
     "universe.report":
         "الإبلاغ عن هذا الكوكب",
     "universe.reportAsk":

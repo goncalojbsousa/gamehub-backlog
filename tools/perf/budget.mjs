@@ -31,8 +31,8 @@ const BUDGETS = {
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 240,
     // S2 · 9K map: plain SVG, no three.js; the visit page loads the 3D scene only on "Xem 3D".
-    '/universe/page': 240,
-    '/universe/[groupId]/page': 240,
+    '/universe/page': 210,
+    '/universe/[groupId]/page': 210,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

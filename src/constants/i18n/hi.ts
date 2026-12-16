@@ -3139,8 +3139,6 @@ const hi: Catalogue = {
         "यह समूह क्या खेलता है",
     "universe.gamesNone":
         "इस समूह के हाल में कोई साझा गेम नहीं हैं।",
-    "universe.theme":
-        "ग्रह",
     "universe.report":
         "इस ग्रह की रिपोर्ट करें",
     "universe.reportAsk":

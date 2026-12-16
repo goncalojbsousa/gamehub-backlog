@@ -3139,8 +3139,6 @@ const ko: Catalogue = {
         "이 그룹이 자주 하는 게임",
     "universe.gamesNone":
         "최근 이 그룹이 함께 한 게임이 없어요.",
-    "universe.theme":
-        "행성",
     "universe.report":
         "이 행성 신고하기",
     "universe.reportAsk":

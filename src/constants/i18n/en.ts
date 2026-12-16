@@ -3139,8 +3139,6 @@ const en: Catalogue = {
         "Games this group plays",
     "universe.gamesNone":
         "This group has no shared games lately.",
-    "universe.theme":
-        "Planet",
     "universe.report":
         "Report this planet",
     "universe.reportAsk":

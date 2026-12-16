@@ -13,7 +13,6 @@ import { FaFlag, FaHeart } from 'react-icons/fa';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
-import { planetName } from '@/src/lib/planet/themes';
 import { REPORT_REASONS, planetTheme, type PlanetVisit, type ReportReason } from '@/src/lib/universe/rules';
 import { HeartButton } from '@/src/components/universe/heart-button';
 import { Coords, UniverseNotice, api, card, secondary, useUniverseError } from '@/src/components/universe/shared';
@@ -67,7 +66,7 @@ function Report({ id, done }: { id: string; done: boolean }) {
 }
 
 export function VisitView({ id }: { id: string }) {
-    const { t, locale } = useLanguage();
+    const { t } = useLanguage();
     const { status } = useSession();
     const errorText = useUniverseError();
     const [visit, setVisit] = useState<PlanetVisit | null>(null);
@@ -127,9 +126,6 @@ export function VisitView({ id }: { id: string }) {
             <div className="mt-4">
                 <PlanetStage theme={theme} groupName={p.name} />
             </div>
-            <p className="mt-2 text-sm text-color_text_sec">
-                {t('universe.theme')}: <span className="font-semibold text-color_text">{planetName(theme, locale)}</span>
-            </p>
 
             <div className="mt-4">
                 <HeartButton planet={p} heartsLeft={visit.heartsLeft} onGiven={given} wide />

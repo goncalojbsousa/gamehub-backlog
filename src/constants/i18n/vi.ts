@@ -3141,8 +3141,6 @@ const vi = {
         "Game nhóm này hay chơi",
     "universe.gamesNone":
         "Nhóm này chưa có game chung nào gần đây.",
-    "universe.theme":
-        "Hành tinh",
     "universe.report":
         "Báo cáo hành tinh này",
     "universe.reportAsk":

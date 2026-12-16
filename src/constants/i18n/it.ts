@@ -3139,8 +3139,6 @@ const it: Catalogue = {
         "Giochi di questo gruppo",
     "universe.gamesNone":
         "Questo gruppo non ha giochi in comune di recente.",
-    "universe.theme":
-        "Pianeta",
     "universe.report":
         "Segnala questo pianeta",
     "universe.reportAsk":

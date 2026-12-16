@@ -47,7 +47,7 @@ export function UniverseMap({ planets, selected, onSelect }: { planets: PublicPl
                             {on || p.mine ? <circle r={r + 2.2} fill="none" stroke={on ? '#facc15' : '#fde68a'} strokeWidth={on ? 1.1 : 0.6} /> : null}
                             <circle r={r} fill={colour} fillOpacity={opacity} stroke="#fff" strokeOpacity={0.5} strokeWidth={0.3} />
                             {labelAll || on || p.mine ? (
-                                <text y={r + 5.2} fontSize={3.6} fill="#fff" fillOpacity={on ? 1 : 0.8} textAnchor="middle" fontWeight={on || p.mine ? 700 : 400}>
+                                <text y={r + 5.6} className="text-[5px] sm:text-[4px] lg:text-[3.6px]" fill="#fff" fillOpacity={on ? 1 : 0.8} textAnchor="middle" fontWeight={on || p.mine ? 700 : 400}>
                                     {p.name.length > 18 ? `${p.name.slice(0, 17)}…` : p.name}
                                     {p.mine ? ` (${t('universe.you')})` : ''}
                                 </text>

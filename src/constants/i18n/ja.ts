@@ -3139,8 +3139,6 @@ const ja: Catalogue = {
         "このグループがよく遊ぶゲーム",
     "universe.gamesNone":
         "最近このグループに共通のゲームはありません。",
-    "universe.theme":
-        "惑星",
     "universe.report":
         "この惑星を報告",
     "universe.reportAsk":
