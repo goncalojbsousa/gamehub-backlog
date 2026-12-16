@@ -320,7 +320,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                                             className="flex items-center gap-2 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text hover:bg-color_hover"
                                                         >
                                                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                            <img src={cardImageUrl(s.image, 80)} alt="" width={32} height={32} className="h-8 w-8 rounded" />
+                                                            <img src={cardImageUrl(s.image, 80)} alt="" width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 rounded" />
                                                             <span className="max-w-[10rem] truncate">{s.title}</span>
                                                         </Link>
                                                     </li>
