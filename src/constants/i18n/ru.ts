@@ -1,0 +1,2856 @@
+import type { Catalogue } from './vi';
+
+const ru: Catalogue = {
+    "nav.home":
+        "Главная",
+    "nav.search":
+        "Поиск",
+    "nav.openSearch":
+        "Открыть поиск",
+    "nav.closeSearch":
+        "Закрыть поиск",
+    "nav.menu":
+        "Меню",
+    "nav.searchPlaceholder":
+        "Поиск игр...",
+    "nav.signIn":
+        "Войти",
+    "nav.language":
+        "Язык",
+    "nav.languageChange":
+        "Сменить язык",
+    "theme.enableLight":
+        "Включить светлую тему",
+    "theme.enableDark":
+        "Включить тёмную тему",
+    "footer.navigation":
+        "Навигация",
+    "footer.legal":
+        "Правовая информация",
+    "footer.about":
+        "О проекте",
+    "footer.terms":
+        "Условия обслуживания",
+    "footer.privacy":
+        "Политика конфиденциальности",
+    "footer.aboutGame9K":
+        "О Game9K",
+    "footer.roadmap":
+        "План развития",
+    "footer.rights":
+        "Все права защищены.",
+    "footer.poweredBy":
+        "Данные об играх предоставлены",
+    "home.title":
+        "Game9K",
+    "home.trending":
+        "В тренде сейчас",
+    "home.bestOf2024":
+        "Лучшее за 2026",
+    "home.recentlyReleased":
+        "Недавно вышли",
+    "home.comingSoon":
+        "Скоро",
+    "game.openLater":
+        "Страница этой игры сейчас не открывается. А пока попробуйте одну из игр ниже.",
+    "games.none":
+        "Игры не найдены",
+    "intro.subtitle":
+        "**Список дел из игр, «в которые стоит сыграть»**: те, что у вас уже есть или которые вы планируете, но ещё не успели начать или пройти. Помогает **вести личную библиотеку** и решать, какую игру пройти первой, а какую — потом, чтобы не растеряться и ничего не упустить. Обычно нужен **до или во время** игры (следите за прогрессом: Не начато, Прохожу, Пройдено, На паузе).",
+    "intro.joinGamers":
+        "Присоединяйтесь к сообществу игроков",
+    "intro.openBacklog":
+        "Открыть мой список дел",
+    "intro.f1Title":
+        "Список игр, «в которые стоит сыграть»",
+    "intro.f1Text":
+        "Легко организуйте постоянно растущую коллекцию игр",
+    "intro.f2Title":
+        "Отслеживайте прогресс",
+    "intro.f2Text":
+        "Следите за своим игровым путём и статусом прохождения",
+    "intro.f3Title":
+        "Открывайте игры",
+    "intro.f3Text":
+        "Найдите следующую любимую игру в нашей обширной базе",
+    "intro.f4Title":
+        "XP и семья",
+    "intro.f4Text":
+        "Зарабатывайте XP, повышайте уровень и играйте вместе с семьёй",
+    "intro.f5Title":
+        "Общайтесь с игроками",
+    "intro.f5Text":
+        "Делитесь игровым опытом с сообществом",
+    "intro.f6Title":
+        "Обзоры игр",
+    "intro.f6Text":
+        "Читайте и пишите обзоры, помогая другим игрокам с выбором",
+    "intro.gamesInDatabase":
+        "Аркадные игры",
+    "intro.priceMonitoring":
+        "Играйте в любое время",
+    "intro.free":
+        "Бесплатно",
+    "intro.forever":
+        "Навсегда",
+    "signIn.title":
+        "Добро пожаловать в Game9K",
+    "signIn.join":
+        "Присоединяйтесь к нашему игровому сообществу",
+    "signIn.google":
+        "Войти через Google",
+    "signIn.discord":
+        "Войти через Discord",
+    "signIn.backHome":
+        "Вернуться на главную",
+    "signIn.discordUnavailable":
+        "Discord ещё не настроен в Game9K. Войдите через Google.",
+    "signIn.failed":
+        "Не удалось войти. Попробуйте ещё раз.",
+    "signIn.moreSoon":
+        "Другие способы входа скоро появятся!",
+    "signIn.featureProgress":
+        "Отслеживайте игровой прогресс",
+    "signIn.featureDiscover":
+        "Открывайте новые игры",
+    "signIn.featureShare":
+        "Делитесь своим игровым путём",
+    "status.played":
+        "Пройдено",
+    "status.playing":
+        "Прохожу",
+    "status.dropped":
+        "На паузе",
+    "status.planToPlay":
+        "Не начато",
+    "status.set":
+        "Отметить как",
+    "status.remove":
+        "Нажмите, чтобы снять статус",
+    "search.title":
+        "Поиск игр",
+    "search.placeholder":
+        "Искать игры, жанры или темы...",
+    "search.button":
+        "Найти",
+    "search.resultsFor":
+        "{count} результатов по запросу «{term}»",
+    "search.searchingFor":
+        "Всё ещё ищем результаты по запросу «{term}»",
+    "search.filtersActive":
+        "Активных фильтров: {count}",
+    "search.filters":
+        "Фильтры",
+    "search.openFilters":
+        "Открыть фильтры",
+    "search.applyFilters":
+        "Применить фильтры",
+    "search.noResultsLine":
+        "Поиск завершён — игр по запросу «{term}» нет",
+    "search.noGamesTitle":
+        "Пока без результатов",
+    "search.noGamesText":
+        "Ни одна игра не подходит под «{term}». Попробуйте другое слово или снимите фильтры.",
+    "search.clear":
+        "Очистить поиск",
+    "search.startTitle":
+        "Начните поиск",
+    "search.startText":
+        "Введите название игры, жанр или тему, чтобы найти что-то классное.",
+    "filters.genres":
+        "Жанры",
+    "filters.themes":
+        "Темы",
+    "filters.platforms":
+        "Платформы",
+    "filters.perspectives":
+        "Камера",
+    "filters.gameModes":
+        "Режимы игры",
+    "profile.memberSince":
+        "Участник с {date}",
+    "profile.allStatuses":
+        "Все",
+    "profile.games":
+        "Игры",
+    "profile.reviews":
+        "Отзывы",
+    "profile.searchPlaceholder":
+        "Поиск игр...",
+    "profile.noGamesYetTitle":
+        "Игр пока нет",
+    "profile.noGamesYetText":
+        "Этот пользователь ещё не добавил ни одной игры в свою коллекцию.",
+    "profile.noGamesFoundTitle":
+        "Игры не найдены",
+    "profile.noGamesFoundSearch":
+        "Не найдено игр по запросу «{term}» в разделе {category}.",
+    "profile.noGamesInCategory":
+        "В разделе {category} пока нет игр.",
+    "profile.loadingGames":
+        "Загрузка игр...",
+    "profile.previous":
+        "Назад",
+    "profile.next":
+        "Вперёд",
+    "profile.pageOf":
+        "Страница {page} из {total}",
+    "profile.suspended":
+        "Аккаунт заблокирован",
+    "profile.suspendedText":
+        "Этот пользователь забанен и не может заходить на сайт.",
+    "profile.unknown":
+        "Неизвестно",
+    "settings.title":
+        "Настройки профиля",
+    "settings.displayName":
+        "Отображаемое имя",
+    "settings.displayNamePlaceholder":
+        "Введите отображаемое имя",
+    "settings.displayNameHelp":
+        "Так ваше имя увидят другие пользователи",
+    "settings.username":
+        "Имя пользователя",
+    "settings.usernamePlaceholder":
+        "Введите имя пользователя",
+    "settings.usernameAvailable":
+        "Имя пользователя свободно",
+    "settings.usernameTaken":
+        "Имя пользователя уже занято",
+    "settings.usernameHelp":
+        "От 3 до 255 символов. Допускаются только буквы, цифры, подчёркивания (_) и дефисы (-). Без пробелов.",
+    "settings.bio":
+        "О себе",
+    "settings.bioPlaceholder":
+        "Расскажите о себе...",
+    "settings.bioCounter":
+        "{count}/500 символов",
+    "settings.publicProfile":
+        "Сделать профиль публичным",
+    "settings.publicProfileHelp":
+        "Когда включено, другие пользователи видят ваш профиль и коллекцию игр",
+    "settings.publicReviews":
+        "Сделать все мои отзывы публичными",
+    "settings.publicReviewsHelp":
+        "Если включено, другие пользователи могут читать ваши отзывы на страницах игр. Если выключено, их видят только вы и администраторы — независимо от настройки профиля выше.",
+    "settings.save":
+        "Сохранить изменения",
+    "settings.saving":
+        "Сохранение...",
+    "settings.loading":
+        "Загрузка...",
+    "settings.updated":
+        "Профиль успешно обновлён!",
+    "settings.updateFailed":
+        "Не удалось обновить профиль",
+    "settings.updateError":
+        "При обновлении профиля произошла ошибка",
+    "settings.invalidUsername":
+        "Неверный формат имени пользователя",
+    "settings.invalidResponse":
+        "Ошибка сервера: неверный формат ответа",
+    "error.title":
+        "Что-то пошло не так!",
+    "error.text":
+        "Произошла непредвиденная ошибка: {name}",
+    "error.retry":
+        "Повторить",
+    "error.or":
+        "или",
+    "error.home":
+        "Вернуться на главную",
+    "notFound.title":
+        "404 — Страница не найдена",
+    "notFound.text":
+        "Извините, мы не смогли найти страницу, которую вы ищете.",
+    "roadmap.title":
+        "План развития Game9K",
+    "roadmap.subtitle":
+        "Следите за развитием Game9K по нашим хронологическим обновлениям. От первого релиза до будущих функций.",
+    "roadmap.statusCompleted":
+        "Готово",
+    "roadmap.statusInProgress":
+        "В работе",
+    "roadmap.statusPlanned":
+        "Запланировано",
+    "roadmap.categoryMajor":
+        "Крупное",
+    "roadmap.categoryMinor":
+        "Небольшое",
+    "roadmap.categoryPatch":
+        "Патч",
+    "roadmap.newFeatures":
+        "Новые функции",
+    "roadmap.improvements":
+        "Улучшения",
+    "roadmap.fixes":
+        "Исправления",
+    "roadmap.contribute":
+        "Хотите помочь в разработке Game9K?",
+    "roadmap.item.3.0.0.title":
+        "Будущие возможности",
+    "roadmap.item.3.0.0.description":
+        "Запланированные возможности следующей крупной версии.",
+    "roadmap.item.3.0.0.features.1":
+        "Социальные функции и система друзей",
+    "roadmap.item.3.0.0.features.2":
+        "Экспорт списка игр, «в которые стоит сыграть»",
+    "roadmap.item.3.0.0.features.3":
+        "Система собственных достижений",
+    "roadmap.item.3.0.0.features.4":
+        "Интеграция с другими игровыми платформами",
+    "roadmap.item.3.0.0.features.5":
+        "Расширенная аналитика и статистика",
+    "roadmap.item.3.0.0.features.6":
+        "Система собственных тегов",
+    "roadmap.item.3.0.0.features.7":
+        "Рекомендации игр по вашим предпочтениям",
+    "roadmap.item.3.0.0.features.8":
+        "Система XP/HP и ежедневных серий (геймификация)",
+    "roadmap.item.3.0.0.features.9":
+        "Семейный уголок: родительский просмотр рядом с прогрессом игрока",
+    "roadmap.item.3.0.0.improvements.1":
+        "Более персональная панель пользователя",
+    "roadmap.item.3.0.0.improvements.2":
+        "Улучшенная работа на телефоне",
+    "roadmap.item.3.0.0.improvements.3":
+        "Расширенные фильтры и поиск",
+    "roadmap.item.2.0.0.title":
+        "Полное обновление платформы",
+    "roadmap.item.2.0.0.description":
+        "Масштабный редизайн и расширение функций, включая управление пользователями и систему отзывов.",
+    "roadmap.item.2.0.0.features.1":
+        "Полный редизайн с современным интерфейсом",
+    "roadmap.item.2.0.0.features.2":
+        "Продвинутая система отзывов с текстом и оценкой от 1 до 5 звёзд",
+    "roadmap.item.2.0.0.features.3":
+        "Полная панель администратора",
+    "roadmap.item.2.0.0.features.4":
+        "Система жалоб на отзывы и профили",
+    "roadmap.item.2.0.0.features.5":
+        "Новые способы входа: Discord и Steam",
+    "roadmap.item.2.0.0.features.6":
+        "Профиль с биографией и настройками приватности",
+    "roadmap.item.2.0.0.features.7":
+        "Открытый или закрытый профиль",
+    "roadmap.item.2.0.0.features.8":
+        "История отзывов в профиле",
+    "roadmap.item.2.0.0.features.9":
+        "Система обращений для рассмотрения жалоб",
+    "roadmap.item.2.0.0.features.10":
+        "Система блокировки и приостановки пользователей",
+    "roadmap.item.2.0.0.features.11":
+        "Обновлённые условия использования и политика конфиденциальности",
+    "roadmap.item.2.0.0.features.12":
+        "Страница плана развития платформы",
+    "roadmap.item.2.0.0.improvements.1":
+        "Упрощённая система списка дел: всего 4 статуса",
+    "roadmap.item.2.0.0.improvements.2":
+        "Более быстрый выбор статуса игры",
+    "roadmap.item.2.0.0.improvements.3":
+        "Смена статуса прямо с карточки игры, без перехода на страницу",
+    "roadmap.item.2.0.0.improvements.4":
+        "Обновлённый профиль с расширенным редактированием",
+    "roadmap.item.2.0.0.improvements.5":
+        "Главная страница удобнее для новых пользователей",
+    "roadmap.item.2.0.0.improvements.6":
+        "Улучшенные навигация и опыт использования",
+    "roadmap.item.2.0.0.improvements.7":
+        "Лучшая адаптация под мобильные",
+    "roadmap.item.2.0.0.improvements.8":
+        "Оптимизированные производительность и загрузка",
+    "roadmap.item.2.0.0.fixes.1":
+        "Исправлены различные несоответствия интерфейса",
+    "roadmap.item.2.0.0.fixes.2":
+        "Исправлены граничные случаи входа",
+    "roadmap.item.2.0.0.fixes.3":
+        "Улучшены обработка ошибок и сообщения",
+    "roadmap.item.2.0.0.fixes.4":
+        "Оптимизация базы данных",
+    "roadmap.item.1.0.0.title":
+        "Выпуск сравнения цен в реальном времени",
+    "roadmap.item.1.0.0.description":
+        "Официальный выпуск со сравнением цен в реальном времени и заметными улучшениями.",
+    "roadmap.item.1.0.0.features.1":
+        "Сравнение цен в реальном времени",
+    "roadmap.item.1.0.0.features.2":
+        "Уведомления об успехе и ошибках",
+    "roadmap.item.1.0.0.features.3":
+        "Стандартное изображение пользователя",
+    "roadmap.item.1.0.0.features.4":
+        "Загрузка данных пользователя на сервере",
+    "roadmap.item.1.0.0.improvements.1":
+        "Более понятное окно смены статуса игры",
+    "roadmap.item.1.0.0.improvements.2":
+        "Улучшения профиля и меню пользователя",
+    "roadmap.item.1.0.0.improvements.3":
+        "Оптимизация за счёт серверной загрузки",
+    "roadmap.item.1.0.0.fixes.1":
+        "Удалены ненужные файлы",
+    "roadmap.item.1.0.0.fixes.2":
+        "Исправления интерфейса и адаптивности",
+    "roadmap.item.beta-6.title":
+        "Правовая информация и политики",
+    "roadmap.item.beta-6.description":
+        "Добавлены правовые страницы и политики конфиденциальности.",
+    "roadmap.item.beta-6.features.1":
+        "Условия использования",
+    "roadmap.item.beta-6.features.2":
+        "Политика конфиденциальности",
+    "roadmap.item.beta-6.features.3":
+        "Информация о разработчике в подвале",
+    "roadmap.item.beta-6.improvements.1":
+        "Более понятная структура правовых страниц",
+    "roadmap.item.beta-6.improvements.2":
+        "Полная информация в подвале",
+    "roadmap.item.beta-5.title":
+        "Система управления играми",
+    "roadmap.item.beta-5.description":
+        "Полностью реализовано управление статусами игр.",
+    "roadmap.item.beta-5.features.1":
+        "API для получения статуса игры по пользователю",
+    "roadmap.item.beta-5.features.2":
+        "Данные IGDB в списках игр",
+    "roadmap.item.beta-5.features.3":
+        "Переиспользуемая карточка игры",
+    "roadmap.item.beta-5.features.4":
+        "Постраничная навигация в списках",
+    "roadmap.item.beta-5.improvements.1":
+        "Оптимизирован лимит запросов (60 в минуту)",
+    "roadmap.item.beta-5.improvements.2":
+        "Лучшая структура компонентов",
+    "roadmap.item.beta-5.fixes.1":
+        "Исправления развёртывания и настройки изображений",
+    "roadmap.item.beta-5.fixes.2":
+        "Оптимизация запросов к базе данных",
+    "roadmap.item.beta-4.title":
+        "Система профилей",
+    "roadmap.item.beta-4.description":
+        "Полностью реализована система профилей пользователей.",
+    "roadmap.item.beta-4.features.1":
+        "Страницы профилей",
+    "roadmap.item.beta-4.features.2":
+        "Система уникальных имён пользователей",
+    "roadmap.item.beta-4.features.3":
+        "Персональная главная страница",
+    "roadmap.item.beta-4.features.4":
+        "Страница настроек",
+    "roadmap.item.beta-4.improvements.1":
+        "Улучшенный интерфейс входа",
+    "roadmap.item.beta-4.improvements.2":
+        "Более удобная навигация",
+    "roadmap.item.beta-4.fixes.1":
+        "Исправления сборки страницы настроек",
+    "roadmap.item.beta-4.fixes.2":
+        "Проверка входа на всех маршрутах",
+    "roadmap.item.beta-3.title":
+        "Переход на Prisma",
+    "roadmap.item.beta-3.description":
+        "Полный перенос базы данных на Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "Полная интеграция Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "Оптимизированная схема базы данных",
+    "roadmap.item.beta-3.features.3":
+        "Адаптеры NextAuth.js с Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "Лучшее управление соединениями с базой",
+    "roadmap.item.beta-3.improvements.2":
+        "Оптимизированные запросы",
+    "roadmap.item.beta-3.fixes.1":
+        "Исправления развёртывания Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "Проверка входа в API",
+    "roadmap.item.beta-2.title":
+        "Улучшения производительности и интерфейса",
+    "roadmap.item.beta-2.description":
+        "Оптимизация производительности и доработка интерфейса.",
+    "roadmap.item.beta-2.improvements.1":
+        "Теги img заменены на Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "Улучшен компонент пустых результатов",
+    "roadmap.item.beta-2.improvements.3":
+        "Оптимизировано подключение к базе данных",
+    "roadmap.item.beta-2.fixes.1":
+        "Исправления развёртывания и прокси IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "Автозаполнение статуса в окне",
+    "roadmap.item.beta-1.title":
+        "Первая бета-версия",
+    "roadmap.item.beta-1.description":
+        "Первая бета-версия Game9K с базовым входом и навигацией.",
+    "roadmap.item.beta-1.features.1":
+        "Базовый вход через Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "Адаптивная панель навигации",
+    "roadmap.item.beta-1.features.3":
+        "Поиск игр через IGDB API",
+    "roadmap.item.beta-1.features.4":
+        "Страница сведений об игре",
+    "roadmap.item.beta-1.features.5":
+        "Система обновления статуса игры",
+    "about.title":
+        "О Game9K",
+    "about.subtitle":
+        "Портал мгновенных игр для всех: открыл и играешь, видишь свой рост, зовёшь друзей.",
+    "about.missionTitle":
+        "Наша миссия",
+    "about.missionP1":
+        "Game9K отбирает лучшие веб-игры, чтобы вы играли сразу на телефоне или компьютере — без установки и без аккаунта.",
+    "about.missionP2":
+        "Каждый раунд на счету: рекорды, серия и навыки растут во всех играх, а чтобы позвать друзей, хватит одной ссылки.",
+    "about.communityTitle":
+        "Создано сообществом",
+    "about.communityP1":
+        "Но Game9K — это больше, чем личный трекер; это платформа, движимая сообществом, созданная игроками для игроков.",
+    "about.communityP2":
+        "Ищете ли вы новые игры, хотите упорядочить текущую коллекцию или поделиться списками с друзьями — Game9K вам поможет. Наша цель — объединять игроков и создавать пространство, где можно делиться опытом и находить новый.",
+    "about.offerTitle":
+        "Что мы предлагаем",
+    "about.offer1Title":
+        "Управление играми",
+    "about.offer1Text":
+        "Организуйте коллекцию с помощью настраиваемых статусов, отслеживания прогресса и собственных категорий.",
+    "about.offer2Title":
+        "Открытия",
+    "about.offer2Text":
+        "Исследуйте тысячи игр с расширенными фильтрами, популярными новинками и персональными рекомендациями.",
+    "about.offer3Title":
+        "Сообщество",
+    "about.offer3Text":
+        "Общайтесь с другими игроками, делитесь своим путём и находите новые игры благодаря функциям сообщества.",
+    "about.offer4Title":
+        "Кроссплатформенность",
+    "about.offer4Text":
+        "Открывайте свою библиотеку откуда угодно — наш адаптивный дизайн работает на всех устройствах.",
+    "about.futureTitle":
+        "Взгляд вперёд",
+    "about.futureP1":
+        "Дальше Game9K откроется для вьетнамских студий: публикация игр, реальная статистика и большая часть дохода.",
+    "about.futureP2":
+        "Весь план — на странице «Дорожная карта». Приятной игры!",
+    "about.contactTitle":
+        "Связаться с нами",
+    "about.contactText":
+        "Есть предложения, отзывы или просто хотите поздороваться? Мы будем рады услышать вас!",
+    "about.contactButton":
+        "Написать нам",
+    "nav.profile":
+        "Профиль",
+    "nav.settings":
+        "Настройки",
+    "nav.adminPanel":
+        "Панель администратора",
+    "nav.logout":
+        "Выйти",
+    "settings.steamAccount":
+        "Аккаунт Steam",
+    "settings.steamLinked":
+        "Steam успешно привязан.",
+    "settings.steamNotLinkedText":
+        "Привяжите аккаунт Steam, чтобы входить через Steam и пользоваться связанными функциями.",
+    "settings.steamLink":
+        "Привязать Steam",
+    "settings.steamUnlink":
+        "Отвязать Steam",
+    "settings.steamUnlinked":
+        "Steam успешно отвязан.",
+    "settings.steamLinkFailed":
+        "Не удалось привязать аккаунт Steam.",
+    "settings.steamLinkError":
+        "Неожиданная ошибка при привязке Steam.",
+    "settings.steamUnlinkFailed":
+        "Не удалось отвязать Steam.",
+    "settings.steamUnlinkError":
+        "Неожиданная ошибка при отвязке Steam.",
+    "settings.steamAlreadyLinked":
+        "Этот аккаунт Steam уже привязан к другому аккаунту.",
+    "gameinfo.ratings":
+        "Оценки",
+    "gameinfo.igdbCommunity":
+        "Сообщество IGDB",
+    "gameinfo.igdbCritics":
+        "Критики IGDB",
+    "gameinfo.igdbRating":
+        "Рейтинг IGDB",
+    "gameinfo.userReviews":
+        "Отзывы игроков",
+    "gameinfo.gameDetails":
+        "Подробности игры",
+    "gameinfo.genres":
+        "Жанры",
+    "gameinfo.themes":
+        "Темы",
+    "gameinfo.perspective":
+        "Камера",
+    "gameinfo.gameModes":
+        "Режимы игры",
+    "gameinfo.releaseDate":
+        "Дата выхода",
+    "gameinfo.platforms":
+        "Платформы",
+    "gameinfo.languageSupport":
+        "Поддержка языков",
+    "gameinfo.filterLanguages":
+        "Фильтр языков...",
+    "gameinfo.noLanguages":
+        "Языки не найдены.",
+    "gameinfo.involvedCompanies":
+        "Компании-участники",
+    "gameinfo.developer":
+        "Разработчик",
+    "gameinfo.porting":
+        "Портирование",
+    "gameinfo.publisher":
+        "Издатель",
+    "gameinfo.supporting":
+        "Поддержка",
+    "gameinfo.shareThisGame":
+        "Поделиться игрой",
+    "gamepage.summary":
+        "Описание",
+    "gamepage.story":
+        "Сюжет",
+    "gamepage.bestDeals":
+        "Лучшие предложения",
+    "gamepage.viewAllDeals":
+        "Показать все предложения ({count})",
+    "gamepage.expandedGames":
+        "Расширенные игры",
+    "gamepage.expansions":
+        "Дополнения",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "Наборы",
+    "gamepage.remakes":
+        "Ремейки",
+    "gamepage.remasters":
+        "Ремастеры",
+    "gamepage.parentGame":
+        "Исходная игра",
+    "gamepage.standaloneExpansions":
+        "Отдельные дополнения",
+    "gamepage.forks":
+        "Ответвления",
+    "gamepage.similarGames":
+        "Похожие игры",
+    "reviews.title":
+        "Отзывы",
+    "reviews.count":
+        "Отзывов об этой игре: {count}",
+    "reviews.write":
+        "Написать отзыв",
+    "reviews.loginToWrite":
+        "Войдите, чтобы написать отзыв",
+    "reviews.emptyTitle":
+        "Станьте первым, кто оставит отзыв!",
+    "reviews.emptyText":
+        "Поделитесь мнением и помогите другим игрокам открыть эту игру.",
+    "reviews.loadingTitle":
+        "Загрузка отзывов",
+    "reviews.loadingText":
+        "Получаем последние отзывы...",
+    "reviews.errorTitle":
+        "Не удалось загрузить отзывы",
+    "reviews.tryAgain":
+        "Повторить",
+    "reviews.noneTitle":
+        "Отзывов пока нет",
+    "reviews.noneText":
+        "{username} ещё не написал ни одного отзыва.",
+    "reviews.updating":
+        "Обновление...",
+    "reviews.sortDate":
+        "Дата",
+    "reviews.sortRating":
+        "Оценка",
+    "reviews.pageOf":
+        "Страница {page} из {total}",
+    "reviews.previous":
+        "Назад",
+    "reviews.next":
+        "Вперёд",
+    "reviews.edited":
+        "изменён",
+    "reviews.noText":
+        "Текст отзыва не указан",
+    "review.edit":
+        "Изменить",
+    "review.delete":
+        "Удалить",
+    "review.deleteAsAdmin":
+        "Удалить как админ",
+    "review.report":
+        "Пожаловаться",
+    "review.ban":
+        "Забанить",
+    "review.deleteTitle":
+        "Удалить отзыв",
+    "review.cannotUndo":
+        "Это действие нельзя отменить",
+    "review.deleteConfirm":
+        "Вы уверены, что хотите удалить этот отзыв? Действие необратимо.",
+    "review.deleteConfirmAdmin":
+        "Вы уверены, что хотите удалить этот отзыв как администратор? Действие необратимо.",
+    "review.showLess":
+        "Свернуть",
+    "review.showMore":
+        "Показать полностью",
+    "review.reportTitle":
+        "Жалоба на отзыв",
+    "review.reportSubtitle":
+        "Расскажите, почему этот отзыв неуместен или оскорбителен.",
+    "review.reportReason":
+        "Причина",
+    "review.reportPlaceholder":
+        "Опишите проблему (например, домогательства, разжигание ненависти, спам...)",
+    "review.reportSubmitted":
+        "Жалоба отправлена. Спасибо, что помогаете сохранять сообщество безопасным.",
+    "review.reportSubmit":
+        "Отправить жалобу",
+    "review.reporting":
+        "Отправка...",
+    "review.banTitle":
+        "Заблокировать пользователя",
+    "review.banPermanent":
+        "Это действие необратимо",
+    "review.banConfirm":
+        "Вы уверены, что хотите забанить пользователя {name}? Он потеряет доступ ко всем функциям сайта.",
+    "review.banReasonLabel":
+        "Причина блокировки:",
+    "review.banReasonPlaceholder":
+        "Укажите причину блокировки...",
+    "review.banning":
+        "Блокировка...",
+    "review.banAction":
+        "Заблокировать пользователя",
+    "review.banFailed":
+        "Не удалось заблокировать пользователя",
+    "review.counter":
+        "{count}/500 символов",
+    "reviewform.editTitle":
+        "Изменить отзыв",
+    "reviewform.writeTitle":
+        "Написать отзыв",
+    "reviewform.editSubtitle":
+        "Обновите своё мнение об этой игре",
+    "reviewform.writeSubtitle":
+        "Поделитесь мнением об этой игре",
+    "reviewform.ratingLabel":
+        "Оценка *",
+    "reviewform.opinionLabel":
+        "Мнение (необязательно)",
+    "reviewform.opinionPlaceholder":
+        "Поделитесь мнением об этой игре... (максимум 2000 символов)",
+    "reviewform.opinionHelp":
+        "Опишите, что понравилось или не понравилось: геймплей, графика, сюжет и т. д.",
+    "reviewform.publish":
+        "Опубликовать отзыв",
+    "reviewform.update":
+        "Обновить отзыв",
+    "reviewform.saving":
+        "Сохранение...",
+    "reviewform.selectRating":
+        "Пожалуйста, выберите оценку.",
+    "share.text":
+        "Посмотрите {title} на Game9K!",
+    "share.twitter":
+        "Поделиться в Twitter",
+    "share.facebook":
+        "Поделиться в Facebook",
+    "share.reddit":
+        "Поделиться в Reddit",
+    "share.whatsapp":
+        "Поделиться в WhatsApp",
+    "share.copy":
+        "Скопировать ссылку",
+    "share.copied":
+        "Ссылка скопирована",
+    "errors.gameNotFoundTitle":
+        "Упс! Игра не найдена",
+    "errors.gameNotFoundText":
+        "Извините, мы не смогли найти игру, которую вы ищете.",
+    "errors.userNotFoundTitle":
+        "Упс! Пользователь не найден",
+    "errors.userNotFoundText":
+        "Извините, мы не смогли найти пользователя, которого вы ищете.",
+    "errors.privateProfileTitle":
+        "Закрытый профиль",
+    "errors.privateProfileText":
+        "Этот профиль закрыт и не может быть просмотрен.",
+    "banned.title":
+        "Аккаунт заблокирован",
+    "banned.text":
+        "Ваш аккаунт заблокирован за нарушение условий использования. Доступ к функциям сайта закрыт.",
+    "banned.contact":
+        "Если вы считаете, что это ошибка, свяжитесь со службой поддержки.",
+    "banned.signOut":
+        "Выйти",
+    "adminView.title":
+        "Просмотр администратора: это закрытый профиль",
+    "adminView.text":
+        "Как администратор вы можете просматривать все профили независимо от настроек приватности.",
+    "legal.navTerms":
+        "Условия использования",
+    "legal.navPrivacy":
+        "Политика конфиденциальности",
+    "cancel":
+        "Отмена",
+    "review.close":
+        "Закрыть",
+    "reviews.errorCreating":
+        "Ошибка при создании отзыва",
+    "reviews.errorUpdating":
+        "Ошибка при обновлении отзыва",
+    "reviews.errorDeleting":
+        "Ошибка при удалении отзыва",
+    "reviews.pageLabel":
+        "Страница",
+    "reviews.pageOfTail":
+        "из {total}",
+    "modal.trackProgress":
+        "Отслеживайте свой прогресс",
+    "modal.trackSubtitle":
+        "Запишите свою историю в этой игре!",
+    "modal.status":
+        "Статус",
+    "modal.update":
+        "Обновить статус",
+    "modal.updating":
+        "Обновление...",
+    "modal.updateSuccess":
+        "Статус игры обновлён",
+    "modal.updateFailed":
+        "Не удалось обновить статус игры. Попробуйте ещё раз.",
+    "adm.pageTitle":
+        "Панель администратора",
+    "adm.pageSubtitle":
+        "Управление пользователями, отзывами и настройками системы",
+    "adm.tabUsers":
+        "Управление пользователями",
+    "adm.tabReviews":
+        "Управление отзывами",
+    "adm.tabReports":
+        "Жалобы",
+    "adm.tabStats":
+        "Статистика системы",
+    "adm.tabSecurity":
+        "Настройки безопасности",
+    "adm.tabAudit":
+        "Журнал аудита",
+    "adm.loading":
+        "Загрузка...",
+    "adm.searchUsers":
+        "Поиск пользователей...",
+    "adm.allRoles":
+        "Все роли",
+    "adm.roleUsers":
+        "Пользователи",
+    "adm.roleAdmins":
+        "Администраторы",
+    "adm.allStatus":
+        "Все статусы",
+    "adm.statusActive":
+        "Активен",
+    "adm.statusBanned":
+        "Заблокирован",
+    "adm.usersFound":
+        "Найдено пользователей: {count}",
+    "adm.adminBadge":
+        "Админ",
+    "adm.bannedBadge":
+        "Заблокирован",
+    "adm.joined":
+        "Регистрация {when}",
+    "adm.reviewsCount":
+        "Отзывов: {count}",
+    "adm.gamesCount":
+        "Игр: {count}",
+    "adm.banUser":
+        "Заблокировать пользователя",
+    "adm.unbanUser":
+        "Разблокировать пользователя",
+    "adm.banTitle":
+        "Блокировка пользователя",
+    "adm.banWillBan":
+        "Это навсегда заблокирует {name}",
+    "adm.banReasonLabel":
+        "Причина блокировки:",
+    "adm.banReasonPlaceholder":
+        "Укажите причину блокировки этого пользователя...",
+    "adm.banning":
+        "Блокировка...",
+    "adm.searchReviews":
+        "Поиск отзывов...",
+    "adm.allRatings":
+        "Все оценки",
+    "adm.stars":
+        "{count} звёзд",
+    "adm.allReviews":
+        "Все отзывы",
+    "adm.edited":
+        "Изменён",
+    "adm.original":
+        "Исходный",
+    "adm.reviewsFound":
+        "Найдено отзывов: {count}",
+    "adm.reviewForGame":
+        "Отзыв об игре ID:",
+    "adm.deleteReview":
+        "Удалить отзыв",
+    "adm.reports":
+        "Жалобы",
+    "adm.filterAll":
+        "Все",
+    "adm.filterPending":
+        "В ожидании",
+    "adm.filterResolved":
+        "Решённые",
+    "adm.filterDismissed":
+        "Отклонённые",
+    "adm.colReporter":
+        "Автор жалобы",
+    "adm.colTarget":
+        "Объект",
+    "adm.colReportedUser":
+        "Нарушитель",
+    "adm.colReason":
+        "Причина",
+    "adm.colStatus":
+        "Статус",
+    "adm.colCreated":
+        "Создана",
+    "adm.colNotes":
+        "Заметки",
+    "adm.colActions":
+        "Действия",
+    "adm.noReports":
+        "Жалобы не найдены",
+    "adm.openTarget":
+        "Открыть объект ↗",
+    "adm.viewNotes":
+        "Смотреть заметки",
+    "adm.resolve":
+        "Решить",
+    "adm.dismiss":
+        "Отклонить",
+    "adm.total":
+        "Всего: {count}",
+    "adm.prev":
+        "Назад",
+    "adm.next":
+        "Далее",
+    "adm.pageOf":
+        "Страница {page} / {total}",
+    "adm.resolveReport":
+        "Решить жалобу",
+    "adm.dismissReport":
+        "Отклонить жалобу",
+    "adm.addNotes":
+        "Добавьте необязательные заметки к вашему решению.",
+    "adm.resolutionNotes":
+        "Заметки к решению",
+    "adm.resolutionPlaceholder":
+        "Опишите принятые меры или добавьте контекст (необязательно)",
+    "adm.charsCounter":
+        "{count}/1000 символов",
+    "adm.saving":
+        "Сохранение...",
+    "adm.notesTitle":
+        "Заметки к решению",
+    "adm.notesSubtitle":
+        "Оставлены модератором при решении или отклонении.",
+    "adm.close":
+        "Закрыть",
+    "adm.reportResolved":
+        "Жалоба успешно решена",
+    "adm.reportDismissed":
+        "Жалоба успешно отклонена",
+    "adm.reportUpdateFailed":
+        "Не удалось обновить жалобу",
+    "adm.reportLoadFailed":
+        "Не удалось загрузить жалобы",
+    "adm.statsTitle":
+        "Статистика системы",
+    "adm.statsSubtitle":
+        "Обзор активности платформы и вовлечённости пользователей",
+    "adm.statsFailed":
+        "Не удалось загрузить статистику",
+    "adm.totalUsers":
+        "Всего пользователей",
+    "adm.registeredUsers":
+        "Зарегистрированные пользователи",
+    "adm.activeUsers":
+        "Активные пользователи",
+    "adm.nonBanned":
+        "Незаблокированные пользователи",
+    "adm.bannedUsers":
+        "Заблокированные пользователи",
+    "adm.suspendedAccounts":
+        "Приостановленные аккаунты",
+    "adm.totalReviews":
+        "Всего отзывов",
+    "adm.allReviewsLabel":
+        "Все отзывы",
+    "adm.gamesTracked":
+        "Отслеживаемые игры",
+    "adm.gamesWithStatus":
+        "Игры со статусом",
+    "adm.averageRating":
+        "Средняя оценка",
+    "adm.overallRating":
+        "Общая оценка",
+    "adm.reviewsThisMonth":
+        "Отзывы за этот месяц",
+    "adm.newReviews":
+        "Новые отзывы",
+    "adm.newUsersThisMonth":
+        "Новые пользователи за этот месяц",
+    "adm.recentRegistrations":
+        "Недавние регистрации",
+    "adm.userActivity":
+        "Активность пользователей",
+    "adm.activeVsBanned":
+        "Активные и заблокированные",
+    "adm.percentActive":
+        "{value}% активных",
+    "adm.reviewActivity":
+        "Активность отзывов",
+    "adm.reviewsPerUser":
+        "Отзывов на пользователя",
+    "adm.avgSuffix":
+        "сред.",
+    "adm.monthlyGrowth":
+        "Месячный рост",
+    "adm.reviewsAdded":
+        "+{count} отзывов",
+    "adm.securityTitle":
+        "Настройки безопасности",
+    "adm.securitySubtitle":
+        "Отслеживайте функции безопасности и проверяйте механизмы защиты",
+    "adm.activeFeatures":
+        "Активные функции безопасности",
+    "adm.securityTests":
+        "Тесты безопасности",
+    "adm.expected":
+        "Ожидается:",
+    "adm.runTest":
+        "Запустить тест",
+    "adm.testing":
+        "Тестирование...",
+    "adm.recommendations":
+        "Рекомендации по безопасности",
+    "adm.f1Title":
+        "Защита от XSS",
+    "adm.f1Desc":
+        "Очистка DOMPurify для всего пользовательского контента",
+    "adm.f2Title":
+        "Проверка ввода",
+    "adm.f2Desc":
+        "Серверная проверка со схемами Zod",
+    "adm.f3Title":
+        "Доступ на основе ролей",
+    "adm.f3Desc":
+        "Действия только для админов с серверной проверкой",
+    "adm.f4Title":
+        "Система блокировки",
+    "adm.f4Desc":
+        "Полная приостановка аккаунта с очисткой данных",
+    "adm.f5Title":
+        "Очистка контента",
+    "adm.f5Desc":
+        "Автоматическое удаление опасного HTML/JavaScript",
+    "adm.f6Title":
+        "Управление сессиями",
+    "adm.f6Desc":
+        "Безопасная аутентификация с NextAuth.js",
+    "adm.featureStatus":
+        "Активно",
+    "adm.t1Name":
+        "Внедрение XSS-скрипта",
+    "adm.t1Desc":
+        "Проверка внедрения тега <script>",
+    "adm.t1Expected":
+        "Заблокировано и очищено",
+    "adm.t2Name":
+        "Протокол JavaScript",
+    "adm.t2Desc":
+        "Проверка протокола javascript: в ссылках",
+    "adm.t2Expected":
+        "Протокол удалён",
+    "adm.t3Name":
+        "Обработчики событий",
+    "adm.t3Desc":
+        "Проверка обработчиков onclick, onerror",
+    "adm.t3Expected":
+        "Обработчики удалены",
+    "adm.t4Name":
+        "Внедрение iframe",
+    "adm.t4Desc":
+        "Проверка внедрения тега iframe",
+    "adm.t4Expected":
+        "Тег iframe удалён",
+    "adm.testPassed":
+        "Тест пройден! Очищенный контент: {content}",
+    "adm.testFailed":
+        "Тест не пройден: {error}",
+    "adm.testError":
+        "Ошибка при запуске теста безопасности",
+    "adm.r1Title":
+        "Регулярные аудиты безопасности",
+    "adm.r1Desc":
+        "Проводите периодические проверки безопасности и пентесты",
+    "adm.r2Title":
+        "Следите за активностью",
+    "adm.r2Desc":
+        "Отслеживайте подозрительные схемы и необычное поведение",
+    "adm.r3Title":
+        "Обновляйте зависимости",
+    "adm.r3Desc":
+        "Регулярно обновляйте все пакеты и зависимости",
+    "adm.r4Title":
+        "Стратегия резервного копирования",
+    "adm.r4Desc":
+        "Настройте регулярные резервные копии базы данных и план восстановления",
+    "adm.auditTitle":
+        "Журнал аудита",
+    "adm.auditSubtitle":
+        "Просмотр всех действий администраторов для безопасности и соответствия",
+    "adm.filterByAction":
+        "Фильтр по действию...",
+    "adm.filterByAdminId":
+        "Фильтр по ID админа (формат UUID)...",
+    "adm.invalidUuid":
+        "Неверный формат UUID. Ожидается: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "Все типы",
+    "adm.typeUser":
+        "Пользователь",
+    "adm.typeReview":
+        "Отзыв",
+    "adm.typeSystem":
+        "Система",
+    "adm.logsFound":
+        "Найдено записей: {count} • Страница {page} из {total}",
+    "adm.labelAdmin":
+        "Админ:",
+    "adm.labelTarget":
+        "Объект:",
+    "adm.labelDetails":
+        "Детали:",
+    "adm.banError":
+        "Не удалось заблокировать пользователя",
+    "adm.unbanError":
+        "Не удалось разблокировать пользователя",
+    "adm.deleteReviewError":
+        "Не удалось удалить отзыв",
+    "adm.actionUserBanned":
+        "Пользователь заблокирован",
+    "adm.actionUserUnbanned":
+        "Пользователь разблокирован",
+    "adm.actionReviewDeleted":
+        "Отзыв удалён",
+    "adm.actionAdminLogin":
+        "Вход администратора",
+    "adm.typeGame":
+        "Игра",
+    "adm.previous":
+        "Назад",
+    "a11y.homeLink":
+        "Перейти на главную страницу",
+    "a11y.profilePicture":
+        "Фото профиля",
+    "a11y.userProfileImage":
+        "{name} — изображение профиля",
+    "a11y.gameScreenshot":
+        "Скриншот игры",
+    "a11y.screenshotIndex":
+        "Скриншот {index}",
+    "a11y.prevScreenshots":
+        "Предыдущие скриншоты",
+    "a11y.nextScreenshots":
+        "Следующие скриншоты",
+    "rating.clickToViewReviews":
+        "Нажмите, чтобы посмотреть отзывы",
+    "rating.reviewCount":
+        "({count} отзывов)",
+    "rating.excellent":
+        "Отлично",
+    "rating.veryGood":
+        "Очень хорошо",
+    "rating.good":
+        "Хорошо",
+    "rating.regular":
+        "Средне",
+    "rating.bad":
+        "Плохо",
+    "search.loading":
+        "Загрузка...",
+    "search.minChars":
+        "Введите не менее 3 символов для поиска.",
+    "search.viewMore":
+        "Показать больше результатов...",
+    "search.shortcut":
+        "Сочетание: {key} + K",
+    "search.arcadeTitle":
+        "Игры для игры сразу",
+    "search.arcadeCount":
+        "{count} игр для игры сразу",
+    "search.arcadeHeading":
+        "Игры для игры сразу ({count})",
+    "search.plan.heading":
+        "Персональный план игры",
+    "search.plan.forTerm":
+        "Для: {term}",
+    "search.plan.stage1":
+        "Этап 1 — Разминка и первая искра",
+    "search.plan.stage1Desc":
+        "5 мин · лёгкое начало, первый экран почти всегда выигрывается",
+    "search.plan.stage2":
+        "Этап 2 — Основные навыки",
+    "search.plan.stage2Desc":
+        "10 мин · игры, развивающие именно нужные навыки",
+    "search.plan.stage3":
+        "Этап 3 — Практика и связь",
+    "search.plan.stage3Desc":
+        "5 мин · лёгкое задание и карточка-хайлайт, которой можно поделиться",
+    "search.plan.stageMinutes":
+        "{minutes} мин",
+    "search.plan.start":
+        "Начать этап 1 сейчас",
+    "search.plan.share":
+        "Поделиться планом",
+    "search.plan.copied":
+        "Ссылка скопирована!",
+    "search.plan.familyTipTitle":
+        "Подумайте:",
+    "search.plan.familyTip":
+        "Какое испытание сегодня потребовало больше всего терпения?",
+    "search.plan.empty":
+        "Пока недостаточно данных для плана — опишите цель подробнее.",
+    "search.plan.badge":
+        "Создать план игры из описания →",
+    "search.plan.verseCard":
+        "Карточка Света · {ref}",
+    "search.plan.pick1":
+        "Мгновенный старт, первый экран почти всегда выигрывается",
+    "search.plan.pick2":
+        "Соответствует навыкам из вашего описания",
+    "search.plan.pick3":
+        "Тепло и творчество — мягкое завершение сессии",
+    "search.plan.privacy":
+        "Подсказки работают на вашем устройстве — данные не покидают телефон.",
+    "search.plan.progressChip":
+        "{done}/{total} этапов",
+    "search.plan.continueStage":
+        "Продолжить этап {n}",
+    "search.plan.completeTitle":
+        "🎉 Путь завершён!",
+    "search.plan.completeSub":
+        "{minutes} минут веселья — все 3 этапа пройдены.",
+    "search.plan.actionTitle":
+        "Примени в жизни:",
+    "search.plan.sendParents":
+        "Отправить другу",
+    "search.plan.backToPlan":
+        "К плану",
+    "search.plan.sharedLabel":
+        "Друг поделился с вами этим планом:",
+    "search.plan.retrySearch":
+        "Описать заново",
+    "play.planBar.stage":
+        "Этап {n}/3",
+    "play.planBar.done":
+        "Готово ✓",
+    "play.planBar.back":
+        "К плану",
+    "nav.passport":
+        "Паспорт",
+    "passport.title":
+        "Паспорт Искателя",
+    "passport.subtitle":
+        "{plans} путешествий на этом устройстве",
+    "passport.badgesTitle":
+        "Награды",
+    "passport.shield":
+        "Еженедельный щит — болезнь ничего не стоит",
+    "passport.xpNote":
+        "XP Loyalty — тратьте на голосование за следующую добрую игру в Launchpad",
+    "passport.empty":
+        "На этом устройстве пока нет путешествий — создайте план игры!",
+    "passport.cta":
+        "Создать план игры",
+    "passport.open":
+        "Открыть паспорт",
+    "passport.badge1Name":
+        "Первая искра",
+    "passport.badge1Desc":
+        "Пройти первое путешествие (3/3 этапа)",
+    "passport.badge2Name":
+        "Мастер чисел",
+    "passport.badge2Desc":
+        "5 путешествий с осью математики",
+    "passport.badge3Name":
+        "Хороший друг",
+    "passport.badge3Desc":
+        "5 путешествий с осью дружбы и команды",
+    "passport.badge4Name":
+        "Хороший слушатель",
+    "passport.badge4Desc":
+        "3 путешествия с осью слушания (Lc 11,28)",
+    "passport.badge5Name":
+        "Творец",
+    "passport.badge5Desc":
+        "3 путешествия с осью творчества (St 1,27)",
+    "passport.badge6Name":
+        "Вестник",
+    "passport.badge6Desc":
+        "Поделитесь 10 планами с друзьями",
+    "nav.playground":
+        "Площадка",
+    "playground.title":
+        "Площадка отбора",
+    "playground.subtitle":
+        "Game9K Portal оценивает игры по 5 критериям — на устройстве, прямо из каталога.",
+    "playground.stepOf":
+        "Шаг {current}/{total}",
+    "playground.criteriaTitle":
+        "Критерии Portal",
+    "playground.c1":
+        "Полное описание — название + текст",
+    "playground.c2":
+        "Есть ось навыка или добродетели",
+    "playground.c3":
+        "Безопасная картинка (HTTPS)",
+    "playground.c4":
+        "Готово к sandbox (HTTPS)",
+    "playground.c5":
+        "В описании есть детали",
+    "playground.score":
+        "{passed}/5 критериев выполнено",
+    "playground.verdict":
+        "Соответствует стандарту Game9K Portal",
+    "playground.verdictFail":
+        "Ниже стандарта — нужен повторный просмотр",
+    "playground.next":
+        "Следующая игра",
+    "playground.play":
+        "Играть",
+    "playground.note":
+        "Критерии работают на этой же странице — без API-запросов при просмотре, данные не покидают устройство.",
+    "pagination.prev":
+        "Предыдущая страница",
+    "pagination.next":
+        "Следующая страница",
+    "pagination.page":
+        "Страница {n}",
+    "search.igdbTitle":
+        "Игры IGDB",
+    "game.unknownName":
+        "Название неизвестно",
+    "game.unknownCategory":
+        "Категория неизвестна",
+    "game.unknownGenre":
+        "Жанр неизвестен",
+    "game.unknownPlatforms":
+        "Платформы неизвестны",
+    "game.unknownReleaseDate":
+        "Дата выхода неизвестна",
+    "game.releasedOn":
+        "Выход: {date}",
+    "game.releasedYear":
+        "Выход в {year}",
+    "signIn.steam":
+        "Войти через Steam",
+    "auth.errorTitle":
+        "Увы, что-то пошло не так.",
+    "auth.errorBackPrefix":
+        "Чтобы снова попробовать войти, ",
+    "auth.successTitle":
+        "Вы вошли!",
+    "auth.successBackPrefix":
+        "Ваши рекорды и серия дней теперь сохраняются на всех устройствах. Чтобы перейти на главную, ",
+    "auth.clickHere":
+        "нажмите здесь",
+    "modal.selectStatus":
+        "Пожалуйста, выберите статус",
+    "error.profileLoad":
+        "При загрузке профиля произошла ошибка. Повторите попытку позже.",
+    "review.you":
+        "Вы",
+    "review.adminView":
+        "Режим администратора",
+    "review.anonymousUser":
+        "Анонимный пользователь",
+    "review.unknownUser":
+        "Пользователь",
+    "review.reportSubmitFailed":
+        "Не удалось отправить жалобу",
+    "review.reportSubmitError":
+        "Ошибка при отправке жалобы",
+    "review.reportSubmitSuccess":
+        "Жалоба отправлена. Спасибо, что помогаете сохранять сообщество безопасным.",
+    "settings.usernameRequired":
+        "Укажите имя пользователя",
+    "settings.usernameTooShort":
+        "Имя пользователя должно содержать не менее 3 символов",
+    "settings.usernameTooLong":
+        "Имя пользователя должно быть короче 255 символов",
+    "settings.usernameCharset":
+        "Имя пользователя может содержать только буквы, цифры, подчёркивания (_) и дефисы (-). Пробелы не допускаются.",
+    "settings.usernameStart":
+        "Имя пользователя должно начинаться с буквы или цифры",
+    "settings.usernameEnd":
+        "Имя пользователя должно заканчиваться буквой или цифрой",
+    "a11y.gameCover":
+        "Обложка {name}",
+    "a11y.storeLogo":
+        "Логотип {name}",
+    "err.reviewExists":
+        "Вы уже оставили отзыв на эту игру",
+    "err.reviewNotFound":
+        "Отзыв не найден",
+    "err.reviewInvalid":
+        "Недопустимое содержание отзыва",
+    "err.reviewTooLong":
+        "Отзыв не может превышать 2000 символов",
+    "err.reviewDangerous":
+        "Отзыв содержит потенциально опасный код",
+    "err.reviewRewritten":
+        "Отзыв слишком сильно изменился при очистке",
+    "err.reportDuplicate":
+        "Вы уже пожаловались на этот материал",
+    "err.reportTargetMissing":
+        "Материал жалобы не найден",
+    "err.banAdmin":
+        "Нельзя заблокировать учётную запись администратора",
+    "err.banAlready":
+        "Эта учётная запись уже заблокирована",
+    "err.unbanNotBanned":
+        "Эта учётная запись не заблокирована",
+    "err.userNotFound":
+        "Пользователь не найден",
+    "err.usernameTaken":
+        "Это имя пользователя уже занято",
+    "err.unauthorized":
+        "Войдите, чтобы это сделать",
+    "err.forbidden":
+        "У вас нет прав на это действие",
+    "err.generic":
+        "Что-то пошло не так. Повторите попытку позже.",
+    "err.validation":
+        "Отправленные данные недействительны",
+    "err.jsonBody":
+        "Не удалось прочитать запрос",
+    "err.reviewsLoadFailed":
+        "Не удалось загрузить отзывы. Повторите попытку позже.",
+    "meta.title":
+        "Game9K — список игр, «в которые стоит сыграть»",
+    "meta.description":
+        "Game9K превращает вашу игровую библиотеку в список дел из игр, «в которые стоит сыграть»: отмечайте Не начато, Прохожу, Пройдено или На паузе, решайте, что пройти первым, и сравнивайте цены до покупки.",
+    "meta.keywordBacklog":
+        "список дел из игр",
+    "meta.keywordVideoGames":
+        "видеоигры",
+    "meta.keywordTracker":
+        "трекер игр",
+    "a11y.ogImage":
+        "Логотип Game9K",
+    "confirm":
+        "Подтвердить",
+    "working":
+        "Обработка…",
+    "a11y.profileMenu":
+        "Открыть меню профиля",
+    "play.title":
+        "Аркада для мгновенной игры",
+    "play.subtitle":
+        "{count} бесплатных браузерных игр без установки. Это второй каталог — их тоже можно добавить в список игр, «в которые стоит сыграть», и оценить, как любую игру из IGDB.",
+    "play.nav":
+        "Играть",
+    "play.sourceArcade":
+        "Источник: Game9K — встроенные игры, их тоже можно добавить в список дел и оценить",
+    "play.sourceIgdb":
+        "Источник: IGDB — игры, которые вы ведёте в своём списке дел",
+    "play.searchPlaceholder":
+        "Поиск игр для мгновенной игры...",
+    "play.noResults":
+        "Ни одна игра не совпала с поиском.",
+    "play.play":
+        "Играть",
+    "play.loading":
+        "Загрузка игры…",
+    "play.lateText":
+        "Игра загружается дольше обычного. Подождите ещё немного.",
+    "play.backToCatalog":
+        "Назад к каталогу",
+    "play.allGames":
+        "Все",
+    "play.gameCount":
+        "{count} игр",
+    "play.notFound":
+        "Эта игра не найдена.",
+    "play.externalNote":
+        "Игра работает на инфраструктуре издателя, а не Game9K.",
+    "play.category.puzzle":
+        "Головоломки",
+    "play.category.arcade":
+        "Аркада",
+    "play.category.match3":
+        "Три в ряд",
+    "play.category.mahjong":
+        "Маджонг",
+    "play.category.cards":
+        "Карты и память",
+    "play.category.quiz":
+        "Викторина",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "Приключения",
+    "play.category.platform":
+        "Платформер",
+    "play.category.shooter":
+        "Шутеры",
+    "play.category.racing":
+        "Гонки",
+    "play.category.sports":
+        "Спорт",
+    "play.category.stickman":
+        "Стикмен",
+    "play.category.girls":
+        "Мода и макияж",
+    "play.showLess":
+        "Свернуть",
+    "play.browseAll":
+        "Все {count} игр",
+    "play.scrollPrev":
+        "Прокрутить влево",
+    "play.scrollNext":
+        "Прокрутить вправо",
+    "play.resultsFor":
+        "{count} результатов по запросу «{term}»",
+    "play.chooseCategory":
+        "Выберите категорию",
+    "play.chooseCategoryAll":
+        "Все категории ({count} игр)",
+    "play.categoryLabel":
+        "Категория",
+    "play.sourceLabel":
+        "Источник",
+    "play.recentTitle":
+        "Недавно сыгранные игры:",
+    "play.recentCount":
+        "Сыграно игр: {count}",
+    "nav.gamification":
+        "Уровень и значки",
+    "gamif.title":
+        "Ваш игровой путь",
+    "gamif.subtitle":
+        "XP за каждый раунд, новую игру, рекорд и ежедневное задание. Соревнуйтесь только с собой.",
+    "gamif.signInTitle":
+        "Войдите, чтобы открыть семейный уголок",
+    "gamif.signInText":
+        "XP, серия и значки выше сохранены на этом устройстве. Войдите, чтобы сохранить их везде и видеть историю XP.",
+    "gamif.hud.level":
+        "Уровень",
+    "gamif.hud.xp":
+        "Всего XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "Серия",
+    "gamif.hud.hpNote":
+        "5 сердец, одно восстанавливается каждые 30 минут. HP — мягкий лимит: при нуле список всё равно доступен.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP до следующего уровня",
+    "gamif.hud.streakDays":
+        "{count} дней подряд",
+    "gamif.rules.title":
+        "Как получить XP",
+    "gamif.rules.note":
+        "Каждое очко начисляется на сервере с ключом идемпотентности — двойной клик не удваивает награду.",
+    "gamif.ledger.title":
+        "Последние события",
+    "gamif.ledger.empty":
+        "Пока пусто. Переведите игру в «Прохожу», чтобы начать получать XP.",
+    "gamif.family.title":
+        "Семейный уголок",
+    "gamif.family.subtitle":
+        "Включите, чтобы родитель видел ваш прогресс — только по вашему выбору и под вашим контролем.",
+    "gamif.family.hint13":
+        "Для лиц от 13 лет. Без публичного рейтинга и подробных журналов сессий.",
+    "gamif.family.optIn":
+        "Включить семейный уголок",
+    "gamif.family.optedIn":
+        "Включено",
+    "gamif.family.optOut":
+        "Выключить и удалить семейные данные",
+    "gamif.family.nickname":
+        "Никнейм",
+    "gamif.family.nicknamePlaceholder":
+        "Имя для семьи (не обязательно настоящее)",
+    "gamif.family.inviteTitle":
+        "Создать код-приглашение",
+    "gamif.family.invitePlayer":
+        "Я игрок",
+    "gamif.family.inviteParent":
+        "Я родитель",
+    "gamif.family.generate":
+        "Создать код",
+    "gamif.family.codeNote":
+        "Одноразовый код, действует 24 часа. Передайте лично или в личном сообщении — не в ссылке.",
+    "gamif.family.codeActiveUntil":
+        "Действует до {time} — новый код можно создать только после истечения срока или использования этого.",
+    "gamif.family.acceptTitle":
+        "Введите код-приглашение",
+    "gamif.family.accept":
+        "Принять",
+    "gamif.family.linksTitle":
+        "Семейные связи",
+    "gamif.family.linksEmpty":
+        "Пока нет связей.",
+    "gamif.family.asPlayer":
+        "Связан с родителем",
+    "gamif.family.asParent":
+        "Ваши игроки",
+    "gamif.family.pause":
+        "Приостановить доступ",
+    "gamif.family.resume":
+        "Возобновить доступ",
+    "gamif.family.unlink":
+        "Отвязать",
+    "gamif.family.paused":
+        "Доступ приостановлен",
+    "gamif.family.suggestionsTitle":
+        "Предложения для вас",
+    "gamif.family.suggestionsEmpty":
+        "Пока нет предложений.",
+    "gamif.family.dismiss":
+        "Отклонить",
+    "gamif.family.dismissedTitle":
+        "Игры, которые вы отклонили",
+    "gamif.family.restore":
+        "Вернуть",
+    "gamif.family.overviewTitle":
+        "Обзор игрока",
+    "gamif.family.overviewButton":
+        "Показать обзор",
+    "gamif.family.overviewEmpty":
+        "Пока нет данных.",
+    "gamif.family.participation":
+        "Баллы участия",
+    "gamif.family.participationNote":
+        "Одно очко за игру в сутки UTC, максимум 10 в день. Это участие, а не завершение.",
+    "gamif.family.suggestTitle":
+        "Предложить игру",
+    "gamif.family.toneGentle":
+        "Мягко",
+    "gamif.family.toneDirect":
+        "Прямо",
+    "gamif.family.suggestButton":
+        "Отправить",
+    "gamif.family.suggested":
+        "Предложение отправлено",
+    "gamif.loading":
+        "Загрузка…",
+    "gamif.event.GAME_STARTED":
+        "Начало игры",
+    "gamif.event.GAME_COMPLETED":
+        "Игра пройдена",
+    "gamif.event.REVIEW_CREATED":
+        "Отзыв написан",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "Игра для ума",
+    "gamif.event.SESSION_ABANDONED":
+        "Сессия брошена",
+    "gamif.hud.hpDecayNote":
+        "Целый день без активности: −1 сердце. Уход из игры для ума после 2+ минут без смены статуса: −1 сердце. Никогда не ниже 0.",
+    "settings.gamificationTitle":
+        "XP/HP и семейный уголок",
+    "settings.gamificationHelp":
+        "Уровень, сердца и включение семейного уголка для родителей.",
+    "settings.gamificationOpen":
+        "Открыть",
+    "gamif.family.qrLabel":
+        "QR-код семейного приглашения",
+    "gamif.family.qrHint":
+        "Сканируйте камерой: незарегистрированные регистрируются по этому приглашению; уже зарегистрированные открывают код, готовый применить семейную связь в одно нажатие.",
+    "gamif.family.scanButton":
+        "Сканировать камерой",
+    "gamif.family.scanTitle":
+        "Сканировать QR-код приглашения",
+    "gamif.family.scanClose":
+        "Закрыть",
+    "gamif.family.scanHint":
+        "Поместите QR-код в рамку.",
+    "gamif.family.scanStarting":
+        "Открываем камеру…",
+    "gamif.family.scanNotInvite":
+        "Этот QR-код не является семейным приглашением.",
+    "gamif.family.scanPermissionDenied":
+        "Доступ к камере запрещён. Разрешите его в настройках браузера и попробуйте снова.",
+    "gamif.family.scanNoCamera":
+        "Камера на этом устройстве не найдена.",
+    "gamif.family.scanUnsupported":
+        "Этот браузер не поддерживает сканирование камерой.",
+    "gamif.family.scanInsecure":
+        "Камера работает только по защищённому соединению (HTTPS).",
+    "gamif.family.scanError":
+        "Не удалось открыть камеру. Попробуйте снова.",
+    "gamif.family.refreshLinks":
+        "Обновить",
+    "gamif.family.thinkingPlayed":
+        "Сыграно игр для ума",
+    "gamif.family.listSummary":
+        "Сводка списка",
+    "gamif.family.suggestionSummary":
+        "Предложения игр",
+    "gamif.family.suggestionPendingCount":
+        "Ожидают",
+    "gamif.family.suggestionPlayedCount":
+        "Сыграны",
+    "gamif.family.suggestionDismissedCount":
+        "Отклонены",
+    "gamif.family.parentInviteHint":
+        "Включать ничего не нужно, чтобы пригласить: родитель ничего не публикует, а игрок включает до принятия.",
+    "home.aboutLink":
+        "Подробнее о Game9K →",
+    "play.slowTitle":
+        "Медленная загрузка. Попробовать игру полегче?",
+    "play.roundDoneAsk":
+        "Раунд окончен?",
+    "result.title":
+        "Раунд окончен",
+    "result.score":
+        "Этот раунд",
+    "result.best":
+        "Личный рекорд",
+    "result.newBest":
+        "Новый личный рекорд!",
+    "result.overBest":
+        "+{delta} к прошлому рекорду",
+    "result.firstBest":
+        "Ваш первый рекорд в этой игре",
+    "result.noScore":
+        "Эта игра пока не передаёт очки. Раунд всё равно засчитан.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "Серия: {days} дн.",
+    "result.playAgain":
+        "Сыграть ещё",
+    "result.challenge":
+        "Бросить вызов другу",
+    "result.share":
+        "Поделиться",
+    "result.close":
+        "Закрыть",
+    "result.offline":
+        "Нет сети · синхронизируем при подключении",
+    "result.linkCopied":
+        "Ссылка скопирована",
+    "result.challengeText":
+        "Я набрал {score} очков в {game} на Game9K. Сможешь больше?",
+    "result.shareText":
+        "Играй в {game} прямо сейчас на Game9K, без установки.",
+    "save.text":
+        "Ваш прогресс сохранён на этом устройстве. Войдите, чтобы сохранить рекорды и серию на любом устройстве.",
+    "save.signIn":
+        "Войти",
+    "save.later":
+        "Позже",
+    "save.done":
+        "{count} раунд(ов) сохранено в аккаунте",
+    "save.doneNoRounds":
+        "Прогресс этого устройства теперь в вашем аккаунте",
+    "gamif.event.ROUND_FINISHED":
+        "Завершён раунд",
+    "gamif.event.NEW_GAME_TRIED":
+        "Новая игра",
+    "gamif.event.PERSONAL_BEST":
+        "Побит личный рекорд",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "Ежедневное задание выполнено",
+    "gamif.event.STREAK_MILESTONE":
+        "Рубеж серии (7, 30, 100)",
+    "gamif.event.MERGE_DEDUP":
+        "Повторная награда снята при объединении",
+    "gamif.rules.cap":
+        "до {cap} в день",
+    "gamif.longestStreak":
+        "Лучшая: {count} дн.",
+    "gamif.restDayNote":
+        "Один день отдыха в неделю автоматически и не прерывает серию.",
+    "gamif.guestNote":
+        "Вы играете как гость: прогресс сохранён на этом устройстве.",
+    "badges.title":
+        "Значки",
+    "badges.next":
+        "Далее: {target}",
+    "badges.maxed":
+        "Достигнут высший уровень",
+    "badges.plans":
+        "Значки планов тренировок",
+    "badge.explorer.name":
+        "Исследователь",
+    "badge.explorer.desc":
+        "Сыграйте в {target} разных игр",
+    "badge.persistent.name":
+        "Упорный",
+    "badge.persistent.desc":
+        "Держите серию {target} дн.",
+    "badge.recorder.name":
+        "Рекордсмен",
+    "badge.recorder.desc":
+        "Побейте {target} личных рекордов",
+    "badge.guide.name":
+        "Проводник",
+    "badge.guide.desc":
+        "{target} приглашённых друзей вернулись в другой день",
+    "daily.title":
+        "Задание дня",
+    "daily.subtitle":
+        "Каждый день одна игра и небольшая цель. Выполните: +20 XP и серия продолжается.",
+    "daily.goal.ROUNDS":
+        "Сыграйте {target} раунда в {game}",
+    "daily.goal.PLAY_MINUTES":
+        "Играйте в {game} {target} минут",
+    "daily.goal.SCORE":
+        "Наберите {target} очков в {game}",
+    "daily.reward":
+        "+20 XP за выполнение",
+    "daily.play":
+        "Играть",
+    "daily.done":
+        "Выполнено сегодня",
+    "daily.progressRounds":
+        "{n}/{target} раундов",
+    "daily.progressMinutes":
+        "{n}/{target} мин",
+    "daily.progressScore":
+        "Лучшее сегодня: {n}",
+    "daily.none":
+        "Сегодня задания пока нет. Загляните позже.",
+    "daily.week":
+        "Последние 7 дней",
+    "daily.syncNote":
+        "Прогресс обновляется через несколько секунд после раунда.",
+    "daily.reminder":
+        "Сегодня вы ещё не играли. Один раунд сохранит серию в {days} дн.",
+    "daily.reminderStart":
+        "Задание дня ждёт вас.",
+    "daily.dismiss":
+        "Скрыть",
+    "daily.open":
+        "Открыть задание",
+    "nav.daily":
+        "Задание",
+    "skill.MEMORY":
+        "Память",
+    "skill.LOGIC":
+        "Логика",
+    "skill.REFLEX":
+        "Реакция",
+    "skill.LANGUAGE":
+        "Язык",
+    "skill.MATH":
+        "Математика",
+    "skill.CREATIVITY":
+        "Креативность",
+    "home.shelf.continue":
+        "Продолжить",
+    "home.shelf.quick":
+        "Отдых на 5 минут",
+    "home.shelf.quickSub":
+        "Сразу в игру: раунд занимает пару минут.",
+    "home.shelf.brain":
+        "Память и логика",
+    "home.shelf.brainSub":
+        "Головоломки, пары, маджонг и числа.",
+    "home.shelf.friends":
+        "Играйте с друзьями",
+    "home.shelf.friendsSub":
+        "Есть счёт — бросьте вызов друзьям.",
+    "home.shelf.fresh":
+        "Новинки",
+    "home.shelf.freshSub":
+        "На пробе 30 дней — ваша игра поможет решить.",
+    "home.categories":
+        "По жанрам",
+    "home.allGames":
+        "Все игры",
+    "home.awaited":
+        "Ожидаемые игры",
+    "share.title":
+        "Поделиться",
+    "share.titleChallenge":
+        "Бросить вызов друзьям",
+    "share.close":
+        "Закрыть",
+    "share.copiedZalo":
+        "Ссылка скопирована. Вставьте её в чат Zalo.",
+    "share.copiedMessenger":
+        "Ссылка скопирована. Вставьте её в Messenger.",
+    "share.copiedTiktok":
+        "Ссылка скопирована. Вставьте её в сообщение TikTok.",
+    "share.failed":
+        "Не удалось создать ссылку. Попробуйте ещё раз.",
+    "share.resultText":
+        "Я только что набрал {score} в {game} на Game9K.",
+    "landing.opening":
+        "Открываем {game}…",
+    "landing.openingHome":
+        "Открываем Game9K…",
+    "landing.open":
+        "Открыть",
+    "landing.unknown":
+        "Ссылка больше не действует, но игры по-прежнему здесь.",
+    "landing.home":
+        "На главную",
+    "challenge.title":
+        "Вызов",
+    "challenge.friend":
+        "Ваш друг",
+    "challenge.headline":
+        "{name} набрал {score} в {game}. Сможете лучше?",
+    "challenge.lowerBetter":
+        "В этой игре чем меньше, тем лучше.",
+    "challenge.accept":
+        "Принять вызов",
+    "challenge.expired":
+        "Срок вызова истёк.",
+    "challenge.playGame":
+        "Играть в эту игру",
+    "challenge.daysLeft":
+        "Осталось {days} дн.",
+    "challenge.yourBest":
+        "Ваш лучший: {score}",
+    "challenge.beaten":
+        "Вы обошли {name}!",
+    "challenge.behind":
+        "Осталось {n} очков.",
+    "challenge.rematch":
+        "Ответный вызов",
+    "challenge.own":
+        "Это ваш вызов. Отправьте ссылку друзьям.",
+    "challenge.target":
+        "Нужно побить: {score}",
+    "challenge.accepted":
+        "Вызов принят. Засчитываются все раунды за 7 дней.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "Копировать ссылку",
+    "sheet.more":
+        "Ещё…",
+    "sheet.copied":
+        "Ссылка скопирована.",
+    "challenge.beatenAnon":
+        "Вы побили счёт вызова!",
+    "mych.title":
+        "Мои вызовы",
+    "mych.sent":
+        "Отправленные",
+    "mych.taken":
+        "Принятые",
+    "mych.empty":
+        "Вызовов пока нет. Сыграйте в игру со счётом и нажмите «Бросить вызов».",
+    "mych.stats":
+        "{n} приняли · {b} обошли",
+    "mych.guestNote":
+        "Это вызовы с этого устройства. Войдите, чтобы сохранить их везде.",
+    "mych.open":
+        "Открыть",
+    "mych.expired":
+        "Истёк",
+    "mych.notPlayed":
+        "Ещё не сыграно",
+    "signIn.zalo":
+        "Войти через Zalo",
+    "signIn.tagline":
+        "Сохраняйте рекорды и серию дней на всех устройствах",
+    "signIn.otherWays":
+        "Другие способы",
+    "signIn.guestNote":
+        "Прогресс на этом устройстве перейдёт в ваш аккаунт.",
+    "time.warnGame":
+        "Осталось {minutes} мин для этой игры сегодня",
+    "time.warnDay":
+        "На сегодня осталось {minutes} мин",
+    "time.ok":
+        "Понятно",
+    "time.hitTitle":
+        "На сегодня хватит",
+    "time.hitGame":
+        "Сегодня вы играли в эту игру 60 минут. До завтра!",
+    "time.hitDay":
+        "Сегодня вы играли в Game9K 180 минут. До завтра!",
+    "time.ageTitle":
+        "Эта игра для игроков старше 18 лет",
+    "time.ageBlocked":
+        "Попробуйте другую игру на главной.",
+    "time.seeToday":
+        "Время игры",
+    "time.breakTitle":
+        "Небольшой перерыв?",
+    "time.breakText":
+        "Вы играете 60 минут подряд. Встаньте, выпейте воды, дайте отдых глазам и возвращайтесь.",
+    "time.breakContinue":
+        "Продолжить",
+    "time.title":
+        "Время игры",
+    "time.allDevices":
+        "Учитываются все устройства, где вы вошли.",
+    "time.thisDevice":
+        "Учитывается это устройство. Войдите, чтобы объединить все.",
+    "time.today":
+        "Сегодня",
+    "time.week":
+        "Последние 7 дней",
+    "time.minutes":
+        "{n} мин",
+    "time.none":
+        "Сегодня вы ещё не играли.",
+    "time.minorRule":
+        "Аккаунты младше 18: до 60 минут на игру и 180 минут в день (Указ 147).",
+    "age.title":
+        "В каком году вы родились?",
+    "age.why":
+        "Game9K нужен год рождения, чтобы применять правила времени игры для младше 18. Мы не спрашиваем день и месяц и никому его не показываем.",
+    "age.yearLabel":
+        "Год рождения",
+    "age.pick":
+        "Выберите год",
+    "age.minorNote":
+        "У аккаунта будет лимит 60 минут на игру и 180 минут в день, профиль останется закрытым.",
+    "age.confirm":
+        "Подтвердить",
+    "age.changeRule":
+        "Год рождения можно менять раз в 30 дней на странице «Время игры».",
+    "age.adminRule":
+        "Изменение на старше 18 требует одобрения администратора.",
+    "age.failed":
+        "Не удалось сохранить. Попробуйте ещё раз.",
+    "age.save":
+        "Сохранить",
+    "age.saved":
+        "Сохранено.",
+    "age.pendingAdmin":
+        "Запрос отправлен. Администратор скоро его рассмотрит.",
+    "age.pendingYear":
+        "Ожидает одобрения: {year}.",
+    "age.tooSoon":
+        "Вы недавно меняли. Снова можно с {date}.",
+    "friends.title":
+        "Группы друзей",
+    "friends.subtitle":
+        "Соревнуйтесь за XP каждую неделю с друзьями и семьёй. Без чата, время игры никто не видит.",
+    "friends.signInText":
+        "Войдите, чтобы создать группу или вступить в неё.",
+    "friends.members":
+        "Участников: {n}",
+    "friends.paused":
+        "обмен приостановлен",
+    "friends.empty":
+        "Вы пока не в группе. Создайте её или введите код друга.",
+    "friends.nickname":
+        "Ник в группе",
+    "friends.nicknameHint":
+        "например: Мия",
+    "friends.privacy":
+        "Группа видит только ник, серию, XP за неделю и закреплённый рекорд.",
+    "friends.joinTitle":
+        "Вступить по коду",
+    "friends.code":
+        "Код приглашения",
+    "friends.join":
+        "Вступить",
+    "friends.previewLine":
+        "Группа «{name}» · {n}",
+    "friends.createTitle":
+        "Создать группу",
+    "friends.groupName":
+        "Название группы",
+    "friends.groupNameHint":
+        "например: 10А",
+    "friends.create":
+        "Создать",
+    "friends.err.tooMany":
+        "Можно состоять максимум в 5 группах. Сначала выйдите из одной.",
+    "friends.err.full":
+        "В группе уже 50 человек, мест нет.",
+    "friends.err.invite":
+        "Код неверный, истёк или отозван.",
+    "friends.err.name":
+        "Введите название и ник.",
+    "friends.err.notMember":
+        "Вы не в этой группе.",
+    "friends.err.slow":
+        "Не так быстро, попробуйте снова.",
+    "friends.err.generic":
+        "Что-то пошло не так. Попробуйте снова.",
+    "friends.back":
+        "Группы",
+    "friends.weekNote":
+        "Неделя начинается с понедельника",
+    "friends.board":
+        "XP за неделю",
+    "friends.owner":
+        "владелец",
+    "friends.you":
+        "вы",
+    "friends.pausedOther":
+        "Обмен приостановлен",
+    "friends.streak":
+        "🔥 {n} дн.",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "Пригласить",
+    "friends.inviteRule":
+        "Код действует 24 часа и до 49 раз. Можно отозвать в любой момент.",
+    "friends.qrLabel":
+        "Сканируйте, чтобы вступить",
+    "friends.expires":
+        "Истекает {time}",
+    "friends.copyLink":
+        "Скопировать ссылку",
+    "friends.newCode":
+        "Новый код",
+    "friends.inviteLine":
+        "Код: {used}/{max} · истекает {time}",
+    "friends.revoke":
+        "Отозвать",
+    "friends.mySettings":
+        "Ваши настройки",
+    "friends.pauseLabel":
+        "Приостановить показ XP, серии и рекордов этой группе",
+    "friends.leave":
+        "Выйти из группы",
+    "friends.leaveAsk":
+        "Выйти из группы?",
+    "friends.leaveOwner":
+        "Выйти? Группа перейдёт самому раннему участнику.",
+    "friends.leaveLast":
+        "Вы последний участник. Выход удалит группу. Продолжить?",
+    "nav.friends":
+        "Друзья",
+    "play.hiddenTitle":
+        "Игра временно скрыта",
+    "play.hiddenText":
+        "Игра на проверке и пока недоступна на Game9K. Попробуйте другую.",
+    "play.hiddenSuggest":
+        "Вам может понравиться",
+    "games.sortBy":
+        "Сортировка",
+    "games.sortQ":
+        "Качество",
+    "games.sortNew":
+        "Новые",
+    "games.sortPopular":
+        "Популярное за неделю",
+    "skills.title":
+        "Профиль навыков",
+    "skills.intro":
+        "Каждую неделю ваши рекорды сравниваются со всеми, кто играл в те же игры за последние 28 дней, по шкале 0–100. Общего балла нет.",
+    "skills.thisDevice":
+        "Профиль этого устройства. Войдите, чтобы сохранить его везде.",
+    "skills.playMore":
+        "Играйте больше, чтобы увидеть",
+    "skills.latest":
+        "Последняя неделя",
+    "skills.week":
+        "Неделя {date}",
+    "skills.noScore":
+        "Нет балла",
+    "skills.table":
+        "Показать таблицей",
+    "skills.weekCol":
+        "Неделя",
+    "skills.practiceTitle":
+        "Тренируйте: {skill}",
+    "skills.practiceIntro":
+        "Сейчас это ваш самый слабый навык. Попробуйте план из 3 этапов или новую игру:",
+    "skills.planCta":
+        "План: {skill}",
+    "skills.empty":
+        "Пока нет баллов. Они считаются каждую ночь, когда вы сыграете хотя бы 3 раунда игр с навыком за неделю.",
+    "skills.offline":
+        "Не удалось загрузить профиль. Попробуйте позже.",
+    "skills.chartLabel":
+        "{skill}: баллы за 12 недель",
+    "nav.skills":
+        "Навыки",
+    "recap.title":
+        "Итоги",
+    "recap.weekTitle":
+        "Неделя {from} – {to}",
+    "recap.weekEmpty":
+        "На прошлой неделе вы не играли. Ждём на этой!",
+    "recap.rounds":
+        "раундов",
+    "recap.minutes":
+        "минут игры",
+    "recap.days":
+        "дней игры",
+    "recap.records":
+        "новых рекордов",
+    "recap.newGames":
+        "новых игр",
+    "recap.streak":
+        "дней серии сейчас",
+    "recap.topGame":
+        "Чаще всего",
+    "recap.improved":
+        "Больше всего вырос: {skill} (+{n})",
+    "recap.yearTitle":
+        "Ваш {year} год",
+    "recap.yearOpen":
+        "Открыто до 15 февраля — как раз к Тету.",
+    "recap.gamesPlayed":
+        "игр сыграно",
+    "recap.longest":
+        "самая длинная серия (дней)",
+    "recap.topGames":
+        "Самые любимые игры",
+    "recap.topSkill":
+        "Сильный навык: {skill}",
+    "recap.cardAlt":
+        "Карточка итогов {year}",
+    "recap.download":
+        "Скачать изображение",
+    "recap.share":
+        "Поделиться",
+    "recap.shareText":
+        "Мой {year} в Game9K: {rounds} раундов, {games} игр. А у вас?",
+    "recap.publicNote":
+        "В изображении нет времени игры и баллов навыков.",
+    "recap.signInToShare":
+        "Войдите, чтобы поделиться итогами года.",
+    "quality.trial":
+        "На пробе",
+    "quality.badgeLabel":
+        "Оценка качества {q}. Почему игра на полке",
+    "quality.trialLabel":
+        "Игра на пробе. Почему она на полке",
+    "quality.sheetTitle":
+        "Почему эта игра на полке",
+    "quality.sheetIntro":
+        "Q (0–100) считается каждую ночь по тому, как люди играли в эту игру за 28 дней, в сравнении со всем каталогом.",
+    "quality.trialBody":
+        "У этой игры меньше 200 сессий за 28 дней — для Q мало. На пробе она проходит те же юридические, защитные и технические проверки, что и все.",
+    "quality.E":
+        "Вовлечённость",
+    "quality.D":
+        "Саморазвитие",
+    "quality.S":
+        "Общение и репосты",
+    "quality.T":
+        "Техника",
+    "quality.P":
+        "Качество и веселье",
+    "quality.M":
+        "Экономика",
+    "quality.E.hint":
+        "Время и раунды на игрока, возврат на след. день",
+    "quality.S.hint":
+        "Репосты на 1000 сессий, карточки результата",
+    "quality.P.hint":
+        "Оценка отборочной комиссии",
+    "quality.neutral":
+        "Пока не измеряется: нейтральное значение",
+    "quality.weight":
+        "вес {w}%",
+    "quality.close":
+        "Закрыть",
+    "reminder.label":
+        "Напоминание о задании дня",
+    "reminder.help":
+        "С 19:00, если вы сегодня не играли, в приложении появится короткая подсказка. Без писем и пушей. Хранится на этом устройстве.",
+    "reminder.off":
+        "Отключить",
+    "pin.add":
+        "Закрепить рекорд",
+    "pin.remove":
+        "Открепить",
+    "pin.done":
+        "Закреплено в профиле.",
+    "pin.limit":
+        "Уже закреплено 3 игры. Сначала открепите одну.",
+    "pin.noRecord":
+        "Рекорд ещё не синхронизирован. Попробуйте чуть позже.",
+    "pin.error":
+        "Не удалось закрепить. Попробуйте позже.",
+    "profile.highlights":
+        "Достижения",
+    "profile.level":
+        "Уровень",
+    "profile.longestStreak":
+        "самая длинная серия (дней)",
+    "profile.gamesPlayed":
+        "игр сыграно",
+    "profile.guideFrame":
+        "Рамка проводника: приглашённый друг вернулся играть",
+    "profile.pinned":
+        "Закреплённые рекорды",
+    "profile.points":
+        "{n} очков",
+    "play.removedTitle":
+        "Игра удалена",
+    "play.removedText":
+        "На Game9K нет карточных игр и игр с элементами азарта. Попробуйте другую.",
+    "play.showMore":
+        "Показать ещё",
+    "event.xmas.title":
+        "Рождество 2026",
+    "event.xmas.subtitle":
+        "14 дней, каждый день — зимняя игра, с 18 по 31 декабря. Играйте с группой друзей и получите значок «Рождество 2026».",
+    "event.phase.upcoming":
+        "Начнётся через {n} дн.",
+    "event.phase.live":
+        "Идёт сейчас",
+    "event.phase.ended":
+        "Завершено",
+    "event.today":
+        "Задание дня",
+    "event.todayDone":
+        "Готово! +100 очков события. До завтра.",
+    "event.calendar":
+        "Календарь на 14 дней",
+    "event.locked":
+        "Ещё закрыто",
+    "event.points":
+        "{n} очк.",
+    "event.myScore":
+        "Ваши очки",
+    "event.daysDone":
+        "Выполнено дней: {n}/{total}",
+    "event.badgeProgress":
+        "Выполните задание {target} дней, чтобы получить значок «Рождество 2026»",
+    "event.badgeEarned":
+        "Вы получили значок «Рождество 2026»",
+    "event.rules.title":
+        "Как начисляются очки",
+    "event.rules.challenge":
+        "Выполните задание дня: +100 очков",
+    "event.rules.rounds":
+        "Каждый раунд за день: +10 очков, не более +50 в день",
+    "event.rules.fair":
+        "Без призов, без оплаты, без ставок. Очки нужны только для сравнения с группой друзей.",
+    "event.boards":
+        "Таблицы групп друзей",
+    "event.boards.signIn":
+        "Войдите, чтобы увидеть таблицу с группами друзей",
+    "event.boards.empty":
+        "Вы ещё не в группе друзей. Создайте её и пригласите друзей.",
+    "event.boards.create":
+        "Создать группу",
+    "event.boards.paused":
+        "Показ приостановлен",
+    "event.boards.you":
+        "вы",
+    "event.banner.upcoming":
+        "Рождество 2026 через {n} дн.: 14 дней, 14 зимних игр",
+    "event.banner.live":
+        "Рождество 2026 идёт: день {day}/{total}",
+    "event.banner.cta":
+        "К событию",
+    "event.ended.note":
+        "Событие завершилось. Спасибо, что играли в Game9K!",
+    "event.error":
+        "Не удалось загрузить событие. Попробуйте через несколько минут.",
+    "badge.christmas2026.name":
+        "Рождество 2026",
+    "badge.christmas2026.desc":
+        "Выполните задание {target} дней во время «Рождества 2026»",
+    "adm.tabGrowth":
+        "Рост",
+    "growth.weekly":
+        "K-фактор по неделям",
+    "growth.kTarget":
+        "Цель K, этап 1: {low}–{high}",
+    "growth.week":
+        "Неделя",
+    "growth.active":
+        "Активные игроки",
+    "growth.shareClicks":
+        "Отправки",
+    "growth.invitesPerActive":
+        "Приглашений на игрока",
+    "growth.firstPlays":
+        "Новые игроки по ссылке",
+    "growth.conversion":
+        "Конверсия",
+    "growth.kStrict":
+        "Строгий K",
+    "growth.channels":
+        "Воронка отправок по каналам (8 недель)",
+    "growth.channel":
+        "Канал",
+    "growth.links":
+        "Создано ссылок",
+    "growth.opens":
+        "Открытия",
+    "growth.qualified":
+        "Вернулись в другой день",
+    "growth.retention":
+        "Удержание D1 / D7 / D30",
+    "growth.retentionNote":
+        "Новые игроки за 90 дней; в скобках — сколько из них можно учитывать.",
+    "growth.bySource":
+        "По источнику",
+    "growth.byGame":
+        "По первой игре",
+    "growth.source.link":
+        "По ссылке",
+    "growth.source.direct":
+        "Напрямую",
+    "growth.players":
+        "Игроки",
+    "growth.empty":
+        "Данных пока нет.",
+    "growth.error":
+        "Не удалось загрузить данные о росте.",
+    "reviewPrompt.text":
+        "Вы сыграли в {game} 3 раза. Сколько звёзд поставите?",
+    "reviewPrompt.guest":
+        "Войдите, чтобы оценить игру и помочь другим выбрать.",
+    "reviewPrompt.write":
+        "Написать отзыв",
+    "nav.pcConsole":
+        "Игры для ПК/консолей",
+    "pc.title":
+        "Игры для ПК и консолей",
+    "pc.lead":
+        "Отмечайте игры для ПК и консолей, в которые играете или хотите сыграть, и сравнивайте цены перед покупкой.",
+    "pc.searchPlaceholder":
+        "Поиск игр для ПК/консолей…",
+    "pc.popular":
+        "Популярное сейчас",
+    "gamepage.foldInfo":
+        "Сведения",
+    "gamepage.foldAbout":
+        "Об игре",
+    "gamepage.foldRelated":
+        "Похожие игры",
+    "roadmap.item.4.0.0.title":
+        "Этап 1 · Играй сразу, расти, зови друзей",
+    "roadmap.item.4.0.0.description":
+        "Game9K для всех: открыл и играешь, видишь свой прогресс, зовёшь друзей одной ссылкой.",
+    "roadmap.item.4.0.0.features.1":
+        "Более 1500 мгновенных игр, отобранных по оценке качества Q",
+    "roadmap.item.4.0.0.features.2":
+        "Карточки результатов, рекорды и вызовы друзьям по ссылке",
+    "roadmap.item.4.0.0.features.3":
+        "Ежедневное испытание и серия дней с днями отдыха",
+    "roadmap.item.4.0.0.features.4":
+        "Уровни, опыт, значки и профиль из шести навыков",
+    "roadmap.item.4.0.0.features.5":
+        "Группы друзей: общие серии и таблицы лидеров",
+    "roadmap.item.4.0.0.features.6":
+        "Итоги недели и года с карточкой для публикации",
+    "roadmap.item.4.0.0.features.7":
+        "Вход через Zalo; прогресс гостя сохраняется при входе",
+    "roadmap.item.4.0.0.features.8":
+        "Рождественское событие 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "Сначала Zalo; коэффициент K измеряется каждую неделю",
+    "roadmap.item.4.0.0.improvements.2":
+        "Ограничение времени игры для младше 18 на всех устройствах",
+    "roadmap.item.4.0.0.improvements.3":
+        "Аккуратнее на телефоне: нижние панели, аккордеоны, постепенная загрузка",
+    "roadmap.item.4.0.0.fixes.1":
+        "Удалены все карточные и азартные игры",
+    "roadmap.item.5.0.0.title":
+        "Этап 2 · Открыто для игровых студий",
+    "roadmap.item.5.0.0.description":
+        "Вьетнамские студии публикуют игры, видят статистику и зарабатывают; подписка Plus для тех, кто хочет поддержать.",
+    "roadmap.item.5.0.0.features.1":
+        "Портал студий: публикуйте игры, студии получают 65% дохода с трафика Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "Панель студии и мягкий тест перед выходом на витрину",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: финансирование студий по этапам",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: без рекламы и с полной историей",
+    "roadmap.item.5.0.0.features.5":
+        "Push-напоминания о ежедневном испытании (по желанию)",
+    "roadmap.item.5.0.0.improvements.1":
+        "Комнаты для совместной игры по ссылке — после юридической проверки",
+    "roadmap.item.6.0.0.title":
+        "Этап 3 · Game9K для бизнеса",
+    "roadmap.item.6.0.0.description":
+        "Встраивание отобранного каталога в приложения партнёров (кошельки, банки, операторы).",
+    "roadmap.item.6.0.0.features.1":
+        "White-label-версия для первых 1–2 пилотных партнёров",
+    "roadmap.item.6.0.0.features.2":
+        "Публичная страница Game9K для бизнеса",
+    "about.reasonsTitle":
+        "10 причин играть на Game9K",
+    "about.reason1Title":
+        "Вьетнамский в основе",
+    "about.reason1Text":
+        "Интерфейс, поиск и справка на вьетнамском и ещё 11 языках.",
+    "about.reason2Title":
+        "Быстрые игры — в приоритете",
+    "about.reason2Text":
+        "Время загрузки измеряется и входит в оценку качества; медленные игры опускаются ниже.",
+    "about.reason3Title":
+        "Сначала — для телефона",
+    "about.reason3Text":
+        "Ничего не нужно устанавливать; страницы грузятся постепенно, крупные кнопки, формы снизу экрана.",
+    "about.reason4Title":
+        "Отобранная витрина с открытыми оценками",
+    "about.reason4Text":
+        "У каждой игры есть оценка Q — нажмите, чтобы узнать, почему её выбрали.",
+    "about.reason5Title":
+        "Видите свой рост",
+    "about.reason5Text":
+        "Уровни, рекорды, шесть навыков, серии и итоги года — по всем вашим играм.",
+    "about.reason6Title":
+        "Зовите друзей через Zalo",
+    "about.reason6Text":
+        "Отправьте карточку результата или ссылку-вызов; группы друзей делят серии и таблицы лидеров.",
+    "about.reason7Title":
+        "Испытание каждый день",
+    "about.reason7Text":
+        "Ежедневное испытание, серия с днями отдыха и сезонные события вроде Рождества.",
+    "about.reason8Title":
+        "В рамках закона Вьетнама",
+    "about.reason8Text":
+        "Ограничение времени для младше 18; без карточных и азартных игр.",
+    "about.reason9Title":
+        "Играйте сейчас, аккаунт потом",
+    "about.reason9Text":
+        "Прогресс хранится на устройстве; войдите через Zalo, чтобы он был на всех устройствах.",
+    "about.reason10Title":
+        "Прозрачно, без денег за клики",
+    "about.reason10Text":
+        "Формула отбора открыта; никаких денежных бонусов за приглашения и накрученных цифр.",
+    "adm.tabCuration":
+        "Отбор игр",
+    "cur.shelf.FEATURED":
+        "Избранное",
+    "cur.shelf.SHELF":
+        "На витрине",
+    "cur.shelf.TRIAL":
+        "На пробе",
+    "cur.shelf.HIDDEN":
+        "Скрыто",
+    "cur.shelf.REMOVED":
+        "Удалено",
+    "cur.all":
+        "Все",
+    "cur.search":
+        "Поиск по названию…",
+    "cur.snapshot":
+        "Q рассчитан {date}",
+    "cur.loadError":
+        "Не удалось загрузить список.",
+    "cur.empty":
+        "Нет подходящих игр.",
+    "cur.page":
+        "Страница {page}/{pages}",
+    "cur.prev":
+        "Назад",
+    "cur.next":
+        "Далее",
+    "cur.sessions":
+        "{n} загрузок / 28 дн.",
+    "cur.colShelf":
+        "Витрина",
+    "cur.colAge":
+        "Возраст",
+    "cur.ageAll":
+        "Для всех",
+    "cur.colSkill1":
+        "Основной навык",
+    "cur.colSkill2":
+        "Доп. навык",
+    "cur.noSkill":
+        "Нет",
+    "cur.colPanel":
+        "Оценка жюри P (0–100)",
+    "cur.reason":
+        "Причина (для команды модераторов)",
+    "cur.save":
+        "Сохранить",
+    "cur.saved":
+        "Сохранено",
+    "cur.error":
+        "Не удалось сохранить",
+    "cur.reasonRequired":
+        "Чтобы скрыть или удалить игру, укажите причину",
+    "adm.tabStudio":
+        "Студии",
+    "studio.title":
+        "Портал студий",
+    "studio.lead":
+        "Размещайте HTML5-игры вашей студии на Game9K. Команда Game9K проверяет каждую игру до того, как её увидят игроки.",
+    "studio.signIn":
+        "Войдите, чтобы открыть студию или отправить игру.",
+    "studio.ageOnly":
+        "Портал студий доступен с 18 лет. Сначала укажите год рождения.",
+    "studio.setBirthYear":
+        "Указать год рождения",
+    "studio.termsPending":
+        "Условия для студий ждут проверки юристом. До этого портал открывается только по коду-приглашению, и Game9K пока не делится доходом.",
+    "studio.roleOwner":
+        "Владелец",
+    "studio.roleMember":
+        "Участник",
+    "studio.suspended":
+        "Приостановлена",
+    "studio.submitGame":
+        "Отправить игру",
+    "studio.noGames":
+        "Студия ещё не отправила ни одной игры.",
+    "studio.waiting":
+        "Ожидание {n} раб. дн. (цель — не более {max})",
+    "studio.note":
+        "Комментарий Game9K",
+    "studio.resubmit":
+        "Исправить и отправить снова",
+    "studio.resubmitOnce":
+        "Отправить снова (осталась 1 попытка)",
+    "studio.openTitle":
+        "Открыть студию",
+    "studio.openAnother":
+        "Открыть ещё одну студию",
+    "studio.openLead":
+        "Введите 8-значный код-приглашение от Game9K. Код действует один раз и истекает через 30 дней. Можно состоять максимум в 3 студиях.",
+    "studio.code":
+        "Код-приглашение",
+    "studio.name":
+        "Название студии",
+    "studio.email":
+        "Контактный e-mail",
+    "studio.open":
+        "Открыть студию",
+    "studio.opened":
+        "Студия открыта. Теперь можно отправить игру.",
+    "studio.submitTitle":
+        "Отправить игру",
+    "studio.resubmitTitle":
+        "Повторная отправка игры",
+    "studio.lastChance":
+        "Это единственная повторная отправка после отказа. Исправьте все пункты из комментария.",
+    "studio.f.title":
+        "Название игры",
+    "studio.f.url":
+        "Ссылка на игру",
+    "studio.f.urlHint":
+        "Начинается с https:// и должна открываться во встроенном фрейме (iframe не блокируется).",
+    "studio.f.category":
+        "Категория",
+    "studio.f.age":
+        "Возрастной рейтинг",
+    "studio.f.skill":
+        "Основной навык",
+    "studio.f.orientation":
+        "Ориентация экрана",
+    "studio.f.desc":
+        "Краткое описание (на вьетнамском, 20–500 символов)",
+    "studio.f.sdk":
+        "Игра передаёт очки через SDK Game9K",
+    "studio.orient.PORTRAIT":
+        "Портретная",
+    "studio.orient.LANDSCAPE":
+        "Альбомная",
+    "studio.orient.BOTH":
+        "Обе",
+    "studio.status.SUBMITTED":
+        "Отправлено",
+    "studio.status.IN_QA":
+        "На проверке",
+    "studio.status.APPROVED":
+        "Одобрено",
+    "studio.status.CHANGES":
+        "Нужны правки",
+    "studio.status.REJECTED":
+        "Отклонено",
+    "studio.gatesTitle":
+        "4 обязательства студии",
+    "studio.gatesNote":
+        "Команда Game9K проверяет все 4 пункта. Ложное заявление — отказ.",
+    "studio.gate.legal":
+        "Право и контент",
+    "studio.gate.legalText":
+        "без азартных игр, без карточных игр, без призов, обмениваемых на деньги.",
+    "studio.gate.safety":
+        "Безопасность",
+    "studio.gate.safetyText":
+        "никакого открытого чата с незнакомцами; никаких SDK слежения без согласия игрока.",
+    "studio.gate.fair":
+        "Честность",
+    "studio.gate.fairText":
+        "без рекламы до первой игры и посреди уровня; без платных лутбоксов.",
+    "studio.gate.tech":
+        "Техника",
+    "studio.gate.techText":
+        "загружается за 5 секунд на Android среднего класса по 4G; играбельна на телефоне.",
+    "studio.send":
+        "Отправить на проверку",
+    "studio.sendAgain":
+        "Отправить на проверку снова",
+    "studio.err.code":
+        "Код неверный, уже использован или истёк.",
+    "studio.err.limit":
+        "Вы уже состоите в 3 студиях — это максимум.",
+    "studio.err.locked":
+        "Эту заявку больше нельзя отправить повторно.",
+    "studio.err.missing":
+        "Студия или заявка не найдены. Начните заново с портала студий.",
+    "studio.err.gates":
+        "Отметьте все 4 обязательства перед отправкой.",
+    "studio.err.input":
+        "Некоторые поля заполнены неверно. Проверьте длину, ссылку https:// и категорию.",
+    "studio.err.generic":
+        "Что-то пошло не так. Попробуйте ещё раз.",
+    "stq.invitesTitle":
+        "Коды-приглашения студий",
+    "stq.notePlaceholder":
+        "Заметка (ожидаемое название студии)",
+    "stq.makeInvite":
+        "Создать код",
+    "stq.codeOnce":
+        "Код показывается один раз — отправьте его студии сейчас:",
+    "stq.expires":
+        "истекает",
+    "stq.expired":
+        "Истёк",
+    "stq.used":
+        "Использован",
+    "stq.queueTitle":
+        "Игры от студий",
+    "stq.waitingDays":
+        "ждёт {n} раб. дн.",
+    "stq.resubmits":
+        "повторно {n} раз",
+    "stq.lastNote":
+        "Прошлый комментарий",
+    "stq.notePlaceholderReview":
+        "Комментарий для студии (обязателен при запросе правок или отказе)",
+    "stq.noteRequired":
+        "Для запроса правок или отказа нужен комментарий для студии.",
+    "stq.action.take":
+        "Взять на проверку",
+    "stq.action.changes":
+        "Запросить правки",
+    "stq.action.reject":
+        "Отклонить",
+    "stq.action.approve":
+        "Одобрить",
+    "footer.forStudios":
+        "Для игровых студий",
+    "studio.f.image":
+        "Ссылка на обложку",
+    "studio.f.imageHint":
+        "Квадратное изображение, https://, не меньше 512×512. Показывается на карточке игры.",
+    "studio.viewStats":
+        "Смотреть статистику",
+    "studio.openGame":
+        "Открыть игру",
+    "stq.inArcade":
+        "В каталоге, открыть",
+    "cur.studioGame":
+        "Игра студии",
+    "cur.trialEnds":
+        "тест до {date}",
+    "sg.trialTitle":
+        "Мягкий тест на 14 дней",
+    "sg.trialDay":
+        "День {day} из {total}, окончание {end}. Игра на полке «Новое» вместе с другими играми на тесте.",
+    "sg.trialEnded":
+        "Тест завершился {end}. Команда Game9K решит, на какую полку поставить игру.",
+    "sg.advice.running":
+        "тест идёт",
+    "sg.advice.shelf":
+        "рекомендация: поставить на полку",
+    "sg.advice.extend":
+        "рекомендация: ещё 30 дней теста",
+    "sg.advice.return":
+        "рекомендация: вернуть с отчётом",
+    "sg.advice.no_data":
+        "пока мало данных для Q",
+    "sg.adviceRule":
+        "Правило: Q от 65 — на полку, 50–64 — ещё 30 дней, ниже 50 — возврат с отчётом. Решение за командой Game9K.",
+    "sg.numbersTitle":
+        "Данные с {from} по {to}",
+    "sg.m.loads":
+        "Загрузки",
+    "sg.m.fastPct":
+        "Загрузка быстрее 5 с",
+    "sg.m.players":
+        "Игроки",
+    "sg.m.rounds":
+        "Раунды",
+    "sg.m.minutesPerPlayer":
+        "Минут на игрока",
+    "sg.m.d1Pct":
+        "Вернулись на следующий день (D1)",
+    "sg.m.shares":
+        "Репосты",
+    "sg.median":
+        "Медиана категории",
+    "sg.above":
+        "выше",
+    "sg.below":
+        "ниже",
+    "sg.privacy":
+        "Медиана показывается, только если в категории есть данные минимум по 3 другим играм. Цифры другой игры здесь никогда не показываются.",
+    "stq.gatesTitle":
+        "Проверить 4 обязательства",
+    "stq.verdict.pass":
+        "Пройдено",
+    "stq.verdict.fail":
+        "Не пройдено",
+    "stq.gatesRequired":
+        "Одобрить можно, только когда все 4 обязательства отмечены как пройденные.",
+    "studio.failedGates":
+        "Невыполненные обязательства",
+    "push.label":
+        "Уведомлять в 19:00 на этом устройстве",
+    "push.help":
+        "Одно уведомление в день, если вы ещё не прошли испытание. Можно выключить в любой момент.",
+    "push.denied":
+        "Браузер блокирует уведомления Game9K. Разрешите их в настройках браузера, чтобы включить.",
+    "push.error":
+        "Не удалось включить уведомления. Попробуйте позже.",
+    "push.dailyTitle":
+        "Сегодняшнее испытание ждёт",
+    "push.dailyBody":
+        "{game} · пройдите, чтобы сохранить серию.",
+    "push.dailyBodyNoGame":
+        "Пройдите, чтобы сохранить серию.",
+    "event.tet.title":
+        "Лунный Новый год 2027",
+    "event.tet.subtitle":
+        "14 дней праздника Тет, с 23-го дня последнего лунного месяца до 7-го дня нового года (30 янв.–12 февр.), каждый день — новая игра. Играйте с группой друзей и получите значок «Лунный Новый год 2027».",
+    "event.tet.banner.upcoming":
+        "Лунный Новый год 2027 через {n} дн.: 14 дней, 14 праздничных игр",
+    "event.tet.banner.live":
+        "Лунный Новый год 2027 идёт: день {day}/{total}",
+    "event.tet.badgeProgress":
+        "Выполните задание {target} дней, чтобы получить значок «Лунный Новый год 2027»",
+    "event.tet.badgeEarned":
+        "Вы получили значок «Лунный Новый год 2027»",
+    "badge.tet2027.name":
+        "Лунный Новый год 2027",
+    "badge.tet2027.desc":
+        "Выполните задание {target} дней во время события «Лунный Новый год 2027»",
+    "play.ownNote":
+        "Игра от Game9K: счёт сохраняется, можно бросить вызов другу.",
+    "studio.f.sdkHelp":
+        "Вызывайте G9K.roundStart() в начале раунда и G9K.roundEnd(score) в конце. Файл:",
+};
+
+export default ru;

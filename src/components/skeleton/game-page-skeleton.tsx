@@ -5,7 +5,7 @@ import { GameInfoSkeleton } from './game-info-skeleton';
 
 export const GamePageSkeleton: React.FC = () => {
   return (
-    <main className="transition-colors duration-200 pt-16 relative min-h-screen animate-pulse">
+    <main className="transition-colors duration-200 pt-16 sm:pt-32 lg:pt-16 relative min-h-screen animate-pulse">
       <Navbar />
       <div className="relative z-10">
         {/* Hero Section Skeleton */}

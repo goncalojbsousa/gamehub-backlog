@@ -1,6 +1,7 @@
 # Skill: Async-first loading — early data first, heavy data later
 
-**Status:** active project convention (applied in rounds 44–45).
+**Status:** active project convention (applied in rounds 44–45; static frame and
+hidden failures since 16/12/2026).
 **When to apply:** any time you add or change a page, route, or data fetch —
 especially if a page feels slow, shows a spinner before its content, or a
 review says it is "loading very slowly".
@@ -16,6 +17,32 @@ Split every page's data into two buckets and load them in this order:
 
 If a page waits for heavy data before showing early data, it is wrong —
 restructure it.
+
+## Static first (since 16/12/2026)
+
+Pages are prebuilt and shared by everybody; personal data loads in the browser
+in parallel. Four rules keep it that way:
+
+1. **The root layout reads nothing from the request.** No `cookies()`,
+   `headers()` or `auth()` in `src/app/layout.tsx` or anything it renders on the
+   server: one such read makes *every* page dynamic. Who is signed in comes from
+   `SessionProvider` through `useUser()`; while `isLoading` is true show neither
+   the account nor a sign-in prompt. After `npm run build`, `/`, `/pc`, `/play`
+   and `/daily` must be listed with `○`.
+   `/play/[id]` stays dynamic on purpose: a cached copy could show a removed
+   game once more.
+2. **Outside services have a time limit and a cache.** Use `cachedRead` (never
+   stores a failure, keeps the last good value) and `optional(ms, work, fallback)`
+   from `src/lib/within.ts` for extras such as prices.
+3. **A block that fails to load is not there.** No error box and no endless
+   skeleton for shelves, IGDB results, reviews or the ledger. Where nothing else
+   is left, offer instant-play games (`<PlayNow>`). Two exceptions: a button the
+   player pressed must say that it failed, and a page about the player's own data
+   must not look as if the data were gone. Never replace "could not ask" by
+   "does not exist".
+4. **One language per visitor.** Strings live in `src/constants/i18n/<locale>.ts`.
+   Importing `translations` as a value in a client component puts all 12 (1 MB)
+   into every page; use `useLanguage()`.
 
 ## Anti-patterns and their fixes (with repo examples)
 
@@ -57,8 +84,8 @@ The session callback in `src/lib/auth/authConfig.ts` reads the DB, so every
 plus helper server actions that each call it again multiplies that per page.
 
 **Fix:** call `auth()` once, keep the session object, read fields from it;
-only query what the session does not carry (role). See
-`src/context/userDataFetcher.tsx`.
+the role travels with the session for the interface. Admin routes check the
+database themselves (`src/lib/admin/requireAdmin.ts`).
 
 ### 5. Static data fetched over the network
 Deploy-time constants (rule books, category lists, feature flags that only
@@ -73,13 +100,13 @@ exists for external consumers.
 A client component that starts with `loading = true` and only fills from a
 fetch shows a spinner for data the server could have resolved during SSR.
 
+Only for pages that are rendered per request anyway (a profile): a page that can
+be prebuilt must stay so, and loads personal data in the browser (rule 1 above;
+`/gamification` does).
+
 **Fix:** SSR-prefetch the early part in `page.tsx`, pass it as
 `initialX` props, seed `useState` with it, and let the existing client fetch
 run as *revalidation* (or load only the heavy part). Examples:
-- `/gamification`: `buildMePayload` + `buildLinksPayload` run in
-  `src/app/gamification/page.tsx` during SSR; the client keeps its 60 s poll.
-  The API routes call the **same builders** (`src/lib/gamification/mePayload.ts`,
-  `linksPayload.ts`) so the JSON shape cannot drift.
 - Profile header counts: prefetched in `src/app/user/[username]/page.tsx`,
   seeded into `profile.tsx` state; the IGDB grid still loads async after.
 

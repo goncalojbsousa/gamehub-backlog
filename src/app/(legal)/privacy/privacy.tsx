@@ -22,7 +22,7 @@ export const PrivacyPage: React.FC = () => {
     };
 
     return (
-        <main className="transition-colors duration-200 pt-16 relative min-h-screen bg-background" style={mainStyle}>
+        <main className="transition-colors duration-200 pt-16 sm:pt-32 lg:pt-16 relative min-h-screen bg-background" style={mainStyle}>
             <Navbar />
             
             {/* Background Pattern */}
@@ -34,7 +34,7 @@ export const PrivacyPage: React.FC = () => {
                     <div className="max-w-4xl mx-auto">
                         <LegalNavbar />
                         
-                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-on-load animate-slide-in-up">
+                        <div className="bg-color_sec rounded-xl shadow-lg border border-border_detail p-8 animate-slide-in-up">
                             {locale === 'vi' ? <PrivacyVi /> : <Privacy />}
                         </div>
                     </div>

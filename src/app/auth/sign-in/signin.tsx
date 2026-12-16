@@ -69,7 +69,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
     };
 
     return (
-        <main className="transition-colors duration-200 pt-24 relative min-h-screen bg-background" style={mainStyle}>
+        <main className="transition-colors duration-200 pt-20 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
             {/* Hero Section */}
             <div className="relative overflow-hidden">
                 {/* Animated Background Pattern */}
@@ -81,7 +81,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                         <div className="flex justify-center items-center min-h-[60vh]">
                             <div className="w-full max-w-md">
                                 {/* Login Card */}
-                                <div className="animate-on-load animate-slide-in-up">
+                                <div className="animate-slide-in-up">
                                     <div className="bg-color_sec border border-border_detail rounded-2xl shadow-2xl p-8 text-center">
                                         {/* Logo and Title */}
                                         <div className="flex flex-col items-center mb-8">

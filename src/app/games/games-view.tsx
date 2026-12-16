@@ -41,7 +41,7 @@ export function GamesView({
     const pageHref = (n: number) => href(n, sort);
 
     return (
-        <main className="min-h-screen bg-background pt-36 transition-colors duration-200 sm:pt-32 lg:pt-24">
+        <main className="min-h-screen bg-background pt-20 transition-colors duration-200 sm:pt-32 lg:pt-24">
             <Navbar />
 
             <div className="container mx-auto px-4 py-6 lg:px-8">

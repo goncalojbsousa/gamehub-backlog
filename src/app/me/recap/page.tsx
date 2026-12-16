@@ -6,7 +6,7 @@ export const metadata = { title: 'Tổng kết — Game9K', robots: { index: fal
 
 export default function MyRecapPage() {
     return (
-        <main className="relative min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <MyRecapView />
             <div className="mt-16">

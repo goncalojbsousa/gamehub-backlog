@@ -7,7 +7,7 @@ import { GameSectionSkeleton } from '@/src/components/skeleton';
 
 const SearchLoading: React.FC = () => {
   return (
-    <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative min-h-screen bg-background">
+    <main className="transition-colors duration-200 pt-20 sm:pt-32 lg:pt-24 relative min-h-screen bg-background">
       <Navbar />
 
       {/* Search Header Skeleton */}

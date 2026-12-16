@@ -1,6 +1,6 @@
 # Tiến độ Giai đoạn 1
 
-Cập nhật: 16/12/2026. Mọi dòng trong bảng đã gộp vào `main` (PR #76–#84). Mỗi màn đã có test tự động và được chạy thử trên trình duyệt với dữ liệu mẫu.
+Cập nhật: 16/12/2026. Các dòng trong bảng đã gộp vào `main` (PR #76–#92); riêng “Tải trang” nằm ở PR #94. Mỗi màn đã có test tự động và được chạy thử trên trình duyệt với dữ liệu mẫu.
 
 ## Đã xong
 
@@ -35,8 +35,12 @@ Cập nhật: 16/12/2026. Mọi dòng trong bảng đã gộp vào `main` (PR #7
 | F3 | Trang Giới thiệu theo 10 lý do; bản nháp tiếng Việt Điều khoản và Quyền riêng tư (chờ luật sư) | `aec13fe` |
 | D4 | Tài khoản mới có hồ sơ riêng tư mặc định | `d41e7d9` |
 | E5 (duyệt game) | Tab “Duyệt game” đứng đầu trang quản trị: sửa kệ, độ tuổi, kỹ năng, điểm P; ẩn/gỡ phải ghi lý do; có nhật ký quản trị | `cd03497` |
+| Điểm bất thường | Điểm vượt phân vị 99,9 của game bị gắn cờ, không lên bảng | PR #90, `20261217100000_implausible_scores` |
+| Game tự làm | Bốn game của Game9K có gửi điểm, để thách đấu bạn bè dùng được | PR #88, `20261217090000_own_games` |
+| Dọn kho | Gỡ 8 game chết hoặc nhúng quảng cáo xấu; `npm run check:games` để rà lại kho | PR #91, `20261217110000_remove_dead_unsafe_games` |
+| Tải trang | Trang dựng sẵn, phần còn lại tải song song, lỗi thì ẩn; chỉ tải ngôn ngữ đang dùng (`docs/async-first-loading.md`) | PR #94 |
 
-Cả 44 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum (đối chiếu ngày 16/12/2026). `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
+Cả 45 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp checksum (đối chiếu ngày 16/12/2026). `npm run test:db` chạy lại toàn bộ trên PGlite trước khi áp.
 
 ## Quyết định đã tự đưa ra (có thể đổi)
 
@@ -61,7 +65,5 @@ Cả 44 migration đã áp lên Supabase, kèm dòng `_prisma_migrations` khớp
 
 ## Chưa làm
 
-- **Chấm điểm bất thường:** đã viết ở PR #90, migration `20261217100000_implausible_scores` đã áp lên Supabase (16/12/2026); còn chờ gộp PR.
-- **Bốn game tự làm có gửi điểm:** đã viết ở PR #88, migration `20261217090000_own_games` đã áp lên Supabase (16/12/2026); còn chờ gộp PR.
 - **C4** (phòng chơi chung): ngoài phạm vi Giai đoạn 1.
 - **Sự kiện Tết Đinh Mùi 2027:** đã làm (16/12/2026), `/events/tet-2027`, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027), 14 thử thách lên lịch bằng migration `20261216170000_tet_2027_challenges`, huy hiệu `tet2027` (10 ngày). Khung sự kiện nay là danh sách `SEASONAL_EVENTS` trong `src/lib/events/seasonal.ts`: thêm sự kiện mới = thêm một mục (ngày, màu, câu chữ, huy hiệu) và một migration lịch thử thách. Chủ dự án có thể đổi game từng ngày ở tab quản trị “Thử thách ngày” trước khi ngày đó tới.

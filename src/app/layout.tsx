@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
-import UserDataFetcher from "@/src/context/userDataFetcher";
+import { UserProvider } from "@/src/context/userContext";
 import { ThemeProvider } from "@/src/context/themeContext";
 import { LanguageProvider } from "@/src/context/languageContext";
 import { GameStatusProvider } from "@/src/context/gameStatusContext";
@@ -13,16 +13,20 @@ import { SignInSavedToast } from "@/src/components/sign-in-saved-toast";
 import { DailyReminder } from "@/src/components/daily/daily-reminder";
 import { BirthYearSheet } from "@/src/components/age/birth-year-sheet";
 import LocaleCookieSync from "@/src/components/locale-cookie-sync";
-import { locales } from "@/src/constants/locales";
-import { localeFromCookie } from "@/src/lib/localeFromCookie";
+import { defaultLocale, locales, LOCALE_STORAGE_KEY } from "@/src/constants/locales";
 import { translations } from "@/src/constants/translations";
 import { OG_LOCALES } from "@/src/constants/ogLocales";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export async function generateMetadata(): Promise<Metadata> {
+/**
+ * Metadata in the default language: reading the visitor's language here would
+ * force every page to be rendered per request. Crawlers send no cookie, so they
+ * have always seen this version.
+ */
+export function generateMetadata(): Metadata {
   const baseUrl = process.env.NEXTAUTH_URL || "game9khub.vercel.app";
-  const locale = await localeFromCookie();
+  const locale = defaultLocale;
   const t = translations[locale];
   const title = t["meta.title"];
   const description = t["meta.description"];
@@ -66,18 +70,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
+/**
+ * The frame around every page. It must not read cookies, headers or the
+ * session: one such read makes all pages dynamic, and the visitor waits for a
+ * server instead of getting the prebuilt page (docs/async-first-loading.md).
+ * Theme and language are applied by the inline script before the first paint;
+ * who is signed in arrives through `SessionProvider` afterwards.
+ */
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Same cookie the metadata reads: without it the server would announce every
-  // visitor as English (and LTR) until the client boundary took over.
-  const locale = await localeFromCookie();
-  const dir = locales.find((l) => l.code === locale)?.dir ?? "ltr";
-
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning>
+    <html lang={defaultLocale} dir="ltr" suppressHydrationWarning>
       <head>
         <script
           suppressHydrationWarning
@@ -90,6 +96,14 @@ export default async function RootLayout({
                 } catch (e) {
                   document.documentElement.setAttribute('data-theme', 'light');
                 }
+                try {
+                  var dirs = ${JSON.stringify(Object.fromEntries(locales.map((l) => [l.code, l.dir])))};
+                  var lang = localStorage.getItem('${LOCALE_STORAGE_KEY}');
+                  if (lang && dirs[lang]) {
+                    document.documentElement.lang = lang;
+                    document.documentElement.dir = dirs[lang];
+                  }
+                } catch (e) {}
               })();
             `,
           }}
@@ -100,7 +114,7 @@ export default async function RootLayout({
           <LocaleCookieSync />
           <ThemeProvider>
           <SessionProvider refetchInterval={0} refetchOnWindowFocus={false}>
-            <UserDataFetcher>
+            <UserProvider>
               <GameStatusProvider>
                 <PlayerProvider>
                   <BannedUserMessage />
@@ -111,7 +125,7 @@ export default async function RootLayout({
                   {children}
                 </PlayerProvider>
               </GameStatusProvider>
-            </UserDataFetcher>
+            </UserProvider>
           </SessionProvider>
           </ThemeProvider>
         </LanguageProvider>

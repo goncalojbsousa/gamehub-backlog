@@ -103,3 +103,42 @@ test('transient sync failures back off; permanent rejections leave the outbox', 
     const r3 = await flushOutbox({ ...identity, registered: true }, { fetchImpl });
     assert.equal(r3.sent, 0);
 });
+
+/** A server that no longer knows the guest until it registers again. */
+function forgetfulServer(registerStatus: number) {
+    const urls: string[] = [];
+    let known = false;
+    const fetchImpl = (async (url: string, init: RequestInit) => {
+        urls.push(url);
+        const body = JSON.parse(String(init.body));
+        if (url === '/api/player/register') {
+            known = registerStatus < 300;
+            return new Response('{}', { status: registerStatus });
+        }
+        if (!known) return new Response(JSON.stringify({ error: 'Unknown', code: 'player.unknown' }), { status: 401 });
+        return new Response(JSON.stringify({ accepted: body.events.map((e: any) => e.clientEventId), rejected: [] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    return { urls, fetchImpl };
+}
+
+test('a guest the server forgot registers again and loses no round', async () => {
+    const guest = await getOrCreateGuest();
+    await recordEvent(guest.playerId, { kind: 'play', type: 'ROUND_END', gameSlug: 'tetrix', score: 9 });
+    const identity = { kind: 'guest' as const, playerId: guest.playerId, secret: guest.secret, registered: true, ephemeral: false as const };
+    const { urls, fetchImpl } = forgetfulServer(201);
+    const result = await flushOutbox(identity, { fetchImpl });
+    assert.deepEqual(urls, ['/api/player/sync', '/api/player/register', '/api/player/sync']);
+    assert.equal(result.identityError, undefined);
+    assert.equal(await pendingCount(guest.playerId), 0);
+});
+
+test('a guest the server keeps refusing is tried once per flush, and its rounds stay on the device', async () => {
+    const guest = await getOrCreateGuest();
+    await recordEvent(guest.playerId, { kind: 'play', type: 'ROUND_END', gameSlug: 'tetrix', score: 9 });
+    const identity = { kind: 'guest' as const, playerId: guest.playerId, secret: guest.secret, registered: true, ephemeral: false as const };
+    const { urls, fetchImpl } = forgetfulServer(409);
+    const result = await flushOutbox(identity, { fetchImpl });
+    assert.deepEqual(urls, ['/api/player/sync', '/api/player/register']);
+    assert.ok(result.identityError);
+    assert.equal(await pendingCount(guest.playerId), 1);
+});

@@ -222,30 +222,16 @@ select:focus {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Slide in up animation */
+/* Slide in up animation. Movement only: content that has arrived is readable
+   from the first frame, never faded in (docs/async-first-loading.md). */
 @keyframes slide-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+  from {
+    transform: translateY(16px);
   }
 }
 
 .animate-slide-in-up {
-  opacity: 0;
-  animation: slide-in-up 0.6s ease-out forwards;
-}
-
-/* Initial visibility control for animated elements */
-.animate-on-load {
-  opacity: 0;
-}
-
-.animate-on-load.animate-slide-in-up {
-  animation: slide-in-up 0.6s ease-out forwards;
+  animation: slide-in-up 0.35s ease-out;
 }
 
 /* Filter animations */

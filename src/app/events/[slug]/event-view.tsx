@@ -51,7 +51,6 @@ export function EventView({ slug }: { slug: string }) {
                 <p className={`mt-2 max-w-xl ${event.theme.subtitle}`}>{t(event.copy.subtitle)}</p>
             </header>
 
-            {failed ? <p className="mt-6 rounded-lg border border-border_detail bg-color_sec p-6 text-color_text_sec">{t('event.error')}</p> : null}
             {!data && !failed ? <div className="mt-6 h-48 animate-pulse rounded-lg border border-border_detail bg-color_sec" aria-busy="true" /> : null}
 
             {data ? (
@@ -63,9 +62,9 @@ export function EventView({ slug }: { slug: string }) {
                     <ScoreCard data={data} t={t} event={event} />
                     <Calendar data={data} t={t} />
                     <Boards data={data} t={t} slug={slug} />
-                    <Rules t={t} event={event} />
                 </>
             ) : null}
+            <Rules t={t} event={event} />
         </div>
     );
 }

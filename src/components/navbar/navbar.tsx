@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { NavbarLinks } from "@/src/components/navbar/navbar-links";
-import NavbarSession, { NavbarSessionFallback } from "@/src/components/navbar/navbar-session";
+import NavbarSession from "@/src/components/navbar/navbar-session";
 import { SearchInput } from "@/src/components/navbar/search/navbar-search";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { MenuOpen } from "@/src/components/svg/menu/menu-open";
@@ -10,7 +10,6 @@ import ThemeToggle from "../theme-toggle";
 import LanguageToggle from "@/src/components/language-toggle";
 import GamificationHud from "@/src/components/gamification-hud";
 import { useLanguage } from "@/src/context/languageContext";
-import { Suspense } from "react";
 
 /**
  * Main navigation bar component
@@ -85,13 +84,8 @@ export const Navbar = () => {
                         <ThemeToggle />
                     </div>
 
-                    {/* The account menu or the sign-in button. Behind its own
-                        boundary: it is the only part of the navbar that needs the
-                        session, and holding the whole document back for it was
-                        costing the homepage its first paint. */}
-                    <Suspense fallback={<NavbarSessionFallback />}>
-                        <NavbarSession />
-                    </Suspense>
+                    {/* The account menu or the sign-in button, once the session is known. */}
+                    <NavbarSession />
                 </div>
             </div>
 

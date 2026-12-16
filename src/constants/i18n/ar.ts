@@ -1,0 +1,2856 @@
+import type { Catalogue } from './vi';
+
+const ar: Catalogue = {
+    "nav.home":
+        "الرئيسية",
+    "nav.search":
+        "بحث",
+    "nav.openSearch":
+        "فتح البحث",
+    "nav.closeSearch":
+        "إغلاق البحث",
+    "nav.menu":
+        "القائمة",
+    "nav.searchPlaceholder":
+        "ابحث عن الألعاب...",
+    "nav.signIn":
+        "تسجيل الدخول",
+    "nav.language":
+        "اللغة",
+    "nav.languageChange":
+        "تغيير اللغة",
+    "theme.enableLight":
+        "تفعيل الوضع الفاتح",
+    "theme.enableDark":
+        "تفعيل الوضع الداكن",
+    "footer.navigation":
+        "التنقل",
+    "footer.legal":
+        "قانوني",
+    "footer.about":
+        "حول",
+    "footer.terms":
+        "شروط الخدمة",
+    "footer.privacy":
+        "سياسة الخصوصية",
+    "footer.aboutGame9K":
+        "حول Game9K",
+    "footer.roadmap":
+        "خارطة الطريق",
+    "footer.rights":
+        "جميع الحقوق محفوظة.",
+    "footer.poweredBy":
+        "بيانات الألعاب مقدمة من",
+    "home.title":
+        "Game9K",
+    "home.trending":
+        "الرائج الآن",
+    "home.bestOf2024":
+        "الأفضل في 2026",
+    "home.recentlyReleased":
+        "صدر حديثًا",
+    "home.comingSoon":
+        "قريبًا",
+    "game.openLater":
+        "لا يمكن فتح صفحة هذه اللعبة الآن. في هذه الأثناء، جرّب إحدى الألعاب أدناه.",
+    "games.none":
+        "لم يتم العثور على ألعاب",
+    "intro.subtitle":
+        "**قائمة مهام لألعاب \"تستحق اللعب\"** تملكها بالفعل أو تنوي لعبها لكن لم يتسنَّ لك البدء أو الإنهاء بعد. تساعدك على **إدارة مكتبتك الشخصية** وترتيب أيّ لعبة أولًا وأيّها لاحقًا، حتى لا تشعر بالتشتت ولا يفوتك شيء. تكون مفيدة غالبًا **قبل اللعب أو أثناءه** (تابع التقدم: لم تبدأ، ألعبها الآن، مكتملة، متوقفة مؤقتًا).",
+    "intro.joinGamers":
+        "انضم إلى مجتمع اللاعبين",
+    "intro.openBacklog":
+        "افتح قائمة مهامي",
+    "intro.f1Title":
+        "قائمة ألعابك \"التي تستحق اللعب\"",
+    "intro.f1Text":
+        "نظّم مجموعتك المتزايدة من الألعاب بسهولة",
+    "intro.f2Title":
+        "تابع تقدمك",
+    "intro.f2Text":
+        "راقب رحلتك في اللعب وحالة إنجازك",
+    "intro.f3Title":
+        "اكتشف الألعاب",
+    "intro.f3Text":
+        "اعثر على لعبتك المفضلة القادمة من قاعدتنا الواسعة",
+    "intro.f4Title":
+        "نقاط XP والعائلة",
+    "intro.f4Text":
+        "اجمع نقاط XP وارتقِ بالمستوى والعب مع أصدقائك في عائلة مشتركة",
+    "intro.f5Title":
+        "تواصل مع اللاعبين",
+    "intro.f5Text":
+        "شارك تجاربك في اللعب مع المجتمع",
+    "intro.f6Title":
+        "تقييمات الألعاب",
+    "intro.f6Text":
+        "اقرأ واكتب التقييمات لمساعدة اللاعبين الآخرين على القرار",
+    "intro.gamesInDatabase":
+        "ألعاب الأركيد",
+    "intro.priceMonitoring":
+        "العب في أي وقت وأي مكان",
+    "intro.free":
+        "مجانًا",
+    "intro.forever":
+        "إلى الأبد",
+    "signIn.title":
+        "مرحبًا بك في Game9K",
+    "signIn.join":
+        "انضم إلى مجتمع اللاعبين لدينا",
+    "signIn.google":
+        "تسجيل الدخول باستخدام Google",
+    "signIn.discord":
+        "تسجيل الدخول باستخدام Discord",
+    "signIn.backHome":
+        "العودة إلى الرئيسية",
+    "signIn.discordUnavailable":
+        "لم يتم إعداد Discord على Game9K بعد. الرجاء تسجيل الدخول باستخدام Google.",
+    "signIn.failed":
+        "فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+    "signIn.moreSoon":
+        "طرق تسجيل دخول أخرى قريبًا!",
+    "signIn.featureProgress":
+        "تابع تقدمك في اللعب",
+    "signIn.featureDiscover":
+        "اكتشف ألعابًا جديدة",
+    "signIn.featureShare":
+        "شارك رحلتك في اللعب",
+    "status.played":
+        "مكتملة",
+    "status.playing":
+        "ألعبها الآن",
+    "status.dropped":
+        "متوقفة مؤقتًا",
+    "status.planToPlay":
+        "لم تبدأ",
+    "status.set":
+        "تعيين كـ",
+    "status.remove":
+        "انقر لإزالة الحالة",
+    "search.title":
+        "البحث عن الألعاب",
+    "search.placeholder":
+        "ابحث عن ألعاب أو أنواع أو مواضيع...",
+    "search.button":
+        "بحث",
+    "search.resultsFor":
+        "{count} نتيجة عن ”{term}“",
+    "search.searchingFor":
+        "لا يزال البحث جارياً عن ”{term}“",
+    "search.filtersActive":
+        "{count} عامل تصفية نشط",
+    "search.filters":
+        "عوامل التصفية",
+    "search.openFilters":
+        "فتح عوامل التصفية",
+    "search.applyFilters":
+        "تطبيق عوامل التصفية",
+    "search.noResultsLine":
+        "انتهى البحث — لا ألعاب تطابق ”{term}“ حتى الآن",
+    "search.noGamesTitle":
+        "لا نتائج حتى الآن",
+    "search.noGamesText":
+        "لا ألعاب تطابق ”{term}“. جرّب كلمة أخرى أو أزل عوامل التصفية.",
+    "search.clear":
+        "مسح البحث",
+    "search.startTitle":
+        "ابدأ البحث",
+    "search.startText":
+        "أدخل اسم لعبة أو نوعًا أو موضوعًا لاكتشاف ألعاب رائعة.",
+    "filters.genres":
+        "الأنواع",
+    "filters.themes":
+        "المواضيع",
+    "filters.platforms":
+        "المنصات",
+    "filters.perspectives":
+        "زوايا الرؤية",
+    "filters.gameModes":
+        "أنماط اللعب",
+    "profile.memberSince":
+        "عضو منذ {date}",
+    "profile.allStatuses":
+        "الكل",
+    "profile.games":
+        "الألعاب",
+    "profile.reviews":
+        "المراجعات",
+    "profile.searchPlaceholder":
+        "ابحث عن ألعاب...",
+    "profile.noGamesYetTitle":
+        "لا توجد ألعاب بعد",
+    "profile.noGamesYetText":
+        "لم يضف هذا المستخدم أي ألعاب إلى مجموعته بعد.",
+    "profile.noGamesFoundTitle":
+        "لم يتم العثور على ألعاب",
+    "profile.noGamesFoundSearch":
+        "لم يتم العثور على ألعاب عن ”{term}“ في {category}.",
+    "profile.noGamesInCategory":
+        "لا توجد ألعاب في {category} بعد.",
+    "profile.loadingGames":
+        "جارٍ تحميل الألعاب...",
+    "profile.previous":
+        "السابق",
+    "profile.next":
+        "التالي",
+    "profile.pageOf":
+        "الصفحة {page} من {total}",
+    "profile.suspended":
+        "الحساب موقوف",
+    "profile.suspendedText":
+        "تم حظر هذا المستخدم ولا يمكنه الوصول إلى الموقع.",
+    "profile.unknown":
+        "غير معروف",
+    "settings.title":
+        "إعدادات الملف الشخصي",
+    "settings.displayName":
+        "الاسم المعروض",
+    "settings.displayNamePlaceholder":
+        "أدخل اسمك المعروض",
+    "settings.displayNameHelp":
+        "هكذا سيظهر اسمك للمستخدمين الآخرين",
+    "settings.username":
+        "اسم المستخدم",
+    "settings.usernamePlaceholder":
+        "أدخل اسم المستخدم",
+    "settings.usernameAvailable":
+        "اسم المستخدم متاح",
+    "settings.usernameTaken":
+        "اسم المستخدم مستخدم بالفعل",
+    "settings.usernameHelp":
+        "يجب أن يكون بين 3 و255 حرفًا. يُسمح بالحروف والأرقام والشرطة السفلية (_) والشرطة (-) فقط. بدون مسافات.",
+    "settings.bio":
+        "نبذة",
+    "settings.bioPlaceholder":
+        "أخبر الآخرين عن نفسك...",
+    "settings.bioCounter":
+        "{count}/500 حرف",
+    "settings.publicProfile":
+        "اجعل ملفي الشخصي عامًا",
+    "settings.publicProfileHelp":
+        "عند التفعيل، يمكن للمستخدمين الآخرين رؤية ملفك الشخصي ومجموعة ألعابك",
+    "settings.publicReviews":
+        "اجعل جميع مراجعاتي علنية",
+    "settings.publicReviewsHelp":
+        "عند التشغيل يمكن للآخرين قراءة المراجعات التي تكتبها في صفحات الألعاب، وعند الإيقاف لا يراها إلا أنت والمشرفون — بغض النظر عن إعداد الملف الشخصي أعلاه.",
+    "settings.save":
+        "حفظ التغييرات",
+    "settings.saving":
+        "جارٍ الحفظ...",
+    "settings.loading":
+        "جارٍ التحميل...",
+    "settings.updated":
+        "تم تحديث الملف الشخصي بنجاح!",
+    "settings.updateFailed":
+        "فشل تحديث الملف الشخصي",
+    "settings.updateError":
+        "حدث خطأ أثناء تحديث ملفك الشخصي",
+    "settings.invalidUsername":
+        "صيغة اسم المستخدم غير صالحة",
+    "settings.invalidResponse":
+        "خطأ في الخادم: صيغة استجابة غير صالحة",
+    "error.title":
+        "حدث خطأ ما!",
+    "error.text":
+        "واجهنا خطأً غير متوقع: {name}",
+    "error.retry":
+        "إعادة المحاولة",
+    "error.or":
+        "أو",
+    "error.home":
+        "العودة إلى الرئيسية",
+    "notFound.title":
+        "404 - الصفحة غير موجودة",
+    "notFound.text":
+        "عذرًا، لم نتمكن من العثور على الصفحة التي تبحث عنها.",
+    "roadmap.title":
+        "خطة تطوير Game9K",
+    "roadmap.subtitle":
+        "تابع تطور Game9K عبر تحديثاتنا الزمنية. من الإصدار الأول إلى الميزات القادمة.",
+    "roadmap.statusCompleted":
+        "مكتمل",
+    "roadmap.statusInProgress":
+        "قيد التنفيذ",
+    "roadmap.statusPlanned":
+        "مخطط له",
+    "roadmap.categoryMajor":
+        "رئيسي",
+    "roadmap.categoryMinor":
+        "ثانوي",
+    "roadmap.categoryPatch":
+        "إصلاح",
+    "roadmap.newFeatures":
+        "ميزات جديدة",
+    "roadmap.improvements":
+        "تحسينات",
+    "roadmap.fixes":
+        "إصلاحات",
+    "roadmap.contribute":
+        "تريد المساهمة في تطوير Game9K؟",
+    "roadmap.item.3.0.0.title":
+        "مزايا قادمة",
+    "roadmap.item.3.0.0.description":
+        "مزايا مخطّطة للإصدار الرئيسي القادم.",
+    "roadmap.item.3.0.0.features.1":
+        "ميزات اجتماعية ونظام أصدقاء",
+    "roadmap.item.3.0.0.features.2":
+        "تصدير قائمة ألعابك \"التي تستحق اللعب\"",
+    "roadmap.item.3.0.0.features.3":
+        "نظام إنجازات مخصّصة",
+    "roadmap.item.3.0.0.features.4":
+        "التكامل مع مزيد من منصّات الألعاب",
+    "roadmap.item.3.0.0.features.5":
+        "تحليلات وإحصاءات متقدّمة",
+    "roadmap.item.3.0.0.features.6":
+        "نظام وسوم مخصّصة",
+    "roadmap.item.3.0.0.features.7":
+        "اقتراحات ألعاب حسب تفضيلاتك",
+    "roadmap.item.3.0.0.features.8":
+        "نظام XP/HP وسلسلة الأيام (التلعيب)",
+    "roadmap.item.3.0.0.features.9":
+        "ركن العائلة: عرض للوالدين يواكب تقدم اللاعب",
+    "roadmap.item.3.0.0.improvements.1":
+        "لوحة مستخدم أكثر تخصيصًا",
+    "roadmap.item.3.0.0.improvements.2":
+        "تجربة أفضل على الهاتف",
+    "roadmap.item.3.0.0.improvements.3":
+        "تصفية وبحث متقدّمان",
+    "roadmap.item.2.0.0.title":
+        "إعادة بناء المنصّة بالكامل",
+    "roadmap.item.2.0.0.description":
+        "تصميم جديد شامل وتوسيع للمزايا، مع إدارة كاملة للمستخدمين ونظام تقييمات.",
+    "roadmap.item.2.0.0.features.1":
+        "إعادة تصميم كاملة بواجهة حديثة",
+    "roadmap.item.2.0.0.features.2":
+        "نظام تقييمات متقدّم مع نصوص وتقييم من ١ إلى ٥ نجوم",
+    "roadmap.item.2.0.0.features.3":
+        "لوحة إدارة كاملة",
+    "roadmap.item.2.0.0.features.4":
+        "نظام إبلاغ عن التقييمات والملفات الشخصية",
+    "roadmap.item.2.0.0.features.5":
+        "طرق دخول جديدة: Discord وSteam",
+    "roadmap.item.2.0.0.features.6":
+        "ملف شخصي مع نبذة وإعدادات خصوصية",
+    "roadmap.item.2.0.0.features.7":
+        "خيار ملف شخصي عام أو خاص",
+    "roadmap.item.2.0.0.features.8":
+        "سجل التقييمات داخل الملف الشخصي",
+    "roadmap.item.2.0.0.features.9":
+        "نظام تذاكر للمشرفين لمعالجة الإبلاغات",
+    "roadmap.item.2.0.0.features.10":
+        "نظام حظر وتعليق المستخدمين",
+    "roadmap.item.2.0.0.features.11":
+        "تحديث شروط الخدمة وسياسة الخصوصية",
+    "roadmap.item.2.0.0.features.12":
+        "صفحة خارطة طريق جديدة لمتابعة التطوّر",
+    "roadmap.item.2.0.0.improvements.1":
+        "نظام قائمة مهام مبسّط بأربع حالات فقط",
+    "roadmap.item.2.0.0.improvements.2":
+        "اختيار حالة اللعبة بخطوات أقل",
+    "roadmap.item.2.0.0.improvements.3":
+        "تغيير الحالة من بطاقة اللعبة دون فتح صفحتها",
+    "roadmap.item.2.0.0.improvements.4":
+        "ملف شخصي مُعاد تصميمه بخيارات تعديل أوسع",
+    "roadmap.item.2.0.0.improvements.5":
+        "صفحة رئيسية أفضل للمستخدمين الجدد",
+    "roadmap.item.2.0.0.improvements.6":
+        "تنقّل وتجربة استخدام أفضل",
+    "roadmap.item.2.0.0.improvements.7":
+        "توافق أفضل مع الهاتف",
+    "roadmap.item.2.0.0.improvements.8":
+        "تحسين الأداء وأوقات التحميل",
+    "roadmap.item.2.0.0.fixes.1":
+        "إصلاح عدة تفاوتات في الواجهة",
+    "roadmap.item.2.0.0.fixes.2":
+        "إصلاح حالات الدخول الحدّية",
+    "roadmap.item.2.0.0.fixes.3":
+        "تحسين معالجة الأخطاء ورسائل المستخدم",
+    "roadmap.item.2.0.0.fixes.4":
+        "تحسين قاعدة البيانات",
+    "roadmap.item.1.0.0.title":
+        "إصدار مقارنة الأسعار الفورية",
+    "roadmap.item.1.0.0.description":
+        "الإصدار الرسمي مع مقارنة أسعار فورية وتحسينات واضحة في التجربة.",
+    "roadmap.item.1.0.0.features.1":
+        "نظام مقارنة أسعار فورية",
+    "roadmap.item.1.0.0.features.2":
+        "إشعارات النجاح والأخطاء",
+    "roadmap.item.1.0.0.features.3":
+        "صورة مستخدم افتراضية",
+    "roadmap.item.1.0.0.features.4":
+        "جلب بيانات المستخدم من الخادم",
+    "roadmap.item.1.0.0.improvements.1":
+        "نافذة تحديث حالة اللعبة أوضح",
+    "roadmap.item.1.0.0.improvements.2":
+        "تحسينات في الملف الشخصي وقائمة المستخدم",
+    "roadmap.item.1.0.0.improvements.3":
+        "أداء أفضل بجلب البيانات من الخادم",
+    "roadmap.item.1.0.0.fixes.1":
+        "تنظيف ملفات غير ضرورية",
+    "roadmap.item.1.0.0.fixes.2":
+        "إصلاحات في الواجهة والتوافق مع الشاشات",
+    "roadmap.item.beta-6.title":
+        "الجوانب القانونية والسياسات",
+    "roadmap.item.beta-6.description":
+        "إضافة الصفحات القانونية وسياسات الخصوصية.",
+    "roadmap.item.beta-6.features.1":
+        "شروط الخدمة",
+    "roadmap.item.beta-6.features.2":
+        "سياسة الخصوصية",
+    "roadmap.item.beta-6.features.3":
+        "معلومات المطوّر في التذييل",
+    "roadmap.item.beta-6.improvements.1":
+        "بنية تنقّل أوضح للصفحات القانونية",
+    "roadmap.item.beta-6.improvements.2":
+        "استكمال معلومات التذييل",
+    "roadmap.item.beta-5.title":
+        "نظام إدارة الألعاب",
+    "roadmap.item.beta-5.description":
+        "تنفيذ كامل لنظام إدارة حالات الألعاب.",
+    "roadmap.item.beta-5.features.1":
+        "واجهة برمجية لجلب حالة لعبة حسب المستخدم",
+    "roadmap.item.beta-5.features.2":
+        "تكامل بيانات IGDB في قوائم الألعاب",
+    "roadmap.item.beta-5.features.3":
+        "مكوّن بطاقة لعبة قابل لإعادة الاستخدام",
+    "roadmap.item.beta-5.features.4":
+        "نظام ترقيم صفحات لقوائم الألعاب",
+    "roadmap.item.beta-5.improvements.1":
+        "تحسين حدّ الطلبات (٦٠ طلبًا في الدقيقة)",
+    "roadmap.item.beta-5.improvements.2":
+        "تنظيم أفضل للمكوّنات",
+    "roadmap.item.beta-5.fixes.1":
+        "إصلاحات النشر وإعداد الصور",
+    "roadmap.item.beta-5.fixes.2":
+        "تحسين استعلامات قاعدة البيانات",
+    "roadmap.item.beta-4.title":
+        "نظام الملف الشخصي",
+    "roadmap.item.beta-4.description":
+        "تنفيذ كامل لنظام الملفات الشخصية.",
+    "roadmap.item.beta-4.features.1":
+        "صفحات الملف الشخصي",
+    "roadmap.item.beta-4.features.2":
+        "نظام اسم مستخدم فريد",
+    "roadmap.item.beta-4.features.3":
+        "صفحة رئيسية مخصّصة",
+    "roadmap.item.beta-4.features.4":
+        "صفحة إعدادات المستخدم",
+    "roadmap.item.beta-4.improvements.1":
+        "واجهة دخول أفضل",
+    "roadmap.item.beta-4.improvements.2":
+        "تجربة تنقّل أفضل",
+    "roadmap.item.beta-4.fixes.1":
+        "إصلاحات بناء صفحة الإعدادات",
+    "roadmap.item.beta-4.fixes.2":
+        "التحقّق من الدخول في جميع المسارات",
+    "roadmap.item.beta-3.title":
+        "الانتقال إلى Prisma",
+    "roadmap.item.beta-3.description":
+        "نقل نظام قاعدة البيانات بالكامل إلى Prisma ORM.",
+    "roadmap.item.beta-3.features.1":
+        "تكامل كامل مع Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "مخطّط قاعدة بيانات محسّن",
+    "roadmap.item.beta-3.features.3":
+        "محوّلات NextAuth.js مع Prisma",
+    "roadmap.item.beta-3.improvements.1":
+        "إدارة أفضل لاتصالات قاعدة البيانات",
+    "roadmap.item.beta-3.improvements.2":
+        "استعلامات محسّنة للأداء",
+    "roadmap.item.beta-3.fixes.1":
+        "إصلاحات نشر Prisma",
+    "roadmap.item.beta-3.fixes.2":
+        "التحقّق من الدخول في الواجهات البرمجية",
+    "roadmap.item.beta-2.title":
+        "تحسينات الأداء والواجهة",
+    "roadmap.item.beta-2.description":
+        "تحسين الأداء وتطوير واجهة الاستخدام.",
+    "roadmap.item.beta-2.improvements.1":
+        "استبدال وسوم img بـ Next.js Image",
+    "roadmap.item.beta-2.improvements.2":
+        "مكوّن أفضل للنتائج الفارغة",
+    "roadmap.item.beta-2.improvements.3":
+        "تحسين اتصال قاعدة البيانات",
+    "roadmap.item.beta-2.fixes.1":
+        "إصلاحات النشر وإعداد وسيط IGDB",
+    "roadmap.item.beta-2.fixes.2":
+        "تعبئة حالة اللعبة تلقائيًا في النافذة",
+    "roadmap.item.beta-1.title":
+        "أول إصدار تجريبي",
+    "roadmap.item.beta-1.description":
+        "أول إصدار تجريبي من Game9K مع دخول وتنقّل أساسيين.",
+    "roadmap.item.beta-1.features.1":
+        "دخول أساسي عبر Google OAuth",
+    "roadmap.item.beta-1.features.2":
+        "شريط تنقّل متجاوب",
+    "roadmap.item.beta-1.features.3":
+        "بحث عن الألعاب متكامل مع IGDB API",
+    "roadmap.item.beta-1.features.4":
+        "صفحة تفاصيل اللعبة",
+    "roadmap.item.beta-1.features.5":
+        "نظام تحديث حالة اللعبة",
+    "about.title":
+        "حول Game9K",
+    "about.subtitle":
+        "بوابة ألعاب فورية للجميع: افتح والعب، شاهد تقدّمك، وادعُ أصدقاءك.",
+    "about.missionTitle":
+        "مهمتنا",
+    "about.missionP1":
+        "يختار Game9K أفضل ألعاب الويب لتلعبها فورًا على الهاتف أو الحاسوب، دون تثبيت ودون حساب.",
+    "about.missionP2":
+        "كل جولة محسوبة: أرقامك وسلسلتك ومهاراتك تنمو عبر كل الألعاب، ورابط واحد يكفي لدعوة أصدقائك.",
+    "about.communityTitle":
+        "بمحرّك المجتمع",
+    "about.communityP1":
+        "لكن Game9K أكثر من مجرد أداة شخصية؛ فهو منصة يقودها المجتمع، بناها لاعبون للاعبين.",
+    "about.communityP2":
+        "سواء كنت تبحث عن ألعاب جديدة، أو تصنيف مجموعتك الحالية، أو مشاركة قوائم ألعابك مع الأصدقاء، فإن Game9K يلبي حاجتك. هدفنا جمع اللاعبين معًا، وخلق مساحة تشارك فيها تجاربك وتكتشف تجارب جديدة.",
+    "about.offerTitle":
+        "ما نقدمه",
+    "about.offer1Title":
+        "إدارة الألعاب",
+    "about.offer1Text":
+        "نظّم مجموعتك مع تتبّع حالات مخصّص ومراقبة التقدم وتصنيفات شخصية.",
+    "about.offer2Title":
+        "الاكتشاف",
+    "about.offer2Text":
+        "استكشف آلاف الألعاب عبر عوامل تصفية بحث متقدمة وألعاب رائجة وتوصيات مخصّصة.",
+    "about.offer3Title":
+        "المجتمع",
+    "about.offer3Text":
+        "تواصل مع زملاء اللاعبين، وشارك رحلتك، واكتشف ألعابًا جديدة عبر ميزات المجتمع.",
+    "about.offer4Title":
+        "متعدد المنصات",
+    "about.offer4Text":
+        "افتح مكتبتك من أي مكان بتصميمنا المتجاوب الذي يعمل على جميع الأجهزة.",
+    "about.futureTitle":
+        "نظرة إلى المستقبل",
+    "about.futureP1":
+        "في المرحلة التالية ينفتح Game9K على استوديوهات الألعاب الفيتنامية: تقديم الألعاب ورؤية الأرقام الحقيقية والحصول على معظم الإيرادات.",
+    "about.futureP2":
+        "الخطة كاملة في صفحة خارطة الطريق. استمتع باللعب!",
+    "about.contactTitle":
+        "تواصل معنا",
+    "about.contactText":
+        "لديك اقتراحات أو ملاحظات أو تريد إلقاء التحية فقط؟ يسعدنا أن نسمع منك!",
+    "about.contactButton":
+        "اتصل بنا",
+    "nav.profile":
+        "الملف الشخصي",
+    "nav.settings":
+        "الإعدادات",
+    "nav.adminPanel":
+        "لوحة الإدارة",
+    "nav.logout":
+        "تسجيل الخروج",
+    "settings.steamAccount":
+        "حساب Steam",
+    "settings.steamLinked":
+        "تم ربط Steam بنجاح.",
+    "settings.steamNotLinkedText":
+        "اربط حساب Steam لتسجيل الدخول عبر Steam واستخدام الميزات المرتبطة به.",
+    "settings.steamLink":
+        "ربط Steam",
+    "settings.steamUnlink":
+        "إلغاء ربط Steam",
+    "settings.steamUnlinked":
+        "تم إلغاء ربط Steam بنجاح.",
+    "settings.steamLinkFailed":
+        "تعذّر ربط حساب Steam.",
+    "settings.steamLinkError":
+        "خطأ غير متوقع أثناء ربط Steam.",
+    "settings.steamUnlinkFailed":
+        "تعذّر إلغاء ربط Steam.",
+    "settings.steamUnlinkError":
+        "خطأ غير متوقع أثناء إلغاء ربط Steam.",
+    "settings.steamAlreadyLinked":
+        "حساب Steam هذا مرتبط بالفعل بحساب آخر.",
+    "gameinfo.ratings":
+        "التقييمات",
+    "gameinfo.igdbCommunity":
+        "مجتمع IGDB",
+    "gameinfo.igdbCritics":
+        "نقّاد IGDB",
+    "gameinfo.igdbRating":
+        "تقييم IGDB",
+    "gameinfo.userReviews":
+        "مراجعات اللاعبين",
+    "gameinfo.gameDetails":
+        "تفاصيل اللعبة",
+    "gameinfo.genres":
+        "الأنواع",
+    "gameinfo.themes":
+        "المواضيع",
+    "gameinfo.perspective":
+        "زاوية الرؤية",
+    "gameinfo.gameModes":
+        "أنماط اللعب",
+    "gameinfo.releaseDate":
+        "تاريخ الإصدار",
+    "gameinfo.platforms":
+        "المنصات",
+    "gameinfo.languageSupport":
+        "دعم اللغات",
+    "gameinfo.filterLanguages":
+        "تصفية اللغات...",
+    "gameinfo.noLanguages":
+        "لم يتم العثور على لغات.",
+    "gameinfo.involvedCompanies":
+        "الشركات المشاركة",
+    "gameinfo.developer":
+        "تطوير",
+    "gameinfo.porting":
+        "نقل",
+    "gameinfo.publisher":
+        "نشر",
+    "gameinfo.supporting":
+        "دعم",
+    "gameinfo.shareThisGame":
+        "شارك هذه اللعبة",
+    "gamepage.summary":
+        "ملخص",
+    "gamepage.story":
+        "القصة",
+    "gamepage.bestDeals":
+        "أفضل العروض",
+    "gamepage.viewAllDeals":
+        "عرض كل العروض ({count})",
+    "gamepage.expandedGames":
+        "ألعاب موسّعة",
+    "gamepage.expansions":
+        "التوسعات",
+    "gamepage.dlcs":
+        "إضافات",
+    "gamepage.bundles":
+        "الحزم",
+    "gamepage.remakes":
+        "إعادة الصنع",
+    "gamepage.remasters":
+        "النسخ المحسّنة",
+    "gamepage.parentGame":
+        "اللعبة الأصلية",
+    "gamepage.standaloneExpansions":
+        "توسعات مستقلة",
+    "gamepage.forks":
+        "ألعاب مشتقة",
+    "gamepage.similarGames":
+        "ألعاب مشابهة",
+    "reviews.title":
+        "المراجعات",
+    "reviews.count":
+        "{count} مراجعة لهذه اللعبة",
+    "reviews.write":
+        "اكتب مراجعة",
+    "reviews.loginToWrite":
+        "سجّل الدخول لكتابة مراجعة",
+    "reviews.emptyTitle":
+        "كن أول من يكتب مراجعة!",
+    "reviews.emptyText":
+        "شارك رأيك وساعد اللاعبين الآخرين على اكتشاف هذه اللعبة.",
+    "reviews.loadingTitle":
+        "جارٍ تحميل المراجعات",
+    "reviews.loadingText":
+        "جارٍ إحضار أحدث المراجعات...",
+    "reviews.errorTitle":
+        "خطأ في تحميل المراجعات",
+    "reviews.tryAgain":
+        "إعادة المحاولة",
+    "reviews.noneTitle":
+        "لا توجد مراجعات بعد",
+    "reviews.noneText":
+        "لم يكتب {username} أي مراجعة بعد.",
+    "reviews.updating":
+        "جارٍ التحديث...",
+    "reviews.sortDate":
+        "التاريخ",
+    "reviews.sortRating":
+        "التقييم",
+    "reviews.pageOf":
+        "الصفحة {page} من {total}",
+    "reviews.previous":
+        "السابق",
+    "reviews.next":
+        "التالي",
+    "reviews.edited":
+        "معدّلة",
+    "reviews.noText":
+        "لا يوجد نص للمراجعة",
+    "review.edit":
+        "تعديل",
+    "review.delete":
+        "حذف",
+    "review.deleteAsAdmin":
+        "حذف كمسؤول",
+    "review.report":
+        "إبلاغ",
+    "review.ban":
+        "حظر",
+    "review.deleteTitle":
+        "حذف المراجعة",
+    "review.cannotUndo":
+        "لا يمكن التراجع عن هذا الإجراء",
+    "review.deleteConfirm":
+        "هل تريد بالتأكيد حذف هذه المراجعة؟ هذا الإجراء دائم ولا يمكن التراجع عنه.",
+    "review.deleteConfirmAdmin":
+        "هل تريد بالتأكيد حذف هذه المراجعة بصفتك مسؤولًا؟ هذا الإجراء دائم ولا يمكن التراجع عنه.",
+    "review.showLess":
+        "عرض أقل",
+    "review.showMore":
+        "عرض المزيد",
+    "review.reportTitle":
+        "الإبلاغ عن مراجعة",
+    "review.reportSubtitle":
+        "أخبرنا لماذا هذه المراجعة غير لائقة أو مسيئة.",
+    "review.reportReason":
+        "السبب",
+    "review.reportPlaceholder":
+        "صف المشكلة (مثل التحرش، خطاب الكراهية، الرسائل المزعجة...)",
+    "review.reportSubmitted":
+        "تم إرسال الإبلاغ. شكرًا لمساعدتك في الحفاظ على أمان المجتمع.",
+    "review.reportSubmit":
+        "إرسال الإبلاغ",
+    "review.reporting":
+        "جارٍ الإرسال...",
+    "review.banTitle":
+        "حظر مستخدم",
+    "review.banPermanent":
+        "هذا الإجراء دائم",
+    "review.banConfirm":
+        "هل تريد بالتأكيد حظر المستخدم {name}؟ سيمنع هذا الإجراء المستخدم من الوصول إلى أي وظيفة في الموقع.",
+    "review.banReasonLabel":
+        "سبب الحظر:",
+    "review.banReasonPlaceholder":
+        "اكتب سبب الحظر...",
+    "review.banning":
+        "جارٍ الحظر...",
+    "review.banAction":
+        "حظر المستخدم",
+    "review.banFailed":
+        "تعذّر حظر المستخدم",
+    "review.counter":
+        "{count}/500 حرف",
+    "reviewform.editTitle":
+        "تعديل المراجعة",
+    "reviewform.writeTitle":
+        "كتابة مراجعة",
+    "reviewform.editSubtitle":
+        "حدّث رأيك في هذه اللعبة",
+    "reviewform.writeSubtitle":
+        "شارك رأيك في هذه اللعبة",
+    "reviewform.ratingLabel":
+        "التقييم *",
+    "reviewform.opinionLabel":
+        "رأيك (اختياري)",
+    "reviewform.opinionPlaceholder":
+        "شارك رأيك في هذه اللعبة... (بحد أقصى 2000 حرف)",
+    "reviewform.opinionHelp":
+        "صف ما أعجبك أو لم يعجبك: أسلوب اللعب، الرسوميات، القصة...",
+    "reviewform.publish":
+        "نشر المراجعة",
+    "reviewform.update":
+        "تحديث المراجعة",
+    "reviewform.saving":
+        "جارٍ الحفظ...",
+    "reviewform.selectRating":
+        "يرجى اختيار تقييم.",
+    "share.text":
+        "ألقِ نظرة على {title} على Game9K!",
+    "share.twitter":
+        "شارك على Twitter",
+    "share.facebook":
+        "شارك على Facebook",
+    "share.reddit":
+        "شارك على Reddit",
+    "share.whatsapp":
+        "شارك على WhatsApp",
+    "share.copy":
+        "نسخ الرابط",
+    "share.copied":
+        "تم نسخ الرابط",
+    "errors.gameNotFoundTitle":
+        "عذرًا! لم يتم العثور على اللعبة",
+    "errors.gameNotFoundText":
+        "عذرًا، لم نتمكن من العثور على اللعبة التي تبحث عنها.",
+    "errors.userNotFoundTitle":
+        "عذرًا! لم يتم العثور على المستخدم",
+    "errors.userNotFoundText":
+        "عذرًا، لم نتمكن من العثور على المستخدم الذي تبحث عنه.",
+    "errors.privateProfileTitle":
+        "ملف شخصي خاص",
+    "errors.privateProfileText":
+        "هذا الملف الشخصي خاص ولا يمكن عرضه.",
+    "banned.title":
+        "الحساب موقوف",
+    "banned.text":
+        "تم إيقاف حسابك بسبب مخالفة شروط الاستخدام. لا يمكنك الوصول إلى أي وظيفة في الموقع.",
+    "banned.contact":
+        "إذا كنت تعتقد أن هذا خطأ، فتواصل مع فريق الدعم.",
+    "banned.signOut":
+        "تسجيل الخروج",
+    "adminView.title":
+        "عرض المسؤول: هذا ملف شخصي خاص",
+    "adminView.text":
+        "بصفتك مسؤولًا، يمكنك عرض جميع الملفات الشخصية بغض النظر عن إعدادات الخصوصية.",
+    "legal.navTerms":
+        "شروط الخدمة",
+    "legal.navPrivacy":
+        "سياسة الخصوصية",
+    "cancel":
+        "إلغاء",
+    "review.close":
+        "إغلاق",
+    "reviews.errorCreating":
+        "خطأ في إنشاء المراجعة",
+    "reviews.errorUpdating":
+        "خطأ في تحديث المراجعة",
+    "reviews.errorDeleting":
+        "خطأ في حذف المراجعة",
+    "reviews.pageLabel":
+        "الصفحة",
+    "reviews.pageOfTail":
+        "من {total}",
+    "modal.trackProgress":
+        "تابع تقدمك",
+    "modal.trackSubtitle":
+        "سجّل تاريخك مع هذه اللعبة!",
+    "modal.status":
+        "الحالة",
+    "modal.update":
+        "تحديث الحالة",
+    "modal.updating":
+        "جارٍ التحديث...",
+    "modal.updateSuccess":
+        "تم تحديث حالة اللعبة بنجاح",
+    "modal.updateFailed":
+        "تعذّر تحديث حالة اللعبة. يرجى المحاولة مرة أخرى.",
+    "adm.pageTitle":
+        "لوحة الإدارة",
+    "adm.pageSubtitle":
+        "إدارة المستخدمين والمراجعات وإعدادات النظام",
+    "adm.tabUsers":
+        "إدارة المستخدمين",
+    "adm.tabReviews":
+        "إدارة المراجعات",
+    "adm.tabReports":
+        "الإبلاغات",
+    "adm.tabStats":
+        "إحصاءات النظام",
+    "adm.tabSecurity":
+        "إعدادات الأمان",
+    "adm.tabAudit":
+        "سجلات التدقيق",
+    "adm.loading":
+        "جارٍ التحميل...",
+    "adm.searchUsers":
+        "ابحث عن مستخدمين...",
+    "adm.allRoles":
+        "كل الأدوار",
+    "adm.roleUsers":
+        "المستخدمون",
+    "adm.roleAdmins":
+        "المسؤولون",
+    "adm.allStatus":
+        "كل الحالات",
+    "adm.statusActive":
+        "نشط",
+    "adm.statusBanned":
+        "محظور",
+    "adm.usersFound":
+        "تم العثور على {count} مستخدمًا",
+    "adm.adminBadge":
+        "مسؤول",
+    "adm.bannedBadge":
+        "محظور",
+    "adm.joined":
+        "انضم {when}",
+    "adm.reviewsCount":
+        "{count} مراجعة",
+    "adm.gamesCount":
+        "{count} لعبة",
+    "adm.banUser":
+        "حظر المستخدم",
+    "adm.unbanUser":
+        "إلغاء الحظر",
+    "adm.banTitle":
+        "حظر مستخدم",
+    "adm.banWillBan":
+        "سيؤدي هذا إلى حظر {name} نهائيًا",
+    "adm.banReasonLabel":
+        "سبب الحظر:",
+    "adm.banReasonPlaceholder":
+        "أدخل سبب حظر هذا المستخدم...",
+    "adm.banning":
+        "جارٍ الحظر...",
+    "adm.searchReviews":
+        "ابحث في المراجعات...",
+    "adm.allRatings":
+        "كل التقييمات",
+    "adm.stars":
+        "{count} نجوم",
+    "adm.allReviews":
+        "كل المراجعات",
+    "adm.edited":
+        "معدّلة",
+    "adm.original":
+        "أصلية",
+    "adm.reviewsFound":
+        "تم العثور على {count} مراجعة",
+    "adm.reviewForGame":
+        "مراجعة للعبة رقم:",
+    "adm.deleteReview":
+        "حذف المراجعة",
+    "adm.reports":
+        "الإبلاغات",
+    "adm.filterAll":
+        "الكل",
+    "adm.filterPending":
+        "قيد الانتظار",
+    "adm.filterResolved":
+        "تم حلها",
+    "adm.filterDismissed":
+        "تم تجاهلها",
+    "adm.colReporter":
+        "المُبلِّغ",
+    "adm.colTarget":
+        "الهدف",
+    "adm.colReportedUser":
+        "المستخدم المُبلَّغ عنه",
+    "adm.colReason":
+        "السبب",
+    "adm.colStatus":
+        "الحالة",
+    "adm.colCreated":
+        "تاريخ الإنشاء",
+    "adm.colNotes":
+        "ملاحظات",
+    "adm.colActions":
+        "الإجراءات",
+    "adm.noReports":
+        "لا توجد إبلاغات",
+    "adm.openTarget":
+        "فتح الهدف ↗",
+    "adm.viewNotes":
+        "عرض الملاحظات",
+    "adm.resolve":
+        "حل",
+    "adm.dismiss":
+        "تجاهل",
+    "adm.total":
+        "الإجمالي: {count}",
+    "adm.prev":
+        "السابق",
+    "adm.next":
+        "التالي",
+    "adm.pageOf":
+        "الصفحة {page} / {total}",
+    "adm.resolveReport":
+        "حل الإبلاغ",
+    "adm.dismissReport":
+        "تجاهل الإبلاغ",
+    "adm.addNotes":
+        "أضف ملاحظات اختيارية لتوثيق قرارك.",
+    "adm.resolutionNotes":
+        "ملاحظات الحل",
+    "adm.resolutionPlaceholder":
+        "صف الإجراء المتخذ أو أضف سياقًا (اختياري)",
+    "adm.charsCounter":
+        "{count}/1000 حرف",
+    "adm.saving":
+        "جارٍ الحفظ...",
+    "adm.notesTitle":
+        "ملاحظات الحل",
+    "adm.notesSubtitle":
+        "يقدّمها المشرف عند الحل أو التجاهل.",
+    "adm.close":
+        "إغلاق",
+    "adm.reportResolved":
+        "تم حل الإبلاغ بنجاح",
+    "adm.reportDismissed":
+        "تم تجاهل الإبلاغ بنجاح",
+    "adm.reportUpdateFailed":
+        "تعذّر تحديث الإبلاغ",
+    "adm.statsTitle":
+        "إحصاءات النظام",
+    "adm.statsSubtitle":
+        "نظرة عامة على نشاط المنصة وتفاعل المستخدمين",
+    "adm.statsFailed":
+        "تعذّر تحميل الإحصاءات",
+    "adm.totalUsers":
+        "إجمالي المستخدمين",
+    "adm.registeredUsers":
+        "المستخدمون المسجلون",
+    "adm.activeUsers":
+        "المستخدمون النشطون",
+    "adm.nonBanned":
+        "مستخدمون غير محظورين",
+    "adm.bannedUsers":
+        "المستخدمون المحظورون",
+    "adm.suspendedAccounts":
+        "حسابات موقوفة",
+    "adm.totalReviews":
+        "إجمالي المراجعات",
+    "adm.allReviewsLabel":
+        "كل المراجعات",
+    "adm.gamesTracked":
+        "الألعاب المتتبَّعة",
+    "adm.gamesWithStatus":
+        "ألعاب لها حالة",
+    "adm.averageRating":
+        "متوسط التقييم",
+    "adm.overallRating":
+        "التقييم العام",
+    "adm.reviewsThisMonth":
+        "مراجعات هذا الشهر",
+    "adm.newReviews":
+        "مراجعات جديدة",
+    "adm.newUsersThisMonth":
+        "مستخدمون جدد هذا الشهر",
+    "adm.recentRegistrations":
+        "تسجيلات حديثة",
+    "adm.userActivity":
+        "نشاط المستخدمين",
+    "adm.activeVsBanned":
+        "النشطون مقابل المحظورين",
+    "adm.percentActive":
+        "{value}% نشط",
+    "adm.reviewActivity":
+        "نشاط المراجعات",
+    "adm.reviewsPerUser":
+        "مراجعات لكل مستخدم",
+    "adm.avgSuffix":
+        "متوسط",
+    "adm.monthlyGrowth":
+        "النمو الشهري",
+    "adm.reviewsAdded":
+        "+{count} مراجعة",
+    "adm.securityTitle":
+        "إعدادات الأمان",
+    "adm.securitySubtitle":
+        "راقب ميزات الأمان وأدرها واختبر آليات الحماية",
+    "adm.activeFeatures":
+        "ميزات الأمان المفعّلة",
+    "adm.securityTests":
+        "اختبارات الأمان",
+    "adm.expected":
+        "المتوقع:",
+    "adm.runTest":
+        "تشغيل الاختبار",
+    "adm.testing":
+        "جارٍ الاختبار...",
+    "adm.recommendations":
+        "توصيات الأمان",
+    "adm.f1Title":
+        "الحماية من XSS",
+    "adm.f1Desc":
+        "تنقية كل المحتوى الذي ينشئه المستخدمون باستخدام DOMPurify",
+    "adm.f2Title":
+        "التحقق من المدخلات",
+    "adm.f2Desc":
+        "تحقق من جانب الخادم باستخدام مخططات Zod",
+    "adm.f3Title":
+        "التحكم بالوصول حسب الدور",
+    "adm.f3Desc":
+        "إجراءات للمسؤول فقط مع تحقق من جانب الخادم",
+    "adm.f4Title":
+        "نظام حظر المستخدمين",
+    "adm.f4Desc":
+        "إيقاف كامل للحساب مع تنظيف البيانات",
+    "adm.f5Title":
+        "تنقية المحتوى",
+    "adm.f5Desc":
+        "إزالة تلقائية لـ HTML/JavaScript الخطِرة",
+    "adm.f6Title":
+        "إدارة الجلسات",
+    "adm.f6Desc":
+        "مصادقة آمنة باستخدام NextAuth.js",
+    "adm.featureStatus":
+        "مفعّل",
+    "adm.t1Name":
+        "حقن سكربت XSS",
+    "adm.t1Desc":
+        "اختبار حقن وسم <script>",
+    "adm.t1Expected":
+        "محجوب ومنقّى",
+    "adm.t2Name":
+        "بروتوكول JavaScript",
+    "adm.t2Desc":
+        "اختبار بروتوكول javascript: في الروابط",
+    "adm.t2Expected":
+        "البروتوكول محذوف",
+    "adm.t3Name":
+        "معالِجات الأحداث",
+    "adm.t3Desc":
+        "اختبار معالِجات onclick و onerror",
+    "adm.t3Expected":
+        "المعالِجات محذوفة",
+    "adm.t4Name":
+        "حقن iframe",
+    "adm.t4Desc":
+        "اختبار حقن وسم iframe",
+    "adm.t4Expected":
+        "وسم iframe محذوف",
+    "adm.testPassed":
+        "نجح الاختبار! المحتوى المنقّى: {content}",
+    "adm.testFailed":
+        "فشل الاختبار: {error}",
+    "adm.testError":
+        "خطأ أثناء تشغيل اختبار الأمان",
+    "adm.r1Title":
+        "تدقيق أمني دوري",
+    "adm.r1Desc":
+        "أجرِ مراجعات أمنية واختبارات اختراق دورية",
+    "adm.r2Title":
+        "مراقبة نشاط المستخدمين",
+    "adm.r2Desc":
+        "تتبّع الأنماط المريبة والسلوك غير المعتاد",
+    "adm.r3Title":
+        "إبقاء التبعيات محدّثة",
+    "adm.r3Desc":
+        "حدّث كل الحزم والتبعيات بانتظام",
+    "adm.r4Title":
+        "استراتيجية النسخ الاحتياطي",
+    "adm.r4Desc":
+        "طبّق نسخًا احتياطيًا دوريًا لقاعدة البيانات وخطط التعافي من الكوارث",
+    "adm.auditTitle":
+        "سجلات التدقيق",
+    "adm.auditSubtitle":
+        "اطّلع على كل إجراءات المسؤولين لأغراض الأمان والامتثال",
+    "adm.filterByAction":
+        "تصفية حسب الإجراء...",
+    "adm.filterByAdminId":
+        "تصفية حسب معرّف المسؤول (صيغة UUID)...",
+    "adm.invalidUuid":
+        "صيغة UUID غير صالحة. المتوقع: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "كل الأنواع",
+    "adm.typeUser":
+        "مستخدم",
+    "adm.typeReview":
+        "مراجعة",
+    "adm.typeSystem":
+        "نظام",
+    "adm.logsFound":
+        "تم العثور على {count} سجل • الصفحة {page} / {total}",
+    "adm.labelAdmin":
+        "المسؤول:",
+    "adm.labelTarget":
+        "الهدف:",
+    "adm.labelDetails":
+        "التفاصيل:",
+    "adm.reportLoadFailed":
+        "تعذّر تحميل الإبلاغات",
+    "adm.banError":
+        "خطأ في حظر المستخدم",
+    "adm.unbanError":
+        "خطأ في إلغاء حظر المستخدم",
+    "adm.deleteReviewError":
+        "خطأ في حذف المراجعة",
+    "adm.actionUserBanned":
+        "تم حظر المستخدم",
+    "adm.actionUserUnbanned":
+        "تم إلغاء الحظر",
+    "adm.actionReviewDeleted":
+        "تم حذف المراجعة",
+    "adm.actionAdminLogin":
+        "تسجيل دخول المسؤول",
+    "adm.typeGame":
+        "لعبة",
+    "adm.previous":
+        "السابق",
+    "a11y.homeLink":
+        "الانتقال إلى الصفحة الرئيسية",
+    "a11y.profilePicture":
+        "صورة الملف الشخصي",
+    "a11y.userProfileImage":
+        "{name} — صورة الملف الشخصي",
+    "a11y.gameScreenshot":
+        "لقطة شاشة من اللعبة",
+    "a11y.screenshotIndex":
+        "لقطة الشاشة {index}",
+    "a11y.prevScreenshots":
+        "لقطات الشاشة السابقة",
+    "a11y.nextScreenshots":
+        "لقطات الشاشة التالية",
+    "rating.clickToViewReviews":
+        "انقر لعرض المراجعات",
+    "rating.reviewCount":
+        "({count} مراجعة)",
+    "rating.excellent":
+        "ممتاز",
+    "rating.veryGood":
+        "جيد جدًا",
+    "rating.good":
+        "جيد",
+    "rating.regular":
+        "متوسط",
+    "rating.bad":
+        "ضعيف",
+    "search.loading":
+        "جارٍ التحميل...",
+    "search.minChars":
+        "يرجى إدخال 3 أحرف على الأقل للبحث.",
+    "search.viewMore":
+        "عرض مزيد من النتائج...",
+    "search.shortcut":
+        "اختصار: {key} + K",
+    "search.arcadeTitle":
+        "ألعاب للعب فورًا",
+    "search.arcadeCount":
+        "{count} لعبة للعب فورًا",
+    "search.arcadeHeading":
+        "ألعاب للعب فورًا ({count})",
+    "search.plan.heading":
+        "خطة اللعب المخصصة",
+    "search.plan.forTerm":
+        "لـ: {term}",
+    "search.plan.stage1":
+        "المرحلة 1 — الإحماء والشعلة الأولى",
+    "search.plan.stage1Desc":
+        "5 دقائق · بداية سهلة، الشاشة الأولى قابلة للفوز تقريبًا دائمًا",
+    "search.plan.stage2":
+        "المرحلة 2 — المهارات الأساسية",
+    "search.plan.stage2Desc":
+        "10 دقائق · ألعاب تدمج بالضبط المهارات التي تستهدفها",
+    "search.plan.stage3":
+        "المرحلة 3 — التطبيق والتواصل",
+    "search.plan.stage3Desc":
+        "5 دقائق · مهمة خفيفة تنتهي ببطاقة لقطات قابلة للمشاركة",
+    "search.plan.stageMinutes":
+        "{minutes} دقائق",
+    "search.plan.start":
+        "ابدأ المرحلة 1 الآن",
+    "search.plan.share":
+        "مشاركة هذه الخطة",
+    "search.plan.copied":
+        "تم نسخ الرابط!",
+    "search.plan.familyTipTitle":
+        "تأمّل:",
+    "search.plan.familyTip":
+        "أي تحدٍّ في ألعاب اليوم تطلّب منك أكبر قدر من الصبر؟",
+    "search.plan.empty":
+        "لا توجد إشارة كافية لبناء خطة بعد — صف هدفك بوضوح أكبر.",
+    "search.plan.badge":
+        "إنشاء خطة لعب من هذا الوصف →",
+    "search.plan.verseCard":
+        "بطاقة النور · {ref}",
+    "search.plan.pick1":
+        "لعب فوري، الشاشة الأولى قابلة للفوز تقريبًا دائمًا",
+    "search.plan.pick2":
+        "يطابق المهارات المذكورة في وصفك",
+    "search.plan.pick3":
+        "دافئ وإبداعي — خاتمة هادئة للجلسة",
+    "search.plan.privacy":
+        "تعمل الاقتراحات على جهازك — لا تغادر أي بيانات هاتفك.",
+    "search.plan.progressChip":
+        "{done}/{total} مراحل",
+    "search.plan.continueStage":
+        "متابعة المرحلة {n}",
+    "search.plan.completeTitle":
+        "🎉 اكتملت الرحلة!",
+    "search.plan.completeSub":
+        "{minutes} دقيقة ممتعة — اكتملت المراحل الثلاث.",
+    "search.plan.actionTitle":
+        "طبّقه في الحياة:",
+    "search.plan.sendParents":
+        "أرسل إلى صديق",
+    "search.plan.backToPlan":
+        "العودة إلى الخطة",
+    "search.plan.sharedLabel":
+        "شاركك صديق هذه الخطة:",
+    "search.plan.retrySearch":
+        "حاول الوصف مجددًا",
+    "play.planBar.stage":
+        "المرحلة {n}/3",
+    "play.planBar.done":
+        "اكتمل ✓",
+    "play.planBar.back":
+        "العودة إلى الخطة",
+    "nav.passport":
+        "الجواز",
+    "passport.title":
+        "جواز سفر المستكشف",
+    "passport.subtitle":
+        "{plans} رحلة على هذا الجهاز",
+    "passport.badgesTitle":
+        "أوسمة",
+    "passport.shield":
+        "درع الأسبوع — إجازة المرض بلا خسارة",
+    "passport.xpNote":
+        "XP Loyalty — استخدمها للتصويت على اللعبة الفاضلة التالية في Launchpad",
+    "passport.empty":
+        "لا رحلات على هذا الجهاز بعد — أنشئ خطة لعب!",
+    "passport.cta":
+        "إنشاء خطة لعب",
+    "passport.open":
+        "عرض الجواز",
+    "passport.badge1Name":
+        "الشعلة الأولى",
+    "passport.badge1Desc":
+        "أكمل رحلتك الأولى (3/3 مراحل)",
+    "passport.badge2Name":
+        "ساحر الأرقام",
+    "passport.badge2Desc":
+        "5 رحلات بمحور الرياضيات",
+    "passport.badge3Name":
+        "صديق طيب",
+    "passport.badge3Desc":
+        "5 رحلات بمحور المشاركة والتعاون",
+    "passport.badge4Name":
+        "المستمع الجيد",
+    "passport.badge4Desc":
+        "3 رحلات بمحور الإصغاء (Lc 11,28)",
+    "passport.badge5Name":
+        "المبدع",
+    "passport.badge5Desc":
+        "3 رحلات بمحور الإبداع (St 1,27)",
+    "passport.badge6Name":
+        "الرسول",
+    "passport.badge6Desc":
+        "شارك 10 خطط مع الأصدقاء",
+    "nav.playground":
+        "ساحة اللعب",
+    "playground.title":
+        "ساحة التقييم",
+    "playground.subtitle":
+        "يراجع Game9K Portal الألعاب بـ 5 معايير — كل شيء على الجهاز، من الفهرس.",
+    "playground.stepOf":
+        "الخطوة {current}/{total}",
+    "playground.criteriaTitle":
+        "معايير Portal",
+    "playground.c1":
+        "ملف مكتمل — اسم + وصف",
+    "playground.c2":
+        "يحمل محور مهارة أو فضيلة",
+    "playground.c3":
+        "صورة آمنة (HTTPS)",
+    "playground.c4":
+        "جاهز للسندبوكس (HTTPS)",
+    "playground.c5":
+        "وصف بتفاصيل حقيقية",
+    "playground.score":
+        "{passed}/5 معايير محقق",
+    "playground.verdict":
+        "يحقق معيار Game9K Portal",
+    "playground.verdictFail":
+        "لا يحقق المعيار — يحتاج مراجعة",
+    "playground.next":
+        "اللعبة التالية",
+    "playground.play":
+        "العب الآن",
+    "playground.note":
+        "المعايير تعمل في هذه الصفحة نفسها — بلا نداءات API أثناء المشاهدة، وبلا بيانات تغادر الجهاز.",
+    "pagination.prev":
+        "الصفحة السابقة",
+    "pagination.next":
+        "الصفحة التالية",
+    "pagination.page":
+        "صفحة {n}",
+    "search.igdbTitle":
+        "ألعاب IGDB",
+    "game.unknownName":
+        "اسم غير معروف",
+    "game.unknownCategory":
+        "فئة غير معروفة",
+    "game.unknownGenre":
+        "نوع غير معروف",
+    "game.unknownPlatforms":
+        "منصات غير معروفة",
+    "game.unknownReleaseDate":
+        "تاريخ إصدار غير معروف",
+    "game.releasedOn":
+        "صدر: {date}",
+    "game.releasedYear":
+        "صدر في {year}",
+    "signIn.steam":
+        "تسجيل الدخول عبر Steam",
+    "auth.errorTitle":
+        "عذرًا، حدث خطأ ما.",
+    "auth.errorBackPrefix":
+        "لمحاولة تسجيل الدخول مرة أخرى، ",
+    "auth.successTitle":
+        "تم تسجيل الدخول!",
+    "auth.successBackPrefix":
+        "أصبحت أرقامك القياسية وسلسلة أيامك محفوظة على كل الأجهزة. للانتقال إلى الصفحة الرئيسية، ",
+    "auth.clickHere":
+        "انقر هنا",
+    "modal.selectStatus":
+        "يرجى اختيار حالة",
+    "error.profileLoad":
+        "حدث خطأ أثناء تحميل الملف الشخصي. يرجى المحاولة لاحقًا.",
+    "review.you":
+        "أنت",
+    "review.adminView":
+        "عرض المسؤول",
+    "review.anonymousUser":
+        "مستخدم مجهول",
+    "review.unknownUser":
+        "مستخدم",
+    "review.reportSubmitFailed":
+        "تعذّر إرسال الإبلاغ",
+    "review.reportSubmitError":
+        "خطأ في إرسال الإبلاغ",
+    "review.reportSubmitSuccess":
+        "تم إرسال الإبلاغ. شكرًا لمساعدتك في الحفاظ على أمان المجتمع.",
+    "settings.usernameRequired":
+        "اسم المستخدم مطلوب",
+    "settings.usernameTooShort":
+        "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل",
+    "settings.usernameTooLong":
+        "يجب أن يكون اسم المستخدم أقل من 255 حرفًا",
+    "settings.usernameCharset":
+        "يمكن أن يحتوي اسم المستخدم على الأحرف والأرقام والشرطة السفلية (_) والشرطة (-) فقط. لا يُسمح بالمسافات.",
+    "settings.usernameStart":
+        "يجب أن يبدأ اسم المستخدم بحرف أو رقم",
+    "settings.usernameEnd":
+        "يجب أن ينتهي اسم المستخدم بحرف أو رقم",
+    "a11y.gameCover":
+        "غلاف {name}",
+    "a11y.storeLogo":
+        "شعار {name}",
+    "err.reviewExists":
+        "لقد قيّمت هذه اللعبة بالفعل",
+    "err.reviewNotFound":
+        "لم يتم العثور على التقييم",
+    "err.reviewInvalid":
+        "محتوى التقييم غير صالح",
+    "err.reviewTooLong":
+        "لا يمكن أن يتجاوز التقييم 2000 حرف",
+    "err.reviewDangerous":
+        "يحتوي التقييم على تعليمات برمجية قد تكون ضارة",
+    "err.reviewRewritten":
+        "تم تعديل التقييم بشكل كبير أثناء التنقية",
+    "err.reportDuplicate":
+        "لقد أبلغت عن هذا المحتوى بالفعل",
+    "err.reportTargetMissing":
+        "لم يتم العثور على المحتوى المُبلَّغ عنه",
+    "err.banAdmin":
+        "لا يمكن تعليق حسابات المشرفين",
+    "err.banAlready":
+        "هذا الحساب معلّق بالفعل",
+    "err.unbanNotBanned":
+        "هذا الحساب غير معلّق",
+    "err.userNotFound":
+        "لم يتم العثور على المستخدم",
+    "err.usernameTaken":
+        "اسم المستخدم هذا مستخدم بالفعل",
+    "err.unauthorized":
+        "يرجى تسجيل الدخول للقيام بذلك",
+    "err.forbidden":
+        "ليس لديك إذن للقيام بذلك",
+    "err.generic":
+        "حدث خطأ ما. يرجى المحاولة لاحقًا.",
+    "err.validation":
+        "البيانات المرسلة غير صالحة",
+    "err.jsonBody":
+        "تعذّر قراءة الطلب",
+    "err.reviewsLoadFailed":
+        "تعذّر تحميل التقييمات. يرجى المحاولة لاحقًا.",
+    "meta.title":
+        "Game9K — قائمة مهام ألعابك \"التي تستحق اللعب\"",
+    "meta.description":
+        "يحوّل Game9K مكتبة ألعابك إلى قائمة مهام لألعاب \"تستحق اللعب\": سجّل اللعبة ولم تبدأ، ألعبها الآن، مكتملة أو متوقفة مؤقتًا، ورتّب أيّها أولًا، وقارن الأسعار قبل الشراء.",
+    "meta.keywordBacklog":
+        "قائمة مهام الألعاب",
+    "meta.keywordVideoGames":
+        "ألعاب الفيديو",
+    "meta.keywordTracker":
+        "متتبّع الألعاب",
+    "a11y.ogImage":
+        "شعار Game9K",
+    "confirm":
+        "تأكيد",
+    "working":
+        "جارٍ المعالجة…",
+    "a11y.profileMenu":
+        "فتح قائمة الملف الشخصي",
+    "play.title":
+        "أركيد اللعب الفوري",
+    "play.subtitle":
+        "{count} لعبة متصفح مجانية بدون تثبيت. هذا كتالوج ثانٍ — يمكنك أيضًا إضافتها إلى قائمة ألعابك \"التي تستحق اللعب\" وتقييمها مثل أي لعبة IGDB.",
+    "play.nav":
+        "العب",
+    "play.sourceArcade":
+        "المصدر: Game9K — ألعاب مضمّنة يمكن إضافتها إلى قائمة مهامك وتقييمها أيضًا",
+    "play.sourceIgdb":
+        "المصدر: IGDB — الألعاب التي تتابعها في قائمة مهامك",
+    "play.searchPlaceholder":
+        "ابحث عن ألعاب فورية...",
+    "play.noResults":
+        "لا توجد ألعاب مطابقة لهذا البحث.",
+    "play.play":
+        "العب",
+    "play.loading":
+        "جارٍ تحميل اللعبة…",
+    "play.lateText":
+        "يستغرق تحميل اللعبة وقتًا أطول من المعتاد. يُرجى الانتظار قليلًا.",
+    "play.backToCatalog":
+        "العودة إلى الكتالوج",
+    "play.allGames":
+        "الكل",
+    "play.gameCount":
+        "{count} لعبة",
+    "play.notFound":
+        "لم يتم العثور على هذه اللعبة.",
+    "play.externalNote":
+        "تعمل اللعبة على بنية الناشر، لا على بنية Game9K.",
+    "play.category.puzzle":
+        "ألغاز",
+    "play.category.arcade":
+        "أركيد",
+    "play.category.match3":
+        "مطابقة ٣",
+    "play.category.mahjong":
+        "ماه جونغ",
+    "play.category.cards":
+        "أوراق وذاكرة",
+    "play.category.quiz":
+        "معلومات عامة",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "مغامرة",
+    "play.category.platform":
+        "منصات",
+    "play.category.shooter":
+        "تصويب",
+    "play.category.racing":
+        "سباقات",
+    "play.category.sports":
+        "رياضة",
+    "play.category.stickman":
+        "ستيكمان",
+    "play.category.girls":
+        "الموضة والمكياج",
+    "play.showLess":
+        "عرض أقل",
+    "play.browseAll":
+        "تصفّح كل الألعاب ({count})",
+    "play.scrollPrev":
+        "مرّر لليسار",
+    "play.scrollNext":
+        "مرّر لليمين",
+    "play.resultsFor":
+        "{count} نتيجة عن ”{term}“",
+    "play.chooseCategory":
+        "اختر فئة",
+    "play.chooseCategoryAll":
+        "كل الفئات ({count} لعبة)",
+    "play.categoryLabel":
+        "الفئة",
+    "play.sourceLabel":
+        "المصدر",
+    "play.recentTitle":
+        "الألعاب التي لعبتها مؤخراً:",
+    "play.recentCount":
+        "لعبت {count} لعبة",
+    "nav.gamification":
+        "المستوى والشارات",
+    "gamif.title":
+        "رحلتك في اللعب",
+    "gamif.subtitle":
+        "XP لكل جولة ولعبة جديدة ورقم شخصي وتحدٍّ يومي. تنافس نفسك فقط.",
+    "gamif.signInTitle":
+        "سجّل الدخول لاستخدام ركن العائلة",
+    "gamif.signInText":
+        "نقاط XP والسلسلة والشارات أعلاه محفوظة على هذا الجهاز. سجّل الدخول للاحتفاظ بها على أي جهاز ولرؤية سجل XP.",
+    "gamif.hud.level":
+        "المستوى",
+    "gamif.hud.xp":
+        "إجمالي XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "سلسلة الأيام",
+    "gamif.hud.hpNote":
+        "5 قلوب، يتجدّد قلب كل 30 دقيقة. HP ميزانية مرنة — عند الصفر يمكنك تصفّح قائمتك وتعديلها.",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP للمستوى التالي",
+    "gamif.hud.streakDays":
+        "{count} يومًا متتاليًا",
+    "gamif.rules.title":
+        "كيف تكسب XP",
+    "gamif.rules.note":
+        "تُمنح كل نقطة على الخادم بمفتاح منع التكرار — النقر مرتين لا يضاعف النقاط.",
+    "gamif.ledger.title":
+        "النشاط الأخير",
+    "gamif.ledger.empty":
+        "لا نشاط بعد. اضبط لعبة على «ألعبها الآن» لتبدأ بكسب XP.",
+    "gamif.family.title":
+        "ركن العائلة",
+    "gamif.family.subtitle":
+        "فعّله ليتابع والد أو والدة تقدّمك — فقط عندما تختار، والتحكّم يبقى لك.",
+    "gamif.family.hint13":
+        "لمن هم في 13 عامًا فأكثر. لا لوحة ترتيب عامة ولا سجلات جلسات مفصّلة.",
+    "gamif.family.optIn":
+        "تفعيل ركن العائلة",
+    "gamif.family.optedIn":
+        "مفعّل",
+    "gamif.family.optOut":
+        "إيقاف وحذف بيانات العائلة",
+    "gamif.family.nickname":
+        "اللقب",
+    "gamif.family.nicknamePlaceholder":
+        "الاسم الظاهر لعائلتك (ليس بالضرورة الاسم الحقيقي)",
+    "gamif.family.inviteTitle":
+        "إنشاء رمز دعوة",
+    "gamif.family.invitePlayer":
+        "أنا اللاعب",
+    "gamif.family.inviteParent":
+        "أنا الوالد/ة",
+    "gamif.family.generate":
+        "إنشاء الرمز",
+    "gamif.family.codeNote":
+        "رمز يُستخدم مرة واحدة وينتهي خلال 24 ساعة. شاركه شخصيًا أو برسالة خاصة — لا تضعه في رابط.",
+    "gamif.family.codeActiveUntil":
+        "صالح حتى {time} — لا يمكن إنشاء رمز جديد إلا بعد انتهاء هذا الرمز أو استخدامه.",
+    "gamif.family.acceptTitle":
+        "أدخل رمز دعوة",
+    "gamif.family.accept":
+        "قبول",
+    "gamif.family.linksTitle":
+        "روابط العائلة",
+    "gamif.family.linksEmpty":
+        "لا توجد روابط بعد.",
+    "gamif.family.asPlayer":
+        "مرتبط بوالد/ة",
+    "gamif.family.asParent":
+        "اللاعبون الذين تتابعهم",
+    "gamif.family.pause":
+        "إيقاف المشاركة مؤقتًا",
+    "gamif.family.resume":
+        "استئناف المشاركة",
+    "gamif.family.unlink":
+        "إلغاء الربط",
+    "gamif.family.paused":
+        "المشاركة موقوفة",
+    "gamif.family.suggestionsTitle":
+        "اقتراحات لك",
+    "gamif.family.suggestionsEmpty":
+        "لا اقتراحات بعد.",
+    "gamif.family.dismiss":
+        "تجاهل",
+    "gamif.family.dismissedTitle":
+        "ألعاب تجاهلتها",
+    "gamif.family.restore":
+        "استعادة",
+    "gamif.family.overviewTitle":
+        "نظرة عامة على اللاعب",
+    "gamif.family.overviewButton":
+        "عرض النظرة العامة",
+    "gamif.family.overviewEmpty":
+        "لا بيانات نظرة عامة بعد.",
+    "gamif.family.participation":
+        "نقاط المشاركة",
+    "gamif.family.participationNote":
+        "نقطة لكل لعبة كل يوم UTC، بحد أقصى 10 يوميًا. هذه مشاركة لا إنجاز.",
+    "gamif.family.suggestTitle":
+        "اقتراح لعبة",
+    "gamif.family.toneGentle":
+        "بلطف",
+    "gamif.family.toneDirect":
+        "مباشر",
+    "gamif.family.suggestButton":
+        "إرسال الاقتراح",
+    "gamif.family.suggested":
+        "تم إرسال الاقتراح",
+    "gamif.loading":
+        "جارٍ التحميل…",
+    "gamif.event.GAME_STARTED":
+        "بدأت اللعب",
+    "gamif.event.GAME_COMPLETED":
+        "أكملت لعبة",
+    "gamif.event.REVIEW_CREATED":
+        "كتبت تقييمًا",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "لعبت لعبة تفكير",
+    "gamif.event.SESSION_ABANDONED":
+        "تخلّيت عن جلسة",
+    "gamif.hud.hpDecayNote":
+        "يوم كامل بلا نشاط: −1 قلب. مغادرة لعبة تفكير بعد دقيقتين دون تغيير حالتها: −1 قلب. لا تنزل عن 0 أبدًا.",
+    "settings.gamificationTitle":
+        "XP/HP وركن العائلة",
+    "settings.gamificationHelp":
+        "اعرض مستواك وقلوبك وافتح ركن العائلة أو أغلقه.",
+    "settings.gamificationOpen":
+        "فتح",
+    "gamif.family.qrLabel":
+        "رمز QR لدعوة العائلة",
+    "gamif.family.qrHint":
+        "امسح بالكاميرا: من لم يسجّل بعد يسجّل كعضو بهذه الدعوة؛ ومن كان عضواً بالفعل يفتح الرمز جاهزاً لتطبيق رابط الأسرة بنقرة واحدة.",
+    "gamif.family.scanButton":
+        "مسح بالكاميرا",
+    "gamif.family.scanTitle":
+        "مسح رمز دعوة QR",
+    "gamif.family.scanClose":
+        "إغلاق",
+    "gamif.family.scanHint":
+        "ضع رمز QR داخل الإطار.",
+    "gamif.family.scanStarting":
+        "جارٍ فتح الكاميرا…",
+    "gamif.family.scanNotInvite":
+        "رمز QR هذا ليس دعوة عائلة.",
+    "gamif.family.scanPermissionDenied":
+        "تم رفض إذن الكاميرا. اسمح بالوصول إلى الكاميرا من إعدادات المتصفح وحاول مرة أخرى.",
+    "gamif.family.scanNoCamera":
+        "لم يُعثر على كاميرا على هذا الجهاز.",
+    "gamif.family.scanUnsupported":
+        "هذا المتصفح لا يدعم المسح بالكاميرا.",
+    "gamif.family.scanInsecure":
+        "الكاميرا تعمل فقط على اتصال آمن (HTTPS).",
+    "gamif.family.scanError":
+        "تعذّر فتح الكاميرا. حاول مرة أخرى.",
+    "gamif.family.refreshLinks":
+        "تحديث",
+    "gamif.family.thinkingPlayed":
+        "ألعاب التفكير التي لُعبت",
+    "gamif.family.listSummary":
+        "ملخّص القائمة",
+    "gamif.family.suggestionSummary":
+        "اقتراحات الألعاب",
+    "gamif.family.suggestionPendingCount":
+        "قيد الانتظار",
+    "gamif.family.suggestionPlayedCount":
+        "لُعبت",
+    "gamif.family.suggestionDismissedCount":
+        "تم تجاهلها",
+    "gamif.family.parentInviteHint":
+        "لا تحتاج إلى التفعيل للدعوة: الوالد/ة لا يشارك شيئًا، واللاعب يفعّل قبل القبول.",
+    "home.aboutLink":
+        "تعرّف أكثر على Game9K →",
+    "play.slowTitle":
+        "التحميل بطيء. هل تجرّب لعبة أخف؟",
+    "play.roundDoneAsk":
+        "انتهت الجولة؟",
+    "result.title":
+        "انتهت الجولة",
+    "result.score":
+        "نتيجة هذه الجولة",
+    "result.best":
+        "أفضل نتيجة شخصية",
+    "result.newBest":
+        "رقم شخصي جديد!",
+    "result.overBest":
+        "‎+{delta} عن رقمك السابق",
+    "result.firstBest":
+        "أول رقم لك في هذه اللعبة",
+    "result.noScore":
+        "هذه اللعبة لا ترسل النتائج بعد. الجولة محسوبة رغم ذلك.",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "سلسلة {days} أيام",
+    "result.playAgain":
+        "العب مجددًا",
+    "result.challenge":
+        "تحدَّ صديقًا",
+    "result.share":
+        "مشاركة",
+    "result.close":
+        "إغلاق",
+    "result.offline":
+        "غير متصل · ستتم المزامنة عند عودة الاتصال",
+    "result.linkCopied":
+        "تم نسخ الرابط",
+    "result.challengeText":
+        "سجّلت {score} نقطة في {game} على Game9K. هل تتفوق عليّ؟",
+    "result.shareText":
+        "العب {game} فورًا على Game9K دون تثبيت.",
+    "save.text":
+        "تقدّمك محفوظ على هذا الجهاز. سجّل الدخول للاحتفاظ بأرقامك وسلسلتك على أي جهاز.",
+    "save.signIn":
+        "تسجيل الدخول",
+    "save.later":
+        "لاحقًا",
+    "save.done":
+        "تم حفظ {count} جولة في حسابك",
+    "save.doneNoRounds":
+        "أصبح تقدّم هذا الجهاز في حسابك",
+    "gamif.event.ROUND_FINISHED":
+        "أنهيت جولة",
+    "gamif.event.NEW_GAME_TRIED":
+        "جرّبت لعبة جديدة",
+    "gamif.event.PERSONAL_BEST":
+        "حطّمت رقمك الشخصي",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "أكملت تحدي اليوم",
+    "gamif.event.STREAK_MILESTONE":
+        "محطة السلسلة (7، 30، 100)",
+    "gamif.event.MERGE_DEDUP":
+        "إزالة مكافأة مكررة عند دمج التقدّم",
+    "gamif.rules.cap":
+        "حتى {cap} يوميًا",
+    "gamif.longestStreak":
+        "الأطول: {count} يوم",
+    "gamif.restDayNote":
+        "يوم راحة واحد أسبوعيًا تلقائي ولا يقطع سلسلتك.",
+    "gamif.guestNote":
+        "أنت تلعب كضيف: التقدّم محفوظ على هذا الجهاز.",
+    "badges.title":
+        "الشارات",
+    "badges.next":
+        "التالي: {target}",
+    "badges.maxed":
+        "بلغت أعلى مستوى",
+    "badges.plans":
+        "شارات خطط التدريب",
+    "badge.explorer.name":
+        "المستكشف",
+    "badge.explorer.desc":
+        "العب {target} لعبة مختلفة",
+    "badge.persistent.name":
+        "المثابر",
+    "badge.persistent.desc":
+        "حافظ على سلسلة {target} يوم",
+    "badge.recorder.name":
+        "محطّم الأرقام",
+    "badge.recorder.desc":
+        "حطّم {target} أرقام شخصية",
+    "badge.guide.name":
+        "المرشد",
+    "badge.guide.desc":
+        "{target} أصدقاء دعوتهم يعودون في يوم آخر",
+    "daily.title":
+        "تحدّي اليوم",
+    "daily.subtitle":
+        "لعبة وهدف صغير كل يوم. أكمله لتحصل على ‎+20 XP وتحافظ على سلسلتك.",
+    "daily.goal.ROUNDS":
+        "العب {target} جولات من {game}",
+    "daily.goal.PLAY_MINUTES":
+        "العب {game} لمدة {target} دقائق",
+    "daily.goal.SCORE":
+        "سجّل {target} نقطة في {game}",
+    "daily.reward":
+        "‎+20 XP عند الإكمال",
+    "daily.play":
+        "العب الآن",
+    "daily.done":
+        "اكتمل اليوم",
+    "daily.progressRounds":
+        "{n}/{target} جولات",
+    "daily.progressMinutes":
+        "{n}/{target} دقيقة",
+    "daily.progressScore":
+        "الأفضل اليوم: {n}",
+    "daily.none":
+        "لا يوجد تحدٍّ اليوم بعد. عُد قريبًا.",
+    "daily.week":
+        "آخر 7 أيام",
+    "daily.syncNote":
+        "يتحدّث التقدّم بعد ثوانٍ من كل جولة.",
+    "daily.reminder":
+        "لم تلعب اليوم. جولة واحدة تحافظ على سلسلة {days} أيام.",
+    "daily.reminderStart":
+        "تحدّي اليوم بانتظارك.",
+    "daily.dismiss":
+        "إخفاء",
+    "daily.open":
+        "عرض التحدّي",
+    "nav.daily":
+        "التحدّي",
+    "skill.MEMORY":
+        "الذاكرة",
+    "skill.LOGIC":
+        "المنطق",
+    "skill.REFLEX":
+        "ردّ الفعل",
+    "skill.LANGUAGE":
+        "اللغة",
+    "skill.MATH":
+        "الرياضيات",
+    "skill.CREATIVITY":
+        "الإبداع",
+    "home.shelf.continue":
+        "تابع اللعب",
+    "home.shelf.quick":
+        "استراحة 5 دقائق",
+    "home.shelf.quickSub":
+        "ادخل والعب؛ كل جولة بضع دقائق.",
+    "home.shelf.brain":
+        "درّب الذاكرة والمنطق",
+    "home.shelf.brainSub":
+        "ألغاز ومطابقة وماجونغ وأرقام.",
+    "home.shelf.friends":
+        "العب مع الأصدقاء",
+    "home.shelf.friendsSub":
+        "ألعاب بنتيجة يتحدّاها أصدقاؤك.",
+    "home.shelf.fresh":
+        "جديد على الرف",
+    "home.shelf.freshSub":
+        "تجربة 30 يومًا، ولعبك يساعد في القرار.",
+    "home.categories":
+        "حسب الفئة",
+    "home.allGames":
+        "عرض كل الألعاب",
+    "home.awaited":
+        "ألعاب تستحق الانتظار",
+    "share.title":
+        "مشاركة",
+    "share.titleChallenge":
+        "تحدَّ أصدقاءك",
+    "share.close":
+        "إغلاق",
+    "share.copiedZalo":
+        "تم نسخ الرابط. الصقه في محادثة Zalo.",
+    "share.copiedMessenger":
+        "تم نسخ الرابط. الصقه في Messenger.",
+    "share.copiedTiktok":
+        "تم نسخ الرابط. الصقه في رسالة TikTok.",
+    "share.failed":
+        "تعذّر إنشاء الرابط. حاول مرة أخرى.",
+    "share.resultText":
+        "حصلت للتو على {score} في {game} على Game9K.",
+    "landing.opening":
+        "جارٍ فتح {game}…",
+    "landing.openingHome":
+        "جارٍ فتح Game9K…",
+    "landing.open":
+        "افتح الآن",
+    "landing.unknown":
+        "هذا الرابط لم يعد موجودًا، لكن الألعاب ما زالت هنا.",
+    "landing.home":
+        "الذهاب إلى الصفحة الرئيسية",
+    "challenge.title":
+        "تحدٍّ",
+    "challenge.friend":
+        "صديقك",
+    "challenge.headline":
+        "حصل {name} على {score} في {game}. هل تتفوّق عليه؟",
+    "challenge.lowerBetter":
+        "في هذه اللعبة، الأقل أفضل.",
+    "challenge.accept":
+        "اقبل التحدّي",
+    "challenge.expired":
+        "انتهت صلاحية هذا التحدّي.",
+    "challenge.playGame":
+        "العب هذه اللعبة",
+    "challenge.daysLeft":
+        "متبقٍّ {days} أيام",
+    "challenge.yourBest":
+        "أفضل نتيجة لك: {score}",
+    "challenge.beaten":
+        "لقد تفوّقت على {name}!",
+    "challenge.behind":
+        "تبقّى {n} نقطة.",
+    "challenge.rematch":
+        "ردّ التحدّي",
+    "challenge.own":
+        "هذا تحدّيك. أرسل الرابط لأصدقائك.",
+    "challenge.target":
+        "النتيجة المطلوب تجاوزها: {score}",
+    "challenge.accepted":
+        "تم قبول التحدّي. كل جولة خلال 7 أيام تُحتسب.",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "نسخ الرابط",
+    "sheet.more":
+        "المزيد…",
+    "sheet.copied":
+        "تم نسخ الرابط.",
+    "challenge.beatenAnon":
+        "لقد تجاوزت نتيجة التحدّي!",
+    "mych.title":
+        "تحدّياتي",
+    "mych.sent":
+        "أرسلتها",
+    "mych.taken":
+        "قبلتها",
+    "mych.empty":
+        "لا تحدّيات بعد. العب لعبة بنتيجة ثم اضغط «تحدَّ».",
+    "mych.stats":
+        "{n} قبلوا · {b} تفوّقوا",
+    "mych.guestNote":
+        "هذه تحدّيات هذا الجهاز. سجّل الدخول للاحتفاظ بها على كل الأجهزة.",
+    "mych.open":
+        "فتح",
+    "mych.expired":
+        "منتهٍ",
+    "mych.notPlayed":
+        "لم تُلعب بعد",
+    "signIn.zalo":
+        "تسجيل الدخول عبر Zalo",
+    "signIn.tagline":
+        "احتفظ بأرقامك القياسية وسلسلة أيامك على كل جهاز",
+    "signIn.otherWays":
+        "طرق أخرى",
+    "signIn.guestNote":
+        "ستنتقل ما لعبته على هذا الجهاز إلى حسابك.",
+    "time.warnGame":
+        "تبقّى {minutes} دقيقة لهذه اللعبة اليوم",
+    "time.warnDay":
+        "تبقّى {minutes} دقيقة لليوم",
+    "time.ok":
+        "حسنًا",
+    "time.hitTitle":
+        "يكفي لعب اليوم",
+    "time.hitGame":
+        "لعبت هذه اللعبة 60 دقيقة اليوم. نراك غدًا!",
+    "time.hitDay":
+        "لعبت 180 دقيقة على Game9K اليوم. نراك غدًا!",
+    "time.ageTitle":
+        "هذه اللعبة لمن تجاوزوا 18 عامًا",
+    "time.ageBlocked":
+        "جرّب لعبة أخرى من الصفحة الرئيسية.",
+    "time.seeToday":
+        "عرض وقت اللعب",
+    "time.breakTitle":
+        "استراحة قصيرة؟",
+    "time.breakText":
+        "لعبت 60 دقيقة متواصلة. قم واشرب الماء وأرح عينيك ثم عد.",
+    "time.breakContinue":
+        "متابعة اللعب",
+    "time.title":
+        "وقت اللعب",
+    "time.allDevices":
+        "محسوب على كل الأجهزة التي سجّلت الدخول بها.",
+    "time.thisDevice":
+        "محسوب على هذا الجهاز. سجّل الدخول لجمع كل أجهزتك.",
+    "time.today":
+        "اليوم",
+    "time.week":
+        "آخر 7 أيام",
+    "time.minutes":
+        "{n} دقيقة",
+    "time.none":
+        "لم تلعب اليوم بعد.",
+    "time.minorRule":
+        "حسابات من هم دون 18: حتى 60 دقيقة لكل لعبة و180 دقيقة يوميًا (المرسوم 147).",
+    "age.title":
+        "في أي سنة وُلدت؟",
+    "age.why":
+        "يحتاج Game9K إلى سنة ميلادك لتطبيق قواعد وقت اللعب لمن هم دون 18. لا نسأل عن اليوم أو الشهر ولا نعرضها لأحد.",
+    "age.yearLabel":
+        "سنة الميلاد",
+    "age.pick":
+        "اختر سنة",
+    "age.minorNote":
+        "سيُحدَّد حسابك بـ60 دقيقة لكل لعبة و180 دقيقة يوميًا، ويبقى ملفك خاصًا.",
+    "age.confirm":
+        "تأكيد",
+    "age.changeRule":
+        "يمكنك تغيير سنة ميلادك مرة كل 30 يومًا من صفحة وقت اللعب.",
+    "age.adminRule":
+        "التغيير إلى أكثر من 18 يحتاج موافقة مشرف.",
+    "age.failed":
+        "تعذّر الحفظ. حاول مرة أخرى.",
+    "age.save":
+        "حفظ",
+    "age.saved":
+        "تم الحفظ.",
+    "age.pendingAdmin":
+        "أُرسل الطلب. سيراجعه مشرف قريبًا.",
+    "age.pendingYear":
+        "بانتظار الموافقة: {year}.",
+    "age.tooSoon":
+        "غيّرته مؤخرًا. يمكنك تغييره مجددًا من {date}.",
+    "friends.title":
+        "مجموعات الأصدقاء",
+    "friends.subtitle":
+        "تنافس على XP كل أسبوع مع الأصدقاء والعائلة. بلا دردشة، ولا يرى أحد وقت لعبك.",
+    "friends.signInText":
+        "سجّل الدخول لإنشاء مجموعة أو الانضمام إليها.",
+    "friends.members":
+        "{n} أعضاء",
+    "friends.paused":
+        "المشاركة متوقفة",
+    "friends.empty":
+        "لست في أي مجموعة بعد. أنشئ واحدة أو أدخل رمز صديق.",
+    "friends.nickname":
+        "الاسم المستعار في المجموعة",
+    "friends.nicknameHint":
+        "مثلًا: ميا",
+    "friends.privacy":
+        "ترى المجموعة اسمك المستعار وسلسلتك وXP هذا الأسبوع والرقم الذي تثبّته فقط.",
+    "friends.joinTitle":
+        "انضم برمز",
+    "friends.code":
+        "رمز الدعوة",
+    "friends.join":
+        "انضمام",
+    "friends.previewLine":
+        "مجموعة «{name}» · {n} أعضاء",
+    "friends.createTitle":
+        "إنشاء مجموعة",
+    "friends.groupName":
+        "اسم المجموعة",
+    "friends.groupNameHint":
+        "مثلًا: الصف 10A",
+    "friends.create":
+        "إنشاء",
+    "friends.err.tooMany":
+        "يمكنك الانضمام إلى 5 مجموعات كحد أقصى. غادر واحدة أولًا.",
+    "friends.err.full":
+        "هذه المجموعة ممتلئة بـ50 عضوًا.",
+    "friends.err.invite":
+        "الرمز خاطئ أو منتهٍ أو مُلغى.",
+    "friends.err.name":
+        "أدخل اسمًا واسمًا مستعارًا.",
+    "friends.err.notMember":
+        "لست في هذه المجموعة.",
+    "friends.err.slow":
+        "تمهّل قليلًا وحاول مجددًا.",
+    "friends.err.generic":
+        "حدث خطأ. حاول مجددًا.",
+    "friends.back":
+        "المجموعات",
+    "friends.weekNote":
+        "يبدأ الترتيب الأسبوعي يوم الاثنين",
+    "friends.board":
+        "XP هذا الأسبوع",
+    "friends.owner":
+        "المالك",
+    "friends.you":
+        "أنت",
+    "friends.pausedOther":
+        "المشاركة متوقفة",
+    "friends.streak":
+        "🔥 {n} أيام",
+    "friends.pinned":
+        "📌 {game}: {score}",
+    "friends.inviteTitle":
+        "ادعُ آخرين",
+    "friends.inviteRule":
+        "الرمز صالح 24 ساعة وحتى 49 استخدامًا. يمكنك إلغاؤه في أي وقت.",
+    "friends.qrLabel":
+        "امسح للانضمام",
+    "friends.expires":
+        "ينتهي {time}",
+    "friends.copyLink":
+        "نسخ رابط الدعوة",
+    "friends.newCode":
+        "رمز جديد",
+    "friends.inviteLine":
+        "رمز فعّال: {used}/{max} · ينتهي {time}",
+    "friends.revoke":
+        "إلغاء",
+    "friends.mySettings":
+        "إعداداتك",
+    "friends.pauseLabel":
+        "إيقاف مشاركة XP والسلسلة والأرقام مع هذه المجموعة",
+    "friends.leave":
+        "مغادرة المجموعة",
+    "friends.leaveAsk":
+        "مغادرة هذه المجموعة؟",
+    "friends.leaveOwner":
+        "مغادرة؟ ستنتقل الملكية لأقدم عضو.",
+    "friends.leaveLast":
+        "أنت آخر عضو. المغادرة تحذف المجموعة. متابعة؟",
+    "nav.friends":
+        "الأصدقاء",
+    "play.hiddenTitle":
+        "اللعبة مخفية مؤقتًا",
+    "play.hiddenText":
+        "هذه اللعبة قيد المراجعة ولا يمكن لعبها على Game9K حاليًا. جرّب لعبة أخرى.",
+    "play.hiddenSuggest":
+        "قد يعجبك",
+    "games.sortBy":
+        "ترتيب",
+    "games.sortQ":
+        "الجودة",
+    "games.sortNew":
+        "الأحدث",
+    "games.sortPopular":
+        "الأكثر لعبًا هذا الأسبوع",
+    "skills.title":
+        "ملف المهارات",
+    "skills.intro":
+        "كل أسبوع تُقارن أفضل نتائجك بكل من لعب الألعاب نفسها خلال آخر 28 يومًا، على مقياس من 0 إلى 100. لا توجد نتيجة إجمالية.",
+    "skills.thisDevice":
+        "ملف هذا الجهاز. سجّل الدخول للاحتفاظ به على كل الأجهزة.",
+    "skills.playMore":
+        "العب أكثر لترى",
+    "skills.latest":
+        "آخر أسبوع",
+    "skills.week":
+        "أسبوع {date}",
+    "skills.noScore":
+        "لا نتيجة",
+    "skills.table":
+        "عرض كجدول",
+    "skills.weekCol":
+        "الأسبوع",
+    "skills.practiceTitle":
+        "تدرّب على {skill}",
+    "skills.practiceIntro":
+        "هذه أضعف مهاراتك الآن. جرّب خطة من 3 مراحل أو لعبة لم تلعبها:",
+    "skills.planCta":
+        "خطة تدريب {skill}",
+    "skills.empty":
+        "لا توجد نتائج مهارات بعد. تُحسب كل ليلة عندما تلعب 3 جولات على الأقل من ألعاب ذات مهارة خلال الأسبوع.",
+    "skills.offline":
+        "تعذّر تحميل الملف. حاول لاحقًا.",
+    "skills.chartLabel":
+        "{skill}: نتائج 12 أسبوعًا",
+    "nav.skills":
+        "المهارات",
+    "recap.title":
+        "ملخّص",
+    "recap.weekTitle":
+        "الأسبوع {from} – {to}",
+    "recap.weekEmpty":
+        "لم تلعب الأسبوع الماضي. نراك هذا الأسبوع!",
+    "recap.rounds":
+        "جولات",
+    "recap.minutes":
+        "دقائق لعب",
+    "recap.days":
+        "أيام لعب",
+    "recap.records":
+        "أرقام قياسية جديدة",
+    "recap.newGames":
+        "ألعاب جديدة جُرّبت",
+    "recap.streak":
+        "أيام السلسلة الحالية",
+    "recap.topGame":
+        "الأكثر لعبًا",
+    "recap.improved":
+        "الأكثر تحسنًا: {skill} (+{n})",
+    "recap.yearTitle":
+        "عامك {year}",
+    "recap.yearOpen":
+        "متاح حتى 15 فبراير، في الوقت المناسب لعيد تيت.",
+    "recap.gamesPlayed":
+        "ألعاب لُعبت",
+    "recap.longest":
+        "أطول سلسلة (أيام)",
+    "recap.topGames":
+        "أكثر الألعاب لعبًا",
+    "recap.topSkill":
+        "المهارة الأبرز: {skill}",
+    "recap.cardAlt":
+        "بطاقة ملخّص {year}",
+    "recap.download":
+        "تنزيل الصورة",
+    "recap.share":
+        "مشاركة",
+    "recap.shareText":
+        "عامي {year} على Game9K: {rounds} جولة، {games} لعبة. وأنت؟",
+    "recap.publicNote":
+        "الصورة المشتركة لا تتضمن وقت اللعب ولا نتائج المهارات.",
+    "recap.signInToShare":
+        "سجّل الدخول لمشاركة عامك.",
+    "quality.trial":
+        "قيد التجربة",
+    "quality.badgeLabel":
+        "درجة الجودة {q}. لماذا هذه اللعبة على الرف",
+    "quality.trialLabel":
+        "اللعبة قيد التجربة. لماذا هي على الرف",
+    "quality.sheetTitle":
+        "لماذا هذه اللعبة على الرف",
+    "quality.sheetIntro":
+        "يُحسب Q (0–100) كل ليلة من طريقة لعب الناس لهذه اللعبة خلال 28 يومًا مقارنةً بالكتالوج كله.",
+    "quality.trialBody":
+        "لدى هذه اللعبة أقل من 200 جلسة في 28 يومًا، وهذا لا يكفي لـ Q. وهي قيد التجربة تجتاز البوابات القانونية والأمنية والتقنية نفسها كغيرها.",
+    "quality.E":
+        "الجاذبية",
+    "quality.D":
+        "تطوير الذات",
+    "quality.S":
+        "اجتماعي ومشاركة",
+    "quality.T":
+        "الجانب التقني",
+    "quality.P":
+        "الإتقان والمتعة",
+    "quality.M":
+        "الصحة الاقتصادية",
+    "quality.E.hint":
+        "الوقت والجولات لكل لاعب، والعودة في اليوم التالي",
+    "quality.S.hint":
+        "المشاركات لكل 1000 جلسة، بطاقات النتيجة",
+    "quality.P.hint":
+        "تقييم لجنة الاختيار",
+    "quality.neutral":
+        "لم يُقَس بعد: قيمة محايدة مؤقتًا",
+    "quality.weight":
+        "الوزن {w}%",
+    "quality.close":
+        "إغلاق",
+    "reminder.label":
+        "تذكير التحدي اليومي",
+    "reminder.help":
+        "من الساعة 7 مساءً، إن لم تلعب اليوم تظهر ملاحظة صغيرة في التطبيق. بلا بريد ولا إشعارات. يُحفظ على هذا الجهاز.",
+    "reminder.off":
+        "إيقاف",
+    "pin.add":
+        "تثبيت الرقم القياسي",
+    "pin.remove":
+        "إلغاء التثبيت",
+    "pin.done":
+        "تم التثبيت في ملفك.",
+    "pin.limit":
+        "ثبّتَّ 3 ألعاب. ألغِ تثبيت واحدة أولًا.",
+    "pin.noRecord":
+        "لا يوجد رقم متزامن لهذه اللعبة بعد. حاول بعد قليل.",
+    "pin.error":
+        "تعذّر التثبيت. حاول لاحقًا.",
+    "profile.highlights":
+        "الإنجازات",
+    "profile.level":
+        "المستوى",
+    "profile.longestStreak":
+        "أطول سلسلة (أيام)",
+    "profile.gamesPlayed":
+        "ألعاب لُعبت",
+    "profile.guideFrame":
+        "إطار المرشد: صديق مدعو عاد للعب",
+    "profile.pinned":
+        "أرقام مثبّتة",
+    "profile.points":
+        "{n} نقطة",
+    "play.removedTitle":
+        "تمت إزالة اللعبة",
+    "play.removedText":
+        "لا يضم Game9K ألعاب الورق ولا الألعاب القائمة على المراهنة. جرّب لعبة أخرى.",
+    "play.showMore":
+        "عرض المزيد",
+    "event.xmas.title":
+        "عيد الميلاد 2026",
+    "event.xmas.subtitle":
+        "14 يومًا، لعبة شتوية كل يوم، من 18 إلى 31 ديسمبر. العب مع مجموعة أصدقائك واحصل على شارة عيد الميلاد 2026.",
+    "event.phase.upcoming":
+        "يبدأ بعد {n} أيام",
+    "event.phase.live":
+        "جارٍ الآن",
+    "event.phase.ended":
+        "انتهى",
+    "event.today":
+        "تحدي اليوم",
+    "event.todayDone":
+        "تم! +100 نقطة في الحدث. نراك غدًا.",
+    "event.calendar":
+        "تقويم 14 يومًا",
+    "event.locked":
+        "لم يُفتح بعد",
+    "event.points":
+        "{n} نقطة",
+    "event.myScore":
+        "نقاطك",
+    "event.daysDone":
+        "{n}/{total} أيام مكتملة",
+    "event.badgeProgress":
+        "أكمل التحدي في {target} أيام لتحصل على شارة عيد الميلاد 2026",
+    "event.badgeEarned":
+        "حصلت على شارة عيد الميلاد 2026",
+    "event.rules.title":
+        "كيف تُحسب النقاط",
+    "event.rules.challenge":
+        "أكمل تحدي اليوم: +100 نقطة",
+    "event.rules.rounds":
+        "كل جولة في ذلك اليوم: +10 نقاط، بحد أقصى +50 يوميًا",
+    "event.rules.fair":
+        "لا جوائز ولا رسوم ولا مراهنات. النقاط للمقارنة مع مجموعة أصدقائك فقط.",
+    "event.boards":
+        "لوحات مجموعات الأصدقاء",
+    "event.boards.signIn":
+        "سجّل الدخول لرؤية الترتيب مع مجموعات أصدقائك",
+    "event.boards.empty":
+        "لست في أي مجموعة أصدقاء بعد. أنشئ واحدة وادعُ أصدقاءك.",
+    "event.boards.create":
+        "أنشئ مجموعة",
+    "event.boards.paused":
+        "المشاركة متوقفة",
+    "event.boards.you":
+        "أنت",
+    "event.banner.upcoming":
+        "عيد الميلاد 2026 يبدأ بعد {n} أيام: 14 يومًا و14 لعبة شتوية",
+    "event.banner.live":
+        "عيد الميلاد 2026 جارٍ: اليوم {day}/{total}",
+    "event.banner.cta":
+        "عرض الحدث",
+    "event.ended.note":
+        "انتهى الحدث. شكرًا للعب على Game9K!",
+    "event.error":
+        "تعذّر تحميل الحدث. حاول بعد دقائق.",
+    "badge.christmas2026.name":
+        "عيد الميلاد 2026",
+    "badge.christmas2026.desc":
+        "أكمل التحدي في {target} أيام خلال عيد الميلاد 2026",
+    "adm.tabGrowth":
+        "النمو",
+    "growth.weekly":
+        "معامل K الأسبوعي",
+    "growth.kTarget":
+        "هدف K للمرحلة 1: {low}–{high}",
+    "growth.week":
+        "الأسبوع",
+    "growth.active":
+        "اللاعبون النشطون",
+    "growth.shareClicks":
+        "المشاركات",
+    "growth.invitesPerActive":
+        "دعوات لكل لاعب",
+    "growth.firstPlays":
+        "لاعبون جدد عبر الروابط",
+    "growth.conversion":
+        "التحويل",
+    "growth.kStrict":
+        "K الصارم",
+    "growth.channels":
+        "قمع المشاركة حسب القناة (8 أسابيع)",
+    "growth.channel":
+        "القناة",
+    "growth.links":
+        "روابط منشأة",
+    "growth.opens":
+        "فتحات الرابط",
+    "growth.qualified":
+        "عادوا في يوم آخر",
+    "growth.retention":
+        "الاحتفاظ D1 / D7 / D30",
+    "growth.retentionNote":
+        "لاعبون جدد خلال آخر 90 يومًا؛ الرقم بين القوسين هو عدد من مرّ عليهم وقت كافٍ.",
+    "growth.bySource":
+        "حسب المصدر",
+    "growth.byGame":
+        "حسب أول لعبة",
+    "growth.source.link":
+        "من رابط مشاركة",
+    "growth.source.direct":
+        "مباشر",
+    "growth.players":
+        "اللاعبون",
+    "growth.empty":
+        "لا توجد بيانات بعد.",
+    "growth.error":
+        "تعذّر تحميل أرقام النمو.",
+    "reviewPrompt.text":
+        "لعبت {game} 3 مرات. كم نجمة تعطيها؟",
+    "reviewPrompt.guest":
+        "سجّل الدخول لتقييم هذه اللعبة ومساعدة الآخرين.",
+    "reviewPrompt.write":
+        "اكتب مراجعة",
+    "nav.pcConsole":
+        "ألعاب الحاسوب/المنصّات",
+    "pc.title":
+        "ألعاب الحاسوب والمنصّات",
+    "pc.lead":
+        "تابع ألعاب الحاسوب والمنصّات التي تلعبها أو تنوي لعبها، وقارن الأسعار قبل الشراء.",
+    "pc.searchPlaceholder":
+        "ابحث عن ألعاب الحاسوب/المنصّات…",
+    "pc.popular":
+        "الأكثر رواجًا الآن",
+    "gamepage.foldInfo":
+        "التفاصيل",
+    "gamepage.foldAbout":
+        "نبذة",
+    "gamepage.foldRelated":
+        "ألعاب ذات صلة",
+    "roadmap.item.4.0.0.title":
+        "المرحلة 1 · العب فورًا، تقدّم، ادعُ أصدقاءك",
+    "roadmap.item.4.0.0.description":
+        "Game9K لكل لاعب: افتح والعب، شاهد تقدّمك، وادعُ أصدقاءك برابط واحد.",
+    "roadmap.item.4.0.0.features.1":
+        "أكثر من 1500 لعبة فورية مختارة بمؤشر الجودة Q",
+    "roadmap.item.4.0.0.features.2":
+        "بطاقات النتائج والأرقام القياسية وتحدّي الأصدقاء برابط",
+    "roadmap.item.4.0.0.features.3":
+        "تحدٍّ يومي وسلسلة أيام مع أيام راحة",
+    "roadmap.item.4.0.0.features.4":
+        "مستويات ونقاط خبرة وشارات وملف من ست مهارات",
+    "roadmap.item.4.0.0.features.5":
+        "مجموعات الأصدقاء: سلاسل وترتيب مشترك",
+    "roadmap.item.4.0.0.features.6":
+        "ملخصات أسبوعية وسنوية مع بطاقة للمشاركة",
+    "roadmap.item.4.0.0.features.7":
+        "تسجيل الدخول عبر Zalo؛ يُحفظ تقدّم الضيف عند الدخول",
+    "roadmap.item.4.0.0.features.8":
+        "فعالية عيد الميلاد 2026",
+    "roadmap.item.4.0.0.improvements.1":
+        "المشاركة عبر Zalo أولًا؛ يُقاس معامل K أسبوعيًا",
+    "roadmap.item.4.0.0.improvements.2":
+        "حدود وقت اللعب لمن هم دون 18 على كل الأجهزة",
+    "roadmap.item.4.0.0.improvements.3":
+        "أرتب على الهاتف: ألواح سفلية وقوائم قابلة للطي وتحميل تدريجي",
+    "roadmap.item.4.0.0.fixes.1":
+        "إزالة جميع ألعاب الورق والقمار",
+    "roadmap.item.5.0.0.title":
+        "المرحلة 2 · الانفتاح على استوديوهات الألعاب",
+    "roadmap.item.5.0.0.description":
+        "تقدّم الاستوديوهات الفيتنامية ألعابها وترى أرقامها وتحقق الإيرادات؛ وخطة Plus لمن يريد الدعم.",
+    "roadmap.item.5.0.0.features.1":
+        "بوابة الاستوديو: قدّم ألعابك واحصل على 65% من إيرادات زيارات Game9K",
+    "roadmap.item.5.0.0.features.2":
+        "لوحة بيانات للاستوديو واختبار تمهيدي قبل العرض",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad: تمويل الاستوديوهات على مراحل",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus: بلا إعلانات مع السجل الكامل",
+    "roadmap.item.5.0.0.features.5":
+        "تنبيهات للتحدي اليومي (اختيارية)",
+    "roadmap.item.5.0.0.improvements.1":
+        "غرف لعب جماعي برابط بعد المراجعة القانونية",
+    "roadmap.item.6.0.0.title":
+        "المرحلة 3 · Game9K للأعمال",
+    "roadmap.item.6.0.0.description":
+        "إدخال المكتبة المختارة في تطبيقات الشركاء (المحافظ والبنوك وشركات الاتصالات).",
+    "roadmap.item.6.0.0.features.1":
+        "نسخة بعلامة الشريك لأول شريك أو شريكين تجريبيين",
+    "roadmap.item.6.0.0.features.2":
+        "صفحة عامة لـ Game9K للأعمال",
+    "about.reasonsTitle":
+        "10 أسباب للعب على Game9K",
+    "about.reason1Title":
+        "الفيتنامية من الأساس",
+    "about.reason1Text":
+        "الواجهة والبحث والمساعدة بالفيتنامية، مع 11 لغة أخرى.",
+    "about.reason2Title":
+        "الألعاب السريعة أولًا",
+    "about.reason2Text":
+        "يُقاس زمن التحميل ويدخل في مؤشر الجودة؛ وتتراجع الألعاب البطيئة.",
+    "about.reason3Title":
+        "مصمّم للهاتف أولًا",
+    "about.reason3Text":
+        "لا حاجة للتثبيت؛ صفحات تُحمَّل تدريجيًا وأزرار كبيرة ونماذج تنبثق من الأسفل.",
+    "about.reason4Title":
+        "رفّ مختار بدرجات معلنة",
+    "about.reason4Text":
+        "لكل لعبة درجة Q؛ اضغط عليها لترى سبب اختيارها.",
+    "about.reason5Title":
+        "شاهد تقدّمك",
+    "about.reason5Text":
+        "مستويات وأرقام قياسية وست مهارات وسلاسل وملخص سنوي من كل لعبة تلعبها.",
+    "about.reason6Title":
+        "ادعُ أصدقاءك عبر Zalo",
+    "about.reason6Text":
+        "أرسل بطاقة نتيجة أو رابط تحدٍّ؛ وتتشارك مجموعات الأصدقاء السلاسل والترتيب.",
+    "about.reason7Title":
+        "تحدٍّ كل يوم",
+    "about.reason7Text":
+        "تحدٍّ يومي وسلسلة بأيام راحة وفعاليات موسمية مثل عيد الميلاد.",
+    "about.reason8Title":
+        "ملتزم بالقانون الفيتنامي",
+    "about.reason8Text":
+        "حدود وقت للّاعبين دون 18؛ لا ألعاب ورق ولا قمار.",
+    "about.reason9Title":
+        "العب الآن والحساب لاحقًا",
+    "about.reason9Text":
+        "يُحفظ تقدّمك على جهازك؛ سجّل الدخول عبر Zalo متى أردته على كل الأجهزة.",
+    "about.reason10Title":
+        "شفافية بلا مكافآت مالية",
+    "about.reason10Text":
+        "معادلة الاختيار معلنة؛ لا مكافآت نقدية للإحالة ولا أرقام مستخدمين مضخّمة.",
+    "adm.tabCuration":
+        "مراجعة الألعاب",
+    "cur.shelf.FEATURED":
+        "مميّز",
+    "cur.shelf.SHELF":
+        "على الرف",
+    "cur.shelf.TRIAL":
+        "تجريبي",
+    "cur.shelf.HIDDEN":
+        "مخفي",
+    "cur.shelf.REMOVED":
+        "مُزال",
+    "cur.all":
+        "الكل",
+    "cur.search":
+        "ابحث باسم اللعبة…",
+    "cur.snapshot":
+        "حُسب Q في {date}",
+    "cur.loadError":
+        "تعذّر تحميل القائمة.",
+    "cur.empty":
+        "لا توجد ألعاب مطابقة.",
+    "cur.page":
+        "الصفحة {page}/{pages}",
+    "cur.prev":
+        "السابق",
+    "cur.next":
+        "التالي",
+    "cur.sessions":
+        "{n} تحميل / 28 يومًا",
+    "cur.colShelf":
+        "الرف",
+    "cur.colAge":
+        "العمر",
+    "cur.ageAll":
+        "كل الأعمار",
+    "cur.colSkill1":
+        "المهارة الرئيسية",
+    "cur.colSkill2":
+        "المهارة الثانوية",
+    "cur.noSkill":
+        "لا شيء",
+    "cur.colPanel":
+        "درجة اللجنة P (0–100)",
+    "cur.reason":
+        "السبب (لفريق الإدارة)",
+    "cur.save":
+        "حفظ",
+    "cur.saved":
+        "تم الحفظ",
+    "cur.error":
+        "تعذّر الحفظ",
+    "cur.reasonRequired":
+        "يلزم ذكر سبب لإخفاء لعبة أو إزالتها",
+    "adm.tabStudio":
+        "الاستوديوهات",
+    "studio.title":
+        "بوابة الاستوديوهات",
+    "studio.lead":
+        "انشر ألعاب HTML5 الخاصة باستوديوك على Game9K. يراجع فريق Game9K كل لعبة قبل أن يراها اللاعبون.",
+    "studio.signIn":
+        "سجّل الدخول لفتح استوديو أو إرسال لعبة.",
+    "studio.ageOnly":
+        "بوابة الاستوديوهات لمن هم في سن 18 عامًا فأكثر. يُرجى إدخال سنة ميلادك أولًا.",
+    "studio.setBirthYear":
+        "أدخل سنة الميلاد",
+    "studio.termsPending":
+        "شروط الاستوديوهات بانتظار المراجعة القانونية. حتى ذلك الحين تُفتح البوابة برمز دعوة فقط، ولا يتقاسم Game9K الإيرادات بعد.",
+    "studio.roleOwner":
+        "المالك",
+    "studio.roleMember":
+        "عضو",
+    "studio.suspended":
+        "موقوف",
+    "studio.submitGame":
+        "أرسل لعبة",
+    "studio.noGames":
+        "لم يرسل هذا الاستوديو أي لعبة بعد.",
+    "studio.waiting":
+        "قيد الانتظار منذ {n} أيام عمل (الحد المستهدف {max})",
+    "studio.note":
+        "ملاحظة من Game9K",
+    "studio.resubmit":
+        "عدّل وأعد الإرسال",
+    "studio.resubmitOnce":
+        "أعد الإرسال (تبقّت محاولة واحدة)",
+    "studio.openTitle":
+        "افتح استوديو",
+    "studio.openAnother":
+        "افتح استوديو آخر",
+    "studio.openLead":
+        "أدخل رمز الدعوة المكوّن من 8 أحرف الذي أرسله لك Game9K. يعمل كل رمز مرة واحدة وينتهي بعد 30 يومًا. يمكنك الانتماء إلى 3 استوديوهات كحد أقصى.",
+    "studio.code":
+        "رمز الدعوة",
+    "studio.name":
+        "اسم الاستوديو",
+    "studio.email":
+        "البريد الإلكتروني للتواصل",
+    "studio.open":
+        "افتح الاستوديو",
+    "studio.opened":
+        "تم فتح الاستوديو. يمكنك إرسال لعبة الآن.",
+    "studio.submitTitle":
+        "إرسال لعبة",
+    "studio.resubmitTitle":
+        "إعادة إرسال اللعبة",
+    "studio.lastChance":
+        "هذه إعادة الإرسال الوحيدة بعد الرفض. يُرجى إصلاح كل نقطة في الملاحظة.",
+    "studio.f.title":
+        "اسم اللعبة",
+    "studio.f.url":
+        "رابط اللعب",
+    "studio.f.urlHint":
+        "يبدأ بـ https:// ويجب أن يعمل داخل إطار مضمّن (دون حظر iframe).",
+    "studio.f.category":
+        "الفئة",
+    "studio.f.age":
+        "التصنيف العمري",
+    "studio.f.skill":
+        "المهارة الرئيسية",
+    "studio.f.orientation":
+        "اتجاه الشاشة",
+    "studio.f.desc":
+        "وصف قصير (بالفيتنامية، 20–500 حرف)",
+    "studio.f.sdk":
+        "ترسل اللعبة النتائج عبر SDK الخاص بـ Game9K",
+    "studio.orient.PORTRAIT":
+        "عمودي",
+    "studio.orient.LANDSCAPE":
+        "أفقي",
+    "studio.orient.BOTH":
+        "كلاهما",
+    "studio.status.SUBMITTED":
+        "مُرسَل",
+    "studio.status.IN_QA":
+        "قيد المراجعة",
+    "studio.status.APPROVED":
+        "مقبول",
+    "studio.status.CHANGES":
+        "يلزم تعديل",
+    "studio.status.REJECTED":
+        "مرفوض",
+    "studio.gatesTitle":
+        "التزامات الاستوديو الأربعة",
+    "studio.gatesNote":
+        "يتحقق فريق Game9K من النقاط الأربع أثناء المراجعة. أي تصريح غير صحيح يؤدي إلى رفض اللعبة.",
+    "studio.gate.legal":
+        "القانون والمحتوى",
+    "studio.gate.legalText":
+        "لا قمار، ولا ألعاب ورق، ولا جوائز تتحول إلى مال.",
+    "studio.gate.safety":
+        "الأمان",
+    "studio.gate.safetyText":
+        "لا دردشة مفتوحة مع الغرباء؛ ولا SDK للتتبع قبل موافقة اللاعب.",
+    "studio.gate.fair":
+        "اللعب النظيف",
+    "studio.gate.fairText":
+        "لا إعلان قبل أول لعب ولا إعلانات وسط المرحلة؛ ولا صناديق غنائم مدفوعة.",
+    "studio.gate.tech":
+        "التقنية",
+    "studio.gate.techText":
+        "يكتمل التحميل خلال 5 ثوانٍ على هاتف Android متوسط عبر 4G؛ ويمكن لعبها على الهاتف.",
+    "studio.send":
+        "أرسل للمراجعة",
+    "studio.sendAgain":
+        "أعد الإرسال للمراجعة",
+    "studio.err.code":
+        "رمز الدعوة غير صحيح أو مستخدم أو منتهٍ.",
+    "studio.err.limit":
+        "أنت عضو في 3 استوديوهات بالفعل، وهو الحد الأقصى.",
+    "studio.err.locked":
+        "لم يعد بالإمكان إعادة إرسال هذا الطلب.",
+    "studio.err.missing":
+        "لم يُعثر على الاستوديو أو الطلب. ابدأ من جديد من بوابة الاستوديوهات.",
+    "studio.err.gates":
+        "حدّد الالتزامات الأربعة قبل الإرسال.",
+    "studio.err.input":
+        "بعض الحقول غير صالحة. تحقّق من الأطوال ورابط https:// والفئة.",
+    "studio.err.generic":
+        "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "stq.invitesTitle":
+        "رموز دعوة الاستوديوهات",
+    "stq.notePlaceholder":
+        "ملاحظة (اسم الاستوديو المتوقع)",
+    "stq.makeInvite":
+        "أنشئ رمز دعوة",
+    "stq.codeOnce":
+        "يظهر الرمز مرة واحدة فقط، أرسله إلى الاستوديو الآن:",
+    "stq.expires":
+        "ينتهي",
+    "stq.expired":
+        "منتهٍ",
+    "stq.used":
+        "مستخدَم",
+    "stq.queueTitle":
+        "ألعاب أرسلتها الاستوديوهات",
+    "stq.waitingDays":
+        "قيد الانتظار منذ {n} أيام عمل",
+    "stq.resubmits":
+        "أُعيد إرساله {n} مرة",
+    "stq.lastNote":
+        "الملاحظة السابقة",
+    "stq.notePlaceholderReview":
+        "ملاحظة للاستوديو (مطلوبة عند طلب تعديل أو الرفض)",
+    "stq.noteRequired":
+        "طلب التعديل أو الرفض يتطلب ملاحظة للاستوديو.",
+    "stq.action.take":
+        "ابدأ المراجعة",
+    "stq.action.changes":
+        "اطلب تعديلًا",
+    "stq.action.reject":
+        "ارفض",
+    "stq.action.approve":
+        "وافق",
+    "footer.forStudios":
+        "لاستوديوهات الألعاب",
+    "studio.f.image":
+        "رابط صورة الغلاف",
+    "studio.f.imageHint":
+        "صورة مربعة، https://، بحد أدنى 512×512. تظهر على بطاقة اللعبة.",
+    "studio.viewStats":
+        "عرض الأرقام",
+    "studio.openGame":
+        "افتح اللعبة",
+    "stq.inArcade":
+        "في المكتبة، افتحها",
+    "cur.studioGame":
+        "لعبة استوديو",
+    "cur.trialEnds":
+        "تجربة حتى {date}",
+    "sg.trialTitle":
+        "تجربة مبدئية لمدة 14 يومًا",
+    "sg.trialDay":
+        "اليوم {day} من {total}، ينتهي في {end}. تظهر اللعبة في رف “جديد” مع ألعاب أخرى قيد التجربة.",
+    "sg.trialEnded":
+        "انتهت التجربة في {end}. سيقرر فريق Game9K رف اللعبة.",
+    "sg.advice.running":
+        "التجربة جارية",
+    "sg.advice.shelf":
+        "الاقتراح: وضعها على الرف",
+    "sg.advice.extend":
+        "الاقتراح: 30 يومًا إضافية من التجربة",
+    "sg.advice.return":
+        "الاقتراح: إعادتها مع تقرير",
+    "sg.advice.no_data":
+        "لا تتوفر بيانات كافية لحساب Q بعد",
+    "sg.adviceRule":
+        "القاعدة: Q من 65 فأكثر للرف، و50–64 تجربة 30 يومًا إضافية، وأقل من 50 إعادة مع تقرير. القرار النهائي لفريق Game9K.",
+    "sg.numbersTitle":
+        "الأرقام من {from} إلى {to}",
+    "sg.m.loads":
+        "مرات التحميل",
+    "sg.m.fastPct":
+        "تحميل في أقل من 5 ث",
+    "sg.m.players":
+        "اللاعبون",
+    "sg.m.rounds":
+        "الجولات",
+    "sg.m.minutesPerPlayer":
+        "دقائق لكل لاعب",
+    "sg.m.d1Pct":
+        "عادوا في اليوم التالي (D1)",
+    "sg.m.shares":
+        "المشاركات",
+    "sg.median":
+        "وسيط الفئة",
+    "sg.above":
+        "أعلى",
+    "sg.below":
+        "أدنى",
+    "sg.privacy":
+        "يظهر الوسيط فقط عندما تتوفر بيانات لثلاث ألعاب أخرى على الأقل في الفئة. لا تعرض هذه الصفحة أرقام لعبة أخرى أبدًا.",
+    "stq.gatesTitle":
+        "تحقق من الالتزامات الأربعة",
+    "stq.verdict.pass":
+        "مستوفى",
+    "stq.verdict.fail":
+        "غير مستوفى",
+    "stq.gatesRequired":
+        "لا يمكن الموافقة إلا بعد تحديد الالتزامات الأربعة كمستوفاة.",
+    "studio.failedGates":
+        "التزامات غير مستوفاة",
+    "push.label":
+        "أرسل لي إشعارًا الساعة 19:00 على هذا الجهاز",
+    "push.help":
+        "إشعار واحد يوميًا إن لم تُنجز التحدي بعد. يمكنك إيقافه في أي وقت.",
+    "push.denied":
+        "يحظر متصفحك إشعارات Game9K. اسمح بها من إعدادات المتصفح لتفعيل هذا الخيار.",
+    "push.error":
+        "تعذّر تفعيل الإشعارات. حاول لاحقًا.",
+    "push.dailyTitle":
+        "تحدي اليوم بانتظارك",
+    "push.dailyBody":
+        "{game} · أكمله لتحافظ على سلسلتك.",
+    "push.dailyBodyNoGame":
+        "أكمله لتحافظ على سلسلتك.",
+    "event.tet.title":
+        "رأس السنة القمرية 2027",
+    "event.tet.subtitle":
+        "14 يومًا من احتفالات تيت، من اليوم 23 من الشهر القمري الأخير إلى اليوم السابع من العام الجديد (30 يناير–12 فبراير)، لعبة كل يوم. العب مع مجموعة أصدقائك واحصل على شارة رأس السنة القمرية 2027.",
+    "event.tet.banner.upcoming":
+        "رأس السنة القمرية 2027 يبدأ بعد {n} أيام: 14 يومًا و14 لعبة احتفالية",
+    "event.tet.banner.live":
+        "رأس السنة القمرية 2027 جارٍ: اليوم {day}/{total}",
+    "event.tet.badgeProgress":
+        "أكمل التحدي في {target} أيام لتحصل على شارة رأس السنة القمرية 2027",
+    "event.tet.badgeEarned":
+        "حصلت على شارة رأس السنة القمرية 2027",
+    "badge.tet2027.name":
+        "رأس السنة القمرية 2027",
+    "badge.tet2027.desc":
+        "أكمل التحدي في {target} أيام خلال رأس السنة القمرية 2027",
+    "play.ownNote":
+        "من صنع Game9K: تُحفظ نتيجتك ويمكنك تحدي صديق.",
+    "studio.f.sdkHelp":
+        "استدعِ G9K.roundStart() عند بدء الجولة وG9K.roundEnd(score) عند نهايتها. الملف:",
+};
+
+export default ar;

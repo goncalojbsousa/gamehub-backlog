@@ -2,6 +2,7 @@
 
 import { fetchAllDeals } from '../cheapsharkServices/getAllDeals';
 import { getIgdbAccessToken } from './tokenManager';
+import { optional } from '@/src/lib/within';
 
 /**
  * Supported list types for fetching games
@@ -120,7 +121,12 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20) 
                         'Authorization' : authorization,
                     },
                     body: query,
-                }).then(response => response.json());
+                    signal: AbortSignal.timeout(8000),
+                }).then((response) => {
+                    // An error body is an object, not a list: do not let it through as games.
+                    if (!response.ok) throw new Error(`IGDB answered ${response.status}`);
+                    return response.json();
+                });
             })
         );
 
@@ -146,7 +152,7 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20) 
         let prices: Record<string, string> = {};
         if (steamIds.length > 0) {
             try {
-                const allDeals = await fetchAllDeals(steamIds);
+                const allDeals = await optional(6000, fetchAllDeals(steamIds), []);
                 console.log(`[DEBUG] Found ${allDeals.length} deals for ${steamIds.length} Steam IDs`);
                 
                 // Create price lookup map, keeping the lowest price for each game

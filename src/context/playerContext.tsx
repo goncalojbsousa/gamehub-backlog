@@ -25,6 +25,8 @@ import type { ActiveIdentity, EventBody, ProgressSnapshot, ScoreOrder } from '@/
 
 const FLUSH_DEBOUNCE_MS = 3_000;
 const FLUSH_INTERVAL_MS = 60_000;
+/** At most one identity re-resolve per this long after the server refuses the identity. */
+const RE_RESOLVE_MS = 10 * 60_000;
 
 export interface PlayerApi {
     identity: ActiveIdentity | null;
@@ -61,6 +63,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const [epoch, setEpoch] = useState(0);
     const gateRef = useRef<ReadyGate<ActiveIdentity> | null>(null);
     const gate = (gateRef.current ??= createReadyGate<ActiveIdentity>());
+    const reResolvedAt = useRef(0);
     const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const flush = useCallback(async (keepalive = false) => {
@@ -70,7 +73,13 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             const result = await flushOutbox(current, { keepalive });
             if (result.progress) setProgress((prev) => keepStats(prev, result.progress!));
             setPending(result.remaining);
-            if (result.identityError) setEpoch((n) => n + 1); // re-resolve identity
+            // Re-resolve the identity, but not again and again: resolving ends in
+            // another flush, and an identity the server keeps refusing would turn
+            // the pair into an endless stream of requests.
+            if (result.identityError && Date.now() - reResolvedAt.current > RE_RESOLVE_MS) {
+                reResolvedAt.current = Date.now();
+                setEpoch((n) => n + 1);
+            }
             // C1: share links made offline reach the server with the next flush.
             if (!keepalive && !result.identityError) {
                 const { syncPendingShares } = await import('@/src/lib/share/client');

@@ -42,7 +42,7 @@ export async function generateMetadata({
     const t = translations[locale];
     const label =
         category && isCategoryId(category)
-            ? categoryLabel(category, (key: TranslationKey) => t[key] ?? key, locale)
+            ? categoryLabel(category, (key: TranslationKey) => t[key] ?? key)
             : null;
     return {
         title: label ? `${label} | Game9K` : `Games | Game9K`,
@@ -66,7 +66,7 @@ export default async function GamesPage({
 
     const locale = await localeFromCookie();
     const t = translations[locale];
-    const label = categoryLabel(category, (key: TranslationKey) => t[key] ?? key, locale);
+    const label = categoryLabel(category, (key: TranslationKey) => t[key] ?? key);
 
     return (
         <GamesView

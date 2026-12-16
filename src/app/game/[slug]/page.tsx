@@ -9,12 +9,18 @@ import GameNotFound from "@/src/components/game-not-found";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
+import { playNowGames } from "@/src/lib/shelves/server";
 import { targetWhere } from "@/src/lib/gameTarget";
 
 // USE CACHE TO REQUEST IGDB ONLY 1 TIME
-const getGameData = cache(async (slug: string) => {
-    const gameData = await fetchGameDetails(slug);
-    return gameData[0];
+/** `undefined`: IGDB has no such game. `null`: IGDB could not be asked. */
+const getGameData = cache(async (slug: string): Promise<Game | undefined | null> => {
+    try {
+        return (await fetchGameDetails(slug))[0];
+    } catch (error) {
+        console.error('[game] Unable to load the game:', error instanceof Error ? error.message : error);
+        return null;
+    }
 });
 
 async function getGameStatus(gameId: number) {
@@ -47,8 +53,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // the in-page switcher. The game name itself stays exactly as IGDB gives it.
     const t = translations[await localeFromCookie()];
     return {
-        title: `${game?.name || t["game.unknownName"]} | Game9K`,
+        title: game === null ? "Game9K" : `${game?.name || t["game.unknownName"]} | Game9K`,
         description: t["meta.description"],
+        // A page without its game must not be what a search engine remembers.
+        ...(game ? {} : { robots: { index: false } }),
     };
 }
 
@@ -57,7 +65,7 @@ export default async function GamePageServer({ params }: { params: Promise<{ slu
     const game = await getGameData(slug);
 
     if (!game) {
-        return <GameNotFound/>;
+        return <GameNotFound suggestions={await playNowGames()} later={game === null} />;
     }
 
     const userGameStatus = game.id ? await getGameStatus(game.id) : null;

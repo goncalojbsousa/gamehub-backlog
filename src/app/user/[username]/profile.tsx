@@ -321,7 +321,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
 
     return (
         <div className="min-h-screen flex flex-col">
-            <main className="transition-colors duration-200 pt-36 sm:pt-32 lg:pt-24 relative flex-1 bg-background" style={mainStyle}>
+            <main className="transition-colors duration-200 pt-20 sm:pt-32 lg:pt-24 relative flex-1 bg-background" style={mainStyle}>
                 <Navbar />
 
                 {/* Hero Section */}
@@ -350,7 +350,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                                     <div className="flex items-center gap-6">
                                         <div
-                                            className={highlights?.guideFrame ? 'relative shrink-0 rounded-full bg-linear-to-br from-amber-300 via-fuchsia-500 to-violet-600 p-1.5' : 'relative'}
+                                            className={highlights?.guideFrame ? 'relative shrink-0 rounded-full bg-linear-to-br from-amber-300 via-fuchsia-500 to-violet-600 p-1.5' : 'relative shrink-0'}
                                             title={highlights?.guideFrame ? t('profile.guideFrame') : undefined}
                                         >
                                             <Image
@@ -358,7 +358,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                                 alt={t('a11y.userProfileImage', { name })}
                                                 width={120}
                                                 height={120}
-                                                className="w-24 h-24 lg:w-32 lg:h-32 rounded-full border-4 border-color_reverse_sec shadow-lg"
+                                                className="w-24 h-24 lg:w-32 lg:h-32 rounded-full object-cover border-4 border-color_reverse_sec shadow-lg"
                                                 draggable={false}
                                                 onError={(e) => {
                                                     // Silently handle image loading errors without console logging

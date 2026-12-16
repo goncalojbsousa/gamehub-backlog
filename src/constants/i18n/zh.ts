@@ -1,0 +1,2856 @@
+import type { Catalogue } from './vi';
+
+const zh: Catalogue = {
+    "nav.home":
+        "首页",
+    "nav.search":
+        "搜索",
+    "nav.openSearch":
+        "打开搜索",
+    "nav.closeSearch":
+        "关闭搜索",
+    "nav.menu":
+        "菜单",
+    "nav.searchPlaceholder":
+        "搜索游戏...",
+    "nav.signIn":
+        "登录",
+    "nav.language":
+        "语言",
+    "nav.languageChange":
+        "切换语言",
+    "theme.enableLight":
+        "启用浅色模式",
+    "theme.enableDark":
+        "启用深色模式",
+    "footer.navigation":
+        "导航",
+    "footer.legal":
+        "法律",
+    "footer.about":
+        "关于",
+    "footer.terms":
+        "服务条款",
+    "footer.privacy":
+        "隐私政策",
+    "footer.aboutGame9K":
+        "关于 Game9K",
+    "footer.roadmap":
+        "路线图",
+    "footer.rights":
+        "保留所有权利。",
+    "footer.poweredBy":
+        "游戏数据由以下提供",
+    "home.title":
+        "Game9K",
+    "home.trending":
+        "当前热门",
+    "home.bestOf2024":
+        "2026 年度最佳",
+    "home.recentlyReleased":
+        "最新发布",
+    "home.comingSoon":
+        "即将推出",
+    "game.openLater":
+        "这个游戏的页面暂时打不开。不妨先玩玩下面的游戏。",
+    "games.none":
+        "未找到游戏",
+    "intro.subtitle":
+        "**「值得玩」的游戏待办清单**：收录你已拥有或打算玩、但还没时间开始或还没通关的游戏。帮你**管理个人游戏库**，安排先玩哪款、后玩哪款，不再感到无从下手，也不会漏掉心仪之作。最常用于**游玩之前或游玩过程中**（跟踪进度：未开始、正在玩、已完成、已暂停）。",
+    "intro.joinGamers":
+        "加入玩家社区",
+    "intro.openBacklog":
+        "打开我的待办清单",
+    "intro.f1Title":
+        "「值得玩」游戏待办清单",
+    "intro.f1Text":
+        "轻松整理不断增长的game收藏",
+    "intro.f2Title":
+        "追踪进度",
+    "intro.f2Text":
+        "掌握您的游戏历程与完成状态",
+    "intro.f3Title":
+        "发现游戏",
+    "intro.f3Text":
+        "从我们庞大的数据库中寻找下一款心头好",
+    "intro.f4Title":
+        "经验值与家庭",
+    "intro.f4Text":
+        "赚取经验值、升级，和好友在共享家庭中一起玩",
+    "intro.f5Title":
+        "与其他玩家交流",
+    "intro.f5Text":
+        "与社区分享您的游戏体验",
+    "intro.f6Title":
+        "游戏评测",
+    "intro.f6Text":
+        "阅读和撰写评测，帮助其他玩家做决定",
+    "intro.gamesInDatabase":
+        "街机游戏",
+    "intro.priceMonitoring":
+        "随时随地游玩",
+    "intro.free":
+        "免费",
+    "intro.forever":
+        "永久免费",
+    "signIn.title":
+        "欢迎来到 Game9K",
+    "signIn.join":
+        "加入我们的游戏社区",
+    "signIn.google":
+        "使用 Google 登录",
+    "signIn.discord":
+        "使用 Discord 登录",
+    "signIn.backHome":
+        "返回首页",
+    "signIn.discordUnavailable":
+        "Game9K 目前尚未配置 Discord，请使用 Google 登录。",
+    "signIn.failed":
+        "登录失败，请重试。",
+    "signIn.moreSoon":
+        "更多登录方式即将推出！",
+    "signIn.featureProgress":
+        "追踪您的游戏进度",
+    "signIn.featureDiscover":
+        "发现新游戏",
+    "signIn.featureShare":
+        "分享您的游戏历程",
+    "status.played":
+        "已完成",
+    "status.playing":
+        "正在玩",
+    "status.dropped":
+        "已暂停",
+    "status.planToPlay":
+        "未开始",
+    "status.set":
+        "设为",
+    "status.remove":
+        "点击取消状态",
+    "search.title":
+        "搜索游戏",
+    "search.placeholder":
+        "搜索游戏、类型或主题...",
+    "search.button":
+        "搜索",
+    "search.resultsFor":
+        "“{term}”共有 {count} 个结果",
+    "search.searchingFor":
+        "仍在查找“{term}”的结果",
+    "search.filtersActive":
+        "已启用 {count} 个筛选条件",
+    "search.filters":
+        "筛选",
+    "search.openFilters":
+        "打开筛选",
+    "search.applyFilters":
+        "应用筛选",
+    "search.noResultsLine":
+        "搜索完成 — 暂无游戏匹配“{term}”",
+    "search.noGamesTitle":
+        "暂无结果",
+    "search.noGamesText":
+        "没有游戏匹配“{term}”。换个关键词或减少筛选条件。",
+    "search.clear":
+        "清除搜索",
+    "search.startTitle":
+        "开始搜索",
+    "search.startText":
+        "输入游戏名称、类型或主题，发现精彩游戏。",
+    "filters.genres":
+        "类型",
+    "filters.themes":
+        "主题",
+    "filters.platforms":
+        "平台",
+    "filters.perspectives":
+        "视角",
+    "filters.gameModes":
+        "游戏模式",
+    "profile.memberSince":
+        "加入于 {date}",
+    "profile.allStatuses":
+        "全部",
+    "profile.games":
+        "游戏",
+    "profile.reviews":
+        "评价",
+    "profile.searchPlaceholder":
+        "搜索游戏...",
+    "profile.noGamesYetTitle":
+        "还没有游戏",
+    "profile.noGamesYetText":
+        "该用户还没有把任何游戏加入收藏。",
+    "profile.noGamesFoundTitle":
+        "未找到游戏",
+    "profile.noGamesFoundSearch":
+        "在“{category}”中未找到“{term}”。",
+    "profile.noGamesInCategory":
+        "“{category}”中还没有游戏。",
+    "profile.loadingGames":
+        "正在加载游戏...",
+    "profile.previous":
+        "上一页",
+    "profile.next":
+        "下一页",
+    "profile.pageOf":
+        "第 {page} 页，共 {total} 页",
+    "profile.suspended":
+        "账号已被停用",
+    "profile.suspendedText":
+        "该用户已被封禁，无法访问本站。",
+    "profile.unknown":
+        "未知",
+    "settings.title":
+        "个人资料设置",
+    "settings.displayName":
+        "显示名称",
+    "settings.displayNamePlaceholder":
+        "输入你的显示名称",
+    "settings.displayNameHelp":
+        "其他用户看到的就是这个名称",
+    "settings.username":
+        "用户名",
+    "settings.usernamePlaceholder":
+        "输入你的用户名",
+    "settings.usernameAvailable":
+        "用户名可以使用",
+    "settings.usernameTaken":
+        "用户名已被占用",
+    "settings.usernameHelp":
+        "长度必须为 3-255 个字符。仅允许字母、数字、下划线（_）和连字符（-）。不能包含空格。",
+    "settings.bio":
+        "简介",
+    "settings.bioPlaceholder":
+        "介绍一下你自己...",
+    "settings.bioCounter":
+        "{count}/500 个字符",
+    "settings.publicProfile":
+        "将我的个人资料设为公开",
+    "settings.publicProfileHelp":
+        "开启后，其他用户可以查看你的个人资料和游戏收藏",
+    "settings.publicReviews":
+        "将我的所有评测设为公开",
+    "settings.publicReviewsHelp":
+        "开启后，其他人可以阅读你在游戏页面写的评测；关闭后只有你和管理员可见——与上面的个人资料设置相互独立。",
+    "settings.save":
+        "保存更改",
+    "settings.saving":
+        "正在保存...",
+    "settings.loading":
+        "正在加载...",
+    "settings.updated":
+        "个人资料更新成功！",
+    "settings.updateFailed":
+        "更新个人资料失败",
+    "settings.updateError":
+        "更新个人资料时发生错误",
+    "settings.invalidUsername":
+        "用户名格式无效",
+    "settings.invalidResponse":
+        "服务器错误：响应格式无效",
+    "error.title":
+        "出错了！",
+    "error.text":
+        "我们遇到了一个意外错误：{name}",
+    "error.retry":
+        "重试",
+    "error.or":
+        "或者",
+    "error.home":
+        "返回首页",
+    "notFound.title":
+        "404 - 页面未找到",
+    "notFound.text":
+        "抱歉，我们找不到你要找的页面。",
+    "roadmap.title":
+        "Game9K 路线图",
+    "roadmap.subtitle":
+        "通过按时间排列的更新记录，追踪 Game9K 的发展。从最初发布到即将推出的功能。",
+    "roadmap.statusCompleted":
+        "已完成",
+    "roadmap.statusInProgress":
+        "进行中",
+    "roadmap.statusPlanned":
+        "计划中",
+    "roadmap.categoryMajor":
+        "主要",
+    "roadmap.categoryMinor":
+        "次要",
+    "roadmap.categoryPatch":
+        "修补",
+    "roadmap.newFeatures":
+        "新功能",
+    "roadmap.improvements":
+        "改进",
+    "roadmap.fixes":
+        "修复",
+    "roadmap.contribute":
+        "想为 Game9K 的开发做出贡献？",
+    "roadmap.item.3.0.0.title":
+        "未来功能",
+    "roadmap.item.3.0.0.description":
+        "下一个大版本的计划功能。",
+    "roadmap.item.3.0.0.features.1":
+        "社交功能与好友系统",
+    "roadmap.item.3.0.0.features.2":
+        "导出「值得玩」游戏待办清单",
+    "roadmap.item.3.0.0.features.3":
+        "自定义成就系统",
+    "roadmap.item.3.0.0.features.4":
+        "接入更多游戏平台",
+    "roadmap.item.3.0.0.features.5":
+        "高级游戏数据分析与统计",
+    "roadmap.item.3.0.0.features.6":
+        "自定义标签系统",
+    "roadmap.item.3.0.0.features.7":
+        "基于偏好的游戏推荐",
+    "roadmap.item.3.0.0.features.8":
+        "XP/HP 与每日连续记录系统（游戏化）",
+    "roadmap.item.3.0.0.features.9":
+        "家庭角落：家长一同关注玩家的进度",
+    "roadmap.item.3.0.0.improvements.1":
+        "更个性化的用户面板",
+    "roadmap.item.3.0.0.improvements.2":
+        "改进移动端体验",
+    "roadmap.item.3.0.0.improvements.3":
+        "更强大的筛选与搜索",
+    "roadmap.item.2.0.0.title":
+        "平台全面重构",
+    "roadmap.item.2.0.0.description":
+        "全面重新设计并扩展功能，配备完整的用户管理与评价系统。",
+    "roadmap.item.2.0.0.features.1":
+        "以现代界面全面重做设计",
+    "roadmap.item.2.0.0.features.2":
+        "支持文字评价与 1-5 星评分的高级评价系统",
+    "roadmap.item.2.0.0.features.3":
+        "完整的管理后台",
+    "roadmap.item.2.0.0.features.4":
+        "针对评价与个人资料的举报系统",
+    "roadmap.item.2.0.0.features.5":
+        "新增登录方式：Discord 与 Steam",
+    "roadmap.item.2.0.0.features.6":
+        "个人资料支持简介与隐私设置",
+    "roadmap.item.2.0.0.features.7":
+        "公开／私密个人资料选项",
+    "roadmap.item.2.0.0.features.8":
+        "在个人资料中显示评价历史",
+    "roadmap.item.2.0.0.features.9":
+        "管理员举报处理系统",
+    "roadmap.item.2.0.0.features.10":
+        "用户封禁与停用系统",
+    "roadmap.item.2.0.0.features.11":
+        "更新服务条款与隐私政策",
+    "roadmap.item.2.0.0.features.12":
+        "新增用于跟踪平台演进的路线图页面",
+    "roadmap.item.2.0.0.improvements.1":
+        "简化待办清单系统，仅保留 4 种状态",
+    "roadmap.item.2.0.0.improvements.2":
+        "精简游戏状态选择流程",
+    "roadmap.item.2.0.0.improvements.3":
+        "可直接在游戏卡片上选择状态，无需打开游戏页面",
+    "roadmap.item.2.0.0.improvements.4":
+        "重新设计的个人资料，提供更多编辑选项",
+    "roadmap.item.2.0.0.improvements.5":
+        "为新用户改进首页引导",
+    "roadmap.item.2.0.0.improvements.6":
+        "改进导航与使用体验",
+    "roadmap.item.2.0.0.improvements.7":
+        "优化移动端适配",
+    "roadmap.item.2.0.0.improvements.8":
+        "提升性能与加载速度",
+    "roadmap.item.2.0.0.fixes.1":
+        "修复多处界面不一致",
+    "roadmap.item.2.0.0.fixes.2":
+        "修复登录边界情况",
+    "roadmap.item.2.0.0.fixes.3":
+        "改进错误处理与用户提示",
+    "roadmap.item.2.0.0.fixes.4":
+        "优化数据库性能",
+    "roadmap.item.1.0.0.title":
+        "实时价格比较发布",
+    "roadmap.item.1.0.0.description":
+        "正式版本，带来实时价格比较与显著的体验改进。",
+    "roadmap.item.1.0.0.features.1":
+        "实时价格比较系统",
+    "roadmap.item.1.0.0.features.2":
+        "成功与错误通知系统",
+    "roadmap.item.1.0.0.features.3":
+        "默认用户头像",
+    "roadmap.item.1.0.0.features.4":
+        "服务端获取用户数据",
+    "roadmap.item.1.0.0.improvements.1":
+        "改进游戏状态更新弹窗界面",
+    "roadmap.item.1.0.0.improvements.2":
+        "改进个人资料页与用户菜单",
+    "roadmap.item.1.0.0.improvements.3":
+        "借助服务端获取优化性能",
+    "roadmap.item.1.0.0.fixes.1":
+        "清理无用文件",
+    "roadmap.item.1.0.0.fixes.2":
+        "修复界面与响应式问题",
+    "roadmap.item.beta-6.title":
+        "法务与政策",
+    "roadmap.item.beta-6.description":
+        "新增法务页面与隐私政策。",
+    "roadmap.item.beta-6.features.1":
+        "服务条款",
+    "roadmap.item.beta-6.features.2":
+        "隐私政策",
+    "roadmap.item.beta-6.features.3":
+        "页脚中的开发者信息",
+    "roadmap.item.beta-6.improvements.1":
+        "更清晰的法务导航结构",
+    "roadmap.item.beta-6.improvements.2":
+        "完善页脚信息",
+    "roadmap.item.beta-5.title":
+        "游戏管理系统",
+    "roadmap.item.beta-5.description":
+        "完成游戏状态管理系统。",
+    "roadmap.item.beta-5.features.1":
+        "按用户获取游戏状态的 API",
+    "roadmap.item.beta-5.features.2":
+        "为游戏列表接入 IGDB 数据",
+    "roadmap.item.beta-5.features.3":
+        "可复用的游戏卡片组件",
+    "roadmap.item.beta-5.features.4":
+        "游戏列表分页系统",
+    "roadmap.item.beta-5.improvements.1":
+        "优化请求频率限制（60 次/分钟）",
+    "roadmap.item.beta-5.improvements.2":
+        "更好的组件组织",
+    "roadmap.item.beta-5.fixes.1":
+        "修复部署问题与图片配置",
+    "roadmap.item.beta-5.fixes.2":
+        "优化数据库查询",
+    "roadmap.item.beta-4.title":
+        "用户个人资料系统",
+    "roadmap.item.beta-4.description":
+        "完成用户个人资料系统。",
+    "roadmap.item.beta-4.features.1":
+        "用户个人资料页",
+    "roadmap.item.beta-4.features.2":
+        "唯一用户名系统",
+    "roadmap.item.beta-4.features.3":
+        "个性化首页",
+    "roadmap.item.beta-4.features.4":
+        "用户设置页",
+    "roadmap.item.beta-4.improvements.1":
+        "改进登录界面",
+    "roadmap.item.beta-4.improvements.2":
+        "更好的导航体验",
+    "roadmap.item.beta-4.fixes.1":
+        "修复设置页构建问题",
+    "roadmap.item.beta-4.fixes.2":
+        "在所有路由中校验登录状态",
+    "roadmap.item.beta-3.title":
+        "迁移至 Prisma",
+    "roadmap.item.beta-3.description":
+        "将数据库系统完整迁移到 Prisma ORM。",
+    "roadmap.item.beta-3.features.1":
+        "完整集成 Prisma ORM",
+    "roadmap.item.beta-3.features.2":
+        "优化数据库结构",
+    "roadmap.item.beta-3.features.3":
+        "NextAuth.js 与 Prisma 适配器",
+    "roadmap.item.beta-3.improvements.1":
+        "更好的数据库连接管理",
+    "roadmap.item.beta-3.improvements.2":
+        "优化查询以提升性能",
+    "roadmap.item.beta-3.fixes.1":
+        "修复 Prisma 部署问题",
+    "roadmap.item.beta-3.fixes.2":
+        "在 API 中校验登录状态",
+    "roadmap.item.beta-2.title":
+        "性能与界面改进",
+    "roadmap.item.beta-2.description":
+        "性能优化与用户界面改进。",
+    "roadmap.item.beta-2.improvements.1":
+        "用 Next.js Image 替代 img 标签以提升性能",
+    "roadmap.item.beta-2.improvements.2":
+        "改进空结果组件",
+    "roadmap.item.beta-2.improvements.3":
+        "优化数据库连接",
+    "roadmap.item.beta-2.fixes.1":
+        "修复部署问题与 IGDB 代理配置",
+    "roadmap.item.beta-2.fixes.2":
+        "自动填充游戏状态弹窗",
+    "roadmap.item.beta-1.title":
+        "首个 Beta 版本",
+    "roadmap.item.beta-1.description":
+        "Game9K 的首个 Beta 版本，具备基础登录与导航功能。",
+    "roadmap.item.beta-1.features.1":
+        "基础 Google OAuth 登录",
+    "roadmap.item.beta-1.features.2":
+        "具备基础导航的响应式导航栏",
+    "roadmap.item.beta-1.features.3":
+        "接入 IGDB API 的游戏搜索",
+    "roadmap.item.beta-1.features.4":
+        "游戏详情页",
+    "roadmap.item.beta-1.features.5":
+        "游戏状态更新系统",
+    "about.title":
+        "关于 Game9K",
+    "about.subtitle":
+        "面向所有人的即玩游戏门户：打开即玩，看见进步，约上朋友。",
+    "about.missionTitle":
+        "我们的使命",
+    "about.missionP1":
+        "Game9K 精选最好的网页游戏，手机或电脑上即点即玩，无需安装，也无需账号。",
+    "about.missionP2":
+        "每一局都算数：你的纪录、连续天数和技能在所有游戏中累积，一条链接就能约上朋友。",
+    "about.communityTitle":
+        "由社区驱动",
+    "about.communityP1":
+        "但 Game9K 不只是一个个人工具；它是一个由玩家打造、为玩家服务的社区平台。",
+    "about.communityP2":
+        "无论你想发现新游戏、整理已有收藏，还是与朋友分享游戏清单，Game9K 都能满足你。我们的目标是把玩家聚在一起，打造一个分享游戏体验、发现新体验的空间。",
+    "about.offerTitle":
+        "我们提供什么",
+    "about.offer1Title":
+        "游戏管理",
+    "about.offer1Text":
+        "通过自定义状态跟踪、进度监控和个性化分类来整理你的游戏收藏。",
+    "about.offer2Title":
+        "发现",
+    "about.offer2Text":
+        "通过高级搜索筛选、热门游戏和个性化推荐探索数千款游戏。",
+    "about.offer3Title":
+        "社区",
+    "about.offer3Text":
+        "与其他玩家交流，分享你的游戏旅程，并通过社区功能发现新游戏。",
+    "about.offer4Title":
+        "跨平台",
+    "about.offer4Text":
+        "我们的响应式设计适用于所有设备，随时随地访问你的游戏库。",
+    "about.futureTitle":
+        "展望未来",
+    "about.futureP1":
+        "接下来，Game9K 将向越南游戏工作室开放：提交游戏、查看真实数据、拿走大部分收入。",
+    "about.futureP2":
+        "完整计划请见路线图页面。玩得开心！",
+    "about.contactTitle":
+        "联系我们",
+    "about.contactText":
+        "有建议、反馈，或者只是想打个招呼？我们很乐意听到你的声音！",
+    "about.contactButton":
+        "联系我们",
+    "nav.profile":
+        "个人资料",
+    "nav.settings":
+        "设置",
+    "nav.adminPanel":
+        "管理面板",
+    "nav.logout":
+        "退出登录",
+    "settings.steamAccount":
+        "Steam 账号",
+    "settings.steamLinked":
+        "Steam 关联成功。",
+    "settings.steamNotLinkedText":
+        "关联 Steam 账号即可用 Steam 登录并使用基于 Steam 的功能。",
+    "settings.steamLink":
+        "关联 Steam",
+    "settings.steamUnlink":
+        "解除关联",
+    "settings.steamUnlinked":
+        "已解除 Steam 关联。",
+    "settings.steamLinkFailed":
+        "关联 Steam 账号失败。",
+    "settings.steamLinkError":
+        "关联 Steam 时发生意外错误。",
+    "settings.steamUnlinkFailed":
+        "解除 Steam 关联失败。",
+    "settings.steamUnlinkError":
+        "解除 Steam 关联时发生意外错误。",
+    "settings.steamAlreadyLinked":
+        "该 Steam 账号已关联到其他账号。",
+    "gameinfo.ratings":
+        "评分",
+    "gameinfo.igdbCommunity":
+        "IGDB 社区",
+    "gameinfo.igdbCritics":
+        "IGDB 媒体",
+    "gameinfo.igdbRating":
+        "IGDB 评分",
+    "gameinfo.userReviews":
+        "玩家评价",
+    "gameinfo.gameDetails":
+        "游戏详情",
+    "gameinfo.genres":
+        "类型",
+    "gameinfo.themes":
+        "主题",
+    "gameinfo.perspective":
+        "视角",
+    "gameinfo.gameModes":
+        "游戏模式",
+    "gameinfo.releaseDate":
+        "发行日期",
+    "gameinfo.platforms":
+        "平台",
+    "gameinfo.languageSupport":
+        "支持语言",
+    "gameinfo.filterLanguages":
+        "筛选语言...",
+    "gameinfo.noLanguages":
+        "未找到语言。",
+    "gameinfo.involvedCompanies":
+        "参与公司",
+    "gameinfo.developer":
+        "开发",
+    "gameinfo.porting":
+        "移植",
+    "gameinfo.publisher":
+        "发行",
+    "gameinfo.supporting":
+        "支持",
+    "gameinfo.shareThisGame":
+        "分享这款游戏",
+    "gamepage.summary":
+        "简介",
+    "gamepage.story":
+        "剧情",
+    "gamepage.bestDeals":
+        "最佳优惠",
+    "gamepage.viewAllDeals":
+        "查看全部 {count} 个优惠",
+    "gamepage.expandedGames":
+        "扩展游戏",
+    "gamepage.expansions":
+        "资料片",
+    "gamepage.dlcs":
+        "DLC",
+    "gamepage.bundles":
+        "捆绑包",
+    "gamepage.remakes":
+        "重制版",
+    "gamepage.remasters":
+        "复刻版",
+    "gamepage.parentGame":
+        "母游戏",
+    "gamepage.standaloneExpansions":
+        "独立资料片",
+    "gamepage.forks":
+        "衍生作",
+    "gamepage.similarGames":
+        "相似游戏",
+    "reviews.title":
+        "评价",
+    "reviews.count":
+        "这款游戏有 {count} 条评价",
+    "reviews.write":
+        "写评价",
+    "reviews.loginToWrite":
+        "登录后写评价",
+    "reviews.emptyTitle":
+        "来写第一条评价吧！",
+    "reviews.emptyText":
+        "分享你的看法，帮助其他玩家发现这款游戏。",
+    "reviews.loadingTitle":
+        "正在加载评价",
+    "reviews.loadingText":
+        "正在获取最新评价...",
+    "reviews.errorTitle":
+        "评价加载失败",
+    "reviews.tryAgain":
+        "重试",
+    "reviews.noneTitle":
+        "还没有评价",
+    "reviews.noneText":
+        "{username} 还没有写过评价。",
+    "reviews.updating":
+        "正在更新...",
+    "reviews.sortDate":
+        "日期",
+    "reviews.sortRating":
+        "评分",
+    "reviews.pageOf":
+        "第 {page} 页，共 {total} 页",
+    "reviews.previous":
+        "上一页",
+    "reviews.next":
+        "下一页",
+    "reviews.edited":
+        "已编辑",
+    "reviews.noText":
+        "没有评价内容",
+    "review.edit":
+        "编辑",
+    "review.delete":
+        "删除",
+    "review.deleteAsAdmin":
+        "以管理员身份删除",
+    "review.report":
+        "举报",
+    "review.ban":
+        "封禁",
+    "review.deleteTitle":
+        "删除评价",
+    "review.cannotUndo":
+        "此操作无法撤销",
+    "review.deleteConfirm":
+        "确定要删除这条评价吗？此操作是永久性的，无法撤销。",
+    "review.deleteConfirmAdmin":
+        "确定要以管理员身份删除这条评价吗？此操作是永久性的，无法撤销。",
+    "review.showLess":
+        "收起",
+    "review.showMore":
+        "展开",
+    "review.reportTitle":
+        "举报评价",
+    "review.reportSubtitle":
+        "告诉我们这条评价为何不当或带有攻击性。",
+    "review.reportReason":
+        "原因",
+    "review.reportPlaceholder":
+        "描述问题（例如：骚扰、仇恨言论、垃圾信息等）",
+    "review.reportSubmitted":
+        "举报已提交。感谢你帮助维护社区安全。",
+    "review.reportSubmit":
+        "提交举报",
+    "review.reporting":
+        "正在提交...",
+    "review.banTitle":
+        "封禁用户",
+    "review.banPermanent":
+        "此操作是永久性的",
+    "review.banConfirm":
+        "确定要封禁用户 {name} 吗？此操作将阻止该用户访问站点的任何功能。",
+    "review.banReasonLabel":
+        "封禁原因：",
+    "review.banReasonPlaceholder":
+        "填写封禁原因...",
+    "review.banning":
+        "正在封禁...",
+    "review.banAction":
+        "封禁用户",
+    "review.banFailed":
+        "封禁用户失败",
+    "review.counter":
+        "{count}/500 个字符",
+    "reviewform.editTitle":
+        "编辑评价",
+    "reviewform.writeTitle":
+        "写评价",
+    "reviewform.editSubtitle":
+        "更新你对这款游戏的看法",
+    "reviewform.writeSubtitle":
+        "分享你对这款游戏的看法",
+    "reviewform.ratingLabel":
+        "评分 *",
+    "reviewform.opinionLabel":
+        "看法（可选）",
+    "reviewform.opinionPlaceholder":
+        "分享你对这款游戏的看法...（最多 2000 个字符）",
+    "reviewform.opinionHelp":
+        "描述你喜欢或不喜欢的部分：玩法、画面、剧情等。",
+    "reviewform.publish":
+        "发布评价",
+    "reviewform.update":
+        "更新评价",
+    "reviewform.saving":
+        "正在保存...",
+    "reviewform.selectRating":
+        "请选择评分。",
+    "share.text":
+        "在 Game9K 上看看 {title}！",
+    "share.twitter":
+        "分享到 Twitter",
+    "share.facebook":
+        "分享到 Facebook",
+    "share.reddit":
+        "分享到 Reddit",
+    "share.whatsapp":
+        "分享到 WhatsApp",
+    "share.copy":
+        "复制链接",
+    "share.copied":
+        "链接已复制",
+    "errors.gameNotFoundTitle":
+        "哎呀！未找到游戏",
+    "errors.gameNotFoundText":
+        "抱歉，我们找不到你要找的游戏。",
+    "errors.userNotFoundTitle":
+        "哎呀！未找到用户",
+    "errors.userNotFoundText":
+        "抱歉，我们找不到你要找的用户。",
+    "errors.privateProfileTitle":
+        "私密资料",
+    "errors.privateProfileText":
+        "该资料为私密，无法查看。",
+    "banned.title":
+        "账号已被停用",
+    "banned.text":
+        "你的账号因违反使用条款已被停用。你无法访问站点的任何功能。",
+    "banned.contact":
+        "如果你认为这是误判，请联系支持团队。",
+    "banned.signOut":
+        "退出登录",
+    "adminView.title":
+        "管理员视图：这是私密资料",
+    "adminView.text":
+        "作为管理员，无论隐私设置如何，你都可以查看所有资料。",
+    "legal.navTerms":
+        "服务条款",
+    "legal.navPrivacy":
+        "隐私政策",
+    "cancel":
+        "取消",
+    "review.close":
+        "关闭",
+    "reviews.errorCreating":
+        "创建评价出错",
+    "reviews.errorUpdating":
+        "更新评价出错",
+    "reviews.errorDeleting":
+        "删除评价出错",
+    "reviews.pageLabel":
+        "第",
+    "reviews.pageOfTail":
+        "/ 共 {total} 页",
+    "modal.trackProgress":
+        "记录你的进度",
+    "modal.trackSubtitle":
+        "记录你与这款游戏的历程！",
+    "modal.status":
+        "状态",
+    "modal.update":
+        "更新状态",
+    "modal.updating":
+        "正在更新...",
+    "modal.updateSuccess":
+        "游戏状态已更新",
+    "modal.updateFailed":
+        "更新游戏状态失败，请重试。",
+    "adm.pageTitle":
+        "管理面板",
+    "adm.pageSubtitle":
+        "管理用户、评价和系统设置",
+    "adm.tabUsers":
+        "用户管理",
+    "adm.tabReviews":
+        "评价管理",
+    "adm.tabReports":
+        "举报",
+    "adm.tabStats":
+        "系统统计",
+    "adm.tabSecurity":
+        "安全设置",
+    "adm.tabAudit":
+        "审计日志",
+    "adm.loading":
+        "正在加载...",
+    "adm.searchUsers":
+        "搜索用户...",
+    "adm.allRoles":
+        "所有角色",
+    "adm.roleUsers":
+        "用户",
+    "adm.roleAdmins":
+        "管理员",
+    "adm.allStatus":
+        "所有状态",
+    "adm.statusActive":
+        "正常",
+    "adm.statusBanned":
+        "已封禁",
+    "adm.usersFound":
+        "找到 {count} 位用户",
+    "adm.adminBadge":
+        "管理员",
+    "adm.bannedBadge":
+        "已封禁",
+    "adm.joined":
+        "加入于 {when}",
+    "adm.reviewsCount":
+        "{count} 条评价",
+    "adm.gamesCount":
+        "{count} 款游戏",
+    "adm.banUser":
+        "封禁用户",
+    "adm.unbanUser":
+        "解除封禁",
+    "adm.banTitle":
+        "封禁用户",
+    "adm.banWillBan":
+        "这将永久封禁 {name}",
+    "adm.banReasonLabel":
+        "封禁原因：",
+    "adm.banReasonPlaceholder":
+        "请输入封禁该用户的原因...",
+    "adm.banning":
+        "正在封禁...",
+    "adm.searchReviews":
+        "搜索评价...",
+    "adm.allRatings":
+        "所有评分",
+    "adm.stars":
+        "{count} 星",
+    "adm.allReviews":
+        "所有评价",
+    "adm.edited":
+        "已编辑",
+    "adm.original":
+        "原始",
+    "adm.reviewsFound":
+        "找到 {count} 条评价",
+    "adm.reviewForGame":
+        "游戏 ID 的评价：",
+    "adm.deleteReview":
+        "删除评价",
+    "adm.reports":
+        "举报",
+    "adm.filterAll":
+        "全部",
+    "adm.filterPending":
+        "待处理",
+    "adm.filterResolved":
+        "已解决",
+    "adm.filterDismissed":
+        "已忽略",
+    "adm.colReporter":
+        "举报人",
+    "adm.colTarget":
+        "对象",
+    "adm.colReportedUser":
+        "被举报用户",
+    "adm.colReason":
+        "原因",
+    "adm.colStatus":
+        "状态",
+    "adm.colCreated":
+        "时间",
+    "adm.colNotes":
+        "备注",
+    "adm.colActions":
+        "操作",
+    "adm.noReports":
+        "没有举报",
+    "adm.openTarget":
+        "打开对象 ↗",
+    "adm.viewNotes":
+        "查看备注",
+    "adm.resolve":
+        "解决",
+    "adm.dismiss":
+        "忽略",
+    "adm.total":
+        "共 {count} 条",
+    "adm.prev":
+        "上一页",
+    "adm.next":
+        "下一页",
+    "adm.pageOf":
+        "第 {page} 页，共 {total} 页",
+    "adm.resolveReport":
+        "解决举报",
+    "adm.dismissReport":
+        "忽略举报",
+    "adm.addNotes":
+        "可添加备注记录你的决定。",
+    "adm.resolutionNotes":
+        "处理备注",
+    "adm.resolutionPlaceholder":
+        "描述采取的操作或补充背景（可选）",
+    "adm.charsCounter":
+        "{count}/1000 个字符",
+    "adm.saving":
+        "正在保存...",
+    "adm.notesTitle":
+        "处理备注",
+    "adm.notesSubtitle":
+        "由版主在处理/忽略时填写。",
+    "adm.close":
+        "关闭",
+    "adm.reportResolved":
+        "举报已解决",
+    "adm.reportDismissed":
+        "举报已忽略",
+    "adm.reportUpdateFailed":
+        "更新举报失败",
+    "adm.statsTitle":
+        "系统统计",
+    "adm.statsSubtitle":
+        "平台活跃度与用户参与度概览",
+    "adm.statsFailed":
+        "统计加载失败",
+    "adm.totalUsers":
+        "用户总数",
+    "adm.registeredUsers":
+        "已注册用户",
+    "adm.activeUsers":
+        "活跃用户",
+    "adm.nonBanned":
+        "未被封禁的用户",
+    "adm.bannedUsers":
+        "被封禁用户",
+    "adm.suspendedAccounts":
+        "被停用的账号",
+    "adm.totalReviews":
+        "评价总数",
+    "adm.allReviewsLabel":
+        "全部评价",
+    "adm.gamesTracked":
+        "已记录游戏",
+    "adm.gamesWithStatus":
+        "有状态的游戏",
+    "adm.averageRating":
+        "平均评分",
+    "adm.overallRating":
+        "总体评分",
+    "adm.reviewsThisMonth":
+        "本月评价",
+    "adm.newReviews":
+        "新评价",
+    "adm.newUsersThisMonth":
+        "本月新用户",
+    "adm.recentRegistrations":
+        "近期注册",
+    "adm.userActivity":
+        "用户活跃度",
+    "adm.activeVsBanned":
+        "活跃与被封禁用户",
+    "adm.percentActive":
+        "{value}% 活跃",
+    "adm.reviewActivity":
+        "评价活跃度",
+    "adm.reviewsPerUser":
+        "人均评价数",
+    "adm.avgSuffix":
+        "平均",
+    "adm.monthlyGrowth":
+        "月度增长",
+    "adm.reviewsAdded":
+        "+{count} 条评价",
+    "adm.securityTitle":
+        "安全设置",
+    "adm.securitySubtitle":
+        "监控和管理安全功能，测试防护机制",
+    "adm.activeFeatures":
+        "已启用的安全功能",
+    "adm.securityTests":
+        "安全测试",
+    "adm.expected":
+        "预期：",
+    "adm.runTest":
+        "运行测试",
+    "adm.testing":
+        "测试中...",
+    "adm.recommendations":
+        "安全建议",
+    "adm.f1Title":
+        "XSS 防护",
+    "adm.f1Desc":
+        "使用 DOMPurify 清理所有用户生成内容",
+    "adm.f2Title":
+        "输入校验",
+    "adm.f2Desc":
+        "使用 Zod schema 进行服务端校验",
+    "adm.f3Title":
+        "基于角色的访问控制",
+    "adm.f3Desc":
+        "仅限管理员的操作，并在服务端验证",
+    "adm.f4Title":
+        "用户封禁系统",
+    "adm.f4Desc":
+        "完整停用账号并清理数据",
+    "adm.f5Title":
+        "内容清理",
+    "adm.f5Desc":
+        "自动移除危险的 HTML/JavaScript",
+    "adm.f6Title":
+        "会话管理",
+    "adm.f6Desc":
+        "使用 NextAuth.js 进行安全认证",
+    "adm.featureStatus":
+        "已启用",
+    "adm.t1Name":
+        "XSS 脚本注入",
+    "adm.t1Desc":
+        "测试 <script> 标签注入",
+    "adm.t1Expected":
+        "被拦截并清理",
+    "adm.t2Name":
+        "JavaScript 协议",
+    "adm.t2Desc":
+        "测试链接中的 javascript: 协议",
+    "adm.t2Expected":
+        "协议被移除",
+    "adm.t3Name":
+        "事件处理器",
+    "adm.t3Desc":
+        "测试 onclick、onerror 处理器",
+    "adm.t3Expected":
+        "事件处理器被移除",
+    "adm.t4Name":
+        "Iframe 注入",
+    "adm.t4Desc":
+        "测试 iframe 标签注入",
+    "adm.t4Expected":
+        "iframe 标签被移除",
+    "adm.testPassed":
+        "测试通过！清理后的内容：{content}",
+    "adm.testFailed":
+        "测试失败：{error}",
+    "adm.testError":
+        "运行安全测试时出错",
+    "adm.r1Title":
+        "定期安全审计",
+    "adm.r1Desc":
+        "定期进行安全审查和渗透测试",
+    "adm.r2Title":
+        "监控用户活动",
+    "adm.r2Desc":
+        "跟踪可疑模式和异常用户行为",
+    "adm.r3Title":
+        "保持依赖更新",
+    "adm.r3Desc":
+        "定期更新所有软件包和依赖",
+    "adm.r4Title":
+        "备份策略",
+    "adm.r4Desc":
+        "实施定期数据库备份和灾难恢复计划",
+    "adm.auditTitle":
+        "审计日志",
+    "adm.auditSubtitle":
+        "查看所有管理员操作，用于安全与合规",
+    "adm.filterByAction":
+        "按操作筛选...",
+    "adm.filterByAdminId":
+        "按管理员 ID 筛选（UUID 格式）...",
+    "adm.invalidUuid":
+        "UUID 格式无效。示例：xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "adm.allTypes":
+        "所有类型",
+    "adm.typeUser":
+        "用户",
+    "adm.typeReview":
+        "评价",
+    "adm.typeSystem":
+        "系统",
+    "adm.logsFound":
+        "找到 {count} 条日志 • 第 {page} 页，共 {total} 页",
+    "adm.labelAdmin":
+        "管理员：",
+    "adm.labelTarget":
+        "对象：",
+    "adm.labelDetails":
+        "详情：",
+    "adm.reportLoadFailed":
+        "加载举报失败",
+    "adm.banError":
+        "封禁用户时出错",
+    "adm.unbanError":
+        "解除封禁时出错",
+    "adm.deleteReviewError":
+        "删除评论时出错",
+    "adm.actionUserBanned":
+        "已封禁用户",
+    "adm.actionUserUnbanned":
+        "已解除封禁",
+    "adm.actionReviewDeleted":
+        "已删除评论",
+    "adm.actionAdminLogin":
+        "管理员登录",
+    "adm.typeGame":
+        "游戏",
+    "adm.previous":
+        "上一页",
+    "a11y.homeLink":
+        "返回首页",
+    "a11y.profilePicture":
+        "头像",
+    "a11y.userProfileImage":
+        "{name} — 头像",
+    "a11y.gameScreenshot":
+        "游戏截图",
+    "a11y.screenshotIndex":
+        "游戏截图 {index}",
+    "a11y.prevScreenshots":
+        "上一组截图",
+    "a11y.nextScreenshots":
+        "下一组截图",
+    "rating.clickToViewReviews":
+        "点击查看评论",
+    "rating.reviewCount":
+        "（{count} 条评论）",
+    "rating.excellent":
+        "极佳",
+    "rating.veryGood":
+        "很好",
+    "rating.good":
+        "好",
+    "rating.regular":
+        "一般",
+    "rating.bad":
+        "差",
+    "search.loading":
+        "加载中...",
+    "search.minChars":
+        "请至少输入 3 个字符再进行搜索。",
+    "search.viewMore":
+        "查看更多结果...",
+    "search.shortcut":
+        "快捷键：{key} + K",
+    "search.arcadeTitle":
+        "即玩小游戏",
+    "search.arcadeCount":
+        "{count} 款即玩小游戏",
+    "search.arcadeHeading":
+        "即玩小游戏（{count}）",
+    "search.plan.heading":
+        "个性化游戏计划",
+    "search.plan.forTerm":
+        "针对：{term}",
+    "search.plan.stage1":
+        "第 1 站 — 热身与初触灵感",
+    "search.plan.stage1Desc":
+        "5 分钟 · 轻松开局，首屏几乎必胜",
+    "search.plan.stage2":
+        "第 2 站 — 核心技能",
+    "search.plan.stage2Desc":
+        "10 分钟 · 精准嵌入你所需技能的游戏",
+    "search.plan.stage3":
+        "第 3 站 — 实践与连接",
+    "search.plan.stage3Desc":
+        "5 分钟 · 轻松任务，以可分享的高光卡收尾",
+    "search.plan.stageMinutes":
+        "{minutes} 分钟",
+    "search.plan.start":
+        "立即开始第 1 站",
+    "search.plan.share":
+        "分享此计划",
+    "search.plan.copied":
+        "链接已复制！",
+    "search.plan.familyTipTitle":
+        "回想一下：",
+    "search.plan.familyTip":
+        "今天游戏里哪个挑战最考验你的耐心？",
+    "search.plan.empty":
+        "信号不足，暂时无法生成计划 — 请更具体地描述你的目标。",
+    "search.plan.badge":
+        "用这段描述生成游戏计划 →",
+    "search.plan.verseCard":
+        "光之卡 · {ref}",
+    "search.plan.pick1":
+        "即点即玩，首屏几乎必胜",
+    "search.plan.pick2":
+        "精准匹配你描述中的技能",
+    "search.plan.pick3":
+        "温暖有创意 — 轻松收尾本次游玩",
+    "search.plan.privacy":
+        "建议在你的设备上运行 — 数据不会离开你的手机。",
+    "search.plan.progressChip":
+        "{done}/{total} 站",
+    "search.plan.continueStage":
+        "继续第 {n} 站",
+    "search.plan.completeTitle":
+        "🎉 路程完成！",
+    "search.plan.completeSub":
+        "{minutes} 分钟快乐时光 — 3 站全部完成。",
+    "search.plan.actionTitle":
+        "在生活中实践：",
+    "search.plan.sendParents":
+        "发给朋友",
+    "search.plan.backToPlan":
+        "返回计划",
+    "search.plan.sharedLabel":
+        "一位朋友与你分享了这个路线：",
+    "search.plan.retrySearch":
+        "重新描述",
+    "play.planBar.stage":
+        "第 {n}/3 站",
+    "play.planBar.done":
+        "已完成 ✓",
+    "play.planBar.back":
+        "返回计划",
+    "nav.passport":
+        "护照",
+    "passport.title":
+        "探险家护照",
+    "passport.subtitle":
+        "本设备上已走过的 {plans} 段旅程",
+    "passport.badgesTitle":
+        "徽章",
+    "passport.shield":
+        "每周盾牌 — 生病休息不损失任何东西",
+    "passport.xpNote":
+        "XP Loyalty — 用于在 Launchpad 投票选出下一款善意游戏",
+    "passport.empty":
+        "本设备还没有旅程 — 先创建一个游戏计划吧！",
+    "passport.cta":
+        "创建游戏计划",
+    "passport.open":
+        "查看护照",
+    "passport.badge1Name":
+        "启程者",
+    "passport.badge1Desc":
+        "完成第一段旅程（3/3 站）",
+    "passport.badge2Name":
+        "数学小达人",
+    "passport.badge2Desc":
+        "5 段含数学轴的旅程",
+    "passport.badge3Name":
+        "好朋友",
+    "passport.badge3Desc":
+        "5 段含分享与协作轴的旅程",
+    "passport.badge4Name":
+        "好听众",
+    "passport.badge4Desc":
+        "3 段含聆听轴的旅程（Lc 11,28）",
+    "passport.badge5Name":
+        "创造者",
+    "passport.badge5Desc":
+        "3 段含创造轴的旅程（St 1,27）",
+    "passport.badge6Name":
+        "传信人",
+    "passport.badge6Desc":
+        "与朋友分享 10 条路线",
+    "nav.playground":
+        "游乐场",
+    "playground.title":
+        "游戏评审游乐场",
+    "playground.subtitle":
+        "Game9K Portal 按 5 条标准评审游戏 — 全程在设备上运行，数据来自游戏目录。",
+    "playground.stepOf":
+        "第 {current}/{total} 步",
+    "playground.criteriaTitle":
+        "Portal 标准",
+    "playground.c1":
+        "资料完整 — 标题 + 简介",
+    "playground.c2":
+        "带技能或美德轴",
+    "playground.c3":
+        "图片安全（HTTPS）",
+    "playground.c4":
+        "可沙箱运行（HTTPS）",
+    "playground.c5":
+        "简介足够详细",
+    "playground.score":
+        "达到 {passed}/5 条标准",
+    "playground.verdict":
+        "达到 Game9K Portal 标准",
+    "playground.verdictFail":
+        "未达标 — 需再检查",
+    "playground.next":
+        "下一个游戏",
+    "playground.play":
+        "开始游戏",
+    "playground.note":
+        "标准就在本页运行 — 查看时不调用任何 API，数据不离开设备。",
+    "pagination.prev":
+        "上一页",
+    "pagination.next":
+        "下一页",
+    "pagination.page":
+        "第 {n} 页",
+    "search.igdbTitle":
+        "IGDB 游戏",
+    "game.unknownName":
+        "未知名称",
+    "game.unknownCategory":
+        "未知类型",
+    "game.unknownGenre":
+        "未知类型",
+    "game.unknownPlatforms":
+        "未知平台",
+    "game.unknownReleaseDate":
+        "未知发行日期",
+    "game.releasedOn":
+        "发行：{date}",
+    "game.releasedYear":
+        "发行于 {year}",
+    "signIn.steam":
+        "使用 Steam 登录",
+    "auth.errorTitle":
+        "抱歉，出了点问题。",
+    "auth.errorBackPrefix":
+        "要重新登录，",
+    "auth.successTitle":
+        "登录成功！",
+    "auth.successBackPrefix":
+        "你的纪录和连续天数现在会在所有设备上保留。返回首页，",
+    "auth.clickHere":
+        "请点击此处",
+    "modal.selectStatus":
+        "请选择一个状态",
+    "error.profileLoad":
+        "加载个人资料时出错，请稍后再试。",
+    "review.you":
+        "你",
+    "review.adminView":
+        "管理员视图",
+    "review.anonymousUser":
+        "匿名用户",
+    "review.unknownUser":
+        "用户",
+    "review.reportSubmitFailed":
+        "提交举报失败",
+    "review.reportSubmitError":
+        "举报时出错",
+    "review.reportSubmitSuccess":
+        "举报已提交，感谢你帮助维护社区安全。",
+    "settings.usernameRequired":
+        "请输入用户名",
+    "settings.usernameTooShort":
+        "用户名至少需要 3 个字符",
+    "settings.usernameTooLong":
+        "用户名不能超过 255 个字符",
+    "settings.usernameCharset":
+        "用户名只能包含字母、数字、下划线（_）和连字符（-），不能包含空格。",
+    "settings.usernameStart":
+        "用户名必须以字母或数字开头",
+    "settings.usernameEnd":
+        "用户名必须以字母或数字结尾",
+    "a11y.gameCover":
+        "{name} 封面图",
+    "a11y.storeLogo":
+        "{name} 标志",
+    "err.reviewExists":
+        "你已评价过这款游戏",
+    "err.reviewNotFound":
+        "未找到评价",
+    "err.reviewInvalid":
+        "评价内容无效",
+    "err.reviewTooLong":
+        "评价内容不能超过 2000 个字符",
+    "err.reviewDangerous":
+        "评价内容包含可能有害的代码",
+    "err.reviewRewritten":
+        "评价内容在清理过程中被大幅修改",
+    "err.reportDuplicate":
+        "你已举报过此内容",
+    "err.reportTargetMissing":
+        "未找到被举报的内容",
+    "err.banAdmin":
+        "无法停用管理员账号",
+    "err.banAlready":
+        "该账号已被停用",
+    "err.unbanNotBanned":
+        "该账号未被停用",
+    "err.userNotFound":
+        "未找到用户",
+    "err.usernameTaken":
+        "该用户名已被使用",
+    "err.unauthorized":
+        "请先登录后再操作",
+    "err.forbidden":
+        "你没有执行此操作的权限",
+    "err.generic":
+        "出现问题，请稍后重试。",
+    "err.validation":
+        "提交的数据无效",
+    "err.jsonBody":
+        "无法读取请求内容",
+    "err.reviewsLoadFailed":
+        "无法加载评价，请稍后重试。",
+    "meta.title":
+        "Game9K — 你的「值得玩」游戏待办清单",
+    "meta.description":
+        "Game9K 把你的游戏库变成「值得玩」的待办清单：标记未开始、正在玩、已完成或已暂停的游戏，决定先玩哪款，并在购买前比较价格。",
+    "meta.keywordBacklog":
+        "游戏待办清单",
+    "meta.keywordVideoGames":
+        "电子游戏",
+    "meta.keywordTracker":
+        "游戏追踪",
+    "a11y.ogImage":
+        "Game9K 标志",
+    "confirm":
+        "确认",
+    "working":
+        "处理中…",
+    "a11y.profileMenu":
+        "打开个人资料菜单",
+    "play.title":
+        "即玩游戏厅",
+    "play.subtitle":
+        "{count} 款免费浏览器游戏，无需安装。这是第二个目录——你同样可以把它们加入「值得玩」游戏待办清单并评价，就像 IGDB 游戏一样。",
+    "play.nav":
+        "即玩",
+    "play.sourceArcade":
+        "来源：Game9K — 内嵌游戏，同样可以加入待办清单并评价",
+    "play.sourceIgdb":
+        "来源：IGDB — 你在待办清单中跟踪的游戏",
+    "play.searchPlaceholder":
+        "搜索即玩游戏...",
+    "play.noResults":
+        "没有匹配的游戏。",
+    "play.play":
+        "开始游戏",
+    "play.loading":
+        "正在加载游戏…",
+    "play.lateText":
+        "游戏加载时间比平时长，请再稍等一下。",
+    "play.backToCatalog":
+        "返回目录",
+    "play.allGames":
+        "全部",
+    "play.gameCount":
+        "{count} 款游戏",
+    "play.notFound":
+        "找不到该游戏。",
+    "play.externalNote":
+        "游戏运行在发行方的基础设施上，而非 Game9K。",
+    "play.category.puzzle":
+        "益智",
+    "play.category.arcade":
+        "街机",
+    "play.category.match3":
+        "三消",
+    "play.category.mahjong":
+        "麻将",
+    "play.category.cards":
+        "纸牌与记忆",
+    "play.category.quiz":
+        "问答",
+    "play.category.2048":
+        "2048",
+    "play.category.adventure":
+        "冒险",
+    "play.category.platform":
+        "平台跳跃",
+    "play.category.shooter":
+        "射击",
+    "play.category.racing":
+        "赛车",
+    "play.category.sports":
+        "体育",
+    "play.category.stickman":
+        "火柴人",
+    "play.category.girls":
+        "时尚与化妆",
+    "play.showLess":
+        "收起",
+    "play.browseAll":
+        "浏览全部 {count} 款游戏",
+    "play.scrollPrev":
+        "向左滚动",
+    "play.scrollNext":
+        "向右滚动",
+    "play.resultsFor":
+        "“{term}”的搜索结果（{count}）",
+    "play.chooseCategory":
+        "选择分类",
+    "play.chooseCategoryAll":
+        "全部分类（{count} 个游戏）",
+    "play.categoryLabel":
+        "分类",
+    "play.sourceLabel":
+        "来源",
+    "play.recentTitle":
+        "最近玩过的游戏：",
+    "play.recentCount":
+        "已玩过 {count} 款",
+    "nav.gamification":
+        "等级与徽章",
+    "gamif.title":
+        "你的游戏旅程",
+    "gamif.subtitle":
+        "每局、新游戏、个人最佳和每日挑战都能获得 XP。只和自己比。",
+    "gamif.signInTitle":
+        "登录以使用家庭角",
+    "gamif.signInText":
+        "上面的 XP、连续天数和徽章已保存在本设备。登录可跨设备保留并查看 XP 记录。",
+    "gamif.hud.level":
+        "等级",
+    "gamif.hud.xp":
+        "总 XP",
+    "gamif.hud.hp":
+        "HP",
+    "gamif.hud.streak":
+        "连续天数",
+    "gamif.hud.hpNote":
+        "5 颗心，每 30 分钟恢复 1 颗。HP 是温和的预算——没心时仍可浏览和编辑清单。",
+    "gamif.hud.levelProgress":
+        "{xp} / {next} XP 升级下一级",
+    "gamif.hud.streakDays":
+        "连续 {count} 天",
+    "gamif.rules.title":
+        "XP 获取方式",
+    "gamif.rules.note":
+        "所有点数由服务器发放并带幂等键——重复点击不会重复发放。",
+    "gamif.ledger.title":
+        "最近动态",
+    "gamif.ledger.empty":
+        "还没有动态。把一款游戏设为“正在玩”即可开始获得 XP。",
+    "gamif.family.title":
+        "家庭角落",
+    "gamif.family.subtitle":
+        "选择开启后，家长才可查看你的进度——完全由你掌控。",
+    "gamif.family.hint13":
+        "适合 13 岁及以上。没有公开排行榜，也不记录详细游玩日志。",
+    "gamif.family.optIn":
+        "开启家庭角落",
+    "gamif.family.optedIn":
+        "已开启",
+    "gamif.family.optOut":
+        "关闭并删除家庭数据",
+    "gamif.family.nickname":
+        "昵称",
+    "gamif.family.nicknamePlaceholder":
+        "给家人看的名字（无需真名）",
+    "gamif.family.inviteTitle":
+        "生成邀请码",
+    "gamif.family.invitePlayer":
+        "我是玩家",
+    "gamif.family.inviteParent":
+        "我是家长",
+    "gamif.family.generate":
+        "生成",
+    "gamif.family.codeNote":
+        "一次性码，24 小时后失效。请当面或私聊分享，切勿放进网址。",
+    "gamif.family.codeActiveUntil":
+        "有效期至 {time} — 此码过期或被使用后才能创建新码。",
+    "gamif.family.acceptTitle":
+        "输入邀请码",
+    "gamif.family.accept":
+        "接受",
+    "gamif.family.linksTitle":
+        "家庭关联",
+    "gamif.family.linksEmpty":
+        "还没有关联。",
+    "gamif.family.asPlayer":
+        "关联的家长",
+    "gamif.family.asParent":
+        "你关注的玩家",
+    "gamif.family.pause":
+        "暂停分享",
+    "gamif.family.resume":
+        "恢复分享",
+    "gamif.family.unlink":
+        "取消关联",
+    "gamif.family.paused":
+        "分享已暂停",
+    "gamif.family.suggestionsTitle":
+        "给你的建议",
+    "gamif.family.suggestionsEmpty":
+        "还没有建议。",
+    "gamif.family.dismiss":
+        "忽略",
+    "gamif.family.dismissedTitle":
+        "你已忽略的游戏",
+    "gamif.family.restore":
+        "恢复",
+    "gamif.family.overviewTitle":
+        "玩家概览",
+    "gamif.family.overviewButton":
+        "查看概览",
+    "gamif.family.overviewEmpty":
+        "还没有概览数据。",
+    "gamif.family.participation":
+        "参与分",
+    "gamif.family.participationNote":
+        "每款游戏每 UTC 日 1 分，每天最多 10 分。这只记录参与，不代表完成。",
+    "gamif.family.suggestTitle":
+        "推荐一款游戏",
+    "gamif.family.toneGentle":
+        "温和",
+    "gamif.family.toneDirect":
+        "直接",
+    "gamif.family.suggestButton":
+        "发送建议",
+    "gamif.family.suggested":
+        "建议已发送",
+    "gamif.loading":
+        "加载中…",
+    "gamif.event.GAME_STARTED":
+        "开始游玩",
+    "gamif.event.GAME_COMPLETED":
+        "完成游戏",
+    "gamif.event.REVIEW_CREATED":
+        "写了评价",
+    "gamif.event.THINKING_GAME_PLAYED":
+        "玩了思维类游戏",
+    "gamif.event.SESSION_ABANDONED":
+        "中途离开",
+    "gamif.hud.hpDecayNote":
+        "整天没有活动：−1 心。离开思维类游戏超过 2 分钟且未更改状态：−1 心。不会低于 0。",
+    "settings.gamificationTitle":
+        "XP/HP 与家庭角落",
+    "settings.gamificationHelp":
+        "查看等级、心，并开启或关闭家长家庭角落。",
+    "settings.gamificationOpen":
+        "打开",
+    "gamif.family.qrLabel":
+        "家庭邀请二维码",
+    "gamif.family.qrHint":
+        "用相机扫描：未注册的用户将凭此邀请注册成为成员；已注册的成员会直接打开码，一键应用家庭连接。",
+    "gamif.family.scanButton":
+        "用相机扫描",
+    "gamif.family.scanTitle":
+        "扫描邀请二维码",
+    "gamif.family.scanClose":
+        "关闭",
+    "gamif.family.scanHint":
+        "把二维码放在框内。",
+    "gamif.family.scanStarting":
+        "正在打开相机…",
+    "gamif.family.scanNotInvite":
+        "该二维码不是家庭邀请码。",
+    "gamif.family.scanPermissionDenied":
+        "相机权限被拒绝。请在浏览器设置中允许相机后重试。",
+    "gamif.family.scanNoCamera":
+        "此设备上未找到相机。",
+    "gamif.family.scanUnsupported":
+        "此浏览器不支持相机扫描。",
+    "gamif.family.scanInsecure":
+        "相机只能在安全连接（HTTPS）下使用。",
+    "gamif.family.scanError":
+        "无法打开相机，请重试。",
+    "gamif.family.refreshLinks":
+        "刷新",
+    "gamif.family.thinkingPlayed":
+        "玩过的思维类游戏",
+    "gamif.family.listSummary":
+        "清单摘要",
+    "gamif.family.suggestionSummary":
+        "游戏建议",
+    "gamif.family.suggestionPendingCount":
+        "待处理",
+    "gamif.family.suggestionPlayedCount":
+        "已游玩",
+    "gamif.family.suggestionDismissedCount":
+        "已忽略",
+    "gamif.family.parentInviteHint":
+        "邀请前无需开启：家长不分享任何数据，由玩家在接受邀请前开启。",
+    "home.aboutLink":
+        "进一步了解 Game9K →",
+    "play.slowTitle":
+        "加载较慢，试试更轻量的游戏？",
+    "play.roundDoneAsk":
+        "这一局结束了？",
+    "result.title":
+        "本局结束",
+    "result.score":
+        "本局得分",
+    "result.best":
+        "个人最佳",
+    "result.newBest":
+        "新的个人最佳！",
+    "result.overBest":
+        "比旧纪录高 {delta}",
+    "result.firstBest":
+        "这是你在本游戏的第一个纪录",
+    "result.noScore":
+        "该游戏暂不提供分数，本局仍计入。",
+    "result.xp":
+        "+{xp} XP",
+    "result.streak":
+        "连续 {days} 天",
+    "result.playAgain":
+        "再玩一次",
+    "result.challenge":
+        "挑战好友",
+    "result.share":
+        "分享",
+    "result.close":
+        "关闭",
+    "result.offline":
+        "离线中 · 联网后同步",
+    "result.linkCopied":
+        "链接已复制",
+    "result.challengeText":
+        "我在 Game9K 的 {game} 中得了 {score} 分，你能超过吗？",
+    "result.shareText":
+        "在 Game9K 上即玩 {game}，无需安装。",
+    "save.text":
+        "你的进度保存在本设备上。登录即可在任何设备上保留纪录和连续天数。",
+    "save.signIn":
+        "登录",
+    "save.later":
+        "稍后",
+    "save.done":
+        "已将 {count} 局保存到你的账户",
+    "save.doneNoRounds":
+        "本设备的进度已关联到你的账户",
+    "gamif.event.ROUND_FINISHED":
+        "完成一局",
+    "gamif.event.NEW_GAME_TRIED":
+        "尝试新游戏",
+    "gamif.event.PERSONAL_BEST":
+        "刷新个人最佳",
+    "gamif.event.DAILY_CHALLENGE_DONE":
+        "完成每日挑战",
+    "gamif.event.STREAK_MILESTONE":
+        "连续天数里程碑（7、30、100）",
+    "gamif.event.MERGE_DEDUP":
+        "合并进度时移除重复奖励",
+    "gamif.rules.cap":
+        "每天最多 {cap} 次",
+    "gamif.longestStreak":
+        "最长：{count} 天",
+    "gamif.restDayNote":
+        "每周自动有 1 天休息日，不会中断连续天数。",
+    "gamif.guestNote":
+        "你正以访客身份游玩：进度保存在本设备。",
+    "badges.title":
+        "徽章",
+    "badges.next":
+        "下一级：{target}",
+    "badges.maxed":
+        "已达最高级",
+    "badges.plans":
+        "练习路线徽章",
+    "badge.explorer.name":
+        "探索者",
+    "badge.explorer.desc":
+        "玩 {target} 款不同的游戏",
+    "badge.persistent.name":
+        "坚持不懈",
+    "badge.persistent.desc":
+        "保持连续 {target} 天",
+    "badge.recorder.name":
+        "纪录达人",
+    "badge.recorder.desc":
+        "刷新 {target} 次个人最佳",
+    "badge.guide.name":
+        "引路人",
+    "badge.guide.desc":
+        "你邀请的 {target} 位朋友在另一天回来玩",
+    "daily.title":
+        "今日挑战",
+    "daily.subtitle":
+        "每天一款游戏、一个小目标。完成可得 +20 XP 并保持连续天数。",
+    "daily.goal.ROUNDS":
+        "玩 {target} 局 {game}",
+    "daily.goal.PLAY_MINUTES":
+        "玩 {game} {target} 分钟",
+    "daily.goal.SCORE":
+        "在 {game} 中得到 {target} 分",
+    "daily.reward":
+        "完成可得 +20 XP",
+    "daily.play":
+        "立即开玩",
+    "daily.done":
+        "今日已完成",
+    "daily.progressRounds":
+        "{n}/{target} 局",
+    "daily.progressMinutes":
+        "{n}/{target} 分钟",
+    "daily.progressScore":
+        "今日最佳：{n}",
+    "daily.none":
+        "今天暂无挑战，稍后再来。",
+    "daily.week":
+        "最近 7 天",
+    "daily.syncNote":
+        "每局结束几秒后更新进度。",
+    "daily.reminder":
+        "你今天还没玩。玩一局即可保持 {days} 天连续。",
+    "daily.reminderStart":
+        "今日挑战正在等你。",
+    "daily.dismiss":
+        "隐藏",
+    "daily.open":
+        "查看挑战",
+    "nav.daily":
+        "挑战",
+    "skill.MEMORY":
+        "记忆",
+    "skill.LOGIC":
+        "逻辑",
+    "skill.REFLEX":
+        "反应",
+    "skill.LANGUAGE":
+        "语言",
+    "skill.MATH":
+        "数学",
+    "skill.CREATIVITY":
+        "创造力",
+    "home.shelf.continue":
+        "继续游戏",
+    "home.shelf.quick":
+        "5 分钟小憩",
+    "home.shelf.quickSub":
+        "即点即玩，每局只需几分钟。",
+    "home.shelf.brain":
+        "锻炼记忆与逻辑",
+    "home.shelf.brainSub":
+        "解谜、配对、麻将和数字游戏。",
+    "home.shelf.friends":
+        "和朋友一起玩",
+    "home.shelf.friendsSub":
+        "有分数，可挑战好友超越。",
+    "home.shelf.fresh":
+        "新上架",
+    "home.shelf.freshSub":
+        "30 天试玩中，你的游玩帮助决定去留。",
+    "home.categories":
+        "按类别",
+    "home.allGames":
+        "查看全部游戏",
+    "home.awaited":
+        "值得期待的游戏",
+    "share.title":
+        "分享",
+    "share.titleChallenge":
+        "挑战好友",
+    "share.close":
+        "关闭",
+    "share.copiedZalo":
+        "链接已复制，请粘贴到 Zalo 聊天中。",
+    "share.copiedMessenger":
+        "链接已复制，请粘贴到 Messenger。",
+    "share.copiedTiktok":
+        "链接已复制，请粘贴到 TikTok 私信。",
+    "share.failed":
+        "无法生成链接，请重试。",
+    "share.resultText":
+        "我刚在 Game9K 的 {game} 中得了 {score} 分。",
+    "landing.opening":
+        "正在打开 {game}…",
+    "landing.openingHome":
+        "正在打开 Game9K…",
+    "landing.open":
+        "立即打开",
+    "landing.unknown":
+        "此链接已失效，但游戏仍在等你。",
+    "landing.home":
+        "返回首页",
+    "challenge.title":
+        "挑战",
+    "challenge.friend":
+        "你的朋友",
+    "challenge.headline":
+        "{name} 在 {game} 中得了 {score} 分。你能超越吗？",
+    "challenge.lowerBetter":
+        "此游戏分数越低越好。",
+    "challenge.accept":
+        "接受挑战",
+    "challenge.expired":
+        "此挑战已过期。",
+    "challenge.playGame":
+        "玩这个游戏",
+    "challenge.daysLeft":
+        "还剩 {days} 天",
+    "challenge.yourBest":
+        "你的最佳：{score}",
+    "challenge.beaten":
+        "你超越了 {name}！",
+    "challenge.behind":
+        "还差 {n} 分。",
+    "challenge.rematch":
+        "反向挑战",
+    "challenge.own":
+        "这是你发起的挑战，把链接发给朋友吧。",
+    "challenge.target":
+        "目标分数：{score}",
+    "challenge.accepted":
+        "已接受挑战。7 天内的每局都计入。",
+    "sheet.zalo":
+        "Zalo",
+    "sheet.messenger":
+        "Messenger",
+    "sheet.facebook":
+        "Facebook",
+    "sheet.tiktok":
+        "TikTok",
+    "sheet.copy":
+        "复制链接",
+    "sheet.more":
+        "更多…",
+    "sheet.copied":
+        "链接已复制。",
+    "challenge.beatenAnon":
+        "你超越了挑战分数！",
+    "mych.title":
+        "我的挑战",
+    "mych.sent":
+        "我发起的",
+    "mych.taken":
+        "我接受的",
+    "mych.empty":
+        "还没有挑战。玩一局有分数的游戏，然后点“挑战好友”。",
+    "mych.stats":
+        "{n} 人接受 · {b} 人超越",
+    "mych.guestNote":
+        "这是本设备的挑战记录。登录可在所有设备上保留。",
+    "mych.open":
+        "打开",
+    "mych.expired":
+        "已过期",
+    "mych.notPlayed":
+        "尚未游玩",
+    "signIn.zalo":
+        "使用 Zalo 登录",
+    "signIn.tagline":
+        "在所有设备上保留你的纪录和连续天数",
+    "signIn.otherWays":
+        "其他方式",
+    "signIn.guestNote":
+        "你在此设备上的进度会转入你的账户。",
+    "time.warnGame":
+        "今天这个游戏还剩 {minutes} 分钟",
+    "time.warnDay":
+        "今天还剩 {minutes} 分钟",
+    "time.ok":
+        "知道了",
+    "time.hitTitle":
+        "今天玩得够多了",
+    "time.hitGame":
+        "你今天已经玩这个游戏 60 分钟了。明天见！",
+    "time.hitDay":
+        "你今天已在 Game9K 玩了 180 分钟。明天见！",
+    "time.ageTitle":
+        "此游戏仅限 18 岁以上玩家",
+    "time.ageBlocked":
+        "去首页试试别的游戏吧。",
+    "time.seeToday":
+        "查看游戏时间",
+    "time.breakTitle":
+        "休息一下吧？",
+    "time.breakText":
+        "你已经连续玩了 60 分钟。站起来喝点水，让眼睛休息一下再回来。",
+    "time.breakContinue":
+        "继续玩",
+    "time.title":
+        "游戏时间",
+    "time.allDevices":
+        "统计你登录的所有设备。",
+    "time.thisDevice":
+        "仅统计此设备。登录即可合并所有设备。",
+    "time.today":
+        "今天",
+    "time.week":
+        "过去 7 天",
+    "time.minutes":
+        "{n} 分钟",
+    "time.none":
+        "你今天还没玩过游戏。",
+    "time.minorRule":
+        "未满 18 岁账户：每个游戏最多 60 分钟，每天最多 180 分钟（第 147 号法令）。",
+    "age.title":
+        "你是哪一年出生的？",
+    "age.why":
+        "Game9K 需要你的出生年份来执行未满 18 岁的游戏时间规定。我们不询问日月，也不会向任何人显示。",
+    "age.yearLabel":
+        "出生年份",
+    "age.pick":
+        "选择年份",
+    "age.minorNote":
+        "你的账户将限制每个游戏 60 分钟、每天 180 分钟，资料保持私密。",
+    "age.confirm":
+        "确认",
+    "age.changeRule":
+        "你可以在“游戏时间”页面每 30 天修改一次出生年份。",
+    "age.adminRule":
+        "改为 18 岁以上需要管理员审核。",
+    "age.failed":
+        "保存失败，请重试。",
+    "age.save":
+        "保存",
+    "age.saved":
+        "已保存。",
+    "age.pendingAdmin":
+        "请求已发送，管理员会尽快审核。",
+    "age.pendingYear":
+        "待审核：{year} 年。",
+    "age.tooSoon":
+        "你最近修改过，{date} 起可再次修改。",
+    "friends.title":
+        "好友群组",
+    "friends.subtitle":
+        "每周和朋友家人比拼 XP。没有聊天，也没人看到你的游戏时间。",
+    "friends.signInText":
+        "登录后即可创建或加入好友群组。",
+    "friends.members":
+        "{n} 人",
+    "friends.paused":
+        "已暂停分享",
+    "friends.empty":
+        "你还没有加入任何群组。创建一个或输入朋友的邀请码。",
+    "friends.nickname":
+        "群内昵称",
+    "friends.nicknameHint":
+        "例如：小娜",
+    "friends.privacy":
+        "群组只能看到你的昵称、连续天数、本周 XP 和你置顶的纪录。",
+    "friends.joinTitle":
+        "用邀请码加入",
+    "friends.code":
+        "邀请码",
+    "friends.join":
+        "加入",
+    "friends.previewLine":
+        "群组“{name}” · {n} 人",
+    "friends.createTitle":
+        "创建群组",
+    "friends.groupName":
+        "群组名称",
+    "friends.groupNameHint":
+        "例如：10A 班",
+    "friends.create":
+        "创建",
+    "friends.err.tooMany":
+        "每人最多加入 5 个群组，请先退出一个。",
+    "friends.err.full":
+        "该群组已满 50 人。",
+    "friends.err.invite":
+        "邀请码错误、已过期或已撤销。",
+    "friends.err.name":
+        "请输入名称和昵称。",
+    "friends.err.notMember":
+        "你不在这个群组中。",
+    "friends.err.slow":
+        "请稍后再试。",
+    "friends.err.generic":
+        "出错了，请重试。",
+    "friends.back":
+        "好友群组",
+    "friends.weekNote":
+        "周榜从周一开始",
+    "friends.board":
+        "本周 XP",
+    "friends.owner":
+        "群主",
+    "friends.you":
+        "你",
+    "friends.pausedOther":
+        "暂停分享中",
+    "friends.streak":
+        "🔥 {n} 天",
+    "friends.pinned":
+        "📌 {game}：{score}",
+    "friends.inviteTitle":
+        "邀请他人",
+    "friends.inviteRule":
+        "邀请码有效 24 小时，最多使用 49 次，可随时撤销。",
+    "friends.qrLabel":
+        "扫码加入",
+    "friends.expires":
+        "{time} 过期",
+    "friends.copyLink":
+        "复制邀请链接",
+    "friends.newCode":
+        "生成邀请码",
+    "friends.inviteLine":
+        "有效邀请码：{used}/{max} 次 · {time} 过期",
+    "friends.revoke":
+        "撤销",
+    "friends.mySettings":
+        "你的设置",
+    "friends.pauseLabel":
+        "暂停向此群组分享 XP、连续天数和纪录",
+    "friends.leave":
+        "退出群组",
+    "friends.leaveAsk":
+        "退出此群组？",
+    "friends.leaveOwner":
+        "退出？群主将转给最早加入的成员。",
+    "friends.leaveLast":
+        "你是最后一位成员，退出将删除群组。继续？",
+    "nav.friends":
+        "好友",
+    "play.hiddenTitle":
+        "游戏暂时隐藏",
+    "play.hiddenText":
+        "该游戏正在复审，暂时无法在 Game9K 上玩。试试别的游戏吧。",
+    "play.hiddenSuggest":
+        "你可能会喜欢",
+    "games.sortBy":
+        "排序",
+    "games.sortQ":
+        "质量",
+    "games.sortNew":
+        "最新",
+    "games.sortPopular":
+        "本周最多人玩",
+    "skills.title":
+        "技能档案",
+    "skills.intro":
+        "每周将你的最佳成绩与过去 28 天玩过同一游戏的所有玩家比较，按 0–100 计分。没有总分。",
+    "skills.thisDevice":
+        "这是本设备的档案。登录即可在所有设备上保留。",
+    "skills.playMore":
+        "多玩几局即可看到",
+    "skills.latest":
+        "最近一周",
+    "skills.week":
+        "{date} 当周",
+    "skills.noScore":
+        "暂无分数",
+    "skills.table":
+        "以表格查看",
+    "skills.weekCol":
+        "周",
+    "skills.practiceTitle":
+        "练习{skill}",
+    "skills.practiceIntro":
+        "这是你目前最弱的技能。试试三阶段计划，或一款没玩过的游戏：",
+    "skills.planCta":
+        "{skill}练习计划",
+    "skills.empty":
+        "还没有技能分数。每周玩至少 3 局带技能标签的游戏后，分数会在每晚计算。",
+    "skills.offline":
+        "无法加载档案，请稍后再试。",
+    "skills.chartLabel":
+        "{skill}：12 周分数",
+    "nav.skills":
+        "技能",
+    "recap.title":
+        "回顾",
+    "recap.weekTitle":
+        "{from} – {to} 周",
+    "recap.weekEmpty":
+        "上周你没有玩。本周见！",
+    "recap.rounds":
+        "局",
+    "recap.minutes":
+        "游戏分钟",
+    "recap.days":
+        "游戏天数",
+    "recap.records":
+        "新纪录",
+    "recap.newGames":
+        "尝试的新游戏",
+    "recap.streak":
+        "当前连续天数",
+    "recap.topGame":
+        "玩得最多",
+    "recap.improved":
+        "进步最大：{skill}（+{n}）",
+    "recap.yearTitle":
+        "你的 {year} 年",
+    "recap.yearOpen":
+        "开放至 2 月 15 日，正好赶上春节。",
+    "recap.gamesPlayed":
+        "玩过的游戏",
+    "recap.longest":
+        "最长连续天数",
+    "recap.topGames":
+        "玩得最多的游戏",
+    "recap.topSkill":
+        "突出技能：{skill}",
+    "recap.cardAlt":
+        "{year} 年回顾卡片",
+    "recap.download":
+        "下载图片",
+    "recap.share":
+        "分享",
+    "recap.shareText":
+        "我在 Game9K 的 {year} 年：{rounds} 局，{games} 款游戏。你呢？",
+    "recap.publicNote":
+        "分享的图片不含游戏时长和技能分数。",
+    "recap.signInToShare":
+        "登录即可分享年度回顾。",
+    "quality.trial":
+        "试用中",
+    "quality.badgeLabel":
+        "质量分 {q}。为什么这款游戏上架",
+    "quality.trialLabel":
+        "游戏试运行中。为什么这款游戏上架",
+    "quality.sheetTitle":
+        "为什么这款游戏上架",
+    "quality.sheetIntro":
+        "Q（0–100）每晚根据过去 28 天大家玩这款游戏的情况与全库比较计算。",
+    "quality.trialBody":
+        "这款游戏 28 天内不足 200 次打开，还没有 Q 分。试运行期间，它同样通过了所有上架游戏的法律、安全和技术关卡。",
+    "quality.E":
+        "吸引力",
+    "quality.D":
+        "自我提升",
+    "quality.S":
+        "社交与传播",
+    "quality.T":
+        "技术",
+    "quality.P":
+        "精致与乐趣",
+    "quality.M":
+        "经济健康",
+    "quality.E.hint":
+        "人均时长与局数、次日回访",
+    "quality.S.hint":
+        "每千次打开的分享数、结果卡",
+    "quality.P.hint":
+        "评审团评分",
+    "quality.neutral":
+        "尚未测量：暂用中性值",
+    "quality.weight":
+        "权重 {w}%",
+    "quality.close":
+        "关闭",
+    "reminder.label":
+        "每日挑战提醒",
+    "reminder.help":
+        "晚上 7 点后若今天还没玩，应用内会出现一条小提示。不发邮件、不推送。保存在本设备。",
+    "reminder.off":
+        "关闭提醒",
+    "pin.add":
+        "置顶纪录",
+    "pin.remove":
+        "取消置顶",
+    "pin.done":
+        "已置顶到个人资料。",
+    "pin.limit":
+        "已置顶 3 款游戏，请先取消一个。",
+    "pin.noRecord":
+        "该游戏还没有已同步的纪录，请稍后再试。",
+    "pin.error":
+        "置顶失败，请稍后再试。",
+    "profile.highlights":
+        "成就",
+    "profile.level":
+        "等级",
+    "profile.longestStreak":
+        "最长连续天数",
+    "profile.gamesPlayed":
+        "玩过的游戏",
+    "profile.guideFrame":
+        "引路人头像框：邀请的好友回来玩了",
+    "profile.pinned":
+        "置顶纪录",
+    "profile.points":
+        "{n} 分",
+    "play.removedTitle":
+        "游戏已下架",
+    "play.removedText":
+        "Game9K 不提供纸牌游戏和带赌博元素的游戏。换个游戏试试吧。",
+    "play.showMore":
+        "显示更多",
+    "event.xmas.title":
+        "2026 圣诞节",
+    "event.xmas.subtitle":
+        "12 月 18 日至 31 日，共 14 天，每天一款冬季游戏。和好友群组一起玩，赢取 2026 圣诞徽章。",
+    "event.phase.upcoming":
+        "{n} 天后开始",
+    "event.phase.live":
+        "进行中",
+    "event.phase.ended":
+        "已结束",
+    "event.today":
+        "今日挑战",
+    "event.todayDone":
+        "完成！活动积分 +100。明天见。",
+    "event.calendar":
+        "14 天日历",
+    "event.locked":
+        "未开放",
+    "event.points":
+        "{n} 分",
+    "event.myScore":
+        "你的积分",
+    "event.daysDone":
+        "已完成 {n}/{total} 天",
+    "event.badgeProgress":
+        "完成 {target} 天的挑战即可获得 2026 圣诞徽章",
+    "event.badgeEarned":
+        "你已获得 2026 圣诞徽章",
+    "event.rules.title":
+        "积分规则",
+    "event.rules.challenge":
+        "完成当日挑战：+100 分",
+    "event.rules.rounds":
+        "当天每玩一局：+10 分，每天最多 +50",
+    "event.rules.fair":
+        "无奖品、无费用、无投注。积分仅用于和好友群组比较。",
+    "event.boards":
+        "好友群组排行",
+    "event.boards.signIn":
+        "登录以查看好友群组排行",
+    "event.boards.empty":
+        "你还没有好友群组。创建一个并邀请朋友吧。",
+    "event.boards.create":
+        "创建群组",
+    "event.boards.paused":
+        "已暂停分享",
+    "event.boards.you":
+        "你",
+    "event.banner.upcoming":
+        "2026 圣诞节 {n} 天后开始：14 天，14 款冬季游戏",
+    "event.banner.live":
+        "2026 圣诞节进行中：第 {day}/{total} 天",
+    "event.banner.cta":
+        "查看活动",
+    "event.ended.note":
+        "活动已结束。感谢你在 Game9K 游玩！",
+    "event.error":
+        "无法加载活动，请稍后再试。",
+    "badge.christmas2026.name":
+        "2026 圣诞节",
+    "badge.christmas2026.desc":
+        "在 2026 圣诞活动中完成 {target} 天挑战",
+    "adm.tabGrowth":
+        "增长",
+    "growth.weekly":
+        "每周 K 系数",
+    "growth.kTarget":
+        "第一阶段 K 目标：{low}–{high}",
+    "growth.week":
+        "周",
+    "growth.active":
+        "活跃玩家",
+    "growth.shareClicks":
+        "分享次数",
+    "growth.invitesPerActive":
+        "人均邀请",
+    "growth.firstPlays":
+        "通过链接的新玩家",
+    "growth.conversion":
+        "转化率",
+    "growth.kStrict":
+        "严格 K",
+    "growth.channels":
+        "按渠道的分享漏斗（8 周）",
+    "growth.channel":
+        "渠道",
+    "growth.links":
+        "生成的链接",
+    "growth.opens":
+        "链接打开次数",
+    "growth.qualified":
+        "隔天回访",
+    "growth.retention":
+        "留存 D1 / D7 / D30",
+    "growth.retentionNote":
+        "过去 90 天的新玩家；括号内为可计算的人数。",
+    "growth.bySource":
+        "按来源",
+    "growth.byGame":
+        "按首个游戏",
+    "growth.source.link":
+        "来自分享链接",
+    "growth.source.direct":
+        "直接访问",
+    "growth.players":
+        "玩家",
+    "growth.empty":
+        "暂无数据。",
+    "growth.error":
+        "无法加载增长数据。",
+    "reviewPrompt.text":
+        "你已玩了 {game} 3 局。给它几颗星？",
+    "reviewPrompt.guest":
+        "登录后即可评价此游戏，帮助他人找到好游戏。",
+    "reviewPrompt.write":
+        "写评价",
+    "nav.pcConsole":
+        "PC/主机游戏",
+    "pc.title":
+        "PC 与主机游戏",
+    "pc.lead":
+        "记录你在玩或想玩的 PC/主机游戏，购买前比较价格。",
+    "pc.searchPlaceholder":
+        "搜索 PC/主机游戏…",
+    "pc.popular":
+        "当下热门",
+    "gamepage.foldInfo":
+        "详情",
+    "gamepage.foldAbout":
+        "简介",
+    "gamepage.foldRelated":
+        "相关游戏",
+    "roadmap.item.4.0.0.title":
+        "第一阶段 · 即玩、进步、约朋友",
+    "roadmap.item.4.0.0.description":
+        "面向所有玩家的 Game9K：打开即玩，看见自己的进步，一条链接约朋友。",
+    "roadmap.item.4.0.0.features.1":
+        "1500+ 款即玩游戏，按质量分 Q 精选",
+    "roadmap.item.4.0.0.features.2":
+        "成绩卡、纪录和链接好友挑战",
+    "roadmap.item.4.0.0.features.3":
+        "每日挑战和带休息日的连续天数",
+    "roadmap.item.4.0.0.features.4":
+        "等级、XP、徽章和六项技能档案",
+    "roadmap.item.4.0.0.features.5":
+        "好友群组：共同连续天数和排行榜",
+    "roadmap.item.4.0.0.features.6":
+        "每周和年度总结，附可分享卡片",
+    "roadmap.item.4.0.0.features.7":
+        "Zalo 登录；登录后保留游客进度",
+    "roadmap.item.4.0.0.features.8":
+        "2026 圣诞活动",
+    "roadmap.item.4.0.0.improvements.1":
+        "优先 Zalo 分享；每周衡量 K 系数",
+    "roadmap.item.4.0.0.improvements.2":
+        "18 岁以下玩家的全设备时长限制",
+    "roadmap.item.4.0.0.improvements.3":
+        "手机端更简洁：底部弹层、折叠面板、渐进加载",
+    "roadmap.item.4.0.0.fixes.1":
+        "移除所有棋牌和博彩类游戏",
+    "roadmap.item.5.0.0.title":
+        "第二阶段 · 向游戏工作室开放",
+    "roadmap.item.5.0.0.description":
+        "越南工作室提交游戏、查看数据并获得收入；为想支持的玩家推出 Plus 方案。",
+    "roadmap.item.5.0.0.features.1":
+        "工作室门户：提交游戏，Game9K 流量收入工作室得 65%",
+    "roadmap.item.5.0.0.features.2":
+        "工作室数据面板和上架前的软测试",
+    "roadmap.item.5.0.0.features.3":
+        "Launchpad：按里程碑拨款支持工作室",
+    "roadmap.item.5.0.0.features.4":
+        "Game9K Plus：去广告并保留完整历史",
+    "roadmap.item.5.0.0.features.5":
+        "每日挑战推送提醒（可选开启）",
+    "roadmap.item.5.0.0.improvements.1":
+        "法律审核完成后推出链接组队房间",
+    "roadmap.item.6.0.0.title":
+        "第三阶段 · 企业版 Game9K",
+    "roadmap.item.6.0.0.description":
+        "将精选游戏库接入合作伙伴应用（钱包、银行、运营商）。",
+    "roadmap.item.6.0.0.features.1":
+        "为首批 1–2 个试点合作伙伴提供白标版本",
+    "roadmap.item.6.0.0.features.2":
+        "公开的企业版 Game9K 页面",
+    "about.reasonsTitle":
+        "在 Game9K 上玩的 10 个理由",
+    "about.reason1Title":
+        "以越南语为本",
+    "about.reason1Text":
+        "界面、搜索和帮助均有越南语，另有 11 种语言。",
+    "about.reason2Title":
+        "加载快的游戏优先",
+    "about.reason2Text":
+        "加载时间被计入质量分；慢的游戏会自动下沉。",
+    "about.reason3Title":
+        "手机优先设计",
+    "about.reason3Text":
+        "无需安装；页面渐进加载，按钮大，表单从底部弹出。",
+    "about.reason4Title":
+        "精选货架，分数公开",
+    "about.reason4Text":
+        "每款游戏都有 Q 分；点开即可看到它为何上架。",
+    "about.reason5Title":
+        "看见自己的进步",
+    "about.reason5Text":
+        "等级、纪录、六项技能、连续天数和年度总结，汇总自你玩过的每款游戏。",
+    "about.reason6Title":
+        "通过 Zalo 约朋友",
+    "about.reason6Text":
+        "发送成绩卡或挑战链接；好友群组共享连续天数和排行榜。",
+    "about.reason7Title":
+        "每天一个挑战",
+    "about.reason7Text":
+        "每日挑战、带休息日的连续天数，以及圣诞等季节活动。",
+    "about.reason8Title":
+        "遵守越南法律",
+    "about.reason8Text":
+        "18 岁以下限制游戏时长；无棋牌、无博彩。",
+    "about.reason9Title":
+        "先玩，账号以后再说",
+    "about.reason9Text":
+        "进度保存在你的设备上；想在所有设备同步时再用 Zalo 登录。",
+    "about.reason10Title":
+        "透明，不用现金诱导",
+    "about.reason10Text":
+        "精选公式公开；邀请不发现金，用户数不注水。",
+    "adm.tabCuration":
+        "游戏审核",
+    "cur.shelf.FEATURED":
+        "精选",
+    "cur.shelf.SHELF":
+        "已上架",
+    "cur.shelf.TRIAL":
+        "试运行",
+    "cur.shelf.HIDDEN":
+        "已隐藏",
+    "cur.shelf.REMOVED":
+        "已移除",
+    "cur.all":
+        "全部",
+    "cur.search":
+        "按游戏名搜索…",
+    "cur.snapshot":
+        "Q 计算于 {date}",
+    "cur.loadError":
+        "无法加载列表。",
+    "cur.empty":
+        "没有匹配的游戏。",
+    "cur.page":
+        "第 {page}/{pages} 页",
+    "cur.prev":
+        "上一页",
+    "cur.next":
+        "下一页",
+    "cur.sessions":
+        "{n} 次加载 / 28 天",
+    "cur.colShelf":
+        "货架",
+    "cur.colAge":
+        "年龄",
+    "cur.ageAll":
+        "所有年龄",
+    "cur.colSkill1":
+        "主要技能",
+    "cur.colSkill2":
+        "次要技能",
+    "cur.noSkill":
+        "无",
+    "cur.colPanel":
+        "评审分 P (0–100)",
+    "cur.reason":
+        "原因（供管理团队记录）",
+    "cur.save":
+        "保存",
+    "cur.saved":
+        "已保存",
+    "cur.error":
+        "保存失败",
+    "cur.reasonRequired":
+        "隐藏或移除游戏需要填写原因",
+    "adm.tabStudio":
+        "工作室",
+    "studio.title":
+        "工作室门户",
+    "studio.lead":
+        "把你工作室的 HTML5 游戏带到 Game9K。每款游戏在玩家看到前都由 Game9K 团队检查。",
+    "studio.signIn":
+        "登录后即可开设工作室或提交游戏。",
+    "studio.ageOnly":
+        "工作室门户仅限 18 岁及以上用户。请先填写出生年份。",
+    "studio.setBirthYear":
+        "填写出生年份",
+    "studio.termsPending":
+        "工作室条款正在等待律师审核。在此之前，门户仅凭邀请码开放，Game9K 暂不分成。",
+    "studio.roleOwner":
+        "所有者",
+    "studio.roleMember":
+        "成员",
+    "studio.suspended":
+        "已暂停",
+    "studio.submitGame":
+        "提交游戏",
+    "studio.noGames":
+        "该工作室尚未提交游戏。",
+    "studio.waiting":
+        "已等待 {n} 个工作日（承诺最多 {max} 天）",
+    "studio.note":
+        "Game9K 的说明",
+    "studio.resubmit":
+        "修改后重新提交",
+    "studio.resubmitOnce":
+        "重新提交（剩 1 次）",
+    "studio.openTitle":
+        "开设工作室",
+    "studio.openAnother":
+        "再开设一个工作室",
+    "studio.openLead":
+        "输入 Game9K 发给你的 8 位邀请码。每个码只能用一次，30 天后失效。每人最多加入 3 个工作室。",
+    "studio.code":
+        "邀请码",
+    "studio.name":
+        "工作室名称",
+    "studio.email":
+        "联系邮箱",
+    "studio.open":
+        "开设工作室",
+    "studio.opened":
+        "工作室已开设。现在可以提交游戏了。",
+    "studio.submitTitle":
+        "提交游戏",
+    "studio.resubmitTitle":
+        "重新提交游戏",
+    "studio.lastChance":
+        "这是被拒后唯一一次重新提交的机会。请修正说明中的所有问题。",
+    "studio.f.title":
+        "游戏名称",
+    "studio.f.url":
+        "游戏链接",
+    "studio.f.urlHint":
+        "以 https:// 开头，且必须能在嵌入框中打开（不拦截 iframe）。",
+    "studio.f.category":
+        "分类",
+    "studio.f.age":
+        "年龄分级",
+    "studio.f.skill":
+        "主要技能",
+    "studio.f.orientation":
+        "屏幕方向",
+    "studio.f.desc":
+        "简短描述（越南语，20–500 字）",
+    "studio.f.sdk":
+        "游戏通过 Game9K SDK 上报分数",
+    "studio.orient.PORTRAIT":
+        "竖屏",
+    "studio.orient.LANDSCAPE":
+        "横屏",
+    "studio.orient.BOTH":
+        "均可",
+    "studio.status.SUBMITTED":
+        "已提交",
+    "studio.status.IN_QA":
+        "审核中",
+    "studio.status.APPROVED":
+        "已通过",
+    "studio.status.CHANGES":
+        "需要修改",
+    "studio.status.REJECTED":
+        "已拒绝",
+    "studio.gatesTitle":
+        "工作室的 4 项承诺",
+    "studio.gatesNote":
+        "Game9K 团队审核时会逐项核查这 4 点。虚假声明将导致游戏被拒。",
+    "studio.gate.legal":
+        "法律与内容",
+    "studio.gate.legalText":
+        "无赌博、无纸牌游戏、无可兑换现金的奖励。",
+    "studio.gate.safety":
+        "安全",
+    "studio.gate.safetyText":
+        "不与陌生人开放聊天；玩家同意前不使用追踪 SDK。",
+    "studio.gate.fair":
+        "公平",
+    "studio.gate.fairText":
+        "首次游玩前无广告，关卡中途不插广告；无付费开箱。",
+    "studio.gate.tech":
+        "技术",
+    "studio.gate.techText":
+        "在中端 Android 手机 4G 网络下 5 秒内加载完成；可在手机上游玩。",
+    "studio.send":
+        "提交审核",
+    "studio.sendAgain":
+        "重新提交审核",
+    "studio.err.code":
+        "邀请码错误、已使用或已过期。",
+    "studio.err.limit":
+        "你已加入 3 个工作室，已达上限。",
+    "studio.err.locked":
+        "此提交已无法再次提交。",
+    "studio.err.missing":
+        "未找到工作室或提交记录。请从工作室门户重新进入。",
+    "studio.err.gates":
+        "提交前请勾选全部 4 项承诺。",
+    "studio.err.input":
+        "部分字段无效。请检查长度、https:// 链接和分类。",
+    "studio.err.generic":
+        "出了点问题，请重试。",
+    "stq.invitesTitle":
+        "工作室邀请码",
+    "stq.notePlaceholder":
+        "备注（预计的工作室名称）",
+    "stq.makeInvite":
+        "生成邀请码",
+    "stq.codeOnce":
+        "此码只显示一次，请立即发给工作室：",
+    "stq.expires":
+        "到期",
+    "stq.expired":
+        "已过期",
+    "stq.used":
+        "已使用",
+    "stq.queueTitle":
+        "工作室提交的游戏",
+    "stq.waitingDays":
+        "已等待 {n} 个工作日",
+    "stq.resubmits":
+        "重新提交 {n} 次",
+    "stq.lastNote":
+        "上次说明",
+    "stq.notePlaceholderReview":
+        "给工作室的说明（要求修改或拒绝时必填）",
+    "stq.noteRequired":
+        "要求修改或拒绝时需填写给工作室的说明。",
+    "stq.action.take":
+        "开始审核",
+    "stq.action.changes":
+        "要求修改",
+    "stq.action.reject":
+        "拒绝",
+    "stq.action.approve":
+        "通过",
+    "footer.forStudios":
+        "游戏工作室专区",
+    "studio.f.image":
+        "封面图片链接",
+    "studio.f.imageHint":
+        "方形图片，https://，至少 512×512。显示在游戏卡片上。",
+    "studio.viewStats":
+        "查看数据",
+    "studio.openGame":
+        "打开游戏",
+    "stq.inArcade":
+        "已上架，打开游戏",
+    "cur.studioGame":
+        "工作室游戏",
+    "cur.trialEnds":
+        "试运行至 {date}",
+    "sg.trialTitle":
+        "14 天软测试",
+    "sg.trialDay":
+        "第 {day}/{total} 天，{end} 结束。游戏与其他试运行游戏一起放在“新上架”栏。",
+    "sg.trialEnded":
+        "试运行已于 {end} 结束。Game9K 团队将决定游戏的上架位置。",
+    "sg.advice.running":
+        "试运行中",
+    "sg.advice.shelf":
+        "建议：上架",
+    "sg.advice.extend":
+        "建议：再试运行 30 天",
+    "sg.advice.return":
+        "建议：退回并附报告",
+    "sg.advice.no_data":
+        "数据不足，暂无法计算 Q",
+    "sg.adviceRule":
+        "规则：Q ≥ 65 上架，50–64 再试 30 天，低于 50 退回并附报告。最终由 Game9K 团队决定。",
+    "sg.numbersTitle":
+        "{from} 至 {to} 的数据",
+    "sg.m.loads":
+        "加载次数",
+    "sg.m.fastPct":
+        "5 秒内加载",
+    "sg.m.players":
+        "玩家数",
+    "sg.m.rounds":
+        "局数",
+    "sg.m.minutesPerPlayer":
+        "人均游玩分钟",
+    "sg.m.d1Pct":
+        "次日回访 (D1)",
+    "sg.m.shares":
+        "分享次数",
+    "sg.median":
+        "同类中位数",
+    "sg.above":
+        "高于",
+    "sg.below":
+        "低于",
+    "sg.privacy":
+        "仅当同类中至少有 3 款其他游戏有数据时才显示中位数。本页从不显示其他游戏的具体数据。",
+    "stq.gatesTitle":
+        "核查 4 项承诺",
+    "stq.verdict.pass":
+        "通过",
+    "stq.verdict.fail":
+        "未通过",
+    "stq.gatesRequired":
+        "只有 4 项承诺全部标记为“通过”才能批准。",
+    "studio.failedGates":
+        "未达标的承诺",
+    "push.label":
+        "每天 19:00 在此设备上提醒我",
+    "push.help":
+        "若当天尚未完成挑战，每天提醒一次。随时可以关闭。",
+    "push.denied":
+        "浏览器已阻止 Game9K 通知。请在浏览器设置中允许后再开启。",
+    "push.error":
+        "暂时无法开启通知，请稍后重试。",
+    "push.dailyTitle":
+        "今日挑战等你来",
+    "push.dailyBody":
+        "{game} · 完成即可保持连续天数。",
+    "push.dailyBodyNoGame":
+        "完成即可保持连续天数。",
+    "event.tet.title":
+        "2027 春节",
+    "event.tet.subtitle":
+        "14 天欢度春节，从腊月二十三到正月初七（1 月 30 日至 2 月 12 日），每天一款游戏。和好友群组一起玩，赢取 2027 春节徽章。",
+    "event.tet.banner.upcoming":
+        "2027 春节 {n} 天后开始：14 天，14 款节日游戏",
+    "event.tet.banner.live":
+        "2027 春节进行中：第 {day}/{total} 天",
+    "event.tet.badgeProgress":
+        "完成 {target} 天的挑战即可获得 2027 春节徽章",
+    "event.tet.badgeEarned":
+        "你已获得 2027 春节徽章",
+    "badge.tet2027.name":
+        "2027 春节",
+    "badge.tet2027.desc":
+        "在 2027 春节活动中完成 {target} 天的挑战",
+    "play.ownNote":
+        "由 Game9K 制作，会记录分数，可向好友发起挑战。",
+    "studio.f.sdkHelp":
+        "回合开始时调用 G9K.roundStart()，结束时调用 G9K.roundEnd(分数)。下载文件：",
+};
+
+export default zh;

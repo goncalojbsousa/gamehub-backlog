@@ -99,7 +99,7 @@ function useArcadeList(query: string, category: PlayComboCategoryId | 'all', ena
 }
 
 export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
-    const { t, locale } = useLanguage();
+    const { t } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
     const [query, setQuery] = useState('');
     const [expanded, setExpanded] = useState<PlayComboCategoryId | null>(null);
@@ -110,7 +110,7 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
     const filtered = isSearching || active !== 'all';
     const results = useArcadeList(query, active, filtered);
     const expandedList = useArcadeList('', expanded ?? 'all', !filtered && expanded !== null);
-    const label = (id: PlayComboCategoryId) => categoryLabel(id, t, locale);
+    const label = (id: PlayComboCategoryId) => categoryLabel(id, t);
 
     /** Selecting a category keeps whatever is already in the search box. */
     const selectCategory = (id: PlayComboCategoryId | 'all') => {
@@ -119,7 +119,7 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
     };
 
     return (
-        <main className="min-h-screen bg-background pt-36 sm:pt-32 lg:pt-24 transition-colors duration-200">
+        <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
 
             <div className="container mx-auto px-4 lg:px-8 py-8">

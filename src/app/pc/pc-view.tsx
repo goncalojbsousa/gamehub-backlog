@@ -1,19 +1,11 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import GameSection from '@/src/components/game-section';
-import IgdbUnavailable from '@/src/components/home/igdb-unavailable';
 import { useLanguage } from '@/src/context/languageContext';
 
-interface PcViewProps {
-    popular: Game[];
-    recent: Game[];
-    upcoming: Game[];
-    failed: boolean;
-}
-
-export function PcView({ popular, recent, upcoming, failed }: PcViewProps) {
+/** Title and search box; the shelves come from the server as children. */
+export function PcView({ children }: { children: ReactNode }) {
     const { t } = useLanguage();
     const router = useRouter();
     const [term, setTerm] = useState('');
@@ -23,12 +15,6 @@ export function PcView({ popular, recent, upcoming, failed }: PcViewProps) {
         const q = term.trim();
         if (q) router.push(`/search?term=${encodeURIComponent(q)}`);
     };
-
-    const shelves = [
-        { key: 'pc.popular', games: popular },
-        { key: 'home.recentlyReleased', games: recent },
-        { key: 'home.awaited', games: upcoming },
-    ] as const;
 
     return (
         <div className="container mx-auto px-4 lg:px-8">
@@ -53,22 +39,7 @@ export function PcView({ popular, recent, upcoming, failed }: PcViewProps) {
                 </form>
             </header>
 
-            {failed && (
-                <div role="status" className="mb-8 rounded-xl border border-border_detail bg-color_sec px-4 py-3 text-sm text-color_text">
-                    <IgdbUnavailable />
-                </div>
-            )}
-
-            {!failed && shelves.map(({ key, games }) => (
-                <div key={key} className="mb-10 sm:mb-16">
-                    <GameSection
-                        titleKey={key}
-                        games={games}
-                        coverImageUrl={games[0]?.screenshots?.[0]?.url ?? ''}
-                        isLoading={games.length === 0}
-                    />
-                </div>
-            ))}
+            {children}
         </div>
     );
 }

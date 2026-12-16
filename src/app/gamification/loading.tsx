@@ -24,7 +24,7 @@ const GamificationLoading: React.FC = () => {
     };
 
     return (
-        <main className="min-h-screen bg-background pt-24 transition-colors duration-200" style={mainStyle}>
+        <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200" style={mainStyle}>
             <Navbar />
             <div className="container mx-auto max-w-5xl px-4 py-8">
                 {/* Page title + subtitle */}

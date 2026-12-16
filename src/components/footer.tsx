@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react';
 import Link from "next/link";
 import { IGDBIcon } from "@/src/components/svg/igdb";
 import { useLanguage } from "@/src/context/languageContext";
@@ -15,7 +16,9 @@ export const Footer = () => {
     const { t } = useLanguage();
     // Read from the clock rather than typed: a copyright line is the one place a
     // stale year is guaranteed to be noticed.
-    const year = new Date().getFullYear();
+    // The page may have been built last year: the browser's clock has the last word.
+    const [year, setYear] = useState(() => new Date().getFullYear());
+    useEffect(() => setYear(new Date().getFullYear()), []);
 
     return (
         <footer className="relative bg-gradient-to-b from-color_sec to-color_main border-t border-border_detail">

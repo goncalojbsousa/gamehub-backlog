@@ -1,4 +1,4 @@
-import { translationExists } from '@/src/constants/translations';
+import { isTranslationKey } from '@/src/constants/i18n/vi';
 import type { LocaleCode } from '@/src/constants/locales';
 import type { TranslationKey } from '@/src/constants/translations';
 
@@ -125,16 +125,12 @@ export function isKnownEmbedHost(url: string): boolean {
 
 export function categoryLabel(
     id: PlayComboCategoryId,
-    t: (key: TranslationKey) => string,
-    locale?: LocaleCode
+    t: (key: TranslationKey) => string
 ): string {
-    const key = `${PLAYCOMBO_TRANSLATION_PREFIX}.category.${id}` as TranslationKey;
-    // `t` returns the key itself when a locale has not defined it, and a raw key
-    // must never reach the screen - fall back to the English label instead.
-    const translated = locale && !translationExists(locale, key) ? key : t(key);
-    return translated === key
-        ? PLAYCOMBO_CATEGORIES.find((category) => category.id === id)?.label ?? id
-        : translated;
+    const key = `${PLAYCOMBO_TRANSLATION_PREFIX}.category.${id}`;
+    // A raw key must never reach the screen: a category without a translation
+    // shows its English label.
+    return isTranslationKey(key) ? t(key) : (PLAYCOMBO_CATEGORIES.find((category) => category.id === id)?.label ?? id);
 }
 
 /** Rewrites the source thumbnails to a width that matches the card slot. */

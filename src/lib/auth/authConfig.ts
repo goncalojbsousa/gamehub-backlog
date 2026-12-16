@@ -29,6 +29,7 @@ if (process.env.NODE_ENV !== 'production') {
 declare module "next-auth" {
     interface User {
         username?: string; // Custom username field for profile URLs
+        role?: string; // USER / ADMIN, for what the interface shows
     }
 }
 
@@ -329,10 +330,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
             try {
                 const db = await prisma.user.findUnique({
                     where: { id: token.id as string },
-                    select: { id: true, name: true, email: true, image: true, username: true },
+                    select: { id: true, name: true, email: true, image: true, username: true, role: true },
                 });
                 if (db) {
                     (session.user as any).id = db.id;
+                    // For the interface only (admin menu); every admin route checks the database itself.
+                    (session.user as any).role = db.role;
                     (session.user as any).username = db.username ?? undefined;
                     (session.user as any).name = db.name ?? null;
                     (session.user as any).email = db.email ?? null;

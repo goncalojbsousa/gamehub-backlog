@@ -48,7 +48,7 @@ export function HomeShelves({
   data: HomeShelvesData;
   daily?: ReactNode;
 }) {
-  const { t, locale } = useLanguage();
+  const { t } = useLanguage();
   const player = useOptionalPlayer();
   const identity = player?.identity ?? null;
   const [recent, setRecent] = useState<string[]>([]);
@@ -186,7 +186,7 @@ export function HomeShelves({
                   href={`/games?category=${c.id}`}
                   className="inline-flex items-center rounded-full border border-border_detail px-3 py-1.5 text-sm text-color_text hover:bg-color_hover"
                 >
-                  {categoryLabel(c.id, t, locale)}
+                  {categoryLabel(c.id, t)}
                 </Link>
               </li>
             ))}

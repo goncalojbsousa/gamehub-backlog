@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Add UI strings to every locale of src/constants/translations.ts at once.
+ * Add UI strings to every locale in src/constants/i18n/ at once.
  *
  *   node tools/i18n/add-keys.mjs tools/i18n/batches/<name>.json
  *
@@ -17,7 +17,7 @@ import path from 'node:path';
 
 const LOCALES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const file = path.join(root, 'src/constants/translations.ts');
+const fileOf = (code) => path.join(root, `src/constants/i18n/${code}.ts`);
 
 const args = process.argv.slice(2);
 const replace = args.includes('--replace');
@@ -34,11 +34,10 @@ for (const [key, values] of Object.entries(batch)) {
     }
 }
 
-const lines = readFileSync(file, 'utf8').split('\n');
 let added = 0;
-// Walk locales from the last to the first so earlier line numbers stay valid.
-for (let li = LOCALES.length - 1; li >= 0; li -= 1) {
+for (let li = 0; li < LOCALES.length; li += 1) {
     const code = LOCALES[li];
+    const lines = readFileSync(fileOf(code), 'utf8').split('\n');
     const start = lines.findIndex((l) => l === `const ${code} = {` || l === `const ${code}: Catalogue = {`);
     if (start < 0) throw new Error(`locale ${code} not found`);
     let end = start + 1;
@@ -58,6 +57,6 @@ for (let li = LOCALES.length - 1; li >= 0; li -= 1) {
         added += 1;
     }
     lines.splice(end, 0, ...insert);
+    writeFileSync(fileOf(code), lines.join('\n'));
 }
-writeFileSync(file, lines.join('\n'));
 console.log(`${replace ? 'replaced/added' : 'added'} ${added} strings`);

@@ -3,6 +3,7 @@
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { getIgdbAccessToken } from './tokenManager';
+import { optional } from '@/src/lib/within';
 import { fetchAllDeals } from '@/src/services/cheapsharkServices/getAllDeals';
 
 interface Website {
@@ -105,7 +106,7 @@ export const fetchGamesBySearchFilter = async (
                 where ${whereClause};
                 limit 20;
             `,
-
+            signal: AbortSignal.timeout(8000),
         });
 
         if (!response.ok) {
@@ -133,7 +134,7 @@ export const fetchGamesBySearchFilter = async (
         let prices: Record<string, string> = {};
         if (steamIds.length > 0) {
             try {
-                const allDeals = await fetchAllDeals(steamIds);
+                const allDeals = await optional(2500, fetchAllDeals(steamIds), []); // prices are an extra
                 console.log(`[DEBUG] Found ${allDeals.length} deals for ${steamIds.length} Steam IDs`);
                 prices = allDeals.reduce((acc: Record<string, string>, deal: Deal) => {
                     const steamAppID = deal.steamAppID.toLowerCase();
