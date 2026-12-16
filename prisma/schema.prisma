@@ -721,10 +721,14 @@ model FriendGroup {
   posZ          Int?      @db.SmallInt
   posChangedAt  DateTime? @db.Timestamptz
   onMap         Boolean   @default(false) // friend groups only
+  planetGreeting String? @db.VarChar(120) // S1 · N11: the line visitors read
 
   owner   Player              @relation(fields: [ownerPlayerId], references: [id], onDelete: Cascade)
   members FriendGroupMember[]
   invites FriendGroupInvite[]
+  planetWeeks    GroupPlanetWeek[]
+  planetLevelUps GroupPlanetLevelUp[]
+  planetLog      GroupPlanetLog[]
 
   @@index([ownerPlayerId], name: "idx_friend_group_owner")
 }
@@ -732,7 +736,7 @@ model FriendGroup {
 model FriendGroupMember {
   groupId     String   @db.Uuid
   playerId    String   @db.Uuid
-  role        String   @default("MEMBER") @db.VarChar(6) // OWNER | MEMBER
+  role        String   @default("MEMBER") @db.VarChar(6) // OWNER | DEPUTY (S1, at most 2) | MEMBER
   nickname    String   @db.VarChar(24)
   sharePaused Boolean  @default(false)
   joinedAt    DateTime @default(now()) @db.Timestamptz
@@ -1072,6 +1076,52 @@ model RoundSupport {
 }
 
 // ── S1 Hành tinh nhóm: thêm model của S1 ngay dưới dòng này ──
+
+// One row per group and week (Monday, Vietnam time): goal fixed at the start, XP given (60/day/member cap).
+model GroupPlanetWeek {
+  groupId       String    @db.Uuid
+  weekStart     DateTime  @db.Date
+  goal          Int
+  activePlayers Int       @default(0) @db.SmallInt
+  xp            Int       @default(0)
+  reachedAt     DateTime? @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, weekStart])
+}
+
+// The credit line of each level a planet reached (one per week).
+model GroupPlanetLevelUp {
+  groupId      String   @db.Uuid
+  level        Int      @db.SmallInt
+  weekStart    DateTime @db.Date
+  xp           Int
+  contributors Int      @db.SmallInt
+  days         Int      @db.SmallInt
+  reachedAt    DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, level])
+  @@unique([groupId, weekStart], map: "GroupPlanetLevelUp_week_key")
+}
+
+// Who changed what on the planet; the whole group reads it. Nickname at the time, never a real name.
+model GroupPlanetLog {
+  id        BigInt   @id @default(autoincrement())
+  groupId   String   @db.Uuid
+  playerId  String?  @db.Uuid
+  nickname  String   @default("") @db.VarChar(24)
+  action    String   @db.VarChar(16)
+  detail    String   @default("") @db.VarChar(160)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId, createdAt(sort: Desc)], map: "idx_group_planet_log_group")
+}
 
 // ── S2 Vũ trụ 9K: thêm model của S2 ngay dưới dòng này ──
 
