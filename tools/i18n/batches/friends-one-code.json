@@ -1,0 +1,16 @@
+{
+  "friends.inviteRule": [
+    "Mỗi nhóm chỉ có một mã mời, dùng được 24 giờ và tối đa 49 lượt. Cả nhóm dùng chung mã này; thu hồi thì mới tạo được mã khác.",
+    "Each group has one invite code, good for 24 hours and up to 49 uses. Everyone in the group shares it; revoke it to make a new one.",
+    "每个群组只有一个邀请码，有效 24 小时，最多使用 49 次。全组共用此码；撤销后才能生成新码。",
+    "Cada grupo tiene un solo código, válido 24 horas y hasta 49 usos. Todo el grupo lo comparte; revócalo para crear otro.",
+    "हर समूह का एक ही आमंत्रण कोड होता है, 24 घंटे और अधिकतम 49 बार के लिए। पूरा समूह यही कोड साझा करता है; नया कोड बनाने के लिए इसे रद्द करें।",
+    "لكل مجموعة رمز دعوة واحد، صالح 24 ساعة وحتى 49 استخدامًا. تتشاركه المجموعة كلها؛ ألغِه لإنشاء رمز جديد.",
+    "Chaque groupe a un seul code d'invitation, valable 24 h et 49 utilisations max. Tout le groupe le partage ; révoquez-le pour en créer un autre.",
+    "Cada grupo tem um só código de convite, válido por 24 horas e até 49 usos. O grupo todo o partilha; revogue-o para criar outro.",
+    "У каждой группы один код приглашения: 24 часа и до 49 раз. Он общий для всей группы; чтобы создать новый, отзовите текущий.",
+    "招待コードはグループに1つだけ。24時間・最大49回有効で、全員で共有します。新しいコードは取り消してから作れます。",
+    "그룹마다 초대 코드는 하나뿐이며 24시간, 최대 49회 사용할 수 있어요. 그룹 모두가 함께 쓰고, 취소해야 새 코드를 만들 수 있어요.",
+    "Ogni gruppo ha un solo codice d'invito, valido 24 ore e fino a 49 usi. Tutto il gruppo lo condivide; revocalo per crearne un altro."
+  ]
+}

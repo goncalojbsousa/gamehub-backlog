@@ -2066,7 +2066,7 @@ const vi = {
     "friends.inviteTitle":
         "Mời thêm người",
     "friends.inviteRule":
-        "Mã dùng được 24 giờ, tối đa 49 lượt. Bạn có thể thu hồi bất cứ lúc nào.",
+        "Mỗi nhóm chỉ có một mã mời, dùng được 24 giờ và tối đa 49 lượt. Cả nhóm dùng chung mã này; thu hồi thì mới tạo được mã khác.",
     "friends.qrLabel":
         "Quét để vào nhóm",
     "friends.expires":

@@ -2064,7 +2064,7 @@ const ja: Catalogue = {
     "friends.inviteTitle":
         "招待する",
     "friends.inviteRule":
-        "コードは24時間・最大49回有効。いつでも取り消せます。",
+        "招待コードはグループに1つだけ。24時間・最大49回有効で、全員で共有します。新しいコードは取り消してから作れます。",
     "friends.qrLabel":
         "スキャンして参加",
     "friends.expires":

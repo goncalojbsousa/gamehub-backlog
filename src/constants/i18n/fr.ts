@@ -2064,7 +2064,7 @@ const fr: Catalogue = {
     "friends.inviteTitle":
         "Inviter",
     "friends.inviteRule":
-        "Un code vaut 24 h et 49 utilisations max. Révocable à tout moment.",
+        "Chaque groupe a un seul code d'invitation, valable 24 h et 49 utilisations max. Tout le groupe le partage ; révoquez-le pour en créer un autre.",
     "friends.qrLabel":
         "Scanne pour rejoindre",
     "friends.expires":

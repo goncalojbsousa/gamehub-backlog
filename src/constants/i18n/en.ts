@@ -2064,7 +2064,7 @@ const en: Catalogue = {
     "friends.inviteTitle":
         "Invite people",
     "friends.inviteRule":
-        "A code works for 24 hours and up to 49 uses. You can revoke it any time.",
+        "Each group has one invite code, good for 24 hours and up to 49 uses. Everyone in the group shares it; revoke it to make a new one.",
     "friends.qrLabel":
         "Scan to join",
     "friends.expires":
