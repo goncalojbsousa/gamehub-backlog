@@ -19,10 +19,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const next = path.join(root, '.next');
 
-/** kB gzip. Measured 2026-12-16: / 206, /play/[id] 252, /search 206. */
+/** kB gzip. Measured 2026-12-16: / 206, /play/[id] 212, /search 206. */
 const BUDGETS = {
     '/page': 230,
-    '/play/[id]/page': 275,
+    '/play/[id]/page': 235,
     '/search/page': 230,
     '/events/page': 240,
     '/daily/page': 250,

@@ -3,11 +3,11 @@
 import { playPath } from '@/src/data/own-games';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { BsShare } from 'react-icons/bs';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
-import { GameReviews } from '@/src/components/game-reviews';
 import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
@@ -22,12 +22,20 @@ import { ResultCard } from '@/src/components/play/result-card';
 import { useTimeGuard } from '@/src/components/play/use-time-guard';
 import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
 import { usePlaySession } from '@/src/components/play/use-play-session';
-import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet';
+import type { ShareTarget } from '@/src/components/share/share-sheet';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
 import { PinButton } from '@/src/components/play/pin-button';
 import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
 import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
+
+// Below the game, or opened on demand: loaded after the page is up, so the
+// reviews (date-fns, DOMPurify) and the share sheet never delay the game.
+const GameReviews = dynamic(() => import('@/src/components/game-reviews').then((m) => m.GameReviews), {
+    ssr: false,
+    loading: () => <div id="reviews-section" className="min-h-40" aria-hidden />,
+});
+const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
 
 /** A3: after this long without `load`, offer lighter games. */
 const SLOW_HINT_MS = 5000;
