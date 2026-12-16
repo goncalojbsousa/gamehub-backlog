@@ -96,3 +96,12 @@ Cần sửa file của luồng khác thì **không sửa**, ghi vào mục "Vi�
 
 - Trên Vercel: đặt `GROQ_API_KEY`, `CRON_SECRET`, khoá VAPID, `AUTH_ZALO_*`.
 - Xem lại các "Đề xuất (đặc tả)" trong thiết kế v5; đổi chỗ nào thì báo, PM chuyển cho luồng tương ứng.
+
+## 9. Đợt 2 (giao 16/12/2026, sau khi gộp S1, S2, S3, S4, S6)
+
+Đợt 1 đã gộp đủ vào nhánh PM; 6 migration chờ áp Supabase: `20261219090000_group_planet`, `20261220090000_s1_planet_progress`, `20261221090000_universe_hearts`, `20261222090000_story`, `20261223090000_expert_verification`, `20261224090000_own_game_snow_plow`.
+
+| Luồng | Việc | Được sửa | Tiền tố migration | Nhánh |
+|---|---|---|---|---|
+| S5 Trang chủ N1 | Dải "Nhóm của bạn" (≤ 80px, chỉ khi đã đăng nhập và có nhóm), hàng "Mới ra mắt · Tiến sĩ xác nhận" sau hàng sự kiện, dấu `ExpertMark` trên thẻ game | `src/app/page.tsx`, `src/app/home.tsx`, `src/components/home/**`, `src/components/game-card.tsx`, `src/lib/shelves/**`, `docs/nghiep-vu/19-*.md` | `202612250…` | `claude/g9k-s5-trang-chu` |
+| S7 Nối còn lại | Studio xem đề bài, quyết định thử nghiệm mềm, ghi chú "Cần sửa"; tab admin xem báo cáo hành tinh; huy hiệu nhóm và huy hiệu Tết trên hồ sơ/thành tích; câu số game đã xác nhận trên /parents | `src/app/studio/**`, `src/lib/studio/**`, `src/app/admin/planets/**`, `src/app/api/admin/planets/**`, `src/components/admin/admin-dashboard.tsx` (1 mục tab), `src/app/gamification/**`, `src/app/user/**`, trang /parents, `docs/nghiep-vu/20-*.md` | `202612260…` | `claude/g9k-s7-noi-con-lai` |
