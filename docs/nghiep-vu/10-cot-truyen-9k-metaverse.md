@@ -1,6 +1,8 @@
 # Cốt truyện Game9K: Đa vũ trụ 9K
 
 > Bản đề xuất, 16/12/2026. Chưa code. Phần nào cần đổi database sẽ làm thành một migration riêng, theo đúng CLAUDE.md.
+>
+> Cập nhật cùng ngày: tài liệu 11 bổ sung số liệu về nhu cầu game thủ, "Bản sắc hành tinh" do người chơi tự tạo, và cấu trúc truyện ba tầng luôn mở. Chỗ nào hai tài liệu khác nhau thì theo tài liệu 11.
 
 ## 1. Một câu
 
