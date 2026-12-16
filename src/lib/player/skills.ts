@@ -4,6 +4,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
+import { playComboGames } from '@/src/data/playcombo-games';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { playerIds } from '@/src/lib/player/time';
 import type { Writer } from '@/src/lib/player/server';
@@ -51,6 +52,7 @@ async function suggestFor(skill: Skill, ids: string[], week: string): Promise<Sk
           ) q ON true
          WHERE (c."primarySkill" = ${skill} OR c."secondarySkill" = ${skill})
            AND c."shelf" IN ('FEATURED', 'SHELF')
+           AND (c."shelf" = 'FEATURED' OR c."gameSlug" LIKE 'st-%' OR c."gameSlug" = ANY(${playComboGames.map((g) => g.id)}))
            AND NOT EXISTS (
                SELECT 1 FROM "PlayerGameStat" g
                 WHERE g."gameSlug" = c."gameSlug" AND g."playerId" = ANY(${ids}::uuid[])
