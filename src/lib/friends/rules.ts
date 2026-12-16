@@ -1,7 +1,7 @@
 /**
  * C3 · Friend groups: pure rules shared by the server and the page.
  */
-import { createHash, randomInt } from 'node:crypto';
+import { createHash, createHmac, randomInt } from 'node:crypto';
 
 export const GROUP_KINDS = ['FRIENDS', 'FAMILY'] as const;
 export type GroupKind = (typeof GROUP_KINDS)[number];
@@ -28,6 +28,18 @@ export const INVITE_CODE_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
 export function newInviteCode(): string {
     let out = '';
     for (let i = 0; i < 8; i++) out += ALPHABET[randomInt(ALPHABET.length)];
+    return out;
+}
+
+/**
+ * The code of one invite, worked out again from its id and a server secret, so
+ * every member can see the group's one live code without the code being
+ * stored: the table still holds only its hash.
+ */
+export function deriveInviteCode(inviteId: string, secret: string): string {
+    const bytes = createHmac('sha256', secret).update(`g9k-friend-code:${inviteId}`).digest();
+    let out = '';
+    for (let i = 0; i < 8; i++) out += ALPHABET[bytes.readUInt32BE(i * 4) % ALPHABET.length];
     return out;
 }
 

@@ -7,6 +7,7 @@
  * hands the group over atomically.
  */
 
+import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
 import { gameLookup } from '@/src/lib/catalog/studio';
@@ -18,8 +19,8 @@ import {
     NAME_MAX,
     NICKNAME_MAX,
     cleanText,
+    deriveInviteCode,
     hashInviteCode,
-    newInviteCode,
     vnWeekStart,
     type GroupKind,
 } from './rules';
@@ -90,38 +91,91 @@ export async function createGroup(playerId: string, name: string, nickname: stri
     });
 }
 
-export async function createInvite(groupId: string, playerId: string): Promise<{ id: string; code: string; expiresAt: string }> {
-    const member = await membership(prisma, groupId, playerId);
-    if (!member) throw new FriendsError('friends.not_member', 404);
-    const code = newInviteCode();
-    const invite = await prisma.friendGroupInvite.create({
-        data: {
-            groupId,
-            codeHash: hashInviteCode(code),
-            issuedByPlayerId: playerId,
-            maxUses: INVITE_MAX_USES,
-            expiresAt: new Date(Date.now() + INVITE_TTL_MS),
-        },
-    });
-    return { id: invite.id, code, expiresAt: invite.expiresAt.toISOString() };
+function inviteSecret(): string {
+    const secret = process.env.AUTH_SECRET;
+    if (!secret) throw new Error('AUTH_SECRET is needed to show group invite codes');
+    return secret;
 }
 
-export async function listInvites(groupId: string, playerId: string) {
+export interface GroupInvite {
+    id: string;
+    code: string;
+    uses: number;
+    maxUses: number;
+    expiresAt: string;
+    canRevoke: boolean;
+}
+
+type InviteRow = { id: string; codeHash: string; uses: number; maxUses: number; expiresAt: Date; issuedByPlayerId: string };
+
+/** The row's code, if it can be worked out again (codes made before this rule were random). */
+function readable(row: InviteRow, secret: string): string | null {
+    const code = deriveInviteCode(row.id, secret);
+    return hashInviteCode(code) === row.codeHash ? code : null;
+}
+
+const liveInvite = (groupId: string) => ({ groupId, revokedAt: null, expiresAt: { gt: new Date() } });
+const inviteSelect = { id: true, codeHash: true, uses: true, maxUses: true, expiresAt: true, issuedByPlayerId: true } as const;
+
+function view(row: InviteRow, code: string, playerId: string, role: string): GroupInvite {
+    return {
+        id: row.id,
+        code,
+        uses: row.uses,
+        maxUses: row.maxUses,
+        expiresAt: row.expiresAt.toISOString(),
+        canRevoke: row.issuedByPlayerId === playerId || role === 'OWNER',
+    };
+}
+
+/**
+ * A group has at most one live invite code: the newest one that still has
+ * uses left. Asking for a code returns that one to every member; a new code is
+ * made only when there is none (expired after 24 h, used up, or revoked), and
+ * any other code still open is closed at the same moment. The group row lock
+ * keeps two members who ask at once from making two codes.
+ */
+export async function createInvite(groupId: string, playerId: string): Promise<GroupInvite> {
+    const secret = inviteSecret();
+    return prisma.$transaction(async (tx) => {
+        if (!(await lockGroup(tx, groupId))) throw new FriendsError('friends.not_member', 404);
+        const member = await membership(tx, groupId, playerId);
+        if (!member) throw new FriendsError('friends.not_member', 404);
+        const open = await tx.friendGroupInvite.findMany({ where: liveInvite(groupId), orderBy: { createdAt: 'desc' }, select: inviteSelect });
+        const current = open.find((r) => r.uses < r.maxUses);
+        const code = current ? readable(current, secret) : null;
+        if (current && code) {
+            const others = open.filter((r) => r.id !== current.id).map((r) => r.id);
+            if (others.length) await tx.friendGroupInvite.updateMany({ where: { id: { in: others } }, data: { revokedAt: new Date() } });
+            return view(current, code, playerId, member.role);
+        }
+        if (open.length) await tx.friendGroupInvite.updateMany({ where: { id: { in: open.map((r) => r.id) } }, data: { revokedAt: new Date() } });
+        const id = randomUUID();
+        const fresh = deriveInviteCode(id, secret);
+        const row = await tx.friendGroupInvite.create({
+            data: {
+                id,
+                groupId,
+                codeHash: hashInviteCode(fresh),
+                issuedByPlayerId: playerId,
+                maxUses: INVITE_MAX_USES,
+                expiresAt: new Date(Date.now() + INVITE_TTL_MS),
+            },
+            select: inviteSelect,
+        });
+        return view(row, fresh, playerId, member.role);
+    });
+}
+
+/** The group's live code for the board, or null when there is none to show (the button then makes one). */
+export async function currentInvite(groupId: string, playerId: string): Promise<GroupInvite | null> {
     const member = await membership(prisma, groupId, playerId);
     if (!member) throw new FriendsError('friends.not_member', 404);
-    const rows = await prisma.friendGroupInvite.findMany({
-        where: { groupId, revokedAt: null, expiresAt: { gt: new Date() } },
-        orderBy: { createdAt: 'desc' },
-        select: { id: true, uses: true, maxUses: true, expiresAt: true, issuedByPlayerId: true },
-    });
-    return rows.map((r) => ({
-        id: r.id,
-        uses: r.uses,
-        maxUses: r.maxUses,
-        expiresAt: r.expiresAt.toISOString(),
-        mine: r.issuedByPlayerId === playerId,
-        canRevoke: r.issuedByPlayerId === playerId || member.role === 'OWNER',
-    }));
+    const rows = await prisma.friendGroupInvite.findMany({ where: liveInvite(groupId), orderBy: { createdAt: 'desc' }, take: 1, select: inviteSelect });
+    const row = rows[0];
+    if (!row || row.uses >= row.maxUses) return null;
+    const code = readable(row, inviteSecret());
+    return code ? view(row, code, playerId, member.role) : null;
 }
 
 export async function revokeInvite(inviteId: string, playerId: string): Promise<void> {

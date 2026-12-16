@@ -14,7 +14,7 @@ export function PcListHeader({ titleKey }: { titleKey: TranslationKey }) {
     return (
         <>
             <nav aria-label="breadcrumb" className="mb-3 text-sm text-color_text_sec">
-                <Link href="/pc" className="hover:underline">
+                <Link href="/pc" className="inline-flex min-h-6 items-center hover:underline">
                     {t('pc.title')}
                 </Link>
                 <span aria-hidden="true"> › </span>

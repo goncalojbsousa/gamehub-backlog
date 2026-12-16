@@ -2064,7 +2064,7 @@ const zh: Catalogue = {
     "friends.inviteTitle":
         "邀请他人",
     "friends.inviteRule":
-        "邀请码有效 24 小时，最多使用 49 次，可随时撤销。",
+        "每个群组只有一个邀请码，有效 24 小时，最多使用 49 次。全组共用此码；撤销后才能生成新码。",
     "friends.qrLabel":
         "扫码加入",
     "friends.expires":
@@ -3045,6 +3045,8 @@ const zh: Catalogue = {
         "分享链接二维码",
     "share.qrMaking":
         "正在生成…",
+    "play.exitFullscreen":
+        "退出全屏",
 };
 
 export default zh;

@@ -36,7 +36,11 @@ node tools/screens/shot.cjs <thư-mục-ảnh> /@phone /play@desktop!full '/sear
 - **Chữ:** tiêu đề không xuống dòng xấu, không cắt mất giá trị, không lặp cùng một ý hai lần.
 - **Ghép ảnh** nhiều trang thành một tấm (PIL) để so nhanh.
 
-## 4. Sau khi xem
+## 4. Test điện thoại tự động
+
+- Chạy thêm `npm run test:mobile` khi server đang chạy. Các quy tắc và cách viết test nằm ở skill `game9k-mobile-check`.
+
+## 5. Sau khi xem
 
 - Sửa, build lại, chụp lại đúng trang đó.
 - Chạy `npx tsc --noEmit -p .`, `npx next lint --dir src`, `npm run test:player` rồi mới commit.

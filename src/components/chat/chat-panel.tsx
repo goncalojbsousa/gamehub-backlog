@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePhoneLayout, useScrollLock, useVisibleBox, type VisibleBox } from '@/src/lib/mobile/use-visible-box';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { cardImageUrl, categoryLabel, type PlayComboCategoryId } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
@@ -37,6 +38,14 @@ function load(): Msg[] {
  * reading and picks as /search); a follow-up chip adds to the last question,
  * so "Hai người một máy" then "+ Chỉ có 5 phút" asks for both.
  */
+/** NAV_PX: the site header stays visible above the sheet unless the keyboard needs the room. */
+const NAV_PX = 56;
+function phoneBox(box: VisibleBox | null): React.CSSProperties | undefined {
+    if (!box) return undefined;
+    const gap = box.keyboard ? 0 : NAV_PX;
+    return { top: box.top + gap, height: Math.max(0, box.height - gap), bottom: 'auto' };
+}
+
 export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
     const { t } = useLanguage();
     const reduced = useReducedMotion();
@@ -68,9 +77,19 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
         return () => cancelAnimationFrame(id);
     }, [messages, typing, open, reduced]);
 
+    const phone = usePhoneLayout();
+    const box = useVisibleBox(open && phone);
+    useScrollLock(open && phone);
+
+    // Keep the latest message in sight when the keyboard opens and the panel shrinks.
+    useEffect(() => {
+        if (box?.keyboard) listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+    }, [box?.keyboard, box?.height]);
+
     useEffect(() => {
         if (!open) return;
-        inputRef.current?.focus();
+        // Phones: no keyboard until the player taps the box, so Chíp's suggestions stay in view.
+        if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
         const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
@@ -117,6 +136,8 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
             role="dialog"
             aria-modal="false"
             aria-labelledby="chat-title"
+            data-testid="chat-panel"
+            style={phoneBox(box)}
             className="fixed inset-x-0 bottom-0 top-14 z-50 flex flex-col overflow-hidden rounded-t-2xl border border-border_detail bg-color_main shadow-2xl sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(40rem,calc(100dvh-6rem))] sm:w-[24rem] sm:rounded-2xl"
         >
             {/* Header: Chíp, and what it is for. */}

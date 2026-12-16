@@ -2064,7 +2064,7 @@ const ko: Catalogue = {
     "friends.inviteTitle":
         "초대하기",
     "friends.inviteRule":
-        "코드는 24시간, 최대 49회 사용 가능하며 언제든 취소할 수 있어요.",
+        "그룹마다 초대 코드는 하나뿐이며 24시간, 최대 49회 사용할 수 있어요. 그룹 모두가 함께 쓰고, 취소해야 새 코드를 만들 수 있어요.",
     "friends.qrLabel":
         "스캔해서 참여",
     "friends.expires":
@@ -3045,6 +3045,8 @@ const ko: Catalogue = {
         "공유 링크 QR 코드",
     "share.qrMaking":
         "코드 만드는 중…",
+    "play.exitFullscreen":
+        "전체 화면 종료",
 };
 
 export default ko;

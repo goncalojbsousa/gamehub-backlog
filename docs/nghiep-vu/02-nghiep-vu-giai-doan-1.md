@@ -366,6 +366,7 @@ Nhóm gia đình có thêm ba việc, xem [06-nhom-gia-dinh.md](06-nhom-gia-dinh
 - Cần đăng nhập.
 - Mỗi người tối đa 5 nhóm; mỗi nhóm tối đa 50 người.
 - Mã mời 8 ký tự, chỉ lưu hash, hạn 24 giờ, tối đa 49 lượt dùng, thu hồi được.
+- Mỗi nhóm chỉ có **một** mã còn hiệu lực tại một thời điểm, cả nhóm thấy cùng mã. Mã được tính lại từ id lời mời và AUTH_SECRET (HMAC), nên không cần lưu mã gốc. Chỉ khi mã hết hạn, hết lượt hoặc bị thu hồi mới tạo được mã mới; các mã cũ còn mở bị đóng lúc đó. (16/12/2026)
 - Có QR như mã gia đình cũ.
 
 **Thấy được:** biệt danh, chuỗi ngày, XP tuần này và kỷ lục ghim. Không nhắn tin, không thấy thời gian chơi. Mỗi người tự tạm dừng chia sẻ bằng `sharePaused`.

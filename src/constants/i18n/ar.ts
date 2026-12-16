@@ -2064,7 +2064,7 @@ const ar: Catalogue = {
     "friends.inviteTitle":
         "ادعُ آخرين",
     "friends.inviteRule":
-        "الرمز صالح 24 ساعة وحتى 49 استخدامًا. يمكنك إلغاؤه في أي وقت.",
+        "لكل مجموعة رمز دعوة واحد، صالح 24 ساعة وحتى 49 استخدامًا. تتشاركه المجموعة كلها؛ ألغِه لإنشاء رمز جديد.",
     "friends.qrLabel":
         "امسح للانضمام",
     "friends.expires":
@@ -3045,6 +3045,8 @@ const ar: Catalogue = {
         "رمز QR لرابط المشاركة",
     "share.qrMaking":
         "جارٍ إنشاء الرمز…",
+    "play.exitFullscreen":
+        "الخروج من ملء الشاشة",
 };
 
 export default ar;

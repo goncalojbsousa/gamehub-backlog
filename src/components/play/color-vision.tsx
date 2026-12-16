@@ -87,7 +87,7 @@ export function ColorVisionPicker({ mode, onChange }: { mode: ColorVision; onCha
                 onChange={(e) => {
                     if (isMode(e.target.value)) onChange(e.target.value);
                 }}
-                className="min-h-9 rounded-md border border-border_detail bg-color_main px-2 text-xs text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                className="min-h-9 rounded-md border border-border_detail bg-color_main px-2 text-base text-color_text sm:text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
             >
                 {MODES.map((m) => (
                     <option key={m} value={m}>

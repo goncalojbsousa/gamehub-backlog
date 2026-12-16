@@ -19,10 +19,10 @@ import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFri
 
 interface Invite {
     id: string;
+    code: string;
     uses: number;
     maxUses: number;
     expiresAt: string;
-    mine: boolean;
     canRevoke: boolean;
 }
 interface Board {
@@ -31,7 +31,8 @@ interface Board {
     kind: GroupKind;
     weekStart: string;
     rows: BoardRow[];
-    invites: Invite[];
+    /** The group's one live code, the same for every member; null when there is none. */
+    invite: Invite | null;
 }
 
 export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKind }) {
@@ -41,7 +42,6 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const errorText = useFriendsError();
     const [board, setBoard] = useState<Board | null>(null);
     const [missing, setMissing] = useState(false);
-    const [fresh, setFresh] = useState<{ code: string; expiresAt: string } | null>(null);
     const [nickname, setNickname] = useState('');
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -81,7 +81,8 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
 
     const me = board.rows.find((r) => r.me);
     const owner = me?.role === 'OWNER';
-    const joinUrl = fresh ? `${window.location.origin}${BASE[board.kind]}?code=${fresh.code}` : '';
+    const live = board.invite;
+    const joinUrl = live ? `${window.location.origin}${BASE[board.kind]}?code=${live.code}` : '';
     const time = (iso: string) => new Date(iso).toLocaleString(locale, { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' });
 
     const run = async (fn: () => Promise<{ ok: boolean; data: { code?: string } }>) => {
@@ -97,10 +98,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const invite = async () => {
         setBusy(true);
         setMessage(null);
-        const r = await api<{ code: string; expiresAt: string }>(`/api/friends/${id}/invites`, { method: 'POST' });
+        const r = await api<Invite>(`/api/friends/${id}/invites`, { method: 'POST' });
         setBusy(false);
         if (!r.ok) return setMessage(errorText(r.data.code));
-        setFresh(r.data);
         setCopied(false);
         await load();
     };
@@ -153,39 +153,38 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
             <section aria-labelledby="fr-invite" className={`${card} mt-4`}>
                 <h2 id="fr-invite" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>
                 <p className="mt-1 text-sm text-color_text_sec">{t('friends.inviteRule')}</p>
-                {fresh ? (
+                {live ? (
                     <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                         <QrCode value={joinUrl} size={160} label={t('friends.qrLabel')} />
                         <div className="text-center sm:text-left">
-                            <p className="font-mono text-3xl font-bold tracking-[0.3em] text-color_text">{fresh.code}</p>
-                            <p className="mt-1 text-xs text-color_text_sec">{t('friends.expires', { time: time(fresh.expiresAt) })}</p>
-                            <button
-                                type="button"
-                                className={`${secondary} mt-3`}
-                                onClick={() => void navigator.clipboard?.writeText(joinUrl).then(() => setCopied(true))}
-                            >
-                                {copied ? t('sheet.copied') : t('friends.copyLink')}
-                            </button>
-                        </div>
-                    </div>
-                ) : null}
-                <button type="button" className={`${primary} mt-4`} disabled={busy || board.rows.length >= 50} onClick={() => void invite()}>
-                    {t('friends.newCode')}
-                </button>
-                {board.invites.length > 0 ? (
-                    <ul className="mt-4 space-y-2 text-sm">
-                        {board.invites.map((inv) => (
-                            <li key={inv.id} className="flex items-center justify-between gap-3 text-color_text_sec">
-                                <span>{t('friends.inviteLine', { used: inv.uses, max: inv.maxUses, time: time(inv.expiresAt) })}</span>
-                                {inv.canRevoke ? (
-                                    <button type="button" className="text-red-600 hover:underline" disabled={busy} onClick={() => void run(() => api(`/api/friends/invites/${inv.id}`, { method: 'DELETE' }))}>
+                            <p className="font-mono text-3xl font-bold tracking-[0.3em] text-color_text">{live.code}</p>
+                            <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
+                            <div className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                                <button
+                                    type="button"
+                                    className={secondary}
+                                    onClick={() => void navigator.clipboard?.writeText(joinUrl).then(() => setCopied(true))}
+                                >
+                                    {copied ? t('sheet.copied') : t('friends.copyLink')}
+                                </button>
+                                {live.canRevoke ? (
+                                    <button
+                                        type="button"
+                                        className="text-sm text-red-600 hover:underline"
+                                        disabled={busy}
+                                        onClick={() => void run(() => api(`/api/friends/invites/${live.id}`, { method: 'DELETE' }))}
+                                    >
                                         {t('friends.revoke')}
                                     </button>
                                 ) : null}
-                            </li>
-                        ))}
-                    </ul>
-                ) : null}
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    <button type="button" className={`${primary} mt-4`} disabled={busy || board.rows.length >= 50} onClick={() => void invite()}>
+                        {t('friends.newCode')}
+                    </button>
+                )}
             </section>
 
             <section aria-labelledby="fr-me" className={`${card} mt-4`}>

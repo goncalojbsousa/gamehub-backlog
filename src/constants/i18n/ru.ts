@@ -2064,7 +2064,7 @@ const ru: Catalogue = {
     "friends.inviteTitle":
         "Пригласить",
     "friends.inviteRule":
-        "Код действует 24 часа и до 49 раз. Можно отозвать в любой момент.",
+        "У каждой группы один код приглашения: 24 часа и до 49 раз. Он общий для всей группы; чтобы создать новый, отзовите текущий.",
     "friends.qrLabel":
         "Сканируйте, чтобы вступить",
     "friends.expires":
@@ -3045,6 +3045,8 @@ const ru: Catalogue = {
         "QR-код ссылки",
     "share.qrMaking":
         "Создаём код…",
+    "play.exitFullscreen":
+        "Выйти из полноэкранного режима",
 };
 
 export default ru;
