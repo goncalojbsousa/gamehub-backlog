@@ -349,7 +349,10 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                             <div className="relative z-10">
                                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                                     <div className="flex items-center gap-6">
-                                        <div className="relative">
+                                        <div
+                                            className={highlights?.guideFrame ? 'relative shrink-0 rounded-full bg-linear-to-br from-amber-300 via-fuchsia-500 to-violet-600 p-1.5' : 'relative'}
+                                            title={highlights?.guideFrame ? t('profile.guideFrame') : undefined}
+                                        >
                                             <Image
                                                 src={validUserImage}
                                                 alt={t('a11y.userProfileImage', { name })}

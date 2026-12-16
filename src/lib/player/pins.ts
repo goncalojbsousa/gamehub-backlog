@@ -100,16 +100,22 @@ export interface ProfileHighlights {
     longestStreak: number;
     gamesPlayed: number;
     pins: PinnedRecord[];
+    /** C1: avatar frame, earned once an invited friend came back on another day. Decoration only. */
+    guideFrame: boolean;
 }
 
 /** B1 public facts: level, longest streak, games played, pinned records. No time, no skill scores. */
 export async function profileHighlights(userId: string): Promise<ProfileHighlights> {
     const ids = await accountPlayers(userId);
-    if (ids.length === 0) return { level: 1, longestStreak: 0, gamesPlayed: 0, pins: [] };
-    const [progress, games, pins] = await Promise.all([
+    if (ids.length === 0) return { level: 1, longestStreak: 0, gamesPlayed: 0, pins: [], guideFrame: false };
+    const [progress, games, pins, rewarded] = await Promise.all([
         prisma.playerProgress.findMany({ where: { playerId: { in: ids } }, select: { totalXp: true, longestStreak: true } }),
         prisma.playerGameStat.findMany({ where: { playerId: { in: ids } }, select: { gameSlug: true }, distinct: ['gameSlug'] }),
         listPins(ids),
+        prisma.referral.findFirst({
+            where: { status: 'QUALIFIED', rewardGrantedAt: { not: null }, shareLink: { creatorPlayerId: { in: ids } } },
+            select: { id: true },
+        }),
     ]);
     const xp = progress.reduce((sum, p) => sum + p.totalXp, 0);
     return {
@@ -117,5 +123,6 @@ export async function profileHighlights(userId: string): Promise<ProfileHighligh
         longestStreak: Math.max(0, ...progress.map((p) => p.longestStreak)),
         gamesPlayed: games.length,
         pins,
+        guideFrame: rewarded !== null,
     };
 }

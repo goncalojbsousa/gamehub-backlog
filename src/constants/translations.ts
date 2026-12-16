@@ -2365,6 +2365,8 @@ const vi = {
         "ngày chuỗi dài nhất",
     "profile.gamesPlayed":
         "game đã chơi",
+    "profile.guideFrame":
+        "Khung Người dẫn đường: đã mời được bạn quay lại chơi",
     "profile.pinned":
         "Kỷ lục được ghim",
     "profile.points":
@@ -5222,6 +5224,8 @@ const en: Catalogue = {
         "longest streak (days)",
     "profile.gamesPlayed":
         "games played",
+    "profile.guideFrame":
+        "Guide frame: a friend they invited came back to play",
     "profile.pinned":
         "Pinned records",
     "profile.points":
@@ -8079,6 +8083,8 @@ const zh: Catalogue = {
         "最长连续天数",
     "profile.gamesPlayed":
         "玩过的游戏",
+    "profile.guideFrame":
+        "引路人头像框：邀请的好友回来玩了",
     "profile.pinned":
         "置顶纪录",
     "profile.points":
@@ -10936,6 +10942,8 @@ const es: Catalogue = {
         "racha más larga (días)",
     "profile.gamesPlayed":
         "juegos jugados",
+    "profile.guideFrame":
+        "Marco de Guía: un amigo invitado volvió a jugar",
     "profile.pinned":
         "Récords fijados",
     "profile.points":
@@ -13793,6 +13801,8 @@ const hi: Catalogue = {
         "सबसे लंबी लड़ी (दिन)",
     "profile.gamesPlayed":
         "गेम खेले",
+    "profile.guideFrame":
+        "गाइड फ़्रेम: बुलाया गया दोस्त फिर खेलने आया",
     "profile.pinned":
         "पिन किए रिकॉर्ड",
     "profile.points":
@@ -16650,6 +16660,8 @@ const ar: Catalogue = {
         "أطول سلسلة (أيام)",
     "profile.gamesPlayed":
         "ألعاب لُعبت",
+    "profile.guideFrame":
+        "إطار المرشد: صديق مدعو عاد للعب",
     "profile.pinned":
         "أرقام مثبّتة",
     "profile.points":
@@ -19507,6 +19519,8 @@ const fr: Catalogue = {
         "plus longue série (jours)",
     "profile.gamesPlayed":
         "jeux joués",
+    "profile.guideFrame":
+        "Cadre Guide : un ami invité est revenu jouer",
     "profile.pinned":
         "Records épinglés",
     "profile.points":
@@ -22364,6 +22378,8 @@ const pt: Catalogue = {
         "maior sequência (dias)",
     "profile.gamesPlayed":
         "jogos jogados",
+    "profile.guideFrame":
+        "Moldura de Guia: um amigo convidado voltou a jogar",
     "profile.pinned":
         "Recordes fixados",
     "profile.points":
@@ -25221,6 +25237,8 @@ const ru: Catalogue = {
         "самая длинная серия (дней)",
     "profile.gamesPlayed":
         "игр сыграно",
+    "profile.guideFrame":
+        "Рамка проводника: приглашённый друг вернулся играть",
     "profile.pinned":
         "Закреплённые рекорды",
     "profile.points":
@@ -28078,6 +28096,8 @@ const ja: Catalogue = {
         "最長連続日数",
     "profile.gamesPlayed":
         "遊んだゲーム",
+    "profile.guideFrame":
+        "ガイドフレーム：招待した友だちがまた遊びに来ました",
     "profile.pinned":
         "ピン留めした記録",
     "profile.points":
@@ -30935,6 +30955,8 @@ const ko: Catalogue = {
         "최장 연속 일수",
     "profile.gamesPlayed":
         "플레이한 게임",
+    "profile.guideFrame":
+        "길잡이 프레임: 초대한 친구가 다시 플레이했어요",
     "profile.pinned":
         "고정한 기록",
     "profile.points":
@@ -33792,6 +33814,8 @@ const it: Catalogue = {
         "serie più lunga (giorni)",
     "profile.gamesPlayed":
         "giochi giocati",
+    "profile.guideFrame":
+        "Cornice Guida: un amico invitato è tornato a giocare",
     "profile.pinned":
         "Record fissati",
     "profile.points":
