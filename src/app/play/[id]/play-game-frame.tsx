@@ -64,6 +64,14 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
     const slowTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const mountedAt = useRef<number>(Date.now());
     const frameRef = useRef<HTMLIFrameElement>(null);
+    /**
+     * The frame is mounted on the client only. In server HTML it could finish
+     * loading before React attaches onLoad: the load would go unseen, and the
+     * timeout below would then remove a game that works. It also kept a minor's
+     * game from waiting for the D3 check.
+     */
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
     const identity = player?.identity ?? null;
@@ -317,7 +325,7 @@ export default function PlayGameFrame({ game, suggestions }: { game: PlayComboGa
                                 replaced once we are sure the embed was refused. */}
                             <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onSkipBreak={guard.skipBreak} />
 
-                            {state !== 'blocked' && !stopped && !waiting && (
+                            {mounted && state !== 'blocked' && !stopped && !waiting && (
                                 <iframe
                                     key={frameKey}
                                     ref={frameRef}

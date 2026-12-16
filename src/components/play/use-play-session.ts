@@ -84,7 +84,12 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     const writePlayTime = useCallback(
         (minChunk: number) => {
             const ms = clock.current.take(minChunk);
-            if (ms > 0) void record?.({ kind: 'play', type: 'PLAY_TIME', gameSlug, durationMs: ms });
+            if (ms > 0) {
+                void record?.({ kind: 'play', type: 'PLAY_TIME', gameSlug, durationMs: ms }).then((r) => {
+                    // Whichever event is first for this game carries the new-game XP.
+                    if (r?.newGame) newGameBonus.current = true;
+                });
+            }
         },
         [record, gameSlug]
     );

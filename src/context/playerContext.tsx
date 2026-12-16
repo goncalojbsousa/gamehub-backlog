@@ -20,6 +20,7 @@ import { migrateLegacyStorage } from '@/src/lib/player/legacy';
 import { applyToStat, recordEvent, type RecordResult } from '@/src/lib/player/record';
 import { authHeaders, flushOutbox, pendingCount } from '@/src/lib/player/sync';
 import { uuidv7 } from '@/src/lib/player/ids';
+import { createReadyGate, type ReadyGate } from '@/src/lib/player/ready';
 import type { ActiveIdentity, EventBody, ProgressSnapshot, ScoreOrder } from '@/src/lib/player/types';
 
 const FLUSH_DEBOUNCE_MS = 3_000;
@@ -58,11 +59,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     const [mergedOnSignIn, setMergedOnSignIn] = useState(false);
     const [signInSummary, setSignInSummary] = useState<PlayerApi['signInSummary']>(null);
     const [epoch, setEpoch] = useState(0);
-    const identityRef = useRef<ActiveIdentity | null>(null);
+    const gateRef = useRef<ReadyGate<ActiveIdentity> | null>(null);
+    const gate = (gateRef.current ??= createReadyGate<ActiveIdentity>());
     const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const flush = useCallback(async (keepalive = false) => {
-        const current = identityRef.current;
+        const current = gate.current;
         if (!current || current.ephemeral) return;
         try {
             const result = await flushOutbox(current, { keepalive });
@@ -77,10 +79,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         } catch {
             /* stays in the outbox; next trigger retries */
         }
-    }, []);
+    }, [gate]);
 
     const refresh = useCallback(async () => {
-        const current = identityRef.current;
+        const current = gate.current;
         if (!current || current.ephemeral) return;
         try {
             const res = await fetch('/api/player/me', { headers: authHeaders(current), credentials: 'same-origin' });
@@ -91,7 +93,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         } catch {
             /* offline: keep the last snapshot */
         }
-    }, []);
+    }, [gate]);
 
     // Resolve the identity whenever the session settles or changes.
     useEffect(() => {
@@ -100,14 +102,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         (async () => {
             if (!(await deviceStoreAvailable())) {
                 const temp = ephemeralIdentity();
-                identityRef.current = temp;
+                gate.set(temp);
                 if (!cancelled) setIdentity(temp);
                 return;
             }
             try {
                 const outcome = await withIdentityLock(() => reconcileIdentity(sessionUserId));
                 if (cancelled) return;
-                identityRef.current = outcome.identity;
+                gate.set(outcome.identity);
                 setIdentity(outcome.identity);
                 if (outcome.merged) setMergedOnSignIn(true);
                 if (outcome.savedRounds !== undefined) {
@@ -123,14 +125,14 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
                 const { resolveActiveIdentity } = await import('@/src/lib/player/identity');
                 const fallback = await resolveActiveIdentity(null);
                 if (cancelled) return;
-                identityRef.current = fallback;
+                gate.set(fallback);
                 setIdentity(fallback);
             }
         })();
         return () => {
             cancelled = true;
         };
-    }, [status, sessionUserId, epoch, flush, refresh]);
+    }, [status, sessionUserId, epoch, flush, refresh, gate]);
 
     // Background triggers.
     useEffect(() => {
@@ -156,23 +158,26 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
     const record = useCallback<PlayerApi['record']>(
         async (body, options) => {
-            const current = identityRef.current;
-            if (!current) return null;
+            // Events can come before the identity does (a game frame that loads
+            // faster than the session answers): keep the time they happened and
+            // wait, rather than drop them.
+            const now = new Date();
+            const current = gate.current ?? (await gate.ready());
             if (current.ephemeral) {
                 // No device store: compute the result card, persist nothing.
-                const at = new Date().toISOString();
+                const at = now.toISOString();
                 const event = { clientEventId: uuidv7(), originPlayerId: current.playerId, playerId: current.playerId, occurredAt: at, body, attempts: 0, nextAttemptAt: 0 };
                 if (body.kind !== 'play') return { event, stat: null, day: null, personalBest: false, previousBest: null };
                 const r = applyToStat(undefined, current.playerId, body, at, options?.scoreOrder ?? 'DESC');
                 return { event, stat: r.stat, day: null, personalBest: r.personalBest, previousBest: r.previousBest };
             }
-            const result = await recordEvent(current.playerId, body, options);
+            const result = await recordEvent(current.playerId, body, { ...options, now });
             setPending((n) => n + 1);
             if (debounce.current) clearTimeout(debounce.current);
             debounce.current = setTimeout(() => void flush(), FLUSH_DEBOUNCE_MS);
             return result;
         },
-        [flush]
+        [flush, gate]
     );
 
     const value = useMemo<PlayerApi>(
