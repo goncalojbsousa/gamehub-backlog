@@ -3,6 +3,7 @@ import { SeasonFx } from '@/src/components/season/season-fx';
 import { ChatLauncher } from '@/src/components/chat/chat-launcher';
 import { WebVitals } from '@/src/components/perf/web-vitals';
 import OfflineReady from '@/src/components/perf/offline-ready';
+import { GamepadReady } from '@/src/components/perf/gamepad-ready';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -131,6 +132,7 @@ export default function RootLayout({
                   <ChatLauncher />
                   <WebVitals />
                   <OfflineReady />
+                  <GamepadReady />
                 </PlayerProvider>
               </GameStatusProvider>
             </UserProvider>
