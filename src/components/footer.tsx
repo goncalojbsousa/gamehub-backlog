@@ -101,6 +101,12 @@ export const Footer = () => {
                             >
                                 {t('footer.forStudios')}
                             </Link>
+                            <Link 
+                                href="/launchpad" 
+                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
+                            >
+                                Launchpad
+                            </Link>
                         </div>
                     </div>
                 </div>

@@ -12,6 +12,7 @@ import type { TranslationKey } from '@/src/constants/translations';
 import { useStudioCopy } from '@/src/app/studio/copy';
 import type { Declaration } from '@/src/lib/studio/declaration';
 import { ClaimsSection } from './claims-section';
+import { LaunchpadSection } from './launchpad-section';
 import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
 
 interface Invite {
@@ -129,6 +130,7 @@ export function StudioPanel() {
     return (
         <div className="space-y-6 p-4 sm:p-6">
             <ClaimsSection />
+            <LaunchpadSection />
             <section aria-labelledby="stq-invites" className="space-y-3">
                 <h2 id="stq-invites" className="text-lg font-semibold text-color_text">
                     {t('stq.invitesTitle')}

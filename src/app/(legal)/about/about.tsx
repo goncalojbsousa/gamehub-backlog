@@ -17,7 +17,7 @@ const INVESTORS = {
             ['Đang chạy thật', '{count} game chơi ngay, 12 ngôn ngữ, điểm chất lượng tính từ lượt chơi thật và cổng studio từ khâu gửi game đến khâu duyệt.'],
             ['Lý do để quay lại', 'Một tiến trình chung cho mọi game: cấp độ, kỹ năng, chuỗi ngày, nhóm bạn. Chơi game nào cũng được cộng.'],
             ['Khó thay bằng cổng khác', 'Cả nhà cùng một nhóm, cha mẹ có nhãn tuổi và giới hạn giờ chơi theo luật Việt Nam.'],
-            ['Doanh thu', 'Hiện chưa thu tiền người chơi. Đang chuẩn bị: chia doanh thu với studio và gọi vốn theo từng phiên bản game.'],
+            ['Doanh thu', 'Hiện chưa thu tiền người chơi. Studio đã đưa được kế hoạch từng phiên bản lên Launchpad. Đang chuẩn bị: chia doanh thu với studio và nhận tiền ủng hộ qua đơn vị có giấy phép.'],
         ],
         note: 'Chúng tôi không đăng số người dùng ước đoán; số liệu thật gửi theo yêu cầu qua email bên dưới. Trang này chỉ để giới thiệu, không phải lời chào bán chứng khoán.',
     },
@@ -27,7 +27,7 @@ const INVESTORS = {
             ['Running today', '{count} instant-play games, 12 languages, a quality score built from real play, and a studio portal from submission to review.'],
             ['A reason to come back', 'One progress record for every game: levels, skills, streaks and friend groups. Whatever you play counts.'],
             ['Hard to swap for another portal', 'The family shares one group, and parents get age labels and the play-time limits set by Vietnamese law.'],
-            ['Revenue', 'Players are not charged today. In preparation: revenue sharing with studios, and funding games version by version.'],
+            ['Revenue', 'Players are not charged today. Studios can already publish version plans on the Launchpad. In preparation: revenue sharing with studios, and taking support through a licensed payment provider.'],
         ],
         note: 'We do not publish estimated user numbers; real figures are sent on request through the email below. This page is an introduction, not an offer of securities.',
     },
@@ -137,6 +137,7 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                             </dl>
                             <p className="mt-6 text-sm text-color_text_sec">
                                 {c.note}{' '}
+                                <Link href="/launchpad" className="text-color_accent underline">Launchpad</Link>{' · '}
                                 <Link href="/roadmap" className="text-color_accent underline">{t('footer.roadmap')}</Link>
                             </p>
                         </section>

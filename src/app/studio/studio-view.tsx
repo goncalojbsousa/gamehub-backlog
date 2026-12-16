@@ -159,6 +159,11 @@ export function StudioView() {
                             ))}
                         </ul>
                     )}
+                    {s.submissions.some((g) => g.status === 'APPROVED') && (
+                        <p className="mt-4 border-t border-border_detail pt-4">
+                            <Link href="/studio/launchpad" className={secondary + ' inline-flex min-h-11 items-center'}>{c.launchpad}</Link>
+                        </p>
+                    )}
                     <StudioClaims claims={s.claims} onChange={() => void load()} />
                 </section>
             ))}
