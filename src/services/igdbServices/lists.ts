@@ -12,7 +12,13 @@ export type IgdbListType = 'popular' | 'recent' | 'upcoming';
 export const igdbList = cachedRead(
     'igdbList',
     async (type: IgdbListType): Promise<Game[]> => {
-        const games = (await fetchGamesList([type], 12)).flat();
+        const load = async () => (await fetchGamesList([type], 12)).flat();
+        // IGDB allows four requests a second, and a build asks for all lists at
+        // once: one refused request must not cost the homepage its shelf.
+        const games = await load().catch(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 1500));
+            return load();
+        });
         if (games.length === 0) throw new Error(`IGDB list "${type}" is empty`);
         return games;
     },
