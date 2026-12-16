@@ -24,7 +24,22 @@ export function ChatLauncher() {
     const pathname = usePathname() ?? '/';
     const [open, setOpen] = useState(false);
     const [loaded, setLoaded] = useState(false);
+    const [tucked, setTucked] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
+
+    // Out of the way while reading down a page (it sat on the right edge of
+    // cards and figures on phones), back as soon as the player scrolls up.
+    useEffect(() => {
+        let last = window.scrollY;
+        const onScroll = () => {
+            const y = window.scrollY;
+            if (y > last + 8 && y > 200) setTucked(true);
+            else if (y < last - 8 || y < 200) setTucked(false);
+            last = y;
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     const show = useCallback(() => {
         setLoaded(true);
@@ -53,7 +68,9 @@ export function ChatLauncher() {
                     onClick={show}
                     aria-haspopup="dialog"
                     aria-expanded={open}
-                    className={`group fixed bottom-4 ${open ? 'hidden' : 'flex'} right-4 z-30 items-center gap-2 rounded-full border border-border_detail bg-color_sec py-1.5 pl-1.5 pr-1.5 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transition-none sm:pr-4`}
+                    className={`group fixed bottom-4 ${open ? 'hidden' : 'flex'} right-4 z-30 items-center gap-2 rounded-full border border-border_detail bg-color_sec py-1.5 pl-1.5 pr-1.5 shadow-xl transition hover:-translate-y-0.5 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transition-none sm:pr-4 ${
+                        tucked ? 'pointer-events-none translate-y-24 opacity-0 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100' : ''
+                    }`}
                 >
                     <Mascot size={44} />
                     <span className="sr-only text-sm font-semibold text-color_text sm:not-sr-only">{t('chat.open')}</span>
