@@ -16,7 +16,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { playPath } from '@/src/data/own-games';
-import { isNewGame } from '@/src/lib/shelves/lobby';
+import { isNewGame } from '@/src/lib/shelves/shared';
 
 export function FeaturedMosaic({ pick, games, today }: { pick: PlayComboGame; games: PlayComboGame[]; today: string }) {
     const { t } = useLanguage();
