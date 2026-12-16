@@ -11,6 +11,8 @@
 > - Luật không cờ bạc, không NFT.
 >
 > Mọi quyết định thiết kế bên dưới đều dựa trên **số liệu khảo sát có nguồn** (mục 1 và mục 9).
+>
+> Lớp "học từ thế giới thật" (vật lý, hoá học, sinh học) nằm ở tài liệu 12.
 
 ---
 
