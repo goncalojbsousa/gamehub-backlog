@@ -33,7 +33,7 @@ export function StoryEntry({ groupId }: { groupId: string }) {
                 <span className="min-w-0 flex-1">
                     <span className="block text-xs font-semibold uppercase tracking-wide text-violet-600 dark:text-violet-300">{vi ? c.arc : c.arcEn}</span>
                     <span id={`story-${groupId}`} className="mt-0.5 flex items-center gap-2">
-                        <span className="truncate text-base font-bold text-color_text group-hover:underline">
+                        <span className="line-clamp-2 text-base font-bold text-color_text group-hover:underline">
                             {t('story.chapter', { n: c.n })}: {vi ? c.title : c.titleEn}
                         </span>
                         {data.unread ? <span className="flex-none rounded-full bg-red-600 px-2 py-0.5 text-xs font-semibold text-white">{t('story.new')}</span> : null}

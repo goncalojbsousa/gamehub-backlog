@@ -88,12 +88,13 @@ Nội dung chương không ở database: `src/data/story/chapters.ts` (Doc 11 m�
 | `src/data/story/chapters.ts` | 7 chương Vòng 1: số, cấp mở, tiêu đề vi/en, tóm tắt en, lời Chíp (vi), câu kết |
 | `src/lib/story/chapters.ts` | Luật thuần: chương mở, chương mới nhất, chương kế, thay `{group}`, kiểm số chữ |
 | `src/lib/story/festival.ts` | Luật thuần T2: ngày đủ người, đếm ngày, lưới 14 ô, còn đèn lồng không |
+| `src/lib/story/http.ts` | Bọc route: đăng nhập, người chơi chính, mã lỗi |
 | `src/lib/story/server.ts` | Đọc/ghi (server): kiểm thành viên, tóm tắt nhóm, đọc chương, làm mới tiến độ Tết, trao thưởng, huy hiệu của người chơi |
 | `src/app/api/story/[groupId]/route.ts` | `GET` tóm tắt nhóm |
 | `src/app/api/story/[groupId]/chapters/[chapter]/route.ts` | `GET` một chương (đánh dấu đã đọc nếu đã mở) |
 | `src/app/api/story/tet/route.ts` | `GET` mục tiêu Tết của mọi nhóm của tôi |
 | `src/app/friends/[id]/story/**` | Hai trang T1 |
-| `src/components/story/**` | `StoryEntry`, `StoryLanterns`, `TetGroupGoals`, thẻ Tết, hook tải dữ liệu |
+| `src/components/story/**` | `StoryEntry`, `StoryLanterns`, `TetGroupGoals`, `TetGoalCard`, `ChipAvatar`, hook tải dữ liệu `use-story.ts` |
 
 ### API
 
@@ -144,8 +145,10 @@ Tiến độ Tết được làm mới khi một thành viên mở bất kỳ m�
    `StoryLanterns` là `absolute inset-0`, `pointer-events-none`, không chặn nút "Xem 3D"; tự ẩn khi nhóm chưa có đèn lồng. Dùng chung bộ nhớ đệm với `StoryEntry` (một lần gọi API).
 3. **Trang sự kiện Tết** (`src/app/events/[slug]/event-view.tsx`): khi `slug === 'lunar-new-year-2027'`, thêm `<TetGroupGoals />` (từ `@/src/components/story/tet-group-goals`) ngay dưới khung "Chơi game hôm nay". Tự xử lý chưa đăng nhập / chưa có nhóm.
 4. **Huy hiệu**: `storyBadges(playerId)` trong `src/lib/story/server.ts` trả huy hiệu nhóm của người chơi (`tet2027_group`), để trang `/gamification` hiện cạnh huy hiệu sự kiện nếu PM muốn. Khoá dịch tên huy hiệu: `story.tet.badge`.
-5. **Ngân sách tải**: đã thêm `/friends/[id]/story` và `/friends/[id]/story/[chapter]` vào `tools/perf/budget.mjs` nếu công cụ có danh sách route (xem commit).
-6. **Áp migration** `20261222090000_story` lên Supabase ở đợt cuối.
+5. **Ngân sách tải**: đã thêm `/friends/[id]/story` (182,6 kB) và `/friends/[id]/story/[chapter]` (181,5 kB) vào `tools/perf/budget.mjs`, ngưỡng 230 kB.
+6. **Test điện thoại**: hai trang truyện cần đăng nhập nên chưa thêm vào `PAGES` của `tests/mobile/helpers.mjs` (file chung). Nếu muốn, PM thêm `/friends/<uuid>/story` (khi chưa đăng nhập trang hiện lời mời đăng nhập, có `<h1>`).
+7. **Model Prisma** của S3 không khai quan hệ ngược trên `Player`, `FriendGroup`, `FriendGroupMember` để không sửa model chung; khoá ngoại nằm trong migration. PM có thể thêm quan hệ sau khi gộp nếu cần.
+8. **Áp migration** `20261222090000_story` lên Supabase ở đợt cuối.
 
 ## 8. Quyết định khi chưa rõ (không hỏi được chủ dự án)
 
