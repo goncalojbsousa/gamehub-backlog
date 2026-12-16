@@ -31,6 +31,8 @@ interface Person {
     guided: boolean;
     dailyMinutes: number | null;
     birthYear: number | null;
+    /** Sign-in email of a member's account; null for a guest. Shown only inside a family group. */
+    email: string | null;
 }
 
 /** Every member of a FAMILY group `playerId` belongs to; 404 otherwise. */
@@ -43,13 +45,13 @@ async function family(groupId: string, playerId: string): Promise<Person[]> {
                 orderBy: { joinedAt: 'asc' },
                 select: {
                     playerId: true, nickname: true, role: true, guardian: true, guided: true, dailyMinutes: true,
-                    player: { select: { userId: true, user: { select: { birthYear: true } } } },
+                    player: { select: { userId: true, user: { select: { birthYear: true, email: true } } } },
                 },
             },
         },
     });
     if (!group || group.kind !== 'FAMILY' || !group.members.some((m) => m.playerId === playerId)) throw new FriendsError('friends.not_member', 404);
-    return group.members.map(({ player, ...m }) => ({ ...m, userId: player.userId, birthYear: player.user?.birthYear ?? null }));
+    return group.members.map(({ player, ...m }) => ({ ...m, userId: player.userId, birthYear: player.user?.birthYear ?? null, email: player.user?.email ?? null }));
 }
 
 const isChild = (p: Person) => isMinor(p.birthYear);
@@ -96,6 +98,8 @@ async function playTime(people: Person[]): Promise<Map<string, ChildTime>> {
 export interface FamilyMember {
     playerId: string;
     nickname: string;
+    /** Sign-in email, so the family knows who is who; null for a guest. */
+    email: string | null;
     me: boolean;
     guardian: boolean;
     /** Under 18; null for a viewer who is neither a parent, the owner nor this member. */
@@ -133,6 +137,7 @@ export async function familyView(groupId: string, playerId: string): Promise<{ o
         return {
             playerId: p.playerId,
             nickname: p.nickname,
+            email: p.email,
             me: mine,
             guardian: p.guardian,
             child: told ? isChild(p) : null,

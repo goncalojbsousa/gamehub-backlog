@@ -69,7 +69,10 @@ export function FamilyPanel({ id }: { id: string }) {
             {children.map((m) => (
                 <section key={m.playerId} aria-label={m.nickname} className={`${card} mt-4`}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="min-w-0 truncate text-lg font-semibold text-color_text">{m.nickname}</h2>
+                        <h2 className="min-w-0 truncate text-lg font-semibold text-color_text">
+                            {m.nickname}
+                            {m.email ? <span className="ml-2 break-all text-sm font-normal text-color_text_sec">{m.email}</span> : null}
+                        </h2>
                         {m.time ? (
                             <label className="flex items-center gap-2 text-sm text-color_text">
                                 {c.limit}
@@ -145,9 +148,12 @@ export function FamilyPanel({ id }: { id: string }) {
                 <ul className="mt-2 divide-y divide-border_detail">
                     {view.members.map((m) => (
                         <li key={m.playerId} className="flex min-h-12 items-center justify-between gap-3 py-2 text-sm">
-                            <span className="min-w-0 truncate text-color_text">
-                                {m.nickname}
-                                <span className="ml-2 text-xs text-color_text_sec">{[m.me ? c.you : '', m.guardian ? c.parent : '', m.child ? c.child : ''].filter(Boolean).join(' · ')}</span>
+                            <span className="min-w-0 text-color_text">
+                                <span className="block truncate">
+                                    {m.nickname}
+                                    <span className="ml-2 text-xs text-color_text_sec">{[m.me ? c.you : '', m.guardian ? c.parent : '', m.child ? c.child : ''].filter(Boolean).join(' · ')}</span>
+                                </span>
+                                {m.email ? <span className="block truncate text-xs text-color_text_sec">{m.email}</span> : null}
                             </span>
                             {m.canBeGuardian || (view.owner && m.guardian) ? (
                                 <button type="button" className={m.guardian ? secondary : primary} disabled={busy} onClick={() => void patch({ playerId: m.playerId, guardian: !m.guardian })}>

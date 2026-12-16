@@ -130,6 +130,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                     {r.role === 'OWNER' ? <span className="ml-2 text-xs font-normal text-color_text_sec">{t('friends.owner')}</span> : null}
                                     {r.me ? <span className="ml-2 text-xs font-normal text-color_text_sec">({t('friends.you')})</span> : null}
                                 </span>
+                                {r.email ? <span className="block truncate text-xs font-normal text-color_text_sec">{r.email}</span> : null}
                                 <span className="block truncate text-xs font-normal text-color_text_sec">
                                     {r.paused && !r.me
                                         ? t('friends.pausedOther')
