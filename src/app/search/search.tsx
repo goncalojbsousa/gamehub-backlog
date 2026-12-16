@@ -5,17 +5,19 @@ import { useRouter } from "next/navigation";
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import Filters from "@/src/components/filters";
-import { SearchIcon } from "@/src/components/svg/search-icon";
 import { FiltersIcon } from "@/src/components/svg/filter-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import Link from "next/link";
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
-import { looksLikeIntent, type GamePlan } from '@/src/lib/gamePlanIntent';
+import type { GamePlan } from '@/src/lib/gamePlanIntent';
 import { IgdbResults, ResultSummary, type IgdbSearch } from '@/src/components/search/igdb-results';
 import { PlayNow } from '@/src/components/home/play-now';
 import { GameSectionSkeleton } from '@/src/components/skeleton';
 import { GamePlanPanel } from '@/src/components/search/game-plan-panel';
+import { FinderBox } from '@/src/components/search/finder-box';
+import { FinderAnswer } from '@/src/components/search/finder-answer';
+import type { FinderAnswer as FinderAnswerData } from '@/src/lib/search/finder';
 
 interface SearchPageProps {
     term?: string;
@@ -29,6 +31,8 @@ interface SearchPageProps {
     suggestions?: PlayComboGame[];
     /** Game Plan for an intent-like term, built on the server. */
     plan?: GamePlan | null;
+    /** The finder's answer when the term says more than a title (mood, time, who with). */
+    finder?: FinderAnswerData | null;
     initialFilters: {
         genres: string[];
         themes: string[];
@@ -38,8 +42,7 @@ interface SearchPageProps {
     };
 }
 
-export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb = null, arcadeGames = [], suggestions = [], plan = null, initialFilters }) => {
-    const [searchTerm, setSearchTerm] = useState(term || "");
+export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb = null, arcadeGames = [], suggestions = [], plan = null, finder = null, initialFilters }) => {
     const [selectedFilters, setSelectedFilters] = useState(initialFilters);
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
     const router = useRouter();
@@ -51,22 +54,12 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb 
     
     const arcadeCount = arcadeGames.length;
     const activeFilters = Object.values(selectedFilters).reduce((total, values) => total + values.length, 0);
-    const clearSearch = () => {
-        setSearchTerm('');
-        router.push('/search');
-    };
-
-    const handleSearch = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (searchTerm.trim()) {
-            const filterParams = Object.entries(selectedFilters)
-                .filter(([_, values]) => values.length > 0)
-                .map(([key, values]) => `${key}=${values.join(',')}`)
-                .join('&');
-            const searchUrl = `/search?term=${encodeURIComponent(searchTerm.trim())}${filterParams ? '&' + filterParams : ''}`;
-            router.push(searchUrl);
-        }
-    };
+    const clearSearch = () => router.push('/search');
+    // PC/console filters ride along with the next question.
+    const filterParams = Object.entries(selectedFilters)
+        .filter(([, values]) => values.length > 0)
+        .map(([key, values]) => `${key}=${values.join(',')}`)
+        .join('&');
 
     const handleFilterChange = (filterType: keyof typeof selectedFilters, value: string) => {
         setSelectedFilters(prev => {
@@ -101,45 +94,11 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb 
 
                 <div className="relative z-10">
                     <div className="container mx-auto px-4 lg:px-8 py-8">
-                        {/* Search Header */}
-                        <div className="bg-color_sec rounded-xl p-5 shadow-lg border border-border_detail relative overflow-hidden mb-8 sm:p-8">
-                            {/* Content */}
-                            <div className="relative z-10">
-                                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-color_text mb-6">
-                                    {t('search.title')}
-                                </h1>
-                                
-                                {/* Search Form */}
-                                <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-4">
-                                    <div className="flex-1 relative">
-                                        <input
-                                            id="plan-search-input"
-                                            type="text"
-                                            value={searchTerm}
-                                            onChange={(e) => setSearchTerm(e.target.value)}
-                                            placeholder={t('search.placeholder')}
-                                            className="w-full p-4 pl-12 rounded-lg bg-color_main border border-border_detail transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail text-color_text placeholder-color_text_sec"
-                                        />
-                                        <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 fill-color_icons w-5 h-5" />
-                                    </div>
-                                    <button 
-                                        type="submit" 
-                                        className="w-full px-8 py-4 bg-color_reverse_sec text-color_main rounded-lg hover:bg-color_reverse transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 sm:w-auto"
-                                    >
-                                        {t('search.button')}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                                        className="px-6 py-4 bg-color_sec border border-border_detail text-color_text rounded-lg hover:bg-color_hover filter-button-hover font-medium shadow-lg hidden sm:block lg:hidden"
-                                    >
-                                        <FiltersIcon className="fill-color_icons w-5 h-5" />
-                                    </button>
-                                </form>
-
-                                {/* Results summary: the arcade count at once, the total
-                                    when IGDB has answered. */}
-                                {term && igdb && (
+                        <FinderBox
+                            term={term ?? ''}
+                            extraParams={filterParams}
+                            summary={
+                                term && igdb ? (
                                     <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                         <span className="text-color_text_sec text-sm" role="status">
                                             <Suspense
@@ -158,9 +117,26 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb 
                                             </span>
                                         )}
                                     </div>
-                                )}
+                                ) : null
+                            }
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setIsFiltersOpen(!isFiltersOpen)}
+                                aria-label={t('search.openFilters')}
+                                className="px-6 py-4 bg-color_sec border border-border_detail text-color_text rounded-xl hover:bg-color_hover filter-button-hover font-medium shadow-lg hidden sm:block lg:hidden"
+                            >
+                                <FiltersIcon className="fill-color_icons w-5 h-5" />
+                            </button>
+                        </FinderBox>
+
+                        {/* The finder's answer: the question, what was understood,
+                            the picks with their reasons, and ways to narrow it. */}
+                        {term && finder && (
+                            <div className="mt-6">
+                                <FinderAnswer term={term} answer={finder} planShown={!!plan} />
                             </div>
-                        </div>
+                        )}
                     </div>
                 </div>
             </div>
@@ -204,8 +180,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb 
                 never gets a plan and "bé7 tuổi sợ bảng cửu chương" always
                 does. Sits above both result sources on purpose: the plan is
                 the answer to a goal query, the shelves below are backups. */}
-            {term && looksLikeIntent(term) && (
-                <div className="container mx-auto px-4 lg:px-8 pt-4">
+            {term && plan && (
+                <div id="game-plan" className="container mx-auto scroll-mt-24 px-4 lg:px-8 pt-4">
                     <GamePlanPanel term={term} note={note} plan={plan} />
                 </div>
             )}
@@ -315,15 +291,6 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, igdb 
                                 </Suspense>
                             ) : (
                                 <>
-                                    <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up sm:py-16">
-                                        <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
-                                            <SearchIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
-                                            <h3 className="text-xl font-bold text-color_text mb-2">{t('search.startTitle')}</h3>
-                                            <p className="text-color_text_sec">
-                                                {t('search.startText')}
-                                            </p>
-                                        </div>
-                                    </div>
                                     <PlayNow games={suggestions} />
                                 </>
                             )}

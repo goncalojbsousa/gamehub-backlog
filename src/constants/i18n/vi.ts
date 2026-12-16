@@ -2873,6 +2873,126 @@ const vi = {
         "Thể loại game",
     "events.upcoming":
         "Sắp diễn ra",
+    "finder.title":
+        "Hôm nay bạn muốn chơi gì?",
+    "finder.lead":
+        "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Trợ lý chọn từ kho game tuyển chọn và nói rõ vì sao.",
+    "finder.example1":
+        "Mình có 5 phút, muốn chơi gì nhẹ nhàng",
+    "finder.example2":
+        "Game 2 người chơi chung một máy",
+    "finder.example3":
+        "Rèn trí nhớ cho bé 6 tuổi",
+    "finder.example4":
+        "Đua xe thật kịch tính cả buổi tối",
+    "finder.group.mood":
+        "Tâm trạng",
+    "finder.group.time":
+        "Thời gian",
+    "finder.group.company":
+        "Chơi cùng",
+    "finder.group.skill":
+        "Rèn luyện",
+    "finder.say.mood.chill":
+        "Thư giãn nhẹ nhàng",
+    "finder.say.mood.thrill":
+        "Kịch tính, tốc độ",
+    "finder.say.time.short":
+        "Chỉ có 5 phút",
+    "finder.say.time.long":
+        "Chơi cả buổi tối",
+    "finder.say.company.two":
+        "Hai người một máy",
+    "finder.say.company.kid":
+        "Cho bé chơi",
+    "finder.say.skill.MEMORY":
+        "Rèn trí nhớ",
+    "finder.say.skill.LOGIC":
+        "Thử thách tư duy",
+    "finder.say.skill.MATH":
+        "Luyện tính nhẩm",
+    "finder.say.skill.LANGUAGE":
+        "Học từ vựng tiếng Anh",
+    "finder.say.skill.REFLEX":
+        "Luyện phản xạ",
+    "finder.say.skill.CREATIVITY":
+        "Sáng tạo, trang trí",
+    "finder.say.path.on":
+        "Lộ trình từng chặng",
+    "finder.kidAge":
+        "Cho bé {age} tuổi",
+    "finder.why.mood.chill":
+        "Nhịp chậm, chơi thong thả",
+    "finder.why.mood.thrill":
+        "Nhịp nhanh, cần phản xạ",
+    "finder.why.time.short":
+        "Ván ngắn, xong trong vài phút",
+    "finder.why.time.long":
+        "Nhiều màn, chơi được lâu",
+    "finder.why.company.two":
+        "Hai người chơi chung một máy",
+    "finder.why.company.kid":
+        "Không giới hạn độ tuổi",
+    "finder.why.topic":
+        "Đúng chủ đề “{topic}”",
+    "finder.you":
+        "Bạn",
+    "finder.bot":
+        "Trợ lý tìm game",
+    "finder.understood":
+        "Mình hiểu là bạn muốn:",
+    "finder.found":
+        "{count} game hợp nhất. Game đầu khớp nhiều ý nhất.",
+    "finder.none":
+        "Chưa có game nào khớp hết các ý này. Bỏ bớt một ý ở trên thử xem.",
+    "finder.remove":
+        "Bỏ ý: {label}",
+    "finder.more":
+        "Hỏi thêm",
+    "finder.playFirst":
+        "Chơi ngay",
+    "finder.typing":
+        "Đang hiểu",
+    "finder.planBelow":
+        "Lộ trình từng chặng nằm ngay bên dưới.",
+    "finder.note":
+        "Gợi ý dựa trên thể loại, độ tuổi và tên game trong kho tuyển chọn. Không dựa trên dữ liệu cá nhân của bạn.",
+    "finder.reset":
+        "Hỏi câu khác",
+    "finder.tryAsking":
+        "Thử hỏi",
+    "chat.open":
+        "Hỏi Chíp chơi gì",
+    "chat.title":
+        "Chíp · Trợ lý tìm game",
+    "chat.subtitle":
+        "Chọn game theo sở thích của bạn",
+    "chat.greeting":
+        "Chào bạn, mình là Chíp! Hôm nay bạn muốn chơi gì? Kể mình nghe tâm trạng, bạn có bao nhiêu phút hay đang chơi cùng ai nhé.",
+    "chat.placeholder":
+        "Nhắn cho Chíp…",
+    "chat.send":
+        "Gửi",
+    "chat.close":
+        "Đóng trợ lý",
+    "chat.clear":
+        "Bắt đầu lại",
+    "chat.thinking":
+        "Chíp đang chọn game…",
+    "chat.titleHits":
+        "Mình tìm thấy mấy game có tên gần giống:",
+    "chat.nothing":
+        "Mình chưa tìm được game nào cho câu này. Thử kể theo tâm trạng, thời gian hoặc chơi cùng ai xem?",
+    "chat.error":
+        "Mạng đang chập chờn nên mình chưa chọn được. Thử lại nhé.",
+    "chat.retry":
+        "Thử lại",
+    "chat.seeAll":
+        "Xem đầy đủ",
+    "chat.privacy":
+        "Chỉ lưu trên thiết bị này tới khi đóng thẻ.",
+    "chat.aiLabel":
+        "AI Claude đọc câu hỏi · game chọn từ kho tuyển chọn",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -1,6 +1,7 @@
 import { fetchGamesBySearchFilter } from "@/src/services/igdbServices/searchGamesFilters";
 import { searchArcadeGames, PAGE_ARCADE_LIMIT } from "@/src/lib/searchArcade";
-import { hiddenSlugs, withoutHidden } from "@/src/lib/shelves/hidden";
+import { ageRatings, hiddenSlugs, withoutHidden } from "@/src/lib/shelves/hidden";
+import { answerQuestion, PLAN_AXIS, readQuestion } from "@/src/lib/search/finder";
 import { searchStudioGames } from "@/src/lib/catalog/studio";
 import { buildGamePlan, looksLikeIntent } from "@/src/lib/gamePlan";
 import { SearchPage } from "@/src/app/search/search";
@@ -67,16 +68,28 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     // goes out without waiting for this one.
     const igdb = term ? loadIgdbGames(term, filters) : null;
 
+    // The finder reads the question the same way the box does while typing.
+    // "Lộ trình rèn trí nhớ" asks for a plan even when it is too short to read as
+    // a goal: the skill names the plan's axis.
+    const read = term ? readQuestion(term) : null;
+    const planText = !term ? null : looksLikeIntent(term) ? term : read?.path && read.skill ? `${term} ${PLAN_AXIS[read.skill]}` : null;
+
     // E2: studio games (a few rows from the database, cached) lead the hits.
     // The plan is built here because it picks from the whole catalogue.
-    const [arcadeGames, plan] = term
+    const [arcadeGames, plan, finder] = term
         ? await Promise.all([
               searchStudioGames(term)
                   .then((studio) => withoutHidden([...studio, ...searchArcadeGames(term, Number.MAX_SAFE_INTEGER)]))
                   .then((hits) => hits.slice(0, PAGE_ARCADE_LIMIT)),
-              looksLikeIntent(term) ? hiddenSlugs().then((hidden) => buildGamePlan(term, hidden)) : null,
+              planText
+                  ? hiddenSlugs().then((hidden) => {
+                        const built = buildGamePlan(planText, hidden);
+                        return { ...built, intent: { ...built.intent, text: term } };
+                    })
+                  : null,
+              Promise.all([hiddenSlugs(), ageRatings()]).then(([hidden, ratings]) => answerQuestion(term, { hidden, ratings })),
           ])
-        : [[], null];
+        : [[], null, null];
 
     return (
         <SearchPage
@@ -88,6 +101,7 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
             arcadeGames={arcadeGames}
             suggestions={arcadeGames.length === 0 ? await playNowGames() : []}
             plan={plan}
+            finder={finder && finder.values.length ? finder : null}
             initialFilters={filters}
         />
     );

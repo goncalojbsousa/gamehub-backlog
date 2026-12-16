@@ -2871,6 +2871,126 @@ const es: Catalogue = {
         "Categorías de juegos",
     "events.upcoming":
         "Próximamente",
+    "finder.title":
+        "¿Qué te apetece jugar hoy?",
+    "finder.lead":
+        "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. El buscador elige de la biblioteca seleccionada y dice por qué.",
+    "finder.example1":
+        "Tengo 5 minutos, algo relajante",
+    "finder.example2":
+        "Un juego para dos en un dispositivo",
+    "finder.example3":
+        "Entrenar la memoria de mi hijo de 6 años",
+    "finder.example4":
+        "Carreras intensas para toda la tarde",
+    "finder.group.mood":
+        "Ánimo",
+    "finder.group.time":
+        "Tiempo",
+    "finder.group.company":
+        "Con quién",
+    "finder.group.skill":
+        "Entrenar",
+    "finder.say.mood.chill":
+        "Algo relajante",
+    "finder.say.mood.thrill":
+        "Rápido e intenso",
+    "finder.say.time.short":
+        "Solo 5 minutos",
+    "finder.say.time.long":
+        "Toda la tarde",
+    "finder.say.company.two":
+        "Dos en un dispositivo",
+    "finder.say.company.kid":
+        "Para mi peque",
+    "finder.say.skill.MEMORY":
+        "Entrenar la memoria",
+    "finder.say.skill.LOGIC":
+        "Un reto mental",
+    "finder.say.skill.MATH":
+        "Practicar cálculo mental",
+    "finder.say.skill.LANGUAGE":
+        "Aprender palabras en inglés",
+    "finder.say.skill.REFLEX":
+        "Afinar reflejos",
+    "finder.say.skill.CREATIVITY":
+        "Crear y decorar",
+    "finder.say.path.on":
+        "Plan paso a paso",
+    "finder.kidAge":
+        "Para {age} años",
+    "finder.why.mood.chill":
+        "Ritmo lento, sin prisa",
+    "finder.why.mood.thrill":
+        "Ritmo rápido, reflejos",
+    "finder.why.time.short":
+        "Partidas cortas, minutos",
+    "finder.why.time.long":
+        "Muchos niveles por delante",
+    "finder.why.company.two":
+        "Dos jugadores, un dispositivo",
+    "finder.why.company.kid":
+        "Sin límite de edad",
+    "finder.why.topic":
+        "Coincide con «{topic}»",
+    "finder.you":
+        "Tú",
+    "finder.bot":
+        "Buscador de juegos",
+    "finder.understood":
+        "Esto es lo que entendí:",
+    "finder.found":
+        "{count} mejores coincidencias. La primera encaja más.",
+    "finder.none":
+        "Nada encaja con todo aún. Prueba a quitar un punto de arriba.",
+    "finder.remove":
+        "Quitar: {label}",
+    "finder.more":
+        "Afinar más",
+    "finder.playFirst":
+        "Jugar ya",
+    "finder.typing":
+        "Entiendo",
+    "finder.planBelow":
+        "Tu plan paso a paso está justo abajo.",
+    "finder.note":
+        "Las sugerencias salen del género, la edad y el título de cada juego seleccionado. No se usan tus datos personales.",
+    "finder.reset":
+        "Preguntar otra cosa",
+    "finder.tryAsking":
+        "Prueba a preguntar",
+    "chat.open":
+        "Pregunta a Chip",
+    "chat.title":
+        "Chip · Buscador",
+    "chat.subtitle":
+        "Elige juegos a tu gusto",
+    "chat.greeting":
+        "¡Hola, soy Chip! ¿Qué te apetece jugar? Cuéntame tu ánimo, cuántos minutos tienes o con quién juegas.",
+    "chat.placeholder":
+        "Escribe a Chip…",
+    "chat.send":
+        "Enviar",
+    "chat.close":
+        "Cerrar",
+    "chat.clear":
+        "Empezar de nuevo",
+    "chat.thinking":
+        "Chip está eligiendo…",
+    "chat.titleHits":
+        "Encontré juegos con un nombre parecido:",
+    "chat.nothing":
+        "Aún no encontré nada. ¿Prueba con tu ánimo, tu tiempo o con quién juegas?",
+    "chat.error":
+        "Falló la conexión. Inténtalo de nuevo.",
+    "chat.retry":
+        "Reintentar",
+    "chat.seeAll":
+        "Ver todo",
+    "chat.privacy":
+        "Se guarda en este dispositivo hasta cerrar la pestaña.",
+    "chat.aiLabel":
+        "Leído por la IA Claude · juegos de la selección",
 };
 
 export default es;

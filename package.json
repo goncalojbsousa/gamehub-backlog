@@ -12,6 +12,7 @@
     "test:player": "node --import tsx --test tests/player/*.test.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@auth/pg-adapter": "^1.4.1",
     "@auth/prisma-adapter": "^2.4.2",
     "@hookform/resolvers": "^5.2.1",

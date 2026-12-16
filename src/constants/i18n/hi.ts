@@ -2871,6 +2871,126 @@ const hi: Catalogue = {
         "गेम श्रेणियाँ",
     "events.upcoming":
         "जल्द आ रहा है",
+    "finder.title":
+        "आज क्या खेलने का मन है?",
+    "finder.lead":
+        "मैसेज की तरह लिखें: कितने मिनट हैं, किसके साथ खेलेंगे, आरामदायक या रोमांचक। सहायक चुनी हुई लाइब्रेरी से गेम चुनता है और वजह बताता है।",
+    "finder.example1":
+        "मेरे पास 5 मिनट हैं, कुछ आरामदायक",
+    "finder.example2":
+        "एक डिवाइस पर दो लोगों का गेम",
+    "finder.example3":
+        "मेरे 6 साल के बच्चे की याददाश्त के लिए",
+    "finder.example4":
+        "पूरी शाम के लिए रोमांचक रेसिंग",
+    "finder.group.mood":
+        "मूड",
+    "finder.group.time":
+        "समय",
+    "finder.group.company":
+        "किसके साथ",
+    "finder.group.skill":
+        "कौशल",
+    "finder.say.mood.chill":
+        "कुछ आरामदायक",
+    "finder.say.mood.thrill":
+        "तेज़ और रोमांचक",
+    "finder.say.time.short":
+        "बस 5 मिनट",
+    "finder.say.time.long":
+        "पूरी शाम",
+    "finder.say.company.two":
+        "एक डिवाइस पर दो",
+    "finder.say.company.kid":
+        "बच्चे के लिए",
+    "finder.say.skill.MEMORY":
+        "याददाश्त बढ़ाएं",
+    "finder.say.skill.LOGIC":
+        "दिमागी चुनौती",
+    "finder.say.skill.MATH":
+        "मानसिक गणित",
+    "finder.say.skill.LANGUAGE":
+        "अंग्रेज़ी शब्द सीखें",
+    "finder.say.skill.REFLEX":
+        "रिफ्लेक्स तेज़ करें",
+    "finder.say.skill.CREATIVITY":
+        "रचनात्मक सजावट",
+    "finder.say.path.on":
+        "चरण-दर-चरण योजना",
+    "finder.kidAge":
+        "{age} साल के बच्चे के लिए",
+    "finder.why.mood.chill":
+        "धीमी रफ़्तार, कोई जल्दी नहीं",
+    "finder.why.mood.thrill":
+        "तेज़ रफ़्तार, तेज़ रिफ्लेक्स",
+    "finder.why.time.short":
+        "छोटे राउंड, कुछ मिनट",
+    "finder.why.time.long":
+        "कई लेवल, देर तक खेलें",
+    "finder.why.company.two":
+        "एक डिवाइस पर दो खिलाड़ी",
+    "finder.why.company.kid":
+        "कोई आयु सीमा नहीं",
+    "finder.why.topic":
+        "“{topic}” से मेल",
+    "finder.you":
+        "आप",
+    "finder.bot":
+        "गेम खोजक",
+    "finder.understood":
+        "मैंने यह समझा:",
+    "finder.found":
+        "{count} सबसे अच्छे मेल। पहला सबसे सटीक है।",
+    "finder.none":
+        "अभी सब कुछ मेल नहीं खाता। ऊपर से एक बात हटाकर देखें।",
+    "finder.remove":
+        "हटाएं: {label}",
+    "finder.more":
+        "और सटीक करें",
+    "finder.playFirst":
+        "अभी खेलें",
+    "finder.typing":
+        "समझ रहा हूँ",
+    "finder.planBelow":
+        "आपकी चरण-दर-चरण योजना नीचे है।",
+    "finder.note":
+        "सुझाव चुनी हुई लाइब्रेरी में गेम की श्रेणी, आयु और नाम पर आधारित हैं। आपकी निजी जानकारी इस्तेमाल नहीं होती।",
+    "finder.reset":
+        "कुछ और पूछें",
+    "finder.tryAsking":
+        "ऐसे पूछें",
+    "chat.open":
+        "Chip से पूछें",
+    "chat.title":
+        "Chip · गेम खोजक",
+    "chat.subtitle":
+        "आपकी पसंद के गेम",
+    "chat.greeting":
+        "नमस्ते, मैं Chip हूँ! आज क्या खेलना है? अपना मूड, कितने मिनट हैं या किसके साथ खेल रहे हैं, बताइए।",
+    "chat.placeholder":
+        "Chip को लिखें…",
+    "chat.send":
+        "भेजें",
+    "chat.close":
+        "बंद करें",
+    "chat.clear":
+        "फिर से शुरू",
+    "chat.thinking":
+        "Chip गेम चुन रहा है…",
+    "chat.titleHits":
+        "मिलते-जुलते नाम वाले गेम मिले:",
+    "chat.nothing":
+        "इसके लिए अभी गेम नहीं मिला। मूड, समय या साथी बताकर देखें?",
+    "chat.error":
+        "कनेक्शन टूट गया। फिर कोशिश करें।",
+    "chat.retry":
+        "फिर कोशिश करें",
+    "chat.seeAll":
+        "सब देखें",
+    "chat.privacy":
+        "टैब बंद होने तक इसी डिवाइस पर।",
+    "chat.aiLabel":
+        "Claude AI ने पढ़ा · गेम चुनी हुई लाइब्रेरी से",
 };
 
 export default hi;

@@ -2871,6 +2871,126 @@ const zh: Catalogue = {
         "游戏分类",
     "events.upcoming":
         "即将开始",
+    "finder.title":
+        "今天想玩点什么？",
+    "finder.lead":
+        "像发消息一样输入：有几分钟、和谁一起玩、想轻松还是刺激。助手从精选游戏库中挑选，并说明理由。",
+    "finder.example1":
+        "我有5分钟，想玩点轻松的",
+    "finder.example2":
+        "两人同屏的游戏",
+    "finder.example3":
+        "给6岁孩子练记忆力",
+    "finder.example4":
+        "整晚玩的刺激赛车游戏",
+    "finder.group.mood":
+        "心情",
+    "finder.group.time":
+        "时间",
+    "finder.group.company":
+        "和谁玩",
+    "finder.group.skill":
+        "练技能",
+    "finder.say.mood.chill":
+        "轻松一下",
+    "finder.say.mood.thrill":
+        "紧张刺激",
+    "finder.say.time.short":
+        "只有5分钟",
+    "finder.say.time.long":
+        "玩一整晚",
+    "finder.say.company.two":
+        "两人同屏",
+    "finder.say.company.kid":
+        "给孩子玩",
+    "finder.say.skill.MEMORY":
+        "练记忆力",
+    "finder.say.skill.LOGIC":
+        "烧脑挑战",
+    "finder.say.skill.MATH":
+        "练心算",
+    "finder.say.skill.LANGUAGE":
+        "学英语单词",
+    "finder.say.skill.REFLEX":
+        "练反应力",
+    "finder.say.skill.CREATIVITY":
+        "创意装扮",
+    "finder.say.path.on":
+        "分阶段计划",
+    "finder.kidAge":
+        "{age}岁孩子",
+    "finder.why.mood.chill":
+        "节奏慢，不着急",
+    "finder.why.mood.thrill":
+        "节奏快，考验反应",
+    "finder.why.time.short":
+        "一局很短，几分钟搞定",
+    "finder.why.time.long":
+        "关卡多，能玩很久",
+    "finder.why.company.two":
+        "两人同屏对战",
+    "finder.why.company.kid":
+        "无年龄限制",
+    "finder.why.topic":
+        "符合“{topic}”",
+    "finder.you":
+        "你",
+    "finder.bot":
+        "找游戏助手",
+    "finder.understood":
+        "我理解你想要：",
+    "finder.found":
+        "最合适的 {count} 款，第一款最贴合。",
+    "finder.none":
+        "还没有完全符合的游戏，试着去掉上面一个条件。",
+    "finder.remove":
+        "去掉：{label}",
+    "finder.more":
+        "继续细化",
+    "finder.playFirst":
+        "立即开玩",
+    "finder.typing":
+        "理解为",
+    "finder.planBelow":
+        "分阶段计划就在下方。",
+    "finder.note":
+        "推荐依据精选库中游戏的类别、年龄分级和名称，不使用你的个人数据。",
+    "finder.reset":
+        "换个问题",
+    "finder.tryAsking":
+        "试着问",
+    "chat.open":
+        "问 Chip 玩什么",
+    "chat.title":
+        "Chip · 找游戏",
+    "chat.subtitle":
+        "按你的喜好挑游戏",
+    "chat.greeting":
+        "你好，我是 Chip！今天想玩什么？告诉我你的心情、有几分钟、或和谁一起玩。",
+    "chat.placeholder":
+        "给 Chip 发消息…",
+    "chat.send":
+        "发送",
+    "chat.close":
+        "关闭助手",
+    "chat.clear":
+        "重新开始",
+    "chat.thinking":
+        "Chip 正在挑游戏…",
+    "chat.titleHits":
+        "找到了名字相近的游戏：",
+    "chat.nothing":
+        "这句话我还没找到游戏。试试说心情、时间或和谁一起玩？",
+    "chat.error":
+        "网络不稳，暂时没能挑选。请重试。",
+    "chat.retry":
+        "重试",
+    "chat.seeAll":
+        "查看全部",
+    "chat.privacy":
+        "仅保存在本设备，关闭标签页即清除。",
+    "chat.aiLabel":
+        "由 Claude AI 理解 · 游戏来自精选库",
 };
 
 export default zh;

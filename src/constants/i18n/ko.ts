@@ -2871,6 +2871,126 @@ const ko: Catalogue = {
         "게임 카테고리",
     "events.upcoming":
         "곧 시작",
+    "finder.title":
+        "오늘은 뭘 하고 싶어요?",
+    "finder.lead":
+        "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
+    "finder.example1":
+        "5분 있어요, 잔잔한 거",
+    "finder.example2":
+        "한 기기로 둘이 하는 게임",
+    "finder.example3":
+        "6살 아이 기억력 훈련",
+    "finder.example4":
+        "저녁 내내 할 짜릿한 레이싱",
+    "finder.group.mood":
+        "기분",
+    "finder.group.time":
+        "시간",
+    "finder.group.company":
+        "누구와",
+    "finder.group.skill":
+        "훈련",
+    "finder.say.mood.chill":
+        "잔잔하게",
+    "finder.say.mood.thrill":
+        "빠르고 짜릿하게",
+    "finder.say.time.short":
+        "딱 5분",
+    "finder.say.time.long":
+        "저녁 내내",
+    "finder.say.company.two":
+        "한 기기로 둘이",
+    "finder.say.company.kid":
+        "아이와 함께",
+    "finder.say.skill.MEMORY":
+        "기억력 훈련",
+    "finder.say.skill.LOGIC":
+        "두뇌 도전",
+    "finder.say.skill.MATH":
+        "암산 연습",
+    "finder.say.skill.LANGUAGE":
+        "영어 단어 익히기",
+    "finder.say.skill.REFLEX":
+        "순발력 키우기",
+    "finder.say.skill.CREATIVITY":
+        "만들고 꾸미기",
+    "finder.say.path.on":
+        "단계별 코스",
+    "finder.kidAge":
+        "{age}살 아이",
+    "finder.why.mood.chill":
+        "느긋한 템포",
+    "finder.why.mood.thrill":
+        "빠른 템포, 순발력",
+    "finder.why.time.short":
+        "짧은 판, 몇 분이면 끝",
+    "finder.why.time.long":
+        "스테이지가 많아요",
+    "finder.why.company.two":
+        "한 기기로 2인 플레이",
+    "finder.why.company.kid":
+        "연령 제한 없음",
+    "finder.why.topic":
+        "“{topic}”에 맞음",
+    "finder.you":
+        "나",
+    "finder.bot":
+        "게임 찾기 도우미",
+    "finder.understood":
+        "이렇게 이해했어요:",
+    "finder.found":
+        "가장 잘 맞는 {count}개. 첫 번째가 제일 잘 맞아요.",
+    "finder.none":
+        "아직 모두 맞는 게임이 없어요. 위 조건 하나를 빼 보세요.",
+    "finder.remove":
+        "빼기: {label}",
+    "finder.more":
+        "더 좁히기",
+    "finder.playFirst":
+        "바로 플레이",
+    "finder.typing":
+        "이해한 내용",
+    "finder.planBelow":
+        "단계별 코스는 바로 아래에 있어요.",
+    "finder.note":
+        "엄선 라이브러리의 장르, 연령, 제목으로 골라요. 개인 정보는 쓰지 않아요.",
+    "finder.reset":
+        "다른 질문",
+    "finder.tryAsking":
+        "이렇게 물어보세요",
+    "chat.open":
+        "칩에게 묻기",
+    "chat.title":
+        "칩 · 게임 찾기",
+    "chat.subtitle":
+        "취향에 맞는 게임을 골라요",
+    "chat.greeting":
+        "안녕, 나는 칩이야! 오늘 뭐 하고 싶어? 기분이나 남은 시간, 누구랑 하는지 알려 줘.",
+    "chat.placeholder":
+        "칩에게 메시지…",
+    "chat.send":
+        "보내기",
+    "chat.close":
+        "닫기",
+    "chat.clear":
+        "처음부터",
+    "chat.thinking":
+        "칩이 고르는 중…",
+    "chat.titleHits":
+        "비슷한 이름의 게임을 찾았어요:",
+    "chat.nothing":
+        "아직 못 찾았어요. 기분, 시간, 함께할 사람으로 말해 볼래요?",
+    "chat.error":
+        "연결이 끊겼어요. 다시 시도해 주세요.",
+    "chat.retry":
+        "다시 시도",
+    "chat.seeAll":
+        "전체 보기",
+    "chat.privacy":
+        "탭을 닫을 때까지 이 기기에만 저장돼요.",
+    "chat.aiLabel":
+        "Claude AI가 이해 · 게임은 엄선 라이브러리에서",
 };
 
 export default ko;
