@@ -26,6 +26,7 @@ import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
 import { PinButton } from '@/src/components/play/pin-button';
+import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
 
 /** A3: after this long without `load`, offer lighter games. */
 const SLOW_HINT_MS = 5000;
@@ -74,11 +75,20 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const fullscreen = () => {
         const el = stageRef.current;
         if (!el) return;
+        renewAwake();
         if (document.fullscreenElement) void document.exitFullscreen();
-        else if (el.requestFullscreen) void el.requestFullscreen().catch(() => undefined);
+        else if (el.requestFullscreen) void el.requestFullscreen().then(lockCurrentOrientation).catch(() => undefined);
         else frameRef.current?.scrollIntoView({ block: 'start' }); // iPhone Safari: no element fullscreen
         session.track('fullscreen', { gameSlug: game.id });
     };
+    // Leaving fullscreen by Esc or the system back gesture also frees rotation.
+    useEffect(() => {
+        const onChange = () => {
+            if (!document.fullscreenElement) unlockOrientation();
+        };
+        document.addEventListener('fullscreenchange', onChange);
+        return () => document.removeEventListener('fullscreenchange', onChange);
+    }, []);
     /**
      * The frame is mounted on the client only. In server HTML it could finish
      * loading before React attaches onLoad: the load would go unseen and the
@@ -87,6 +97,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
      */
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
+    // Screen stays on while the game is open (20 minutes, renewed by our controls).
+    const { renew: renewAwake } = useScreenAwake(mounted);
 
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
     const identity = player?.identity ?? null;
@@ -154,6 +166,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     }, [frameLoaded]);
 
     const playAgain = () => {
+        renewAwake();
         session.closeResult();
         setFrameKey((k) => k + 1);
     };
