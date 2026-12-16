@@ -1308,37 +1308,11 @@ const fr: Catalogue = {
     "passport.badge6Desc":
         "Partagez 10 parcours avec des amis",
     "nav.playground":
-        "Aire de jeu",
+        "Créer un jeu",
     "playground.title":
-        "Aire de curation",
+        "Crée ton jeu",
     "playground.subtitle":
-        "Game9K Portal évalue les jeux selon 5 critères — sur l’appareil, directement depuis le catalogue.",
-    "playground.stepOf":
-        "Étape {current}/{total}",
-    "playground.criteriaTitle":
-        "Critères Portal",
-    "playground.c1":
-        "Profil complet — titre + description",
-    "playground.c2":
-        "Porte un axe compétence ou vertu",
-    "playground.c3":
-        "Image sûre (HTTPS)",
-    "playground.c4":
-        "Prêt pour sandbox (HTTPS)",
-    "playground.c5":
-        "Description avec vrais détails",
-    "playground.score":
-        "{passed}/5 critères remplis",
-    "playground.verdict":
-        "Atteint le standard Game9K Portal",
-    "playground.verdictFail":
-        "En deçà du standard — à revoir",
-    "playground.next":
-        "Jeu suivant",
-    "playground.play":
-        "Jouer",
-    "playground.note":
-        "Les critères tournent sur cette page — aucune API à la lecture, aucune donnée ne quitte l’appareil.",
+        "Dessine tes niveaux et envoie le lien à tes amis. Les studios peuvent tester ici leur jeu avant de l'envoyer.",
     "pagination.prev":
         "Page précédente",
     "pagination.next":

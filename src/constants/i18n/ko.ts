@@ -1308,37 +1308,11 @@ const ko: Catalogue = {
     "passport.badge6Desc":
         "친구와 플랜 10개 공유하기",
     "nav.playground":
-        "플레이그라운드",
+        "게임 만들기",
     "playground.title":
-        "큐레이션 플레이그라운드",
+        "나만의 게임 만들기",
     "playground.subtitle":
-        "Game9K Portal가 5개 기준으로 게임을 심사 — 전부 기기에서, 카탈로그 데이터로.",
-    "playground.stepOf":
-        "스텝 {current}/{total}",
-    "playground.criteriaTitle":
-        "Portal 기준",
-    "playground.c1":
-        "프로필 완비 — 제목 + 설명",
-    "playground.c2":
-        "기술 또는 미덕 축이 있음",
-    "playground.c3":
-        "안전한 이미지 (HTTPS)",
-    "playground.c4":
-        "샌드박스 준비 (HTTPS)",
-    "playground.c5":
-        "설명에 실제 세부사항",
-    "playground.score":
-        "기준 {passed}/5 충족",
-    "playground.verdict":
-        "Game9K Portal 기준 충족",
-    "playground.verdictFail":
-        "기준 미달 — 재검토 필요",
-    "playground.next":
-        "다음 게임",
-    "playground.play":
-        "지금 시작",
-    "playground.note":
-        "기준은 이 페이지에서 실행 — 열람 중 API 호출 없음, 데이터가 기기를 떠나지 않음.",
+        "직접 스테이지를 그리고 친구에게 링크를 보내세요. 스튜디오는 제출 전에 여기서 게임을 시험할 수 있어요.",
     "pagination.prev":
         "이전 페이지",
     "pagination.next":

@@ -1308,37 +1308,11 @@ const hi: Catalogue = {
     "passport.badge6Desc":
         "दोस्तों के साथ 10 प्लान साझा करें",
     "nav.playground":
-        "प्लेग्राउंड",
+        "गेम बनाएँ",
     "playground.title":
-        "क्यूरेशन प्लेग्राउंड",
+        "अपना गेम बनाएँ",
     "playground.subtitle":
-        "Game9K Portal 5 मानदंडों से गेम की समीक्षा करता है — सब कुछ डिवाइस पर, कैटलॉग से।",
-    "playground.stepOf":
-        "चरण {current}/{total}",
-    "playground.criteriaTitle":
-        "Portal मानदंड",
-    "playground.c1":
-        "पूरा प्रोफ़ाइल — नाम + विवरण",
-    "playground.c2":
-        "कौशल या सद्गुण अक्ष हो",
-    "playground.c3":
-        "सुरक्षित छवि (HTTPS)",
-    "playground.c4":
-        "सैंडबॉक्स-तैयार (HTTPS)",
-    "playground.c5":
-        "विवरण में असली बारीकी",
-    "playground.score":
-        "{passed}/5 मानदंड पूरे",
-    "playground.verdict":
-        "Game9K Portal मानक पूरा",
-    "playground.verdictFail":
-        "मानक पूरा नहीं — दोबारा देखें",
-    "playground.next":
-        "अगला गेम",
-    "playground.play":
-        "अभी खेलें",
-    "playground.note":
-        "मानदंड इसी पेज पर चलते हैं — देखते समय कोई API कॉल नहीं, डेटा डिवाइस से बाहर नहीं जाता।",
+        "अपने लेवल बनाएँ और दोस्तों को लिंक भेजें। स्टूडियो भेजने से पहले अपना गेम यहाँ आज़मा सकते हैं।",
     "pagination.prev":
         "पिछला पृष्ठ",
     "pagination.next":
