@@ -3021,6 +3021,20 @@ const pt: Catalogue = {
         "Vermelho–verde, protan (o vermelho parece escuro)",
     "play.colorVision.tritan":
         "Azul–amarelo, tritan",
+    "play.controls":
+        "Controles",
+    "play.control.arrows":
+        "Setas",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Barra de espaço",
+    "play.control.mouse":
+        "Mouse",
+    "play.control.touch":
+        "Toque, deslize",
+    "play.control.drag":
+        "Arrastar e soltar",
 };
 
 export default pt;

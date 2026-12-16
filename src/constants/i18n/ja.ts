@@ -3021,6 +3021,20 @@ const ja: Catalogue = {
         "赤緑・1型（赤が暗く見える）",
     "play.colorVision.tritan":
         "青黄・3型",
+    "play.controls":
+        "操作方法",
+    "play.control.arrows":
+        "矢印キー",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "スペースキー",
+    "play.control.mouse":
+        "マウス",
+    "play.control.touch":
+        "タップ・スワイプ",
+    "play.control.drag":
+        "ドラッグ＆ドロップ",
 };
 
 export default ja;

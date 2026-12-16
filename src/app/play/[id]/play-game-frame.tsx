@@ -26,6 +26,7 @@ import type { ShareTarget } from '@/src/components/share/share-sheet';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
 import { PinButton } from '@/src/components/play/pin-button';
+import { controlsFor, type Control } from '@/src/lib/catalog/controls';
 import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
 import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
 
@@ -36,6 +37,16 @@ const GameReviews = dynamic(() => import('@/src/components/game-reviews').then((
     loading: () => <div id="reviews-section" className="min-h-40" aria-hidden />,
 });
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
+
+const CONTROL_ICON: Record<Control, string> = { arrows: '⬆️', wasd: '⌨️', space: '␣', mouse: '🖱️', touch: '👆', drag: '✋' };
+const CONTROL_KEY = {
+    arrows: 'play.control.arrows',
+    wasd: 'play.control.wasd',
+    space: 'play.control.space',
+    mouse: 'play.control.mouse',
+    touch: 'play.control.touch',
+    drag: 'play.control.drag',
+} as const satisfies Record<Control, string>;
 
 /** A3: after this long without `load`, offer lighter games. */
 const SLOW_HINT_MS = 5000;
@@ -154,6 +165,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     // D3: under-18 limits and the guest break reminder.
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
+    const controls = controlsFor(game.description);
     // The screen may sleep again during a break or once today's time is up.
     const { renew: renewAwake } = useScreenAwake(mounted && !stopped && guard.state.kind !== 'break');
     // A minor waits for the all-device check before the game starts.
@@ -450,6 +462,17 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </Link>
                             )}
                         </div>
+                        {controls.length > 0 ? (
+                            <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-color_text_sec">
+                                <span className="font-medium text-color_text">{t('play.controls')}:</span>
+                                {controls.map((c) => (
+                                    <span key={c} className="inline-flex items-center gap-1 rounded-full border border-border_detail px-2 py-0.5 text-color_text">
+                                        <span aria-hidden>{CONTROL_ICON[c]}</span>
+                                        {t(CONTROL_KEY[c])}
+                                    </span>
+                                ))}
+                            </p>
+                        ) : null}
                         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                             {/* Keyboard players only: touch screens have no use for it. */}
                             <p className="hidden text-xs text-color_text_sec pointer-fine:block">{t('play.keysHint')}</p>

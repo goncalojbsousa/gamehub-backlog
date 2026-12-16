@@ -3021,6 +3021,20 @@ const it: Catalogue = {
         "Rosso–verde, protan (il rosso sembra scuro)",
     "play.colorVision.tritan":
         "Blu–giallo, tritan",
+    "play.controls":
+        "Comandi",
+    "play.control.arrows":
+        "Frecce",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Barra spaziatrice",
+    "play.control.mouse":
+        "Mouse",
+    "play.control.touch":
+        "Tocca, scorri",
+    "play.control.drag":
+        "Trascina e rilascia",
 };
 
 export default it;

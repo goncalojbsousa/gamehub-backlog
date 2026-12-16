@@ -3021,6 +3021,20 @@ const ko: Catalogue = {
         "적록, 적색형 (빨강이 어둡게 보임)",
     "play.colorVision.tritan":
         "청황색형",
+    "play.controls":
+        "조작",
+    "play.control.arrows":
+        "방향키",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "스페이스 바",
+    "play.control.mouse":
+        "마우스",
+    "play.control.touch":
+        "탭, 스와이프",
+    "play.control.drag":
+        "끌어서 놓기",
 };
 
 export default ko;

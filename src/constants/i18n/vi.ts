@@ -3023,6 +3023,20 @@ const vi = {
         "Đỏ – lục (đỏ trông tối)",
     "play.colorVision.tritan":
         "Lam – vàng",
+    "play.controls":
+        "Điều khiển",
+    "play.control.arrows":
+        "Phím mũi tên",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Phím cách",
+    "play.control.mouse":
+        "Chuột",
+    "play.control.touch":
+        "Chạm, vuốt",
+    "play.control.drag":
+        "Kéo thả",
 };
 
 export type TranslationKey = keyof typeof vi;

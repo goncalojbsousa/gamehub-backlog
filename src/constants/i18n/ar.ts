@@ -3021,6 +3021,20 @@ const ar: Catalogue = {
         "أحمر–أخضر، بروتان (الأحمر يبدو داكنًا)",
     "play.colorVision.tritan":
         "أزرق–أصفر، تريتان",
+    "play.controls":
+        "التحكم",
+    "play.control.arrows":
+        "مفاتيح الأسهم",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "مفتاح المسافة",
+    "play.control.mouse":
+        "الفأرة",
+    "play.control.touch":
+        "انقر، اسحب",
+    "play.control.drag":
+        "اسحب وأفلت",
 };
 
 export default ar;

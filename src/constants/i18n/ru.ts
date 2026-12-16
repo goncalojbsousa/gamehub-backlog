@@ -3021,6 +3021,20 @@ const ru: Catalogue = {
         "Красный–зелёный, протан (красный кажется тёмным)",
     "play.colorVision.tritan":
         "Синий–жёлтый, тритан",
+    "play.controls":
+        "Управление",
+    "play.control.arrows":
+        "Стрелки",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Пробел",
+    "play.control.mouse":
+        "Мышь",
+    "play.control.touch":
+        "Касание, свайп",
+    "play.control.drag":
+        "Перетаскивание",
 };
 
 export default ru;

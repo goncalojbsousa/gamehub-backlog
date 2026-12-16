@@ -3021,6 +3021,20 @@ const zh: Catalogue = {
         "红绿色弱·红色型（红色偏暗）",
     "play.colorVision.tritan":
         "蓝黄色弱",
+    "play.controls":
+        "操作",
+    "play.control.arrows":
+        "方向键",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "空格键",
+    "play.control.mouse":
+        "鼠标",
+    "play.control.touch":
+        "点击、滑动",
+    "play.control.drag":
+        "拖放",
 };
 
 export default zh;

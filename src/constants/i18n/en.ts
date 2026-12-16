@@ -3021,6 +3021,20 @@ const en: Catalogue = {
         "Red–green (reds look dark)",
     "play.colorVision.tritan":
         "Blue–yellow",
+    "play.controls":
+        "Controls",
+    "play.control.arrows":
+        "Arrow keys",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Space bar",
+    "play.control.mouse":
+        "Mouse",
+    "play.control.touch":
+        "Tap, swipe",
+    "play.control.drag":
+        "Drag and drop",
 };
 
 export default en;

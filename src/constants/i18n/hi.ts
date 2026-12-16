@@ -3021,6 +3021,20 @@ const hi: Catalogue = {
         "लाल–हरा, प्रोटन (लाल गहरा दिखता है)",
     "play.colorVision.tritan":
         "नीला–पीला, ट्राइटन",
+    "play.controls":
+        "नियंत्रण",
+    "play.control.arrows":
+        "एरो कुंजियाँ",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "स्पेस बार",
+    "play.control.mouse":
+        "माउस",
+    "play.control.touch":
+        "टैप, स्वाइप",
+    "play.control.drag":
+        "खींचें और छोड़ें",
 };
 
 export default hi;

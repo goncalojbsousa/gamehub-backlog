@@ -3021,6 +3021,20 @@ const fr: Catalogue = {
         "Rouge–vert, protan (le rouge paraît sombre)",
     "play.colorVision.tritan":
         "Bleu–jaune, tritan",
+    "play.controls":
+        "Commandes",
+    "play.control.arrows":
+        "Flèches",
+    "play.control.wasd":
+        "W A S D",
+    "play.control.space":
+        "Barre d’espace",
+    "play.control.mouse":
+        "Souris",
+    "play.control.touch":
+        "Toucher, glisser",
+    "play.control.drag":
+        "Glisser-déposer",
 };
 
 export default fr;
