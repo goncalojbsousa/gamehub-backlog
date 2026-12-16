@@ -3061,6 +3061,12 @@ const en: Catalogue = {
         "Close",
     "planet.hint":
         "Drag to turn, pinch or scroll to zoom",
+    // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
 };
 
 export default en;
