@@ -1803,6 +1803,10 @@ const ja: Catalogue = {
         "セレクション トップ10",
     "home.top10Sub":
         "プレイヤーの評価と配信元のランキング順です。",
+    "home.together":
+        "1台で2人プレイ",
+    "home.togetherSub":
+        "親子でも、友だち同士でも。キーボードが必要なゲームもあります。",
     "home.because":
         "「{game}」をプレイしたあなたへ",
     "home.shelf.continue":
@@ -2499,6 +2503,8 @@ const ja: Catalogue = {
         "採点方法は公開。友だち招待に現金報酬はなく、利用者数を作り上げることもありません。",
     "adm.tabCuration":
         "ゲーム審査",
+    "cur.outside":
+        "セレクション外：「注目」を選ぶと表示されます",
     "cur.shelf.FEATURED":
         "注目",
     "cur.shelf.SHELF":

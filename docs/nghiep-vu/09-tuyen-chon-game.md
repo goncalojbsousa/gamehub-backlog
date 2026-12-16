@@ -6,8 +6,8 @@ Ngày: 16/12/2026. Chủ dự án yêu cầu: game trên Game9K phải là game 
 
 | | Trước | Sau |
 |---|---|---|
-| Game được đưa ra | 1.782 | 307: 302 game đối tác, 4 game nhà, campus 3D |
-| Nguồn | GamePix, GameMonetize, HTMLGames | GamePix (268), HTMLGames (34) |
+| Game được đưa ra | 1.782 | 305: 300 game đối tác, 4 game nhà, campus 3D |
+| Nguồn | GamePix, GameMonetize, HTMLGames | GamePix (266), HTMLGames (34) |
 | Thẻ game hiện | “Đang thử” | tỷ lệ người chơi thích và số lượt chấm thật |
 
 Không xóa gì. Game cũ vẫn mở được từ link đã chia sẻ, lịch sử và danh sách yêu thích; chỉ không còn trong danh mục, tìm kiếm, gợi ý, thử thách ngày và sitemap (trang có thẻ `noindex`).
@@ -19,6 +19,8 @@ Không xóa gì. Game cũ vẫn mở được từ link đã chia sẻ, lịch s
 3. Loại: không chơi được trên điện thoại, cờ bạc, game bài, súng, máu me, kinh dị, nhái thương hiệu, chat hoặc chơi với người lạ.
 4. Xem từng tên, mô tả, bìa: `LEAVE_OUT` trong `tools/catalog/editorial.mjs` ghi game bị bỏ.
 5. HTMLGames không công bố số liệu nên chỉ chọn 34 game trí tuệ kinh điển, sau khi mở từng game xem (`HAND_PICKED`). GameMonetize cũng không có số liệu nên không lấy game nào.
+
+Ngày 16/12/2026 đã mở cả 268 game GamePix ở cỡ màn hình điện thoại: game nào cũng tới màn hình bắt đầu. Hai game có chơi mạng với người lạ bị bỏ sau đó.
 
 **Giới hạn cần nhớ:** chưa ai chơi hết từng game. Trang `/parents` nói rõ điều này.
 
@@ -34,6 +36,7 @@ Lệnh tải số liệu (khoảng 10 phút lần đầu), rồi ghi `src/data/s
 
 - **Game chọn hôm nay:** mỗi ngày một game cho mọi lứa tuổi, xoay vòng 60 game đầu bảng.
 - **Top 10:** xếp theo điểm ở mục 2, mỗi thể loại tối đa 2 game. Game nhà và game HTMLGames không có số liệu nên không vào Top 10.
+- **Hai người chơi chung một máy:** 12 game mà nhà phát hành mô tả là chơi được hai người trên một thiết bị (điều 6: cha mẹ chơi cùng con). Danh sách ở `TOGETHER_IDS` trong `src/lib/shelves/lobby.ts`.
 - **Vì bạn đã chơi…:** cùng thể loại với game gần nhất, bỏ game đã chơi trên máy này.
 - **Hàng theo thể loại:** thể thao, đua xe, phiêu lưu, thời trang.
 

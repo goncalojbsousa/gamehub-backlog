@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
-import { getAnyPlayComboGame } from '@/src/data/playcombo-games';
+import { getAnyPlayComboGame, isSelectedGame } from '@/src/data/playcombo-games';
 import { studioGames } from '@/src/lib/catalog/studio';
 import { trialAdvice } from '@/src/lib/catalog/shared';
 import { CURATION_PAGE, SHELVES, matchesQuery, sortQueue, type CurationRow } from '@/src/lib/admin/curation';
@@ -50,6 +50,7 @@ export async function GET(request: Request) {
                 t: s?.t ?? null,
                 sessions: s?.sampleSessions ?? 0,
                 updatedAt: c.updatedAt.toISOString(),
+                outside: !sg && !isSelectedGame(c.gameSlug),
                 studioTrialEndsAt: sg?.trialEndsAt ?? null,
                 advice: sg && c.shelf === 'TRIAL' ? trialAdvice(s?.q ?? null, new Date(sg.trialEndsAt), now) : null,
             };

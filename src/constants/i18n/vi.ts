@@ -1805,6 +1805,10 @@ const vi = {
         "Top 10 trong kho tuyển chọn",
     "home.top10Sub":
         "Xếp theo lượt thích của người chơi và điểm xếp hạng của nhà phát hành.",
+    "home.together":
+        "Hai người chơi chung một máy",
+    "home.togetherSub":
+        "Ba mẹ với con, hoặc hai người bạn. Vài game cần bàn phím.",
     "home.because":
         "Vì bạn đã chơi {game}",
     "home.shelf.continue":
@@ -2501,6 +2505,8 @@ const vi = {
         "Cách chấm điểm công khai, không thưởng tiền khi mời bạn, không số người dùng ảo.",
     "adm.tabCuration":
         "Duyệt game",
+    "cur.outside":
+        "Ngoài kho tuyển chọn: chọn “Nổi bật” để đưa lên kệ",
     "cur.shelf.FEATURED":
         "Nổi bật",
     "cur.shelf.SHELF":

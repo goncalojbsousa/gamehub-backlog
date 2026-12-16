@@ -1803,6 +1803,10 @@ const ko: Catalogue = {
         "엄선 게임 톱 10",
     "home.top10Sub":
         "플레이어 투표와 배급사 순위를 기준으로 정렬했습니다.",
+    "home.together":
+        "한 기기로 둘이서",
+    "home.togetherSub":
+        "부모와 아이, 또는 친구 둘이서. 일부 게임은 키보드가 필요해요.",
     "home.because":
         "{game}을(를) 플레이하셨다면",
     "home.shelf.continue":
@@ -2499,6 +2503,8 @@ const ko: Catalogue = {
         "채점 방식은 공개되고, 친구 초대에 현금 보상이 없으며, 이용자 수를 꾸며 내지 않아요.",
     "adm.tabCuration":
         "게임 심사",
+    "cur.outside":
+        "엄선 목록 밖: ‘추천’을 선택하면 진열돼요",
     "cur.shelf.FEATURED":
         "추천",
     "cur.shelf.SHELF":
