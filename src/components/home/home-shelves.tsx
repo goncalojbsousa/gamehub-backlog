@@ -157,6 +157,7 @@ export function HomeShelves({
             id={shelf.id}
             title={t(`home.shelf.${shelf.id}` as TranslationKey)}
             subtitle={t(`home.shelf.${shelf.id}Sub` as TranslationKey)}
+            href={`/games?shelf=${shelf.id}`}
             games={shelf.games}
             onOpen={track(shelf.id)}
           />
@@ -184,7 +185,7 @@ export function HomeShelves({
               <li key={c.id}>
                 <Link
                   href={`/games?category=${c.id}`}
-                  className="inline-flex items-center rounded-full border border-border_detail px-3 py-1.5 text-sm text-color_text hover:bg-color_hover"
+                  className="inline-flex min-h-11 items-center rounded-full border border-border_detail px-4 text-sm text-color_text hover:bg-color_hover"
                 >
                   {categoryLabel(c.id, t)}
                 </Link>

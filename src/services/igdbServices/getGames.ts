@@ -28,15 +28,71 @@ interface Deal {
     salePrice: string;
 }
 
+/** The same games with their lowest current Steam price, where there is one. */
+export async function attachPrices(games: Game[]): Promise<Game[]> {
+    // Extract Steam app IDs from game websites for price lookup
+    const steamIds = games.flatMap((game: Game) => {
+        const steamSite = game.websites?.find((site: Website) => site.type === 13);
+        if (steamSite) {
+            // Extract Steam app ID from the URL using regex
+            const match = steamSite.url.match(/\/(app|bundle)\/(\d+)/i);
+            return match ? match[2].toLowerCase() : [];
+        }
+        return [];
+    });
+
+    // Debug logging for Steam ID extraction
+    console.log(`[DEBUG] Games list - Steam IDs found:`, steamIds.length, 'unique IDs');
+
+    // Fetch pricing data from CheapShark for Steam games
+    let prices: Record<string, string> = {};
+    if (steamIds.length > 0) {
+        try {
+            const allDeals = await optional(6000, fetchAllDeals(steamIds), []);
+            console.log(`[DEBUG] Found ${allDeals.length} deals for ${steamIds.length} Steam IDs`);
+            
+            // Create price lookup map, keeping the lowest price for each game
+            prices = allDeals.reduce((acc: Record<string, string>, deal: Deal) => {
+                const steamAppID = deal.steamAppID.toLowerCase();
+                if (!acc[steamAppID] || parseFloat(deal.salePrice) < parseFloat(acc[steamAppID])) {
+                    acc[steamAppID] = deal.salePrice;
+                }
+                return acc;
+            }, {});
+        } catch (error) {
+            console.error('Error fetching deals from CheapShark:', error);
+            // Continue without prices if deals fetch fails
+        }
+    } else {
+        console.log(`[DEBUG] No Steam IDs found for games list`);
+    }
+
+    // Enhance game data with pricing information
+    return games.map((game: Game) => {
+        const steamSite = game.websites?.find((site: Website) => site.type === 13);
+        if (steamSite) {
+            const match = steamSite.url.match(/\/app\/(\d+)/i);
+            if (match) {
+                const steamId = match[1].toLowerCase();
+                if (prices[steamId]) {
+                    return { ...game, price: prices[steamId] };
+                }
+            }
+        }
+        return game;
+    });
+}
+
 /**
  * Fetches games list from IGDB API with optional price data from CheapShark
  * Supports multiple list types and includes rate limiting and error handling
  * 
  * @param listTypes - Array of list types to fetch (popular, recent, etc.)
  * @param limit - Total number of games to fetch (distributed across list types)
+ * @param withPrices - Look up Steam prices too; a long list leaves them to the page that shows it
  * @returns Promise resolving to grouped game data with pricing information
  */
-export const fetchGamesList = async (listTypes: ListType[], limit: number = 20) => {
+export const fetchGamesList = async (listTypes: ListType[], limit: number = 20, withPrices = true) => {
     // Skip rate limiting for server-side requests
     // Rate limiting should only apply to client-side API calls
 
@@ -134,57 +190,7 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20) 
         const data: Game[] = responses;
         const flattenedData: Game[] = data.flat();
 
-        // Extract Steam app IDs from game websites for price lookup
-        const steamIds = flattenedData.flatMap((game: Game) => {
-            const steamSite = game.websites?.find((site: Website) => site.type === 13);
-            if (steamSite) {
-                // Extract Steam app ID from the URL using regex
-                const match = steamSite.url.match(/\/(app|bundle)\/(\d+)/i);
-                return match ? match[2].toLowerCase() : [];
-            }
-            return [];
-        });
-
-        // Debug logging for Steam ID extraction
-        console.log(`[DEBUG] Games list - Steam IDs found:`, steamIds.length, 'unique IDs');
-
-        // Fetch pricing data from CheapShark for Steam games
-        let prices: Record<string, string> = {};
-        if (steamIds.length > 0) {
-            try {
-                const allDeals = await optional(6000, fetchAllDeals(steamIds), []);
-                console.log(`[DEBUG] Found ${allDeals.length} deals for ${steamIds.length} Steam IDs`);
-                
-                // Create price lookup map, keeping the lowest price for each game
-                prices = allDeals.reduce((acc: Record<string, string>, deal: Deal) => {
-                    const steamAppID = deal.steamAppID.toLowerCase();
-                    if (!acc[steamAppID] || parseFloat(deal.salePrice) < parseFloat(acc[steamAppID])) {
-                        acc[steamAppID] = deal.salePrice;
-                    }
-                    return acc;
-                }, {});
-            } catch (error) {
-                console.error('Error fetching deals from CheapShark:', error);
-                // Continue without prices if deals fetch fails
-            }
-        } else {
-            console.log(`[DEBUG] No Steam IDs found for games list`);
-        }
-
-        // Enhance game data with pricing information
-        const enhancedData = flattenedData.map((game: Game) => {
-            const steamSite = game.websites?.find((site: Website) => site.type === 13);
-            if (steamSite) {
-                const match = steamSite.url.match(/\/app\/(\d+)/i);
-                if (match) {
-                    const steamId = match[1].toLowerCase();
-                    if (prices[steamId]) {
-                        return { ...game, price: prices[steamId] };
-                    }
-                }
-            }
-            return game;
-        });
+        const enhancedData = withPrices ? await attachPrices(flattenedData) : flattenedData;
 
         // Group games into chunks for pagination/display
         const groupSize = 12;

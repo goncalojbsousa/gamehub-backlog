@@ -66,7 +66,9 @@ export function assembleShelves(
     signals: { q: Map<string, number>; rounds: Map<string, number>; medianRoundMs: Map<string, number> },
     now: Date,
     ageLimit: string,
-    studio: PlayComboGame[] = []
+    studio: PlayComboGame[] = [],
+    /** Every game that qualifies (the "see all" page) instead of what a rail needs. */
+    whole = false
 ): HomeShelves['shelves'] {
     // E2: approved studio games (TRIAL) take part like any other game.
     const category = new Map([...studio, ...playComboGames].map((g) => [g.id, g.category]));
@@ -100,6 +102,7 @@ export function assembleShelves(
     // can give them the discovery slots (E2: 10–15% of a shelf).
     const pick = (list: CurationRow[]) => {
         const sorted = list.map(toGame).sort(byBase);
+        if (whole) return sorted;
         const top = sorted.slice(0, SHELF_SIZE * 2);
         return [...top, ...sorted.slice(SHELF_SIZE * 2).filter((g) => g.trial).slice(0, MAX_TRIAL_EXTRA)];
     };
@@ -112,22 +115,30 @@ export function assembleShelves(
     return all.filter((s) => s.games.length >= SHELF_MIN);
 }
 
+/** Curation rows made up from the bundled catalogue, for when the database is unreachable. */
+function catalogueRows(): CurationRow[] {
+    return playComboGames.map((g) => ({
+        gameSlug: g.id,
+        shelf: 'SHELF',
+        ageRating: g.category === 'shooter' ? '12+' : 'ALL',
+        primarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[0] ?? null,
+        secondarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[1] ?? null,
+        hasResultSdk: isOwnGame(g.id),
+        updatedAt: new Date(0),
+    }));
+}
+const noSignals = () => ({ q: new Map(), rounds: new Map(), medianRoundMs: new Map() });
+
 /** Shelves from the bundled catalogue alone: used when the database is unreachable. */
 export function catalogueShelves(ageLimit: string, now: Date = new Date()): HomeShelves {
-    const rows: CurationRow[] = playComboGames
-        .filter((g) => g.category !== 'cards')
-        .map((g) => ({
-            gameSlug: g.id,
-            shelf: 'SHELF',
-            ageRating: g.category === 'shooter' ? '12+' : 'ALL',
-            primarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[0] ?? null,
-            secondarySkill: (OWN_GAME_SKILLS[g.id] ?? CATEGORY_SKILLS[g.category])?.[1] ?? null,
-            hasResultSdk: isOwnGame(g.id),
-            updatedAt: new Date(0),
-        }));
-    const empty = { q: new Map(), rounds: new Map(), medianRoundMs: new Map() };
-    return withGames({ generatedAt: now.toISOString(), source: 'catalogue', shelves: assembleShelves(rows, empty, now, ageLimit) });
+    return withGames({ generatedAt: now.toISOString(), source: 'catalogue', shelves: assembleShelves(catalogueRows(), noSignals(), now, ageLimit) });
 }
+
+/** Slugs of every game on each shelf, in shelf order: the "see all" pages. */
+export type ShelfLists = Partial<Record<HomeShelfId, string[]>>;
+export const toLists = (shelves: HomeShelves['shelves']): ShelfLists => Object.fromEntries(shelves.map((s) => [s.id, s.games.map((g) => g.slug)]));
+export const catalogueLists = (ageLimit: string, now: Date = new Date()): ShelfLists =>
+    toLists(assembleShelves(catalogueRows(), noSignals(), now, ageLimit, [], true));
 
 /** Attach card data for every shelf game (descriptions trimmed for the payload). */
 export function withGames(data: Omit<HomeShelves, 'games'>, studio: PlayComboGame[] = []): HomeShelves {

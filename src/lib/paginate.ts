@@ -23,3 +23,22 @@ export function paginate<T>(items: readonly T[], rawPage: number, perPage: numbe
     const start = (page - 1) * perPage;
     return { items: items.slice(start, start + perPage), page, totalPages, total };
 }
+
+/**
+ * Page numbers to show around the current one: always the first and the last,
+ * `siblings` on each side, and `null` where numbers are skipped. A gap of one
+ * page is shown as that page, since "…" would take the same room.
+ */
+export function pageWindow(page: number, totalPages: number, siblings: number): Array<number | null> {
+    const wanted = new Set([1, totalPages]);
+    for (let n = page - siblings; n <= page + siblings; n++) if (n >= 1 && n <= totalPages) wanted.add(n);
+    const out: Array<number | null> = [];
+    let last = 0;
+    for (const n of [...wanted].sort((a, b) => a - b)) {
+        if (n - last === 2) out.push(n - 1);
+        else if (n - last > 2) out.push(null);
+        out.push(n);
+        last = n;
+    }
+    return out;
+}
