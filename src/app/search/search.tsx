@@ -14,6 +14,7 @@ import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";
 import { targetKey } from '@/src/lib/gameTarget';
 import Link from "next/link";
+import IgdbUnavailable from '@/src/components/home/igdb-unavailable';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
 import { looksLikeIntent, type GamePlan } from '@/src/lib/gamePlanIntent';
@@ -24,6 +25,8 @@ interface SearchPageProps {
     /** Shared-plan context line (`&note=`), rendered inert above the plan. */
     note?: string | null;
     games?: Game[];
+    /** IGDB could not be reached: `games` is empty because it is unknown, not because nothing matched. */
+    igdbFailed?: boolean;
     /** Instant-play hits, resolved on the server before the IGDB request runs. */
     arcadeGames?: PlayComboGame[];
     /** Game Plan for an intent-like term, built on the server. */
@@ -37,7 +40,7 @@ interface SearchPageProps {
     };
 }
 
-export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games, arcadeGames = [], plan = null, initialFilters }) => {
+export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games, igdbFailed = false, arcadeGames = [], plan = null, initialFilters }) => {
     const [searchTerm, setSearchTerm] = useState(term || "");
     const [selectedFilters, setSelectedFilters] = useState(initialFilters);
     const [isFiltersOpen, setIsFiltersOpen] = useState(false);
@@ -48,6 +51,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
     // undifferentiated wall, and empty categories are already dropped.
     const arcadeGroups = groupArcadeByCategory(arcadeGames);
     
+    const resultCount = (games?.length ?? 0) + arcadeGames.length;
+
     // Get game IDs for status tracking
     const gameIds = games ? games.map(game => game.id) : [];
     
@@ -147,8 +152,10 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                     </button>
                                 </form>
 
-                                {/* Search Results Summary */}
-                                {term && (
+                                {/* Search Results Summary. Left out when IGDB failed and
+                                    nothing else matched: "no games match" would be a claim
+                                    we cannot make, and the notice below says what happened. */}
+                                {term && !(igdbFailed && resultCount === 0) && (
                                     <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                         <div className="flex items-center gap-2">
                                             <span className="text-color_text_sec text-sm">
@@ -160,9 +167,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                                     server-rendered page cannot know that a title
                                                     does not exist anywhere, and this line used to
                                                     state exactly that. */}
-                                                {((games?.length ?? 0) + arcadeGames.length) > 0 ? (
+                                                {resultCount > 0 ? (
                                                     <>
-                                                        {t('search.resultsFor', { count: (games?.length ?? 0) + arcadeGames.length, term })}
+                                                        {t('search.resultsFor', { count: resultCount, term })}
                                                     </>
                                                 ) : (
                                                     /* 0 results means the search is over (results are
@@ -173,7 +180,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                                 )}
                                             </span>
                                         </div>
-                                        {((games?.length ?? 0) + arcadeGames.length) > 0 && (
+                                        {resultCount > 0 && (
                                             <div className="flex items-center gap-2">
                                                 <span className="text-xs text-color_text_sec bg-color_main px-2 py-1 rounded-full">
                                                     {t('search.filtersActive', { count: Object.values(selectedFilters).reduce((total, filters) => total + filters.length, 0) })}
@@ -264,6 +271,17 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
 
                         {/* Games Results */}
                         <div className="flex-1">
+                            {/* Above the hits, not in the IGDB grid's place: that spot can
+                                be several screens down, under the arcade block. */}
+                            {igdbFailed && (
+                                <div role="status" className="mb-8 rounded-xl border border-border_detail bg-color_sec px-4 py-3 text-sm text-color_text">
+                                    <IgdbUnavailable
+                                        titleKey="search.igdbUnavailableTitle"
+                                        textKey="search.igdbUnavailableText"
+                                    />
+                                </div>
+                            )}
+
                             {/* ── Fast source first ───────────────────────────────
                                 The arcade block sits above the IGDB grid because it is
                                 the source that can answer immediately: its 444 games
@@ -346,7 +364,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, games
                                         })}
                                     </div>
                                 </div>
-                            ) : term && arcadeGroups.length === 0 ? (
+                            ) : igdbFailed ? null : term && arcadeGroups.length === 0 ? (
                                 <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up sm:py-16">
                                     <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
                                         <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
