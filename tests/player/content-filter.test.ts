@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { isBlockedGame, safeGames } from '../../src/services/igdbServices/content-filter';
 
-// Tester report 2026-12: adult and horror IGDB games reached the home shelf, /pc and game pages.
+// Tester report 2026-12: adult and horror IGDB games reached the home shelf, /pc (dropped 17/12/2026) and game pages.
 test('adult and horror IGDB games are left out, with their similar games', () => {
     const games = [
         { id: 1, themes: [{ name: 'Erotic' }, { name: 'Comedy' }] },
@@ -19,7 +19,7 @@ test('adult and horror IGDB games are left out, with their similar games', () =>
 
 test('every IGDB query asks for themes and filters its answer', () => {
     const dir = 'src/services/igdbServices/';
-    for (const file of ['getGames.ts', 'searchGames.ts', 'searchGamesFilters.ts', 'getGameByIds.ts', 'getGameDetails.ts']) {
+    for (const file of ['getGames.ts', 'getGameByIds.ts', 'getGameDetails.ts']) {
         const src = readFileSync(dir + file, 'utf8');
         assert.match(src, /themes\.name/, `${file} asks IGDB for themes`);
         assert.match(src, /safeGames/, `${file} filters with safeGames`);
@@ -30,10 +30,4 @@ test('every IGDB query asks for themes and filters its answer', () => {
 test('the shared page background is Game9K art, not a game screenshot', () => {
     // The old 3840x2160 file was a scene from a commercial game.
     assert.ok(readFileSync('public/login-bg.webp').length < 60_000);
-});
-
-test('the search filters do not offer the blocked themes', async () => {
-    const { themes } = await import('../../src/constants/themes');
-    const { BLOCKED_THEMES } = await import('../../src/services/igdbServices/content-filter');
-    for (const theme of themes) assert.ok(!BLOCKED_THEMES.has(theme), theme);
 });

@@ -47,8 +47,6 @@ const zh: Catalogue = {
         "当前热门",
     "home.bestOf2024":
         "2026 年度最佳",
-    "home.recentlyReleased":
-        "最新发布",
     "home.comingSoon":
         "即将推出",
     "game.openLater":
@@ -135,38 +133,16 @@ const zh: Catalogue = {
         "搜索",
     "search.resultsFor":
         "“{term}”共有 {count} 个结果",
-    "search.searchingFor":
-        "仍在查找“{term}”的结果",
-    "search.filtersActive":
-        "已启用 {count} 个筛选条件",
-    "search.filters":
-        "筛选",
-    "search.openFilters":
-        "打开筛选",
-    "search.applyFilters":
-        "应用筛选",
     "search.noResultsLine":
         "搜索完成 — 暂无游戏匹配“{term}”",
     "search.noGamesTitle":
         "暂无结果",
-    "search.noGamesText":
-        "没有游戏匹配“{term}”。换个关键词或减少筛选条件。",
     "search.clear":
         "清除搜索",
     "search.startTitle":
         "开始搜索",
     "search.startText":
         "输入游戏名称、类型或主题，发现精彩游戏。",
-    "filters.genres":
-        "类型",
-    "filters.themes":
-        "主题",
-    "filters.platforms":
-        "平台",
-    "filters.perspectives":
-        "视角",
-    "filters.gameModes":
-        "游戏模式",
     "profile.memberSince":
         "加入于 {date}",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const zh: Catalogue = {
         "差",
     "search.loading":
         "加载中...",
-    "search.minChars":
-        "请至少输入 3 个字符再进行搜索。",
     "search.viewMore":
         "查看更多结果...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const zh: Catalogue = {
         "下一页",
     "pagination.page":
         "第 {n} 页",
-    "search.igdbTitle":
-        "IGDB 游戏",
     "game.unknownName":
         "未知名称",
     "game.unknownCategory":
         "未知类型",
-    "game.unknownGenre":
-        "未知类型",
-    "game.unknownPlatforms":
-        "未知平台",
-    "game.unknownReleaseDate":
-        "未知发行日期",
-    "game.releasedOn":
-        "发行：{date}",
     "game.releasedYear":
         "发行于 {year}",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const zh: Catalogue = {
         "登录后即可评价此游戏，帮助他人找到好游戏。",
     "reviewPrompt.write":
         "写评价",
-    "nav.pcConsole":
-        "PC/主机游戏",
-    "pc.title":
-        "PC 与主机游戏",
-    "pc.lead":
-        "记录你在玩或想玩的 PC/主机游戏，购买前比较价格。",
-    "pc.searchPlaceholder":
-        "搜索 PC/主机游戏…",
-    "pc.popular":
-        "当下热门",
     "gamepage.foldInfo":
         "详情",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const zh: Catalogue = {
     "workshop.tourStop":
         "停止巡游（{s} 秒）",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "请至少输入 2 个字符进行搜索。",
+    "s12.search.none":
+        "还没有与“{term}”匹配的游戏。打开搜索页看看推荐。",
+    "s12.search.noGamesText":
+        "没有与“{term}”匹配的游戏。换个关键词，或玩下面的游戏。",
     "s12.rating.none":
         "还没有评价。",
     "s12.rating.first":
@@ -3421,8 +3381,6 @@ const zh: Catalogue = {
         "每个小组都是9K宇宙中的一颗星球。一起玩，让星球成长。",
     "s1.yourGroups":
         "你的小组 · {n}/{max}",
-    "s1.level":
-        "{n}级",
     "s1.signLine":
         "{zodiac}宫 · {element}行 · {season}",
     "s1.coordsAria":
@@ -3437,10 +3395,6 @@ const zh: Catalogue = {
         "新小组会获得随机坐标。",
     "s1.goalTitle":
         "本周目标",
-    "s1.goalLeft":
-        "还剩{days}天 · 达成即升到{level}级",
-    "s1.goalDone":
-        "达成！星球本周升到{level}级。",
     "s1.goalRule":
         "250 XP × 上周玩过的人数（至少500）。每人每天最多贡献60 XP。",
     "s1.givenTitle":
@@ -3469,8 +3423,6 @@ const zh: Catalogue = {
         "装饰",
     "s1.decorSparkling":
         "闪亮的{name}",
-    "s1.decorNone":
-        "达成第一个周目标，星球就会有第一件装饰。",
     "s1.decor.banyan":
         "榕树",
     "s1.decor.stilt_house":
@@ -3491,32 +3443,10 @@ const zh: Catalogue = {
         "花园",
     "s1.deputy":
         "副组长",
-    "s1.born":
-        "星球{name}在({x}, {y}, {z})诞生了！",
     "s1.bornInvite":
         "邀请朋友",
-    "s1.move":
-        "换个坐标",
     "s1.moveHint":
         "可更换1次，截至{time}。新坐标同样随机。",
-    "s1.moveAsk":
-        "换到另一个随机坐标？只能换一次。",
-    "s1.lvTitle":
-        "星球升到{level}级了！",
-    "s1.lvCredit":
-        "{n}人在{days}天内一起贡献了{xp} XP",
-    "s1.lvRewards":
-        "全组的奖励",
-    "s1.lvDecor":
-        "新装饰：{name}",
-    "s1.lvStory":
-        "小组的新故事章节已开启",
-    "s1.lvBadge":
-        "小组徽章：{group} · {level}级",
-    "s1.lvShare":
-        "分享",
-    "s1.lvShareText":
-        "星球{group}在Game9K升到{level}级了！加入小组一起玩吧。",
     "s1.setTitle":
         "星球设置",
     "s1.setWho":

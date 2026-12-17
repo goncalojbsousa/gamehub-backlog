@@ -49,8 +49,6 @@ const vi = {
         "Xu hướng hiện nay",
     "home.bestOf2024":
         "Hay nhất 2026",
-    "home.recentlyReleased":
-        "Mới phát hành",
     "home.comingSoon":
         "Sắp ra mắt",
     "game.openLater":
@@ -137,38 +135,16 @@ const vi = {
         "Tìm",
     "search.resultsFor":
         "{count} kết quả cho “{term}”",
-    "search.searchingFor":
-        "Vẫn đang tìm kết quả cho “{term}”",
-    "search.filtersActive":
-        "{count} bộ lọc đang bật",
-    "search.filters":
-        "Bộ lọc",
-    "search.openFilters":
-        "Mở bộ lọc",
-    "search.applyFilters":
-        "Áp dụng bộ lọc",
     "search.noResultsLine":
         "Đã tìm xong — chưa có game nào khớp “{term}”",
     "search.noGamesTitle":
         "Chưa thấy kết quả",
-    "search.noGamesText":
-        "Không có game nào khớp “{term}”. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.",
     "search.clear":
         "Xoá tìm kiếm",
     "search.startTitle":
         "Bắt đầu tìm kiếm",
     "search.startText":
         "Nhập tên game, thể loại hoặc chủ đề để khám phá những tựa game tuyệt vời.",
-    "filters.genres":
-        "Thể loại",
-    "filters.themes":
-        "Chủ đề",
-    "filters.platforms":
-        "Nền tảng",
-    "filters.perspectives":
-        "Góc nhìn",
-    "filters.gameModes":
-        "Chế độ chơi",
     "profile.memberSince":
         "Thành viên từ {date}",
     "profile.allStatuses":
@@ -1153,8 +1129,6 @@ const vi = {
         "Kém",
     "search.loading":
         "Đang tải...",
-    "search.minChars":
-        "Vui lòng nhập ít nhất 3 ký tự để tìm kiếm.",
     "search.viewMore":
         "Xem thêm kết quả...",
     "search.shortcut":
@@ -1285,20 +1259,10 @@ const vi = {
         "Trang sau",
     "pagination.page":
         "Trang {n}",
-    "search.igdbTitle":
-        "Game trên IGDB",
     "game.unknownName":
         "Không rõ tên",
     "game.unknownCategory":
         "Không rõ loại",
-    "game.unknownGenre":
-        "Không rõ thể loại",
-    "game.unknownPlatforms":
-        "Không rõ nền tảng",
-    "game.unknownReleaseDate":
-        "Không rõ ngày phát hành",
-    "game.releasedOn":
-        "Phát hành: {date}",
     "game.releasedYear":
         "Phát hành {year}",
     "signIn.steam":
@@ -2397,16 +2361,6 @@ const vi = {
         "Đăng nhập để đánh giá game này và giúp người khác chọn game hay.",
     "reviewPrompt.write":
         "Viết đánh giá",
-    "nav.pcConsole":
-        "Game PC/console",
-    "pc.title":
-        "Game PC/console",
-    "pc.lead":
-        "Theo dõi game PC/console bạn đang chơi hoặc định chơi, và so sánh giá trước khi mua.",
-    "pc.searchPlaceholder":
-        "Tìm game PC/console…",
-    "pc.popular":
-        "Đang được quan tâm",
     "gamepage.foldInfo":
         "Thông tin",
     "gamepage.foldAbout":
@@ -3269,6 +3223,12 @@ const vi = {
     "workshop.tourStop":
         "Dừng tham quan ({s} giây)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "Nhập ít nhất 2 ký tự để tìm game.",
+    "s12.search.none":
+        "Chưa thấy game nào khớp “{term}”. Xem trang tìm kiếm để có gợi ý.",
+    "s12.search.noGamesText":
+        "Không có game nào khớp “{term}”. Thử từ khoá khác, hoặc chơi một game bên dưới.",
     "s12.rating.none":
         "Chưa có đánh giá.",
     "s12.rating.first":
@@ -3423,8 +3383,6 @@ const vi = {
         "Mỗi nhóm là một hành tinh trong vũ trụ 9K. Cùng chơi để hành tinh lớn lên.",
     "s1.yourGroups":
         "Nhóm của bạn · {n}/{max}",
-    "s1.level":
-        "Cấp {n}",
     "s1.signLine":
         "Cung {zodiac} · Hành {element} · Mùa {season}",
     "s1.coordsAria":
@@ -3439,10 +3397,6 @@ const vi = {
         "Nhóm mới được cấp toạ độ ngẫu nhiên.",
     "s1.goalTitle":
         "Mục tiêu tuần",
-    "s1.goalLeft":
-        "Còn {days} ngày · đạt thì lên cấp {level}",
-    "s1.goalDone":
-        "Đã đạt! Hành tinh lên cấp {level} tuần này.",
     "s1.goalRule":
         "250 XP × số người đã chơi tuần trước (ít nhất 500). Mỗi người góp tối đa 60 XP/ngày.",
     "s1.givenTitle":
@@ -3471,8 +3425,6 @@ const vi = {
         "Vật trang trí",
     "s1.decorSparkling":
         "{name} lấp lánh",
-    "s1.decorNone":
-        "Đạt mục tiêu tuần đầu tiên để hành tinh có vật trang trí đầu tiên.",
     "s1.decor.banyan":
         "Cây đa",
     "s1.decor.stilt_house":
@@ -3493,32 +3445,10 @@ const vi = {
         "Vườn hoa",
     "s1.deputy":
         "phó nhóm",
-    "s1.born":
-        "Hành tinh {name} vừa ra đời tại ({x}, {y}, {z})!",
     "s1.bornInvite":
         "Mời bạn",
-    "s1.move":
-        "Đổi toạ độ",
     "s1.moveHint":
         "Được đổi 1 lần, tới {time}. Toạ độ mới cũng ngẫu nhiên.",
-    "s1.moveAsk":
-        "Đổi sang một toạ độ ngẫu nhiên khác? Chỉ đổi được 1 lần.",
-    "s1.lvTitle":
-        "Hành tinh lên cấp {level}!",
-    "s1.lvCredit":
-        "{n} người cùng góp {xp} XP trong {days} ngày",
-    "s1.lvRewards":
-        "Phần thưởng của cả nhóm",
-    "s1.lvDecor":
-        "Vật trang trí mới: {name}",
-    "s1.lvStory":
-        "Chương truyện mới của nhóm đã mở",
-    "s1.lvBadge":
-        "Huy hiệu nhóm: {group} · Cấp {level}",
-    "s1.lvShare":
-        "Chia sẻ",
-    "s1.lvShareText":
-        "Hành tinh {group} vừa lên cấp {level} trên Game9K! Vào nhóm chơi cùng nhé.",
     "s1.setTitle":
         "Cài đặt hành tinh",
     "s1.setWho":

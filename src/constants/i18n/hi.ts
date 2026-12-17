@@ -47,8 +47,6 @@ const hi: Catalogue = {
         "अभी ट्रेंडिंग",
     "home.bestOf2024":
         "2026 के सर्वश्रेष्ठ",
-    "home.recentlyReleased":
-        "हाल ही में रिलीज़",
     "home.comingSoon":
         "जल्द आ रहा है",
     "game.openLater":
@@ -135,38 +133,16 @@ const hi: Catalogue = {
         "खोजें",
     "search.resultsFor":
         "“{term}” के लिए {count} परिणाम",
-    "search.searchingFor":
-        "“{term}” के लिए अभी भी परिणाम खोजे जा रहे हैं",
-    "search.filtersActive":
-        "{count} फ़िल्टर सक्रिय",
-    "search.filters":
-        "फ़िल्टर",
-    "search.openFilters":
-        "फ़िल्टर खोलें",
-    "search.applyFilters":
-        "फ़िल्टर लागू करें",
     "search.noResultsLine":
         "खोज पूरी हुई — “{term}” से कोई गेम मेल नहीं खाता",
     "search.noGamesTitle":
         "अभी कोई परिणाम नहीं",
-    "search.noGamesText":
-        "“{term}” से कोई गेम मेल नहीं खाता। दूसरा शब्द आज़माएँ या फ़िल्टर हटाएँ।",
     "search.clear":
         "खोज साफ़ करें",
     "search.startTitle":
         "खोज शुरू करें",
     "search.startText":
         "शानदार गेम खोजने के लिए गेम का नाम, शैली या थीम दर्ज करें।",
-    "filters.genres":
-        "शैलियाँ",
-    "filters.themes":
-        "थीम",
-    "filters.platforms":
-        "प्लेटफ़ॉर्म",
-    "filters.perspectives":
-        "दृष्टिकोण",
-    "filters.gameModes":
-        "गेम मोड",
     "profile.memberSince":
         "{date} से सदस्य",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const hi: Catalogue = {
         "खराब",
     "search.loading":
         "लोड हो रहा है...",
-    "search.minChars":
-        "खोजने के लिए कम से कम 3 अक्षर दर्ज करें।",
     "search.viewMore":
         "और परिणाम देखें...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const hi: Catalogue = {
         "अगला पृष्ठ",
     "pagination.page":
         "पृष्ठ {n}",
-    "search.igdbTitle":
-        "IGDB के गेम",
     "game.unknownName":
         "अज्ञात नाम",
     "game.unknownCategory":
         "अज्ञात श्रेणी",
-    "game.unknownGenre":
-        "अज्ञात विधा",
-    "game.unknownPlatforms":
-        "अज्ञात प्लेटफ़ॉर्म",
-    "game.unknownReleaseDate":
-        "अज्ञात रिलीज़ तिथि",
-    "game.releasedOn":
-        "रिलीज़: {date}",
     "game.releasedYear":
         "{year} में रिलीज़",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const hi: Catalogue = {
         "इस गेम को रेट करने और दूसरों की मदद के लिए साइन इन करें।",
     "reviewPrompt.write":
         "समीक्षा लिखें",
-    "nav.pcConsole":
-        "PC/कंसोल गेम",
-    "pc.title":
-        "PC और कंसोल गेम",
-    "pc.lead":
-        "जिन PC/कंसोल गेम को आप खेल रहे हैं या खेलना चाहते हैं उन्हें ट्रैक करें और खरीदने से पहले दाम तुलना करें।",
-    "pc.searchPlaceholder":
-        "PC/कंसोल गेम खोजें…",
-    "pc.popular":
-        "अभी लोकप्रिय",
     "gamepage.foldInfo":
         "विवरण",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const hi: Catalogue = {
     "workshop.tourStop":
         "दौरा रोकें ({s} से.)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "खोजने के लिए कम से कम 2 अक्षर लिखें।",
+    "s12.search.none":
+        "“{term}” से मेल खाता कोई गेम नहीं मिला। सुझावों के लिए खोज पेज खोलें।",
+    "s12.search.noGamesText":
+        "“{term}” से मेल खाता कोई गेम नहीं। दूसरे शब्द आज़माएँ या नीचे कोई गेम खेलें।",
     "s12.rating.none":
         "अभी कोई समीक्षा नहीं।",
     "s12.rating.first":
@@ -3421,8 +3381,6 @@ const hi: Catalogue = {
         "हर समूह 9K ब्रह्मांड का एक ग्रह है। साथ खेलें और ग्रह को बड़ा करें।",
     "s1.yourGroups":
         "आपके समूह · {n}/{max}",
-    "s1.level":
-        "स्तर {n}",
     "s1.signLine":
         "{zodiac} राशि · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3395,6 @@ const hi: Catalogue = {
         "नए समूह को यादृच्छिक निर्देशांक मिलते हैं।",
     "s1.goalTitle":
         "साप्ताहिक लक्ष्य",
-    "s1.goalLeft":
-        "{days} दिन बाकी · पूरा होने पर स्तर {level}",
-    "s1.goalDone":
-        "हो गया! ग्रह इस सप्ताह स्तर {level} पर पहुँचा।",
     "s1.goalRule":
         "250 XP × पिछले सप्ताह खेलने वाले (कम से कम 500)। हर व्यक्ति दिन में अधिकतम 60 XP देता है।",
     "s1.givenTitle":
@@ -3469,8 +3423,6 @@ const hi: Catalogue = {
         "सजावट",
     "s1.decorSparkling":
         "चमकता {name}",
-    "s1.decorNone":
-        "पहला साप्ताहिक लक्ष्य पूरा करें, ग्रह को पहली सजावट मिलेगी।",
     "s1.decor.banyan":
         "बरगद",
     "s1.decor.stilt_house":
@@ -3491,32 +3443,10 @@ const hi: Catalogue = {
         "फूलों का बगीचा",
     "s1.deputy":
         "उप-प्रमुख",
-    "s1.born":
-        "ग्रह {name} का जन्म ({x}, {y}, {z}) पर हुआ!",
     "s1.bornInvite":
         "दोस्तों को बुलाएँ",
-    "s1.move":
-        "निर्देशांक बदलें",
     "s1.moveHint":
         "एक बार बदल सकते हैं, {time} तक। नई जगह भी यादृच्छिक होगी।",
-    "s1.moveAsk":
-        "दूसरी यादृच्छिक जगह पर जाएँ? यह सिर्फ़ एक बार हो सकता है।",
-    "s1.lvTitle":
-        "ग्रह स्तर {level} पर पहुँचा!",
-    "s1.lvCredit":
-        "{n} लोगों ने {days} दिनों में मिलकर {xp} XP दिए",
-    "s1.lvRewards":
-        "पूरे समूह के इनाम",
-    "s1.lvDecor":
-        "नई सजावट: {name}",
-    "s1.lvStory":
-        "समूह के लिए कहानी का नया अध्याय खुला",
-    "s1.lvBadge":
-        "समूह बैज: {group} · स्तर {level}",
-    "s1.lvShare":
-        "शेयर करें",
-    "s1.lvShareText":
-        "ग्रह {group} Game9K पर स्तर {level} पर पहुँचा! समूह में आएँ और साथ खेलें।",
     "s1.setTitle":
         "ग्रह सेटिंग",
     "s1.setWho":

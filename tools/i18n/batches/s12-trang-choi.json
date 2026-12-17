@@ -488,5 +488,47 @@
     "記録更新の回数",
     "기록 경신 횟수",
     "record battuti"
+  ],
+  "s12.search.minChars": [
+    "Nhập ít nhất 2 ký tự để tìm game.",
+    "Type at least 2 characters to search.",
+    "请至少输入 2 个字符进行搜索。",
+    "Escribe al menos 2 caracteres para buscar.",
+    "खोजने के लिए कम से कम 2 अक्षर लिखें।",
+    "اكتب حرفين على الأقل للبحث.",
+    "Tapez au moins 2 caractères pour chercher.",
+    "Digite pelo menos 2 caracteres para buscar.",
+    "Введите хотя бы 2 символа для поиска.",
+    "2文字以上入力して検索してください。",
+    "검색하려면 2글자 이상 입력하세요.",
+    "Scrivi almeno 2 caratteri per cercare."
+  ],
+  "s12.search.none": [
+    "Chưa thấy game nào khớp “{term}”. Xem trang tìm kiếm để có gợi ý.",
+    "No game matches “{term}” yet. Open the search page for ideas.",
+    "还没有与“{term}”匹配的游戏。打开搜索页看看推荐。",
+    "Ningún juego coincide con «{term}». Abre la página de búsqueda para ver ideas.",
+    "“{term}” से मेल खाता कोई गेम नहीं मिला। सुझावों के लिए खोज पेज खोलें।",
+    "لا توجد لعبة تطابق «{term}» بعد. افتح صفحة البحث لترى اقتراحات.",
+    "Aucun jeu ne correspond à « {term} ». Ouvrez la page de recherche pour des idées.",
+    "Nenhum jogo corresponde a “{term}”. Abra a página de busca para ver ideias.",
+    "Игр по запросу «{term}» не найдено. Откройте страницу поиска с подсказками.",
+    "「{term}」に合うゲームはまだありません。検索ページでおすすめを見てみよう。",
+    "“{term}”에 맞는 게임이 아직 없어요. 검색 페이지에서 추천을 보세요.",
+    "Nessun gioco corrisponde a “{term}”. Apri la pagina di ricerca per qualche idea."
+  ],
+  "s12.search.noGamesText": [
+    "Không có game nào khớp “{term}”. Thử từ khoá khác, hoặc chơi một game bên dưới.",
+    "No game matches “{term}”. Try other words, or play one of the games below.",
+    "没有与“{term}”匹配的游戏。换个关键词，或玩下面的游戏。",
+    "Ningún juego coincide con «{term}». Prueba otras palabras o juega a uno de abajo.",
+    "“{term}” से मेल खाता कोई गेम नहीं। दूसरे शब्द आज़माएँ या नीचे कोई गेम खेलें।",
+    "لا توجد لعبة تطابق «{term}». جرّب كلمات أخرى أو العب إحدى الألعاب أدناه.",
+    "Aucun jeu ne correspond à « {term} ». Essayez d'autres mots ou jouez à un jeu ci-dessous.",
+    "Nenhum jogo corresponde a “{term}”. Tente outras palavras ou jogue um dos jogos abaixo.",
+    "Игр по запросу «{term}» нет. Попробуйте другие слова или сыграйте в игру ниже.",
+    "「{term}」に合うゲームはありません。別の言葉で探すか、下のゲームで遊んでみよう。",
+    "“{term}”에 맞는 게임이 없어요. 다른 단어로 찾거나 아래 게임을 해 보세요.",
+    "Nessun gioco corrisponde a “{term}”. Prova altre parole o gioca a uno dei giochi qui sotto."
   ]
 }

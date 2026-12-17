@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { REMOVED_CATEGORIES, cardImageUrl } from '../../src/data/playcombo';
 import { minAge } from '../../src/data/age-ratings';
 import selection from '../../src/data/selection.json';
+import { ACTION_RACING } from '../../tools/catalog/editorial.mjs';
 import { addedOrder, allPlayComboGames, getPlayComboGame, isSelectedGame, playComboGames } from '../../src/data/playcombo-games';
 import { TOGETHER_IDS, buildLobby, isNewGame } from '../../src/lib/shelves/lobby';
 import { assembleShelves, catalogueLists } from '../../src/lib/shelves/home';
@@ -21,8 +22,10 @@ test('the selection is small, real and shown whole', () => {
 });
 
 test('what the selection keeps out stays out', () => {
+    // Shooters only from the hand-read list of S14 (no gun aimed at a person, no blood).
+    const action = new Set(ACTION_RACING.map(([id]: string[]) => id));
     for (const g of playComboGames) {
-        assert.ok(!REMOVED_CATEGORIES.has(g.category) && g.category !== 'shooter', g.title);
+        assert.ok(!REMOVED_CATEGORIES.has(g.category) && (g.category !== 'shooter' || action.has(g.id)), g.title);
         assert.ok(minAge(g) < 16, g.title);
         assert.ok(g.description.length >= 40 || g.id.startsWith('studio-'), g.title);
         assert.doesNotMatch(g.url, /gamemonetize/, g.title); // that publisher gives no numbers to judge by

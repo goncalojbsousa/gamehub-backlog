@@ -47,8 +47,6 @@ const fr: Catalogue = {
         "Tendances du moment",
     "home.bestOf2024":
         "Le meilleur de 2026",
-    "home.recentlyReleased":
-        "Sorties récentes",
     "home.comingSoon":
         "Bientôt disponible",
     "game.openLater":
@@ -135,38 +133,16 @@ const fr: Catalogue = {
         "Rechercher",
     "search.resultsFor":
         "{count} résultats pour « {term} »",
-    "search.searchingFor":
-        "Recherche toujours en cours pour « {term} »",
-    "search.filtersActive":
-        "{count} filtres actifs",
-    "search.filters":
-        "Filtres",
-    "search.openFilters":
-        "Ouvrir les filtres",
-    "search.applyFilters":
-        "Appliquer les filtres",
     "search.noResultsLine":
         "Recherche terminée : aucun jeu ne correspond à « {term} »",
     "search.noGamesTitle":
         "Pas encore de résultat",
-    "search.noGamesText":
-        "Aucun jeu ne correspond à « {term} ». Essayez un autre mot-clé ou retirez des filtres.",
     "search.clear":
         "Effacer la recherche",
     "search.startTitle":
         "Commencez votre recherche",
     "search.startText":
         "Saisissez un nom de jeu, un genre ou un thème pour découvrir des jeux formidables.",
-    "filters.genres":
-        "Genres",
-    "filters.themes":
-        "Thèmes",
-    "filters.platforms":
-        "Plateformes",
-    "filters.perspectives":
-        "Perspectives",
-    "filters.gameModes":
-        "Modes de jeu",
     "profile.memberSince":
         "Membre depuis {date}",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const fr: Catalogue = {
         "Mauvais",
     "search.loading":
         "Chargement...",
-    "search.minChars":
-        "Saisissez au moins 3 caractères pour lancer la recherche.",
     "search.viewMore":
         "Voir plus de résultats...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const fr: Catalogue = {
         "Page suivante",
     "pagination.page":
         "Page {n}",
-    "search.igdbTitle":
-        "Jeux sur IGDB",
     "game.unknownName":
         "Nom inconnu",
     "game.unknownCategory":
         "Catégorie inconnue",
-    "game.unknownGenre":
-        "Genre inconnu",
-    "game.unknownPlatforms":
-        "Plateformes inconnues",
-    "game.unknownReleaseDate":
-        "Date de sortie inconnue",
-    "game.releasedOn":
-        "Sorti : {date}",
     "game.releasedYear":
         "Sorti en {year}",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const fr: Catalogue = {
         "Connectez-vous pour noter ce jeu et aider les autres à choisir.",
     "reviewPrompt.write":
         "Écrire un avis",
-    "nav.pcConsole":
-        "Jeux PC/console",
-    "pc.title":
-        "Jeux PC et console",
-    "pc.lead":
-        "Suivez les jeux PC et console auxquels vous jouez ou voulez jouer, et comparez les prix avant d'acheter.",
-    "pc.searchPlaceholder":
-        "Rechercher un jeu PC/console…",
-    "pc.popular":
-        "Populaires en ce moment",
     "gamepage.foldInfo":
         "Détails",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const fr: Catalogue = {
     "workshop.tourStop":
         "Arrêter la visite ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "Tapez au moins 2 caractères pour chercher.",
+    "s12.search.none":
+        "Aucun jeu ne correspond à « {term} ». Ouvrez la page de recherche pour des idées.",
+    "s12.search.noGamesText":
+        "Aucun jeu ne correspond à « {term} ». Essayez d'autres mots ou jouez à un jeu ci-dessous.",
     "s12.rating.none":
         "Pas encore d'avis.",
     "s12.rating.first":
@@ -3421,8 +3381,6 @@ const fr: Catalogue = {
         "Chaque groupe est une planète de l'univers 9K. Jouez ensemble pour la faire grandir.",
     "s1.yourGroups":
         "Vos groupes · {n}/{max}",
-    "s1.level":
-        "Niveau {n}",
     "s1.signLine":
         "Signe {zodiac} · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3395,6 @@ const fr: Catalogue = {
         "Un nouveau groupe reçoit des coordonnées au hasard.",
     "s1.goalTitle":
         "Objectif de la semaine",
-    "s1.goalLeft":
-        "Encore {days} jours · atteint, niveau {level}",
-    "s1.goalDone":
-        "C'est fait ! La planète est passée au niveau {level} cette semaine.",
     "s1.goalRule":
         "250 XP × joueurs de la semaine passée (500 au moins). Chacun donne au plus 60 XP par jour.",
     "s1.givenTitle":
@@ -3469,8 +3423,6 @@ const fr: Catalogue = {
         "Décorations",
     "s1.decorSparkling":
         "{name} scintillant",
-    "s1.decorNone":
-        "Atteignez le premier objectif hebdo pour la première décoration de la planète.",
     "s1.decor.banyan":
         "Banian",
     "s1.decor.stilt_house":
@@ -3491,32 +3443,10 @@ const fr: Catalogue = {
         "Jardin fleuri",
     "s1.deputy":
         "adjoint",
-    "s1.born":
-        "La planète {name} vient de naître en ({x}, {y}, {z}) !",
     "s1.bornInvite":
         "Inviter",
-    "s1.move":
-        "Changer de coordonnées",
     "s1.moveHint":
         "Un seul changement, jusqu'à {time}. Le nouvel endroit est aussi au hasard.",
-    "s1.moveAsk":
-        "Aller à un autre endroit au hasard ? Une seule fois possible.",
-    "s1.lvTitle":
-        "La planète passe au niveau {level} !",
-    "s1.lvCredit":
-        "{n} personnes ont donné ensemble {xp} XP en {days} jours",
-    "s1.lvRewards":
-        "Récompenses pour tout le groupe",
-    "s1.lvDecor":
-        "Nouvelle décoration : {name}",
-    "s1.lvStory":
-        "Un nouveau chapitre de l'histoire du groupe est ouvert",
-    "s1.lvBadge":
-        "Badge de groupe : {group} · Niveau {level}",
-    "s1.lvShare":
-        "Partager",
-    "s1.lvShareText":
-        "La planète {group} vient de passer au niveau {level} sur Game9K ! Rejoins le groupe pour jouer avec nous.",
     "s1.setTitle":
         "Réglages de la planète",
     "s1.setWho":

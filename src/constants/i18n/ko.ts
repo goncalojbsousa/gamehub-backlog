@@ -47,8 +47,6 @@ const ko: Catalogue = {
         "지금 인기",
     "home.bestOf2024":
         "2026 최고작",
-    "home.recentlyReleased":
-        "최근 출시",
     "home.comingSoon":
         "출시 예정",
     "game.openLater":
@@ -135,38 +133,16 @@ const ko: Catalogue = {
         "검색",
     "search.resultsFor":
         "“{term}” 검색 결과 {count}개",
-    "search.searchingFor":
-        "“{term}”에 대한 결과를 계속 찾는 중입니다",
-    "search.filtersActive":
-        "활성 필터 {count}개",
-    "search.filters":
-        "필터",
-    "search.openFilters":
-        "필터 열기",
-    "search.applyFilters":
-        "필터 적용",
     "search.noResultsLine":
         "검색 완료 — “{term}”에 맞는 게임이 아직 없어요",
     "search.noGamesTitle":
         "아직 결과 없음",
-    "search.noGamesText":
-        "“{term}”에 맞는 게임이 없어요. 다른 검색어를 쓰거나 필터를 줄여 보세요.",
     "search.clear":
         "검색 지우기",
     "search.startTitle":
         "검색을 시작하세요",
     "search.startText":
         "게임 이름, 장르 또는 테마를 입력해 멋진 게임을 찾아보세요.",
-    "filters.genres":
-        "장르",
-    "filters.themes":
-        "테마",
-    "filters.platforms":
-        "플랫폼",
-    "filters.perspectives":
-        "시점",
-    "filters.gameModes":
-        "게임 모드",
     "profile.memberSince":
         "{date}부터 활동",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const ko: Catalogue = {
         "나쁨",
     "search.loading":
         "불러오는 중...",
-    "search.minChars":
-        "검색하려면 3자 이상 입력하세요.",
     "search.viewMore":
         "결과 더 보기...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const ko: Catalogue = {
         "다음 페이지",
     "pagination.page":
         "{n} 페이지",
-    "search.igdbTitle":
-        "IGDB 게임",
     "game.unknownName":
         "이름 없음",
     "game.unknownCategory":
         "분류 없음",
-    "game.unknownGenre":
-        "장르 없음",
-    "game.unknownPlatforms":
-        "플랫폼 없음",
-    "game.unknownReleaseDate":
-        "출시일 없음",
-    "game.releasedOn":
-        "출시: {date}",
     "game.releasedYear":
         "{year}년 출시",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const ko: Catalogue = {
         "로그인하고 이 게임을 평가해 다른 사람들을 도와주세요.",
     "reviewPrompt.write":
         "리뷰 쓰기",
-    "nav.pcConsole":
-        "PC/콘솔 게임",
-    "pc.title":
-        "PC·콘솔 게임",
-    "pc.lead":
-        "플레이 중이거나 할 예정인 PC·콘솔 게임을 기록하고 구매 전에 가격을 비교하세요.",
-    "pc.searchPlaceholder":
-        "PC/콘솔 게임 검색…",
-    "pc.popular":
-        "지금 인기",
     "gamepage.foldInfo":
         "정보",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const ko: Catalogue = {
     "workshop.tourStop":
         "둘러보기 멈추기 ({s}초)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "검색하려면 2글자 이상 입력하세요.",
+    "s12.search.none":
+        "“{term}”에 맞는 게임이 아직 없어요. 검색 페이지에서 추천을 보세요.",
+    "s12.search.noGamesText":
+        "“{term}”에 맞는 게임이 없어요. 다른 단어로 찾거나 아래 게임을 해 보세요.",
     "s12.rating.none":
         "아직 리뷰가 없어요.",
     "s12.rating.first":
@@ -3421,8 +3381,6 @@ const ko: Catalogue = {
         "각 그룹은 9K 우주의 행성이에요. 함께 플레이해서 행성을 키워요.",
     "s1.yourGroups":
         "내 그룹 · {n}/{max}",
-    "s1.level":
-        "레벨 {n}",
     "s1.signLine":
         "{zodiac}자리 · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3395,6 @@ const ko: Catalogue = {
         "새 그룹은 무작위 좌표를 받아요.",
     "s1.goalTitle":
         "주간 목표",
-    "s1.goalLeft":
-        "{days}일 남음 · 달성하면 레벨 {level}",
-    "s1.goalDone":
-        "달성! 행성이 이번 주 레벨 {level}이 됐어요.",
     "s1.goalRule":
         "250 XP × 지난주 플레이한 사람 수 (최소 500). 한 사람당 하루 최대 60 XP.",
     "s1.givenTitle":
@@ -3469,8 +3423,6 @@ const ko: Catalogue = {
         "장식",
     "s1.decorSparkling":
         "반짝이는 {name}",
-    "s1.decorNone":
-        "첫 주간 목표를 달성하면 행성에 첫 장식이 생겨요.",
     "s1.decor.banyan":
         "반얀나무",
     "s1.decor.stilt_house":
@@ -3491,32 +3443,10 @@ const ko: Catalogue = {
         "꽃밭",
     "s1.deputy":
         "부그룹장",
-    "s1.born":
-        "행성 {name}이(가) ({x}, {y}, {z})에서 태어났어요!",
     "s1.bornInvite":
         "친구 초대",
-    "s1.move":
-        "좌표 바꾸기",
     "s1.moveHint":
         "{time}까지 한 번 바꿀 수 있어요. 새 좌표도 무작위예요.",
-    "s1.moveAsk":
-        "다른 무작위 좌표로 옮길까요? 한 번만 할 수 있어요.",
-    "s1.lvTitle":
-        "행성이 레벨 {level}이 됐어요!",
-    "s1.lvCredit":
-        "{n}명이 {days}일 동안 함께 {xp} XP를 모았어요",
-    "s1.lvRewards":
-        "그룹 모두의 보상",
-    "s1.lvDecor":
-        "새 장식: {name}",
-    "s1.lvStory":
-        "그룹의 새 이야기 챕터가 열렸어요",
-    "s1.lvBadge":
-        "그룹 배지: {group} · 레벨 {level}",
-    "s1.lvShare":
-        "공유",
-    "s1.lvShareText":
-        "행성 {group}이(가) Game9K에서 레벨 {level}이 됐어요! 그룹에 들어와 같이 놀아요.",
     "s1.setTitle":
         "행성 설정",
     "s1.setWho":

@@ -47,8 +47,6 @@ const ar: Catalogue = {
         "الرائج الآن",
     "home.bestOf2024":
         "الأفضل في 2026",
-    "home.recentlyReleased":
-        "صدر حديثًا",
     "home.comingSoon":
         "قريبًا",
     "game.openLater":
@@ -135,38 +133,16 @@ const ar: Catalogue = {
         "بحث",
     "search.resultsFor":
         "{count} نتيجة عن ”{term}“",
-    "search.searchingFor":
-        "لا يزال البحث جارياً عن ”{term}“",
-    "search.filtersActive":
-        "{count} عامل تصفية نشط",
-    "search.filters":
-        "عوامل التصفية",
-    "search.openFilters":
-        "فتح عوامل التصفية",
-    "search.applyFilters":
-        "تطبيق عوامل التصفية",
     "search.noResultsLine":
         "انتهى البحث — لا ألعاب تطابق ”{term}“ حتى الآن",
     "search.noGamesTitle":
         "لا نتائج حتى الآن",
-    "search.noGamesText":
-        "لا ألعاب تطابق ”{term}“. جرّب كلمة أخرى أو أزل عوامل التصفية.",
     "search.clear":
         "مسح البحث",
     "search.startTitle":
         "ابدأ البحث",
     "search.startText":
         "أدخل اسم لعبة أو نوعًا أو موضوعًا لاكتشاف ألعاب رائعة.",
-    "filters.genres":
-        "الأنواع",
-    "filters.themes":
-        "المواضيع",
-    "filters.platforms":
-        "المنصات",
-    "filters.perspectives":
-        "زوايا الرؤية",
-    "filters.gameModes":
-        "أنماط اللعب",
     "profile.memberSince":
         "عضو منذ {date}",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const ar: Catalogue = {
         "ضعيف",
     "search.loading":
         "جارٍ التحميل...",
-    "search.minChars":
-        "يرجى إدخال 3 أحرف على الأقل للبحث.",
     "search.viewMore":
         "عرض مزيد من النتائج...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const ar: Catalogue = {
         "الصفحة التالية",
     "pagination.page":
         "صفحة {n}",
-    "search.igdbTitle":
-        "ألعاب IGDB",
     "game.unknownName":
         "اسم غير معروف",
     "game.unknownCategory":
         "فئة غير معروفة",
-    "game.unknownGenre":
-        "نوع غير معروف",
-    "game.unknownPlatforms":
-        "منصات غير معروفة",
-    "game.unknownReleaseDate":
-        "تاريخ إصدار غير معروف",
-    "game.releasedOn":
-        "صدر: {date}",
     "game.releasedYear":
         "صدر في {year}",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const ar: Catalogue = {
         "سجّل الدخول لتقييم هذه اللعبة ومساعدة الآخرين.",
     "reviewPrompt.write":
         "اكتب مراجعة",
-    "nav.pcConsole":
-        "ألعاب الحاسوب/المنصّات",
-    "pc.title":
-        "ألعاب الحاسوب والمنصّات",
-    "pc.lead":
-        "تابع ألعاب الحاسوب والمنصّات التي تلعبها أو تنوي لعبها، وقارن الأسعار قبل الشراء.",
-    "pc.searchPlaceholder":
-        "ابحث عن ألعاب الحاسوب/المنصّات…",
-    "pc.popular":
-        "الأكثر رواجًا الآن",
     "gamepage.foldInfo":
         "التفاصيل",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const ar: Catalogue = {
     "workshop.tourStop":
         "إيقاف الجولة ({s} ث)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "اكتب حرفين على الأقل للبحث.",
+    "s12.search.none":
+        "لا توجد لعبة تطابق «{term}» بعد. افتح صفحة البحث لترى اقتراحات.",
+    "s12.search.noGamesText":
+        "لا توجد لعبة تطابق «{term}». جرّب كلمات أخرى أو العب إحدى الألعاب أدناه.",
     "s12.rating.none":
         "لا توجد مراجعات بعد.",
     "s12.rating.first":
@@ -3421,8 +3381,6 @@ const ar: Catalogue = {
         "كل مجموعة كوكب في كون 9K. العبوا معًا ليكبر الكوكب.",
     "s1.yourGroups":
         "مجموعاتك · {n}/{max}",
-    "s1.level":
-        "المستوى {n}",
     "s1.signLine":
         "برج {zodiac} · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3395,6 @@ const ar: Catalogue = {
         "تحصل المجموعة الجديدة على إحداثيات عشوائية.",
     "s1.goalTitle":
         "هدف الأسبوع",
-    "s1.goalLeft":
-        "باقٍ {days} أيام · عند تحقيقه المستوى {level}",
-    "s1.goalDone":
-        "تم! وصل الكوكب إلى المستوى {level} هذا الأسبوع.",
     "s1.goalRule":
         "250 XP × لاعبي الأسبوع الماضي (500 على الأقل). يساهم كل شخص بـ60 XP يوميًا كحد أقصى.",
     "s1.givenTitle":
@@ -3469,8 +3423,6 @@ const ar: Catalogue = {
         "الزينة",
     "s1.decorSparkling":
         "{name} لامع",
-    "s1.decorNone":
-        "حققوا أول هدف أسبوعي ليحصل الكوكب على أول زينة.",
     "s1.decor.banyan":
         "شجرة البانيان",
     "s1.decor.stilt_house":
@@ -3491,32 +3443,10 @@ const ar: Catalogue = {
         "حديقة زهور",
     "s1.deputy":
         "نائب",
-    "s1.born":
-        "وُلد الكوكب {name} للتو عند ({x}، {y}، {z})!",
     "s1.bornInvite":
         "ادعُ أصدقاءك",
-    "s1.move":
-        "تغيير الإحداثيات",
     "s1.moveHint":
         "تغيير واحد مسموح حتى {time}. المكان الجديد عشوائي أيضًا.",
-    "s1.moveAsk":
-        "الانتقال إلى مكان عشوائي آخر؟ يمكن ذلك مرة واحدة فقط.",
-    "s1.lvTitle":
-        "وصل الكوكب إلى المستوى {level}!",
-    "s1.lvCredit":
-        "ساهم {n} أشخاص معًا بـ{xp} XP خلال {days} أيام",
-    "s1.lvRewards":
-        "مكافآت المجموعة كلها",
-    "s1.lvDecor":
-        "زينة جديدة: {name}",
-    "s1.lvStory":
-        "فُتح فصل جديد من قصة المجموعة",
-    "s1.lvBadge":
-        "شارة المجموعة: {group} · المستوى {level}",
-    "s1.lvShare":
-        "مشاركة",
-    "s1.lvShareText":
-        "وصل الكوكب {group} إلى المستوى {level} على Game9K! انضم إلى المجموعة والعب معنا.",
     "s1.setTitle":
         "إعدادات الكوكب",
     "s1.setWho":

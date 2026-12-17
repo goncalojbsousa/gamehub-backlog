@@ -33,8 +33,8 @@ test('the menu entry of the page being viewed', () => {
     assert.equal(activeNav('/events/christmas-2026'), '/events');
     assert.equal(activeNav('/daily'), '/daily');
     assert.equal(activeNav('/playground'), '/playground');
-    assert.equal(activeNav('/pc/popular'), '/pc');
-    assert.equal(activeNav('/game/hades'), '/pc');
+    // No PC/console entry since 17/12/2026: a /game page belongs to no menu entry.
+    assert.equal(activeNav('/game/hades'), null);
     assert.equal(activeNav('/gamification'), '/gamification');
     assert.equal(activeNav('/friends/abc'), '/friends');
     assert.equal(activeNav('/family'), '/family');

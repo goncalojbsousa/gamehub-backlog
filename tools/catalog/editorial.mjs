@@ -219,3 +219,54 @@ export const RECATEGORISE = {
     'sea-rush': 'match3',
     'speed-pool-king': 'sports',
 };
+
+/**
+ * S14 (17/12/2026): racing and action without gore, for teens who searched "bắn súng" and found nothing.
+ * Chosen by hand from the GamePix quality feed (q = its quality_score; the votes API was not reachable),
+ * after reading every title, description and cover. Shooting here is at spaceships, aircraft, aliens,
+ * robots, toy machines or targets, or a cartoon slingshot duel: no gun aimed at a person, no blood, no
+ * real war, no police chase. Shooters are 12+ as a category.
+ * [catalogue id, GamePix name, category], best q first. Kept by curate.mjs when it runs again.
+ */
+export const ACTION_RACING = [
+    ['72q3waxnf', 'fractal-combat-x', 'shooter'], // Fractal Combat X · q 0.88
+    ['45swv56gi', 'star-wing', 'shooter'], // Star Wing · q 0.86
+    ['mini-car-racing', 'mini-car', 'racing'], // Mini Car Racing · q 0.85
+    ['super-suv-driving', 'super-suv-driving', 'racing'], // Super SUV Driving · q 0.84
+    ['2g8thh0kb', 'super-pork', 'shooter'], // Super Pork · q 0.84
+    ['aquapark-surfer-race', 'aquapark-surfer-race-1', 'racing'], // Aquapark Surfer Race · q 0.82
+    ['super-bike-racing', 'super-bike-racing', 'racing'], // Super Bike Racing · q 0.81
+    ['hill-racing', 'hill-racing', 'racing'], // Hill Racing · q 0.80
+    ['car-rush-game', 'car-rush-game', 'racing'], // Car Rush Game · q 0.79
+    ['retro-speed', 'retro-speed', 'racing'], // Retro Speed · q 0.78
+    ['moto-fury', 'moto-fury', 'racing'], // Moto Fury · q 0.78
+    ['epic-race-game', 'epic-race-game', 'racing'], // Epic Race Game · q 0.77
+    ['ercg7yyvz', 'stellar-guardian', 'shooter'], // Stellar Guardian · q 0.76
+    ['car-racing', 'car-racing', 'racing'], // Car Racing · q 0.75
+    ['moto-bike-highway-racing-game', 'moto-bike-highway-racing-game', 'racing'], // Moto Bike Highway Racing Game · q 0.74
+    ['carmiss', 'carmiss', 'racing'], // CarMiss · q 0.74
+    ['space-survivor', 'space-survivor', 'shooter'], // Space Survivor · q 0.74
+    ['kart-racer-vs', 'kart-racer-vs', 'racing'], // Kart Racer Vs · q 0.73
+    ['xtrem-freestyle', 'xtrem-freestyle', 'racing'], // XTrem FreeStyle · q 0.73
+    ['rato-milton-extreme-ramp-stunts', 'rato-milton-extreme-ramp-stunts', 'racing'], // Rato Milton Extreme Ramp Stunts · q 0.73
+    ['rocket-action', 'rocket-action', 'arcade'], // Rocket Action · q 0.73
+    ['sport-car-hexagon', 'sport-car-hexagon', 'racing'], // Sport Car Hexagon · q 0.71
+    ['gt-formula-championship', 'gt-formula-championship', 'racing'], // GT Formula Championship · q 0.71
+    ['6jb3wxbej', 'space-mission-1', 'shooter'], // Space Mission I · q 0.71
+    ['road-dash-3d', 'road-dash-3d', 'racing'], // Road Dash 3D · q 0.69
+    ['tiny-crash-fighters-pro', 'tiny-crash-fighters-pro', 'shooter'], // Tiny Crash Fighters Pro · q 0.69
+    ['fighting-vehicles-arena', 'fighting-vehicles-arena', 'shooter'], // Fighting Vehicles Arena · q 0.69
+    ['highway-car-traffic-racer', 'super-highway-car-traffic-racer', 'racing'], // Highway Car Traffic Racer · q 0.68
+    ['tiny-archer', 'tiny-archer', 'shooter'], // Tiny Archer · q 0.68
+    ['dual-control-racing', 'dual-control-racing', 'racing'], // Dual Control Racing · q 0.67
+    ['numberless', 'numberless', 'shooter'], // Numberless · q 0.67
+    ['drifting-mania', 'drifting-mania', 'racing'], // Drifting Mania · q 0.64
+    ['fight-bros', 'fight-bros', 'shooter'], // Fight Bros · q 0.63
+    ['two-cars', 'two-cars', 'racing'], // Two Cars · q 0.62
+    ['stickman-space-fighter', 'stickman-space-fighter', 'shooter'], // Stickman Space Fighter · q 0.60
+    ['galaxy-wars', 'galaxy-wars', 'shooter'], // Galaxy Wars · q 0.59
+    ['space-fighter-2099', 'space-fighter-2099', 'shooter'], // Space Fighter 2099 · q 0.59
+    ['space-defender', 'space-defender', 'shooter'], // Space Defender · q 0.56
+    ['panda-commander-air-combat', 'panda-commander-air-combat', 'shooter'], // Panda Commander Air Combat · q 0.53
+    ['combo-galaxy', 'combo-galaxy', 'shooter'], // Combo Galaxy · q 0.53
+];
