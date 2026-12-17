@@ -61,3 +61,30 @@ Bản S11, commit e439190 và 7b0d182. Mã ở `public/g/snow-plow-net.js`, tài
 4. B+ và D chỉ làm khi số liệu thật cho thấy cần.
 
 **Bảo mật đi kèm**, cũng 0 đ: chuyển kênh sang `private: true` và thêm chính sách RLS trên `realtime.messages`, để chỉ người có phiên Game9K, kể cả khách ẩn danh, mới vào kênh được. Khi đó việc đốt hạn mức đòi hỏi phải có phiên.
+
+## 4. Dùng lại WebRTC từ TankMates / PhotoMates (cập nhật 17/12)
+
+Đã đọc mã [syntblockchain/tankmates](https://github.com/syntblockchain/tankmates) và [syntblockchain/photomates](https://github.com/syntblockchain/photomates) (commit 8c1e7a2 và fa3bc9d, ngày 03/12/2026). Hai repo dùng cùng một lớp mạng `public/net.js`: 435 dòng ở TankMates, 456 dòng ở PhotoMates, khác nhau 164 dòng.
+
+**Phần dùng lại được ngay:**
+- Bắt tay qua **PeerJS** (MIT) và máy chủ PeerJS công cộng miễn phí. Không cần Supabase, không cần máy chủ riêng.
+- Mô hình **chủ phòng giữ trạng thái**: người vào chỉ gửi thao tác, chủ phòng gửi trạng thái về. Giống Xe ủi tuyết, nơi chủ phòng là người vào sớm nhất.
+- **Chuyển chủ phòng** khi chủ rời đi. "Phòng dự phòng" `MÃ_2`, `MÃ_3` khi chủ cũ treo.
+- Lấy STUN, TURN từ `config.js`, có giới hạn thời gian chờ.
+- Nhịp game chạy trong Worker để thẻ ẩn không bị chậm.
+- Thông báo lỗi rõ cho mạng công ty, VPN, chặn quảng cáo.
+- API `net.on/emit` giống Socket.IO. Có test tích hợp.
+
+**Phần phải làm thêm cho Xe ủi tuyết:**
+- Viết transport thứ ba `'p2p'` trong `snow-plow-net.js`, bên cạnh `'supabase'` và `'local'`. Đổi kiểu "mọi người gửi cho mọi người" (broadcast, presence) sang kiểu hình sao qua chủ phòng.
+- Giữ đường Supabase làm đường dự phòng khi P2P không nối được.
+- Tải sẵn `peerjs.min.js` vào `public/g/vendor/`. TankMates đang tải từ unpkg lúc chạy, Game9K không nên phụ thuộc CDN ngoài. Chỉ tải khi bấm "Chơi cùng bạn".
+- Thêm test vào `tests/coop` và đo lại lưu lượng.
+
+**Ước lượng công:** từ 1–2 ngày còn **khoảng 0,5–1 ngày** (4–8 giờ), tiết kiệm khoảng một nửa. Không giảm nhiều hơn vì giao thức của Xe ủi tuyết khác TankMates và phải giữ đường dự phòng Supabase.
+
+**Lưu ý trước khi dùng:**
+1. **Hai repo chưa có tệp LICENSE.** Nếu là repo của chính đội Game9K thì không sao, nhưng nên thêm LICENSE cho rõ.
+2. **Khoá TURN của Metered đang nằm công khai** trong `public/config.js` của TankMates. Ai cũng có thể dùng hết hạn mức của khoá này. Nên khoá theo tên miền trong bảng điều khiển Metered, hoặc đổi khoá.
+3. **Riêng tư:** khi nối thẳng P2P, người chơi trong phòng thấy được địa chỉ IP của nhau. Game9K có người chơi dưới 18 tuổi, nên chỉ bật P2P cho phòng mở từ nhóm bạn hoặc nhóm gia đình (người quen nhau). Phòng có người lạ thì đi đường TURN hoặc Supabase.
+4. Máy chủ PeerJS công cộng miễn phí nhưng không cam kết thời gian hoạt động. Khi nó không phản hồi, game quay về đường Supabase.
