@@ -4269,6 +4269,174 @@ const ko: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "우리 그룹의 지구",
+    "earth.stage":
+        "1단계 · 지구 · {pct}%",
+    "earth.stageXp":
+        "그룹 XP {have} / {target}",
+    "earth.stageDone":
+        "그룹이 지구 단계를 마쳤어요: 모두 열렸어요.",
+    "earth.open3d":
+        "3D로 보고 꾸미기",
+    "earth.close2d":
+        "2D로 돌아가기",
+    "earth.no3d":
+        "이 기기는 가볍게 2D로 보여 줘요. 꾸미려면 더 좋은 기기에서 열어 주세요.",
+    "earth.globe.alt":
+        "지금의 지구: 밝은 쪽은 낮, 어두운 쪽은 밤이에요.",
+    "earth.globe.vn":
+        "베트남",
+    "earth.globe.sun":
+        "해가 머리 위",
+    "earth.globe.tropic":
+        "회귀선",
+    "earth.globe.equator":
+        "적도",
+    "earth.globe.drag":
+        "끌어서 지구본 돌리기",
+    "earth.globe.credit":
+        "이미지: NASA Blue Marble",
+    "earth.now.clock":
+        "베트남 시각 {time}",
+    "earth.now.day":
+        "베트남은 지금 낮이에요",
+    "earth.now.night":
+        "베트남은 지금 밤이에요",
+    "earth.season.title":
+        "계절이 생기는 까닭",
+    "earth.season.spring":
+        "봄",
+    "earth.season.summer":
+        "여름",
+    "earth.season.autumn":
+        "가을",
+    "earth.season.winter":
+        "겨울",
+    "earth.season.now":
+        "북반구는 지금 {season}이에요 (천문학 기준)",
+    "earth.season.next":
+        "{event}까지 {days}일",
+    "earth.season.today":
+        "오늘은 {event}",
+    "earth.event.0":
+        "춘분",
+    "earth.event.1":
+        "하지",
+    "earth.event.2":
+        "추분",
+    "earth.event.3":
+        "동지",
+    "earth.season.dayLength":
+        "베트남의 낮 길이 {h}시간 {m}분",
+    "earth.season.overhead":
+        "해가 바로 머리 위에 있는 곳: {hemi}위 {lat}°",
+    "earth.hemi.n":
+        "북",
+    "earth.hemi.s":
+        "남",
+    "earth.season.alt":
+        "지구는 자전축을 늘 같은 쪽으로 23.44° 기울인 채 해를 돌아요.",
+    "earth.season.sun":
+        "해",
+    "earth.season.axis":
+        "자전축 기울기 23.44°",
+    "earth.season.chip":
+        "축이 기울어 북반구가 해 쪽으로 향했다가 멀어져요.",
+    "earth.systems":
+        "지구의 5가지 시스템",
+    "earth.system.wind":
+        "바람과 햇빛",
+    "earth.system.water":
+        "물",
+    "earth.system.life":
+        "생명",
+    "earth.system.daynight":
+        "낮, 밤과 계절",
+    "earth.system.people":
+        "사람",
+    "earth.learn.wind":
+        "햇빛이 땅과 바다를 고르지 않게 데워서 바람이 생겨요.",
+    "earth.learn.water":
+        "물은 증발해 구름이 되고, 비로 내려 바다로 흘러가요.",
+    "earth.learn.life":
+        "벌은 꽃가루를 옮기고, 숲은 물을 품고, 식물은 산소를 내놓아요.",
+    "earth.learn.daynight":
+        "자전으로 낮과 밤이, 기운 축으로 계절이 생겨요.",
+    "earth.learn.people":
+        "커지는 마을에는 숲이 필요해요: 숲을 지키면 비를 지켜요.",
+    "earth.systemCount":
+        "{done}/{total}개",
+    "earth.chip":
+        "칩",
+    "earth.chip.raise":
+        "햇볕 아래 땅은 바다보다 빨리 데워져요. 낮에는 바다에서 땅으로 시원한 바람이 불어요.",
+    "earth.chip.lower":
+        "밤에는 바다가 땅보다 따뜻해요. 바람이 방향을 바꿔 땅에서 바다로 불어요.",
+    "earth.chip.windmill":
+        "바람은 움직이는 공기예요. 풍차는 바람의 힘을 도는 힘으로 바꿔요.",
+    "earth.chip.sailboat":
+        "돛이 바람을 받아 배를 밀어요. 베트남은 겨울에 북동, 여름에 남서 계절풍이 불어요.",
+    "earth.chip.balloon":
+        "따뜻한 공기는 가벼워서 위로 올라가며 열기구를 띄워요.",
+    "earth.chip.cloud":
+        "햇빛이 물을 증발시켜요. 높은 곳에서 식어 구름이 되고, 무거워지면 비가 내려요.",
+    "earth.chip.mountain":
+        "바람이 구름을 산비탈 위로 밀어 올려요. 올라가며 식어서 비가 내려요.",
+    "earth.chip.snowcloud":
+        "높은 곳은 아주 추워서 물이 눈으로 얼어요. 물은 고체, 액체, 기체 세 가지 모습이 있어요.",
+    "earth.chip.lake":
+        "비는 시냇물이 되고, 시냇물은 강이 되어 바다로 가요. 그리고 햇빛이 다시 물을 증발시켜요.",
+    "earth.chip.rainbow":
+        "무지개에는 햇빛과 빗방울이 필요해요. 빗방울이 햇빛을 여러 색으로 나눠요.",
+    "earth.chip.tree":
+        "나무는 햇빛, 물, CO₂로 자라요. 우리가 숨 쉬는 산소를 내놓아요.",
+    "earth.chip.flower":
+        "꽃은 달콤한 꿀로 벌과 나비를 불러요. 그들이 꽃가루를 다른 꽃으로 옮겨요.",
+    "earth.chip.sheep":
+        "양은 풀을 먹고, 풀은 햇빛으로 자라요. 해의 에너지가 풀을 거쳐 양에게 가요.",
+    "earth.chip.beehive":
+        "벌은 꽃에서 꽃으로 꽃가루를 옮겨요. 이 수분 덕분에 식물이 열매를 맺어요.",
+    "earth.chip.duck":
+        "백조와 오리는 깨끗한 호수가 필요해요. 숲이 물을 품어 호수가 마르지 않아요.",
+    "earth.chip.lighthouse":
+        "지구는 하루에 한 번 스스로 돌아요. 해 반대쪽 절반은 밤이 되고, 등대가 켜져요.",
+    "earth.chip.shootingstar":
+        "별똥별은 우주에서 온 작은 돌이에요. 공기 속으로 들어오며 타서 빛나요.",
+    "earth.chip.remove":
+        "옛 자리를 치우고 새로 지어요. 숲은 꼭 남겨 두세요!",
+    "earth.chip.villager":
+        "마을 사람들에게는 깨끗한 물, 좋은 흙, 그리고 숲이 필요해요.",
+    "earth.chip.house":
+        "첫 번째 집! 마을은 물과 숲 가까이에 생겨요.",
+    "earth.chip.campfire":
+        "불이 타려면 산소가 필요해요. 공기는 질소가 약 78%, 산소가 21%예요.",
+    "earth.chip.lantern":
+        "마을이 지구의 어두운 쪽으로 돌면 등불이 켜져요.",
+    "earth.chip.dock":
+        "부두는 마을과 바다를 이어요. 바람이 좋을 때 배가 나가요.",
+    "earth.chip.watchtower":
+        "망루에서 숲이 보여요. 숲을 지키면 마을의 비를 지켜요.",
+    "earth.newItem":
+        "새로 열림: {name}",
+    "earth.moreNew":
+        "외 {n}개",
+    "earth.place3d":
+        "“3D로 보고 꾸미기”를 눌러 지구에 놓아 보세요.",
+    "earth.time.real":
+        "실제 시각",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name}은(는) 그룹이 1단계의 {pct}%에 이르면 열려요",
+    "earth.road":
+        "각 항목은 그룹이 1단계 목표({members}명 기준 {target} XP)의 일정 비율에 이르면 열려요. 한 번 열린 것은 다시 잠기지 않아요.",
+    "earth.tab.systems":
+        "시스템",
+    "earth.sky3d":
+        "해와 달은 지금 실제 방향 · 자전축 기울기 23.44°",
+    "earth.progress":
+        "지구 항목 {done}/{total}개 열림",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 

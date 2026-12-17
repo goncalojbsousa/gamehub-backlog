@@ -4269,6 +4269,174 @@ const es: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "La Tierra de nuestro grupo",
+    "earth.stage":
+        "Etapa 1 · Tierra · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} XP del grupo",
+    "earth.stageDone":
+        "Tu grupo terminó la etapa Tierra: todo está abierto.",
+    "earth.open3d":
+        "Ver en 3D y construir",
+    "earth.close2d":
+        "Volver a 2D",
+    "earth.no3d":
+        "Este dispositivo muestra 2D para ir rápido. Ábrelo en uno más potente para construir.",
+    "earth.globe.alt":
+        "El globo ahora: la mitad clara es de día, la mitad oscura es de noche.",
+    "earth.globe.vn":
+        "Vietnam",
+    "earth.globe.sun":
+        "Sol en el cenit",
+    "earth.globe.tropic":
+        "Trópico",
+    "earth.globe.equator":
+        "Ecuador",
+    "earth.globe.drag":
+        "Arrastra para girar el globo",
+    "earth.globe.credit":
+        "Imagen: NASA Blue Marble",
+    "earth.now.clock":
+        "Hora de Vietnam {time}",
+    "earth.now.day":
+        "En Vietnam es de día",
+    "earth.now.night":
+        "En Vietnam es de noche",
+    "earth.season.title":
+        "Por qué hay estaciones",
+    "earth.season.spring":
+        "primavera",
+    "earth.season.summer":
+        "verano",
+    "earth.season.autumn":
+        "otoño",
+    "earth.season.winter":
+        "invierno",
+    "earth.season.now":
+        "El hemisferio norte está en {season} (astronómico)",
+    "earth.season.next":
+        "Faltan {days} días para el {event}",
+    "earth.season.today":
+        "Hoy es el {event}",
+    "earth.event.0":
+        "equinoccio de marzo",
+    "earth.event.1":
+        "solsticio de junio",
+    "earth.event.2":
+        "equinoccio de septiembre",
+    "earth.event.3":
+        "solsticio de diciembre",
+    "earth.season.dayLength":
+        "El día en Vietnam dura {h} h {m} min",
+    "earth.season.overhead":
+        "El Sol cae vertical en la latitud {lat}° {hemi}",
+    "earth.hemi.n":
+        "N",
+    "earth.hemi.s":
+        "S",
+    "earth.season.alt":
+        "La Tierra gira alrededor del Sol con su eje siempre inclinado 23,44° hacia el mismo lado.",
+    "earth.season.sun":
+        "Sol",
+    "earth.season.axis":
+        "Eje inclinado 23,44°",
+    "earth.season.chip":
+        "Por la inclinación, el norte se acerca al Sol y luego se aleja.",
+    "earth.systems":
+        "Los 5 sistemas de la Tierra",
+    "earth.system.wind":
+        "Viento y sol",
+    "earth.system.water":
+        "Agua",
+    "earth.system.life":
+        "Vida",
+    "earth.system.daynight":
+        "Día, noche y estaciones",
+    "earth.system.people":
+        "Personas",
+    "earth.learn.wind":
+        "El sol calienta tierra y mar de forma desigual, y eso crea el viento.",
+    "earth.learn.water":
+        "El agua se evapora, forma nubes, cae como lluvia y fluye al mar.",
+    "earth.learn.life":
+        "Las abejas polinizan, los bosques guardan agua, las plantas dan oxígeno.",
+    "earth.learn.daynight":
+        "El giro crea el día y la noche; el eje inclinado crea las estaciones.",
+    "earth.learn.people":
+        "Una aldea que crece necesita el bosque: cuidar el bosque es cuidar la lluvia.",
+    "earth.systemCount":
+        "{done}/{total} objetos",
+    "earth.chip":
+        "Chip",
+    "earth.chip.raise":
+        "Al sol, la tierra se calienta antes que el mar. De día, la brisa sopla del mar a la tierra.",
+    "earth.chip.lower":
+        "De noche el mar sigue más templado que la tierra. El viento cambia y sopla hacia el mar.",
+    "earth.chip.windmill":
+        "El viento es aire en movimiento. El molino convierte su empuje en giro.",
+    "earth.chip.sailboat":
+        "Las velas atrapan el viento y empujan el barco. Vietnam tiene monzón del noreste en invierno y del suroeste en verano.",
+    "earth.chip.balloon":
+        "El aire caliente pesa menos, sube y se lleva el globo.",
+    "earth.chip.cloud":
+        "El sol evapora el agua. Arriba el vapor se enfría en nubes; si pesan mucho, llueve.",
+    "earth.chip.mountain":
+        "El viento empuja las nubes por la montaña. Al subir se enfrían y llueve.",
+    "earth.chip.snowcloud":
+        "Arriba hace tanto frío que el agua se congela en nieve. El agua tiene tres estados: sólido, líquido y gas.",
+    "earth.chip.lake":
+        "La lluvia forma arroyos, los arroyos ríos, y los ríos llegan al mar. Luego el sol evapora el agua otra vez.",
+    "earth.chip.rainbow":
+        "El arcoíris necesita sol y gotas de lluvia. Cada gota separa la luz en muchos colores.",
+    "earth.chip.tree":
+        "Los árboles crecen con luz, agua y CO₂. Sueltan el oxígeno que respiramos.",
+    "earth.chip.flower":
+        "Las flores ofrecen néctar a abejas y mariposas. Ellas llevan el polen a otras flores.",
+    "earth.chip.sheep":
+        "Las ovejas comen hierba, y la hierba crece con el sol. La energía del Sol pasa de la hierba a la oveja.",
+    "earth.chip.beehive":
+        "Las abejas llevan polen de flor en flor. Gracias a esa polinización, las plantas dan fruto.",
+    "earth.chip.duck":
+        "Cisnes y patos necesitan un lago limpio. El bosque guarda agua para que el lago no se seque.",
+    "earth.chip.lighthouse":
+        "La Tierra gira una vez al día. La mitad que da la espalda al Sol tiene noche, y el faro se enciende.",
+    "earth.chip.shootingstar":
+        "Una estrella fugaz es una piedrita del espacio. Arde al entrar en el aire.",
+    "earth.chip.remove":
+        "Despeja el terreno viejo para construir algo nuevo. ¡No olvides dejar el bosque!",
+    "earth.chip.villager":
+        "Los aldeanos necesitan agua limpia, buena tierra y el bosque para vivir.",
+    "earth.chip.house":
+        "¡La primera casa! Las aldeas crecen cerca del agua y del bosque.",
+    "earth.chip.campfire":
+        "El fuego necesita oxígeno. El aire tiene cerca de 78% de nitrógeno y 21% de oxígeno.",
+    "earth.chip.lantern":
+        "Los farolillos se encienden cuando la aldea entra en la mitad oscura de la Tierra.",
+    "earth.chip.dock":
+        "El muelle une la aldea con el mar. Los barcos zarpan con viento favorable.",
+    "earth.chip.watchtower":
+        "Desde la torre se ve el bosque. Cuidar el bosque es cuidar la lluvia de la aldea.",
+    "earth.newItem":
+        "Recién abierto: {name}",
+    "earth.moreNew":
+        "y {n} más",
+    "earth.place3d":
+        "Toca “Ver en 3D” para poner esto en la Tierra.",
+    "earth.time.real":
+        "Hora real",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} se abre cuando el grupo llega al {pct}% de la etapa 1",
+    "earth.road":
+        "Cada objeto se abre al alcanzar una parte de la meta de la etapa 1 ({target} XP para {members} jugadores). Lo abierto nunca vuelve a cerrarse.",
+    "earth.tab.systems":
+        "Sistemas",
+    "earth.sky3d":
+        "Sol y Luna donde están ahora · eje inclinado 23,44°",
+    "earth.progress":
+        "{done}/{total} objetos de la Tierra abiertos",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 
