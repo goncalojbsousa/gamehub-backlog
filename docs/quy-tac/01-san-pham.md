@@ -6,6 +6,14 @@
 
 Địa chỉ đang chạy: https://game9khub.vercel.app (định hướng tên miền Game9K.com).
 
+## Sứ mệnh (chủ dự án, 17/12/2026)
+
+Câu chuyện chung của Game9K: **có một hạn chót, một vật thể ngoài vũ trụ có thể tới Trái Đất, nên mọi người phải chung tay học thật nhanh. Muốn học tốt mà không khô khan, không bị ép, thì học bằng cách chơi game.** Cổng gom thật nhiều game giải trí và game học tập để cùng hoàn thành sứ mệnh này. Hình mẫu là những game như Foldit: game thủ có động lực cao giải những bài toán sinh hoá có thật, và thành tựu của họ đã được giới khoa học ghi nhận.
+
+- **Hạn chót và kẻ đến từ vũ trụ là chuyện hư cấu** (Khối Lạnh, `docs/video/07`). Luôn ghi rõ là truyện, tách khỏi số liệu thiên văn thật. Truyện luôn kết thúc tốt đẹp, không doạ trẻ em.
+- **Không nói quá:** game tự làm của Game9K là game học bằng mô hình đơn giản, chưa đóng góp cho nghiên cứu thật. Chỉ nói người chơi "góp sức cho khoa học" khi họ chơi game khoa học công dân thật (Foldit, Eterna, Phylo…), hoặc khi Game9K có phòng thí nghiệm đối tác.
+- Sứ mệnh không đổi P1: cổng vẫn chủ yếu tuyển chọn. Game học tập tự làm vẫn phải qua skill `game9k-own-game-quality`.
+
 ## Luật
 
 | # | Luật | Ghi chú |
