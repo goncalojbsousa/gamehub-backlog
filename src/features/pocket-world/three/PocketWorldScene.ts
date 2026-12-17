@@ -262,7 +262,10 @@ export class PocketWorldController {
   constructor(
     container: HTMLElement,
     onStateChange: (updater: (prev: WorldState) => WorldState) => void,
+    /** Game9K: `localSpacePlanets: false` keeps space planets out of localStorage (the group's are saved on the server). */
+    options: { localSpacePlanets?: boolean } = {},
   ) {
+    this.localSpacePlanets = options.localSpacePlanets !== false;
     this.container = container;
     this.onStateChange = onStateChange;
     this.initScene();
@@ -1948,8 +1951,50 @@ export class PocketWorldController {
     this.readOnly = readOnly;
   }
 
+  /** Game9K (Xưởng hành tinh): whether space planets are kept in localStorage. */
+  private localSpacePlanets = true;
+  /** Game9K: true while saved taps are replayed, so they are neither gated nor reported again. */
+  private replaying = false;
+  private toolGate?: (tool: ToolId) => boolean;
+  private surfaceListener?: (tool: ToolId | 'grow', dir: [number, number, number] | null) => void;
+
+  /**
+   * Game9K: `gate` decides whether a tap with the active tool may change the planet (a locked
+   * tool, a full world); `listener` hears every tap that did, so the page can save it.
+   */
+  public setSurfaceActionHooks(
+    gate?: (tool: ToolId) => boolean,
+    listener?: (tool: ToolId | 'grow', dir: [number, number, number] | null) => void,
+  ) {
+    this.toolGate = gate;
+    this.surfaceListener = listener;
+  }
+
+  /** Game9K: replay a group's saved taps in order (tool + direction on the planet, or "grow"). */
+  public replaySurfaceActions(actions: readonly ({ t: ToolId; d: [number, number, number] } | { t: 'grow' })[]) {
+    const tool = this.activeTool;
+    this.replaying = true;
+    try {
+      for (const a of actions) {
+        if (a.t === 'grow') {
+          this.triggerGrowVillage();
+          continue;
+        }
+        this.activeTool = a.t;
+        this.handleSurfaceAction(new THREE.Vector3(a.d[0], a.d[1], a.d[2]).normalize());
+      }
+    } finally {
+      this.replaying = false;
+      this.activeTool = tool;
+    }
+  }
+
   public handleSurfaceAction(localDir: THREE.Vector3) {
-    if (this.readOnly) return;
+    if (this.readOnly && !this.replaying) return;
+    if (!this.replaying) {
+      if (this.toolGate && !this.toolGate(this.activeTool)) return;
+      this.surfaceListener?.(this.activeTool, [localDir.x, localDir.y, localDir.z]);
+    }
     const surface = this.terrain.getSurfacePointAndNormal(localDir);
     const tool = this.activeTool;
 
@@ -2170,6 +2215,8 @@ export class PocketWorldController {
    * and visibly advances existing trees' growth!
    */
   public triggerGrowVillage() {
+    if (this.readOnly && !this.replaying) return;
+    if (!this.replaying) this.surfaceListener?.('grow', null);
     // 1. Mature existing trees with a joyful bounce
     for (const obj of this.placedObjects) {
       if (obj.type === 'oak' || obj.type === 'pine' || obj.type === 'palm') {
@@ -2463,6 +2510,7 @@ export class PocketWorldController {
   // =========================================================================
 
   private loadSavedSpacePlanets() {
+    if (!this.localSpacePlanets) return;
     try {
       const raw = window.localStorage.getItem(SPACE_PLANETS_STORAGE_KEY);
       if (!raw) return;
@@ -2503,6 +2551,7 @@ export class PocketWorldController {
   }
 
   private persistSpacePlanets() {
+    if (!this.localSpacePlanets) return;
     try {
       const list = this.spacePlanets.map((e) => e.state);
       window.localStorage.setItem(

@@ -3065,6 +3065,307 @@ const pt: Catalogue = {
         "Fechar",
     "planet.hint":
         "Arraste para girar; faça pinça ou role para ampliar",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "Oficina do planeta",
+    "workshop.canvas":
+        "Planeta 3D do grupo: escolha uma ferramenta e toque no planeta",
+    "workshop.back":
+        "Voltar ao grupo",
+    "workshop.signIn":
+        "Entrar",
+    "workshop.err.signIn":
+        "Entre para abrir a oficina do planeta do seu grupo.",
+    "workshop.err.notFound":
+        "Planeta não encontrado, ou você não está no grupo.",
+    "workshop.err.failed":
+        "O planeta não carregou. Tente de novo mais tarde.",
+    "workshop.xp":
+        "{xp} XP do grupo",
+    "workshop.progress":
+        "Planeta desbloqueado: {done}/{total}",
+    "workshop.viewing":
+        "Você está visitando o planeta de outro grupo",
+    "workshop.saving":
+        "Salvando…",
+    "workshop.saved":
+        "Salvo para o grupo todo",
+    "workshop.saveFailed":
+        "Ainda não salvo, tentaremos de novo",
+    "workshop.save":
+        "Salvar",
+    "workshop.locked":
+        "Bloqueado",
+    "workshop.open":
+        "Aberto",
+    "workshop.needXp":
+        "precisa de {xp} XP do grupo",
+    "workshop.lockedTitle":
+        "{name} abre com {xp} XP do grupo",
+    "workshop.missing":
+        "Seu grupo tem {have} XP e faltam {missing} XP.",
+    "workshop.howTo":
+        "Joguem juntos para somar XP: cada membro dá até {cap} XP por dia, então quanto mais gente jogar, mais rápido abre.",
+    "workshop.play":
+        "Jogar agora",
+    "workshop.groupPage":
+        "Meta semanal do grupo",
+    "workshop.viewerHint":
+        "Só membros do grupo podem mudar este planeta. Você pode girar e olhar.",
+    "workshop.full":
+        "O planeta tem {max} mudanças e está cheio. Use Remover antes de pôr mais.",
+    "workshop.conflict":
+        "Alguém do grupo acabou de salvar. Carregando a versão mais nova…",
+    "workshop.slotsFull":
+        "As 6 vagas de planetas estão ocupadas.",
+    "workshop.flat":
+        "Este aparelho mostra a imagem HD para ficar leve. O caminho de desbloqueio é do grupo todo; use um aparelho mais forte para construir.",
+    "workshop.road":
+        "O mesmo caminho para todo grupo, do fácil ao difícil. O XP do grupo só sobe: cada membro soma até {cap} XP por dia jogando.",
+    "workshop.tab.tools":
+        "Ferramentas",
+    "workshop.tab.view":
+        "Vista",
+    "workshop.tab.themes":
+        "Temas",
+    "workshop.tab.space":
+        "Espaço",
+    "workshop.tab.world":
+        "Vila",
+    "workshop.tab.road":
+        "Desbloqueios",
+    "workshop.tools.hint":
+        "Escolha uma ferramenta e toque no planeta para colocar.",
+    "workshop.tools.count":
+        "({n}/{max} mudanças)",
+    "workshop.group.nature":
+        "Natureza e vida",
+    "workshop.group.sculpt":
+        "Moldar e limpar",
+    "workshop.group.village":
+        "Vila e marcos",
+    "workshop.group.water":
+        "Água e costa",
+    "workshop.group.weather":
+        "Clima e céu",
+    "workshop.tool.tree":
+        "Árvores",
+    "workshop.tool.house":
+        "Casas",
+    "workshop.tool.windmill":
+        "Moinhos",
+    "workshop.tool.lighthouse":
+        "Faróis",
+    "workshop.tool.mountain":
+        "Montanhas",
+    "workshop.tool.lake":
+        "Lagos",
+    "workshop.tool.flower":
+        "Flores",
+    "workshop.tool.cloud":
+        "Nuvem de chuva",
+    "workshop.tool.villager":
+        "Aldeões",
+    "workshop.tool.sheep":
+        "Ovelhas",
+    "workshop.tool.raise":
+        "Elevar terreno",
+    "workshop.tool.lower":
+        "Baixar terreno",
+    "workshop.tool.remove":
+        "Remover",
+    "workshop.tool.sailboat":
+        "Veleiros",
+    "workshop.tool.dock":
+        "Cais e pontes",
+    "workshop.tool.duck":
+        "Cisnes e patos",
+    "workshop.tool.campfire":
+        "Fogueira",
+    "workshop.tool.balloon":
+        "Balão",
+    "workshop.tool.watchtower":
+        "Torre de vigia",
+    "workshop.tool.beehive":
+        "Colmeias",
+    "workshop.tool.lantern":
+        "Caminho de lanternas",
+    "workshop.tool.rainbow":
+        "Arco-íris",
+    "workshop.tool.snowcloud":
+        "Nuvem de neve",
+    "workshop.tool.shootingstar":
+        "Estrela cadente",
+    "workshop.menu.tools":
+        "Caixa de ferramentas",
+    "workshop.menu.views":
+        "Visões da câmera",
+    "workshop.menu.nav":
+        "Girar e zoom",
+    "workshop.menu.time":
+        "Hora do dia",
+    "workshop.menu.rename":
+        "Renomear o planeta",
+    "workshop.menu.themes":
+        "Temas do mundo",
+    "workshop.menu.coords":
+        "Espaço X·Y·Z",
+    "workshop.view.orb":
+        "Orbe",
+    "workshop.view.surface":
+        "Superfície",
+    "workshop.view.orbit":
+        "Close",
+    "workshop.view.village":
+        "Vila",
+    "workshop.time.auto":
+        "Ciclo",
+    "workshop.time.day":
+        "Dia",
+    "workshop.time.twilight":
+        "Crepúsculo",
+    "workshop.time.night":
+        "Noite",
+    "workshop.action.grow":
+        "Fazer a vila crescer",
+    "workshop.action.tour":
+        "Tour de 30 s",
+    "workshop.action.sample":
+        "Criar 3 planetas de exemplo",
+    "workshop.ring.auto":
+        "Anel do tema",
+    "workshop.ring.none":
+        "Sem anel",
+    "workshop.ring.gold":
+        "Anel dourado",
+    "workshop.ring.ice":
+        "Anel de gelo",
+    "workshop.ring.saturn":
+        "Anel de Saturno",
+    "workshop.ring.zodiac":
+        "Anel do zodíaco",
+    "workshop.slot":
+        "Vaga {n}",
+    "workshop.soon.multiplayer":
+        "Limpa-neve multijogador (em breve)",
+    "workshop.soon.note":
+        "O limpa-neve multijogador precisa de servidor próprio e segue fechado mesmo com XP. Enquanto isso, joguem o “Limpa-neve” de um jogador.",
+    "workshop.cat.seasons":
+        "Estações",
+    "workshop.cat.elements":
+        "Cinco elementos",
+    "workshop.cat.zodiac":
+        "Zodíaco",
+    "workshop.cat.holidays":
+        "Festas",
+    "workshop.cat.planets":
+        "Sistema solar",
+    "workshop.nav.spin":
+        "Girar planeta",
+    "workshop.nav.orbit":
+        "Orbitar",
+    "workshop.nav.autoRotate":
+        "Giro automático",
+    "workshop.nav.reset":
+        "Redefinir vista",
+    "workshop.nav.zoomIn":
+        "Aproximar",
+    "workshop.nav.zoomOut":
+        "Afastar",
+    "workshop.nav.zoomReset":
+        "Zoom {pct}%, toque para 100%",
+    "workshop.nav.left":
+        "Girar à esquerda",
+    "workshop.nav.right":
+        "Girar à direita",
+    "workshop.nav.up":
+        "Inclinar para cima",
+    "workshop.nav.down":
+        "Inclinar para baixo",
+    "workshop.nav.rollLeft":
+        "Rolar à esquerda",
+    "workshop.nav.rollRight":
+        "Rolar à direita",
+    "workshop.nav.angles":
+        "Ângulos: giro {yaw}°, inclinação {pitch}°, rolagem {roll}°",
+    "workshop.face.front":
+        "Frente",
+    "workshop.face.back":
+        "Trás",
+    "workshop.face.left":
+        "Esquerda",
+    "workshop.face.right":
+        "Direita",
+    "workshop.face.top":
+        "Norte",
+    "workshop.face.bottom":
+        "Sul",
+    "workshop.space.axes":
+        "Grade e eixos X·Y·Z",
+    "workshop.space.frameAll":
+        "Ver tudo",
+    "workshop.space.slots":
+        "Vagas de planetas",
+    "workshop.space.free":
+        "Livre",
+    "workshop.space.create":
+        "Novo planeta",
+    "workshop.space.name":
+        "Nome do planeta",
+    "workshop.space.theme":
+        "Tema",
+    "workshop.space.ring":
+        "Anel",
+    "workshop.space.axis":
+        "Coordenada {axis}",
+    "workshop.space.radius":
+        "Raio",
+    "workshop.space.orbit":
+        "Orbitar o centro (0, 0, 0)",
+    "workshop.space.reseed":
+        "Novo terreno (#{seed})",
+    "workshop.space.createAt":
+        "Criar em ({x}, {y}, {z})",
+    "workshop.space.place":
+        "Toque na grade para colocar",
+    "workshop.space.placing":
+        "Colocando em {coord} — toque de novo para parar",
+    "workshop.space.list":
+        "Planetas do grupo ({n}/{max})",
+    "workshop.space.home":
+        "Voltar para casa (0, 0, 0)",
+    "workshop.space.edit":
+        "Editar",
+    "workshop.space.done":
+        "Pronto",
+    "workshop.space.remove":
+        "Remover {name}",
+    "workshop.rename":
+        "Renomear: {name}",
+    "workshop.stats":
+        "A vila hoje",
+    "workshop.stat.population":
+        "População",
+    "workshop.stat.happiness":
+        "Felicidade",
+    "workshop.stat.day":
+        "Dia",
+    "workshop.stat.houses":
+        "Casas",
+    "workshop.stat.trees":
+        "Árvores",
+    "workshop.stat.flowers":
+        "Flores",
+    "workshop.stat.sheep":
+        "Ovelhas",
+    "workshop.stat.clouds":
+        "Nuvens",
+    "workshop.stat.boats":
+        "Barcos e aves",
+    "workshop.more":
+        "Mais",
+    "workshop.tourStop":
+        "Parar o tour ({s} s)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Cada grupo é um planeta no universo 9K. Joguem juntos para ele crescer.",

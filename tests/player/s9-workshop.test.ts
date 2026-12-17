@@ -120,7 +120,13 @@ test('bad shapes, too many taps and big bodies are refused; names are cleaned', 
 
 test('the workshop page never pulls three.js into its first load', () => {
     const client = readFileSync('src/app/friends/[id]/planet/planet-workshop.tsx', 'utf8');
-    assert.ok(!/^import[^\n]*['"]three['"]/m.test(client));
-    assert.ok(!/^import[^\n]*pocket-world\/three/m.test(client));
+    // Type-only imports are erased; a value import would put three.js in the page's first load.
+    assert.ok(!/^import (?!type )[^\n]*['"]three['"]/m.test(client));
+    assert.ok(!/^import (?!type )[^\n]*pocket-world\/three/m.test(client));
+    assert.ok(client.includes("import('@/src/features/pocket-world/three/PocketWorldScene')"), 'the scene loads on demand');
+    for (const f of ['tools-panel', 'view-panel', 'theme-panel', 'space-panel', 'world-panel', 'unlock-list', 'lock', 'labels', 'section']) {
+        const ext = f === 'labels' ? 'ts' : 'tsx';
+        assert.ok(!/^import (?!type )[^\n]*(['"]three['"]|\/three\/)/m.test(readFileSync(`src/features/pocket-world/ui/${f}.${ext}`, 'utf8')), f);
+    }
     assert.ok(!/^import[^\n]*['"]three['"]/m.test(readFileSync('src/lib/planet/unlocks.ts', 'utf8')));
 });

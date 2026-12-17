@@ -92,7 +92,7 @@ const MENU_XP: Record<WorkshopMenuId, number> = {
 
 const VIEW_XP: Record<WorkshopViewId, number> = { orb: 100, surface: 900, orbit: 1500, village: 2200 };
 const TIME_XP: Record<WorkshopTimeMode, number> = { auto: 250, day: 300, twilight: 450, night: 700 };
-const ACTION_XP: Record<WorkshopActionId, number> = { grow: 1200, tour: 1800, sample: 15000 };
+const ACTION_XP: Record<WorkshopActionId, number> = { grow: 1200, tour: 1800, sample: 17000 }; // sample: three planets with Saturn and zodiac rings
 const RING_XP: Record<WorkshopRing, number> = { auto: 0, none: 0, gold: 6000, ice: 9000, saturn: 13000, zodiac: 17000 };
 const SLOT_XP = [5000, 8000, 12000, 16000, 20000, 25000] as const;
 

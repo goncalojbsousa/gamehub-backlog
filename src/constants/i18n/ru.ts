@@ -3065,6 +3065,307 @@ const ru: Catalogue = {
         "Закрыть",
     "planet.hint":
         "Тяните, чтобы вращать; сведите пальцы или прокрутите, чтобы приблизить",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "Мастерская планеты",
+    "workshop.canvas":
+        "3D-планета группы: выбери инструмент и коснись планеты",
+    "workshop.back":
+        "Назад к группе",
+    "workshop.signIn":
+        "Войти",
+    "workshop.err.signIn":
+        "Войди, чтобы открыть мастерскую планеты своей группы.",
+    "workshop.err.notFound":
+        "Планета не найдена или ты не в группе.",
+    "workshop.err.failed":
+        "Планета не загрузилась. Попробуй позже.",
+    "workshop.xp":
+        "{xp} XP группы",
+    "workshop.progress":
+        "Планета открыта: {done}/{total}",
+    "workshop.viewing":
+        "Ты в гостях на планете другой группы",
+    "workshop.saving":
+        "Сохраняем…",
+    "workshop.saved":
+        "Сохранено для всей группы",
+    "workshop.saveFailed":
+        "Пока не сохранено, попробуем снова",
+    "workshop.save":
+        "Сохранить",
+    "workshop.locked":
+        "Закрыто",
+    "workshop.open":
+        "Открыто",
+    "workshop.needXp":
+        "нужно {xp} XP группы",
+    "workshop.lockedTitle":
+        "{name} откроется при {xp} XP группы",
+    "workshop.missing":
+        "У группы {have} XP, не хватает {missing} XP.",
+    "workshop.howTo":
+        "Играйте вместе, чтобы копить XP: каждый даёт до {cap} XP в день, так что чем больше вас, тем быстрее.",
+    "workshop.play":
+        "Играть",
+    "workshop.groupPage":
+        "Цель группы на неделю",
+    "workshop.viewerHint":
+        "Менять планету могут только участники группы. Вращать и смотреть можно.",
+    "workshop.full":
+        "На планете {max} изменений, места нет. Убери что-нибудь инструментом «Убрать».",
+    "workshop.conflict":
+        "Кто-то из группы только что сохранил. Загружаем свежую версию…",
+    "workshop.slotsFull":
+        "Все 6 мест для планет заняты.",
+    "workshop.flat":
+        "На этом устройстве показываем HD-картинку, чтобы не тормозило. Путь открытий — общий для группы; строить можно на более мощном устройстве.",
+    "workshop.road":
+        "Один путь для всех групп, от простого к сложному. XP группы только растёт: каждый добавляет до {cap} XP в день, играя.",
+    "workshop.tab.tools":
+        "Инструменты",
+    "workshop.tab.view":
+        "Вид",
+    "workshop.tab.themes":
+        "Темы",
+    "workshop.tab.space":
+        "Космос",
+    "workshop.tab.world":
+        "Деревня",
+    "workshop.tab.road":
+        "Открытия",
+    "workshop.tools.hint":
+        "Выбери инструмент и коснись планеты.",
+    "workshop.tools.count":
+        "({n}/{max} изменений)",
+    "workshop.group.nature":
+        "Природа и жизнь",
+    "workshop.group.sculpt":
+        "Лепка и расчистка",
+    "workshop.group.village":
+        "Деревня и постройки",
+    "workshop.group.water":
+        "Вода и берег",
+    "workshop.group.weather":
+        "Погода и небо",
+    "workshop.tool.tree":
+        "Деревья",
+    "workshop.tool.house":
+        "Дома",
+    "workshop.tool.windmill":
+        "Мельницы",
+    "workshop.tool.lighthouse":
+        "Маяки",
+    "workshop.tool.mountain":
+        "Горы",
+    "workshop.tool.lake":
+        "Озёра",
+    "workshop.tool.flower":
+        "Цветы",
+    "workshop.tool.cloud":
+        "Дождевое облако",
+    "workshop.tool.villager":
+        "Жители",
+    "workshop.tool.sheep":
+        "Овцы",
+    "workshop.tool.raise":
+        "Поднять землю",
+    "workshop.tool.lower":
+        "Опустить землю",
+    "workshop.tool.remove":
+        "Убрать",
+    "workshop.tool.sailboat":
+        "Парусники",
+    "workshop.tool.dock":
+        "Причалы и мосты",
+    "workshop.tool.duck":
+        "Лебеди и утки",
+    "workshop.tool.campfire":
+        "Костёр",
+    "workshop.tool.balloon":
+        "Воздушный шар",
+    "workshop.tool.watchtower":
+        "Сторожевая башня",
+    "workshop.tool.beehive":
+        "Ульи",
+    "workshop.tool.lantern":
+        "Дорога фонарей",
+    "workshop.tool.rainbow":
+        "Радуга",
+    "workshop.tool.snowcloud":
+        "Снежное облако",
+    "workshop.tool.shootingstar":
+        "Падающая звезда",
+    "workshop.menu.tools":
+        "Набор инструментов",
+    "workshop.menu.views":
+        "Ракурсы камеры",
+    "workshop.menu.nav":
+        "Вращение и масштаб",
+    "workshop.menu.time":
+        "Время суток",
+    "workshop.menu.rename":
+        "Переименовать планету",
+    "workshop.menu.themes":
+        "Темы мира",
+    "workshop.menu.coords":
+        "Пространство X·Y·Z",
+    "workshop.view.orb":
+        "Шар",
+    "workshop.view.surface":
+        "Поверхность",
+    "workshop.view.orbit":
+        "Крупный план",
+    "workshop.view.village":
+        "Деревня",
+    "workshop.time.auto":
+        "Цикл",
+    "workshop.time.day":
+        "День",
+    "workshop.time.twilight":
+        "Сумерки",
+    "workshop.time.night":
+        "Ночь",
+    "workshop.action.grow":
+        "Развить деревню",
+    "workshop.action.tour":
+        "Тур на 30 секунд",
+    "workshop.action.sample":
+        "Создать 3 планеты-примера",
+    "workshop.ring.auto":
+        "Кольцо по теме",
+    "workshop.ring.none":
+        "Без кольца",
+    "workshop.ring.gold":
+        "Золотое кольцо",
+    "workshop.ring.ice":
+        "Ледяное кольцо",
+    "workshop.ring.saturn":
+        "Кольцо Сатурна",
+    "workshop.ring.zodiac":
+        "Кольцо зодиака",
+    "workshop.slot":
+        "Место {n}",
+    "workshop.soon.multiplayer":
+        "Снегоуборщик по сети (скоро)",
+    "workshop.soon.note":
+        "Сетевому снегоуборщику нужен отдельный сервер, поэтому он закрыт даже при достаточном XP. Пока можно играть в одиночный «Снегоуборщик».",
+    "workshop.cat.seasons":
+        "Времена года",
+    "workshop.cat.elements":
+        "Пять стихий",
+    "workshop.cat.zodiac":
+        "Зодиак",
+    "workshop.cat.holidays":
+        "Праздники",
+    "workshop.cat.planets":
+        "Солнечная система",
+    "workshop.nav.spin":
+        "Вращать планету",
+    "workshop.nav.orbit":
+        "Облёт камерой",
+    "workshop.nav.autoRotate":
+        "Автовращение 360°",
+    "workshop.nav.reset":
+        "Сбросить вид",
+    "workshop.nav.zoomIn":
+        "Приблизить",
+    "workshop.nav.zoomOut":
+        "Отдалить",
+    "workshop.nav.zoomReset":
+        "Масштаб {pct}%, нажми для 100%",
+    "workshop.nav.left":
+        "Повернуть влево",
+    "workshop.nav.right":
+        "Повернуть вправо",
+    "workshop.nav.up":
+        "Наклонить вверх",
+    "workshop.nav.down":
+        "Наклонить вниз",
+    "workshop.nav.rollLeft":
+        "Крен влево",
+    "workshop.nav.rollRight":
+        "Крен вправо",
+    "workshop.nav.angles":
+        "Углы: рыскание {yaw}°, тангаж {pitch}°, крен {roll}°",
+    "workshop.face.front":
+        "Спереди",
+    "workshop.face.back":
+        "Сзади",
+    "workshop.face.left":
+        "Слева",
+    "workshop.face.right":
+        "Справа",
+    "workshop.face.top":
+        "Север",
+    "workshop.face.bottom":
+        "Юг",
+    "workshop.space.axes":
+        "Сетка и оси X·Y·Z",
+    "workshop.space.frameAll":
+        "Показать всё",
+    "workshop.space.slots":
+        "Места для планет",
+    "workshop.space.free":
+        "Свободно",
+    "workshop.space.create":
+        "Новая планета",
+    "workshop.space.name":
+        "Название планеты",
+    "workshop.space.theme":
+        "Тема",
+    "workshop.space.ring":
+        "Кольцо",
+    "workshop.space.axis":
+        "Координата {axis}",
+    "workshop.space.radius":
+        "Радиус",
+    "workshop.space.orbit":
+        "Вращаться вокруг центра (0, 0, 0)",
+    "workshop.space.reseed":
+        "Новый рельеф (#{seed})",
+    "workshop.space.createAt":
+        "Создать в ({x}, {y}, {z})",
+    "workshop.space.place":
+        "Коснись сетки, чтобы поставить",
+    "workshop.space.placing":
+        "Ставим в {coord} — нажми ещё раз, чтобы выключить",
+    "workshop.space.list":
+        "Планеты группы ({n}/{max})",
+    "workshop.space.home":
+        "Домой (0, 0, 0)",
+    "workshop.space.edit":
+        "Изменить",
+    "workshop.space.done":
+        "Готово",
+    "workshop.space.remove":
+        "Удалить {name}",
+    "workshop.rename":
+        "Переименовать: {name}",
+    "workshop.stats":
+        "Деревня сегодня",
+    "workshop.stat.population":
+        "Население",
+    "workshop.stat.happiness":
+        "Счастье",
+    "workshop.stat.day":
+        "День",
+    "workshop.stat.houses":
+        "Дома",
+    "workshop.stat.trees":
+        "Деревья",
+    "workshop.stat.flowers":
+        "Цветы",
+    "workshop.stat.sheep":
+        "Овцы",
+    "workshop.stat.clouds":
+        "Облака",
+    "workshop.stat.boats":
+        "Лодки и птицы",
+    "workshop.more":
+        "Ещё",
+    "workshop.tourStop":
+        "Остановить тур ({s} с)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Каждая группа — планета во вселенной 9K. Играйте вместе, чтобы она росла.",
