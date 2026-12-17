@@ -47,8 +47,6 @@ const zh: Catalogue = {
         "当前热门",
     "home.bestOf2024":
         "2026 年度最佳",
-    "home.recentlyReleased":
-        "最新发布",
     "home.comingSoon":
         "即将推出",
     "game.openLater":
@@ -135,38 +133,16 @@ const zh: Catalogue = {
         "搜索",
     "search.resultsFor":
         "“{term}”共有 {count} 个结果",
-    "search.searchingFor":
-        "仍在查找“{term}”的结果",
-    "search.filtersActive":
-        "已启用 {count} 个筛选条件",
-    "search.filters":
-        "筛选",
-    "search.openFilters":
-        "打开筛选",
-    "search.applyFilters":
-        "应用筛选",
     "search.noResultsLine":
         "搜索完成 — 暂无游戏匹配“{term}”",
     "search.noGamesTitle":
         "暂无结果",
-    "search.noGamesText":
-        "没有游戏匹配“{term}”。换个关键词或减少筛选条件。",
     "search.clear":
         "清除搜索",
     "search.startTitle":
         "开始搜索",
     "search.startText":
         "输入游戏名称、类型或主题，发现精彩游戏。",
-    "filters.genres":
-        "类型",
-    "filters.themes":
-        "主题",
-    "filters.platforms":
-        "平台",
-    "filters.perspectives":
-        "视角",
-    "filters.gameModes":
-        "游戏模式",
     "profile.memberSince":
         "加入于 {date}",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const zh: Catalogue = {
         "差",
     "search.loading":
         "加载中...",
-    "search.minChars":
-        "请至少输入 3 个字符再进行搜索。",
     "search.viewMore":
         "查看更多结果...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const zh: Catalogue = {
         "下一页",
     "pagination.page":
         "第 {n} 页",
-    "search.igdbTitle":
-        "IGDB 游戏",
     "game.unknownName":
         "未知名称",
     "game.unknownCategory":
         "未知类型",
-    "game.unknownGenre":
-        "未知类型",
-    "game.unknownPlatforms":
-        "未知平台",
-    "game.unknownReleaseDate":
-        "未知发行日期",
-    "game.releasedOn":
-        "发行：{date}",
     "game.releasedYear":
         "发行于 {year}",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const zh: Catalogue = {
         "登录后即可评价此游戏，帮助他人找到好游戏。",
     "reviewPrompt.write":
         "写评价",
-    "nav.pcConsole":
-        "PC/主机游戏",
-    "pc.title":
-        "PC 与主机游戏",
-    "pc.lead":
-        "记录你在玩或想玩的 PC/主机游戏，购买前比较价格。",
-    "pc.searchPlaceholder":
-        "搜索 PC/主机游戏…",
-    "pc.popular":
-        "当下热门",
     "gamepage.foldInfo":
         "详情",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const zh: Catalogue = {
     "workshop.tourStop":
         "停止巡游（{s} 秒）",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "请至少输入 2 个字符进行搜索。",
+    "s12.search.none":
+        "还没有与“{term}”匹配的游戏。打开搜索页看看推荐。",
+    "s12.search.noGamesText":
+        "没有与“{term}”匹配的游戏。换个关键词，或玩下面的游戏。",
     "s12.rating.none":
         "还没有评价。",
     "s12.rating.first":

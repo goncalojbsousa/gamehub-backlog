@@ -7,15 +7,9 @@ interface SearchTermProps {
 }
 
 /**
- * Shown in the navbar dropdown when the IGDB request produced nothing.
- *
- * It deliberately does not say there is no such game. The arcade, the IGDB call
- * and the rate limiter all answer different questions, and none of them can
- * promise that a title does not exist: the catalogue may simply not carry it,
- * the request may have been dropped, or the game may only show up on the full
- * /search page once filters run. So the copy says the search is still going,
- * and the row offers the next step instead of closing the question with "no
- * results" that the full page then contradicts.
+ * Shown in the navbar dropdown when no game to play matches. The full /search
+ * page (one tap below) also reads the question as a wish ("game đua xe cho bé")
+ * and always offers games to play, so this row points there.
  */
 export const NoResults: React.FC<SearchTermProps> = ({ searchTerm }) => {
     const { t } = useLanguage();
@@ -30,7 +24,7 @@ export const NoResults: React.FC<SearchTermProps> = ({ searchTerm }) => {
                     </g>
                 </svg>
                 <p className="text-sm leading-relaxed">
-                    {t('search.searchingFor', { term: searchTerm })}
+                    {t('s12.search.none', { term: searchTerm })}
                 </p>
             </div>
         </div>

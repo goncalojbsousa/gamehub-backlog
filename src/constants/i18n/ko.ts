@@ -47,8 +47,6 @@ const ko: Catalogue = {
         "지금 인기",
     "home.bestOf2024":
         "2026 최고작",
-    "home.recentlyReleased":
-        "최근 출시",
     "home.comingSoon":
         "출시 예정",
     "game.openLater":
@@ -135,38 +133,16 @@ const ko: Catalogue = {
         "검색",
     "search.resultsFor":
         "“{term}” 검색 결과 {count}개",
-    "search.searchingFor":
-        "“{term}”에 대한 결과를 계속 찾는 중입니다",
-    "search.filtersActive":
-        "활성 필터 {count}개",
-    "search.filters":
-        "필터",
-    "search.openFilters":
-        "필터 열기",
-    "search.applyFilters":
-        "필터 적용",
     "search.noResultsLine":
         "검색 완료 — “{term}”에 맞는 게임이 아직 없어요",
     "search.noGamesTitle":
         "아직 결과 없음",
-    "search.noGamesText":
-        "“{term}”에 맞는 게임이 없어요. 다른 검색어를 쓰거나 필터를 줄여 보세요.",
     "search.clear":
         "검색 지우기",
     "search.startTitle":
         "검색을 시작하세요",
     "search.startText":
         "게임 이름, 장르 또는 테마를 입력해 멋진 게임을 찾아보세요.",
-    "filters.genres":
-        "장르",
-    "filters.themes":
-        "테마",
-    "filters.platforms":
-        "플랫폼",
-    "filters.perspectives":
-        "시점",
-    "filters.gameModes":
-        "게임 모드",
     "profile.memberSince":
         "{date}부터 활동",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const ko: Catalogue = {
         "나쁨",
     "search.loading":
         "불러오는 중...",
-    "search.minChars":
-        "검색하려면 3자 이상 입력하세요.",
     "search.viewMore":
         "결과 더 보기...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const ko: Catalogue = {
         "다음 페이지",
     "pagination.page":
         "{n} 페이지",
-    "search.igdbTitle":
-        "IGDB 게임",
     "game.unknownName":
         "이름 없음",
     "game.unknownCategory":
         "분류 없음",
-    "game.unknownGenre":
-        "장르 없음",
-    "game.unknownPlatforms":
-        "플랫폼 없음",
-    "game.unknownReleaseDate":
-        "출시일 없음",
-    "game.releasedOn":
-        "출시: {date}",
     "game.releasedYear":
         "{year}년 출시",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const ko: Catalogue = {
         "로그인하고 이 게임을 평가해 다른 사람들을 도와주세요.",
     "reviewPrompt.write":
         "리뷰 쓰기",
-    "nav.pcConsole":
-        "PC/콘솔 게임",
-    "pc.title":
-        "PC·콘솔 게임",
-    "pc.lead":
-        "플레이 중이거나 할 예정인 PC·콘솔 게임을 기록하고 구매 전에 가격을 비교하세요.",
-    "pc.searchPlaceholder":
-        "PC/콘솔 게임 검색…",
-    "pc.popular":
-        "지금 인기",
     "gamepage.foldInfo":
         "정보",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const ko: Catalogue = {
     "workshop.tourStop":
         "둘러보기 멈추기 ({s}초)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "검색하려면 2글자 이상 입력하세요.",
+    "s12.search.none":
+        "“{term}”에 맞는 게임이 아직 없어요. 검색 페이지에서 추천을 보세요.",
+    "s12.search.noGamesText":
+        "“{term}”에 맞는 게임이 없어요. 다른 단어로 찾거나 아래 게임을 해 보세요.",
     "s12.rating.none":
         "아직 리뷰가 없어요.",
     "s12.rating.first":

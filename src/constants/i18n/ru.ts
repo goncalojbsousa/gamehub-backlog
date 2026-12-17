@@ -47,8 +47,6 @@ const ru: Catalogue = {
         "В тренде сейчас",
     "home.bestOf2024":
         "Лучшее за 2026",
-    "home.recentlyReleased":
-        "Недавно вышли",
     "home.comingSoon":
         "Скоро",
     "game.openLater":
@@ -135,38 +133,16 @@ const ru: Catalogue = {
         "Найти",
     "search.resultsFor":
         "{count} результатов по запросу «{term}»",
-    "search.searchingFor":
-        "Всё ещё ищем результаты по запросу «{term}»",
-    "search.filtersActive":
-        "Активных фильтров: {count}",
-    "search.filters":
-        "Фильтры",
-    "search.openFilters":
-        "Открыть фильтры",
-    "search.applyFilters":
-        "Применить фильтры",
     "search.noResultsLine":
         "Поиск завершён — игр по запросу «{term}» нет",
     "search.noGamesTitle":
         "Пока без результатов",
-    "search.noGamesText":
-        "Ни одна игра не подходит под «{term}». Попробуйте другое слово или снимите фильтры.",
     "search.clear":
         "Очистить поиск",
     "search.startTitle":
         "Начните поиск",
     "search.startText":
         "Введите название игры, жанр или тему, чтобы найти что-то классное.",
-    "filters.genres":
-        "Жанры",
-    "filters.themes":
-        "Темы",
-    "filters.platforms":
-        "Платформы",
-    "filters.perspectives":
-        "Камера",
-    "filters.gameModes":
-        "Режимы игры",
     "profile.memberSince":
         "Участник с {date}",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const ru: Catalogue = {
         "Плохо",
     "search.loading":
         "Загрузка...",
-    "search.minChars":
-        "Введите не менее 3 символов для поиска.",
     "search.viewMore":
         "Показать больше результатов...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const ru: Catalogue = {
         "Следующая страница",
     "pagination.page":
         "Страница {n}",
-    "search.igdbTitle":
-        "Игры IGDB",
     "game.unknownName":
         "Название неизвестно",
     "game.unknownCategory":
         "Категория неизвестна",
-    "game.unknownGenre":
-        "Жанр неизвестен",
-    "game.unknownPlatforms":
-        "Платформы неизвестны",
-    "game.unknownReleaseDate":
-        "Дата выхода неизвестна",
-    "game.releasedOn":
-        "Выход: {date}",
     "game.releasedYear":
         "Выход в {year}",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const ru: Catalogue = {
         "Войдите, чтобы оценить игру и помочь другим выбрать.",
     "reviewPrompt.write":
         "Написать отзыв",
-    "nav.pcConsole":
-        "Игры для ПК/консолей",
-    "pc.title":
-        "Игры для ПК и консолей",
-    "pc.lead":
-        "Отмечайте игры для ПК и консолей, в которые играете или хотите сыграть, и сравнивайте цены перед покупкой.",
-    "pc.searchPlaceholder":
-        "Поиск игр для ПК/консолей…",
-    "pc.popular":
-        "Популярное сейчас",
     "gamepage.foldInfo":
         "Сведения",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const ru: Catalogue = {
     "workshop.tourStop":
         "Остановить тур ({s} с)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "Введите хотя бы 2 символа для поиска.",
+    "s12.search.none":
+        "Игр по запросу «{term}» не найдено. Откройте страницу поиска с подсказками.",
+    "s12.search.noGamesText":
+        "Игр по запросу «{term}» нет. Попробуйте другие слова или сыграйте в игру ниже.",
     "s12.rating.none":
         "Отзывов пока нет.",
     "s12.rating.first":

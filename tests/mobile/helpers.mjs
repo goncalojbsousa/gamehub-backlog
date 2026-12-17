@@ -26,7 +26,6 @@ export const PAGES = [
     '/events',
     '/games',
     '/daily',
-    '/pc',
     '/friends',
     '/family',
     '/universe',

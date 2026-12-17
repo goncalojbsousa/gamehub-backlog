@@ -155,3 +155,17 @@ test('every S12 key is in all twelve languages, under the S12 mark', () => {
     }
     assert.ok(OWN_GAMES_LOWER_IS_BETTER.size > 0);
 });
+
+test('17/12: no PC/console (IGDB) search or /pc pages; the home keeps "Game đáng chờ"', async () => {
+    const { existsSync } = await import('node:fs');
+    for (const f of ['src/app/search/page.tsx', 'src/app/search/search.tsx', 'src/components/navbar/search/navbar-search.tsx']) {
+        assert.doesNotMatch(readFileSync(f, 'utf8'), /igdbServices|IgdbResults|Filters\b/, f);
+    }
+    assert.equal(existsSync('src/app/pc'), false);
+    const config = readFileSync('next.config.mjs', 'utf8');
+    assert.match(config, /source: '\/pc', destination: '\/', permanent: true/);
+    assert.match(config, /source: '\/pc\/:list\*', destination: '\/', permanent: true/);
+    const { NAV_ITEMS } = await import('../../src/lib/activeNav');
+    assert.ok(!NAV_ITEMS.some((i) => (i.href as string) === '/pc'));
+    assert.match(readFileSync('src/app/page.tsx', 'utf8'), /IgdbShelf type="upcoming"/);
+});

@@ -8,7 +8,6 @@ export const NAV_ITEMS = [
     { href: '/family', label: 'nav.family' },
     { href: '/gamification', label: 'nav.gamification' },
     { href: '/playground', label: 'nav.playground' },
-    { href: '/pc', label: 'nav.pcConsole', also: ['/game'] },
     { href: '/search', label: 'nav.search' },
 ] as const;
 

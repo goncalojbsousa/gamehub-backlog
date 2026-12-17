@@ -47,8 +47,6 @@ const hi: Catalogue = {
         "अभी ट्रेंडिंग",
     "home.bestOf2024":
         "2026 के सर्वश्रेष्ठ",
-    "home.recentlyReleased":
-        "हाल ही में रिलीज़",
     "home.comingSoon":
         "जल्द आ रहा है",
     "game.openLater":
@@ -135,38 +133,16 @@ const hi: Catalogue = {
         "खोजें",
     "search.resultsFor":
         "“{term}” के लिए {count} परिणाम",
-    "search.searchingFor":
-        "“{term}” के लिए अभी भी परिणाम खोजे जा रहे हैं",
-    "search.filtersActive":
-        "{count} फ़िल्टर सक्रिय",
-    "search.filters":
-        "फ़िल्टर",
-    "search.openFilters":
-        "फ़िल्टर खोलें",
-    "search.applyFilters":
-        "फ़िल्टर लागू करें",
     "search.noResultsLine":
         "खोज पूरी हुई — “{term}” से कोई गेम मेल नहीं खाता",
     "search.noGamesTitle":
         "अभी कोई परिणाम नहीं",
-    "search.noGamesText":
-        "“{term}” से कोई गेम मेल नहीं खाता। दूसरा शब्द आज़माएँ या फ़िल्टर हटाएँ।",
     "search.clear":
         "खोज साफ़ करें",
     "search.startTitle":
         "खोज शुरू करें",
     "search.startText":
         "शानदार गेम खोजने के लिए गेम का नाम, शैली या थीम दर्ज करें।",
-    "filters.genres":
-        "शैलियाँ",
-    "filters.themes":
-        "थीम",
-    "filters.platforms":
-        "प्लेटफ़ॉर्म",
-    "filters.perspectives":
-        "दृष्टिकोण",
-    "filters.gameModes":
-        "गेम मोड",
     "profile.memberSince":
         "{date} से सदस्य",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const hi: Catalogue = {
         "खराब",
     "search.loading":
         "लोड हो रहा है...",
-    "search.minChars":
-        "खोजने के लिए कम से कम 3 अक्षर दर्ज करें।",
     "search.viewMore":
         "और परिणाम देखें...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const hi: Catalogue = {
         "अगला पृष्ठ",
     "pagination.page":
         "पृष्ठ {n}",
-    "search.igdbTitle":
-        "IGDB के गेम",
     "game.unknownName":
         "अज्ञात नाम",
     "game.unknownCategory":
         "अज्ञात श्रेणी",
-    "game.unknownGenre":
-        "अज्ञात विधा",
-    "game.unknownPlatforms":
-        "अज्ञात प्लेटफ़ॉर्म",
-    "game.unknownReleaseDate":
-        "अज्ञात रिलीज़ तिथि",
-    "game.releasedOn":
-        "रिलीज़: {date}",
     "game.releasedYear":
         "{year} में रिलीज़",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const hi: Catalogue = {
         "इस गेम को रेट करने और दूसरों की मदद के लिए साइन इन करें।",
     "reviewPrompt.write":
         "समीक्षा लिखें",
-    "nav.pcConsole":
-        "PC/कंसोल गेम",
-    "pc.title":
-        "PC और कंसोल गेम",
-    "pc.lead":
-        "जिन PC/कंसोल गेम को आप खेल रहे हैं या खेलना चाहते हैं उन्हें ट्रैक करें और खरीदने से पहले दाम तुलना करें।",
-    "pc.searchPlaceholder":
-        "PC/कंसोल गेम खोजें…",
-    "pc.popular":
-        "अभी लोकप्रिय",
     "gamepage.foldInfo":
         "विवरण",
     "gamepage.foldAbout":
@@ -3267,6 +3221,12 @@ const hi: Catalogue = {
     "workshop.tourStop":
         "दौरा रोकें ({s} से.)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "खोजने के लिए कम से कम 2 अक्षर लिखें।",
+    "s12.search.none":
+        "“{term}” से मेल खाता कोई गेम नहीं मिला। सुझावों के लिए खोज पेज खोलें।",
+    "s12.search.noGamesText":
+        "“{term}” से मेल खाता कोई गेम नहीं। दूसरे शब्द आज़माएँ या नीचे कोई गेम खेलें।",
     "s12.rating.none":
         "अभी कोई समीक्षा नहीं।",
     "s12.rating.first":
