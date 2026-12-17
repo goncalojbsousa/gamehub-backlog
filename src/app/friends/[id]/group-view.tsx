@@ -31,6 +31,7 @@ import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
 import { PlanetMenus, usePlanetMenuData } from '@/src/components/planet/planet-menus';
+import { DockIcon, DockTip } from '@/src/components/planet/dock-icons';
 import { canRender3d } from '@/src/components/planet/can-render-3d';
 import { PLANET_THEMES, groupPlanetTheme } from '@/src/lib/planet/themes';
 import { DECORATION_ICON } from '@/src/lib/friends/planet-rewards';
@@ -268,13 +269,22 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                             <Link
                                                 href={`/friends/${board.id}/planet`}
                                                 prefetch={false}
-                                                className="inline-flex min-h-11 flex-none items-center gap-2 whitespace-nowrap rounded-xl bg-terra-ink px-3.5 text-sm font-semibold text-terra-raised shadow-sm hover:opacity-90"
+                                                aria-label={t('group.workshop')}
+                                                className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-terra-line bg-terra-page px-3 text-xs font-semibold text-terra-ink transition-all hover:bg-terra-sunk active:scale-95 sm:w-11 sm:px-0"
                                             >
-                                                <span aria-hidden>🛠️</span> {t('group.workshop')}
+                                                <DockIcon name="workshop" className="h-4 w-4 text-terra-moss" />
+                                                <span className="sm:sr-only">{t('group.workshop')}</span>
+                                                <DockTip side="top" label={t('group.workshop')} text={t('pmenu.tip.workshop')} />
                                             </Link>
                                             {board.kind === 'FRIENDS' ? (
-                                                <Link href="/universe" className="inline-flex min-h-11 flex-none items-center gap-1.5 whitespace-nowrap rounded-xl border border-terra-line bg-terra-paper px-3 text-sm font-semibold text-terra-ink hover:bg-terra-sunk">
-                                                    <span aria-hidden>🌌</span> {t('universe.title')}
+                                                <Link
+                                                    href="/universe"
+                                                    aria-label={t('universe.title')}
+                                                    className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-terra-line bg-terra-page px-3 text-xs font-semibold text-terra-ink transition-all hover:bg-terra-sunk active:scale-95 sm:w-11 sm:px-0"
+                                                >
+                                                    <DockIcon name="map" className="h-4 w-4 text-terra-moss" />
+                                                    <span className="sm:sr-only">{t('universe.title')}</span>
+                                                    <DockTip side="top" label={t('universe.title')} text={t('pmenu.tip.map')} />
                                                 </Link>
                                             ) : null}
                                         </>

@@ -5,7 +5,7 @@
  * tools/screens/group-fixtures.ts and the session API says "signed in".
  *
  *   node tools/screens/group-shots.cjs <out-dir> <shot> ...
- *   shot = <kind>:<page>@<size>[~dark][!full][+3d][+menu=<id>]
+ *   shot = <kind>:<page>@<size>[~dark][!full][+3d][+menu=<id>][+hover=<id>]
  *     kind  friends | family
  *     page  group | planet | story | list
  *     size  phone (390×844) | desktop (1440×900) | WxH
@@ -19,6 +19,8 @@ const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs');
 
+// The dock's order (src/components/planet/planet-menus.tsx DOCK): labelled buttons first, then the icons.
+const DOCK_ORDER = ['world', 'stages', 'space', 'tools', 'view', 'coop', 'road'];
 const BASE = process.env.SHOT_BASE || 'http://localhost:3310';
 const SIZES = { phone: [390, 844], desktop: [1440, 900], tablet: [820, 1180] };
 const root = path.resolve(__dirname, '../..');
@@ -31,7 +33,8 @@ function parse(arg) {
     const [, kind, page, size, rest] = m;
     const [w, h] = SIZES[size] ?? size.split('x').map(Number);
     const menu = /\+menu=([a-z]+)/.exec(rest)?.[1] ?? null;
-    return { arg, kind, page, size, w, h, dark: rest.includes('~dark'), full: rest.includes('!full'), three: rest.includes('+3d'), menu };
+    const hover = /\+hover=([a-z]+)/.exec(rest)?.[1] ?? null;
+    return { arg, kind, page, size, w, h, dark: rest.includes('~dark'), full: rest.includes('!full'), three: rest.includes('+3d'), menu, hover };
 }
 
 const ROUTES = {
@@ -90,11 +93,16 @@ const ROUTES = {
         if (s.menu) {
             const nav = page.locator('nav[aria-label]').filter({ has: page.locator('button[aria-pressed]') }).last();
             const items = nav.locator('button[aria-pressed]');
-            const ids = ['tools', 'view', 'world', 'stages', 'space', 'coop', 'road'];
+            const ids = DOCK_ORDER;
             await items.nth(Math.max(0, ids.indexOf(s.menu))).click().catch((e) => errors.push(`menu: ${e.message.split('\n')[0]}`));
             await page.waitForTimeout(1200);
         }
-        const name = `${s.kind}-${s.page}-${s.size}${s.dark ? '-dark' : ''}${s.three ? '-3d' : ''}${s.menu ? `-${s.menu}` : ''}.png`;
+        if (s.hover) {
+            const nav = page.locator('nav[aria-label]').filter({ has: page.locator('button[aria-pressed]') }).last();
+            await nav.locator('button[aria-pressed]').nth(Math.max(0, DOCK_ORDER.indexOf(s.hover))).hover().catch((e) => errors.push(`hover: ${e.message.split('\n')[0]}`));
+            await page.waitForTimeout(400);
+        }
+        const name = `${s.kind}-${s.page}-${s.size}${s.dark ? '-dark' : ''}${s.three ? '-3d' : ''}${s.menu ? `-${s.menu}` : ''}${s.hover ? `-hover-${s.hover}` : ''}.png`;
         await page.screenshot({ path: path.join(out, name), fullPage: s.full });
         const h1 = await page.locator('h1').first().textContent({ timeout: 500 }).catch(() => null);
         console.log(`${name} | h1: ${h1 ?? '(none)'} | ${errors.length ? 'errors: ' + errors.join(' ; ') : 'no errors'}${missing.size ? ` | unmocked: ${[...missing].join(', ')}` : ''}`);

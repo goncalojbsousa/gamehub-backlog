@@ -5290,6 +5290,26 @@ const ko: Catalogue = {
         "궤도 실험실",
     "manifesto.mission":
         "사람에게 주어진 세상을 함께 돌보고, 서로 사랑해요.",
+    "pmenu.tip.tools":
+        "집, 나무, 배, 구름… 그룹 행성에 놓기",
+    "pmenu.tip.view":
+        "카메라 각도, 시간대, 회전과 확대",
+    "pmenu.tip.world":
+        "행성 이름, 인구, 마을 키우기, 30초 투어",
+    "pmenu.tip.stages":
+        "순서대로 태양계 10단계, 그룹이 가진 행성",
+    "pmenu.tip.space":
+        "오늘 행성들의 실제 위치(AU)",
+    "pmenu.tip.coop":
+        "친구들과 함께 행성의 눈 치우기",
+    "pmenu.tip.road":
+        "그룹 XP별로 열리는 것",
+    "pmenu.tip.workshop":
+        "아이템 배치, 이름 변경, 그룹 지구 저장",
+    "pmenu.tip.map":
+        "다른 그룹은 어느 단계에 있는지",
+    "pmenu.tip.locked":
+        "그룹 XP {xp} 더 모으면 열림",
 };
 
 export default ko;

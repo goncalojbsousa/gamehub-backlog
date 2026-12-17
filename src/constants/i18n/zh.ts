@@ -5290,6 +5290,26 @@ const zh: Catalogue = {
         "轨道实验室",
     "manifesto.mission":
         "携手爱护人类所获赠的世界，彼此相爱。",
+    "pmenu.tip.tools":
+        "房屋、树木、船、云……放到小组的星球上",
+    "pmenu.tip.view":
+        "镜头角度、时间、旋转与缩放",
+    "pmenu.tip.world":
+        "星球名称、人口、让村庄成长、30 秒游览",
+    "pmenu.tip.stages":
+        "按顺序的 10 个太阳系关卡,小组已拥有的星球",
+    "pmenu.tip.space":
+        "各行星今天的真实位置,单位 AU",
+    "pmenu.tip.coop":
+        "和朋友一起在星球上铲雪",
+    "pmenu.tip.road":
+        "小组 XP 达到多少会解锁什么",
+    "pmenu.tip.workshop":
+        "摆放物品、改名、保存小组的地球",
+    "pmenu.tip.map":
+        "其他小组到了哪一关",
+    "pmenu.tip.locked":
+        "小组再获得 {xp} XP 即可解锁",
 };
 
 export default zh;

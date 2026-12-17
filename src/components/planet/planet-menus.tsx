@@ -15,13 +15,15 @@
  */
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { isUnlocked, needXp, unlockOf, type EarthProgress } from '@/src/lib/planet/unlocks';
 import type { SavedWorld } from '@/src/lib/planet/workshop';
 import type { Gate } from '@/src/features/pocket-world/ui/gate';
 import type { Translate } from '@/src/features/pocket-world/ui/labels';
-import { LockTag } from '@/src/features/pocket-world/ui/lock';
+import { formatXp } from '@/src/features/pocket-world/ui/lock';
+import type { TranslationKey } from '@/src/constants/i18n/vi';
+import { DockIcon, DockTip } from './dock-icons';
 import { MENUS, stagesOwned, type MenuId, type StageShip } from '@/src/lib/planet/menus';
 import type { PocketWorldController } from '@/src/features/pocket-world/three/PocketWorldScene';
 import type { WorldState } from '@/src/features/pocket-world/types/world';
@@ -30,6 +32,16 @@ import { STAGE_COUNT } from '@/src/lib/journey/stages';
 // For the stage and the 3D viewer, which keep the scene's folder out of their own imports (tests/player/planet-themes.test.ts).
 export type { MenuId, StageShip, PocketWorldController, WorldState };
 export { initialWorldState } from '@/src/features/pocket-world/ui/initial-state';
+
+/** The source's labelled buttons (Filters, Themes, X,Y,Z); the rest are square icons. */
+const PILLS: ReadonlySet<MenuId> = new Set<MenuId>(['world', 'stages', 'space']);
+
+/** The source's order: Filters, Themes, X,Y,Z, a divider, then the tools. */
+const DOCK = [...MENUS.filter((m) => PILLS.has(m.id)), ...MENUS.filter((m) => !PILLS.has(m.id))];
+
+function Divider({ dark }: { dark: boolean }) {
+    return <span aria-hidden="true" className={`h-6 w-px flex-none bg-terra-line ${dark ? 'md:h-px md:w-8' : ''}`} />;
+}
 
 const PlanetMenuSheet = dynamic(() => import('./planet-menu-sheet'), { ssr: false });
 
@@ -117,73 +129,69 @@ export function PlanetMenus({
     return (
         <>
             {/*
-              The source's WorldNavigationDock: one paper bar with soft segments, the open menu in moss.
-              Page: a phone scrolls the bar sideways (links first, so the planet and "play" stay on the
-              first screen); a wider screen fits the seven menus and puts the links under the bar.
-              3D: the same bar floats over the scene (two rows on a phone).
+              The source's menus (3DPocketWorldTerrarium App.tsx): the dark "Filters" button, the labelled
+              "Themes" and "X,Y,Z" buttons, then the square icon-only tools, with the dark tooltip on hover.
+              Page: one paper bar under the planet (a phone scrolls it sideways, a wider screen wraps it).
+              3D: the phone's bottom bar; from md the thin icon-only side panel on the right.
             */}
-            <div
-                className={
-                    dark
-                        ? 'contents'
-                        : '-mx-4 flex gap-1.5 overflow-x-auto overscroll-x-contain px-4 pb-1 pt-1 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:flex-col-reverse sm:gap-2 sm:overflow-visible sm:px-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden'
-                }
+            <nav
+                aria-label={t('pmenu.title')}
+                className={`terra-panel flex items-center gap-2 rounded-2xl border border-terra-line-strong bg-terra-paper/95 px-2.5 py-2 text-terra-ink backdrop-blur-sm max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden ${
+                    dark ? 'md:w-16 md:flex-col md:gap-2.5 md:px-0 md:py-3' : 'sm:w-fit sm:max-w-full sm:flex-wrap sm:gap-1'
+                }`}
             >
-                {extra && !dark ? <div className="flex flex-none items-center gap-1.5 sm:flex-wrap sm:gap-2">{extra}</div> : null}
-                <nav
-                    aria-label={t('pmenu.title')}
-                    className={`terra-panel rounded-2xl border border-terra-line-strong bg-terra-paper/95 text-terra-ink backdrop-blur-sm ${
-                        dark ? 'grid grid-cols-4 gap-1 p-1.5 pt-2.5 sm:grid-cols-7' : 'flex flex-none gap-1 p-1.5 pt-2.5 sm:flex-auto'
-                    }`}
-                >
-                    {MENUS.map((m, i) => {
-                        const locked = Boolean(progress && m.lock && !isUnlocked(m.lock, progress));
-                        const label = t(m.label);
-                        const on = open === m.id;
-                        return (
+                {DOCK.map((m, i) => {
+                    const locked = Boolean(progress && m.lock && !isUnlocked(m.lock, progress));
+                    const label = t(m.label);
+                    const on = open === m.id;
+                    const primary = m.id === 'world';
+                    const pill = PILLS.has(m.id);
+                    const lockNote = locked && m.lock ? (m.id === 'coop' ? t('pmenu.soon') : t('pmenu.tip.locked', { xp: formatXp(gate.need(m.lock)) })) : null;
+                    // The source's colours: the dark Filters button; the open menu in moss; the rest on paper.
+                    const tone = primary
+                        ? `border-terra-ink bg-terra-ink text-terra-raised hover:opacity-90 ${on ? 'ring-2 ring-terra-moss ring-offset-1 ring-offset-terra-paper' : ''}`
+                        : on
+                          ? 'border-terra-moss/50 bg-terra-moss-soft text-terra-moss-ink'
+                          : 'border-terra-line bg-terra-page text-terra-ink hover:bg-terra-sunk';
+                    return (
+                        <Fragment key={m.id}>
+                            {i === PILLS.size ? <Divider dark={dark} /> : null}
                             <button
-                                key={m.id}
                                 type="button"
                                 aria-pressed={on}
-                                aria-label={locked ? `${label} — ${t('workshop.locked')}` : label}
+                                aria-label={lockNote ? `${label} — ${lockNote}` : label}
                                 onClick={() => {
                                     setNotice(null);
                                     setOpen((o) => (o === m.id ? null : m.id));
                                 }}
-                                className={`relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-colors ${
-                                    dark ? '' : 'w-[4.6rem] flex-none sm:w-auto sm:min-w-0 sm:flex-1'
-                                } ${on ? 'border-terra-moss/50 bg-terra-moss-soft text-terra-moss-ink' : 'border-transparent text-terra-ink hover:border-terra-line hover:bg-terra-sunk'} ${
-                                    // The source's thin dividers between the dock's groups: tools | view, village | stages, space | coop.
-                                    !dark && (i === 2 || i === 4) ? 'sm:mr-1.5 sm:after:absolute sm:after:-right-[5px] sm:after:top-3 sm:after:h-8 sm:after:w-px sm:after:bg-terra-line' : ''
+                                className={`group relative flex h-11 flex-none items-center justify-center gap-1.5 rounded-xl border text-xs font-semibold whitespace-nowrap transition-all active:scale-95 ${tone} ${
+                                    pill ? `px-3 ${dark ? 'md:w-11 md:px-0' : 'sm:w-11 sm:px-0'}` : 'w-11'
                                 }`}
                             >
-                                <span
-                                    aria-hidden="true"
-                                    className={`flex h-7 w-7 items-center justify-center rounded-lg text-base leading-none ${on ? 'bg-terra-raised/70' : 'bg-terra-sunk'} ${locked ? 'opacity-60 grayscale' : ''}`}
-                                >
-                                    {m.icon}
-                                </span>
-                                <span className={`line-clamp-2 max-w-full ${locked ? 'text-terra-mute' : ''}`}>{label}</span>
-                                {locked && m.lock ? (
-                                    <span className="absolute -right-0.5 -top-2">
-                                        {m.id === 'coop' ? (
-                                            <span className="inline-flex items-center gap-0.5 rounded-full bg-terra-tip/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-terra-gold ring-1 ring-black/10">
-                                                🔒 {t('pmenu.soon')}
-                                            </span>
-                                        ) : (
-                                            <LockTag xp={gate.need(m.lock)} pct={gate.pct(m.lock)} t={t} compact />
-                                        )}
-                                    </span>
-                                ) : m.id === 'stages' && ship ? (
-                                    <span className="absolute -right-0.5 -top-2 rounded-full bg-terra-moss px-1.5 py-0.5 text-[10px] font-semibold leading-none text-terra-raised tabular-nums">
+                                <DockIcon name={m.id} className={`h-4 w-4 ${locked ? 'opacity-50' : ''} ${!primary && !on && pill ? 'text-terra-moss' : ''}`} />
+                                {pill ? <span className={`${dark ? 'md:sr-only' : 'sm:sr-only'} ${locked ? 'text-terra-mute' : ''}`}>{m.id === 'space' ? 'X·Y·Z' : label}</span> : null}
+                                {pill && m.id === 'stages' && ship ? (
+                                    <span className={`rounded-full bg-terra-moss px-1.5 py-0.5 text-[10px] leading-none text-terra-raised tabular-nums ${dark ? 'md:absolute md:-right-1.5 md:-top-1.5' : 'sm:absolute sm:-right-1.5 sm:-top-1.5'}`}>
                                         {owned}/{STAGE_COUNT}
                                     </span>
                                 ) : null}
+                                {locked ? (
+                                    <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-terra-tip text-terra-gold ring-2 ring-terra-paper">
+                                        <DockIcon name="lock" className="h-2.5 w-2.5" />
+                                    </span>
+                                ) : null}
+                                <DockTip side={dark ? 'left' : 'top'} label={label} text={t(`pmenu.tip.${m.id}` as TranslationKey)} note={lockNote} />
                             </button>
-                        );
-                    })}
-                </nav>
-            </div>
+                        </Fragment>
+                    );
+                })}
+                {extra && !dark ? (
+                    <>
+                        <Divider dark={false} />
+                        {extra}
+                    </>
+                ) : null}
+            </nav>
             {open ? (
                 <PlanetMenuSheet
                     menu={open}

@@ -5290,6 +5290,26 @@ const pt: Catalogue = {
         "Laboratório de órbitas",
     "manifesto.mission":
         "Juntos, cuidar do mundo que foi dado às pessoas, e amar uns aos outros.",
+    "pmenu.tip.tools":
+        "Casas, árvores, barcos, nuvens… para colocar no planeta do grupo",
+    "pmenu.tip.view":
+        "Ângulo da câmera, hora do dia, girar e ampliar",
+    "pmenu.tip.world":
+        "Nome do planeta, população, fazer a vila crescer, passeio de 30 s",
+    "pmenu.tip.stages":
+        "As 10 etapas do Sistema Solar em ordem, planetas do grupo",
+    "pmenu.tip.space":
+        "Onde os planetas estão hoje de verdade, em UA",
+    "pmenu.tip.coop":
+        "Tire a neve com amigos em um planeta",
+    "pmenu.tip.road":
+        "O que abre com quanto XP do grupo",
+    "pmenu.tip.workshop":
+        "Coloque itens, renomeie, salve a Terra do grupo",
+    "pmenu.tip.map":
+        "Em que etapa estão os outros grupos",
+    "pmenu.tip.locked":
+        "Abre com mais {xp} XP do grupo",
 };
 
 export default pt;

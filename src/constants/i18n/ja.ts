@@ -5290,6 +5290,26 @@ const ja: Catalogue = {
         "軌道の実験室",
     "manifesto.mission":
         "人に託されたこの世界を、みんなで大切にし、互いを思いやろう。",
+    "pmenu.tip.tools":
+        "家・木・船・雲などをグループの惑星に置く",
+    "pmenu.tip.view":
+        "カメラの角度、時間帯、回転とズーム",
+    "pmenu.tip.world":
+        "惑星の名前・人口・村を育てる・30秒ツアー",
+    "pmenu.tip.stages":
+        "太陽系の10ステージを順番に、グループの惑星",
+    "pmenu.tip.space":
+        "今日の惑星の本当の位置(AU)",
+    "pmenu.tip.coop":
+        "友だちと一緒に惑星の雪かき",
+    "pmenu.tip.road":
+        "グループXPごとに開くもの",
+    "pmenu.tip.workshop":
+        "アイテムを置く・名前を変える・グループの地球を保存",
+    "pmenu.tip.map":
+        "ほかのグループはどのステージにいるか",
+    "pmenu.tip.locked":
+        "グループXPがあと {xp} で開く",
 };
 
 export default ja;

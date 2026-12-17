@@ -110,7 +110,7 @@ export default function PlanetViewer3d({ themeId, title, onClose, menus }: { the
                 </button>
             </div>
             {ready && menus ? (
-                <div className="absolute inset-x-2 bottom-2 mx-auto max-w-3xl pb-[env(safe-area-inset-bottom)] md:bottom-4 md:inset-x-4">
+                <div className="absolute inset-x-2 bottom-2 pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:bottom-auto md:right-3 md:top-[4.5rem] md:pb-0">
                     <div className="relative">
                         <PlanetMenus groupId={menus.groupId} data={menus.data} ship={menus.ship} variant="3d" world={world} state={state} />
                     </div>

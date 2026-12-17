@@ -5290,6 +5290,26 @@ const it: Catalogue = {
         "Laboratorio delle orbite",
     "manifesto.mission":
         "Insieme, prenderci cura del mondo che è stato donato alle persone, e volerci bene.",
+    "pmenu.tip.tools":
+        "Case, alberi, barche, nuvole… da mettere sul pianeta del gruppo",
+    "pmenu.tip.view":
+        "Inquadratura, ora del giorno, rotazione e zoom",
+    "pmenu.tip.world":
+        "Nome del pianeta, popolazione, far crescere il villaggio, tour di 30 s",
+    "pmenu.tip.stages":
+        "Le 10 tappe del Sistema solare in ordine, pianeti del gruppo",
+    "pmenu.tip.space":
+        "Dove sono davvero i pianeti oggi, in UA",
+    "pmenu.tip.coop":
+        "Spala la neve con gli amici su un pianeta",
+    "pmenu.tip.road":
+        "Cosa si apre con quanta XP del gruppo",
+    "pmenu.tip.workshop":
+        "Posiziona, rinomina, salva la Terra del gruppo",
+    "pmenu.tip.map":
+        "A che tappa sono gli altri gruppi",
+    "pmenu.tip.locked":
+        "Si apre con altri {xp} XP del gruppo",
 };
 
 export default it;

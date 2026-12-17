@@ -7,6 +7,7 @@
  * laptop: a card on the right.
  */
 
+import { DockIcon } from './dock-icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
@@ -76,7 +77,7 @@ export default function PlanetMenuSheet({
     const dark = variant === '3d';
     // The source's ThemeBrowserModal: a paper sheet with a grab handle on a phone, a floating card on a laptop.
     const frame = dark
-        ? 'absolute inset-x-0 bottom-full mb-2 max-h-[52dvh] rounded-3xl md:inset-x-auto md:right-0 md:w-[400px] md:max-h-[70dvh] md:rounded-2xl'
+        ? 'absolute inset-x-0 bottom-full mb-2 max-h-[52dvh] rounded-3xl md:inset-x-auto md:bottom-auto md:right-full md:top-0 md:mb-0 md:mr-3 md:w-[400px] md:max-h-[calc(100dvh-6rem)] md:rounded-2xl'
         : 'fixed inset-x-0 bottom-0 z-50 max-h-[64dvh] rounded-t-3xl border-b-0 md:inset-x-auto md:bottom-4 md:right-4 md:max-h-[80dvh] md:w-[420px] md:rounded-2xl md:border-b';
 
     return (
@@ -91,8 +92,8 @@ export default function PlanetMenuSheet({
             >
                 {dark ? null : <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-10 flex-none rounded-full bg-terra-line-strong md:hidden" />}
                 <header className="flex flex-none items-center gap-2.5 border-b border-terra-line px-3 py-1">
-                    <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-terra-line bg-terra-sunk text-base">
-                        {m.icon}
+                    <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-terra-line bg-terra-sunk text-terra-moss">
+                        <DockIcon name={m.id} />
                     </span>
                     <h2 className="font-display min-w-0 flex-1 truncate text-base font-semibold">{t(m.label)}</h2>
                     <button ref={closeRef} type="button" onClick={onClose} className="flex h-11 min-w-11 items-center justify-center rounded-lg px-3 text-sm font-semibold text-terra-mute hover:bg-terra-sunk hover:text-terra-ink">
