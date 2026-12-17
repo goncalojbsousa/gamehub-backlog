@@ -174,8 +174,15 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                     <div className="order-1">{stage}</div>
                 </div>
                 <aside className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
-                    <div className="order-2">
+                    <div className="order-2 grid gap-2">
                         <PlayLink />
+                        <Link
+                            href={`${base}/system/lab`}
+                            prefetch={false}
+                            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-indigo-400/50 bg-indigo-500/10 px-5 text-sm font-semibold text-color_text hover:bg-indigo-500/20"
+                        >
+                            <span aria-hidden>🧪</span> {t('tb.lab.open')}
+                        </Link>
                     </div>
                     <div className="order-3">{at ? <CoordTable at={at} states={states} names={names} /> : <div className={`${card} h-64`} aria-busy="true" />}</div>
                     <section className={`${card} order-4`}>

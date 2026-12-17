@@ -10,8 +10,9 @@ import { prisma } from '@/src/lib/prisma';
 import { validRecapYear } from '@/src/lib/recap/window';
 import { shareableStage } from './journey';
 import { shareableMoment } from '@/src/lib/astro/server';
+import { shareableRun } from '@/src/lib/astro/three-body-server';
 
-export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO'] as const;
+export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO', 'ORBIT'] as const;
 export const SHARE_CHANNELS = ['zalo', 'messenger', 'facebook', 'tiktok', 'copy', 'native', 'qr'] as const;
 export type ShareKind = (typeof SHARE_KINDS)[number];
 export type ShareChannel = (typeof SHARE_CHANNELS)[number];
@@ -22,7 +23,7 @@ export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment';
+export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run';
 
 export interface ShareInput {
     code: string;
@@ -51,6 +52,10 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     // A2: a moment card names the player's own "AstroPresence" row in `score`.
     if (input.kind === 'ASTRO' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableMoment(playerId, input.score)))) {
         return { ok: false, error: 'share.astro_moment' };
+    }
+    // Phòng thí nghiệm quỹ đạo: an orbit card names the player's own "OrbitLabRun" row in `score`.
+    if (input.kind === 'ORBIT' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableRun(playerId, input.score)))) {
+        return { ok: false, error: 'share.orbit_run' };
     }
 
     let expiresAt: Date | null = null;

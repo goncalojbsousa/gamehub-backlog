@@ -5100,6 +5100,30 @@ const es: Catalogue = {
         "Yo estuve allí",
     "badge.astroThere.desc":
         "Abre la escena 3D a tiempo en {target} eventos celestes",
+    "badge.orbitKeeper.name":
+        "Guardián de Órbitas",
+    "badge.orbitKeeper.desc":
+        "Haz los {target} pasos del laboratorio de órbitas, del 3 al 10 de enero de 2027",
+    "tb.light.title":
+        "Cuánto tarda la luz",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Tu grupo está en {stage}: la luz de allí tarda {time} en llegar a la Tierra.",
+    "tb.signal.solo":
+        "Tu nave está en {stage}: la luz de allí tarda {time} en llegar a la Tierra.",
+    "tb.signal.earthGroup":
+        "Tu grupo está en la Tierra: la luz del Sol tarda unos 8 minutos en llegar.",
+    "tb.signal.earthSolo":
+        "Tu nave está en la Tierra: la luz del Sol tarda unos 8 minutos en llegar.",
+    "tb.lab.short":
+        "Laboratorio",
+    "tb.lab.open":
+        "Laboratorio de órbitas",
 };
 
 export default es;

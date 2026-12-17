@@ -5100,6 +5100,30 @@ const ja: Catalogue = {
         "その場にいた",
     "badge.astroThere.desc":
         "{target} 回の天体イベントで時間どおりに3Dを開く",
+    "badge.orbitKeeper.name":
+        "軌道マスター",
+    "badge.orbitKeeper.desc":
+        "2027年1月3日〜10日に、軌道の実験室の{target}つをすべてやる",
+    "tb.light.title":
+        "光が届くまで",
+    "tb.light.sec":
+        "{s}秒",
+    "tb.light.ms":
+        "{m}分{s}秒",
+    "tb.light.hm":
+        "{h}時間{m}分",
+    "tb.signal.group":
+        "グループは{stage}にいます：そこからの光が地球に届くまで {time}。",
+    "tb.signal.solo":
+        "あなたの船は{stage}にいます：そこからの光が地球に届くまで {time}。",
+    "tb.signal.earthGroup":
+        "グループは地球にいます：太陽の光がここに届くまで約8分。",
+    "tb.signal.earthSolo":
+        "あなたの船は地球にいます：太陽の光がここに届くまで約8分。",
+    "tb.lab.short":
+        "実験室",
+    "tb.lab.open":
+        "軌道の実験室",
 };
 
 export default ja;

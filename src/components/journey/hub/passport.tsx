@@ -11,6 +11,7 @@ import type { TranslationKey } from '@/src/constants/translations';
 import { roadOf, stampDate, type JourneyPayload, type StampOut } from './model';
 import { StageDisc } from './stage-disc';
 import { stageKey } from './journey-panel';
+import { LightShort } from '@/src/components/three-body/signal-line';
 
 export function Passport({ data, onShare, headingId = 'jr-passport' }: { data: JourneyPayload; onShare?: (stamp: StampOut) => void; headingId?: string }) {
     const { t, locale } = useLanguage();
@@ -40,6 +41,7 @@ export function Passport({ data, onShare, headingId = 'jr-passport' }: { data: J
                             <span className="text-[10px] font-semibold tabular-nums text-color_text_sec">{s.n}</span>
                             <StageDisc id={s.id} className="h-10 w-10" dim={!done} />
                             <span className={`w-full truncate text-xs ${done ? 'font-semibold text-color_text' : 'text-color_text_sec'}`}>{t(stageKey(s.id))}</span>
+                            <LightShort id={s.id} />
                             {done ? (
                                 <>
                                     <span className="rotate-[-4deg] rounded border border-emerald-600/60 px-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">

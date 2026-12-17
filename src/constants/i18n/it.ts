@@ -5100,6 +5100,30 @@ const it: Catalogue = {
         "Io c’ero",
     "badge.astroThere.desc":
         "Apri la scena 3D in orario per {target} eventi celesti",
+    "badge.orbitKeeper.name":
+        "Custode delle orbite",
+    "badge.orbitKeeper.desc":
+        "Completa i {target} passi del laboratorio delle orbite, dal 3 al 10 gennaio 2027",
+    "tb.light.title":
+        "Quanto ci mette la luce",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Il tuo gruppo è su {stage}: la luce da lì impiega {time} per arrivare sulla Terra.",
+    "tb.signal.solo":
+        "La tua nave è su {stage}: la luce da lì impiega {time} per arrivare sulla Terra.",
+    "tb.signal.earthGroup":
+        "Il tuo gruppo è sulla Terra: la luce del Sole arriva qui in circa 8 minuti.",
+    "tb.signal.earthSolo":
+        "La tua nave è sulla Terra: la luce del Sole arriva qui in circa 8 minuti.",
+    "tb.lab.short":
+        "Laboratorio",
+    "tb.lab.open":
+        "Laboratorio delle orbite",
 };
 
 export default it;

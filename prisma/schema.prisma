@@ -482,6 +482,8 @@ model Player {
   journeyStages     JourneyStage[]
   astroPresences    AstroPresence[]
   astroGuesses      AstroGuess[]
+  orbitLabRuns      OrbitLabRun[]
+  orbitLabSteps     OrbitLabStep[]
   shareLinks        ShareLink[]
   referral          Referral?
   challengeAttempts ChallengeAttempt[]
@@ -662,7 +664,7 @@ model DailyChallenge {
 
 model ShareLink {
   code            String    @id @db.VarChar(12)
-  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO
+  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT
   creatorPlayerId String    @db.Uuid
   channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
   gameSlug        String?   @db.VarChar(64)
@@ -1589,4 +1591,30 @@ model GroupAstroBoost {
   event AstroEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@id([groupId, day])
+}
+
+// Phòng thí nghiệm quỹ đạo (docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md), migration 20270107100000_orbit_lab.
+
+model OrbitLabRun {
+  id        BigInt   @id @default(autoincrement())
+  playerId  String   @db.Uuid
+  preset    String   @db.VarChar(16) // sun-earth-moon | alpha-centauri | figure-eight
+  bodies    Json // [{ m, p: {x,y,z}, v: {x,y,z} } × 3], the starting bodies
+  outcome   String   @db.VarChar(10) // stable | escape | collision | stopped (worked out by the server)
+  simTime   Float
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([playerId, createdAt(sort: Desc)], name: "idx_orbit_lab_run_player")
+}
+
+model OrbitLabStep {
+  playerId String   @db.Uuid
+  step     String   @db.VarChar(6) // LAB | LIGHT
+  doneAt   DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, step])
 }

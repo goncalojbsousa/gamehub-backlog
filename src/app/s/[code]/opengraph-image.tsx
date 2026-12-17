@@ -11,6 +11,9 @@ import { journeyImage } from './journey-image';
 import { momentOf } from '@/src/lib/astro/server';
 import { momentCopy } from '@/src/lib/astro/copy';
 import { astroImage } from './astro-image';
+import { orbitOf } from '@/src/lib/astro/three-body-server';
+import { orbitCopy } from '@/src/lib/astro/orbit-copy';
+import { orbitImage } from './orbit-image';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -30,6 +33,10 @@ export default async function Image({ params }: { params: Promise<{ code: string
     if (link?.kind === 'ASTRO') {
         const moment = await momentOf(link.score).catch(() => null);
         if (moment) return astroImage(momentCopy(moment.event, link.nickname), moment.event, size);
+    }
+    if (link?.kind === 'ORBIT') {
+        const orbit = await orbitOf(link.score).catch(() => null);
+        if (orbit) return orbitImage(orbitCopy(orbit.preset, orbit.outcome, link.nickname), orbit.preset, orbit.bodies, size);
     }
     const game = await shareGame(link);
     const copy = await shareCopy(link);
