@@ -4445,6 +4445,152 @@ const ko: Catalogue = {
         "지구 항목 {done}/{total}개 열림",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "우리 우주선의 태양계",
+    "j2.system.lead":
+        "{date} 행성들의 실제 위치. 가운데가 태양이에요.",
+    "j2.ship.group":
+        "그룹 우주선 {name}",
+    "j2.ship.solo":
+        "내 우주선",
+    "j2.back":
+        "여정",
+    "j2.mode.label":
+        "거리",
+    "j2.mode.true":
+        "실제",
+    "j2.mode.easy":
+        "보기 쉽게",
+    "j2.mode.trueNote":
+        "보는 중: 실제. 거리가 비율대로라서 안쪽 행성들은 태양 바로 옆에 있어요.",
+    "j2.mode.easyNote":
+        "보는 중: 보기 쉽게. 거리를 줄였지만 방향과 순서는 그대로예요.",
+    "j2.sizeNote":
+        "행성은 실제보다 크게 그렸어요. 달은 실제보다 지구에서 멀리 그렸어요.",
+    "j2.axes.title":
+        "좌표축 (황도 J2000)",
+    "j2.axes.x":
+        "X: 춘분점 방향",
+    "j2.axes.y":
+        "Y: X와 직각, 지구 공전 궤도면 안",
+    "j2.axes.z":
+        "Z: 황도 북극 방향, 나를 향함",
+    "j2.axes.unit":
+        "단위 AU: 1 AU = 1억 4,960만 km, 지구와 태양 사이 거리.",
+    "j2.time.label":
+        "시간 여행",
+    "j2.time.today":
+        "오늘",
+    "j2.time.play":
+        "재생",
+    "j2.time.pause":
+        "일시정지",
+    "j2.time.back":
+        "1개월 뒤로",
+    "j2.time.forward":
+        "1개월 앞으로",
+    "j2.time.offset":
+        "오늘부터 {n}일",
+    "j2.table.title":
+        "좌표표",
+    "j2.table.body":
+        "천체",
+    "j2.table.dist":
+        "태양까지",
+    "j2.table.moon":
+        "지구까지 {km} km",
+    "j2.table.source":
+        "이 기기에서 NASA JPL 표로 계산, 단위 AU.",
+    "j2.state.home":
+        "우주선의 집",
+    "j2.state.collected":
+        "모음",
+    "j2.state.current":
+        "현재 도전",
+    "j2.state.locked":
+        "아직 못 모음",
+    "j2.view3d":
+        "3D로 보기",
+    "j2.view2d":
+        "2D로 돌아가기",
+    "j2.loading3d":
+        "3D 불러오는 중…",
+    "j2.failed3d":
+        "3D를 불러오지 못했어요. 2D 그림은 그대로 맞아요.",
+    "j2.no3d":
+        "이 기기는 가볍게 2D로 보여 줘요.",
+    "j2.hint3d":
+        "드래그해서 돌리고, 두 손가락이나 스크롤로 확대해요.",
+    "j2.legend3d":
+        "빨강: X · 초록: Y · 파랑: Z (황도 북극). 각 행성을 지나는 선은 자전축이에요.",
+    "j2.signIn":
+        "로그인하면 그룹의 태양계를 볼 수 있어요.",
+    "j2.notMember":
+        "이 페이지는 그룹 멤버만 볼 수 있어요.",
+    "j2.error":
+        "우주선 진행을 불러오지 못했어요. 위치는 그대로 맞아요.",
+    "j2.retry":
+        "다시 시도",
+    "j2.play":
+        "게임하고 XP 모으기",
+    "j2.collection.title":
+        "우주선 컬렉션",
+    "j2.collection.empty":
+        "구간을 마칠 때마다 그 세계가 여기에 들어와 다시 볼 수 있어요.",
+    "j2.collection.open":
+        "{name} 다시 보기",
+    "j2.review.lead":
+        "지금 시각 기준: 태양 방향에서 오는 빛, 실제 자전축 기울기.",
+    "j2.review.locked":
+        "우주선이 아직 {name}을(를) 모으지 못했어요. 게임으로 XP를 모아 여기까지 와요.",
+    "j2.review.collectedOn":
+        "{date}에 모음",
+    "j2.review.tilt":
+        "자전축 기울기",
+    "j2.review.backwards":
+        "거꾸로 자전",
+    "j2.review.radius":
+        "반지름",
+    "j2.review.year":
+        "태양 한 바퀴",
+    "j2.review.moonYear":
+        "지구 한 바퀴",
+    "j2.review.days":
+        "{n}일",
+    "j2.review.distance":
+        "오늘 태양까지 거리",
+    "j2.review.axisNote":
+        "흰 선: 자전축. 점선: 황도 북극 방향.",
+    "j2.review.spinNote":
+        "3D에서는 잘 보이도록 자전을 빠르게 했어요.",
+    "j2.review.inSystem":
+        "태양계에서 보기",
+    "j2.review.alt":
+        "{date}의 {name}",
+    "j2.sunWarn":
+        "절대 태양을 똑바로 보지 마세요.",
+    "j2.chip":
+        "칩",
+    "j2.chip.earth":
+        "지구의 축은 23.44도 기울어져서 계절이 생겨요.",
+    "j2.chip.moon":
+        "달은 늘 같은 면을 지구로 향해요.",
+    "j2.chip.mars":
+        "화성이 붉은 건 흙에 녹이 있어서예요.",
+    "j2.chip.venus":
+        "금성은 두꺼운 구름 아래서 거꾸로 돌아요.",
+    "j2.chip.mercury":
+        "수성은 태양에 가장 가깝고 1년이 88일뿐이에요.",
+    "j2.chip.jupiter":
+        "대적점은 지구보다 큰 폭풍이에요.",
+    "j2.chip.saturn":
+        "토성 고리는 얼음과 돌이고 적도를 둘러싸요.",
+    "j2.chip.uranus":
+        "천왕성은 옆으로 누워 거의 굴러가듯 태양을 돌아요.",
+    "j2.chip.neptune":
+        "해왕성은 메탄가스 때문에 파래요.",
+    "j2.chip.sun":
+        "햇빛은 지구까지 약 8분 걸려요.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 

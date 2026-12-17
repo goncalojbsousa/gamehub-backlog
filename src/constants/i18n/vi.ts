@@ -4447,6 +4447,152 @@ const vi = {
         "Đã mở {done}/{total} món của Trái Đất",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "Hệ Mặt Trời của tàu",
+    "j2.system.lead":
+        "Vị trí thật của các hành tinh lúc {date}. Mặt Trời ở giữa.",
+    "j2.ship.group":
+        "Tàu nhóm {name}",
+    "j2.ship.solo":
+        "Tàu của bạn",
+    "j2.back":
+        "Hành trình",
+    "j2.mode.label":
+        "Khoảng cách",
+    "j2.mode.true":
+        "Thật",
+    "j2.mode.easy":
+        "Dễ nhìn",
+    "j2.mode.trueNote":
+        "Đang xem: Thật. Khoảng cách đúng tỉ lệ, nên các hành tinh gần nằm sát Mặt Trời.",
+    "j2.mode.easyNote":
+        "Đang xem: Dễ nhìn. Khoảng cách được nén lại, vẫn đúng hướng và đúng thứ tự.",
+    "j2.sizeNote":
+        "Hành tinh được vẽ to hơn thật. Mặt Trăng được vẽ xa Trái Đất hơn thật.",
+    "j2.axes.title":
+        "Trục toạ độ (hoàng đạo J2000)",
+    "j2.axes.x":
+        "X: hướng điểm xuân phân",
+    "j2.axes.y":
+        "Y: vuông góc với X, trên mặt phẳng quỹ đạo Trái Đất",
+    "j2.axes.z":
+        "Z: hướng cực Bắc hoàng đạo, về phía bạn",
+    "j2.axes.unit":
+        "Đơn vị AU: 1 AU = 149,6 triệu km, khoảng cách Trái Đất – Mặt Trời.",
+    "j2.time.label":
+        "Tua thời gian",
+    "j2.time.today":
+        "Hôm nay",
+    "j2.time.play":
+        "Chạy",
+    "j2.time.pause":
+        "Dừng",
+    "j2.time.back":
+        "Lùi 1 tháng",
+    "j2.time.forward":
+        "Tới 1 tháng",
+    "j2.time.offset":
+        "{n} ngày so với hôm nay",
+    "j2.table.title":
+        "Bảng toạ độ",
+    "j2.table.body":
+        "Thiên thể",
+    "j2.table.dist":
+        "Cách Mặt Trời",
+    "j2.table.moon":
+        "{km} km tới Trái Đất",
+    "j2.table.source":
+        "Tính ngay trên máy từ bảng của NASA JPL, đơn vị AU.",
+    "j2.state.home":
+        "Nhà của tàu",
+    "j2.state.collected":
+        "Đã thu nạp",
+    "j2.state.current":
+        "Thử thách hiện tại",
+    "j2.state.locked":
+        "Chưa thu nạp",
+    "j2.view3d":
+        "Xem 3D",
+    "j2.view2d":
+        "Về 2D",
+    "j2.loading3d":
+        "Đang tải 3D…",
+    "j2.failed3d":
+        "Chưa tải được 3D. Hình 2D vẫn đúng.",
+    "j2.no3d":
+        "Máy này xem 2D cho nhẹ.",
+    "j2.hint3d":
+        "Kéo để xoay, chụm hoặc cuộn để phóng to.",
+    "j2.legend3d":
+        "Đỏ: X · Xanh lá: Y · Xanh dương: Z (cực Bắc hoàng đạo). Vạch qua mỗi hành tinh là trục tự quay.",
+    "j2.signIn":
+        "Đăng nhập để xem Hệ Mặt Trời của nhóm.",
+    "j2.notMember":
+        "Trang này chỉ dành cho thành viên nhóm.",
+    "j2.error":
+        "Chưa tải được tiến độ của tàu. Hình vẫn đúng vị trí.",
+    "j2.retry":
+        "Thử lại",
+    "j2.play":
+        "Chơi để góp XP",
+    "j2.collection.title":
+        "Bộ sưu tập của tàu",
+    "j2.collection.empty":
+        "Xong chặng nào, thiên thể đó vào đây để xem lại.",
+    "j2.collection.open":
+        "Xem lại {name}",
+    "j2.review.lead":
+        "Hình vẽ theo đúng ngày giờ hôm nay: ánh sáng từ hướng Mặt Trời, trục nghiêng thật.",
+    "j2.review.locked":
+        "Tàu chưa thu nạp {name}. Chơi game góp XP để tới đây.",
+    "j2.review.collectedOn":
+        "Thu nạp ngày {date}",
+    "j2.review.tilt":
+        "Trục nghiêng",
+    "j2.review.backwards":
+        "quay ngược",
+    "j2.review.radius":
+        "Bán kính",
+    "j2.review.year":
+        "Một vòng quanh Mặt Trời",
+    "j2.review.moonYear":
+        "Một vòng quanh Trái Đất",
+    "j2.review.days":
+        "{n} ngày",
+    "j2.review.distance":
+        "Cách Mặt Trời hôm nay",
+    "j2.review.axisNote":
+        "Vạch trắng: trục tự quay. Vạch đứt: hướng cực Bắc hoàng đạo.",
+    "j2.review.spinNote":
+        "Trong 3D, tốc độ tự quay được làm nhanh lên để dễ thấy.",
+    "j2.review.inSystem":
+        "Xem trong Hệ Mặt Trời",
+    "j2.review.alt":
+        "{name} lúc {date}",
+    "j2.sunWarn":
+        "Không bao giờ nhìn thẳng vào Mặt Trời.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "Trục Trái Đất nghiêng 23,44 độ, nên mình có mùa.",
+    "j2.chip.moon":
+        "Mặt Trăng luôn quay một mặt về Trái Đất.",
+    "j2.chip.mars":
+        "Sao Hỏa đỏ vì đất có gỉ sắt.",
+    "j2.chip.venus":
+        "Sao Kim quay ngược, mây dày che kín mặt đất.",
+    "j2.chip.mercury":
+        "Sao Thủy gần Mặt Trời nhất, một năm chỉ 88 ngày.",
+    "j2.chip.jupiter":
+        "Vết Đỏ Lớn là cơn bão lớn hơn cả Trái Đất.",
+    "j2.chip.saturn":
+        "Vành Sao Thổ là băng và đá, nằm ngang xích đạo.",
+    "j2.chip.uranus":
+        "Sao Thiên Vương nằm nghiêng, gần như lăn quanh Mặt Trời.",
+    "j2.chip.neptune":
+        "Sao Hải Vương xanh vì có khí metan.",
+    "j2.chip.sun":
+        "Ánh sáng Mặt Trời đi khoảng 8 phút mới tới Trái Đất.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 

@@ -4445,6 +4445,152 @@ const zh: Catalogue = {
         "已开启地球物品 {done}/{total} 件",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "你的飞船的太阳系",
+    "j2.system.lead":
+        "{date} 行星的真实位置。太阳在中间。",
+    "j2.ship.group":
+        "小组飞船 {name}",
+    "j2.ship.solo":
+        "你的飞船",
+    "j2.back":
+        "旅程",
+    "j2.mode.label":
+        "距离",
+    "j2.mode.true":
+        "真实",
+    "j2.mode.easy":
+        "易看",
+    "j2.mode.trueNote":
+        "当前：真实。距离按比例，所以内行星紧挨着太阳。",
+    "j2.mode.easyNote":
+        "当前：易看。距离被压缩，但每个方向和先后顺序都不变。",
+    "j2.sizeNote":
+        "行星画得比实际大。月球画得比实际离地球更远。",
+    "j2.axes.title":
+        "坐标轴（黄道 J2000）",
+    "j2.axes.x":
+        "X：指向春分点",
+    "j2.axes.y":
+        "Y：与 X 垂直，在地球轨道平面内",
+    "j2.axes.z":
+        "Z：指向北黄极，朝向你",
+    "j2.axes.unit":
+        "单位 AU：1 AU = 1.496 亿公里，即日地距离。",
+    "j2.time.label":
+        "时间穿梭",
+    "j2.time.today":
+        "今天",
+    "j2.time.play":
+        "播放",
+    "j2.time.pause":
+        "暂停",
+    "j2.time.back":
+        "后退 1 个月",
+    "j2.time.forward":
+        "前进 1 个月",
+    "j2.time.offset":
+        "距今天 {n} 天",
+    "j2.table.title":
+        "坐标表",
+    "j2.table.body":
+        "天体",
+    "j2.table.dist":
+        "离太阳",
+    "j2.table.moon":
+        "距地球 {km} 公里",
+    "j2.table.source":
+        "在本设备上用 NASA JPL 的表格算出，单位 AU。",
+    "j2.state.home":
+        "飞船的家",
+    "j2.state.collected":
+        "已收集",
+    "j2.state.current":
+        "当前挑战",
+    "j2.state.locked":
+        "尚未收集",
+    "j2.view3d":
+        "查看 3D",
+    "j2.view2d":
+        "返回 2D",
+    "j2.loading3d":
+        "正在加载 3D…",
+    "j2.failed3d":
+        "3D 未能加载。2D 图仍然准确。",
+    "j2.no3d":
+        "这台设备显示 2D，保持轻快。",
+    "j2.hint3d":
+        "拖动旋转，双指或滚轮缩放。",
+    "j2.legend3d":
+        "红：X · 绿：Y · 蓝：Z（北黄极）。穿过每颗行星的线是它的自转轴。",
+    "j2.signIn":
+        "登录后查看你小组的太阳系。",
+    "j2.notMember":
+        "此页面仅限小组成员。",
+    "j2.error":
+        "飞船进度未能加载。位置仍然准确。",
+    "j2.retry":
+        "重试",
+    "j2.play":
+        "玩游戏攒 XP",
+    "j2.collection.title":
+        "飞船的收藏",
+    "j2.collection.empty":
+        "每完成一站，那个世界就会出现在这里，可以再看。",
+    "j2.collection.open":
+        "再看 {name}",
+    "j2.review.lead":
+        "按此刻绘制：光来自太阳方向，自转轴倾角真实。",
+    "j2.review.locked":
+        "飞船还没有收集 {name}。玩游戏攒 XP 就能到这里。",
+    "j2.review.collectedOn":
+        "收集于 {date}",
+    "j2.review.tilt":
+        "自转轴倾角",
+    "j2.review.backwards":
+        "逆向自转",
+    "j2.review.radius":
+        "半径",
+    "j2.review.year":
+        "绕太阳一圈",
+    "j2.review.moonYear":
+        "绕地球一圈",
+    "j2.review.days":
+        "{n} 天",
+    "j2.review.distance":
+        "今天离太阳",
+    "j2.review.axisNote":
+        "白线：自转轴。虚线：指向北黄极。",
+    "j2.review.spinNote":
+        "3D 中自转被加快，方便看清。",
+    "j2.review.inSystem":
+        "在太阳系中查看",
+    "j2.review.alt":
+        "{name}，{date}",
+    "j2.sunWarn":
+        "永远不要直视太阳。",
+    "j2.chip":
+        "奇普",
+    "j2.chip.earth":
+        "地轴倾斜 23.44 度，所以有四季。",
+    "j2.chip.moon":
+        "月球总是同一面朝向地球。",
+    "j2.chip.mars":
+        "火星是红色的，因为土壤里有铁锈。",
+    "j2.chip.venus":
+        "金星在厚厚的云层下逆向自转。",
+    "j2.chip.mercury":
+        "水星离太阳最近，一年只有 88 天。",
+    "j2.chip.jupiter":
+        "大红斑是一场比地球还大的风暴。",
+    "j2.chip.saturn":
+        "土星环由冰和岩石组成，环绕赤道。",
+    "j2.chip.uranus":
+        "天王星侧躺着，几乎是滚着绕太阳转。",
+    "j2.chip.neptune":
+        "海王星是蓝色的，因为有甲烷气体。",
+    "j2.chip.sun":
+        "太阳光大约 8 分钟才到达地球。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 

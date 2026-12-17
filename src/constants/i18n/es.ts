@@ -4445,6 +4445,152 @@ const es: Catalogue = {
         "{done}/{total} objetos de la Tierra abiertos",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "El Sistema Solar de tu nave",
+    "j2.system.lead":
+        "Dónde están de verdad los planetas el {date}. El Sol está en el centro.",
+    "j2.ship.group":
+        "Nave del grupo {name}",
+    "j2.ship.solo":
+        "Tu nave",
+    "j2.back":
+        "Viaje",
+    "j2.mode.label":
+        "Distancias",
+    "j2.mode.true":
+        "Reales",
+    "j2.mode.easy":
+        "Fáciles de ver",
+    "j2.mode.trueNote":
+        "Vista: reales. Distancias a escala, así que los planetas interiores quedan pegados al Sol.",
+    "j2.mode.easyNote":
+        "Vista: fáciles de ver. Las distancias se acortan, pero cada dirección y el orden siguen siendo exactos.",
+    "j2.sizeNote":
+        "Los planetas se dibujan más grandes de lo que son. La Luna se dibuja más lejos de la Tierra de lo que está.",
+    "j2.axes.title":
+        "Ejes (eclíptica J2000)",
+    "j2.axes.x":
+        "X: hacia el punto del equinoccio de marzo",
+    "j2.axes.y":
+        "Y: en ángulo recto con X, en el plano de la órbita de la Tierra",
+    "j2.axes.z":
+        "Z: hacia el polo norte de la eclíptica, hacia ti",
+    "j2.axes.unit":
+        "Unidad UA: 1 UA = 149,6 millones de km, la distancia Tierra–Sol.",
+    "j2.time.label":
+        "Viajar en el tiempo",
+    "j2.time.today":
+        "Hoy",
+    "j2.time.play":
+        "Reproducir",
+    "j2.time.pause":
+        "Pausa",
+    "j2.time.back":
+        "Atrás 1 mes",
+    "j2.time.forward":
+        "Adelante 1 mes",
+    "j2.time.offset":
+        "{n} días respecto a hoy",
+    "j2.table.title":
+        "Coordenadas",
+    "j2.table.body":
+        "Astro",
+    "j2.table.dist":
+        "Distancia al Sol",
+    "j2.table.moon":
+        "a {km} km de la Tierra",
+    "j2.table.source":
+        "Calculado en este dispositivo con las tablas de la NASA JPL, en UA.",
+    "j2.state.home":
+        "Hogar de la nave",
+    "j2.state.collected":
+        "Conseguido",
+    "j2.state.current":
+        "Reto actual",
+    "j2.state.locked":
+        "Aún no conseguido",
+    "j2.view3d":
+        "Ver en 3D",
+    "j2.view2d":
+        "Volver a 2D",
+    "j2.loading3d":
+        "Cargando 3D…",
+    "j2.failed3d":
+        "El 3D no se cargó. La imagen 2D sigue siendo correcta.",
+    "j2.no3d":
+        "Este dispositivo muestra 2D para ir ligero.",
+    "j2.hint3d":
+        "Arrastra para girar, pellizca o desplaza para acercar.",
+    "j2.legend3d":
+        "Rojo: X · Verde: Y · Azul: Z (polo norte de la eclíptica). La línea que cruza cada planeta es su eje de rotación.",
+    "j2.signIn":
+        "Inicia sesión para ver el Sistema Solar de tu grupo.",
+    "j2.notMember":
+        "Esta página es solo para miembros del grupo.",
+    "j2.error":
+        "No se cargó el progreso de la nave. Las posiciones siguen siendo correctas.",
+    "j2.retry":
+        "Reintentar",
+    "j2.play":
+        "Jugar para sumar XP",
+    "j2.collection.title":
+        "La colección de la nave",
+    "j2.collection.empty":
+        "Cada etapa que terminas pone su mundo aquí para volver a verlo.",
+    "j2.collection.open":
+        "Volver a ver {name}",
+    "j2.review.lead":
+        "Dibujado para ahora: luz desde el Sol y la inclinación real del eje.",
+    "j2.review.locked":
+        "La nave aún no ha conseguido {name}. Juega para sumar XP y llegar aquí.",
+    "j2.review.collectedOn":
+        "Conseguido el {date}",
+    "j2.review.tilt":
+        "Inclinación del eje",
+    "j2.review.backwards":
+        "gira al revés",
+    "j2.review.radius":
+        "Radio",
+    "j2.review.year":
+        "Una vuelta al Sol",
+    "j2.review.moonYear":
+        "Una vuelta a la Tierra",
+    "j2.review.days":
+        "{n} días",
+    "j2.review.distance":
+        "Distancia al Sol hoy",
+    "j2.review.axisNote":
+        "Línea blanca: eje de rotación. Línea discontinua: hacia el polo norte de la eclíptica.",
+    "j2.review.spinNote":
+        "En 3D el giro va más rápido para que se vea.",
+    "j2.review.inSystem":
+        "Verlo en el Sistema Solar",
+    "j2.review.alt":
+        "{name} el {date}",
+    "j2.sunWarn":
+        "Nunca mires directamente al Sol.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "El eje de la Tierra se inclina 23,44 grados; por eso hay estaciones.",
+    "j2.chip.moon":
+        "La Luna siempre muestra la misma cara a la Tierra.",
+    "j2.chip.mars":
+        "Marte es rojo porque su suelo tiene óxido.",
+    "j2.chip.venus":
+        "Venus gira al revés bajo nubes espesas.",
+    "j2.chip.mercury":
+        "Mercurio es el más cercano al Sol; su año dura 88 días.",
+    "j2.chip.jupiter":
+        "La Gran Mancha Roja es una tormenta más grande que la Tierra.",
+    "j2.chip.saturn":
+        "Los anillos de Saturno son hielo y roca, alrededor de su ecuador.",
+    "j2.chip.uranus":
+        "Urano está tumbado de lado, casi rodando alrededor del Sol.",
+    "j2.chip.neptune":
+        "Neptuno es azul por el gas metano.",
+    "j2.chip.sun":
+        "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
