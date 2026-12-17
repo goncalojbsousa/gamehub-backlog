@@ -40,6 +40,8 @@ import { type GroupKind } from './rules';
 import { cleanGreeting } from './planet-text';
 import { seasonalDecorOn, type SeasonalDecor } from './seasonal-decor';
 import { FriendsError } from './server';
+import { groupBoosts } from '@/src/lib/astro/server';
+import { shipPlace, stageFromDone, type ShipPlace } from '@/src/lib/journey/ship-position';
 
 type Tx = Prisma.TransactionClient;
 
@@ -129,7 +131,12 @@ async function syncWeeks(groupId: string, rows: readonly ActivityRow[], now: Dat
     const today = vnDayKey(now);
     const cur = weekOf(today);
     const prev = addDays(cur, -7);
-    const tallies = new Map([prev, cur].map((w) => [w, tallyWeek(given(inWeek(rows, w)))]));
+    // A4: the days of last week and this week on which the group's planet was "in the event" count twice.
+    const boost = await groupBoosts(groupId, prev, now).catch((error) => {
+        console.error('astro boost read failed', error);
+        return new Map<string, number>();
+    });
+    const tallies = new Map([prev, cur].map((w) => [w, tallyWeek(given(inWeek(rows, w)), boost)]));
 
     return prisma.$transaction(async (tx) => {
         const locked = await tx.$queryRaw<{ planetLevel: number; planetXp: number }[]>`
@@ -203,16 +210,21 @@ export interface PlanetSummary {
     /** Always the Earth (GROUP_PLANET). */
     theme: string;
     week: WeekState;
+    /** A1: where the ship is now: the real body of its current stage, AU (never random). */
+    place: ShipPlace;
 }
 
 /** What the /friends list shows for each group (N2). */
 export async function planetSummaries(groupIds: readonly string[], now: Date = new Date()): Promise<Map<string, PlanetSummary>> {
     const groups = await prisma.friendGroup.findMany({ where: { id: { in: [...groupIds] } }, select: { id: true } });
     const out = new Map<string, PlanetSummary>();
+    const done = await prisma.journeyStage.groupBy({ by: ['groupId'], where: { groupId: { in: groups.map((g) => g.id) }, completedAt: { not: null } }, _count: { _all: true } });
+    const doneBy = new Map(done.map((d) => [d.groupId, d._count._all]));
     await Promise.all(
         groups.map(async (g) => {
             const state = await syncPlanet(g.id, now);
-            out.set(g.id, { level: state.level, pos: null, sign: null, theme: GROUP_PLANET, week: state.week });
+            const place = shipPlace(stageFromDone(doneBy.get(g.id) ?? 0), now);
+            out.set(g.id, { level: state.level, pos: null, sign: null, theme: GROUP_PLANET, week: state.week, place });
         }),
     );
     return out;
@@ -290,10 +302,11 @@ export async function planetView(groupId: string, playerId: string, now: Date = 
 
     const today = vnDayKey(now);
     const rows = await activity(groupId, addDays(weekOf(today), -7 * (STREAK_WEEKS + 1)));
-    const [state, born, last] = await Promise.all([
+    const [state, born, last, stamps] = await Promise.all([
         syncWeeks(groupId, rows, now),
         bornAt(groupId),
         prisma.groupPlanetLevelUp.findFirst({ where: { groupId }, orderBy: { level: 'desc' } }),
+        prisma.journeyStage.count({ where: { groupId, completedAt: { not: null } } }),
     ]);
     const streak = streakFrom(rows, today);
     const playedToday = new Set(rows.filter((r) => r.day === today).map((r) => r.playerId));
@@ -305,6 +318,7 @@ export async function planetView(groupId: string, playerId: string, now: Date = 
     const view: PlanetView = {
         level: state.level,
         xp: state.xp,
+        place: shipPlace(stageFromDone(stamps), now),
         pos: null,
         sign: null,
         theme: GROUP_PLANET,

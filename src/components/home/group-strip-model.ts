@@ -6,9 +6,19 @@
 
 export interface ApiPlanet {
     level: number;
+    /** @deprecated old random coordinates, always null (A1). */
     pos: { x: number; y: number; z: number } | null;
     theme: string;
     week: { xp: number; goal: number; reached: boolean; daysLeft: number };
+    /** A1: the real place of the body of the group's current stage, AU. */
+    place?: ApiPlace | null;
+}
+
+export interface ApiPlace {
+    stage: number | null;
+    body: string;
+    au: { x: number; y: number; z: number };
+    at: string;
 }
 
 export interface ApiGroup {
@@ -30,7 +40,9 @@ export interface StripGroup {
     family: boolean;
     members: number;
     level: number;
+    /** @deprecated always null since A1: see `place`. */
     pos: { x: number; y: number; z: number } | null;
+    place: ApiPlace | null;
     theme: string;
     xp: number;
     goal: number;
@@ -56,7 +68,8 @@ export function pickStripGroup(groups: readonly ApiGroup[] | undefined, streaks:
         family: g.kind === 'FAMILY',
         members: g.members,
         level: g.planet.level,
-        pos: g.planet.pos,
+        pos: null,
+        place: g.planet.place ?? null,
         theme: g.planet.theme,
         xp: Math.max(0, week.xp),
         goal: Math.max(0, week.goal),

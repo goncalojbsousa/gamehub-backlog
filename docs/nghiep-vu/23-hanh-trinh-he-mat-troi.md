@@ -4,6 +4,9 @@
 >
 > v3 thêm: bỏ đổi theme hành tinh của nguyên mẫu Terrarium, nhóm thu nạp hành tinh theo thứ tự, xem lại hành tinh cũ bằng 2D rồi 3D, Hệ Mặt Trời đặt đúng toạ độ thiên văn (mục 4a, 9a).
 >
+>
+> 17/12/2026 bổ sung mục 18 "Hẹn giờ thiên văn" theo luật chủ dự án đã duyệt: "biến thiên văn thành cuộc hẹn, không phải xổ số".
+>
 > Tài liệu này **thay** mạch "Chíp tìm 9 mảnh ký ức" (tài liệu 10 mục 4, tài liệu 16 phần T1). Mục tiêu Tết của nhóm (tài liệu 16 phần T2) giữ nguyên.
 
 ## 0. Kim chỉ nam: Game9K là cổng game
@@ -181,6 +184,7 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 - **Trong 3D:** quỹ đạo nghiêng đúng (Sao Thủy 7°), trục tự quay nghiêng đúng (Trái Đất 23,44°, Sao Thiên Vương 97,77°, Sao Kim quay ngược), mùa và ngày đêm trên Trái Đất theo ngày giờ thật. Camera xoay tự do, các trục không đổi.
 - **Hai chế độ, luôn ghi rõ:** "Thật" là đúng tỉ lệ (khi Sao Hải Vương ở mép màn hình, Trái Đất cách Mặt Trời khoảng 11 px và rộng chưa tới 0,001 px); "Dễ nhìn" nén khoảng cách theo log, giữ đúng hướng và thứ tự. Khoảng cách Trái Đất – Mặt Trăng được phóng to và ghi chú như vậy.
 - Hành tinh chưa thu nạp vẫn hiện mờ ở đúng chỗ; thu nạp xong thì sáng lên. Tua thời gian để thấy chúng chạy.
+- **Vị trí của chính nhóm** (mục 18, luật 1): tàu nhóm nằm đúng chỗ thiên thể của chặng đang đi, cùng hệ toạ độ này.
 
 ## 10. Chíp: câu chuyện mới
 
@@ -252,3 +256,58 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 | Áp lực so sánh với trẻ em | Không bảng xếp hạng tốc độ, không đếm ngược, không mất con dấu |
 | Làm nội dung chậm hơn tàu nhanh | "Tàu đang được chế tạo"; XP không mất |
 | Máy yếu | Ảnh 2D, ảnh động nhẹ, ảnh địa cầu bản nhỏ |
+
+## 18. Hẹn giờ thiên văn: cuộc hẹn, không phải xổ số
+
+> Luật chủ dự án duyệt 17/12/2026. Code: `src/lib/astro/*`, `src/lib/journey/ship-position.ts`, `src/components/astro/*`, `/events` (mục "Hẹn giờ thiên văn"), `/events/sky/[id]`. Dữ liệu: migration `20270106090000_astro_appointments`. Test: `tests/player/astro-appointments.test.ts`, `tools/db-test/astro_appointments.test.sql`.
+
+### Luật 1 · Nhóm ở đúng chỗ hành tinh thật, không ngẫu nhiên
+
+- Bỏ hẳn toạ độ XYZ ngẫu nhiên của nhóm bạn, nhóm gia đình, phòng chơi. Vị trí một nhóm = vị trí thật **lúc này** của thiên thể ở chặng nhóm đang đi: hệ hoàng đạo J2000, Mặt Trời ở (0, 0, 0), đơn vị AU, tính bằng đúng code của trang Hệ Mặt Trời (`bodyPosition`, phần tử JPL, mục 9a). Nhóm ở chặng 1 nằm đúng chỗ Trái Đất; chặng 2 ở Mặt Trăng; tàu đã xong mùa ở Mặt Trời.
+- Hiện ở: danh sách `/friends` và `/family`, dải "Nhóm của bạn" trên trang chủ, thẻ "Hẹn giờ thiên văn" trên trang nhóm, ví dụ "Trái Đất · X 0,08 Y 0,98 Z 0,00 AU".
+- Dữ liệu cũ (`FriendGroup.posX/Y/Z`, `posChangedAt`) **giữ nguyên, ngừng dùng**: không đọc ở trang nào, không ghi, không xoá cột. Mã QR mời cũ có `?at=x,y,z` bị bỏ qua. Xưởng nhóm không còn đòi `posX` để khách xem (trước đây nhóm mới không có toạ độ nên bị ẩn nhầm).
+
+### Luật 2 · Lịch "Hẹn giờ thiên văn"
+
+| Sự kiện | Cách có | Sai số so với giá trị công bố (đo 17/12/2026) |
+| --- | --- | --- |
+| Xuân phân, hạ chí, thu phân, đông chí | Tính: Mặt Trời biểu kiến ở 0°, 90°, 180°, 270° (phần tử JPL + tuế sai, chương động, quang sai) | ≤ 1 phút (USNO: 21/12/2026 20:50, 20/3/2027 20:25, 21/6 14:11, 23/9 06:02, 22/12/2027 02:42 UTC); trang ghi "±5 phút" |
+| Trái Đất cận nhật, viễn nhật | Tính: khoảng cách Trái Đất (đã trừ Mặt Trăng) – Mặt Trời nhỏ/lớn nhất | Cận nhật 3/1/2027: lệch −2 giờ 57 phút; viễn nhật 5/7/2027: +65 phút. Phần tử Kepler bỏ qua lực kéo của các hành tinh khác; trang ghi "±240 phút" |
+| Xung đối (Sao Hỏa 19/02/2027, Sao Mộc, Sao Thổ...) | Tính: hành tinh đối diện Mặt Trời nhìn từ Trái Đất | Sao Hỏa 15:43 UTC so với 15:44 (bảng công bố; nguồn khác 16:10): ≤ 1 phút; trang ghi "±90 phút" |
+| Diễu hành hành tinh | Tính: từ 4 hành tinh trở lên nằm trong góc 15° nhìn từ Mặt Trời (luật 4) | Không có giá trị công bố cùng định nghĩa; lần gần nhất 17/02/2027 13:29 giờ VN: Sao Thủy, Trái Đất, Sao Hỏa, Sao Mộc trong 7,2° |
+| Nhật thực, nguyệt thực | Bảng tĩnh từ danh mục NASA (Espenak), `src/lib/astro/eclipses.ts`; UT = TD − 73 s | Đúng theo bảng; nhật thực toàn phần 02/08/2027 17:06 giờ VN |
+
+- **Báo trước:** sự kiện lớn 9 tuần, sự kiện thường 6 tuần; từ lúc báo có đồng hồ đếm ngược trên `/events` (mục "Hẹn giờ thiên văn") và thẻ trên trang nhóm. Xa hơn thì chỉ hiện ngày, không đếm ngược. Đếm ngược ở đây là giờ hẹn một hiện tượng thật, không phải hạn chót gây áp lực; chặng chưa ra vẫn không bao giờ có đếm ngược (mục 12).
+- Giờ luôn hiển thị theo giờ Việt Nam. Mỗi trang sự kiện ghi nguồn và sai số.
+- **"Tôi đã ở đó":** ai mở cảnh 3D (trang sự kiện, hoặc trang Hệ Mặt Trời của tàu) trong ±10 phút quanh giờ sự kiện thì có huy hiệu. Máy chủ kiểm bằng đồng hồ của máy chủ, cơ sở dữ liệu kiểm lại bằng `now()` và luôn tự ghi `seenAt`; client không gửi giờ. Huy hiệu `astroThere` (1, 3, 10 lần) nằm cùng các huy hiệu khác.
+- **Thẻ chia sẻ khoảnh khắc:** loại link mới `ASTRO` qua `/api/share` và `/s/[code]`, chỉ tạo khi người chơi bấm; ảnh thẻ vẽ Hệ Mặt Trời nhìn từ trên xuống đúng phút sự kiện (cùng toạ độ JPL), thiên thể của sự kiện sáng lên. Không bao giờ có tên thật; nhóm gia đình không bao giờ có tên.
+
+### Luật 3 · "Hành tinh của bạn vào cuộc"
+
+- Ngày có sự kiện **lớn** (xung đối, diễu hành hành tinh, nhật thực, nguyệt thực trừ nửa tối), nhóm đang ở chặng của một thiên thể trong sự kiện được **XP nhóm ×2 cả ngày hôm đó (giờ VN)**.
+- Dùng luật XP nhóm có sẵn: mỗi người tối đa 60 XP/ngày, rồi nhân hệ số (60 thành 120). Vì XP nhóm là XP hành trình của tàu nhóm, ngày đó tàu cũng đi nhanh gấp đôi.
+- Chặng tính là chặng tàu đang ở **đúng lúc sự kiện** (các chặng xong trước thời điểm đó), nên ai mở trang lúc nào cũng ra cùng một kết quả. Ghi một dòng `GroupAstroBoost` cho ngày đó; cơ sở dữ liệu từ chối nếu sai ngày, sự kiện không lớn hoặc thiên thể không có trong sự kiện.
+- Sự kiện nhỏ (phân, chí, cận nhật) không nhân XP: gần như mọi nhóm đang ở Trái Đất, nhân đôi mỗi lần như vậy sẽ thành phát thưởng đều đặn chứ không còn là sự kiện.
+
+### Luật 4 · Thử thách "Tự tìm ngày thẳng hàng"
+
+- **Thẳng hàng** = các hành tinh nằm trong một góc **≤ 15°** kinh độ hoàng đạo nhật tâm, không đòi trùng 3D. Chọn 15° chứ không 20°: với 20°, Sao Thủy cứ vài tuần lại tạo "3 hành tinh thẳng hàng" và chữ "thẳng hàng" mất nghĩa; với 15°, một hàng từ 4 hành tinh trở lên chỉ có khoảng 2 năm một lần (17/02/2027), đáng để hẹn. Góc 15° trên bản đồ 2D nhìn từ Mặt Trời cũng là cái mắt thấy được là "một hàng".
+- Mỗi lần diễu hành có một thử thách: mở từ lúc báo (9 tuần trước), hạn chót 2 ngày trước sự kiện. Nhóm kéo thanh thời gian (theo ngày, rồi theo giờ) trên bản đồ Hệ Mặt Trời, xem độ rộng góc thay đổi, rồi gửi một thời điểm. Mỗi nhóm một dự đoán, đổi được đến hạn; sau hạn cơ sở dữ liệu từ chối.
+- Thanh kéo bắt đầu từ hôm nay chứ không quanh đáp án, nên không lộ đáp án. Đáp án (thời điểm góc hẹp nhất) chỉ rời máy chủ sau hạn chót.
+- Đúng trong ±1 ngày là đạt. Không mất phí, nhóm nào đúng cũng được, không có "người thắng duy nhất".
+
+### Luật 5 · Phần thưởng
+
+- Chỉ có: huy hiệu "Tôi đã ở đó"; đồ trang trí trên Trái Đất của nhóm ("Kính thiên văn" khi nhóm đoán đúng, "Sao băng" khi có thành viên có mặt); khung vàng trên bản đồ 9K (`/universe`); tên trên **Bảng vàng thiên văn** của từng sự kiện.
+- Bảng vàng chỉ ghi tên nhóm bạn đã bật "Hiện trên bản đồ"; nhóm khác là "Một nhóm bạn", nhóm gia đình là "Một gia đình". Người có mặt chỉ hiện **số lượng**, không tên.
+- **Không** tiền, vé, vòng quay, rút thăm, cược. Không bao giờ sắp xếp trước vị trí nhóm để "trúng": vị trí là của hành tinh thật, sự kiện là lịch thật, tính trước và công bố trước. Code `src/lib/astro` không dùng số ngẫu nhiên (có test).
+
+### Dữ liệu (một migration)
+
+`20270106090000_astro_appointments`: bảng `AstroEvent` (sự kiện code đã tính, thời điểm không đổi được), `AstroPresence` (có mặt, kiểm ±10 phút bằng đồng hồ DB), `AstroChallenge` và `AstroGuess` (một dự đoán mỗi nhóm, khoá sau hạn), `GroupAstroBoost` (ngày nhân đôi), thêm loại `ASTRO` cho `ShareLink`. RLS bật, không cấp quyền cho `anon`. Không xoá bảng hay cột nào. Thử trên PGlite (`npm run test:db`); PM áp Supabase một lần.
+
+### Còn mở
+
+- Giờ cận/viễn nhật lệch vài giờ với mô hình hiện tại; muốn chính xác đến phút thì xuất sẵn bảng từ JPL Horizons.
+- Ba dòng nhật/nguyệt thực (18/7/2027, 12/1/2028, 26/1/2028) chưa đối chiếu lại được trang NASA từ máy build (mạng chặn), đánh dấu `recheck` trong code: kiểm lại trước khi báo.
+- Ảnh chia sẻ là hình 2D vẽ từ toạ độ thật đúng phút sự kiện, chưa phải ảnh chụp canvas 3D của người chơi.

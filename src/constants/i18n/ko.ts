@@ -4893,6 +4893,171 @@ const ko: Catalogue = {
         "게임당 하루 1회",
     "gamif.rules.perGameOnce":
         "게임당 1회",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "천문 약속",
+    "astro.lead":
+        "실제 태양계 사건을 미리 계산해 몇 주 전에 알려요. 그룹과 약속하고 제시간에 3D 장면을 열면 “나도 거기 있었다” 배지를 받아요.",
+    "astro.rules":
+        "요금, 티켓, 룰렛, 추첨, 내기 없음. 보상은 배지와 장식뿐이며 시간을 지키면 누구나 받아요.",
+    "astro.big":
+        "큰 사건",
+    "astro.challengeChip":
+        "도전",
+    "astro.vnTime":
+        "베트남 시간 {time}",
+    "astro.days":
+        "{n}일",
+    "astro.live":
+        "지금이에요!",
+    "astro.past":
+        "지났어요",
+    "astro.later":
+        "그 이후: 미리 계산한 약속 {n}개",
+    "astro.back":
+        "이벤트",
+    "astro.calendar":
+        "일정",
+    "astro.noneSoon":
+        "앞으로 몇 주 동안 알린 약속이 없어요.",
+    "astro.place":
+        "그룹의 우주선은 지금 실제 {body} 위치에 있어요:",
+    "astro.placeAria":
+        "{body}: X {x}, Y {y}, Z {z} AU, 태양이 원점",
+    "astro.placeNote":
+        "황도 J2000 좌표, 태양은 (0, 0, 0), 단위 AU, NASA JPL 궤도 요소로 계산.",
+    "astro.placeShort":
+        "{body} ({x}, {y}, {z}) AU",
+    "astro.boostToday":
+        "오늘은 그룹 행성이 주인공 ({event}): 하루 종일 그룹 XP ×{factor}!",
+    "astro.boostRule":
+        "{bodies} 단계에 있는 그룹은 {day}(베트남 시간)에 그룹 XP가 두 배.",
+    "astro.decor":
+        "그룹의 천문 장식",
+    "astro.decor.telescope":
+        "지구의 망원경 · {n}번 맞힘",
+    "astro.decor.meteor":
+        "하늘의 별똥별 · {n}번 함께함",
+    "astro.frame":
+        "천문 명예의 전당",
+    "astro.sceneLabel":
+        "베트남 시간 {time}에 위에서 본 태양계",
+    "astro.source.jpl":
+        "NASA JPL 궤도 요소로 계산, 공표 시각과 약 ±{min}분 차이.",
+    "astro.source.nasa":
+        "최대 식 시각은 NASA 일식·월식 목록 기준.",
+    "astro.source.parade":
+        "태양에서 볼 때 행성이 가장 좁게 모이는 때: {deg}° (NASA JPL 요소).",
+    "astro.where":
+        "보이는 곳: {where}.",
+    "astro.where.vn":
+        "보이는 곳: {where} (베트남 포함).",
+    "astro.there.title":
+        "“나도 거기 있었다” 배지",
+    "astro.there.how":
+        "약속 시각 앞뒤 10분 안에 3D 장면을 여세요. 시간은 서버가 확인하고, 제때 온 사람은 모두 받아요.",
+    "astro.there.now":
+        "지금이에요! “3D 보기”를 눌러 함께해요.",
+    "astro.there.no3d":
+        "이 기기는 3D를 실행할 수 없어요. 10분 안에 다른 기기로 여세요.",
+    "astro.there.done":
+        "베트남 시간 {time}에 함께했어요.",
+    "astro.there.missed":
+        "서버에 기록되지 않았어요. 10분을 넘겼을 수 있어요. 페이지를 다시 여세요.",
+    "astro.share":
+        "순간 공유하기",
+    "astro.shareText":
+        "나도 거기 있었다: {title} · 베트남 시간 {time}",
+    "astro.challenge.title":
+        "도전: 일렬로 서는 날을 직접 찾아요",
+    "astro.challenge.lead":
+        "시간을 움직여 태양에서 볼 때 {planets}이(가) 가장 좁은 각에 드는 때를 찾아요 (일렬 = {deg}° 이내). ±{hours}시간 안이면 정답, 무료이고 맞힌 그룹은 모두 달성.",
+    "astro.challenge.deadline":
+        "마감: 베트남 시간 {time}. 정답은 마감 뒤 공개.",
+    "astro.challenge.mapLabel":
+        "베트남 시간 {time}의 행성",
+    "astro.challenge.spread":
+        "각도: {deg}°",
+    "astro.challenge.inLine":
+        "일렬!",
+    "astro.challenge.day":
+        "날짜",
+    "astro.challenge.hour":
+        "시각: {h}:00",
+    "astro.challenge.dayBack":
+        "− 1일",
+    "astro.challenge.dayForward":
+        "+ 1일",
+    "astro.challenge.secret":
+        "정답은 마감까지 비공개예요. 2D/3D 장면은 서버와 같은 계산을 써요.",
+    "astro.challenge.answer":
+        "정답: 베트남 시간 {time}, 가장 좁은 각 {deg}°.",
+    "astro.guess.group":
+        "그룹으로 보내기",
+    "astro.guess.send":
+        "예측 보내기: {time}",
+    "astro.guess.sent":
+        "보냈어요. 마감 전까지 바꿀 수 있어요.",
+    "astro.guess.closed":
+        "마감이 지났어요.",
+    "astro.guess.signIn":
+        "로그인하고 그룹으로 보내세요.",
+    "astro.guess.error":
+        "보내지 못했어요. 다시 시도해요.",
+    "astro.guess.needGroup":
+        "이 도전은 친구나 가족 그룹용이에요.",
+    "astro.guess.toGroups":
+        "그룹으로",
+    "astro.guess.mine":
+        "{group}의 예측 {time}",
+    "astro.guess.right":
+        "정답!",
+    "astro.guess.notRight":
+        "이번엔 아쉬워요",
+    "astro.gold.title":
+        "천문 명예의 전당",
+    "astro.gold.present":
+        "{n}명이 제시간에 함께했어요.",
+    "astro.gold.after":
+        "맞힌 그룹은 마감 뒤 여기에 나와요.",
+    "astro.gold.none":
+        "아직 명예의 전당에 그룹이 없어요.",
+    "astro.gold.friends":
+        "친구 그룹",
+    "astro.gold.family":
+        "한 가족",
+    "astro.rewards":
+        "보상: 배지, 그룹 지구 장식, 9K 지도 테두리, 명예의 전당 이름. 돈, 티켓, 추첨 없음.",
+    "astro.kind.perihelion":
+        "지구가 태양에 가장 가까움 (근일점)",
+    "astro.kind.aphelion":
+        "지구가 태양에서 가장 멂 (원일점)",
+    "astro.kind.march-equinox":
+        "춘분",
+    "astro.kind.june-solstice":
+        "하지",
+    "astro.kind.september-equinox":
+        "추분",
+    "astro.kind.december-solstice":
+        "동지",
+    "astro.kind.opposition":
+        "{planet} 충",
+    "astro.kind.parade":
+        "행성 퍼레이드: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "개기일식",
+    "astro.kind.eclipse-solar-annular":
+        "금환일식",
+    "astro.kind.eclipse-lunar-total":
+        "개기월식",
+    "astro.kind.eclipse-lunar-partial":
+        "부분월식",
+    "astro.kind.eclipse-lunar-penumbral":
+        "반영월식",
+    "badge.astroThere.name":
+        "나도 거기 있었다",
+    "badge.astroThere.desc":
+        "천문 사건 {target}번 제시간에 3D 장면 열기",
 };
 
 export default ko;

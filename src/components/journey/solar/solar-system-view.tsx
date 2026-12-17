@@ -16,6 +16,7 @@ import { distance, moonFromEarth, AU_KM, type DistanceMode } from '@/src/lib/jou
 import { STAGE_IDS } from '@/src/lib/journey/stages';
 import { BY_DISTANCE, isOwned, bodyName, bodyPosition, bodyState, canReview, stageNumber, type BodyId, type BodyState } from './bodies';
 import { SolarMap2d } from './solar-map-2d';
+import { useAstroPresence } from '@/src/components/astro/use-presence';
 import { shipBase, useShip, type ShipRef } from './use-ship';
 import { ChipLine, Notice, PlayLink, ShipHeader, StateBadge, pageWrap, card } from './ui';
 
@@ -79,6 +80,8 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
 
     const at = useMemo(() => (now ? new Date(now.getTime() + Math.round(offset * 24) * (DAY / 24)) : null), [now, offset]);
     const fmtDate = useMemo(() => new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }), [locale]);
+    // A2 · "Tôi đã ở đó": the 3D scene open near an appointment (the server's clock decides).
+    useAstroPresence(show3d && ready3d, ref.kind === 'group' ? { groupId: ref.groupId } : {});
     const on3dReady = useCallback(() => setReady3d(true), []);
     const on3dFail = useCallback(() => {
         setFailed3d(true);

@@ -4893,6 +4893,171 @@ const ja: Catalogue = {
         "1ゲームにつき1日1回",
     "gamif.rules.perGameOnce":
         "1ゲームにつき1回",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "天体観測の約束",
+    "astro.lead":
+        "実際の太陽系イベントを事前に計算し、数週間前に告知します。グループと約束して時間どおりに3Dを開くと「その場にいた」バッジ。",
+    "astro.rules":
+        "料金・チケット・ルーレット・抽選・賭けは一切なし。報酬はバッジと飾りだけで、時間を守った人は誰でも獲得できます。",
+    "astro.big":
+        "大イベント",
+    "astro.challengeChip":
+        "チャレンジ",
+    "astro.vnTime":
+        "ベトナム時間 {time}",
+    "astro.days":
+        "{n}日",
+    "astro.live":
+        "今まさに！",
+    "astro.past":
+        "終了",
+    "astro.later":
+        "その先：計算済みの約束 {n} 件",
+    "astro.back":
+        "イベント",
+    "astro.calendar":
+        "カレンダー",
+    "astro.noneSoon":
+        "今後数週間に告知された約束はありません。",
+    "astro.place":
+        "グループの船はいま本物の{body}の位置にいます：",
+    "astro.placeAria":
+        "{body}：X {x}、Y {y}、Z {z} AU、太陽が原点",
+    "astro.placeNote":
+        "黄道座標J2000、太陽は(0, 0, 0)、単位AU、NASA JPLの軌道要素から計算。",
+    "astro.placeShort":
+        "{body}（{x}, {y}, {z}）AU",
+    "astro.boostToday":
+        "今日はグループの惑星が主役（{event}）：グループXPが一日中×{factor}！",
+    "astro.boostRule":
+        "{bodies}のステージにいるグループは{day}（ベトナム時間）にグループXPが2倍。",
+    "astro.decor":
+        "グループの天体の飾り",
+    "astro.decor.telescope":
+        "地球の望遠鏡 · 正解 {n} 回",
+    "astro.decor.meteor":
+        "空の流れ星 · {n} 回参加",
+    "astro.frame":
+        "天文の殿堂",
+    "astro.sceneLabel":
+        "ベトナム時間 {time} の太陽系を上から",
+    "astro.source.jpl":
+        "NASA JPLの軌道要素から計算。公表時刻との差は約±{min}分。",
+    "astro.source.nasa":
+        "食の最大時刻はNASAの日食・月食カタログより。",
+    "astro.source.parade":
+        "太陽から見て惑星が最も狭くまとまる時：{deg}°（NASA JPL要素）。",
+    "astro.where":
+        "見える地域：{where}。",
+    "astro.where.vn":
+        "見える地域：{where}（ベトナムを含む）。",
+    "astro.there.title":
+        "「その場にいた」バッジ",
+    "astro.there.how":
+        "約束の前後10分以内に3Dを開いてください。時刻はサーバーが確認し、間に合った人は全員獲得。",
+    "astro.there.now":
+        "今です！「3Dで見る」を押してその場へ。",
+    "astro.there.no3d":
+        "この端末は3Dに非対応です。10分以内に別の端末で開いてください。",
+    "astro.there.done":
+        "ベトナム時間 {time} にその場にいました。",
+    "astro.there.missed":
+        "サーバーに記録されませんでした。10分を過ぎたかもしれません。ページを開き直してください。",
+    "astro.share":
+        "瞬間をシェア",
+    "astro.shareText":
+        "その場にいた：{title} · ベトナム時間 {time}",
+    "astro.challenge.title":
+        "チャレンジ：一直線の日を自分で探そう",
+    "astro.challenge.lead":
+        "時間を動かして、太陽から見て{planets}が最も狭い角度に入る時を探そう（一直線 = {deg}°以内）。±{hours}時間以内なら正解。無料、正解したグループは全員達成。",
+    "astro.challenge.deadline":
+        "締切：ベトナム時間 {time}。答えは締切後に発表。",
+    "astro.challenge.mapLabel":
+        "ベトナム時間 {time} の惑星",
+    "astro.challenge.spread":
+        "角度：{deg}°",
+    "astro.challenge.inLine":
+        "一直線！",
+    "astro.challenge.day":
+        "日",
+    "astro.challenge.hour":
+        "時刻：{h}:00",
+    "astro.challenge.dayBack":
+        "− 1日",
+    "astro.challenge.dayForward":
+        "+ 1日",
+    "astro.challenge.secret":
+        "答えは締切まで非公開。2D/3D表示はサーバーと同じ計算です。",
+    "astro.challenge.answer":
+        "答え：ベトナム時間 {time}、最小角度 {deg}°。",
+    "astro.guess.group":
+        "グループとして送信",
+    "astro.guess.send":
+        "予想を送信：{time}",
+    "astro.guess.sent":
+        "送信しました。締切まで変更できます。",
+    "astro.guess.closed":
+        "締切を過ぎました。",
+    "astro.guess.signIn":
+        "ログインしてグループとして送信。",
+    "astro.guess.error":
+        "送信できませんでした。もう一度お試しください。",
+    "astro.guess.needGroup":
+        "このチャレンジは友達・家族グループ向けです。",
+    "astro.guess.toGroups":
+        "グループへ",
+    "astro.guess.mine":
+        "{group} の予想 {time}",
+    "astro.guess.right":
+        "正解！",
+    "astro.guess.notRight":
+        "今回は外れ",
+    "astro.gold.title":
+        "天文の殿堂",
+    "astro.gold.present":
+        "{n} 人が時間どおりに参加。",
+    "astro.gold.after":
+        "正解したグループは締切後にここに表示されます。",
+    "astro.gold.none":
+        "まだ殿堂入りのグループはありません。",
+    "astro.gold.friends":
+        "友達グループ",
+    "astro.gold.family":
+        "ある家族",
+    "astro.rewards":
+        "報酬：バッジ、グループの地球の飾り、9Kマップの枠、殿堂の名前。お金・チケット・抽選はなし。",
+    "astro.kind.perihelion":
+        "地球が太陽に最も近づく（近日点）",
+    "astro.kind.aphelion":
+        "地球が太陽から最も遠い（遠日点）",
+    "astro.kind.march-equinox":
+        "春分",
+    "astro.kind.june-solstice":
+        "夏至",
+    "astro.kind.september-equinox":
+        "秋分",
+    "astro.kind.december-solstice":
+        "冬至",
+    "astro.kind.opposition":
+        "{planet}の衝",
+    "astro.kind.parade":
+        "惑星パレード：{planets}",
+    "astro.kind.eclipse-solar-total":
+        "皆既日食",
+    "astro.kind.eclipse-solar-annular":
+        "金環日食",
+    "astro.kind.eclipse-lunar-total":
+        "皆既月食",
+    "astro.kind.eclipse-lunar-partial":
+        "部分月食",
+    "astro.kind.eclipse-lunar-penumbral":
+        "半影月食",
+    "badge.astroThere.name":
+        "その場にいた",
+    "badge.astroThere.desc":
+        "{target} 回の天体イベントで時間どおりに3Dを開く",
 };
 
 export default ja;

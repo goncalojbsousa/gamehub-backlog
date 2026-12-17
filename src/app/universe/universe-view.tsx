@@ -197,7 +197,7 @@ export function UniverseView() {
                                                 type="button"
                                                 onClick={() => pick(p.id)}
                                                 aria-pressed={p.id === selected}
-                                                className={`flex h-full min-h-11 w-full flex-col items-start gap-1 rounded-2xl border p-3 text-left ${p.id === selected ? 'border-blue-500 bg-color_hover' : 'border-border_detail bg-color_sec hover:border-blue-400'}`}
+                                                className={`flex h-full min-h-11 w-full flex-col items-start gap-1 rounded-2xl border p-3 text-left ${p.id === selected ? 'border-blue-500 bg-color_hover' : 'border-border_detail bg-color_sec hover:border-blue-400'} ${p.astro ? 'ring-2 ring-amber-400/80' : ''}`}
                                             >
                                                 <span className="flex w-full min-w-0 items-center gap-2">
                                                     <span className="min-w-0 flex-1 truncate font-semibold text-color_text">
@@ -210,6 +210,7 @@ export function UniverseView() {
                                                 </span>
                                                 <span className="block w-full truncate text-xs text-color_text_sec"><Where p={p} /></span>
                                                 <Stamps done={p.done} />
+                                                {p.astro ? <span className="text-xs font-medium text-amber-600 dark:text-amber-400">🔭 {t('astro.frame')}</span> : null}
                                             </button>
                                         </li>
                                     ))}

@@ -4893,6 +4893,171 @@ const en: Catalogue = {
         "once a day per game",
     "gamif.rules.perGameOnce":
         "once per game",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "Sky appointments",
+    "astro.lead":
+        "Real Solar System events, worked out and announced weeks ahead. Meet your group, open the 3D scene on time and get the “I was there” badge.",
+    "astro.rules":
+        "No fee, no tickets, no spins, no draws, no bets. Rewards are badges and decorations only; anyone who keeps the time gets them.",
+    "astro.big":
+        "Big event",
+    "astro.challengeChip":
+        "Challenge",
+    "astro.vnTime":
+        "{time} Vietnam time",
+    "astro.days":
+        "{n} d",
+    "astro.live":
+        "Happening now!",
+    "astro.past":
+        "Over",
+    "astro.later":
+        "Further off: {n} appointments worked out",
+    "astro.back":
+        "Events",
+    "astro.calendar":
+        "Calendar",
+    "astro.noneSoon":
+        "No appointment announced for the next few weeks.",
+    "astro.place":
+        "Your group’s ship is where the real {body} is right now:",
+    "astro.placeAria":
+        "{body}: X {x}, Y {y}, Z {z} AU, Sun at the origin",
+    "astro.placeNote":
+        "Ecliptic J2000 coordinates, Sun at (0, 0, 0), in AU, from NASA JPL orbital elements.",
+    "astro.placeShort":
+        "{body} ({x}, {y}, {z}) AU",
+    "astro.boostToday":
+        "Your planet is in play today ({event}): group XP ×{factor} all day!",
+    "astro.boostRule":
+        "Groups on the stage of {bodies} get double group XP on {day} (Vietnam time).",
+    "astro.decor":
+        "Your group’s sky decorations",
+    "astro.decor.telescope":
+        "Telescope on the Earth · {n} right guesses",
+    "astro.decor.meteor":
+        "Shooting star in the sky · {n} times there",
+    "astro.frame":
+        "Sky honour roll",
+    "astro.sceneLabel":
+        "The Solar System from above at {time} Vietnam time",
+    "astro.source.jpl":
+        "Time worked out from NASA JPL orbital elements, within about ±{min} min of the published time.",
+    "astro.source.nasa":
+        "Time of greatest eclipse from NASA’s eclipse catalogue.",
+    "astro.source.parade":
+        "When the planets are narrowest seen from the Sun: {deg}° (from NASA JPL elements).",
+    "astro.where":
+        "Seen from: {where}.",
+    "astro.where.vn":
+        "Seen from: {where} (Vietnam included).",
+    "astro.there.title":
+        "“I was there” badge",
+    "astro.there.how":
+        "Open the 3D scene within 10 minutes before or after the time. The server checks the clock; everyone on time gets it.",
+    "astro.there.now":
+        "It’s time! Tap “View 3D” to be there.",
+    "astro.there.no3d":
+        "This device can’t run 3D; open it on another device within 10 minutes.",
+    "astro.there.done":
+        "You were there at {time} Vietnam time.",
+    "astro.there.missed":
+        "The server didn’t record it: maybe outside the 10 minutes. Try reopening the page.",
+    "astro.share":
+        "Share the moment",
+    "astro.shareText":
+        "I was there: {title} · {time} Vietnam time",
+    "astro.challenge.title":
+        "Challenge: find the line-up yourself",
+    "astro.challenge.lead":
+        "Move time to find when {planets} sit in the narrowest wedge seen from the Sun (in line = within {deg}°). Right within ±{hours} h counts; free, every right group wins.",
+    "astro.challenge.deadline":
+        "Send by {time} Vietnam time. The answer is published after.",
+    "astro.challenge.mapLabel":
+        "The planets at {time} Vietnam time",
+    "astro.challenge.spread":
+        "Wedge: {deg}°",
+    "astro.challenge.inLine":
+        "in line!",
+    "astro.challenge.day":
+        "Day",
+    "astro.challenge.hour":
+        "Hour: {h}:00",
+    "astro.challenge.dayBack":
+        "− 1 day",
+    "astro.challenge.dayForward":
+        "+ 1 day",
+    "astro.challenge.secret":
+        "The answer stays hidden until the deadline; the 2D/3D scene uses the server’s own maths.",
+    "astro.challenge.answer":
+        "Answer: {time} Vietnam time, narrowest wedge {deg}°.",
+    "astro.guess.group":
+        "Send for group",
+    "astro.guess.send":
+        "Send guess: {time}",
+    "astro.guess.sent":
+        "Sent. The group can change it until the deadline.",
+    "astro.guess.closed":
+        "The deadline has passed.",
+    "astro.guess.signIn":
+        "Sign in to send for your group.",
+    "astro.guess.error":
+        "Couldn’t send, please try again.",
+    "astro.guess.needGroup":
+        "This challenge is for friend or family groups.",
+    "astro.guess.toGroups":
+        "Go to groups",
+    "astro.guess.mine":
+        "{group} guessed {time}",
+    "astro.guess.right":
+        "right!",
+    "astro.guess.notRight":
+        "not this time",
+    "astro.gold.title":
+        "Sky honour roll",
+    "astro.gold.present":
+        "{n} people were there on time.",
+    "astro.gold.after":
+        "Groups that guess right appear here after the deadline.",
+    "astro.gold.none":
+        "No group on the roll yet.",
+    "astro.gold.friends":
+        "A friend group",
+    "astro.gold.family":
+        "A family",
+    "astro.rewards":
+        "Rewards: badges, decorations for your group’s Earth, a frame on the 9K map, a name on the honour roll. No money, no tickets, no draws.",
+    "astro.kind.perihelion":
+        "Earth closest to the Sun (perihelion)",
+    "astro.kind.aphelion":
+        "Earth farthest from the Sun (aphelion)",
+    "astro.kind.march-equinox":
+        "March equinox",
+    "astro.kind.june-solstice":
+        "June solstice",
+    "astro.kind.september-equinox":
+        "September equinox",
+    "astro.kind.december-solstice":
+        "December solstice",
+    "astro.kind.opposition":
+        "{planet} at opposition",
+    "astro.kind.parade":
+        "Planet parade: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "Total solar eclipse",
+    "astro.kind.eclipse-solar-annular":
+        "Annular solar eclipse",
+    "astro.kind.eclipse-lunar-total":
+        "Total lunar eclipse",
+    "astro.kind.eclipse-lunar-partial":
+        "Partial lunar eclipse",
+    "astro.kind.eclipse-lunar-penumbral":
+        "Penumbral lunar eclipse",
+    "badge.astroThere.name":
+        "I was there",
+    "badge.astroThere.desc":
+        "Open the 3D scene on time for {target} sky events",
 };
 
 export default en;

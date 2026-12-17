@@ -4893,6 +4893,171 @@ const it: Catalogue = {
         "una volta al giorno per gioco",
     "gamif.rules.perGameOnce":
         "una volta per gioco",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "Appuntamenti col cielo",
+    "astro.lead":
+        "Eventi reali del Sistema solare, calcolati e annunciati settimane prima. Datti appuntamento col gruppo, apri la scena 3D in orario e ottieni il badge «Io c’ero».",
+    "astro.rules":
+        "Niente quote, biglietti, ruote, estrazioni o scommesse. Solo badge e decorazioni; chi arriva puntuale li ottiene.",
+    "astro.big":
+        "Grande evento",
+    "astro.challengeChip":
+        "Sfida",
+    "astro.vnTime":
+        "{time} ora del Vietnam",
+    "astro.days":
+        "{n} g",
+    "astro.live":
+        "Sta succedendo!",
+    "astro.past":
+        "Passato",
+    "astro.later":
+        "Più avanti: {n} appuntamenti già calcolati",
+    "astro.back":
+        "Eventi",
+    "astro.calendar":
+        "Calendario",
+    "astro.noneSoon":
+        "Nessun appuntamento annunciato nelle prossime settimane.",
+    "astro.place":
+        "La nave del gruppo è ora dove si trova davvero {body}:",
+    "astro.placeAria":
+        "{body}: X {x}, Y {y}, Z {z} UA, Sole nell’origine",
+    "astro.placeNote":
+        "Coordinate eclittiche J2000, Sole in (0, 0, 0), in UA, dagli elementi orbitali NASA JPL.",
+    "astro.placeShort":
+        "{body} ({x}; {y}; {z}) UA",
+    "astro.boostToday":
+        "Oggi il pianeta del gruppo è in gioco ({event}): XP di gruppo ×{factor} tutto il giorno!",
+    "astro.boostRule":
+        "I gruppi alla tappa di {bodies} hanno XP di gruppo doppia il {day} (ora del Vietnam).",
+    "astro.decor":
+        "Decorazioni celesti del gruppo",
+    "astro.decor.telescope":
+        "Telescopio sulla Terra · {n} risposte giuste",
+    "astro.decor.meteor":
+        "Stella cadente nel cielo · presente {n} volte",
+    "astro.frame":
+        "Albo d’oro celeste",
+    "astro.sceneLabel":
+        "Il Sistema solare visto dall’alto alle {time}, ora del Vietnam",
+    "astro.source.jpl":
+        "Orario calcolato dagli elementi orbitali NASA JPL, entro circa ±{min} min da quello pubblicato.",
+    "astro.source.nasa":
+        "Ora del massimo dal catalogo delle eclissi NASA.",
+    "astro.source.parade":
+        "Quando i pianeti sono più vicini visti dal Sole: {deg}° (elementi NASA JPL).",
+    "astro.where":
+        "Visibile da: {where}.",
+    "astro.where.vn":
+        "Visibile da: {where} (Vietnam compreso).",
+    "astro.there.title":
+        "Badge «Io c’ero»",
+    "astro.there.how":
+        "Apri la scena 3D entro 10 minuti prima o dopo. L’orario lo controlla il server; tutti i puntuali lo ottengono.",
+    "astro.there.now":
+        "È il momento! Tocca «Vedi in 3D» per esserci.",
+    "astro.there.no3d":
+        "Questo dispositivo non regge il 3D; aprilo su un altro entro 10 minuti.",
+    "astro.there.done":
+        "Eri lì alle {time}, ora del Vietnam.",
+    "astro.there.missed":
+        "Il server non l’ha registrato: forse fuori dai 10 minuti. Riapri la pagina.",
+    "astro.share":
+        "Condividi il momento",
+    "astro.shareText":
+        "Io c’ero: {title} · {time} ora del Vietnam",
+    "astro.challenge.title":
+        "Sfida: trova tu l’allineamento",
+    "astro.challenge.lead":
+        "Sposta il tempo per trovare quando {planets} stanno nello spicchio più stretto visto dal Sole (in linea = entro {deg}°). Vale ±{hours} h; gratis, ogni gruppo che indovina vince.",
+    "astro.challenge.deadline":
+        "Scadenza: {time}, ora del Vietnam. La risposta dopo la scadenza.",
+    "astro.challenge.mapLabel":
+        "I pianeti alle {time}, ora del Vietnam",
+    "astro.challenge.spread":
+        "Angolo: {deg}°",
+    "astro.challenge.inLine":
+        "in linea!",
+    "astro.challenge.day":
+        "Giorno",
+    "astro.challenge.hour":
+        "Ora: {h}:00",
+    "astro.challenge.dayBack":
+        "− 1 giorno",
+    "astro.challenge.dayForward":
+        "+ 1 giorno",
+    "astro.challenge.secret":
+        "La risposta resta nascosta fino alla scadenza; la scena 2D/3D usa lo stesso calcolo del server.",
+    "astro.challenge.answer":
+        "Risposta: {time}, ora del Vietnam; angolo minimo {deg}°.",
+    "astro.guess.group":
+        "Invia per il gruppo",
+    "astro.guess.send":
+        "Invia la previsione: {time}",
+    "astro.guess.sent":
+        "Inviato. Il gruppo può cambiarlo fino alla scadenza.",
+    "astro.guess.closed":
+        "La scadenza è passata.",
+    "astro.guess.signIn":
+        "Accedi per inviare per il gruppo.",
+    "astro.guess.error":
+        "Invio non riuscito, riprova.",
+    "astro.guess.needGroup":
+        "Questa sfida è per gruppi di amici o famiglia.",
+    "astro.guess.toGroups":
+        "Vai ai gruppi",
+    "astro.guess.mine":
+        "{group} ha previsto {time}",
+    "astro.guess.right":
+        "giusto!",
+    "astro.guess.notRight":
+        "non stavolta",
+    "astro.gold.title":
+        "Albo d’oro celeste",
+    "astro.gold.present":
+        "{n} persone c’erano in orario.",
+    "astro.gold.after":
+        "I gruppi che indovinano compaiono qui dopo la scadenza.",
+    "astro.gold.none":
+        "Ancora nessun gruppo nell’albo.",
+    "astro.gold.friends":
+        "Un gruppo di amici",
+    "astro.gold.family":
+        "Una famiglia",
+    "astro.rewards":
+        "Premi: badge, decorazioni per la Terra del gruppo, cornice sulla mappa 9K, nome nell’albo. Niente soldi, biglietti o estrazioni.",
+    "astro.kind.perihelion":
+        "La Terra più vicina al Sole (perielio)",
+    "astro.kind.aphelion":
+        "La Terra più lontana dal Sole (afelio)",
+    "astro.kind.march-equinox":
+        "Equinozio di marzo",
+    "astro.kind.june-solstice":
+        "Solstizio di giugno",
+    "astro.kind.september-equinox":
+        "Equinozio di settembre",
+    "astro.kind.december-solstice":
+        "Solstizio di dicembre",
+    "astro.kind.opposition":
+        "Opposizione di {planet}",
+    "astro.kind.parade":
+        "Parata di pianeti: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "Eclissi totale di Sole",
+    "astro.kind.eclipse-solar-annular":
+        "Eclissi anulare di Sole",
+    "astro.kind.eclipse-lunar-total":
+        "Eclissi totale di Luna",
+    "astro.kind.eclipse-lunar-partial":
+        "Eclissi parziale di Luna",
+    "astro.kind.eclipse-lunar-penumbral":
+        "Eclissi penombrale di Luna",
+    "badge.astroThere.name":
+        "Io c’ero",
+    "badge.astroThere.desc":
+        "Apri la scena 3D in orario per {target} eventi celesti",
 };
 
 export default it;

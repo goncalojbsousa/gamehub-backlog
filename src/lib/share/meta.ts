@@ -42,6 +42,7 @@ export function shareTarget(link: Pick<ShareView, 'kind' | 'code' | 'gameSlug'> 
     if (link.kind === 'CHALLENGE') return `/c/${link.code}`;
     if (link.kind === 'RECAP') return '/gamification';
     if (link.kind === 'JOURNEY') return '/journey';
+    if (link.kind === 'ASTRO') return '/events#astro';
     if ((link.kind === 'GAME' || link.kind === 'RESULT') && link.gameSlug) return `/play/${link.gameSlug}`;
     return '/';
 }
