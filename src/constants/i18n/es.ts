@@ -4893,6 +4893,48 @@ const es: Catalogue = {
         "una vez al día por juego",
     "gamif.rules.perGameOnce":
         "una vez por juego",
+    "pmenu.title":
+        "Menús del planeta",
+    "pmenu.stages":
+        "Etapas de los planetas",
+    "pmenu.space":
+        "Coordenadas X·Y·Z",
+    "pmenu.coop":
+        "Quitanieves multijugador",
+    "pmenu.soon":
+        "Próximamente",
+    "pmenu.soonNote":
+        "La sala del grupo se abre cuando el grupo tenga suficiente XP.",
+    "pmenu.toolsHint":
+        "Toca una herramienta para abrir el taller y colocarla en la Tierra del grupo.",
+    "pmenu.need3d":
+        "Toca «Ver en 3D» para usar las cámaras, girar, hacer zoom y el recorrido por el planeta.",
+    "pmenu.inWorkshop":
+        "La página del grupo es para mirar. Colocar, renombrar y fijar la hora para todo el grupo se hace en el taller.",
+    "pmenu.stagesLead":
+        "El grupo es dueño de la Tierra primero y luego reúne los planetas en un orden fijo de 10 etapas. Nada se elige libremente, se compra ni se deja al azar.",
+    "pmenu.stageLocked":
+        "Se abre al terminar la etapa {prev}",
+    "pmenu.spaceLead":
+        "El Sol está en el origen (0, 0, 0). Ejes de la eclíptica J2000, en UA. Cada planeta está donde está de verdad hoy, nunca colocado a mano.",
+    "pmenu.origin":
+        "Origen",
+    "pmenu.openSystem":
+        "Abrir el Sistema Solar con ejes X·Y·Z",
+    "j2.axes.toggle":
+        "Ejes XYZ",
+    "j2.axes.body":
+        "Astro:",
+    "j2.axes.origin":
+        "El Sol está en el origen (0, 0, 0).",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} UA · a {d} UA del Sol",
+    "j2.axes.trueNote":
+        "Real: las marcas de 1, 5, 10, 20, 30 UA están igual de separadas; 1 UA mide lo mismo en todo el eje.",
+    "j2.axes.easyNote":
+        "Fácil de ver: los ejes se comprimen como las órbitas y las marcas UA se juntan hacia el borde. La dirección y el signo de X, Y, Z siguen siendo correctos y los números no cambian.",
+    "j2.axes.pickHint":
+        "Toca un planeta para ver sus coordenadas.",
 };
 
 export default es;

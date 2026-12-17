@@ -4893,6 +4893,48 @@ const fr: Catalogue = {
         "une fois par jour et par jeu",
     "gamif.rules.perGameOnce":
         "une fois par jeu",
+    "pmenu.title":
+        "Menus de la planète",
+    "pmenu.stages":
+        "Étapes des planètes",
+    "pmenu.space":
+        "Coordonnées X·Y·Z",
+    "pmenu.coop":
+        "Chasse-neige multijoueur",
+    "pmenu.soon":
+        "Bientôt",
+    "pmenu.soonNote":
+        "La salle de groupe s'ouvre quand le groupe a assez d'XP.",
+    "pmenu.toolsHint":
+        "Touchez un outil pour ouvrir l'atelier et le poser sur la Terre du groupe.",
+    "pmenu.need3d":
+        "Touchez « Voir en 3D » pour les caméras, la rotation, le zoom et le tour de la planète.",
+    "pmenu.inWorkshop":
+        "La page du groupe sert à regarder. Poser, renommer et régler l'heure pour tout le groupe se font dans l'atelier.",
+    "pmenu.stagesLead":
+        "Le groupe possède d'abord la Terre, puis collecte les planètes dans un ordre fixe de 10 étapes. Rien n'est choisi librement, acheté ni laissé au hasard.",
+    "pmenu.stageLocked":
+        "S'ouvre après l'étape {prev}",
+    "pmenu.spaceLead":
+        "Le Soleil est à l'origine (0, 0, 0). Axes de l'écliptique J2000, en UA. Chaque planète est à sa vraie place aujourd'hui, jamais posée à la main.",
+    "pmenu.origin":
+        "Origine",
+    "pmenu.openSystem":
+        "Ouvrir le Système solaire avec les axes X·Y·Z",
+    "j2.axes.toggle":
+        "Axes XYZ",
+    "j2.axes.body":
+        "Astre :",
+    "j2.axes.origin":
+        "Le Soleil est à l'origine (0, 0, 0).",
+    "j2.axes.picked":
+        "{name} : X {x} · Y {y} · Z {z} UA · à {d} UA du Soleil",
+    "j2.axes.trueNote":
+        "Réelles : les repères 1, 5, 10, 20, 30 UA sont régulièrement espacés ; 1 UA a la même longueur partout sur l'axe.",
+    "j2.axes.easyNote":
+        "Faciles à voir : les axes sont resserrés comme les orbites, les repères UA se rapprochent vers le bord. La direction et le signe de X, Y, Z restent exacts et les nombres ne changent pas.",
+    "j2.axes.pickHint":
+        "Touchez une planète pour voir ses coordonnées.",
 };
 
 export default fr;

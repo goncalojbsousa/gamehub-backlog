@@ -4893,6 +4893,48 @@ const it: Catalogue = {
         "una volta al giorno per gioco",
     "gamif.rules.perGameOnce":
         "una volta per gioco",
+    "pmenu.title":
+        "Menu del pianeta",
+    "pmenu.stages":
+        "Tappe dei pianeti",
+    "pmenu.space":
+        "Coordinate X·Y·Z",
+    "pmenu.coop":
+        "Spazzaneve multigiocatore",
+    "pmenu.soon":
+        "Presto",
+    "pmenu.soonNote":
+        "La stanza del gruppo si apre quando il gruppo ha abbastanza XP.",
+    "pmenu.toolsHint":
+        "Tocca uno strumento per aprire il laboratorio e posarlo sulla Terra del gruppo.",
+    "pmenu.need3d":
+        "Tocca «Vedi in 3D» per telecamere, rotazione, zoom e il giro del pianeta.",
+    "pmenu.inWorkshop":
+        "La pagina del gruppo serve per guardare. Posare, rinominare e impostare l'ora per tutto il gruppo si fa nel laboratorio.",
+    "pmenu.stagesLead":
+        "Il gruppo possiede prima la Terra, poi raccoglie i pianeti in un ordine fisso di 10 tappe. Niente si sceglie liberamente, si compra o è lasciato al caso.",
+    "pmenu.stageLocked":
+        "Si apre dopo la tappa {prev}",
+    "pmenu.spaceLead":
+        "Il Sole è nell'origine (0, 0, 0). Assi dell'eclittica J2000, in UA. Ogni pianeta è dove si trova davvero oggi, mai messo a mano.",
+    "pmenu.origin":
+        "Origine",
+    "pmenu.openSystem":
+        "Apri il Sistema solare con gli assi X·Y·Z",
+    "j2.axes.toggle":
+        "Assi XYZ",
+    "j2.axes.body":
+        "Corpo:",
+    "j2.axes.origin":
+        "Il Sole è nell'origine (0, 0, 0).",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} UA · a {d} UA dal Sole",
+    "j2.axes.trueNote":
+        "Reale: i segni di 1, 5, 10, 20, 30 UA sono equidistanti; 1 UA è lunga uguale ovunque sull'asse.",
+    "j2.axes.easyNote":
+        "Facile da vedere: gli assi sono compressi come le orbite e i segni UA si addensano verso il bordo. Direzione e segno di X, Y, Z restano esatti e i numeri non cambiano.",
+    "j2.axes.pickHint":
+        "Tocca un pianeta per vederne le coordinate.",
 };
 
 export default it;

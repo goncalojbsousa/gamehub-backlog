@@ -20,12 +20,15 @@ export function WorldPanel({
     onRename,
     onGrow,
     onTour,
+    showStats = true,
 }: {
     gate: Gate;
     state: WorldState;
     onRename: (name: string) => void;
     onGrow: () => void;
     onTour: () => void;
+    /** Game9K: the village numbers come from the 3D scene; hidden where it is not loaded. */
+    showStats?: boolean;
 }) {
     const { t } = gate;
     const [editing, setEditing] = useState(false);
@@ -87,36 +90,62 @@ export function WorldPanel({
                 )}
             </Section>
 
-            <Section title={t('workshop.stats')} gate={gate}>
-                <dl className="grid grid-cols-3 gap-2 text-center">
-                    {stats.map(([label, value]) => (
-                        <div key={label} className="rounded-xl bg-stone-100 p-2 dark:bg-stone-800">
-                            <dt className="text-[11px] text-stone-500 dark:text-stone-400">{label}</dt>
-                            <dd className="text-base font-semibold tabular-nums">{value}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </Section>
+            {showStats ? (
+                <Section title={t('workshop.stats')} gate={gate}>
+                    <dl className="grid grid-cols-3 gap-2 text-center">
+                        {stats.map(([label, value]) => (
+                            <div key={label} className="rounded-xl bg-stone-100 p-2 dark:bg-stone-800">
+                                <dt className="text-[11px] text-stone-500 dark:text-stone-400">{label}</dt>
+                                <dd className="text-base font-semibold tabular-nums">{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </Section>
+            ) : null}
 
             <Section title={t('workshop.more')} gate={gate}>
                 <div className="grid gap-2">
-                    <LockButton t={t} label={t('workshop.action.grow')} locked={!gate.open('action:grow')} xp={gate.need('action:grow')} pct={gate.pct('action:grow')} onLocked={() => gate.locked('action:grow')} onClick={() => (gate.canEdit ? onGrow() : gate.viewerOnly())}>
+                    <LockButton
+                        t={t}
+                        label={t('workshop.action.grow')}
+                        locked={!gate.open('action:grow')}
+                        xp={gate.need('action:grow')}
+                        pct={gate.pct('action:grow')}
+                        onLocked={() => gate.locked('action:grow')}
+                        onClick={() => (gate.canEdit ? onGrow() : gate.viewerOnly())}
+                    >
                         <span aria-hidden="true">🌱</span>
                         <span className="min-w-0 flex-1">{t('workshop.action.grow')}</span>
                     </LockButton>
-                    <LockButton t={t} label={t('workshop.action.tour')} locked={!gate.open('action:tour')} xp={gate.need('action:tour')} pct={gate.pct('action:tour')} onLocked={() => gate.locked('action:tour')} onClick={onTour} active={state.tourActive}>
+                    <LockButton
+                        t={t}
+                        label={t('workshop.action.tour')}
+                        locked={!gate.open('action:tour')}
+                        xp={gate.need('action:tour')}
+                        pct={gate.pct('action:tour')}
+                        onLocked={() => gate.locked('action:tour')}
+                        onClick={onTour}
+                        active={state.tourActive}
+                    >
                         <span aria-hidden="true">🎬</span>
                         <span className="min-w-0 flex-1">{state.tourActive ? t('workshop.tourStop', { s: Math.max(0, Math.ceil(30 - state.tourElapsed)) }) : t('workshop.action.tour')}</span>
                     </LockButton>
                     {/* S11 · Xe ủi tuyết chơi cùng nhóm: mở theo XP nhóm, dẫn tới một phòng mới của game. */}
                     {gate.open('soon:multiplayer') ? (
-                        <a href={COOP_PATH} className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-800">
+                        <a
+                            href={COOP_PATH}
+                            className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-800"
+                        >
                             <span aria-hidden="true">🚜</span>
                             <span className="min-w-0 flex-1">{t('workshop.soon.multiplayer')}</span>
                             <span aria-hidden="true">›</span>
                         </a>
                     ) : (
-                        <button type="button" onClick={() => gate.locked('soon:multiplayer')} className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm text-stone-500 dark:border-stone-600">
+                        <button
+                            type="button"
+                            onClick={() => gate.locked('soon:multiplayer')}
+                            className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm text-stone-500 dark:border-stone-600"
+                        >
                             <span aria-hidden="true">🚜</span>
                             <span className="min-w-0 flex-1">{t('workshop.soon.multiplayer')}</span>
                             <LockTag xp={gate.need('soon:multiplayer')} t={t} compact />

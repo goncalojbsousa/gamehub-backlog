@@ -4893,6 +4893,48 @@ const zh: Catalogue = {
         "每款游戏每天 1 次",
     "gamif.rules.perGameOnce":
         "每款游戏 1 次",
+    "pmenu.title":
+        "星球菜单",
+    "pmenu.stages":
+        "星球关卡",
+    "pmenu.space":
+        "X·Y·Z 坐标",
+    "pmenu.coop":
+        "多人扫雪车",
+    "pmenu.soon":
+        "即将推出",
+    "pmenu.soonNote":
+        "小组 XP 足够后会开启小组房间。",
+    "pmenu.toolsHint":
+        "点一个工具即可打开星球工坊，把它放到小组的地球上。",
+    "pmenu.need3d":
+        "点“3D 查看”即可使用镜头、旋转、缩放和环绕星球之旅。",
+    "pmenu.inWorkshop":
+        "小组页面只用于查看。放置、改名和为全组设定时间请到星球工坊。",
+    "pmenu.stagesLead":
+        "小组先拥有地球，再按固定顺序的 10 个关卡收集星球。不能随意选择，不能购买，也不靠运气。",
+    "pmenu.stageLocked":
+        "完成“{prev}”关卡后开启",
+    "pmenu.spaceLead":
+        "太阳位于原点 (0, 0, 0)。坐标轴采用黄道 J2000，单位 AU。每颗星球都在今天的真实位置，不由手动摆放。",
+    "pmenu.origin":
+        "原点",
+    "pmenu.openSystem":
+        "打开带 X·Y·Z 轴的太阳系",
+    "j2.axes.toggle":
+        "XYZ 轴",
+    "j2.axes.body":
+        "天体：",
+    "j2.axes.origin":
+        "太阳位于坐标原点 (0, 0, 0)。",
+    "j2.axes.picked":
+        "{name}：X {x} · Y {y} · Z {z} AU · 距太阳 {d} AU",
+    "j2.axes.trueNote":
+        "真实：1、5、10、20、30 AU 刻度等距；轴上各处 1 AU 一样长。",
+    "j2.axes.easyNote":
+        "易看：坐标轴像轨道一样被压缩，AU 刻度越往外越密。X、Y、Z 的方向和正负不变，数字也不变。",
+    "j2.axes.pickHint":
+        "点一颗星球查看坐标。",
 };
 
 export default zh;

@@ -149,6 +149,25 @@ export function scaled(p: Vec3, mode: DistanceMode, edge: number): Vec3 {
     return { x: (p.x / d) * r, y: (p.y / d) * r, z: (p.z / d) * r };
 }
 
+/** Marks drawn along the axes, in AU (the Earth at 1, Jupiter near 5, Saturn near 10, Neptune near 30). */
+export const AXIS_MARKS_AU = [1, 5, 10, 20, 30] as const;
+
+/**
+ * Where each AU mark sits along an axis on a picture whose edge is `edge`. "True": evenly spaced,
+ * 1 AU is the same length everywhere. "Easy": the same squeeze as the planets, so the marks crowd
+ * towards the edge; the direction and the sign of X, Y and Z do not change. A mark closer than
+ * `minGap` to the one before keeps its tick but loses its number (`labelled: false`).
+ */
+export function axisMarks(mode: DistanceMode, edge: number, minGap: number): { au: number; r: number; labelled: boolean }[] {
+    let last = 0; // the Sun sits at 0: a mark too close to it keeps no number either
+    return AXIS_MARKS_AU.map((au) => {
+        const r = screenRadius(au, mode, edge);
+        const labelled = r - last >= minGap;
+        if (labelled) last = r;
+        return { au, r, labelled };
+    });
+}
+
 /** One full orbit, `n` points, around `at` (half an orbit before, half after). */
 export function orbitPath(id: PlanetId, at: Date, n = 160): Vec3[] {
     const days = FACTS[id].orbitDays ?? 365;

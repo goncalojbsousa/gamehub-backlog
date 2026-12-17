@@ -4893,6 +4893,48 @@ const ko: Catalogue = {
         "게임당 하루 1회",
     "gamif.rules.perGameOnce":
         "게임당 1회",
+    "pmenu.title":
+        "행성 메뉴",
+    "pmenu.stages":
+        "행성 단계",
+    "pmenu.space":
+        "X·Y·Z 좌표",
+    "pmenu.coop":
+        "함께하는 제설차",
+    "pmenu.soon":
+        "곧 공개",
+    "pmenu.soonNote":
+        "그룹 XP가 충분하면 그룹 방이 열립니다.",
+    "pmenu.toolsHint":
+        "도구를 누르면 행성 작업실이 열리고 그룹의 지구에 놓을 수 있어요.",
+    "pmenu.need3d":
+        "‘3D로 보기’를 누르면 카메라, 회전, 확대, 행성 둘러보기를 쓸 수 있어요.",
+    "pmenu.inWorkshop":
+        "그룹 페이지는 보기 전용이에요. 놓기, 이름 바꾸기, 시간 정하기는 행성 작업실에서 해요.",
+    "pmenu.stagesLead":
+        "그룹은 먼저 지구를 갖고, 정해진 순서의 10단계로 행성을 모아요. 마음대로 고르거나 사거나 운에 맡기지 않아요.",
+    "pmenu.stageLocked":
+        "‘{prev}’ 단계를 마치면 열려요",
+    "pmenu.spaceLead":
+        "태양이 원점 (0, 0, 0)에 있어요. 축은 황도 J2000, 단위는 AU. 모든 행성은 오늘의 실제 위치에 있고, 손으로 놓지 않아요.",
+    "pmenu.origin":
+        "원점",
+    "pmenu.openSystem":
+        "X·Y·Z 축과 함께 태양계 열기",
+    "j2.axes.toggle":
+        "XYZ 축",
+    "j2.axes.body":
+        "천체:",
+    "j2.axes.origin":
+        "태양은 원점 (0, 0, 0)에 있어요.",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} AU · 태양에서 {d} AU",
+    "j2.axes.trueNote":
+        "실제: 1, 5, 10, 20, 30 AU 눈금이 같은 간격이에요. 축 어디서나 1 AU의 길이가 같아요.",
+    "j2.axes.easyNote":
+        "보기 쉽게: 축이 궤도처럼 압축되어 AU 눈금이 바깥으로 갈수록 촘촘해져요. X, Y, Z의 방향과 부호는 그대로이고 숫자도 바뀌지 않아요.",
+    "j2.axes.pickHint":
+        "행성을 누르면 좌표가 보여요.",
 };
 
 export default ko;

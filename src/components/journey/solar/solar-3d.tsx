@@ -6,30 +6,95 @@
  * Orbits keep their true inclination (Mercury 7°), each spin axis its true direction (Earth
  * 23.44°, Uranus 97.77°, Venus upside down because it turns backwards). The camera turns freely;
  * the axes stay.
+ *
+ * "Trục XYZ" (on by default): X red, Y green, Z blue through the Sun at (0, 0, 0), named at their
+ * ends, the negative halves faint, with marks at 1, 5, 10, 20 and 30 AU that follow the distance
+ * mode. The chosen body gets a line down to the ecliptic plane (its Z) and from there to the Sun.
  */
 
 import { useEffect, useRef } from 'react';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PLANETS, type DistanceMode } from '@/src/lib/journey/ephemeris';
-import { bodyPosition, drawRadius, isOwned, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
+import { axisMarks, bodyPosition, drawRadius, isOwned, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
 import { bodyFrame } from './render';
-import { THREE, axisLine, disposeTree, makeRenderer, orient, saturnRings, surfaceTexture, v3 } from './three-bits';
+import { THREE, axisLine, disposeTree, makeRenderer, orient, saturnRings, surfaceTexture, textSprite, v3 } from './three-bits';
 
 const EDGE = 100;
 const BODIES: BodyId[] = ['sun', ...PLANETS, 'moon'];
+
+const AXIS_LEN = EDGE * 1.15;
+const AXES: { dir: [number, number, number]; color: number; name: string }[] = [
+    { dir: [1, 0, 0], color: 0xef4444, name: 'X ♈' },
+    { dir: [0, 1, 0], color: 0x22c55e, name: 'Y' },
+    { dir: [0, 0, 1], color: 0x3b82f6, name: 'Z' },
+];
 
 interface Props {
     at: Date;
     mode: DistanceMode;
     states: Record<BodyId, BodyState>;
     label: string;
+    /** Show the X·Y·Z axes through the Sun. */
+    axes: boolean;
+    /** The body whose coordinates are read out (drawn with its projection lines). */
+    selected: BodyId | null;
     onReady: () => void;
     onFail: () => void;
 }
 
+interface View {
+    at: Date;
+    mode: DistanceMode;
+    states: Record<BodyId, BodyState>;
+    axes: boolean;
+    selected: BodyId | null;
+}
+
 interface Scene {
-    update: (at: Date, mode: DistanceMode, states: Record<BodyId, BodyState>) => void;
+    update: (v: View) => void;
     dispose: () => void;
+}
+
+/** The three axes through the origin, their names and the Sun's "0, 0, 0" (the AU marks are added per mode). */
+function axesGroup(): THREE.Group {
+    const g = new THREE.Group();
+    for (const a of AXES) {
+        const d = new THREE.Vector3(...a.dir);
+        const pos = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), d.clone().multiplyScalar(AXIS_LEN)]),
+            new THREE.LineBasicMaterial({ color: a.color }),
+        );
+        const neg = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), d.clone().multiplyScalar(-AXIS_LEN)]),
+            new THREE.LineBasicMaterial({ color: a.color, transparent: true, opacity: 0.3 }),
+        );
+        const name = textSprite(a.name, 7, `#${a.color.toString(16).padStart(6, '0')}`);
+        name.position.copy(d.clone().multiplyScalar(AXIS_LEN + 6));
+        g.add(pos, neg, name);
+    }
+    const origin = textSprite('☉ 0, 0, 0', 5, '#fde68a');
+    origin.position.set(0, 0, -9);
+    g.add(origin);
+    return g;
+}
+
+/** Ticks and numbers along +X and +Y at 1, 5, 10, 20, 30 AU, where the distance mode puts them. */
+function marksGroup(mode: DistanceMode): THREE.Group {
+    const g = new THREE.Group();
+    const tick = new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.7 });
+    for (const m of axisMarks(mode, EDGE, 9)) {
+        for (const [ax, side] of [[0, 1], [1, 0]] as const) {
+            const p = new THREE.Vector3(ax === 0 ? m.r : 0, ax === 1 ? m.r : 0, 0);
+            const off = new THREE.Vector3(side === 1 ? 0 : 1.6, side === 1 ? 1.6 : 0, 0);
+            g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([p.clone().sub(off), p.clone().add(off)]), tick));
+            if (m.labelled && ax === 0) {
+                const s = textSprite(m.au === 30 ? '30 AU' : String(m.au), 3.6);
+                s.position.set(m.r, -4.5, 0);
+                g.add(s);
+            }
+        }
+    }
+    return g;
 }
 
 function build(box: HTMLDivElement): Scene {
@@ -47,7 +112,17 @@ function build(box: HTMLDivElement): Scene {
     scene.add(new THREE.AmbientLight(0xffffff, 0.18));
     const sunLight = new THREE.PointLight(0xffffff, 2.6, 0, 0);
     scene.add(sunLight);
-    scene.add(new THREE.AxesHelper(EDGE * 1.15)); // X red, Y green, Z blue
+    const axes = axesGroup();
+    scene.add(axes);
+    let marks = new THREE.Group();
+    let marksMode: DistanceMode | null = null;
+    axes.add(marks);
+    // The chosen body: down to the ecliptic plane (Z), then along the plane to the Sun.
+    const pick = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]),
+        new THREE.LineDashedMaterial({ color: 0xfde68a, dashSize: 1.6, gapSize: 1.2, transparent: true, opacity: 0.9 }),
+    );
+    scene.add(pick);
 
     const meshes = new Map<BodyId, THREE.Mesh>();
     const holders = new Map<BodyId, THREE.Group>();
@@ -89,7 +164,15 @@ function build(box: HTMLDivElement): Scene {
     ro.observe(box);
 
     return {
-        update(at, mode, states) {
+        update({ at, mode, states, axes: showAxes, selected }) {
+            axes.visible = showAxes;
+            if (mode !== marksMode) {
+                marksMode = mode;
+                axes.remove(marks);
+                disposeTree(marks);
+                marks = marksGroup(mode);
+                axes.add(marks);
+            }
             const key = `${mode}:${Math.round(at.getTime() / (30 * 86_400_000))}`;
             if (key !== orbitKey) {
                 orbitKey = key;
@@ -121,6 +204,17 @@ function build(box: HTMLDivElement): Scene {
                     m.depthWrite = !dim;
                 }
             }
+            const target = selected && selected !== 'sun' ? holders.get(selected)!.position : null;
+            pick.visible = showAxes && target !== null;
+            if (target) {
+                const pos = pick.geometry.attributes.position as THREE.BufferAttribute;
+                pos.setXYZ(0, target.x, target.y, target.z);
+                pos.setXYZ(1, target.x, target.y, 0);
+                pos.setXYZ(2, 0, 0, 0);
+                pos.needsUpdate = true;
+                pick.geometry.computeBoundingSphere();
+                pick.computeLineDistances();
+            }
         },
         dispose() {
             cancelAnimationFrame(frameId);
@@ -133,18 +227,17 @@ function build(box: HTMLDivElement): Scene {
     };
 }
 
-export default function Solar3d({ at, mode, states, label, onReady, onFail }: Props) {
+export default function Solar3d({ at, mode, states, label, axes, selected, onReady, onFail }: Props) {
     const box = useRef<HTMLDivElement>(null);
     const scene = useRef<Scene | null>(null);
-    const latest = useRef({ at, mode, states });
-    latest.current = { at, mode, states };
+    const latest = useRef<View>({ at, mode, states, axes, selected });
+    latest.current = { at, mode, states, axes, selected };
 
     useEffect(() => {
         if (!box.current) return;
         try {
             scene.current = build(box.current);
-            const p = latest.current;
-            scene.current.update(p.at, p.mode, p.states);
+            scene.current.update(latest.current);
             onReady();
         } catch {
             onFail();
@@ -158,8 +251,8 @@ export default function Solar3d({ at, mode, states, label, onReady, onFail }: Pr
     }, []);
 
     useEffect(() => {
-        scene.current?.update(at, mode, states);
-    }, [at, mode, states]);
+        scene.current?.update({ at, mode, states, axes, selected });
+    }, [at, mode, states, axes, selected]);
 
     return <div ref={box} role="img" aria-label={label} className="absolute inset-0" />;
 }

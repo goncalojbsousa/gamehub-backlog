@@ -4893,6 +4893,48 @@ const en: Catalogue = {
         "once a day per game",
     "gamif.rules.perGameOnce":
         "once per game",
+    "pmenu.title":
+        "Planet menus",
+    "pmenu.stages":
+        "Planet stages",
+    "pmenu.space":
+        "X·Y·Z coordinates",
+    "pmenu.coop":
+        "Multiplayer snow plow",
+    "pmenu.soon":
+        "Coming soon",
+    "pmenu.soonNote":
+        "The group room opens once the group has enough XP.",
+    "pmenu.toolsHint":
+        "Tap a tool to open the Planet workshop and place it on your group's Earth.",
+    "pmenu.need3d":
+        "Tap “View 3D” to use the cameras, turning, zoom and the tour around the planet.",
+    "pmenu.inWorkshop":
+        "The group page is for looking. Place things, rename and set the time for the whole group in the Planet workshop.",
+    "pmenu.stagesLead":
+        "Your group owns the Earth first, then collects the planets in a fixed order of 10 stages. Nothing is picked freely, bought or left to chance.",
+    "pmenu.stageLocked":
+        "Opens after the {prev} stage",
+    "pmenu.spaceLead":
+        "The Sun is at the origin (0, 0, 0). Axes in the ecliptic J2000 frame, in AU. Every planet is where it really is today, never placed by hand.",
+    "pmenu.origin":
+        "Origin",
+    "pmenu.openSystem":
+        "Open the Solar System with X·Y·Z axes",
+    "j2.axes.toggle":
+        "XYZ axes",
+    "j2.axes.body":
+        "Body:",
+    "j2.axes.origin":
+        "The Sun is at the origin (0, 0, 0).",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} AU · {d} AU from the Sun",
+    "j2.axes.trueNote":
+        "True: the 1, 5, 10, 20, 30 AU marks are evenly spaced; 1 AU is the same length everywhere on the axis.",
+    "j2.axes.easyNote":
+        "Easy to see: the axes are squeezed like the orbits, so the AU marks crowd towards the edge. The direction and sign of X, Y, Z stay true and the numbers do not change.",
+    "j2.axes.pickHint":
+        "Tap a planet to see its coordinates.",
 };
 
 export default en;

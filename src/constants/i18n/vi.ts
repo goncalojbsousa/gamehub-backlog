@@ -4895,6 +4895,48 @@ const vi = {
         "mỗi game 1 lần/ngày",
     "gamif.rules.perGameOnce":
         "mỗi game 1 lần",
+    "pmenu.title":
+        "Menu hành tinh",
+    "pmenu.stages":
+        "Chặng hành tinh",
+    "pmenu.space":
+        "Hệ toạ độ X·Y·Z",
+    "pmenu.coop":
+        "Xe ủi tuyết nhiều người",
+    "pmenu.soon":
+        "Sắp có",
+    "pmenu.soonNote":
+        "Phòng chơi cùng nhóm sẽ mở khi nhóm đủ XP.",
+    "pmenu.toolsHint":
+        "Bấm một công cụ để mở Xưởng hành tinh và đặt nó lên Trái Đất của nhóm.",
+    "pmenu.need3d":
+        "Bấm “Xem 3D” để dùng góc máy, xoay, phóng to và chuyến bay quanh hành tinh.",
+    "pmenu.inWorkshop":
+        "Ở trang nhóm chỉ để xem. Đặt đồ, đổi tên và đổi giờ cho cả nhóm trong Xưởng hành tinh.",
+    "pmenu.stagesLead":
+        "Nhóm sở hữu Trái Đất trước, rồi thu thập từng hành tinh theo đúng thứ tự 10 chặng. Không chọn tuỳ ý, không mua, không may rủi.",
+    "pmenu.stageLocked":
+        "Mở khi xong chặng {prev}",
+    "pmenu.spaceLead":
+        "Mặt Trời ở gốc (0, 0, 0). Trục theo hệ hoàng đạo J2000, đơn vị AU. Mỗi hành tinh ở đúng vị trí thật hôm nay, không đặt tuỳ ý.",
+    "pmenu.origin":
+        "Gốc toạ độ",
+    "pmenu.openSystem":
+        "Mở hệ Mặt Trời với trục X·Y·Z",
+    "j2.axes.toggle":
+        "Trục XYZ",
+    "j2.axes.body":
+        "Thiên thể:",
+    "j2.axes.origin":
+        "Mặt Trời ở gốc (0, 0, 0) của hệ toạ độ.",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} AU · cách Mặt Trời {d} AU",
+    "j2.axes.trueNote":
+        "Thật: các vạch 1, 5, 10, 20, 30 AU cách đều nhau, 1 AU dài như nhau ở mọi chỗ trên trục.",
+    "j2.axes.easyNote":
+        "Dễ nhìn: trục bị nén giống quỹ đạo, các vạch AU sít lại dần ra phía ngoài. Hướng và dấu của X, Y, Z vẫn đúng, toạ độ ghi bằng số không đổi.",
+    "j2.axes.pickHint":
+        "Bấm vào một hành tinh để xem toạ độ.",
 };
 
 export type TranslationKey = keyof typeof vi;

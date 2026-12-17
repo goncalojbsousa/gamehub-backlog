@@ -1,7 +1,8 @@
 # 3D Pocket World
 
-The 3D planet scene of the 9K universe: a faceted planet in a glass orb on a walnut stand,
-with 35 themes (4 seasons, the five elements, the solar system, holidays, the 12 zodiac
+The 3D planet scene of the 9K universe: a faceted planet in a glass orb floating in front of an
+evening window (Game9K removed the walnut stand, the brass collar, the windowsill and its casing, the
+linen cloth and the potted succulent of the source, at the owner's request), with 35 themes (4 seasons, the five elements, the solar system, holidays, the 12 zodiac
 animals).
 
 - Source: the owner's repository `xuankhanh1612/3DPocketWorldTerrarium`, `main` at
@@ -15,6 +16,10 @@ animals).
   localStorage (the group's are saved on the server); `setRealSky(provider)` (H2) puts the Sun and
   the Moon where they really are in the planet's frame while the time mode is "auto", and draws
   the spin axis, the equator and today's path of the Sun (axis tilt 23.44°).
+- Removed from `three/RoomEnvironment.ts` (marked "Game9K"): the succulent (4), the linen cloth (3),
+  the walnut stand with its brass collar (5), the sill board with its bullnose and apron (2) and,
+  because they floated alone once the sill was gone, the sill's back rail and the two window jambs.
+  The glass no longer darkens its bottom where the collar was.
 - `ui/`: the source's React UI (src/App.tsx, ThemeBrowserModal, WorldNavigationDock,
   SpaceCoordinatePanel) ported to Game9K: Tailwind, i18n keys `workshop.*`, emoji instead of
   lucide icons, and a padlock with the group XP on every menu, tool, theme, view, time, ring and
@@ -31,6 +36,15 @@ animals).
   (`src/lib/planet/unlocks.ts`); saved per group through `/api/friends/[id]/planet/world` and
   checked on the server. The theme browser and the X·Y·Z space panel are no longer used.
 
+- Group page `/friends/[id]` (`src/components/planet/planet-menus.tsx`, rules in `src/lib/planet/menus.ts`):
+  every menu of the source's dock under the planet and over its 3D view, in the source's order —
+  tools, cameras/time/navigation, village ("Filters & World Controls"), themes → the ten journey
+  stages in their fixed order (`ui/stages-panel.tsx`), X·Y·Z panel → the real ecliptic J2000
+  coordinates with the Sun at (0, 0, 0) and a way to the Solar System with its axes
+  (`ui/space-panel.tsx`), the multiplayer snow plow (🔒 Sắp có) and the unlock road. Each locked
+  entry keeps its padlock with what opens it (unlocks.ts, or the stage before). The group page only
+  looks: placing, renaming and the saved time are in the workshop. The 3D view of the group page
+  now shows the group's saved Earth under the real sky.
 - `src/components/planet/planet-stage.tsx` shows the HD picture of the group's planet at
   once. A device with WebGL 2, 4 GB of memory, 4 cores and no data saving
   (`can-render-3d.ts`) also gets "Xem 3D", which loads this folder on tap

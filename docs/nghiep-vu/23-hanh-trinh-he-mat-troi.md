@@ -72,6 +72,7 @@ Nguyên mẫu [3DPocketWorldTerrarium](https://github.com/xuankhanh1612/3DPocket
 3. **Hành tinh đã thu nạp ở lại mãi** trong bộ sưu tập của nhóm. Xem lại bằng ảnh 2D chụp từ cảnh của nhóm (mở ngay, khoảng 600 KB); bấm 3D mới tải three.js (màn H4).
 4. **Mỗi hành tinh trông như thật:** bề mặt, màu, khí quyển theo ảnh công khai của NASA. Mỗi hành tinh có vật phẩm riêng là các hiện tượng ở mục 7 (miệng hố và tuần trăng trên Mặt Trăng, bão bụi trên Sao Hỏa...).
 5. **Bỏ:** bảng đổi theme, mốc XP mở theme (tới 18.000), đặt thêm 6 hành tinh tuỳ ý quanh hành tinh nhóm, toạ độ nhóm tự chọn dạng (12, −4, 7) ở thiết kế N2, N9, N11.
+5a. **Menu "Theme" của nguyên mẫu** vẫn hiện trên trang nhóm, đổi thành "Chặng hành tinh": 10 chặng theo đúng thứ tự, chặng chưa tới có ổ khoá và ghi "Mở khi xong chặng …"; không chọn tuỳ ý.
 6. **Theme lễ hội** (Noel, Tết, Trung Thu) đề xuất thành đồ trang trí theo mùa đặt trên Trái Đất, tự cất khi hết sự kiện.
 7. **Hai nhóm đang có** giữ nguyên XP, bắt đầu ở chặng 1; món đã mở vẫn mở.
 
@@ -181,6 +182,8 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 - **Trong 3D:** quỹ đạo nghiêng đúng (Sao Thủy 7°), trục tự quay nghiêng đúng (Trái Đất 23,44°, Sao Thiên Vương 97,77°, Sao Kim quay ngược), mùa và ngày đêm trên Trái Đất theo ngày giờ thật. Camera xoay tự do, các trục không đổi.
 - **Hai chế độ, luôn ghi rõ:** "Thật" là đúng tỉ lệ (khi Sao Hải Vương ở mép màn hình, Trái Đất cách Mặt Trời khoảng 11 px và rộng chưa tới 0,001 px); "Dễ nhìn" nén khoảng cách theo log, giữ đúng hướng và thứ tự. Khoảng cách Trái Đất – Mặt Trăng được phóng to và ghi chú như vậy.
 - Hành tinh chưa thu nạp vẫn hiện mờ ở đúng chỗ; thu nạp xong thì sáng lên. Tua thời gian để thấy chúng chạy.
+- **Nút "Trục XYZ"** (mặc định bật, cả 2D và 3D): trục X đỏ, Y xanh lá, Z xanh dương đi qua Mặt Trời, ghi "0, 0, 0" ở gốc, nửa âm vẽ mờ, có vạch 1, 5, 10, 20, 30 AU. Chọn một thiên thể (bấm vào hành tinh hoặc chọn trong danh sách; mặc định là hành tinh tàu đang tới) để đọc X, Y, Z và khoảng cách tới Mặt Trời bằng AU; trên hình có đường chiếu của nó xuống trục (2D) hoặc xuống mặt phẳng hoàng đạo rồi về gốc (3D). Ảnh hưởng của chế độ: "Thật" thì các vạch AU cách đều; "Dễ nhìn" thì trục bị nén như quỹ đạo nên vạch sít dần ra ngoài. Hướng, dấu và con số toạ độ không đổi theo chế độ.
+- **Trang nhóm** có menu "Hệ toạ độ X·Y·Z" (thay bảng toạ độ của nguyên mẫu): đọc toạ độ thật hôm nay của Mặt Trời, Trái Đất và hành tinh đang tới, và mở Hệ Mặt Trời có trục. Không có ô nhập toạ độ.
 
 ## 10. Chíp: câu chuyện mới
 
