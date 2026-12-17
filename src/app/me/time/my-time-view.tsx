@@ -14,6 +14,7 @@ import { authHeaders } from '@/src/lib/player/sync';
 import { readDay } from '@/src/lib/player/record';
 import { vnDay } from '@/src/lib/player/ids';
 import { DAY_LIMIT_MS, GAME_LIMIT_MS, isMinor, pickerYears } from '@/src/lib/player/age';
+import { DayGoal, useDayGoal } from './day-goal';
 
 interface Report {
     birthYear: number | null;
@@ -85,6 +86,7 @@ export function MyTimeView() {
     }, [local, server]);
 
     const minor = server?.minor ?? player?.progress?.age?.minor ?? false;
+    const [goal, setGoal] = useDayGoal();
     const dayLimit = server?.dayLimitMs ?? player?.progress?.age?.dayLimitMs ?? DAY_LIMIT_MS;
     const maxDay = Math.max(DAY_LIMIT_MS / 3, ...view.days.map((d) => d.ms));
     const weekday = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short' });
@@ -95,19 +97,28 @@ export function MyTimeView() {
     };
 
     return (
-        <div className="container mx-auto max-w-2xl px-4 py-6">
+        <div className="mx-auto w-full max-w-[1680px] px-4 py-6 lg:px-6 2xl:px-8">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('time.title')}</h1>
             <p className="mt-2 text-sm text-color_text_sec">
                 {identity?.kind === 'account' ? t('time.allDevices') : t('time.thisDevice')}
             </p>
+            {/* S13 · Phones: today, then the goal (one thing to do now), then the week. Laptops: goal beside. */}
+            <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-x-5 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
+            <div className="contents lg:block lg:min-w-0">
 
-            <section aria-labelledby="time-today" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4">
+            <section aria-labelledby="time-today" className="order-1 mt-6 rounded-lg border border-border_detail bg-color_sec p-4">
                 <h2 id="time-today" className="text-sm font-semibold uppercase tracking-wide text-color_text_sec">{t('time.today')}</h2>
                 <p className="mt-2 text-3xl font-bold text-color_text">
                     {t('time.minutes', { n: minutes(view.total) })}
                     {minor ? <span className="ml-2 text-base font-normal text-color_text_sec">/ {t('time.minutes', { n: minutes(dayLimit) })}</span> : null}
                 </p>
                 {minor ? <Bar value={view.total} max={dayLimit} limit /> : null}
+                {!minor && goal ? (
+                    <>
+                        <p className="mt-1 text-xs text-color_text_sec">{t('s13.time.ofGoal', { n: goal })}</p>
+                        <Bar value={view.total} max={goal * 60_000} />
+                    </>
+                ) : null}
                 {view.list.length === 0 ? <p className="mt-4 text-sm text-color_text_sec">{t('time.none')}</p> : null}
                 <ul className="mt-4 space-y-3">
                     {view.list.map((g) => (
@@ -126,7 +137,7 @@ export function MyTimeView() {
                 {minor ? <p className="mt-4 text-xs text-color_text_sec">{t('time.minorRule')}</p> : null}
             </section>
 
-            <section aria-labelledby="time-week" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4">
+            <section aria-labelledby="time-week" className="order-3 mt-6 rounded-lg border border-border_detail bg-color_sec p-4">
                 <h2 id="time-week" className="text-sm font-semibold uppercase tracking-wide text-color_text_sec">{t('time.week')}</h2>
                 <ol className="mt-4 flex h-40 items-end gap-2" aria-label={t('time.week')}>
                     {view.days.map((d) => (
@@ -187,9 +198,18 @@ export function MyTimeView() {
                 </ul>
             </section>
 
-            {identity?.kind === 'account' && server ? (
-                <BirthYearEditor current={server.birthYear} pending={server.pendingBirthYear} onSaved={() => void Promise.all([load(), player?.refresh()])} />
-            ) : null}
+            </div>
+            <aside className="contents lg:block lg:min-w-0">
+                <div className="order-2">
+                    <DayGoal goal={goal} onChange={setGoal} played={view.total} />
+                </div>
+                {identity?.kind === 'account' && server ? (
+                    <div className="order-4">
+                        <BirthYearEditor current={server.birthYear} pending={server.pendingBirthYear} onSaved={() => void Promise.all([load(), player?.refresh()])} />
+                    </div>
+                ) : null}
+            </aside>
+            </div>
         </div>
     );
 }
