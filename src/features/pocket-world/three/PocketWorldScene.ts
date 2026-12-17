@@ -6167,7 +6167,18 @@ export class PocketWorldController {
           break;
         }
         case 'roof_snow':
-          onHouse(() => new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.018, 8), mat('#ffffff', 0.2)), 0.108);
+          // A few soft clumps of snow along the roof, not a cap that hides the house.
+          onHouse(() => {
+            const g = new THREE.Group();
+            const snow = mat('#ffffff', 0.15);
+            for (const [x, z, r] of [[-0.022, 0.006, 0.013], [0, -0.004, 0.016], [0.021, 0.005, 0.012]] as const) {
+              const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), snow);
+              c.position.set(x, 0, z);
+              c.scale.y = 0.5;
+              g.add(c);
+            }
+            return g;
+          }, 0.1);
           break;
         case 'string_lights':
           onHouse(() => {

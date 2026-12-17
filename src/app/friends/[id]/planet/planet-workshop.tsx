@@ -378,7 +378,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                     </button>
                 ) : null}
             </div>
-            <div className="pointer-events-auto">
+            <div className={`pointer-events-auto ${is3d ? 'rounded-2xl bg-black/50 px-3 py-2 backdrop-blur-sm' : ''}`}>
                 <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-semibold">{progress.done ? t('earth.stageDone') : t('earth.stage', { pct })}</span>
                     <span className="text-white/80">
@@ -485,7 +485,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                     {scene === 'loading' ? <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-white/80">{t('planet.loading')}</p> : null}
                     {header}
                     {state.timeMode === 'auto' && scene === 'ready' ? (
-                        <p className="pointer-events-none absolute inset-x-3 top-32 mx-auto w-fit max-w-full rounded-full bg-black/50 px-3 py-1 text-center text-[11px] text-white/90">
+                        <p className="pointer-events-none absolute inset-x-3 top-[9.25rem] mx-auto w-fit max-w-full rounded-full bg-black/50 px-3 py-1 text-center text-[11px] text-white/90">
                             🕰️ {t('earth.now.clock', { time: vietnamClock(now) })} · {t('earth.sky3d')}
                         </p>
                     ) : null}
