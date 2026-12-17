@@ -3366,6 +3366,12 @@ const ko: Catalogue = {
         "더보기",
     "workshop.tourStop":
         "둘러보기 멈추기 ({s}초)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "각 그룹은 9K 우주의 행성이에요. 함께 플레이해서 행성을 키워요.",

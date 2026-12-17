@@ -3366,6 +3366,12 @@ const ru: Catalogue = {
         "Ещё",
     "workshop.tourStop":
         "Остановить тур ({s} с)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Каждая группа — планета во вселенной 9K. Играйте вместе, чтобы она росла.",

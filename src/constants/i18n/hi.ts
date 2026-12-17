@@ -3366,6 +3366,12 @@ const hi: Catalogue = {
         "और",
     "workshop.tourStop":
         "दौरा रोकें ({s} से.)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "हर समूह 9K ब्रह्मांड का एक ग्रह है। साथ खेलें और ग्रह को बड़ा करें।",

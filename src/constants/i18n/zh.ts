@@ -3366,6 +3366,12 @@ const zh: Catalogue = {
         "更多",
     "workshop.tourStop":
         "停止巡游（{s} 秒）",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "每个小组都是9K宇宙中的一颗星球。一起玩，让星球成长。",
