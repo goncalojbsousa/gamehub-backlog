@@ -65,6 +65,11 @@ test('SDK bridge accepts only the game origin and known shapes', () => {
     assert.deepEqual(parseSdkMessage({ type: 'g9k:round_end', score: 120 }, origin, [origin]), { type: 'round_end', score: 120 });
     assert.deepEqual(parseSdkMessage({ type: 'g9k:round_end', score: 1.5 }, origin, [origin]), { type: 'round_end', score: null });
     assert.deepEqual(parseSdkMessage({ type: 'g9k:round_end', score: 1e15 }, origin, [origin]), { type: 'round_end', score: null });
+    // S11 · co-op path, whitelisted values only.
+    assert.deepEqual(parseSdkMessage({ type: 'g9k:coop', via: 'p2p', players: 3 }, origin, [origin]), { type: 'coop', via: 'p2p', players: 3 });
+    assert.deepEqual(parseSdkMessage({ type: 'g9k:coop', via: 'supabase', players: 99 }, origin, [origin]), { type: 'coop', via: 'supabase', players: 1 });
+    assert.equal(parseSdkMessage({ type: 'g9k:coop', via: 'tor' }, origin, [origin]), null);
+    assert.equal(parseSdkMessage({ type: 'g9k:coop', via: 'p2p' }, 'https://evil.test', [origin]), null);
     assert.equal(parseSdkMessage({ type: 'g9k:round_end', score: 5 }, 'https://evil.example', [origin]), null);
     assert.equal(parseSdkMessage('g9k:round_end', origin, [origin]), null);
     assert.equal(parseSdkMessage({ type: 'other' }, origin, [origin]), null);

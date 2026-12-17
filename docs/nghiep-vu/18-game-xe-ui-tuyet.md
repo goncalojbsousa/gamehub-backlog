@@ -215,7 +215,7 @@ Ba file đầu **chỉ tải khi người chơi bấm "Chơi cùng bạn"** ho�
 
 ### 13.3 Kiểm tra
 
-- `tests/coop/snow-plow-coop.test.mjs` (`node --test tests/coop/*.test.mjs`, 4 test): tự mở máy chủ tĩnh cho `public/`, transport giả `?net=local` (BroadcastChannel). Hai trang game 3D cùng phòng: thấy nhau (tên, phi công khác nhau, chủ phòng là người vào trước), xe của người kia đi đúng chỗ (lệch < 0,15 đơn vị trên mặt cầu bán kính 1), tuyết ủi xuất hiện bên kia; giả mất mạng → về chơi một mình, lượt vẫn chạy, rồi nối lại; thêm 2 người (chỉ mô-đun mạng) → 4/4 với 4 phi công khác nhau, người thứ 5 bị từ chối; chủ phòng đóng trang → người vào sớm nhất còn lại thành chủ; một máy bị từ chối vì hạn mức → rời phòng, không nối lại. Trong game: hết hạn mức → toast "Phòng chơi chung đang đông…", lượt vẫn chạy, bấm lại không mở phòng; `coopEnabled: false` → không có nút, `?room=` không vào phòng.
+- `tests/coop/snow-plow-coop.test.mjs` (`node --test --test-concurrency=1 tests/coop/*.test.mjs`, 4 test): tự mở máy chủ tĩnh cho `public/`, transport giả `?net=local` (BroadcastChannel). Hai trang game 3D cùng phòng: thấy nhau (tên, phi công khác nhau, chủ phòng là người vào trước), xe của người kia đi đúng chỗ (lệch < 0,15 đơn vị trên mặt cầu bán kính 1), tuyết ủi xuất hiện bên kia; giả mất mạng → về chơi một mình, lượt vẫn chạy, rồi nối lại; thêm 2 người (chỉ mô-đun mạng) → 4/4 với 4 phi công khác nhau, người thứ 5 bị từ chối; chủ phòng đóng trang → người vào sớm nhất còn lại thành chủ; một máy bị từ chối vì hạn mức → rời phòng, không nối lại. Trong game: hết hạn mức → toast "Phòng chơi chung đang đông…", lượt vẫn chạy, bấm lại không mở phòng; `coopEnabled: false` → không có nút, `?room=` không vào phòng.
 - **Đo lưu lượng (17/12/2026)**: 4 trang game cùng phòng, cả 4 đang chơi, lái và ném bóng tuyết, đo 8 giây (bỏ bước vẽ bằng `draw=0`, chỉ có tác dụng với `net=local`; 4 cảnh WebGL phần mềm dùng chung một tiến trình GPU nên nếu vẽ thì máy chạy thử không đủ nhịp):
 
 | Máy | Tin gửi/giây | Chi tiết | Presence (cả buổi) |
@@ -271,7 +271,42 @@ Test: `tests/mobile/mobile.test.mjs` thêm "Xe ủi tuyết: HUD không tràn, k
 
 Build với `coopEnabled: false`: trang chủ, `/events` và `/events/christmas-2026` vẫn có ô "Game Noel nổi bật" và nút "Chơi ngay", không còn nút "Chơi cùng bạn" nào dẫn tới `?room=new` (chữ "Chơi cùng bạn" còn lại trên trang chủ là tên kệ game `/games?shelf=friends`, không liên quan). Ảnh: `docs/nghiep-vu/anh/s11-noel-coop-off-390x844.webp`. Trong game: test coop "công tắc tắt thì không có nút". Bật lại `true` rồi build lại.
 
-### 13.7 Chờ PM
+### 13.7 Đường kết nối thẳng WebRTC (P2P), đường chính từ 17/12/2026
+
+Chủ dự án duyệt. Đánh giá trước đó: `docs/research/xe-ui-tuyet-2d-va-multiplayer.md` mục 3–4. Cách làm học từ TankMates (`syntblockchain/tankmates`, `public/net.js`, chỉ đọc; repo chưa có LICENSE nên **viết lại từ đầu**, không chép mã, không dùng khoá Metered của họ).
+
+**Cách chạy** (`public/g/snow-plow-net.js`, transport thứ ba `'p2p'` cạnh `'supabase'` và `'local'`):
+
+- **Bắt tay** qua máy chủ PeerJS công cộng (`0.peerjs.com`, miễn phí, chỉ để hai máy tìm nhau). Dữ liệu game đi thẳng giữa các máy qua WebRTC DataChannel. `public/g/vendor/peerjs.min.js` (PeerJS 1.5.5, MIT, kèm `peerjs.LICENSE.txt`) chỉ tải khi bấm "Chơi cùng bạn" hoặc mở link `?room=`; không tải từ CDN.
+- **Hình sao.** Người giữ peer id `g9k-snowplow-v1-<MÃ>` là **trạm**; người khác nối DataChannel tới trạm. Trạm giữ danh sách presence và phát lại (`ps`), chuyển tiếp tin của người này cho người kia. Các tin game (`player:update`, `world:sync`, `stage:change`, `room:join`/`room:init`) và luật phòng (4 người đầu theo thứ tự vào, chủ phòng = người vào sớm nhất còn ở lại, người thứ 5 bị từ chối) giữ nguyên như 13.2: lớp `Room` không đổi, chỉ thay đường đi.
+- **Vào phòng.** Người mở phòng mới (mã vừa tạo, chưa ai biết) làm trạm ngay. Người vào bằng link dò **cùng lúc** 3 id `MÃ`, `MÃ_2`, `MÃ_3`: id nào mở kênh trước là trạm. Không id nào có người thì làm trạm ở id trống đầu tiên (máy chủ PeerJS báo "không có ai" sau khoảng 5 giây, nên vào phòng chưa có ai mất ~5 giây). Hai người cùng giành id: người chậm hơn nhận `unavailable-id`, chờ 0,7–1,4 giây rồi vào phòng của người kia.
+- **Chuyển trạm.** Trạm rời (đóng trang: `pagehide` huỷ Peer nên kênh đóng ngay): người vào sớm nhất còn lại giành id ngay (sau 0,2 giây, không dò), những người khác chờ 1,2–3 giây rồi dò và nối tới trạm mới. Trạm cũ treo mà id còn bị giữ: dùng id dự phòng `_2`, `_3` (cách của TankMates). Trong lúc chuyển (vài giây) mỗi máy chơi tiếp một mình, lượt không mất.
+- **Đường dự phòng.** Không tới được máy chủ PeerJS trong 8 giây, hoặc có trạm mà ICE không nối được trong 8 giây → máy đó dùng đường Supabase như trước (13.2). Supabase báo bận (mẫu `BUSY`) → chơi một mình (13.4). Máy chủ PeerJS không tới được thì cả phiên đó đi thẳng Supabase, không chờ lại.
+- **Cầu.** Trạm mở thêm một kết nối Supabase cho phòng (1 lần báo có mặt). Nếu có người phải đi đường Supabase, trạm chuyển tin qua lại hai bên và đưa cả danh sách người P2P vào presence của mình (trường `g`), nên mọi người vẫn ở **một phòng**. Bên kia cầu không có ai thì cầu không gửi gì.
+- **Cấu hình** (`public/g/realtime-config.js`): `p2p: true` (false = chỉ Supabase như trước), `iceServers` chỉ STUN (`stun:stun.cloudflare.com:3478`, `stun:stun.l.google.com:19302`), `turnCredentialsUrl: ''` (một API của Game9K trả mật khẩu TURN tạm thời nếu sau này cần; không đặt khoá TURN cố định trong file tĩnh), `peerServer: null` (máy chủ PeerJS công cộng; test dùng máy chủ cục bộ), `bridge: true`.
+- **Đo đường đã vào.** Mỗi lần vào phòng (và khi đường đổi), game gửi `{type:'g9k:coop', via, players}` cho trang `/play`; trang ghi sự kiện `coop_join` (`via`: `p2p-host`, `p2p`, `supabase`, `local`). Sửa `src/lib/player/playSession.ts` (`parseSdkMessage`, chỉ nhận 4 giá trị) và `src/components/play/use-play-session.ts` (ghi sự kiện). Ngoài ranh giới ban đầu của S11, sửa tối thiểu để đo theo yêu cầu.
+
+**Chi phí** (đo bằng `tests/coop/snow-plow-p2p.test.mjs`, 4 máy cùng chơi qua P2P thật trên Chromium, 8 giây):
+
+| | Qua P2P | Qua Supabase |
+|---|---|---|
+| Tin game cả phòng | 15,94/giây (An giữ trạm 4,82, ba người kia 3,6–3,8) | **0** |
+| Khung P2P (trạm chuyển tiếp cho 3 người) | trạm 36,7/giây, mỗi khách 3,6–3,8/giây | |
+| Presence | | 1 lần mỗi phòng (trạm báo có mặt ở cầu) |
+
+Một ván 10 phút 4 người qua P2P: **khoảng 2–5 tin Supabase** (cầu báo có mặt, vài lần presence khi có người qua cầu), so với khoảng 38.400 tin khi đi đường Supabase (13.4). Gói Free (100 tin/giây, 2 triệu tin/tháng, 200 kết nối) khi đó đủ cho **khoảng 200 phòng cùng lúc** (mỗi trạm giữ một kết nối cầu); giới hạn thật là số máy phải đi đường dự phòng (4G có CGNAT, mạng công ty, VPN): mỗi máy như vậy tốn lại khoảng 16 tin tính phí/giây khi chơi. Máy chủ PeerJS công cộng và STUN: 0 đ. Bản thử thêm TURN (Cloudflare, 1.000 GB/tháng miễn phí) chỉ khi số liệu `coop_join` cho thấy nhiều máy rơi xuống Supabase.
+
+**Riêng tư.** Khi nối thẳng P2P, các máy trong phòng thấy địa chỉ IP của nhau (WebRTC cần thế để nối). Chấp nhận được vì phòng chỉ vào được bằng link mời hay mã 8 ký tự do người chơi tự gửi cho người quen; **không có sảnh ghép người lạ**, mặc định vẫn chơi một mình, tối đa 4 người. Máy chủ PeerJS công cộng thấy peer id (tiền tố + mã phòng) và IP lúc bắt tay, không thấy nội dung game. Không có chat; tin chỉ là trạng thái game và biệt danh đã lọc.
+
+**Test** (`node --test --test-concurrency=1 tests/coop/*.test.mjs`, máy chủ PeerJS cục bộ bằng gói `peer` (devDependency, MIT), ICE không STUN, đường dự phòng `local` đóng vai Supabase):
+
+- 2 trang nối P2P thật: trạm và khách, thấy nhau, xe đi đúng chỗ, tuyết đồng bộ, 0 tin qua đường dự phòng;
+- 4 trang cùng chơi: đo tin như bảng trên, người thứ 5 (chỉ mô-đun mạng) bị từ chối, trạm đóng trang → ba người còn lại tự chuyển, người vào sớm nhất giữ trạm mới, lượt vẫn chạy;
+- P2P hỏng: một máy không tới được máy chủ PeerJS → đi đường dự phòng, vẫn thấy và chơi cùng trạm qua cầu.
+
+**Chưa thử với mạng thật**: máy chủ PeerJS công cộng, STUN Cloudflare/Google, hai máy khác mạng (Wi-Fi nhà ↔ 4G). PM thử sau deploy: hai điện thoại khác mạng mở cùng link; xem sự kiện `coop_join` để biết tỉ lệ `p2p` so với `supabase`.
+
+### 13.8 Chờ PM
 
 - PM đồng ý bỏ nhãn "sắp có" (17/12/2026): `src/lib/planet/unlocks.ts` giữ id `soon:multiplayer` (để không đổi id đã lưu) và mức `COOP_XP = 30.000`, nhưng nay **mở theo XP nhóm** như mọi mục; không tính vào tiến độ "mở khoá toàn hành tinh" (là một game, không phải công cụ). Khi mở, nút trong xưởng hành tinh (`src/features/pocket-world/ui/world-panel.tsx`) dẫn tới `COOP_PATH = /play/g9k-xe-ui-tuyet?room=new`; biểu tượng 🚜 thay 🚧 (`labels.ts`); chữ `workshop.soon.multiplayer`/`workshop.soon.note` đổi ở 12 ngôn ngữ (`tools/i18n/batches/s11-snow-plow-coop-unlock.json`). Hai file trong `pocket-world/ui` là ngoài ranh giới ban đầu của S11, sửa tối thiểu theo yêu cầu của PM.
 - `src/data/own-games.ts`: sau khi S10 gộp, PM nhờ S11 thêm câu "Chơi một mình hoặc chơi cùng tối đa 4 bạn" vào `description` của `g9k-xe-ui-tuyet` (mô tả game nhà làm chỉ nằm trong file này, không có trong i18n).

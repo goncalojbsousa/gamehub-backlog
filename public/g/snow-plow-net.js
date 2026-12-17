@@ -64,6 +64,9 @@
         }
     }
 
+    // Đếm tin theo đường, cho test đo lưu lượng: tin qua Supabase (hay 'local' khi test) là tin tính phí.
+    var NET_STATS = { p2pSends: 0, fallbackSends: 0, fallbackPresence: 0 };
+
     function newId() {
         var b = new Uint8Array(6);
         crypto.getRandomValues(b);
@@ -192,10 +195,14 @@
                 ws.onerror = function () { /* onclose theo sau */ };
             },
             send: function (event, payload) {
-                return joined && push('broadcast', { type: 'broadcast', event: event, payload: payload });
+                var ok = joined && push('broadcast', { type: 'broadcast', event: event, payload: payload });
+                if (ok) NET_STATS.fallbackSends += 1;
+                return ok;
             },
             track: function (meta) {
-                return joined && push('presence', { type: 'presence', event: 'track', payload: meta });
+                var ok = joined && push('presence', { type: 'presence', event: 'track', payload: meta });
+                if (ok) NET_STATS.fallbackPresence += 1;
+                return ok;
             },
             close: function () {
                 if (done) return;
@@ -280,9 +287,11 @@
             },
             send: function (event, payload) {
                 post({ k: 'msg', id: me, e: event, p: payload });
+                if (!done) NET_STATS.fallbackSends += 1;
                 return !done;
             },
             track: function (m) {
+                if (!done) NET_STATS.fallbackPresence += 1;
                 var first = !meta;
                 meta = m;
                 post({ k: first ? 'hi' : 'meta', id: me, meta: meta });
@@ -299,15 +308,420 @@
         };
     }
 
-    function makeTransport(kind) {
+    // ─── Transport 3: WebRTC ngang hàng (P2P) qua PeerJS, hình sao quanh một "trạm" ─
+    //
+    // Cách học từ TankMates (public/net.js, chỉ đọc, viết lại từ đầu): người giữ peer id
+    // `g9k-snowplow-v1-<MÃ>` là trạm; người vào sau nối DataChannel tới trạm. Trạm giữ danh sách
+    // presence và phát lại cho mọi người, chuyển tiếp tin của người này cho người kia.
+    // Trạm rời đi: người còn lại vào lại phòng (người vào sớm nhất trước), ai tới trước giữ id.
+    // Id bị một trạm treo giữ chỗ: dùng phòng dự phòng `<MÃ>_2`, `<MÃ>_3`.
+    //
+    // Không nối được (máy chủ PeerJS không trả lời, hoặc ICE không nối tới trạm trong 8 giây):
+    // dùng đường dự phòng (Supabase; 'local' khi test). Trạm cũng mở một "cầu" sang đường dự phòng
+    // để ai phải đi đường đó vẫn chơi chung phòng; cầu chỉ gửi tin khi bên kia có người.
+    var P2P_PREFIX = 'g9k-snowplow-v1-';
+    var P2P_SERVER_MS = 8000;
+    var P2P_HOST_MS = 8000;
+    var P2P_SLOTS = 3;
+    var p2pDown = false; // máy chủ PeerJS không tới được: các lần sau đi thẳng đường dự phòng
+
+    function p2pIceServers(cfg) {
+        var base = Array.isArray(cfg.iceServers) ? cfg.iceServers : [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }];
+        if (!cfg.turnCredentialsUrl) return Promise.resolve(base);
+        // TURN tạm thời từ API của Game9K (không bao giờ đặt khoá TURN cố định trong file tĩnh).
+        var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        var timer = window.setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
+        return fetch(cfg.turnCredentialsUrl, { credentials: 'same-origin', signal: ctrl ? ctrl.signal : undefined })
+            .then(function (res) { return res.ok ? res.json() : []; })
+            .then(function (relays) { return Array.isArray(relays) ? base.concat(relays) : base; })
+            .catch(function () { return base; })
+            .finally(function () { window.clearTimeout(timer); });
+    }
+
+    function P2PTransport(cfg, fallbackKind, opts) {
+        var h = null;
+        var me = '';
+        var code = '';
+        var topic = '';
+        var peer = null;
+        var hubConn = null; // khi là khách: kết nối tới trạm
+        var conns = {}; // khi là trạm: peerId → { conn, meta }
+        var myMeta = null;
+        var mode = null; // 'host' | 'client' | 'fallback'
+        var done = false;
+        var settled = false;
+        var inner = null; // đường dự phòng (khi không nối được P2P)
+        var bridge = null; // trạm: cầu sang đường dự phòng
+        var bridgeLive = false;
+        var bridgeMembers = []; // metas ở bên kia cầu
+        var bridgeKey = '';
+        var lastPs = '';
+        var self = { kind: 'p2p', via: 'connecting' };
+        var hubMetaId = '';
+        var closing = false;
+        var Peer = window.Peer;
+
+        function peerOptions(ice) {
+            var o = { debug: 0, config: { iceServers: ice } };
+            var srv = cfg.peerServer;
+            if (srv && srv.host) {
+                o.host = srv.host;
+                if (srv.port) o.port = srv.port;
+                if (srv.path) o.path = srv.path;
+                o.secure = Boolean(srv.secure);
+            }
+            return o;
+        }
+        function slotId(slot) {
+            return P2P_PREFIX + code + (slot > 1 ? '_' + slot : '');
+        }
+        function sendTo(conn, data) {
+            try {
+                if (conn && conn.open) {
+                    conn.send(data);
+                    NET_STATS.p2pSends += 1;
+                }
+            } catch (e) { /* kênh vừa đóng */ }
+        }
+
+        // ── Kết thúc: P2P hỏng lúc vào → đường dự phòng; đang chơi mà mất trạm → báo Room (chuyển chủ phòng).
+        function useFallback(reason) {
+            if (done || mode === 'fallback') return;
+            if (reason === 'server') p2pDown = true;
+            teardownPeer();
+            closing = false;
+            mode = 'fallback';
+            self.via = fallbackKind;
+            self.why = reason; // 'server' (máy chủ PeerJS) | 'host' (không nối tới trạm) — để đo
+            inner = makeBase(fallbackKind);
+            inner.connect(topic, h, me);
+        }
+        function teardownPeer() {
+            closing = true;
+            Object.keys(conns).forEach(function (id) { try { conns[id].conn.close(); } catch (e) { /* đã đóng */ } });
+            conns = {};
+            if (hubConn) { try { hubConn.close(); } catch (e) { /* đã đóng */ } }
+            hubConn = null;
+            if (peer) { try { peer.destroy(); } catch (e) { /* đã đóng */ } }
+            peer = null;
+            if (bridge) { try { bridge.close(); } catch (e) { /* đã đóng */ } }
+            bridge = null;
+            bridgeLive = false;
+            bridgeMembers = [];
+        }
+        function lost(reason) {
+            if (done) return;
+            done = true;
+            teardownPeer();
+            h.onClose(reason, hubMetaId);
+        }
+
+        // ── Trạm ─────────────────────────────────────────────────────────────
+        function memberList() {
+            var list = myMeta ? [myMeta] : [];
+            Object.keys(conns).forEach(function (id) { if (conns[id].meta) list.push(conns[id].meta); });
+            return list.concat(bridgeMembers);
+        }
+        function hubSync() {
+            // Trạm đang đóng (đóng từng kênh một): không phát danh sách đã bớt người, nếu không mỗi
+            // khách thấy một thứ tự khác và nhiều người cùng giành trạm mới.
+            if (done || closing) return;
+            var list = memberList();
+            var key = JSON.stringify(list.map(function (m) { return [m.id, m.t, m.p, m.n]; }));
+            if (key !== lastPs) {
+                lastPs = key;
+                Object.keys(conns).forEach(function (id) { sendTo(conns[id].conn, { k: 'ps', list: list }); });
+                // Bên kia cầu thấy cả phòng qua presence của trạm (trường g), chỉ cập nhật khi đổi.
+                // Bên kia cầu không có ai: không cập nhật gì (chỉ một lần báo có mặt lúc mở cầu).
+                if (bridge && bridgeLive && myMeta && bridgeMembers.length) {
+                    var g = list.filter(function (m) { return m.id !== myMeta.id && !bridgeMembers.some(function (b) { return b.id === m.id; }); });
+                    var bk = JSON.stringify(g.map(function (m) { return [m.id, m.t, m.p, m.n]; })) + JSON.stringify([myMeta.n, myMeta.p]);
+                    if (bk !== bridgeKey) {
+                        bridgeKey = bk;
+                        var bm = {};
+                        Object.keys(myMeta).forEach(function (k) { bm[k] = myMeta[k]; });
+                        bm.g = g;
+                        bridge.track(bm);
+                    }
+                }
+            }
+            h.onSync(list);
+        }
+        function hubRelay(event, payload, fromConnId, fromBridge) {
+            Object.keys(conns).forEach(function (id) {
+                if (id !== fromConnId) sendTo(conns[id].conn, { k: 'msg', e: event, p: payload });
+            });
+            if (!fromBridge && bridge && bridgeLive && bridgeMembers.length) bridge.send(event, payload);
+        }
+        function openBridge() {
+            if (!cfg.bridge && cfg.bridge !== undefined) return;
+            bridge = makeBase(fallbackKind);
+            bridge.connect(topic, {
+                onOpen: function () {
+                    bridgeLive = true;
+                    bridgeKey = '';
+                    if (myMeta) bridge.track(myMeta);
+                },
+                onSync: function (list) {
+                    var ids = {};
+                    Object.keys(conns).forEach(function (id) { if (conns[id].meta) ids[conns[id].meta.id] = true; });
+                    bridgeMembers = (list || []).filter(function (m) { return m && m.id !== myMeta.id && !ids[m.id]; }).map(function (m) {
+                        return { id: m.id, n: m.n, p: m.p, t: m.t };
+                    });
+                    hubSync();
+                },
+                onMessage: function (event, payload) {
+                    h.onMessage(event, payload);
+                    hubRelay(event, payload, null, true);
+                },
+                onClose: function () { bridgeLive = false; bridgeMembers = []; hubSync(); },
+            }, me);
+        }
+        function acceptConnection(conn) {
+            conns[conn.peer] = { conn: conn, meta: null };
+            conn.on('data', function (d) {
+                if (!d || typeof d !== 'object') return;
+                if (d.k === 'meta' && d.meta) {
+                    conns[conn.peer].meta = d.meta;
+                    hubSync();
+                } else if (d.k === 'msg' && typeof d.e === 'string') {
+                    h.onMessage(d.e, d.p || {});
+                    hubRelay(d.e, d.p || {}, conn.peer, false);
+                }
+            });
+            conn.on('close', function () {
+                if (!conns[conn.peer] || conns[conn.peer].conn !== conn) return;
+                delete conns[conn.peer];
+                hubSync();
+            });
+            conn.on('error', function () { /* close theo sau */ });
+        }
+        function becomeHost(slot, ice, attempt) {
+            if (done) return;
+            var p = new Peer(slotId(slot), peerOptions(ice));
+            peer = p;
+            var timer = window.setTimeout(function () { if (peer === p && mode !== 'host') useFallback('server'); }, P2P_SERVER_MS);
+            p.on('open', function () {
+                if (peer !== p) return;
+                window.clearTimeout(timer);
+                mode = 'host';
+                self.via = 'p2p-host';
+                settled = true;
+                openBridge();
+                h.onOpen();
+            });
+            p.on('connection', acceptConnection);
+            // Mất máy chủ PeerJS khi đang làm trạm: kết nối đang có vẫn chạy, nối lại để người mới vào được.
+            p.on('disconnected', function () { if (peer === p && !p.destroyed && mode === 'host') { try { p.reconnect(); } catch (e) { /* bỏ qua */ } } });
+            p.on('error', function (err) {
+                if (peer !== p || mode === 'host') return;
+                window.clearTimeout(timer);
+                if (err && err.type === 'unavailable-id') {
+                    try { p.destroy(); } catch (e) { /* bỏ qua */ }
+                    peer = null;
+                    // Giành trạm lúc chuyển chủ phòng mà id còn bị trạm cũ (treo) giữ: thử id dự phòng.
+                    if (opts && opts.claim && slot < P2P_SLOTS) return becomeHost(slot + 1, ice, attempt);
+                    // Có người vừa giữ id này: vào phòng của họ.
+                    if (attempt >= 3) return useFallback('host');
+                    return window.setTimeout(function () { enter(ice, attempt + 1); }, 700 + Math.random() * 700);
+                }
+                useFallback('server');
+            });
+        }
+
+        // ── Khách ────────────────────────────────────────────────────────────
+        /**
+         * Dò cả 3 id của phòng (`MÃ`, `MÃ_2`, `MÃ_3`) cùng lúc bằng một Peer: id nào mở kênh trước là trạm.
+         * Máy chủ PeerJS chỉ báo "không có ai" sau vài giây, nên dò song song thay vì lần lượt.
+         * cb({ res: 'ok', slot } | { res: 'server' } | { res: 'done', free: [slot…], stale: [slot…] }).
+         */
+        function probe(ice, cb) {
+            var p = new Peer(peerOptions(ice));
+            var fin = false;
+            var stage = 'server';
+            var tries = {}; // slot → 'wait' | 'free' | 'open'
+            peer = p;
+            function finish(r) {
+                if (fin) return;
+                fin = true;
+                window.clearTimeout(timer);
+                if (r.res !== 'ok') {
+                    try { p.destroy(); } catch (e) { /* bỏ qua */ }
+                    if (peer === p) peer = null;
+                    hubConn = null;
+                }
+                cb(r);
+            }
+            function settle() {
+                var slots = Object.keys(tries).map(Number);
+                if (slots.some(function (k) { return tries[k] === 'wait'; })) return;
+                finish({ res: 'done', free: slots.filter(function (k) { return tries[k] === 'free'; }), stale: [] });
+            }
+            var timer = window.setTimeout(function () {
+                if (stage === 'server') return finish({ res: 'server' });
+                var slots = Object.keys(tries).map(Number);
+                finish({
+                    res: 'done',
+                    free: slots.filter(function (k) { return tries[k] === 'free'; }),
+                    stale: slots.filter(function (k) { return tries[k] === 'wait'; }),
+                });
+            }, P2P_SERVER_MS);
+            p.on('open', function () {
+                stage = 'host';
+                window.clearTimeout(timer);
+                timer = window.setTimeout(function () {
+                    var slots = Object.keys(tries).map(Number);
+                    finish({
+                        res: 'done',
+                        free: slots.filter(function (k) { return tries[k] === 'free'; }),
+                        stale: slots.filter(function (k) { return tries[k] === 'wait'; }),
+                    });
+                }, P2P_HOST_MS);
+                for (var slot = 1; slot <= P2P_SLOTS; slot++) {
+                    (function (slot) {
+                        tries[slot] = 'wait';
+                        var conn = p.connect(slotId(slot), { reliable: true, serialization: 'json' });
+                        conn.on('open', function () {
+                            if (fin || mode === 'client') { try { conn.close(); } catch (e) { /* bỏ qua */ } return; }
+                            tries[slot] = 'open';
+                            hubConn = conn;
+                            mode = 'client';
+                            self.via = 'p2p';
+                            conn.on('data', function (d) {
+                                if (!d || typeof d !== 'object' || mode !== 'client' || hubConn !== conn) return;
+                                if (d.k === 'ps' && Array.isArray(d.list)) {
+                                    // Trạm luôn đứng đầu danh sách nó phát: nhớ để biết ai vừa rời khi kênh đóng.
+                                    hubMetaId = d.list[0] && d.list[0].id;
+                                    h.onSync(d.list);
+                                }
+                                else if (d.k === 'msg' && typeof d.e === 'string') h.onMessage(d.e, d.p || {});
+                            });
+                            conn.on('close', function () {
+                                if (hubConn === conn && mode === 'client') lost('handover'); // trạm rời: chuyển chủ phòng
+                            });
+                            finish({ res: 'ok', slot: slot });
+                        });
+                        window.setTimeout(function () {
+                            var pc = conn.peerConnection;
+                            if (pc) pc.addEventListener('iceconnectionstatechange', function () {
+                                // ICE hỏng hẳn: không chờ hết 8 giây. Coi như id đó có người giữ mà không tới được.
+                                if (!fin && tries[slot] === 'wait' && pc.iceConnectionState === 'failed') {
+                                    tries[slot] = 'stale';
+                                    var slots = Object.keys(tries).map(Number);
+                                    if (!slots.some(function (k) { return tries[k] === 'wait'; })) {
+                                        finish({
+                                            res: 'done',
+                                            free: slots.filter(function (k) { return tries[k] === 'free'; }),
+                                            stale: slots.filter(function (k) { return tries[k] === 'stale'; }),
+                                        });
+                                    }
+                                }
+                            });
+                        }, 0);
+                    })(slot);
+                }
+            });
+            p.on('error', function (err) {
+                var t = err && err.type;
+                if (t === 'peer-unavailable') {
+                    // "Could not connect to peer g9k-snowplow-v1-MÃ_2": id đó không có ai.
+                    var m = /(_(\d+))?\s*$/.exec(String(err.message || ''));
+                    var slot = m && m[2] ? Number(m[2]) : 1;
+                    if (tries[slot] === 'wait') tries[slot] = 'free';
+                    return settle();
+                }
+                if (mode === 'client') return lost('handover');
+                if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed' || t === 'browser-incompatible') finish({ res: 'server' });
+            });
+        }
+
+        /** Vào phòng: có trạm thì nối tới; chưa có thì tự làm trạm ở id trống đầu tiên. */
+        function enter(ice, attempt) {
+            if (done) return;
+            probe(ice, function (r) {
+                if (done) return;
+                if (r.res === 'ok') {
+                    settled = true;
+                    h.onOpen();
+                    return;
+                }
+                if (r.res === 'server') return useFallback('server');
+                if (r.stale.length && !(opts && opts.handover)) {
+                    // Có trạm mà không nối tới được: nhiều khả năng mạng của mình chặn P2P → đường dự phòng
+                    // (cầu của trạm nối mình vào cùng phòng).
+                    return useFallback('host');
+                }
+                // Chuyển chủ phòng mà id cũ còn bị trạm treo giữ: làm trạm ở id dự phòng trống.
+                var slot = r.free.length ? Math.min.apply(null, r.free) : 0;
+                if (!slot) return useFallback('host');
+                becomeHost(slot, ice, attempt);
+            });
+        }
+
+        self.connect = function (roomTopic, handlers, selfKey) {
+            h = handlers;
+            me = selfKey;
+            topic = roomTopic;
+            code = String(roomTopic).replace(/^snowplow-/, '');
+            if (!Peer || p2pDown || cfg.p2p === false) {
+                window.setTimeout(function () { useFallback('server'); }, 0);
+                return;
+            }
+            p2pIceServers(cfg).then(function (ice) {
+                if (done) return;
+                // Phòng vừa mở bằng mã mới (chưa ai biết mã), hoặc mình là người vào sớm nhất còn lại khi
+                // trạm rời: làm trạm ngay, không cần dò.
+                if (opts && (opts.fresh || opts.claim)) becomeHost(1, ice, 0);
+                else enter(ice, 0);
+            });
+        };
+        self.send = function (event, payload) {
+            if (mode === 'fallback') return inner.send(event, payload);
+            if (mode === 'client') {
+                sendTo(hubConn, { k: 'msg', e: event, p: payload });
+                return Boolean(hubConn && hubConn.open);
+            }
+            if (mode === 'host') {
+                hubRelay(event, payload, null, false);
+                return true;
+            }
+            return false;
+        };
+        self.track = function (meta) {
+            if (mode === 'fallback') return inner.track(meta);
+            myMeta = meta;
+            if (mode === 'client') {
+                sendTo(hubConn, { k: 'meta', meta: meta });
+                return true;
+            }
+            if (mode === 'host') {
+                hubSync();
+                return true;
+            }
+            return false;
+        };
+        self.close = function () {
+            if (done) return;
+            done = true;
+            if (inner) inner.close();
+            teardownPeer();
+        };
+        return self;
+    }
+
+    function makeBase(kind) {
         if (kind === 'local' && typeof BroadcastChannel === 'function') return LocalTransport();
-        var cfg = window.G9K_REALTIME || {};
-        return SupabaseTransport(cfg);
+        return SupabaseTransport(window.G9K_REALTIME || {});
+    }
+
+    function makeTransport(kind, fallbackKind, opts) {
+        if (kind === 'p2p') return P2PTransport(window.G9K_REALTIME || {}, fallbackKind === 'local' ? 'local' : 'supabase', opts);
+        return makeBase(kind);
     }
 
     // ─── Phòng ───────────────────────────────────────────────────────────────
     /**
-     * opts: { code, name, pilot, net: 'supabase'|'local', onEvent(type, data) }
+     * opts: { code, name, pilot, net: 'p2p'|'supabase'|'local', fallback: 'supabase'|'local' (khi P2P không nối được), onEvent(type, data) }
      * Sự kiện: 'live' | 'roster' {members, hostId, isHost, me} | 'message' (event, payload, fromId)
      *          | 'full' | 'offline' (đang thử nối lại) | 'gone' (bỏ cuộc, chơi một mình)
      *          | 'busy' (Realtime hết hạn mức: chơi một mình, không nối lại) | 'left'
@@ -372,7 +786,14 @@
             },
             onSync: function (list) {
                 if (left) return;
-                var r = arrange(list);
+                // Qua cầu của trạm P2P: presence của trạm mang cả những người nối P2P (trường g).
+                var flat = [];
+                (list || []).forEach(function (m) {
+                    if (!m) return;
+                    flat.push(m);
+                    if (Array.isArray(m.g)) m.g.slice(0, MAX_PLAYERS + 1).forEach(function (x) { flat.push(x); });
+                });
+                var r = arrange(flat);
                 var mine = r.inRoom.filter(function (m) { return m.id === meta.id; })[0];
                 var over = r.overflow.some(function (m) { return m.id === meta.id; });
                 // Người thứ 5: cũng xét lại trong vài giây đầu, phòng khi danh sách người cũ tới sau mình.
@@ -405,8 +826,22 @@
                 if (left || !payload || typeof payload.i !== 'string' || payload.i === meta.id || !memberIds[payload.i]) return;
                 emit('message', event, payload, payload.i);
             },
-            onClose: function (reason) {
+            onClose: function (reason, hubId) {
                 if (left) return;
+                if (reason === 'handover') {
+                    // Trạm P2P rời phòng: vào lại lần lượt theo thứ tự vào phòng, người sớm nhất giữ trạm mới.
+                    self.status = 'offline';
+                    emit('offline', 'handover');
+                    // Bỏ trạm vừa rời ra khỏi thứ tự: người đứng đầu giành trạm ngay, người sau chờ rồi dò.
+                    var order = members.map(function (m) { return m.id; }).filter(function (id) { return id !== hubId; });
+                    var rank = Math.max(0, order.indexOf(meta.id));
+                    window.setTimeout(function () {
+                        if (left) return;
+                        transport = makeTransport(opts.net, opts.fallback, { handover: true, claim: rank === 0 });
+                        transport.connect('snowplow-' + self.code, handlers, meta.id);
+                    }, rank === 0 ? 200 : 1200 + rank * 600 + Math.random() * 300);
+                    return;
+                }
                 if (reason === 'busy') {
                     // Hết hạn mức: về chơi một mình, không nối lại (nối lại chỉ làm dự án đông thêm).
                     left = true;
@@ -426,14 +861,23 @@
                 retries += 1;
                 window.setTimeout(function () {
                     if (left) return;
-                    transport = makeTransport(opts.net);
+                    transport = makeTransport(opts.net, opts.fallback);
                     transport.connect('snowplow-' + self.code, handlers, meta.id);
                 }, wait);
             },
         };
 
+        /** Đường đang dùng: 'p2p-host' (giữ trạm), 'p2p', 'supabase', 'local' (test). */
+        self.via = function () {
+            return transport && transport.via ? transport.via : transport ? transport.kind || opts.net : 'none';
+        };
+        /** Vì sao P2P không dùng được ('server' | 'host'), rỗng nếu đang P2P. */
+        self.why = function () {
+            return (transport && transport.why) || '';
+        };
         self.connect = function () {
-            transport = makeTransport(opts.net);
+            // fresh: mã vừa tạo trên máy này, chưa ai có: P2P làm trạm ngay, không dò.
+            transport = makeTransport(opts.net, opts.fallback, { fresh: Boolean(opts.fresh) });
             transport.connect('snowplow-' + self.code, handlers, meta.id);
         };
         /** Một tin của bản gốc (server.ts), gửi cho mọi người khác trong phòng. */
@@ -476,5 +920,6 @@
         cleanCode: cleanCode,
         cleanName: cleanName,
         Room: Room,
+        stats: NET_STATS,
     };
 })();

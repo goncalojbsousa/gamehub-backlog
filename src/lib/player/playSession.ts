@@ -94,7 +94,14 @@ export class PlayClock {
 
 // ─── SDK bridge ──────────────────────────────────────────────────────────────
 
-export type SdkMessage = { type: 'round_start' } | { type: 'round_end'; score: number | null };
+export type SdkMessage =
+    | { type: 'round_start' }
+    | { type: 'round_end'; score: number | null }
+    /** S11 · A co-op room was joined (Xe ủi tuyết): which network path it took, to measure P2P vs Supabase. */
+    | { type: 'coop'; via: CoopVia; players: number };
+
+export const COOP_VIAS = ['p2p-host', 'p2p', 'supabase', 'local'] as const;
+export type CoopVia = (typeof COOP_VIAS)[number];
 
 const MAX_SCORE = 1e12;
 
@@ -123,6 +130,13 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         const score =
             typeof raw === 'number' && Number.isSafeInteger(raw) && Math.abs(raw) <= MAX_SCORE ? raw : null;
         return { type: 'round_end', score };
+    }
+    if (type === 'g9k:coop') {
+        const via = (data as { via?: unknown }).via;
+        const players = (data as { players?: unknown }).players;
+        if (typeof via !== 'string' || !(COOP_VIAS as readonly string[]).includes(via)) return null;
+        const n = typeof players === 'number' && Number.isInteger(players) && players >= 1 && players <= 4 ? players : 1;
+        return { type: 'coop', via: via as CoopVia, players: n };
     }
     return null;
 }
