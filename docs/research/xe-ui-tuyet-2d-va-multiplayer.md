@@ -88,3 +88,18 @@ Bản S11, commit e439190 và 7b0d182. Mã ở `public/g/snow-plow-net.js`, tài
 2. **Khoá TURN của Metered đang nằm công khai** trong `public/config.js` của TankMates. Ai cũng có thể dùng hết hạn mức của khoá này. Nên khoá theo tên miền trong bảng điều khiển Metered, hoặc đổi khoá.
 3. **Riêng tư:** khi nối thẳng P2P, người chơi trong phòng thấy được địa chỉ IP của nhau. Game9K có người chơi dưới 18 tuổi, nên chỉ bật P2P cho phòng mở từ nhóm bạn hoặc nhóm gia đình (người quen nhau). Phòng có người lạ thì đi đường TURN hoặc Supabase.
 4. Máy chủ PeerJS công cộng miễn phí nhưng không cam kết thời gian hoạt động. Khi nó không phản hồi, game quay về đường Supabase.
+
+## 5. Quyết định của chủ dự án (17/12/2026): mô hình chơi nhiều người
+
+- **Mặc định chơi một mình.** Chỉ vào phòng khi bấm "Chơi cùng bạn" hoặc mở link mời/mã phòng. Không có sảnh ghép người lạ.
+- **Chơi chung luôn miễn phí:**
+  - phòng tối đa 4 người, nối thẳng P2P;
+  - phòng cho nhóm bạn và nhóm gia đình;
+  - chế độ bóng ma;
+  - Thách bạn.
+- **Không khoá chơi chung sau gói trả phí.** Gói Plus, khi có cổng thanh toán được cấp phép, chỉ bán tiện ích hoặc phần tốn tiền thật:
+  - phòng lớn hơn, giải đấu cho công ty và lớp học;
+  - phòng chạy ổn định qua máy chuyển tiếp TURN;
+  - lưu và xem lại ván chơi;
+  - trang trí.
+- **Không bán thứ làm mạnh hơn (không pay-to-win).**
