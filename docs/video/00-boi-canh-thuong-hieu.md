@@ -8,6 +8,7 @@
   - *Trong tim* là chơi game: trí tưởng tượng bay xa.
   - *Trong đầu* là học: hiểu thêm thế giới thật.
   - Hai bên luôn song hành.
+- **Sứ mệnh** (17/12/2026): trong câu chuyện hư cấu của Game9K có một hạn chót, Khối Lạnh từ ngoài vũ trụ có thể tới Trái Đất, nên mọi người chung tay học thật nhanh bằng cách chơi game. Cổng gom game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011 game thủ một trò chơi gấp protein đã giúp giải một bài toán khoa học. Bảy giá trị cốt lõi và phim chính ở file [08](08-phim-gia-tri-cot-loi.md).
 - **Câu ngắn dùng được:** "Một chạm là chơi." · "Game hay đã chọn lọc." · "Chơi cùng nhau, miễn phí."
 
 ## 2. Điều có thật để nói (17/12/2026)
