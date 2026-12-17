@@ -8,7 +8,7 @@
 
 ## Sứ mệnh (chủ dự án, 17/12/2026, sửa lần 2 cùng ngày)
 
-**Chung tay học để hiểu và chăm sóc thế giới Chúa dựng nên, và thương yêu nhau.** Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Cổng gom thật nhiều game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011, game thủ một trò chơi gấp protein đã giúp các nhà khoa học giải một bài toán về virus mà họ bế tắc hơn 10 năm.
+**Chung tay học để hiểu và chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Cổng gom thật nhiều game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011, game thủ một trò chơi gấp protein đã giúp các nhà khoa học giải một bài toán về virus mà họ bế tắc hơn 10 năm.
 
 - **Không có truyện hư cấu.** Bản đầu (vật thể ngoài vũ trụ "Khối Lạnh", hạn chót, ám chỉ phim) đã **bỏ**. Các mốc sự kiện là ngày lễ có thật theo lịch Kitô giáo (Giáng Sinh, Hiển Linh, Mùa Chay, Phục Sinh, Ngũ Tuần) cùng Tết và các hiện tượng thiên văn thật.
 - **Làm theo, không chỉ nói.** Thông điệp lấy đại ý Lời Chúa, viết bằng lời thường. **Không trích nguyên văn câu Kinh Thánh, không ghi chương câu** trong sự kiện, video, quảng cáo. Ý chủ dự án: làm theo ý Chúa thì tốt hơn là chỉ bằng môi bằng miệng. Vì vậy tiến độ sự kiện tính bằng **việc làm** (chơi cùng nhau, giúp bạn, mời người thân), không bằng đọc thuộc hay trả lời câu hỏi đức tin.

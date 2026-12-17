@@ -12,7 +12,7 @@
 
 ## 1. Sứ mệnh trong một đoạn
 
-**Chung tay học để hiểu và chăm sóc thế giới Chúa dựng nên, và thương yêu nhau.** Thế giới thật đẹp và thật rộng: bầu trời, Trái Đất, sự sống. Muốn hiểu nó thì phải học. Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Game9K là cổng game gom thật nhiều game hay, cả game giải trí lẫn game học tập. Mọi người chơi cùng nhau, với bạn bè và gia đình.
+**Chung tay học để hiểu và chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Thế giới thật đẹp và thật rộng: bầu trời, Trái Đất, sự sống. Muốn hiểu nó thì phải học. Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Game9K là cổng game gom thật nhiều game hay, cả game giải trí lẫn game học tập. Mọi người chơi cùng nhau, với bạn bè và gia đình.
 
 Các mốc trong năm của Game9K là **ngày lễ có thật**: Giáng Sinh, Lễ Hiển Linh, Tết, Mùa Chay, Phục Sinh, Lễ Ngũ Tuần, cùng các hiện tượng thiên văn thật (Đông chí, nhật thực, giao hội hành tinh).
 
@@ -30,7 +30,7 @@ Hình mẫu có thật: năm 2011, người chơi một trò chơi gấp protein
 | 4 | **Một chạm là chơi** | Miễn phí, không cài đặt, không bắt đăng ký trước, chơi tốt trên điện thoại. | Ngón tay chạm vào thẻ game, vòng sáng nhỏ toả ra, game mở ngay. | "Một chạm là chơi." |
 | 5 | **Chơi cùng nhau** | Nhóm bạn, gia đình, bố mẹ chơi cùng con; một con tàu chung, mục tiêu chung, Thách bạn. | Cả nhà quây quần quanh một chiếc điện thoại; một chấm sáng mời hai, hai mời bốn trên bản đồ. | "Chơi cùng nhau, miễn phí." |
 | 6 | **Cổ vũ studio Việt** | Studio nhỏ làm game hay, Game9K đưa game tới những người chơi đầu tiên và trả lại số liệu thật. | Bạn trẻ bên laptop thấy chấm người chơi đầu tiên sáng lên trên bản đồ. | "Bạn làm game hay, Game9K mang người chơi tới." |
-| 7 | **Hiểu và chăm sóc thế giới Chúa dựng nên** | Khoa học thật: bầu trời, Trái Đất, sự sống. Hiểu rồi thì biết quý và giữ gìn. | Bạn nhỏ ngước nhìn trời đêm qua ống nhòm; Trái Đất 3D có gió, mây, mưa; cây non nảy mầm. | "Thế giới thật đẹp. Mình học để hiểu, hiểu để giữ gìn." |
+| 7 | **Hiểu và chăm sóc thế giới được trao tặng** | Khoa học thật: bầu trời, Trái Đất, sự sống. Hiểu rồi thì biết quý và giữ gìn. | Bạn nhỏ ngước nhìn trời đêm qua ống nhòm; Trái Đất 3D có gió, mây, mưa; cây non nảy mầm. | "Thế giới thật đẹp. Mình học để hiểu, hiểu để giữ gìn." |
 
 **Luôn đúng ở mọi cảnh:**
 - an toàn cho trẻ em;
