@@ -17,9 +17,9 @@
 ## 1. Đặt trong đâu
 
 - Phòng thí nghiệm là **khoa học thật**, mở cả năm, đi từ trang Hệ Mặt Trời và trung tâm Hành trình.
-- Từ **03 đến 10/01/2027** (giờ Việt Nam), nó là một phần của chương 3 **"Theo ngôi sao"** trong chiến dịch "Mùa Yêu Thương". Phiên four-signals làm chiến dịch; chiến dịch trỏ tới phòng thí nghiệm.
+- Từ **03 đến 10/01/2027** (giờ Việt Nam), nó là một phần của chương 3 **"Theo ngôi sao · 03/01"** trong chiến dịch **"Mùa Giáng Sinh"** (21/12/2026–10/01/2027, `/events/mua-giang-sinh`). Phiên four-signals làm chiến dịch; chiến dịch trỏ tới phòng thí nghiệm.
 - Phòng thí nghiệm không có trang sự kiện riêng, không có thẻ riêng trên `/events`, không có cốt truyện bịa đặt và không ám chỉ phim hay truyện nào.
-- Theo luật A6 (`docs/quy-tac/02`): phần này không có lời nhắn tôn giáo, không trích Kinh Thánh, không hỏi đức tin. Test chặn.
+- Theo luật A6 (`docs/quy-tac/02`) và luật quảng cáo: phần này là khoa học thuần, không có lời nhắn tôn giáo. Chữ người chơi thấy không dùng "Lễ …", tên lễ, hay từ ngữ tôn giáo; nếu phòng thí nghiệm có nhắc tới chiến dịch thì chỉ dùng "Mùa Giáng Sinh" và "Theo ngôi sao · 03/01". Hiện phòng thí nghiệm không nhắc tên chiến dịch. Test chặn.
 - Theo luật "Không nói quá" (`docs/quy-tac/01`): đây là học bằng mô hình, không nói là "góp sức cho nghiên cứu".
 
 ## 2. Luật
@@ -104,7 +104,7 @@
 - **`ShareLink.kind`:** thêm `ORBIT` bằng khối DO đọc ràng buộc đang có rồi thêm vào, **không** viết danh sách cứng. Nhờ vậy áp trước hay sau migration của chiến dịch (ví dụ `SIGNAL` hay kind khác) đều không mất kind nào. Ràng buộc `ShareLink_orbit_check`: `score` > 0, không có `gameSlug`.
 - RLS bật, không cấp quyền cho `anon`/`authenticated`. Không xoá bảng hay cột nào. Đã thử trên PGlite (`npm run test:db`). **PM áp Supabase.**
 
-## 5. Cho chiến dịch gọi (móc chương 3 "Theo ngôi sao")
+## 5. Cho chiến dịch gọi (móc chương 3 "Theo ngôi sao · 03/01")
 
 | Cần | Hàm | Ở đâu |
 | --- | --- | --- |

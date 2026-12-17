@@ -356,5 +356,5 @@ test('the lab is family-friendly and free: no conflict words, no prize, no stake
     }
     assert.match(vi['tb.lab.badgeRules'], /không phí, không giải thưởng vật chất, không may rủi/);
     // No faith question, no scripture: the lab is plain science (docs/quy-tac/02, A6).
-    for (const k of weekKeys(vi)) assert.doesNotMatch(vi[k], /Kinh Thánh|Chúa|cầu nguyện|đức tin/i, `vi ${k}`);
+    for (const k of weekKeys(vi)) assert.doesNotMatch(vi[k], /Kinh Thánh|Chúa|cầu nguyện|đức tin|\bLễ\b|Hiển Linh|Mùa Yêu Thương/i, `vi ${k}`);
 });

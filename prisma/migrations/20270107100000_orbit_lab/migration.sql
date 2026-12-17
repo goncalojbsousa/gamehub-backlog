@@ -1,6 +1,6 @@
 -- Phòng thí nghiệm quỹ đạo (docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md).
 -- Khoa học thật: Newton, Poincaré, phần tử quỹ đạo NASA JPL, thời gian ánh sáng đi. Phòng thí nghiệm
--- mở cả năm; từ 03 đến 10/01/2027 (giờ Việt Nam, chương 3 "Theo ngôi sao" của "Mùa Yêu Thương") hai
+-- mở cả năm; từ 03 đến 10/01/2027 (giờ Việt Nam, chương 3 "Theo ngôi sao · 03/01" của "Mùa Giáng Sinh") hai
 -- việc nhẹ cho huy hiệu "Nhà quỹ đạo". Không phí, không giải thưởng vật chất, không may rủi, không cược.
 --
 -- 1. "OrbitLabRun": one lab run the player finished (any outcome). The server works the outcome out

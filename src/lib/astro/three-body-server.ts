@@ -78,7 +78,7 @@ export async function stepCount(playerId: string): Promise<number> {
     return prisma.orbitLabStep.count({ where: { playerId } }).catch(() => 0);
 }
 
-// ── For the campaign "Mùa Yêu Thương", chapter 3 "Theo ngôi sao" (docs/nghiep-vu/27, mục 5) ──
+// ── For the campaign "Mùa Giáng Sinh" (/events/mua-giang-sinh), chapter 3 "Theo ngôi sao · 03/01" (docs/nghiep-vu/27, mục 5) ──
 
 /**
  * True once the player has the badge "Nhà quỹ đạo" (id 'orbitKeeper'): both steps, LAB and LIGHT,
