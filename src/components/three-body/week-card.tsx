@@ -20,7 +20,7 @@ export function WeekCard({ initialDay }: { initialDay: string }) {
     return (
         <section aria-labelledby="tb-week-card" className="container mx-auto max-w-5xl px-4 lg:px-8">
             <Link
-                href="/events/three-body-week"
+                href="/events/tuan-le-ba-vat-the"
                 className={`group grid items-center gap-4 overflow-hidden rounded-xl border bg-gradient-to-br from-indigo-950 via-slate-900 to-violet-900 p-4 text-white sm:grid-cols-[1fr_auto] ${big ? 'border-indigo-400 ring-2 ring-indigo-400/50 sm:p-6' : 'border-border_detail'} ${phase === 'ended' ? 'opacity-75' : ''}`}
             >
                 <span className="min-w-0">

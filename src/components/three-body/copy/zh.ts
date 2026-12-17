@@ -3,11 +3,11 @@ const zh = {
     "tb.week.subtitle":
         "用真正的科学好奇宇宙七天：让三个天体互相牵引，看看光要走多久，再回答小芯的问题。",
     "tb.week.rules":
-        "不收费，无实物奖品，不靠运气，不下注。完成三项任务的人都能获得徽章。",
+        "不收费，无实物奖品，不靠运气，不下注。完成四项任务的人都能获得徽章。",
     "tb.week.startsIn":
         "距离开始",
     "tb.week.missions":
-        "三项轻松任务",
+        "四项轻松任务",
     "tb.week.progress":
         "已完成 {n}/{total}",
     "tb.week.done":
@@ -242,6 +242,44 @@ const zh = {
         "三个质量相同的天体沿着同一个“8”字互相追逐。Cris Moore 于 1993 年用计算机发现；Alain Chenciner 和 Richard Montgomery 于 2000 年证明。初始数据来自 Carles Simó。",
     "tb.preset.figure-eight.simple":
         "自选单位：G = 1，每个质量 = 1。稍微改变质量，“8”字就会散开：稳定解非常少见。",
+    "tb.preset.cold-block.name":
+        "引导寒块",
+    "tb.preset.cold-block.chip":
+        "寒块（虚构）怕阳光。让木星把它的路线拉偏，飞向太阳！",
+    "tb.preset.cold-block.facts":
+        "太阳和木星在今天的真实位置（NASA JPL）。调整方向和速度，让寒块贴近木星飞过：木星的引力会弯折它的路线，就像旅行者号被木星“甩”出去一样。先在木星 0.35 AU 内经过，再进入太阳 1 AU 内，就成功了。没有木星，怎么调都到不了那么近。",
+    "tb.preset.cold-block.simple":
+        "寒块是 Game9K 的虚构，视为没有质量；“越滚越大”也是虚构。真实的部分：彗核是由冰和尘组成的“脏雪球”（惠普尔，1950）；靠近太阳时冰会升华，彗尾总是背向太阳。运行 4 年。",
+    "tb.body.jupiter":
+        "木星",
+    "tb.body.coldBlock":
+        "寒块（虚构）",
+    "tb.lab.aim":
+        "方向",
+    "tb.lab.launch":
+        "相对木星的速度",
+    "tb.lab.closest":
+        "离木星最近：{j} AU · 离太阳最近：{s} AU",
+    "tb.lab.coldHint":
+        "提示：想让木星拉得更狠，就要飞得非常近。每次微调 0.1°，再看 AU 数字。",
+    "tb.lab.fiction":
+        "寒块是 Game9K 的虚构故事。彗星和天文数据是真实的。",
+    "tb.lab.pieceDone":
+        "你为“四个信号”贡献了 1 块计划碎片。",
+    "tb.outcome.comet":
+        "变成彗星飞走了",
+    "tb.outcome.missed":
+        "没能靠近太阳",
+    "tb.chip.comet":
+        "它变成彗星啦！彗尾总是背向太阳。不用射击，只靠引力。",
+    "tb.chip.missed":
+        "离木星还不够近。一点点调整方向，看看 AU 数字！",
+    "tb.mission.COMET.title":
+        "引导寒块",
+    "tb.mission.COMET.text":
+        "借木星的引力，让寒块（虚构）飞近太阳，变成彗星。",
+    "tb.week.chapter":
+        "“四个信号”第 4 章",
 };
 
 import type { Copy } from './vi';

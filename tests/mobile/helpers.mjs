@@ -25,7 +25,7 @@ export const PAGES = [
     '/search?term=game%202%20ng%C6%B0%E1%BB%9Di',
     '/events',
     // Tuần lễ Ba Vật Thể: the week's page and the three-body lab (canvas, sliders, buttons).
-    '/events/three-body-week',
+    '/events/tuan-le-ba-vat-the',
     '/journey/system/lab',
     '/games',
     '/daily',

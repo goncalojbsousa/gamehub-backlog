@@ -21,7 +21,12 @@ import {
     roundBodies,
     runAll,
     type BodyInit,
+    COLD_BLOCK,
+    coldBlockBodies,
+    track,
 } from '../../src/lib/astro/three-body';
+import { coldStart } from '../../src/lib/astro/three-body-server';
+import { ORBIT_BADGE_ID, ORBIT_BADGE_READY } from '../../src/lib/four-signals/orbit-badge';
 import { AU_LIGHT_S, lightRange, lightSeconds } from '../../src/lib/astro/light-time';
 import { quartersBetween, QUARTER_ERROR_H } from '../../src/lib/astro/moon-phase';
 import { cleanAnswer, FERMI_MAX } from '../../src/lib/astro/fermi';
@@ -122,6 +127,77 @@ test('the integrator is deterministic and uses no random number (the server gets
     }
 });
 
+// ── Lái Khối Lạnh (Bốn tín hiệu, chương 4) ──────────────────────────────────
+
+const coldRun = (at: string, aim: number, speed: number = COLD_BLOCK.speed.start) => runAll(PRESETS['cold-block'], coldBlockBodies(new Date(at), aim, speed), 80);
+
+test('Khối Lạnh: a careful aim past Jupiter sends it to the Sun, every day of the campaign; the default misses', () => {
+    for (const day of ['2026-12-21', '2027-01-11', '2027-01-14', '2027-01-17']) {
+        const at = `${day}T05:00:00Z`;
+        const hits = [];
+        for (let aim = COLD_BLOCK.aim.min; aim <= COLD_BLOCK.aim.max + 1e-9; aim += 0.25) if (coldRun(at, aim).outcome === 'comet') hits.push(aim);
+        assert.ok(hits.length >= 3, `${day}: only ${hits.length} winning aims`);
+        assert.ok(hits.length <= 20, `${day}: ${hits.length} winning aims, too easy to be an aim`);
+        assert.equal(coldRun(at, COLD_BLOCK.aim.start).outcome, 'missed', `${day}: the starting aim already wins`);
+    }
+});
+
+test('Khối Lạnh: without Jupiter no setting of the sliders gets near the Sun (the pull is what does it)', () => {
+    const p = PRESETS['cold-block'];
+    let nearest = Infinity;
+    for (let aim = COLD_BLOCK.aim.min; aim <= COLD_BLOCK.aim.max; aim += 1) {
+        for (let speed = COLD_BLOCK.speed.min; speed <= COLD_BLOCK.speed.max; speed += 1) {
+            const b = coldBlockBodies(new Date('2027-01-14T05:00:00Z'), aim, speed).map((x, i) => (i === 1 ? { ...x, m: 0 } : x));
+            const s = makeSim(p.G, b);
+            while (s.t < p.duration) {
+                const res = advance(s, { ...p, goal: undefined }, p.duration, 50_000);
+                track(s, p.goal!);
+                if (res.outcome) break;
+            }
+            nearest = Math.min(nearest, s.minTarget);
+        }
+    }
+    assert.ok(nearest > 4, `nearest to the Sun without Jupiter: ${nearest} AU`);
+});
+
+test('Khối Lạnh: a win means a pass inside Jupiter’s Hill radius, then inside 1 AU of the Sun; the server builds the same start', () => {
+    const p = PRESETS['cold-block'];
+    const s = makeSim(p.G, coldBlockBodies(new Date('2027-01-14T05:00:00Z'), 0.5));
+    let res = advance(s, p, p.duration);
+    while (!res.outcome) res = advance(s, p, p.duration);
+    assert.equal(res.outcome, 'comet');
+    assert.ok(s.minHelper < 0.35 && s.minTarget < 1 && s.goalAt !== null);
+    const now = new Date('2027-01-14T06:00:00Z');
+    const at = '2027-01-14T05:00:00.123Z';
+    assert.deepEqual(coldStart({ at, angle: 0.5, speed: 8 }, now), coldBlockBodies(new Date(at), 0.5, 8));
+    assert.equal(coldStart({ at, angle: 11, speed: 8 }, now), null, 'aim outside the slider');
+    assert.equal(coldStart({ at, angle: 0, speed: 20 }, now), null, 'speed outside the slider');
+    assert.equal(coldStart({ at: '2027-03-01T00:00:00Z', angle: 0, speed: 8 }, now), null, 'a made-up date');
+    // Stored rows are checked when a share card is drawn.
+    assert.ok(checkBodies('cold-block', coldBlockBodies(new Date(at), 0.5, 8)));
+    assert.equal(checkBodies('cold-block', coldBlockBodies(new Date(at), 0.5, 8).map((x, i) => (i === 1 ? { ...x, m: 0.01 } : x))), null);
+});
+
+test('the campaign reads the badge here: Nhà quỹ đạo is plugged in', () => {
+    assert.equal(ORBIT_BADGE_ID, 'orbitKeeper');
+    assert.equal(ORBIT_BADGE_READY, true);
+    const src = read('src/lib/four-signals/orbit-badge.ts');
+    assert.match(src, /export async function hasOrbitBadge\(playerId: string\): Promise<boolean \| null>/);
+    assert.match(src, /export async function orbitBadgeHolders\(playerIds: readonly string\[\]\): Promise<Set<string> \| null>/);
+    assert.match(read('src/lib/astro/three-body-server.ts'), /export async function coldBlockSteered\(playerId: string, since\?: Date\): Promise<boolean>/);
+});
+
+test('Khối Lạnh is always called fiction where it is told about', () => {
+    const vi = catalogue('vi');
+    for (const [k, v] of Object.entries(vi)) {
+        if (!/Khối Lạnh/.test(v) || /\.(name|title)$/.test(k) || k.endsWith('.facts')) continue;
+        assert.match(v, /hư cấu/, `${k} mentions Khối Lạnh without "hư cấu"`);
+    }
+    // The page shows the fiction note on the picture whenever Khối Lạnh is on it.
+    assert.match(read('src/components/three-body/lab-view.tsx'), /cold \? \(\s*<p[^>]*>\{t\('tb\.lab\.fiction'\)\}/);
+    assert.match(vi['tb.preset.cold-block.simple'], /Whipple, 1950/);
+});
+
 test('what a page sends is checked against the preset', () => {
     const ok = presetBodies('figure-eight');
     assert.ok(checkBodies('figure-eight', ok));
@@ -155,7 +231,7 @@ test('light time: the Sun about 8 minutes, the Moon about 1.3 s, Mars between 3 
 
 // ── The week ────────────────────────────────────────────────────────────────
 
-test('the week: 11–17/01/2027 Vietnam time, three missions, one badge for everyone who does them', () => {
+test('the week: 11–17/01/2027 Vietnam time, four missions, one badge for everyone who does them', () => {
     assert.equal(WEEK_FROM.toISOString(), '2027-01-10T17:00:00.000Z');
     assert.equal(WEEK_TO.toISOString(), '2027-01-17T17:00:00.000Z');
     assert.equal(inWeek(new Date('2027-01-10T16:59:59Z')), false);
@@ -166,16 +242,17 @@ test('the week: 11–17/01/2027 Vietnam time, three missions, one badge for ever
     assert.equal(weekPhase('2027-01-18'), 'ended');
     assert.equal(weekShown('2027-01-03'), false);
     assert.equal(weekShown('2027-01-04'), true);
-    assert.deepEqual([...STEPS], ['LAB', 'LIGHT', 'FERMI']);
-    assert.equal(BADGE_STEPS, 3);
+    assert.deepEqual([...STEPS], ['LAB', 'LIGHT', 'FERMI', 'COMET']);
+    assert.equal(BADGE_STEPS, 4);
+    assert.equal(THREE_BODY_WEEK.slug, 'tuan-le-ba-vat-the');
     // The database checks the same window with its own clock.
-    const sql = read('prisma/migrations/20270107090000_three_body_week/migration.sql');
+    const sql = read('prisma/migrations/20270107100000_three_body_week/migration.sql');
     assert.match(sql, /'2027-01-11 00:00:00\+07'::timestamptz, '2027-01-18 00:00:00\+07'::timestamptz/);
     // Badge: listed once the server sends the number; all three missions reach it.
     const badge = (n?: number) => computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0, threeBodySteps: n }).find((b) => b.id === 'orbitKeeper');
     assert.equal(badge(undefined), undefined);
-    assert.equal(badge(2)?.tier, 0);
-    assert.equal(badge(3)?.tier, 1);
+    assert.equal(badge(3)?.tier, 0);
+    assert.equal(badge(4)?.tier, 1);
 });
 
 test('the week’s sky: the Moon’s first quarter, worked out by src/lib/astro within the stated error', () => {
@@ -281,13 +358,18 @@ const STORY_NAMES = [
     /liu\s*cixin/i,
     /lưu\s*từ\s*hân/i,
     /ye\s*wenjie/i,
+    /la\s*tập/i,
+    /luo\s*ji\b/i,
+    /tận\s*thế/i,
+    /droplet/i,
+    /khối\s*lặng/i,
     /diệp\s*văn\s*khiết/i,
     /三体(?![问問運运])/,
     /삼체(?! 문제)/,
     /《/,
 ];
 /** The strict subset that may appear nowhere in the code at all (comments elsewhere mention a video service as a design reference). */
-const NOWHERE = STORY_NAMES.filter((r) => !/netflix|giọt|bức|《|三体|삼체/.test(r.source));
+const NOWHERE = STORY_NAMES.filter((r) => !/netflix|giọt|bức|《|三体|삼체|tận|droplet|khối|la\\s|luo/.test(r.source));
 
 function walk(dir: string, out: string[] = []): string[] {
     for (const name of readdirSync(dir)) {
@@ -307,7 +389,7 @@ const FEATURE_FILES = [
     'src/lib/astro/fermi.ts',
     'src/lib/astro/orbit-copy.ts',
     'src/lib/events/three-body-week.ts',
-    'src/app/events/three-body-week/page.tsx',
+    'src/app/events/tuan-le-ba-vat-the/page.tsx',
     'src/app/journey/system/lab/page.tsx',
     'src/app/friends/[id]/journey/system/lab/page.tsx',
     'src/app/s/[code]/orbit-image.tsx',
@@ -320,7 +402,8 @@ const FEATURE_FILES = [
     'tools/i18n/batches/three-body-week.json',
     'tools/i18n/batches/three-body-week-main.json',
     'tools/i18n/three-body-copy.mjs',
-    'prisma/migrations/20270107090000_three_body_week/migration.sql',
+    'prisma/migrations/20270107100000_three_body_week/migration.sql',
+    'src/lib/four-signals/orbit-badge.ts',
     'tools/db-test/three_body_week.test.sql',
     'docs/nghiep-vu/27-tuan-le-ba-vat-the.md',
 ];

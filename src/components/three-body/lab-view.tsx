@@ -20,7 +20,9 @@ import { canRender3d } from '@/src/components/planet/can-render-3d';
 import { ChipLine, card, pageWrap } from '@/src/components/journey/solar/ui';
 import {
     advance,
-    toBarycentric,
+    startBodies,
+    coldBlockBodies,
+    COLD_BLOCK,
     energy,
     makeSim,
     PRESET_IDS,
@@ -81,8 +83,13 @@ export function LabView({ groupId }: { groupId?: string }) {
     const [axes, setAxes] = useState(true);
     const [speed, setSpeed] = useState(1);
     const [picked, setPicked] = useState(1);
+    // Khối Lạnh: aim (degrees) and speed relative to Jupiter (km/s), and the date its start was built for.
+    const [aim, setAim] = useState<number>(COLD_BLOCK.aim.start);
+    const [speedKm, setSpeedKm] = useState<number>(COLD_BLOCK.speed.start);
+    const coldAt = useRef(new Date());
+    const [closest, setClosest] = useState<{ j: number; s: number } | null>(null);
     const [readout, setReadout] = useState({ t: 0, drift: 0 });
-    const [saved, setSaved] = useState<{ id: number; step: boolean } | null>(null);
+    const [saved, setSaved] = useState<{ id: number; step: boolean; piece?: boolean } | null>(null);
     const [sharing, setSharing] = useState(false);
     const [can3d, setCan3d] = useState(false);
     const [show3d, setShow3d] = useState(false);
@@ -97,11 +104,16 @@ export function LabView({ groupId }: { groupId?: string }) {
     const allReach = useRef(1);
     const p = PRESETS[preset];
 
-    useEffect(() => setCan3d(canRender3d()), []);
+    useEffect(() => {
+        setCan3d(canRender3d());
+        // /journey/system/lab#lai-khoi-lanh opens "Lái Khối Lạnh" (Bốn tín hiệu, chương 4).
+        if (window.location.hash === '#lai-khoi-lanh') setPreset('cold-block');
+    }, []);
 
     // A preset starts from its own bodies: the Sun, Earth and Moon at the real time now.
     const reset = useCallback((id: PresetId) => {
-        const b = presetBodies(id, new Date());
+        coldAt.current = new Date();
+        const b = presetBodies(id, coldAt.current);
         cancelAnimationFrame(raf.current);
         sim.current = null;
         trail.current = [];
@@ -114,8 +126,18 @@ export function LabView({ groupId }: { groupId?: string }) {
         setSaved(null);
         setReadout({ t: 0, drift: 0 });
         setView(startView(id));
-        setPicked(id === 'sun-earth-moon' ? 1 : id === 'alpha-centauri' ? 2 : 0);
+        setPicked(id === 'sun-earth-moon' ? 1 : id === 'figure-eight' ? 0 : 2);
+        setAim(COLD_BLOCK.aim.start);
+        setSpeedKm(COLD_BLOCK.speed.start);
+        setClosest(null);
     }, []);
+    const cold = preset === 'cold-block';
+    // Khối Lạnh: the sliders set its starting velocity (the Sun and Jupiter stay where they really are).
+    useEffect(() => {
+        if (!cold || status !== 'setup') return;
+        setBodies(coldBlockBodies(coldAt.current, aim, speedKm));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [cold, aim, speedKm]);
     useEffect(() => reset(preset), [preset, reset]);
 
     /** The bodies as set: dragged positions, masses from the sliders. */
@@ -193,7 +215,8 @@ export function LabView({ groupId }: { groupId?: string }) {
             ctx.fillStyle = '#22c55e';
             ctx.fillText('Y', ox + 6, 16);
             ctx.fillStyle = '#fde68a';
-            const origin = f.follow === null ? t('tb.lab.origin') : t(bodyKey(p.looks[f.follow].key));
+            // Khối Lạnh keeps the Sun at rest at the centre (like the Solar System pages); the others use the centre of mass.
+            const origin = f.follow !== null ? t(bodyKey(p.looks[f.follow].key)) : preset === 'cold-block' ? t(bodyKey('sun')) : t('tb.lab.origin');
             const label = `0, 0, 0 · ${origin}`;
             const lw = ctx.measureText(label).width;
             const lx = Math.max(4, Math.min(ox + 6, W - lw - 4));
@@ -240,6 +263,42 @@ export function LabView({ groupId }: { groupId?: string }) {
                 ctx.lineTo(px + Math.cos(a + 2.5) * 8, py + Math.sin(a + 2.5) * 8);
                 ctx.lineTo(px + Math.cos(a - 2.5) * 8, py + Math.sin(a - 2.5) * 8);
                 ctx.fill();
+            } else if (look.key === 'coldBlock') {
+                // Khối Lạnh (fiction): a dirty snowball. Near the Sun its ice sublimates: it shrinks and grows a
+                // tail that always points away from the Sun (drawn from the true Sun direction).
+                const sx0 = sx(x[0]), sy0 = sy(x[1]);
+                const rAu = Math.hypot(x[3 * i] - x[0], x[3 * i + 1] - x[1]);
+                const nearest = Math.min(rAu, sim.current?.minTarget ?? rAu);
+                const size = look.px * (0.5 + 0.5 * Math.min(1, nearest / 3));
+                if (rAu < 3) {
+                    const ux = px - sx0, uy = py - sy0;
+                    const ul = Math.hypot(ux, uy) || 1;
+                    const len = Math.min(140, 26 * (3 / Math.max(rAu, 0.15)));
+                    const tx = px + (ux / ul) * len, ty = py + (uy / ul) * len;
+                    const grad = ctx.createLinearGradient(px, py, tx, ty);
+                    grad.addColorStop(0, 'rgba(224,242,254,0.9)');
+                    grad.addColorStop(1, 'rgba(125,211,252,0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineCap = 'round';
+                    ctx.lineWidth = size * 1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(tx, ty);
+                    ctx.stroke();
+                    ctx.lineWidth = 1;
+                    ctx.lineCap = 'butt';
+                }
+                ctx.fillStyle = '#f8fafc';
+                ctx.shadowColor = '#7dd3fc';
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.ellipse(px, py, size * 1.1, size * 0.9, 0.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = 'rgba(100,116,139,0.7)';
+                ctx.beginPath();
+                ctx.arc(px - size * 0.3, py + size * 0.2, size * 0.25, 0, Math.PI * 2);
+                ctx.fill();
             } else {
                 ctx.fillStyle = look.color;
                 ctx.shadowColor = look.color;
@@ -276,7 +335,7 @@ export function LabView({ groupId }: { groupId?: string }) {
                 }
             }
         }
-    }, [positionsNow, frameOf, axes, p, picked, status, t]);
+    }, [positionsNow, frameOf, axes, p, picked, status, t, preset]);
 
     useEffect(() => {
         draw();
@@ -291,11 +350,12 @@ export function LabView({ groupId }: { groupId?: string }) {
     const send = useCallback(
         (start: BodyInit[]) => {
             if (!ready) return;
-            call('/api/three-body/run', { method: 'POST', body: { preset, bodies: roundBodies(start) } })
-                .then(async (r) => (r.ok ? setSaved((await r.json()) as { id: number; step: boolean }) : null))
+            const body = cold ? { preset, aim: { at: coldAt.current.toISOString(), angle: aim, speed: speedKm } } : { preset, bodies: roundBodies(start) };
+            call('/api/three-body/run', { method: 'POST', body })
+                .then(async (r) => (r.ok ? setSaved((await r.json()) as { id: number; step: boolean; piece?: boolean }) : null))
                 .catch(() => undefined);
         },
-        [ready, call, preset]
+        [ready, call, preset, cold, aim, speedKm]
     );
 
     const loop = useCallback(
@@ -317,6 +377,7 @@ export function LabView({ groupId }: { groupId?: string }) {
                     if (s.steps - used >= FRAME_STEPS) break;
                 }
                 if (!res.outcome && s.t >= p.duration - 1e-9) res = advance(s, p, p.duration);
+                if (p.goal) setClosest({ j: s.minHelper, s: s.minTarget });
                 setReadout({ t: s.t, drift: e0.current ? Math.abs((energy(s) - e0.current) / e0.current) : 0 });
                 setFrame3d((n) => n + 1);
                 draw();
@@ -337,12 +398,13 @@ export function LabView({ groupId }: { groupId?: string }) {
         if (!setup) return;
         if (status === 'paused' && sim.current) {
             setStatus('running');
-            loop(toBarycentric(setup));
+            loop(startBodies(preset, setup));
             return;
         }
         // A changed mass or a dragged body moves the centre of mass: start from it, at rest, so the
         // system stays in the picture (the server gets these same bodies).
-        const start = toBarycentric(setup);
+        const start = startBodies(preset, setup);
+        setClosest(null);
         sim.current = makeSim(p.G, start);
         e0.current = energy(sim.current);
         trail.current = [Float64Array.from(sim.current.x)];
@@ -369,7 +431,7 @@ export function LabView({ groupId }: { groupId?: string }) {
     useEffect(() => {
         if (status !== 'running' || !setup) return;
         cancelAnimationFrame(raf.current);
-        loop(toBarycentric(setup));
+        loop(startBodies(preset, setup));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [speed]);
 
@@ -398,7 +460,7 @@ export function LabView({ groupId }: { groupId?: string }) {
         return { wx: f.cx + (e.clientX - rect.left - rect.width / 2) / k, wy: f.cy - (e.clientY - rect.top - rect.height / 2) / k, k, f, rect };
     };
     const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-        if (status !== 'setup' || !setup) return;
+        if (status !== 'setup' || !setup || cold) return;
         const { wx, wy, k, f } = toWorld(e);
         let best = -1;
         let bestD = 28;
@@ -467,7 +529,9 @@ export function LabView({ groupId }: { groupId?: string }) {
                         </button>
                     ) : null}
                 </div>
-                {status === 'setup' && !show3d ? (
+                {cold ? (
+                    <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 pt-6 text-center text-xs text-white/90">{t('tb.lab.fiction')}</p>
+                ) : status === 'setup' && !show3d ? (
                     <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 pt-6 text-center text-xs text-white/90">{t('tb.lab.dragHint')}</p>
                 ) : null}
             </div>
@@ -544,6 +608,7 @@ export function LabView({ groupId }: { groupId?: string }) {
                                 </p>
                                 <p className="mt-1 text-color_text_sec">{t('tb.lab.drift', { pct: driftText })}</p>
                                 {saved?.step ? <p className="mt-1 text-emerald-600 dark:text-emerald-400">✓ {t('tb.lab.missionDone')}</p> : null}
+                                {saved?.piece ? <p className="mt-1 text-emerald-600 dark:text-emerald-400">✓ {t('tb.lab.pieceDone')}</p> : null}
                                 {saved ? (
                                     <button type="button" onClick={() => setSharing(true)} className="mt-2 min-h-11 rounded-full border border-border_detail px-4 text-sm font-semibold text-color_text hover:bg-color_hover">
                                         {t('tb.lab.share')}
@@ -580,9 +645,61 @@ export function LabView({ groupId }: { groupId?: string }) {
                                 <span aria-hidden>📐</span> {t('j2.axes.toggle')}
                             </button>
                         </div>
-                        {axes ? <p className="text-xs text-color_text_sec">{t('tb.lab.axesNote')}</p> : null}
+                        {axes && !cold ? <p className="text-xs text-color_text_sec">{t('tb.lab.axesNote')}</p> : null}
                     </section>
 
+                    {cold ? (
+                        <section className={`${card} order-4 space-y-3`}>
+                            <h2 className="font-semibold text-color_text">{t('tb.body.coldBlock')}</h2>
+                            {(
+                                [
+                                    ['aim', t('tb.lab.aim'), aim, setAim, COLD_BLOCK.aim, '°'],
+                                    ['speed', t('tb.lab.launch'), speedKm, setSpeedKm, COLD_BLOCK.speed, ' km/s'],
+                                ] as const
+                            ).map(([key, label, value, set, range, unit]) => {
+                                const clamp = (v: number) => Math.round(Math.min(range.max, Math.max(range.min, v)) * 10) / 10;
+                                return (
+                                    <div key={key}>
+                                        <label className="flex items-baseline justify-between gap-2 text-sm text-color_text" htmlFor={`tb-${key}`}>
+                                            <span>{label}</span>
+                                            <span className="tabular-nums">
+                                                {new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value)}
+                                                {unit}
+                                            </span>
+                                        </label>
+                                        <div className="flex items-center gap-2">
+                                            <button type="button" disabled={status !== 'setup'} onClick={() => set(clamp(value - range.step))} className={`${btn} w-11 flex-none px-0`} aria-label={`${label} −`}>
+                                                −
+                                            </button>
+                                            <input
+                                                id={`tb-${key}`}
+                                                type="range"
+                                                min={range.min}
+                                                max={range.max}
+                                                step={range.step}
+                                                value={value}
+                                                disabled={status !== 'setup'}
+                                                onChange={(e) => set(clamp(Number(e.target.value)))}
+                                                className="h-11 min-w-0 flex-1 accent-blue-600"
+                                            />
+                                            <button type="button" disabled={status !== 'setup'} onClick={() => set(clamp(value + range.step))} className={`${btn} w-11 flex-none px-0`} aria-label={`${label} +`}>
+                                                +
+                                            </button>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                            <p className="text-sm tabular-nums text-color_text" aria-live="polite">
+                                {closest
+                                    ? t('tb.lab.closest', {
+                                          // Two significant digits: a close pass by Jupiter is a few thousandths of an AU, never "0".
+                                          j: new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(closest.j),
+                                          s: new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(closest.s),
+                                      })
+                                    : t('tb.lab.coldHint')}
+                            </p>
+                        </section>
+                    ) : (
                     <section className={`${card} order-4 space-y-3`}>
                         <h2 className="font-semibold text-color_text">{t('tb.lab.bodies')}</h2>
                         {setup?.map((b, i) => (
@@ -625,6 +742,7 @@ export function LabView({ groupId }: { groupId?: string }) {
                             ))}
                         </div>
                     </section>
+                    )}
                 </aside>
             </div>
 
@@ -642,7 +760,7 @@ export function LabView({ groupId }: { groupId?: string }) {
                     <p className="mt-2 text-sm text-color_text">{t(presetKey(preset, 'facts'))}</p>
                     <p className="mt-2 text-xs text-color_text_sec">{t(presetKey(preset, 'simple'))}</p>
                     <p className="mt-2 text-xs text-color_text_sec">{t('tb.lab.method')}</p>
-                    <Link href="/events/three-body-week" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-color_accent hover:underline">
+                    <Link href="/events/tuan-le-ba-vat-the" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-color_accent hover:underline">
                         🪐 {t('tb.week.title')} →
                     </Link>
                 </section>

@@ -1,7 +1,7 @@
 -- Tuần lễ Ba Vật Thể, 11–17/01/2027 giờ Việt Nam (docs/nghiep-vu/27-tuan-le-ba-vat-the.md).
 -- Khoa học thật của Game9K: bài toán ba vật thể (Newton, Poincaré), ánh sáng đi bao lâu, nghịch lý Fermi.
 -- Không phí, không giải thưởng vật chất, không may rủi, không cược: ai làm đủ ba nhiệm vụ đều có
--- huy hiệu "Nhà quỹ đạo".
+-- huy hiệu "Nhà quỹ đạo". Chương 4 của chiến dịch "Bốn tín hiệu".
 --
 -- 1. "ThreeBodyRun": one run of the three-body lab the player finished (any outcome). The server
 --    works the outcome out again itself from the starting bodies (src/lib/astro/three-body.ts);
@@ -10,11 +10,15 @@
 --    ai gọi mình?". No right or wrong, no score. One line, 2–280 characters, no links (as other
 --    player text). Alone ("groupId" NULL) or inside a group the player is a member of; only that
 --    group's members ever read it. "hidden" lets an admin take one down.
--- 3. "ThreeBodyStep": the three light missions of the week (LAB, LIGHT, FERMI). Accepted only within
+-- 3. "ThreeBodyStep": the four light missions of the week (LAB, LIGHT, FERMI, COMET). Accepted only within
 --    the week by the DATABASE clock (app_private.three_body_week()); LAB needs a run and FERMI an
 --    answer written in the week. The badge is counted from these rows, never stored as a flag.
 -- 4. "ShareLink"."kind" gains 'ORBIT': the card of an orbit the player made; "score" names the
---    "ThreeBodyRun" row.
+--    "ThreeBodyRun" row. The kind list is read from the constraint in place and 'ORBIT' added to it,
+--    so this and 20270107090000_four_signals ('SIGNAL') can be applied in either order.
+-- 5. Chapter 4 of "Bốn tín hiệu" (docs/nghiep-vu/28): the preset 'cold-block' ("Lái Khối Lạnh", the
+--    snowball is fiction, the Sun and Jupiter real) with outcomes 'comet' / 'missed', and a fourth
+--    mission COMET that needs a run of that preset the server worked out as 'comet'.
 --
 -- Read and written only by the server; RLS on, nothing granted. No table or column is dropped.
 
@@ -33,8 +37,8 @@ CREATE TABLE "ThreeBodyRun" (
     "createdAt" TIMESTAMPTZ      NOT NULL DEFAULT now(),
     CONSTRAINT "ThreeBodyRun_pkey" PRIMARY KEY ("id"),
     CONSTRAINT "ThreeBodyRun_player_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT "ThreeBodyRun_preset_check" CHECK ("preset" IN ('sun-earth-moon', 'alpha-centauri', 'figure-eight')),
-    CONSTRAINT "ThreeBodyRun_outcome_check" CHECK ("outcome" IN ('stable', 'escape', 'collision', 'stopped')),
+    CONSTRAINT "ThreeBodyRun_preset_check" CHECK ("preset" IN ('sun-earth-moon', 'alpha-centauri', 'figure-eight', 'cold-block')),
+    CONSTRAINT "ThreeBodyRun_outcome_check" CHECK ("outcome" IN ('stable', 'escape', 'collision', 'stopped', 'comet', 'missed')),
     CONSTRAINT "ThreeBodyRun_bodies_check" CHECK (jsonb_typeof("bodies") = 'array' AND jsonb_array_length("bodies") = 3 AND octet_length("bodies"::text) <= 2000),
     CONSTRAINT "ThreeBodyRun_time_check" CHECK ("simTime" >= 0 AND "simTime" < 1e7)
 );
@@ -67,7 +71,7 @@ CREATE TABLE "ThreeBodyStep" (
     "doneAt"   TIMESTAMPTZ NOT NULL DEFAULT now(),
     CONSTRAINT "ThreeBodyStep_pkey" PRIMARY KEY ("playerId", "step"),
     CONSTRAINT "ThreeBodyStep_player_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT "ThreeBodyStep_step_check" CHECK ("step" IN ('LAB', 'LIGHT', 'FERMI'))
+    CONSTRAINT "ThreeBodyStep_step_check" CHECK ("step" IN ('LAB', 'LIGHT', 'FERMI', 'COMET'))
 );
 
 -- A run: the database clock, a daily cap, never changed after.
@@ -135,6 +139,12 @@ BEGIN
     ) THEN
         RAISE EXCEPTION 'three_body_step.no_run' USING ERRCODE = 'P0001';
     END IF;
+    IF NEW."step" = 'COMET' AND NOT EXISTS (
+        SELECT 1 FROM public."ThreeBodyRun" r
+         WHERE r."playerId" = NEW."playerId" AND r."preset" = 'cold-block' AND r."outcome" = 'comet' AND r."createdAt" <@ w
+    ) THEN
+        RAISE EXCEPTION 'three_body_step.no_comet' USING ERRCODE = 'P0001';
+    END IF;
     IF NEW."step" = 'FERMI' AND NOT EXISTS (
         SELECT 1 FROM public."FermiAnswer" a WHERE a."playerId" = NEW."playerId" AND a."updatedAt" <@ w
     ) THEN
@@ -148,8 +158,27 @@ ALTER TABLE "ThreeBodyRun" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "FermiAnswer" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "ThreeBodyStep" ENABLE ROW LEVEL SECURITY;
 
-ALTER TABLE "ShareLink" DROP CONSTRAINT "ShareLink_kind_check";
-ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_kind_check" CHECK ("kind" IN ('GAME','RESULT','CHALLENGE','RECAP','PLAN','JOURNEY','ASTRO','ORBIT'));
+-- Add 'ORBIT' to whatever kinds the constraint already allows (never a fixed list: 'SIGNAL' of
+-- 20270107090000_four_signals, or a later kind, must survive whichever is applied first).
+DO $$
+DECLARE
+    v_def text;
+    v_kinds text[];
+BEGIN
+    SELECT pg_get_constraintdef(c.oid) INTO v_def
+      FROM pg_constraint c
+     WHERE c.conname = 'ShareLink_kind_check' AND c.conrelid = 'public."ShareLink"'::regclass;
+    SELECT array_agg(DISTINCT m[1]) INTO v_kinds FROM regexp_matches(COALESCE(v_def, ''), '''([A-Z_]+)''', 'g') AS m;
+    v_kinds := COALESCE(v_kinds, ARRAY['GAME','RESULT','CHALLENGE','RECAP','PLAN','JOURNEY','ASTRO']);
+    IF NOT ('ORBIT' = ANY (v_kinds)) THEN
+        v_kinds := v_kinds || 'ORBIT'::text;
+    END IF;
+    IF v_def IS NOT NULL THEN
+        EXECUTE 'ALTER TABLE public."ShareLink" DROP CONSTRAINT "ShareLink_kind_check"';
+    END IF;
+    EXECUTE format('ALTER TABLE public."ShareLink" ADD CONSTRAINT "ShareLink_kind_check" CHECK ("kind" IN (%s))',
+                   (SELECT string_agg(quote_literal(k), ',' ORDER BY k) FROM unnest(v_kinds) AS k));
+END $$;
 ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_orbit_check" CHECK ("kind" <> 'ORBIT' OR ("score" IS NOT NULL AND "score" > 0 AND "gameSlug" IS NULL));
 
 REVOKE ALL ON FUNCTION app_private.three_body_week() FROM PUBLIC;

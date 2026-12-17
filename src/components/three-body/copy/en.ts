@@ -3,11 +3,11 @@ const en = {
     "tb.week.subtitle":
         "Seven days of curiosity about space, with real science: let three bodies pull on each other, see how long light travels, and answer Chíp’s question.",
     "tb.week.rules":
-        "No fee, no material prize, no luck, no betting. Everyone who does the three missions gets the badge.",
+        "No fee, no material prize, no luck, no betting. Everyone who does the four missions gets the badge.",
     "tb.week.startsIn":
         "Starts in",
     "tb.week.missions":
-        "Three light missions",
+        "Four light missions",
     "tb.week.progress":
         "{n}/{total} done",
     "tb.week.done":
@@ -242,6 +242,44 @@ const en = {
         "Three equal masses chase each other along one figure eight. Cris Moore found it by computer in 1993; Alain Chenciner and Richard Montgomery proved it in 2000. Starting values by Carles Simó.",
     "tb.preset.figure-eight.simple":
         "Chosen units: G = 1, each mass = 1. Change a mass a little and the eight breaks: stable solutions are rare.",
+    "tb.preset.cold-block.name":
+        "Steer the Cold Block",
+    "tb.preset.cold-block.chip":
+        "The Cold Block (fiction) dislikes sunshine. Let Jupiter bend its path towards the Sun!",
+    "tb.preset.cold-block.facts":
+        "The Sun and Jupiter are where they really are today (NASA JPL). Set the aim and speed so the Cold Block passes close to Jupiter: Jupiter’s pull bends its path, the way Voyager was flung by Jupiter. You make it when it passes within 0.35 AU of Jupiter and then comes inside 1 AU of the Sun. Without Jupiter, no setting gets that close.",
+    "tb.preset.cold-block.simple":
+        "The Cold Block is Game9K fiction, treated as massless; “it grows as it rolls” is fiction too. The real part: a comet’s nucleus is a dirty snowball of ice and dust (Whipple, 1950); near the Sun its ice sublimates and the tail always points away from the Sun. Runs 4 years.",
+    "tb.body.jupiter":
+        "Jupiter",
+    "tb.body.coldBlock":
+        "Cold Block (fiction)",
+    "tb.lab.aim":
+        "Aim",
+    "tb.lab.launch":
+        "Speed relative to Jupiter",
+    "tb.lab.closest":
+        "Closest to Jupiter: {j} AU · closest to the Sun: {s} AU",
+    "tb.lab.coldHint":
+        "Tip: for a strong pull, pass very close to Jupiter. Nudge the aim 0.1° at a time and watch the AU numbers.",
+    "tb.lab.fiction":
+        "The Cold Block is a Game9K story (fiction). Comets and the astronomy numbers are real.",
+    "tb.lab.pieceDone":
+        "You added 1 plan piece to Four Signals.",
+    "tb.outcome.comet":
+        "Became a comet and flew away",
+    "tb.outcome.missed":
+        "Did not get near the Sun",
+    "tb.chip.comet":
+        "It became a comet! The tail always points away from the Sun. No shooting, just gravity.",
+    "tb.chip.missed":
+        "Not close enough to Jupiter. Nudge the aim a little and watch the AU numbers!",
+    "tb.mission.COMET.title":
+        "Steer the Cold Block",
+    "tb.mission.COMET.text":
+        "Use Jupiter’s pull to send the Cold Block (fiction) close to the Sun, where it becomes a comet.",
+    "tb.week.chapter":
+        "Chapter 4 of Four Signals",
 };
 
 import type { Copy } from './vi';

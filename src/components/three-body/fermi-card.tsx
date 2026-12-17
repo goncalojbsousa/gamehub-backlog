@@ -19,7 +19,7 @@ interface Group {
     name: string;
 }
 
-export function FermiCard({ groupId, groups, onStep, headingId = 'tb-fermi' }: { groupId?: string; groups?: Group[]; onStep?: () => void; headingId?: string }) {
+export function FermiCard({ groupId, groups, onStep, headingId = 'tb-fermi', id }: { groupId?: string; groups?: Group[]; onStep?: () => void; headingId?: string; id?: string }) {
     const t = useCopy();
     const { ready, call } = useTbFetch();
     const [where, setWhere] = useState<string>(groupId ?? '');
@@ -65,7 +65,7 @@ export function FermiCard({ groupId, groups, onStep, headingId = 'tb-fermi' }: {
     };
 
     return (
-        <section aria-labelledby={headingId} className="rounded-2xl border border-border_detail bg-color_sec p-4">
+        <section id={id} aria-labelledby={headingId} className="scroll-mt-24 rounded-2xl border border-border_detail bg-color_sec p-4">
             <div className="flex items-start gap-3">
                 <ChipAvatar size={44} label={t('j2.chip')} />
                 <div className="min-w-0">

@@ -3,11 +3,11 @@ const fr = {
     "tb.week.subtitle":
         "Sept jours de curiosité pour l’espace, avec de la vraie science : laissez trois corps s’attirer, voyez combien de temps voyage la lumière et répondez à la question de Chíp.",
     "tb.week.rules":
-        "Sans frais, sans prix matériel, sans hasard, sans pari. Tous ceux qui font les trois missions reçoivent le badge.",
+        "Sans frais, sans prix matériel, sans hasard, sans pari. Tous ceux qui font les quatre missions reçoivent le badge.",
     "tb.week.startsIn":
         "Commence dans",
     "tb.week.missions":
-        "Trois missions légères",
+        "Quatre missions légères",
     "tb.week.progress":
         "{n}/{total} faites",
     "tb.week.done":
@@ -242,6 +242,44 @@ const fr = {
         "Trois masses égales se poursuivent sur un même huit. Cris Moore l’a trouvé par ordinateur en 1993 ; Alain Chenciner et Richard Montgomery l’ont démontré en 2000. Valeurs de départ de Carles Simó.",
     "tb.preset.figure-eight.simple":
         "Unités choisies : G = 1, chaque masse = 1. Changez un peu une masse et le huit se brise : les solutions stables sont rares.",
+    "tb.preset.cold-block.name":
+        "Guider le Bloc froid",
+    "tb.preset.cold-block.chip":
+        "Le Bloc froid (fiction) craint le soleil. Laissez Jupiter dévier sa route vers le Soleil !",
+    "tb.preset.cold-block.facts":
+        "Le Soleil et Jupiter sont à leur vraie place aujourd’hui (NASA JPL). Réglez la direction et la vitesse pour que le Bloc froid frôle Jupiter : son attraction courbe la route, comme Jupiter a lancé Voyager. C’est réussi s’il passe à moins de 0,35 UA de Jupiter puis à moins de 1 UA du Soleil. Sans Jupiter, aucun réglage n’y arrive.",
+    "tb.preset.cold-block.simple":
+        "Le Bloc froid est une fiction de Game9K, sans masse ; « il grossit en roulant » est aussi une fiction. Le vrai : le noyau d’une comète est une boule de neige sale de glace et de poussière (Whipple, 1950) ; près du Soleil, la glace se sublime et la queue pointe toujours à l’opposé du Soleil. Dure 4 ans.",
+    "tb.body.jupiter":
+        "Jupiter",
+    "tb.body.coldBlock":
+        "Bloc froid (fiction)",
+    "tb.lab.aim":
+        "Direction",
+    "tb.lab.launch":
+        "Vitesse par rapport à Jupiter",
+    "tb.lab.closest":
+        "Au plus près de Jupiter : {j} UA · du Soleil : {s} UA",
+    "tb.lab.coldHint":
+        "Astuce : pour une forte attraction, frôlez Jupiter. Ajustez la direction de 0,1° à la fois et regardez les UA.",
+    "tb.lab.fiction":
+        "Le Bloc froid est une histoire inventée par Game9K. Les comètes et les chiffres d’astronomie sont réels.",
+    "tb.lab.pieceDone":
+        "Vous avez ajouté 1 morceau du plan à Quatre signaux.",
+    "tb.outcome.comet":
+        "Devenu comète, il s’en va",
+    "tb.outcome.missed":
+        "N’a pas approché le Soleil",
+    "tb.chip.comet":
+        "C’est devenu une comète ! La queue pointe toujours à l’opposé du Soleil. Pas de tir, juste la gravité.",
+    "tb.chip.missed":
+        "Pas assez près de Jupiter. Ajustez un peu la direction et regardez les UA !",
+    "tb.mission.COMET.title":
+        "Guider le Bloc froid",
+    "tb.mission.COMET.text":
+        "Utilisez l’attraction de Jupiter pour envoyer le Bloc froid (fiction) près du Soleil, où il devient comète.",
+    "tb.week.chapter":
+        "Chapitre 4 de Quatre signaux",
 };
 
 import type { Copy } from './vi';

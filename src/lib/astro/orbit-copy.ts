@@ -11,6 +11,7 @@ export const PRESET_VI: Record<PresetId, string> = {
     'sun-earth-moon': 'Mặt Trời – Trái Đất – Mặt Trăng',
     'alpha-centauri': 'Hệ sao gần nhất: Alpha Centauri A, B và Proxima',
     'figure-eight': 'Quỹ đạo hình số 8',
+    'cold-block': 'Lái Khối Lạnh (hư cấu) về phía Mặt Trời',
 };
 
 export const OUTCOME_VI: Record<Outcome, string> = {
@@ -18,6 +19,8 @@ export const OUTCOME_VI: Record<Outcome, string> = {
     escape: 'một vật thể bay ra xa',
     collision: 'hai vật thể chạm nhau',
     stopped: 'quá nhiều vòng sít nhau, dừng sớm',
+    comet: 'nhờ Sao Mộc kéo lệch, nó thành sao chổi rồi bay đi',
+    missed: 'chưa tới gần Mặt Trời, thử lại nhé',
 };
 
 export interface OrbitCard {

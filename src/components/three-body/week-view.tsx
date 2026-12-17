@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Tuần lễ Ba Vật Thể · /events/three-body-week. The week in one page: what the three-body problem
+ * Tuần lễ Ba Vật Thể · /events/tuan-le-ba-vat-the. The week in one page: what the three-body problem
  * is, the real sky that week (the Moon's first quarter, as src/lib/astro works it out), the three
  * light missions with the "Nhà quỹ đạo" badge, "Ánh sáng đi bao lâu" and Chíp's Fermi question.
  * No fee, no prize, nothing left to chance, no stake: everyone who does the three missions gets it.
@@ -58,7 +58,7 @@ export function WeekView({ sky }: { sky: { quarter: Quarter; at: string }[] }) {
             return `${THREE_BODY_WEEK.start} – ${THREE_BODY_WEEK.end}`;
         }
     })();
-    const missionHref: Record<Step, string> = { LAB: '/journey/system/lab', LIGHT: '#tb-light', FERMI: '#tb-fermi' };
+    const missionHref: Record<Step, string> = { LAB: '/journey/system/lab', LIGHT: '#tb-light', FERMI: '#cau-hoi', COMET: '/journey/system/lab#lai-khoi-lanh' };
     const live = phase === 'live';
 
     return (
@@ -93,6 +93,12 @@ export function WeekView({ sky }: { sky: { quarter: Quarter; at: string }[] }) {
                     <p className="mt-3 text-xs text-indigo-200">{t('tb.week.rules')}</p>
                 </div>
             </header>
+            {/* Bốn tín hiệu: this week is its chapter 4. */}
+            <p className="mt-3 text-sm">
+                <Link href="/events/bon-tin-hieu" className="inline-flex min-h-11 items-center font-semibold text-color_accent hover:underline">
+                    📡 {t('tb.week.chapter')} →
+                </Link>
+            </p>
 
             <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
                 <div className="grid min-w-0 gap-4">
@@ -171,7 +177,7 @@ export function WeekView({ sky }: { sky: { quarter: Quarter; at: string }[] }) {
 
                 <div className="grid min-w-0 gap-4">
                     <LightTimeCard onStep={() => mark('LIGHT')} />
-                    <FermiCard groups={groups} onStep={() => mark('FERMI')} />
+                    <FermiCard groups={groups} onStep={() => mark('FERMI')} id="cau-hoi" />
                 </div>
             </div>
         </div>

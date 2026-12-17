@@ -101,8 +101,24 @@ begin
   insert into "ThreeBodyStep"("playerId", "step", "doneAt") values (me, 'LIGHT', now() - interval '9 days') returning "doneAt" into v_at;
   if v_at <> now() then raise exception 'step: client time kept'; end if;
   insert into "ThreeBodyStep"("playerId", "step") values (me, 'LAB'), (me, 'FERMI');
+  -- COMET ("Lái Khối Lạnh") needs a cold-block run the server worked out as 'comet'.
+  begin
+    insert into "ThreeBodyStep"("playerId", "step") values (me, 'COMET');
+    raise exception 'step: COMET without a comet run accepted';
+  exception when raise_exception then
+    if sqlerrm <> 'three_body_step.no_comet' then raise; end if;
+  end;
+  insert into "ThreeBodyRun"("playerId", "preset", "bodies", "outcome", "simTime") values (me, 'cold-block', b, 'missed', 1461);
+  begin
+    insert into "ThreeBodyStep"("playerId", "step") values (me, 'COMET');
+    raise exception 'step: COMET with a missed run accepted';
+  exception when raise_exception then
+    if sqlerrm <> 'three_body_step.no_comet' then raise; end if;
+  end;
+  insert into "ThreeBodyRun"("playerId", "preset", "bodies", "outcome", "simTime") values (me, 'cold-block', b, 'comet', 1461);
+  insert into "ThreeBodyStep"("playerId", "step") values (me, 'COMET');
   select count(*) into n from "ThreeBodyStep" where "playerId" = me;
-  if n <> 3 then raise exception 'step: expected 3 missions, got %', n; end if;
+  if n <> 4 then raise exception 'step: expected 4 missions, got %', n; end if;
   begin
     insert into "ThreeBodyStep"("playerId", "step") values (gen_random_uuid(), 'LIGHT');
     raise exception 'step: unknown player accepted';
@@ -142,6 +158,11 @@ begin
     insert into "ShareLink"("code", "kind", "creatorPlayerId", "channel", "score", "gameSlug") values ('orb12347', 'ORBIT', me, 'copy', run, 'snake');
     raise exception 'share: ORBIT with a game accepted';
   exception when check_violation then null; end;
+
+  -- The kind list keeps every kind already allowed (another migration's 'SIGNAL' too), plus 'ORBIT'.
+  if (select pg_get_constraintdef(c.oid) from pg_constraint c where c.conname = 'ShareLink_kind_check') !~ 'ASTRO' then
+    raise exception 'share: ASTRO lost from the kind list';
+  end if;
 
   -- Nothing is granted to the browser roles.
   if has_table_privilege('anon', '"ThreeBodyRun"', 'select') or has_table_privilege('authenticated', '"FermiAnswer"', 'select')

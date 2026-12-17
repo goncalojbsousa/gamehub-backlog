@@ -3,11 +3,11 @@ const it = {
     "tb.week.subtitle":
         "Sette giorni di curiosità sullo spazio con scienza vera: fai attrarre tre corpi, scopri quanto viaggia la luce e rispondi alla domanda di Chíp.",
     "tb.week.rules":
-        "Nessun costo, nessun premio materiale, niente fortuna, niente scommesse. Tutti quelli che completano le tre missioni ricevono il distintivo.",
+        "Nessun costo, nessun premio materiale, niente fortuna, niente scommesse. Tutti quelli che completano le quattro missioni ricevono il distintivo.",
     "tb.week.startsIn":
         "Inizia tra",
     "tb.week.missions":
-        "Tre missioni leggere",
+        "Quattro missioni leggere",
     "tb.week.progress":
         "{n}/{total} fatte",
     "tb.week.done":
@@ -242,6 +242,44 @@ const it = {
         "Tre masse uguali si inseguono su un unico otto. Cris Moore lo trovò al computer nel 1993; Alain Chenciner e Richard Montgomery lo dimostrarono nel 2000. Valori iniziali di Carles Simó.",
     "tb.preset.figure-eight.simple":
         "Unità scelte: G = 1, ogni massa = 1. Cambia un po’ una massa e l’otto si rompe: le soluzioni stabili sono rare.",
+    "tb.preset.cold-block.name":
+        "Guida il Blocco Freddo",
+    "tb.preset.cold-block.chip":
+        "Il Blocco Freddo (finzione) teme il Sole. Lascia che Giove devii la sua rotta verso il Sole!",
+    "tb.preset.cold-block.facts":
+        "Il Sole e Giove sono dove sono davvero oggi (NASA JPL). Regola direzione e velocità perché il Blocco Freddo passi vicino a Giove: la sua attrazione piega la rotta, come Giove lanciò la Voyager. Ci riesci se passa entro 0,35 UA da Giove e poi entro 1 UA dal Sole. Senza Giove, nessuna regolazione arriva così vicino.",
+    "tb.preset.cold-block.simple":
+        "Il Blocco Freddo è finzione di Game9K, senza massa; “cresce rotolando” è anch’esso finzione. Il vero: il nucleo di una cometa è una palla di neve sporca di ghiaccio e polvere (Whipple, 1950); vicino al Sole il ghiaccio sublima e la coda punta sempre lontano dal Sole. Dura 4 anni.",
+    "tb.body.jupiter":
+        "Giove",
+    "tb.body.coldBlock":
+        "Blocco Freddo (finzione)",
+    "tb.lab.aim":
+        "Direzione",
+    "tb.lab.launch":
+        "Velocità rispetto a Giove",
+    "tb.lab.closest":
+        "Più vicino a Giove: {j} UA · al Sole: {s} UA",
+    "tb.lab.coldHint":
+        "Consiglio: per una spinta forte passa vicinissimo a Giove. Sposta la direzione di 0,1° alla volta e guarda le UA.",
+    "tb.lab.fiction":
+        "Il Blocco Freddo è una storia inventata da Game9K. Le comete e i dati astronomici sono veri.",
+    "tb.lab.pieceDone":
+        "Hai aggiunto 1 pezzo del piano a Quattro segnali.",
+    "tb.outcome.comet":
+        "È diventato una cometa ed è volato via",
+    "tb.outcome.missed":
+        "Non si è avvicinato al Sole",
+    "tb.chip.comet":
+        "È diventato una cometa! La coda punta sempre lontano dal Sole. Niente spari, solo gravità.",
+    "tb.chip.missed":
+        "Non abbastanza vicino a Giove. Sposta un po’ la direzione e guarda le UA!",
+    "tb.mission.COMET.title":
+        "Guida il Blocco Freddo",
+    "tb.mission.COMET.text":
+        "Usa l’attrazione di Giove per portare il Blocco Freddo (finzione) vicino al Sole, dove diventa una cometa.",
+    "tb.week.chapter":
+        "Capitolo 4 di Quattro segnali",
 };
 
 import type { Copy } from './vi';

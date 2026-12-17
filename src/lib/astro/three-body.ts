@@ -23,11 +23,11 @@
 
 import { AU_KM, moonFromEarth, planetPosition, type Vec3 } from '@/src/lib/journey/ephemeris';
 
-export type PresetId = 'sun-earth-moon' | 'alpha-centauri' | 'figure-eight';
-export const PRESET_IDS: readonly PresetId[] = ['sun-earth-moon', 'alpha-centauri', 'figure-eight'];
+export type PresetId = 'sun-earth-moon' | 'alpha-centauri' | 'figure-eight' | 'cold-block';
+export const PRESET_IDS: readonly PresetId[] = ['sun-earth-moon', 'alpha-centauri', 'figure-eight', 'cold-block'];
 
-export type Outcome = 'stable' | 'escape' | 'collision' | 'stopped';
-export const OUTCOMES: readonly Outcome[] = ['stable', 'escape', 'collision', 'stopped'];
+export type Outcome = 'stable' | 'escape' | 'collision' | 'stopped' | 'comet' | 'missed';
+export const OUTCOMES: readonly Outcome[] = ['stable', 'escape', 'collision', 'stopped', 'comet', 'missed'];
 
 export interface BodyInit {
     /** Mass in the preset's mass unit. */
@@ -56,6 +56,11 @@ export interface Preset {
     massRange: [number, number];
     /** The close-up view: around this body, this many length units to the edge. */
     zoom: { around: number; radius: number } | null;
+    /**
+     * A goal instead of "does it hold" (the Khối Lạnh challenge): body `mover` must pass within
+     * `flyby` of body `helper`, then come within `reach` of body `target`. Masses are fixed.
+     */
+    goal?: { target: number; helper: number; mover: number; flyby: number; reach: number };
 }
 
 /** Gaussian gravitational constant k² (AU³ / (M☉ · day²)), IAU 1976. */
@@ -148,6 +153,47 @@ export function figureEight(): BodyInit[] {
     ];
 }
 
+// ── Lái Khối Lạnh về phía Mặt Trời (Bốn tín hiệu, chương 4) ─────────────────
+//
+// Khối Lạnh is FICTION (Game9K's story): a giant dirty snowball, massless here. The Sun and Jupiter
+// are real: Jupiter where it is at the date (NASA JPL elements), 1/1047.35 of the Sun's mass (IAU).
+// It starts 0.5 AU from Jupiter and flies towards it; the player sets the aim and the speed relative
+// to Jupiter. Only a close pass bends the path enough (a gravity assist, as Voyager had from
+// Jupiter): without Jupiter it would never come closer to the Sun than about 4.9 AU in any setting
+// the sliders allow (tests/player/three-body-week.test.ts). Real science underneath: a comet's
+// nucleus is a "dirty snowball" of ice and dust (Whipple 1950); near the Sun the ice sublimates and
+// the tail always points away from the Sun.
+
+export const JUPITER_MASS = 1 / 1047.348644;
+const KM_S = 86_400 / AU_KM; // 1 km/s in AU/day
+export const COLD_BLOCK = {
+    /** Start: this far from Jupiter, in this direction (degrees from Jupiter's Sun-to-Jupiter line, anticlockwise). */
+    startAu: 0.5,
+    startDeg: 210,
+    /** Sliders: aim (degrees off "straight at Jupiter") and speed relative to Jupiter (km/s). */
+    aim: { min: -10, max: 10, step: 0.1, start: -4 },
+    speed: { min: 4, max: 10, step: 0.1, start: 8 },
+    /** Goal: pass within Jupiter's Hill radius (~0.35 AU), then come inside 1 AU of the Sun. */
+    flybyAu: 0.35,
+    reachAu: 1,
+} as const;
+
+export function coldBlockBodies(at: Date, aimDeg: number = COLD_BLOCK.aim.start, speedKmS: number = COLD_BLOCK.speed.start): BodyInit[] {
+    const t = at.getTime();
+    const h = 0.5 * DAY_MS;
+    const jp = planetPosition('jupiter', at);
+    const jv = sub(planetPosition('jupiter', new Date(t + h)), planetPosition('jupiter', new Date(t - h)));
+    const th = Math.atan2(jp.y, jp.x) + (COLD_BLOCK.startDeg * Math.PI) / 180;
+    const p = { x: jp.x + COLD_BLOCK.startAu * Math.cos(th), y: jp.y + COLD_BLOCK.startAu * Math.sin(th), z: jp.z };
+    const back = th + Math.PI + (aimDeg * Math.PI) / 180;
+    const u = speedKmS * KM_S;
+    return [
+        { m: 1, p: { x: 0, y: 0, z: 0 }, v: { x: 0, y: 0, z: 0 } },
+        { m: JUPITER_MASS, p: jp, v: jv },
+        { m: 0, p, v: { x: jv.x + u * Math.cos(back), y: jv.y + u * Math.sin(back), z: jv.z } },
+    ];
+}
+
 export const PRESETS: Record<PresetId, Preset> = {
     'sun-earth-moon': {
         id: 'sun-earth-moon',
@@ -198,12 +244,30 @@ export const PRESETS: Record<PresetId, Preset> = {
         massRange: [-0.3, 0.3],
         zoom: null,
     },
+    'cold-block': {
+        id: 'cold-block',
+        G: G_AU_DAY,
+        units: { length: 'au', time: 'day' },
+        looks: [
+            { key: 'sun', color: '#fbbf24', radius: R_AU.sun, px: 9 },
+            { key: 'jupiter', color: '#fdba74', radius: 69_911 / AU_KM, px: 6 },
+            { key: 'coldBlock', color: '#e0f2fe', radius: 1e-9, px: 6 },
+        ],
+        duration: 4 * 365.25,
+        dtMax: 20,
+        escapeR: 60,
+        maxR: 7,
+        massRange: [0, 0],
+        zoom: { around: 1, radius: 1 },
+        goal: { target: 0, helper: 1, mover: 2, flyby: COLD_BLOCK.flybyAu, reach: COLD_BLOCK.reachAu },
+    },
 };
 
 /** The starting bodies of a preset (Sun–Earth–Moon at `at`). */
 export function presetBodies(id: PresetId, at: Date = new Date()): BodyInit[] {
     if (id === 'sun-earth-moon') return sunEarthMoon(at);
     if (id === 'alpha-centauri') return alphaCentauri();
+    if (id === 'cold-block') return coldBlockBodies(at);
     return figureEight();
 }
 
@@ -218,11 +282,15 @@ export interface Sim {
     a: Float64Array;
     t: number;
     steps: number;
+    /** Goal presets: closest the mover came to the helper and to the target so far, and when the goal was met. */
+    minHelper: number;
+    minTarget: number;
+    goalAt: number | null;
 }
 
 export function makeSim(G: number, bodies: readonly BodyInit[]): Sim {
     const n = bodies.length;
-    const s: Sim = { G, m: new Float64Array(n), x: new Float64Array(3 * n), v: new Float64Array(3 * n), a: new Float64Array(3 * n), t: 0, steps: 0 };
+    const s: Sim = { G, m: new Float64Array(n), x: new Float64Array(3 * n), v: new Float64Array(3 * n), a: new Float64Array(3 * n), t: 0, steps: 0, minHelper: Infinity, minTarget: Infinity, goalAt: null };
     bodies.forEach((b, i) => {
         s.m[i] = b.m;
         s.x[3 * i] = b.p.x;
@@ -372,6 +440,17 @@ export interface Advance {
  * and escapes after each step. `budget` caps the steps of this call (a frame on a phone).
  * Returns the outcome once the run is over, else null.
  */
+const dist = (s: Sim, i: number, j: number) => Math.hypot(s.x[3 * j] - s.x[3 * i], s.x[3 * j + 1] - s.x[3 * i + 1], s.x[3 * j + 2] - s.x[3 * i + 2]);
+
+/** Goal presets: the closest passes so far, and the moment the goal is met (flyby first, then the target). */
+export function track(s: Sim, goal: NonNullable<Preset['goal']>): void {
+    const h = dist(s, goal.mover, goal.helper);
+    const t = dist(s, goal.mover, goal.target);
+    if (h < s.minHelper) s.minHelper = h;
+    if (t < s.minTarget) s.minTarget = t;
+    if (s.goalAt === null && s.minHelper < goal.flyby && t < goal.reach) s.goalAt = s.t;
+}
+
 export function advance(s: Sim, preset: Preset, until: number, budget = Infinity): Advance {
     const radii = preset.looks.map((l) => l.radius);
     const end = Math.min(until, preset.duration);
@@ -382,16 +461,19 @@ export function advance(s: Sim, preset: Preset, until: number, budget = Infinity
         const dt = Math.min(stepSize(s, preset.dtMax), end - s.t);
         verletStep(s, dt);
         used += 1;
+        if (preset.goal) track(s, preset.goal);
         const hit = collided(s, radii);
         if (hit) return { outcome: 'collision', who: hit };
         // Escape checks are cheap but not needed every step.
         if (s.steps % 16 === 0) {
             const gone = escaped(s, preset.escapeR);
-            if (gone !== null) return { outcome: 'escape', who: [gone] };
+            // Thrown out of the Solar System after the goal: the comet simply flies away (a good end).
+            if (gone !== null) return s.goalAt !== null ? { outcome: 'comet', who: [gone] } : { outcome: 'escape', who: [gone] };
         }
     }
     if (s.t >= preset.duration - 1e-9) {
         const gone = escaped(s, preset.escapeR);
+        if (preset.goal) return s.goalAt !== null ? { outcome: 'comet', who: [preset.goal.mover] } : gone !== null ? { outcome: 'escape', who: [gone] } : { outcome: 'missed', who: [] };
         return gone !== null ? { outcome: 'escape', who: [gone] } : { outcome: 'stable', who: [] };
     }
     return { outcome: null, who: [] };
@@ -436,6 +518,7 @@ const finite = (n: unknown): n is number => typeof n === 'number' && Number.isFi
 export function checkBodies(id: PresetId, raw: unknown): BodyInit[] | null {
     if (!Array.isArray(raw) || raw.length !== 3) return null;
     const preset = PRESETS[id];
+    if (id === 'cold-block') return checkColdBlock(raw);
     const base = presetBodies(id, new Date(Date.UTC(2027, 0, 14)));
     const vmax = Math.max(...base.map((b) => Math.hypot(b.v.x, b.v.y, b.v.z))) * 3;
     const out: BodyInit[] = [];
@@ -459,8 +542,38 @@ export function checkBodies(id: PresetId, raw: unknown): BodyInit[] | null {
     return out;
 }
 
+/**
+ * The bodies a run starts from: moved to the centre-of-mass frame (a dragged body or a changed mass
+ * then never sends the whole system drifting off the picture), except Khối Lạnh, which keeps the
+ * Sun at rest at the centre like the Solar System pages. The page and the server both call this.
+ */
+export function startBodies(id: PresetId, bodies: readonly BodyInit[]): BodyInit[] {
+    return id === 'cold-block' ? bodies.map((b) => ({ m: b.m, p: { ...b.p }, v: { ...b.v } })) : toBarycentric(bodies);
+}
+
 /** Rounded copy for storing and sharing (9 significant digits is far below anything a drag sets). */
 export function roundBodies(bodies: readonly BodyInit[]): BodyInit[] {
     const r = (n: number) => Number(n.toPrecision(9));
     return bodies.map((b) => ({ m: r(b.m), p: { x: r(b.p.x), y: r(b.p.y), z: r(b.p.z) }, v: { x: r(b.v.x), y: r(b.v.y), z: r(b.v.z) } }));
+}
+
+/**
+ * Khối Lạnh: fixed masses, the Sun at rest at the centre, Jupiter where Jupiter can be (4.9–5.5 AU,
+ * its own speed), Khối Lạnh within 0.6 AU of Jupiter and at most 12 km/s from Jupiter's speed.
+ * (The API builds these bodies itself from the date, the aim and the speed; this checks stored rows.)
+ */
+function checkColdBlock(raw: unknown): BodyInit[] | null {
+    if (!Array.isArray(raw) || raw.length !== 3) return null;
+    const b = raw as BodyInit[];
+    const ok = b.every((x) => x && finite(x.m) && x.p && x.v && [x.p.x, x.p.y, x.p.z, x.v.x, x.v.y, x.v.z].every(finite));
+    if (!ok) return null;
+    if (b[0].m !== 1 || Math.abs(b[1].m - JUPITER_MASS) > 1e-12 || b[2].m !== 0) return null;
+    if (Math.hypot(b[0].p.x, b[0].p.y, b[0].p.z) > 1e-9 || Math.hypot(b[0].v.x, b[0].v.y, b[0].v.z) > 1e-12) return null;
+    const rj = Math.hypot(b[1].p.x, b[1].p.y, b[1].p.z);
+    const vj = Math.hypot(b[1].v.x, b[1].v.y, b[1].v.z) / KM_S;
+    if (rj < 4.9 || rj > 5.5 || vj < 12 || vj > 14) return null;
+    const d = Math.hypot(b[2].p.x - b[1].p.x, b[2].p.y - b[1].p.y, b[2].p.z - b[1].p.z);
+    const u = Math.hypot(b[2].v.x - b[1].v.x, b[2].v.y - b[1].v.y, b[2].v.z - b[1].v.z) / KM_S;
+    if (d > 0.6 || d < 0.1 || u > 12) return null;
+    return b.map((x) => ({ m: x.m, p: { ...x.p }, v: { ...x.v } }));
 }

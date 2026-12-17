@@ -1,9 +1,10 @@
 /**
  * Tuần lễ Ba Vật Thể, 11–17/01/2027 giờ Việt Nam (docs/nghiep-vu/27-tuan-le-ba-vat-the.md).
  *
+ * Chapter 4 ("Bùng nổ công nghệ") of the campaign "Bốn tín hiệu" (docs/nghiep-vu/28).
  * A science week of Game9K's own: the three-body problem (Newton, Poincaré), how long light takes
- * to reach the Earth, and the Fermi question. Three light missions, one badge ("Nhà quỹ đạo") for
- * everyone who does all three. No fee, no prize, nothing left to chance, no stake. Pure, client-safe.
+ * to reach the Earth, the Fermi question, and steering the (fictional) Khối Lạnh with Jupiter's pull.
+ * Four light missions, one badge ("Nhà quỹ đạo") for everyone who does all four. No fee, no prize, nothing left to chance, no stake. Pure, client-safe.
  *
  * The database checks the same window with its own clock (app_private.three_body_week()).
  */
@@ -11,7 +12,8 @@
 import { quartersBetween, type Quarter } from '@/src/lib/astro/moon-phase';
 
 export const THREE_BODY_WEEK = {
-    slug: 'three-body-week-2027',
+    /** /events/tuan-le-ba-vat-the; chapter 4 of "Bốn tín hiệu" (/events/bon-tin-hieu). */
+    slug: 'tuan-le-ba-vat-the',
     start: '2027-01-11',
     end: '2027-01-17',
     /** /events shows it this many days ahead. */
@@ -19,9 +21,10 @@ export const THREE_BODY_WEEK = {
     emoji: '🪐',
 } as const;
 
-export const STEPS = ['LAB', 'LIGHT', 'FERMI'] as const;
+/** LAB, LIGHT, FERMI, and COMET: "Lái Khối Lạnh" made it (the campaign's "1 mảnh kế hoạch"). */
+export const STEPS = ['LAB', 'LIGHT', 'FERMI', 'COMET'] as const;
 export type Step = (typeof STEPS)[number];
-/** Missions needed for the badge: all three. */
+/** Missions needed for the badge: all four. */
 export const BADGE_STEPS = STEPS.length;
 
 export type WeekPhase = 'upcoming' | 'live' | 'ended';

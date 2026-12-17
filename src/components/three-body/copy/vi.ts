@@ -3,11 +3,11 @@ const vi = {
     "tb.week.subtitle":
         "Bảy ngày tò mò về vũ trụ bằng khoa học thật: cho ba vật thể kéo nhau, xem ánh sáng đi bao lâu, và trả lời câu hỏi của Chíp.",
     "tb.week.rules":
-        "Không phí, không giải thưởng vật chất, không may rủi, không cá cược. Ai làm đủ ba nhiệm vụ đều có huy hiệu.",
+        "Không phí, không giải thưởng vật chất, không may rủi, không cá cược. Ai làm đủ bốn nhiệm vụ đều có huy hiệu.",
     "tb.week.startsIn":
         "Bắt đầu sau",
     "tb.week.missions":
-        "Ba nhiệm vụ nhẹ",
+        "Bốn nhiệm vụ nhẹ",
     "tb.week.progress":
         "{n}/{total} xong",
     "tb.week.done":
@@ -242,6 +242,44 @@ const vi = {
         "Ba vật nặng bằng nhau đuổi nhau trên một hình số 8. Cris Moore tìm ra bằng máy tính năm 1993; Alain Chenciner và Richard Montgomery chứng minh năm 2000. Số liệu ban đầu của Carles Simó.",
     "tb.preset.figure-eight.simple":
         "Đơn vị tự chọn: G = 1, mỗi khối lượng = 1. Đổi khối lượng một chút là hình số 8 vỡ: lời giải ổn định rất hiếm.",
+    "tb.preset.cold-block.name":
+        "Lái Khối Lạnh",
+    "tb.preset.cold-block.chip":
+        "Khối Lạnh (hư cấu) sợ nắng. Nhờ Sao Mộc kéo lệch để nó bay về phía Mặt Trời!",
+    "tb.preset.cold-block.facts":
+        "Mặt Trời và Sao Mộc ở vị trí thật hôm nay (NASA JPL). Chỉnh hướng và tốc độ để Khối Lạnh bay sát Sao Mộc: lực hút của Sao Mộc bẻ đường bay, như cách tàu Voyager được Sao Mộc đẩy đi. Đạt khi nó đi qua trong 0,35 AU quanh Sao Mộc rồi vào trong 1 AU quanh Mặt Trời. Không có Sao Mộc thì không cách nào tới gần như vậy.",
+    "tb.preset.cold-block.simple":
+        "Khối Lạnh là hư cấu của Game9K, coi như không có khối lượng; chuyện nó \"càng lăn càng to\" cũng là hư cấu. Phần thật: nhân sao chổi là quả cầu tuyết bẩn bằng băng và bụi (Whipple, 1950); gần Mặt Trời băng thăng hoa và đuôi luôn chĩa ra xa Mặt Trời. Chạy 4 năm.",
+    "tb.body.jupiter":
+        "Sao Mộc",
+    "tb.body.coldBlock":
+        "Khối Lạnh (hư cấu)",
+    "tb.lab.aim":
+        "Hướng bay",
+    "tb.lab.launch":
+        "Tốc độ so với Sao Mộc",
+    "tb.lab.closest":
+        "Gần Sao Mộc nhất: {j} AU · gần Mặt Trời nhất: {s} AU",
+    "tb.lab.coldHint":
+        "Mẹo: muốn Sao Mộc kéo lệch mạnh thì phải bay thật sát nó. Nhích hướng từng 0,1° rồi xem số AU.",
+    "tb.lab.fiction":
+        "Khối Lạnh là câu chuyện hư cấu của Game9K. Sao chổi và số liệu thiên văn là thật.",
+    "tb.lab.pieceDone":
+        "Đã góp 1 mảnh kế hoạch cho Bốn tín hiệu.",
+    "tb.outcome.comet":
+        "Thành sao chổi rồi bay đi",
+    "tb.outcome.missed":
+        "Chưa tới gần Mặt Trời",
+    "tb.chip.comet":
+        "Nó thành sao chổi rồi! Đuôi luôn chĩa ra xa Mặt Trời. Không cần bắn, chỉ cần trọng lực.",
+    "tb.chip.missed":
+        "Chưa đủ sát Sao Mộc. Nhích hướng bay từng chút rồi xem số AU nhé!",
+    "tb.mission.COMET.title":
+        "Lái Khối Lạnh",
+    "tb.mission.COMET.text":
+        "Nhờ Sao Mộc kéo lệch để Khối Lạnh (hư cấu) bay vào gần Mặt Trời và thành sao chổi.",
+    "tb.week.chapter":
+        "Chương 4 của Bốn tín hiệu",
 };
 
 export type CopyKey = keyof typeof vi;

@@ -3,11 +3,11 @@ const es = {
     "tb.week.subtitle":
         "Siete días de curiosidad por el espacio con ciencia real: deja que tres cuerpos se atraigan, mira cuánto tarda la luz y responde a la pregunta de Chíp.",
     "tb.week.rules":
-        "Sin cuota, sin premios materiales, sin azar, sin apuestas. Todos los que hagan las tres misiones reciben la insignia.",
+        "Sin cuota, sin premios materiales, sin azar, sin apuestas. Todos los que hagan las cuatro misiones reciben la insignia.",
     "tb.week.startsIn":
         "Empieza en",
     "tb.week.missions":
-        "Tres misiones ligeras",
+        "Cuatro misiones ligeras",
     "tb.week.progress":
         "{n}/{total} hechas",
     "tb.week.done":
@@ -242,6 +242,44 @@ const es = {
         "Tres masas iguales se persiguen sobre una figura de ocho. Cris Moore la halló por ordenador en 1993; Alain Chenciner y Richard Montgomery la demostraron en 2000. Valores iniciales de Carles Simó.",
     "tb.preset.figure-eight.simple":
         "Unidades elegidas: G = 1, cada masa = 1. Cambia un poco una masa y el ocho se rompe: las soluciones estables son raras.",
+    "tb.preset.cold-block.name":
+        "Guía el Bloque Frío",
+    "tb.preset.cold-block.chip":
+        "El Bloque Frío (ficción) teme al Sol. ¡Deja que Júpiter desvíe su camino hacia el Sol!",
+    "tb.preset.cold-block.facts":
+        "El Sol y Júpiter están donde están hoy de verdad (NASA JPL). Ajusta la dirección y la velocidad para que el Bloque Frío pase cerca de Júpiter: su atracción dobla la ruta, como Júpiter impulsó a la Voyager. Lo logras si pasa a menos de 0,35 UA de Júpiter y luego entra a menos de 1 UA del Sol. Sin Júpiter, ningún ajuste llega tan cerca.",
+    "tb.preset.cold-block.simple":
+        "El Bloque Frío es ficción de Game9K, sin masa; “crece al rodar” también es ficción. Lo real: el núcleo de un cometa es una bola de nieve sucia de hielo y polvo (Whipple, 1950); cerca del Sol el hielo se sublima y la cola siempre apunta lejos del Sol. Dura 4 años.",
+    "tb.body.jupiter":
+        "Júpiter",
+    "tb.body.coldBlock":
+        "Bloque Frío (ficción)",
+    "tb.lab.aim":
+        "Dirección",
+    "tb.lab.launch":
+        "Velocidad respecto a Júpiter",
+    "tb.lab.closest":
+        "Lo más cerca de Júpiter: {j} UA · del Sol: {s} UA",
+    "tb.lab.coldHint":
+        "Consejo: para un tirón fuerte, pasa muy cerca de Júpiter. Ajusta la dirección de 0,1° en 0,1° y mira las UA.",
+    "tb.lab.fiction":
+        "El Bloque Frío es un cuento de Game9K (ficción). Los cometas y los datos astronómicos son reales.",
+    "tb.lab.pieceDone":
+        "Aportaste 1 pieza del plan a Cuatro Señales.",
+    "tb.outcome.comet":
+        "Se volvió cometa y se alejó",
+    "tb.outcome.missed":
+        "No llegó cerca del Sol",
+    "tb.chip.comet":
+        "¡Se volvió cometa! La cola siempre apunta lejos del Sol. Sin disparos, solo gravedad.",
+    "tb.chip.missed":
+        "No pasó lo bastante cerca de Júpiter. ¡Ajusta un poco la dirección y mira las UA!",
+    "tb.mission.COMET.title":
+        "Guía el Bloque Frío",
+    "tb.mission.COMET.text":
+        "Usa la atracción de Júpiter para llevar el Bloque Frío (ficción) cerca del Sol, donde se vuelve cometa.",
+    "tb.week.chapter":
+        "Capítulo 4 de Cuatro Señales",
 };
 
 import type { Copy } from './vi';

@@ -11,7 +11,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
-import { checkBodies, PRESETS, roundBodies, runAll, type BodyInit, type Outcome, type PresetId } from './three-body';
+import { checkBodies, coldBlockBodies, COLD_BLOCK, PRESETS, roundBodies, runAll, startBodies, type BodyInit, type Outcome, type PresetId } from './three-body';
 import { cleanAnswer } from './fermi';
 import { inWeek, STEPS, type Step } from '@/src/lib/events/three-body-week';
 
@@ -49,12 +49,31 @@ export interface RunSaved {
     t: number;
     /** The LAB mission counted now (the week is on). */
     step: boolean;
+    /** Khối Lạnh steered to the Sun: the COMET mission and "1 mảnh kế hoạch" of the campaign. */
+    piece: boolean;
 }
 
-export async function saveRun(playerId: string, preset: PresetId, raw: unknown, now: Date = new Date()): Promise<RunSaved> {
-    const checked = checkBodies(preset, raw);
+/** Khối Lạnh: the page sends the date its start was built for, the aim and the speed; the server builds the bodies. */
+export interface ColdAim {
+    at: string;
+    angle: number;
+    speed: number;
+}
+
+export function coldStart(aim: ColdAim, now: Date): BodyInit[] | null {
+    const at = Date.parse(aim.at);
+    const { aim: A, speed: S } = COLD_BLOCK;
+    // The page's start is today's Jupiter: allow a page left open for a while, not a made-up date.
+    if (!Number.isFinite(at) || Math.abs(at - now.getTime()) > 3 * 86_400_000) return null;
+    if (!(aim.angle >= A.min && aim.angle <= A.max && aim.speed >= S.min && aim.speed <= S.max)) return null;
+    return coldBlockBodies(new Date(at), aim.angle, aim.speed);
+}
+
+export async function saveRun(playerId: string, preset: PresetId, raw: unknown, now: Date = new Date(), aim?: ColdAim): Promise<RunSaved> {
+    const checked = preset === 'cold-block' ? (aim ? coldStart(aim, now) : null) : checkBodies(preset, raw);
     if (!checked) throw new ThreeBodyError('tb.invalid', 400);
-    const bodies = roundBodies(checked);
+    // Khối Lạnh is not rounded: its pass by Jupiter is sensitive, and the page ran these exact numbers.
+    const bodies = preset === 'cold-block' ? checked : roundBodies(startBodies(preset, checked));
     const result = runAll(PRESETS[preset], bodies, 60);
     let id: bigint;
     try {
@@ -68,7 +87,9 @@ export async function saveRun(playerId: string, preset: PresetId, raw: unknown, 
         throw error;
     }
     const step = await markStep(playerId, 'LAB', now);
-    return { id: Number(id), outcome: result.outcome, t: result.t, step };
+    const piece = result.outcome === 'comet';
+    if (piece) await markStep(playerId, 'COMET', now);
+    return { id: Number(id), outcome: result.outcome, t: result.t, step, piece };
 }
 
 export async function markLight(playerId: string, now: Date = new Date()): Promise<{ step: boolean }> {
@@ -128,6 +149,46 @@ export async function saveFermi(playerId: string, groupId: string | null, text: 
 export async function weekSteps(playerId: string): Promise<Step[]> {
     const rows = await prisma.threeBodyStep.findMany({ where: { playerId }, select: { step: true } });
     return STEPS.filter((s) => rows.some((r) => r.step === s));
+}
+
+// ── For the campaign "Bốn tín hiệu" (docs/nghiep-vu/27 mục 6) ─────────────────
+
+/** The mission key of "Lái Khối Lạnh" (a "ThreeBodyStep" row; also any run with outcome 'comet'). */
+export const COLD_BLOCK_STEP = 'COMET' as const;
+
+/**
+ * True once the player steered Khối Lạnh to the Sun (a run of preset 'cold-block' whose outcome the
+ * server worked out as 'comet'), at or after `since` when given. The campaign counts it as
+ * "1 mảnh kế hoạch".
+ */
+export async function coldBlockSteered(playerId: string, since?: Date): Promise<boolean> {
+    const row = await prisma.threeBodyRun
+        .findFirst({ where: { playerId, preset: 'cold-block', outcome: 'comet', ...(since ? { createdAt: { gte: since } } : {}) }, select: { id: true } })
+        .catch(() => null);
+    return Boolean(row);
+}
+
+/** Players among `playerIds` who steered Khối Lạnh (for a group's count). */
+export async function coldBlockPilots(playerIds: readonly string[], since?: Date): Promise<Set<string>> {
+    if (!playerIds.length) return new Set();
+    const rows = await prisma.threeBodyRun
+        .findMany({ where: { playerId: { in: [...playerIds] }, preset: 'cold-block', outcome: 'comet', ...(since ? { createdAt: { gte: since } } : {}) }, select: { playerId: true }, distinct: ['playerId'] })
+        .catch(() => []);
+    return new Set(rows.map((r) => r.playerId));
+}
+
+/** "Nhà quỹ đạo": all four missions of the week. */
+export async function hasOrbitKeeper(playerId: string): Promise<boolean> {
+    return (await stepCount(playerId)) >= STEPS.length;
+}
+
+/** Players among `playerIds` who have "Nhà quỹ đạo". */
+export async function orbitKeepers(playerIds: readonly string[]): Promise<Set<string>> {
+    if (!playerIds.length) return new Set();
+    const rows = await prisma.threeBodyStep
+        .groupBy({ by: ['playerId'], where: { playerId: { in: [...playerIds] } }, _count: { step: true } })
+        .catch(() => []);
+    return new Set(rows.filter((r) => r._count.step >= STEPS.length).map((r) => r.playerId));
 }
 
 /** Badge input: missions done (0 before the migration is applied). */
