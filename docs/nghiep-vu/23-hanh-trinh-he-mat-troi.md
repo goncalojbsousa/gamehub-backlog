@@ -10,6 +10,19 @@
 
 Lời chủ dự án: các hành tinh không phải vật trang trí mà là nơi học, bằng hình 3D chứ không bằng sách vở. Câu chuyện của Chíp phải gắn với nội dung này, không mơ hồ.
 
+### Tinh thần: "Một thế giới trong tim hay trong đầu"
+
+Chủ dự án chọn câu này (17/12/2026), thay cho mọi cách gọi kiểu "một thế giới trong lọ":
+
+- **Trong tim là chơi game.** Qua đôi mắt người chơi, game mở ra một vùng trời mới. Trí tưởng tượng cần chất xúc tác, và game cùng các hoạt động trong game là chất xúc tác đó: kích thích tưởng tượng và khám phá.
+- **Trong đầu là học.** Những gì nhìn thấy trong game gặp trí óc, và người chơi hiểu thêm về thế giới thật.
+- **Hai bên luôn song hành, bổ trợ cho nhau.** Con người không bỏ bên nào. Tưởng tượng kết hợp với trí óc tạo ra một con người có nhiều góc nhìn hơn.
+
+Trong sản phẩm:
+
+- Câu này đứng ở đầu trang hành tinh của nhóm và trên thẻ chia sẻ khi xong chặng.
+- Trong mỗi chặng, phần **tim** là chơi game cùng nhau để góp XP và mở khoá. Phần **đầu** là xem hiện tượng 3D chạy và nghe Chíp giải thích.
+
 ## 2. Luật cốt lõi
 
 1. **Một con đường cho mọi nhóm, không ngẫu nhiên, không rẽ nhánh:**
