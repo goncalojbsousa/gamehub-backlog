@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
@@ -132,6 +133,12 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             setTheater(true);
         }
     };
+    /**
+     * While the stage covers the screen (real fullscreen or theater), the page
+     * around it is hidden: a dialog left there is invisible and the round looks
+     * stuck. Dialogs then open inside the stage.
+     */
+    const overStage = (node: ReactNode) => ((theater || nativeFull) && stageRef.current ? createPortal(node, stageRef.current) : node);
     // Leaving fullscreen by Esc or the system back gesture also frees rotation.
     useEffect(() => {
         const onChange = () => {
@@ -702,7 +709,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                 a direct /play/… visit renders nothing. */}
             <PlanStageBar />
 
-            {session.result ? (
+            {session.result ? overStage(
                 <ResultCard
                     gameTitle={game.title}
                     result={session.result}
@@ -727,7 +734,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                 />
             ) : null}
 
-            {shareTarget ? <ShareSheet target={shareTarget} surface="A4" onClose={() => setShareTarget(null)} /> : null}
+            {shareTarget ? overStage(<ShareSheet target={shareTarget} surface="A4" onClose={() => setShareTarget(null)} />) : null}
         </main>
     );
 }

@@ -428,6 +428,7 @@
         var a = G.players[0].health <= 0, b = G.players[1].health <= 0;
         if (a || b) {
             G.status = 'over'; G.overT = 0; G.result = a && b ? 'draw' : a ? 1 : 0;
+            finishSoon();
             if (mode < 3 && G.result !== 0) SFX.lose(); else SFX.win();
             if (G.result !== 'draw' && (mode === 3 || G.result === 0)) FX.confetti();
             syncControls();
@@ -498,8 +499,14 @@
         if (document.hidden) return;
         var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
         last = now;
-        if (G) update(dt);
-        render(dt);
+        // Một lỗi trong một khung hình không được làm đứng cả trận: vòng lặp luôn chạy tiếp,
+        // lỗi vẫn được báo (g9k.js bắt lỗi qua window 'error').
+        try {
+            if (G) update(dt);
+            render(dt);
+        } catch (e) {
+            setTimeout(function () { throw e; });
+        }
         raf = requestAnimationFrame(frame);
     }
     function wake() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
@@ -523,14 +530,28 @@
         G.texts = G.texts.filter(function (t) { t.life -= dt; t.y += t.vy * dt; return t.life > 0; });
         G.shake = Math.max(0, G.shake - dt * 2.8);
         G.players.forEach(function (p) { p.shiver = Math.max(0, p.shiver - dt); });
+        if (G.status === 'firing') G.firingT = (G.firingT || 0) + dt; else G.firingT = 0;
         if (G.status === 'firing' && !G.proj.length && !G.booms.length && still) {
             settle(G.h, 1.6, 6);
+            endOfShot();
+        } else if (G.status === 'firing' && G.firingT > 12) {
+            // Lưới an toàn: một lượt ném không bao giờ kéo dài quá 12 giây.
+            G.proj = []; G.booms = [];
+            settle(G.h, 1.6, 6);
+            endOfShot();
+        } else if (G.status === 'aiming' && still && (G.players[0].health <= 0 || G.players[1].health <= 0)) {
+            // Người tuyết lạnh cóng giữa lượt ngắm (trượt dốc sau khi tuyết sạt): trận kết thúc ngay.
             endOfShot();
         }
         if (G.status === 'over') {
             G.overT += dt;
             if (G.overT > 1.6 && round.playing()) finish();
         }
+    }
+    // Màn kết thúc hiện cả khi khung hình bị trình duyệt dừng (thẻ ẩn, toàn màn hình, máy yếu).
+    function finishSoon() {
+        var match = G;
+        setTimeout(function () { if (G === match && G.status === 'over' && round.playing()) finish(); }, 2400);
     }
 
     // ─── Vẽ ──────────────────────────────────────────────────────────────────
