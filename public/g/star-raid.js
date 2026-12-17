@@ -31,7 +31,11 @@
  * - Màn bắt đầu/hết lượt dùng Round() của shell.js; Điểm, Cấp, Máu hiện ở HUD HTML.
  * - Vật phẩm vẽ bằng biểu tượng thay cho chữ tiếng Anh; chữ nổi chỉ còn số.
  * - Một canvas theo kích thước khung (devicePixelRatio <= 2), tầm nhìn co giãn,
- *   sân rộng ít nhất 1600x1200 như gốc, camera theo tàu; nền sao vẽ thẳng.
+ *   camera theo tàu; sân là hình tròn bán kính 800 (diện tích gần bằng sân
+ *   1600x1200 gốc) có viền phát sáng; vật bay vào từ mép tròn theo hướng như gốc
+ *   (thẳng / chéo / lang thang), lọt ra ngoài vòng thì biến mất.
+ * - Giao diện Game9K: tàu và đạn phát sáng, hình minh hoạ điều khiển ở màn bắt
+ *   đầu, gợi ý trong lượt đầu, fx.js cho chữ bay, rung và nút tiếng.
  * - Điện thoại: cần điều khiển ảo nửa trái; tự bắn vật gần nhất, hoặc chạm-giữ
  *   nửa phải để ngắm. Laptop như gốc (WASD/mũi tên, chuột, F tự bắn), P/Esc tạm
  *   dừng, M tắt tiếng; tạm dừng khi tab ẩn.
@@ -47,10 +51,9 @@
     var cv = byId('view'), ctx = cv.getContext('2d');
     var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------------------------------------------------------------- util */
+    /* -- util */
     function rand(min, max) { return Math.random() * (max - min) + min; }
     function distance(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return Math.sqrt(dx * dx + dy * dy); }
-    function rectInRect(r1x, r1y, r1w, r1h, r2x, r2y, r2w, r2h) { return !(r2x > r1x + r1w || r2x + r2w < r1x || r2y > r1y + r1h || r2y + r2h < r1y); }
     function arcInRect(ax, ay, ar, rx, ry, rw, rh) { return !(ax + ar <= rx || ax - ar >= rx + rw || ay + ar <= ry || ay - ar >= ry + rh); }
     function arcIntersectingRect(ax, ay, ar, rx, ry, rw, rh) { return !(ax <= rx - ar || ax >= rx + rw + ar || ay <= ry - ar || ay >= ry + rh + ar); }
     function pointInRect(px, py, rx, ry, rw, rh) { return px >= rx && px <= rx + rw && py >= ry && py <= ry + rh; }
@@ -58,10 +61,14 @@
     function fillCircle(x, y, r, s) { circle(x, y, r); ctx.fillStyle = s; ctx.fill(); }
     function strokeCircle(x, y, r, s, w) { circle(x, y, r); ctx.lineWidth = w; ctx.strokeStyle = s; ctx.stroke(); }
     function hsla(h, s, l, a) { return 'hsla(' + h + ',' + s + '%,' + l + '%,' + a + ')'; }
+    /** The field is a circle of radius R centred at (R, R). */
+    var R = 800;
+    function fromCentre(x, y) { return distance(x, y, R, R); }
+    function inField(x, y, margin) { return fromCentre(x, y) <= R + (margin || 0); }
 
-    /* ---------------------------------------------------------------- sound (WebAudio, made on the spot) */
+    /* -- sound (WebAudio, made on the spot) */
     var sfx = (function () {
-        var ac = null, on = true, last = {}, noiseBuf = null;
+        var ac = null, last = {}, noiseBuf = null;
         var gap = { shoot: 70, hit: 45, explosion: 60, damage: 140 };
         function unlock() {
             if (!ac) {
@@ -86,7 +93,7 @@
             s.connect(f); f.connect(g); env(g, t, vol, dur); s.start(t); s.stop(t + dur + 0.05);
         }
         function play(name) {
-            if (!ac || !on || ac.state !== 'running') return;
+            if (!ac || !FX.soundOn() || ac.state !== 'running') return;
             var now = performance.now();
             if (gap[name] && last[name] && now - last[name] < gap[name]) return;
             last[name] = now;
@@ -98,19 +105,14 @@
             else if (name === 'levelup') { tone(440, 440, 0.12, 'triangle', 0.1); tone(660, 660, 0.12, 'triangle', 0.1, 0.1); tone(880, 880, 0.2, 'triangle', 0.1, 0.2); }
             else if (name === 'death') { noise(1.2, 0.3, 2500); tone(300, 40, 1, 'sawtooth', 0.08); }
         }
-        return { unlock: unlock, play: play, toggle: function () { on = !on; return on; }, on: function () { return on; } };
+        return { unlock: unlock, play: play };
     })();
 
-    /* ---------------------------------------------------------------- definitions */
+    /* -- definitions */
     function spd(e, v) { return $.slow ? (v === undefined ? e.speed : v) / $.slowEnemyDivider : (v === undefined ? e.speed : v); }
-    function edgeDir(start) { return start === 'top' ? pi / 2 : start === 'right' ? -pi : start === 'bottom' ? -pi / 2 : 0; }
-    function diagDir(start) {
-        var r = Math.floor(rand(0, 2));
-        if (start === 'top') return r ? pi / 2 + pi / 4 : pi / 2 - pi / 4;
-        if (start === 'right') return r ? -pi + pi / 4 : -pi - pi / 4;
-        if (start === 'bottom') return r ? -pi / 2 + pi / 4 : -pi / 2 - pi / 4;
-        return r ? pi / 4 : -pi / 4;
-    }
+    // `start`: angle on the rim where it came in. Straight = a chord, diagonal = 45° off centre.
+    function edgeDir(start) { return start + pi + rand(-0.7, 0.7); }
+    function diagDir(start) { return start + pi + (Math.random() < 0.5 ? -1 : 1) * pi / 4; }
     function straight() { var s = spd(this); this.vx = Math.cos(this.direction) * s; this.vy = Math.sin(this.direction) * s; }
     function homing() {
         var s = spd(this), d = Math.atan2($.hero.y - this.y, $.hero.x - this.x);
@@ -186,7 +188,7 @@
                 $.enemies.push(e);
             } },
         { value: 60, speed: 1.5, life: 10, radius: 30, hue: 90, // 11 tower at a random spot
-            setup: function () { this.xTarget = rand(50, $.ww - 50); this.yTarget = rand(50, $.wh - 50); },
+            setup: function () { var a = rand(0, twopi), r = Math.sqrt(Math.random()) * (R - 80); this.xTarget = R + Math.cos(a) * r; this.yTarget = R + Math.sin(a) * r; },
             behavior: function () {
                 var s = spd(this), dx = this.xTarget - this.x, dy = this.yTarget - this.y, d = Math.atan2(dy, dx);
                 if (Math.sqrt(dx * dx + dy * dy) > this.speed) { this.vx = Math.cos(d) * s; this.vy = Math.sin(d) * s; } else { this.vx = this.vy = 0; }
@@ -222,6 +224,7 @@
         { hue: 200, saturation: 100, lightness: 60 },
         { hue: 0, saturation: 100, lightness: 60 },
     ];
+    var POWER_NAMES = [T('Hồi máu', 'Heal'), T('Làm chậm', 'Slow'), T('Bắn nhanh', 'Rapid fire'), T('Ba tia', 'Triple shot'), T('Đạn xuyên', 'Pierce')];
     function powerColor(i, a) { var p = POWERUPS[i]; return hsla(p.hue, p.saturation, p.lightness, a === undefined ? 1 : a); }
     function powerIcon(type, x, y, s, color) {
         ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, s * 0.22); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -234,7 +237,7 @@
         ctx.stroke();
     }
 
-    /* ---------------------------------------------------------------- hero */
+    /* -- hero */
     function Hero() {
         this.x = $.ww / 2; this.y = $.wh / 2; this.vx = 0; this.vy = 0;
         this.vmax = 6; this.direction = 0; this.accel = 0.5; this.radius = 10; this.life = 1;
@@ -267,10 +270,15 @@
         var f = Math.pow(0.9, $.dt);
         this.vx *= f; this.vy *= f;
         this.x += this.vx * $.dt; this.y += this.vy * $.dt;
-        this.x = Math.max(this.radius, Math.min($.ww - this.radius, this.x));
-        this.y = Math.max(this.radius, Math.min($.wh - this.radius, this.y));
+        // Stay inside the circle.
+        var dc = fromCentre(this.x, this.y), lim2 = R - this.radius;
+        if (dc > lim2) {
+            var nx = (this.x - R) / dc, ny = (this.y - R) / dc, out = this.vx * nx + this.vy * ny;
+            this.x = R + nx * lim2; this.y = R + ny * lim2;
+            if (out > 0) { this.vx -= out * nx; this.vy -= out * ny; }
+        }
 
-        // Aim: the mouse on a laptop; on a phone the finger on the right half, else the nearest object.
+        // Aim: mouse; on a phone the right-half finger, else the nearest object.
         var fire = false;
         if ($.mode === 'mouse') {
             this.direction = Math.atan2($.mouse.y - this.y, $.mouse.x - this.x);
@@ -310,7 +318,7 @@
         for (var ei = $.enemies.length - 1; ei >= 0; ei--) {
             var e = $.enemies[ei];
             if (e.inView && distance(this.x, this.y, e.x, e.y) <= this.radius + e.radius) {
-                $.particleEmitters.push(new ParticleEmitter({ x: this.x, y: this.y, count: 2, spawnRange: 0, friction: 0.85, minSpeed: 2, maxSpeed: 15, minDirection: 0, maxDirection: twopi, hue: 0, saturation: 0 }));
+                emit(this.x, this.y, 2, 0, 0.85, 2, 15, 0, 0);
                 this.takingDamage = 1;
                 this.life -= 0.0075 * $.dt;
                 $.rumble.level = 3;
@@ -320,30 +328,35 @@
     };
     Hero.prototype.render = function () {
         if (this.life <= 0) return;
-        var fill = this.fillStyle;
+        var fill = this.fillStyle, glow = 'rgba(125,211,252,.9)';
         if (this.takingDamage) {
-            if (reduced) fill = '#fb7185';
-            else {
-                fill = hsla(0, 0, rand(0, 100), 1);
-                ctx.fillStyle = hsla(0, 0, rand(0, 100), rand(0.01, 0.15));
-                ctx.fillRect(-$.screen.x, -$.screen.y, $.cw, $.ch);
-            }
+            fill = '#fb7185'; glow = 'rgba(251,113,133,.95)';
+            if (!reduced) { ctx.fillStyle = 'rgba(251,113,133,' + rand(0.02, 0.1) + ')'; ctx.fillRect(-$.screen.x, -$.screen.y, $.cw, $.ch); }
         } else if (this.weapon.fireFlag > 0) {
             this.weapon.fireFlag -= $.dt;
-            fill = hsla(Math.floor(rand(0, 359)), 100, rand(20, 80), 1);
+            fill = hsla(Math.floor(rand(180, 220)), 100, rand(75, 95), 1);
         }
+        // Drawn >= 13 CSS px in radius; the hit circle stays 10.
+        var r = Math.max(this.radius, 13 / $.scale);
+        var g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, r * 2.6);
+        g.addColorStop(0, glow.replace(/[\d.]+\)$/, '.35)')); g.addColorStop(1, 'rgba(125,211,252,0)');
+        ctx.fillStyle = g; ctx.fillRect(this.x - r * 2.6, this.y - r * 2.6, r * 5.2, r * 5.2);
+        ctx.save();
+        ctx.shadowColor = glow; ctx.shadowBlur = 14;
+        ctx.fillStyle = fill;
         for (var k = -1; k <= 1; k++) {
             ctx.save();
             ctx.translate(this.x, this.y);
             ctx.rotate(this.direction - pi / 4 + k * twopi / 3);
-            ctx.fillStyle = fill;
-            ctx.fillRect(0, 0, this.radius, this.radius);
+            ctx.fillRect(0, 0, r, r);
             ctx.restore();
         }
-        fillCircle(this.x, this.y, this.radius - 3, fill);
+        fillCircle(this.x, this.y, r - 3 * r / 10, fill);
+        ctx.restore();
+        fillCircle(this.x, this.y, r * 0.3, '#1e1b4b');
     };
 
-    /* ---------------------------------------------------------------- enemy */
+    /* -- enemy */
     function Enemy(opt) {
         for (var k in opt) this[k] = opt[k];
         if (this.lightness === undefined) this.lightness = 50;
@@ -367,7 +380,7 @@
         this.behavior();
         this.x += this.vx * $.dt;
         this.y += this.vy * $.dt;
-        if (this.lockBounds && !arcInRect(this.x, this.y, this.radius + 10, 0, 0, $.ww, $.wh)) { $.enemies.splice(i, 1); return; }
+        if (this.lockBounds && !inField(this.x, this.y, this.radius + 10)) { $.enemies.splice(i, 1); return; }
         this.inView = arcInRect(this.x, this.y, this.radius, -$.screen.x, -$.screen.y, $.cw, $.ch) ? 1 : 0;
     };
     Enemy.prototype.receiveDamage = function (i, val) {
@@ -376,8 +389,10 @@
         this.hitFlag = 10;
         if (this.life > 0) return;
         if (this.inView) {
-            $.explosions.push(new Explosion({ x: this.x, y: this.y, radius: this.radius, hue: this.hue, saturation: this.saturation }));
-            $.particleEmitters.push(new ParticleEmitter({ x: this.x, y: this.y, count: 10, spawnRange: this.radius, friction: 0.85, minSpeed: 5, maxSpeed: 20, minDirection: 0, maxDirection: twopi, hue: this.hue, saturation: this.saturation }));
+            var big = this.radius >= 40 || this.lifeMax >= 6;
+            $.explosions.push(new Explosion({ x: this.x, y: this.y, radius: this.radius * (big ? 1.7 : 1), hue: this.hue, saturation: this.saturation, big: big }));
+            if (big) $.freeze = 40; // a short hit-stop on big kills
+            emit(this.x, this.y, 10, this.radius, 0.85, 5, 20, this.hue, this.saturation);
             $.textPops.push(new TextPop({ x: this.x, y: this.y, value: this.value, hue: this.hue, saturation: this.saturation, lightness: 60 }));
             $.rumble.level = 6;
         }
@@ -388,21 +403,33 @@
         $.kills++;
         $.enemies.splice(i, 1);
     };
+    // One shape per type: [points, inner radius ratio]; ratio 1 is a plain polygon.
+    var SHAPES = [[4, .45], [4, 1], [5, .45], [6, 1], [6, .5], [5, .5], [8, 1], [3, 1], [8, .55], [3, .45], [7, .5], [4, 1], [5, .35]];
+    function shape(x, y, r, sh, rot) {
+        var n = sh[0], k = sh[1] < 1 ? 2 : 1;
+        ctx.beginPath();
+        for (var i = 0; i < n * k; i++) {
+            var a = rot + i * pi / (n * k / 2) - pi / 2, rr = k === 2 && i % 2 ? r * sh[1] : r;
+            ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+        }
+        ctx.closePath();
+    }
     Enemy.prototype.render = function () {
         if (!this.inView) return;
-        var mod = $.enemyOffsetMod / 6;
-        fillCircle(this.x, this.y, this.radius, this.fillStyle);
-        strokeCircle(this.x, this.y, this.radius / 4 + Math.cos(mod) * this.radius / 4, this.strokeStyle, 1.5);
-        strokeCircle(this.x, this.y, this.radius - 0.5, this.strokeStyle, 1);
+        var mod = $.enemyOffsetMod / 6, sh = SHAPES[this.type] || SHAPES[0], rot = (this.index % 2 ? 1 : -1) * mod / 4;
+        shape(this.x, this.y, this.radius, sh, rot);
+        ctx.fillStyle = this.fillStyle; ctx.fill();
+        ctx.lineJoin = 'round';
         ctx.strokeStyle = this.strokeStyle;
-        ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(this.x, this.y, this.radius - 0.5, mod + pi, mod + pi + pi / 2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(this.x, this.y, this.radius - 0.5, mod, mod + pi / 2); ctx.stroke();
-        if ($.slow) fillCircle(this.x, this.y, this.radius, hsla(Math.floor(rand(160, 220)), 100, 50, 0.25));
+        ctx.globalAlpha = 0.25; ctx.lineWidth = 7; ctx.stroke(); // neon halo
+        ctx.globalAlpha = 1; ctx.lineWidth = 2; ctx.stroke();
+        shape(this.x, this.y, this.radius * (0.3 + 0.08 * Math.cos(mod)), sh, -rot);
+        ctx.lineWidth = 1.5; ctx.stroke();
+        if ($.slow) { shape(this.x, this.y, this.radius, sh, rot); ctx.fillStyle = hsla(Math.floor(rand(160, 220)), 100, 50, 0.25); ctx.fill(); }
         if (this.hitFlag > 0) {
             this.hitFlag -= $.dt;
-            fillCircle(this.x, this.y, this.radius, hsla(this.hue, this.saturation, 75, Math.max(0, this.hitFlag / 10)));
-            strokeCircle(this.x, this.y, this.radius, hsla(this.hue, this.saturation, rand(60, 90), Math.max(0, this.hitFlag / 10)), rand(1, 10));
+            shape(this.x, this.y, this.radius, sh, rot);
+            ctx.fillStyle = hsla(this.hue, this.saturation, 80, Math.max(0, this.hitFlag / 12)); ctx.fill();
         }
         if (this.life > 0 && this.life < this.lifeMax) {
             ctx.fillStyle = 'rgba(0,0,0,.75)';
@@ -412,12 +439,12 @@
         }
     };
 
-    /* ---------------------------------------------------------------- bullet */
+    /* -- bullet */
     function Bullet(opt) {
         for (var k in opt) this[k] = opt[k];
         this.enemiesHit = [];
         this.inView = 0;
-        $.particleEmitters.push(new ParticleEmitter({ x: this.x, y: this.y, count: 1, spawnRange: 1, friction: 0.75, minSpeed: 2, maxSpeed: 10, minDirection: 0, maxDirection: twopi, hue: 0, saturation: 0 }));
+        emit(this.x, this.y, 1, 1, 0.75, 2, 10, 0, 0);
     }
     Bullet.prototype.update = function (i) {
         this.x += Math.cos(this.direction) * this.speed * $.dt;
@@ -429,14 +456,14 @@
             var e = $.enemies[ei];
             if (distance(this.x, this.y, e.x, e.y) > e.radius) continue;
             if (this.enemiesHit.indexOf(e.index) === -1) {
-                $.particleEmitters.push(new ParticleEmitter({ x: this.x, y: this.y, count: Math.floor(rand(1, 4)), spawnRange: 0, friction: 0.85, minSpeed: 5, maxSpeed: 12, minDirection: (this.direction - pi) - pi / 5, maxDirection: (this.direction - pi) + pi / 5, hue: e.hue, saturation: e.saturation }));
+                emit(this.x, this.y, Math.floor(rand(1, 4)), 0, 0.85, 5, 12, e.hue, e.saturation, (this.direction - pi) - pi / 5, (this.direction - pi) + pi / 5);
                 this.enemiesHit.push(e.index);
                 e.receiveDamage(ei, this.damage);
                 if (this.enemiesHit.length > 3) dead = true;
             }
             if (!this.piercing) dead = true;
         }
-        if (dead || !pointInRect(this.ex, this.ey, 0, 0, $.ww, $.wh)) { $.bullets.splice(i, 1); return; }
+        if (dead || !inField(this.ex, this.ey)) { $.bullets.splice(i, 1); return; }
         this.inView = pointInRect(this.ex, this.ey, -$.screen.x, -$.screen.y, $.cw, $.ch) ? 1 : 0;
     };
     Bullet.prototype.render = function () {
@@ -445,7 +472,7 @@
         ctx.lineWidth = this.lineWidth; ctx.strokeStyle = this.strokeStyle; ctx.stroke();
     };
 
-    /* ---------------------------------------------------------------- explosion */
+    /* -- explosion */
     function Explosion(opt) {
         for (var k in opt) this[k] = opt[k];
         this.tick = 0; this.tickMax = 20;
@@ -458,6 +485,7 @@
         if (!arcInRect(this.x, this.y, this.radius, -$.screen.x, -$.screen.y, $.cw, $.ch)) return;
         var radius = 1 + (this.tick / (this.tickMax / 2)) * this.radius, fade = Math.min(1, Math.max(0, 1 - this.tick / this.tickMax));
         strokeCircle(this.x, this.y, radius, hsla(this.hue, this.saturation, rand(40, 80), fade), rand(1, this.radius / 2));
+        if (this.big) strokeCircle(this.x, this.y, radius * 1.4, 'rgba(251,191,36,' + fade * 0.8 + ')', 4 * fade + 1);
         ctx.beginPath();
         var size = rand(1, 1.5);
         for (var i = 0; i < 20; i++) {
@@ -470,7 +498,7 @@
         ctx.fillRect(-$.screen.x, -$.screen.y, $.cw, $.ch);
     };
 
-    /* ---------------------------------------------------------------- powerup */
+    /* -- powerup */
     var PSIZE = 28;
     function Powerup(opt) {
         for (var k in opt) this[k] = opt[k];
@@ -482,20 +510,25 @@
     Powerup.prototype.update = function (i) {
         this.x += Math.cos(this.direction) * this.speed * $.dt;
         this.y += Math.sin(this.direction) * this.speed * $.dt;
-        if (!rectInRect(this.x, this.y, this.width, this.height, 0, 0, $.ww, $.wh)) { $.powerups.splice(i, 1); return; }
+        if (!inField(this.x + this.width / 2, this.y + this.height / 2)) { $.powerups.splice(i, 1); return; }
         if ($.hero.life > 0 && arcIntersectingRect($.hero.x, $.hero.y, $.hero.radius + 2, this.x, this.y, this.width, this.height)) {
             sfx.play('powerup');
             $.powerupTimers[this.type] = 300;
-            $.particleEmitters.push(new ParticleEmitter({ x: this.x + this.width / 2, y: this.y + this.height / 2, count: 15, spawnRange: 0, friction: 0.85, minSpeed: 2, maxSpeed: 15, minDirection: 0, maxDirection: twopi, hue: 0, saturation: 0 }));
+            toast(POWER_NAMES[this.type], powerColor(this.type), 0, 20, ($.hero.x + $.screen.x) * $.scale, ($.hero.y + $.screen.y) * $.scale - 30);
+            emit(this.x + this.width / 2, this.y + this.height / 2, 15, 0, 0.85, 2, 15, 0, 0);
             $.powerups.splice(i, 1);
         }
     };
     Powerup.prototype.render = function () {
-        ctx.fillStyle = '#000'; ctx.fillRect(this.x - 2, this.y - 2, this.width + 4, this.height + 4);
-        ctx.fillStyle = '#555'; ctx.fillRect(this.x - 1, this.y - 1, this.width + 2, this.height + 2);
-        ctx.fillStyle = '#111'; ctx.fillRect(this.x, this.y, this.width, this.height);
-        powerIcon(this.type, this.x + this.width / 2, this.y + this.height / 2, this.width * 0.36, powerColor(this.type));
-        ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fillRect(this.x, this.y, this.width, this.height / 2);
+        var cx = this.x + this.width / 2, cy = this.y + this.height / 2, pulse = reduced ? 1 : 1 + 0.08 * Math.sin($.tick / 6);
+        ctx.save();
+        ctx.translate(cx, cy); ctx.scale(pulse, pulse);
+        ctx.shadowColor = powerColor(this.type); ctx.shadowBlur = 16;
+        circle(0, 0, this.width / 2); ctx.fillStyle = 'rgba(20,17,58,.92)'; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = powerColor(this.type); ctx.stroke();
+        ctx.shadowBlur = 0;
+        powerIcon(this.type, 0, 0, this.width * 0.34, powerColor(this.type));
+        ctx.restore();
     };
     function spawnPowerup(x, y) {
         if (Math.random() >= 0.1) return;
@@ -503,7 +536,7 @@
         $.powerups.push(new Powerup({ type: type, x: x, y: y }));
     }
 
-    /* ---------------------------------------------------------------- particles */
+    /* -- particles */
     function Particle(opt) { for (var k in opt) this[k] = opt[k]; }
     Particle.prototype.update = function (i) {
         this.x += Math.cos(this.direction) * this.speed * $.dt;
@@ -511,7 +544,7 @@
         this.ex = this.x - Math.cos(this.direction) * this.speed;
         this.ey = this.y - Math.sin(this.direction) * this.speed;
         this.speed *= Math.pow(this.friction, $.dt);
-        if (!pointInRect(this.ex, this.ey, 0, 0, $.ww, $.wh) || this.speed <= 0.05) { this.parent.splice(i, 1); return; }
+        if (!inField(this.ex, this.ey) || this.speed <= 0.05) { this.parent.splice(i, 1); return; }
         this.inView = pointInRect(this.ex, this.ey, -$.screen.x, -$.screen.y, $.cw, $.ch) ? 1 : 0;
     };
     Particle.prototype.render = function () {
@@ -521,6 +554,10 @@
         ctx.strokeStyle = hsla(this.hue, this.saturation === undefined ? 100 : this.saturation, rand(50, 100), 1);
         ctx.stroke();
     };
+    function emit(x, y, count, spawnRange, friction, minSpeed, maxSpeed, hue, saturation, minDirection, maxDirection) {
+        $.particleEmitters.push(new ParticleEmitter({ x: x, y: y, count: count, spawnRange: spawnRange, friction: friction, minSpeed: minSpeed, maxSpeed: maxSpeed,
+            hue: hue, saturation: saturation, minDirection: minDirection || 0, maxDirection: maxDirection === undefined ? twopi : maxDirection }));
+    }
     function ParticleEmitter(opt) {
         for (var k in opt) this[k] = opt[k];
         this.particles = [];
@@ -539,7 +576,7 @@
         for (var j = this.particles.length - 1; j >= 0; j--) this.particles[j].render();
     };
 
-    /* ---------------------------------------------------------------- floating numbers */
+    /* -- floating numbers */
     function TextPop(opt) { for (var k in opt) this[k] = opt[k]; this.alpha = 2; this.vy = 0; }
     TextPop.prototype.update = function (i) {
         this.vy -= 0.05 * $.dt; this.y += this.vy * $.dt; this.alpha -= 0.03 * $.dt;
@@ -559,20 +596,20 @@
     };
     LevelPop.prototype.render = function () { // drawn in CSS pixels, bottom right
         var q = this.tickMax * 0.25, a = this.tick < q ? this.tick / q : this.tick > this.tickMax - q ? (this.tickMax - this.tick) / q : 1;
-        var size = Math.round(Math.min($.cssH * 0.3, 150));
+        var size = Math.round(Math.min($.cssH * 0.2, 130));
         ctx.font = '800 ' + size + 'px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
         ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, Math.max(0, a * this.baseAlpha)) + ')';
         ctx.fillText(this.level < 10 ? '0' + this.level : String(this.level), $.cssW - 14, $.cssH - 6);
     };
 
-    /* ---------------------------------------------------------------- world, camera, spawning */
+    /* -- world, camera, spawning */
     function resize() {
         var r = cv.getBoundingClientRect();
         $.cssW = Math.max(1, r.width); $.cssH = Math.max(1, r.height);
         $.dpr = Math.min(2, window.devicePixelRatio || 1);
         cv.width = Math.round($.cssW * $.dpr); cv.height = Math.round($.cssH * $.dpr);
-        // CSS pixels per world unit: a phone sees about 520 units across its short side.
-        $.scale = Math.max(0.6, Math.min(1.25, Math.min($.cssW, $.cssH) / 520));
+        // CSS pixels per world unit: a phone sees about 420 units across its short side.
+        $.scale = Math.max(0.75, Math.min(1.3, Math.min($.cssW, $.cssH) / 420));
         $.cw = $.cssW / $.scale; $.ch = $.cssH / $.scale;
         if ($.hero && $.state !== 'play') render();
     }
@@ -582,11 +619,8 @@
         return c * m - h;
     }
     function getSpawnCoordinates(radius) {
-        var q = Math.floor(rand(0, 4));
-        if (q === 0) return { x: rand(0, $.ww), y: -radius, start: 'top' };
-        if (q === 1) return { x: $.ww + radius, y: rand(0, $.wh), start: 'right' };
-        if (q === 2) return { x: rand(0, $.ww), y: $.wh + radius, start: 'bottom' };
-        return { x: -radius, y: rand(0, $.wh), start: 'left' };
+        var a = rand(0, twopi);
+        return { x: R + Math.cos(a) * (R + radius), y: R + Math.sin(a) * (R + radius), start: a };
     }
     function spawnEnemy(type) {
         var params = ENEMIES[type], c = getSpawnCoordinates(params.radius);
@@ -626,6 +660,23 @@
         }
         $.levelDiffOffset = $.level.current + 1 - LEVELS.length;
         $.levelPops.push(new LevelPop($.level.current + 1));
+        toast(T('Cấp ', 'Level ') + ($.level.current + 1), '#fbbf24', 0.38, 34);
+    }
+    /** A word that floats up over the field (fx.js), at a point given in canvas CSS pixels. */
+    function toast(text, color, yFrac, size, x, y) {
+        var r = cv.getBoundingClientRect();
+        FX.float(r.left + (x === undefined ? $.cssW / 2 : x), r.top + (y === undefined ? $.cssH * yFrac : y), text, color, size || 22);
+    }
+    function updateHints() {
+        var h = $.tut;
+        if (!h) return;
+        h.t += $.dt;
+        var moving = $.stick.id !== null || $.keys.up || $.keys.down || $.keys.left || $.keys.right;
+        if (moving) h.moved += $.dt;
+        if ($.mouse.down || $.aim.id !== null || $.autofire) h.fired += $.dt;
+        if (h.moved > 40 || h.t > 900) h.move = Math.max(0, h.move - 0.05 * $.dt);
+        if (h.fired > 30 || h.t > ($.mode === 'touch' ? 420 : 900)) h.fire = Math.max(0, h.fire - 0.05 * $.dt);
+        if (!h.move && !h.fire) $.tut = null;
     }
     function updatePowerupTimers() {
         var t = $.powerupTimers, h = $.hero, w = h.weapon;
@@ -640,7 +691,7 @@
         $.indexGlobal = 0; $.dt = 1; $.tick = 0; $.lastSpawnTick = -1;
         $.gameoverTick = 0; $.gameoverTickMax = 200; $.gameoverExplosion = 0;
         $.levelDiffOffset = 0; $.enemyOffsetMod = 0; $.slow = 0; $.slowEnemyDivider = 3;
-        $.ww = Math.max(1600, Math.ceil($.cw * 1.3)); $.wh = Math.max(1200, Math.ceil($.ch * 1.3));
+        $.ww = $.wh = 2 * R;
         $.rumble = { x: 0, y: 0, level: 0, decay: 0.4 };
         $.level = { current: 0, kills: 0, killsToLevel: LEVELS[0].killsToLevel, distribution: LEVELS[0].distribution };
         $.enemies = []; $.bullets = []; $.explosions = []; $.powerups = []; $.particleEmitters = []; $.textPops = []; $.levelPops = [];
@@ -654,7 +705,7 @@
         $.hud = {};
     }
 
-    /* ---------------------------------------------------------------- background */
+    /* -- background */
     var TILE = 800, stars = [];
     (function () {
         var layers = [[260, 0.4, 0.6, 0.2], [70, 0.55, 1.4, 0.18], [36, 0.7, 2, 0.12]]; // count, parallax, size, alpha
@@ -665,7 +716,6 @@
         });
     })();
     function renderBackground() {
-        // In CSS pixels, before the world transform.
         stars.forEach(function (layer) {
             var ox = (($.screen.x * layer.f * $.scale) % TILE + TILE) % TILE, oy = (($.screen.y * layer.f * $.scale) % TILE + TILE) % TILE;
             ctx.fillStyle = 'rgba(255,255,255,' + layer.a + ')';
@@ -679,18 +729,54 @@
             }
         });
     }
-    function renderGrid() {
-        // In world units: faint grid and the edge of the field.
-        var x0 = Math.max(0, Math.floor(-$.screen.x / 50) * 50), x1 = Math.min($.ww, -$.screen.x + $.cw);
-        var y0 = Math.max(0, Math.floor(-$.screen.y / 50) * 50), y1 = Math.min($.wh, -$.screen.y + $.ch);
-        ctx.fillStyle = 'rgba(196,181,253,.06)';
-        for (var x = x0; x <= x1; x += 50) ctx.fillRect(x, Math.max(0, -$.screen.y), 1, y1 - Math.max(0, -$.screen.y));
-        for (var y = y0; y <= y1; y += 50) ctx.fillRect(Math.max(0, -$.screen.x), y, x1 - Math.max(0, -$.screen.x), 1);
-        ctx.strokeStyle = 'rgba(196,181,253,.45)'; ctx.lineWidth = 2;
-        ctx.strokeRect(-1, -1, $.ww + 2, $.wh + 2);
+    function renderField() {
+        // In world units: the lit disc, a faint grid inside it and a glowing rim.
+        var g = ctx.createRadialGradient(R, R, 0, R, R, R);
+        g.addColorStop(0, '#2a2470'); g.addColorStop(0.75, '#1c1852'); g.addColorStop(1, '#251d63');
+        circle(R, R, R); ctx.fillStyle = g; ctx.fill();
+    }
+    function renderRim() {
+        var x0 = Math.floor(-$.screen.x / 50) * 50, x1 = -$.screen.x + $.cw, y0 = Math.floor(-$.screen.y / 50) * 50, y1 = -$.screen.y + $.ch;
+        ctx.save(); circle(R, R, R); ctx.clip();
+        ctx.fillStyle = 'rgba(196,181,253,.07)';
+        for (var x = x0; x <= x1; x += 50) ctx.fillRect(x, y0, 1, y1 - y0);
+        for (var y = y0; y <= y1; y += 50) ctx.fillRect(x0, y, x1 - x0, 1);
+        ctx.restore();
+        strokeCircle(R, R, R + 6, 'rgba(167,139,250,.14)', 18);
+        ctx.save();
+        ctx.shadowColor = '#a78bfa'; ctx.shadowBlur = 18;
+        strokeCircle(R, R, R, '#c4b5fd', 3);
+        ctx.restore();
+        ctx.setLineDash([26, 40]); ctx.lineDashOffset = reduced ? 0 : -$.tick * 0.6;
+        strokeCircle(R, R, R + 14, 'rgba(251,191,36,.55)', 3);
+        ctx.setLineDash([]);
+    }
+    /** A rounded label in CSS pixels, for the first-round hints. */
+    function pill(text, x, y, alpha) {
+        if (alpha <= 0) return;
+        ctx.font = '700 15px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        var w = ctx.measureText(text).width + 24, h = 32, l = x - w / 2, t = y - h / 2;
+        ctx.globalAlpha = Math.min(1, alpha);
+        ctx.beginPath(); ctx.moveTo(l + 16, t); ctx.arcTo(l + w, t, l + w, t + h, 16); ctx.arcTo(l + w, t + h, l, t + h, 16); ctx.arcTo(l, t + h, l, t, 16); ctx.arcTo(l, t, l + w, t, 16); ctx.closePath();
+        ctx.fillStyle = 'rgba(49,46,129,.92)'; ctx.fill();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#f5f3ff'; ctx.fillText(text, x, y + 1);
+        ctx.globalAlpha = 1;
+    }
+    function renderHints() {
+        var h = $.tut;
+        if (!h) return;
+        var pulse = reduced ? 1 : 0.75 + 0.25 * Math.sin($.tick / 8), hx = ($.hero.x + $.screen.x) * $.scale, hy = ($.hero.y + $.screen.y) * $.scale;
+        if ($.mode === 'touch') {
+            pill(T('Kéo ở đây để bay', 'Drag here to fly'), Math.min($.cssW / 2 - 8, 110), $.cssH - 150, h.move * pulse);
+            pill(T('Tàu tự bắn · giữ bên phải để ngắm', 'Auto-fire · hold right side to aim'), $.cssW * 0.5, $.cssH * 0.3, h.fire * pulse);
+        } else {
+            pill(T('WASD / mũi tên để bay', 'WASD / arrows to fly'), hx, hy + 52, h.move * pulse);
+            pill(T('Giữ chuột để bắn', 'Hold the mouse to fire'), hx, hy - 52, h.fire * pulse);
+        }
     }
 
-    /* ---------------------------------------------------------------- overlay (CSS pixels) */
+    /* -- overlay (CSS pixels) */
     function renderInterface() {
         var row = 0;
         for (var i = 0; i < POWERUPS.length; i++) {
@@ -702,19 +788,17 @@
             row++;
         }
         if ($.powerupTimers[1] > 0) { ctx.fillStyle = 'rgba(0,51,102,.08)'; ctx.fillRect(0, 0, $.cssW, $.cssH); }
-        // Minimap, top right.
-        var mw = Math.round(Math.min(110, $.cssW * 0.24)), s = mw / $.ww, mh = Math.round($.wh * s), mx = $.cssW - mw - 8, my = 8;
-        ctx.fillStyle = 'rgba(10,8,30,.8)'; ctx.fillRect(mx, my, mw, mh);
-        ctx.fillStyle = 'rgba(255,255,255,.1)';
-        ctx.fillRect(mx + Math.max(0, -$.screen.x * s), my + Math.max(0, -$.screen.y * s), Math.min(mw, $.cw * s), Math.min(mh, $.ch * s));
+        // Round minimap, top right.
+        var mw = Math.round(Math.max(56, Math.min(104, Math.min($.cssW, $.cssH) * 0.24))), s = mw / $.ww, cx = $.cssW - mw / 2 - 10, cy = mw / 2 + 10;
+        fillCircle(cx, cy, mw / 2, 'rgba(12,10,40,.82)');
+        strokeCircle(cx, cy, mw / 2, 'rgba(196,181,253,.6)', 1.5);
         for (var e = 0; e < $.enemies.length; e++) {
-            var en = $.enemies[e], ex = mx + Math.floor(en.x * s), ey = my + Math.floor(en.y * s);
-            if (pointInRect(ex + 1, ey + 1, mx, my, mw, mh)) { ctx.fillStyle = hsla(en.hue, en.saturation, 50, 1); ctx.fillRect(ex, ey, 2, 2); }
+            var en = $.enemies[e];
+            if (inField(en.x, en.y)) { ctx.fillStyle = hsla(en.hue, en.saturation, 60, 1); ctx.fillRect(cx - mw / 2 + en.x * s - 1, cy - mw / 2 + en.y * s - 1, 2.5, 2.5); }
         }
-        ctx.fillStyle = '#fff'; ctx.fillRect(mx + Math.floor($.hero.x * s) - 1, my + Math.floor($.hero.y * s) - 1, 3, 3);
-        ctx.strokeStyle = 'rgba(196,181,253,.5)'; ctx.lineWidth = 1; ctx.strokeRect(mx - 0.5, my - 0.5, mw + 1, mh + 1);
+        fillCircle(cx - mw / 2 + $.hero.x * s, cy - mw / 2 + $.hero.y * s, 2.5, '#7dd3fc');
         // Touch stick.
-        if ($.mode === 'touch' && $.hero.life > 0) {
+        if ($.mode === 'touch' && $.hero.life > 0 && $.state === 'play') {
             var st = $.stick, ox = st.id !== null ? st.ox : 74, oy = st.id !== null ? st.oy : $.cssH - 78;
             strokeCircle(ox, oy, 48, st.id !== null ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.12)', 2);
             fillCircle(st.id !== null ? st.kx : ox, st.id !== null ? st.ky : oy, 20, st.id !== null ? 'rgba(255,255,255,.3)' : 'rgba(255,255,255,.1)');
@@ -724,13 +808,18 @@
 
     function render() {
         ctx.setTransform($.dpr, 0, 0, $.dpr, 0, 0);
-        ctx.fillStyle = '#120f33'; ctx.fillRect(0, 0, $.cssW, $.cssH);
-        renderBackground();
-        ctx.setTransform($.dpr * $.scale, 0, 0, $.dpr * $.scale, 0, 0);
-        ctx.translate($.screen.x - $.rumble.x, $.screen.y - $.rumble.y);
-        renderGrid();
-        var lists = [$.enemies, $.explosions, $.powerups, $.particleEmitters, $.textPops, $.bullets];
+        ctx.fillStyle = '#0d0b26'; ctx.fillRect(0, 0, $.cssW, $.cssH);
+        var world = function () { ctx.setTransform($.dpr * $.scale, 0, 0, $.dpr * $.scale, 0, 0); ctx.translate($.screen.x - $.rumble.x, $.screen.y - $.rumble.y); };
+        world(); renderField();
+        ctx.setTransform($.dpr, 0, 0, $.dpr, 0, 0); renderBackground();
+        world(); renderRim();
+        var lists = [$.enemies, $.powerups, $.textPops];
         for (var l = 0; l < lists.length; l++) for (var i = lists[l].length - 1; i >= 0; i--) lists[l][i].render();
+        // Light adds up for sparks, shots and blasts: a neon look.
+        ctx.globalCompositeOperation = 'lighter';
+        lists = [$.explosions, $.particleEmitters, $.bullets];
+        for (l = 0; l < lists.length; l++) for (i = lists[l].length - 1; i >= 0; i--) lists[l][i].render();
+        ctx.globalCompositeOperation = 'source-over';
         $.hero.render();
         ctx.setTransform($.dpr, 0, 0, $.dpr, 0, 0);
         for (var p = $.levelPops.length - 1; p >= 0; p--) $.levelPops[p].render();
@@ -739,6 +828,7 @@
         g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)');
         ctx.fillStyle = g; ctx.fillRect(0, 0, $.cssW, $.cssH);
         renderInterface();
+        renderHints();
         if ($.hero.life <= 0) {
             ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.8, ($.gameoverTick / $.gameoverTickMax) * 0.8) + ')';
             ctx.fillRect(0, 0, $.cssW, $.cssH);
@@ -754,13 +844,15 @@
         var lists = [$.enemies, $.explosions, $.powerups, $.particleEmitters, $.textPops, $.levelPops, $.bullets];
         for (var l = 0; l < lists.length; l++) for (var i = lists[l].length - 1; i >= 0; i--) if (lists[l][i]) lists[l][i].update(i);
         $.hero.update();
+        updateHints();
+        if ($.hero.takingDamage && performance.now() - $.lastShake > 700) { $.lastShake = performance.now(); FX.shake(cv.parentNode); }
         if ($.hero.life <= 0) {
             if (!$.gameoverExplosion) {
                 $.gameoverExplosion = 1;
                 sfx.play('death');
                 $.rumble.level = 25;
                 $.explosions.push(new Explosion({ x: $.hero.x + rand(-10, 10), y: $.hero.y + rand(-10, 10), radius: 50, hue: 0, saturation: 0 }));
-                $.particleEmitters.push(new ParticleEmitter({ x: $.hero.x, y: $.hero.y, count: 45, spawnRange: 10, friction: 0.95, minSpeed: 2, maxSpeed: 20, minDirection: 0, maxDirection: twopi, hue: 0, saturation: 0 }));
+                emit($.hero.x, $.hero.y, 45, 10, 0.95, 2, 20, 0, 0);
                 for (var t = 0; t < $.powerupTimers.length; t++) $.powerupTimers[t] = 0;
             }
             if ($.gameoverTick < $.gameoverTickMax) $.gameoverTick += $.dt; else finish();
@@ -768,15 +860,14 @@
         $.tick += $.dt;
     }
 
-    /* ---------------------------------------------------------------- HUD */
+    /* -- HUD */
     byId('l1').textContent = T('Điểm', 'Score');
     byId('l2').textContent = T('Cấp', 'Level');
     byId('l3').textContent = T('Máu', 'Health');
     byId('stop').textContent = T('Kết thúc lượt', 'End round');
+    var soundBtn = FX.soundButton(document.querySelector('.foot'));
     byId('resume').textContent = T('Tiếp tục', 'Resume');
     byId('pauseTitle').textContent = T('Tạm dừng', 'Paused');
-    function soundLabel() { byId('sound').textContent = sfx.on() ? T('Tắt tiếng', 'Mute') : T('Bật tiếng', 'Unmute'); }
-    soundLabel();
     function setHud(key, id, value, fn) {
         if ($.hud[key] === value) return;
         $.hud[key] = value;
@@ -786,10 +877,14 @@
         setHud('s', 'score', $.score, function (el, v) { el.textContent = num(v); });
         setHud('l', 'level', $.level.current + 1);
         setHud('p', 'prog', Math.round(Math.min(1, $.level.kills / $.level.killsToLevel) * 100), function (el, v) { el.style.width = v + '%'; });
-        setHud('h', 'life', Math.max(0, Math.ceil($.hero.life * 100)), function (el, v) { el.textContent = v + '%'; el.style.color = v <= 30 ? 'var(--bad)' : ''; });
+        setHud('h', 'life', Math.max(0, Math.ceil($.hero.life * 100)), function (el, v) {
+            el.textContent = v + '%';
+            el.parentNode.classList.toggle('low', v <= 30);
+            byId('lifebar').style.width = v + '%';
+        });
     }
 
-    /* ---------------------------------------------------------------- input */
+    /* -- input */
     $.keys = { up: 0, down: 0, left: 0, right: 0 };
     $.mouse = { x: 0, y: 0, sx: 0, sy: 0, down: 0 };
     $.stick = { id: null, ox: 0, oy: 0, kx: 0, ky: 0, x: 0, y: 0 };
@@ -809,7 +904,7 @@
         if (e.repeat) return;
         if (e.code === 'KeyP' || e.key === 'Escape') { $.paused ? resume() : pause(); e.preventDefault(); }
         else if (e.code === 'KeyF') $.autofire = $.autofire ? 0 : 1;
-        else if (e.code === 'KeyM') { sfx.toggle(); soundLabel(); }
+        else if (e.code === 'KeyM') soundBtn.click();
         else if (e.key === ' ') e.preventDefault();
     });
     addEventListener('keyup', function (e) { var dir = KEYMAP[e.code] || KEYMAP[e.key]; if (dir) $.keys[dir] = 0; });
@@ -835,9 +930,9 @@
         if (e.pointerType === 'mouse') { $.mouse.sx = p.x; $.mouse.sy = p.y; if ($.state === 'play') $.mode = 'mouse'; return; }
         if (e.pointerId === st.id) {
             st.kx = p.x; st.ky = p.y;
-            var dx = p.x - st.ox, dy = p.y - st.oy, len = Math.sqrt(dx * dx + dy * dy), R = 48;
-            if (len > R) { st.ox += dx * (1 - R / len); st.oy += dy * (1 - R / len); dx = p.x - st.ox; dy = p.y - st.oy; len = R; }
-            st.x = len < 6 ? 0 : dx / R; st.y = len < 6 ? 0 : dy / R;
+            var dx = p.x - st.ox, dy = p.y - st.oy, len = Math.sqrt(dx * dx + dy * dy), SR = 48;
+            if (len > SR) { st.ox += dx * (1 - SR / len); st.oy += dy * (1 - SR / len); dx = p.x - st.ox; dy = p.y - st.oy; len = SR; }
+            st.x = len < 6 ? 0 : dx / SR; st.y = len < 6 ? 0 : dy / SR;
         } else if (e.pointerId === $.aim.id) { $.aim.sx = p.x; $.aim.sy = p.y; }
     });
     function up(e) {
@@ -849,7 +944,7 @@
     cv.addEventListener('pointercancel', up);
     cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-    /* ---------------------------------------------------------------- round, pause, loop */
+    /* -- round, pause, loop */
     function pause(text) {
         if ($.state !== 'play' || $.paused) return;
         $.paused = true;
@@ -868,7 +963,6 @@
         if (document.hidden) pause(T('Trò chơi dừng khi bạn rời thẻ.', 'The game pauses while the tab is hidden.'));
         else $.lt = performance.now();
     });
-    byId('sound').onclick = function () { sfx.unlock(); sfx.toggle(); soundLabel(); };
     function finish() {
         if ($.state !== 'play') return;
         $.state = 'over';
@@ -876,24 +970,46 @@
         byId('pause').hidden = true;
         releaseInput();
         updateHud();
-        var lv = $.level.current + 1;
-        round.end($.score, { text: T('Điểm lượt này · tới cấp ' + lv, 'Your score this round · reached level ' + lv) });
+        var lv = $.level.current + 1, record = $.score > best && $.score > 0;
+        if (record) { best = $.score; FX.confetti(); FX.sound('win'); } else FX.sound('lose');
+        round.end($.score, {
+            heading: record ? T('Điểm cao nhất lần này!', 'Best this session!') : undefined,
+            text: T('Tới cấp ' + lv + ' · phá ' + $.kills + ' vật', 'Reached level ' + lv + ' · ' + $.kills + ' destroyed'),
+        });
     }
     byId('stop').onclick = function () { if (round.playing()) finish(); };
 
+    var best = 0, rounds = 0;
     function frame(now) {
         requestAnimationFrame(frame);
-        if ($.state !== 'play' || $.paused || document.hidden) { $.lt = now; return; }
-        var dt = (now - $.lt) / (1000 / 60);
+        var dt = Math.min(4, Math.max(0.001, (now - $.lt) / (1000 / 60) || 1));
         $.lt = now;
-        $.dt = dt <= 0 ? 0.001 : Math.min(dt, 4);
+        if (document.hidden || $.paused) return;
+        if ($.state !== 'play') {
+            // Behind the start cover the field idles: shapes turn, the rim dashes run.
+            if ($.state === 'idle' && !reduced) { $.dt = dt; $.tick += dt; $.enemyOffsetMod += dt; render(); }
+            return;
+        }
+        if ($.freeze > 0) { $.freeze -= dt * 1000 / 60; return; }
+        $.dt = dt;
         update();
         if ($.state === 'play') { render(); updateHud(); }
+    }
+    /** A few shapes of every kind around the ship, for the start cover. */
+    function demo() {
+        for (var i = 0; i < 13; i++) {
+            var a = i / 13 * twopi + rand(-0.2, 0.2), d = rand(0.3, 0.46), e = spawnEnemy(i);
+            e.x = R + Math.cos(a) * d * $.cw; e.y = R + Math.sin(a) * d * $.ch; e.inView = 1;
+            if (e.radius > 40) e.radius = 40;
+            $.enemies.push(e);
+        }
+        $.levelPops.length = 0;
     }
 
     $.state = 'idle';
     resize();
     reset();
+    demo();
     render();
     updateHud();
     addEventListener('resize', resize);
@@ -902,13 +1018,15 @@
 
     var round = Round({
         title: T('Bắn sao trong vòng tròn', 'Star Raid'),
-        help: T('Phá các vật hình tròn đang lao tới, nhặt hộp sức mạnh và lên cấp. Laptop: WASD/mũi tên để bay, chuột để ngắm, giữ chuột để bắn (F tự bắn, P tạm dừng). Điện thoại: kéo nửa trái để bay, tàu tự bắn vật gần nhất; chạm-giữ nửa phải để ngắm.',
-            'Destroy the round objects flying at you, grab power boxes and level up. Laptop: WASD/arrows to fly, mouse to aim, hold the button to fire (F autofire, P pause). Phone: drag on the left half to fly; the ship fires at the nearest object, or touch and hold the right half to aim.'),
+        help: T('Bay trong vòng tròn, bắn tan các vật lao tới và trụ càng lâu càng tốt.', 'Fly inside the ring, blast the incoming shapes and last as long as you can.'),
         start: function () {
             sfx.unlock();
             releaseInput();
             resize();
             reset();
+            $.freeze = 0;
+            $.tut = rounds++ === 0 ? { move: 1, fire: 1, moved: 0, fired: 0, t: 0 } : null;
+            $.lastShake = 0;
             $.state = 'play';
             $.paused = false;
             byId('pause').hidden = true;
@@ -916,4 +1034,19 @@
             updateHud();
         },
     });
+
+    // Start cover: a small picture of the controls, for a phone (two thumbs) or a laptop.
+    (function () {
+        var touch = $.mode === 'touch', pic = document.createElement('div');
+        pic.className = 'ctl';
+        var stick = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#c4b5fd" stroke-width="3" opacity=".6"/><circle cx="40" cy="26" r="12" fill="#c4b5fd"/><path d="M32 4l-5 7h10zM32 60l-5-7h10zM4 32l7-5v10zM60 32l-7-5v10z" fill="#fbbf24"/></svg>';
+        var aim = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="rgba(56,189,248,.15)" stroke="#38bdf8" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M32 2v14M32 48v14M2 32h14M48 32h14" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg>';
+        var keys = '<span class="keys"><i></i><kbd>W</kbd><i></i><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>';
+        var mouse = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="52" rx="16" fill="#312e81" stroke="#c4b5fd" stroke-width="3"/><path d="M32 6v20H16v-4A16 16 0 0 1 32 6z" fill="#fbbf24"/><path d="M16 26h32M32 6v20" stroke="#c4b5fd" stroke-width="3"/></svg>';
+        pic.innerHTML = touch
+            ? '<div>' + stick + '<span>' + T('Ngón trái: kéo để bay', 'Left thumb: drag to fly') + '</span></div><div>' + aim + '<span>' + T('Tàu tự bắn · ngón phải giữ để ngắm', 'Auto-fire · hold right to aim') + '</span></div>'
+            : '<div>' + keys + '<span>' + T('WASD / mũi tên: bay', 'WASD / arrows: fly') + '</span></div><div>' + mouse + '<span>' + T('Chuột: ngắm, giữ để bắn', 'Mouse: aim, hold to fire') + '</span></div>';
+        var cover = document.querySelector('.cover'), go = cover.querySelector('.go');
+        cover.insertBefore(pic, go);
+    })();
 })();
