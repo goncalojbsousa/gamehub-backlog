@@ -6,12 +6,10 @@ export const metadata = { title: 'Đưa game HTML5 lên Game9K | Cổng studio',
 
 export default function StudioPage() {
     return (
-        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background">
             <Navbar />
             <StudioView />
-            <div className="mt-16">
-                <Footer />
-            </div>
+            <Footer />
         </main>
     );
 }

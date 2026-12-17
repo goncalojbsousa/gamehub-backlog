@@ -11,10 +11,10 @@ export function StudioClaims({ claims, onChange }: { claims: StudioClaimView[]; 
     if (!claims.length) return null;
     return (
         <section className="mt-5 border-t border-border_detail pt-4">
-            <h3 className="font-semibold text-color_text">{c.claimsTitle}</h3>
+            <h3 className="text-lg font-semibold text-color_text">{c.claimsTitle}</h3>
             <ul className="mt-2 space-y-4">
                 {claims.map((x) => (
-                    <li key={x.id} className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-color_text">
+                    <li key={x.id} className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-color_text">
                         <p className="font-semibold">{x.gameTitle}</p>
                         <p className="mt-1">
                             {x.status === 'HIDDEN' ? (x.canObject ? fill(c.claimHIDDEN, { n: x.daysLeft }) : c.claimSENT) : x.status === 'RESTORED' ? c.claimRESTORED : c.claimREMOVED}

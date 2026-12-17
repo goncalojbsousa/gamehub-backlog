@@ -65,7 +65,7 @@ export function StudioEdit({ studio, onSaved }: { studio: { id: string; name: st
     }
 
     return (
-        <form onSubmit={save} className="mt-3 w-full space-y-3 rounded-lg border border-border_detail p-3">
+        <form onSubmit={save} className="mt-3 w-full space-y-3 rounded-xl border border-border_detail p-3">
             <label className="block text-sm font-medium text-color_text">
                 {t('studio.name')}
                 <input className={`${input} mt-1`} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} minLength={2} maxLength={60} required />
@@ -155,8 +155,8 @@ export function StudioMembers({ studioId, onChange }: { studioId: string; onChan
     const freshLink = fresh && typeof window !== 'undefined' ? joinLink(window.location.origin, fresh.code) : '';
 
     return (
-        <div className="mt-4 border-t border-border_detail pt-4">
-            <h3 className="font-semibold text-color_text">
+        <div className="mt-6 border-t border-border_detail pt-5">
+            <h3 className="text-lg font-semibold text-color_text">
                 {c.membersTitle} <span className="text-sm font-normal text-color_text_sec">({data.members.length})</span>
             </h3>
             <p className="mt-1 text-sm text-color_text_sec">{c.membersLead}</p>
@@ -166,7 +166,7 @@ export function StudioMembers({ studioId, onChange }: { studioId: string; onChan
                         <span className="text-color_text">
                             {m.name ?? c.memberUnnamed}
                             {m.isYou && <span className="text-color_text_sec"> ({c.memberYou})</span>}
-                            <span className="block text-xs text-color_text_sec">
+                            <span className="block text-[13px] text-color_text_sec">
                                 {t(m.role === 'OWNER' ? 'studio.roleOwner' : 'studio.roleMember')} · {date(m.joinedAt)}
                             </span>
                         </span>
@@ -192,7 +192,7 @@ export function StudioMembers({ studioId, onChange }: { studioId: string; onChan
             </ul>
 
             {owner && (
-                <div className="mt-3 rounded-lg bg-color_main p-3">
+                <div className="mt-3 rounded-xl bg-color_main p-3">
                     <p className="text-sm font-medium text-color_text">{c.inviteTitle}</p>
                     <p className="mt-1 text-sm text-color_text_sec">{c.inviteLead}</p>
                     {fresh ? (
@@ -201,7 +201,7 @@ export function StudioMembers({ studioId, onChange }: { studioId: string; onChan
                             <p className="mt-1 text-sm text-color_text_sec">
                                 {c.inviteShown} {fill(c.inviteValid, { date: date(fresh.expiresAt) })}
                             </p>
-                            <p className="mt-2 break-all rounded-md border border-border_detail px-2 py-1 font-mono text-xs text-color_text_sec">{freshLink}</p>
+                            <p className="mt-2 break-all rounded-lg border border-border_detail px-2 py-1 font-mono text-[13px] text-color_text_sec">{freshLink}</p>
                             <div className="mt-2 flex flex-wrap gap-2">
                                 <button type="button" className={secondary} onClick={() => void copy(freshLink)}>
                                     {copied ? c.copied : c.copyLink}
@@ -272,15 +272,15 @@ export function StudioJoin({ onJoined }: { onJoined: () => void }) {
     }
 
     return (
-        <form onSubmit={join} className={`${card} mt-6 space-y-3`} aria-labelledby="join-studio">
-            <h2 id="join-studio" className="text-lg font-semibold text-color_text">
+        <form onSubmit={join} className={`${card} space-y-4`} aria-labelledby="join-studio">
+            <h2 id="join-studio" className="text-lg font-semibold leading-snug text-color_text">
                 {c.joinTitle}
             </h2>
             <p className="text-sm text-color_text_sec">{c.joinLead}</p>
             <label className="block text-sm font-medium text-color_text">
                 {c.joinCode}
                 <input
-                    className={`${input} mt-1 font-mono uppercase tracking-widest`}
+                    className={`${input} mt-1.5 font-mono uppercase`}
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     autoComplete="off"
@@ -288,7 +288,7 @@ export function StudioJoin({ onJoined }: { onJoined: () => void }) {
                     required
                 />
             </label>
-            <button type="submit" className={primary} disabled={busy}>
+            <button type="submit" className={`${primary} w-full`} disabled={busy}>
                 {c.join}
             </button>
             {message && (

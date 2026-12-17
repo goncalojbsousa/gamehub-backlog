@@ -14,8 +14,21 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 
-export function Manifesto({ variant }: { variant: 'hero' | 'line' | 'studio' }) {
+export function Manifesto({ variant, onBand = false }: { variant: 'hero' | 'line' | 'studio'; onBand?: boolean }) {
     const { t } = useLanguage();
+
+    // On the ink band of the studio pages (src/components/studio-ui): no box, the band is the frame.
+    if (variant === 'studio' && onBand) {
+        return (
+            <figure>
+                <figcaption className="text-[13px] font-semibold text-sui-mute">{t('manifesto.kicker')}</figcaption>
+                <p className="mt-2 font-serif text-xl italic leading-snug text-sui-ink sm:text-2xl">{t('manifesto.mission')}</p>
+                <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-sui-mute">
+                    {t('manifesto.build')} <strong className="font-semibold text-sui-ink">{t('manifesto.studio')}</strong>
+                </p>
+            </figure>
+        );
+    }
 
     if (variant === 'line') {
         return (

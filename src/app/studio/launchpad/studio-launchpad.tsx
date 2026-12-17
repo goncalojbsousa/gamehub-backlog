@@ -7,7 +7,9 @@ import { useSession } from 'next-auth/react';
 import { useCallback, useEffect, useState } from 'react';
 import { MAX_BUDGET, MAX_MILESTONES, MIN_BUDGET, canCancel, canDeliver, currentMilestone, vnDate, type PrivateRoundView } from '@/src/lib/launchpad/rules';
 import { useLaunchpadCopy } from '@/src/app/launchpad/copy';
-import { MilestoneList, RoundPill } from '@/src/app/launchpad/parts';
+import { MilestoneList, RoundPill, RoundProgress } from '@/src/app/launchpad/parts';
+import { cardImageUrl } from '@/src/data/playcombo';
+import { Bar, Cover, Hero, Icon, Note as TeamNote, Steps, Wrap, ui } from '@/src/components/studio-ui';
 import { fill } from '../copy';
 import { StudioGate, api, card, input, primary, secondary } from '../studio-shared';
 
@@ -19,7 +21,7 @@ interface Game {
 }
 type Failure = { error?: string; fields?: string[] };
 
-const label = 'block text-sm font-medium text-color_text';
+const label = ui.label;
 
 /** The first problem the server named, in words. */
 function useProblem() {
@@ -53,47 +55,73 @@ export function StudioLaunchpad() {
     };
     const free = data?.games.filter((g) => !g.busy) ?? [];
     return (
-        <div className="container mx-auto max-w-3xl px-4 py-6">
-            <Link href="/studio" className="inline-flex min-h-11 items-center text-sm text-color_accent hover:underline">‹ {c.stToStudio}</Link>
-            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{c.stTitle}</h1>
-            <p className="mt-2 text-color_text_sec">{c.stLead}</p>
-            {status !== 'loading' && (status !== 'authenticated' || blocked) && <StudioGate kind={blocked ? 'age' : 'signin'} next="/studio/launchpad" />}
-            {failed && <p className="mt-4 text-sm text-red-600">{c.err.generic}</p>}
-            {sent && <p role="status" className="mt-4 font-medium text-color_text">{c.stSent}</p>}
-            {data?.games.length === 0 && <p className={`${card} mt-6 text-color_text`}>{c.stNoGames}</p>}
+        <>
+            <Hero back={{ href: '/studio', label: c.stToStudio }} title={c.stTitle} lead={c.stLead} size="md" overlap />
+            <Wrap className="-mt-14 pb-14 sm:-mt-16 sm:pb-16">
+                <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+                    <div className="grid min-w-0 gap-6">
+                        {status !== 'loading' && (status !== 'authenticated' || blocked) && <StudioGate kind={blocked ? 'age' : 'signin'} next="/studio/launchpad" />}
+                        {failed && <p className={`${card} ${ui.error}`}>{c.err.generic}</p>}
+                        {sent && (
+                            <p role="status" className={`${card} flex items-center gap-3 font-medium text-color_text`}>
+                                <Icon name="check" className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                                {c.stSent}
+                            </p>
+                        )}
+                        {status === 'authenticated' && !data && !blocked && !failed && <div aria-hidden="true" className={`${card} h-64 animate-pulse motion-reduce:animate-none`} />}
+                        {data?.games.length === 0 && (
+                            <div className={`${card} flex gap-3 text-color_text`}>
+                                <Icon name="gamepad" className="mt-0.5 h-5 w-5 text-color_text_sec" />
+                                <p className="text-[17px] leading-relaxed">{c.stNoGames}</p>
+                            </div>
+                        )}
 
-            {data?.rounds.map((r) => (
-                <section key={r.id} className={`${card} mt-6`} aria-labelledby={`round-${r.id}`}>
-                    <h2 id={`round-${r.id}`} className="break-words text-lg font-semibold text-color_text">{r.gameTitle} {r.version}: {r.title}</h2>
-                    <p className="mt-1"><RoundPill status={r.status} /></p>
-                    {r.reviewNote && <Note text={r.reviewNote} />}
-                    {editing === r.id ? (
-                        <PlanForm games={[{ slug: r.gameSlug, title: r.gameTitle, studioName: r.studioName, busy: false }]} from={r} onDone={done} />
-                    ) : (
-                        <RoundWork round={r} onEdit={() => setEditing(r.id)} onChange={() => void load()} />
-                    )}
-                </section>
-            ))}
+                        {data?.rounds.map((r) => (
+                            <section key={r.id} className={`${card} shadow-lg`} aria-labelledby={`round-${r.id}`}>
+                                <div className="flex gap-4">
+                                    <Cover src={r.gameImage ? cardImageUrl(r.gameImage, 320) : null} className="hidden aspect-[16/10] w-36 flex-none rounded-xl sm:block" />
+                                    <div className="min-w-0">
+                                        <RoundPill status={r.status} />
+                                        <h2 id={`round-${r.id}`} className={`mt-2 break-words ${ui.h2}`}>{r.gameTitle} {r.version}: {r.title}</h2>
+                                    </div>
+                                </div>
+                                {r.reviewNote && <TeamNote label={c.stNote}>{r.reviewNote}</TeamNote>}
+                                {editing === r.id ? (
+                                    <PlanForm games={[{ slug: r.gameSlug, title: r.gameTitle, studioName: r.studioName, busy: false }]} from={r} onDone={done} />
+                                ) : (
+                                    <RoundWork round={r} onEdit={() => setEditing(r.id)} onChange={() => void load()} />
+                                )}
+                            </section>
+                        ))}
 
-            {free.length > 0 && (
-                <section className={`${card} mt-6`} aria-labelledby="new-plan">
-                    <h2 id="new-plan" className="text-lg font-semibold text-color_text">{c.stNew}</h2>
-                    {/* A fresh form after each plan sent. */}
-                    <PlanForm key={data?.rounds.length} games={data!.games} onDone={done} />
-                </section>
-            )}
-        </div>
+                        {free.length > 0 && (
+                            <section className={card} aria-labelledby="new-plan">
+                                <h2 id="new-plan" className={`flex items-center gap-2.5 ${ui.h2}`}>
+                                    <Icon name="plus" className="h-6 w-6 text-color_text_sec" />
+                                    {c.stNew}
+                                </h2>
+                                {/* A fresh form after each plan sent. */}
+                                <PlanForm key={data?.rounds.length} games={data!.games} onDone={done} />
+                            </section>
+                        )}
+                    </div>
+                    <aside className={`${card} lg:sticky lg:top-28`} aria-labelledby="lp-how">
+                        <h2 id="lp-how" className={`${ui.h3} mb-5`}>{c.stepsTitle}</h2>
+                        <Steps layout="column" steps={c.steps.map(([title, text]) => ({ title, text }))} />
+                        <Link href="/launchpad" className={`${ui.link} mt-4`}>
+                            {c.back}
+                            <Icon name="next" className="h-4 w-4" />
+                        </Link>
+                    </aside>
+                </div>
+            </Wrap>
+        </>
     );
 }
 
 function Note({ text }: { text: string }) {
     const { c } = useLaunchpadCopy();
-    return (
-        <p className="mt-3 whitespace-pre-line break-words rounded-md bg-color_main px-3 py-2 text-sm text-color_text">
-            <span className="font-semibold">{c.stNote}: </span>
-            {text}
-        </p>
-    );
+    return <TeamNote label={c.stNote}>{text}</TeamNote>;
 }
 
 function RoundWork({ round: r, onEdit, onChange }: { round: PrivateRoundView; onEdit: () => void; onChange: () => void }) {
@@ -118,46 +146,53 @@ function RoundWork({ round: r, onEdit, onChange }: { round: PrivateRoundView; on
     }
 
     return (
-        <div className="mt-4 space-y-4">
+        <div className="mt-5 space-y-5">
+            <RoundProgress round={r} size="lg" />
             {r.openedAt && (
-                <>
-                    <p className="text-sm text-color_text_sec">
-                        {fill(c.followers, { n: r.followers })} · {fill(c.supporters, { n: r.supporters })} · {fill(c.testers, { n: r.testers })}
-                        <br />
-                        {fill(c.stIntended, { amount: vnd(r.intendedVnd) })}
-                    </p>
-                    <Link href={`/launchpad/${r.id}`} className={`${secondary} inline-flex min-h-11 items-center`}>{c.stView}</Link>
-                </>
+                <div className={`${ui.inset} flex flex-wrap items-center justify-between gap-3`}>
+                    <div className="text-[15px] text-color_text">
+                        <p className="flex flex-wrap gap-x-4 gap-y-1">
+                            <span className="inline-flex items-center gap-1.5"><Icon name="users" className="h-4 w-4 text-color_text_sec" />{fill(c.followers, { n: r.followers })}</span>
+                            <span className="inline-flex items-center gap-1.5"><Icon name="heart" className="h-4 w-4 text-color_text_sec" />{fill(c.supporters, { n: r.supporters })}</span>
+                            <span className="inline-flex items-center gap-1.5"><Icon name="flask" className="h-4 w-4 text-color_text_sec" />{fill(c.testers, { n: r.testers })}</span>
+                        </p>
+                        <p className="mt-1 font-semibold">{fill(c.stIntended, { amount: vnd(r.intendedVnd) })}</p>
+                    </div>
+                    <Link href={`/launchpad/${r.id}`} className={secondary}>
+                        {c.stView}
+                        <Icon name="external" className="h-4 w-4" />
+                    </Link>
+                </div>
             )}
             <MilestoneList milestones={r.milestones} closed={!canCancel(r.status)} />
-            {r.status === 'CHANGES' && <button type="button" onClick={onEdit} className={`${primary} min-h-11`}>{c.stEdit}</button>}
+            {r.status === 'CHANGES' && <button type="button" onClick={onEdit} className={primary}>{c.stEdit}</button>}
             {current && canDeliver(r.status, current) && (
                 <form
-                    className="space-y-3 border-t border-border_detail pt-4"
+                    className="space-y-4 border-t border-border_detail pt-5"
                     onSubmit={(e) => {
                         e.preventDefault();
                         void send({ action: 'deliver', ...form });
                     }}
                 >
-                    <h3 className="font-semibold text-color_text">{fill(c.stDeliver, { n: current.position })}</h3>
+                    <h3 className={ui.h3}>{fill(c.stDeliver, { n: current.position })}</h3>
                     {current.reviewNote && <Note text={current.reviewNote} />}
                     <label className={label}>
                         {c.stEvidence}
-                        <input type="url" required pattern="https://.+" maxLength={500} className={`${input} mt-1`} value={form.evidenceUrl} onChange={(e) => setForm({ ...form, evidenceUrl: e.target.value })} />
+                        <input type="url" required pattern="https://.+" maxLength={500} className={`${input} mt-1.5`} value={form.evidenceUrl} onChange={(e) => setForm({ ...form, evidenceUrl: e.target.value })} />
                     </label>
                     <label className={label}>
                         {c.stReport}
-                        <textarea required minLength={20} maxLength={1000} rows={3} className={`${input} mt-1`} value={form.report} onChange={(e) => setForm({ ...form, report: e.target.value })} />
+                        <textarea required minLength={20} maxLength={1000} rows={3} className={`${input} mt-1.5`} value={form.report} onChange={(e) => setForm({ ...form, report: e.target.value })} />
                     </label>
-                    <button type="submit" disabled={busy} className={`${primary} min-h-11`}>{fill(c.stDeliver, { n: current.position })}</button>
+                    <button type="submit" disabled={busy} className={`${primary}`}>{fill(c.stDeliver, { n: current.position })}</button>
                 </form>
             )}
             {canCancel(r.status) && !stopping && (
-                <button type="button" onClick={() => setStopping(true)} className="block min-h-11 text-sm text-color_text_sec underline underline-offset-4 hover:text-color_text">{c.stCancel}</button>
+                <button type="button" onClick={() => setStopping(true)} className={ui.quiet}>{c.stCancel}</button>
             )}
             {stopping && (
                 <form
-                    className="space-y-3 border-t border-border_detail pt-4"
+                    className="space-y-4 border-t border-border_detail pt-5"
                     onSubmit={(e) => {
                         e.preventDefault();
                         if (window.confirm(c.stCancelConfirm)) void send({ action: 'cancel', reason });
@@ -165,12 +200,12 @@ function RoundWork({ round: r, onEdit, onChange }: { round: PrivateRoundView; on
                 >
                     <label className={label}>
                         {c.stCancelReason}
-                        <textarea required={!!r.openedAt} minLength={20} maxLength={1000} rows={3} className={`${input} mt-1`} value={reason} onChange={(e) => setReason(e.target.value)} />
+                        <textarea required={!!r.openedAt} minLength={20} maxLength={1000} rows={3} className={`${input} mt-1.5`} value={reason} onChange={(e) => setReason(e.target.value)} />
                     </label>
-                    <button type="submit" disabled={busy} className={`${secondary} min-h-11`}>{c.stCancel}</button>
+                    <button type="submit" disabled={busy} className={`${secondary}`}>{c.stCancel}</button>
                 </form>
             )}
-            {message && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{message}</p>}
+            {message && <p role="alert" className="text-[15px] text-color_error">{message}</p>}
         </div>
     );
 }
@@ -212,10 +247,10 @@ function PlanForm({ games, from, onDone }: { games: Game[]; from?: PrivateRoundV
     }
 
     return (
-        <form onSubmit={send} className="mt-4 space-y-4">
+        <form onSubmit={send} className="mt-5 space-y-5">
             <label className={label}>
                 {c.stGame}
-                <select className={`${input} mt-1`} value={form.gameSlug} onChange={set('gameSlug')} disabled={!!from}>
+                <select className={`${input} mt-1.5`} value={form.gameSlug} onChange={set('gameSlug')} disabled={!!from}>
                     {games.map((g) => (
                         <option key={g.slug} value={g.slug} disabled={g.busy}>{g.busy ? fill(c.stBusy, { title: g.title }) : g.title}</option>
                     ))}
@@ -224,63 +259,65 @@ function PlanForm({ games, from, onDone }: { games: Game[]; from?: PrivateRoundV
             <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
                 <label className={label}>
                     {c.stVersion}
-                    <input required maxLength={20} placeholder="1.1" className={`${input} mt-1`} value={form.version} onChange={set('version')} />
+                    <input required maxLength={20} placeholder="1.1" className={`${input} mt-1.5`} value={form.version} onChange={set('version')} />
                 </label>
                 <label className={label}>
                     {c.stName}
-                    <input required minLength={5} maxLength={80} className={`${input} mt-1`} value={form.title} onChange={set('title')} />
+                    <input required minLength={5} maxLength={80} className={`${input} mt-1.5`} value={form.title} onChange={set('title')} />
                 </label>
             </div>
             <label className={label}>
                 {c.stGoals}
-                <textarea required minLength={30} maxLength={1500} rows={4} className={`${input} mt-1`} value={form.goals} onChange={set('goals')} />
+                <textarea required minLength={30} maxLength={1500} rows={4} className={`${input} mt-1.5`} value={form.goals} onChange={set('goals')} />
             </label>
             <label className={label}>
                 {c.stBudget}
-                <input required type="number" inputMode="numeric" min={MIN_BUDGET} max={MAX_BUDGET} step={1} className={`${input} mt-1`} value={form.budgetVnd} onChange={set('budgetVnd')} />
-                <span className="mt-1 block font-normal text-color_text_sec">{c.stBudgetHint}</span>
+                <input required type="number" inputMode="numeric" min={MIN_BUDGET} max={MAX_BUDGET} step={1} className={`${input} mt-1.5`} value={form.budgetVnd} onChange={set('budgetVnd')} />
+                <span className={ui.hint}>{c.stBudgetHint}</span>
             </label>
             <label className={label}>
                 {c.stBudgetUse}
-                <textarea required minLength={20} maxLength={1000} rows={3} className={`${input} mt-1`} value={form.budgetUse} onChange={set('budgetUse')} />
+                <textarea required minLength={20} maxLength={1000} rows={3} className={`${input} mt-1.5`} value={form.budgetUse} onChange={set('budgetUse')} />
             </label>
             <label className={label}>
                 {c.stRisks}
-                <textarea required minLength={20} maxLength={1000} rows={3} className={`${input} mt-1`} value={form.risks} onChange={set('risks')} />
+                <textarea required minLength={20} maxLength={1000} rows={3} className={`${input} mt-1.5`} value={form.risks} onChange={set('risks')} />
             </label>
             <fieldset className="space-y-4">
-                <legend className="font-semibold text-color_text">{c.stMilestones}</legend>
-                <p className="text-sm text-color_text_sec">{c.stMilestoneHint}</p>
+                <legend className={ui.h3}>{c.stMilestones}</legend>
+                <p className="text-[15px] text-color_text_sec">{c.stMilestoneHint}</p>
                 {steps.map((s, i) => (
-                    <div key={i} className="space-y-3 rounded-lg border border-border_detail p-3">
+                    <div key={i} className="space-y-3 rounded-xl border border-border_detail bg-color_main p-4">
                         <label className={label}>
                             {fill(c.stDeliverable, { n: i + 1 })}
-                            <input required minLength={10} maxLength={300} className={`${input} mt-1`} value={s.deliverable} onChange={(e) => setStep(i, { deliverable: e.target.value })} />
+                            <input required minLength={10} maxLength={300} className={`${input} mt-1.5`} value={s.deliverable} onChange={(e) => setStep(i, { deliverable: e.target.value })} />
                         </label>
                         <div className="grid gap-3 sm:grid-cols-2">
                             <label className={label}>
                                 {c.stPercent}
-                                <input required type="number" inputMode="numeric" min={5} max={100} className={`${input} mt-1`} value={s.percent} onChange={(e) => setStep(i, { percent: e.target.value })} />
+                                <input required type="number" inputMode="numeric" min={5} max={100} className={`${input} mt-1.5`} value={s.percent} onChange={(e) => setStep(i, { percent: e.target.value })} />
                             </label>
                             <label className={label}>
                                 {c.stDue}
-                                <input required type="date" min={vnDate(new Date(Date.now() + 86_400_000))} className={`${input} mt-1`} value={s.dueOn} onChange={(e) => setStep(i, { dueOn: e.target.value })} />
+                                <input required type="date" min={vnDate(new Date(Date.now() + 86_400_000))} className={`${input} mt-1.5`} value={s.dueOn} onChange={(e) => setStep(i, { dueOn: e.target.value })} />
                             </label>
                         </div>
                         {steps.length > 1 && (
-                            <button type="button" onClick={() => setSteps(steps.filter((_, j) => j !== i))} className="min-h-11 text-sm text-color_text_sec underline underline-offset-4 hover:text-color_text">{fill(c.stRemove, { n: i + 1 })}</button>
+                            <button type="button" onClick={() => setSteps(steps.filter((_, j) => j !== i))} className={ui.quiet}>{fill(c.stRemove, { n: i + 1 })}</button>
                         )}
                     </div>
                 ))}
                 <div className="flex flex-wrap items-center gap-4">
                     {steps.length < MAX_MILESTONES && (
-                        <button type="button" onClick={() => setSteps([...steps, { deliverable: '', percent: String(Math.max(0, 100 - sum)), dueOn: '' }])} className={`${secondary} min-h-11`}>{c.stAdd}</button>
+                        <button type="button" onClick={() => setSteps([...steps, { deliverable: '', percent: String(Math.max(0, 100 - sum)), dueOn: '' }])} className={`${secondary}`}>{c.stAdd}</button>
                     )}
-                    <span className={`text-sm font-medium ${sum === 100 ? 'text-color_text' : 'text-amber-800 dark:text-amber-300'}`}>{fill(c.stSum, { n: sum })}</span>
+                    <div className="min-w-[12rem] flex-1">
+                        <Bar value={Math.min(100, sum)} label={fill(c.stSum, { n: sum })} />
+                    </div>
                 </div>
             </fieldset>
-            {message && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{message}</p>}
-            <button type="submit" disabled={busy} className={`${primary} min-h-11`}>{c.stSend}</button>
+            {message && <p role="alert" className="text-[15px] text-color_error">{message}</p>}
+            <button type="submit" disabled={busy} className={`${primary}`}>{c.stSend}</button>
         </form>
     );
 }

@@ -9,48 +9,54 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { ACTIVE_RULES } from '@/src/lib/studio/game-rules';
-import { card } from '../studio-shared';
+import { Band, Checklist, Hero, Icon, Pill, Wrap, ui } from '@/src/components/studio-ui';
 import { useStudioCopy } from '../copy';
 
 export function StudioRulesView() {
     const { t, locale } = useLanguage();
     const c = useStudioCopy();
     return (
-        <div className="container mx-auto max-w-3xl px-4 py-6">
-            <Link href="/studio" className="text-sm text-color_text_sec hover:underline">
-                ← {t('studio.title')}
-            </Link>
-            <h1 className="mt-3 text-2xl font-bold text-color_text sm:text-3xl">{c.rulesTitle}</h1>
-            <p className="mt-2 text-color_text_sec">{c.rulesLead}</p>
-            <ol className="mt-6 space-y-3">
-                {ACTIVE_RULES.map((r) => {
-                    const text = locale === 'vi' ? r.vi : r.en;
-                    return (
-                        <li key={r.code} id={r.code} className={`${card} scroll-mt-28`}>
-                            <p className="flex flex-wrap items-baseline gap-x-2">
-                                <span className="font-mono text-sm font-bold text-color_accent">{r.code}</span>
-                                <span className="font-semibold text-color_text">{text.title}</span>
-                                <span className="text-xs text-color_text_sec">
-                                    {c.rulesGate}: {t(`studio.gate.${r.gate}` as TranslationKey)}
-                                </span>
-                            </p>
-                            <p className="mt-1 text-sm text-color_text">{text.text}</p>
-                        </li>
-                    );
-                })}
-            </ol>
-            <section className={`${card} mt-6`} aria-labelledby="rules-numbers">
-                <h2 id="rules-numbers" className="font-semibold text-color_text">{c.rulesNumbersTitle}</h2>
-                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-color_text">
-                    {c.rulesNumbers.map((x) => (
-                        <li key={x}>{x}</li>
-                    ))}
-                </ul>
-            </section>
-            <p className="mt-4 flex flex-wrap gap-x-4">
-                <Link href="/studio/terms" className="inline-flex min-h-11 items-center font-medium text-color_accent underline underline-offset-4">{c.readTerms}</Link>
-                <Link href="/playground/test-game#report-rounds" className="inline-flex min-h-11 items-center font-medium text-color_accent underline underline-offset-4">g9k.js</Link>
-            </p>
-        </div>
+        <>
+            <Hero back={{ href: '/studio', label: t('studio.title') }} title={c.rulesTitle} lead={c.rulesLead} size="md" overlap />
+            <Wrap className="-mt-14 pb-14 sm:-mt-16 sm:pb-16">
+                <ol className="grid gap-4 md:grid-cols-2">
+                    {ACTIVE_RULES.map((r) => {
+                        const text = locale === 'vi' ? r.vi : r.en;
+                        return (
+                            <li key={r.code} id={r.code} className={`${ui.card} flex scroll-mt-28 flex-col target:ring-2 target:ring-sui-accent`}>
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="rounded-lg bg-sui-band px-2.5 py-1 font-mono text-[13px] font-bold text-sui-ink">{r.code}</span>
+                                    <Pill tone="neutral">
+                                        {c.rulesGate}: {t(`studio.gate.${r.gate}` as TranslationKey)}
+                                    </Pill>
+                                </div>
+                                <p className="mt-3 text-lg font-semibold leading-snug text-color_text">{text.title}</p>
+                                <p className="mt-2 text-[15px] leading-relaxed text-color_text">{text.text}</p>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </Wrap>
+            <Band tone="paper" label="rules-numbers">
+                <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+                    <h2 id="rules-numbers" className={ui.h2}>
+                        {c.rulesNumbersTitle}
+                    </h2>
+                    <div>
+                        <Checklist items={c.rulesNumbers} />
+                        <p className="mt-6 flex flex-wrap gap-x-6">
+                            <Link href="/studio/terms" className={ui.link}>
+                                <Icon name="file" className="h-4 w-4" />
+                                {c.readTerms}
+                            </Link>
+                            <Link href="/playground/test-game#report-rounds" className={ui.link}>
+                                <Icon name="gamepad" className="h-4 w-4" />
+                                g9k.js
+                            </Link>
+                        </p>
+                    </div>
+                </div>
+            </Band>
+        </>
     );
 }

@@ -44,9 +44,9 @@ export function toDeclaration(d: RightsDraft) {
     };
 }
 
-const label = 'block text-sm font-medium text-color_text';
-const hint = 'mt-1 block text-xs font-normal text-color_text_sec';
-const tick = 'flex min-h-11 items-center gap-3 text-sm text-color_text';
+const label = 'block text-[15px] font-medium text-color_text';
+const hint = 'mt-1 block text-[13px] font-normal text-color_text_sec';
+const tick = 'flex min-h-11 items-center gap-3 text-[15px] text-color_text';
 
 export function RightsFields({ value, onChange }: { value: RightsDraft; onChange: (next: RightsDraft) => void }) {
     const c = useStudioCopy();
@@ -54,8 +54,8 @@ export function RightsFields({ value, onChange }: { value: RightsDraft; onChange
     const restrictive = value.basis === 'OPEN_SOURCE' && isRestrictiveLicence(value.licence);
 
     return (
-        <fieldset className="space-y-4 rounded-lg border border-border_detail p-3">
-            <legend className="px-1 text-sm font-semibold text-color_text">{c.rightsTitle}</legend>
+        <fieldset className="space-y-4 rounded-xl border border-border_detail bg-color_main p-4 sm:p-5 [&>legend+*]:clear-both">
+            <legend className="float-left mb-1 w-full text-lg font-semibold text-color_text">{c.rightsTitle}</legend>
 
             <div>
                 <p className={label}>{c.basis}</p>
@@ -71,25 +71,25 @@ export function RightsFields({ value, onChange }: { value: RightsDraft; onChange
             {value.basis === 'OPEN_SOURCE' && (
                 <label className={label}>
                     {c.licence}
-                    <input className={`${input} mt-1`} value={value.licence} onChange={(e) => set('licence', e.target.value)} maxLength={40} aria-invalid={restrictive} required />
-                    <span className={restrictive ? 'mt-1 block text-xs font-normal text-red-600' : hint}>{restrictive ? c.restrictive : c.licenceHint}</span>
+                    <input className={`${input} mt-1.5`} value={value.licence} onChange={(e) => set('licence', e.target.value)} maxLength={40} aria-invalid={restrictive} required />
+                    <span className={restrictive ? 'mt-1 block text-[13px] font-normal text-color_error' : hint}>{restrictive ? c.restrictive : c.licenceHint}</span>
                 </label>
             )}
             {value.basis !== 'OWN' && (
                 <label className={label}>
                     {value.basis === 'LICENSED' ? c.proofLICENSED : c.proofOPEN_SOURCE}
-                    <input type="url" inputMode="url" className={`${input} mt-1`} value={value.proofUrl} onChange={(e) => set('proofUrl', e.target.value)} pattern="https://.+" placeholder="https://" maxLength={500} required />
+                    <input type="url" inputMode="url" className={`${input} mt-1.5`} value={value.proofUrl} onChange={(e) => set('proofUrl', e.target.value)} pattern="https://.+" placeholder="https://" maxLength={500} required />
                     <span className={hint}>{value.basis === 'LICENSED' ? c.proofLICENSEDHint : c.proofOPEN_SOURCEHint}</span>
                 </label>
             )}
             <label className={label}>
                 {c.thirdParty}
-                <textarea className={`${input} mt-1 min-h-20`} value={value.thirdParty} onChange={(e) => set('thirdParty', e.target.value)} minLength={2} maxLength={1000} required />
+                <textarea className={`${input} mt-1.5 min-h-20`} value={value.thirdParty} onChange={(e) => set('thirdParty', e.target.value)} minLength={2} maxLength={1000} required />
                 <span className={hint}>{c.thirdPartyHint}</span>
             </label>
             <label className={label}>
                 {c.ai}
-                <select className={`${input} mt-1`} value={value.ai} onChange={(e) => set('ai', e.target.value as RightsDraft['ai'])}>
+                <select className={`${input} mt-1.5`} value={value.ai} onChange={(e) => set('ai', e.target.value as RightsDraft['ai'])}>
                     {AI_USES.map((a) => (
                         <option key={a} value={a}>
                             {c[a]}
@@ -100,7 +100,7 @@ export function RightsFields({ value, onChange }: { value: RightsDraft; onChange
             {value.ai !== 'NONE' && (
                 <label className={label}>
                     {c.aiNote}
-                    <textarea className={`${input} mt-1 min-h-16`} value={value.aiNote} onChange={(e) => set('aiNote', e.target.value)} minLength={2} maxLength={500} required />
+                    <textarea className={`${input} mt-1.5 min-h-16`} value={value.aiNote} onChange={(e) => set('aiNote', e.target.value)} minLength={2} maxLength={500} required />
                 </label>
             )}
             <label className={tick}>
@@ -110,14 +110,14 @@ export function RightsFields({ value, onChange }: { value: RightsDraft; onChange
             {value.collectsData && (
                 <label className={label}>
                     {c.privacyUrl}
-                    <input type="url" inputMode="url" className={`${input} mt-1`} value={value.privacyUrl} onChange={(e) => set('privacyUrl', e.target.value)} pattern="https://.+" placeholder="https://" maxLength={500} required />
+                    <input type="url" inputMode="url" className={`${input} mt-1.5`} value={value.privacyUrl} onChange={(e) => set('privacyUrl', e.target.value)} pattern="https://.+" placeholder="https://" maxLength={500} required />
                 </label>
             )}
 
             <div className="grid gap-4 border-t border-border_detail pt-4 sm:grid-cols-2">
                 <label className={label}>
                     {c.signerKind}
-                    <select className={`${input} mt-1`} value={value.signerKind} onChange={(e) => set('signerKind', e.target.value as RightsDraft['signerKind'])}>
+                    <select className={`${input} mt-1.5`} value={value.signerKind} onChange={(e) => set('signerKind', e.target.value as RightsDraft['signerKind'])}>
                         {SIGNER_KINDS.map((k) => (
                             <option key={k} value={k}>
                                 {c[k]}
@@ -127,15 +127,15 @@ export function RightsFields({ value, onChange }: { value: RightsDraft; onChange
                 </label>
                 <label className={label}>
                     {c.country}
-                    <input className={`${input} mt-1`} value={value.country} onChange={(e) => set('country', e.target.value)} autoComplete="country-name" minLength={2} maxLength={60} required />
+                    <input className={`${input} mt-1.5`} value={value.country} onChange={(e) => set('country', e.target.value)} autoComplete="country-name" minLength={2} maxLength={60} required />
                 </label>
                 <label className={label}>
                     {c.legalName}
-                    <input className={`${input} mt-1`} value={value.legalName} onChange={(e) => set('legalName', e.target.value)} minLength={2} maxLength={120} required />
+                    <input className={`${input} mt-1.5`} value={value.legalName} onChange={(e) => set('legalName', e.target.value)} minLength={2} maxLength={120} required />
                 </label>
                 <label className={label}>
                     {c.signerName}
-                    <input className={`${input} mt-1`} value={value.signerName} onChange={(e) => set('signerName', e.target.value)} autoComplete="name" minLength={2} maxLength={120} required />
+                    <input className={`${input} mt-1.5`} value={value.signerName} onChange={(e) => set('signerName', e.target.value)} autoComplete="name" minLength={2} maxLength={120} required />
                 </label>
             </div>
             <label className={tick}>
@@ -152,7 +152,7 @@ export function RightsFields({ value, onChange }: { value: RightsDraft; onChange
                     .
                 </span>
             </label>
-            <p className="text-xs text-color_text_sec">{c.signNote}</p>
+            <p className="text-[13px] text-color_text_sec">{c.signNote}</p>
         </fieldset>
     );
 }

@@ -9,12 +9,10 @@ export const metadata = {
 
 export default function StudioRulesPage() {
     return (
-        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background">
             <Navbar />
             <StudioRulesView />
-            <div className="mt-16">
-                <Footer />
-            </div>
+            <Footer />
         </main>
     );
 }

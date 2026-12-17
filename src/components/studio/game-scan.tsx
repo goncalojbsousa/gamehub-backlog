@@ -137,7 +137,7 @@ export function GameScan({ url, title = '', embedded = false, onReport }: { url:
     const site = typeof window === 'undefined' ? '' : window.location.origin;
     const wrong = done ? SCAN_IDS.filter((id) => done.checks[id] === 'fail' || (id === 'rounds' && done.rounds === 'portal')) : [];
     return (
-        <section aria-live="polite" className="rounded-lg border border-border_detail bg-color_main p-3 text-sm text-color_text">
+        <section aria-live="polite" className="rounded-xl border border-border_detail bg-color_main p-3 text-sm text-color_text">
             <div className="flex items-center justify-between gap-3">
                 <p className="font-semibold">{c.title}</p>
                 {state !== 'running' ? (
@@ -148,7 +148,7 @@ export function GameScan({ url, title = '', embedded = false, onReport }: { url:
             {state === 'failed' ? <p className="text-color_text_sec">{c.failed}</p> : null}
             {done && wrong.length === 0 ? <p>{c.clean}</p> : null}
             {done ? (
-                <details className="mt-2 text-xs" open={wrong.length > 0}>
+                <details className="mt-2 text-[13px]" open={wrong.length > 0}>
                     <summary className="cursor-pointer text-color_text_sec">{c.seen.replace('{n}', String(SCAN_IDS.length)).replace('{ok}', String(SCAN_IDS.filter((id) => done.checks[id] === 'pass').length))}</summary>
                     <ul className="mt-1 space-y-0.5">
                         {SCAN_IDS.map((id) => (
@@ -166,7 +166,7 @@ export function GameScan({ url, title = '', embedded = false, onReport }: { url:
                     <ul className="mt-2 space-y-2">
                         {wrong.map((id) => (
                             <li key={id}>
-                                <span className={`mr-2 rounded-full px-2 py-0.5 text-xs font-medium ${BLOCKING.includes(id) ? 'bg-rose-700 text-white' : 'bg-amber-200 text-amber-900 dark:bg-amber-800 dark:text-amber-50'}`}>
+                                <span className={`mr-2 rounded-full px-2 py-0.5 text-[13px] font-medium ${BLOCKING.includes(id) ? 'bg-rose-700 text-white' : 'bg-amber-200 text-amber-900 dark:bg-amber-800 dark:text-amber-50'}`}>
                                     {BLOCKING.includes(id) ? c.must : c.should}
                                 </span>
                                 {id === 'rounds' && done.rounds === 'portal' ? c.portal : c.fix[id].replace('{site}', site)}
