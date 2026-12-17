@@ -112,6 +112,9 @@ test('one migration for J3: moments seen, JOURNEY share links', () => {
 test('group page: journey hub instead of coordinates and theme; the moment never on a game page', () => {
     const view = read('src/app/friends/[id]/group-view.tsx');
     assert.doesNotMatch(view, /CoordChips|SignLine|posText|planet\.theme\b/);
+    // One progress system: the stage, not the old weekly level.
+    assert.doesNotMatch(view, /'s1\.level'|'s1\.goalLeft'|'s1\.goalDone'|'s1\.decorNone'/);
+    assert.match(view, /'j3\.hub\.stageOf'/);
     assert.match(view, /<JourneyPanel /);
     assert.match(view, /<MomentHost /);
     for (const dir of ['src/app/play', 'src/app/game', 'src/components/play']) {

@@ -4747,6 +4747,10 @@ const ar: Catalogue = {
         "يستغرق ضوء الشمس نحو 8 دقائق ليصل إلى الأرض.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "تبقّى {days} أيام · نقاط XP هذا الأسبوع تدفع المركبة أيضًا",
+    "j3.week.done":
+        "تحقق هدف الأسبوع! تواصل نقاط XP دفع المركبة.",
     "j3.motto":
         "عالم في القلب أو في العقل",
     "j3.born":

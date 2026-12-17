@@ -36,6 +36,7 @@ import { GoalBar } from '@/src/components/group/planet-bits';
 import { JourneyPanel } from '@/src/components/journey/hub/journey-panel';
 import { MomentHost } from '@/src/components/journey/hub/moment-host';
 import { useJourney } from '@/src/components/journey/hub/use-journey';
+import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { PlanetLog } from '@/src/components/group/planet-log';
 import { StoryEntry } from '@/src/components/story/story-entry';
 import { StoryLanterns } from '@/src/components/story/story-lanterns';
@@ -189,7 +190,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <h1 className="min-w-0 break-words text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
                 <p className="text-sm text-color_text_sec">
-                    {t('friends.members', { n: board.rows.length })} · {t('s1.level', { n: planet.level })}
+                    {t('friends.members', { n: board.rows.length })}
+                    {/* H1: the stage, not the old weekly level (it no longer opens anything). */}
+                    {journey.data ? ` · ${t('j3.hub.stageOf', { n: Math.min(journey.data.done + 1, STAGE_COUNT), total: STAGE_COUNT })}` : null}
                 </p>
             </div>
 
@@ -243,9 +246,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                             </li>
                                         ))}
                                     </ul>
-                                ) : (
-                                    <p className="text-xs text-color_text_sec">{t('s1.decorNone')}</p>
-                                )}
+                                ) : null}
                             </section>
                         </div>
 
@@ -278,7 +279,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                         <h2 id="fr-goal" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.goalTitle')}</h2>
                                         <p className="mt-1 text-xl font-bold text-color_text">{t('s1.weekXp', { xp: fmt(week.xp), goal: fmt(week.goal) })}</p>
                                         <p className="mt-1 text-sm text-color_text_sec">
-                                            {week.reached ? t('s1.goalDone', { level: planet.level }) : t('s1.goalLeft', { days: week.daysLeft, level: Math.min(99, planet.level + 1) })}
+                                            {week.reached ? t('j3.week.done') : t('j3.week.left', { days: week.daysLeft })}
                                         </p>
                                     </div>
                                 </div>

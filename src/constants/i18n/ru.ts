@@ -4747,6 +4747,10 @@ const ru: Catalogue = {
         "Свет Солнца идёт до Земли около 8 минут.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "Осталось {days} дн. · XP этой недели двигает и корабль",
+    "j3.week.done":
+        "Цель недели достигнута! XP продолжает двигать корабль.",
     "j3.motto":
         "Мир в сердце или в голове",
     "j3.born":

@@ -4747,6 +4747,10 @@ const zh: Catalogue = {
         "太阳光大约 8 分钟才到达地球。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "还剩 {days} 天 · 本周的 XP 也会推动飞船前进",
+    "j3.week.done":
+        "本周目标达成！XP 会继续推动飞船。",
     "j3.motto":
         "心中的世界，还是脑中的世界",
     "j3.born":

@@ -11,7 +11,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
-import { homeCardVisible, type JourneyPayload } from './model';
+import type { JourneyPayload } from './model';
 
 const JourneyHomeCard = dynamic(() => import('./home-card').then((m) => m.JourneyHomeCard), { ssr: false });
 
@@ -55,5 +55,6 @@ export function JourneyHomeCardLoader() {
         };
     }, [identity]);
 
-    return homeCardVisible(data) && data ? <JourneyHomeCard data={data} /> : null;
+    // Same rule as homeCardVisible() in ./model, inlined so the home bundle does not carry the stage table.
+    return data && (data.xp > 0 || data.done > 0) ? <JourneyHomeCard data={data} /> : null;
 }

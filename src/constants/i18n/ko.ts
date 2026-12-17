@@ -4747,6 +4747,10 @@ const ko: Catalogue = {
         "햇빛은 지구까지 약 8분 걸려요.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "{days}일 남음 · 이번 주 XP는 우주선도 앞으로 보내요",
+    "j3.week.done":
+        "이번 주 목표 달성! XP는 계속 우주선을 움직여요.",
     "j3.motto":
         "마음속 세계, 머릿속 세계",
     "j3.born":
