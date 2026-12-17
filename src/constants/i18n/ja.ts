@@ -4667,6 +4667,160 @@ const ja: Catalogue = {
         "太陽の光は地球に届くまで約8分かかる。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "心の中の世界、頭の中の世界",
+    "j3.born":
+        "{name} の地球が生まれました！友だちを船に招待しよう。",
+    "j3.stage.earth":
+        "地球",
+    "j3.stage.moon":
+        "月",
+    "j3.stage.mars":
+        "火星",
+    "j3.stage.venus":
+        "金星",
+    "j3.stage.mercury":
+        "水星",
+    "j3.stage.jupiter":
+        "木星",
+    "j3.stage.saturn":
+        "土星",
+    "j3.stage.uranus":
+        "天王星",
+    "j3.stage.neptune":
+        "海王星",
+    "j3.stage.sun":
+        "太陽",
+    "j3.chip.earth":
+        "地球が完成！風も雨も木も村も、いっしょに動き出したよ。",
+    "j3.chip.moon":
+        "月がコレクションに！重力は地球の約6分の1しかないよ。",
+    "j3.chip.mars":
+        "火星が赤いのは鉄さびのちりのせい。ぼくらの船が手に入れたよ！",
+    "j3.chip.venus":
+        "金星は濃いCO₂の空気で400°C以上。手に入れたよ！",
+    "j3.chip.mercury":
+        "水星は太陽にいちばん近く、1年はたった88日。コレクション入り！",
+    "j3.chip.jupiter":
+        "木星はいちばん大きな惑星。大赤斑は巨大な嵐なんだ！",
+    "j3.chip.saturn":
+        "土星の環は氷と岩でできているよ。ぼくらの船が手に入れた！",
+    "j3.chip.uranus":
+        "天王星は約98°かたむいて、太陽のまわりを転がるみたい。クリア！",
+    "j3.chip.neptune":
+        "海王星には太陽系でいちばん強い風がふくよ。手に入れた！",
+    "j3.chip.sun":
+        "太陽はいちばん近い恒星。シーズン1、ぜんぶクリア！",
+    "j3.road.done":
+        "クリア",
+    "j3.road.current":
+        "進行中",
+    "j3.road.waiting":
+        "準備中",
+    "j3.road.later":
+        "まだ先",
+    "j3.hub.title":
+        "太陽系の旅",
+    "j3.hub.stageOf":
+        "ステージ {n}/{total}",
+    "j3.hub.seasonDone":
+        "シーズン1クリア：太陽系ぜんぶ！",
+    "j3.hub.seasonDoneNote":
+        "シーズン2では船が天の川銀河へ。XPはたまり続けるよ。",
+    "j3.hub.building":
+        "{stage}へ向けて船を準備中",
+    "j3.hub.buildingDate":
+        "{date} 公開予定。XPはたまり続け、公開したらすぐ使われるよ。",
+    "j3.hub.buildingSoon":
+        "新しいステージはもうすぐ。XPはたまり続けるよ。",
+    "j3.hub.challengeEarth":
+        "チャレンジ：地球をぜんぶ開こう",
+    "j3.hub.challenge":
+        "チャレンジ：{stage}を手に入れよう",
+    "j3.hub.ruleGroup":
+        "1人 {xp} XP · {n}人で計算",
+    "j3.hub.ruleSolo":
+        "ひとり乗りの船：このステージは {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "遊んでXPを集めよう",
+    "j3.hub.road":
+        "10ステージの道",
+    "j3.hub.collection":
+        "コレクション",
+    "j3.hub.collectionNone":
+        "まだ空っぽ。地球をクリアすると最初の惑星になるよ。",
+    "j3.hub.system":
+        "本当の位置で太陽系を見る",
+    "j3.hub.passport":
+        "パスポート",
+    "j3.passport.title":
+        "パスポート・スタンプ10個",
+    "j3.passport.count":
+        "スタンプ {n}/{total}",
+    "j3.passport.share":
+        "シェア",
+    "j3.share.opening":
+        "太陽系の旅を開いています…",
+    "j3.share.me":
+        "ぼく",
+    "j3.share.family":
+        "うちの家族",
+    "j3.share.group":
+        "{name} チーム",
+    "j3.share.text":
+        "{who}がGame9Kで{stage}の探検をクリア・ステージ {n}/{total}！心の中の世界、頭の中の世界。",
+    "j3.moment.skip":
+        "スキップ",
+    "j3.moment.stage":
+        "ステージ {n}/{total}",
+    "j3.moment.title":
+        "{stage}を手に入れた！",
+    "j3.moment.orderGroup":
+        "このステージをクリアした {n} 番目のグループ",
+    "j3.moment.orderFamily":
+        "このステージをクリアした {n} 番目の家族",
+    "j3.moment.orderSolo":
+        "このステージをクリアした {n} 番目のひとり船",
+    "j3.moment.signal":
+        "{stage}から信号がまたたいている…",
+    "j3.moment.signalEnd":
+        "太陽系の外で、シーズン2が待っている…",
+    "j3.moment.share":
+        "カードをシェア",
+    "j3.moment.review":
+        "{stage}をもう一度見る",
+    "j3.moment.continue":
+        "つづける",
+    "j3.me.title":
+        "あなたの船",
+    "j3.me.firstStep":
+        "1回遊ぶと船に最初のXPが入るよ。アカウントはいらない。",
+    "j3.me.groups":
+        "グループの船",
+    "j3.me.groupsNone":
+        "友だちや家族のグループに入ると、グループの船も持てるよ。",
+    "j3.me.groupsCta":
+        "友だちグループ",
+    "j3.me.family":
+        "家族・{n}人",
+    "j3.me.friends":
+        "友だち・{n}人",
+    "j3.group.title":
+        "{name} の旅",
+    "j3.err.load":
+        "旅を読みこめませんでした。もう一度試すか、先に遊んでね。",
+    "j3.err.retry":
+        "もう一度",
+    "j3.home.title":
+        "あなたの船・太陽系の旅",
+    "j3.home.line":
+        "ステージ {n}/{total}・{stage}",
+    "j3.home.fresh":
+        "{stage}を手に入れたよ！タップして見てね。",
+    "j3.home.goal":
+        "いまのチャレンジ",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

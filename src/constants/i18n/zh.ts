@@ -4667,6 +4667,160 @@ const zh: Catalogue = {
         "太阳光大约 8 分钟才到达地球。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "心中的世界，还是脑中的世界",
+    "j3.born":
+        "{name} 拥有了自己的地球！邀请朋友一起登船吧。",
+    "j3.stage.earth":
+        "地球",
+    "j3.stage.moon":
+        "月球",
+    "j3.stage.mars":
+        "火星",
+    "j3.stage.venus":
+        "金星",
+    "j3.stage.mercury":
+        "水星",
+    "j3.stage.jupiter":
+        "木星",
+    "j3.stage.saturn":
+        "土星",
+    "j3.stage.uranus":
+        "天王星",
+    "j3.stage.neptune":
+        "海王星",
+    "j3.stage.sun":
+        "太阳",
+    "j3.chip.earth":
+        "地球完成啦！风、雨、树木和村庄现在一起运转。",
+    "j3.chip.moon":
+        "月球加入收藏！那里的重力只有地球的约六分之一。",
+    "j3.chip.mars":
+        "火星是红色的，因为有铁锈尘埃。我们的飞船收集到它了！",
+    "j3.chip.venus":
+        "金星因为浓厚的二氧化碳大气，温度超过400°C。收集完成！",
+    "j3.chip.mercury":
+        "水星离太阳最近，一年只有88天。已加入收藏！",
+    "j3.chip.jupiter":
+        "木星是太阳系最大的行星。大红斑是一场巨大的风暴！",
+    "j3.chip.saturn":
+        "土星环全是冰和岩石。我们的飞船收集完成！",
+    "j3.chip.uranus":
+        "天王星倾斜近98°，像是绕着太阳滚动。本阶段完成！",
+    "j3.chip.neptune":
+        "海王星上的风是太阳系中最强的。收集完成！",
+    "j3.chip.sun":
+        "太阳是离我们最近的恒星。第一季全部完成！",
+    "j3.road.done":
+        "已完成",
+    "j3.road.current":
+        "进行中",
+    "j3.road.waiting":
+        "建造中",
+    "j3.road.later":
+        "尚未到达",
+    "j3.hub.title":
+        "太阳系之旅",
+    "j3.hub.stageOf":
+        "第 {n}/{total} 站",
+    "j3.hub.seasonDone":
+        "第一季完成：整个太阳系！",
+    "j3.hub.seasonDoneNote":
+        "第二季将带飞船前往银河系。XP 会继续累积。",
+    "j3.hub.building":
+        "飞船正在为前往{stage}而建造",
+    "j3.hub.buildingDate":
+        "预计 {date} 开放。XP 会继续累积，开放后立即计入。",
+    "j3.hub.buildingSoon":
+        "新阶段即将开放。XP 会继续累积。",
+    "j3.hub.challengeEarth":
+        "挑战：完整解锁地球",
+    "j3.hub.challenge":
+        "挑战：收集{stage}",
+    "j3.hub.ruleGroup":
+        "每人贡献 {xp} XP · 按 {n} 人计算",
+    "j3.hub.ruleSolo":
+        "单人飞船：本阶段 {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "玩游戏贡献 XP",
+    "j3.hub.road":
+        "10 站之路",
+    "j3.hub.collection":
+        "收藏",
+    "j3.hub.collectionNone":
+        "暂时为空。完成地球后，它就是第一个收藏的行星。",
+    "j3.hub.system":
+        "按真实坐标查看太阳系",
+    "j3.hub.passport":
+        "护照",
+    "j3.passport.title":
+        "护照 · 10 枚印章",
+    "j3.passport.count":
+        "{n}/{total} 枚印章",
+    "j3.passport.share":
+        "分享",
+    "j3.share.opening":
+        "正在打开太阳系之旅…",
+    "j3.share.me":
+        "我",
+    "j3.share.family":
+        "我们家",
+    "j3.share.group":
+        "{name} 小组",
+    "j3.share.text":
+        "{who}在 Game9K 上探索完了{stage} · 第 {n}/{total} 站！心中的世界，还是脑中的世界。",
+    "j3.moment.skip":
+        "跳过",
+    "j3.moment.stage":
+        "第 {n}/{total} 站",
+    "j3.moment.title":
+        "已收集{stage}！",
+    "j3.moment.orderGroup":
+        "第 {n} 个完成本阶段的好友组",
+    "j3.moment.orderFamily":
+        "第 {n} 个完成本阶段的家庭",
+    "j3.moment.orderSolo":
+        "第 {n} 艘完成本阶段的单人飞船",
+    "j3.moment.signal":
+        "来自{stage}的信号正在闪烁…",
+    "j3.moment.signalEnd":
+        "在太阳系边缘，第二季正在等待…",
+    "j3.moment.share":
+        "分享卡片",
+    "j3.moment.review":
+        "回顾{stage}",
+    "j3.moment.continue":
+        "继续",
+    "j3.me.title":
+        "你的飞船",
+    "j3.me.firstStep":
+        "玩完一局，飞船就能获得第一份 XP。无需账号。",
+    "j3.me.groups":
+        "你的小组飞船",
+    "j3.me.groupsNone":
+        "加入好友组或家庭组，还能拥有小组飞船。",
+    "j3.me.groupsCta":
+        "好友组",
+    "j3.me.family":
+        "家庭 · {n} 人",
+    "j3.me.friends":
+        "好友 · {n} 人",
+    "j3.group.title":
+        "{name} 的旅程",
+    "j3.err.load":
+        "旅程加载失败。请重试，或先玩一局游戏。",
+    "j3.err.retry":
+        "重试",
+    "j3.home.title":
+        "你的飞船 · 太阳系之旅",
+    "j3.home.line":
+        "第 {n}/{total} 站 · {stage}",
+    "j3.home.fresh":
+        "刚收集到{stage}！点击查看。",
+    "j3.home.goal":
+        "当前挑战",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

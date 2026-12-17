@@ -3,9 +3,12 @@
 /**
  * C3 · `/friends/[id]` and `/family/[id]`: the group is a planet (S1 · design v5 N4, N5).
  *
- * Top: the planet (HD picture, "Xem 3D" on a device that can carry it), its coordinates,
- * sign and decorations; the weekly goal the whole group fills, the group streak, who gave
- * what this week (no ranks: nobody is last) and one big "Play to give XP" button.
+ * Top (H1 · Hành trình, tài liệu 23 mục 4a): the group's Earth (HD picture, "Xem 3D" on a
+ * device that can carry it) and decorations beside the journey hub — the ten stages, the one
+ * challenge open now with its XP and target, one big "Play to give XP" button, the collection
+ * and the way to the Solar System; then the weekly goal, the group streak, who gave what this
+ * week (no ranks: nobody is last). No coordinates and no theme name any more (H6). The H3
+ * moment plays here once per member after a stage completes.
  * Below, as before: invites with QR, the family panel, my settings and leaving; plus the
  * planet settings (owner and deputies) and the planet log (everyone).
  * Layout (skill game9k-screen-space): a phone gets one column, planet and "play" first,
@@ -28,9 +31,11 @@ import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
 import { PLANET_THEMES, groupPlanetTheme } from '@/src/lib/planet/themes';
-import { posText } from '@/src/lib/planet/coords';
 import { DECORATION_ICON } from '@/src/lib/friends/planet-rewards';
-import { CoordChips, GoalBar, SignLine } from '@/src/components/group/planet-bits';
+import { GoalBar } from '@/src/components/group/planet-bits';
+import { JourneyPanel } from '@/src/components/journey/hub/journey-panel';
+import { MomentHost } from '@/src/components/journey/hub/moment-host';
+import { useJourney } from '@/src/components/journey/hub/use-journey';
 import { PlanetLog } from '@/src/components/group/planet-log';
 import { StoryEntry } from '@/src/components/story/story-entry';
 import { StoryLanterns } from '@/src/components/story/story-lanterns';
@@ -76,6 +81,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const [copied, setCopied] = useState(false);
     const [born, setBorn] = useState(false);
     const [celebrate, setCelebrate] = useState(false);
+    const journey = useJourney({ kind: 'group', id });
 
     const load = useCallback(async () => {
         const r = await api<Board>(`/api/friends/${id}`);
@@ -132,11 +138,11 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const owner = me?.role === 'OWNER';
     const editor = owner || me?.role === 'DEPUTY';
     const live = board.invite;
-    const at = planet.pos ? `&at=${posText(planet.pos)}` : '';
-    const joinUrl = live ? `${window.location.origin}${BASE[board.kind]}?code=${live.code}${at}` : '';
+    const joinUrl = live ? `${window.location.origin}${BASE[board.kind]}?code=${live.code}` : '';
     const time = (iso: string) => new Date(iso).toLocaleString(locale, { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' });
     const fmt = (n: number) => n.toLocaleString(locale);
-    const theme = PLANET_THEMES.find((x) => x.id === planet.theme) ?? groupPlanetTheme(board.id);
+    // H1: the group's planet is the Earth, for every group (tài liệu 23, mục 4a).
+    const theme = PLANET_THEMES.find((x) => x.id === 'earth') ?? groupPlanetTheme(board.id);
     const maxGiven = Math.max(1, ...board.rows.map((r) => r.given ?? 0));
     const week = planet.week;
     const pct = Math.min(100, Math.round((week.xp / Math.max(1, week.goal)) * 100));
@@ -184,12 +190,6 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
         <div className="mx-auto w-full max-w-[1680px] px-4 py-4 sm:py-6 lg:px-6 2xl:px-8">
             <header className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <Link href={BASE[kind]} className="inline-flex min-h-11 items-center text-sm text-color_text_sec hover:text-color_text">← {t(TITLE[kind])}</Link>
-                {planet.pos ? (
-                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 lg:order-last lg:ml-auto">
-                        <CoordChips pos={planet.pos} />
-                        {planet.sign ? <SignLine sign={planet.sign} /> : null}
-                    </p>
-                ) : null}
             </header>
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <h1 className="min-w-0 break-words text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
@@ -198,14 +198,11 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                 </p>
             </div>
 
-            {born && planet.pos ? (
+            {born ? (
                 <section aria-live="polite" className="mt-4 rounded-xl border border-violet-400/40 bg-violet-500/10 p-4">
-                    <p className="font-semibold text-color_text">{t('s1.born', { name: board.name, x: planet.pos.x, y: planet.pos.y, z: planet.pos.z })}</p>
+                    <p className="font-semibold text-color_text">{t('j3.born', { name: board.name })}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                         <button type="button" className={primary} onClick={goToInvite}>{t('s1.bornInvite')}</button>
-                        {planet.canMove ? (
-                            <button type="button" className={secondary} disabled={busy} onClick={() => void move()}>{t('s1.move')}</button>
-                        ) : null}
                         <button type="button" className="px-2 text-sm text-color_text_sec hover:underline" onClick={() => setBorn(false)}>{t('planet.close')}</button>
                     </div>
                 </section>
@@ -258,6 +255,11 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         </div>
 
                         <div className="grid min-w-0 gap-4 *:mt-0 sm:grid-cols-2 xl:grid-cols-1">
+                            {journey.data ? (
+                                <div className="min-w-0 sm:col-span-2 xl:col-span-1">
+                                    <JourneyPanel data={journey.data} base={`/friends/${board.id}`} passportHref={`/friends/${board.id}/journey#passport`} />
+                                </div>
+                            ) : null}
                             <section aria-labelledby="fr-goal" className={card}>
                                 <div className="flex items-center gap-4">
                                     <svg viewBox="0 0 36 36" className="h-16 w-16 flex-none -rotate-90 sm:h-20 sm:w-20" aria-hidden>
@@ -285,12 +287,15 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                         </p>
                                     </div>
                                 </div>
-                                <Link
-                                    href="/daily"
-                                    className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                                >
-                                    <span aria-hidden>▶</span> {t('s1.playCta')}
-                                </Link>
+                                {/* The journey hub carries the one big "play" button; without it (still loading or failed) it stays here. */}
+                                {journey.data ? null : (
+                                    <Link
+                                        href="/daily"
+                                        className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                                    >
+                                        <span aria-hidden>▶</span> {t('s1.playCta')}
+                                    </Link>
+                                )}
                                 <p className="mt-2 text-xs text-color_text_sec">{t('s1.goalRule')}</p>
                             </section>
 
@@ -439,6 +444,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
             </div>
 
             {message ? <p role="alert" className="mt-4 text-sm text-red-600">{message}</p> : null}
+
+            {/* H3: the moment waits for the level-up screen, so two celebrations never stack. */}
+            {journey.data && !celebrate ? <MomentHost data={journey.data} base={`/friends/${board.id}`} markSeen={journey.markSeen} /> : null}
 
             {celebrate && last ? (
                 <LevelUp

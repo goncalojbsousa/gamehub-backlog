@@ -5,6 +5,7 @@ import { requestBase, shareCopy, shareTarget } from '@/src/lib/share/meta';
 import { ShareLanding } from './share-landing';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapCopy } from '@/src/lib/recap/copy';
+import { journeyCard } from '@/src/lib/share/journey';
 
 interface PageProps {
     params: Promise<{ code: string }>;
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { code } = await params;
     const link = await load(code);
     const shared = link?.kind === 'RECAP' ? await recapForShare(code).catch(() => null) : null;
-    const copy = shared ? recapCopy(shared.recap, shared.nickname) : await shareCopy(link);
+    // H1 · J3: a stage card ("Nhóm … đã khám phá xong Mặt Trăng · chặng 2/10").
+    const journey = link?.kind === 'JOURNEY' ? await journeyCard(link.score, link.nickname).catch(() => null) : null;
+    const copy = shared ? recapCopy(shared.recap, shared.nickname) : journey ? journey : await shareCopy(link);
     return {
         metadataBase: await requestBase(),
         title: copy.title,
@@ -38,5 +41,5 @@ export default async function SharePage({ params }: PageProps) {
     const { code } = await params;
     const link = await load(code);
     const copy = await shareCopy(link);
-    return <ShareLanding code={code} known={Boolean(link)} target={shareTarget(link)} gameTitle={copy.gameTitle} />;
+    return <ShareLanding code={code} known={Boolean(link)} target={shareTarget(link)} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY'} />;
 }
