@@ -52,7 +52,7 @@ export function ToolsPanel({
                                     <span aria-hidden="true" className="text-lg leading-none">
                                         {TOOL_ICON[tool]}
                                     </span>
-                                    <span className="min-w-0 flex-1 truncate">{label}</span>
+                                    <span className="min-w-0 flex-1 leading-tight">{label}</span>
                                 </LockButton>
                             );
                         })}

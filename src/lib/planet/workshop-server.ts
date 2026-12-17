@@ -1,6 +1,6 @@
 /**
  * S9 · Xưởng hành tinh on the server: read and save a group's terrarium
- * (docs/nghiep-vu/18-xuong-hanh-tinh.md).
+ * (docs/nghiep-vu/22-xuong-hanh-tinh.md).
  *
  *  - Members read and save. Anyone else may only look at a friend group shown on the 9K map;
  *    any other group answers "not found", as the group page does.

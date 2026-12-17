@@ -87,7 +87,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
     const nav = (id: string, label: string, active: boolean, run: () => void, icon: ReactNode) => (
         <LockButton key={id} t={t} label={label} locked={!navOpen} xp={gate.need('menu:nav')} onLocked={() => gate.locked('menu:nav')} onClick={run} active={active}>
             <span aria-hidden="true">{icon}</span>
-            <span className="min-w-0 flex-1 truncate">{label}</span>
+            <span className="min-w-0 flex-1 leading-tight">{label}</span>
         </LockButton>
     );
 
@@ -113,7 +113,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                                 }}
                                 active={state.activeView === v}
                             >
-                                <span className="min-w-0 flex-1 truncate">{label}</span>
+                                <span className="min-w-0 flex-1 leading-tight">{label}</span>
                             </LockButton>
                         );
                     })}
@@ -138,7 +138,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                                 active={state.timeMode === m}
                             >
                                 <span aria-hidden="true">{TIME_ICON[m]}</span>
-                                <span className="min-w-0 flex-1 truncate">{label}</span>
+                                <span className="min-w-0 flex-1 leading-tight">{label}</span>
                             </LockButton>
                         );
                     })}

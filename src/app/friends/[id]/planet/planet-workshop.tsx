@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * S9 · Xưởng hành tinh (docs/nghiep-vu/18-xuong-hanh-tinh.md): the group's 3D Pocket World with
+ * S9 · Xưởng hành tinh (docs/nghiep-vu/22-xuong-hanh-tinh.md): the group's 3D Pocket World with
  * every menu, tool, theme and new planet of the source shown from the start. What the group
  * has not opened yet carries a padlock and the group XP it needs; tapping it says how much is
  * missing. Members change the planet and it is saved for the whole group; visitors only look.
@@ -91,6 +91,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
     const [save, setSave] = useState<SaveState>('idle');
     const [state, setState] = useState<WorldState>(() => initialState('meadow'));
     const [tool, setTool] = useState<WorkshopToolId | null>(null);
+    const [named, setNamed] = useState('');
     const [actionCount, setActionCount] = useState(0);
     const [hover, setHover] = useState<{ x: number; y: number; z: number } | null>(null);
     const [draft, setDraftState] = useState<SpacePlanetConfig>({ name: 'Kepler X-01', x: 3.4, y: 1.2, z: -1.8, radius: 0.65, themeId: 'meadow', ringOverride: 'auto', seed: 42, spinSpeed: 0.35, orbitOrigin: false });
@@ -121,6 +122,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                 const view = (await res.json()) as WorkshopView;
                 actions.current = [...view.world.actions];
                 customName.current = view.world.name;
+                setNamed(view.world.name);
                 rev.current = view.rev;
                 setActionCount(view.world.actions.length);
                 setDraftState((d) => ({ ...d, themeId: view.world.theme as WorldThemeId }));
@@ -195,7 +197,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                     },
                     (active, dir) => {
                         if (active === 'grow') actions.current.push({ t: 'grow' });
-                        else if (dir) actions.current.push({ t: active, d: dir });
+                        else if (dir) actions.current.push({ t: active, d: dir.map((n) => Number(n.toFixed(4))) as [number, number, number] });
                         setActionCount(actions.current.length);
                     },
                 );
@@ -295,6 +297,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
     const rename = (raw: string) => {
         const name = cleanName(raw);
         customName.current = name;
+        setNamed(name);
         const theme = PLANET_THEMES.find((p) => p.id === stateRef.current.activeTheme);
         setState((s) => ({ ...s, planetName: name || (theme ? planetName(theme, 'en') : s.planetName) }));
         if (!name) world?.setWorldTheme(stateRef.current.activeTheme, true);
@@ -351,6 +354,9 @@ export function PlanetWorkshop({ id }: { id: string }) {
 
     const progress = unlockProgress(xp, free);
     const theme = PLANET_THEMES.find((p) => p.id === (data?.world.theme ?? 'meadow')) ?? PLANET_THEMES[0];
+    const shown = PLANET_THEMES.find((p) => p.id === state.activeTheme) ?? theme;
+    // The scene names an unnamed planet in English; show the theme's name in the reader's language.
+    const title = named || planetName(shown, locale);
     const flat = can3d === false || scene === 'failed';
 
     return (
@@ -379,7 +385,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                         </Link>
                         <div className="min-w-0 flex-1">
                             <p className="truncate text-xs text-white/80">{data ? `${data.group.name} · ${t('workshop.title')}` : t('workshop.title')}</p>
-                            <h1 className="truncate text-base font-semibold">{state.planetName || (data ? planetName(theme, locale) : '…')}</h1>
+                            <h1 className="truncate text-base font-semibold">{data ? title : '…'}</h1>
                         </div>
                         <span className="flex-none rounded-full bg-amber-300 px-3 py-1 text-sm font-bold text-stone-900">{t('workshop.xp', { xp: formatXp(xp) })}</span>
                     </div>
@@ -421,7 +427,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
 
             {/* Panels */}
             <aside className={`flex min-h-0 flex-col bg-white dark:bg-stone-900 md:h-full md:max-h-none md:w-[380px] md:border-l md:border-stone-200 ${sheetOpen ? 'max-h-[46dvh]' : ''}`}>
-                <nav className="grid flex-none grid-cols-6 border-b border-stone-200 dark:border-stone-700" aria-label={t('workshop.title')}>
+                <nav hidden={flat} className="grid flex-none grid-cols-6 border-b border-stone-200 dark:border-stone-700" aria-label={t('workshop.title')}>
                     {TABS.map((tb) => (
                         <button
                             key={tb.id}
@@ -473,7 +479,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                         ) : tab === 'world' ? (
                             <WorldPanel
                                 gate={gate}
-                                state={state}
+                                state={{ ...state, planetName: title }}
                                 onRename={rename}
                                 onGrow={() => world?.triggerGrowVillage()}
                                 onTour={() => (state.tourActive ? world?.stopTour() : world?.startTour())}

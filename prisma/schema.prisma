@@ -1432,7 +1432,7 @@ model ExpertLaunchDefaults {
 
 // ── S6 Game Xe ủi tuyết: thêm model của S6 ngay dưới dòng này ──
 
-// ── S9 Xưởng hành tinh (docs/nghiep-vu/18-xuong-hanh-tinh.md) ──
+// ── S9 Xưởng hành tinh (docs/nghiep-vu/22-xuong-hanh-tinh.md) ──
 // FKs to FriendGroup/Player exist in SQL only, so the shared models stay untouched.
 
 // The saved terrarium of a group: name, theme, time of day and the tool taps replayed on

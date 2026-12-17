@@ -1,6 +1,6 @@
 /**
  * S9 · Xưởng hành tinh: what a group must earn before using each part of the 3D Pocket World
- * (docs/nghiep-vu/18-xuong-hanh-tinh.md).
+ * (docs/nghiep-vu/22-xuong-hanh-tinh.md).
  *
  * Every menu, tool, theme, camera view, time of day, ring and space-planet slot of the
  * terrarium is shown from day one with a padlock and the group XP that opens it. One rule for

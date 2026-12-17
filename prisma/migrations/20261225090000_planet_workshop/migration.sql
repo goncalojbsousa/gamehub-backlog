@@ -1,4 +1,4 @@
--- S9 · Xưởng hành tinh (docs/nghiep-vu/18-xuong-hanh-tinh.md): the 3D Pocket World of
+-- S9 · Xưởng hành tinh (docs/nghiep-vu/22-xuong-hanh-tinh.md): the 3D Pocket World of
 -- each group, with every menu, tool, theme and new planet locked until the group's XP
 -- ("FriendGroup"."planetXp") reaches its price (src/lib/planet/unlocks.ts). The app checks
 -- the prices before every write; the database keeps the shapes and sizes honest.
