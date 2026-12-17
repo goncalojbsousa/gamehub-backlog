@@ -3367,6 +3367,80 @@ const ko: Catalogue = {
     "workshop.tourStop":
         "둘러보기 멈추기 ({s}초)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "아직 리뷰가 없어요.",
+    "s12.rating.first":
+        "첫 리뷰 쓰기",
+    "s12.about.puzzle":
+        "퍼즐 게임: 잘 살펴보고 한 단계씩 생각해서 판을 깨 보세요.",
+    "s12.about.arcade":
+        "아케이드 게임: 규칙은 간단하고 반응 속도가 중요해요. 몇 분이면 즐길 수 있어요.",
+    "s12.about.match3":
+        "3매치 게임: 자리를 바꿔 같은 색 세 개를 맞추고 연쇄를 만들어 보세요.",
+    "s12.about.memory":
+        "기억력 게임: 보고 기억해서 가능한 한 적게 틀리며 짝을 찾아보세요.",
+    "s12.about.mahjong":
+        "마작 솔리테어: 비어 있는 같은 패 두 개를 찾아 판을 비워 보세요. 도박이 아니에요.",
+    "s12.about.cards":
+        "혼자 하는 솔리테어와 카드 뒤집기 게임: 정리하고 기억해요. 내기는 없어요.",
+    "s12.about.quiz":
+        "퀴즈 게임: 문제를 풀며 매 판마다 새로운 걸 배워요.",
+    "s12.about.2048":
+        "숫자 합치기 게임: 타일을 밀어 같은 숫자를 하나로 합치고 몇 수 앞을 생각해요.",
+    "s12.about.adventure":
+        "어드벤처 게임: 세계를 탐험하고 도전을 넘어 한 단계씩 나아가요.",
+    "s12.about.platform":
+        "플랫폼 게임: 달리고 장애물을 뛰어넘으며 타이밍을 맞춰요.",
+    "s12.about.shooter":
+        "조준 게임: 목표를 겨누고 피하세요. 잔인한 장면은 없어요.",
+    "s12.about.racing":
+        "레이싱 게임: 속도를 높이고 코너를 잘 돌아 먼저 도착해요.",
+    "s12.about.sports":
+        "스포츠 게임: 짧은 경기에서 골을 넣고 던지고 슛해요.",
+    "s12.about.stickman":
+        "스틱맨 게임: 막대 인간을 조종해 판을 넘어요. 빠르고 재미있어요.",
+    "s12.about.girls":
+        "패션·메이크업 게임: 옷을 맞추고 색을 골라 자유롭게 꾸며요.",
+    "s12.about.other":
+        "브라우저에서 바로 하는 게임이에요. 설치할 필요가 없어요.",
+    "s12.about.original":
+        "퍼블리셔 원문 설명 (영어)",
+    "s12.sound.off":
+        "소리 끄기",
+    "s12.sound.on":
+        "소리 켜기",
+    "s12.strip.level":
+        "레벨 {level} · {xp} XP",
+    "s12.strip.best":
+        "내 최고 기록: {score}",
+    "s12.strip.noBest":
+        "한 판 해서 기록을 남겨 보세요",
+    "s12.strip.signIn":
+        "로그인하고 기록을 저장하세요",
+    "s12.result.toBest":
+        "{n}점만 더 하면 기록을 깨요",
+    "s12.result.toBestTime":
+        "{n}초만 더 빠르면 기록을 깨요",
+    "s12.result.zero":
+        "이번 판은 점수가 없어요. 다시 해 봐요!",
+    "s12.result.top":
+        "오늘 이 게임 플레이어 중 상위 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · 점수, 기록, 도전",
+    "s12.home.scoredSub":
+        "판마다 점수와 XP를 받아요. 기록을 깨고 친구에게 도전장을 보내요.",
+    "s12.home.scoredTag":
+        "점수 기록",
+    "s12.event.opensTomorrow":
+        "내일 열려요",
+    "s12.event.opensOn":
+        "{date}에 열려요",
+    "s12.recap.thisWeek":
+        "이번 주, 이 기기에서",
+    "s12.recap.records":
+        "새 기록을 세운 게임",
+    "s12.recap.beaten":
+        "기록 경신 횟수",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 

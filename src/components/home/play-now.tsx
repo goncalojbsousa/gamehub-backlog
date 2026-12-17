@@ -10,7 +10,7 @@ export function PlayNow({ games }: { games: PlayComboGame[] }) {
     if (games.length === 0) return null;
     return (
         <div className="mb-10 rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6">
-            <GameRail id="play-now" title={t('home.shelf.quick')} subtitle={t('home.shelf.quickSub')} href="/games?shelf=quick" games={games} />
+            <GameRail gridOnLaptop id="play-now" title={t('home.shelf.quick')} subtitle={t('home.shelf.quickSub')} href="/games?shelf=quick" games={games} />
         </div>
     );
 }

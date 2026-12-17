@@ -3367,6 +3367,80 @@ const zh: Catalogue = {
     "workshop.tourStop":
         "停止巡游（{s} 秒）",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "还没有评价。",
+    "s12.rating.first":
+        "写下第一条评价",
+    "s12.about.puzzle":
+        "解谜游戏：仔细观察，一步步思考来过关。",
+    "s12.about.arcade":
+        "街机游戏：规则简单，考验反应，几分钟就能玩得开心。",
+    "s12.about.match3":
+        "三消游戏：交换位置，让三个同色排成一行，引发连锁消除。",
+    "s12.about.memory":
+        "记忆游戏：看一看、记一记，用最少的失误找出配对。",
+    "s12.about.mahjong":
+        "麻将连连看：找出两张相同的空闲牌，清空牌面。不涉及赌博。",
+    "s12.about.cards":
+        "单人纸牌接龙与翻牌：排列与记忆，不涉及下注。",
+    "s12.about.quiz":
+        "问答游戏：回答问题，每一轮都能学到新东西。",
+    "s12.about.2048":
+        "数字合并游戏：滑动方块，相同数字合二为一，提前想几步。",
+    "s12.about.adventure":
+        "冒险游戏：探索世界，克服挑战，一关一关向前走。",
+    "s12.about.platform":
+        "平台跳跃游戏：奔跑、跳过障碍，把握好时机。",
+    "s12.about.shooter":
+        "射击瞄准游戏：瞄准目标、闪避攻击，没有血腥画面。",
+    "s12.about.racing":
+        "赛车游戏：加速、过好弯道、率先冲线。",
+    "s12.about.sports":
+        "体育游戏：进球、投掷、射门，每场比赛都很短。",
+    "s12.about.stickman":
+        "火柴人游戏：操控火柴人闯关，节奏快又有趣。",
+    "s12.about.girls":
+        "时尚化妆游戏：搭配服装、挑选颜色，自由创作。",
+    "s12.about.other":
+        "直接在浏览器中玩的游戏，无需安装。",
+    "s12.about.original":
+        "发行商原文介绍（英文）",
+    "s12.sound.off":
+        "静音",
+    "s12.sound.on":
+        "开启声音",
+    "s12.strip.level":
+        "等级 {level} · {xp} XP",
+    "s12.strip.best":
+        "最佳成绩：{score}",
+    "s12.strip.noBest":
+        "玩一局来创造最佳成绩",
+    "s12.strip.signIn":
+        "登录以保存成绩",
+    "s12.result.toBest":
+        "再得 {n} 分就能打破纪录",
+    "s12.result.toBestTime":
+        "再快 {n} 秒就能打破纪录",
+    "s12.result.zero":
+        "这一局还没得分，再试一次吧！",
+    "s12.result.top":
+        "今日此游戏玩家中排名前 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · 有分数、纪录与挑战",
+    "s12.home.scoredSub":
+        "每局都有分数和 XP；打破纪录后发送挑战链接给朋友。",
+    "s12.home.scoredTag":
+        "计分",
+    "s12.event.opensTomorrow":
+        "明天开始",
+    "s12.event.opensOn":
+        "{date} 开始",
+    "s12.recap.thisWeek":
+        "本周（本设备）",
+    "s12.recap.records":
+        "创下新纪录的游戏",
+    "s12.recap.beaten":
+        "打破纪录次数",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 

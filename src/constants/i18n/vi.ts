@@ -3369,6 +3369,80 @@ const vi = {
     "workshop.tourStop":
         "Dừng tham quan ({s} giây)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Chưa có đánh giá.",
+    "s12.rating.first":
+        "Viết đánh giá đầu tiên",
+    "s12.about.puzzle":
+        "Game giải đố: quan sát, suy nghĩ từng bước để qua màn.",
+    "s12.about.arcade":
+        "Game arcade: luật đơn giản, phản xạ nhanh, chơi vài phút là vui.",
+    "s12.about.match3":
+        "Game ghép 3: đổi chỗ để xếp 3 viên cùng màu, tạo chuỗi nổ liên tiếp.",
+    "s12.about.memory":
+        "Game trí nhớ: nhìn, nhớ rồi tìm đúng cặp, càng ít sai càng giỏi.",
+    "s12.about.mahjong":
+        "Game xếp ô hình (mahjong solitaire): tìm hai ô giống nhau còn trống để dọn bàn. Không phải cờ bạc.",
+    "s12.about.cards":
+        "Game xếp bài một người (solitaire) và lật thẻ: sắp xếp, ghi nhớ, không cá cược.",
+    "s12.about.quiz":
+        "Game đố vui: trả lời câu hỏi, học thêm điều mới sau mỗi lượt.",
+    "s12.about.2048":
+        "Game ghép số: dồn ô, hai số giống nhau gộp thành một, tính trước vài nước.",
+    "s12.about.adventure":
+        "Game phiêu lưu: khám phá thế giới, vượt thử thách và đi tiếp từng chặng.",
+    "s12.about.platform":
+        "Game đi cảnh: chạy, nhảy qua chướng ngại, canh thời điểm cho chuẩn.",
+    "s12.about.shooter":
+        "Game bắn nhắm: ngắm và bắn mục tiêu, né đòn, không máu me.",
+    "s12.about.racing":
+        "Game đua xe: tăng tốc, vào cua khéo và về đích trước.",
+    "s12.about.sports":
+        "Game thể thao: ghi bàn, ném, sút, thi đấu ngắn gọn từng trận.",
+    "s12.about.stickman":
+        "Game người que: điều khiển nhân vật que vượt màn, nhanh và vui.",
+    "s12.about.girls":
+        "Game thời trang, trang điểm: phối đồ, chọn màu, tự do sáng tạo.",
+    "s12.about.other":
+        "Game chơi ngay trên trình duyệt, không cần cài đặt.",
+    "s12.about.original":
+        "Mô tả gốc của nhà phát hành (tiếng Anh)",
+    "s12.sound.off":
+        "Tắt tiếng",
+    "s12.sound.on":
+        "Bật tiếng",
+    "s12.strip.level":
+        "Cấp {level} · {xp} XP",
+    "s12.strip.best":
+        "Kỷ lục: {score}",
+    "s12.strip.noBest":
+        "Chơi một lượt để có kỷ lục",
+    "s12.strip.signIn":
+        "Đăng nhập để lưu thành tích",
+    "s12.result.toBest":
+        "Còn {n} điểm nữa là phá kỷ lục",
+    "s12.result.toBestTime":
+        "Nhanh hơn {n} giây nữa là phá kỷ lục",
+    "s12.result.zero":
+        "Lượt này chưa có điểm. Thử lại nhé!",
+    "s12.result.top":
+        "Top {n}% người chơi game này hôm nay",
+    "s12.home.scoredTitle":
+        "Game9K · có điểm, kỷ lục, Thách bạn",
+    "s12.home.scoredSub":
+        "Mỗi lượt có điểm và XP; phá kỷ lục rồi gửi link thách bạn bè.",
+    "s12.home.scoredTag":
+        "Có điểm",
+    "s12.event.opensTomorrow":
+        "Mở ngày mai",
+    "s12.event.opensOn":
+        "Mở ngày {date}",
+    "s12.recap.thisWeek":
+        "Tuần này, trên máy này",
+    "s12.recap.records":
+        "game có kỷ lục mới",
+    "s12.recap.beaten":
+        "lần phá kỷ lục",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 

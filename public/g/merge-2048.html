@@ -7,6 +7,8 @@
 <title>Ghép số 2048</title>
 <link rel="stylesheet" href="shell.css">
 <style>
+/* S12: a swipe anywhere in the frame (cover, score bar) must not scroll the Game9K page around it. Taps still click. */
+html, body { touch-action: none; overscroll-behavior: none; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 440px, 62vh); aspect-ratio: 1; background: var(--panel); border-radius: 14px; padding: 8px; touch-action: none; }
 .cell { border-radius: 10px; background: rgba(255, 255, 255, .07); display: grid; place-items: center; font-weight: 800; font-size: clamp(18px, 6.5vw, 34px); color: #1e1b4b; min-width: 0; }
 .cell.new { animation: pop .14s ease-out; }

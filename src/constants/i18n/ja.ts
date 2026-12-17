@@ -3367,6 +3367,80 @@ const ja: Catalogue = {
     "workshop.tourStop":
         "ツアーを止める（{s}秒）",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "まだレビューはありません。",
+    "s12.rating.first":
+        "最初のレビューを書く",
+    "s12.about.puzzle":
+        "パズルゲーム：よく見て一歩ずつ考え、ステージをクリアしよう。",
+    "s12.about.arcade":
+        "アーケードゲーム：ルールは簡単、反射神経で数分から楽しめる。",
+    "s12.about.match3":
+        "マッチ3ゲーム：入れ替えて同じ色を3つそろえ、連鎖を起こそう。",
+    "s12.about.memory":
+        "記憶ゲーム：見て覚えて、できるだけ間違えずにペアを見つけよう。",
+    "s12.about.mahjong":
+        "麻雀ソリティア：空いている同じ牌を2枚見つけて盤面を片づけよう。ギャンブルではありません。",
+    "s12.about.cards":
+        "一人用ソリティアや神経衰弱：並べて覚えるゲームで、賭けはありません。",
+    "s12.about.quiz":
+        "クイズゲーム：問題に答えて、毎回新しいことを学ぼう。",
+    "s12.about.2048":
+        "数字合体ゲーム：タイルを動かし、同じ数字を1つにまとめよう。数手先を読もう。",
+    "s12.about.adventure":
+        "アドベンチャーゲーム：世界を探検し、試練を越えて一歩ずつ進もう。",
+    "s12.about.platform":
+        "アクションゲーム：走って障害物を跳び越え、タイミングを合わせよう。",
+    "s12.about.shooter":
+        "シューティングゲーム：的を狙って避けよう。流血表現はありません。",
+    "s12.about.racing":
+        "レースゲーム：加速してカーブを上手に曲がり、一番にゴールしよう。",
+    "s12.about.sports":
+        "スポーツゲーム：短い試合でゴールやシュートを決めよう。",
+    "s12.about.stickman":
+        "棒人間ゲーム：棒人間を操作してステージを進もう。テンポよく楽しい。",
+    "s12.about.girls":
+        "ファッション・メイクゲーム：服を組み合わせ、色を選んで自由に作ろう。",
+    "s12.about.other":
+        "ブラウザですぐ遊べるゲーム。インストール不要。",
+    "s12.about.original":
+        "パブリッシャーの説明（英語）",
+    "s12.sound.off":
+        "ミュート",
+    "s12.sound.on":
+        "音を出す",
+    "s12.strip.level":
+        "レベル {level} · {xp} XP",
+    "s12.strip.best":
+        "自己ベスト：{score}",
+    "s12.strip.noBest":
+        "1回遊んで自己ベストを作ろう",
+    "s12.strip.signIn":
+        "ログインして記録を保存",
+    "s12.result.toBest":
+        "あと {n} 点で自己ベスト更新",
+    "s12.result.toBestTime":
+        "あと {n} 秒速ければ自己ベスト更新",
+    "s12.result.zero":
+        "今回は0点。もう一度やってみよう！",
+    "s12.result.top":
+        "今日のこのゲームのプレイヤーで上位 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · スコア・記録・挑戦",
+    "s12.home.scoredSub":
+        "毎回スコアとXPがもらえる。自己ベストを更新して友だちに挑戦しよう。",
+    "s12.home.scoredTag":
+        "スコアあり",
+    "s12.event.opensTomorrow":
+        "明日スタート",
+    "s12.event.opensOn":
+        "{date} スタート",
+    "s12.recap.thisWeek":
+        "今週（この端末）",
+    "s12.recap.records":
+        "自己ベスト更新のゲーム",
+    "s12.recap.beaten":
+        "記録更新の回数",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 
