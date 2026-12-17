@@ -1,0 +1,35 @@
+# 03 · Hành trình Hệ Mặt Trời và Hẹn giờ thiên văn
+
+Chi tiết: `docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md`, bản vẽ trang "H" (v5).
+
+## Mạch truyện cốt lõi
+
+- Mỗi người chơi, mỗi nhóm bạn, mỗi gia đình là **một con tàu**. Chơi game để góp XP, tàu lần lượt khám phá vũ trụ.
+- **Thứ tự cố định cho mọi nhóm**, không ngẫu nhiên, không rẽ nhánh: **Trái Đất → Mặt Trăng → Sao Hỏa → Sao Kim → Sao Thủy → Sao Mộc → Sao Thổ → Sao Thiên Vương → Sao Hải Vương → Mặt Trời**. Sau đó là Dải Ngân Hà (mỗi chặng khép lại, câu chuyện mở tiếp).
+- Vì ai cũng đi cùng một đường nên các nhóm so được với nhau và dễ lan truyền ("nhóm mình đã khám phá xong Mặt Trăng").
+- **Chíp** là robot hoa tiêu của mỗi con tàu, người dẫn chuyện duy nhất. (Đã bỏ mạch cũ "9 mảnh ký ức" và "Màn Sương Quên".)
+- Ở chặng Trái Đất, nhóm mở khoá từng phần thế giới 3D (cối xay gió, hàng dừa…) bằng XP nhóm và thấy gió, mây, mưa, hiệu ứng sinh thái vận hành.
+- Thứ đã mở **không bao giờ khoá lại**. Không mở khoá bằng tiền, không may rủi.
+
+## Hành tinh thật, toạ độ thật
+
+- **Bỏ việc đổi "theme" hành tinh** của nguyên mẫu Terrarium (Sao Hỏa, Sao Mộc… làm da cho cùng địa hình).
+- Hành tinh đã thu thập xem lại bằng 2D trước, rồi 3D.
+- Hệ Mặt Trời đặt đúng khoa học: **hệ hoàng đạo J2000, Mặt Trời ở (0, 0, 0)**, vị trí theo phần tử quỹ đạo xấp xỉ của NASA JPL tại ngày giờ thật, đơn vị AU. Có hai chế độ khoảng cách: "Thật" và "Dễ nhìn".
+- Có **trục X·Y·Z gốc Mặt Trời** để nhìn tổng quan (yêu cầu 17/12/2026).
+- **Bỏ toạ độ ngẫu nhiên hay tự chọn của nhóm.** Vị trí mỗi nhóm = vị trí thật của hành tinh ở chặng nhóm đang đi, tại giây hiện tại.
+- Ngày lễ (Tết, Trung Thu, Giáng Sinh) là đồ trang trí theo mùa trên Trái Đất, không phải hành tinh riêng.
+- Không có "cấp nhóm" kiểu XYZ; nhóm mới bắt đầu từ chặng 1.
+
+## Hẹn giờ thiên văn — "cuộc hẹn, không phải xổ số" (duyệt 17/12/2026)
+
+Thiên văn biết trước được chính xác, nên sự kiện là **cuộc hẹn** ai cũng đạt được, không phải trò trúng thưởng.
+
+1. **Lịch sự kiện thật**, tính trước và công bố trước vài tuần, có đồng hồ đếm ngược. Ví dụ: Trái Đất ở cận nhật (đầu tháng 1), xuân phân, hạ chí, thu phân, đông chí, Sao Hỏa xung đối (khoảng giữa tháng 2/2027), các lần diễu hành hành tinh, nhật thực toàn phần 2/8/2027.
+2. **"Tôi đã ở đó":** thành viên mở cảnh 3D trong ±10 phút quanh thời điểm sự kiện nhận huy hiệu. Giờ được kiểm ở máy chủ. Có thẻ chia sẻ ảnh khoảnh khắc 3D.
+3. **"Hành tinh của bạn vào cuộc":** ngày có sự kiện lớn, nhóm đang ở chặng của một hành tinh nằm trong sự kiện được **nhân đôi XP nhóm** hôm đó. Thưởng cho tiến độ thật.
+4. **"Tự tìm ngày thẳng hàng":** trước sự kiện, nhóm kéo thanh thời gian trong cảnh 3D để tìm ngày giờ các hành tinh xếp gần thẳng nhất. Đoán đúng trong sai số cho phép là đạt. Không mất phí, ai đúng cũng được, đáp án công bố sau hạn chót.
+5. "Thẳng hàng" theo cách nhà thiên văn gọi **diễu hành hành tinh**: các hành tinh nằm trong một góc hẹp khoảng 15–20° kinh độ hoàng đạo. Không đòi trùng tuyệt đối 3D.
+6. **Phần thưởng** chỉ là huy hiệu, đồ trang trí cho Trái Đất, khung trên bản đồ 9K, tên trên "Bảng vàng thiên văn". Không tiền, không vé, không vòng quay.
+
+Ý tưởng ban đầu "toạ độ nhóm trùng vị trí thiên văn thì trúng giải" **đã bị thay** bằng bộ luật trên vì đó là may rủi (vi phạm file 02).

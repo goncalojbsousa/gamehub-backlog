@@ -1,0 +1,29 @@
+# Bộ kịch bản video Game9K cho AI dựng phim
+
+Dùng cho ChatGPT (Sora), Google Veo, Kling, Runway, CapCut AI hoặc người dựng phim.
+
+## Cách dùng nhanh
+
+1. Mở [`prompt-mau-chatgpt.md`](prompt-mau-chatgpt.md) và dán khối "Lời nhắn đầu tiên" vào ChatGPT.
+2. Đính kèm hoặc dán file [`00-boi-canh-thuong-hieu.md`](00-boi-canh-thuong-hieu.md). Đây là bối cảnh bắt buộc.
+3. Dán **một** kịch bản cần làm (01–06), rồi yêu cầu AI dựng từng cảnh theo bảng.
+4. Ảnh giao diện thật nên quay hoặc chụp từ trang web thật (danh sách ở mục 6 của file 00) rồi ghép vào. Không để AI tự vẽ giao diện, vì AI hay viết sai chữ tiếng Việt.
+
+## Danh sách
+
+| File | Loại | Độ dài | Trạng thái tính năng |
+| --- | --- | --- | --- |
+| [01-intro-logo.md](01-intro-logo.md) | Intro logo, mở đầu mọi video | 5–8 giây | Có thật |
+| [02-quang-cao-15s-mot-cham-la-choi.md](02-quang-cao-15s-mot-cham-la-choi.md) | Quảng cáo ngắn (Reels/TikTok/Shorts) | 15 giây | Có thật |
+| [03-quang-cao-30s-choi-cung-nhau.md](03-quang-cao-30s-choi-cung-nhau.md) | Nhóm bạn, gia đình | 30 giây | Có thật |
+| [04-phim-60s-hanh-trinh-he-mat-troi.md](04-phim-60s-hanh-trinh-he-mat-troi.md) | Phim thương hiệu | 60 giây | Một phần đang làm |
+| [05-teaser-hen-gio-thien-van.md](05-teaser-hen-gio-thien-van.md) | Teaser sự kiện | 20 giây | **Sắp ra mắt** |
+| [06-moi-studio-30s.md](06-moi-studio-30s.md) | Mời studio game | 30 giây | Có thật |
+
+## Quy tắc chung cho mọi video
+
+- Luôn theo luật nội dung [`docs/quy-tac/02-noi-dung-an-toan.md`](../quy-tac/02-noi-dung-an-toan.md). **Không** có hình ảnh bài, xúc xắc, chip casino, vòng quay, tiền mặt, coin crypto, máu.
+- Không quay hay vẽ nhân vật hoặc logo game của bên khác (ví dụ Cut the Rope, Poki, CrazyGames). Chỉ dùng game tự làm của Game9K, hình minh hoạ chung, hoặc cảnh quay giao diện Game9K có làm mờ ảnh bìa game bên thứ ba.
+- Tính năng "sắp ra mắt" phải có chữ **"Sắp ra mắt"** trên màn hình.
+- Khung hình gốc 9:16 (điện thoại). Bản 16:9 dùng lại cảnh, đặt chữ trong vùng an toàn.
+- Lời đọc tiếng Việt, giọng ấm, tự nhiên, không hô hào. Có phụ đề tiếng Việt cứng trên video.

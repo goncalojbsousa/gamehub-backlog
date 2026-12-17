@@ -1,0 +1,46 @@
+# 05 · Tuyển chọn game, studio và launchpad
+
+Chi tiết:
+- `docs/nghiep-vu/08-launchpad.md`, `09-tuyen-chon-game.md`, `25-ten-mien-rieng-cho-ban-build.md`, `26-cong-launchpad-p0.md`
+- Báo cáo `reports/Gây quỹ và phát hành game studio.md`
+- Skill `game9k-own-game-quality`
+
+## Game tự làm hoặc chuyển từ mã nguồn mở — 5 cổng
+
+1. **Đèn xanh thể loại:** chỉ làm thể loại có số liệu cho thấy người chơi muốn nhất.
+2. **Giao diện** đẹp ngang hoặc hơn game top cùng thể loại trên Poki/CrazyGames.
+3. **Giấy phép:** chỉ MIT, Apache-2.0, BSD, zlib, CC0 cho cả mã lẫn ảnh/tiếng. GPL/LGPL/AGPL/MPL hoặc "không rõ nguồn ảnh" là **trượt**. Không dùng thương hiệu của công ty khác (Google, Waymo…) khi chưa có quyền.
+4. **Kỹ thuật:** nhẹ, chạy trên điện thoại (có điều khiển cảm ứng), có tiếng Việt, gọi SDK `public/g/g9k.js`.
+5. **Chấm sau khi ra mắt** bằng số liệu thật; không đạt thì gỡ.
+
+Ví dụ đã chấm (17/12/2026, `docs/danh-gia-quinta-cabacos-va-pelican.md`):
+- Quinta Cabaços: chưa đưa vào (vướng giấy phép ảnh, không chơi được trên điện thoại).
+- campus 3D (PelicanCampusQuest): chủ dự án quyết định giữ nguyên.
+
+## Studio nộp game
+
+- Nộp qua `/studio/submit` theo lời mời; studio có thành viên và mã mời.
+- QA chấm **4 cam kết** đạt/trượt. Khi trả game về hoặc từ chối, QA **phải trích số quy tắc G9K-1…13** (`src/lib/studio/game-rules.ts`). Mỗi bài nộp có luồng **Phản hồi** để studio sửa rồi gửi lại.
+- Link game không được trỏ vào chính tên miền Game9K. Bản build do Game9K tự lưu (khi có) phải phục vụ từ **tên miền riêng**, không cookie, CSP chặt.
+- Studio dùng `g9k.js`:
+  - `G9K.ready()`: game đã chơi được;
+  - `G9K.loading(pct)`: phần trăm đang tải;
+  - sự kiện `round_start` / `round_end`;
+  - có lớp tương thích với PokiSDK và CrazyGames.SDK;
+  - tự báo loại lỗi, không gửi dữ liệu người chơi.
+
+## Launchpad (thử nghiệm mềm), ngưỡng từ 17/12/2026
+
+| Chỉ số | Ngưỡng |
+| --- | --- |
+| Cỡ mẫu | Tối thiểu **300 lượt chơi VÀ 7 ngày** (lấy mốc tới sau) |
+| D1 / D7 mặc định | **12% / 4%**; mỗi thể loại có ngưỡng riêng; hiệu chỉnh lại khi có dữ liệu của Game9K |
+| Thời gian chơi | Trung bình ≥ 3 phút/người **hoặc** ≥ 25% lượt chơi vượt 3 phút (theo Poki Player Fit) |
+| Sức khoẻ | Thời gian tải tới `G9K.ready()`, tỉ lệ không lỗi (tự đo khi game có SDK) |
+
+## Tiền cho studio (định hướng)
+
+- **Không độc quyền.** Studio giữ 100% doanh thu từ người chơi do chính studio mang tới.
+- Không trả bằng crypto.
+- Launchpad hiện **chưa nhận tiền** của người chơi: mức ủng hộ chỉ là ý định, cho tới khi có đơn vị thanh toán được cấp phép.
+- Ưu tiên "hồ sơ ra mắt" có số liệu thật, để studio mang đi xin quỹ ở nơi khác.

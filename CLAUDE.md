@@ -1,5 +1,7 @@
 # Hướng dẫn cho Claude
 
+Đọc bộ luật sản phẩm đã duyệt trong [`docs/quy-tac/`](docs/quy-tac/README.md) trước khi làm việc. Bối cảnh thương hiệu và kịch bản video ở [`docs/video/`](docs/video/README.md).
+
 ## Thay đổi database (Supabase)
 
 Migration nằm ở `prisma/migrations/<timestamp>_<tên>/migration.sql`. Test SQL nằm ở `tools/db-test/*.test.sql`.
