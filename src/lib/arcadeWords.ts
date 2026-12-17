@@ -53,7 +53,7 @@ export const WORDS: ReadonlyArray<readonly [vi: readonly string[], en: readonly 
     [['kim cuong', 'da quy'], ['jewel', 'gem', 'diamond']],
     [['trai cay', 'hoa qua'], ['fruit', 'watermelon']],
     [['xe'], ['car', 'cars', 'racing', 'drift', 'moto', 'bus', 'tractor']],
-    [['dua xe', 'xe dua', 'o to', 'xe hoi', 'lai xe'], ['car', 'racing', 'race', 'drift', 'drive', 'driving']],
+    [['dua xe', 'xe dua', 'o to', 'xe hoi', 'lai xe'], ['car', 'racing', 'race', 'drift', 'drive', 'driving', '#racing']],
     [['xe may', 'mo to', 'moto'], ['moto', 'motorbike', 'motorcycle', 'bike', 'scooter']],
     [['xe dap'], ['cycle', 'bicycle', 'mountain bike']],
     [['xe buyt'], ['bus']],
@@ -98,4 +98,12 @@ export const WORDS: ReadonlyArray<readonly [vi: readonly string[], en: readonly 
     [['dao mo', 'tho mo'], ['mining', 'miner']],
     [['hai tac', 'cuop bien'], ['pirate', 'treasure']],
     [['robot', 'nguoi may'], ['robot']],
+    // S14: action without gore. The shooter shelf only holds games that shoot at
+    // spaceships, aircraft, aliens, robots, toy machines or targets: no gun aimed at a person (tools/catalog/editorial.mjs).
+    [['ban sung', 'ban nhau', 'game ban', 'ban sung khong mau', 'ban may bay', 'ban vu tru', 'ban khong gian', 'ban phi thuyen'], ['#shooter']],
+    [['phi thuyen', 'tau vu tru', 'tau chien vu tru'], ['spaceship', 'galaxy', 'stellar', '#shooter']],
+    [['xe tang', 'xe chien dau', 'co may chien dau'], ['tank', 'fighting vehicles', 'crash fighters']],
+    [['doi khang', 'danh nhau', 'chien dau'], ['fight', 'fighter', 'fighters', 'brawl']],
+    [['hanh dong', 'game hanh dong'], ['#shooter', '#racing', 'fighter', 'fighters']],
+    [['dua xe hanh dong', 'xe dua toc do'], ['#racing']],
 ];
