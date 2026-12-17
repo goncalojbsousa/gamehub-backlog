@@ -44,3 +44,5 @@ Repo: https://github.com/khanhle5/PelicanCampusQuest, commit 15dcf0f… ngày 17
   - (b) bỏ hoặc đổi thương hiệu Google/Waymo;
   - (c) nén GLB bằng Draco/meshopt + KTX2 để xuống dưới 10 MB;
   - (d) thêm lái xe bằng cảm ứng và tiếng Việt.
+
+**Quyết định của chủ dự án (17/12/2026):** giữ nguyên campus 3D trên Game9K, không ẩn.
