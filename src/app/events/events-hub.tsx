@@ -13,11 +13,12 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { PlayComboGame } from '@/src/data/playcombo';
-import { daysUntilStart, eventDays, eventPhase, orderEvents, seasonFeature, type EventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { eventDays, eventPhase, orderEvents, seasonFeature, type EventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { SeasonFeatureCard } from '@/src/components/season/season-feature';
 import { SeasonScene } from '@/src/components/season/season-scene';
 import { EventShowcase } from '@/src/components/season/season-hero';
 import { useToday } from '@/src/components/season/use-season';
+import { upcomingLabel } from './upcoming';
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -31,12 +32,12 @@ function dateRange(event: SeasonalEvent, locale: string): string {
     }
 }
 
-function phaseText(event: SeasonalEvent, today: string, phase: EventPhase, t: T): string {
+function phaseText(event: SeasonalEvent, today: string, phase: EventPhase, t: T, locale: string): string {
     if (phase === 'live') {
         const days = eventDays(event);
         return `${t('event.phase.live')} · ${t('events.dayOf', { day: days.indexOf(today) + 1, total: days.length })}`;
     }
-    if (phase === 'upcoming') return t('event.phase.upcoming', { n: daysUntilStart(today, event) });
+    if (phase === 'upcoming') return upcomingLabel(today, event.start, t, locale);
     return t('event.phase.ended');
 }
 
@@ -127,7 +128,7 @@ function EventRow({ event, today, phase, spotlight, t, locale }: { event: Season
             <span className="min-w-0">
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${CHIP[phase]}`}>
                     {phase === 'live' ? <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> : null}
-                    {phaseText(event, today, phase, t)}
+                    {phaseText(event, today, phase, t, locale)}
                 </span>
                 <span className="mt-1.5 block text-lg font-bold text-color_text sm:text-xl">
                     <span aria-hidden="true">{event.emoji} </span>

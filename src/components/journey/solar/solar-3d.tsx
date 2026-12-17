@@ -11,7 +11,7 @@
 import { useEffect, useRef } from 'react';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PLANETS, type DistanceMode } from '@/src/lib/journey/ephemeris';
-import { bodyPosition, drawRadius, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
+import { bodyPosition, drawRadius, isOwned, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
 import { bodyFrame } from './render';
 import { THREE, axisLine, disposeTree, makeRenderer, orient, saturnRings, surfaceTexture, v3 } from './three-bits';
 
@@ -115,7 +115,7 @@ function build(box: HTMLDivElement): Scene {
                 }
                 orient(mesh, bodyFrame(id, at));
                 if (id !== 'sun') {
-                    const dim = states[id] === 'locked' || states[id] === 'current';
+                    const dim = !isOwned(states[id]);
                     const m = mesh.material as THREE.MeshStandardMaterial;
                     m.opacity = dim ? 0.35 : 1;
                     m.depthWrite = !dim;

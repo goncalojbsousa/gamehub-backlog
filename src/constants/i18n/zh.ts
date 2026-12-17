@@ -3367,8 +3367,156 @@ const zh: Catalogue = {
     "workshop.tourStop":
         "停止巡游（{s} 秒）",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "还没有评价。",
+    "s12.rating.first":
+        "写下第一条评价",
+    "s12.about.puzzle":
+        "解谜游戏：仔细观察，一步步思考来过关。",
+    "s12.about.arcade":
+        "街机游戏：规则简单，考验反应，几分钟就能玩得开心。",
+    "s12.about.match3":
+        "三消游戏：交换位置，让三个同色排成一行，引发连锁消除。",
+    "s12.about.memory":
+        "记忆游戏：看一看、记一记，用最少的失误找出配对。",
+    "s12.about.mahjong":
+        "麻将连连看：找出两张相同的空闲牌，清空牌面。不涉及赌博。",
+    "s12.about.cards":
+        "单人纸牌接龙与翻牌：排列与记忆，不涉及下注。",
+    "s12.about.quiz":
+        "问答游戏：回答问题，每一轮都能学到新东西。",
+    "s12.about.2048":
+        "数字合并游戏：滑动方块，相同数字合二为一，提前想几步。",
+    "s12.about.adventure":
+        "冒险游戏：探索世界，克服挑战，一关一关向前走。",
+    "s12.about.platform":
+        "平台跳跃游戏：奔跑、跳过障碍，把握好时机。",
+    "s12.about.shooter":
+        "射击瞄准游戏：瞄准目标、闪避攻击，没有血腥画面。",
+    "s12.about.racing":
+        "赛车游戏：加速、过好弯道、率先冲线。",
+    "s12.about.sports":
+        "体育游戏：进球、投掷、射门，每场比赛都很短。",
+    "s12.about.stickman":
+        "火柴人游戏：操控火柴人闯关，节奏快又有趣。",
+    "s12.about.girls":
+        "时尚化妆游戏：搭配服装、挑选颜色，自由创作。",
+    "s12.about.other":
+        "直接在浏览器中玩的游戏，无需安装。",
+    "s12.about.original":
+        "发行商原文介绍（英文）",
+    "s12.sound.off":
+        "静音",
+    "s12.sound.on":
+        "开启声音",
+    "s12.strip.level":
+        "等级 {level} · {xp} XP",
+    "s12.strip.best":
+        "最佳成绩：{score}",
+    "s12.strip.noBest":
+        "玩一局来创造最佳成绩",
+    "s12.strip.signIn":
+        "登录以保存成绩",
+    "s12.result.toBest":
+        "再得 {n} 分就能打破纪录",
+    "s12.result.toBestTime":
+        "再快 {n} 秒就能打破纪录",
+    "s12.result.zero":
+        "这一局还没得分，再试一次吧！",
+    "s12.result.top":
+        "今日此游戏玩家中排名前 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · 有分数、纪录与挑战",
+    "s12.home.scoredSub":
+        "每局都有分数和 XP；打破纪录后发送挑战链接给朋友。",
+    "s12.home.scoredTag":
+        "计分",
+    "s12.event.opensTomorrow":
+        "明天开始",
+    "s12.event.opensOn":
+        "{date} 开始",
+    "s12.recap.thisWeek":
+        "本周（本设备）",
+    "s12.recap.records":
+        "创下新纪录的游戏",
+    "s12.recap.beaten":
+        "打破纪录次数",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "你",
+    "finder.say.genre.racing":
+        "赛车",
+    "finder.say.genre.shooter":
+        "射击",
+    "finder.say.genre.action":
+        "动作",
+    "finder.say.genre.sports":
+        "体育",
+    "finder.say.genre.adventure":
+        "冒险",
+    "finder.why.genre.racing":
+        "赛车游戏",
+    "finder.why.genre.shooter":
+        "射击，无血腥",
+    "finder.why.genre.action":
+        "动作游戏",
+    "finder.why.genre.sports":
+        "体育游戏",
+    "finder.why.genre.adventure":
+        "冒险闯关",
+    "finder.missing":
+        "暂时没有符合其他条件的{kind}游戏。",
+    "finder.noShooter":
+        "暂时没有合适的射击游戏，这些是最接近的动作游戏。",
+    "s13.sample":
+        "示例",
+    "s13.play":
+        "玩{game}",
+    "s13.signInKeep":
+        "登录后可在所有设备保留挑战",
+    "s13.mych.startTitle":
+        "3步挑战好友",
+    "s13.mych.step1":
+        "玩一款有计分的Game9K游戏。",
+    "s13.mych.step2":
+        "在结果卡上点“挑战好友”。",
+    "s13.mych.step3":
+        "发送链接，好友玩同一款游戏来超越你的分数。",
+    "s13.mych.orPick":
+        "或选择其他游戏",
+    "s13.mych.sampleTitle":
+        "有挑战后的页面",
+    "s13.mych.sampleNote":
+        "仅为示意，并非任何人的真实分数。",
+    "s13.skills.find":
+        "查找{skill}游戏",
+    "s13.time.goalTitle":
+        "每日目标",
+    "s13.time.goalAsk":
+        "你每天想玩多久？",
+    "s13.time.left":
+        "距今日目标还有{n}分钟。",
+    "s13.time.reached":
+        "今日目标已达成，休息一下眼睛吧。",
+    "s13.time.goalOff":
+        "取消目标",
+    "s13.time.goalNote":
+        "保存在本设备。不会锁定游戏，只供你自己留意。",
+    "s13.time.ofGoal":
+        "目标{n}分钟",
+    "s13.board.sampleTitle":
+        "小组榜单示例",
+    "s13.board.player":
+        "玩家{name}",
+    "s13.board.sampleNote":
+        "其他名字和分数是示例，粗体一行是你在本设备的真实分数。",
+    "s13.board.howTitle":
+        "今天就能得分",
+    "s13.board.how":
+        "今日每局+10分（最多+50），完成挑战+100。未登录也能得分，保存在本设备。",
+    "s13.board.playToday":
+        "玩今日挑战",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4509,6 +4657,12 @@ const zh: Catalogue = {
         "当前挑战",
     "j2.state.locked":
         "尚未收集",
+    "j2.state.waiting":
+        "即将开放",
+    "j2.state.waitingOn":
+        "即将开放 · 预计 {date}",
+    "j2.tapHint":
+        "点一颗行星即可显示名字。",
     "j2.view3d":
         "查看 3D",
     "j2.view2d":

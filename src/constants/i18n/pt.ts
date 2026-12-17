@@ -3367,8 +3367,156 @@ const pt: Catalogue = {
     "workshop.tourStop":
         "Parar o tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Ainda não há avaliações.",
+    "s12.rating.first":
+        "Escreva a primeira avaliação",
+    "s12.about.puzzle":
+        "Um jogo de quebra-cabeça: observe bem e pense passo a passo para passar cada fase.",
+    "s12.about.arcade":
+        "Um jogo arcade: regras simples, reflexos rápidos e diversão em poucos minutos.",
+    "s12.about.match3":
+        "Um jogo de combinar 3: troque peças para alinhar três da mesma cor e criar combos.",
+    "s12.about.memory":
+        "Um jogo de memória: olhe, lembre e encontre os pares errando o mínimo possível.",
+    "s12.about.mahjong":
+        "Um jogo de combinar peças (mahjong solitário): encontre duas peças livres iguais para limpar o tabuleiro. Sem apostas.",
+    "s12.about.cards":
+        "Paciência e jogos de virar cartas para um jogador: organize e memorize, sem apostas.",
+    "s12.about.quiz":
+        "Um jogo de perguntas: responda e aprenda algo novo a cada rodada.",
+    "s12.about.2048":
+        "Um jogo de juntar números: deslize as peças, dois números iguais viram um; pense alguns lances à frente.",
+    "s12.about.adventure":
+        "Um jogo de aventura: explore um mundo, supere desafios e avance etapa por etapa.",
+    "s12.about.platform":
+        "Um jogo de plataforma: corra, pule obstáculos e acerte o tempo.",
+    "s12.about.shooter":
+        "Um jogo de mira: mire nos alvos e desvie, sem sangue.",
+    "s12.about.racing":
+        "Um jogo de corrida: acelere, faça bem as curvas e chegue primeiro.",
+    "s12.about.sports":
+        "Um jogo de esporte: marque, arremesse e chute em partidas curtas.",
+    "s12.about.stickman":
+        "Um jogo de bonequinho de palito: guie-o pelas fases, rápido e divertido.",
+    "s12.about.girls":
+        "Um jogo de moda e maquiagem: combine roupas, escolha cores e crie à vontade.",
+    "s12.about.other":
+        "Um jogo para jogar direto no navegador, sem instalar nada.",
+    "s12.about.original":
+        "Descrição original da editora (em inglês)",
+    "s12.sound.off":
+        "Silenciar",
+    "s12.sound.on":
+        "Ativar som",
+    "s12.strip.level":
+        "Nível {level} · {xp} XP",
+    "s12.strip.best":
+        "Seu recorde: {score}",
+    "s12.strip.noBest":
+        "Jogue uma rodada para marcar seu recorde",
+    "s12.strip.signIn":
+        "Entre para salvar seu progresso",
+    "s12.result.toBest":
+        "Faltam {n} pontos para bater seu recorde",
+    "s12.result.toBestTime":
+        "{n} segundos mais rápido para bater seu recorde",
+    "s12.result.zero":
+        "Nenhum ponto nesta rodada. Tente de novo!",
+    "s12.result.top":
+        "Top {n}% dos jogadores de hoje deste jogo",
+    "s12.home.scoredTitle":
+        "Game9K · pontos, recordes e desafios",
+    "s12.home.scoredSub":
+        "Cada rodada dá pontos e XP; bata seu recorde e desafie seus amigos.",
+    "s12.home.scoredTag":
+        "Com pontos",
+    "s12.event.opensTomorrow":
+        "Abre amanhã",
+    "s12.event.opensOn":
+        "Abre em {date}",
+    "s12.recap.thisWeek":
+        "Esta semana, neste aparelho",
+    "s12.recap.records":
+        "jogos com novo recorde",
+    "s12.recap.beaten":
+        "recordes batidos",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Você",
+    "finder.say.genre.racing":
+        "Corrida",
+    "finder.say.genre.shooter":
+        "Tiro",
+    "finder.say.genre.action":
+        "Ação",
+    "finder.say.genre.sports":
+        "Esportes",
+    "finder.say.genre.adventure":
+        "Aventura",
+    "finder.why.genre.racing":
+        "Jogo de corrida",
+    "finder.why.genre.shooter":
+        "Tiro, sem sangue",
+    "finder.why.genre.action":
+        "Jogo de ação",
+    "finder.why.genre.sports":
+        "Jogo de esporte",
+    "finder.why.genre.adventure":
+        "Aventura, fase a fase",
+    "finder.missing":
+        "Ainda não há jogo de {kind} que combine com o resto do pedido.",
+    "finder.noShooter":
+        "Ainda não há jogo de tiro que combine. Estes são os de ação mais próximos.",
+    "s13.sample":
+        "Exemplo",
+    "s13.play":
+        "Jogar {game}",
+    "s13.signInKeep":
+        "Entre para manter os desafios em todos os aparelhos",
+    "s13.mych.startTitle":
+        "Desafie um amigo em 3 passos",
+    "s13.mych.step1":
+        "Jogue um jogo da Game9K com pontuação.",
+    "s13.mych.step2":
+        "No cartão de resultado, toque em “Desafiar”.",
+    "s13.mych.step3":
+        "Envie o link. Os amigos jogam o mesmo jogo para bater sua pontuação.",
+    "s13.mych.orPick":
+        "Ou escolha outro jogo",
+    "s13.mych.sampleTitle":
+        "Esta página quando houver desafios",
+    "s13.mych.sampleNote":
+        "Apenas um exemplo, não são pontuações de ninguém.",
+    "s13.skills.find":
+        "Encontrar jogos de {skill}",
+    "s13.time.goalTitle":
+        "Meta diária",
+    "s13.time.goalAsk":
+        "Quanto tempo quer jogar por dia?",
+    "s13.time.left":
+        "Faltam {n} min para a meta de hoje.",
+    "s13.time.reached":
+        "Meta de hoje alcançada. Descanse um pouco os olhos.",
+    "s13.time.goalOff":
+        "Sem meta",
+    "s13.time.goalNote":
+        "Fica neste aparelho. Nada é bloqueado; é só para você acompanhar.",
+    "s13.time.ofGoal":
+        "Meta: {n} min",
+    "s13.board.sampleTitle":
+        "Assim fica o placar do grupo",
+    "s13.board.player":
+        "Jogador {name}",
+    "s13.board.sampleNote":
+        "Os outros nomes e pontos são exemplos. A linha em negrito é sua pontuação real neste aparelho.",
+    "s13.board.howTitle":
+        "Ganhe pontos hoje",
+    "s13.board.how":
+        "Cada rodada de hoje vale +10 pontos (até +50) e concluir o desafio, +100. Você pontua sem entrar; fica salvo neste aparelho.",
+    "s13.board.playToday":
+        "Jogar o desafio de hoje",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4509,6 +4657,12 @@ const pt: Catalogue = {
         "Desafio atual",
     "j2.state.locked":
         "Ainda não coletado",
+    "j2.state.waiting":
+        "Em breve",
+    "j2.state.waitingOn":
+        "Em breve · previsto para {date}",
+    "j2.tapHint":
+        "Toque num planeta para ver o nome.",
     "j2.view3d":
         "Ver em 3D",
     "j2.view2d":

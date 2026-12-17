@@ -3367,8 +3367,156 @@ const ko: Catalogue = {
     "workshop.tourStop":
         "둘러보기 멈추기 ({s}초)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "아직 리뷰가 없어요.",
+    "s12.rating.first":
+        "첫 리뷰 쓰기",
+    "s12.about.puzzle":
+        "퍼즐 게임: 잘 살펴보고 한 단계씩 생각해서 판을 깨 보세요.",
+    "s12.about.arcade":
+        "아케이드 게임: 규칙은 간단하고 반응 속도가 중요해요. 몇 분이면 즐길 수 있어요.",
+    "s12.about.match3":
+        "3매치 게임: 자리를 바꿔 같은 색 세 개를 맞추고 연쇄를 만들어 보세요.",
+    "s12.about.memory":
+        "기억력 게임: 보고 기억해서 가능한 한 적게 틀리며 짝을 찾아보세요.",
+    "s12.about.mahjong":
+        "마작 솔리테어: 비어 있는 같은 패 두 개를 찾아 판을 비워 보세요. 도박이 아니에요.",
+    "s12.about.cards":
+        "혼자 하는 솔리테어와 카드 뒤집기 게임: 정리하고 기억해요. 내기는 없어요.",
+    "s12.about.quiz":
+        "퀴즈 게임: 문제를 풀며 매 판마다 새로운 걸 배워요.",
+    "s12.about.2048":
+        "숫자 합치기 게임: 타일을 밀어 같은 숫자를 하나로 합치고 몇 수 앞을 생각해요.",
+    "s12.about.adventure":
+        "어드벤처 게임: 세계를 탐험하고 도전을 넘어 한 단계씩 나아가요.",
+    "s12.about.platform":
+        "플랫폼 게임: 달리고 장애물을 뛰어넘으며 타이밍을 맞춰요.",
+    "s12.about.shooter":
+        "조준 게임: 목표를 겨누고 피하세요. 잔인한 장면은 없어요.",
+    "s12.about.racing":
+        "레이싱 게임: 속도를 높이고 코너를 잘 돌아 먼저 도착해요.",
+    "s12.about.sports":
+        "스포츠 게임: 짧은 경기에서 골을 넣고 던지고 슛해요.",
+    "s12.about.stickman":
+        "스틱맨 게임: 막대 인간을 조종해 판을 넘어요. 빠르고 재미있어요.",
+    "s12.about.girls":
+        "패션·메이크업 게임: 옷을 맞추고 색을 골라 자유롭게 꾸며요.",
+    "s12.about.other":
+        "브라우저에서 바로 하는 게임이에요. 설치할 필요가 없어요.",
+    "s12.about.original":
+        "퍼블리셔 원문 설명 (영어)",
+    "s12.sound.off":
+        "소리 끄기",
+    "s12.sound.on":
+        "소리 켜기",
+    "s12.strip.level":
+        "레벨 {level} · {xp} XP",
+    "s12.strip.best":
+        "내 최고 기록: {score}",
+    "s12.strip.noBest":
+        "한 판 해서 기록을 남겨 보세요",
+    "s12.strip.signIn":
+        "로그인하고 기록을 저장하세요",
+    "s12.result.toBest":
+        "{n}점만 더 하면 기록을 깨요",
+    "s12.result.toBestTime":
+        "{n}초만 더 빠르면 기록을 깨요",
+    "s12.result.zero":
+        "이번 판은 점수가 없어요. 다시 해 봐요!",
+    "s12.result.top":
+        "오늘 이 게임 플레이어 중 상위 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · 점수, 기록, 도전",
+    "s12.home.scoredSub":
+        "판마다 점수와 XP를 받아요. 기록을 깨고 친구에게 도전장을 보내요.",
+    "s12.home.scoredTag":
+        "점수 기록",
+    "s12.event.opensTomorrow":
+        "내일 열려요",
+    "s12.event.opensOn":
+        "{date}에 열려요",
+    "s12.recap.thisWeek":
+        "이번 주, 이 기기에서",
+    "s12.recap.records":
+        "새 기록을 세운 게임",
+    "s12.recap.beaten":
+        "기록 경신 횟수",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "나",
+    "finder.say.genre.racing":
+        "레이싱",
+    "finder.say.genre.shooter":
+        "슈팅",
+    "finder.say.genre.action":
+        "액션",
+    "finder.say.genre.sports":
+        "스포츠",
+    "finder.say.genre.adventure":
+        "모험",
+    "finder.why.genre.racing":
+        "레이싱 게임",
+    "finder.why.genre.shooter":
+        "피 없는 슈팅",
+    "finder.why.genre.action":
+        "액션 게임",
+    "finder.why.genre.sports":
+        "스포츠 게임",
+    "finder.why.genre.adventure":
+        "단계별 모험",
+    "finder.missing":
+        "나머지 조건에 맞는 {kind} 게임은 아직 없어요.",
+    "finder.noShooter":
+        "맞는 슈팅 게임은 아직 없어요. 가장 가까운 액션 게임이에요.",
+    "s13.sample":
+        "예시",
+    "s13.play":
+        "{game} 플레이",
+    "s13.signInKeep":
+        "로그인하면 모든 기기에 도전이 남아요",
+    "s13.mych.startTitle":
+        "3단계로 친구에게 도전",
+    "s13.mych.step1":
+        "점수가 있는 Game9K 게임을 해요.",
+    "s13.mych.step2":
+        "결과 카드에서 ‘친구에게 도전’을 눌러요.",
+    "s13.mych.step3":
+        "링크를 보내요. 친구가 같은 게임으로 내 점수를 넘어요.",
+    "s13.mych.orPick":
+        "또는 다른 게임 고르기",
+    "s13.mych.sampleTitle":
+        "도전이 생기면 이렇게 보여요",
+    "s13.mych.sampleNote":
+        "예시일 뿐, 누구의 실제 점수도 아니에요.",
+    "s13.skills.find":
+        "{skill} 게임 찾기",
+    "s13.time.goalTitle":
+        "하루 목표",
+    "s13.time.goalAsk":
+        "하루에 얼마나 놀고 싶어요?",
+    "s13.time.left":
+        "오늘 목표까지 {n}분 남았어요.",
+    "s13.time.reached":
+        "오늘 목표 달성! 눈을 좀 쉬어요.",
+    "s13.time.goalOff":
+        "목표 끄기",
+    "s13.time.goalNote":
+        "이 기기에 저장돼요. 게임이 잠기지 않고 스스로 확인용이에요.",
+    "s13.time.ofGoal":
+        "목표 {n}분",
+    "s13.board.sampleTitle":
+        "그룹 순위표는 이렇게 보여요",
+    "s13.board.player":
+        "플레이어 {name}",
+    "s13.board.sampleNote":
+        "다른 이름과 점수는 예시예요. 굵은 줄이 이 기기의 내 실제 점수예요.",
+    "s13.board.howTitle":
+        "오늘 바로 점수 얻기",
+    "s13.board.how":
+        "오늘 판마다 +10점(최대 +50), 도전 완료 시 +100. 로그인하지 않아도 점수가 이 기기에 저장돼요.",
+    "s13.board.playToday":
+        "오늘의 도전 하기",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4509,6 +4657,12 @@ const ko: Catalogue = {
         "현재 도전",
     "j2.state.locked":
         "아직 못 모음",
+    "j2.state.waiting":
+        "곧 열려요",
+    "j2.state.waitingOn":
+        "곧 열려요 · {date} 예정",
+    "j2.tapHint":
+        "행성을 누르면 이름이 보여요.",
     "j2.view3d":
         "3D로 보기",
     "j2.view2d":

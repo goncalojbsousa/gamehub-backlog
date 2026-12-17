@@ -3367,8 +3367,156 @@ const en: Catalogue = {
     "workshop.tourStop":
         "Stop the tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "No reviews yet.",
+    "s12.rating.first":
+        "Write the first review",
+    "s12.about.puzzle":
+        "A puzzle game: look closely and think step by step to clear each level.",
+    "s12.about.arcade":
+        "An arcade game: simple rules, quick reflexes, fun in a few minutes.",
+    "s12.about.match3":
+        "A match-3 game: swap pieces to line up three of a colour and set off chains.",
+    "s12.about.memory":
+        "A memory game: look, remember and find the right pairs with as few misses as you can.",
+    "s12.about.mahjong":
+        "A tile-matching game (mahjong solitaire): find two free matching tiles to clear the board. No gambling.",
+    "s12.about.cards":
+        "Single-player card sorting (solitaire) and card flipping: arrange and remember, no betting.",
+    "s12.about.quiz":
+        "A quiz game: answer questions and learn something new every round.",
+    "s12.about.2048":
+        "A number-merging game: slide the tiles, two equal numbers become one, plan a few moves ahead.",
+    "s12.about.adventure":
+        "An adventure game: explore a world, get past challenges and move on stage by stage.",
+    "s12.about.platform":
+        "A platformer: run, jump over obstacles and get your timing right.",
+    "s12.about.shooter":
+        "An aiming game: aim at targets, dodge, nothing gory.",
+    "s12.about.racing":
+        "A racing game: speed up, take the corners well and finish first.",
+    "s12.about.sports":
+        "A sports game: score, throw, shoot, in short matches.",
+    "s12.about.stickman":
+        "A stickman game: guide a stick figure through levels, quick and fun.",
+    "s12.about.girls":
+        "A fashion and make-up game: mix outfits, pick colours, create freely.",
+    "s12.about.other":
+        "A game you play right in the browser, nothing to install.",
+    "s12.about.original":
+        "Publisher's description (English)",
+    "s12.sound.off":
+        "Mute",
+    "s12.sound.on":
+        "Sound on",
+    "s12.strip.level":
+        "Level {level} · {xp} XP",
+    "s12.strip.best":
+        "Your best: {score}",
+    "s12.strip.noBest":
+        "Play a round to set your best",
+    "s12.strip.signIn":
+        "Sign in to keep your progress",
+    "s12.result.toBest":
+        "{n} more points to beat your best",
+    "s12.result.toBestTime":
+        "{n} seconds faster to beat your best",
+    "s12.result.zero":
+        "No points this round. Have another go!",
+    "s12.result.top":
+        "Top {n}% of today's players of this game",
+    "s12.home.scoredTitle":
+        "Game9K · scores, records, challenges",
+    "s12.home.scoredSub":
+        "Every round scores points and XP; beat your best, then send friends a challenge.",
+    "s12.home.scoredTag":
+        "Scored",
+    "s12.event.opensTomorrow":
+        "Opens tomorrow",
+    "s12.event.opensOn":
+        "Opens on {date}",
+    "s12.recap.thisWeek":
+        "This week, on this device",
+    "s12.recap.records":
+        "games with a new best",
+    "s12.recap.beaten":
+        "records beaten",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "You",
+    "finder.say.genre.racing":
+        "Racing",
+    "finder.say.genre.shooter":
+        "Shooting",
+    "finder.say.genre.action":
+        "Action",
+    "finder.say.genre.sports":
+        "Sports",
+    "finder.say.genre.adventure":
+        "Adventure",
+    "finder.why.genre.racing":
+        "A racing game",
+    "finder.why.genre.shooter":
+        "Shooting, no gore",
+    "finder.why.genre.action":
+        "An action game",
+    "finder.why.genre.sports":
+        "A sports game",
+    "finder.why.genre.adventure":
+        "Adventure, level by level",
+    "finder.missing":
+        "No {kind} game fits the rest of what you asked yet.",
+    "finder.noShooter":
+        "No shooting game fits yet. These are the closest action games.",
+    "s13.sample":
+        "Sample",
+    "s13.play":
+        "Play {game}",
+    "s13.signInKeep":
+        "Sign in to keep challenges on every device",
+    "s13.mych.startTitle":
+        "Challenge a friend in 3 steps",
+    "s13.mych.step1":
+        "Play a Game9K game that keeps score.",
+    "s13.mych.step2":
+        "On the result card, tap “Challenge a friend”.",
+    "s13.mych.step3":
+        "Send the link. Friends play the same game to beat your score.",
+    "s13.mych.orPick":
+        "Or pick another game",
+    "s13.mych.sampleTitle":
+        "This page once you have challenges",
+    "s13.mych.sampleNote":
+        "An illustration, not anyone's real scores.",
+    "s13.skills.find":
+        "Find {skill} games",
+    "s13.time.goalTitle":
+        "Daily goal",
+    "s13.time.goalAsk":
+        "How long do you want to play each day?",
+    "s13.time.left":
+        "{n} min to today's goal.",
+    "s13.time.reached":
+        "Today's goal reached. Time to rest your eyes.",
+    "s13.time.goalOff":
+        "No goal",
+    "s13.time.goalNote":
+        "Kept on this device. Nothing gets locked; it's just for you to keep track.",
+    "s13.time.ofGoal":
+        "Goal: {n} min",
+    "s13.board.sampleTitle":
+        "What a group board looks like",
+    "s13.board.player":
+        "Player {name}",
+    "s13.board.sampleNote":
+        "Other names and points are examples. The bold line is your real score on this device.",
+    "s13.board.howTitle":
+        "Score points today",
+    "s13.board.how":
+        "Each round today is +10 points (up to +50), finishing the challenge is +100. You score without signing in; it's kept on this device.",
+    "s13.board.playToday":
+        "Play today's challenge",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4509,6 +4657,12 @@ const en: Catalogue = {
         "Current challenge",
     "j2.state.locked":
         "Not collected yet",
+    "j2.state.waiting":
+        "Opening soon",
+    "j2.state.waitingOn":
+        "Opening soon · expected {date}",
+    "j2.tapHint":
+        "Tap a planet to show its name.",
     "j2.view3d":
         "View in 3D",
     "j2.view2d":

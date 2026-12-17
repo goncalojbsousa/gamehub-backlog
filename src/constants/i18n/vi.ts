@@ -3369,8 +3369,156 @@ const vi = {
     "workshop.tourStop":
         "Dừng tham quan ({s} giây)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Chưa có đánh giá.",
+    "s12.rating.first":
+        "Viết đánh giá đầu tiên",
+    "s12.about.puzzle":
+        "Game giải đố: quan sát, suy nghĩ từng bước để qua màn.",
+    "s12.about.arcade":
+        "Game arcade: luật đơn giản, phản xạ nhanh, chơi vài phút là vui.",
+    "s12.about.match3":
+        "Game ghép 3: đổi chỗ để xếp 3 viên cùng màu, tạo chuỗi nổ liên tiếp.",
+    "s12.about.memory":
+        "Game trí nhớ: nhìn, nhớ rồi tìm đúng cặp, càng ít sai càng giỏi.",
+    "s12.about.mahjong":
+        "Game xếp ô hình (mahjong solitaire): tìm hai ô giống nhau còn trống để dọn bàn. Không phải cờ bạc.",
+    "s12.about.cards":
+        "Game xếp bài một người (solitaire) và lật thẻ: sắp xếp, ghi nhớ, không cá cược.",
+    "s12.about.quiz":
+        "Game đố vui: trả lời câu hỏi, học thêm điều mới sau mỗi lượt.",
+    "s12.about.2048":
+        "Game ghép số: dồn ô, hai số giống nhau gộp thành một, tính trước vài nước.",
+    "s12.about.adventure":
+        "Game phiêu lưu: khám phá thế giới, vượt thử thách và đi tiếp từng chặng.",
+    "s12.about.platform":
+        "Game đi cảnh: chạy, nhảy qua chướng ngại, canh thời điểm cho chuẩn.",
+    "s12.about.shooter":
+        "Game bắn nhắm: ngắm và bắn mục tiêu, né đòn, không máu me.",
+    "s12.about.racing":
+        "Game đua xe: tăng tốc, vào cua khéo và về đích trước.",
+    "s12.about.sports":
+        "Game thể thao: ghi bàn, ném, sút, thi đấu ngắn gọn từng trận.",
+    "s12.about.stickman":
+        "Game người que: điều khiển nhân vật que vượt màn, nhanh và vui.",
+    "s12.about.girls":
+        "Game thời trang, trang điểm: phối đồ, chọn màu, tự do sáng tạo.",
+    "s12.about.other":
+        "Game chơi ngay trên trình duyệt, không cần cài đặt.",
+    "s12.about.original":
+        "Mô tả gốc của nhà phát hành (tiếng Anh)",
+    "s12.sound.off":
+        "Tắt tiếng",
+    "s12.sound.on":
+        "Bật tiếng",
+    "s12.strip.level":
+        "Cấp {level} · {xp} XP",
+    "s12.strip.best":
+        "Kỷ lục: {score}",
+    "s12.strip.noBest":
+        "Chơi một lượt để có kỷ lục",
+    "s12.strip.signIn":
+        "Đăng nhập để lưu thành tích",
+    "s12.result.toBest":
+        "Còn {n} điểm nữa là phá kỷ lục",
+    "s12.result.toBestTime":
+        "Nhanh hơn {n} giây nữa là phá kỷ lục",
+    "s12.result.zero":
+        "Lượt này chưa có điểm. Thử lại nhé!",
+    "s12.result.top":
+        "Top {n}% người chơi game này hôm nay",
+    "s12.home.scoredTitle":
+        "Game9K · có điểm, kỷ lục, Thách bạn",
+    "s12.home.scoredSub":
+        "Mỗi lượt có điểm và XP; phá kỷ lục rồi gửi link thách bạn bè.",
+    "s12.home.scoredTag":
+        "Có điểm",
+    "s12.event.opensTomorrow":
+        "Mở ngày mai",
+    "s12.event.opensOn":
+        "Mở ngày {date}",
+    "s12.recap.thisWeek":
+        "Tuần này, trên máy này",
+    "s12.recap.records":
+        "game có kỷ lục mới",
+    "s12.recap.beaten":
+        "lần phá kỷ lục",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Bạn",
+    "finder.say.genre.racing":
+        "Đua xe",
+    "finder.say.genre.shooter":
+        "Bắn súng",
+    "finder.say.genre.action":
+        "Hành động",
+    "finder.say.genre.sports":
+        "Thể thao",
+    "finder.say.genre.adventure":
+        "Phiêu lưu",
+    "finder.why.genre.racing":
+        "Game đua xe",
+    "finder.why.genre.shooter":
+        "Game bắn, không máu me",
+    "finder.why.genre.action":
+        "Game hành động",
+    "finder.why.genre.sports":
+        "Game thể thao",
+    "finder.why.genre.adventure":
+        "Phiêu lưu, vượt màn",
+    "finder.missing":
+        "Chưa có game {kind} hợp với các ý còn lại.",
+    "finder.noShooter":
+        "Chưa có game bắn súng hợp ý. Đây là game hành động gần nhất.",
+    "s13.sample":
+        "Mẫu",
+    "s13.play":
+        "Chơi {game}",
+    "s13.signInKeep":
+        "Đăng nhập để giữ thách đấu trên mọi máy",
+    "s13.mych.startTitle":
+        "Thách bạn trong 3 bước",
+    "s13.mych.step1":
+        "Chơi một game Game9K có điểm.",
+    "s13.mych.step2":
+        "Ở thẻ kết quả, bấm “Thách bạn”.",
+    "s13.mych.step3":
+        "Gửi link. Bạn bè chơi đúng game đó để vượt điểm của bạn.",
+    "s13.mych.orPick":
+        "Hoặc chọn game khác",
+    "s13.mych.sampleTitle":
+        "Trang này khi có thách đấu",
+    "s13.mych.sampleNote":
+        "Ví dụ minh hoạ, không phải điểm của ai.",
+    "s13.skills.find":
+        "Tìm game {skill}",
+    "s13.time.goalTitle":
+        "Mục tiêu mỗi ngày",
+    "s13.time.goalAsk":
+        "Bạn muốn chơi bao lâu mỗi ngày?",
+    "s13.time.left":
+        "Còn {n} phút tới mục tiêu hôm nay.",
+    "s13.time.reached":
+        "Đã tới mục tiêu hôm nay. Nghỉ mắt chút nhé.",
+    "s13.time.goalOff":
+        "Bỏ mục tiêu",
+    "s13.time.goalNote":
+        "Lưu trên máy này. Game không bị khoá, chỉ để bạn tự theo dõi.",
+    "s13.time.ofGoal":
+        "Mục tiêu {n} phút",
+    "s13.board.sampleTitle":
+        "Bảng nhóm trông thế này",
+    "s13.board.player":
+        "Người chơi {name}",
+    "s13.board.sampleNote":
+        "Tên và điểm của người khác là ví dụ. Dòng in đậm là điểm thật của bạn trên máy này.",
+    "s13.board.howTitle":
+        "Có điểm ngay hôm nay",
+    "s13.board.how":
+        "Mỗi lượt chơi trong ngày +10 điểm (tối đa +50), xong thử thách +100. Chưa đăng nhập vẫn có điểm, lưu trên máy này.",
+    "s13.board.playToday":
+        "Chơi thử thách hôm nay",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4511,6 +4659,12 @@ const vi = {
         "Thử thách hiện tại",
     "j2.state.locked":
         "Chưa thu nạp",
+    "j2.state.waiting":
+        "Sắp mở",
+    "j2.state.waitingOn":
+        "Sắp mở · dự kiến {date}",
+    "j2.tapHint":
+        "Bấm vào một hành tinh để hiện tên.",
     "j2.view3d":
         "Xem 3D",
     "j2.view2d":

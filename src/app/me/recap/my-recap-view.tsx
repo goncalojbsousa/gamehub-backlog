@@ -16,6 +16,8 @@ import { authHeaders } from '@/src/lib/player/sync';
 import { ShareSheet, type ShareTarget } from '@/src/components/share/share-sheet';
 import type { WeekRecap, YearRecap } from '@/src/lib/recap/window';
 import type { TranslationKey } from '@/src/constants/translations';
+import { vnDay } from '@/src/lib/player/ids';
+import { thisWeek, weekDays, type ThisWeek } from './this-week';
 
 interface Payload {
     week: WeekRecap;
@@ -55,6 +57,22 @@ export function MyRecapView() {
 
     const year = load.state === 'ok' ? load.data.year : null;
 
+    // S12: this week so far, from this device: what the result card has just shown.
+    const [week, setWeek] = useState<ThisWeek | null>(null);
+    useEffect(() => {
+        if (!identity || identity.ephemeral) return;
+        let cancelled = false;
+        (async () => {
+            const { readAllGameStats, readDay } = await import('@/src/lib/player/record');
+            const today = vnDay();
+            const [days, stats] = await Promise.all([Promise.all(weekDays(today).map((d) => readDay(identity.playerId, d))), readAllGameStats(identity.playerId)]);
+            if (!cancelled) setWeek(thisWeek(today, days, stats));
+        })().catch(() => undefined);
+        return () => {
+            cancelled = true;
+        };
+    }, [identity]);
+
     // The card needs the player's headers, so it is fetched, not linked.
     useEffect(() => {
         if (!identity || !year || year.rounds === 0) return;
@@ -86,6 +104,17 @@ export function MyRecapView() {
                 <p role="alert" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4 text-sm text-color_text">{t('skills.offline')}</p>
             ) : null}
 
+            {week && week.rounds > 0 ? (
+                <section aria-labelledby="recap-now" data-testid="recap-this-week" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4">
+                    <h2 id="recap-now" className="text-lg font-semibold text-color_text">{t('s12.recap.thisWeek')}</h2>
+                    <dl className="mt-4 grid grid-cols-3 gap-3">
+                        <Stat value={nf(week.rounds)} label={t('recap.rounds')} />
+                        <Stat value={nf(week.games)} label={t('recap.gamesPlayed')} />
+                        <Stat value={nf(week.records)} label={t('s12.recap.records')} />
+                    </dl>
+                </section>
+            ) : null}
+
             {load.state === 'ok' ? <Week week={load.data.week} nf={nf} shortDate={shortDate} skillName={skillName} /> : null}
             {load.state === 'none' ? <EmptyNext text={t('recap.weekEmpty')} /> : null}
 
@@ -100,7 +129,7 @@ export function MyRecapView() {
                                 <Stat value={nf(year.minutes)} label={t('recap.minutes')} />
                                 <Stat value={nf(year.gamesPlayed)} label={t('recap.gamesPlayed')} />
                                 <Stat value={nf(year.daysPlayed)} label={t('recap.days')} />
-                                <Stat value={nf(year.newRecords)} label={t('recap.records')} />
+                                <Stat value={nf(year.newRecords)} label={t('s12.recap.beaten')} />
                                 <Stat value={nf(year.longestStreak)} label={t('recap.longest')} />
                             </dl>
                             {year.topGames.length > 0 ? (
@@ -185,7 +214,7 @@ function Week({
                         <Stat value={nf(week.rounds)} label={t('recap.rounds')} />
                         <Stat value={nf(week.minutes)} label={t('recap.minutes')} />
                         <Stat value={nf(week.daysPlayed)} label={t('recap.days')} />
-                        <Stat value={nf(week.newRecords)} label={t('recap.records')} />
+                        <Stat value={nf(week.newRecords)} label={t('s12.recap.beaten')} />
                         <Stat value={nf(week.newGames)} label={t('recap.newGames')} />
                         <Stat value={nf(week.streak)} label={t('recap.streak')} />
                     </dl>

@@ -15,7 +15,8 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playHref } from '@/src/components/play/play-extras';
+import { OwnGamesRow } from './own-games-row';
 import { isNewGame } from '@/src/lib/shelves/shared';
 import { useVerified, VerifiedMark } from './verified';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
@@ -39,6 +40,9 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
         void player?.record({ kind: 'track', name: 'shelf_click', props: { shelf: position === 0 ? 'billboard' : 'featured', gameSlug, position } });
 
     return (
+        <>
+        {/* S12: the games that keep a score come first (tester report 17/12/2026). */}
+        <OwnGamesRow skip={season?.feature.id} />
         <section aria-labelledby="featured-title" className="mb-6 sm:mb-8">
             <h2 id="featured-title" className="sr-only">
                 {t('home.featured')}
@@ -49,7 +53,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                         <SeasonFeatureTile event={season.event} feature={season.feature} title={season.title} />
                     ) : (
                         <Link
-                            href={playPath(pick.id)}
+                            href={playHref(pick.id, pick.title)}
                             onClick={() => track(pick.id, 0)}
                             className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
                         >
@@ -85,7 +89,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                     // Phones and tablets show four tiles, wide screens six: each grid closes without a gap.
                     <li key={g.id} className={i >= 4 ? 'hidden lg:block' : undefined}>
                         <Link
-                            href={playPath(g.id)}
+                            href={playHref(g.id, g.title)}
                             onClick={() => track(g.id, i + 1)}
                             className="group relative block aspect-[8/5] overflow-hidden rounded-xl bg-zinc-800 shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                         >
@@ -109,5 +113,6 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                 ))}
             </ul>
         </section>
+        </>
     );
 }

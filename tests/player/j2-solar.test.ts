@@ -13,6 +13,7 @@ import {
 } from '../../src/components/journey/solar/bodies';
 import { earthLand, isLand, paintTexture } from '../../src/components/journey/solar/textures';
 import { bodyFrame, defaultView, renderBody, ringAlpha } from '../../src/components/journey/solar/render';
+import { overlaps, placeLabels } from '../../src/components/journey/solar/labels';
 
 const AT = new Date('2026-12-17T12:00:00Z');
 const Z = { x: 0, y: 0, z: 1 };
@@ -122,4 +123,33 @@ test('every J2 key is in all 12 languages; Chíp says at most 20 words', () => {
     for (const l of LANGS) assert.deepEqual([...keysOf(l).keys()].sort(), [...vi.keys()].sort(), l);
     for (const [k, v] of vi) if (k.startsWith('j2.chip.')) assert.ok(v.split(/\s+/).length <= 20, `${k}: ${v}`);
     void PLANETS.map((p) => assert.ok(vi.has(`j2.chip.${p}`)));
+});
+
+test('a stage that is not released yet shows as waiting, not as the current challenge', () => {
+    assert.equal(bodyState('mars', { current: 3, waiting: true, stamps: [{ stage: 1 }, { stage: 2 }] }), 'waiting');
+    assert.equal(bodyState('mars', { current: 3, waiting: false, stamps: [{ stage: 1 }, { stage: 2 }] }), 'current');
+    assert.ok(!canReview('waiting'));
+});
+
+test('map labels never overlap each other, a dot or the buttons; a tapped planet always gets its name', () => {
+    const bounds = { x: -420, y: -420, w: 840, h: 840 };
+    const button = { x: 260, y: -420, w: 160, h: 140 };
+    // Earth and Venus close together, Uranus right under the 3D button (the phone screenshot).
+    const dots = [
+        { id: 'uranus', x: 330, y: -360, r: 5, name: 'Sao Thiên Vương' },
+        { id: 'earth', x: 10, y: -60, r: 4, name: 'Trái Đất' },
+        { id: 'venus', x: -40, y: -40, r: 4, name: 'Sao Kim' },
+        { id: 'saturn', x: 300, y: -40, r: 8, name: 'Sao Thổ' },
+        { id: 'neptune', x: 380, y: -10, r: 5, name: 'Sao Hải Vương' },
+    ];
+    const font = 35; // 13 px on a 310 px wide map
+    const out = placeLabels(dots, font, [button], bounds);
+    for (const a of out) {
+        assert.ok(!overlaps(a.box, button), `${a.id} under the button`);
+        for (const b of out) if (a !== b) assert.ok(!overlaps(a.box, b.box), `${a.id} on ${b.id}`);
+        for (const d of dots) if (d.id !== a.id) assert.ok(!overlaps(a.box, { x: d.x - d.r, y: d.y - d.r, w: 2 * d.r, h: 2 * d.r }), `${a.id} on dot ${d.id}`);
+        assert.ok(a.box.x >= -420 && a.box.x + a.box.w <= 420);
+    }
+    const hidden = dots.filter((d) => !out.some((o) => o.id === d.id));
+    for (const d of hidden) assert.ok(placeLabels(dots, font, [button], bounds, d.id).some((o) => o.id === d.id));
 });

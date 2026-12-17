@@ -154,6 +154,7 @@ export function HomeShelves({
       {continueGames.length > 0 ? (
         <div className={`${box} mb-6 sm:mb-8`}>
           <GameRail
+            gridOnLaptop
             id="continue"
             title={t("home.shelf.continue")}
             games={continueGames}
@@ -164,6 +165,7 @@ export function HomeShelves({
       {daily ? <div className="mb-6 sm:mb-8">{daily}</div> : null}
       <div className={box}>
         <GameRail
+            gridOnLaptop
           id="top10"
           title={t("home.top10")}
           subtitle={t("home.top10Sub")}
@@ -172,6 +174,7 @@ export function HomeShelves({
           ranked
         />
         <GameRail
+            gridOnLaptop
           id="together"
           title={t("home.together")}
           subtitle={t("home.togetherSub")}
@@ -180,6 +183,7 @@ export function HomeShelves({
         />
         {last && because.length >= SHELF_MIN ? (
           <GameRail
+            gridOnLaptop
             id="because"
             title={t("home.because", { game: last.title })}
             games={because}
@@ -188,6 +192,7 @@ export function HomeShelves({
         ) : null}
         {shelves.map((shelf) => (
           <GameRail
+            gridOnLaptop
             key={shelf.id}
             id={shelf.id}
             title={t(`home.shelf.${shelf.id}` as TranslationKey)}
@@ -199,6 +204,7 @@ export function HomeShelves({
         ))}
         {lobby.rows.map((row) => (
           <GameRail
+            gridOnLaptop
             key={row.category}
             id={row.category}
             title={categoryLabel(row.category, t)}
