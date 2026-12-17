@@ -1,5 +1,7 @@
 # 08 · Phim giá trị cốt lõi Game9K: "Chơi để học, cùng nhau giữ Trái Đất"
 
+> **ĐANG VIẾT LẠI (17/12/2026).** Sứ mệnh đã đổi: bỏ Khối Lạnh và hạn chót hư cấu, thay bằng "chung tay học để hiểu và chăm sóc thế giới Chúa dựng nên, và thương yêu nhau". Chờ bản mới trước khi dựng.
+
 **Mục tiêu:** một phim thương hiệu gói **toàn bộ giá trị cốt lõi** của Game9K, dùng làm phim giới thiệu chính (trang Giới thiệu, YouTube, buổi gặp đối tác, studio).
 **Bản:** 90 giây (chính), cắt 30 giây và 15 giây.
 **Khung:** quay gốc 16:9, bố cục để cắt được 9:16 (giữ nhân vật và chữ ở giữa khung).

@@ -8,7 +8,7 @@
   - *Trong tim* là chơi game: trí tưởng tượng bay xa.
   - *Trong đầu* là học: hiểu thêm thế giới thật.
   - Hai bên luôn song hành.
-- **Sứ mệnh** (17/12/2026): trong câu chuyện hư cấu của Game9K có một hạn chót, Khối Lạnh từ ngoài vũ trụ có thể tới Trái Đất, nên mọi người chung tay học thật nhanh bằng cách chơi game. Cổng gom game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011 game thủ một trò chơi gấp protein đã giúp giải một bài toán khoa học. Bảy giá trị cốt lõi và phim chính ở file [08](08-phim-gia-tri-cot-loi.md).
+- **Sứ mệnh** (17/12/2026): chung tay học để hiểu và chăm sóc thế giới Chúa dựng nên, và thương yêu nhau; học bằng cách chơi game. Không có truyện hư cấu: các mốc là ngày lễ có thật (Giáng Sinh, Hiển Linh, Phục Sinh…) và hiện tượng thiên văn thật. Thông điệp nói đại ý bằng lời thường, **không trích nguyên văn Kinh Thánh**, chú trọng việc làm hơn lời nói. Hình mẫu có thật: năm 2011 game thủ một trò chơi gấp protein đã giúp giải một bài toán khoa học.
 - **Câu ngắn dùng được:** "Một chạm là chơi." · "Game hay đã chọn lọc." · "Chơi cùng nhau, miễn phí."
 
 ## 2. Điều có thật để nói (17/12/2026)
@@ -34,7 +34,7 @@
 - Không hứa giải thưởng tiền, quà, "trúng thưởng", không "chơi game kiếm tiền".
 - Không hình ảnh: bài, xúc xắc, chip casino, máy slot, vòng quay may mắn, tiền mặt bay, coin crypto, NFT, súng máu me, kinh dị.
 - Không so sánh hạ thấp đối thủ, không dùng logo Poki/CrazyGames hay nhân vật game của hãng khác.
-- Không nội dung tôn giáo trong quảng cáo đại chúng. Cổng trung lập.
+- Không trích nguyên văn câu Kinh Thánh, không giảng đạo, không chê đạo khác. Mùa lễ Kitô giáo được nói như lời mời chung cho mọi người, bằng lời thường (luật A6, file 02).
 - Không trẻ em chơi một mình đêm khuya; cảnh gia đình nên ở giờ sinh hoạt bình thường.
 - Không nói "Hẹn giờ thiên văn" như đã có. Tính năng này phải ghi "Sắp ra mắt".
 

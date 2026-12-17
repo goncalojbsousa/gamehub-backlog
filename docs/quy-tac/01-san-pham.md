@@ -6,12 +6,13 @@
 
 Địa chỉ đang chạy: https://game9khub.vercel.app (định hướng tên miền Game9K.com).
 
-## Sứ mệnh (chủ dự án, 17/12/2026)
+## Sứ mệnh (chủ dự án, 17/12/2026, sửa lần 2 cùng ngày)
 
-Câu chuyện chung của Game9K: **có một hạn chót, một vật thể ngoài vũ trụ có thể tới Trái Đất, nên mọi người phải chung tay học thật nhanh. Muốn học tốt mà không khô khan, không bị ép, thì học bằng cách chơi game.** Cổng gom thật nhiều game giải trí và game học tập để cùng hoàn thành sứ mệnh này. Hình mẫu là những game như Foldit: game thủ có động lực cao giải những bài toán sinh hoá có thật, và thành tựu của họ đã được giới khoa học ghi nhận.
+**Chung tay học để hiểu và chăm sóc thế giới Chúa dựng nên, và thương yêu nhau.** Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Cổng gom thật nhiều game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011, game thủ một trò chơi gấp protein đã giúp các nhà khoa học giải một bài toán về virus mà họ bế tắc hơn 10 năm.
 
-- **Hạn chót và kẻ đến từ vũ trụ là chuyện hư cấu** (Khối Lạnh, `docs/video/07`). Luôn ghi rõ là truyện, tách khỏi số liệu thiên văn thật. Truyện luôn kết thúc tốt đẹp, không doạ trẻ em.
-- **Không nói quá:** game tự làm của Game9K là game học bằng mô hình đơn giản, chưa đóng góp cho nghiên cứu thật. Chỉ nói người chơi "góp sức cho khoa học" khi họ chơi game khoa học công dân thật (Foldit, Eterna, Phylo…), hoặc khi Game9K có phòng thí nghiệm đối tác.
+- **Không có truyện hư cấu.** Bản đầu (vật thể ngoài vũ trụ "Khối Lạnh", hạn chót, ám chỉ phim) đã **bỏ**. Các mốc sự kiện là ngày lễ có thật theo lịch Kitô giáo (Giáng Sinh, Hiển Linh, Mùa Chay, Phục Sinh, Ngũ Tuần) cùng Tết và các hiện tượng thiên văn thật.
+- **Làm theo, không chỉ nói.** Thông điệp lấy đại ý Lời Chúa, viết bằng lời thường. **Không trích nguyên văn câu Kinh Thánh, không ghi chương câu** trong sự kiện, video, quảng cáo. Ý chủ dự án: làm theo ý Chúa thì tốt hơn là chỉ bằng môi bằng miệng. Vì vậy tiến độ sự kiện tính bằng **việc làm** (chơi cùng nhau, giúp bạn, mời người thân), không bằng đọc thuộc hay trả lời câu hỏi đức tin.
+- **Không nói quá:** game tự làm của Game9K là game học bằng mô hình đơn giản, chưa đóng góp cho nghiên cứu thật. Chỉ nói "góp sức cho khoa học" khi người chơi chơi game khoa học công dân thật (Foldit, Eterna, Phylo…) hoặc khi có phòng thí nghiệm đối tác.
 - Sứ mệnh không đổi P1: cổng vẫn chủ yếu tuyển chọn. Game học tập tự làm vẫn phải qua skill `game9k-own-game-quality`.
 
 ## Luật

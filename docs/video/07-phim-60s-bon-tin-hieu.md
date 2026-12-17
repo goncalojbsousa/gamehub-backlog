@@ -1,5 +1,7 @@
 # 07 · Phim chiến dịch 60 giây: "Bốn tín hiệu: Khối Lạnh"
 
+> **ĐÃ BỎ (17/12/2026).** Chủ dự án bỏ câu chuyện hư cấu Khối Lạnh và chiến dịch Bốn tín hiệu. Thay bằng mùa lễ theo lịch Kitô giáo (xem `docs/quy-tac/01-san-pham.md`, mục Sứ mệnh). Không dùng file này để dựng phim.
+
 **Mục tiêu:** quảng bá chiến dịch "Bốn tín hiệu" (21/12/2026 → 17/01/2027). Mọi người cùng chơi, mời bạn bè và gia đình theo **quy luật hòn tuyết lăn**. Cả Trái Đất giữ hoà bình bằng **tư duy sâu**, không bằng vũ khí.
 **Khung:** 16:9 (YouTube) và cắt 9:16 (Reels, TikTok, Shorts).
 **Trạng thái:** chiến dịch đang làm. Cảnh 6–8 phải có chữ **"Sắp ra mắt"** cho tới khi trang chiến dịch lên main.
