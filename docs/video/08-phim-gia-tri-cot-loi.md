@@ -12,7 +12,7 @@
 
 ## 1. Sứ mệnh trong một đoạn
 
-**Chung tay học để hiểu và chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Thế giới thật đẹp và thật rộng: bầu trời, Trái Đất, sự sống. Muốn hiểu nó thì phải học. Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Game9K là cổng game gom thật nhiều game hay, cả game giải trí lẫn game học tập. Mọi người chơi cùng nhau, với bạn bè và gia đình.
+**Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Thế giới thật đẹp và thật rộng: bầu trời, Trái Đất, sự sống. Muốn hiểu nó thì phải học. Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Game9K là cổng game gom thật nhiều game hay, cả game giải trí lẫn game học tập. Mọi người chơi cùng nhau, với bạn bè và gia đình.
 
 Các mốc trong năm của Game9K là **ngày lễ có thật**: Giáng Sinh, Lễ Hiển Linh, Tết, Mùa Chay, Phục Sinh, Lễ Ngũ Tuần, cùng các hiện tượng thiên văn thật (Đông chí, nhật thực, giao hội hành tinh).
 
