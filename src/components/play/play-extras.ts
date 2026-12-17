@@ -53,6 +53,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-do-min': { controls: ['arrows', 'touch', 'mouse'] },
     'g9k-noi-so': { controls: ['touch', 'mouse'] },
     'g9k-dau-phao-tuyet': { controls: ['arrows', 'space', 'touch', 'mouse'] },
+    'g9k-gap-chuoi': { controls: ['touch', 'mouse'] },
 };
 
 /**

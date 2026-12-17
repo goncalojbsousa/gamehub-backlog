@@ -11,7 +11,7 @@ import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
-import { isOwnGame, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
+import { isOwnGame, OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
 import { OWN_GAME_PLAY, aboutKey, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
 import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';
@@ -446,6 +446,23 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     {t('footer.copyright')}
                                 </Link>
                             </div>
+                            {OWN_GAME_SCIENCE_LINKS[game.id] ? (
+                                // "Không nói quá": our game is a model; real science happens in these games.
+                                <div data-testid="science-links" className="border-t border-border_detail pt-4">
+                                    <p className="text-sm text-color_text_sec">
+                                        {locale === 'vi'
+                                            ? 'Game này là mô hình để học. Muốn góp sức cho nghiên cứu thật, hãy thử:'
+                                            : 'This game is a model for learning. To help real research, try:'}
+                                    </p>
+                                    <div className="mt-1 flex flex-wrap gap-x-4">
+                                        {OWN_GAME_SCIENCE_LINKS[game.id].map((l) => (
+                                            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-11 items-center text-sm text-color_accent underline underline-offset-4">
+                                                {l.name}
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            ) : null}
                             {/* Site reviews average, exactly like the IGDB sidebar */}
                             <div className="border-t border-border_detail pt-4">
                                 <h3 className="mb-3 font-medium text-color_text">{t('gameinfo.userReviews')}</h3>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gấp chuỗi</title>
+<!-- Gấp chuỗi · Game9K. Lõi luật chuyển từ Protein Origami (MIT, © 2026 kraewon7422), xem gap-chuoi-core.js và docs/nghiep-vu/28-game-gap-chuoi.md. -->
+<link rel="stylesheet" href="shell.css">
+<style>
+:root { --bg: #0a1f3d; --panel: rgba(255, 255, 255, .09); --line: rgba(255, 255, 255, .14); --ink: #f0f7ff; --soft: #a9c6e8; --h: #ffb547; --h2: #f26b3a; --p: #5ee7df; --accent: #ffcf4a; --ok: #4ade80; }
+body { background: radial-gradient(120% 70% at 20% -10%, #1d4e89 0, rgba(29, 78, 137, 0) 60%), radial-gradient(90% 60% at 110% 110%, #0f5e74 0, rgba(15, 94, 116, 0) 60%), linear-gradient(180deg, #0c2a50, #071630); }
+.top { display: flex; align-items: stretch; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px 0; }
+.chip { display: flex; flex-direction: column; justify-content: center; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 6px 12px; min-height: 52px; min-width: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .08); }
+button.chip { flex: 1 1 0; transition: transform .15s; }
+button.chip:active { transform: scale(.97); }
+.chip small { font-size: 12px; color: var(--soft); font-weight: 600; letter-spacing: .02em; }
+.chip b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip b::after { content: ' ▾'; color: var(--soft); font-size: 13px; }
+.energy { flex: 0 0 auto; align-items: flex-end; text-align: right; min-width: 112px; }
+.energy .row { display: flex; align-items: baseline; gap: 6px; }
+.energy .val { font-size: 28px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; display: inline-block; }
+.energy .val.bump { animation: bump .45s cubic-bezier(.34, 1.56, .64, 1); }
+.energy .val.done { color: var(--ok); }
+.energy .goal { font-size: 13px; color: var(--soft); font-weight: 600; }
+@keyframes bump { 40% { transform: scale(1.25); } }
+.pips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; margin-top: 4px; max-width: 150px; }
+.pips i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .14); transition: background .3s, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.pips i.on { background: var(--h); box-shadow: 0 0 8px rgba(255, 181, 71, .8); transform: scale(1.15); }
+.pips.tiny i { width: 6px; height: 6px; }
+.top .fx-sound { position: static; flex: none; align-self: center; background: var(--panel); border: 1px solid var(--line); }
+.coach { margin: 6px 12px 0; min-height: 22px; text-align: center; font-size: 15px; font-weight: 600; color: #d9ecff; transition: opacity .3s; }
+.coach b { color: var(--h); }
+.coach em { font-style: normal; color: var(--p); }
+.stage { padding: 0; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; cursor: grab; }
+#board.grabbing { cursor: grabbing; }
+.bar { display: flex; justify-content: center; gap: 6px; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); }
+.bar button { flex: 1 1 0; max-width: 120px; padding: 0 2px; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; border-radius: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .06)); border: 1px solid var(--line); font-size: 14px; font-weight: 700; box-shadow: 0 4px 0 rgba(0, 0, 0, .28); transition: transform .08s, box-shadow .08s, opacity .2s; }
+.bar button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
+.bar button:disabled { opacity: .4; }
+.bar button i { font-style: normal; font-size: 20px; line-height: 1; }
+.bar button.done { background: linear-gradient(180deg, #ffd766, #f5a524); color: #2a1606; border-color: transparent; box-shadow: 0 4px 0 #a2620a; }
+.bar button.done:disabled { background: rgba(255, 255, 255, .08); color: var(--ink); box-shadow: 0 4px 0 rgba(0, 0, 0, .28); }
+.cover { position: fixed; z-index: 20; background: rgba(7, 22, 48, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cover .score { color: var(--accent); }
+.cover p.fact { color: #bfe9ff; font-size: 15px; max-width: 36ch; }
+.cover .stat { color: var(--ink); font-weight: 700; }
+.cover .go { background: linear-gradient(180deg, #ffd766, #f5a524); color: #2a1606; box-shadow: 0 5px 0 #a2620a; min-height: 52px; }
+.cover .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #a2620a; }
+.cover .link { min-height: 44px; }
+.stars { display: flex; gap: 6px; font-size: 30px; }
+.stars span { filter: grayscale(1) opacity(.35); }
+.stars span.on { filter: none; animation: cover-in .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.stars span:nth-child(2) { animation-delay: .12s; } .stars span:nth-child(3) { animation-delay: .24s; }
+.sheet { position: absolute; inset: 0; z-index: 7; background: rgba(7, 22, 48, .94); display: flex; flex-direction: column; padding: 14px; gap: 10px; overflow: auto; }
+.sheet[hidden] { display: none; }
+.sheet header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sheet h2 { margin: 0; font-size: 22px; }
+.sheet .x { width: 44px; height: 44px; border-radius: 50%; background: var(--panel); font-size: 20px; flex: none; }
+.sheet .lead { margin: 0; color: var(--soft); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lvl { text-align: left; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); min-height: 96px; transition: transform .2s cubic-bezier(.34, 1.56, .64, 1); }
+.lvl:active { transform: scale(.97); }
+.lvl.cur { border-color: var(--h); box-shadow: 0 0 0 2px rgba(255, 181, 71, .35); }
+.lvl .n { font-size: 13px; color: var(--soft); font-weight: 600; }
+.lvl .t { font-size: 16px; font-weight: 800; margin: 2px 0 6px; }
+.lvl .seq { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 6px; }
+.lvl .seq i { width: 7px; height: 7px; border-radius: 50%; }
+.lvl .seq i.H { background: var(--h); }
+.lvl .seq i.P { box-shadow: inset 0 0 0 2px var(--p); }
+.lvl .m { font-size: 13px; color: var(--soft); }
+.lvl .m .ok { color: var(--ok); font-weight: 800; }
+#view3d { position: absolute; inset: 0; z-index: 7; background: radial-gradient(80% 70% at 50% 40%, #12407a, #061226); }
+#view3d[hidden] { display: none; }
+#view3d canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+#view3d .x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; background: var(--panel); font-size: 20px; }
+#view3d p { position: absolute; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center; color: var(--soft); font-size: 14px; pointer-events: none; }
+@media (min-width: 900px) {
+  .top { padding: 14px 18px 0; gap: 12px; }
+  button.chip { flex: 0 1 340px; }
+  .top .spacer { flex: 1; }
+  .energy { min-width: 170px; }
+  .energy .val { font-size: 36px; }
+  .pips { max-width: 220px; }
+  .coach { font-size: 16px; margin-top: 8px; }
+  .bar { gap: 10px; padding-bottom: 16px; }
+  .bar button { flex-direction: row; gap: 8px; max-width: 170px; min-height: 52px; font-size: 15px; }
+}
+@media (max-width: 359px) { .bar button { font-size: 13px; } .energy { min-width: 108px; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="chip" id="pick" type="button" aria-haspopup="dialog"><small id="lvNum">Màn 1/11</small><b id="lvName">Kẹp tóc</b></button>
+  <div class="spacer"></div>
+  <div class="chip energy" aria-live="polite"><small id="eLabel">Năng lượng</small><div class="row"><span class="val" id="eVal">0</span><span class="goal" id="eGoal">/ −2</span></div><div class="pips" id="pips"></div></div>
+</div>
+<p class="coach" id="coach"></p>
+<div class="stage" id="stage"><canvas id="board"></canvas>
+  <div class="sheet" id="levels" role="dialog" aria-labelledby="lvTitle" hidden>
+    <header><h2 id="lvTitle">Chọn màn</h2><button class="x" type="button" data-close aria-label="Đóng">✕</button></header>
+    <p class="lead" id="lvLead"></p>
+    <div class="grid" id="lvGrid"></div>
+  </div>
+  <div id="view3d" hidden><button class="x" type="button" id="close3d" aria-label="Đóng">✕</button><p id="tip3d"></p></div>
+</div>
+<div class="bar">
+  <button type="button" id="bUndo"><i aria-hidden="true">↶</i><span id="tUndo">Hoàn tác</span></button>
+  <button type="button" id="bReset"><i aria-hidden="true">⟲</i><span id="tReset">Làm lại</span></button>
+  <button type="button" id="bHint"><i aria-hidden="true">💡</i><span id="tHint">Gợi ý</span></button>
+  <button type="button" id="b3d"><i aria-hidden="true">🧊</i><span>3D</span></button>
+  <button type="button" id="bDone" class="done"><i aria-hidden="true">✓</i><span id="tDone">Xong</span></button>
+</div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="gap-chuoi-core.js"></script>
+<script src="gap-chuoi.js"></script>
+</body>
+</html>
