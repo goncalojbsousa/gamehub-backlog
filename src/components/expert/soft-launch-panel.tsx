@@ -8,12 +8,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { DECISIONS, MANUAL_METRICS, METRIC_KEYS, canExpand, metricPasses, type Decision, type MetricKey, type Metrics } from '@/src/lib/expert/rules';
+import { DECISIONS, METRIC_KEYS, PLAY_TIME_KEYS, canExpand, failingMetrics, metricPasses, type Decision, type MetricKey, type Metrics } from '@/src/lib/expert/rules';
 import type { BoardView, Overview } from '@/src/lib/expert/types';
 import { btn, btnMain, call, card, day, errorKey, field, Notice, patch, Pill, post } from './ui';
 
-const fmt = (k: MetricKey, v: number | null) => (v == null ? '—' : k === 'loadSec' ? `${v.toLocaleString()} s` : `${v.toLocaleString()}%`);
-const limit = (k: MetricKey, v: number | null) => (v == null ? '—' : k === 'loadSec' ? `≤ ${v} s` : `≥ ${v}%`);
+const unit = (k: MetricKey) => (k === 'loadSec' ? ' s' : k === 'playMin' ? ' min' : '%');
+const fmt = (k: MetricKey, v: number | null) => (v == null ? '—' : `${v.toLocaleString()}${unit(k)}`);
+const limit = (k: MetricKey, v: number | null) => (v == null ? '—' : `${k === 'loadSec' ? '≤' : '≥'} ${v}${unit(k)}`);
+const isPlayTime = (k: MetricKey) => (PLAY_TIME_KEYS as readonly string[]).includes(k);
 
 export function SoftLaunchPanel({ data, reload }: { data: Overview; reload: () => Promise<void> }) {
     const { t, locale } = useLanguage();
@@ -41,8 +43,9 @@ export function SoftLaunchPanel({ data, reload }: { data: Overview; reload: () =
     }, [load]);
 
     const num = (s: string) => (s.trim() === '' || !Number.isFinite(Number(s)) ? null : Number(s));
-    const metrics: Metrics | null = b ? { ...b.metrics, crashFreePct: num(manual.crashFreePct), likePct: num(manual.likePct) } : null;
-    const expandable = Boolean(b && metrics && canExpand(metrics, b.thresholds));
+    const metrics: Metrics | null = b ? { ...b.metrics, crashFreePct: b.crashAuto ? b.metrics.crashFreePct : num(manual.crashFreePct), likePct: num(manual.likePct) } : null;
+    const expandable = Boolean(b && metrics && b.enoughPlayers && canExpand(metrics, b.thresholds));
+    const failing = b && metrics ? failingMetrics(metrics, b.thresholds) : [];
 
     async function decide(decision: Decision) {
         if (!b) return;
@@ -75,8 +78,12 @@ export function SoftLaunchPanel({ data, reload }: { data: Overview; reload: () =
                             <h2 className="text-lg font-semibold text-color_text">{t('xp.soft.title', { game: b.title })}</h2>
                             <span className="text-xs text-color_text_sec">{day(b.from, locale)} – {day(b.to, locale)}</span>
                         </header>
-                        <p className="mt-1 text-sm text-color_text_sec">{t('xp.soft.sample', { players: b.players, loads: b.loads })}</p>
-                        {!b.enoughPlayers && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">{t('xp.soft.few')}</p>}
+                        <p className="mt-1 text-sm text-color_text_sec">{t('xp.soft.sample', { players: b.players, plays: b.plays, loads: b.loads, days: b.daysRunning })}</p>
+                        {!b.enoughPlayers && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">{t('xp.soft.few', { plays: b.playsLeft, days: b.daysLeft })}</p>}
+                        <p className="mt-1 text-xs text-color_text_sec">
+                            {t(`xp.soft.source.${b.thresholdSource}` as TranslationKey)} {t('xp.soft.playPair')}
+                            {b.roundMedianSec != null && <> {t('xp.soft.round', { s: b.roundMedianSec })}</>}
+                        </p>
                         <div className="mt-3 overflow-x-auto">
                             <table className="w-full text-xs sm:text-sm">
                                 <thead>
@@ -89,13 +96,16 @@ export function SoftLaunchPanel({ data, reload }: { data: Overview; reload: () =
                                 </thead>
                                 <tbody className="divide-y divide-border_detail">
                                     {METRIC_KEYS.map((k) => {
-                                        const pass = metricPasses(k, metrics[k], b.thresholds[k]);
-                                        const manualKey = MANUAL_METRICS.includes(k) ? (k as 'crashFreePct' | 'likePct') : null;
+                                        // The play-time pair passes together when either one does.
+                                        const pass = isPlayTime(k) ? !failing.includes(k) : metricPasses(k, metrics[k], b.thresholds[k]);
+                                        const manualKey = k === 'likePct' || (k === 'crashFreePct' && !b.crashAuto) ? (k as 'crashFreePct' | 'likePct') : null;
+                                        const autoNote = k === 'crashFreePct' && b.crashAuto ? t('xp.soft.auto') : k === 'loadSec' && b.loadFromReady ? t('xp.soft.loadReady') : null;
                                         return (
                                             <tr key={k}>
                                                 <td className="py-2 text-color_text">
                                                     {t(`xp.metric.${k}` as TranslationKey)}
-                                                    {manualKey && <span className="block text-xs text-color_text_sec">{t('xp.soft.manual')}</span>}
+                                                    {manualKey && <span className="block text-xs text-color_text_sec">{t(manualKey === 'crashFreePct' ? 'xp.soft.manualCrash' : 'xp.soft.manual')}</span>}
+                                                    {autoNote && <span className="block text-xs text-color_text_sec">{autoNote}</span>}
                                                 </td>
                                                 <td className={`px-1 py-2 text-right font-semibold ${pass ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}`}>
                                                     {manualKey && data.viewer.isAdmin ? (

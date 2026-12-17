@@ -24,7 +24,7 @@ export function StudioExpert({ expert }: { expert: StudioExpertView | undefined 
     const c = useStudioCopy();
     if (!expert || (!expert.briefs.length && !expert.decisions.length && !expert.changes.length)) return null;
     const day = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'numeric', year: 'numeric' });
-    const num = (key: MetricKey, v: number) => (key === 'loadSec' ? `${v.toLocaleString(locale)} s` : `${v.toLocaleString(locale)}%`);
+    const num = (key: MetricKey, v: number) => `${v.toLocaleString(locale)}${key === 'loadSec' ? ' s' : key === 'playMin' ? ' min' : '%'}`;
 
     return (
         <section className="mt-5 border-t border-border_detail pt-4" aria-label={c.xTitle}>

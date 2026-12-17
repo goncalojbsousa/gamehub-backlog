@@ -51,10 +51,11 @@ test('a studio reads only locked briefs, without retired requirements, sorted by
 
 test('soft-launch rows: only metrics with a number, pass against the threshold (load time is a ceiling)', () => {
     const rows = decisionRows(
-        { crashFreePct: null, loadSec: 4.2, firstRoundPct: 80, likePct: null, d1Pct: 31, d7Pct: null },
-        { crashFreePct: 99, loadSec: 5, firstRoundPct: 85, likePct: 80, d1Pct: 30, d7Pct: 12 },
+        { crashFreePct: null, loadSec: 4.2, firstRoundPct: 80, likePct: null, d1Pct: 31, d7Pct: null, playMin: 2.1, over3Pct: 28 },
+        { crashFreePct: 99, loadSec: 5, firstRoundPct: 85, likePct: 80, d1Pct: 30, d7Pct: 12, playMin: 3, over3Pct: 25 },
     );
-    assert.deepEqual(rows.map((r) => [r.key, r.pass]), [['loadSec', true], ['firstRoundPct', false], ['d1Pct', true]]);
+    // Play time: 2.1 min is short, but 28% of plays over 3 minutes carries the pair.
+    assert.deepEqual(rows.map((r) => [r.key, r.pass]), [['loadSec', true], ['firstRoundPct', false], ['d1Pct', true], ['playMin', true], ['over3Pct', true]]);
 });
 
 test('"changes needed" note: newest form only, only while it asks for changes', () => {

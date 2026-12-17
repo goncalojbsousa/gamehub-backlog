@@ -2727,6 +2727,8 @@ const vi = {
         "Quay lại hôm sau (D1)",
     "sg.m.shares":
         "Lượt chia sẻ",
+    "sg.m.over3Pct":
+        "Phiên chơi trên 3 phút",
     "sg.median":
         "Trung vị thể loại",
     "sg.above":
@@ -2735,6 +2737,8 @@ const vi = {
         "thấp hơn",
     "sg.privacy":
         "Trung vị chỉ hiện khi thể loại có từ 3 game khác có số liệu. Bảng này không bao giờ hiện số của một game khác.",
+    "sg.playFit":
+        "Thời gian chơi đạt khi trung bình mỗi người từ 3 phút trở lên, hoặc ít nhất 25% phiên chơi dài hơn 3 phút. Một phiên là một người mở game trong một ngày.",
     "stq.gatesTitle":
         "Kiểm 4 cam kết",
     "stq.verdict.pass":
@@ -3804,6 +3808,10 @@ const vi = {
         "Quay lại ngày 1",
     "xp.metric.d7Pct":
         "Quay lại ngày 7",
+    "xp.metric.playMin":
+        "Thời gian chơi TB mỗi người (phút)",
+    "xp.metric.over3Pct":
+        "Phiên chơi trên 3 phút",
     "xp.verb.steer":
         "Điều khiển",
     "xp.verb.fix":
@@ -4123,9 +4131,9 @@ const vi = {
     "xp.soft.title":
         "{game} · thử nghiệm mềm",
     "xp.soft.sample":
-        "{players} người chơi · {loads} lượt mở",
+        "{players} người chơi · {plays} phiên chơi · {loads} lượt mở · ngày thứ {days}",
     "xp.soft.few":
-        "Chưa đủ 30 người chơi: số tự động chưa được tính là kết quả.",
+        "Chưa đủ mẫu (cần ít nhất 300 phiên chơi và 7 ngày): còn {plays} phiên và {days} ngày. Số tự động chưa được tính là kết quả.",
     "xp.soft.metric":
         "Chỉ số",
     "xp.soft.result":
@@ -4134,6 +4142,22 @@ const vi = {
         "Ngưỡng",
     "xp.soft.manual":
         "nhập tay từ báo cáo studio",
+    "xp.soft.manualCrash":
+        "nhập tay (game chưa báo qua g9k.js)",
+    "xp.soft.auto":
+        "tự động từ g9k.js",
+    "xp.soft.loadReady":
+        "tới lúc game gọi G9K.ready()",
+    "xp.soft.playPair":
+        "Thời gian chơi: đạt một trong hai là đủ (theo Poki Player Fit).",
+    "xp.soft.source.brief":
+        "Ngưỡng D1/D7 theo đề bài đã chốt.",
+    "xp.soft.source.genre":
+        "Ngưỡng D1/D7 theo thể loại của game.",
+    "xp.soft.source.default":
+        "Ngưỡng D1/D7 mặc định.",
+    "xp.soft.round":
+        "Một ván dài trung vị {s} giây.",
     "xp.soft.pass":
         "Đạt",
     "xp.soft.fail":
@@ -4157,7 +4181,7 @@ const vi = {
     "xp.soft.defaults":
         "Ngưỡng quay lại mặc định",
     "xp.soft.defaultsHint":
-        "Đề xuất 30% và 12%; chỉnh lại sau 2 tháng có dữ liệu. Đề bài đã chốt giữ ngưỡng của mình.",
+        "Đề xuất D1 12% và D7 4% (CrazyGames coi D1 10–15% là mạnh); một số thể loại có ngưỡng riêng trong mã. Chỉnh lại khi có dữ liệu Game9K. Đề bài đã chốt giữ ngưỡng của mình.",
     "xp.ex.invite":
         "Mời tiến sĩ",
     "xp.ex.email":
@@ -4238,6 +4262,8 @@ const vi = {
         "Cần quyết định \"Mở rộng\" sau thử nghiệm mềm.",
     "xp.err.approved":
         "Game studio cần được duyệt ở luồng nộp trước.",
+    "xp.err.sample":
+        "Chưa đủ 300 phiên chơi và 7 ngày nên chưa thể mở rộng.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     "s5.verifiedRow":
         "Mới ra mắt · Tiến sĩ xác nhận",

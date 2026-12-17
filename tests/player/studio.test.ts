@@ -120,7 +120,7 @@ test('waiting time counts working days in Vietnam time', () => {
 
 test('peer medians need at least three active peers', async () => {
     const { peerMedians } = await import('../../src/lib/studio/stats');
-    const p = (players: number, loads: number) => ({ loads, fastPct: null, players, rounds: 0, minutesPerPlayer: null, d1Pct: null, shares: 0 });
+    const p = (players: number, loads: number) => ({ loads, fastPct: null, players, rounds: 0, minutesPerPlayer: null, over3Pct: null, d1Pct: null, shares: 0 });
     assert.equal(peerMedians([p(1, 10), p(2, 20)]).loads, null);
     assert.equal(peerMedians([p(1, 10), p(2, 20), p(0, 999), p(3, 30)]).loads, 20);
     assert.equal(peerMedians([p(1, 10), p(2, 20), p(3, 30)]).fastPct, null);

@@ -223,6 +223,7 @@ function BriefEditor({ id, data, reloadAll }: { id: string; data: Overview; relo
                         <li>• {t('xp.metric.loadSec')} ≤ 5 s</li>
                         <li>• {t('xp.metric.firstRoundPct')} ≥ 85%</li>
                         <li>• {t('xp.metric.likePct')} ≥ 80%</li>
+                        <li>• {t('xp.metric.playMin')} ≥ 3 · {t('xp.metric.over3Pct')} ≥ 25% <span className="text-xs text-color_text_sec">({t('xp.soft.playPair')})</span></li>
                     </ul>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                         <label className="text-sm text-color_text_sec">

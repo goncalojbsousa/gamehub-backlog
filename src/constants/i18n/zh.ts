@@ -2725,6 +2725,8 @@ const zh: Catalogue = {
         "次日回访 (D1)",
     "sg.m.shares":
         "分享次数",
+    "sg.m.over3Pct":
+        "超过 3 分钟的游玩",
     "sg.median":
         "同类中位数",
     "sg.above":
@@ -2733,6 +2735,8 @@ const zh: Catalogue = {
         "低于",
     "sg.privacy":
         "仅当同类中至少有 3 款其他游戏有数据时才显示中位数。本页从不显示其他游戏的具体数据。",
+    "sg.playFit":
+        "平均每位玩家游玩 3 分钟以上，或至少 25% 的游玩超过 3 分钟，即为达标。一次游玩指一个人在一天内打开游戏。",
     "stq.gatesTitle":
         "核查 4 项承诺",
     "stq.verdict.pass":
@@ -3802,6 +3806,10 @@ const zh: Catalogue = {
         "次日回访",
     "xp.metric.d7Pct":
         "第七天回访",
+    "xp.metric.playMin":
+        "每位玩家平均游玩时间（分钟）",
+    "xp.metric.over3Pct":
+        "超过 3 分钟的游玩",
     "xp.verb.steer":
         "操控",
     "xp.verb.fix":
@@ -4121,9 +4129,9 @@ const zh: Catalogue = {
     "xp.soft.title":
         "{game} · 小规模测试",
     "xp.soft.sample":
-        "{players} 名玩家 · {loads} 次打开",
+        "{players} 名玩家 · {plays} 次游玩 · {loads} 次打开 · 第 {days} 天",
     "xp.soft.few":
-        "玩家不足 30 人：自动数据暂不计入结果。",
+        "样本不足（至少 300 次游玩且满 7 天）：还差 {plays} 次和 {days} 天。自动数据暂不作为结果。",
     "xp.soft.metric":
         "指标",
     "xp.soft.result":
@@ -4132,6 +4140,22 @@ const zh: Catalogue = {
         "门槛",
     "xp.soft.manual":
         "依工作室报告手动填写",
+    "xp.soft.manualCrash":
+        "手动填写（游戏未通过 g9k.js 上报）",
+    "xp.soft.auto":
+        "由 g9k.js 自动测量",
+    "xp.soft.loadReady":
+        "直到游戏调用 G9K.ready()",
+    "xp.soft.playPair":
+        "游玩时间：两项满足其一即可（参照 Poki Player Fit）。",
+    "xp.soft.source.brief":
+        "D1/D7 阈值来自已锁定的需求书。",
+    "xp.soft.source.genre":
+        "D1/D7 阈值按游戏类型设定。",
+    "xp.soft.source.default":
+        "默认 D1/D7 阈值。",
+    "xp.soft.round":
+        "每局时长中位数 {s} 秒。",
     "xp.soft.pass":
         "达标",
     "xp.soft.fail":
@@ -4155,7 +4179,7 @@ const zh: Catalogue = {
     "xp.soft.defaults":
         "默认回访门槛",
     "xp.soft.defaultsHint":
-        "建议 30% 和 12%；有 2 个月数据后再调整。已锁定的需求保留自身门槛。",
+        "建议 D1 12%、D7 4%（CrazyGames 认为 D1 10–15% 已属强势）；部分类型在代码中另有阈值。有 Game9K 数据后再调整。已锁定的需求书保留自己的阈值。",
     "xp.ex.invite":
         "邀请专家",
     "xp.ex.email":
@@ -4236,6 +4260,8 @@ const zh: Catalogue = {
         "需要小规模测试后的“扩大”决定。",
     "xp.err.approved":
         "工作室游戏需先在提交流程中通过。",
+    "xp.err.sample":
+        "尚未达到 300 次游玩和 7 天，暂不能扩大。",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     "s5.verifiedRow":
         "新上线 · 专家认证",

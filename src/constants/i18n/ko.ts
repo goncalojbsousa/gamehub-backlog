@@ -2725,6 +2725,8 @@ const ko: Catalogue = {
         "다음 날 재방문 (D1)",
     "sg.m.shares":
         "공유 수",
+    "sg.m.over3Pct":
+        "3분을 넘긴 플레이",
     "sg.median":
         "카테고리 중앙값",
     "sg.above":
@@ -2733,6 +2735,8 @@ const ko: Catalogue = {
         "낮음",
     "sg.privacy":
         "중앙값은 카테고리에 데이터가 있는 다른 게임이 3개 이상일 때만 표시됩니다. 다른 게임의 수치는 절대 표시하지 않습니다.",
+    "sg.playFit":
+        "플레이어당 평균 3분 이상이거나, 플레이의 25% 이상이 3분을 넘기면 통과입니다. 플레이 1회 = 한 사람이 하루에 게임을 연 것.",
     "stq.gatesTitle":
         "4가지 약속 확인",
     "stq.verdict.pass":
@@ -3802,6 +3806,10 @@ const ko: Catalogue = {
         "1일차 재방문",
     "xp.metric.d7Pct":
         "7일차 재방문",
+    "xp.metric.playMin":
+        "플레이어당 평균 플레이 시간(분)",
+    "xp.metric.over3Pct":
+        "3분을 넘긴 플레이",
     "xp.verb.steer":
         "조종",
     "xp.verb.fix":
@@ -4121,9 +4129,9 @@ const ko: Catalogue = {
     "xp.soft.title":
         "{game} · 소프트 런칭",
     "xp.soft.sample":
-        "플레이어 {players}명 · 실행 {loads}회",
+        "플레이어 {players}명 · 플레이 {plays}회 · 실행 {loads}회 · {days}일째",
     "xp.soft.few":
-        "플레이어 30명 미만: 자동 수치는 아직 반영되지 않습니다.",
+        "표본 부족(최소 300회 플레이와 7일): {plays}회, {days}일 남음. 자동 수치는 아직 결과로 보지 않습니다.",
     "xp.soft.metric":
         "지표",
     "xp.soft.result":
@@ -4132,6 +4140,22 @@ const ko: Catalogue = {
         "기준",
     "xp.soft.manual":
         "스튜디오 보고서에서 직접 입력",
+    "xp.soft.manualCrash":
+        "수동 입력(게임이 g9k.js로 보고하지 않음)",
+    "xp.soft.auto":
+        "g9k.js로 자동 측정",
+    "xp.soft.loadReady":
+        "게임이 G9K.ready()를 호출할 때까지",
+    "xp.soft.playPair":
+        "플레이 시간: 둘 중 하나만 충족하면 됩니다(Poki Player Fit 기준).",
+    "xp.soft.source.brief":
+        "D1/D7 기준은 확정된 기획서를 따릅니다.",
+    "xp.soft.source.genre":
+        "D1/D7 기준은 게임 장르별입니다.",
+    "xp.soft.source.default":
+        "기본 D1/D7 기준.",
+    "xp.soft.round":
+        "한 판의 중앙값은 {s}초입니다.",
     "xp.soft.pass":
         "달성",
     "xp.soft.fail":
@@ -4155,7 +4179,7 @@ const ko: Catalogue = {
     "xp.soft.defaults":
         "기본 재방문 기준",
     "xp.soft.defaultsHint":
-        "제안값 30%와 12%, 데이터 2개월 후 조정. 확정된 기획서는 자기 기준을 유지합니다.",
+        "권장: D1 12%, D7 4%(CrazyGames는 D1 10–15%를 강하다고 봄). 일부 장르는 코드에 별도 기준이 있습니다. Game9K 데이터가 쌓이면 조정하세요. 확정된 기획서는 자체 기준을 유지합니다.",
     "xp.ex.invite":
         "전문가 초대",
     "xp.ex.email":
@@ -4236,6 +4260,8 @@ const ko: Catalogue = {
         "소프트 런칭 후 \"확대\" 결정이 필요합니다.",
     "xp.err.approved":
         "스튜디오 게임은 먼저 제출 과정에서 승인되어야 합니다.",
+    "xp.err.sample":
+        "아직 300회 플레이와 7일이 되지 않아 확대할 수 없습니다.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     "s5.verifiedRow":
         "신작 · 전문가 인증",

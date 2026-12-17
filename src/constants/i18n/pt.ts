@@ -2725,6 +2725,8 @@ const pt: Catalogue = {
         "Voltaram no dia seguinte (D1)",
     "sg.m.shares":
         "Compartilhamentos",
+    "sg.m.over3Pct":
+        "Sessões com mais de 3 minutos",
     "sg.median":
         "Mediana da categoria",
     "sg.above":
@@ -2733,6 +2735,8 @@ const pt: Catalogue = {
         "abaixo",
     "sg.privacy":
         "A mediana só aparece quando pelo menos 3 outros jogos da categoria têm dados. Esta página nunca mostra os números de outro jogo.",
+    "sg.playFit":
+        "O tempo de jogo passa com 3 minutos ou mais por jogador em média, ou quando pelo menos 25% das sessões passam de 3 minutos. Uma sessão é uma pessoa abrindo o jogo em um dia.",
     "stq.gatesTitle":
         "Verificar os 4 compromissos",
     "stq.verdict.pass":
@@ -3802,6 +3806,10 @@ const pt: Catalogue = {
         "Retorno no dia 1",
     "xp.metric.d7Pct":
         "Retorno no dia 7",
+    "xp.metric.playMin":
+        "Tempo médio de jogo por jogador (min)",
+    "xp.metric.over3Pct":
+        "Sessões com mais de 3 minutos",
     "xp.verb.steer":
         "Pilotar",
     "xp.verb.fix":
@@ -4121,9 +4129,9 @@ const pt: Catalogue = {
     "xp.soft.title":
         "{game} · lançamento suave",
     "xp.soft.sample":
-        "{players} jogadores · {loads} aberturas",
+        "{players} jogadores · {plays} sessões · {loads} aberturas · dia {days}",
     "xp.soft.few":
-        "Menos de 30 jogadores: os números automáticos ainda não contam.",
+        "Amostra insuficiente (pelo menos 300 sessões e 7 dias): faltam {plays} sessões e {days} dias. Os números automáticos ainda não contam.",
     "xp.soft.metric":
         "Métrica",
     "xp.soft.result":
@@ -4132,6 +4140,22 @@ const pt: Catalogue = {
         "Limite",
     "xp.soft.manual":
         "manual, do relatório do estúdio",
+    "xp.soft.manualCrash":
+        "inserido à mão (o jogo não informa via g9k.js)",
+    "xp.soft.auto":
+        "medido pelo g9k.js",
+    "xp.soft.loadReady":
+        "até o jogo chamar G9K.ready()",
+    "xp.soft.playPair":
+        "Tempo de jogo: basta um dos dois (como no Player Fit da Poki).",
+    "xp.soft.source.brief":
+        "Limites D1/D7 do briefing fechado.",
+    "xp.soft.source.genre":
+        "Limites D1/D7 do gênero do jogo.",
+    "xp.soft.source.default":
+        "Limites D1/D7 padrão.",
+    "xp.soft.round":
+        "Uma rodada dura {s} s (mediana).",
     "xp.soft.pass":
         "Atingido",
     "xp.soft.fail":
@@ -4155,7 +4179,7 @@ const pt: Catalogue = {
     "xp.soft.defaults":
         "Limites de retorno padrão",
     "xp.soft.defaultsHint":
-        "Sugerido 30% e 12%; ajustar após 2 meses de dados. Briefs fechados mantêm os seus.",
+        "Sugestão: D1 12% e D7 4% (a CrazyGames considera forte um D1 de 10–15%); alguns gêneros têm os seus no código. Ajuste quando houver dados do Game9K. Um briefing fechado mantém os seus.",
     "xp.ex.invite":
         "Convidar especialista",
     "xp.ex.email":
@@ -4236,6 +4260,8 @@ const pt: Catalogue = {
         "Precisa da decisão \"Ampliar\".",
     "xp.err.approved":
         "O jogo do estúdio deve ser aprovado no envio antes.",
+    "xp.err.sample":
+        "Ainda não há 300 sessões e 7 dias, então não dá para expandir.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     "s5.verifiedRow":
         "Novidades · Verificado por especialistas",

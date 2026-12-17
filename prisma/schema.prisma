@@ -885,6 +885,7 @@ model GameSubmission {
   imageUrl      String?   @db.VarChar(500) // E2: cover shown on cards
   gameSlug      String?   @unique @db.VarChar(64) // E2: set when approved (CatalogGame.slug)
   qaGates       Json      @default("{}") // E3: {legal|safety|fair|tech: pass|fail}; APPROVED needs all four pass
+  ruleCodes     String[]  @default([]) @db.VarChar(8) // P0: G9K-n rules the last CHANGES / REJECTED cited (required there)
   submittedAt   DateTime  @default(now()) @db.Timestamptz
   reviewedAt    DateTime? @db.Timestamptz
   updatedAt     DateTime  @default(now()) @db.Timestamptz
@@ -894,6 +895,7 @@ model GameSubmission {
   reviewedBy   User?                   @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
   catalogGame  CatalogGame?
   declarations SubmissionDeclaration[]
+  messages     SubmissionMessage[]
 
   @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")
   @@index([status, submittedAt], name: "idx_game_submission_queue")
@@ -948,6 +950,25 @@ model SubmissionDeclaration {
   @@index([submissionId, createdAt(sort: Desc)], name: "idx_declaration_submission")
   @@index([studioId, createdAt(sort: Desc)], name: "idx_declaration_studio")
   @@index([userId], name: "idx_declaration_user")
+}
+
+// P0: the "Phản hồi" thread of a submission between QA (TEAM) and the studio.
+// VERDICT = QA sent the game back (cites G9K-n rules); RESUBMIT = the studio sent a
+// new version. The author FK to User exists in SQL only (ON DELETE SET NULL).
+model SubmissionMessage {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId String   @db.Uuid
+  authorId     String?  @db.Uuid
+  side         String   @db.VarChar(6) // STUDIO | TEAM
+  kind         String   @default("NOTE") @db.VarChar(8) // NOTE | VERDICT | RESUBMIT
+  body         String   @db.VarChar(2000)
+  ruleCodes    String[] @default([]) @db.VarChar(8)
+  createdAt    DateTime @default(now()) @db.Timestamptz
+
+  submission GameSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt], name: "idx_submission_message_thread")
+  @@index([authorId], name: "idx_submission_message_author")
 }
 
 // A rights holder's claim on any game (Decree 17/2023, Art. 111 and 114).
@@ -1411,6 +1432,7 @@ model ExpertSoftLaunchDecision {
   metrics     Json
   thresholds  Json
   players     Int      @default(0)
+  plays       Int      @default(0) // P0: EXPAND needs ≥ 300 (SQL check)
   fromDay     DateTime @db.Date
   toDay       DateTime @db.Date
   decidedById String?  @db.Uuid
@@ -1425,8 +1447,8 @@ model ExpertSoftLaunchDecision {
 
 model ExpertLaunchDefaults {
   id          Int      @id @default(1) @db.SmallInt
-  d1Pct       Int      @default(30) @db.SmallInt
-  d7Pct       Int      @default(12) @db.SmallInt
+  d1Pct       Int      @default(12) @db.SmallInt
+  d7Pct       Int      @default(4) @db.SmallInt
   updatedById String?  @db.Uuid
   updatedAt   DateTime @default(now()) @db.Timestamptz
 }
