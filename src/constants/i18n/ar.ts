@@ -3974,6 +3974,8 @@ const ar: Catalogue = {
         "كوكب المجموعة المستوى {level}",
     "s7.admin.planetsTab":
         "بلاغات الكواكب",
+    "group.workshop":
+        "ورشة الكوكب",
 };
 
 export default ar;

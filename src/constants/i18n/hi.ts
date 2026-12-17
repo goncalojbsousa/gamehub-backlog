@@ -3974,6 +3974,8 @@ const hi: Catalogue = {
         "समूह ग्रह स्तर {level}",
     "s7.admin.planetsTab":
         "ग्रह रिपोर्ट",
+    "group.workshop":
+        "ग्रह वर्कशॉप",
 };
 
 export default hi;

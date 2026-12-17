@@ -3974,6 +3974,8 @@ const ja: Catalogue = {
         "グループ惑星 レベル {level}",
     "s7.admin.planetsTab":
         "惑星の報告",
+    "group.workshop":
+        "惑星工房",
 };
 
 export default ja;
