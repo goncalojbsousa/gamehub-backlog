@@ -88,16 +88,33 @@ body { background: radial-gradient(120% 80% at 50% 0%, #1d3b7a 0%, #0b1736 60%);
     .seg { grid-template-columns: repeat(2, 1fr); }
     .cover h1 { font-size: 26px; }
 }
-@media (min-width: 900px) {
-    .ctrl { flex-direction: row; align-items: stretch; }
-    .ctrl .ammo { flex: 0 0 auto; grid-template-columns: repeat(6, 92px); }
+/* Khung vừa (trang /play trên laptop): kiểu ném một hàng có tên, ngắm và nút Ném một hàng. */
+@media (min-width: 700px) {
+    .ctrl { flex-flow: row wrap; align-items: stretch; }
+    .ctrl .ammo { flex: 1 0 100%; }
     .ammo button span { display: block; }
     .ammo button svg { width: 26px; height: 26px; }
-    .ctrl .row { flex: 1; }
-    .knob { flex: 0 1 190px; }
-    .top { padding: 10px 14px 8px; }
+    .ctrl .row { flex: 1 1 auto; }
+    .knob { flex: 1 1 170px; }
+    .top { padding: 10px 14px 8px; justify-content: space-between; }
     .pl { flex: 0 1 380px; }
-    .top { justify-content: space-between; }
+}
+@media (min-width: 1180px) {
+    .ctrl { flex-wrap: nowrap; }
+    .ctrl .ammo { flex: 0 0 auto; grid-template-columns: repeat(6, 92px); }
+    .knob { flex: 0 1 190px; }
+}
+/* Khung thấp (trang /play trên điện thoại): màn bắt đầu gọn để thấy nút Bắt đầu không cần cuộn. */
+@media (max-height: 760px) {
+    .cover { gap: 8px; padding: 12px; }
+    .cover .art svg { width: 96px; height: 70px; }
+    .cover h1 { font-size: 24px; }
+    .cover p { font-size: 15px; }
+    .setup { gap: 6px; }
+    .seg button small { display: none; }
+    .seg button, .hills button { min-height: 44px; }
+    .hills canvas { height: 30px; }
+    .cover .go { padding: 12px 34px; }
 }
 @media (max-height: 520px) and (min-width: 600px) {
     .ammo button { min-height: 46px; }

@@ -50,16 +50,17 @@
 
     // ─── Đồi tuyết (thay cho bản đồ thật) ────────────────────────────────────
     var HILLS = [
-        { id: 'doi-thong', type: 'hills', name: T('Đồi Thông', 'Pine Hills'), sky: ['#0b1a45', '#1d3f86', '#5b7fc9'], aurora: '#5eead4', far: ['#2a4a8f', '#1d3570'] },
+        { id: 'doi-thong', seed: 'doi-thong-6', type: 'hills', name: T('Đồi Thông', 'Pine Hills'), sky: ['#0b1a45', '#1d3f86', '#5b7fc9'], aurora: '#5eead4', far: ['#2a4a8f', '#1d3570'] },
         { id: 'khe-tuan-loc', type: 'canyon', name: T('Khe Tuần Lộc', 'Reindeer Gap'), sky: ['#1c1446', '#5b2a86', '#f0a3c4'], aurora: '#f9a8d4', far: ['#4b2f7a', '#362263'] },
-        { id: 'ho-bang', type: 'caldera', name: T('Hồ Băng', 'Ice Lake'), sky: ['#062a3e', '#0e5a76', '#6cc5d8'], aurora: '#a7f3d0', far: ['#145a72', '#0d465c'] },
+        { id: 'ho-bang', seed: 'ho-bang-1', type: 'caldera', name: T('Hồ Băng', 'Ice Lake'), sky: ['#062a3e', '#0e5a76', '#6cc5d8'], aurora: '#a7f3d0', far: ['#145a72', '#0d465c'] },
         { id: 'dinh-gio-bac', type: 'alpine', name: T('Đỉnh Gió Bấc', 'North Wind Peak'), sky: ['#0a0f2e', '#26306e', '#8090d8'], aurora: '#c4b5fd', far: ['#323d80', '#252e66'] },
     ];
 
     /** generateProceduralTerrain của bản gốc: đường cong 0..1 theo kiểu đồi, hạt giống từ id. */
     function terrainProfile(hill, resolution) {
-        var seed = 0, i;
-        for (i = 0; i < hill.id.length; i++) seed = (seed * 31 + hill.id.charCodeAt(i)) >>> 0;
+        // Hạt giống chọn sao cho với mọi hướng gió, cả hai bên đều còn đường ném tới nhau.
+        var key = hill.seed || hill.id, seed = 0, i;
+        for (i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
         var out = new Array(resolution);
         for (i = 0; i < resolution; i++) {
             var t = i / (resolution - 1), curve;
@@ -148,30 +149,39 @@
 
     // ─── Máy ngắm (ai.ts) ────────────────────────────────────────────────────
     var LEVELS = [
-        { id: 'easy', name: T('Dễ', 'Easy'), steps: [9, 7], jitter: [14, 18], base: 500 },
-        { id: 'medium', name: T('Vừa', 'Medium'), steps: [9, 7], jitter: [5, 7], base: 1000 },
-        { id: 'hard', name: T('Khó', 'Hard'), steps: [15, 12], jitter: [1.5, 2.5], base: 1500 },
+        { id: 'easy', name: T('Dễ', 'Easy'), steps: [9, 7], fine: 0, jitter: [14, 18], base: 500 },
+        { id: 'medium', name: T('Vừa', 'Medium'), steps: [9, 7], fine: 2, jitter: [5, 7], base: 1000 },
+        { id: 'hard', name: T('Khó', 'Hard'), steps: [15, 12], fine: 1, jitter: [1.5, 2.5], base: 1500 },
     ];
-    function landing(angle, power, sx, sy, wind, h) {
-        var v = launchVelocity(angle, power), vx = v.vx, vy = v.vy, x = sx, y = sy, dt = 0.04;
-        for (var i = 0; i < 150; i++) {
+    /** Khoảng cách từ chỗ quả tuyết chạm đất (hay chạm người) tới chân đối thủ. */
+    function landing(angle, power, sx, sy, wind, h, foe) {
+        // Game9K: bước 1/60 giây như vòng lặp thật (gốc 0,04 giây lệch nhiều với cú ném cao).
+        var v = launchVelocity(angle, power), vx = v.vx, vy = v.vy, x = sx, y = sy, dt = 1 / 60;
+        for (var i = 0; i < 720; i++) {
             vx += wind * WIND_FACTOR * dt; vy += GRAVITY * dt; x += vx * dt; y += vy * dt;
-            if (x < -100 || x > W + 100) return x;
-            if (x >= 0 && x < h.length && y >= groundAt(x, h)) return x;
+            if (Math.hypot(x - foe.x, y - (foe.y - BODY_Y)) <= BODY_R) return 0;
+            if (x < -100 || x > W + 100) return 9999;
+            if (x >= 0 && x < h.length && y >= groundAt(x, h)) return Math.hypot(x - foe.x, y - foe.y);
         }
-        return x;
+        return 9999;
     }
     function aiShot(me, foe, wind, h, level) {
         var left = foe.x < me.x, minA = left ? 100 : 20, maxA = left ? 165 : 80;
         var bestA = left ? 135 : 45, bestP = 55, bestD = Infinity, L = LEVELS[level];
+        function tryShot(ta, tp) {
+            var m = muzzleOf({ x: me.x, y: me.y, tilt: me.tilt, angle: ta });
+            // Game9K: đo theo hai chiều, để cú chạm vách đồi trước mặt không bị coi là gần.
+            var d = landing(ta, tp, m.x, m.y, wind, h, foe);
+            if (d < bestD) { bestD = d; bestA = ta; bestP = tp; }
+        }
         for (var a = 0; a < L.steps[0]; a++) {
-            var ta = minA + a / (L.steps[0] - 1) * (maxA - minA);
-            for (var q = 0; q < L.steps[1]; q++) {
-                var tp = 35 + q / (L.steps[1] - 1) * 60;
-                var m = muzzleOf({ x: me.x, y: me.y, tilt: me.tilt, angle: ta });
-                var d = Math.abs(landing(ta, tp, m.x, m.y, wind, h) - foe.x);
-                if (d < bestD) { bestD = d; bestA = ta; bestP = tp; }
-            }
+            for (var q = 0; q < L.steps[1]; q++) tryShot(minA + a / (L.steps[0] - 1) * (maxA - minA), 35 + q / (L.steps[1] - 1) * 60);
+        }
+        // Game9K thêm: mức Vừa/Khó dò tinh quanh cú tốt nhất, lực tới 100 (đồi cao giữa hai bên làm lưới gốc hụt).
+        if (L.fine) {
+            var a0 = bestA, p0 = bestP;
+            for (var da = -6; da <= 6; da += L.fine) for (var dp = -12; dp <= 12; dp += 1.5 * L.fine) tryShot(a0 + da, Math.min(100, Math.max(15, p0 + dp)));
+            if (bestD > 40) for (a = 0; a <= 20; a++) for (q = 0; q <= 6; q++) tryShot(minA + a / 20 * (maxA - minA), 88 + q * 2);
         }
         var angle = Math.max(5, Math.min(175, Math.round(bestA + (Math.random() - 0.5) * L.jitter[0])));
         var power = Math.max(15, Math.min(100, Math.round(bestP + (Math.random() - 0.5) * L.jitter[1])));
@@ -530,8 +540,8 @@
         CW = Math.max(1, r.width); CH = Math.max(1, r.height);
         DPR = Math.min(2, window.devicePixelRatio || 1);
         cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR);
-        // Thấy trọn chiều cao sân; trên màn dọc thấy ít nhất 820/1000 chiều ngang, camera đi theo quả tuyết.
-        S = Math.min(CH / H, CW / 820);
+        // Thấy trọn chiều cao sân; trên màn dọc thấy ít nhất 880/1000 chiều ngang, camera đi theo quả tuyết.
+        S = Math.min(CH / H, CW / 880);
         offY = CH - H * S;
         flakes = [];
         var n = calm ? 0 : Math.round(Math.min(110, CW * CH / 9000));

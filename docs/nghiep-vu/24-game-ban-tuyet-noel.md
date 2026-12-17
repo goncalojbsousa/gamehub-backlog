@@ -50,7 +50,7 @@ G = 0,40·70 + 0,25·90 + 0,20·75 + 0,15·80 = 77,5, làm tròn **G = 78** (≥
 | `src/services/elevationService.ts` → `generateProceduralTerrain` | Giữ nguyên văn công thức bốn kiểu đồi (đồi lượn, khe, miệng hồ, núi răng cưa) và hạt giống theo id |
 | `src/game/terrain.ts` | Giữ: dựng cột độ cao 1000×650, hố tròn, đắp đất, sạt lở theo góc nghỉ, tìm chỗ ít dốc |
 | `src/game/physics.ts` | Giữ: trọng lực 380, gió × 3,6, tách 5 ở đỉnh, đào 14 bước, nảy-lăn 3 lần (hệ số 0,65/0,82), trúng giữa không, sát thương giảm theo khoảng cách |
-| `src/game/ai.ts` | Giữ: thử bắn nhiều góc/lực, chọn điểm rơi gần đối thủ nhất, lệch ngẫu nhiên theo mức, chọn đạn theo xác suất |
+| `src/game/ai.ts` | Giữ: thử bắn nhiều góc/lực, chọn điểm rơi gần đối thủ nhất, lệch ngẫu nhiên theo mức (Dễ ±7°/±9, Vừa ±2,5°/±3,5, Khó ±0,75°/±1,25), chọn kiểu ném theo xác suất. Game9K sửa ba chỗ vì máy mức Khó ném trượt liên tục khi có đồi cao ở giữa: mô phỏng bước 1/60 giây như vòng lặp thật (gốc 0,04 giây), đo khoảng cách theo hai chiều (cú chạm vách đồi trước mặt không còn bị coi là gần), mức Vừa/Khó dò tinh quanh cú tốt nhất và thử lực tới 100 |
 | `src/App.tsx` (vòng lặp) | Giữ: rơi xuống hố có mất độ ấm khi rơi sâu, hết lượt khi mọi thứ đã yên, gió đổi ±12 sau mỗi lượt |
 | `src/services/audioService.ts` | Viết lại gọn theo cùng cách (oscillator + nhiễu lọc), tiếng vui hơn: "phụt" tuyết, "boing" khi nảy, chuông khi tách, nhạc thắng |
 | `GameCanvas.tsx` | Viết lại phần vẽ: trời đêm có trăng, cực quang, rừng thông, tuyết rơi; người tuyết thay xe tăng; mây tuyết thay quả cầu lửa |
@@ -78,12 +78,22 @@ Sáu kiểu ném (thay sáu loại đạn chiến tranh, giữ nguyên thông s�
 
 Bốn đồi tuyết (thay bản đồ thật, hình do công thức gốc tạo):
 
-| Đồi | Kiểu địa hình gốc | Trời |
-|---|---|---|
-| Đồi Thông | đồi lượn (valley) | đêm xanh, cực quang ngọc |
-| Khe Tuần Lộc | khe sâu giữa hai vách (canyon) | hoàng hôn tím hồng |
-| Hồ Băng | vành cao, lòng trũng (caldera) | xanh mòng két |
-| Đỉnh Gió Bấc | núi răng cưa (alpine) | chàm, cực quang tím |
+| Đồi | Kiểu địa hình gốc | Hạt giống | Trời |
+|---|---|---|---|
+| Đồi Thông | đồi lượn (valley) | `doi-thong-6` | đêm xanh, cực quang ngọc |
+| Khe Tuần Lộc | khe sâu giữa hai vách (canyon) | `khe-tuan-loc` | hoàng hôn tím hồng |
+| Hồ Băng | vành cao, lòng trũng (caldera) | `ho-bang-1` | xanh mòng két |
+| Đỉnh Gió Bấc | núi răng cưa (alpine) | `dinh-gio-bac` | chàm, cực quang tím |
+
+Hạt giống được chọn bằng mô phỏng: với mọi hướng gió từ −35 đến +35, cả hai bên đều còn đường ném trúng nhau, và hai bên đứng gần cùng độ cao. Hạt `doi-thong` ban đầu đặt người bên trái trong hố sau một vách cao 210 đơn vị: gió ngược thì không còn đường ném nào, kể cả với người chơi.
+
+Tỉ lệ trúng của máy sau khi sửa (mô phỏng 60 cú mỗi ô, gió ngẫu nhiên, ném từ phải sang trái):
+
+| Mức | Đồi Thông | Khe Tuần Lộc | Hồ Băng | Đỉnh Gió Bấc |
+|---|---|---|---|---|
+| Dễ | 48% | 30% | 23% | 22% |
+| Vừa | 70% | 68% | 60% | 68% |
+| Khó | 88% | 95% | 95% | 72% |
 
 Không vũ khí chiến tranh, không máu me, không may rủi trả tiền, không tên/nhân vật thương hiệu (không Worms, không ông già Noel có thương hiệu). Test kiểm tra mã game không còn các chữ đó.
 
@@ -114,7 +124,7 @@ Hướng dẫn lồng trong ván đầu, mỗi bước một bong bóng ngắn t
 3. Lượt sau: "💨 Gió đẩy bóng tuyết lệch theo mũi tên", ô gió nhấp nháy.
 4. Lượt sau nữa: "Thử kiểu ném khác ở hàng dưới", hàng kiểu ném nhấp nháy.
 
-Màn hình dọc (390×844): sân vẽ đủ chiều cao, thấy ít nhất 820/1000 chiều ngang (cả hai người tuyết), camera đi theo quả tuyết khi bay. Phần trời dư phía trên dùng cho đường bay cao. Màn hình ngang: cả sân, hai bên kéo dài đồi và trời, không có viền đen.
+Màn hình dọc (390×844): sân vẽ đủ chiều cao, thấy ít nhất 880/1000 chiều ngang (cả hai người tuyết), camera đi theo quả tuyết khi bay. Phần trời dư phía trên dùng cho đường bay cao. Màn hình ngang: cả sân, hai bên kéo dài đồi và trời, không có viền đen.
 
 ## 7. Điểm (cao hơn là tốt hơn, `scoreOrder` DESC)
 
@@ -136,10 +146,9 @@ Kỷ lục và Thách bạn tính chung mọi mức và mọi đồi, như Sudok
 
 ## 8. Cổng 2: giao diện (tự chấm 17/12/2026)
 
-Ảnh chụp (deviceScaleFactor 1, tiếng Việt), lưu ngoài repo ở thư mục tạm của phiên:
+Ảnh chụp (deviceScaleFactor 1, tiếng Việt, không đưa vào repo), mỗi cỡ 390×844 và 1440×900 có 9 ảnh: màn bắt đầu, lượt đầu có hướng dẫn, đang ngắm, đang bay, tuyết bung, màn kết thúc, chế độ 2 người, trang `/play` trước khi chơi và khi đang chơi.
 
-- 390×844: màn bắt đầu, lượt đầu có hướng dẫn, đang bay, giữa ván, màn kết thúc.
-- 1440×900: màn bắt đầu, đang ngắm, sau tiếng nổ tuyết, màn kết thúc.
+Trong khung trang `/play`: trên điện thoại khung game 356×591, nút "Bắt đầu" nằm trong khung không cần cuộn (màn bắt đầu tự gọn khi khung thấp hơn 760px); trên laptop khung 902×630, hàng kiểu ném có tên ở trên, Góc/Lực/Ngắm xa/Ném ở dưới.
 
 So với game bắn pháo theo lượt top trên Poki/CrazyGames (Tank Stars, Pocket Tanks, Bowmasters; không mở được trang trong môi trường làm việc, so theo hình đã biết của các game này):
 
@@ -156,7 +165,7 @@ Còn kém game top (để cổng 5): chưa có nhạc nền; người tuyết ch
 
 ## 9. Cổng 4: kỹ thuật
 
-- Tải đầu khi mở trang (không tính khung trang `/play`): `snow-duel.html` 10,8 KB + `snow-duel.js` 65,4 KB + `shell.js` 4,4 KB + `shell.css` 2,6 KB + `fx.js` 7,5 KB + `g9k.js` 6,7 KB = **97 KB chưa nén, khoảng 31 KB gzip**. Không ảnh, không phông chữ, không thư viện. Ảnh bìa 20 KB chỉ dùng ở thẻ. Xa mục tiêu < 1 MB.
+- Tải đầu khi mở trang (không tính khung trang `/play`): `snow-duel.html` 11,5 KB + `snow-duel.js` 66,6 KB + `shell.js` 4,4 KB + `shell.css` 2,6 KB + `fx.js` 7,5 KB + `g9k.js` 6,7 KB = **99 KB chưa nén, khoảng 32 KB gzip**. Không ảnh, không phông chữ, không thư viện. Ảnh bìa 20 KB chỉ dùng ở thẻ. Xa mục tiêu < 1 MB.
 - Vẽ canvas theo `devicePixelRatio` (tối đa 2), nền trời vẽ sẵn mỗi lần đổi cỡ.
 - Vòng lặp `requestAnimationFrame` dừng khi `document.hidden`; máy suy nghĩ theo thời gian của vòng lặp nên cũng dừng; âm thanh `suspend()` khi ẩn thẻ.
 - `prefers-reduced-motion`: không tuyết rơi, ít hạt, không rung.
