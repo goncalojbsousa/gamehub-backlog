@@ -4876,13 +4876,9 @@ const fr: Catalogue = {
     "snowplow.coopHint":
         "Jusqu'à 4 joueurs par salle : envoie à tes amis le code de la salle ou le QR code.",
     "manifesto.kicker":
-        "Le manifeste de Game9K",
-    "manifesto.verse":
-        "Dieu vit tout ce qu'il avait fait et voici, cela était très bon.",
-    "manifesto.ref":
-        "Genèse 1,31",
+        "La mission de Game9K",
     "manifesto.build":
-        "Aujourd'hui, nous bâtissons un paradis du jeu. Nous ne proposons que ce qui est vraiment bon.",
+        "Jouer pour comprendre le monde, vivre pour nous aimer. Game9K ne propose que ce qui est vraiment bon.",
     "manifesto.tap":
         "Une touche, et on joue.",
     "manifesto.studio":
@@ -5292,6 +5288,8 @@ const fr: Catalogue = {
         "Labo",
     "tb.lab.open":
         "Labo des orbites",
+    "manifesto.mission":
+        "Ensemble, prendre soin du monde confié aux humains, et nous aimer les uns les autres.",
 };
 
 export default fr;

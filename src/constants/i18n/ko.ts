@@ -4876,13 +4876,9 @@ const ko: Catalogue = {
     "snowplow.coopHint":
         "한 방에 최대 4명: 친구에게 방 코드나 QR 코드를 보내세요.",
     "manifesto.kicker":
-        "Game9K 선언문",
-    "manifesto.verse":
-        "하나님이 지으신 그 모든 것을 보시니 보시기에 심히 좋았더라.",
-    "manifesto.ref":
-        "창세기 1:31",
+        "Game9K의 사명",
     "manifesto.build":
-        "이제 우리는 게임의 낙원을 짓습니다. 정말 좋은 것만 내놓습니다.",
+        "놀며 세상을 이해하고, 서로 사랑하며 살아요. Game9K는 정말 좋은 것만 내놓습니다.",
     "manifesto.tap":
         "한 번 탭하면 바로 플레이.",
     "manifesto.studio":
@@ -5292,6 +5288,8 @@ const ko: Catalogue = {
         "실험실",
     "tb.lab.open":
         "궤도 실험실",
+    "manifesto.mission":
+        "사람에게 주어진 세상을 함께 돌보고, 서로 사랑해요.",
 };
 
 export default ko;

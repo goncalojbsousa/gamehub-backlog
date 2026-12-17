@@ -4876,13 +4876,9 @@ const ja: Catalogue = {
     "snowplow.coopHint":
         "1 部屋に最大 4 人。友だちにルームコードか QR コードを送ろう。",
     "manifesto.kicker":
-        "Game9K の宣言",
-    "manifesto.verse":
-        "神が造ったすべての物を見られたところ、それは、はなはだ良かった。",
-    "manifesto.ref":
-        "創世記 1:31",
+        "Game9K の使命",
     "manifesto.build":
-        "いま私たちは、ゲームの楽園をつくります。本当に良いものだけを届けます。",
+        "遊んで世界を知り、思いやって生きる。Game9K は本当に良いものだけを届けます。",
     "manifesto.tap":
         "ワンタップで、すぐ遊べる。",
     "manifesto.studio":
@@ -5292,6 +5288,8 @@ const ja: Catalogue = {
         "実験室",
     "tb.lab.open":
         "軌道の実験室",
+    "manifesto.mission":
+        "人に託されたこの世界を、みんなで大切にし、互いを思いやろう。",
 };
 
 export default ja;

@@ -4876,13 +4876,9 @@ const pt: Catalogue = {
     "snowplow.coopHint":
         "Até 4 jogadores por sala: envie aos seus amigos o código da sala ou o QR code.",
     "manifesto.kicker":
-        "O manifesto da Game9K",
-    "manifesto.verse":
-        "E viu Deus tudo quanto tinha feito, e eis que era muito bom.",
-    "manifesto.ref":
-        "Gênesis 1:31",
+        "A missão da Game9K",
     "manifesto.build":
-        "Agora construímos um paraíso de jogos. Só oferecemos o que é realmente bom.",
+        "Jogar para entender o mundo, viver para nos amarmos. A Game9K só oferece o que é realmente bom.",
     "manifesto.tap":
         "Um toque e já está jogando.",
     "manifesto.studio":
@@ -5292,6 +5288,8 @@ const pt: Catalogue = {
         "Laboratório",
     "tb.lab.open":
         "Laboratório de órbitas",
+    "manifesto.mission":
+        "Juntos, cuidar do mundo que foi dado às pessoas, e amar uns aos outros.",
 };
 
 export default pt;

@@ -76,7 +76,7 @@ Tester mục 5: tìm "bắn súng" ra 0 game, Đua xe chỉ có 20 game.
 1. Gộp lên main: đợt H1 và game Noel (cần kịp 24/12), sau khi PM gộp và kiểm tra.
 2. IGDB, chủ dự án đã quyết ngày 17/12: giữ khối "Game đáng chờ" ở trang chủ để xem danh sách; bỏ mọi phần game PC/console khác (kết quả IGDB và bộ lọc ở `/search`, ô tìm kiếm thanh điều hướng, mục menu và trang `/pc`). Đã giao S12.
 3. "campus 3D 4.0.0": chủ dự án muốn ảnh bìa đẹp hơn (17/12). Cảnh 3D tải GLB từ www.gstatic.com, bản chạy thật ở khanh-campus-3d.vercel.app; cả hai host đang bị mạng phiên chặn, cần chủ dự án duyệt mở để chụp ảnh từ game.
-4. Câu St 1,31 trên trang chơi: báo cáo ngày 17/12 thấy nó "lạc lõng trong menu" trên `/play/6z0zgn4rj`. Đây là tuyên ngôn đã duyệt, nên giữ, trừ khi chủ dự án muốn dời.
+4. ~~Câu St 1,31 trên trang chơi~~: xong 17/12, chủ dự án cho thay câu trích bằng câu sứ mệnh ở mọi chỗ tuyên ngôn xuất hiện.
 5. Steel Storm: chờ tác giả cấp giấy phép MIT.
 6. Thử chơi chung Xe ủi tuyết qua P2P trên hai điện thoại thật.
 7. Biến môi trường Vercel: GROQ_API_KEY, CRON_SECRET, VAPID, AUTH_ZALO_*, RESEND_API_KEY, EXPERT_MAIL_FROM.
