@@ -4289,6 +4289,18 @@ const es: Catalogue = {
         "Jugar con amigos",
     "snowplow.coopHint":
         "Hasta 4 jugadores por sala: envía a tus amigos el código de la sala o el código QR.",
+    "manifesto.kicker":
+        "El manifiesto de Game9K",
+    "manifesto.verse":
+        "Y vio Dios todo lo que había hecho, y he aquí que era bueno en gran manera.",
+    "manifesto.ref":
+        "Génesis 1:31",
+    "manifesto.build":
+        "Ahora construimos un paraíso de juegos. Solo ofrecemos lo que es de verdad bueno.",
+    "manifesto.tap":
+        "Un toque y a jugar.",
+    "manifesto.studio":
+        "Para estudios: una línea de SDK da a tu juego puntuaciones, récords personales y «Reta a un amigo».",
 };
 
 export default es;
