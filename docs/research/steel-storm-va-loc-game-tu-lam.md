@@ -77,7 +77,7 @@ Phần lớn game dùng chung một khung màu tím: thẻ tiêu đề, nút Sta
 | Dò mìn | Ô phẳng; tên và hình dễ gần "Minesweeper" | Giữ, làm lại giao diện |
 | Bắn sao trong vòng tròn | Hình khối neon trừu tượng, khó hiểu phút đầu | Làm lại hoặc thay bằng Steel Storm |
 | **Chạm nhanh** | Một hình tròn xanh trên nền trống | **Gỡ** |
-| **Đập bong bóng** | Hình tròn xanh trên nền trống | **Gỡ** (giữ làm ví dụ SDK trong tài liệu, không lên kệ) |
+| Đập bong bóng | Hình tròn xanh trên nền trống | Chưa từng lên kệ: chỉ là ví dụ SDK ở `/playground`, giữ nguyên |
 | **Rắn săn mồi** | Lưới phẳng; kho nhà phát hành có nhiều bản rắn đẹp hơn | **Gỡ** |
 | **Xếp 5 bi cùng màu** | Lưới phẳng; luật chơi giống Lines 98 (rủi ro "nhái") | **Gỡ** |
 | **Lật thẻ trí nhớ** | Thẻ trơn không hình | **Gỡ** |
@@ -88,6 +88,6 @@ Phần lớn game dùng chung một khung màu tím: thẻ tiêu đề, nút Sta
 ## 5. Việc tiếp theo đề xuất
 
 1. Chủ dự án lo giấy phép Steel Storm (mục 2).
-2. Ẩn 6 game ở mục 4 (cần chủ dự án đồng ý).
+2. ~~Ẩn game dưới chuẩn ở mục 4~~: chủ dự án đồng ý ngày 17/12/2026; đã ẩn 5 game bằng `RETIRED_OWN_GAMES` trong `src/data/own-games.ts`.
 3. Làm lại giao diện 6 game "giữ, làm lại" theo cổng 2, mỗi đợt 2-3 game.
 4. Sau 21 ngày có người chơi thật, chấm cổng 5 cho toàn bộ.

@@ -125,6 +125,22 @@ export const ownGames: PlayComboGame[] = [
 ];
 
 /**
+ * Own games taken off the shelves (17/12/2026): below the UI gate of skill
+ * game9k-own-game-quality next to the top games of their genre
+ * (docs/research/steel-storm-va-loc-game-tu-lam.md). They leave every list,
+ * search, suggestion, daily challenge and the sitemap, but `/play/<id>` still
+ * opens them, so old links, personal bests and "Thách bạn" keep working.
+ * Taking one out of this set puts it back.
+ */
+export const RETIRED_OWN_GAMES: ReadonlySet<string> = new Set([
+    'g9k-lat-the',
+    'g9k-cham-nhanh',
+    'g9k-xep-bi',
+    'g9k-ran-san-moi',
+    'g9k-noi-so',
+]);
+
+/**
  * The address of each own game, in English like every other address. The ids
  * above stay: play history, scores and GameCuration are stored under them.
  * next.config.mjs holds the same pairs (tests/player/addresses.test.ts).
