@@ -1794,7 +1794,7 @@ const ar: Catalogue = {
     "home.categories":
         "حسب الفئة",
     "home.allGames":
-        "عرض كل الألعاب",
+        "كل الألعاب",
     "home.awaited":
         "ألعاب تستحق الانتظار (قريبًا)",
     "share.title":
@@ -4876,13 +4876,9 @@ const ar: Catalogue = {
     "snowplow.coopHint":
         "حتى 4 لاعبين في الغرفة: أرسل لأصدقائك رمز الغرفة أو رمز QR.",
     "manifesto.kicker":
-        "بيان Game9K",
-    "manifesto.verse":
-        "ورأى الله كل ما عمله فإذا هو حسن جدا.",
-    "manifesto.ref":
-        "سفر التكوين 1:31",
+        "رسالة Game9K",
     "manifesto.build":
-        "والآن نبني جنةً للألعاب. لا نقدّم إلا ما هو حسنٌ حقًا.",
+        "نلعب لنفهم العالم، ونعيش لنحب بعضنا. لا تقدّم Game9K إلا ما هو حسنٌ حقًا.",
     "manifesto.tap":
         "لمسة واحدة وتلعب.",
     "manifesto.studio":
@@ -5292,6 +5288,8 @@ const ar: Catalogue = {
         "المختبر",
     "tb.lab.open":
         "مختبر المدارات",
+    "manifesto.mission":
+        "معًا نعتني بالعالم الذي وُهب للناس، ونحب بعضنا بعضًا.",
 };
 
 export default ar;

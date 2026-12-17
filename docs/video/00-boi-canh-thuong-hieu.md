@@ -41,18 +41,20 @@
 ## 4. Nhân vật: Chíp
 
 - **Chíp là robot hoa tiêu** của mỗi con tàu Game9K, người dẫn chuyện duy nhất. Tên chơi chữ với "con chip".
-- **Ngoại hình** (theo `src/components/chat/mascot.tsx`):
-  - đầu tròn vuông bo góc màu **xanh dương #2563EB**, hai "tai" nhỏ xanh đậm #1D4ED8 hai bên;
-  - mặt là tấm màn hình màu kem nhạt #EFF6FF; hai mắt bầu dục đen #0F172A có đốm sáng trắng;
-  - má hồng nhạt #FDA4AF; miệng cười cong;
-  - một ăng-ten ngắn trên đỉnh với **quả cầu đỏ hồng #F43F5E**.
+- **Ngoại hình** (theo `src/components/chat/mascot.tsx`, vẽ lại 17/12/2026 để Chíp là của riêng Game9K, cùng ý với logo hướng A):
+  - thân là **một hành tinh tròn** màu **xanh Chíp #2563EB**, nửa dưới đậm hơn #1D4ED8, một vệt sáng nhỏ phía trên bên trái;
+  - **vòng quỹ đạo vàng ánh sao #FBBF24** nghiêng nhẹ quanh thân, chạy sau lưng và vòng ra trước bụng; trên vòng có **hai chấm nhỏ** (san hô #FB7185 và kem #FFF7D6) là ý "cùng nhau";
+  - mặt là **kính màu trời đêm #1E1B4B** bo tròn; hai mắt bầu dục màu kem #FFF7D6, trong mỗi mắt có **một ngôi sao bốn cánh vàng** lấp lánh;
+  - má san hô #FB7185; miệng cười cong màu kem;
+  - ăng-ten cong ngắn màu xanh đậm, đầu là **ngôi sao bốn cánh vàng** (ngôi sao chữ ký của logo).
+  - Không có "tai" robot, không có quả cầu đỏ: đó là hình cũ, quá giống chatbot khác.
 - **Dáng:** nhỏ, tròn, dễ thương, bay lơ lửng nhẹ. Hay chớp mắt; khi nói, miệng mở đóng.
 - **Tính cách:** tò mò, ấm áp, hài hước nhẹ, không lên lớp. Nói câu ngắn.
 - Phong cách 3D gợi ý: đồ chơi vinyl bóng nhẹ, ánh sáng mềm, kiểu phim hoạt hình gia đình. Không giống robot của thương hiệu khác.
 
 **Prompt tiếng Anh mô tả Chíp (dán vào AI tạo hình/video):**
 
-> Chíp, a small friendly floating robot navigator: a rounded-square head in bright blue (#2563EB) with two small darker-blue side ear pads (#1D4ED8), a cream screen face (#EFF6FF) with two big glossy black oval eyes with white highlights, soft pink cheeks (#FDA4AF), a gentle curved smile, and one short antenna topped with a glowing coral-red ball (#F43F5E). Soft vinyl-toy 3D style, smooth rounded shapes, warm studio lighting, family animation feel. No text, no other logos.
+> Chíp, a tiny friendly navigator who is a little planet with a face: a round glossy planet body in bright blue (#2563EB), slightly darker blue underside (#1D4ED8), a tilted golden orbit ring (#FBBF24) circling the body like a small Saturn ring with two tiny round beads on it (one coral #FB7185, one cream #FFF7D6), a rounded night-blue visor face (#1E1B4B) with two big cream oval eyes that each hold a small golden four-point star sparkle, soft coral cheeks, a gentle cream smile, and one short curved antenna topped with a golden four-point star. Soft vinyl-toy 3D style, smooth rounded shapes, warm studio lighting, family animation feel. No robot ears, no text, no other logos, no halo.
 
 ## 5. Nhận diện hình ảnh
 

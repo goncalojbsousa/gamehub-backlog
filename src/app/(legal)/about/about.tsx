@@ -67,7 +67,7 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
 
             {/* Main content container */}
             <div className="relative z-10">
-                {/* The founders' line (St 1,31), above everything else on this page. */}
+                {/* The Game9K mission, above everything else on this page. */}
                 <Manifesto variant="hero" />
 
                 {/* Owner 17/12/2026: no title or subtitle block under the manifesto; the heading stays for screen readers. */}

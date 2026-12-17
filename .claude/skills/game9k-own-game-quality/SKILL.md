@@ -7,7 +7,7 @@ description: Tiêu chuẩn cho mọi game Game9K tự làm hoặc chuyển từ 
 
 Chủ dự án (12/2026): "Tiêu chí của các game9k tự làm là phải có **giao diện đẹp nhất** và có **số liệu thống kê game thủ muốn chơi nhất** vì Game9K là Netflix, sẽ không làm game rác."
 
-Tuyên ngôn (St 1,31): "Thiên Chúa thấy mọi sự Người đã làm ra quả là rất tốt đẹp. Giờ đây chúng tôi xây một thiên đường game. Chỉ đưa ra những gì thật tốt đẹp. Một chạm là chơi." (`docs/north-star-charter.md`).
+Tuyên ngôn: "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau. Chơi để hiểu thế giới, sống để thương nhau. Game9K chỉ đưa ra những gì thật tốt đẹp. Một chạm là chơi." (`docs/north-star-charter.md`).
 
 **Game9K là cổng game, không phải xưởng game.** Việc chính là chọn lọc game thật tốt của studio và cổ vũ game thủ cùng studio. Không chuyên tự làm nhiều game hay làm công cụ tạo game. Game tự làm là ngoại lệ, chỉ khi có lý do rõ: làm mẫu cho studio (ví dụ SDK), lấp một ô kho thiếu mà chưa studio nào làm, hoặc game nổi bật theo mùa. Trước khi đề xuất game tự làm, hãy hỏi: có game studio nào làm được việc này không?
 

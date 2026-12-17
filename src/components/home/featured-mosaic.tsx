@@ -16,7 +16,6 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
-import { OwnGamesRow } from './own-games-row';
 import { isNewGame } from '@/src/lib/shelves/shared';
 import { useVerified, VerifiedMark } from './verified';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
@@ -41,8 +40,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
 
     return (
         <>
-        {/* S12: the games that keep a score come first (tester report 17/12/2026). */}
-        <OwnGamesRow skip={season?.feature.id} />
+        {/* Owner 17/12/2026: the "có điểm, kỷ lục, Thách bạn" row is off the home page; those games stay in the shelves and on /play. */}
         <section aria-labelledby="featured-title" className="mb-6 sm:mb-8">
             <h2 id="featured-title" className="sr-only">
                 {t('home.featured')}

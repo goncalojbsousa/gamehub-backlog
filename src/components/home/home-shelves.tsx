@@ -153,8 +153,9 @@ export function HomeShelves({
       {/* Spec A1 order: Chơi tiếp, then today's challenge, then the need shelves. */}
       {continueGames.length > 0 ? (
         <div className={`${box} mb-6 sm:mb-8`}>
+          {/* Owner 17/12/2026: one row only, ‹/› underneath when there are more. */}
           <GameRail
-            gridOnLaptop
+            pagerBelow
             id="continue"
             title={t("home.shelf.continue")}
             games={continueGames}

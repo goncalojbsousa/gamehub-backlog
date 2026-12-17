@@ -1794,7 +1794,7 @@ const zh: Catalogue = {
     "home.categories":
         "按类别",
     "home.allGames":
-        "查看全部游戏",
+        "全部游戏",
     "home.awaited":
         "值得期待的游戏（即将推出）",
     "share.title":
@@ -4876,13 +4876,9 @@ const zh: Catalogue = {
     "snowplow.coopHint":
         "每个房间最多 4 人：把房间码或二维码发给朋友。",
     "manifesto.kicker":
-        "Game9K 宣言",
-    "manifesto.verse":
-        "神看着一切所造的都甚好。",
-    "manifesto.ref":
-        "创世记 1:31",
+        "Game9K 的使命",
     "manifesto.build":
-        "如今，我们建造一个游戏的乐园。只呈现真正美好的。",
+        "在玩中认识世界，在生活中彼此相爱。Game9K 只呈现真正美好的。",
     "manifesto.tap":
         "一点即玩。",
     "manifesto.studio":
@@ -5292,6 +5288,8 @@ const zh: Catalogue = {
         "实验室",
     "tb.lab.open":
         "轨道实验室",
+    "manifesto.mission":
+        "携手爱护人类所获赠的世界，彼此相爱。",
 };
 
 export default zh;

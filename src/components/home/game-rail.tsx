@@ -7,10 +7,14 @@
  * S12: on laptops (lg+) a rail is a two-row grid instead, as dense as Poki's,
  * with nothing hidden behind ‹/› (tester report 17/12/2026). Opt-in (`gridOnLaptop`);
  * a ranked rail keeps its row: the big numbers need it.
+ *
+ * `pagerBelow` (owner 17/12/2026, "Chơi tiếp"): always one row, on every
+ * screen, with ‹/› under the row, shown only when the row holds more games than
+ * fit across.
  */
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import type { PlayComboGame } from '@/src/data/playcombo';
@@ -26,6 +30,7 @@ export function GameRail({
     ranked = false,
     tone = 'default',
     gridOnLaptop = false,
+    pagerBelow = false,
 }: {
     id: string;
     title: string;
@@ -39,6 +44,8 @@ export function GameRail({
     tone?: 'default' | 'dark';
     /** S12: a two-row grid from lg up instead of a rail (home shelves). */
     gridOnLaptop?: boolean;
+    /** One row everywhere, ‹/› below it when the games do not all fit. */
+    pagerBelow?: boolean;
 }) {
     const { t } = useLanguage();
     const railRef = useRef<HTMLOListElement>(null);
@@ -47,6 +54,27 @@ export function GameRail({
     useEffect(() => {
         railRef.current?.scrollTo({ left: 0 });
     }, [games]);
+    // pagerBelow: are there more games than fit across, and where is the row?
+    const [overflow, setOverflow] = useState(false);
+    const [edge, setEdge] = useState<{ start: boolean; end: boolean }>({ start: true, end: false });
+    useEffect(() => {
+        const rail = railRef.current;
+        if (!pagerBelow || !rail) return;
+        const measure = () => {
+            const max = rail.scrollWidth - rail.clientWidth;
+            setOverflow(max > 1);
+            const at = Math.abs(rail.scrollLeft);
+            setEdge({ start: at <= 1, end: at >= max - 1 });
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(rail);
+        rail.addEventListener('scroll', measure, { passive: true });
+        return () => {
+            observer.disconnect();
+            rail.removeEventListener('scroll', measure);
+        };
+    }, [pagerBelow, games]);
     if (!games.length) return null;
 
     const scrollBy = (direction: -1 | 1) => {
@@ -54,9 +82,25 @@ export function GameRail({
         if (!rail) return;
         rail.scrollBy({ left: direction * Math.max(200, rail.clientWidth * 0.8), behavior: 'smooth' });
     };
-    const grid = gridOnLaptop && !ranked;
-    /** lg shows five columns, xl six: two full rows each, the rest one tap away via the title link. */
-    const cellHide = (i: number) => (!grid ? '' : i >= 12 ? 'lg:hidden' : i >= 10 ? 'lg:max-xl:hidden' : '');
+    const grid = gridOnLaptop && !ranked && !pagerBelow;
+    /**
+     * lg shows five columns, xl six: at most two rows, and only full rows (owner 17/12/2026: a
+     * half-empty last row looks unbalanced). The rest is one tap away via the title link.
+     */
+    const fullRows = (cols: number) => {
+        const n = Math.min(games.length, cols * 2);
+        return n < cols ? n : n - (n % cols);
+    };
+    const lgShow = fullRows(5);
+    const xlShow = fullRows(6);
+    const cellHide = (i: number) => {
+        if (!grid) return '';
+        const lg = i < lgShow;
+        const xl = i < xlShow;
+        if (lg && xl) return '';
+        if (!lg && !xl) return 'lg:hidden';
+        return lg ? 'xl:hidden' : 'lg:max-xl:hidden';
+    };
     const arrow =
         'flex h-11 w-11 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 
@@ -76,7 +120,7 @@ export function GameRail({
                     </h2>
                     {subtitle ? <p className={`text-sm ${tone === 'dark' ? 'text-zinc-200' : 'text-color_text_sec'}`}>{subtitle}</p> : null}
                 </div>
-                <div className={`hidden shrink-0 items-center gap-2 sm:flex ${grid ? 'lg:hidden' : ''}`}>
+                <div className={`hidden shrink-0 items-center gap-2 ${pagerBelow ? '' : 'sm:flex'} ${grid ? 'lg:hidden' : ''}`}>
                     <button type="button" onClick={() => scrollBy(-1)} aria-label={t('play.scrollPrev')} className={arrow}>
                         <span aria-hidden="true" className="text-lg leading-none">‹</span>
                     </button>
@@ -87,7 +131,7 @@ export function GameRail({
             </div>
             <ol ref={railRef} className={`flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4 ${grid ? 'lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0 xl:grid-cols-6' : ''}`}>
                 {games.map((game, i) => (
-                    <li key={game.id} className={`relative shrink-0 snap-start ${ranked ? 'w-44 ps-8 sm:w-56 sm:ps-12' : 'w-44 sm:w-52 lg:w-auto lg:min-w-0'} ${cellHide(i)}`} onClickCapture={() => onOpen?.(game, i)}>
+                    <li key={game.id} className={`relative shrink-0 snap-start ${ranked ? 'w-44 ps-8 sm:w-56 sm:ps-12' : `w-44 sm:w-52 ${grid ? 'lg:w-auto lg:min-w-0' : ''}`} ${cellHide(i)}`} onClickCapture={() => onOpen?.(game, i)}>
                         {ranked ? (
                             <span className="absolute bottom-16 start-0 text-5xl font-black leading-none tracking-tighter text-color_text/80 sm:text-7xl">{i + 1}</span>
                         ) : null}
@@ -101,6 +145,16 @@ export function GameRail({
                     </li>
                 ))}
             </ol>
+            {pagerBelow && overflow ? (
+                <div className="mt-2 flex items-center justify-center gap-3">
+                    <button type="button" onClick={() => scrollBy(-1)} disabled={edge.start} aria-label={t('play.scrollPrev')} className={`${arrow} disabled:opacity-40`}>
+                        <span aria-hidden="true" className="text-lg leading-none">‹</span>
+                    </button>
+                    <button type="button" onClick={() => scrollBy(1)} disabled={edge.end} aria-label={t('play.scrollNext')} className={`${arrow} disabled:opacity-40`}>
+                        <span aria-hidden="true" className="text-lg leading-none">›</span>
+                    </button>
+                </div>
+            ) : null}
         </section>
     );
 }

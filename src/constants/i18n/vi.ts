@@ -1796,7 +1796,7 @@ const vi = {
     "home.categories":
         "Theo thể loại",
     "home.allGames":
-        "Xem toàn bộ kho game",
+        "Toàn bộ game",
     "home.awaited":
         "Game đáng chờ (Sắp ra mắt)",
     "share.title":
@@ -4878,13 +4878,9 @@ const vi = {
     "snowplow.coopHint":
         "Tối đa 4 người một phòng: gửi mã phòng hoặc mã QR cho bạn.",
     "manifesto.kicker":
-        "Tuyên ngôn Game9K",
-    "manifesto.verse":
-        "Thiên Chúa thấy mọi sự Người đã làm ra quả là rất tốt đẹp.",
-    "manifesto.ref":
-        "St 1,31",
+        "Sứ mệnh Game9K",
     "manifesto.build":
-        "Giờ đây chúng tôi xây một thiên đường game. Chỉ đưa ra những gì thật tốt đẹp.",
+        "Chơi để hiểu thế giới, sống để thương nhau. Game9K chỉ đưa ra những gì thật tốt đẹp.",
     "manifesto.tap":
         "Một chạm là chơi.",
     "manifesto.studio":
@@ -5294,6 +5290,8 @@ const vi = {
         "Phòng thí nghiệm",
     "tb.lab.open":
         "Phòng thí nghiệm quỹ đạo",
+    "manifesto.mission":
+        "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.",
 };
 
 export type TranslationKey = keyof typeof vi;

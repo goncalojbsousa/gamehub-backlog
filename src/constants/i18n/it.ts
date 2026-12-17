@@ -1794,7 +1794,7 @@ const it: Catalogue = {
     "home.categories":
         "Per categoria",
     "home.allGames":
-        "Vedi tutti i giochi",
+        "Tutti i giochi",
     "home.awaited":
         "Giochi attesi (In arrivo)",
     "share.title":
@@ -4876,13 +4876,9 @@ const it: Catalogue = {
     "snowplow.coopHint":
         "Fino a 4 giocatori per stanza: invia agli amici il codice della stanza o il codice QR.",
     "manifesto.kicker":
-        "Il manifesto di Game9K",
-    "manifesto.verse":
-        "Dio vide quanto aveva fatto, ed ecco, era cosa molto buona.",
-    "manifesto.ref":
-        "Genesi 1,31",
+        "La missione di Game9K",
     "manifesto.build":
-        "Ora costruiamo un paradiso di giochi. Offriamo solo ciò che è davvero buono.",
+        "Giocare per capire il mondo, vivere per volerci bene. Game9K offre solo ciò che è davvero buono.",
     "manifesto.tap":
         "Un tocco e si gioca.",
     "manifesto.studio":
@@ -5292,6 +5288,8 @@ const it: Catalogue = {
         "Laboratorio",
     "tb.lab.open":
         "Laboratorio delle orbite",
+    "manifesto.mission":
+        "Insieme, prenderci cura del mondo che è stato donato alle persone, e volerci bene.",
 };
 
 export default it;

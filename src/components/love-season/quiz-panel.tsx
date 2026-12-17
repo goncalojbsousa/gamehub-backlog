@@ -41,13 +41,16 @@ export function QuizPanel({ now, signedIn }: { now: number; signedIn: boolean })
 
     useEffect(() => {
         if (player && !identity) return;
-        let live = true;
-        fetch(`/api/love-season/quiz${testParams()}`, { headers: headers(), cache: 'no-store', credentials: 'same-origin' })
-            .then(async (r) => (r.ok && live ? setView(await r.json()) : null))
+        // Cancel the request a re-run replaces, so it is not left open unread.
+        const stop = new AbortController();
+        fetch(`/api/love-season/quiz${testParams()}`, { headers: headers(), cache: 'no-store', credentials: 'same-origin', signal: stop.signal })
+            .then(async (r) => {
+                if (!r.ok) return;
+                const data = await r.json();
+                if (!stop.signal.aborted) setView(data);
+            })
             .catch(() => undefined);
-        return () => {
-            live = false;
-        };
+        return () => stop.abort();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [player, identity, day]);
 
