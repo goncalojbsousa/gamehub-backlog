@@ -174,11 +174,6 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
         else setMessage(errorText(r.data.code));
     };
 
-    const move = async () => {
-        if (!window.confirm(t('s1.moveAsk'))) return;
-        await run(() => api(`/api/friends/${id}/planet/move`, { method: 'POST' }));
-    };
-
     const closeCelebration = () => {
         if (last) localStorage.setItem(LEVEL_SEEN(id), String(last.level));
         setCelebrate(false);
@@ -364,7 +359,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
 
                     {editor ? (
                         <div className="order-6 min-w-0">
-                            <PlanetSettings groupId={id} kind={board.kind} owner={owner} planet={planet} onChanged={load} onMove={move} busy={busy} />
+                            <PlanetSettings groupId={id} kind={board.kind} owner={owner} planet={planet} onChanged={load} busy={busy} />
                         </div>
                     ) : null}
                 </div>
