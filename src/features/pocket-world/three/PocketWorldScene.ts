@@ -77,6 +77,15 @@ import {
 import { createPlanetTerrain } from './PlanetTerrain';
 import { createRoomEnvironment } from './RoomEnvironment';
 
+/** Game9K: the real sky handed to `setRealSky` (unit vectors, planet frame; terrarium time 0.22 = noon). */
+export interface RealSky {
+  sun: [number, number, number];
+  moon: [number, number, number];
+  timeOfDay: number;
+  /** Latitude where the Sun is overhead today, degrees (−23.44..23.44). */
+  declination: number;
+}
+
 const UP_VEC = new THREE.Vector3(0, 1, 0);
 const DEFAULT_ORB_POS = new THREE.Vector3(-1.12, 0.78, 4.35);
 const DEFAULT_ORB_LOOK = new THREE.Vector3(0.08, -0.22, 0.0);
@@ -124,6 +133,14 @@ export class PocketWorldController {
   private roomWindowLight!: THREE.DirectionalLight;
   private roomAmbientLight!: THREE.AmbientLight;
   private roomHemiLight!: THREE.HemisphereLight;
+  /**
+   * Game9K (H2 · Trái Đất): where the Sun and the Moon really are, in the planet's frame
+   * (+Y North Pole, +Z Vietnam's meridian). Used while the time mode is "auto".
+   */
+  private realSky: (() => RealSky) | null = null;
+  private realSkyNow: RealSky | null = null;
+  private realSkyAge = Infinity;
+  private realSkyGroup: THREE.Group | null = null;
   private sunGroup!: THREE.Group;
   private sunLight!: THREE.DirectionalLight;
   private moonGroup!: THREE.Group;
@@ -4335,6 +4352,14 @@ export class PocketWorldController {
     // 1. Tour or Auto Time-of-Day advancement
     if (this.tourActive) {
       this.updateTour(dt);
+    } else if (this.timeMode === 'auto' && this.realSky) {
+      // Game9K: real Vietnam time, sampled once a second.
+      this.realSkyAge += dt;
+      if (this.realSkyAge >= 1 || !this.realSkyNow) {
+        this.realSkyAge = 0;
+        this.realSkyNow = this.realSky();
+      }
+      this.timeOfDay = this.realSkyNow.timeOfDay;
     } else if (this.timeMode === 'auto') {
       const prevTime = this.timeOfDay;
       this.timeOfDay = (this.timeOfDay + dt * 0.014) % 1.0;
@@ -4471,7 +4496,12 @@ export class PocketWorldController {
       Math.cos(orbitAngle) * orbitRadius * 0.72 + 0.12,
       Math.cos(orbitAngle) * orbitRadius * 0.68,
     );
-    const moonPos = sunPos.clone().negate();
+    let moonPos = sunPos.clone().negate();
+    if (this.realSky && this.realSkyNow && this.timeMode === 'auto' && !this.tourActive) {
+      // Game9K: the Sun and the Moon where they really are now.
+      sunPos.set(...this.realSkyNow.sun).multiplyScalar(orbitRadius);
+      moonPos = new THREE.Vector3(...this.realSkyNow.moon).multiplyScalar(orbitRadius);
+    }
 
     this.sunGroup.position.copy(sunPos);
     this.sunGroup.lookAt(0, 0, 0);
@@ -6004,6 +6034,50 @@ export class PocketWorldController {
         this.cargoProjectiles.splice(i, 1);
       }
     }
+  }
+
+  /**
+   * Game9K (H2): drive the Sun and the Moon from the real date while the time mode is "auto",
+   * and show the spin axis (+Y, tilted 23.44° from the orbit) with today's path of the Sun: the
+   * circle at the Sun's declination, north of the equator in June, south in December.
+   */
+  public setRealSky(provider: (() => RealSky) | null) {
+    this.realSky = provider;
+    this.realSkyAge = Infinity;
+    if (this.realSkyGroup) {
+      this.planetRoot.remove(this.realSkyGroup);
+      disposeHierarchy(this.realSkyGroup);
+      this.realSkyGroup = null;
+    }
+    if (!provider) return;
+    const sky = provider();
+    this.realSkyNow = sky;
+    const group = new THREE.Group();
+    group.name = 'realSky';
+    const r = 1.24; // the Little Sun's orbit inside the glass orb
+    const axisMat = new THREE.MeshBasicMaterial({ color: '#e7f0ff', transparent: true, opacity: 0.75 });
+    const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 2 * 1.18, 8), axisMat);
+    group.add(axis);
+    const north = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.06, 10), new THREE.MeshBasicMaterial({ color: '#ff6b5e' }));
+    north.position.y = 1.18 + 0.03;
+    group.add(north);
+    const equator = new THREE.Mesh(
+      new THREE.TorusGeometry(r, 0.0022, 6, 96),
+      new THREE.MeshBasicMaterial({ color: '#bcd4ff', transparent: true, opacity: 0.35, depthWrite: false }),
+    );
+    equator.rotation.x = Math.PI / 2;
+    group.add(equator);
+    const d = THREE.MathUtils.degToRad(sky.declination);
+    const path = new THREE.Mesh(
+      new THREE.TorusGeometry(r * Math.cos(d), 0.004, 6, 96),
+      new THREE.MeshBasicMaterial({ color: '#ffd45c', transparent: true, opacity: 0.7, depthWrite: false }),
+    );
+    path.name = 'sunPath';
+    path.rotation.x = Math.PI / 2;
+    path.position.y = r * Math.sin(d);
+    group.add(path);
+    this.realSkyGroup = group;
+    this.planetRoot.add(group);
   }
 
   public dispose() {

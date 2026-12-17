@@ -18,7 +18,7 @@ export function Section({ title, menu, gate, children }: { title: string; menu?:
                 <span>{title}</span>
                 {locked && menu ? (
                     <button type="button" onClick={() => gate.locked(menu)} className="flex min-h-11 items-center" aria-label={`${title} — ${gate.t('workshop.locked')}`}>
-                        <LockTag xp={gate.need(menu)} t={gate.t} />
+                        <LockTag xp={gate.need(menu)} pct={gate.pct(menu)} t={gate.t} />
                     </button>
                 ) : null}
             </h3>

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Game9K: the whole unlock road of a group planet, easy first (src/lib/planet/unlocks.ts).
+ * Game9K: the whole unlock road of the group's Earth, easy first, by share of stage 1 (src/lib/planet/unlocks.ts).
  */
 
 'use client';
@@ -31,7 +31,7 @@ export function UnlockList({ gate, limit }: { gate: Gate; limit?: number }) {
                             {open ? (
                                 <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">✓ {t('workshop.open')}</span>
                             ) : (
-                                <LockTag xp={u.xp} t={t} />
+                                <LockTag xp={gate.need(u.id)} pct={gate.pct(u.id)} t={t} />
                             )}
                         </button>
                     </li>
