@@ -5100,6 +5100,34 @@ const ja: Catalogue = {
         "その場にいた",
     "badge.astroThere.desc":
         "{target} 回の天体イベントで時間どおりに3Dを開く",
+    "tb.week.title":
+        "三体問題ウィーク：ニュートンが解ききれなかった問題",
+    "tb.week.card":
+        "2027年1月11〜17日 · 三体問題の実験室、光が届く時間、チップの質問 · 「軌道マスター」バッジ",
+    "badge.orbitKeeper.name":
+        "軌道マスター",
+    "badge.orbitKeeper.desc":
+        "三体問題ウィークの{target}つのミッションをすべてやる",
+    "tb.light.title":
+        "光が届くまで",
+    "tb.light.sec":
+        "{s}秒",
+    "tb.light.ms":
+        "{m}分{s}秒",
+    "tb.light.hm":
+        "{h}時間{m}分",
+    "tb.signal.group":
+        "グループの{stage}からの信号が地球に届くまで {time}。",
+    "tb.signal.solo":
+        "あなたの船の{stage}からの信号が地球に届くまで {time}。",
+    "tb.signal.earthGroup":
+        "グループは地球にいます：信号はすぐ届きます。",
+    "tb.signal.earthSolo":
+        "あなたの船は地球にいます：信号はすぐ届きます。",
+    "tb.lab.short":
+        "実験室",
+    "tb.lab.open":
+        "三体問題の実験室",
 };
 
 export default ja;

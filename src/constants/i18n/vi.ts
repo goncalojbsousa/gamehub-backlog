@@ -5102,6 +5102,34 @@ const vi = {
         "Tôi đã ở đó",
     "badge.astroThere.desc":
         "Mở cảnh 3D đúng giờ {target} sự kiện thiên văn",
+    "tb.week.title":
+        "Tuần lễ Ba Vật Thể: bài toán Newton chưa giải xong",
+    "tb.week.card":
+        "11–17/01/2027 · Phòng thí nghiệm ba vật thể, ánh sáng đi bao lâu, câu hỏi của Chíp · huy hiệu Nhà quỹ đạo",
+    "badge.orbitKeeper.name":
+        "Nhà quỹ đạo",
+    "badge.orbitKeeper.desc":
+        "Làm đủ {target} nhiệm vụ của Tuần lễ Ba Vật Thể",
+    "tb.light.title":
+        "Ánh sáng đi bao lâu",
+    "tb.light.sec":
+        "{s} giây",
+    "tb.light.ms":
+        "{m} phút {s} giây",
+    "tb.light.hm":
+        "{h} giờ {m} phút",
+    "tb.signal.group":
+        "Tín hiệu của nhóm bạn từ {stage} mất {time} mới về Trái Đất.",
+    "tb.signal.solo":
+        "Tín hiệu của tàu bạn từ {stage} mất {time} mới về Trái Đất.",
+    "tb.signal.earthGroup":
+        "Nhóm bạn đang ở Trái Đất: tín hiệu về ngay lập tức.",
+    "tb.signal.earthSolo":
+        "Tàu bạn đang ở Trái Đất: tín hiệu về ngay lập tức.",
+    "tb.lab.short":
+        "Phòng thí nghiệm",
+    "tb.lab.open":
+        "Phòng thí nghiệm ba vật thể",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -55,8 +55,8 @@ interface Scene {
     dispose: () => void;
 }
 
-/** The three axes through the origin, their names and the Sun's "0, 0, 0" (the AU marks are added per mode). */
-function axesGroup(): THREE.Group {
+/** The three axes through the origin, their names and the Sun's "0, 0, 0" (the AU marks are added per mode). Also used by the three-body lab. */
+export function axesGroup(originLabel = '☉ 0, 0, 0'): THREE.Group {
     const g = new THREE.Group();
     for (const a of AXES) {
         const d = new THREE.Vector3(...a.dir);
@@ -72,7 +72,7 @@ function axesGroup(): THREE.Group {
         name.position.copy(d.clone().multiplyScalar(AXIS_LEN + 6));
         g.add(pos, neg, name);
     }
-    const origin = textSprite('☉ 0, 0, 0', 5, '#fde68a');
+    const origin = textSprite(originLabel, 5, '#fde68a');
     origin.position.set(0, 0, -9);
     g.add(origin);
     return g;

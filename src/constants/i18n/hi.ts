@@ -5100,6 +5100,34 @@ const hi: Catalogue = {
         "मैं वहाँ था",
     "badge.astroThere.desc":
         "{target} खगोलीय घटनाओं पर समय पर 3D दृश्य खोलें",
+    "tb.week.title":
+        "तीन-पिंड सप्ताह: न्यूटन की अधूरी पहेली",
+    "tb.week.card":
+        "11–17 जन 2027 · तीन-पिंड प्रयोगशाला, प्रकाश कितनी देर में, चिप का सवाल · ऑर्बिट कीपर बैज",
+    "badge.orbitKeeper.name":
+        "ऑर्बिट कीपर",
+    "badge.orbitKeeper.desc":
+        "तीन-पिंड सप्ताह के सभी {target} मिशन पूरे करें",
+    "tb.light.title":
+        "प्रकाश कितना समय लेता है",
+    "tb.light.sec":
+        "{s} सेकंड",
+    "tb.light.ms":
+        "{m} मिनट {s} सेकंड",
+    "tb.light.hm":
+        "{h} घंटे {m} मिनट",
+    "tb.signal.group":
+        "{stage} से आपके समूह का संकेत पृथ्वी तक {time} में पहुँचता है।",
+    "tb.signal.solo":
+        "{stage} से आपके यान का संकेत पृथ्वी तक {time} में पहुँचता है।",
+    "tb.signal.earthGroup":
+        "आपका समूह पृथ्वी पर है: संकेत तुरंत पहुँचता है।",
+    "tb.signal.earthSolo":
+        "आपका यान पृथ्वी पर है: संकेत तुरंत पहुँचता है।",
+    "tb.lab.short":
+        "प्रयोगशाला",
+    "tb.lab.open":
+        "तीन-पिंड प्रयोगशाला",
 };
 
 export default hi;

@@ -8,6 +8,8 @@ import { recapCopy } from '@/src/lib/recap/copy';
 import { journeyCard } from '@/src/lib/share/journey';
 import { momentOf } from '@/src/lib/astro/server';
 import { momentCopy } from '@/src/lib/astro/copy';
+import { orbitOf } from '@/src/lib/astro/three-body-server';
+import { orbitCopy } from '@/src/lib/astro/orbit-copy';
 
 interface PageProps {
     params: Promise<{ code: string }>;
@@ -30,7 +32,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const journey = link?.kind === 'JOURNEY' ? await journeyCard(link.score, link.nickname).catch(() => null) : null;
     // A2: a moment card ("… đã ở đó: Sao Hỏa xung đối · 19/02/2027 22:42 giờ Việt Nam").
     const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
-    const copy = shared ? recapCopy(shared.recap, shared.nickname) : journey ? journey : moment ? momentCopy(moment.event, link?.nickname ?? null) : await shareCopy(link);
+    // Tuần lễ Ba Vật Thể: an orbit card ("… vừa thử một quỹ đạo ba vật thể · Quỹ đạo hình số 8: cả ba vẫn ở cùng nhau tới cuối").
+    const orbit = link?.kind === 'ORBIT' ? await orbitOf(link.score).catch(() => null) : null;
+    const copy = shared
+        ? recapCopy(shared.recap, shared.nickname)
+        : journey
+          ? journey
+          : moment
+            ? momentCopy(moment.event, link?.nickname ?? null)
+            : orbit
+              ? orbitCopy(orbit.preset, orbit.outcome, link?.nickname ?? null)
+              : await shareCopy(link);
     return {
         metadataBase: await requestBase(),
         title: copy.title,
@@ -47,5 +59,5 @@ export default async function SharePage({ params }: PageProps) {
     const copy = await shareCopy(link);
     const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
     const target = moment ? `/events/sky/${moment.event.id}` : shareTarget(link);
-    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO'} />;
+    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO' || link?.kind === 'ORBIT'} />;
 }

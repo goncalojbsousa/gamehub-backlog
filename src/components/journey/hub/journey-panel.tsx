@@ -13,6 +13,7 @@ import type { TranslationKey } from '@/src/constants/translations';
 import { STAGE_COUNT, stageOf, type StageId } from '@/src/lib/journey/stages';
 import { roadOf, stageId, type JourneyPayload } from './model';
 import { StageDisc } from './stage-disc';
+import { SignalLine } from '@/src/components/three-body/signal-line';
 
 export const stageKey = (id: StageId) => `j3.stage.${id}` as TranslationKey;
 
@@ -54,6 +55,8 @@ export function JourneyPanel({ data, base, passportHref, playHref = '/daily', he
                     <p className="text-xs text-color_text_sec">{detail}</p>
                 </div>
             </div>
+            {/* Tuần lễ Ba Vật Thể · "Ánh sáng đi bao lâu": the ship's signal from its stage, today's true distance. */}
+            <SignalLine id={current ? stageId(current) : 'sun'} group={group} />
 
             {current !== null ? (
                 <div className="mt-3">
@@ -128,6 +131,9 @@ export function JourneyPanel({ data, base, passportHref, playHref = '/daily', he
                     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-indigo-400/50 bg-indigo-500/10 px-4 text-sm font-semibold text-color_text hover:bg-indigo-500/20"
                 >
                     <span aria-hidden>🪐</span> {t('j3.hub.system')}
+                </Link>
+                <Link href={`${base}/journey/system/lab`} prefetch={false} className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-color_accent hover:underline">
+                    <span aria-hidden>🧪</span> {t('tb.lab.short')}
                 </Link>
                 <Link href={passportHref} prefetch={false} className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-color_accent hover:underline">
                     <span aria-hidden>🛂</span> {t('j3.hub.passport')}

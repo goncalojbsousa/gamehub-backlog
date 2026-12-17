@@ -5100,6 +5100,34 @@ const ar: Catalogue = {
         "كنت هناك",
     "badge.astroThere.desc":
         "افتح المشهد ثلاثي الأبعاد في الموعد لـ {target} أحداث فلكية",
+    "tb.week.title":
+        "أسبوع الأجسام الثلاثة: مسألة لم ينهِها نيوتن",
+    "tb.week.card":
+        "11–17 يناير 2027 · مختبر الأجسام الثلاثة، كم يستغرق الضوء، سؤال تشيب · شارة حارس المدارات",
+    "badge.orbitKeeper.name":
+        "حارس المدارات",
+    "badge.orbitKeeper.desc":
+        "أنجز المهام الـ{target} لأسبوع الأجسام الثلاثة",
+    "tb.light.title":
+        "كم يستغرق الضوء",
+    "tb.light.sec":
+        "{s} ث",
+    "tb.light.ms":
+        "{m} د {s} ث",
+    "tb.light.hm":
+        "{h} س {m} د",
+    "tb.signal.group":
+        "إشارة مجموعتك من {stage} تحتاج {time} لتصل إلى الأرض.",
+    "tb.signal.solo":
+        "إشارة مركبتك من {stage} تحتاج {time} لتصل إلى الأرض.",
+    "tb.signal.earthGroup":
+        "مجموعتك على الأرض: تصل الإشارة فورًا.",
+    "tb.signal.earthSolo":
+        "مركبتك على الأرض: تصل الإشارة فورًا.",
+    "tb.lab.short":
+        "المختبر",
+    "tb.lab.open":
+        "مختبر الأجسام الثلاثة",
 };
 
 export default ar;

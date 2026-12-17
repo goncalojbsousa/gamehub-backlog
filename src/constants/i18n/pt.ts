@@ -5100,6 +5100,34 @@ const pt: Catalogue = {
         "Eu estava lá",
     "badge.astroThere.desc":
         "Abrir a cena 3D na hora em {target} eventos do céu",
+    "tb.week.title":
+        "Semana dos Três Corpos: o problema que Newton não terminou",
+    "tb.week.card":
+        "11–17 jan 2027 · Laboratório de três corpos, quanto a luz demora, a pergunta do Chíp · emblema Guardião das Órbitas",
+    "badge.orbitKeeper.name":
+        "Guardião das Órbitas",
+    "badge.orbitKeeper.desc":
+        "Faça as {target} missões da Semana dos Três Corpos",
+    "tb.light.title":
+        "Quanto a luz demora",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "O sinal do seu grupo em {stage} leva {time} para chegar à Terra.",
+    "tb.signal.solo":
+        "O sinal da sua nave em {stage} leva {time} para chegar à Terra.",
+    "tb.signal.earthGroup":
+        "Seu grupo está na Terra: o sinal chega na hora.",
+    "tb.signal.earthSolo":
+        "Sua nave está na Terra: o sinal chega na hora.",
+    "tb.lab.short":
+        "Laboratório",
+    "tb.lab.open":
+        "Laboratório de três corpos",
 };
 
 export default pt;

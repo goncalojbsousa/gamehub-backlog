@@ -5100,6 +5100,34 @@ const ko: Catalogue = {
         "나도 거기 있었다",
     "badge.astroThere.desc":
         "천문 사건 {target}번 제시간에 3D 장면 열기",
+    "tb.week.title":
+        "삼체 문제 주간: 뉴턴이 다 풀지 못한 문제",
+    "tb.week.card":
+        "2027년 1월 11–17일 · 삼체 문제 실험실, 빛이 걸리는 시간, 칩의 질문 · 궤도 지킴이 배지",
+    "badge.orbitKeeper.name":
+        "궤도 지킴이",
+    "badge.orbitKeeper.desc":
+        "삼체 문제 주간의 미션 {target}개를 모두 하기",
+    "tb.light.title":
+        "빛이 걸리는 시간",
+    "tb.light.sec":
+        "{s}초",
+    "tb.light.ms":
+        "{m}분 {s}초",
+    "tb.light.hm":
+        "{h}시간 {m}분",
+    "tb.signal.group":
+        "{stage}에서 보낸 우리 그룹의 신호는 {time} 뒤에 지구에 도착해요.",
+    "tb.signal.solo":
+        "{stage}에서 보낸 내 우주선의 신호는 {time} 뒤에 지구에 도착해요.",
+    "tb.signal.earthGroup":
+        "우리 그룹은 지구에 있어요. 신호가 바로 도착해요.",
+    "tb.signal.earthSolo":
+        "내 우주선은 지구에 있어요. 신호가 바로 도착해요.",
+    "tb.lab.short":
+        "실험실",
+    "tb.lab.open":
+        "삼체 문제 실험실",
 };
 
 export default ko;

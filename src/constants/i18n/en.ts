@@ -5100,6 +5100,34 @@ const en: Catalogue = {
         "I was there",
     "badge.astroThere.desc":
         "Open the 3D scene on time for {target} sky events",
+    "tb.week.title":
+        "Three-Body Week: the problem Newton never finished",
+    "tb.week.card":
+        "11–17 Jan 2027 · Three-body lab, how long light travels, Chíp’s question · Orbit Keeper badge",
+    "badge.orbitKeeper.name":
+        "Orbit Keeper",
+    "badge.orbitKeeper.desc":
+        "Do all {target} missions of Three-Body Week",
+    "tb.light.title":
+        "How long light takes",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Your group’s signal from {stage} takes {time} to reach the Earth.",
+    "tb.signal.solo":
+        "Your ship’s signal from {stage} takes {time} to reach the Earth.",
+    "tb.signal.earthGroup":
+        "Your group is on the Earth: the signal arrives at once.",
+    "tb.signal.earthSolo":
+        "Your ship is on the Earth: the signal arrives at once.",
+    "tb.lab.short":
+        "Lab",
+    "tb.lab.open":
+        "Three-body lab",
 };
 
 export default en;

@@ -8,6 +8,8 @@ import { vnDay } from '@/src/lib/player/ids';
 import { EventsHub } from './events-hub';
 import { eventsAround } from '@/src/lib/astro/events';
 import { AstroCalendar } from '@/src/components/astro/astro-calendar';
+import { WeekCard } from '@/src/components/three-body/week-card';
+import { weekShown } from '@/src/lib/events/three-body-week';
 
 /**
  * Rebuilt every 10 minutes: the festive rows change with the catalogue, and the
@@ -30,11 +32,15 @@ export default async function EventsPage() {
     const calendar = eventsAround(now)
         .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
         .map((e) => ({ ...e, announced: Date.parse(e.announceAt) <= now.getTime() }));
+    const day = vnDay();
+    // Tuần lễ Ba Vật Thể: first on the page from its announcement to its last day, else after the seasonal events.
+    const week = <WeekCard initialDay={day} />;
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             {/* S11 · The day the page was built for: the spotlight and the season's headline game are in the HTML. */}
-            <EventsHub picks={picks} initialDay={vnDay()} />
+            <EventsHub picks={picks} initialDay={day} lead={weekShown(day) ? week : null} />
+            {weekShown(day) ? null : <div className="mt-6">{week}</div>}
             {/* A2 · Hẹn giờ thiên văn: real events worked out ahead, a countdown for each one announced. */}
             <div className="mt-10">
                 <AstroCalendar events={calendar} />
