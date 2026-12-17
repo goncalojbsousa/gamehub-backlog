@@ -3,7 +3,7 @@
 /**
  * T1 · `/friends/[id]/story/[chapter]`: the reading sheet. Arc and chapter,
  * Chíp's lines in a speech bubble, the closing line, then today's game and
- * "Để sau". A closed chapter shows its title and the level that opens it.
+ * "Để sau". A closed chapter shows its title and the journey stage that opens it (J4).
  */
 
 import Link from 'next/link';
@@ -13,10 +13,13 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { ChapterRead } from '@/src/lib/story/server';
 import { ChipAvatar } from '@/src/components/story/chip-avatar';
 import { getJson, groupHref, storyHref } from '@/src/components/story/use-story';
+import { useStopName } from '@/src/components/universe/stage-name';
+import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { StoryNotice, wrap } from '../story-shared';
 
 export function ChapterView({ groupId, chapter }: { groupId: string; chapter: string }) {
     const { t, locale } = useLanguage();
+    const stageName = useStopName();
     const { status } = useSession();
     const [data, setData] = useState<ChapterRead | null>(null);
     const [failed, setFailed] = useState<{ status: number; code?: string } | null>(null);
@@ -58,7 +61,7 @@ export function ChapterView({ groupId, chapter }: { groupId: string; chapter: st
             <article className="mt-3 rounded-3xl border border-border_detail bg-color_sec p-5 shadow-sm">
                 <p className="text-xs font-semibold uppercase tracking-wide text-violet-600 dark:text-violet-300">{vi ? data.arc : data.arcEn}</p>
                 <h1 className="mt-1 text-2xl font-bold text-color_text">
-                    {t('story.chapter', { n: data.n })}: {vi ? data.title : data.titleEn}
+                    {t('story.chapter', { n: data.unlockStage })}: {vi ? data.title : data.titleEn}
                 </h1>
 
                 {data.unlocked && data.lines ? (
@@ -97,8 +100,8 @@ export function ChapterView({ groupId, chapter }: { groupId: string; chapter: st
                             🔒
                         </span>
                         <div className="min-w-0">
-                            <p className="text-color_text">{t('story.lockedText', { level: data.unlockLevel })}</p>
-                            <p className="mt-1 text-sm text-color_text_sec">{t('story.level', { level: data.level })}</p>
+                            <p className="text-color_text">{t('j4.story.lockedText', { n: data.unlockStage, name: stageName(data.unlockStage) })}</p>
+                            <p className="mt-1 text-sm text-color_text_sec">{t('j4.story.progress', { done: data.done, all: STAGE_COUNT })}</p>
                             <Link
                                 href="/daily"
                                 className="mt-4 inline-flex min-h-11 items-center rounded-full bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700"

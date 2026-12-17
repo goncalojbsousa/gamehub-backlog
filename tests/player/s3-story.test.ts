@@ -15,13 +15,13 @@ import {
 import { TET_2027_GROUP, countDay, dayMet, daysToCount, festivalShown, festivalView, vnDayEnd } from '../../src/lib/story/festival';
 import { TET_2027 } from '../../src/lib/events/seasonal';
 
-// ── T1 · chapters ──
+// ── T1 · chapters (Mùa 1 · Hệ Mặt Trời since J4) ──
 
-test('at least one short chapter for every planet level from 2 to 7, in order', () => {
-    for (let level = 2; level <= 7; level++) assert.ok(STORY_CHAPTERS.some((c) => c.level === level), `no chapter at level ${level}`);
+test('one short chapter per released stage, in stage order, with new codes', () => {
+    for (const stage of [1, 2]) assert.ok(STORY_CHAPTERS.some((c) => c.stage === stage), `no chapter for stage ${stage}`);
     STORY_CHAPTERS.forEach((c, i) => {
-        assert.equal(c.n, i + 1);
-        if (i) assert.ok(c.level >= STORY_CHAPTERS[i - 1].level, 'levels go up with chapters');
+        assert.equal(c.n, 10 + c.stage, 'chapter code is 10 + stage');
+        if (i) assert.ok(c.stage > STORY_CHAPTERS[i - 1].stage, 'stages go up with chapters');
         assert.ok(c.lines.length >= 2 && c.lines.length <= 4, `chapter ${c.n}: 2–4 lines`);
         assert.ok(chapterWords(c) <= MAX_CHAPTER_WORDS, `chapter ${c.n} reads over a minute (${chapterWords(c)} words)`);
         for (const f of [c.title, c.titleEn, c.summaryEn, c.arc, c.arcEn, c.closing]) assert.ok(f.trim().length > 0);
@@ -41,14 +41,14 @@ test('chapters stay neutral and clean: no religion, no money, no gambling, nobod
     }
 });
 
-test('a chapter opens when the planet reaches its level', () => {
-    assert.deepEqual(unlockedChapters(1).map((c) => c.n), [1]);
-    assert.deepEqual(unlockedChapters(3).map((c) => c.n), [1, 2, 3]);
-    assert.equal(latestChapter(3)?.n, 3);
-    assert.equal(nextLockedChapter(3)?.level, 4);
-    assert.equal(latestChapter(99)?.n, STORY_CHAPTERS.length);
-    assert.equal(nextLockedChapter(99), null);
-    assert.equal(latestChapter(0), null);
+test('a chapter opens when the ship reaches its stage', () => {
+    // done = stages completed; the ship is on stage done + 1.
+    assert.deepEqual(unlockedChapters(0).map((c) => c.stage), [1]);
+    assert.deepEqual(unlockedChapters(1).map((c) => c.stage), [1, 2]);
+    assert.equal(latestChapter(0)?.stage, 1);
+    assert.equal(nextLockedChapter(0)?.stage, 2);
+    assert.equal(latestChapter(9)?.n, STORY_CHAPTERS[STORY_CHAPTERS.length - 1].n);
+    assert.equal(nextLockedChapter(9), null);
 });
 
 test('chapter numbers from the address are whole numbers 1–99 only', () => {
@@ -56,7 +56,9 @@ test('chapter numbers from the address are whole numbers 1–99 only', () => {
     assert.equal(parseChapterNumber('42'), 42);
     for (const bad of ['0', '03', '100', '-1', '1.5', 'abc', '', '3 ']) assert.equal(parseChapterNumber(bad), null, bad);
     assert.equal(findChapter(99), null);
-    assert.equal(findChapter(2)?.title, 'Ngọn đèn đầu tiên');
+    // Old Vòng 1 codes are gone: their read marks never count for the new chapters.
+    for (let n = 1; n <= 10; n++) assert.equal(findChapter(n), null, String(n));
+    assert.equal(findChapter(12)?.title, 'Người bạn đồng hành');
 });
 
 test("the group's name goes into every {group}", () => {

@@ -1,8 +1,9 @@
 'use client';
 
 /**
- * T1 · `/friends/[id]/story`: the chapters of Vòng 1, opened by the planet's
- * level (read / new / opens at level N), and around Tết the group's goal.
+ * T1 · `/friends/[id]/story`: the chapters of Mùa 1 · Hệ Mặt Trời, one per journey
+ * stage, opened when the group's ship reaches the stage (read / new / opens at stage N),
+ * and around Tết the group's goal (J4).
  */
 
 import Link from 'next/link';
@@ -14,10 +15,13 @@ import { STORY_ARC } from '@/src/data/story/chapters';
 import { ChipAvatar } from '@/src/components/story/chip-avatar';
 import { TetGoalCard } from '@/src/components/story/tet-goal-card';
 import { getJson, groupHref, storyHref } from '@/src/components/story/use-story';
+import { useStopName } from '@/src/components/universe/stage-name';
+import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { StoryNotice, wrap } from './story-shared';
 
 export function StoryListView({ groupId }: { groupId: string }) {
     const { t, locale } = useLanguage();
+    const stageName = useStopName();
     const { status } = useSession();
     const [data, setData] = useState<StorySummary | null>(null);
     const [failed, setFailed] = useState<number | null>(null);
@@ -54,7 +58,7 @@ export function StoryListView({ groupId }: { groupId: string }) {
                 <div className="min-w-0">
                     <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('story.title')}</h1>
                     <p className="text-sm text-color_text_sec">
-                        {vi ? STORY_ARC.vi : STORY_ARC.en} · {t('story.level', { level: data.level })}
+                        {vi ? STORY_ARC.vi : STORY_ARC.en} · {t('j4.story.progress', { done: data.done, all: STAGE_COUNT })}
                     </p>
                 </div>
             </div>
@@ -78,9 +82,9 @@ export function StoryListView({ groupId }: { groupId: string }) {
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-semibold text-color_text">
-                                        {t('story.chapter', { n: c.n })}: {title}
+                                        {t('story.chapter', { n: c.stage })}: {title}
                                     </span>
-                                    <span className="block text-xs text-color_text_sec">{t('story.locked', { level: c.level })}</span>
+                                    <span className="block text-xs text-color_text_sec">{t('j4.story.locked', { n: c.stage, name: stageName(c.stage) })}</span>
                                 </span>
                             </li>
                         );
@@ -93,7 +97,7 @@ export function StoryListView({ groupId }: { groupId: string }) {
                                 prefetch={false}
                                 className="flex min-h-14 items-center gap-3 rounded-2xl border border-border_detail bg-color_sec p-3 hover:border-blue-500"
                             >
-                                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-violet-600 font-bold text-white">{c.n}</span>
+                                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-violet-600 font-bold text-white">{c.stage}</span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-xs text-color_text_sec">{arc}</span>
                                     <span className="block truncate text-sm font-semibold text-color_text">{title}</span>
@@ -109,7 +113,7 @@ export function StoryListView({ groupId }: { groupId: string }) {
                 })}
             </ol>
 
-            <p className="mt-4 text-sm text-color_text_sec">{next ? t('story.nextAt', { level: next.level }) : t('story.allOpen')}</p>
+            <p className="mt-4 text-sm text-color_text_sec">{next ? t('j4.story.nextAt', { n: next.stage, name: stageName(next.stage) }) : t('j4.story.allOpen')}</p>
         </div>
     );
 }
