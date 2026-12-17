@@ -16,6 +16,7 @@
  * 4. Every title, description and cover left is looked at (LEAVE_OUT), and the
  *    classic brain games of HTMLGames are picked the same way (HAND_PICKED):
  *    that publisher gives no numbers. GameMonetize gives none either, so none of its games is in.
+ * 5. Racing and action without gore chosen by hand on 17/12/2026 (ACTION_RACING) are kept as they are.
  *
  * Writes src/data/selection.json (ids, best first), src/data/player-votes.json
  * (share of likes and number of votes, shown on the cards) and appends new games to
@@ -24,7 +25,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { BLOCK } from './block.mjs';
-import { HAND_PICKED, HARSH_TAGS, HARSH_TITLE, KEEP, LEAVE_OUT, RECATEGORISE } from './editorial.mjs';
+import { ACTION_RACING, HAND_PICKED, HARSH_TAGS, HARSH_TITLE, KEEP, LEAVE_OUT, RECATEGORISE } from './editorial.mjs';
 
 const [cache, flag] = process.argv.slice(2);
 if (!cache) throw new Error('usage: curate.mjs <cache-dir> [--write]');
@@ -100,7 +101,9 @@ for (const g of feed) if (g.quality_score >= (BRAIN.has(categoryOf(g.category, [
 const out = {};
 const drop = (why) => void (out[why] = (out[why] ?? 0) + 1);
 const picked = [];
+const actionRacing = new Set(ACTION_RACING.map(([, ns]) => ns));
 for (const ns of pool) {
+    if (actionRacing.has(ns)) continue; // ACTION_RACING, added below
     const mine = ours.get(ns);
     if (mine && GONE.has(mine.category)) { drop('category'); continue; }
     const a = await cached(`api/${ns}.json`, `https://api.gamepix.com/v3/games/ns/${ns}`);
@@ -131,11 +134,12 @@ for (const g of all) g.category = RECATEGORISE[g.url.includes('play.gamepix.com'
 const covers = new Map((await cached('hg.json', HTMLGAMES_FEED)).map((g) => [folder(g.url), g.thumb5 ?? g.thumb3]));
 for (const g of all) if (HAND_PICKED.includes(g.id)) g.image = covers.get(folder(g.url)) ?? g.image;
 const byId = new Map(all.map((g) => [g.id, g]));
-for (const id of HAND_PICKED) if (!byId.has(id)) throw new Error(`hand-picked game not in the catalogue: ${id}`);
+for (const id of [...HAND_PICKED, ...ACTION_RACING.map(([id]) => id)]) if (!byId.has(id)) throw new Error(`hand-picked game not in the catalogue: ${id}`);
+for (const [id, , category] of ACTION_RACING) byId.get(id).category = category;
 const taken = new Set(all.map((g) => g.id));
 for (const p of picked) if (p.isNew && taken.has(p.game.id)) p.game.id = `${p.game.id}-gp`;
 // Hand-picked games have no number: they are spread evenly through the order.
-const order = picked.map((p, i) => [p.game.id, i / picked.length]).concat(HAND_PICKED.map((id, i) => [id, (i + 0.5) / HAND_PICKED.length])).sort((x, y) => x[1] - y[1]).map(([id]) => id);
+const order = picked.map((p, i) => [p.game.id, i / picked.length]).concat(HAND_PICKED.map((id, i) => [id, (i + 0.5) / HAND_PICKED.length]), ACTION_RACING.map(([id], i) => [id, (i + 0.5) / ACTION_RACING.length])).sort((x, y) => x[1] - y[1]).map(([id]) => id);
 
 const count = {};
 for (const id of order) { const c = (byId.get(id) ?? picked.find((p) => p.game.id === id).game).category; count[c] = (count[c] ?? 0) + 1; }
