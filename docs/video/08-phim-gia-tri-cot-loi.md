@@ -40,16 +40,17 @@ Hình mẫu có thật: năm 2011, người chơi một trò chơi gấp protein
 
 ## 3. Nhân vật và hình ảnh
 
-- **Chíp:** robot hoa tiêu nhỏ, bay lơ lửng, người dẫn chuyện.
-  - Đầu tròn vuông bo góc màu xanh dương #2563EB, hai tai nhỏ xanh đậm #1D4ED8.
-  - Mặt là màn hình màu kem #EFF6FF, hai mắt bầu dục đen bóng có đốm sáng, má hồng #FDA4AF, miệng cười.
-  - Ăng-ten ngắn với quả cầu đỏ hồng #F43F5E.
+- **Chíp:** hoa tiêu nhỏ, bay lơ lửng, người dẫn chuyện (hình mới 17/12/2026, vẽ sẵn trong `src/components/chat/mascot.tsx`).
+  - Thân là một hành tinh tròn xanh #2563EB, nửa dưới đậm #1D4ED8.
+  - Vòng quỹ đạo vàng #FBBF24 nghiêng quanh thân, trên vòng có hai chấm nhỏ (san hô và kem): ý "cùng nhau".
+  - Mặt là kính màu trời đêm #1E1B4B; hai mắt kem, trong mỗi mắt một ngôi sao bốn cánh vàng; má san hô; miệng cười.
+  - Ăng-ten cong ngắn, đầu là ngôi sao bốn cánh vàng.
   - Tính cách tò mò, ấm áp, nói câu ngắn.
 - **Biểu tượng mùa lễ** (dùng nhẹ nhàng, đẹp, không giảng đạo):
   - ngôi sao Giáng Sinh, hang đá đơn sơ, nến, đèn ông sao;
   - gia đình quây quần;
   - trời đêm đầy sao.
-- **Logo:** ô vuông bo góc, dải màu tím hồng #A855F7 → tím chàm #4F46E5, chữ "9K" trắng đậm. Chữ thương hiệu **GAME9K**.
+- **Logo:** ô vuông bo góc, dải màu tím hồng #A855F7 → tím chàm #4F46E5, chữ "9K" trắng đậm. Chữ thương hiệu **GAME9K**. Logo mới (hướng A "Ngôi sao chạm", file 09) đang chờ designer: phim dựng với logo hiện tại, chỉ cảnh 1 và cảnh 10 thay logo khi bản mới được duyệt.
 - **Màu:**
   - Nền sáng ấm #F7F5F2 cho cảnh đời thường.
   - Nền trời đêm xanh đen sâu #0B1026 với sao lấp lánh.
