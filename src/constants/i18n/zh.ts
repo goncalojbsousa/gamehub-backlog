@@ -5238,6 +5238,32 @@ const zh: Catalogue = {
         "四个信号解码者",
     "badge.fourSignals.desc":
         "解开“四个信号”活动的全部 4 个词（2026/12/21 – 2027/1/17）。",
+    "signals.quiz.prompt":
+        "哪条是错的？",
+    "signals.quiz.today":
+        "今天",
+    "signals.quiz.catchup":
+        "补做 {date}",
+    "signals.quiz.right":
+        "答对了！这条是错的。",
+    "signals.quiz.notQuite":
+        "没猜中也没关系：错的那条已标出。",
+    "signals.quiz.counted":
+        "已记一天参与，对错都算。",
+    "signals.quiz.source":
+        "出处",
+    "signals.quiz.check":
+        "自己核实",
+    "signals.quiz.openMap":
+        "打开太阳系地图",
+    "signals.quiz.signIn":
+        "登录后才能选择并计入参与天数。",
+    "signals.quiz.closed":
+        "核实链已结束；可回看你做过那些天的解答。",
+    "signals.quiz.error":
+        "没发送成功，请再试一次。",
+    "signals.quiz.langNote":
+        "题目只有越南语和英语版本。",
 };
 
 export default zh;

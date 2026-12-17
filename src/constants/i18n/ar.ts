@@ -5238,6 +5238,32 @@ const ar: Catalogue = {
         "فاكّ الإشارات الأربع",
     "badge.fourSignals.desc":
         "فك الكلمات الأربع في حملة «أربع إشارات» (21 ديسمبر 2026 – 17 يناير 2027).",
+    "signals.quiz.prompt":
+        "أيّها خاطئ؟",
+    "signals.quiz.today":
+        "اليوم",
+    "signals.quiz.catchup":
+        "تعويض: {date}",
+    "signals.quiz.right":
+        "أحسنت! هذا هو الخاطئ.",
+    "signals.quiz.notQuite":
+        "ليس هذه المرة، لا بأس: الخاطئ مُعلَّم.",
+    "signals.quiz.counted":
+        "احتُسب يوم مشاركة، صوابًا كان أم خطأ.",
+    "signals.quiz.source":
+        "المصدر",
+    "signals.quiz.check":
+        "تحقّق بنفسك",
+    "signals.quiz.openMap":
+        "افتح خريطة المجموعة الشمسية",
+    "signals.quiz.signIn":
+        "سجّل الدخول لتختار ويُحتسب اليوم.",
+    "signals.quiz.closed":
+        "أُغلقت سلسلة التحقق؛ راجع إجابات الأيام التي شاركت فيها.",
+    "signals.quiz.error":
+        "تعذّر الإرسال، حاول مجددًا.",
+    "signals.quiz.langNote":
+        "الأسئلة بالفيتنامية والإنجليزية.",
 };
 
 export default ar;

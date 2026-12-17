@@ -5238,6 +5238,32 @@ const ru: Catalogue = {
         "Расшифровщик «Четырёх сигналов»",
     "badge.fourSignals.desc":
         "Расшифруйте все 4 слова кампании «Четыре сигнала» (21.12.2026 – 17.01.2027).",
+    "signals.quiz.prompt":
+        "Какая неверна?",
+    "signals.quiz.today":
+        "Сегодня",
+    "signals.quiz.catchup":
+        "Наверстать: {date}",
+    "signals.quiz.right":
+        "Точно! Вот неверная.",
+    "signals.quiz.notQuite":
+        "Не угадали — не страшно: неверная отмечена.",
+    "signals.quiz.counted":
+        "День участия засчитан, верно или нет.",
+    "signals.quiz.source":
+        "Источник",
+    "signals.quiz.check":
+        "Проверьте сами",
+    "signals.quiz.openMap":
+        "Открыть карту Солнечной системы",
+    "signals.quiz.signIn":
+        "Войдите, чтобы выбрать и засчитать день.",
+    "signals.quiz.closed":
+        "Цепочка завершена; перечитайте разборы своих дней.",
+    "signals.quiz.error":
+        "Не отправилось, попробуйте ещё раз.",
+    "signals.quiz.langNote":
+        "Вопросы на вьетнамском и английском.",
 };
 
 export default ru;

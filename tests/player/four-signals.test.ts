@@ -243,3 +243,66 @@ test('the four words and the question are in every language file', () => {
         for (const key of ['signals.title', 'signals.fermi.question', 'signals.ch1.goal', 'badge.fourSignals.name']) assert.ok(text.includes(`"${key}":`), `${key} in ${f}`);
     }
 });
+
+// ── Chapter 3 · the question bank ────────────────────────────────────────────
+
+test('bank: 7 days × 3 sets, 3 statements each, exactly one wrong, each with a source', async () => {
+    const { BANK } = await import('../../src/lib/four-signals/quiz-bank');
+    assert.equal(BANK.length, 7);
+    const ids = new Set<string>();
+    for (const day of BANK) {
+        assert.equal(day.length, 3);
+        for (const set of day) {
+            assert.ok(!ids.has(set.id), `id ${set.id} once`);
+            ids.add(set.id);
+            assert.equal(set.statements.length, 3);
+            assert.ok([0, 1, 2].includes(set.wrong), set.id);
+            for (const s of [...set.statements, set.why, ...(set.check ? [set.check] : [])]) {
+                assert.ok(s.vi.trim().length > 10 && s.en.trim().length > 10, `${set.id}: text in vi and en`);
+            }
+            // Short enough for a child to read on a phone.
+            for (const s of set.statements) assert.ok(s.vi.length <= 130, `${set.id}: "${s.vi}" is short`);
+            assert.match(set.source.url, /^https:\/\//, `${set.id}: source link`);
+            assert.ok(set.source.name.length > 3);
+        }
+    }
+    assert.equal(ids.size, 21);
+    // The wrong one is not always in the same place.
+    assert.ok(new Set(BANK.flat().map((s) => s.wrong)).size === 3);
+});
+
+test('bank: the set of a day is fixed by the date, the same for everyone', async () => {
+    const { BANK, setFor, setOf } = await import('../../src/lib/four-signals/quiz-bank');
+    assert.equal(setFor('2027-01-04')?.set.id, BANK[0][0].id);
+    assert.equal(setFor('2027-01-10')?.set.id, BANK[6][0].id);
+    assert.equal(setFor('2027-01-10')?.set.id, setFor('2027-01-10')?.set.id);
+    assert.equal(setFor('2027-01-03'), null);
+    assert.equal(setFor('2027-01-11'), null);
+    assert.equal(setOf('2027-01-05', 2)?.id, BANK[1][2].id);
+    assert.equal(setOf('2027-01-05', 3), null);
+});
+
+test('quiz: statements go out without the answer; days open one by one', async () => {
+    const { quizView, openDays } = await import('../../src/lib/four-signals/quiz-server');
+    assert.deepEqual(openDays(new Date(vn('2027-01-06T08:00:00'))), ['2027-01-06', '2027-01-05', '2027-01-04']);
+    const before = await quizView(null, new Date(vn('2027-01-03T23:00:00')));
+    assert.equal(before.days.length, 0);
+    const view = await quizView(null, new Date(vn('2027-01-06T08:00:00')));
+    assert.equal(view.open, true);
+    assert.equal(view.days.length, 3);
+    const json = JSON.stringify(view);
+    for (const leak of ['"wrong"', '"why"', '"source"', '"check"']) assert.equal(json.includes(leak), false, `${leak} sent before a pick`);
+    const after = await quizView(null, new Date(vn('2027-01-12T08:00:00')));
+    assert.equal(after.open, false);
+});
+
+test('quiz: picks are refused before their day and after the chapter', async () => {
+    const { answerQuiz } = await import('../../src/lib/four-signals/quiz-server');
+    const p = '00000000-0000-4000-8000-000000000000';
+    await assert.rejects(answerQuiz(p, '2027-01-07', 0, new Date(vn('2027-01-06T08:00:00')), false), /not_open/);
+    await assert.rejects(answerQuiz(p, '2027-01-07', 0, new Date(vn('2027-01-11T08:00:00')), false), /closed/);
+    await assert.rejects(answerQuiz(p, '2027-01-07', 3, new Date(vn('2027-01-08T08:00:00')), false), /invalid/);
+    const r = await answerQuiz(p, '2027-01-04', 1, new Date(vn('2027-01-08T08:00:00')), false);
+    assert.equal(typeof r.right, 'boolean');
+    assert.ok(r.source.url.startsWith('https://'));
+});

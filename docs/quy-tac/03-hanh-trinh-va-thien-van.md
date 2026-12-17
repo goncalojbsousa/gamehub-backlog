@@ -33,3 +33,7 @@ Thiên văn biết trước được chính xác, nên sự kiện là **cuộc 
 6. **Phần thưởng** chỉ là huy hiệu, đồ trang trí cho Trái Đất, khung trên bản đồ 9K, tên trên "Bảng vàng thiên văn". Không tiền, không vé, không vòng quay.
 
 Ý tưởng ban đầu "toạ độ nhóm trùng vị trí thiên văn thì trúng giải" **đã bị thay** bằng bộ luật trên vì đó là may rủi (vi phạm file 02).
+
+## Chiến dịch "Bốn tín hiệu" (duyệt 17/12/2026)
+
+21/12/2026 → 17/01/2027, mỗi tuần giải mã một chữ (Sinh tồn · Mở rộng · Chuỗi nghi ngờ · Bùng nổ công nghệ) quanh câu hỏi Fermi. Miễn phí, chỉ huy hiệu và đồ trang trí, ai làm đủ cũng đạt, không cần thức khuya, mốc thiên văn lấy từ `src/lib/astro`. Không nhắc tên hay thuật ngữ của bất kỳ truyện/phim nào (có test quét). Chi tiết: `docs/nghiep-vu/28-chien-dich-bon-tin-hieu.md`.

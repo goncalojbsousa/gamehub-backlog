@@ -5238,6 +5238,32 @@ const ja: Catalogue = {
         "4つのシグナル解読者",
     "badge.fourSignals.desc":
         "「4つのシグナル」キャンペーンの4語をすべて解読（2026/12/21〜2027/1/17）。",
+    "signals.quiz.prompt":
+        "まちがいはどれ？",
+    "signals.quiz.today":
+        "今日",
+    "signals.quiz.catchup":
+        "{date} のぶん",
+    "signals.quiz.right":
+        "正解！これがまちがい。",
+    "signals.quiz.notQuite":
+        "おしい、だいじょうぶ。まちがいに印がついています。",
+    "signals.quiz.counted":
+        "参加1日ぶんをカウント。正解でも不正解でも。",
+    "signals.quiz.source":
+        "出典",
+    "signals.quiz.check":
+        "自分で確かめる",
+    "signals.quiz.openMap":
+        "太陽系マップをひらく",
+    "signals.quiz.signIn":
+        "ログインすると選べて、参加日にカウントされます。",
+    "signals.quiz.closed":
+        "確かめチェーンは終了。やった日の解説を読み返せます。",
+    "signals.quiz.error":
+        "送れませんでした。もう一度どうぞ。",
+    "signals.quiz.langNote":
+        "問題はベトナム語と英語です。",
 };
 
 export default ja;

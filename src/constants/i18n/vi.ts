@@ -5240,6 +5240,32 @@ const vi = {
         "Giải mã Bốn tín hiệu",
     "badge.fourSignals.desc":
         "Giải mã đủ 4 chữ của chiến dịch Bốn tín hiệu (21/12/2026 – 17/01/2027).",
+    "signals.quiz.prompt":
+        "Tin nào sai?",
+    "signals.quiz.today":
+        "Hôm nay",
+    "signals.quiz.catchup":
+        "Làm bù ngày {date}",
+    "signals.quiz.right":
+        "Chính xác! Đây là tin sai.",
+    "signals.quiz.notQuite":
+        "Chưa đúng, không sao: tin sai là tin được đánh dấu.",
+    "signals.quiz.counted":
+        "Đã tính một ngày tham gia, đúng hay sai đều tính.",
+    "signals.quiz.source":
+        "Nguồn",
+    "signals.quiz.check":
+        "Tự kiểm",
+    "signals.quiz.openMap":
+        "Mở bản đồ Hệ Mặt Trời",
+    "signals.quiz.signIn":
+        "Đăng nhập để chọn tin sai và được tính ngày tham gia.",
+    "signals.quiz.closed":
+        "Chuỗi kiểm chứng đã khép lại; xem lại lời giải những ngày bạn đã làm.",
+    "signals.quiz.error":
+        "Chưa gửi được, thử lại nhé.",
+    "signals.quiz.langNote":
+        "",
 };
 
 export type TranslationKey = keyof typeof vi;

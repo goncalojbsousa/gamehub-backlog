@@ -5238,6 +5238,32 @@ const it: Catalogue = {
         "Decifratore dei Quattro segnali",
     "badge.fourSignals.desc":
         "Decifra tutte e 4 le parole della campagna Quattro segnali (21 dic 2026 – 17 gen 2027).",
+    "signals.quiz.prompt":
+        "Quale è sbagliata?",
+    "signals.quiz.today":
+        "Oggi",
+    "signals.quiz.catchup":
+        "Recupera: {date}",
+    "signals.quiz.right":
+        "Esatto! È questa quella sbagliata.",
+    "signals.quiz.notQuite":
+        "Non stavolta, nessun problema: quella sbagliata è segnata.",
+    "signals.quiz.counted":
+        "Un giorno di partecipazione contato, giusto o sbagliato.",
+    "signals.quiz.source":
+        "Fonte",
+    "signals.quiz.check":
+        "Verifica da te",
+    "signals.quiz.openMap":
+        "Apri la mappa del Sistema solare",
+    "signals.quiz.signIn":
+        "Accedi per scegliere e far contare il giorno.",
+    "signals.quiz.closed":
+        "La catena è chiusa; rileggi le risposte dei giorni fatti.",
+    "signals.quiz.error":
+        "Invio non riuscito, riprova.",
+    "signals.quiz.langNote":
+        "Le domande sono in vietnamita e inglese.",
 };
 
 export default it;

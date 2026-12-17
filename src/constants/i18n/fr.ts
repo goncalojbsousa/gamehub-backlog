@@ -5238,6 +5238,32 @@ const fr: Catalogue = {
         "Décodeur des Quatre signaux",
     "badge.fourSignals.desc":
         "Décodez les 4 mots de la campagne Quatre signaux (21 déc. 2026 – 17 janv. 2027).",
+    "signals.quiz.prompt":
+        "Laquelle est fausse ?",
+    "signals.quiz.today":
+        "Aujourd'hui",
+    "signals.quiz.catchup":
+        "Rattraper : {date}",
+    "signals.quiz.right":
+        "Exact ! C'est la fausse.",
+    "signals.quiz.notQuite":
+        "Pas cette fois, ce n'est pas grave : la fausse est marquée.",
+    "signals.quiz.counted":
+        "Un jour de participation compté, juste ou faux.",
+    "signals.quiz.source":
+        "Source",
+    "signals.quiz.check":
+        "Vérifiez vous-même",
+    "signals.quiz.openMap":
+        "Ouvrir la carte du Système solaire",
+    "signals.quiz.signIn":
+        "Connectez-vous pour choisir et faire compter la journée.",
+    "signals.quiz.closed":
+        "La chaîne est close ; relisez les réponses des jours faits.",
+    "signals.quiz.error":
+        "Envoi impossible, réessayez.",
+    "signals.quiz.langNote":
+        "Les questions sont en vietnamien et en anglais.",
 };
 
 export default fr;

@@ -5238,6 +5238,32 @@ const en: Catalogue = {
         "Four Signals decoder",
     "badge.fourSignals.desc":
         "Decode all 4 words of the Four Signals campaign (21 Dec 2026 – 17 Jan 2027).",
+    "signals.quiz.prompt":
+        "Which one is wrong?",
+    "signals.quiz.today":
+        "Today",
+    "signals.quiz.catchup":
+        "Catch up: {date}",
+    "signals.quiz.right":
+        "Spot on! This is the wrong one.",
+    "signals.quiz.notQuite":
+        "Not this time, that's fine: the wrong one is marked.",
+    "signals.quiz.counted":
+        "One day taken part counted, right or wrong.",
+    "signals.quiz.source":
+        "Source",
+    "signals.quiz.check":
+        "Check it yourself",
+    "signals.quiz.openMap":
+        "Open the Solar System map",
+    "signals.quiz.signIn":
+        "Sign in to pick and have the day counted.",
+    "signals.quiz.closed":
+        "The fact-check chain is closed; read again the answers of the days you did.",
+    "signals.quiz.error":
+        "Couldn't send, please try again.",
+    "signals.quiz.langNote":
+        "",
 };
 
 export default en;

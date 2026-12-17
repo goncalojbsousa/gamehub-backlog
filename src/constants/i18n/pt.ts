@@ -5238,6 +5238,32 @@ const pt: Catalogue = {
         "Decifrador dos Quatro sinais",
     "badge.fourSignals.desc":
         "Decifre as 4 palavras da campanha Quatro sinais (21 dez 2026 – 17 jan 2027).",
+    "signals.quiz.prompt":
+        "Qual é a falsa?",
+    "signals.quiz.today":
+        "Hoje",
+    "signals.quiz.catchup":
+        "Recuperar: {date}",
+    "signals.quiz.right":
+        "Isso! Esta é a falsa.",
+    "signals.quiz.notQuite":
+        "Não foi dessa vez, tudo bem: a falsa está marcada.",
+    "signals.quiz.counted":
+        "Um dia de participação contado, certo ou errado.",
+    "signals.quiz.source":
+        "Fonte",
+    "signals.quiz.check":
+        "Confira você mesmo",
+    "signals.quiz.openMap":
+        "Abrir o mapa do Sistema Solar",
+    "signals.quiz.signIn":
+        "Entre para escolher e contar o dia.",
+    "signals.quiz.closed":
+        "A corrente encerrou; releia as respostas dos dias que você fez.",
+    "signals.quiz.error":
+        "Não deu para enviar, tente de novo.",
+    "signals.quiz.langNote":
+        "As perguntas estão em vietnamita e inglês.",
 };
 
 export default pt;

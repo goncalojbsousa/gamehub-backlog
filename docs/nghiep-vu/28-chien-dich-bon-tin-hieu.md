@@ -71,7 +71,202 @@ Trục Trái Đất nghiêng 23,44° (giá trị IAU, cũng có trong `FACTS` c�
 
 ## 6. Ngân hàng câu hỏi chương 3
 
-(Đợt B.)
+Code: `src/lib/four-signals/quiz-bank.ts` (chỉ ở máy chủ; test `client-bundle` chặn nó khỏi trình duyệt). 7 ngày × 3 bộ, mỗi bộ 3 tin, đúng 1 tin sai, có lời giải, nguồn và (khi trang Hệ Mặt Trời cho xem được) cách tự kiểm bằng toạ độ JPL thật.
+
+- **Chọn bộ theo ngày, cố định, không ngẫu nhiên:** ngày thứ *i* của chương dùng bộ 0 của ngày đó; bộ 1 và 2 là dự phòng, đổi tay qua bảng `SWAP` nếu phát hiện một bộ chưa rõ trước ngày của nó. Mỗi câu trả lời lưu số bộ của nó, nên đổi sau cũng không làm sai lời giải cũ.
+- Câu tiếng Việt và tiếng Anh; 10 ngôn ngữ còn lại hiện bản tiếng Anh kèm một dòng ghi chú.
+- Đường dẫn nguồn **chưa mở được từ máy build** (mạng chặn science.nasa.gov, iau.org, esawebb.org): cần mở thử từng link trước 04/01. Nếu link nào đã đổi, sửa URL trong `quiz-bank.ts` (không ảnh hưởng dữ liệu).
+- Số liệu làm tròn như nguồn ghi: Mặt Trời 99,8% khối lượng; ánh sáng 8 phút 20 giây; Trái Đất – Mặt Trăng 384 400 km; Mặt Trăng lùi xa 3,8 cm/năm; Olympus Mons ≈ 2,5 lần Everest; Sao Hải Vương gió tới khoảng 2 000 km/h, năm 165 năm; Proxima Centauri 4,2 năm ánh sáng; Webb ở L2 khoảng 1,5 triệu km; hơn 5 000 ngoại hành tinh đã xác nhận.
+
+### Ngày 1 · 04/01
+
+**Bộ 0 (dùng)** · `d1-perihelion`
+
+- A. Ánh sáng Mặt Trời mất khoảng 8 phút 20 giây để tới Trái Đất.
+- B. Mặt Trời là một ngôi sao.
+- C. Trái Đất gần Mặt Trời nhất vào tháng 7, nên tháng 7 là lúc nóng nhất. **← tin sai**
+- Lời giải: Trái Đất gần Mặt Trời nhất vào đầu tháng 1 (cận nhật, năm nay 03/01/2027). Mùa nóng lạnh là do trục Trái Đất nghiêng, không phải do khoảng cách.
+- Nguồn: NASA · Earth facts — https://science.nasa.gov/earth/facts/
+- Tự kiểm: Mở bản đồ Hệ Mặt Trời, kéo thời gian tới 03/01 rồi tới 05/07 và so khoảng cách Trái Đất – Mặt Trời (AU).
+
+**Bộ 1 (dự phòng)** · `d1-solstice`
+
+- A. Trục Trái Đất nghiêng khoảng 23,4°.
+- B. Ngày Đông chí, ở Việt Nam ban ngày dài nhất năm. **← tin sai**
+- C. Trái Đất đi hết một vòng quanh Mặt Trời trong khoảng 365,25 ngày.
+- Lời giải: Đông chí là ngày có ban ngày NGẮN nhất năm ở nửa bắc Trái Đất, trong đó có Việt Nam. Ban ngày dài nhất là Hạ chí, khoảng 21/6.
+- Nguồn: NASA · Earth facts — https://science.nasa.gov/earth/facts/
+
+**Bộ 2 (dự phòng)** · `d1-sun-mass`
+
+- A. Mặt Trời chiếm khoảng 99,8% khối lượng của cả Hệ Mặt Trời.
+- B. Mặt Trời quay quanh Trái Đất mỗi ngày một vòng. **← tin sai**
+- C. Khoảng cách trung bình từ Trái Đất tới Mặt Trời là khoảng 150 triệu km, gọi là 1 AU.
+- Lời giải: Mặt Trời mọc và lặn vì Trái Đất tự quay quanh trục mỗi ngày một vòng. Còn Trái Đất thì đi quanh Mặt Trời, mỗi năm một vòng.
+- Nguồn: NASA · Sun facts — https://science.nasa.gov/sun/facts/
+- Tự kiểm: Trên bản đồ Hệ Mặt Trời, Mặt Trời luôn ở gốc toạ độ (0, 0, 0); Trái Đất đi một vòng quanh nó trong một năm.
+
+### Ngày 2 · 05/01
+
+**Bộ 0 (dùng)** · `d2-moonlight`
+
+- A. Mặt Trăng luôn quay một mặt về phía Trái Đất.
+- B. Mặt Trăng tự phát ra ánh sáng giống Mặt Trời. **← tin sai**
+- C. Ánh sáng đi từ Mặt Trăng tới Trái Đất mất khoảng 1,3 giây.
+- Lời giải: Mặt Trăng không tự phát sáng: nó phản chiếu ánh sáng Mặt Trời. Vì vậy mới có trăng tròn, trăng khuyết.
+- Nguồn: NASA · Moon facts — https://science.nasa.gov/moon/facts/
+
+**Bộ 1 (dự phòng)** · `d2-air`
+
+- A. Khoảng cách trung bình từ Trái Đất tới Mặt Trăng là khoảng 384 400 km.
+- B. Năm 1969, con người lần đầu đặt chân lên Mặt Trăng (Apollo 11).
+- C. Trên Mặt Trăng có lớp không khí dày như trên Trái Đất. **← tin sai**
+- Lời giải: Mặt Trăng gần như không có không khí, nên phi hành gia phải mặc đồ có bình dưỡng khí, và trên đó không có gió hay mây.
+- Nguồn: NASA · Moon facts — https://science.nasa.gov/moon/facts/
+
+**Bộ 2 (dự phòng)** · `d2-size`
+
+- A. Mặt Trăng to bằng khoảng một nửa Trái Đất. **← tin sai**
+- B. Mặt Trăng đang xa dần Trái Đất, khoảng 3,8 cm mỗi năm.
+- C. Thuỷ triều lên xuống chủ yếu do lực hút của Mặt Trăng.
+- Lời giải: Đường kính Mặt Trăng khoảng 3 475 km, chỉ hơn một phần tư đường kính Trái Đất (khoảng 12 750 km).
+- Nguồn: NASA · Moon facts — https://science.nasa.gov/moon/facts/
+
+### Ngày 3 · 06/01
+
+**Bộ 0 (dùng)** · `d3-mars-far`
+
+- A. Sao Hoả có hai mặt trăng nhỏ là Phobos và Deimos.
+- B. Sao Hoả ở gần Mặt Trời hơn Trái Đất. **← tin sai**
+- C. Núi lửa Olympus Mons trên Sao Hoả cao gấp khoảng 2,5 lần đỉnh Everest.
+- Lời giải: Sao Hoả là hành tinh thứ tư, xa Mặt Trời hơn Trái Đất: trung bình khoảng 1,5 AU, còn Trái Đất 1 AU.
+- Nguồn: NASA · Mars facts — https://science.nasa.gov/mars/facts/
+- Tự kiểm: Trên bản đồ Hệ Mặt Trời, so khoảng cách tới Mặt Trời (AU) của Trái Đất và Sao Hoả ở cùng một thời điểm.
+
+**Bộ 1 (dự phòng)** · `d3-venus`
+
+- A. Sao Kim nóng hơn Sao Thuỷ, dù ở xa Mặt Trời hơn.
+- B. Sao Kim tự quay một vòng lâu hơn thời gian nó đi một vòng quanh Mặt Trời.
+- C. Sao Kim có nhiều mặt trăng nhất Hệ Mặt Trời. **← tin sai**
+- Lời giải: Sao Kim không có mặt trăng nào (Sao Thuỷ cũng vậy). Các hành tinh khí khổng lồ như Sao Thổ, Sao Mộc mới có rất nhiều mặt trăng.
+- Nguồn: NASA · Venus facts — https://science.nasa.gov/venus/facts/
+
+**Bộ 2 (dự phòng)** · `d3-opposition`
+
+- A. Sao Hoả có màu đỏ vì bụi chứa sắt bị gỉ (ôxít sắt).
+- B. "Sao Hoả xung đối" nghĩa là Sao Hoả va vào Mặt Trời. **← tin sai**
+- C. Ánh sáng Mặt Trời tới Sao Hoả mất khoảng 12–13 phút.
+- Lời giải: Xung đối là lúc Trái Đất nằm giữa Mặt Trời và Sao Hoả, ba thiên thể gần thẳng một hàng; Sao Hoả sáng và dễ nhìn cả đêm. Lần tới: 19/02/2027 (có trong lịch Hẹn giờ thiên văn).
+- Nguồn: NASA · Mars facts — https://science.nasa.gov/mars/facts/
+- Tự kiểm: Trên bản đồ Hệ Mặt Trời, kéo thời gian tới 19/02/2027: Mặt Trời, Trái Đất, Sao Hoả gần thẳng hàng.
+
+### Ngày 4 · 07/01
+
+**Bộ 0 (dùng)** · `d4-jupiter-gas`
+
+- A. Sao Mộc là hành tinh lớn nhất Hệ Mặt Trời.
+- B. Vết Đỏ Lớn trên Sao Mộc là một cơn bão lớn hơn cả Trái Đất.
+- C. Sao Mộc có mặt đất bằng đá cứng để tàu vũ trụ đáp xuống. **← tin sai**
+- Lời giải: Sao Mộc là hành tinh khí khổng lồ, chủ yếu là hydro và heli; nó không có mặt đất cứng để đáp xuống.
+- Nguồn: NASA · Jupiter facts — https://science.nasa.gov/jupiter/facts/
+
+**Bộ 1 (dự phòng)** · `d4-rings`
+
+- A. Chỉ có Sao Thổ là có vành đai. **← tin sai**
+- B. Vành đai Sao Thổ chủ yếu là băng và đá.
+- C. Sao Thổ nhẹ đến mức khối lượng riêng trung bình của nó nhỏ hơn nước.
+- Lời giải: Sao Mộc, Sao Thiên Vương và Sao Hải Vương cũng có vành đai, chỉ mờ hơn nhiều nên khó thấy hơn.
+- Nguồn: NASA · Saturn facts — https://science.nasa.gov/saturn/facts/
+
+**Bộ 2 (dự phòng)** · `d4-jupiter-far`
+
+- A. Titan, mặt trăng lớn nhất của Sao Thổ, có bầu khí quyển dày.
+- B. Một năm của Sao Mộc dài khoảng 12 năm Trái Đất.
+- C. Sao Mộc ở gần Trái Đất hơn Sao Hoả. **← tin sai**
+- Lời giải: Sao Mộc cách Mặt Trời khoảng 5,2 AU, xa hơn Sao Hoả nhiều (khoảng 1,5 AU), nên lúc nào cũng xa Trái Đất hơn Sao Hoả.
+- Nguồn: NASA · Jupiter facts — https://science.nasa.gov/jupiter/facts/
+- Tự kiểm: Trên bản đồ Hệ Mặt Trời, đọc toạ độ AU của Sao Hoả và Sao Mộc rồi so với Trái Đất.
+
+### Ngày 5 · 08/01
+
+**Bộ 0 (dùng)** · `d5-neptune-found`
+
+- A. Trục quay của Sao Thiên Vương nghiêng gần như nằm ngang (khoảng 98°).
+- B. Sao Hải Vương được nhìn thấy bằng mắt thường từ thời cổ đại. **← tin sai**
+- C. Ánh sáng Mặt Trời tới Sao Hải Vương mất khoảng 4 giờ.
+- Lời giải: Sao Hải Vương quá mờ để thấy bằng mắt thường. Nó được tìm ra năm 1846 nhờ tính toán bằng toán học rồi mới nhìn thấy qua kính thiên văn.
+- Nguồn: NASA · Neptune facts — https://science.nasa.gov/neptune/facts/
+
+**Bộ 1 (dự phòng)** · `d5-eight`
+
+- A. Từ năm 2006, Diêm Vương Tinh được xếp vào nhóm hành tinh lùn.
+- B. Hệ Mặt Trời hiện có 9 hành tinh. **← tin sai**
+- C. Tàu New Horizons bay ngang Diêm Vương Tinh năm 2015.
+- Lời giải: Theo Hiệp hội Thiên văn Quốc tế (IAU), Hệ Mặt Trời có 8 hành tinh: Thuỷ, Kim, Trái Đất, Hoả, Mộc, Thổ, Thiên Vương, Hải Vương.
+- Nguồn: IAU · Pluto and the planets — https://www.iau.org/public/themes/pluto/
+- Tự kiểm: Bản đồ Hệ Mặt Trời trên Game9K vẽ đúng 8 hành tinh quanh Mặt Trời.
+
+**Bộ 2 (dự phòng)** · `d5-ice`
+
+- A. Sao Hải Vương có những cơn gió rất mạnh, tới khoảng 2 000 km/h.
+- B. Một năm của Sao Hải Vương dài khoảng 165 năm Trái Đất.
+- C. Sao Thiên Vương và Sao Hải Vương là hành tinh đá giống Trái Đất. **← tin sai**
+- Lời giải: Sao Thiên Vương và Sao Hải Vương là "hành tinh băng khổng lồ": phần lớn là nước, amoniac và mêtan ở dạng đặc, không có mặt đất đá như Trái Đất.
+- Nguồn: NASA · Uranus facts — https://science.nasa.gov/uranus/facts/
+
+### Ngày 6 · 09/01
+
+**Bộ 0 (dùng)** · `d6-light-year`
+
+- A. Ngôi sao gần Mặt Trời nhất là Proxima Centauri, cách khoảng 4,2 năm ánh sáng.
+- B. "Năm ánh sáng" là một đơn vị đo thời gian. **← tin sai**
+- C. Ánh sáng đi khoảng 300 000 km mỗi giây.
+- Lời giải: Năm ánh sáng là đơn vị đo KHOẢNG CÁCH: quãng đường ánh sáng đi trong một năm, khoảng 9 460 tỉ km.
+- Nguồn: NASA JPL · Astronomical constants (speed of light) — https://ssd.jpl.nasa.gov/astro_par.html
+
+**Bộ 1 (dự phòng)** · `d6-meteors`
+
+- A. Sao băng là những hạt bụi đá bốc cháy sáng khi lao vào khí quyển.
+- B. Mưa sao băng Quadrantids là lúc các ngôi sao thật rơi xuống Trái Đất. **← tin sai**
+- C. Đỉnh mưa sao băng Quadrantids vào khoảng 3–4/1 hằng năm.
+- Lời giải: Sao băng không phải ngôi sao. Quadrantids là bụi của tiểu hành tinh 2003 EH1 mà Trái Đất đi xuyên qua mỗi đầu tháng 1. Một ngôi sao thật lớn hơn Trái Đất rất nhiều.
+- Nguồn: NASA · Meteors & meteorites; IMO calendar — https://science.nasa.gov/solar-system/meteors-meteorites/
+
+**Bộ 2 (dự phòng)** · `d6-daytime-stars`
+
+- A. Mặt Trời là một ngôi sao cỡ trung bình.
+- B. Khi nhìn một ngôi sao xa, ta thấy ánh sáng nó phát ra từ rất lâu trước đây.
+- C. Ban ngày các ngôi sao biến mất khỏi bầu trời. **← tin sai**
+- Lời giải: Các ngôi sao vẫn ở đó cả ban ngày; ta không thấy vì bầu trời được Mặt Trời chiếu quá sáng. Lúc nhật thực toàn phần, trời tối lại và có thể thấy vài ngôi sao.
+- Nguồn: NASA · Sun facts — https://science.nasa.gov/sun/facts/
+
+### Ngày 7 · 10/01
+
+**Bộ 0 (dùng)** · `d7-golden-record`
+
+- A. Tàu Voyager 1 là vật do con người làm ra đang ở xa Trái Đất nhất.
+- B. Trạm Vũ trụ Quốc tế bay một vòng quanh Trái Đất trong khoảng 90 phút.
+- C. Tàu Voyager mang theo một chiếc đĩa vàng chứa phim hoạt hình. **← tin sai**
+- Lời giải: Đĩa vàng của Voyager chứa âm thanh Trái Đất, lời chào bằng 55 ngôn ngữ, âm nhạc và hơn 100 hình ảnh, không có phim. Đó là lời chào gửi tới bất kỳ ai tìm thấy nó.
+- Nguồn: NASA JPL · Voyager golden record — https://science.nasa.gov/mission/voyager/golden-record-contents/
+
+**Bộ 1 (dự phòng)** · `d7-webb`
+
+- A. Kính viễn vọng James Webb quan sát chủ yếu bằng ánh sáng hồng ngoại.
+- B. Kính James Webb bay quanh Trái Đất ở cùng độ cao với Trạm Vũ trụ Quốc tế. **← tin sai**
+- C. Các nhà khoa học đã xác nhận hơn 5 000 hành tinh quanh những ngôi sao khác.
+- Lời giải: Kính James Webb ở gần điểm L2, cách Trái Đất khoảng 1,5 triệu km, xa gấp khoảng 4 lần Mặt Trăng. Trạm Vũ trụ chỉ cao khoảng 400 km.
+- Nguồn: ESA/NASA · Webb — https://esawebb.org/about/
+
+**Bộ 2 (dự phòng)** · `d7-no-call-yet`
+
+- A. Kính thiên văn vô tuyến dùng để thu sóng vô tuyến từ vũ trụ.
+- B. Các nhà khoa học đã nhận được một tín hiệu được xác nhận là do sinh vật ngoài Trái Đất gửi. **← tin sai**
+- C. Sóng vô tuyến đi nhanh bằng ánh sáng.
+- Lời giải: Tới nay chưa có tín hiệu nào được xác nhận là của sinh vật ngoài Trái Đất. Các nhà khoa học vẫn đang lắng nghe, và câu hỏi "sao chưa ai gọi mình?" là dấu hỏi ở giữa Bốn tín hiệu.
+- Nguồn: NASA · Search for life — https://science.nasa.gov/astrobiology/
+
+
 
 ## 7. Dữ liệu (một migration)
 

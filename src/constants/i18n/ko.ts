@@ -5238,6 +5238,32 @@ const ko: Catalogue = {
         "네 신호 해독가",
     "badge.fourSignals.desc":
         "'네 신호' 캠페인의 네 단어를 모두 풀기 (2026/12/21 – 2027/1/17).",
+    "signals.quiz.prompt":
+        "어느 게 틀렸을까요?",
+    "signals.quiz.today":
+        "오늘",
+    "signals.quiz.catchup":
+        "{date} 몫 하기",
+    "signals.quiz.right":
+        "정답! 이게 틀린 소식이에요.",
+    "signals.quiz.notQuite":
+        "아쉽지만 괜찮아요. 틀린 소식에 표시했어요.",
+    "signals.quiz.counted":
+        "참여 하루로 쳤어요. 맞든 틀리든요.",
+    "signals.quiz.source":
+        "출처",
+    "signals.quiz.check":
+        "직접 확인",
+    "signals.quiz.openMap":
+        "태양계 지도 열기",
+    "signals.quiz.signIn":
+        "로그인하면 고를 수 있고 참여일로 쳐요.",
+    "signals.quiz.closed":
+        "검증 사슬이 끝났어요. 한 날의 풀이를 다시 볼 수 있어요.",
+    "signals.quiz.error":
+        "보내지 못했어요. 다시 해 주세요.",
+    "signals.quiz.langNote":
+        "문제는 베트남어와 영어로 돼 있어요.",
 };
 
 export default ko;

@@ -20,4 +20,4 @@ Thư mục này gom các quyết định **chủ dự án đã duyệt** thành 
 
 Kịch bản video quảng cáo và bối cảnh thương hiệu cho AI dựng phim: [`docs/video/`](../video/README.md).
 
-Cập nhật lần cuối: 17/12/2026.
+Cập nhật lần cuối: 17/12/2026 (thêm chiến dịch "Bốn tín hiệu" vào file 03).

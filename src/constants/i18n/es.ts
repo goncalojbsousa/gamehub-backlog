@@ -5238,6 +5238,32 @@ const es: Catalogue = {
         "Descifrador de Cuatro señales",
     "badge.fourSignals.desc":
         "Descifra las 4 palabras de la campaña Cuatro señales (21 dic 2026 – 17 ene 2027).",
+    "signals.quiz.prompt":
+        "¿Cuál es falsa?",
+    "signals.quiz.today":
+        "Hoy",
+    "signals.quiz.catchup":
+        "Recuperar: {date}",
+    "signals.quiz.right":
+        "¡Exacto! Esta es la falsa.",
+    "signals.quiz.notQuite":
+        "Esta vez no, no pasa nada: la falsa está marcada.",
+    "signals.quiz.counted":
+        "Cuenta como un día de participación, aciertes o no.",
+    "signals.quiz.source":
+        "Fuente",
+    "signals.quiz.check":
+        "Compruébalo tú",
+    "signals.quiz.openMap":
+        "Abrir el mapa del Sistema Solar",
+    "signals.quiz.signIn":
+        "Inicia sesión para elegir y que cuente el día.",
+    "signals.quiz.closed":
+        "La cadena se cerró; repasa las respuestas de los días que hiciste.",
+    "signals.quiz.error":
+        "No se pudo enviar, inténtalo otra vez.",
+    "signals.quiz.langNote":
+        "Las preguntas están en vietnamita e inglés.",
 };
 
 export default es;

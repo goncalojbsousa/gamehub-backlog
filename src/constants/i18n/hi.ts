@@ -5238,6 +5238,32 @@ const hi: Catalogue = {
         "चार संकेत डिकोडर",
     "badge.fourSignals.desc":
         "'चार संकेत' अभियान के चारों शब्द खोलें (21 दिसंबर 2026 – 17 जनवरी 2027)।",
+    "signals.quiz.prompt":
+        "कौन-सी ग़लत है?",
+    "signals.quiz.today":
+        "आज",
+    "signals.quiz.catchup":
+        "छूटा दिन: {date}",
+    "signals.quiz.right":
+        "बिल्कुल सही! यही ग़लत है।",
+    "signals.quiz.notQuite":
+        "इस बार नहीं, कोई बात नहीं: ग़लत वाली चिह्नित है।",
+    "signals.quiz.counted":
+        "एक दिन की भागीदारी गिनी गई, सही हो या ग़लत।",
+    "signals.quiz.source":
+        "स्रोत",
+    "signals.quiz.check":
+        "ख़ुद जाँचें",
+    "signals.quiz.openMap":
+        "सौरमंडल का नक़्शा खोलें",
+    "signals.quiz.signIn":
+        "चुनने और दिन गिनवाने के लिए साइन इन करें।",
+    "signals.quiz.closed":
+        "जाँच की कड़ी बंद हो गई; अपने किए दिनों के जवाब फिर पढ़ें।",
+    "signals.quiz.error":
+        "भेजा नहीं जा सका, फिर कोशिश करें।",
+    "signals.quiz.langNote":
+        "सवाल वियतनामी और अंग्रेज़ी में हैं।",
 };
 
 export default hi;
