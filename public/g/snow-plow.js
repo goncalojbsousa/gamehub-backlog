@@ -7437,7 +7437,11 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         btn.classList.toggle('active', idx === activeRacerIdx);
       });
       // player:select_pilot: phòng biết mình lái phi công nào (presence).
-      if (!fromServer && mpState && mpState.room) mpState.room.setMeta({ p: activeRacerIdx });
+      // Presence chỉ cập nhật khi người chơi dừng chọn (lướt ←/→ qua 4 phi công chỉ thành một lần).
+      if (!fromServer && mpState && mpState.room) {
+        window.clearTimeout(mpState.pilotTimer);
+        mpState.pilotTimer = window.setTimeout(() => { if (mpState.room) mpState.room.setMeta({ p: activeRacerIdx }); }, 700);
+      }
       if (mpState && mpState.room) coopApplyRoster();
 
     }
@@ -7539,7 +7543,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
     function damageEnemy(enemy, dmg, attacker, isCounter = false, fromNetwork = false) {
       if (!enemy || !enemy.alive) return;
-      if (!fromNetwork && attacker && attacker.isPlayer) coopSend('boss:damage', { b: enemy.id, d: +dmg.toFixed(1), c: isCounter ? 1 : 0 });
+      if (!fromNetwork && attacker && attacker.isPlayer) coopQueueEvent('h', [enemy.id, +dmg.toFixed(1), isCounter ? 1 : 0]);
       enemy.hp = Math.max(0, enemy.hp - dmg);
       enemy.hitFlashTimer = 0.28;
       if (attacker) {
@@ -7595,7 +7599,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       racer.dashAttackTimer = 0.42;
       racer.dashCooldown = 0.95;
-      if (!fromNetwork && racer.isPlayer) coopSend('player:action', { a: 'SMASH' });
+      if (!fromNetwork && racer.isPlayer) coopQueueEvent('x', 'SMASH');
 
 
       const mult = getSnowballDamageMultiplier(racer);
@@ -7648,7 +7652,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       racer.abilityActiveTimer = 3.8;
       racer.abilityCooldown = 6.5;
-      if (!fromNetwork && racer.isPlayer) coopSend('player:action', { a: 'SPECIAL' });
+      if (!fromNetwork && racer.isPlayer) coopQueueEvent('x', 'SPECIAL');
 
 
       const specialDmg = getMeasuredSpecialDamage(racer);
@@ -7982,8 +7986,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
             throttle = 0;
           }
         } else if (racer.isRemotePlayer) {
-          // (Bản gốc: bạn chơi qua mạng. Game9K chỉ một người chơi nên nhánh này không chạy.)
-          if (racer.targetNormal && racer.targetForward) {
+          // Bạn chơi cùng qua mạng: nội suy giữa hai tin (DOMAIN 11, coopFollowPose).
+          if (!coopFollowPose(racer) && racer.targetNormal && racer.targetForward) {
             racer.normal.lerp(racer.targetNormal, Math.min(1.0, dt * 14.0)).normalize();
             racer.forward.lerp(racer.targetForward, Math.min(1.0, dt * 14.0)).normalize();
             orthogonalizeForward(racer.normal, racer.forward);
@@ -7998,7 +8002,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           continue;
         } else if (typeof mpState !== 'undefined' && mpState.connected && !mpState.isHost && mpState.players.length > 1) {
           // Non-host in multiplayer room: smoothly follow host-authoritative AI racer state
-          if (racer.targetNormal && racer.targetForward) {
+          if (!coopFollowPose(racer) && racer.targetNormal && racer.targetForward) {
             racer.normal.lerp(racer.targetNormal, Math.min(1.0, dt * 10.0)).normalize();
             racer.forward.lerp(racer.targetForward, Math.min(1.0, dt * 10.0)).normalize();
             orthogonalizeForward(racer.normal, racer.forward);
@@ -9074,13 +9078,29 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       room: null,
       players: [], // [{ id, name, pilotIdx }], gồm cả mình
       pendingSnowSpots: [],
+      pendingActions: [],
+      pendingHits: [],
       carvedLog: [],
-      syncTimer: 0,
-      worldSyncTimer: 0,
-      snowFlushTimer: 0,
+      lastTick: 0,
+      lastKey: '',
+      lastWorld: 0,
+      lastWorldSent: { b: {}, ai: {} },
       askedInit: false,
+      busyUntil: 0,
+      pilotTimer: 0,
     };
+    // Nhịp mạng (mục 13.4 của tài liệu: hạn mức Supabase Realtime).
+    const COOP_TICK_MS = 250;
+    const COOP_IDLE_MS = 2000;
+    const COOP_WORLD_MS = 1000;
+    const COOP_TICK_SPOTS = 40;
+    const COOP_INIT_SPOTS = 900;
     const COOP_PLAY_PATH = '/play/g9k-xe-ui-tuyet';
+    // Chỉ cho test đo lưu lượng (tests/coop): ?net=local&draw=0 bỏ bước vẽ, mọi logic game vẫn chạy.
+    // Không có tác dụng với Supabase thật.
+    const COOP_BUSY_TEXT = 'Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé';
+    // Công tắc trong public/g/realtime-config.js (tải trước game): false = ẩn mọi nút "Chơi cùng bạn".
+    const COOP_ENABLED = !window.G9K_REALTIME || window.G9K_REALTIME.coopEnabled !== false;
     const COOP_NAME_KEY = 'g9k-snowplow-name';
     const coopEls = {
       panel: document.getElementById('coop-panel'),
@@ -9109,6 +9129,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       } catch (_e) { /* khác nguồn: chỉ đọc link của chính game */ }
       return { room: params.get('room') || '', net: params.get('net') === 'local' ? 'local' : 'supabase', name: params.get('name') || '' };
     })();
+    const COOP_NO_DRAW = coopNet.net === 'local' && /[?&]draw=0\b/.test(location.search);
     let coopScripts = null;
     let coopToastTimer = 0;
     let coopGroup = null;
@@ -9139,8 +9160,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
     function loadCoopScripts() {
       if (!coopScripts) {
+        // realtime-config.js đã có trong trang (công tắc coopEnabled); ở đây chỉ phần mạng và QR.
         coopScripts = Promise.all([
-          loadScript('realtime-config.js'),
           loadScript('snow-plow-net.js'),
           loadScript('vendor/qrcode-generator.min.js'),
         ]).catch((err) => {
@@ -9288,6 +9309,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       mpState.hostId = null;
       mpState.isHost = true;
       mpState.pendingSnowSpots.length = 0;
+      mpState.pendingActions.length = 0;
+      mpState.pendingHits.length = 0;
+      racersList.forEach((r) => { r.netT0 = 0; });
       coopApplyRoster();
     }
 
@@ -9344,6 +9368,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         mpState.hostId = a.hostId;
         mpState.isHost = a.isHost;
         mpState.players = a.members.map((m) => ({ id: m.id, name: m.n, pilotIdx: m.pilot }));
+        // Có người vào/ra: lần world:sync tới gửi đủ, không chỉ phần đổi.
+        mpState.lastWorldSent = { b: {}, ai: {} };
         if (a.myPilot !== activeRacerIdx && matchState !== 'PLAYING' && matchState !== 'COUNTDOWN') {
           selectPilot(a.myPilot, true);
         }
@@ -9377,6 +9403,12 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         coopForget();
         coopSetStatus('Không nối lại được. Bạn chơi một mình, lượt vẫn tính điểm.', true);
         coopToast('Mất kết nối: bạn chơi tiếp một mình');
+      } else if (type === 'busy') {
+        // Realtime từ chối vì hạn mức: chơi một mình, không nối lại; 2 phút sau mới cho mở phòng lại.
+        coopForget();
+        mpState.busyUntil = Date.now() + 120000;
+        coopSetStatus(COOP_BUSY_TEXT, true);
+        coopToast(COOP_BUSY_TEXT);
       } else if (type === 'left') {
         coopForget();
       }
@@ -9398,7 +9430,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     function coopSendInit(to) {
       const bosses = enemiesList.map((e) => ({ id: e.id, hp: e.hp, alive: e.alive }));
       const spots = mpState.carvedLog;
-      const parts = Math.max(1, Math.ceil(spots.length / 300));
+      const parts = Math.max(1, Math.ceil(spots.length / COOP_INIT_SPOTS));
       for (let i = 0; i < parts; i++) {
         mpState.room.send('room:init', {
           to,
@@ -9408,11 +9440,16 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           lp: loopCount,
           th: currentPlanetIdx,
           b: i === 0 ? bosses : [],
-          s: spots.slice(i * 300, (i + 1) * 300),
+          s: spots.slice(i * COOP_INIT_SPOTS, (i + 1) * COOP_INIT_SPOTS),
         });
       }
     }
 
+    /**
+     * Một tin "player:update" mỗi nhịp gộp mọi thứ của một người: vị trí, cấp máy,
+     * điểm, chỗ tuyết vừa ủi (bản gốc: snow:carve), cú ném/chiêu (player:action)
+     * và đòn trúng trùm (boss:damage). Giảm số tin cho hạn mức Realtime (mục 13.4).
+     */
     function coopHandle(event, p, from) {
       if (event === 'room:join') {
         if (mpState.isHost) coopSendInit(from);
@@ -9431,12 +9468,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           if (th !== null) switchPlanetTheme(Math.round(th));
           mpState.carvedLog.length = 0;
         }
-        if (Array.isArray(p.b)) applyBossSyncList(p.b.slice(0, 8));
-        if (Array.isArray(p.s)) p.s.slice(0, 300).forEach((s) => {
-          const v = coopVec(s && s.slice(0, 3));
-          const r = s && coopNum(s[3], 0.1, 12);
-          if (v && r) coopCarve(v[0], v[1], v[2], r);
-        });
+        if (Array.isArray(p.b)) applyBossSyncList(p.b.slice(0, 8), 0);
+        coopCarveList(p.s, COOP_INIT_SPOTS);
         return;
       }
       if (event === 'player:update') {
@@ -9444,8 +9477,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         const n = coopVec(p.n);
         const f = coopVec(p.f);
         if (!r || !n || !f) return;
-        r.targetNormal.set(n[0], n[1], n[2]).normalize();
-        r.targetForward.set(f[0], f[1], f[2]).normalize();
+        coopSetPose(r, n, f, COOP_TICK_MS);
         r.speed = coopNum(p.s, -50, 50) || 0;
         r.rigTier = coopNum(p.r, 1, 6) || 1;
         r.speedTier = coopNum(p.st, 1, 6) || 1;
@@ -9455,46 +9487,34 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         r.bossKills = Math.round(coopNum(p.k, 0, 999) || 0);
         r.dashAttackTimer = coopNum(p.d, 0, 5) || 0;
         r.abilityActiveTimer = coopNum(p.a, 0, 10) || 0;
-        return;
-      }
-      if (event === 'player:action') {
-        const r = coopRacerOf(from);
-        if (!r) return;
-        if (p.a === 'SMASH') triggerUniversalSmash(r, true);
-        else if (p.a === 'SPECIAL') triggerPilotSpecial(r, true);
-        return;
-      }
-      if (event === 'snow:carve') {
-        if (!Array.isArray(p.s)) return;
-        p.s.slice(0, 64).forEach((s) => {
-          const v = coopVec(s && s.slice(0, 3));
-          const r = s && coopNum(s[3], 0.1, 12);
-          if (v && r) coopCarve(v[0], v[1], v[2], r);
+        // snow:carve của bản gốc
+        coopCarveList(p.c, COOP_TICK_SPOTS);
+        // player:action của bản gốc
+        if (Array.isArray(p.x)) p.x.slice(0, 4).forEach((a) => {
+          if (a === 'SMASH') triggerUniversalSmash(r, true);
+          else if (a === 'SPECIAL') triggerPilotSpecial(r, true);
         });
-        return;
-      }
-      if (event === 'boss:damage') {
-        const enemy = enemiesList.find((e) => e.id === p.b);
-        const dmg = coopNum(p.d, 0, 5000);
-        if (enemy && enemy.alive && dmg) damageEnemy(enemy, dmg, coopRacerOf(from), Boolean(p.c), true);
+        // boss:damage của bản gốc: [id trùm, sát thương, phản đòn]
+        if (Array.isArray(p.h)) p.h.slice(0, 8).forEach((hit) => {
+          const enemy = Array.isArray(hit) ? enemiesList.find((e) => e.id === hit[0]) : null;
+          const dmg = Array.isArray(hit) ? coopNum(hit[1], 0, 5000) : null;
+          if (enemy && enemy.alive && dmg) damageEnemy(enemy, dmg, r, Boolean(hit[2]), true);
+        });
         return;
       }
       if (event === 'world:sync') {
         if (from !== mpState.hostId || mpState.isHost) return;
-        if (Array.isArray(p.b)) applyBossSyncList(p.b.slice(0, 8));
+        if (Array.isArray(p.b)) applyBossSyncList(p.b.slice(0, 8), COOP_WORLD_MS);
         if (Array.isArray(p.ai)) p.ai.slice(0, 4).forEach((ai) => {
           const r = racersList[ai && ai.i];
           const n = coopVec(ai && ai.n);
           const f = coopVec(ai && ai.f);
           if (!r || r.isPlayer || r.isRemotePlayer || !n || !f) return;
-          r.targetNormal = r.targetNormal || r.normal.clone();
-          r.targetForward = r.targetForward || r.forward.clone();
-          r.targetNormal.set(n[0], n[1], n[2]).normalize();
-          r.targetForward.set(f[0], f[1], f[2]).normalize();
-          r.speed = coopNum(ai.s, -50, 50) || 0;
-          r.rigTier = coopNum(ai.r, 1, 6) || 1;
-          r.snowballRadius = coopNum(ai.b, 0.5, 30) || 1.1;
-          r.score = Math.round(coopNum(ai.sc, 0, 1e7) || 0);
+          coopSetPose(r, n, f, COOP_WORLD_MS);
+          if (ai.s !== undefined) r.speed = coopNum(ai.s, -50, 50) || 0;
+          if (ai.r !== undefined) r.rigTier = coopNum(ai.r, 1, 6) || 1;
+          if (ai.b !== undefined) r.snowballRadius = coopNum(ai.b, 0.5, 30) || 1.1;
+          if (ai.sc !== undefined) r.score = Math.round(coopNum(ai.sc, 0, 1e7) || 0);
         });
         return;
       }
@@ -9511,7 +9531,39 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       }
     }
 
-    function applyBossSyncList(bosses) {
+    function coopCarveList(list, max) {
+      if (!Array.isArray(list)) return;
+      list.slice(0, max).forEach((s) => {
+        const v = coopVec(Array.isArray(s) ? s.slice(0, 3) : null);
+        const r = Array.isArray(s) ? coopNum(s[3], 0.1, 12) : null;
+        if (v && r) coopCarve(v[0], v[1], v[2], r);
+      });
+    }
+
+    /**
+     * Nội suy ở phía nhận: tin tới 4 lần/giây (bạn) hoặc 1 lần/giây (phi công máy
+     * của chủ phòng); xe đi mượt từ chỗ đang thấy tới chỗ mới trong đúng một nhịp.
+     */
+    function coopSetPose(r, n, f, ms) {
+      r.netFromN = (r.netFromN || r.normal.clone()).copy(r.normal);
+      r.netFromF = (r.netFromF || r.forward.clone()).copy(r.forward);
+      r.targetNormal.set(n[0], n[1], n[2]).normalize();
+      r.targetForward.set(f[0], f[1], f[2]).normalize();
+      r.netT0 = performance.now();
+      r.netDur = ms;
+    }
+
+    /** Gọi mỗi khung cho xe của bạn và phi công máy theo chủ phòng; false nếu chưa có tin nào. */
+    function coopFollowPose(r) {
+      if (!r.netT0) return false;
+      const t = Math.min(1, (performance.now() - r.netT0) / r.netDur);
+      r.normal.copy(r.netFromN).lerp(r.targetNormal, t).normalize();
+      r.forward.copy(r.netFromF).lerp(r.targetForward, t).normalize();
+      orthogonalizeForward(r.normal, r.forward);
+      return true;
+    }
+
+    function applyBossSyncList(bosses, ms) {
       for (let i = 0; i < bosses.length; i++) {
         const b = bosses[i] || {};
         const enemy = enemiesList.find((e) => e.id === b.id);
@@ -9528,14 +9580,26 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         if (enemy.alive && !mpState.isHost) {
           const n = coopVec(b.n);
           const f = coopVec(b.f);
-          if (n) enemy.normal.lerp(new THREE.Vector3(n[0], n[1], n[2]), 0.35).normalize();
-          if (f) {
-            enemy.forward.lerp(new THREE.Vector3(f[0], f[1], f[2]), 0.35).normalize();
-            orthogonalizeForward(enemy.normal, enemy.forward);
-          }
+          // Trùm vẫn tự đi trên máy mình; mỗi khung được kéo dần về chỗ chủ phòng thấy (coopPullBosses).
+          if (n) enemy.netN = (enemy.netN || new THREE.Vector3()).set(n[0], n[1], n[2]).normalize();
+          if (f) enemy.netF = (enemy.netF || new THREE.Vector3()).set(f[0], f[1], f[2]).normalize();
+          if (ms === 0 && enemy.netN) enemy.normal.copy(enemy.netN);
           if (typeof b.state === 'string' && b.state.length < 16) enemy.state = b.state;
         }
       }
+    }
+
+    function coopPullBosses(dt) {
+      if (mpState.isHost) return;
+      const k = Math.min(1, dt * 2.5);
+      enemiesList.forEach((e) => {
+        if (!e.alive || !e.netN) return;
+        e.normal.lerp(e.netN, k).normalize();
+        if (e.netF) {
+          e.forward.lerp(e.netF, k).normalize();
+          orthogonalizeForward(e.normal, e.forward);
+        }
+      });
     }
 
     /** Gọi từ carveSnowAtWorldPos: gom chỗ tuyết mình (hoặc phi công máy của chủ phòng) vừa dọn. */
@@ -9548,60 +9612,102 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       if (!coopShared()) return;
       const q = mpState.pendingSnowSpots;
       const last = q[q.length - 1];
-      if (last && (last[0] - x) ** 2 + (last[1] - y) ** 2 + (last[2] - z) ** 2 < 0.25) return;
-      if (q.length < 120) q.push([+x.toFixed(2), +y.toFixed(2), +z.toFixed(2), +r.toFixed(2)]);
+      if (last && (last[0] - x) ** 2 + (last[1] - y) ** 2 + (last[2] - z) ** 2 < 0.36) return;
+      if (q.length < COOP_TICK_SPOTS) q.push([+x.toFixed(2), +y.toFixed(2), +z.toFixed(2), +r.toFixed(2)]);
+    }
+
+    /** Ném, chiêu, đòn trúng trùm: đi cùng nhịp tới, không thành tin riêng. */
+    function coopQueueEvent(kind, value) {
+      if (!coopShared()) return;
+      const list = kind === 'x' ? mpState.pendingActions : mpState.pendingHits;
+      if (list.length < 8) list.push(value);
     }
 
     const r3 = (v) => [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)];
+    const near = (a, b, eps) => Array.isArray(a) && Array.isArray(b) && a.every((x, i) => Math.abs(x - b[i]) <= eps);
 
-    /** Mỗi khung hình: gửi vị trí của mình ~10 lần/giây, chỗ tuyết đã dọn ~5 lần/giây; chủ phòng gửi trùm + phi công máy ~5 lần/giây. */
+    /**
+     * Nhịp mạng theo đồng hồ thật (setInterval, không theo khung hình: máy yếu vẫn gửi đúng nhịp,
+     * máy mạnh 120 Hz không gửi nhiều hơn):
+     *   - mỗi người: 1 tin player:update mỗi 250 ms khi đang chơi (4/giây), mỗi 2 giây khi đứng ở màn chờ
+     *     và chỉ khi có gì đổi;
+     *   - chủ phòng: 1 tin world:sync mỗi giây, chỉ phần đổi (trùm, phi công máy);
+     *   - stage:change, room:init chỉ khi có chuyện.
+     * Phòng 4 người đang chơi: 4 × 4 + 1 = 17 tin gửi/giây.
+     */
     function updateMultiplayerNetwork(dt) {
+      // Mỗi khung: chỉ kéo trùm về chỗ chủ phòng thấy. Gửi tin chạy theo đồng hồ riêng (coopNetTick).
+      if (coopShared()) coopPullBosses(dt);
+    }
+
+    function coopNetTick() {
       if (!coopShared()) return;
+      const now = performance.now();
       const playing = matchState === 'PLAYING' || matchState === 'COUNTDOWN';
-      mpState.syncTimer += dt;
-      if (mpState.syncTimer >= (playing ? 0.1 : 0.5)) {
-        mpState.syncTimer = 0;
-        const p = racersList[activeRacerIdx];
-        if (p) {
-          coopSend('player:update', {
-            n: r3(p.normal),
-            f: r3(p.forward),
-            s: +p.speed.toFixed(2),
-            r: p.rigTier,
-            st: p.speedTier,
-            b: +p.snowballRadius.toFixed(2),
-            pb: +p.peakSnowballRadius.toFixed(2),
-            sc: p.score,
-            k: p.bossKills || 0,
-            d: +(p.dashAttackTimer || 0).toFixed(2),
-            a: +(p.abilityActiveTimer || 0).toFixed(2),
-          });
+      const p = racersList[activeRacerIdx];
+      if (p && now - mpState.lastTick >= (playing ? COOP_TICK_MS : COOP_IDLE_MS)) {
+        const msg = {
+          n: r3(p.normal),
+          f: r3(p.forward),
+          s: +p.speed.toFixed(1),
+          r: p.rigTier,
+          st: p.speedTier,
+          b: +p.snowballRadius.toFixed(2),
+          pb: +p.peakSnowballRadius.toFixed(2),
+          sc: p.score,
+          k: p.bossKills || 0,
+          d: +(p.dashAttackTimer || 0).toFixed(2),
+          a: +(p.abilityActiveTimer || 0).toFixed(2),
+        };
+        const extra = mpState.pendingSnowSpots.length || mpState.pendingActions.length || mpState.pendingHits.length;
+        const key = JSON.stringify([msg.n, msg.f, msg.s, msg.r, msg.st, msg.b, msg.sc]);
+        // Ở màn chờ mà không có gì mới thì im lặng.
+        if (playing || extra || key !== mpState.lastKey) {
+          mpState.lastTick = now;
+          mpState.lastKey = key;
+          if (mpState.pendingSnowSpots.length) msg.c = mpState.pendingSnowSpots.splice(0, COOP_TICK_SPOTS);
+          if (mpState.pendingActions.length) msg.x = mpState.pendingActions.splice(0);
+          if (mpState.pendingHits.length) msg.h = mpState.pendingHits.splice(0);
+          coopSend('player:update', msg);
+        } else {
+          mpState.lastTick = now;
         }
       }
-      mpState.snowFlushTimer += dt;
-      if (mpState.snowFlushTimer >= 0.2 && mpState.pendingSnowSpots.length > 0) {
-        mpState.snowFlushTimer = 0;
-        coopSend('snow:carve', { s: mpState.pendingSnowSpots.splice(0, 60) });
-      }
-      if (mpState.isHost) {
-        mpState.worldSyncTimer += dt;
-        if (mpState.worldSyncTimer >= 0.2) {
-          mpState.worldSyncTimer = 0;
-          const ai = [];
-          racersList.forEach((r, i) => {
-            if (!r.isPlayer && !r.isRemotePlayer) ai.push({ i, n: r3(r.normal), f: r3(r.forward), s: +r.speed.toFixed(2), r: r.rigTier, b: +r.snowballRadius.toFixed(2), sc: r.score });
-          });
-          coopSend('world:sync', {
-            b: enemiesList.map((e) => ({ id: e.id, hp: Math.round(e.hp), alive: e.alive, state: e.state, n: r3(e.normal), f: r3(e.forward) })),
-            ai,
-          });
-        }
+      if (mpState.isHost && now - mpState.lastWorld >= COOP_WORLD_MS) {
+        mpState.lastWorld = now;
+        const prev = mpState.lastWorldSent;
+        const bosses = [];
+        enemiesList.forEach((e) => {
+          const cur = { id: e.id, hp: Math.round(e.hp), alive: e.alive, state: e.state, n: r3(e.normal), f: r3(e.forward) };
+          const old = prev.b[e.id];
+          if (old && old.hp === cur.hp && old.alive === cur.alive && old.state === cur.state && near(old.n, cur.n, 0.004)) return;
+          prev.b[e.id] = cur;
+          bosses.push(e.alive ? cur : { id: e.id, hp: 0, alive: false });
+        });
+        const ai = [];
+        racersList.forEach((r, i) => {
+          if (r.isPlayer || r.isRemotePlayer) return;
+          const cur = { i, n: r3(r.normal), f: r3(r.forward), s: +r.speed.toFixed(1), r: r.rigTier, b: +r.snowballRadius.toFixed(2), sc: r.score };
+          const old = prev.ai[i];
+          if (old && near(old.n, cur.n, 0.004) && old.sc === cur.sc && old.b === cur.b) return;
+          prev.ai[i] = cur;
+          ai.push(cur);
+        });
+        if (bosses.length || ai.length) coopSend('world:sync', { b: bosses, ai });
       }
     }
 
     /** Mở bảng "Chơi cùng bạn"; vào phòng theo mã, hoặc mở phòng mới. */
     function coopOpen(code) {
       audio.init();
+      if (!COOP_ENABLED) {
+        coopToast('Chơi chung đang tạm nghỉ, bạn chơi một mình nhé');
+        return;
+      }
+      if (!mpState.room && Date.now() < mpState.busyUntil) {
+        coopToast(COOP_BUSY_TEXT);
+        return;
+      }
       coopShowPanel(true);
       if (mpState.room && (!code || code === mpState.roomCode)) {
         coopRenderShare();
@@ -9675,6 +9781,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     // Nút và ô nhập của bảng phòng
     (() => {
       const open = () => coopOpen(mpState.roomCode || '');
+      if (!COOP_ENABLED) {
+        ['coop-open-btn', 'summary-coop-btn'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = true; });
+      }
       const btn = document.getElementById('coop-open-btn');
       if (btn) btn.addEventListener('click', open);
       const again = document.getElementById('summary-coop-btn');
@@ -9729,6 +9838,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         });
       }
       window.addEventListener('pagehide', () => { if (mpState.room) mpState.room.leave(); });
+      window.setInterval(coopNetTick, 50);
       // Link mời (/play/g9k-xe-ui-tuyet?room=XXXXXXXX) hoặc nút "Chơi cùng bạn" của trang chủ (?room=new).
       if (coopNet.room) {
         const wanted = coopNet.room.toLowerCase() === 'new' ? '' : coopNet.room;
@@ -9746,6 +9856,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           matchState,
           activeRacerIdx,
           carved: mpState.carvedLog.length,
+          sent: mpState.room ? JSON.parse(JSON.stringify(mpState.room.sent)) : null,
+          enabled: COOP_ENABLED,
           racers: racersList.map((r) => ({ remote: r.isRemotePlayer, player: r.isPlayer, name: r.remoteName, n: r3(r.normal) })),
         }),
       };
@@ -10102,7 +10214,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       if (hitstopTimer > 0) {
         hitstopTimer = Math.max(0, hitstopTimer - rawDt);
-        renderer.render(scene, camera);
+        if (!COOP_NO_DRAW) renderer.render(scene, camera);
         scheduleNextFrame();
         return;
       }
@@ -10148,7 +10260,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       updateHudAndLeaderboard(dt);
       updateMultiplayerNetwork(dt);
 
-      renderer.render(scene, camera);
+      if (!COOP_NO_DRAW) renderer.render(scene, camera);
       scheduleNextFrame();
     }
 

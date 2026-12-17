@@ -47,7 +47,7 @@ export const KIND_ICON: Record<Unlock['kind'], string> = {
     theme: '🎨',
     ring: '💍',
     slot: '🪐',
-    soon: '🚧',
+    soon: '🚜',
 };
 
 /** A translation key built from data (all of them exist in every catalogue: see the i18n test). */

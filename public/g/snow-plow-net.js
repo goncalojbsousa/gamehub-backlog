@@ -54,6 +54,16 @@
         return Array.from(s.replace(/\s+/g, ' ').trim()).slice(0, 16).join('').trim();
     }
 
+    /** Realtime từ chối vì hạn mức của dự án (gói Free: 100 tin/giây, 200 kết nối…): không thử lại liên tục. */
+    var BUSY = /too_many|rate.?limit|ratelimit|limit.?reached|tenant_events|quota|ChannelRateLimitReached|ConnectionRateLimitReached|max_?(?:channels|connections|concurrent)/i;
+    function isBusy(detail) {
+        try {
+            return BUSY.test(typeof detail === 'string' ? detail : JSON.stringify(detail || ''));
+        } catch (e) {
+            return false;
+        }
+    }
+
     function newId() {
         var b = new Uint8Array(6);
         crypto.getRandomValues(b);
@@ -142,7 +152,9 @@
                     try { msg = JSON.parse(ev.data); } catch (e) { return; }
                     if (!msg || msg.topic !== topic) return;
                     var p = msg.payload || {};
-                    if (msg.event === 'phx_reply' && msg.ref === joinRef) {
+                    if (msg.event === 'phx_reply' && p.status && p.status !== 'ok' && isBusy(p.response)) {
+                        finish('busy');
+                    } else if (msg.event === 'phx_reply' && msg.ref === joinRef) {
                         if (p.status === 'ok') {
                             joined = true;
                             h.onOpen();
@@ -171,12 +183,12 @@
                     } else if (msg.event === 'broadcast') {
                         if (p && typeof p.event === 'string') h.onMessage(p.event, p.payload || {});
                     } else if (msg.event === 'phx_error' || msg.event === 'phx_close') {
-                        finish('channel');
-                    } else if (msg.event === 'system' && p.status === 'error') {
-                        finish('system');
+                        finish(isBusy(p) ? 'busy' : 'channel');
+                    } else if (msg.event === 'system' && (p.status === 'error' || isBusy(p.message))) {
+                        finish(isBusy(p) ? 'busy' : 'system');
                     }
                 };
-                ws.onclose = function () { finish('socket'); };
+                ws.onclose = function (ev) { finish(ev && isBusy(ev.reason) ? 'busy' : 'socket'); };
                 ws.onerror = function () { /* onclose theo sau */ };
             },
             send: function (event, payload) {
@@ -255,13 +267,16 @@
                 post({ k: 'ask', id: me });
                 window.setTimeout(function () { if (!done) h.onOpen(); }, 1200); // > một nhịp chào 1 s: đủ thời gian nghe mọi thẻ
                 // Test: giả mất mạng (window.__coopNetKill()) để kiểm tra "về chơi một mình".
-                window.__coopNetKill = function () {
+                // ... và Realtime từ chối vì hạn mức (window.__coopNetBusy()).
+                function cut(reason) {
                     if (done) return;
                     done = true;
                     window.clearInterval(timer);
                     try { bc.close(); } catch (e) { /* đã đóng */ }
-                    h.onClose('socket');
-                };
+                    h.onClose(reason);
+                }
+                window.__coopNetKill = function () { cut('socket'); };
+                window.__coopNetBusy = function () { cut('busy'); };
             },
             send: function (event, payload) {
                 post({ k: 'msg', id: me, e: event, p: payload });
@@ -294,7 +309,8 @@
     /**
      * opts: { code, name, pilot, net: 'supabase'|'local', onEvent(type, data) }
      * Sự kiện: 'live' | 'roster' {members, hostId, isHost, me} | 'message' (event, payload, fromId)
-     *          | 'full' | 'offline' (đang thử nối lại) | 'gone' (bỏ cuộc, chơi một mình) | 'left'
+     *          | 'full' | 'offline' (đang thử nối lại) | 'gone' (bỏ cuộc, chơi một mình)
+     *          | 'busy' (Realtime hết hạn mức: chơi một mình, không nối lại) | 'left'
      */
     function Room(opts) {
         var self = this;
@@ -351,7 +367,7 @@
             onOpen: function () {
                 retries = 0;
                 self.status = 'live';
-                transport.track(meta);
+                if (transport.track(meta)) self.sent.presence += 1;
                 emit('live');
             },
             onSync: function (list) {
@@ -381,7 +397,7 @@
                 // Giữ phi công đã được xếp, để người vào trước rời phòng thì không ai bị đổi xe giữa lượt.
                 if (mine && mine.pilot !== meta.p) {
                     meta.p = mine.pilot;
-                    transport.track(meta);
+                    if (transport.track(meta)) self.sent.presence += 1;
                 }
                 emit('roster', { members: members.slice(), hostId: self.hostId, isHost: self.isHost, me: meta.id, myPilot: mine ? mine.pilot : meta.p });
             },
@@ -389,8 +405,15 @@
                 if (left || !payload || typeof payload.i !== 'string' || payload.i === meta.id || !memberIds[payload.i]) return;
                 emit('message', event, payload, payload.i);
             },
-            onClose: function () {
+            onClose: function (reason) {
                 if (left) return;
+                if (reason === 'busy') {
+                    // Hết hạn mức: về chơi một mình, không nối lại (nối lại chỉ làm dự án đông thêm).
+                    left = true;
+                    self.status = 'busy';
+                    emit('busy');
+                    return;
+                }
                 self.status = 'offline';
                 emit('offline');
                 if (retries >= 3) {
@@ -417,16 +440,26 @@
         self.send = function (event, payload) {
             if (left || self.status !== 'live' || !transport) return false;
             payload.i = meta.id;
-            return transport.send(event, payload);
+            var ok = transport.send(event, payload);
+            if (ok) {
+                // Đếm tin đã gửi (test đo lưu lượng: tests/coop/snow-plow-coop.test.mjs).
+                self.sent.total += 1;
+                self.sent.byEvent[event] = (self.sent.byEvent[event] || 0) + 1;
+            }
+            return ok;
         };
+        self.sent = { total: 0, byEvent: {}, presence: 0 };
         self.isMember = function (id) {
             return Boolean(memberIds[id]);
         };
         /** player:select_pilot / đổi biệt danh: cập nhật presence. */
         self.setMeta = function (patch) {
-            if (patch.n !== undefined) meta.n = cleanName(patch.n) || meta.n;
-            if (patch.p !== undefined) meta.p = ((Math.round(patch.p) % 4) + 4) % 4;
-            if (transport && self.status === 'live') transport.track(meta);
+            var n = patch.n !== undefined ? cleanName(patch.n) || meta.n : meta.n;
+            var p = patch.p !== undefined ? ((Math.round(patch.p) % 4) + 4) % 4 : meta.p;
+            if (n === meta.n && p === meta.p) return; // presence chỉ khi thật sự đổi
+            meta.n = n;
+            meta.p = p;
+            if (transport && self.status === 'live' && transport.track(meta)) self.sent.presence += 1;
         };
         self.leave = function () {
             if (left) return;

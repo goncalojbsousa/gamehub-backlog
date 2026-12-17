@@ -3247,9 +3247,9 @@ const ko: Catalogue = {
     "workshop.slot":
         "자리 {n}",
     "workshop.soon.multiplayer":
-        "멀티플레이 제설차 (곧 공개)",
+        "그룹과 함께 제설차",
     "workshop.soon.note":
-        "멀티플레이 제설차는 전용 서버가 필요해 XP가 충분해도 아직 닫혀 있어요. 그동안 1인용 “제설차” 게임을 즐겨 보세요.",
+        "그룹 XP가 충분해지면 여기서 그룹 전체를 위한 제설차 방이 열립니다(동시에 최대 4명). 그전에는 누구나 혼자 또는 방 코드로 친구와 제설차를 플레이할 수 있어요.",
     "workshop.cat.seasons":
         "사계절",
     "workshop.cat.elements":

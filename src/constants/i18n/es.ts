@@ -3247,9 +3247,9 @@ const es: Catalogue = {
     "workshop.slot":
         "Hueco {n}",
     "workshop.soon.multiplayer":
-        "Quitanieves multijugador (pronto)",
+        "Quitanieves con tu grupo",
     "workshop.soon.note":
-        "El quitanieves multijugador necesita su propio servidor, así que sigue cerrado aunque haya XP. Mientras tanto, podéis jugar al “Quitanieves” de un jugador.",
+        "Cuando el grupo tenga suficiente XP, aquí se abre una sala de Quitanieves para todo el grupo (hasta 4 jugadores a la vez). Mientras tanto, cualquiera puede jugar a Quitanieves solo o con amigos usando un código de sala.",
     "workshop.cat.seasons":
         "Estaciones",
     "workshop.cat.elements":

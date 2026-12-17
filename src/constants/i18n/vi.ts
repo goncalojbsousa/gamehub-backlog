@@ -3249,9 +3249,9 @@ const vi = {
     "workshop.slot":
         "Ô {n}",
     "workshop.soon.multiplayer":
-        "Xe ủi tuyết nhiều người (sắp có)",
+        "Xe ủi tuyết chơi cùng nhóm",
     "workshop.soon.note":
-        "Xe ủi tuyết nhiều người cần máy chủ riêng nên chưa mở, kể cả khi nhóm đủ XP. Trong lúc chờ, cả nhóm có thể chơi game “Xe ủi tuyết” một người.",
+        "Khi nhóm đủ XP, mục này mở một phòng Xe ủi tuyết cho cả nhóm (tối đa 4 người cùng lúc). Trong lúc chờ, ai cũng chơi được Xe ủi tuyết, một mình hoặc với bạn qua mã phòng.",
     "workshop.cat.seasons":
         "Bốn mùa",
     "workshop.cat.elements":

@@ -21,6 +21,13 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { playPath } from '@/src/data/own-games';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
+// The game's own config: its `coopEnabled` switch also hides "Chơi cùng bạn" here (one place to turn co-op off).
+import realtimeConfig from '@/public/g/realtime-config.js';
+
+/** Whether a headline game shows its "play with friends" button: the game has rooms, and rooms are switched on. */
+export function coopOn(feature: SeasonFeature, config: { coopEnabled?: boolean } = realtimeConfig): boolean {
+    return feature.coop && config.coopEnabled !== false;
+}
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -111,7 +118,7 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
                         <PlayIcon />
                         {t('daily.play')}
                     </Link>
-                    {feature.coop ? (
+                    {coopOn(feature) ? (
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
@@ -159,7 +166,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                         <PlayIcon />
                         {t('daily.play')}
                     </Link>
-                    {feature.coop ? (
+                    {coopOn(feature) ? (
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
@@ -170,7 +177,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                         </Link>
                     ) : null}
                 </div>
-                {feature.coop ? <p className="mt-2 text-xs text-zinc-300">{t('snowplow.coopHint')}</p> : null}
+                {coopOn(feature) ? <p className="mt-2 text-xs text-zinc-300">{t('snowplow.coopHint')}</p> : null}
             </div>
         </section>
     );

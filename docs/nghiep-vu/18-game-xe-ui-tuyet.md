@@ -194,28 +194,39 @@ Ba file đầu **chỉ tải khi người chơi bấm "Chơi cùng bạn"** ho�
   - 4 người đầu giữ chỗ; người thứ 5 thấy "Phòng đã đủ 4 người", rời kênh ngay, chơi một mình;
   - **chủ phòng** = người đầu danh sách (vào sớm nhất còn ở lại); chủ rời thì người kế tiếp thành chủ, không cần bầu;
   - mỗi người lái phi công mình chọn nếu người vào trước chưa lấy, không thì chỗ trống đầu tiên; phi công đã xếp được ghi lại vào presence để không ai bị đổi xe giữa lượt.
-- **Tin (broadcast), giữ tên của `server.ts`:**
+- **Tin (broadcast), giữ tên của `server.ts`, gộp lại cho hạn mức Realtime (mục 13.4):**
 
 | Tin | Ai gửi | Nhịp | Nội dung |
 |---|---|---|---|
 | `room:join` | người mới (không phải chủ) | 1 lần | xin trạng thái hành tinh |
-| `room:init` | chủ phòng, gửi riêng (`to`) | khi có `room:join` | màn, vòng, cảnh, máu trùm, tối đa 1.800 chỗ tuyết đã dọn (300 chỗ một gói) |
-| `player:update` | mỗi người | 10 lần/giây khi đang chơi, 2 lần/giây khi ở màn chờ | hướng/pháp tuyến (3 chữ số), tốc độ, cấp máy, bóng tuyết, điểm |
-| `player:action` | mỗi người | khi ném / dùng chiêu | `SMASH` / `SPECIAL` |
-| `snow:carve` | mỗi người (chủ phòng gửi cả phần phi công máy) | ≤ 5 lần/giây, ≤ 60 chỗ | `[x, y, z, r]` đã làm tròn |
-| `boss:damage` | người đánh | mỗi đòn | trùm, sát thương, phản đòn |
-| `world:sync` | **chỉ chủ phòng** (máy khác bỏ qua nếu không phải chủ) | 5 lần/giây | trùm (máu, trạng thái, vị trí) + phi công máy |
+| `room:init` | chủ phòng, gửi riêng (`to`) | khi có `room:join` | màn, vòng, cảnh, máu trùm, tối đa 1.800 chỗ tuyết đã dọn (900 chỗ một gói) |
+| `player:update` | mỗi người | **4 lần/giây** khi đang chơi; ở màn chờ mỗi 2 giây và chỉ khi có gì đổi | vị trí/hướng (3 chữ số), tốc độ, cấp máy, bóng tuyết, điểm; **gộp luôn** `snow:carve` (trường `c`, ≤ 40 chỗ `[x, y, z, r]`), `player:action` (trường `x`: `SMASH`/`SPECIAL`) và `boss:damage` (trường `h`: `[trùm, sát thương, phản đòn]`) của nhịp đó |
+| `world:sync` | **chỉ chủ phòng** (máy khác bỏ qua nếu không phải chủ) | **1 lần/giây**, chỉ phần đổi (gửi đủ khi có người vào/ra) | trùm (máu, trạng thái, vị trí) + phi công máy |
 | `stage:change` | người qua màn / đổi cảnh | khi xảy ra | màn, vòng, cảnh, có làm lại tuyết không |
-| `player:select_pilot` | (cập nhật presence) | khi đổi phi công ở màn chờ | |
+| `player:select_pilot` | (cập nhật presence) | khi vào phòng, khi dừng chọn phi công 0,7 giây, khi đổi biệt danh | |
 
+  Phía nhận **nội suy**: xe của bạn đi từ chỗ đang thấy tới chỗ mới trong đúng một nhịp (250 ms; phi công máy theo chủ phòng: 1 giây), trùm được kéo dần về chỗ chủ phòng thấy. Nhịp gửi chạy theo đồng hồ (`setInterval`), không theo khung hình: máy yếu vẫn đủ nhịp, máy 120 Hz không gửi nhiều hơn.
   Tin nhận được đều kiểm tra: người gửi phải nằm trong 4 người của phòng, số phải hữu hạn và trong khoảng, mảng bị cắt độ dài.
 - **Điểm vẫn của từng người.** Mỗi máy chơi lượt 3 phút của mình, điểm là tuyết **chính mình** dọn (tuyết bạn dọn đến qua mạng không tính), báo `G9K.roundStart/score/roundEnd` như cũ: kỷ lục, Thách bạn, thử thách ngày đều chạy như chơi một mình. Bắt đầu lượt trong phòng có bạn thì vào đúng hành tinh cả phòng đang dọn (không làm lại từ màn 1).
 - **Mất mạng.** Kênh đóng → ngay lập tức xe của bạn thành phi công máy, mình chơi tiếp, đồng hồ và điểm không đổi; thử nối lại 3 lần (1, 2, 4 giây), được thì vào lại phòng với chỗ cũ (giữ `t`), không được thì báo "bạn chơi tiếp một mình".
+- **Hết hạn mức.** Realtime từ chối hoặc ngắt vì hạn mức (lý do có `too_many_*`, `rate limit`, `ChannelRateLimitReached`, `ConnectionRateLimitReached`, `tenant_events`… trong `phx_reply`, `phx_error`/`phx_close`, tin `system` hay lý do đóng WebSocket) → báo "Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé", chơi một mình, **không nối lại**; 2 phút sau mới cho mở phòng lại.
+- **Công tắc.** `coopEnabled` trong `public/g/realtime-config.js` (file này nạp cùng game, vài dòng, không gọi mạng; Next cũng import nó). `false` → ẩn "Chơi cùng bạn" trong game (màn bắt đầu, màn kết thúc) và ở ô "Game Noel nổi bật" (trang chủ, `/events`, trang sự kiện); link `?room=` mở game chơi một mình. Sửa rồi deploy lại.
 - **Biệt danh:** chữ cái mọi ngôn ngữ, số, khoảng trắng, `. _ -`; tối đa 16 ký tự; không có ô trò chuyện nào.
 
 ### 13.3 Kiểm tra
 
-- `tests/coop/snow-plow-coop.test.mjs` (`node --test tests/coop/*.test.mjs`): tự mở máy chủ tĩnh cho `public/`, transport giả `?net=local` (BroadcastChannel). Hai trang game 3D cùng phòng: thấy nhau (tên, phi công khác nhau, chủ phòng là người vào trước), xe của người kia đi đúng chỗ (lệch < 0,15 đơn vị trên mặt cầu bán kính 1), tuyết ủi xuất hiện bên kia; giả mất mạng → về chơi một mình, lượt vẫn chạy, rồi nối lại; thêm 2 người (chỉ mô-đun mạng) → 4/4 với 4 phi công khác nhau, người thứ 5 bị từ chối; chủ phòng đóng trang → người vào sớm nhất còn lại thành chủ.
+- `tests/coop/snow-plow-coop.test.mjs` (`node --test tests/coop/*.test.mjs`, 4 test): tự mở máy chủ tĩnh cho `public/`, transport giả `?net=local` (BroadcastChannel). Hai trang game 3D cùng phòng: thấy nhau (tên, phi công khác nhau, chủ phòng là người vào trước), xe của người kia đi đúng chỗ (lệch < 0,15 đơn vị trên mặt cầu bán kính 1), tuyết ủi xuất hiện bên kia; giả mất mạng → về chơi một mình, lượt vẫn chạy, rồi nối lại; thêm 2 người (chỉ mô-đun mạng) → 4/4 với 4 phi công khác nhau, người thứ 5 bị từ chối; chủ phòng đóng trang → người vào sớm nhất còn lại thành chủ; một máy bị từ chối vì hạn mức → rời phòng, không nối lại. Trong game: hết hạn mức → toast "Phòng chơi chung đang đông…", lượt vẫn chạy, bấm lại không mở phòng; `coopEnabled: false` → không có nút, `?room=` không vào phòng.
+- **Đo lưu lượng (17/12/2026)**: 4 trang game cùng phòng, cả 4 đang chơi, lái và ném bóng tuyết, đo 8 giây (bỏ bước vẽ bằng `draw=0`, chỉ có tác dụng với `net=local`; 4 cảnh WebGL phần mềm dùng chung một tiến trình GPU nên nếu vẽ thì máy chạy thử không đủ nhịp):
+
+| Máy | Tin gửi/giây | Chi tiết | Presence (cả buổi) |
+|---|---|---|---|
+| An (chủ phòng) | 4,67 | `player:update` 3,69 + `world:sync` 0,98 | 1 |
+| Bình | 3,69 | `player:update` | 2 |
+| Chi | 3,81 | `player:update` | 2 |
+| Dũng | 3,81 | `player:update` | 2 |
+| **Cả phòng** | **15,98** (mục tiêu ≤ 18) | × 4 (1 gửi + 3 người nhận) ≈ **64 tin tính phí/giây** (mục tiêu ≤ 70) | người vào sau: 1 lần vào phòng + 1 lần nhận phi công được xếp |
+
+  Lần đo thứ hai: 14,61 tin/giây (≈ 58 tin tính phí/giây); `world:sync` chỉ 0,25/giây vì trùm và phi công máy ít đổi trong lúc đo. (Trước khi gộp: ~65 tin gửi/giây, ~260 tin tính phí/giây.) Test báo lỗi nếu cả phòng vượt 18 tin/giây.
 - `tests/player/s6-snow-plow.test.ts`: phần mạng chỉ tải khi cần, chỉ nói với dự án Supabase trong `realtime-config.js`, khoá là `sb_publishable_`, giữ đủ tên tin của bản gốc, chỉ có hai ô nhập (biệt danh ≤ 16, mã phòng).
 
 ### 13.4 Chưa thử được với Supabase thật (máy chạy thử không ra được `*.supabase.co`)
@@ -228,11 +239,23 @@ PM kiểm sau khi deploy, hai máy (hoặc hai trình duyệt) mở `/play/g9k-x
 4. Mở thêm 3 thẻ: thẻ thứ 5 báo "Phòng đã đủ 4 người".
 5. Đóng thẻ của A: B thành chủ phòng (toast "Bạn là chủ phòng mới"), trùm vẫn chạy.
 6. Tắt mạng máy B vài giây: B chơi tiếp một mình; bật lại thì vào lại phòng.
-7. Hạn mức: một phòng 4 người đang chơi gửi khoảng 4 × (10 + 5) + 5 ≈ 65 tin/giây, mỗi tin tới 3 người nhận. Gói Free của Supabase Realtime giới hạn số tin mỗi giây toàn dự án (100 theo bảng giá hiện tại) và 200 kết nối đồng thời: Free chỉ đủ cho khoảng một phòng chơi cùng lúc; mùa Noel nên dùng Pro (500 tin/giây, 500 kết nối) hoặc hạ nhịp `player:update` xuống 6–8 lần/giây trong `updateMultiplayerNetwork`.
+7. Hết hạn mức: nếu Realtime trả lỗi hạn mức, máy đó phải hiện "Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé" và không nối lại liên tục (xem log Realtime của dự án để biết chuỗi lỗi thật; mẫu nhận diện ở `BUSY` trong `snow-plow-net.js`).
+
+**Hạn mức và chi phí** (theo docs/guides/realtime/limits; mỗi broadcast tính 1 tin gửi + 1 tin cho mỗi người nhận):
+
+| | Free (dự án đang dùng) | Pro |
+|---|---|---|
+| Tin/giây cả dự án | 100 | 2.500 |
+| Presence | 20 tin/giây | cao hơn |
+| Kết nối đồng thời | 200 | 500 |
+| Tin/tháng | 2 triệu | 5 triệu, vượt thì 2,5 USD mỗi triệu tin |
+| Phòng 4 người chơi cùng lúc (64 tin tính phí/giây một phòng) | **khoảng 1 phòng** (2 phòng = 128 > 100) | khoảng 39 phòng (giới hạn tin/giây), 125 phòng theo số kết nối |
+
+Một ván 10 phút, 4 người cùng chơi: 64 × 600 ≈ **38.400 tin tính phí** (cộng vài chục tin vào phòng, presence, `room:init`: làm tròn ~40.000). Gói Free (2 triệu/tháng) ≈ 50 ván như vậy mỗi tháng; gói Pro 5 triệu ≈ 125 ván, mỗi ván thêm ≈ 0,1 USD. Phòng 2 người: mỗi tin tới 1 người nên ≈ 2 × 4 × 2 + 2 ≈ 18 tin tính phí/giây, ~11.000 tin mỗi 10 phút. Khi gần hết hạn mức: đặt `coopEnabled: false` rồi deploy.
 
 Không có CSP trong `next.config.mjs`, nên không cần thêm `connect-src` cho `wss://*.supabase.co`; nếu sau này thêm CSP phải có dòng đó.
 
 ### 13.5 Chờ PM
 
-- Bỏ nhãn "sắp có" của mục xe ủi tuyết nhiều người trong `src/lib/planet/unlocks.ts`: S11 **chưa sửa**, chờ PM đồng ý.
+- PM đồng ý bỏ nhãn "sắp có" (17/12/2026): `src/lib/planet/unlocks.ts` giữ id `soon:multiplayer` (để không đổi id đã lưu) và mức `COOP_XP = 30.000`, nhưng nay **mở theo XP nhóm** như mọi mục; không tính vào tiến độ "mở khoá toàn hành tinh" (là một game, không phải công cụ). Khi mở, nút trong xưởng hành tinh (`src/features/pocket-world/ui/world-panel.tsx`) dẫn tới `COOP_PATH = /play/g9k-xe-ui-tuyet?room=new`; biểu tượng 🚜 thay 🚧 (`labels.ts`); chữ `workshop.soon.multiplayer`/`workshop.soon.note` đổi ở 12 ngôn ngữ (`tools/i18n/batches/s11-snow-plow-coop-unlock.json`). Hai file trong `pocket-world/ui` là ngoài ranh giới ban đầu của S11, sửa tối thiểu theo yêu cầu của PM.
 - `src/data/own-games.ts` không sửa (S10 đang thêm game). Nếu muốn mô tả có "chơi cùng tối đa 4 bạn", PM thêm vào `description` của `g9k-xe-ui-tuyet`.

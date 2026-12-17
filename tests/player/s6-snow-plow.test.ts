@@ -28,7 +28,8 @@ test('the snow plow files exist, with three.js r128 and its licence kept on the 
 test('the page loads only files from this site, in order: g9k.js, three.js, the game', () => {
     const html = read('public/g/snow-plow.html');
     const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'vendor/three-r128.min.js', 'snow-plow.js']);
+    // realtime-config.js: a few lines of settings (the co-op switch); it makes no request.
+    assert.deepEqual(scripts, ['g9k.js', 'realtime-config.js', 'vendor/three-r128.min.js', 'snow-plow.js']);
     assert.match(html, /<link rel="preload" href="vendor\/three-r128\.min\.js" as="script"/);
     assert.match(html, /<html lang="vi">/);
     for (const f of FILES) {
@@ -56,8 +57,8 @@ test('no server, AI or tracking code came along; the only storage is the nicknam
 test('S11 · playing together loads on demand and talks only to the Supabase project in realtime-config.js', () => {
     const js = read('public/g/snow-plow.js');
     // Not in the page's first load: loaded when the player opens a room.
-    assert.doesNotMatch(read('public/g/snow-plow.html'), /snow-plow-net|realtime-config|qrcode/);
-    for (const f of ['realtime-config.js', 'snow-plow-net.js', 'vendor/qrcode-generator.min.js']) {
+    assert.doesNotMatch(read('public/g/snow-plow.html'), /snow-plow-net|qrcode/);
+    for (const f of ['snow-plow-net.js', 'vendor/qrcode-generator.min.js']) {
         assert.match(js, new RegExp(`loadScript\\('${f.replace(/[.]/g, '\\.')}'\\)`), f);
         assert.ok(existsSync(`public/g/${f}`), f);
     }
@@ -67,13 +68,18 @@ test('S11 · playing together loads on demand and talks only to the Supabase pro
     assert.doesNotMatch(net, /(?:https?:|wss?:)\/\//i, 'the address comes from realtime-config.js');
     assert.doesNotMatch(net, /\bfetch\s*\(|XMLHttpRequest|localStorage/);
     const cfg = read('public/g/realtime-config.js');
+    assert.match(cfg, /coopEnabled: (true|false),/);
     assert.match(cfg, /url: 'https:\/\/[a-z0-9]+\.supabase\.co'/);
     assert.match(cfg, /key: 'sb_publishable_[A-Za-z0-9_-]+'/);
     assert.doesNotMatch(cfg, /service_role|sb_secret|eyJ/);
-    // The original's message types, as broadcast events.
-    for (const t of ['room:join', 'room:init', 'player:update', 'player:action', 'snow:carve', 'boss:damage', 'world:sync', 'stage:change']) {
+    // The original's message types, as broadcast events; snow:carve, player:action and
+    // boss:damage ride inside player:update (fields c, x, h) to stay within the Realtime quota.
+    for (const t of ['room:join', 'room:init', 'player:update', 'world:sync', 'stage:change']) {
         assert.ok(js.includes(`'${t}'`), t);
     }
+    assert.match(js, /const COOP_TICK_MS = 250;/);
+    assert.match(js, /const COOP_WORLD_MS = 1000;/);
+    assert.doesNotMatch(js, /coopSend\('(?:snow:carve|player:action|boss:damage)'/);
     // No free chat: the only text a player types is a nickname (≤ 16) and a room code.
     const html = read('public/g/snow-plow.html');
     assert.doesNotMatch(html, /<textarea/);

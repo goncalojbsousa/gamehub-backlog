@@ -11,6 +11,7 @@ import type { WorldState } from '../types/world';
 import { NAME_MAX } from '@/src/lib/planet/workshop';
 import type { Gate } from './gate';
 import { LockButton, LockTag } from './lock';
+import { COOP_PATH } from '@/src/lib/planet/unlocks';
 import { Section } from './section';
 
 export function WorldPanel({
@@ -106,11 +107,20 @@ export function WorldPanel({
                         <span aria-hidden="true">🎬</span>
                         <span className="min-w-0 flex-1">{state.tourActive ? t('workshop.tourStop', { s: Math.max(0, Math.ceil(30 - state.tourElapsed)) }) : t('workshop.action.tour')}</span>
                     </LockButton>
-                    <button type="button" onClick={() => gate.locked('soon:multiplayer')} className="flex min-h-11 items-center gap-2 rounded-xl border border-dashed border-stone-300 px-2.5 py-2 text-left text-sm text-stone-500 dark:border-stone-600">
-                        <span aria-hidden="true">🚜</span>
-                        <span className="min-w-0 flex-1">{t('workshop.soon.multiplayer')}</span>
-                        <LockTag xp={gate.need('soon:multiplayer')} t={t} compact />
-                    </button>
+                    {/* S11 · Xe ủi tuyết chơi cùng nhóm: mở theo XP nhóm, dẫn tới một phòng mới của game. */}
+                    {gate.open('soon:multiplayer') ? (
+                        <a href={COOP_PATH} className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-800">
+                            <span aria-hidden="true">🚜</span>
+                            <span className="min-w-0 flex-1">{t('workshop.soon.multiplayer')}</span>
+                            <span aria-hidden="true">›</span>
+                        </a>
+                    ) : (
+                        <button type="button" onClick={() => gate.locked('soon:multiplayer')} className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm text-stone-500 dark:border-stone-600">
+                            <span aria-hidden="true">🚜</span>
+                            <span className="min-w-0 flex-1">{t('workshop.soon.multiplayer')}</span>
+                            <LockTag xp={gate.need('soon:multiplayer')} t={t} compact />
+                        </button>
+                    )}
                 </div>
             </Section>
         </div>

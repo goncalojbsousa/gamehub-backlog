@@ -3247,9 +3247,9 @@ const zh: Catalogue = {
     "workshop.slot":
         "第 {n} 位",
     "workshop.soon.multiplayer":
-        "多人扫雪车（即将推出）",
+        "和小组一起玩铲雪车",
     "workshop.soon.note":
-        "多人扫雪车需要独立服务器，即使 XP 足够也暂未开放。可以先玩单人版“扫雪车”。",
+        "小组 XP 足够后，这里会为整个小组开一个铲雪车房间（最多 4 人同时玩）。在此之前，大家都可以单人玩铲雪车，或用房间码和朋友一起玩。",
     "workshop.cat.seasons":
         "四季",
     "workshop.cat.elements":

@@ -106,8 +106,14 @@ const THEME_XP: Record<string, number> = {
 };
 export const THEME_IDS = Object.keys(THEME_XP);
 
-/** The snow-plow room of the source needs its own WebSocket server: shown, never opened yet. */
+/**
+ * S11 · Xe ủi tuyết chơi cùng nhóm (id "soon:multiplayer", kept so stored ids and labels stay valid):
+ * opens at this group XP like any entry and leads to a new room of the game. Not counted in the
+ * planet's own progress (it is a game, not a workshop tool).
+ */
 export const SOON_XP = 30000;
+export const COOP_XP = SOON_XP;
+export const COOP_PATH = '/play/g9k-xe-ui-tuyet?room=new';
 
 const build = (): Unlock[] => {
     const out: Unlock[] = [];
@@ -141,10 +147,9 @@ export function unlockXp(id: string): number {
 
 /**
  * Whether a group with `groupXp` may use `id`. `free` holds ids open whatever the XP: the
- * group's own planet theme (and the theme its world was saved with). "soon:*" never opens.
+ * group's own planet theme (and the theme its world was saved with).
  */
 export function isUnlocked(id: string, groupXp: number, free?: ReadonlySet<string>): boolean {
-    if (id.startsWith('soon:')) return false;
     if (free?.has(id)) return true;
     return Math.max(0, groupXp) >= unlockXp(id);
 }

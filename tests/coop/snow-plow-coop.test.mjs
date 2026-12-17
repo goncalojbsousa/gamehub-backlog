@@ -79,12 +79,14 @@ async function until(page, check, what, ms = 20000) {
     assert.fail(`${what}: ${JSON.stringify(last)}`);
 }
 
-async function openGame(context, name) {
-    const page = await context.newPage({ viewport: { width: 800, height: 600 } });
+async function openGame(context, name, room = ROOM, small = false) {
+    const page = await context.newPage();
+    // Bốn cảnh 3D bằng WebGL phần mềm dùng chung một tiến trình GPU: khi đo lưu lượng thì bỏ bước vẽ (draw=0, chỉ với net=local); logic game vẫn chạy.
+    await page.setViewportSize(small ? { width: 320, height: 240 } : { width: 640, height: 480 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(`${base}/g/snow-plow.html?room=${ROOM}&net=local&name=${encodeURIComponent(name)}`);
-    await page.waitForFunction(() => window.__snowPlowCoop && window.__snowPlowCoop.state().connected, null, { timeout: 30000 });
+    await page.goto(`${base}/g/snow-plow.html?room=${room}&net=local${small ? '&draw=0' : ''}&name=${encodeURIComponent(name)}`, { timeout: 120000, waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.__snowPlowCoop && window.__snowPlowCoop.state().connected, null, { timeout: 120000 });
     return { page, errors };
 }
 
@@ -170,7 +172,8 @@ test('hai trang cùng phòng: thấy nhau, tuyết đồng bộ, đổi chủ ph
     await a.page.keyboard.down('w');
     await a.page.waitForTimeout(5000);
     await a.page.keyboard.up('w');
-    await b.page.waitForTimeout(1200);
+    // Máy chạy thử vẽ hai cảnh 3D bằng CPU: chờ máy Bình kịp vẽ vài khung (trên máy thật trễ ~0,25 giây).
+    await b.page.waitForTimeout(4000);
     sa = await state(a.page);
     sb = await state(b.page);
     const mine = sa.racers[sa.activeRacerIdx].n;
@@ -178,7 +181,9 @@ test('hai trang cùng phòng: thấy nhau, tuyết đồng bộ, đổi chủ ph
     const dist = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]);
     const moved = dist(startA, mine);
     assert.ok(moved > 0.02, `An phải lái được (${moved})`);
-    assert.ok(dist(startB, seen) > moved * 0.6, `xe của An phải di chuyển trên máy Bình (${dist(startB, seen)} / ${moved})`);
+    // Trên máy Bình, xe An đã rời chỗ xuất phát gần bằng quãng An thấy (Bình nội suy giữa các tin 4 lần/giây).
+    assert.ok(dist(startA, seen) > moved * 0.6, `xe của An phải di chuyển trên máy Bình (${dist(startA, seen)} / ${moved})`);
+    assert.ok(dist(startB, seen) > 0.005, 'máy Bình phải thấy xe An đổi chỗ');
     assert.ok(dist(mine, seen) < 0.15, `vị trí lệch ${dist(mine, seen)}`);
 
     // Tuyết An ủi xuất hiện trên hành tinh của Bình.
@@ -206,9 +211,16 @@ test('hai trang cùng phòng: thấy nhau, tuyết đồng bộ, đổi chủ ph
     const pilots = (await state(a.page)).players.map((p) => p.pilotIdx);
     assert.equal(new Set(pilots).size, 4);
 
+    // Realtime từ chối vì hạn mức trên máy của Dũng: Dũng rời phòng, không nối lại liên tục.
+    await d.evaluate(() => window.__coopNetBusy());
+    assert.equal(await d.evaluate(() => window.events.at(-1)), 'busy');
+    await until(a.page, (s) => s.players.length === 3, 'phòng còn 3 sau khi Dũng bị từ chối');
+    await d.waitForTimeout(4000);
+    assert.equal(await d.evaluate(() => window.events.filter((e) => e === 'live').length), 1, 'không thử nối lại');
+
     // Chủ phòng (An) rời: Bình, người vào sớm nhất còn lại, thành chủ phòng.
     await a.page.close();
-    sb = await until(b.page, (s) => s.isHost && s.players.length === 3, 'Bình thành chủ phòng');
+    sb = await until(b.page, (s) => s.isHost && s.players.length === 2, 'Bình thành chủ phòng');
     assert.equal(sb.hostId, sb.clientId);
     assert.equal(await c.evaluate(() => window.roster.hostId), sb.clientId);
     assert.ok(!sb.players.some((p) => p.name === 'An'));
@@ -218,5 +230,72 @@ test('hai trang cùng phòng: thấy nhau, tuyết đồng bộ, đổi chủ ph
     await c.close();
     assert.deepEqual(b.errors, []);
     assert.deepEqual(a.errors, []);
+    await context.close();
+});
+
+test('trong game: hết hạn mức thì báo nhẹ nhàng và chơi một mình; công tắc tắt thì không có nút', { timeout: 120000 }, async () => {
+    const context = await browser.newContext();
+    const a = await openGame(context, 'An', 'BUSYK7QM');
+    await a.page.click('#coop-start');
+    await until(a.page, (s) => s.matchState === 'PLAYING', 'An đang chơi');
+    await a.page.evaluate(() => window.__coopNetBusy());
+    const s = await state(a.page);
+    assert.equal(s.connected, false);
+    assert.equal(s.roomCode, '');
+    assert.equal(s.matchState, 'PLAYING');
+    assert.match(await a.page.textContent('#coop-toast'), /Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé/);
+    // Bấm lại ngay: không mở phòng (chờ 2 phút).
+    await a.page.evaluate(() => document.getElementById('coop-pill').click());
+    assert.equal((await state(a.page)).roomCode, '');
+    assert.deepEqual(a.errors, []);
+    await a.page.close();
+
+    // coopEnabled: false trong realtime-config.js
+    const off = await context.newPage();
+    await off.route('**/g/realtime-config.js', (route) =>
+        route.fulfill({ contentType: 'text/javascript', body: "window.G9K_REALTIME = { coopEnabled: false, url: 'x', key: 'y' };" }),
+    );
+    await off.goto(`${base}/g/snow-plow.html?room=OFFK7QMA&net=local`, { timeout: 120000, waitUntil: 'domcontentloaded' });
+    await off.waitForFunction(() => window.__snowPlowCoop, null, { timeout: 120000 });
+    await off.waitForTimeout(1500);
+    assert.equal(await off.isVisible('#coop-open-btn'), false);
+    assert.equal(await off.isVisible('#coop-panel'), false);
+    const st = await state(off);
+    assert.equal(st.enabled, false);
+    assert.equal(st.roomCode, '');
+    await context.close();
+});
+
+test('4 máy cùng chơi: đo số tin gửi mỗi giây (hạn mức Supabase Realtime)', { timeout: 300000 }, async () => {
+    const context = await browser.newContext();
+    const names = ['An', 'Bình', 'Chi', 'Dũng'];
+    const pages = [];
+    for (const n of names) pages.push(await openGame(context, n, 'RATEK7QM', true));
+    for (const p of pages) await until(p.page, (s) => s.players.length === 4, `${p === pages[0] ? 'An' : 'máy'} thấy 4 người`, 60000);
+    for (const p of pages) await p.page.click('#coop-start');
+    for (const p of pages) await until(p.page, (s) => s.matchState === 'PLAYING', 'đang chơi', 60000);
+    // Ai cũng lái, quẹo và ném bóng tuyết.
+    for (const p of pages) await p.page.keyboard.down('w');
+    await pages[0].page.waitForTimeout(3000);
+    const before = await Promise.all(pages.map((p) => state(p.page)));
+    const t0 = Date.now();
+    for (let i = 0; i < 10; i++) {
+        for (const p of pages) await p.page.keyboard.press(i % 2 ? 'a' : 'Space');
+        await pages[0].page.waitForTimeout(800);
+    }
+    const after = await Promise.all(pages.map((p) => state(p.page)));
+    const secs = (Date.now() - t0) / 1000;
+    for (const p of pages) await p.page.keyboard.up('w');
+    const rows = after.map((s, i) => {
+        const byEvent = {};
+        for (const [k, v] of Object.entries(s.sent.byEvent)) byEvent[k] = +((v - (before[i].sent.byEvent[k] || 0)) / secs).toFixed(2);
+        return { name: names[i], host: s.isHost, perSec: +((s.sent.total - before[i].sent.total) / secs).toFixed(2), byEvent, presence: s.sent.presence };
+    });
+    const total = rows.reduce((a, r) => a + r.perSec, 0);
+    // Mỗi broadcast tính 1 tin gửi + 1 tin cho mỗi người nhận (3).
+    console.log(`# RATE ${JSON.stringify({ seconds: +secs.toFixed(1), rows, sentPerSec: +total.toFixed(2), billedPerSec: +(total * 4).toFixed(1) })}`);
+    assert.ok(total <= 18, `phòng 4 người gửi ${total.toFixed(1)} tin/giây (tối đa 18)`);
+    for (const r of rows) assert.ok(r.presence <= 3, `${r.name}: presence ${r.presence} lần`);
+    for (const p of pages) assert.deepEqual(p.errors, []);
     await context.close();
 });

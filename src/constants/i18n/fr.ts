@@ -3247,9 +3247,9 @@ const fr: Catalogue = {
     "workshop.slot":
         "Emplacement {n}",
     "workshop.soon.multiplayer":
-        "Chasse-neige multijoueur (bientôt)",
+        "Chasse-neige en groupe",
     "workshop.soon.note":
-        "Le chasse-neige multijoueur a besoin de son propre serveur : il reste fermé même avec assez d'XP. En attendant, jouez au « Chasse-neige » en solo.",
+        "Quand le groupe a assez d'XP, ceci ouvre une salle Chasse-neige pour tout le groupe (jusqu'à 4 joueurs à la fois). En attendant, chacun peut jouer au Chasse-neige seul ou avec des amis grâce à un code de salle.",
     "workshop.cat.seasons":
         "Saisons",
     "workshop.cat.elements":

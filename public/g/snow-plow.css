@@ -2625,3 +2625,5 @@ body.hud-hidden .coop-pill { display: none; }
   font-family: var(--font-cozy); font-size: 13px; text-align: center; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .coop-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.coop-open-btn[hidden], .btn-coop[hidden] { display: none !important; }

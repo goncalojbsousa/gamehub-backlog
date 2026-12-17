@@ -3247,9 +3247,9 @@ const ja: Catalogue = {
     "workshop.slot":
         "枠 {n}",
     "workshop.soon.multiplayer":
-        "みんなで除雪車（近日公開）",
+        "グループで除雪車",
     "workshop.soon.note":
-        "みんなで除雪車は専用サーバーが必要なため、XP が足りても未公開です。それまでは1人用「除雪車」で遊べます。",
+        "グループの XP が足りると、ここからグループ全員の除雪車ルームが開きます（同時に最大 4 人）。それまでは、だれでも一人で、またはルームコードで友だちと除雪車を遊べます。",
     "workshop.cat.seasons":
         "四季",
     "workshop.cat.elements":

@@ -3247,9 +3247,9 @@ const pt: Catalogue = {
     "workshop.slot":
         "Vaga {n}",
     "workshop.soon.multiplayer":
-        "Limpa-neve multijogador (em breve)",
+        "Limpa-neve com o grupo",
     "workshop.soon.note":
-        "O limpa-neve multijogador precisa de servidor próprio e segue fechado mesmo com XP. Enquanto isso, joguem o “Limpa-neve” de um jogador.",
+        "Quando o grupo tiver XP suficiente, isto abre uma sala de Limpa-neve para todo o grupo (até 4 jogadores ao mesmo tempo). Até lá, qualquer pessoa pode jogar Limpa-neve sozinha ou com amigos usando um código de sala.",
     "workshop.cat.seasons":
         "Estações",
     "workshop.cat.elements":

@@ -3247,9 +3247,9 @@ const en: Catalogue = {
     "workshop.slot":
         "Slot {n}",
     "workshop.soon.multiplayer":
-        "Multiplayer snow plow (coming soon)",
+        "Snow Plow with your group",
     "workshop.soon.note":
-        "The multiplayer snow plow needs its own server, so it stays closed even with enough XP. Meanwhile your group can play the single-player “Snow Plow” game.",
+        "When the group has enough XP, this opens a Snow Plow room for the whole group (up to 4 players at once). Until then, anyone can play Snow Plow alone or with friends using a room code.",
     "workshop.cat.seasons":
         "Seasons",
     "workshop.cat.elements":

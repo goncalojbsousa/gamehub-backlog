@@ -3247,9 +3247,9 @@ const it: Catalogue = {
     "workshop.slot":
         "Posto {n}",
     "workshop.soon.multiplayer":
-        "Spazzaneve multigiocatore (presto)",
+        "Spazzaneve con il gruppo",
     "workshop.soon.note":
-        "Lo spazzaneve multigiocatore ha bisogno di un server suo, quindi resta chiuso anche con abbastanza XP. Intanto potete giocare allo “Spazzaneve” in singolo.",
+        "Quando il gruppo avrà abbastanza XP, qui si apre una stanza di Spazzaneve per tutto il gruppo (fino a 4 giocatori insieme). Nel frattempo chiunque può giocare a Spazzaneve da solo o con gli amici usando un codice stanza.",
     "workshop.cat.seasons":
         "Stagioni",
     "workshop.cat.elements":

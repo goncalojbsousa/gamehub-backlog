@@ -16,6 +16,8 @@ import {
     openSlots,
     unlockProgress,
     unlockXp,
+    COOP_PATH,
+    COOP_XP,
 } from '../../src/lib/planet/unlocks';
 import { MAX_ACTIONS, MAX_WORLD_BYTES, checkWorld, emptyWorld, readWorld, type SavedWorld } from '../../src/lib/planet/workshop';
 
@@ -56,9 +58,13 @@ test('a new group starts with everything locked; one rule opens it', () => {
     assert.equal(isUnlocked('nope:x', 1e9), false);
 });
 
-test('the snow-plow room is shown but never opens', () => {
-    assert.equal(isUnlocked('soon:multiplayer', 1e9), false);
+test('S11 · the snow-plow group room opens at its XP and is not part of the planet progress', () => {
+    assert.equal(isUnlocked('soon:multiplayer', COOP_XP - 1), false);
+    assert.equal(isUnlocked('soon:multiplayer', COOP_XP), true);
+    assert.equal(COOP_XP, 30000);
+    assert.equal(COOP_PATH, '/play/g9k-xe-ui-tuyet?room=new');
     assert.ok(nextUnlocks(FULL_XP, 5).every((u) => u.kind !== 'soon'));
+    assert.ok(FULL_XP < COOP_XP);
 });
 
 test('nextUnlocks lists the cheapest locked entries', () => {
