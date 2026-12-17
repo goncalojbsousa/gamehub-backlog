@@ -5264,6 +5264,30 @@ const en: Catalogue = {
         "Couldn't send, please try again.",
     "signals.quiz.langNote":
         "",
+    "signals.story.label":
+        "Story · fiction",
+    "signals.story.name":
+        "the Cold Ball",
+    "signals.story.ch1":
+        "On the solstice night Chíp's radar blinks: a giant snowball called the Cold Ball appears at the edge of the Solar System, beyond Neptune's orbit. First job: keep a fire going to warm your group's planet through the longest night.",
+    "signals.story.ch2":
+        "The Cold Ball drifts slowly inward and grows as it rolls. We have a snowball rule too: one more friend is one more pair of eyes, and your group's snowball grows.",
+    "signals.story.ch3":
+        "The Cold Ball hears every radio signal from the Earth, so rumours spread everywhere. One thing it can never hear: what you are thinking. Keep the real plan in your head.",
+    "signals.story.ch4":
+        "In the lab we work out a path that uses the pull of Jupiter and the Sun to steer the Cold Ball close to the Sun. Everyone who finishes the lab adds one piece of the plan.",
+    "signals.story.end":
+        "Jupiter pulls the Cold Ball off course, it passes close to the Sun, its ice turns to vapour, and it becomes a beautiful comet that flies away. Not a single shot: only gravity, maths and many people thinking together.",
+    "signals.story.note":
+        "The Cold Ball is a Game9K story, fiction (in space there is no ground to \"roll\" on and grow). Comets are real: a comet's nucleus is a \"dirty snowball\" of ice and dust (Fred Whipple, 1950); near the Sun its ice turns to vapour, making the head and the tail, which always points away from the Sun.",
+    "signals.story.map":
+        "Story picture, not real coordinates",
+    "signals.planPieces":
+        "{n} plan pieces from all of Game9K",
+    "signals.snowball":
+        "Your group's snowball: {n} people",
+    "signals.snowballNew":
+        "A new friend joined this week",
 };
 
 export default en;

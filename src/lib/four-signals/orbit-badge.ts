@@ -4,9 +4,12 @@
  * /journey/system/lab and the badge "Nhà quỹ đạo". The fourth word is decoded once a player has
  * that badge. This file is the one place that reads it.
  *
+ * Story (Khối Lạnh): everyone who finishes the lab adds "1 mảnh kế hoạch"; the campaign page shows
+ * the total for all of Game9K, a real number (`planPiecesTotal`), never an invented one.
+ *
  * TODO(three-body-week): replace the body of `hasOrbitBadge` with the week's own read, e.g.
  *     return (await orbitBadgeOf(playerId)) !== null;
- * keeping the signature. Until then it answers `null` ("not available yet"): the page shows the
+ * keeping the signature, and `planPiecesTotal` with the count of players who finished the lab. Until then it answers `null` ("not available yet"): the page shows the
  * chapter as "đang chuẩn bị", nothing is decoded, and tests/player/four-signals.test.ts skips the
  * chapter 4 check with this reason.
  */
@@ -29,4 +32,9 @@ export async function orbitBadgeHolders(playerIds: readonly string[]): Promise<S
     const out = new Set<string>();
     for (const id of playerIds) if (await hasOrbitBadge(id)) out.add(id);
     return out;
+}
+
+/** Plan pieces of all Game9K (players who finished the lab); null while the week is not plugged in. */
+export async function planPiecesTotal(): Promise<number | null> {
+    return ORBIT_BADGE_READY ? 0 : null;
 }

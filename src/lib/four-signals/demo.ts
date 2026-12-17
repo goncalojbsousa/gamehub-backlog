@@ -18,7 +18,7 @@ export function demoView(now: Date, decoded: number): FourSignalsView {
         family: false,
         members: 4,
         fire: { sparks: live(1) ? (letters[0] ? 40 : 23) : 0, target: fireTarget('GROUP', 4), mineToday: 2, perDay: SPARKS_PER_DAY },
-        expansion: { steps: live(2) ? (letters[1] ? 3 : 1) : 0, need: expansionNeed('GROUP', 4), parts: { membersExpanded: letters[1] ? 2 : 1, earthOpened: letters[1] ? 2 : 0, groupStages: 0, newMembers: 0 } },
+        expansion: { steps: live(2) ? (letters[1] ? 3 : 1) : 0, need: expansionNeed('GROUP', 4), parts: { membersExpanded: letters[1] ? 2 : 1, earthOpened: letters[1] ? 2 : 0, groupStages: 0, newMembers: 1 } },
         quiz: { days: live(3) ? (letters[2] ? 5 : 2) : 0, need: QUIZ_DAYS_NEED },
         orbit: ORBIT_BADGE_READY ? (letters[3] ? 1 : 0) : null,
         decoded: letters,
@@ -33,5 +33,5 @@ export function demoView(now: Date, decoded: number): FourSignalsView {
         expansion: { ...group.expansion, need: 1, steps: Math.min(1, group.expansion.steps) },
         decoded: [letters[0], false, false, false],
     };
-    return { now: now.toISOString(), signedIn: true, personal, groups: [group], letters, orbitReady: ORBIT_BADGE_READY };
+    return { now: now.toISOString(), signedIn: true, personal, groups: [group], letters, orbitReady: ORBIT_BADGE_READY, planPieces: null };
 }

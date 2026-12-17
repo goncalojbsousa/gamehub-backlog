@@ -34,7 +34,8 @@ const BUDGETS = {
     '/me/time/page': 240,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 240,
-    '/friends/[id]/planet/page': 185,
+    // 185 → 187 (17/12/2026): the Vietnamese catalogue every page carries grew with "Bốn tín hiệu"; the page was at 184.6.
+    '/friends/[id]/planet/page': 187,
     // S3 storyline: text chapters, no planet scene.
     '/friends/[id]/story/page': 230,
     '/friends/[id]/story/[chapter]/page': 230,

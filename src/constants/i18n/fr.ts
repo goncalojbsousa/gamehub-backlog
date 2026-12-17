@@ -5264,6 +5264,30 @@ const fr: Catalogue = {
         "Envoi impossible, réessayez.",
     "signals.quiz.langNote":
         "Les questions sont en vietnamien et en anglais.",
+    "signals.story.label":
+        "Histoire · fiction",
+    "signals.story.name":
+        "la Boule Froide",
+    "signals.story.ch1":
+        "La nuit du solstice, le radar de Chíp clignote : une boule de neige géante, la Boule Froide, apparaît au bord du Système solaire, au-delà de l'orbite de Neptune. Premier travail : garder le feu pour réchauffer la planète du groupe pendant la nuit la plus longue.",
+    "signals.story.ch2":
+        "La Boule Froide dérive lentement vers l'intérieur et grossit en roulant. Nous aussi, nous avons la règle de la boule de neige : un ami de plus, c'est une paire d'yeux de plus, et la boule du groupe grossit.",
+    "signals.story.ch3":
+        "La Boule Froide entend tous les signaux radio de la Terre, alors les rumeurs circulent partout. Une chose qu'elle n'entend jamais : ce que vous pensez. Le vrai plan, gardez-le dans votre tête.",
+    "signals.story.ch4":
+        "Dans le labo, on calcule une trajectoire qui utilise l'attraction de Jupiter et du Soleil pour mener la Boule Froide près du Soleil. Chaque personne qui termine le labo ajoute une pièce du plan.",
+    "signals.story.end":
+        "Jupiter dévie la Boule Froide, elle passe près du Soleil, sa glace devient vapeur et elle devient une magnifique comète qui s'en va. Pas un seul tir : seulement la gravité, les maths et beaucoup de gens qui réfléchissent ensemble.",
+    "signals.story.note":
+        "La Boule Froide est une histoire inventée par Game9K (dans l'espace, pas de sol pour « rouler » et grossir). Les comètes sont réelles : leur noyau est une « boule de neige sale » de glace et de poussière (Fred Whipple, 1950) ; près du Soleil la glace se vaporise en tête et en queue, qui pointe toujours à l'opposé du Soleil.",
+    "signals.story.map":
+        "Illustration de l'histoire, pas de vraies coordonnées",
+    "signals.planPieces":
+        "{n} pièces du plan de tout Game9K",
+    "signals.snowball":
+        "La boule du groupe : {n} personnes",
+    "signals.snowballNew":
+        "Un nouvel ami a rejoint cette semaine",
 };
 
 export default fr;

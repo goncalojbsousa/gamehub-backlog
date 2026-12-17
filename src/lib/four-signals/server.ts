@@ -36,7 +36,7 @@ import {
     type DayRounds,
     type ExpansionParts,
 } from './campaign';
-import { ORBIT_BADGE_READY, orbitBadgeHolders } from './orbit-badge';
+import { ORBIT_BADGE_READY, orbitBadgeHolders, planPiecesTotal } from './orbit-badge';
 
 export type Letters = [boolean, boolean, boolean, boolean];
 
@@ -62,6 +62,8 @@ export interface FourSignalsView {
     groups: ShipView[];
     letters: Letters;
     orbitReady: boolean;
+    /** Khối Lạnh: plan pieces of all Game9K (a real count), null until the lab week is plugged in. */
+    planPieces: number | null;
     /** True when the numbers could not be read (e.g. the migration is not applied yet). */
     unavailable?: boolean;
 }
@@ -252,7 +254,8 @@ export async function fourSignalsFor(playerId: string, opts: { now?: Date; group
 
     const own4 = holders ? holders.has(playerId) : false;
     const letters = lettersOf([personal.decoded, ...groupShips.map((s) => s.decoded)], own4);
-    return { now: new Date(now).toISOString(), signedIn: true, personal, groups: groupShips, letters, orbitReady: ORBIT_BADGE_READY };
+    const planPieces = open(4) ? await planPiecesTotal().catch(() => null) : null;
+    return { now: new Date(now).toISOString(), signedIn: true, personal, groups: groupShips, letters, orbitReady: ORBIT_BADGE_READY, planPieces };
 }
 
 /** The words a player has (badge, share cards). Reads stored decodes only. */
@@ -284,5 +287,5 @@ export async function signalDecorGroups(groupIds: readonly string[]): Promise<Se
 
 /** The view of a visitor who is not signed in (or before the migration): the calendar only. */
 export function emptyView(now: Date, signedIn: boolean, unavailable = false): FourSignalsView {
-    return { now: now.toISOString(), signedIn, personal: null, groups: [], letters: [...NONE], orbitReady: ORBIT_BADGE_READY, ...(unavailable ? { unavailable } : {}) };
+    return { now: now.toISOString(), signedIn, personal: null, groups: [], letters: [...NONE], orbitReady: ORBIT_BADGE_READY, planPieces: null, ...(unavailable ? { unavailable } : {}) };
 }

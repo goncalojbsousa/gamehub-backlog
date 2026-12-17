@@ -17,6 +17,19 @@ Trên trang, 4 chữ nằm ở 4 góc, nối nét đứt vào dấu "?" ở gi�
 
 Khẩu hiệu: **"Khoa học thật, không bịa"**. Bốn chữ giữ nguyên tiếng Việt ở mọi ngôn ngữ (chúng là "tín hiệu"); tên hoạt động được dịch.
 
+## 1a. Mạch truyện "Khối Lạnh" (hư cấu, chủ dự án duyệt 17/12/2026)
+
+Phim: `docs/video/07-phim-60s-bon-tin-hieu.md` (nhánh `claude/inspiring-clarke-b2ar3q`). Code: `src/lib/four-signals/story.ts`, `src/components/four-signals/story-map.tsx`, bộ chữ `signals.story.*`.
+
+- **Khối Lạnh** là một hòn tuyết trắng khổng lồ, tròn không đều, có vân băng xanh nhạt và vệt bụi xám; không mặt, không vũ khí, không giọng nói. Nó nghe được mọi tín hiệu radio từ Trái Đất nhưng không nghe được điều con người nghĩ ("Một thế giới trong tim hay trong đầu").
+- **Quy luật hòn tuyết lăn, hai chiều:** Khối Lạnh càng lăn càng to. Phần này hư cấu: trong không gian không có mặt đất để lăn, và trang ghi rõ điều đó. Phía người chơi, mỗi người rủ một người: ở chương 2, mỗi nhóm có "hòn tuyết của nhóm" lớn theo số thành viên. Nhiệm vụ vẫn chỉ tính một bạn mới đã vào nhóm, tối đa một lần mỗi nhóm.
+- **Khoa học thật bên dưới:** nhân sao chổi là "quả cầu tuyết bẩn" bằng băng và bụi (Fred Whipple, 1950). Gần Mặt Trời, băng thăng hoa thành đầu và đuôi sao chổi; đuôi luôn chĩa ra xa Mặt Trời.
+- **Theo chương:** (1) đêm Đông chí radar của Chíp bắt được Khối Lạnh ngoài quỹ đạo Sao Hải Vương, nhóm giữ lửa sưởi ấm hành tinh; (2) nó trôi chậm vào trong và to dần, nhóm cần thêm nhiều mắt nhìn; (3) nó nghe được radio Trái Đất nên tin đồn lan khắp nơi, nhóm kiểm chứng ("Kế hoạch thật thì giữ trong đầu"); (4) phòng thí nghiệm tính đường bay dùng lực hút Sao Mộc và Mặt Trời, mỗi người xong phòng thí nghiệm góp "1 mảnh kế hoạch".
+- **Kết 17/01 luôn đẹp:** Sao Mộc kéo Khối Lạnh lệch hướng, nó bay gần Mặt Trời, tan dần thành một sao chổi rồi bay đi. Không có kết thúc "thua", bất kể con số nào. Ngày 14/01 vẫn là câu hỏi Fermi; sau đó vẫn hé lộ đêm Mùng 1 Tết.
+- **Bộ đếm "mảnh kế hoạch"** là con số thật của cả Game9K (số người hoàn thành phòng thí nghiệm), đọc qua `planPiecesTotal()` trong `orbit-badge.ts` do phiên Ba Vật Thể gắn. Chưa gắn thì trang không hiện số (không bao giờ bịa). Không cần bảng mới.
+- **Ghi "hư cấu" ở mọi chỗ có Khối Lạnh.** Vị trí của nó vẽ trên một **dải minh hoạ riêng** ("Câu chuyện · hư cấu", "không phải toạ độ thật"), tách khỏi bản đồ Hệ Mặt Trời toạ độ JPL; không trộn vào dữ liệu thật.
+- **Giọng:** hồi hộp nhẹ, tò mò, hợp trẻ em. Không doạ, không đếm ngược kiểu sắp có chuyện xấu, không cháy nổ, không vật thể hay đoàn tàu giống trong phim/truyện. Test quét thêm các từ doạ nạt, tên nhân vật và tên sự kiện của truyện.
+
 ## 2. Luật cứng
 
 - **Không nhắc** tên phim, truyện, tác giả, nền tảng phát hành hay thuật ngữ riêng của truyện ở bất kỳ đâu (mã, chữ, ảnh, meta, i18n). Danh sách đầy đủ và bản quét nằm trong `tests/player/four-signals.test.ts` (test "never names"). Tên hoạt động chương 3 và 4 được chọn để không dịch sát thuật ngữ của truyện ở ngôn ngữ nào.

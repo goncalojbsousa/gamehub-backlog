@@ -5264,6 +5264,30 @@ const it: Catalogue = {
         "Invio non riuscito, riprova.",
     "signals.quiz.langNote":
         "Le domande sono in vietnamita e inglese.",
+    "signals.story.label":
+        "Storia · finzione",
+    "signals.story.name":
+        "la Palla Fredda",
+    "signals.story.ch1":
+        "Nella notte del solstizio il radar di Chíp lampeggia: una palla di neve gigante, la Palla Fredda, compare al bordo del Sistema solare, oltre l'orbita di Nettuno. Primo compito: tenere acceso il fuoco per scaldare il pianeta del gruppo nella notte più lunga.",
+    "signals.story.ch2":
+        "La Palla Fredda scivola piano verso l'interno e cresce rotolando. Anche noi abbiamo la regola della palla di neve: un amico in più è un paio d'occhi in più, e la palla del gruppo cresce.",
+    "signals.story.ch3":
+        "La Palla Fredda sente tutti i segnali radio della Terra, così le voci girano ovunque. Una cosa non può sentirla mai: ciò che pensi. Il piano vero tienilo in testa.",
+    "signals.story.ch4":
+        "Nel laboratorio calcoliamo una rotta che usa l'attrazione di Giove e del Sole per portare la Palla Fredda vicino al Sole. Chi finisce il laboratorio aggiunge un pezzo del piano.",
+    "signals.story.end":
+        "Giove devia la Palla Fredda, che passa vicino al Sole, il ghiaccio diventa vapore e lei diventa una splendida cometa che se ne va. Nemmeno un colpo: solo gravità, matematica e tante persone che pensano insieme.",
+    "signals.story.note":
+        "La Palla Fredda è una storia inventata da Game9K (nello spazio non c'è terreno su cui «rotolare» e crescere). Le comete sono vere: il nucleo è una «palla di neve sporca» di ghiaccio e polvere (Fred Whipple, 1950); vicino al Sole il ghiaccio diventa vapore e forma la chioma e la coda, che punta sempre lontano dal Sole.",
+    "signals.story.map":
+        "Illustrazione della storia, non coordinate reali",
+    "signals.planPieces":
+        "{n} pezzi del piano da tutto Game9K",
+    "signals.snowball":
+        "La palla del gruppo: {n} persone",
+    "signals.snowballNew":
+        "Un nuovo amico è entrato questa settimana",
 };
 
 export default it;

@@ -5266,6 +5266,30 @@ const vi = {
         "Chưa gửi được, thử lại nhé.",
     "signals.quiz.langNote":
         "",
+    "signals.story.label":
+        "Câu chuyện · hư cấu",
+    "signals.story.name":
+        "Khối Lạnh",
+    "signals.story.ch1":
+        "Đêm Đông chí, radar của Chíp nháy: một hòn tuyết khổng lồ tên Khối Lạnh xuất hiện ở rìa Hệ Mặt Trời, ngoài quỹ đạo Sao Hải Vương. Việc đầu tiên: giữ lửa sưởi ấm hành tinh của nhóm qua đêm dài nhất.",
+    "signals.story.ch2":
+        "Khối Lạnh trôi chậm vào trong và càng lăn càng to. Mình cũng có quy luật hòn tuyết lăn: rủ thêm một người là thêm một đôi mắt, hòn tuyết của nhóm lớn dần.",
+    "signals.story.ch3":
+        "Khối Lạnh nghe được mọi tín hiệu radio từ Trái Đất, nên tin đồn lan khắp nơi. Có một thứ nó không bao giờ nghe được: điều bạn đang nghĩ. Kế hoạch thật thì giữ trong đầu.",
+    "signals.story.ch4":
+        "Trong phòng thí nghiệm, mình tính đường bay dùng lực hút của Sao Mộc và Mặt Trời để lái Khối Lạnh tới gần Mặt Trời. Mỗi người xong phòng thí nghiệm góp một mảnh kế hoạch.",
+    "signals.story.end":
+        "Sao Mộc kéo Khối Lạnh lệch hướng, nó bay gần Mặt Trời, băng thăng hoa và nó thành một sao chổi tuyệt đẹp rồi bay đi. Không một phát súng: chỉ có trọng lực, toán học và rất nhiều người cùng nghĩ.",
+    "signals.story.note":
+        "Khối Lạnh là câu chuyện hư cấu của Game9K (trong không gian không có mặt đất để \"lăn\" to ra). Sao chổi là thật: nhân sao chổi là \"quả cầu tuyết bẩn\" bằng băng và bụi (Fred Whipple, 1950); gần Mặt Trời băng thăng hoa thành đầu và đuôi, đuôi luôn chĩa ra xa Mặt Trời.",
+    "signals.story.map":
+        "Hình minh hoạ câu chuyện, không phải toạ độ thật",
+    "signals.planPieces":
+        "{n} mảnh kế hoạch từ cả Game9K",
+    "signals.snowball":
+        "Hòn tuyết của nhóm: {n} người",
+    "signals.snowballNew":
+        "Có bạn mới vào nhóm tuần này",
 };
 
 export type TranslationKey = keyof typeof vi;

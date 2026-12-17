@@ -34,12 +34,15 @@ import { splitMs, vnText } from '@/src/components/astro/countdown';
 import { SignalDiagram } from './signal-diagram';
 import { useCampaignNow, useFourSignals } from './use-campaign';
 import { QuizPanel } from './quiz-panel';
+import { StoryMap } from './story-map';
+import { chapterStartMs as storyEnd } from '@/src/lib/four-signals/campaign';
 
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
 
 type T = ReturnType<typeof useLanguage>['t'];
 
 const TITLE: Record<Chapter['key'], TranslationKey> = { survival: 'signals.ch1.title', expansion: 'signals.ch2.title', doubt: 'signals.ch3.title', boom: 'signals.ch4.title' };
+const STORY: Record<Chapter['key'], TranslationKey> = { survival: 'signals.story.ch1', expansion: 'signals.story.ch2', doubt: 'signals.story.ch3', boom: 'signals.story.ch4' };
 const CHIP: Record<Chapter['key'], TranslationKey> = { survival: 'signals.ch1.chip', expansion: 'signals.ch2.chip', doubt: 'signals.ch3.chip', boom: 'signals.ch4.chip' };
 
 function dayRange(c: Chapter, locale: string): string {
@@ -71,6 +74,23 @@ function Bar({ value, max, label }: { value: number; max: number; label: string 
     );
 }
 
+/** Chương 2 · the group's own snowball: bigger with every member (the snowball rule). */
+function Snowball({ members, fresh, t }: { members: number; fresh: boolean; t: T }) {
+    const r = Math.min(26, 8 + Math.sqrt(Math.max(1, members)) * 5);
+    return (
+        <div className="mt-2 flex items-center gap-3">
+            <svg viewBox="0 0 60 60" className="h-12 w-12 flex-none" aria-hidden>
+                <circle cx={30} cy={30} r={r} fill="#f8fafc" stroke="#7dd3fc" strokeWidth={2} />
+                <path d={`M ${30 - r * 0.6} ${30 - r * 0.2} q ${r * 0.5} ${-r * 0.4} ${r * 1.1} ${r * 0.1}`} stroke="#7dd3fc" strokeWidth={1.5} fill="none" />
+            </svg>
+            <p className="text-xs text-color_text_sec">
+                {t('signals.snowball', { n: members })}
+                {fresh ? <span className="block font-semibold text-sky-700 dark:text-sky-300">❄️ {t('signals.snowballNew')}</span> : null}
+            </p>
+        </div>
+    );
+}
+
 function shipName(s: ShipView, t: T): string {
     if (s.kind === 'PLAYER') return t('signals.ship.me');
     return s.family ? `${t('signals.ship.family')} · ${s.name ?? ''}` : (s.name ?? '');
@@ -81,7 +101,13 @@ function ShipRow({ ship, chapter, t }: { ship: ShipView; chapter: Chapter; t: T 
     const done = ship.decoded[chapter.n - 1];
     let body: React.ReactNode = null;
     if (chapter.n === 1) body = <Bar value={ship.fire.sparks} max={ship.fire.target} label={t('signals.fire', { n: ship.fire.sparks, target: ship.fire.target })} />;
-    if (chapter.n === 2) body = <Bar value={ship.expansion.steps} max={ship.expansion.need} label={t('signals.steps', { n: ship.expansion.steps, need: ship.expansion.need })} />;
+    if (chapter.n === 2)
+        body = (
+            <>
+                <Bar value={ship.expansion.steps} max={ship.expansion.need} label={t('signals.steps', { n: ship.expansion.steps, need: ship.expansion.need })} />
+                {ship.kind === 'GROUP' ? <Snowball members={ship.members} fresh={ship.expansion.parts.newMembers > 0} t={t} /> : null}
+            </>
+        );
     if (chapter.n === 3) body = <Bar value={ship.quiz.days} max={ship.quiz.need} label={t('signals.days', { n: ship.quiz.days, need: ship.quiz.need })} />;
     if (chapter.n === 4) body = ship.orbit === null ? <p className="text-sm text-color_text_sec">{t('signals.ch4.preparing')}</p> : <p className="text-sm text-color_text">{t('signals.orbitHolders', { n: ship.orbit })}</p>;
     return (
@@ -144,6 +170,12 @@ function ChapterCard({ chapter, now, view, letters, t, locale, onShare }: { chap
             </p>
             {phase !== 'past' || !mine ? <p className="mt-2 text-sm text-color_text_sec">{goal}</p> : null}
             {phase !== 'locked' ? (
+                <p className="mt-3 rounded-xl bg-sky-500/10 px-3 py-2 text-sm text-color_text">
+                    <span className="mr-1 rounded bg-amber-300 px-1.5 py-0.5 text-[11px] font-bold uppercase text-stone-900">{t('signals.story.label')}</span>
+                    {t(STORY[chapter.key])}
+                </p>
+            ) : null}
+            {phase !== 'locked' ? (
                 <p className="mt-3 flex gap-2 rounded-xl bg-indigo-500/10 px-3 py-2 text-sm text-color_text">
                     <span aria-hidden className="text-lg leading-none">🤖</span>
                     <span>
@@ -161,6 +193,9 @@ function ChapterCard({ chapter, now, view, letters, t, locale, onShare }: { chap
             ) : null}
             {phase === 'live' && chapter.n === 1 && view?.personal ? (
                 <p className="mt-2 text-xs text-color_text_sec">{t('signals.fireToday', { n: view.personal.fire.mineToday, cap: SPARKS_PER_DAY })}</p>
+            ) : null}
+            {chapter.n === 4 && phase !== 'locked' && view?.planPieces !== null && view?.planPieces !== undefined ? (
+                <p className="mt-2 text-sm font-semibold text-color_text">🧩 {t('signals.planPieces', { n: view.planPieces.toLocaleString(locale) })}</p>
             ) : null}
             {chapter.n === 3 && phase !== 'locked' ? <QuizPanel now={now} signedIn={Boolean(view?.signedIn)} /> : null}
             <div className="mt-3 flex flex-wrap gap-2">
@@ -277,6 +312,20 @@ export function FourSignalsView({ moments, tet }: { moments: SkyMoment[]; tet: S
                         </div>
                     </section>
 
+                    {now !== null && now >= storyEnd(1) ? (
+                        <section aria-labelledby="sig-story" className="rounded-2xl border border-sky-400/40 bg-[#0b1026] p-3 sm:p-4">
+                            <h2 id="sig-story" className="text-xs font-semibold uppercase tracking-wide text-sky-200">
+                                ❄️ {t('signals.story.name')} · {t('signals.story.label')}
+                            </h2>
+                            <StoryMap now={now} label={t('signals.story.map')} name={t('signals.story.name')} fiction={t('signals.story.label')} />
+                            <p className="text-[11px] text-slate-400">{t('signals.story.map')}</p>
+                            <details className="mt-1 text-xs text-slate-300">
+                                <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-sky-200">{t('signals.sources')}</summary>
+                                <p>{t('signals.story.note')}</p>
+                            </details>
+                        </section>
+                    ) : null}
+
                     {failed ? (
                         <div className="rounded-2xl border border-border_detail p-4 text-sm text-color_text">
                             <p>{t('signals.unavailable')}</p>
@@ -323,6 +372,15 @@ export function FourSignalsView({ moments, tet }: { moments: SkyMoment[]; tet: S
                     ) : (
                         ordered.map((c) => <ChapterCard key={c.n} chapter={c} now={now} view={view} letters={letters} t={t} locale={locale} onShare={setSharing} />)
                     )}
+
+                    {now !== null && now >= storyEnd(5) ? (
+                        <section aria-labelledby="sig-end" className="rounded-2xl border border-sky-400/50 bg-sky-500/10 p-5">
+                            <h2 id="sig-end" className="text-lg font-bold text-color_text">
+                                ☄️ {t('signals.story.name')} <span className="ms-1 rounded bg-amber-300 px-1.5 py-0.5 align-middle text-[11px] font-bold uppercase text-stone-900">{t('signals.story.label')}</span>
+                            </h2>
+                            <p className="mt-1 text-sm text-color_text">{t('signals.story.end')}</p>
+                        </section>
+                    ) : null}
 
                     {now !== null && tet && tetTeaser(now, letters) ? (
                         <section aria-labelledby="sig-next" className="rounded-2xl bg-gradient-to-br from-red-800 via-red-900 to-amber-800 p-5 text-white">

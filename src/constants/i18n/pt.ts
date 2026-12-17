@@ -5264,6 +5264,30 @@ const pt: Catalogue = {
         "Não deu para enviar, tente de novo.",
     "signals.quiz.langNote":
         "As perguntas estão em vietnamita e inglês.",
+    "signals.story.label":
+        "História · ficção",
+    "signals.story.name":
+        "a Bola Fria",
+    "signals.story.ch1":
+        "Na noite do solstício, o radar de Chíp pisca: uma bola de neve gigante, a Bola Fria, aparece na borda do Sistema Solar, além da órbita de Netuno. Primeira tarefa: manter o fogo aceso para aquecer o planeta do grupo na noite mais longa.",
+    "signals.story.ch2":
+        "A Bola Fria vem devagar para dentro e cresce ao rolar. Nós também temos a regra da bola de neve: mais um amigo é mais um par de olhos, e a bola do grupo cresce.",
+    "signals.story.ch3":
+        "A Bola Fria ouve todos os sinais de rádio da Terra, então os boatos se espalham por toda parte. Uma coisa ela nunca ouve: o que você está pensando. O plano de verdade fica na cabeça.",
+    "signals.story.ch4":
+        "No laboratório calculamos uma rota que usa a atração de Júpiter e do Sol para levar a Bola Fria perto do Sol. Cada pessoa que termina o laboratório soma uma peça do plano.",
+    "signals.story.end":
+        "Júpiter desvia a Bola Fria, ela passa perto do Sol, o gelo vira vapor e ela se torna um cometa lindo que vai embora. Nenhum tiro: só gravidade, matemática e muita gente pensando junto.",
+    "signals.story.note":
+        "A Bola Fria é uma história de ficção do Game9K (no espaço não há chão para «rolar» e crescer). Cometas são reais: o núcleo é uma «bola de neve suja» de gelo e poeira (Fred Whipple, 1950); perto do Sol o gelo vira vapor e forma a cabeça e a cauda, que sempre aponta para longe do Sol.",
+    "signals.story.map":
+        "Ilustração da história, não são coordenadas reais",
+    "signals.planPieces":
+        "{n} peças do plano de todo o Game9K",
+    "signals.snowball":
+        "A bola do grupo: {n} pessoas",
+    "signals.snowballNew":
+        "Um amigo novo entrou esta semana",
 };
 
 export default pt;

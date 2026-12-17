@@ -5264,6 +5264,30 @@ const es: Catalogue = {
         "No se pudo enviar, inténtalo otra vez.",
     "signals.quiz.langNote":
         "Las preguntas están en vietnamita e inglés.",
+    "signals.story.label":
+        "Historia · ficción",
+    "signals.story.name":
+        "la Bola Fría",
+    "signals.story.ch1":
+        "La noche del solsticio, el radar de Chíp parpadea: una bola de nieve gigante, la Bola Fría, aparece en el borde del Sistema Solar, más allá de la órbita de Neptuno. Lo primero: mantener el fuego para calentar el planeta del grupo en la noche más larga.",
+    "signals.story.ch2":
+        "La Bola Fría avanza despacio hacia dentro y crece al rodar. Nosotros también tenemos la regla de la bola de nieve: un amigo más es un par de ojos más, y la bola del grupo crece.",
+    "signals.story.ch3":
+        "La Bola Fría oye todas las señales de radio de la Tierra, así que los rumores corren por todas partes. Hay algo que nunca puede oír: lo que piensas. El plan de verdad, guárdalo en la cabeza.",
+    "signals.story.ch4":
+        "En el laboratorio calculamos una ruta que usa la atracción de Júpiter y del Sol para llevar la Bola Fría cerca del Sol. Cada persona que termina el laboratorio aporta una pieza del plan.",
+    "signals.story.end":
+        "Júpiter desvía la Bola Fría, pasa cerca del Sol, su hielo se vuelve vapor y se convierte en un cometa precioso que se aleja. Ni un disparo: solo gravedad, matemáticas y mucha gente pensando junta.",
+    "signals.story.note":
+        "La Bola Fría es una historia de ficción de Game9K (en el espacio no hay suelo para «rodar» y crecer). Los cometas son reales: el núcleo es una «bola de nieve sucia» de hielo y polvo (Fred Whipple, 1950); cerca del Sol el hielo se vuelve vapor y forma la cabeza y la cola, que siempre apunta lejos del Sol.",
+    "signals.story.map":
+        "Ilustración de la historia, no son coordenadas reales",
+    "signals.planPieces":
+        "{n} piezas del plan de todo Game9K",
+    "signals.snowball":
+        "La bola del grupo: {n} personas",
+    "signals.snowballNew":
+        "Un amigo nuevo se unió esta semana",
 };
 
 export default es;

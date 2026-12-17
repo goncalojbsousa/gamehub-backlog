@@ -180,10 +180,10 @@ const FORBIDDEN = [
     'problema dos três corpos', 'problema dei tre corpi', 'задача трёх тел', 'задача трех тел', '三体', '三體', '삼체', 'netflix', 'khu rừng đen tối',
     'rừng đen tối', 'dark forest', 'forêt sombre', 'bosque oscuro', 'floresta sombria', 'foresta oscura', 'тёмный лес', 'темный лес', '黑暗森林', '暗黒森林',
     '어두운 숲', 'الغابة المظلمة', 'sophon', 'trí tử', '智子', 'giọt nước', 'droplet', '水滴', 'trisolar', 'wallfacer', 'diện bích', '面壁', 'lưu từ hân',
-    'liu cixin', '刘慈欣', '劉慈欣', 'diệp văn khiết', 'ye wenjie', 'uông miễu', 'wang miao', 'hồng ngạn', 'red coast', '猜疑链', '猜疑鏈', '科技爆炸', '技术爆炸',
+    'liu cixin', '刘慈欣', '劉慈欣', 'la tập', 'luo ji', '罗辑', 'ngày tận thế', 'khối lặng', 'teardrop', 'mirror droplet', 'diệp văn khiết', 'ye wenjie', 'uông miễu', 'wang miao', 'hồng ngạn', 'red coast', '猜疑链', '猜疑鏈', '科技爆炸', '技术爆炸',
 ];
 /** No prize, no draw, no stake (vi) and the same ideas in English; tone: nobody against anybody. */
-const NO_GAMBLING = [/giải thưởng/i, /rút thăm/i, /cược/i, /\bprize/i, /lotter/i, /raffle/i, /\bbet\b/i, /wager/i, /gambl/i, /tiêu diệt/i, /kẻ thù/i, /\benem/i, /destroy/i];
+const NO_GAMBLING = [/giải thưởng/i, /rút thăm/i, /cược/i, /\bprize/i, /lotter/i, /raffle/i, /\bbet\b/i, /wager/i, /gambl/i, /tiêu diệt/i, /kẻ thù/i, /\benem/i, /destroy/i, /diệt vong/i, /tận thế/i, /apocalyp/i, /\bdoom/i, /invasion/i, /hạm đội/i, /\bfleet/i, /explosion/i];
 
 function walk(dir: string): string[] {
     if (!existsSync(dir)) return [];
@@ -305,4 +305,32 @@ test('quiz: picks are refused before their day and after the chapter', async () 
     const r = await answerQuiz(p, '2027-01-04', 1, new Date(vn('2027-01-08T08:00:00')), false);
     assert.equal(typeof r.right, 'boolean');
     assert.ok(r.source.url.startsWith('https://'));
+});
+
+// ── Khối Lạnh (fiction) ─────────────────────────────────────────────────────
+
+test('Khối Lạnh drifts in over the four weeks and always ends as a comet', async () => {
+    const { storyState, storyEndsWell } = await import('../../src/lib/four-signals/story');
+    assert.equal(storyState(vn('2026-12-20T12:00:00')).stage, 'before');
+    const rim = storyState(vn('2026-12-22T04:00:00'));
+    assert.equal(rim.stage, 'rim');
+    const lab = storyState(vn('2027-01-15T12:00:00'));
+    assert.equal(lab.stage, 'lab');
+    assert.ok(lab.distance < rim.distance, 'it drifts inward');
+    assert.ok(lab.size >= rim.size, 'it grows as it rolls');
+    const end = storyState(vn('2027-01-18T00:00:00'));
+    assert.deepEqual([end.stage, end.tail], ['comet', true]);
+    for (const day of ['2027-01-18', '2027-02-01', '2030-01-01']) assert.equal(storyEndsWell(vn(`${day}T08:00:00`)), true);
+});
+
+test('every language marks Khối Lạnh as fiction and keeps the comet science', () => {
+    const fiction: Record<string, RegExp> = { vi: /hư cấu/, en: /fiction/i, fr: /fiction/i, es: /ficción/i, it: /finzione|inventata/i, pt: /ficção/i, ru: /вымысел|выдуманная/i };
+    for (const [code, re] of Object.entries(fiction)) {
+        const text = readFileSync(path.join(root, `src/constants/i18n/${code}.ts`), 'utf8');
+        const label = text.split('\n').findIndex((l) => l.includes('"signals.story.label":'));
+        assert.ok(label > 0, `${code}: story label`);
+        assert.match(text.split('\n')[label + 1], re, `${code}: label says fiction`);
+    }
+    const vi = readFileSync(path.join(root, 'src/constants/i18n/vi.ts'), 'utf8');
+    assert.ok(vi.includes('Whipple, 1950'), 'the real science is named');
 });
