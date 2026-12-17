@@ -7,7 +7,7 @@ export const metadata = { title: 'Nhóm gia đình — Game9K', robots: { index:
 
 export default function FamilyPage() {
     return (
-        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-terra-page pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <Suspense>
                 <FriendsView kind="FAMILY" />

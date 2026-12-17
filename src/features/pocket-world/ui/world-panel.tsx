@@ -63,9 +63,9 @@ export function WorldPanel({
                             value={draft}
                             onChange={(e) => setDraft(e.target.value)}
                             aria-label={t('workshop.menu.rename')}
-                            className="h-11 min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-2 text-base dark:border-stone-600 dark:bg-stone-900"
+                            className="h-11 min-w-0 flex-1 rounded-lg border border-terra-line-strong bg-terra-raised px-2 text-base"
                         />
-                        <button type="submit" className="h-11 rounded-lg bg-stone-900 px-4 text-sm font-semibold text-white dark:bg-white dark:text-stone-900">
+                        <button type="submit" className="h-11 rounded-lg bg-terra-ink px-4 text-sm font-semibold text-terra-raised">
                             {t('workshop.save')}
                         </button>
                     </form>
@@ -94,8 +94,8 @@ export function WorldPanel({
                 <Section title={t('workshop.stats')} gate={gate}>
                     <dl className="grid grid-cols-3 gap-2 text-center">
                         {stats.map(([label, value]) => (
-                            <div key={label} className="rounded-xl bg-stone-100 p-2 dark:bg-stone-800">
-                                <dt className="text-[11px] text-stone-500 dark:text-stone-400">{label}</dt>
+                            <div key={label} className="rounded-xl bg-terra-sunk p-2">
+                                <dt className="text-[11px] text-terra-mute">{label}</dt>
                                 <dd className="text-base font-semibold tabular-nums">{value}</dd>
                             </div>
                         ))}
@@ -134,7 +134,7 @@ export function WorldPanel({
                     {gate.open('soon:multiplayer') ? (
                         <a
                             href={COOP_PATH}
-                            className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-200 dark:hover:bg-stone-800"
+                            className="flex min-h-11 items-center gap-2 rounded-xl border border-terra-line-strong px-2.5 py-2 text-left text-sm font-medium text-terra-ink hover:bg-terra-sunk"
                         >
                             <span aria-hidden="true">🚜</span>
                             <span className="min-w-0 flex-1">{t('workshop.soon.multiplayer')}</span>
@@ -144,7 +144,7 @@ export function WorldPanel({
                         <button
                             type="button"
                             onClick={() => gate.locked('soon:multiplayer')}
-                            className="flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 px-2.5 py-2 text-left text-sm text-stone-500 dark:border-stone-600"
+                            className="flex min-h-11 items-center gap-2 rounded-xl border border-terra-line-strong px-2.5 py-2 text-left text-sm text-terra-mute"
                         >
                             <span aria-hidden="true">🚜</span>
                             <span className="min-w-0 flex-1">{t('workshop.soon.multiplayer')}</span>

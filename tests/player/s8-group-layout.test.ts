@@ -29,7 +29,10 @@ test('group page: on a phone the planet and "play" come first, the rest in order
     assert.ok(at('id="fr-goal"') < at('href="/daily"') && at('href="/daily"') < at('id="fr-streak"'));
     assert.match(src, /order-1 mt-4 grid/);
     assert.match(src, /aria-labelledby="fr-board" className=\{`\$\{card\} order-2/);
-    assert.match(src, /id="fr-invite" className=\{`\$\{card\} order-3/);
+    // Family groups: the family part (order-3) sits in the side column, before the invite (order-4).
+    assert.match(src, /<div className="order-3 min-w-0">\s*<FamilyPanel/);
+    assert.ok(src.indexOf('<FamilyPanel') > src.indexOf('<aside'), 'family part in the side column');
+    assert.match(src, /id="fr-invite" className=\{`\$\{card\} order-4/);
     // Rarely used parts are folded.
     assert.match(src, /<details aria-labelledby="fr-me"/);
     assert.match(code('src/components/group/planet-settings.tsx'), /<details aria-labelledby="pl-set"/);

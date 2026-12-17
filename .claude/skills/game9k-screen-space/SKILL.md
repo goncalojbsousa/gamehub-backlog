@@ -59,12 +59,12 @@ Poki và CrazyGames không để chỗ trống: trên laptop lưới chạy gầ
 <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-x-5">
     <div className="contents lg:block">           {/* cột chính */}
         <div className="order-1 mt-4 …">sân khấu + mục tiêu + nút chơi</div>
-        <div className="order-3 min-w-0">phần gia đình</div>
-        <section className="order-3 mt-4 …">mời bạn + QR</section>
+        <section className="order-4 mt-4 …">mời bạn + QR</section>
         <div className="order-6 min-w-0">cài đặt hành tinh</div>
     </div>
     <aside className="contents lg:block lg:min-w-0"> {/* cột phụ */}
         <section className="order-2 mt-4 …">ai góp XP</section>
+        <div className="order-3 min-w-0">phần gia đình (nhóm gia đình; ở cột phụ để hai cột dài bằng nhau, 12/2026)</div>
         <div className="order-4 min-w-0">nhật ký</div>
         <details className="order-7 mt-4 …">cài đặt của tôi</details>
     </aside>

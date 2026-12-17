@@ -57,7 +57,7 @@ export function GroupStrip({ group: g }: { group: StripGroup }) {
             className="mb-6 flex h-[72px] items-center gap-3 overflow-hidden rounded-xl border border-border_detail bg-color_sec px-3 shadow transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:mb-8 sm:h-20 sm:gap-5 sm:px-4"
         >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={planetImage(g.theme, 600)} alt="" width={56} height={56} loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-full sm:h-14 sm:w-14" />
+            <img src={planetImage(g.theme, 600)} alt="" width={56} height={56} loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-full bg-terra-night object-cover sm:h-14 sm:w-14" />
 
             <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:w-64 sm:flex-none">
                 <span className="flex min-w-0 items-center gap-2">

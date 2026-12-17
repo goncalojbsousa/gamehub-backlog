@@ -19,7 +19,12 @@ animals).
 - Removed from `three/RoomEnvironment.ts` (marked "Game9K"): the succulent (4), the linen cloth (3),
   the walnut stand with its brass collar (5), the sill board with its bullnose and apron (2) and,
   because they floated alone once the sill was gone, the sill's back rail and the two window jambs.
-  The glass no longer darkens its bottom where the collar was.
+  The glass no longer darkens its bottom where the collar was. With the stand gone, the default
+  orb camera (`DEFAULT_ORB_LOOK` in PocketWorldScene.ts) looks at the orb's centre instead of 0.22
+  below it, so the glass sits in the middle of the frame (12/2026).
+- Look (12/2026): every panel, menu dock and sheet uses the source's terrarium palette (warm paper
+  panels, walnut ink, moss green, plum night) as Tailwind tokens `terra-*` in `src/app/globals.css`;
+  group pages wrap their content in `.terra-scope`, which maps the site's own tokens to it.
 - `ui/`: the source's React UI (src/App.tsx, ThemeBrowserModal, WorldNavigationDock,
   SpaceCoordinatePanel) ported to Game9K: Tailwind, i18n keys `workshop.*`, emoji instead of
   lucide icons, and a padlock with the group XP on every menu, tool, theme, view, time, ring and
@@ -52,6 +57,7 @@ animals).
 - `src/lib/planet/themes.ts` lists the themes without three.js; a test keeps it in step
   with `types/themes.ts`.
 - The pictures in `public/planets/` come from `node tools/planets/shoot.mjs` (headless
-  Chromium, no internet). Run it again after changing the scene or a theme.
+  Chromium, no internet). Run it again after changing the scene or a theme. Since 12/2026 it shoots
+  16:10 with the whole glass orb by day; only `earth-*` was shot again (the only planet shown now).
 - `public/planets/earth-globe-*.webp`: NASA Blue Marble (public domain) from the npm package
   `three-globe` (MIT), made by `node tools/planets/globe.mjs`.

@@ -74,36 +74,38 @@ export default function PlanetMenuSheet({
     }, [onClose, menu]);
 
     const dark = variant === '3d';
+    // The source's ThemeBrowserModal: a paper sheet with a grab handle on a phone, a floating card on a laptop.
     const frame = dark
-        ? 'absolute inset-x-2 bottom-full mb-2 max-h-[46dvh] md:inset-x-auto md:right-0 md:w-[400px] md:max-h-[70dvh]'
-        : 'fixed inset-x-0 bottom-0 z-50 max-h-[60dvh] rounded-b-none md:inset-x-auto md:bottom-4 md:right-4 md:max-h-[80dvh] md:w-[420px] md:rounded-3xl';
+        ? 'absolute inset-x-0 bottom-full mb-2 max-h-[52dvh] rounded-3xl md:inset-x-auto md:right-0 md:w-[400px] md:max-h-[70dvh] md:rounded-2xl'
+        : 'fixed inset-x-0 bottom-0 z-50 max-h-[64dvh] rounded-t-3xl border-b-0 md:inset-x-auto md:bottom-4 md:right-4 md:max-h-[80dvh] md:w-[420px] md:rounded-2xl md:border-b';
 
     return (
         <>
-            {dark ? null : <button type="button" aria-label={t('planet.close')} tabIndex={-1} onClick={onClose} className="fixed inset-0 z-40 cursor-default bg-black/30 md:bg-transparent" />}
+            {dark ? null : <button type="button" aria-label={t('planet.close')} tabIndex={-1} onClick={onClose} className="fixed inset-0 z-40 cursor-default bg-black/40 md:bg-black/10" />}
             <section
                 data-planet-sheet=""
                 role="dialog"
                 aria-modal={dark ? undefined : true}
                 aria-label={t(m.label)}
-                className={`${frame} flex flex-col overflow-hidden rounded-3xl bg-white text-stone-900 shadow-2xl dark:bg-stone-900 dark:text-stone-100`}
+                className={`${frame} terra-panel flex flex-col overflow-hidden border border-terra-line-strong bg-terra-paper text-terra-ink shadow-2xl`}
             >
-                <header className="flex flex-none items-center gap-2 border-b border-stone-200 px-3 py-1 dark:border-stone-700">
-                    <span aria-hidden="true" className="text-lg">
+                {dark ? null : <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-10 flex-none rounded-full bg-terra-line-strong md:hidden" />}
+                <header className="flex flex-none items-center gap-2.5 border-b border-terra-line px-3 py-1">
+                    <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-lg border border-terra-line bg-terra-sunk text-base">
                         {m.icon}
                     </span>
-                    <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">{t(m.label)}</h2>
-                    <button ref={closeRef} type="button" onClick={onClose} className="flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800">
+                    <h2 className="font-display min-w-0 flex-1 truncate text-base font-semibold">{t(m.label)}</h2>
+                    <button ref={closeRef} type="button" onClick={onClose} className="flex h-11 min-w-11 items-center justify-center rounded-lg px-3 text-sm font-semibold text-terra-mute hover:bg-terra-sunk hover:text-terra-ink">
                         ✕ <span className="sr-only">{t('planet.close')}</span>
                     </button>
                 </header>
                 <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                     {notice ? <NoticeBox notice={notice} t={t} locale={gate.locale} progress={data?.progress ?? null} workshop={workshop} onOpen3d={onOpen3d} onClose={() => setNotice(null)} /> : null}
                     {!data && (menu === 'tools' || menu === 'view' || menu === 'world' || menu === 'road' || menu === 'coop') ? (
-                        <p className="text-sm text-stone-500">{t('planet.loading')}</p>
+                        <p className="text-sm text-terra-mute">{t('planet.loading')}</p>
                     ) : menu === 'tools' ? (
                         <>
-                            <p className="rounded-xl bg-violet-50 p-2 text-xs text-violet-900 dark:bg-violet-950/50 dark:text-violet-100">{t('pmenu.toolsHint')}</p>
+                            <p className="rounded-xl border border-terra-line bg-terra-sunk p-2.5 text-xs text-terra-ink">{t('pmenu.toolsHint')}</p>
                             <ToolsPanel gate={gate} activeTool={null} onSelect={() => router.push(workshop)} actions={0} placing={false} hint="" />
                         </>
                     ) : menu === 'view' ? (
@@ -131,24 +133,24 @@ export default function PlanetMenuSheet({
                         <div className="space-y-3 text-sm">
                             <p>{t('workshop.soon.note')}</p>
                             {gate.open('soon:multiplayer') ? (
-                                <a href={COOP_PATH} className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 font-semibold text-white">
+                                <a href={COOP_PATH} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-terra-moss px-4 font-semibold text-terra-raised">
                                     🚜 {t('workshop.soon.multiplayer')}
                                 </a>
                             ) : (
                                 <p className="flex flex-wrap items-center gap-2">
                                     <LockTag xp={gate.need('soon:multiplayer')} t={t} />
-                                    <span className="text-stone-600 dark:text-stone-300">{t('pmenu.soonNote')}</span>
+                                    <span className="text-terra-mute">{t('pmenu.soonNote')}</span>
                                 </p>
                             )}
                         </div>
                     ) : (
                         <div className="space-y-3">
-                            <p className="text-sm text-stone-600 dark:text-stone-300">{t('workshop.howTo', { cap: DAILY_CAP })}</p>
+                            <p className="text-sm text-terra-mute">{t('workshop.howTo', { cap: DAILY_CAP })}</p>
                             <UnlockList gate={gate} />
                         </div>
                     )}
                     {menu === 'tools' || menu === 'world' || menu === 'view' ? (
-                        <Link href={workshop} prefetch={false} className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-violet-400/60 px-4 text-sm font-semibold hover:bg-violet-50 dark:hover:bg-violet-950/40">
+                        <Link href={workshop} prefetch={false} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-terra-ink px-4 text-sm font-semibold text-terra-raised hover:opacity-90">
                             🛠️ {t('group.workshop')}
                         </Link>
                     ) : null}
@@ -160,10 +162,10 @@ export default function PlanetMenuSheet({
 
 function Need3d({ t, onOpen3d }: { t: Translate; onOpen3d?: () => void }) {
     return (
-        <p className="flex flex-wrap items-center gap-2 rounded-xl bg-sky-50 p-2 text-xs text-sky-900 dark:bg-sky-950/50 dark:text-sky-100">
+        <p className="flex flex-wrap items-center gap-2 rounded-xl border border-terra-line bg-terra-sunk p-2.5 text-xs text-terra-ink">
             <span className="min-w-0 flex-1">{t('pmenu.need3d')}</span>
             {onOpen3d ? (
-                <button type="button" onClick={onOpen3d} className="h-11 flex-none rounded-full bg-sky-600 px-4 text-sm font-semibold text-white">
+                <button type="button" onClick={onOpen3d} className="h-11 flex-none rounded-xl bg-terra-moss px-4 text-sm font-semibold text-terra-raised">
                     {t('planet.view3d')}
                 </button>
             ) : null}
@@ -193,7 +195,7 @@ function NoticeBox({
         body = (
             <>
                 <p>{t('pmenu.inWorkshop')}</p>
-                <Link href={workshop} prefetch={false} className="mt-2 inline-flex h-11 items-center rounded-full bg-violet-600 px-4 text-sm font-semibold text-white">
+                <Link href={workshop} prefetch={false} className="mt-2 inline-flex h-11 items-center rounded-xl bg-terra-ink px-4 text-sm font-semibold text-terra-raised">
                     🛠️ {t('group.workshop')}
                 </Link>
             </>
@@ -211,17 +213,17 @@ function NoticeBox({
                     {u ? t('earth.lockedTitle', { name: unlockLabel(notice.id, t, locale), pct: u.pct }) : unlockLabel(notice.id, t, locale)}
                 </p>
                 {progress ? <p className="mt-1">{t('workshop.missing', { have: formatXp(progress.xp), missing: formatXp(missingXp(notice.id, progress)) })}</p> : null}
-                <p className="mt-1 text-stone-600 dark:text-stone-300">{t('workshop.howTo', { cap: DAILY_CAP })}</p>
-                <Link href="/" className="mt-2 inline-flex h-11 items-center rounded-full bg-emerald-600 px-4 text-sm font-semibold text-white">
+                <p className="mt-1 text-terra-mute">{t('workshop.howTo', { cap: DAILY_CAP })}</p>
+                <Link href="/" className="mt-2 inline-flex h-11 items-center rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white">
                     {t('workshop.play')}
                 </Link>
             </>
         );
     }
     return (
-        <div role="status" className="relative rounded-2xl border border-amber-300 bg-amber-50 p-3 pr-12 text-sm dark:border-amber-700 dark:bg-amber-950/40">
+        <div role="status" className="relative rounded-xl border border-amber-400/60 bg-amber-500/10 p-3 pr-12 text-sm">
             {body}
-            <button type="button" onClick={onClose} aria-label={t('planet.close')} className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-stone-500">
+            <button type="button" onClick={onClose} aria-label={t('planet.close')} className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-terra-mute">
                 ✕
             </button>
         </div>

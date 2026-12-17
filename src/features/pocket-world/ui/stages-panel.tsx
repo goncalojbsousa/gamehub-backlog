@@ -34,8 +34,8 @@ export function StagesPanel({ gate, ship, base }: { gate: Gate; ship: StageShip 
     const { t, locale } = gate;
     return (
         <div className="space-y-3">
-            <p className="text-xs text-stone-600 dark:text-stone-300">{t('pmenu.stagesLead')}</p>
-            <ol className="divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">
+            <p className="text-xs text-terra-mute">{t('pmenu.stagesLead')}</p>
+            <ol className="divide-y divide-terra-line rounded-xl border border-terra-line">
                 {STAGES.map((s) => {
                     const st = stageStateOf(s.n, ship);
                     const name = locale === 'vi' ? s.vi : s.en;
@@ -47,10 +47,10 @@ export function StagesPanel({ gate, ship, base }: { gate: Gate; ship: StageShip 
                             </span>
                             <span className="min-w-0 flex-1">
                                 <span className="block truncate font-medium">
-                                    <span className="text-stone-500 dark:text-stone-400">{t('j3.hub.stageOf', { n: s.n, total: STAGE_COUNT })} · </span>
+                                    <span className="text-terra-mute">{t('j3.hub.stageOf', { n: s.n, total: STAGE_COUNT })} · </span>
                                     {name}
                                 </span>
-                                <span className={`block text-[11px] leading-tight ${owned ? 'text-emerald-700 dark:text-emerald-400' : st === 'current' ? 'text-sky-700 dark:text-sky-400' : 'text-stone-500 dark:text-stone-400'}`}>
+                                <span className={`block text-[11px] leading-tight ${owned ? 'text-terra-moss' : st === 'current' ? 'text-sky-700 dark:text-sky-400' : 'text-terra-mute'}`}>
                                     {st === 'home'
                                         ? t('j2.state.home')
                                         : st === 'done'
@@ -63,9 +63,9 @@ export function StagesPanel({ gate, ship, base }: { gate: Gate; ship: StageShip 
                                 </span>
                             </span>
                             {owned ? (
-                                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">✓</span>
+                                <span className="text-xs font-semibold text-terra-moss">✓</span>
                             ) : st === 'locked' || st === 'waiting' ? (
-                                <span aria-hidden="true" className="flex-none rounded-full bg-stone-900/80 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-amber-200">
+                                <span aria-hidden="true" className="flex-none rounded-full bg-terra-tip/90 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-terra-gold ring-1 ring-black/10">
                                     🔒
                                 </span>
                             ) : (
@@ -78,11 +78,11 @@ export function StagesPanel({ gate, ship, base }: { gate: Gate; ship: StageShip 
                     return (
                         <li key={s.id}>
                             {href ? (
-                                <Link href={href} prefetch={false} className="flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-stone-50 dark:hover:bg-stone-800">
+                                <Link href={href} prefetch={false} className="flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left text-sm hover:bg-terra-sunk">
                                     {row}
                                 </Link>
                             ) : (
-                                <div className="flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-stone-600 dark:text-stone-300" aria-label={`${name} — ${t('workshop.locked')}`}>
+                                <div className="flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left text-sm text-terra-mute" aria-label={`${name} — ${t('workshop.locked')}`}>
                                     {row}
                                 </div>
                             )}
