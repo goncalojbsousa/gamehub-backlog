@@ -604,6 +604,7 @@ model PlayerGameDay {
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
   @@id([playerId, day, gameSlug])
+  @@index([gameSlug, day], name: "idx_player_game_day_game_day") // S12 · top X% hôm nay
 }
 
 model PlayerDay {
