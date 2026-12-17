@@ -1,6 +1,6 @@
 import catalog from './playcombo-games.json';
 import selection from './selection.json';
-import { ownGames } from './own-games';
+import { ownGames, RETIRED_OWN_GAMES } from './own-games';
 import { isRemovedGame, type PlayComboGame } from './playcombo';
 
 /**
@@ -82,7 +82,7 @@ const CAMPUS_3D = 'studio-dda3ef34-52d8-4447-b0f4-9536d464b522';
  * Every list, search, suggestion and count uses this one: our own, then best first.
  * Chosen by `tools/catalog/curate.mjs`; the rules are in docs/nghiep-vu/08-tuyen-chon-game.md.
  */
-export const playComboGames: PlayComboGame[] = [...ownGames.map((game) => game.id), ...(selection as string[]), CAMPUS_3D]
+export const playComboGames: PlayComboGame[] = [...ownGames.map((game) => game.id).filter((id) => !RETIRED_OWN_GAMES.has(id)), ...(selection as string[]), CAMPUS_3D]
     .map((id) => byId.get(id))
     .filter((game): game is PlayComboGame => game !== undefined && !isRemovedGame(game));
 
