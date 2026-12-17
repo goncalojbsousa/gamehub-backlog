@@ -5100,6 +5100,144 @@ const fr: Catalogue = {
         "J’y étais",
     "badge.astroThere.desc":
         "Ouvrir la scène 3D à l’heure pour {target} événements célestes",
+    "signals.kicker":
+        "Campagne 21 déc. – 17 janv.",
+    "signals.title":
+        "Quatre signaux",
+    "signals.tagline":
+        "La nuit du solstice d'hiver, Chíp capte un signal étrange venu de l'espace, en 4 morceaux. Chaque semaine, votre groupe en décode un : un mot.",
+    "signals.motto":
+        "De la vraie science, rien d'inventé",
+    "signals.rules":
+        "Gratuit. Les récompenses ne sont que des badges et des décorations ; tous ceux qui en font assez les obtiennent. Inutile de veiller tard.",
+    "signals.diagram":
+        "Schéma : quatre mots aux quatre coins, reliés à un point d'interrogation au centre",
+    "signals.locked":
+        "Pas encore décodé",
+    "signals.decoded":
+        "Décodé",
+    "signals.chapter":
+        "Chapitre {n}",
+    "signals.phase.live":
+        "En cours",
+    "signals.phase.locked":
+        "Ouvre dans",
+    "signals.phase.past":
+        "Terminé",
+    "signals.ch1.title":
+        "Garder le feu pendant la nuit la plus longue",
+    "signals.ch1.goal":
+        "Chaque partie de n'importe quel jeu est une étincelle, {cap} au plus par personne et par jour (les jeux de l'événement de Noël comptent). Assez d'étincelles décodent le premier mot.",
+    "signals.ch1.chip":
+        "Pourquoi y a-t-il des saisons ? L'axe de la Terre est incliné de 23,44°. Au solstice de décembre, l'hémisphère nord penche le plus loin du Soleil : le jour le plus court et la nuit la plus longue.",
+    "signals.ch2.title":
+        "Ouvrir quelque chose de nouveau",
+    "signals.ch2.goal":
+        "Chaque étape : un membre essaie un jeu jamais joué ou ouvre une étape ; la Terre du groupe ouvre un nouvel élément ; le groupe termine une étape ; ou un nouvel ami rejoint le groupe (compté une fois). {need} étapes décodent le mot.",
+    "signals.ch2.chip":
+        "Surprise : la Terre est au plus près du Soleil (périhélie) juste quand le Viêt Nam a le plus froid. Les saisons viennent de l'inclinaison, pas de la distance.",
+    "signals.ch3.title":
+        "Chaîne de vérification",
+    "signals.ch3.goal":
+        "Chaque jour, Chíp reçoit 3 nouvelles de l'espace ; 1 est fausse. Choisissez la fausse, puis lisez l'explication avec sa source. Participez {need} jours sur 7 pour décoder ; juste ou faux, tout compte.",
+    "signals.ch3.chip":
+        "Les scientifiques ne croient pas tout de suite : ils vérifient par la mesure. Nous aussi.",
+    "signals.ch4.title":
+        "Labo des orbites",
+    "signals.ch4.goal":
+        "Semaine des trois corps : laissez trois étoiles s'attirer dans le labo. Le badge Faiseur d'orbites décode le dernier mot.",
+    "signals.ch4.chip":
+        "Avec deux corps qui s'attirent, l'orbite se calcule d'avance. Ajoutez-en un troisième et tout devient bien plus dur à prévoir.",
+    "signals.ch4.event":
+        "Semaine des trois corps",
+    "signals.ch4.lab":
+        "Ouvrir le labo",
+    "signals.ch4.preparing":
+        "En préparation",
+    "signals.ship.me":
+        "Vous seul",
+    "signals.ship.family":
+        "Famille",
+    "signals.fire":
+        "{n}/{target} étincelles",
+    "signals.fireToday":
+        "Aujourd'hui : {n}/{cap}",
+    "signals.steps":
+        "{n}/{need} étapes",
+    "signals.days":
+        "{n}/{need} jours de participation",
+    "signals.orbitHolders":
+        "{n} membres ont le badge Faiseur d'orbites",
+    "signals.play":
+        "Jouer à un jeu",
+    "signals.signIn":
+        "Connectez-vous pour garder votre progression et celle du groupe. Le calendrier se voit sans connexion.",
+    "signals.signInCta":
+        "Se connecter",
+    "signals.noGroup":
+        "Vous décodez seul. Créez un groupe avec des amis ou la famille pour ajouter des étincelles ensemble.",
+    "signals.makeGroup":
+        "Créer un groupe",
+    "signals.unavailable":
+        "La progression n'est pas lisible pour le moment. Le calendrier reste juste ; rechargez dans quelques minutes.",
+    "signals.retry":
+        "Réessayer",
+    "signals.sky.title":
+        "Rendez-vous dans le ciel (facultatif)",
+    "signals.sky.note":
+        "Être là à l'heure est un bonus, avec le badge « J'y étais ». Décoder un chapitre n'exige jamais de veiller ; les enfants, dormez bien.",
+    "signals.sky.solstice":
+        "Solstice de décembre : la nuit la plus longue",
+    "signals.sky.perihelion":
+        "La Terre au plus près du Soleil (périhélie)",
+    "signals.sky.meteors":
+        "Quadrantides, pic vers le 3–4 janvier",
+    "signals.sky.error":
+        "±{n} min",
+    "signals.sky.vn":
+        "heure du Viêt Nam",
+    "signals.fermi.title":
+        "Le point d'interrogation du milieu",
+    "signals.fermi.locked":
+        "Le 14 janvier, le point d'interrogation devient une question.",
+    "signals.fermi.question":
+        "L'univers est si grand, pourquoi personne ne nous a appelés ?",
+    "signals.fermi.note":
+        "Le physicien Enrico Fermi l'a demandé en 1950 ; c'est le paradoxe de Fermi. Personne ne connaît encore la réponse, et c'est ça qui est amusant.",
+    "signals.fermi.answer":
+        "Écrire ce que vous en pensez",
+    "signals.done.title":
+        "Quatre signaux décodés",
+    "signals.done.body":
+        "Vous avez le badge Quatre signaux. La Terre d'un groupe qui a les 4 mots reçoit une antenne parabolique 📡.",
+    "signals.decor":
+        "Antenne Quatre signaux",
+    "signals.next.title":
+        "Prochain signal : la nuit du premier jour du Têt",
+    "signals.next.body":
+        "Une éclipse annulaire à {time}, heure du Viêt Nam, visible d'Amérique du Sud, de l'Atlantique et d'Afrique de l'Ouest (pas du Viêt Nam). Rendez-vous à l'événement du Têt.",
+    "signals.next.open":
+        "Voir l'événement du Têt",
+    "signals.share":
+        "Partager ce mot",
+    "signals.shareText":
+        "Je viens de décoder le mot « {word} » dans Quatre signaux sur Game9K !",
+    "signals.banner.before":
+        "Commence la nuit du solstice, 21 déc.",
+    "signals.banner.open":
+        "Voir le signal",
+    "signals.letters":
+        "{n}/4 mots",
+    "signals.sources":
+        "Sources",
+    "signals.sources.body":
+        "Solstice, périhélie et éclipse : calculés par le code des rendez-vous du ciel (éléments orbitaux NASA JPL ; tables d'éclipses NASA GSFC). Pluie d'étoiles filantes : calendrier IMO.",
+    "signals.group.open":
+        "Voir toute la campagne",
+    "badge.fourSignals.name":
+        "Décodeur des Quatre signaux",
+    "badge.fourSignals.desc":
+        "Décodez les 4 mots de la campagne Quatre signaux (21 déc. 2026 – 17 janv. 2027).",
 };
 
 export default fr;

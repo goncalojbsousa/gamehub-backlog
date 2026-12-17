@@ -8,6 +8,7 @@ import { recapCopy } from '@/src/lib/recap/copy';
 import { journeyCard } from '@/src/lib/share/journey';
 import { momentOf } from '@/src/lib/astro/server';
 import { momentCopy } from '@/src/lib/astro/copy';
+import { signalCopy } from '@/src/lib/four-signals/copy';
 
 interface PageProps {
     params: Promise<{ code: string }>;
@@ -30,7 +31,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const journey = link?.kind === 'JOURNEY' ? await journeyCard(link.score, link.nickname).catch(() => null) : null;
     // A2: a moment card ("… đã ở đó: Sao Hỏa xung đối · 19/02/2027 22:42 giờ Việt Nam").
     const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
-    const copy = shared ? recapCopy(shared.recap, shared.nickname) : journey ? journey : moment ? momentCopy(moment.event, link?.nickname ?? null) : await shareCopy(link);
+    // "Bốn tín hiệu": a decoded word ("… đã giải mã chữ “Sinh tồn” · Bốn tín hiệu").
+    const signal = link?.kind === 'SIGNAL' && link.score !== null ? signalCopy(link.score, link.nickname) : null;
+    const copy = shared ? recapCopy(shared.recap, shared.nickname) : journey ? journey : moment ? momentCopy(moment.event, link?.nickname ?? null) : signal ? signal : await shareCopy(link);
     return {
         metadataBase: await requestBase(),
         title: copy.title,
@@ -47,5 +50,5 @@ export default async function SharePage({ params }: PageProps) {
     const copy = await shareCopy(link);
     const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
     const target = moment ? `/events/sky/${moment.event.id}` : shareTarget(link);
-    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO'} />;
+    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO' || link?.kind === 'SIGNAL'} />;
 }

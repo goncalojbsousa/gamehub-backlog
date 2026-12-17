@@ -5100,6 +5100,144 @@ const ko: Catalogue = {
         "나도 거기 있었다",
     "badge.astroThere.desc":
         "천문 사건 {target}번 제시간에 3D 장면 열기",
+    "signals.kicker":
+        "캠페인 12/21 – 1/17",
+    "signals.title":
+        "네 개의 신호",
+    "signals.tagline":
+        "동지 밤, Chíp이 우주에서 온 이상한 신호를 받았어요. 4조각이에요. 매주 모둠이 한 조각, 곧 한 단어씩 풀어요.",
+    "signals.motto":
+        "진짜 과학, 지어낸 것 없음",
+    "signals.rules":
+        "무료예요. 보상은 배지와 꾸미기 아이템뿐이고, 충분히 하면 누구나 받아요. 밤늦게 깨어 있을 필요 없어요.",
+    "signals.diagram":
+        "그림: 네 모서리의 네 단어가 가운데 물음표로 이어져요",
+    "signals.locked":
+        "아직 못 풀었어요",
+    "signals.decoded":
+        "풀었어요",
+    "signals.chapter":
+        "{n}장",
+    "signals.phase.live":
+        "진행 중",
+    "signals.phase.locked":
+        "열리기까지",
+    "signals.phase.past":
+        "끝났어요",
+    "signals.ch1.title":
+        "가장 긴 밤, 불씨 지키기",
+    "signals.ch1.goal":
+        "어떤 게임이든 한 판이 불씨 하나, 한 사람 하루 최대 {cap}개예요 (크리스마스 이벤트 게임도 쳐요). 불씨가 모이면 첫 단어가 풀려요.",
+    "signals.ch1.chip":
+        "왜 계절이 있을까요? 지구 자전축은 23.44° 기울어 있어요. 동지에는 북반구가 태양에서 가장 멀리 기울어서 낮이 가장 짧고 밤이 가장 길어요.",
+    "signals.ch2.title":
+        "새로운 것 열기",
+    "signals.ch2.goal":
+        "한 걸음: 모둠원이 처음 해 보는 게임을 하거나 구간을 열기, 모둠 지구에 새 항목 열기, 모둠이 구간 완료, 또는 새 친구가 모둠에 들어오기(한 번만 쳐요). {need}걸음이면 풀려요.",
+    "signals.ch2.chip":
+        "신기하죠: 지구가 태양에 가장 가까울 때(근일점)가 바로 베트남이 가장 추운 때예요. 계절은 거리가 아니라 기울기 때문이에요.",
+    "signals.ch3.title":
+        "검증 사슬",
+    "signals.ch3.goal":
+        "Chíp은 매일 우주 소식 3개를 받는데 1개가 틀렸어요. 틀린 걸 고르고 출처가 있는 풀이를 읽어요. 7일 중 {need}일 참여하면 풀려요. 맞든 틀리든 다 쳐요.",
+    "signals.ch3.chip":
+        "과학자는 바로 믿지 않아요. 측정으로 확인해요. 우리도 그래요.",
+    "signals.ch4.title":
+        "궤도 실험실",
+    "signals.ch4.goal":
+        "세 천체 주간: 실험실에서 별 세 개가 서로 당기게 해 보세요. '궤도 메이커' 배지를 받으면 마지막 단어가 풀려요.",
+    "signals.ch4.chip":
+        "두 천체가 서로 당기면 궤도를 미리 계산할 수 있어요. 세 번째가 들어오면 훨씬 예측하기 어려워져요.",
+    "signals.ch4.event":
+        "세 천체 주간",
+    "signals.ch4.lab":
+        "실험실 열기",
+    "signals.ch4.preparing":
+        "준비 중",
+    "signals.ship.me":
+        "나 혼자",
+    "signals.ship.family":
+        "가족",
+    "signals.fire":
+        "불씨 {n}/{target}",
+    "signals.fireToday":
+        "오늘 내 불씨 {n}/{cap}",
+    "signals.steps":
+        "{n}/{need}걸음",
+    "signals.days":
+        "참여 {n}/{need}일",
+    "signals.orbitHolders":
+        "'궤도 메이커' 배지 {n}명",
+    "signals.play":
+        "게임 하기",
+    "signals.signIn":
+        "로그인하면 나와 모둠의 진행이 저장돼요. 로그인하지 않아도 일정은 볼 수 있어요.",
+    "signals.signInCta":
+        "로그인",
+    "signals.noGroup":
+        "지금은 혼자 풀고 있어요. 친구나 가족과 모둠을 만들어 같이 불씨를 모아요.",
+    "signals.makeGroup":
+        "모둠 만들기",
+    "signals.unavailable":
+        "지금은 진행 상황을 못 읽었어요. 일정은 맞아요. 몇 분 뒤 새로고침해 주세요.",
+    "signals.retry":
+        "다시 시도",
+    "signals.sky.title":
+        "하늘 약속 (선택)",
+    "signals.sky.note":
+        "제시간에 보는 건 덤이에요('그 자리에 있었어요' 배지). 장을 푸는 데 밤샘은 필요 없어요. 어린이는 푹 자요.",
+    "signals.sky.solstice":
+        "동지: 가장 긴 밤",
+    "signals.sky.perihelion":
+        "지구가 태양에 가장 가까워요 (근일점)",
+    "signals.sky.meteors":
+        "사분의자리 유성우, 극대는 1월 3–4일쯤",
+    "signals.sky.error":
+        "±{n}분",
+    "signals.sky.vn":
+        "베트남 시간",
+    "signals.fermi.title":
+        "가운데 물음표",
+    "signals.fermi.locked":
+        "1월 14일, 물음표가 질문이 돼요.",
+    "signals.fermi.question":
+        "우주가 이렇게 넓은데, 왜 아무도 우리를 부르지 않았을까요?",
+    "signals.fermi.note":
+        "물리학자 엔리코 페르미가 1950년에 던진 질문으로, 페르미 역설이라고 해요. 아직 아무도 답을 몰라요. 그래서 재미있죠.",
+    "signals.fermi.answer":
+        "내 생각 쓰기",
+    "signals.done.title":
+        "네 신호 해독 완료",
+    "signals.done.body":
+        "'네 신호' 배지를 받았어요. 네 단어를 모은 모둠의 지구에는 접시 안테나 📡가 생겨요.",
+    "signals.decor":
+        "네 신호 접시 안테나",
+    "signals.next.title":
+        "다음 신호: 뗏 첫날 밤",
+    "signals.next.body":
+        "베트남 시간 {time}에 금환일식이 있어요. 남아메리카, 대서양, 서아프리카에서 보여요(베트남에서는 안 보여요). 뗏 이벤트에서 만나요.",
+    "signals.next.open":
+        "뗏 이벤트 보기",
+    "signals.share":
+        "이 단어 공유",
+    "signals.shareText":
+        "Game9K '네 신호'에서 “{word}” 단어를 풀었어요!",
+    "signals.banner.before":
+        "동지 밤에 시작, 12/21",
+    "signals.banner.open":
+        "신호 보기",
+    "signals.letters":
+        "{n}/4 단어",
+    "signals.sources":
+        "출처",
+    "signals.sources.body":
+        "동지·근일점·일식 시각: 하늘 약속 코드로 계산(NASA JPL 궤도 요소, NASA GSFC 일식표). 유성우: IMO 달력.",
+    "signals.group.open":
+        "캠페인 전체 보기",
+    "badge.fourSignals.name":
+        "네 신호 해독가",
+    "badge.fourSignals.desc":
+        "'네 신호' 캠페인의 네 단어를 모두 풀기 (2026/12/21 – 2027/1/17).",
 };
 
 export default ko;

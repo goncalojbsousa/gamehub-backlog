@@ -5100,6 +5100,144 @@ const zh: Catalogue = {
         "我在场",
     "badge.astroThere.desc":
         "准时打开3D场景，赴约 {target} 次天文事件",
+    "signals.kicker":
+        "活动 12月21日 – 1月17日",
+    "signals.title":
+        "四个信号",
+    "signals.tagline":
+        "冬至之夜，Chíp 收到一段来自宇宙的奇怪信号，共 4 段。每周小组一起解开一段，也就是一个词。",
+    "signals.motto":
+        "真科学，不编造",
+    "signals.rules":
+        "免费。奖励只有徽章和装饰；做到的人都能得到。不需要熬夜。",
+    "signals.diagram":
+        "示意图：四个词在四角，连向中间的问号",
+    "signals.locked":
+        "尚未解开",
+    "signals.decoded":
+        "已解开",
+    "signals.chapter":
+        "第 {n} 章",
+    "signals.phase.live":
+        "进行中",
+    "signals.phase.locked":
+        "开启倒计时",
+    "signals.phase.past":
+        "已结束",
+    "signals.ch1.title":
+        "守住最长夜里的火",
+    "signals.ch1.goal":
+        "任意游戏玩一局就是一点火花，每人每天最多 {cap} 点（圣诞活动的游戏也算）。火花够了就解开第一个词。",
+    "signals.ch1.chip":
+        "为什么有四季？地轴倾斜 23.44°。冬至时北半球离太阳倾得最远：一年中白天最短、夜晚最长。",
+    "signals.ch2.title":
+        "打开新东西",
+    "signals.ch2.goal":
+        "每一步：一名成员试玩从没玩过的游戏或开启一个阶段；小组的地球新开一项；小组完成一个阶段；或有新朋友加入小组（只算一次）。满 {need} 步即解开。",
+    "signals.ch2.chip":
+        "想不到吧：地球离太阳最近（近日点）时，正是越南最冷的时候。季节来自地轴倾斜，而不是距离。",
+    "signals.ch3.title":
+        "核实链",
+    "signals.ch3.goal":
+        "Chíp 每天收到 3 条宇宙消息，其中 1 条是错的。选出错的那条，再看附带出处的解答。参与满 {need}/7 天即解开，对错都算。",
+    "signals.ch3.chip":
+        "科学家不会马上相信：他们用测量来核实。我们也一样。",
+    "signals.ch4.title":
+        "轨道实验室",
+    "signals.ch4.goal":
+        "三个天体周：在实验室里让三颗星互相牵引。获得“轨道家”徽章即解开最后一个词。",
+    "signals.ch4.chip":
+        "两个天体互相吸引，轨道可以提前算出。加上第三个，就难预测多了。",
+    "signals.ch4.event":
+        "三个天体周",
+    "signals.ch4.lab":
+        "进入实验室",
+    "signals.ch4.preparing":
+        "准备中",
+    "signals.ship.me":
+        "你自己",
+    "signals.ship.family":
+        "家庭",
+    "signals.fire":
+        "{n}/{target} 点火花",
+    "signals.fireToday":
+        "今天你贡献了 {n}/{cap}",
+    "signals.steps":
+        "{n}/{need} 步",
+    "signals.days":
+        "参与 {n}/{need} 天",
+    "signals.orbitHolders":
+        "{n} 名成员获得“轨道家”徽章",
+    "signals.play":
+        "玩一局游戏",
+    "signals.signIn":
+        "登录以保存你和小组的进度。不登录也能查看日程。",
+    "signals.signInCta":
+        "登录",
+    "signals.noGroup":
+        "你正在独自解码。和朋友或家人建个小组，一起添火花吧。",
+    "signals.makeGroup":
+        "建小组",
+    "signals.unavailable":
+        "暂时读不到进度。日程依然准确，过几分钟再刷新吧。",
+    "signals.retry":
+        "重试",
+    "signals.sky.title":
+        "天象约定（可选）",
+    "signals.sky.note":
+        "准点到场只是额外的乐趣，有“我在现场”徽章。解开章节不需要熬夜，小朋友安心睡吧。",
+    "signals.sky.solstice":
+        "冬至：一年中最长的夜",
+    "signals.sky.perihelion":
+        "地球离太阳最近（近日点）",
+    "signals.sky.meteors":
+        "象限仪座流星雨，极大约在1月3–4日",
+    "signals.sky.error":
+        "±{n} 分钟",
+    "signals.sky.vn":
+        "越南时间",
+    "signals.fermi.title":
+        "中间的问号",
+    "signals.fermi.locked":
+        "1月14日，问号会变成一个问题。",
+    "signals.fermi.question":
+        "宇宙这么大，为什么还没有谁联系我们？",
+    "signals.fermi.note":
+        "物理学家恩里科·费米在 1950 年提出这个问题，人们称之为费米悖论。还没有人知道答案，这正是有趣之处。",
+    "signals.fermi.answer":
+        "写下你的想法",
+    "signals.done.title":
+        "四个信号已解开",
+    "signals.done.body":
+        "你获得了“四个信号”徽章。集齐 4 个词的小组，地球上会多一个碟形天线 📡。",
+    "signals.decor":
+        "四个信号碟形天线",
+    "signals.next.title":
+        "下一个信号：春节初一之夜",
+    "signals.next.body":
+        "越南时间 {time} 发生日环食，在南美、大西洋和西非可见（越南看不到）。春节活动见！",
+    "signals.next.open":
+        "查看春节活动",
+    "signals.share":
+        "分享这个词",
+    "signals.shareText":
+        "我在 Game9K 的“四个信号”里解开了“{word}”！",
+    "signals.banner.before":
+        "冬至之夜开始（12月21日）",
+    "signals.banner.open":
+        "查看信号",
+    "signals.letters":
+        "{n}/4 个词",
+    "signals.sources":
+        "数据来源",
+    "signals.sources.body":
+        "冬至、近日点和日食时间：由“天象约定”代码计算（NASA JPL 轨道根数；NASA GSFC 日食表）。流星雨：IMO 日历。",
+    "signals.group.open":
+        "查看整个活动",
+    "badge.fourSignals.name":
+        "四个信号解码者",
+    "badge.fourSignals.desc":
+        "解开“四个信号”活动的全部 4 个词（2026/12/21 – 2027/1/17）。",
 };
 
 export default zh;

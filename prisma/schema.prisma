@@ -1590,3 +1590,33 @@ model GroupAstroBoost {
 
   @@id([groupId, day])
 }
+
+// Chiến dịch "Bốn tín hiệu" (docs/nghiep-vu/28-chien-dich-bon-tin-hieu.md;
+// prisma/migrations/20270107090000_four_signals). Server only; time rules use the database clock.
+// A decode belongs to a group or to a player alone, never both (partial unique indexes in SQL).
+model FourSignalsDecode {
+  id        BigInt   @id @default(autoincrement())
+  groupId   String?  @db.Uuid
+  playerId  String?  @db.Uuid
+  chapter   Int      @db.SmallInt
+  decodedAt DateTime @default(now()) @db.Timestamptz
+}
+
+// Entries of a group's Earth open before chapter 2 (28/12), to count the ones opened during it.
+model FourSignalsEarthBase {
+  groupId    String   @id @db.Uuid
+  opened     Int      @db.SmallInt
+  recordedAt DateTime @default(now()) @db.Timestamptz
+}
+
+// Chapter 3 "Chuỗi kiểm chứng": which statement of the day's set the player thinks is wrong.
+model FourSignalsAnswer {
+  playerId   String   @db.Uuid
+  day        DateTime @db.Date
+  setNo      Int      @db.SmallInt
+  pick       Int      @db.SmallInt
+  answeredAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([playerId, day])
+  @@index([day], name: "idx_four_signals_answer_day")
+}

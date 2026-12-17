@@ -5100,6 +5100,144 @@ const ja: Catalogue = {
         "その場にいた",
     "badge.astroThere.desc":
         "{target} 回の天体イベントで時間どおりに3Dを開く",
+    "signals.kicker":
+        "キャンペーン 12/21〜1/17",
+    "signals.title":
+        "4つのシグナル",
+    "signals.tagline":
+        "冬至の夜、Chíp は宇宙から届いた不思議なシグナルを受信。4つのかけらに分かれています。毎週グループで1つずつ、つまり1語ずつ解読します。",
+    "signals.motto":
+        "本物の科学、作り話なし",
+    "signals.rules":
+        "無料。ごほうびはバッジと飾りだけ。条件を満たせば誰でももらえます。夜ふかしは不要です。",
+    "signals.diagram":
+        "図：四隅の4語が中央の「？」につながる",
+    "signals.locked":
+        "未解読",
+    "signals.decoded":
+        "解読済み",
+    "signals.chapter":
+        "第{n}章",
+    "signals.phase.live":
+        "開催中",
+    "signals.phase.locked":
+        "開始まで",
+    "signals.phase.past":
+        "終了",
+    "signals.ch1.title":
+        "いちばん長い夜、火を灯し続けよう",
+    "signals.ch1.goal":
+        "どのゲームでも1回遊ぶと火花1つ。1人1日{cap}つまで（クリスマスイベントのゲームも数えます）。火花が集まれば1語目を解読。",
+    "signals.ch1.chip":
+        "なぜ季節があるの？地軸は23.44°傾いています。冬至には北半球が太陽からいちばん遠くへ傾き、1年で昼が最も短く夜が最も長くなります。",
+    "signals.ch2.title":
+        "新しいことをひらこう",
+    "signals.ch2.goal":
+        "1ステップ＝メンバーが遊んだことのないゲームを試す・ステージを開く、グループの地球に新しい項目が開く、グループがステージを完了する、または新しい仲間がグループに入る（1回だけ数えます）。{need}ステップで解読。",
+    "signals.ch2.chip":
+        "おどろき：地球が太陽にいちばん近づく（近日点）のは、ベトナムがいちばん寒い時期。季節は傾きで決まり、距離ではありません。",
+    "signals.ch3.title":
+        "確かめチェーン",
+    "signals.ch3.goal":
+        "毎日 Chíp に宇宙のニュースが3つ届き、1つはまちがい。まちがいを選んで、出典つきの解説を読もう。7日のうち{need}日参加で解読。正解でも不正解でも数えます。",
+    "signals.ch3.chip":
+        "科学者はすぐには信じません。測って確かめます。わたしたちも同じ。",
+    "signals.ch4.title":
+        "軌道ラボ",
+    "signals.ch4.goal":
+        "3つの天体ウィーク：ラボで3つの星を引き合わせてみよう。「軌道メーカー」バッジで最後の1語を解読。",
+    "signals.ch4.chip":
+        "2つの天体なら軌道は前もって計算できます。3つ目が加わると、ぐっと予測しにくくなります。",
+    "signals.ch4.event":
+        "3つの天体ウィーク",
+    "signals.ch4.lab":
+        "ラボをひらく",
+    "signals.ch4.preparing":
+        "準備中",
+    "signals.ship.me":
+        "あなただけ",
+    "signals.ship.family":
+        "家族",
+    "signals.fire":
+        "火花 {n}/{target}",
+    "signals.fireToday":
+        "今日のあなた {n}/{cap}",
+    "signals.steps":
+        "{n}/{need} ステップ",
+    "signals.days":
+        "参加 {n}/{need} 日",
+    "signals.orbitHolders":
+        "「軌道メーカー」バッジ {n}人",
+    "signals.play":
+        "ゲームで遊ぶ",
+    "signals.signIn":
+        "ログインすると、あなたとグループの進みぐあいが保存されます。ログインしなくても日程は見られます。",
+    "signals.signInCta":
+        "ログイン",
+    "signals.noGroup":
+        "今はひとりで解読中。友だちや家族とグループをつくって、いっしょに火花を集めよう。",
+    "signals.makeGroup":
+        "グループをつくる",
+    "signals.unavailable":
+        "いまは進みぐあいを読めません。日程は正しいので、数分後に再読み込みしてください。",
+    "signals.retry":
+        "もう一度",
+    "signals.sky.title":
+        "空のお約束（自由参加）",
+    "signals.sky.note":
+        "時間ぴったりに見るのはおまけの楽しみ（「その場にいた」バッジつき）。章の解読に夜ふかしは要りません。子どもはぐっすり寝てね。",
+    "signals.sky.solstice":
+        "冬至：1年でいちばん長い夜",
+    "signals.sky.perihelion":
+        "地球が太陽にいちばん近い（近日点）",
+    "signals.sky.meteors":
+        "しぶんぎ座流星群、極大は1月3〜4日ごろ",
+    "signals.sky.error":
+        "±{n}分",
+    "signals.sky.vn":
+        "ベトナム時間",
+    "signals.fermi.title":
+        "まんなかの「？」",
+    "signals.fermi.locked":
+        "1月14日、「？」がひとつの問いになります。",
+    "signals.fermi.question":
+        "宇宙はこんなに広いのに、なぜ誰からも連絡がないの？",
+    "signals.fermi.note":
+        "物理学者エンリコ・フェルミが1950年に問いかけた、フェルミのパラドックス。答えはまだ誰も知りません。そこがおもしろいところ。",
+    "signals.fermi.answer":
+        "考えを書いてみる",
+    "signals.done.title":
+        "4つのシグナル解読",
+    "signals.done.body":
+        "「4つのシグナル」バッジを獲得。4語そろったグループの地球にはパラボラアンテナ 📡 が立ちます。",
+    "signals.decor":
+        "4つのシグナルのアンテナ",
+    "signals.next.title":
+        "次のシグナル：テト元日の夜",
+    "signals.next.body":
+        "ベトナム時間 {time} に金環日食。南米・大西洋・西アフリカで見られます（ベトナムからは見えません）。テトのイベントで会いましょう。",
+    "signals.next.open":
+        "テトのイベントを見る",
+    "signals.share":
+        "この言葉をシェア",
+    "signals.shareText":
+        "Game9K の「4つのシグナル」で「{word}」を解読したよ！",
+    "signals.banner.before":
+        "冬至の夜スタート（12/21）",
+    "signals.banner.open":
+        "シグナルを見る",
+    "signals.letters":
+        "{n}/4 語",
+    "signals.sources":
+        "出典",
+    "signals.sources.body":
+        "冬至・近日点・日食の時刻：空のお約束のコードで計算（NASA JPL の軌道要素、NASA GSFC の日食表）。流星群：IMO カレンダー。",
+    "signals.group.open":
+        "キャンペーン全体を見る",
+    "badge.fourSignals.name":
+        "4つのシグナル解読者",
+    "badge.fourSignals.desc":
+        "「4つのシグナル」キャンペーンの4語をすべて解読（2026/12/21〜2027/1/17）。",
 };
 
 export default ja;

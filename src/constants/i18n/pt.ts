@@ -5100,6 +5100,144 @@ const pt: Catalogue = {
         "Eu estava lá",
     "badge.astroThere.desc":
         "Abrir a cena 3D na hora em {target} eventos do céu",
+    "signals.kicker":
+        "Campanha 21 dez – 17 jan",
+    "signals.title":
+        "Quatro sinais",
+    "signals.tagline":
+        "Na noite do solstício de inverno, Chíp capta um sinal estranho do espaço, em 4 partes. A cada semana o grupo decifra uma: uma palavra.",
+    "signals.motto":
+        "Ciência real, nada inventado",
+    "signals.rules":
+        "Grátis. As recompensas são só emblemas e enfeites; todo mundo que faz o suficiente ganha. Não precisa ficar acordado até tarde.",
+    "signals.diagram":
+        "Diagrama: quatro palavras nos cantos, ligadas a um ponto de interrogação no meio",
+    "signals.locked":
+        "Ainda não decifrado",
+    "signals.decoded":
+        "Decifrado",
+    "signals.chapter":
+        "Capítulo {n}",
+    "signals.phase.live":
+        "Acontecendo",
+    "signals.phase.locked":
+        "Abre em",
+    "signals.phase.past":
+        "Encerrado",
+    "signals.ch1.title":
+        "Manter o fogo na noite mais longa",
+    "signals.ch1.goal":
+        "Cada rodada de qualquer jogo é uma faísca, no máximo {cap} por pessoa por dia (os jogos do evento de Natal contam). Faíscas suficientes decifram a primeira palavra.",
+    "signals.ch1.chip":
+        "Por que existem estações? O eixo da Terra é inclinado 23,44°. No solstício de dezembro o hemisfério norte fica mais afastado do Sol: o dia mais curto e a noite mais longa do ano.",
+    "signals.ch2.title":
+        "Abrir algo novo",
+    "signals.ch2.goal":
+        "Cada passo: um membro testa um jogo que nunca jogou ou abre uma etapa; a Terra do grupo abre um item novo; o grupo conclui uma etapa; ou um amigo novo entra no grupo (conta uma vez). {need} passos decifram a palavra.",
+    "signals.ch2.chip":
+        "Surpresa: a Terra fica mais perto do Sol (periélio) justo quando o Vietnã está mais frio. As estações vêm da inclinação, não da distância.",
+    "signals.ch3.title":
+        "Corrente de verificação",
+    "signals.ch3.goal":
+        "Todo dia Chíp recebe 3 notícias do espaço; 1 é falsa. Escolha a falsa e leia a explicação com a fonte. Participe de {need} dos 7 dias para decifrar; certo ou errado, conta.",
+    "signals.ch3.chip":
+        "Cientistas não acreditam de cara: eles conferem com medições. Nós também.",
+    "signals.ch4.title":
+        "Laboratório de órbitas",
+    "signals.ch4.goal":
+        "Semana dos Três Corpos: deixe três estrelas se atraírem no laboratório. O emblema Criador de órbitas decifra a última palavra.",
+    "signals.ch4.chip":
+        "Com dois corpos se atraindo, a órbita pode ser calculada antes. Com um terceiro, fica bem mais difícil prever.",
+    "signals.ch4.event":
+        "Semana dos Três Corpos",
+    "signals.ch4.lab":
+        "Abrir o laboratório",
+    "signals.ch4.preparing":
+        "Em preparação",
+    "signals.ship.me":
+        "Só você",
+    "signals.ship.family":
+        "Família",
+    "signals.fire":
+        "{n}/{target} faíscas",
+    "signals.fireToday":
+        "Hoje você somou {n}/{cap}",
+    "signals.steps":
+        "{n}/{need} passos",
+    "signals.days":
+        "{n}/{need} dias de participação",
+    "signals.orbitHolders":
+        "{n} membros têm o emblema Criador de órbitas",
+    "signals.play":
+        "Jogar um jogo",
+    "signals.signIn":
+        "Entre para guardar seu progresso e o do grupo. Dá para ver o calendário sem entrar.",
+    "signals.signInCta":
+        "Entrar",
+    "signals.noGroup":
+        "Você está decifrando sozinho. Crie um grupo com amigos ou família para somar faíscas juntos.",
+    "signals.makeGroup":
+        "Criar grupo",
+    "signals.unavailable":
+        "Não deu para ler o progresso agora. O calendário continua certo; recarregue em alguns minutos.",
+    "signals.retry":
+        "Tentar de novo",
+    "signals.sky.title":
+        "Encontros no céu (opcional)",
+    "signals.sky.note":
+        "Estar lá na hora é um extra, com o emblema \"Eu estava lá\". Decifrar um capítulo nunca exige ficar acordado; crianças, durmam bem.",
+    "signals.sky.solstice":
+        "Solstício de dezembro: a noite mais longa",
+    "signals.sky.perihelion":
+        "A Terra mais perto do Sol (periélio)",
+    "signals.sky.meteors":
+        "Chuva Quadrântidas, pico por volta de 3–4 de janeiro",
+    "signals.sky.error":
+        "±{n} min",
+    "signals.sky.vn":
+        "horário do Vietnã",
+    "signals.fermi.title":
+        "O ponto de interrogação do meio",
+    "signals.fermi.locked":
+        "Em 14 de janeiro o ponto vira uma pergunta.",
+    "signals.fermi.question":
+        "O universo é tão grande; por que ninguém nos chamou?",
+    "signals.fermi.note":
+        "O físico Enrico Fermi perguntou isso em 1950; é o paradoxo de Fermi. Ninguém sabe a resposta ainda, e essa é a graça.",
+    "signals.fermi.answer":
+        "Escreva o que você acha",
+    "signals.done.title":
+        "Quatro sinais decifrados",
+    "signals.done.body":
+        "Você tem o emblema Quatro sinais. A Terra de um grupo com as 4 palavras ganha uma antena parabólica 📡.",
+    "signals.decor":
+        "Antena Quatro sinais",
+    "signals.next.title":
+        "Próximo sinal: a noite do primeiro dia do Tết",
+    "signals.next.body":
+        "Um eclipse anular às {time}, horário do Vietnã, visível da América do Sul, do Atlântico e da África Ocidental (não do Vietnã). Até o evento do Tết.",
+    "signals.next.open":
+        "Ver o evento do Tết",
+    "signals.share":
+        "Compartilhar esta palavra",
+    "signals.shareText":
+        "Acabei de decifrar a palavra “{word}” em Quatro sinais no Game9K!",
+    "signals.banner.before":
+        "Começa na noite do solstício, 21 dez",
+    "signals.banner.open":
+        "Ver o sinal",
+    "signals.letters":
+        "{n}/4 palavras",
+    "signals.sources":
+        "Fontes",
+    "signals.sources.body":
+        "Solstício, periélio e eclipse: calculados pelo código dos encontros no céu (elementos orbitais NASA JPL; tabelas de eclipses NASA GSFC). Chuva de meteoros: calendário IMO.",
+    "signals.group.open":
+        "Ver a campanha toda",
+    "badge.fourSignals.name":
+        "Decifrador dos Quatro sinais",
+    "badge.fourSignals.desc":
+        "Decifre as 4 palavras da campanha Quatro sinais (21 dez 2026 – 17 jan 2027).",
 };
 
 export default pt;

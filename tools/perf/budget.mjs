@@ -27,6 +27,8 @@ const BUDGETS = {
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
     '/events/sky/[id]/page': 230,
+    // "Bốn tín hiệu": SVG diagram and text, the share sheet only on "Chia sẻ".
+    '/events/bon-tin-hieu/page': 220,
     '/daily/page': 250,
     '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,

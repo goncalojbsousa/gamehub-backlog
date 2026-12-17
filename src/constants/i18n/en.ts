@@ -5100,6 +5100,144 @@ const en: Catalogue = {
         "I was there",
     "badge.astroThere.desc":
         "Open the 3D scene on time for {target} sky events",
+    "signals.kicker":
+        "Campaign 21 Dec – 17 Jan",
+    "signals.title":
+        "Four Signals",
+    "signals.tagline":
+        "On the night of the winter solstice, Chíp picks up a strange signal from space, in 4 pieces. Each week your group decodes one piece: one word.",
+    "signals.motto":
+        "Real science, nothing made up",
+    "signals.rules":
+        "Free. Rewards are only badges and decorations; everyone who does enough gets them. No need to stay up late.",
+    "signals.diagram":
+        "Diagram: four words in the corners, joined to a question mark in the middle",
+    "signals.locked":
+        "Not decoded yet",
+    "signals.decoded":
+        "Decoded",
+    "signals.chapter":
+        "Chapter {n}",
+    "signals.phase.live":
+        "On now",
+    "signals.phase.locked":
+        "Opens in",
+    "signals.phase.past":
+        "Closed",
+    "signals.ch1.title":
+        "Keep the fire through the longest night",
+    "signals.ch1.goal":
+        "Each round of any game is a spark, at most {cap} per person a day (Christmas event games count too). Enough sparks decode the first word.",
+    "signals.ch1.chip":
+        "Why are there seasons? The Earth's axis tilts 23.44°. At the December solstice the northern half leans farthest from the Sun: the shortest day and longest night of the year.",
+    "signals.ch2.title":
+        "Open something new",
+    "signals.ch2.goal":
+        "Each step: a member tries a game they never played or opens a stage; the group's Earth opens a new item; the group completes a stage; or a new friend joins the group (counted once). {need} steps decode the word.",
+    "signals.ch2.chip":
+        "Surprise: the Earth is closest to the Sun (perihelion) right when Việt Nam is coldest. Seasons come from the tilt, not the distance.",
+    "signals.ch3.title":
+        "Fact-check chain",
+    "signals.ch3.goal":
+        "Each day Chíp receives 3 pieces of news about space; 1 is wrong. Pick the wrong one, then read the answer with its source. Take part on {need} of 7 days to decode; right or wrong both count.",
+    "signals.ch3.chip":
+        "Scientists don't believe things straight away: they check with measurements. So do we.",
+    "signals.ch4.title":
+        "Orbit lab",
+    "signals.ch4.goal":
+        "Week of Three Bodies: let three stars pull on each other in the lab. The Orbit Maker badge decodes the last word.",
+    "signals.ch4.chip":
+        "With two bodies pulling on each other, the orbit can be worked out ahead. Add a third and it gets much harder to predict.",
+    "signals.ch4.event":
+        "Week of Three Bodies",
+    "signals.ch4.lab":
+        "Open the lab",
+    "signals.ch4.preparing":
+        "Being prepared",
+    "signals.ship.me":
+        "Just you",
+    "signals.ship.family":
+        "Family",
+    "signals.fire":
+        "{n}/{target} sparks",
+    "signals.fireToday":
+        "You added {n}/{cap} today",
+    "signals.steps":
+        "{n}/{need} steps",
+    "signals.days":
+        "{n}/{need} days taken part",
+    "signals.orbitHolders":
+        "{n} members have the Orbit Maker badge",
+    "signals.play":
+        "Play a game",
+    "signals.signIn":
+        "Sign in to keep your and your group's progress. You can see the calendar without signing in.",
+    "signals.signInCta":
+        "Sign in",
+    "signals.noGroup":
+        "You're decoding on your own. Make a group with friends or family to add sparks together.",
+    "signals.makeGroup":
+        "Make a group",
+    "signals.unavailable":
+        "Progress can't be read right now. The calendar is still right; reload in a few minutes.",
+    "signals.retry":
+        "Try again",
+    "signals.sky.title":
+        "Sky appointments (optional)",
+    "signals.sky.note":
+        "Being there on time is an extra, with the \"I was there\" badge. Decoding a chapter never needs staying up; children, sleep well.",
+    "signals.sky.solstice":
+        "December solstice: the longest night",
+    "signals.sky.perihelion":
+        "Earth closest to the Sun (perihelion)",
+    "signals.sky.meteors":
+        "Quadrantid meteors, peak around 3–4 Jan",
+    "signals.sky.error":
+        "±{n} min",
+    "signals.sky.vn":
+        "Việt Nam time",
+    "signals.fermi.title":
+        "The question mark in the middle",
+    "signals.fermi.locked":
+        "On 14 January the question mark becomes a question.",
+    "signals.fermi.question":
+        "The universe is so big, so why hasn't anyone called us?",
+    "signals.fermi.note":
+        "Physicist Enrico Fermi asked this in 1950; it is called the Fermi paradox. Nobody knows the answer yet, and that's the fun part.",
+    "signals.fermi.answer":
+        "Write what you think",
+    "signals.done.title":
+        "Four Signals decoded",
+    "signals.done.body":
+        "You have the Four Signals badge. The Earth of a group with all 4 words gets a dish antenna 📡.",
+    "signals.decor":
+        "Four Signals dish antenna",
+    "signals.next.title":
+        "Next signal: the night of Tết's first day",
+    "signals.next.body":
+        "An annular solar eclipse at {time} Việt Nam time, seen from South America, the Atlantic and West Africa (not from Việt Nam). See you at the Tết event.",
+    "signals.next.open":
+        "See the Tết event",
+    "signals.share":
+        "Share this word",
+    "signals.shareText":
+        "I just decoded the word “{word}” in Four Signals on Game9K!",
+    "signals.banner.before":
+        "Starts on the solstice night, 21 Dec",
+    "signals.banner.open":
+        "See the signal",
+    "signals.letters":
+        "{n}/4 words",
+    "signals.sources":
+        "Sources",
+    "signals.sources.body":
+        "Solstice, perihelion and eclipse times: computed by the sky-appointment code (NASA JPL orbital elements; NASA GSFC eclipse tables). Meteor shower: IMO calendar.",
+    "signals.group.open":
+        "See the whole campaign",
+    "badge.fourSignals.name":
+        "Four Signals decoder",
+    "badge.fourSignals.desc":
+        "Decode all 4 words of the Four Signals campaign (21 Dec 2026 – 17 Jan 2027).",
 };
 
 export default en;

@@ -5102,6 +5102,144 @@ const vi = {
         "Tôi đã ở đó",
     "badge.astroThere.desc":
         "Mở cảnh 3D đúng giờ {target} sự kiện thiên văn",
+    "signals.kicker":
+        "Chiến dịch 21/12 – 17/01",
+    "signals.title":
+        "Bốn tín hiệu",
+    "signals.tagline":
+        "Đêm Đông chí, Chíp bắt được một tín hiệu lạ từ vũ trụ, gồm 4 mảnh. Mỗi tuần cả nhóm giải mã một mảnh, tức một chữ.",
+    "signals.motto":
+        "Khoa học thật, không bịa",
+    "signals.rules":
+        "Miễn phí. Phần thưởng chỉ là huy hiệu và đồ trang trí; ai làm đủ cũng đạt. Không cần thức khuya.",
+    "signals.diagram":
+        "Sơ đồ: bốn chữ ở bốn góc, nối vào dấu hỏi ở giữa",
+    "signals.locked":
+        "Chưa giải mã",
+    "signals.decoded":
+        "Đã giải mã",
+    "signals.chapter":
+        "Chương {n}",
+    "signals.phase.live":
+        "Đang diễn ra",
+    "signals.phase.locked":
+        "Mở sau",
+    "signals.phase.past":
+        "Đã khép lại",
+    "signals.ch1.title":
+        "Giữ lửa qua đêm dài nhất",
+    "signals.ch1.goal":
+        "Mỗi lượt chơi game bất kỳ là một đốm lửa, tối đa {cap} đốm mỗi người mỗi ngày (game sự kiện Giáng Sinh cũng tính). Góp đủ lửa là giải mã chữ thứ nhất.",
+    "signals.ch1.chip":
+        "Vì sao có mùa? Trục Trái Đất nghiêng 23,44°. Ngày Đông chí, nửa bắc ngả xa Mặt Trời nhất: ngày ngắn nhất, đêm dài nhất năm.",
+    "signals.ch2.title":
+        "Mở thêm điều mới",
+    "signals.ch2.goal":
+        "Mỗi bước: một thành viên thử game chưa chơi bao giờ hoặc mở một chặng; Trái Đất của nhóm mở thêm một mục; nhóm hoàn thành một chặng; hoặc có thêm một bạn mới vào nhóm (chỉ tính một lần). Đủ {need} bước là giải mã.",
+    "signals.ch2.chip":
+        "Lạ chưa: Trái Đất gần Mặt Trời nhất (cận nhật) đúng lúc Việt Nam đang lạnh nhất. Mùa do trục nghiêng, không do khoảng cách.",
+    "signals.ch3.title":
+        "Chuỗi kiểm chứng",
+    "signals.ch3.goal":
+        "Mỗi ngày Chíp nhận 3 tin về vũ trụ, có 1 tin sai. Chọn tin sai rồi xem lời giải kèm nguồn. Tham gia đủ {need}/7 ngày là giải mã, đúng hay sai đều tính.",
+    "signals.ch3.chip":
+        "Nhà khoa học không tin ngay: họ kiểm lại bằng số đo. Mình cũng làm vậy.",
+    "signals.ch4.title":
+        "Phòng thí nghiệm quỹ đạo",
+    "signals.ch4.goal":
+        "Tuần lễ Ba Vật Thể: thử cho ba ngôi sao kéo nhau trong phòng thí nghiệm. Có huy hiệu Nhà quỹ đạo là giải mã chữ cuối.",
+    "signals.ch4.chip":
+        "Hai vật kéo nhau thì quỹ đạo tính trước được. Thêm vật thứ ba, mọi thứ khó đoán hẳn.",
+    "signals.ch4.event":
+        "Tuần lễ Ba Vật Thể",
+    "signals.ch4.lab":
+        "Vào phòng thí nghiệm",
+    "signals.ch4.preparing":
+        "Đang chuẩn bị",
+    "signals.ship.me":
+        "Của riêng bạn",
+    "signals.ship.family":
+        "Gia đình",
+    "signals.fire":
+        "{n}/{target} đốm lửa",
+    "signals.fireToday":
+        "Hôm nay bạn góp {n}/{cap}",
+    "signals.steps":
+        "{n}/{need} bước",
+    "signals.days":
+        "{n}/{need} ngày tham gia",
+    "signals.orbitHolders":
+        "{n} thành viên có huy hiệu Nhà quỹ đạo",
+    "signals.play":
+        "Chơi một game",
+    "signals.signIn":
+        "Đăng nhập để lưu tiến độ của bạn và của nhóm. Chưa đăng nhập vẫn xem được lịch.",
+    "signals.signInCta":
+        "Đăng nhập",
+    "signals.noGroup":
+        "Bạn đang giải mã một mình. Lập nhóm với bạn bè hoặc gia đình để cùng góp lửa.",
+    "signals.makeGroup":
+        "Lập nhóm",
+    "signals.unavailable":
+        "Chưa đọc được tiến độ lúc này. Lịch vẫn đúng; tải lại sau ít phút nhé.",
+    "signals.retry":
+        "Thử lại",
+    "signals.sky.title":
+        "Hẹn giờ trên trời (không bắt buộc)",
+    "signals.sky.note":
+        "Có mặt đúng giờ là phần thêm cho vui, có huy hiệu Tôi đã ở đó. Giải mã chương không cần thức khuya; trẻ em cứ ngủ ngon.",
+    "signals.sky.solstice":
+        "Đông chí: đêm dài nhất năm",
+    "signals.sky.perihelion":
+        "Trái Đất gần Mặt Trời nhất (cận nhật)",
+    "signals.sky.meteors":
+        "Mưa sao băng Quadrantids, đỉnh khoảng 3–4/1",
+    "signals.sky.error":
+        "±{n} phút",
+    "signals.sky.vn":
+        "giờ Việt Nam",
+    "signals.fermi.title":
+        "Dấu hỏi ở giữa",
+    "signals.fermi.locked":
+        "Ngày 14/01, dấu hỏi sẽ thành một câu hỏi.",
+    "signals.fermi.question":
+        "Vũ trụ rộng thế, sao chưa ai gọi mình?",
+    "signals.fermi.note":
+        "Nhà vật lý Enrico Fermi hỏi câu này năm 1950; người ta gọi là nghịch lý Fermi. Chưa ai biết câu trả lời, và đó là phần thú vị.",
+    "signals.fermi.answer":
+        "Viết suy nghĩ của bạn",
+    "signals.done.title":
+        "Giải mã Bốn tín hiệu",
+    "signals.done.body":
+        "Bạn có huy hiệu Giải mã Bốn tín hiệu. Trái Đất của nhóm đủ 4 chữ có thêm chảo ăng-ten 📡.",
+    "signals.decor":
+        "Chảo ăng-ten Bốn tín hiệu",
+    "signals.next.title":
+        "Tín hiệu tiếp theo: đêm Mùng 1 Tết",
+    "signals.next.body":
+        "Nhật thực hình khuyên lúc {time} giờ Việt Nam, thấy ở Nam Mỹ, Đại Tây Dương và Tây Phi (Việt Nam không thấy). Hẹn nhau ở sự kiện Tết nhé.",
+    "signals.next.open":
+        "Xem sự kiện Tết",
+    "signals.share":
+        "Chia sẻ chữ này",
+    "signals.shareText":
+        "Mình vừa giải mã chữ “{word}” trong Bốn tín hiệu trên Game9K!",
+    "signals.banner.before":
+        "Bắt đầu đêm Đông chí, 21/12",
+    "signals.banner.open":
+        "Xem tín hiệu",
+    "signals.letters":
+        "{n}/4 chữ",
+    "signals.sources":
+        "Nguồn số liệu",
+    "signals.sources.body":
+        "Giờ Đông chí, cận nhật, nhật thực: tính bằng mã Hẹn giờ thiên văn (phần tử quỹ đạo NASA JPL; bảng nhật thực NASA GSFC). Mưa sao băng: lịch IMO.",
+    "signals.group.open":
+        "Xem cả chiến dịch",
+    "badge.fourSignals.name":
+        "Giải mã Bốn tín hiệu",
+    "badge.fourSignals.desc":
+        "Giải mã đủ 4 chữ của chiến dịch Bốn tín hiệu (21/12/2026 – 17/01/2027).",
 };
 
 export type TranslationKey = keyof typeof vi;
