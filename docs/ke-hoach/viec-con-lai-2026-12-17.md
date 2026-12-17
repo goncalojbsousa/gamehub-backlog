@@ -74,14 +74,17 @@ Tester mục 5: tìm "bắn súng" ra 0 game, Đua xe chỉ có 20 game.
 ## C. Chờ chủ dự án quyết hoặc làm
 
 1. Gộp lên main: đợt H1 và game Noel (cần kịp 24/12), sau khi PM gộp và kiểm tra.
-2. Thu gọn IGDB (tester mục 2): bỏ khối "Game đáng chờ" ở trang chủ, gộp kết quả IGDB ở `/search` thành một dòng, cắt danh sách nền tảng còn khoảng 8.
-3. "campus 3D 4.0.0" trong mục Đua xe: đổi tên, đổi mục hay ẩn.
+2. IGDB, chủ dự án đã quyết ngày 17/12: giữ khối "Game đáng chờ" ở trang chủ để xem danh sách; bỏ mọi phần game PC/console khác (kết quả IGDB và bộ lọc ở `/search`, ô tìm kiếm thanh điều hướng, mục menu và trang `/pc`). Đã giao S12.
+3. "campus 3D 4.0.0": chủ dự án muốn ảnh bìa đẹp hơn (17/12). Cảnh 3D tải GLB từ www.gstatic.com, bản chạy thật ở khanh-campus-3d.vercel.app; cả hai host đang bị mạng phiên chặn, cần chủ dự án duyệt mở để chụp ảnh từ game.
 4. Câu St 1,31 trên trang chơi: báo cáo ngày 17/12 thấy nó "lạc lõng trong menu" trên `/play/6z0zgn4rj`. Đây là tuyên ngôn đã duyệt, nên giữ, trừ khi chủ dự án muốn dời.
 5. Steel Storm: chờ tác giả cấp giấy phép MIT.
 6. Thử chơi chung Xe ủi tuyết qua P2P trên hai điện thoại thật.
 7. Biến môi trường Vercel: GROQ_API_KEY, CRON_SECRET, VAPID, AUTH_ZALO_*, RESEND_API_KEY, EXPERT_MAIL_FROM.
 8. Vercel bị giới hạn số lần build mỗi ngày: deploy merge PR #120 bị chặn. PM đã hẹn kiểm tra ngày 18/12.
 9. Thêm file LICENSE vào repo syntblockchain/TopoTanks (của chủ dự án) cho rõ ràng.
+10. Đã xong 17/12: `/about` bỏ khối "Về Game9K / Game hay đã chọn lọc…" (a8f06a9).
+11. GameFactory-3A (khanhlegood11): đã xem, bỏ qua. Đây là bộ công cụ AI làm game cho UE5/Unity/Godot (Apache-2.0), không phải một game; phần web chỉ có vài demo thử camera three.js, không chơi được như game.
+12. S14 cần `api.gamepix.com` (số phiếu và hỗ trợ điện thoại) để lọc game kỹ hơn; tạm làm tiếp bằng feed.
 
 ## D. Sau H1
 
