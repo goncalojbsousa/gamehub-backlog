@@ -1,4 +1,4 @@
-import { playPath } from '@/src/data/own-games';
+import { playHref } from '@/src/components/play/play-extras';
 import type { MetadataRoute } from 'next';
 import { PLAYCOMBO_CATEGORIES, cardImageUrl } from '@/src/data/playcombo';
 import { playableGames } from '@/src/lib/catalog/studio';
@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...categories.map((c) => ({ url: `${SITE_URL}/games?category=${c.id}` })),
         ...games.map((g) => {
             const image = cardImageUrl(g.image, 600);
-            return { url: `${SITE_URL}${playPath(g.id)}`, ...(image ? { images: [xml(new URL(image, SITE_URL).href)] } : {}) };
+            return { url: `${SITE_URL}${playHref(g.id, g.title)}`, ...(image ? { images: [xml(new URL(image, SITE_URL).href)] } : {}) };
         }),
     ];
 }
