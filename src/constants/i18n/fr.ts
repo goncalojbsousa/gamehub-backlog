@@ -3366,6 +3366,12 @@ const fr: Catalogue = {
         "Plus",
     "workshop.tourStop":
         "Arrêter la visite ({s} s)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Chaque groupe est une planète de l'univers 9K. Jouez ensemble pour la faire grandir.",
@@ -4443,6 +4449,100 @@ const fr: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Un nouveau groupe commence son voyage depuis la Terre.",
+    "j4.settings.family":
+        "Un groupe familial n’a pas de message d’accueil et n’apparaît jamais sur la carte 9K.",
+    "j4.stage.earth":
+        "La Terre",
+    "j4.stage.moon":
+        "La Lune",
+    "j4.stage.mars":
+        "Mars",
+    "j4.stage.venus":
+        "Vénus",
+    "j4.stage.mercury":
+        "Mercure",
+    "j4.stage.jupiter":
+        "Jupiter",
+    "j4.stage.saturn":
+        "Saturne",
+    "j4.stage.uranus":
+        "Uranus",
+    "j4.stage.neptune":
+        "Neptune",
+    "j4.stage.sun":
+        "Le Soleil",
+    "j4.stage.finished":
+        "Saison 1 terminée",
+    "j4.universe.intro":
+        "Chaque groupe est un vaisseau qui parcourt les 10 étapes du système solaire. Voici combien de vaisseaux sont à chaque étape.",
+    "j4.universe.road":
+        "La route des 10 étapes",
+    "j4.universe.total":
+        "{n} vaisseaux en route",
+    "j4.universe.ships":
+        "vaisseaux",
+    "j4.universe.stage":
+        "Étape {n} · {name}",
+    "j4.universe.building":
+        "Le vaisseau est en construction",
+    "j4.universe.expected":
+        "Prévue le {date}",
+    "j4.universe.stageNo":
+        "Étape {n}",
+    "j4.universe.buildingShort":
+        "En construction",
+    "j4.universe.roadNote":
+        "Les vaisseaux sont des groupes d’amis, des groupes familiaux et des joueurs seuls. Seuls les totaux sont comptés, aucun nom n’est affiché.",
+    "j4.universe.stamps":
+        "Tampons : {done}/{all} étapes",
+    "j4.universe.sort.stage":
+        "Les plus avancés",
+    "j4.universe.groupsTitle":
+        "Groupes d’amis sur la carte",
+    "j4.universe.groupsNote":
+        "Seulement les groupes d’amis qui ont activé « Afficher sur la carte ». Les groupes familiaux n’apparaissent jamais.",
+    "j4.universe.empty":
+        "Aucun groupe d’amis ne s’affiche encore sur la carte.",
+    "j4.universe.signIn":
+        "Connecte-toi pour voir les groupes d’amis sur la carte et donner des cœurs.",
+    "j4.decor.noel":
+        "🎄 Décorations de Noël",
+    "j4.decor.tet":
+        "🌸 Décorations du Nouvel An lunaire",
+    "j4.decor.trungthu":
+        "🏮 Décorations de la mi-automne",
+    "j4.decor.until":
+        "Rangées après le {date}",
+    "j4.decor.item.fir_star":
+        "Sapin avec une étoile",
+    "j4.decor.item.roof_snow":
+        "Neige sur les toits",
+    "j4.decor.item.string_lights":
+        "Guirlandes lumineuses",
+    "j4.decor.item.mai_tree":
+        "Fleurs d’abricotier jaune",
+    "j4.decor.item.dao_tree":
+        "Fleurs de pêcher roses",
+    "j4.decor.item.red_lanterns":
+        "Lanternes rouges",
+    "j4.decor.item.star_lantern":
+        "Lanternes étoiles",
+    "j4.decor.item.mooncake":
+        "Gâteaux de lune",
+    "j4.decor.item.full_moon":
+        "Pleine lune",
+    "j4.story.progress":
+        "{done}/{all} étapes terminées",
+    "j4.story.locked":
+        "S’ouvre quand le vaisseau atteint l’étape {n} : {name}",
+    "j4.story.lockedText":
+        "Ce chapitre s’ouvre quand le vaisseau du groupe atteint l’étape {n} : {name}.",
+    "j4.story.nextAt":
+        "Le prochain chapitre s’ouvre quand le vaisseau atteint l’étape {n} : {name}. Jouez ensemble pour ajouter de l’XP.",
+    "j4.story.allOpen":
+        "Le groupe a ouvert tous les chapitres disponibles. De nouveaux chapitres arriveront avec les nouvelles étapes.",
     "s7.badges.title":
         "Badges de groupe",
     "s7.badges.planet":

@@ -3366,6 +3366,12 @@ const ru: Catalogue = {
         "Ещё",
     "workshop.tourStop":
         "Остановить тур ({s} с)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Каждая группа — планета во вселенной 9K. Играйте вместе, чтобы она росла.",
@@ -4443,6 +4449,100 @@ const ru: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Новая группа начинает путешествие с Земли.",
+    "j4.settings.family":
+        "У семейной группы нет приветствия, и она никогда не появляется на карте 9K.",
+    "j4.stage.earth":
+        "Земля",
+    "j4.stage.moon":
+        "Луна",
+    "j4.stage.mars":
+        "Марс",
+    "j4.stage.venus":
+        "Венера",
+    "j4.stage.mercury":
+        "Меркурий",
+    "j4.stage.jupiter":
+        "Юпитер",
+    "j4.stage.saturn":
+        "Сатурн",
+    "j4.stage.uranus":
+        "Уран",
+    "j4.stage.neptune":
+        "Нептун",
+    "j4.stage.sun":
+        "Солнце",
+    "j4.stage.finished":
+        "Сезон 1 пройден",
+    "j4.universe.intro":
+        "Каждая группа — это корабль, который проходит 10 этапов Солнечной системы. Здесь видно, сколько кораблей на каждом этапе.",
+    "j4.universe.road":
+        "Путь из 10 этапов",
+    "j4.universe.total":
+        "{n} кораблей в пути",
+    "j4.universe.ships":
+        "кораблей",
+    "j4.universe.stage":
+        "Этап {n} · {name}",
+    "j4.universe.building":
+        "Корабль ещё строится",
+    "j4.universe.expected":
+        "Ожидается {date}",
+    "j4.universe.stageNo":
+        "Этап {n}",
+    "j4.universe.buildingShort":
+        "Строится",
+    "j4.universe.roadNote":
+        "Корабли — это группы друзей, семейные группы и одиночные игроки. Считаются только итоги, имена не показываются.",
+    "j4.universe.stamps":
+        "Печати: {done}/{all} этапов",
+    "j4.universe.sort.stage":
+        "Дальше всех",
+    "j4.universe.groupsTitle":
+        "Группы друзей на карте",
+    "j4.universe.groupsNote":
+        "Только группы друзей, включившие «Показывать на карте». Семейные группы не показываются никогда.",
+    "j4.universe.empty":
+        "Пока ни одна группа друзей не показывается на карте.",
+    "j4.universe.signIn":
+        "Войдите, чтобы видеть группы друзей на карте и дарить сердечки.",
+    "j4.decor.noel":
+        "🎄 Рождественские украшения",
+    "j4.decor.tet":
+        "🌸 Украшения к Лунному Новому году",
+    "j4.decor.trungthu":
+        "🏮 Украшения к празднику середины осени",
+    "j4.decor.until":
+        "Уберутся после {date}",
+    "j4.decor.item.fir_star":
+        "Ель со звездой",
+    "j4.decor.item.roof_snow":
+        "Снег на крышах",
+    "j4.decor.item.string_lights":
+        "Мерцающие гирлянды",
+    "j4.decor.item.mai_tree":
+        "Жёлтый цветущий абрикос",
+    "j4.decor.item.dao_tree":
+        "Розовый цветущий персик",
+    "j4.decor.item.red_lanterns":
+        "Красные фонарики",
+    "j4.decor.item.star_lantern":
+        "Фонарики-звёзды",
+    "j4.decor.item.mooncake":
+        "Лунные пряники",
+    "j4.decor.item.full_moon":
+        "Полная луна",
+    "j4.story.progress":
+        "Пройдено этапов: {done}/{all}",
+    "j4.story.locked":
+        "Откроется, когда корабль доберётся до этапа {n}: {name}",
+    "j4.story.lockedText":
+        "Эта глава откроется, когда корабль группы доберётся до этапа {n}: {name}.",
+    "j4.story.nextAt":
+        "Следующая глава откроется, когда корабль доберётся до этапа {n}: {name}. Играйте вместе, чтобы добавить XP.",
+    "j4.story.allOpen":
+        "Группа открыла все доступные главы. Новые главы появятся вместе с новыми этапами.",
     "s7.badges.title":
         "Значки группы",
     "s7.badges.planet":

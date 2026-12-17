@@ -1,7 +1,10 @@
 /**
  * S2 · 9K universe (server; no auth imports — routes resolve the player).
+ * J4 (H6): "which stage each ship is on". A group shows its stamps (completed stages in
+ * "JourneyStage"), never coordinates or a theme; the totals of every stage come from
+ * `stageTotals()` of the journey.
  *
- * Reads the planet columns of FriendGroup (written by S1) and never writes them.
+ * Reads FriendGroup and JourneyStage and never writes them.
  * Hearts, Hành tinh tuần and reports are S2's tables (migration 20261221090000_universe_hearts);
  * the database enforces 3 hearts a week, one per planet, none to your own group.
  * Nothing here returns a member's nickname, email or player id.
@@ -9,14 +12,17 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
 import { gameLookup } from '@/src/lib/catalog/studio';
+import { stageTotals } from '@/src/lib/journey/server';
+import { seasonalDecorOn, vnDayOf } from '@/src/lib/friends/seasonal-decor';
 import {
     GROUP_GAME_DAYS,
     GROUP_GAME_MIN_PLAYERS,
     HEARTS_PER_WEEK,
     PAGE_SIZE,
     heartError,
-    planetTheme,
+    shipStop,
     shownMembers,
+    stageStops,
     weekOf,
     type GroupGame,
     type PlanetVisit,
@@ -24,6 +30,7 @@ import {
     type ReportReason,
     type UniversePage,
     type UniverseSort,
+    type UniverseStops,
     type WeekPlanet,
 } from './rules';
 
@@ -36,17 +43,13 @@ export class UniverseError extends Error {
 interface PlanetRow {
     id: string;
     name: string;
-    planetTheme: string | null;
-    planetLevel: number;
-    posX: number;
-    posY: number;
-    posZ: number;
+    done: number;
     members: number;
     hearts: number;
 }
 
-/** Only friend groups that turned the map on and have a place: a family group never shows. */
-const VISIBLE = Prisma.sql`g."kind" = 'FRIENDS' AND g."onMap" AND g."posX" IS NOT NULL`;
+/** Only friend groups that turned the map on: a family group never shows (and the database refuses onMap for one). */
+const VISIBLE = Prisma.sql`g."kind" = 'FRIENDS' AND g."onMap"`;
 
 const weekDate = (week: string) => new Date(`${week}T00:00:00Z`);
 
@@ -54,11 +57,8 @@ function toPublic(r: PlanetRow, mine: Set<string>, hearted: Set<string>): Public
     return {
         id: r.id,
         name: r.name,
-        theme: planetTheme(r.id, r.planetTheme).id,
-        level: Number(r.planetLevel),
-        x: Number(r.posX),
-        y: Number(r.posY),
-        z: Number(r.posZ),
+        done: Number(r.done),
+        stage: shipStop(Number(r.done)),
         members: shownMembers(Number(r.members)),
         hearts: Number(r.hearts),
         mine: mine.has(r.id),
@@ -67,27 +67,40 @@ function toPublic(r: PlanetRow, mine: Set<string>, hearted: Set<string>): Public
 }
 
 const planetColumns = (week: string) => Prisma.sql`
-    g."id", g."name", g."planetTheme", g."planetLevel", g."posX", g."posY", g."posZ",
+    g."id", g."name",
+    (SELECT count(j."completedAt") FROM "JourneyStage" j WHERE j."groupId" = g."id")::int AS "done",
     (SELECT count(*) FROM "FriendGroupMember" m WHERE m."groupId" = g."id")::int AS "members",
     (SELECT count(*) FROM "PlanetHeart" h WHERE h."groupId" = g."id" AND h."weekStart" = ${week}::date)::int AS "hearts"`;
 
-/** My groups (any kind: for the ring and "near my group") and the hearts I gave this week. */
+/** My groups (for the "(bạn)" mark; no heart button on them) and the hearts I gave this week. */
 async function myState(playerId: string, week: string) {
     const [groups, given] = await Promise.all([
-        prisma.friendGroupMember.findMany({
-            where: { playerId },
-            orderBy: { joinedAt: 'asc' },
-            select: { group: { select: { id: true, kind: true, posX: true, posY: true, posZ: true } } },
-        }),
+        prisma.friendGroupMember.findMany({ where: { playerId }, select: { groupId: true } }),
         prisma.planetHeart.findMany({ where: { playerId, weekStart: weekDate(week) }, select: { groupId: true } }),
     ]);
-    const home = groups.map((g) => g.group).find((g) => g.kind === 'FRIENDS' && g.posX !== null) ?? groups.map((g) => g.group).find((g) => g.posX !== null);
     return {
-        mine: new Set(groups.map((g) => g.group.id)),
+        mine: new Set(groups.map((g) => g.groupId)),
         hearted: new Set(given.map((h) => h.groupId)),
         heartsLeft: Math.max(0, HEARTS_PER_WEEK - given.length),
-        home: home ? { x: home.posX!, y: home.posY!, z: home.posZ! } : null,
     };
+}
+
+/**
+ * Ships on each stop of the road, for everyone (signed in or not): totals only.
+ * A group whose journey page was never opened has no "JourneyStage" row yet; it is
+ * still a ship at stage 1 (its XP already counts), so it is added there.
+ */
+export async function universeStops(): Promise<UniverseStops> {
+    const [totals, fresh] = await Promise.all([
+        stageTotals(),
+        prisma.$queryRaw<{ n: number }[]>`
+            SELECT count(*)::int AS "n" FROM "FriendGroup" g
+             WHERE NOT EXISTS (SELECT 1 FROM "JourneyStage" j WHERE j."groupId" = g."id")`,
+    ]);
+    const groups = [...totals.groups];
+    groups[0] = (groups[0] ?? 0) + Number(fresh[0]?.n ?? 0);
+    const stops = stageStops({ groups, players: totals.players });
+    return { stops, ships: stops.reduce((sum, s) => sum + s.total, 0) };
 }
 
 /** Picks this week's Hành tinh tuần once (from last week's hearts), then reads it. */
@@ -100,23 +113,20 @@ async function planetsOfWeek(week: string): Promise<WeekPlanet[]> {
          ORDER BY w."rank"`;
     return rows.map((r) => {
         const p = toPublic(r, new Set(), new Set());
-        return { rank: Number(r.rank), hearts: Number(r.weekHearts), planet: { id: p.id, name: p.name, theme: p.theme, level: p.level, x: p.x, y: p.y, z: p.z } };
+        return { rank: Number(r.rank), hearts: Number(r.weekHearts), planet: { id: p.id, name: p.name, done: p.done, stage: p.stage } };
     });
 }
 
 export async function listPlanets(playerId: string, sortAsked: UniverseSort | null, page: number, now = new Date()): Promise<UniversePage> {
     const week = weekOf(now);
     const me = await myState(playerId, week);
-    const sort: UniverseSort = sortAsked ?? (me.home ? 'near' : 'level');
-    const near = me.home ?? { x: 0, y: 0, z: 0 };
+    const sort: UniverseSort = sortAsked ?? 'stage';
     const order =
-        sort === 'near'
-            ? Prisma.sql`(g."posX" - ${near.x}) * (g."posX" - ${near.x}) + (g."posY" - ${near.y}) * (g."posY" - ${near.y}) + (g."posZ" - ${near.z}) * (g."posZ" - ${near.z}), g."id"`
+        sort === 'stage'
+            ? Prisma.sql`"done" DESC, g."planetXp" DESC, g."id"`
             : sort === 'new'
               ? Prisma.sql`g."createdAt" DESC, g."id"`
-              : sort === 'level'
-                ? Prisma.sql`g."planetLevel" DESC, g."planetXp" DESC, g."id"`
-                : Prisma.sql`"hearts" DESC, g."planetLevel" DESC, g."id"`;
+              : Prisma.sql`"hearts" DESC, "done" DESC, g."id"`;
     const [rows, count, week3] = await Promise.all([
         prisma.$queryRaw<PlanetRow[]>`
             SELECT ${planetColumns(week)} FROM "FriendGroup" g
@@ -174,7 +184,14 @@ export async function visitPlanet(playerId: string, groupId: string, now = new D
         prisma.planetReport.findUnique({ where: { groupId_playerId: { groupId, playerId } }, select: { groupId: true } }),
         prisma.friendGroup.findUnique({ where: { id: groupId }, select: { planetGreeting: true } }),
     ]);
-    return { planet: toPublic(row, me.mine, me.hearted), games, heartsLeft: me.heartsLeft, reported: Boolean(report), greeting: greet?.planetGreeting ?? null };
+    return {
+        planet: toPublic(row, me.mine, me.hearted),
+        games,
+        heartsLeft: me.heartsLeft,
+        reported: Boolean(report),
+        greeting: greet?.planetGreeting ?? null,
+        festival: seasonalDecorOn(vnDayOf(now))?.festival ?? null,
+    };
 }
 
 /** One heart for a planet this week. The database refuses a 4th heart, a 2nd one to the same planet and one to my own group. */

@@ -217,7 +217,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                         {t('friends.create')}
                     </button>
                 </div>
-                {full ? <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.tooMany')}</p> : <p className="mt-2 text-xs text-color_text_sec">🪐 {t('s1.newCoords')}</p>}
+                {full ? <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.tooMany')}</p> : <p className="mt-2 text-xs text-color_text_sec">🌍 {t('j4.friends.newEarth')}</p>}
             </section>
 
             {family ? (

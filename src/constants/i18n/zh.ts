@@ -3366,6 +3366,12 @@ const zh: Catalogue = {
         "更多",
     "workshop.tourStop":
         "停止巡游（{s} 秒）",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "每个小组都是9K宇宙中的一颗星球。一起玩，让星球成长。",
@@ -4443,6 +4449,100 @@ const zh: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "新小组从地球开始旅程。",
+    "j4.settings.family":
+        "家庭小组没有问候语，也永远不会出现在 9K 地图上。",
+    "j4.stage.earth":
+        "地球",
+    "j4.stage.moon":
+        "月球",
+    "j4.stage.mars":
+        "火星",
+    "j4.stage.venus":
+        "金星",
+    "j4.stage.mercury":
+        "水星",
+    "j4.stage.jupiter":
+        "木星",
+    "j4.stage.saturn":
+        "土星",
+    "j4.stage.uranus":
+        "天王星",
+    "j4.stage.neptune":
+        "海王星",
+    "j4.stage.sun":
+        "太阳",
+    "j4.stage.finished":
+        "第 1 季已完成",
+    "j4.universe.intro":
+        "每个小组都是一艘穿越太阳系 10 个阶段的飞船。这里是每个阶段上的飞船数量。",
+    "j4.universe.road":
+        "10 个阶段的航线",
+    "j4.universe.total":
+        "{n} 艘飞船正在旅途中",
+    "j4.universe.ships":
+        "艘飞船",
+    "j4.universe.stage":
+        "第 {n} 阶段 · {name}",
+    "j4.universe.building":
+        "飞船正在建造中",
+    "j4.universe.expected":
+        "预计 {date}",
+    "j4.universe.stageNo":
+        "第 {n} 阶段",
+    "j4.universe.buildingShort":
+        "建造中",
+    "j4.universe.roadNote":
+        "飞船包括好友小组、家庭小组和单人玩家。只统计总数，不显示任何名字。",
+    "j4.universe.stamps":
+        "印章：{done}/{all} 个阶段",
+    "j4.universe.sort.stage":
+        "走得最远",
+    "j4.universe.groupsTitle":
+        "地图上的好友小组",
+    "j4.universe.groupsNote":
+        "仅显示开启了“在地图上显示”的好友小组。家庭小组永远不会显示。",
+    "j4.universe.empty":
+        "还没有好友小组在地图上显示。",
+    "j4.universe.signIn":
+        "登录后可查看地图上的好友小组并送出爱心。",
+    "j4.decor.noel":
+        "🎄 圣诞装饰",
+    "j4.decor.tet":
+        "🌸 春节装饰",
+    "j4.decor.trungthu":
+        "🏮 中秋装饰",
+    "j4.decor.until":
+        "{date} 后自动收起",
+    "j4.decor.item.fir_star":
+        "带星星的冷杉树",
+    "j4.decor.item.roof_snow":
+        "屋顶上的雪",
+    "j4.decor.item.string_lights":
+        "闪烁的彩灯串",
+    "j4.decor.item.mai_tree":
+        "黄梅树",
+    "j4.decor.item.dao_tree":
+        "粉色桃花",
+    "j4.decor.item.red_lanterns":
+        "红灯笼",
+    "j4.decor.item.star_lantern":
+        "星星灯笼",
+    "j4.decor.item.mooncake":
+        "月饼",
+    "j4.decor.item.full_moon":
+        "满月",
+    "j4.story.progress":
+        "已完成 {done}/{all} 个阶段",
+    "j4.story.locked":
+        "飞船到达第 {n} 阶段（{name}）时开启",
+    "j4.story.lockedText":
+        "小组的飞船到达第 {n} 阶段（{name}）时，本章开启。",
+    "j4.story.nextAt":
+        "飞船到达第 {n} 阶段（{name}）时开启下一章。一起玩来贡献 XP 吧。",
+    "j4.story.allOpen":
+        "小组已开启目前所有章节。新章节将随新阶段推出。",
     "s7.badges.title":
         "小组徽章",
     "s7.badges.planet":

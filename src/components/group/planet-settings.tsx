@@ -2,10 +2,11 @@
 
 /**
  * S1 · N11: planet settings for the owner and up to two deputies. Loaded only for them.
- *  - theme: among the scenes the planet has unlocked;
+ * J4 (H6) took out the theme ("Giao diện") and the coordinates ("Toạ độ"): every group's
+ * planet is the Earth. What is left:
  *  - greeting (friend groups): one line, 120 characters, read by visitors;
  *  - show on the 9K map (friend groups, off by default; a family group never shows);
- *  - deputies (owner only, two at most); new coordinates once in the first 24 hours (owner).
+ *  - deputies (owner only, two at most).
  * Every change goes in the planet log the whole group reads.
  */
 
@@ -13,9 +14,7 @@ import { useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
-import { GROUP_THEMES, planetImage } from '@/src/lib/planet/themes';
 import { GREETING_MAX } from '@/src/lib/friends/planet-text';
-import { themeLabel } from './planet-bits';
 import { api, card, input, secondary, useFriendsError } from '@/src/app/friends/friends-shared';
 
 interface Props {
@@ -25,11 +24,12 @@ interface Props {
     planet: PlanetView;
     busy: boolean;
     onChanged: () => Promise<void>;
-    onMove: () => Promise<void>;
+    /** @deprecated J4: coordinates are gone; kept so the group page still compiles. Unused. */
+    onMove?: () => Promise<void>;
 }
 
-export default function PlanetSettings({ groupId, kind, owner, planet, busy, onChanged, onMove }: Props) {
-    const { t, locale } = useLanguage();
+export default function PlanetSettings({ groupId, kind, owner, planet, busy, onChanged }: Props) {
+    const { t } = useLanguage();
     const errorText = useFriendsError();
     const [greeting, setGreeting] = useState(planet.greeting ?? '');
     const [working, setWorking] = useState(false);
@@ -60,29 +60,7 @@ export default function PlanetSettings({ groupId, kind, owner, planet, busy, onC
                 <span aria-hidden className="text-color_text_sec transition-transform group-open:rotate-90">▸</span>
             </summary>
 
-            <fieldset className="mt-4">
-                <legend className="text-sm font-medium text-color_text">{t('s1.setTheme')}</legend>
-                <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6 xl:grid-cols-8">
-                    {planet.unlocked.map((id) => {
-                        const active = id === planet.theme;
-                        return (
-                            <button
-                                key={id}
-                                type="button"
-                                aria-pressed={active}
-                                disabled={off || active}
-                                title={themeLabel(id, locale)}
-                                onClick={() => void patch({ theme: id })}
-                                className={`overflow-hidden rounded-lg border-2 bg-stone-900 ${active ? 'border-emerald-500' : 'border-transparent hover:border-border_detail'}`}
-                            >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={planetImage(id, 600)} alt={themeLabel(id, locale)} width={72} height={72} loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
-                            </button>
-                        );
-                    })}
-                </div>
-                <p className="mt-2 text-xs text-color_text_sec">{t('s1.setThemeLocked', { open: planet.unlocked.length, all: GROUP_THEMES.length })}</p>
-            </fieldset>
+            {family ? <p className="mt-3 text-xs text-color_text_sec">{t('j4.settings.family')}</p> : null}
 
             {family ? null : (
                 <>
@@ -135,17 +113,6 @@ export default function PlanetSettings({ groupId, kind, owner, planet, busy, onC
                             ))}
                     </ul>
                 </fieldset>
-            ) : null}
-
-            {owner && planet.canMove && planet.moveUntil ? (
-                <div className="mt-4">
-                    <button type="button" className={secondary} disabled={off} onClick={() => void onMove()}>
-                        {t('s1.move')}
-                    </button>
-                    <p className="mt-1 text-xs text-color_text_sec">
-                        {t('s1.moveHint', { time: new Date(planet.moveUntil).toLocaleString(locale, { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'numeric' }) })}
-                    </p>
-                </div>
             ) : null}
 
             {note ? (

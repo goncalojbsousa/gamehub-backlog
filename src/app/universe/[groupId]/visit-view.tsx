@@ -1,9 +1,10 @@
 'use client';
 
 /**
- * N10 · `/universe/[groupId]`: a planet seen from outside. Picture (3D on tap), name,
- * coordinates, level, size, hearts; the games its members play together; a quiet report
- * link at the bottom. No member names, no join button, no invite code.
+ * N10 · `/universe/[groupId]`: a friend group seen from outside. After J4 (H6): its Earth
+ * (3D on tap), name, the stage its ship is on and its stamps, size, hearts, the festival
+ * decorations of the season; the games its members play together; a quiet report link at
+ * the bottom. No coordinates, no member names, no join button, no invite code.
  */
 
 import Link from 'next/link';
@@ -13,9 +14,15 @@ import { FaFlag, FaHeart } from 'react-icons/fa';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
-import { REPORT_REASONS, planetTheme, type PlanetVisit, type ReportReason } from '@/src/lib/universe/rules';
+import { PLANET_THEMES, groupPlanetTheme } from '@/src/lib/planet/themes';
+import { STAGE_COUNT } from '@/src/lib/journey/stages';
+import { REPORT_REASONS, type PlanetVisit, type ReportReason } from '@/src/lib/universe/rules';
 import { HeartButton } from '@/src/components/universe/heart-button';
-import { Coords, UniverseNotice, api, card, secondary, useUniverseError } from '@/src/components/universe/shared';
+import { Stamps, useStopName } from '@/src/components/universe/stage-road';
+import { UniverseNotice, api, card, secondary, useUniverseError } from '@/src/components/universe/shared';
+
+/** Every group's planet is the Earth (J4). */
+const EARTH = PLANET_THEMES.find((x) => x.id === 'earth') ?? groupPlanetTheme('earth');
 
 const REASON_LABEL: Record<ReportReason, TranslationKey> = {
     NAME: 'universe.reason.NAME',
@@ -69,6 +76,7 @@ export function VisitView({ id }: { id: string }) {
     const { t } = useLanguage();
     const { status } = useSession();
     const errorText = useUniverseError();
+    const stopName = useStopName();
     const [visit, setVisit] = useState<PlanetVisit | null>(null);
     const [error, setError] = useState<string | null>(null);
 
@@ -105,7 +113,6 @@ export function VisitView({ id }: { id: string }) {
     }
 
     const p = visit.planet;
-    const theme = planetTheme(p.id, p.theme);
     const given = (heartsLeft: number, hearts: number) => setVisit((v) => (v ? { ...v, heartsLeft, planet: { ...v.planet, hearted: true, hearts } } : v));
 
     return (
@@ -113,19 +120,24 @@ export function VisitView({ id }: { id: string }) {
             {back}
             <h1 className="mt-1 break-words text-2xl font-bold text-color_text sm:text-3xl">{p.name}</h1>
             {visit.greeting ? <p className="mt-1 break-words text-color_text_sec">“{visit.greeting}”</p> : null}
+            <p className="mt-2 font-medium text-color_text">
+                {p.stage > STAGE_COUNT ? stopName(p.stage) : t('j4.universe.stage', { n: p.stage, name: stopName(p.stage) })}
+            </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-                <Coords x={p.x} y={p.y} z={p.z} />
-                <span className="rounded-md bg-color_main px-2 py-0.5 text-sm text-color_text">{t('universe.level', { n: p.level })}</span>
+                <Stamps done={p.done} className="rounded-md bg-color_main px-2 py-1" />
                 <span className="rounded-md bg-color_main px-2 py-0.5 text-sm text-color_text">
                     {p.members === null ? t('universe.membersFew') : t('universe.members', { n: p.members })}
                 </span>
                 <span className="flex items-center gap-1 rounded-md bg-color_main px-2 py-0.5 text-sm text-rose-600">
                     <FaHeart aria-hidden /> {p.hearts}
                 </span>
+                {visit.festival ? (
+                    <span className="rounded-md bg-color_main px-2 py-0.5 text-sm text-color_text">{t(`j4.decor.${visit.festival}` as TranslationKey)}</span>
+                ) : null}
             </div>
 
             <div className="mt-4">
-                <PlanetStage theme={theme} groupName={p.name} />
+                <PlanetStage theme={EARTH} groupName={p.name} />
             </div>
 
             <div className="mt-4">
