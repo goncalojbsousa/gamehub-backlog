@@ -21,6 +21,8 @@ import { StudioExpert } from './studio-expert';
 import { StudioGuide } from './studio-guide';
 import { StudioEdit, StudioJoin, StudioMembers } from './studio-members';
 import { useStudioCopy } from './copy';
+import { RuleChips } from '@/src/components/studio/rule-chips';
+import { SubmissionThread } from '@/src/components/studio/submission-thread';
 
 export function StudioView() {
     const { t } = useLanguage();
@@ -145,6 +147,7 @@ export function StudioView() {
                                             {g.failedGates.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
                                         </p>
                                     )}
+                                    <RuleChips codes={g.ruleCodes} label={c.rulesCited} />
                                     {g.reviewerNote && (
                                         <p className="mt-2 whitespace-pre-line rounded-md bg-color_main px-3 py-2 text-sm text-color_text">
                                             <span className="font-semibold">{t('studio.note')}: </span>
@@ -165,6 +168,9 @@ export function StudioView() {
                                         <Link href={`/studio/submit?id=${g.id}`} className={`${secondary} mt-2 inline-block`}>
                                             {t(g.status === 'REJECTED' ? 'studio.resubmitOnce' : 'studio.resubmit')}
                                         </Link>
+                                    )}
+                                    {(g.canMessage || g.messages > 0) && (
+                                        <SubmissionThread endpoint={`/api/studio/submissions/${g.id}/messages`} side="STUDIO" count={g.messages} />
                                     )}
                                     {g.canWithdraw && (
                                         <button type="button" disabled={busy} onClick={() => void withdraw(g.id)} className="mt-1 block min-h-11 text-sm text-color_text_sec underline underline-offset-4 hover:text-color_text">

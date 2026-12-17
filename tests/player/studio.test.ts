@@ -97,7 +97,9 @@ test('review transitions follow the spec', () => {
     assert.deepEqual(reviewTransition('IN_QA', 'approve', null, { ...allPass, tech: 'fail' }), { ok: false, error: 'gates_required' });
     assert.deepEqual(reviewTransition('IN_QA', 'changes'), { ok: false, error: 'note_required' });
     assert.deepEqual(reviewTransition('IN_QA', 'reject', '  '), { ok: false, error: 'note_required' });
-    assert.deepEqual(reviewTransition('IN_QA', 'reject', 'Có quảng cáo chen giữa màn.'), { ok: true, to: 'REJECTED' });
+    // P0: sending a game back names the rule it breaks.
+    assert.deepEqual(reviewTransition('IN_QA', 'reject', 'Có quảng cáo chen giữa màn.'), { ok: false, error: 'rules_required' });
+    assert.deepEqual(reviewTransition('IN_QA', 'reject', 'Có quảng cáo chen giữa màn.', {}, ['G9K-5']), { ok: true, to: 'REJECTED' });
     assert.deepEqual(reviewTransition('APPROVED', 'reject', 'x'), { ok: false, error: 'bad_state' });
     assert.deepEqual(reviewTransition('IN_QA', 'take'), { ok: false, error: 'bad_state' });
 });

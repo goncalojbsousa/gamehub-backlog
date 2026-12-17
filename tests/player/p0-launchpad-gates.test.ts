@@ -206,3 +206,45 @@ test('frame sandbox: allow-same-origin only where it cannot reach Game9K', () =>
         assert.ok(s.sandbox.includes('allow-scripts'), url);
     }
 });
+
+// ── 5. Numbered rules and feedback ─────────────────────────────────────────
+test('G9K rules: numbered in order, unique, each tied to a QA gate, the required topics present', async () => {
+    const { GAME_RULES, RULE_CODE_RE, cleanRuleCodes, gatesOfRules } = await import('../../src/lib/studio/game-rules');
+    GAME_RULES.forEach((r, i) => {
+        assert.equal(r.code, `G9K-${i + 1}`);
+        assert.match(r.code, RULE_CODE_RE);
+        assert.ok(['legal', 'safety', 'fair', 'tech'].includes(r.gate), r.code);
+        for (const lang of [r.vi, r.en]) assert.ok(lang.title.length > 5 && lang.text.length > 20, r.code);
+    });
+    const vi = GAME_RULES.map((r) => `${r.vi.title} ${r.vi.text}`.toLowerCase()).join('\n');
+    for (const topic of ['cờ bạc', 'game bài', 'crypto', 'nft', 'token', 'quảng cáo riêng', 'link ra ngoài', 'quảng bá chéo', 'tắt tiếng', 'lớp phủ', 'nhãn tuổi', 'điện thoại']) {
+        assert.ok(vi.includes(topic), topic);
+    }
+    assert.deepEqual(cleanRuleCodes(['G9K-7', 'G9K-3', 'G9K-7', 'G9K-99', 7, 'x']), ['G9K-3', 'G9K-7']);
+    assert.deepEqual(gatesOfRules(['G9K-7', 'G9K-3', 'G9K-1']), ['legal', 'safety', 'tech']);
+});
+
+test('QA verdicts carry rules; the studio writes and resubmits with a note', async () => {
+    const { canMessage, messageSchema, resubmitSchema, reviewSchema, reviewTransition } = await import('../../src/lib/studio/rules');
+    assert.ok(reviewSchema.safeParse({ action: 'changes', note: 'Âm thanh còn kêu', rules: ['G9K-7'] }).success);
+    assert.ok(!reviewSchema.safeParse({ action: 'changes', note: 'x', rules: ['G9K-0'] }).success);
+    assert.ok(!reviewSchema.safeParse({ action: 'changes', note: 'x', rules: Array.from({ length: 13 }, (_, i) => `G9K-${i + 1}`) }).success);
+    assert.deepEqual(reviewTransition('SUBMITTED', 'changes', 'Âm thanh còn kêu'), { ok: false, error: 'rules_required' });
+    assert.deepEqual(reviewTransition('SUBMITTED', 'changes', 'Âm thanh còn kêu', {}, ['G9K-7']), { ok: true, to: 'CHANGES' });
+    assert.ok(messageSchema.safeParse({ body: 'Đã sửa, nhờ xem lại' }).success);
+    assert.ok(!messageSchema.safeParse({ body: '   ' }).success);
+    assert.ok(!messageSchema.safeParse({ body: 'x'.repeat(2001) }).success);
+    assert.equal(resubmitSchema.shape.changeNote.parse(undefined), '');
+    assert.equal(canMessage('CHANGES'), true);
+    assert.equal(canMessage('WITHDRAWN'), false);
+});
+
+test('rules page is public and linked from the studio guide and the submit form', () => {
+    const page = readFileSync('src/app/studio/rules/rules-view.tsx', 'utf8');
+    assert.ok(!/requireStudioUser|useSession/.test(page), 'no sign-in needed to read the rules');
+    assert.ok(readFileSync('src/app/studio/studio-guide.tsx', 'utf8').includes('/studio/rules'));
+    assert.ok(readFileSync('src/app/studio/submit/submit-view.tsx', 'utf8').includes('/studio/rules'));
+    // A verdict is written to the thread in the same transaction as the status.
+    const admin = readFileSync('src/app/api/admin/studio/submissions/[id]/route.ts', 'utf8');
+    assert.match(admin, /submissionMessage\.create\([^)]*kind: 'VERDICT'/);
+});

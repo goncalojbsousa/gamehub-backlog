@@ -21,6 +21,10 @@ import { isRestrictiveLicence, type Declaration } from '@/src/lib/studio/declara
 import { GameScan } from '@/src/components/studio/game-scan';
 import { TESTED_KEY } from '@/src/lib/playground/inspector';
 import { RightsFields, rightsFrom, toDeclaration } from './rights-fields';
+import { useStudioCopy } from '../copy';
+import { isGame9kUrl } from '@/src/lib/studio/fields';
+import { RuleChips } from '@/src/components/studio/rule-chips';
+import { SubmissionThread } from '@/src/components/studio/submission-thread';
 
 interface Draft {
     title: string;
@@ -51,12 +55,14 @@ function Submit() {
     const router = useRouter();
     const search = useSearchParams();
     const errorText = useStudioError();
+    const c = useStudioCopy();
     const editId = search.get('id');
     const [studioId, setStudioId] = useState(search.get('studio') ?? '');
     const [draft, setDraft] = useState<Draft>(EMPTY);
     const [rights, setRights] = useState(() => rightsFrom(null));
     const [gates, setGates] = useState(NO_GATES);
-    const [previous, setPrevious] = useState<{ status: 'CHANGES' | 'REJECTED'; note: string | null; failed: Gate[] } | null>(null);
+    const [previous, setPrevious] = useState<{ status: 'CHANGES' | 'REJECTED'; note: string | null; failed: Gate[]; rules: string[] } | null>(null);
+    const [changeNote, setChangeNote] = useState('');
     const [blocked, setBlocked] = useState<'age' | 'locked' | 'missing' | null>(null);
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -85,7 +91,7 @@ function Submit() {
             });
             return;
         }
-        void api<Draft & { studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; canResubmit: boolean; declaration: Partial<Declaration> | null; error?: string }>(
+        void api<Draft & { studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; ruleCodes?: string[]; canResubmit: boolean; declaration: Partial<Declaration> | null; error?: string }>(
             `/api/studio/submissions/${encodeURIComponent(editId)}`,
         ).then((r) => {
             if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
@@ -95,7 +101,7 @@ function Submit() {
             setStudioId(r.data.studioId);
             setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, usesSdk });
             setRights(rightsFrom(r.data.declaration));
-            setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote, failed: r.data.failedGates ?? [] });
+            setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote, failed: r.data.failedGates ?? [], rules: r.data.ruleCodes ?? [] });
         });
     }, [status, editId, studioId]);
 
@@ -134,11 +140,13 @@ function Submit() {
     async function send(e: React.FormEvent) {
         e.preventDefault();
         if (!allGates) return setMessage(t('studio.err.gates'));
+        // P0: a game on Game9K's own domain would share its cookies; the server refuses it too.
+        if (isGame9kUrl(draft.playUrl, [window.location.hostname])) return setMessage(c.errOwnDomain);
         setBusy(true);
         setMessage(null);
         const body = { ...draft, gates: { legal: true, safety: true, fair: true, tech: true }, declaration: toDeclaration(rights) };
         const r = editId
-            ? await api<{ error?: string }>(`/api/studio/submissions/${encodeURIComponent(editId)}`, { method: 'PUT', body: JSON.stringify(body) })
+            ? await api<{ error?: string }>(`/api/studio/submissions/${encodeURIComponent(editId)}`, { method: 'PUT', body: JSON.stringify({ ...body, changeNote }) })
             : await api<{ error?: string }>('/api/studio/submissions', { method: 'POST', body: JSON.stringify({ ...body, studioId }) });
         setBusy(false);
         if (r.ok) router.push('/studio');
@@ -159,7 +167,9 @@ function Submit() {
                             {previous.failed.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
                         </p>
                     )}
+                    <RuleChips codes={previous.rules} label={c.rulesCited} />
                     {previous.status === 'REJECTED' && <p className="mt-2 text-sm text-color_text_sec">{t('studio.lastChance')}</p>}
+                    {editId && <SubmissionThread endpoint={`/api/studio/submissions/${editId}/messages`} side="STUDIO" />}
                 </div>
             )}
             <form onSubmit={send} className={`${card} mt-6 space-y-4`}>
@@ -266,6 +276,16 @@ function Submit() {
                 </fieldset>
 
                 <RightsFields value={rights} onChange={setRights} />
+
+                {editId && (
+                    <label className={label}>
+                        {c.changeNote}
+                        <textarea className={`${input} mt-1 min-h-20`} value={changeNote} onChange={(e) => setChangeNote(e.target.value)} maxLength={2000} />
+                    </label>
+                )}
+                <p className="text-xs text-color_text_sec">
+                    <Link href="/studio/rules" target="_blank" className="underline">{c.readRules}</Link>
+                </p>
 
                 <button type="submit" className={`${primary} min-h-11`} disabled={busy || !ready}>
                     {t(editId ? 'studio.sendAgain' : 'studio.send')}

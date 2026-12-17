@@ -7,7 +7,8 @@ import { readDeclaration, type Declaration } from './declaration';
 import { isGame9kUrl } from './fields';
 import { SITE_URL } from '@/src/lib/site';
 import { studioExpert, type StudioExpertView } from './expert';
-import { canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
+import { messageCounts } from './messages';
+import { canMessage, canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
 export interface StudioUser {
     id: string;
@@ -92,7 +93,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
                         take: 100,
-                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true, qaGates: true },
+                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true, qaGates: true, ruleCodes: true },
                     },
                 },
             },
@@ -108,6 +109,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
           })
         : [];
     const expert = await Promise.all(rows.map(({ studio }) => studioExpert(studio.id, studio.status === 'ACTIVE', studio.games.slice(0, 50))));
+    const counts = await messageCounts(rows.flatMap((r) => r.studio.submissions.map((s) => s.id)));
     return rows.map(({ role, studio }, i) => ({
         id: studio.id,
         expert: expert[i],
@@ -150,6 +152,9 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 canWithdraw: role === 'OWNER' && studio.status === 'ACTIVE' && canWithdraw(status),
                 gameSlug: s.gameSlug,
                 failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(s.qaGates)) : [],
+                ruleCodes: status === 'CHANGES' || status === 'REJECTED' ? s.ruleCodes : [],
+                messages: counts.get(s.id) ?? 0,
+                canMessage: studio.status === 'ACTIVE' && canMessage(status),
             };
         }),
     }));
