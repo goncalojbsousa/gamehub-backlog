@@ -3421,8 +3421,6 @@ const it: Catalogue = {
         "Ogni gruppo è un pianeta dell'universo 9K. Giocate insieme per farlo crescere.",
     "s1.yourGroups":
         "I tuoi gruppi · {n}/{max}",
-    "s1.level":
-        "Livello {n}",
     "s1.signLine":
         "Segno {zodiac} · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3435,6 @@ const it: Catalogue = {
         "Un nuovo gruppo riceve coordinate casuali.",
     "s1.goalTitle":
         "Obiettivo della settimana",
-    "s1.goalLeft":
-        "Mancano {days} giorni · raggiunto, livello {level}",
-    "s1.goalDone":
-        "Fatto! Il pianeta è salito al livello {level} questa settimana.",
     "s1.goalRule":
         "250 XP × giocatori della settimana scorsa (almeno 500). Ognuno dà al massimo 60 XP al giorno.",
     "s1.givenTitle":
@@ -3469,8 +3463,6 @@ const it: Catalogue = {
         "Decorazioni",
     "s1.decorSparkling":
         "{name} scintillante",
-    "s1.decorNone":
-        "Raggiungete il primo obiettivo settimanale per la prima decorazione del pianeta.",
     "s1.decor.banyan":
         "Albero di banyan",
     "s1.decor.stilt_house":
@@ -3491,32 +3483,10 @@ const it: Catalogue = {
         "Giardino fiorito",
     "s1.deputy":
         "vice",
-    "s1.born":
-        "Il pianeta {name} è appena nato in ({x}, {y}, {z})!",
     "s1.bornInvite":
         "Invita",
-    "s1.move":
-        "Cambia coordinate",
     "s1.moveHint":
         "Un solo cambio, fino a {time}. Anche il nuovo posto è casuale.",
-    "s1.moveAsk":
-        "Spostarsi in un altro posto casuale? Si può fare una volta sola.",
-    "s1.lvTitle":
-        "Il pianeta è al livello {level}!",
-    "s1.lvCredit":
-        "{n} persone hanno dato insieme {xp} XP in {days} giorni",
-    "s1.lvRewards":
-        "Ricompense per tutto il gruppo",
-    "s1.lvDecor":
-        "Nuova decorazione: {name}",
-    "s1.lvStory":
-        "Si è aperto un nuovo capitolo della storia del gruppo",
-    "s1.lvBadge":
-        "Distintivo di gruppo: {group} · Livello {level}",
-    "s1.lvShare":
-        "Condividi",
-    "s1.lvShareText":
-        "Il pianeta {group} è salito al livello {level} su Game9K! Entra nel gruppo e gioca con noi.",
     "s1.setTitle":
         "Impostazioni del pianeta",
     "s1.setWho":

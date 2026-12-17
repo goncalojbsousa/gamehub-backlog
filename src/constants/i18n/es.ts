@@ -3421,8 +3421,6 @@ const es: Catalogue = {
         "Cada grupo es un planeta del universo 9K. Jugad juntos para que crezca.",
     "s1.yourGroups":
         "Tus grupos · {n}/{max}",
-    "s1.level":
-        "Nivel {n}",
     "s1.signLine":
         "Signo {zodiac} · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3435,6 @@ const es: Catalogue = {
         "Un grupo nuevo recibe coordenadas al azar.",
     "s1.goalTitle":
         "Meta de la semana",
-    "s1.goalLeft":
-        "Quedan {days} días · al lograrla, nivel {level}",
-    "s1.goalDone":
-        "¡Hecho! El planeta subió al nivel {level} esta semana.",
     "s1.goalRule":
         "250 XP × jugadores de la semana pasada (mínimo 500). Cada persona aporta hasta 60 XP al día.",
     "s1.givenTitle":
@@ -3469,8 +3463,6 @@ const es: Catalogue = {
         "Decoraciones",
     "s1.decorSparkling":
         "{name} brillante",
-    "s1.decorNone":
-        "Cumplid la primera meta semanal para la primera decoración del planeta.",
     "s1.decor.banyan":
         "Higuera de Bengala",
     "s1.decor.stilt_house":
@@ -3491,32 +3483,10 @@ const es: Catalogue = {
         "Jardín de flores",
     "s1.deputy":
         "subjefe",
-    "s1.born":
-        "¡El planeta {name} acaba de nacer en ({x}, {y}, {z})!",
     "s1.bornInvite":
         "Invitar",
-    "s1.move":
-        "Cambiar coordenadas",
     "s1.moveHint":
         "Un solo cambio, hasta {time}. El nuevo lugar también es al azar.",
-    "s1.moveAsk":
-        "¿Mover a otro lugar al azar? Solo se puede una vez.",
-    "s1.lvTitle":
-        "¡El planeta llegó al nivel {level}!",
-    "s1.lvCredit":
-        "{n} personas aportaron juntas {xp} XP en {days} días",
-    "s1.lvRewards":
-        "Premios para todo el grupo",
-    "s1.lvDecor":
-        "Nueva decoración: {name}",
-    "s1.lvStory":
-        "Se abrió un nuevo capítulo de la historia del grupo",
-    "s1.lvBadge":
-        "Insignia de grupo: {group} · Nivel {level}",
-    "s1.lvShare":
-        "Compartir",
-    "s1.lvShareText":
-        "¡El planeta {group} llegó al nivel {level} en Game9K! Únete al grupo y juega con nosotros.",
     "s1.setTitle":
         "Ajustes del planeta",
     "s1.setWho":

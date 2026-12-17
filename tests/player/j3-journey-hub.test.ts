@@ -115,6 +115,11 @@ test('group page: journey hub instead of coordinates and theme; the moment never
     // One progress system: the stage, not the old weekly level.
     assert.doesNotMatch(view, /'s1\.level'|'s1\.goalLeft'|'s1\.goalDone'|'s1\.decorNone'/);
     assert.match(view, /'j3\.hub\.stageOf'/);
+    // H3 is the one full-screen celebration: no level-up screen, a reached weekly goal is one line.
+    assert.doesNotMatch(view, /<LevelUp|group\/level-up/);
+    assert.match(view, /t\('j3\.week\.done'\)/);
+    assert.doesNotMatch(read('src/components/home/group-strip.tsx'), /g\.pos|coordsAria/);
+    assert.doesNotMatch(read('src/app/friends/friends-view.tsx'), /'s1\.level'/);
     assert.match(view, /<JourneyPanel /);
     assert.match(view, /<MomentHost /);
     for (const dir of ['src/app/play', 'src/app/game', 'src/components/play']) {

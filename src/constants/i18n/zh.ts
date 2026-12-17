@@ -3421,8 +3421,6 @@ const zh: Catalogue = {
         "每个小组都是9K宇宙中的一颗星球。一起玩，让星球成长。",
     "s1.yourGroups":
         "你的小组 · {n}/{max}",
-    "s1.level":
-        "{n}级",
     "s1.signLine":
         "{zodiac}宫 · {element}行 · {season}",
     "s1.coordsAria":
@@ -3437,10 +3435,6 @@ const zh: Catalogue = {
         "新小组会获得随机坐标。",
     "s1.goalTitle":
         "本周目标",
-    "s1.goalLeft":
-        "还剩{days}天 · 达成即升到{level}级",
-    "s1.goalDone":
-        "达成！星球本周升到{level}级。",
     "s1.goalRule":
         "250 XP × 上周玩过的人数（至少500）。每人每天最多贡献60 XP。",
     "s1.givenTitle":
@@ -3469,8 +3463,6 @@ const zh: Catalogue = {
         "装饰",
     "s1.decorSparkling":
         "闪亮的{name}",
-    "s1.decorNone":
-        "达成第一个周目标，星球就会有第一件装饰。",
     "s1.decor.banyan":
         "榕树",
     "s1.decor.stilt_house":
@@ -3491,32 +3483,10 @@ const zh: Catalogue = {
         "花园",
     "s1.deputy":
         "副组长",
-    "s1.born":
-        "星球{name}在({x}, {y}, {z})诞生了！",
     "s1.bornInvite":
         "邀请朋友",
-    "s1.move":
-        "换个坐标",
     "s1.moveHint":
         "可更换1次，截至{time}。新坐标同样随机。",
-    "s1.moveAsk":
-        "换到另一个随机坐标？只能换一次。",
-    "s1.lvTitle":
-        "星球升到{level}级了！",
-    "s1.lvCredit":
-        "{n}人在{days}天内一起贡献了{xp} XP",
-    "s1.lvRewards":
-        "全组的奖励",
-    "s1.lvDecor":
-        "新装饰：{name}",
-    "s1.lvStory":
-        "小组的新故事章节已开启",
-    "s1.lvBadge":
-        "小组徽章：{group} · {level}级",
-    "s1.lvShare":
-        "分享",
-    "s1.lvShareText":
-        "星球{group}在Game9K升到{level}级了！加入小组一起玩吧。",
     "s1.setTitle":
         "星球设置",
     "s1.setWho":

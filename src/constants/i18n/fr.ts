@@ -3421,8 +3421,6 @@ const fr: Catalogue = {
         "Chaque groupe est une planète de l'univers 9K. Jouez ensemble pour la faire grandir.",
     "s1.yourGroups":
         "Vos groupes · {n}/{max}",
-    "s1.level":
-        "Niveau {n}",
     "s1.signLine":
         "Signe {zodiac} · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3435,6 @@ const fr: Catalogue = {
         "Un nouveau groupe reçoit des coordonnées au hasard.",
     "s1.goalTitle":
         "Objectif de la semaine",
-    "s1.goalLeft":
-        "Encore {days} jours · atteint, niveau {level}",
-    "s1.goalDone":
-        "C'est fait ! La planète est passée au niveau {level} cette semaine.",
     "s1.goalRule":
         "250 XP × joueurs de la semaine passée (500 au moins). Chacun donne au plus 60 XP par jour.",
     "s1.givenTitle":
@@ -3469,8 +3463,6 @@ const fr: Catalogue = {
         "Décorations",
     "s1.decorSparkling":
         "{name} scintillant",
-    "s1.decorNone":
-        "Atteignez le premier objectif hebdo pour la première décoration de la planète.",
     "s1.decor.banyan":
         "Banian",
     "s1.decor.stilt_house":
@@ -3491,32 +3483,10 @@ const fr: Catalogue = {
         "Jardin fleuri",
     "s1.deputy":
         "adjoint",
-    "s1.born":
-        "La planète {name} vient de naître en ({x}, {y}, {z}) !",
     "s1.bornInvite":
         "Inviter",
-    "s1.move":
-        "Changer de coordonnées",
     "s1.moveHint":
         "Un seul changement, jusqu'à {time}. Le nouvel endroit est aussi au hasard.",
-    "s1.moveAsk":
-        "Aller à un autre endroit au hasard ? Une seule fois possible.",
-    "s1.lvTitle":
-        "La planète passe au niveau {level} !",
-    "s1.lvCredit":
-        "{n} personnes ont donné ensemble {xp} XP en {days} jours",
-    "s1.lvRewards":
-        "Récompenses pour tout le groupe",
-    "s1.lvDecor":
-        "Nouvelle décoration : {name}",
-    "s1.lvStory":
-        "Un nouveau chapitre de l'histoire du groupe est ouvert",
-    "s1.lvBadge":
-        "Badge de groupe : {group} · Niveau {level}",
-    "s1.lvShare":
-        "Partager",
-    "s1.lvShareText":
-        "La planète {group} vient de passer au niveau {level} sur Game9K ! Rejoins le groupe pour jouer avec nous.",
     "s1.setTitle":
         "Réglages de la planète",
     "s1.setWho":

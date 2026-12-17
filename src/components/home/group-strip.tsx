@@ -2,7 +2,7 @@
 
 /**
  * S5 · N1 "Nhóm của bạn": one thin strip (at most 80px) for one of the
- * player's groups: small planet, X Y Z, the shared weekly goal and the group
+ * player's groups: small planet (no coordinates since H1), the shared weekly goal and the group
  * streak. The whole strip is one link to the group page. Loaded on demand by
  * group-strip-loader.tsx, never for guests.
  */
@@ -50,13 +50,6 @@ export function GroupStrip({ group: g }: { group: StripGroup }) {
             <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:w-64 sm:flex-none">
                 <span className="flex min-w-0 items-center gap-2">
                     <span className="truncate text-base font-bold text-color_text sm:text-lg">{g.name}</span>
-                    {g.pos ? (
-                        <span aria-label={t('s1.coordsAria', { x: g.pos.x, y: g.pos.y, z: g.pos.z })} className="inline-flex shrink-0 items-center gap-1 rounded-md bg-zinc-100 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums dark:bg-zinc-800">
-                            <span className="text-red-600 dark:text-red-400">X {g.pos.x}</span>
-                            <span className="text-emerald-700 dark:text-emerald-400">Y {g.pos.y}</span>
-                            <span className="text-blue-700 dark:text-blue-400">Z {g.pos.z}</span>
-                        </span>
-                    ) : null}
                 </span>
                 <span className="truncate text-xs text-color_text_sec">{meta}</span>
                 {/* Phones: the bar goes under the name, no room for a column. */}

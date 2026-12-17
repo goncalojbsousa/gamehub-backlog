@@ -3421,8 +3421,6 @@ const ko: Catalogue = {
         "각 그룹은 9K 우주의 행성이에요. 함께 플레이해서 행성을 키워요.",
     "s1.yourGroups":
         "내 그룹 · {n}/{max}",
-    "s1.level":
-        "레벨 {n}",
     "s1.signLine":
         "{zodiac}자리 · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3435,6 @@ const ko: Catalogue = {
         "새 그룹은 무작위 좌표를 받아요.",
     "s1.goalTitle":
         "주간 목표",
-    "s1.goalLeft":
-        "{days}일 남음 · 달성하면 레벨 {level}",
-    "s1.goalDone":
-        "달성! 행성이 이번 주 레벨 {level}이 됐어요.",
     "s1.goalRule":
         "250 XP × 지난주 플레이한 사람 수 (최소 500). 한 사람당 하루 최대 60 XP.",
     "s1.givenTitle":
@@ -3469,8 +3463,6 @@ const ko: Catalogue = {
         "장식",
     "s1.decorSparkling":
         "반짝이는 {name}",
-    "s1.decorNone":
-        "첫 주간 목표를 달성하면 행성에 첫 장식이 생겨요.",
     "s1.decor.banyan":
         "반얀나무",
     "s1.decor.stilt_house":
@@ -3491,32 +3483,10 @@ const ko: Catalogue = {
         "꽃밭",
     "s1.deputy":
         "부그룹장",
-    "s1.born":
-        "행성 {name}이(가) ({x}, {y}, {z})에서 태어났어요!",
     "s1.bornInvite":
         "친구 초대",
-    "s1.move":
-        "좌표 바꾸기",
     "s1.moveHint":
         "{time}까지 한 번 바꿀 수 있어요. 새 좌표도 무작위예요.",
-    "s1.moveAsk":
-        "다른 무작위 좌표로 옮길까요? 한 번만 할 수 있어요.",
-    "s1.lvTitle":
-        "행성이 레벨 {level}이 됐어요!",
-    "s1.lvCredit":
-        "{n}명이 {days}일 동안 함께 {xp} XP를 모았어요",
-    "s1.lvRewards":
-        "그룹 모두의 보상",
-    "s1.lvDecor":
-        "새 장식: {name}",
-    "s1.lvStory":
-        "그룹의 새 이야기 챕터가 열렸어요",
-    "s1.lvBadge":
-        "그룹 배지: {group} · 레벨 {level}",
-    "s1.lvShare":
-        "공유",
-    "s1.lvShareText":
-        "행성 {group}이(가) Game9K에서 레벨 {level}이 됐어요! 그룹에 들어와 같이 놀아요.",
     "s1.setTitle":
         "행성 설정",
     "s1.setWho":

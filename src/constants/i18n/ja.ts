@@ -3421,8 +3421,6 @@ const ja: Catalogue = {
         "グループはそれぞれ9K宇宙の惑星です。一緒に遊んで惑星を育てよう。",
     "s1.yourGroups":
         "あなたのグループ · {n}/{max}",
-    "s1.level":
-        "レベル{n}",
     "s1.signLine":
         "{zodiac}の宮 · {element} · {season}",
     "s1.coordsAria":
@@ -3437,10 +3435,6 @@ const ja: Catalogue = {
         "新しいグループにはランダムな座標が付きます。",
     "s1.goalTitle":
         "今週の目標",
-    "s1.goalLeft":
-        "残り{days}日 · 達成でレベル{level}",
-    "s1.goalDone":
-        "達成！惑星は今週レベル{level}になりました。",
     "s1.goalRule":
         "250 XP × 先週遊んだ人数（最低500）。1人1日60 XPまで。",
     "s1.givenTitle":
@@ -3469,8 +3463,6 @@ const ja: Catalogue = {
         "かざり",
     "s1.decorSparkling":
         "きらきら{name}",
-    "s1.decorNone":
-        "最初の週目標を達成すると惑星に最初のかざりが付きます。",
     "s1.decor.banyan":
         "ガジュマル",
     "s1.decor.stilt_house":
@@ -3491,32 +3483,10 @@ const ja: Catalogue = {
         "花畑",
     "s1.deputy":
         "副リーダー",
-    "s1.born":
-        "惑星{name}が({x}, {y}, {z})に誕生！",
     "s1.bornInvite":
         "友だちを招待",
-    "s1.move":
-        "座標を変える",
     "s1.moveHint":
         "{time}まで1回だけ変更できます。新しい場所もランダムです。",
-    "s1.moveAsk":
-        "別のランダムな場所に移りますか？1回しかできません。",
-    "s1.lvTitle":
-        "惑星がレベル{level}に！",
-    "s1.lvCredit":
-        "{n}人で{days}日間に{xp} XPを集めました",
-    "s1.lvRewards":
-        "グループみんなのごほうび",
-    "s1.lvDecor":
-        "新しいかざり：{name}",
-    "s1.lvStory":
-        "グループの新しい物語の章が開きました",
-    "s1.lvBadge":
-        "グループバッジ：{group} · レベル{level}",
-    "s1.lvShare":
-        "シェア",
-    "s1.lvShareText":
-        "惑星{group}がGame9Kでレベル{level}に！グループに入って一緒に遊ぼう。",
     "s1.setTitle":
         "惑星の設定",
     "s1.setWho":
