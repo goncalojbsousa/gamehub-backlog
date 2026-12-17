@@ -3369,6 +3369,8 @@ const ko: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "나",
     "finder.say.genre.racing":
         "레이싱",
     "finder.say.genre.shooter":

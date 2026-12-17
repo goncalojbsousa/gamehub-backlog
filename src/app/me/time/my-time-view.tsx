@@ -15,6 +15,8 @@ import { readDay } from '@/src/lib/player/record';
 import { vnDay } from '@/src/lib/player/ids';
 import { DAY_LIMIT_MS, GAME_LIMIT_MS, isMinor, pickerYears } from '@/src/lib/player/age';
 import { DayGoal, useDayGoal } from './day-goal';
+import Link from 'next/link';
+import { ownGames, playPath } from '@/src/data/own-games';
 
 interface Report {
     birthYear: number | null;
@@ -119,7 +121,15 @@ export function MyTimeView() {
                         <Bar value={view.total} max={goal * 60_000} />
                     </>
                 ) : null}
-                {view.list.length === 0 ? <p className="mt-4 text-sm text-color_text_sec">{t('time.none')}</p> : null}
+                {view.list.length === 0 ? (
+                    <>
+                        <p className="mt-4 text-sm text-color_text_sec">{t('time.none')}</p>
+                        {/* S13 · A short round to start the day's count. */}
+                        <Link href={playPath('g9k-cham-nhanh')} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-color_accent hover:underline">
+                            ▶ {t('s13.play', { game: ownGames.find((g) => g.id === 'g9k-cham-nhanh')?.title ?? '' })}
+                        </Link>
+                    </>
+                ) : null}
                 <ul className="mt-4 space-y-3">
                     {view.list.map((g) => (
                         <li key={g.slug}>

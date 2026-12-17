@@ -3369,6 +3369,8 @@ const it: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Tu",
     "finder.say.genre.racing":
         "Corse",
     "finder.say.genre.shooter":

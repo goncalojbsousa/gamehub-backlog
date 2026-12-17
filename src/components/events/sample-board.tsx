@@ -46,7 +46,7 @@ export function SampleBoard({ data, slug }: { data: EventData; slug: string }) {
                         <li key={row.name ?? 'me'} className={`flex items-center justify-between gap-3 py-2 text-sm ${row.name === null ? 'font-semibold' : ''}`}>
                             <span className="flex min-w-0 items-center gap-2">
                                 <span className="w-5 text-end text-color_text_sec">{i + 1}</span>
-                                <span className="truncate text-color_text">{row.name === null ? t('event.boards.you') : t('s13.board.player', { name: row.name })}</span>
+                                <span className="truncate text-color_text">{row.name === null ? t('s13.board.you') : t('s13.board.player', { name: row.name })}</span>
                             </span>
                             <span className="shrink-0 text-color_text_sec">
                                 {t('event.points', { n: row.points })} · {row.daysDone}/{data.days.length}
