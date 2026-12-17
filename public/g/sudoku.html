@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sudoku</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+.play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; }
+.play.side { flex-direction: row; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; padding: 3px; background: var(--soft); border-radius: 10px; width: var(--b, 300px); height: var(--b, 300px); touch-action: manipulation; flex: none; }
+.box { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); min-height: 0; gap: 1px; background: rgba(196, 181, 253, .45); border-radius: 6px; overflow: hidden; min-width: 0; }
+.cell { background: var(--bg); display: grid; place-items: center; font-size: calc(var(--b, 300px) / 15); font-weight: 600; color: var(--accent); min-width: 0; min-height: 0; position: relative; cursor: pointer; font-variant-numeric: tabular-nums; }
+.cell.given { color: var(--ink); font-weight: 800; }
+.cell.peer { background: #2b2870; }
+.cell.same { background: #5b4a2a; }
+.cell.sel { background: #8a6a1f; }
+.cell.bad { color: var(--bad); }
+.cell.bad.given { color: #fecdd3; background: #6b2140; }
+.notes { position: absolute; inset: 1px; display: grid; grid-template-columns: repeat(3, 1fr); font-size: calc(var(--b, 300px) / 38); font-weight: 600; color: var(--soft); line-height: 1; }
+.notes span { display: grid; place-items: center; }
+.pad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: var(--b, 300px); flex: none; }
+.side .pad { grid-template-columns: repeat(3, 1fr); width: var(--p, 180px); }
+.pad button { background: var(--panel); border-radius: 10px; font-size: 22px; font-weight: 800; min-height: 44px; padding: 0; }
+.pad button.tool { font-size: 13px; font-weight: 600; color: var(--soft); }
+.pad button.on { background: var(--accent); color: #1e1b4b; }
+.pad .erase { grid-column: span 2; }
+.side .pad .tool { order: 1; }
+.side .pad .note { grid-column: span 2; }
+.side .pad .erase { grid-column: span 1; }
+.side .pad button { min-height: min(64px, calc(var(--b, 300px) / 7)); }
+.board:focus { outline: none; }
+.pad button.done { opacity: .35; }
+.board.won .cell { background: #14532d; transition: background .4s; }
+.levels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: min(100%, 300px); }
+.levels button { background: var(--panel); border-radius: 12px; padding: 10px 6px; font-weight: 700; min-height: 44px; }
+.levels button[aria-pressed="true"] { background: var(--soft); color: #1e1b4b; }
+.foot { text-align: center; padding-bottom: 6px; min-height: 40px; }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="time">0:00</b></div><div><small id="l2"></small><b id="lvl">—</b></div></div>
+<div class="stage" id="stage"><div class="play" id="play"><div class="board" id="board" tabindex="0"></div><div class="pad" id="pad"></div></div></div>
+<div class="foot"><button class="link" id="quit" hidden></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="vendor/sudoku.js"></script>
+<script src="sudoku.js"></script>
+</body>
+</html>

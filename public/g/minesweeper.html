@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dò mìn</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+.field { display: grid; gap: var(--g, 3px); touch-action: none; flex: none; outline: none; }
+.sq { width: var(--s, 30px); height: var(--s, 30px); border-radius: calc(var(--s, 30px) * .28); background: #4c45a8; display: grid; place-items: center; font-weight: 800; font-size: calc(var(--s, 30px) * .56); line-height: 1; cursor: pointer; font-variant-numeric: tabular-nums; }
+.sq.open { background: rgba(255, 255, 255, .06); cursor: default; }
+.sq.cur { box-shadow: 0 0 0 2px var(--accent); }
+.sq.mined { background: #a5b4fc; }
+.sq.boom { background: var(--bad); }
+.sq.wrong { background: #7c2d4b; }
+.sq svg { width: 78%; height: 78%; display: block; }
+.sq.open svg.mine { animation: pop .25s ease-out; }
+@keyframes pop { from { transform: scale(.4); } to { transform: scale(1); } }
+.n1 { color: #a5b4fc; } .n2 { color: #34d399; } .n3 { color: #fbbf24; } .n4 { color: #f472b6; }
+.n5 { color: #fb7185; } .n6 { color: #22d3ee; } .n7 { color: #f5f3ff; } .n8 { color: #fde68a; }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 320px); }
+.levels button { background: var(--panel); border-radius: 12px; padding: 8px 4px; font-weight: 700; min-height: 44px; line-height: 1.2; }
+.levels small { display: block; font-weight: 400; font-size: 12px; color: var(--soft); }
+.levels button[aria-pressed="true"] { background: var(--soft); color: #1e1b4b; }
+.levels button[aria-pressed="true"] small { color: #312e81; }
+.foot { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 0 12px 8px; min-height: 52px; }
+.mode { background: var(--panel); border-radius: 999px; padding: 4px; display: flex; gap: 2px; }
+.mode span { padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--soft); }
+.mode[aria-pressed="false"] .m0, .mode[aria-pressed="true"] .m1 { background: var(--accent); color: #1e1b4b; }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="time">0:00</b></div><div><small id="l2"></small><b id="left">0</b></div><div><small id="l3"></small><b id="lvl">—</b></div></div>
+<div class="stage" id="stage"><div class="field" id="field" tabindex="0"></div></div>
+<div class="foot"><button class="mode" id="mode" aria-pressed="false"><span class="m0" id="m0"></span><span class="m1" id="m1"></span></button><button class="link" id="quit" hidden></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="minesweeper.js"></script>
+</body>
+</html>
