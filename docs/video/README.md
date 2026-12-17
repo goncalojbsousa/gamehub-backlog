@@ -23,6 +23,8 @@ Dùng cho ChatGPT (Sora), Google Veo, Kling, Runway, CapCut AI hoặc người d
 | [08-phim-gia-tri-cot-loi.md](08-phim-gia-tri-cot-loi.md) | **Phim giá trị cốt lõi** "Chơi để hiểu thế giới, sống để thương nhau": bảy giá trị, mốc có thật trong năm, không trích nguyên văn Kinh Thánh (file tự đủ, gửi thẳng cho người dựng) | 90 giây (+ 30s, 15s) | Phần lớn là tính năng có thật; game gấp chuỗi và Mùa Yêu Thương ghi **Sắp ra mắt** |
 | [09-brief-logo-nhan-dien.md](09-brief-logo-nhan-dien.md) | **Brief logo và bộ nhận diện** hướng A "Ngôi sao chạm": tông giọng, logo, màu, chữ, biến thể mùa (bản đầy đủ trên Claude Doc) | — | Chờ designer phác thảo |
 
+Bản phim 08 dựng bằng code (motion graphics, 90s/30s/15s, chưa lời đọc): [`film-08/`](film-08/README.md), mã ở `tools/film/`.
+
 ## Quy tắc chung cho mọi video
 
 - Luôn theo luật nội dung [`docs/quy-tac/02-noi-dung-an-toan.md`](../quy-tac/02-noi-dung-an-toan.md). **Không** có hình ảnh bài, xúc xắc, chip casino, vòng quay, tiền mặt, coin crypto, máu.
