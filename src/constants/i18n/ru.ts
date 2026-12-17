@@ -5268,6 +5268,30 @@ const ru: Catalogue = {
         "Игра дня",
     "love.season.link":
         "Часть рождественского сезона: Свет, Заботиться друг о друге, Идти за звездой",
+    "badge.orbitKeeper.name":
+        "Хранитель орбит",
+    "badge.orbitKeeper.desc":
+        "Выполните все {target} шага в лаборатории орбит, с 3 по 10 января 2027",
+    "tb.light.title":
+        "Сколько летит свет",
+    "tb.light.sec":
+        "{s} с",
+    "tb.light.ms":
+        "{m} мин {s} с",
+    "tb.light.hm":
+        "{h} ч {m} мин",
+    "tb.signal.group":
+        "Ваша группа у тела «{stage}»: свет оттуда идёт до Земли {time}.",
+    "tb.signal.solo":
+        "Ваш корабль у тела «{stage}»: свет оттуда идёт до Земли {time}.",
+    "tb.signal.earthGroup":
+        "Ваша группа на Земле: свет Солнца идёт сюда около 8 минут.",
+    "tb.signal.earthSolo":
+        "Ваш корабль на Земле: свет Солнца идёт сюда около 8 минут.",
+    "tb.lab.short":
+        "Лаборатория",
+    "tb.lab.open":
+        "Лаборатория орбит",
 };
 
 export default ru;

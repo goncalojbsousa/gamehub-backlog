@@ -35,12 +35,12 @@ Một "con tàu" là một nhóm (bạn bè hoặc gia đình) hoặc một ngư
 
 **Chặng 2 · Thương nhau.** Mỗi điều sau là một bước, chỉ tính 28/12–02/01:
 - mỗi thành viên **thử một game chưa từng chơi** (lượt đầu tiên của game đó): 1 bước mỗi người;
-- **hai thành viên cùng chơi một game trong cùng một ngày** ("chơi cùng một người trong nhóm"; đọc từ `PlayerGameDay`, chưa có dữ liệu phòng chơi chung): 1 bước;
+- **hai thành viên cùng chơi một game trong cùng một ngày** ("chơi cùng một người trong nhóm"). **Cách tính tạm, PM duyệt 17/12:** chưa có dữ liệu phòng chơi chung, nên đọc từ `PlayerGameDay` (hai người trong nhóm có lượt cùng game cùng ngày giờ VN). Khi có bảng phòng chơi chung thì đổi sang đó. 1 bước;
 - **rủ một người thân vào nhóm**, tính khi người đó đã vào nhóm (`joinedAt`, không tính người tạo nhóm): 1 bước, **tối đa 1 lần mỗi nhóm**, mời bao nhiêu cũng không thêm.
 
 Cần: người lẻ 1 bước; nhóm 2 bước (nhóm tính 2 người) hoặc 3 bước. Chỉ mời người thì không bao giờ đủ với nhóm 3 người trở lên.
 
-**Chặng 3 · Theo ngôi sao.** Mỗi ngày 03–10/01 có **3 tin về bầu trời, 1 tin sai**. Mỗi người chọn tin sai, rồi xem lời giải kèm nguồn và gợi ý tự kiểm trên bản đồ Hệ Mặt Trời (toạ độ JPL thật; gợi ý dặn kéo thời gian tới ngày cần xem). Bộ câu của một ngày mở từ 00:00 ngày đó (đồng hồ cơ sở dữ liệu) và mở tới hết 10/01, nên lỡ một ngày vẫn làm bù được. Một câu trả lời mỗi người mỗi ngày, không sửa. **Đáp án chỉ trả về sau khi đã chọn.** Nhóm hoàn thành khi các thành viên **cộng lại tham gia đủ 5/8 ngày**, đúng hay sai đều tính (cơ sở dữ liệu kiểm lại). Chặng này có nút sang **phòng thí nghiệm quỹ đạo** `/journey/system/lab` (phiên khác làm). Huy hiệu "Nhà quỹ đạo" của phòng thí nghiệm hiện cạnh chặng 3 như **phần thêm**, không phải điều kiện; đọc qua một hàm duy nhất `hasOrbitBadge` trong `src/lib/love-season/orbit-badge.ts` (cờ `ORBIT_BADGE_READY`; chưa gắn thì chỉ hiện nút).
+**Chặng 3 · Theo ngôi sao.** Mỗi ngày 03–10/01 có **3 tin về bầu trời, 1 tin sai**. Mỗi người chọn tin sai, rồi xem lời giải kèm nguồn và gợi ý tự kiểm trên bản đồ Hệ Mặt Trời (toạ độ JPL thật; gợi ý dặn kéo thời gian tới ngày cần xem). Bộ câu của một ngày mở từ 00:00 ngày đó (đồng hồ cơ sở dữ liệu) và mở tới hết 10/01, nên lỡ một ngày vẫn làm bù được. Một câu trả lời mỗi người mỗi ngày, không sửa. **Đáp án chỉ trả về sau khi đã chọn.** Nhóm hoàn thành khi các thành viên **cộng lại tham gia đủ 5/8 ngày**, đúng hay sai đều tính (cơ sở dữ liệu kiểm lại). Chặng này có nút sang **phòng thí nghiệm quỹ đạo** `/journey/system/lab` (phiên khác làm). Huy hiệu "Nhà quỹ đạo" của phòng thí nghiệm hiện cạnh chặng 3 như **phần thêm**, không phải điều kiện; đọc qua một hàm duy nhất `hasOrbitBadge` trong `src/lib/love-season/orbit-badge.ts`, nối vào `hasOrbitKeeperBadge` của phòng thí nghiệm (trả `false` khi migration của phòng thí nghiệm chưa áp).
 
 **Kết thúc.** Đủ 3 chặng: huy hiệu **"Mùa Giáng Sinh"** (`loveSeason` trong `src/lib/player/badges.ts`, tính lại từ dữ liệu mỗi lần đọc) và **ngôi sao ⭐** trên Trái Đất của nhóm có đủ 3 chặng. Khi sự kiện kết thúc (hoặc ai xong cả ba sớm) trang hé lộ **đêm Mùng 1 Tết**: nhật thực hình khuyên 22:59 ngày 06/02/2027 giờ VN (Việt Nam không thấy), trỏ sang sự kiện Tết `/events/lunar-new-year-2027`.
 
@@ -72,7 +72,7 @@ Code: `src/lib/love-season/quiz-bank.ts` (chỉ ở máy chủ; test `client-bun
 - **Chỉ về bầu trời thật**: Mặt Trời, Mặt Trăng, các hành tinh, sao băng, giao hội, sao chổi, siêu tân tinh, Đông chí. Không có bộ nào về sự sống ngoài Trái Đất, cũng không có giả thuyết "ngôi sao" trong tích truyện nào (test chặn).
 - **Chọn bộ theo ngày, cố định, không ngẫu nhiên:** ngày thứ *i* dùng bộ 0 của ngày đó; bộ 1 và 2 là dự phòng, đổi tay qua bảng `SWAP` nếu phát hiện một bộ chưa rõ trước ngày của nó. Mỗi câu trả lời lưu số bộ của nó.
 - Câu tiếng Việt và tiếng Anh; 10 ngôn ngữ còn lại hiện bản tiếng Anh kèm một dòng ghi chú.
-- Nguồn: link NASA dạng `science.nasa.gov/<thiên thể>/facts/`, Voyager... PM đã dò qua tìm kiếm web; link IAU đã thay bằng trang kết quả biểu quyết 2006. **Chưa dò:** `science.nasa.gov/solar-system/comets/`, `science.nasa.gov/solar-system/meteors-meteorites/`, `science.nasa.gov/universe/stars/`; cần mở thử trước 03/01.
+- Nguồn: link NASA dạng `science.nasa.gov/<thiên thể>/facts/`, Voyager... PM đã dò qua tìm kiếm web; link IAU đã thay bằng trang kết quả biểu quyết 2006. Xem mục 9 "Cần kiểm trước 03/01".
 
 ### Ngày 1 · 03/01
 
@@ -304,3 +304,31 @@ Code: `src/lib/love-season/quiz-bank.ts` (chỉ ở máy chủ; test `client-bun
 ## 8. Kiểm thử bằng giờ giả
 
 Chỉ khi máy chủ chạy với `G9K_TEST_CLOCK=1` (không bao giờ đặt trên Vercel): `?at=<giờ ISO>` đổi đồng hồ của trang và API, `?demo=<0..3>` hiện tiến độ mẫu để chụp ảnh. Khi đó không ghi gì vào cơ sở dữ liệu. Trên production hai tham số này bị bỏ qua.
+
+## 9. Cần kiểm trước 03/01
+
+Máy build bị chặn mạng tới science.nasa.gov, iau.org, rmg.co.uk nên chưa mở được các link nguồn sau; PM dò:
+- `https://science.nasa.gov/solar-system/comets/` (bộ `d8-comet-tail`)
+- `https://science.nasa.gov/solar-system/meteors-meteorites/` (bộ `d6-meteors`)
+- `https://science.nasa.gov/universe/stars/` (bộ `d7-supernova`)
+
+Link nào hỏng thì sửa URL trong `src/lib/love-season/quiz-bank.ts`, không ảnh hưởng dữ liệu. (Bộ về ngôi sao Bêlem và link Royal Museums Greenwich đã bỏ.)
+
+## 10. Tên dịch cần chủ dự án duyệt
+
+Tiếng Anh theo PM: "Christmas Season"; các ngôn ngữ khác dịch theo "Mùa Giáng Sinh". Sửa ở `tools/i18n/batches/love-season.py` rồi chạy lại hai lệnh ở đầu file đó.
+
+| Ngôn ngữ | Tên sự kiện | Ánh sáng | Thương nhau | Theo ngôi sao |
+| --- | --- | --- | --- | --- |
+| vi | Mùa Giáng Sinh | Ánh sáng | Thương nhau | Theo ngôi sao |
+| en | Christmas Season | Light | Care for each other | Follow the star |
+| zh | 圣诞季 | 光 | 彼此关爱 | 追随星星 |
+| es | Temporada Navideña | Luz | Cuidarnos | Seguir la estrella |
+| hi | क्रिसमस का मौसम | रोशनी | एक-दूसरे का ख़याल | तारे के पीछे |
+| ar | موسم عيد الميلاد | النور | نهتم ببعضنا | اتبع النجمة |
+| fr | Saison de Noël | Lumière | Prendre soin les uns des autres | Suivre l'étoile |
+| pt | Temporada de Natal | Luz | Cuidar uns dos outros | Seguir a estrela |
+| ru | Рождественский сезон | Свет | Заботиться друг о друге | Идти за звездой |
+| ja | クリスマスシーズン | ひかり | 思いやる | 星をたどって |
+| ko | 성탄 시즌 | 빛 | 서로 아끼기 | 별을 따라 |
+| it | Stagione di Natale | Luce | Volersi bene | Seguire la stella |

@@ -5268,6 +5268,30 @@ const fr: Catalogue = {
         "Voir le jeu du jour",
     "love.season.link":
         "Fait partie de la Saison de Noël : Lumière, Prendre soin, Suivre l'étoile",
+    "badge.orbitKeeper.name":
+        "Gardien des orbites",
+    "badge.orbitKeeper.desc":
+        "Faites les {target} étapes du labo des orbites, du 3 au 10 janvier 2027",
+    "tb.light.title":
+        "Le temps de la lumière",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Votre groupe est à {stage} : la lumière de là-bas met {time} à atteindre la Terre.",
+    "tb.signal.solo":
+        "Votre vaisseau est à {stage} : la lumière de là-bas met {time} à atteindre la Terre.",
+    "tb.signal.earthGroup":
+        "Votre groupe est sur Terre : la lumière du Soleil met environ 8 minutes à arriver.",
+    "tb.signal.earthSolo":
+        "Votre vaisseau est sur Terre : la lumière du Soleil met environ 8 minutes à arriver.",
+    "tb.lab.short":
+        "Labo",
+    "tb.lab.open":
+        "Labo des orbites",
 };
 
 export default fr;

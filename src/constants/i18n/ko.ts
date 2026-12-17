@@ -5268,6 +5268,30 @@ const ko: Catalogue = {
         "오늘의 게임 보기",
     "love.season.link":
         "성탄 시즌의 한 부분: 빛, 서로 아끼기, 별을 따라",
+    "badge.orbitKeeper.name":
+        "궤도 지킴이",
+    "badge.orbitKeeper.desc":
+        "2027년 1월 3~10일, 궤도 실험실에서 {target}가지를 모두 하기",
+    "tb.light.title":
+        "빛이 걸리는 시간",
+    "tb.light.sec":
+        "{s}초",
+    "tb.light.ms":
+        "{m}분 {s}초",
+    "tb.light.hm":
+        "{h}시간 {m}분",
+    "tb.signal.group":
+        "우리 그룹은 {stage}에 있어요: 거기서 빛이 지구에 오려면 {time} 걸려요.",
+    "tb.signal.solo":
+        "내 우주선은 {stage}에 있어요: 거기서 빛이 지구에 오려면 {time} 걸려요.",
+    "tb.signal.earthGroup":
+        "우리 그룹은 지구에 있어요: 햇빛이 여기 오는 데 약 8분 걸려요.",
+    "tb.signal.earthSolo":
+        "내 우주선은 지구에 있어요: 햇빛이 여기 오는 데 약 8분 걸려요.",
+    "tb.lab.short":
+        "실험실",
+    "tb.lab.open":
+        "궤도 실험실",
 };
 
 export default ko;

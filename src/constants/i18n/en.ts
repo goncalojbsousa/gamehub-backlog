@@ -5268,6 +5268,30 @@ const en: Catalogue = {
         "See today's game",
     "love.season.link":
         "Part of the Christmas Season: Light, Care for each other, Follow the star",
+    "badge.orbitKeeper.name":
+        "Orbit Keeper",
+    "badge.orbitKeeper.desc":
+        "Do all {target} steps in the orbit lab, 3 to 10 January 2027",
+    "tb.light.title":
+        "How long light takes",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Your group is at {stage}: light from there takes {time} to reach the Earth.",
+    "tb.signal.solo":
+        "Your ship is at {stage}: light from there takes {time} to reach the Earth.",
+    "tb.signal.earthGroup":
+        "Your group is on the Earth: sunlight takes about 8 minutes to get here.",
+    "tb.signal.earthSolo":
+        "Your ship is on the Earth: sunlight takes about 8 minutes to get here.",
+    "tb.lab.short":
+        "Lab",
+    "tb.lab.open":
+        "Orbit lab",
 };
 
 export default en;

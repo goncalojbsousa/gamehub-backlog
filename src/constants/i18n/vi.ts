@@ -5270,6 +5270,30 @@ const vi = {
         "Xem game hôm nay",
     "love.season.link":
         "Thuộc Mùa Giáng Sinh: ba chặng Ánh sáng, Thương nhau, Theo ngôi sao",
+    "badge.orbitKeeper.name":
+        "Nhà quỹ đạo",
+    "badge.orbitKeeper.desc":
+        "Làm đủ {target} việc trong Phòng thí nghiệm quỹ đạo, từ 03 đến 10/01/2027",
+    "tb.light.title":
+        "Ánh sáng đi bao lâu",
+    "tb.light.sec":
+        "{s} giây",
+    "tb.light.ms":
+        "{m} phút {s} giây",
+    "tb.light.hm":
+        "{h} giờ {m} phút",
+    "tb.signal.group":
+        "Nhóm bạn đang ở {stage}: ánh sáng từ đó mất {time} mới tới Trái Đất.",
+    "tb.signal.solo":
+        "Tàu bạn đang ở {stage}: ánh sáng từ đó mất {time} mới tới Trái Đất.",
+    "tb.signal.earthGroup":
+        "Nhóm bạn đang ở Trái Đất: ánh sáng Mặt Trời tới đây mất khoảng 8 phút.",
+    "tb.signal.earthSolo":
+        "Tàu bạn đang ở Trái Đất: ánh sáng Mặt Trời tới đây mất khoảng 8 phút.",
+    "tb.lab.short":
+        "Phòng thí nghiệm",
+    "tb.lab.open":
+        "Phòng thí nghiệm quỹ đạo",
 };
 
 export type TranslationKey = keyof typeof vi;

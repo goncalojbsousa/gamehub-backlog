@@ -56,6 +56,8 @@
 
 ## 5. Nhận diện hình ảnh
 
+> **Đang làm lại (17/12/2026):** hướng A "Ngôi sao chạm", màu xanh trời đêm #1E1B4B + vàng ánh sao #FBBF24, font Be Vietnam Pro. Xem [`09-brief-logo-nhan-dien.md`](09-brief-logo-nhan-dien.md). Cho tới khi bản mới được duyệt, vẫn dùng logo dưới đây.
+
 - **Logo:** ô vuông bo góc với dải màu **tím hồng #A855F7 → tím chàm #4F46E5** (từ góc trên trái xuống góc dưới phải), chữ **"9K"** trắng đậm ở giữa (`public/logo.png`). Chữ thương hiệu: **GAME9K** in hoa, "GAME" màu đen than, "9K" màu tím.
 - **Màu chính:**
 

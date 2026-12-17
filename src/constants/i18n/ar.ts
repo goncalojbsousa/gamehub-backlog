@@ -5268,6 +5268,30 @@ const ar: Catalogue = {
         "اعرض لعبة اليوم",
     "love.season.link":
         "جزء من موسم عيد الميلاد: النور، نهتم ببعضنا، اتبع النجمة",
+    "badge.orbitKeeper.name":
+        "حارس المدارات",
+    "badge.orbitKeeper.desc":
+        "أنجز الخطوتين ({target}) في مختبر المدارات من 3 إلى 10 يناير 2027",
+    "tb.light.title":
+        "كم يستغرق الضوء",
+    "tb.light.sec":
+        "{s} ث",
+    "tb.light.ms":
+        "{m} د {s} ث",
+    "tb.light.hm":
+        "{h} س {m} د",
+    "tb.signal.group":
+        "مجموعتك عند {stage}: يحتاج الضوء من هناك {time} ليصل إلى الأرض.",
+    "tb.signal.solo":
+        "مركبتك عند {stage}: يحتاج الضوء من هناك {time} ليصل إلى الأرض.",
+    "tb.signal.earthGroup":
+        "مجموعتك على الأرض: يحتاج ضوء الشمس نحو 8 دقائق ليصل إلى هنا.",
+    "tb.signal.earthSolo":
+        "مركبتك على الأرض: يحتاج ضوء الشمس نحو 8 دقائق ليصل إلى هنا.",
+    "tb.lab.short":
+        "المختبر",
+    "tb.lab.open":
+        "مختبر المدارات",
 };
 
 export default ar;

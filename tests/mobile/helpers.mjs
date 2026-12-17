@@ -25,6 +25,8 @@ export const PAGES = [
     '/search?term=game%202%20ng%C6%B0%E1%BB%9Di',
     '/events',
     '/events/mua-giang-sinh',
+    // Phòng thí nghiệm quỹ đạo: canvas, sliders, buttons.
+    '/journey/system/lab',
     '/games',
     '/daily',
     '/friends',

@@ -144,9 +144,13 @@ test('sky moments come from src/lib/astro, never invented', () => {
     for (const m of all) assert.ok(m.source.length > 3, `${m.id} names its source`);
 });
 
-test('the orbit lab badge is read through one named hook', { skip: ORBIT_BADGE_READY ? false : 'TODO(orbit-lab): hasOrbitBadge is not plugged in yet (src/lib/love-season/orbit-badge.ts)' }, async () => {
+test('the orbit lab badge is read through one named hook, and is only an extra', async () => {
     assert.equal(ORBIT_BADGE_ID, 'orbitKeeper');
-    assert.equal(typeof (await hasOrbitBadge('00000000-0000-4000-8000-000000000000')), 'boolean');
+    assert.equal(ORBIT_BADGE_READY, true);
+    // No database here: the lab answers false before its migration, never throws.
+    assert.equal(await hasOrbitBadge('00000000-0000-4000-8000-000000000000'), false);
+    const src = readFileSync(path.join(root, 'src/lib/love-season/server.ts'), 'utf8');
+    assert.ok(!/met\s*=\s*\[[^\]]*orbit/i.test(src), 'the badge is not a condition of any chapter');
 });
 
 test('share card text: the chapter and its message, never a real name', () => {
@@ -242,7 +246,8 @@ function playerTexts(): { where: string; text: string }[] {
     const files = ['src/lib/love-season', 'src/components/love-season', 'src/app/events/mua-giang-sinh', 'src/app/api/love-season', 'src/app/s/[code]/season-image.tsx', 'tools/i18n/batches/love-season.json']
         .flatMap((p) => walk(path.join(root, p)))
         .filter((f) => /\.(ts|tsx|json)$/.test(f));
-    const out = files.map((f) => ({ where: path.relative(root, f), text: readFileSync(f, 'utf8') }));
+    // Import lines are module paths (another feature's file names), not text anyone reads.
+    const out = files.map((f) => ({ where: path.relative(root, f), text: readFileSync(f, 'utf8').replace(/^import .*$/gm, '') }));
     for (const f of readdirSync(path.join(root, 'src/constants/i18n')).filter((x) => /^[a-z]{2}\.ts$/.test(x))) {
         const lines = readFileSync(path.join(root, 'src/constants/i18n', f), 'utf8').split('\n');
         const picked: string[] = [];

@@ -9,6 +9,7 @@ import { prisma } from '@/src/lib/prisma';
 import { levelForXp } from '@/src/lib/gamification/rules';
 import { vnDay } from './ids';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
+import { ORBIT_LAB_WINDOW } from '@/src/lib/astro/orbit-lab-window';
 import type { ProgressSnapshot } from './types';
 import { SEASON_START, doneCount } from '@/src/lib/love-season/campaign';
 import { chaptersOfPlayer } from '@/src/lib/love-season/server';
@@ -75,7 +76,8 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
     // C5: a seasonal badge is counted (and listed) once its event has started.
     const today = vnDay();
     const started = SEASONAL_EVENTS.filter((e) => today >= e.start);
-    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments] = await Promise.all([
+    const labStarted = today >= ORBIT_LAB_WINDOW.start;
+    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments, threeBodySteps] = await Promise.all([
         prisma.playerGameStat.count({ where: { playerId } }),
         prisma.xpLedgerEntry.count({ where: { playerId, eventType: 'PERSONAL_BEST' } }),
         prisma.referral.count({ where: { status: 'QUALIFIED', shareLink: { creatorPlayerId: playerId } } }),
@@ -92,9 +94,11 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         ),
         // A2 · "Tôi đã ở đó": moments the player was at (0 before the migration is applied).
         prisma.astroPresence.count({ where: { playerId } }).catch(() => 0),
+        // Phòng thí nghiệm quỹ đạo: listed from 03/01/2027 (0 before the migration is applied).
+        labStarted ? prisma.orbitLabStep.count({ where: { playerId } }).catch(() => 0) : Promise.resolve(undefined),
     ]);
     // "Mùa Giáng Sinh": chapters done, once the event has started (0 before the migration is applied).
     const signals = today >= SEASON_START ? { loveSeasonChapters: doneCount(await chaptersOfPlayer(playerId).catch(() => [])) } : {};
     const days = Object.fromEntries(started.map((e, i) => [`${e.badge}Days`, seasonal[i]]));
-    return { gamesPlayed, personalBests, qualifiedReferrals, astroMoments, ...days, ...signals };
+    return { gamesPlayed, personalBests, qualifiedReferrals, astroMoments, ...(threeBodySteps === undefined ? {} : { threeBodySteps }), ...days, ...signals };
 }
