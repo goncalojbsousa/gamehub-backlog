@@ -11,7 +11,7 @@ import { CiPlay1 } from "react-icons/ci";
 import { FaList, FaPause } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { useLanguage } from "@/src/context/languageContext";
-import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
+import { translateGenre } from "@/src/constants/genreLabels";
 
 /**
  * Props interface for the GameCard component
@@ -214,10 +214,10 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                 {/* Game genres (limited to first 2 genres) */}
                 {game.genres && game.genres.length > 0 && (
                     <p
-                        title={game.genres.map(genre => translateTaxonomy(genre.name, locale)).join(', ')}
+                        title={game.genres.map(genre => translateGenre(genre.name, locale)).join(', ')}
                         className="text-xs text-color_text_sec mb-2 overflow-hidden text-ellipsis whitespace-nowrap"
                     >
-                        {game.genres.slice(0, 2).map(genre => translateTaxonomy(genre.name, locale)).join(', ')}
+                        {game.genres.slice(0, 2).map(genre => translateGenre(genre.name, locale)).join(', ')}
                         {game.genres.length > 2 && '...'}
                     </p>
                 )}
