@@ -3367,6 +3367,80 @@ const pt: Catalogue = {
     "workshop.tourStop":
         "Parar o tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Ainda não há avaliações.",
+    "s12.rating.first":
+        "Escreva a primeira avaliação",
+    "s12.about.puzzle":
+        "Um jogo de quebra-cabeça: observe bem e pense passo a passo para passar cada fase.",
+    "s12.about.arcade":
+        "Um jogo arcade: regras simples, reflexos rápidos e diversão em poucos minutos.",
+    "s12.about.match3":
+        "Um jogo de combinar 3: troque peças para alinhar três da mesma cor e criar combos.",
+    "s12.about.memory":
+        "Um jogo de memória: olhe, lembre e encontre os pares errando o mínimo possível.",
+    "s12.about.mahjong":
+        "Um jogo de combinar peças (mahjong solitário): encontre duas peças livres iguais para limpar o tabuleiro. Sem apostas.",
+    "s12.about.cards":
+        "Paciência e jogos de virar cartas para um jogador: organize e memorize, sem apostas.",
+    "s12.about.quiz":
+        "Um jogo de perguntas: responda e aprenda algo novo a cada rodada.",
+    "s12.about.2048":
+        "Um jogo de juntar números: deslize as peças, dois números iguais viram um; pense alguns lances à frente.",
+    "s12.about.adventure":
+        "Um jogo de aventura: explore um mundo, supere desafios e avance etapa por etapa.",
+    "s12.about.platform":
+        "Um jogo de plataforma: corra, pule obstáculos e acerte o tempo.",
+    "s12.about.shooter":
+        "Um jogo de mira: mire nos alvos e desvie, sem sangue.",
+    "s12.about.racing":
+        "Um jogo de corrida: acelere, faça bem as curvas e chegue primeiro.",
+    "s12.about.sports":
+        "Um jogo de esporte: marque, arremesse e chute em partidas curtas.",
+    "s12.about.stickman":
+        "Um jogo de bonequinho de palito: guie-o pelas fases, rápido e divertido.",
+    "s12.about.girls":
+        "Um jogo de moda e maquiagem: combine roupas, escolha cores e crie à vontade.",
+    "s12.about.other":
+        "Um jogo para jogar direto no navegador, sem instalar nada.",
+    "s12.about.original":
+        "Descrição original da editora (em inglês)",
+    "s12.sound.off":
+        "Silenciar",
+    "s12.sound.on":
+        "Ativar som",
+    "s12.strip.level":
+        "Nível {level} · {xp} XP",
+    "s12.strip.best":
+        "Seu recorde: {score}",
+    "s12.strip.noBest":
+        "Jogue uma rodada para marcar seu recorde",
+    "s12.strip.signIn":
+        "Entre para salvar seu progresso",
+    "s12.result.toBest":
+        "Faltam {n} pontos para bater seu recorde",
+    "s12.result.toBestTime":
+        "{n} segundos mais rápido para bater seu recorde",
+    "s12.result.zero":
+        "Nenhum ponto nesta rodada. Tente de novo!",
+    "s12.result.top":
+        "Top {n}% dos jogadores de hoje deste jogo",
+    "s12.home.scoredTitle":
+        "Game9K · pontos, recordes e desafios",
+    "s12.home.scoredSub":
+        "Cada rodada dá pontos e XP; bata seu recorde e desafie seus amigos.",
+    "s12.home.scoredTag":
+        "Com pontos",
+    "s12.event.opensTomorrow":
+        "Abre amanhã",
+    "s12.event.opensOn":
+        "Abre em {date}",
+    "s12.recap.thisWeek":
+        "Esta semana, neste aparelho",
+    "s12.recap.records":
+        "jogos com novo recorde",
+    "s12.recap.beaten":
+        "recordes batidos",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 

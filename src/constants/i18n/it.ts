@@ -3367,6 +3367,80 @@ const it: Catalogue = {
     "workshop.tourStop":
         "Ferma il tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Ancora nessuna recensione.",
+    "s12.rating.first":
+        "Scrivi la prima recensione",
+    "s12.about.puzzle":
+        "Un gioco di logica: osserva bene e ragiona passo dopo passo per superare ogni livello.",
+    "s12.about.arcade":
+        "Un gioco arcade: regole semplici, riflessi pronti, divertimento in pochi minuti.",
+    "s12.about.match3":
+        "Un gioco match-3: scambia i pezzi per allinearne tre dello stesso colore e creare combo.",
+    "s12.about.memory":
+        "Un gioco di memoria: guarda, ricorda e trova le coppie sbagliando il meno possibile.",
+    "s12.about.mahjong":
+        "Un gioco di abbinamento tessere (mahjong solitario): trova due tessere libere uguali per svuotare il tavolo. Niente gioco d'azzardo.",
+    "s12.about.cards":
+        "Solitari e giochi di carte da girare per un giocatore: ordina e ricorda, senza scommesse.",
+    "s12.about.quiz":
+        "Un quiz: rispondi alle domande e impara qualcosa di nuovo a ogni round.",
+    "s12.about.2048":
+        "Un gioco di numeri da unire: fai scorrere le tessere, due numeri uguali diventano uno; pensa qualche mossa avanti.",
+    "s12.about.adventure":
+        "Un gioco d'avventura: esplora un mondo, supera le sfide e avanza tappa dopo tappa.",
+    "s12.about.platform":
+        "Un platform: corri, salta gli ostacoli e prendi il tempo giusto.",
+    "s12.about.shooter":
+        "Un gioco di mira: punta i bersagli e schiva, niente sangue.",
+    "s12.about.racing":
+        "Un gioco di corse: accelera, prendi bene le curve e arriva primo.",
+    "s12.about.sports":
+        "Un gioco sportivo: segna, lancia e tira in partite brevi.",
+    "s12.about.stickman":
+        "Un gioco di stickman: guida l'omino stilizzato tra i livelli, veloce e divertente.",
+    "s12.about.girls":
+        "Un gioco di moda e trucco: abbina i vestiti, scegli i colori e crea liberamente.",
+    "s12.about.other":
+        "Un gioco da giocare subito nel browser, senza installare nulla.",
+    "s12.about.original":
+        "Descrizione originale dell'editore (in inglese)",
+    "s12.sound.off":
+        "Disattiva audio",
+    "s12.sound.on":
+        "Attiva audio",
+    "s12.strip.level":
+        "Livello {level} · {xp} XP",
+    "s12.strip.best":
+        "Il tuo record: {score}",
+    "s12.strip.noBest":
+        "Gioca un round per stabilire il tuo record",
+    "s12.strip.signIn":
+        "Accedi per salvare i tuoi progressi",
+    "s12.result.toBest":
+        "Ancora {n} punti per battere il tuo record",
+    "s12.result.toBestTime":
+        "{n} secondi più veloce per battere il tuo record",
+    "s12.result.zero":
+        "Nessun punto in questo round. Riprova!",
+    "s12.result.top":
+        "Top {n}% dei giocatori di oggi di questo gioco",
+    "s12.home.scoredTitle":
+        "Game9K · punteggi, record e sfide",
+    "s12.home.scoredSub":
+        "Ogni round dà punti e XP; batti il tuo record e sfida gli amici.",
+    "s12.home.scoredTag":
+        "Con punteggio",
+    "s12.event.opensTomorrow":
+        "Apre domani",
+    "s12.event.opensOn":
+        "Apre il {date}",
+    "s12.recap.thisWeek":
+        "Questa settimana, su questo dispositivo",
+    "s12.recap.records":
+        "giochi con un nuovo record",
+    "s12.recap.beaten":
+        "record battuti",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 

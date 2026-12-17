@@ -3367,6 +3367,80 @@ const en: Catalogue = {
     "workshop.tourStop":
         "Stop the tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "No reviews yet.",
+    "s12.rating.first":
+        "Write the first review",
+    "s12.about.puzzle":
+        "A puzzle game: look closely and think step by step to clear each level.",
+    "s12.about.arcade":
+        "An arcade game: simple rules, quick reflexes, fun in a few minutes.",
+    "s12.about.match3":
+        "A match-3 game: swap pieces to line up three of a colour and set off chains.",
+    "s12.about.memory":
+        "A memory game: look, remember and find the right pairs with as few misses as you can.",
+    "s12.about.mahjong":
+        "A tile-matching game (mahjong solitaire): find two free matching tiles to clear the board. No gambling.",
+    "s12.about.cards":
+        "Single-player card sorting (solitaire) and card flipping: arrange and remember, no betting.",
+    "s12.about.quiz":
+        "A quiz game: answer questions and learn something new every round.",
+    "s12.about.2048":
+        "A number-merging game: slide the tiles, two equal numbers become one, plan a few moves ahead.",
+    "s12.about.adventure":
+        "An adventure game: explore a world, get past challenges and move on stage by stage.",
+    "s12.about.platform":
+        "A platformer: run, jump over obstacles and get your timing right.",
+    "s12.about.shooter":
+        "An aiming game: aim at targets, dodge, nothing gory.",
+    "s12.about.racing":
+        "A racing game: speed up, take the corners well and finish first.",
+    "s12.about.sports":
+        "A sports game: score, throw, shoot, in short matches.",
+    "s12.about.stickman":
+        "A stickman game: guide a stick figure through levels, quick and fun.",
+    "s12.about.girls":
+        "A fashion and make-up game: mix outfits, pick colours, create freely.",
+    "s12.about.other":
+        "A game you play right in the browser, nothing to install.",
+    "s12.about.original":
+        "Publisher's description (English)",
+    "s12.sound.off":
+        "Mute",
+    "s12.sound.on":
+        "Sound on",
+    "s12.strip.level":
+        "Level {level} · {xp} XP",
+    "s12.strip.best":
+        "Your best: {score}",
+    "s12.strip.noBest":
+        "Play a round to set your best",
+    "s12.strip.signIn":
+        "Sign in to keep your progress",
+    "s12.result.toBest":
+        "{n} more points to beat your best",
+    "s12.result.toBestTime":
+        "{n} seconds faster to beat your best",
+    "s12.result.zero":
+        "No points this round. Have another go!",
+    "s12.result.top":
+        "Top {n}% of today's players of this game",
+    "s12.home.scoredTitle":
+        "Game9K · scores, records, challenges",
+    "s12.home.scoredSub":
+        "Every round scores points and XP; beat your best, then send friends a challenge.",
+    "s12.home.scoredTag":
+        "Scored",
+    "s12.event.opensTomorrow":
+        "Opens tomorrow",
+    "s12.event.opensOn":
+        "Opens on {date}",
+    "s12.recap.thisWeek":
+        "This week, on this device",
+    "s12.recap.records":
+        "games with a new best",
+    "s12.recap.beaten":
+        "records beaten",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 

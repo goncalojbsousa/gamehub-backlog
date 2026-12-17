@@ -3367,6 +3367,80 @@ const fr: Catalogue = {
     "workshop.tourStop":
         "Arrêter la visite ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Pas encore d'avis.",
+    "s12.rating.first":
+        "Écrire le premier avis",
+    "s12.about.puzzle":
+        "Un jeu de réflexion : observez bien et avancez pas à pas pour finir chaque niveau.",
+    "s12.about.arcade":
+        "Un jeu d'arcade : règles simples, bons réflexes, du plaisir en quelques minutes.",
+    "s12.about.match3":
+        "Un jeu de match-3 : échangez les pièces pour aligner trois de la même couleur et lancer des combos.",
+    "s12.about.memory":
+        "Un jeu de mémoire : regardez, retenez et trouvez les paires avec le moins d'erreurs possible.",
+    "s12.about.mahjong":
+        "Un jeu d'association de tuiles (mahjong solitaire) : trouvez deux tuiles libres identiques pour vider le plateau. Sans jeu d'argent.",
+    "s12.about.cards":
+        "Réussites et jeux de cartes à retourner en solo : rangez et mémorisez, sans mise.",
+    "s12.about.quiz":
+        "Un quiz : répondez aux questions et apprenez quelque chose à chaque manche.",
+    "s12.about.2048":
+        "Un jeu de fusion de nombres : faites glisser les tuiles, deux nombres égaux fusionnent, prévoyez quelques coups.",
+    "s12.about.adventure":
+        "Un jeu d'aventure : explorez un monde, relevez des défis et avancez étape par étape.",
+    "s12.about.platform":
+        "Un jeu de plateformes : courez, sautez les obstacles et soignez le timing.",
+    "s12.about.shooter":
+        "Un jeu de tir : visez les cibles et esquivez, rien de sanglant.",
+    "s12.about.racing":
+        "Un jeu de course : accélérez, négociez bien les virages et finissez premier.",
+    "s12.about.sports":
+        "Un jeu de sport : marquez, lancez, tirez, en matchs courts.",
+    "s12.about.stickman":
+        "Un jeu de bonhomme bâton : guidez-le à travers les niveaux, vif et amusant.",
+    "s12.about.girls":
+        "Un jeu de mode et maquillage : assortissez les tenues, choisissez les couleurs, créez librement.",
+    "s12.about.other":
+        "Un jeu qui se joue directement dans le navigateur, rien à installer.",
+    "s12.about.original":
+        "Description d'origine de l'éditeur (en anglais)",
+    "s12.sound.off":
+        "Couper le son",
+    "s12.sound.on":
+        "Remettre le son",
+    "s12.strip.level":
+        "Niveau {level} · {xp} XP",
+    "s12.strip.best":
+        "Votre record : {score}",
+    "s12.strip.noBest":
+        "Jouez une manche pour établir votre record",
+    "s12.strip.signIn":
+        "Connectez-vous pour garder vos progrès",
+    "s12.result.toBest":
+        "Encore {n} points pour battre votre record",
+    "s12.result.toBestTime":
+        "Encore {n} secondes de moins pour battre votre record",
+    "s12.result.zero":
+        "Pas de points cette manche. Retentez !",
+    "s12.result.top":
+        "Top {n} % des joueurs de ce jeu aujourd'hui",
+    "s12.home.scoredTitle":
+        "Game9K · scores, records, défis",
+    "s12.home.scoredSub":
+        "Chaque manche rapporte des points et de l'XP ; battez votre record puis défiez vos amis.",
+    "s12.home.scoredTag":
+        "Avec score",
+    "s12.event.opensTomorrow":
+        "Ouvre demain",
+    "s12.event.opensOn":
+        "Ouvre le {date}",
+    "s12.recap.thisWeek":
+        "Cette semaine, sur cet appareil",
+    "s12.recap.records":
+        "jeux avec un nouveau record",
+    "s12.recap.beaten":
+        "records battus",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
 
