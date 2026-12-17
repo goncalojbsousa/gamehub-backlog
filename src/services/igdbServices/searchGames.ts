@@ -3,6 +3,7 @@
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { getIgdbAccessToken } from './tokenManager';
+import { safeGames } from './content-filter';
 
 /**
  * Fetches games from IGDB API based on search query
@@ -66,6 +67,7 @@ export const fetchGamesBySearch = async (query: string): Promise<Game[]> => {
                     name,
                     cover.url,
                     genres.name,
+                    themes.name,
                     total_rating,
                     game_type,
                     first_release_date,
@@ -83,7 +85,7 @@ export const fetchGamesBySearch = async (query: string): Promise<Game[]> => {
         }
 
         // Parse and return the search results
-        const data = await response.json();
+        const data: Game[] = safeGames<Game>(await response.json());
         return data;
 
     } catch (error) {

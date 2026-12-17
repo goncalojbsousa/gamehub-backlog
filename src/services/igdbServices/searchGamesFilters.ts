@@ -1,5 +1,6 @@
 'use server'
 
+import { safeGames } from './content-filter';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { getIgdbAccessToken } from './tokenManager';
@@ -113,7 +114,7 @@ export const fetchGamesBySearchFilter = async (
             throw new Error('Failed to fetch games from IGDB');
         }
 
-        const data: Game[] = await response.json();
+        const data: Game[] = safeGames<Game>(await response.json());
 
         // EXTRACT STEAM APP IDS
         const steamIds = data.flatMap((game: Game) => {
