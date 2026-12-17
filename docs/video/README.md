@@ -21,6 +21,7 @@ Dùng cho ChatGPT (Sora), Google Veo, Kling, Runway, CapCut AI hoặc người d
 | [06-moi-studio-30s.md](06-moi-studio-30s.md) | Mời studio game | 30 giây | Có thật |
 | [07-phim-60s-bon-tin-hieu.md](07-phim-60s-bon-tin-hieu.md) | Phim chiến dịch "Bốn tín hiệu: Khối Lạnh" (21/12 → 17/01) | 60 giây (+ bản 15s) | **Đã bỏ** (17/12) |
 | [08-phim-gia-tri-cot-loi.md](08-phim-gia-tri-cot-loi.md) | **Phim giá trị cốt lõi** "Chơi để hiểu thế giới, sống để thương nhau": bảy giá trị, mốc có thật trong năm, không trích nguyên văn Kinh Thánh (file tự đủ, gửi thẳng cho người dựng) | 90 giây (+ 30s, 15s) | Phần lớn là tính năng có thật; game gấp chuỗi và Mùa Yêu Thương ghi **Sắp ra mắt** |
+| [09-brief-logo-nhan-dien.md](09-brief-logo-nhan-dien.md) | **Brief logo và bộ nhận diện** hướng A "Ngôi sao chạm": tông giọng, logo, màu, chữ, biến thể mùa (bản đầy đủ trên Claude Doc) | — | Chờ designer phác thảo |
 
 ## Quy tắc chung cho mọi video
 
