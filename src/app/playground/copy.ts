@@ -131,6 +131,30 @@ const vi = {
     logScore: 'điểm {n}',
     blankNote: 'Khung trắng? Có thể máy chủ của game chặn nhúng (X-Frame-Options hoặc frame-ancestors).',
     sendGame: 'Gửi game này ở cổng studio',
+    example: {
+        title: 'Ví dụ hoàn chỉnh: một game, ba chỗ SDK',
+        lead: 'Đây là toàn bộ mã của "Đập bong bóng", game ngắn nhất của Game9K: một tệp HTML tự chứa, không thư viện. Ba khối tô màu là toàn bộ những gì cần thêm để Game9K biết lượt chơi và điểm; phần còn lại là game của bạn.',
+        file: 'Tệp {n}',
+        lines: '{n} dòng',
+        blocks: [
+            ['①', 'Thẻ <script> trong <head>', 'Chèn ở đây vì trình duyệt chạy <head> trước mã game, nên G9K có sẵn trước khi game gọi tới. Game đặt ở trang khác thì dùng địa chỉ đầy đủ https://game9khub.vercel.app/g/g9k.js.'],
+            ['②', 'G9K.roundStart() khi bắt đầu lượt', 'Chèn ở đây vì đây là lúc người chơi thật sự bắt đầu chơi (bấm Bắt đầu hoặc Chơi lại), một lần mỗi lượt. Không gọi lúc tải trang hay ở màn tiêu đề.'],
+            ['③', 'G9K.roundEnd(score) khi hết lượt', 'Chèn ở đây vì đây là chỗ duy nhất lượt chơi kết thúc (hết giờ, thua, qua màn), sau khi đã dừng đồng hồ và trước khi hiện màn kết thúc. Gửi điểm cuối cùng, một số nguyên.'],
+        ],
+        lineRef: 'dòng {n}',
+        copy: 'Sao chép cả tệp',
+        copied: 'Đã sao chép',
+        download: 'Tải tệp',
+        run: 'Chạy thử trong trình kiểm tra',
+        runNote: 'Mở chính tệp này ở khung phía trên. Chơi một lượt 30 giây rồi xem mục "Tin nhắn từ game": phải có "Bắt đầu lượt" rồi "Kết thúc lượt · điểm …".',
+        mistakesTitle: 'Lỗi thường gặp',
+        mistakes: [
+            ['Gọi roundEnd hai lần', 'Ví dụ gọi trong vòng lặp vẽ mỗi khung hình, hoặc cả khi thua lẫn khi hết giờ. Lần thứ hai bị bỏ qua và ghi cảnh báo ở bảng điều khiển. Gọi ở một hàm kết thúc duy nhất như khối ③.'],
+            ['Quên roundStart', 'roundEnd không có roundStart trước đó bị bỏ qua, nên lượt không được tính. Nhớ gọi lại roundStart mỗi lần Chơi lại.'],
+            ['Đặt thẻ <script> sai chỗ', 'Đặt sau mã game hoặc thêm async/defer thì lúc game gọi G9K có thể chưa có G9K (lỗi "G9K is not defined"). Đặt trong <head> như khối ①.'],
+            ['Điểm không phải số', 'Điểm là chữ ("120 điểm"), số lẻ (12.5) hay NaN: g9k.js gửi lượt không kèm điểm hoặc làm tròn. Gửi một số nguyên, ví dụ Math.round(score).'],
+        ],
+    },
 };
 
 const en: typeof vi = {
@@ -263,6 +287,30 @@ const en: typeof vi = {
     logScore: 'score {n}',
     blankNote: 'Blank frame? The game’s server may refuse to be embedded (X-Frame-Options or frame-ancestors).',
     sendGame: 'Send this game in the studio portal',
+    example: {
+        title: 'A complete example: one game, three SDK spots',
+        lead: 'This is all the code of "Bubble Pop", Game9K’s shortest game: one self-contained HTML file, no library. The three highlighted blocks are everything Game9K needs to know the rounds and the score; the rest is your game.',
+        file: 'File {n}',
+        lines: '{n} lines',
+        blocks: [
+            ['①', 'The <script> tag in <head>', 'Here because the browser runs <head> before the game code, so G9K exists before the game calls it. For a game hosted elsewhere use the full address https://game9khub.vercel.app/g/g9k.js.'],
+            ['②', 'G9K.roundStart() when a round starts', 'Here because this is when the player really starts playing (Start or Play again), once per round. Not on page load or on the title screen.'],
+            ['③', 'G9K.roundEnd(score) when the round is over', 'Here because this is the one place a round ends (time up, lost, level done), after the clock stops and before the end screen. Send the final score as a whole number.'],
+        ],
+        lineRef: 'line {n}',
+        copy: 'Copy the whole file',
+        copied: 'Copied',
+        download: 'Download file',
+        run: 'Run it in the tester',
+        runNote: 'Opens this very file in the frame above. Play a 30-second round, then look at "Messages from the game": you should see "Round started", then "Round ended · score …".',
+        mistakesTitle: 'Common mistakes',
+        mistakes: [
+            ['Calling roundEnd twice', 'For example in the draw loop on every frame, or both when losing and when time is up. The second call is ignored with a warning in the console. Call it from one end function, as in block ③.'],
+            ['Forgetting roundStart', 'A roundEnd without a roundStart before it is ignored, so the round does not count. Call roundStart again on every Play again.'],
+            ['The <script> tag in the wrong place', 'After the game code, or with async/defer, G9K may not exist yet when the game calls it ("G9K is not defined"). Put it in <head>, as in block ①.'],
+            ['A score that is not a number', 'Text ("120 points"), decimals (12.5) or NaN: g9k.js sends the round without a score or rounds it. Send a whole number, for example Math.round(score).'],
+        ],
+    },
 };
 
 export function usePlaygroundCopy() {
