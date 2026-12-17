@@ -4895,6 +4895,213 @@ const vi = {
         "mỗi game 1 lần/ngày",
     "gamif.rules.perGameOnce":
         "mỗi game 1 lần",
+    "pmenu.title":
+        "Menu hành tinh",
+    "pmenu.stages":
+        "Chặng hành tinh",
+    "pmenu.space":
+        "Hệ toạ độ X·Y·Z",
+    "pmenu.coop":
+        "Xe ủi tuyết nhiều người",
+    "pmenu.soon":
+        "Sắp có",
+    "pmenu.soonNote":
+        "Phòng chơi cùng nhóm sẽ mở khi nhóm đủ XP.",
+    "pmenu.toolsHint":
+        "Bấm một công cụ để mở Xưởng hành tinh và đặt nó lên Trái Đất của nhóm.",
+    "pmenu.need3d":
+        "Bấm “Xem 3D” để dùng góc máy, xoay, phóng to và chuyến bay quanh hành tinh.",
+    "pmenu.inWorkshop":
+        "Ở trang nhóm chỉ để xem. Đặt đồ, đổi tên và đổi giờ cho cả nhóm trong Xưởng hành tinh.",
+    "pmenu.stagesLead":
+        "Nhóm sở hữu Trái Đất trước, rồi thu thập từng hành tinh theo đúng thứ tự 10 chặng. Không chọn tuỳ ý, không mua, không may rủi.",
+    "pmenu.stageLocked":
+        "Mở khi xong chặng {prev}",
+    "pmenu.spaceLead":
+        "Mặt Trời ở gốc (0, 0, 0). Trục theo hệ hoàng đạo J2000, đơn vị AU. Mỗi hành tinh ở đúng vị trí thật hôm nay, không đặt tuỳ ý.",
+    "pmenu.origin":
+        "Gốc toạ độ",
+    "pmenu.openSystem":
+        "Mở hệ Mặt Trời với trục X·Y·Z",
+    "j2.axes.toggle":
+        "Trục XYZ",
+    "j2.axes.body":
+        "Thiên thể:",
+    "j2.axes.origin":
+        "Mặt Trời ở gốc (0, 0, 0) của hệ toạ độ.",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} AU · cách Mặt Trời {d} AU",
+    "j2.axes.trueNote":
+        "Thật: các vạch 1, 5, 10, 20, 30 AU cách đều nhau, 1 AU dài như nhau ở mọi chỗ trên trục.",
+    "j2.axes.easyNote":
+        "Dễ nhìn: trục bị nén giống quỹ đạo, các vạch AU sít lại dần ra phía ngoài. Hướng và dấu của X, Y, Z vẫn đúng, toạ độ ghi bằng số không đổi.",
+    "j2.axes.pickHint":
+        "Bấm vào một hành tinh để xem toạ độ.",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "Hẹn giờ thiên văn",
+    "astro.lead":
+        "Sự kiện thật của Hệ Mặt Trời, tính trước và báo trước vài tuần. Hẹn nhóm, mở cảnh 3D đúng giờ là có huy hiệu “Tôi đã ở đó”.",
+    "astro.rules":
+        "Không phí, không vé, không vòng quay, không rút thăm, không cược. Phần thưởng chỉ là huy hiệu và đồ trang trí; ai hẹn đúng giờ cũng đạt.",
+    "astro.big":
+        "Sự kiện lớn",
+    "astro.challengeChip":
+        "Có thử thách",
+    "astro.vnTime":
+        "{time} giờ Việt Nam",
+    "astro.days":
+        "{n} ngày",
+    "astro.live":
+        "Đang diễn ra!",
+    "astro.past":
+        "Đã qua",
+    "astro.later":
+        "Xa hơn: {n} cuộc hẹn đã tính sẵn",
+    "astro.back":
+        "Sự kiện",
+    "astro.calendar":
+        "Lịch hẹn",
+    "astro.noneSoon":
+        "Chưa có cuộc hẹn nào được báo trong vài tuần tới.",
+    "astro.place":
+        "Tàu của nhóm đang ở đúng chỗ {body} thật lúc này:",
+    "astro.placeAria":
+        "{body}: X {x}, Y {y}, Z {z} AU, Mặt Trời ở gốc",
+    "astro.placeNote":
+        "Toạ độ hoàng đạo J2000, Mặt Trời ở (0, 0, 0), đơn vị AU, tính từ phần tử quỹ đạo NASA JPL.",
+    "astro.placeShort":
+        "{body} ({x}; {y}; {z}) AU",
+    "astro.boostToday":
+        "Hôm nay hành tinh của nhóm vào cuộc ({event}): XP nhóm ×{factor} cả ngày!",
+    "astro.boostRule":
+        "Nhóm nào đang ở chặng {bodies} thì XP nhóm ngày {day} (giờ Việt Nam) được nhân đôi.",
+    "astro.decor":
+        "Đồ trang trí thiên văn của nhóm",
+    "astro.decor.telescope":
+        "Kính thiên văn trên Trái Đất · đoán đúng {n} lần",
+    "astro.decor.meteor":
+        "Sao băng trên bầu trời · {n} lần có mặt",
+    "astro.frame":
+        "Bảng vàng thiên văn",
+    "astro.sceneLabel":
+        "Hệ Mặt Trời nhìn từ trên xuống lúc {time} giờ Việt Nam",
+    "astro.source.jpl":
+        "Giờ tính từ phần tử quỹ đạo NASA JPL, sai số khoảng ±{min} phút so với giờ công bố.",
+    "astro.source.nasa":
+        "Giờ cực đại theo danh mục nhật/nguyệt thực của NASA.",
+    "astro.source.parade":
+        "Lúc các hành tinh hẹp nhất nhìn từ Mặt Trời: {deg}° (tính từ phần tử NASA JPL).",
+    "astro.where":
+        "Thấy được ở: {where}.",
+    "astro.where.vn":
+        "Thấy được ở: {where} (có Việt Nam).",
+    "astro.there.title":
+        "Huy hiệu “Tôi đã ở đó”",
+    "astro.there.how":
+        "Mở cảnh 3D trong khoảng 10 phút trước hoặc sau giờ hẹn. Giờ do máy chủ kiểm, ai đúng hẹn cũng đạt.",
+    "astro.there.now":
+        "Đang đúng giờ hẹn! Bấm “Xem 3D” để có mặt.",
+    "astro.there.no3d":
+        "Máy này không chạy được 3D; hãy mở trên một máy khác trong 10 phút tới.",
+    "astro.there.done":
+        "Bạn đã ở đó lúc {time} giờ Việt Nam.",
+    "astro.there.missed":
+        "Máy chủ chưa ghi nhận: có thể đã ra ngoài 10 phút. Thử mở lại trang.",
+    "astro.share":
+        "Chia sẻ khoảnh khắc",
+    "astro.shareText":
+        "Mình đã ở đó: {title} · {time} giờ Việt Nam",
+    "astro.challenge.title":
+        "Thử thách: Tự tìm ngày thẳng hàng",
+    "astro.challenge.lead":
+        "Kéo thời gian để tìm lúc {planets} nằm trong góc hẹp nhất nhìn từ Mặt Trời (thẳng hàng = trong {deg}°). Đúng trong ±{hours} giờ là đạt; miễn phí, nhóm nào đúng cũng được.",
+    "astro.challenge.deadline":
+        "Hạn gửi: {time} giờ Việt Nam. Đáp án công bố sau hạn.",
+    "astro.challenge.mapLabel":
+        "Các hành tinh lúc {time} giờ Việt Nam",
+    "astro.challenge.spread":
+        "Góc: {deg}°",
+    "astro.challenge.inLine":
+        "thẳng hàng!",
+    "astro.challenge.day":
+        "Ngày",
+    "astro.challenge.hour":
+        "Giờ: {h}:00",
+    "astro.challenge.dayBack":
+        "− 1 ngày",
+    "astro.challenge.dayForward":
+        "+ 1 ngày",
+    "astro.challenge.secret":
+        "Đáp án được giữ kín đến hạn chót; cảnh 2D/3D dùng đúng phép tính của máy chủ.",
+    "astro.challenge.answer":
+        "Đáp án: {time} giờ Việt Nam, góc hẹp nhất {deg}°.",
+    "astro.guess.group":
+        "Gửi cho nhóm",
+    "astro.guess.send":
+        "Gửi dự đoán: {time}",
+    "astro.guess.sent":
+        "Đã gửi. Nhóm có thể đổi đến hạn chót.",
+    "astro.guess.closed":
+        "Đã quá hạn chót.",
+    "astro.guess.signIn":
+        "Đăng nhập để gửi cho nhóm.",
+    "astro.guess.error":
+        "Chưa gửi được, thử lại nhé.",
+    "astro.guess.needGroup":
+        "Thử thách này dành cho nhóm bạn hoặc gia đình.",
+    "astro.guess.toGroups":
+        "Vào nhóm",
+    "astro.guess.mine":
+        "{group} đã đoán {time}",
+    "astro.guess.right":
+        "đúng!",
+    "astro.guess.notRight":
+        "chưa trúng lần này",
+    "astro.gold.title":
+        "Bảng vàng thiên văn",
+    "astro.gold.present":
+        "{n} người đã có mặt đúng giờ.",
+    "astro.gold.after":
+        "Tên các nhóm đoán đúng hiện ở đây sau hạn chót.",
+    "astro.gold.none":
+        "Chưa có nhóm nào trên bảng.",
+    "astro.gold.friends":
+        "Một nhóm bạn",
+    "astro.gold.family":
+        "Một gia đình",
+    "astro.rewards":
+        "Phần thưởng: huy hiệu, đồ trang trí cho Trái Đất của nhóm, khung trên bản đồ 9K, tên trên Bảng vàng. Không tiền, không vé, không rút thăm.",
+    "astro.kind.perihelion":
+        "Trái Đất gần Mặt Trời nhất (cận nhật)",
+    "astro.kind.aphelion":
+        "Trái Đất xa Mặt Trời nhất (viễn nhật)",
+    "astro.kind.march-equinox":
+        "Xuân phân",
+    "astro.kind.june-solstice":
+        "Hạ chí",
+    "astro.kind.september-equinox":
+        "Thu phân",
+    "astro.kind.december-solstice":
+        "Đông chí",
+    "astro.kind.opposition":
+        "{planet} xung đối",
+    "astro.kind.parade":
+        "Diễu hành hành tinh: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "Nhật thực toàn phần",
+    "astro.kind.eclipse-solar-annular":
+        "Nhật thực hình khuyên",
+    "astro.kind.eclipse-lunar-total":
+        "Nguyệt thực toàn phần",
+    "astro.kind.eclipse-lunar-partial":
+        "Nguyệt thực một phần",
+    "astro.kind.eclipse-lunar-penumbral":
+        "Nguyệt thực nửa tối",
+    "badge.astroThere.name":
+        "Tôi đã ở đó",
+    "badge.astroThere.desc":
+        "Mở cảnh 3D đúng giờ {target} sự kiện thiên văn",
 };
 
 export type TranslationKey = keyof typeof vi;

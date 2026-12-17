@@ -4893,6 +4893,213 @@ const pt: Catalogue = {
         "uma vez por dia por jogo",
     "gamif.rules.perGameOnce":
         "uma vez por jogo",
+    "pmenu.title":
+        "Menus do planeta",
+    "pmenu.stages":
+        "Etapas dos planetas",
+    "pmenu.space":
+        "Coordenadas X·Y·Z",
+    "pmenu.coop":
+        "Limpa-neve multijogador",
+    "pmenu.soon":
+        "Em breve",
+    "pmenu.soonNote":
+        "A sala do grupo abre quando o grupo tiver XP suficiente.",
+    "pmenu.toolsHint":
+        "Toque numa ferramenta para abrir a oficina e colocá-la na Terra do grupo.",
+    "pmenu.need3d":
+        "Toque em “Ver em 3D” para usar as câmeras, girar, ampliar e o passeio pelo planeta.",
+    "pmenu.inWorkshop":
+        "A página do grupo é para olhar. Colocar, renomear e ajustar a hora para todo o grupo é na oficina.",
+    "pmenu.stagesLead":
+        "O grupo é dono da Terra primeiro e depois coleta os planetas numa ordem fixa de 10 etapas. Nada é escolhido à vontade, comprado ou deixado ao acaso.",
+    "pmenu.stageLocked":
+        "Abre depois da etapa {prev}",
+    "pmenu.spaceLead":
+        "O Sol está na origem (0, 0, 0). Eixos da eclíptica J2000, em UA. Cada planeta está onde realmente está hoje, nunca colocado à mão.",
+    "pmenu.origin":
+        "Origem",
+    "pmenu.openSystem":
+        "Abrir o Sistema Solar com eixos X·Y·Z",
+    "j2.axes.toggle":
+        "Eixos XYZ",
+    "j2.axes.body":
+        "Astro:",
+    "j2.axes.origin":
+        "O Sol está na origem (0, 0, 0).",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} UA · a {d} UA do Sol",
+    "j2.axes.trueNote":
+        "Real: as marcas de 1, 5, 10, 20, 30 UA ficam igualmente espaçadas; 1 UA tem o mesmo comprimento em todo o eixo.",
+    "j2.axes.easyNote":
+        "Fácil de ver: os eixos são comprimidos como as órbitas e as marcas UA se juntam para a borda. A direção e o sinal de X, Y, Z continuam certos e os números não mudam.",
+    "j2.axes.pickHint":
+        "Toque num planeta para ver as coordenadas.",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "Encontros astronômicos",
+    "astro.lead":
+        "Eventos reais do Sistema Solar, calculados e anunciados semanas antes. Combine com seu grupo, abra a cena 3D na hora e ganhe o selo “Eu estava lá”.",
+    "astro.rules":
+        "Sem taxa, ingresso, roleta, sorteio ou aposta. Só selos e enfeites; quem chega na hora ganha.",
+    "astro.big":
+        "Grande evento",
+    "astro.challengeChip":
+        "Desafio",
+    "astro.vnTime":
+        "{time} horário do Vietnã",
+    "astro.days":
+        "{n} d",
+    "astro.live":
+        "Acontecendo agora!",
+    "astro.past":
+        "Já passou",
+    "astro.later":
+        "Mais adiante: {n} encontros já calculados",
+    "astro.back":
+        "Eventos",
+    "astro.calendar":
+        "Calendário",
+    "astro.noneSoon":
+        "Nenhum encontro anunciado nas próximas semanas.",
+    "astro.place":
+        "A nave do grupo está agora onde está o {body} real:",
+    "astro.placeAria":
+        "{body}: X {x}, Y {y}, Z {z} UA, Sol na origem",
+    "astro.placeNote":
+        "Coordenadas eclípticas J2000, Sol em (0, 0, 0), em UA, pelos elementos orbitais da NASA JPL.",
+    "astro.placeShort":
+        "{body} ({x}; {y}; {z}) UA",
+    "astro.boostToday":
+        "Hoje o planeta do grupo entra em cena ({event}): XP do grupo ×{factor} o dia todo!",
+    "astro.boostRule":
+        "Grupos na etapa de {bodies} ganham XP de grupo em dobro em {day} (horário do Vietnã).",
+    "astro.decor":
+        "Enfeites astronômicos do grupo",
+    "astro.decor.telescope":
+        "Telescópio na Terra · {n} acertos",
+    "astro.decor.meteor":
+        "Estrela cadente no céu · {n} presenças",
+    "astro.frame":
+        "Quadro de honra astronômico",
+    "astro.sceneLabel":
+        "O Sistema Solar visto de cima às {time}, horário do Vietnã",
+    "astro.source.jpl":
+        "Horário calculado com elementos orbitais da NASA JPL, cerca de ±{min} min do publicado.",
+    "astro.source.nasa":
+        "Horário do máximo pelo catálogo de eclipses da NASA.",
+    "astro.source.parade":
+        "Quando os planetas ficam mais juntos vistos do Sol: {deg}° (elementos NASA JPL).",
+    "astro.where":
+        "Visível de: {where}.",
+    "astro.where.vn":
+        "Visível de: {where} (inclui o Vietnã).",
+    "astro.there.title":
+        "Selo “Eu estava lá”",
+    "astro.there.how":
+        "Abra a cena 3D até 10 minutos antes ou depois. O servidor confere o horário; todos os pontuais ganham.",
+    "astro.there.now":
+        "É agora! Toque em “Ver 3D” para estar lá.",
+    "astro.there.no3d":
+        "Este aparelho não roda 3D; abra em outro nos próximos 10 minutos.",
+    "astro.there.done":
+        "Você estava lá às {time}, horário do Vietnã.",
+    "astro.there.missed":
+        "O servidor não registrou: talvez fora dos 10 minutos. Reabra a página.",
+    "astro.share":
+        "Compartilhar o momento",
+    "astro.shareText":
+        "Eu estava lá: {title} · {time} horário do Vietnã",
+    "astro.challenge.title":
+        "Desafio: encontre o alinhamento",
+    "astro.challenge.lead":
+        "Mova o tempo para achar quando {planets} ficam no ângulo mais estreito visto do Sol (alinhado = em {deg}°). Vale com ±{hours} h; grátis, todo grupo que acertar ganha.",
+    "astro.challenge.deadline":
+        "Prazo: {time}, horário do Vietnã. A resposta sai depois.",
+    "astro.challenge.mapLabel":
+        "Os planetas às {time}, horário do Vietnã",
+    "astro.challenge.spread":
+        "Ângulo: {deg}°",
+    "astro.challenge.inLine":
+        "alinhados!",
+    "astro.challenge.day":
+        "Dia",
+    "astro.challenge.hour":
+        "Hora: {h}:00",
+    "astro.challenge.dayBack":
+        "− 1 dia",
+    "astro.challenge.dayForward":
+        "+ 1 dia",
+    "astro.challenge.secret":
+        "A resposta fica escondida até o prazo; a cena 2D/3D usa o mesmo cálculo do servidor.",
+    "astro.challenge.answer":
+        "Resposta: {time}, horário do Vietnã; menor ângulo {deg}°.",
+    "astro.guess.group":
+        "Enviar pelo grupo",
+    "astro.guess.send":
+        "Enviar palpite: {time}",
+    "astro.guess.sent":
+        "Enviado. O grupo pode mudar até o prazo.",
+    "astro.guess.closed":
+        "O prazo acabou.",
+    "astro.guess.signIn":
+        "Entre para enviar pelo grupo.",
+    "astro.guess.error":
+        "Não foi possível enviar, tente de novo.",
+    "astro.guess.needGroup":
+        "Este desafio é para grupos de amigos ou família.",
+    "astro.guess.toGroups":
+        "Ir para os grupos",
+    "astro.guess.mine":
+        "{group} palpitou {time}",
+    "astro.guess.right":
+        "acertou!",
+    "astro.guess.notRight":
+        "não desta vez",
+    "astro.gold.title":
+        "Quadro de honra astronômico",
+    "astro.gold.present":
+        "{n} pessoas estavam lá na hora.",
+    "astro.gold.after":
+        "Os grupos que acertarem aparecem aqui após o prazo.",
+    "astro.gold.none":
+        "Nenhum grupo no quadro ainda.",
+    "astro.gold.friends":
+        "Um grupo de amigos",
+    "astro.gold.family":
+        "Uma família",
+    "astro.rewards":
+        "Prêmios: selos, enfeites para a Terra do grupo, moldura no mapa 9K, nome no quadro de honra. Sem dinheiro, ingressos ou sorteios.",
+    "astro.kind.perihelion":
+        "Terra mais perto do Sol (periélio)",
+    "astro.kind.aphelion":
+        "Terra mais longe do Sol (afélio)",
+    "astro.kind.march-equinox":
+        "Equinócio de março",
+    "astro.kind.june-solstice":
+        "Solstício de junho",
+    "astro.kind.september-equinox":
+        "Equinócio de setembro",
+    "astro.kind.december-solstice":
+        "Solstício de dezembro",
+    "astro.kind.opposition":
+        "Oposição de {planet}",
+    "astro.kind.parade":
+        "Desfile de planetas: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "Eclipse solar total",
+    "astro.kind.eclipse-solar-annular":
+        "Eclipse solar anular",
+    "astro.kind.eclipse-lunar-total":
+        "Eclipse lunar total",
+    "astro.kind.eclipse-lunar-partial":
+        "Eclipse lunar parcial",
+    "astro.kind.eclipse-lunar-penumbral":
+        "Eclipse lunar penumbral",
+    "badge.astroThere.name":
+        "Eu estava lá",
+    "badge.astroThere.desc":
+        "Abrir a cena 3D na hora em {target} eventos do céu",
 };
 
 export default pt;

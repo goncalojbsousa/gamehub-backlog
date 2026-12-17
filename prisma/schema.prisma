@@ -480,6 +480,8 @@ model Player {
   skillSnapshots    PlayerSkillSnapshot[]
   xpLedger          XpLedgerEntry[]
   journeyStages     JourneyStage[]
+  astroPresences    AstroPresence[]
+  astroGuesses      AstroGuess[]
   shareLinks        ShareLink[]
   referral          Referral?
   challengeAttempts ChallengeAttempt[]
@@ -660,7 +662,7 @@ model DailyChallenge {
 
 model ShareLink {
   code            String    @id @db.VarChar(12)
-  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN
+  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO
   creatorPlayerId String    @db.Uuid
   channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
   gameSlug        String?   @db.VarChar(64)
@@ -718,6 +720,8 @@ model FriendGroup {
   planetTheme   String?   @db.VarChar(16)
   planetLevel   Int       @default(1) @db.SmallInt
   planetXp      Int       @default(0)
+  // posX/Y/Z, posChangedAt: old random coordinates, no longer read or written (A1, 20270106090000).
+  // A group is where the body of its current stage is: src/lib/journey/ship-position.ts.
   posX          Int?      @db.SmallInt
   posY          Int?      @db.SmallInt
   posZ          Int?      @db.SmallInt
@@ -732,6 +736,9 @@ model FriendGroup {
   planetLevelUps GroupPlanetLevelUp[]
   planetLog      GroupPlanetLog[]
   journeyStages  JourneyStage[]
+  astroPresences AstroPresence[]
+  astroGuesses   AstroGuess[]
+  astroBoosts    GroupAstroBoost[]
 
   @@index([ownerPlayerId], name: "idx_friend_group_owner")
 }
@@ -1508,4 +1515,78 @@ model JourneyStage {
 
   group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
   player Player?      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+}
+
+// A1–A5 · Hẹn giờ thiên văn (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md, mục 18;
+// prisma/migrations/20270106090000_astro_appointments). Server only.
+model AstroEvent {
+  id        String   @id @db.VarChar(48)
+  kind      String   @db.VarChar(32)
+  at        DateTime @db.Timestamptz
+  bodies    String[]
+  big       Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  presences AstroPresence[]
+  challenge AstroChallenge?
+  boosts    GroupAstroBoost[]
+
+  @@index([at], name: "idx_astro_event_at")
+}
+
+model AstroPresence {
+  id       BigInt   @unique @default(autoincrement())
+  eventId  String   @db.VarChar(48)
+  playerId String   @db.Uuid
+  groupId  String?  @db.Uuid
+  seenAt   DateTime @default(now()) @db.Timestamptz
+
+  event  AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  player Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+
+  @@id([eventId, playerId])
+  @@index([playerId], name: "idx_astro_presence_player")
+}
+
+model AstroChallenge {
+  eventId    String   @id @db.VarChar(48)
+  planets    String[]
+  opensAt    DateTime @db.Timestamptz
+  deadline   DateTime @db.Timestamptz
+  answerAt   DateTime @db.Timestamptz
+  toleranceS Int      @default(86400)
+
+  event   AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  guesses AstroGuess[]
+}
+
+model AstroGuess {
+  eventId   String   @db.VarChar(48)
+  groupId   String   @db.Uuid
+  playerId  String?  @db.Uuid
+  guessAt   DateTime @db.Timestamptz
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  challenge AstroChallenge @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
+  group     FriendGroup    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  player    Player?        @relation(fields: [playerId], references: [id], onDelete: SetNull)
+
+  @@id([eventId, groupId])
+  @@index([groupId], name: "idx_astro_guess_group")
+}
+
+model GroupAstroBoost {
+  groupId   String   @db.Uuid
+  day       DateTime @db.Date
+  eventId   String   @db.VarChar(48)
+  stage     Int      @db.SmallInt
+  factor    Int      @default(2) @db.SmallInt
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  event AstroEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, day])
 }

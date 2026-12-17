@@ -63,7 +63,12 @@ export interface WeekTally {
     byDay: Map<string, number>;
 }
 
-export function tallyWeek(rows: readonly DayXp[]): WeekTally {
+/**
+ * A week's group XP: each member each day at most DAILY_CAP, then times the day's factor
+ * (`boost`, day → factor; A4 "Hành tinh của bạn vào cuộc" doubles a big astronomy day). Days
+ * missing from `boost` count once.
+ */
+export function tallyWeek(rows: readonly DayXp[], boost?: ReadonlyMap<string, number>): WeekTally {
     const byPlayer = new Map<string, number>();
     const byDay = new Map<string, number>();
     const cell = new Map<string, number>();
@@ -75,7 +80,7 @@ export function tallyWeek(rows: readonly DayXp[]): WeekTally {
     let xp = 0;
     for (const [k, raw] of cell) {
         const [playerId, day] = k.split('|');
-        const given = Math.min(DAILY_CAP, raw);
+        const given = Math.min(DAILY_CAP, raw) * (boost?.get(day) ?? 1);
         xp += given;
         byPlayer.set(playerId, (byPlayer.get(playerId) ?? 0) + given);
         byDay.set(day, (byDay.get(day) ?? 0) + given);

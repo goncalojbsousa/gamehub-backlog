@@ -49,7 +49,7 @@ export function PlanetReportsList({ initial }: { initial: PlanetReportView[] }) 
                             <div className="min-w-0">
                                 <h2 className="break-words text-lg font-semibold text-color_text">{p.name}</h2>
                                 <p className="text-sm text-color_text_sec">
-                                    Cấp {p.level} · {p.pos ? `(${p.pos.join(', ')})` : 'chưa có toạ độ'} · {p.onMap ? 'đang hiện trên bản đồ' : 'đã tắt hiện'}
+                                    Cấp {p.level} · {/* A1: the old random coordinates are kept in the data but no longer shown or used. */}{p.onMap ? 'đang hiện trên bản đồ' : 'đã tắt hiện'}
                                 </p>
                             </div>
                             <p className="shrink-0 rounded-full bg-rose-500/15 px-3 py-1 text-sm font-semibold text-rose-700 dark:text-rose-300">{p.total} báo cáo</p>

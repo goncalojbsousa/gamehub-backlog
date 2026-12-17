@@ -4893,6 +4893,213 @@ const hi: Catalogue = {
         "हर गेम पर दिन में 1 बार",
     "gamif.rules.perGameOnce":
         "हर गेम पर 1 बार",
+    "pmenu.title":
+        "ग्रह मेनू",
+    "pmenu.stages":
+        "ग्रहों के चरण",
+    "pmenu.space":
+        "X·Y·Z निर्देशांक",
+    "pmenu.coop":
+        "कई खिलाड़ियों वाला स्नो प्लाउ",
+    "pmenu.soon":
+        "जल्द आ रहा है",
+    "pmenu.soonNote":
+        "समूह के पास पर्याप्त XP होने पर समूह का कमरा खुलेगा।",
+    "pmenu.toolsHint":
+        "किसी औज़ार पर टैप करें, ग्रह कार्यशाला खुलेगी और आप उसे समूह की पृथ्वी पर रख सकेंगे।",
+    "pmenu.need3d":
+        "कैमरा, घुमाने, ज़ूम और ग्रह की सैर के लिए “3D में देखें” पर टैप करें।",
+    "pmenu.inWorkshop":
+        "समूह पेज सिर्फ़ देखने के लिए है। रखना, नाम बदलना और पूरे समूह का समय तय करना ग्रह कार्यशाला में होता है।",
+    "pmenu.stagesLead":
+        "समूह पहले पृथ्वी का मालिक है, फिर 10 चरणों के तय क्रम में ग्रह इकट्ठा करता है। कुछ भी मनमर्ज़ी से नहीं चुना जाता, ख़रीदा नहीं जाता, न किस्मत पर छोड़ा जाता है।",
+    "pmenu.stageLocked":
+        "{prev} चरण के बाद खुलेगा",
+    "pmenu.spaceLead":
+        "सूर्य मूल बिंदु (0, 0, 0) पर है। अक्ष क्रांतिवृत्त J2000 में, इकाई AU। हर ग्रह आज अपनी असली जगह पर है, हाथ से नहीं रखा गया।",
+    "pmenu.origin":
+        "मूल बिंदु",
+    "pmenu.openSystem":
+        "X·Y·Z अक्षों के साथ सौर मंडल खोलें",
+    "j2.axes.toggle":
+        "XYZ अक्ष",
+    "j2.axes.body":
+        "पिंड:",
+    "j2.axes.origin":
+        "सूर्य मूल बिंदु (0, 0, 0) पर है।",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} AU · सूर्य से {d} AU",
+    "j2.axes.trueNote":
+        "असली: 1, 5, 10, 20, 30 AU के निशान बराबर दूरी पर हैं; अक्ष पर हर जगह 1 AU की लंबाई एक जैसी है।",
+    "j2.axes.easyNote":
+        "देखने में आसान: अक्ष कक्षाओं की तरह सिकुड़े हैं, इसलिए AU के निशान किनारे की ओर पास-पास होते जाते हैं। X, Y, Z की दिशा और चिह्न सही रहते हैं और संख्याएँ नहीं बदलतीं।",
+    "j2.axes.pickHint":
+        "निर्देशांक देखने के लिए किसी ग्रह पर टैप करें।",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "खगोलीय मुलाक़ातें",
+    "astro.lead":
+        "सौरमंडल की असली घटनाएँ, हफ़्तों पहले गणना और घोषित। समूह से मिलें, समय पर 3D दृश्य खोलें और “मैं वहाँ था” बैज पाएँ।",
+    "astro.rules":
+        "कोई शुल्क, टिकट, स्पिन, ड्रॉ या दाँव नहीं। इनाम सिर्फ़ बैज और सजावट; समय पर आने वाला हर कोई पाता है।",
+    "astro.big":
+        "बड़ी घटना",
+    "astro.challengeChip":
+        "चुनौती",
+    "astro.vnTime":
+        "{time} वियतनाम समय",
+    "astro.days":
+        "{n} दिन",
+    "astro.live":
+        "अभी हो रहा है!",
+    "astro.past":
+        "बीत गया",
+    "astro.later":
+        "आगे: {n} मुलाक़ातें पहले से गणित",
+    "astro.back":
+        "इवेंट",
+    "astro.calendar":
+        "कैलेंडर",
+    "astro.noneSoon":
+        "अगले कुछ हफ़्तों में कोई मुलाक़ात घोषित नहीं।",
+    "astro.place":
+        "समूह का यान अभी असली {body} की जगह पर है:",
+    "astro.placeAria":
+        "{body}: X {x}, Y {y}, Z {z} AU, सूर्य मूल बिंदु पर",
+    "astro.placeNote":
+        "क्रांतिवृत्त J2000 निर्देशांक, सूर्य (0, 0, 0) पर, AU में, NASA JPL कक्षीय तत्वों से।",
+    "astro.placeShort":
+        "{body} ({x}, {y}, {z}) AU",
+    "astro.boostToday":
+        "आज आपके समूह का ग्रह शामिल है ({event}): पूरे दिन समूह XP ×{factor}!",
+    "astro.boostRule":
+        "{bodies} चरण वाले समूहों को {day} (वियतनाम समय) को दोगुना समूह XP।",
+    "astro.decor":
+        "समूह की खगोलीय सजावट",
+    "astro.decor.telescope":
+        "पृथ्वी पर दूरबीन · {n} सही अनुमान",
+    "astro.decor.meteor":
+        "आसमान में टूटता तारा · {n} बार मौजूद",
+    "astro.frame":
+        "खगोलीय सम्मान सूची",
+    "astro.sceneLabel":
+        "वियतनाम समय {time} पर ऊपर से सौरमंडल",
+    "astro.source.jpl":
+        "समय NASA JPL कक्षीय तत्वों से, प्रकाशित समय से लगभग ±{min} मिनट।",
+    "astro.source.nasa":
+        "अधिकतम ग्रहण का समय NASA ग्रहण सूची से।",
+    "astro.source.parade":
+        "सूर्य से देखने पर ग्रह सबसे पास: {deg}° (NASA JPL तत्वों से)।",
+    "astro.where":
+        "कहाँ दिखेगा: {where}।",
+    "astro.where.vn":
+        "कहाँ दिखेगा: {where} (वियतनाम सहित)।",
+    "astro.there.title":
+        "“मैं वहाँ था” बैज",
+    "astro.there.how":
+        "तय समय से 10 मिनट पहले या बाद तक 3D दृश्य खोलें। समय सर्वर जाँचता है; समय पर आने वाले सभी पाते हैं।",
+    "astro.there.now":
+        "समय हो गया! वहाँ होने के लिए “3D देखें” दबाएँ।",
+    "astro.there.no3d":
+        "यह डिवाइस 3D नहीं चला सकता; 10 मिनट में दूसरे डिवाइस पर खोलें।",
+    "astro.there.done":
+        "आप वियतनाम समय {time} पर वहाँ थे।",
+    "astro.there.missed":
+        "सर्वर ने दर्ज नहीं किया: शायद 10 मिनट से बाहर। पेज फिर खोलें।",
+    "astro.share":
+        "पल साझा करें",
+    "astro.shareText":
+        "मैं वहाँ था: {title} · {time} वियतनाम समय",
+    "astro.challenge.title":
+        "चुनौती: संरेखण का दिन खुद खोजें",
+    "astro.challenge.lead":
+        "समय खिसकाकर खोजें कि सूर्य से देखने पर {planets} सबसे सँकरे कोण में कब हैं (संरेखित = {deg}° के भीतर)। ±{hours} घंटे में सही मान्य; मुफ़्त, हर सही समूह जीतता है।",
+    "astro.challenge.deadline":
+        "अंतिम समय: {time} वियतनाम समय। उत्तर उसके बाद।",
+    "astro.challenge.mapLabel":
+        "वियतनाम समय {time} पर ग्रह",
+    "astro.challenge.spread":
+        "कोण: {deg}°",
+    "astro.challenge.inLine":
+        "संरेखित!",
+    "astro.challenge.day":
+        "दिन",
+    "astro.challenge.hour":
+        "घंटा: {h}:00",
+    "astro.challenge.dayBack":
+        "− 1 दिन",
+    "astro.challenge.dayForward":
+        "+ 1 दिन",
+    "astro.challenge.secret":
+        "उत्तर अंतिम समय तक छिपा है; 2D/3D दृश्य सर्वर की ही गणना से है।",
+    "astro.challenge.answer":
+        "उत्तर: {time} वियतनाम समय, सबसे छोटा कोण {deg}°।",
+    "astro.guess.group":
+        "समूह के लिए भेजें",
+    "astro.guess.send":
+        "अनुमान भेजें: {time}",
+    "astro.guess.sent":
+        "भेज दिया। समूह अंतिम समय तक बदल सकता है।",
+    "astro.guess.closed":
+        "अंतिम समय निकल गया।",
+    "astro.guess.signIn":
+        "समूह के लिए भेजने हेतु साइन इन करें।",
+    "astro.guess.error":
+        "भेज नहीं सके, फिर कोशिश करें।",
+    "astro.guess.needGroup":
+        "यह चुनौती दोस्त या परिवार समूहों के लिए है।",
+    "astro.guess.toGroups":
+        "समूहों पर जाएँ",
+    "astro.guess.mine":
+        "{group} का अनुमान {time}",
+    "astro.guess.right":
+        "सही!",
+    "astro.guess.notRight":
+        "इस बार नहीं",
+    "astro.gold.title":
+        "खगोलीय सम्मान सूची",
+    "astro.gold.present":
+        "{n} लोग समय पर मौजूद थे।",
+    "astro.gold.after":
+        "सही अनुमान वाले समूह अंतिम समय के बाद यहाँ दिखेंगे।",
+    "astro.gold.none":
+        "सूची में अभी कोई समूह नहीं।",
+    "astro.gold.friends":
+        "एक दोस्त समूह",
+    "astro.gold.family":
+        "एक परिवार",
+    "astro.rewards":
+        "इनाम: बैज, समूह की पृथ्वी की सजावट, 9K मानचित्र पर फ़्रेम, सम्मान सूची में नाम। कोई पैसा, टिकट या ड्रॉ नहीं।",
+    "astro.kind.perihelion":
+        "पृथ्वी सूर्य के सबसे पास (उपसौर)",
+    "astro.kind.aphelion":
+        "पृथ्वी सूर्य से सबसे दूर (अपसौर)",
+    "astro.kind.march-equinox":
+        "मार्च विषुव",
+    "astro.kind.june-solstice":
+        "जून संक्रांति",
+    "astro.kind.september-equinox":
+        "सितंबर विषुव",
+    "astro.kind.december-solstice":
+        "दिसंबर संक्रांति",
+    "astro.kind.opposition":
+        "{planet} विमुखता",
+    "astro.kind.parade":
+        "ग्रहों की परेड: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "पूर्ण सूर्य ग्रहण",
+    "astro.kind.eclipse-solar-annular":
+        "वलयाकार सूर्य ग्रहण",
+    "astro.kind.eclipse-lunar-total":
+        "पूर्ण चंद्र ग्रहण",
+    "astro.kind.eclipse-lunar-partial":
+        "आंशिक चंद्र ग्रहण",
+    "astro.kind.eclipse-lunar-penumbral":
+        "उपच्छाया चंद्र ग्रहण",
+    "badge.astroThere.name":
+        "मैं वहाँ था",
+    "badge.astroThere.desc":
+        "{target} खगोलीय घटनाओं पर समय पर 3D दृश्य खोलें",
 };
 
 export default hi;

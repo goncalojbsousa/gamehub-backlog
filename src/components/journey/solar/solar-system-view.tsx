@@ -5,6 +5,10 @@
  * date and time (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md, mục 9a). Seen from above in 2D at
  * once; 3D only after "Xem 3D". Both distance modes are always named on screen. Bodies the ship
  * has not collected stay dim in their true places.
+ *
+ * "Trục XYZ" (on by default, in 2D and 3D): the ecliptic J2000 axes through the Sun at (0, 0, 0)
+ * with AU marks, and the coordinates in AU of the body chosen on the map (at first the one the
+ * ship is heading to). The distance mode moves the marks, never the numbers.
  */
 
 import dynamic from 'next/dynamic';
@@ -13,9 +17,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { canRender3d } from '@/src/components/planet/can-render-3d';
 import { distance, moonFromEarth, AU_KM, type DistanceMode } from '@/src/lib/journey/ephemeris';
-import { STAGE_IDS } from '@/src/lib/journey/stages';
+import { STAGE_IDS, STAGES } from '@/src/lib/journey/stages';
 import { BY_DISTANCE, isOwned, bodyName, bodyPosition, bodyState, canReview, stageNumber, type BodyId, type BodyState } from './bodies';
 import { SolarMap2d } from './solar-map-2d';
+import { useAstroPresence } from '@/src/components/astro/use-presence';
 import { shipBase, useShip, type ShipRef } from './use-ship';
 import { ChipLine, Notice, PlayLink, ShipHeader, StateBadge, pageWrap, card } from './ui';
 
@@ -37,6 +42,8 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
     const [show3d, setShow3d] = useState(false);
     const [ready3d, setReady3d] = useState(false);
     const [failed3d, setFailed3d] = useState(false);
+    const [axes, setAxes] = useState(true);
+    const [picked, setPicked] = useState<BodyId | null>(null);
 
     useEffect(() => {
         setNow(new Date());
@@ -66,6 +73,9 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
     }, [playing]);
 
     const ship = load.status === 'ready' ? load.ship : null;
+    // The body read out: the one chosen, else the one the ship is heading to, else home.
+    const heading: BodyId = ship?.current ? STAGES[ship.current - 1].id : 'earth';
+    const selected = picked ?? heading;
     const states = useMemo(() => {
         const out = {} as Record<BodyId, BodyState>;
         for (const id of STAGE_IDS) out[id] = bodyState(id, ship);
@@ -79,6 +89,8 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
 
     const at = useMemo(() => (now ? new Date(now.getTime() + Math.round(offset * 24) * (DAY / 24)) : null), [now, offset]);
     const fmtDate = useMemo(() => new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }), [locale]);
+    // A2 · "Tôi đã ở đó": the 3D scene open near an appointment (the server's clock decides).
+    useAstroPresence(show3d && ready3d, ref.kind === 'group' ? { groupId: ref.groupId } : {});
     const on3dReady = useCallback(() => setReady3d(true), []);
     const on3dFail = useCallback(() => {
         setFailed3d(true);
@@ -98,11 +110,21 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                 {at ? (
                     show3d ? (
                         <>
-                            <Solar3d at={at} mode={mode} states={states} label={t('j2.system.title')} onReady={on3dReady} onFail={on3dFail} />
+                            <Solar3d at={at} mode={mode} states={states} label={t('j2.system.title')} axes={axes} selected={selected} onReady={on3dReady} onFail={on3dFail} />
                             {!ready3d ? <p className="absolute inset-0 flex items-center justify-center text-sm text-white/80">{t('j2.loading3d')}</p> : null}
                         </>
                     ) : (
-                        <SolarMap2d at={at} orbitsAt={now!} mode={mode} states={states} names={names} label={t('j2.system.lead', { date: dateText })} />
+                        <SolarMap2d
+                            at={at}
+                            orbitsAt={now!}
+                            mode={mode}
+                            states={states}
+                            names={names}
+                            label={t('j2.system.lead', { date: dateText })}
+                            axes={axes}
+                            selected={selected}
+                            onSelect={setPicked}
+                        />
                     )
                 ) : null}
                 <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2">
@@ -127,9 +149,10 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                 ) : null}
             </div>
             <div className="min-w-0 space-y-3 p-3 sm:p-4 xl:flex-1">
-                <p className="text-sm text-color_text_sec">{mode === 'true' ? t('j2.mode.trueNote') : t('j2.mode.easyNote')} {t('j2.sizeNote')}{show3d ? '' : ` ${t('j2.tapHint')}`}</p>
+                <p className="text-sm text-color_text_sec">{mode === 'true' ? t('j2.mode.trueNote') : t('j2.mode.easyNote')} {t('j2.sizeNote')}</p>
                 {failed3d ? <p className="text-sm text-color_text_sec">{t('j2.failed3d')}</p> : !can3d && now ? <p className="text-xs text-color_text_sec">{t('j2.no3d')}</p> : null}
                 <ModeSwitch mode={mode} onChange={setMode} />
+                {at ? <AxesReadout at={at} axes={axes} onAxes={setAxes} selected={selected} onSelect={setPicked} names={names} mode={mode} picking={!show3d} /> : null}
                 <TimeControls offset={offset} setOffset={setOffset} playing={playing} setPlaying={setPlaying} dateText={dateText} />
             </div>
         </section>
@@ -184,6 +207,66 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                     </section>
                 </aside>
             </div>
+        </div>
+    );
+}
+
+/** "Trục XYZ" on/off, the chosen body's X, Y, Z in AU, and what the distance mode does to the axes. */
+function AxesReadout({
+    at,
+    axes,
+    onAxes,
+    selected,
+    onSelect,
+    names,
+    mode,
+    picking,
+}: {
+    at: Date;
+    axes: boolean;
+    onAxes: (v: boolean) => void;
+    selected: BodyId;
+    onSelect: (id: BodyId) => void;
+    names: Record<BodyId, string>;
+    mode: DistanceMode;
+    /** The 2D map is shown: a tap on a planet chooses it. */
+    picking: boolean;
+}) {
+    const { t, locale } = useLanguage();
+    const nf = useMemo(() => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'negative' }), [locale]);
+    const p = bodyPosition(selected, at);
+    return (
+        <div className="space-y-2 rounded-2xl border border-border_detail p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                    type="button"
+                    role="switch"
+                    aria-checked={axes}
+                    onClick={() => onAxes(!axes)}
+                    className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold ${axes ? 'bg-blue-600 text-white' : 'border border-border_detail text-color_text hover:bg-color_hover'}`}
+                >
+                    <span aria-hidden>📐</span> {t('j2.axes.toggle')}
+                </button>
+                <label className="flex min-h-11 items-center gap-2 text-sm text-color_text">
+                    <span className="text-color_text_sec">{t('j2.axes.body')}</span>
+                    <select value={selected} onChange={(e) => onSelect(e.target.value as BodyId)} className="h-11 rounded-lg border border-border_detail bg-color_sec px-2 text-base text-color_text">
+                        {BY_DISTANCE.map((id) => (
+                            <option key={id} value={id}>
+                                {names[id]}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+            </div>
+            <p className="text-sm text-color_text" aria-live="polite">
+                {selected === 'sun'
+                    ? t('j2.axes.origin')
+                    : t('j2.axes.picked', { name: names[selected], x: nf.format(p.x), y: nf.format(p.y), z: nf.format(p.z), d: nf.format(distance(p)) })}
+            </p>
+            <p className="text-xs text-color_text_sec">
+                {mode === 'true' ? t('j2.axes.trueNote') : t('j2.axes.easyNote')}
+                {picking ? ` ${t('j2.axes.pickHint')}` : ''}
+            </p>
         </div>
     );
 }

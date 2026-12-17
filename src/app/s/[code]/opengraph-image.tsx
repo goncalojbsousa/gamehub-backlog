@@ -8,6 +8,9 @@ import { recapForShare } from '@/src/lib/recap/server';
 import { recapImage } from '@/src/lib/recap/card';
 import { journeyCard } from '@/src/lib/share/journey';
 import { journeyImage } from './journey-image';
+import { momentOf } from '@/src/lib/astro/server';
+import { momentCopy } from '@/src/lib/astro/copy';
+import { astroImage } from './astro-image';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -23,6 +26,10 @@ export default async function Image({ params }: { params: Promise<{ code: string
     if (link?.kind === 'JOURNEY') {
         const card = await journeyCard(link.score, link.nickname).catch(() => null);
         if (card) return journeyImage(card, size);
+    }
+    if (link?.kind === 'ASTRO') {
+        const moment = await momentOf(link.score).catch(() => null);
+        if (moment) return astroImage(momentCopy(moment.event, link.nickname), moment.event, size);
     }
     const game = await shareGame(link);
     const copy = await shareCopy(link);

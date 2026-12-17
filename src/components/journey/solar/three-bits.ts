@@ -89,6 +89,34 @@ export function disposeTree(root: THREE.Object3D): void {
     });
 }
 
+/**
+ * A text label that always faces the camera (axis names, AU marks, the origin). Drawn on a small
+ * canvas; `height` is its height in world units, the width follows the text.
+ */
+export function textSprite(text: string, height: number, color = '#e2e8f0'): THREE.Sprite {
+    const px = 48;
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d')!;
+    const font = `600 ${px}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+    ctx.font = font;
+    const w = Math.ceil(ctx.measureText(text).width) + 16;
+    canvas.width = w;
+    canvas.height = px + 16;
+    ctx.font = font;
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = 'rgba(2,6,23,0.9)';
+    ctx.strokeText(text, 8, canvas.height / 2);
+    ctx.fillStyle = color;
+    ctx.fillText(text, 8, canvas.height / 2);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+    sprite.scale.set((height * canvas.width) / canvas.height, height, 1);
+    sprite.renderOrder = 30;
+    return sprite;
+}
+
 export const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export { THREE };

@@ -30,10 +30,13 @@ import type { BoardRow } from '@/src/lib/friends/server';
 import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
+import { PlanetMenus, usePlanetMenuData } from '@/src/components/planet/planet-menus';
+import { canRender3d } from '@/src/components/planet/can-render-3d';
 import { PLANET_THEMES, groupPlanetTheme } from '@/src/lib/planet/themes';
 import { DECORATION_ICON } from '@/src/lib/friends/planet-rewards';
 import { GoalBar } from '@/src/components/group/planet-bits';
 import { JourneyPanel } from '@/src/components/journey/hub/journey-panel';
+import { AstroGroupCard } from '@/src/components/astro/astro-group-card';
 import { MomentHost } from '@/src/components/journey/hub/moment-host';
 import { useJourney } from '@/src/components/journey/hub/use-journey';
 import { STAGE_COUNT } from '@/src/lib/journey/stages';
@@ -82,6 +85,11 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const [born, setBorn] = useState(false);
     const [celebrate, setCelebrate] = useState(false);
     const journey = useJourney({ kind: 'group', id });
+    // Every menu of the planet, with its padlock (planet-menus.tsx); "Xem 3D" can open from a menu.
+    const menuData = usePlanetMenuData(id);
+    const [view3d, setView3d] = useState(false);
+    const [can3d, setCan3d] = useState(false);
+    useEffect(() => setCan3d(canRender3d()), []);
 
     const load = useCallback(async () => {
         const r = await api<Board>(`/api/friends/${id}`);
@@ -230,22 +238,39 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         <div className="min-w-0">
                             {/* Phone: the square picture is cropped to 4:3 so the goal and "play" reach the first screen. */}
                             <div className="relative max-sm:[&_figure>img]:aspect-[4/3]">
-                                <PlanetStage theme={theme} groupName={board.name} />
+                                <PlanetStage
+                                    theme={theme}
+                                    groupName={board.name}
+                                    menus={{ groupId: board.id, data: menuData, ship: journey.data }}
+                                    view3d={view3d}
+                                    onView3d={setView3d}
+                                />
                                 <StoryLanterns groupId={board.id} />
                             </div>
-                            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-                                <Link
-                                    href={`/friends/${board.id}/planet`}
-                                    prefetch={false}
-                                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-violet-400/50 bg-violet-500/10 px-4 text-sm font-semibold text-color_text hover:bg-violet-500/20"
-                                >
-                                    <span aria-hidden>🛠️</span> {t('group.workshop')}
-                                </Link>
-                                {board.kind === 'FRIENDS' ? (
-                                    <Link href="/universe" className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-color_accent hover:underline">
-                                        <span aria-hidden>🌌</span> {t('universe.title')}
-                                    </Link>
-                                ) : null}
+                            <div className="mt-1">
+                                <PlanetMenus
+                                    groupId={board.id}
+                                    data={menuData}
+                                    ship={journey.data}
+                                    variant="page"
+                                    onOpen3d={can3d ? () => setView3d(true) : undefined}
+                                    extra={
+                                        <>
+                                            <Link
+                                                href={`/friends/${board.id}/planet`}
+                                                prefetch={false}
+                                                className="inline-flex min-h-12 flex-none items-center gap-2 whitespace-nowrap rounded-xl border border-violet-400/50 bg-violet-500/10 px-3 text-sm font-semibold text-color_text hover:bg-violet-500/20 sm:min-h-11 sm:rounded-full sm:px-4"
+                                            >
+                                                <span aria-hidden>🛠️</span> {t('group.workshop')}
+                                            </Link>
+                                            {board.kind === 'FRIENDS' ? (
+                                                <Link href="/universe" className="inline-flex min-h-12 flex-none items-center gap-1 whitespace-nowrap px-2 text-sm font-medium text-color_accent hover:underline max-sm:order-last sm:min-h-11">
+                                                    <span aria-hidden>🌌</span> {t('universe.title')}
+                                                </Link>
+                                            ) : null}
+                                        </>
+                                    }
+                                />
                             </div>
                             <section aria-labelledby="fr-decor" className="mt-2">
                                 <h2 id="fr-decor" className="sr-only">{t('s1.decorTitle')}</h2>
@@ -322,6 +347,10 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
 
                             <div className="min-w-0 *:mt-0 sm:col-span-2 xl:col-span-1">
                                 <StoryEntry groupId={board.id} />
+                            </div>
+                            {/* A1–A5: where the ship really is, the next sky appointments, today's boost. After the goal and play button. */}
+                            <div className="min-w-0 sm:col-span-2 xl:col-span-1">
+                                <AstroGroupCard groupId={board.id} current={journey.data?.current ?? null} known={Boolean(journey.data)} />
                             </div>
                         </div>
                     </div>

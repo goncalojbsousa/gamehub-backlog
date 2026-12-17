@@ -4893,6 +4893,213 @@ const ar: Catalogue = {
         "مرة يوميًا لكل لعبة",
     "gamif.rules.perGameOnce":
         "مرة واحدة لكل لعبة",
+    "pmenu.title":
+        "قوائم الكوكب",
+    "pmenu.stages":
+        "مراحل الكواكب",
+    "pmenu.space":
+        "إحداثيات X·Y·Z",
+    "pmenu.coop":
+        "كاسحة الثلج متعددة اللاعبين",
+    "pmenu.soon":
+        "قريبًا",
+    "pmenu.soonNote":
+        "تُفتح غرفة المجموعة عندما يجمع الفريق ما يكفي من XP.",
+    "pmenu.toolsHint":
+        "اضغط أداة لفتح ورشة الكوكب ووضعها على أرض المجموعة.",
+    "pmenu.need3d":
+        "اضغط «عرض ثلاثي الأبعاد» لاستخدام الكاميرات والتدوير والتكبير والجولة حول الكوكب.",
+    "pmenu.inWorkshop":
+        "صفحة المجموعة للمشاهدة فقط. الوضع وتغيير الاسم وضبط الوقت للمجموعة كلها في ورشة الكوكب.",
+    "pmenu.stagesLead":
+        "تملك المجموعة الأرض أولًا، ثم تجمع الكواكب بترتيب ثابت من 10 مراحل. لا شيء يُختار بحرية أو يُشترى أو يُترك للحظ.",
+    "pmenu.stageLocked":
+        "تُفتح بعد مرحلة {prev}",
+    "pmenu.spaceLead":
+        "الشمس في نقطة الأصل (0, 0, 0). المحاور في إطار دائرة البروج J2000، بالوحدة الفلكية. كل كوكب في مكانه الحقيقي اليوم، لا يوضع باليد.",
+    "pmenu.origin":
+        "نقطة الأصل",
+    "pmenu.openSystem":
+        "افتح المجموعة الشمسية مع محاور X·Y·Z",
+    "j2.axes.toggle":
+        "محاور XYZ",
+    "j2.axes.body":
+        "الجرم:",
+    "j2.axes.origin":
+        "الشمس في نقطة الأصل (0, 0, 0).",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} و.ف · على بعد {d} و.ف من الشمس",
+    "j2.axes.trueNote":
+        "حقيقي: علامات 1 و5 و10 و20 و30 و.ف متساوية التباعد؛ طول 1 و.ف نفسه في كل مكان على المحور.",
+    "j2.axes.easyNote":
+        "سهل الرؤية: المحاور مضغوطة مثل المدارات، فتتقارب علامات و.ف نحو الحافة. يبقى اتجاه وإشارة X وY وZ صحيحين ولا تتغير الأرقام.",
+    "j2.axes.pickHint":
+        "اضغط كوكبًا لترى إحداثياته.",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "مواعيد فلكية",
+    "astro.lead":
+        "أحداث حقيقية في المجموعة الشمسية، محسوبة ومُعلنة قبل أسابيع. واعد مجموعتك وافتح المشهد ثلاثي الأبعاد في الوقت المحدد لتنال شارة «كنت هناك».",
+    "astro.rules":
+        "لا رسوم ولا تذاكر ولا عجلات ولا سحب ولا رهان. المكافآت شارات وزينة فقط؛ ينالها كل من يلتزم بالموعد.",
+    "astro.big":
+        "حدث كبير",
+    "astro.challengeChip":
+        "تحدٍّ",
+    "astro.vnTime":
+        "{time} بتوقيت فيتنام",
+    "astro.days":
+        "{n} يوم",
+    "astro.live":
+        "يحدث الآن!",
+    "astro.past":
+        "انتهى",
+    "astro.later":
+        "لاحقًا: {n} مواعيد محسوبة",
+    "astro.back":
+        "الفعاليات",
+    "astro.calendar":
+        "التقويم",
+    "astro.noneSoon":
+        "لا مواعيد معلنة في الأسابيع القادمة.",
+    "astro.place":
+        "سفينة مجموعتك الآن حيث يوجد {body} الحقيقي:",
+    "astro.placeAria":
+        "{body}: X {x}، Y {y}، Z {z} وحدة فلكية، الشمس في الأصل",
+    "astro.placeNote":
+        "إحداثيات مسار الشمس J2000، الشمس عند (0، 0، 0)، بالوحدة الفلكية، من عناصر مدار NASA JPL.",
+    "astro.placeShort":
+        "{body} ({x}، {y}، {z}) و.ف",
+    "astro.boostToday":
+        "كوكب مجموعتك في الحدث اليوم ({event}): نقاط خبرة المجموعة ×{factor} طوال اليوم!",
+    "astro.boostRule":
+        "المجموعات في مرحلة {bodies} تحصل على ضعف نقاط الخبرة يوم {day} (بتوقيت فيتنام).",
+    "astro.decor":
+        "زينة المجموعة الفلكية",
+    "astro.decor.telescope":
+        "تلسكوب على الأرض · {n} تخمينات صحيحة",
+    "astro.decor.meteor":
+        "شهاب في السماء · حضور {n} مرات",
+    "astro.frame":
+        "لوحة الشرف الفلكية",
+    "astro.sceneLabel":
+        "المجموعة الشمسية من الأعلى عند {time} بتوقيت فيتنام",
+    "astro.source.jpl":
+        "الوقت محسوب من عناصر مدار NASA JPL، بفارق نحو ±{min} دقيقة عن المنشور.",
+    "astro.source.nasa":
+        "وقت ذروة الكسوف/الخسوف من فهرس NASA.",
+    "astro.source.parade":
+        "حين تكون الكواكب الأضيق كما تُرى من الشمس: {deg}° (من عناصر NASA JPL).",
+    "astro.where":
+        "يُرى من: {where}.",
+    "astro.where.vn":
+        "يُرى من: {where} (ومنها فيتنام).",
+    "astro.there.title":
+        "شارة «كنت هناك»",
+    "astro.there.how":
+        "افتح المشهد ثلاثي الأبعاد خلال 10 دقائق قبل الموعد أو بعده. الخادم يتحقق من الوقت؛ ينالها كل الملتزمين.",
+    "astro.there.now":
+        "حان الموعد! اضغط «عرض ثلاثي الأبعاد» لتكون هناك.",
+    "astro.there.no3d":
+        "هذا الجهاز لا يشغّل ثلاثي الأبعاد؛ افتحه على جهاز آخر خلال 10 دقائق.",
+    "astro.there.done":
+        "كنت هناك عند {time} بتوقيت فيتنام.",
+    "astro.there.missed":
+        "لم يسجّل الخادم: ربما خارج الدقائق العشر. أعد فتح الصفحة.",
+    "astro.share":
+        "شارك اللحظة",
+    "astro.shareText":
+        "كنت هناك: {title} · {time} بتوقيت فيتنام",
+    "astro.challenge.title":
+        "تحدٍّ: اعثر بنفسك على يوم الاصطفاف",
+    "astro.challenge.lead":
+        "حرّك الزمن لتجد متى تقع {planets} في أضيق زاوية كما تُرى من الشمس (اصطفاف = ضمن {deg}°). يُقبل الصحيح ضمن ±{hours} ساعة؛ مجانًا، وكل مجموعة مصيبة تفوز.",
+    "astro.challenge.deadline":
+        "آخر موعد: {time} بتوقيت فيتنام. تُنشر الإجابة بعده.",
+    "astro.challenge.mapLabel":
+        "الكواكب عند {time} بتوقيت فيتنام",
+    "astro.challenge.spread":
+        "الزاوية: {deg}°",
+    "astro.challenge.inLine":
+        "مصطفّة!",
+    "astro.challenge.day":
+        "اليوم",
+    "astro.challenge.hour":
+        "الساعة: {h}:00",
+    "astro.challenge.dayBack":
+        "− يوم",
+    "astro.challenge.dayForward":
+        "+ يوم",
+    "astro.challenge.secret":
+        "تبقى الإجابة سرية حتى الموعد؛ يستخدم المشهد الحساب نفسه للخادم.",
+    "astro.challenge.answer":
+        "الإجابة: {time} بتوقيت فيتنام، أضيق زاوية {deg}°.",
+    "astro.guess.group":
+        "أرسل باسم المجموعة",
+    "astro.guess.send":
+        "أرسل التوقع: {time}",
+    "astro.guess.sent":
+        "تم الإرسال. يمكن للمجموعة تغييره حتى الموعد.",
+    "astro.guess.closed":
+        "انتهى الموعد.",
+    "astro.guess.signIn":
+        "سجّل الدخول للإرسال باسم مجموعتك.",
+    "astro.guess.error":
+        "تعذّر الإرسال، حاول مجددًا.",
+    "astro.guess.needGroup":
+        "هذا التحدي لمجموعات الأصدقاء أو العائلة.",
+    "astro.guess.toGroups":
+        "إلى المجموعات",
+    "astro.guess.mine":
+        "توقّعت {group}: {time}",
+    "astro.guess.right":
+        "صحيح!",
+    "astro.guess.notRight":
+        "ليس هذه المرة",
+    "astro.gold.title":
+        "لوحة الشرف الفلكية",
+    "astro.gold.present":
+        "حضر {n} شخصًا في الموعد.",
+    "astro.gold.after":
+        "تظهر المجموعات المصيبة هنا بعد الموعد.",
+    "astro.gold.none":
+        "لا مجموعات على اللوحة بعد.",
+    "astro.gold.friends":
+        "مجموعة أصدقاء",
+    "astro.gold.family":
+        "عائلة",
+    "astro.rewards":
+        "المكافآت: شارات، زينة لأرض المجموعة، إطار على خريطة 9K، اسم على لوحة الشرف. لا مال ولا تذاكر ولا سحب.",
+    "astro.kind.perihelion":
+        "الأرض في أقرب نقطة من الشمس (الحضيض)",
+    "astro.kind.aphelion":
+        "الأرض في أبعد نقطة عن الشمس (الأوج)",
+    "astro.kind.march-equinox":
+        "الاعتدال الربيعي",
+    "astro.kind.june-solstice":
+        "الانقلاب الصيفي",
+    "astro.kind.september-equinox":
+        "الاعتدال الخريفي",
+    "astro.kind.december-solstice":
+        "الانقلاب الشتوي",
+    "astro.kind.opposition":
+        "تقابل {planet}",
+    "astro.kind.parade":
+        "استعراض الكواكب: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "كسوف كلي للشمس",
+    "astro.kind.eclipse-solar-annular":
+        "كسوف حلقي للشمس",
+    "astro.kind.eclipse-lunar-total":
+        "خسوف كلي للقمر",
+    "astro.kind.eclipse-lunar-partial":
+        "خسوف جزئي للقمر",
+    "astro.kind.eclipse-lunar-penumbral":
+        "خسوف شبه ظلي للقمر",
+    "badge.astroThere.name":
+        "كنت هناك",
+    "badge.astroThere.desc":
+        "افتح المشهد ثلاثي الأبعاد في الموعد لـ {target} أحداث فلكية",
 };
 
 export default ar;

@@ -43,7 +43,9 @@ test('group strip: the first group still short of its weekly goal, with its stre
     ]);
     assert.equal(g?.id, 'b');
     assert.equal(g?.streak, 12);
-    assert.deepEqual(g?.pos, { x: 12, y: -4, z: 7 });
+    // A1: old random coordinates are no longer shown; the place is the stage's real body (AU).
+    assert.equal(g?.pos, null);
+    assert.equal(g?.place, null);
     assert.equal(weekPercent(g!), 62);
 });
 

@@ -4893,6 +4893,213 @@ const zh: Catalogue = {
         "每款游戏每天 1 次",
     "gamif.rules.perGameOnce":
         "每款游戏 1 次",
+    "pmenu.title":
+        "星球菜单",
+    "pmenu.stages":
+        "星球关卡",
+    "pmenu.space":
+        "X·Y·Z 坐标",
+    "pmenu.coop":
+        "多人扫雪车",
+    "pmenu.soon":
+        "即将推出",
+    "pmenu.soonNote":
+        "小组 XP 足够后会开启小组房间。",
+    "pmenu.toolsHint":
+        "点一个工具即可打开星球工坊，把它放到小组的地球上。",
+    "pmenu.need3d":
+        "点“3D 查看”即可使用镜头、旋转、缩放和环绕星球之旅。",
+    "pmenu.inWorkshop":
+        "小组页面只用于查看。放置、改名和为全组设定时间请到星球工坊。",
+    "pmenu.stagesLead":
+        "小组先拥有地球，再按固定顺序的 10 个关卡收集星球。不能随意选择，不能购买，也不靠运气。",
+    "pmenu.stageLocked":
+        "完成“{prev}”关卡后开启",
+    "pmenu.spaceLead":
+        "太阳位于原点 (0, 0, 0)。坐标轴采用黄道 J2000，单位 AU。每颗星球都在今天的真实位置，不由手动摆放。",
+    "pmenu.origin":
+        "原点",
+    "pmenu.openSystem":
+        "打开带 X·Y·Z 轴的太阳系",
+    "j2.axes.toggle":
+        "XYZ 轴",
+    "j2.axes.body":
+        "天体：",
+    "j2.axes.origin":
+        "太阳位于坐标原点 (0, 0, 0)。",
+    "j2.axes.picked":
+        "{name}：X {x} · Y {y} · Z {z} AU · 距太阳 {d} AU",
+    "j2.axes.trueNote":
+        "真实：1、5、10、20、30 AU 刻度等距；轴上各处 1 AU 一样长。",
+    "j2.axes.easyNote":
+        "易看：坐标轴像轨道一样被压缩，AU 刻度越往外越密。X、Y、Z 的方向和正负不变，数字也不变。",
+    "j2.axes.pickHint":
+        "点一颗星球查看坐标。",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "天文约定",
+    "astro.lead":
+        "真实的太阳系事件，提前计算并提前几周公布。约上小组，准时打开3D场景即可获得“我在场”徽章。",
+    "astro.rules":
+        "不收费、无门票、无转盘、无抽奖、无押注。奖励只有徽章和装饰；准时赴约的人都能获得。",
+    "astro.big":
+        "重大事件",
+    "astro.challengeChip":
+        "有挑战",
+    "astro.vnTime":
+        "越南时间 {time}",
+    "astro.days":
+        "{n} 天",
+    "astro.live":
+        "正在发生！",
+    "astro.past":
+        "已结束",
+    "astro.later":
+        "更远：已算好 {n} 个约定",
+    "astro.back":
+        "活动",
+    "astro.calendar":
+        "日程",
+    "astro.noneSoon":
+        "未来几周暂无公布的约定。",
+    "astro.place":
+        "小组的飞船此刻正位于真实的{body}所在处：",
+    "astro.placeAria":
+        "{body}：X {x}，Y {y}，Z {z} AU，太阳位于原点",
+    "astro.placeNote":
+        "黄道J2000坐标，太阳位于(0, 0, 0)，单位AU，依据NASA JPL轨道根数计算。",
+    "astro.placeShort":
+        "{body}（{x}, {y}, {z}）AU",
+    "astro.boostToday":
+        "今天小组的行星登场（{event}）：小组经验全天×{factor}！",
+    "astro.boostRule":
+        "处于{bodies}关卡的小组，在{day}（越南时间）小组经验翻倍。",
+    "astro.decor":
+        "小组的天文装饰",
+    "astro.decor.telescope":
+        "地球上的望远镜 · 猜对 {n} 次",
+    "astro.decor.meteor":
+        "天空的流星 · 到场 {n} 次",
+    "astro.frame":
+        "天文荣誉榜",
+    "astro.sceneLabel":
+        "越南时间 {time} 从上方看到的太阳系",
+    "astro.source.jpl":
+        "时间依据NASA JPL轨道根数计算，与公布时间相差约±{min}分钟。",
+    "astro.source.nasa":
+        "食甚时间取自NASA日月食目录。",
+    "astro.source.parade":
+        "从太阳看行星最集中的时刻：{deg}°（依据NASA JPL根数）。",
+    "astro.where":
+        "可见地区：{where}。",
+    "astro.where.vn":
+        "可见地区：{where}（包括越南）。",
+    "astro.there.title":
+        "“我在场”徽章",
+    "astro.there.how":
+        "在约定时间前后10分钟内打开3D场景。时间由服务器核对，准时的人都能获得。",
+    "astro.there.now":
+        "就是现在！点击“查看3D”即可到场。",
+    "astro.there.no3d":
+        "此设备无法运行3D；请在10分钟内用其他设备打开。",
+    "astro.there.done":
+        "你于越南时间 {time} 在场。",
+    "astro.there.missed":
+        "服务器未记录：可能已超出10分钟。请重新打开页面。",
+    "astro.share":
+        "分享这一刻",
+    "astro.shareText":
+        "我在场：{title} · 越南时间 {time}",
+    "astro.challenge.title":
+        "挑战：自己找出连成一线的日子",
+    "astro.challenge.lead":
+        "拖动时间，找出从太阳看{planets}最集中的时刻（连成一线 = {deg}°以内）。误差±{hours}小时内即算对；免费，猜对的小组都算。",
+    "astro.challenge.deadline":
+        "截止：越南时间 {time}。截止后公布答案。",
+    "astro.challenge.mapLabel":
+        "越南时间 {time} 的行星位置",
+    "astro.challenge.spread":
+        "夹角：{deg}°",
+    "astro.challenge.inLine":
+        "连成一线！",
+    "astro.challenge.day":
+        "日期",
+    "astro.challenge.hour":
+        "时刻：{h}:00",
+    "astro.challenge.dayBack":
+        "− 1 天",
+    "astro.challenge.dayForward":
+        "+ 1 天",
+    "astro.challenge.secret":
+        "答案在截止前保密；2D/3D场景使用与服务器相同的计算。",
+    "astro.challenge.answer":
+        "答案：越南时间 {time}，最小夹角 {deg}°。",
+    "astro.guess.group":
+        "代表小组提交",
+    "astro.guess.send":
+        "提交预测：{time}",
+    "astro.guess.sent":
+        "已提交。截止前小组可修改。",
+    "astro.guess.closed":
+        "已过截止时间。",
+    "astro.guess.signIn":
+        "登录后为小组提交。",
+    "astro.guess.error":
+        "提交失败，请重试。",
+    "astro.guess.needGroup":
+        "此挑战面向好友或家庭小组。",
+    "astro.guess.toGroups":
+        "前往小组",
+    "astro.guess.mine":
+        "{group} 预测 {time}",
+    "astro.guess.right":
+        "猜对了！",
+    "astro.guess.notRight":
+        "这次没猜中",
+    "astro.gold.title":
+        "天文荣誉榜",
+    "astro.gold.present":
+        "{n} 人准时到场。",
+    "astro.gold.after":
+        "猜对的小组将在截止后显示在这里。",
+    "astro.gold.none":
+        "榜上暂无小组。",
+    "astro.gold.friends":
+        "一个好友小组",
+    "astro.gold.family":
+        "一个家庭",
+    "astro.rewards":
+        "奖励：徽章、小组地球的装饰、9K地图上的边框、荣誉榜上的名字。无现金、无门票、无抽奖。",
+    "astro.kind.perihelion":
+        "地球离太阳最近（近日点）",
+    "astro.kind.aphelion":
+        "地球离太阳最远（远日点）",
+    "astro.kind.march-equinox":
+        "春分",
+    "astro.kind.june-solstice":
+        "夏至",
+    "astro.kind.september-equinox":
+        "秋分",
+    "astro.kind.december-solstice":
+        "冬至",
+    "astro.kind.opposition":
+        "{planet}冲日",
+    "astro.kind.parade":
+        "行星连珠：{planets}",
+    "astro.kind.eclipse-solar-total":
+        "日全食",
+    "astro.kind.eclipse-solar-annular":
+        "日环食",
+    "astro.kind.eclipse-lunar-total":
+        "月全食",
+    "astro.kind.eclipse-lunar-partial":
+        "月偏食",
+    "astro.kind.eclipse-lunar-penumbral":
+        "半影月食",
+    "badge.astroThere.name":
+        "我在场",
+    "badge.astroThere.desc":
+        "准时打开3D场景，赴约 {target} 次天文事件",
 };
 
 export default zh;

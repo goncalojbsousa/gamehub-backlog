@@ -10,6 +10,7 @@
  * Nothing here returns a member's nickname, email or player id.
  */
 import { Prisma } from '@prisma/client';
+import { awardedGroups } from '@/src/lib/astro/server';
 import { prisma } from '@/src/lib/prisma';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { stageTotals } from '@/src/lib/journey/server';
@@ -136,12 +137,14 @@ export async function listPlanets(playerId: string, sortAsked: UniverseSort | nu
         prisma.$queryRaw<{ n: number }[]>`SELECT count(*)::int AS "n" FROM "FriendGroup" g WHERE ${VISIBLE}`,
         planetsOfWeek(week),
     ]);
+    // A5 · "Bảng vàng thiên văn": a gold frame for groups with an astronomy award (never a rank).
+    const astro = await awardedGroups(rows.map((r) => r.id), now).catch(() => new Set<string>());
     return {
         sort,
         page,
         pageSize: PAGE_SIZE,
         total: Number(count[0]?.n ?? 0),
-        planets: rows.map((r) => toPublic(r, me.mine, me.hearted)),
+        planets: rows.map((r) => ({ ...toPublic(r, me.mine, me.hearted), astro: astro.has(r.id) })),
         heartsLeft: me.heartsLeft,
         week: week3,
     };

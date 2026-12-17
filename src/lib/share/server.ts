@@ -9,8 +9,9 @@
 import { prisma } from '@/src/lib/prisma';
 import { validRecapYear } from '@/src/lib/recap/window';
 import { shareableStage } from './journey';
+import { shareableMoment } from '@/src/lib/astro/server';
 
-export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY'] as const;
+export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO'] as const;
 export const SHARE_CHANNELS = ['zalo', 'messenger', 'facebook', 'tiktok', 'copy', 'native', 'qr'] as const;
 export type ShareKind = (typeof SHARE_KINDS)[number];
 export type ShareChannel = (typeof SHARE_CHANNELS)[number];
@@ -21,7 +22,7 @@ export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage';
+export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment';
 
 export interface ShareInput {
     code: string;
@@ -46,6 +47,10 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     // H1 · J3: a journey card names a completed stage of a ship the player is on, in `score`.
     if (input.kind === 'JOURNEY' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableStage(playerId, input.score)))) {
         return { ok: false, error: 'share.journey_stage' };
+    }
+    // A2: a moment card names the player's own "AstroPresence" row in `score`.
+    if (input.kind === 'ASTRO' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableMoment(playerId, input.score)))) {
+        return { ok: false, error: 'share.astro_moment' };
     }
 
     let expiresAt: Date | null = null;

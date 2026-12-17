@@ -326,7 +326,7 @@ export class PocketWorldController {
     const envMap = createRoomEnvTexture();
     this.scene.environment = envMap;
 
-    // 1. Domestic Room Environment (Windowsill, Linen Cloth, Succulent, Walnut Stand, Brass Collar, Glass Orb)
+    // 1. Room Environment (Game9K: window casing and the glass orb only; sill, linen, succulent and stand removed)
     this.roomEnv = createRoomEnvironment(envMap);
     this.scene.add(this.roomEnv.group);
 

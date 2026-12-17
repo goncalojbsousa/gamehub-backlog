@@ -125,6 +125,8 @@ export interface PublicPlanet {
     mine: boolean;
     /** I gave it a heart this week. */
     hearted: boolean;
+    /** A5: a right line guess or a member who was there: a gold frame on the map (optional for older answers). */
+    astro?: boolean;
 }
 
 export interface WeekPlanet {

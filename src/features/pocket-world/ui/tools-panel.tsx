@@ -19,6 +19,7 @@ export function ToolsPanel({
     onSelect,
     actions,
     placing,
+    hint,
 }: {
     gate: Gate;
     activeTool: WorkshopToolId | null;
@@ -26,15 +27,21 @@ export function ToolsPanel({
     actions: number;
     /** The 3D scene is open: a chosen tool places things. */
     placing: boolean;
+    /** Game9K: replaces the line above the systems ("" hides it), e.g. on the group page. */
+    hint?: string;
 }) {
     const { t } = gate;
     const menuOpen = gate.open('menu:tools');
     return (
         <div className="space-y-3">
-            <p className="text-xs text-stone-600 dark:text-stone-300">
-                {!gate.canEdit ? t('workshop.viewerHint') : placing ? t('workshop.tools.hint') : t('earth.place3d')}{' '}
-                {placing ? <span className="whitespace-nowrap">{t('workshop.tools.count', { n: actions, max: MAX_ACTIONS })}</span> : null}
-            </p>
+            {hint === '' ? null : hint !== undefined ? (
+                <p className="text-xs text-stone-600 dark:text-stone-300">{hint}</p>
+            ) : (
+                <p className="text-xs text-stone-600 dark:text-stone-300">
+                    {!gate.canEdit ? t('workshop.viewerHint') : placing ? t('workshop.tools.hint') : t('earth.place3d')}{' '}
+                    {placing ? <span className="whitespace-nowrap">{t('workshop.tools.count', { n: actions, max: MAX_ACTIONS })}</span> : null}
+                </p>
+            )}
             {EARTH_SYSTEMS.map((system) => {
                 const done = system.tools.filter((tool) => gate.open(`tool:${tool}`)).length;
                 return (

@@ -36,13 +36,14 @@ export interface WorkshopView {
 async function groupFor(groupId: string, playerId: string | null) {
     const group = await prisma.friendGroup.findUnique({
         where: { id: groupId },
-        select: { id: true, name: true, kind: true, onMap: true, posX: true, planetXp: true },
+        select: { id: true, name: true, kind: true, onMap: true, planetXp: true },
     });
     if (!group) throw new FriendsError('friends.not_member', 404);
     const member = playerId
         ? await prisma.friendGroupMember.findUnique({ where: { groupId_playerId: { groupId, playerId } }, select: { playerId: true } })
         : null;
-    const visible = group.kind === 'FRIENDS' && group.onMap && group.posX !== null;
+    // A1: the old random coordinates ("posX") no longer decide anything; "Hiện trên bản đồ" does (as J4's SQL).
+    const visible = group.kind === 'FRIENDS' && group.onMap;
     if (!member && !visible) throw new FriendsError('friends.not_member', 404);
     return { group, member: Boolean(member) };
 }

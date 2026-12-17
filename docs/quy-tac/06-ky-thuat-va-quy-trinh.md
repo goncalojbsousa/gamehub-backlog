@@ -1,0 +1,48 @@
+# 06 · Kỹ thuật và quy trình làm việc
+
+## Công nghệ
+
+- Next.js 15 (App Router), React 19, Prisma 6, NextAuth v5, Supabase (Postgres), Tailwind v4, three.js (chỉ tải khi người chơi bấm), Playwright, PeerJS (P2P).
+- Game tự làm: `public/g/`. Danh sách: `src/data/own-games.ts`. SDK: `public/g/g9k.js`.
+- Kho game tuyển chọn: `src/data/playcombo-games.json`.
+- Cảnh 3D hành tinh: `src/features/pocket-world/`, port từ repo `xuankhanh1612/3DPocketWorldTerrarium`, giấy phép Apache-2.0.
+
+## Database (Supabase) — xem `CLAUDE.md`
+
+1. **Một tính năng, một migration** tại `prisma/migrations/<timestamp>_<tên>/migration.sql`.
+2. **Test trên PGlite trước:** `npm run test:db`. Chưa xong tính năng thì chưa đụng Supabase.
+3. **Áp lên Supabase một lần**, ở cuối, bằng `apply_migration`. Sau đó ghi dòng vào `_prisma_migrations` kèm SHA-256 của file.
+4. **Không sửa, gộp hay đổi tên** migration đã áp. Không drop bảng production.
+5. Cần chủ dự án duyệt mà sau khoảng 1 phút chưa có trả lời: xếp SQL vào hàng chờ và làm việc khác. **Không trả lời không phải là đồng ý.** Không áp SQL bằng đường khác để tránh bước xin quyền.
+
+## Kiểm tra trước khi gộp
+
+Chạy lần lượt:
+
+```bash
+npx prisma generate
+rm -rf .next && npx tsc --noEmit
+npm run lint
+npm run test:player
+npm run test:db
+npm run build
+npm run perf:budget
+```
+
+Sau đó:
+- chạy `PORT=X npx next start -p X`, rồi `MOBILE_BASE=http://localhost:X npm run test:mobile`;
+- tắt đúng tiến trình `next-server` mình đã mở, vì server cũ còn chạy từng làm hỏng kết quả test;
+- giao diện thì chụp màn hình ở 390×844 và 1440×900 (skill `game9k-screen-check`).
+
+## Nhánh, PR, main
+
+- Làm trên nhánh `claude/...`. Chỉ tạo PR khi chủ dự án yêu cầu.
+- **Gộp lên main chỉ khi chủ dự án nói đồng ý.** Gộp bằng PR (merge commit).
+- Vercel có giới hạn số lần deploy mỗi ngày. Nếu bị chặn ("Deployment rate limited"), chủ dự án bấm Redeploy.
+- Không đổi cài đặt Vercel, DNS hay gói Supabase khi chưa hỏi.
+- Không ghi tên model AI trong commit.
+
+## Ngôn ngữ
+
+- Trả lời chủ dự án bằng **tiếng Việt**.
+- Câu chữ trên trang đi qua i18n (`src/constants/translations.ts`, `tools/i18n/`). Tiếng Việt là chính.
