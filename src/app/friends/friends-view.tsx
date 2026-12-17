@@ -141,11 +141,6 @@ function Friends({ kind }: { kind: GroupKind }) {
                                         <span className="min-w-0 flex-1">
                                             <span className="flex items-center gap-2">
                                                 <span className="truncate font-semibold text-color_text">{g.name}</span>
-                                                {g.planet ? (
-                                                    <span className="flex-none rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">
-                                                        {t('s1.level', { n: g.planet.level })}
-                                                    </span>
-                                                ) : null}
                                                 <span aria-hidden className="ml-auto text-color_text_sec">›</span>
                                             </span>
                                             {g.planet?.pos ? <CoordChips pos={g.planet.pos} className="mt-1" /> : null}

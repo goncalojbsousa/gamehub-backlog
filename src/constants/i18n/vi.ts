@@ -3383,8 +3383,6 @@ const vi = {
         "Mỗi nhóm là một hành tinh trong vũ trụ 9K. Cùng chơi để hành tinh lớn lên.",
     "s1.yourGroups":
         "Nhóm của bạn · {n}/{max}",
-    "s1.level":
-        "Cấp {n}",
     "s1.signLine":
         "Cung {zodiac} · Hành {element} · Mùa {season}",
     "s1.coordsAria":
@@ -3399,10 +3397,6 @@ const vi = {
         "Nhóm mới được cấp toạ độ ngẫu nhiên.",
     "s1.goalTitle":
         "Mục tiêu tuần",
-    "s1.goalLeft":
-        "Còn {days} ngày · đạt thì lên cấp {level}",
-    "s1.goalDone":
-        "Đã đạt! Hành tinh lên cấp {level} tuần này.",
     "s1.goalRule":
         "250 XP × số người đã chơi tuần trước (ít nhất 500). Mỗi người góp tối đa 60 XP/ngày.",
     "s1.givenTitle":
@@ -3431,8 +3425,6 @@ const vi = {
         "Vật trang trí",
     "s1.decorSparkling":
         "{name} lấp lánh",
-    "s1.decorNone":
-        "Đạt mục tiêu tuần đầu tiên để hành tinh có vật trang trí đầu tiên.",
     "s1.decor.banyan":
         "Cây đa",
     "s1.decor.stilt_house":
@@ -3453,32 +3445,10 @@ const vi = {
         "Vườn hoa",
     "s1.deputy":
         "phó nhóm",
-    "s1.born":
-        "Hành tinh {name} vừa ra đời tại ({x}, {y}, {z})!",
     "s1.bornInvite":
         "Mời bạn",
-    "s1.move":
-        "Đổi toạ độ",
     "s1.moveHint":
         "Được đổi 1 lần, tới {time}. Toạ độ mới cũng ngẫu nhiên.",
-    "s1.moveAsk":
-        "Đổi sang một toạ độ ngẫu nhiên khác? Chỉ đổi được 1 lần.",
-    "s1.lvTitle":
-        "Hành tinh lên cấp {level}!",
-    "s1.lvCredit":
-        "{n} người cùng góp {xp} XP trong {days} ngày",
-    "s1.lvRewards":
-        "Phần thưởng của cả nhóm",
-    "s1.lvDecor":
-        "Vật trang trí mới: {name}",
-    "s1.lvStory":
-        "Chương truyện mới của nhóm đã mở",
-    "s1.lvBadge":
-        "Huy hiệu nhóm: {group} · Cấp {level}",
-    "s1.lvShare":
-        "Chia sẻ",
-    "s1.lvShareText":
-        "Hành tinh {group} vừa lên cấp {level} trên Game9K! Vào nhóm chơi cùng nhé.",
     "s1.setTitle":
         "Cài đặt hành tinh",
     "s1.setWho":

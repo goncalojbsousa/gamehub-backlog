@@ -14,8 +14,8 @@
  * Layout (skill game9k-screen-space): a phone gets one column, planet and "play" first,
  * the rarely used parts folded; a laptop gets the whole width — the planet beside the goal,
  * streak and story, then the invite; a side column with who gave, the log and my settings.
- * "Xưởng hành tinh" (/friends/[id]/planet) opens from beside the planet. The level-up
- * screen and the settings load only when needed. No chat and, among friends, no play time.
+ * "Xưởng hành tinh" (/friends/[id]/planet) opens from beside the planet. A reached weekly goal is
+ * one short line (no level-up screen since H1); the settings load only when needed. No chat and, among friends, no play time.
  */
 
 import dynamic from 'next/dynamic';
@@ -44,7 +44,6 @@ import { FamilyPanel } from '../../family/family-panel';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
 const PlanetSettings = dynamic(() => import('@/src/components/group/planet-settings'), { ssr: false });
-const LevelUp = dynamic(() => import('@/src/components/group/level-up'), { ssr: false });
 
 interface Invite {
     id: string;
@@ -204,6 +203,19 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         <button type="button" className="px-2 text-sm text-color_text_sec hover:underline" onClick={() => setBorn(false)}>{t('planet.close')}</button>
                     </div>
                 </section>
+            ) : null}
+
+            {/* A weekly goal reached: one short line, once on this device; no levels, no full screen. */}
+            {celebrate ? (
+                <p role="status" className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm text-color_text">
+                    <span>
+                        <span aria-hidden>🎉 </span>
+                        {t('j3.week.done')}
+                    </span>
+                    <button type="button" className="min-h-11 flex-none px-2 text-color_text_sec hover:underline" onClick={closeCelebration}>
+                        {t('planet.close')}
+                    </button>
+                </p>
             ) : null}
 
             {/*
@@ -441,21 +453,8 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
 
             {message ? <p role="alert" className="mt-4 text-sm text-red-600">{message}</p> : null}
 
-            {/* H3: the moment waits for the level-up screen, so two celebrations never stack. */}
-            {journey.data && !celebrate ? <MomentHost data={journey.data} base={`/friends/${board.id}`} markSeen={journey.markSeen} /> : null}
-
-            {celebrate && last ? (
-                <LevelUp
-                    groupName={board.name}
-                    storyHref={`/friends/${board.id}/story`}
-                    kind={board.kind}
-                    level={last}
-                    theme={theme.id}
-                    decoration={planet.decorations.find((d) => d.level === last.level) ?? null}
-                    shareUrl={board.kind === 'FRIENDS' && joinUrl ? joinUrl : `${window.location.origin}${BASE[board.kind]}`}
-                    onClose={closeCelebration}
-                />
-            ) : null}
+            {/* H3: completing a stage is the one full-screen celebration. */}
+            {journey.data ? <MomentHost data={journey.data} base={`/friends/${board.id}`} markSeen={journey.markSeen} /> : null}
         </div>
     );
 }

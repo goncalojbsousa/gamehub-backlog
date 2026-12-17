@@ -271,7 +271,7 @@ test('the planet code the pages load never pulls in node: modules', () => {
         const source = readFileSync(f, 'utf8');
         assert.doesNotMatch(source, /from '(node:|\.\/rules|\.\/server|\.\/planet'|@\/src\/lib\/prisma)/, f);
     }
-    for (const f of ['src/components/group/planet-settings.tsx', 'src/components/group/level-up.tsx', 'src/components/group/group-contribution.tsx', 'src/components/group/group-streaks.tsx', 'src/components/group/planet-log.tsx']) {
+    for (const f of ['src/components/group/planet-settings.tsx', 'src/components/group/group-contribution.tsx', 'src/components/group/group-streaks.tsx', 'src/components/group/planet-log.tsx']) {
         assert.doesNotMatch(readFileSync(f, 'utf8'), /^import \{[^}]*\} from '@\/src\/lib\/friends\/(planet|server)';/m, f);
     }
 });
