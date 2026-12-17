@@ -5189,7 +5189,7 @@ const it: Catalogue = {
     "love.tagline":
         "Tre settimane dal solstizio d'inverno al 10 gennaio. Ogni settimana una cosa bella da fare con amici e famiglia: accendere luci, prendersi cura gli uni degli altri, guardare il cielo.",
     "love.welcome":
-        "Tutti sono benvenuti, qualunque cosa credano: basta voler giocare insieme.",
+        "Tutti possono partecipare.",
     "love.diagram":
         "Tre lanterne attorno a una stella: ogni capitolo finito ne accende una",
     "love.pending":

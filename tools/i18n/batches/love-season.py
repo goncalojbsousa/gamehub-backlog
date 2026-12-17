@@ -1130,5 +1130,9 @@ k("love.season.link",
   "Fait partie de la Saison de Noël : Lumière, Prendre soin, Suivre l'étoile", "Parte da Temporada de Natal: Luz, Cuidar uns dos outros, Seguir a estrela", "Часть рождественского сезона: Свет, Заботиться друг о друге, Идти за звездой",
   "クリスマスシーズンの一部：ひかり・思いやる・星をたどって", "성탄 시즌의 한 부분: 빛, 서로 아끼기, 별을 따라", "Parte della Stagione di Natale: Luce, Volersi bene, Seguire la stella")
 
+k("love.welcome",
+  "Ai cũng tham gia được.", "Everyone can take part.", "人人都能参加。", "Todos pueden participar.", "हर कोई भाग ले सकता है।", "يمكن للجميع المشاركة.",
+  "Tout le monde peut participer.", "Todos podem participar.", "Участвовать может каждый.", "だれでも参加できます。", "누구나 참여할 수 있어요.", "Tutti possono partecipare.")
+
 if __name__ == "__main__":
     print(json.dumps(S, ensure_ascii=False, indent=0))

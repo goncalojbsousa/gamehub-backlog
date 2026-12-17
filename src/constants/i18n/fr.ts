@@ -5189,7 +5189,7 @@ const fr: Catalogue = {
     "love.tagline":
         "Trois semaines du solstice d'hiver au 10 janvier. Chaque semaine, une bonne chose à faire entre amis et en famille : allumer, prendre soin les uns des autres, lever les yeux au ciel.",
     "love.welcome":
-        "Tout le monde est bienvenu, quelles que soient ses croyances : il suffit d'avoir envie de jouer ensemble.",
+        "Tout le monde peut participer.",
     "love.diagram":
         "Trois lampes autour d'une étoile : chaque chapitre terminé en allume une",
     "love.pending":

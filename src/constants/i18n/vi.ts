@@ -5191,7 +5191,7 @@ const vi = {
     "love.tagline":
         "Ba tuần từ Đông chí tới 10/01. Mỗi tuần cùng nhóm bạn và gia đình làm một việc tốt: thắp sáng, thương nhau, ngước nhìn bầu trời.",
     "love.welcome":
-        "Mời mọi người: theo đạo nào hay không theo đạo đều được, chỉ cần muốn chơi cùng nhau.",
+        "Ai cũng tham gia được.",
     "love.diagram":
         "Ba ngọn đèn quanh ngôi sao: xong một chặng, một ngọn đèn sáng",
     "love.pending":

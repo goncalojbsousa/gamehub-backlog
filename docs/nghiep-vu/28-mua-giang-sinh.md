@@ -18,7 +18,7 @@ Trên trang: ba ngọn đèn quanh một ngôi sao; xong chặng nào, đèn ch�
 
 ## 2. Luật (A6 và file 02)
 
-- **Mời mọi người:** theo đạo nào hay không theo đạo đều chơi được. Trang ghi rõ điều này ngay đầu.
+- **Mời mọi người:** ai cũng chơi được. Trang ghi ngay đầu: "Ai cũng tham gia được." (PM chốt 17/12, không nhắc chữ "đạo").
 - **Tên hiển thị theo bảng ở file 01:** "Mùa Giáng Sinh", "Đêm Giáng Sinh", "Đông chí · Đêm dài nhất năm", "Theo ngôi sao", "Tết". Chữ người chơi thấy (trang, băng, thẻ chia sẻ, huy hiệu) **không dùng** tên lễ ("Lễ …", Hiển Linh, Mùa Chay, Phục Sinh, Ngũ Tuần), "Chúa", "Kinh Thánh" ở bất kỳ ngôn ngữ nào; test quét cả 12 ngôn ngữ. Mọi tên nằm trong bộ chữ i18n (`love.*`) để đổi một chỗ.
 - **Không trích nguyên văn, không ghi chương câu.** Lời nhắn là đại ý bằng lời thường. Test chặn mọi chuỗi có dạng chương câu (ví dụ "Ga 13,34", "Mt 2:2") trong chữ người chơi đọc, ở cả 12 ngôn ngữ.
 - **Không hỏi hay chấm điểm đức tin, không thưởng cho việc đạo, không chê đạo khác.** Ba chặng chỉ tính việc chơi game, rủ người thân, tham gia đọc tin về bầu trời. Test chặn các từ về việc đạo (cầu nguyện, đi lễ...) trong chữ người chơi đọc.
