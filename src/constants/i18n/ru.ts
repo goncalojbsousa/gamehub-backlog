@@ -3369,6 +3369,78 @@ const ru: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "finder.say.genre.racing":
+        "Гонки",
+    "finder.say.genre.shooter":
+        "Стрельба",
+    "finder.say.genre.action":
+        "Экшен",
+    "finder.say.genre.sports":
+        "Спорт",
+    "finder.say.genre.adventure":
+        "Приключения",
+    "finder.why.genre.racing":
+        "Гоночная игра",
+    "finder.why.genre.shooter":
+        "Стрельба без крови",
+    "finder.why.genre.action":
+        "Экшен-игра",
+    "finder.why.genre.sports":
+        "Спортивная игра",
+    "finder.why.genre.adventure":
+        "Приключение, уровень за уровнем",
+    "finder.missing":
+        "Пока нет игры «{kind}», подходящей под остальное.",
+    "finder.noShooter":
+        "Подходящей стрелялки пока нет. Вот самые близкие экшен-игры.",
+    "s13.sample":
+        "Пример",
+    "s13.play":
+        "Играть: {game}",
+    "s13.signInKeep":
+        "Войдите, чтобы вызовы сохранялись на всех устройствах",
+    "s13.mych.startTitle":
+        "Вызов другу за 3 шага",
+    "s13.mych.step1":
+        "Сыграйте в игру Game9K со счётом.",
+    "s13.mych.step2":
+        "На карточке результата нажмите «Вызов».",
+    "s13.mych.step3":
+        "Отправьте ссылку. Друзья играют в ту же игру, чтобы побить ваш счёт.",
+    "s13.mych.orPick":
+        "Или выберите другую игру",
+    "s13.mych.sampleTitle":
+        "Так страница выглядит с вызовами",
+    "s13.mych.sampleNote":
+        "Это пример, а не чьи-то настоящие очки.",
+    "s13.skills.find":
+        "Найти игры: {skill}",
+    "s13.time.goalTitle":
+        "Цель на день",
+    "s13.time.goalAsk":
+        "Сколько вы хотите играть в день?",
+    "s13.time.left":
+        "До цели на сегодня {n} мин.",
+    "s13.time.reached":
+        "Цель на сегодня достигнута. Дайте глазам отдохнуть.",
+    "s13.time.goalOff":
+        "Без цели",
+    "s13.time.goalNote":
+        "Хранится на этом устройстве. Ничего не блокируется, это только для вас.",
+    "s13.time.ofGoal":
+        "Цель: {n} мин",
+    "s13.board.sampleTitle":
+        "Так выглядит таблица группы",
+    "s13.board.player":
+        "Игрок {name}",
+    "s13.board.sampleNote":
+        "Остальные имена и очки — пример. Жирная строка — ваши настоящие очки на этом устройстве.",
+    "s13.board.howTitle":
+        "Набирайте очки уже сегодня",
+    "s13.board.how":
+        "Каждый раунд сегодня +10 очков (до +50), за испытание +100. Очки идут и без входа, они хранятся на этом устройстве.",
+    "s13.board.playToday":
+        "Играть в испытание дня",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

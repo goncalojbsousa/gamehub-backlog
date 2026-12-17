@@ -3369,6 +3369,78 @@ const ja: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "finder.say.genre.racing":
+        "レース",
+    "finder.say.genre.shooter":
+        "シューティング",
+    "finder.say.genre.action":
+        "アクション",
+    "finder.say.genre.sports":
+        "スポーツ",
+    "finder.say.genre.adventure":
+        "アドベンチャー",
+    "finder.why.genre.racing":
+        "レースゲーム",
+    "finder.why.genre.shooter":
+        "流血なしのシューティング",
+    "finder.why.genre.action":
+        "アクションゲーム",
+    "finder.why.genre.sports":
+        "スポーツゲーム",
+    "finder.why.genre.adventure":
+        "ステージを進む冒険",
+    "finder.missing":
+        "ほかの条件に合う{kind}のゲームはまだありません。",
+    "finder.noShooter":
+        "合うシューティングはまだありません。近いアクションゲームです。",
+    "s13.sample":
+        "見本",
+    "s13.play":
+        "{game}をプレイ",
+    "s13.signInKeep":
+        "ログインするとどの端末でも挑戦が残ります",
+    "s13.mych.startTitle":
+        "3ステップで友だちに挑戦",
+    "s13.mych.step1":
+        "スコアのあるGame9Kのゲームを遊ぶ。",
+    "s13.mych.step2":
+        "結果カードで「友だちに挑戦」を押す。",
+    "s13.mych.step3":
+        "リンクを送る。友だちが同じゲームであなたのスコアを超えに来ます。",
+    "s13.mych.orPick":
+        "または別のゲームを選ぶ",
+    "s13.mych.sampleTitle":
+        "挑戦があるとこうなります",
+    "s13.mych.sampleNote":
+        "説明用の例で、誰かの実際のスコアではありません。",
+    "s13.skills.find":
+        "{skill}のゲームを探す",
+    "s13.time.goalTitle":
+        "1日の目標",
+    "s13.time.goalAsk":
+        "1日にどれくらい遊びたい？",
+    "s13.time.left":
+        "今日の目標まであと{n}分。",
+    "s13.time.reached":
+        "今日の目標に到達。少し目を休めよう。",
+    "s13.time.goalOff":
+        "目標なし",
+    "s13.time.goalNote":
+        "この端末に保存。ゲームはロックされず、自分で確認するためだけです。",
+    "s13.time.ofGoal":
+        "目標 {n}分",
+    "s13.board.sampleTitle":
+        "グループ表はこんな感じ",
+    "s13.board.player":
+        "プレイヤー{name}",
+    "s13.board.sampleNote":
+        "ほかの名前と点数は例です。太字の行がこの端末でのあなたの実際の点数です。",
+    "s13.board.howTitle":
+        "今日からポイントを獲得",
+    "s13.board.how":
+        "今日の1回ごとに+10点（最大+50）、チャレンジ達成で+100。ログインしなくても点数はこの端末に残ります。",
+    "s13.board.playToday":
+        "今日のチャレンジを遊ぶ",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

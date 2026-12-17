@@ -3369,6 +3369,78 @@ const pt: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "finder.say.genre.racing":
+        "Corrida",
+    "finder.say.genre.shooter":
+        "Tiro",
+    "finder.say.genre.action":
+        "Ação",
+    "finder.say.genre.sports":
+        "Esportes",
+    "finder.say.genre.adventure":
+        "Aventura",
+    "finder.why.genre.racing":
+        "Jogo de corrida",
+    "finder.why.genre.shooter":
+        "Tiro, sem sangue",
+    "finder.why.genre.action":
+        "Jogo de ação",
+    "finder.why.genre.sports":
+        "Jogo de esporte",
+    "finder.why.genre.adventure":
+        "Aventura, fase a fase",
+    "finder.missing":
+        "Ainda não há jogo de {kind} que combine com o resto do pedido.",
+    "finder.noShooter":
+        "Ainda não há jogo de tiro que combine. Estes são os de ação mais próximos.",
+    "s13.sample":
+        "Exemplo",
+    "s13.play":
+        "Jogar {game}",
+    "s13.signInKeep":
+        "Entre para manter os desafios em todos os aparelhos",
+    "s13.mych.startTitle":
+        "Desafie um amigo em 3 passos",
+    "s13.mych.step1":
+        "Jogue um jogo da Game9K com pontuação.",
+    "s13.mych.step2":
+        "No cartão de resultado, toque em “Desafiar”.",
+    "s13.mych.step3":
+        "Envie o link. Os amigos jogam o mesmo jogo para bater sua pontuação.",
+    "s13.mych.orPick":
+        "Ou escolha outro jogo",
+    "s13.mych.sampleTitle":
+        "Esta página quando houver desafios",
+    "s13.mych.sampleNote":
+        "Apenas um exemplo, não são pontuações de ninguém.",
+    "s13.skills.find":
+        "Encontrar jogos de {skill}",
+    "s13.time.goalTitle":
+        "Meta diária",
+    "s13.time.goalAsk":
+        "Quanto tempo quer jogar por dia?",
+    "s13.time.left":
+        "Faltam {n} min para a meta de hoje.",
+    "s13.time.reached":
+        "Meta de hoje alcançada. Descanse um pouco os olhos.",
+    "s13.time.goalOff":
+        "Sem meta",
+    "s13.time.goalNote":
+        "Fica neste aparelho. Nada é bloqueado; é só para você acompanhar.",
+    "s13.time.ofGoal":
+        "Meta: {n} min",
+    "s13.board.sampleTitle":
+        "Assim fica o placar do grupo",
+    "s13.board.player":
+        "Jogador {name}",
+    "s13.board.sampleNote":
+        "Os outros nomes e pontos são exemplos. A linha em negrito é sua pontuação real neste aparelho.",
+    "s13.board.howTitle":
+        "Ganhe pontos hoje",
+    "s13.board.how":
+        "Cada rodada de hoje vale +10 pontos (até +50) e concluir o desafio, +100. Você pontua sem entrar; fica salvo neste aparelho.",
+    "s13.board.playToday":
+        "Jogar o desafio de hoje",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

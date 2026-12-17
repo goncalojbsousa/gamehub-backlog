@@ -3369,6 +3369,78 @@ const hi: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "finder.say.genre.racing":
+        "रेसिंग",
+    "finder.say.genre.shooter":
+        "शूटिंग",
+    "finder.say.genre.action":
+        "एक्शन",
+    "finder.say.genre.sports":
+        "खेल",
+    "finder.say.genre.adventure":
+        "रोमांच",
+    "finder.why.genre.racing":
+        "रेसिंग गेम",
+    "finder.why.genre.shooter":
+        "शूटिंग, खून-खराबा नहीं",
+    "finder.why.genre.action":
+        "एक्शन गेम",
+    "finder.why.genre.sports":
+        "खेल का गेम",
+    "finder.why.genre.adventure":
+        "रोमांच, स्तर दर स्तर",
+    "finder.missing":
+        "बाकी बातों से मेल खाता {kind} गेम अभी नहीं है।",
+    "finder.noShooter":
+        "अभी कोई शूटिंग गेम मेल नहीं खाता। ये सबसे नज़दीकी एक्शन गेम हैं।",
+    "s13.sample":
+        "नमूना",
+    "s13.play":
+        "{game} खेलें",
+    "s13.signInKeep":
+        "सभी डिवाइस पर चुनौतियाँ रखने के लिए साइन इन करें",
+    "s13.mych.startTitle":
+        "3 कदम में दोस्त को चुनौती दें",
+    "s13.mych.step1":
+        "स्कोर वाला कोई Game9K गेम खेलें।",
+    "s13.mych.step2":
+        "रिज़ल्ट कार्ड पर “दोस्त को चुनौती” दबाएँ।",
+    "s13.mych.step3":
+        "लिंक भेजें। दोस्त वही गेम खेलकर आपका स्कोर पार करें।",
+    "s13.mych.orPick":
+        "या कोई और गेम चुनें",
+    "s13.mych.sampleTitle":
+        "चुनौतियाँ होने पर यह पेज",
+    "s13.mych.sampleNote":
+        "यह सिर्फ़ उदाहरण है, किसी का असली स्कोर नहीं।",
+    "s13.skills.find":
+        "{skill} गेम खोजें",
+    "s13.time.goalTitle":
+        "रोज़ का लक्ष्य",
+    "s13.time.goalAsk":
+        "आप रोज़ कितनी देर खेलना चाहते हैं?",
+    "s13.time.left":
+        "आज के लक्ष्य तक {n} मिनट बाकी।",
+    "s13.time.reached":
+        "आज का लक्ष्य पूरा। थोड़ा आँखों को आराम दें।",
+    "s13.time.goalOff":
+        "लक्ष्य हटाएँ",
+    "s13.time.goalNote":
+        "इस डिवाइस पर सहेजा गया। कुछ लॉक नहीं होता, बस आपके ध्यान रखने के लिए।",
+    "s13.time.ofGoal":
+        "लक्ष्य: {n} मिनट",
+    "s13.board.sampleTitle":
+        "समूह बोर्ड ऐसा दिखता है",
+    "s13.board.player":
+        "खिलाड़ी {name}",
+    "s13.board.sampleNote":
+        "बाकी नाम और अंक उदाहरण हैं। बोल्ड लाइन इस डिवाइस पर आपके असली अंक हैं।",
+    "s13.board.howTitle":
+        "आज ही अंक पाएँ",
+    "s13.board.how":
+        "आज हर राउंड +10 अंक (अधिकतम +50), चुनौती पूरी करने पर +100। बिना साइन इन भी अंक मिलते हैं, इस डिवाइस पर सहेजे जाते हैं।",
+    "s13.board.playToday":
+        "आज की चुनौती खेलें",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

@@ -3369,6 +3369,78 @@ const ar: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "finder.say.genre.racing":
+        "سباق",
+    "finder.say.genre.shooter":
+        "تصويب",
+    "finder.say.genre.action":
+        "أكشن",
+    "finder.say.genre.sports":
+        "رياضة",
+    "finder.say.genre.adventure":
+        "مغامرة",
+    "finder.why.genre.racing":
+        "لعبة سباق",
+    "finder.why.genre.shooter":
+        "تصويب بلا دماء",
+    "finder.why.genre.action":
+        "لعبة أكشن",
+    "finder.why.genre.sports":
+        "لعبة رياضية",
+    "finder.why.genre.adventure":
+        "مغامرة مرحلة بمرحلة",
+    "finder.missing":
+        "لا توجد بعد لعبة {kind} تناسب بقية طلبك.",
+    "finder.noShooter":
+        "لا توجد لعبة تصويب مناسبة بعد. هذه أقرب ألعاب الأكشن.",
+    "s13.sample":
+        "مثال",
+    "s13.play":
+        "العب {game}",
+    "s13.signInKeep":
+        "سجّل الدخول لتحتفظ بالتحديات على كل أجهزتك",
+    "s13.mych.startTitle":
+        "تحدَّ صديقًا في 3 خطوات",
+    "s13.mych.step1":
+        "العب لعبة من Game9K تحسب النقاط.",
+    "s13.mych.step2":
+        "في بطاقة النتيجة، اضغط «تحدَّ صديقًا».",
+    "s13.mych.step3":
+        "أرسل الرابط. يلعب أصدقاؤك اللعبة نفسها ليتجاوزوا نتيجتك.",
+    "s13.mych.orPick":
+        "أو اختر لعبة أخرى",
+    "s13.mych.sampleTitle":
+        "هذه الصفحة عندما تكون لديك تحديات",
+    "s13.mych.sampleNote":
+        "مثال توضيحي، وليست نتائج أحد.",
+    "s13.skills.find":
+        "ابحث عن ألعاب {skill}",
+    "s13.time.goalTitle":
+        "الهدف اليومي",
+    "s13.time.goalAsk":
+        "كم تريد أن تلعب كل يوم؟",
+    "s13.time.left":
+        "{n} دقيقة حتى هدف اليوم.",
+    "s13.time.reached":
+        "وصلت إلى هدف اليوم. أرِح عينيك قليلًا.",
+    "s13.time.goalOff":
+        "بلا هدف",
+    "s13.time.goalNote":
+        "يُحفظ على هذا الجهاز. لا يُقفل شيء، هو لمتابعتك فقط.",
+    "s13.time.ofGoal":
+        "الهدف: {n} دقيقة",
+    "s13.board.sampleTitle":
+        "هكذا تبدو لوحة المجموعة",
+    "s13.board.player":
+        "اللاعب {name}",
+    "s13.board.sampleNote":
+        "الأسماء والنقاط الأخرى أمثلة. السطر العريض هو نتيجتك الحقيقية على هذا الجهاز.",
+    "s13.board.howTitle":
+        "اجمع النقاط اليوم",
+    "s13.board.how":
+        "كل جولة اليوم +10 نقاط (حتى +50)، وإكمال التحدي +100. تحصل على النقاط دون تسجيل الدخول، وتُحفظ على هذا الجهاز.",
+    "s13.board.playToday":
+        "العب تحدي اليوم",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

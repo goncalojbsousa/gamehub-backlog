@@ -3371,6 +3371,78 @@ const vi = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "finder.say.genre.racing":
+        "Đua xe",
+    "finder.say.genre.shooter":
+        "Bắn súng",
+    "finder.say.genre.action":
+        "Hành động",
+    "finder.say.genre.sports":
+        "Thể thao",
+    "finder.say.genre.adventure":
+        "Phiêu lưu",
+    "finder.why.genre.racing":
+        "Game đua xe",
+    "finder.why.genre.shooter":
+        "Game bắn, không máu me",
+    "finder.why.genre.action":
+        "Game hành động",
+    "finder.why.genre.sports":
+        "Game thể thao",
+    "finder.why.genre.adventure":
+        "Phiêu lưu, vượt màn",
+    "finder.missing":
+        "Chưa có game {kind} hợp với các ý còn lại.",
+    "finder.noShooter":
+        "Chưa có game bắn súng hợp ý. Đây là game hành động gần nhất.",
+    "s13.sample":
+        "Mẫu",
+    "s13.play":
+        "Chơi {game}",
+    "s13.signInKeep":
+        "Đăng nhập để giữ thách đấu trên mọi máy",
+    "s13.mych.startTitle":
+        "Thách bạn trong 3 bước",
+    "s13.mych.step1":
+        "Chơi một game Game9K có điểm.",
+    "s13.mych.step2":
+        "Ở thẻ kết quả, bấm “Thách bạn”.",
+    "s13.mych.step3":
+        "Gửi link. Bạn bè chơi đúng game đó để vượt điểm của bạn.",
+    "s13.mych.orPick":
+        "Hoặc chọn game khác",
+    "s13.mych.sampleTitle":
+        "Trang này khi có thách đấu",
+    "s13.mych.sampleNote":
+        "Ví dụ minh hoạ, không phải điểm của ai.",
+    "s13.skills.find":
+        "Tìm game {skill}",
+    "s13.time.goalTitle":
+        "Mục tiêu mỗi ngày",
+    "s13.time.goalAsk":
+        "Bạn muốn chơi bao lâu mỗi ngày?",
+    "s13.time.left":
+        "Còn {n} phút tới mục tiêu hôm nay.",
+    "s13.time.reached":
+        "Đã tới mục tiêu hôm nay. Nghỉ mắt chút nhé.",
+    "s13.time.goalOff":
+        "Bỏ mục tiêu",
+    "s13.time.goalNote":
+        "Lưu trên máy này. Game không bị khoá, chỉ để bạn tự theo dõi.",
+    "s13.time.ofGoal":
+        "Mục tiêu {n} phút",
+    "s13.board.sampleTitle":
+        "Bảng nhóm trông thế này",
+    "s13.board.player":
+        "Người chơi {name}",
+    "s13.board.sampleNote":
+        "Tên và điểm của người khác là ví dụ. Dòng in đậm là điểm thật của bạn trên máy này.",
+    "s13.board.howTitle":
+        "Có điểm ngay hôm nay",
+    "s13.board.how":
+        "Mỗi lượt chơi trong ngày +10 điểm (tối đa +50), xong thử thách +100. Chưa đăng nhập vẫn có điểm, lưu trên máy này.",
+    "s13.board.playToday":
+        "Chơi thử thách hôm nay",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

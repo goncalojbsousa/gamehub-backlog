@@ -3369,6 +3369,78 @@ const ko: Catalogue = {
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "finder.say.genre.racing":
+        "레이싱",
+    "finder.say.genre.shooter":
+        "슈팅",
+    "finder.say.genre.action":
+        "액션",
+    "finder.say.genre.sports":
+        "스포츠",
+    "finder.say.genre.adventure":
+        "모험",
+    "finder.why.genre.racing":
+        "레이싱 게임",
+    "finder.why.genre.shooter":
+        "피 없는 슈팅",
+    "finder.why.genre.action":
+        "액션 게임",
+    "finder.why.genre.sports":
+        "스포츠 게임",
+    "finder.why.genre.adventure":
+        "단계별 모험",
+    "finder.missing":
+        "나머지 조건에 맞는 {kind} 게임은 아직 없어요.",
+    "finder.noShooter":
+        "맞는 슈팅 게임은 아직 없어요. 가장 가까운 액션 게임이에요.",
+    "s13.sample":
+        "예시",
+    "s13.play":
+        "{game} 플레이",
+    "s13.signInKeep":
+        "로그인하면 모든 기기에 도전이 남아요",
+    "s13.mych.startTitle":
+        "3단계로 친구에게 도전",
+    "s13.mych.step1":
+        "점수가 있는 Game9K 게임을 해요.",
+    "s13.mych.step2":
+        "결과 카드에서 ‘친구에게 도전’을 눌러요.",
+    "s13.mych.step3":
+        "링크를 보내요. 친구가 같은 게임으로 내 점수를 넘어요.",
+    "s13.mych.orPick":
+        "또는 다른 게임 고르기",
+    "s13.mych.sampleTitle":
+        "도전이 생기면 이렇게 보여요",
+    "s13.mych.sampleNote":
+        "예시일 뿐, 누구의 실제 점수도 아니에요.",
+    "s13.skills.find":
+        "{skill} 게임 찾기",
+    "s13.time.goalTitle":
+        "하루 목표",
+    "s13.time.goalAsk":
+        "하루에 얼마나 놀고 싶어요?",
+    "s13.time.left":
+        "오늘 목표까지 {n}분 남았어요.",
+    "s13.time.reached":
+        "오늘 목표 달성! 눈을 좀 쉬어요.",
+    "s13.time.goalOff":
+        "목표 끄기",
+    "s13.time.goalNote":
+        "이 기기에 저장돼요. 게임이 잠기지 않고 스스로 확인용이에요.",
+    "s13.time.ofGoal":
+        "목표 {n}분",
+    "s13.board.sampleTitle":
+        "그룹 순위표는 이렇게 보여요",
+    "s13.board.player":
+        "플레이어 {name}",
+    "s13.board.sampleNote":
+        "다른 이름과 점수는 예시예요. 굵은 줄이 이 기기의 내 실제 점수예요.",
+    "s13.board.howTitle":
+        "오늘 바로 점수 얻기",
+    "s13.board.how":
+        "오늘 판마다 +10점(최대 +50), 도전 완료 시 +100. 로그인하지 않아도 점수가 이 기기에 저장돼요.",
+    "s13.board.playToday":
+        "오늘의 도전 하기",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
