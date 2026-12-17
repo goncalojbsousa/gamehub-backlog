@@ -53,8 +53,8 @@ export async function ageInfo(writer: Writer): Promise<AgeInfo> {
 
 export interface TimeReport extends AgeInfo {
     today: { day: string; games: { gameSlug: string; ms: number }[] };
-    /** Oldest first, `days` entries ending today; days without play are 0. */
-    history: { day: string; ms: number }[];
+    /** Oldest first, `days` entries ending today; days without play are 0. `games`: that day's time per game, most first. */
+    history: { day: string; ms: number; games: { gameSlug: string; ms: number }[] }[];
     /** Today's time in `game`, when asked. */
     gameMs: number | null;
     pendingBirthYear: number | null;
@@ -74,8 +74,8 @@ export async function timeReport(writer: Writer, opts: { game?: string | null; d
             ? prisma.user.findUnique({ where: { id: writer.userId }, select: { birthYear: true, birthYearRequested: true } })
             : Promise.resolve(null),
         prisma.playerGameDay.groupBy({
-            by: ['gameSlug'],
-            where: { playerId: { in: ids }, day: asDate(today) },
+            by: ['day', 'gameSlug'],
+            where: { playerId: { in: ids }, day: { gte: asDate(from), lte: asDate(today) } },
             _sum: { playMs: true },
         }),
         prisma.playerDay.groupBy({
@@ -85,15 +85,22 @@ export async function timeReport(writer: Writer, opts: { game?: string | null; d
         }),
     ]);
     const byDay = new Map(perDay.map((r) => [r.day.toISOString().slice(0, 10), Number(r._sum.playMs ?? 0)]));
+    const gamesByDay = new Map<string, { gameSlug: string; ms: number }[]>();
+    for (const r of perGame) {
+        const ms = Number(r._sum.playMs ?? 0);
+        if (ms <= 0) continue;
+        const d = r.day.toISOString().slice(0, 10);
+        const list = gamesByDay.get(d) ?? [];
+        list.push({ gameSlug: r.gameSlug, ms });
+        gamesByDay.set(d, list);
+    }
+    for (const list of gamesByDay.values()) list.sort((a, b) => b.ms - a.ms);
     const history: TimeReport['history'] = [];
     for (let i = days - 1; i >= 0; i--) {
         const d = vnDay(new Date(Date.now() - i * 86_400_000));
-        history.push({ day: d, ms: byDay.get(d) ?? 0 });
+        history.push({ day: d, ms: byDay.get(d) ?? 0, games: gamesByDay.get(d) ?? [] });
     }
-    const games = perGame
-        .map((r) => ({ gameSlug: r.gameSlug, ms: Number(r._sum.playMs ?? 0) }))
-        .filter((g) => g.ms > 0)
-        .sort((a, b) => b.ms - a.ms);
+    const games = gamesByDay.get(today) ?? [];
     const birthYear = user?.birthYear ?? null;
     const minor = isMinor(birthYear);
     let requiredAge = 0;

@@ -1971,6 +1971,10 @@ const ko: Catalogue = {
         "오늘은 아직 플레이하지 않았어요.",
     "time.minorRule":
         "18세 미만 계정: 게임당 60분, 하루 180분까지(시행령 147호).",
+    "time.noPlay":
+        "플레이 없음",
+    "time.weekHint":
+        "날짜를 누르면 어떤 게임을 몇 분 했는지 볼 수 있어요.",
     "age.title":
         "몇 년생인가요?",
     "age.why":

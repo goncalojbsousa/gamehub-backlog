@@ -1971,6 +1971,10 @@ const en: Catalogue = {
         "You haven't played yet today.",
     "time.minorRule":
         "Under-18 accounts: up to 60 minutes per game and 180 minutes per day (Decree 147).",
+    "time.noPlay":
+        "No play",
+    "time.weekHint":
+        "Tap a day to see which games were played and for how many minutes.",
     "age.title":
         "What year were you born?",
     "age.why":

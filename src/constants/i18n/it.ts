@@ -1971,6 +1971,10 @@ const it: Catalogue = {
         "Oggi non hai ancora giocato.",
     "time.minorRule":
         "Account under 18: massimo 60 min per gioco e 180 min al giorno (Decreto 147).",
+    "time.noPlay":
+        "Nessuna partita",
+    "time.weekHint":
+        "Tocca un giorno per vedere a quali giochi hai giocato e per quanti minuti.",
     "age.title":
         "In che anno sei nato/a?",
     "age.why":

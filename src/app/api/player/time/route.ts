@@ -7,7 +7,7 @@ import { GAME_LIMIT_MS, WARN_LEFT_MS } from '@/src/lib/player/age';
 /**
  * GET /api/player/time?game=<slug>&days=7 — D3.
  *
- * Today's play time per game and the last days' totals, summed over every
+ * Today's play time per game and the last days' totals (each with its games), summed over every
  * device of the account (a guest: this device). The play screen calls it on
  * open with `game` and blocks when an under-18 account is already over a
  * limit; `/me/time` shows the same numbers.
@@ -29,6 +29,10 @@ export async function GET(request: Request) {
                 ...report.today,
                 games: report.today.games.map((g) => ({ ...g, title: games.getAny(g.gameSlug)?.title ?? g.gameSlug })),
             },
+            history: report.history.map((h) => ({
+                ...h,
+                games: h.games.map((g) => ({ ...g, title: games.getAny(g.gameSlug)?.title ?? g.gameSlug })),
+            })),
             limits: { gameMs: GAME_LIMIT_MS, dayMs: report.dayLimitMs, warnMs: WARN_LEFT_MS },
         },
         { headers: { 'Cache-Control': 'private, no-store' } }

@@ -1973,6 +1973,10 @@ const vi = {
         "Hôm nay bạn chưa chơi game nào.",
     "time.minorRule":
         "Tài khoản dưới 18 tuổi: tối đa 60 phút mỗi game và 180 phút mỗi ngày (Nghị định 147).",
+    "time.noPlay":
+        "Không chơi",
+    "time.weekHint":
+        "Bấm vào một ngày để xem đã chơi game nào, mỗi game bao nhiêu phút.",
     "age.title":
         "Bạn sinh năm nào?",
     "age.why":

@@ -1971,6 +1971,10 @@ const zh: Catalogue = {
         "你今天还没玩过游戏。",
     "time.minorRule":
         "未满 18 岁账户：每个游戏最多 60 分钟，每天最多 180 分钟（第 147 号法令）。",
+    "time.noPlay":
+        "未玩",
+    "time.weekHint":
+        "点一天，查看玩了哪些游戏、各玩了几分钟。",
     "age.title":
         "你是哪一年出生的？",
     "age.why":
