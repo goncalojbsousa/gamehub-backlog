@@ -15,8 +15,7 @@ import type { GroupSummary } from '@/src/lib/friends/server';
 import type { PlanetSummary } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
 import { planetImage } from '@/src/lib/planet/themes';
-import { parsePos } from '@/src/lib/planet/coords';
-import { CoordChips, GoalBar, SignLine } from '@/src/components/group/planet-bits';
+import { GoalBar, PlaceChips, SignLine } from '@/src/components/group/planet-bits';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from './friends-shared';
 
 const NICK_KEY = 'game9k.friendNickname';
@@ -43,8 +42,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     const [nickname, setNickname] = useState('');
     const [name, setName] = useState('');
     const [code, setCode] = useState(search.get('code') ?? '');
-    // N3: an invite QR also carries the planet's place; it is shown, never used to get in.
-    const inviteAt = parsePos(search.get('at'));
+    // A1: an old invite QR may still carry "?at=x,y,z" (random coordinates): ignored, never shown.
     const [preview, setPreview] = useState<{ name: string; members: number; full: boolean } | null>(null);
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -143,7 +141,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                                                 <span className="truncate font-semibold text-color_text">{g.name}</span>
                                                 <span aria-hidden className="ml-auto text-color_text_sec">›</span>
                                             </span>
-                                            {g.planet?.pos ? <CoordChips pos={g.planet.pos} className="mt-1" /> : null}
+                                            {g.planet?.place ? <PlaceChips place={g.planet.place} className="mt-1" /> : null}
                                             {g.planet?.sign ? <SignLine sign={g.planet.sign} className="mt-1 block" /> : null}
                                             <span className="mt-1 block text-sm text-color_text_sec">
                                                 {t('friends.members', { n: g.members })} · {g.nickname}
@@ -197,7 +195,6 @@ function Friends({ kind }: { kind: GroupKind }) {
                 {preview ? (
                     <p className="mt-2 text-sm text-color_text_sec">
                         {preview.full ? t('friends.err.full') : t('friends.previewLine', { name: preview.name, n: preview.members })}
-                        {inviteAt && !preview.full ? <CoordChips pos={inviteAt} className="ml-2" /> : null}
                     </p>
                 ) : code.replace(/[\s-]/g, '').length === 8 ? (
                     <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.invite')}</p>

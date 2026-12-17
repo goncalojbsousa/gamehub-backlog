@@ -2,15 +2,24 @@
 
 /**
  * S5 · N1 "Nhóm của bạn": one thin strip (at most 80px) for one of the
- * player's groups: small planet (no coordinates since H1), the shared weekly goal and the group
+ * player's groups: small planet (since A1 its real place in AU, never random), the shared weekly goal and the group
  * streak. The whole strip is one link to the group page. Loaded on demand by
  * group-strip-loader.tsx, never for guests.
  */
 
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
+import type { TranslationKey } from '@/src/constants/translations';
 import { planetImage } from '@/src/lib/planet/themes';
 import { stripHref, weekPercent, type StripGroup } from './group-strip-model';
+
+const au = (n: number, locale: string) => {
+    try {
+        return new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+    } catch {
+        return n.toFixed(2);
+    }
+};
 
 const nf = (n: number, locale: string) => {
     try {
@@ -23,7 +32,10 @@ const nf = (n: number, locale: string) => {
 export function GroupStrip({ group: g }: { group: StripGroup }) {
     const { t, locale } = useLanguage();
     const pct = weekPercent(g);
-    const meta = t(g.family ? 's5.stripFamily' : 's5.stripFriends', { n: g.members, days: g.daysLeft });
+    const members = t(g.family ? 's5.stripFamily' : 's5.stripFriends', { n: g.members, days: g.daysLeft });
+    // A1: the ship sits where the body of its stage really is (AU, heliocentric J2000), never at random.
+    const place = g.place ? t('astro.placeShort', { body: t(`j4.stage.${g.place.body}` as TranslationKey), x: au(g.place.au.x, locale), y: au(g.place.au.y, locale), z: au(g.place.au.z, locale) }) : null;
+    const meta = place ? `${members} · ${place}` : members;
     const bar = (
         <span
             role="progressbar"

@@ -4935,6 +4935,171 @@ const ru: Catalogue = {
         "Удобные: оси сжаты, как орбиты, и отметки а. е. сгущаются к краю. Направление и знак X, Y, Z остаются верными, числа не меняются.",
     "j2.axes.pickHint":
         "Нажмите на планету, чтобы увидеть её координаты.",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "Астрономические встречи",
+    "astro.lead":
+        "Настоящие события Солнечной системы, рассчитанные и объявленные за недели. Договоритесь с группой, откройте 3D-сцену вовремя и получите значок «Я там был».",
+    "astro.rules":
+        "Без платы, билетов, рулеток, розыгрышей и ставок. Награды — только значки и украшения; их получает каждый, кто пришёл вовремя.",
+    "astro.big":
+        "Большое событие",
+    "astro.challengeChip":
+        "Испытание",
+    "astro.vnTime":
+        "{time} по времени Вьетнама",
+    "astro.days":
+        "{n} д",
+    "astro.live":
+        "Прямо сейчас!",
+    "astro.past":
+        "Прошло",
+    "astro.later":
+        "Позже: {n} встреч уже рассчитано",
+    "astro.back":
+        "События",
+    "astro.calendar":
+        "Календарь",
+    "astro.noneSoon":
+        "В ближайшие недели встреч не объявлено.",
+    "astro.place":
+        "Корабль группы сейчас там, где на самом деле {body}:",
+    "astro.placeAria":
+        "{body}: X {x}, Y {y}, Z {z} а.е., Солнце в начале координат",
+    "astro.placeNote":
+        "Эклиптические координаты J2000, Солнце в (0, 0, 0), в а.е., по орбитальным элементам NASA JPL.",
+    "astro.placeShort":
+        "{body} ({x}; {y}; {z}) а.е.",
+    "astro.boostToday":
+        "Сегодня планета группы в игре ({event}): опыт группы ×{factor} весь день!",
+    "astro.boostRule":
+        "Группы на этапе {bodies} получают двойной опыт группы {day} (по времени Вьетнама).",
+    "astro.decor":
+        "Астрономические украшения группы",
+    "astro.decor.telescope":
+        "Телескоп на Земле · угадано {n} раз",
+    "astro.decor.meteor":
+        "Падающая звезда в небе · был(а) {n} раз",
+    "astro.frame":
+        "Небесная доска почёта",
+    "astro.sceneLabel":
+        "Солнечная система сверху в {time} по времени Вьетнама",
+    "astro.source.jpl":
+        "Время рассчитано по элементам NASA JPL, расхождение с опубликованным около ±{min} мин.",
+    "astro.source.nasa":
+        "Время максимума — по каталогу затмений NASA.",
+    "astro.source.parade":
+        "Когда планеты теснее всего, если смотреть с Солнца: {deg}° (элементы NASA JPL).",
+    "astro.where":
+        "Видно: {where}.",
+    "astro.where.vn":
+        "Видно: {where} (включая Вьетнам).",
+    "astro.there.title":
+        "Значок «Я там был»",
+    "astro.there.how":
+        "Откройте 3D-сцену в пределах 10 минут до или после. Время проверяет сервер; получат все, кто пришёл вовремя.",
+    "astro.there.now":
+        "Время пришло! Нажмите «3D», чтобы быть там.",
+    "astro.there.no3d":
+        "Это устройство не тянет 3D; откройте на другом в течение 10 минут.",
+    "astro.there.done":
+        "Вы были там в {time} по времени Вьетнама.",
+    "astro.there.missed":
+        "Сервер не записал: возможно, вне 10 минут. Откройте страницу снова.",
+    "astro.share":
+        "Поделиться моментом",
+    "astro.shareText":
+        "Я там был: {title} · {time} по времени Вьетнама",
+    "astro.challenge.title":
+        "Испытание: найдите парад планет сами",
+    "astro.challenge.lead":
+        "Двигайте время и найдите, когда {planets} в самом узком секторе, если смотреть с Солнца (в линию = в пределах {deg}°). Засчитывается ±{hours} ч; бесплатно, побеждают все угадавшие группы.",
+    "astro.challenge.deadline":
+        "Срок: {time} по времени Вьетнама. Ответ — после срока.",
+    "astro.challenge.mapLabel":
+        "Планеты в {time} по времени Вьетнама",
+    "astro.challenge.spread":
+        "Угол: {deg}°",
+    "astro.challenge.inLine":
+        "в линию!",
+    "astro.challenge.day":
+        "День",
+    "astro.challenge.hour":
+        "Час: {h}:00",
+    "astro.challenge.dayBack":
+        "− 1 день",
+    "astro.challenge.dayForward":
+        "+ 1 день",
+    "astro.challenge.secret":
+        "Ответ скрыт до срока; 2D/3D-сцена использует тот же расчёт, что и сервер.",
+    "astro.challenge.answer":
+        "Ответ: {time} по времени Вьетнама, наименьший угол {deg}°.",
+    "astro.guess.group":
+        "Отправить от группы",
+    "astro.guess.send":
+        "Отправить прогноз: {time}",
+    "astro.guess.sent":
+        "Отправлено. Группа может изменить до срока.",
+    "astro.guess.closed":
+        "Срок истёк.",
+    "astro.guess.signIn":
+        "Войдите, чтобы отправить от группы.",
+    "astro.guess.error":
+        "Не удалось отправить, попробуйте ещё раз.",
+    "astro.guess.needGroup":
+        "Это испытание для групп друзей или семьи.",
+    "astro.guess.toGroups":
+        "К группам",
+    "astro.guess.mine":
+        "{group}: прогноз {time}",
+    "astro.guess.right":
+        "верно!",
+    "astro.guess.notRight":
+        "не в этот раз",
+    "astro.gold.title":
+        "Небесная доска почёта",
+    "astro.gold.present":
+        "Вовремя были: {n} чел.",
+    "astro.gold.after":
+        "Угадавшие группы появятся здесь после срока.",
+    "astro.gold.none":
+        "Пока ни одной группы.",
+    "astro.gold.friends":
+        "Группа друзей",
+    "astro.gold.family":
+        "Семья",
+    "astro.rewards":
+        "Награды: значки, украшения для Земли группы, рамка на карте 9K, имя на доске почёта. Никаких денег, билетов, розыгрышей.",
+    "astro.kind.perihelion":
+        "Земля ближе всего к Солнцу (перигелий)",
+    "astro.kind.aphelion":
+        "Земля дальше всего от Солнца (афелий)",
+    "astro.kind.march-equinox":
+        "Мартовское равноденствие",
+    "astro.kind.june-solstice":
+        "Июньское солнцестояние",
+    "astro.kind.september-equinox":
+        "Сентябрьское равноденствие",
+    "astro.kind.december-solstice":
+        "Декабрьское солнцестояние",
+    "astro.kind.opposition":
+        "Противостояние: {planet}",
+    "astro.kind.parade":
+        "Парад планет: {planets}",
+    "astro.kind.eclipse-solar-total":
+        "Полное солнечное затмение",
+    "astro.kind.eclipse-solar-annular":
+        "Кольцеобразное солнечное затмение",
+    "astro.kind.eclipse-lunar-total":
+        "Полное лунное затмение",
+    "astro.kind.eclipse-lunar-partial":
+        "Частное лунное затмение",
+    "astro.kind.eclipse-lunar-penumbral":
+        "Полутеневое лунное затмение",
+    "badge.astroThere.name":
+        "Я там был",
+    "badge.astroThere.desc":
+        "Открыть 3D-сцену вовремя на {target} небесных событиях",
 };
 
 export default ru;

@@ -95,7 +95,7 @@ export interface ProgressSnapshot {
     lastActiveDay: string | null;
     today: { day: string; rounds: number; playMs: number; challengeDone: boolean };
     /** Badge inputs (B4); sent by GET /api/player/me. */
-    stats?: { gamesPlayed: number; personalBests: number; qualifiedReferrals: number; christmas2026Days?: number; tet2027Days?: number };
+    stats?: { gamesPlayed: number; personalBests: number; qualifiedReferrals: number; christmas2026Days?: number; tet2027Days?: number; astroMoments?: number };
     /** D3: birth year, minor flag and today's time on every device; sent by GET /api/player/me. */
     age?: AgeInfo;
 }

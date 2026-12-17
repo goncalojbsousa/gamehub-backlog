@@ -4935,6 +4935,171 @@ const fr: Catalogue = {
         "Faciles à voir : les axes sont resserrés comme les orbites, les repères UA se rapprochent vers le bord. La direction et le signe de X, Y, Z restent exacts et les nombres ne changent pas.",
     "j2.axes.pickHint":
         "Touchez une planète pour voir ses coordonnées.",
+    // ── A1–A5 Hẹn giờ thiên văn (docs/nghiep-vu/23, mục 18)
+    "astro.title":
+        "Rendez-vous célestes",
+    "astro.lead":
+        "De vrais événements du Système solaire, calculés et annoncés des semaines à l’avance. Donnez rendez-vous à votre groupe, ouvrez la scène 3D à l’heure et gagnez le badge « J’y étais ».",
+    "astro.rules":
+        "Ni frais, ni tickets, ni roue, ni tirage, ni pari. Seulement des badges et des décorations ; tous ceux qui sont à l’heure les obtiennent.",
+    "astro.big":
+        "Grand événement",
+    "astro.challengeChip":
+        "Défi",
+    "astro.vnTime":
+        "{time} heure du Vietnam",
+    "astro.days":
+        "{n} j",
+    "astro.live":
+        "C’est maintenant !",
+    "astro.past":
+        "Passé",
+    "astro.later":
+        "Plus tard : {n} rendez-vous déjà calculés",
+    "astro.back":
+        "Événements",
+    "astro.calendar":
+        "Calendrier",
+    "astro.noneSoon":
+        "Aucun rendez-vous annoncé ces prochaines semaines.",
+    "astro.place":
+        "Le vaisseau du groupe est là où se trouve vraiment {body} en ce moment :",
+    "astro.placeAria":
+        "{body} : X {x}, Y {y}, Z {z} UA, Soleil à l’origine",
+    "astro.placeNote":
+        "Coordonnées écliptiques J2000, Soleil en (0, 0, 0), en UA, d’après les éléments orbitaux de la NASA JPL.",
+    "astro.placeShort":
+        "{body} ({x} ; {y} ; {z}) UA",
+    "astro.boostToday":
+        "Votre planète entre en jeu aujourd’hui ({event}) : XP de groupe ×{factor} toute la journée !",
+    "astro.boostRule":
+        "Les groupes à l’étape {bodies} ont l’XP de groupe doublée le {day} (heure du Vietnam).",
+    "astro.decor":
+        "Décorations célestes du groupe",
+    "astro.decor.telescope":
+        "Télescope sur la Terre · {n} bonnes réponses",
+    "astro.decor.meteor":
+        "Étoile filante dans le ciel · présent {n} fois",
+    "astro.frame":
+        "Tableau d’honneur céleste",
+    "astro.sceneLabel":
+        "Le Système solaire vu d’en haut à {time}, heure du Vietnam",
+    "astro.source.jpl":
+        "Heure calculée d’après les éléments orbitaux de la NASA JPL, à environ ±{min} min de l’heure publiée.",
+    "astro.source.nasa":
+        "Heure du maximum d’après le catalogue des éclipses de la NASA.",
+    "astro.source.parade":
+        "Quand les planètes sont les plus serrées vues du Soleil : {deg}° (éléments NASA JPL).",
+    "astro.where":
+        "Visible depuis : {where}.",
+    "astro.where.vn":
+        "Visible depuis : {where} (Vietnam compris).",
+    "astro.there.title":
+        "Badge « J’y étais »",
+    "astro.there.how":
+        "Ouvrez la scène 3D dans les 10 minutes avant ou après l’heure. Le serveur vérifie l’heure ; tous les ponctuels l’obtiennent.",
+    "astro.there.now":
+        "C’est l’heure ! Touchez « Voir en 3D » pour y être.",
+    "astro.there.no3d":
+        "Cet appareil ne gère pas la 3D ; ouvrez-la sur un autre dans les 10 minutes.",
+    "astro.there.done":
+        "Vous y étiez à {time}, heure du Vietnam.",
+    "astro.there.missed":
+        "Le serveur ne l’a pas enregistré : peut-être hors des 10 minutes. Rouvrez la page.",
+    "astro.share":
+        "Partager le moment",
+    "astro.shareText":
+        "J’y étais : {title} · {time} heure du Vietnam",
+    "astro.challenge.title":
+        "Défi : trouvez vous-même l’alignement",
+    "astro.challenge.lead":
+        "Déplacez le temps pour trouver quand {planets} tiennent dans l’angle le plus étroit vu du Soleil (aligné = en {deg}°). Juste à ±{hours} h près ; gratuit, tout groupe juste gagne.",
+    "astro.challenge.deadline":
+        "Date limite : {time}, heure du Vietnam. La réponse est publiée après.",
+    "astro.challenge.mapLabel":
+        "Les planètes à {time}, heure du Vietnam",
+    "astro.challenge.spread":
+        "Angle : {deg}°",
+    "astro.challenge.inLine":
+        "alignées !",
+    "astro.challenge.day":
+        "Jour",
+    "astro.challenge.hour":
+        "Heure : {h} h",
+    "astro.challenge.dayBack":
+        "− 1 jour",
+    "astro.challenge.dayForward":
+        "+ 1 jour",
+    "astro.challenge.secret":
+        "La réponse reste cachée jusqu’à la date limite ; la scène 2D/3D utilise le calcul du serveur.",
+    "astro.challenge.answer":
+        "Réponse : {time}, heure du Vietnam ; angle minimal {deg}°.",
+    "astro.guess.group":
+        "Envoyer pour le groupe",
+    "astro.guess.send":
+        "Envoyer la prédiction : {time}",
+    "astro.guess.sent":
+        "Envoyé. Le groupe peut le changer jusqu’à la date limite.",
+    "astro.guess.closed":
+        "La date limite est passée.",
+    "astro.guess.signIn":
+        "Connectez-vous pour envoyer pour votre groupe.",
+    "astro.guess.error":
+        "Envoi impossible, réessayez.",
+    "astro.guess.needGroup":
+        "Ce défi est pour les groupes d’amis ou de famille.",
+    "astro.guess.toGroups":
+        "Voir les groupes",
+    "astro.guess.mine":
+        "{group} a prédit {time}",
+    "astro.guess.right":
+        "juste !",
+    "astro.guess.notRight":
+        "pas cette fois",
+    "astro.gold.title":
+        "Tableau d’honneur céleste",
+    "astro.gold.present":
+        "{n} personnes étaient là à l’heure.",
+    "astro.gold.after":
+        "Les groupes qui trouvent apparaissent ici après la date limite.",
+    "astro.gold.none":
+        "Aucun groupe au tableau pour l’instant.",
+    "astro.gold.friends":
+        "Un groupe d’amis",
+    "astro.gold.family":
+        "Une famille",
+    "astro.rewards":
+        "Récompenses : badges, décorations pour la Terre du groupe, cadre sur la carte 9K, nom au tableau d’honneur. Ni argent, ni tickets, ni tirage.",
+    "astro.kind.perihelion":
+        "La Terre au plus près du Soleil (périhélie)",
+    "astro.kind.aphelion":
+        "La Terre au plus loin du Soleil (aphélie)",
+    "astro.kind.march-equinox":
+        "Équinoxe de mars",
+    "astro.kind.june-solstice":
+        "Solstice de juin",
+    "astro.kind.september-equinox":
+        "Équinoxe de septembre",
+    "astro.kind.december-solstice":
+        "Solstice de décembre",
+    "astro.kind.opposition":
+        "Opposition de {planet}",
+    "astro.kind.parade":
+        "Parade des planètes : {planets}",
+    "astro.kind.eclipse-solar-total":
+        "Éclipse totale de Soleil",
+    "astro.kind.eclipse-solar-annular":
+        "Éclipse annulaire de Soleil",
+    "astro.kind.eclipse-lunar-total":
+        "Éclipse totale de Lune",
+    "astro.kind.eclipse-lunar-partial":
+        "Éclipse partielle de Lune",
+    "astro.kind.eclipse-lunar-penumbral":
+        "Éclipse pénombrale de Lune",
+    "badge.astroThere.name":
+        "J’y étais",
+    "badge.astroThere.desc":
+        "Ouvrir la scène 3D à l’heure pour {target} événements célestes",
 };
 
 export default fr;

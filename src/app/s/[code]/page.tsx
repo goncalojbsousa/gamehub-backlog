@@ -6,6 +6,8 @@ import { ShareLanding } from './share-landing';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapCopy } from '@/src/lib/recap/copy';
 import { journeyCard } from '@/src/lib/share/journey';
+import { momentOf } from '@/src/lib/astro/server';
+import { momentCopy } from '@/src/lib/astro/copy';
 
 interface PageProps {
     params: Promise<{ code: string }>;
@@ -26,7 +28,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const shared = link?.kind === 'RECAP' ? await recapForShare(code).catch(() => null) : null;
     // H1 · J3: a stage card ("Nhóm … đã khám phá xong Mặt Trăng · chặng 2/10").
     const journey = link?.kind === 'JOURNEY' ? await journeyCard(link.score, link.nickname).catch(() => null) : null;
-    const copy = shared ? recapCopy(shared.recap, shared.nickname) : journey ? journey : await shareCopy(link);
+    // A2: a moment card ("… đã ở đó: Sao Hỏa xung đối · 19/02/2027 22:42 giờ Việt Nam").
+    const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
+    const copy = shared ? recapCopy(shared.recap, shared.nickname) : journey ? journey : moment ? momentCopy(moment.event, link?.nickname ?? null) : await shareCopy(link);
     return {
         metadataBase: await requestBase(),
         title: copy.title,
@@ -41,5 +45,7 @@ export default async function SharePage({ params }: PageProps) {
     const { code } = await params;
     const link = await load(code);
     const copy = await shareCopy(link);
-    return <ShareLanding code={code} known={Boolean(link)} target={shareTarget(link)} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY'} />;
+    const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
+    const target = moment ? `/events/sky/${moment.event.id}` : shareTarget(link);
+    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO'} />;
 }
