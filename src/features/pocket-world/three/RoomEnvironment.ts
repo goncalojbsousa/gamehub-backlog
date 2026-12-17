@@ -1,9 +1,4 @@
 import * as THREE from 'three';
-import {
-  createChalkyWindowsillTextures,
-  createLinenTextures,
-  createWalnutTextures,
-} from '../utils/textures';
 
 export interface RoomEnvironmentHandles {
   group: THREE.Group;
@@ -28,9 +23,6 @@ export function createRoomEnvironment(
 ): RoomEnvironmentHandles {
   const group = new THREE.Group();
 
-  const walnutTex = createWalnutTextures();
-  const linenTex = createLinenTextures();
-  const chalkTex = createChalkyWindowsillTextures();
 
   // ---------------------------------------------------------------------------
   // 1. LAVENDER EVENING SKY BACKDROP (smoothly transitions Day -> Twilight -> Night)
@@ -128,309 +120,14 @@ export function createRoomEnvironment(
   group.add(skyMesh);
 
   // ---------------------------------------------------------------------------
-  // 2. CHALKY WHITE WINDOWSILL & WINDOW CASING
+  // 2. Game9K: no windowsill and no window casing. The owner asked to take away the table under
+  //    the orb (the deep sill board, its bullnose and apron); without it the lower back rail floated
+  //    as a white bar across the orb and the two jambs as white pillars beside it, so they went
+  //    too. The window still shows as the reflection on the glass and in the sky backdrop.
   // ---------------------------------------------------------------------------
-  const sillGroup = new THREE.Group();
-  const chalkMat = new THREE.MeshStandardMaterial({
-    map: chalkTex.map,
-    bumpMap: chalkTex.bumpMap,
-    bumpScale: 0.014,
-    color: new THREE.Color('#f5f1ea'),
-    roughness: 0.89,
-    metalness: 0.01,
-  });
 
-  // Main deep windowsill board
-  const mainSillGeo = new THREE.BoxGeometry(11.5, 0.26, 4.4);
-  const mainSill = new THREE.Mesh(mainSillGeo, chalkMat);
-  mainSill.position.set(0, -2.21, 0.15);
-  mainSill.receiveShadow = true;
-  sillGroup.add(mainSill);
-
-  // Classic rounded front bullnose molding along windowsill front edge
-  const bullnoseGeo = new THREE.CylinderGeometry(0.13, 0.13, 11.5, 24);
-  bullnoseGeo.rotateZ(Math.PI / 2);
-  const bullnose = new THREE.Mesh(bullnoseGeo, chalkMat);
-  bullnose.position.set(0, -2.21, 2.35);
-  bullnose.receiveShadow = true;
-  sillGroup.add(bullnose);
-
-  // Lower apron trim under windowsill
-  const apronGeo = new THREE.BoxGeometry(11.2, 0.55, 0.22);
-  const apron = new THREE.Mesh(apronGeo, chalkMat);
-  apron.position.set(0, -2.6, 2.15);
-  apron.receiveShadow = true;
-  sillGroup.add(apron);
-
-  // Subtle back window frame lower rail & vertical muntin bar to ground the windowsill
-  const backRailGeo = new THREE.BoxGeometry(11.5, 0.22, 0.28);
-  const backRail = new THREE.Mesh(backRailGeo, chalkMat);
-  backRail.position.set(0, -1.98, -1.92);
-  backRail.receiveShadow = true;
-  sillGroup.add(backRail);
-
-  const leftJambGeo = new THREE.BoxGeometry(0.45, 9.0, 0.36);
-  const leftJamb = new THREE.Mesh(leftJambGeo, chalkMat);
-  leftJamb.position.set(-4.6, 2.4, -1.92);
-  sillGroup.add(leftJamb);
-
-  const rightJamb = new THREE.Mesh(leftJambGeo, chalkMat);
-  rightJamb.position.set(4.6, 2.4, -1.92);
-  sillGroup.add(rightJamb);
-
-  group.add(sillGroup);
-
-  // ---------------------------------------------------------------------------
-  // 3. FOLDED LINEN CLOTH (Woven texture + natural stacked folds)
-  // ---------------------------------------------------------------------------
-  const linenGroup = new THREE.Group();
-  const linenMat = new THREE.MeshStandardMaterial({
-    map: linenTex.map,
-    bumpMap: linenTex.bumpMap,
-    bumpScale: 0.026,
-    color: new THREE.Color('#eae1d3'),
-    roughness: 0.93,
-    metalness: 0.0,
-  });
-
-  // Helper to create soft-edged cloth fold layer
-  const createClothFold = (
-    w: number,
-    h: number,
-    d: number,
-    y: number,
-    rotY: number,
-    offsetX: number,
-    offsetZ: number,
-  ) => {
-    const geo = new THREE.BoxGeometry(w, h, d, 20, 2, 20);
-    const pos = geo.attributes.position;
-    const v = new THREE.Vector3();
-    for (let i = 0; i < pos.count; i++) {
-      v.fromBufferAttribute(pos, i);
-      // Soften corners & add organic linen ripple
-      const edgeX = Math.abs(v.x) / (w * 0.5);
-      const edgeZ = Math.abs(v.z) / (d * 0.5);
-      const edgeFactor = Math.max(edgeX, edgeZ);
-      if (edgeFactor > 0.85 && v.y > 0) {
-        v.y *= 1.0 - (edgeFactor - 0.85) * 4.2;
-      }
-      const wave =
-        Math.sin(v.x * 3.2 + v.z * 2.1) * 0.008 +
-        Math.cos(v.z * 4.5) * 0.005;
-      v.y += wave;
-      pos.setXYZ(i, v.x, v.y, v.z);
-    }
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, linenMat);
-    mesh.position.set(offsetX, y, offsetZ);
-    mesh.rotation.y = rotY;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    return mesh;
-  };
-
-  // Bottom fold
-  linenGroup.add(createClothFold(3.35, 0.036, 2.25, -2.062, 0.09, 0.55, 0.18));
-  // Middle fold
-  linenGroup.add(createClothFold(3.12, 0.034, 2.02, -2.032, -0.05, 0.48, 0.14));
-  // Top fold
-  linenGroup.add(createClothFold(2.86, 0.032, 1.84, -2.004, 0.04, 0.42, 0.11));
-
-  // Decorative woven stripe band along the top fold edge
-  const stripeMat = new THREE.MeshStandardMaterial({
-    map: linenTex.map,
-    bumpMap: linenTex.bumpMap,
-    bumpScale: 0.028,
-    color: new THREE.Color('#c4b49d'),
-    roughness: 0.94,
-  });
-  const stripeGeo = new THREE.BoxGeometry(2.84, 0.034, 0.12);
-  const stripeMesh = new THREE.Mesh(stripeGeo, stripeMat);
-  stripeMesh.position.set(0.42, -2.002, 0.82);
-  stripeMesh.rotation.y = 0.04;
-  stripeMesh.receiveShadow = true;
-  linenGroup.add(stripeMesh);
-
-  group.add(linenGroup);
-
-  // ---------------------------------------------------------------------------
-  // 4. SMALL POTTED SUCCULENT (Fleshy leaves in ceramic/terracotta pot)
-  // ---------------------------------------------------------------------------
-  const succulentGroup = new THREE.Group();
-  succulentGroup.position.set(1.92, -1.99, 0.42);
-
-  // Turned small stoneware/terracotta pot
-  const potPoints = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.23, 0.0),
-    new THREE.Vector2(0.28, 0.18),
-    new THREE.Vector2(0.32, 0.38),
-    new THREE.Vector2(0.34, 0.42),
-    new THREE.Vector2(0.34, 0.47),
-    new THREE.Vector2(0.29, 0.47),
-    new THREE.Vector2(0.27, 0.39),
-    new THREE.Vector2(0.0, 0.39),
-  ];
-  const potGeo = new THREE.LatheGeometry(potPoints, 32);
-  const potMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#d48c6a'), // Warm terracotta clay
-    roughness: 0.68,
-    metalness: 0.04,
-  });
-  const potMesh = new THREE.Mesh(potGeo, potMat);
-  potMesh.castShadow = true;
-  potMesh.receiveShadow = true;
-  succulentGroup.add(potMesh);
-
-  // Soil bed
-  const soilGeo = new THREE.CylinderGeometry(0.28, 0.26, 0.06, 24);
-  const soilMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#3b2d23'),
-    roughness: 0.95,
-  });
-  const soilMesh = new THREE.Mesh(soilGeo, soilMat);
-  soilMesh.position.y = 0.4;
-  succulentGroup.add(soilMesh);
-
-  // Fleshy Echeveria Succulent Leaves (3 concentric spiral whorls)
-  const createFleshyLeaf = (length: number, width: number, thickness: number) => {
-    const geo = new THREE.SphereGeometry(1, 16, 12);
-    const pos = geo.attributes.position;
-    const colors: number[] = [];
-    const baseCol = new THREE.Color('#6fa37c'); // Fleshy sage jade
-    const midCol = new THREE.Color('#86b890'); // Plump pale green center
-    const tipCol = new THREE.Color('#b86b77'); // Warm rosy-blush leaf tip
-    const v = new THREE.Vector3();
-
-    for (let i = 0; i < pos.count; i++) {
-      v.fromBufferAttribute(pos, i);
-      // Map z from [-1..1] to [0..1] along leaf length
-      const t = (v.z + 1) * 0.5;
-      // Plump spoon-like profile: narrow at base, wide near 70% length, pointed at tip
-      const widthProfile = Math.sin(Math.pow(t, 0.75) * Math.PI) * (0.45 + 0.65 * t);
-      const thickProfile = Math.sin(t * Math.PI) * (1.1 - 0.35 * t);
-
-      v.x *= width * widthProfile;
-      v.y *= thickness * thickProfile;
-      // Cupped upper surface and rounded keel underneath
-      if (v.y > 0) {
-        v.y *= 0.65;
-      }
-      v.y += Math.pow(t, 1.8) * 0.055; // Gentle upward curl at tip
-      v.z = t * length;
-
-      pos.setXYZ(i, v.x, v.y, v.z);
-
-      const c = baseCol.clone().lerp(midCol, Math.min(1, t * 1.3));
-      if (t > 0.72) {
-        c.lerp(tipCol, (t - 0.72) / 0.28);
-      }
-      colors.push(c.r, c.g, c.b);
-    }
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    geo.computeVertexNormals();
-    return geo;
-  };
-
-  const leafMat = new THREE.MeshPhysicalMaterial({
-    vertexColors: true,
-    roughness: 0.38,
-    metalness: 0.0,
-    clearcoat: 0.18,
-    clearcoatRoughness: 0.45,
-    sheen: 0.35,
-    sheenColor: new THREE.Color('#cde6d3'),
-  });
-
-  const whorls = [
-    { count: 9, radius: 0.05, len: 0.29, wid: 0.12, thk: 0.052, pitch: 0.22, y: 0.43 },
-    { count: 7, radius: 0.03, len: 0.22, wid: 0.1, thk: 0.048, pitch: 0.52, y: 0.46 },
-    { count: 5, radius: 0.015, len: 0.14, wid: 0.075, thk: 0.042, pitch: 0.88, y: 0.49 },
-  ];
-
-  whorls.forEach((w, wIdx) => {
-    const leafGeo = createFleshyLeaf(w.len, w.wid, w.thk);
-    for (let i = 0; i < w.count; i++) {
-      const angle = (i / w.count) * Math.PI * 2 + wIdx * 0.55;
-      const leaf = new THREE.Mesh(leafGeo, leafMat);
-      leaf.position.set(
-        Math.sin(angle) * w.radius,
-        w.y,
-        Math.cos(angle) * w.radius,
-      );
-      leaf.rotation.order = 'YXZ';
-      leaf.rotation.y = angle;
-      leaf.rotation.x = -w.pitch;
-      leaf.castShadow = true;
-      leaf.receiveShadow = true;
-      succulentGroup.add(leaf);
-    }
-  });
-
-  group.add(succulentGroup);
-
-  // ---------------------------------------------------------------------------
-  // 5. TURNED WALNUT STAND WITH BRASS COLLAR
-  // ---------------------------------------------------------------------------
-  const standGroup = new THREE.Group();
-
-  // Turned walnut wood base (from y = -1.99 up to y = -1.42)
-  const walnutPoints = [
-    new THREE.Vector2(0.0, -1.99),
-    new THREE.Vector2(0.88, -1.99), // Wide stable base foot
-    new THREE.Vector2(0.91, -1.95), // Foot bead
-    new THREE.Vector2(0.86, -1.90),
-    new THREE.Vector2(0.72, -1.84), // Lower cove curve
-    new THREE.Vector2(0.56, -1.74), // Turned waist
-    new THREE.Vector2(0.64, -1.65), // Center torus ring
-    new THREE.Vector2(0.58, -1.57), // Upper neck cove
-    new THREE.Vector2(0.71, -1.49), // Upper flare supporting brass collar
-    new THREE.Vector2(0.68, -1.44),
-    new THREE.Vector2(0.52, -1.44), // Inner cradle recess
-    new THREE.Vector2(0.0, -1.52),
-  ];
-  const walnutGeo = new THREE.LatheGeometry(walnutPoints, 64);
-  const walnutMat = new THREE.MeshStandardMaterial({
-    map: walnutTex.map,
-    bumpMap: walnutTex.bumpMap,
-    bumpScale: 0.018,
-    roughness: 0.36,
-    metalness: 0.06,
-    envMap,
-    envMapIntensity: 0.55,
-  });
-  const walnutMesh = new THREE.Mesh(walnutGeo, walnutMat);
-  walnutMesh.castShadow = true;
-  walnutMesh.receiveShadow = true;
-  standGroup.add(walnutMesh);
-
-  // Turned Brass Collar cradling the glass orb (around y = -1.45 to -1.28)
-  // At y = -1.33, the orb of radius 1.50 has horizontal radius sqrt(1.5^2 - 1.33^2) = 0.69
-  const brassPoints = [
-    new THREE.Vector2(0.54, -1.46),
-    new THREE.Vector2(0.71, -1.46),
-    new THREE.Vector2(0.75, -1.41), // Lower brass bead
-    new THREE.Vector2(0.73, -1.35), // Tapered brass collar wall
-    new THREE.Vector2(0.76, -1.30), // Rolled upper brass rim
-    new THREE.Vector2(0.71, -1.28), // Top lip hugging glass orb
-    new THREE.Vector2(0.67, -1.33), // Inner wall against glass
-    new THREE.Vector2(0.54, -1.44),
-  ];
-  const brassGeo = new THREE.LatheGeometry(brassPoints, 64);
-  const brassMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#deb868'),
-    metalness: 0.88,
-    roughness: 0.22,
-    envMap,
-    envMapIntensity: 1.2,
-  });
-  const brassMesh = new THREE.Mesh(brassGeo, brassMat);
-  brassMesh.castShadow = true;
-  brassMesh.receiveShadow = true;
-  standGroup.add(brassMesh);
-
-  group.add(standGroup);
+  // Game9K: no folded linen cloth (3), no potted succulent (4) and no walnut stand with its brass
+  // collar (5): the owner asked for the planet orb alone, floating in front of the window.
 
   // ---------------------------------------------------------------------------
   // 6. 30CM CLEAR GLASS ORB (Radius = 1.50 = 30cm across)
@@ -572,9 +269,7 @@ export function createRoomEnvironment(
           spec * 0.35 +
           0.012;
 
-        // Keep bottom contact inside brass collar slightly darker/grounded
-        float collarMask = smoothstep(-1.42, -1.22, vWorldPos.y);
-        alpha *= mix(0.65, 1.0, collarMask);
+        // Game9K: no brass collar any more, so the bottom of the orb is not darkened.
 
         gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.78));
       }

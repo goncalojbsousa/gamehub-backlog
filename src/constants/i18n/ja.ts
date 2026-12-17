@@ -4867,6 +4867,48 @@ const ja: Catalogue = {
         "1ゲームにつき1日1回",
     "gamif.rules.perGameOnce":
         "1ゲームにつき1回",
+    "pmenu.title":
+        "惑星メニュー",
+    "pmenu.stages":
+        "惑星のステージ",
+    "pmenu.space":
+        "X·Y·Z 座標",
+    "pmenu.coop":
+        "みんなで除雪車",
+    "pmenu.soon":
+        "近日公開",
+    "pmenu.soonNote":
+        "グループの XP が足りるとグループ用の部屋が開きます。",
+    "pmenu.toolsHint":
+        "道具を押すと惑星工房が開き、グループの地球に置けます。",
+    "pmenu.need3d":
+        "「3Dで見る」でカメラ、回転、ズーム、惑星めぐりが使えます。",
+    "pmenu.inWorkshop":
+        "グループのページは見るだけです。置く・名前を変える・時刻を決めるのは惑星工房で。",
+    "pmenu.stagesLead":
+        "グループはまず地球を持ち、決まった順番の 10 ステージで惑星を集めます。自由に選んだり、買ったり、運で決まったりはしません。",
+    "pmenu.stageLocked":
+        "「{prev}」のステージの後に開きます",
+    "pmenu.spaceLead":
+        "太陽が原点 (0, 0, 0)。軸は黄道 J2000、単位は AU。どの惑星も今日の本当の位置にあり、手で置くことはありません。",
+    "pmenu.origin":
+        "原点",
+    "pmenu.openSystem":
+        "X·Y·Z 軸つきで太陽系を開く",
+    "j2.axes.toggle":
+        "XYZ 軸",
+    "j2.axes.body":
+        "天体：",
+    "j2.axes.origin":
+        "太陽は原点 (0, 0, 0) にあります。",
+    "j2.axes.picked":
+        "{name}：X {x} · Y {y} · Z {z} AU · 太陽から {d} AU",
+    "j2.axes.trueNote":
+        "本当：1, 5, 10, 20, 30 AU の目盛りは等間隔。軸のどこでも 1 AU は同じ長さ。",
+    "j2.axes.easyNote":
+        "見やすい：軸は軌道と同じように縮められ、AU の目盛りは外側ほど詰まります。X, Y, Z の向きと符号は正しく、数値は変わりません。",
+    "j2.axes.pickHint":
+        "惑星を押すと座標が出ます。",
 };
 
 export default ja;

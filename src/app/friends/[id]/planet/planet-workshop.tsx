@@ -34,6 +34,7 @@ import { ToolsPanel } from '@/src/features/pocket-world/ui/tools-panel';
 import { ViewPanel } from '@/src/features/pocket-world/ui/view-panel';
 import { WorldPanel } from '@/src/features/pocket-world/ui/world-panel';
 import { UnlockList } from '@/src/features/pocket-world/ui/unlock-list';
+import { initialWorldState } from '@/src/features/pocket-world/ui/initial-state';
 
 type Tab = 'tools' | 'view' | 'world' | 'road';
 const TABS: { id: Tab; icon: string; label: string; only3d?: boolean }[] = [
@@ -49,30 +50,7 @@ type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 const EARTH: WorldThemeId = 'earth';
 const seenKey = (id: string) => `g9k-earth-open-${id}`;
 
-const initialState = (): WorldState => ({
-    planetName: '',
-    population: 0,
-    happiness: 0,
-    dayCount: 1,
-    activeTool: 'tree',
-    activeView: 'orb',
-    activeTheme: EARTH,
-    interactionMode: 'spin',
-    autoRotate: false,
-    zoomPercent: 100,
-    rotationDeg: { yaw: 0, pitch: 0, roll: 0 },
-    timeMode: 'auto',
-    timeOfDay: 0.24,
-    tourActive: false,
-    tourElapsed: 0,
-    tourPhase: '',
-    spacePlanets: [],
-    focusedPlanetId: null,
-    showCoordinateAxes: false,
-    coordinatePlacementMode: false,
-    placementHeightY: 0,
-    objectCounts: { houses: 0, trees: 0, windmills: 0, lighthouses: 0, villagers: 0, sheep: 0, clouds: 0, flowers: 0, boats: 0 },
-});
+const initialState = initialWorldState;
 
 export function PlanetWorkshop({ id }: { id: string }) {
     const { t: tr, locale } = useLanguage();

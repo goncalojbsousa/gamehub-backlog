@@ -4867,6 +4867,48 @@ const pt: Catalogue = {
         "uma vez por dia por jogo",
     "gamif.rules.perGameOnce":
         "uma vez por jogo",
+    "pmenu.title":
+        "Menus do planeta",
+    "pmenu.stages":
+        "Etapas dos planetas",
+    "pmenu.space":
+        "Coordenadas X·Y·Z",
+    "pmenu.coop":
+        "Limpa-neve multijogador",
+    "pmenu.soon":
+        "Em breve",
+    "pmenu.soonNote":
+        "A sala do grupo abre quando o grupo tiver XP suficiente.",
+    "pmenu.toolsHint":
+        "Toque numa ferramenta para abrir a oficina e colocá-la na Terra do grupo.",
+    "pmenu.need3d":
+        "Toque em “Ver em 3D” para usar as câmeras, girar, ampliar e o passeio pelo planeta.",
+    "pmenu.inWorkshop":
+        "A página do grupo é para olhar. Colocar, renomear e ajustar a hora para todo o grupo é na oficina.",
+    "pmenu.stagesLead":
+        "O grupo é dono da Terra primeiro e depois coleta os planetas numa ordem fixa de 10 etapas. Nada é escolhido à vontade, comprado ou deixado ao acaso.",
+    "pmenu.stageLocked":
+        "Abre depois da etapa {prev}",
+    "pmenu.spaceLead":
+        "O Sol está na origem (0, 0, 0). Eixos da eclíptica J2000, em UA. Cada planeta está onde realmente está hoje, nunca colocado à mão.",
+    "pmenu.origin":
+        "Origem",
+    "pmenu.openSystem":
+        "Abrir o Sistema Solar com eixos X·Y·Z",
+    "j2.axes.toggle":
+        "Eixos XYZ",
+    "j2.axes.body":
+        "Astro:",
+    "j2.axes.origin":
+        "O Sol está na origem (0, 0, 0).",
+    "j2.axes.picked":
+        "{name}: X {x} · Y {y} · Z {z} UA · a {d} UA do Sol",
+    "j2.axes.trueNote":
+        "Real: as marcas de 1, 5, 10, 20, 30 UA ficam igualmente espaçadas; 1 UA tem o mesmo comprimento em todo o eixo.",
+    "j2.axes.easyNote":
+        "Fácil de ver: os eixos são comprimidos como as órbitas e as marcas UA se juntam para a borda. A direção e o sinal de X, Y, Z continuam certos e os números não mudam.",
+    "j2.axes.pickHint":
+        "Toque num planeta para ver as coordenadas.",
 };
 
 export default pt;

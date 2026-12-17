@@ -5,12 +5,15 @@
  * X (towards the March equinox) points right, Y up, Z out of the screen, so every planet goes
  * round anticlockwise as it really does. Positions come from the JPL ephemeris; the distance
  * mode only changes how far from the Sun a direction is drawn, never the direction.
+ *
+ * "Trục XYZ" (on by default): both axes through the Sun at (0, 0, 0), the AU marks where the
+ * distance mode puts them, and, for the chosen body, the lines that read its X and Y.
  */
 
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { PLANETS, type DistanceMode } from '@/src/lib/journey/ephemeris';
 import { placeLabels, type Rect } from './labels';
-import { BY_DISTANCE, LOOKS, bodyPosition, drawRadius, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
+import { BY_DISTANCE, LOOKS, axisMarks, bodyPosition, drawRadius, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
 
 const EDGE = 380;
 
@@ -22,6 +25,11 @@ interface Props {
     states: Record<BodyId, BodyState>;
     names: Record<BodyId, string>;
     label: string;
+    /** Show the X·Y·Z axes through the Sun. */
+    axes: boolean;
+    /** The body whose coordinates are read out; tapping a planet chooses it. */
+    selected: BodyId | null;
+    onSelect: (id: BodyId) => void;
 }
 
 const toSvg = (p: { x: number; y: number }) => ({ x: p.x, y: -p.y });
@@ -52,7 +60,7 @@ function Orbits({ orbitsAt, mode }: { orbitsAt: Date; mode: DistanceMode }) {
 }
 const OrbitsMemo = memo(Orbits);
 
-function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
+function SolarMap2dInner({ at, orbitsAt, mode, states, names, label, axes, selected, onSelect }: Props) {
     // "True": the inner planets sit within 20 px of the Sun, so every dot is drawn smaller.
     const small = mode === 'true';
     const bodies = BY_DISTANCE.filter((id) => id !== 'sun' && id !== 'moon').map((id) => {
@@ -75,16 +83,22 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
         ro.observe(el);
         return () => ro.disconnect();
     }, []);
-    const [picked, setPicked] = useState<BodyId | null>(null);
+    const picked = selected;
     const font = 13 / k;
     const px = (v: number) => v / k;
-    // Kept clear: the mode badge (top left), the 3D button (top right), the axis names.
+    // Kept clear: the mode badge (top left), the 3D button (top right), and with the axes on their names, "0, 0, 0" and the AU numbers.
     const reserved: Rect[] = [
         { x: -420, y: -420, w: px(128), h: px(44) },
         { x: 420 - px(150), y: -420, w: px(150), h: px(64) },
-        { x: 400 - font * 2.4, y: 8, w: font * 2.4 + 20, h: font * 1.3 },
-        { x: 4, y: -420, w: font * 1.4, h: font * 1.6 + 20 },
-        { x: -420, y: 420 - font * 1.6 - 8, w: font * 2.4 + 24, h: font * 1.6 + 8 },
+        ...(axes
+            ? [
+                  { x: 400 - font * 2.6, y: -8 - font * 1.1, w: font * 2.6 + 20, h: font * 1.3 },
+                  { x: 4, y: -420, w: font * 1.4, h: font * 1.6 + 20 },
+                  { x: -420, y: 420 - font * 1.6 - 8, w: font * 2.4 + 24, h: font * 1.6 + 8 },
+                  { x: -12 - font * 4.2, y: 2, w: font * 4.2, h: font * 1.4 },
+                  { x: 20, y: 8, w: 380, h: font * 1.1 },
+              ]
+            : []),
     ];
     // Most important first: the current challenge, then what the ship has, then the rest from the outside in.
     const rank = (id: BodyId) => (states[id] === 'current' || states[id] === 'waiting' ? 0 : states[id] === 'locked' ? 2 : 1);
@@ -97,6 +111,7 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
         picked
     );
     const shown = new Set(labels.map((l) => l.id));
+    const selectedPoint = selected === 'moon' ? moon : selected && selected !== 'sun' ? bodies.find((b) => b.id === selected) ?? null : null;
 
     const opacity = (id: BodyId) => (states[id] === 'collected' || states[id] === 'home' ? 1 : 0.38);
 
@@ -118,27 +133,14 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
                     <circle key={i} cx={s.x} cy={s.y} r={s.r} />
                 ))}
             </g>
-            {/* Axes: X towards the March equinox (♈), Y a quarter turn on; Z points at the viewer. */}
-            <g stroke="rgba(226,232,240,0.55)" strokeWidth={1.2} strokeDasharray="5 5">
-                <line x1={0} y1={0} x2={400} y2={0} markerEnd="url(#j2-arrow)" />
-                <line x1={0} y1={0} x2={0} y2={-400} markerEnd="url(#j2-arrow)" />
-            </g>
-            <g fill="rgba(226,232,240,0.85)" fontWeight={600} fontSize={font}>
-                <text x={398} y={8 + font} textAnchor="end">
-                    X ♈
-                </text>
-                <text x={10} y={-418 + font * 1.6}>
-                    Y
-                </text>
-                <g transform={`translate(-404,${412 - font * 0.5})`}>
-                    <circle r={9} fill="none" stroke="rgba(226,232,240,0.85)" strokeWidth={1.4} />
-                    <circle r={2.4} />
-                    <text x={14} y={font * 0.35}>
-                        Z
-                    </text>
-                </g>
-            </g>
+            {axes ? <Axes mode={mode} font={font} /> : null}
             <OrbitsMemo orbitsAt={orbitsAt} mode={mode} />
+            {axes && selectedPoint ? (
+                <g stroke="#fde68a" strokeWidth={1.2} strokeDasharray="4 3" opacity={0.85} fill="none">
+                    <line x1={selectedPoint.x} y1={selectedPoint.y} x2={selectedPoint.x} y2={0} />
+                    <line x1={selectedPoint.x} y1={selectedPoint.y} x2={0} y2={selectedPoint.y} />
+                </g>
+            ) : null}
             <circle r={small ? 3 : 13} fill="url(#j2-sun)" />
             {bodies.map((b) => {
                 const st = states[b.id];
@@ -179,11 +181,11 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
                     aria-label={names[b.id]}
                     aria-pressed={picked === b.id}
                     className="cursor-pointer outline-none"
-                    onClick={() => setPicked((p) => (p === b.id ? null : b.id))}
+                    onClick={() => onSelect(b.id)}
                     onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            setPicked((p) => (p === b.id ? null : b.id));
+                            onSelect(b.id);
                         }
                     }}
                 >
@@ -191,6 +193,56 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
                 </circle>
             ))}
         </svg>
+    );
+}
+
+/** X right, Y up through the Sun; Z out of the screen (⊙). Negative halves faint, AU marks on +X and +Y. */
+function Axes({ mode, font }: { mode: DistanceMode; font: number }) {
+    const marks = axisMarks(mode, EDGE, font * 2.2);
+    return (
+        <g>
+            <g strokeWidth={1.3}>
+                <line x1={-400} y1={0} x2={0} y2={0} stroke="rgba(248,113,113,0.35)" />
+                <line x1={0} y1={0} x2={400} y2={0} stroke="#f87171" markerEnd="url(#j2-arrow)" />
+                <line x1={0} y1={400} x2={0} y2={0} stroke="rgba(74,222,128,0.35)" />
+                <line x1={0} y1={0} x2={0} y2={-400} stroke="#4ade80" markerEnd="url(#j2-arrow)" />
+            </g>
+            <g stroke="rgba(226,232,240,0.75)" strokeWidth={1.2}>
+                {marks.map((m) => (
+                    <g key={m.au}>
+                        <line x1={m.r} y1={-5} x2={m.r} y2={5} />
+                        <line x1={-5} y1={-m.r} x2={5} y2={-m.r} />
+                    </g>
+                ))}
+            </g>
+            <g fill="rgba(226,232,240,0.85)" fontSize={font * 0.8} textAnchor="middle" stroke="#020617" strokeWidth={font / 5} paintOrder="stroke">
+                {marks
+                    .filter((m) => m.labelled)
+                    .map((m) => (
+                        <text key={m.au} x={m.r} y={8 + font}>
+                            {m.au === 30 ? '30 AU' : m.au}
+                        </text>
+                    ))}
+            </g>
+            <g fontWeight={600} fontSize={font} stroke="#020617" strokeWidth={font / 4} paintOrder="stroke">
+                <text x={398} y={-8} textAnchor="end" fill="#f87171">
+                    X ♈
+                </text>
+                <text x={10} y={-418 + font * 1.6} fill="#4ade80">
+                    Y
+                </text>
+                <text x={-10} y={font * 1.2} textAnchor="end" fill="#fde68a" fontSize={font * 0.85}>
+                    0, 0, 0
+                </text>
+                <g transform={`translate(-404,${412 - font * 0.5})`} fill="#60a5fa">
+                    <circle r={9} fill="none" stroke="#60a5fa" strokeWidth={1.4} />
+                    <circle r={2.4} />
+                    <text x={14} y={font * 0.35}>
+                        Z
+                    </text>
+                </g>
+            </g>
+        </g>
     );
 }
 
