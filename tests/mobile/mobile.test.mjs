@@ -3,7 +3,7 @@
 // on a phone would see.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ENGINES, PAGES, PHONES, fakeKeyboard, shotOnFailure, firstGamePath, installFakeViewport, launch, open, phonePage } from './helpers.mjs';
+import { BASE, ENGINES, PAGES, PHONES, fakeKeyboard, shotOnFailure, firstGamePath, installFakeViewport, launch, open, phonePage } from './helpers.mjs';
 
 /** iOS zooms the whole page into any field under 16px when it gets focus, and does not zoom back. */
 const MIN_INPUT_PX = 16;
@@ -192,6 +192,80 @@ for (const engine of ENGINES) {
                         await context.close();
                     }
                 });
+            });
+        }
+    });
+}
+
+/**
+ * S11 · Xe ủi tuyết: HUD của game vừa khung, không chồng nhau (lỗi tester 17/12/2026: trên laptop
+ * 1440×900 chữ đè lên đồng hồ; trên điện thoại 390×844 thanh nâng cấp bị cắt ở mép phải).
+ * Chạy trong khung game thật của /play/g9k-xe-ui-tuyet, cần WebGL (SwiftShader) nên chỉ Chromium.
+ */
+function hudProbe() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const out = [];
+    const boxes = {};
+    for (const id of ['hud-zone-top-left', 'hud-zone-top-center', 'hud-zone-top-right', 'bottom-dock']) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const st = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        if (st.display === 'none' || st.visibility === 'hidden' || Number(st.opacity) === 0 || r.width === 0) continue;
+        boxes[id] = r;
+        if (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1) out.push(`${id} ra ngoài khung (${[r.left, r.top, r.right, r.bottom].map(Math.round)} / ${vw}×${vh})`);
+        if (el.scrollWidth > el.clientWidth + 1) out.push(`${id} bị cắt (${el.scrollWidth} > ${el.clientWidth})`);
+    }
+    for (const c of document.querySelectorAll('#bottom-dock .upgrade-card, #bottom-dock .combat-trigger-btn, #bottom-dock .deck-coin-vault, .planet-status-top-row > *')) {
+        const r = c.getBoundingClientRect();
+        const box = c.closest('#bottom-dock, .planet-status-bar').getBoundingClientRect();
+        if (r.width && (r.left < box.left - 1 || r.right > box.right + 1 || r.right > vw + 1)) out.push(`${c.id || c.className} bị cắt ở mép`);
+    }
+    const ids = Object.keys(boxes).filter((k) => k !== 'bottom-dock');
+    for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+            const a = boxes[ids[i]];
+            const b = boxes[ids[j]];
+            if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) out.push(`${ids[i]} chồng lên ${ids[j]}`);
+        }
+    }
+    return out;
+}
+
+if (ENGINES.includes('chromium')) {
+    describe('Xe ủi tuyết: HUD không tràn, không chồng', () => {
+        let browser;
+        before(async () => {
+            const { chromium } = await import('playwright');
+            browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+        });
+        after(async () => browser?.close());
+        const screens = [...PHONES.map((p) => ({ name: p.name, phone: p })), { name: 'Laptop 1440×900', viewport: { width: 1440, height: 900 } }];
+        for (const screen of screens) {
+            test(`${screen.name}: HUD trong lúc chơi nằm gọn trong khung`, { timeout: 120_000 }, async () => {
+                const { page, context } = screen.phone
+                    ? await phonePage(browser, screen.phone)
+                    : await (async () => {
+                          const ctx = await browser.newContext({ viewport: screen.viewport, locale: 'vi-VN' });
+                          return { context: ctx, page: await ctx.newPage() };
+                      })();
+                try {
+                    await page.goto(`${BASE}/play/g9k-xe-ui-tuyet`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+                    const frame = await (await page.waitForSelector('iframe', { timeout: 60_000 })).contentFrame();
+                    await frame.waitForSelector('#start-mission-btn', { timeout: 60_000 });
+                    await frame.click('#start-mission-btn');
+                    // Đếm ngược 3·2·1 rồi vào lượt; fitHud chạy mỗi 0,5 giây.
+                    await frame.waitForFunction(() => document.body.classList.contains('round-on'), null, { timeout: 30_000 });
+                    await page.waitForTimeout(5000);
+                    const problems = await frame.evaluate(hudProbe);
+                    assert.deepEqual(problems, [], `HUD lỗi: ${problems.join(' | ')}`);
+                } catch (error) {
+                    await shotOnFailure(page, `snow-plow-hud-${screen.name}`);
+                    throw error;
+                } finally {
+                    await context.close();
+                }
             });
         }
     });

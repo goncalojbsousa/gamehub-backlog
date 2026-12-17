@@ -2627,3 +2627,38 @@ body.hud-hidden .coop-pill { display: none; }
 .coop-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .coop-open-btn[hidden], .btn-coop[hidden] { display: none !important; }
+
+/* ─── Game9K: HUD vừa khung (lỗi tester 17/12/2026) ─────────────────────── */
+/* Khung vừa (laptop): khối giữa chạm khối trái/phải thì hai khối đó xuống dưới (fitHud trong snow-plow.js). */
+body.hud-stacked #hud-zone-top-left,
+body.hud-stacked #hud-zone-top-right {
+  top: calc(var(--hud-center-bottom, 110px) + 8px) !important;
+}
+
+/* Phi công máy ghi rõ "máy" trên bảng điểm và trên đầu xe. */
+.racer-who { font-size: 11px; color: var(--text-primary); max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.racer-who.is-bot { color: var(--text-secondary); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 0 6px; font-size: 10px; }
+.friend-world-tag.is-bot { border-color: rgba(255, 255, 255, 0.35); color: rgba(255, 255, 255, 0.8); font-size: 10px; padding: 2px 7px; }
+
+@media (max-width: 768px), (max-height: 500px) {
+  /* Dòng trạng thái trên cùng: chữ dài thì cắt bằng "…", không đẩy "Trùm" ra khỏi màn. */
+  .planet-status-top-row { min-width: 0 !important; gap: 8px !important; }
+  .round-clock, .enemies-remaining-pill { flex: 0 0 auto !important; white-space: nowrap !important; }
+  .planet-snow-label { flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+}
+
+@media (max-width: 480px) {
+  /* Điện thoại dọc: thanh nâng cấp xuống hai hàng thay vì bị cắt ở mép phải. */
+  #bottom-dock {
+    height: auto !important;
+    width: calc(100vw - 16px) !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    row-gap: 4px !important;
+    overflow: visible !important;
+    border-radius: 18px !important;
+    bottom: calc(env(safe-area-inset-bottom) + 8px) !important;
+  }
+  .joystick-zone { bottom: 104px !important; }
+  .coop-pill { bottom: calc(env(safe-area-inset-bottom) + 100px); }
+}

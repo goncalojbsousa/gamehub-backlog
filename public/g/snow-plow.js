@@ -8467,9 +8467,11 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const snowPct = getSnowClearedPct();
       const stageReady = isStageClearReady();
       if (progressTextEl) {
+        // Màn hẹp (điện thoại dọc): chữ ngắn để vẫn thấy đủ "x% / 90%" cạnh đồng hồ và "Trùm".
+        const snowWord = window.innerWidth <= 420 ? 'Tuyết' : 'Tuyết đã dọn';
         progressTextEl.textContent = snowPct < REQUIRED_SNOW_CLEAR_PCT
-          ? `Tuyết đã dọn ${snowPct}% / ${REQUIRED_SNOW_CLEAR_PCT}%`
-          : `Tuyết đã dọn ${snowPct}% / 100%`;
+          ? `${snowWord} ${snowPct}% / ${REQUIRED_SNOW_CLEAR_PCT}%`
+          : `${snowWord} ${snowPct}% / 100%`;
       }
       if (progressFillEl) progressFillEl.style.width = `${Math.min(100, Math.round((snowPct / REQUIRED_SNOW_CLEAR_PCT) * 100))}%`;
       if (bossBadgeEl) bossBadgeEl.textContent = `Trùm: ${stageBossKilled}/${stageBossTotal}`;
@@ -8552,7 +8554,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
                 <div class="racer-identity">
                   <div class="racer-name-line">
                     <span style="font-size: 16px; line-height: 1;">${safeIcon}</span>
-                    ${isHumanOnline ? '<span class="racer-online-dot" title="Bạn"></span>' : ''}
+                    ${isHumanOnline ? '<span class="racer-online-dot" title="Người chơi"></span>' : ''}
+                    <span class="racer-who ${isHumanOnline ? '' : 'is-bot'}">${r.isPlayer ? 'Bạn' : r.isRemotePlayer ? escapeHtml(r.remoteName || 'Bạn') : 'máy'}</span>
                     ${isLeader ? '<span class="leader-crown-badge">👑</span>' : ''}
                   </div>
                 </div>
@@ -8570,7 +8573,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       for (let i = 0; i < racersList.length; i++) {
         const r = racersList[i];
         if (!r.friendTagEl) continue;
-        if (!r.isRemotePlayer || matchState !== 'PLAYING') {
+        // Game9K: phi công máy cũng có nhãn "máy" trên đầu, để không ai tưởng là người thật.
+        if (r.isPlayer || matchState !== 'PLAYING') {
           r.friendTagEl.style.opacity = '0';
           continue;
         }
@@ -8579,7 +8583,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         if (_screenProj.visible) {
           r.friendTagEl.style.opacity = '1';
           r.friendTagEl.style.transform = `translate3d(${_screenProj.x}px, ${_screenProj.y}px, 0) translate(-50%, -100%)`;
-          r.friendTagEl.textContent = `${r.icon} ${r.remoteName || ''} · ⚪${r.snowballRadius.toFixed(1)}m`;
+          r.friendTagEl.classList.toggle('is-bot', !r.isRemotePlayer);
+          r.friendTagEl.textContent = r.isRemotePlayer ? `${r.icon} ${r.remoteName || ''} · ⚪${r.snowballRadius.toFixed(1)}m` : `${r.icon} máy`;
         } else {
           r.friendTagEl.style.opacity = '0';
         }
@@ -9242,7 +9247,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         coopEls.pill.classList.toggle('is-off', !mpState.connected);
       }
       if (coopEls.pillText) coopEls.pillText.textContent = mpState.connected ? `${mpState.roomCode} · ${Math.max(1, n)}/4` : `${mpState.roomCode} · đang nối lại`;
-      if (coopEls.lbTitle) coopEls.lbTitle.textContent = coopShared() ? `Bảng điểm phòng · ${n} người` : 'Bảng điểm (bạn và 3 phi công máy)';
+      if (coopEls.lbTitle) coopEls.lbTitle.textContent = coopShared() ? `Bảng điểm phòng · ${n} người${n < 4 ? ` + ${4 - n} máy` : ''}` : 'Bảng điểm (bạn và 3 phi công máy)';
       if (coopEls.joinForm) coopEls.joinForm.hidden = matchState === 'PLAYING' || matchState === 'COUNTDOWN';
     }
 
@@ -9991,6 +9996,28 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
      * GAME9K: LƯỢT CHƠI 3 PHÚT, ĐIỂM, BÁO G9K.js, TỰ HẠ CHẤT LƯỢNG
      * docs/nghiep-vu/18-game-xe-ui-tuyet.md mục 3, 5, 6.
      ********************************************************************/
+    /**
+     * HUD không chồng nhau ở khung vừa (trang /play trên laptop 1440 px cho game khung ~900 px):
+     * nếu khối giữa (đồng hồ, tuyết, trùm) chạm theo chiều ngang vào khối trái hoặc phải, hai khối
+     * đó xuống dưới khối giữa. Chỉ so chiều ngang nên không bật tắt qua lại.
+     */
+    function fitHud() {
+      const center = document.getElementById('hud-zone-top-center');
+      if (!center) return;
+      const c = center.getBoundingClientRect();
+      const hits = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.left < c.right + 8 && r.right > c.left - 8;
+      };
+      const stacked = c.width > 0 && (hits('hud-zone-top-left') || hits('hud-zone-top-right'));
+      document.body.classList.toggle('hud-stacked', stacked);
+      if (stacked) document.documentElement.style.setProperty('--hud-center-bottom', `${Math.ceil(c.bottom)}px`);
+    }
+    window.addEventListener('resize', fitHud);
+    window.setInterval(fitHud, 500);
+
     const ROUND_SEC = 180;
     const g9kRound = { active: false, ms: 0, last: 0, base: 0, shownSec: -1, reported: -1 };
     const roundClockEl = document.getElementById('round-clock');

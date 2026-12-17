@@ -255,7 +255,19 @@ Một ván 10 phút, 4 người cùng chơi: 64 × 600 ≈ **38.400 tin tính ph
 
 Không có CSP trong `next.config.mjs`, nên không cần thêm `connect-src` cho `wss://*.supabase.co`; nếu sau này thêm CSP phải có dòng đó.
 
-### 13.5 Chờ PM
+### 13.5 Sửa giao diện theo hai game tester (17/12/2026)
+
+| Lỗi | Nguyên nhân | Sửa |
+|---|---|---|
+| Laptop 1440×900: chữ trên HUD đè lên đồng hồ | Trang `/play` cho game khung ~900×630; khối trái (tên game + cảnh hành tinh, rộng ~335 px), khối giữa (đồng hồ, tối thiểu 320 px) và khối phải không đủ chỗ trên một hàng | `fitHud()` (mỗi 0,5 giây và khi đổi cỡ): nếu khối giữa chạm theo chiều ngang vào khối trái/phải thì thêm `body.hud-stacked`, hai khối đó xuống dưới khối giữa (`--hud-center-bottom`). Chỉ so chiều ngang nên không bật tắt qua lại; màn rộng vẫn như cũ |
+| Điện thoại 390×844: thanh nâng cấp bị cắt ở mép phải | Thanh dưới một hàng `nowrap` rộng ~358 px trong khung 338 px, `overflow-x: auto` nên phần cuối (nút chiêu) bị cắt | ≤ 480 px: thanh xuống hai hàng (sao + 2 nâng cấp, rồi Ném + chiêu), cần điều khiển và pill phòng lên trên thanh. Dòng trạng thái trên cùng: chữ ngắn "Tuyết x% / 90%" và cắt bằng "…" nếu vẫn dài, "Trùm" không bị đẩy ra ngoài |
+| Đối thủ là máy nhưng không ghi | Bảng điểm chỉ có biểu tượng; tên chỉ nằm trong `title` | Mỗi hàng bảng điểm ghi "Bạn", biệt danh của bạn chơi cùng, hoặc nhãn "máy"; trên đầu mỗi xe máy lái có nhãn "🐻 máy". Trong phòng: "Bảng điểm phòng · 2 người + 2 máy" |
+
+Ảnh trước/sau (khung game trong `/play/g9k-xe-ui-tuyet`, đang chơi): `docs/nghiep-vu/anh/s11-hud-1440x900-truoc.webp` → `s11-hud-1440x900.webp`, `s11-hud-390x844-truoc.webp` → `s11-hud-390x844.webp`.
+
+Test: `tests/mobile/mobile.test.mjs` thêm "Xe ủi tuyết: HUD không tràn, không chồng" (Chromium + SwiftShader) cho iPhone SE, iPhone 13, Galaxy A55 và laptop 1440×900: mở game thật trong `/play`, vào lượt, kiểm tra 4 khối HUD nằm trong khung, không khối nào bị cắt (`scrollWidth`), từng nút của thanh dưới và từng ô của dòng trạng thái nằm trong khối của nó, và ba khối phía trên không chồng nhau. Test đỏ trên code cũ (cả 4 màn), xanh sau khi sửa.
+
+### 13.6 Chờ PM
 
 - PM đồng ý bỏ nhãn "sắp có" (17/12/2026): `src/lib/planet/unlocks.ts` giữ id `soon:multiplayer` (để không đổi id đã lưu) và mức `COOP_XP = 30.000`, nhưng nay **mở theo XP nhóm** như mọi mục; không tính vào tiến độ "mở khoá toàn hành tinh" (là một game, không phải công cụ). Khi mở, nút trong xưởng hành tinh (`src/features/pocket-world/ui/world-panel.tsx`) dẫn tới `COOP_PATH = /play/g9k-xe-ui-tuyet?room=new`; biểu tượng 🚜 thay 🚧 (`labels.ts`); chữ `workshop.soon.multiplayer`/`workshop.soon.note` đổi ở 12 ngôn ngữ (`tools/i18n/batches/s11-snow-plow-coop-unlock.json`). Hai file trong `pocket-world/ui` là ngoài ranh giới ban đầu của S11, sửa tối thiểu theo yêu cầu của PM.
 - `src/data/own-games.ts` không sửa (S10 đang thêm game). Nếu muốn mô tả có "chơi cùng tối đa 4 bạn", PM thêm vào `description` của `g9k-xe-ui-tuyet`.
