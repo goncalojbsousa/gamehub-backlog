@@ -8,7 +8,7 @@
   - *Trong tim* là chơi game: trí tưởng tượng bay xa.
   - *Trong đầu* là học: hiểu thêm thế giới thật.
   - Hai bên luôn song hành.
-- **Sứ mệnh** (17/12/2026): chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau; học bằng cách chơi game. Không có truyện hư cấu: các mốc là ngày lễ có thật (Giáng Sinh, Hiển Linh, Phục Sinh…) và hiện tượng thiên văn thật. Thông điệp nói đại ý bằng lời thường, **không trích nguyên văn Kinh Thánh**, chú trọng việc làm hơn lời nói. Hình mẫu có thật: năm 2011 game thủ một trò chơi gấp protein đã giúp giải một bài toán khoa học.
+- **Sứ mệnh** (17/12/2026): chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau; học bằng cách chơi game. Không có truyện hư cấu: các mốc bám ngày có thật trong năm và hiện tượng thiên văn thật, gọi bằng tên hiển thị đã duyệt (Mùa Giáng Sinh, Đêm Giáng Sinh, Theo ngôi sao, Tết, 40 ngày tử tế, Mùa Hồi Sinh, Mùa Kết Nối; bảng ở `docs/quy-tac/01`). Không dùng chữ "Lễ …". Thông điệp nói đại ý bằng lời thường, **không trích nguyên văn Kinh Thánh**, chú trọng việc làm hơn lời nói. Hình mẫu có thật: năm 2011 game thủ một trò chơi gấp protein đã giúp giải một bài toán khoa học.
 - **Câu ngắn dùng được:** "Một chạm là chơi." · "Game hay đã chọn lọc." · "Chơi cùng nhau, miễn phí."
 
 ## 2. Điều có thật để nói (17/12/2026)

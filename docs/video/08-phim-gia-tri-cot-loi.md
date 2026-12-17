@@ -1,6 +1,6 @@
 # 08 · Phim giá trị cốt lõi Game9K: "Chơi để hiểu thế giới, sống để thương nhau"
 
-**Mục tiêu:** phim thương hiệu chính, gói **toàn bộ giá trị cốt lõi** của Game9K. Dùng cho trang Giới thiệu, YouTube, buổi gặp đối tác và studio, và mở màn chiến dịch "Mùa Yêu Thương" (21/12/2026 → 10/01/2027).
+**Mục tiêu:** phim thương hiệu chính, gói **toàn bộ giá trị cốt lõi** của Game9K. Dùng cho trang Giới thiệu, YouTube, buổi gặp đối tác và studio, và mở màn chiến dịch "Mùa Giáng Sinh" (21/12/2026 → 10/01/2027).
 **Bản:** 90 giây (chính), cắt 30 giây và 15 giây.
 **Khung:** quay gốc 16:9, bố cục để cắt được 9:16 (giữ nhân vật và chữ ở giữa khung).
 **Giọng phim:** ấm áp, bình an, hy vọng, hợp cả gia đình. Không doạ, không chiến tranh, không truyện hư cấu.
@@ -14,7 +14,7 @@
 
 **Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Thế giới thật đẹp và thật rộng: bầu trời, Trái Đất, sự sống. Muốn hiểu nó thì phải học. Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Game9K là cổng game gom thật nhiều game hay, cả game giải trí lẫn game học tập. Mọi người chơi cùng nhau, với bạn bè và gia đình.
 
-Các mốc trong năm của Game9K là **ngày lễ có thật**: Giáng Sinh, Lễ Hiển Linh, Tết, Mùa Chay, Phục Sinh, Lễ Ngũ Tuần, cùng các hiện tượng thiên văn thật (Đông chí, nhật thực, giao hội hành tinh).
+Các mốc trong năm của Game9K bám **ngày có thật**: Mùa Giáng Sinh, Đêm Giáng Sinh, Theo ngôi sao (03/01), Tết, 40 ngày tử tế, Mùa Hồi Sinh, Mùa Kết Nối, cùng các hiện tượng thiên văn thật (Đông chí, nhật thực, giao hội hành tinh). Trên phim **không dùng chữ "Lễ …"**.
 
 Hình mẫu có thật: năm 2011, người chơi một trò chơi gấp protein trực tuyến đã dựng được mô hình giúp các nhà khoa học giải cấu trúc một enzyme của virus. Các nhà khoa học đã bế tắc với bài toán này hơn 10 năm, còn game thủ làm được trong một cuộc thi khoảng 3 tuần. Kết quả được đăng trên tạp chí *Nature Structural & Molecular Biology*.
 
@@ -69,8 +69,8 @@ Hình mẫu có thật: năm 2011, người chơi một trò chơi gấp protein
 | 6 | 48–56s | Quay màn hình thật trang chủ Game9K trên điện thoại: kệ game, chip thể loại. Ngón tay chạm một thẻ, game mở ngay. | Dẫn: "Game9K chọn những game thật hay, game để vui và game để học. Miễn phí, không cần cài." | **Một chạm là chơi** |
 | 7 | 56–68s | Cháu dạy bà chạm màn hình, cả nhà cười. Hai bạn chụm đầu qua một màn khó rồi đập tay. Trên bản đồ Việt Nam ban đêm, một ngôi sao nhỏ mời hai, hai mời bốn, sáng dần khắp nơi. | Chíp: "Thương nhau đâu chỉ bằng lời. Rủ ông bà chơi cùng, giúp bạn qua màn, vậy là thương rồi!" | **Thương nhau bằng việc làm** |
 | 8 | 68–75s | Một bạn trẻ bên laptop trong phòng nhỏ bấm "Nộp game". Trên bản đồ, chấm người chơi đầu tiên sáng lên, rồi nhiều chấm nữa. Bạn ấy ôm đầu vui sướng. | Dẫn: "Studio Việt làm game hay. Game9K mang người chơi tới." | **Cổ vũ studio Việt** |
-| 9 | 75–84s | Ba bạn nhỏ ra sân đêm, cầm ống nhòm và điện thoại mở phòng thí nghiệm quỹ đạo; đường bay của các hành tinh vẽ lên trời. Một ngôi sao sáng dẫn đường. | Dẫn: "Người khôn ngoan ngước nhìn bầu trời, rồi lên đường tìm hiểu. Hiểu rồi thì biết quý, biết giữ gìn." | **Theo ngôi sao · Lễ Hiển Linh 03/01** |
-| 10 | 84–90s | Ngôi sao của các nhóm sáng khắp bản đồ. Chíp bay vào giữa khung, nháy mắt. Logo Game9K, slogan, đường dẫn. | Chíp: "Chơi để hiểu thế giới. Sống để thương nhau!" | **GAME9K** · **Mùa Yêu Thương 21/12 → 10/01** · **Sắp ra mắt** · game9khub.vercel.app |
+| 9 | 75–84s | Ba bạn nhỏ ra sân đêm, cầm ống nhòm và điện thoại mở phòng thí nghiệm quỹ đạo; đường bay của các hành tinh vẽ lên trời. Một ngôi sao sáng dẫn đường. | Dẫn: "Người khôn ngoan ngước nhìn bầu trời, rồi lên đường tìm hiểu. Hiểu rồi thì biết quý, biết giữ gìn." | **Theo ngôi sao · 03/01** |
+| 10 | 84–90s | Ngôi sao của các nhóm sáng khắp bản đồ. Chíp bay vào giữa khung, nháy mắt. Logo Game9K, slogan, đường dẫn. | Chíp: "Chơi để hiểu thế giới. Sống để thương nhau!" | **GAME9K** · **Mùa Giáng Sinh 21/12 → 10/01** · **Sắp ra mắt** · game9khub.vercel.app |
 
 ### Bản 30 giây (cắt từ bản 90s)
 Cảnh 2 (5s) → 3 (5s) → 4 (6s) → 7 (6s) → 9 (4s) → 10 (4s).
@@ -97,7 +97,7 @@ Cảnh 2 (4s) → 7 (5s) → 10 (6s).
 - **Không bạo lực, không kinh dị.**
 - **Không hứa** giải thưởng tiền, quà, "trúng thưởng", "chơi game kiếm tiền".
 - **Không** dùng logo hay nhân vật game của hãng khác (Poki, CrazyGames…).
-- Tính năng chưa ra mắt phải có chữ **"Sắp ra mắt"**: game gấp chuỗi (cảnh 4d), chiến dịch Mùa Yêu Thương (cảnh 10).
+- Tính năng chưa ra mắt phải có chữ **"Sắp ra mắt"**: game gấp chuỗi (cảnh 4d), chiến dịch Mùa Giáng Sinh (cảnh 10).
 
 ## 7. Prompt tiếng Anh cho AI tạo hình
 
