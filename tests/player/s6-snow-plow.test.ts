@@ -57,8 +57,8 @@ test('no server, AI or tracking code came along; the only storage is the nicknam
 test('S11 · playing together loads on demand and talks only to the Supabase project in realtime-config.js', () => {
     const js = read('public/g/snow-plow.js');
     // Not in the page's first load: loaded when the player opens a room.
-    assert.doesNotMatch(read('public/g/snow-plow.html'), /snow-plow-net|qrcode/);
-    for (const f of ['snow-plow-net.js', 'vendor/qrcode-generator.min.js']) {
+    assert.doesNotMatch(read('public/g/snow-plow.html'), /snow-plow-net|qrcode|peerjs/);
+    for (const f of ['snow-plow-net.js', 'vendor/qrcode-generator.min.js', 'vendor/peerjs.min.js']) {
         assert.match(js, new RegExp(`loadScript\\('${f.replace(/[.]/g, '\\.')}'\\)`), f);
         assert.ok(existsSync(`public/g/${f}`), f);
     }
@@ -66,12 +66,23 @@ test('S11 · playing together loads on demand and talks only to the Supabase pro
     const net = read('public/g/snow-plow-net.js');
     assert.match(net, /new WebSocket\(/);
     assert.doesNotMatch(net, /(?:https?:|wss?:)\/\//i, 'the address comes from realtime-config.js');
-    assert.doesNotMatch(net, /\bfetch\s*\(|XMLHttpRequest|localStorage/);
+    // The only request: temporary TURN credentials from Game9K's own API, when one is configured.
+    assert.deepEqual([...net.matchAll(/\bfetch\s*\(([^,)]+)/g)].map((m) => m[1].trim()), ['cfg.turnCredentialsUrl']);
+    assert.doesNotMatch(net, /XMLHttpRequest|localStorage/);
+    // S11 · P2P: own peer-id prefix, PeerJS only from the site, licence kept.
+    assert.match(net, /var P2P_PREFIX = 'g9k-snowplow-v1-';/);
+    assert.match(read('public/g/vendor/peerjs.LICENSE.txt'), /Michelle Bu[\s\S]*MIT License/);
+    assert.match(read('public/g/vendor/peerjs.min.js').slice(0, 200), /^\(\(\)=>\{/);
     const cfg = read('public/g/realtime-config.js');
     assert.match(cfg, /coopEnabled: (true|false),/);
     assert.match(cfg, /url: 'https:\/\/[a-z0-9]+\.supabase\.co'/);
     assert.match(cfg, /key: 'sb_publishable_[A-Za-z0-9_-]+'/);
     assert.doesNotMatch(cfg, /service_role|sb_secret|eyJ/);
+    assert.match(cfg, /p2p: true,/);
+    assert.match(cfg, /iceServers: \[\{ urls: 'stun:stun\.cloudflare\.com:3478' \}, \{ urls: 'stun:stun\.l\.google\.com:19302' \}\],/);
+    assert.match(cfg, /turnCredentialsUrl: '',/);
+    // No fixed TURN credentials in a public file (TankMates' Metered key must never be copied here).
+    assert.doesNotMatch(cfg, /turns?:|metered|openrelay|username|credential\s*:/i);
     // The original's message types, as broadcast events; snow:carve, player:action and
     // boss:damage ride inside player:update (fields c, x, h) to stay within the Realtime quota.
     for (const t of ['room:join', 'room:init', 'player:update', 'world:sync', 'stage:change']) {

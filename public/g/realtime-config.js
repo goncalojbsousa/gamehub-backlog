@@ -14,6 +14,19 @@
  */
 var G9K_REALTIME_CONFIG = {
     coopEnabled: true,
+    // Đường chính: WebRTC ngang hàng qua PeerJS (máy chủ PeerJS công cộng chỉ để bắt tay; dữ liệu
+    // đi thẳng giữa các máy, không tốn tin Supabase). false = chỉ dùng Supabase như trước.
+    p2p: true,
+    // Chỉ STUN (miễn phí). Máy không nối thẳng được (4G có CGNAT, mạng công ty) đi đường Supabase.
+    iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }],
+    // Địa chỉ một API của Game9K trả mật khẩu TURN tạm thời (mảng RTCIceServer). Để trống = không TURN.
+    // KHÔNG đặt khoá TURN cố định ở đây (ai mở trang cũng đọc được).
+    turnCredentialsUrl: '',
+    // null = máy chủ PeerJS công cộng (0.peerjs.com). Test dùng máy chủ cục bộ: { host, port, path, secure }.
+    peerServer: null,
+    // Trạm P2P mở một cầu sang Supabase để người phải đi đường Supabase vẫn chơi chung phòng.
+    bridge: true,
+    // Đường dự phòng: Supabase Realtime (khoá publishable).
     url: 'https://dqvyocmurgutmcksexts.supabase.co',
     key: 'sb_publishable_qVHqmaq4Mf8CmmtHHY_O5A_CHJOPvnu',
 };
