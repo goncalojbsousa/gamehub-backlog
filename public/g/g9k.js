@@ -1,7 +1,8 @@
 /**
- * Game9K SDK 2: tells the Game9K play page when a round starts and ends, so a
+ * Game9K SDK 3: tells the Game9K play page when a round starts and ends, so a
  * game gets personal bests, challenges between friends and a place on
- * "Play with friends".
+ * "Play with friends"; and when the game is ready to play, so the soft launch
+ * measures real load time and crash-free plays without anyone typing them.
  *
  * AUTOMATIC (nothing else to write when the game already carries the Poki or
  * CrazyGames SDK). Put this line FIRST in <head>:
@@ -19,6 +20,19 @@
  *   G9K.roundStart();
  *   G9K.roundEnd(1250);   // leave the number out if the game has no score
  *
+ * LOADING (optional, recommended):
+ *
+ *   G9K.loading(40);      // 0–100 while assets load; the page may show it
+ *   G9K.ready();          // the first screen a player can use is up
+ *
+ *   Automatic mode maps PokiSDK.gameLoadingFinished() and CrazyGames
+ *   game.loadingStop() to G9K.ready(), so those games need nothing more.
+ *
+ * ERRORS: once this file is on the page, an uncaught error or a rejected
+ * promise is reported as { type: 'g9k:error', kind } where kind is only the
+ * error's class name (TypeError, ScriptError...). No message, no stack, no
+ * address, nothing about the player. At most 5 reports per page.
+ *
  * Common mistakes are repaired or ignored, with the reason in the browser
  * console: two starts in a row, an end called on every frame, a score that is
  * text or has decimals. Nothing about the player is read or sent.
@@ -29,9 +43,14 @@
     if (window.G9K && window.G9K.version) return; // loaded twice
 
     var MERGE_MS = 10000; // automatic mode: a stretch shorter than this belongs to the next one
+    var MAX_ERRORS = 5;
     var framed = window.parent !== window;
     var playing = false;
     var lastScore; // set by G9K.score(), used when a round ends by itself
+    var isReady = false;
+    var lastPct = -1;
+    var errorsSent = 0;
+    var kindsSent = {};
 
     function warn(text) {
         if (window.console) console.warn('[G9K] ' + text);
@@ -52,8 +71,34 @@
         return Math.round(n);
     }
 
+    /** The class name of an error, and nothing else: "TypeError", never its message. */
+    function kindOf(value, fallback) {
+        var name = value && typeof value === 'object' ? value.name : undefined;
+        if (typeof name !== 'string' && value && typeof value === 'object' && value.constructor) name = value.constructor.name;
+        return typeof name === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(name) && name !== 'Object' ? name : fallback;
+    }
+    function reportError(kind) {
+        if (errorsSent >= MAX_ERRORS || kindsSent[kind]) return;
+        errorsSent++;
+        kindsSent[kind] = true;
+        post({ type: 'g9k:error', kind: kind });
+    }
+
     var G9K = {
-        version: 2,
+        version: 3,
+        /** 0–100 while the game loads. Ignored after ready() or when it does not move forward. */
+        loading: function (pct) {
+            var n = typeof pct === 'number' && isFinite(pct) ? Math.max(0, Math.min(100, Math.round(pct))) : NaN;
+            if (isReady || n !== n || n <= lastPct) return;
+            lastPct = n;
+            post({ type: 'g9k:loading', pct: n });
+        },
+        /** The game can be played now. Only the first call counts. */
+        ready: function () {
+            if (isReady) return;
+            isReady = true;
+            post({ type: 'g9k:ready' });
+        },
         roundStart: function () {
             if (playing) return warn('roundStart() was called again before roundEnd(); the first start counts.');
             playing = true;
@@ -72,6 +117,21 @@
         },
     };
     window.G9K = G9K;
+
+    // ─── Errors ──────────────────────────────────────────────────────────────
+    // Capture phase: a <script> that fails to load fires on the element, not on window.
+    if (typeof window.addEventListener === 'function') window.addEventListener('error', function (e) {
+        var target = e && e.target;
+        if (target && target !== window && target.tagName) {
+            if (String(target.tagName).toUpperCase() === 'SCRIPT') reportError('ScriptLoadError');
+            return; // a missing picture or sound does not stop the game
+        }
+        // Another origin's script hides its error behind "Script error.": only the kind is kept anyway.
+        reportError(kindOf(e && e.error, 'ScriptError'));
+    }, true);
+    if (typeof window.addEventListener === 'function') window.addEventListener('unhandledrejection', function (e) {
+        reportError(kindOf(e && e.reason, 'UnhandledRejection'));
+    });
 
     // ─── Automatic mode ──────────────────────────────────────────────────────
     function origin(url) {
@@ -125,7 +185,9 @@
 
     claim('PokiSDK', quiet({
         init: function () { return Promise.resolve(); },
-        gameLoadingFinished: function () {},
+        gameLoadingStart: function () { G9K.loading(0); },
+        gameLoadingProgress: function (p) { if (p && typeof p.percentageDone === 'number') G9K.loading(p.percentageDone); },
+        gameLoadingFinished: function () { G9K.ready(); },
         gameplayStart: start,
         gameplayStop: stop,
         commercialBreak: function () { return Promise.resolve(); },
@@ -136,7 +198,15 @@
     claim('CrazyGames', { SDK: quiet({
         environment: 'disabled',
         init: function () { return Promise.resolve(); },
-        game: quiet({ gameplayStart: start, gameplayStop: stop, loadingStart: function () {}, loadingStop: function () {}, happytime: function () {} }),
+        game: quiet({
+            gameplayStart: start,
+            gameplayStop: stop,
+            loadingStart: function () { G9K.loading(0); },
+            loadingStop: function () { G9K.ready(); },
+            sdkGameLoadingStart: function () { G9K.loading(0); },
+            sdkGameLoadingStop: function () { G9K.ready(); },
+            happytime: function () {},
+        }),
         ad: quiet({
             hasAdblock: function () { return Promise.resolve(false); },
             requestAd: function (type, callbacks) {

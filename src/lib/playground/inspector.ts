@@ -3,12 +3,14 @@
  * address, the load time and the Game9K SDK messages (public/g/g9k.js).
  */
 export interface FrameEvent {
-    type: 'round_start' | 'round_end';
+    /** ready / error: SDK 3 (G9K.ready() and an uncaught error's class name). */
+    type: 'round_start' | 'round_end' | 'ready' | 'error';
     /** Milliseconds since the frame was opened. */
     at: number;
     score?: number;
+    kind?: string;
 }
-export type CheckId = 'https' | 'load' | 'start' | 'end' | 'order';
+export type CheckId = 'https' | 'load' | 'start' | 'end' | 'order' | 'ready' | 'errors';
 export type CheckState = 'pass' | 'fail' | 'wait';
 
 /** sessionStorage: the last address opened on the tester, for the submit form. */
@@ -33,13 +35,20 @@ export function readFrameEvent(data: unknown, at: number): FrameEvent | null {
     const { type, score } = data as { type?: unknown; score?: unknown };
     if (type === 'g9k:round_start') return { type: 'round_start', at };
     if (type === 'g9k:round_end') return { type: 'round_end', at, ...(Number.isSafeInteger(score) ? { score: score as number } : {}) };
+    if (type === 'g9k:ready') return { type: 'ready', at };
+    if (type === 'g9k:error') {
+        const kind = (data as { kind?: unknown }).kind;
+        return { type: 'error', at, kind: typeof kind === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(kind) ? kind : 'Error' };
+    }
     return null;
 }
 
-export function inspect(url: string, loadMs: number | null, events: FrameEvent[]): Record<CheckId, CheckState> {
+export function inspect(url: string, loadMs: number | null, all: FrameEvent[]): Record<CheckId, CheckState> {
+    const events = all.filter((e) => e.type === 'round_start' || e.type === 'round_end');
     const starts = events.filter((e) => e.type === 'round_start').length;
     const ends = events.length - starts;
     const inOrder = events.every((e, i) => e.type === (i % 2 === 0 ? 'round_start' : 'round_end'));
+    const ready = all.find((e) => e.type === 'ready');
     return {
         https: gameUrl(url) ? 'pass' : 'fail',
         load: loadMs === null ? 'wait' : loadMs <= LOAD_LIMIT_MS ? 'pass' : 'fail',
@@ -47,5 +56,8 @@ export function inspect(url: string, loadMs: number | null, events: FrameEvent[]
         end: ends > 0 ? 'pass' : 'wait',
         // A start alone proves nothing yet: the order passes only once a round has ended.
         order: events.length === 0 ? 'wait' : !inOrder ? 'fail' : ends > 0 ? 'pass' : 'wait',
+        // Load time on the soft launch is the time to G9K.ready(), so it is held to the same 5 s.
+        ready: !ready ? 'wait' : ready.at <= LOAD_LIMIT_MS ? 'pass' : 'fail',
+        errors: all.some((e) => e.type === 'error') ? 'fail' : loadMs === null ? 'wait' : 'pass',
     };
 }

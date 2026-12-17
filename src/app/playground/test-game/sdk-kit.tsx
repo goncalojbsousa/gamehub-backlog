@@ -42,6 +42,7 @@ const KITS = {
     ],
 } as const;
 type KitId = keyof typeof KITS;
+const READY_CODE = `// while assets load (0–100)\nif (window.G9K) G9K.loading(40);\n\n// the first screen can be used\nif (window.G9K) G9K.ready();`;
 
 /** `site` comes from the server, which knows the address the site runs on. */
 export function SdkKit({ portal, site }: { portal: boolean; site: string }) {
@@ -84,6 +85,9 @@ export function SdkKit({ portal, site }: { portal: boolean; site: string }) {
                     </li>
                 ))}
             </ol>
+            <h3 className="mt-5 font-semibold text-color_text">{c.readyTitle}</h3>
+            <p className="mt-1 max-w-3xl text-sm text-color_text">{c.readyText}</p>
+            <pre className="mt-2 overflow-x-auto rounded-lg border border-border_detail bg-color_main p-3 text-xs leading-relaxed text-color_text"><code>{READY_CODE}</code></pre>
             <p className="mt-3 text-xs text-color_text_sec">
                 {c.repairs} <a href="/g/g9k.js" target="_blank" rel="noopener noreferrer" className="text-color_accent underline">{c.source}</a>
             </p>
