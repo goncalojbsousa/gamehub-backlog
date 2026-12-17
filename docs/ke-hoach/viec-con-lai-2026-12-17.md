@@ -93,7 +93,7 @@ Tester mục 5: tìm "bắn súng" ra 0 game, Đua xe chỉ có 20 game.
 
 Giống mục 3 của [song-song-h1.md](song-song-h1.md):
 - chỉ sửa file của mình;
-- không đụng Supabase; migration (nếu có) đặt tên `20261232…` (S12), `20261233…` (S13), `20261234…` (S14);
+- không đụng Supabase; migration (nếu có) đặt tên `20270101…` (S12), `20270102…` (S13), `20270103…` (S14);
 - khoá dịch đặt dưới mốc S12/S13/S14 trong 12 file i18n;
 - chạy đủ kiểm tra và chụp màn hình hai cỡ;
 - commit và push lên nhánh riêng, không tạo PR, không merge.
