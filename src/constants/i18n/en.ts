@@ -3066,8 +3066,6 @@ const en: Catalogue = {
     "planet.hint":
         "Drag to turn, pinch or scroll to zoom",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "Planet workshop",
     "workshop.canvas":
         "The group's 3D planet: pick a tool, then tap the planet",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const en: Catalogue = {
         "This planet was not found, or you are not in the group.",
     "workshop.err.failed":
         "The planet did not load. Please try again later.",
-    "workshop.xp":
-        "{xp} group XP",
-    "workshop.progress":
-        "Whole planet unlocked: {done}/{total}",
     "workshop.viewing":
         "You are visiting another group's planet",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const en: Catalogue = {
         "Open",
     "workshop.needXp":
         "needs {xp} group XP",
-    "workshop.lockedTitle":
-        "{name} opens at {xp} group XP",
     "workshop.missing":
         "Your group has {have} XP and needs {missing} XP more.",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const en: Catalogue = {
         "The planet holds {max} changes and is full. Use Remove to tidy up before adding more.",
     "workshop.conflict":
         "Someone in your group just saved the planet. Loading the latest version…",
-    "workshop.slotsFull":
-        "All 6 space-planet slots are used.",
-    "workshop.flat":
-        "This device shows the planet's HD picture to stay light. The unlock road below is the whole group's; open the planet on a stronger device to build.",
-    "workshop.road":
-        "The same unlock road for every group, easy first. Group XP only goes up: each member adds up to {cap} XP a day by playing.",
-    "workshop.tab.tools":
-        "Tools",
     "workshop.tab.view":
         "View",
-    "workshop.tab.themes":
-        "Themes",
-    "workshop.tab.space":
-        "Space",
     "workshop.tab.world":
         "Village",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const en: Catalogue = {
         "Pick a tool, then tap the planet to place it.",
     "workshop.tools.count":
         "({n}/{max} changes)",
-    "workshop.group.nature":
-        "Nature & life",
-    "workshop.group.sculpt":
-        "Sculpt & clear",
-    "workshop.group.village":
-        "Village & landmarks",
-    "workshop.group.water":
-        "Water & coast",
-    "workshop.group.weather":
-        "Weather & sky",
     "workshop.tool.tree":
         "Trees",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const en: Catalogue = {
         "Time of day",
     "workshop.menu.rename":
         "Rename the planet",
-    "workshop.menu.themes":
-        "World themes",
-    "workshop.menu.coords":
-        "X·Y·Z space",
     "workshop.view.orb":
         "Orb",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const en: Catalogue = {
         "Grow the village",
     "workshop.action.tour":
         "30-second tour",
-    "workshop.action.sample":
-        "Make 3 sample planets",
-    "workshop.ring.auto":
-        "Ring from theme",
-    "workshop.ring.none":
-        "No ring",
-    "workshop.ring.gold":
-        "Gold ring",
-    "workshop.ring.ice":
-        "Ice ring",
-    "workshop.ring.saturn":
-        "Saturn ring",
-    "workshop.ring.zodiac":
-        "Zodiac ring",
-    "workshop.slot":
-        "Slot {n}",
     "workshop.soon.multiplayer":
         "Snow Plow with your group",
     "workshop.soon.note":
         "When the group has enough XP, this opens a Snow Plow room for the whole group (up to 4 players at once). Until then, anyone can play Snow Plow alone or with friends using a room code.",
-    "workshop.cat.seasons":
-        "Seasons",
-    "workshop.cat.elements":
-        "Five elements",
-    "workshop.cat.zodiac":
-        "Zodiac",
-    "workshop.cat.holidays":
-        "Holidays",
-    "workshop.cat.planets":
-        "Solar system",
     "workshop.nav.spin":
         "Spin planet",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const en: Catalogue = {
         "North",
     "workshop.face.bottom":
         "South",
-    "workshop.space.axes":
-        "X·Y·Z grid & axes",
-    "workshop.space.frameAll":
-        "See it all",
-    "workshop.space.slots":
-        "Space-planet slots",
-    "workshop.space.free":
-        "Free",
-    "workshop.space.create":
-        "New planet",
-    "workshop.space.name":
-        "Planet name",
-    "workshop.space.theme":
-        "Theme",
-    "workshop.space.ring":
-        "Ring",
-    "workshop.space.axis":
-        "{axis} coordinate",
-    "workshop.space.radius":
-        "Radius",
-    "workshop.space.orbit":
-        "Orbit the centre (0, 0, 0)",
-    "workshop.space.reseed":
-        "New terrain (#{seed})",
-    "workshop.space.createAt":
-        "Create at ({x}, {y}, {z})",
-    "workshop.space.place":
-        "Tap the grid to place",
-    "workshop.space.placing":
-        "Placing at {coord} — tap again to stop",
-    "workshop.space.list":
-        "Group's planets ({n}/{max})",
-    "workshop.space.home":
-        "Back home (0, 0, 0)",
-    "workshop.space.edit":
-        "Edit",
-    "workshop.space.done":
-        "Done",
-    "workshop.space.remove":
-        "Remove {name}",
     "workshop.rename":
         "Rename: {name}",
     "workshop.stats":
@@ -3405,10 +3305,6 @@ const en: Catalogue = {
         "A game you play right in the browser, nothing to install.",
     "s12.about.original":
         "Publisher's description (English)",
-    "s12.sound.off":
-        "Mute",
-    "s12.sound.on":
-        "Sound on",
     "s12.strip.level":
         "Level {level} · {xp} XP",
     "s12.strip.best":

@@ -31,42 +31,29 @@ export function aboutKey(category: string): TranslationKey {
     return isTranslationKey(key) ? key : 's12.about.other';
 }
 
-// ─── Controls and sound of our own games ─────────────────────────────────────
+// ─── Controls of our own games ─────────────────────────────────────────────────────────────────────────────────
 
 /**
  * How each Game9K game is played, read from its code (public/g/*.js), not from
- * its description. `sound`: the game has a sound switch the page can work.
+ * its description. Sound: each game has its own switch in its corner.
  */
-export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[]; sound?: boolean }>> = {
+export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = {
     'g9k-lat-the': { controls: ['touch', 'mouse'] },
     'g9k-tinh-nham': { controls: ['touch', 'mouse'] },
     'g9k-2048': { controls: ['arrows', 'touch'] },
     'g9k-cham-nhanh': { controls: ['touch', 'mouse'] },
-    'g9k-xe-ui-tuyet': { controls: ['wasd', 'arrows', 'space', 'touch'], sound: true },
-    'g9k-xay-thap': { controls: ['space', 'touch', 'mouse'], sound: true },
-    'g9k-ban-sao': { controls: ['wasd', 'arrows', 'mouse', 'touch'], sound: true },
-    'g9k-sudoku': { controls: ['arrows', 'touch', 'mouse'], sound: true },
-    'g9k-o-an-quan': { controls: ['arrows', 'touch', 'mouse'], sound: true },
-    'g9k-co-caro': { controls: ['arrows', 'touch', 'mouse'], sound: true },
-    'g9k-xep-bi': { controls: ['arrows', 'touch', 'mouse'], sound: true },
-    'g9k-ran-san-moi': { controls: ['arrows', 'touch'], sound: true },
-    'g9k-do-min': { controls: ['arrows', 'touch', 'mouse'], sound: true },
-    'g9k-noi-so': { controls: ['touch', 'mouse'], sound: true },
+    'g9k-xe-ui-tuyet': { controls: ['wasd', 'arrows', 'space', 'touch'] },
+    'g9k-xay-thap': { controls: ['space', 'touch', 'mouse'] },
+    'g9k-ban-sao': { controls: ['wasd', 'arrows', 'mouse', 'touch'] },
+    'g9k-sudoku': { controls: ['arrows', 'touch', 'mouse'] },
+    'g9k-o-an-quan': { controls: ['arrows', 'touch', 'mouse'] },
+    'g9k-co-caro': { controls: ['arrows', 'touch', 'mouse'] },
+    'g9k-xep-bi': { controls: ['arrows', 'touch', 'mouse'] },
+    'g9k-ran-san-moi': { controls: ['arrows', 'touch'] },
+    'g9k-do-min': { controls: ['arrows', 'touch', 'mouse'] },
+    'g9k-noi-so': { controls: ['touch', 'mouse'] },
+    'g9k-dau-phao-tuyet': { controls: ['arrows', 'space', 'touch', 'mouse'] },
 };
-
-/**
- * The sound switch inside a same-origin game frame: the shared one of fx.js
- * (`.fx-sound`, aria-pressed="true" when muted) or Xe ủi tuyết's own.
- * Returns null when the game has none (yet).
- */
-export function findSoundSwitch(doc: Document | null | undefined): { button: HTMLElement; muted: boolean } | null {
-    if (!doc) return null;
-    const fx = doc.querySelector<HTMLElement>('.fx-sound');
-    if (fx) return { button: fx, muted: fx.getAttribute('aria-pressed') === 'true' };
-    const own = doc.getElementById('sound-toggle');
-    if (own) return { button: own, muted: /tắt/i.test(doc.getElementById('sound-toggle-label')?.textContent ?? '') };
-    return null;
-}
 
 /**
  * "Chơi lại" in one tap: in a same-origin game built on shell.js the end

@@ -12,8 +12,7 @@ import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
 import { isOwnGame, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
-import { OwnGameStrip } from '@/src/components/play/own-game-strip';
-import { OWN_GAME_PLAY, aboutKey, findSoundSwitch, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
+import { OWN_GAME_PLAY, aboutKey, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
 import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
@@ -38,6 +37,11 @@ import { useScrollLock } from '@/src/lib/mobile/use-visible-box';
 const GameReviews = dynamic(() => import('@/src/components/game-reviews').then((m) => m.GameReviews), {
     ssr: false,
     loading: () => <div id="reviews-section" className="min-h-40" aria-hidden />,
+});
+// S12: the XP · record · challenge strip under our own games, after the game itself.
+const OwnGameStrip = dynamic(() => import('@/src/components/play/own-game-strip').then((m) => m.OwnGameStrip), {
+    ssr: false,
+    loading: () => <div className="mt-2 min-h-[3.25rem] rounded-xl bg-color_sec" aria-hidden />,
 });
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
 
@@ -191,27 +195,18 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         window.addEventListener('blur', onBlur);
         return () => window.removeEventListener('blur', onBlur);
     }, []);
-    /** S12: our own games' sound switch, worked from the page (same origin). Null: no switch found. */
+    /**
+     * S12: our own games run on this origin. Their sound switch is the one in
+     * the game's own corner (fx.js, Xe ủi tuyết): the page adds none, so there
+     * is never a second speaker button out of step with it.
+     */
     const own = isOwnGame(game.id);
-    const [muted, setMuted] = useState<boolean | null>(null);
     const frameDoc = () => {
         try {
             return frameRef.current?.contentDocument ?? null;
         } catch {
             return null; // another origin
         }
-    };
-    const readSound = () => {
-        if (!own) return;
-        const found = findSoundSwitch(frameDoc());
-        setMuted(found ? found.muted : null);
-    };
-    const toggleSound = () => {
-        const found = findSoundSwitch(frameDoc());
-        if (!found) return setMuted(null);
-        found.button.click();
-        setMuted(findSoundSwitch(frameDoc())?.muted ?? !found.muted);
-        session.track('sound_toggle', { gameSlug: game.id, muted: !found.muted });
     };
     // Screen stays on while the game is open (20 minutes, renewed by our controls).
     const [colorVision, setColorVision] = useColorVision();
@@ -285,10 +280,6 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         setSlow(false);
         setState('ready');
         frameLoaded(Date.now() - mountedAt.current);
-        readSound();
-        // Xe ủi tuyết builds its switch after its scripts run.
-        window.setTimeout(readSound, 1500);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [frameLoaded]);
 
     /** ↻: a fresh copy of the game. */
@@ -571,20 +562,6 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 <span aria-hidden>🎲</span>
                                 <span aria-hidden className="hidden sm:inline">{t('play.randomSame')}</span>
                             </a>
-                            {own && muted !== null ? (
-                                <button
-                                    type="button"
-                                    data-testid="sound-toggle"
-                                    onClick={toggleSound}
-                                    aria-pressed={muted}
-                                    aria-label={t(muted ? 's12.sound.on' : 's12.sound.off')}
-                                    title={t(muted ? 's12.sound.on' : 's12.sound.off')}
-                                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text sm:px-4"
-                                >
-                                    <span aria-hidden>{muted ? '🔇' : '🔊'}</span>
-                                    <span aria-hidden className="hidden sm:inline">{t(muted ? 's12.sound.on' : 's12.sound.off')}</span>
-                                </button>
-                            ) : null}
                             {more[0] && (
                                 <Link
                                     href={playHref(more[0].id, more[0].title)}

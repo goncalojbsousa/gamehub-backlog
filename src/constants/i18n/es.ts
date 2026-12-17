@@ -3066,8 +3066,6 @@ const es: Catalogue = {
     "planet.hint":
         "Arrastra para girar; pellizca o usa la rueda para acercar",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "Taller del planeta",
     "workshop.canvas":
         "Planeta 3D del grupo: elige una herramienta y toca el planeta",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const es: Catalogue = {
         "No se encontró este planeta o no estás en el grupo.",
     "workshop.err.failed":
         "El planeta no se cargó. Inténtalo más tarde.",
-    "workshop.xp":
-        "{xp} XP del grupo",
-    "workshop.progress":
-        "Planeta desbloqueado: {done}/{total}",
     "workshop.viewing":
         "Estás visitando el planeta de otro grupo",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const es: Catalogue = {
         "Abierto",
     "workshop.needXp":
         "requiere {xp} XP del grupo",
-    "workshop.lockedTitle":
-        "{name} se abre con {xp} XP del grupo",
     "workshop.missing":
         "Tu grupo tiene {have} XP y le faltan {missing} XP.",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const es: Catalogue = {
         "El planeta tiene {max} cambios y está lleno. Usa Quitar antes de añadir más.",
     "workshop.conflict":
         "Alguien del grupo acaba de guardar. Cargando la última versión…",
-    "workshop.slotsFull":
-        "Los 6 huecos de planetas están ocupados.",
-    "workshop.flat":
-        "Este dispositivo muestra la imagen HD para ir ligero. El camino de desbloqueo es de todo el grupo; usa un equipo más potente para construir.",
-    "workshop.road":
-        "El mismo camino para todos los grupos, de fácil a difícil. El XP del grupo solo sube: cada miembro suma hasta {cap} XP al día jugando.",
-    "workshop.tab.tools":
-        "Útiles",
     "workshop.tab.view":
         "Vista",
-    "workshop.tab.themes":
-        "Temas",
-    "workshop.tab.space":
-        "Espacio",
     "workshop.tab.world":
         "Aldea",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const es: Catalogue = {
         "Elige una herramienta y toca el planeta para colocarla.",
     "workshop.tools.count":
         "({n}/{max} cambios)",
-    "workshop.group.nature":
-        "Naturaleza y vida",
-    "workshop.group.sculpt":
-        "Moldear y limpiar",
-    "workshop.group.village":
-        "Aldea y monumentos",
-    "workshop.group.water":
-        "Agua y costa",
-    "workshop.group.weather":
-        "Clima y cielo",
     "workshop.tool.tree":
         "Árboles",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const es: Catalogue = {
         "Hora del día",
     "workshop.menu.rename":
         "Renombrar el planeta",
-    "workshop.menu.themes":
-        "Temas del mundo",
-    "workshop.menu.coords":
-        "Espacio X·Y·Z",
     "workshop.view.orb":
         "Orbe",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const es: Catalogue = {
         "Hacer crecer la aldea",
     "workshop.action.tour":
         "Recorrido de 30 s",
-    "workshop.action.sample":
-        "Crear 3 planetas de ejemplo",
-    "workshop.ring.auto":
-        "Anillo del tema",
-    "workshop.ring.none":
-        "Sin anillo",
-    "workshop.ring.gold":
-        "Anillo dorado",
-    "workshop.ring.ice":
-        "Anillo de hielo",
-    "workshop.ring.saturn":
-        "Anillo de Saturno",
-    "workshop.ring.zodiac":
-        "Anillo del zodiaco",
-    "workshop.slot":
-        "Hueco {n}",
     "workshop.soon.multiplayer":
         "Quitanieves con tu grupo",
     "workshop.soon.note":
         "Cuando el grupo tenga suficiente XP, aquí se abre una sala de Quitanieves para todo el grupo (hasta 4 jugadores a la vez). Mientras tanto, cualquiera puede jugar a Quitanieves solo o con amigos usando un código de sala.",
-    "workshop.cat.seasons":
-        "Estaciones",
-    "workshop.cat.elements":
-        "Cinco elementos",
-    "workshop.cat.zodiac":
-        "Zodiaco",
-    "workshop.cat.holidays":
-        "Fiestas",
-    "workshop.cat.planets":
-        "Sistema solar",
     "workshop.nav.spin":
         "Girar planeta",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const es: Catalogue = {
         "Norte",
     "workshop.face.bottom":
         "Sur",
-    "workshop.space.axes":
-        "Rejilla y ejes X·Y·Z",
-    "workshop.space.frameAll":
-        "Ver todo",
-    "workshop.space.slots":
-        "Huecos de planetas",
-    "workshop.space.free":
-        "Libre",
-    "workshop.space.create":
-        "Nuevo planeta",
-    "workshop.space.name":
-        "Nombre del planeta",
-    "workshop.space.theme":
-        "Tema",
-    "workshop.space.ring":
-        "Anillo",
-    "workshop.space.axis":
-        "Coordenada {axis}",
-    "workshop.space.radius":
-        "Radio",
-    "workshop.space.orbit":
-        "Orbitar el centro (0, 0, 0)",
-    "workshop.space.reseed":
-        "Nuevo terreno (#{seed})",
-    "workshop.space.createAt":
-        "Crear en ({x}, {y}, {z})",
-    "workshop.space.place":
-        "Toca la rejilla para colocar",
-    "workshop.space.placing":
-        "Colocando en {coord} — toca de nuevo para parar",
-    "workshop.space.list":
-        "Planetas del grupo ({n}/{max})",
-    "workshop.space.home":
-        "Volver a casa (0, 0, 0)",
-    "workshop.space.edit":
-        "Editar",
-    "workshop.space.done":
-        "Listo",
-    "workshop.space.remove":
-        "Quitar {name}",
     "workshop.rename":
         "Renombrar: {name}",
     "workshop.stats":
@@ -3405,10 +3305,6 @@ const es: Catalogue = {
         "Un juego que se juega en el navegador, sin instalar nada.",
     "s12.about.original":
         "Descripción original del editor (en inglés)",
-    "s12.sound.off":
-        "Silenciar",
-    "s12.sound.on":
-        "Activar sonido",
     "s12.strip.level":
         "Nivel {level} · {xp} XP",
     "s12.strip.best":

@@ -9,7 +9,7 @@
  * Spec: docs/nghiep-vu/02-nghiep-vu-giai-doan-1.md §0.3, A3, A4, A8.
  */
 
-import { MAX_PLAY_TIME_CHUNK_MS } from './schema';
+import { MAX_PLAY_TIME_CHUNK_MS } from './limits';
 import { CONTINUOUS_RESET_MS } from './age';
 
 // ─── Play time ───────────────────────────────────────────────────────────────

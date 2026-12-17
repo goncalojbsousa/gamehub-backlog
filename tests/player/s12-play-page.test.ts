@@ -85,11 +85,10 @@ test('the result line: record, gap to the record, and no praise for zero', () =>
     assert.equal(resultLine({ score: null, best: 10, previousBest: 10, personalBest: false }), null);
 });
 
-test('own games list their controls; sound only where the game has a switch', () => {
+test('own games list their controls', () => {
     for (const g of ownGames) assert.ok(OWN_GAME_PLAY[g.id]?.controls.length, `${g.id} has controls`);
     assert.ok(OWN_GAME_PLAY['g9k-2048'].controls.includes('arrows'));
-    assert.equal(OWN_GAME_PLAY['g9k-2048'].sound, undefined);
-    assert.equal(OWN_GAME_PLAY['g9k-xe-ui-tuyet'].sound, true);
+    assert.ok(OWN_GAME_PLAY['g9k-xe-ui-tuyet'].controls.includes('wasd'));
 });
 
 test('"Chơi tiếp" follows the kind of game, not only its shelf', () => {
