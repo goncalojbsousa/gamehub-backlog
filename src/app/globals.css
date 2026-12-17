@@ -387,6 +387,8 @@ body {
 .mascot .mascot-eyes { transform-box: fill-box; transform-origin: center; animation: mascot-blink 4.6s infinite; }
 .mascot .mascot-talk { transform-box: fill-box; transform-origin: center; animation: mascot-talk 0.26s ease-in-out infinite; }
 .mascot .mascot-antenna { animation: mascot-glow 2.4s ease-in-out infinite; }
+/* Beside stories and stages Chíp only blinks and twinkles, it does not bob. */
+.mascot.mascot-still .mascot-bob { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .mascot .mascot-bob, .mascot .mascot-eyes, .mascot .mascot-talk, .mascot .mascot-antenna { animation: none; }
 }
