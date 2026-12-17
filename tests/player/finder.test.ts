@@ -18,7 +18,7 @@ test('the finder reads mood, time, company, skill and plan from a sentence', () 
     assert.deepEqual(askValues(readAsk('candy crush')), []);
     assert.equal(readAsk('candy crush').rest, 'candy crush');
     // The topic keeps the player's own spelling.
-    assert.equal(readAsk('game đua xe kịch tính').rest, 'đua xe');
+    assert.equal(readAsk('game mèo con kịch tính').rest, 'mèo');
 });
 
 test('a chip tapped in another language reads back', () => {
@@ -51,7 +51,7 @@ test('every pick says why, and the best fit comes first', () => {
     assert.ok(!answerQuestion('Mình có 5 phút, muốn chơi gì nhẹ nhàng', { hidden: [hidden] }).picks.some((p) => p.game.id === hidden));
     // A reading from the model is answered the same way.
     const read = { mood: 'thrill', time: null, company: null, age: null, skill: null, path: false, rest: 'soccer' } as const;
-    const soccer = answerRead({ ...read });
+    const soccer = answerRead({ ...read, genres: [], notGenres: [] });
     assert.ok(soccer.picks.length > 0 && soccer.picks.every((p) => p.why.includes('topic')));
 });
 

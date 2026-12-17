@@ -3443,6 +3443,80 @@ const es: Catalogue = {
         "récords batidos",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Tú",
+    "finder.say.genre.racing":
+        "Carreras",
+    "finder.say.genre.shooter":
+        "Disparos",
+    "finder.say.genre.action":
+        "Acción",
+    "finder.say.genre.sports":
+        "Deportes",
+    "finder.say.genre.adventure":
+        "Aventura",
+    "finder.why.genre.racing":
+        "Juego de carreras",
+    "finder.why.genre.shooter":
+        "Disparos, sin sangre",
+    "finder.why.genre.action":
+        "Juego de acción",
+    "finder.why.genre.sports":
+        "Juego de deportes",
+    "finder.why.genre.adventure":
+        "Aventura por niveles",
+    "finder.missing":
+        "Aún no hay un juego de {kind} que encaje con lo demás.",
+    "finder.noShooter":
+        "Aún no hay un juego de disparos que encaje. Estos son los de acción más parecidos.",
+    "s13.sample":
+        "Ejemplo",
+    "s13.play":
+        "Jugar a {game}",
+    "s13.signInKeep":
+        "Inicia sesión para conservar los retos en todos tus dispositivos",
+    "s13.mych.startTitle":
+        "Reta a un amigo en 3 pasos",
+    "s13.mych.step1":
+        "Juega a un juego de Game9K con puntuación.",
+    "s13.mych.step2":
+        "En la tarjeta de resultado, toca “Retar”.",
+    "s13.mych.step3":
+        "Envía el enlace. Tus amigos juegan al mismo juego para superar tu puntuación.",
+    "s13.mych.orPick":
+        "O elige otro juego",
+    "s13.mych.sampleTitle":
+        "Esta página cuando tengas retos",
+    "s13.mych.sampleNote":
+        "Es un ejemplo, no son puntuaciones de nadie.",
+    "s13.skills.find":
+        "Buscar juegos de {skill}",
+    "s13.time.goalTitle":
+        "Meta diaria",
+    "s13.time.goalAsk":
+        "¿Cuánto quieres jugar cada día?",
+    "s13.time.left":
+        "Faltan {n} min para la meta de hoy.",
+    "s13.time.reached":
+        "Meta de hoy cumplida. Descansa un poco la vista.",
+    "s13.time.goalOff":
+        "Sin meta",
+    "s13.time.goalNote":
+        "Se guarda en este dispositivo. No bloquea nada; es solo para que lo sigas tú.",
+    "s13.time.ofGoal":
+        "Meta: {n} min",
+    "s13.board.sampleTitle":
+        "Así se ve una tabla de grupo",
+    "s13.board.player":
+        "Jugador {name}",
+    "s13.board.sampleNote":
+        "Los demás nombres y puntos son ejemplos. La línea en negrita es tu puntuación real en este dispositivo.",
+    "s13.board.howTitle":
+        "Suma puntos hoy",
+    "s13.board.how":
+        "Cada partida de hoy da +10 puntos (hasta +50) y completar el reto, +100. Sumas puntos sin iniciar sesión; se guardan en este dispositivo.",
+    "s13.board.playToday":
+        "Jugar el reto de hoy",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

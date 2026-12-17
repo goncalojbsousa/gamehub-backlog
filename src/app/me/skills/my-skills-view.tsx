@@ -7,7 +7,6 @@
  * Guests see their own device's profile; no one else can.
  */
 
-import { EmptyNext } from '@/src/components/ui/empty-next';
 import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -15,7 +14,24 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { SKILL_PLAN_TERMS, recentWeeks, type SkillReport, type SkillSeries } from '@/src/lib/player/skillMeta';
 import { cardImageUrl } from '@/src/data/playcombo';
+import { ownGames, playPath } from '@/src/data/own-games';
 import type { TranslationKey } from '@/src/constants/translations';
+
+/**
+ * S13 · One game per skill to start from, so an empty chart is one tap from
+ * its first point: Game9K's own games (they report every round). Skills with
+ * no own game go to the finder's plan for that skill.
+ */
+const SKILL_GAME: Partial<Record<SkillSeries['skill'], string>> = {
+    MEMORY: 'g9k-lat-the',
+    LOGIC: 'g9k-sudoku',
+    MATH: 'g9k-tinh-nham',
+    REFLEX: 'g9k-cham-nhanh',
+};
+const startOf = (skill: SkillSeries['skill']) => {
+    const game = ownGames.find((g) => g.id === SKILL_GAME[skill]);
+    return game ? { href: playPath(game.id), game: game.title } : { href: `/search?term=${encodeURIComponent(SKILL_PLAN_TERMS[skill])}`, game: null };
+};
 
 type Load = { state: 'loading' } | { state: 'ok'; report: SkillReport } | { state: 'error' };
 
@@ -67,7 +83,7 @@ export function MySkillsView() {
         new Date(`${day}T12:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
 
     return (
-        <div className="container mx-auto max-w-3xl px-4 py-6">
+        <div className="mx-auto w-full max-w-[1680px] px-4 py-6 lg:px-6 2xl:px-8">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('skills.title')}</h1>
             <p className="mt-2 text-sm text-color_text_sec">{t('skills.intro')}</p>
             {identity && identity.kind !== 'account' ? <p className="mt-1 text-xs text-color_text_sec">{t('skills.thisDevice')}</p> : null}
@@ -79,7 +95,16 @@ export function MySkillsView() {
             ) : null}
 
             {report && !hasAny ? (
-                <EmptyNext text={t('skills.empty')} />
+                // S13 · One thing to do now: a first round of a skill game (3 rounds give a score overnight).
+                <div className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
+                    <p className="text-sm text-color_text">{t('skills.empty')}</p>
+                    <Link
+                        href={startOf('MEMORY').href}
+                        className="mt-3 inline-flex min-h-11 shrink-0 items-center rounded-full bg-color_accent px-5 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:mt-0 dark:text-background"
+                    >
+                        ▶ {t('s13.play', { game: startOf('MEMORY').game ?? '' })}
+                    </Link>
+                </div>
             ) : null}
 
             {report && report.weakest ? (
@@ -112,7 +137,7 @@ export function MySkillsView() {
                 </section>
             ) : null}
 
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {(report ?? emptyReport()).skills.map((s) => (
                     <li key={s.skill}>
                         <SkillCard series={s} weeks={(report ?? emptyReport()).weeks} name={skillName(s.skill)} shortDate={shortDate} loading={load.state === 'loading'} />
@@ -263,7 +288,22 @@ function SkillCard({
                     </div>
                 ) : null}
             </div>
+            {series.latest == null && !loading ? <SkillStart skill={series.skill} name={name} /> : null}
         </figure>
+    );
+}
+
+/** S13 · Under a chart with no score yet: the game that gives it its first point. */
+function SkillStart({ skill, name }: { skill: SkillSeries['skill']; name: string }) {
+    const { t } = useLanguage();
+    const start = startOf(skill);
+    return (
+        <Link
+            href={start.href}
+            className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-color_accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+            {start.game ? `▶ ${t('s13.play', { game: start.game })}` : `${t('s13.skills.find', { skill: name })} →`}
+        </Link>
     );
 }
 

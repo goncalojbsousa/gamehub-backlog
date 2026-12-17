@@ -3443,6 +3443,80 @@ const fr: Catalogue = {
         "records battus",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Toi",
+    "finder.say.genre.racing":
+        "Course",
+    "finder.say.genre.shooter":
+        "Tir",
+    "finder.say.genre.action":
+        "Action",
+    "finder.say.genre.sports":
+        "Sport",
+    "finder.say.genre.adventure":
+        "Aventure",
+    "finder.why.genre.racing":
+        "Jeu de course",
+    "finder.why.genre.shooter":
+        "Tir, sans gore",
+    "finder.why.genre.action":
+        "Jeu d'action",
+    "finder.why.genre.sports":
+        "Jeu de sport",
+    "finder.why.genre.adventure":
+        "Aventure, niveau par niveau",
+    "finder.missing":
+        "Pas encore de jeu {kind} qui colle au reste de ta demande.",
+    "finder.noShooter":
+        "Pas encore de jeu de tir adapté. Voici les jeux d'action les plus proches.",
+    "s13.sample":
+        "Exemple",
+    "s13.play":
+        "Jouer à {game}",
+    "s13.signInKeep":
+        "Connecte-toi pour garder tes défis sur tous tes appareils",
+    "s13.mych.startTitle":
+        "Défie un ami en 3 étapes",
+    "s13.mych.step1":
+        "Joue à un jeu Game9K qui compte les points.",
+    "s13.mych.step2":
+        "Sur la carte de résultat, touche « Défier ».",
+    "s13.mych.step3":
+        "Envoie le lien. Tes amis jouent au même jeu pour battre ton score.",
+    "s13.mych.orPick":
+        "Ou choisis un autre jeu",
+    "s13.mych.sampleTitle":
+        "Cette page quand tu auras des défis",
+    "s13.mych.sampleNote":
+        "Simple illustration, pas les scores de quelqu'un.",
+    "s13.skills.find":
+        "Trouver des jeux de {skill}",
+    "s13.time.goalTitle":
+        "Objectif du jour",
+    "s13.time.goalAsk":
+        "Combien de temps veux-tu jouer par jour ?",
+    "s13.time.left":
+        "Encore {n} min avant l'objectif du jour.",
+    "s13.time.reached":
+        "Objectif du jour atteint. Repose un peu tes yeux.",
+    "s13.time.goalOff":
+        "Pas d'objectif",
+    "s13.time.goalNote":
+        "Gardé sur cet appareil. Rien n'est bloqué, c'est juste pour toi.",
+    "s13.time.ofGoal":
+        "Objectif : {n} min",
+    "s13.board.sampleTitle":
+        "À quoi ressemble un tableau de groupe",
+    "s13.board.player":
+        "Joueur {name}",
+    "s13.board.sampleNote":
+        "Les autres noms et points sont des exemples. La ligne en gras est ton vrai score sur cet appareil.",
+    "s13.board.howTitle":
+        "Marque des points dès aujourd'hui",
+    "s13.board.how":
+        "Chaque partie du jour rapporte +10 points (jusqu'à +50), finir le défi +100. Tu marques sans te connecter ; c'est gardé sur cet appareil.",
+    "s13.board.playToday":
+        "Jouer le défi du jour",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

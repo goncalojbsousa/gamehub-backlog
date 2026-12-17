@@ -3443,6 +3443,80 @@ const en: Catalogue = {
         "records beaten",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "You",
+    "finder.say.genre.racing":
+        "Racing",
+    "finder.say.genre.shooter":
+        "Shooting",
+    "finder.say.genre.action":
+        "Action",
+    "finder.say.genre.sports":
+        "Sports",
+    "finder.say.genre.adventure":
+        "Adventure",
+    "finder.why.genre.racing":
+        "A racing game",
+    "finder.why.genre.shooter":
+        "Shooting, no gore",
+    "finder.why.genre.action":
+        "An action game",
+    "finder.why.genre.sports":
+        "A sports game",
+    "finder.why.genre.adventure":
+        "Adventure, level by level",
+    "finder.missing":
+        "No {kind} game fits the rest of what you asked yet.",
+    "finder.noShooter":
+        "No shooting game fits yet. These are the closest action games.",
+    "s13.sample":
+        "Sample",
+    "s13.play":
+        "Play {game}",
+    "s13.signInKeep":
+        "Sign in to keep challenges on every device",
+    "s13.mych.startTitle":
+        "Challenge a friend in 3 steps",
+    "s13.mych.step1":
+        "Play a Game9K game that keeps score.",
+    "s13.mych.step2":
+        "On the result card, tap “Challenge a friend”.",
+    "s13.mych.step3":
+        "Send the link. Friends play the same game to beat your score.",
+    "s13.mych.orPick":
+        "Or pick another game",
+    "s13.mych.sampleTitle":
+        "This page once you have challenges",
+    "s13.mych.sampleNote":
+        "An illustration, not anyone's real scores.",
+    "s13.skills.find":
+        "Find {skill} games",
+    "s13.time.goalTitle":
+        "Daily goal",
+    "s13.time.goalAsk":
+        "How long do you want to play each day?",
+    "s13.time.left":
+        "{n} min to today's goal.",
+    "s13.time.reached":
+        "Today's goal reached. Time to rest your eyes.",
+    "s13.time.goalOff":
+        "No goal",
+    "s13.time.goalNote":
+        "Kept on this device. Nothing gets locked; it's just for you to keep track.",
+    "s13.time.ofGoal":
+        "Goal: {n} min",
+    "s13.board.sampleTitle":
+        "What a group board looks like",
+    "s13.board.player":
+        "Player {name}",
+    "s13.board.sampleNote":
+        "Other names and points are examples. The bold line is your real score on this device.",
+    "s13.board.howTitle":
+        "Score points today",
+    "s13.board.how":
+        "Each round today is +10 points (up to +50), finishing the challenge is +100. You score without signing in; it's kept on this device.",
+    "s13.board.playToday":
+        "Play today's challenge",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 

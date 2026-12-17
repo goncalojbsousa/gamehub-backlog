@@ -16,6 +16,7 @@ import { upcomingLabel } from '../upcoming';
 import { clockText, findSeasonalEvent, nextVnMidnight, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { SeasonFeatureCard } from '@/src/components/season/season-feature';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
+import { SampleBoard } from '@/src/components/events/sample-board';
 import { SeasonScene } from '@/src/components/season/season-scene';
 import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
 import { useNow, useToday } from '@/src/components/season/use-season';
@@ -271,19 +272,9 @@ function Boards({ data, t, slug }: { data: EventData; t: T; slug: string }) {
             <h2 id="event-boards" className="text-xl font-bold text-color_text">
                 {t('event.boards')}
             </h2>
-            {!data.signedIn ? (
-                <p className="mt-3 rounded-lg border border-border_detail bg-color_sec p-4 text-color_text_sec">
-                    <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(`/events/${slug}`)}`} className="font-semibold text-color_accent hover:underline">
-                        {t('event.boards.signIn')}
-                    </Link>
-                </p>
-            ) : !data.boards || data.boards.length === 0 ? (
-                <p className="mt-3 rounded-lg border border-border_detail bg-color_sec p-4 text-color_text_sec">
-                    {t('event.boards.empty')}{' '}
-                    <Link href="/friends" className="font-semibold text-color_accent hover:underline">
-                        {t('event.boards.create')}
-                    </Link>
-                </p>
+            {!data.signedIn || !data.boards || data.boards.length === 0 ? (
+                // S13 · No group board to show: a sample board ("Mẫu") with the player's own points, and a game to play.
+                <SampleBoard data={data} slug={slug} />
             ) : (
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                     {data.boards.map((board) => (
