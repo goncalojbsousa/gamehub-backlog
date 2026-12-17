@@ -4,12 +4,14 @@
  */
 import { z } from 'zod';
 import { DEVICE_SECRET_RE, SHARE_CODE_RE } from './ids';
+import { MAX_PLAY_TIME_CHUNK_MS } from './limits';
+
+export { MAX_PLAY_TIME_CHUNK_MS };
 
 const uuid = z.string().uuid();
 const slug = z.string().min(1).max(64).regex(/^[a-z0-9][a-z0-9-]*$/);
 const isoTime = z.string().datetime({ offset: true });
 
-export const MAX_PLAY_TIME_CHUNK_MS = 5 * 60_000;
 export const MAX_BATCH = 100;
 
 const base = {
