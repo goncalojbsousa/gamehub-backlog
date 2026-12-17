@@ -3066,8 +3066,6 @@ const zh: Catalogue = {
     "planet.hint":
         "拖动旋转，双指或滚轮缩放",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "星球工坊",
     "workshop.canvas":
         "小组的3D星球：选好工具再点星球",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const zh: Catalogue = {
         "找不到这颗星球，或你不在该小组中。",
     "workshop.err.failed":
         "星球加载失败，请稍后再试。",
-    "workshop.xp":
-        "小组 {xp} XP",
-    "workshop.progress":
-        "全星球解锁：{done}/{total}",
     "workshop.viewing":
         "你正在参观其他小组的星球",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const zh: Catalogue = {
         "已解锁",
     "workshop.needXp":
         "需要小组 {xp} XP",
-    "workshop.lockedTitle":
-        "{name} 需要小组 {xp} XP 解锁",
     "workshop.missing":
         "小组现有 {have} XP，还差 {missing} XP。",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const zh: Catalogue = {
         "星球已有 {max} 次操作，满了。先用“移除”清理一下。",
     "workshop.conflict":
         "小组里有人刚保存了星球，正在加载最新版本…",
-    "workshop.slotsFull":
-        "6 个宇宙星球位已用完。",
-    "workshop.flat":
-        "此设备显示星球高清图以保持流畅。下方解锁路线为全组共享；在性能更强的设备上打开即可建造。",
-    "workshop.road":
-        "所有小组同一条解锁路线，由易到难。小组 XP 只增不减：每人每天玩游戏最多贡献 {cap} XP。",
-    "workshop.tab.tools":
-        "工具",
     "workshop.tab.view":
         "视角",
-    "workshop.tab.themes":
-        "主题",
-    "workshop.tab.space":
-        "宇宙",
     "workshop.tab.world":
         "村庄",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const zh: Catalogue = {
         "选一个工具，再点星球放置。",
     "workshop.tools.count":
         "（{n}/{max} 次操作）",
-    "workshop.group.nature":
-        "自然与生命",
-    "workshop.group.sculpt":
-        "塑形与清理",
-    "workshop.group.village":
-        "村庄与地标",
-    "workshop.group.water":
-        "水域与海岸",
-    "workshop.group.weather":
-        "天气与天空",
     "workshop.tool.tree":
         "树木",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const zh: Catalogue = {
         "时间",
     "workshop.menu.rename":
         "重命名星球",
-    "workshop.menu.themes":
-        "世界主题",
-    "workshop.menu.coords":
-        "X·Y·Z 坐标空间",
     "workshop.view.orb":
         "水晶球",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const zh: Catalogue = {
         "发展村庄",
     "workshop.action.tour":
         "30 秒巡游",
-    "workshop.action.sample":
-        "一键生成 3 颗示例星球",
-    "workshop.ring.auto":
-        "按主题的光环",
-    "workshop.ring.none":
-        "无光环",
-    "workshop.ring.gold":
-        "金色光环",
-    "workshop.ring.ice":
-        "冰环",
-    "workshop.ring.saturn":
-        "土星环",
-    "workshop.ring.zodiac":
-        "十二生肖环",
-    "workshop.slot":
-        "第 {n} 位",
     "workshop.soon.multiplayer":
         "和小组一起玩铲雪车",
     "workshop.soon.note":
         "小组 XP 足够后，这里会为整个小组开一个铲雪车房间（最多 4 人同时玩）。在此之前，大家都可以单人玩铲雪车，或用房间码和朋友一起玩。",
-    "workshop.cat.seasons":
-        "四季",
-    "workshop.cat.elements":
-        "五行",
-    "workshop.cat.zodiac":
-        "十二生肖",
-    "workshop.cat.holidays":
-        "节日",
-    "workshop.cat.planets":
-        "太阳系",
     "workshop.nav.spin":
         "转动星球",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const zh: Catalogue = {
         "北",
     "workshop.face.bottom":
         "南",
-    "workshop.space.axes":
-        "X·Y·Z 网格与坐标轴",
-    "workshop.space.frameAll":
-        "查看全景",
-    "workshop.space.slots":
-        "宇宙星球位",
-    "workshop.space.free":
-        "空位",
-    "workshop.space.create":
-        "新星球",
-    "workshop.space.name":
-        "星球名称",
-    "workshop.space.theme":
-        "主题",
-    "workshop.space.ring":
-        "光环",
-    "workshop.space.axis":
-        "{axis} 坐标",
-    "workshop.space.radius":
-        "半径",
-    "workshop.space.orbit":
-        "绕中心 (0, 0, 0) 公转",
-    "workshop.space.reseed":
-        "换个地形（#{seed}）",
-    "workshop.space.createAt":
-        "在 ({x}, {y}, {z}) 创建",
-    "workshop.space.place":
-        "点网格放置",
-    "workshop.space.placing":
-        "正在放置于 {coord} — 再点一次结束",
-    "workshop.space.list":
-        "小组的星球（{n}/{max}）",
-    "workshop.space.home":
-        "回到家园 (0, 0, 0)",
-    "workshop.space.edit":
-        "编辑",
-    "workshop.space.done":
-        "完成",
-    "workshop.space.remove":
-        "移除 {name}",
     "workshop.rename":
         "重命名：{name}",
     "workshop.stats":
@@ -3366,6 +3266,156 @@ const zh: Catalogue = {
         "更多",
     "workshop.tourStop":
         "停止巡游（{s} 秒）",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "还没有评价。",
+    "s12.rating.first":
+        "写下第一条评价",
+    "s12.about.puzzle":
+        "解谜游戏：仔细观察，一步步思考来过关。",
+    "s12.about.arcade":
+        "街机游戏：规则简单，考验反应，几分钟就能玩得开心。",
+    "s12.about.match3":
+        "三消游戏：交换位置，让三个同色排成一行，引发连锁消除。",
+    "s12.about.memory":
+        "记忆游戏：看一看、记一记，用最少的失误找出配对。",
+    "s12.about.mahjong":
+        "麻将连连看：找出两张相同的空闲牌，清空牌面。不涉及赌博。",
+    "s12.about.cards":
+        "单人纸牌接龙与翻牌：排列与记忆，不涉及下注。",
+    "s12.about.quiz":
+        "问答游戏：回答问题，每一轮都能学到新东西。",
+    "s12.about.2048":
+        "数字合并游戏：滑动方块，相同数字合二为一，提前想几步。",
+    "s12.about.adventure":
+        "冒险游戏：探索世界，克服挑战，一关一关向前走。",
+    "s12.about.platform":
+        "平台跳跃游戏：奔跑、跳过障碍，把握好时机。",
+    "s12.about.shooter":
+        "射击瞄准游戏：瞄准目标、闪避攻击，没有血腥画面。",
+    "s12.about.racing":
+        "赛车游戏：加速、过好弯道、率先冲线。",
+    "s12.about.sports":
+        "体育游戏：进球、投掷、射门，每场比赛都很短。",
+    "s12.about.stickman":
+        "火柴人游戏：操控火柴人闯关，节奏快又有趣。",
+    "s12.about.girls":
+        "时尚化妆游戏：搭配服装、挑选颜色，自由创作。",
+    "s12.about.other":
+        "直接在浏览器中玩的游戏，无需安装。",
+    "s12.about.original":
+        "发行商原文介绍（英文）",
+    "s12.strip.level":
+        "等级 {level} · {xp} XP",
+    "s12.strip.best":
+        "最佳成绩：{score}",
+    "s12.strip.noBest":
+        "玩一局来创造最佳成绩",
+    "s12.strip.signIn":
+        "登录以保存成绩",
+    "s12.result.toBest":
+        "再得 {n} 分就能打破纪录",
+    "s12.result.toBestTime":
+        "再快 {n} 秒就能打破纪录",
+    "s12.result.zero":
+        "这一局还没得分，再试一次吧！",
+    "s12.result.top":
+        "今日此游戏玩家中排名前 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · 有分数、纪录与挑战",
+    "s12.home.scoredSub":
+        "每局都有分数和 XP；打破纪录后发送挑战链接给朋友。",
+    "s12.home.scoredTag":
+        "计分",
+    "s12.event.opensTomorrow":
+        "明天开始",
+    "s12.event.opensOn":
+        "{date} 开始",
+    "s12.recap.thisWeek":
+        "本周（本设备）",
+    "s12.recap.records":
+        "创下新纪录的游戏",
+    "s12.recap.beaten":
+        "打破纪录次数",
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "你",
+    "finder.say.genre.racing":
+        "赛车",
+    "finder.say.genre.shooter":
+        "射击",
+    "finder.say.genre.action":
+        "动作",
+    "finder.say.genre.sports":
+        "体育",
+    "finder.say.genre.adventure":
+        "冒险",
+    "finder.why.genre.racing":
+        "赛车游戏",
+    "finder.why.genre.shooter":
+        "射击，无血腥",
+    "finder.why.genre.action":
+        "动作游戏",
+    "finder.why.genre.sports":
+        "体育游戏",
+    "finder.why.genre.adventure":
+        "冒险闯关",
+    "finder.missing":
+        "暂时没有符合其他条件的{kind}游戏。",
+    "finder.noShooter":
+        "暂时没有合适的射击游戏，这些是最接近的动作游戏。",
+    "s13.sample":
+        "示例",
+    "s13.play":
+        "玩{game}",
+    "s13.signInKeep":
+        "登录后可在所有设备保留挑战",
+    "s13.mych.startTitle":
+        "3步挑战好友",
+    "s13.mych.step1":
+        "玩一款有计分的Game9K游戏。",
+    "s13.mych.step2":
+        "在结果卡上点“挑战好友”。",
+    "s13.mych.step3":
+        "发送链接，好友玩同一款游戏来超越你的分数。",
+    "s13.mych.orPick":
+        "或选择其他游戏",
+    "s13.mych.sampleTitle":
+        "有挑战后的页面",
+    "s13.mych.sampleNote":
+        "仅为示意，并非任何人的真实分数。",
+    "s13.skills.find":
+        "查找{skill}游戏",
+    "s13.time.goalTitle":
+        "每日目标",
+    "s13.time.goalAsk":
+        "你每天想玩多久？",
+    "s13.time.left":
+        "距今日目标还有{n}分钟。",
+    "s13.time.reached":
+        "今日目标已达成，休息一下眼睛吧。",
+    "s13.time.goalOff":
+        "取消目标",
+    "s13.time.goalNote":
+        "保存在本设备。不会锁定游戏，只供你自己留意。",
+    "s13.time.ofGoal":
+        "目标{n}分钟",
+    "s13.board.sampleTitle":
+        "小组榜单示例",
+    "s13.board.player":
+        "玩家{name}",
+    "s13.board.sampleNote":
+        "其他名字和分数是示例，粗体一行是你在本设备的真实分数。",
+    "s13.board.howTitle":
+        "今天就能得分",
+    "s13.board.how":
+        "今日每局+10分（最多+50），完成挑战+100。未登录也能得分，保存在本设备。",
+    "s13.board.playToday":
+        "玩今日挑战",
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "每个小组都是9K宇宙中的一颗星球。一起玩，让星球成长。",
@@ -4267,6 +4317,586 @@ const zh: Catalogue = {
         "家庭 · {n} 人 · 还剩 {days} 天",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+
+    // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "我们小组的地球",
+    "earth.stage":
+        "第1站 · 地球 · {pct}%",
+    "earth.stageXp":
+        "小组 XP {have} / {target}",
+    "earth.stageDone":
+        "小组已完成地球这一站：全部已开启。",
+    "earth.open3d":
+        "查看3D并建造",
+    "earth.close2d":
+        "返回2D",
+    "earth.no3d":
+        "此设备显示2D以保持流畅。在性能更好的设备上打开即可建造。",
+    "earth.globe.alt":
+        "此刻的地球：亮的一半是白天，暗的一半是黑夜。",
+    "earth.globe.vn":
+        "越南",
+    "earth.globe.sun":
+        "太阳直射",
+    "earth.globe.tropic":
+        "回归线",
+    "earth.globe.equator":
+        "赤道",
+    "earth.globe.drag":
+        "拖动转动地球仪",
+    "earth.globe.credit":
+        "图片：NASA Blue Marble",
+    "earth.now.clock":
+        "越南时间 {time}",
+    "earth.now.day":
+        "越南现在是白天",
+    "earth.now.night":
+        "越南现在是夜晚",
+    "earth.season.title":
+        "为什么有四季",
+    "earth.season.spring":
+        "春季",
+    "earth.season.summer":
+        "夏季",
+    "earth.season.autumn":
+        "秋季",
+    "earth.season.winter":
+        "冬季",
+    "earth.season.now":
+        "北半球现在是{season}（天文季节）",
+    "earth.season.next":
+        "距离{event}还有{days}天",
+    "earth.season.today":
+        "今天是{event}",
+    "earth.event.0":
+        "春分",
+    "earth.event.1":
+        "夏至",
+    "earth.event.2":
+        "秋分",
+    "earth.event.3":
+        "冬至",
+    "earth.season.dayLength":
+        "越南今天白昼长 {h} 小时 {m} 分",
+    "earth.season.overhead":
+        "太阳直射{hemi}纬 {lat}°",
+    "earth.hemi.n":
+        "北",
+    "earth.hemi.s":
+        "南",
+    "earth.season.alt":
+        "地球绕太阳公转，地轴始终朝同一方向倾斜23.44°。",
+    "earth.season.sun":
+        "太阳",
+    "earth.season.axis":
+        "地轴倾斜23.44°",
+    "earth.season.chip":
+        "地轴倾斜，北半球时而朝向太阳，时而背离太阳。",
+    "earth.systems":
+        "地球的5个系统",
+    "earth.system.wind":
+        "风与阳光",
+    "earth.system.water":
+        "水",
+    "earth.system.life":
+        "生命",
+    "earth.system.daynight":
+        "昼夜与四季",
+    "earth.system.people":
+        "人类",
+    "earth.learn.wind":
+        "阳光把陆地和海洋晒得冷热不均，于是产生了风。",
+    "earth.learn.water":
+        "水蒸发成云，化作雨落下，再流进大海。",
+    "earth.learn.life":
+        "蜜蜂授粉，森林涵养水源，植物释放氧气。",
+    "earth.learn.daynight":
+        "自转产生昼夜，地轴倾斜产生四季。",
+    "earth.learn.people":
+        "村庄长大需要森林：守护森林就是守护雨水。",
+    "earth.systemCount":
+        "{done}/{total} 件",
+    "earth.chip":
+        "奇普",
+    "earth.chip.raise":
+        "阳光下，陆地比海洋升温快。白天，凉风从海上吹向陆地。",
+    "earth.chip.lower":
+        "夜里，海洋比陆地暖和。风向改变，从陆地吹向海洋。",
+    "earth.chip.windmill":
+        "风就是流动的空气。风车把风的推力变成转动。",
+    "earth.chip.sailboat":
+        "风帆借风推船前进。越南冬季吹东北季风，夏季吹西南季风。",
+    "earth.chip.balloon":
+        "热空气更轻，会上升，带着热气球一起飞。",
+    "earth.chip.cloud":
+        "阳光让水蒸发。水汽在高空遇冷变成云，云太重就下雨。",
+    "earth.chip.mountain":
+        "风把云推上山坡。云升高变冷，就下起雨来。",
+    "earth.chip.snowcloud":
+        "高空很冷，水冻成了雪。水有三种状态：固态、液态和气态。",
+    "earth.chip.lake":
+        "雨汇成小溪，小溪汇成河，河流入大海。阳光又让水蒸发。",
+    "earth.chip.rainbow":
+        "彩虹需要阳光和雨滴。每颗雨滴把阳光分成许多颜色。",
+    "earth.chip.tree":
+        "树靠阳光、水和二氧化碳生长。它们释放出我们呼吸的氧气。",
+    "earth.chip.flower":
+        "花用甜甜的花蜜吸引蜜蜂和蝴蝶。它们把花粉带到别的花上。",
+    "earth.chip.sheep":
+        "羊吃草，草靠阳光生长。太阳的能量经过草传给了羊。",
+    "earth.chip.beehive":
+        "蜜蜂把花粉从一朵花带到另一朵。多亏授粉，植物才结出果实。",
+    "earth.chip.duck":
+        "天鹅和鸭子需要干净的湖。森林保住水分，湖才不会干。",
+    "earth.chip.lighthouse":
+        "地球每天自转一圈。背向太阳的一半是黑夜，灯塔亮起来。",
+    "earth.chip.shootingstar":
+        "流星是来自太空的小石块。它冲进大气时燃烧发光。",
+    "earth.chip.remove":
+        "清理旧地方，建造新东西。记得留下森林！",
+    "earth.chip.villager":
+        "村民需要干净的水、好土地和森林才能生活。",
+    "earth.chip.house":
+        "第一座房子！村庄常建在水和森林旁边。",
+    "earth.chip.campfire":
+        "火需要氧气才能燃烧。空气中约有78%的氮气和21%的氧气。",
+    "earth.chip.lantern":
+        "村庄转进地球暗的一半时，灯笼就亮了。",
+    "earth.chip.dock":
+        "码头把村庄和大海连起来。顺风时船就出海。",
+    "earth.chip.watchtower":
+        "从瞭望塔能看到森林。守护森林就是守护村里的雨水。",
+    "earth.newItem":
+        "新开启：{name}",
+    "earth.moreNew":
+        "还有 {n} 件",
+    "earth.place3d":
+        "点“查看3D并建造”把它放到地球上。",
+    "earth.time.real":
+        "真实时间",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "小组达到第1站的{pct}%时开启{name}",
+    "earth.road":
+        "小组达到第1站目标（{members}人共{target} XP）的一定比例时，每件物品就会开启。开启后永远不会再锁上。",
+    "earth.tab.systems":
+        "系统",
+    "earth.sky3d":
+        "太阳和月亮在此刻的真实方向 · 地轴倾斜23.44°",
+    "earth.progress":
+        "已开启地球物品 {done}/{total} 件",
+
+    // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "你的飞船的太阳系",
+    "j2.system.lead":
+        "{date} 行星的真实位置。太阳在中间。",
+    "j2.ship.group":
+        "小组飞船 {name}",
+    "j2.ship.solo":
+        "你的飞船",
+    "j2.back":
+        "旅程",
+    "j2.mode.label":
+        "距离",
+    "j2.mode.true":
+        "真实",
+    "j2.mode.easy":
+        "易看",
+    "j2.mode.trueNote":
+        "当前：真实。距离按比例，所以内行星紧挨着太阳。",
+    "j2.mode.easyNote":
+        "当前：易看。距离被压缩，但每个方向和先后顺序都不变。",
+    "j2.sizeNote":
+        "行星画得比实际大。月球画得比实际离地球更远。",
+    "j2.axes.title":
+        "坐标轴（黄道 J2000）",
+    "j2.axes.x":
+        "X：指向春分点",
+    "j2.axes.y":
+        "Y：与 X 垂直，在地球轨道平面内",
+    "j2.axes.z":
+        "Z：指向北黄极，朝向你",
+    "j2.axes.unit":
+        "单位 AU：1 AU = 1.496 亿公里，即日地距离。",
+    "j2.time.label":
+        "时间穿梭",
+    "j2.time.today":
+        "今天",
+    "j2.time.play":
+        "播放",
+    "j2.time.pause":
+        "暂停",
+    "j2.time.back":
+        "后退 1 个月",
+    "j2.time.forward":
+        "前进 1 个月",
+    "j2.time.offset":
+        "距今天 {n} 天",
+    "j2.table.title":
+        "坐标表",
+    "j2.table.body":
+        "天体",
+    "j2.table.dist":
+        "离太阳",
+    "j2.table.moon":
+        "距地球 {km} 公里",
+    "j2.table.source":
+        "在本设备上用 NASA JPL 的表格算出，单位 AU。",
+    "j2.state.home":
+        "飞船的家",
+    "j2.state.collected":
+        "已收集",
+    "j2.state.current":
+        "当前挑战",
+    "j2.state.locked":
+        "尚未收集",
+    "j2.state.waiting":
+        "即将开放",
+    "j2.state.waitingOn":
+        "即将开放 · 预计 {date}",
+    "j2.tapHint":
+        "点一颗行星即可显示名字。",
+    "j2.view3d":
+        "查看 3D",
+    "j2.view2d":
+        "返回 2D",
+    "j2.loading3d":
+        "正在加载 3D…",
+    "j2.failed3d":
+        "3D 未能加载。2D 图仍然准确。",
+    "j2.no3d":
+        "这台设备显示 2D，保持轻快。",
+    "j2.hint3d":
+        "拖动旋转，双指或滚轮缩放。",
+    "j2.legend3d":
+        "红：X · 绿：Y · 蓝：Z（北黄极）。穿过每颗行星的线是它的自转轴。",
+    "j2.signIn":
+        "登录后查看你小组的太阳系。",
+    "j2.notMember":
+        "此页面仅限小组成员。",
+    "j2.error":
+        "飞船进度未能加载。位置仍然准确。",
+    "j2.retry":
+        "重试",
+    "j2.play":
+        "玩游戏攒 XP",
+    "j2.collection.title":
+        "飞船的收藏",
+    "j2.collection.empty":
+        "每完成一站，那个世界就会出现在这里，可以再看。",
+    "j2.collection.open":
+        "再看 {name}",
+    "j2.review.lead":
+        "按此刻绘制：光来自太阳方向，自转轴倾角真实。",
+    "j2.review.locked":
+        "飞船还没有收集 {name}。玩游戏攒 XP 就能到这里。",
+    "j2.review.collectedOn":
+        "收集于 {date}",
+    "j2.review.tilt":
+        "自转轴倾角",
+    "j2.review.backwards":
+        "逆向自转",
+    "j2.review.radius":
+        "半径",
+    "j2.review.year":
+        "绕太阳一圈",
+    "j2.review.moonYear":
+        "绕地球一圈",
+    "j2.review.days":
+        "{n} 天",
+    "j2.review.distance":
+        "今天离太阳",
+    "j2.review.axisNote":
+        "白线：自转轴。虚线：指向北黄极。",
+    "j2.review.spinNote":
+        "3D 中自转被加快，方便看清。",
+    "j2.review.inSystem":
+        "在太阳系中查看",
+    "j2.review.alt":
+        "{name}，{date}",
+    "j2.sunWarn":
+        "永远不要直视太阳。",
+    "j2.chip":
+        "奇普",
+    "j2.chip.earth":
+        "地轴倾斜 23.44 度，所以有四季。",
+    "j2.chip.moon":
+        "月球总是同一面朝向地球。",
+    "j2.chip.mars":
+        "火星是红色的，因为土壤里有铁锈。",
+    "j2.chip.venus":
+        "金星在厚厚的云层下逆向自转。",
+    "j2.chip.mercury":
+        "水星离太阳最近，一年只有 88 天。",
+    "j2.chip.jupiter":
+        "大红斑是一场比地球还大的风暴。",
+    "j2.chip.saturn":
+        "土星环由冰和岩石组成，环绕赤道。",
+    "j2.chip.uranus":
+        "天王星侧躺着，几乎是滚着绕太阳转。",
+    "j2.chip.neptune":
+        "海王星是蓝色的，因为有甲烷气体。",
+    "j2.chip.sun":
+        "太阳光大约 8 分钟才到达地球。",
+
+    // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "还剩 {days} 天 · 本周的 XP 也会推动飞船前进",
+    "j3.week.done":
+        "本周目标达成！XP 会继续推动飞船。",
+    "j3.motto":
+        "心中的世界，还是脑中的世界",
+    "j3.born":
+        "{name} 拥有了自己的地球！邀请朋友一起登船吧。",
+    "j3.stage.earth":
+        "地球",
+    "j3.stage.moon":
+        "月球",
+    "j3.stage.mars":
+        "火星",
+    "j3.stage.venus":
+        "金星",
+    "j3.stage.mercury":
+        "水星",
+    "j3.stage.jupiter":
+        "木星",
+    "j3.stage.saturn":
+        "土星",
+    "j3.stage.uranus":
+        "天王星",
+    "j3.stage.neptune":
+        "海王星",
+    "j3.stage.sun":
+        "太阳",
+    "j3.chip.earth":
+        "地球完成啦！风、雨、树木和村庄现在一起运转。",
+    "j3.chip.moon":
+        "月球加入收藏！那里的重力只有地球的约六分之一。",
+    "j3.chip.mars":
+        "火星是红色的，因为有铁锈尘埃。我们的飞船收集到它了！",
+    "j3.chip.venus":
+        "金星因为浓厚的二氧化碳大气，温度超过400°C。收集完成！",
+    "j3.chip.mercury":
+        "水星离太阳最近，一年只有88天。已加入收藏！",
+    "j3.chip.jupiter":
+        "木星是太阳系最大的行星。大红斑是一场巨大的风暴！",
+    "j3.chip.saturn":
+        "土星环全是冰和岩石。我们的飞船收集完成！",
+    "j3.chip.uranus":
+        "天王星倾斜近98°，像是绕着太阳滚动。本阶段完成！",
+    "j3.chip.neptune":
+        "海王星上的风是太阳系中最强的。收集完成！",
+    "j3.chip.sun":
+        "太阳是离我们最近的恒星。第一季全部完成！",
+    "j3.road.done":
+        "已完成",
+    "j3.road.current":
+        "进行中",
+    "j3.road.waiting":
+        "建造中",
+    "j3.road.later":
+        "尚未到达",
+    "j3.hub.title":
+        "太阳系之旅",
+    "j3.hub.stageOf":
+        "第 {n}/{total} 站",
+    "j3.hub.seasonDone":
+        "第一季完成：整个太阳系！",
+    "j3.hub.seasonDoneNote":
+        "第二季将带飞船前往银河系。XP 会继续累积。",
+    "j3.hub.building":
+        "飞船正在为前往{stage}而建造",
+    "j3.hub.buildingDate":
+        "预计 {date} 开放。XP 会继续累积，开放后立即计入。",
+    "j3.hub.buildingSoon":
+        "新阶段即将开放。XP 会继续累积。",
+    "j3.hub.challengeEarth":
+        "挑战：完整解锁地球",
+    "j3.hub.challenge":
+        "挑战：收集{stage}",
+    "j3.hub.ruleGroup":
+        "每人贡献 {xp} XP · 按 {n} 人计算",
+    "j3.hub.ruleSolo":
+        "单人飞船：本阶段 {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "玩游戏贡献 XP",
+    "j3.hub.road":
+        "10 站之路",
+    "j3.hub.collection":
+        "收藏",
+    "j3.hub.collectionNone":
+        "暂时为空。完成地球后，它就是第一个收藏的行星。",
+    "j3.hub.system":
+        "按真实坐标查看太阳系",
+    "j3.hub.passport":
+        "护照",
+    "j3.passport.title":
+        "护照 · 10 枚印章",
+    "j3.passport.count":
+        "{n}/{total} 枚印章",
+    "j3.passport.share":
+        "分享",
+    "j3.share.opening":
+        "正在打开太阳系之旅…",
+    "j3.share.me":
+        "我",
+    "j3.share.family":
+        "我们家",
+    "j3.share.group":
+        "{name} 小组",
+    "j3.share.text":
+        "{who}在 Game9K 上探索完了{stage} · 第 {n}/{total} 站！心中的世界，还是脑中的世界。",
+    "j3.moment.skip":
+        "跳过",
+    "j3.moment.stage":
+        "第 {n}/{total} 站",
+    "j3.moment.title":
+        "已收集{stage}！",
+    "j3.moment.orderGroup":
+        "第 {n} 个完成本阶段的好友组",
+    "j3.moment.orderFamily":
+        "第 {n} 个完成本阶段的家庭",
+    "j3.moment.orderSolo":
+        "第 {n} 艘完成本阶段的单人飞船",
+    "j3.moment.signal":
+        "来自{stage}的信号正在闪烁…",
+    "j3.moment.signalEnd":
+        "在太阳系边缘，第二季正在等待…",
+    "j3.moment.share":
+        "分享卡片",
+    "j3.moment.review":
+        "回顾{stage}",
+    "j3.moment.continue":
+        "继续",
+    "j3.me.title":
+        "你的飞船",
+    "j3.me.firstStep":
+        "玩完一局，飞船就能获得第一份 XP。无需账号。",
+    "j3.me.groups":
+        "你的小组飞船",
+    "j3.me.groupsNone":
+        "加入好友组或家庭组，还能拥有小组飞船。",
+    "j3.me.groupsCta":
+        "好友组",
+    "j3.me.family":
+        "家庭 · {n} 人",
+    "j3.me.friends":
+        "好友 · {n} 人",
+    "j3.group.title":
+        "{name} 的旅程",
+    "j3.err.load":
+        "旅程加载失败。请重试，或先玩一局游戏。",
+    "j3.err.retry":
+        "重试",
+    "j3.home.title":
+        "你的飞船 · 太阳系之旅",
+    "j3.home.line":
+        "第 {n}/{total} 站 · {stage}",
+    "j3.home.fresh":
+        "刚收集到{stage}！点击查看。",
+    "j3.home.goal":
+        "当前挑战",
+
+    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "新小组从地球开始旅程。",
+    "j4.settings.family":
+        "家庭小组没有问候语，也永远不会出现在 9K 地图上。",
+    "j4.stage.earth":
+        "地球",
+    "j4.stage.moon":
+        "月球",
+    "j4.stage.mars":
+        "火星",
+    "j4.stage.venus":
+        "金星",
+    "j4.stage.mercury":
+        "水星",
+    "j4.stage.jupiter":
+        "木星",
+    "j4.stage.saturn":
+        "土星",
+    "j4.stage.uranus":
+        "天王星",
+    "j4.stage.neptune":
+        "海王星",
+    "j4.stage.sun":
+        "太阳",
+    "j4.stage.finished":
+        "第 1 季已完成",
+    "j4.universe.intro":
+        "每个小组都是一艘穿越太阳系 10 个阶段的飞船。这里是每个阶段上的飞船数量。",
+    "j4.universe.road":
+        "10 个阶段的航线",
+    "j4.universe.total":
+        "{n} 艘飞船正在旅途中",
+    "j4.universe.ships":
+        "艘飞船",
+    "j4.universe.stage":
+        "第 {n} 阶段 · {name}",
+    "j4.universe.building":
+        "飞船正在建造中",
+    "j4.universe.expected":
+        "预计 {date}",
+    "j4.universe.stageNo":
+        "第 {n} 阶段",
+    "j4.universe.buildingShort":
+        "建造中",
+    "j4.universe.roadNote":
+        "飞船包括好友小组、家庭小组和单人玩家。只统计总数，不显示任何名字。",
+    "j4.universe.stamps":
+        "印章：{done}/{all} 个阶段",
+    "j4.universe.sort.stage":
+        "走得最远",
+    "j4.universe.groupsTitle":
+        "地图上的好友小组",
+    "j4.universe.groupsNote":
+        "仅显示开启了“在地图上显示”的好友小组。家庭小组永远不会显示。",
+    "j4.universe.empty":
+        "还没有好友小组在地图上显示。",
+    "j4.universe.signIn":
+        "登录后可查看地图上的好友小组并送出爱心。",
+    "j4.decor.noel":
+        "🎄 圣诞装饰",
+    "j4.decor.tet":
+        "🌸 春节装饰",
+    "j4.decor.trungthu":
+        "🏮 中秋装饰",
+    "j4.decor.until":
+        "{date} 后自动收起",
+    "j4.decor.item.fir_star":
+        "带星星的冷杉树",
+    "j4.decor.item.roof_snow":
+        "屋顶上的雪",
+    "j4.decor.item.string_lights":
+        "闪烁的彩灯串",
+    "j4.decor.item.mai_tree":
+        "黄梅树",
+    "j4.decor.item.dao_tree":
+        "粉色桃花",
+    "j4.decor.item.red_lanterns":
+        "红灯笼",
+    "j4.decor.item.star_lantern":
+        "星星灯笼",
+    "j4.decor.item.mooncake":
+        "月饼",
+    "j4.decor.item.full_moon":
+        "满月",
+    "j4.story.progress":
+        "已完成 {done}/{all} 个阶段",
+    "j4.story.locked":
+        "飞船到达第 {n} 阶段（{name}）时开启",
+    "j4.story.lockedText":
+        "小组的飞船到达第 {n} 阶段（{name}）时，本章开启。",
+    "j4.story.nextAt":
+        "飞船到达第 {n} 阶段（{name}）时开启下一章。一起玩来贡献 XP 吧。",
+    "j4.story.allOpen":
+        "小组已开启目前所有章节。新章节将随新阶段推出。",
     "s7.badges.title":
         "小组徽章",
     "s7.badges.planet":

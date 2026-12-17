@@ -3066,8 +3066,6 @@ const hi: Catalogue = {
     "planet.hint":
         "घुमाने के लिए खींचें, ज़ूम के लिए पिंच या स्क्रॉल करें",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "ग्रह कार्यशाला",
     "workshop.canvas":
         "समूह का 3D ग्रह: औज़ार चुनें, फिर ग्रह पर टैप करें",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const hi: Catalogue = {
         "यह ग्रह नहीं मिला, या आप समूह में नहीं हैं।",
     "workshop.err.failed":
         "ग्रह लोड नहीं हुआ। बाद में फिर कोशिश करें।",
-    "workshop.xp":
-        "समूह {xp} XP",
-    "workshop.progress":
-        "पूरा ग्रह अनलॉक: {done}/{total}",
     "workshop.viewing":
         "आप दूसरे समूह का ग्रह देख रहे हैं",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const hi: Catalogue = {
         "खुला",
     "workshop.needXp":
         "समूह के {xp} XP चाहिए",
-    "workshop.lockedTitle":
-        "{name} समूह के {xp} XP पर खुलेगा",
     "workshop.missing":
         "समूह के पास {have} XP हैं, {missing} XP और चाहिए।",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const hi: Catalogue = {
         "ग्रह पर {max} बदलाव हो चुके, जगह भर गई। पहले हटाएँ से कुछ साफ़ करें।",
     "workshop.conflict":
         "समूह में किसी ने अभी ग्रह सहेजा। नया संस्करण लोड हो रहा है…",
-    "workshop.slotsFull":
-        "अंतरिक्ष ग्रह के सभी 6 स्थान भर गए।",
-    "workshop.flat":
-        "यह डिवाइस हल्का रहने के लिए ग्रह की HD तस्वीर दिखाता है। नीचे का अनलॉक रास्ता पूरे समूह का है; बनाने के लिए तेज़ डिवाइस पर खोलें।",
-    "workshop.road":
-        "हर समूह के लिए एक ही अनलॉक रास्ता, आसान से कठिन। समूह XP सिर्फ़ बढ़ता है: हर सदस्य खेलकर रोज़ {cap} XP तक जोड़ता है।",
-    "workshop.tab.tools":
-        "औज़ार",
     "workshop.tab.view":
         "दृश्य",
-    "workshop.tab.themes":
-        "थीम",
-    "workshop.tab.space":
-        "अंतरिक्ष",
     "workshop.tab.world":
         "गाँव",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const hi: Catalogue = {
         "औज़ार चुनें, फिर रखने के लिए ग्रह पर टैप करें।",
     "workshop.tools.count":
         "({n}/{max} बदलाव)",
-    "workshop.group.nature":
-        "प्रकृति और जीवन",
-    "workshop.group.sculpt":
-        "आकार और सफ़ाई",
-    "workshop.group.village":
-        "गाँव और इमारतें",
-    "workshop.group.water":
-        "पानी और तट",
-    "workshop.group.weather":
-        "मौसम और आसमान",
     "workshop.tool.tree":
         "पेड़",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const hi: Catalogue = {
         "दिन का समय",
     "workshop.menu.rename":
         "ग्रह का नाम बदलें",
-    "workshop.menu.themes":
-        "दुनिया की थीम",
-    "workshop.menu.coords":
-        "X·Y·Z अंतरिक्ष",
     "workshop.view.orb":
         "गोला",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const hi: Catalogue = {
         "गाँव बढ़ाएँ",
     "workshop.action.tour":
         "30 सेकंड का दौरा",
-    "workshop.action.sample":
-        "3 नमूना ग्रह बनाएँ",
-    "workshop.ring.auto":
-        "थीम वाला छल्ला",
-    "workshop.ring.none":
-        "कोई छल्ला नहीं",
-    "workshop.ring.gold":
-        "सुनहरा छल्ला",
-    "workshop.ring.ice":
-        "बर्फ़ का छल्ला",
-    "workshop.ring.saturn":
-        "शनि का छल्ला",
-    "workshop.ring.zodiac":
-        "राशि छल्ला",
-    "workshop.slot":
-        "स्थान {n}",
     "workshop.soon.multiplayer":
         "ग्रुप के साथ स्नो प्लो",
     "workshop.soon.note":
         "ग्रुप के पास पर्याप्त XP होने पर यहाँ पूरे ग्रुप के लिए स्नो प्लो का एक रूम खुलेगा (एक साथ अधिकतम 4 खिलाड़ी)। तब तक कोई भी स्नो प्लो अकेले या रूम कोड से दोस्तों के साथ खेल सकता है।",
-    "workshop.cat.seasons":
-        "ऋतुएँ",
-    "workshop.cat.elements":
-        "पंच तत्व",
-    "workshop.cat.zodiac":
-        "राशियाँ",
-    "workshop.cat.holidays":
-        "त्योहार",
-    "workshop.cat.planets":
-        "सौर मंडल",
     "workshop.nav.spin":
         "ग्रह घुमाएँ",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const hi: Catalogue = {
         "उत्तर",
     "workshop.face.bottom":
         "दक्षिण",
-    "workshop.space.axes":
-        "X·Y·Z ग्रिड और अक्ष",
-    "workshop.space.frameAll":
-        "सब देखें",
-    "workshop.space.slots":
-        "अंतरिक्ष ग्रह स्थान",
-    "workshop.space.free":
-        "खाली",
-    "workshop.space.create":
-        "नया ग्रह",
-    "workshop.space.name":
-        "ग्रह का नाम",
-    "workshop.space.theme":
-        "थीम",
-    "workshop.space.ring":
-        "छल्ला",
-    "workshop.space.axis":
-        "{axis} निर्देशांक",
-    "workshop.space.radius":
-        "त्रिज्या",
-    "workshop.space.orbit":
-        "केंद्र (0, 0, 0) की परिक्रमा",
-    "workshop.space.reseed":
-        "नया भू-भाग (#{seed})",
-    "workshop.space.createAt":
-        "({x}, {y}, {z}) पर बनाएँ",
-    "workshop.space.place":
-        "रखने के लिए ग्रिड पर टैप करें",
-    "workshop.space.placing":
-        "{coord} पर रख रहे हैं — रोकने के लिए फिर टैप करें",
-    "workshop.space.list":
-        "समूह के ग्रह ({n}/{max})",
-    "workshop.space.home":
-        "घर लौटें (0, 0, 0)",
-    "workshop.space.edit":
-        "बदलें",
-    "workshop.space.done":
-        "हो गया",
-    "workshop.space.remove":
-        "{name} हटाएँ",
     "workshop.rename":
         "नाम बदलें: {name}",
     "workshop.stats":
@@ -3366,6 +3266,156 @@ const hi: Catalogue = {
         "और",
     "workshop.tourStop":
         "दौरा रोकें ({s} से.)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "अभी कोई समीक्षा नहीं।",
+    "s12.rating.first":
+        "पहली समीक्षा लिखें",
+    "s12.about.puzzle":
+        "पहेली गेम: ध्यान से देखें और हर लेवल पार करने के लिए कदम-दर-कदम सोचें।",
+    "s12.about.arcade":
+        "आर्केड गेम: आसान नियम, तेज़ प्रतिक्रिया, कुछ ही मिनटों में मज़ा।",
+    "s12.about.match3":
+        "मैच-3 गेम: टुकड़ों की जगह बदलें, एक रंग के तीन मिलाएँ और चेन बनाएँ।",
+    "s12.about.memory":
+        "याददाश्त गेम: देखें, याद रखें और कम से कम गलतियों में सही जोड़े ढूँढें।",
+    "s12.about.mahjong":
+        "टाइल मिलाने का गेम (माहजोंग सॉलिटेयर): बोर्ड साफ़ करने के लिए दो खाली एक जैसी टाइलें ढूँढें। जुआ नहीं।",
+    "s12.about.cards":
+        "एक खिलाड़ी वाले सॉलिटेयर और कार्ड पलटने के गेम: सजाएँ और याद रखें, कोई दांव नहीं।",
+    "s12.about.quiz":
+        "क्विज़ गेम: सवालों के जवाब दें और हर राउंड में कुछ नया सीखें।",
+    "s12.about.2048":
+        "नंबर जोड़ने का गेम: टाइलें खिसकाएँ, दो एक जैसे नंबर एक बन जाते हैं, कुछ चालें आगे सोचें।",
+    "s12.about.adventure":
+        "एडवेंचर गेम: दुनिया घूमें, चुनौतियाँ पार करें और एक-एक पड़ाव आगे बढ़ें।",
+    "s12.about.platform":
+        "प्लेटफ़ॉर्मर गेम: दौड़ें, बाधाओं पर कूदें और सही समय पकड़ें।",
+    "s12.about.shooter":
+        "निशाना गेम: लक्ष्य पर निशाना लगाएँ, बचें, कोई खून-खराबा नहीं।",
+    "s12.about.racing":
+        "रेसिंग गेम: रफ़्तार बढ़ाएँ, मोड़ अच्छे से लें और पहले पहुँचें।",
+    "s12.about.sports":
+        "खेल गेम: छोटे मैचों में गोल करें, फेंकें, शॉट मारें।",
+    "s12.about.stickman":
+        "स्टिकमैन गेम: स्टिक फ़िगर को लेवल पार कराएँ, तेज़ और मज़ेदार।",
+    "s12.about.girls":
+        "फ़ैशन और मेकअप गेम: कपड़े मिलाएँ, रंग चुनें, खुलकर रचें।",
+    "s12.about.other":
+        "ब्राउज़र में तुरंत खेलने वाला गेम, कुछ इंस्टॉल नहीं करना।",
+    "s12.about.original":
+        "प्रकाशक का मूल विवरण (अंग्रेज़ी)",
+    "s12.strip.level":
+        "लेवल {level} · {xp} XP",
+    "s12.strip.best":
+        "आपका रिकॉर्ड: {score}",
+    "s12.strip.noBest":
+        "रिकॉर्ड बनाने के लिए एक राउंड खेलें",
+    "s12.strip.signIn":
+        "प्रगति सहेजने के लिए साइन इन करें",
+    "s12.result.toBest":
+        "रिकॉर्ड तोड़ने के लिए {n} अंक और",
+    "s12.result.toBestTime":
+        "रिकॉर्ड तोड़ने के लिए {n} सेकंड और तेज़",
+    "s12.result.zero":
+        "इस राउंड में अंक नहीं मिले। फिर कोशिश करें!",
+    "s12.result.top":
+        "आज इस गेम के खिलाड़ियों में शीर्ष {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · अंक, रिकॉर्ड, चुनौती",
+    "s12.home.scoredSub":
+        "हर राउंड में अंक और XP; रिकॉर्ड तोड़ें, फिर दोस्तों को चुनौती भेजें।",
+    "s12.home.scoredTag":
+        "अंक वाला",
+    "s12.event.opensTomorrow":
+        "कल खुलेगा",
+    "s12.event.opensOn":
+        "{date} को खुलेगा",
+    "s12.recap.thisWeek":
+        "इस हफ़्ते, इस डिवाइस पर",
+    "s12.recap.records":
+        "नए रिकॉर्ड वाले गेम",
+    "s12.recap.beaten":
+        "तोड़े गए रिकॉर्ड",
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "आप",
+    "finder.say.genre.racing":
+        "रेसिंग",
+    "finder.say.genre.shooter":
+        "शूटिंग",
+    "finder.say.genre.action":
+        "एक्शन",
+    "finder.say.genre.sports":
+        "खेल",
+    "finder.say.genre.adventure":
+        "रोमांच",
+    "finder.why.genre.racing":
+        "रेसिंग गेम",
+    "finder.why.genre.shooter":
+        "शूटिंग, खून-खराबा नहीं",
+    "finder.why.genre.action":
+        "एक्शन गेम",
+    "finder.why.genre.sports":
+        "खेल का गेम",
+    "finder.why.genre.adventure":
+        "रोमांच, स्तर दर स्तर",
+    "finder.missing":
+        "बाकी बातों से मेल खाता {kind} गेम अभी नहीं है।",
+    "finder.noShooter":
+        "अभी कोई शूटिंग गेम मेल नहीं खाता। ये सबसे नज़दीकी एक्शन गेम हैं।",
+    "s13.sample":
+        "नमूना",
+    "s13.play":
+        "{game} खेलें",
+    "s13.signInKeep":
+        "सभी डिवाइस पर चुनौतियाँ रखने के लिए साइन इन करें",
+    "s13.mych.startTitle":
+        "3 कदम में दोस्त को चुनौती दें",
+    "s13.mych.step1":
+        "स्कोर वाला कोई Game9K गेम खेलें।",
+    "s13.mych.step2":
+        "रिज़ल्ट कार्ड पर “दोस्त को चुनौती” दबाएँ।",
+    "s13.mych.step3":
+        "लिंक भेजें। दोस्त वही गेम खेलकर आपका स्कोर पार करें।",
+    "s13.mych.orPick":
+        "या कोई और गेम चुनें",
+    "s13.mych.sampleTitle":
+        "चुनौतियाँ होने पर यह पेज",
+    "s13.mych.sampleNote":
+        "यह सिर्फ़ उदाहरण है, किसी का असली स्कोर नहीं।",
+    "s13.skills.find":
+        "{skill} गेम खोजें",
+    "s13.time.goalTitle":
+        "रोज़ का लक्ष्य",
+    "s13.time.goalAsk":
+        "आप रोज़ कितनी देर खेलना चाहते हैं?",
+    "s13.time.left":
+        "आज के लक्ष्य तक {n} मिनट बाकी।",
+    "s13.time.reached":
+        "आज का लक्ष्य पूरा। थोड़ा आँखों को आराम दें।",
+    "s13.time.goalOff":
+        "लक्ष्य हटाएँ",
+    "s13.time.goalNote":
+        "इस डिवाइस पर सहेजा गया। कुछ लॉक नहीं होता, बस आपके ध्यान रखने के लिए।",
+    "s13.time.ofGoal":
+        "लक्ष्य: {n} मिनट",
+    "s13.board.sampleTitle":
+        "समूह बोर्ड ऐसा दिखता है",
+    "s13.board.player":
+        "खिलाड़ी {name}",
+    "s13.board.sampleNote":
+        "बाकी नाम और अंक उदाहरण हैं। बोल्ड लाइन इस डिवाइस पर आपके असली अंक हैं।",
+    "s13.board.howTitle":
+        "आज ही अंक पाएँ",
+    "s13.board.how":
+        "आज हर राउंड +10 अंक (अधिकतम +50), चुनौती पूरी करने पर +100। बिना साइन इन भी अंक मिलते हैं, इस डिवाइस पर सहेजे जाते हैं।",
+    "s13.board.playToday":
+        "आज की चुनौती खेलें",
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "हर समूह 9K ब्रह्मांड का एक ग्रह है। साथ खेलें और ग्रह को बड़ा करें।",
@@ -4267,6 +4317,586 @@ const hi: Catalogue = {
         "परिवार · {n} सदस्य · {days} दिन बाकी",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+
+    // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "हमारे समूह की पृथ्वी",
+    "earth.stage":
+        "पड़ाव 1 · पृथ्वी · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} समूह XP",
+    "earth.stageDone":
+        "आपके समूह ने पृथ्वी पड़ाव पूरा किया: सब कुछ खुल गया है।",
+    "earth.open3d":
+        "3D में देखें और बनाएँ",
+    "earth.close2d":
+        "2D पर लौटें",
+    "earth.no3d":
+        "यह डिवाइस तेज़ चलने के लिए 2D दिखाता है। बनाने के लिए ज़्यादा ताकतवर डिवाइस पर खोलें।",
+    "earth.globe.alt":
+        "अभी की पृथ्वी: उजला आधा दिन है, अँधेरा आधा रात।",
+    "earth.globe.vn":
+        "वियतनाम",
+    "earth.globe.sun":
+        "सूरज ठीक ऊपर",
+    "earth.globe.tropic":
+        "कर्क/मकर रेखा",
+    "earth.globe.equator":
+        "भूमध्य रेखा",
+    "earth.globe.drag":
+        "ग्लोब घुमाने के लिए खींचें",
+    "earth.globe.credit":
+        "चित्र: NASA Blue Marble",
+    "earth.now.clock":
+        "वियतनाम का समय {time}",
+    "earth.now.day":
+        "वियतनाम में अभी दिन है",
+    "earth.now.night":
+        "वियतनाम में अभी रात है",
+    "earth.season.title":
+        "मौसम क्यों बदलते हैं",
+    "earth.season.spring":
+        "वसंत",
+    "earth.season.summer":
+        "गर्मी",
+    "earth.season.autumn":
+        "शरद",
+    "earth.season.winter":
+        "सर्दी",
+    "earth.season.now":
+        "उत्तरी गोलार्ध में अभी {season} है (खगोलीय)",
+    "earth.season.next":
+        "{event} में {days} दिन बाकी",
+    "earth.season.today":
+        "आज {event} है",
+    "earth.event.0":
+        "मार्च विषुव",
+    "earth.event.1":
+        "जून संक्रांति",
+    "earth.event.2":
+        "सितंबर विषुव",
+    "earth.event.3":
+        "दिसंबर संक्रांति",
+    "earth.season.dayLength":
+        "वियतनाम में दिन {h} घंटे {m} मिनट का है",
+    "earth.season.overhead":
+        "सूरज अक्षांश {lat}° {hemi} पर ठीक ऊपर है",
+    "earth.hemi.n":
+        "उ",
+    "earth.hemi.s":
+        "द",
+    "earth.season.alt":
+        "पृथ्वी सूरज की परिक्रमा करती है, उसकी धुरी हमेशा एक ही ओर 23.44° झुकी रहती है।",
+    "earth.season.sun":
+        "सूरज",
+    "earth.season.axis":
+        "धुरी 23.44° झुकी",
+    "earth.season.chip":
+        "झुकाव से उत्तर कभी सूरज की ओर, कभी दूर झुकता है।",
+    "earth.systems":
+        "पृथ्वी के 5 तंत्र",
+    "earth.system.wind":
+        "हवा और धूप",
+    "earth.system.water":
+        "पानी",
+    "earth.system.life":
+        "जीवन",
+    "earth.system.daynight":
+        "दिन, रात और मौसम",
+    "earth.system.people":
+        "लोग",
+    "earth.learn.wind":
+        "धूप ज़मीन और समुद्र को अलग-अलग गर्म करती है, इसी से हवा चलती है।",
+    "earth.learn.water":
+        "पानी भाप बनकर बादल बनता है, बारिश में गिरता है और समुद्र तक बहता है।",
+    "earth.learn.life":
+        "मधुमक्खियाँ परागण करती हैं, जंगल पानी रोकते हैं, पौधे ऑक्सीजन देते हैं।",
+    "earth.learn.daynight":
+        "घूमने से दिन-रात, झुकी धुरी से मौसम बनते हैं।",
+    "earth.learn.people":
+        "बढ़ते गाँव को जंगल चाहिए: जंगल बचाओ, बारिश बचाओ।",
+    "earth.systemCount":
+        "{done}/{total} चीज़ें",
+    "earth.chip":
+        "चिप",
+    "earth.chip.raise":
+        "धूप में ज़मीन समुद्र से जल्दी गर्म होती है। दिन में ठंडी हवा समुद्र से ज़मीन की ओर चलती है।",
+    "earth.chip.lower":
+        "रात में समुद्र ज़मीन से गर्म रहता है। हवा दिशा बदलकर समुद्र की ओर चलती है।",
+    "earth.chip.windmill":
+        "हवा चलती हुई वायु है। पवनचक्की हवा के धक्के को घुमाव में बदलती है।",
+    "earth.chip.sailboat":
+        "पाल हवा पकड़कर नाव को आगे धकेलते हैं। वियतनाम में सर्दी में उत्तर-पूर्वी, गर्मी में दक्षिण-पश्चिमी मानसून चलता है।",
+    "earth.chip.balloon":
+        "गर्म हवा हल्की होती है, ऊपर उठती है और गुब्बारे को साथ ले जाती है।",
+    "earth.chip.cloud":
+        "धूप पानी को भाप बनाती है। ऊपर भाप ठंडी होकर बादल बनती है; भारी होने पर बारिश होती है।",
+    "earth.chip.mountain":
+        "हवा बादलों को पहाड़ की ढलान पर ऊपर धकेलती है। ऊपर वे ठंडे होकर बरसते हैं।",
+    "earth.chip.snowcloud":
+        "ऊपर इतनी ठंड है कि पानी जमकर बर्फ़ बन जाता है। पानी के तीन रूप हैं: ठोस, तरल और भाप।",
+    "earth.chip.lake":
+        "बारिश नाला बनती है, नाला नदी, और नदी समुद्र तक जाती है। फिर धूप पानी को दोबारा भाप बनाती है।",
+    "earth.chip.rainbow":
+        "इंद्रधनुष के लिए धूप और बारिश की बूँदें चाहिए। हर बूँद धूप को कई रंगों में बाँटती है।",
+    "earth.chip.tree":
+        "पेड़ धूप, पानी और CO₂ से बढ़ते हैं। वे वह ऑक्सीजन छोड़ते हैं जिसमें हम साँस लेते हैं।",
+    "earth.chip.flower":
+        "फूल मीठे रस से मधुमक्खियों और तितलियों को बुलाते हैं। वे पराग दूसरे फूलों तक ले जाती हैं।",
+    "earth.chip.sheep":
+        "भेड़ें घास खाती हैं और घास धूप से बढ़ती है। सूरज की ऊर्जा घास से होकर भेड़ तक पहुँचती है।",
+    "earth.chip.beehive":
+        "मधुमक्खियाँ पराग एक फूल से दूसरे तक ले जाती हैं। इसी परागण से पौधों पर फल लगते हैं।",
+    "earth.chip.duck":
+        "हंसों और बत्तखों को साफ़ झील चाहिए। जंगल पानी रोकता है ताकि झील न सूखे।",
+    "earth.chip.lighthouse":
+        "पृथ्वी रोज़ एक बार अपनी धुरी पर घूमती है। सूरज से दूर वाले आधे में रात होती है और प्रकाशस्तंभ जलता है।",
+    "earth.chip.shootingstar":
+        "टूटता तारा अंतरिक्ष का एक छोटा पत्थर है। हवा में घुसते ही वह जलकर चमकता है।",
+    "earth.chip.remove":
+        "नया बनाने के लिए पुरानी जगह साफ़ करें। जंगल छोड़ना याद रखें!",
+    "earth.chip.villager":
+        "गाँव वालों को जीने के लिए साफ़ पानी, अच्छी मिट्टी और जंगल चाहिए।",
+    "earth.chip.house":
+        "पहला घर! गाँव पानी और जंगल के पास बसते हैं।",
+    "earth.chip.campfire":
+        "आग को जलने के लिए ऑक्सीजन चाहिए। हवा में लगभग 78% नाइट्रोजन और 21% ऑक्सीजन है।",
+    "earth.chip.lantern":
+        "जब गाँव पृथ्वी के अँधेरे आधे में आता है तो लालटेनें जल उठती हैं।",
+    "earth.chip.dock":
+        "घाट गाँव को समुद्र से जोड़ता है। अनुकूल हवा में नावें निकलती हैं।",
+    "earth.chip.watchtower":
+        "मीनार से जंगल दिखता है। जंगल बचाना गाँव की बारिश बचाना है।",
+    "earth.newItem":
+        "अभी खुला: {name}",
+    "earth.moreNew":
+        "और {n} चीज़ें",
+    "earth.place3d":
+        "इसे पृथ्वी पर रखने के लिए “3D में देखें” दबाएँ।",
+    "earth.time.real":
+        "असली समय",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} तब खुलेगा जब समूह पड़ाव 1 का {pct}% पूरा करेगा",
+    "earth.road":
+        "हर चीज़ तब खुलती है जब समूह पड़ाव 1 के लक्ष्य ({members} खिलाड़ियों के लिए {target} XP) का एक हिस्सा पूरा करता है। जो खुल गया वह फिर कभी बंद नहीं होता।",
+    "earth.tab.systems":
+        "तंत्र",
+    "earth.sky3d":
+        "सूरज और चाँद अभी अपनी असली दिशा में · धुरी 23.44° झुकी",
+    "earth.progress":
+        "पृथ्वी की {done}/{total} चीज़ें खुलीं",
+
+    // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "तुम्हारे यान का सौरमंडल",
+    "j2.system.lead":
+        "{date} को ग्रह सच में कहाँ हैं। बीच में सूर्य है।",
+    "j2.ship.group":
+        "समूह यान {name}",
+    "j2.ship.solo":
+        "तुम्हारा यान",
+    "j2.back":
+        "यात्रा",
+    "j2.mode.label":
+        "दूरियाँ",
+    "j2.mode.true":
+        "असली",
+    "j2.mode.easy":
+        "आसान",
+    "j2.mode.trueNote":
+        "दिख रहा है: असली। दूरियाँ पैमाने पर हैं, इसलिए भीतरी ग्रह सूर्य के बहुत पास हैं।",
+    "j2.mode.easyNote":
+        "दिख रहा है: आसान। दूरियाँ छोटी की गई हैं, पर हर दिशा और क्रम सही है।",
+    "j2.sizeNote":
+        "ग्रह असल से बड़े बनाए गए हैं। चंद्रमा पृथ्वी से असल से ज़्यादा दूर बनाया गया है।",
+    "j2.axes.title":
+        "अक्ष (क्रांतिवृत्त J2000)",
+    "j2.axes.x":
+        "X: मार्च विषुव बिंदु की ओर",
+    "j2.axes.y":
+        "Y: X से समकोण पर, पृथ्वी की कक्षा के तल में",
+    "j2.axes.z":
+        "Z: क्रांतिवृत्त के उत्तरी ध्रुव की ओर, तुम्हारी तरफ़",
+    "j2.axes.unit":
+        "इकाई AU: 1 AU = 14.96 करोड़ किमी, पृथ्वी–सूर्य की दूरी।",
+    "j2.time.label":
+        "समय में चलो",
+    "j2.time.today":
+        "आज",
+    "j2.time.play":
+        "चलाओ",
+    "j2.time.pause":
+        "रोको",
+    "j2.time.back":
+        "1 महीना पीछे",
+    "j2.time.forward":
+        "1 महीना आगे",
+    "j2.time.offset":
+        "आज से {n} दिन",
+    "j2.table.title":
+        "निर्देशांक",
+    "j2.table.body":
+        "पिंड",
+    "j2.table.dist":
+        "सूर्य से",
+    "j2.table.moon":
+        "पृथ्वी से {km} किमी",
+    "j2.table.source":
+        "इसी डिवाइस पर NASA JPL की तालिकाओं से निकाला गया, AU में।",
+    "j2.state.home":
+        "यान का घर",
+    "j2.state.collected":
+        "इकट्ठा किया",
+    "j2.state.current":
+        "मौजूदा चुनौती",
+    "j2.state.locked":
+        "अभी इकट्ठा नहीं",
+    "j2.state.waiting":
+        "जल्द खुलेगा",
+    "j2.state.waitingOn":
+        "जल्द खुलेगा · अनुमानित {date}",
+    "j2.tapHint":
+        "नाम देखने के लिए किसी ग्रह पर टैप करो।",
+    "j2.view3d":
+        "3D में देखो",
+    "j2.view2d":
+        "2D पर लौटो",
+    "j2.loading3d":
+        "3D लोड हो रहा है…",
+    "j2.failed3d":
+        "3D लोड नहीं हुआ। 2D चित्र अब भी सही है।",
+    "j2.no3d":
+        "यह डिवाइस हल्का रहने के लिए 2D दिखाता है।",
+    "j2.hint3d":
+        "घुमाने के लिए खींचो, बड़ा करने के लिए चुटकी लो या स्क्रॉल करो।",
+    "j2.legend3d":
+        "लाल: X · हरा: Y · नीला: Z (क्रांतिवृत्त का उत्तरी ध्रुव)। हर ग्रह से गुज़रती रेखा उसकी घूर्णन अक्ष है।",
+    "j2.signIn":
+        "अपने समूह का सौरमंडल देखने के लिए साइन इन करो।",
+    "j2.notMember":
+        "यह पेज सिर्फ़ समूह के सदस्यों के लिए है।",
+    "j2.error":
+        "यान की प्रगति लोड नहीं हुई। स्थितियाँ अब भी सही हैं।",
+    "j2.retry":
+        "फिर कोशिश करो",
+    "j2.play":
+        "XP जोड़ने के लिए खेलो",
+    "j2.collection.title":
+        "यान का संग्रह",
+    "j2.collection.empty":
+        "हर पूरा पड़ाव अपनी दुनिया यहाँ रखता है, दोबारा देखने के लिए।",
+    "j2.collection.open":
+        "{name} फिर से देखो",
+    "j2.review.lead":
+        "अभी के समय के लिए बना: रोशनी सूर्य की दिशा से, अक्ष का असली झुकाव।",
+    "j2.review.locked":
+        "यान ने अभी {name} इकट्ठा नहीं किया। XP जोड़ने के लिए खेलो और यहाँ पहुँचो।",
+    "j2.review.collectedOn":
+        "{date} को इकट्ठा किया",
+    "j2.review.tilt":
+        "अक्षीय झुकाव",
+    "j2.review.backwards":
+        "उल्टा घूमता है",
+    "j2.review.radius":
+        "त्रिज्या",
+    "j2.review.year":
+        "सूर्य का एक चक्कर",
+    "j2.review.moonYear":
+        "पृथ्वी का एक चक्कर",
+    "j2.review.days":
+        "{n} दिन",
+    "j2.review.distance":
+        "आज सूर्य से दूरी",
+    "j2.review.axisNote":
+        "सफ़ेद रेखा: घूर्णन अक्ष। टूटी रेखा: क्रांतिवृत्त के उत्तरी ध्रुव की ओर।",
+    "j2.review.spinNote":
+        "3D में घूमना तेज़ किया गया है ताकि दिखे।",
+    "j2.review.inSystem":
+        "सौरमंडल में देखो",
+    "j2.review.alt":
+        "{date} को {name}",
+    "j2.sunWarn":
+        "सूर्य को कभी सीधे मत देखो।",
+    "j2.chip":
+        "चिप",
+    "j2.chip.earth":
+        "पृथ्वी की अक्ष 23.44 डिग्री झुकी है, इसलिए ऋतुएँ होती हैं।",
+    "j2.chip.moon":
+        "चंद्रमा हमेशा पृथ्वी की ओर एक ही चेहरा रखता है।",
+    "j2.chip.mars":
+        "मंगल लाल है क्योंकि उसकी मिट्टी में जंग है।",
+    "j2.chip.venus":
+        "शुक्र घने बादलों के नीचे उल्टा घूमता है।",
+    "j2.chip.mercury":
+        "बुध सूर्य के सबसे पास है; उसका साल सिर्फ़ 88 दिन का है।",
+    "j2.chip.jupiter":
+        "ग्रेट रेड स्पॉट पृथ्वी से भी बड़ा तूफ़ान है।",
+    "j2.chip.saturn":
+        "शनि के छल्ले बर्फ़ और चट्टान के हैं, भूमध्य रेखा के चारों ओर।",
+    "j2.chip.uranus":
+        "अरुण करवट लेटा है, मानो सूर्य के चारों ओर लुढ़कता हो।",
+    "j2.chip.neptune":
+        "वरुण मीथेन गैस की वजह से नीला है।",
+    "j2.chip.sun":
+        "सूर्य की रोशनी को पृथ्वी तक आने में लगभग 8 मिनट लगते हैं।",
+
+    // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "{days} दिन बाकी · इस हफ़्ते का XP यान को भी आगे बढ़ाता है",
+    "j3.week.done":
+        "हफ़्ते का लक्ष्य पूरा! XP यान को आगे बढ़ाता रहेगा।",
+    "j3.motto":
+        "दिल में या दिमाग़ में एक दुनिया",
+    "j3.born":
+        "{name} की अपनी पृथ्वी तैयार है! दोस्तों को यान पर बुलाएँ।",
+    "j3.stage.earth":
+        "पृथ्वी",
+    "j3.stage.moon":
+        "चंद्रमा",
+    "j3.stage.mars":
+        "मंगल",
+    "j3.stage.venus":
+        "शुक्र",
+    "j3.stage.mercury":
+        "बुध",
+    "j3.stage.jupiter":
+        "बृहस्पति",
+    "j3.stage.saturn":
+        "शनि",
+    "j3.stage.uranus":
+        "अरुण",
+    "j3.stage.neptune":
+        "वरुण",
+    "j3.stage.sun":
+        "सूर्य",
+    "j3.chip.earth":
+        "पृथ्वी पूरी हुई! हवा, बारिश, पेड़ और गाँव अब साथ चलते हैं।",
+    "j3.chip.moon":
+        "चंद्रमा संग्रह में आ गया! वहाँ गुरुत्व पृथ्वी का लगभग 1/6 ही है।",
+    "j3.chip.mars":
+        "मंगल लोहे के जंग वाली धूल से लाल है। हमारे यान ने इसे पा लिया!",
+    "j3.chip.venus":
+        "घनी CO₂ हवा के कारण शुक्र 400°C से ज़्यादा गर्म है। मिल गया!",
+    "j3.chip.mercury":
+        "बुध सूर्य के सबसे पास है, उसका एक साल सिर्फ़ 88 दिन। संग्रह में आ गया!",
+    "j3.chip.jupiter":
+        "बृहस्पति सबसे बड़ा ग्रह है। ग्रेट रेड स्पॉट एक विशाल तूफ़ान है!",
+    "j3.chip.saturn":
+        "शनि के छल्ले बर्फ़ और चट्टान से बने हैं। हमारे यान ने इसे पा लिया!",
+    "j3.chip.uranus":
+        "अरुण लगभग 98° झुका है, जैसे सूर्य के चारों ओर लुढ़क रहा हो। चरण पूरा!",
+    "j3.chip.neptune":
+        "वरुण पर सौरमंडल की सबसे तेज़ हवाएँ चलती हैं। मिल गया!",
+    "j3.chip.sun":
+        "सूर्य हमारा सबसे नज़दीकी तारा है। पूरा सीज़न 1 पूरा हुआ!",
+    "j3.road.done":
+        "पूरा",
+    "j3.road.current":
+        "जारी",
+    "j3.road.waiting":
+        "बन रहा है",
+    "j3.road.later":
+        "अभी नहीं",
+    "j3.hub.title":
+        "सौरमंडल की यात्रा",
+    "j3.hub.stageOf":
+        "चरण {n}/{total}",
+    "j3.hub.seasonDone":
+        "सीज़न 1 पूरा: पूरा सौरमंडल!",
+    "j3.hub.seasonDoneNote":
+        "सीज़न 2 यान को आकाशगंगा ले जाएगा। XP जुड़ता रहेगा।",
+    "j3.hub.building":
+        "{stage} के लिए यान बन रहा है",
+    "j3.hub.buildingDate":
+        "{date} को खुलने की उम्मीद। XP जुड़ता रहेगा और खुलते ही गिना जाएगा।",
+    "j3.hub.buildingSoon":
+        "नया चरण जल्द खुलेगा। XP जुड़ता रहेगा।",
+    "j3.hub.challengeEarth":
+        "चुनौती: पूरी पृथ्वी खोलें",
+    "j3.hub.challenge":
+        "चुनौती: {stage} पाएँ",
+    "j3.hub.ruleGroup":
+        "हर व्यक्ति {xp} XP · {n} लोग गिने गए",
+    "j3.hub.ruleSolo":
+        "एक व्यक्ति का यान: इस चरण के लिए {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "XP जोड़ने के लिए खेलें",
+    "j3.hub.road":
+        "10 चरणों का रास्ता",
+    "j3.hub.collection":
+        "संग्रह",
+    "j3.hub.collectionNone":
+        "अभी खाली है। पृथ्वी पूरी करें, वही पहला ग्रह बनेगी।",
+    "j3.hub.system":
+        "असली स्थिति में सौरमंडल देखें",
+    "j3.hub.passport":
+        "पासपोर्ट",
+    "j3.passport.title":
+        "पासपोर्ट · 10 मुहरें",
+    "j3.passport.count":
+        "{n}/{total} मुहरें",
+    "j3.passport.share":
+        "शेयर करें",
+    "j3.share.opening":
+        "सौरमंडल की यात्रा खुल रही है…",
+    "j3.share.me":
+        "मैंने",
+    "j3.share.family":
+        "मेरे परिवार ने",
+    "j3.share.group":
+        "{name} समूह ने",
+    "j3.share.text":
+        "{who} Game9K पर {stage} की खोज पूरी की · चरण {n}/{total}! दिल में या दिमाग़ में एक दुनिया।",
+    "j3.moment.skip":
+        "छोड़ें",
+    "j3.moment.stage":
+        "चरण {n}/{total}",
+    "j3.moment.title":
+        "{stage} मिल गया!",
+    "j3.moment.orderGroup":
+        "यह चरण पूरा करने वाला {n}वाँ दोस्तों का समूह",
+    "j3.moment.orderFamily":
+        "यह चरण पूरा करने वाला {n}वाँ परिवार",
+    "j3.moment.orderSolo":
+        "यह चरण पूरा करने वाला {n}वाँ एकल यान",
+    "j3.moment.signal":
+        "{stage} से एक संकेत टिमटिमा रहा है…",
+    "j3.moment.signalEnd":
+        "सौरमंडल के पार, सीज़न 2 इंतज़ार कर रहा है…",
+    "j3.moment.share":
+        "कार्ड शेयर करें",
+    "j3.moment.review":
+        "{stage} फिर देखें",
+    "j3.moment.continue":
+        "जारी रखें",
+    "j3.me.title":
+        "आपका यान",
+    "j3.me.firstStep":
+        "एक राउंड पूरा करें और यान को पहला XP मिलेगा। खाते की ज़रूरत नहीं।",
+    "j3.me.groups":
+        "आपके समूह के यान",
+    "j3.me.groupsNone":
+        "दोस्तों या परिवार के समूह से जुड़ें, समूह का यान भी मिलेगा।",
+    "j3.me.groupsCta":
+        "दोस्तों के समूह",
+    "j3.me.family":
+        "परिवार · {n} लोग",
+    "j3.me.friends":
+        "दोस्त · {n} लोग",
+    "j3.group.title":
+        "{name} की यात्रा",
+    "j3.err.load":
+        "यात्रा लोड नहीं हुई। फिर कोशिश करें या पहले कोई गेम खेलें।",
+    "j3.err.retry":
+        "फिर कोशिश करें",
+    "j3.home.title":
+        "आपका यान · सौरमंडल की यात्रा",
+    "j3.home.line":
+        "चरण {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "अभी {stage} मिला! देखने के लिए टैप करें।",
+    "j3.home.goal":
+        "मौजूदा चुनौती",
+
+    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "नया समूह अपनी यात्रा पृथ्वी से शुरू करता है।",
+    "j4.settings.family":
+        "परिवार समूह का कोई अभिवादन नहीं होता और वह 9K मानचित्र पर कभी नहीं दिखता।",
+    "j4.stage.earth":
+        "पृथ्वी",
+    "j4.stage.moon":
+        "चंद्रमा",
+    "j4.stage.mars":
+        "मंगल",
+    "j4.stage.venus":
+        "शुक्र",
+    "j4.stage.mercury":
+        "बुध",
+    "j4.stage.jupiter":
+        "बृहस्पति",
+    "j4.stage.saturn":
+        "शनि",
+    "j4.stage.uranus":
+        "अरुण (यूरेनस)",
+    "j4.stage.neptune":
+        "वरुण (नेप्च्यून)",
+    "j4.stage.sun":
+        "सूर्य",
+    "j4.stage.finished":
+        "सीज़न 1 पूरा",
+    "j4.universe.intro":
+        "हर समूह एक यान है जो सौरमंडल के 10 पड़ावों से गुज़रता है। यहाँ हर पड़ाव पर यानों की संख्या है।",
+    "j4.universe.road":
+        "10 पड़ावों का रास्ता",
+    "j4.universe.total":
+        "{n} यान यात्रा पर",
+    "j4.universe.ships":
+        "यान",
+    "j4.universe.stage":
+        "पड़ाव {n} · {name}",
+    "j4.universe.building":
+        "यान बनाया जा रहा है",
+    "j4.universe.expected":
+        "अनुमानित {date}",
+    "j4.universe.stageNo":
+        "पड़ाव {n}",
+    "j4.universe.buildingShort":
+        "निर्माण जारी",
+    "j4.universe.roadNote":
+        "यानों में दोस्तों के समूह, परिवार समूह और अकेले खिलाड़ी शामिल हैं। केवल कुल गिनती दिखती है, किसी का नाम नहीं।",
+    "j4.universe.stamps":
+        "मुहरें: {done}/{all} पड़ाव",
+    "j4.universe.sort.stage":
+        "सबसे आगे",
+    "j4.universe.groupsTitle":
+        "मानचित्र पर दोस्तों के समूह",
+    "j4.universe.groupsNote":
+        "केवल वे दोस्तों के समूह जिन्होंने “मानचित्र पर दिखाएँ” चालू किया है। परिवार समूह कभी नहीं दिखते।",
+    "j4.universe.empty":
+        "अभी तक किसी दोस्तों के समूह ने मानचित्र पर दिखना चालू नहीं किया है।",
+    "j4.universe.signIn":
+        "मानचित्र पर दोस्तों के समूह देखने और दिल देने के लिए साइन इन करें।",
+    "j4.decor.noel":
+        "🎄 क्रिसमस की सजावट",
+    "j4.decor.tet":
+        "🌸 चंद्र नववर्ष की सजावट",
+    "j4.decor.trungthu":
+        "🏮 मध्य-शरद उत्सव की सजावट",
+    "j4.decor.until":
+        "{date} के बाद अपने-आप हट जाएँगी",
+    "j4.decor.item.fir_star":
+        "तारे वाला देवदार",
+    "j4.decor.item.roof_snow":
+        "छतों पर बर्फ़",
+    "j4.decor.item.string_lights":
+        "टिमटिमाती लड़ियाँ",
+    "j4.decor.item.mai_tree":
+        "पीला खुबानी फूल",
+    "j4.decor.item.dao_tree":
+        "गुलाबी आड़ू फूल",
+    "j4.decor.item.red_lanterns":
+        "लाल लालटेन",
+    "j4.decor.item.star_lantern":
+        "तारे वाली लालटेन",
+    "j4.decor.item.mooncake":
+        "मूनकेक",
+    "j4.decor.item.full_moon":
+        "पूर्णिमा का चाँद",
+    "j4.story.progress":
+        "{done}/{all} पड़ाव पूरे",
+    "j4.story.locked":
+        "यान के पड़ाव {n}: {name} पहुँचने पर खुलेगा",
+    "j4.story.lockedText":
+        "यह अध्याय तब खुलेगा जब समूह का यान पड़ाव {n}: {name} पहुँचेगा।",
+    "j4.story.nextAt":
+        "अगला अध्याय तब खुलेगा जब यान पड़ाव {n}: {name} पहुँचेगा। साथ खेलकर XP जोड़ें।",
+    "j4.story.allOpen":
+        "समूह ने अभी तक के सभी अध्याय खोल लिए हैं। नए अध्याय नए पड़ावों के साथ आएँगे।",
     "s7.badges.title":
         "समूह बैज",
     "s7.badges.planet":

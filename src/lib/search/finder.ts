@@ -5,7 +5,7 @@ import { minAge } from '@/src/data/age-ratings';
 import { searchArcadeGames } from '@/src/lib/searchArcade';
 import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
-import { ASK_VALUES, askValues, foldAsk, readAsk, without, type Ask, type AskValue, type Skill } from './ask';
+import { ASK_VALUES, askValues, foldAsk, readAsk, without, type Ask, type AskValue, type Genre, type Skill } from './ask';
 
 /**
  * The game finder, server half: picks from the selection for a question read
@@ -32,6 +32,11 @@ export interface FinderAnswer {
     /** Per value: the question without it, for the chip's remove link. */
     withoutValue: Partial<Record<AskValue, string>>;
     picks: FinderPick[];
+    /**
+     * Kinds asked for that no pick is of ("bắn súng" when the selection has no
+     * shooting game for this age): the answer says so instead of pretending.
+     */
+    missing: AskValue[];
 }
 
 /** Chip phrases in every language, so a chip tapped in any language reads back. */
@@ -66,6 +71,42 @@ const SKILL_WORDS: Record<Skill, string[]> = {
     REFLEX: ['run', 'rush', 'dash', 'jump', 'race', 'racing'],
     CREATIVITY: ['dress', 'design', 'paint', 'color', 'coloring', 'cook', 'cooking', 'decorate', 'makeup', 'fashion'],
 };
+/**
+ * S13 · What makes a game one of a kind: its shelf, or a word of its title.
+ * A word of the title counts for more than the shelf (an arcade shelf holds
+ * cafés as well as ninjas). Shooting stays bloodless: the selection holds no
+ * gore (the curation gate), so "bắn" means bubbles, stars, tanks and targets.
+ */
+export const GENRE_MATCH: Record<Genre, { shelves: PlayComboCategoryId[]; words: string[] }> = {
+    racing: {
+        shelves: ['racing'],
+        words: ['race', 'racing', 'racer', 'car', 'cars', 'drift', 'moto', 'motocross', 'motorbike', 'motorbikes', 'kart', 'driving', 'drive', 'driver', 'truck', 'bike', 'freeway', 'rider', 'dua xe', 'xe'],
+    },
+    shooter: {
+        shelves: ['shooter'],
+        words: ['shoot', 'shooter', 'shooting', 'shot', 'gun', 'sniper', 'tank', 'tanks', 'cannon', 'archer', 'archery', 'ban'],
+    },
+    action: {
+        shelves: ['shooter', 'stickman', 'arcade'],
+        words: ['fight', 'fighter', 'fighting', 'battle', 'battles', 'ninja', 'hero', 'heroes', 'attack', 'defend', 'defense', 'war', 'warrior', 'knight', 'knights', 'bomber', 'bomb', 'smash', 'dragon', 'dragons', 'sword', 'stickman'],
+    },
+    sports: {
+        shelves: ['sports'],
+        words: ['soccer', 'football', 'basketball', 'basket', 'penalty', 'golf', 'tennis', 'hoops', 'goal', 'sport', 'sports', 'volleyball', 'badminton', 'bong da'],
+    },
+    adventure: {
+        shelves: ['adventure', 'platform'],
+        words: ['adventure', 'run', 'runner', 'jump', 'quest', 'odyssey', 'world', 'escape', 'explorer'],
+    },
+};
+
+/** How well a game is of a kind: 0 not at all, 3 by shelf, 5 by title, 8 both. */
+export function genreFit(game: Pick<PlayComboGame, 'title' | 'category'>, genre: Genre): number {
+    const { shelves, words: named } = GENRE_MATCH[genre];
+    const title = words(game.title);
+    return (shelves.includes(game.category) ? 3 : 0) + (named.some((w) => title.includes(` ${w} `)) ? 5 : 0);
+}
+
 const KID_FRIENDLY: PlayComboCategoryId[] = ['memory', 'quiz', 'puzzle', 'girls', '2048', 'match3'];
 /** With a child and no age given, keep to games with no age floor. */
 const KID_DEFAULT_AGE = 7;
@@ -97,12 +138,16 @@ export function answerRead(read: Ask, { hidden = [], ratings = {} }: FinderOptio
 
     const topic = read.rest.length >= 2 ? searchArcadeGames(read.rest, Number.MAX_SAFE_INTEGER) : [];
     const topicRank = new Map(topic.map((g, i) => [g.id, i]));
-    const answer: FinderAnswer = { values, age: read.age, rest: read.rest, withoutValue, picks: [] };
+    const answer: FinderAnswer = { values, age: read.age, rest: read.rest, withoutValue, picks: [], missing: [] };
     if (!values.length) return answer;
+    const genres = read.genres ?? [];
+    const notGenres = read.notGenres ?? [];
+    // No shooting game fits: the nearest are action games, said as such.
+    const stand = (g: Genre): Genre[] => (g === 'shooter' && !genres.includes('action') ? ['shooter', 'action'] : [g]);
 
     const hiddenSet = new Set(hidden);
     const ageCap = read.company === 'kid' ? (read.age ?? KID_DEFAULT_AGE) : 12;
-    const scored: Array<{ game: PlayComboGame; why: FinderWhy[]; score: number; order: number }> = [];
+    const scored: Array<{ game: PlayComboGame; why: FinderWhy[]; score: number; order: number; direct: number }> = [];
 
     playComboGames.forEach((game, order) => {
         if (hiddenSet.has(game.id)) return;
@@ -110,9 +155,23 @@ export function answerRead(read: Ask, { hidden = [], ratings = {} }: FinderOptio
         if (age > ageCap) return;
         if (read.company === 'two' && !forTwo(game)) return;
         if (read.rest && topic.length && !topicRank.has(game.id)) return;
+        if (notGenres.some((g) => genreFit(game, g) > 0)) return;
 
         const why: FinderWhy[] = [];
         let score = 0;
+        // Kinds named are a hard rule too: a racing question shows racing games.
+        let direct = 0;
+        if (genres.length) {
+            let any = false;
+            for (const g of genres) {
+                const fit = genreFit(game, g);
+                if (fit) { why.push(`genre.${g}`); score += fit; any = true; direct++; continue; }
+                const near = stand(g)[1];
+                const nearFit = near && !why.includes(`genre.${near}`) ? genreFit(game, near) : 0;
+                if (nearFit) { why.push(`genre.${near}`); score += nearFit / 2; any = true; }
+            }
+            if (!any) return;
+        }
         if (read.company === 'two') { why.push('company.two'); score += 6; }
         if (read.company === 'kid') { why.push('company.kid'); score += KID_FRIENDLY.includes(game.category) ? 2 : 1; }
         if (read.skill) {
@@ -125,12 +184,36 @@ export function answerRead(read: Ask, { hidden = [], ratings = {} }: FinderOptio
         if (read.time && TIME[read.time].includes(game.category)) { why.push(`time.${read.time}`); score += 2; }
         if (topicRank.has(game.id)) { why.push('topic'); score += 6 - Math.min(5, topicRank.get(game.id)! / 4); }
         if (!why.length) return;
-        scored.push({ game, why, score, order });
+        scored.push({ game, why, score, order, direct });
     });
 
-    scored.sort((a, b) => b.why.length - a.why.length || b.score - a.score || a.order - b.order);
-    answer.picks = scored.slice(0, FINDER_PICKS).map(({ game, why }) => ({ game: { ...game, description: '' }, why }));
+    // A game of the kind asked beats a stand-in (an action game for "bắn súng").
+    scored.sort((a, b) => b.direct - a.direct || b.why.length - a.why.length || b.score - a.score || a.order - b.order);
+    const chosen = genres.length > 1 ? takeTurns(scored, genres.map(stand)) : scored.slice(0, FINDER_PICKS);
+    answer.picks = chosen.map(({ game, why }) => ({ game: { ...game, description: '' }, why }));
+    answer.missing = genres
+        .filter((g) => !answer.picks.some((p) => p.why.includes(`genre.${g}`)))
+        .map((g) => `genre.${g}` as AskValue);
     return answer;
+}
+
+/**
+ * Several kinds asked ("đua xe với bắn nhau"): the kinds take turns, each in
+ * its own best-first order, so the answer is not eight racing games. A game of
+ * two kinds counts for the first.
+ */
+function takeTurns<T extends { why: FinderWhy[] }>(scored: T[], kinds: Genre[][]): T[] {
+    const queues = kinds.map((tags) => scored.filter((s) => tags.some((g) => s.why.includes(`genre.${g}`))));
+    const out: T[] = [];
+    const seen = new Set<T>();
+    for (let round = 0; out.length < FINDER_PICKS && queues.some((q) => q.length); round++) {
+        for (const q of queues) {
+            while (q.length && seen.has(q[0])) q.shift();
+            const next = q.shift();
+            if (next && out.length < FINDER_PICKS) { out.push(next); seen.add(next); }
+        }
+    }
+    return out;
 }
 
 /** The plan axis (gamePlanIntent vocabulary) a skill stands for. */

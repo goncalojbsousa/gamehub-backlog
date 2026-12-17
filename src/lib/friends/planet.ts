@@ -1,20 +1,24 @@
 /**
- * S1 · Group planets on the server (design N2–N8, N11; docs/nghiep-vu/14-hanh-tinh-nhom.md).
+ * S1 · Group planets on the server (design N2–N8, N11; docs/nghiep-vu/14-hanh-tinh-nhom.md),
+ * changed by J4 (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md mục 4a, màn H6):
  *
- *  - coordinates: given at birth (or the first time an older group's page opens), moved once in 24 h;
+ *  - every group's planet is the Earth: no more coordinates or themes. The old columns
+ *    ("posX/Y/Z", "posChangedAt", "planetTheme") stay in the database and are no longer
+ *    read or written; `PlanetView` keeps its fields (pos and sign are always null);
  *  - weekly goal and level: read from the XP ledger (60 XP a member a day), written to
- *    "GroupPlanetWeek", "FriendGroup"."planetXp"/"planetLevel" and "GroupPlanetLevelUp";
- *  - group streak, planet settings (owner and up to two deputies) and the change log.
+ *    "GroupPlanetWeek", "FriendGroup"."planetXp"/"planetLevel" and "GroupPlanetLevelUp".
+ *    The journey (src/lib/journey) counts "planetXp", so the two groups that already
+ *    exist keep their XP and start at stage 1;
+ *  - group streak, planet settings (owner and up to two deputies), seasonal decorations
+ *    and the change log.
  *
  * Every write that can level a planet up runs under a lock on the group row,
  * so two members opening the page at once cannot raise it twice.
  */
 
-import { randomInt } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
-import { groupPlanetTheme } from '@/src/lib/planet/themes';
-import { birthTheme, canMove, MOVE_WINDOW_MS, planetSign, posText, withFreshPos, type PlanetSign, type Pos } from '@/src/lib/planet/coords';
+import type { PlanetSign, Pos } from '@/src/lib/planet/coords';
 import {
     addDays,
     daysLeft,
@@ -31,22 +35,24 @@ import {
     type DayXp,
     type GroupStreak,
 } from '@/src/lib/planet/progress';
-import { decorationsUpTo, isGroupTheme, unlockedThemes, type PlacedDecoration } from './planet-rewards';
+import { decorationsUpTo, type PlacedDecoration } from './planet-rewards';
 import { type GroupKind } from './rules';
 import { cleanGreeting } from './planet-text';
+import { seasonalDecorOn, type SeasonalDecor } from './seasonal-decor';
 import { FriendsError } from './server';
 
 type Tx = Prisma.TransactionClient;
 
 export { GREETING_MAX } from './planet-text';
 export const MAX_DEPUTIES = 2;
+/** MOVED and THEME stay readable in old logs; nothing writes them any more. */
 export const LOG_ACTIONS = ['BORN', 'MOVED', 'THEME', 'GREETING', 'MAP_ON', 'MAP_OFF', 'DEPUTY_ADD', 'DEPUTY_REMOVE', 'LEVEL_UP', 'NAME'] as const;
 export type LogAction = (typeof LOG_ACTIONS)[number];
+/** Every group's planet: the Earth (stage 1 of the journey). */
+export const GROUP_PLANET = 'earth';
 
 const asDate = (key: string) => new Date(`${key}T00:00:00.000Z`);
 const keyOf = (d: Date) => d.toISOString().slice(0, 10);
-const posOf = (g: { posX: number | null; posY: number | null; posZ: number | null }): Pos | null =>
-    g.posX === null || g.posY === null || g.posZ === null ? null : { x: g.posX, y: g.posY, z: g.posZ };
 const canEdit = (role: string) => role === 'OWNER' || role === 'DEPUTY';
 
 async function log(tx: Tx | typeof prisma, groupId: string, by: { playerId: string; nickname: string } | null, action: LogAction, detail = '') {
@@ -55,67 +61,16 @@ async function log(tx: Tx | typeof prisma, groupId: string, by: { playerId: stri
     });
 }
 
-// ── Coordinates ────────────────────────────────────────────────────────────
-
-/**
- * Give a planet its coordinates if it has none. A group made now also takes the
- * theme of its zodiac sign; an older group keeps the theme it already shows.
- * Returns null when every try hit a taken point (the next page view tries again).
- */
-export async function ensurePos(groupId: string, by: { playerId: string; nickname: string } | null, newborn = false): Promise<Pos | null> {
-    const row = await prisma.friendGroup.findUnique({ where: { id: groupId }, select: { posX: true, posY: true, posZ: true } });
-    if (!row) return null;
-    const have = posOf(row);
-    if (have) return have;
-    const seen: { pos: Pos | null } = { pos: null };
-    const written = await withFreshPos(randomInt, async (p) => {
-        await prisma.$transaction(async (tx) => {
-            const done = await tx.friendGroup.updateMany({
-                where: { id: groupId, posX: null },
-                data: { posX: p.x, posY: p.y, posZ: p.z, ...(newborn ? { planetTheme: birthTheme(p) } : {}) },
-            });
-            if (done.count === 0) {
-                // Someone else's page gave it a place a moment ago.
-                const again = await tx.friendGroup.findUnique({ where: { id: groupId }, select: { posX: true, posY: true, posZ: true } });
-                seen.pos = again ? posOf(again) : null;
-                return;
-            }
-            await log(tx, groupId, by, 'BORN', posText(p));
-        });
-    });
-    return seen.pos ?? written;
+/** The planet's first log line, written once when the group is made (no coordinates, no theme). */
+export async function logBorn(groupId: string, by: { playerId: string; nickname: string }): Promise<void> {
+    const seen = await prisma.groupPlanetLog.findFirst({ where: { groupId, action: 'BORN' }, select: { id: true } });
+    if (!seen) await log(prisma, groupId, by, 'BORN');
 }
 
-/** The moment the planet got its place: its BORN line. */
+/** The moment the planet was born: its BORN line. */
 async function bornAt(groupId: string): Promise<Date | null> {
     const row = await prisma.groupPlanetLog.findFirst({ where: { groupId, action: 'BORN' }, orderBy: { createdAt: 'asc' }, select: { createdAt: true } });
     return row?.createdAt ?? null;
-}
-
-/** Owner only, once, in the first 24 hours: a new random place (never a typed one). */
-export async function movePlanet(groupId: string, playerId: string): Promise<Pos> {
-    const me = await prisma.friendGroupMember.findUnique({ where: { groupId_playerId: { groupId, playerId } } });
-    if (!me) throw new FriendsError('friends.not_member', 404);
-    if (me.role !== 'OWNER') throw new FriendsError('friends.forbidden', 403);
-    const born = await bornAt(groupId);
-    const moved = await withFreshPos(randomInt, async (p) => {
-        await prisma.$transaction(async (tx) => {
-            const rows = await tx.$queryRaw<{ posX: number | null; posY: number | null; posZ: number | null; posChangedAt: Date | null; planetTheme: string | null }[]>`
-                SELECT "posX", "posY", "posZ", "posChangedAt", "planetTheme" FROM "FriendGroup" WHERE "id" = ${groupId}::uuid FOR UPDATE`;
-            const g = rows[0];
-            const old = g ? posOf(g) : null;
-            if (!g || !old || !canMove(born, g.posChangedAt)) throw new FriendsError('friends.move_closed', 409);
-            // A planet still wearing its birth sign follows its new place.
-            const follow = g.planetTheme === birthTheme(old);
-            await tx.friendGroup.update({
-                where: { id: groupId },
-                data: { posX: p.x, posY: p.y, posZ: p.z, posChangedAt: new Date(), ...(follow ? { planetTheme: birthTheme(p) } : {}) },
-            });
-            await log(tx, groupId, { playerId, nickname: me.nickname }, 'MOVED', `${posText(old)} → ${posText(p)}`);
-        });
-    });
-    if (!moved) throw new FriendsError('friends.planet_busy', 503);
-    return moved;
 }
 
 // ── Weekly goal and level ──────────────────────────────────────────────────
@@ -241,23 +196,23 @@ export async function syncPlanet(groupId: string, now: Date = new Date()): Promi
 
 export interface PlanetSummary {
     level: number;
+    /** @deprecated J4: groups have no coordinates any more; always null. */
     pos: Pos | null;
+    /** @deprecated J4: always null (the sign came from the coordinates). */
     sign: PlanetSign | null;
+    /** Always the Earth (GROUP_PLANET). */
     theme: string;
     week: WeekState;
 }
 
-const themeOf = (g: { id: string; planetTheme: string | null }) => g.planetTheme ?? groupPlanetTheme(g.id).id;
-
 /** What the /friends list shows for each group (N2). */
 export async function planetSummaries(groupIds: readonly string[], now: Date = new Date()): Promise<Map<string, PlanetSummary>> {
-    const groups = await prisma.friendGroup.findMany({ where: { id: { in: [...groupIds] } }, select: { id: true, planetTheme: true, posX: true, posY: true, posZ: true } });
+    const groups = await prisma.friendGroup.findMany({ where: { id: { in: [...groupIds] } }, select: { id: true } });
     const out = new Map<string, PlanetSummary>();
     await Promise.all(
         groups.map(async (g) => {
             const state = await syncPlanet(g.id, now);
-            const pos = posOf(g);
-            out.set(g.id, { level: state.level, pos, sign: pos ? planetSign(pos) : null, theme: themeOf(g), week: state.week });
+            out.set(g.id, { level: state.level, pos: null, sign: null, theme: GROUP_PLANET, week: state.week });
         }),
     );
     return out;
@@ -286,13 +241,19 @@ export interface PlanetMember {
 
 export interface PlanetView extends PlanetSummary {
     xp: number;
+    /** @deprecated J4: no theme to choose; always false. */
     themeChosen: boolean;
+    /** @deprecated J4: no theme to choose; always empty. */
     unlocked: string[];
     decorations: PlacedDecoration[];
+    /** Festival decorations on the Earth today (Noel, Tết, Trung Thu), put away by themselves after. */
+    seasonal: SeasonalDecor | null;
     onMap: boolean;
     greeting: string | null;
     born: string | null;
+    /** @deprecated J4: coordinates are gone; always false. */
     canMove: boolean;
+    /** @deprecated J4: always null. */
     moveUntil: string | null;
     contributors: Contributor[];
     streak: GroupStreak & { playedToday: number; whoPlayed: { nickname: string; me: boolean; played: boolean | null }[] };
@@ -319,11 +280,6 @@ export async function planetView(groupId: string, playerId: string, now: Date = 
         select: {
             id: true,
             kind: true,
-            planetTheme: true,
-            posX: true,
-            posY: true,
-            posZ: true,
-            posChangedAt: true,
             onMap: true,
             planetGreeting: true,
             members: { orderBy: { joinedAt: 'asc' }, select: { playerId: true, nickname: true, role: true, sharePaused: true } },
@@ -332,7 +288,6 @@ export async function planetView(groupId: string, playerId: string, now: Date = 
     const me = group?.members.find((m) => m.playerId === playerId);
     if (!group || !me) throw new FriendsError('friends.not_member', 404);
 
-    const pos = posOf(group) ?? (await ensurePos(groupId, { playerId, nickname: me.nickname }));
     const today = vnDayKey(now);
     const rows = await activity(groupId, addDays(weekOf(today), -7 * (STREAK_WEEKS + 1)));
     const [state, born, last] = await Promise.all([
@@ -340,11 +295,8 @@ export async function planetView(groupId: string, playerId: string, now: Date = 
         bornAt(groupId),
         prisma.groupPlanetLevelUp.findFirst({ where: { groupId }, orderBy: { level: 'desc' } }),
     ]);
-    const theme = themeOf(group);
-    const sign = pos ? planetSign(pos) : null;
     const streak = streakFrom(rows, today);
     const playedToday = new Set(rows.filter((r) => r.day === today).map((r) => r.playerId));
-    const movable = canMove(born, group.posChangedAt, now);
 
     const contributors: Contributor[] = group.members
         .map((m) => ({ nickname: m.nickname, me: m.playerId === playerId, xp: m.sharePaused ? null : (state.givenBy.get(m.playerId) ?? 0) }))
@@ -353,17 +305,18 @@ export async function planetView(groupId: string, playerId: string, now: Date = 
     const view: PlanetView = {
         level: state.level,
         xp: state.xp,
-        pos,
-        sign,
-        theme,
-        themeChosen: group.planetTheme !== null && (!pos || group.planetTheme !== birthTheme(pos)),
-        unlocked: unlockedThemes(state.level, sign, theme),
+        pos: null,
+        sign: null,
+        theme: GROUP_PLANET,
+        themeChosen: false,
+        unlocked: [],
         decorations: decorationsUpTo(state.level),
+        seasonal: seasonalDecorOn(today),
         onMap: group.onMap,
         greeting: group.planetGreeting,
         born: born?.toISOString() ?? null,
-        canMove: movable && me.role === 'OWNER',
-        moveUntil: movable && born ? new Date(born.getTime() + MOVE_WINDOW_MS).toISOString() : null,
+        canMove: false,
+        moveUntil: null,
         week: state.week,
         contributors,
         streak: {
@@ -463,16 +416,16 @@ export async function groupBadges(playerId: string): Promise<{ groupName: string
 
 // ── Settings (N11) ─────────────────────────────────────────────────────────
 
+/** N11 after J4: no theme and no coordinates; greeting and the map switch only. */
 export interface PlanetPatch {
-    theme?: string;
     greeting?: string;
     onMap?: boolean;
 }
 
 export async function updatePlanet(groupId: string, playerId: string, patch: PlanetPatch): Promise<void> {
     await prisma.$transaction(async (tx) => {
-        const rows = await tx.$queryRaw<{ kind: string; planetTheme: string | null; planetLevel: number; onMap: boolean; planetGreeting: string | null; posX: number | null; posY: number | null; posZ: number | null }[]>`
-            SELECT "kind", "planetTheme", "planetLevel", "onMap", "planetGreeting", "posX", "posY", "posZ" FROM "FriendGroup" WHERE "id" = ${groupId}::uuid FOR UPDATE`;
+        const rows = await tx.$queryRaw<{ kind: string; onMap: boolean; planetGreeting: string | null }[]>`
+            SELECT "kind", "onMap", "planetGreeting" FROM "FriendGroup" WHERE "id" = ${groupId}::uuid FOR UPDATE`;
         const g = rows[0];
         const me = g ? await tx.friendGroupMember.findUnique({ where: { groupId_playerId: { groupId, playerId } } }) : null;
         if (!g || !me) throw new FriendsError('friends.not_member', 404);
@@ -480,16 +433,6 @@ export async function updatePlanet(groupId: string, playerId: string, patch: Pla
         const by = { playerId, nickname: me.nickname };
         const family = g.kind === 'FAMILY';
 
-        if (patch.theme !== undefined) {
-            const pos = posOf(g);
-            const current = g.planetTheme ?? groupPlanetTheme(groupId).id;
-            const open = unlockedThemes(g.planetLevel, pos ? planetSign(pos) : null, current);
-            if (!isGroupTheme(patch.theme) || !open.includes(patch.theme)) throw new FriendsError('friends.theme_locked', 400);
-            if (patch.theme !== g.planetTheme) {
-                await tx.friendGroup.update({ where: { id: groupId }, data: { planetTheme: patch.theme } });
-                await log(tx, groupId, by, 'THEME', patch.theme);
-            }
-        }
         if (patch.greeting !== undefined) {
             if (family) throw new FriendsError('friends.family_no_map', 400);
             const greeting = cleanGreeting(patch.greeting);

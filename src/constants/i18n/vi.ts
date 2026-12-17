@@ -3068,8 +3068,6 @@ const vi = {
     "planet.hint":
         "Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng to",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "Xưởng hành tinh",
     "workshop.canvas":
         "Hành tinh 3D của nhóm: chọn công cụ rồi chạm vào hành tinh",
     "workshop.back":
@@ -3082,10 +3080,6 @@ const vi = {
         "Không tìm thấy hành tinh này, hoặc bạn chưa ở trong nhóm.",
     "workshop.err.failed":
         "Chưa tải được hành tinh. Thử lại sau nhé.",
-    "workshop.xp":
-        "{xp} XP nhóm",
-    "workshop.progress":
-        "Mở khoá toàn hành tinh: {done}/{total}",
     "workshop.viewing":
         "Bạn đang xem hành tinh của nhóm khác",
     "workshop.saving":
@@ -3102,8 +3096,6 @@ const vi = {
         "Đã mở",
     "workshop.needXp":
         "cần {xp} XP nhóm",
-    "workshop.lockedTitle":
-        "{name} cần {xp} XP nhóm để mở",
     "workshop.missing":
         "Nhóm đang có {have} XP, còn thiếu {missing} XP.",
     "workshop.howTo":
@@ -3118,20 +3110,8 @@ const vi = {
         "Hành tinh đã có {max} thao tác, đầy rồi. Dùng công cụ Xoá để dọn bớt trước khi đặt thêm.",
     "workshop.conflict":
         "Một bạn trong nhóm vừa lưu hành tinh. Đang tải bản mới nhất…",
-    "workshop.slotsFull":
-        "Đã dùng hết 6 ô hành tinh vũ trụ.",
-    "workshop.flat":
-        "Máy này hiện ảnh HD của hành tinh để chạy nhẹ. Lộ trình mở khoá dưới đây áp dụng cho cả nhóm; mở hành tinh trên máy mạnh hơn để đặt đồ.",
-    "workshop.road":
-        "Lộ trình mở khoá chung cho mọi nhóm, từ dễ đến khó. XP nhóm chỉ tăng lên: mỗi bạn góp tối đa {cap} XP mỗi ngày khi chơi game.",
-    "workshop.tab.tools":
-        "Công cụ",
     "workshop.tab.view":
         "Góc nhìn",
-    "workshop.tab.themes":
-        "Chủ đề",
-    "workshop.tab.space":
-        "Vũ trụ",
     "workshop.tab.world":
         "Làng",
     "workshop.tab.road":
@@ -3140,16 +3120,6 @@ const vi = {
         "Chọn một công cụ rồi chạm vào hành tinh để đặt.",
     "workshop.tools.count":
         "({n}/{max} thao tác)",
-    "workshop.group.nature":
-        "Thiên nhiên & sự sống",
-    "workshop.group.sculpt":
-        "Nặn & dọn đất",
-    "workshop.group.village":
-        "Làng & công trình",
-    "workshop.group.water":
-        "Nước & ven biển",
-    "workshop.group.weather":
-        "Thời tiết & bầu trời",
     "workshop.tool.tree":
         "Cây",
     "workshop.tool.house":
@@ -3208,10 +3178,6 @@ const vi = {
         "Giờ trong ngày",
     "workshop.menu.rename":
         "Đổi tên hành tinh",
-    "workshop.menu.themes":
-        "Bộ chủ đề thế giới",
-    "workshop.menu.coords":
-        "Hệ toạ độ X·Y·Z",
     "workshop.view.orb":
         "Quả cầu",
     "workshop.view.surface":
@@ -3232,36 +3198,10 @@ const vi = {
         "Phát triển làng",
     "workshop.action.tour":
         "Tham quan 30 giây",
-    "workshop.action.sample":
-        "Tạo nhanh 3 hành tinh mẫu",
-    "workshop.ring.auto":
-        "Vành theo chủ đề",
-    "workshop.ring.none":
-        "Không vành",
-    "workshop.ring.gold":
-        "Vành vàng",
-    "workshop.ring.ice":
-        "Vành băng",
-    "workshop.ring.saturn":
-        "Vành Sao Thổ",
-    "workshop.ring.zodiac":
-        "Vành 12 con giáp",
-    "workshop.slot":
-        "Ô {n}",
     "workshop.soon.multiplayer":
         "Xe ủi tuyết chơi cùng nhóm",
     "workshop.soon.note":
         "Khi nhóm đủ XP, mục này mở một phòng Xe ủi tuyết cho cả nhóm (tối đa 4 người cùng lúc). Trong lúc chờ, ai cũng chơi được Xe ủi tuyết, một mình hoặc với bạn qua mã phòng.",
-    "workshop.cat.seasons":
-        "Bốn mùa",
-    "workshop.cat.elements":
-        "Ngũ hành",
-    "workshop.cat.zodiac":
-        "12 con giáp",
-    "workshop.cat.holidays":
-        "Lễ Tết",
-    "workshop.cat.planets":
-        "Hệ Mặt Trời",
     "workshop.nav.spin":
         "Xoay hành tinh",
     "workshop.nav.orbit":
@@ -3302,46 +3242,6 @@ const vi = {
         "Bắc",
     "workshop.face.bottom":
         "Nam",
-    "workshop.space.axes":
-        "Lưới & trục X·Y·Z",
-    "workshop.space.frameAll":
-        "Xem toàn cảnh",
-    "workshop.space.slots":
-        "Ô hành tinh vũ trụ",
-    "workshop.space.free":
-        "Trống",
-    "workshop.space.create":
-        "Tạo hành tinh mới",
-    "workshop.space.name":
-        "Tên hành tinh",
-    "workshop.space.theme":
-        "Chủ đề",
-    "workshop.space.ring":
-        "Vành",
-    "workshop.space.axis":
-        "Toạ độ {axis}",
-    "workshop.space.radius":
-        "Bán kính",
-    "workshop.space.orbit":
-        "Quay quanh tâm (0, 0, 0)",
-    "workshop.space.reseed":
-        "Đổi địa hình (#{seed})",
-    "workshop.space.createAt":
-        "Tạo tại ({x}, {y}, {z})",
-    "workshop.space.place":
-        "Chạm lên lưới để đặt",
-    "workshop.space.placing":
-        "Đang chọn chỗ: {coord} — chạm lần nữa để tắt",
-    "workshop.space.list":
-        "Hành tinh của nhóm ({n}/{max})",
-    "workshop.space.home":
-        "Về hành tinh nhà (0, 0, 0)",
-    "workshop.space.edit":
-        "Sửa",
-    "workshop.space.done":
-        "Xong",
-    "workshop.space.remove":
-        "Xoá {name}",
     "workshop.rename":
         "Đổi tên: {name}",
     "workshop.stats":
@@ -3368,6 +3268,156 @@ const vi = {
         "Thêm",
     "workshop.tourStop":
         "Dừng tham quan ({s} giây)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Chưa có đánh giá.",
+    "s12.rating.first":
+        "Viết đánh giá đầu tiên",
+    "s12.about.puzzle":
+        "Game giải đố: quan sát, suy nghĩ từng bước để qua màn.",
+    "s12.about.arcade":
+        "Game arcade: luật đơn giản, phản xạ nhanh, chơi vài phút là vui.",
+    "s12.about.match3":
+        "Game ghép 3: đổi chỗ để xếp 3 viên cùng màu, tạo chuỗi nổ liên tiếp.",
+    "s12.about.memory":
+        "Game trí nhớ: nhìn, nhớ rồi tìm đúng cặp, càng ít sai càng giỏi.",
+    "s12.about.mahjong":
+        "Game xếp ô hình (mahjong solitaire): tìm hai ô giống nhau còn trống để dọn bàn. Không phải cờ bạc.",
+    "s12.about.cards":
+        "Game xếp bài một người (solitaire) và lật thẻ: sắp xếp, ghi nhớ, không cá cược.",
+    "s12.about.quiz":
+        "Game đố vui: trả lời câu hỏi, học thêm điều mới sau mỗi lượt.",
+    "s12.about.2048":
+        "Game ghép số: dồn ô, hai số giống nhau gộp thành một, tính trước vài nước.",
+    "s12.about.adventure":
+        "Game phiêu lưu: khám phá thế giới, vượt thử thách và đi tiếp từng chặng.",
+    "s12.about.platform":
+        "Game đi cảnh: chạy, nhảy qua chướng ngại, canh thời điểm cho chuẩn.",
+    "s12.about.shooter":
+        "Game bắn nhắm: ngắm và bắn mục tiêu, né đòn, không máu me.",
+    "s12.about.racing":
+        "Game đua xe: tăng tốc, vào cua khéo và về đích trước.",
+    "s12.about.sports":
+        "Game thể thao: ghi bàn, ném, sút, thi đấu ngắn gọn từng trận.",
+    "s12.about.stickman":
+        "Game người que: điều khiển nhân vật que vượt màn, nhanh và vui.",
+    "s12.about.girls":
+        "Game thời trang, trang điểm: phối đồ, chọn màu, tự do sáng tạo.",
+    "s12.about.other":
+        "Game chơi ngay trên trình duyệt, không cần cài đặt.",
+    "s12.about.original":
+        "Mô tả gốc của nhà phát hành (tiếng Anh)",
+    "s12.strip.level":
+        "Cấp {level} · {xp} XP",
+    "s12.strip.best":
+        "Kỷ lục: {score}",
+    "s12.strip.noBest":
+        "Chơi một lượt để có kỷ lục",
+    "s12.strip.signIn":
+        "Đăng nhập để lưu thành tích",
+    "s12.result.toBest":
+        "Còn {n} điểm nữa là phá kỷ lục",
+    "s12.result.toBestTime":
+        "Nhanh hơn {n} giây nữa là phá kỷ lục",
+    "s12.result.zero":
+        "Lượt này chưa có điểm. Thử lại nhé!",
+    "s12.result.top":
+        "Top {n}% người chơi game này hôm nay",
+    "s12.home.scoredTitle":
+        "Game9K · có điểm, kỷ lục, Thách bạn",
+    "s12.home.scoredSub":
+        "Mỗi lượt có điểm và XP; phá kỷ lục rồi gửi link thách bạn bè.",
+    "s12.home.scoredTag":
+        "Có điểm",
+    "s12.event.opensTomorrow":
+        "Mở ngày mai",
+    "s12.event.opensOn":
+        "Mở ngày {date}",
+    "s12.recap.thisWeek":
+        "Tuần này, trên máy này",
+    "s12.recap.records":
+        "game có kỷ lục mới",
+    "s12.recap.beaten":
+        "lần phá kỷ lục",
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Bạn",
+    "finder.say.genre.racing":
+        "Đua xe",
+    "finder.say.genre.shooter":
+        "Bắn súng",
+    "finder.say.genre.action":
+        "Hành động",
+    "finder.say.genre.sports":
+        "Thể thao",
+    "finder.say.genre.adventure":
+        "Phiêu lưu",
+    "finder.why.genre.racing":
+        "Game đua xe",
+    "finder.why.genre.shooter":
+        "Game bắn, không máu me",
+    "finder.why.genre.action":
+        "Game hành động",
+    "finder.why.genre.sports":
+        "Game thể thao",
+    "finder.why.genre.adventure":
+        "Phiêu lưu, vượt màn",
+    "finder.missing":
+        "Chưa có game {kind} hợp với các ý còn lại.",
+    "finder.noShooter":
+        "Chưa có game bắn súng hợp ý. Đây là game hành động gần nhất.",
+    "s13.sample":
+        "Mẫu",
+    "s13.play":
+        "Chơi {game}",
+    "s13.signInKeep":
+        "Đăng nhập để giữ thách đấu trên mọi máy",
+    "s13.mych.startTitle":
+        "Thách bạn trong 3 bước",
+    "s13.mych.step1":
+        "Chơi một game Game9K có điểm.",
+    "s13.mych.step2":
+        "Ở thẻ kết quả, bấm “Thách bạn”.",
+    "s13.mych.step3":
+        "Gửi link. Bạn bè chơi đúng game đó để vượt điểm của bạn.",
+    "s13.mych.orPick":
+        "Hoặc chọn game khác",
+    "s13.mych.sampleTitle":
+        "Trang này khi có thách đấu",
+    "s13.mych.sampleNote":
+        "Ví dụ minh hoạ, không phải điểm của ai.",
+    "s13.skills.find":
+        "Tìm game {skill}",
+    "s13.time.goalTitle":
+        "Mục tiêu mỗi ngày",
+    "s13.time.goalAsk":
+        "Bạn muốn chơi bao lâu mỗi ngày?",
+    "s13.time.left":
+        "Còn {n} phút tới mục tiêu hôm nay.",
+    "s13.time.reached":
+        "Đã tới mục tiêu hôm nay. Nghỉ mắt chút nhé.",
+    "s13.time.goalOff":
+        "Bỏ mục tiêu",
+    "s13.time.goalNote":
+        "Lưu trên máy này. Game không bị khoá, chỉ để bạn tự theo dõi.",
+    "s13.time.ofGoal":
+        "Mục tiêu {n} phút",
+    "s13.board.sampleTitle":
+        "Bảng nhóm trông thế này",
+    "s13.board.player":
+        "Người chơi {name}",
+    "s13.board.sampleNote":
+        "Tên và điểm của người khác là ví dụ. Dòng in đậm là điểm thật của bạn trên máy này.",
+    "s13.board.howTitle":
+        "Có điểm ngay hôm nay",
+    "s13.board.how":
+        "Mỗi lượt chơi trong ngày +10 điểm (tối đa +50), xong thử thách +100. Chưa đăng nhập vẫn có điểm, lưu trên máy này.",
+    "s13.board.playToday":
+        "Chơi thử thách hôm nay",
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Mỗi nhóm là một hành tinh trong vũ trụ 9K. Cùng chơi để hành tinh lớn lên.",
@@ -4269,6 +4319,586 @@ const vi = {
         "Gia đình · {n} người · còn {days} ngày",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+
+    // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "Trái Đất của nhóm",
+    "earth.stage":
+        "Chặng 1 · Trái Đất · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} XP của nhóm",
+    "earth.stageDone":
+        "Nhóm đã xong chặng Trái Đất: mọi món đều mở.",
+    "earth.open3d":
+        "Xem 3D và đặt đồ",
+    "earth.close2d":
+        "Về ảnh 2D",
+    "earth.no3d":
+        "Máy này xem 2D để chạy nhẹ. Mở trên máy mạnh hơn để đặt đồ.",
+    "earth.globe.alt":
+        "Quả địa cầu lúc này: nửa sáng là ban ngày, nửa tối là ban đêm.",
+    "earth.globe.vn":
+        "Việt Nam",
+    "earth.globe.sun":
+        "Nắng chiếu thẳng",
+    "earth.globe.tropic":
+        "Chí tuyến",
+    "earth.globe.equator":
+        "Xích đạo",
+    "earth.globe.drag":
+        "Kéo để xoay quả địa cầu",
+    "earth.globe.credit":
+        "Ảnh: NASA Blue Marble",
+    "earth.now.clock":
+        "Giờ Việt Nam {time}",
+    "earth.now.day":
+        "Việt Nam đang là ban ngày",
+    "earth.now.night":
+        "Việt Nam đang là ban đêm",
+    "earth.season.title":
+        "Vì sao có mùa",
+    "earth.season.spring":
+        "mùa xuân",
+    "earth.season.summer":
+        "mùa hè",
+    "earth.season.autumn":
+        "mùa thu",
+    "earth.season.winter":
+        "mùa đông",
+    "earth.season.now":
+        "Bắc bán cầu đang là {season} (theo thiên văn)",
+    "earth.season.next":
+        "Còn {days} ngày tới {event}",
+    "earth.season.today":
+        "Hôm nay là {event}",
+    "earth.event.0":
+        "xuân phân",
+    "earth.event.1":
+        "hạ chí",
+    "earth.event.2":
+        "thu phân",
+    "earth.event.3":
+        "đông chí",
+    "earth.season.dayLength":
+        "Ngày ở Việt Nam dài {h} giờ {m} phút",
+    "earth.season.overhead":
+        "Nắng chiếu thẳng xuống vĩ độ {lat}° {hemi}",
+    "earth.hemi.n":
+        "Bắc",
+    "earth.hemi.s":
+        "Nam",
+    "earth.season.alt":
+        "Trái Đất đi quanh Mặt Trời, trục quay luôn nghiêng 23,44° về cùng một hướng.",
+    "earth.season.sun":
+        "Mặt Trời",
+    "earth.season.axis":
+        "Trục nghiêng 23,44°",
+    "earth.season.chip":
+        "Trục nghiêng nên nửa Bắc lúc ngả về phía Mặt Trời, lúc ngả ra xa.",
+    "earth.systems":
+        "5 hệ thống của Trái Đất",
+    "earth.system.wind":
+        "Gió và nắng",
+    "earth.system.water":
+        "Nước",
+    "earth.system.life":
+        "Sự sống",
+    "earth.system.daynight":
+        "Ngày, đêm và mùa",
+    "earth.system.people":
+        "Con người",
+    "earth.learn.wind":
+        "Nắng làm nóng đất và biển không đều nên sinh ra gió.",
+    "earth.learn.water":
+        "Nước bốc hơi, thành mây, mưa rơi rồi chảy ra biển.",
+    "earth.learn.life":
+        "Ong thụ phấn cho hoa, rừng giữ nước, cây nhả ôxy.",
+    "earth.learn.daynight":
+        "Tự quay sinh ra ngày và đêm, trục nghiêng sinh ra mùa.",
+    "earth.learn.people":
+        "Làng lớn lên cần rừng: giữ rừng là giữ mưa cho làng.",
+    "earth.systemCount":
+        "{done}/{total} món",
+    "earth.chip":
+        "Chíp",
+    "earth.chip.raise":
+        "Dưới nắng, đất nóng nhanh hơn biển. Ban ngày, gió mát thổi từ biển vào đất.",
+    "earth.chip.lower":
+        "Đêm xuống, biển còn ấm hơn đất. Gió đổi chiều, thổi từ đất ra biển.",
+    "earth.chip.windmill":
+        "Gió là không khí chuyển động. Cối xay gió biến sức gió thành sức quay.",
+    "earth.chip.sailboat":
+        "Buồm hứng gió đẩy thuyền đi. Mùa đông có gió mùa Đông Bắc, mùa hè có gió Tây Nam.",
+    "earth.chip.balloon":
+        "Không khí nóng nhẹ hơn nên bốc lên, kéo khinh khí cầu bay theo.",
+    "earth.chip.cloud":
+        "Nắng làm nước bốc hơi. Hơi nước gặp lạnh trên cao thành mây, nặng quá thì mưa rơi.",
+    "earth.chip.mountain":
+        "Gió đẩy mây lên sườn núi. Lên cao, mây lạnh đi và đổ mưa.",
+    "earth.chip.snowcloud":
+        "Trên cao rất lạnh nên nước đóng băng thành tuyết. Nước có ba thể: rắn, lỏng và hơi.",
+    "earth.chip.lake":
+        "Mưa chảy thành suối, suối thành sông, sông đổ ra biển. Rồi nắng lại làm nước bốc hơi.",
+    "earth.chip.rainbow":
+        "Cầu vồng cần nắng và giọt mưa. Mỗi giọt mưa tách ánh nắng thành nhiều màu.",
+    "earth.chip.tree":
+        "Cây dùng nắng, nước và khí CO₂ để lớn. Cây nhả ra ôxy cho chúng ta thở.",
+    "earth.chip.flower":
+        "Hoa có mật ngọt để mời ong bướm tới. Chúng mang phấn hoa sang hoa khác.",
+    "earth.chip.sheep":
+        "Cừu ăn cỏ, cỏ lớn nhờ nắng. Năng lượng Mặt Trời đi qua cỏ tới cừu.",
+    "earth.chip.beehive":
+        "Ong mang phấn từ hoa này sang hoa khác. Nhờ ong thụ phấn, cây mới ra quả.",
+    "earth.chip.duck":
+        "Thiên nga và vịt sống nhờ hồ nước sạch. Rừng giữ nước cho hồ không cạn.",
+    "earth.chip.lighthouse":
+        "Trái Đất tự quay một vòng mỗi ngày. Nửa quay khỏi Mặt Trời là đêm, hải đăng sáng lên.",
+    "earth.chip.shootingstar":
+        "Sao băng là hạt đá nhỏ từ vũ trụ. Nó cháy sáng khi lao vào khí quyển.",
+    "earth.chip.remove":
+        "Dọn chỗ cũ để xây chỗ mới. Nhớ chừa lại rừng nhé!",
+    "earth.chip.villager":
+        "Dân làng cần nước sạch, đất tốt và rừng để sống.",
+    "earth.chip.house":
+        "Ngôi nhà đầu tiên! Làng thường dựng gần nước và rừng.",
+    "earth.chip.campfire":
+        "Lửa cần ôxy để cháy. Không khí có khoảng 78% nitơ và 21% ôxy.",
+    "earth.chip.lantern":
+        "Đèn lồng sáng lên khi làng quay vào nửa tối của Trái Đất.",
+    "earth.chip.dock":
+        "Bến thuyền nối làng với biển. Thuyền ra khơi khi gió thuận.",
+    "earth.chip.watchtower":
+        "Từ tháp canh nhìn ra rừng. Giữ rừng là giữ mưa cho làng.",
+    "earth.newItem":
+        "Mới mở: {name}",
+    "earth.moreNew":
+        "và {n} món khác",
+    "earth.place3d":
+        "Bấm “Xem 3D” để đặt món này lên Trái Đất.",
+    "earth.time.real":
+        "Giờ thật",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} mở khi nhóm đạt {pct}% chặng 1",
+    "earth.road":
+        "Mỗi món mở khi nhóm đạt một phần mục tiêu chặng 1 ({target} XP cho {members} người). Món đã mở không bao giờ khoá lại.",
+    "earth.tab.systems":
+        "Hệ thống",
+    "earth.sky3d":
+        "Mặt Trời và Mặt Trăng ở đúng hướng lúc này · trục nghiêng 23,44°",
+    "earth.progress":
+        "Đã mở {done}/{total} món của Trái Đất",
+
+    // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "Hệ Mặt Trời của tàu",
+    "j2.system.lead":
+        "Vị trí thật của các hành tinh lúc {date}. Mặt Trời ở giữa.",
+    "j2.ship.group":
+        "Tàu nhóm {name}",
+    "j2.ship.solo":
+        "Tàu của bạn",
+    "j2.back":
+        "Hành trình",
+    "j2.mode.label":
+        "Khoảng cách",
+    "j2.mode.true":
+        "Thật",
+    "j2.mode.easy":
+        "Dễ nhìn",
+    "j2.mode.trueNote":
+        "Đang xem: Thật. Khoảng cách đúng tỉ lệ, nên các hành tinh gần nằm sát Mặt Trời.",
+    "j2.mode.easyNote":
+        "Đang xem: Dễ nhìn. Khoảng cách được nén lại, vẫn đúng hướng và đúng thứ tự.",
+    "j2.sizeNote":
+        "Hành tinh được vẽ to hơn thật. Mặt Trăng được vẽ xa Trái Đất hơn thật.",
+    "j2.axes.title":
+        "Trục toạ độ (hoàng đạo J2000)",
+    "j2.axes.x":
+        "X: hướng điểm xuân phân",
+    "j2.axes.y":
+        "Y: vuông góc với X, trên mặt phẳng quỹ đạo Trái Đất",
+    "j2.axes.z":
+        "Z: hướng cực Bắc hoàng đạo, về phía bạn",
+    "j2.axes.unit":
+        "Đơn vị AU: 1 AU = 149,6 triệu km, khoảng cách Trái Đất – Mặt Trời.",
+    "j2.time.label":
+        "Tua thời gian",
+    "j2.time.today":
+        "Hôm nay",
+    "j2.time.play":
+        "Chạy",
+    "j2.time.pause":
+        "Dừng",
+    "j2.time.back":
+        "Lùi 1 tháng",
+    "j2.time.forward":
+        "Tới 1 tháng",
+    "j2.time.offset":
+        "{n} ngày so với hôm nay",
+    "j2.table.title":
+        "Bảng toạ độ",
+    "j2.table.body":
+        "Thiên thể",
+    "j2.table.dist":
+        "Cách Mặt Trời",
+    "j2.table.moon":
+        "{km} km tới Trái Đất",
+    "j2.table.source":
+        "Tính ngay trên máy từ bảng của NASA JPL, đơn vị AU.",
+    "j2.state.home":
+        "Nhà của tàu",
+    "j2.state.collected":
+        "Đã thu nạp",
+    "j2.state.current":
+        "Thử thách hiện tại",
+    "j2.state.locked":
+        "Chưa thu nạp",
+    "j2.state.waiting":
+        "Sắp mở",
+    "j2.state.waitingOn":
+        "Sắp mở · dự kiến {date}",
+    "j2.tapHint":
+        "Bấm vào một hành tinh để hiện tên.",
+    "j2.view3d":
+        "Xem 3D",
+    "j2.view2d":
+        "Về 2D",
+    "j2.loading3d":
+        "Đang tải 3D…",
+    "j2.failed3d":
+        "Chưa tải được 3D. Hình 2D vẫn đúng.",
+    "j2.no3d":
+        "Máy này xem 2D cho nhẹ.",
+    "j2.hint3d":
+        "Kéo để xoay, chụm hoặc cuộn để phóng to.",
+    "j2.legend3d":
+        "Đỏ: X · Xanh lá: Y · Xanh dương: Z (cực Bắc hoàng đạo). Vạch qua mỗi hành tinh là trục tự quay.",
+    "j2.signIn":
+        "Đăng nhập để xem Hệ Mặt Trời của nhóm.",
+    "j2.notMember":
+        "Trang này chỉ dành cho thành viên nhóm.",
+    "j2.error":
+        "Chưa tải được tiến độ của tàu. Hình vẫn đúng vị trí.",
+    "j2.retry":
+        "Thử lại",
+    "j2.play":
+        "Chơi để góp XP",
+    "j2.collection.title":
+        "Bộ sưu tập của tàu",
+    "j2.collection.empty":
+        "Xong chặng nào, thiên thể đó vào đây để xem lại.",
+    "j2.collection.open":
+        "Xem lại {name}",
+    "j2.review.lead":
+        "Hình vẽ theo đúng ngày giờ hôm nay: ánh sáng từ hướng Mặt Trời, trục nghiêng thật.",
+    "j2.review.locked":
+        "Tàu chưa thu nạp {name}. Chơi game góp XP để tới đây.",
+    "j2.review.collectedOn":
+        "Thu nạp ngày {date}",
+    "j2.review.tilt":
+        "Trục nghiêng",
+    "j2.review.backwards":
+        "quay ngược",
+    "j2.review.radius":
+        "Bán kính",
+    "j2.review.year":
+        "Một vòng quanh Mặt Trời",
+    "j2.review.moonYear":
+        "Một vòng quanh Trái Đất",
+    "j2.review.days":
+        "{n} ngày",
+    "j2.review.distance":
+        "Cách Mặt Trời hôm nay",
+    "j2.review.axisNote":
+        "Vạch trắng: trục tự quay. Vạch đứt: hướng cực Bắc hoàng đạo.",
+    "j2.review.spinNote":
+        "Trong 3D, tốc độ tự quay được làm nhanh lên để dễ thấy.",
+    "j2.review.inSystem":
+        "Xem trong Hệ Mặt Trời",
+    "j2.review.alt":
+        "{name} lúc {date}",
+    "j2.sunWarn":
+        "Không bao giờ nhìn thẳng vào Mặt Trời.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "Trục Trái Đất nghiêng 23,44 độ, nên mình có mùa.",
+    "j2.chip.moon":
+        "Mặt Trăng luôn quay một mặt về Trái Đất.",
+    "j2.chip.mars":
+        "Sao Hỏa đỏ vì đất có gỉ sắt.",
+    "j2.chip.venus":
+        "Sao Kim quay ngược, mây dày che kín mặt đất.",
+    "j2.chip.mercury":
+        "Sao Thủy gần Mặt Trời nhất, một năm chỉ 88 ngày.",
+    "j2.chip.jupiter":
+        "Vết Đỏ Lớn là cơn bão lớn hơn cả Trái Đất.",
+    "j2.chip.saturn":
+        "Vành Sao Thổ là băng và đá, nằm ngang xích đạo.",
+    "j2.chip.uranus":
+        "Sao Thiên Vương nằm nghiêng, gần như lăn quanh Mặt Trời.",
+    "j2.chip.neptune":
+        "Sao Hải Vương xanh vì có khí metan.",
+    "j2.chip.sun":
+        "Ánh sáng Mặt Trời đi khoảng 8 phút mới tới Trái Đất.",
+
+    // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "Còn {days} ngày · XP tuần này cũng đẩy tàu tới chặng tiếp",
+    "j3.week.done":
+        "Đã đạt mục tiêu tuần! XP vẫn tiếp tục đẩy tàu đi.",
+    "j3.motto":
+        "Một thế giới trong tim hay trong đầu",
+    "j3.born":
+        "Nhóm {name} đã có Trái Đất riêng! Mời bạn bè cùng lên tàu.",
+    "j3.stage.earth":
+        "Trái Đất",
+    "j3.stage.moon":
+        "Mặt Trăng",
+    "j3.stage.mars":
+        "Sao Hỏa",
+    "j3.stage.venus":
+        "Sao Kim",
+    "j3.stage.mercury":
+        "Sao Thủy",
+    "j3.stage.jupiter":
+        "Sao Mộc",
+    "j3.stage.saturn":
+        "Sao Thổ",
+    "j3.stage.uranus":
+        "Sao Thiên Vương",
+    "j3.stage.neptune":
+        "Sao Hải Vương",
+    "j3.stage.sun":
+        "Mặt Trời",
+    "j3.chip.earth":
+        "Trái Đất xong rồi! Gió, mưa, cây và làng giờ chạy cùng nhau.",
+    "j3.chip.moon":
+        "Mặt Trăng vào bộ sưu tập! Ở đó trọng lực chỉ bằng khoảng 1/6 Trái Đất.",
+    "j3.chip.mars":
+        "Sao Hỏa đỏ vì bụi gỉ sắt. Tàu mình đã thu nạp nó!",
+    "j3.chip.venus":
+        "Sao Kim nóng hơn 400°C vì khí CO₂ dày đặc. Thu nạp xong!",
+    "j3.chip.mercury":
+        "Sao Thủy gần Mặt Trời nhất, một năm chỉ 88 ngày. Đã vào bộ sưu tập!",
+    "j3.chip.jupiter":
+        "Sao Mộc lớn nhất hệ Mặt Trời. Vết Đỏ Lớn là một cơn bão khổng lồ!",
+    "j3.chip.saturn":
+        "Vành đai Sao Thổ toàn băng và đá. Tàu mình thu nạp xong rồi!",
+    "j3.chip.uranus":
+        "Sao Thiên Vương nằm nghiêng gần 98°, như lăn quanh Mặt Trời. Xong chặng này!",
+    "j3.chip.neptune":
+        "Gió trên Sao Hải Vương mạnh nhất hệ Mặt Trời. Thu nạp xong!",
+    "j3.chip.sun":
+        "Mặt Trời là ngôi sao gần ta nhất. Cả mùa 1 đã xong rồi!",
+    "j3.road.done":
+        "đã xong",
+    "j3.road.current":
+        "đang đi",
+    "j3.road.waiting":
+        "đang chế tạo",
+    "j3.road.later":
+        "chưa tới",
+    "j3.hub.title":
+        "Hành trình Hệ Mặt Trời",
+    "j3.hub.stageOf":
+        "Chặng {n}/{total}",
+    "j3.hub.seasonDone":
+        "Xong mùa 1: cả Hệ Mặt Trời!",
+    "j3.hub.seasonDoneNote":
+        "Mùa 2 sẽ đưa tàu ra Dải Ngân Hà. XP vẫn cộng dồn.",
+    "j3.hub.building":
+        "Tàu đang được chế tạo cho chặng {stage}",
+    "j3.hub.buildingDate":
+        "Dự kiến mở ngày {date}. XP vẫn cộng dồn và dùng ngay khi chặng mở.",
+    "j3.hub.buildingSoon":
+        "Chặng mới sẽ mở sớm. XP vẫn cộng dồn.",
+    "j3.hub.challengeEarth":
+        "Thử thách: mở đủ Trái Đất",
+    "j3.hub.challenge":
+        "Thử thách: thu nạp {stage}",
+    "j3.hub.ruleGroup":
+        "Mỗi người góp {xp} XP · tính {n} người",
+    "j3.hub.ruleSolo":
+        "Tàu một người: {xp} XP cho chặng này",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Chơi để góp XP",
+    "j3.hub.road":
+        "Con đường 10 chặng",
+    "j3.hub.collection":
+        "Bộ sưu tập",
+    "j3.hub.collectionNone":
+        "Chưa có. Xong Trái Đất là hành tinh đầu tiên vào bộ sưu tập.",
+    "j3.hub.system":
+        "Xem Hệ Mặt Trời đúng toạ độ",
+    "j3.hub.passport":
+        "Hộ chiếu",
+    "j3.passport.title":
+        "Hộ chiếu 10 con dấu",
+    "j3.passport.count":
+        "{n}/{total} con dấu",
+    "j3.passport.share":
+        "Chia sẻ",
+    "j3.share.opening":
+        "Đang mở hành trình Hệ Mặt Trời…",
+    "j3.share.me":
+        "Mình",
+    "j3.share.family":
+        "Gia đình mình",
+    "j3.share.group":
+        "Nhóm {name}",
+    "j3.share.text":
+        "{who} đã khám phá xong {stage} · chặng {n}/{total} trên Game9K! Một thế giới trong tim hay trong đầu.",
+    "j3.moment.skip":
+        "Bỏ qua",
+    "j3.moment.stage":
+        "Chặng {n}/{total}",
+    "j3.moment.title":
+        "Đã thu nạp {stage}!",
+    "j3.moment.orderGroup":
+        "Nhóm bạn thứ {n} xong chặng này",
+    "j3.moment.orderFamily":
+        "Gia đình thứ {n} xong chặng này",
+    "j3.moment.orderSolo":
+        "Tàu một người thứ {n} xong chặng này",
+    "j3.moment.signal":
+        "Tín hiệu từ {stage} đang nhấp nháy…",
+    "j3.moment.signalEnd":
+        "Ngoài rìa Hệ Mặt Trời, mùa 2 đang chờ…",
+    "j3.moment.share":
+        "Chia sẻ thẻ",
+    "j3.moment.review":
+        "Xem lại {stage}",
+    "j3.moment.continue":
+        "Tiếp tục",
+    "j3.me.title":
+        "Tàu của bạn",
+    "j3.me.firstStep":
+        "Chơi xong một lượt là tàu có XP đầu tiên. Không cần tài khoản.",
+    "j3.me.groups":
+        "Tàu nhóm của bạn",
+    "j3.me.groupsNone":
+        "Vào nhóm bạn hay nhóm gia đình thì có thêm tàu nhóm.",
+    "j3.me.groupsCta":
+        "Nhóm bạn",
+    "j3.me.family":
+        "Gia đình · {n} người",
+    "j3.me.friends":
+        "Nhóm bạn · {n} người",
+    "j3.group.title":
+        "Hành trình của {name}",
+    "j3.err.load":
+        "Chưa tải được hành trình. Thử lại hoặc chơi một game trước.",
+    "j3.err.retry":
+        "Thử lại",
+    "j3.home.title":
+        "Tàu của bạn · Hành trình Hệ Mặt Trời",
+    "j3.home.line":
+        "Chặng {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "Vừa thu nạp {stage}! Bấm để xem.",
+    "j3.home.goal":
+        "Thử thách hiện tại",
+
+    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Nhóm mới bắt đầu hành trình từ Trái Đất.",
+    "j4.settings.family":
+        "Nhóm gia đình không có lời chào và không bao giờ hiện trên Bản đồ 9K.",
+    "j4.stage.earth":
+        "Trái Đất",
+    "j4.stage.moon":
+        "Mặt Trăng",
+    "j4.stage.mars":
+        "Sao Hỏa",
+    "j4.stage.venus":
+        "Sao Kim",
+    "j4.stage.mercury":
+        "Sao Thủy",
+    "j4.stage.jupiter":
+        "Sao Mộc",
+    "j4.stage.saturn":
+        "Sao Thổ",
+    "j4.stage.uranus":
+        "Sao Thiên Vương",
+    "j4.stage.neptune":
+        "Sao Hải Vương",
+    "j4.stage.sun":
+        "Mặt Trời",
+    "j4.stage.finished":
+        "Đã xong mùa 1",
+    "j4.universe.intro":
+        "Mỗi nhóm là một con tàu đi qua 10 chặng của Hệ Mặt Trời. Đây là số tàu đang ở mỗi chặng.",
+    "j4.universe.road":
+        "Đường 10 chặng",
+    "j4.universe.total":
+        "{n} tàu đang trên hành trình",
+    "j4.universe.ships":
+        "tàu",
+    "j4.universe.stage":
+        "Chặng {n} · {name}",
+    "j4.universe.building":
+        "Tàu đang được chế tạo",
+    "j4.universe.expected":
+        "Dự kiến {date}",
+    "j4.universe.stageNo":
+        "Chặng {n}",
+    "j4.universe.buildingShort":
+        "Đang chế tạo",
+    "j4.universe.roadNote":
+        "Tàu gồm nhóm bạn, nhóm gia đình và người chơi một mình. Chỉ đếm tổng, không hiện tên ai.",
+    "j4.universe.stamps":
+        "Con dấu: {done}/{all} chặng",
+    "j4.universe.sort.stage":
+        "Đi xa nhất",
+    "j4.universe.groupsTitle":
+        "Nhóm bạn trên bản đồ",
+    "j4.universe.groupsNote":
+        "Chỉ nhóm bạn đã bật “Hiện trên bản đồ”. Nhóm gia đình không bao giờ hiện.",
+    "j4.universe.empty":
+        "Chưa có nhóm bạn nào bật hiện trên bản đồ.",
+    "j4.universe.signIn":
+        "Đăng nhập để xem các nhóm bạn trên bản đồ và tặng tim.",
+    "j4.decor.noel":
+        "🎄 Trang trí Noel",
+    "j4.decor.tet":
+        "🌸 Trang trí Tết",
+    "j4.decor.trungthu":
+        "🏮 Trang trí Trung Thu",
+    "j4.decor.until":
+        "Tự cất sau {date}",
+    "j4.decor.item.fir_star":
+        "Cây thông có sao",
+    "j4.decor.item.roof_snow":
+        "Tuyết trên mái nhà",
+    "j4.decor.item.string_lights":
+        "Đèn dây lấp lánh",
+    "j4.decor.item.mai_tree":
+        "Cây mai vàng",
+    "j4.decor.item.dao_tree":
+        "Cây đào hồng",
+    "j4.decor.item.red_lanterns":
+        "Đèn lồng đỏ",
+    "j4.decor.item.star_lantern":
+        "Đèn ông sao",
+    "j4.decor.item.mooncake":
+        "Bánh trung thu",
+    "j4.decor.item.full_moon":
+        "Trăng rằm",
+    "j4.story.progress":
+        "Đã xong {done}/{all} chặng",
+    "j4.story.locked":
+        "Mở khi tàu tới chặng {n}: {name}",
+    "j4.story.lockedText":
+        "Chương này mở khi tàu của nhóm tới chặng {n}: {name}.",
+    "j4.story.nextAt":
+        "Chương sau mở khi tàu tới chặng {n}: {name}. Cùng chơi để góp XP nhé.",
+    "j4.story.allOpen":
+        "Nhóm đã mở hết các chương hiện có. Chương mới ra cùng chặng mới.",
     "s7.badges.title":
         "Huy hiệu nhóm",
     "s7.badges.planet":

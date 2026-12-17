@@ -1,6 +1,5 @@
 'use client'
 
-import { playPath } from '@/src/data/own-games';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -12,7 +11,8 @@ import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { useLanguage } from '@/src/context/languageContext';
-import { isOwnGame } from '@/src/data/own-games';
+import { isOwnGame, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
+import { OWN_GAME_PLAY, aboutKey, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
 import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';
 import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
@@ -37,6 +37,11 @@ import { useScrollLock } from '@/src/lib/mobile/use-visible-box';
 const GameReviews = dynamic(() => import('@/src/components/game-reviews').then((m) => m.GameReviews), {
     ssr: false,
     loading: () => <div id="reviews-section" className="min-h-40" aria-hidden />,
+});
+// S12: the XP · record · challenge strip under our own games, after the game itself.
+const OwnGameStrip = dynamic(() => import('@/src/components/play/own-game-strip').then((m) => m.OwnGameStrip), {
+    ssr: false,
+    loading: () => <div className="mt-2 min-h-[3.25rem] rounded-xl bg-color_sec" aria-hidden />,
 });
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
 
@@ -149,8 +154,9 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     }, [theater]);
     // F: fullscreen, N: the suggested next game. Only while our page has focus:
     // once the player clicks into the game, keys go to the game, never to us.
-    const keysRef = useRef({ fullscreen, next: more[0]?.id ?? null });
-    keysRef.current = { fullscreen, next: more[0]?.id ?? null };
+    const nextHref = more[0] ? playHref(more[0].id, more[0].title) : null;
+    const keysRef = useRef({ fullscreen, next: nextHref });
+    keysRef.current = { fullscreen, next: nextHref };
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
@@ -162,7 +168,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                 keysRef.current.fullscreen();
             } else if (key === 'n' && keysRef.current.next) {
                 event.preventDefault();
-                router.push(playPath(keysRef.current.next));
+                router.push(keysRef.current.next);
             }
         };
         window.addEventListener('keydown', onKey);
@@ -176,6 +182,32 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
      */
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
+    /**
+     * S12: the player has reached into the frame (a click or tap gives it
+     * focus, which blurs our window). Until then a game without the SDK gets
+     * no "Xong lượt?": it may never have loaded (tester: slope-racing-3d).
+     */
+    const [touched, setTouched] = useState(false);
+    useEffect(() => {
+        const onBlur = () => {
+            if (document.activeElement && document.activeElement === frameRef.current) setTouched(true);
+        };
+        window.addEventListener('blur', onBlur);
+        return () => window.removeEventListener('blur', onBlur);
+    }, []);
+    /**
+     * S12: our own games run on this origin. Their sound switch is the one in
+     * the game's own corner (fx.js, Xe ủi tuyết): the page adds none, so there
+     * is never a second speaker button out of step with it.
+     */
+    const own = isOwnGame(game.id);
+    const frameDoc = () => {
+        try {
+            return frameRef.current?.contentDocument ?? null;
+        } catch {
+            return null; // another origin
+        }
+    };
     // Screen stays on while the game is open (20 minutes, renewed by our controls).
     const [colorVision, setColorVision] = useColorVision();
 
@@ -203,7 +235,9 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     // D3: under-18 limits and the guest break reminder.
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
-    const controls = controlsFor(game.description);
+    // Our own games list their controls from their code; others are read from the blurb.
+    const controls = OWN_GAME_PLAY[game.id]?.controls ?? controlsFor(game.description);
+    const lowerIsBetter = OWN_GAMES_LOWER_IS_BETTER.has(game.id);
     const installer = useInstall();
     // The screen may sleep again during a break or once today's time is up.
     const { renew: renewAwake } = useScreenAwake(mounted && !stopped && guard.state.kind !== 'break');
@@ -248,15 +282,33 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         frameLoaded(Date.now() - mountedAt.current);
     }, [frameLoaded]);
 
+    /** ↻: a fresh copy of the game. */
+    const reload = () => {
+        renewAwake();
+        session.closeResult();
+        setTouched(false);
+        setFrameKey((k) => k + 1);
+    };
+    /**
+     * "Chơi lại" on the result card: one tap (S12). Our own games are on this
+     * origin, so the next round starts from their end cover without reloading;
+     * any other game reloads.
+     */
+    const [roundKey, setRoundKey] = useState(0);
     const playAgain = () => {
         renewAwake();
         session.closeResult();
+        setRoundKey((k) => k + 1);
+        if (startNextRound(frameDoc())) {
+            frameRef.current?.focus();
+            return;
+        }
         setFrameKey((k) => k + 1);
     };
 
-    const share = (kind: 'challenge' | 'game') => {
+    const share = (kind: 'challenge' | 'game', bestOverride?: number) => {
         const score = session.result?.score ?? null;
-        const best = session.result?.best ?? score;
+        const best = bestOverride ?? session.result?.best ?? score;
         setNotice(null);
         if (kind === 'challenge' && best !== null) {
             setShareTarget({
@@ -287,9 +339,10 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             : { text: t('challenge.behind', { n: pointsToBeat(challenge.order, score, challenge.score).toLocaleString(locale) }), beaten: false };
     })();
 
+    const signInHref = `/auth/sign-in?callbackUrl=${encodeURIComponent(playHref(game.id, game.title))}`;
     const signInToSave = () => {
         session.acceptSavePrompt();
-        router.push(`/auth/sign-in?callbackUrl=${encodeURIComponent(`/play/${game.id}`)}`);
+        router.push(signInHref);
     };
 
     const closeResult = useCallback(() => {
@@ -304,7 +357,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const writeReview = () => {
         session.track('review_prompt_accept', { gameSlug: game.id, signedIn });
         if (!signedIn) {
-            router.push(`/auth/sign-in?callbackUrl=${encodeURIComponent(`/play/${game.id}#reviews-section`)}`);
+            router.push(`/auth/sign-in?callbackUrl=${encodeURIComponent(`${playHref(game.id, game.title)}#reviews-section`)}`);
             return;
         }
         closeResult();
@@ -392,7 +445,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             <div className="border-t border-border_detail pt-4">
                                 <h3 className="mb-3 font-medium text-color_text">{t('gameinfo.userReviews')}</h3>
                                 <div className="flex items-center justify-center">
-                                    <GameRatingStars target={target} />
+                                    <GameRatingStars target={target} emptyHint />
                                 </div>
                             </div>
                         </div>
@@ -431,7 +484,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                                 {suggestions.map((s) => (
                                                     <li key={s.id}>
                                                         <Link
-                                                            href={playPath(s.id)}
+                                                            href={playHref(s.id, s.title)}
                                                             className="flex items-center gap-2 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text hover:bg-color_hover"
                                                         >
                                                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -446,7 +499,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </div>
                             )}
 
-                            {session.manualRoundAvailable && state === 'ready' && !session.result && !stopped ? (
+                            {manualRoundReady({ available: session.manualRoundAvailable, loaded: state === 'ready', touched, resultOpen: Boolean(session.result), stopped }) ? (
                                 <button
                                     type="button"
                                     onClick={() => void session.finishRound(null)}
@@ -489,7 +542,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </button>
                             <button
                                 type="button"
-                                onClick={playAgain}
+                                onClick={reload}
                                 aria-label={t('play.restart')}
                                 title={t('play.restart')}
                                 className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text sm:px-4"
@@ -511,7 +564,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </a>
                             {more[0] && (
                                 <Link
-                                    href={playPath(more[0].id)}
+                                    href={playHref(more[0].id, more[0].title)}
                                     className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail py-1 pl-1 pr-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                                 >
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -521,6 +574,15 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </Link>
                             )}
                         </div>
+                        {own ? (
+                            <OwnGameStrip
+                                gameSlug={game.id}
+                                roundKey={roundKey + (session.result ? 1000 : 0)}
+                                lowerIsBetter={lowerIsBetter}
+                                onChallenge={(best) => share('challenge', best)}
+                                signInHref={signInHref}
+                            />
+                        ) : null}
                         {controls.length > 0 ? (
                             <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-color_text_sec">
                                 <span className="font-medium text-color_text">{t('play.controls')}:</span>
@@ -565,7 +627,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     {more.map((g) => (
                                         <li key={g.id}>
                                             <Link
-                                                href={playPath(g.id)}
+                                                href={playHref(g.id, g.title)}
                                                 className="group block overflow-hidden rounded-lg border border-border_detail bg-color_sec transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
                                             >
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -579,9 +641,25 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                         )}
 
                         {game.description ? (
-                            <div className="rounded-xl border border-border_detail bg-color_sec p-6 shadow-lg">
-                                <h2 className="mb-4 text-2xl font-bold text-color_text">{t('gamepage.summary')}</h2>
-                                <p className="text-lg leading-relaxed text-color_text_sec">{game.description}</p>
+                            <div className="rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6">
+                                <h2 className="mb-3 text-2xl font-bold text-color_text">{t('gamepage.summary')}</h2>
+                                {locale !== 'en' && !looksVietnamese(game.description) ? (
+                                    // S12: a publisher's English blurb is not shown as is to a Vietnamese
+                                    // reader. One short line per kind of game, the original folded below.
+                                    // No machine translation of 2,000 blurbs.
+                                    <>
+                                        <p className="text-lg leading-relaxed text-color_text_sec">{t(aboutKey(game.category))}</p>
+                                        <details className="group mt-3">
+                                            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-color_text [&::-webkit-details-marker]:hidden">
+                                                <span aria-hidden className="transition-transform group-open:rotate-90">▸</span>
+                                                {t('s12.about.original')}
+                                            </summary>
+                                            <p lang="en" className="mt-2 leading-relaxed text-color_text_sec">{game.description}</p>
+                                        </details>
+                                    </>
+                                ) : (
+                                    <p className="text-lg leading-relaxed text-color_text_sec">{game.description}</p>
+                                )}
                             </div>
                         ) : null}
 
@@ -618,6 +696,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     reviewPrompt={session.reviewPrompt && !hasReviewed ? { signedIn, onWrite: writeReview, onLater: reviewLater } : null}
                     pinSlug={session.result.best !== null ? game.id : undefined}
                     next={more[0] ?? null}
+                    lowerIsBetter={lowerIsBetter}
+                    gameSlug={game.id}
                 />
             ) : null}
 

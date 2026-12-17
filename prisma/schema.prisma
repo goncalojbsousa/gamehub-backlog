@@ -479,6 +479,7 @@ model Player {
   progress          PlayerProgress?
   skillSnapshots    PlayerSkillSnapshot[]
   xpLedger          XpLedgerEntry[]
+  journeyStages     JourneyStage[]
   shareLinks        ShareLink[]
   referral          Referral?
   challengeAttempts ChallengeAttempt[]
@@ -603,6 +604,7 @@ model PlayerGameDay {
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
   @@id([playerId, day, gameSlug])
+  @@index([gameSlug, day], name: "idx_player_game_day_game_day") // S12 · top X% hôm nay
 }
 
 model PlayerDay {
@@ -729,6 +731,7 @@ model FriendGroup {
   planetWeeks    GroupPlanetWeek[]
   planetLevelUps GroupPlanetLevelUp[]
   planetLog      GroupPlanetLog[]
+  journeyStages  JourneyStage[]
 
   @@index([ownerPlayerId], name: "idx_friend_group_owner")
 }
@@ -1464,4 +1467,23 @@ model GroupSpacePlanet {
   createdAt DateTime @default(now()) @db.Timestamptz
 
   @@id([groupId, slot])
+}
+
+// H1 · Hành trình Hệ Mặt Trời (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md): one row per ship and
+// stage; a ship is a group or a player alone, never both. SQL only (migration 20261227090000_journey):
+// one row per ship and stage (partial unique indexes), stage n opens only after n − 1 completes,
+// and a completed row never changes or goes away on its own (triggers).
+model JourneyStage {
+  id          BigInt    @id @default(autoincrement())
+  groupId     String?   @db.Uuid
+  playerId    String?   @db.Uuid
+  stage       Int       @db.SmallInt
+  xpAtStart   Int       @default(0)
+  startedAt   DateTime  @default(now()) @db.Timestamptz
+  completedAt DateTime? @db.Timestamptz
+  target      Int?
+  memberCount Int?      @db.SmallInt
+
+  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  player Player?      @relation(fields: [playerId], references: [id], onDelete: Cascade)
 }

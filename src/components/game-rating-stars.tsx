@@ -7,6 +7,8 @@ import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
 interface GameRatingStarsProps {
   /** Either catalogue; the query string carries the discriminator. */
   target: GameTarget;
+  /** S12: say "no review yet" instead of rendering nothing (play page sidebar). */
+  emptyHint?: boolean;
 }
 
 interface RatingData {
@@ -15,7 +17,7 @@ interface RatingData {
   hasReviews: boolean;
 }
 
-export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ target }) => {
+export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ target, emptyHint = false }) => {
   const { t } = useLanguage();
   const [ratingData, setRatingData] = useState<RatingData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -49,8 +51,18 @@ export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ target }) => {
     );
   }
 
+  // S12: never an empty heading above the game (the DOM read "Đánh giá…" glued to
+  // the frame's "Đang tải game…"). No review yet says so, and points to the form.
   if (!ratingData || !ratingData.hasReviews) {
-    return null;
+    if (!emptyHint) return null;
+    return (
+      <p className="text-sm text-color_text_sec">
+        {t('s12.rating.none')}{' '}
+        <a href="#reviews-section" className="inline-flex min-h-6 items-center font-medium text-color_text underline underline-offset-4">
+          {t('s12.rating.first')}
+        </a>
+      </p>
+    );
   }
 
   const renderStars = (rating: number) => {

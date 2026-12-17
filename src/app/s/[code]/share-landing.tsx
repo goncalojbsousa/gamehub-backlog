@@ -10,7 +10,7 @@ import { authHeaders } from '@/src/lib/player/sync';
 /** Longest the visitor waits for the visit to be recorded before moving on. */
 const MAX_WAIT_MS = 4000;
 
-export function ShareLanding({ code, known, target, gameTitle }: { code: string; known: boolean; target: string; gameTitle: string | null }) {
+export function ShareLanding({ code, known, target, gameTitle, journey = false }: { code: string; known: boolean; target: string; gameTitle: string | null; journey?: boolean }) {
     const { t } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -55,7 +55,7 @@ export function ShareLanding({ code, known, target, gameTitle }: { code: string;
                 {known ? (
                     <>
                         <p className="mt-4 text-color_text" role="status">
-                            {gameTitle ? t('landing.opening', { game: gameTitle }) : t('landing.openingHome')}
+                            {journey ? t('j3.share.opening') : gameTitle ? t('landing.opening', { game: gameTitle }) : t('landing.openingHome')}
                         </p>
                         <Link href={target} className="mt-6 inline-block rounded-md bg-color_accent px-5 py-2.5 font-semibold text-white">
                             {t('landing.open')}

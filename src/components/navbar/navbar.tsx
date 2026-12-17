@@ -49,7 +49,7 @@ export const Navbar = () => {
                 {/* Center section - Search functionality.
                     Full row only from `lg`; below that it moves to its own row
                     so it can use the whole width instead of the leftovers. */}
-                <div className="hidden lg:flex min-w-0 flex-grow justify-center max-w-2xl mx-4 2xl:mx-8">
+                <div className="hidden lg:flex min-w-[12rem] flex-grow justify-center max-w-2xl mx-4 2xl:mx-8">
                     <SearchInput />
                 </div>
 

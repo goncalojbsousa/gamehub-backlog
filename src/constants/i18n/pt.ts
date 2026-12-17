@@ -3066,8 +3066,6 @@ const pt: Catalogue = {
     "planet.hint":
         "Arraste para girar; faça pinça ou role para ampliar",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "Oficina do planeta",
     "workshop.canvas":
         "Planeta 3D do grupo: escolha uma ferramenta e toque no planeta",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const pt: Catalogue = {
         "Planeta não encontrado, ou você não está no grupo.",
     "workshop.err.failed":
         "O planeta não carregou. Tente de novo mais tarde.",
-    "workshop.xp":
-        "{xp} XP do grupo",
-    "workshop.progress":
-        "Planeta desbloqueado: {done}/{total}",
     "workshop.viewing":
         "Você está visitando o planeta de outro grupo",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const pt: Catalogue = {
         "Aberto",
     "workshop.needXp":
         "precisa de {xp} XP do grupo",
-    "workshop.lockedTitle":
-        "{name} abre com {xp} XP do grupo",
     "workshop.missing":
         "Seu grupo tem {have} XP e faltam {missing} XP.",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const pt: Catalogue = {
         "O planeta tem {max} mudanças e está cheio. Use Remover antes de pôr mais.",
     "workshop.conflict":
         "Alguém do grupo acabou de salvar. Carregando a versão mais nova…",
-    "workshop.slotsFull":
-        "As 6 vagas de planetas estão ocupadas.",
-    "workshop.flat":
-        "Este aparelho mostra a imagem HD para ficar leve. O caminho de desbloqueio é do grupo todo; use um aparelho mais forte para construir.",
-    "workshop.road":
-        "O mesmo caminho para todo grupo, do fácil ao difícil. O XP do grupo só sobe: cada membro soma até {cap} XP por dia jogando.",
-    "workshop.tab.tools":
-        "Ferramentas",
     "workshop.tab.view":
         "Vista",
-    "workshop.tab.themes":
-        "Temas",
-    "workshop.tab.space":
-        "Espaço",
     "workshop.tab.world":
         "Vila",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const pt: Catalogue = {
         "Escolha uma ferramenta e toque no planeta para colocar.",
     "workshop.tools.count":
         "({n}/{max} mudanças)",
-    "workshop.group.nature":
-        "Natureza e vida",
-    "workshop.group.sculpt":
-        "Moldar e limpar",
-    "workshop.group.village":
-        "Vila e marcos",
-    "workshop.group.water":
-        "Água e costa",
-    "workshop.group.weather":
-        "Clima e céu",
     "workshop.tool.tree":
         "Árvores",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const pt: Catalogue = {
         "Hora do dia",
     "workshop.menu.rename":
         "Renomear o planeta",
-    "workshop.menu.themes":
-        "Temas do mundo",
-    "workshop.menu.coords":
-        "Espaço X·Y·Z",
     "workshop.view.orb":
         "Orbe",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const pt: Catalogue = {
         "Fazer a vila crescer",
     "workshop.action.tour":
         "Tour de 30 s",
-    "workshop.action.sample":
-        "Criar 3 planetas de exemplo",
-    "workshop.ring.auto":
-        "Anel do tema",
-    "workshop.ring.none":
-        "Sem anel",
-    "workshop.ring.gold":
-        "Anel dourado",
-    "workshop.ring.ice":
-        "Anel de gelo",
-    "workshop.ring.saturn":
-        "Anel de Saturno",
-    "workshop.ring.zodiac":
-        "Anel do zodíaco",
-    "workshop.slot":
-        "Vaga {n}",
     "workshop.soon.multiplayer":
         "Limpa-neve com o grupo",
     "workshop.soon.note":
         "Quando o grupo tiver XP suficiente, isto abre uma sala de Limpa-neve para todo o grupo (até 4 jogadores ao mesmo tempo). Até lá, qualquer pessoa pode jogar Limpa-neve sozinha ou com amigos usando um código de sala.",
-    "workshop.cat.seasons":
-        "Estações",
-    "workshop.cat.elements":
-        "Cinco elementos",
-    "workshop.cat.zodiac":
-        "Zodíaco",
-    "workshop.cat.holidays":
-        "Festas",
-    "workshop.cat.planets":
-        "Sistema solar",
     "workshop.nav.spin":
         "Girar planeta",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const pt: Catalogue = {
         "Norte",
     "workshop.face.bottom":
         "Sul",
-    "workshop.space.axes":
-        "Grade e eixos X·Y·Z",
-    "workshop.space.frameAll":
-        "Ver tudo",
-    "workshop.space.slots":
-        "Vagas de planetas",
-    "workshop.space.free":
-        "Livre",
-    "workshop.space.create":
-        "Novo planeta",
-    "workshop.space.name":
-        "Nome do planeta",
-    "workshop.space.theme":
-        "Tema",
-    "workshop.space.ring":
-        "Anel",
-    "workshop.space.axis":
-        "Coordenada {axis}",
-    "workshop.space.radius":
-        "Raio",
-    "workshop.space.orbit":
-        "Orbitar o centro (0, 0, 0)",
-    "workshop.space.reseed":
-        "Novo terreno (#{seed})",
-    "workshop.space.createAt":
-        "Criar em ({x}, {y}, {z})",
-    "workshop.space.place":
-        "Toque na grade para colocar",
-    "workshop.space.placing":
-        "Colocando em {coord} — toque de novo para parar",
-    "workshop.space.list":
-        "Planetas do grupo ({n}/{max})",
-    "workshop.space.home":
-        "Voltar para casa (0, 0, 0)",
-    "workshop.space.edit":
-        "Editar",
-    "workshop.space.done":
-        "Pronto",
-    "workshop.space.remove":
-        "Remover {name}",
     "workshop.rename":
         "Renomear: {name}",
     "workshop.stats":
@@ -3366,6 +3266,156 @@ const pt: Catalogue = {
         "Mais",
     "workshop.tourStop":
         "Parar o tour ({s} s)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Ainda não há avaliações.",
+    "s12.rating.first":
+        "Escreva a primeira avaliação",
+    "s12.about.puzzle":
+        "Um jogo de quebra-cabeça: observe bem e pense passo a passo para passar cada fase.",
+    "s12.about.arcade":
+        "Um jogo arcade: regras simples, reflexos rápidos e diversão em poucos minutos.",
+    "s12.about.match3":
+        "Um jogo de combinar 3: troque peças para alinhar três da mesma cor e criar combos.",
+    "s12.about.memory":
+        "Um jogo de memória: olhe, lembre e encontre os pares errando o mínimo possível.",
+    "s12.about.mahjong":
+        "Um jogo de combinar peças (mahjong solitário): encontre duas peças livres iguais para limpar o tabuleiro. Sem apostas.",
+    "s12.about.cards":
+        "Paciência e jogos de virar cartas para um jogador: organize e memorize, sem apostas.",
+    "s12.about.quiz":
+        "Um jogo de perguntas: responda e aprenda algo novo a cada rodada.",
+    "s12.about.2048":
+        "Um jogo de juntar números: deslize as peças, dois números iguais viram um; pense alguns lances à frente.",
+    "s12.about.adventure":
+        "Um jogo de aventura: explore um mundo, supere desafios e avance etapa por etapa.",
+    "s12.about.platform":
+        "Um jogo de plataforma: corra, pule obstáculos e acerte o tempo.",
+    "s12.about.shooter":
+        "Um jogo de mira: mire nos alvos e desvie, sem sangue.",
+    "s12.about.racing":
+        "Um jogo de corrida: acelere, faça bem as curvas e chegue primeiro.",
+    "s12.about.sports":
+        "Um jogo de esporte: marque, arremesse e chute em partidas curtas.",
+    "s12.about.stickman":
+        "Um jogo de bonequinho de palito: guie-o pelas fases, rápido e divertido.",
+    "s12.about.girls":
+        "Um jogo de moda e maquiagem: combine roupas, escolha cores e crie à vontade.",
+    "s12.about.other":
+        "Um jogo para jogar direto no navegador, sem instalar nada.",
+    "s12.about.original":
+        "Descrição original da editora (em inglês)",
+    "s12.strip.level":
+        "Nível {level} · {xp} XP",
+    "s12.strip.best":
+        "Seu recorde: {score}",
+    "s12.strip.noBest":
+        "Jogue uma rodada para marcar seu recorde",
+    "s12.strip.signIn":
+        "Entre para salvar seu progresso",
+    "s12.result.toBest":
+        "Faltam {n} pontos para bater seu recorde",
+    "s12.result.toBestTime":
+        "{n} segundos mais rápido para bater seu recorde",
+    "s12.result.zero":
+        "Nenhum ponto nesta rodada. Tente de novo!",
+    "s12.result.top":
+        "Top {n}% dos jogadores de hoje deste jogo",
+    "s12.home.scoredTitle":
+        "Game9K · pontos, recordes e desafios",
+    "s12.home.scoredSub":
+        "Cada rodada dá pontos e XP; bata seu recorde e desafie seus amigos.",
+    "s12.home.scoredTag":
+        "Com pontos",
+    "s12.event.opensTomorrow":
+        "Abre amanhã",
+    "s12.event.opensOn":
+        "Abre em {date}",
+    "s12.recap.thisWeek":
+        "Esta semana, neste aparelho",
+    "s12.recap.records":
+        "jogos com novo recorde",
+    "s12.recap.beaten":
+        "recordes batidos",
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Você",
+    "finder.say.genre.racing":
+        "Corrida",
+    "finder.say.genre.shooter":
+        "Tiro",
+    "finder.say.genre.action":
+        "Ação",
+    "finder.say.genre.sports":
+        "Esportes",
+    "finder.say.genre.adventure":
+        "Aventura",
+    "finder.why.genre.racing":
+        "Jogo de corrida",
+    "finder.why.genre.shooter":
+        "Tiro, sem sangue",
+    "finder.why.genre.action":
+        "Jogo de ação",
+    "finder.why.genre.sports":
+        "Jogo de esporte",
+    "finder.why.genre.adventure":
+        "Aventura, fase a fase",
+    "finder.missing":
+        "Ainda não há jogo de {kind} que combine com o resto do pedido.",
+    "finder.noShooter":
+        "Ainda não há jogo de tiro que combine. Estes são os de ação mais próximos.",
+    "s13.sample":
+        "Exemplo",
+    "s13.play":
+        "Jogar {game}",
+    "s13.signInKeep":
+        "Entre para manter os desafios em todos os aparelhos",
+    "s13.mych.startTitle":
+        "Desafie um amigo em 3 passos",
+    "s13.mych.step1":
+        "Jogue um jogo da Game9K com pontuação.",
+    "s13.mych.step2":
+        "No cartão de resultado, toque em “Desafiar”.",
+    "s13.mych.step3":
+        "Envie o link. Os amigos jogam o mesmo jogo para bater sua pontuação.",
+    "s13.mych.orPick":
+        "Ou escolha outro jogo",
+    "s13.mych.sampleTitle":
+        "Esta página quando houver desafios",
+    "s13.mych.sampleNote":
+        "Apenas um exemplo, não são pontuações de ninguém.",
+    "s13.skills.find":
+        "Encontrar jogos de {skill}",
+    "s13.time.goalTitle":
+        "Meta diária",
+    "s13.time.goalAsk":
+        "Quanto tempo quer jogar por dia?",
+    "s13.time.left":
+        "Faltam {n} min para a meta de hoje.",
+    "s13.time.reached":
+        "Meta de hoje alcançada. Descanse um pouco os olhos.",
+    "s13.time.goalOff":
+        "Sem meta",
+    "s13.time.goalNote":
+        "Fica neste aparelho. Nada é bloqueado; é só para você acompanhar.",
+    "s13.time.ofGoal":
+        "Meta: {n} min",
+    "s13.board.sampleTitle":
+        "Assim fica o placar do grupo",
+    "s13.board.player":
+        "Jogador {name}",
+    "s13.board.sampleNote":
+        "Os outros nomes e pontos são exemplos. A linha em negrito é sua pontuação real neste aparelho.",
+    "s13.board.howTitle":
+        "Ganhe pontos hoje",
+    "s13.board.how":
+        "Cada rodada de hoje vale +10 pontos (até +50) e concluir o desafio, +100. Você pontua sem entrar; fica salvo neste aparelho.",
+    "s13.board.playToday":
+        "Jogar o desafio de hoje",
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Cada grupo é um planeta no universo 9K. Joguem juntos para ele crescer.",
@@ -4267,6 +4317,586 @@ const pt: Catalogue = {
         "Família · {n} membros · faltam {days} dias",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+
+    // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "A Terra do nosso grupo",
+    "earth.stage":
+        "Etapa 1 · Terra · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} XP do grupo",
+    "earth.stageDone":
+        "Seu grupo concluiu a etapa Terra: tudo está aberto.",
+    "earth.open3d":
+        "Ver em 3D e construir",
+    "earth.close2d":
+        "Voltar ao 2D",
+    "earth.no3d":
+        "Este aparelho mostra 2D para ficar leve. Abra num aparelho mais forte para construir.",
+    "earth.globe.alt":
+        "O globo agora: a metade clara é dia, a metade escura é noite.",
+    "earth.globe.vn":
+        "Vietnã",
+    "earth.globe.sun":
+        "Sol a pino",
+    "earth.globe.tropic":
+        "Trópico",
+    "earth.globe.equator":
+        "Equador",
+    "earth.globe.drag":
+        "Arraste para girar o globo",
+    "earth.globe.credit":
+        "Imagem: NASA Blue Marble",
+    "earth.now.clock":
+        "Hora do Vietnã {time}",
+    "earth.now.day":
+        "É dia no Vietnã",
+    "earth.now.night":
+        "É noite no Vietnã",
+    "earth.season.title":
+        "Por que existem estações",
+    "earth.season.spring":
+        "primavera",
+    "earth.season.summer":
+        "verão",
+    "earth.season.autumn":
+        "outono",
+    "earth.season.winter":
+        "inverno",
+    "earth.season.now":
+        "O Hemisfério Norte está no {season} (astronômico)",
+    "earth.season.next":
+        "Faltam {days} dias para o {event}",
+    "earth.season.today":
+        "Hoje é o {event}",
+    "earth.event.0":
+        "equinócio de março",
+    "earth.event.1":
+        "solstício de junho",
+    "earth.event.2":
+        "equinócio de setembro",
+    "earth.event.3":
+        "solstício de dezembro",
+    "earth.season.dayLength":
+        "O dia no Vietnã dura {h} h {m} min",
+    "earth.season.overhead":
+        "O Sol está a pino na latitude {lat}° {hemi}",
+    "earth.hemi.n":
+        "N",
+    "earth.hemi.s":
+        "S",
+    "earth.season.alt":
+        "A Terra gira em volta do Sol com o eixo sempre inclinado 23,44° para o mesmo lado.",
+    "earth.season.sun":
+        "Sol",
+    "earth.season.axis":
+        "Eixo inclinado 23,44°",
+    "earth.season.chip":
+        "Pela inclinação, o norte se volta para o Sol e depois se afasta.",
+    "earth.systems":
+        "Os 5 sistemas da Terra",
+    "earth.system.wind":
+        "Vento e sol",
+    "earth.system.water":
+        "Água",
+    "earth.system.life":
+        "Vida",
+    "earth.system.daynight":
+        "Dia, noite e estações",
+    "earth.system.people":
+        "Pessoas",
+    "earth.learn.wind":
+        "O sol aquece terra e mar de forma desigual, e isso cria o vento.",
+    "earth.learn.water":
+        "A água evapora, vira nuvem, cai como chuva e corre para o mar.",
+    "earth.learn.life":
+        "Abelhas polinizam, florestas guardam água, plantas liberam oxigênio.",
+    "earth.learn.daynight":
+        "A rotação faz o dia e a noite; o eixo inclinado faz as estações.",
+    "earth.learn.people":
+        "Uma vila que cresce precisa da floresta: cuidar da floresta é cuidar da chuva.",
+    "earth.systemCount":
+        "{done}/{total} itens",
+    "earth.chip":
+        "Chip",
+    "earth.chip.raise":
+        "Ao sol, a terra esquenta mais rápido que o mar. De dia, a brisa sopra do mar para a terra.",
+    "earth.chip.lower":
+        "À noite o mar fica mais quente que a terra. O vento vira e sopra para o mar.",
+    "earth.chip.windmill":
+        "Vento é ar em movimento. O moinho transforma o empurrão do vento em giro.",
+    "earth.chip.sailboat":
+        "As velas pegam o vento e empurram o barco. O Vietnã tem monção do nordeste no inverno e do sudoeste no verão.",
+    "earth.chip.balloon":
+        "O ar quente é mais leve, sobe e leva o balão junto.",
+    "earth.chip.cloud":
+        "O sol faz a água evaporar. No alto o vapor esfria e vira nuvem; pesada, ela vira chuva.",
+    "earth.chip.mountain":
+        "O vento empurra as nuvens montanha acima. Lá em cima elas esfriam e chove.",
+    "earth.chip.snowcloud":
+        "No alto faz tanto frio que a água congela em neve. A água tem três estados: sólido, líquido e gasoso.",
+    "earth.chip.lake":
+        "A chuva vira riacho, o riacho vira rio e o rio chega ao mar. Depois o sol evapora a água de novo.",
+    "earth.chip.rainbow":
+        "O arco-íris precisa de sol e gotas de chuva. Cada gota separa a luz em muitas cores.",
+    "earth.chip.tree":
+        "As árvores crescem com luz, água e CO₂. Elas liberam o oxigênio que respiramos.",
+    "earth.chip.flower":
+        "As flores oferecem néctar a abelhas e borboletas. Elas levam o pólen a outras flores.",
+    "earth.chip.sheep":
+        "Ovelhas comem capim, e o capim cresce com o sol. A energia do Sol passa do capim para a ovelha.",
+    "earth.chip.beehive":
+        "As abelhas levam pólen de flor em flor. Graças à polinização, as plantas dão frutos.",
+    "earth.chip.duck":
+        "Cisnes e patos precisam de um lago limpo. A floresta guarda água para o lago não secar.",
+    "earth.chip.lighthouse":
+        "A Terra gira uma vez por dia. A metade virada para longe do Sol tem noite, e o farol acende.",
+    "earth.chip.shootingstar":
+        "Estrela cadente é uma pedrinha do espaço. Ela brilha ao queimar entrando no ar.",
+    "earth.chip.remove":
+        "Limpe o terreno antigo para construir algo novo. Lembre de deixar a floresta!",
+    "earth.chip.villager":
+        "Os moradores precisam de água limpa, terra boa e floresta para viver.",
+    "earth.chip.house":
+        "A primeira casa! Vilas crescem perto da água e das florestas.",
+    "earth.chip.campfire":
+        "O fogo precisa de oxigênio. O ar tem cerca de 78% de nitrogênio e 21% de oxigênio.",
+    "earth.chip.lantern":
+        "As lanternas acendem quando a vila entra na metade escura da Terra.",
+    "earth.chip.dock":
+        "O cais liga a vila ao mar. Os barcos saem quando o vento ajuda.",
+    "earth.chip.watchtower":
+        "Da torre se vê a floresta. Cuidar da floresta é cuidar da chuva da vila.",
+    "earth.newItem":
+        "Acabou de abrir: {name}",
+    "earth.moreNew":
+        "e mais {n}",
+    "earth.place3d":
+        "Toque em “Ver em 3D” para colocar isto na Terra.",
+    "earth.time.real":
+        "Hora real",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} abre quando o grupo chega a {pct}% da etapa 1",
+    "earth.road":
+        "Cada item abre quando o grupo atinge uma parte da meta da etapa 1 ({target} XP para {members} jogadores). O que abriu nunca fecha de novo.",
+    "earth.tab.systems":
+        "Sistemas",
+    "earth.sky3d":
+        "Sol e Lua onde estão agora · eixo inclinado 23,44°",
+    "earth.progress":
+        "{done}/{total} itens da Terra abertos",
+
+    // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "O Sistema Solar da sua nave",
+    "j2.system.lead":
+        "Onde os planetas estão de verdade em {date}. O Sol fica no centro.",
+    "j2.ship.group":
+        "Nave do grupo {name}",
+    "j2.ship.solo":
+        "Sua nave",
+    "j2.back":
+        "Jornada",
+    "j2.mode.label":
+        "Distâncias",
+    "j2.mode.true":
+        "Reais",
+    "j2.mode.easy":
+        "Fáceis de ver",
+    "j2.mode.trueNote":
+        "Exibindo: reais. Distâncias em escala, então os planetas internos ficam colados ao Sol.",
+    "j2.mode.easyNote":
+        "Exibindo: fáceis de ver. As distâncias são encurtadas, mas cada direção e a ordem continuam certas.",
+    "j2.sizeNote":
+        "Os planetas são desenhados maiores do que são. A Lua é desenhada mais longe da Terra do que está.",
+    "j2.axes.title":
+        "Eixos (eclíptica J2000)",
+    "j2.axes.x":
+        "X: rumo ao ponto do equinócio de março",
+    "j2.axes.y":
+        "Y: em ângulo reto com X, no plano da órbita da Terra",
+    "j2.axes.z":
+        "Z: rumo ao polo norte da eclíptica, na sua direção",
+    "j2.axes.unit":
+        "Unidade UA: 1 UA = 149,6 milhões de km, a distância Terra–Sol.",
+    "j2.time.label":
+        "Viajar no tempo",
+    "j2.time.today":
+        "Hoje",
+    "j2.time.play":
+        "Rodar",
+    "j2.time.pause":
+        "Pausar",
+    "j2.time.back":
+        "Voltar 1 mês",
+    "j2.time.forward":
+        "Avançar 1 mês",
+    "j2.time.offset":
+        "{n} dias em relação a hoje",
+    "j2.table.title":
+        "Coordenadas",
+    "j2.table.body":
+        "Astro",
+    "j2.table.dist":
+        "Distância do Sol",
+    "j2.table.moon":
+        "a {km} km da Terra",
+    "j2.table.source":
+        "Calculado neste aparelho a partir das tabelas da NASA JPL, em UA.",
+    "j2.state.home":
+        "Casa da nave",
+    "j2.state.collected":
+        "Coletado",
+    "j2.state.current":
+        "Desafio atual",
+    "j2.state.locked":
+        "Ainda não coletado",
+    "j2.state.waiting":
+        "Em breve",
+    "j2.state.waitingOn":
+        "Em breve · previsto para {date}",
+    "j2.tapHint":
+        "Toque num planeta para ver o nome.",
+    "j2.view3d":
+        "Ver em 3D",
+    "j2.view2d":
+        "Voltar ao 2D",
+    "j2.loading3d":
+        "Carregando 3D…",
+    "j2.failed3d":
+        "O 3D não carregou. A imagem 2D continua certa.",
+    "j2.no3d":
+        "Este aparelho mostra 2D para ficar leve.",
+    "j2.hint3d":
+        "Arraste para girar, use pinça ou role para ampliar.",
+    "j2.legend3d":
+        "Vermelho: X · Verde: Y · Azul: Z (polo norte da eclíptica). A linha que atravessa cada planeta é o seu eixo de rotação.",
+    "j2.signIn":
+        "Entre na conta para ver o Sistema Solar do seu grupo.",
+    "j2.notMember":
+        "Esta página é só para membros do grupo.",
+    "j2.error":
+        "O progresso da nave não carregou. As posições continuam certas.",
+    "j2.retry":
+        "Tentar de novo",
+    "j2.play":
+        "Jogar para somar XP",
+    "j2.collection.title":
+        "A coleção da nave",
+    "j2.collection.empty":
+        "Cada etapa concluída coloca o seu mundo aqui para rever.",
+    "j2.collection.open":
+        "Rever {name}",
+    "j2.review.lead":
+        "Desenhado para agora: luz vinda do Sol, inclinação real do eixo.",
+    "j2.review.locked":
+        "A nave ainda não coletou {name}. Jogue para somar XP e chegar aqui.",
+    "j2.review.collectedOn":
+        "Coletado em {date}",
+    "j2.review.tilt":
+        "Inclinação do eixo",
+    "j2.review.backwards":
+        "gira ao contrário",
+    "j2.review.radius":
+        "Raio",
+    "j2.review.year":
+        "Uma volta ao Sol",
+    "j2.review.moonYear":
+        "Uma volta à Terra",
+    "j2.review.days":
+        "{n} dias",
+    "j2.review.distance":
+        "Distância do Sol hoje",
+    "j2.review.axisNote":
+        "Linha branca: eixo de rotação. Linha tracejada: rumo ao polo norte da eclíptica.",
+    "j2.review.spinNote":
+        "No 3D a rotação é acelerada para dar para ver.",
+    "j2.review.inSystem":
+        "Ver no Sistema Solar",
+    "j2.review.alt":
+        "{name} em {date}",
+    "j2.sunWarn":
+        "Nunca olhe diretamente para o Sol.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "O eixo da Terra inclina 23,44 graus; por isso temos estações.",
+    "j2.chip.moon":
+        "A Lua sempre mostra a mesma face para a Terra.",
+    "j2.chip.mars":
+        "Marte é vermelho porque o solo tem ferrugem.",
+    "j2.chip.venus":
+        "Vênus gira ao contrário sob nuvens grossas.",
+    "j2.chip.mercury":
+        "Mercúrio é o mais perto do Sol; seu ano tem só 88 dias.",
+    "j2.chip.jupiter":
+        "A Grande Mancha Vermelha é uma tempestade maior que a Terra.",
+    "j2.chip.saturn":
+        "Os anéis de Saturno são gelo e rocha, em volta do equador.",
+    "j2.chip.uranus":
+        "Urano está deitado de lado, quase rolando em volta do Sol.",
+    "j2.chip.neptune":
+        "Netuno é azul por causa do gás metano.",
+    "j2.chip.sun":
+        "A luz do Sol leva cerca de 8 minutos para chegar à Terra.",
+
+    // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "Faltam {days} dias · o XP desta semana também leva a nave adiante",
+    "j3.week.done":
+        "Meta da semana atingida! O XP continua levando a nave.",
+    "j3.motto":
+        "Um mundo no coração ou na mente",
+    "j3.born":
+        "{name} já tem a sua própria Terra! Convide amigos para a nave.",
+    "j3.stage.earth":
+        "Terra",
+    "j3.stage.moon":
+        "Lua",
+    "j3.stage.mars":
+        "Marte",
+    "j3.stage.venus":
+        "Vênus",
+    "j3.stage.mercury":
+        "Mercúrio",
+    "j3.stage.jupiter":
+        "Júpiter",
+    "j3.stage.saturn":
+        "Saturno",
+    "j3.stage.uranus":
+        "Urano",
+    "j3.stage.neptune":
+        "Netuno",
+    "j3.stage.sun":
+        "Sol",
+    "j3.chip.earth":
+        "A Terra está pronta! Vento, chuva, árvores e aldeia agora funcionam juntos.",
+    "j3.chip.moon":
+        "A Lua entrou na coleção! Lá a gravidade é só cerca de 1/6 da Terra.",
+    "j3.chip.mars":
+        "Marte é vermelho por causa da poeira de ferrugem. Nossa nave o coletou!",
+    "j3.chip.venus":
+        "Vênus passa de 400 °C por causa do ar espesso de CO₂. Coletado!",
+    "j3.chip.mercury":
+        "Mercúrio é o mais perto do Sol; seu ano dura só 88 dias. Na coleção!",
+    "j3.chip.jupiter":
+        "Júpiter é o maior planeta. A Grande Mancha Vermelha é uma tempestade gigante!",
+    "j3.chip.saturn":
+        "Os anéis de Saturno são de gelo e rocha. Nossa nave o coletou!",
+    "j3.chip.uranus":
+        "Urano é inclinado quase 98°, como se rolasse em volta do Sol. Etapa concluída!",
+    "j3.chip.neptune":
+        "Netuno tem os ventos mais fortes do Sistema Solar. Coletado!",
+    "j3.chip.sun":
+        "O Sol é a estrela mais próxima. A temporada 1 inteira está concluída!",
+    "j3.road.done":
+        "concluída",
+    "j3.road.current":
+        "a caminho",
+    "j3.road.waiting":
+        "em construção",
+    "j3.road.later":
+        "ainda não",
+    "j3.hub.title":
+        "Jornada pelo Sistema Solar",
+    "j3.hub.stageOf":
+        "Etapa {n}/{total}",
+    "j3.hub.seasonDone":
+        "Temporada 1 concluída: o Sistema Solar inteiro!",
+    "j3.hub.seasonDoneNote":
+        "A temporada 2 leva a nave à Via Láctea. O XP continua somando.",
+    "j3.hub.building":
+        "A nave está sendo construída para {stage}",
+    "j3.hub.buildingDate":
+        "Prevista para {date}. O XP continua somando e conta assim que abrir.",
+    "j3.hub.buildingSoon":
+        "A nova etapa abre em breve. O XP continua somando.",
+    "j3.hub.challengeEarth":
+        "Desafio: abrir a Terra inteira",
+    "j3.hub.challenge":
+        "Desafio: coletar {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP por pessoa · {n} pessoas contadas",
+    "j3.hub.ruleSolo":
+        "Nave de uma pessoa: {xp} XP nesta etapa",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Jogue para somar XP",
+    "j3.hub.road":
+        "O caminho de 10 etapas",
+    "j3.hub.collection":
+        "Coleção",
+    "j3.hub.collectionNone":
+        "Vazia por enquanto. Termine a Terra e ela será o primeiro planeta aqui.",
+    "j3.hub.system":
+        "Ver o Sistema Solar nas posições reais",
+    "j3.hub.passport":
+        "Passaporte",
+    "j3.passport.title":
+        "Passaporte · 10 carimbos",
+    "j3.passport.count":
+        "{n}/{total} carimbos",
+    "j3.passport.share":
+        "Compartilhar",
+    "j3.share.opening":
+        "Abrindo a jornada pelo Sistema Solar…",
+    "j3.share.me":
+        "Eu",
+    "j3.share.family":
+        "Minha família",
+    "j3.share.group":
+        "O grupo {name}",
+    "j3.share.text":
+        "{who} terminou de explorar {stage} · etapa {n}/{total} no Game9K! Um mundo no coração ou na mente.",
+    "j3.moment.skip":
+        "Pular",
+    "j3.moment.stage":
+        "Etapa {n}/{total}",
+    "j3.moment.title":
+        "{stage} coletado!",
+    "j3.moment.orderGroup":
+        "O {n}º grupo de amigos a concluir esta etapa",
+    "j3.moment.orderFamily":
+        "A {n}ª família a concluir esta etapa",
+    "j3.moment.orderSolo":
+        "A {n}ª nave individual a concluir esta etapa",
+    "j3.moment.signal":
+        "Um sinal de {stage} está piscando…",
+    "j3.moment.signalEnd":
+        "Além do Sistema Solar, a temporada 2 espera…",
+    "j3.moment.share":
+        "Compartilhar o cartão",
+    "j3.moment.review":
+        "Rever {stage}",
+    "j3.moment.continue":
+        "Continuar",
+    "j3.me.title":
+        "Sua nave",
+    "j3.me.firstStep":
+        "Termine uma rodada e sua nave ganha o primeiro XP. Sem conta.",
+    "j3.me.groups":
+        "Naves dos seus grupos",
+    "j3.me.groupsNone":
+        "Entre num grupo de amigos ou de família para ter também uma nave de grupo.",
+    "j3.me.groupsCta":
+        "Grupos de amigos",
+    "j3.me.family":
+        "Família · {n} pessoas",
+    "j3.me.friends":
+        "Amigos · {n} pessoas",
+    "j3.group.title":
+        "A jornada de {name}",
+    "j3.err.load":
+        "Não foi possível carregar a jornada. Tente de novo ou jogue antes.",
+    "j3.err.retry":
+        "Tentar de novo",
+    "j3.home.title":
+        "Sua nave · Jornada pelo Sistema Solar",
+    "j3.home.line":
+        "Etapa {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "{stage} acabou de ser coletado! Toque para ver.",
+    "j3.home.goal":
+        "Desafio atual",
+
+    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Um grupo novo começa a viagem pela Terra.",
+    "j4.settings.family":
+        "Um grupo familiar não tem saudação e nunca aparece no mapa 9K.",
+    "j4.stage.earth":
+        "Terra",
+    "j4.stage.moon":
+        "Lua",
+    "j4.stage.mars":
+        "Marte",
+    "j4.stage.venus":
+        "Vênus",
+    "j4.stage.mercury":
+        "Mercúrio",
+    "j4.stage.jupiter":
+        "Júpiter",
+    "j4.stage.saturn":
+        "Saturno",
+    "j4.stage.uranus":
+        "Urano",
+    "j4.stage.neptune":
+        "Netuno",
+    "j4.stage.sun":
+        "Sol",
+    "j4.stage.finished":
+        "Temporada 1 concluída",
+    "j4.universe.intro":
+        "Cada grupo é uma nave que percorre as 10 etapas do Sistema Solar. Veja quantas naves estão em cada etapa.",
+    "j4.universe.road":
+        "A rota de 10 etapas",
+    "j4.universe.total":
+        "{n} naves na jornada",
+    "j4.universe.ships":
+        "naves",
+    "j4.universe.stage":
+        "Etapa {n} · {name}",
+    "j4.universe.building":
+        "A nave está sendo construída",
+    "j4.universe.expected":
+        "Previsão {date}",
+    "j4.universe.stageNo":
+        "Etapa {n}",
+    "j4.universe.buildingShort":
+        "Em construção",
+    "j4.universe.roadNote":
+        "As naves são grupos de amigos, grupos familiares e jogadores sozinhos. Só contamos totais; nenhum nome aparece.",
+    "j4.universe.stamps":
+        "Carimbos: {done}/{all} etapas",
+    "j4.universe.sort.stage":
+        "Mais adiantados",
+    "j4.universe.groupsTitle":
+        "Grupos de amigos no mapa",
+    "j4.universe.groupsNote":
+        "Só grupos de amigos que ativaram “Mostrar no mapa”. Grupos familiares nunca aparecem.",
+    "j4.universe.empty":
+        "Nenhum grupo de amigos aparece no mapa ainda.",
+    "j4.universe.signIn":
+        "Entre para ver os grupos de amigos no mapa e dar corações.",
+    "j4.decor.noel":
+        "🎄 Enfeites de Natal",
+    "j4.decor.tet":
+        "🌸 Enfeites do Ano Novo Lunar",
+    "j4.decor.trungthu":
+        "🏮 Enfeites do Meio do Outono",
+    "j4.decor.until":
+        "Guardados depois de {date}",
+    "j4.decor.item.fir_star":
+        "Pinheiro com estrela",
+    "j4.decor.item.roof_snow":
+        "Neve nos telhados",
+    "j4.decor.item.string_lights":
+        "Pisca-piscas",
+    "j4.decor.item.mai_tree":
+        "Flor de damasco amarela",
+    "j4.decor.item.dao_tree":
+        "Flor de pessegueiro rosa",
+    "j4.decor.item.red_lanterns":
+        "Lanternas vermelhas",
+    "j4.decor.item.star_lantern":
+        "Lanternas de estrela",
+    "j4.decor.item.mooncake":
+        "Bolos da lua",
+    "j4.decor.item.full_moon":
+        "Lua cheia",
+    "j4.story.progress":
+        "{done}/{all} etapas concluídas",
+    "j4.story.locked":
+        "Abre quando a nave chegar à etapa {n}: {name}",
+    "j4.story.lockedText":
+        "Este capítulo abre quando a nave do grupo chegar à etapa {n}: {name}.",
+    "j4.story.nextAt":
+        "O próximo capítulo abre quando a nave chegar à etapa {n}: {name}. Joguem juntos para somar XP.",
+    "j4.story.allOpen":
+        "O grupo abriu todos os capítulos por enquanto. Novos capítulos chegam com novas etapas.",
     "s7.badges.title":
         "Insígnias de grupo",
     "s7.badges.planet":

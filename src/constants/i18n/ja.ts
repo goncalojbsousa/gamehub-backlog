@@ -3066,8 +3066,6 @@ const ja: Catalogue = {
     "planet.hint":
         "ドラッグで回転、ピンチかスクロールで拡大",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "惑星工房",
     "workshop.canvas":
         "グループの3D惑星：道具を選んで惑星をタップ",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const ja: Catalogue = {
         "この惑星が見つからないか、グループに入っていません。",
     "workshop.err.failed":
         "惑星を読み込めませんでした。あとでもう一度お試しください。",
-    "workshop.xp":
-        "グループ {xp} XP",
-    "workshop.progress":
-        "惑星の解放：{done}/{total}",
     "workshop.viewing":
         "ほかのグループの惑星を見ています",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const ja: Catalogue = {
         "解放済み",
     "workshop.needXp":
         "グループ {xp} XP が必要",
-    "workshop.lockedTitle":
-        "{name} はグループ {xp} XP で解放",
     "workshop.missing":
         "グループは {have} XP、あと {missing} XP です。",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const ja: Catalogue = {
         "惑星は {max} 回の変更で満杯です。「取り除く」で片付けてから追加してね。",
     "workshop.conflict":
         "メンバーが保存しました。最新版を読み込んでいます…",
-    "workshop.slotsFull":
-        "宇宙の惑星枠6つをすべて使いました。",
-    "workshop.flat":
-        "この端末では軽く動くよう HD 画像を表示します。下の解放ロードはグループ共通。作るにはより高性能な端末で開いてね。",
-    "workshop.road":
-        "どのグループも同じ解放ロード（やさしい順）。グループ XP は減りません：1人1日最大 {cap} XP。",
-    "workshop.tab.tools":
-        "道具",
     "workshop.tab.view":
         "視点",
-    "workshop.tab.themes":
-        "テーマ",
-    "workshop.tab.space":
-        "宇宙",
     "workshop.tab.world":
         "村",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const ja: Catalogue = {
         "道具を選んで惑星をタップすると置けます。",
     "workshop.tools.count":
         "（{n}/{max} 回）",
-    "workshop.group.nature":
-        "自然といきもの",
-    "workshop.group.sculpt":
-        "地形づくり",
-    "workshop.group.village":
-        "村と名所",
-    "workshop.group.water":
-        "水辺と海岸",
-    "workshop.group.weather":
-        "天気と空",
     "workshop.tool.tree":
         "木",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const ja: Catalogue = {
         "時間帯",
     "workshop.menu.rename":
         "惑星の名前を変える",
-    "workshop.menu.themes":
-        "ワールドテーマ",
-    "workshop.menu.coords":
-        "X·Y·Z 座標空間",
     "workshop.view.orb":
         "オーブ",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const ja: Catalogue = {
         "村を育てる",
     "workshop.action.tour":
         "30秒ツアー",
-    "workshop.action.sample":
-        "見本の惑星を3つ作る",
-    "workshop.ring.auto":
-        "テーマの輪",
-    "workshop.ring.none":
-        "輪なし",
-    "workshop.ring.gold":
-        "金の輪",
-    "workshop.ring.ice":
-        "氷の輪",
-    "workshop.ring.saturn":
-        "土星の輪",
-    "workshop.ring.zodiac":
-        "十二支の輪",
-    "workshop.slot":
-        "枠 {n}",
     "workshop.soon.multiplayer":
         "グループで除雪車",
     "workshop.soon.note":
         "グループの XP が足りると、ここからグループ全員の除雪車ルームが開きます（同時に最大 4 人）。それまでは、だれでも一人で、またはルームコードで友だちと除雪車を遊べます。",
-    "workshop.cat.seasons":
-        "四季",
-    "workshop.cat.elements":
-        "五行",
-    "workshop.cat.zodiac":
-        "十二支",
-    "workshop.cat.holidays":
-        "行事",
-    "workshop.cat.planets":
-        "太陽系",
     "workshop.nav.spin":
         "惑星を回す",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const ja: Catalogue = {
         "北",
     "workshop.face.bottom":
         "南",
-    "workshop.space.axes":
-        "X·Y·Z のグリッドと軸",
-    "workshop.space.frameAll":
-        "全体を見る",
-    "workshop.space.slots":
-        "宇宙の惑星枠",
-    "workshop.space.free":
-        "空き",
-    "workshop.space.create":
-        "新しい惑星",
-    "workshop.space.name":
-        "惑星の名前",
-    "workshop.space.theme":
-        "テーマ",
-    "workshop.space.ring":
-        "輪",
-    "workshop.space.axis":
-        "{axis} 座標",
-    "workshop.space.radius":
-        "半径",
-    "workshop.space.orbit":
-        "中心 (0, 0, 0) を周回",
-    "workshop.space.reseed":
-        "地形を変える（#{seed}）",
-    "workshop.space.createAt":
-        "({x}, {y}, {z}) に作る",
-    "workshop.space.place":
-        "グリッドをタップして置く",
-    "workshop.space.placing":
-        "{coord} に配置中 — もう一度タップで終了",
-    "workshop.space.list":
-        "グループの惑星（{n}/{max}）",
-    "workshop.space.home":
-        "ホームへ (0, 0, 0)",
-    "workshop.space.edit":
-        "編集",
-    "workshop.space.done":
-        "完了",
-    "workshop.space.remove":
-        "{name} を削除",
     "workshop.rename":
         "名前を変える：{name}",
     "workshop.stats":
@@ -3366,6 +3266,156 @@ const ja: Catalogue = {
         "その他",
     "workshop.tourStop":
         "ツアーを止める（{s}秒）",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "まだレビューはありません。",
+    "s12.rating.first":
+        "最初のレビューを書く",
+    "s12.about.puzzle":
+        "パズルゲーム：よく見て一歩ずつ考え、ステージをクリアしよう。",
+    "s12.about.arcade":
+        "アーケードゲーム：ルールは簡単、反射神経で数分から楽しめる。",
+    "s12.about.match3":
+        "マッチ3ゲーム：入れ替えて同じ色を3つそろえ、連鎖を起こそう。",
+    "s12.about.memory":
+        "記憶ゲーム：見て覚えて、できるだけ間違えずにペアを見つけよう。",
+    "s12.about.mahjong":
+        "麻雀ソリティア：空いている同じ牌を2枚見つけて盤面を片づけよう。ギャンブルではありません。",
+    "s12.about.cards":
+        "一人用ソリティアや神経衰弱：並べて覚えるゲームで、賭けはありません。",
+    "s12.about.quiz":
+        "クイズゲーム：問題に答えて、毎回新しいことを学ぼう。",
+    "s12.about.2048":
+        "数字合体ゲーム：タイルを動かし、同じ数字を1つにまとめよう。数手先を読もう。",
+    "s12.about.adventure":
+        "アドベンチャーゲーム：世界を探検し、試練を越えて一歩ずつ進もう。",
+    "s12.about.platform":
+        "アクションゲーム：走って障害物を跳び越え、タイミングを合わせよう。",
+    "s12.about.shooter":
+        "シューティングゲーム：的を狙って避けよう。流血表現はありません。",
+    "s12.about.racing":
+        "レースゲーム：加速してカーブを上手に曲がり、一番にゴールしよう。",
+    "s12.about.sports":
+        "スポーツゲーム：短い試合でゴールやシュートを決めよう。",
+    "s12.about.stickman":
+        "棒人間ゲーム：棒人間を操作してステージを進もう。テンポよく楽しい。",
+    "s12.about.girls":
+        "ファッション・メイクゲーム：服を組み合わせ、色を選んで自由に作ろう。",
+    "s12.about.other":
+        "ブラウザですぐ遊べるゲーム。インストール不要。",
+    "s12.about.original":
+        "パブリッシャーの説明（英語）",
+    "s12.strip.level":
+        "レベル {level} · {xp} XP",
+    "s12.strip.best":
+        "自己ベスト：{score}",
+    "s12.strip.noBest":
+        "1回遊んで自己ベストを作ろう",
+    "s12.strip.signIn":
+        "ログインして記録を保存",
+    "s12.result.toBest":
+        "あと {n} 点で自己ベスト更新",
+    "s12.result.toBestTime":
+        "あと {n} 秒速ければ自己ベスト更新",
+    "s12.result.zero":
+        "今回は0点。もう一度やってみよう！",
+    "s12.result.top":
+        "今日のこのゲームのプレイヤーで上位 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · スコア・記録・挑戦",
+    "s12.home.scoredSub":
+        "毎回スコアとXPがもらえる。自己ベストを更新して友だちに挑戦しよう。",
+    "s12.home.scoredTag":
+        "スコアあり",
+    "s12.event.opensTomorrow":
+        "明日スタート",
+    "s12.event.opensOn":
+        "{date} スタート",
+    "s12.recap.thisWeek":
+        "今週（この端末）",
+    "s12.recap.records":
+        "自己ベスト更新のゲーム",
+    "s12.recap.beaten":
+        "記録更新の回数",
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "あなた",
+    "finder.say.genre.racing":
+        "レース",
+    "finder.say.genre.shooter":
+        "シューティング",
+    "finder.say.genre.action":
+        "アクション",
+    "finder.say.genre.sports":
+        "スポーツ",
+    "finder.say.genre.adventure":
+        "アドベンチャー",
+    "finder.why.genre.racing":
+        "レースゲーム",
+    "finder.why.genre.shooter":
+        "流血なしのシューティング",
+    "finder.why.genre.action":
+        "アクションゲーム",
+    "finder.why.genre.sports":
+        "スポーツゲーム",
+    "finder.why.genre.adventure":
+        "ステージを進む冒険",
+    "finder.missing":
+        "ほかの条件に合う{kind}のゲームはまだありません。",
+    "finder.noShooter":
+        "合うシューティングはまだありません。近いアクションゲームです。",
+    "s13.sample":
+        "見本",
+    "s13.play":
+        "{game}をプレイ",
+    "s13.signInKeep":
+        "ログインするとどの端末でも挑戦が残ります",
+    "s13.mych.startTitle":
+        "3ステップで友だちに挑戦",
+    "s13.mych.step1":
+        "スコアのあるGame9Kのゲームを遊ぶ。",
+    "s13.mych.step2":
+        "結果カードで「友だちに挑戦」を押す。",
+    "s13.mych.step3":
+        "リンクを送る。友だちが同じゲームであなたのスコアを超えに来ます。",
+    "s13.mych.orPick":
+        "または別のゲームを選ぶ",
+    "s13.mych.sampleTitle":
+        "挑戦があるとこうなります",
+    "s13.mych.sampleNote":
+        "説明用の例で、誰かの実際のスコアではありません。",
+    "s13.skills.find":
+        "{skill}のゲームを探す",
+    "s13.time.goalTitle":
+        "1日の目標",
+    "s13.time.goalAsk":
+        "1日にどれくらい遊びたい？",
+    "s13.time.left":
+        "今日の目標まであと{n}分。",
+    "s13.time.reached":
+        "今日の目標に到達。少し目を休めよう。",
+    "s13.time.goalOff":
+        "目標なし",
+    "s13.time.goalNote":
+        "この端末に保存。ゲームはロックされず、自分で確認するためだけです。",
+    "s13.time.ofGoal":
+        "目標 {n}分",
+    "s13.board.sampleTitle":
+        "グループ表はこんな感じ",
+    "s13.board.player":
+        "プレイヤー{name}",
+    "s13.board.sampleNote":
+        "ほかの名前と点数は例です。太字の行がこの端末でのあなたの実際の点数です。",
+    "s13.board.howTitle":
+        "今日からポイントを獲得",
+    "s13.board.how":
+        "今日の1回ごとに+10点（最大+50）、チャレンジ達成で+100。ログインしなくても点数はこの端末に残ります。",
+    "s13.board.playToday":
+        "今日のチャレンジを遊ぶ",
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "グループはそれぞれ9K宇宙の惑星です。一緒に遊んで惑星を育てよう。",
@@ -4267,6 +4317,586 @@ const ja: Catalogue = {
         "家族 · {n}人 · 残り{days}日",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+
+    // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "グループの地球",
+    "earth.stage":
+        "ステージ1・地球・{pct}%",
+    "earth.stageXp":
+        "グループXP {have} / {target}",
+    "earth.stageDone":
+        "地球のステージをクリア：すべて開きました。",
+    "earth.open3d":
+        "3Dで見てつくる",
+    "earth.close2d":
+        "2Dに戻る",
+    "earth.no3d":
+        "この端末は軽さのため2Dで表示します。つくるには性能の高い端末で開いてください。",
+    "earth.globe.alt":
+        "いまの地球：明るい半分が昼、暗い半分が夜です。",
+    "earth.globe.vn":
+        "ベトナム",
+    "earth.globe.sun":
+        "太陽が真上",
+    "earth.globe.tropic":
+        "回帰線",
+    "earth.globe.equator":
+        "赤道",
+    "earth.globe.drag":
+        "ドラッグで地球を回す",
+    "earth.globe.credit":
+        "画像：NASA Blue Marble",
+    "earth.now.clock":
+        "ベトナム時間 {time}",
+    "earth.now.day":
+        "ベトナムはいま昼です",
+    "earth.now.night":
+        "ベトナムはいま夜です",
+    "earth.season.title":
+        "季節があるわけ",
+    "earth.season.spring":
+        "春",
+    "earth.season.summer":
+        "夏",
+    "earth.season.autumn":
+        "秋",
+    "earth.season.winter":
+        "冬",
+    "earth.season.now":
+        "北半球はいま{season}（天文学上）",
+    "earth.season.next":
+        "{event}まであと{days}日",
+    "earth.season.today":
+        "今日は{event}",
+    "earth.event.0":
+        "春分",
+    "earth.event.1":
+        "夏至",
+    "earth.event.2":
+        "秋分",
+    "earth.event.3":
+        "冬至",
+    "earth.season.dayLength":
+        "ベトナムの昼の長さ {h}時間{m}分",
+    "earth.season.overhead":
+        "太陽が真上にあるのは{hemi}緯{lat}°",
+    "earth.hemi.n":
+        "北",
+    "earth.hemi.s":
+        "南",
+    "earth.season.alt":
+        "地球は自転軸をいつも同じ向きに23.44°傾けたまま太陽を回ります。",
+    "earth.season.sun":
+        "太陽",
+    "earth.season.axis":
+        "自転軸の傾き 23.44°",
+    "earth.season.chip":
+        "傾きのせいで、北半球は太陽に向いたり離れたりする。",
+    "earth.systems":
+        "地球の5つのしくみ",
+    "earth.system.wind":
+        "風と太陽",
+    "earth.system.water":
+        "水",
+    "earth.system.life":
+        "いのち",
+    "earth.system.daynight":
+        "昼と夜と季節",
+    "earth.system.people":
+        "人のくらし",
+    "earth.learn.wind":
+        "太陽が陸と海をちがう速さで温めるので、風が生まれます。",
+    "earth.learn.water":
+        "水は蒸発して雲になり、雨になって海へ流れます。",
+    "earth.learn.life":
+        "ハチが受粉し、森が水をたくわえ、植物が酸素を出します。",
+    "earth.learn.daynight":
+        "自転で昼と夜、軸の傾きで季節が生まれます。",
+    "earth.learn.people":
+        "大きくなる村には森が必要：森を守ることは雨を守ること。",
+    "earth.systemCount":
+        "{done}/{total}個",
+    "earth.chip":
+        "チップ",
+    "earth.chip.raise":
+        "日なたでは陸が海より早く温まる。昼は海から陸へ涼しい風が吹く。",
+    "earth.chip.lower":
+        "夜は海のほうが陸より暖かい。風は向きを変え、陸から海へ吹く。",
+    "earth.chip.windmill":
+        "風は動いている空気。風車は風の力を回る力に変える。",
+    "earth.chip.sailboat":
+        "帆が風を受けて船を進める。ベトナムでは冬に北東、夏に南西の季節風が吹く。",
+    "earth.chip.balloon":
+        "暖かい空気は軽いので上がり、気球を持ち上げる。",
+    "earth.chip.cloud":
+        "太陽が水を蒸発させる。上空で冷えて雲になり、重くなると雨が降る。",
+    "earth.chip.mountain":
+        "風が雲を山の斜面に押し上げる。上で冷えて雨を降らせる。",
+    "earth.chip.snowcloud":
+        "上空はとても寒く、水が凍って雪になる。水には固体・液体・気体の三つの姿がある。",
+    "earth.chip.lake":
+        "雨は小川に、小川は川に、川は海へ。そして太陽がまた水を蒸発させる。",
+    "earth.chip.rainbow":
+        "虹には日の光と雨つぶが必要。雨つぶが光をたくさんの色に分ける。",
+    "earth.chip.tree":
+        "木は光と水とCO₂で育つ。私たちが吸う酸素を出してくれる。",
+    "earth.chip.flower":
+        "花は甘いみつでハチやチョウを呼ぶ。彼らが花粉をほかの花へ運ぶ。",
+    "earth.chip.sheep":
+        "ヒツジは草を食べ、草は太陽で育つ。太陽のエネルギーが草を通ってヒツジへ届く。",
+    "earth.chip.beehive":
+        "ハチは花から花へ花粉を運ぶ。この受粉のおかげで植物は実をつける。",
+    "earth.chip.duck":
+        "白鳥やアヒルにはきれいな湖が必要。森が水をたくわえて湖をかれさせない。",
+    "earth.chip.lighthouse":
+        "地球は1日に1回自転する。太陽と反対側の半分が夜になり、灯台がともる。",
+    "earth.chip.shootingstar":
+        "流れ星は宇宙から来た小さな石。空気に飛びこんで燃えて光る。",
+    "earth.chip.remove":
+        "古い場所を片づけて新しく建てよう。森は残してね！",
+    "earth.chip.villager":
+        "村人にはきれいな水、よい土、そして森が必要。",
+    "earth.chip.house":
+        "最初の家！村は水と森の近くにできる。",
+    "earth.chip.campfire":
+        "火が燃えるには酸素がいる。空気は約78%が窒素、21%が酸素。",
+    "earth.chip.lantern":
+        "村が地球の暗い半分に入ると、ちょうちんが灯る。",
+    "earth.chip.dock":
+        "船着き場は村と海をつなぐ。風がよい日に船が出る。",
+    "earth.chip.watchtower":
+        "見張り塔から森が見える。森を守ることは村の雨を守ること。",
+    "earth.newItem":
+        "新しく開いた：{name}",
+    "earth.moreNew":
+        "ほか{n}個",
+    "earth.place3d":
+        "「3Dで見てつくる」を押すと地球に置けます。",
+    "earth.time.real":
+        "いまの時刻",
+    "earth.needPct":
+        "{pct}%・{xp} XP",
+    "earth.lockedTitle":
+        "{name}はグループがステージ1の{pct}%に届くと開きます",
+    "earth.road":
+        "どの道具も、グループがステージ1の目標（{members}人で{target} XP）の一定の割合に届くと開きます。一度開いたものは二度と閉じません。",
+    "earth.tab.systems":
+        "しくみ",
+    "earth.sky3d":
+        "太陽と月はいまの本当の向き・自転軸の傾き 23.44°",
+    "earth.progress":
+        "地球の道具 {done}/{total} 個が開いています",
+
+    // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "きみの船の太陽系",
+    "j2.system.lead":
+        "{date} の惑星の本当の位置。真ん中が太陽。",
+    "j2.ship.group":
+        "グループの船 {name}",
+    "j2.ship.solo":
+        "きみの船",
+    "j2.back":
+        "旅",
+    "j2.mode.label":
+        "距離",
+    "j2.mode.true":
+        "本当",
+    "j2.mode.easy":
+        "見やすい",
+    "j2.mode.trueNote":
+        "表示中：本当。距離は縮尺どおりなので、内側の惑星は太陽のすぐそば。",
+    "j2.mode.easyNote":
+        "表示中：見やすい。距離を縮めているが、向きと順番は正しいまま。",
+    "j2.sizeNote":
+        "惑星は実際より大きく描いています。月は実際より地球から離して描いています。",
+    "j2.axes.title":
+        "座標軸（黄道 J2000）",
+    "j2.axes.x":
+        "X：春分点の方向",
+    "j2.axes.y":
+        "Y：X と直角、地球の公転面の中",
+    "j2.axes.z":
+        "Z：黄道の北極の方向、きみのほう",
+    "j2.axes.unit":
+        "単位 AU：1 AU = 1億4960万 km、地球と太陽の距離。",
+    "j2.time.label":
+        "時間を進める",
+    "j2.time.today":
+        "今日",
+    "j2.time.play":
+        "再生",
+    "j2.time.pause":
+        "一時停止",
+    "j2.time.back":
+        "1か月戻る",
+    "j2.time.forward":
+        "1か月進む",
+    "j2.time.offset":
+        "今日から {n} 日",
+    "j2.table.title":
+        "座標表",
+    "j2.table.body":
+        "天体",
+    "j2.table.dist":
+        "太陽から",
+    "j2.table.moon":
+        "地球から {km} km",
+    "j2.table.source":
+        "この端末で NASA JPL の表から計算、単位は AU。",
+    "j2.state.home":
+        "船のふるさと",
+    "j2.state.collected":
+        "集めた",
+    "j2.state.current":
+        "いまの挑戦",
+    "j2.state.locked":
+        "まだ集めていない",
+    "j2.state.waiting":
+        "まもなく公開",
+    "j2.state.waitingOn":
+        "まもなく公開 · {date} 予定",
+    "j2.tapHint":
+        "惑星をタップすると名前が出ます。",
+    "j2.view3d":
+        "3Dで見る",
+    "j2.view2d":
+        "2Dに戻る",
+    "j2.loading3d":
+        "3Dを読み込み中…",
+    "j2.failed3d":
+        "3Dを読み込めませんでした。2Dの絵は正しいままです。",
+    "j2.no3d":
+        "この端末は軽さのため2Dで表示します。",
+    "j2.hint3d":
+        "ドラッグで回転、ピンチかスクロールで拡大。",
+    "j2.legend3d":
+        "赤：X · 緑：Y · 青：Z（黄道の北極）。各惑星を通る線は自転軸。",
+    "j2.signIn":
+        "ログインしてグループの太陽系を見よう。",
+    "j2.notMember":
+        "このページはグループのメンバー専用です。",
+    "j2.error":
+        "船の進み具合を読み込めませんでした。位置は正しいままです。",
+    "j2.retry":
+        "もう一度",
+    "j2.play":
+        "遊んで XP を集めよう",
+    "j2.collection.title":
+        "船のコレクション",
+    "j2.collection.empty":
+        "区間をクリアするたび、その世界がここに入ってまた見られます。",
+    "j2.collection.open":
+        "{name} をもう一度見る",
+    "j2.review.lead":
+        "いまの時刻で描画：太陽の方向からの光、本当の軸の傾き。",
+    "j2.review.locked":
+        "船はまだ {name} を集めていません。ゲームで XP を集めてここへ。",
+    "j2.review.collectedOn":
+        "{date} に集めた",
+    "j2.review.tilt":
+        "自転軸の傾き",
+    "j2.review.backwards":
+        "逆回り",
+    "j2.review.radius":
+        "半径",
+    "j2.review.year":
+        "太陽を1周",
+    "j2.review.moonYear":
+        "地球を1周",
+    "j2.review.days":
+        "{n} 日",
+    "j2.review.distance":
+        "今日の太陽からの距離",
+    "j2.review.axisNote":
+        "白い線：自転軸。点線：黄道の北極の方向。",
+    "j2.review.spinNote":
+        "3Dでは見やすいよう自転を速めています。",
+    "j2.review.inSystem":
+        "太陽系の中で見る",
+    "j2.review.alt":
+        "{date} の {name}",
+    "j2.sunWarn":
+        "太陽を直接見てはいけません。",
+    "j2.chip":
+        "チップ",
+    "j2.chip.earth":
+        "地球の軸は23.44度傾いていて、だから季節がある。",
+    "j2.chip.moon":
+        "月はいつも同じ面を地球に向けている。",
+    "j2.chip.mars":
+        "火星が赤いのは土にさびがあるから。",
+    "j2.chip.venus":
+        "金星は厚い雲の下で逆向きに回っている。",
+    "j2.chip.mercury":
+        "水星は太陽にいちばん近く、1年は88日だけ。",
+    "j2.chip.jupiter":
+        "大赤斑は地球より大きな嵐だよ。",
+    "j2.chip.saturn":
+        "土星の環は氷と岩で、赤道のまわりにある。",
+    "j2.chip.uranus":
+        "天王星は横倒しで、太陽のまわりを転がるように回る。",
+    "j2.chip.neptune":
+        "海王星が青いのはメタンガスのため。",
+    "j2.chip.sun":
+        "太陽の光は地球に届くまで約8分かかる。",
+
+    // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "あと {days} 日・今週のXPは船も前に進めるよ",
+    "j3.week.done":
+        "今週の目標達成！XPはこれからも船を進めるよ。",
+    "j3.motto":
+        "心の中の世界、頭の中の世界",
+    "j3.born":
+        "{name} の地球が生まれました！友だちを船に招待しよう。",
+    "j3.stage.earth":
+        "地球",
+    "j3.stage.moon":
+        "月",
+    "j3.stage.mars":
+        "火星",
+    "j3.stage.venus":
+        "金星",
+    "j3.stage.mercury":
+        "水星",
+    "j3.stage.jupiter":
+        "木星",
+    "j3.stage.saturn":
+        "土星",
+    "j3.stage.uranus":
+        "天王星",
+    "j3.stage.neptune":
+        "海王星",
+    "j3.stage.sun":
+        "太陽",
+    "j3.chip.earth":
+        "地球が完成！風も雨も木も村も、いっしょに動き出したよ。",
+    "j3.chip.moon":
+        "月がコレクションに！重力は地球の約6分の1しかないよ。",
+    "j3.chip.mars":
+        "火星が赤いのは鉄さびのちりのせい。ぼくらの船が手に入れたよ！",
+    "j3.chip.venus":
+        "金星は濃いCO₂の空気で400°C以上。手に入れたよ！",
+    "j3.chip.mercury":
+        "水星は太陽にいちばん近く、1年はたった88日。コレクション入り！",
+    "j3.chip.jupiter":
+        "木星はいちばん大きな惑星。大赤斑は巨大な嵐なんだ！",
+    "j3.chip.saturn":
+        "土星の環は氷と岩でできているよ。ぼくらの船が手に入れた！",
+    "j3.chip.uranus":
+        "天王星は約98°かたむいて、太陽のまわりを転がるみたい。クリア！",
+    "j3.chip.neptune":
+        "海王星には太陽系でいちばん強い風がふくよ。手に入れた！",
+    "j3.chip.sun":
+        "太陽はいちばん近い恒星。シーズン1、ぜんぶクリア！",
+    "j3.road.done":
+        "クリア",
+    "j3.road.current":
+        "進行中",
+    "j3.road.waiting":
+        "準備中",
+    "j3.road.later":
+        "まだ先",
+    "j3.hub.title":
+        "太陽系の旅",
+    "j3.hub.stageOf":
+        "ステージ {n}/{total}",
+    "j3.hub.seasonDone":
+        "シーズン1クリア：太陽系ぜんぶ！",
+    "j3.hub.seasonDoneNote":
+        "シーズン2では船が天の川銀河へ。XPはたまり続けるよ。",
+    "j3.hub.building":
+        "{stage}へ向けて船を準備中",
+    "j3.hub.buildingDate":
+        "{date} 公開予定。XPはたまり続け、公開したらすぐ使われるよ。",
+    "j3.hub.buildingSoon":
+        "新しいステージはもうすぐ。XPはたまり続けるよ。",
+    "j3.hub.challengeEarth":
+        "チャレンジ：地球をぜんぶ開こう",
+    "j3.hub.challenge":
+        "チャレンジ：{stage}を手に入れよう",
+    "j3.hub.ruleGroup":
+        "1人 {xp} XP · {n}人で計算",
+    "j3.hub.ruleSolo":
+        "ひとり乗りの船：このステージは {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "遊んでXPを集めよう",
+    "j3.hub.road":
+        "10ステージの道",
+    "j3.hub.collection":
+        "コレクション",
+    "j3.hub.collectionNone":
+        "まだ空っぽ。地球をクリアすると最初の惑星になるよ。",
+    "j3.hub.system":
+        "本当の位置で太陽系を見る",
+    "j3.hub.passport":
+        "パスポート",
+    "j3.passport.title":
+        "パスポート・スタンプ10個",
+    "j3.passport.count":
+        "スタンプ {n}/{total}",
+    "j3.passport.share":
+        "シェア",
+    "j3.share.opening":
+        "太陽系の旅を開いています…",
+    "j3.share.me":
+        "ぼく",
+    "j3.share.family":
+        "うちの家族",
+    "j3.share.group":
+        "{name} チーム",
+    "j3.share.text":
+        "{who}がGame9Kで{stage}の探検をクリア・ステージ {n}/{total}！心の中の世界、頭の中の世界。",
+    "j3.moment.skip":
+        "スキップ",
+    "j3.moment.stage":
+        "ステージ {n}/{total}",
+    "j3.moment.title":
+        "{stage}を手に入れた！",
+    "j3.moment.orderGroup":
+        "このステージをクリアした {n} 番目のグループ",
+    "j3.moment.orderFamily":
+        "このステージをクリアした {n} 番目の家族",
+    "j3.moment.orderSolo":
+        "このステージをクリアした {n} 番目のひとり船",
+    "j3.moment.signal":
+        "{stage}から信号がまたたいている…",
+    "j3.moment.signalEnd":
+        "太陽系の外で、シーズン2が待っている…",
+    "j3.moment.share":
+        "カードをシェア",
+    "j3.moment.review":
+        "{stage}をもう一度見る",
+    "j3.moment.continue":
+        "つづける",
+    "j3.me.title":
+        "あなたの船",
+    "j3.me.firstStep":
+        "1回遊ぶと船に最初のXPが入るよ。アカウントはいらない。",
+    "j3.me.groups":
+        "グループの船",
+    "j3.me.groupsNone":
+        "友だちや家族のグループに入ると、グループの船も持てるよ。",
+    "j3.me.groupsCta":
+        "友だちグループ",
+    "j3.me.family":
+        "家族・{n}人",
+    "j3.me.friends":
+        "友だち・{n}人",
+    "j3.group.title":
+        "{name} の旅",
+    "j3.err.load":
+        "旅を読みこめませんでした。もう一度試すか、先に遊んでね。",
+    "j3.err.retry":
+        "もう一度",
+    "j3.home.title":
+        "あなたの船・太陽系の旅",
+    "j3.home.line":
+        "ステージ {n}/{total}・{stage}",
+    "j3.home.fresh":
+        "{stage}を手に入れたよ！タップして見てね。",
+    "j3.home.goal":
+        "いまのチャレンジ",
+
+    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "新しいグループは地球から旅を始めます。",
+    "j4.settings.family":
+        "家族グループにはあいさつがなく、9K マップに表示されることはありません。",
+    "j4.stage.earth":
+        "地球",
+    "j4.stage.moon":
+        "月",
+    "j4.stage.mars":
+        "火星",
+    "j4.stage.venus":
+        "金星",
+    "j4.stage.mercury":
+        "水星",
+    "j4.stage.jupiter":
+        "木星",
+    "j4.stage.saturn":
+        "土星",
+    "j4.stage.uranus":
+        "天王星",
+    "j4.stage.neptune":
+        "海王星",
+    "j4.stage.sun":
+        "太陽",
+    "j4.stage.finished":
+        "シーズン1 クリア",
+    "j4.universe.intro":
+        "どのグループも太陽系の10ステージを旅する宇宙船です。各ステージにいる船の数を表示します。",
+    "j4.universe.road":
+        "10ステージの道",
+    "j4.universe.total":
+        "{n} 隻が旅の途中",
+    "j4.universe.ships":
+        "隻",
+    "j4.universe.stage":
+        "ステージ {n} · {name}",
+    "j4.universe.building":
+        "船を建造中",
+    "j4.universe.expected":
+        "予定 {date}",
+    "j4.universe.stageNo":
+        "ステージ {n}",
+    "j4.universe.buildingShort":
+        "建造中",
+    "j4.universe.roadNote":
+        "船は友だちグループ、家族グループ、ひとりで遊ぶプレイヤーです。合計だけを数え、名前は表示しません。",
+    "j4.universe.stamps":
+        "スタンプ：{done}/{all} ステージ",
+    "j4.universe.sort.stage":
+        "いちばん遠く",
+    "j4.universe.groupsTitle":
+        "マップ上の友だちグループ",
+    "j4.universe.groupsNote":
+        "「マップに表示」をオンにした友だちグループだけです。家族グループは表示されません。",
+    "j4.universe.empty":
+        "まだマップに表示している友だちグループはありません。",
+    "j4.universe.signIn":
+        "ログインすると、マップ上の友だちグループを見てハートを贈れます。",
+    "j4.decor.noel":
+        "🎄 クリスマスの飾り",
+    "j4.decor.tet":
+        "🌸 旧正月の飾り",
+    "j4.decor.trungthu":
+        "🏮 中秋の飾り",
+    "j4.decor.until":
+        "{date} 以降に自動で片付けます",
+    "j4.decor.item.fir_star":
+        "星のついたモミの木",
+    "j4.decor.item.roof_snow":
+        "屋根の雪",
+    "j4.decor.item.string_lights":
+        "きらめくライト",
+    "j4.decor.item.mai_tree":
+        "黄色い梅の花",
+    "j4.decor.item.dao_tree":
+        "ピンクの桃の花",
+    "j4.decor.item.red_lanterns":
+        "赤いちょうちん",
+    "j4.decor.item.star_lantern":
+        "星のちょうちん",
+    "j4.decor.item.mooncake":
+        "月餅",
+    "j4.decor.item.full_moon":
+        "満月",
+    "j4.story.progress":
+        "{done}/{all} ステージ完了",
+    "j4.story.locked":
+        "船がステージ {n}（{name}）に着くと開きます",
+    "j4.story.lockedText":
+        "グループの船がステージ {n}（{name}）に着くと、この章が開きます。",
+    "j4.story.nextAt":
+        "船がステージ {n}（{name}）に着くと次の章が開きます。一緒に遊んでXPを集めよう。",
+    "j4.story.allOpen":
+        "グループは今ある章をすべて開きました。新しい章は新しいステージと一緒に届きます。",
     "s7.badges.title":
         "グループバッジ",
     "s7.badges.planet":

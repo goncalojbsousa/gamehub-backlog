@@ -2,7 +2,6 @@
 
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
-import { Logo } from "@/src/components/svg/logo";
 import { Manifesto } from "@/src/components/manifesto";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
@@ -71,24 +70,8 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                 {/* The founders' line (St 1,31), above everything else on this page. */}
                 <Manifesto variant="hero" />
 
-                {/* Hero Section - Main heading and introduction */}
-                <div className="relative bg-gradient-to-b from-black/20 to-transparent">
-                    <div className="container mx-auto px-4 lg:px-8 py-12">
-                        <div className="max-w-4xl mx-auto text-center">
-                            {/* Logo and title with animation */}
-                            <div className="flex items-center justify-center mb-6 animate-slide-in-up">
-                                <Logo className="fill-color_icons mr-4 h-11 w-auto shrink-0" />
-                                <h1 className="text-4xl lg:text-5xl font-bold text-color_text leading-tight">
-                                    {t('about.title')}
-                                </h1>
-                            </div>
-                            {/* Subtitle with delayed animation */}
-                            <p className="text-xl text-color_text_sec leading-relaxed max-w-3xl mx-auto animate-slide-in-up">
-                                {t('about.subtitle')}
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                {/* Owner 17/12/2026: no title or subtitle block under the manifesto; the heading stays for screen readers. */}
+                <h1 className="sr-only">{t('about.title')}</h1>
 
                 {/* F3: one way in - the manifesto's "Một chạm là chơi" button above. */}
 

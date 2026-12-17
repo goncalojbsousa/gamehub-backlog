@@ -3066,8 +3066,6 @@ const ar: Catalogue = {
     "planet.hint":
         "اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "ورشة الكوكب",
     "workshop.canvas":
         "كوكب المجموعة ثلاثي الأبعاد: اختر أداة ثم المس الكوكب",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const ar: Catalogue = {
         "لم يُعثر على هذا الكوكب، أو أنك لست في المجموعة.",
     "workshop.err.failed":
         "لم يتم تحميل الكوكب. حاول مرة أخرى لاحقًا.",
-    "workshop.xp":
-        "{xp} XP للمجموعة",
-    "workshop.progress":
-        "فتح الكوكب كاملًا: {done}/{total}",
     "workshop.viewing":
         "أنت تزور كوكب مجموعة أخرى",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const ar: Catalogue = {
         "مفتوح",
     "workshop.needXp":
         "يتطلب {xp} XP للمجموعة",
-    "workshop.lockedTitle":
-        "{name} يُفتح عند {xp} XP للمجموعة",
     "workshop.missing":
         "لدى مجموعتك {have} XP وتحتاج {missing} XP أخرى.",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const ar: Catalogue = {
         "يحتوي الكوكب على {max} تغييرًا وامتلأ. استخدم الإزالة قبل إضافة المزيد.",
     "workshop.conflict":
         "قام أحد أعضاء المجموعة بحفظ الكوكب للتو. جارٍ تحميل أحدث نسخة…",
-    "workshop.slotsFull":
-        "استُخدمت كل خانات الكواكب الست.",
-    "workshop.flat":
-        "يعرض هذا الجهاز صورة الكوكب عالية الدقة ليبقى خفيفًا. مسار الفتح أدناه للمجموعة كلها؛ افتح الكوكب على جهاز أقوى للبناء.",
-    "workshop.road":
-        "مسار الفتح نفسه لكل المجموعات، من الأسهل إلى الأصعب. XP المجموعة يزيد فقط: يضيف كل عضو حتى {cap} XP يوميًا باللعب.",
-    "workshop.tab.tools":
-        "أدوات",
     "workshop.tab.view":
         "عرض",
-    "workshop.tab.themes":
-        "سمات",
-    "workshop.tab.space":
-        "الفضاء",
     "workshop.tab.world":
         "القرية",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const ar: Catalogue = {
         "اختر أداة ثم المس الكوكب لوضعها.",
     "workshop.tools.count":
         "({n}/{max} تغييرات)",
-    "workshop.group.nature":
-        "الطبيعة والحياة",
-    "workshop.group.sculpt":
-        "التشكيل والتنظيف",
-    "workshop.group.village":
-        "القرية والمعالم",
-    "workshop.group.water":
-        "الماء والساحل",
-    "workshop.group.weather":
-        "الطقس والسماء",
     "workshop.tool.tree":
         "أشجار",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const ar: Catalogue = {
         "وقت اليوم",
     "workshop.menu.rename":
         "إعادة تسمية الكوكب",
-    "workshop.menu.themes":
-        "سمات العالم",
-    "workshop.menu.coords":
-        "فضاء X·Y·Z",
     "workshop.view.orb":
         "الكرة",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const ar: Catalogue = {
         "تنمية القرية",
     "workshop.action.tour":
         "جولة 30 ثانية",
-    "workshop.action.sample":
-        "إنشاء 3 كواكب نموذجية",
-    "workshop.ring.auto":
-        "حلقة حسب السمة",
-    "workshop.ring.none":
-        "بلا حلقة",
-    "workshop.ring.gold":
-        "حلقة ذهبية",
-    "workshop.ring.ice":
-        "حلقة جليدية",
-    "workshop.ring.saturn":
-        "حلقة زحل",
-    "workshop.ring.zodiac":
-        "حلقة الأبراج",
-    "workshop.slot":
-        "الخانة {n}",
     "workshop.soon.multiplayer":
         "كاسحة الثلج مع مجموعتك",
     "workshop.soon.note":
         "عندما تجمع المجموعة ما يكفي من XP، يفتح هذا غرفة كاسحة الثلج للمجموعة كلها (حتى 4 لاعبين معًا). وحتى ذلك الحين، يمكن لأي شخص لعب كاسحة الثلج وحده أو مع الأصدقاء برمز الغرفة.",
-    "workshop.cat.seasons":
-        "الفصول",
-    "workshop.cat.elements":
-        "العناصر الخمسة",
-    "workshop.cat.zodiac":
-        "الأبراج",
-    "workshop.cat.holidays":
-        "الأعياد",
-    "workshop.cat.planets":
-        "المجموعة الشمسية",
     "workshop.nav.spin":
         "تدوير الكوكب",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const ar: Catalogue = {
         "شمال",
     "workshop.face.bottom":
         "جنوب",
-    "workshop.space.axes":
-        "شبكة ومحاور X·Y·Z",
-    "workshop.space.frameAll":
-        "عرض الكل",
-    "workshop.space.slots":
-        "خانات الكواكب",
-    "workshop.space.free":
-        "فارغة",
-    "workshop.space.create":
-        "كوكب جديد",
-    "workshop.space.name":
-        "اسم الكوكب",
-    "workshop.space.theme":
-        "السمة",
-    "workshop.space.ring":
-        "الحلقة",
-    "workshop.space.axis":
-        "الإحداثي {axis}",
-    "workshop.space.radius":
-        "نصف القطر",
-    "workshop.space.orbit":
-        "الدوران حول المركز (0، 0، 0)",
-    "workshop.space.reseed":
-        "تضاريس جديدة (#{seed})",
-    "workshop.space.createAt":
-        "إنشاء عند ({x}، {y}، {z})",
-    "workshop.space.place":
-        "المس الشبكة للوضع",
-    "workshop.space.placing":
-        "الوضع عند {coord} — المس مجددًا للإيقاف",
-    "workshop.space.list":
-        "كواكب المجموعة ({n}/{max})",
-    "workshop.space.home":
-        "العودة إلى البيت (0، 0، 0)",
-    "workshop.space.edit":
-        "تعديل",
-    "workshop.space.done":
-        "تم",
-    "workshop.space.remove":
-        "إزالة {name}",
     "workshop.rename":
         "إعادة تسمية: {name}",
     "workshop.stats":
@@ -3366,6 +3266,156 @@ const ar: Catalogue = {
         "المزيد",
     "workshop.tourStop":
         "إيقاف الجولة ({s} ث)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "لا توجد مراجعات بعد.",
+    "s12.rating.first":
+        "اكتب أول مراجعة",
+    "s12.about.puzzle":
+        "لعبة ألغاز: لاحظ جيدًا وفكّر خطوة بخطوة لتجتاز كل مرحلة.",
+    "s12.about.arcade":
+        "لعبة أركيد: قواعد بسيطة وردود فعل سريعة ومتعة في دقائق.",
+    "s12.about.match3":
+        "لعبة مطابقة 3: بدّل القطع لتصف ثلاثًا من اللون نفسه وتصنع سلاسل.",
+    "s12.about.memory":
+        "لعبة ذاكرة: انظر وتذكّر وابحث عن الأزواج بأقل أخطاء ممكنة.",
+    "s12.about.mahjong":
+        "لعبة مطابقة البلاطات (ماهجونغ سوليتير): ابحث عن بلاطتين متطابقتين حرّتين لتفريغ اللوحة. بلا قمار.",
+    "s12.about.cards":
+        "ألعاب سوليتير وقلب البطاقات للاعب واحد: رتّب وتذكّر، بلا رهان.",
+    "s12.about.quiz":
+        "لعبة أسئلة: أجب وتعلّم شيئًا جديدًا في كل جولة.",
+    "s12.about.2048":
+        "لعبة دمج الأرقام: حرّك المربعات، يندمج الرقمان المتساويان، وخطّط لبضع حركات مسبقًا.",
+    "s12.about.adventure":
+        "لعبة مغامرات: استكشف عالمًا وتجاوز التحديات وتقدّم مرحلة بعد مرحلة.",
+    "s12.about.platform":
+        "لعبة منصات: اركض واقفز فوق العوائق واضبط توقيتك.",
+    "s12.about.shooter":
+        "لعبة تصويب: صوّب نحو الأهداف وتفادَ الضربات، بلا دماء.",
+    "s12.about.racing":
+        "لعبة سباق: تسارع وخذ المنعطفات بإتقان واصل أولًا.",
+    "s12.about.sports":
+        "لعبة رياضية: سجّل وارمِ وسدّد في مباريات قصيرة.",
+    "s12.about.stickman":
+        "لعبة الرجل العصوي: قُد شخصية عصوية عبر المراحل، سريعة وممتعة.",
+    "s12.about.girls":
+        "لعبة أزياء ومكياج: نسّق الملابس واختر الألوان وأبدع بحرية.",
+    "s12.about.other":
+        "لعبة تلعبها في المتصفح مباشرة، دون تثبيت.",
+    "s12.about.original":
+        "وصف الناشر الأصلي (بالإنجليزية)",
+    "s12.strip.level":
+        "المستوى {level} · {xp} XP",
+    "s12.strip.best":
+        "أفضل نتيجة لك: {score}",
+    "s12.strip.noBest":
+        "العب جولة لتسجّل أفضل نتيجة",
+    "s12.strip.signIn":
+        "سجّل الدخول لحفظ تقدّمك",
+    "s12.result.toBest":
+        "تحتاج {n} نقطة أخرى لتحطيم رقمك",
+    "s12.result.toBestTime":
+        "أسرع بـ {n} ثانية لتحطيم رقمك",
+    "s12.result.zero":
+        "لا نقاط في هذه الجولة. حاول مجددًا!",
+    "s12.result.top":
+        "ضمن أفضل {n}% من لاعبي هذه اللعبة اليوم",
+    "s12.home.scoredTitle":
+        "Game9K · نقاط وأرقام قياسية وتحديات",
+    "s12.home.scoredSub":
+        "كل جولة تمنح نقاطًا وXP؛ حطّم رقمك ثم تحدَّ أصدقاءك.",
+    "s12.home.scoredTag":
+        "بنقاط",
+    "s12.event.opensTomorrow":
+        "يبدأ غدًا",
+    "s12.event.opensOn":
+        "يبدأ في {date}",
+    "s12.recap.thisWeek":
+        "هذا الأسبوع، على هذا الجهاز",
+    "s12.recap.records":
+        "ألعاب بأرقام جديدة",
+    "s12.recap.beaten":
+        "أرقام محطّمة",
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "أنت",
+    "finder.say.genre.racing":
+        "سباق",
+    "finder.say.genre.shooter":
+        "تصويب",
+    "finder.say.genre.action":
+        "أكشن",
+    "finder.say.genre.sports":
+        "رياضة",
+    "finder.say.genre.adventure":
+        "مغامرة",
+    "finder.why.genre.racing":
+        "لعبة سباق",
+    "finder.why.genre.shooter":
+        "تصويب بلا دماء",
+    "finder.why.genre.action":
+        "لعبة أكشن",
+    "finder.why.genre.sports":
+        "لعبة رياضية",
+    "finder.why.genre.adventure":
+        "مغامرة مرحلة بمرحلة",
+    "finder.missing":
+        "لا توجد بعد لعبة {kind} تناسب بقية طلبك.",
+    "finder.noShooter":
+        "لا توجد لعبة تصويب مناسبة بعد. هذه أقرب ألعاب الأكشن.",
+    "s13.sample":
+        "مثال",
+    "s13.play":
+        "العب {game}",
+    "s13.signInKeep":
+        "سجّل الدخول لتحتفظ بالتحديات على كل أجهزتك",
+    "s13.mych.startTitle":
+        "تحدَّ صديقًا في 3 خطوات",
+    "s13.mych.step1":
+        "العب لعبة من Game9K تحسب النقاط.",
+    "s13.mych.step2":
+        "في بطاقة النتيجة، اضغط «تحدَّ صديقًا».",
+    "s13.mych.step3":
+        "أرسل الرابط. يلعب أصدقاؤك اللعبة نفسها ليتجاوزوا نتيجتك.",
+    "s13.mych.orPick":
+        "أو اختر لعبة أخرى",
+    "s13.mych.sampleTitle":
+        "هذه الصفحة عندما تكون لديك تحديات",
+    "s13.mych.sampleNote":
+        "مثال توضيحي، وليست نتائج أحد.",
+    "s13.skills.find":
+        "ابحث عن ألعاب {skill}",
+    "s13.time.goalTitle":
+        "الهدف اليومي",
+    "s13.time.goalAsk":
+        "كم تريد أن تلعب كل يوم؟",
+    "s13.time.left":
+        "{n} دقيقة حتى هدف اليوم.",
+    "s13.time.reached":
+        "وصلت إلى هدف اليوم. أرِح عينيك قليلًا.",
+    "s13.time.goalOff":
+        "بلا هدف",
+    "s13.time.goalNote":
+        "يُحفظ على هذا الجهاز. لا يُقفل شيء، هو لمتابعتك فقط.",
+    "s13.time.ofGoal":
+        "الهدف: {n} دقيقة",
+    "s13.board.sampleTitle":
+        "هكذا تبدو لوحة المجموعة",
+    "s13.board.player":
+        "اللاعب {name}",
+    "s13.board.sampleNote":
+        "الأسماء والنقاط الأخرى أمثلة. السطر العريض هو نتيجتك الحقيقية على هذا الجهاز.",
+    "s13.board.howTitle":
+        "اجمع النقاط اليوم",
+    "s13.board.how":
+        "كل جولة اليوم +10 نقاط (حتى +50)، وإكمال التحدي +100. تحصل على النقاط دون تسجيل الدخول، وتُحفظ على هذا الجهاز.",
+    "s13.board.playToday":
+        "العب تحدي اليوم",
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "كل مجموعة كوكب في كون 9K. العبوا معًا ليكبر الكوكب.",
@@ -4267,6 +4317,586 @@ const ar: Catalogue = {
         "العائلة · {n} أفراد · متبقٍ {days} أيام",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+
+    // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "أرض مجموعتنا",
+    "earth.stage":
+        "المرحلة 1 · الأرض · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} نقطة خبرة للمجموعة",
+    "earth.stageDone":
+        "أنهت مجموعتك مرحلة الأرض: كل شيء مفتوح.",
+    "earth.open3d":
+        "شاهد بالأبعاد الثلاثة وابنِ",
+    "earth.close2d":
+        "العودة إلى العرض الثنائي",
+    "earth.no3d":
+        "يعرض هذا الجهاز صورة ثنائية الأبعاد ليبقى سريعًا. افتحه على جهاز أقوى لتبني.",
+    "earth.globe.alt":
+        "الكرة الأرضية الآن: النصف المضيء نهار والنصف المظلم ليل.",
+    "earth.globe.vn":
+        "فيتنام",
+    "earth.globe.sun":
+        "الشمس عمودية",
+    "earth.globe.tropic":
+        "مدار",
+    "earth.globe.equator":
+        "خط الاستواء",
+    "earth.globe.drag":
+        "اسحب لتدوير الكرة الأرضية",
+    "earth.globe.credit":
+        "الصورة: NASA Blue Marble",
+    "earth.now.clock":
+        "توقيت فيتنام {time}",
+    "earth.now.day":
+        "الوقت نهار في فيتنام",
+    "earth.now.night":
+        "الوقت ليل في فيتنام",
+    "earth.season.title":
+        "لماذا تتعاقب الفصول",
+    "earth.season.spring":
+        "الربيع",
+    "earth.season.summer":
+        "الصيف",
+    "earth.season.autumn":
+        "الخريف",
+    "earth.season.winter":
+        "الشتاء",
+    "earth.season.now":
+        "نصف الكرة الشمالي الآن في {season} (فلكيًا)",
+    "earth.season.next":
+        "بقي {days} يومًا على {event}",
+    "earth.season.today":
+        "اليوم هو {event}",
+    "earth.event.0":
+        "اعتدال مارس",
+    "earth.event.1":
+        "انقلاب يونيو",
+    "earth.event.2":
+        "اعتدال سبتمبر",
+    "earth.event.3":
+        "انقلاب ديسمبر",
+    "earth.season.dayLength":
+        "طول النهار في فيتنام {h} ساعة و{m} دقيقة",
+    "earth.season.overhead":
+        "الشمس عمودية فوق خط العرض {lat}° {hemi}",
+    "earth.hemi.n":
+        "ش",
+    "earth.hemi.s":
+        "ج",
+    "earth.season.alt":
+        "تدور الأرض حول الشمس ومحورها مائل دائمًا 23.44° في الاتجاه نفسه.",
+    "earth.season.sun":
+        "الشمس",
+    "earth.season.axis":
+        "المحور مائل 23.44°",
+    "earth.season.chip":
+        "بسبب الميل يتجه الشمال نحو الشمس مرة ويبتعد عنها مرة.",
+    "earth.systems":
+        "أنظمة الأرض الخمسة",
+    "earth.system.wind":
+        "الرياح والشمس",
+    "earth.system.water":
+        "الماء",
+    "earth.system.life":
+        "الحياة",
+    "earth.system.daynight":
+        "الليل والنهار والفصول",
+    "earth.system.people":
+        "الناس",
+    "earth.learn.wind":
+        "تسخّن الشمس اليابسة والبحر بشكل غير متساوٍ، فتنشأ الرياح.",
+    "earth.learn.water":
+        "يتبخر الماء فيصير سحابًا ثم مطرًا يجري إلى البحر.",
+    "earth.learn.life":
+        "النحل يلقّح الأزهار، والغابات تحفظ الماء، والنباتات تطلق الأكسجين.",
+    "earth.learn.daynight":
+        "الدوران يصنع الليل والنهار، وميل المحور يصنع الفصول.",
+    "earth.learn.people":
+        "القرية التي تكبر تحتاج الغابة: حماية الغابة حماية للمطر.",
+    "earth.systemCount":
+        "{done}/{total} عنصرًا",
+    "earth.chip":
+        "تشيب",
+    "earth.chip.raise":
+        "تحت الشمس تسخن اليابسة أسرع من البحر. في النهار يهب نسيم من البحر إلى اليابسة.",
+    "earth.chip.lower":
+        "في الليل يبقى البحر أدفأ من اليابسة. تنقلب الرياح وتهب نحو البحر.",
+    "earth.chip.windmill":
+        "الرياح هواء يتحرك. تحوّل الطاحونة دفع الرياح إلى دوران.",
+    "earth.chip.sailboat":
+        "تلتقط الأشرعة الرياح فتدفع القارب. في فيتنام رياح موسمية شمالية شرقية شتاءً وجنوبية غربية صيفًا.",
+    "earth.chip.balloon":
+        "الهواء الساخن أخف فيرتفع ويرفع المنطاد معه.",
+    "earth.chip.cloud":
+        "تبخّر الشمس الماء. يبرد البخار في الأعلى فيصير سحابًا، وإذا ثقل نزل المطر.",
+    "earth.chip.mountain":
+        "تدفع الرياح السحب صعودًا على الجبل. في الأعلى تبرد وتمطر.",
+    "earth.chip.snowcloud":
+        "في الأعلى برد شديد فيتجمد الماء ثلجًا. للماء ثلاث حالات: صلبة وسائلة وغازية.",
+    "earth.chip.lake":
+        "يصير المطر جداول، والجداول أنهارًا، والأنهار تصب في البحر. ثم تبخّر الشمس الماء من جديد.",
+    "earth.chip.rainbow":
+        "يحتاج قوس قزح إلى الشمس وقطرات المطر. كل قطرة تفرّق الضوء إلى ألوان كثيرة.",
+    "earth.chip.tree":
+        "تنمو الأشجار بالضوء والماء وثاني أكسيد الكربون. وتطلق الأكسجين الذي نتنفسه.",
+    "earth.chip.flower":
+        "تقدّم الأزهار رحيقًا حلوًا للنحل والفراشات. فتحمل حبوب اللقاح إلى أزهار أخرى.",
+    "earth.chip.sheep":
+        "تأكل الخراف العشب، والعشب ينمو بالشمس. تنتقل طاقة الشمس عبر العشب إلى الخروف.",
+    "earth.chip.beehive":
+        "ينقل النحل حبوب اللقاح من زهرة إلى أخرى. بفضل التلقيح تثمر النباتات.",
+    "earth.chip.duck":
+        "يحتاج البجع والبط إلى بحيرة نظيفة. تحفظ الغابة الماء فلا تجف البحيرة.",
+    "earth.chip.lighthouse":
+        "تدور الأرض حول نفسها مرة كل يوم. النصف البعيد عن الشمس يكون ليلًا، فيضيء المنارة.",
+    "earth.chip.shootingstar":
+        "الشهاب حجر صغير من الفضاء. يحترق ويتوهج حين يدخل الهواء.",
+    "earth.chip.remove":
+        "نظّف المكان القديم لتبني جديدًا. لا تنسَ أن تترك الغابة!",
+    "earth.chip.villager":
+        "يحتاج القرويون إلى ماء نظيف وتربة جيدة وغابة ليعيشوا.",
+    "earth.chip.house":
+        "البيت الأول! تنشأ القرى قرب الماء والغابات.",
+    "earth.chip.campfire":
+        "تحتاج النار إلى الأكسجين. في الهواء نحو 78% نيتروجين و21% أكسجين.",
+    "earth.chip.lantern":
+        "تضيء الفوانيس حين تدخل القرية النصف المظلم من الأرض.",
+    "earth.chip.dock":
+        "يصل الرصيف القرية بالبحر. تبحر القوارب حين تكون الرياح مواتية.",
+    "earth.chip.watchtower":
+        "من برج المراقبة تُرى الغابة. حماية الغابة حماية لمطر القرية.",
+    "earth.newItem":
+        "فُتح للتو: {name}",
+    "earth.moreNew":
+        "و{n} عناصر أخرى",
+    "earth.place3d":
+        "اضغط «شاهد بالأبعاد الثلاثة» لتضع هذا على الأرض.",
+    "earth.time.real":
+        "الوقت الحقيقي",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "يُفتح {name} حين تبلغ المجموعة {pct}% من المرحلة 1",
+    "earth.road":
+        "يُفتح كل عنصر حين تبلغ المجموعة جزءًا من هدف المرحلة 1 ({target} نقطة لـ{members} لاعبين). ما يُفتح لا يُقفل أبدًا.",
+    "earth.tab.systems":
+        "الأنظمة",
+    "earth.sky3d":
+        "الشمس والقمر في اتجاههما الحقيقي الآن · المحور مائل 23.44°",
+    "earth.progress":
+        "فُتح {done}/{total} من عناصر الأرض",
+
+    // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "المجموعة الشمسية لمركبتك",
+    "j2.system.lead":
+        "أين الكواكب فعلًا في {date}. الشمس في الوسط.",
+    "j2.ship.group":
+        "مركبة المجموعة {name}",
+    "j2.ship.solo":
+        "مركبتك",
+    "j2.back":
+        "الرحلة",
+    "j2.mode.label":
+        "المسافات",
+    "j2.mode.true":
+        "حقيقية",
+    "j2.mode.easy":
+        "سهلة الرؤية",
+    "j2.mode.trueNote":
+        "المعروض: حقيقية. المسافات بمقياس صحيح، لذا تبدو الكواكب الداخلية ملاصقة للشمس.",
+    "j2.mode.easyNote":
+        "المعروض: سهلة الرؤية. المسافات مضغوطة، لكن كل اتجاه والترتيب يبقيان صحيحين.",
+    "j2.sizeNote":
+        "الكواكب مرسومة أكبر من حجمها. والقمر مرسوم أبعد عن الأرض مما هو فعلًا.",
+    "j2.axes.title":
+        "المحاور (دائرة البروج J2000)",
+    "j2.axes.x":
+        "X: نحو نقطة الاعتدال الربيعي (مارس)",
+    "j2.axes.y":
+        "Y: عمودي على X، في مستوى مدار الأرض",
+    "j2.axes.z":
+        "Z: نحو القطب الشمالي لدائرة البروج، باتجاهك",
+    "j2.axes.unit":
+        "الوحدة AU: ‏1 AU = ‏149.6 مليون كم، المسافة بين الأرض والشمس.",
+    "j2.time.label":
+        "تنقّل عبر الزمن",
+    "j2.time.today":
+        "اليوم",
+    "j2.time.play":
+        "تشغيل",
+    "j2.time.pause":
+        "إيقاف",
+    "j2.time.back":
+        "رجوع شهر",
+    "j2.time.forward":
+        "تقدّم شهر",
+    "j2.time.offset":
+        "{n} يومًا عن اليوم",
+    "j2.table.title":
+        "جدول الإحداثيات",
+    "j2.table.body":
+        "الجرم",
+    "j2.table.dist":
+        "البعد عن الشمس",
+    "j2.table.moon":
+        "{km} كم عن الأرض",
+    "j2.table.source":
+        "محسوب على هذا الجهاز من جداول NASA JPL، بوحدة AU.",
+    "j2.state.home":
+        "موطن المركبة",
+    "j2.state.collected":
+        "تم جمعه",
+    "j2.state.current":
+        "التحدي الحالي",
+    "j2.state.locked":
+        "لم يُجمع بعد",
+    "j2.state.waiting":
+        "يُفتح قريبًا",
+    "j2.state.waitingOn":
+        "يُفتح قريبًا · متوقع في {date}",
+    "j2.tapHint":
+        "المس كوكبًا لإظهار اسمه.",
+    "j2.view3d":
+        "عرض ثلاثي الأبعاد",
+    "j2.view2d":
+        "العودة إلى 2D",
+    "j2.loading3d":
+        "جارٍ تحميل 3D…",
+    "j2.failed3d":
+        "لم يُحمَّل 3D. الصورة 2D ما زالت صحيحة.",
+    "j2.no3d":
+        "هذا الجهاز يعرض 2D ليبقى خفيفًا.",
+    "j2.hint3d":
+        "اسحب للتدوير، واقرص أو مرّر للتكبير.",
+    "j2.legend3d":
+        "أحمر: X · أخضر: Y · أزرق: Z (القطب الشمالي لدائرة البروج). الخط المار بكل كوكب هو محور دورانه.",
+    "j2.signIn":
+        "سجّل الدخول لترى المجموعة الشمسية لمجموعتك.",
+    "j2.notMember":
+        "هذه الصفحة لأعضاء المجموعة فقط.",
+    "j2.error":
+        "لم يُحمَّل تقدّم المركبة. المواقع ما زالت صحيحة.",
+    "j2.retry":
+        "حاول مجددًا",
+    "j2.play":
+        "العب لتضيف XP",
+    "j2.collection.title":
+        "مجموعة المركبة",
+    "j2.collection.empty":
+        "كل مرحلة تُنهيها تضع عالمها هنا لتراه مجددًا.",
+    "j2.collection.open":
+        "شاهد {name} مجددًا",
+    "j2.review.lead":
+        "مرسوم للحظة الآن: الضوء من جهة الشمس، والميل الحقيقي للمحور.",
+    "j2.review.locked":
+        "لم تجمع المركبة {name} بعد. العب لتضيف XP وتصل إلى هنا.",
+    "j2.review.collectedOn":
+        "جُمع في {date}",
+    "j2.review.tilt":
+        "ميل المحور",
+    "j2.review.backwards":
+        "يدور بالعكس",
+    "j2.review.radius":
+        "نصف القطر",
+    "j2.review.year":
+        "دورة حول الشمس",
+    "j2.review.moonYear":
+        "دورة حول الأرض",
+    "j2.review.days":
+        "{n} يومًا",
+    "j2.review.distance":
+        "البعد عن الشمس اليوم",
+    "j2.review.axisNote":
+        "الخط الأبيض: محور الدوران. الخط المتقطع: نحو القطب الشمالي لدائرة البروج.",
+    "j2.review.spinNote":
+        "في 3D سُرّع الدوران ليظهر بوضوح.",
+    "j2.review.inSystem":
+        "شاهده في المجموعة الشمسية",
+    "j2.review.alt":
+        "{name} في {date}",
+    "j2.sunWarn":
+        "لا تنظر أبدًا إلى الشمس مباشرة.",
+    "j2.chip":
+        "تشيب",
+    "j2.chip.earth":
+        "محور الأرض مائل 23.44 درجة، ولهذا توجد الفصول.",
+    "j2.chip.moon":
+        "القمر يُري الأرض الوجه نفسه دائمًا.",
+    "j2.chip.mars":
+        "المريخ أحمر لأن تربته فيها صدأ.",
+    "j2.chip.venus":
+        "الزهرة تدور بالعكس تحت غيوم كثيفة.",
+    "j2.chip.mercury":
+        "عطارد الأقرب إلى الشمس، وسنته 88 يومًا فقط.",
+    "j2.chip.jupiter":
+        "البقعة الحمراء العظيمة عاصفة أكبر من الأرض.",
+    "j2.chip.saturn":
+        "حلقات زحل من جليد وصخر، حول خط استوائه.",
+    "j2.chip.uranus":
+        "أورانوس مستلقٍ على جنبه، كأنه يتدحرج حول الشمس.",
+    "j2.chip.neptune":
+        "نبتون أزرق بسبب غاز الميثان.",
+    "j2.chip.sun":
+        "يستغرق ضوء الشمس نحو 8 دقائق ليصل إلى الأرض.",
+
+    // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "تبقّى {days} أيام · نقاط XP هذا الأسبوع تدفع المركبة أيضًا",
+    "j3.week.done":
+        "تحقق هدف الأسبوع! تواصل نقاط XP دفع المركبة.",
+    "j3.motto":
+        "عالم في القلب أو في العقل",
+    "j3.born":
+        "أصبح لدى {name} أرضه الخاصة! ادعُ أصدقاءك إلى المركبة.",
+    "j3.stage.earth":
+        "الأرض",
+    "j3.stage.moon":
+        "القمر",
+    "j3.stage.mars":
+        "المريخ",
+    "j3.stage.venus":
+        "الزهرة",
+    "j3.stage.mercury":
+        "عطارد",
+    "j3.stage.jupiter":
+        "المشتري",
+    "j3.stage.saturn":
+        "زحل",
+    "j3.stage.uranus":
+        "أورانوس",
+    "j3.stage.neptune":
+        "نبتون",
+    "j3.stage.sun":
+        "الشمس",
+    "j3.chip.earth":
+        "اكتملت الأرض! الرياح والمطر والأشجار والقرية تعمل معًا الآن.",
+    "j3.chip.moon":
+        "القمر في المجموعة! جاذبيته نحو سدس جاذبية الأرض فقط.",
+    "j3.chip.mars":
+        "المريخ أحمر بسبب غبار صدأ الحديد. مركبتنا جمعته!",
+    "j3.chip.venus":
+        "الزهرة أسخن من 400°م بسبب غلافها الكثيف من ثاني أكسيد الكربون. تم الجمع!",
+    "j3.chip.mercury":
+        "عطارد الأقرب إلى الشمس، وسنته 88 يومًا فقط. أصبح في المجموعة!",
+    "j3.chip.jupiter":
+        "المشتري أكبر الكواكب. البقعة الحمراء العظيمة عاصفة عملاقة!",
+    "j3.chip.saturn":
+        "حلقات زحل كلها جليد وصخور. مركبتنا جمعته!",
+    "j3.chip.uranus":
+        "أورانوس مائل نحو 98°، كأنه يتدحرج حول الشمس. اكتملت المرحلة!",
+    "j3.chip.neptune":
+        "رياح نبتون هي الأقوى في المجموعة الشمسية. تم الجمع!",
+    "j3.chip.sun":
+        "الشمس أقرب نجم إلينا. اكتمل الموسم الأول كله!",
+    "j3.road.done":
+        "مكتملة",
+    "j3.road.current":
+        "في الطريق",
+    "j3.road.waiting":
+        "قيد البناء",
+    "j3.road.later":
+        "لم يحن بعد",
+    "j3.hub.title":
+        "رحلة المجموعة الشمسية",
+    "j3.hub.stageOf":
+        "المرحلة {n}/{total}",
+    "j3.hub.seasonDone":
+        "اكتمل الموسم الأول: المجموعة الشمسية كلها!",
+    "j3.hub.seasonDoneNote":
+        "الموسم الثاني يأخذ المركبة إلى درب التبانة. تستمر نقاط XP بالتراكم.",
+    "j3.hub.building":
+        "المركبة قيد البناء لمرحلة {stage}",
+    "j3.hub.buildingDate":
+        "متوقع في {date}. تتراكم نقاط XP وتُحتسب فور الافتتاح.",
+    "j3.hub.buildingSoon":
+        "تُفتح المرحلة الجديدة قريبًا. تستمر نقاط XP بالتراكم.",
+    "j3.hub.challengeEarth":
+        "التحدي: افتح الأرض كاملة",
+    "j3.hub.challenge":
+        "التحدي: اجمع {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP من كل شخص · يُحتسب {n} أشخاص",
+    "j3.hub.ruleSolo":
+        "مركبة لشخص واحد: {xp} XP لهذه المرحلة",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "العب لتضيف XP",
+    "j3.hub.road":
+        "طريق المراحل العشر",
+    "j3.hub.collection":
+        "المجموعة",
+    "j3.hub.collectionNone":
+        "فارغة حاليًا. أكمل الأرض لتكون أول كوكب هنا.",
+    "j3.hub.system":
+        "شاهد المجموعة الشمسية بمواقعها الحقيقية",
+    "j3.hub.passport":
+        "جواز السفر",
+    "j3.passport.title":
+        "جواز السفر · 10 أختام",
+    "j3.passport.count":
+        "{n}/{total} أختام",
+    "j3.passport.share":
+        "مشاركة",
+    "j3.share.opening":
+        "جارٍ فتح رحلة المجموعة الشمسية…",
+    "j3.share.me":
+        "أنا",
+    "j3.share.family":
+        "عائلتي",
+    "j3.share.group":
+        "مجموعة {name}",
+    "j3.share.text":
+        "{who} أنهى استكشاف {stage} · المرحلة {n}/{total} على Game9K! عالم في القلب أو في العقل.",
+    "j3.moment.skip":
+        "تخطٍّ",
+    "j3.moment.stage":
+        "المرحلة {n}/{total}",
+    "j3.moment.title":
+        "تم جمع {stage}!",
+    "j3.moment.orderGroup":
+        "المجموعة رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.orderFamily":
+        "العائلة رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.orderSolo":
+        "المركبة الفردية رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.signal":
+        "إشارة من {stage} تومض…",
+    "j3.moment.signalEnd":
+        "خارج المجموعة الشمسية، ينتظرك الموسم الثاني…",
+    "j3.moment.share":
+        "شارك البطاقة",
+    "j3.moment.review":
+        "شاهد {stage} مجددًا",
+    "j3.moment.continue":
+        "متابعة",
+    "j3.me.title":
+        "مركبتك",
+    "j3.me.firstStep":
+        "أنهِ جولة واحدة لتحصل مركبتك على أول XP. لا حاجة إلى حساب.",
+    "j3.me.groups":
+        "مركبات مجموعاتك",
+    "j3.me.groupsNone":
+        "انضم إلى مجموعة أصدقاء أو عائلة لتحصل على مركبة جماعية أيضًا.",
+    "j3.me.groupsCta":
+        "مجموعات الأصدقاء",
+    "j3.me.family":
+        "عائلة · {n} أشخاص",
+    "j3.me.friends":
+        "أصدقاء · {n} أشخاص",
+    "j3.group.title":
+        "رحلة {name}",
+    "j3.err.load":
+        "تعذّر تحميل الرحلة. أعد المحاولة أو العب لعبة أولًا.",
+    "j3.err.retry":
+        "أعد المحاولة",
+    "j3.home.title":
+        "مركبتك · رحلة المجموعة الشمسية",
+    "j3.home.line":
+        "المرحلة {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "جُمع {stage} للتو! اضغط للمشاهدة.",
+    "j3.home.goal":
+        "التحدي الحالي",
+
+    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "تبدأ المجموعة الجديدة رحلتها من الأرض.",
+    "j4.settings.family":
+        "لا تحتوي مجموعة العائلة على تحية ولا تظهر أبدًا على خريطة 9K.",
+    "j4.stage.earth":
+        "الأرض",
+    "j4.stage.moon":
+        "القمر",
+    "j4.stage.mars":
+        "المريخ",
+    "j4.stage.venus":
+        "الزهرة",
+    "j4.stage.mercury":
+        "عطارد",
+    "j4.stage.jupiter":
+        "المشتري",
+    "j4.stage.saturn":
+        "زحل",
+    "j4.stage.uranus":
+        "أورانوس",
+    "j4.stage.neptune":
+        "نبتون",
+    "j4.stage.sun":
+        "الشمس",
+    "j4.stage.finished":
+        "اكتمل الموسم 1",
+    "j4.universe.intro":
+        "كل مجموعة سفينة تعبر المراحل العشر للمجموعة الشمسية. هنا عدد السفن في كل مرحلة.",
+    "j4.universe.road":
+        "طريق المراحل العشر",
+    "j4.universe.total":
+        "{n} سفينة في الرحلة",
+    "j4.universe.ships":
+        "سفينة",
+    "j4.universe.stage":
+        "المرحلة {n} · {name}",
+    "j4.universe.building":
+        "السفينة قيد البناء",
+    "j4.universe.expected":
+        "متوقع {date}",
+    "j4.universe.stageNo":
+        "المرحلة {n}",
+    "j4.universe.buildingShort":
+        "قيد البناء",
+    "j4.universe.roadNote":
+        "السفن هي مجموعات الأصدقاء ومجموعات العائلة واللاعبون المنفردون. نعرض المجموع فقط، دون أي أسماء.",
+    "j4.universe.stamps":
+        "الأختام: {done}/{all} مراحل",
+    "j4.universe.sort.stage":
+        "الأبعد",
+    "j4.universe.groupsTitle":
+        "مجموعات الأصدقاء على الخريطة",
+    "j4.universe.groupsNote":
+        "فقط مجموعات الأصدقاء التي فعّلت «إظهار على الخريطة». مجموعات العائلة لا تظهر أبدًا.",
+    "j4.universe.empty":
+        "لم تفعّل أي مجموعة أصدقاء الظهور على الخريطة بعد.",
+    "j4.universe.signIn":
+        "سجّل الدخول لرؤية مجموعات الأصدقاء على الخريطة وإهداء القلوب.",
+    "j4.decor.noel":
+        "🎄 زينة عيد الميلاد",
+    "j4.decor.tet":
+        "🌸 زينة رأس السنة القمرية",
+    "j4.decor.trungthu":
+        "🏮 زينة منتصف الخريف",
+    "j4.decor.until":
+        "تُزال تلقائيًا بعد {date}",
+    "j4.decor.item.fir_star":
+        "شجرة صنوبر بنجمة",
+    "j4.decor.item.roof_snow":
+        "ثلج على الأسطح",
+    "j4.decor.item.string_lights":
+        "أضواء متلألئة",
+    "j4.decor.item.mai_tree":
+        "زهر المشمش الأصفر",
+    "j4.decor.item.dao_tree":
+        "زهر الخوخ الوردي",
+    "j4.decor.item.red_lanterns":
+        "فوانيس حمراء",
+    "j4.decor.item.star_lantern":
+        "فوانيس النجمة",
+    "j4.decor.item.mooncake":
+        "كعك القمر",
+    "j4.decor.item.full_moon":
+        "البدر",
+    "j4.story.progress":
+        "أُنجزت {done}/{all} مراحل",
+    "j4.story.locked":
+        "يُفتح عندما تصل السفينة إلى المرحلة {n}: {name}",
+    "j4.story.lockedText":
+        "يُفتح هذا الفصل عندما تصل سفينة المجموعة إلى المرحلة {n}: {name}.",
+    "j4.story.nextAt":
+        "يُفتح الفصل التالي عندما تصل السفينة إلى المرحلة {n}: {name}. العبوا معًا لإضافة XP.",
+    "j4.story.allOpen":
+        "فتحت المجموعة كل الفصول المتاحة حتى الآن. تأتي فصول جديدة مع المراحل الجديدة.",
     "s7.badges.title":
         "شارات المجموعة",
     "s7.badges.planet":

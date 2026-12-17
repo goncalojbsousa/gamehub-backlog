@@ -1,31 +1,22 @@
 /**
- * S9 · Xưởng hành tinh: the saved world of a group (docs/nghiep-vu/22-xuong-hanh-tinh.md).
+ * H2 · Trái Đất và xưởng: the saved Earth of a group (tài liệu 22, tài liệu 23 mục 4a, 7).
  *
  * The terrarium places things with a little randomness, so the world is saved as what the
- * group did, not as meshes: the planet's name, theme and time of day, the list of tool taps
- * (tool + direction on the planet, replayed in order on load) and the planets the group put in
- * space. The server checks every part against the group's XP with `checkWorld` before saving:
- * a request cannot use a tool, theme, time, ring or slot the group has not opened.
+ * group did, not as meshes: the planet's name, the time mode and the list of tool taps (tool +
+ * direction on the planet, replayed in order on load). The planet is always the Earth: no theme,
+ * no ring, no planets in space. The server checks every part against the group's stage 1
+ * progress with `checkWorld` before saving, and keeps the highest share the group ever reached
+ * (`peak`) so nothing locks again.
  *
  * Pure, no three.js, no database.
  */
 
 import { z } from 'zod';
-import {
-    FREE_RINGS,
-    MAX_SPACE_PLANETS,
-    RINGS,
-    THEME_IDS,
-    TIME_MODES,
-    TOOL_IDS,
-    isUnlocked,
-    openSlots,
-    type WorkshopRing,
-    type WorkshopTimeMode,
-    type WorkshopToolId,
-} from './unlocks';
+import { TIME_MODES, TOOL_IDS, isUnlocked, type EarthProgress, type WorkshopTimeMode, type WorkshopToolId } from './unlocks';
 
 export const WORLD_VERSION = 1;
+/** The group's planet: always the Earth of the terrarium (theme "earth"). */
+export const EARTH_THEME = 'earth';
 /** Tool taps kept per world; the page stops placing at this point and says so. */
 export const MAX_ACTIONS = 800;
 /** Largest JSON body the API accepts (bytes). */
@@ -35,69 +26,52 @@ export const NAME_MAX = 40;
 export type Vec3 = [number, number, number];
 export type SavedAction = { t: WorkshopToolId; d: Vec3 } | { t: 'grow' };
 
-export interface SavedSpacePlanet {
-    slot: number;
-    name: string;
-    x: number;
-    y: number;
-    z: number;
-    radius: number;
-    themeId: string;
-    ring: WorkshopRing;
-    seed: number;
-    spin: number;
-    orbit: boolean;
-}
-
 export interface SavedWorld {
     v: typeof WORLD_VERSION;
-    /** "" = the theme's own planet name. */
+    /** "" = the Earth's own name. */
     name: string;
-    theme: string;
+    theme: typeof EARTH_THEME;
     time: WorkshopTimeMode;
     actions: SavedAction[];
-    planets: SavedSpacePlanet[];
+    /** Highest share of stage 1 the group ever reached (0..100). Written by the server only. */
+    peak: number;
 }
 
-export function emptyWorld(theme: string): SavedWorld {
-    return { v: WORLD_VERSION, name: '', theme, time: 'auto', actions: [], planets: [] };
+export function emptyWorld(): SavedWorld {
+    return { v: WORLD_VERSION, name: '', theme: EARTH_THEME, time: 'auto', actions: [], peak: 0 };
 }
 
 const round = (n: number, digits: number) => Number(n.toFixed(digits));
 const unit = z.number().finite().min(-1.01).max(1.01);
-const themeId = z.string().refine((t) => THEME_IDS.includes(t));
 
 const actionSchema = z.union([
     z.object({ t: z.enum(TOOL_IDS), d: z.tuple([unit, unit, unit]) }).strict(),
     z.object({ t: z.literal('grow') }).strict(),
 ]);
 
-const planetSchema = z
-    .object({
-        slot: z.number().int().min(1).max(MAX_SPACE_PLANETS),
-        name: z.string().max(200),
-        x: z.number().finite().min(-12).max(12),
-        y: z.number().finite().min(-8).max(8),
-        z: z.number().finite().min(-12).max(12),
-        radius: z.number().finite().min(0.25).max(1.5),
-        themeId,
-        ring: z.enum(RINGS),
-        seed: z.number().int().min(1).max(9999),
-        spin: z.number().finite().min(0).max(2),
-        orbit: z.boolean(),
-    })
-    .strict();
-
+/**
+ * What a member sends. `theme` and `planets` are accepted only as the Earth and none, so a page
+ * still open from before H1 fails cleanly; `peak` from the page is ignored.
+ */
 export const worldSchema = z
     .object({
         v: z.literal(WORLD_VERSION),
         name: z.string().max(200),
-        theme: themeId,
+        theme: z.literal(EARTH_THEME).optional(),
         time: z.enum(TIME_MODES),
         actions: z.array(actionSchema).max(MAX_ACTIONS),
-        planets: z.array(planetSchema).max(MAX_SPACE_PLANETS),
+        planets: z.array(z.unknown()).max(0).optional(),
+        peak: z.number().optional(),
     })
     .strict();
+
+/** A stored row, old ones included (any theme, space planets, no peak). */
+const storedSchema = z.object({
+    name: z.string().max(200).catch(''),
+    time: z.enum(TIME_MODES).catch('auto'),
+    actions: z.array(actionSchema).max(MAX_ACTIONS).catch([]),
+    peak: z.number().finite().min(0).max(100).catch(0),
+});
 
 /** One line, no control characters, at most `max` characters. */
 export function cleanName(raw: string, max = NAME_MAX): string {
@@ -112,10 +86,10 @@ export function cleanName(raw: string, max = NAME_MAX): string {
 export type CheckResult = { ok: true; world: SavedWorld } | { ok: false; code: 'invalid' | 'too_large' | 'locked'; locked?: string };
 
 /**
- * Parse and check a world sent by a member. `groupXp` is read on the server; `free` holds the
- * ids open without XP (the group's planet theme and the theme already saved).
+ * Parse and check a world sent by a member against the group's stage 1 progress (read on the
+ * server). The saved `peak` is `progress.peak`, never the page's.
  */
-export function checkWorld(input: unknown, groupXp: number, free?: ReadonlySet<string>): CheckResult {
+export function checkWorld(input: unknown, progress: EarthProgress): CheckResult {
     let size = 0;
     try {
         size = new TextEncoder().encode(JSON.stringify(input) ?? '').length;
@@ -128,8 +102,7 @@ export function checkWorld(input: unknown, groupXp: number, free?: ReadonlySet<s
     const w = parsed.data;
 
     const need = new Set<string>();
-    need.add(`theme:${w.theme}`);
-    // "auto" is how every world starts: only a different time needs the menu.
+    // "auto" (real time) is how every world starts: only a different time needs the menu.
     if (w.time !== 'auto') need.add('menu:time').add(`time:${w.time}`);
     const name = cleanName(w.name);
     if (name) need.add('menu:rename');
@@ -137,44 +110,28 @@ export function checkWorld(input: unknown, groupXp: number, free?: ReadonlySet<s
         if (a.t === 'grow') need.add('action:grow');
         else need.add('menu:tools').add(`tool:${a.t}`);
     }
-    if (w.planets.length > 0) need.add('menu:coords');
-    const slots = new Set<number>();
-    for (const p of w.planets) {
-        if (slots.has(p.slot)) return { ok: false, code: 'invalid' };
-        slots.add(p.slot);
-        need.add(`slot:${p.slot}`).add(`theme:${p.themeId}`);
-        if (!FREE_RINGS.includes(p.ring)) need.add(`ring:${p.ring}`);
-    }
-    if (w.planets.length > openSlots(groupXp)) need.add(`slot:${w.planets.length}`);
     // Name the item itself before the menu that holds it (the menu never costs more).
     const order = [...need].sort((a, b) => Number(a.startsWith('menu:')) - Number(b.startsWith('menu:')));
-    for (const id of order) if (!isUnlocked(id, groupXp, free)) return { ok: false, code: 'locked', locked: id };
+    for (const id of order) if (!isUnlocked(id, progress)) return { ok: false, code: 'locked', locked: id };
 
     return {
         ok: true,
         world: {
             v: WORLD_VERSION,
             name,
-            theme: w.theme,
+            theme: EARTH_THEME,
             time: w.time,
             actions: w.actions.map((a) => (a.t === 'grow' ? { t: 'grow' } : { t: a.t, d: a.d.map((n) => round(n, 4)) as Vec3 })),
-            planets: w.planets
-                .map((p) => ({
-                    ...p,
-                    name: cleanName(p.name, 24),
-                    x: round(p.x, 2),
-                    y: round(p.y, 2),
-                    z: round(p.z, 2),
-                    radius: round(p.radius, 2),
-                    spin: round(p.spin, 2),
-                }))
-                .sort((a, b) => a.slot - b.slot),
+            peak: Math.max(0, Math.min(100, Math.floor(progress.peak))),
         },
     };
 }
 
-/** A stored world read back (old or damaged rows fall back to an empty world). */
-export function readWorld(raw: unknown, fallbackTheme: string): SavedWorld {
-    const parsed = worldSchema.safeParse(raw);
-    return parsed.success ? (parsed.data as SavedWorld) : emptyWorld(fallbackTheme);
+/** A stored world read back: always the Earth; old themes and space planets are dropped, damaged parts reset. */
+export function readWorld(raw: unknown): SavedWorld {
+    if (!raw || typeof raw !== 'object') return emptyWorld();
+    const parsed = storedSchema.safeParse(raw);
+    if (!parsed.success) return emptyWorld();
+    const s = parsed.data;
+    return { v: WORLD_VERSION, name: cleanName(s.name), theme: EARTH_THEME, time: s.time, actions: s.actions as SavedAction[], peak: Math.floor(s.peak) };
 }

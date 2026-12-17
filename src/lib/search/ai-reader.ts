@@ -2,7 +2,7 @@ import 'server-only';
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod/v4';
-import { ASK_VALUES, type Ask, type AskValue, type Skill } from './ask';
+import { ASK_VALUES, emptyAsk, type Ask, type AskValue, type Genre, type Skill } from './ask';
 import { modelFor, type Provider } from './finder-model';
 
 /**
@@ -60,7 +60,8 @@ values: only what the message says or clearly implies, from this list:
 - company.kid: for a child, or a parent choosing for a child
 - skill.MEMORY, skill.LOGIC, skill.MATH, skill.LANGUAGE (words, English, spelling), skill.REFLEX, skill.CREATIVITY (dress-up, decorating, drawing, cooking)
 - path.on: asks for a plan, a step-by-step session, a learning path, practice over time
-At most one value per facet (mood, time, company, skill). An empty list is fine.
+- genre.racing (cars, motorbikes, driving), genre.shooter (shooting: "bắn nhau", "bắn súng", bubbles, tanks, targets), genre.action (fighting, ninja, battles), genre.sports (football, basketball...), genre.adventure (platform, running, exploring)
+At most one value per facet (mood, time, company, skill), but several genre values when the message names several kinds ("thích đua xe với bắn nhau" is genre.racing and genre.shooter: "với" there joins two kinds, it does not mean playing with someone). An empty list is fine.
 
 age: the child's or player's age when the message states one, else null.
 
@@ -77,10 +78,11 @@ export interface AiReading {
 
 /** The model's JSON, turned into the word reader's shape. */
 function toReading(out: z.infer<typeof Reading>): AiReading {
-    const read: Ask = { mood: null, time: null, company: null, age: null, skill: null, path: false, rest: '' };
+    const read: Ask = emptyAsk();
     for (const v of out.values) {
         const [facet, value] = v.split('.');
-        if (facet === 'mood' && !read.mood) read.mood = value as Ask['mood'];
+        if (facet === 'genre') { if (!read.genres.includes(value as Genre)) read.genres.push(value as Genre); }
+        else if (facet === 'mood' && !read.mood) read.mood = value as Ask['mood'];
         else if (facet === 'time' && !read.time) read.time = value as Ask['time'];
         else if (facet === 'company' && !read.company) read.company = value as Ask['company'];
         else if (facet === 'skill' && !read.skill) read.skill = value as Skill;

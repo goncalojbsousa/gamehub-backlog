@@ -17,6 +17,9 @@ import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
 import { GroupStripLoader } from "@/src/components/home/group-strip-loader";
+import dynamic from "next/dynamic";
+// H1 · J3: the journey card and its loader load after the page, never in the first bundle.
+const JourneyHomeCardLoader = dynamic(() => import("@/src/components/journey/hub/home-card-loader").then((m) => m.JourneyHomeCardLoader), { ssr: false });
 import { seasonFeature } from "@/src/lib/events/seasonal";
 
 interface HomePageProps {
@@ -109,6 +112,7 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
           {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;
               loads after the page is up, below the first screen's games. */}
           <GroupStripLoader />
+          <JourneyHomeCardLoader />
           <SeasonRail picks={seasonPicks} initialDay={today} />
           {/* S5 · N1: newest expert-verified games, after the event row. */}
           <VerifiedRail games={verifiedGames} />

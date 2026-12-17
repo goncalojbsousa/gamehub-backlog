@@ -16,7 +16,7 @@ export function VerifiedRail({ games }: { games: PlayComboGame[] }) {
     if (!games.length) return null;
     return (
         <div className="mb-6 rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:mb-8 sm:p-6">
-            <GameRail
+            <GameRail gridOnLaptop
                 id="expert-verified"
                 title={t('s5.verifiedRow')}
                 subtitle={t('s5.verifiedSub')}

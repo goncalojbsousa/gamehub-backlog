@@ -108,11 +108,15 @@ export function createRoomEnvironment(
         // Subtle distant stars in twilight/night or cosmic themes
         float starVisibility = clamp(uNightFactor + uTwilightFactor * 0.4 + uStarBoost, 0.0, 1.0);
         if (starVisibility > 0.01 && dir.y > -0.15) {
-          vec2 grid = floor(vUv * vec2(260.0, 130.0));
+          vec2 cell = vUv * vec2(260.0, 130.0);
+          vec2 grid = floor(cell);
           float n = hash(grid);
           if (n > 0.991) {
+            // Game9K: a small round star inside its cell, not the whole cell (which showed as a ~30 px grey square).
+            vec2 offset = vec2(hash(grid + 7.3), hash(grid + 3.1)) * 0.5 - 0.25;
+            float starDot = smoothstep(0.16, 0.04, length(fract(cell) - 0.5 - offset));
             float twinkle = 0.6 + 0.4 * sin(uTime * 2.5 + n * 80.0);
-            sky += vec3(0.92, 0.95, 1.0) * twinkle * starVisibility * smoothstep(-0.15, 0.22, dir.y);
+            sky += vec3(0.92, 0.95, 1.0) * starDot * twinkle * starVisibility * smoothstep(-0.15, 0.22, dir.y);
           }
         }
 
