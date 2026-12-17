@@ -4277,6 +4277,18 @@ const it: Catalogue = {
         "Segnalazioni pianeti",
     "group.workshop":
         "Officina del pianeta",
+    "event.xmas.featured":
+        "Gioco di Natale in evidenza",
+    "snowplow.name":
+        "Spazzaneve",
+    "snowplow.pitch":
+        "Guida uno spazzaneve su un pianeta innevato in 3D, sgombra più neve possibile in 3 minuti, colpisci il boss con le palle di neve e potenzia la tua macchina.",
+    "snowplow.tags":
+        "3D · partite da 3 minuti · 4 piloti",
+    "snowplow.playTogether":
+        "Gioca con gli amici",
+    "snowplow.coopHint":
+        "Fino a 4 giocatori per stanza: invia agli amici il codice della stanza o il codice QR.",
 };
 
 export default it;

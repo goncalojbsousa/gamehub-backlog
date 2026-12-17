@@ -4279,6 +4279,18 @@ const vi = {
         "Báo cáo hành tinh",
     "group.workshop":
         "Xưởng hành tinh",
+    "event.xmas.featured":
+        "Game Noel nổi bật",
+    "snowplow.name":
+        "Xe ủi tuyết",
+    "snowplow.pitch":
+        "Lái xe ủi trên hành tinh tuyết 3D, dọn nhiều tuyết nhất trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi.",
+    "snowplow.tags":
+        "3D · 3 phút một lượt · 4 phi công",
+    "snowplow.playTogether":
+        "Chơi cùng bạn",
+    "snowplow.coopHint":
+        "Tối đa 4 người một phòng: gửi mã phòng hoặc mã QR cho bạn.",
 };
 
 export type TranslationKey = keyof typeof vi;

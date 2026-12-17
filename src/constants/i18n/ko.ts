@@ -4277,6 +4277,18 @@ const ko: Catalogue = {
         "행성 신고",
     "group.workshop":
         "행성 공방",
+    "event.xmas.featured":
+        "크리스마스 추천 게임",
+    "snowplow.name":
+        "제설차",
+    "snowplow.pitch":
+        "3D 눈 행성에서 제설차를 몰고 3분 동안 최대한 많은 눈을 치우세요. 보스에게 눈덩이를 던지고 제설차를 업그레이드하세요.",
+    "snowplow.tags":
+        "3D · 한 판 3분 · 조종사 4명",
+    "snowplow.playTogether":
+        "친구와 함께 플레이",
+    "snowplow.coopHint":
+        "한 방에 최대 4명: 친구에게 방 코드나 QR 코드를 보내세요.",
 };
 
 export default ko;

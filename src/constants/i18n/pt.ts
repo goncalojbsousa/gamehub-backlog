@@ -4277,6 +4277,18 @@ const pt: Catalogue = {
         "Denúncias de planetas",
     "group.workshop":
         "Oficina do planeta",
+    "event.xmas.featured":
+        "Jogo de Natal em destaque",
+    "snowplow.name":
+        "Limpa-neve",
+    "snowplow.pitch":
+        "Pilote um limpa-neve num planeta nevado em 3D, limpe o máximo de neve em 3 minutos, atire bolas de neve no chefe e melhore a sua máquina.",
+    "snowplow.tags":
+        "3D · rodadas de 3 minutos · 4 pilotos",
+    "snowplow.playTogether":
+        "Jogar com amigos",
+    "snowplow.coopHint":
+        "Até 4 jogadores por sala: envie aos seus amigos o código da sala ou o QR code.",
 };
 
 export default pt;

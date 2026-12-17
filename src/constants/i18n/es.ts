@@ -4277,6 +4277,18 @@ const es: Catalogue = {
         "Informes de planetas",
     "group.workshop":
         "Taller del planeta",
+    "event.xmas.featured":
+        "Juego navideño destacado",
+    "snowplow.name":
+        "Quitanieves",
+    "snowplow.pitch":
+        "Conduce un quitanieves por un planeta nevado en 3D, despeja toda la nieve que puedas en 3 minutos, lanza bolas de nieve al jefe y mejora tu máquina.",
+    "snowplow.tags":
+        "3D · partidas de 3 minutos · 4 pilotos",
+    "snowplow.playTogether":
+        "Jugar con amigos",
+    "snowplow.coopHint":
+        "Hasta 4 jugadores por sala: envía a tus amigos el código de la sala o el código QR.",
 };
 
 export default es;

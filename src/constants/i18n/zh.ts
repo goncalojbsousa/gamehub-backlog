@@ -4277,6 +4277,18 @@ const zh: Catalogue = {
         "星球举报",
     "group.workshop":
         "星球工坊",
+    "event.xmas.featured":
+        "圣诞精选游戏",
+    "snowplow.name":
+        "铲雪车",
+    "snowplow.pitch":
+        "驾驶铲雪车穿越 3D 雪星球，在 3 分钟内清除最多的雪，用雪球打败首领并升级铲雪车。",
+    "snowplow.tags":
+        "3D · 每局 3 分钟 · 4 位驾驶员",
+    "snowplow.playTogether":
+        "和朋友一起玩",
+    "snowplow.coopHint":
+        "每个房间最多 4 人：把房间码或二维码发给朋友。",
 };
 
 export default zh;

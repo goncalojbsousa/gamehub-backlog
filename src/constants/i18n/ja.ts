@@ -4277,6 +4277,18 @@ const ja: Catalogue = {
         "惑星の報告",
     "group.workshop":
         "惑星工房",
+    "event.xmas.featured":
+        "クリスマスの注目ゲーム",
+    "snowplow.name":
+        "除雪車",
+    "snowplow.pitch":
+        "3D の雪の惑星で除雪車を運転し、3 分間でできるだけ多くの雪をかこう。ボスに雪玉を投げ、除雪車を強化しよう。",
+    "snowplow.tags":
+        "3D · 1 回 3 分 · パイロット 4 人",
+    "snowplow.playTogether":
+        "友だちと遊ぶ",
+    "snowplow.coopHint":
+        "1 部屋に最大 4 人。友だちにルームコードか QR コードを送ろう。",
 };
 
 export default ja;

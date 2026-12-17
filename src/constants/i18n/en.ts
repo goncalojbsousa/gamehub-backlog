@@ -4277,6 +4277,18 @@ const en: Catalogue = {
         "Planet reports",
     "group.workshop":
         "Planet workshop",
+    "event.xmas.featured":
+        "Featured Christmas game",
+    "snowplow.name":
+        "Snow Plow",
+    "snowplow.pitch":
+        "Drive a plow across a 3D snow planet, clear the most snow in 3 minutes, throw snowballs at the boss and upgrade your plow.",
+    "snowplow.tags":
+        "3D · 3-minute rounds · 4 pilots",
+    "snowplow.playTogether":
+        "Play with friends",
+    "snowplow.coopHint":
+        "Up to 4 players per room: send your friends the room code or QR code.",
 };
 
 export default en;

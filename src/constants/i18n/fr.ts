@@ -4277,6 +4277,18 @@ const fr: Catalogue = {
         "Signalements de planètes",
     "group.workshop":
         "Atelier de la planète",
+    "event.xmas.featured":
+        "Jeu de Noël à la une",
+    "snowplow.name":
+        "Chasse-neige",
+    "snowplow.pitch":
+        "Pilote un chasse-neige sur une planète enneigée en 3D, dégage un maximum de neige en 3 minutes, bombarde le boss de boules de neige et améliore ta machine.",
+    "snowplow.tags":
+        "3D · manches de 3 minutes · 4 pilotes",
+    "snowplow.playTogether":
+        "Jouer entre amis",
+    "snowplow.coopHint":
+        "Jusqu'à 4 joueurs par salle : envoie à tes amis le code de la salle ou le QR code.",
 };
 
 export default fr;
