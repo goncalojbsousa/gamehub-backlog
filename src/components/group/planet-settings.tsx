@@ -24,8 +24,6 @@ interface Props {
     planet: PlanetView;
     busy: boolean;
     onChanged: () => Promise<void>;
-    /** @deprecated J4: coordinates are gone; kept so the group page still compiles. Unused. */
-    onMove?: () => Promise<void>;
 }
 
 export default function PlanetSettings({ groupId, kind, owner, planet, busy, onChanged }: Props) {
