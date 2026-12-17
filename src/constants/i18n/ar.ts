@@ -3066,8 +3066,6 @@ const ar: Catalogue = {
     "planet.hint":
         "اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "ورشة الكوكب",
     "workshop.canvas":
         "كوكب المجموعة ثلاثي الأبعاد: اختر أداة ثم المس الكوكب",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const ar: Catalogue = {
         "لم يُعثر على هذا الكوكب، أو أنك لست في المجموعة.",
     "workshop.err.failed":
         "لم يتم تحميل الكوكب. حاول مرة أخرى لاحقًا.",
-    "workshop.xp":
-        "{xp} XP للمجموعة",
-    "workshop.progress":
-        "فتح الكوكب كاملًا: {done}/{total}",
     "workshop.viewing":
         "أنت تزور كوكب مجموعة أخرى",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const ar: Catalogue = {
         "مفتوح",
     "workshop.needXp":
         "يتطلب {xp} XP للمجموعة",
-    "workshop.lockedTitle":
-        "{name} يُفتح عند {xp} XP للمجموعة",
     "workshop.missing":
         "لدى مجموعتك {have} XP وتحتاج {missing} XP أخرى.",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const ar: Catalogue = {
         "يحتوي الكوكب على {max} تغييرًا وامتلأ. استخدم الإزالة قبل إضافة المزيد.",
     "workshop.conflict":
         "قام أحد أعضاء المجموعة بحفظ الكوكب للتو. جارٍ تحميل أحدث نسخة…",
-    "workshop.slotsFull":
-        "استُخدمت كل خانات الكواكب الست.",
-    "workshop.flat":
-        "يعرض هذا الجهاز صورة الكوكب عالية الدقة ليبقى خفيفًا. مسار الفتح أدناه للمجموعة كلها؛ افتح الكوكب على جهاز أقوى للبناء.",
-    "workshop.road":
-        "مسار الفتح نفسه لكل المجموعات، من الأسهل إلى الأصعب. XP المجموعة يزيد فقط: يضيف كل عضو حتى {cap} XP يوميًا باللعب.",
-    "workshop.tab.tools":
-        "أدوات",
     "workshop.tab.view":
         "عرض",
-    "workshop.tab.themes":
-        "سمات",
-    "workshop.tab.space":
-        "الفضاء",
     "workshop.tab.world":
         "القرية",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const ar: Catalogue = {
         "اختر أداة ثم المس الكوكب لوضعها.",
     "workshop.tools.count":
         "({n}/{max} تغييرات)",
-    "workshop.group.nature":
-        "الطبيعة والحياة",
-    "workshop.group.sculpt":
-        "التشكيل والتنظيف",
-    "workshop.group.village":
-        "القرية والمعالم",
-    "workshop.group.water":
-        "الماء والساحل",
-    "workshop.group.weather":
-        "الطقس والسماء",
     "workshop.tool.tree":
         "أشجار",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const ar: Catalogue = {
         "وقت اليوم",
     "workshop.menu.rename":
         "إعادة تسمية الكوكب",
-    "workshop.menu.themes":
-        "سمات العالم",
-    "workshop.menu.coords":
-        "فضاء X·Y·Z",
     "workshop.view.orb":
         "الكرة",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const ar: Catalogue = {
         "تنمية القرية",
     "workshop.action.tour":
         "جولة 30 ثانية",
-    "workshop.action.sample":
-        "إنشاء 3 كواكب نموذجية",
-    "workshop.ring.auto":
-        "حلقة حسب السمة",
-    "workshop.ring.none":
-        "بلا حلقة",
-    "workshop.ring.gold":
-        "حلقة ذهبية",
-    "workshop.ring.ice":
-        "حلقة جليدية",
-    "workshop.ring.saturn":
-        "حلقة زحل",
-    "workshop.ring.zodiac":
-        "حلقة الأبراج",
-    "workshop.slot":
-        "الخانة {n}",
     "workshop.soon.multiplayer":
         "كاسحة الثلج مع مجموعتك",
     "workshop.soon.note":
         "عندما تجمع المجموعة ما يكفي من XP، يفتح هذا غرفة كاسحة الثلج للمجموعة كلها (حتى 4 لاعبين معًا). وحتى ذلك الحين، يمكن لأي شخص لعب كاسحة الثلج وحده أو مع الأصدقاء برمز الغرفة.",
-    "workshop.cat.seasons":
-        "الفصول",
-    "workshop.cat.elements":
-        "العناصر الخمسة",
-    "workshop.cat.zodiac":
-        "الأبراج",
-    "workshop.cat.holidays":
-        "الأعياد",
-    "workshop.cat.planets":
-        "المجموعة الشمسية",
     "workshop.nav.spin":
         "تدوير الكوكب",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const ar: Catalogue = {
         "شمال",
     "workshop.face.bottom":
         "جنوب",
-    "workshop.space.axes":
-        "شبكة ومحاور X·Y·Z",
-    "workshop.space.frameAll":
-        "عرض الكل",
-    "workshop.space.slots":
-        "خانات الكواكب",
-    "workshop.space.free":
-        "فارغة",
-    "workshop.space.create":
-        "كوكب جديد",
-    "workshop.space.name":
-        "اسم الكوكب",
-    "workshop.space.theme":
-        "السمة",
-    "workshop.space.ring":
-        "الحلقة",
-    "workshop.space.axis":
-        "الإحداثي {axis}",
-    "workshop.space.radius":
-        "نصف القطر",
-    "workshop.space.orbit":
-        "الدوران حول المركز (0، 0، 0)",
-    "workshop.space.reseed":
-        "تضاريس جديدة (#{seed})",
-    "workshop.space.createAt":
-        "إنشاء عند ({x}، {y}، {z})",
-    "workshop.space.place":
-        "المس الشبكة للوضع",
-    "workshop.space.placing":
-        "الوضع عند {coord} — المس مجددًا للإيقاف",
-    "workshop.space.list":
-        "كواكب المجموعة ({n}/{max})",
-    "workshop.space.home":
-        "العودة إلى البيت (0، 0، 0)",
-    "workshop.space.edit":
-        "تعديل",
-    "workshop.space.done":
-        "تم",
-    "workshop.space.remove":
-        "إزالة {name}",
     "workshop.rename":
         "إعادة تسمية: {name}",
     "workshop.stats":

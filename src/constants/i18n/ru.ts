@@ -3066,8 +3066,6 @@ const ru: Catalogue = {
     "planet.hint":
         "Тяните, чтобы вращать; сведите пальцы или прокрутите, чтобы приблизить",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "Мастерская планеты",
     "workshop.canvas":
         "3D-планета группы: выбери инструмент и коснись планеты",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const ru: Catalogue = {
         "Планета не найдена или ты не в группе.",
     "workshop.err.failed":
         "Планета не загрузилась. Попробуй позже.",
-    "workshop.xp":
-        "{xp} XP группы",
-    "workshop.progress":
-        "Планета открыта: {done}/{total}",
     "workshop.viewing":
         "Ты в гостях на планете другой группы",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const ru: Catalogue = {
         "Открыто",
     "workshop.needXp":
         "нужно {xp} XP группы",
-    "workshop.lockedTitle":
-        "{name} откроется при {xp} XP группы",
     "workshop.missing":
         "У группы {have} XP, не хватает {missing} XP.",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const ru: Catalogue = {
         "На планете {max} изменений, места нет. Убери что-нибудь инструментом «Убрать».",
     "workshop.conflict":
         "Кто-то из группы только что сохранил. Загружаем свежую версию…",
-    "workshop.slotsFull":
-        "Все 6 мест для планет заняты.",
-    "workshop.flat":
-        "На этом устройстве показываем HD-картинку, чтобы не тормозило. Путь открытий — общий для группы; строить можно на более мощном устройстве.",
-    "workshop.road":
-        "Один путь для всех групп, от простого к сложному. XP группы только растёт: каждый добавляет до {cap} XP в день, играя.",
-    "workshop.tab.tools":
-        "Инструменты",
     "workshop.tab.view":
         "Вид",
-    "workshop.tab.themes":
-        "Темы",
-    "workshop.tab.space":
-        "Космос",
     "workshop.tab.world":
         "Деревня",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const ru: Catalogue = {
         "Выбери инструмент и коснись планеты.",
     "workshop.tools.count":
         "({n}/{max} изменений)",
-    "workshop.group.nature":
-        "Природа и жизнь",
-    "workshop.group.sculpt":
-        "Лепка и расчистка",
-    "workshop.group.village":
-        "Деревня и постройки",
-    "workshop.group.water":
-        "Вода и берег",
-    "workshop.group.weather":
-        "Погода и небо",
     "workshop.tool.tree":
         "Деревья",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const ru: Catalogue = {
         "Время суток",
     "workshop.menu.rename":
         "Переименовать планету",
-    "workshop.menu.themes":
-        "Темы мира",
-    "workshop.menu.coords":
-        "Пространство X·Y·Z",
     "workshop.view.orb":
         "Шар",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const ru: Catalogue = {
         "Развить деревню",
     "workshop.action.tour":
         "Тур на 30 секунд",
-    "workshop.action.sample":
-        "Создать 3 планеты-примера",
-    "workshop.ring.auto":
-        "Кольцо по теме",
-    "workshop.ring.none":
-        "Без кольца",
-    "workshop.ring.gold":
-        "Золотое кольцо",
-    "workshop.ring.ice":
-        "Ледяное кольцо",
-    "workshop.ring.saturn":
-        "Кольцо Сатурна",
-    "workshop.ring.zodiac":
-        "Кольцо зодиака",
-    "workshop.slot":
-        "Место {n}",
     "workshop.soon.multiplayer":
         "Снегоуборщик с группой",
     "workshop.soon.note":
         "Когда у группы наберётся достаточно XP, здесь откроется комната «Снегоуборщика» для всей группы (до 4 игроков одновременно). А пока любой может играть в «Снегоуборщик» один или с друзьями по коду комнаты.",
-    "workshop.cat.seasons":
-        "Времена года",
-    "workshop.cat.elements":
-        "Пять стихий",
-    "workshop.cat.zodiac":
-        "Зодиак",
-    "workshop.cat.holidays":
-        "Праздники",
-    "workshop.cat.planets":
-        "Солнечная система",
     "workshop.nav.spin":
         "Вращать планету",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const ru: Catalogue = {
         "Север",
     "workshop.face.bottom":
         "Юг",
-    "workshop.space.axes":
-        "Сетка и оси X·Y·Z",
-    "workshop.space.frameAll":
-        "Показать всё",
-    "workshop.space.slots":
-        "Места для планет",
-    "workshop.space.free":
-        "Свободно",
-    "workshop.space.create":
-        "Новая планета",
-    "workshop.space.name":
-        "Название планеты",
-    "workshop.space.theme":
-        "Тема",
-    "workshop.space.ring":
-        "Кольцо",
-    "workshop.space.axis":
-        "Координата {axis}",
-    "workshop.space.radius":
-        "Радиус",
-    "workshop.space.orbit":
-        "Вращаться вокруг центра (0, 0, 0)",
-    "workshop.space.reseed":
-        "Новый рельеф (#{seed})",
-    "workshop.space.createAt":
-        "Создать в ({x}, {y}, {z})",
-    "workshop.space.place":
-        "Коснись сетки, чтобы поставить",
-    "workshop.space.placing":
-        "Ставим в {coord} — нажми ещё раз, чтобы выключить",
-    "workshop.space.list":
-        "Планеты группы ({n}/{max})",
-    "workshop.space.home":
-        "Домой (0, 0, 0)",
-    "workshop.space.edit":
-        "Изменить",
-    "workshop.space.done":
-        "Готово",
-    "workshop.space.remove":
-        "Удалить {name}",
     "workshop.rename":
         "Переименовать: {name}",
     "workshop.stats":
