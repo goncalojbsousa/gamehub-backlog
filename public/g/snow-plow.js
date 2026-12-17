@@ -9132,9 +9132,16 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         // Trang /play/... của Game9K bọc game trong iframe cùng nguồn: đọc ?room= của trang ngoài.
         if (!params.has('room') && window.parent !== window) params = new URLSearchParams(window.parent.location.search);
       } catch (_e) { /* khác nguồn: chỉ đọc link của chính game */ }
-      return { room: params.get('room') || '', net: params.get('net') === 'local' ? 'local' : 'supabase', name: params.get('name') || '' };
+      // Đường mạng: mặc định P2P (WebRTC qua PeerJS), không nối được thì Supabase (realtime-config.js: p2p).
+      // ?net=local|p2p|supabase và ?fallback=local chỉ dùng cho test (tests/coop).
+      const own = new URLSearchParams(location.search);
+      const asked = own.get('net');
+      const cfgP2p = !window.G9K_REALTIME || window.G9K_REALTIME.p2p !== false;
+      const net = asked === 'local' || asked === 'supabase' || asked === 'p2p' ? asked : cfgP2p ? 'p2p' : 'supabase';
+      return { room: params.get('room') || '', net, fallback: own.get('fallback') === 'local' ? 'local' : 'supabase', name: params.get('name') || '' };
     })();
-    const COOP_NO_DRAW = coopNet.net === 'local' && /[?&]draw=0\b/.test(location.search);
+    const COOP_TEST_NET = coopNet.net === 'local' || coopNet.fallback === 'local';
+    const COOP_NO_DRAW = COOP_TEST_NET && /[?&]draw=0\b/.test(location.search);
     let coopScripts = null;
     let coopToastTimer = 0;
     let coopGroup = null;
@@ -9169,6 +9176,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         coopScripts = Promise.all([
           loadScript('snow-plow-net.js'),
           loadScript('vendor/qrcode-generator.min.js'),
+          // PeerJS (MIT, ~87 kB): chỉ khi phòng đi đường P2P.
+          ...(coopNet.net === 'p2p' ? [loadScript('vendor/peerjs.min.js')] : []),
         ]).catch((err) => {
           coopScripts = null;
           throw err;
@@ -9342,7 +9351,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       coopRenderShare();
     }
 
-    function coopJoin(code) {
+    function coopJoin(code, fresh = false) {
       const net = window.SnowPlowNet;
       if (!net) return;
       if (mpState.room) mpState.room.leave();
@@ -9351,7 +9360,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       if (coopEls.name) coopEls.name.value = name;
       mpState.roomCode = code;
       mpState.askedInit = false;
-      const room = new net.Room({ code, name, pilot: activeRacerIdx, net: coopNet.net, onEvent: coopOnEvent });
+      const room = new net.Room({ code, name, pilot: activeRacerIdx, net: coopNet.net, fallback: coopNet.fallback, fresh, onEvent: coopOnEvent });
+      mpState.lastVia = '';
       mpState.room = room;
       mpState.clientId = room.id;
       coopSyncParentUrl(code);
@@ -9380,6 +9390,12 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         }
         coopApplyRoster();
         const n = mpState.players.length;
+        // Ghi đường đã vào phòng (P2P hay Supabase) để đo: trang /play ghi sự kiện coop_join.
+        const via = room.via();
+        if (via !== mpState.lastVia) {
+          mpState.lastVia = via;
+          try { if (window.parent !== window) window.parent.postMessage({ type: 'g9k:coop', via, players: n }, location.origin); } catch (_e) { /* không trong Game9K */ }
+        }
         coopSetStatus(n > 1 ? `Đang chơi cùng ${n - 1} bạn.` : 'Đã mở phòng. Gửi mã hoặc QR cho bạn.');
         mpState.players.forEach((p) => {
           if (p.id !== mpState.clientId && before.size && !before.has(p.id)) coopToast(`${(PILOT_CONFIGS[p.pilotIdx] || PILOT_CONFIGS[0]).icon} ${p.name} vào phòng`);
@@ -9402,7 +9418,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       } else if (type === 'offline') {
         coopResetToSolo();
         mpState.room = room;
-        coopSetStatus('Mất kết nối, đang thử nối lại… Bạn vẫn chơi được.', true);
+        coopSetStatus(a === 'handover' ? 'Người giữ phòng vừa rời, đang nối lại với cả phòng…' : 'Mất kết nối, đang thử nối lại… Bạn vẫn chơi được.', true);
         coopRenderRoster();
       } else if (type === 'gone') {
         coopForget();
@@ -9724,7 +9740,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         const net = window.SnowPlowNet;
         if (coopEls.name && !coopEls.name.value) coopEls.name.value = coopDefaultName();
         const clean = code ? net.cleanCode(code) : '';
-        coopJoin(clean || net.newRoomCode());
+        coopJoin(clean || net.newRoomCode(), !clean);
         if (code && !clean) coopToast('Mã phòng không đúng: đã mở phòng mới cho bạn');
         coopLoadGroup();
       }).catch(() => coopSetStatus('Không tải được phần chơi cùng bạn. Kiểm tra mạng rồi thử lại.', true));
@@ -9862,6 +9878,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           activeRacerIdx,
           carved: mpState.carvedLog.length,
           sent: mpState.room ? JSON.parse(JSON.stringify(mpState.room.sent)) : null,
+          via: mpState.room ? mpState.room.via() : 'none',
+          why: mpState.room ? mpState.room.why() : '',
+          net: window.SnowPlowNet ? { ...window.SnowPlowNet.stats } : null,
           enabled: COOP_ENABLED,
           racers: racersList.map((r) => ({ remote: r.isRemotePlayer, player: r.isPlayer, name: r.remoteName, n: r3(r.normal) })),
         }),

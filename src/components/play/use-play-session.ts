@@ -237,6 +237,11 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             if (frameWindow && event.source !== frameWindow) return;
             const msg = parseSdkMessage(event.data, event.origin, [origin]);
             if (!msg) return;
+            if (msg.type === 'coop') {
+                // S11 · which path a co-op room took (P2P or the Supabase fallback), for the traffic numbers.
+                void record?.({ kind: 'track', name: 'coop_join', props: { gameSlug, via: msg.via, players: msg.players } });
+                return;
+            }
             sdkSeen.current = true;
             setManual(false);
             if (msg.type === 'round_start') {

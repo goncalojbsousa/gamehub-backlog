@@ -55,6 +55,8 @@
     "eslint": "^9",
     "eslint-config-next": "^15.4.6",
     "fake-indexeddb": "^6.2.9",
+    "peer": "^1.0.2",
+    "peerjs": "^1.5.5",
     "playwright": "1.63.0",
     "postcss": "^8",
     "tailwindcss": "^4.1.12",

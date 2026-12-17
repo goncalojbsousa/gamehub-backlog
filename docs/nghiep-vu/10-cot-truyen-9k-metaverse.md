@@ -1,5 +1,7 @@
 # Cốt truyện Game9K: Đa vũ trụ 9K
 
+> **17/12/2026:** mạch "Chíp tìm 9 mảnh ký ức" (mục 1, 3, 4) được thay bằng **Hành trình Hệ Mặt Trời**, 10 chặng cố định, ở [tài liệu 23](23-hanh-trinh-he-mat-troi.md). Chỗ nào hai tài liệu khác nhau thì theo tài liệu 23.
+
 > Bản đề xuất, 16/12/2026. Chưa code. Phần nào cần đổi database sẽ làm thành một migration riêng, theo đúng CLAUDE.md.
 >
 > Cập nhật cùng ngày: tài liệu 11 bổ sung số liệu về nhu cầu game thủ, "Bản sắc hành tinh" do người chơi tự tạo, và cấu trúc truyện ba tầng luôn mở. Chỗ nào hai tài liệu khác nhau thì theo tài liệu 11.
