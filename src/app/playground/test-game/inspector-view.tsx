@@ -8,6 +8,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Manifesto } from '@/src/components/manifesto';
 import { GameScan } from '@/src/components/studio/game-scan';
 import { TESTED_KEY, gameUrl, inspect, readFrameEvent, type CheckId, type CheckState, type FrameEvent } from '@/src/lib/playground/inspector';
 import { put, usePlaygroundCopy } from '../copy';
@@ -92,6 +93,9 @@ export function InspectorView({ site, example }: { site: string; example: string
 
     return (
         <PlaygroundShell title={c.testTitle} lead={c.testLead} wide>
+            <div className="mt-6">
+                <Manifesto variant="studio" />
+            </div>
             <form onSubmit={open} className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-end">
                 <label className="min-w-0 flex-1 text-sm font-medium text-color_text">
                     {c.testUrl}
@@ -142,8 +146,9 @@ export function InspectorView({ site, example }: { site: string; example: string
                     )}
                 </div>
 
-                <aside className="space-y-4">
-                    {game ? <GameScan url={game.url} onReport={(r) => setPortal(r.rounds === 'portal')} /> : null}
+                {/* Room at the bottom: the "Hỏi Chíp" button floats over the corner of this column on a laptop. */}
+                <aside className="space-y-4 lg:pb-24">
+                    {game ? <GameScan url={game.url} embedded={events.length > 0 || raw.length > 0} onReport={(r) => setPortal(r.rounds === 'portal')} /> : null}
                     <section aria-labelledby="pg-auto" className={card}>
                         <h2 id="pg-auto" className="font-semibold text-color_text">{c.autoTitle}</h2>
                         <ul aria-live="polite" className="mt-3 space-y-3">
@@ -215,7 +220,7 @@ export function InspectorView({ site, example }: { site: string; example: string
                 </aside>
             </div>
             <SdkKit portal={portal} site={site} />
-            <SdkExample source={example} onRun={runExample} />
+            <SdkExample source={example} site={site} onRun={runExample} />
         </PlaygroundShell>
     );
 }

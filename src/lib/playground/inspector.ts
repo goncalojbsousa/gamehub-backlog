@@ -45,6 +45,7 @@ export function inspect(url: string, loadMs: number | null, events: FrameEvent[]
         load: loadMs === null ? 'wait' : loadMs <= LOAD_LIMIT_MS ? 'pass' : 'fail',
         start: starts > 0 ? 'pass' : 'wait',
         end: ends > 0 ? 'pass' : 'wait',
-        order: events.length === 0 ? 'wait' : inOrder ? 'pass' : 'fail',
+        // A start alone proves nothing yet: the order passes only once a round has ended.
+        order: events.length === 0 ? 'wait' : !inOrder ? 'fail' : ends > 0 ? 'pass' : 'wait',
     };
 }

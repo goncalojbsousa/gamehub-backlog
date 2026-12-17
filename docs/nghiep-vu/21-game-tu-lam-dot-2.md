@@ -73,6 +73,10 @@ Chung: `fx.js` (tiếng có nút tắt, hạt, pháo giấy khi thắng/kỷ l�
 
 Còn kém game top (ghi lại để làm ở cổng 5 nếu số liệu cần): chưa có nhạc nền; Xây tháp chưa có máy bay/chim trang trí và ảnh tháp ở màn cuối; Dò mìn chưa có chủ đề minh hoạ; Nối số mới có một chế độ 5×5; ở khung rất nhỏ 640×360 ô Dò mìn Khó chỉ 13px; `star-raid.js` 59 KB (16 KB gzip), quá mục tiêu 40 KB/game nhưng vẫn xa mục tiêu 1 MB của cổng 4.
 
+### Theo quy tắc "cổng game, không phải xưởng game" (skill cập nhật 17/12)
+
+Game tự làm chỉ là ngoại lệ: làm mẫu cho studio, lấp một ô kho mà chưa studio nào làm, hoặc game theo mùa. Chín game trên đều đạt cổng 2. Hai game cần PM quyết thêm: **Sudoku** và **Dò mìn** đã có bản của studio/nhà phát hành trong kho (không gửi điểm). Lý do giữ là để có kỷ lục thời gian và Thách bạn, những thứ các bản kia không có. Nếu PM thấy chưa đủ lý do thì gỡ hai dòng khỏi `own-games.ts` và migration trước khi áp; migration chưa áp lên Supabase nên còn sửa được.
+
 ## 3. Điểm tính bằng thời gian (ASC)
 
 - Điểm là **số giây nguyên** (làm tròn lên, tối thiểu 1), đồng hồ `Clock` của `shell.js` dừng khi thẻ trình duyệt bị ẩn. Màn kết thúc hiện dạng `m:ss`.
@@ -110,6 +114,17 @@ Toàn văn giấy phép MIT nằm ở đầu mỗi tệp.
 
 - `tests/player/s10-own-games-batch2.test.ts`: tệp và bìa tồn tại, mục `own-games.ts` hợp lệ, `scoreOrder` khớp migration, mọi game nạp `g9k.js` trước và báo lượt qua `Round`, game tính giờ không gửi điểm khi thua, không `fetch`/`WebSocket`/XHR/storage/địa chỉ ngoài, giấy phép MIT có mặt, ví dụ SDK ≤ 80 dòng với đúng ba khối.
 - Chơi thử bằng Playwright từng game ở 390×844 (chạm) và 1440×900 (chuột/phím): nhận `g9k:round_start` rồi `g9k:round_end` với điểm khớp HUD.
+
+## 7b. Sửa playground theo tester "studio indie" (17/12)
+
+1. `GameScan` không còn báo "máy chủ chặn nhúng" khi game đã gửi thông điệp từ trong khung, hoặc khi game cùng nguồn với Game9K (trang của Game9K gửi `X-Frame-Options: SAMEORIGIN` cho game nhà làm).
+2. Liệt kê đủ 9 mục của máy tự kiểm tra, kèm Đạt / Phải sửa / Nên sửa / Bỏ qua cho từng mục.
+3. Chế độ Tự động: ghi rõ phải gọi `G9K.score()` thì mới có điểm, và lượt dưới 10 giây được gộp vào lượt sau. Mục "Bắt đầu và kết thúc xen kẽ" chỉ Đạt khi đã thấy round_end.
+4. Godot 4: xuất bản đơn luồng (tắt Thread Support, vì không có COOP/COEP). Thêm mẫu Godot 3. Mẫu Unity và Godot kiểm tra `window.G9K` trước khi gọi.
+5. Cột phải chừa khoảng trống dưới cùng cho nút "Hỏi Chíp".
+6. Địa chỉ SDK theo `SITE_URL`: bộ mã mẫu, lời nhắc của máy kiểm tra (lấy theo địa chỉ trang) và tệp ví dụ hiển thị/tải về.
+
+Thêm `<Manifesto variant="studio" />` dưới tiêu đề trang.
 
 ## 8. Chưa làm
 

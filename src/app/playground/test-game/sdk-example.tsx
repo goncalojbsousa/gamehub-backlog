@@ -9,8 +9,12 @@ import { EXAMPLE_FILE, sdkBlocks } from './example';
 const TINT = ['bg-amber-200/60 dark:bg-amber-500/25', 'bg-emerald-200/60 dark:bg-emerald-500/25', 'bg-sky-200/60 dark:bg-sky-500/25'];
 const CHIP = ['bg-amber-500 text-white', 'bg-emerald-600 text-white', 'bg-sky-600 text-white'];
 
-export function SdkExample({ source, onRun }: { source: string; onRun: () => void }) {
+/** The file says where the SDK lives for a game hosted elsewhere; that address follows `site` (SITE_URL). */
+const HOME = 'https://game9khub.vercel.app';
+
+export function SdkExample({ source: file, site, onRun }: { source: string; site: string; onRun: () => void }) {
     const c = usePlaygroundCopy().example;
+    const source = useMemo(() => file.replaceAll(HOME, site), [file, site]);
     const [copied, setCopied] = useState(false);
     const lines = useMemo(() => source.replace(/\n$/, '').split('\n'), [source]);
     const blocks = useMemo(() => sdkBlocks(source), [source]);
@@ -38,7 +42,7 @@ export function SdkExample({ source, onRun }: { source: string; onRun: () => voi
                             {name}
                             <a href={`#ex-l${blocks[i].from}`} className="ml-2 text-xs font-normal text-color_accent underline">{put(c.lineRef, blocks[i].from === blocks[i].to ? blocks[i].from : `${blocks[i].from}–${blocks[i].to}`)}</a>
                         </p>
-                        <p className="mt-1 text-xs text-color_text">{why}</p>
+                        <p className="mt-1 text-xs text-color_text">{why.replace('{site}', site)}</p>
                     </li>
                 ))}
             </ol>
