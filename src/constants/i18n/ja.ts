@@ -4445,6 +4445,152 @@ const ja: Catalogue = {
         "地球の道具 {done}/{total} 個が開いています",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "きみの船の太陽系",
+    "j2.system.lead":
+        "{date} の惑星の本当の位置。真ん中が太陽。",
+    "j2.ship.group":
+        "グループの船 {name}",
+    "j2.ship.solo":
+        "きみの船",
+    "j2.back":
+        "旅",
+    "j2.mode.label":
+        "距離",
+    "j2.mode.true":
+        "本当",
+    "j2.mode.easy":
+        "見やすい",
+    "j2.mode.trueNote":
+        "表示中：本当。距離は縮尺どおりなので、内側の惑星は太陽のすぐそば。",
+    "j2.mode.easyNote":
+        "表示中：見やすい。距離を縮めているが、向きと順番は正しいまま。",
+    "j2.sizeNote":
+        "惑星は実際より大きく描いています。月は実際より地球から離して描いています。",
+    "j2.axes.title":
+        "座標軸（黄道 J2000）",
+    "j2.axes.x":
+        "X：春分点の方向",
+    "j2.axes.y":
+        "Y：X と直角、地球の公転面の中",
+    "j2.axes.z":
+        "Z：黄道の北極の方向、きみのほう",
+    "j2.axes.unit":
+        "単位 AU：1 AU = 1億4960万 km、地球と太陽の距離。",
+    "j2.time.label":
+        "時間を進める",
+    "j2.time.today":
+        "今日",
+    "j2.time.play":
+        "再生",
+    "j2.time.pause":
+        "一時停止",
+    "j2.time.back":
+        "1か月戻る",
+    "j2.time.forward":
+        "1か月進む",
+    "j2.time.offset":
+        "今日から {n} 日",
+    "j2.table.title":
+        "座標表",
+    "j2.table.body":
+        "天体",
+    "j2.table.dist":
+        "太陽から",
+    "j2.table.moon":
+        "地球から {km} km",
+    "j2.table.source":
+        "この端末で NASA JPL の表から計算、単位は AU。",
+    "j2.state.home":
+        "船のふるさと",
+    "j2.state.collected":
+        "集めた",
+    "j2.state.current":
+        "いまの挑戦",
+    "j2.state.locked":
+        "まだ集めていない",
+    "j2.view3d":
+        "3Dで見る",
+    "j2.view2d":
+        "2Dに戻る",
+    "j2.loading3d":
+        "3Dを読み込み中…",
+    "j2.failed3d":
+        "3Dを読み込めませんでした。2Dの絵は正しいままです。",
+    "j2.no3d":
+        "この端末は軽さのため2Dで表示します。",
+    "j2.hint3d":
+        "ドラッグで回転、ピンチかスクロールで拡大。",
+    "j2.legend3d":
+        "赤：X · 緑：Y · 青：Z（黄道の北極）。各惑星を通る線は自転軸。",
+    "j2.signIn":
+        "ログインしてグループの太陽系を見よう。",
+    "j2.notMember":
+        "このページはグループのメンバー専用です。",
+    "j2.error":
+        "船の進み具合を読み込めませんでした。位置は正しいままです。",
+    "j2.retry":
+        "もう一度",
+    "j2.play":
+        "遊んで XP を集めよう",
+    "j2.collection.title":
+        "船のコレクション",
+    "j2.collection.empty":
+        "区間をクリアするたび、その世界がここに入ってまた見られます。",
+    "j2.collection.open":
+        "{name} をもう一度見る",
+    "j2.review.lead":
+        "いまの時刻で描画：太陽の方向からの光、本当の軸の傾き。",
+    "j2.review.locked":
+        "船はまだ {name} を集めていません。ゲームで XP を集めてここへ。",
+    "j2.review.collectedOn":
+        "{date} に集めた",
+    "j2.review.tilt":
+        "自転軸の傾き",
+    "j2.review.backwards":
+        "逆回り",
+    "j2.review.radius":
+        "半径",
+    "j2.review.year":
+        "太陽を1周",
+    "j2.review.moonYear":
+        "地球を1周",
+    "j2.review.days":
+        "{n} 日",
+    "j2.review.distance":
+        "今日の太陽からの距離",
+    "j2.review.axisNote":
+        "白い線：自転軸。点線：黄道の北極の方向。",
+    "j2.review.spinNote":
+        "3Dでは見やすいよう自転を速めています。",
+    "j2.review.inSystem":
+        "太陽系の中で見る",
+    "j2.review.alt":
+        "{date} の {name}",
+    "j2.sunWarn":
+        "太陽を直接見てはいけません。",
+    "j2.chip":
+        "チップ",
+    "j2.chip.earth":
+        "地球の軸は23.44度傾いていて、だから季節がある。",
+    "j2.chip.moon":
+        "月はいつも同じ面を地球に向けている。",
+    "j2.chip.mars":
+        "火星が赤いのは土にさびがあるから。",
+    "j2.chip.venus":
+        "金星は厚い雲の下で逆向きに回っている。",
+    "j2.chip.mercury":
+        "水星は太陽にいちばん近く、1年は88日だけ。",
+    "j2.chip.jupiter":
+        "大赤斑は地球より大きな嵐だよ。",
+    "j2.chip.saturn":
+        "土星の環は氷と岩で、赤道のまわりにある。",
+    "j2.chip.uranus":
+        "天王星は横倒しで、太陽のまわりを転がるように回る。",
+    "j2.chip.neptune":
+        "海王星が青いのはメタンガスのため。",
+    "j2.chip.sun":
+        "太陽の光は地球に届くまで約8分かかる。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 

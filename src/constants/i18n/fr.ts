@@ -4445,6 +4445,152 @@ const fr: Catalogue = {
         "{done}/{total} objets de la Terre ouverts",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "Le Système solaire de ton vaisseau",
+    "j2.system.lead":
+        "Où sont vraiment les planètes le {date}. Le Soleil est au centre.",
+    "j2.ship.group":
+        "Vaisseau du groupe {name}",
+    "j2.ship.solo":
+        "Ton vaisseau",
+    "j2.back":
+        "Voyage",
+    "j2.mode.label":
+        "Distances",
+    "j2.mode.true":
+        "Réelles",
+    "j2.mode.easy":
+        "Faciles à voir",
+    "j2.mode.trueNote":
+        "Affichage : réelles. Distances à l'échelle, donc les planètes intérieures sont tout près du Soleil.",
+    "j2.mode.easyNote":
+        "Affichage : faciles à voir. Les distances sont resserrées, mais chaque direction et l'ordre restent exacts.",
+    "j2.sizeNote":
+        "Les planètes sont dessinées plus grandes qu'en vrai. La Lune est dessinée plus loin de la Terre qu'en vrai.",
+    "j2.axes.title":
+        "Axes (écliptique J2000)",
+    "j2.axes.x":
+        "X : vers le point de l'équinoxe de mars",
+    "j2.axes.y":
+        "Y : à angle droit avec X, dans le plan de l'orbite terrestre",
+    "j2.axes.z":
+        "Z : vers le pôle nord de l'écliptique, vers toi",
+    "j2.axes.unit":
+        "Unité UA : 1 UA = 149,6 millions de km, la distance Terre–Soleil.",
+    "j2.time.label":
+        "Voyager dans le temps",
+    "j2.time.today":
+        "Aujourd'hui",
+    "j2.time.play":
+        "Lancer",
+    "j2.time.pause":
+        "Pause",
+    "j2.time.back":
+        "Reculer d'un mois",
+    "j2.time.forward":
+        "Avancer d'un mois",
+    "j2.time.offset":
+        "{n} jours par rapport à aujourd'hui",
+    "j2.table.title":
+        "Coordonnées",
+    "j2.table.body":
+        "Astre",
+    "j2.table.dist":
+        "Distance au Soleil",
+    "j2.table.moon":
+        "{km} km de la Terre",
+    "j2.table.source":
+        "Calculé sur cet appareil à partir des tables de la NASA JPL, en UA.",
+    "j2.state.home":
+        "Maison du vaisseau",
+    "j2.state.collected":
+        "Collecté",
+    "j2.state.current":
+        "Défi en cours",
+    "j2.state.locked":
+        "Pas encore collecté",
+    "j2.view3d":
+        "Voir en 3D",
+    "j2.view2d":
+        "Retour en 2D",
+    "j2.loading3d":
+        "Chargement de la 3D…",
+    "j2.failed3d":
+        "La 3D n'a pas chargé. L'image 2D reste exacte.",
+    "j2.no3d":
+        "Cet appareil affiche la 2D pour rester léger.",
+    "j2.hint3d":
+        "Glisse pour tourner, pince ou fais défiler pour zoomer.",
+    "j2.legend3d":
+        "Rouge : X · Vert : Y · Bleu : Z (pôle nord de l'écliptique). Le trait qui traverse chaque planète est son axe de rotation.",
+    "j2.signIn":
+        "Connecte-toi pour voir le Système solaire de ton groupe.",
+    "j2.notMember":
+        "Cette page est réservée aux membres du groupe.",
+    "j2.error":
+        "La progression du vaisseau n'a pas chargé. Les positions restent exactes.",
+    "j2.retry":
+        "Réessayer",
+    "j2.play":
+        "Jouer pour gagner des XP",
+    "j2.collection.title":
+        "La collection du vaisseau",
+    "j2.collection.empty":
+        "Chaque étape terminée ajoute son monde ici pour le revoir.",
+    "j2.collection.open":
+        "Revoir {name}",
+    "j2.review.lead":
+        "Dessiné pour maintenant : lumière venant du Soleil, vraie inclinaison de l'axe.",
+    "j2.review.locked":
+        "Le vaisseau n'a pas encore collecté {name}. Joue pour gagner des XP et arriver ici.",
+    "j2.review.collectedOn":
+        "Collecté le {date}",
+    "j2.review.tilt":
+        "Inclinaison de l'axe",
+    "j2.review.backwards":
+        "tourne à l'envers",
+    "j2.review.radius":
+        "Rayon",
+    "j2.review.year":
+        "Un tour du Soleil",
+    "j2.review.moonYear":
+        "Un tour de la Terre",
+    "j2.review.days":
+        "{n} jours",
+    "j2.review.distance":
+        "Distance au Soleil aujourd'hui",
+    "j2.review.axisNote":
+        "Trait blanc : axe de rotation. Pointillés : vers le pôle nord de l'écliptique.",
+    "j2.review.spinNote":
+        "En 3D, la rotation est accélérée pour qu'on la voie.",
+    "j2.review.inSystem":
+        "Voir dans le Système solaire",
+    "j2.review.alt":
+        "{name} le {date}",
+    "j2.sunWarn":
+        "Ne regarde jamais le Soleil en face.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "L'axe de la Terre penche de 23,44 degrés, d'où les saisons.",
+    "j2.chip.moon":
+        "La Lune montre toujours la même face à la Terre.",
+    "j2.chip.mars":
+        "Mars est rouge car son sol contient de la rouille.",
+    "j2.chip.venus":
+        "Vénus tourne à l'envers sous d'épais nuages.",
+    "j2.chip.mercury":
+        "Mercure est la plus proche du Soleil ; son année dure 88 jours.",
+    "j2.chip.jupiter":
+        "La Grande Tache rouge est une tempête plus grande que la Terre.",
+    "j2.chip.saturn":
+        "Les anneaux de Saturne sont de glace et de roche, autour de son équateur.",
+    "j2.chip.uranus":
+        "Uranus est couchée sur le côté et roule presque autour du Soleil.",
+    "j2.chip.neptune":
+        "Neptune est bleue à cause du méthane.",
+    "j2.chip.sun":
+        "La lumière du Soleil met environ 8 minutes à atteindre la Terre.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
