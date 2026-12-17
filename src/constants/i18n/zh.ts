@@ -4289,6 +4289,18 @@ const zh: Catalogue = {
         "和朋友一起玩",
     "snowplow.coopHint":
         "每个房间最多 4 人：把房间码或二维码发给朋友。",
+    "manifesto.kicker":
+        "Game9K 宣言",
+    "manifesto.verse":
+        "神看着一切所造的都甚好。",
+    "manifesto.ref":
+        "创世记 1:31",
+    "manifesto.build":
+        "如今，我们建造一个游戏的乐园。只呈现真正美好的。",
+    "manifesto.tap":
+        "一点即玩。",
+    "manifesto.studio":
+        "致工作室：一行 SDK，让你的游戏拥有分数、个人纪录和“挑战好友”。",
 };
 
 export default zh;

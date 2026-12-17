@@ -4289,6 +4289,18 @@ const en: Catalogue = {
         "Play with friends",
     "snowplow.coopHint":
         "Up to 4 players per room: send your friends the room code or QR code.",
+    "manifesto.kicker":
+        "The Game9K manifesto",
+    "manifesto.verse":
+        "God saw all that he had made, and it was very good.",
+    "manifesto.ref":
+        "Genesis 1:31",
+    "manifesto.build":
+        "Now we build a paradise of games. We bring only what is truly good.",
+    "manifesto.tap":
+        "One tap to play.",
+    "manifesto.studio":
+        "For studios: one line of SDK gives your game scores, personal bests and Challenge a friend.",
 };
 
 export default en;

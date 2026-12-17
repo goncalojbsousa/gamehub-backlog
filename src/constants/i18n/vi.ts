@@ -4291,6 +4291,18 @@ const vi = {
         "Chơi cùng bạn",
     "snowplow.coopHint":
         "Tối đa 4 người một phòng: gửi mã phòng hoặc mã QR cho bạn.",
+    "manifesto.kicker":
+        "Tuyên ngôn Game9K",
+    "manifesto.verse":
+        "Thiên Chúa thấy mọi sự Người đã làm ra quả là rất tốt đẹp.",
+    "manifesto.ref":
+        "St 1,31",
+    "manifesto.build":
+        "Giờ đây chúng tôi xây một thiên đường game. Chỉ đưa ra những gì thật tốt đẹp.",
+    "manifesto.tap":
+        "Một chạm là chơi.",
+    "manifesto.studio":
+        "Với studio: một dòng SDK là game có điểm, kỷ lục và Thách bạn.",
 };
 
 export type TranslationKey = keyof typeof vi;

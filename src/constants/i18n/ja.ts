@@ -4289,6 +4289,18 @@ const ja: Catalogue = {
         "友だちと遊ぶ",
     "snowplow.coopHint":
         "1 部屋に最大 4 人。友だちにルームコードか QR コードを送ろう。",
+    "manifesto.kicker":
+        "Game9K の宣言",
+    "manifesto.verse":
+        "神が造ったすべての物を見られたところ、それは、はなはだ良かった。",
+    "manifesto.ref":
+        "創世記 1:31",
+    "manifesto.build":
+        "いま私たちは、ゲームの楽園をつくります。本当に良いものだけを届けます。",
+    "manifesto.tap":
+        "ワンタップで、すぐ遊べる。",
+    "manifesto.studio":
+        "スタジオの方へ：SDK を 1 行入れるだけで、スコア、自己ベスト、「友だちに挑戦」が使えます。",
 };
 
 export default ja;

@@ -4289,6 +4289,18 @@ const ko: Catalogue = {
         "친구와 함께 플레이",
     "snowplow.coopHint":
         "한 방에 최대 4명: 친구에게 방 코드나 QR 코드를 보내세요.",
+    "manifesto.kicker":
+        "Game9K 선언문",
+    "manifesto.verse":
+        "하나님이 지으신 그 모든 것을 보시니 보시기에 심히 좋았더라.",
+    "manifesto.ref":
+        "창세기 1:31",
+    "manifesto.build":
+        "이제 우리는 게임의 낙원을 짓습니다. 정말 좋은 것만 내놓습니다.",
+    "manifesto.tap":
+        "한 번 탭하면 바로 플레이.",
+    "manifesto.studio":
+        "스튜디오를 위해: SDK 한 줄이면 게임에 점수, 개인 기록, ‘친구에게 도전’이 생깁니다.",
 };
 
 export default ko;

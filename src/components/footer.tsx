@@ -1,5 +1,6 @@
 'use client'
 
+import { Manifesto } from "@/src/components/manifesto";
 import { useEffect, useState } from 'react';
 import Link from "next/link";
 import { IGDBIcon } from "@/src/components/svg/igdb";
@@ -12,7 +13,8 @@ import { useLanguage } from "@/src/context/languageContext";
  * 
  * @returns JSX element representing the complete footer
  */
-export const Footer = () => {
+/** `playing`: under a game the founders' line stays out, so a game page shows only the game. */
+export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
     const { t } = useLanguage();
     // Read from the clock rather than typed: a copyright line is the one place a
     // stale year is guaranteed to be noticed.
@@ -113,6 +115,7 @@ export const Footer = () => {
 
                 {/* Bottom section with copyright and attribution */}
                 <div className="pt-8 border-t border-border_detail">
+                    {playing ? null : <Manifesto variant="line" />}
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                         {/* Copyright notice */}
                         <div className="text-color_text_sec text-sm">

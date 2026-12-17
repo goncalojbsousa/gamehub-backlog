@@ -591,7 +591,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             </div>
 
             <div className="mt-16">
-                <Footer />
+                <Footer playing />
             </div>
 
             {/* Armed only by ?plan=…&stage=… from a Game Plan link (S6);
