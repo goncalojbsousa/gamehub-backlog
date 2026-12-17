@@ -3,7 +3,7 @@
  *
  * Phần lưới, năng lượng, nước kéo (pull move) và xoay được chuyển từ
  * Protein Origami, https://github.com/kraewon7422/protein-origami (commit main, 12/2026)
- * và đã được Game9K sửa lại (docs/nghiep-vu/28-game-gap-chuoi.md).
+ * và đã được Game9K sửa lại (docs/nghiep-vu/29-game-gap-chuoi.md).
  *
  * MIT License
  *
@@ -54,9 +54,9 @@
         { id: 's50', name: ['Chuẩn 50', 'Benchmark 50'], seq: 'HHPHPHPHPHHHHPHPPPHPPPHPPPPHPPPHPPPHPHHHHPHPHPHPHH', target: -21, bench: true },
     ];
 
-    /** Chuỗi dài bắt đầu thành hình rắn lượn thưa (hai hàng cách nhau một ô), năng lượng 0. */
+    /** Chuỗi trên 8 hạt bắt đầu thành hình rắn lượn thưa (hai hàng cách nhau một ô), năng lượng 0: gọn hơn, hạt to hơn trên điện thoại. */
     function startPos(n) {
-        var m = n <= 12 ? n : Math.max(8, Math.ceil(Math.sqrt(n * 3)));
+        var m = n <= 8 ? n : Math.max(6, Math.ceil(Math.sqrt(n * 3)));
         var out = [[0, 0]], x = 0, y = 0, dir = 1, run = 1;
         while (out.length < n) {
             if (run < m) { x += dir; run++; } else {

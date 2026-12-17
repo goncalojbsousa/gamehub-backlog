@@ -60,7 +60,10 @@
     var beads = [], glow = new Map(), pulses = [], hint = null, hintT = 0, winT = -1, expo = [];
     var cam = { x: 0, y: 0, s: 40, tx: 0, ty: 0, ts: 40 };
     var W = 0, H = 0, DPR = 1, ptr = null, press = null, drag = null, hover = -1, dispE = 0, shownE = 0;
-    var clock = 0, coachTimer = 0, cover = null, firstTouch = true;
+    var clock = 0, coachTimer = 0, cover = null, firstTouch = true, shock = -1, loaded = false;
+    /** Phóng to do người chơi chọn: zoom × cỡ vừa khung, px/py là độ lệch khung (đơn vị ô). */
+    var view = { zoom: 1, px: 0, py: 0 }, pointers = new Map(), pinch = null, pan = null;
+    var TOUCH = 44;   // vùng chạm tối thiểu của một hạt trên màn cảm ứng (px)
 
     // ─── Chữ ───────────────────────────────────────────────────────────────────
     $('tUndo').textContent = T('Hoàn tác', 'Undo');
@@ -72,6 +75,10 @@
     $('lvLead').textContent = T('Năm màn khởi động, rồi sáu chuỗi chuẩn mà giới khoa học dùng để thử thuật toán gấp. Mục tiêu là năng lượng tốt nhất từng tìm được.',
         'Five warm-ups, then six benchmark chains scientists use to test folding algorithms. The goal is the best energy ever found.');
     $('tip3d').textContent = T('Kéo để xoay · nếp gấp của bạn trong 3D', 'Drag to turn · your fold in 3D');
+    $('bZoom').textContent = T('🔍 Xem cả chuỗi', '🔍 Whole chain');
+    $('sideTitle').textContent = T('Tiến độ', 'Progress');
+    $('recLabel').textContent = T('Kỷ lục trên máy này', 'Best on this device');
+    $('sideNote').textContent = T('Mục tiêu của chuỗi chuẩn là năng lượng tốt nhất từng tìm được (Unger & Moult 1993).', 'A benchmark goal is the best energy ever found (Unger & Moult 1993).');
     document.querySelectorAll('[aria-label="Đóng"]').forEach(function (b) { b.setAttribute('aria-label', T('Đóng', 'Close')); });
     cv.setAttribute('aria-label', T('Bàn gấp chuỗi: kéo hoặc chạm một hạt', 'Folding board: drag or tap a bead'));
     var FACTS = [
@@ -99,9 +106,17 @@
         lv = LEVELS[level];
         seq = lv.seq; pos = F.startPos(seq.length); hist = []; moves = 0; won = false; winT = -1;
         hint = null; glow = new Map(); pulses = []; drag = null; press = null;
-        beads = pos.map(function (p, i) { return { x: p[0], y: p[1], vx: 0, vy: 0, s: 0, vs: 0, arc: null, born: i * 0.03 }; });
+        beads = pos.map(function (p, i) { return { x: p[0], y: p[1], vx: 0, vy: 0, s: 0, vs: 0, arc: null, born: 0.15 + i * 0.03 }; });
+        view = { zoom: 1, px: 0, py: 0 }; pinch = pan = null; shock = -1;
         sync(true);
         fit(true);
+        if (loaded) {   // chuyển màn: bàn trượt vào, tên màn bật lên
+            cv.classList.remove('enter'); void cv.offsetWidth; cv.classList.add('enter');
+            banner(T('Màn ', 'Level ') + (level + 1) + ' · ' + nameOf(lv), seq.length + T(' hạt · mục tiêu ', ' beads · goal ') + fmtE(lv.target), false);
+            FX.sound('tap');
+        }
+        loaded = true;
+        side();
         dispE = shownE = E; $('eVal').textContent = fmtE(E);
         $('lvNum').textContent = T('Màn ', 'Level ') + (level + 1) + '/' + LEVELS.length + (lv.bench && W >= 600 ? T(' · chuỗi chuẩn', ' · benchmark') : '');
         $('lvName').textContent = nameOf(lv);
@@ -153,7 +168,7 @@
             else FX.sound('drop');
         }
         if (playing) G9K.score(F.scoreOf(lv, E));
-        if (E < 0 && (best[lv.id] === undefined || E < best[lv.id])) { best[lv.id] = Math.max(E, lv.target); saveBest(); }
+        if (E < 0 && (best[lv.id] === undefined || E < best[lv.id])) { best[lv.id] = Math.max(E, lv.target); saveBest(); side(); }
         if (!silent && !won && E <= lv.target) win();
     }
     /** Toạ độ màn hình (trong trang) của cặp vừa tạo, để bung hạt đúng chỗ. */
@@ -186,13 +201,53 @@
         var score = F.scoreOf(lv, E);
         G9K.roundEnd(score);
         hud();
-        setTimeout(function () { showCover(reached, score); }, reached ? 1100 : 150);
+        setTimeout(function () { showCover(reached, score); }, reached ? 1600 : 150);
     }
     function win() {
-        won = true; winT = 0;
+        won = true; winT = 0; shock = 0; hint = null;
         FX.sound('win');
         FX.confetti();
+        banner(lv.bench ? T('Nếp tốt nhất từng tìm được!', 'Best fold ever found!') : T('Năng lượng tối ưu!', 'Optimal energy!'), fmtE(E), true);
+        // Mỗi cặp H–H bung hạt vàng, lần lượt.
+        var r = cv.getBoundingClientRect();
+        F.contacts(seq, pos).forEach(function (c, k) {
+            setTimeout(function () {
+                var a = toScreen(pos[c[0]][0], pos[c[0]][1]), b = toScreen(pos[c[1]][0], pos[c[1]][1]);
+                FX.burst(r.left + (a[0] + b[0]) / 2, r.top + (a[1] + b[1]) / 2, k % 2 ? '#ffd766' : '#ff9f43', 8);
+            }, 60 * k);
+        });
         finish(true);
+    }
+    function banner(big, small, gold) {
+        var el = $('banner');
+        el.querySelector('b').textContent = big;
+        el.querySelector('small').textContent = small;
+        el.classList.toggle('gold', !!gold);
+        el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    }
+
+    /** Cột bên (laptop): tiến độ, kỷ lục trên máy, danh sách màn với năng lượng tốt nhất đã biết. */
+    function side() {
+        var done = LEVELS.filter(solved).length, rec = 0;
+        LEVELS.forEach(function (l) { if (best[l.id] !== undefined) rec = Math.max(rec, F.scoreOf(l, best[l.id])); });
+        $('progBar').style.width = (100 * done / LEVELS.length) + '%';
+        $('progText').textContent = T('Đã xong ', 'Solved ') + done + '/' + LEVELS.length + T(' màn', ' levels');
+        $('recVal').textContent = num(rec);
+        var rows = $('rows'); rows.innerHTML = '';
+        LEVELS.forEach(function (l, k) {
+            var li = document.createElement('li'), b = document.createElement('button'), got = best[l.id];
+            b.type = 'button';
+            b.className = (k === level ? 'cur ' : '') + (solved(l) ? 'ok' : '');
+            b.innerHTML = '<span class="k"></span><span class="nm"><b></b><small></small></span><span class="e"><b></b><br><small></small></span>';
+            b.querySelector('.k').textContent = solved(l) ? '✓' : String(k + 1);
+            b.querySelector('.nm b').textContent = nameOf(l);
+            b.querySelector('.nm small').textContent = l.seq.length + T(' hạt', ' beads');
+            b.querySelector('.e b').textContent = got !== undefined ? fmtE(got) : '–';
+            b.querySelector('.e small').textContent = T('tốt nhất ', 'best ') + fmtE(l.target);
+            b.setAttribute('aria-label', nameOf(l) + ', ' + T('của bạn ', 'yours ') + (got !== undefined ? fmtE(got) : '–') + ', ' + T('tốt nhất đã biết ', 'best known ') + fmtE(l.target));
+            b.onclick = function () { if (!drag) loadLevel(k); };
+            li.appendChild(b); rows.appendChild(li);
+        });
     }
 
     function stars() {
@@ -299,41 +354,115 @@
     }
 
     // ─── Camera ────────────────────────────────────────────────────────────────
-    function fit(snap) {
-        var b = F.bounds(pos), narrow = W < 600, pad = narrow ? 14 : 30;
-        var s = Math.max(16, Math.min(narrow ? 64 : 84, (W - pad * 2) / (b[2] - b[0] + 2), (H - pad * 2) / (b[3] - b[1] + 2)));
-        cam.ts = s; cam.tx = (b[0] + b[2]) / 2; cam.ty = (b[1] + b[3]) / 2;
-        if (snap) { cam.x = cam.tx; cam.y = cam.ty; cam.s = cam.ts; }
+    /** Cỡ ô (px) để cả chuỗi vừa khung. */
+    function fitScale() {
+        var b = F.bounds(pos), narrow = W < 600, pad = narrow ? 6 : 30, m = narrow ? 0.7 : 2;
+        return Math.max(12, Math.min(narrow ? 64 : 84, (W - pad * 2) / (b[2] - b[0] + m), (H - pad * 2) / (b[3] - b[1] + m)));
     }
+    function maxZoom() { return Math.max(1, 90 / fitScale()); }
+    function fit(snap) {
+        var b = F.bounds(pos), fs = fitScale();
+        view.zoom = Math.max(1, Math.min(maxZoom(), view.zoom));
+        if (view.zoom <= 1.001) { view.zoom = 1; view.px = view.py = 0; view.touch = false; }
+        // Đã phóng to bằng cảm ứng: chuỗi duỗi rộng ra cũng không làm hạt nhỏ dưới vùng chạm 44 px.
+        else if (view.touch && !pinch) view.zoom = Math.max(view.zoom, Math.min(maxZoom(), TOUCH * 1.15 / fs));
+        var hx = (b[2] - b[0]) / 2 + 1, hy = (b[3] - b[1]) / 2 + 1;   // khung không trôi khỏi chuỗi
+        view.px = Math.max(-hx, Math.min(hx, view.px)); view.py = Math.max(-hy, Math.min(hy, view.py));
+        cam.ts = fs * view.zoom; cam.tx = (b[0] + b[2]) / 2 + view.px; cam.ty = (b[1] + b[3]) / 2 + view.py;
+        if (snap) { cam.x = cam.tx; cam.y = cam.ty; cam.s = cam.ts; }
+        $('bZoom').hidden = view.zoom <= 1.001;
+    }
+    /** Phóng tới z, giữ nguyên điểm thế giới đang nằm dưới (sx, sy). */
+    function zoomAt(z, sx, sy, snap) {
+        var b = F.bounds(pos), fs = fitScale(), w = [(sx - W / 2) / cam.ts + cam.tx, (sy - H / 2) / cam.ts + cam.ty];
+        view.zoom = Math.max(1, Math.min(maxZoom(), z));
+        var s = fs * view.zoom;
+        view.px = w[0] - (sx - W / 2) / s - (b[0] + b[2]) / 2;
+        view.py = w[1] - (sy - H / 2) / s - (b[1] + b[3]) / 2;
+        fit(snap);
+    }
+    /** Trên màn cảm ứng, hạt phải có vùng chạm ≥ 44 px trước khi chạm vào được. */
+    function tooSmall() { return cam.ts < TOUCH - 0.5; }
     function toScreen(x, y) { return [W / 2 + (x - cam.x) * cam.s, H / 2 + (y - cam.y) * cam.s]; }
     function toWorld(sx, sy) { return [(sx - W / 2) / cam.s + cam.x, (sy - H / 2) / cam.s + cam.y]; }
     function local(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     function pickBead(p) {
-        var w = toWorld(p.x, p.y), bi = -1, bd = cam.s < 30 ? 0.75 : 0.62;
+        var w = toWorld(p.x, p.y), bi = -1, bd = Math.max(0.62, 22 / cam.s);
         beads.forEach(function (b, i) { var d = Math.hypot(b.x - w[0], b.y - w[1]); if (d < bd) { bd = d; bi = i; } });
         return bi;
     }
 
     // ─── Nhập ──────────────────────────────────────────────────────────────────
+    function twoFingers() {
+        var p = Array.from(pointers.values());
+        return { d: Math.max(1, Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)), x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
+    }
     cv.addEventListener('pointerdown', function (e) {
         if (busy() || e.button === 1) return;
-        ptr = local(e);
-        var i = pickBead(ptr);
-        if (i < 0) return;
-        cv.setPointerCapture(e.pointerId);
-        press = { i: i, x: ptr.x, y: ptr.y, ccw: e.button === 2 || e.shiftKey, at: performance.now() };
+        var at = local(e);
+        pointers.set(e.pointerId, at);
+        try { cv.setPointerCapture(e.pointerId); } catch (err) { /* đã nhả */ }
+        if (pointers.size === 2) {        // chụm hai ngón: phóng to/thu nhỏ và kéo khung
+            drag = null; press = null; pan = null; cv.className = '';
+            var f = twoFingers();
+            pinch = { d: f.d, z: view.zoom, x: f.x, y: f.y, touch: e.pointerType !== 'mouse' };
+            return;
+        }
+        if (pointers.size > 2) return;
+        ptr = at;
+        if (e.pointerType !== 'mouse' && tooSmall()) {   // hạt quá nhỏ để chạm: phóng to vùng vừa chạm
+            view.touch = true;
+            zoomAt(TOUCH * 1.15 / fitScale(), at.x, at.y, false);
+            FX.sound('tap');
+            coach(T('Đã phóng to chỗ bạn chạm. Kéo nền để dời khung, chụm hai ngón hoặc bấm 🔍 để xem cả chuỗi.', 'Zoomed in where you tapped. Drag the background to move, pinch or tap 🔍 for the whole chain.'), 4500);
+            return;
+        }
+        var i = pickBead(at);
+        if (i < 0) { if (view.zoom > 1.001) pan = { x: at.x, y: at.y, px: view.px, py: view.py }; return; }
+        press = { i: i, x: at.x, y: at.y, ccw: e.button === 2 || e.shiftKey, at: performance.now() };
     });
     cv.addEventListener('pointermove', function (e) {
-        ptr = local(e);
-        if (press && !drag && Math.hypot(ptr.x - press.x, ptr.y - press.y) > 6) { drag = { i: press.i, moved: 0 }; cv.className = 'grabbing'; }
+        var at = local(e);
+        if (pointers.has(e.pointerId)) pointers.set(e.pointerId, at);
+        if (pinch && pointers.size === 2) {
+            var f = twoFingers();
+            zoomAt(pinch.z * f.d / pinch.d, pinch.x, pinch.y, true);   // phóng quanh điểm giữa lúc bắt đầu
+            view.px -= (f.x - pinch.x) / cam.ts; view.py -= (f.y - pinch.y) / cam.ts;
+            pinch.x = f.x; pinch.y = f.y; pinch.d = f.d; pinch.z = view.zoom;
+            fit(true);
+            return;
+        }
+        ptr = at;
+        if (pan) { view.px = pan.px - (at.x - pan.x) / cam.ts; view.py = pan.py - (at.y - pan.y) / cam.ts; fit(true); return; }
+        if (press && !drag && Math.hypot(at.x - press.x, at.y - press.y) > 6) { drag = { i: press.i, moved: 0 }; cv.className = 'grabbing'; }
         if (drag) stepDrag();
-        else hover = e.pointerType === 'mouse' ? pickBead(ptr) : -1;
+        else hover = e.pointerType === 'mouse' ? pickBead(at) : -1;
     });
     function endPress(e) {
+        pointers.delete(e.pointerId);
+        if (pinch) {
+            if (pointers.size < 2) {
+                var fs = fitScale(), t = pinch.touch;
+                pinch = null;
+                // Chụm xong mà hạt vẫn dưới vùng chạm: về toàn chuỗi hoặc lên đủ 44 px, tuỳ gần bên nào.
+                if (t && cam.ts < TOUCH && view.zoom > 1.001) { view.touch = true; view.zoom = cam.ts < (fs + TOUCH) / 2 ? 1 : TOUCH * 1.15 / fs; }
+                else if (t) view.touch = true;
+                fit(false);
+            }
+            return;
+        }
+        pan = null;
         if (drag) { drag = null; cv.className = ''; }
         else if (press && e.type === 'pointerup' && !busy()) doPivot(press.i, press.ccw || performance.now() - press.at > 450);
         press = null;
     }
+    cv.addEventListener('wheel', function (e) {
+        if (busy()) return;
+        e.preventDefault();
+        var at = local(e);
+        zoomAt(view.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), at.x, at.y, false);
+    }, { passive: false });
+    $('bZoom').onclick = function () { view = { zoom: 1, px: 0, py: 0 }; fit(false); FX.sound('tap'); };
     cv.addEventListener('pointerup', endPress);
     cv.addEventListener('pointercancel', endPress);
     cv.addEventListener('pointerleave', function () { if (!press) hover = -1; });
@@ -451,8 +580,17 @@
         var dt = Math.min(0.033, (now - last) / 1000);
         last = now; clock += dt;
         if (document.hidden) { requestAnimationFrame(frame); return; }
-        if (drag && ptr) stepDrag();
-        if (!drag) fit(false);
+        if (drag && ptr) {
+            if (view.zoom > 1.001) {   // kéo hạt sát mép khi đang phóng to: khung trôi theo
+                var edge = 48, sp = 7 * dt;
+                if (ptr.x < edge) view.px -= sp; else if (ptr.x > W - edge) view.px += sp;
+                if (ptr.y < edge) view.py -= sp; else if (ptr.y > H - edge) view.py += sp;
+                fit(false);
+            }
+            stepDrag();
+        }
+        if (!drag && !pinch && !pan) fit(false);
+        if (shock >= 0) { shock += dt; if (shock > 1.4) shock = -1; }
         var P = drag && ptr ? toWorld(ptr.x, ptr.y) : null;
         beads.forEach(function (b, i) {
             var tx = pos[i][0], ty = pos[i][1];
@@ -527,6 +665,17 @@
             ctx.lineWidth = 3;
             ctx.beginPath(); ctx.arc((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, S * (0.25 + 0.9 * ease(Math.min(1, u * 1.2))), 0, 7); ctx.stroke();
         });
+        // Mừng năng lượng tối ưu: hai vòng sáng lan từ tâm nếp gấp.
+        if (shock >= 0) {
+            var bb = F.bounds(pos), c0 = toScreen((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2), rr = Math.max(W, H) * 0.6;
+            [0, 0.25].forEach(function (d) {
+                var u = Math.max(0, Math.min(1, (shock - d) / 1.1));
+                if (u <= 0 || u >= 1) return;
+                ctx.strokeStyle = 'rgba(255,215,102,' + (0.7 * (1 - u)).toFixed(3) + ')';
+                ctx.lineWidth = 6 * (1 - u) + 1;
+                ctx.beginPath(); ctx.arc(c0[0], c0[1], rr * ease(u), 0, 7); ctx.stroke();
+            });
+        }
         // Gợi ý.
         if (hint) {
             var g0 = toScreen(hint.to[0], hint.to[1]), bp = pts[hint.i], pul = 0.5 + 0.5 * Math.sin(hintT * 5);
@@ -602,5 +751,5 @@
     requestAnimationFrame(frame);
     G9K.ready();
     /** Chỉ khi mở với ?test (Playwright): đọc trạng thái và đặt sẵn một nếp gấp. */
-    if (/[?&]test\b/.test(location.search)) window.GapChuoi = { get pos() { return pos; }, get E() { return E; }, get level() { return level; }, loadLevel: loadLevel, setFold: function (moves) { pushHist(); moved(); setPos(F.decode(moves), 'jump'); } };
+    if (/[?&]test\b/.test(location.search)) window.GapChuoi = { get pos() { return pos; }, get E() { return E; }, get level() { return level; }, get cell() { return cam.ts; }, get zoom() { return view.zoom; }, screenOf: function (i) { var r = cv.getBoundingClientRect(), q = toScreen(beads[i].x, beads[i].y); return [r.left + q[0], r.top + q[1]]; }, loadLevel: loadLevel, setFold: function (moves) { pushHist(); moved(); setPos(F.decode(moves), 'jump'); } };
 })();

@@ -1,4 +1,4 @@
-# 28. Gấp chuỗi: game gấp chuỗi 2D (mô hình HP)
+# 29. Gấp chuỗi: game gấp chuỗi 2D (mô hình HP)
 
 Lập ngày 17/12/2026. Nhánh `claude/folding-game`. Chủ dự án yêu cầu trực tiếp ngày 17/12/2026, theo Sứ mệnh mới ở `docs/quy-tac/01-san-pham.md` ("học bằng cách chơi game", hình mẫu Foldit).
 
@@ -38,6 +38,8 @@ Thao tác (cùng một kiểu cho chạm và chuột):
 
 - **Kéo** một hạt: hạt đi từng ô theo ngón tay, phần chuỗi còn lại tự đi theo bằng "nước kéo" (pull move, Lesh, Mitzenmacher & Whitesides 2003). Mọi nước kéo đều giữ chuỗi liền và không tự cắt.
 - **Chạm** một hạt: đoạn ngắn hơn của chuỗi xoay 90° quanh hạt đó. **Giữ lâu** (hoặc chuột phải, Shift) để xoay chiều ngược. Không đủ chỗ thì hạt rung và có tiếng báo.
+- **Vùng chạm ≥ 44 px trên màn cảm ứng.** Khi cả chuỗi vừa khung mà mỗi ô dưới 44 px (chuỗi 36–50 hạt trên điện thoại), lần chạm đầu **không đụng hạt** mà phóng to quanh chỗ chạm cho ô đạt khoảng 51 px; từ đó mới chạm/kéo hạt được. Khi đang phóng to: kéo nền để dời khung, kéo hạt sát mép thì khung tự trôi theo, chuỗi duỗi rộng ra cũng không làm ô nhỏ lại dưới 44 px. Chụm hai ngón để phóng/thu (thả ra mà ô còn dưới 44 px thì về cả chuỗi hoặc lên đủ 44 px, tuỳ gần bên nào); nút **🔍 Xem cả chuỗi** đưa về toàn cảnh. Trên máy tính cuộn chuột để phóng to.
+- Chuỗi trên 8 hạt bắt đầu thành hình rắn lượn thưa (năng lượng 0), nên 5 màn khởi động có ô từ 44 px trở lên mà không cần phóng to, kể cả trong khung game rộng khoảng 354 px của trang chơi trên điện thoại (48–64 px khi toàn màn hình 390×844).
 - **Hoàn tác**, **Làm lại** (duỗi chuỗi, hoàn tác được), **Gợi ý** (vòng xanh chỉ chỗ kéo tới để tạo thêm cặp), **3D**, **Xong** (nộp nếp gấp hiện tại). Phím: Z, R, H, L.
 
 Gợi ý trực quan (luật P7, P8: không quiz, không thẻ bài học lúc chơi; kiến thức đến từ cơ chế):
@@ -83,7 +85,7 @@ Năm màn khởi động có năng lượng tối ưu được **máy duyệt h�
 
 ## 5. Xem 3D
 
-Nút **3D** chỉ tải `public/g/vendor/three-r128.min.js` (đã có sẵn, MIT, 603 KB) khi bấm, rồi dựng nếp gấp hiện tại bằng quả cầu, ống nối và đường đứt cho các cặp H–H, tự xoay chậm, kéo để xoay. Máy không có WebGL thì ẩn nút. Tải đầu của game (trang, `shell.css`, `g9k.js`, `shell.js`, `fx.js`, hai tệp game) khoảng **70 KB**, dưới 1 MB rất xa (test kiểm < 120 KB).
+Nút **3D** chỉ tải `public/g/vendor/three-r128.min.js` (đã có sẵn, MIT, 603 KB) khi bấm, rồi dựng nếp gấp hiện tại bằng quả cầu, ống nối và đường đứt cho các cặp H–H, tự xoay chậm, kéo để xoay. Máy không có WebGL thì ẩn nút. Tải đầu của game (trang, `shell.css`, `g9k.js`, `shell.js`, `fx.js`, hai tệp game) khoảng **99 KB**, dưới 1 MB rất xa (test kiểm < 120 KB).
 
 ## 6. Khoa học thật và luật "Không nói quá"
 
@@ -101,22 +103,26 @@ Nút **3D** chỉ tải `public/g/vendor/three-r128.min.js` (đã có sẵn, MIT
 ## 8. Đăng ký và dữ liệu
 
 - `src/data/own-games.ts`: game, kỹ năng `LOGIC`, link khoa học; `src/components/play/play-extras.ts`: điều khiển chạm/chuột.
-- Migration `prisma/migrations/20270107090000_own_game_gap_chuoi/migration.sql`: một dòng `GameCuration` (SHELF, ALL, LOGIC, DESC, `hasResultSdk = true`, `ON CONFLICT DO NOTHING`). Test `tools/db-test/own_game_gap_chuoi.test.sql`. **Chưa áp lên Supabase**: phiên quản lý áp khi gộp.
+- Migration `prisma/migrations/20270107110000_own_game_gap_chuoi/migration.sql`: một dòng `GameCuration` (SHELF, ALL, LOGIC, DESC, `hasResultSdk = true`, `ON CONFLICT DO NOTHING`). Test `tools/db-test/own_game_gap_chuoi.test.sql`. **Chưa áp lên Supabase**: phiên quản lý áp khi gộp.
 - Test người chơi: `tests/player/gap-chuoi.test.ts`.
 
 ## 9. Cổng 2: giao diện, tự so với game top
 
 Ảnh chụp (deviceScaleFactor 2, tiếng Việt), thư mục `docs/nghiep-vu/anh/`:
 
-- 390×844: `28-gap-chuoi-390-man1.webp` (phút đầu), `-390-keo.webp` (sau một lần kéo bằng chạm thật), `-390-dang-gap.webp` (chuẩn 24 đang gấp, −7/−9), `-390-ket-qua.webp` (màn kết quả).
-- 1440×900: `28-gap-chuoi-1440-chuan36.webp` (mở màn), `-1440-thang.webp` (đạt −14), `-1440-3d.webp` (Xem 3D).
-- Trang chơi Game9K 1280: `28-gap-chuoi-trang-choi-1280.webp` (game trong khung, dòng link Foldit · Eterna · Phylo ở cột thông tin).
+- 390×844: `29-gap-chuoi-390-man1.webp` (phút đầu), `-390-keo.webp` (sau một lần kéo bằng chạm thật), `-390-dang-gap.webp` (chuẩn 24 đang gấp), `-390-phong-to.webp` (chuẩn 50 sau lần chạm đầu: ô 51 px, nút 🔍), `-390-chuyen-man.webp` (chuyển màn), `-390-mung.webp` (mừng năng lượng tối ưu), `-390-ket-qua.webp` (màn kết quả).
+- 1440×900: `29-gap-chuoi-1440-chuan36.webp` (mở màn, cột tiến độ), `-1440-cot-ben.webp` (sau khi xong chuẩn 20: ✓, kỷ lục 1.200), `-1440-3d.webp` (Xem 3D).
+- 900×620, cỡ khung game trên trang chơi ở laptop: `29-gap-chuoi-900-khung-game.webp` (cột bên vẫn hiện).
+- Trang chơi Game9K: `29-gap-chuoi-trang-choi-1280.webp` (khung game có cột tiến độ; dòng link Foldit · Eterna · Phylo ở cột thông tin) và `29-gap-chuoi-trang-choi-390.webp` (khung game rộng khoảng 356 px, ô màn 1 khoảng 44,7 px).
 
 So với các game giải đố top trên Poki/CrazyGames cùng kiểu "kéo trên lưới" (game nối điểm cùng màu, game gỡ dây rối):
 
 - **Ngang hoặc hơn:** một bảng màu riêng (nền biển xanh sẫm, cam, xanh ngọc, vàng), nhân vật hạt có cảm xúc đổi theo luật chơi (game cùng loại thường chỉ có chấm tròn phẳng), lò xo khi kéo, vòng lan, chữ bay, pháo giấy, hạt nảy theo chuỗi khi thắng, âm thanh có nút tắt và nhớ lựa chọn, vẽ theo `devicePixelRatio`. Phút đầu: bàn tay chỉ và một dòng chữ, hiểu trong 10 giây.
 - **Điện thoại 390×844:** bàn gấp chiếm phần lớn màn hình, 5 nút dưới cùng cao 56 px, chữ ≥ 14 px, không cuộn. **Laptop 1440×900:** bàn ở giữa, nút có chữ cạnh biểu tượng.
-- **Còn kém game top (chưa đạt hẳn cổng 2, ghi để làm tiếp):**
-  1. Chuỗi 48–50 hạt trên điện thoại: hạt chỉ khoảng 22–26 px, kéo đúng hạt cần tinh mắt; nên thêm phóng to bằng hai ngón.
-  2. Chưa có nhạc nền và hiệu ứng chuyển màn như game top; chỉ có tiếng động ngắn.
-  3. Ở 1440×900 hai bên bàn gấp còn trống; game top thường đặt bảng màn hoặc tiến độ ở cột bên.
+- **Lượt sửa thứ hai (17/12/2026, theo nhận xét của phiên quản lý), ba chỗ trước đây còn kém đã làm xong:**
+  1. Vùng chạm ≥ 44 px cho chuỗi dài trên điện thoại: tự phóng to chỗ chạm, chụm hai ngón, kéo khung, nút 🔍 (§2). Đã thử bằng sự kiện chạm thật (Playwright, CDP): chuẩn 50 lúc vừa khung có ô 29 px → sau lần chạm đầu 51 px, chuỗi không bị đổi; chạm lệch tâm 18 px vẫn trúng hạt; kéo hạt đầu chuỗi được; chuỗi duỗi rộng vẫn giữ 51 px; chụm hai ngón về toàn cảnh.
+  2. Chuyển màn: bàn gấp trượt vào và mờ dần hiện ra, hạt bật lên lần lượt, tên màn kèm số hạt và mục tiêu bật lên giữa bàn. Mừng năng lượng tối ưu: băng vàng "Năng lượng tối ưu!" / "Nếp tốt nhất từng tìm được!", hai vòng sáng lan từ tâm nếp gấp, hạt vàng bung ở từng cặp H–H lần lượt, sóng nảy chạy dọc chuỗi, pháo giấy, tiếng thắng; màn kết quả hiện sau 1,6 giây với sao bật lần lượt.
+  3. Từ 880 px trở lên (cả khung game ~900 px trên trang chơi lẫn 1440×900) có cột bên 280–320 px: thanh tiến độ "Đã xong x/11 màn", kỷ lục trên máy này, danh sách 11 màn với tên, số hạt, năng lượng của bạn (✓ khi xong) và năng lượng tốt nhất đã biết; bấm để chuyển màn. Điện thoại giữ một cột, danh sách màn mở bằng nút tên màn.
+- Nhạc nền: không thêm (không bắt buộc); tiếng động theo nút 🔊 sẵn có.
+- Chữ ≥ 14 px ở mọi chỗ, trừ chữ nút dưới cùng trên máy hẹp hơn 360 px (13 px).
+- Không nâng ngân sách tải nào; tải đầu của game khoảng 99 KB.

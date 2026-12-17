@@ -9,7 +9,7 @@ import type { PlayComboGame } from './playcombo';
  * from migrations 20261217090000_own_games, 20261224090000_own_game_snow_plow and
  * 20261226090000_own_games_batch2 (docs/nghiep-vu/21-game-tu-lam-dot-2.md).
  * 'g9k-dau-phao-tuyet' has its row in 20261231100000_own_game_snow_duel and
- * 'g9k-gap-chuoi' in 20270107090000_own_game_gap_chuoi (docs/nghiep-vu/28-game-gap-chuoi.md).
+ * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md).
  */
 export const ownGames: PlayComboGame[] = [
     {

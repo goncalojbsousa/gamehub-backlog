@@ -6,14 +6,14 @@ import { isOwnGame, OWN_GAME_SCIENCE_LINKS, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Gấp chuỗi: game gấp chuỗi 2D (mô hình HP). docs/nghiep-vu/28-game-gap-chuoi.md
+// Gấp chuỗi: game gấp chuỗi 2D (mô hình HP). docs/nghiep-vu/29-game-gap-chuoi.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-gap-chuoi';
 const PAGE = 'public/g/gap-chuoi.html';
 const CORE = 'public/g/gap-chuoi-core.js';
 const UI = 'public/g/gap-chuoi.js';
-const MIGRATION = 'prisma/migrations/20270107090000_own_game_gap_chuoi/migration.sql';
-const DOC = 'docs/nghiep-vu/28-game-gap-chuoi.md';
+const MIGRATION = 'prisma/migrations/20270107110000_own_game_gap_chuoi/migration.sql';
+const DOC = 'docs/nghiep-vu/29-game-gap-chuoi.md';
 
 type Pos = number[][];
 type Level = { id: string; seq: string; target: number; bench?: boolean };
@@ -182,6 +182,34 @@ test('real science is linked on the Game9K page, not inside the game, without ov
     assert.match(frame, /OWN_GAME_SCIENCE_LINKS\[game\.id\]/);
     assert.match(frame, /rel="noopener noreferrer nofollow"/);
     for (const f of [UI, PAGE]) assert.doesNotMatch(read(f), /góp sức cho (khoa học|nghiên cứu)|help(s)? real (science|research)/i, f);
+});
+
+test('gate 2: touch targets of 44 px, level transition, celebration, side column on laptops', () => {
+    const js = read(UI);
+    const page = read(PAGE);
+    // A tap on beads drawn under 44 px zooms that spot in first; pinch and the 🔍 button go back.
+    assert.match(js, /var TOUCH = 44;/);
+    assert.match(js, /e\.pointerType !== 'mouse' && tooSmall\(\)/);
+    assert.match(js, /view\.touch && !pinch\) view\.zoom = Math\.max\(view\.zoom, Math\.min\(maxZoom\(\), TOUCH \* 1\.15 \/ fs\)\)/);
+    assert.match(page, /id="bZoom"/);
+    // Level change: the board slides in and the level name pops up; the optimum gets its own banner.
+    assert.match(js, /cv\.classList\.add\('enter'\)/);
+    assert.match(page, /#board\.enter \{ animation: enter/);
+    assert.match(js, /banner\(lv\.bench \?/);
+    // 880 px and wider: progress, best on this device, every level with its best known energy.
+    assert.match(page, /<aside class="side" id="side"/);
+    assert.match(page, /@media \(min-width: 880px\) \{\n  \.side \{ display: flex;/);
+    assert.match(js, /T\('tốt nhất ', 'best '\) \+ fmtE\(l\.target\)/);
+    // Readable text: nothing under 14 px except the bar on phones narrower than 360 px.
+    const small = [...page.matchAll(/font-size: (\d+)px/g)].map((m) => Number(m[1])).filter((n) => n < 14);
+    assert.deepEqual(small, [13]);
+    // Warm-up chains get beads of 44 px or more with no zoom, even in the ~354 px frame of the play page on a phone.
+    assert.match(js, /pad = narrow \? 6 : 30, m = narrow \? 0\.7 : 2/);
+    for (const l of Fold.LEVELS.filter((x) => !x.bench)) {
+        const p = Fold.startPos(l.seq.length);
+        const w = Math.max(...p.map((q) => q[0])) - Math.min(...p.map((q) => q[0]));
+        assert.ok((354 - 12) / (w + 0.7) >= 44, l.id);
+    }
 });
 
 test('no gambling, chance rewards or crypto', () => {
