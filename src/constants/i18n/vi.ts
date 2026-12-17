@@ -3067,6 +3067,307 @@ const vi = {
         "Đóng",
     "planet.hint":
         "Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng to",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "Xưởng hành tinh",
+    "workshop.canvas":
+        "Hành tinh 3D của nhóm: chọn công cụ rồi chạm vào hành tinh",
+    "workshop.back":
+        "Về trang nhóm",
+    "workshop.signIn":
+        "Đăng nhập",
+    "workshop.err.signIn":
+        "Đăng nhập để vào xưởng hành tinh của nhóm.",
+    "workshop.err.notFound":
+        "Không tìm thấy hành tinh này, hoặc bạn chưa ở trong nhóm.",
+    "workshop.err.failed":
+        "Chưa tải được hành tinh. Thử lại sau nhé.",
+    "workshop.xp":
+        "{xp} XP nhóm",
+    "workshop.progress":
+        "Mở khoá toàn hành tinh: {done}/{total}",
+    "workshop.viewing":
+        "Bạn đang xem hành tinh của nhóm khác",
+    "workshop.saving":
+        "Đang lưu…",
+    "workshop.saved":
+        "Đã lưu cho cả nhóm",
+    "workshop.saveFailed":
+        "Chưa lưu được, sẽ thử lại",
+    "workshop.save":
+        "Lưu",
+    "workshop.locked":
+        "Đang khoá",
+    "workshop.open":
+        "Đã mở",
+    "workshop.needXp":
+        "cần {xp} XP nhóm",
+    "workshop.lockedTitle":
+        "{name} cần {xp} XP nhóm để mở",
+    "workshop.missing":
+        "Nhóm đang có {have} XP, còn thiếu {missing} XP.",
+    "workshop.howTo":
+        "Cả nhóm cùng chơi game để góp XP: mỗi bạn góp tối đa {cap} XP mỗi ngày, nên càng nhiều bạn chơi thì càng mở nhanh.",
+    "workshop.play":
+        "Chơi game ngay",
+    "workshop.groupPage":
+        "Mục tiêu tuần của nhóm",
+    "workshop.viewerHint":
+        "Chỉ thành viên nhóm mới thay đổi được hành tinh này. Bạn vẫn xoay và xem thoải mái.",
+    "workshop.full":
+        "Hành tinh đã có {max} thao tác, đầy rồi. Dùng công cụ Xoá để dọn bớt trước khi đặt thêm.",
+    "workshop.conflict":
+        "Một bạn trong nhóm vừa lưu hành tinh. Đang tải bản mới nhất…",
+    "workshop.slotsFull":
+        "Đã dùng hết 6 ô hành tinh vũ trụ.",
+    "workshop.flat":
+        "Máy này hiện ảnh HD của hành tinh để chạy nhẹ. Lộ trình mở khoá dưới đây áp dụng cho cả nhóm; mở hành tinh trên máy mạnh hơn để đặt đồ.",
+    "workshop.road":
+        "Lộ trình mở khoá chung cho mọi nhóm, từ dễ đến khó. XP nhóm chỉ tăng lên: mỗi bạn góp tối đa {cap} XP mỗi ngày khi chơi game.",
+    "workshop.tab.tools":
+        "Công cụ",
+    "workshop.tab.view":
+        "Góc nhìn",
+    "workshop.tab.themes":
+        "Chủ đề",
+    "workshop.tab.space":
+        "Vũ trụ",
+    "workshop.tab.world":
+        "Làng",
+    "workshop.tab.road":
+        "Mở khoá",
+    "workshop.tools.hint":
+        "Chọn một công cụ rồi chạm vào hành tinh để đặt.",
+    "workshop.tools.count":
+        "({n}/{max} thao tác)",
+    "workshop.group.nature":
+        "Thiên nhiên & sự sống",
+    "workshop.group.sculpt":
+        "Nặn & dọn đất",
+    "workshop.group.village":
+        "Làng & công trình",
+    "workshop.group.water":
+        "Nước & ven biển",
+    "workshop.group.weather":
+        "Thời tiết & bầu trời",
+    "workshop.tool.tree":
+        "Cây",
+    "workshop.tool.house":
+        "Nhà",
+    "workshop.tool.windmill":
+        "Cối xay gió",
+    "workshop.tool.lighthouse":
+        "Hải đăng",
+    "workshop.tool.mountain":
+        "Núi",
+    "workshop.tool.lake":
+        "Hồ",
+    "workshop.tool.flower":
+        "Hoa",
+    "workshop.tool.cloud":
+        "Mây mưa",
+    "workshop.tool.villager":
+        "Dân làng",
+    "workshop.tool.sheep":
+        "Cừu",
+    "workshop.tool.raise":
+        "Nâng đất",
+    "workshop.tool.lower":
+        "Hạ đất",
+    "workshop.tool.remove":
+        "Xoá",
+    "workshop.tool.sailboat":
+        "Thuyền buồm",
+    "workshop.tool.dock":
+        "Bến & cầu",
+    "workshop.tool.duck":
+        "Thiên nga & vịt",
+    "workshop.tool.campfire":
+        "Lửa trại",
+    "workshop.tool.balloon":
+        "Khinh khí cầu",
+    "workshop.tool.watchtower":
+        "Tháp canh",
+    "workshop.tool.beehive":
+        "Tổ ong",
+    "workshop.tool.lantern":
+        "Đường đèn lồng",
+    "workshop.tool.rainbow":
+        "Cầu vồng",
+    "workshop.tool.snowcloud":
+        "Mây tuyết",
+    "workshop.tool.shootingstar":
+        "Sao băng",
+    "workshop.menu.tools":
+        "Hộp công cụ",
+    "workshop.menu.views":
+        "Góc máy quay",
+    "workshop.menu.nav":
+        "Xoay & phóng to",
+    "workshop.menu.time":
+        "Giờ trong ngày",
+    "workshop.menu.rename":
+        "Đổi tên hành tinh",
+    "workshop.menu.themes":
+        "Bộ chủ đề thế giới",
+    "workshop.menu.coords":
+        "Hệ toạ độ X·Y·Z",
+    "workshop.view.orb":
+        "Quả cầu",
+    "workshop.view.surface":
+        "Mặt đất",
+    "workshop.view.orbit":
+        "Cận cảnh",
+    "workshop.view.village":
+        "Làng",
+    "workshop.time.auto":
+        "Tự chuyển",
+    "workshop.time.day":
+        "Ban ngày",
+    "workshop.time.twilight":
+        "Hoàng hôn",
+    "workshop.time.night":
+        "Ban đêm",
+    "workshop.action.grow":
+        "Phát triển làng",
+    "workshop.action.tour":
+        "Tham quan 30 giây",
+    "workshop.action.sample":
+        "Tạo nhanh 3 hành tinh mẫu",
+    "workshop.ring.auto":
+        "Vành theo chủ đề",
+    "workshop.ring.none":
+        "Không vành",
+    "workshop.ring.gold":
+        "Vành vàng",
+    "workshop.ring.ice":
+        "Vành băng",
+    "workshop.ring.saturn":
+        "Vành Sao Thổ",
+    "workshop.ring.zodiac":
+        "Vành 12 con giáp",
+    "workshop.slot":
+        "Ô {n}",
+    "workshop.soon.multiplayer":
+        "Xe ủi tuyết nhiều người (sắp có)",
+    "workshop.soon.note":
+        "Xe ủi tuyết nhiều người cần máy chủ riêng nên chưa mở, kể cả khi nhóm đủ XP. Trong lúc chờ, cả nhóm có thể chơi game “Xe ủi tuyết” một người.",
+    "workshop.cat.seasons":
+        "Bốn mùa",
+    "workshop.cat.elements":
+        "Ngũ hành",
+    "workshop.cat.zodiac":
+        "12 con giáp",
+    "workshop.cat.holidays":
+        "Lễ Tết",
+    "workshop.cat.planets":
+        "Hệ Mặt Trời",
+    "workshop.nav.spin":
+        "Xoay hành tinh",
+    "workshop.nav.orbit":
+        "Bay quanh",
+    "workshop.nav.autoRotate":
+        "Tự xoay 360°",
+    "workshop.nav.reset":
+        "Đặt lại góc nhìn",
+    "workshop.nav.zoomIn":
+        "Phóng to",
+    "workshop.nav.zoomOut":
+        "Thu nhỏ",
+    "workshop.nav.zoomReset":
+        "Thu phóng {pct}%, chạm để về 100%",
+    "workshop.nav.left":
+        "Xoay trái",
+    "workshop.nav.right":
+        "Xoay phải",
+    "workshop.nav.up":
+        "Nghiêng lên",
+    "workshop.nav.down":
+        "Nghiêng xuống",
+    "workshop.nav.rollLeft":
+        "Lăn trái",
+    "workshop.nav.rollRight":
+        "Lăn phải",
+    "workshop.nav.angles":
+        "Góc: ngang {yaw}°, dọc {pitch}°, lăn {roll}°",
+    "workshop.face.front":
+        "Trước",
+    "workshop.face.back":
+        "Sau",
+    "workshop.face.left":
+        "Trái",
+    "workshop.face.right":
+        "Phải",
+    "workshop.face.top":
+        "Bắc",
+    "workshop.face.bottom":
+        "Nam",
+    "workshop.space.axes":
+        "Lưới & trục X·Y·Z",
+    "workshop.space.frameAll":
+        "Xem toàn cảnh",
+    "workshop.space.slots":
+        "Ô hành tinh vũ trụ",
+    "workshop.space.free":
+        "Trống",
+    "workshop.space.create":
+        "Tạo hành tinh mới",
+    "workshop.space.name":
+        "Tên hành tinh",
+    "workshop.space.theme":
+        "Chủ đề",
+    "workshop.space.ring":
+        "Vành",
+    "workshop.space.axis":
+        "Toạ độ {axis}",
+    "workshop.space.radius":
+        "Bán kính",
+    "workshop.space.orbit":
+        "Quay quanh tâm (0, 0, 0)",
+    "workshop.space.reseed":
+        "Đổi địa hình (#{seed})",
+    "workshop.space.createAt":
+        "Tạo tại ({x}, {y}, {z})",
+    "workshop.space.place":
+        "Chạm lên lưới để đặt",
+    "workshop.space.placing":
+        "Đang chọn chỗ: {coord} — chạm lần nữa để tắt",
+    "workshop.space.list":
+        "Hành tinh của nhóm ({n}/{max})",
+    "workshop.space.home":
+        "Về hành tinh nhà (0, 0, 0)",
+    "workshop.space.edit":
+        "Sửa",
+    "workshop.space.done":
+        "Xong",
+    "workshop.space.remove":
+        "Xoá {name}",
+    "workshop.rename":
+        "Đổi tên: {name}",
+    "workshop.stats":
+        "Làng hôm nay",
+    "workshop.stat.population":
+        "Dân số",
+    "workshop.stat.happiness":
+        "Hạnh phúc",
+    "workshop.stat.day":
+        "Ngày",
+    "workshop.stat.houses":
+        "Nhà",
+    "workshop.stat.trees":
+        "Cây",
+    "workshop.stat.flowers":
+        "Hoa",
+    "workshop.stat.sheep":
+        "Cừu",
+    "workshop.stat.clouds":
+        "Mây",
+    "workshop.stat.boats":
+        "Thuyền & chim",
+    "workshop.more":
+        "Thêm",
+    "workshop.tourStop":
+        "Dừng tham quan ({s} giây)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Mỗi nhóm là một hành tinh trong vũ trụ 9K. Cùng chơi để hành tinh lớn lên.",
@@ -3978,6 +4279,30 @@ const vi = {
         "Báo cáo hành tinh",
     "group.workshop":
         "Xưởng hành tinh",
+    "event.xmas.featured":
+        "Game Noel nổi bật",
+    "snowplow.name":
+        "Xe ủi tuyết",
+    "snowplow.pitch":
+        "Lái xe ủi trên hành tinh tuyết 3D, dọn nhiều tuyết nhất trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi.",
+    "snowplow.tags":
+        "3D · 3 phút một lượt · 4 phi công",
+    "snowplow.playTogether":
+        "Chơi cùng bạn",
+    "snowplow.coopHint":
+        "Tối đa 4 người một phòng: gửi mã phòng hoặc mã QR cho bạn.",
+    "manifesto.kicker":
+        "Tuyên ngôn Game9K",
+    "manifesto.verse":
+        "Thiên Chúa thấy mọi sự Người đã làm ra quả là rất tốt đẹp.",
+    "manifesto.ref":
+        "St 1,31",
+    "manifesto.build":
+        "Giờ đây chúng tôi xây một thiên đường game. Chỉ đưa ra những gì thật tốt đẹp.",
+    "manifesto.tap":
+        "Một chạm là chơi.",
+    "manifesto.studio":
+        "Với studio: một dòng SDK là game có điểm, kỷ lục và Thách bạn.",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -3065,6 +3065,307 @@ const hi: Catalogue = {
         "बंद करें",
     "planet.hint":
         "घुमाने के लिए खींचें, ज़ूम के लिए पिंच या स्क्रॉल करें",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "ग्रह कार्यशाला",
+    "workshop.canvas":
+        "समूह का 3D ग्रह: औज़ार चुनें, फिर ग्रह पर टैप करें",
+    "workshop.back":
+        "समूह पर वापस",
+    "workshop.signIn":
+        "साइन इन करें",
+    "workshop.err.signIn":
+        "अपने समूह की ग्रह कार्यशाला खोलने के लिए साइन इन करें।",
+    "workshop.err.notFound":
+        "यह ग्रह नहीं मिला, या आप समूह में नहीं हैं।",
+    "workshop.err.failed":
+        "ग्रह लोड नहीं हुआ। बाद में फिर कोशिश करें।",
+    "workshop.xp":
+        "समूह {xp} XP",
+    "workshop.progress":
+        "पूरा ग्रह अनलॉक: {done}/{total}",
+    "workshop.viewing":
+        "आप दूसरे समूह का ग्रह देख रहे हैं",
+    "workshop.saving":
+        "सहेज रहे हैं…",
+    "workshop.saved":
+        "पूरे समूह के लिए सहेजा गया",
+    "workshop.saveFailed":
+        "अभी सहेजा नहीं गया, फिर कोशिश होगी",
+    "workshop.save":
+        "सहेजें",
+    "workshop.locked":
+        "लॉक है",
+    "workshop.open":
+        "खुला",
+    "workshop.needXp":
+        "समूह के {xp} XP चाहिए",
+    "workshop.lockedTitle":
+        "{name} समूह के {xp} XP पर खुलेगा",
+    "workshop.missing":
+        "समूह के पास {have} XP हैं, {missing} XP और चाहिए।",
+    "workshop.howTo":
+        "मिलकर गेम खेलें और XP जोड़ें: हर सदस्य रोज़ {cap} XP तक देता है, जितने ज़्यादा खेलेंगे उतना जल्दी खुलेगा।",
+    "workshop.play":
+        "अभी खेलें",
+    "workshop.groupPage":
+        "समूह का साप्ताहिक लक्ष्य",
+    "workshop.viewerHint":
+        "इस ग्रह को सिर्फ़ समूह के सदस्य बदल सकते हैं। आप घुमाकर देख सकते हैं।",
+    "workshop.full":
+        "ग्रह पर {max} बदलाव हो चुके, जगह भर गई। पहले हटाएँ से कुछ साफ़ करें।",
+    "workshop.conflict":
+        "समूह में किसी ने अभी ग्रह सहेजा। नया संस्करण लोड हो रहा है…",
+    "workshop.slotsFull":
+        "अंतरिक्ष ग्रह के सभी 6 स्थान भर गए।",
+    "workshop.flat":
+        "यह डिवाइस हल्का रहने के लिए ग्रह की HD तस्वीर दिखाता है। नीचे का अनलॉक रास्ता पूरे समूह का है; बनाने के लिए तेज़ डिवाइस पर खोलें।",
+    "workshop.road":
+        "हर समूह के लिए एक ही अनलॉक रास्ता, आसान से कठिन। समूह XP सिर्फ़ बढ़ता है: हर सदस्य खेलकर रोज़ {cap} XP तक जोड़ता है।",
+    "workshop.tab.tools":
+        "औज़ार",
+    "workshop.tab.view":
+        "दृश्य",
+    "workshop.tab.themes":
+        "थीम",
+    "workshop.tab.space":
+        "अंतरिक्ष",
+    "workshop.tab.world":
+        "गाँव",
+    "workshop.tab.road":
+        "अनलॉक",
+    "workshop.tools.hint":
+        "औज़ार चुनें, फिर रखने के लिए ग्रह पर टैप करें।",
+    "workshop.tools.count":
+        "({n}/{max} बदलाव)",
+    "workshop.group.nature":
+        "प्रकृति और जीवन",
+    "workshop.group.sculpt":
+        "आकार और सफ़ाई",
+    "workshop.group.village":
+        "गाँव और इमारतें",
+    "workshop.group.water":
+        "पानी और तट",
+    "workshop.group.weather":
+        "मौसम और आसमान",
+    "workshop.tool.tree":
+        "पेड़",
+    "workshop.tool.house":
+        "घर",
+    "workshop.tool.windmill":
+        "पवनचक्की",
+    "workshop.tool.lighthouse":
+        "प्रकाशस्तंभ",
+    "workshop.tool.mountain":
+        "पहाड़",
+    "workshop.tool.lake":
+        "झील",
+    "workshop.tool.flower":
+        "फूल",
+    "workshop.tool.cloud":
+        "बारिश का बादल",
+    "workshop.tool.villager":
+        "गाँववाले",
+    "workshop.tool.sheep":
+        "भेड़",
+    "workshop.tool.raise":
+        "ज़मीन उठाएँ",
+    "workshop.tool.lower":
+        "ज़मीन नीचे करें",
+    "workshop.tool.remove":
+        "हटाएँ",
+    "workshop.tool.sailboat":
+        "पाल नाव",
+    "workshop.tool.dock":
+        "घाट और पुल",
+    "workshop.tool.duck":
+        "हंस और बत्तख",
+    "workshop.tool.campfire":
+        "अलाव",
+    "workshop.tool.balloon":
+        "गर्म हवा का गुब्बारा",
+    "workshop.tool.watchtower":
+        "पहरेदारी मीनार",
+    "workshop.tool.beehive":
+        "मधुमक्खी का छत्ता",
+    "workshop.tool.lantern":
+        "लालटेन वाली राह",
+    "workshop.tool.rainbow":
+        "इंद्रधनुष",
+    "workshop.tool.snowcloud":
+        "बर्फ़ का बादल",
+    "workshop.tool.shootingstar":
+        "टूटता तारा",
+    "workshop.menu.tools":
+        "औज़ार पेटी",
+    "workshop.menu.views":
+        "कैमरा दृश्य",
+    "workshop.menu.nav":
+        "घुमाएँ और ज़ूम",
+    "workshop.menu.time":
+        "दिन का समय",
+    "workshop.menu.rename":
+        "ग्रह का नाम बदलें",
+    "workshop.menu.themes":
+        "दुनिया की थीम",
+    "workshop.menu.coords":
+        "X·Y·Z अंतरिक्ष",
+    "workshop.view.orb":
+        "गोला",
+    "workshop.view.surface":
+        "सतह",
+    "workshop.view.orbit":
+        "नज़दीक से",
+    "workshop.view.village":
+        "गाँव",
+    "workshop.time.auto":
+        "चक्र",
+    "workshop.time.day":
+        "दिन",
+    "workshop.time.twilight":
+        "गोधूलि",
+    "workshop.time.night":
+        "रात",
+    "workshop.action.grow":
+        "गाँव बढ़ाएँ",
+    "workshop.action.tour":
+        "30 सेकंड का दौरा",
+    "workshop.action.sample":
+        "3 नमूना ग्रह बनाएँ",
+    "workshop.ring.auto":
+        "थीम वाला छल्ला",
+    "workshop.ring.none":
+        "कोई छल्ला नहीं",
+    "workshop.ring.gold":
+        "सुनहरा छल्ला",
+    "workshop.ring.ice":
+        "बर्फ़ का छल्ला",
+    "workshop.ring.saturn":
+        "शनि का छल्ला",
+    "workshop.ring.zodiac":
+        "राशि छल्ला",
+    "workshop.slot":
+        "स्थान {n}",
+    "workshop.soon.multiplayer":
+        "मल्टीप्लेयर स्नो प्लो (जल्द)",
+    "workshop.soon.note":
+        "मल्टीप्लेयर स्नो प्लो के लिए अलग सर्वर चाहिए, इसलिए पर्याप्त XP होने पर भी अभी बंद है। तब तक एक-खिलाड़ी “स्नो प्लो” खेलें।",
+    "workshop.cat.seasons":
+        "ऋतुएँ",
+    "workshop.cat.elements":
+        "पंच तत्व",
+    "workshop.cat.zodiac":
+        "राशियाँ",
+    "workshop.cat.holidays":
+        "त्योहार",
+    "workshop.cat.planets":
+        "सौर मंडल",
+    "workshop.nav.spin":
+        "ग्रह घुमाएँ",
+    "workshop.nav.orbit":
+        "परिक्रमा कैमरा",
+    "workshop.nav.autoRotate":
+        "ऑटो घुमाव 360°",
+    "workshop.nav.reset":
+        "दृश्य रीसेट",
+    "workshop.nav.zoomIn":
+        "ज़ूम इन",
+    "workshop.nav.zoomOut":
+        "ज़ूम आउट",
+    "workshop.nav.zoomReset":
+        "ज़ूम {pct}%, 100% के लिए टैप करें",
+    "workshop.nav.left":
+        "बाएँ घुमाएँ",
+    "workshop.nav.right":
+        "दाएँ घुमाएँ",
+    "workshop.nav.up":
+        "ऊपर झुकाएँ",
+    "workshop.nav.down":
+        "नीचे झुकाएँ",
+    "workshop.nav.rollLeft":
+        "बाएँ लुढ़काएँ",
+    "workshop.nav.rollRight":
+        "दाएँ लुढ़काएँ",
+    "workshop.nav.angles":
+        "कोण: यॉ {yaw}°, पिच {pitch}°, रोल {roll}°",
+    "workshop.face.front":
+        "सामने",
+    "workshop.face.back":
+        "पीछे",
+    "workshop.face.left":
+        "बाएँ",
+    "workshop.face.right":
+        "दाएँ",
+    "workshop.face.top":
+        "उत्तर",
+    "workshop.face.bottom":
+        "दक्षिण",
+    "workshop.space.axes":
+        "X·Y·Z ग्रिड और अक्ष",
+    "workshop.space.frameAll":
+        "सब देखें",
+    "workshop.space.slots":
+        "अंतरिक्ष ग्रह स्थान",
+    "workshop.space.free":
+        "खाली",
+    "workshop.space.create":
+        "नया ग्रह",
+    "workshop.space.name":
+        "ग्रह का नाम",
+    "workshop.space.theme":
+        "थीम",
+    "workshop.space.ring":
+        "छल्ला",
+    "workshop.space.axis":
+        "{axis} निर्देशांक",
+    "workshop.space.radius":
+        "त्रिज्या",
+    "workshop.space.orbit":
+        "केंद्र (0, 0, 0) की परिक्रमा",
+    "workshop.space.reseed":
+        "नया भू-भाग (#{seed})",
+    "workshop.space.createAt":
+        "({x}, {y}, {z}) पर बनाएँ",
+    "workshop.space.place":
+        "रखने के लिए ग्रिड पर टैप करें",
+    "workshop.space.placing":
+        "{coord} पर रख रहे हैं — रोकने के लिए फिर टैप करें",
+    "workshop.space.list":
+        "समूह के ग्रह ({n}/{max})",
+    "workshop.space.home":
+        "घर लौटें (0, 0, 0)",
+    "workshop.space.edit":
+        "बदलें",
+    "workshop.space.done":
+        "हो गया",
+    "workshop.space.remove":
+        "{name} हटाएँ",
+    "workshop.rename":
+        "नाम बदलें: {name}",
+    "workshop.stats":
+        "आज का गाँव",
+    "workshop.stat.population":
+        "आबादी",
+    "workshop.stat.happiness":
+        "खुशी",
+    "workshop.stat.day":
+        "दिन",
+    "workshop.stat.houses":
+        "घर",
+    "workshop.stat.trees":
+        "पेड़",
+    "workshop.stat.flowers":
+        "फूल",
+    "workshop.stat.sheep":
+        "भेड़",
+    "workshop.stat.clouds":
+        "बादल",
+    "workshop.stat.boats":
+        "नाव और पक्षी",
+    "workshop.more":
+        "और",
+    "workshop.tourStop":
+        "दौरा रोकें ({s} से.)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "हर समूह 9K ब्रह्मांड का एक ग्रह है। साथ खेलें और ग्रह को बड़ा करें।",
@@ -3976,6 +4277,30 @@ const hi: Catalogue = {
         "ग्रह रिपोर्ट",
     "group.workshop":
         "ग्रह वर्कशॉप",
+    "event.xmas.featured":
+        "क्रिसमस का खास गेम",
+    "snowplow.name":
+        "स्नो प्लो",
+    "snowplow.pitch":
+        "3D बर्फ़ीले ग्रह पर स्नो प्लो चलाएँ, 3 मिनट में सबसे ज़्यादा बर्फ़ हटाएँ, बॉस पर बर्फ़ के गोले फेंकें और अपनी मशीन अपग्रेड करें।",
+    "snowplow.tags":
+        "3D · 3 मिनट का राउंड · 4 पायलट",
+    "snowplow.playTogether":
+        "दोस्तों के साथ खेलें",
+    "snowplow.coopHint":
+        "एक कमरे में अधिकतम 4 खिलाड़ी: दोस्तों को रूम कोड या QR कोड भेजें।",
+    "manifesto.kicker":
+        "Game9K का घोषणापत्र",
+    "manifesto.verse":
+        "तब परमेश्वर ने जो कुछ बनाया था, सब को देखा, तो क्या देखा, कि वह बहुत ही अच्छा है।",
+    "manifesto.ref":
+        "उत्पत्ति 1:31",
+    "manifesto.build":
+        "अब हम खेलों का एक स्वर्ग बना रहे हैं। हम केवल वही लाते हैं जो सचमुच अच्छा है।",
+    "manifesto.tap":
+        "एक टैप और खेलें।",
+    "manifesto.studio":
+        "स्टूडियो के लिए: SDK की एक लाइन से आपके गेम में स्कोर, निजी रिकॉर्ड और “दोस्त को चुनौती दें” आ जाते हैं।",
 };
 
 export default hi;

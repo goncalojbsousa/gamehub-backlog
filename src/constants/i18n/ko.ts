@@ -3065,6 +3065,307 @@ const ko: Catalogue = {
         "닫기",
     "planet.hint":
         "드래그해서 돌리고, 두 손가락이나 스크롤로 확대하세요",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "행성 공방",
+    "workshop.canvas":
+        "그룹의 3D 행성: 도구를 고른 뒤 행성을 누르세요",
+    "workshop.back":
+        "그룹으로 돌아가기",
+    "workshop.signIn":
+        "로그인",
+    "workshop.err.signIn":
+        "로그인하면 그룹의 행성 공방을 열 수 있어요.",
+    "workshop.err.notFound":
+        "이 행성을 찾을 수 없거나 그룹에 속해 있지 않아요.",
+    "workshop.err.failed":
+        "행성을 불러오지 못했어요. 나중에 다시 시도해 주세요.",
+    "workshop.xp":
+        "그룹 {xp} XP",
+    "workshop.progress":
+        "행성 잠금 해제: {done}/{total}",
+    "workshop.viewing":
+        "다른 그룹의 행성을 구경하는 중이에요",
+    "workshop.saving":
+        "저장 중…",
+    "workshop.saved":
+        "그룹 모두를 위해 저장했어요",
+    "workshop.saveFailed":
+        "아직 저장하지 못했어요. 다시 시도할게요",
+    "workshop.save":
+        "저장",
+    "workshop.locked":
+        "잠김",
+    "workshop.open":
+        "열림",
+    "workshop.needXp":
+        "그룹 {xp} XP 필요",
+    "workshop.lockedTitle":
+        "{name}은(는) 그룹 {xp} XP에 열려요",
+    "workshop.missing":
+        "그룹은 {have} XP가 있고 {missing} XP가 더 필요해요.",
+    "workshop.howTo":
+        "함께 게임해서 XP를 모아요: 한 명당 하루 최대 {cap} XP, 많이 할수록 빨리 열려요.",
+    "workshop.play":
+        "게임하러 가기",
+    "workshop.groupPage":
+        "그룹 주간 목표",
+    "workshop.viewerHint":
+        "이 행성은 그룹 멤버만 바꿀 수 있어요. 돌려 보며 구경은 자유예요.",
+    "workshop.full":
+        "행성에 {max}번의 변경이 있어 가득 찼어요. 지우기로 정리한 뒤 추가해요.",
+    "workshop.conflict":
+        "그룹의 누군가가 방금 저장했어요. 최신 버전을 불러오는 중…",
+    "workshop.slotsFull":
+        "우주 행성 자리 6개를 모두 썼어요.",
+    "workshop.flat":
+        "이 기기에서는 가볍게 HD 이미지를 보여 줘요. 아래 잠금 해제 길은 그룹 공통이에요. 꾸미려면 더 좋은 기기에서 열어 주세요.",
+    "workshop.road":
+        "모든 그룹이 같은 잠금 해제 길, 쉬운 것부터. 그룹 XP는 오르기만 해요: 한 명당 하루 최대 {cap} XP.",
+    "workshop.tab.tools":
+        "도구",
+    "workshop.tab.view":
+        "시점",
+    "workshop.tab.themes":
+        "테마",
+    "workshop.tab.space":
+        "우주",
+    "workshop.tab.world":
+        "마을",
+    "workshop.tab.road":
+        "잠금 해제",
+    "workshop.tools.hint":
+        "도구를 고르고 행성을 눌러 놓으세요.",
+    "workshop.tools.count":
+        "({n}/{max}번)",
+    "workshop.group.nature":
+        "자연과 생명",
+    "workshop.group.sculpt":
+        "지형 다듬기",
+    "workshop.group.village":
+        "마을과 명소",
+    "workshop.group.water":
+        "물과 해안",
+    "workshop.group.weather":
+        "날씨와 하늘",
+    "workshop.tool.tree":
+        "나무",
+    "workshop.tool.house":
+        "집",
+    "workshop.tool.windmill":
+        "풍차",
+    "workshop.tool.lighthouse":
+        "등대",
+    "workshop.tool.mountain":
+        "산",
+    "workshop.tool.lake":
+        "호수",
+    "workshop.tool.flower":
+        "꽃",
+    "workshop.tool.cloud":
+        "비구름",
+    "workshop.tool.villager":
+        "마을 사람",
+    "workshop.tool.sheep":
+        "양",
+    "workshop.tool.raise":
+        "땅 높이기",
+    "workshop.tool.lower":
+        "땅 낮추기",
+    "workshop.tool.remove":
+        "지우기",
+    "workshop.tool.sailboat":
+        "돛단배",
+    "workshop.tool.dock":
+        "부두와 다리",
+    "workshop.tool.duck":
+        "백조와 오리",
+    "workshop.tool.campfire":
+        "모닥불",
+    "workshop.tool.balloon":
+        "열기구",
+    "workshop.tool.watchtower":
+        "망루",
+    "workshop.tool.beehive":
+        "벌통",
+    "workshop.tool.lantern":
+        "등불 길",
+    "workshop.tool.rainbow":
+        "무지개",
+    "workshop.tool.snowcloud":
+        "눈구름",
+    "workshop.tool.shootingstar":
+        "별똥별",
+    "workshop.menu.tools":
+        "도구 상자",
+    "workshop.menu.views":
+        "카메라 시점",
+    "workshop.menu.nav":
+        "회전과 확대",
+    "workshop.menu.time":
+        "시간대",
+    "workshop.menu.rename":
+        "행성 이름 바꾸기",
+    "workshop.menu.themes":
+        "월드 테마",
+    "workshop.menu.coords":
+        "X·Y·Z 좌표 공간",
+    "workshop.view.orb":
+        "구슬",
+    "workshop.view.surface":
+        "지표면",
+    "workshop.view.orbit":
+        "가까이",
+    "workshop.view.village":
+        "마을",
+    "workshop.time.auto":
+        "자동",
+    "workshop.time.day":
+        "낮",
+    "workshop.time.twilight":
+        "해질녘",
+    "workshop.time.night":
+        "밤",
+    "workshop.action.grow":
+        "마을 키우기",
+    "workshop.action.tour":
+        "30초 둘러보기",
+    "workshop.action.sample":
+        "예시 행성 3개 만들기",
+    "workshop.ring.auto":
+        "테마 고리",
+    "workshop.ring.none":
+        "고리 없음",
+    "workshop.ring.gold":
+        "금빛 고리",
+    "workshop.ring.ice":
+        "얼음 고리",
+    "workshop.ring.saturn":
+        "토성 고리",
+    "workshop.ring.zodiac":
+        "12지 고리",
+    "workshop.slot":
+        "자리 {n}",
+    "workshop.soon.multiplayer":
+        "멀티플레이 제설차 (곧 공개)",
+    "workshop.soon.note":
+        "멀티플레이 제설차는 전용 서버가 필요해 XP가 충분해도 아직 닫혀 있어요. 그동안 1인용 “제설차” 게임을 즐겨 보세요.",
+    "workshop.cat.seasons":
+        "사계절",
+    "workshop.cat.elements":
+        "오행",
+    "workshop.cat.zodiac":
+        "12지",
+    "workshop.cat.holidays":
+        "명절",
+    "workshop.cat.planets":
+        "태양계",
+    "workshop.nav.spin":
+        "행성 돌리기",
+    "workshop.nav.orbit":
+        "궤도 카메라",
+    "workshop.nav.autoRotate":
+        "자동 회전 360°",
+    "workshop.nav.reset":
+        "시점 초기화",
+    "workshop.nav.zoomIn":
+        "확대",
+    "workshop.nav.zoomOut":
+        "축소",
+    "workshop.nav.zoomReset":
+        "확대 {pct}%, 누르면 100%",
+    "workshop.nav.left":
+        "왼쪽으로",
+    "workshop.nav.right":
+        "오른쪽으로",
+    "workshop.nav.up":
+        "위로 기울이기",
+    "workshop.nav.down":
+        "아래로 기울이기",
+    "workshop.nav.rollLeft":
+        "왼쪽으로 굴리기",
+    "workshop.nav.rollRight":
+        "오른쪽으로 굴리기",
+    "workshop.nav.angles":
+        "각도: 요 {yaw}°, 피치 {pitch}°, 롤 {roll}°",
+    "workshop.face.front":
+        "앞",
+    "workshop.face.back":
+        "뒤",
+    "workshop.face.left":
+        "왼쪽",
+    "workshop.face.right":
+        "오른쪽",
+    "workshop.face.top":
+        "북",
+    "workshop.face.bottom":
+        "남",
+    "workshop.space.axes":
+        "X·Y·Z 격자와 축",
+    "workshop.space.frameAll":
+        "전체 보기",
+    "workshop.space.slots":
+        "우주 행성 자리",
+    "workshop.space.free":
+        "비어 있음",
+    "workshop.space.create":
+        "새 행성",
+    "workshop.space.name":
+        "행성 이름",
+    "workshop.space.theme":
+        "테마",
+    "workshop.space.ring":
+        "고리",
+    "workshop.space.axis":
+        "{axis} 좌표",
+    "workshop.space.radius":
+        "반지름",
+    "workshop.space.orbit":
+        "중심 (0, 0, 0) 공전",
+    "workshop.space.reseed":
+        "지형 바꾸기 (#{seed})",
+    "workshop.space.createAt":
+        "({x}, {y}, {z})에 만들기",
+    "workshop.space.place":
+        "격자를 눌러 놓기",
+    "workshop.space.placing":
+        "{coord}에 놓는 중 — 다시 누르면 꺼져요",
+    "workshop.space.list":
+        "그룹의 행성 ({n}/{max})",
+    "workshop.space.home":
+        "집으로 (0, 0, 0)",
+    "workshop.space.edit":
+        "편집",
+    "workshop.space.done":
+        "완료",
+    "workshop.space.remove":
+        "{name} 삭제",
+    "workshop.rename":
+        "이름 바꾸기: {name}",
+    "workshop.stats":
+        "오늘의 마을",
+    "workshop.stat.population":
+        "인구",
+    "workshop.stat.happiness":
+        "행복",
+    "workshop.stat.day":
+        "날",
+    "workshop.stat.houses":
+        "집",
+    "workshop.stat.trees":
+        "나무",
+    "workshop.stat.flowers":
+        "꽃",
+    "workshop.stat.sheep":
+        "양",
+    "workshop.stat.clouds":
+        "구름",
+    "workshop.stat.boats":
+        "배와 새",
+    "workshop.more":
+        "더보기",
+    "workshop.tourStop":
+        "둘러보기 멈추기 ({s}초)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "각 그룹은 9K 우주의 행성이에요. 함께 플레이해서 행성을 키워요.",
@@ -3976,6 +4277,30 @@ const ko: Catalogue = {
         "행성 신고",
     "group.workshop":
         "행성 공방",
+    "event.xmas.featured":
+        "크리스마스 추천 게임",
+    "snowplow.name":
+        "제설차",
+    "snowplow.pitch":
+        "3D 눈 행성에서 제설차를 몰고 3분 동안 최대한 많은 눈을 치우세요. 보스에게 눈덩이를 던지고 제설차를 업그레이드하세요.",
+    "snowplow.tags":
+        "3D · 한 판 3분 · 조종사 4명",
+    "snowplow.playTogether":
+        "친구와 함께 플레이",
+    "snowplow.coopHint":
+        "한 방에 최대 4명: 친구에게 방 코드나 QR 코드를 보내세요.",
+    "manifesto.kicker":
+        "Game9K 선언문",
+    "manifesto.verse":
+        "하나님이 지으신 그 모든 것을 보시니 보시기에 심히 좋았더라.",
+    "manifesto.ref":
+        "창세기 1:31",
+    "manifesto.build":
+        "이제 우리는 게임의 낙원을 짓습니다. 정말 좋은 것만 내놓습니다.",
+    "manifesto.tap":
+        "한 번 탭하면 바로 플레이.",
+    "manifesto.studio":
+        "스튜디오를 위해: SDK 한 줄이면 게임에 점수, 개인 기록, ‘친구에게 도전’이 생깁니다.",
 };
 
 export default ko;

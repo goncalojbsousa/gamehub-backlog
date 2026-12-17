@@ -24,7 +24,8 @@ export function SeasonRail({ picks, initialDay }: { picks: Record<string, PlayCo
     const season = useSeason();
     const today = season.today ?? initialDay ?? null;
     const event = season.today ? season.event : today ? bannerEvent(today) : null;
-    const games = event ? picks[event.slug] : undefined;
+    // S11 · The headline game has the big tile of the first grid; the row shows the others.
+    const games = event ? picks[event.slug]?.filter((g) => g.id !== event.featured?.id) : undefined;
     if (!today || !event || !games?.length) return null;
     return <Rail key={event.slug} event={event} today={today} games={games} />;
 }

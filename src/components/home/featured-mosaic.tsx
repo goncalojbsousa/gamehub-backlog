@@ -18,10 +18,22 @@ import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/play
 import { playPath } from '@/src/data/own-games';
 import { isNewGame } from '@/src/lib/shelves/shared';
 import { useVerified, VerifiedMark } from './verified';
+import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
+import { SeasonFeatureTile } from '@/src/components/season/season-feature';
 
-export function FeaturedMosaic({ pick, games, today }: { pick: PlayComboGame; games: PlayComboGame[]; today: string }) {
+/** S11 · The season's headline game, which takes the big tile while its event is on. */
+export interface MosaicSeasonFeature {
+    event: SeasonalEvent;
+    feature: SeasonFeature;
+    title: string;
+}
+
+export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, season }: { pick: PlayComboGame; games: PlayComboGame[]; today: string; season?: MosaicSeasonFeature | null }) {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
+    // In season the headline game takes the big tile; today's pick leads the small ones, so nothing is lost and the grid keeps its size.
+    const pick = dailyPick;
+    const games = season ? [dailyPick, ...dailyGames].filter((g) => g.id !== season.feature.id).slice(0, dailyGames.length) : dailyGames;
     const verified = useVerified();
     const track = (gameSlug: string, position: number) =>
         void player?.record({ kind: 'track', name: 'shelf_click', props: { shelf: position === 0 ? 'billboard' : 'featured', gameSlug, position } });
@@ -33,37 +45,41 @@ export function FeaturedMosaic({ pick, games, today }: { pick: PlayComboGame; ga
             </h2>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
                 <li className="col-span-2 row-span-2">
-                    <Link
-                        href={playPath(pick.id)}
-                        onClick={() => track(pick.id, 0)}
-                        className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
-                    >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                            src={cardImageUrl(pick.image, 800)}
-                            alt=""
-                            width={800}
-                            height={500}
-                            fetchPriority="high"
-                            decoding="async"
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
-                        />
-                        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                        <VerifiedMark slug={pick.id} />
-                        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
-                            <span className="min-w-0">
-                                <span className="block text-xs font-semibold uppercase tracking-wide text-amber-200">{t('home.pick')}</span>
-                                <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{pick.title}</span>
-                                <span className="block text-sm text-zinc-300">{categoryLabel(pick.category, t)}</span>
+                    {season ? (
+                        <SeasonFeatureTile event={season.event} feature={season.feature} title={season.title} />
+                    ) : (
+                        <Link
+                            href={playPath(pick.id)}
+                            onClick={() => track(pick.id, 0)}
+                            className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                                src={cardImageUrl(pick.image, 800)}
+                                alt=""
+                                width={800}
+                                height={500}
+                                fetchPriority="high"
+                                decoding="async"
+                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+                            />
+                            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                            <VerifiedMark slug={pick.id} />
+                            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+                                <span className="min-w-0">
+                                    <span className="block text-xs font-semibold uppercase tracking-wide text-amber-200">{t('home.pick')}</span>
+                                    <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{pick.title}</span>
+                                    <span className="block text-sm text-zinc-300">{categoryLabel(pick.category, t)}</span>
+                                </span>
+                                <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-zinc-950 group-hover:bg-zinc-200 sm:px-5 sm:text-base">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                    {t('daily.play')}
+                                </span>
                             </span>
-                            <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-zinc-950 group-hover:bg-zinc-200 sm:px-5 sm:text-base">
-                                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
-                                    <path d="M8 5v14l11-7z" />
-                                </svg>
-                                {t('daily.play')}
-                            </span>
-                        </span>
-                    </Link>
+                        </Link>
+                    )}
                 </li>
                 {games.map((g, i) => (
                     // Phones and tablets show four tiles, wide screens six: each grid closes without a gap.

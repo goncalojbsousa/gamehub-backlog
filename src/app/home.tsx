@@ -17,6 +17,7 @@ import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
 import { GroupStripLoader } from "@/src/components/home/group-strip-loader";
+import { seasonFeature } from "@/src/lib/events/seasonal";
 
 interface HomePageProps {
   /**
@@ -57,6 +58,10 @@ interface HomePageProps {
  */
 export default function HomePage({ igdbShelves, shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [] }: HomePageProps) {
   const { t } = useLanguage();
+  // S11 · "Game Noel nổi bật": from the server's day, so the big tile is in the prebuilt HTML.
+  const season = seasonFeature(today);
+  const seasonGame = season ? seasonPicks[season.event.slug]?.find((g) => g.id === season.feature.id) : undefined;
+  const mosaicSeason = season && seasonGame ? { ...season, title: seasonGame.title } : null;
   const mainStyle = {
     backgroundImage: `
         linear-gradient(to bottom, var(--gradient-start), var(--background)),
@@ -100,7 +105,7 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
               screen is playable. The season is one festive row; its full
               showcase is on /events. */}
           <CategoryStrip categories={categories} />
-          {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} /> : null}
+          {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} season={mosaicSeason} /> : null}
           {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;
               loads after the page is up, below the first screen's games. */}
           <GroupStripLoader />

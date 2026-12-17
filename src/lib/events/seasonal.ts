@@ -36,6 +36,12 @@ export interface SeasonalEvent {
      * as the season row on the home page. Only selected games open on /play.
      */
     picks: readonly string[];
+    /**
+     * S11 · The season's headline game: a large tile on the home page, at the
+     * top of /events and on the event page, from the announcement to the last
+     * day. Its id is also first in `picks`.
+     */
+    featured?: SeasonFeature;
     emoji: string;
     /** Tailwind classes: page header background, header kicker and subtitle text. */
     theme: { header: string; kicker: string; subtitle: string };
@@ -49,6 +55,15 @@ export interface SeasonalEvent {
     meta: { title: string; description: string };
 }
 
+export interface SeasonFeature {
+    /** A game id from src/data/own-games.ts or the selection. */
+    id: string;
+    /** Wide covers on this site (16:9), small and large. */
+    cover: { small: string; large: string };
+    /** Whether the game has a "play with friends" room (`/play/<id>?room=new`). */
+    coop: boolean;
+}
+
 const POINTS = { pointsPerChallenge: 100, pointsPerRound: 10, roundPointsCap: 50 } as const;
 
 export const CHRISTMAS_2026: SeasonalEvent = {
@@ -60,7 +75,12 @@ export const CHRISTMAS_2026: SeasonalEvent = {
     ...POINTS,
     badge: 'christmas2026',
     season: 'christmas',
-    picks: ['jewel-christmas-mania', 'mr-santa-run-2', 'bff-christmas-cookie-challeng', 'block-ice-puzzle', 'ski-king-2022', 'hockey-hero', 'super-candy-jewels', 'cut-the-rope'],
+    picks: ['g9k-xe-ui-tuyet', 'jewel-christmas-mania', 'mr-santa-run-2', 'bff-christmas-cookie-challeng', 'block-ice-puzzle', 'ski-king-2022', 'hockey-hero', 'super-candy-jewels', 'cut-the-rope'],
+    featured: {
+        id: 'g9k-xe-ui-tuyet',
+        cover: { small: '/g/covers/snow-plow-wide-640.webp', large: '/g/covers/snow-plow-wide-1200.webp' },
+        coop: false,
+    },
     emoji: '🎄',
     theme: {
         header: 'bg-gradient-to-br from-emerald-800 via-emerald-900 to-red-900',
@@ -151,6 +171,12 @@ export function bannerVisible(today: string, event: SeasonalEvent): boolean {
 /** The event the home banner shows today, if any (windows do not overlap). */
 export function bannerEvent(today: string): SeasonalEvent | null {
     return SEASONAL_EVENTS.find((e) => bannerVisible(today, e)) ?? null;
+}
+
+/** The headline game the site shows today, with its event: only while that event's banner shows. */
+export function seasonFeature(today: string): { event: SeasonalEvent; feature: SeasonFeature } | null {
+    const event = bannerEvent(today);
+    return event?.featured ? { event, feature: event.featured } : null;
 }
 
 /** Days until the event starts (0 once it has started). */

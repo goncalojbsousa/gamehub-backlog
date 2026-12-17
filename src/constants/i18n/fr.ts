@@ -3065,6 +3065,307 @@ const fr: Catalogue = {
         "Fermer",
     "planet.hint":
         "Faites glisser pour tourner, pincez ou faites défiler pour zoomer",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "Atelier de la planète",
+    "workshop.canvas":
+        "Planète 3D du groupe : choisis un outil puis touche la planète",
+    "workshop.back":
+        "Retour au groupe",
+    "workshop.signIn":
+        "Se connecter",
+    "workshop.err.signIn":
+        "Connecte-toi pour ouvrir l'atelier de la planète de ton groupe.",
+    "workshop.err.notFound":
+        "Planète introuvable, ou tu n'es pas dans le groupe.",
+    "workshop.err.failed":
+        "La planète n'a pas pu se charger. Réessaie plus tard.",
+    "workshop.xp":
+        "{xp} XP de groupe",
+    "workshop.progress":
+        "Planète débloquée : {done}/{total}",
+    "workshop.viewing":
+        "Tu visites la planète d'un autre groupe",
+    "workshop.saving":
+        "Enregistrement…",
+    "workshop.saved":
+        "Enregistré pour tout le groupe",
+    "workshop.saveFailed":
+        "Pas encore enregistré, nouvel essai bientôt",
+    "workshop.save":
+        "Enregistrer",
+    "workshop.locked":
+        "Verrouillé",
+    "workshop.open":
+        "Ouvert",
+    "workshop.needXp":
+        "il faut {xp} XP de groupe",
+    "workshop.lockedTitle":
+        "{name} s'ouvre à {xp} XP de groupe",
+    "workshop.missing":
+        "Ton groupe a {have} XP, il manque {missing} XP.",
+    "workshop.howTo":
+        "Jouez ensemble pour ajouter de l'XP : chaque membre donne jusqu'à {cap} XP par jour, donc plus vous êtes nombreux, plus ça s'ouvre vite.",
+    "workshop.play":
+        "Jouer maintenant",
+    "workshop.groupPage":
+        "Objectif de la semaine",
+    "workshop.viewerHint":
+        "Seuls les membres peuvent modifier cette planète. Tu peux la tourner et regarder.",
+    "workshop.full":
+        "La planète compte {max} actions, elle est pleine. Utilise Retirer avant d'en ajouter.",
+    "workshop.conflict":
+        "Quelqu'un du groupe vient d'enregistrer. Chargement de la dernière version…",
+    "workshop.slotsFull":
+        "Les 6 emplacements de planètes sont pris.",
+    "workshop.flat":
+        "Cet appareil affiche l'image HD pour rester léger. Le chemin de déblocage est celui du groupe ; ouvre la planète sur un appareil plus puissant pour construire.",
+    "workshop.road":
+        "Le même chemin pour tous les groupes, du plus facile au plus dur. L'XP de groupe ne fait que monter : chacun ajoute jusqu'à {cap} XP par jour en jouant.",
+    "workshop.tab.tools":
+        "Outils",
+    "workshop.tab.view":
+        "Vue",
+    "workshop.tab.themes":
+        "Thèmes",
+    "workshop.tab.space":
+        "Espace",
+    "workshop.tab.world":
+        "Village",
+    "workshop.tab.road":
+        "Déblocages",
+    "workshop.tools.hint":
+        "Choisis un outil puis touche la planète pour poser.",
+    "workshop.tools.count":
+        "({n}/{max} actions)",
+    "workshop.group.nature":
+        "Nature et vie",
+    "workshop.group.sculpt":
+        "Modeler et dégager",
+    "workshop.group.village":
+        "Village et monuments",
+    "workshop.group.water":
+        "Eau et côte",
+    "workshop.group.weather":
+        "Météo et ciel",
+    "workshop.tool.tree":
+        "Arbres",
+    "workshop.tool.house":
+        "Maisons",
+    "workshop.tool.windmill":
+        "Moulins",
+    "workshop.tool.lighthouse":
+        "Phares",
+    "workshop.tool.mountain":
+        "Montagnes",
+    "workshop.tool.lake":
+        "Lacs",
+    "workshop.tool.flower":
+        "Fleurs",
+    "workshop.tool.cloud":
+        "Nuage de pluie",
+    "workshop.tool.villager":
+        "Villageois",
+    "workshop.tool.sheep":
+        "Moutons",
+    "workshop.tool.raise":
+        "Élever le sol",
+    "workshop.tool.lower":
+        "Abaisser le sol",
+    "workshop.tool.remove":
+        "Retirer",
+    "workshop.tool.sailboat":
+        "Voiliers",
+    "workshop.tool.dock":
+        "Quais et ponts",
+    "workshop.tool.duck":
+        "Cygnes et canards",
+    "workshop.tool.campfire":
+        "Feu de camp",
+    "workshop.tool.balloon":
+        "Montgolfière",
+    "workshop.tool.watchtower":
+        "Tour de guet",
+    "workshop.tool.beehive":
+        "Ruches",
+    "workshop.tool.lantern":
+        "Chemin de lanternes",
+    "workshop.tool.rainbow":
+        "Arc-en-ciel",
+    "workshop.tool.snowcloud":
+        "Nuage de neige",
+    "workshop.tool.shootingstar":
+        "Étoile filante",
+    "workshop.menu.tools":
+        "Boîte à outils",
+    "workshop.menu.views":
+        "Vues caméra",
+    "workshop.menu.nav":
+        "Tourner et zoomer",
+    "workshop.menu.time":
+        "Moment de la journée",
+    "workshop.menu.rename":
+        "Renommer la planète",
+    "workshop.menu.themes":
+        "Thèmes du monde",
+    "workshop.menu.coords":
+        "Espace X·Y·Z",
+    "workshop.view.orb":
+        "Globe",
+    "workshop.view.surface":
+        "Surface",
+    "workshop.view.orbit":
+        "Gros plan",
+    "workshop.view.village":
+        "Village",
+    "workshop.time.auto":
+        "Cycle",
+    "workshop.time.day":
+        "Jour",
+    "workshop.time.twilight":
+        "Crépuscule",
+    "workshop.time.night":
+        "Nuit",
+    "workshop.action.grow":
+        "Faire grandir le village",
+    "workshop.action.tour":
+        "Visite de 30 s",
+    "workshop.action.sample":
+        "Créer 3 planètes d'exemple",
+    "workshop.ring.auto":
+        "Anneau du thème",
+    "workshop.ring.none":
+        "Sans anneau",
+    "workshop.ring.gold":
+        "Anneau d'or",
+    "workshop.ring.ice":
+        "Anneau de glace",
+    "workshop.ring.saturn":
+        "Anneau de Saturne",
+    "workshop.ring.zodiac":
+        "Anneau du zodiaque",
+    "workshop.slot":
+        "Emplacement {n}",
+    "workshop.soon.multiplayer":
+        "Chasse-neige multijoueur (bientôt)",
+    "workshop.soon.note":
+        "Le chasse-neige multijoueur a besoin de son propre serveur : il reste fermé même avec assez d'XP. En attendant, jouez au « Chasse-neige » en solo.",
+    "workshop.cat.seasons":
+        "Saisons",
+    "workshop.cat.elements":
+        "Cinq éléments",
+    "workshop.cat.zodiac":
+        "Zodiaque",
+    "workshop.cat.holidays":
+        "Fêtes",
+    "workshop.cat.planets":
+        "Système solaire",
+    "workshop.nav.spin":
+        "Tourner la planète",
+    "workshop.nav.orbit":
+        "Orbiter",
+    "workshop.nav.autoRotate":
+        "Rotation auto 360°",
+    "workshop.nav.reset":
+        "Réinitialiser la vue",
+    "workshop.nav.zoomIn":
+        "Zoomer",
+    "workshop.nav.zoomOut":
+        "Dézoomer",
+    "workshop.nav.zoomReset":
+        "Zoom {pct} %, touche pour 100 %",
+    "workshop.nav.left":
+        "Tourner à gauche",
+    "workshop.nav.right":
+        "Tourner à droite",
+    "workshop.nav.up":
+        "Incliner vers le haut",
+    "workshop.nav.down":
+        "Incliner vers le bas",
+    "workshop.nav.rollLeft":
+        "Rouler à gauche",
+    "workshop.nav.rollRight":
+        "Rouler à droite",
+    "workshop.nav.angles":
+        "Angles : lacet {yaw}°, tangage {pitch}°, roulis {roll}°",
+    "workshop.face.front":
+        "Avant",
+    "workshop.face.back":
+        "Arrière",
+    "workshop.face.left":
+        "Gauche",
+    "workshop.face.right":
+        "Droite",
+    "workshop.face.top":
+        "Nord",
+    "workshop.face.bottom":
+        "Sud",
+    "workshop.space.axes":
+        "Grille et axes X·Y·Z",
+    "workshop.space.frameAll":
+        "Tout voir",
+    "workshop.space.slots":
+        "Emplacements de planètes",
+    "workshop.space.free":
+        "Libre",
+    "workshop.space.create":
+        "Nouvelle planète",
+    "workshop.space.name":
+        "Nom de la planète",
+    "workshop.space.theme":
+        "Thème",
+    "workshop.space.ring":
+        "Anneau",
+    "workshop.space.axis":
+        "Coordonnée {axis}",
+    "workshop.space.radius":
+        "Rayon",
+    "workshop.space.orbit":
+        "Orbiter autour du centre (0, 0, 0)",
+    "workshop.space.reseed":
+        "Nouveau relief (#{seed})",
+    "workshop.space.createAt":
+        "Créer en ({x}, {y}, {z})",
+    "workshop.space.place":
+        "Touche la grille pour poser",
+    "workshop.space.placing":
+        "Placement en {coord} — touche encore pour arrêter",
+    "workshop.space.list":
+        "Planètes du groupe ({n}/{max})",
+    "workshop.space.home":
+        "Retour à la maison (0, 0, 0)",
+    "workshop.space.edit":
+        "Modifier",
+    "workshop.space.done":
+        "Terminé",
+    "workshop.space.remove":
+        "Retirer {name}",
+    "workshop.rename":
+        "Renommer : {name}",
+    "workshop.stats":
+        "Le village aujourd'hui",
+    "workshop.stat.population":
+        "Population",
+    "workshop.stat.happiness":
+        "Bonheur",
+    "workshop.stat.day":
+        "Jour",
+    "workshop.stat.houses":
+        "Maisons",
+    "workshop.stat.trees":
+        "Arbres",
+    "workshop.stat.flowers":
+        "Fleurs",
+    "workshop.stat.sheep":
+        "Moutons",
+    "workshop.stat.clouds":
+        "Nuages",
+    "workshop.stat.boats":
+        "Bateaux et oiseaux",
+    "workshop.more":
+        "Plus",
+    "workshop.tourStop":
+        "Arrêter la visite ({s} s)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Chaque groupe est une planète de l'univers 9K. Jouez ensemble pour la faire grandir.",
@@ -3976,6 +4277,30 @@ const fr: Catalogue = {
         "Signalements de planètes",
     "group.workshop":
         "Atelier de la planète",
+    "event.xmas.featured":
+        "Jeu de Noël à la une",
+    "snowplow.name":
+        "Chasse-neige",
+    "snowplow.pitch":
+        "Pilote un chasse-neige sur une planète enneigée en 3D, dégage un maximum de neige en 3 minutes, bombarde le boss de boules de neige et améliore ta machine.",
+    "snowplow.tags":
+        "3D · manches de 3 minutes · 4 pilotes",
+    "snowplow.playTogether":
+        "Jouer entre amis",
+    "snowplow.coopHint":
+        "Jusqu'à 4 joueurs par salle : envoie à tes amis le code de la salle ou le QR code.",
+    "manifesto.kicker":
+        "Le manifeste de Game9K",
+    "manifesto.verse":
+        "Dieu vit tout ce qu'il avait fait et voici, cela était très bon.",
+    "manifesto.ref":
+        "Genèse 1,31",
+    "manifesto.build":
+        "Aujourd'hui, nous bâtissons un paradis du jeu. Nous ne proposons que ce qui est vraiment bon.",
+    "manifesto.tap":
+        "Une touche, et on joue.",
+    "manifesto.studio":
+        "Pour les studios : une ligne de SDK donne à votre jeu des scores, des records personnels et « Défier un ami ».",
 };
 
 export default fr;

@@ -3065,6 +3065,307 @@ const en: Catalogue = {
         "Close",
     "planet.hint":
         "Drag to turn, pinch or scroll to zoom",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "Planet workshop",
+    "workshop.canvas":
+        "The group's 3D planet: pick a tool, then tap the planet",
+    "workshop.back":
+        "Back to the group",
+    "workshop.signIn":
+        "Sign in",
+    "workshop.err.signIn":
+        "Sign in to open your group's planet workshop.",
+    "workshop.err.notFound":
+        "This planet was not found, or you are not in the group.",
+    "workshop.err.failed":
+        "The planet did not load. Please try again later.",
+    "workshop.xp":
+        "{xp} group XP",
+    "workshop.progress":
+        "Whole planet unlocked: {done}/{total}",
+    "workshop.viewing":
+        "You are visiting another group's planet",
+    "workshop.saving":
+        "Saving…",
+    "workshop.saved":
+        "Saved for the whole group",
+    "workshop.saveFailed":
+        "Not saved yet, will try again",
+    "workshop.save":
+        "Save",
+    "workshop.locked":
+        "Locked",
+    "workshop.open":
+        "Open",
+    "workshop.needXp":
+        "needs {xp} group XP",
+    "workshop.lockedTitle":
+        "{name} opens at {xp} group XP",
+    "workshop.missing":
+        "Your group has {have} XP and needs {missing} XP more.",
+    "workshop.howTo":
+        "Play games together to add XP: each member gives up to {cap} XP a day, so the more of you play, the faster it opens.",
+    "workshop.play":
+        "Play a game",
+    "workshop.groupPage":
+        "Group's weekly goal",
+    "workshop.viewerHint":
+        "Only group members can change this planet. You can still turn it and look around.",
+    "workshop.full":
+        "The planet holds {max} changes and is full. Use Remove to tidy up before adding more.",
+    "workshop.conflict":
+        "Someone in your group just saved the planet. Loading the latest version…",
+    "workshop.slotsFull":
+        "All 6 space-planet slots are used.",
+    "workshop.flat":
+        "This device shows the planet's HD picture to stay light. The unlock road below is the whole group's; open the planet on a stronger device to build.",
+    "workshop.road":
+        "The same unlock road for every group, easy first. Group XP only goes up: each member adds up to {cap} XP a day by playing.",
+    "workshop.tab.tools":
+        "Tools",
+    "workshop.tab.view":
+        "View",
+    "workshop.tab.themes":
+        "Themes",
+    "workshop.tab.space":
+        "Space",
+    "workshop.tab.world":
+        "Village",
+    "workshop.tab.road":
+        "Unlocks",
+    "workshop.tools.hint":
+        "Pick a tool, then tap the planet to place it.",
+    "workshop.tools.count":
+        "({n}/{max} changes)",
+    "workshop.group.nature":
+        "Nature & life",
+    "workshop.group.sculpt":
+        "Sculpt & clear",
+    "workshop.group.village":
+        "Village & landmarks",
+    "workshop.group.water":
+        "Water & coast",
+    "workshop.group.weather":
+        "Weather & sky",
+    "workshop.tool.tree":
+        "Trees",
+    "workshop.tool.house":
+        "Houses",
+    "workshop.tool.windmill":
+        "Windmills",
+    "workshop.tool.lighthouse":
+        "Lighthouses",
+    "workshop.tool.mountain":
+        "Mountains",
+    "workshop.tool.lake":
+        "Lakes",
+    "workshop.tool.flower":
+        "Flowers",
+    "workshop.tool.cloud":
+        "Rain cloud",
+    "workshop.tool.villager":
+        "Villagers",
+    "workshop.tool.sheep":
+        "Sheep",
+    "workshop.tool.raise":
+        "Raise land",
+    "workshop.tool.lower":
+        "Lower land",
+    "workshop.tool.remove":
+        "Remove",
+    "workshop.tool.sailboat":
+        "Sailboats",
+    "workshop.tool.dock":
+        "Docks & bridges",
+    "workshop.tool.duck":
+        "Swans & ducks",
+    "workshop.tool.campfire":
+        "Campfire",
+    "workshop.tool.balloon":
+        "Hot-air balloon",
+    "workshop.tool.watchtower":
+        "Watchtower",
+    "workshop.tool.beehive":
+        "Beehives",
+    "workshop.tool.lantern":
+        "Lantern road",
+    "workshop.tool.rainbow":
+        "Rainbow",
+    "workshop.tool.snowcloud":
+        "Snow cloud",
+    "workshop.tool.shootingstar":
+        "Shooting star",
+    "workshop.menu.tools":
+        "Toolbox",
+    "workshop.menu.views":
+        "Camera views",
+    "workshop.menu.nav":
+        "Turn & zoom",
+    "workshop.menu.time":
+        "Time of day",
+    "workshop.menu.rename":
+        "Rename the planet",
+    "workshop.menu.themes":
+        "World themes",
+    "workshop.menu.coords":
+        "X·Y·Z space",
+    "workshop.view.orb":
+        "Orb",
+    "workshop.view.surface":
+        "Surface",
+    "workshop.view.orbit":
+        "Close up",
+    "workshop.view.village":
+        "Village",
+    "workshop.time.auto":
+        "Cycle",
+    "workshop.time.day":
+        "Day",
+    "workshop.time.twilight":
+        "Twilight",
+    "workshop.time.night":
+        "Night",
+    "workshop.action.grow":
+        "Grow the village",
+    "workshop.action.tour":
+        "30-second tour",
+    "workshop.action.sample":
+        "Make 3 sample planets",
+    "workshop.ring.auto":
+        "Ring from theme",
+    "workshop.ring.none":
+        "No ring",
+    "workshop.ring.gold":
+        "Gold ring",
+    "workshop.ring.ice":
+        "Ice ring",
+    "workshop.ring.saturn":
+        "Saturn ring",
+    "workshop.ring.zodiac":
+        "Zodiac ring",
+    "workshop.slot":
+        "Slot {n}",
+    "workshop.soon.multiplayer":
+        "Multiplayer snow plow (coming soon)",
+    "workshop.soon.note":
+        "The multiplayer snow plow needs its own server, so it stays closed even with enough XP. Meanwhile your group can play the single-player “Snow Plow” game.",
+    "workshop.cat.seasons":
+        "Seasons",
+    "workshop.cat.elements":
+        "Five elements",
+    "workshop.cat.zodiac":
+        "Zodiac",
+    "workshop.cat.holidays":
+        "Holidays",
+    "workshop.cat.planets":
+        "Solar system",
+    "workshop.nav.spin":
+        "Spin planet",
+    "workshop.nav.orbit":
+        "Orbit camera",
+    "workshop.nav.autoRotate":
+        "Auto-rotate 360°",
+    "workshop.nav.reset":
+        "Reset view",
+    "workshop.nav.zoomIn":
+        "Zoom in",
+    "workshop.nav.zoomOut":
+        "Zoom out",
+    "workshop.nav.zoomReset":
+        "Zoom {pct}%, tap for 100%",
+    "workshop.nav.left":
+        "Turn left",
+    "workshop.nav.right":
+        "Turn right",
+    "workshop.nav.up":
+        "Tilt up",
+    "workshop.nav.down":
+        "Tilt down",
+    "workshop.nav.rollLeft":
+        "Roll left",
+    "workshop.nav.rollRight":
+        "Roll right",
+    "workshop.nav.angles":
+        "Angles: yaw {yaw}°, pitch {pitch}°, roll {roll}°",
+    "workshop.face.front":
+        "Front",
+    "workshop.face.back":
+        "Back",
+    "workshop.face.left":
+        "Left",
+    "workshop.face.right":
+        "Right",
+    "workshop.face.top":
+        "North",
+    "workshop.face.bottom":
+        "South",
+    "workshop.space.axes":
+        "X·Y·Z grid & axes",
+    "workshop.space.frameAll":
+        "See it all",
+    "workshop.space.slots":
+        "Space-planet slots",
+    "workshop.space.free":
+        "Free",
+    "workshop.space.create":
+        "New planet",
+    "workshop.space.name":
+        "Planet name",
+    "workshop.space.theme":
+        "Theme",
+    "workshop.space.ring":
+        "Ring",
+    "workshop.space.axis":
+        "{axis} coordinate",
+    "workshop.space.radius":
+        "Radius",
+    "workshop.space.orbit":
+        "Orbit the centre (0, 0, 0)",
+    "workshop.space.reseed":
+        "New terrain (#{seed})",
+    "workshop.space.createAt":
+        "Create at ({x}, {y}, {z})",
+    "workshop.space.place":
+        "Tap the grid to place",
+    "workshop.space.placing":
+        "Placing at {coord} — tap again to stop",
+    "workshop.space.list":
+        "Group's planets ({n}/{max})",
+    "workshop.space.home":
+        "Back home (0, 0, 0)",
+    "workshop.space.edit":
+        "Edit",
+    "workshop.space.done":
+        "Done",
+    "workshop.space.remove":
+        "Remove {name}",
+    "workshop.rename":
+        "Rename: {name}",
+    "workshop.stats":
+        "The village today",
+    "workshop.stat.population":
+        "Population",
+    "workshop.stat.happiness":
+        "Happiness",
+    "workshop.stat.day":
+        "Day",
+    "workshop.stat.houses":
+        "Houses",
+    "workshop.stat.trees":
+        "Trees",
+    "workshop.stat.flowers":
+        "Flowers",
+    "workshop.stat.sheep":
+        "Sheep",
+    "workshop.stat.clouds":
+        "Clouds",
+    "workshop.stat.boats":
+        "Boats & birds",
+    "workshop.more":
+        "More",
+    "workshop.tourStop":
+        "Stop the tour ({s} s)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Each group is a planet in the 9K universe. Play together to make it grow.",
@@ -3976,6 +4277,30 @@ const en: Catalogue = {
         "Planet reports",
     "group.workshop":
         "Planet workshop",
+    "event.xmas.featured":
+        "Featured Christmas game",
+    "snowplow.name":
+        "Snow Plow",
+    "snowplow.pitch":
+        "Drive a plow across a 3D snow planet, clear the most snow in 3 minutes, throw snowballs at the boss and upgrade your plow.",
+    "snowplow.tags":
+        "3D · 3-minute rounds · 4 pilots",
+    "snowplow.playTogether":
+        "Play with friends",
+    "snowplow.coopHint":
+        "Up to 4 players per room: send your friends the room code or QR code.",
+    "manifesto.kicker":
+        "The Game9K manifesto",
+    "manifesto.verse":
+        "God saw all that he had made, and it was very good.",
+    "manifesto.ref":
+        "Genesis 1:31",
+    "manifesto.build":
+        "Now we build a paradise of games. We bring only what is truly good.",
+    "manifesto.tap":
+        "One tap to play.",
+    "manifesto.studio":
+        "For studios: one line of SDK gives your game scores, personal bests and Challenge a friend.",
 };
 
 export default en;
