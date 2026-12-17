@@ -1,43 +1,68 @@
-# 23 · Hành trình Hệ Mặt Trời: mạch truyện cốt lõi của Game9K
+# 23 · Hành trình vũ trụ: mạch truyện cốt lõi của Game9K
 
-> Bản thiết kế, 17/12/2026. Chưa code. Chủ dự án đã chốt hướng và thứ tự chặng; các con số trong tài liệu là đề xuất, chờ duyệt.
+> Bản thiết kế v2, 17/12/2026, chờ chủ dự án duyệt. Chưa code.
 >
 > Tài liệu này **thay** mạch "Chíp tìm 9 mảnh ký ức" (tài liệu 10 mục 4, tài liệu 16 phần T1). Mục tiêu Tết của nhóm (tài liệu 16 phần T2) giữ nguyên.
 
-## 1. Một câu
+## 0. Kim chỉ nam: Game9K là cổng game
 
-**Mỗi nhóm bạn, mỗi gia đình là một con tàu. Cùng chơi game để góp XP, nhóm lần lượt khám phá 10 chặng của hệ Mặt Trời, bắt đầu từ chính Trái Đất. Ở mỗi chặng, nhóm mở khoá từng phần của thế giới 3D và tận mắt thấy nó vận hành: gió thổi mây, mây đổ mưa, mưa thành sông, sông nuôi rừng.**
+Mọi quyết định trong tài liệu này phải giúp **nhiều game thủ vào chơi nhất và hài lòng nhiều người nhất**. Hành trình là lý do để quay lại chơi, không phải thứ chắn đường vào game.
 
-Lời chủ dự án: các hành tinh không phải vật trang trí mà là nơi học, bằng hình 3D chứ không bằng sách vở. Câu chuyện của Chíp phải gắn với nội dung này, không mơ hồ.
+| Luật | Cụ thể |
+| --- | --- |
+| Game đi trước | Trang chủ vẫn là kệ game kiểu Poki/CrazyGames. Hành trình chỉ chiếm **một thẻ** trên trang chủ và có trang hành tinh riêng. Không bao giờ hiện khi đang chơi game. |
+| Ai cũng bắt đầu được | Chơi lượt đầu là có **tàu một người**, không cần tài khoản (dùng danh tính khách đã có). Vào nhóm bạn hay nhóm gia đình thì có thêm **tàu nhóm**. |
+| Trong sáng, có kiểm duyệt | Như Netflix: chỉ game đã tuyển chọn, không game bài, không cờ bạc, không máu me, không quay thưởng, không mua bằng tiền. |
+| Game theo mùa nổi bật | Mỗi chặng gắn với sự kiện theo mùa đã có (Tết, Trung Thu, Giáng Sinh) và một kệ game hợp chủ đề. |
+| Tặng một thế giới mở | Mỗi người, mỗi nhóm có hành tinh riêng để tự xây tự do (xưởng hành tinh, tài liệu 22). Hành trình thêm kiến thức, không lấy mất sự tự do đó. |
+| Câu chuyện mạch lạc | Một con đường, một người dẫn chuyện (Chíp), mỗi chặng có đầu có cuối. |
 
-### Tinh thần: "Một thế giới trong tim hay trong đầu"
+**Thước đo kim chỉ nam:** hành trình chỉ được giữ nếu số lượt chơi mỗi người và số người chơi quay lại **tăng**, và tỉ lệ bấm vào game trên trang chủ **không giảm** (mục 15).
 
-Chủ dự án chọn câu này (17/12/2026), thay cho mọi cách gọi kiểu "một thế giới trong lọ":
+## 1. Một câu và tinh thần
 
-- **Trong tim là chơi game.** Qua đôi mắt người chơi, game mở ra một vùng trời mới. Trí tưởng tượng cần chất xúc tác, và game cùng các hoạt động trong game là chất xúc tác đó: kích thích tưởng tượng và khám phá.
-- **Trong đầu là học.** Những gì nhìn thấy trong game gặp trí óc, và người chơi hiểu thêm về thế giới thật.
-- **Hai bên luôn song hành, bổ trợ cho nhau.** Con người không bỏ bên nào. Tưởng tượng kết hợp với trí óc tạo ra một con người có nhiều góc nhìn hơn.
+**Mỗi người chơi, mỗi nhóm bạn, mỗi gia đình là một con tàu. Chơi game để góp XP, tàu lần lượt khám phá vũ trụ, bắt đầu từ chính Trái Đất. Ở mỗi chặng, người chơi mở khoá từng phần của thế giới 3D và tận mắt thấy nó vận hành.**
 
-Trong sản phẩm:
+### "Một thế giới trong tim hay trong đầu"
 
-- Câu này đứng ở đầu trang hành tinh của nhóm và trên thẻ chia sẻ khi xong chặng.
-- Trong mỗi chặng, phần **tim** là chơi game cùng nhau để góp XP và mở khoá. Phần **đầu** là xem hiện tượng 3D chạy và nghe Chíp giải thích.
+Câu của chủ dự án, thay cho mọi cách gọi kiểu "một thế giới trong lọ".
 
-## 2. Luật cốt lõi
+- **Trong tim là chơi game.** Qua đôi mắt người chơi, game mở ra một vùng trời mới. Trí tưởng tượng cần chất xúc tác, và game là chất xúc tác đó.
+- **Trong đầu là học.** Những gì thấy trong game gặp trí óc, và người chơi hiểu thêm thế giới thật.
+- **Hai bên luôn song hành.** Tưởng tượng kết hợp với trí óc tạo ra một con người có nhiều góc nhìn hơn.
 
-1. **Một con đường cho mọi nhóm, không ngẫu nhiên, không rẽ nhánh:**
-   Trái Đất → Mặt Trăng → Sao Hỏa → Sao Kim → Sao Thủy → Sao Mộc → Sao Thổ → Sao Thiên Vương → Sao Hải Vương → Mặt Trời.
-2. **Vì sao cố định (lời chủ dự án):** nhóm nào cũng đi qua cùng các chặng, nên các nhóm so sánh được với nhau và khoe được: "nhóm mình đã khám phá xong Mặt Trăng", trong khi nhóm đi nhanh đã xong Sao Thiên Vương.
-3. **Mỗi chặng có kết đóng, cả hành trình có kết mở.** Xong chặng: nhóm có con dấu, đoạn phim bay 3D và thẻ chia sẻ. Chíp bắt được tín hiệu của chặng sau. Xong Mặt Trời: mở "Ngân Hà" ở mùa sau.
-4. **Không may rủi, không mua bằng tiền.** Mở bằng XP của nhóm theo luật đã có: mỗi bạn tối đa 60 XP/ngày (tài liệu 14). Thứ đã mở và chặng đã xong không bao giờ bị khoá lại.
-5. **Học bằng hình, không bằng chữ.** Không câu đố, không thẻ khoa học, không sổ tay, không có gì chen vào lúc đang chơi game (quyết định 16/12 vẫn giữ). Học diễn ra trên trang hành tinh của nhóm.
-6. **Gọi đúng tên khoa học:** dùng chữ "chặng", không gọi Mặt Trăng và Mặt Trời là "hành tinh". Mặt Trăng là vệ tinh, Mặt Trời là ngôi sao.
+Câu này đứng đầu trang hành tinh và trên thẻ chia sẻ khi xong chặng. Trong mỗi chặng, phần "tim" là chơi game để góp XP, phần "đầu" là xem hiện tượng 3D chạy cùng Chíp.
 
-## 3. Mục tiêu XP của mỗi chặng
+## 2. Hệ Mặt Trời có bao nhiêu hành tinh
 
-Mục tiêu tính theo **XP mỗi thành viên**, nhân với số thành viên của nhóm (tính tối thiểu 2, tối đa 6). Nhờ vậy "xong Mặt Trăng" có nghĩa là mỗi người góp công như nhau, dù nhóm 2 hay 6 người, và các nhóm so sánh được với nhau một cách công bằng.
+**8 hành tinh**, theo định nghĩa của Hiệp hội Thiên văn Quốc tế (IAU) năm 2006: Sao Thủy, Sao Kim, Trái Đất, Sao Hỏa, Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương ([NASA](https://science.nasa.gov/solar-system/planets/)).
 
-| Chặng | XP/người | Chơi đều mỗi ngày (60 XP) | Chơi vừa (20 XP/ngày) |
+- Diêm Vương Tinh (Pluto) từ năm 2006 là **hành tinh lùn**. IAU công nhận 5 hành tinh lùn: Ceres, Pluto, Haumea, Makemake, Eris.
+- Hành trình mùa 1 có **10 chặng = 8 hành tinh + Mặt Trăng (vệ tinh) + Mặt Trời (ngôi sao)**. Trong sản phẩm gọi là "chặng", không gọi Mặt Trăng và Mặt Trời là hành tinh.
+- **Phần chuyển mùa:** sau Mặt Trời, tàu bay ra rìa hệ Mặt Trời qua Vành đai Kuiper và Diêm Vương Tinh để sang mùa 2. Ở đó người chơi học vì sao Pluto không còn là hành tinh.
+
+## 3. Các mùa: hệ Mặt Trời rồi tới thiên hà lớn hơn
+
+| Mùa | Phạm vi | Ví dụ điểm đến | Hiểu ra |
+| --- | --- | --- | --- |
+| **1 · Hệ Mặt Trời** (2027) | 10 chặng (mục 5) | Trái Đất → … → Mặt Trời | Vì sao Trái Đất sống được |
+| 2 · Dải Ngân Hà | Các ngôi sao quanh ta | Alpha Centauri (hệ sao gần nhất, khoảng 4,4 năm ánh sáng), Sirius (sao sáng nhất bầu trời đêm), Tinh vân Orion (nơi sao ra đời), lỗ đen Sagittarius A* ở tâm Ngân Hà | Mặt Trời chỉ là một trong hàng trăm tỉ ngôi sao |
+| 3 · Nhóm Thiên hà Địa phương | Thiên hà hàng xóm | Đám mây Magellan, thiên hà Andromeda (khoảng 2,5 triệu năm ánh sáng, sẽ gặp Ngân Hà sau vài tỉ năm) | Ngân Hà cũng chỉ là một thiên hà |
+| 4 · Vũ trụ lớn | Siêu đám thiên hà | Siêu đám Laniakea, ánh sáng cổ nhất của vũ trụ | Vũ trụ lớn và cũ đến mức nào |
+
+Mỗi mùa kéo dài khoảng một năm. Mỗi chặng có kết đóng, mỗi mùa có kết đóng, còn cả vũ trụ thì luôn mở cho mùa sau.
+
+## 4. Luật cốt lõi
+
+1. **Một con đường cho mọi người, không ngẫu nhiên, không rẽ nhánh.** Nhờ vậy các nhóm so sánh được và khoe được: "nhóm mình đã xong Mặt Trăng", trong khi nhóm nhanh đã xong Sao Thiên Vương.
+2. **Mục tiêu tính theo XP mỗi người.** Tàu nhóm: XP/người × số thành viên (tính tối thiểu 2, tối đa 6). Tàu một người: XP/người × 1. "Xong Mặt Trăng" có nghĩa mỗi người góp công như nhau, dù đi một mình hay đi nhóm.
+3. **XP lấy từ chơi game, theo luật đã có:** mỗi người tối đa 60 XP/ngày. XP của một lượt chơi góp vào cả tàu một người lẫn các tàu nhóm của người đó.
+4. **Không may rủi, không mua bằng tiền.** Thứ đã mở và chặng đã xong không bao giờ bị khoá lại.
+5. **Học bằng hình, không bằng chữ.** Không câu đố, không thẻ khoa học, không sổ tay, không có gì chen vào lúc chơi game.
+
+## 5. Mục tiêu XP của mỗi chặng
+
+| Chặng | XP/người | Chơi đều (60 XP/ngày) | Chơi vừa (20 XP/ngày) |
 | --- | --- | --- | --- |
 | 1 Trái Đất | 1.500 | 25 ngày | khoảng 2,5 tháng |
 | 2 Mặt Trăng | 600 | 10 ngày | 1 tháng |
@@ -49,109 +74,156 @@ Mục tiêu tính theo **XP mỗi thành viên**, nhân với số thành viên 
 | 8 Sao Thiên Vương | 1.200 | 20 ngày | 2 tháng |
 | 9 Sao Hải Vương | 1.200 | 20 ngày | 2 tháng |
 | 10 Mặt Trời | 1.500 | 25 ngày | 2,5 tháng |
-| **Cả hành trình** | **12.200** | **khoảng 7 tháng** | **khoảng 1,7 năm** |
+| **Mùa 1** | **12.200** | **khoảng 7 tháng** | **khoảng 1,7 năm** |
 
-- XP góp vào chặng đang đi. Thành viên vào hay rời nhóm thì mục tiêu của **chặng đang đi** tính lại; các chặng đã xong vẫn giữ nguyên.
-- Hiện có 2 nhóm, nhiều nhất 89 XP (17/12/2026), nên chuyển bảng mở khoá xưởng hành tinh sang luật mới không làm khoá lại thứ gì của ai.
+Hiện có 2 nhóm, nhiều nhất 89 XP (17/12/2026), nên đổi bảng mở khoá bây giờ không làm khoá lại thứ gì của ai.
 
-## 4. Nội dung từng chặng
+## 6. Ba lăng kính học: vật lý, địa lý, hoá học
 
-Mỗi chặng có 3–5 **hệ thống**, mỗi hệ thống 2–4 **hiện tượng**. Mở một hiện tượng: thấy nó chuyển động trong 3D, kèm một câu ngắn của Chíp. Mở đủ một hệ thống: các phần chạy cùng nhau (khoảnh khắc "à, ra là vậy").
+Mỗi chặng dạy qua ba lăng kính, luôn bằng hình 3D chuyển động và một câu ngắn của Chíp.
 
-Mọi con số dưới đây phải được chuyên gia kiểm theo trang chính thức trước khi đăng ([NASA Science, Hệ Mặt Trời](https://science.nasa.gov/solar-system/)).
+| Lăng kính | Trên Trái Đất | Ở các chặng sau |
+| --- | --- | --- |
+| **Vật lý** | Nắng làm nóng đất và biển không đều nên sinh ra gió; nước bốc hơi rồi thành mưa; trục nghiêng sinh ra mùa | Trọng lực trên Mặt Trăng chỉ khoảng 1/6; gió trên Sao Hải Vương mạnh nhất hệ Mặt Trời; ánh sáng Mặt Trời đi khoảng 8 phút mới tới Trái Đất |
+| **Địa lý** | Quả địa cầu: 7 châu lục, 5 đại dương, các đới khí hậu, núi và sông lớn. Việt Nam trên quả địa cầu với **gió mùa Đông Bắc** (mùa đông) và **gió mùa Tây Nam** (mùa hè) | Núi Olympus Mons trên Sao Hỏa, hẻm núi, hố va chạm; so với núi và sông trên Trái Đất |
+| **Hoá học** | Nước có ba thể (rắn, lỏng, hơi); không khí gồm khoảng 78% nitơ và 21% ôxy; cây lấy CO₂ và nhả ôxy | Sao Hỏa đỏ vì gỉ sắt (ôxit sắt); Sao Kim nóng vì khí quyển gần như toàn CO₂; mưa metan trên Titan; Sao Thiên Vương xanh vì metan; Mặt Trời biến hydro thành heli để toả sáng |
 
-### Chặng 1 · Trái Đất (nhà của nhóm)
+### Góc nhìn văn hoá (tách khỏi khoa học)
 
-Dùng lại xưởng hành tinh đã có (tài liệu 22), xếp lại 24 công cụ vào 5 hệ thống:
+Có thể có một lớp "góc nhìn văn hoá", luôn ghi rõ là văn hoá, không phải khoa học:
+
+- tên các hành tinh theo Ngũ Hành (Kim, Mộc, Thủy, Hỏa, Thổ tinh);
+- chú Cuội, chị Hằng và Tết Trung Thu ở chặng Mặt Trăng;
+- tên thần thoại Hy Lạp, La Mã của các hành tinh;
+- cách các dân tộc xem sao để đi biển và làm mùa.
+
+Theo quyết định 16/12/2026, Game9K giữ trung lập: kể nhiều nền văn hoá ngang nhau, **không giảng giáo lý hay triết lý của một tôn giáo nào**. Cộng đồng nào muốn sống theo văn hoá riêng thì tự xây hành tinh của mình (người chơi tự tạo, như nhóm bạn).
+
+## 7. Nội dung từng chặng
+
+Mỗi chặng có 3–5 **hệ thống**, mỗi hệ thống 2–4 **hiện tượng**. Mở một hiện tượng: thấy nó chuyển động trong 3D. Mở đủ một hệ thống: các phần chạy cùng nhau.
+
+### Chặng 1 · Trái Đất
+
+Dùng lại xưởng hành tinh (tài liệu 22), xếp 24 công cụ vào 5 hệ thống, cộng thêm quả địa cầu thật (mục 9):
 
 | Hệ thống | Đồ đã có | Thêm mới (3D) | Hiểu ra |
 | --- | --- | --- | --- |
-| Gió | cối xay gió, khinh khí cầu, thuyền buồm | mũi tên luồng gió | Mặt Trời làm nóng đất và biển không đều, nên không khí chuyển động thành gió |
-| Nước | mây, mây tuyết, hồ, cầu vồng | mưa rơi, sông chảy ra biển | Vòng tuần hoàn nước: bốc hơi, thành mây, mưa, chảy về biển. Cầu vồng cần nắng và giọt mưa |
-| Sự sống | cây, hoa, tổ ong, cừu | rừng lớn dần, cây cọ ven biển | Ong thụ phấn cho hoa; rừng giữ nước và cho bóng mát; mỗi vùng khí hậu có cây riêng |
-| Ngày, đêm và mùa | giờ trong ngày, 4 chủ đề mùa, hải đăng, sao băng | trục nghiêng của Trái Đất | Trái Đất tự quay sinh ra ngày đêm; trục nghiêng sinh ra mùa; sao băng là đá cháy trong khí quyển |
-| Con người | nhà, dân làng, lửa trại, đèn lồng, bến thuyền, tháp canh | làng lớn lên và cần rừng | Làng lớn thì cần nước và rừng; giữ rừng là giữ mưa cho làng |
-
-Khi mở đủ 5 hệ thống, cả hành tinh chạy như một vòng: gió đẩy mây, mây mưa xuống rừng, sông nuôi làng.
+| Gió và nắng | cối xay gió, khinh khí cầu, thuyền buồm | mũi tên luồng gió, gió mùa trên quả địa cầu | Nắng làm nóng không đều sinh ra gió |
+| Nước | mây, mây tuyết, hồ, cầu vồng | mưa rơi, sông chảy ra biển, nước ba thể | Vòng tuần hoàn nước; cầu vồng cần nắng và giọt mưa |
+| Sự sống | cây, hoa, tổ ong, cừu | rừng lớn dần, cây cọ ven biển, cây nhả ôxy | Ong thụ phấn; rừng giữ nước; mỗi đới khí hậu có cây riêng |
+| Ngày, đêm và mùa | giờ trong ngày, 4 chủ đề mùa, hải đăng, sao băng | trục nghiêng của Trái Đất | Tự quay sinh ra ngày đêm; trục nghiêng sinh ra mùa |
+| Con người | nhà, dân làng, lửa trại, đèn lồng, bến thuyền, tháp canh | làng lớn lên và cần rừng | Giữ rừng là giữ mưa cho làng |
 
 ### Chặng 2 đến 10
 
-| Chặng | Hệ thống (hiện tượng 3D) | So với Trái Đất |
+| Chặng | Hiện tượng 3D | Hoá học | So với Trái Đất |
+| --- | --- | --- | --- |
+| 2 Mặt Trăng | Thuỷ triều trên biển của tàu, luôn quay một mặt về Trái Đất, trọng lực nhẹ, tuần trăng, hố va chạm | Đá và bụi, gần như không có khí | Không có khí quyển che nên hố còn nguyên |
+| 3 Sao Hỏa | Khí quyển rất mỏng, bão bụi phủ cả hành tinh, Olympus Mons, băng ở hai cực | Gỉ sắt làm hành tinh đỏ | Từng có nước chảy, nay khô và lạnh |
+| 4 Sao Kim | Mây dày, nóng hơn 400°C, quay ngược, một ngày dài hơn một năm | Khí quyển gần như toàn CO₂, mây axit | Cỡ gần bằng Trái Đất nhưng khí hậu ngược hẳn |
+| 5 Sao Thủy | Gần Mặt Trời nhất, ngày rất nóng, đêm rất lạnh, năm 88 ngày | Gần như không có khí quyển | Khí quyển giữ ấm Trái Đất như tấm chăn |
+| 6 Sao Mộc | Hành tinh khí lớn nhất, Vết Đỏ Lớn, hơn 90 mặt trăng | Chủ yếu hydro và heli | Bão Trái Đất tan sau vài ngày; Vết Đỏ Lớn kéo dài hàng trăm năm |
+| 7 Sao Thổ | Vành đai băng và đá, nhẹ hơn nước, mưa và hồ trên Titan | Mưa metan trên Titan | Titan có vòng tuần hoàn như nước trên Trái Đất |
+| 8 Sao Thiên Vương | Trục nghiêng gần 98°, mỗi mùa khoảng 21 năm | Metan làm hành tinh xanh | Nghiêng 23° cho 4 mùa; nghiêng 98° cho mùa cực đoan |
+| 9 Sao Hải Vương | Gió mạnh nhất hệ Mặt Trời, tìm ra nhờ tính toán | Metan, băng | Gió Trái Đất nhẹ hơn rất nhiều |
+| 10 Mặt Trời | Ngôi sao gần nhất, ánh sáng đi 8 phút, cực quang, vết đen, **không bao giờ nhìn thẳng vào Mặt Trời** | Hydro biến thành heli | Đóng vòng: năng lượng Mặt Trời tạo gió, mưa, cây cối ở chặng 1 |
+
+Mọi con số phải được chuyên gia kiểm theo trang chính thức trước khi đăng ([NASA Science](https://science.nasa.gov/solar-system/)).
+
+## 8. Game cho mỗi chặng: "tim" của hành trình
+
+Hành trình đẩy người chơi vào kho game, đúng việc của cổng game.
+
+- Mỗi chặng có một **kệ "Chơi để góp XP"** gồm game đã tuyển chọn hợp chủ đề. Vẫn chơi game nào cũng được XP như nhau, kệ chỉ là gợi ý.
+- Kho đã tuyển chọn hiện có vài game hợp chủ đề vũ trụ, như mySolar (trọng lực các hành tinh), Golf Orbit, Intergalactic Battleship. Game về cờ các nước và địa lý: Kobadoo Flags, Flags Maniac.
+- **Kho thiếu game hoá học thật** (lọc 299 game đã tuyển chọn, không có game hoá học nào). Đây là ô trống để mời studio làm: nộp qua cổng Studio, tiến sĩ xác nhận game (đúng vai trò đã chốt). Game9K chỉ tự làm khi qua đủ 5 cổng của skill `game9k-own-game-quality`.
+- **Game theo mùa:**
+  - Tết 2027 (02/2027): mùa xuân trên Trái Đất.
+  - Trung Thu 2027 (09/2027): chặng Mặt Trăng, kể chú Cuội và chị Hằng ở lớp văn hoá.
+  - Giáng Sinh: mùa đông và tuyết, gắn với Xe ủi tuyết.
+
+## 9. Quả địa cầu: không cần Mapbox
+
+**Đề xuất: không dùng Mapbox.** Anh nói đúng: ở mức nhìn cả Trái Đất, bản đồ chỉ cần là một mô hình, không cần đường phố hay toạ độ chính xác đến từng mét.
+
+| | Mapbox | Ảnh NASA + Natural Earth (đề xuất) |
 | --- | --- | --- |
-| 2 Mặt Trăng | Thuỷ triều (biển của nhóm dâng, rút); luôn quay một mặt về Trái Đất; trọng lực nhẹ (nhảy cao hơn); tuần trăng (nối với Trung Thu); hố va chạm | Không có khí quyển che chắn nên hố còn nguyên |
-| 3 Sao Hỏa | Khí quyển rất mỏng; bão bụi phủ cả hành tinh; núi lửa Olympus Mons, cao nhất hệ Mặt Trời; băng ở hai cực; xe tự hành | Từng có nước chảy, nay khô và lạnh |
-| 4 Sao Kim | Mây dày; hiệu ứng nhà kính làm bề mặt nóng hơn 400°C; quay ngược chiều, một ngày dài hơn một năm | Gần cỡ Trái Đất nhưng khí hậu đi theo hướng ngược lại |
-| 5 Sao Thủy | Gần Mặt Trời nhất; ban ngày rất nóng, ban đêm rất lạnh vì gần như không có khí quyển; một năm chỉ 88 ngày | Khí quyển giữ ấm Trái Đất như tấm chăn |
-| 6 Sao Mộc | Hành tinh khí lớn nhất; Vết Đỏ Lớn là cơn bão lớn hơn cả Trái Đất; hơn 90 mặt trăng (Io có núi lửa, Europa có biển dưới băng) | Bão trên Trái Đất tan sau vài ngày, Vết Đỏ Lớn kéo dài hàng trăm năm |
-| 7 Sao Thổ | Vành đai băng và đá; nhẹ hơn nước; mặt trăng Titan có mưa và hồ, nhưng là metan chứ không phải nước | Titan cũng có vòng tuần hoàn như nước trên Trái Đất (nối lại chặng 1) |
-| 8 Sao Thiên Vương | Trục nghiêng gần 98°, "lăn" quanh Mặt Trời; mỗi mùa dài khoảng 21 năm; màu xanh do khí metan | Trục nghiêng 23° cho Trái Đất 4 mùa; nghiêng 98° cho mùa cực đoan |
-| 9 Sao Hải Vương | Gió mạnh nhất hệ Mặt Trời; được tìm ra nhờ tính toán trước khi nhìn thấy | Gió trên Trái Đất nhẹ hơn rất nhiều (nối lại hệ thống Gió) |
-| 10 Mặt Trời | Ngôi sao gần ta nhất; ánh sáng đi khoảng 8 phút tới Trái Đất; gió Mặt Trời tạo cực quang; vết đen Mặt Trời; **không bao giờ nhìn thẳng vào Mặt Trời** | Đóng vòng: năng lượng Mặt Trời tạo ra gió, mưa và cây cối ở chặng 1 |
+| Chi phí | Cần tài khoản và khoá API; vượt mức miễn phí thì tính tiền theo số lần tải bản đồ | Miễn phí. Ảnh NASA Blue Marble thuộc phạm vi công cộng; [Natural Earth](https://www.naturalearthdata.com/) cũng thuộc phạm vi công cộng |
+| Mạng | Gọi máy chủ Mapbox mỗi lần mở | Ảnh để trên chính Game9K, không gọi ra ngoài |
+| Riêng tư trẻ em | Gửi yêu cầu sang bên thứ ba | Không gửi gì ra ngoài |
+| Hợp với 3D Terrarium | Phải ghép thư viện bản đồ riêng | Dán thẳng ảnh lên quả cầu three.js đã có |
+| Độ chính xác cần | Thừa (tới mức đường phố) | Đủ cho châu lục, đại dương, đới khí hậu, Việt Nam, gió mùa |
 
-Chặng 10 khép hành trình bằng cách quay về Trái Đất của nhóm, lần này thấy nó được Mặt Trời nuôi sống. Sau đó Chíp nhìn ra Ngân Hà: phần mở cho mùa sau.
+Ảnh Trái Đất cỡ 2K dạng WebP khoảng 0,5–1 MB, chỉ tải trên trang hành tinh. Máy yếu dùng bản nhỏ hơn.
 
-## 5. Chíp: câu chuyện mới
+## 10. Chíp: câu chuyện mới
 
-- **Chíp là robot hoa tiêu của con tàu nhóm.** Nhiệm vụ: cùng nhóm vẽ "tấm bản đồ sống" của hệ Mặt Trời. Bỏ "9 mảnh ký ức" và "Màn Sương Quên".
-- **Mở một hiện tượng:** Chíp nói 1–2 câu, mỗi câu không quá 20 chữ, đúng với cái đang hiện trên màn hình. Ví dụ, khi mở mưa: *"Mây nặng nước quá rồi! Mưa rơi xuống rừng, rồi chảy thành sông."*
-- **Kết một chặng:** phim bay 3D khoảng 30 giây qua mọi thứ nhóm đã mở, một câu kết của Chíp, rồi một tín hiệu nhấp nháy từ chặng sau.
-- **Chương truyện:** mỗi chặng một chương, không quá 150 chữ, đọc trên trang hành tinh. Dùng lại cơ chế chương của tài liệu 16 với mã chương mới, để không lẫn với chương cũ.
-- **Chatbot Chíp:** khi người chơi hỏi về hành tinh, Chíp chỉ trả lời theo nội dung của chặng nhóm đã mở. Chíp không bịa số liệu.
+- **Chíp là robot hoa tiêu của mỗi con tàu**, cùng người chơi vẽ "tấm bản đồ sống" của vũ trụ. Bỏ "9 mảnh ký ức" và "Màn Sương Quên".
+- **Mở một hiện tượng:** Chíp nói 1–2 câu, mỗi câu không quá 20 chữ, đúng cái đang hiện. Ví dụ, khi mở mưa: *"Mây nặng nước quá rồi! Mưa rơi xuống rừng, rồi chảy thành sông."*
+- **Kết một chặng:** phim bay 3D khoảng 30 giây qua mọi thứ đã mở, một câu kết của Chíp, rồi tín hiệu nhấp nháy từ chặng sau.
+- **Chương truyện:** mỗi chặng một chương, không quá 150 chữ, dùng lại cơ chế chương của tài liệu 16 với mã chương mới.
+- **Chatbot Chíp:** chỉ trả lời theo nội dung các chặng đã mở và không bịa số liệu.
 
-## 6. So sánh và chia sẻ
+## 11. So sánh và chia sẻ
 
-Đây là lý do chủ dự án chọn một con đường chung cho mọi nhóm.
-
-- **Hộ chiếu nhóm:** 10 ô con dấu trên trang nhóm. Ô đã xong có ngày hoàn thành.
-- **Thẻ chia sẻ khi xong chặng:** ví dụ "Nhóm Nhà Bống đã khám phá xong Mặt Trăng · chặng 2/10", kèm ảnh 3D hành tinh của nhóm, qua `/s/[code]`. Người nhận bấm vào được mời mở nhóm và bắt đầu từ Trái Đất.
-- **Bản đồ hành trình chung (`/universe`):** chỉ hiện tổng số, ví dụ "1.240 nhóm đang ở Trái Đất · 85 nhóm đã tới Sao Thiên Vương".
-- **Nhóm bạn công khai trên bản đồ 9K:** hiện con dấu chặng của họ.
-- **Danh hiệu "Tiên phong":** 100 nhóm đầu tiên tới mỗi chặng nhận danh hiệu này, giữ mãi.
-- **Không có bảng xếp hạng tốc độ chạy liên tục.** So sánh bằng chặng và con dấu là đủ để khoe, mà không tạo áp lực cho người dưới 18 tuổi.
+- **Hộ chiếu:** 10 ô con dấu cho tàu một người và cho mỗi tàu nhóm. Ô đã xong có ngày hoàn thành.
+- **Thẻ chia sẻ khi xong chặng:** ví dụ "Nhóm Nhà Bống đã khám phá xong Mặt Trăng · chặng 2/10", kèm ảnh 3D và câu "Một thế giới trong tim hay trong đầu", qua `/s/[code]`. Người nhận được mời chơi ngay và bắt đầu từ Trái Đất.
+- **Bản đồ chung (`/universe`):** chỉ hiện tổng số, ví dụ "1.240 tàu đang ở Trái Đất · 85 tàu đã tới Sao Thiên Vương".
+- **Nhóm bạn công khai trên bản đồ 9K:** hiện con dấu chặng.
+- **Danh hiệu "Tiên phong":** 100 tàu đầu tiên tới mỗi chặng.
+- **Không có bảng xếp hạng tốc độ chạy liên tục**, để không tạo áp lực cho người dưới 18 tuổi.
 
 **Riêng tư:**
 
-- Nhóm gia đình không bao giờ hiện tên công khai; chỉ được tính vào tổng số.
-- Thẻ chia sẻ chỉ tạo ra khi chính một thành viên bấm chia sẻ.
+- Nhóm gia đình không bao giờ hiện tên công khai.
+- Thẻ chia sẻ chỉ tạo khi chính người chơi bấm chia sẻ.
 
-## 7. Nhóm đi nhanh hơn nội dung
+## 12. Tàu đi nhanh hơn nội dung
 
 - Ra mắt có sẵn Trái Đất và Mặt Trăng. Sau đó mỗi 4–6 tuần ra một chặng.
-- Nhóm đi tới chặng chưa ra thì thấy "Tàu đang được chế tạo" và ngày dự kiến. Không đếm ngược gây áp lực.
-- XP vẫn được cộng dồn và dùng ngay khi chặng mới mở.
+- Tàu tới chặng chưa ra thì thấy "Tàu đang được chế tạo" và ngày dự kiến. Không đếm ngược gây áp lực.
+- XP vẫn cộng dồn và dùng ngay khi chặng mở.
 
-## 8. Dữ liệu (một migration cho cả tính năng)
+## 13. Dữ liệu (một migration cho cả tính năng)
 
-- **Bảng mới `GroupJourneyStage`** (`groupId`, `stage` 1..10, `completedAt`, `memberCount`, `xpAtStart`): ghi lúc xong mỗi chặng, để chặng đã xong không bao giờ mất và thẻ chia sẻ có ngày.
-- **Bảng mở khoá xưởng** (`src/lib/planet/unlocks.ts`): đổi từ mức XP tuyệt đối sang phần trăm của mục tiêu chặng 1. Chủ đề Sao Hỏa, Sao Kim... mở khi nhóm xong chặng tương ứng.
-- **Thử trước trên PGlite** (`npm run test:db`), rồi áp lên Supabase một lần theo CLAUDE.md.
+- **Bảng `JourneyStage`**: tàu (người chơi hoặc nhóm), chặng 1..10, `completedAt`, `memberCount`, `xpAtStart`. Ghi lúc xong mỗi chặng, nên chặng đã xong không bao giờ mất.
+- **Bảng mở khoá xưởng** (`src/lib/planet/unlocks.ts`): đổi từ mức XP tuyệt đối sang phần trăm mục tiêu chặng 1. Chủ đề Sao Hỏa, Sao Kim... mở khi xong chặng tương ứng.
+- **Thử trước** trên PGlite (`npm run test:db`), rồi áp lên Supabase một lần theo CLAUDE.md.
 
-## 9. Máy yếu
+## 14. Máy yếu và tốc độ
 
-- Máy không chạy được 3D thì dùng ảnh HD 2D đã có (tài liệu 22), mỗi hiện tượng thêm một ảnh động nhẹ (WebP) và câu của Chíp.
-- three.js chỉ tải trên trang hành tinh.
+- Máy không chạy 3D: ảnh HD 2D đã có, thêm một ảnh động nhẹ (WebP) cho mỗi hiện tượng.
+- three.js và ảnh quả địa cầu chỉ tải trên trang hành tinh. Trang chủ và trang chơi không nặng thêm (giữ ngân sách của skill `game9k-fast-load`).
 
-## 10. Làm theo đợt
+## 15. Đo lường
+
+**Kim chỉ nam (bắt buộc):**
+
+- Lượt chơi mỗi người mỗi tuần và tỉ lệ quay lại sau 7 ngày (D7) và 30 ngày (D30), so giữa người có tàu đang đi và người chưa có.
+- Tỉ lệ bấm vào game trên trang chủ **không được giảm** sau khi thêm thẻ hành trình.
+
+**Hành trình:**
+
+- Tỉ lệ tàu xong Trái Đất trong 60 ngày.
+- Tỉ lệ chia sẻ thẻ khi xong chặng, và số người mới đến từ thẻ chia sẻ.
+- Thời gian xem mỗi hiện tượng sau khi mở (có xem thật không).
+
+## 16. Làm theo đợt
 
 | Đợt | Việc |
 | --- | --- |
-| H1 | Bộ máy hành trình (mục tiêu theo thành viên, con dấu, migration), Trái Đất với 5 hệ thống, Chíp mới, thẻ chia sẻ, bản đồ chung |
-| H2 | Mặt Trăng (thuỷ triều trên biển của nhóm), danh hiệu Tiên phong |
-| H3 trở đi | Mỗi 4–6 tuần một chặng, theo đúng thứ tự |
+| H1 | Bộ máy hành trình (tàu một người, tàu nhóm, mục tiêu theo người, con dấu, migration); Trái Đất với 5 hệ thống và quả địa cầu NASA; Chíp mới; thẻ chia sẻ; thẻ hành trình trên trang chủ |
+| H2 | Mặt Trăng (thuỷ triều), danh hiệu Tiên phong, kệ game theo chặng |
+| H3 trở đi | Mỗi 4–6 tuần một chặng theo đúng thứ tự; phần chuyển mùa qua Vành đai Kuiper và Diêm Vương Tinh |
 
-## 11. Đo lường
-
-- Tỉ lệ nhóm xong Trái Đất trong 60 ngày.
-- Tỉ lệ chia sẻ thẻ khi xong chặng, và số nhóm mới đến từ thẻ chia sẻ.
-- Tỉ lệ thành viên nhóm quay lại sau 30 ngày (D30), so với người chơi một mình.
-- Thời gian trung bình trên trang hành tinh sau mỗi lần mở hiện tượng (có xem thật không).
-
-## 12. Rủi ro
+## 17. Rủi ro
 
 | Rủi ro | Cách giữ |
 | --- | --- |
-| Sai kiến thức | Chuyên gia kiểm từng câu theo nguồn NASA trước khi đăng; Chíp không tự bịa |
-| Nhóm 1 người hoặc ít người chơi đi quá chậm | Tính tối thiểu 2 thành viên; mục tiêu theo người, không theo nhóm |
+| Hành trình làm trang chủ rối, ít người bấm vào game | Chỉ một thẻ trên trang chủ; đo tỉ lệ bấm vào game (mục 15); giảm thì thu thẻ lại |
+| Sai kiến thức | Chuyên gia kiểm từng câu theo nguồn NASA; Chíp không tự bịa |
+| Lẫn văn hoá với khoa học, hoặc mất trung lập | Lớp văn hoá ghi nhãn riêng, kể nhiều nền văn hoá ngang nhau, không giảng giáo lý |
 | Áp lực so sánh với trẻ em | Không bảng xếp hạng tốc độ, không đếm ngược, không mất con dấu |
-| Làm nội dung chậm hơn nhóm nhanh | "Tàu đang được chế tạo"; XP không mất |
-| Máy yếu | Ảnh 2D và ảnh động nhẹ |
+| Làm nội dung chậm hơn tàu nhanh | "Tàu đang được chế tạo"; XP không mất |
+| Máy yếu | Ảnh 2D, ảnh động nhẹ, ảnh địa cầu bản nhỏ |
