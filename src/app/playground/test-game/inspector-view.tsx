@@ -8,10 +8,13 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Manifesto } from '@/src/components/manifesto';
 import { GameScan } from '@/src/components/studio/game-scan';
 import { TESTED_KEY, gameUrl, inspect, readFrameEvent, type CheckId, type CheckState, type FrameEvent } from '@/src/lib/playground/inspector';
 import { put, usePlaygroundCopy } from '../copy';
 import { PlaygroundShell, card, input, primary } from '../shared';
+import { EXAMPLE_PATH } from './example';
+import { SdkExample } from './sdk-example';
 import { SdkKit } from './sdk-kit';
 
 const FRAMES = { phone: [360, 640], wide: [640, 360], tablet: [768, 1024], full: [0, 640] } as const;
@@ -33,7 +36,7 @@ function describe(data: unknown): string {
     return text.length > 200 ? `${text.slice(0, 200)}…` : text;
 }
 
-export function InspectorView({ site }: { site: string }) {
+export function InspectorView({ site, example }: { site: string; example: string }) {
     const c = usePlaygroundCopy();
     const [typed, setTyped] = useState('https://');
     const [game, setGame] = useState<{ url: string; run: number } | null>(null);
@@ -59,11 +62,7 @@ export function InspectorView({ site }: { site: string }) {
         return () => window.removeEventListener('message', onMessage);
     }, [game]);
 
-    const open = (e: FormEvent) => {
-        e.preventDefault();
-        const url = gameUrl(typed);
-        setBad(!url);
-        if (!url) return;
+    const start = (url: string) => {
         openedAt.current = performance.now();
         setLoadMs(null);
         setEvents([]);
@@ -76,12 +75,27 @@ export function InspectorView({ site }: { site: string }) {
         }
         setGame((g) => ({ url, run: (g?.run ?? 0) + 1 }));
     };
+    const open = (e: FormEvent) => {
+        e.preventDefault();
+        const url = gameUrl(typed);
+        setBad(!url);
+        if (url) start(url);
+    };
+    /** The worked example, from this site: the address box is left as the studio typed it. */
+    const runExample = () => {
+        setBad(false);
+        start(new URL(EXAMPLE_PATH, window.location.origin).toString());
+        document.getElementById('pg-frame')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
     const result = game ? inspect(game.url, loadMs, events) : null;
     const [w, h] = FRAMES[frame];
 
     return (
         <PlaygroundShell title={c.testTitle} lead={c.testLead} wide>
+            <div className="mt-6">
+                <Manifesto variant="studio" />
+            </div>
             <form onSubmit={open} className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-end">
                 <label className="min-w-0 flex-1 text-sm font-medium text-color_text">
                     {c.testUrl}
@@ -92,7 +106,7 @@ export function InspectorView({ site }: { site: string }) {
             {bad ? <p role="alert" className="mt-2 text-sm text-red-600">{c.testBadUrl}</p> : null}
 
             <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-                <div className="min-w-0">
+                <div id="pg-frame" className="min-w-0 scroll-mt-28">
                     {game ? (
                         <>
                             <div role="radiogroup" aria-label={c.testTitle} className="flex flex-wrap gap-2">
@@ -132,8 +146,9 @@ export function InspectorView({ site }: { site: string }) {
                     )}
                 </div>
 
-                <aside className="space-y-4">
-                    {game ? <GameScan url={game.url} onReport={(r) => setPortal(r.rounds === 'portal')} /> : null}
+                {/* Room at the bottom: the "Hỏi Chíp" button floats over the corner of this column on a laptop. */}
+                <aside className="space-y-4 lg:pb-24">
+                    {game ? <GameScan url={game.url} embedded={events.length > 0 || raw.length > 0} onReport={(r) => setPortal(r.rounds === 'portal')} /> : null}
                     <section aria-labelledby="pg-auto" className={card}>
                         <h2 id="pg-auto" className="font-semibold text-color_text">{c.autoTitle}</h2>
                         <ul aria-live="polite" className="mt-3 space-y-3">
@@ -205,6 +220,7 @@ export function InspectorView({ site }: { site: string }) {
                 </aside>
             </div>
             <SdkKit portal={portal} site={site} />
+            <SdkExample source={example} site={site} onRun={runExample} />
         </PlaygroundShell>
     );
 }

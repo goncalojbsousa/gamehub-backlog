@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ô ăn quan</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+body { background: radial-gradient(120% 80% at 50% 0%, #3f3a96 0%, #27236a 45%, #1a1740 100%); }
+.hud div { background: linear-gradient(180deg, #3d38a0, #2c2878); border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); transition: box-shadow .2s, transform .2s; }
+.hud div.on { box-shadow: 0 0 0 2px var(--accent), 0 0 18px rgba(251, 191, 36, .45); transform: translateY(-1px); }
+.hud small { font-size: 13px; }
+.hud b { font-weight: 800; font-size: 22px; }
+.hud em { font-style: normal; font-size: 12px; color: var(--bad); font-weight: 700; margin-left: 4px; }
+.stage { padding: 0 8px; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; cursor: pointer; }
+.arrows { position: absolute; z-index: 3; display: flex; gap: 8px; }
+.arrows.v { flex-direction: column; }
+.arrows[hidden] { display: none; }
+.arrows button { width: 58px; height: 58px; border-radius: 16px; background: linear-gradient(180deg, #fcd34d, #f59e0b); color: #3b1d00; font-size: 28px; font-weight: 900; box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(0, 0, 0, .35); animation: nudge 1s ease-in-out infinite alternate; }
+.arrows button:active { transform: translateY(3px); box-shadow: 0 1px 0 #b45309; }
+@keyframes nudge { to { filter: brightness(1.15); box-shadow: 0 4px 0 #b45309, 0 0 22px rgba(251, 191, 36, .75); } }
+.msg { min-height: 24px; text-align: center; font-size: 15px; font-weight: 600; color: #fde68a; padding: 2px 8px; }
+.foot { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 0 8px max(4px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+.foot .link { min-height: 44px; }
+.foot .fx-sound { position: static; }
+.levels { display: flex; gap: 8px; }
+.levels button { background: rgba(255, 255, 255, .08); padding: 10px 20px; border-radius: 999px; font-weight: 700; min-height: 44px; border: 2px solid rgba(255, 255, 255, .12); }
+.levels button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(251, 191, 36, .12); }
+.rules { position: absolute; inset: 0; z-index: 7; background: rgba(26, 23, 64, .97); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 10px; }
+.rules[hidden] { display: none; }
+.rules ul { margin: 0; padding-left: 20px; max-width: 46ch; color: var(--ink); font-size: 15px; }
+.rules li { margin: 4px 0; }
+.rules h2 { margin: 0; font-size: 22px; }
+.demo { width: 150px; height: 56px; }
+@media (max-height: 460px) { .hud { padding: 4px 10px; } .hud b { font-size: 17px; } .hud small { font-size: 12px; } .msg { min-height: 20px; font-size: 14px; } .rules ul { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="hud"><div id="hMe"><small id="l1"></small><b id="me">0</b><em id="debt"></em></div><div id="hAi"><small id="l2"></small><b id="ai">0</b></div><div><small id="l3"></small><b id="turn">-</b></div></div>
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="arrows" id="arrows" hidden><button id="goA"></button><button id="goB"></button></div>
+  <div class="rules" id="rules" hidden></div>
+</div>
+<div class="msg" id="msg"></div>
+<div class="foot" id="foot"><button class="link" id="help"></button><button class="link" id="fast" hidden></button><button class="link" id="stop"></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="o-an-quan.js"></script>
+</body>
+</html>
