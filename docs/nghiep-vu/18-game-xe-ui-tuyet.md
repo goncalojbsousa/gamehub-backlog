@@ -267,7 +267,11 @@ Không có CSP trong `next.config.mjs`, nên không cần thêm `connect-src` ch
 
 Test: `tests/mobile/mobile.test.mjs` thêm "Xe ủi tuyết: HUD không tràn, không chồng" (Chromium + SwiftShader) cho iPhone SE, iPhone 13, Galaxy A55 và laptop 1440×900: mở game thật trong `/play`, vào lượt, kiểm tra 4 khối HUD nằm trong khung, không khối nào bị cắt (`scrollWidth`), từng nút của thanh dưới và từng ô của dòng trạng thái nằm trong khối của nó, và ba khối phía trên không chồng nhau. Test đỏ trên code cũ (cả 4 màn), xanh sau khi sửa.
 
-### 13.6 Chờ PM
+### 13.6 Thử công tắc `coopEnabled: false` (17/12/2026)
+
+Build với `coopEnabled: false`: trang chủ, `/events` và `/events/christmas-2026` vẫn có ô "Game Noel nổi bật" và nút "Chơi ngay", không còn nút "Chơi cùng bạn" nào dẫn tới `?room=new` (chữ "Chơi cùng bạn" còn lại trên trang chủ là tên kệ game `/games?shelf=friends`, không liên quan). Ảnh: `docs/nghiep-vu/anh/s11-noel-coop-off-390x844.webp`. Trong game: test coop "công tắc tắt thì không có nút". Bật lại `true` rồi build lại.
+
+### 13.7 Chờ PM
 
 - PM đồng ý bỏ nhãn "sắp có" (17/12/2026): `src/lib/planet/unlocks.ts` giữ id `soon:multiplayer` (để không đổi id đã lưu) và mức `COOP_XP = 30.000`, nhưng nay **mở theo XP nhóm** như mọi mục; không tính vào tiến độ "mở khoá toàn hành tinh" (là một game, không phải công cụ). Khi mở, nút trong xưởng hành tinh (`src/features/pocket-world/ui/world-panel.tsx`) dẫn tới `COOP_PATH = /play/g9k-xe-ui-tuyet?room=new`; biểu tượng 🚜 thay 🚧 (`labels.ts`); chữ `workshop.soon.multiplayer`/`workshop.soon.note` đổi ở 12 ngôn ngữ (`tools/i18n/batches/s11-snow-plow-coop-unlock.json`). Hai file trong `pocket-world/ui` là ngoài ranh giới ban đầu của S11, sửa tối thiểu theo yêu cầu của PM.
-- `src/data/own-games.ts` không sửa (S10 đang thêm game). Nếu muốn mô tả có "chơi cùng tối đa 4 bạn", PM thêm vào `description` của `g9k-xe-ui-tuyet`.
+- `src/data/own-games.ts`: sau khi S10 gộp, PM nhờ S11 thêm câu "Chơi một mình hoặc chơi cùng tối đa 4 bạn" vào `description` của `g9k-xe-ui-tuyet` (mô tả game nhà làm chỉ nằm trong file này, không có trong i18n).

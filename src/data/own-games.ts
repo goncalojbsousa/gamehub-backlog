@@ -47,7 +47,7 @@ export const ownGames: PlayComboGame[] = [
         title: 'Xe ủi tuyết',
         url: '/g/snow-plow.html',
         image: '/g/covers/snow-plow.png',
-        description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. 3D snow plow game.',
+        description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. Chơi một mình hoặc chơi cùng tối đa 4 bạn. 3D snow plow game, up to 4 players.',
         category: 'arcade',
     },
     {
