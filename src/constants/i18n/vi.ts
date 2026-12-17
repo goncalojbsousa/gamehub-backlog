@@ -4277,6 +4277,174 @@ const vi = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "Trái Đất của nhóm",
+    "earth.stage":
+        "Chặng 1 · Trái Đất · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} XP của nhóm",
+    "earth.stageDone":
+        "Nhóm đã xong chặng Trái Đất: mọi món đều mở.",
+    "earth.open3d":
+        "Xem 3D và đặt đồ",
+    "earth.close2d":
+        "Về ảnh 2D",
+    "earth.no3d":
+        "Máy này xem 2D để chạy nhẹ. Mở trên máy mạnh hơn để đặt đồ.",
+    "earth.globe.alt":
+        "Quả địa cầu lúc này: nửa sáng là ban ngày, nửa tối là ban đêm.",
+    "earth.globe.vn":
+        "Việt Nam",
+    "earth.globe.sun":
+        "Nắng chiếu thẳng",
+    "earth.globe.tropic":
+        "Chí tuyến",
+    "earth.globe.equator":
+        "Xích đạo",
+    "earth.globe.drag":
+        "Kéo để xoay quả địa cầu",
+    "earth.globe.credit":
+        "Ảnh: NASA Blue Marble",
+    "earth.now.clock":
+        "Giờ Việt Nam {time}",
+    "earth.now.day":
+        "Việt Nam đang là ban ngày",
+    "earth.now.night":
+        "Việt Nam đang là ban đêm",
+    "earth.season.title":
+        "Vì sao có mùa",
+    "earth.season.spring":
+        "mùa xuân",
+    "earth.season.summer":
+        "mùa hè",
+    "earth.season.autumn":
+        "mùa thu",
+    "earth.season.winter":
+        "mùa đông",
+    "earth.season.now":
+        "Bắc bán cầu đang là {season} (theo thiên văn)",
+    "earth.season.next":
+        "Còn {days} ngày tới {event}",
+    "earth.season.today":
+        "Hôm nay là {event}",
+    "earth.event.0":
+        "xuân phân",
+    "earth.event.1":
+        "hạ chí",
+    "earth.event.2":
+        "thu phân",
+    "earth.event.3":
+        "đông chí",
+    "earth.season.dayLength":
+        "Ngày ở Việt Nam dài {h} giờ {m} phút",
+    "earth.season.overhead":
+        "Nắng chiếu thẳng xuống vĩ độ {lat}° {hemi}",
+    "earth.hemi.n":
+        "Bắc",
+    "earth.hemi.s":
+        "Nam",
+    "earth.season.alt":
+        "Trái Đất đi quanh Mặt Trời, trục quay luôn nghiêng 23,44° về cùng một hướng.",
+    "earth.season.sun":
+        "Mặt Trời",
+    "earth.season.axis":
+        "Trục nghiêng 23,44°",
+    "earth.season.chip":
+        "Trục nghiêng nên nửa Bắc lúc ngả về phía Mặt Trời, lúc ngả ra xa.",
+    "earth.systems":
+        "5 hệ thống của Trái Đất",
+    "earth.system.wind":
+        "Gió và nắng",
+    "earth.system.water":
+        "Nước",
+    "earth.system.life":
+        "Sự sống",
+    "earth.system.daynight":
+        "Ngày, đêm và mùa",
+    "earth.system.people":
+        "Con người",
+    "earth.learn.wind":
+        "Nắng làm nóng đất và biển không đều nên sinh ra gió.",
+    "earth.learn.water":
+        "Nước bốc hơi, thành mây, mưa rơi rồi chảy ra biển.",
+    "earth.learn.life":
+        "Ong thụ phấn cho hoa, rừng giữ nước, cây nhả ôxy.",
+    "earth.learn.daynight":
+        "Tự quay sinh ra ngày và đêm, trục nghiêng sinh ra mùa.",
+    "earth.learn.people":
+        "Làng lớn lên cần rừng: giữ rừng là giữ mưa cho làng.",
+    "earth.systemCount":
+        "{done}/{total} món",
+    "earth.chip":
+        "Chíp",
+    "earth.chip.raise":
+        "Dưới nắng, đất nóng nhanh hơn biển. Ban ngày, gió mát thổi từ biển vào đất.",
+    "earth.chip.lower":
+        "Đêm xuống, biển còn ấm hơn đất. Gió đổi chiều, thổi từ đất ra biển.",
+    "earth.chip.windmill":
+        "Gió là không khí chuyển động. Cối xay gió biến sức gió thành sức quay.",
+    "earth.chip.sailboat":
+        "Buồm hứng gió đẩy thuyền đi. Mùa đông có gió mùa Đông Bắc, mùa hè có gió Tây Nam.",
+    "earth.chip.balloon":
+        "Không khí nóng nhẹ hơn nên bốc lên, kéo khinh khí cầu bay theo.",
+    "earth.chip.cloud":
+        "Nắng làm nước bốc hơi. Hơi nước gặp lạnh trên cao thành mây, nặng quá thì mưa rơi.",
+    "earth.chip.mountain":
+        "Gió đẩy mây lên sườn núi. Lên cao, mây lạnh đi và đổ mưa.",
+    "earth.chip.snowcloud":
+        "Trên cao rất lạnh nên nước đóng băng thành tuyết. Nước có ba thể: rắn, lỏng và hơi.",
+    "earth.chip.lake":
+        "Mưa chảy thành suối, suối thành sông, sông đổ ra biển. Rồi nắng lại làm nước bốc hơi.",
+    "earth.chip.rainbow":
+        "Cầu vồng cần nắng và giọt mưa. Mỗi giọt mưa tách ánh nắng thành nhiều màu.",
+    "earth.chip.tree":
+        "Cây dùng nắng, nước và khí CO₂ để lớn. Cây nhả ra ôxy cho chúng ta thở.",
+    "earth.chip.flower":
+        "Hoa có mật ngọt để mời ong bướm tới. Chúng mang phấn hoa sang hoa khác.",
+    "earth.chip.sheep":
+        "Cừu ăn cỏ, cỏ lớn nhờ nắng. Năng lượng Mặt Trời đi qua cỏ tới cừu.",
+    "earth.chip.beehive":
+        "Ong mang phấn từ hoa này sang hoa khác. Nhờ ong thụ phấn, cây mới ra quả.",
+    "earth.chip.duck":
+        "Thiên nga và vịt sống nhờ hồ nước sạch. Rừng giữ nước cho hồ không cạn.",
+    "earth.chip.lighthouse":
+        "Trái Đất tự quay một vòng mỗi ngày. Nửa quay khỏi Mặt Trời là đêm, hải đăng sáng lên.",
+    "earth.chip.shootingstar":
+        "Sao băng là hạt đá nhỏ từ vũ trụ. Nó cháy sáng khi lao vào khí quyển.",
+    "earth.chip.remove":
+        "Dọn chỗ cũ để xây chỗ mới. Nhớ chừa lại rừng nhé!",
+    "earth.chip.villager":
+        "Dân làng cần nước sạch, đất tốt và rừng để sống.",
+    "earth.chip.house":
+        "Ngôi nhà đầu tiên! Làng thường dựng gần nước và rừng.",
+    "earth.chip.campfire":
+        "Lửa cần ôxy để cháy. Không khí có khoảng 78% nitơ và 21% ôxy.",
+    "earth.chip.lantern":
+        "Đèn lồng sáng lên khi làng quay vào nửa tối của Trái Đất.",
+    "earth.chip.dock":
+        "Bến thuyền nối làng với biển. Thuyền ra khơi khi gió thuận.",
+    "earth.chip.watchtower":
+        "Từ tháp canh nhìn ra rừng. Giữ rừng là giữ mưa cho làng.",
+    "earth.newItem":
+        "Mới mở: {name}",
+    "earth.moreNew":
+        "và {n} món khác",
+    "earth.place3d":
+        "Bấm “Xem 3D” để đặt món này lên Trái Đất.",
+    "earth.time.real":
+        "Giờ thật",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} mở khi nhóm đạt {pct}% chặng 1",
+    "earth.road":
+        "Mỗi món mở khi nhóm đạt một phần mục tiêu chặng 1 ({target} XP cho {members} người). Món đã mở không bao giờ khoá lại.",
+    "earth.tab.systems":
+        "Hệ thống",
+    "earth.sky3d":
+        "Mặt Trời và Mặt Trăng ở đúng hướng lúc này · trục nghiêng 23,44°",
+    "earth.progress":
+        "Đã mở {done}/{total} món của Trái Đất",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 

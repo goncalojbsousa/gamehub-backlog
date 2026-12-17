@@ -4275,6 +4275,174 @@ const zh: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "我们小组的地球",
+    "earth.stage":
+        "第1站 · 地球 · {pct}%",
+    "earth.stageXp":
+        "小组 XP {have} / {target}",
+    "earth.stageDone":
+        "小组已完成地球这一站：全部已开启。",
+    "earth.open3d":
+        "查看3D并建造",
+    "earth.close2d":
+        "返回2D",
+    "earth.no3d":
+        "此设备显示2D以保持流畅。在性能更好的设备上打开即可建造。",
+    "earth.globe.alt":
+        "此刻的地球：亮的一半是白天，暗的一半是黑夜。",
+    "earth.globe.vn":
+        "越南",
+    "earth.globe.sun":
+        "太阳直射",
+    "earth.globe.tropic":
+        "回归线",
+    "earth.globe.equator":
+        "赤道",
+    "earth.globe.drag":
+        "拖动转动地球仪",
+    "earth.globe.credit":
+        "图片：NASA Blue Marble",
+    "earth.now.clock":
+        "越南时间 {time}",
+    "earth.now.day":
+        "越南现在是白天",
+    "earth.now.night":
+        "越南现在是夜晚",
+    "earth.season.title":
+        "为什么有四季",
+    "earth.season.spring":
+        "春季",
+    "earth.season.summer":
+        "夏季",
+    "earth.season.autumn":
+        "秋季",
+    "earth.season.winter":
+        "冬季",
+    "earth.season.now":
+        "北半球现在是{season}（天文季节）",
+    "earth.season.next":
+        "距离{event}还有{days}天",
+    "earth.season.today":
+        "今天是{event}",
+    "earth.event.0":
+        "春分",
+    "earth.event.1":
+        "夏至",
+    "earth.event.2":
+        "秋分",
+    "earth.event.3":
+        "冬至",
+    "earth.season.dayLength":
+        "越南今天白昼长 {h} 小时 {m} 分",
+    "earth.season.overhead":
+        "太阳直射{hemi}纬 {lat}°",
+    "earth.hemi.n":
+        "北",
+    "earth.hemi.s":
+        "南",
+    "earth.season.alt":
+        "地球绕太阳公转，地轴始终朝同一方向倾斜23.44°。",
+    "earth.season.sun":
+        "太阳",
+    "earth.season.axis":
+        "地轴倾斜23.44°",
+    "earth.season.chip":
+        "地轴倾斜，北半球时而朝向太阳，时而背离太阳。",
+    "earth.systems":
+        "地球的5个系统",
+    "earth.system.wind":
+        "风与阳光",
+    "earth.system.water":
+        "水",
+    "earth.system.life":
+        "生命",
+    "earth.system.daynight":
+        "昼夜与四季",
+    "earth.system.people":
+        "人类",
+    "earth.learn.wind":
+        "阳光把陆地和海洋晒得冷热不均，于是产生了风。",
+    "earth.learn.water":
+        "水蒸发成云，化作雨落下，再流进大海。",
+    "earth.learn.life":
+        "蜜蜂授粉，森林涵养水源，植物释放氧气。",
+    "earth.learn.daynight":
+        "自转产生昼夜，地轴倾斜产生四季。",
+    "earth.learn.people":
+        "村庄长大需要森林：守护森林就是守护雨水。",
+    "earth.systemCount":
+        "{done}/{total} 件",
+    "earth.chip":
+        "奇普",
+    "earth.chip.raise":
+        "阳光下，陆地比海洋升温快。白天，凉风从海上吹向陆地。",
+    "earth.chip.lower":
+        "夜里，海洋比陆地暖和。风向改变，从陆地吹向海洋。",
+    "earth.chip.windmill":
+        "风就是流动的空气。风车把风的推力变成转动。",
+    "earth.chip.sailboat":
+        "风帆借风推船前进。越南冬季吹东北季风，夏季吹西南季风。",
+    "earth.chip.balloon":
+        "热空气更轻，会上升，带着热气球一起飞。",
+    "earth.chip.cloud":
+        "阳光让水蒸发。水汽在高空遇冷变成云，云太重就下雨。",
+    "earth.chip.mountain":
+        "风把云推上山坡。云升高变冷，就下起雨来。",
+    "earth.chip.snowcloud":
+        "高空很冷，水冻成了雪。水有三种状态：固态、液态和气态。",
+    "earth.chip.lake":
+        "雨汇成小溪，小溪汇成河，河流入大海。阳光又让水蒸发。",
+    "earth.chip.rainbow":
+        "彩虹需要阳光和雨滴。每颗雨滴把阳光分成许多颜色。",
+    "earth.chip.tree":
+        "树靠阳光、水和二氧化碳生长。它们释放出我们呼吸的氧气。",
+    "earth.chip.flower":
+        "花用甜甜的花蜜吸引蜜蜂和蝴蝶。它们把花粉带到别的花上。",
+    "earth.chip.sheep":
+        "羊吃草，草靠阳光生长。太阳的能量经过草传给了羊。",
+    "earth.chip.beehive":
+        "蜜蜂把花粉从一朵花带到另一朵。多亏授粉，植物才结出果实。",
+    "earth.chip.duck":
+        "天鹅和鸭子需要干净的湖。森林保住水分，湖才不会干。",
+    "earth.chip.lighthouse":
+        "地球每天自转一圈。背向太阳的一半是黑夜，灯塔亮起来。",
+    "earth.chip.shootingstar":
+        "流星是来自太空的小石块。它冲进大气时燃烧发光。",
+    "earth.chip.remove":
+        "清理旧地方，建造新东西。记得留下森林！",
+    "earth.chip.villager":
+        "村民需要干净的水、好土地和森林才能生活。",
+    "earth.chip.house":
+        "第一座房子！村庄常建在水和森林旁边。",
+    "earth.chip.campfire":
+        "火需要氧气才能燃烧。空气中约有78%的氮气和21%的氧气。",
+    "earth.chip.lantern":
+        "村庄转进地球暗的一半时，灯笼就亮了。",
+    "earth.chip.dock":
+        "码头把村庄和大海连起来。顺风时船就出海。",
+    "earth.chip.watchtower":
+        "从瞭望塔能看到森林。守护森林就是守护村里的雨水。",
+    "earth.newItem":
+        "新开启：{name}",
+    "earth.moreNew":
+        "还有 {n} 件",
+    "earth.place3d":
+        "点“查看3D并建造”把它放到地球上。",
+    "earth.time.real":
+        "真实时间",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "小组达到第1站的{pct}%时开启{name}",
+    "earth.road":
+        "小组达到第1站目标（{members}人共{target} XP）的一定比例时，每件物品就会开启。开启后永远不会再锁上。",
+    "earth.tab.systems":
+        "系统",
+    "earth.sky3d":
+        "太阳和月亮在此刻的真实方向 · 地轴倾斜23.44°",
+    "earth.progress":
+        "已开启地球物品 {done}/{total} 件",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 

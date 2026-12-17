@@ -12,7 +12,9 @@ animals).
   zoom the planet without placing objects; `setSurfaceActionHooks(gate, listener)` and
   `replaySurfaceActions()`, so the workshop can refuse a locked tool, record every tap and replay
   a saved world; the constructor option `{ localSpacePlanets: false }` keeps space planets out of
-  localStorage (the group's are saved on the server).
+  localStorage (the group's are saved on the server); `setRealSky(provider)` (H2) puts the Sun and
+  the Moon where they really are in the planet's frame while the time mode is "auto", and draws
+  the spin axis, the equator and today's path of the Sun (axis tilt 23.44°).
 - `ui/`: the source's React UI (src/App.tsx, ThemeBrowserModal, WorldNavigationDock,
   SpaceCoordinatePanel) ported to Game9K: Tailwind, i18n keys `workshop.*`, emoji instead of
   lucide icons, and a padlock with the group XP on every menu, tool, theme, view, time, ring and
@@ -22,9 +24,12 @@ animals).
 
 ## How Game9K uses it
 
-- `/friends/[id]/planet` (S9 · Xưởng hành tinh, docs/nghiep-vu/22-xuong-hanh-tinh.md): the whole
-  terrarium for a group, opened bit by bit with group XP (`src/lib/planet/unlocks.ts`), saved per
-  group through `/api/friends/[id]/planet/world` and checked against the XP on the server.
+- `/friends/[id]/planet` (H2 · Trái Đất và xưởng, docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md mục 4a, 7):
+  the group's planet is always the Earth (theme `earth`). 2D first: the NASA globe lit at the real
+  time and the seasons diagram (`src/components/planet/earth-*.tsx`, no three.js); "Xem 3D" loads
+  this terrarium. The 24 tools sit in five systems and open by share of the stage 1 target
+  (`src/lib/planet/unlocks.ts`); saved per group through `/api/friends/[id]/planet/world` and
+  checked on the server. The theme browser and the X·Y·Z space panel are no longer used.
 
 - `src/components/planet/planet-stage.tsx` shows the HD picture of the group's planet at
   once. A device with WebGL 2, 4 GB of memory, 4 cores and no data saving
@@ -34,3 +39,5 @@ animals).
   with `types/themes.ts`.
 - The pictures in `public/planets/` come from `node tools/planets/shoot.mjs` (headless
   Chromium, no internet). Run it again after changing the scene or a theme.
+- `public/planets/earth-globe-*.webp`: NASA Blue Marble (public domain) from the npm package
+  `three-globe` (MIT), made by `node tools/planets/globe.mjs`.

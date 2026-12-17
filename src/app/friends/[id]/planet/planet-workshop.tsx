@@ -1,58 +1,61 @@
 'use client';
 
 /**
- * S9 · Xưởng hành tinh (docs/nghiep-vu/22-xuong-hanh-tinh.md): the group's 3D Pocket World with
- * every menu, tool, theme and new planet of the source shown from the start. What the group
- * has not opened yet carries a padlock and the group XP it needs; tapping it says how much is
- * missing. Members change the planet and it is saved for the whole group; visitors only look.
+ * H2 · Trái Đất và xưởng (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md mục 4a, 7, 9; tài liệu 22):
+ * the group's planet is the Earth. Its 24 tools sit in five systems and open by share of the
+ * stage 1 target; Chíp says one or two short lines about each when it is chosen or newly open.
  *
- * three.js loads only here, after the page shows, and only on a device that can carry it
- * (`canRender3d`); any other device gets the HD picture and the unlock road.
+ *  - 2D first: the NASA globe lit by the Sun where it really is now, and why there are seasons
+ *    (axis tilted 23.44°). No three.js, about 55 kB of picture.
+ *  - "Xem 3D và đặt đồ" loads the terrarium (three.js) on tap, only on a device that can carry it
+ *    (`canRender3d`). There the Sun and the Moon follow the real Vietnam time ("Giờ thật").
+ *  - Members change the Earth and it is saved for the whole group; visitors only look.
  */
 
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { canRender3d } from '@/src/components/planet/can-render-3d';
-import { PLANET_THEMES, planetImage, planetName } from '@/src/lib/planet/themes';
+import { EarthGlobe2d } from '@/src/components/planet/earth-globe-2d';
+import { EarthSeasons } from '@/src/components/planet/earth-seasons';
 import { DAILY_CAP } from '@/src/lib/planet/progress';
-import { freeThemes, isUnlocked, unlockProgress, unlockXp, missingXp, type WorkshopToolId } from '@/src/lib/planet/unlocks';
+import { TOOL_IDS, isUnlocked, missingXp, needXp, share, unlockOf, unlockProgress, type WorkshopToolId } from '@/src/lib/planet/unlocks';
 import { MAX_ACTIONS, WORLD_VERSION, cleanName, type SavedAction, type SavedWorld } from '@/src/lib/planet/workshop';
+import { sunElevation, terrariumSky, vietnamClock } from '@/src/lib/planet/workshop-earth';
 import type { WorkshopView } from '@/src/lib/planet/workshop-server';
 import type { PocketWorldController } from '@/src/features/pocket-world/three/PocketWorldScene';
-import type { SpacePlanetConfig, WorldState } from '@/src/features/pocket-world/types/world';
+import type { WorldState } from '@/src/features/pocket-world/types/world';
 import type { WorldThemeId } from '@/src/features/pocket-world/types/themes';
 import type { Gate } from '@/src/features/pocket-world/ui/gate';
 import { formatXp } from '@/src/features/pocket-world/ui/lock';
-import { unlockIcon, unlockLabel, type Translate } from '@/src/features/pocket-world/ui/labels';
+import { TOOL_ICON, dyn, unlockIcon, unlockLabel, type Translate } from '@/src/features/pocket-world/ui/labels';
 import { ToolsPanel } from '@/src/features/pocket-world/ui/tools-panel';
 import { ViewPanel } from '@/src/features/pocket-world/ui/view-panel';
-import { ThemePanel } from '@/src/features/pocket-world/ui/theme-panel';
-import { SpacePanel, type SpaceActions } from '@/src/features/pocket-world/ui/space-panel';
 import { WorldPanel } from '@/src/features/pocket-world/ui/world-panel';
 import { UnlockList } from '@/src/features/pocket-world/ui/unlock-list';
 
-type Tab = 'tools' | 'view' | 'themes' | 'space' | 'world' | 'road';
-const TABS: { id: Tab; icon: string }[] = [
-    { id: 'tools', icon: '🛠️' },
-    { id: 'view', icon: '🎥' },
-    { id: 'themes', icon: '🎨' },
-    { id: 'space', icon: '🪐' },
-    { id: 'world', icon: '🏡' },
-    { id: 'road', icon: '🔓' },
+type Tab = 'tools' | 'view' | 'world' | 'road';
+const TABS: { id: Tab; icon: string; label: string; only3d?: boolean }[] = [
+    { id: 'tools', icon: '🌍', label: 'earth.tab.systems' },
+    { id: 'view', icon: '🎥', label: 'workshop.tab.view', only3d: true },
+    { id: 'world', icon: '🏡', label: 'workshop.tab.world', only3d: true },
+    { id: 'road', icon: '🔓', label: 'workshop.tab.road' },
 ];
 
-type Notice = { kind: 'locked'; id: string } | { kind: 'viewer' } | { kind: 'full' } | { kind: 'conflict' } | { kind: 'slots' };
+type Notice = { kind: 'locked'; id: string } | { kind: 'viewer' } | { kind: 'full' } | { kind: 'conflict' };
+type Chip = { tool: WorkshopToolId; fresh: boolean; more: number };
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+const EARTH: WorldThemeId = 'earth';
+const seenKey = (id: string) => `g9k-earth-open-${id}`;
 
-const initialState = (theme: string): WorldState => ({
+const initialState = (): WorldState => ({
     planetName: '',
     population: 0,
     happiness: 0,
     dayCount: 1,
     activeTool: 'tree',
     activeView: 'orb',
-    activeTheme: theme as WorldThemeId,
+    activeTheme: EARTH,
     interactionMode: 'spin',
     autoRotate: false,
     zoomPercent: 100,
@@ -70,13 +73,6 @@ const initialState = (theme: string): WorldState => ({
     objectCounts: { houses: 0, trees: 0, windmills: 0, lighthouses: 0, villagers: 0, sheep: 0, clouds: 0, flowers: 0, boats: 0 },
 });
 
-/** The three planets of the source's "sample constellation". */
-const SAMPLE: SpacePlanetConfig[] = [
-    { name: 'Hành Hỏa', x: 3.8, y: 1.4, z: -2.2, radius: 0.62, themeId: 'hoa', ringOverride: 'auto', seed: 17, spinSpeed: 0.42, orbitOrigin: false },
-    { name: 'Sao Thổ', x: -4.2, y: 2.0, z: -2.8, radius: 0.78, themeId: 'saturn', ringOverride: 'saturn', seed: 64, spinSpeed: 0.28, orbitOrigin: false },
-    { name: 'Tinh Tú · Thìn', x: 2.6, y: -0.8, z: 3.6, radius: 0.72, themeId: 'thin', ringOverride: 'zodiac', seed: 88, spinSpeed: 0.35, orbitOrigin: false },
-];
-
 export function PlanetWorkshop({ id }: { id: string }) {
     const { t: tr, locale } = useLanguage();
     const t = tr as Translate;
@@ -84,31 +80,35 @@ export function PlanetWorkshop({ id }: { id: string }) {
     const [error, setError] = useState<'sign_in' | 'not_found' | 'failed' | null>(null);
     const [loadKey, setLoadKey] = useState(0);
     const [can3d, setCan3d] = useState<boolean | null>(null);
+    const [mode, setMode] = useState<'2d' | '3d'>('2d');
     const [scene, setScene] = useState<'loading' | 'ready' | 'failed'>('loading');
     const [tab, setTab] = useState<Tab>('tools');
     const [sheetOpen, setSheetOpen] = useState(true);
     const [notice, setNotice] = useState<Notice | null>(null);
+    const [chip, setChip] = useState<Chip | null>(null);
     const [save, setSave] = useState<SaveState>('idle');
-    const [state, setState] = useState<WorldState>(() => initialState('meadow'));
+    const [state, setState] = useState<WorldState>(initialState);
     const [tool, setTool] = useState<WorkshopToolId | null>(null);
     const [named, setNamed] = useState('');
     const [actionCount, setActionCount] = useState(0);
-    const [hover, setHover] = useState<{ x: number; y: number; z: number } | null>(null);
-    const [draft, setDraftState] = useState<SpacePlanetConfig>({ name: 'Kepler X-01', x: 3.4, y: 1.2, z: -1.8, radius: 0.65, themeId: 'meadow', ringOverride: 'auto', seed: 42, spinSpeed: 0.35, orbitOrigin: false });
+    const [now, setNow] = useState(() => new Date());
 
     const box = useRef<HTMLDivElement>(null);
-    const worldRef = useRef<PocketWorldController | null>(null);
     const [world, setWorld] = useState<PocketWorldController | null>(null);
     const actions = useRef<SavedAction[]>([]);
     const customName = useRef('');
     const rev = useRef(0);
     const stateRef = useRef(state);
     stateRef.current = state;
-    const draftRef = useRef(draft);
-    draftRef.current = draft;
     const toolRef = useRef(tool);
     toolRef.current = tool;
     const lastSaved = useRef('');
+
+    // The real time, once a minute (the globe, the seasons and the clock).
+    useEffect(() => {
+        const timer = window.setInterval(() => setNow(new Date()), 60_000);
+        return () => window.clearInterval(timer);
+    }, []);
 
     // ── Data ──
     useEffect(() => {
@@ -125,8 +125,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                 setNamed(view.world.name);
                 rev.current = view.rev;
                 setActionCount(view.world.actions.length);
-                setDraftState((d) => ({ ...d, themeId: view.world.theme as WorldThemeId }));
-                setState(initialState(view.world.theme));
+                setState(initialState());
                 setData(view);
                 setError(null);
             })
@@ -138,29 +137,49 @@ export function PlanetWorkshop({ id }: { id: string }) {
 
     useEffect(() => setCan3d(canRender3d()), []);
 
-    const xp = data?.xp ?? 0;
-    const free = useMemo(() => freeThemes(data?.groupTheme, data?.world.theme), [data]);
+    const progress = useMemo(() => data?.progress ?? { xp: 0, target: 3000, peak: 0, done: false }, [data]);
     const member = data?.role === 'member';
-    const open = useCallback((uid: string) => isUnlocked(uid, xp, free), [xp, free]);
+    const open = useCallback((uid: string) => isUnlocked(uid, progress), [progress]);
     const openRef = useRef(open);
     openRef.current = open;
+
+    // Chíp greets tools that opened since this device last looked (members only, once each).
+    useEffect(() => {
+        if (!data || data.role !== 'member') return;
+        const openTools = TOOL_IDS.filter((tl) => isUnlocked(`tool:${tl}`, data.progress));
+        let seen: string[] | null = null;
+        try {
+            const raw = window.localStorage.getItem(seenKey(id));
+            seen = raw ? (JSON.parse(raw) as string[]) : null;
+        } catch {
+            seen = null;
+        }
+        try {
+            window.localStorage.setItem(seenKey(id), JSON.stringify(openTools));
+        } catch {
+            /* private mode: Chíp just stays quiet */
+        }
+        const fresh = seen ? openTools.filter((tl) => !seen.includes(tl)) : openTools.slice(-1);
+        if (fresh.length) setChip({ tool: fresh[fresh.length - 1], fresh: true, more: fresh.length - 1 });
+    }, [data, id]);
 
     const gate: Gate = useMemo(
         () => ({
             open,
-            need: (uid: string) => unlockXp(uid),
+            need: (uid: string) => needXp(uid, progress),
+            pct: (uid: string) => unlockOf(uid)?.pct ?? Infinity,
             locked: (uid: string) => setNotice({ kind: 'locked', id: uid }),
             canEdit: member,
             viewerOnly: () => setNotice({ kind: 'viewer' }),
             t,
             locale,
         }),
-        [open, member, t, locale],
+        [open, progress, member, t, locale],
     );
 
-    // ── The 3D scene ──
+    // ── The 3D scene, only after "Xem 3D" ──
     useEffect(() => {
-        if (!data || !can3d || !box.current) return;
+        if (mode !== '3d' || !data || !can3d || !box.current) return;
         let cancelled = false;
         let dispose: (() => void) | null = null;
         setScene('loading');
@@ -170,17 +189,12 @@ export function PlanetWorkshop({ id }: { id: string }) {
                 const w = new PocketWorldController(box.current, setState, { localSpacePlanets: false });
                 const saved = data.world;
                 w.setReadOnly(data.role !== 'member');
-                w.setWorldTheme(saved.theme as WorldThemeId, saved.name === '');
+                w.setWorldTheme(EARTH, saved.name === '');
+                w.setShowCoordinateAxes(false);
+                w.setRealSky(() => terrariumSky(new Date()));
                 if (saved.name) setState((s) => ({ ...s, planetName: saved.name }));
                 w.replaySurfaceActions(saved.actions);
                 if (saved.time !== 'auto') w.setTimeMode(saved.time);
-                for (const p of saved.planets) {
-                    w.createSpacePlanet(
-                        { name: p.name, x: p.x, y: p.y, z: p.z, radius: p.radius, themeId: p.themeId as WorldThemeId, ringOverride: p.ring, seed: p.seed, spinSpeed: p.spin, orbitOrigin: p.orbit },
-                        false,
-                    );
-                }
-                if (saved.planets.length === 0) w.setShowCoordinateAxes(false);
                 w.setSurfaceActionHooks(
                     (active) => {
                         const chosen = toolRef.current;
@@ -201,19 +215,8 @@ export function PlanetWorkshop({ id }: { id: string }) {
                         setActionCount(actions.current.length);
                     },
                 );
-                w.setCoordinateCallbacks(
-                    (x, y, z) => {
-                        const next = stateRef.current.spacePlanets.length + 1;
-                        if (!openRef.current(`slot:${next}`)) return setNotice({ kind: 'locked', id: `slot:${Math.min(next, 6)}` });
-                        const d = draftRef.current;
-                        w.createSpacePlanet({ ...d, name: d.name.trim() || 'Kepler', x, y, z }, false);
-                        setDraftState((p) => ({ ...p, x, y, z, seed: Math.floor(Math.random() * 900) + 1 }));
-                    },
-                    (coord) => setHover(coord),
-                );
                 // An upright phone: step back so the whole orb fits (as on the group page).
                 if (box.current.clientHeight > box.current.clientWidth) w.zoomBy(1 / 1.3);
-                worldRef.current = w;
                 setWorld(w);
                 lastSaved.current = '';
                 setScene('ready');
@@ -221,6 +224,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                 const lost = (e: Event) => {
                     e.preventDefault();
                     setScene('failed');
+                    setMode('2d');
                 };
                 canvas?.addEventListener('webglcontextlost', lost);
                 dispose = () => {
@@ -228,26 +232,26 @@ export function PlanetWorkshop({ id }: { id: string }) {
                     w.dispose();
                 };
             })
-            .catch(() => !cancelled && setScene('failed'));
+            .catch(() => {
+                if (cancelled) return;
+                setScene('failed');
+                setMode('2d');
+            });
         return () => {
             cancelled = true;
             dispose?.();
-            worldRef.current = null;
             setWorld(null);
         };
-    }, [data, can3d]);
+    }, [mode, data, can3d]);
 
     // ── Saving: what the group changed, debounced, checked again on the server ──
-    const snapshot = useCallback((): SavedWorld => {
-        const s = stateRef.current;
-        const planets = [...s.spacePlanets]
-            .sort((a, b) => a.createdAt - b.createdAt)
-            .map((p, i) => ({ slot: i + 1, name: cleanName(p.name, 24), x: p.x, y: p.y, z: p.z, radius: p.radius, themeId: p.themeId, ring: p.ringOverride, seed: Math.min(9999, Math.max(1, Math.round(p.seed))), spin: Math.min(2, Math.max(0, p.spinSpeed)), orbit: p.orbitOrigin }));
-        return { v: WORLD_VERSION, name: customName.current, theme: s.activeTheme, time: s.timeMode, actions: actions.current, planets };
-    }, []);
+    const snapshot = useCallback(
+        (): Omit<SavedWorld, 'peak'> => ({ v: WORLD_VERSION, name: customName.current, theme: 'earth', time: stateRef.current.timeMode, actions: actions.current }),
+        [],
+    );
 
     useEffect(() => {
-        if (!member || scene !== 'ready' || state.tourActive) return;
+        if (!member || mode !== '3d' || scene !== 'ready' || state.tourActive) return;
         const body = snapshot();
         const key = JSON.stringify(body);
         if (lastSaved.current === '') {
@@ -283,56 +287,31 @@ export function PlanetWorkshop({ id }: { id: string }) {
             }
         }, 1500);
         return () => window.clearTimeout(timer);
-    }, [state, actionCount, member, scene, id, snapshot]);
+    }, [state, actionCount, member, mode, scene, id, snapshot]);
 
     // ── Actions ──
     const selectTool = (next: WorkshopToolId) => {
+        setChip({ tool: next, fresh: false, more: 0 });
+        if (mode !== '3d') return;
         setTool(next);
         world?.setTool(next);
         world?.setInteractionMode('spin');
-    };
-    const selectTheme = (themeId: string) => {
-        world?.setWorldTheme(themeId as WorldThemeId, customName.current === '');
     };
     const rename = (raw: string) => {
         const name = cleanName(raw);
         customName.current = name;
         setNamed(name);
-        const theme = PLANET_THEMES.find((p) => p.id === stateRef.current.activeTheme);
-        setState((s) => ({ ...s, planetName: name || (theme ? planetName(theme, 'en') : s.planetName) }));
-        if (!name) world?.setWorldTheme(stateRef.current.activeTheme, true);
-    };
-    const space: SpaceActions = {
-        create: (config) => {
-            const next = state.spacePlanets.length + 1;
-            if (next > 6) return setNotice({ kind: 'slots' });
-            if (!open(`slot:${next}`)) return setNotice({ kind: 'locked', id: `slot:${next}` });
-            if (!open(`theme:${config.themeId}`)) return setNotice({ kind: 'locked', id: `theme:${config.themeId}` });
-            if (!['auto', 'none'].includes(config.ringOverride) && !open(`ring:${config.ringOverride}`)) return setNotice({ kind: 'locked', id: `ring:${config.ringOverride}` });
-            world?.createSpacePlanet({ ...config, name: config.name.trim() || 'Kepler' }, true);
-        },
-        update: (pid, patch) => {
-            if (patch.themeId && !open(`theme:${patch.themeId}`)) return setNotice({ kind: 'locked', id: `theme:${patch.themeId}` });
-            if (patch.ringOverride && !['auto', 'none'].includes(patch.ringOverride) && !open(`ring:${patch.ringOverride}`)) return setNotice({ kind: 'locked', id: `ring:${patch.ringOverride}` });
-            world?.updateSpacePlanet(pid, patch);
-        },
-        remove: (pid) => world?.removeSpacePlanet(pid),
-        focus: (pid) => world?.focusSpacePlanet(pid),
-        frameAll: () => world?.frameWholeCoordinateSystem(),
-        toggleAxes: (on) => world?.setShowCoordinateAxes(on),
-        togglePlacement: (on) => world?.setCoordinatePlacementMode(on, draft.y, draft.radius),
-        sample: () => {
-            if (!open('action:sample')) return setNotice({ kind: 'locked', id: 'action:sample' });
-            for (const p of SAMPLE) world?.createSpacePlanet(p, false);
-            world?.frameWholeCoordinateSystem();
-        },
-    };
-    const setDraft = (next: SpacePlanetConfig) => {
-        setDraftState(next);
-        if (state.coordinatePlacementMode) world?.setCoordinatePlacementMode(true, next.y, next.radius);
+        setState((s) => ({ ...s, planetName: name || t('earth.title') }));
+        if (!name) world?.setWorldTheme(EARTH, true);
     };
 
-    // Notices fade on their own.
+    // Chíp's line stays long enough to read, then steps aside; notices fade on their own.
+    useEffect(() => {
+        if (!chip) return;
+        const timer = window.setTimeout(() => setChip(null), 14000);
+        return () => window.clearTimeout(timer);
+    }, [chip]);
+
     useEffect(() => {
         if (!notice) return;
         const timer = window.setTimeout(() => setNotice(null), notice.kind === 'locked' ? 7000 : 4500);
@@ -343,176 +322,230 @@ export function PlanetWorkshop({ id }: { id: string }) {
     if (error) {
         const msg = error === 'sign_in' ? t('workshop.err.signIn') : error === 'not_found' ? t('workshop.err.notFound') : t('workshop.err.failed');
         return (
-            <div className="mx-auto max-w-md px-4 py-24 text-center">
+            <div className="mx-auto max-w-md px-4 py-24 text-center text-white">
                 <p className="text-base">{msg}</p>
-                <Link href={error === 'sign_in' ? '/auth/sign-in' : '/friends'} className="mt-4 inline-flex h-11 items-center rounded-full bg-stone-900 px-5 text-sm font-semibold text-white dark:bg-white dark:text-stone-900">
+                <Link href={error === 'sign_in' ? '/auth/sign-in' : '/friends'} className="mt-4 inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-stone-900">
                     {error === 'sign_in' ? t('workshop.signIn') : t('workshop.back')}
                 </Link>
             </div>
         );
     }
 
-    const progress = unlockProgress(xp, free);
-    const theme = PLANET_THEMES.find((p) => p.id === (data?.world.theme ?? 'meadow')) ?? PLANET_THEMES[0];
-    const shown = PLANET_THEMES.find((p) => p.id === state.activeTheme) ?? theme;
-    // The scene names an unnamed planet in English; show the theme's name in the reader's language.
-    const title = named || planetName(shown, locale);
-    const flat = can3d === false || scene === 'failed';
+    const pct = share(progress);
+    const items = unlockProgress(progress);
+    const title = named || t('earth.title');
+    const is3d = mode === '3d' && can3d === true;
+    const vnDay = sunElevation(now) > -0.833;
 
-    return (
-        <div className="fixed inset-0 z-40 flex h-[100dvh] w-full flex-col overflow-hidden bg-stone-950 text-stone-900 dark:text-stone-100 md:flex-row">
-            {/* Planet */}
-            <div className="relative min-h-0 flex-1">
-                {flat && data ? (
-                    // Weak phone or no WebGL: the HD picture of the same scene, nothing of three.js.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                        src={planetImage(theme.id, 600)}
-                        srcSet={`${planetImage(theme.id, 600)} 600w, ${planetImage(theme.id, 1200)} 1200w`}
-                        sizes="(min-width: 768px) 60vw, 100vw"
-                        alt={t('planet.alt', { name: planetName(theme, locale), group: data.group.name })}
-                        className="absolute inset-0 h-full w-full object-cover"
-                    />
-                ) : (
-                    <div ref={box} className="absolute inset-0 touch-none" aria-label={t('workshop.canvas')} />
-                )}
-                {!flat && scene === 'loading' ? <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-white/80">{t('planet.loading')}</p> : null}
-
-                <header className="pointer-events-none absolute inset-x-0 top-0 space-y-2 bg-gradient-to-b from-black/70 to-transparent p-3 pb-8 pt-[max(0.75rem,env(safe-area-inset-top))] text-white">
-                    <div className="flex items-center gap-2">
-                        <Link href={`/friends/${id}`} aria-label={t('workshop.back')} className="pointer-events-auto flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white/90 text-lg text-stone-900">
-                            ←
-                        </Link>
-                        <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs text-white/80">{data ? `${data.group.name} · ${t('workshop.title')}` : t('workshop.title')}</p>
-                            <h1 className="truncate text-base font-semibold">{data ? title : '…'}</h1>
-                        </div>
-                        <span className="flex-none rounded-full bg-amber-300 px-3 py-1 text-sm font-bold text-stone-900">{t('workshop.xp', { xp: formatXp(xp) })}</span>
-                    </div>
-                    <div className="pointer-events-auto">
-                        <div className="flex items-center justify-between text-xs">
-                            <span>{t('workshop.progress', { done: progress.done, total: progress.total })}</span>
-                            <span className="text-white/80">
-                                {!member && data ? t('workshop.viewing') : save === 'saving' ? t('workshop.saving') : save === 'saved' ? t('workshop.saved') : save === 'error' ? t('workshop.saveFailed') : ''}
-                            </span>
-                        </div>
-                        <div
-                            className="mt-1 h-2 overflow-hidden rounded-full bg-white/25"
-                            role="progressbar"
-                            aria-valuemin={0}
-                            aria-valuemax={progress.total}
-                            aria-valuenow={progress.done}
-                            aria-label={t('workshop.progress', { done: progress.done, total: progress.total })}
-                        >
-                            <div className="h-full rounded-full bg-emerald-400" style={{ width: `${(100 * progress.done) / Math.max(1, progress.total)}%` }} />
-                        </div>
-                    </div>
-                </header>
-
-                {state.focusedPlanetId && !flat ? (
-                    <button type="button" onClick={() => world?.focusSpacePlanet(null)} className="absolute left-1/2 top-28 h-11 -translate-x-1/2 rounded-full bg-white/90 px-4 text-sm font-medium text-stone-900">
-                        🏠 {t('workshop.space.home')}
+    const header = (
+        <header className={`${is3d ? 'pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent pb-8' : ''} space-y-2 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white`}>
+            <div className="flex items-center gap-2">
+                <Link href={`/friends/${id}`} aria-label={t('workshop.back')} className="pointer-events-auto flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white/90 text-lg text-stone-900">
+                    ←
+                </Link>
+                <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs text-white/80">{data ? `${data.group.name} · ${t('earth.title')}` : t('earth.title')}</p>
+                    <h1 className="truncate text-base font-semibold">{data ? title : '…'}</h1>
+                </div>
+                {is3d ? (
+                    <button type="button" onClick={() => setMode('2d')} className="pointer-events-auto h-11 flex-none rounded-full bg-white/90 px-4 text-sm font-semibold text-stone-900">
+                        {t('earth.close2d')}
                     </button>
                 ) : null}
-
-                {notice ? (
-                    <div role="status" className="absolute inset-x-3 bottom-3 mx-auto max-w-md rounded-2xl bg-white p-3 text-sm text-stone-900 shadow-xl dark:bg-stone-800 dark:text-stone-100">
-                        <NoticeBody notice={notice} t={t} locale={locale} xp={xp} free={free} groupId={id} />
-                        <button type="button" onClick={() => setNotice(null)} aria-label={t('planet.close')} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-stone-500">
-                            ✕
-                        </button>
-                    </div>
-                ) : null}
             </div>
+            <div className="pointer-events-auto">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold">{progress.done ? t('earth.stageDone') : t('earth.stage', { pct })}</span>
+                    <span className="text-white/80">
+                        {!member && data ? t('workshop.viewing') : save === 'saving' ? t('workshop.saving') : save === 'saved' ? t('workshop.saved') : save === 'error' ? t('workshop.saveFailed') : t('earth.stageXp', { have: formatXp(progress.xp), target: formatXp(progress.target) })}
+                    </span>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t('earth.stage', { pct })}>
+                    <div className="h-full rounded-full bg-emerald-400" style={{ width: `${pct}%` }} />
+                </div>
+                <p className="mt-1 text-[11px] text-white/70">{t('earth.progress', { done: items.done, total: items.total })}</p>
+            </div>
+        </header>
+    );
 
-            {/* Panels */}
-            <aside className={`flex min-h-0 flex-col bg-white dark:bg-stone-900 md:h-full md:max-h-none md:w-[380px] md:border-l md:border-stone-200 ${sheetOpen ? 'max-h-[46dvh]' : ''}`}>
-                <nav hidden={flat} className="grid flex-none grid-cols-6 border-b border-stone-200 dark:border-stone-700" aria-label={t('workshop.title')}>
-                    {TABS.map((tb) => (
-                        <button
-                            key={tb.id}
-                            type="button"
-                            aria-pressed={tab === tb.id}
-                            onClick={() => {
-                                if (tab === tb.id) setSheetOpen((o) => !o);
-                                else {
-                                    setTab(tb.id);
-                                    setSheetOpen(true);
-                                }
-                            }}
-                            className={`flex min-h-12 flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] leading-tight ${tab === tb.id ? 'font-semibold text-emerald-700 dark:text-emerald-400' : 'text-stone-600 dark:text-stone-300'}`}
-                        >
-                            <span aria-hidden="true" className="text-base">
-                                {tb.icon}
-                            </span>
-                            <span className="max-w-full truncate">{t(`workshop.tab.${tb.id}` as Parameters<Translate>[0])}</span>
-                        </button>
-                    ))}
-                </nav>
-                {sheetOpen ? (
-                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-                        {!data ? (
-                            <p className="text-sm text-stone-500">{t('planet.loading')}</p>
-                        ) : flat && tab !== 'road' ? (
-                            <div className="space-y-3">
-                                <p className="text-sm text-stone-600 dark:text-stone-300">{t('workshop.flat')}</p>
-                                <UnlockList gate={gate} />
-                            </div>
-                        ) : tab === 'tools' ? (
-                            <ToolsPanel gate={gate} activeTool={tool} onSelect={selectTool} actions={actionCount} />
-                        ) : tab === 'view' ? (
-                            <ViewPanel gate={gate} world={world} state={state} />
-                        ) : tab === 'themes' ? (
-                            <ThemePanel gate={gate} activeTheme={state.activeTheme} onSelect={selectTheme} />
-                        ) : tab === 'space' ? (
-                            <SpacePanel
-                                gate={gate}
-                                planets={state.spacePlanets}
-                                focusedId={state.focusedPlanetId}
-                                showAxes={state.showCoordinateAxes}
-                                placement={state.coordinatePlacementMode}
-                                hover={hover}
-                                draft={draft}
-                                setDraft={setDraft}
-                                actions={space}
-                            />
-                        ) : tab === 'world' ? (
-                            <WorldPanel
-                                gate={gate}
-                                state={{ ...state, planetName: title }}
-                                onRename={rename}
-                                onGrow={() => world?.triggerGrowVillage()}
-                                onTour={() => (state.tourActive ? world?.stopTour() : world?.startTour())}
-                            />
-                        ) : (
-                            <div className="space-y-3">
-                                <p className="text-sm text-stone-600 dark:text-stone-300">{t('workshop.road', { cap: DAILY_CAP })}</p>
-                                <UnlockList gate={gate} />
-                            </div>
-                        )}
+    const panel = (
+        <>
+            <nav className="grid flex-none border-b border-stone-200 dark:border-stone-700" style={{ gridTemplateColumns: `repeat(${TABS.filter((x) => is3d || !x.only3d).length}, minmax(0, 1fr))` }} aria-label={t('earth.title')}>
+                {TABS.filter((x) => is3d || !x.only3d).map((tb) => (
+                    <button
+                        key={tb.id}
+                        type="button"
+                        aria-pressed={tab === tb.id}
+                        onClick={() => {
+                            if (tab === tb.id) setSheetOpen((o) => !o);
+                            else {
+                                setTab(tb.id);
+                                setSheetOpen(true);
+                            }
+                        }}
+                        className={`flex min-h-12 flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] leading-tight ${tab === tb.id ? 'font-semibold text-emerald-700 dark:text-emerald-400' : 'text-stone-600 dark:text-stone-300'}`}
+                    >
+                        <span aria-hidden="true" className="text-base">
+                            {tb.icon}
+                        </span>
+                        <span className="max-w-full truncate">{t(dyn(tb.label))}</span>
+                    </button>
+                ))}
+            </nav>
+            {sheetOpen ? (
+                <div className={`min-h-0 flex-1 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${is3d ? 'overflow-y-auto overscroll-contain' : 'md:overflow-y-auto'}`}>
+                    {!data ? (
+                        <p className="text-sm text-stone-500">{t('planet.loading')}</p>
+                    ) : tab === 'tools' || (!is3d && tab !== 'road') ? (
+                        <ToolsPanel gate={gate} activeTool={is3d ? tool : chip?.tool ?? null} onSelect={selectTool} actions={actionCount} placing={is3d} />
+                    ) : tab === 'view' ? (
+                        <ViewPanel gate={gate} world={world} state={state} />
+                    ) : tab === 'world' ? (
+                        <WorldPanel
+                            gate={gate}
+                            state={{ ...state, planetName: title }}
+                            onRename={rename}
+                            onGrow={() => world?.triggerGrowVillage()}
+                            onTour={() => (state.tourActive ? world?.stopTour() : world?.startTour())}
+                        />
+                    ) : (
+                        <div className="space-y-3">
+                            <p className="text-sm text-stone-600 dark:text-stone-300">
+                                {t('earth.road', { target: formatXp(progress.target), members: Math.min(6, Math.max(2, data.members)) })} {t('workshop.howTo', { cap: DAILY_CAP })}
+                            </p>
+                            <UnlockList gate={gate} />
+                        </div>
+                    )}
+                </div>
+            ) : null}
+        </>
+    );
+
+    const bubbles = (
+        <div className={`${is3d ? 'absolute' : 'fixed z-40'} inset-x-3 bottom-3 mx-auto max-w-md space-y-2`}>
+            {chip ? (
+                <div role="status" className="relative flex gap-2 rounded-2xl bg-white p-3 pr-12 text-sm text-stone-900 shadow-xl dark:bg-stone-800 dark:text-stone-100">
+                    <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-sky-100 text-lg dark:bg-sky-900">
+                        🤖
+                    </span>
+                    <div className="min-w-0 space-y-0.5">
+                        <p className="text-xs font-semibold text-sky-700 dark:text-sky-300">
+                            {t('earth.chip')} · {TOOL_ICON[chip.tool]} {chip.fresh ? t('earth.newItem', { name: t(dyn(`workshop.tool.${chip.tool}`)) }) : t(dyn(`workshop.tool.${chip.tool}`))}
+                            {chip.more > 0 ? ` ${t('earth.moreNew', { n: chip.more })}` : ''}
+                        </p>
+                        <p>{t(dyn(`earth.chip.${chip.tool}`))}</p>
+                        {!is3d && open(`tool:${chip.tool}`) && can3d ? <p className="text-xs text-stone-500 dark:text-stone-400">{t('earth.place3d')}</p> : null}
                     </div>
-                ) : null}
-            </aside>
+                    <button type="button" onClick={() => setChip(null)} aria-label={t('planet.close')} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-stone-500">
+                        ✕
+                    </button>
+                </div>
+            ) : null}
+            {notice ? (
+                <div role="status" className="relative rounded-2xl bg-white p-3 text-sm text-stone-900 shadow-xl dark:bg-stone-800 dark:text-stone-100">
+                    <NoticeBody notice={notice} t={t} locale={locale} progress={progress} groupId={id} />
+                    <button type="button" onClick={() => setNotice(null)} aria-label={t('planet.close')} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-stone-500">
+                        ✕
+                    </button>
+                </div>
+            ) : null}
+        </div>
+    );
+
+    if (is3d) {
+        return (
+            <div className="fixed inset-0 z-40 flex h-[100dvh] w-full flex-col overflow-hidden bg-stone-950 text-stone-900 dark:text-stone-100 md:flex-row">
+                <div className="relative min-h-0 flex-1">
+                    <div ref={box} className="absolute inset-0 touch-none" aria-label={t('workshop.canvas')} />
+                    {scene === 'loading' ? <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-white/80">{t('planet.loading')}</p> : null}
+                    {header}
+                    {state.timeMode === 'auto' && scene === 'ready' ? (
+                        <p className="pointer-events-none absolute inset-x-3 top-32 mx-auto w-fit max-w-full rounded-full bg-black/50 px-3 py-1 text-center text-[11px] text-white/90">
+                            🕰️ {t('earth.now.clock', { time: vietnamClock(now) })} · {t('earth.sky3d')}
+                        </p>
+                    ) : null}
+                    {bubbles}
+                </div>
+                <aside className={`flex min-h-0 flex-col bg-white dark:bg-stone-900 md:h-full md:max-h-none md:w-[380px] md:border-l md:border-stone-200 ${sheetOpen ? 'max-h-[46dvh]' : ''}`}>{panel}</aside>
+            </div>
+        );
+    }
+
+    // 2D: a normal page that scrolls; the globe and the seasons first, the systems beside them on a laptop.
+    return (
+        <div className="min-h-[100dvh] bg-gradient-to-b from-[#07102a] via-[#0b1736] to-stone-950 pb-28">
+            <div className="mx-auto max-w-[1280px]">
+                {header}
+                <div className="grid gap-4 px-3 md:grid-cols-[minmax(0,1fr)_380px] lg:px-4">
+                    <div className="grid content-start gap-4 lg:grid-cols-2">
+                        <section className="rounded-3xl bg-white/5 p-3 text-white ring-1 ring-white/10">
+                            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm">
+                                <span className="font-semibold">🕰️ {t('earth.now.clock', { time: vietnamClock(now) })}</span>
+                                <span className="text-white/80">{vnDay ? `☀️ ${t('earth.now.day')}` : `🌙 ${t('earth.now.night')}`}</span>
+                            </div>
+                            <EarthGlobe2d
+                                at={now}
+                                className="mx-auto mt-2 max-w-[440px]"
+                                labels={{
+                                    alt: t('earth.globe.alt'),
+                                    vietnam: t('earth.globe.vn'),
+                                    sun: t('earth.globe.sun'),
+                                    tropic: t('earth.globe.tropic'),
+                                    equator: t('earth.globe.equator'),
+                                    drag: t('earth.globe.drag'),
+                                }}
+                            />
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                                {can3d ? (
+                                    <button type="button" onClick={() => setMode('3d')} className="flex h-11 items-center rounded-full bg-emerald-500 px-5 text-sm font-semibold text-stone-950 shadow">
+                                        {t('earth.open3d')}
+                                    </button>
+                                ) : can3d === false ? (
+                                    <p className="text-xs text-white/75">{t('earth.no3d')}</p>
+                                ) : (
+                                    <span />
+                                )}
+                                <span className="text-[11px] text-white/60">{t('earth.globe.credit')}</span>
+                            </div>
+                        </section>
+                        <section className="rounded-3xl bg-white/5 p-3 text-white ring-1 ring-white/10">
+                            <h2 className="px-1 text-base font-semibold">{t('earth.season.title')}</h2>
+                            <EarthSeasons at={now} t={t} locale={locale} />
+                            <p className="mt-3 flex gap-2 rounded-2xl bg-sky-950/60 p-2.5 text-sm">
+                                <span aria-hidden="true">🤖</span>
+                                <span>
+                                    <span className="font-semibold text-sky-300">{t('earth.chip')}: </span>
+                                    {t('earth.season.chip')}
+                                </span>
+                            </p>
+                        </section>
+                    </div>
+                    <aside className="flex flex-col overflow-hidden rounded-3xl bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100 md:sticky md:top-3 md:max-h-[calc(100dvh-1.5rem)] md:self-start">
+                        <h2 className="px-3 pt-3 text-base font-semibold">{t('earth.systems')}</h2>
+                        {panel}
+                    </aside>
+                </div>
+            </div>
+            {bubbles}
         </div>
     );
 }
 
-function NoticeBody({ notice, t, locale, xp, free, groupId }: { notice: Notice; t: Translate; locale: string; xp: number; free: ReadonlySet<string>; groupId: string }) {
+function NoticeBody({ notice, t, locale, progress, groupId }: { notice: Notice; t: Translate; locale: string; progress: WorkshopView['progress']; groupId: string }) {
     if (notice.kind === 'viewer') return <p className="pr-8">{t('workshop.viewerHint')}</p>;
     if (notice.kind === 'full') return <p className="pr-8">{t('workshop.full', { max: MAX_ACTIONS })}</p>;
     if (notice.kind === 'conflict') return <p className="pr-8">{t('workshop.conflict')}</p>;
-    if (notice.kind === 'slots') return <p className="pr-8">{t('workshop.slotsFull')}</p>;
     const label = unlockLabel(notice.id, t, locale);
     if (notice.id.startsWith('soon:')) return <p className="pr-8">{t('workshop.soon.note')}</p>;
-    const need = unlockXp(notice.id);
-    const missing = missingXp(notice.id, xp, free);
+    const u = unlockOf(notice.id);
+    const missing = missingXp(notice.id, progress);
     return (
         <div className="space-y-2 pr-8">
             <p className="font-semibold">
                 <span aria-hidden="true">🔒 {unlockIcon(notice.id)} </span>
-                {t('workshop.lockedTitle', { name: label, xp: formatXp(need) })}
+                {u ? t('earth.lockedTitle', { name: label, pct: u.pct }) : label}
             </p>
-            <p>{t('workshop.missing', { have: formatXp(xp), missing: formatXp(missing) })}</p>
+            <p>{t('workshop.missing', { have: formatXp(progress.xp), missing: formatXp(missing) })}</p>
             <p className="text-stone-600 dark:text-stone-300">{t('workshop.howTo', { cap: DAILY_CAP })}</p>
             <div className="flex flex-wrap gap-2">
                 <Link href="/" className="inline-flex h-11 items-center rounded-full bg-emerald-600 px-4 text-sm font-semibold text-white">

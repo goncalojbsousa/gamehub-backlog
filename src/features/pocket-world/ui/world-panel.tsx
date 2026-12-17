@@ -72,6 +72,7 @@ export function WorldPanel({
                         label={t('workshop.rename', { name: state.planetName })}
                         locked={!gate.open('menu:rename')}
                         xp={gate.need('menu:rename')}
+                        pct={gate.pct('menu:rename')}
                         onLocked={() => gate.locked('menu:rename')}
                         onClick={() => {
                             if (!gate.canEdit) return gate.viewerOnly();
@@ -99,11 +100,11 @@ export function WorldPanel({
 
             <Section title={t('workshop.more')} gate={gate}>
                 <div className="grid gap-2">
-                    <LockButton t={t} label={t('workshop.action.grow')} locked={!gate.open('action:grow')} xp={gate.need('action:grow')} onLocked={() => gate.locked('action:grow')} onClick={() => (gate.canEdit ? onGrow() : gate.viewerOnly())}>
+                    <LockButton t={t} label={t('workshop.action.grow')} locked={!gate.open('action:grow')} xp={gate.need('action:grow')} pct={gate.pct('action:grow')} onLocked={() => gate.locked('action:grow')} onClick={() => (gate.canEdit ? onGrow() : gate.viewerOnly())}>
                         <span aria-hidden="true">🌱</span>
                         <span className="min-w-0 flex-1">{t('workshop.action.grow')}</span>
                     </LockButton>
-                    <LockButton t={t} label={t('workshop.action.tour')} locked={!gate.open('action:tour')} xp={gate.need('action:tour')} onLocked={() => gate.locked('action:tour')} onClick={onTour} active={state.tourActive}>
+                    <LockButton t={t} label={t('workshop.action.tour')} locked={!gate.open('action:tour')} xp={gate.need('action:tour')} pct={gate.pct('action:tour')} onLocked={() => gate.locked('action:tour')} onClick={onTour} active={state.tourActive}>
                         <span aria-hidden="true">🎬</span>
                         <span className="min-w-0 flex-1">{state.tourActive ? t('workshop.tourStop', { s: Math.max(0, Math.ceil(30 - state.tourElapsed)) }) : t('workshop.action.tour')}</span>
                     </LockButton>

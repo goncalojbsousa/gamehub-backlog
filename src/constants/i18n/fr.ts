@@ -4275,6 +4275,174 @@ const fr: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "La Terre de notre groupe",
+    "earth.stage":
+        "Étape 1 · Terre · {pct} %",
+    "earth.stageXp":
+        "{have} / {target} XP du groupe",
+    "earth.stageDone":
+        "Votre groupe a fini l’étape Terre : tout est ouvert.",
+    "earth.open3d":
+        "Voir en 3D et construire",
+    "earth.close2d":
+        "Retour en 2D",
+    "earth.no3d":
+        "Cet appareil affiche la 2D pour rester rapide. Ouvrez-la sur un appareil plus puissant pour construire.",
+    "earth.globe.alt":
+        "Le globe en ce moment : la moitié claire est le jour, la moitié sombre la nuit.",
+    "earth.globe.vn":
+        "Viêt Nam",
+    "earth.globe.sun":
+        "Soleil au zénith",
+    "earth.globe.tropic":
+        "Tropique",
+    "earth.globe.equator":
+        "Équateur",
+    "earth.globe.drag":
+        "Faites glisser pour tourner le globe",
+    "earth.globe.credit":
+        "Image : NASA Blue Marble",
+    "earth.now.clock":
+        "Heure du Viêt Nam {time}",
+    "earth.now.day":
+        "Il fait jour au Viêt Nam",
+    "earth.now.night":
+        "Il fait nuit au Viêt Nam",
+    "earth.season.title":
+        "Pourquoi il y a des saisons",
+    "earth.season.spring":
+        "printemps",
+    "earth.season.summer":
+        "été",
+    "earth.season.autumn":
+        "automne",
+    "earth.season.winter":
+        "hiver",
+    "earth.season.now":
+        "L’hémisphère Nord est en {season} (astronomique)",
+    "earth.season.next":
+        "Encore {days} jours avant l’{event}",
+    "earth.season.today":
+        "Aujourd’hui, c’est l’{event}",
+    "earth.event.0":
+        "équinoxe de mars",
+    "earth.event.1":
+        "solstice de juin",
+    "earth.event.2":
+        "équinoxe de septembre",
+    "earth.event.3":
+        "solstice de décembre",
+    "earth.season.dayLength":
+        "Au Viêt Nam, le jour dure {h} h {m} min",
+    "earth.season.overhead":
+        "Le Soleil est à la verticale de la latitude {lat}° {hemi}",
+    "earth.hemi.n":
+        "N",
+    "earth.hemi.s":
+        "S",
+    "earth.season.alt":
+        "La Terre tourne autour du Soleil, son axe toujours incliné de 23,44° du même côté.",
+    "earth.season.sun":
+        "Soleil",
+    "earth.season.axis":
+        "Axe incliné de 23,44°",
+    "earth.season.chip":
+        "L’inclinaison penche le Nord vers le Soleil, puis l’en éloigne.",
+    "earth.systems":
+        "Les 5 systèmes de la Terre",
+    "earth.system.wind":
+        "Vent et soleil",
+    "earth.system.water":
+        "Eau",
+    "earth.system.life":
+        "Vie",
+    "earth.system.daynight":
+        "Jour, nuit et saisons",
+    "earth.system.people":
+        "Humains",
+    "earth.learn.wind":
+        "Le soleil chauffe la terre et la mer inégalement, ce qui crée le vent.",
+    "earth.learn.water":
+        "L’eau s’évapore, forme des nuages, tombe en pluie et coule vers la mer.",
+    "earth.learn.life":
+        "Les abeilles pollinisent, les forêts gardent l’eau, les plantes donnent l’oxygène.",
+    "earth.learn.daynight":
+        "La rotation fait le jour et la nuit ; l’axe incliné fait les saisons.",
+    "earth.learn.people":
+        "Un village qui grandit a besoin de la forêt : garder la forêt, c’est garder la pluie.",
+    "earth.systemCount":
+        "{done}/{total} objets",
+    "earth.chip":
+        "Chip",
+    "earth.chip.raise":
+        "Au soleil, la terre chauffe plus vite que la mer. Le jour, une brise souffle de la mer vers la terre.",
+    "earth.chip.lower":
+        "La nuit, la mer reste plus chaude que la terre. Le vent tourne et souffle vers la mer.",
+    "earth.chip.windmill":
+        "Le vent, c’est de l’air qui bouge. Le moulin transforme sa poussée en rotation.",
+    "earth.chip.sailboat":
+        "Les voiles attrapent le vent pour pousser le bateau. Le Viêt Nam a une mousson du nord-est en hiver, du sud-ouest en été.",
+    "earth.chip.balloon":
+        "L’air chaud est plus léger : il monte et emporte la montgolfière.",
+    "earth.chip.cloud":
+        "Le soleil fait s’évaporer l’eau. En altitude, la vapeur refroidit en nuages ; trop lourds, ils donnent la pluie.",
+    "earth.chip.mountain":
+        "Le vent pousse les nuages sur la montagne. En montant, ils refroidissent et il pleut.",
+    "earth.chip.snowcloud":
+        "En altitude, il fait si froid que l’eau gèle en neige. L’eau a trois états : solide, liquide, gaz.",
+    "earth.chip.lake":
+        "La pluie fait des ruisseaux, les ruisseaux des rivières, les rivières vont à la mer. Puis le soleil évapore l’eau à nouveau.",
+    "earth.chip.rainbow":
+        "Un arc-en-ciel demande du soleil et des gouttes de pluie. Chaque goutte sépare la lumière en plusieurs couleurs.",
+    "earth.chip.tree":
+        "Les arbres poussent avec la lumière, l’eau et le CO₂. Ils libèrent l’oxygène que nous respirons.",
+    "earth.chip.flower":
+        "Les fleurs offrent du nectar aux abeilles et aux papillons. Ceux-ci portent le pollen vers d’autres fleurs.",
+    "earth.chip.sheep":
+        "Les moutons mangent l’herbe, qui pousse grâce au soleil. L’énergie du Soleil passe de l’herbe au mouton.",
+    "earth.chip.beehive":
+        "Les abeilles portent le pollen de fleur en fleur. Grâce à cette pollinisation, les plantes donnent des fruits.",
+    "earth.chip.duck":
+        "Cygnes et canards ont besoin d’un lac propre. La forêt garde l’eau pour que le lac ne s’assèche pas.",
+    "earth.chip.lighthouse":
+        "La Terre fait un tour sur elle-même par jour. La moitié tournée loin du Soleil a la nuit, et le phare s’allume.",
+    "earth.chip.shootingstar":
+        "Une étoile filante est un petit caillou venu de l’espace. Il brûle en entrant dans l’air.",
+    "earth.chip.remove":
+        "Dégagez l’ancien terrain pour bâtir du neuf. Pensez à garder la forêt !",
+    "earth.chip.villager":
+        "Les villageois ont besoin d’eau propre, d’une bonne terre et de la forêt pour vivre.",
+    "earth.chip.house":
+        "La première maison ! Les villages naissent près de l’eau et des forêts.",
+    "earth.chip.campfire":
+        "Le feu a besoin d’oxygène. L’air contient environ 78 % d’azote et 21 % d’oxygène.",
+    "earth.chip.lantern":
+        "Les lanternes s’allument quand le village passe dans la moitié sombre de la Terre.",
+    "earth.chip.dock":
+        "Le quai relie le village à la mer. Les bateaux partent quand le vent est bon.",
+    "earth.chip.watchtower":
+        "Depuis la tour, on voit la forêt. Garder la forêt, c’est garder la pluie du village.",
+    "earth.newItem":
+        "Nouveau : {name}",
+    "earth.moreNew":
+        "et {n} autres",
+    "earth.place3d":
+        "Touchez « Voir en 3D » pour placer cet objet sur la Terre.",
+    "earth.time.real":
+        "Heure réelle",
+    "earth.needPct":
+        "{pct} % · {xp} XP",
+    "earth.lockedTitle":
+        "{name} s’ouvre quand le groupe atteint {pct} % de l’étape 1",
+    "earth.road":
+        "Chaque objet s’ouvre quand le groupe atteint une part du but de l’étape 1 ({target} XP pour {members} joueurs). Ce qui est ouvert ne se referme jamais.",
+    "earth.tab.systems":
+        "Systèmes",
+    "earth.sky3d":
+        "Soleil et Lune à leur vraie place en ce moment · axe incliné de 23,44°",
+    "earth.progress":
+        "{done}/{total} objets de la Terre ouverts",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 

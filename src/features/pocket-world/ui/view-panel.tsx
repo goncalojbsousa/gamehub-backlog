@@ -17,7 +17,7 @@ import { Section } from './section';
 
 const STEP = Math.PI / 8; // 22.5° a tap, as in the source
 const ORIENTATIONS: PlanetOrientationPreset[] = ['front', 'back', 'left', 'right', 'top', 'bottom'];
-const TIME_ICON: Record<TimeMode, string> = { auto: '🔄', day: '☀️', twilight: '🌇', night: '🌙' };
+const TIME_ICON: Record<TimeMode, string> = { auto: '🕰️', day: '☀️', twilight: '🌇', night: '🌙' };
 
 /** Tap: one step. Hold: keeps turning (the source's HoldActionButton). */
 function HoldButton({ label, onTap, onHold, disabled, children }: { label: string; onTap: () => void; onHold: (dt: number) => void; disabled: boolean; children: ReactNode }) {
@@ -85,7 +85,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
         else world?.rotateWorldBy(yaw * dt, pitch * dt, roll * dt, false);
     };
     const nav = (id: string, label: string, active: boolean, run: () => void, icon: ReactNode) => (
-        <LockButton key={id} t={t} label={label} locked={!navOpen} xp={gate.need('menu:nav')} onLocked={() => gate.locked('menu:nav')} onClick={run} active={active}>
+        <LockButton key={id} t={t} label={label} locked={!navOpen} xp={gate.need('menu:nav')} pct={gate.pct('menu:nav')} onLocked={() => gate.locked('menu:nav')} onClick={run} active={active}>
             <span aria-hidden="true">{icon}</span>
             <span className="min-w-0 flex-1 leading-tight">{label}</span>
         </LockButton>
@@ -106,6 +106,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                                 label={label}
                                 locked={!menuOpen || !gate.open(id)}
                                 xp={Math.max(gate.need(id), gate.need('menu:views'))}
+                                pct={Math.max(gate.pct(id), gate.pct('menu:views'))}
                                 onLocked={() => gate.locked(menuOpen ? id : 'menu:views')}
                                 onClick={() => {
                                     world?.stopTour();
@@ -125,7 +126,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                     {TIME_MODES.map((m) => {
                         const id = `time:${m}`;
                         const menuOpen = gate.open('menu:time');
-                        const label = t(dyn(`workshop.time.${m}`));
+                        const label = m === 'auto' ? t('earth.time.real') : t(dyn(`workshop.time.${m}`));
                         return (
                             <LockButton
                                 key={m}
@@ -133,6 +134,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                                 label={label}
                                 locked={!menuOpen || !gate.open(id)}
                                 xp={Math.max(gate.need(id), gate.need('menu:time'))}
+                                pct={Math.max(gate.pct(id), gate.pct('menu:time'))}
                                 onLocked={() => gate.locked(menuOpen ? id : 'menu:time')}
                                 onClick={() => (gate.canEdit ? world?.setTimeMode(m) : gate.viewerOnly())}
                                 active={state.timeMode === m}
