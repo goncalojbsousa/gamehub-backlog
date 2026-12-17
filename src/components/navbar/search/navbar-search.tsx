@@ -193,13 +193,16 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
 
     return (
         <>
-            <div className="relative w-full text-color_text" ref={dropdownRef}>
+            {/* S12: a container query, not a breakpoint. Next to the XP chip at 1440px
+                the field was narrow enough for the shortcut hint to cover the
+                placeholder ("Tìm gar"); the hint now shows only when there is room. */}
+            <div className="@container relative w-full min-w-0 text-color_text" ref={dropdownRef}>
                 <form onSubmit={handleFormSubmit} className="relative">
                     <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
                         <SearchIcon className="fill-color_icons w-5 h-5" />
                     </div>
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-10 select-none" aria-hidden="true" title={t('search.shortcut', { key: isMac ? 'Cmd' : 'Ctrl' })}>
-                        <span className="hidden sm:inline-flex items-center gap-1 text-xs text-color_text_sec bg-color_main/60 border border-border_detail rounded-md px-2 py-1">
+                        <span className="hidden sm:@min-[22rem]:inline-flex items-center gap-1 text-xs text-color_text_sec bg-color_main/60 border border-border_detail rounded-md px-2 py-1">
                             <span className="font-medium">{isMac ? 'Cmd' : 'Ctrl'}</span>
                             <span>+</span>
                             <span className="font-medium">K</span>
@@ -217,7 +220,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                         maxLength={100}
                         onFocus={handleInputFocus}
                         placeholder={t('nav.searchPlaceholder')}
-                        className="w-full p-3 pl-12 pr-4 sm:pr-20 rounded-xl bg-color_main border border-border_detail transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail focus:ring-2 focus:ring-color_accent/20 text-color_text placeholder-color_text_sec font-medium"
+                        className="w-full min-w-0 text-ellipsis p-3 pl-12 pr-4 sm:@min-[22rem]:pr-20 rounded-xl bg-color_main border border-border_detail transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail focus:ring-2 focus:ring-color_accent/20 text-color_text placeholder-color_text_sec font-medium"
                         style={{ outline: 'none' }}
                     />
                 </form>

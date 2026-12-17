@@ -12,7 +12,8 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl } from '@/src/data/playcombo';
-import { clockText, daysUntilStart, findSeasonalEvent, nextVnMidnight, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { upcomingLabel } from '../upcoming';
+import { clockText, findSeasonalEvent, nextVnMidnight, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { SeasonFeatureCard } from '@/src/components/season/season-feature';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
 import { SeasonScene } from '@/src/components/season/season-scene';
@@ -35,7 +36,7 @@ function ratio(c: NonNullable<EventData['todayChallenge']>): number {
 export function EventView({ slug, initialDay, featureTitle }: { slug: string; initialDay?: string; featureTitle?: string }) {
     // The page only renders known slugs (page.tsx), so the event is always found.
     const event = findSeasonalEvent(slug)!;
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     // S11 · The season's headline game, under the header while this event is announced or on.
     const today = useToday() ?? initialDay ?? null;
     const headline = today ? seasonFeature(today) : null;
@@ -60,7 +61,7 @@ export function EventView({ slug, initialDay, featureTitle }: { slug: string; in
                 />
                 <div className="relative flex min-h-[18rem] flex-col justify-end p-6 pt-16 sm:min-h-[16rem] sm:max-w-[65%] sm:justify-center sm:p-8">
                     <p className={`text-sm font-semibold uppercase tracking-widest ${event.theme.kicker}`}>
-                        {data ? t(`event.phase.${data.phase}` as TranslationKey, { n: daysUntilStart(data.today, event) }) : '\u00a0'}
+                        {data ? (data.phase === 'upcoming' ? upcomingLabel(data.today, event.start, t, locale) : t(`event.phase.${data.phase}` as TranslationKey)) : '\u00a0'}
                     </p>
                     <h1 className="mt-2 text-3xl font-extrabold tracking-tight drop-shadow sm:text-5xl">
                         <span aria-hidden="true">{event.emoji} </span>
