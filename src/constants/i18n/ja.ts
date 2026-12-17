@@ -3366,6 +3366,12 @@ const ja: Catalogue = {
         "その他",
     "workshop.tourStop":
         "ツアーを止める（{s}秒）",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "グループはそれぞれ9K宇宙の惑星です。一緒に遊んで惑星を育てよう。",
@@ -4269,8 +4275,322 @@ const ja: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "グループの地球",
+    "earth.stage":
+        "ステージ1・地球・{pct}%",
+    "earth.stageXp":
+        "グループXP {have} / {target}",
+    "earth.stageDone":
+        "地球のステージをクリア：すべて開きました。",
+    "earth.open3d":
+        "3Dで見てつくる",
+    "earth.close2d":
+        "2Dに戻る",
+    "earth.no3d":
+        "この端末は軽さのため2Dで表示します。つくるには性能の高い端末で開いてください。",
+    "earth.globe.alt":
+        "いまの地球：明るい半分が昼、暗い半分が夜です。",
+    "earth.globe.vn":
+        "ベトナム",
+    "earth.globe.sun":
+        "太陽が真上",
+    "earth.globe.tropic":
+        "回帰線",
+    "earth.globe.equator":
+        "赤道",
+    "earth.globe.drag":
+        "ドラッグで地球を回す",
+    "earth.globe.credit":
+        "画像：NASA Blue Marble",
+    "earth.now.clock":
+        "ベトナム時間 {time}",
+    "earth.now.day":
+        "ベトナムはいま昼です",
+    "earth.now.night":
+        "ベトナムはいま夜です",
+    "earth.season.title":
+        "季節があるわけ",
+    "earth.season.spring":
+        "春",
+    "earth.season.summer":
+        "夏",
+    "earth.season.autumn":
+        "秋",
+    "earth.season.winter":
+        "冬",
+    "earth.season.now":
+        "北半球はいま{season}（天文学上）",
+    "earth.season.next":
+        "{event}まであと{days}日",
+    "earth.season.today":
+        "今日は{event}",
+    "earth.event.0":
+        "春分",
+    "earth.event.1":
+        "夏至",
+    "earth.event.2":
+        "秋分",
+    "earth.event.3":
+        "冬至",
+    "earth.season.dayLength":
+        "ベトナムの昼の長さ {h}時間{m}分",
+    "earth.season.overhead":
+        "太陽が真上にあるのは{hemi}緯{lat}°",
+    "earth.hemi.n":
+        "北",
+    "earth.hemi.s":
+        "南",
+    "earth.season.alt":
+        "地球は自転軸をいつも同じ向きに23.44°傾けたまま太陽を回ります。",
+    "earth.season.sun":
+        "太陽",
+    "earth.season.axis":
+        "自転軸の傾き 23.44°",
+    "earth.season.chip":
+        "傾きのせいで、北半球は太陽に向いたり離れたりする。",
+    "earth.systems":
+        "地球の5つのしくみ",
+    "earth.system.wind":
+        "風と太陽",
+    "earth.system.water":
+        "水",
+    "earth.system.life":
+        "いのち",
+    "earth.system.daynight":
+        "昼と夜と季節",
+    "earth.system.people":
+        "人のくらし",
+    "earth.learn.wind":
+        "太陽が陸と海をちがう速さで温めるので、風が生まれます。",
+    "earth.learn.water":
+        "水は蒸発して雲になり、雨になって海へ流れます。",
+    "earth.learn.life":
+        "ハチが受粉し、森が水をたくわえ、植物が酸素を出します。",
+    "earth.learn.daynight":
+        "自転で昼と夜、軸の傾きで季節が生まれます。",
+    "earth.learn.people":
+        "大きくなる村には森が必要：森を守ることは雨を守ること。",
+    "earth.systemCount":
+        "{done}/{total}個",
+    "earth.chip":
+        "チップ",
+    "earth.chip.raise":
+        "日なたでは陸が海より早く温まる。昼は海から陸へ涼しい風が吹く。",
+    "earth.chip.lower":
+        "夜は海のほうが陸より暖かい。風は向きを変え、陸から海へ吹く。",
+    "earth.chip.windmill":
+        "風は動いている空気。風車は風の力を回る力に変える。",
+    "earth.chip.sailboat":
+        "帆が風を受けて船を進める。ベトナムでは冬に北東、夏に南西の季節風が吹く。",
+    "earth.chip.balloon":
+        "暖かい空気は軽いので上がり、気球を持ち上げる。",
+    "earth.chip.cloud":
+        "太陽が水を蒸発させる。上空で冷えて雲になり、重くなると雨が降る。",
+    "earth.chip.mountain":
+        "風が雲を山の斜面に押し上げる。上で冷えて雨を降らせる。",
+    "earth.chip.snowcloud":
+        "上空はとても寒く、水が凍って雪になる。水には固体・液体・気体の三つの姿がある。",
+    "earth.chip.lake":
+        "雨は小川に、小川は川に、川は海へ。そして太陽がまた水を蒸発させる。",
+    "earth.chip.rainbow":
+        "虹には日の光と雨つぶが必要。雨つぶが光をたくさんの色に分ける。",
+    "earth.chip.tree":
+        "木は光と水とCO₂で育つ。私たちが吸う酸素を出してくれる。",
+    "earth.chip.flower":
+        "花は甘いみつでハチやチョウを呼ぶ。彼らが花粉をほかの花へ運ぶ。",
+    "earth.chip.sheep":
+        "ヒツジは草を食べ、草は太陽で育つ。太陽のエネルギーが草を通ってヒツジへ届く。",
+    "earth.chip.beehive":
+        "ハチは花から花へ花粉を運ぶ。この受粉のおかげで植物は実をつける。",
+    "earth.chip.duck":
+        "白鳥やアヒルにはきれいな湖が必要。森が水をたくわえて湖をかれさせない。",
+    "earth.chip.lighthouse":
+        "地球は1日に1回自転する。太陽と反対側の半分が夜になり、灯台がともる。",
+    "earth.chip.shootingstar":
+        "流れ星は宇宙から来た小さな石。空気に飛びこんで燃えて光る。",
+    "earth.chip.remove":
+        "古い場所を片づけて新しく建てよう。森は残してね！",
+    "earth.chip.villager":
+        "村人にはきれいな水、よい土、そして森が必要。",
+    "earth.chip.house":
+        "最初の家！村は水と森の近くにできる。",
+    "earth.chip.campfire":
+        "火が燃えるには酸素がいる。空気は約78%が窒素、21%が酸素。",
+    "earth.chip.lantern":
+        "村が地球の暗い半分に入ると、ちょうちんが灯る。",
+    "earth.chip.dock":
+        "船着き場は村と海をつなぐ。風がよい日に船が出る。",
+    "earth.chip.watchtower":
+        "見張り塔から森が見える。森を守ることは村の雨を守ること。",
+    "earth.newItem":
+        "新しく開いた：{name}",
+    "earth.moreNew":
+        "ほか{n}個",
+    "earth.place3d":
+        "「3Dで見てつくる」を押すと地球に置けます。",
+    "earth.time.real":
+        "いまの時刻",
+    "earth.needPct":
+        "{pct}%・{xp} XP",
+    "earth.lockedTitle":
+        "{name}はグループがステージ1の{pct}%に届くと開きます",
+    "earth.road":
+        "どの道具も、グループがステージ1の目標（{members}人で{target} XP）の一定の割合に届くと開きます。一度開いたものは二度と閉じません。",
+    "earth.tab.systems":
+        "しくみ",
+    "earth.sky3d":
+        "太陽と月はいまの本当の向き・自転軸の傾き 23.44°",
+    "earth.progress":
+        "地球の道具 {done}/{total} 個が開いています",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "きみの船の太陽系",
+    "j2.system.lead":
+        "{date} の惑星の本当の位置。真ん中が太陽。",
+    "j2.ship.group":
+        "グループの船 {name}",
+    "j2.ship.solo":
+        "きみの船",
+    "j2.back":
+        "旅",
+    "j2.mode.label":
+        "距離",
+    "j2.mode.true":
+        "本当",
+    "j2.mode.easy":
+        "見やすい",
+    "j2.mode.trueNote":
+        "表示中：本当。距離は縮尺どおりなので、内側の惑星は太陽のすぐそば。",
+    "j2.mode.easyNote":
+        "表示中：見やすい。距離を縮めているが、向きと順番は正しいまま。",
+    "j2.sizeNote":
+        "惑星は実際より大きく描いています。月は実際より地球から離して描いています。",
+    "j2.axes.title":
+        "座標軸（黄道 J2000）",
+    "j2.axes.x":
+        "X：春分点の方向",
+    "j2.axes.y":
+        "Y：X と直角、地球の公転面の中",
+    "j2.axes.z":
+        "Z：黄道の北極の方向、きみのほう",
+    "j2.axes.unit":
+        "単位 AU：1 AU = 1億4960万 km、地球と太陽の距離。",
+    "j2.time.label":
+        "時間を進める",
+    "j2.time.today":
+        "今日",
+    "j2.time.play":
+        "再生",
+    "j2.time.pause":
+        "一時停止",
+    "j2.time.back":
+        "1か月戻る",
+    "j2.time.forward":
+        "1か月進む",
+    "j2.time.offset":
+        "今日から {n} 日",
+    "j2.table.title":
+        "座標表",
+    "j2.table.body":
+        "天体",
+    "j2.table.dist":
+        "太陽から",
+    "j2.table.moon":
+        "地球から {km} km",
+    "j2.table.source":
+        "この端末で NASA JPL の表から計算、単位は AU。",
+    "j2.state.home":
+        "船のふるさと",
+    "j2.state.collected":
+        "集めた",
+    "j2.state.current":
+        "いまの挑戦",
+    "j2.state.locked":
+        "まだ集めていない",
+    "j2.view3d":
+        "3Dで見る",
+    "j2.view2d":
+        "2Dに戻る",
+    "j2.loading3d":
+        "3Dを読み込み中…",
+    "j2.failed3d":
+        "3Dを読み込めませんでした。2Dの絵は正しいままです。",
+    "j2.no3d":
+        "この端末は軽さのため2Dで表示します。",
+    "j2.hint3d":
+        "ドラッグで回転、ピンチかスクロールで拡大。",
+    "j2.legend3d":
+        "赤：X · 緑：Y · 青：Z（黄道の北極）。各惑星を通る線は自転軸。",
+    "j2.signIn":
+        "ログインしてグループの太陽系を見よう。",
+    "j2.notMember":
+        "このページはグループのメンバー専用です。",
+    "j2.error":
+        "船の進み具合を読み込めませんでした。位置は正しいままです。",
+    "j2.retry":
+        "もう一度",
+    "j2.play":
+        "遊んで XP を集めよう",
+    "j2.collection.title":
+        "船のコレクション",
+    "j2.collection.empty":
+        "区間をクリアするたび、その世界がここに入ってまた見られます。",
+    "j2.collection.open":
+        "{name} をもう一度見る",
+    "j2.review.lead":
+        "いまの時刻で描画：太陽の方向からの光、本当の軸の傾き。",
+    "j2.review.locked":
+        "船はまだ {name} を集めていません。ゲームで XP を集めてここへ。",
+    "j2.review.collectedOn":
+        "{date} に集めた",
+    "j2.review.tilt":
+        "自転軸の傾き",
+    "j2.review.backwards":
+        "逆回り",
+    "j2.review.radius":
+        "半径",
+    "j2.review.year":
+        "太陽を1周",
+    "j2.review.moonYear":
+        "地球を1周",
+    "j2.review.days":
+        "{n} 日",
+    "j2.review.distance":
+        "今日の太陽からの距離",
+    "j2.review.axisNote":
+        "白い線：自転軸。点線：黄道の北極の方向。",
+    "j2.review.spinNote":
+        "3Dでは見やすいよう自転を速めています。",
+    "j2.review.inSystem":
+        "太陽系の中で見る",
+    "j2.review.alt":
+        "{date} の {name}",
+    "j2.sunWarn":
+        "太陽を直接見てはいけません。",
+    "j2.chip":
+        "チップ",
+    "j2.chip.earth":
+        "地球の軸は23.44度傾いていて、だから季節がある。",
+    "j2.chip.moon":
+        "月はいつも同じ面を地球に向けている。",
+    "j2.chip.mars":
+        "火星が赤いのは土にさびがあるから。",
+    "j2.chip.venus":
+        "金星は厚い雲の下で逆向きに回っている。",
+    "j2.chip.mercury":
+        "水星は太陽にいちばん近く、1年は88日だけ。",
+    "j2.chip.jupiter":
+        "大赤斑は地球より大きな嵐だよ。",
+    "j2.chip.saturn":
+        "土星の環は氷と岩で、赤道のまわりにある。",
+    "j2.chip.uranus":
+        "天王星は横倒しで、太陽のまわりを転がるように回る。",
+    "j2.chip.neptune":
+        "海王星が青いのはメタンガスのため。",
+    "j2.chip.sun":
+        "太陽の光は地球に届くまで約8分かかる。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
     "j3.motto":
@@ -4429,6 +4749,100 @@ const ja: Catalogue = {
         "いまのチャレンジ",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "新しいグループは地球から旅を始めます。",
+    "j4.settings.family":
+        "家族グループにはあいさつがなく、9K マップに表示されることはありません。",
+    "j4.stage.earth":
+        "地球",
+    "j4.stage.moon":
+        "月",
+    "j4.stage.mars":
+        "火星",
+    "j4.stage.venus":
+        "金星",
+    "j4.stage.mercury":
+        "水星",
+    "j4.stage.jupiter":
+        "木星",
+    "j4.stage.saturn":
+        "土星",
+    "j4.stage.uranus":
+        "天王星",
+    "j4.stage.neptune":
+        "海王星",
+    "j4.stage.sun":
+        "太陽",
+    "j4.stage.finished":
+        "シーズン1 クリア",
+    "j4.universe.intro":
+        "どのグループも太陽系の10ステージを旅する宇宙船です。各ステージにいる船の数を表示します。",
+    "j4.universe.road":
+        "10ステージの道",
+    "j4.universe.total":
+        "{n} 隻が旅の途中",
+    "j4.universe.ships":
+        "隻",
+    "j4.universe.stage":
+        "ステージ {n} · {name}",
+    "j4.universe.building":
+        "船を建造中",
+    "j4.universe.expected":
+        "予定 {date}",
+    "j4.universe.stageNo":
+        "ステージ {n}",
+    "j4.universe.buildingShort":
+        "建造中",
+    "j4.universe.roadNote":
+        "船は友だちグループ、家族グループ、ひとりで遊ぶプレイヤーです。合計だけを数え、名前は表示しません。",
+    "j4.universe.stamps":
+        "スタンプ：{done}/{all} ステージ",
+    "j4.universe.sort.stage":
+        "いちばん遠く",
+    "j4.universe.groupsTitle":
+        "マップ上の友だちグループ",
+    "j4.universe.groupsNote":
+        "「マップに表示」をオンにした友だちグループだけです。家族グループは表示されません。",
+    "j4.universe.empty":
+        "まだマップに表示している友だちグループはありません。",
+    "j4.universe.signIn":
+        "ログインすると、マップ上の友だちグループを見てハートを贈れます。",
+    "j4.decor.noel":
+        "🎄 クリスマスの飾り",
+    "j4.decor.tet":
+        "🌸 旧正月の飾り",
+    "j4.decor.trungthu":
+        "🏮 中秋の飾り",
+    "j4.decor.until":
+        "{date} 以降に自動で片付けます",
+    "j4.decor.item.fir_star":
+        "星のついたモミの木",
+    "j4.decor.item.roof_snow":
+        "屋根の雪",
+    "j4.decor.item.string_lights":
+        "きらめくライト",
+    "j4.decor.item.mai_tree":
+        "黄色い梅の花",
+    "j4.decor.item.dao_tree":
+        "ピンクの桃の花",
+    "j4.decor.item.red_lanterns":
+        "赤いちょうちん",
+    "j4.decor.item.star_lantern":
+        "星のちょうちん",
+    "j4.decor.item.mooncake":
+        "月餅",
+    "j4.decor.item.full_moon":
+        "満月",
+    "j4.story.progress":
+        "{done}/{all} ステージ完了",
+    "j4.story.locked":
+        "船がステージ {n}（{name}）に着くと開きます",
+    "j4.story.lockedText":
+        "グループの船がステージ {n}（{name}）に着くと、この章が開きます。",
+    "j4.story.nextAt":
+        "船がステージ {n}（{name}）に着くと次の章が開きます。一緒に遊んでXPを集めよう。",
+    "j4.story.allOpen":
+        "グループは今ある章をすべて開きました。新しい章は新しいステージと一緒に届きます。",
     "s7.badges.title":
         "グループバッジ",
     "s7.badges.planet":

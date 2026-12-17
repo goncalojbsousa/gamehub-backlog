@@ -3366,6 +3366,12 @@ const en: Catalogue = {
         "More",
     "workshop.tourStop":
         "Stop the tour ({s} s)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Each group is a planet in the 9K universe. Play together to make it grow.",
@@ -4269,8 +4275,322 @@ const en: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "Our group's Earth",
+    "earth.stage":
+        "Stage 1 · Earth · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} group XP",
+    "earth.stageDone":
+        "Your group finished the Earth stage: everything is open.",
+    "earth.open3d":
+        "View in 3D and build",
+    "earth.close2d":
+        "Back to 2D",
+    "earth.no3d":
+        "This device shows 2D to stay fast. Open it on a stronger device to build.",
+    "earth.globe.alt":
+        "The globe right now: the bright half is day, the dark half is night.",
+    "earth.globe.vn":
+        "Vietnam",
+    "earth.globe.sun":
+        "Sun overhead",
+    "earth.globe.tropic":
+        "Tropic",
+    "earth.globe.equator":
+        "Equator",
+    "earth.globe.drag":
+        "Drag to turn the globe",
+    "earth.globe.credit":
+        "Image: NASA Blue Marble",
+    "earth.now.clock":
+        "Vietnam time {time}",
+    "earth.now.day":
+        "It is daytime in Vietnam",
+    "earth.now.night":
+        "It is night in Vietnam",
+    "earth.season.title":
+        "Why we have seasons",
+    "earth.season.spring":
+        "spring",
+    "earth.season.summer":
+        "summer",
+    "earth.season.autumn":
+        "autumn",
+    "earth.season.winter":
+        "winter",
+    "earth.season.now":
+        "The Northern Hemisphere is in {season} (astronomical)",
+    "earth.season.next":
+        "{days} days to the {event}",
+    "earth.season.today":
+        "Today is the {event}",
+    "earth.event.0":
+        "March equinox",
+    "earth.event.1":
+        "June solstice",
+    "earth.event.2":
+        "September equinox",
+    "earth.event.3":
+        "December solstice",
+    "earth.season.dayLength":
+        "Daylight in Vietnam lasts {h} h {m} min",
+    "earth.season.overhead":
+        "The Sun is straight overhead at latitude {lat}° {hemi}",
+    "earth.hemi.n":
+        "N",
+    "earth.hemi.s":
+        "S",
+    "earth.season.alt":
+        "The Earth goes around the Sun with its axis always tilted 23.44° the same way.",
+    "earth.season.sun":
+        "Sun",
+    "earth.season.axis":
+        "Axis tilted 23.44°",
+    "earth.season.chip":
+        "The tilt makes the north lean towards the Sun, then away.",
+    "earth.systems":
+        "Earth's 5 systems",
+    "earth.system.wind":
+        "Wind and sun",
+    "earth.system.water":
+        "Water",
+    "earth.system.life":
+        "Life",
+    "earth.system.daynight":
+        "Day, night and seasons",
+    "earth.system.people":
+        "People",
+    "earth.learn.wind":
+        "Sunlight heats land and sea unevenly, and that makes wind.",
+    "earth.learn.water":
+        "Water evaporates, forms clouds, falls as rain and flows to the sea.",
+    "earth.learn.life":
+        "Bees pollinate flowers, forests hold water, plants release oxygen.",
+    "earth.learn.daynight":
+        "Spinning makes day and night; the tilted axis makes seasons.",
+    "earth.learn.people":
+        "A growing village needs the forest: keep the forest, keep the rain.",
+    "earth.systemCount":
+        "{done}/{total} items",
+    "earth.chip":
+        "Chip",
+    "earth.chip.raise":
+        "In sunlight, land warms faster than the sea. By day, a cool breeze blows from sea to land.",
+    "earth.chip.lower":
+        "At night the sea stays warmer than land. The wind turns and blows out to sea.",
+    "earth.chip.windmill":
+        "Wind is moving air. A windmill turns the wind's push into spinning.",
+    "earth.chip.sailboat":
+        "Sails catch the wind to push the boat. Vietnam has a northeast monsoon in winter, a southwest one in summer.",
+    "earth.chip.balloon":
+        "Hot air is lighter, so it rises and lifts the balloon with it.",
+    "earth.chip.cloud":
+        "Sunlight makes water evaporate. High up the vapour cools into clouds; when heavy, rain falls.",
+    "earth.chip.mountain":
+        "Wind pushes clouds up the mountain. Higher up they cool and pour rain.",
+    "earth.chip.snowcloud":
+        "High up it is so cold that water freezes into snow. Water has three states: solid, liquid, gas.",
+    "earth.chip.lake":
+        "Rain becomes streams, streams become rivers, rivers reach the sea. Then the Sun lifts the water again.",
+    "earth.chip.rainbow":
+        "A rainbow needs sunshine and raindrops. Each drop splits sunlight into many colours.",
+    "earth.chip.tree":
+        "Trees grow with sunlight, water and CO₂. They give out the oxygen we breathe.",
+    "earth.chip.flower":
+        "Flowers offer sweet nectar to bees and butterflies. They carry pollen to other flowers.",
+    "earth.chip.sheep":
+        "Sheep eat grass, and grass grows with sunlight. The Sun's energy passes through grass to sheep.",
+    "earth.chip.beehive":
+        "Bees carry pollen from flower to flower. Thanks to that pollination, plants bear fruit.",
+    "earth.chip.duck":
+        "Swans and ducks need a clean lake. Forests keep water so the lake does not dry up.",
+    "earth.chip.lighthouse":
+        "The Earth spins once a day. The half turned away from the Sun has night, and the lighthouse shines.",
+    "earth.chip.shootingstar":
+        "A shooting star is a tiny rock from space. It burns bright as it plunges into the air.",
+    "earth.chip.remove":
+        "Clear old ground to build something new. Remember to leave the forest!",
+    "earth.chip.villager":
+        "Villagers need clean water, good soil and the forest to live.",
+    "earth.chip.house":
+        "The first house! Villages grow near water and forests.",
+    "earth.chip.campfire":
+        "Fire needs oxygen to burn. Air is about 78% nitrogen and 21% oxygen.",
+    "earth.chip.lantern":
+        "The lanterns light up when the village turns into the Earth's dark half.",
+    "earth.chip.dock":
+        "The dock links the village to the sea. Boats sail out when the wind is right.",
+    "earth.chip.watchtower":
+        "From the watchtower you see the forest. Keep the forest, keep the rain for the village.",
+    "earth.newItem":
+        "Just opened: {name}",
+    "earth.moreNew":
+        "and {n} more",
+    "earth.place3d":
+        "Tap “View in 3D” to place this on the Earth.",
+    "earth.time.real":
+        "Real time",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} opens when the group reaches {pct}% of stage 1",
+    "earth.road":
+        "Each item opens when the group reaches a share of the stage 1 goal ({target} XP for {members} players). Nothing that opened ever locks again.",
+    "earth.tab.systems":
+        "Systems",
+    "earth.sky3d":
+        "Sun and Moon where they really are now · axis tilted 23.44°",
+    "earth.progress":
+        "{done}/{total} Earth items open",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "Your ship's Solar System",
+    "j2.system.lead":
+        "Where the planets really are at {date}. The Sun is in the middle.",
+    "j2.ship.group":
+        "Group ship {name}",
+    "j2.ship.solo":
+        "Your ship",
+    "j2.back":
+        "Journey",
+    "j2.mode.label":
+        "Distances",
+    "j2.mode.true":
+        "True",
+    "j2.mode.easy":
+        "Easy to see",
+    "j2.mode.trueNote":
+        "Showing: True. Distances to scale, so the inner planets sit close to the Sun.",
+    "j2.mode.easyNote":
+        "Showing: Easy to see. Distances are squeezed, but every direction and the order stay true.",
+    "j2.sizeNote":
+        "Planets are drawn bigger than they are. The Moon is drawn farther from the Earth than it is.",
+    "j2.axes.title":
+        "Axes (ecliptic J2000)",
+    "j2.axes.x":
+        "X: towards the March equinox point",
+    "j2.axes.y":
+        "Y: at right angles to X, in the plane of the Earth's orbit",
+    "j2.axes.z":
+        "Z: towards the north ecliptic pole, out of the screen",
+    "j2.axes.unit":
+        "Unit AU: 1 AU = 149.6 million km, the Earth–Sun distance.",
+    "j2.time.label":
+        "Move through time",
+    "j2.time.today":
+        "Today",
+    "j2.time.play":
+        "Play",
+    "j2.time.pause":
+        "Pause",
+    "j2.time.back":
+        "Back 1 month",
+    "j2.time.forward":
+        "Forward 1 month",
+    "j2.time.offset":
+        "{n} days from today",
+    "j2.table.title":
+        "Coordinates",
+    "j2.table.body":
+        "Body",
+    "j2.table.dist":
+        "From the Sun",
+    "j2.table.moon":
+        "{km} km from the Earth",
+    "j2.table.source":
+        "Worked out on this device from NASA JPL tables, in AU.",
+    "j2.state.home":
+        "The ship's home",
+    "j2.state.collected":
+        "Collected",
+    "j2.state.current":
+        "Current challenge",
+    "j2.state.locked":
+        "Not collected yet",
+    "j2.view3d":
+        "View in 3D",
+    "j2.view2d":
+        "Back to 2D",
+    "j2.loading3d":
+        "Loading 3D…",
+    "j2.failed3d":
+        "3D did not load. The 2D picture is still right.",
+    "j2.no3d":
+        "This device shows 2D to stay light.",
+    "j2.hint3d":
+        "Drag to turn, pinch or scroll to zoom.",
+    "j2.legend3d":
+        "Red: X · Green: Y · Blue: Z (north ecliptic pole). The line through each planet is its spin axis.",
+    "j2.signIn":
+        "Sign in to see your group's Solar System.",
+    "j2.notMember":
+        "This page is for group members only.",
+    "j2.error":
+        "The ship's progress did not load. The positions are still right.",
+    "j2.retry":
+        "Try again",
+    "j2.play":
+        "Play to add XP",
+    "j2.collection.title":
+        "The ship's collection",
+    "j2.collection.empty":
+        "Each stage you finish puts its world here to look at again.",
+    "j2.collection.open":
+        "Look at {name} again",
+    "j2.review.lead":
+        "Drawn for right now: light from the Sun's direction, the real tilt of the axis.",
+    "j2.review.locked":
+        "The ship has not collected {name} yet. Play games to add XP and get here.",
+    "j2.review.collectedOn":
+        "Collected on {date}",
+    "j2.review.tilt":
+        "Axial tilt",
+    "j2.review.backwards":
+        "spins backwards",
+    "j2.review.radius":
+        "Radius",
+    "j2.review.year":
+        "One orbit of the Sun",
+    "j2.review.moonYear":
+        "One orbit of the Earth",
+    "j2.review.days":
+        "{n} days",
+    "j2.review.distance":
+        "From the Sun today",
+    "j2.review.axisNote":
+        "White line: spin axis. Dashed line: towards the north ecliptic pole.",
+    "j2.review.spinNote":
+        "In 3D the spin is sped up so you can see it.",
+    "j2.review.inSystem":
+        "See it in the Solar System",
+    "j2.review.alt":
+        "{name} at {date}",
+    "j2.sunWarn":
+        "Never look straight at the Sun.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "The Earth's axis tilts 23.44 degrees, so we have seasons.",
+    "j2.chip.moon":
+        "The Moon always shows the same face to the Earth.",
+    "j2.chip.mars":
+        "Mars is red because its soil holds rust.",
+    "j2.chip.venus":
+        "Venus spins backwards under thick clouds.",
+    "j2.chip.mercury":
+        "Mercury is closest to the Sun; its year is only 88 days.",
+    "j2.chip.jupiter":
+        "The Great Red Spot is a storm bigger than the Earth.",
+    "j2.chip.saturn":
+        "Saturn's rings are ice and rock, around its equator.",
+    "j2.chip.uranus":
+        "Uranus lies on its side, almost rolling round the Sun.",
+    "j2.chip.neptune":
+        "Neptune is blue because of methane gas.",
+    "j2.chip.sun":
+        "Sunlight takes about 8 minutes to reach the Earth.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
     "j3.motto":
@@ -4429,6 +4749,100 @@ const en: Catalogue = {
         "Current challenge",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "A new group starts its journey from Earth.",
+    "j4.settings.family":
+        "A family group has no greeting and never shows on the 9K map.",
+    "j4.stage.earth":
+        "Earth",
+    "j4.stage.moon":
+        "The Moon",
+    "j4.stage.mars":
+        "Mars",
+    "j4.stage.venus":
+        "Venus",
+    "j4.stage.mercury":
+        "Mercury",
+    "j4.stage.jupiter":
+        "Jupiter",
+    "j4.stage.saturn":
+        "Saturn",
+    "j4.stage.uranus":
+        "Uranus",
+    "j4.stage.neptune":
+        "Neptune",
+    "j4.stage.sun":
+        "The Sun",
+    "j4.stage.finished":
+        "Season 1 complete",
+    "j4.universe.intro":
+        "Every group is a ship travelling the 10 stages of the Solar System. Here is how many ships are on each stage.",
+    "j4.universe.road":
+        "The 10-stage road",
+    "j4.universe.total":
+        "{n} ships on the journey",
+    "j4.universe.ships":
+        "ships",
+    "j4.universe.stage":
+        "Stage {n} · {name}",
+    "j4.universe.building":
+        "The ship is being built",
+    "j4.universe.expected":
+        "Expected {date}",
+    "j4.universe.stageNo":
+        "Stage {n}",
+    "j4.universe.buildingShort":
+        "Being built",
+    "j4.universe.roadNote":
+        "Ships are friend groups, family groups and solo players. Only totals are counted; no names are shown.",
+    "j4.universe.stamps":
+        "Stamps: {done}/{all} stages",
+    "j4.universe.sort.stage":
+        "Furthest along",
+    "j4.universe.groupsTitle":
+        "Friend groups on the map",
+    "j4.universe.groupsNote":
+        "Only friend groups that turned on “Show on the map”. Family groups never show.",
+    "j4.universe.empty":
+        "No friend group has turned on the map yet.",
+    "j4.universe.signIn":
+        "Sign in to see friend groups on the map and give hearts.",
+    "j4.decor.noel":
+        "🎄 Christmas decorations",
+    "j4.decor.tet":
+        "🌸 Lunar New Year decorations",
+    "j4.decor.trungthu":
+        "🏮 Mid-Autumn decorations",
+    "j4.decor.until":
+        "Put away after {date}",
+    "j4.decor.item.fir_star":
+        "Fir tree with a star",
+    "j4.decor.item.roof_snow":
+        "Snow on the roofs",
+    "j4.decor.item.string_lights":
+        "Twinkling string lights",
+    "j4.decor.item.mai_tree":
+        "Yellow apricot blossom",
+    "j4.decor.item.dao_tree":
+        "Pink peach blossom",
+    "j4.decor.item.red_lanterns":
+        "Red lanterns",
+    "j4.decor.item.star_lantern":
+        "Star lanterns",
+    "j4.decor.item.mooncake":
+        "Mooncakes",
+    "j4.decor.item.full_moon":
+        "Full moon",
+    "j4.story.progress":
+        "{done}/{all} stages done",
+    "j4.story.locked":
+        "Opens when the ship reaches stage {n}: {name}",
+    "j4.story.lockedText":
+        "This chapter opens when the group’s ship reaches stage {n}: {name}.",
+    "j4.story.nextAt":
+        "The next chapter opens when the ship reaches stage {n}: {name}. Play together to add XP.",
+    "j4.story.allOpen":
+        "The group has opened every chapter so far. New chapters come with new stages.",
     "s7.badges.title":
         "Group badges",
     "s7.badges.planet":

@@ -3366,6 +3366,12 @@ const it: Catalogue = {
         "Altro",
     "workshop.tourStop":
         "Ferma il tour ({s} s)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Ogni gruppo è un pianeta dell'universo 9K. Giocate insieme per farlo crescere.",
@@ -4269,8 +4275,322 @@ const it: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "La Terra del nostro gruppo",
+    "earth.stage":
+        "Tappa 1 · Terra · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} XP del gruppo",
+    "earth.stageDone":
+        "Il gruppo ha finito la tappa Terra: è tutto aperto.",
+    "earth.open3d":
+        "Vedi in 3D e costruisci",
+    "earth.close2d":
+        "Torna al 2D",
+    "earth.no3d":
+        "Questo dispositivo mostra il 2D per restare veloce. Aprilo su uno più potente per costruire.",
+    "earth.globe.alt":
+        "Il globo adesso: la metà chiara è giorno, la metà scura è notte.",
+    "earth.globe.vn":
+        "Vietnam",
+    "earth.globe.sun":
+        "Sole allo zenit",
+    "earth.globe.tropic":
+        "Tropico",
+    "earth.globe.equator":
+        "Equatore",
+    "earth.globe.drag":
+        "Trascina per girare il globo",
+    "earth.globe.credit":
+        "Immagine: NASA Blue Marble",
+    "earth.now.clock":
+        "Ora del Vietnam {time}",
+    "earth.now.day":
+        "In Vietnam è giorno",
+    "earth.now.night":
+        "In Vietnam è notte",
+    "earth.season.title":
+        "Perché ci sono le stagioni",
+    "earth.season.spring":
+        "primavera",
+    "earth.season.summer":
+        "estate",
+    "earth.season.autumn":
+        "autunno",
+    "earth.season.winter":
+        "inverno",
+    "earth.season.now":
+        "L’emisfero nord è in {season} (astronomica)",
+    "earth.season.next":
+        "Mancano {days} giorni al {event}",
+    "earth.season.today":
+        "Oggi è il {event}",
+    "earth.event.0":
+        "equinozio di marzo",
+    "earth.event.1":
+        "solstizio di giugno",
+    "earth.event.2":
+        "equinozio di settembre",
+    "earth.event.3":
+        "solstizio di dicembre",
+    "earth.season.dayLength":
+        "In Vietnam il giorno dura {h} h {m} min",
+    "earth.season.overhead":
+        "Il Sole è a picco alla latitudine {lat}° {hemi}",
+    "earth.hemi.n":
+        "N",
+    "earth.hemi.s":
+        "S",
+    "earth.season.alt":
+        "La Terra gira intorno al Sole con l’asse sempre inclinato di 23,44° dalla stessa parte.",
+    "earth.season.sun":
+        "Sole",
+    "earth.season.axis":
+        "Asse inclinato di 23,44°",
+    "earth.season.chip":
+        "Per l’inclinazione, il nord si piega verso il Sole e poi se ne allontana.",
+    "earth.systems":
+        "I 5 sistemi della Terra",
+    "earth.system.wind":
+        "Vento e sole",
+    "earth.system.water":
+        "Acqua",
+    "earth.system.life":
+        "Vita",
+    "earth.system.daynight":
+        "Giorno, notte e stagioni",
+    "earth.system.people":
+        "Persone",
+    "earth.learn.wind":
+        "Il sole scalda terra e mare in modo diverso, e così nasce il vento.",
+    "earth.learn.water":
+        "L’acqua evapora, forma nuvole, cade come pioggia e scorre al mare.",
+    "earth.learn.life":
+        "Le api impollinano, i boschi trattengono l’acqua, le piante danno ossigeno.",
+    "earth.learn.daynight":
+        "La rotazione fa giorno e notte; l’asse inclinato fa le stagioni.",
+    "earth.learn.people":
+        "Un villaggio che cresce ha bisogno del bosco: salvare il bosco è salvare la pioggia.",
+    "earth.systemCount":
+        "{done}/{total} oggetti",
+    "earth.chip":
+        "Chip",
+    "earth.chip.raise":
+        "Al sole la terra si scalda prima del mare. Di giorno la brezza soffia dal mare verso terra.",
+    "earth.chip.lower":
+        "Di notte il mare resta più caldo della terra. Il vento gira e soffia verso il mare.",
+    "earth.chip.windmill":
+        "Il vento è aria che si muove. Il mulino trasforma la sua spinta in rotazione.",
+    "earth.chip.sailboat":
+        "Le vele catturano il vento e spingono la barca. Il Vietnam ha il monsone di nord-est d’inverno e di sud-ovest d’estate.",
+    "earth.chip.balloon":
+        "L’aria calda è più leggera: sale e porta su la mongolfiera.",
+    "earth.chip.cloud":
+        "Il sole fa evaporare l’acqua. In alto il vapore si raffredda in nuvole; se pesano troppo, piove.",
+    "earth.chip.mountain":
+        "Il vento spinge le nuvole su per il monte. Salendo si raffreddano e piove.",
+    "earth.chip.snowcloud":
+        "In alto fa così freddo che l’acqua gela in neve. L’acqua ha tre stati: solido, liquido e gas.",
+    "earth.chip.lake":
+        "La pioggia diventa ruscello, il ruscello fiume, il fiume arriva al mare. Poi il sole fa evaporare di nuovo l’acqua.",
+    "earth.chip.rainbow":
+        "L’arcobaleno vuole sole e gocce di pioggia. Ogni goccia divide la luce in tanti colori.",
+    "earth.chip.tree":
+        "Gli alberi crescono con luce, acqua e CO₂. Liberano l’ossigeno che respiriamo.",
+    "earth.chip.flower":
+        "I fiori offrono nettare ad api e farfalle. Loro portano il polline ad altri fiori.",
+    "earth.chip.sheep":
+        "Le pecore mangiano l’erba, che cresce col sole. L’energia del Sole passa dall’erba alla pecora.",
+    "earth.chip.beehive":
+        "Le api portano il polline di fiore in fiore. Grazie all’impollinazione, le piante fanno frutti.",
+    "earth.chip.duck":
+        "Cigni e anatre hanno bisogno di un lago pulito. Il bosco trattiene l’acqua e il lago non si secca.",
+    "earth.chip.lighthouse":
+        "La Terra gira su sé stessa una volta al giorno. La metà lontana dal Sole è notte, e il faro si accende.",
+    "earth.chip.shootingstar":
+        "Una stella cadente è un sassolino dallo spazio. Brucia entrando nell’aria.",
+    "earth.chip.remove":
+        "Libera il vecchio terreno per costruire. Ricordati di lasciare il bosco!",
+    "earth.chip.villager":
+        "Gli abitanti hanno bisogno di acqua pulita, buona terra e del bosco per vivere.",
+    "earth.chip.house":
+        "La prima casa! I villaggi nascono vicino all’acqua e ai boschi.",
+    "earth.chip.campfire":
+        "Il fuoco ha bisogno di ossigeno. L’aria ha circa il 78% di azoto e il 21% di ossigeno.",
+    "earth.chip.lantern":
+        "Le lanterne si accendono quando il villaggio entra nella metà buia della Terra.",
+    "earth.chip.dock":
+        "Il molo collega il villaggio al mare. Le barche partono col vento giusto.",
+    "earth.chip.watchtower":
+        "Dalla torre si vede il bosco. Salvare il bosco è salvare la pioggia del villaggio.",
+    "earth.newItem":
+        "Appena aperto: {name}",
+    "earth.moreNew":
+        "e altri {n}",
+    "earth.place3d":
+        "Tocca “Vedi in 3D” per mettere questo sulla Terra.",
+    "earth.time.real":
+        "Ora reale",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} si apre quando il gruppo arriva al {pct}% della tappa 1",
+    "earth.road":
+        "Ogni oggetto si apre quando il gruppo raggiunge una parte dell’obiettivo della tappa 1 ({target} XP per {members} giocatori). Ciò che è aperto non si richiude mai.",
+    "earth.tab.systems":
+        "Sistemi",
+    "earth.sky3d":
+        "Sole e Luna dove sono adesso · asse inclinato di 23,44°",
+    "earth.progress":
+        "{done}/{total} oggetti della Terra aperti",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "Il Sistema solare della tua nave",
+    "j2.system.lead":
+        "Dove si trovano davvero i pianeti il {date}. Il Sole è al centro.",
+    "j2.ship.group":
+        "Nave del gruppo {name}",
+    "j2.ship.solo":
+        "La tua nave",
+    "j2.back":
+        "Viaggio",
+    "j2.mode.label":
+        "Distanze",
+    "j2.mode.true":
+        "Reali",
+    "j2.mode.easy":
+        "Facili da vedere",
+    "j2.mode.trueNote":
+        "Vista: reali. Distanze in scala, quindi i pianeti interni stanno vicinissimi al Sole.",
+    "j2.mode.easyNote":
+        "Vista: facili da vedere. Le distanze sono compresse, ma ogni direzione e l'ordine restano giusti.",
+    "j2.sizeNote":
+        "I pianeti sono disegnati più grandi del vero. La Luna è disegnata più lontana dalla Terra del vero.",
+    "j2.axes.title":
+        "Assi (eclittica J2000)",
+    "j2.axes.x":
+        "X: verso il punto dell'equinozio di marzo",
+    "j2.axes.y":
+        "Y: ad angolo retto con X, nel piano dell'orbita terrestre",
+    "j2.axes.z":
+        "Z: verso il polo nord dell'eclittica, verso di te",
+    "j2.axes.unit":
+        "Unità UA: 1 UA = 149,6 milioni di km, la distanza Terra–Sole.",
+    "j2.time.label":
+        "Viaggia nel tempo",
+    "j2.time.today":
+        "Oggi",
+    "j2.time.play":
+        "Avvia",
+    "j2.time.pause":
+        "Pausa",
+    "j2.time.back":
+        "Indietro di 1 mese",
+    "j2.time.forward":
+        "Avanti di 1 mese",
+    "j2.time.offset":
+        "{n} giorni rispetto a oggi",
+    "j2.table.title":
+        "Coordinate",
+    "j2.table.body":
+        "Corpo celeste",
+    "j2.table.dist":
+        "Distanza dal Sole",
+    "j2.table.moon":
+        "a {km} km dalla Terra",
+    "j2.table.source":
+        "Calcolato su questo dispositivo dalle tabelle NASA JPL, in UA.",
+    "j2.state.home":
+        "Casa della nave",
+    "j2.state.collected":
+        "Raccolto",
+    "j2.state.current":
+        "Sfida attuale",
+    "j2.state.locked":
+        "Non ancora raccolto",
+    "j2.view3d":
+        "Vedi in 3D",
+    "j2.view2d":
+        "Torna al 2D",
+    "j2.loading3d":
+        "Caricamento 3D…",
+    "j2.failed3d":
+        "Il 3D non si è caricato. L'immagine 2D resta giusta.",
+    "j2.no3d":
+        "Questo dispositivo mostra il 2D per restare leggero.",
+    "j2.hint3d":
+        "Trascina per ruotare, pizzica o scorri per ingrandire.",
+    "j2.legend3d":
+        "Rosso: X · Verde: Y · Blu: Z (polo nord dell'eclittica). La linea che attraversa ogni pianeta è il suo asse di rotazione.",
+    "j2.signIn":
+        "Accedi per vedere il Sistema solare del tuo gruppo.",
+    "j2.notMember":
+        "Questa pagina è solo per i membri del gruppo.",
+    "j2.error":
+        "I progressi della nave non si sono caricati. Le posizioni restano giuste.",
+    "j2.retry":
+        "Riprova",
+    "j2.play":
+        "Gioca per aggiungere XP",
+    "j2.collection.title":
+        "La collezione della nave",
+    "j2.collection.empty":
+        "Ogni tappa che completi mette qui il suo mondo da rivedere.",
+    "j2.collection.open":
+        "Rivedi {name}",
+    "j2.review.lead":
+        "Disegnato per adesso: luce dalla direzione del Sole, inclinazione vera dell'asse.",
+    "j2.review.locked":
+        "La nave non ha ancora raccolto {name}. Gioca per aggiungere XP e arrivare qui.",
+    "j2.review.collectedOn":
+        "Raccolto il {date}",
+    "j2.review.tilt":
+        "Inclinazione dell'asse",
+    "j2.review.backwards":
+        "ruota al contrario",
+    "j2.review.radius":
+        "Raggio",
+    "j2.review.year":
+        "Un giro intorno al Sole",
+    "j2.review.moonYear":
+        "Un giro intorno alla Terra",
+    "j2.review.days":
+        "{n} giorni",
+    "j2.review.distance":
+        "Distanza dal Sole oggi",
+    "j2.review.axisNote":
+        "Linea bianca: asse di rotazione. Linea tratteggiata: verso il polo nord dell'eclittica.",
+    "j2.review.spinNote":
+        "In 3D la rotazione è accelerata per vederla.",
+    "j2.review.inSystem":
+        "Vedilo nel Sistema solare",
+    "j2.review.alt":
+        "{name} il {date}",
+    "j2.sunWarn":
+        "Non guardare mai direttamente il Sole.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "L'asse della Terra è inclinato di 23,44 gradi, per questo ci sono le stagioni.",
+    "j2.chip.moon":
+        "La Luna mostra sempre la stessa faccia alla Terra.",
+    "j2.chip.mars":
+        "Marte è rosso perché il suo suolo contiene ruggine.",
+    "j2.chip.venus":
+        "Venere ruota al contrario sotto nubi spesse.",
+    "j2.chip.mercury":
+        "Mercurio è il più vicino al Sole; il suo anno dura 88 giorni.",
+    "j2.chip.jupiter":
+        "La Grande Macchia Rossa è una tempesta più grande della Terra.",
+    "j2.chip.saturn":
+        "Gli anelli di Saturno sono ghiaccio e roccia, intorno al suo equatore.",
+    "j2.chip.uranus":
+        "Urano è coricato su un fianco, quasi rotola intorno al Sole.",
+    "j2.chip.neptune":
+        "Nettuno è blu per il gas metano.",
+    "j2.chip.sun":
+        "La luce del Sole impiega circa 8 minuti per arrivare sulla Terra.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
     "j3.motto":
@@ -4429,6 +4749,100 @@ const it: Catalogue = {
         "Sfida attuale",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Un nuovo gruppo inizia il viaggio dalla Terra.",
+    "j4.settings.family":
+        "Un gruppo famiglia non ha un saluto e non appare mai sulla mappa 9K.",
+    "j4.stage.earth":
+        "Terra",
+    "j4.stage.moon":
+        "Luna",
+    "j4.stage.mars":
+        "Marte",
+    "j4.stage.venus":
+        "Venere",
+    "j4.stage.mercury":
+        "Mercurio",
+    "j4.stage.jupiter":
+        "Giove",
+    "j4.stage.saturn":
+        "Saturno",
+    "j4.stage.uranus":
+        "Urano",
+    "j4.stage.neptune":
+        "Nettuno",
+    "j4.stage.sun":
+        "Il Sole",
+    "j4.stage.finished":
+        "Stagione 1 completata",
+    "j4.universe.intro":
+        "Ogni gruppo è una nave che attraversa le 10 tappe del Sistema solare. Qui vedi quante navi ci sono a ogni tappa.",
+    "j4.universe.road":
+        "La rotta delle 10 tappe",
+    "j4.universe.total":
+        "{n} navi in viaggio",
+    "j4.universe.ships":
+        "navi",
+    "j4.universe.stage":
+        "Tappa {n} · {name}",
+    "j4.universe.building":
+        "La nave è in costruzione",
+    "j4.universe.expected":
+        "Prevista il {date}",
+    "j4.universe.stageNo":
+        "Tappa {n}",
+    "j4.universe.buildingShort":
+        "In costruzione",
+    "j4.universe.roadNote":
+        "Le navi sono gruppi di amici, gruppi famiglia e giocatori singoli. Contiamo solo i totali, senza mostrare nomi.",
+    "j4.universe.stamps":
+        "Timbri: {done}/{all} tappe",
+    "j4.universe.sort.stage":
+        "Più avanti",
+    "j4.universe.groupsTitle":
+        "Gruppi di amici sulla mappa",
+    "j4.universe.groupsNote":
+        "Solo i gruppi di amici che hanno attivato «Mostra sulla mappa». I gruppi famiglia non appaiono mai.",
+    "j4.universe.empty":
+        "Nessun gruppo di amici è ancora visibile sulla mappa.",
+    "j4.universe.signIn":
+        "Accedi per vedere i gruppi di amici sulla mappa e regalare cuori.",
+    "j4.decor.noel":
+        "🎄 Decorazioni di Natale",
+    "j4.decor.tet":
+        "🌸 Decorazioni del Capodanno lunare",
+    "j4.decor.trungthu":
+        "🏮 Decorazioni di metà autunno",
+    "j4.decor.until":
+        "Riposte dopo il {date}",
+    "j4.decor.item.fir_star":
+        "Abete con la stella",
+    "j4.decor.item.roof_snow":
+        "Neve sui tetti",
+    "j4.decor.item.string_lights":
+        "Luci scintillanti",
+    "j4.decor.item.mai_tree":
+        "Fiori gialli di albicocco",
+    "j4.decor.item.dao_tree":
+        "Fiori di pesco rosa",
+    "j4.decor.item.red_lanterns":
+        "Lanterne rosse",
+    "j4.decor.item.star_lantern":
+        "Lanterne a stella",
+    "j4.decor.item.mooncake":
+        "Torte della luna",
+    "j4.decor.item.full_moon":
+        "Luna piena",
+    "j4.story.progress":
+        "{done}/{all} tappe completate",
+    "j4.story.locked":
+        "Si apre quando la nave raggiunge la tappa {n}: {name}",
+    "j4.story.lockedText":
+        "Questo capitolo si apre quando la nave del gruppo raggiunge la tappa {n}: {name}.",
+    "j4.story.nextAt":
+        "Il prossimo capitolo si apre quando la nave raggiunge la tappa {n}: {name}. Giocate insieme per aggiungere XP.",
+    "j4.story.allOpen":
+        "Il gruppo ha aperto tutti i capitoli disponibili. I nuovi capitoli arriveranno con le nuove tappe.",
     "s7.badges.title":
         "Badge di gruppo",
     "s7.badges.planet":

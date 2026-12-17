@@ -5,7 +5,6 @@
  */
 
 import type { TranslationKey } from '@/src/constants/i18n/vi';
-import { PLANET_THEMES, planetName } from '@/src/lib/planet/themes';
 import { unlockOf, type Unlock, type WorkshopToolId } from '@/src/lib/planet/unlocks';
 
 export type Translate = (key: TranslationKey, params?: Record<string, string | number>) => string;
@@ -44,9 +43,6 @@ export const KIND_ICON: Record<Unlock['kind'], string> = {
     view: '🎥',
     time: '🕒',
     action: '✨',
-    theme: '🎨',
-    ring: '💍',
-    slot: '🪐',
     soon: '🚜',
 };
 
@@ -54,15 +50,13 @@ export const KIND_ICON: Record<Unlock['kind'], string> = {
 export const dyn = (key: string) => key as TranslationKey;
 
 export function unlockLabel(id: string, t: Translate, locale: string): string {
+    void locale;
     const u = unlockOf(id);
     const [kind, key] = id.split(':');
-    if (kind === 'theme') {
-        const theme = PLANET_THEMES.find((p) => p.id === key);
-        return theme ? planetName(theme, locale) : key;
-    }
-    if (kind === 'slot') return t('workshop.slot', { n: key });
+    if (!u) return id;
     if (kind === 'tool') return t(dyn(`workshop.tool.${key}`));
-    if (!u && kind !== 'ring') return id;
+    // "auto" is the real Vietnam time since H1.
+    if (id === 'time:auto') return t('earth.time.real');
     return t(dyn(`workshop.${kind}.${key}`));
 }
 

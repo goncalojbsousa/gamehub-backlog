@@ -40,3 +40,20 @@ test('the 3D scene needs no API key and is never in the first load of a page', (
         assert.doesNotMatch(readFileSync(`src/features/pocket-world/three/${f}.ts`, 'utf8'), /genai|GEMINI|process\.env/);
     }
 });
+
+test('H2 · the NASA globe pictures exist, are equirectangular and stay light', async () => {
+    const { statSync } = await import('node:fs');
+    for (const [w, max] of [
+        [1024, 90_000],
+        [2048, 260_000],
+    ] as const) {
+        const file = `public/planets/earth-globe-${w}.webp`;
+        assert.ok(existsSync(file), file);
+        assert.ok(statSync(file).size < max, `${file} is ${statSync(file).size} bytes`);
+        const head = readFileSync(file);
+        assert.equal(head.subarray(0, 4).toString('latin1'), 'RIFF');
+        assert.equal(head.subarray(8, 12).toString('latin1'), 'WEBP');
+    }
+    // The globe draws itself without three.js.
+    assert.doesNotMatch(readFileSync('src/components/planet/earth-globe-2d.tsx', 'utf8'), /from 'three'|pocket-world/);
+});

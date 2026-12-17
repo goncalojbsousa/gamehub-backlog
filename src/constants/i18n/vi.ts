@@ -3368,6 +3368,12 @@ const vi = {
         "Thêm",
     "workshop.tourStop":
         "Dừng tham quan ({s} giây)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Mỗi nhóm là một hành tinh trong vũ trụ 9K. Cùng chơi để hành tinh lớn lên.",
@@ -4271,8 +4277,322 @@ const vi = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "Trái Đất của nhóm",
+    "earth.stage":
+        "Chặng 1 · Trái Đất · {pct}%",
+    "earth.stageXp":
+        "{have} / {target} XP của nhóm",
+    "earth.stageDone":
+        "Nhóm đã xong chặng Trái Đất: mọi món đều mở.",
+    "earth.open3d":
+        "Xem 3D và đặt đồ",
+    "earth.close2d":
+        "Về ảnh 2D",
+    "earth.no3d":
+        "Máy này xem 2D để chạy nhẹ. Mở trên máy mạnh hơn để đặt đồ.",
+    "earth.globe.alt":
+        "Quả địa cầu lúc này: nửa sáng là ban ngày, nửa tối là ban đêm.",
+    "earth.globe.vn":
+        "Việt Nam",
+    "earth.globe.sun":
+        "Nắng chiếu thẳng",
+    "earth.globe.tropic":
+        "Chí tuyến",
+    "earth.globe.equator":
+        "Xích đạo",
+    "earth.globe.drag":
+        "Kéo để xoay quả địa cầu",
+    "earth.globe.credit":
+        "Ảnh: NASA Blue Marble",
+    "earth.now.clock":
+        "Giờ Việt Nam {time}",
+    "earth.now.day":
+        "Việt Nam đang là ban ngày",
+    "earth.now.night":
+        "Việt Nam đang là ban đêm",
+    "earth.season.title":
+        "Vì sao có mùa",
+    "earth.season.spring":
+        "mùa xuân",
+    "earth.season.summer":
+        "mùa hè",
+    "earth.season.autumn":
+        "mùa thu",
+    "earth.season.winter":
+        "mùa đông",
+    "earth.season.now":
+        "Bắc bán cầu đang là {season} (theo thiên văn)",
+    "earth.season.next":
+        "Còn {days} ngày tới {event}",
+    "earth.season.today":
+        "Hôm nay là {event}",
+    "earth.event.0":
+        "xuân phân",
+    "earth.event.1":
+        "hạ chí",
+    "earth.event.2":
+        "thu phân",
+    "earth.event.3":
+        "đông chí",
+    "earth.season.dayLength":
+        "Ngày ở Việt Nam dài {h} giờ {m} phút",
+    "earth.season.overhead":
+        "Nắng chiếu thẳng xuống vĩ độ {lat}° {hemi}",
+    "earth.hemi.n":
+        "Bắc",
+    "earth.hemi.s":
+        "Nam",
+    "earth.season.alt":
+        "Trái Đất đi quanh Mặt Trời, trục quay luôn nghiêng 23,44° về cùng một hướng.",
+    "earth.season.sun":
+        "Mặt Trời",
+    "earth.season.axis":
+        "Trục nghiêng 23,44°",
+    "earth.season.chip":
+        "Trục nghiêng nên nửa Bắc lúc ngả về phía Mặt Trời, lúc ngả ra xa.",
+    "earth.systems":
+        "5 hệ thống của Trái Đất",
+    "earth.system.wind":
+        "Gió và nắng",
+    "earth.system.water":
+        "Nước",
+    "earth.system.life":
+        "Sự sống",
+    "earth.system.daynight":
+        "Ngày, đêm và mùa",
+    "earth.system.people":
+        "Con người",
+    "earth.learn.wind":
+        "Nắng làm nóng đất và biển không đều nên sinh ra gió.",
+    "earth.learn.water":
+        "Nước bốc hơi, thành mây, mưa rơi rồi chảy ra biển.",
+    "earth.learn.life":
+        "Ong thụ phấn cho hoa, rừng giữ nước, cây nhả ôxy.",
+    "earth.learn.daynight":
+        "Tự quay sinh ra ngày và đêm, trục nghiêng sinh ra mùa.",
+    "earth.learn.people":
+        "Làng lớn lên cần rừng: giữ rừng là giữ mưa cho làng.",
+    "earth.systemCount":
+        "{done}/{total} món",
+    "earth.chip":
+        "Chíp",
+    "earth.chip.raise":
+        "Dưới nắng, đất nóng nhanh hơn biển. Ban ngày, gió mát thổi từ biển vào đất.",
+    "earth.chip.lower":
+        "Đêm xuống, biển còn ấm hơn đất. Gió đổi chiều, thổi từ đất ra biển.",
+    "earth.chip.windmill":
+        "Gió là không khí chuyển động. Cối xay gió biến sức gió thành sức quay.",
+    "earth.chip.sailboat":
+        "Buồm hứng gió đẩy thuyền đi. Mùa đông có gió mùa Đông Bắc, mùa hè có gió Tây Nam.",
+    "earth.chip.balloon":
+        "Không khí nóng nhẹ hơn nên bốc lên, kéo khinh khí cầu bay theo.",
+    "earth.chip.cloud":
+        "Nắng làm nước bốc hơi. Hơi nước gặp lạnh trên cao thành mây, nặng quá thì mưa rơi.",
+    "earth.chip.mountain":
+        "Gió đẩy mây lên sườn núi. Lên cao, mây lạnh đi và đổ mưa.",
+    "earth.chip.snowcloud":
+        "Trên cao rất lạnh nên nước đóng băng thành tuyết. Nước có ba thể: rắn, lỏng và hơi.",
+    "earth.chip.lake":
+        "Mưa chảy thành suối, suối thành sông, sông đổ ra biển. Rồi nắng lại làm nước bốc hơi.",
+    "earth.chip.rainbow":
+        "Cầu vồng cần nắng và giọt mưa. Mỗi giọt mưa tách ánh nắng thành nhiều màu.",
+    "earth.chip.tree":
+        "Cây dùng nắng, nước và khí CO₂ để lớn. Cây nhả ra ôxy cho chúng ta thở.",
+    "earth.chip.flower":
+        "Hoa có mật ngọt để mời ong bướm tới. Chúng mang phấn hoa sang hoa khác.",
+    "earth.chip.sheep":
+        "Cừu ăn cỏ, cỏ lớn nhờ nắng. Năng lượng Mặt Trời đi qua cỏ tới cừu.",
+    "earth.chip.beehive":
+        "Ong mang phấn từ hoa này sang hoa khác. Nhờ ong thụ phấn, cây mới ra quả.",
+    "earth.chip.duck":
+        "Thiên nga và vịt sống nhờ hồ nước sạch. Rừng giữ nước cho hồ không cạn.",
+    "earth.chip.lighthouse":
+        "Trái Đất tự quay một vòng mỗi ngày. Nửa quay khỏi Mặt Trời là đêm, hải đăng sáng lên.",
+    "earth.chip.shootingstar":
+        "Sao băng là hạt đá nhỏ từ vũ trụ. Nó cháy sáng khi lao vào khí quyển.",
+    "earth.chip.remove":
+        "Dọn chỗ cũ để xây chỗ mới. Nhớ chừa lại rừng nhé!",
+    "earth.chip.villager":
+        "Dân làng cần nước sạch, đất tốt và rừng để sống.",
+    "earth.chip.house":
+        "Ngôi nhà đầu tiên! Làng thường dựng gần nước và rừng.",
+    "earth.chip.campfire":
+        "Lửa cần ôxy để cháy. Không khí có khoảng 78% nitơ và 21% ôxy.",
+    "earth.chip.lantern":
+        "Đèn lồng sáng lên khi làng quay vào nửa tối của Trái Đất.",
+    "earth.chip.dock":
+        "Bến thuyền nối làng với biển. Thuyền ra khơi khi gió thuận.",
+    "earth.chip.watchtower":
+        "Từ tháp canh nhìn ra rừng. Giữ rừng là giữ mưa cho làng.",
+    "earth.newItem":
+        "Mới mở: {name}",
+    "earth.moreNew":
+        "và {n} món khác",
+    "earth.place3d":
+        "Bấm “Xem 3D” để đặt món này lên Trái Đất.",
+    "earth.time.real":
+        "Giờ thật",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name} mở khi nhóm đạt {pct}% chặng 1",
+    "earth.road":
+        "Mỗi món mở khi nhóm đạt một phần mục tiêu chặng 1 ({target} XP cho {members} người). Món đã mở không bao giờ khoá lại.",
+    "earth.tab.systems":
+        "Hệ thống",
+    "earth.sky3d":
+        "Mặt Trời và Mặt Trăng ở đúng hướng lúc này · trục nghiêng 23,44°",
+    "earth.progress":
+        "Đã mở {done}/{total} món của Trái Đất",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "Hệ Mặt Trời của tàu",
+    "j2.system.lead":
+        "Vị trí thật của các hành tinh lúc {date}. Mặt Trời ở giữa.",
+    "j2.ship.group":
+        "Tàu nhóm {name}",
+    "j2.ship.solo":
+        "Tàu của bạn",
+    "j2.back":
+        "Hành trình",
+    "j2.mode.label":
+        "Khoảng cách",
+    "j2.mode.true":
+        "Thật",
+    "j2.mode.easy":
+        "Dễ nhìn",
+    "j2.mode.trueNote":
+        "Đang xem: Thật. Khoảng cách đúng tỉ lệ, nên các hành tinh gần nằm sát Mặt Trời.",
+    "j2.mode.easyNote":
+        "Đang xem: Dễ nhìn. Khoảng cách được nén lại, vẫn đúng hướng và đúng thứ tự.",
+    "j2.sizeNote":
+        "Hành tinh được vẽ to hơn thật. Mặt Trăng được vẽ xa Trái Đất hơn thật.",
+    "j2.axes.title":
+        "Trục toạ độ (hoàng đạo J2000)",
+    "j2.axes.x":
+        "X: hướng điểm xuân phân",
+    "j2.axes.y":
+        "Y: vuông góc với X, trên mặt phẳng quỹ đạo Trái Đất",
+    "j2.axes.z":
+        "Z: hướng cực Bắc hoàng đạo, về phía bạn",
+    "j2.axes.unit":
+        "Đơn vị AU: 1 AU = 149,6 triệu km, khoảng cách Trái Đất – Mặt Trời.",
+    "j2.time.label":
+        "Tua thời gian",
+    "j2.time.today":
+        "Hôm nay",
+    "j2.time.play":
+        "Chạy",
+    "j2.time.pause":
+        "Dừng",
+    "j2.time.back":
+        "Lùi 1 tháng",
+    "j2.time.forward":
+        "Tới 1 tháng",
+    "j2.time.offset":
+        "{n} ngày so với hôm nay",
+    "j2.table.title":
+        "Bảng toạ độ",
+    "j2.table.body":
+        "Thiên thể",
+    "j2.table.dist":
+        "Cách Mặt Trời",
+    "j2.table.moon":
+        "{km} km tới Trái Đất",
+    "j2.table.source":
+        "Tính ngay trên máy từ bảng của NASA JPL, đơn vị AU.",
+    "j2.state.home":
+        "Nhà của tàu",
+    "j2.state.collected":
+        "Đã thu nạp",
+    "j2.state.current":
+        "Thử thách hiện tại",
+    "j2.state.locked":
+        "Chưa thu nạp",
+    "j2.view3d":
+        "Xem 3D",
+    "j2.view2d":
+        "Về 2D",
+    "j2.loading3d":
+        "Đang tải 3D…",
+    "j2.failed3d":
+        "Chưa tải được 3D. Hình 2D vẫn đúng.",
+    "j2.no3d":
+        "Máy này xem 2D cho nhẹ.",
+    "j2.hint3d":
+        "Kéo để xoay, chụm hoặc cuộn để phóng to.",
+    "j2.legend3d":
+        "Đỏ: X · Xanh lá: Y · Xanh dương: Z (cực Bắc hoàng đạo). Vạch qua mỗi hành tinh là trục tự quay.",
+    "j2.signIn":
+        "Đăng nhập để xem Hệ Mặt Trời của nhóm.",
+    "j2.notMember":
+        "Trang này chỉ dành cho thành viên nhóm.",
+    "j2.error":
+        "Chưa tải được tiến độ của tàu. Hình vẫn đúng vị trí.",
+    "j2.retry":
+        "Thử lại",
+    "j2.play":
+        "Chơi để góp XP",
+    "j2.collection.title":
+        "Bộ sưu tập của tàu",
+    "j2.collection.empty":
+        "Xong chặng nào, thiên thể đó vào đây để xem lại.",
+    "j2.collection.open":
+        "Xem lại {name}",
+    "j2.review.lead":
+        "Hình vẽ theo đúng ngày giờ hôm nay: ánh sáng từ hướng Mặt Trời, trục nghiêng thật.",
+    "j2.review.locked":
+        "Tàu chưa thu nạp {name}. Chơi game góp XP để tới đây.",
+    "j2.review.collectedOn":
+        "Thu nạp ngày {date}",
+    "j2.review.tilt":
+        "Trục nghiêng",
+    "j2.review.backwards":
+        "quay ngược",
+    "j2.review.radius":
+        "Bán kính",
+    "j2.review.year":
+        "Một vòng quanh Mặt Trời",
+    "j2.review.moonYear":
+        "Một vòng quanh Trái Đất",
+    "j2.review.days":
+        "{n} ngày",
+    "j2.review.distance":
+        "Cách Mặt Trời hôm nay",
+    "j2.review.axisNote":
+        "Vạch trắng: trục tự quay. Vạch đứt: hướng cực Bắc hoàng đạo.",
+    "j2.review.spinNote":
+        "Trong 3D, tốc độ tự quay được làm nhanh lên để dễ thấy.",
+    "j2.review.inSystem":
+        "Xem trong Hệ Mặt Trời",
+    "j2.review.alt":
+        "{name} lúc {date}",
+    "j2.sunWarn":
+        "Không bao giờ nhìn thẳng vào Mặt Trời.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "Trục Trái Đất nghiêng 23,44 độ, nên mình có mùa.",
+    "j2.chip.moon":
+        "Mặt Trăng luôn quay một mặt về Trái Đất.",
+    "j2.chip.mars":
+        "Sao Hỏa đỏ vì đất có gỉ sắt.",
+    "j2.chip.venus":
+        "Sao Kim quay ngược, mây dày che kín mặt đất.",
+    "j2.chip.mercury":
+        "Sao Thủy gần Mặt Trời nhất, một năm chỉ 88 ngày.",
+    "j2.chip.jupiter":
+        "Vết Đỏ Lớn là cơn bão lớn hơn cả Trái Đất.",
+    "j2.chip.saturn":
+        "Vành Sao Thổ là băng và đá, nằm ngang xích đạo.",
+    "j2.chip.uranus":
+        "Sao Thiên Vương nằm nghiêng, gần như lăn quanh Mặt Trời.",
+    "j2.chip.neptune":
+        "Sao Hải Vương xanh vì có khí metan.",
+    "j2.chip.sun":
+        "Ánh sáng Mặt Trời đi khoảng 8 phút mới tới Trái Đất.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
     "j3.motto":
@@ -4431,6 +4751,100 @@ const vi = {
         "Thử thách hiện tại",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Nhóm mới bắt đầu hành trình từ Trái Đất.",
+    "j4.settings.family":
+        "Nhóm gia đình không có lời chào và không bao giờ hiện trên Bản đồ 9K.",
+    "j4.stage.earth":
+        "Trái Đất",
+    "j4.stage.moon":
+        "Mặt Trăng",
+    "j4.stage.mars":
+        "Sao Hỏa",
+    "j4.stage.venus":
+        "Sao Kim",
+    "j4.stage.mercury":
+        "Sao Thủy",
+    "j4.stage.jupiter":
+        "Sao Mộc",
+    "j4.stage.saturn":
+        "Sao Thổ",
+    "j4.stage.uranus":
+        "Sao Thiên Vương",
+    "j4.stage.neptune":
+        "Sao Hải Vương",
+    "j4.stage.sun":
+        "Mặt Trời",
+    "j4.stage.finished":
+        "Đã xong mùa 1",
+    "j4.universe.intro":
+        "Mỗi nhóm là một con tàu đi qua 10 chặng của Hệ Mặt Trời. Đây là số tàu đang ở mỗi chặng.",
+    "j4.universe.road":
+        "Đường 10 chặng",
+    "j4.universe.total":
+        "{n} tàu đang trên hành trình",
+    "j4.universe.ships":
+        "tàu",
+    "j4.universe.stage":
+        "Chặng {n} · {name}",
+    "j4.universe.building":
+        "Tàu đang được chế tạo",
+    "j4.universe.expected":
+        "Dự kiến {date}",
+    "j4.universe.stageNo":
+        "Chặng {n}",
+    "j4.universe.buildingShort":
+        "Đang chế tạo",
+    "j4.universe.roadNote":
+        "Tàu gồm nhóm bạn, nhóm gia đình và người chơi một mình. Chỉ đếm tổng, không hiện tên ai.",
+    "j4.universe.stamps":
+        "Con dấu: {done}/{all} chặng",
+    "j4.universe.sort.stage":
+        "Đi xa nhất",
+    "j4.universe.groupsTitle":
+        "Nhóm bạn trên bản đồ",
+    "j4.universe.groupsNote":
+        "Chỉ nhóm bạn đã bật “Hiện trên bản đồ”. Nhóm gia đình không bao giờ hiện.",
+    "j4.universe.empty":
+        "Chưa có nhóm bạn nào bật hiện trên bản đồ.",
+    "j4.universe.signIn":
+        "Đăng nhập để xem các nhóm bạn trên bản đồ và tặng tim.",
+    "j4.decor.noel":
+        "🎄 Trang trí Noel",
+    "j4.decor.tet":
+        "🌸 Trang trí Tết",
+    "j4.decor.trungthu":
+        "🏮 Trang trí Trung Thu",
+    "j4.decor.until":
+        "Tự cất sau {date}",
+    "j4.decor.item.fir_star":
+        "Cây thông có sao",
+    "j4.decor.item.roof_snow":
+        "Tuyết trên mái nhà",
+    "j4.decor.item.string_lights":
+        "Đèn dây lấp lánh",
+    "j4.decor.item.mai_tree":
+        "Cây mai vàng",
+    "j4.decor.item.dao_tree":
+        "Cây đào hồng",
+    "j4.decor.item.red_lanterns":
+        "Đèn lồng đỏ",
+    "j4.decor.item.star_lantern":
+        "Đèn ông sao",
+    "j4.decor.item.mooncake":
+        "Bánh trung thu",
+    "j4.decor.item.full_moon":
+        "Trăng rằm",
+    "j4.story.progress":
+        "Đã xong {done}/{all} chặng",
+    "j4.story.locked":
+        "Mở khi tàu tới chặng {n}: {name}",
+    "j4.story.lockedText":
+        "Chương này mở khi tàu của nhóm tới chặng {n}: {name}.",
+    "j4.story.nextAt":
+        "Chương sau mở khi tàu tới chặng {n}: {name}. Cùng chơi để góp XP nhé.",
+    "j4.story.allOpen":
+        "Nhóm đã mở hết các chương hiện có. Chương mới ra cùng chặng mới.",
     "s7.badges.title":
         "Huy hiệu nhóm",
     "s7.badges.planet":

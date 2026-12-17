@@ -3366,6 +3366,12 @@ const ko: Catalogue = {
         "더보기",
     "workshop.tourStop":
         "둘러보기 멈추기 ({s}초)",
+    // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+
+    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+
+    // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
+
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "각 그룹은 9K 우주의 행성이에요. 함께 플레이해서 행성을 키워요.",
@@ -4269,8 +4275,322 @@ const ko: Catalogue = {
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
 
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
+    "earth.title":
+        "우리 그룹의 지구",
+    "earth.stage":
+        "1단계 · 지구 · {pct}%",
+    "earth.stageXp":
+        "그룹 XP {have} / {target}",
+    "earth.stageDone":
+        "그룹이 지구 단계를 마쳤어요: 모두 열렸어요.",
+    "earth.open3d":
+        "3D로 보고 꾸미기",
+    "earth.close2d":
+        "2D로 돌아가기",
+    "earth.no3d":
+        "이 기기는 가볍게 2D로 보여 줘요. 꾸미려면 더 좋은 기기에서 열어 주세요.",
+    "earth.globe.alt":
+        "지금의 지구: 밝은 쪽은 낮, 어두운 쪽은 밤이에요.",
+    "earth.globe.vn":
+        "베트남",
+    "earth.globe.sun":
+        "해가 머리 위",
+    "earth.globe.tropic":
+        "회귀선",
+    "earth.globe.equator":
+        "적도",
+    "earth.globe.drag":
+        "끌어서 지구본 돌리기",
+    "earth.globe.credit":
+        "이미지: NASA Blue Marble",
+    "earth.now.clock":
+        "베트남 시각 {time}",
+    "earth.now.day":
+        "베트남은 지금 낮이에요",
+    "earth.now.night":
+        "베트남은 지금 밤이에요",
+    "earth.season.title":
+        "계절이 생기는 까닭",
+    "earth.season.spring":
+        "봄",
+    "earth.season.summer":
+        "여름",
+    "earth.season.autumn":
+        "가을",
+    "earth.season.winter":
+        "겨울",
+    "earth.season.now":
+        "북반구는 지금 {season}이에요 (천문학 기준)",
+    "earth.season.next":
+        "{event}까지 {days}일",
+    "earth.season.today":
+        "오늘은 {event}",
+    "earth.event.0":
+        "춘분",
+    "earth.event.1":
+        "하지",
+    "earth.event.2":
+        "추분",
+    "earth.event.3":
+        "동지",
+    "earth.season.dayLength":
+        "베트남의 낮 길이 {h}시간 {m}분",
+    "earth.season.overhead":
+        "해가 바로 머리 위에 있는 곳: {hemi}위 {lat}°",
+    "earth.hemi.n":
+        "북",
+    "earth.hemi.s":
+        "남",
+    "earth.season.alt":
+        "지구는 자전축을 늘 같은 쪽으로 23.44° 기울인 채 해를 돌아요.",
+    "earth.season.sun":
+        "해",
+    "earth.season.axis":
+        "자전축 기울기 23.44°",
+    "earth.season.chip":
+        "축이 기울어 북반구가 해 쪽으로 향했다가 멀어져요.",
+    "earth.systems":
+        "지구의 5가지 시스템",
+    "earth.system.wind":
+        "바람과 햇빛",
+    "earth.system.water":
+        "물",
+    "earth.system.life":
+        "생명",
+    "earth.system.daynight":
+        "낮, 밤과 계절",
+    "earth.system.people":
+        "사람",
+    "earth.learn.wind":
+        "햇빛이 땅과 바다를 고르지 않게 데워서 바람이 생겨요.",
+    "earth.learn.water":
+        "물은 증발해 구름이 되고, 비로 내려 바다로 흘러가요.",
+    "earth.learn.life":
+        "벌은 꽃가루를 옮기고, 숲은 물을 품고, 식물은 산소를 내놓아요.",
+    "earth.learn.daynight":
+        "자전으로 낮과 밤이, 기운 축으로 계절이 생겨요.",
+    "earth.learn.people":
+        "커지는 마을에는 숲이 필요해요: 숲을 지키면 비를 지켜요.",
+    "earth.systemCount":
+        "{done}/{total}개",
+    "earth.chip":
+        "칩",
+    "earth.chip.raise":
+        "햇볕 아래 땅은 바다보다 빨리 데워져요. 낮에는 바다에서 땅으로 시원한 바람이 불어요.",
+    "earth.chip.lower":
+        "밤에는 바다가 땅보다 따뜻해요. 바람이 방향을 바꿔 땅에서 바다로 불어요.",
+    "earth.chip.windmill":
+        "바람은 움직이는 공기예요. 풍차는 바람의 힘을 도는 힘으로 바꿔요.",
+    "earth.chip.sailboat":
+        "돛이 바람을 받아 배를 밀어요. 베트남은 겨울에 북동, 여름에 남서 계절풍이 불어요.",
+    "earth.chip.balloon":
+        "따뜻한 공기는 가벼워서 위로 올라가며 열기구를 띄워요.",
+    "earth.chip.cloud":
+        "햇빛이 물을 증발시켜요. 높은 곳에서 식어 구름이 되고, 무거워지면 비가 내려요.",
+    "earth.chip.mountain":
+        "바람이 구름을 산비탈 위로 밀어 올려요. 올라가며 식어서 비가 내려요.",
+    "earth.chip.snowcloud":
+        "높은 곳은 아주 추워서 물이 눈으로 얼어요. 물은 고체, 액체, 기체 세 가지 모습이 있어요.",
+    "earth.chip.lake":
+        "비는 시냇물이 되고, 시냇물은 강이 되어 바다로 가요. 그리고 햇빛이 다시 물을 증발시켜요.",
+    "earth.chip.rainbow":
+        "무지개에는 햇빛과 빗방울이 필요해요. 빗방울이 햇빛을 여러 색으로 나눠요.",
+    "earth.chip.tree":
+        "나무는 햇빛, 물, CO₂로 자라요. 우리가 숨 쉬는 산소를 내놓아요.",
+    "earth.chip.flower":
+        "꽃은 달콤한 꿀로 벌과 나비를 불러요. 그들이 꽃가루를 다른 꽃으로 옮겨요.",
+    "earth.chip.sheep":
+        "양은 풀을 먹고, 풀은 햇빛으로 자라요. 해의 에너지가 풀을 거쳐 양에게 가요.",
+    "earth.chip.beehive":
+        "벌은 꽃에서 꽃으로 꽃가루를 옮겨요. 이 수분 덕분에 식물이 열매를 맺어요.",
+    "earth.chip.duck":
+        "백조와 오리는 깨끗한 호수가 필요해요. 숲이 물을 품어 호수가 마르지 않아요.",
+    "earth.chip.lighthouse":
+        "지구는 하루에 한 번 스스로 돌아요. 해 반대쪽 절반은 밤이 되고, 등대가 켜져요.",
+    "earth.chip.shootingstar":
+        "별똥별은 우주에서 온 작은 돌이에요. 공기 속으로 들어오며 타서 빛나요.",
+    "earth.chip.remove":
+        "옛 자리를 치우고 새로 지어요. 숲은 꼭 남겨 두세요!",
+    "earth.chip.villager":
+        "마을 사람들에게는 깨끗한 물, 좋은 흙, 그리고 숲이 필요해요.",
+    "earth.chip.house":
+        "첫 번째 집! 마을은 물과 숲 가까이에 생겨요.",
+    "earth.chip.campfire":
+        "불이 타려면 산소가 필요해요. 공기는 질소가 약 78%, 산소가 21%예요.",
+    "earth.chip.lantern":
+        "마을이 지구의 어두운 쪽으로 돌면 등불이 켜져요.",
+    "earth.chip.dock":
+        "부두는 마을과 바다를 이어요. 바람이 좋을 때 배가 나가요.",
+    "earth.chip.watchtower":
+        "망루에서 숲이 보여요. 숲을 지키면 마을의 비를 지켜요.",
+    "earth.newItem":
+        "새로 열림: {name}",
+    "earth.moreNew":
+        "외 {n}개",
+    "earth.place3d":
+        "“3D로 보고 꾸미기”를 눌러 지구에 놓아 보세요.",
+    "earth.time.real":
+        "실제 시각",
+    "earth.needPct":
+        "{pct}% · {xp} XP",
+    "earth.lockedTitle":
+        "{name}은(는) 그룹이 1단계의 {pct}%에 이르면 열려요",
+    "earth.road":
+        "각 항목은 그룹이 1단계 목표({members}명 기준 {target} XP)의 일정 비율에 이르면 열려요. 한 번 열린 것은 다시 잠기지 않아요.",
+    "earth.tab.systems":
+        "시스템",
+    "earth.sky3d":
+        "해와 달은 지금 실제 방향 · 자전축 기울기 23.44°",
+    "earth.progress":
+        "지구 항목 {done}/{total}개 열림",
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "우리 우주선의 태양계",
+    "j2.system.lead":
+        "{date} 행성들의 실제 위치. 가운데가 태양이에요.",
+    "j2.ship.group":
+        "그룹 우주선 {name}",
+    "j2.ship.solo":
+        "내 우주선",
+    "j2.back":
+        "여정",
+    "j2.mode.label":
+        "거리",
+    "j2.mode.true":
+        "실제",
+    "j2.mode.easy":
+        "보기 쉽게",
+    "j2.mode.trueNote":
+        "보는 중: 실제. 거리가 비율대로라서 안쪽 행성들은 태양 바로 옆에 있어요.",
+    "j2.mode.easyNote":
+        "보는 중: 보기 쉽게. 거리를 줄였지만 방향과 순서는 그대로예요.",
+    "j2.sizeNote":
+        "행성은 실제보다 크게 그렸어요. 달은 실제보다 지구에서 멀리 그렸어요.",
+    "j2.axes.title":
+        "좌표축 (황도 J2000)",
+    "j2.axes.x":
+        "X: 춘분점 방향",
+    "j2.axes.y":
+        "Y: X와 직각, 지구 공전 궤도면 안",
+    "j2.axes.z":
+        "Z: 황도 북극 방향, 나를 향함",
+    "j2.axes.unit":
+        "단위 AU: 1 AU = 1억 4,960만 km, 지구와 태양 사이 거리.",
+    "j2.time.label":
+        "시간 여행",
+    "j2.time.today":
+        "오늘",
+    "j2.time.play":
+        "재생",
+    "j2.time.pause":
+        "일시정지",
+    "j2.time.back":
+        "1개월 뒤로",
+    "j2.time.forward":
+        "1개월 앞으로",
+    "j2.time.offset":
+        "오늘부터 {n}일",
+    "j2.table.title":
+        "좌표표",
+    "j2.table.body":
+        "천체",
+    "j2.table.dist":
+        "태양까지",
+    "j2.table.moon":
+        "지구까지 {km} km",
+    "j2.table.source":
+        "이 기기에서 NASA JPL 표로 계산, 단위 AU.",
+    "j2.state.home":
+        "우주선의 집",
+    "j2.state.collected":
+        "모음",
+    "j2.state.current":
+        "현재 도전",
+    "j2.state.locked":
+        "아직 못 모음",
+    "j2.view3d":
+        "3D로 보기",
+    "j2.view2d":
+        "2D로 돌아가기",
+    "j2.loading3d":
+        "3D 불러오는 중…",
+    "j2.failed3d":
+        "3D를 불러오지 못했어요. 2D 그림은 그대로 맞아요.",
+    "j2.no3d":
+        "이 기기는 가볍게 2D로 보여 줘요.",
+    "j2.hint3d":
+        "드래그해서 돌리고, 두 손가락이나 스크롤로 확대해요.",
+    "j2.legend3d":
+        "빨강: X · 초록: Y · 파랑: Z (황도 북극). 각 행성을 지나는 선은 자전축이에요.",
+    "j2.signIn":
+        "로그인하면 그룹의 태양계를 볼 수 있어요.",
+    "j2.notMember":
+        "이 페이지는 그룹 멤버만 볼 수 있어요.",
+    "j2.error":
+        "우주선 진행을 불러오지 못했어요. 위치는 그대로 맞아요.",
+    "j2.retry":
+        "다시 시도",
+    "j2.play":
+        "게임하고 XP 모으기",
+    "j2.collection.title":
+        "우주선 컬렉션",
+    "j2.collection.empty":
+        "구간을 마칠 때마다 그 세계가 여기에 들어와 다시 볼 수 있어요.",
+    "j2.collection.open":
+        "{name} 다시 보기",
+    "j2.review.lead":
+        "지금 시각 기준: 태양 방향에서 오는 빛, 실제 자전축 기울기.",
+    "j2.review.locked":
+        "우주선이 아직 {name}을(를) 모으지 못했어요. 게임으로 XP를 모아 여기까지 와요.",
+    "j2.review.collectedOn":
+        "{date}에 모음",
+    "j2.review.tilt":
+        "자전축 기울기",
+    "j2.review.backwards":
+        "거꾸로 자전",
+    "j2.review.radius":
+        "반지름",
+    "j2.review.year":
+        "태양 한 바퀴",
+    "j2.review.moonYear":
+        "지구 한 바퀴",
+    "j2.review.days":
+        "{n}일",
+    "j2.review.distance":
+        "오늘 태양까지 거리",
+    "j2.review.axisNote":
+        "흰 선: 자전축. 점선: 황도 북극 방향.",
+    "j2.review.spinNote":
+        "3D에서는 잘 보이도록 자전을 빠르게 했어요.",
+    "j2.review.inSystem":
+        "태양계에서 보기",
+    "j2.review.alt":
+        "{date}의 {name}",
+    "j2.sunWarn":
+        "절대 태양을 똑바로 보지 마세요.",
+    "j2.chip":
+        "칩",
+    "j2.chip.earth":
+        "지구의 축은 23.44도 기울어져서 계절이 생겨요.",
+    "j2.chip.moon":
+        "달은 늘 같은 면을 지구로 향해요.",
+    "j2.chip.mars":
+        "화성이 붉은 건 흙에 녹이 있어서예요.",
+    "j2.chip.venus":
+        "금성은 두꺼운 구름 아래서 거꾸로 돌아요.",
+    "j2.chip.mercury":
+        "수성은 태양에 가장 가깝고 1년이 88일뿐이에요.",
+    "j2.chip.jupiter":
+        "대적점은 지구보다 큰 폭풍이에요.",
+    "j2.chip.saturn":
+        "토성 고리는 얼음과 돌이고 적도를 둘러싸요.",
+    "j2.chip.uranus":
+        "천왕성은 옆으로 누워 거의 굴러가듯 태양을 돌아요.",
+    "j2.chip.neptune":
+        "해왕성은 메탄가스 때문에 파래요.",
+    "j2.chip.sun":
+        "햇빛은 지구까지 약 8분 걸려요.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
     "j3.motto":
@@ -4429,6 +4749,100 @@ const ko: Catalogue = {
         "현재 도전",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "새 그룹은 지구에서 여정을 시작해요.",
+    "j4.settings.family":
+        "가족 그룹은 인사말이 없고 9K 지도에 절대 표시되지 않아요.",
+    "j4.stage.earth":
+        "지구",
+    "j4.stage.moon":
+        "달",
+    "j4.stage.mars":
+        "화성",
+    "j4.stage.venus":
+        "금성",
+    "j4.stage.mercury":
+        "수성",
+    "j4.stage.jupiter":
+        "목성",
+    "j4.stage.saturn":
+        "토성",
+    "j4.stage.uranus":
+        "천왕성",
+    "j4.stage.neptune":
+        "해왕성",
+    "j4.stage.sun":
+        "태양",
+    "j4.stage.finished":
+        "시즌 1 완료",
+    "j4.universe.intro":
+        "모든 그룹은 태양계 10단계를 여행하는 우주선이에요. 단계마다 우주선이 몇 척 있는지 보여 줘요.",
+    "j4.universe.road":
+        "10단계 항로",
+    "j4.universe.total":
+        "{n}척이 여정 중",
+    "j4.universe.ships":
+        "척",
+    "j4.universe.stage":
+        "{n}단계 · {name}",
+    "j4.universe.building":
+        "우주선을 만드는 중",
+    "j4.universe.expected":
+        "예정 {date}",
+    "j4.universe.stageNo":
+        "{n}단계",
+    "j4.universe.buildingShort":
+        "만드는 중",
+    "j4.universe.roadNote":
+        "우주선은 친구 그룹, 가족 그룹, 혼자 하는 플레이어예요. 합계만 세고 이름은 보여 주지 않아요.",
+    "j4.universe.stamps":
+        "도장: {done}/{all}단계",
+    "j4.universe.sort.stage":
+        "가장 멀리 간",
+    "j4.universe.groupsTitle":
+        "지도 위 친구 그룹",
+    "j4.universe.groupsNote":
+        "“지도에 표시”를 켠 친구 그룹만 보여요. 가족 그룹은 절대 표시되지 않아요.",
+    "j4.universe.empty":
+        "아직 지도에 표시한 친구 그룹이 없어요.",
+    "j4.universe.signIn":
+        "로그인하면 지도 위 친구 그룹을 보고 하트를 줄 수 있어요.",
+    "j4.decor.noel":
+        "🎄 크리스마스 장식",
+    "j4.decor.tet":
+        "🌸 설날 장식",
+    "j4.decor.trungthu":
+        "🏮 추석 장식",
+    "j4.decor.until":
+        "{date} 이후 자동으로 치워져요",
+    "j4.decor.item.fir_star":
+        "별 달린 전나무",
+    "j4.decor.item.roof_snow":
+        "지붕 위의 눈",
+    "j4.decor.item.string_lights":
+        "반짝이는 줄 전구",
+    "j4.decor.item.mai_tree":
+        "노란 매화",
+    "j4.decor.item.dao_tree":
+        "분홍 복숭아꽃",
+    "j4.decor.item.red_lanterns":
+        "빨간 등불",
+    "j4.decor.item.star_lantern":
+        "별 등불",
+    "j4.decor.item.mooncake":
+        "월병",
+    "j4.decor.item.full_moon":
+        "보름달",
+    "j4.story.progress":
+        "{done}/{all}단계 완료",
+    "j4.story.locked":
+        "우주선이 {n}단계 {name}에 도착하면 열려요",
+    "j4.story.lockedText":
+        "그룹 우주선이 {n}단계 {name}에 도착하면 이 장이 열려요.",
+    "j4.story.nextAt":
+        "우주선이 {n}단계 {name}에 도착하면 다음 장이 열려요. 함께 플레이해서 XP를 모아요.",
+    "j4.story.allOpen":
+        "그룹이 지금까지의 모든 장을 열었어요. 새 장은 새 단계와 함께 나와요.",
     "s7.badges.title":
         "그룹 배지",
     "s7.badges.planet":

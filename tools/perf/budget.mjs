@@ -39,6 +39,11 @@ const BUDGETS = {
     // S2 · 9K map: plain SVG, no three.js; the visit page loads the 3D scene only on "Xem 3D".
     '/universe/page': 210,
     '/universe/[groupId]/page': 210,
+    // J2 · H4/H5: 2D Solar System (SVG) and 2D globe (canvas) at once; three.js only after "Xem 3D".
+    '/friends/[id]/journey/system/page': 230,
+    '/friends/[id]/journey/[planet]/page': 230,
+    '/journey/system/page': 230,
+    '/journey/[planet]/page': 230,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     '/studio/page': 230,
     '/gamification/page': 210,

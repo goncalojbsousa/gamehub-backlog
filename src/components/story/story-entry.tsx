@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * T1 · The story card on a group's page: the newest chapter the planet has
- * opened (with "Mới" until read) and, around Tết, the group's goal in one
+ * T1 · The story card on a group's page: the newest chapter the ship has
+ * opened (J4: one chapter per journey stage) (with "Mới" until read) and, around Tết, the group's goal in one
  * line. Reading is optional; the card hides itself when there is nothing to
  * show or the request fails, so the group page never depends on it.
  *
@@ -13,9 +13,12 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { ChipAvatar } from './chip-avatar';
 import { storyHref, useStorySummary } from './use-story';
+import { useStopName } from '@/src/components/universe/stage-name';
+import { STAGE_COUNT } from '@/src/lib/journey/stages';
 
 export function StoryEntry({ groupId }: { groupId: string }) {
     const { t, locale } = useLanguage();
+    const stageName = useStopName();
     const data = useStorySummary(groupId);
 
     if (data === undefined) return <div className="mt-4 h-[124px] animate-pulse rounded-2xl bg-color_sec" aria-hidden="true" />;
@@ -34,12 +37,12 @@ export function StoryEntry({ groupId }: { groupId: string }) {
                     <span className="block text-xs font-semibold uppercase tracking-wide text-violet-600 dark:text-violet-300">{vi ? c.arc : c.arcEn}</span>
                     <span id={`story-${groupId}`} className="mt-0.5 flex items-center gap-2">
                         <span className="line-clamp-2 text-base font-bold text-color_text group-hover:underline">
-                            {t('story.chapter', { n: c.n })}: {vi ? c.title : c.titleEn}
+                            {t('story.chapter', { n: c.stage })}: {vi ? c.title : c.titleEn}
                         </span>
                         {data.unread ? <span className="flex-none rounded-full bg-red-600 px-2 py-0.5 text-xs font-semibold text-white">{t('story.new')}</span> : null}
                     </span>
                     <span className="mt-0.5 block text-sm text-color_text_sec">
-                        {next ? `${t('story.chapter', { n: next.n })} · ${t('story.locked', { level: next.level })}` : t('story.level', { level: data.level })}
+                        {next ? `${t('story.chapter', { n: next.stage })} · ${t('j4.story.locked', { n: next.stage, name: stageName(next.stage) })}` : t('j4.story.progress', { done: data.done, all: STAGE_COUNT })}
                     </span>
                 </span>
             </Link>

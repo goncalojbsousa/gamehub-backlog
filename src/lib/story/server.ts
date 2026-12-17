@@ -1,7 +1,8 @@
 /**
  * T1/T2 · Storyline reads and writes (server). Only members of a group see
- * its chapters, its name and its festival progress; the planet level is read
- * from FriendGroup.planetLevel (computed by S1).
+ * its chapters, its name and its festival progress. After J4 a chapter opens
+ * with the group's journey: the stamps (completed stages) are read from
+ * "JourneyStage" (written by src/lib/journey), never written here.
  *
  * The festival goal is refreshed when a member opens a screen that shows it:
  * only days not met yet are counted again (at most 14 days × members), each
@@ -29,7 +30,8 @@ interface MemberGroup {
     id: string;
     name: string;
     kind: GroupKind;
-    level: number;
+    /** Journey stages the group's ship has completed, 0..10. */
+    done: number;
 }
 
 const date = (day: string) => new Date(`${day}T00:00:00.000Z`);
@@ -39,11 +41,12 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 async function memberGroup(groupId: string, playerId: string): Promise<MemberGroup> {
     const row = await prisma.friendGroupMember.findUnique({
         where: { groupId_playerId: { groupId, playerId } },
-        select: { group: { select: { id: true, name: true, kind: true, planetLevel: true } } },
+        select: { group: { select: { id: true, name: true, kind: true } } },
     });
     if (!row) throw new StoryError('story.not_member', 404);
     const g = row.group;
-    return { id: g.id, name: g.name, kind: g.kind === 'FAMILY' ? 'FAMILY' : 'FRIENDS', level: g.planetLevel };
+    const done = await prisma.journeyStage.count({ where: { groupId, completedAt: { not: null } } });
+    return { id: g.id, name: g.name, kind: g.kind === 'FAMILY' ? 'FAMILY' : 'FRIENDS', done };
 }
 
 // ── T2 · festival goal ───────────────────────────────────────────────────
@@ -147,7 +150,8 @@ export async function storyBadges(playerId: string): Promise<Array<{ badge: stri
 
 export interface ChapterListItem {
     n: number;
-    level: number;
+    /** Journey stage that opens it. */
+    stage: number;
     unlocked: boolean;
     read: boolean;
     title: string;
@@ -160,14 +164,15 @@ export interface StorySummary {
     groupId: string;
     name: string;
     kind: GroupKind;
-    level: number;
+    /** Stages the ship has completed (0..10); it is on stage done + 1. */
+    done: number;
     chapters: ChapterListItem[];
     /** Newest opened chapter. */
     latest: ChapterListItem | null;
     /** The newest opened chapter has not been read yet. */
     unread: boolean;
-    /** Level that opens the next chapter, null when every chapter is open. */
-    nextLevel: number | null;
+    /** Stage that opens the next chapter, null when every written chapter is open. */
+    nextStage: number | null;
     /** The festival goal while it is announced or live; null otherwise. */
     tet: TetGoalView | null;
     /** Lanterns hang on the planet today. */
@@ -184,8 +189,8 @@ export async function storySummary(groupId: string, playerId: string, today: str
     const chapters = STORY_CHAPTERS.map(
         (c): ChapterListItem => ({
             n: c.n,
-            level: c.level,
-            unlocked: isUnlocked(c, group.level),
+            stage: c.stage,
+            unlocked: isUnlocked(c, group.done),
             read: read.has(c.n),
             title: c.title,
             titleEn: c.titleEn,
@@ -193,17 +198,17 @@ export async function storySummary(groupId: string, playerId: string, today: str
             arcEn: c.arcEn,
         })
     );
-    const latestN = latestChapter(group.level)?.n;
+    const latestN = latestChapter(group.done)?.n;
     const latest = chapters.find((c) => c.n === latestN) ?? null;
     return {
         groupId: group.id,
         name: group.name,
         kind: group.kind,
-        level: group.level,
+        done: group.done,
         chapters,
         latest,
         unread: Boolean(latest && !latest.read),
-        nextLevel: nextLockedChapter(group.level)?.level ?? null,
+        nextStage: nextLockedChapter(group.done)?.stage ?? null,
         tet: festivalShown(TET_2027_GROUP, today) || tet.lanterns ? tet : null,
         lanterns: tet.lanterns,
     };
@@ -213,10 +218,12 @@ export interface ChapterRead {
     groupId: string;
     name: string;
     kind: GroupKind;
-    level: number;
+    /** Stages the ship has completed. */
+    done: number;
     unlocked: boolean;
     n: number;
-    unlockLevel: number;
+    /** Stage that opens this chapter. */
+    unlockStage: number;
     arc: string;
     arcEn: string;
     title: string;
@@ -236,7 +243,7 @@ export async function readChapter(groupId: string, playerId: string, n: number, 
     const group = await memberGroup(groupId, playerId);
     const chapter: StoryChapter | null = findChapter(n);
     if (!chapter) throw new StoryError('story.no_chapter', 404);
-    const unlocked = isUnlocked(chapter, group.level);
+    const unlocked = isUnlocked(chapter, group.done);
 
     let todayGame: ChapterRead['todayGame'] = null;
     if (unlocked) {
@@ -257,10 +264,10 @@ export async function readChapter(groupId: string, playerId: string, n: number, 
         groupId: group.id,
         name: group.name,
         kind: group.kind,
-        level: group.level,
+        done: group.done,
         unlocked,
         n,
-        unlockLevel: chapter.level,
+        unlockStage: chapter.stage,
         arc: chapter.arc,
         arcEn: chapter.arcEn,
         title: chapter.title,
