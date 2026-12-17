@@ -4,7 +4,7 @@ import { StoryListView } from './story-list-view';
 
 export const metadata = { title: 'Truyện của nhóm — Game9K', robots: { index: false } };
 
-/** T1 · Every chapter of the group's story; the planet's level opens them. Members only (checked by the API). */
+/** T1 · Every chapter of the group's story; the group's ship opens one per journey stage (J4). Members only (checked by the API). */
 export default async function StoryPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     return (

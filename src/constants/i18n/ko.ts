@@ -4281,6 +4281,100 @@ const ko: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "새 그룹은 지구에서 여정을 시작해요.",
+    "j4.settings.family":
+        "가족 그룹은 인사말이 없고 9K 지도에 절대 표시되지 않아요.",
+    "j4.stage.earth":
+        "지구",
+    "j4.stage.moon":
+        "달",
+    "j4.stage.mars":
+        "화성",
+    "j4.stage.venus":
+        "금성",
+    "j4.stage.mercury":
+        "수성",
+    "j4.stage.jupiter":
+        "목성",
+    "j4.stage.saturn":
+        "토성",
+    "j4.stage.uranus":
+        "천왕성",
+    "j4.stage.neptune":
+        "해왕성",
+    "j4.stage.sun":
+        "태양",
+    "j4.stage.finished":
+        "시즌 1 완료",
+    "j4.universe.intro":
+        "모든 그룹은 태양계 10단계를 여행하는 우주선이에요. 단계마다 우주선이 몇 척 있는지 보여 줘요.",
+    "j4.universe.road":
+        "10단계 항로",
+    "j4.universe.total":
+        "{n}척이 여정 중",
+    "j4.universe.ships":
+        "척",
+    "j4.universe.stage":
+        "{n}단계 · {name}",
+    "j4.universe.building":
+        "우주선을 만드는 중",
+    "j4.universe.expected":
+        "예정 {date}",
+    "j4.universe.stageNo":
+        "{n}단계",
+    "j4.universe.buildingShort":
+        "만드는 중",
+    "j4.universe.roadNote":
+        "우주선은 친구 그룹, 가족 그룹, 혼자 하는 플레이어예요. 합계만 세고 이름은 보여 주지 않아요.",
+    "j4.universe.stamps":
+        "도장: {done}/{all}단계",
+    "j4.universe.sort.stage":
+        "가장 멀리 간",
+    "j4.universe.groupsTitle":
+        "지도 위 친구 그룹",
+    "j4.universe.groupsNote":
+        "“지도에 표시”를 켠 친구 그룹만 보여요. 가족 그룹은 절대 표시되지 않아요.",
+    "j4.universe.empty":
+        "아직 지도에 표시한 친구 그룹이 없어요.",
+    "j4.universe.signIn":
+        "로그인하면 지도 위 친구 그룹을 보고 하트를 줄 수 있어요.",
+    "j4.decor.noel":
+        "🎄 크리스마스 장식",
+    "j4.decor.tet":
+        "🌸 설날 장식",
+    "j4.decor.trungthu":
+        "🏮 추석 장식",
+    "j4.decor.until":
+        "{date} 이후 자동으로 치워져요",
+    "j4.decor.item.fir_star":
+        "별 달린 전나무",
+    "j4.decor.item.roof_snow":
+        "지붕 위의 눈",
+    "j4.decor.item.string_lights":
+        "반짝이는 줄 전구",
+    "j4.decor.item.mai_tree":
+        "노란 매화",
+    "j4.decor.item.dao_tree":
+        "분홍 복숭아꽃",
+    "j4.decor.item.red_lanterns":
+        "빨간 등불",
+    "j4.decor.item.star_lantern":
+        "별 등불",
+    "j4.decor.item.mooncake":
+        "월병",
+    "j4.decor.item.full_moon":
+        "보름달",
+    "j4.story.progress":
+        "{done}/{all}단계 완료",
+    "j4.story.locked":
+        "우주선이 {n}단계 {name}에 도착하면 열려요",
+    "j4.story.lockedText":
+        "그룹 우주선이 {n}단계 {name}에 도착하면 이 장이 열려요.",
+    "j4.story.nextAt":
+        "우주선이 {n}단계 {name}에 도착하면 다음 장이 열려요. 함께 플레이해서 XP를 모아요.",
+    "j4.story.allOpen":
+        "그룹이 지금까지의 모든 장을 열었어요. 새 장은 새 단계와 함께 나와요.",
     "s7.badges.title":
         "그룹 배지",
     "s7.badges.planet":

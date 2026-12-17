@@ -1,12 +1,13 @@
 import { z } from 'zod';
 import { createGroup, listGroups } from '@/src/lib/friends/server';
-import { ensurePos, planetSummaries } from '@/src/lib/friends/planet';
+import { logBorn, planetSummaries } from '@/src/lib/friends/planet';
 import { GROUP_KINDS } from '@/src/lib/friends/rules';
 import { badRequest, friendsRoute } from '@/src/lib/friends/http';
 
 /**
- * GET /api/friends — my groups, each with its planet (S1 · N2: level, coordinates, weekly goal).
- * POST { name, nickname, kind? } — create one (C3); its planet is born with random coordinates (N3).
+ * GET /api/friends — my groups, each with its planet (S1 · N2: level, weekly goal).
+ * POST { name, nickname, kind? } — create one (C3). Its planet is the Earth: no coordinates,
+ * no theme (J4, docs/nghiep-vu/23 mục 4a).
  */
 export function GET() {
     return friendsRoute(async (playerId) => {
@@ -23,8 +24,8 @@ export async function POST(request: Request) {
     if (!parsed.success) return badRequest();
     return friendsRoute(async (playerId) => {
         const group = await createGroup(playerId, parsed.data.name, parsed.data.nickname, parsed.data.kind);
-        // A taken point eight times in a row leaves it without one: the group page tries again.
-        const pos = await ensurePos(group.id, { playerId, nickname: group.nickname }, true);
-        return { ...group, pos };
+        await logBorn(group.id, { playerId, nickname: group.nickname });
+        // `pos` stays in the answer for older pages; a group has no coordinates any more.
+        return { ...group, pos: null };
     }, 201);
 }

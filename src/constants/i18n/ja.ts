@@ -4281,6 +4281,100 @@ const ja: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "新しいグループは地球から旅を始めます。",
+    "j4.settings.family":
+        "家族グループにはあいさつがなく、9K マップに表示されることはありません。",
+    "j4.stage.earth":
+        "地球",
+    "j4.stage.moon":
+        "月",
+    "j4.stage.mars":
+        "火星",
+    "j4.stage.venus":
+        "金星",
+    "j4.stage.mercury":
+        "水星",
+    "j4.stage.jupiter":
+        "木星",
+    "j4.stage.saturn":
+        "土星",
+    "j4.stage.uranus":
+        "天王星",
+    "j4.stage.neptune":
+        "海王星",
+    "j4.stage.sun":
+        "太陽",
+    "j4.stage.finished":
+        "シーズン1 クリア",
+    "j4.universe.intro":
+        "どのグループも太陽系の10ステージを旅する宇宙船です。各ステージにいる船の数を表示します。",
+    "j4.universe.road":
+        "10ステージの道",
+    "j4.universe.total":
+        "{n} 隻が旅の途中",
+    "j4.universe.ships":
+        "隻",
+    "j4.universe.stage":
+        "ステージ {n} · {name}",
+    "j4.universe.building":
+        "船を建造中",
+    "j4.universe.expected":
+        "予定 {date}",
+    "j4.universe.stageNo":
+        "ステージ {n}",
+    "j4.universe.buildingShort":
+        "建造中",
+    "j4.universe.roadNote":
+        "船は友だちグループ、家族グループ、ひとりで遊ぶプレイヤーです。合計だけを数え、名前は表示しません。",
+    "j4.universe.stamps":
+        "スタンプ：{done}/{all} ステージ",
+    "j4.universe.sort.stage":
+        "いちばん遠く",
+    "j4.universe.groupsTitle":
+        "マップ上の友だちグループ",
+    "j4.universe.groupsNote":
+        "「マップに表示」をオンにした友だちグループだけです。家族グループは表示されません。",
+    "j4.universe.empty":
+        "まだマップに表示している友だちグループはありません。",
+    "j4.universe.signIn":
+        "ログインすると、マップ上の友だちグループを見てハートを贈れます。",
+    "j4.decor.noel":
+        "🎄 クリスマスの飾り",
+    "j4.decor.tet":
+        "🌸 旧正月の飾り",
+    "j4.decor.trungthu":
+        "🏮 中秋の飾り",
+    "j4.decor.until":
+        "{date} 以降に自動で片付けます",
+    "j4.decor.item.fir_star":
+        "星のついたモミの木",
+    "j4.decor.item.roof_snow":
+        "屋根の雪",
+    "j4.decor.item.string_lights":
+        "きらめくライト",
+    "j4.decor.item.mai_tree":
+        "黄色い梅の花",
+    "j4.decor.item.dao_tree":
+        "ピンクの桃の花",
+    "j4.decor.item.red_lanterns":
+        "赤いちょうちん",
+    "j4.decor.item.star_lantern":
+        "星のちょうちん",
+    "j4.decor.item.mooncake":
+        "月餅",
+    "j4.decor.item.full_moon":
+        "満月",
+    "j4.story.progress":
+        "{done}/{all} ステージ完了",
+    "j4.story.locked":
+        "船がステージ {n}（{name}）に着くと開きます",
+    "j4.story.lockedText":
+        "グループの船がステージ {n}（{name}）に着くと、この章が開きます。",
+    "j4.story.nextAt":
+        "船がステージ {n}（{name}）に着くと次の章が開きます。一緒に遊んでXPを集めよう。",
+    "j4.story.allOpen":
+        "グループは今ある章をすべて開きました。新しい章は新しいステージと一緒に届きます。",
     "s7.badges.title":
         "グループバッジ",
     "s7.badges.planet":

@@ -4281,6 +4281,100 @@ const en: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "A new group starts its journey from Earth.",
+    "j4.settings.family":
+        "A family group has no greeting and never shows on the 9K map.",
+    "j4.stage.earth":
+        "Earth",
+    "j4.stage.moon":
+        "The Moon",
+    "j4.stage.mars":
+        "Mars",
+    "j4.stage.venus":
+        "Venus",
+    "j4.stage.mercury":
+        "Mercury",
+    "j4.stage.jupiter":
+        "Jupiter",
+    "j4.stage.saturn":
+        "Saturn",
+    "j4.stage.uranus":
+        "Uranus",
+    "j4.stage.neptune":
+        "Neptune",
+    "j4.stage.sun":
+        "The Sun",
+    "j4.stage.finished":
+        "Season 1 complete",
+    "j4.universe.intro":
+        "Every group is a ship travelling the 10 stages of the Solar System. Here is how many ships are on each stage.",
+    "j4.universe.road":
+        "The 10-stage road",
+    "j4.universe.total":
+        "{n} ships on the journey",
+    "j4.universe.ships":
+        "ships",
+    "j4.universe.stage":
+        "Stage {n} · {name}",
+    "j4.universe.building":
+        "The ship is being built",
+    "j4.universe.expected":
+        "Expected {date}",
+    "j4.universe.stageNo":
+        "Stage {n}",
+    "j4.universe.buildingShort":
+        "Being built",
+    "j4.universe.roadNote":
+        "Ships are friend groups, family groups and solo players. Only totals are counted; no names are shown.",
+    "j4.universe.stamps":
+        "Stamps: {done}/{all} stages",
+    "j4.universe.sort.stage":
+        "Furthest along",
+    "j4.universe.groupsTitle":
+        "Friend groups on the map",
+    "j4.universe.groupsNote":
+        "Only friend groups that turned on “Show on the map”. Family groups never show.",
+    "j4.universe.empty":
+        "No friend group has turned on the map yet.",
+    "j4.universe.signIn":
+        "Sign in to see friend groups on the map and give hearts.",
+    "j4.decor.noel":
+        "🎄 Christmas decorations",
+    "j4.decor.tet":
+        "🌸 Lunar New Year decorations",
+    "j4.decor.trungthu":
+        "🏮 Mid-Autumn decorations",
+    "j4.decor.until":
+        "Put away after {date}",
+    "j4.decor.item.fir_star":
+        "Fir tree with a star",
+    "j4.decor.item.roof_snow":
+        "Snow on the roofs",
+    "j4.decor.item.string_lights":
+        "Twinkling string lights",
+    "j4.decor.item.mai_tree":
+        "Yellow apricot blossom",
+    "j4.decor.item.dao_tree":
+        "Pink peach blossom",
+    "j4.decor.item.red_lanterns":
+        "Red lanterns",
+    "j4.decor.item.star_lantern":
+        "Star lanterns",
+    "j4.decor.item.mooncake":
+        "Mooncakes",
+    "j4.decor.item.full_moon":
+        "Full moon",
+    "j4.story.progress":
+        "{done}/{all} stages done",
+    "j4.story.locked":
+        "Opens when the ship reaches stage {n}: {name}",
+    "j4.story.lockedText":
+        "This chapter opens when the group’s ship reaches stage {n}: {name}.",
+    "j4.story.nextAt":
+        "The next chapter opens when the ship reaches stage {n}: {name}. Play together to add XP.",
+    "j4.story.allOpen":
+        "The group has opened every chapter so far. New chapters come with new stages.",
     "s7.badges.title":
         "Group badges",
     "s7.badges.planet":

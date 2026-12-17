@@ -4283,6 +4283,100 @@ const vi = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Nhóm mới bắt đầu hành trình từ Trái Đất.",
+    "j4.settings.family":
+        "Nhóm gia đình không có lời chào và không bao giờ hiện trên Bản đồ 9K.",
+    "j4.stage.earth":
+        "Trái Đất",
+    "j4.stage.moon":
+        "Mặt Trăng",
+    "j4.stage.mars":
+        "Sao Hỏa",
+    "j4.stage.venus":
+        "Sao Kim",
+    "j4.stage.mercury":
+        "Sao Thủy",
+    "j4.stage.jupiter":
+        "Sao Mộc",
+    "j4.stage.saturn":
+        "Sao Thổ",
+    "j4.stage.uranus":
+        "Sao Thiên Vương",
+    "j4.stage.neptune":
+        "Sao Hải Vương",
+    "j4.stage.sun":
+        "Mặt Trời",
+    "j4.stage.finished":
+        "Đã xong mùa 1",
+    "j4.universe.intro":
+        "Mỗi nhóm là một con tàu đi qua 10 chặng của Hệ Mặt Trời. Đây là số tàu đang ở mỗi chặng.",
+    "j4.universe.road":
+        "Đường 10 chặng",
+    "j4.universe.total":
+        "{n} tàu đang trên hành trình",
+    "j4.universe.ships":
+        "tàu",
+    "j4.universe.stage":
+        "Chặng {n} · {name}",
+    "j4.universe.building":
+        "Tàu đang được chế tạo",
+    "j4.universe.expected":
+        "Dự kiến {date}",
+    "j4.universe.stageNo":
+        "Chặng {n}",
+    "j4.universe.buildingShort":
+        "Đang chế tạo",
+    "j4.universe.roadNote":
+        "Tàu gồm nhóm bạn, nhóm gia đình và người chơi một mình. Chỉ đếm tổng, không hiện tên ai.",
+    "j4.universe.stamps":
+        "Con dấu: {done}/{all} chặng",
+    "j4.universe.sort.stage":
+        "Đi xa nhất",
+    "j4.universe.groupsTitle":
+        "Nhóm bạn trên bản đồ",
+    "j4.universe.groupsNote":
+        "Chỉ nhóm bạn đã bật “Hiện trên bản đồ”. Nhóm gia đình không bao giờ hiện.",
+    "j4.universe.empty":
+        "Chưa có nhóm bạn nào bật hiện trên bản đồ.",
+    "j4.universe.signIn":
+        "Đăng nhập để xem các nhóm bạn trên bản đồ và tặng tim.",
+    "j4.decor.noel":
+        "🎄 Trang trí Noel",
+    "j4.decor.tet":
+        "🌸 Trang trí Tết",
+    "j4.decor.trungthu":
+        "🏮 Trang trí Trung Thu",
+    "j4.decor.until":
+        "Tự cất sau {date}",
+    "j4.decor.item.fir_star":
+        "Cây thông có sao",
+    "j4.decor.item.roof_snow":
+        "Tuyết trên mái nhà",
+    "j4.decor.item.string_lights":
+        "Đèn dây lấp lánh",
+    "j4.decor.item.mai_tree":
+        "Cây mai vàng",
+    "j4.decor.item.dao_tree":
+        "Cây đào hồng",
+    "j4.decor.item.red_lanterns":
+        "Đèn lồng đỏ",
+    "j4.decor.item.star_lantern":
+        "Đèn ông sao",
+    "j4.decor.item.mooncake":
+        "Bánh trung thu",
+    "j4.decor.item.full_moon":
+        "Trăng rằm",
+    "j4.story.progress":
+        "Đã xong {done}/{all} chặng",
+    "j4.story.locked":
+        "Mở khi tàu tới chặng {n}: {name}",
+    "j4.story.lockedText":
+        "Chương này mở khi tàu của nhóm tới chặng {n}: {name}.",
+    "j4.story.nextAt":
+        "Chương sau mở khi tàu tới chặng {n}: {name}. Cùng chơi để góp XP nhé.",
+    "j4.story.allOpen":
+        "Nhóm đã mở hết các chương hiện có. Chương mới ra cùng chặng mới.",
     "s7.badges.title":
         "Huy hiệu nhóm",
     "s7.badges.planet":
