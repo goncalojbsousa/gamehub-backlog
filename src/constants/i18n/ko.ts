@@ -3267,8 +3267,156 @@ const ko: Catalogue = {
     "workshop.tourStop":
         "둘러보기 멈추기 ({s}초)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "아직 리뷰가 없어요.",
+    "s12.rating.first":
+        "첫 리뷰 쓰기",
+    "s12.about.puzzle":
+        "퍼즐 게임: 잘 살펴보고 한 단계씩 생각해서 판을 깨 보세요.",
+    "s12.about.arcade":
+        "아케이드 게임: 규칙은 간단하고 반응 속도가 중요해요. 몇 분이면 즐길 수 있어요.",
+    "s12.about.match3":
+        "3매치 게임: 자리를 바꿔 같은 색 세 개를 맞추고 연쇄를 만들어 보세요.",
+    "s12.about.memory":
+        "기억력 게임: 보고 기억해서 가능한 한 적게 틀리며 짝을 찾아보세요.",
+    "s12.about.mahjong":
+        "마작 솔리테어: 비어 있는 같은 패 두 개를 찾아 판을 비워 보세요. 도박이 아니에요.",
+    "s12.about.cards":
+        "혼자 하는 솔리테어와 카드 뒤집기 게임: 정리하고 기억해요. 내기는 없어요.",
+    "s12.about.quiz":
+        "퀴즈 게임: 문제를 풀며 매 판마다 새로운 걸 배워요.",
+    "s12.about.2048":
+        "숫자 합치기 게임: 타일을 밀어 같은 숫자를 하나로 합치고 몇 수 앞을 생각해요.",
+    "s12.about.adventure":
+        "어드벤처 게임: 세계를 탐험하고 도전을 넘어 한 단계씩 나아가요.",
+    "s12.about.platform":
+        "플랫폼 게임: 달리고 장애물을 뛰어넘으며 타이밍을 맞춰요.",
+    "s12.about.shooter":
+        "조준 게임: 목표를 겨누고 피하세요. 잔인한 장면은 없어요.",
+    "s12.about.racing":
+        "레이싱 게임: 속도를 높이고 코너를 잘 돌아 먼저 도착해요.",
+    "s12.about.sports":
+        "스포츠 게임: 짧은 경기에서 골을 넣고 던지고 슛해요.",
+    "s12.about.stickman":
+        "스틱맨 게임: 막대 인간을 조종해 판을 넘어요. 빠르고 재미있어요.",
+    "s12.about.girls":
+        "패션·메이크업 게임: 옷을 맞추고 색을 골라 자유롭게 꾸며요.",
+    "s12.about.other":
+        "브라우저에서 바로 하는 게임이에요. 설치할 필요가 없어요.",
+    "s12.about.original":
+        "퍼블리셔 원문 설명 (영어)",
+    "s12.sound.off":
+        "소리 끄기",
+    "s12.sound.on":
+        "소리 켜기",
+    "s12.strip.level":
+        "레벨 {level} · {xp} XP",
+    "s12.strip.best":
+        "내 최고 기록: {score}",
+    "s12.strip.noBest":
+        "한 판 해서 기록을 남겨 보세요",
+    "s12.strip.signIn":
+        "로그인하고 기록을 저장하세요",
+    "s12.result.toBest":
+        "{n}점만 더 하면 기록을 깨요",
+    "s12.result.toBestTime":
+        "{n}초만 더 빠르면 기록을 깨요",
+    "s12.result.zero":
+        "이번 판은 점수가 없어요. 다시 해 봐요!",
+    "s12.result.top":
+        "오늘 이 게임 플레이어 중 상위 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · 점수, 기록, 도전",
+    "s12.home.scoredSub":
+        "판마다 점수와 XP를 받아요. 기록을 깨고 친구에게 도전장을 보내요.",
+    "s12.home.scoredTag":
+        "점수 기록",
+    "s12.event.opensTomorrow":
+        "내일 열려요",
+    "s12.event.opensOn":
+        "{date}에 열려요",
+    "s12.recap.thisWeek":
+        "이번 주, 이 기기에서",
+    "s12.recap.records":
+        "새 기록을 세운 게임",
+    "s12.recap.beaten":
+        "기록 경신 횟수",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "나",
+    "finder.say.genre.racing":
+        "레이싱",
+    "finder.say.genre.shooter":
+        "슈팅",
+    "finder.say.genre.action":
+        "액션",
+    "finder.say.genre.sports":
+        "스포츠",
+    "finder.say.genre.adventure":
+        "모험",
+    "finder.why.genre.racing":
+        "레이싱 게임",
+    "finder.why.genre.shooter":
+        "피 없는 슈팅",
+    "finder.why.genre.action":
+        "액션 게임",
+    "finder.why.genre.sports":
+        "스포츠 게임",
+    "finder.why.genre.adventure":
+        "단계별 모험",
+    "finder.missing":
+        "나머지 조건에 맞는 {kind} 게임은 아직 없어요.",
+    "finder.noShooter":
+        "맞는 슈팅 게임은 아직 없어요. 가장 가까운 액션 게임이에요.",
+    "s13.sample":
+        "예시",
+    "s13.play":
+        "{game} 플레이",
+    "s13.signInKeep":
+        "로그인하면 모든 기기에 도전이 남아요",
+    "s13.mych.startTitle":
+        "3단계로 친구에게 도전",
+    "s13.mych.step1":
+        "점수가 있는 Game9K 게임을 해요.",
+    "s13.mych.step2":
+        "결과 카드에서 ‘친구에게 도전’을 눌러요.",
+    "s13.mych.step3":
+        "링크를 보내요. 친구가 같은 게임으로 내 점수를 넘어요.",
+    "s13.mych.orPick":
+        "또는 다른 게임 고르기",
+    "s13.mych.sampleTitle":
+        "도전이 생기면 이렇게 보여요",
+    "s13.mych.sampleNote":
+        "예시일 뿐, 누구의 실제 점수도 아니에요.",
+    "s13.skills.find":
+        "{skill} 게임 찾기",
+    "s13.time.goalTitle":
+        "하루 목표",
+    "s13.time.goalAsk":
+        "하루에 얼마나 놀고 싶어요?",
+    "s13.time.left":
+        "오늘 목표까지 {n}분 남았어요.",
+    "s13.time.reached":
+        "오늘 목표 달성! 눈을 좀 쉬어요.",
+    "s13.time.goalOff":
+        "목표 끄기",
+    "s13.time.goalNote":
+        "이 기기에 저장돼요. 게임이 잠기지 않고 스스로 확인용이에요.",
+    "s13.time.ofGoal":
+        "목표 {n}분",
+    "s13.board.sampleTitle":
+        "그룹 순위표는 이렇게 보여요",
+    "s13.board.player":
+        "플레이어 {name}",
+    "s13.board.sampleNote":
+        "다른 이름과 점수는 예시예요. 굵은 줄이 이 기기의 내 실제 점수예요.",
+    "s13.board.howTitle":
+        "오늘 바로 점수 얻기",
+    "s13.board.how":
+        "오늘 판마다 +10점(최대 +50), 도전 완료 시 +100. 로그인하지 않아도 점수가 이 기기에 저장돼요.",
+    "s13.board.playToday":
+        "오늘의 도전 하기",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4409,6 +4557,12 @@ const ko: Catalogue = {
         "현재 도전",
     "j2.state.locked":
         "아직 못 모음",
+    "j2.state.waiting":
+        "곧 열려요",
+    "j2.state.waitingOn":
+        "곧 열려요 · {date} 예정",
+    "j2.tapHint":
+        "행성을 누르면 이름이 보여요.",
     "j2.view3d":
         "3D로 보기",
     "j2.view2d":
@@ -4493,6 +4647,160 @@ const ko: Catalogue = {
         "햇빛은 지구까지 약 8분 걸려요.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "마음속 세계, 머릿속 세계",
+    "j3.born":
+        "{name}의 지구가 생겼어요! 친구들을 우주선에 초대하세요.",
+    "j3.stage.earth":
+        "지구",
+    "j3.stage.moon":
+        "달",
+    "j3.stage.mars":
+        "화성",
+    "j3.stage.venus":
+        "금성",
+    "j3.stage.mercury":
+        "수성",
+    "j3.stage.jupiter":
+        "목성",
+    "j3.stage.saturn":
+        "토성",
+    "j3.stage.uranus":
+        "천왕성",
+    "j3.stage.neptune":
+        "해왕성",
+    "j3.stage.sun":
+        "태양",
+    "j3.chip.earth":
+        "지구 완성! 바람, 비, 나무, 마을이 이제 함께 움직여요.",
+    "j3.chip.moon":
+        "달이 컬렉션에 들어왔어요! 중력은 지구의 약 1/6뿐이에요.",
+    "j3.chip.mars":
+        "화성은 녹슨 철 먼지 때문에 붉어요. 우리 우주선이 모았어요!",
+    "j3.chip.venus":
+        "금성은 두꺼운 CO₂ 대기 때문에 400°C가 넘어요. 수집 완료!",
+    "j3.chip.mercury":
+        "수성은 태양과 가장 가까워 1년이 88일뿐이에요. 컬렉션에 추가!",
+    "j3.chip.jupiter":
+        "목성은 가장 큰 행성이에요. 대적점은 거대한 폭풍이에요!",
+    "j3.chip.saturn":
+        "토성의 고리는 얼음과 암석이에요. 우리 우주선이 모았어요!",
+    "j3.chip.uranus":
+        "천왕성은 거의 98° 기울어 태양 주위를 구르는 듯해요. 단계 완료!",
+    "j3.chip.neptune":
+        "해왕성에는 태양계에서 가장 강한 바람이 불어요. 수집 완료!",
+    "j3.chip.sun":
+        "태양은 가장 가까운 별이에요. 시즌 1 전체 완료!",
+    "j3.road.done":
+        "완료",
+    "j3.road.current":
+        "진행 중",
+    "j3.road.waiting":
+        "준비 중",
+    "j3.road.later":
+        "아직",
+    "j3.hub.title":
+        "태양계 여행",
+    "j3.hub.stageOf":
+        "{n}/{total} 단계",
+    "j3.hub.seasonDone":
+        "시즌 1 완료: 태양계 전체!",
+    "j3.hub.seasonDoneNote":
+        "시즌 2에서는 은하수로 떠나요. XP는 계속 쌓여요.",
+    "j3.hub.building":
+        "{stage}로 갈 우주선을 만드는 중",
+    "j3.hub.buildingDate":
+        "{date} 공개 예정. XP는 계속 쌓이고 열리면 바로 반영돼요.",
+    "j3.hub.buildingSoon":
+        "새 단계가 곧 열려요. XP는 계속 쌓여요.",
+    "j3.hub.challengeEarth":
+        "도전: 지구 전부 열기",
+    "j3.hub.challenge":
+        "도전: {stage} 수집",
+    "j3.hub.ruleGroup":
+        "1인당 {xp} XP · {n}명 기준",
+    "j3.hub.ruleSolo":
+        "1인 우주선: 이 단계 {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "플레이해서 XP 모으기",
+    "j3.hub.road":
+        "10단계 여정",
+    "j3.hub.collection":
+        "컬렉션",
+    "j3.hub.collectionNone":
+        "아직 비어 있어요. 지구를 끝내면 첫 행성이 돼요.",
+    "j3.hub.system":
+        "실제 좌표로 태양계 보기",
+    "j3.hub.passport":
+        "여권",
+    "j3.passport.title":
+        "여권 · 도장 10개",
+    "j3.passport.count":
+        "도장 {n}/{total}",
+    "j3.passport.share":
+        "공유",
+    "j3.share.opening":
+        "태양계 여행을 여는 중…",
+    "j3.share.me":
+        "내가",
+    "j3.share.family":
+        "우리 가족이",
+    "j3.share.group":
+        "{name} 팀이",
+    "j3.share.text":
+        "{who} Game9K에서 {stage} 탐험을 마쳤어요 · {n}/{total} 단계! 마음속 세계, 머릿속 세계.",
+    "j3.moment.skip":
+        "건너뛰기",
+    "j3.moment.stage":
+        "{n}/{total} 단계",
+    "j3.moment.title":
+        "{stage} 수집 완료!",
+    "j3.moment.orderGroup":
+        "이 단계를 마친 {n}번째 친구 그룹",
+    "j3.moment.orderFamily":
+        "이 단계를 마친 {n}번째 가족",
+    "j3.moment.orderSolo":
+        "이 단계를 마친 {n}번째 1인 우주선",
+    "j3.moment.signal":
+        "{stage}에서 신호가 깜빡여요…",
+    "j3.moment.signalEnd":
+        "태양계 너머에서 시즌 2가 기다려요…",
+    "j3.moment.share":
+        "카드 공유",
+    "j3.moment.review":
+        "{stage} 다시 보기",
+    "j3.moment.continue":
+        "계속",
+    "j3.me.title":
+        "나의 우주선",
+    "j3.me.firstStep":
+        "한 판만 끝내면 우주선이 첫 XP를 받아요. 계정 없이도 돼요.",
+    "j3.me.groups":
+        "그룹 우주선",
+    "j3.me.groupsNone":
+        "친구나 가족 그룹에 들어가면 그룹 우주선도 생겨요.",
+    "j3.me.groupsCta":
+        "친구 그룹",
+    "j3.me.family":
+        "가족 · {n}명",
+    "j3.me.friends":
+        "친구 · {n}명",
+    "j3.group.title":
+        "{name}의 여행",
+    "j3.err.load":
+        "여행을 불러오지 못했어요. 다시 시도하거나 먼저 게임을 해 보세요.",
+    "j3.err.retry":
+        "다시 시도",
+    "j3.home.title":
+        "나의 우주선 · 태양계 여행",
+    "j3.home.line":
+        "{n}/{total} 단계 · {stage}",
+    "j3.home.fresh":
+        "방금 {stage} 수집! 눌러서 보세요.",
+    "j3.home.goal":
+        "현재 도전",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

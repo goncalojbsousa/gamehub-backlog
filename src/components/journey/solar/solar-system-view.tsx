@@ -14,7 +14,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { canRender3d } from '@/src/components/planet/can-render-3d';
 import { distance, moonFromEarth, AU_KM, type DistanceMode } from '@/src/lib/journey/ephemeris';
 import { STAGE_IDS } from '@/src/lib/journey/stages';
-import { BY_DISTANCE, bodyName, bodyPosition, bodyState, canReview, stageNumber, type BodyId, type BodyState } from './bodies';
+import { BY_DISTANCE, isOwned, bodyName, bodyPosition, bodyState, canReview, stageNumber, type BodyId, type BodyState } from './bodies';
 import { SolarMap2d } from './solar-map-2d';
 import { shipBase, useShip, type ShipRef } from './use-ship';
 import { ChipLine, Notice, PlayLink, ShipHeader, StateBadge, pageWrap, card } from './ui';
@@ -127,7 +127,7 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                 ) : null}
             </div>
             <div className="min-w-0 space-y-3 p-3 sm:p-4 xl:flex-1">
-                <p className="text-sm text-color_text_sec">{mode === 'true' ? t('j2.mode.trueNote') : t('j2.mode.easyNote')} {t('j2.sizeNote')}</p>
+                <p className="text-sm text-color_text_sec">{mode === 'true' ? t('j2.mode.trueNote') : t('j2.mode.easyNote')} {t('j2.sizeNote')}{show3d ? '' : ` ${t('j2.tapHint')}`}</p>
                 {failed3d ? <p className="text-sm text-color_text_sec">{t('j2.failed3d')}</p> : !can3d && now ? <p className="text-xs text-color_text_sec">{t('j2.no3d')}</p> : null}
                 <ModeSwitch mode={mode} onChange={setMode} />
                 <TimeControls offset={offset} setOffset={setOffset} playing={playing} setPlaying={setPlaying} dateText={dateText} />
@@ -307,12 +307,12 @@ function CoordTable({ at, states, names }: { at: Date; states: Record<BodyId, Bo
                             const p = bodyPosition(id, at);
                             const st = states[id];
                             return (
-                                <tr key={id} className={`border-t border-border_detail ${st === 'locked' || st === 'current' ? 'text-color_text_sec' : ''}`}>
+                                <tr key={id} className={`border-t border-border_detail ${isOwned(st) ? '' : 'text-color_text_sec'}`}>
                                     <th scope="row" className="max-w-[7.5rem] px-1 py-1.5 font-medium sm:max-w-none">
                                         <span className="block truncate">
                                             <span className="text-color_text_sec">{stageNumber(id)}·</span> {names[id]}
                                         </span>
-                                        <StateBadge state={st} />
+                                        <StateBadge state={st} id={id} />
                                     </th>
                                     <td className="px-1 py-1.5 text-right">{nf.format(p.x)}</td>
                                     <td className="px-1 py-1.5 text-right">{nf.format(p.y)}</td>

@@ -8,8 +8,9 @@
 
 import { prisma } from '@/src/lib/prisma';
 import { validRecapYear } from '@/src/lib/recap/window';
+import { shareableStage } from './journey';
 
-export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN'] as const;
+export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY'] as const;
 export const SHARE_CHANNELS = ['zalo', 'messenger', 'facebook', 'tiktok', 'copy', 'native', 'qr'] as const;
 export type ShareKind = (typeof SHARE_KINDS)[number];
 export type ShareChannel = (typeof SHARE_CHANNELS)[number];
@@ -20,7 +21,7 @@ export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year';
+export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage';
 
 export interface ShareInput {
     code: string;
@@ -42,6 +43,10 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     if ((input.kind === 'CHALLENGE' || input.kind === 'RESULT') && !input.gameSlug) return { ok: false, error: 'share.game_required' };
     // B5: a recap link names its year in `score`; the card is built from it.
     if (input.kind === 'RECAP' && (input.score === undefined || !validRecapYear(input.score))) return { ok: false, error: 'share.recap_year' };
+    // H1 · J3: a journey card names a completed stage of a ship the player is on, in `score`.
+    if (input.kind === 'JOURNEY' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableStage(playerId, input.score)))) {
+        return { ok: false, error: 'share.journey_stage' };
+    }
 
     let expiresAt: Date | null = null;
     if (input.kind === 'CHALLENGE') {

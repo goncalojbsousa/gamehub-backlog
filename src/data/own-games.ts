@@ -8,6 +8,7 @@ import type { PlayComboGame } from './playcombo';
  * The URL is a path on this site. GameCuration rows (skills, hasResultSdk) come
  * from migrations 20261217090000_own_games, 20261224090000_own_game_snow_plow and
  * 20261226090000_own_games_batch2 (docs/nghiep-vu/21-game-tu-lam-dot-2.md).
+ * 'g9k-dau-phao-tuyet' (docs/nghiep-vu/24-game-ban-tuyet-noel.md) has no row yet.
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -48,6 +49,14 @@ export const ownGames: PlayComboGame[] = [
         url: '/g/snow-plow.html',
         image: '/g/covers/snow-plow.png',
         description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. Chơi một mình hoặc chơi cùng tối đa 4 bạn. 3D snow plow game, up to 4 players.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-dau-phao-tuyet',
+        title: 'Đấu pháo tuyết',
+        url: '/g/snow-duel.html',
+        image: '/g/covers/snow-duel.png',
+        description: 'Hai người tuyết ném bóng tuyết qua đồi theo lượt: canh góc, lực và gió, chọn sáu kiểu ném từ chùm bông tuyết tới tuyết lăn. Đấu máy ba mức hoặc hai người chung máy. Turn-based snowball duel.',
         category: 'arcade',
     },
     {
@@ -174,6 +183,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-2048': ['LOGIC', 'MATH'],
     'g9k-cham-nhanh': ['REFLEX'],
     'g9k-xe-ui-tuyet': ['REFLEX', 'LOGIC'],
+    'g9k-dau-phao-tuyet': ['LOGIC', 'MATH'],
     'g9k-xay-thap': ['REFLEX'],
     'g9k-ban-sao': ['REFLEX'],
     'g9k-sudoku': ['LOGIC', 'MATH'],

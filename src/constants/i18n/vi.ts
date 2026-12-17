@@ -3269,8 +3269,156 @@ const vi = {
     "workshop.tourStop":
         "Dừng tham quan ({s} giây)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Chưa có đánh giá.",
+    "s12.rating.first":
+        "Viết đánh giá đầu tiên",
+    "s12.about.puzzle":
+        "Game giải đố: quan sát, suy nghĩ từng bước để qua màn.",
+    "s12.about.arcade":
+        "Game arcade: luật đơn giản, phản xạ nhanh, chơi vài phút là vui.",
+    "s12.about.match3":
+        "Game ghép 3: đổi chỗ để xếp 3 viên cùng màu, tạo chuỗi nổ liên tiếp.",
+    "s12.about.memory":
+        "Game trí nhớ: nhìn, nhớ rồi tìm đúng cặp, càng ít sai càng giỏi.",
+    "s12.about.mahjong":
+        "Game xếp ô hình (mahjong solitaire): tìm hai ô giống nhau còn trống để dọn bàn. Không phải cờ bạc.",
+    "s12.about.cards":
+        "Game xếp bài một người (solitaire) và lật thẻ: sắp xếp, ghi nhớ, không cá cược.",
+    "s12.about.quiz":
+        "Game đố vui: trả lời câu hỏi, học thêm điều mới sau mỗi lượt.",
+    "s12.about.2048":
+        "Game ghép số: dồn ô, hai số giống nhau gộp thành một, tính trước vài nước.",
+    "s12.about.adventure":
+        "Game phiêu lưu: khám phá thế giới, vượt thử thách và đi tiếp từng chặng.",
+    "s12.about.platform":
+        "Game đi cảnh: chạy, nhảy qua chướng ngại, canh thời điểm cho chuẩn.",
+    "s12.about.shooter":
+        "Game bắn nhắm: ngắm và bắn mục tiêu, né đòn, không máu me.",
+    "s12.about.racing":
+        "Game đua xe: tăng tốc, vào cua khéo và về đích trước.",
+    "s12.about.sports":
+        "Game thể thao: ghi bàn, ném, sút, thi đấu ngắn gọn từng trận.",
+    "s12.about.stickman":
+        "Game người que: điều khiển nhân vật que vượt màn, nhanh và vui.",
+    "s12.about.girls":
+        "Game thời trang, trang điểm: phối đồ, chọn màu, tự do sáng tạo.",
+    "s12.about.other":
+        "Game chơi ngay trên trình duyệt, không cần cài đặt.",
+    "s12.about.original":
+        "Mô tả gốc của nhà phát hành (tiếng Anh)",
+    "s12.sound.off":
+        "Tắt tiếng",
+    "s12.sound.on":
+        "Bật tiếng",
+    "s12.strip.level":
+        "Cấp {level} · {xp} XP",
+    "s12.strip.best":
+        "Kỷ lục: {score}",
+    "s12.strip.noBest":
+        "Chơi một lượt để có kỷ lục",
+    "s12.strip.signIn":
+        "Đăng nhập để lưu thành tích",
+    "s12.result.toBest":
+        "Còn {n} điểm nữa là phá kỷ lục",
+    "s12.result.toBestTime":
+        "Nhanh hơn {n} giây nữa là phá kỷ lục",
+    "s12.result.zero":
+        "Lượt này chưa có điểm. Thử lại nhé!",
+    "s12.result.top":
+        "Top {n}% người chơi game này hôm nay",
+    "s12.home.scoredTitle":
+        "Game9K · có điểm, kỷ lục, Thách bạn",
+    "s12.home.scoredSub":
+        "Mỗi lượt có điểm và XP; phá kỷ lục rồi gửi link thách bạn bè.",
+    "s12.home.scoredTag":
+        "Có điểm",
+    "s12.event.opensTomorrow":
+        "Mở ngày mai",
+    "s12.event.opensOn":
+        "Mở ngày {date}",
+    "s12.recap.thisWeek":
+        "Tuần này, trên máy này",
+    "s12.recap.records":
+        "game có kỷ lục mới",
+    "s12.recap.beaten":
+        "lần phá kỷ lục",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Bạn",
+    "finder.say.genre.racing":
+        "Đua xe",
+    "finder.say.genre.shooter":
+        "Bắn súng",
+    "finder.say.genre.action":
+        "Hành động",
+    "finder.say.genre.sports":
+        "Thể thao",
+    "finder.say.genre.adventure":
+        "Phiêu lưu",
+    "finder.why.genre.racing":
+        "Game đua xe",
+    "finder.why.genre.shooter":
+        "Game bắn, không máu me",
+    "finder.why.genre.action":
+        "Game hành động",
+    "finder.why.genre.sports":
+        "Game thể thao",
+    "finder.why.genre.adventure":
+        "Phiêu lưu, vượt màn",
+    "finder.missing":
+        "Chưa có game {kind} hợp với các ý còn lại.",
+    "finder.noShooter":
+        "Chưa có game bắn súng hợp ý. Đây là game hành động gần nhất.",
+    "s13.sample":
+        "Mẫu",
+    "s13.play":
+        "Chơi {game}",
+    "s13.signInKeep":
+        "Đăng nhập để giữ thách đấu trên mọi máy",
+    "s13.mych.startTitle":
+        "Thách bạn trong 3 bước",
+    "s13.mych.step1":
+        "Chơi một game Game9K có điểm.",
+    "s13.mych.step2":
+        "Ở thẻ kết quả, bấm “Thách bạn”.",
+    "s13.mych.step3":
+        "Gửi link. Bạn bè chơi đúng game đó để vượt điểm của bạn.",
+    "s13.mych.orPick":
+        "Hoặc chọn game khác",
+    "s13.mych.sampleTitle":
+        "Trang này khi có thách đấu",
+    "s13.mych.sampleNote":
+        "Ví dụ minh hoạ, không phải điểm của ai.",
+    "s13.skills.find":
+        "Tìm game {skill}",
+    "s13.time.goalTitle":
+        "Mục tiêu mỗi ngày",
+    "s13.time.goalAsk":
+        "Bạn muốn chơi bao lâu mỗi ngày?",
+    "s13.time.left":
+        "Còn {n} phút tới mục tiêu hôm nay.",
+    "s13.time.reached":
+        "Đã tới mục tiêu hôm nay. Nghỉ mắt chút nhé.",
+    "s13.time.goalOff":
+        "Bỏ mục tiêu",
+    "s13.time.goalNote":
+        "Lưu trên máy này. Game không bị khoá, chỉ để bạn tự theo dõi.",
+    "s13.time.ofGoal":
+        "Mục tiêu {n} phút",
+    "s13.board.sampleTitle":
+        "Bảng nhóm trông thế này",
+    "s13.board.player":
+        "Người chơi {name}",
+    "s13.board.sampleNote":
+        "Tên và điểm của người khác là ví dụ. Dòng in đậm là điểm thật của bạn trên máy này.",
+    "s13.board.howTitle":
+        "Có điểm ngay hôm nay",
+    "s13.board.how":
+        "Mỗi lượt chơi trong ngày +10 điểm (tối đa +50), xong thử thách +100. Chưa đăng nhập vẫn có điểm, lưu trên máy này.",
+    "s13.board.playToday":
+        "Chơi thử thách hôm nay",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4411,6 +4559,12 @@ const vi = {
         "Thử thách hiện tại",
     "j2.state.locked":
         "Chưa thu nạp",
+    "j2.state.waiting":
+        "Sắp mở",
+    "j2.state.waitingOn":
+        "Sắp mở · dự kiến {date}",
+    "j2.tapHint":
+        "Bấm vào một hành tinh để hiện tên.",
     "j2.view3d":
         "Xem 3D",
     "j2.view2d":
@@ -4495,6 +4649,160 @@ const vi = {
         "Ánh sáng Mặt Trời đi khoảng 8 phút mới tới Trái Đất.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "Một thế giới trong tim hay trong đầu",
+    "j3.born":
+        "Nhóm {name} đã có Trái Đất riêng! Mời bạn bè cùng lên tàu.",
+    "j3.stage.earth":
+        "Trái Đất",
+    "j3.stage.moon":
+        "Mặt Trăng",
+    "j3.stage.mars":
+        "Sao Hỏa",
+    "j3.stage.venus":
+        "Sao Kim",
+    "j3.stage.mercury":
+        "Sao Thủy",
+    "j3.stage.jupiter":
+        "Sao Mộc",
+    "j3.stage.saturn":
+        "Sao Thổ",
+    "j3.stage.uranus":
+        "Sao Thiên Vương",
+    "j3.stage.neptune":
+        "Sao Hải Vương",
+    "j3.stage.sun":
+        "Mặt Trời",
+    "j3.chip.earth":
+        "Trái Đất xong rồi! Gió, mưa, cây và làng giờ chạy cùng nhau.",
+    "j3.chip.moon":
+        "Mặt Trăng vào bộ sưu tập! Ở đó trọng lực chỉ bằng khoảng 1/6 Trái Đất.",
+    "j3.chip.mars":
+        "Sao Hỏa đỏ vì bụi gỉ sắt. Tàu mình đã thu nạp nó!",
+    "j3.chip.venus":
+        "Sao Kim nóng hơn 400°C vì khí CO₂ dày đặc. Thu nạp xong!",
+    "j3.chip.mercury":
+        "Sao Thủy gần Mặt Trời nhất, một năm chỉ 88 ngày. Đã vào bộ sưu tập!",
+    "j3.chip.jupiter":
+        "Sao Mộc lớn nhất hệ Mặt Trời. Vết Đỏ Lớn là một cơn bão khổng lồ!",
+    "j3.chip.saturn":
+        "Vành đai Sao Thổ toàn băng và đá. Tàu mình thu nạp xong rồi!",
+    "j3.chip.uranus":
+        "Sao Thiên Vương nằm nghiêng gần 98°, như lăn quanh Mặt Trời. Xong chặng này!",
+    "j3.chip.neptune":
+        "Gió trên Sao Hải Vương mạnh nhất hệ Mặt Trời. Thu nạp xong!",
+    "j3.chip.sun":
+        "Mặt Trời là ngôi sao gần ta nhất. Cả mùa 1 đã xong rồi!",
+    "j3.road.done":
+        "đã xong",
+    "j3.road.current":
+        "đang đi",
+    "j3.road.waiting":
+        "đang chế tạo",
+    "j3.road.later":
+        "chưa tới",
+    "j3.hub.title":
+        "Hành trình Hệ Mặt Trời",
+    "j3.hub.stageOf":
+        "Chặng {n}/{total}",
+    "j3.hub.seasonDone":
+        "Xong mùa 1: cả Hệ Mặt Trời!",
+    "j3.hub.seasonDoneNote":
+        "Mùa 2 sẽ đưa tàu ra Dải Ngân Hà. XP vẫn cộng dồn.",
+    "j3.hub.building":
+        "Tàu đang được chế tạo cho chặng {stage}",
+    "j3.hub.buildingDate":
+        "Dự kiến mở ngày {date}. XP vẫn cộng dồn và dùng ngay khi chặng mở.",
+    "j3.hub.buildingSoon":
+        "Chặng mới sẽ mở sớm. XP vẫn cộng dồn.",
+    "j3.hub.challengeEarth":
+        "Thử thách: mở đủ Trái Đất",
+    "j3.hub.challenge":
+        "Thử thách: thu nạp {stage}",
+    "j3.hub.ruleGroup":
+        "Mỗi người góp {xp} XP · tính {n} người",
+    "j3.hub.ruleSolo":
+        "Tàu một người: {xp} XP cho chặng này",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Chơi để góp XP",
+    "j3.hub.road":
+        "Con đường 10 chặng",
+    "j3.hub.collection":
+        "Bộ sưu tập",
+    "j3.hub.collectionNone":
+        "Chưa có. Xong Trái Đất là hành tinh đầu tiên vào bộ sưu tập.",
+    "j3.hub.system":
+        "Xem Hệ Mặt Trời đúng toạ độ",
+    "j3.hub.passport":
+        "Hộ chiếu",
+    "j3.passport.title":
+        "Hộ chiếu 10 con dấu",
+    "j3.passport.count":
+        "{n}/{total} con dấu",
+    "j3.passport.share":
+        "Chia sẻ",
+    "j3.share.opening":
+        "Đang mở hành trình Hệ Mặt Trời…",
+    "j3.share.me":
+        "Mình",
+    "j3.share.family":
+        "Gia đình mình",
+    "j3.share.group":
+        "Nhóm {name}",
+    "j3.share.text":
+        "{who} đã khám phá xong {stage} · chặng {n}/{total} trên Game9K! Một thế giới trong tim hay trong đầu.",
+    "j3.moment.skip":
+        "Bỏ qua",
+    "j3.moment.stage":
+        "Chặng {n}/{total}",
+    "j3.moment.title":
+        "Đã thu nạp {stage}!",
+    "j3.moment.orderGroup":
+        "Nhóm bạn thứ {n} xong chặng này",
+    "j3.moment.orderFamily":
+        "Gia đình thứ {n} xong chặng này",
+    "j3.moment.orderSolo":
+        "Tàu một người thứ {n} xong chặng này",
+    "j3.moment.signal":
+        "Tín hiệu từ {stage} đang nhấp nháy…",
+    "j3.moment.signalEnd":
+        "Ngoài rìa Hệ Mặt Trời, mùa 2 đang chờ…",
+    "j3.moment.share":
+        "Chia sẻ thẻ",
+    "j3.moment.review":
+        "Xem lại {stage}",
+    "j3.moment.continue":
+        "Tiếp tục",
+    "j3.me.title":
+        "Tàu của bạn",
+    "j3.me.firstStep":
+        "Chơi xong một lượt là tàu có XP đầu tiên. Không cần tài khoản.",
+    "j3.me.groups":
+        "Tàu nhóm của bạn",
+    "j3.me.groupsNone":
+        "Vào nhóm bạn hay nhóm gia đình thì có thêm tàu nhóm.",
+    "j3.me.groupsCta":
+        "Nhóm bạn",
+    "j3.me.family":
+        "Gia đình · {n} người",
+    "j3.me.friends":
+        "Nhóm bạn · {n} người",
+    "j3.group.title":
+        "Hành trình của {name}",
+    "j3.err.load":
+        "Chưa tải được hành trình. Thử lại hoặc chơi một game trước.",
+    "j3.err.retry":
+        "Thử lại",
+    "j3.home.title":
+        "Tàu của bạn · Hành trình Hệ Mặt Trời",
+    "j3.home.line":
+        "Chặng {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "Vừa thu nạp {stage}! Bấm để xem.",
+    "j3.home.goal":
+        "Thử thách hiện tại",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

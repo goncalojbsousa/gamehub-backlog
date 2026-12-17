@@ -85,6 +85,8 @@ Tester mục 5: tìm "bắn súng" ra 0 game, Đua xe chỉ có 20 game.
 
 ## D. Sau H1
 
+- Bảng sự kiện toàn server ẩn danh cho khách, thay bảng mẫu của S13 (cần sửa `GET /api/events/[slug]`).
+
 - Đợt H2: chặng Mặt Trăng (nội dung, Chíp, đồ mở khoá), rồi Sao Hỏa theo lịch dự kiến 01/03/2027 trong `src/lib/journey/stages.ts`.
 - Sự kiện Tết 2027: đã có. Cần một game chủ đạo có điểm cho mùa Tết, chọn qua cổng 1 của skill `game9k-own-game-quality`.
 - Lịch mùa cho studio trước 60–90 ngày (tester, chiến lược game theo mùa).

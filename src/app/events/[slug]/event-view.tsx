@@ -12,9 +12,11 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl } from '@/src/data/playcombo';
-import { clockText, daysUntilStart, findSeasonalEvent, nextVnMidnight, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { upcomingLabel } from '../upcoming';
+import { clockText, findSeasonalEvent, nextVnMidnight, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { SeasonFeatureCard } from '@/src/components/season/season-feature';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
+import { SampleBoard } from '@/src/components/events/sample-board';
 import { SeasonScene } from '@/src/components/season/season-scene';
 import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
 import { useNow, useToday } from '@/src/components/season/use-season';
@@ -35,7 +37,7 @@ function ratio(c: NonNullable<EventData['todayChallenge']>): number {
 export function EventView({ slug, initialDay, featureTitle }: { slug: string; initialDay?: string; featureTitle?: string }) {
     // The page only renders known slugs (page.tsx), so the event is always found.
     const event = findSeasonalEvent(slug)!;
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     // S11 · The season's headline game, under the header while this event is announced or on.
     const today = useToday() ?? initialDay ?? null;
     const headline = today ? seasonFeature(today) : null;
@@ -60,7 +62,7 @@ export function EventView({ slug, initialDay, featureTitle }: { slug: string; in
                 />
                 <div className="relative flex min-h-[18rem] flex-col justify-end p-6 pt-16 sm:min-h-[16rem] sm:max-w-[65%] sm:justify-center sm:p-8">
                     <p className={`text-sm font-semibold uppercase tracking-widest ${event.theme.kicker}`}>
-                        {data ? t(`event.phase.${data.phase}` as TranslationKey, { n: daysUntilStart(data.today, event) }) : '\u00a0'}
+                        {data ? (data.phase === 'upcoming' ? upcomingLabel(data.today, event.start, t, locale) : t(`event.phase.${data.phase}` as TranslationKey)) : '\u00a0'}
                     </p>
                     <h1 className="mt-2 text-3xl font-extrabold tracking-tight drop-shadow sm:text-5xl">
                         <span aria-hidden="true">{event.emoji} </span>
@@ -270,19 +272,9 @@ function Boards({ data, t, slug }: { data: EventData; t: T; slug: string }) {
             <h2 id="event-boards" className="text-xl font-bold text-color_text">
                 {t('event.boards')}
             </h2>
-            {!data.signedIn ? (
-                <p className="mt-3 rounded-lg border border-border_detail bg-color_sec p-4 text-color_text_sec">
-                    <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(`/events/${slug}`)}`} className="font-semibold text-color_accent hover:underline">
-                        {t('event.boards.signIn')}
-                    </Link>
-                </p>
-            ) : !data.boards || data.boards.length === 0 ? (
-                <p className="mt-3 rounded-lg border border-border_detail bg-color_sec p-4 text-color_text_sec">
-                    {t('event.boards.empty')}{' '}
-                    <Link href="/friends" className="font-semibold text-color_accent hover:underline">
-                        {t('event.boards.create')}
-                    </Link>
-                </p>
+            {!data.signedIn || !data.boards || data.boards.length === 0 ? (
+                // S13 · No group board to show: a sample board ("Mẫu") with the player's own points, and a game to play.
+                <SampleBoard data={data} slug={slug} />
             ) : (
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                     {data.boards.map((board) => (

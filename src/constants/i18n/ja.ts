@@ -3267,8 +3267,156 @@ const ja: Catalogue = {
     "workshop.tourStop":
         "ツアーを止める（{s}秒）",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "まだレビューはありません。",
+    "s12.rating.first":
+        "最初のレビューを書く",
+    "s12.about.puzzle":
+        "パズルゲーム：よく見て一歩ずつ考え、ステージをクリアしよう。",
+    "s12.about.arcade":
+        "アーケードゲーム：ルールは簡単、反射神経で数分から楽しめる。",
+    "s12.about.match3":
+        "マッチ3ゲーム：入れ替えて同じ色を3つそろえ、連鎖を起こそう。",
+    "s12.about.memory":
+        "記憶ゲーム：見て覚えて、できるだけ間違えずにペアを見つけよう。",
+    "s12.about.mahjong":
+        "麻雀ソリティア：空いている同じ牌を2枚見つけて盤面を片づけよう。ギャンブルではありません。",
+    "s12.about.cards":
+        "一人用ソリティアや神経衰弱：並べて覚えるゲームで、賭けはありません。",
+    "s12.about.quiz":
+        "クイズゲーム：問題に答えて、毎回新しいことを学ぼう。",
+    "s12.about.2048":
+        "数字合体ゲーム：タイルを動かし、同じ数字を1つにまとめよう。数手先を読もう。",
+    "s12.about.adventure":
+        "アドベンチャーゲーム：世界を探検し、試練を越えて一歩ずつ進もう。",
+    "s12.about.platform":
+        "アクションゲーム：走って障害物を跳び越え、タイミングを合わせよう。",
+    "s12.about.shooter":
+        "シューティングゲーム：的を狙って避けよう。流血表現はありません。",
+    "s12.about.racing":
+        "レースゲーム：加速してカーブを上手に曲がり、一番にゴールしよう。",
+    "s12.about.sports":
+        "スポーツゲーム：短い試合でゴールやシュートを決めよう。",
+    "s12.about.stickman":
+        "棒人間ゲーム：棒人間を操作してステージを進もう。テンポよく楽しい。",
+    "s12.about.girls":
+        "ファッション・メイクゲーム：服を組み合わせ、色を選んで自由に作ろう。",
+    "s12.about.other":
+        "ブラウザですぐ遊べるゲーム。インストール不要。",
+    "s12.about.original":
+        "パブリッシャーの説明（英語）",
+    "s12.sound.off":
+        "ミュート",
+    "s12.sound.on":
+        "音を出す",
+    "s12.strip.level":
+        "レベル {level} · {xp} XP",
+    "s12.strip.best":
+        "自己ベスト：{score}",
+    "s12.strip.noBest":
+        "1回遊んで自己ベストを作ろう",
+    "s12.strip.signIn":
+        "ログインして記録を保存",
+    "s12.result.toBest":
+        "あと {n} 点で自己ベスト更新",
+    "s12.result.toBestTime":
+        "あと {n} 秒速ければ自己ベスト更新",
+    "s12.result.zero":
+        "今回は0点。もう一度やってみよう！",
+    "s12.result.top":
+        "今日のこのゲームのプレイヤーで上位 {n}%",
+    "s12.home.scoredTitle":
+        "Game9K · スコア・記録・挑戦",
+    "s12.home.scoredSub":
+        "毎回スコアとXPがもらえる。自己ベストを更新して友だちに挑戦しよう。",
+    "s12.home.scoredTag":
+        "スコアあり",
+    "s12.event.opensTomorrow":
+        "明日スタート",
+    "s12.event.opensOn":
+        "{date} スタート",
+    "s12.recap.thisWeek":
+        "今週（この端末）",
+    "s12.recap.records":
+        "自己ベスト更新のゲーム",
+    "s12.recap.beaten":
+        "記録更新の回数",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "あなた",
+    "finder.say.genre.racing":
+        "レース",
+    "finder.say.genre.shooter":
+        "シューティング",
+    "finder.say.genre.action":
+        "アクション",
+    "finder.say.genre.sports":
+        "スポーツ",
+    "finder.say.genre.adventure":
+        "アドベンチャー",
+    "finder.why.genre.racing":
+        "レースゲーム",
+    "finder.why.genre.shooter":
+        "流血なしのシューティング",
+    "finder.why.genre.action":
+        "アクションゲーム",
+    "finder.why.genre.sports":
+        "スポーツゲーム",
+    "finder.why.genre.adventure":
+        "ステージを進む冒険",
+    "finder.missing":
+        "ほかの条件に合う{kind}のゲームはまだありません。",
+    "finder.noShooter":
+        "合うシューティングはまだありません。近いアクションゲームです。",
+    "s13.sample":
+        "見本",
+    "s13.play":
+        "{game}をプレイ",
+    "s13.signInKeep":
+        "ログインするとどの端末でも挑戦が残ります",
+    "s13.mych.startTitle":
+        "3ステップで友だちに挑戦",
+    "s13.mych.step1":
+        "スコアのあるGame9Kのゲームを遊ぶ。",
+    "s13.mych.step2":
+        "結果カードで「友だちに挑戦」を押す。",
+    "s13.mych.step3":
+        "リンクを送る。友だちが同じゲームであなたのスコアを超えに来ます。",
+    "s13.mych.orPick":
+        "または別のゲームを選ぶ",
+    "s13.mych.sampleTitle":
+        "挑戦があるとこうなります",
+    "s13.mych.sampleNote":
+        "説明用の例で、誰かの実際のスコアではありません。",
+    "s13.skills.find":
+        "{skill}のゲームを探す",
+    "s13.time.goalTitle":
+        "1日の目標",
+    "s13.time.goalAsk":
+        "1日にどれくらい遊びたい？",
+    "s13.time.left":
+        "今日の目標まであと{n}分。",
+    "s13.time.reached":
+        "今日の目標に到達。少し目を休めよう。",
+    "s13.time.goalOff":
+        "目標なし",
+    "s13.time.goalNote":
+        "この端末に保存。ゲームはロックされず、自分で確認するためだけです。",
+    "s13.time.ofGoal":
+        "目標 {n}分",
+    "s13.board.sampleTitle":
+        "グループ表はこんな感じ",
+    "s13.board.player":
+        "プレイヤー{name}",
+    "s13.board.sampleNote":
+        "ほかの名前と点数は例です。太字の行がこの端末でのあなたの実際の点数です。",
+    "s13.board.howTitle":
+        "今日からポイントを獲得",
+    "s13.board.how":
+        "今日の1回ごとに+10点（最大+50）、チャレンジ達成で+100。ログインしなくても点数はこの端末に残ります。",
+    "s13.board.playToday":
+        "今日のチャレンジを遊ぶ",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4409,6 +4557,12 @@ const ja: Catalogue = {
         "いまの挑戦",
     "j2.state.locked":
         "まだ集めていない",
+    "j2.state.waiting":
+        "まもなく公開",
+    "j2.state.waitingOn":
+        "まもなく公開 · {date} 予定",
+    "j2.tapHint":
+        "惑星をタップすると名前が出ます。",
     "j2.view3d":
         "3Dで見る",
     "j2.view2d":
@@ -4493,6 +4647,160 @@ const ja: Catalogue = {
         "太陽の光は地球に届くまで約8分かかる。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "心の中の世界、頭の中の世界",
+    "j3.born":
+        "{name} の地球が生まれました！友だちを船に招待しよう。",
+    "j3.stage.earth":
+        "地球",
+    "j3.stage.moon":
+        "月",
+    "j3.stage.mars":
+        "火星",
+    "j3.stage.venus":
+        "金星",
+    "j3.stage.mercury":
+        "水星",
+    "j3.stage.jupiter":
+        "木星",
+    "j3.stage.saturn":
+        "土星",
+    "j3.stage.uranus":
+        "天王星",
+    "j3.stage.neptune":
+        "海王星",
+    "j3.stage.sun":
+        "太陽",
+    "j3.chip.earth":
+        "地球が完成！風も雨も木も村も、いっしょに動き出したよ。",
+    "j3.chip.moon":
+        "月がコレクションに！重力は地球の約6分の1しかないよ。",
+    "j3.chip.mars":
+        "火星が赤いのは鉄さびのちりのせい。ぼくらの船が手に入れたよ！",
+    "j3.chip.venus":
+        "金星は濃いCO₂の空気で400°C以上。手に入れたよ！",
+    "j3.chip.mercury":
+        "水星は太陽にいちばん近く、1年はたった88日。コレクション入り！",
+    "j3.chip.jupiter":
+        "木星はいちばん大きな惑星。大赤斑は巨大な嵐なんだ！",
+    "j3.chip.saturn":
+        "土星の環は氷と岩でできているよ。ぼくらの船が手に入れた！",
+    "j3.chip.uranus":
+        "天王星は約98°かたむいて、太陽のまわりを転がるみたい。クリア！",
+    "j3.chip.neptune":
+        "海王星には太陽系でいちばん強い風がふくよ。手に入れた！",
+    "j3.chip.sun":
+        "太陽はいちばん近い恒星。シーズン1、ぜんぶクリア！",
+    "j3.road.done":
+        "クリア",
+    "j3.road.current":
+        "進行中",
+    "j3.road.waiting":
+        "準備中",
+    "j3.road.later":
+        "まだ先",
+    "j3.hub.title":
+        "太陽系の旅",
+    "j3.hub.stageOf":
+        "ステージ {n}/{total}",
+    "j3.hub.seasonDone":
+        "シーズン1クリア：太陽系ぜんぶ！",
+    "j3.hub.seasonDoneNote":
+        "シーズン2では船が天の川銀河へ。XPはたまり続けるよ。",
+    "j3.hub.building":
+        "{stage}へ向けて船を準備中",
+    "j3.hub.buildingDate":
+        "{date} 公開予定。XPはたまり続け、公開したらすぐ使われるよ。",
+    "j3.hub.buildingSoon":
+        "新しいステージはもうすぐ。XPはたまり続けるよ。",
+    "j3.hub.challengeEarth":
+        "チャレンジ：地球をぜんぶ開こう",
+    "j3.hub.challenge":
+        "チャレンジ：{stage}を手に入れよう",
+    "j3.hub.ruleGroup":
+        "1人 {xp} XP · {n}人で計算",
+    "j3.hub.ruleSolo":
+        "ひとり乗りの船：このステージは {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "遊んでXPを集めよう",
+    "j3.hub.road":
+        "10ステージの道",
+    "j3.hub.collection":
+        "コレクション",
+    "j3.hub.collectionNone":
+        "まだ空っぽ。地球をクリアすると最初の惑星になるよ。",
+    "j3.hub.system":
+        "本当の位置で太陽系を見る",
+    "j3.hub.passport":
+        "パスポート",
+    "j3.passport.title":
+        "パスポート・スタンプ10個",
+    "j3.passport.count":
+        "スタンプ {n}/{total}",
+    "j3.passport.share":
+        "シェア",
+    "j3.share.opening":
+        "太陽系の旅を開いています…",
+    "j3.share.me":
+        "ぼく",
+    "j3.share.family":
+        "うちの家族",
+    "j3.share.group":
+        "{name} チーム",
+    "j3.share.text":
+        "{who}がGame9Kで{stage}の探検をクリア・ステージ {n}/{total}！心の中の世界、頭の中の世界。",
+    "j3.moment.skip":
+        "スキップ",
+    "j3.moment.stage":
+        "ステージ {n}/{total}",
+    "j3.moment.title":
+        "{stage}を手に入れた！",
+    "j3.moment.orderGroup":
+        "このステージをクリアした {n} 番目のグループ",
+    "j3.moment.orderFamily":
+        "このステージをクリアした {n} 番目の家族",
+    "j3.moment.orderSolo":
+        "このステージをクリアした {n} 番目のひとり船",
+    "j3.moment.signal":
+        "{stage}から信号がまたたいている…",
+    "j3.moment.signalEnd":
+        "太陽系の外で、シーズン2が待っている…",
+    "j3.moment.share":
+        "カードをシェア",
+    "j3.moment.review":
+        "{stage}をもう一度見る",
+    "j3.moment.continue":
+        "つづける",
+    "j3.me.title":
+        "あなたの船",
+    "j3.me.firstStep":
+        "1回遊ぶと船に最初のXPが入るよ。アカウントはいらない。",
+    "j3.me.groups":
+        "グループの船",
+    "j3.me.groupsNone":
+        "友だちや家族のグループに入ると、グループの船も持てるよ。",
+    "j3.me.groupsCta":
+        "友だちグループ",
+    "j3.me.family":
+        "家族・{n}人",
+    "j3.me.friends":
+        "友だち・{n}人",
+    "j3.group.title":
+        "{name} の旅",
+    "j3.err.load":
+        "旅を読みこめませんでした。もう一度試すか、先に遊んでね。",
+    "j3.err.retry":
+        "もう一度",
+    "j3.home.title":
+        "あなたの船・太陽系の旅",
+    "j3.home.line":
+        "ステージ {n}/{total}・{stage}",
+    "j3.home.fresh":
+        "{stage}を手に入れたよ！タップして見てね。",
+    "j3.home.goal":
+        "いまのチャレンジ",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

@@ -3267,8 +3267,156 @@ const fr: Catalogue = {
     "workshop.tourStop":
         "Arrêter la visite ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Pas encore d'avis.",
+    "s12.rating.first":
+        "Écrire le premier avis",
+    "s12.about.puzzle":
+        "Un jeu de réflexion : observez bien et avancez pas à pas pour finir chaque niveau.",
+    "s12.about.arcade":
+        "Un jeu d'arcade : règles simples, bons réflexes, du plaisir en quelques minutes.",
+    "s12.about.match3":
+        "Un jeu de match-3 : échangez les pièces pour aligner trois de la même couleur et lancer des combos.",
+    "s12.about.memory":
+        "Un jeu de mémoire : regardez, retenez et trouvez les paires avec le moins d'erreurs possible.",
+    "s12.about.mahjong":
+        "Un jeu d'association de tuiles (mahjong solitaire) : trouvez deux tuiles libres identiques pour vider le plateau. Sans jeu d'argent.",
+    "s12.about.cards":
+        "Réussites et jeux de cartes à retourner en solo : rangez et mémorisez, sans mise.",
+    "s12.about.quiz":
+        "Un quiz : répondez aux questions et apprenez quelque chose à chaque manche.",
+    "s12.about.2048":
+        "Un jeu de fusion de nombres : faites glisser les tuiles, deux nombres égaux fusionnent, prévoyez quelques coups.",
+    "s12.about.adventure":
+        "Un jeu d'aventure : explorez un monde, relevez des défis et avancez étape par étape.",
+    "s12.about.platform":
+        "Un jeu de plateformes : courez, sautez les obstacles et soignez le timing.",
+    "s12.about.shooter":
+        "Un jeu de tir : visez les cibles et esquivez, rien de sanglant.",
+    "s12.about.racing":
+        "Un jeu de course : accélérez, négociez bien les virages et finissez premier.",
+    "s12.about.sports":
+        "Un jeu de sport : marquez, lancez, tirez, en matchs courts.",
+    "s12.about.stickman":
+        "Un jeu de bonhomme bâton : guidez-le à travers les niveaux, vif et amusant.",
+    "s12.about.girls":
+        "Un jeu de mode et maquillage : assortissez les tenues, choisissez les couleurs, créez librement.",
+    "s12.about.other":
+        "Un jeu qui se joue directement dans le navigateur, rien à installer.",
+    "s12.about.original":
+        "Description d'origine de l'éditeur (en anglais)",
+    "s12.sound.off":
+        "Couper le son",
+    "s12.sound.on":
+        "Remettre le son",
+    "s12.strip.level":
+        "Niveau {level} · {xp} XP",
+    "s12.strip.best":
+        "Votre record : {score}",
+    "s12.strip.noBest":
+        "Jouez une manche pour établir votre record",
+    "s12.strip.signIn":
+        "Connectez-vous pour garder vos progrès",
+    "s12.result.toBest":
+        "Encore {n} points pour battre votre record",
+    "s12.result.toBestTime":
+        "Encore {n} secondes de moins pour battre votre record",
+    "s12.result.zero":
+        "Pas de points cette manche. Retentez !",
+    "s12.result.top":
+        "Top {n} % des joueurs de ce jeu aujourd'hui",
+    "s12.home.scoredTitle":
+        "Game9K · scores, records, défis",
+    "s12.home.scoredSub":
+        "Chaque manche rapporte des points et de l'XP ; battez votre record puis défiez vos amis.",
+    "s12.home.scoredTag":
+        "Avec score",
+    "s12.event.opensTomorrow":
+        "Ouvre demain",
+    "s12.event.opensOn":
+        "Ouvre le {date}",
+    "s12.recap.thisWeek":
+        "Cette semaine, sur cet appareil",
+    "s12.recap.records":
+        "jeux avec un nouveau record",
+    "s12.recap.beaten":
+        "records battus",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Toi",
+    "finder.say.genre.racing":
+        "Course",
+    "finder.say.genre.shooter":
+        "Tir",
+    "finder.say.genre.action":
+        "Action",
+    "finder.say.genre.sports":
+        "Sport",
+    "finder.say.genre.adventure":
+        "Aventure",
+    "finder.why.genre.racing":
+        "Jeu de course",
+    "finder.why.genre.shooter":
+        "Tir, sans gore",
+    "finder.why.genre.action":
+        "Jeu d'action",
+    "finder.why.genre.sports":
+        "Jeu de sport",
+    "finder.why.genre.adventure":
+        "Aventure, niveau par niveau",
+    "finder.missing":
+        "Pas encore de jeu {kind} qui colle au reste de ta demande.",
+    "finder.noShooter":
+        "Pas encore de jeu de tir adapté. Voici les jeux d'action les plus proches.",
+    "s13.sample":
+        "Exemple",
+    "s13.play":
+        "Jouer à {game}",
+    "s13.signInKeep":
+        "Connecte-toi pour garder tes défis sur tous tes appareils",
+    "s13.mych.startTitle":
+        "Défie un ami en 3 étapes",
+    "s13.mych.step1":
+        "Joue à un jeu Game9K qui compte les points.",
+    "s13.mych.step2":
+        "Sur la carte de résultat, touche « Défier ».",
+    "s13.mych.step3":
+        "Envoie le lien. Tes amis jouent au même jeu pour battre ton score.",
+    "s13.mych.orPick":
+        "Ou choisis un autre jeu",
+    "s13.mych.sampleTitle":
+        "Cette page quand tu auras des défis",
+    "s13.mych.sampleNote":
+        "Simple illustration, pas les scores de quelqu'un.",
+    "s13.skills.find":
+        "Trouver des jeux de {skill}",
+    "s13.time.goalTitle":
+        "Objectif du jour",
+    "s13.time.goalAsk":
+        "Combien de temps veux-tu jouer par jour ?",
+    "s13.time.left":
+        "Encore {n} min avant l'objectif du jour.",
+    "s13.time.reached":
+        "Objectif du jour atteint. Repose un peu tes yeux.",
+    "s13.time.goalOff":
+        "Pas d'objectif",
+    "s13.time.goalNote":
+        "Gardé sur cet appareil. Rien n'est bloqué, c'est juste pour toi.",
+    "s13.time.ofGoal":
+        "Objectif : {n} min",
+    "s13.board.sampleTitle":
+        "À quoi ressemble un tableau de groupe",
+    "s13.board.player":
+        "Joueur {name}",
+    "s13.board.sampleNote":
+        "Les autres noms et points sont des exemples. La ligne en gras est ton vrai score sur cet appareil.",
+    "s13.board.howTitle":
+        "Marque des points dès aujourd'hui",
+    "s13.board.how":
+        "Chaque partie du jour rapporte +10 points (jusqu'à +50), finir le défi +100. Tu marques sans te connecter ; c'est gardé sur cet appareil.",
+    "s13.board.playToday":
+        "Jouer le défi du jour",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4409,6 +4557,12 @@ const fr: Catalogue = {
         "Défi en cours",
     "j2.state.locked":
         "Pas encore collecté",
+    "j2.state.waiting":
+        "Bientôt",
+    "j2.state.waitingOn":
+        "Bientôt · prévu le {date}",
+    "j2.tapHint":
+        "Touche une planète pour voir son nom.",
     "j2.view3d":
         "Voir en 3D",
     "j2.view2d":
@@ -4493,6 +4647,160 @@ const fr: Catalogue = {
         "La lumière du Soleil met environ 8 minutes à atteindre la Terre.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "Un monde dans le cœur ou dans la tête",
+    "j3.born":
+        "{name} a sa propre Terre ! Invitez vos amis à bord.",
+    "j3.stage.earth":
+        "Terre",
+    "j3.stage.moon":
+        "Lune",
+    "j3.stage.mars":
+        "Mars",
+    "j3.stage.venus":
+        "Vénus",
+    "j3.stage.mercury":
+        "Mercure",
+    "j3.stage.jupiter":
+        "Jupiter",
+    "j3.stage.saturn":
+        "Saturne",
+    "j3.stage.uranus":
+        "Uranus",
+    "j3.stage.neptune":
+        "Neptune",
+    "j3.stage.sun":
+        "Soleil",
+    "j3.chip.earth":
+        "La Terre est finie ! Vent, pluie, arbres et village marchent ensemble.",
+    "j3.chip.moon":
+        "La Lune rejoint la collection ! Sa gravité n'est qu'environ 1/6 de celle de la Terre.",
+    "j3.chip.mars":
+        "Mars est rouge à cause de la poussière de rouille. Notre vaisseau l'a collectée !",
+    "j3.chip.venus":
+        "Vénus dépasse 400 °C à cause de son épais air de CO₂. Collectée !",
+    "j3.chip.mercury":
+        "Mercure est la plus proche du Soleil ; son année dure 88 jours. Collectée !",
+    "j3.chip.jupiter":
+        "Jupiter est la plus grande planète. La Grande Tache rouge est une tempête géante !",
+    "j3.chip.saturn":
+        "Les anneaux de Saturne sont faits de glace et de roche. Collecté !",
+    "j3.chip.uranus":
+        "Uranus penche de presque 98°, comme s'il roulait autour du Soleil. Étape finie !",
+    "j3.chip.neptune":
+        "Neptune a les vents les plus forts du système solaire. Collecté !",
+    "j3.chip.sun":
+        "Le Soleil est l'étoile la plus proche. Toute la saison 1 est finie !",
+    "j3.road.done":
+        "terminée",
+    "j3.road.current":
+        "en cours",
+    "j3.road.waiting":
+        "en construction",
+    "j3.road.later":
+        "pas encore",
+    "j3.hub.title":
+        "Voyage dans le système solaire",
+    "j3.hub.stageOf":
+        "Étape {n}/{total}",
+    "j3.hub.seasonDone":
+        "Saison 1 finie : tout le système solaire !",
+    "j3.hub.seasonDoneNote":
+        "La saison 2 emmène le vaisseau vers la Voie lactée. Les XP continuent de s'ajouter.",
+    "j3.hub.building":
+        "Le vaisseau se construit pour {stage}",
+    "j3.hub.buildingDate":
+        "Prévue le {date}. Les XP s'ajoutent et comptent dès l'ouverture.",
+    "j3.hub.buildingSoon":
+        "La nouvelle étape ouvre bientôt. Les XP continuent de s'ajouter.",
+    "j3.hub.challengeEarth":
+        "Défi : ouvrir toute la Terre",
+    "j3.hub.challenge":
+        "Défi : collecter {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP par personne · {n} personnes comptées",
+    "j3.hub.ruleSolo":
+        "Vaisseau solo : {xp} XP pour cette étape",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Jouer pour ajouter des XP",
+    "j3.hub.road":
+        "La route en 10 étapes",
+    "j3.hub.collection":
+        "Collection",
+    "j3.hub.collectionNone":
+        "Vide pour l'instant. Finissez la Terre : elle sera la première planète ici.",
+    "j3.hub.system":
+        "Voir le système solaire aux vraies positions",
+    "j3.hub.passport":
+        "Passeport",
+    "j3.passport.title":
+        "Passeport · 10 tampons",
+    "j3.passport.count":
+        "{n}/{total} tampons",
+    "j3.passport.share":
+        "Partager",
+    "j3.share.opening":
+        "Ouverture du voyage dans le système solaire…",
+    "j3.share.me":
+        "J'ai",
+    "j3.share.family":
+        "Ma famille",
+    "j3.share.group":
+        "Le groupe {name}",
+    "j3.share.text":
+        "{who} fini d'explorer {stage} · étape {n}/{total} sur Game9K ! Un monde dans le cœur ou dans la tête.",
+    "j3.moment.skip":
+        "Passer",
+    "j3.moment.stage":
+        "Étape {n}/{total}",
+    "j3.moment.title":
+        "{stage} collecté !",
+    "j3.moment.orderGroup":
+        "Le {n}ᵉ groupe d'amis à finir cette étape",
+    "j3.moment.orderFamily":
+        "La {n}ᵉ famille à finir cette étape",
+    "j3.moment.orderSolo":
+        "Le {n}ᵉ vaisseau solo à finir cette étape",
+    "j3.moment.signal":
+        "Un signal de {stage} clignote…",
+    "j3.moment.signalEnd":
+        "Au-delà du système solaire, la saison 2 attend…",
+    "j3.moment.share":
+        "Partager la carte",
+    "j3.moment.review":
+        "Revoir {stage}",
+    "j3.moment.continue":
+        "Continuer",
+    "j3.me.title":
+        "Votre vaisseau",
+    "j3.me.firstStep":
+        "Finissez une partie : votre vaisseau gagne ses premiers XP. Sans compte.",
+    "j3.me.groups":
+        "Vaisseaux de vos groupes",
+    "j3.me.groupsNone":
+        "Rejoignez un groupe d'amis ou de famille pour avoir aussi un vaisseau de groupe.",
+    "j3.me.groupsCta":
+        "Groupes d'amis",
+    "j3.me.family":
+        "Famille · {n} personnes",
+    "j3.me.friends":
+        "Amis · {n} personnes",
+    "j3.group.title":
+        "Le voyage de {name}",
+    "j3.err.load":
+        "Impossible de charger le voyage. Réessayez ou jouez d'abord.",
+    "j3.err.retry":
+        "Réessayer",
+    "j3.home.title":
+        "Votre vaisseau · Voyage dans le système solaire",
+    "j3.home.line":
+        "Étape {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "{stage} vient d'être collecté ! Touchez pour voir.",
+    "j3.home.goal":
+        "Défi en cours",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

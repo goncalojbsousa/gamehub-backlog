@@ -3267,8 +3267,156 @@ const pt: Catalogue = {
     "workshop.tourStop":
         "Parar o tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.rating.none":
+        "Ainda não há avaliações.",
+    "s12.rating.first":
+        "Escreva a primeira avaliação",
+    "s12.about.puzzle":
+        "Um jogo de quebra-cabeça: observe bem e pense passo a passo para passar cada fase.",
+    "s12.about.arcade":
+        "Um jogo arcade: regras simples, reflexos rápidos e diversão em poucos minutos.",
+    "s12.about.match3":
+        "Um jogo de combinar 3: troque peças para alinhar três da mesma cor e criar combos.",
+    "s12.about.memory":
+        "Um jogo de memória: olhe, lembre e encontre os pares errando o mínimo possível.",
+    "s12.about.mahjong":
+        "Um jogo de combinar peças (mahjong solitário): encontre duas peças livres iguais para limpar o tabuleiro. Sem apostas.",
+    "s12.about.cards":
+        "Paciência e jogos de virar cartas para um jogador: organize e memorize, sem apostas.",
+    "s12.about.quiz":
+        "Um jogo de perguntas: responda e aprenda algo novo a cada rodada.",
+    "s12.about.2048":
+        "Um jogo de juntar números: deslize as peças, dois números iguais viram um; pense alguns lances à frente.",
+    "s12.about.adventure":
+        "Um jogo de aventura: explore um mundo, supere desafios e avance etapa por etapa.",
+    "s12.about.platform":
+        "Um jogo de plataforma: corra, pule obstáculos e acerte o tempo.",
+    "s12.about.shooter":
+        "Um jogo de mira: mire nos alvos e desvie, sem sangue.",
+    "s12.about.racing":
+        "Um jogo de corrida: acelere, faça bem as curvas e chegue primeiro.",
+    "s12.about.sports":
+        "Um jogo de esporte: marque, arremesse e chute em partidas curtas.",
+    "s12.about.stickman":
+        "Um jogo de bonequinho de palito: guie-o pelas fases, rápido e divertido.",
+    "s12.about.girls":
+        "Um jogo de moda e maquiagem: combine roupas, escolha cores e crie à vontade.",
+    "s12.about.other":
+        "Um jogo para jogar direto no navegador, sem instalar nada.",
+    "s12.about.original":
+        "Descrição original da editora (em inglês)",
+    "s12.sound.off":
+        "Silenciar",
+    "s12.sound.on":
+        "Ativar som",
+    "s12.strip.level":
+        "Nível {level} · {xp} XP",
+    "s12.strip.best":
+        "Seu recorde: {score}",
+    "s12.strip.noBest":
+        "Jogue uma rodada para marcar seu recorde",
+    "s12.strip.signIn":
+        "Entre para salvar seu progresso",
+    "s12.result.toBest":
+        "Faltam {n} pontos para bater seu recorde",
+    "s12.result.toBestTime":
+        "{n} segundos mais rápido para bater seu recorde",
+    "s12.result.zero":
+        "Nenhum ponto nesta rodada. Tente de novo!",
+    "s12.result.top":
+        "Top {n}% dos jogadores de hoje deste jogo",
+    "s12.home.scoredTitle":
+        "Game9K · pontos, recordes e desafios",
+    "s12.home.scoredSub":
+        "Cada rodada dá pontos e XP; bata seu recorde e desafie seus amigos.",
+    "s12.home.scoredTag":
+        "Com pontos",
+    "s12.event.opensTomorrow":
+        "Abre amanhã",
+    "s12.event.opensOn":
+        "Abre em {date}",
+    "s12.recap.thisWeek":
+        "Esta semana, neste aparelho",
+    "s12.recap.records":
+        "jogos com novo recorde",
+    "s12.recap.beaten":
+        "recordes batidos",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Você",
+    "finder.say.genre.racing":
+        "Corrida",
+    "finder.say.genre.shooter":
+        "Tiro",
+    "finder.say.genre.action":
+        "Ação",
+    "finder.say.genre.sports":
+        "Esportes",
+    "finder.say.genre.adventure":
+        "Aventura",
+    "finder.why.genre.racing":
+        "Jogo de corrida",
+    "finder.why.genre.shooter":
+        "Tiro, sem sangue",
+    "finder.why.genre.action":
+        "Jogo de ação",
+    "finder.why.genre.sports":
+        "Jogo de esporte",
+    "finder.why.genre.adventure":
+        "Aventura, fase a fase",
+    "finder.missing":
+        "Ainda não há jogo de {kind} que combine com o resto do pedido.",
+    "finder.noShooter":
+        "Ainda não há jogo de tiro que combine. Estes são os de ação mais próximos.",
+    "s13.sample":
+        "Exemplo",
+    "s13.play":
+        "Jogar {game}",
+    "s13.signInKeep":
+        "Entre para manter os desafios em todos os aparelhos",
+    "s13.mych.startTitle":
+        "Desafie um amigo em 3 passos",
+    "s13.mych.step1":
+        "Jogue um jogo da Game9K com pontuação.",
+    "s13.mych.step2":
+        "No cartão de resultado, toque em “Desafiar”.",
+    "s13.mych.step3":
+        "Envie o link. Os amigos jogam o mesmo jogo para bater sua pontuação.",
+    "s13.mych.orPick":
+        "Ou escolha outro jogo",
+    "s13.mych.sampleTitle":
+        "Esta página quando houver desafios",
+    "s13.mych.sampleNote":
+        "Apenas um exemplo, não são pontuações de ninguém.",
+    "s13.skills.find":
+        "Encontrar jogos de {skill}",
+    "s13.time.goalTitle":
+        "Meta diária",
+    "s13.time.goalAsk":
+        "Quanto tempo quer jogar por dia?",
+    "s13.time.left":
+        "Faltam {n} min para a meta de hoje.",
+    "s13.time.reached":
+        "Meta de hoje alcançada. Descanse um pouco os olhos.",
+    "s13.time.goalOff":
+        "Sem meta",
+    "s13.time.goalNote":
+        "Fica neste aparelho. Nada é bloqueado; é só para você acompanhar.",
+    "s13.time.ofGoal":
+        "Meta: {n} min",
+    "s13.board.sampleTitle":
+        "Assim fica o placar do grupo",
+    "s13.board.player":
+        "Jogador {name}",
+    "s13.board.sampleNote":
+        "Os outros nomes e pontos são exemplos. A linha em negrito é sua pontuação real neste aparelho.",
+    "s13.board.howTitle":
+        "Ganhe pontos hoje",
+    "s13.board.how":
+        "Cada rodada de hoje vale +10 pontos (até +50) e concluir o desafio, +100. Você pontua sem entrar; fica salvo neste aparelho.",
+    "s13.board.playToday":
+        "Jogar o desafio de hoje",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4409,6 +4557,12 @@ const pt: Catalogue = {
         "Desafio atual",
     "j2.state.locked":
         "Ainda não coletado",
+    "j2.state.waiting":
+        "Em breve",
+    "j2.state.waitingOn":
+        "Em breve · previsto para {date}",
+    "j2.tapHint":
+        "Toque num planeta para ver o nome.",
     "j2.view3d":
         "Ver em 3D",
     "j2.view2d":
@@ -4493,6 +4647,160 @@ const pt: Catalogue = {
         "A luz do Sol leva cerca de 8 minutos para chegar à Terra.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "Um mundo no coração ou na mente",
+    "j3.born":
+        "{name} já tem a sua própria Terra! Convide amigos para a nave.",
+    "j3.stage.earth":
+        "Terra",
+    "j3.stage.moon":
+        "Lua",
+    "j3.stage.mars":
+        "Marte",
+    "j3.stage.venus":
+        "Vênus",
+    "j3.stage.mercury":
+        "Mercúrio",
+    "j3.stage.jupiter":
+        "Júpiter",
+    "j3.stage.saturn":
+        "Saturno",
+    "j3.stage.uranus":
+        "Urano",
+    "j3.stage.neptune":
+        "Netuno",
+    "j3.stage.sun":
+        "Sol",
+    "j3.chip.earth":
+        "A Terra está pronta! Vento, chuva, árvores e aldeia agora funcionam juntos.",
+    "j3.chip.moon":
+        "A Lua entrou na coleção! Lá a gravidade é só cerca de 1/6 da Terra.",
+    "j3.chip.mars":
+        "Marte é vermelho por causa da poeira de ferrugem. Nossa nave o coletou!",
+    "j3.chip.venus":
+        "Vênus passa de 400 °C por causa do ar espesso de CO₂. Coletado!",
+    "j3.chip.mercury":
+        "Mercúrio é o mais perto do Sol; seu ano dura só 88 dias. Na coleção!",
+    "j3.chip.jupiter":
+        "Júpiter é o maior planeta. A Grande Mancha Vermelha é uma tempestade gigante!",
+    "j3.chip.saturn":
+        "Os anéis de Saturno são de gelo e rocha. Nossa nave o coletou!",
+    "j3.chip.uranus":
+        "Urano é inclinado quase 98°, como se rolasse em volta do Sol. Etapa concluída!",
+    "j3.chip.neptune":
+        "Netuno tem os ventos mais fortes do Sistema Solar. Coletado!",
+    "j3.chip.sun":
+        "O Sol é a estrela mais próxima. A temporada 1 inteira está concluída!",
+    "j3.road.done":
+        "concluída",
+    "j3.road.current":
+        "a caminho",
+    "j3.road.waiting":
+        "em construção",
+    "j3.road.later":
+        "ainda não",
+    "j3.hub.title":
+        "Jornada pelo Sistema Solar",
+    "j3.hub.stageOf":
+        "Etapa {n}/{total}",
+    "j3.hub.seasonDone":
+        "Temporada 1 concluída: o Sistema Solar inteiro!",
+    "j3.hub.seasonDoneNote":
+        "A temporada 2 leva a nave à Via Láctea. O XP continua somando.",
+    "j3.hub.building":
+        "A nave está sendo construída para {stage}",
+    "j3.hub.buildingDate":
+        "Prevista para {date}. O XP continua somando e conta assim que abrir.",
+    "j3.hub.buildingSoon":
+        "A nova etapa abre em breve. O XP continua somando.",
+    "j3.hub.challengeEarth":
+        "Desafio: abrir a Terra inteira",
+    "j3.hub.challenge":
+        "Desafio: coletar {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP por pessoa · {n} pessoas contadas",
+    "j3.hub.ruleSolo":
+        "Nave de uma pessoa: {xp} XP nesta etapa",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Jogue para somar XP",
+    "j3.hub.road":
+        "O caminho de 10 etapas",
+    "j3.hub.collection":
+        "Coleção",
+    "j3.hub.collectionNone":
+        "Vazia por enquanto. Termine a Terra e ela será o primeiro planeta aqui.",
+    "j3.hub.system":
+        "Ver o Sistema Solar nas posições reais",
+    "j3.hub.passport":
+        "Passaporte",
+    "j3.passport.title":
+        "Passaporte · 10 carimbos",
+    "j3.passport.count":
+        "{n}/{total} carimbos",
+    "j3.passport.share":
+        "Compartilhar",
+    "j3.share.opening":
+        "Abrindo a jornada pelo Sistema Solar…",
+    "j3.share.me":
+        "Eu",
+    "j3.share.family":
+        "Minha família",
+    "j3.share.group":
+        "O grupo {name}",
+    "j3.share.text":
+        "{who} terminou de explorar {stage} · etapa {n}/{total} no Game9K! Um mundo no coração ou na mente.",
+    "j3.moment.skip":
+        "Pular",
+    "j3.moment.stage":
+        "Etapa {n}/{total}",
+    "j3.moment.title":
+        "{stage} coletado!",
+    "j3.moment.orderGroup":
+        "O {n}º grupo de amigos a concluir esta etapa",
+    "j3.moment.orderFamily":
+        "A {n}ª família a concluir esta etapa",
+    "j3.moment.orderSolo":
+        "A {n}ª nave individual a concluir esta etapa",
+    "j3.moment.signal":
+        "Um sinal de {stage} está piscando…",
+    "j3.moment.signalEnd":
+        "Além do Sistema Solar, a temporada 2 espera…",
+    "j3.moment.share":
+        "Compartilhar o cartão",
+    "j3.moment.review":
+        "Rever {stage}",
+    "j3.moment.continue":
+        "Continuar",
+    "j3.me.title":
+        "Sua nave",
+    "j3.me.firstStep":
+        "Termine uma rodada e sua nave ganha o primeiro XP. Sem conta.",
+    "j3.me.groups":
+        "Naves dos seus grupos",
+    "j3.me.groupsNone":
+        "Entre num grupo de amigos ou de família para ter também uma nave de grupo.",
+    "j3.me.groupsCta":
+        "Grupos de amigos",
+    "j3.me.family":
+        "Família · {n} pessoas",
+    "j3.me.friends":
+        "Amigos · {n} pessoas",
+    "j3.group.title":
+        "A jornada de {name}",
+    "j3.err.load":
+        "Não foi possível carregar a jornada. Tente de novo ou jogue antes.",
+    "j3.err.retry":
+        "Tentar de novo",
+    "j3.home.title":
+        "Sua nave · Jornada pelo Sistema Solar",
+    "j3.home.line":
+        "Etapa {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "{stage} acabou de ser coletado! Toque para ver.",
+    "j3.home.goal":
+        "Desafio atual",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

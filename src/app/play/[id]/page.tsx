@@ -4,7 +4,7 @@ import { defaultLocale } from '@/src/constants/locales';
 import { translations } from '@/src/constants/translations';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { cardImageUrl, categoryLabel, isRemovedGame } from '@/src/data/playcombo';
 import { findAnyGame, findGame, gameCredit, isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
 import { isSelectedGame } from '@/src/data/playcombo-games';
@@ -17,6 +17,8 @@ import { preconnect } from 'react-dom';
 import { gameOrigin } from '@/src/lib/perf/warm';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 import { ExpertBadge } from '@/src/components/expert/expert-badge';
+import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
+import { bySimilarity } from './similar';
 
 /** Games in the "more like this" row under the player. */
 const MORE = 8;
@@ -37,16 +39,31 @@ export function generateStaticParams(): Array<{ id: string }> {
     return [];
 }
 
+/**
+ * S12 · the game behind a `/play/…` segment: its id, or a readable address
+ * `<title-slug>-<id>` (playHref). `canonical` is the address it should have.
+ */
+async function resolve(param: string, finders: Array<typeof findGame>) {
+    // The whole segment first, in every catalogue, so `foo-kraken` never opens `kraken`.
+    for (const id of idsFromPlayParam(decodeURIComponent(param))) {
+        for (const find of finders) {
+            const game = await find(id);
+            if (game) return { id, game, canonical: playHref(game.id, game.title) };
+        }
+    }
+    return null;
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const { id } = await params;
-    const game = await findGame(id);
+    const { id: param } = await params;
+    const game = (await resolve(param, [findGame]))?.game;
     if (!game) return { title: 'Game9K — Instant-play arcade', robots: { index: false } };
     const title = `${game.title} — Game9K`;
     const image = cardImageUrl(game.image, 600);
     return {
         title,
         description: game.description.slice(0, 160),
-        alternates: { canonical: playPath(game.id) },
+        alternates: { canonical: playHref(game.id, game.title) },
         // An older game still opens from its link, but only the selection is offered to search engines.
         ...(isStudioSlug(game.id) || isSelectedGame(game.id) ? {} : { robots: { index: false } }),
         // A link sent in a chat shows this game, not the site.
@@ -55,7 +72,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             description: `Chơi ngay trên Game9K, không cần cài đặt. ${game.description}`.slice(0, 200),
             siteName: 'Game9K',
             type: 'website',
-            url: playPath(game.id),
+            url: playHref(game.id, game.title),
             images: [{ url: image || '/url-image.webp', alt: game.title }],
         },
         twitter: { card: 'summary' }, // covers are square or 4:3
@@ -63,10 +80,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function PlayGamePage({ params }: PageProps) {
-    const { id } = await params;
+    const { id: param } = await params;
+    const found = await resolve(param, [findGame, findAnyGame]);
+    if (!found) notFound();
+    const { id } = found;
+    // An opaque id (`/play/6z0zgn4rj`) or a stale title moves to the readable address.
+    if (`/play/${decodeURIComponent(param)}` !== found.canonical && found.canonical !== playPath(param)) permanentRedirect(found.canonical);
     const [listed, blocked, catalogue, ratings] = await Promise.all([findGame(id), hiddenSlugs(), playableGames(), ageRatings()]);
-    const game = listed ?? (await findAnyGame(id));
-    if (!game) notFound();
+    const game = listed ?? found.game;
 
     // A2: a game off the shelf (a removed card or gambling game, or hidden by an admin).
     // The iframe is the page's main content: start its connection with the HTML.
@@ -100,7 +121,9 @@ export default async function PlayGamePage({ params }: PageProps) {
         const at = list.length ? hashIndex(game.id, list.length) : 0;
         return [...list.slice(at), ...list.slice(0, at)];
     };
-    const more = [...turn(sameKind), ...turn(near)]
+    // The first card is "Chơi tiếp": the most alike of the same shelf (S12), the rest turned per game.
+    const [closest, ...rest] = bySimilarity(game, turn(sameKind));
+    const more = [...(closest ? [closest] : []), ...rest.slice(0, 3), ...turn(near), ...rest.slice(3)]
         .filter((g, i, all) => all.findIndex((o) => o.id === g.id) === i)
         .slice(0, MORE)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));

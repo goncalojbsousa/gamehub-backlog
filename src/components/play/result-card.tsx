@@ -11,8 +11,8 @@
  */
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
-import { playPath } from '@/src/data/own-games';
+import { useEffect, useRef, useState } from 'react';
+import { playHref, resultLine, topPercent } from '@/src/components/play/play-extras';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
 import { PinButton } from '@/src/components/play/pin-button';
@@ -51,6 +51,27 @@ interface ResultCardProps {
     pinSlug?: string;
     /** A game of the same kind to go on with: offered, never started by itself. */
     next?: { id: string; title: string; image: string } | null;
+    /** Timed games: fewer is better (S10). */
+    lowerIsBetter?: boolean;
+    /** S12: asks the day's board for "top X% today". */
+    gameSlug?: string;
+}
+
+/** S12: "top X% today" for this round, from counts only; null until known or when too few played. */
+function useTodayRank(gameSlug: string | undefined, score: number | null): number | null {
+    const [rank, setRank] = useState<number | null>(null);
+    useEffect(() => {
+        if (!gameSlug || score === null || score <= 0 || typeof navigator === 'undefined' || !navigator.onLine) return;
+        const ctrl = new AbortController();
+        fetch(`/play/${encodeURIComponent(gameSlug)}/rank?score=${Math.round(score)}`, { signal: ctrl.signal })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d: { total?: number; above?: number } | null) => {
+                if (d && typeof d.total === 'number' && typeof d.above === 'number') setRank(topPercent(d.above, d.total));
+            })
+            .catch(() => undefined);
+        return () => ctrl.abort();
+    }, [gameSlug, score]);
+    return rank;
 }
 
 export function ResultCard(props: ResultCardProps) {
@@ -72,10 +93,8 @@ export function ResultCard(props: ResultCardProps) {
         return () => window.removeEventListener('keydown', onKey);
     }, [onClose]);
 
-    const delta =
-        result.personalBest && result.score !== null && result.previousBest !== null
-            ? Math.abs(result.score - result.previousBest)
-            : null;
+    const line = resultLine(result, props.lowerIsBetter);
+    const rank = useTodayRank(props.gameSlug, result.score);
 
     return (
         <div
@@ -124,9 +143,23 @@ export function ResultCard(props: ResultCardProps) {
                                 {result.best !== null ? fmt(result.best) : '—'}
                             </p>
                         </div>
-                        {result.personalBest ? (
-                            <p className="col-span-2 text-sm font-medium text-color_success">
-                                {delta !== null ? t('result.overBest', { delta: fmt(delta) }) : t('result.firstBest')}
+                        {line ? (
+                            <p
+                                data-testid="result-line"
+                                className={`col-span-2 text-sm font-medium ${line.kind === 'firstBest' || line.kind === 'overBest' ? 'text-color_success' : 'text-color_text'}`}
+                            >
+                                {line.kind === 'overBest'
+                                    ? t('result.overBest', { delta: fmt(line.delta) })
+                                    : line.kind === 'firstBest'
+                                      ? t('result.firstBest')
+                                      : line.kind === 'toBest'
+                                        ? t(props.lowerIsBetter ? 's12.result.toBestTime' : 's12.result.toBest', { n: fmt(line.gap) })
+                                        : t('s12.result.zero')}
+                            </p>
+                        ) : null}
+                        {rank !== null ? (
+                            <p data-testid="result-rank" className="col-span-2 -mt-1 text-sm text-color_text">
+                                📊 {t('s12.result.top', { n: rank })}
                             </p>
                         ) : null}
                     </div>
@@ -172,7 +205,7 @@ export function ResultCard(props: ResultCardProps) {
                     </button>
                     {props.next ? (
                         <Link
-                            href={playPath(props.next.id)}
+                            href={playHref(props.next.id, props.next.title)}
                             className="flex items-center gap-3 rounded-xl border border-border_detail p-2 pr-4 text-left text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
