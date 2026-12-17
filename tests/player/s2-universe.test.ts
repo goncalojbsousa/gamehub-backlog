@@ -1,21 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import {
-    HEARTS_PER_WEEK,
-    PAGE_SIZE,
-    addWeeks,
-    distance2,
-    heartError,
-    parsePage,
-    parseSort,
-    planetColour,
-    planetTheme,
-    project,
-    shownMembers,
-    weekOf,
-} from '../../src/lib/universe/rules';
-import { GROUP_THEMES, PLANET_THEMES } from '../../src/lib/planet/themes';
+import { HEARTS_PER_WEEK, PAGE_SIZE, addWeeks, heartError, parsePage, parseSort, shownMembers, weekOf } from '../../src/lib/universe/rules';
 
 /** Source without comments, so a word in a comment does not count as code. */
 const code = (file: string) => readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -43,30 +29,16 @@ test('a tiny group shows no exact size', () => {
 
 test('sort and page come only from the allowed values', () => {
     assert.equal(parseSort('hearts'), 'hearts');
+    assert.equal(parseSort('stage'), 'stage');
+    // J4: no coordinates and no planet level to sort by any more.
+    assert.equal(parseSort('near'), null);
+    assert.equal(parseSort('level'), null);
     assert.equal(parseSort('"; DROP TABLE'), null);
     assert.equal(parseSort(undefined), null);
     assert.equal(parsePage('3'), 3);
     assert.equal(parsePage('-1'), 1);
     assert.equal(parsePage('abc'), 1);
     assert.equal(parsePage('99999'), 1);
-});
-
-test('the map: X across, Y up, Z as size and how solid the dot is', () => {
-    const near = project({ x: 40, y: 15, z: 99 });
-    const far = project({ x: 40, y: 15, z: -99 });
-    assert.equal(near.cx, 40);
-    assert.equal(near.cy, -15);
-    assert.ok(near.r > far.r);
-    assert.ok(near.opacity > far.opacity);
-    assert.ok(far.opacity >= 0.5);
-    assert.equal(distance2({ x: 0, y: 0, z: 0 }, { x: 3, y: 4, z: 0 }), 25);
-});
-
-test('a group shows its chosen theme, else the one from its id, and always has a colour', () => {
-    assert.equal(planetTheme('g1', 'thuy').id, 'thuy');
-    assert.ok(GROUP_THEMES.includes(planetTheme('g1', null)));
-    assert.ok(GROUP_THEMES.includes(planetTheme('g1', 'not_a_theme')));
-    for (const t of PLANET_THEMES) assert.match(planetColour(t), /^#[0-9a-f]{6}$/);
 });
 
 test('database refusals become the API codes the page knows', () => {
@@ -83,12 +55,13 @@ test('the universe never sends member names, emails or player ids to the browser
     // Only the planet columns are read; nothing in S2 writes them.
     assert.doesNotMatch(server, /friendGroup\.(update|create|upsert|delete)/);
     assert.doesNotMatch(server, /UPDATE\s+"FriendGroup"/i);
-    // Family groups never show: every planet query goes through the same filter.
-    assert.match(server, /g\."kind" = 'FRIENDS' AND g\."onMap" AND g\."posX" IS NOT NULL/);
+    // Family groups never show: every planet query goes through the same filter (no coordinates needed since J4).
+    assert.match(server, /const VISIBLE = Prisma\.sql`g\."kind" = 'FRIENDS' AND g\."onMap"`/);
+    assert.doesNotMatch(server, /posX|planetTheme/);
 });
 
 test('the map page carries no 3D engine and no join button', () => {
-    for (const f of ['src/components/universe/universe-map.tsx', 'src/app/universe/universe-view.tsx']) {
+    for (const f of ['src/components/universe/stage-road.tsx', 'src/app/universe/universe-view.tsx']) {
         const src = code(f);
         assert.doesNotMatch(src, /from 'three'|pocket-world|planet-viewer-3d/);
     }

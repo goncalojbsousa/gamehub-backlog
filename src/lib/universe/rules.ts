@@ -1,11 +1,12 @@
 /**
  * S2 · 9K universe (design v5, N9/N10): pure rules shared by the server and the pages.
- * No server imports: the map component uses the projection and colours.
- * Rules: docs/nghiep-vu/15-vu-tru-9k.md.
+ * J4 (H6): the map is now "which stage each ship is on" along the 10-stage road of the
+ * journey (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md mục 11). No coordinates, no themes.
+ * No server imports. Rules: docs/nghiep-vu/15-vu-tru-9k.md and 23.
  */
-import { PLANET_THEMES, groupPlanetTheme, type PlanetTheme } from '@/src/lib/planet/themes';
+import { STAGES, STAGE_COUNT, type StageId } from '@/src/lib/journey/stages';
 
-export const UNIVERSE_SORTS = ['near', 'new', 'level', 'hearts'] as const;
+export const UNIVERSE_SORTS = ['stage', 'new', 'hearts'] as const;
 export type UniverseSort = (typeof UNIVERSE_SORTS)[number];
 
 /** Planets per load: light on a phone; "Xem thêm" loads the next page. */
@@ -18,10 +19,6 @@ export const GROUP_GAME_MIN_PLAYERS = 2;
 export const GROUP_GAME_DAYS = 28;
 export const REPORT_REASONS = ['NAME', 'SCAM', 'ADULT', 'OTHER'] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
-/** The cube the coordinates live in (FriendGroup_pos_check). */
-export const EDGE = 99;
-/** Rings drawn on the map; the first one is the centre kept for Game9K. */
-export const RINGS = [9, 33, 66, 99] as const;
 
 export function parseSort(value: string | null | undefined): UniverseSort | null {
     return (UNIVERSE_SORTS as readonly string[]).includes(value ?? '') ? (value as UniverseSort) : null;
@@ -49,44 +46,58 @@ export function shownMembers(n: number): number | null {
     return n >= MEMBERS_SHOWN_FROM ? n : null;
 }
 
-/** The planet a group shows: its chosen theme if known, else the one picked from its id. */
-export function planetTheme(groupId: string, themeId: string | null): PlanetTheme {
-    return (themeId && PLANET_THEMES.find((t) => t.id === themeId)) || groupPlanetTheme(groupId);
+/** The stop a ship is at: the stage after its last stamp; 11 = all ten done. */
+export function shipStop(done: number): number {
+    return Math.min(STAGE_COUNT + 1, Math.max(1, Math.floor(done) + 1));
 }
 
-/** Squared distance, enough to sort by. */
-export function distance2(a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }): number {
-    return (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2;
+export type StopId = StageId | 'finished';
+
+/** One stop on the road: how many ships are on it. Totals only, never names. */
+export interface StageStop {
+    /** 1..10 for the stages, 11 for ships that finished the season. */
+    n: number;
+    id: StopId;
+    groups: number;
+    players: number;
+    total: number;
+    /** Content is out (a ship on an unreleased stage waits: "Tàu đang được chế tạo"). */
+    released: boolean;
+    expected: string | null;
 }
 
-/**
- * Top-down map: X across, Y up, in an SVG viewBox of -100..100. Z (toward the viewer
- * when positive) becomes the dot's size and how solid it looks.
- */
-export function project(p: { x: number; y: number; z: number }): { cx: number; cy: number; r: number; opacity: number } {
-    const depth = (Math.max(-EDGE, Math.min(EDGE, p.z)) + EDGE) / (2 * EDGE); // 0 far … 1 near
-    return { cx: p.x, cy: -p.y, r: Math.round((2.4 + depth * 2.8) * 10) / 10, opacity: Math.round((0.5 + depth * 0.5) * 100) / 100 };
+/** The 11 stops from the totals of `stageTotals()` (index n − 1). */
+export function stageStops(totals: { groups: readonly number[]; players: readonly number[] }): StageStop[] {
+    const stops: StageStop[] = STAGES.map((s) => ({ n: s.n, id: s.id, groups: 0, players: 0, total: 0, released: s.released, expected: s.expected }));
+    stops.push({ n: STAGE_COUNT + 1, id: 'finished', groups: 0, players: 0, total: 0, released: true, expected: null });
+    for (const stop of stops) {
+        stop.groups = Math.max(0, Number(totals.groups[stop.n - 1] ?? 0));
+        stop.players = Math.max(0, Number(totals.players[stop.n - 1] ?? 0));
+        stop.total = stop.groups + stop.players;
+    }
+    return stops;
 }
 
-const ELEMENT_COLOURS: Record<string, string> = {
-    kim: '#facc15', // Kim: vàng
-    thuy: '#3b82f6', // Thủy: lam
-    hoa: '#ef4444', // Hỏa: đỏ
-    tho: '#f59e0b', // Thổ: cam đất
-    moc: '#22c55e', // Mộc: lục
-    meadow: '#86efac',
-    spring: '#f9a8d4',
-    summer: '#38bdf8',
-    autumn: '#fb923c',
-    winter: '#e0f2fe',
+/** Colour of a stop on the road: plain CSS, no pictures (light on a phone). */
+export const STOP_COLOUR: Record<StopId, string> = {
+    earth: '#3b82f6',
+    moon: '#cbd5e1',
+    mars: '#dc2626',
+    venus: '#facc15',
+    mercury: '#a8a29e',
+    jupiter: '#d97706',
+    saturn: '#eab308',
+    uranus: '#67e8f9',
+    neptune: '#2563eb',
+    sun: '#f59e0b',
+    finished: '#a78bfa',
 };
-const ZODIAC_COLOURS = ['#a78bfa', '#c084fc', '#818cf8', '#2dd4bf', '#fbbf24', '#f472b6'];
 
-/** The dot colour of a planet on the map (no picture: 60 pictures are too heavy on a phone). */
-export function planetColour(theme: PlanetTheme): string {
-    if (ELEMENT_COLOURS[theme.id]) return ELEMENT_COLOURS[theme.id];
-    const i = PLANET_THEMES.indexOf(theme);
-    return ZODIAC_COLOURS[(i < 0 ? 0 : i) % ZODIAC_COLOURS.length];
+/** Universe totals as the public route sends them. */
+export interface UniverseStops {
+    stops: StageStop[];
+    /** Every ship on the road. */
+    ships: number;
 }
 
 /** API error code for a refused heart, from the trigger's message (or a duplicate key). */
@@ -98,15 +109,14 @@ export function heartError(message: string): { code: string; status: number } | 
     return null;
 }
 
-/** One planet as the pages see it: no member names, emails or ids. */
+/** One friend group (ship) as the pages see it: no member names, emails or ids. */
 export interface PublicPlanet {
     id: string;
     name: string;
-    theme: string;
-    level: number;
-    x: number;
-    y: number;
-    z: number;
+    /** Stages completed (stamps), 0..10. */
+    done: number;
+    /** The stop it is at, 1..11 (`shipStop`). */
+    stage: number;
     /** null when the group is under 5 people. */
     members: number | null;
     /** Hearts this week. */
@@ -120,7 +130,7 @@ export interface PublicPlanet {
 export interface WeekPlanet {
     rank: number;
     hearts: number;
-    planet: Pick<PublicPlanet, 'id' | 'name' | 'theme' | 'level' | 'x' | 'y' | 'z'>;
+    planet: Pick<PublicPlanet, 'id' | 'name' | 'done' | 'stage'>;
 }
 
 export interface UniversePage {
@@ -147,4 +157,6 @@ export interface PlanetVisit {
     reported: boolean;
     /** The group's one-line greeting, set in the planet settings (S1, N11). */
     greeting: string | null;
+    /** Festival decorations on its Earth today (the same for every group). */
+    festival: 'noel' | 'tet' | 'trungthu' | null;
 }

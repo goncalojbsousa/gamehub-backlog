@@ -62,18 +62,3 @@ export function UniverseNotice({ text, signIn, next, retry }: { text: string; si
         </div>
     );
 }
-
-/** X / Y / Z chips, coloured like the axes on the map. */
-export function Coords({ x, y, z, dark = false }: { x: number; y: number; z: number; dark?: boolean }) {
-    const { t } = useLanguage();
-    return (
-        <span
-            aria-label={`${t('universe.coords')} ${x}, ${y}, ${z}`}
-            className={`inline-flex items-center gap-2 rounded-md px-2 py-0.5 text-sm font-semibold tabular-nums ${dark ? 'bg-white/10 text-white' : 'bg-color_main text-color_text'}`}
-        >
-            <span><span className="text-red-500">X</span> {x}</span>
-            <span><span className="text-green-500">Y</span> {y}</span>
-            <span><span className="text-blue-500">Z</span> {z}</span>
-        </span>
-    );
-}
