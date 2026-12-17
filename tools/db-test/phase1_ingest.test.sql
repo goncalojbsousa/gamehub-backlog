@@ -12,6 +12,8 @@ declare
 begin
   insert into "Player"(id, "secretHash") values (g, repeat('b', 64)), (other, repeat('c', 64)), (inviter, repeat('d', 64));
   insert into "GameCuration"("gameSlug", "scoreOrder") values ('tetrix', 'DESC');
+  -- Seasonal migrations seed real days (Giáng Sinh from 18/12/2026, Tết): this test owns today.
+  delete from "DailyChallenge" where day = today;
   insert into "DailyChallenge"(day, "gameSlug", goal, target) values (today, 'tetrix', 'SCORE', 120);
   insert into "ShareLink"(code, kind, "creatorPlayerId", channel, "gameSlug") values ('Inv1te0001', 'GAME', inviter, 'zalo', 'tetrix');
   insert into "Referral"("shareCode", "inviteePlayerId", "visitedAt") values ('Inv1te0001', g, now());
