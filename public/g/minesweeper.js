@@ -8,7 +8,19 @@
     ];
     var MINE = '<svg class="mine" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7"/></g><circle cx="12" cy="12" r="6.6" fill="#1e1b4b"/><circle cx="9.8" cy="9.8" r="1.9" fill="#c4b5fd"/></svg>';
     var FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18" stroke="#f5f3ff" stroke-width="2.2" stroke-linecap="round"/><path d="M8 4h10l-3 4 3 4H8z" fill="#fbbf24"/></svg>';
-    var level = LEVELS[0];
+    var level = LEVELS[0], firstRound = true, lesson = 0, touchUsed = false;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function anim(el, frames, opts) { if (!calm && el.animate) el.animate(frames, opts); }
+    function centre(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+    /** First-round lessons in the footer: 1 open a square, 2 plant a flag, 0 none. */
+    function tip(step) {
+        lesson = step;
+        $('tip').hidden = !step;
+        $('tip').textContent = step === 1 ? T('Chạm một ô bất kỳ để bắt đầu', 'Tap any square to start')
+            : step === 2 ? (touchUsed ? T('Nghi có mìn? Nhấn giữ ô đó để cắm cờ', 'Suspect a mine? Press and hold to flag it') : T('Nghi có mìn? Chuột phải để cắm cờ', 'Suspect a mine? Right-click to flag it')) : '';
+        if (els[cur]) els[cur].classList.toggle('hint', step === 1);
+        layout();
+    }
     var W, H, N, mine, open, flag, count, near, els = [], state = 'ready', cur = 0, flagMode = false, opened, flags, press = null;
     $('l1').textContent = T('Thời gian', 'Time');
     $('l2').textContent = T('Mìn còn', 'Mines left');
@@ -32,7 +44,8 @@
         if (!W) return;
         var w = $('stage').clientWidth - 24, h = $('stage').clientHeight - 16;
         var gap = Math.min(w / W, h / H) >= 36 ? 3 : 2;
-        var s = Math.floor(Math.min((w - gap * (W - 1)) / W, (h - gap * (H - 1)) / H, 48));
+        w -= 4 * gap; h -= 4 * gap; // the board's frame
+        var s = Math.floor(Math.min((w - gap * (W - 1)) / W, (h - gap * (H - 1)) / H, 72));
         var f = $('field');
         f.style.setProperty('--s', Math.max(12, s) + 'px');
         f.style.setProperty('--g', gap + 'px');
@@ -96,22 +109,37 @@
         flags += flag[i] ? 1 : -1;
         $('left').textContent = level.mines - flags;
         paint(i);
-    }
-    function reveal(i) {
-        var stack = [i];
-        while (stack.length) {
-            var k = stack.pop();
-            if (open[k] || flag[k]) continue;
-            open[k] = 1; opened++;
-            paint(k);
-            if (!count[k]) near[k].forEach(function (n) { if (!open[n] && !flag[n]) stack.push(n); });
+        if (flag[i]) {
+            // The flag drops in and bounces.
+            anim(els[i].firstChild, [{ transform: 'translateY(-60%) scale(.3)', opacity: 0 }, { transform: 'translateY(8%) scale(1.2)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }], { duration: 340, easing: 'ease-out' });
+            FX.sound('drop');
+            if (lesson === 2) tip(0);
+        } else {
+            anim(els[i], [{ transform: 'scale(.85)' }, { transform: 'scale(1)' }], 160);
+            FX.sound('tap');
         }
+    }
+    /** Opens i and the empty area around it; squares pop in as a ripple spreading from i. */
+    function reveal(i) {
+        var queue = [i], dist = {}, n = 0;
+        dist[i] = 0;
+        while (queue.length) {
+            var k = queue.shift();
+            if (open[k] || flag[k]) continue;
+            open[k] = 1; opened++; n++;
+            paint(k);
+            anim(els[k], [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'scale(1)' }], { duration: 260, delay: Math.min(dist[k] * 28, 420), easing: 'ease-out', fill: 'backwards' });
+            if (!count[k]) near[k].forEach(function (m) { if (!open[m] && !flag[m] && !(m in dist)) { dist[m] = dist[k] + 1; queue.push(m); } });
+        }
+        return n;
     }
     function dig(i) {
         if (flag[i] || open[i]) return;
         if (!mine) place(i);
         if (mine[i]) return lose(i);
-        reveal(i);
+        var n = reveal(i);
+        if (lesson === 1) tip(firstRound ? 2 : 0);
+        if (n >= 8) { var at = centre(els[i]); FX.burst(at[0], at[1], '#a5b4fc', 14); FX.sound('good'); } else FX.sound('tap');
         won();
     }
     /** A number with as many flags around it as it says opens the rest of its neighbours. */
@@ -125,6 +153,7 @@
             if (mine[k]) { if (hit < 0) hit = k; } else reveal(k);
         });
         if (hit >= 0) return lose(hit);
+        FX.sound('tap');
         won();
     }
     function act(i, flagging) {
@@ -139,24 +168,49 @@
         clock.stop();
         var sec = Math.max(1, Math.ceil(clock.ms() / 1000));
         $('time').textContent = clockText(sec);
-        for (var i = 0; i < N; i++) if (mine[i] && !flag[i]) { flag[i] = 1; paint(i); }
+        for (var i = 0; i < N; i++) {
+            if (!mine[i]) continue;
+            if (!flag[i]) { flag[i] = 1; paint(i); }
+            anim(els[i], [{ transform: 'scale(1)' }, { transform: 'scale(1.3) rotate(-8deg)' }, { transform: 'scale(1)' }], { duration: 420, delay: (i % W + Math.floor(i / W)) * 25 });
+        }
         $('left').textContent = '0';
         $('quit').hidden = true;
+        firstRound = false; tip(0);
+        FX.sound('win');
+        FX.confetti();
         setTimeout(function () {
             round.end(sec, { shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + T('mức ', 'level: ') + level.name });
-        }, 700);
+        }, 1500);
     }
     function lose(hit) {
         state = 'over';
         clock.stop();
+        tip(0);
+        // The blast: a flash, a shock ring, sparks, a jolt; then the other mines pop up outward from it.
+        var hx = hit % W, hy = Math.floor(hit / W), at = centre(els[hit]);
+        open[hit] = 1; paint(hit, 'boom');
+        anim(els[hit], [{ transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+        if (!calm) {
+            var ring = document.createElement('div'), br = $('board').getBoundingClientRect();
+            ring.className = 'ring';
+            ring.style.left = at[0] - br.left + 'px'; ring.style.top = at[1] - br.top + 'px';
+            $('board').appendChild(ring);
+            setTimeout(function () { ring.remove(); }, 700);
+        }
+        FX.burst(at[0], at[1], '#fde68a', 18); FX.burst(at[0], at[1], '#fb923c', 14); FX.burst(at[0], at[1], '#f5f3ff', 8);
+        FX.shake($('board'));
+        FX.sound('bad');
+        setTimeout(function () { FX.sound('lose'); }, 350);
         for (var i = 0; i < N; i++) {
-            if (mine[i] && !flag[i]) { open[i] = 1; paint(i, i === hit ? 'boom' : 'mine'); }
-            else if (flag[i] && !mine[i]) paint(i, 'wrong');
+            if (mine[i] && !flag[i] && i !== hit) {
+                open[i] = 1; paint(i, 'mine');
+                anim(els[i], [{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: .7 }, { transform: 'scale(1)' }], { duration: 260, delay: 150 + Math.max(Math.abs(i % W - hx), Math.abs(Math.floor(i / W) - hy)) * 45, fill: 'backwards' });
+            } else if (flag[i] && !mine[i]) paint(i, 'wrong');
         }
         $('quit').hidden = true;
         setTimeout(function () {
             round.end(undefined, { heading: T('Trúng mìn!', 'You hit a mine!'), text: T('Lượt này không tính điểm', 'No score this round') + ' · ' + T('mức ', 'level: ') + level.name });
-        }, 1100);
+        }, 1500);
     }
 
     // Touch and mouse: tap opens (or flags in flag mode), a long press or the right button flags.
@@ -169,6 +223,7 @@
         if (kbd) { kbd = false; paint(cur); }
         if (e.pointerType === 'mouse' && e.button === 2) { if (!open[i]) toggleFlag(i); return; }
         if (e.button !== 0) return;
+        if (e.pointerType !== 'mouse') touchUsed = true;
         if (press) clearTimeout(press.timer);
         press = { i: i, x: e.clientX, y: e.clientY, id: e.pointerId, fired: false };
         if (e.pointerType !== 'mouse') {
@@ -215,18 +270,21 @@
         state = 'over';
         clock.stop();
         $('quit').hidden = true;
+        tip(0);
+        FX.sound('lose');
         round.end(undefined, { heading: T('Đã bỏ cuộc', 'You gave up'), text: T('Lượt này không tính điểm', 'No score this round') + ' · ' + T('mức ', 'level: ') + level.name });
     };
 
     var round = Round({
         title: T('Dò mìn', 'Mine Finder'),
-        help: T('Mở hết ô không có mìn. Số trên ô cho biết có bao nhiêu mìn quanh nó. Cắm cờ: nhấn giữ, chuột phải hoặc chế độ “Cắm cờ”. Chạm vào số đã đủ cờ để mở nhanh các ô quanh nó.', 'Open every square without a mine. A number tells how many mines touch it. Flag with a long press, the right button or Flag mode. Tap a number with all its flags to open its neighbours.'),
+        help: T('Mở hết ô không có mìn. Mỗi số cho biết có bao nhiêu mìn chạm ô đó.', 'Open every square without a mine. Each number says how many mines touch it.'),
         start: function () {
             state = 'play';
             $('time').textContent = '0:00';
             $('lvl').textContent = level.name;
             $('quit').hidden = false;
             build();
+            tip(firstRound ? 1 : 0);
             f.focus({ preventScroll: true });
         },
     });
@@ -251,7 +309,16 @@
             box.appendChild(btn);
         });
         cover.insertBefore(box, go);
+        if (!cover.querySelector('.score')) {
+            // A tiny picture of the rule: each 2 touches the two flagged squares.
+            var mini = document.createElement('div');
+            mini.className = 'mini';
+            mini.setAttribute('aria-hidden', 'true');
+            mini.innerHTML = '<i class="c">' + FLAG + '</i><i class="n2">2</i><i class="c">' + FLAG + '</i><i class="n1">1</i><i class="n2">2</i><i class="n1">1</i><i></i><i></i><i></i>';
+            cover.insertBefore(mini, cover.querySelector('p'));
+        }
     }
+    FX.soundButton();
     new MutationObserver(picker).observe(cover, { childList: true });
     picker();
 })();

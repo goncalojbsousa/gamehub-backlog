@@ -92,8 +92,16 @@
         list.forEach(function (i) { lines(i).forEach(function (c) { if (gone.indexOf(c) < 0) gone.push(c); }); });
         if (!gone.length) return false;
         // 5 balls: 10 points, each extra ball is worth more (6: 18, 7: 28, 9: 54).
-        score += 10 + (gone.length - 5) * (gone.length + 2);
-        gone.forEach(function (c) { var b = cells[c].firstChild; if (b) b.classList.add('gone'); });
+        var gain = 10 + (gone.length - 5) * (gone.length + 2), color = COLORS[grid[gone[0]]];
+        score += gain;
+        gone.forEach(function (c) {
+            var b = cells[c].firstChild, r = cells[c].getBoundingClientRect();
+            if (b) b.classList.add('gone');
+            FX.burst(r.left + r.width / 2, r.top + r.height / 2, color, 8);
+        });
+        var mid = cells[gone[Math.floor(gone.length / 2)]].getBoundingClientRect();
+        FX.float(mid.left + mid.width / 2, mid.top, '+' + gain, '#fde68a', 26);
+        FX.sound('good');
         gone.forEach(function (c) { grid[c] = -1; });
         if (navigator.vibrate) navigator.vibrate(20);
         return true;
@@ -117,16 +125,17 @@
     }
     function finish() {
         busy = true;
-        setTimeout(function () { round.end(score, { text: T('Điểm lượt này', 'Your score this round') }); }, 450);
+        FX.sound('lose');
+        setTimeout(function () { if (score > 0) FX.confetti(); round.end(score, { text: T('Điểm lượt này', 'Your score this round') }); }, 450);
     }
     function tap(i) {
         if (!round.playing() || busy) return;
         cursor = i;
-        if (grid[i] >= 0) { selected = selected === i ? -1 : i; draw(); return; }
+        if (grid[i] >= 0) { selected = selected === i ? -1 : i; FX.sound('tap'); draw(); return; }
         if (selected < 0) return;
         var p = path(selected, i);
         if (!p) {
-            cells[i].animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], 200);
+            FX.shake(cells[i]); FX.sound('bad');
             return;
         }
         busy = true;
@@ -144,6 +153,8 @@
                 return;
             }
             grid[i] = color;
+            cells[i].innerHTML = ''; cells[i].appendChild(ballEl(color, 'land'));
+            FX.sound('drop');
             var hit = clear([i]);
             setTimeout(function () {
                 if (!hit) drop();
@@ -172,13 +183,14 @@
         }
     });
     $('stop').onclick = function () { if (round.playing()) round.end(score); };
+    FX.soundButton();
 
     grid = new Array(N * N).fill(-1); small = {}; next = []; score = 0; selected = -1;
     draw();
     var round = Round({
         title: T('Xếp 5 bi cùng màu', 'Five in a Row Balls'),
-        help: T('Chạm một viên bi rồi chạm ô trống để đưa bi tới đó (phải có đường đi). Xếp từ 5 bi cùng màu thẳng hàng ngang, dọc hoặc chéo để dọn và ghi điểm. Đi mà không dọn được thì có 3 bi mới. Bàn đầy là hết lượt.',
-            'Tap a ball, then an empty cell with a clear path to move it. Line up 5 or more of one colour (across, down or diagonally) to clear them and score. A move that clears nothing brings 3 new balls. A full board ends the round.'),
+        help: T('Chạm bi rồi chạm ô trống để đưa bi tới. Xếp 5 bi cùng màu thẳng hàng để dọn. Bàn đầy là hết lượt.',
+            'Tap a ball, then an empty cell. Line up 5 of one colour to clear them. A full board ends the round.'),
         start: function () {
             grid = new Array(N * N).fill(-1); score = 0; selected = -1; busy = false; cursor = 40;
             next = [0, 1, 2, 3, 4].map(function () { return Math.floor(Math.random() * COLORS.length); });

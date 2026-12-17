@@ -2,14 +2,31 @@
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
     var COUNT = 25, PENALTY_MS = 2000;
-    var next, misses;
+    var next, misses, counting = false, timers = [], best;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     $('l1').textContent = T('Thời gian', 'Time');
-    $('l2').textContent = T('Tìm số', 'Find');
+    $('l2').textContent = T('Số tiếp theo', 'Next number');
     $('l3').textContent = T('Bấm sai (+2 giây)', 'Misses (+2 s)');
     $('stop').textContent = T('Kết thúc lượt', 'End round');
 
     var clock = Clock(function (ms) { $('time').textContent = clockText(Math.floor(ms / 1000)); });
+    var count = document.createElement('div');
+    count.className = 'count'; count.hidden = true; count.setAttribute('aria-live', 'assertive');
 
+    /** Grid as large as the stage allows, square; the "next" panel goes above (portrait) or beside it. */
+    function layout() {
+        var st = $('stage'), w = st.clientWidth - 24, h = st.clientHeight - 16, side = w > h * 1.25;
+        var g = side ? Math.min(h, w - 230) : Math.min(w, h - 130);
+        $('play').style.setProperty('--gw', Math.max(160, Math.min(720, Math.floor(g))) + 'px');
+    }
+    addEventListener('resize', layout);
+
+    function progress() {
+        var done = next - 1;
+        $('fill').style.width = (done / COUNT * 100) + '%';
+        $('bar').setAttribute('aria-valuenow', done);
+        $('next').textContent = next > COUNT ? '✓' : next;
+    }
     function deal() {
         $('grid').innerHTML = '';
         shuffle(Array.from({ length: COUNT }, function (_, i) { return i + 1; })).forEach(function (n) {
@@ -18,51 +35,93 @@
             b.dataset.n = n;
             $('grid').appendChild(b);
         });
+        $('grid').appendChild(count);
     }
+    function at(el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
     $('grid').addEventListener('click', function (e) {
         var b = e.target.closest('button');
-        if (!b || !round.playing() || b.classList.contains('done')) return;
+        if (!b || !round.playing() || counting || b.classList.contains('done')) return;
+        var p = at(b);
         if (+b.dataset.n === next) {
             b.classList.add('done');
             b.setAttribute('aria-disabled', 'true');
+            if (!calm && b.animate) b.animate([{ transform: 'scale(1.18)', filter: 'brightness(2)', boxShadow: '0 0 26px #6ee7b7' }, { transform: 'scale(1)', filter: 'brightness(1)', boxShadow: '0 0 0 transparent' }], { duration: 380, easing: 'ease-out' });
+            FX.burst(p[0], p[1], next % 2 ? '#6ee7b7' : '#fde68a', 12);
             next++;
+            progress();
+            if (!calm && $('next').animate) $('next').animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' });
             if (next > COUNT) {
                 clock.stop();
                 var sec = Math.max(1, Math.ceil(clock.ms() / 1000));
                 $('time').textContent = clockText(sec);
                 $('stop').hidden = true;
-                $('next').textContent = '✓';
-                round.end(sec, { shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + (misses ? ' · ' + T('gồm ', 'with ') + misses * 2 + T(' giây phạt', ' s penalty') : '') });
+                // Best of this visit only (kept in memory); confetti only for a new one.
+                var record = best === undefined || sec < best;
+                if (record) best = sec;
+                if (record) { FX.sound('win'); FX.confetti(); } else FX.sound('good');
+                setTimeout(function () {
+                    round.end(sec, {
+                        shown: clockText(sec),
+                        heading: record ? T('Kỷ lục mới!', 'New best!') : undefined,
+                        text: T('Thời gian hoàn thành', 'Finish time') + (misses ? ' · ' + T('gồm ', 'with ') + misses * 2 + T(' giây phạt', ' s penalty') : '') + ' · ' + T('Tốt nhất lần này: ', 'Best this visit: ') + clockText(best),
+                    });
+                }, 1000);
                 return;
             }
-            $('next').textContent = next;
+            FX.sound(next % 5 === 1 ? 'good' : 'tap');
         } else {
             clock.add(PENALTY_MS);
             misses++;
             $('miss').textContent = misses;
-            b.classList.remove('miss');
-            void b.offsetWidth; // restart the shake
             b.classList.add('miss');
-            if (navigator.vibrate) navigator.vibrate(30);
-            setTimeout(function () { b.classList.remove('miss'); }, 350);
+            FX.shake(b);
+            FX.sound('bad');
+            FX.float(p[0], p[1] - 10, T('+2 giây', '+2 s'), '#fb7185');
+            setTimeout(function () { b.classList.remove('miss'); }, 300);
         }
     });
+    /** 3, 2, 1, Go: the numbers stay hidden until the clock starts, so no one reads ahead. */
+    function countdown() {
+        counting = true;
+        $('grid').classList.add('veil');
+        count.hidden = false;
+        [3, 2, 1, T('Đi!', 'Go!')].forEach(function (v, k) {
+            timers.push(setTimeout(function () {
+                count.innerHTML = '';
+                var s = document.createElement('span');
+                s.textContent = v;
+                count.appendChild(s);
+                FX.sound(k < 3 ? 'tap' : 'good');
+                if (k === 3) {
+                    counting = false;
+                    $('grid').classList.remove('veil');
+                    clock.start();
+                    timers.push(setTimeout(function () { count.hidden = true; }, 600));
+                }
+            }, k * 700));
+        });
+    }
     $('stop').onclick = function () {
         if (!round.playing()) return;
+        timers.forEach(clearTimeout); timers = [];
+        counting = false; count.hidden = true;
         clock.stop();
         $('stop').hidden = true;
+        FX.sound('lose');
         round.end(undefined, { heading: T('Đã kết thúc lượt', 'Round ended'), text: T('Lượt này không tính điểm.', 'No score this round.') });
     };
-    deal();
+    next = 1; misses = 0;
+    deal(); progress(); layout();
+    FX.soundButton();
     var round = Round({
         title: T('Nối số 1→25', 'Count 1→25'),
-        help: T('Bấm lần lượt các số từ 1 đến 25 càng nhanh càng tốt. Bấm sai bị cộng 2 giây.', 'Tap the numbers from 1 to 25 in order, as fast as you can. A wrong tap adds 2 seconds.'),
+        help: T('Chạm các số theo thứ tự 1 → 25 thật nhanh. Bấm sai bị cộng 2 giây.', 'Tap 1 → 25 in order, fast. A wrong tap adds 2 seconds.'),
         start: function () {
             next = 1; misses = 0;
-            $('next').textContent = '1'; $('miss').textContent = '0'; $('time').textContent = '0:00';
+            $('miss').textContent = '0'; $('time').textContent = '0:00';
             $('stop').hidden = false;
-            deal();
-            clock.start();
+            deal(); progress(); layout();
+            countdown();
         },
     });
 })();

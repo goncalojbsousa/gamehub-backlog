@@ -19,3 +19,8 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
 .go { background: var(--accent); color: #1e1b4b; font-weight: 800; padding: 14px 34px; border-radius: 999px; font-size: 18px; }
 .link { background: none; color: var(--soft); text-decoration: underline; padding: 8px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* Độ nảy chung (fx.js): nút tiếng, màn kết thúc bật lên. */
+.fx-sound { position: fixed; right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); z-index: 6; width: 44px; height: 44px; border-radius: 50%; background: var(--panel); font-size: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+.cover:not([hidden]) h1, .cover:not([hidden]) .score { animation: cover-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.cover:not([hidden]) .score { animation-delay: .08s; }
+@keyframes cover-in { from { transform: scale(.6) translateY(12px); opacity: 0; } }

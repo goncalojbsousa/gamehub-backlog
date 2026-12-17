@@ -7,15 +7,18 @@
 <title>Xếp 5 bi cùng màu</title>
 <link rel="stylesheet" href="shell.css">
 <style>
-.board { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; width: min(100%, 480px, calc(100dvh - 150px)); min-width: 240px; aspect-ratio: 1; background: var(--panel); border-radius: 14px; padding: 6px; touch-action: manipulation; }
-.cell { border-radius: 9px; background: rgba(255, 255, 255, .07); display: grid; place-items: center; padding: 0; min-width: 0; }
-.cell.path { background: rgba(251, 191, 36, .18); }
+.board { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; width: min(100%, 680px, calc(100dvh - 150px)); min-width: 240px; aspect-ratio: 1; background: linear-gradient(160deg, #3b3496, #2a2470); border-radius: 18px; padding: 7px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); touch-action: manipulation; }
+.cell { border-radius: 10px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .25); transition: background .15s; display: grid; place-items: center; padding: 0; min-width: 0; }
+.cell:hover { background: rgba(255, 255, 255, .12); }
+.cell.goal { background: rgba(251, 191, 36, .22); }
 .cell.cur { outline: 2px solid var(--soft); outline-offset: -2px; }
-.ball { width: 76%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: clamp(9px, 2.6vw, 14px); font-weight: 900; color: rgba(30, 27, 75, .55); box-shadow: inset -3px -4px 0 rgba(0, 0, 0, .18), inset 3px 3px 0 rgba(255, 255, 255, .35); }
-.ball.small { width: 30%; opacity: .7; box-shadow: none; font-size: 0; }
+.ball { width: 76%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: clamp(9px, 2.6vw, 14px); font-weight: 900; color: rgba(30, 27, 75, .55); background-image: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .85) 0 12%, rgba(255, 255, 255, 0) 34%), radial-gradient(circle at 50% 120%, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 60%); box-shadow: 0 3px 5px rgba(0, 0, 0, .35); }
+.ball.land { animation: land .25s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes land { from { transform: scale(.5); } }
+.ball.small { width: 30%; opacity: .75; box-shadow: none; font-size: 0; background-image: none; }
 .ball.sel { animation: hop .5s ease-in-out infinite alternate; }
 .ball.gone { animation: pop .3s forwards; }
-@keyframes hop { to { transform: translateY(-12%) scale(1.06); } }
+@keyframes hop { to { transform: translateY(-14%) scale(1.08); filter: brightness(1.15); } }
 @keyframes pop { to { transform: scale(1.5); opacity: 0; } }
 .next { display: inline-flex; gap: 4px; vertical-align: middle; }
 .next i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
@@ -27,6 +30,7 @@
 <div style="text-align:center;padding-bottom:8px"><button class="link" id="stop"></button></div>
 <script src="g9k.js"></script>
 <script src="shell.js"></script>
+<script src="fx.js"></script>
 <script src="five-balls.js"></script>
 </body>
 </html>

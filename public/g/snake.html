@@ -7,19 +7,25 @@
 <title>Rắn săn mồi</title>
 <link rel="stylesheet" href="shell.css">
 <style>
-.board { width: min(100%, 520px, 100%); max-height: 100%; aspect-ratio: 1; background: var(--panel); border-radius: 14px; touch-action: none; display: block; }
+.board { border-radius: 18px; touch-action: none; display: block; box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 255, 255, .06); }
+.hint { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); background: rgba(30, 27, 75, .8); padding: 8px 16px; border-radius: 999px; font-weight: 700; pointer-events: none; animation: hint 1.2s ease-in-out infinite alternate; white-space: nowrap; }
+.hint[hidden] { display: none; }
+.board:focus-visible { outline: none; }
+@keyframes hint { to { transform: translateX(-50%) translateY(-6px); } }
 .pad { display: none; gap: 6px; justify-content: center; padding: 0 12px 10px; }
-.pad button { width: 64px; height: 48px; border-radius: 12px; background: var(--panel); font-size: 22px; }
+.pad button { width: 64px; height: 52px; border-radius: 14px; background: var(--panel); font-size: 22px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
 @media (pointer: coarse) and (orientation: portrait) { .pad { display: flex; } }
 </style>
 </head>
 <body>
 <div class="hud"><div><small id="l1"></small><b id="len">3</b></div><div><small id="l2"></small><b id="best">3</b></div></div>
-<div class="stage" id="stage"><canvas class="board" id="board" tabindex="0"></canvas></div>
+<div class="stage" id="stage"><canvas class="board" id="board" tabindex="0"></canvas><div class="hint" id="hint" hidden></div></div>
 <div class="pad" id="pad"><button data-d="left" aria-label="←">◀</button><button data-d="up" aria-label="↑">▲</button><button data-d="down" aria-label="↓">▼</button><button data-d="right" aria-label="→">▶</button></div>
 <div style="text-align:center;padding-bottom:8px"><button class="link" id="stop"></button></div>
 <script src="g9k.js"></script>
 <script src="shell.js"></script>
+<script src="fx.js"></script>
 <script src="snake.js"></script>
 </body>
 </html>
