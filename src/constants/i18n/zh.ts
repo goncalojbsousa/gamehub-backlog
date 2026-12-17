@@ -3974,6 +3974,8 @@ const zh: Catalogue = {
         "小组星球等级 {level}",
     "s7.admin.planetsTab":
         "星球举报",
+    "group.workshop":
+        "星球工坊",
 };
 
 export default zh;

@@ -3976,6 +3976,8 @@ const vi = {
         "Hành tinh nhóm cấp {level}",
     "s7.admin.planetsTab":
         "Báo cáo hành tinh",
+    "group.workshop":
+        "Xưởng hành tinh",
 };
 
 export type TranslationKey = keyof typeof vi;

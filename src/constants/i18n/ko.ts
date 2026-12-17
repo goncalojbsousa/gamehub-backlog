@@ -3974,6 +3974,8 @@ const ko: Catalogue = {
         "그룹 행성 레벨 {level}",
     "s7.admin.planetsTab":
         "행성 신고",
+    "group.workshop":
+        "행성 공방",
 };
 
 export default ko;

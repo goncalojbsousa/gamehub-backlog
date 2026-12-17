@@ -3974,6 +3974,8 @@ const en: Catalogue = {
         "Group planet level {level}",
     "s7.admin.planetsTab":
         "Planet reports",
+    "group.workshop":
+        "Planet workshop",
 };
 
 export default en;

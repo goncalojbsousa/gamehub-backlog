@@ -3974,6 +3974,8 @@ const it: Catalogue = {
         "Pianeta di gruppo livello {level}",
     "s7.admin.planetsTab":
         "Segnalazioni pianeti",
+    "group.workshop":
+        "Officina del pianeta",
 };
 
 export default it;

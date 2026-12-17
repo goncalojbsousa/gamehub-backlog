@@ -50,13 +50,19 @@ export default function PlanetSettings({ groupId, kind, owner, planet, busy, onC
     const deputies = planet.members?.filter((m) => m.role === 'DEPUTY').length ?? 0;
 
     return (
-        <section aria-labelledby="pl-set" className={`${card} mt-4`}>
-            <h2 id="pl-set" className="font-semibold text-color_text">{t('s1.setTitle')}</h2>
-            <p className="mt-1 text-xs text-color_text_sec">{t('s1.setWho')}</p>
+        // Folded by default (skill game9k-screen-space): owners open it now and then, everyone else scrolls past.
+        <details aria-labelledby="pl-set" className={`${card} group mt-4`}>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0 flex-1">
+                    <h2 id="pl-set" className="font-semibold text-color_text">{t('s1.setTitle')}</h2>
+                    <span className="block text-xs text-color_text_sec">{t('s1.setWho')}</span>
+                </span>
+                <span aria-hidden className="text-color_text_sec transition-transform group-open:rotate-90">▸</span>
+            </summary>
 
             <fieldset className="mt-4">
                 <legend className="text-sm font-medium text-color_text">{t('s1.setTheme')}</legend>
-                <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4">
+                <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-6 xl:grid-cols-8">
                     {planet.unlocked.map((id) => {
                         const active = id === planet.theme;
                         return (
@@ -147,6 +153,6 @@ export default function PlanetSettings({ groupId, kind, owner, planet, busy, onC
                     {note.text}
                 </p>
             ) : null}
-        </section>
+        </details>
     );
 }

@@ -3974,6 +3974,8 @@ const ru: Catalogue = {
         "Планета группы, уровень {level}",
     "s7.admin.planetsTab":
         "Жалобы на планеты",
+    "group.workshop":
+        "Мастерская планеты",
 };
 
 export default ru;
