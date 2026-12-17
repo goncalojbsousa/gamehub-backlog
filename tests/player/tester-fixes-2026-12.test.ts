@@ -31,3 +31,9 @@ test('an IGDB page whose game is in the catalogue links to play it', () => {
 test('Game9K games are credited to Game9K, not to a publisher server', () => {
     assert.match(readFileSync('src/app/play/[id]/play-game-frame.tsx', 'utf8'), /isOwnGame\(game\.id\) \? 'Game9K'/);
 });
+
+test('timed Game9K games keep their device best the right way round, and 0 points is no record', () => {
+    const src = readFileSync('src/components/play/use-play-session.ts', 'utf8');
+    assert.match(src, /OWN_GAMES_LOWER_IS_BETTER\.has\(gameSlug\) \? 'ASC' : 'DESC'/);
+    assert.match(src, /score === 0 && r\.previousBest === null/);
+});
