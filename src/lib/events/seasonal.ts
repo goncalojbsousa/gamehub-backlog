@@ -79,7 +79,8 @@ export const CHRISTMAS_2026: SeasonalEvent = {
     featured: {
         id: 'g9k-xe-ui-tuyet',
         cover: { small: '/g/covers/snow-plow-wide-640.webp', large: '/g/covers/snow-plow-wide-1200.webp' },
-        coop: false,
+        // S11 phần B: phòng tối đa 4 người qua Supabase Realtime (public/g/snow-plow-net.js).
+        coop: true,
     },
     emoji: '🎄',
     theme: {

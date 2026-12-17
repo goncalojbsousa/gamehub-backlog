@@ -87,6 +87,7 @@
 
       <div class="deploy-action-row">
         <button class="deploy-btn" id="start-mission-btn" type="button">Bắt đầu dọn tuyết <span class="desktop-enter-hint">[Enter]</span></button>
+        <button class="coop-open-btn" id="coop-open-btn" type="button" aria-haspopup="dialog"><span aria-hidden="true">👥</span> <span class="coop-open-label">Chơi cùng bạn</span></button>
         <button class="mobile-sheet-trigger-btn" id="mobile-sheet-trigger-btn" type="button" title="Cách chơi" aria-label="Cách chơi">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"></path><circle cx="12" cy="17" r=".6"></circle>
@@ -350,9 +351,52 @@
       <div class="run-summary-actions">
         <button class="summary-action-btn btn-restart" id="summary-restart-btn" type="button">↻ Chơi lại [Enter]</button>
         <button class="summary-action-btn btn-lobby" id="summary-lobby-btn" type="button">🦊 Đổi phi công [C]</button>
+        <button class="summary-action-btn btn-coop" id="summary-coop-btn" type="button" aria-haspopup="dialog">👥 Chơi cùng bạn</button>
       </div>
     </div>
   </div>
+
+  <!-- CHƠI CÙNG BẠN (tối đa 4 người). Phần mạng chỉ tải khi mở phòng. Không có trò chuyện. -->
+  <div class="coop-backdrop" id="coop-panel" hidden>
+    <div class="coop-sheet" role="dialog" aria-modal="true" aria-labelledby="coop-title">
+      <div class="coop-head">
+        <h2 id="coop-title">Chơi cùng bạn</h2>
+        <button class="coop-close" id="coop-close" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <p class="coop-status" id="coop-status" role="status">Đang mở phòng…</p>
+      <div class="coop-share">
+        <div class="coop-qr" id="coop-qr" aria-hidden="true"></div>
+        <div class="coop-code-box">
+          <div class="coop-label">Mã phòng</div>
+          <div class="coop-code" id="coop-code">········</div>
+          <div class="coop-share-btns">
+            <button class="coop-btn" id="coop-copy" type="button">Sao chép link</button>
+            <button class="coop-btn" id="coop-send" type="button">Gửi cho bạn</button>
+            <button class="coop-btn coop-btn-group" id="coop-group" type="button" hidden>Chơi cùng nhóm</button>
+          </div>
+          <div class="coop-link" id="coop-link"></div>
+        </div>
+      </div>
+      <label class="coop-label" for="coop-name">Biệt danh (cả phòng thấy, tối đa 16 ký tự)</label>
+      <input class="coop-input" id="coop-name" type="text" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="done" />
+      <div class="coop-label">Trong phòng · <span id="coop-count">1</span>/4</div>
+      <ul class="coop-roster" id="coop-roster"></ul>
+      <form class="coop-join" id="coop-join-form">
+        <label class="coop-label" for="coop-join">Có mã phòng của bạn? Vào phòng đó</label>
+        <div class="coop-join-row">
+          <input class="coop-input" id="coop-join" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Mã phòng" enterkeyhint="go" />
+          <button class="coop-btn" type="submit">Vào</button>
+        </div>
+      </form>
+      <div class="coop-actions">
+        <button class="deploy-btn" id="coop-start" type="button">Bắt đầu dọn tuyết</button>
+        <button class="coop-btn coop-leave" id="coop-leave" type="button">Rời phòng</button>
+      </div>
+      <p class="coop-note">Cả phòng dọn chung một hành tinh, đánh chung trùm; mỗi người tính điểm riêng. Không có trò chuyện, chỉ hiện biệt danh.</p>
+    </div>
+  </div>
+  <button class="coop-pill" id="coop-pill" type="button" aria-haspopup="dialog" hidden><span aria-hidden="true">👥</span> <span id="coop-pill-text">Phòng</span></button>
+  <div class="coop-toast" id="coop-toast" role="status" aria-live="polite"></div>
 
   <!-- Máy không chạy được đồ hoạ 3D -->
   <div class="gl-note" id="gl-note" hidden>
