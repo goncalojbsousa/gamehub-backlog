@@ -20,6 +20,9 @@ import type { ChallengeView } from '@/src/lib/astro/server';
 import { bodyLabel } from './labels';
 import { vnText } from './countdown';
 
+/** Trục XYZ tắt ở cảnh sự kiện: không chọn thiên thể. */
+const noSelect = () => {};
+
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const RANGE_DAYS = 150;
@@ -86,7 +89,7 @@ export function AlignmentFinder({ eventId, challenge, onSent }: { eventId: strin
 
             <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,22rem)_1fr] lg:items-start">
                 <div className="relative mx-auto aspect-square w-full max-w-[22rem] overflow-hidden rounded-xl bg-slate-950">
-                    <SolarMap2d at={at} orbitsAt={at} mode="easy" states={states} names={names} label={t('astro.challenge.mapLabel', { time: vnText(at.toISOString(), locale) })} />
+                    <SolarMap2d at={at} orbitsAt={at} mode="easy" states={states} names={names} label={t('astro.challenge.mapLabel', { time: vnText(at.toISOString(), locale) })} axes={false} selected={null} onSelect={noSelect} />
                     <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">{t('j2.mode.easy')}</span>
                 </div>
                 <div className="min-w-0 space-y-3">
