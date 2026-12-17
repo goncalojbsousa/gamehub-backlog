@@ -5100,6 +5100,198 @@ const zh: Catalogue = {
         "我在场",
     "badge.astroThere.desc":
         "准时打开3D场景，赴约 {target} 次天文事件",
+    "love.motto":
+        "真科学，不编造",
+    "love.rules":
+        "免费。奖励只有徽章和装饰；做到的人都能得到。不需要熬夜。",
+    "love.phase.live":
+        "进行中",
+    "love.phase.locked":
+        "开启倒计时",
+    "love.phase.past":
+        "已结束",
+    "love.ship.me":
+        "你自己",
+    "love.ship.family":
+        "家庭",
+    "love.fireToday":
+        "今天你贡献了 {n}/{cap}",
+    "love.steps":
+        "{n}/{need} 步",
+    "love.days":
+        "参与 {n}/{need} 天",
+    "love.play":
+        "玩一局游戏",
+    "love.signIn":
+        "登录以保存你和小组的进度。不登录也能查看日程。",
+    "love.signInCta":
+        "登录",
+    "love.makeGroup":
+        "建小组",
+    "love.unavailable":
+        "暂时读不到进度。日程依然准确，过几分钟再刷新吧。",
+    "love.retry":
+        "重试",
+    "love.sky.title":
+        "天象约定（可选）",
+    "love.sky.note":
+        "准点到场只是额外的乐趣，有“我在现场”徽章。完成一章不需要熬夜，小朋友安心睡吧。",
+    "love.sky.solstice":
+        "冬至：一年中最长的夜",
+    "love.sky.perihelion":
+        "地球离太阳最近（近日点）",
+    "love.sky.meteors":
+        "象限仪座流星雨，极大约在1月3–4日",
+    "love.sky.error":
+        "±{n} 分钟",
+    "love.sky.vn":
+        "越南时间",
+    "love.next.body":
+        "越南时间 {time} 发生日环食，在南美、大西洋和西非可见（越南看不到）。春节活动见！",
+    "love.next.open":
+        "查看春节活动",
+    "love.sources":
+        "数据来源",
+    "love.sources.body":
+        "冬至、近日点和日食时间：由“天象约定”代码计算（NASA JPL 轨道根数；NASA GSFC 日食表）。流星雨：IMO 日历。",
+    "badge.loveSeason.name":
+        "圣诞季",
+    "badge.loveSeason.desc":
+        "完成“圣诞季”的全部三章（2026/12/21 – 2027/1/10）。",
+    "love.quiz.prompt":
+        "哪条是错的？",
+    "love.quiz.today":
+        "今天",
+    "love.quiz.catchup":
+        "补做 {date}",
+    "love.quiz.right":
+        "答对了！这条是错的。",
+    "love.quiz.notQuite":
+        "没猜中也没关系：错的那条已标出。",
+    "love.quiz.counted":
+        "已记一天参与，对错都算。",
+    "love.quiz.source":
+        "出处",
+    "love.quiz.check":
+        "自己核实",
+    "love.quiz.openMap":
+        "打开太阳系地图",
+    "love.quiz.signIn":
+        "登录后才能选择并计入参与天数。",
+    "love.quiz.error":
+        "没发送成功，请再试一次。",
+    "love.quiz.langNote":
+        "题目只有越南语和英语版本。",
+    "love.kicker":
+        "活动 12月21日 – 1月10日",
+    "love.title":
+        "圣诞季",
+    "love.tagline":
+        "从冬至到 1 月 10 日的三周。每周和朋友、家人一起做一件好事：点亮、彼此关爱、仰望星空。",
+    "love.welcome":
+        "人人都能参加。",
+    "love.diagram":
+        "星星周围的三盏灯：完成一章就点亮一盏",
+    "love.pending":
+        "尚未完成",
+    "love.doneTag":
+        "已完成",
+    "love.chapter":
+        "第 {n} 章",
+    "love.count":
+        "{n}/3 章",
+    "love.message":
+        "寄语",
+    "love.ch1.title":
+        "光",
+    "love.ch1.days":
+        "冬至 · 一年最长的夜（12月22日）· 平安夜（12月24日）",
+    "love.ch1.goal":
+        "任意游戏玩一局就点亮一点光，每人每天最多 {cap} 点（圣诞活动的游戏也算）。光够了，小组星球上的星星和灯就亮起来。",
+    "love.ch1.message":
+        "最长的夜也会过去。光为每个人而来。",
+    "love.ch2.title":
+        "彼此关爱",
+    "love.ch2.days":
+        "新年",
+    "love.ch2.goal":
+        "每一步都是一件实事：有人试玩一款从没玩过的游戏；小组里两个人在同一天玩同一款游戏；或邀请一位亲人加入小组（只算一次）。满 {need} 步即完成。",
+    "love.ch2.message":
+        "用行动彼此关爱，而不只是言语。",
+    "love.ch2.chip":
+        "新年：地球刚刚绕太阳转完一圈，大约 365.25 天。",
+    "love.ch1.chip":
+        "为什么有四季？地轴倾斜 23.44°。冬至时北半球离太阳倾得最远：一年中白天最短、夜晚最长。",
+    "love.ch3.title":
+        "追随星星",
+    "love.ch3.days":
+        "1月3日起 · 地球离太阳最近",
+    "love.ch3.goal":
+        "每天 3 条关于天空的消息，其中 1 条是错的。选出它，再看附带出处的解答。参与满 {need}/8 天即完成，对错都算。",
+    "love.ch3.message":
+        "智者仰望星空，然后启程去探寻。",
+    "love.ch3.chip":
+        "1月3日，地球离太阳最近（近日点），正是越南天冷的时候。季节来自地轴倾斜，而不是距离。",
+    "love.ch3.lab":
+        "轨道实验室",
+    "love.ch3.badge":
+        "你获得了“轨道家”徽章",
+    "love.fire":
+        "{n}/{target} 点光",
+    "love.noGroup":
+        "你正在独自参加。和朋友或家人建个小组，一起点亮吧。",
+    "love.done.title":
+        "圣诞季圆满完成",
+    "love.done.body":
+        "你获得了“圣诞季”徽章。完成全部三章的小组，地球上会多一颗星星 ⭐。",
+    "love.decor":
+        "圣诞季之星",
+    "love.next.title":
+        "下次见：春节初一之夜",
+    "love.share":
+        "分享这一章",
+    "love.shareText":
+        "我们在 Game9K 的“圣诞季”里完成了“{name}”！",
+    "love.banner.before":
+        "冬至之夜开始（12月21日）",
+    "love.banner.open":
+        "查看活动",
+    "love.group.open":
+        "查看整个活动",
+    "love.quiz.closed":
+        "“追随星星”这一章已结束；可回看你做过那些天的解答。",
+    "love.daily":
+        "圣诞季每日游戏",
+    "love.daily.body":
+        "12月18–31日：每天一款精选游戏，有专属徽章。在那里玩的局数也为“光”这一章点亮光点。",
+    "love.daily.open":
+        "查看今日游戏",
+    "love.season.link":
+        "属于圣诞季：光、彼此关爱、追随星星三章",
+    "badge.orbitKeeper.name":
+        "轨道家",
+    "badge.orbitKeeper.desc":
+        "在 2027 年 1 月 3 日至 10 日，完成轨道实验室的全部 {target} 项",
+    "tb.light.title":
+        "光要走多久",
+    "tb.light.sec":
+        "{s} 秒",
+    "tb.light.ms":
+        "{m} 分 {s} 秒",
+    "tb.light.hm":
+        "{h} 小时 {m} 分",
+    "tb.signal.group":
+        "你们小组在{stage}：从那里出发的光要 {time} 才到地球。",
+    "tb.signal.solo":
+        "你的飞船在{stage}：从那里出发的光要 {time} 才到地球。",
+    "tb.signal.earthGroup":
+        "你们小组在地球：阳光到这里大约要 8 分钟。",
+    "tb.signal.earthSolo":
+        "你的飞船在地球：阳光到这里大约要 8 分钟。",
+    "tb.lab.short":
+        "实验室",
+    "tb.lab.open":
+        "轨道实验室",
 };
 
 export default zh;

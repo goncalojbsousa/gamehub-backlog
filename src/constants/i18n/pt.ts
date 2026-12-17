@@ -5100,6 +5100,198 @@ const pt: Catalogue = {
         "Eu estava lá",
     "badge.astroThere.desc":
         "Abrir a cena 3D na hora em {target} eventos do céu",
+    "love.motto":
+        "Ciência real, nada inventado",
+    "love.rules":
+        "Grátis. As recompensas são só emblemas e enfeites; todo mundo que faz o suficiente ganha. Não precisa ficar acordado até tarde.",
+    "love.phase.live":
+        "Acontecendo",
+    "love.phase.locked":
+        "Abre em",
+    "love.phase.past":
+        "Encerrado",
+    "love.ship.me":
+        "Só você",
+    "love.ship.family":
+        "Família",
+    "love.fireToday":
+        "Hoje você somou {n}/{cap}",
+    "love.steps":
+        "{n}/{need} passos",
+    "love.days":
+        "{n}/{need} dias de participação",
+    "love.play":
+        "Jogar um jogo",
+    "love.signIn":
+        "Entre para guardar seu progresso e o do grupo. Dá para ver o calendário sem entrar.",
+    "love.signInCta":
+        "Entrar",
+    "love.makeGroup":
+        "Criar grupo",
+    "love.unavailable":
+        "Não deu para ler o progresso agora. O calendário continua certo; recarregue em alguns minutos.",
+    "love.retry":
+        "Tentar de novo",
+    "love.sky.title":
+        "Encontros no céu (opcional)",
+    "love.sky.note":
+        "Estar lá na hora é um extra, com o emblema \"Eu estava lá\". Concluir um capítulo nunca exige ficar acordado; crianças, durmam bem.",
+    "love.sky.solstice":
+        "Solstício de dezembro: a noite mais longa",
+    "love.sky.perihelion":
+        "A Terra mais perto do Sol (periélio)",
+    "love.sky.meteors":
+        "Chuva Quadrântidas, pico por volta de 3–4 de janeiro",
+    "love.sky.error":
+        "±{n} min",
+    "love.sky.vn":
+        "horário do Vietnã",
+    "love.next.body":
+        "Um eclipse anular às {time}, horário do Vietnã, visível da América do Sul, do Atlântico e da África Ocidental (não do Vietnã). Até o evento do Tết.",
+    "love.next.open":
+        "Ver o evento do Tết",
+    "love.sources":
+        "Fontes",
+    "love.sources.body":
+        "Solstício, periélio e eclipse: calculados pelo código dos encontros no céu (elementos orbitais NASA JPL; tabelas de eclipses NASA GSFC). Chuva de meteoros: calendário IMO.",
+    "badge.loveSeason.name":
+        "Temporada de Natal",
+    "badge.loveSeason.desc":
+        "Conclua os três capítulos da Temporada de Natal (21 dez 2026 – 10 jan 2027).",
+    "love.quiz.prompt":
+        "Qual é a falsa?",
+    "love.quiz.today":
+        "Hoje",
+    "love.quiz.catchup":
+        "Recuperar: {date}",
+    "love.quiz.right":
+        "Isso! Esta é a falsa.",
+    "love.quiz.notQuite":
+        "Não foi dessa vez, tudo bem: a falsa está marcada.",
+    "love.quiz.counted":
+        "Um dia de participação contado, certo ou errado.",
+    "love.quiz.source":
+        "Fonte",
+    "love.quiz.check":
+        "Confira você mesmo",
+    "love.quiz.openMap":
+        "Abrir o mapa do Sistema Solar",
+    "love.quiz.signIn":
+        "Entre para escolher e contar o dia.",
+    "love.quiz.error":
+        "Não deu para enviar, tente de novo.",
+    "love.quiz.langNote":
+        "As perguntas estão em vietnamita e inglês.",
+    "love.kicker":
+        "Evento 21 dez – 10 jan",
+    "love.title":
+        "Temporada de Natal",
+    "love.tagline":
+        "Três semanas do solstício de inverno a 10 de janeiro. A cada semana, uma coisa boa para fazer com amigos e família: acender luzes, cuidar uns dos outros, olhar o céu.",
+    "love.welcome":
+        "Todos podem participar.",
+    "love.diagram":
+        "Três lanternas em volta de uma estrela: cada capítulo concluído acende uma",
+    "love.pending":
+        "Ainda não",
+    "love.doneTag":
+        "Feito",
+    "love.chapter":
+        "Capítulo {n}",
+    "love.count":
+        "{n}/3 capítulos",
+    "love.message":
+        "Mensagem",
+    "love.ch1.title":
+        "Luz",
+    "love.ch1.days":
+        "Solstício · a noite mais longa (22 dez) · Véspera de Natal (24 dez)",
+    "love.ch1.goal":
+        "Cada rodada de qualquer jogo acende uma faísca, no máximo {cap} por pessoa por dia (os jogos do evento de Natal contam). Com faíscas suficientes, a estrela e as luzes do planeta do grupo acendem.",
+    "love.ch1.message":
+        "Até a noite mais longa passa. A luz chega para todos.",
+    "love.ch2.title":
+        "Cuidar uns dos outros",
+    "love.ch2.days":
+        "Ano-Novo",
+    "love.ch2.goal":
+        "Cada passo é uma ação: alguém testa um jogo que nunca jogou; duas pessoas do grupo jogam o mesmo jogo no mesmo dia; ou um parente entra no grupo (conta uma vez). {need} passos completam.",
+    "love.ch2.message":
+        "Amar com atitudes, não só com palavras.",
+    "love.ch2.chip":
+        "Ano-Novo: a Terra acaba de dar uma volta ao Sol, em cerca de 365,25 dias.",
+    "love.ch1.chip":
+        "Por que existem estações? O eixo da Terra é inclinado 23,44°. No solstício de dezembro o hemisfério norte fica mais afastado do Sol: o dia mais curto e a noite mais longa do ano.",
+    "love.ch3.title":
+        "Seguir a estrela",
+    "love.ch3.days":
+        "A partir de 3 jan · a Terra mais perto do Sol",
+    "love.ch3.goal":
+        "Todo dia, 3 notícias sobre o céu; 1 é falsa. Escolha e leia a explicação com a fonte. Participe de {need} dos 8 dias para concluir; certo ou errado, conta.",
+    "love.ch3.message":
+        "Os sábios olham para o céu e depois partem para aprender.",
+    "love.ch3.chip":
+        "Em 3 de janeiro a Terra fica mais perto do Sol (periélio), justo quando faz frio no Vietnã. As estações vêm da inclinação, não da distância.",
+    "love.ch3.lab":
+        "Laboratório de órbitas",
+    "love.ch3.badge":
+        "Você tem o emblema Criador de órbitas",
+    "love.fire":
+        "{n}/{target} faíscas",
+    "love.noGroup":
+        "Você está participando sozinho. Crie um grupo com amigos ou família para acender juntos.",
+    "love.done.title":
+        "Temporada de Natal completa",
+    "love.done.body":
+        "Você tem o emblema Temporada de Natal. A Terra de um grupo com os três capítulos ganha uma estrela ⭐.",
+    "love.decor":
+        "Estrela da Temporada de Natal",
+    "love.next.title":
+        "Até logo: a noite do primeiro dia do Tết",
+    "love.share":
+        "Compartilhar este capítulo",
+    "love.shareText":
+        "Acabamos de concluir “{name}” na Temporada de Natal no Game9K!",
+    "love.banner.before":
+        "Começa na noite do solstício, 21 dez",
+    "love.banner.open":
+        "Ver o evento",
+    "love.group.open":
+        "Ver o evento todo",
+    "love.quiz.closed":
+        "O capítulo Seguir a estrela encerrou; releia as respostas dos dias que você fez.",
+    "love.daily":
+        "Jogos diários da Temporada de Natal",
+    "love.daily.body":
+        "18–31 dez: um jogo selecionado por dia, com emblema próprio. As rodadas lá também acendem faíscas para o capítulo Luz.",
+    "love.daily.open":
+        "Ver o jogo de hoje",
+    "love.season.link":
+        "Parte da Temporada de Natal: Luz, Cuidar uns dos outros, Seguir a estrela",
+    "badge.orbitKeeper.name":
+        "Guardião das Órbitas",
+    "badge.orbitKeeper.desc":
+        "Faça os {target} passos do laboratório de órbitas, de 3 a 10 de janeiro de 2027",
+    "tb.light.title":
+        "Quanto a luz demora",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Seu grupo está em {stage}: a luz de lá leva {time} para chegar à Terra.",
+    "tb.signal.solo":
+        "Sua nave está em {stage}: a luz de lá leva {time} para chegar à Terra.",
+    "tb.signal.earthGroup":
+        "Seu grupo está na Terra: a luz do Sol leva uns 8 minutos para chegar.",
+    "tb.signal.earthSolo":
+        "Sua nave está na Terra: a luz do Sol leva uns 8 minutos para chegar.",
+    "tb.lab.short":
+        "Laboratório",
+    "tb.lab.open":
+        "Laboratório de órbitas",
 };
 
 export default pt;

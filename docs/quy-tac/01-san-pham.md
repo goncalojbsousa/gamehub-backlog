@@ -6,6 +6,27 @@
 
 Địa chỉ đang chạy: https://game9khub.vercel.app (định hướng tên miền Game9K.com).
 
+## Sứ mệnh (chủ dự án, 17/12/2026, sửa lần 2 cùng ngày)
+
+**Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Cổng gom thật nhiều game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011, game thủ một trò chơi gấp protein đã giúp các nhà khoa học giải một bài toán về virus mà họ bế tắc hơn 10 năm.
+
+- **Không có truyện hư cấu.** Bản đầu (vật thể ngoài vũ trụ "Khối Lạnh", hạn chót, ám chỉ phim) đã **bỏ**. Các mốc sự kiện bám ngày có thật trong năm (theo lịch Kitô giáo, Tết và thiên văn thật).
+- **Tên mốc người xem thấy** (chủ dự án duyệt 17/12/2026, vì luật quảng cáo và luật tín ngưỡng, tôn giáo quản chặt). Chỉ dùng tên ở cột phải; không dùng chữ "Lễ …", "Chúa", "Kinh Thánh" trên trang, thẻ chia sẻ, thông báo, quảng cáo.
+
+  | Ngày | Tên hiển thị |
+  | --- | --- |
+  | 21/12/2026 → 10/01/2027 | **Mùa Giáng Sinh** (sự kiện "Giáng Sinh 2026" 18–31/12 là phần game mỗi ngày của mùa này) |
+  | 22/12 | **Đông chí · Đêm dài nhất năm** |
+  | 24/12 | **Đêm Giáng Sinh** |
+  | 03/01 | **Theo ngôi sao** |
+  | 06/02/2027 | **Tết** |
+  | 10/02 → 27/03 | **40 ngày tử tế** |
+  | 28/03 | **Mùa Hồi Sinh** |
+  | 16/05 | **Mùa Kết Nối** |
+- **Làm theo, không chỉ nói.** Thông điệp lấy đại ý Lời Chúa, viết bằng lời thường. **Không trích nguyên văn câu Kinh Thánh, không ghi chương câu** trong sự kiện, video, quảng cáo. Ý chủ dự án: làm theo ý Chúa thì tốt hơn là chỉ bằng môi bằng miệng. Vì vậy tiến độ sự kiện tính bằng **việc làm** (chơi cùng nhau, giúp bạn, mời người thân), không bằng đọc thuộc hay trả lời câu hỏi đức tin.
+- **Không nói quá:** game tự làm của Game9K là game học bằng mô hình đơn giản, chưa đóng góp cho nghiên cứu thật. Chỉ nói "góp sức cho khoa học" khi người chơi chơi game khoa học công dân thật (Foldit, Eterna, Phylo…) hoặc khi có phòng thí nghiệm đối tác.
+- Sứ mệnh không đổi P1: cổng vẫn chủ yếu tuyển chọn. Game học tập tự làm vẫn phải qua skill `game9k-own-game-quality`.
+
 ## Luật
 
 | # | Luật | Ghi chú |
@@ -17,7 +38,7 @@
 | P5 | **Nhanh và nhẹ** trên điện thoại tầm trung, mạng 4G. Có ngân sách JS cho từng trang. | Skill `game9k-fast-load`, lệnh `npm run perf:budget`. |
 | P6 | **Không dùng mẹo thao túng (dark pattern).** Không tự phát game kế tiếp, không ép chuỗi ngày, không thông báo gây áp lực. | Skill `game9k-player-delight`. |
 | P7 | **Tiến sĩ chỉ thẩm định game.** Họ xác nhận game có giá trị, không chèn câu đố, thẻ kiến thức hay bài học vào lúc chơi. Khi chơi chỉ có game. | `docs/nghiep-vu/17-tien-si-xac-nhan-game.md` |
-| P8 | **Học bằng mắt, không bằng bài kiểm tra.** Kiến thức đến qua cảnh 3D (gió, mây, mưa, quỹ đạo), không quiz, không sổ ghi chép. | |
+| P8 | **Học bằng mắt, không bằng bài kiểm tra.** Kiến thức đến qua cảnh 3D (gió, mây, mưa, quỹ đạo), không quiz, không sổ ghi chép. | Ngoại lệ đã duyệt (17/12/2026, chiến dịch Mùa Giáng Sinh): trò "3 tin 1 tin sai" về bầu trời thật ở chương "Theo ngôi sao". Chỉ nằm trên trang sự kiện, không bao giờ hiện khi đang chơi, không chấm điểm đức tin, ai tham gia cũng được tính. |
 | P9 | **Slogan:** "Một thế giới trong tim hay trong đầu". Trong tim là chơi game (trí tưởng tượng), trong đầu là học (hiểu thế giới thật), hai bên song hành. | Không dùng cách gọi "thế giới trong lọ". |
 | P10 | **Tuyên ngôn người sáng lập** (St 1,31, "Một chạm là chơi") chỉ đặt ở `/about`, chân trang, đầu trang Studio và Playground. Không đặt ở trang chủ, popup hay lúc chơi. Cổng vẫn trung lập. | `docs/north-star-charter.md` |
 

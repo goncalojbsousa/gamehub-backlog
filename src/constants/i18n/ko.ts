@@ -5100,6 +5100,198 @@ const ko: Catalogue = {
         "나도 거기 있었다",
     "badge.astroThere.desc":
         "천문 사건 {target}번 제시간에 3D 장면 열기",
+    "love.motto":
+        "진짜 과학, 지어낸 것 없음",
+    "love.rules":
+        "무료예요. 보상은 배지와 꾸미기 아이템뿐이고, 충분히 하면 누구나 받아요. 밤늦게 깨어 있을 필요 없어요.",
+    "love.phase.live":
+        "진행 중",
+    "love.phase.locked":
+        "열리기까지",
+    "love.phase.past":
+        "끝났어요",
+    "love.ship.me":
+        "나 혼자",
+    "love.ship.family":
+        "가족",
+    "love.fireToday":
+        "오늘 내 불씨 {n}/{cap}",
+    "love.steps":
+        "{n}/{need}걸음",
+    "love.days":
+        "참여 {n}/{need}일",
+    "love.play":
+        "게임 하기",
+    "love.signIn":
+        "로그인하면 나와 모둠의 진행이 저장돼요. 로그인하지 않아도 일정은 볼 수 있어요.",
+    "love.signInCta":
+        "로그인",
+    "love.makeGroup":
+        "모둠 만들기",
+    "love.unavailable":
+        "지금은 진행 상황을 못 읽었어요. 일정은 맞아요. 몇 분 뒤 새로고침해 주세요.",
+    "love.retry":
+        "다시 시도",
+    "love.sky.title":
+        "하늘 약속 (선택)",
+    "love.sky.note":
+        "제시간에 보는 건 덤이에요('그 자리에 있었어요' 배지). 장을 마치는 데 밤샘은 필요 없어요. 어린이는 푹 자요.",
+    "love.sky.solstice":
+        "동지: 가장 긴 밤",
+    "love.sky.perihelion":
+        "지구가 태양에 가장 가까워요 (근일점)",
+    "love.sky.meteors":
+        "사분의자리 유성우, 극대는 1월 3–4일쯤",
+    "love.sky.error":
+        "±{n}분",
+    "love.sky.vn":
+        "베트남 시간",
+    "love.next.body":
+        "베트남 시간 {time}에 금환일식이 있어요. 남아메리카, 대서양, 서아프리카에서 보여요(베트남에서는 안 보여요). 뗏 이벤트에서 만나요.",
+    "love.next.open":
+        "뗏 이벤트 보기",
+    "love.sources":
+        "출처",
+    "love.sources.body":
+        "동지·근일점·일식 시각: 하늘 약속 코드로 계산(NASA JPL 궤도 요소, NASA GSFC 일식표). 유성우: IMO 달력.",
+    "badge.loveSeason.name":
+        "성탄 시즌",
+    "badge.loveSeason.desc":
+        "'성탄 시즌' 세 장을 모두 마치기 (2026/12/21 – 2027/1/10).",
+    "love.quiz.prompt":
+        "어느 게 틀렸을까요?",
+    "love.quiz.today":
+        "오늘",
+    "love.quiz.catchup":
+        "{date} 몫 하기",
+    "love.quiz.right":
+        "정답! 이게 틀린 소식이에요.",
+    "love.quiz.notQuite":
+        "아쉽지만 괜찮아요. 틀린 소식에 표시했어요.",
+    "love.quiz.counted":
+        "참여 하루로 쳤어요. 맞든 틀리든요.",
+    "love.quiz.source":
+        "출처",
+    "love.quiz.check":
+        "직접 확인",
+    "love.quiz.openMap":
+        "태양계 지도 열기",
+    "love.quiz.signIn":
+        "로그인하면 고를 수 있고 참여일로 쳐요.",
+    "love.quiz.error":
+        "보내지 못했어요. 다시 해 주세요.",
+    "love.quiz.langNote":
+        "문제는 베트남어와 영어로 돼 있어요.",
+    "love.kicker":
+        "이벤트 12/21 – 1/10",
+    "love.title":
+        "성탄 시즌",
+    "love.tagline":
+        "동지부터 1월 10일까지 3주. 매주 친구, 가족과 함께 좋은 일 하나: 불 밝히기, 서로 아끼기, 하늘 올려다보기.",
+    "love.welcome":
+        "누구나 참여할 수 있어요.",
+    "love.diagram":
+        "별 둘레의 등불 세 개: 한 장을 마칠 때마다 하나씩 켜져요",
+    "love.pending":
+        "아직이에요",
+    "love.doneTag":
+        "완료",
+    "love.chapter":
+        "{n}장",
+    "love.count":
+        "{n}/3장",
+    "love.message":
+        "메시지",
+    "love.ch1.title":
+        "빛",
+    "love.ch1.days":
+        "동지 · 가장 긴 밤 (12/22) · 성탄 전야 (12/24)",
+    "love.ch1.goal":
+        "어떤 게임이든 한 판이 불빛 하나를 켜요. 한 사람 하루 최대 {cap}개예요(크리스마스 이벤트 게임도 쳐요). 불빛이 모이면 모둠 행성의 별과 등불이 켜져요.",
+    "love.ch1.message":
+        "가장 긴 밤도 지나가요. 빛은 모두에게 와요.",
+    "love.ch2.title":
+        "서로 아끼기",
+    "love.ch2.days":
+        "새해",
+    "love.ch2.goal":
+        "한 걸음은 하나의 행동이에요: 처음 해 보는 게임 하기, 모둠의 두 사람이 같은 날 같은 게임 하기, 또는 가족을 모둠에 초대하기(한 번만 쳐요). {need}걸음이면 완료예요.",
+    "love.ch2.message":
+        "서로 아끼는 마음은 말보다 행동으로.",
+    "love.ch2.chip":
+        "새해: 지구가 태양 둘레를 약 365.25일 걸려 한 바퀴 막 돌았어요.",
+    "love.ch1.chip":
+        "왜 계절이 있을까요? 지구 자전축은 23.44° 기울어 있어요. 동지에는 북반구가 태양에서 가장 멀리 기울어서 낮이 가장 짧고 밤이 가장 길어요.",
+    "love.ch3.title":
+        "별을 따라",
+    "love.ch3.days":
+        "1/3부터 · 지구가 태양에 가장 가까워요",
+    "love.ch3.goal":
+        "매일 하늘 소식 3개 중 1개가 틀렸어요. 골라 보고 출처가 있는 풀이를 읽어요. 8일 중 {need}일 참여하면 완료예요. 맞든 틀리든 다 쳐요.",
+    "love.ch3.message":
+        "지혜로운 사람은 하늘을 올려다보고, 알아보러 길을 나서요.",
+    "love.ch3.chip":
+        "1월 3일, 지구가 태양에 가장 가까워요(근일점). 바로 베트남이 추울 때예요. 계절은 거리가 아니라 기울기 때문이에요.",
+    "love.ch3.lab":
+        "궤도 실험실",
+    "love.ch3.badge":
+        "'궤도 메이커' 배지가 있어요",
+    "love.fire":
+        "불빛 {n}/{target}",
+    "love.noGroup":
+        "지금은 혼자 참여하고 있어요. 친구나 가족과 모둠을 만들어 같이 불을 밝혀요.",
+    "love.done.title":
+        "성탄 시즌 완주",
+    "love.done.body":
+        "'성탄 시즌' 배지를 받았어요. 세 장을 모두 마친 모둠의 지구에는 별 ⭐이 생겨요.",
+    "love.decor":
+        "성탄 시즌 별",
+    "love.next.title":
+        "다시 만나요: 뗏 첫날 밤",
+    "love.share":
+        "이 장 공유",
+    "love.shareText":
+        "Game9K '성탄 시즌'에서 “{name}”을 마쳤어요!",
+    "love.banner.before":
+        "동지 밤에 시작, 12/21",
+    "love.banner.open":
+        "이벤트 보기",
+    "love.group.open":
+        "이벤트 전체 보기",
+    "love.quiz.closed":
+        "'별을 따라' 장이 끝났어요. 한 날의 풀이를 다시 볼 수 있어요.",
+    "love.daily":
+        "성탄 시즌 오늘의 게임",
+    "love.daily.body":
+        "12/18–31: 매일 고른 게임 하나, 전용 배지도 있어요. 거기서 한 판도 '빛' 장의 불빛이 돼요.",
+    "love.daily.open":
+        "오늘의 게임 보기",
+    "love.season.link":
+        "성탄 시즌의 한 부분: 빛, 서로 아끼기, 별을 따라",
+    "badge.orbitKeeper.name":
+        "궤도 지킴이",
+    "badge.orbitKeeper.desc":
+        "2027년 1월 3~10일, 궤도 실험실에서 {target}가지를 모두 하기",
+    "tb.light.title":
+        "빛이 걸리는 시간",
+    "tb.light.sec":
+        "{s}초",
+    "tb.light.ms":
+        "{m}분 {s}초",
+    "tb.light.hm":
+        "{h}시간 {m}분",
+    "tb.signal.group":
+        "우리 그룹은 {stage}에 있어요: 거기서 빛이 지구에 오려면 {time} 걸려요.",
+    "tb.signal.solo":
+        "내 우주선은 {stage}에 있어요: 거기서 빛이 지구에 오려면 {time} 걸려요.",
+    "tb.signal.earthGroup":
+        "우리 그룹은 지구에 있어요: 햇빛이 여기 오는 데 약 8분 걸려요.",
+    "tb.signal.earthSolo":
+        "내 우주선은 지구에 있어요: 햇빛이 여기 오는 데 약 8분 걸려요.",
+    "tb.lab.short":
+        "실험실",
+    "tb.lab.open":
+        "궤도 실험실",
 };
 
 export default ko;

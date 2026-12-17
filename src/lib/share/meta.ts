@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import type { PlayComboGame } from '@/src/data/playcombo';
 import { findGame } from '@/src/lib/catalog/studio';
 import type { ShareView } from './server';
+import { SEASON_PATH } from '@/src/lib/love-season/campaign';
 
 /** Absolute base URL of this request, for Open Graph tags on custom domains. */
 export async function requestBase(): Promise<URL> {
@@ -43,6 +44,8 @@ export function shareTarget(link: Pick<ShareView, 'kind' | 'code' | 'gameSlug'> 
     if (link.kind === 'RECAP') return '/gamification';
     if (link.kind === 'JOURNEY') return '/journey';
     if (link.kind === 'ASTRO') return '/events#astro';
+    if (link.kind === 'SEASON') return SEASON_PATH;
+    if (link.kind === 'ORBIT') return '/journey/system/lab';
     if ((link.kind === 'GAME' || link.kind === 'RESULT') && link.gameSlug) return `/play/${link.gameSlug}`;
     return '/';
 }

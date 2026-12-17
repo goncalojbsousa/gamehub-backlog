@@ -36,6 +36,7 @@ export function BadgesPanel() {
                 christmas2026Days: progress?.stats?.christmas2026Days,
                 tet2027Days: progress?.stats?.tet2027Days,
                 astroMoments: progress?.stats?.astroMoments,
+                threeBodySteps: progress?.stats?.threeBodySteps,
             }),
         [progress]
     );

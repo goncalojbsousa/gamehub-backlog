@@ -5100,6 +5100,198 @@ const it: Catalogue = {
         "Io c’ero",
     "badge.astroThere.desc":
         "Apri la scena 3D in orario per {target} eventi celesti",
+    "love.motto":
+        "Scienza vera, niente di inventato",
+    "love.rules":
+        "Gratis. Le ricompense sono solo distintivi e decorazioni; chi fa abbastanza le ottiene. Non serve fare tardi.",
+    "love.phase.live":
+        "In corso",
+    "love.phase.locked":
+        "Apre tra",
+    "love.phase.past":
+        "Concluso",
+    "love.ship.me":
+        "Solo tu",
+    "love.ship.family":
+        "Famiglia",
+    "love.fireToday":
+        "Oggi hai aggiunto {n}/{cap}",
+    "love.steps":
+        "{n}/{need} passi",
+    "love.days":
+        "{n}/{need} giorni di partecipazione",
+    "love.play":
+        "Gioca a un gioco",
+    "love.signIn":
+        "Accedi per salvare i tuoi progressi e quelli del gruppo. Il calendario si vede anche senza accesso.",
+    "love.signInCta":
+        "Accedi",
+    "love.makeGroup":
+        "Crea un gruppo",
+    "love.unavailable":
+        "Ora non si riesce a leggere il progresso. Il calendario è giusto; ricarica tra qualche minuto.",
+    "love.retry":
+        "Riprova",
+    "love.sky.title":
+        "Appuntamenti in cielo (facoltativi)",
+    "love.sky.note":
+        "Esserci all'ora giusta è un extra, con il distintivo «Io c'ero». Completare un capitolo non richiede mai di fare tardi; bambini, dormite sereni.",
+    "love.sky.solstice":
+        "Solstizio di dicembre: la notte più lunga",
+    "love.sky.perihelion":
+        "La Terra più vicina al Sole (perielio)",
+    "love.sky.meteors":
+        "Quadrantidi, picco intorno al 3–4 gennaio",
+    "love.sky.error":
+        "±{n} min",
+    "love.sky.vn":
+        "ora del Vietnam",
+    "love.next.body":
+        "Un'eclissi anulare alle {time}, ora del Vietnam, visibile da Sud America, Atlantico e Africa occidentale (non dal Vietnam). Ci vediamo all'evento del Tết.",
+    "love.next.open":
+        "Vedi l'evento del Tết",
+    "love.sources":
+        "Fonti",
+    "love.sources.body":
+        "Solstizio, perielio ed eclissi: calcolati dal codice degli appuntamenti in cielo (elementi orbitali NASA JPL; tabelle delle eclissi NASA GSFC). Sciame meteorico: calendario IMO.",
+    "badge.loveSeason.name":
+        "Stagione di Natale",
+    "badge.loveSeason.desc":
+        "Completa i tre capitoli della Stagione di Natale (21 dic 2026 – 10 gen 2027).",
+    "love.quiz.prompt":
+        "Quale è sbagliata?",
+    "love.quiz.today":
+        "Oggi",
+    "love.quiz.catchup":
+        "Recupera: {date}",
+    "love.quiz.right":
+        "Esatto! È questa quella sbagliata.",
+    "love.quiz.notQuite":
+        "Non stavolta, nessun problema: quella sbagliata è segnata.",
+    "love.quiz.counted":
+        "Un giorno di partecipazione contato, giusto o sbagliato.",
+    "love.quiz.source":
+        "Fonte",
+    "love.quiz.check":
+        "Verifica da te",
+    "love.quiz.openMap":
+        "Apri la mappa del Sistema solare",
+    "love.quiz.signIn":
+        "Accedi per scegliere e far contare il giorno.",
+    "love.quiz.error":
+        "Invio non riuscito, riprova.",
+    "love.quiz.langNote":
+        "Le domande sono in vietnamita e inglese.",
+    "love.kicker":
+        "Evento 21 dic – 10 gen",
+    "love.title":
+        "Stagione di Natale",
+    "love.tagline":
+        "Tre settimane dal solstizio d'inverno al 10 gennaio. Ogni settimana una cosa bella da fare con amici e famiglia: accendere luci, prendersi cura gli uni degli altri, guardare il cielo.",
+    "love.welcome":
+        "Tutti possono partecipare.",
+    "love.diagram":
+        "Tre lanterne attorno a una stella: ogni capitolo finito ne accende una",
+    "love.pending":
+        "Non ancora",
+    "love.doneTag":
+        "Fatto",
+    "love.chapter":
+        "Capitolo {n}",
+    "love.count":
+        "{n}/3 capitoli",
+    "love.message":
+        "Messaggio",
+    "love.ch1.title":
+        "Luce",
+    "love.ch1.days":
+        "Solstizio · la notte più lunga (22 dic) · Vigilia di Natale (24 dic)",
+    "love.ch1.goal":
+        "Ogni partita a qualsiasi gioco accende una scintilla, al massimo {cap} a persona al giorno (contano anche i giochi dell'evento di Natale). Con abbastanza scintille si accendono la stella e le luci del pianeta del gruppo.",
+    "love.ch1.message":
+        "Anche la notte più lunga passa. La luce arriva per tutti.",
+    "love.ch2.title":
+        "Volersi bene",
+    "love.ch2.days":
+        "Capodanno",
+    "love.ch2.goal":
+        "Ogni passo è un gesto: qualcuno prova un gioco mai giocato; due persone del gruppo giocano allo stesso gioco nello stesso giorno; o un familiare entra nel gruppo (conta una volta). {need} passi lo completano.",
+    "love.ch2.message":
+        "Volersi bene con i fatti, non solo con le parole.",
+    "love.ch2.chip":
+        "Capodanno: la Terra ha appena fatto un giro intorno al Sole, in circa 365,25 giorni.",
+    "love.ch1.chip":
+        "Perché ci sono le stagioni? L'asse terrestre è inclinato di 23,44°. Al solstizio di dicembre l'emisfero nord è il più lontano dal Sole: il giorno più corto e la notte più lunga dell'anno.",
+    "love.ch3.title":
+        "Seguire la stella",
+    "love.ch3.days":
+        "Dal 3 gen · la Terra più vicina al Sole",
+    "love.ch3.goal":
+        "Ogni giorno 3 notizie sul cielo; 1 è sbagliata. Sceglila e leggi la spiegazione con la fonte. Partecipa {need} giorni su 8 per completarlo; giusto o sbagliato, conta.",
+    "love.ch3.message":
+        "I saggi guardano il cielo, poi si mettono in cammino per capire.",
+    "love.ch3.chip":
+        "Il 3 gennaio la Terra è più vicina al Sole (perielio), proprio quando in Vietnam fa freddo. Le stagioni dipendono dall'inclinazione, non dalla distanza.",
+    "love.ch3.lab":
+        "Laboratorio delle orbite",
+    "love.ch3.badge":
+        "Hai il distintivo Creatore di orbite",
+    "love.fire":
+        "{n}/{target} scintille",
+    "love.noGroup":
+        "Stai partecipando da solo. Crea un gruppo con amici o famiglia per accendere insieme.",
+    "love.done.title":
+        "Stagione di Natale completata",
+    "love.done.body":
+        "Hai il distintivo Stagione di Natale. La Terra di un gruppo con tutti e tre i capitoli riceve una stella ⭐.",
+    "love.decor":
+        "Stella della Stagione di Natale",
+    "love.next.title":
+        "A presto: la notte del primo giorno del Tết",
+    "love.share":
+        "Condividi questo capitolo",
+    "love.shareText":
+        "Abbiamo appena completato «{name}» nella Stagione di Natale su Game9K!",
+    "love.banner.before":
+        "Inizia la notte del solstizio, 21 dic",
+    "love.banner.open":
+        "Vedi l'evento",
+    "love.group.open":
+        "Vedi tutto l'evento",
+    "love.quiz.closed":
+        "Il capitolo Seguire la stella è chiuso; rileggi le risposte dei giorni fatti.",
+    "love.daily":
+        "Giochi del giorno della Stagione di Natale",
+    "love.daily.body":
+        "18–31 dic: un gioco scelto ogni giorno, con il suo distintivo. Le partite lì accendono anche scintille per il capitolo Luce.",
+    "love.daily.open":
+        "Vedi il gioco di oggi",
+    "love.season.link":
+        "Parte della Stagione di Natale: Luce, Volersi bene, Seguire la stella",
+    "badge.orbitKeeper.name":
+        "Custode delle orbite",
+    "badge.orbitKeeper.desc":
+        "Completa i {target} passi del laboratorio delle orbite, dal 3 al 10 gennaio 2027",
+    "tb.light.title":
+        "Quanto ci mette la luce",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Il tuo gruppo è su {stage}: la luce da lì impiega {time} per arrivare sulla Terra.",
+    "tb.signal.solo":
+        "La tua nave è su {stage}: la luce da lì impiega {time} per arrivare sulla Terra.",
+    "tb.signal.earthGroup":
+        "Il tuo gruppo è sulla Terra: la luce del Sole arriva qui in circa 8 minuti.",
+    "tb.signal.earthSolo":
+        "La tua nave è sulla Terra: la luce del Sole arriva qui in circa 8 minuti.",
+    "tb.lab.short":
+        "Laboratorio",
+    "tb.lab.open":
+        "Laboratorio delle orbite",
 };
 
 export default it;

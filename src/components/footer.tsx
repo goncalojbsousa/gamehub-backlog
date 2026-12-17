@@ -118,7 +118,8 @@ export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
                     {playing ? null : <Manifesto variant="line" />}
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                         {/* Copyright notice */}
-                        <div className="text-color_text_sec text-sm">
+                        {/* A page built in December and opened in January differs by its year until the effect runs. */}
+                        <div className="text-color_text_sec text-sm" suppressHydrationWarning>
                             © {year} Game9K. {t('footer.rights')}
                         </div>
 

@@ -8,6 +8,7 @@
   - *Trong tim* là chơi game: trí tưởng tượng bay xa.
   - *Trong đầu* là học: hiểu thêm thế giới thật.
   - Hai bên luôn song hành.
+- **Sứ mệnh** (17/12/2026): chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau; học bằng cách chơi game. Không có truyện hư cấu: các mốc bám ngày có thật trong năm và hiện tượng thiên văn thật, gọi bằng tên hiển thị đã duyệt (Mùa Giáng Sinh, Đêm Giáng Sinh, Theo ngôi sao, Tết, 40 ngày tử tế, Mùa Hồi Sinh, Mùa Kết Nối; bảng ở `docs/quy-tac/01`). Không dùng chữ "Lễ …". Thông điệp nói đại ý bằng lời thường, **không trích nguyên văn Kinh Thánh**, chú trọng việc làm hơn lời nói. Hình mẫu có thật: năm 2011 game thủ một trò chơi gấp protein đã giúp giải một bài toán khoa học.
 - **Câu ngắn dùng được:** "Một chạm là chơi." · "Game hay đã chọn lọc." · "Chơi cùng nhau, miễn phí."
 
 ## 2. Điều có thật để nói (17/12/2026)
@@ -33,7 +34,7 @@
 - Không hứa giải thưởng tiền, quà, "trúng thưởng", không "chơi game kiếm tiền".
 - Không hình ảnh: bài, xúc xắc, chip casino, máy slot, vòng quay may mắn, tiền mặt bay, coin crypto, NFT, súng máu me, kinh dị.
 - Không so sánh hạ thấp đối thủ, không dùng logo Poki/CrazyGames hay nhân vật game của hãng khác.
-- Không nội dung tôn giáo trong quảng cáo đại chúng. Cổng trung lập.
+- Không trích nguyên văn câu Kinh Thánh, không giảng đạo, không chê đạo khác. Mùa lễ Kitô giáo được nói như lời mời chung cho mọi người, bằng lời thường (luật A6, file 02).
 - Không trẻ em chơi một mình đêm khuya; cảnh gia đình nên ở giờ sinh hoạt bình thường.
 - Không nói "Hẹn giờ thiên văn" như đã có. Tính năng này phải ghi "Sắp ra mắt".
 
@@ -54,6 +55,8 @@
 > Chíp, a small friendly floating robot navigator: a rounded-square head in bright blue (#2563EB) with two small darker-blue side ear pads (#1D4ED8), a cream screen face (#EFF6FF) with two big glossy black oval eyes with white highlights, soft pink cheeks (#FDA4AF), a gentle curved smile, and one short antenna topped with a glowing coral-red ball (#F43F5E). Soft vinyl-toy 3D style, smooth rounded shapes, warm studio lighting, family animation feel. No text, no other logos.
 
 ## 5. Nhận diện hình ảnh
+
+> **Đang làm lại (17/12/2026):** hướng A "Ngôi sao chạm", màu xanh trời đêm #1E1B4B + vàng ánh sao #FBBF24, font Be Vietnam Pro. Xem [`09-brief-logo-nhan-dien.md`](09-brief-logo-nhan-dien.md). Cho tới khi bản mới được duyệt, vẫn dùng logo dưới đây.
 
 - **Logo:** ô vuông bo góc với dải màu **tím hồng #A855F7 → tím chàm #4F46E5** (từ góc trên trái xuống góc dưới phải), chữ **"9K"** trắng đậm ở giữa (`public/logo.png`). Chữ thương hiệu: **GAME9K** in hoa, "GAME" màu đen than, "9K" màu tím.
 - **Màu chính:**

@@ -5100,6 +5100,198 @@ const en: Catalogue = {
         "I was there",
     "badge.astroThere.desc":
         "Open the 3D scene on time for {target} sky events",
+    "love.motto":
+        "Real science, nothing made up",
+    "love.rules":
+        "Free. Rewards are only badges and decorations; everyone who does enough gets them. No need to stay up late.",
+    "love.phase.live":
+        "On now",
+    "love.phase.locked":
+        "Opens in",
+    "love.phase.past":
+        "Closed",
+    "love.ship.me":
+        "Just you",
+    "love.ship.family":
+        "Family",
+    "love.fireToday":
+        "You added {n}/{cap} today",
+    "love.steps":
+        "{n}/{need} steps",
+    "love.days":
+        "{n}/{need} days taken part",
+    "love.play":
+        "Play a game",
+    "love.signIn":
+        "Sign in to keep your and your group's progress. You can see the calendar without signing in.",
+    "love.signInCta":
+        "Sign in",
+    "love.makeGroup":
+        "Make a group",
+    "love.unavailable":
+        "Progress can't be read right now. The calendar is still right; reload in a few minutes.",
+    "love.retry":
+        "Try again",
+    "love.sky.title":
+        "Sky appointments (optional)",
+    "love.sky.note":
+        "Being there on time is an extra, with the \"I was there\" badge. Completing a chapter never needs staying up; children, sleep well.",
+    "love.sky.solstice":
+        "December solstice: the longest night",
+    "love.sky.perihelion":
+        "Earth closest to the Sun (perihelion)",
+    "love.sky.meteors":
+        "Quadrantid meteors, peak around 3–4 Jan",
+    "love.sky.error":
+        "±{n} min",
+    "love.sky.vn":
+        "Việt Nam time",
+    "love.next.body":
+        "An annular solar eclipse at {time} Việt Nam time, seen from South America, the Atlantic and West Africa (not from Việt Nam). See you at the Tết event.",
+    "love.next.open":
+        "See the Tết event",
+    "love.sources":
+        "Sources",
+    "love.sources.body":
+        "Solstice, perihelion and eclipse times: computed by the sky-appointment code (NASA JPL orbital elements; NASA GSFC eclipse tables). Meteor shower: IMO calendar.",
+    "badge.loveSeason.name":
+        "Christmas Season",
+    "badge.loveSeason.desc":
+        "Complete all three chapters of the Christmas Season (21 Dec 2026 – 10 Jan 2027).",
+    "love.quiz.prompt":
+        "Which one is wrong?",
+    "love.quiz.today":
+        "Today",
+    "love.quiz.catchup":
+        "Catch up: {date}",
+    "love.quiz.right":
+        "Spot on! This is the wrong one.",
+    "love.quiz.notQuite":
+        "Not this time, that's fine: the wrong one is marked.",
+    "love.quiz.counted":
+        "One day taken part counted, right or wrong.",
+    "love.quiz.source":
+        "Source",
+    "love.quiz.check":
+        "Check it yourself",
+    "love.quiz.openMap":
+        "Open the Solar System map",
+    "love.quiz.signIn":
+        "Sign in to pick and have the day counted.",
+    "love.quiz.error":
+        "Couldn't send, please try again.",
+    "love.quiz.langNote":
+        "",
+    "love.kicker":
+        "Event 21 Dec – 10 Jan",
+    "love.title":
+        "Christmas Season",
+    "love.tagline":
+        "Three weeks from the winter solstice to 10 January. Each week, one good thing to do with friends and family: light up, care for each other, look up at the sky.",
+    "love.welcome":
+        "Everyone can take part.",
+    "love.diagram":
+        "Three lamps around a star: each chapter done lights one lamp",
+    "love.pending":
+        "Not done yet",
+    "love.doneTag":
+        "Done",
+    "love.chapter":
+        "Chapter {n}",
+    "love.count":
+        "{n}/3 chapters",
+    "love.message":
+        "Message",
+    "love.ch1.title":
+        "Light",
+    "love.ch1.days":
+        "Solstice · the longest night (22 Dec) · Christmas Eve (24 Dec)",
+    "love.ch1.goal":
+        "Each round of any game lights a spark, at most {cap} per person a day (Christmas event games count too). With enough sparks the star and lights on your group's planet shine.",
+    "love.ch1.message":
+        "Even the longest night passes. Light comes for everyone.",
+    "love.ch2.title":
+        "Care for each other",
+    "love.ch2.days":
+        "New Year",
+    "love.ch2.goal":
+        "Each step is something done: someone tries a game they never played; two people in the group play the same game on the same day; or a relative joins the group (counted once). {need} steps complete it.",
+    "love.ch2.message":
+        "Care for each other with what you do, not only with words.",
+    "love.ch2.chip":
+        "New Year: the Earth has just gone once around the Sun, in about 365.25 days.",
+    "love.ch1.chip":
+        "Why are there seasons? The Earth's axis tilts 23.44°. At the December solstice the northern half leans farthest from the Sun: the shortest day and longest night of the year.",
+    "love.ch3.title":
+        "Follow the star",
+    "love.ch3.days":
+        "From 3 Jan · the Earth closest to the Sun",
+    "love.ch3.goal":
+        "Each day, 3 pieces of news about the sky; 1 is wrong. Pick it, then read the answer with its source. Take part on {need} of 8 days to complete it; right or wrong both count.",
+    "love.ch3.message":
+        "The wise look up at the sky, then set out to learn.",
+    "love.ch3.chip":
+        "On 3 January the Earth is closest to the Sun (perihelion), right when Việt Nam is cold. Seasons come from the tilt, not the distance.",
+    "love.ch3.lab":
+        "Orbit lab",
+    "love.ch3.badge":
+        "You have the Orbit Maker badge",
+    "love.fire":
+        "{n}/{target} sparks",
+    "love.noGroup":
+        "You're taking part on your own. Make a group with friends or family to light up together.",
+    "love.done.title":
+        "Christmas Season complete",
+    "love.done.body":
+        "You have the Christmas Season badge. The Earth of a group with all three chapters gets a star ⭐.",
+    "love.decor":
+        "Christmas Season star",
+    "love.next.title":
+        "See you again: the night of Tết's first day",
+    "love.share":
+        "Share this chapter",
+    "love.shareText":
+        "We just completed “{name}” in the Christmas Season on Game9K!",
+    "love.banner.before":
+        "Starts on the solstice night, 21 Dec",
+    "love.banner.open":
+        "See the event",
+    "love.group.open":
+        "See the whole event",
+    "love.quiz.closed":
+        "The Follow the star chapter is closed; read again the answers of the days you did.",
+    "love.daily":
+        "Daily games of the Christmas Season",
+    "love.daily.body":
+        "18–31 Dec: one selected game each day, with its own badge. Rounds there also light sparks for the Light chapter.",
+    "love.daily.open":
+        "See today's game",
+    "love.season.link":
+        "Part of the Christmas Season: Light, Care for each other, Follow the star",
+    "badge.orbitKeeper.name":
+        "Orbit Keeper",
+    "badge.orbitKeeper.desc":
+        "Do all {target} steps in the orbit lab, 3 to 10 January 2027",
+    "tb.light.title":
+        "How long light takes",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Your group is at {stage}: light from there takes {time} to reach the Earth.",
+    "tb.signal.solo":
+        "Your ship is at {stage}: light from there takes {time} to reach the Earth.",
+    "tb.signal.earthGroup":
+        "Your group is on the Earth: sunlight takes about 8 minutes to get here.",
+    "tb.signal.earthSolo":
+        "Your ship is on the Earth: sunlight takes about 8 minutes to get here.",
+    "tb.lab.short":
+        "Lab",
+    "tb.lab.open":
+        "Orbit lab",
 };
 
 export default en;

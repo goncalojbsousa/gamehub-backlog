@@ -27,6 +27,8 @@ const BUDGETS = {
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
     '/events/sky/[id]/page': 230,
+    // "Mùa Giáng Sinh": SVG lamps and text, the share sheet only on "Chia sẻ".
+    '/events/mua-giang-sinh/page': 220,
     '/daily/page': 250,
     '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,
@@ -46,6 +48,9 @@ const BUDGETS = {
     '/friends/[id]/journey/[planet]/page': 230,
     '/journey/system/page': 230,
     '/journey/[planet]/page': 230,
+    // Phòng thí nghiệm quỹ đạo: a 2D canvas (integrator in the page, no network); three.js only after "Xem 3D".
+    '/journey/system/lab/page': 230,
+    '/friends/[id]/journey/system/lab/page': 230,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     '/studio/page': 230,
     '/gamification/page': 210,

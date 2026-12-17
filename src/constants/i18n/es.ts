@@ -5100,6 +5100,198 @@ const es: Catalogue = {
         "Yo estuve allí",
     "badge.astroThere.desc":
         "Abre la escena 3D a tiempo en {target} eventos celestes",
+    "love.motto":
+        "Ciencia real, nada inventado",
+    "love.rules":
+        "Gratis. Las recompensas son solo insignias y adornos; quien hace lo suficiente las consigue. No hace falta trasnochar.",
+    "love.phase.live":
+        "En curso",
+    "love.phase.locked":
+        "Abre en",
+    "love.phase.past":
+        "Cerrado",
+    "love.ship.me":
+        "Solo tú",
+    "love.ship.family":
+        "Familia",
+    "love.fireToday":
+        "Hoy aportaste {n}/{cap}",
+    "love.steps":
+        "{n}/{need} pasos",
+    "love.days":
+        "{n}/{need} días participados",
+    "love.play":
+        "Jugar un juego",
+    "love.signIn":
+        "Inicia sesión para guardar tu progreso y el de tu grupo. Sin sesión también puedes ver el calendario.",
+    "love.signInCta":
+        "Iniciar sesión",
+    "love.makeGroup":
+        "Crear grupo",
+    "love.unavailable":
+        "Ahora no se puede leer el progreso. El calendario sigue bien; recarga en unos minutos.",
+    "love.retry":
+        "Reintentar",
+    "love.sky.title":
+        "Citas en el cielo (opcional)",
+    "love.sky.note":
+        "Estar a la hora es un extra, con la insignia «Yo estuve ahí». Completar un capítulo nunca exige trasnochar; niños, a dormir tranquilos.",
+    "love.sky.solstice":
+        "Solsticio de diciembre: la noche más larga",
+    "love.sky.perihelion":
+        "La Tierra más cerca del Sol (perihelio)",
+    "love.sky.meteors":
+        "Lluvia de Cuadrántidas, máximo hacia el 3–4 de enero",
+    "love.sky.error":
+        "±{n} min",
+    "love.sky.vn":
+        "hora de Vietnam",
+    "love.next.body":
+        "Un eclipse anular a las {time}, hora de Vietnam, visible desde Sudamérica, el Atlántico y África occidental (no desde Vietnam). Nos vemos en el evento del Tết.",
+    "love.next.open":
+        "Ver el evento del Tết",
+    "love.sources":
+        "Fuentes",
+    "love.sources.body":
+        "Solsticio, perihelio y eclipse: calculados con el código de citas del cielo (elementos orbitales NASA JPL; tablas de eclipses NASA GSFC). Lluvia de meteoros: calendario IMO.",
+    "badge.loveSeason.name":
+        "Temporada Navideña",
+    "badge.loveSeason.desc":
+        "Completa los tres capítulos de la Temporada Navideña (21 dic 2026 – 10 ene 2027).",
+    "love.quiz.prompt":
+        "¿Cuál es falsa?",
+    "love.quiz.today":
+        "Hoy",
+    "love.quiz.catchup":
+        "Recuperar: {date}",
+    "love.quiz.right":
+        "¡Exacto! Esta es la falsa.",
+    "love.quiz.notQuite":
+        "Esta vez no, no pasa nada: la falsa está marcada.",
+    "love.quiz.counted":
+        "Cuenta como un día de participación, aciertes o no.",
+    "love.quiz.source":
+        "Fuente",
+    "love.quiz.check":
+        "Compruébalo tú",
+    "love.quiz.openMap":
+        "Abrir el mapa del Sistema Solar",
+    "love.quiz.signIn":
+        "Inicia sesión para elegir y que cuente el día.",
+    "love.quiz.error":
+        "No se pudo enviar, inténtalo otra vez.",
+    "love.quiz.langNote":
+        "Las preguntas están en vietnamita e inglés.",
+    "love.kicker":
+        "Evento 21 dic – 10 ene",
+    "love.title":
+        "Temporada Navideña",
+    "love.tagline":
+        "Tres semanas del solsticio de invierno al 10 de enero. Cada semana, algo bueno que hacer con amigos y familia: encender luces, cuidarnos, mirar el cielo.",
+    "love.welcome":
+        "Todos pueden participar.",
+    "love.diagram":
+        "Tres faroles alrededor de una estrella: cada capítulo completado enciende uno",
+    "love.pending":
+        "Aún no",
+    "love.doneTag":
+        "Hecho",
+    "love.chapter":
+        "Capítulo {n}",
+    "love.count":
+        "{n}/3 capítulos",
+    "love.message":
+        "Mensaje",
+    "love.ch1.title":
+        "Luz",
+    "love.ch1.days":
+        "Solsticio · la noche más larga (22 dic) · Nochebuena (24 dic)",
+    "love.ch1.goal":
+        "Cada partida de cualquier juego enciende una chispa, máximo {cap} por persona y día (los juegos del evento de Navidad cuentan). Con suficientes chispas, la estrella y las luces del planeta del grupo se encienden.",
+    "love.ch1.message":
+        "Hasta la noche más larga pasa. La luz llega para todos.",
+    "love.ch2.title":
+        "Cuidarnos",
+    "love.ch2.days":
+        "Año Nuevo",
+    "love.ch2.goal":
+        "Cada paso es algo hecho: alguien prueba un juego que nunca jugó; dos personas del grupo juegan el mismo juego el mismo día; o un familiar se une al grupo (cuenta una vez). Con {need} pasos se completa.",
+    "love.ch2.message":
+        "Querernos con hechos, no solo con palabras.",
+    "love.ch2.chip":
+        "Año Nuevo: la Tierra acaba de dar una vuelta al Sol, en unos 365,25 días.",
+    "love.ch1.chip":
+        "¿Por qué hay estaciones? El eje de la Tierra está inclinado 23,44°. En el solsticio de diciembre el hemisferio norte se aleja más del Sol: el día más corto y la noche más larga del año.",
+    "love.ch3.title":
+        "Seguir la estrella",
+    "love.ch3.days":
+        "Desde el 3 ene · la Tierra más cerca del Sol",
+    "love.ch3.goal":
+        "Cada día, 3 noticias sobre el cielo; 1 es falsa. Elígela y lee la explicación con su fuente. Participa {need} de 8 días para completarlo; aciertes o no, cuenta.",
+    "love.ch3.message":
+        "Los sabios miran al cielo y luego se ponen en camino para aprender.",
+    "love.ch3.chip":
+        "El 3 de enero la Tierra está más cerca del Sol (perihelio), justo cuando en Vietnam hace frío. Las estaciones vienen de la inclinación, no de la distancia.",
+    "love.ch3.lab":
+        "Laboratorio de órbitas",
+    "love.ch3.badge":
+        "Tienes la insignia Creador de órbitas",
+    "love.fire":
+        "{n}/{target} chispas",
+    "love.noGroup":
+        "Participas solo. Crea un grupo con amigos o familia para encender luces juntos.",
+    "love.done.title":
+        "Temporada Navideña completa",
+    "love.done.body":
+        "Tienes la insignia Temporada Navideña. La Tierra de un grupo con los tres capítulos gana una estrella ⭐.",
+    "love.decor":
+        "Estrella de la Temporada Navideña",
+    "love.next.title":
+        "Hasta pronto: la noche del primer día del Tết",
+    "love.share":
+        "Compartir este capítulo",
+    "love.shareText":
+        "¡Acabamos de completar «{name}» en la Temporada Navideña de Game9K!",
+    "love.banner.before":
+        "Empieza la noche del solsticio, 21 dic",
+    "love.banner.open":
+        "Ver el evento",
+    "love.group.open":
+        "Ver todo el evento",
+    "love.quiz.closed":
+        "El capítulo Seguir la estrella se cerró; repasa las respuestas de los días que hiciste.",
+    "love.daily":
+        "Juegos diarios de la Temporada Navideña",
+    "love.daily.body":
+        "18–31 dic: un juego seleccionado cada día, con su propia insignia. Las partidas allí también encienden chispas para el capítulo Luz.",
+    "love.daily.open":
+        "Ver el juego de hoy",
+    "love.season.link":
+        "Parte de la Temporada Navideña: Luz, Cuidarnos, Seguir la estrella",
+    "badge.orbitKeeper.name":
+        "Guardián de Órbitas",
+    "badge.orbitKeeper.desc":
+        "Haz los {target} pasos del laboratorio de órbitas, del 3 al 10 de enero de 2027",
+    "tb.light.title":
+        "Cuánto tarda la luz",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Tu grupo está en {stage}: la luz de allí tarda {time} en llegar a la Tierra.",
+    "tb.signal.solo":
+        "Tu nave está en {stage}: la luz de allí tarda {time} en llegar a la Tierra.",
+    "tb.signal.earthGroup":
+        "Tu grupo está en la Tierra: la luz del Sol tarda unos 8 minutos en llegar.",
+    "tb.signal.earthSolo":
+        "Tu nave está en la Tierra: la luz del Sol tarda unos 8 minutos en llegar.",
+    "tb.lab.short":
+        "Laboratorio",
+    "tb.lab.open":
+        "Laboratorio de órbitas",
 };
 
 export default es;

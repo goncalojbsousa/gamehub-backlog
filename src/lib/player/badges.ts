@@ -23,9 +23,13 @@ export interface BadgeStats {
     tet2027Days?: number;
     /** A2 · "Tôi đã ở đó": astronomy moments the player was at (3D scene open within ±10 minutes). */
     astroMoments?: number;
+    /** "Mùa Giáng Sinh": chapters done (0..3); absent before the event starts. */
+    loveSeasonChapters?: number;
+    /** Phòng thí nghiệm quỹ đạo: badge steps done of the two (LAB, LIGHT, 03–10/01/2027); absent before 03/01/2027. */
+    threeBodySteps?: number;
 }
 
-export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere';
+export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere' | 'orbitKeeper' | 'loveSeason';
 
 export interface DataBadge {
     id: DataBadgeId;
@@ -49,6 +53,10 @@ const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: k
     { id: 'tet2027', tiers: [10], metric: 'tet2027Days' },
     // A2: anyone who keeps the appointment gets it; listed once the server sends its number.
     { id: 'astroThere', tiers: [1, 3, 10], metric: 'astroMoments' },
+    // "Nhà quỹ đạo": both steps of the orbit lab (03–10/01/2027); anyone who does them gets it.
+    { id: 'orbitKeeper', tiers: [2], metric: 'threeBodySteps' },
+    // "Mùa Giáng Sinh": the three chapters; listed once the event has started.
+    { id: 'loveSeason', tiers: [3], metric: 'loveSeasonChapters' },
 ];
 
 export function computeDataBadges(stats: BadgeStats): DataBadge[] {

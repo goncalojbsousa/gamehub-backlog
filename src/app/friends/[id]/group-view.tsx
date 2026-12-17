@@ -37,6 +37,7 @@ import { DECORATION_ICON } from '@/src/lib/friends/planet-rewards';
 import { GoalBar } from '@/src/components/group/planet-bits';
 import { JourneyPanel } from '@/src/components/journey/hub/journey-panel';
 import { AstroGroupCard } from '@/src/components/astro/astro-group-card';
+import { LoveSeasonGroupCard } from '@/src/components/love-season/group-card';
 import { MomentHost } from '@/src/components/journey/hub/moment-host';
 import { useJourney } from '@/src/components/journey/hub/use-journey';
 import { STAGE_COUNT } from '@/src/lib/journey/stages';
@@ -351,6 +352,10 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                             {/* A1–A5: where the ship really is, the next sky appointments, today's boost. After the goal and play button. */}
                             <div className="min-w-0 sm:col-span-2 xl:col-span-1">
                                 <AstroGroupCard groupId={board.id} current={journey.data?.current ?? null} known={Boolean(journey.data)} />
+                            </div>
+                            {/* "Mùa Giáng Sinh" (18/12 → 17/01): the group's chapters and this week's number. */}
+                            <div className="min-w-0 sm:col-span-2 xl:col-span-1">
+                                <LoveSeasonGroupCard groupId={board.id} />
                             </div>
                         </div>
                     </div>

@@ -19,6 +19,7 @@ import { SeasonScene } from '@/src/components/season/season-scene';
 import { EventShowcase } from '@/src/components/season/season-hero';
 import { useToday } from '@/src/components/season/use-season';
 import { upcomingLabel } from './upcoming';
+import { SeasonBanner } from '@/src/components/love-season/season-banner';
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -62,6 +63,9 @@ export function EventsHub({ picks, initialDay }: { picks: Record<string, PlayCom
                 <h1 className="text-3xl font-extrabold tracking-tight text-color_text sm:text-4xl">{t('events.title')}</h1>
                 <p className="mt-2 max-w-2xl text-color_text_sec">{t('events.subtitle')}</p>
             </header>
+
+            {/* "Mùa Giáng Sinh" (18/12 → 10/01): the main card while it runs; "Giáng Sinh 2026" (its daily games) comes below it. */}
+            <SeasonBanner initialDay={initialDay} className="mb-6" big />
 
             {headline && headlineGame ? <SeasonFeatureCard event={headline.event} feature={headline.feature} title={headlineGame.title} where="events" /> : null}
 

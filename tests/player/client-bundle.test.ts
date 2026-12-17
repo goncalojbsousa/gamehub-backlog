@@ -11,7 +11,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '../..');
-const HEAVY = ['src/data/playcombo-games.ts', 'src/data/playcombo-games.json', 'src/data/player-votes.json'];
+// love-season/quiz-bank.ts holds the chapter 3 answers: they leave the server only after a pick.
+const HEAVY = ['src/data/playcombo-games.ts', 'src/data/playcombo-games.json', 'src/data/player-votes.json', 'src/lib/love-season/quiz-bank.ts'];
 
 function files(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {

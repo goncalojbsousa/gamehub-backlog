@@ -5102,6 +5102,198 @@ const vi = {
         "Tôi đã ở đó",
     "badge.astroThere.desc":
         "Mở cảnh 3D đúng giờ {target} sự kiện thiên văn",
+    "love.motto":
+        "Khoa học thật, không bịa",
+    "love.rules":
+        "Miễn phí. Phần thưởng chỉ là huy hiệu và đồ trang trí; ai làm đủ cũng đạt. Không cần thức khuya.",
+    "love.phase.live":
+        "Đang diễn ra",
+    "love.phase.locked":
+        "Mở sau",
+    "love.phase.past":
+        "Đã khép lại",
+    "love.ship.me":
+        "Của riêng bạn",
+    "love.ship.family":
+        "Gia đình",
+    "love.fireToday":
+        "Hôm nay bạn góp {n}/{cap}",
+    "love.steps":
+        "{n}/{need} bước",
+    "love.days":
+        "{n}/{need} ngày tham gia",
+    "love.play":
+        "Chơi một game",
+    "love.signIn":
+        "Đăng nhập để lưu tiến độ của bạn và của nhóm. Chưa đăng nhập vẫn xem được lịch.",
+    "love.signInCta":
+        "Đăng nhập",
+    "love.makeGroup":
+        "Lập nhóm",
+    "love.unavailable":
+        "Chưa đọc được tiến độ lúc này. Lịch vẫn đúng; tải lại sau ít phút nhé.",
+    "love.retry":
+        "Thử lại",
+    "love.sky.title":
+        "Hẹn giờ trên trời (không bắt buộc)",
+    "love.sky.note":
+        "Có mặt đúng giờ là phần thêm cho vui, có huy hiệu Tôi đã ở đó. Hoàn thành một chặng không cần thức khuya; trẻ em cứ ngủ ngon.",
+    "love.sky.solstice":
+        "Đông chí: đêm dài nhất năm",
+    "love.sky.perihelion":
+        "Trái Đất gần Mặt Trời nhất (cận nhật)",
+    "love.sky.meteors":
+        "Mưa sao băng Quadrantids, đỉnh khoảng 3–4/1",
+    "love.sky.error":
+        "±{n} phút",
+    "love.sky.vn":
+        "giờ Việt Nam",
+    "love.next.body":
+        "Nhật thực hình khuyên lúc {time} giờ Việt Nam, thấy ở Nam Mỹ, Đại Tây Dương và Tây Phi (Việt Nam không thấy). Hẹn nhau ở sự kiện Tết nhé.",
+    "love.next.open":
+        "Xem sự kiện Tết",
+    "love.sources":
+        "Nguồn số liệu",
+    "love.sources.body":
+        "Giờ Đông chí, cận nhật, nhật thực: tính bằng mã Hẹn giờ thiên văn (phần tử quỹ đạo NASA JPL; bảng nhật thực NASA GSFC). Mưa sao băng: lịch IMO.",
+    "badge.loveSeason.name":
+        "Mùa Giáng Sinh",
+    "badge.loveSeason.desc":
+        "Hoàn thành cả ba chặng của Mùa Giáng Sinh (21/12/2026 – 10/01/2027).",
+    "love.quiz.prompt":
+        "Tin nào sai?",
+    "love.quiz.today":
+        "Hôm nay",
+    "love.quiz.catchup":
+        "Làm bù ngày {date}",
+    "love.quiz.right":
+        "Chính xác! Đây là tin sai.",
+    "love.quiz.notQuite":
+        "Chưa đúng, không sao: tin sai là tin được đánh dấu.",
+    "love.quiz.counted":
+        "Đã tính một ngày tham gia, đúng hay sai đều tính.",
+    "love.quiz.source":
+        "Nguồn",
+    "love.quiz.check":
+        "Tự kiểm",
+    "love.quiz.openMap":
+        "Mở bản đồ Hệ Mặt Trời",
+    "love.quiz.signIn":
+        "Đăng nhập để chọn tin sai và được tính ngày tham gia.",
+    "love.quiz.error":
+        "Chưa gửi được, thử lại nhé.",
+    "love.quiz.langNote":
+        "",
+    "love.kicker":
+        "Sự kiện 21/12 – 10/01",
+    "love.title":
+        "Mùa Giáng Sinh",
+    "love.tagline":
+        "Ba tuần từ Đông chí tới 10/01. Mỗi tuần cùng nhóm bạn và gia đình làm một việc tốt: thắp sáng, thương nhau, ngước nhìn bầu trời.",
+    "love.welcome":
+        "Ai cũng tham gia được.",
+    "love.diagram":
+        "Ba ngọn đèn quanh ngôi sao: xong một chặng, một ngọn đèn sáng",
+    "love.pending":
+        "Chưa xong",
+    "love.doneTag":
+        "Đã xong",
+    "love.chapter":
+        "Chặng {n}",
+    "love.count":
+        "{n}/3 chặng",
+    "love.message":
+        "Lời nhắn",
+    "love.ch1.title":
+        "Ánh sáng",
+    "love.ch1.days":
+        "Đông chí · Đêm dài nhất năm (22/12) · Đêm Giáng Sinh (24/12)",
+    "love.ch1.goal":
+        "Mỗi lượt chơi game bất kỳ thắp một đốm sáng, tối đa {cap} đốm mỗi người mỗi ngày (game sự kiện Giáng Sinh cũng tính). Đủ đốm sáng là ngôi sao và đèn trên hành tinh của nhóm sáng lên.",
+    "love.ch1.message":
+        "Đêm dài nhất rồi cũng qua. Ánh sáng đến cho mọi người.",
+    "love.ch2.title":
+        "Thương nhau",
+    "love.ch2.days":
+        "Năm mới",
+    "love.ch2.goal":
+        "Mỗi bước là một việc làm: một người thử một game chưa chơi bao giờ; hai người trong nhóm cùng chơi một game trong cùng một ngày; hoặc rủ một người thân vào nhóm (chỉ tính một lần). Đủ {need} bước là xong.",
+    "love.ch2.message":
+        "Thương nhau bằng việc làm, không chỉ bằng lời.",
+    "love.ch2.chip":
+        "Năm mới dương lịch: Trái Đất vừa đi hết một vòng quanh Mặt Trời, khoảng 365,25 ngày.",
+    "love.ch1.chip":
+        "Vì sao có mùa? Trục Trái Đất nghiêng 23,44°. Ngày Đông chí, nửa bắc ngả xa Mặt Trời nhất: ngày ngắn nhất, đêm dài nhất năm.",
+    "love.ch3.title":
+        "Theo ngôi sao",
+    "love.ch3.days":
+        "Từ 03/01 · Trái Đất gần Mặt Trời nhất",
+    "love.ch3.goal":
+        "Mỗi ngày 3 tin về bầu trời, có 1 tin sai. Chọn tin sai rồi xem lời giải kèm nguồn. Tham gia đủ {need}/8 ngày là xong, đúng hay sai đều tính.",
+    "love.ch3.message":
+        "Người khôn ngoan ngước nhìn bầu trời rồi lên đường tìm hiểu.",
+    "love.ch3.chip":
+        "Ngày 03/01, Trái Đất gần Mặt Trời nhất (cận nhật) đúng lúc Việt Nam đang lạnh. Mùa do trục nghiêng, không do khoảng cách.",
+    "love.ch3.lab":
+        "Phòng thí nghiệm quỹ đạo",
+    "love.ch3.badge":
+        "Bạn có huy hiệu Nhà quỹ đạo",
+    "love.fire":
+        "{n}/{target} đốm sáng",
+    "love.noGroup":
+        "Bạn đang tham gia một mình. Lập nhóm với bạn bè hoặc gia đình để cùng thắp sáng.",
+    "love.done.title":
+        "Mùa Giáng Sinh trọn vẹn",
+    "love.done.body":
+        "Bạn có huy hiệu Mùa Giáng Sinh. Trái Đất của nhóm xong cả ba chặng có thêm ngôi sao ⭐.",
+    "love.decor":
+        "Ngôi sao Mùa Giáng Sinh",
+    "love.next.title":
+        "Hẹn gặp lại: đêm Mùng 1 Tết",
+    "love.share":
+        "Chia sẻ chặng này",
+    "love.shareText":
+        "Nhóm mình vừa hoàn thành “{name}” trong Mùa Giáng Sinh trên Game9K!",
+    "love.banner.before":
+        "Bắt đầu đêm Đông chí, 21/12",
+    "love.banner.open":
+        "Xem sự kiện",
+    "love.group.open":
+        "Xem cả sự kiện",
+    "love.quiz.closed":
+        "Chặng Theo ngôi sao đã khép lại; xem lại lời giải những ngày bạn đã làm.",
+    "love.daily":
+        "Game mỗi ngày của Mùa Giáng Sinh",
+    "love.daily.body":
+        "18–31/12: mỗi ngày một game tuyển chọn, có huy hiệu riêng. Lượt chơi ở đó cũng thắp đốm sáng cho chặng Ánh sáng.",
+    "love.daily.open":
+        "Xem game hôm nay",
+    "love.season.link":
+        "Thuộc Mùa Giáng Sinh: ba chặng Ánh sáng, Thương nhau, Theo ngôi sao",
+    "badge.orbitKeeper.name":
+        "Nhà quỹ đạo",
+    "badge.orbitKeeper.desc":
+        "Làm đủ {target} việc trong Phòng thí nghiệm quỹ đạo, từ 03 đến 10/01/2027",
+    "tb.light.title":
+        "Ánh sáng đi bao lâu",
+    "tb.light.sec":
+        "{s} giây",
+    "tb.light.ms":
+        "{m} phút {s} giây",
+    "tb.light.hm":
+        "{h} giờ {m} phút",
+    "tb.signal.group":
+        "Nhóm bạn đang ở {stage}: ánh sáng từ đó mất {time} mới tới Trái Đất.",
+    "tb.signal.solo":
+        "Tàu bạn đang ở {stage}: ánh sáng từ đó mất {time} mới tới Trái Đất.",
+    "tb.signal.earthGroup":
+        "Nhóm bạn đang ở Trái Đất: ánh sáng Mặt Trời tới đây mất khoảng 8 phút.",
+    "tb.signal.earthSolo":
+        "Tàu bạn đang ở Trái Đất: ánh sáng Mặt Trời tới đây mất khoảng 8 phút.",
+    "tb.lab.short":
+        "Phòng thí nghiệm",
+    "tb.lab.open":
+        "Phòng thí nghiệm quỹ đạo",
 };
 
 export type TranslationKey = keyof typeof vi;

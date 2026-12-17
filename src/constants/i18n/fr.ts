@@ -5100,6 +5100,198 @@ const fr: Catalogue = {
         "J’y étais",
     "badge.astroThere.desc":
         "Ouvrir la scène 3D à l’heure pour {target} événements célestes",
+    "love.motto":
+        "De la vraie science, rien d'inventé",
+    "love.rules":
+        "Gratuit. Les récompenses ne sont que des badges et des décorations ; tous ceux qui en font assez les obtiennent. Inutile de veiller tard.",
+    "love.phase.live":
+        "En cours",
+    "love.phase.locked":
+        "Ouvre dans",
+    "love.phase.past":
+        "Terminé",
+    "love.ship.me":
+        "Vous seul",
+    "love.ship.family":
+        "Famille",
+    "love.fireToday":
+        "Aujourd'hui : {n}/{cap}",
+    "love.steps":
+        "{n}/{need} étapes",
+    "love.days":
+        "{n}/{need} jours de participation",
+    "love.play":
+        "Jouer à un jeu",
+    "love.signIn":
+        "Connectez-vous pour garder votre progression et celle du groupe. Le calendrier se voit sans connexion.",
+    "love.signInCta":
+        "Se connecter",
+    "love.makeGroup":
+        "Créer un groupe",
+    "love.unavailable":
+        "La progression n'est pas lisible pour le moment. Le calendrier reste juste ; rechargez dans quelques minutes.",
+    "love.retry":
+        "Réessayer",
+    "love.sky.title":
+        "Rendez-vous dans le ciel (facultatif)",
+    "love.sky.note":
+        "Être là à l'heure est un bonus, avec le badge « J'y étais ». Terminer un chapitre n'exige jamais de veiller ; les enfants, dormez bien.",
+    "love.sky.solstice":
+        "Solstice de décembre : la nuit la plus longue",
+    "love.sky.perihelion":
+        "La Terre au plus près du Soleil (périhélie)",
+    "love.sky.meteors":
+        "Quadrantides, pic vers le 3–4 janvier",
+    "love.sky.error":
+        "±{n} min",
+    "love.sky.vn":
+        "heure du Viêt Nam",
+    "love.next.body":
+        "Une éclipse annulaire à {time}, heure du Viêt Nam, visible d'Amérique du Sud, de l'Atlantique et d'Afrique de l'Ouest (pas du Viêt Nam). Rendez-vous à l'événement du Têt.",
+    "love.next.open":
+        "Voir l'événement du Têt",
+    "love.sources":
+        "Sources",
+    "love.sources.body":
+        "Solstice, périhélie et éclipse : calculés par le code des rendez-vous du ciel (éléments orbitaux NASA JPL ; tables d'éclipses NASA GSFC). Pluie d'étoiles filantes : calendrier IMO.",
+    "badge.loveSeason.name":
+        "Saison de Noël",
+    "badge.loveSeason.desc":
+        "Terminez les trois chapitres de la Saison de Noël (21 déc. 2026 – 10 janv. 2027).",
+    "love.quiz.prompt":
+        "Laquelle est fausse ?",
+    "love.quiz.today":
+        "Aujourd'hui",
+    "love.quiz.catchup":
+        "Rattraper : {date}",
+    "love.quiz.right":
+        "Exact ! C'est la fausse.",
+    "love.quiz.notQuite":
+        "Pas cette fois, ce n'est pas grave : la fausse est marquée.",
+    "love.quiz.counted":
+        "Un jour de participation compté, juste ou faux.",
+    "love.quiz.source":
+        "Source",
+    "love.quiz.check":
+        "Vérifiez vous-même",
+    "love.quiz.openMap":
+        "Ouvrir la carte du Système solaire",
+    "love.quiz.signIn":
+        "Connectez-vous pour choisir et faire compter la journée.",
+    "love.quiz.error":
+        "Envoi impossible, réessayez.",
+    "love.quiz.langNote":
+        "Les questions sont en vietnamien et en anglais.",
+    "love.kicker":
+        "Événement 21 déc. – 10 janv.",
+    "love.title":
+        "Saison de Noël",
+    "love.tagline":
+        "Trois semaines du solstice d'hiver au 10 janvier. Chaque semaine, une bonne chose à faire entre amis et en famille : allumer, prendre soin les uns des autres, lever les yeux au ciel.",
+    "love.welcome":
+        "Tout le monde peut participer.",
+    "love.diagram":
+        "Trois lampes autour d'une étoile : chaque chapitre terminé en allume une",
+    "love.pending":
+        "Pas encore",
+    "love.doneTag":
+        "Fait",
+    "love.chapter":
+        "Chapitre {n}",
+    "love.count":
+        "{n}/3 chapitres",
+    "love.message":
+        "Message",
+    "love.ch1.title":
+        "Lumière",
+    "love.ch1.days":
+        "Solstice · la nuit la plus longue (22 déc.) · Réveillon de Noël (24 déc.)",
+    "love.ch1.goal":
+        "Chaque partie de n'importe quel jeu allume une étincelle, {cap} au plus par personne et par jour (les jeux de l'événement de Noël comptent). Avec assez d'étincelles, l'étoile et les lumières de la planète du groupe s'allument.",
+    "love.ch1.message":
+        "Même la nuit la plus longue passe. La lumière vient pour tout le monde.",
+    "love.ch2.title":
+        "Prendre soin les uns des autres",
+    "love.ch2.days":
+        "Nouvel An",
+    "love.ch2.goal":
+        "Chaque étape est un geste : quelqu'un essaie un jeu jamais joué ; deux personnes du groupe jouent au même jeu le même jour ; ou un proche rejoint le groupe (compté une fois). {need} étapes suffisent.",
+    "love.ch2.message":
+        "S'aimer en actes, pas seulement en paroles.",
+    "love.ch2.chip":
+        "Nouvel An : la Terre vient de faire un tour du Soleil, en 365,25 jours environ.",
+    "love.ch1.chip":
+        "Pourquoi y a-t-il des saisons ? L'axe de la Terre est incliné de 23,44°. Au solstice de décembre, l'hémisphère nord penche le plus loin du Soleil : le jour le plus court et la nuit la plus longue.",
+    "love.ch3.title":
+        "Suivre l'étoile",
+    "love.ch3.days":
+        "Dès le 3 janv. · la Terre au plus près du Soleil",
+    "love.ch3.goal":
+        "Chaque jour, 3 nouvelles du ciel ; 1 est fausse. Choisissez-la, puis lisez l'explication avec sa source. Participez {need} jours sur 8 pour terminer ; juste ou faux, tout compte.",
+    "love.ch3.message":
+        "Les sages lèvent les yeux au ciel, puis se mettent en route pour comprendre.",
+    "love.ch3.chip":
+        "Le 3 janvier, la Terre est au plus près du Soleil (périhélie), alors qu'il fait froid au Viêt Nam. Les saisons viennent de l'inclinaison, pas de la distance.",
+    "love.ch3.lab":
+        "Labo des orbites",
+    "love.ch3.badge":
+        "Vous avez le badge Faiseur d'orbites",
+    "love.fire":
+        "{n}/{target} étincelles",
+    "love.noGroup":
+        "Vous participez seul. Créez un groupe avec des amis ou la famille pour allumer ensemble.",
+    "love.done.title":
+        "Saison de Noël terminée",
+    "love.done.body":
+        "Vous avez le badge Saison de Noël. La Terre d'un groupe qui a les trois chapitres reçoit une étoile ⭐.",
+    "love.decor":
+        "Étoile de la Saison de Noël",
+    "love.next.title":
+        "À bientôt : la nuit du premier jour du Têt",
+    "love.share":
+        "Partager ce chapitre",
+    "love.shareText":
+        "Nous venons de terminer « {name} » dans la Saison de Noël sur Game9K !",
+    "love.banner.before":
+        "Commence la nuit du solstice, 21 déc.",
+    "love.banner.open":
+        "Voir l'événement",
+    "love.group.open":
+        "Voir tout l'événement",
+    "love.quiz.closed":
+        "Le chapitre Suivre l'étoile est clos ; relisez les réponses des jours faits.",
+    "love.daily":
+        "Jeux du jour de la Saison de Noël",
+    "love.daily.body":
+        "18–31 déc. : un jeu choisi chaque jour, avec son badge. Les parties y allument aussi des étincelles pour le chapitre Lumière.",
+    "love.daily.open":
+        "Voir le jeu du jour",
+    "love.season.link":
+        "Fait partie de la Saison de Noël : Lumière, Prendre soin, Suivre l'étoile",
+    "badge.orbitKeeper.name":
+        "Gardien des orbites",
+    "badge.orbitKeeper.desc":
+        "Faites les {target} étapes du labo des orbites, du 3 au 10 janvier 2027",
+    "tb.light.title":
+        "Le temps de la lumière",
+    "tb.light.sec":
+        "{s} s",
+    "tb.light.ms":
+        "{m} min {s} s",
+    "tb.light.hm":
+        "{h} h {m} min",
+    "tb.signal.group":
+        "Votre groupe est à {stage} : la lumière de là-bas met {time} à atteindre la Terre.",
+    "tb.signal.solo":
+        "Votre vaisseau est à {stage} : la lumière de là-bas met {time} à atteindre la Terre.",
+    "tb.signal.earthGroup":
+        "Votre groupe est sur Terre : la lumière du Soleil met environ 8 minutes à arriver.",
+    "tb.signal.earthSolo":
+        "Votre vaisseau est sur Terre : la lumière du Soleil met environ 8 minutes à arriver.",
+    "tb.lab.short":
+        "Labo",
+    "tb.lab.open":
+        "Labo des orbites",
 };
 
 export default fr;
