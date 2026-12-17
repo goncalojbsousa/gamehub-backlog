@@ -2442,9 +2442,9 @@ const pt: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Aberto para estúdios de jogos",
     "roadmap.item.5.0.0.description":
-        "Estúdios vietnamitas enviam jogos, veem seus números e recebem receita; plano Plus para quem quiser apoiar.",
+        "Estúdios vietnamitas enviam jogos de graça e veem os números dos jogadores; um plano Plus para quem quiser apoiar.",
     "roadmap.item.5.0.0.features.1":
-        "Portal de estúdios: envie jogos; o estúdio fica com 65% da receita do tráfego do Game9K",
+        "Portal de estúdios: envio grátis, ainda sem divisão de receita (dito nos termos)",
     "roadmap.item.5.0.0.features.2":
         "Painel para estúdios e teste suave antes de ir para a vitrine",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const pt: Catalogue = {
         "Um toque e já está jogando.",
     "manifesto.studio":
         "Para estúdios: uma linha de SDK dá ao seu jogo pontuações, recordes pessoais e «Desafiar um amigo».",
+    "family.signInText":
+        "Entre para criar ou participar de um grupo familiar.",
+    "gamif.rules.perGameDay":
+        "uma vez por dia por jogo",
+    "gamif.rules.perGameOnce":
+        "uma vez por jogo",
 };
 
 export default pt;

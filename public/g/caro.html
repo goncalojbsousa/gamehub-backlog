@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Cờ caro</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+body { background: radial-gradient(120% 80% at 50% 0%, #3f3a96 0%, #27236a 45%, #1a1740 100%); }
+.hud div { background: linear-gradient(180deg, #3d38a0, #2c2878); border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); transition: box-shadow .2s; }
+.hud div.on { box-shadow: 0 0 0 2px var(--accent), 0 0 18px rgba(251, 191, 36, .45); }
+.hud small { font-size: 13px; }
+.hud b { font-weight: 800; font-size: 22px; }
+.board { display: block; border-radius: 6px; touch-action: manipulation; cursor: pointer; box-shadow: 0 0 0 7px #fef3c7, 0 0 0 9px rgba(180, 120, 40, .35), 0 18px 40px rgba(0, 0, 0, .5); }
+.levels { display: flex; gap: 8px; }
+.levels button { background: rgba(255, 255, 255, .08); padding: 10px 18px; border-radius: 999px; font-weight: 700; min-height: 44px; border: 2px solid rgba(255, 255, 255, .12); }
+.levels button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgba(251, 191, 36, .12); }
+.foot { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 8px max(4px, env(safe-area-inset-bottom)); color: #fde68a; font-size: 15px; font-weight: 600; min-height: 48px; }
+.foot .link { min-height: 44px; white-space: nowrap; }
+.foot .fx-sound { position: static; }
+.demo { display: flex; gap: 2px; }
+.demo i { width: 26px; height: 26px; background: #fffdf6; border-radius: 3px; color: #e11d48; font: 900 20px/26px system-ui, sans-serif; font-style: normal; }
+.side { display: none; }
+.card { background: linear-gradient(180deg, #3d38a0, #2c2878); border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .3); padding: 14px 16px; }
+.card small { display: block; color: var(--soft); font-size: 14px; margin-bottom: 4px; }
+.card b { font-size: 34px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.card span { display: block; font-size: 14px; color: var(--soft); }
+#tally div { display: flex; justify-content: space-between; font-size: 16px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+#tally div.cur { color: var(--accent); font-weight: 800; }
+#recent { margin: 0; padding: 0; list-style: none; font-size: 16px; font-variant-numeric: tabular-nums; min-height: 120px; }
+#recent li { padding: 2px 0; display: flex; gap: 10px; }
+#recent .x { color: #fb7185; font-weight: 900; } #recent .o { color: #60a5fa; font-weight: 900; }
+@media (min-width: 900px) and (min-height: 520px) { .side { display: flex; flex-direction: column; gap: 14px; width: 260px; margin-left: 28px; } }
+@media (max-height: 460px) { .hud { padding: 4px 12px; } .hud b { font-size: 17px; } .hud small { font-size: 12px; } .cover { gap: 6px; } .cover h1 { font-size: 20px; } .demo { display: none; } }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="lvl">-</b></div><div><small id="l2"></small><b id="moves">0</b></div><div id="hT"><small id="l3"></small><b id="turn">-</b></div></div>
+<div class="stage" id="stage"><canvas class="board" id="board" tabindex="0"></canvas>
+<aside class="side" id="side"><div class="card"><small id="sb1"></small><b id="bonus">-</b><span id="bonusNote"></span></div><div class="card"><small id="sb2"></small><div id="tally"></div></div><div class="card"><small id="sb3"></small><ol id="recent"></ol></div></aside></div>
+<div class="foot" id="foot"><span id="msg"></span><button class="link" id="stop"></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="caro.js"></script>
+</body>
+</html>

@@ -2442,9 +2442,9 @@ const en: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Phase 2 · Open to game studios",
     "roadmap.item.5.0.0.description":
-        "Vietnamese studios submit games, see their numbers and earn revenue; a Plus plan for players who want to support.",
+        "Vietnamese studios submit games for free and see their player numbers; a Plus plan for players who want to support.",
     "roadmap.item.5.0.0.features.1":
-        "Studio portal: submit games, studios keep 65% of revenue on Game9K traffic",
+        "Studio portal: free game submission, no revenue share yet (stated in the terms)",
     "roadmap.item.5.0.0.features.2":
         "Studio dashboard and a soft test before going on the shelf",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const en: Catalogue = {
         "One tap to play.",
     "manifesto.studio":
         "For studios: one line of SDK gives your game scores, personal bests and Challenge a friend.",
+    "family.signInText":
+        "Sign in to create or join a family group.",
+    "gamif.rules.perGameDay":
+        "once a day per game",
+    "gamif.rules.perGameOnce":
+        "once per game",
 };
 
 export default en;

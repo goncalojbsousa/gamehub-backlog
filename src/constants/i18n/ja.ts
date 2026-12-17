@@ -2442,9 +2442,9 @@ const ja: Catalogue = {
     "roadmap.item.5.0.0.title":
         "フェーズ2 · ゲームスタジオに開放",
     "roadmap.item.5.0.0.description":
-        "ベトナムのスタジオがゲームを投稿し、数値を見て収益を得る；応援したいプレイヤー向けの Plus。",
+        "ベトナムのスタジオが無料でゲームを提出し、プレイヤーの数字を見られます。応援したいプレイヤー向けに Plus プラン。",
     "roadmap.item.5.0.0.features.1":
-        "スタジオポータル：ゲームを投稿、Game9K流入の収益の65%をスタジオへ",
+        "スタジオポータル：ゲームの提出は無料、収益分配はまだなし（規約に明記）",
     "roadmap.item.5.0.0.features.2":
         "スタジオ用ダッシュボードと棚に並ぶ前のソフトテスト",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const ja: Catalogue = {
         "ワンタップで、すぐ遊べる。",
     "manifesto.studio":
         "スタジオの方へ：SDK を 1 行入れるだけで、スコア、自己ベスト、「友だちに挑戦」が使えます。",
+    "family.signInText":
+        "ログインして家族グループを作成、または参加しましょう。",
+    "gamif.rules.perGameDay":
+        "1ゲームにつき1日1回",
+    "gamif.rules.perGameOnce":
+        "1ゲームにつき1回",
 };
 
 export default ja;

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bắn sao trong vòng tròn</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+body { background: radial-gradient(120% 80% at 50% 0%, #2e2a7a 0%, #1e1b4b 45%, #0d0b26 100%); }
+.hud { padding: 8px 10px 6px; gap: 8px; }
+.hud div { position: relative; background: linear-gradient(180deg, #3d38a0, #2a2672); border-radius: 14px; padding: 5px 8px 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .14); }
+.hud small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.hud b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.hud i { position: absolute; left: 10px; right: 10px; bottom: 4px; height: 4px; background: rgba(0, 0, 0, .3); border-radius: 2px; overflow: hidden; }
+.hud i span { display: block; height: 100%; width: 0; border-radius: 2px; background: linear-gradient(90deg, #a78bfa, #fbbf24); transition: width .2s; }
+.hud #lifebar { width: 100%; background: linear-gradient(90deg, #34d399, #7dd3fc); }
+.hud .low #lifebar { background: #fb7185; }
+.hud .low b { color: var(--bad); }
+.stage { padding: 0 6px; }
+#view { position: absolute; inset: 0 6px; width: calc(100% - 12px); height: 100%; display: block; touch-action: none; cursor: crosshair; background: #0d0b26; border-radius: 16px; box-shadow: 0 0 0 1px rgba(196, 181, 253, .25), 0 10px 30px rgba(0, 0, 0, .45); }
+.cover { border-radius: 16px; margin: 0 6px; background: radial-gradient(40% 40% at 50% 50%, rgba(20, 17, 58, .8), rgba(13, 11, 38, .25)); }
+.cover p { color: #ddd6fe; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+.cover h1 { font-size: 28px; font-weight: 800; letter-spacing: .01em; text-shadow: 0 0 18px rgba(167, 139, 250, .7); }
+.ctl { display: flex; gap: 12px; justify-content: center; }
+.ctl > div { width: 150px; background: rgba(13, 11, 38, .8); border: 1px solid rgba(196, 181, 253, .3); border-radius: 14px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ctl svg { width: 56px; height: 56px; }
+.ctl span { font-size: 14px; line-height: 1.3; color: var(--ink); }
+.ctl .keys { display: grid; grid-template-columns: repeat(3, 22px); gap: 3px; height: 56px; align-content: center; }
+.ctl kbd { display: grid; place-items: center; height: 22px; border-radius: 5px; background: #f5f3ff; color: #1e1b4b; font: 800 12px system-ui, sans-serif; box-shadow: 0 2px 0 #a78bfa; }
+.pause { position: absolute; inset: 0 6px; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(20, 17, 58, .82); border-radius: 16px; text-align: center; padding: 16px; }
+.pause[hidden] { display: none; }
+.pause h2 { margin: 0; font-size: 26px; font-weight: 800; }
+.pause p { margin: 0; color: var(--soft); }
+.foot { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 6px 0 max(6px, env(safe-area-inset-bottom)); }
+.foot .link { min-height: 44px; }
+.foot .fx-sound { position: static; }
+@media (max-height: 520px) {
+    .hud { padding: 4px 8px 4px; }
+    .hud div { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 2px 6px 7px; }
+    .hud b { font-size: 17px; }
+    .foot { padding: 2px 0; }
+    .foot .link { min-height: 36px; padding: 2px 8px; }
+    .foot .fx-sound { width: 36px; height: 36px; font-size: 17px; }
+    .cover { gap: 8px; padding: 10px; }
+    .cover h1 { font-size: 22px; }
+    .ctl > div { flex-direction: row; width: auto; padding: 4px 10px; }
+    .ctl svg, .ctl .keys { width: 40px; height: 40px; }
+    .ctl .keys { grid-template-columns: repeat(3, 14px); gap: 2px; }
+    .ctl kbd { height: 14px; font-size: 9px; }
+    .cover .go { padding: 10px 30px; }
+}
+</style>
+</head>
+<body>
+<div class="hud">
+    <div><small id="l1"></small><b id="score">0</b></div>
+    <div><small id="l2"></small><b id="level">1</b><i><span id="prog"></span></i></div>
+    <div><small id="l3"></small><b id="life">100%</b><i><span id="lifebar"></span></i></div>
+</div>
+<div class="stage">
+    <canvas id="view"></canvas>
+    <div class="pause" id="pause" hidden><h2 id="pauseTitle"></h2><p id="pauseText"></p><button class="go" id="resume"></button></div>
+</div>
+<div class="foot"><button class="link" id="stop"></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="star-raid.js"></script>
+</body>
+</html>

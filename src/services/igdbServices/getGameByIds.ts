@@ -1,5 +1,6 @@
 'use server'
 
+import { safeGames } from './content-filter';
 import { checkRateLimit } from "@/src/utils/rateLimit";
 import { headers } from "next/headers";
 import { fetchAllDeals } from "@/src/services/cheapsharkServices/getAllDeals";
@@ -68,6 +69,7 @@ export const fetchGameDetailsByIds = async (gameIds: number[]) => {
                 total_rating, 
                 websites.url,
                 websites.type,
+                themes.name,
                 slug;
             where id = (${gameIds.join(', ')});
             limit ${numberOfGames};
@@ -78,7 +80,7 @@ export const fetchGameDetailsByIds = async (gameIds: number[]) => {
             throw new Error('Failed to fetch game details from IGDB');
         }
 
-        const data: Game[] = await response.json();
+        const data: Game[] = safeGames<Game>(await response.json());
 
         // EXTRACT STEAM APP IDS
         const steamIds = data.flatMap((game: Game) => {

@@ -88,5 +88,7 @@ test('the studio check reads only real SDK messages', () => {
     const end = { type: 'round_end', at: 2, score: 5 } as const;
     assert.deepEqual(inspect(url, 900, [start, end, start]), { https: 'pass', load: 'pass', start: 'pass', end: 'pass', order: 'pass' });
     assert.equal(inspect(url, 6_000, [start, start]).order, 'fail');
+    // Automatic mode can start a round and never end it (a round under 10 s): no pass on a start alone.
+    assert.deepEqual(inspect(url, 900, [start]), { https: 'pass', load: 'pass', start: 'pass', end: 'wait', order: 'wait' });
     assert.equal(inspect(url, 6_000, []).load, 'fail');
 });

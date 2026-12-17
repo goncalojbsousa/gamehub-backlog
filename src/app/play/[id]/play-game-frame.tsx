@@ -377,7 +377,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </div>
                             <div>
                                 <h3 className="mb-2 font-medium text-color_text">{t('play.sourceLabel')}</h3>
-                                <p className="text-sm text-color_text_sec">{credit?.studio ?? t('play.sourceArcade')}</p>
+                                <p className="text-sm text-color_text_sec">{credit?.studio ?? (isOwnGame(game.id) ? 'Game9K' : t('play.sourceArcade'))}</p>
                                 <p className="mt-1 text-xs text-color_text_sec">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</p>
                                 {credit?.licence && credit.sourceUrl ? (
                                     <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-flex min-h-11 items-center text-sm text-color_accent underline underline-offset-4">

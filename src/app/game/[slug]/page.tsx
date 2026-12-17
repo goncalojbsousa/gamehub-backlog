@@ -11,6 +11,8 @@ import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
 import { playNowGames } from "@/src/lib/shelves/server";
 import { targetWhere } from "@/src/lib/gameTarget";
+import { getPlayComboGame } from "@/src/data/playcombo-games";
+import { playPath } from "@/src/data/own-games";
 
 // USE CACHE TO REQUEST IGDB ONLY 1 TIME
 /** `undefined`: IGDB has no such game. `null`: IGDB could not be asked. */
@@ -69,5 +71,7 @@ export default async function GamePageServer({ params }: { params: Promise<{ slu
     }
 
     const userGameStatus = game.id ? await getGameStatus(game.id) : null;
-    return <GamePage game={game} userGameStatus={userGameStatus} />;
+    // An IGDB page whose slug is also a catalogue game: offer to play it here.
+    const playable = getPlayComboGame(slug);
+    return <GamePage game={game} userGameStatus={userGameStatus} playHref={playable ? playPath(playable.id) : null} />;
 }

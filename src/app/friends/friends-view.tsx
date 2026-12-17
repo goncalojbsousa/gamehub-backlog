@@ -85,7 +85,7 @@ function Friends({ kind }: { kind: GroupKind }) {
             <div className="container mx-auto max-w-2xl px-4 py-6">
                 <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
                 <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
-                <SignInNeeded next={next} />
+                <SignInNeeded next={next} family={family} />
             </div>
         );
     }

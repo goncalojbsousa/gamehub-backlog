@@ -18,7 +18,7 @@ const INVESTORS = {
             ['Đang chạy thật', '{count} game chơi ngay, 12 ngôn ngữ, điểm chất lượng tính từ lượt chơi thật và cổng studio từ khâu gửi game đến khâu duyệt.'],
             ['Lý do để quay lại', 'Một tiến trình chung cho mọi game: cấp độ, kỹ năng, chuỗi ngày, nhóm bạn. Chơi game nào cũng được cộng.'],
             ['Khó thay bằng cổng khác', 'Cả nhà cùng một nhóm, cha mẹ có nhãn tuổi và giới hạn giờ chơi theo luật Việt Nam.'],
-            ['Doanh thu', 'Hiện chưa thu tiền người chơi. Studio đã đưa được kế hoạch từng phiên bản lên Launchpad. Đang chuẩn bị: chia doanh thu với studio và nhận tiền ủng hộ qua đơn vị có giấy phép.'],
+            ['Doanh thu', 'Hiện chưa thu tiền người chơi. Studio có thể đưa kế hoạch từng phiên bản lên Launchpad. Đang chuẩn bị: chia doanh thu với studio và nhận tiền ủng hộ qua đơn vị có giấy phép.'],
         ],
         note: 'Chúng tôi không đăng số người dùng ước đoán; số liệu thật gửi theo yêu cầu qua email bên dưới. Trang này chỉ để giới thiệu, không phải lời chào bán chứng khoán.',
     },

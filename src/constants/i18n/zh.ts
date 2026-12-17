@@ -2442,9 +2442,9 @@ const zh: Catalogue = {
     "roadmap.item.5.0.0.title":
         "第二阶段 · 向游戏工作室开放",
     "roadmap.item.5.0.0.description":
-        "越南工作室提交游戏、查看数据并获得收入；为想支持的玩家推出 Plus 方案。",
+        "越南游戏工作室免费提交游戏并查看玩家数据；为愿意支持的玩家提供 Plus 方案。",
     "roadmap.item.5.0.0.features.1":
-        "工作室门户：提交游戏，Game9K 流量收入工作室得 65%",
+        "工作室入口：免费提交游戏，暂不分成（条款中已写明）",
     "roadmap.item.5.0.0.features.2":
         "工作室数据面板和上架前的软测试",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const zh: Catalogue = {
         "一点即玩。",
     "manifesto.studio":
         "致工作室：一行 SDK，让你的游戏拥有分数、个人纪录和“挑战好友”。",
+    "family.signInText":
+        "登录以创建或加入家庭群组。",
+    "gamif.rules.perGameDay":
+        "每款游戏每天 1 次",
+    "gamif.rules.perGameOnce":
+        "每款游戏 1 次",
 };
 
 export default zh;

@@ -2442,9 +2442,9 @@ const fr: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Phase 2 · Ouverture aux studios",
     "roadmap.item.5.0.0.description":
-        "Les studios vietnamiens soumettent leurs jeux, voient leurs chiffres et touchent des revenus ; une offre Plus pour qui veut soutenir.",
+        "Les studios vietnamiens soumettent leurs jeux gratuitement et voient les chiffres de leurs joueurs ; une offre Plus pour qui veut soutenir.",
     "roadmap.item.5.0.0.features.1":
-        "Portail studio : soumettez vos jeux, 65 % des revenus du trafic Game9K pour le studio",
+        "Portail studio : soumission gratuite, pas encore de partage des revenus (indiqué dans les conditions)",
     "roadmap.item.5.0.0.features.2":
         "Tableau de bord studio et test discret avant la mise en rayon",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const fr: Catalogue = {
         "Une touche, et on joue.",
     "manifesto.studio":
         "Pour les studios : une ligne de SDK donne à votre jeu des scores, des records personnels et « Défier un ami ».",
+    "family.signInText":
+        "Connectez-vous pour créer ou rejoindre un groupe familial.",
+    "gamif.rules.perGameDay":
+        "une fois par jour et par jeu",
+    "gamif.rules.perGameOnce":
+        "une fois par jeu",
 };
 
 export default fr;

@@ -82,6 +82,8 @@ export function ProgressPanel() {
                                 {t(`gamif.event.${rule.type}` as Parameters<typeof t>[0])}
                                 {rule.dailyCap !== null ? (
                                     <span className="text-color_text_sec"> · {t('gamif.rules.cap', { cap: rule.dailyCap })}</span>
+                                ) : rule.perGame ? (
+                                    <span className="text-color_text_sec"> · {t(rule.perGame === 'day' ? 'gamif.rules.perGameDay' : 'gamif.rules.perGameOnce')}</span>
                                 ) : null}
                             </span>
                             <span className="shrink-0 font-semibold text-color_accent">+{rule.xp} XP</span>
