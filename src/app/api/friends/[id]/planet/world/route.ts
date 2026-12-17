@@ -10,9 +10,10 @@ type Ctx = { params: Promise<{ id: string }> };
 const noStore = { 'Cache-Control': 'private, no-store' };
 
 /**
- * GET /api/friends/[id]/planet/world — S9 · Xưởng hành tinh: the group's terrarium, its XP
- * and whether the caller may edit it. Members always; anyone else only for a friend group
- * shown on the 9K map (read-only). Signing in is not needed to look at such a planet.
+ * GET /api/friends/[id]/planet/world — H2 · Trái Đất và xưởng: the group's Earth, its stage 1
+ * progress (XP, target, best share reached) and whether the caller may edit it. Members always;
+ * anyone else only for a friend group shown on the 9K map (read-only). Signing in is not needed
+ * to look at such a planet.
  */
 export async function GET(_request: Request, { params }: Ctx) {
     const { id } = await params;
@@ -28,9 +29,10 @@ export async function GET(_request: Request, { params }: Ctx) {
 }
 
 /**
- * PUT /api/friends/[id]/planet/world { rev, world } — members only. Every tool, theme, time,
- * ring and space slot in `world` must be open for the group's XP (checked here, not trusted
- * from the page); at most 64 KiB. 409 when another member saved since `rev`.
+ * PUT /api/friends/[id]/planet/world { rev, world } — members only. The planet is always the
+ * Earth; every tool, time, name and action in `world` must be open for the group's share of
+ * stage 1 (checked in `saveWorkshop`, not trusted from the page); at most 64 KiB. 409 when
+ * another member saved since `rev`.
  */
 export async function PUT(request: Request, { params }: Ctx) {
     const { id } = await params;
