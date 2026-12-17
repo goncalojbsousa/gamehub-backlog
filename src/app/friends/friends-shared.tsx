@@ -47,11 +47,11 @@ export async function api<T>(url: string, init?: RequestInit): Promise<{ ok: boo
     return { ok: res.ok, status: res.status, data };
 }
 
-export function SignInNeeded({ next }: { next: string }) {
+export function SignInNeeded({ next, family = false }: { next: string; family?: boolean }) {
     const { t } = useLanguage();
     return (
         <div className={`${card} mt-6 text-center`}>
-            <p className="text-color_text">{t('friends.signInText')}</p>
+            <p className="text-color_text">{t(family ? 'family.signInText' : 'friends.signInText')}</p>
             <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(next)}`} className={`${primary} mt-4 inline-block`}>
                 {t('nav.signIn')}
             </Link>

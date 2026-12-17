@@ -2442,9 +2442,9 @@ const ko: Catalogue = {
     "roadmap.item.5.0.0.title":
         "2단계 · 게임 스튜디오에 개방",
     "roadmap.item.5.0.0.description":
-        "베트남 스튜디오가 게임을 제출하고 지표를 보고 수익을 얻어요; 응원하고 싶은 플레이어를 위한 Plus.",
+        "베트남 스튜디오가 무료로 게임을 제출하고 플레이어 수치를 봅니다. 응원하고 싶은 플레이어를 위한 Plus 요금제.",
     "roadmap.item.5.0.0.features.1":
-        "스튜디오 포털: 게임 제출, Game9K 트래픽 수익의 65%는 스튜디오에",
+        "스튜디오 포털: 게임 제출 무료, 아직 수익 배분 없음(약관에 명시)",
     "roadmap.item.5.0.0.features.2":
         "스튜디오 대시보드와 진열 전 소프트 테스트",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const ko: Catalogue = {
         "한 번 탭하면 바로 플레이.",
     "manifesto.studio":
         "스튜디오를 위해: SDK 한 줄이면 게임에 점수, 개인 기록, ‘친구에게 도전’이 생깁니다.",
+    "family.signInText":
+        "로그인하여 가족 그룹을 만들거나 참여하세요.",
+    "gamif.rules.perGameDay":
+        "게임당 하루 1회",
+    "gamif.rules.perGameOnce":
+        "게임당 1회",
 };
 
 export default ko;

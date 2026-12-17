@@ -2442,9 +2442,9 @@ const es: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Abierto a estudios de juegos",
     "roadmap.item.5.0.0.description":
-        "Los estudios vietnamitas envían juegos, ven sus datos y ganan ingresos; plan Plus para quien quiera apoyar.",
+        "Los estudios vietnamitas envían juegos gratis y ven los datos de sus jugadores; un plan Plus para quien quiera apoyar.",
     "roadmap.item.5.0.0.features.1":
-        "Portal de estudios: envía juegos; el estudio recibe el 65% de los ingresos del tráfico de Game9K",
+        "Portal de estudios: envío gratis, aún sin reparto de ingresos (así lo dicen los términos)",
     "roadmap.item.5.0.0.features.2":
         "Panel para estudios y prueba suave antes de publicar",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const es: Catalogue = {
         "Un toque y a jugar.",
     "manifesto.studio":
         "Para estudios: una línea de SDK da a tu juego puntuaciones, récords personales y «Reta a un amigo».",
+    "family.signInText":
+        "Inicia sesión para crear o unirte a un grupo familiar.",
+    "gamif.rules.perGameDay":
+        "una vez al día por juego",
+    "gamif.rules.perGameOnce":
+        "una vez por juego",
 };
 
 export default es;

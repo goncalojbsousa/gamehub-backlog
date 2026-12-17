@@ -2442,9 +2442,9 @@ const it: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Aperto agli studi di giochi",
     "roadmap.item.5.0.0.description":
-        "Gli studi vietnamiti inviano giochi, vedono i dati e guadagnano; piano Plus per chi vuole sostenere.",
+        "Gli studi vietnamiti inviano giochi gratis e vedono i dati dei giocatori; un piano Plus per chi vuole sostenerci.",
     "roadmap.item.5.0.0.features.1":
-        "Portale studi: invia giochi, allo studio il 65% dei ricavi dal traffico Game9K",
+        "Portale studi: invio gratuito, ancora nessuna ripartizione dei ricavi (indicato nei termini)",
     "roadmap.item.5.0.0.features.2":
         "Dashboard per studi e test leggero prima dello scaffale",
     "roadmap.item.5.0.0.features.3":
@@ -4301,6 +4301,12 @@ const it: Catalogue = {
         "Un tocco e si gioca.",
     "manifesto.studio":
         "Per gli studi: una riga di SDK dà al tuo gioco punteggi, record personali e «Sfida un amico».",
+    "family.signInText":
+        "Accedi per creare o unirti a un gruppo di famiglia.",
+    "gamif.rules.perGameDay":
+        "una volta al giorno per gioco",
+    "gamif.rules.perGameOnce":
+        "una volta per gioco",
 };
 
 export default it;

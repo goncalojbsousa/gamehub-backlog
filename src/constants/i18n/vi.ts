@@ -2444,9 +2444,9 @@ const vi = {
     "roadmap.item.5.0.0.title":
         "Giai đoạn 2 · Mở cho studio game",
     "roadmap.item.5.0.0.description":
-        "Studio game Việt nộp game, xem số liệu và nhận doanh thu; gói Plus cho người chơi muốn ủng hộ.",
+        "Studio game Việt nộp game miễn phí và xem số liệu người chơi; gói Plus cho người chơi muốn ủng hộ.",
     "roadmap.item.5.0.0.features.1":
-        "Cổng Studio: nộp game, studio nhận 65% doanh thu trên lưu lượng Game9K",
+        "Cổng Studio: nộp game miễn phí, chưa chia doanh thu (điều khoản ghi rõ)",
     "roadmap.item.5.0.0.features.2":
         "Bảng số liệu cho studio và thử nghiệm mềm trước khi lên kệ",
     "roadmap.item.5.0.0.features.3":
@@ -4303,6 +4303,12 @@ const vi = {
         "Một chạm là chơi.",
     "manifesto.studio":
         "Với studio: một dòng SDK là game có điểm, kỷ lục và Thách bạn.",
+    "family.signInText":
+        "Đăng nhập để tạo hoặc vào nhóm gia đình.",
+    "gamif.rules.perGameDay":
+        "mỗi game 1 lần/ngày",
+    "gamif.rules.perGameOnce":
+        "mỗi game 1 lần",
 };
 
 export type TranslationKey = keyof typeof vi;

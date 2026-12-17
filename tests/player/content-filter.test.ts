@@ -31,3 +31,9 @@ test('the shared page background is Game9K art, not a game screenshot', () => {
     // The old 3840x2160 file was a scene from a commercial game.
     assert.ok(readFileSync('public/login-bg.webp').length < 60_000);
 });
+
+test('the search filters do not offer the blocked themes', async () => {
+    const { themes } = await import('../../src/constants/themes');
+    const { BLOCKED_THEMES } = await import('../../src/services/igdbServices/content-filter');
+    for (const theme of themes) assert.ok(!BLOCKED_THEMES.has(theme), theme);
+});

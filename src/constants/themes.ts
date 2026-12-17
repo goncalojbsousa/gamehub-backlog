@@ -5,8 +5,9 @@
  * Includes various genres from action to educational content
  */
 export const themes = [
-    "Action", "Fantasy", "Science fiction", "Horror", "Thriller", "Survival", "Historical", 
+    "Action", "Fantasy", "Science fiction", "Thriller", "Survival", "Historical", 
     "Stealth", "Comedy", "Business", "Drama", "Non-fiction", "Sandbox", "Educational", 
     "Kids", "Open world", "Warfare", "Party", "4X (explore, expand, exploit, and exterminate)", 
-    "Erotic", "Mystery", "Romance"
+    "Mystery", "Romance"
 ];
+// Erotic and Horror are never offered: content-filter.ts leaves those games out everywhere.
