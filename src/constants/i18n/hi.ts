@@ -4275,6 +4275,100 @@ const hi: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "नया समूह अपनी यात्रा पृथ्वी से शुरू करता है।",
+    "j4.settings.family":
+        "परिवार समूह का कोई अभिवादन नहीं होता और वह 9K मानचित्र पर कभी नहीं दिखता।",
+    "j4.stage.earth":
+        "पृथ्वी",
+    "j4.stage.moon":
+        "चंद्रमा",
+    "j4.stage.mars":
+        "मंगल",
+    "j4.stage.venus":
+        "शुक्र",
+    "j4.stage.mercury":
+        "बुध",
+    "j4.stage.jupiter":
+        "बृहस्पति",
+    "j4.stage.saturn":
+        "शनि",
+    "j4.stage.uranus":
+        "अरुण (यूरेनस)",
+    "j4.stage.neptune":
+        "वरुण (नेप्च्यून)",
+    "j4.stage.sun":
+        "सूर्य",
+    "j4.stage.finished":
+        "सीज़न 1 पूरा",
+    "j4.universe.intro":
+        "हर समूह एक यान है जो सौरमंडल के 10 पड़ावों से गुज़रता है। यहाँ हर पड़ाव पर यानों की संख्या है।",
+    "j4.universe.road":
+        "10 पड़ावों का रास्ता",
+    "j4.universe.total":
+        "{n} यान यात्रा पर",
+    "j4.universe.ships":
+        "यान",
+    "j4.universe.stage":
+        "पड़ाव {n} · {name}",
+    "j4.universe.building":
+        "यान बनाया जा रहा है",
+    "j4.universe.expected":
+        "अनुमानित {date}",
+    "j4.universe.stageNo":
+        "पड़ाव {n}",
+    "j4.universe.buildingShort":
+        "निर्माण जारी",
+    "j4.universe.roadNote":
+        "यानों में दोस्तों के समूह, परिवार समूह और अकेले खिलाड़ी शामिल हैं। केवल कुल गिनती दिखती है, किसी का नाम नहीं।",
+    "j4.universe.stamps":
+        "मुहरें: {done}/{all} पड़ाव",
+    "j4.universe.sort.stage":
+        "सबसे आगे",
+    "j4.universe.groupsTitle":
+        "मानचित्र पर दोस्तों के समूह",
+    "j4.universe.groupsNote":
+        "केवल वे दोस्तों के समूह जिन्होंने “मानचित्र पर दिखाएँ” चालू किया है। परिवार समूह कभी नहीं दिखते।",
+    "j4.universe.empty":
+        "अभी तक किसी दोस्तों के समूह ने मानचित्र पर दिखना चालू नहीं किया है।",
+    "j4.universe.signIn":
+        "मानचित्र पर दोस्तों के समूह देखने और दिल देने के लिए साइन इन करें।",
+    "j4.decor.noel":
+        "🎄 क्रिसमस की सजावट",
+    "j4.decor.tet":
+        "🌸 चंद्र नववर्ष की सजावट",
+    "j4.decor.trungthu":
+        "🏮 मध्य-शरद उत्सव की सजावट",
+    "j4.decor.until":
+        "{date} के बाद अपने-आप हट जाएँगी",
+    "j4.decor.item.fir_star":
+        "तारे वाला देवदार",
+    "j4.decor.item.roof_snow":
+        "छतों पर बर्फ़",
+    "j4.decor.item.string_lights":
+        "टिमटिमाती लड़ियाँ",
+    "j4.decor.item.mai_tree":
+        "पीला खुबानी फूल",
+    "j4.decor.item.dao_tree":
+        "गुलाबी आड़ू फूल",
+    "j4.decor.item.red_lanterns":
+        "लाल लालटेन",
+    "j4.decor.item.star_lantern":
+        "तारे वाली लालटेन",
+    "j4.decor.item.mooncake":
+        "मूनकेक",
+    "j4.decor.item.full_moon":
+        "पूर्णिमा का चाँद",
+    "j4.story.progress":
+        "{done}/{all} पड़ाव पूरे",
+    "j4.story.locked":
+        "यान के पड़ाव {n}: {name} पहुँचने पर खुलेगा",
+    "j4.story.lockedText":
+        "यह अध्याय तब खुलेगा जब समूह का यान पड़ाव {n}: {name} पहुँचेगा।",
+    "j4.story.nextAt":
+        "अगला अध्याय तब खुलेगा जब यान पड़ाव {n}: {name} पहुँचेगा। साथ खेलकर XP जोड़ें।",
+    "j4.story.allOpen":
+        "समूह ने अभी तक के सभी अध्याय खोल लिए हैं। नए अध्याय नए पड़ावों के साथ आएँगे।",
     "s7.badges.title":
         "समूह बैज",
     "s7.badges.planet":

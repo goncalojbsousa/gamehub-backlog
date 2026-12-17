@@ -4275,6 +4275,100 @@ const ar: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "تبدأ المجموعة الجديدة رحلتها من الأرض.",
+    "j4.settings.family":
+        "لا تحتوي مجموعة العائلة على تحية ولا تظهر أبدًا على خريطة 9K.",
+    "j4.stage.earth":
+        "الأرض",
+    "j4.stage.moon":
+        "القمر",
+    "j4.stage.mars":
+        "المريخ",
+    "j4.stage.venus":
+        "الزهرة",
+    "j4.stage.mercury":
+        "عطارد",
+    "j4.stage.jupiter":
+        "المشتري",
+    "j4.stage.saturn":
+        "زحل",
+    "j4.stage.uranus":
+        "أورانوس",
+    "j4.stage.neptune":
+        "نبتون",
+    "j4.stage.sun":
+        "الشمس",
+    "j4.stage.finished":
+        "اكتمل الموسم 1",
+    "j4.universe.intro":
+        "كل مجموعة سفينة تعبر المراحل العشر للمجموعة الشمسية. هنا عدد السفن في كل مرحلة.",
+    "j4.universe.road":
+        "طريق المراحل العشر",
+    "j4.universe.total":
+        "{n} سفينة في الرحلة",
+    "j4.universe.ships":
+        "سفينة",
+    "j4.universe.stage":
+        "المرحلة {n} · {name}",
+    "j4.universe.building":
+        "السفينة قيد البناء",
+    "j4.universe.expected":
+        "متوقع {date}",
+    "j4.universe.stageNo":
+        "المرحلة {n}",
+    "j4.universe.buildingShort":
+        "قيد البناء",
+    "j4.universe.roadNote":
+        "السفن هي مجموعات الأصدقاء ومجموعات العائلة واللاعبون المنفردون. نعرض المجموع فقط، دون أي أسماء.",
+    "j4.universe.stamps":
+        "الأختام: {done}/{all} مراحل",
+    "j4.universe.sort.stage":
+        "الأبعد",
+    "j4.universe.groupsTitle":
+        "مجموعات الأصدقاء على الخريطة",
+    "j4.universe.groupsNote":
+        "فقط مجموعات الأصدقاء التي فعّلت «إظهار على الخريطة». مجموعات العائلة لا تظهر أبدًا.",
+    "j4.universe.empty":
+        "لم تفعّل أي مجموعة أصدقاء الظهور على الخريطة بعد.",
+    "j4.universe.signIn":
+        "سجّل الدخول لرؤية مجموعات الأصدقاء على الخريطة وإهداء القلوب.",
+    "j4.decor.noel":
+        "🎄 زينة عيد الميلاد",
+    "j4.decor.tet":
+        "🌸 زينة رأس السنة القمرية",
+    "j4.decor.trungthu":
+        "🏮 زينة منتصف الخريف",
+    "j4.decor.until":
+        "تُزال تلقائيًا بعد {date}",
+    "j4.decor.item.fir_star":
+        "شجرة صنوبر بنجمة",
+    "j4.decor.item.roof_snow":
+        "ثلج على الأسطح",
+    "j4.decor.item.string_lights":
+        "أضواء متلألئة",
+    "j4.decor.item.mai_tree":
+        "زهر المشمش الأصفر",
+    "j4.decor.item.dao_tree":
+        "زهر الخوخ الوردي",
+    "j4.decor.item.red_lanterns":
+        "فوانيس حمراء",
+    "j4.decor.item.star_lantern":
+        "فوانيس النجمة",
+    "j4.decor.item.mooncake":
+        "كعك القمر",
+    "j4.decor.item.full_moon":
+        "البدر",
+    "j4.story.progress":
+        "أُنجزت {done}/{all} مراحل",
+    "j4.story.locked":
+        "يُفتح عندما تصل السفينة إلى المرحلة {n}: {name}",
+    "j4.story.lockedText":
+        "يُفتح هذا الفصل عندما تصل سفينة المجموعة إلى المرحلة {n}: {name}.",
+    "j4.story.nextAt":
+        "يُفتح الفصل التالي عندما تصل السفينة إلى المرحلة {n}: {name}. العبوا معًا لإضافة XP.",
+    "j4.story.allOpen":
+        "فتحت المجموعة كل الفصول المتاحة حتى الآن. تأتي فصول جديدة مع المراحل الجديدة.",
     "s7.badges.title":
         "شارات المجموعة",
     "s7.badges.planet":

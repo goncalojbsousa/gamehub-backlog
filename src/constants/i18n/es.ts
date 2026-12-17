@@ -4275,6 +4275,100 @@ const es: Catalogue = {
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    "j4.friends.newEarth":
+        "Un grupo nuevo empieza su viaje desde la Tierra.",
+    "j4.settings.family":
+        "Un grupo familiar no tiene saludo y nunca aparece en el mapa 9K.",
+    "j4.stage.earth":
+        "La Tierra",
+    "j4.stage.moon":
+        "La Luna",
+    "j4.stage.mars":
+        "Marte",
+    "j4.stage.venus":
+        "Venus",
+    "j4.stage.mercury":
+        "Mercurio",
+    "j4.stage.jupiter":
+        "Júpiter",
+    "j4.stage.saturn":
+        "Saturno",
+    "j4.stage.uranus":
+        "Urano",
+    "j4.stage.neptune":
+        "Neptuno",
+    "j4.stage.sun":
+        "El Sol",
+    "j4.stage.finished":
+        "Temporada 1 completada",
+    "j4.universe.intro":
+        "Cada grupo es una nave que recorre las 10 etapas del sistema solar. Aquí ves cuántas naves hay en cada etapa.",
+    "j4.universe.road":
+        "El camino de 10 etapas",
+    "j4.universe.total":
+        "{n} naves en el viaje",
+    "j4.universe.ships":
+        "naves",
+    "j4.universe.stage":
+        "Etapa {n} · {name}",
+    "j4.universe.building":
+        "La nave se está construyendo",
+    "j4.universe.expected":
+        "Prevista {date}",
+    "j4.universe.stageNo":
+        "Etapa {n}",
+    "j4.universe.buildingShort":
+        "En construcción",
+    "j4.universe.roadNote":
+        "Las naves son grupos de amigos, grupos familiares y jugadores en solitario. Solo se cuentan totales; no se muestran nombres.",
+    "j4.universe.stamps":
+        "Sellos: {done}/{all} etapas",
+    "j4.universe.sort.stage":
+        "Más avanzados",
+    "j4.universe.groupsTitle":
+        "Grupos de amigos en el mapa",
+    "j4.universe.groupsNote":
+        "Solo grupos de amigos que activaron «Mostrar en el mapa». Los grupos familiares nunca aparecen.",
+    "j4.universe.empty":
+        "Ningún grupo de amigos se muestra en el mapa todavía.",
+    "j4.universe.signIn":
+        "Inicia sesión para ver los grupos de amigos en el mapa y dar corazones.",
+    "j4.decor.noel":
+        "🎄 Adornos de Navidad",
+    "j4.decor.tet":
+        "🌸 Adornos del Año Nuevo Lunar",
+    "j4.decor.trungthu":
+        "🏮 Adornos del Medio Otoño",
+    "j4.decor.until":
+        "Se guardan después del {date}",
+    "j4.decor.item.fir_star":
+        "Abeto con estrella",
+    "j4.decor.item.roof_snow":
+        "Nieve en los tejados",
+    "j4.decor.item.string_lights":
+        "Guirnaldas de luces",
+    "j4.decor.item.mai_tree":
+        "Flor de albaricoque amarilla",
+    "j4.decor.item.dao_tree":
+        "Flor de melocotonero rosa",
+    "j4.decor.item.red_lanterns":
+        "Farolillos rojos",
+    "j4.decor.item.star_lantern":
+        "Farolillos de estrella",
+    "j4.decor.item.mooncake":
+        "Pasteles de luna",
+    "j4.decor.item.full_moon":
+        "Luna llena",
+    "j4.story.progress":
+        "{done}/{all} etapas completadas",
+    "j4.story.locked":
+        "Se abre cuando la nave llegue a la etapa {n}: {name}",
+    "j4.story.lockedText":
+        "Este capítulo se abre cuando la nave del grupo llegue a la etapa {n}: {name}.",
+    "j4.story.nextAt":
+        "El próximo capítulo se abre cuando la nave llegue a la etapa {n}: {name}. Jugad juntos para sumar XP.",
+    "j4.story.allOpen":
+        "El grupo ha abierto todos los capítulos por ahora. Llegarán capítulos nuevos con las etapas nuevas.",
     "s7.badges.title":
         "Insignias de grupo",
     "s7.badges.planet":
