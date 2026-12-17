@@ -24,6 +24,22 @@ Ngày 16/12/2026 đã mở cả 268 game GamePix ở cỡ màn hình điện tho
 
 **Giới hạn cần nhớ:** chưa ai chơi hết từng game. Trang `/parents` nói rõ điều này.
 
+## Đợt S14: đua xe và hành động không máu me (17/12/2026)
+
+Tester 15 tuổi tìm "bắn súng" ra 0 game, mục Đua xe chỉ 20 game. Thêm 40 game GamePix (danh sách `ACTION_RACING` trong `tools/catalog/editorial.mjs`):
+
+| Thể loại | Số game | Ví dụ |
+|---|---|---|
+| Đua xe | 22 (đua xe 20 → 42) | Mini Car Racing, Kart Racer Vs, Hill Racing, Moto Fury, GT Formula Championship |
+| Bắn súng (không máu me, 12+) | 17 (0 → 17) | Star Wing, Super Pork, Stellar Guardian, Space Defender, Tiny Crash Fighters Pro, Tiny Archer |
+| Arcade | 1 | Rocket Action |
+
+- **Bắn súng ở đây là game bắn không máu me:** bắn phi thuyền, máy bay, người ngoài hành tinh, robot, cỗ máy đồ chơi, bia; có một trận ná cao su hoạt hình. Không game nào chĩa súng vào người, không máu, không chiến tranh thật, không đuổi bắt cảnh sát. Cả mục Bắn súng là 12+ (`src/data/age-ratings.ts`).
+- Cách chọn: điểm chất lượng q của feed GamePix (chủ yếu q ≥ 0,6), rồi đọc tên, mô tả và xem bìa từng game. Đợt này **chưa có số phiếu thích** và **chưa kiểm cờ "chạy trên điện thoại"** của GamePix, vì phiên làm việc không vào được `api.gamepix.com`; cần chạy lại `curate.mjs` khi có mạng để xác nhận.
+- Từ khoá tìm kiếm (`src/lib/arcadeWords.ts`): "bắn súng", "bắn nhau", "game bắn", "bắn vũ trụ", "phi thuyền", "xe tăng", "đối kháng", "hành động", "đua xe".
+- Migration `20270103090000_s14_action_racing` cho mỗi game một dòng GameCuration (kệ SHELF, kỹ năng Phản xạ, bắn súng 12+).
+- Game đọc rồi bỏ: game đuổi bắt cảnh sát (Val d'Agri Race, Furious Speed, Speed Racer, Car Chase Parking, Pato vs Cops), chiến tranh thật (Air Wars, 1945 Air Force, Battalion Commander, Delta Force), đánh nhau đường phố hay MMA, nhái thương hiệu (Drive Mad 2, Tokyo Drift, Brotato, Spiderlox, Hugi Wugi, 456 Squid, Mcraft/ParkourCraft), và game không có mô tả.
+
 ## Chạy lại
 
 ```bash
