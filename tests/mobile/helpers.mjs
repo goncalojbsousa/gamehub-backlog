@@ -96,27 +96,33 @@ export async function firstGamePath(page) {
  * Pretends a soft keyboard of `keyboard` px opened: the visual viewport
  * shrinks and (as on iPhone) the browser scrolls the page by `scroll` px.
  * The layout viewport stays the same, which is exactly what breaks fixed sheets.
+ * Only fires the events: the page answers them a frame or more later, so read
+ * the result with `settle`, never after a fixed wait.
  */
 export async function fakeKeyboard(page, keyboard, scroll) {
     await page.evaluate(
         ([kb, sc]) => {
             const vv = window.__fakeVV;
-            vv.height = window.innerHeight - kb;
+            vv.keyboard = kb;
             vv.offsetTop = sc;
             vv.dispatchEvent(new Event('resize'));
             vv.dispatchEvent(new Event('scroll'));
         },
         [keyboard, scroll],
     );
-    await page.waitForTimeout(150);
 }
 
-/** Replaces window.visualViewport with one the test can drive. Call before navigation. */
+/**
+ * Replaces window.visualViewport with one the test can drive. Call before navigation.
+ * Its size follows the layout viewport, as a real one does: read once at start-up,
+ * WebKit can still report the 980px-wide page before the viewport meta applies.
+ */
 export async function installFakeViewport(page) {
     await page.addInitScript(() => {
         const vv = new EventTarget();
-        vv.height = window.innerHeight;
-        vv.width = window.innerWidth;
+        vv.keyboard = 0;
+        Object.defineProperty(vv, 'height', { get: () => window.innerHeight - vv.keyboard });
+        Object.defineProperty(vv, 'width', { get: () => window.innerWidth });
         vv.offsetTop = 0;
         vv.offsetLeft = 0;
         vv.pageTop = 0;
@@ -124,6 +130,21 @@ export async function installFakeViewport(page) {
         window.__fakeVV = vv;
         Object.defineProperty(window, 'visualViewport', { get: () => vv, configurable: true });
     });
+}
+
+/**
+ * Reads `probe(arg)` in the page until `done(reading)` holds or `timeout` ms
+ * pass, and returns the last reading for the caller to assert on. The page
+ * follows events on its own schedule (a frame, a React render, longer while a
+ * heavy page is busy), so a fixed wait is either too long or flaky.
+ */
+export async function settle(page, probe, done, { arg, timeout = 5_000 } = {}) {
+    const end = Date.now() + timeout;
+    for (;;) {
+        const reading = await page.evaluate(probe, arg);
+        if (done(reading) || Date.now() > end) return reading;
+        await page.waitForTimeout(50);
+    }
 }
 
 /** Saves a screenshot of a failing page when MOBILE_SHOTS names a folder (CI uploads it). */

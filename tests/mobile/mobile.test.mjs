@@ -3,7 +3,7 @@
 // on a phone would see.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ENGINES, PAGES, PHONES, fakeKeyboard, shotOnFailure, firstGamePath, installFakeViewport, launch, open, phonePage } from './helpers.mjs';
+import { ENGINES, PAGES, PHONES, fakeKeyboard, shotOnFailure, firstGamePath, installFakeViewport, launch, open, phonePage, settle } from './helpers.mjs';
 
 /** iOS zooms the whole page into any field under 16px when it gets focus, and does not zoom back. */
 const MIN_INPUT_PX = 16;
@@ -154,7 +154,18 @@ for (const engine of ENGINES) {
                         await page.getByTestId('chat-open').click();
                         const panel = page.getByTestId('chat-panel');
                         await panel.waitFor();
-                        await page.waitForTimeout(300);
+                        // The sheet is laid out from the visible box once the phone layout is on
+                        // (inline top, page locked). Autofocus would have run before that.
+                        const sheet = await page
+                            .waitForFunction(
+                                () =>
+                                    document.querySelector('[data-testid="chat-panel"]')?.style.top !== '' &&
+                                    getComputedStyle(document.documentElement).overflow === 'hidden',
+                                undefined,
+                                { timeout: 10_000 },
+                            )
+                            .then(() => true, () => false);
+                        assert.ok(sheet, 'the chat never became the phone sheet that follows the keyboard');
                         const focused = await page.evaluate(() => document.activeElement?.id ?? null);
                         assert.notEqual(focused, 'chat-input', 'the keyboard pops up over Chíp\'s suggestions as soon as the chat opens');
                         const input = page.locator('#chat-input');
@@ -163,27 +174,35 @@ for (const engine of ENGINES) {
                         await input.focus();
                         // A 300px keyboard, and the browser scrolling the page 250px to show the field.
                         await fakeKeyboard(page, 300, 250);
-                        const fit = await page.evaluate(() => {
-                            const vv = window.visualViewport;
-                            const top = vv.offsetTop;
-                            const bottom = vv.offsetTop + vv.height;
-                            const r = (sel) => document.querySelector(sel).getBoundingClientRect();
-                            const title = r('#chat-title');
-                            const field = r('#chat-input');
-                            return {
-                                title: [Math.round(title.top), Math.round(title.bottom)],
-                                field: [Math.round(field.top), Math.round(field.bottom)],
-                                visible: [top, bottom],
-                                locked: getComputedStyle(document.documentElement).overflow === 'hidden',
-                            };
-                        });
+                        const fit = await settle(
+                            page,
+                            () => {
+                                const vv = window.visualViewport;
+                                const top = vv.offsetTop;
+                                const bottom = vv.offsetTop + vv.height;
+                                const r = (sel) => document.querySelector(sel).getBoundingClientRect();
+                                const title = r('#chat-title');
+                                const field = r('#chat-input');
+                                return {
+                                    title: [Math.round(title.top), Math.round(title.bottom)],
+                                    field: [Math.round(field.top), Math.round(field.bottom)],
+                                    visible: [top, bottom],
+                                    locked: getComputedStyle(document.documentElement).overflow === 'hidden',
+                                };
+                            },
+                            (f) => f.title[0] >= f.visible[0] - 1 && f.field[1] <= f.visible[1] + 1,
+                        );
                         assert.ok(fit.title[0] >= fit.visible[0] - 1, `Chíp's header slid off the top: ${JSON.stringify(fit)}`);
                         assert.ok(fit.field[1] <= fit.visible[1] + 1, `the chat box is under the keyboard: ${JSON.stringify(fit)}`);
                         assert.ok(fit.locked, 'the page behind the chat still scrolls');
                         // Keyboard closes: the sheet goes back under the site header.
                         await fakeKeyboard(page, 0, 0);
-                        const restored = await panel.boundingBox();
-                        assert.ok(restored.y >= 50 && restored.y <= 60, `panel top ${restored.y}px after the keyboard closed`);
+                        const restored = await settle(
+                            page,
+                            () => document.querySelector('[data-testid="chat-panel"]').getBoundingClientRect().top,
+                            (y) => y >= 50 && y <= 60,
+                        );
+                        assert.ok(restored >= 50 && restored <= 60, `panel top ${restored}px after the keyboard closed`);
                         assert.deepEqual(errors, []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chat`);
