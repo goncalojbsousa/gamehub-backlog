@@ -23,7 +23,8 @@ export interface GlobeLabels {
     drag: string;
 }
 
-export function EarthGlobe2d({ at, labels, className = '' }: { at: Date; labels: GlobeLabels; className?: string }) {
+/** `decor`: festival icons (Noel, Tết, Trung Thu) drawn around Vietnam while the festival lasts. */
+export function EarthGlobe2d({ at, labels, decor = [], className = '' }: { at: Date; labels: GlobeLabels; decor?: readonly string[]; className?: string }) {
     const canvas = useRef<HTMLCanvasElement>(null);
     const [tex, setTex] = useState<Tex | null>(null);
     const [view, setView] = useState<{ lon: number; lat: number }>({ lon: VIETNAM.lon, lat: 12 });
@@ -194,8 +195,17 @@ export function EarthGlobe2d({ at, labels, className = '' }: { at: Date; labels:
             ctx.lineWidth = n / 260;
             ctx.stroke();
             label(labels.vietnam, vp[0] + n / 45, vp[1] - font * 0.8, '#ffffff');
+            if (decor.length) {
+                ctx.font = `${Math.round(font * 1.25)}px system-ui, sans-serif`;
+                ctx.textAlign = 'center';
+                decor.forEach((icon, i) => {
+                    const a = Math.PI * (0.55 + (i * 0.9) / Math.max(1, decor.length - 1));
+                    ctx.fillText(icon, vp[0] + Math.cos(a) * n * 0.075, vp[1] + Math.sin(a) * n * 0.075);
+                });
+                ctx.textAlign = 'start';
+            }
         }
-    }, [at, tex, view, labels]);
+    }, [at, tex, view, labels, decor]);
 
     useEffect(() => {
         const id = requestAnimationFrame(draw);

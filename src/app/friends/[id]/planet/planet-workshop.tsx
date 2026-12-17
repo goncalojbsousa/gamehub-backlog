@@ -22,6 +22,7 @@ import { DAILY_CAP } from '@/src/lib/planet/progress';
 import { TOOL_IDS, isUnlocked, missingXp, needXp, share, unlockOf, unlockProgress, type WorkshopToolId } from '@/src/lib/planet/unlocks';
 import { MAX_ACTIONS, WORLD_VERSION, cleanName, type SavedAction, type SavedWorld } from '@/src/lib/planet/workshop';
 import { sunElevation, terrariumSky, vietnamClock } from '@/src/lib/planet/workshop-earth';
+import { seasonalDecorOn, vnDayOf } from '@/src/lib/friends/seasonal-decor';
 import type { WorkshopView } from '@/src/lib/planet/workshop-server';
 import type { PocketWorldController } from '@/src/features/pocket-world/three/PocketWorldScene';
 import type { WorldState } from '@/src/features/pocket-world/types/world';
@@ -137,6 +138,24 @@ export function PlanetWorkshop({ id }: { id: string }) {
 
     useEffect(() => setCan3d(canRender3d()), []);
 
+    // Festival decorations (J4 data): the same for every group, up a few days before and put away after.
+    const decorDay = vnDayOf(now);
+    const decor = useMemo(() => seasonalDecorOn(decorDay), [decorDay]);
+    const decorRef = useRef(decor);
+    decorRef.current = decor;
+    const decorIcons = useMemo(() => decor?.items.map((i) => i.icon) ?? [], [decor]);
+    const globeLabels = useMemo(
+        () => ({
+            alt: t('earth.globe.alt'),
+            vietnam: t('earth.globe.vn'),
+            sun: t('earth.globe.sun'),
+            tropic: t('earth.globe.tropic'),
+            equator: t('earth.globe.equator'),
+            drag: t('earth.globe.drag'),
+        }),
+        [t],
+    );
+
     const progress = useMemo(() => data?.progress ?? { xp: 0, target: 3000, peak: 0, done: false }, [data]);
     const member = data?.role === 'member';
     const open = useCallback((uid: string) => isUnlocked(uid, progress), [progress]);
@@ -192,6 +211,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                 w.setWorldTheme(EARTH, saved.name === '');
                 w.setShowCoordinateAxes(false);
                 w.setRealSky(() => terrariumSky(new Date()));
+                w.setSeasonalDecor(decorRef.current?.items ?? []);
                 if (saved.name) setState((s) => ({ ...s, planetName: saved.name }));
                 w.replaySurfaceActions(saved.actions);
                 if (saved.time !== 'auto') w.setTimeMode(saved.time);
@@ -243,6 +263,11 @@ export function PlanetWorkshop({ id }: { id: string }) {
             setWorld(null);
         };
     }, [mode, data, can3d]);
+
+    // A festival starts or ends while the page is open.
+    useEffect(() => {
+        world?.setSeasonalDecor(decor?.items ?? []);
+    }, [world, decor]);
 
     // ── Saving: what the group changed, debounced, checked again on the server ──
     const snapshot = useCallback(
@@ -483,17 +508,18 @@ export function PlanetWorkshop({ id }: { id: string }) {
                                 <span className="font-semibold">🕰️ {t('earth.now.clock', { time: vietnamClock(now) })}</span>
                                 <span className="text-white/80">{vnDay ? `☀️ ${t('earth.now.day')}` : `🌙 ${t('earth.now.night')}`}</span>
                             </div>
+                            {decor ? (
+                                <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-white/10 px-3 py-2 text-sm">
+                                    <span className="font-semibold">{t(dyn(`j4.decor.${decor.festival}`))}</span>
+                                    <span aria-hidden="true">{decor.items.map((i) => i.icon).join(' ')}</span>
+                                    <span className="text-xs text-white/70">{t('j4.decor.until', { date: `${decor.until.slice(8, 10)}/${decor.until.slice(5, 7)}` })}</span>
+                                </p>
+                            ) : null}
                             <EarthGlobe2d
                                 at={now}
+                                decor={decorIcons}
                                 className="mx-auto mt-2 max-w-[440px]"
-                                labels={{
-                                    alt: t('earth.globe.alt'),
-                                    vietnam: t('earth.globe.vn'),
-                                    sun: t('earth.globe.sun'),
-                                    tropic: t('earth.globe.tropic'),
-                                    equator: t('earth.globe.equator'),
-                                    drag: t('earth.globe.drag'),
-                                }}
+                                labels={globeLabels}
                             />
                             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                                 {can3d ? (
