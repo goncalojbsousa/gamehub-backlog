@@ -104,7 +104,7 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
           {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;
               loads after the page is up, below the first screen's games. */}
           <GroupStripLoader />
-          <SeasonRail picks={seasonPicks} />
+          <SeasonRail picks={seasonPicks} initialDay={today} />
           {/* S5 · N1: newest expert-verified games, after the event row. */}
           <VerifiedRail games={verifiedGames} />
           <div className="mb-8 sm:mb-16">
