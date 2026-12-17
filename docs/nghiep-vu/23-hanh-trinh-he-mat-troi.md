@@ -1,6 +1,8 @@
 # 23 · Hành trình vũ trụ: mạch truyện cốt lõi của Game9K
 
-> Bản thiết kế v2, 17/12/2026, chờ chủ dự án duyệt. Chưa code.
+> Bản thiết kế v3, 17/12/2026, chờ chủ dự án duyệt. Chưa code. Màn hình: trang "H · Hành trình Hệ Mặt Trời" trong bản vẽ thiết kế v5 (H1–H6).
+>
+> v3 thêm: bỏ đổi theme hành tinh của nguyên mẫu Terrarium, nhóm thu nạp hành tinh theo thứ tự, xem lại hành tinh cũ bằng 2D rồi 3D, Hệ Mặt Trời đặt đúng toạ độ thiên văn (mục 4a, 9a).
 >
 > Tài liệu này **thay** mạch "Chíp tìm 9 mảnh ký ức" (tài liệu 10 mục 4, tài liệu 16 phần T1). Mục tiêu Tết của nhóm (tài liệu 16 phần T2) giữ nguyên.
 
@@ -59,6 +61,19 @@ Mỗi mùa kéo dài khoảng một năm. Mỗi chặng có kết đóng, mỗi 
 3. **XP lấy từ chơi game, theo luật đã có:** mỗi người tối đa 60 XP/ngày. XP của một lượt chơi góp vào cả tàu một người lẫn các tàu nhóm của người đó.
 4. **Không may rủi, không mua bằng tiền.** Thứ đã mở và chặng đã xong không bao giờ bị khoá lại.
 5. **Học bằng hình, không bằng chữ.** Không câu đố, không thẻ khoa học, không sổ tay, không có gì chen vào lúc chơi game.
+6. **Hành tinh là thật, không phải "da".** Không còn chọn giao diện hay đổi theme hành tinh (mục 4a).
+
+## 4a. Thu nạp hành tinh theo thứ tự (thay đổi theme của nguyên mẫu)
+
+Nguyên mẫu [3DPocketWorldTerrarium](https://github.com/xuankhanh1612/3DPocketWorldTerrarium) cho đổi theme 36 cảnh: bốn mùa, ngũ hành, 12 con giáp, lễ hội và 8 "hành tinh" (Sao Thủy, Sao Kim, Sao Hỏa, Sao Mộc...) chỉ là da đổi màu trên cùng một mặt đất có cây và hồ. Sao Hỏa có cây xanh và hồ nước là sai khoa học, và việc đổi da không hợp với con đường 10 chặng. Luồng mới:
+
+1. **Tạo nhóm là có Trái Đất.** Chặng 1 là mở đủ 24 vật phẩm của Trái Đất (24 công cụ cũ xếp vào 5 hệ thống, mục 7) bằng XP chung (màn H2).
+2. **Xong một chặng thì thử thách kế tiếp mở ra:** thu nạp Mặt Trăng, rồi Sao Hỏa... đến Mặt Trời. Mỗi lúc chỉ một thử thách (màn H1). Khoảnh khắc thu nạp hiện một lần cho mỗi thành viên, không chen vào lúc chơi (màn H3).
+3. **Hành tinh đã thu nạp ở lại mãi** trong bộ sưu tập của nhóm. Xem lại bằng ảnh 2D chụp từ cảnh của nhóm (mở ngay, khoảng 600 KB); bấm 3D mới tải three.js (màn H4).
+4. **Mỗi hành tinh trông như thật:** bề mặt, màu, khí quyển theo ảnh công khai của NASA. Mỗi hành tinh có vật phẩm riêng là các hiện tượng ở mục 7 (miệng hố và tuần trăng trên Mặt Trăng, bão bụi trên Sao Hỏa...).
+5. **Bỏ:** bảng đổi theme, mốc XP mở theme (tới 18.000), đặt thêm 6 hành tinh tuỳ ý quanh hành tinh nhóm, toạ độ nhóm tự chọn dạng (12, −4, 7) ở thiết kế N2, N9, N11.
+6. **Theme lễ hội** (Noel, Tết, Trung Thu) đề xuất thành đồ trang trí theo mùa đặt trên Trái Đất, tự cất khi hết sự kiện.
+7. **Hai nhóm đang có** giữ nguyên XP, bắt đầu ở chặng 1; món đã mở vẫn mở.
 
 ## 5. Mục tiêu XP của mỗi chặng
 
@@ -112,7 +127,7 @@ Dùng lại xưởng hành tinh (tài liệu 22), xếp 24 công cụ vào 5 h�
 | Gió và nắng | cối xay gió, khinh khí cầu, thuyền buồm | mũi tên luồng gió, gió mùa trên quả địa cầu | Nắng làm nóng không đều sinh ra gió |
 | Nước | mây, mây tuyết, hồ, cầu vồng | mưa rơi, sông chảy ra biển, nước ba thể | Vòng tuần hoàn nước; cầu vồng cần nắng và giọt mưa |
 | Sự sống | cây, hoa, tổ ong, cừu | rừng lớn dần, cây cọ ven biển, cây nhả ôxy | Ong thụ phấn; rừng giữ nước; mỗi đới khí hậu có cây riêng |
-| Ngày, đêm và mùa | giờ trong ngày, 4 chủ đề mùa, hải đăng, sao băng | trục nghiêng của Trái Đất | Tự quay sinh ra ngày đêm; trục nghiêng sinh ra mùa |
+| Ngày, đêm và mùa | giờ trong ngày, hải đăng, sao băng | trục nghiêng 23,44°, mùa theo ngày giờ thật (thay 4 chủ đề mùa) | Tự quay sinh ra ngày đêm; trục nghiêng sinh ra mùa |
 | Con người | nhà, dân làng, lửa trại, đèn lồng, bến thuyền, tháp canh | làng lớn lên và cần rừng | Giữ rừng là giữ mưa cho làng |
 
 ### Chặng 2 đến 10
@@ -157,6 +172,16 @@ Hành trình đẩy người chơi vào kho game, đúng việc của cổng gam
 
 Ảnh Trái Đất cỡ 2K dạng WebP khoảng 0,5–1 MB, chỉ tải trên trang hành tinh. Máy yếu dùng bản nhỏ hơn.
 
+## 9a. Hệ Mặt Trời của nhóm: đúng toạ độ thiên văn
+
+Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình thì không đặt tay một hành tinh nào (màn H5):
+
+- **Hệ toạ độ hoàng đạo J2000:** Mặt Trời ở gốc (0, 0, 0); trục X hướng điểm xuân phân; trục Z hướng cực Bắc hoàng đạo; đơn vị AU (1 AU = 149,6 triệu km).
+- **Vị trí theo ngày giờ thật**, tính từ bảng [Approximate Positions of the Planets](https://ssd.jpl.nasa.gov/planets/approx_pos.html) của NASA JPL (dùng được 1800–2050), chạy ngay trên máy, không cần mạng. Ví dụ 17/12/2026 12:00 UTC: Trái Đất (0,08; 0,98; 0,00), Sao Hỏa (−0,87; 1,39; 0,05), Sao Mộc (−3,92; 3,61; 0,07). Cần chính xác hơn thì xuất sẵn bảng từ JPL Horizons.
+- **Trong 3D:** quỹ đạo nghiêng đúng (Sao Thủy 7°), trục tự quay nghiêng đúng (Trái Đất 23,44°, Sao Thiên Vương 97,77°, Sao Kim quay ngược), mùa và ngày đêm trên Trái Đất theo ngày giờ thật. Camera xoay tự do, các trục không đổi.
+- **Hai chế độ, luôn ghi rõ:** "Thật" là đúng tỉ lệ (khi Sao Hải Vương ở mép màn hình, Trái Đất cách Mặt Trời khoảng 11 px và rộng chưa tới 0,001 px); "Dễ nhìn" nén khoảng cách theo log, giữ đúng hướng và thứ tự. Khoảng cách Trái Đất – Mặt Trăng được phóng to và ghi chú như vậy.
+- Hành tinh chưa thu nạp vẫn hiện mờ ở đúng chỗ; thu nạp xong thì sáng lên. Tua thời gian để thấy chúng chạy.
+
 ## 10. Chíp: câu chuyện mới
 
 - **Chíp là robot hoa tiêu của mỗi con tàu**, cùng người chơi vẽ "tấm bản đồ sống" của vũ trụ. Bỏ "9 mảnh ký ức" và "Màn Sương Quên".
@@ -188,7 +213,7 @@ Hành trình đẩy người chơi vào kho game, đúng việc của cổng gam
 ## 13. Dữ liệu (một migration cho cả tính năng)
 
 - **Bảng `JourneyStage`**: tàu (người chơi hoặc nhóm), chặng 1..10, `completedAt`, `memberCount`, `xpAtStart`. Ghi lúc xong mỗi chặng, nên chặng đã xong không bao giờ mất.
-- **Bảng mở khoá xưởng** (`src/lib/planet/unlocks.ts`): đổi từ mức XP tuyệt đối sang phần trăm mục tiêu chặng 1. Chủ đề Sao Hỏa, Sao Kim... mở khi xong chặng tương ứng.
+- **Bảng mở khoá xưởng** (`src/lib/planet/unlocks.ts`): đổi từ mức XP tuyệt đối sang phần trăm mục tiêu chặng 1. Bỏ phần mở theme, vành, ô đặt thêm hành tinh và menu toạ độ (mục 4a); `src/lib/planet/themes.ts` chỉ còn dùng cho ảnh 2D của từng hành tinh thật.
 - **Thử trước** trên PGlite (`npm run test:db`), rồi áp lên Supabase một lần theo CLAUDE.md.
 
 ## 14. Máy yếu và tốc độ
