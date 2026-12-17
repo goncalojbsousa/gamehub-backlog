@@ -4,6 +4,8 @@ import { auth } from '@/src/lib/auth/authConfig';
 import { prisma } from '@/src/lib/prisma';
 import { canObject, objectionDaysLeft, type ClaimStatus } from '@/src/lib/copyright/rules';
 import { readDeclaration, type Declaration } from './declaration';
+import { isGame9kUrl } from './fields';
+import { SITE_URL } from '@/src/lib/site';
 import { studioExpert, type StudioExpertView } from './expert';
 import { canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
@@ -168,3 +170,20 @@ export function isLastOwnerError(e: unknown): boolean {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (v: string) => UUID_RE.test(v);
+
+/**
+ * P0 · A game address on Game9K itself (the site, a subdomain, a preview, or
+ * the host this request came to). Refused: such a frame would share our origin.
+ */
+export function isOwnDomainUrl(playUrl: string, request: Request): boolean {
+    const hosts = [new URL(SITE_URL).hostname];
+    const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+    if (host) hosts.push(host.split(':')[0]);
+    return isGame9kUrl(playUrl, hosts);
+}
+
+/** The 400 of a form that failed its checks; an address on Game9K gets its own code. */
+export function invalidInput(issues: { path: PropertyKey[]; message: string }[]): NextResponse {
+    if (issues.some((i) => i.message === 'own_domain')) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid input', fields: issues.map((i) => String(i.path[0])) }, { status: 400 });
+}

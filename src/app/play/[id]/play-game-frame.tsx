@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
@@ -22,6 +22,7 @@ import { ResultCard } from '@/src/components/play/result-card';
 import { useTimeGuard } from '@/src/components/play/use-time-guard';
 import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
 import { usePlaySession } from '@/src/components/play/use-play-session';
+import { frameSandbox } from '@/src/lib/player/sandbox';
 import type { ShareTarget } from '@/src/components/share/share-sheet';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
@@ -229,7 +230,10 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             })
             .catch(() => undefined);
     }, [game.id, identity]);
-    const session = usePlaySession(game.id, game.url, frameRef);
+    // P0: allow-same-origin only where it cannot reach Game9K's own origin (src/lib/player/sandbox.ts).
+    const sandbox = useMemo(() => frameSandbox(game.url, typeof window === 'undefined' ? '' : window.location.origin, own), [game.url, own]);
+    const session = usePlaySession(game.id, game.url, frameRef, sandbox.opaque);
+    const { frameStarted } = session;
     const trackRef = useRef(session.track);
     trackRef.current = session.track;
     // D3: under-18 limits and the guest break reminder.
@@ -256,6 +260,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         // and offer other games; they never take the frame away, because a slow
         // game would be lost just before it opened.
         mountedAt.current = Date.now();
+        frameStarted();
         setState('loading');
         setSlow(false);
         setLate(false);
@@ -271,7 +276,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             if (timer.current) clearTimeout(timer.current);
             if (slowTimer.current) clearTimeout(slowTimer.current);
         };
-    }, [frameKey, game.id]);
+    }, [frameKey, game.id, frameStarted]);
 
     const { frameLoaded } = session;
     const onLoad = useCallback(() => {
@@ -476,7 +481,11 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             ) : null}
                             {state === 'loading' && !stopped && (
                                 <div role="status" className="p-6 text-center text-sm text-color_text_sec">
-                                    <p>{t(late ? 'play.lateText' : 'play.loading')}</p>
+                                    <p>
+                                        {t(late ? 'play.lateText' : 'play.loading')}
+                                        {/* P0: G9K.loading(pct) from the game, when it reports one. */}
+                                        {session.loadingPct != null && <span className="tabular-nums"> {session.loadingPct}%</span>}
+                                    </p>
                                     {slow && suggestions.length > 0 ? (
                                         <div className="mt-4">
                                             <p className="font-medium text-color_text">{t('play.slowTitle')}</p>
@@ -522,7 +531,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     allow="autoplay; fullscreen; gamepad; microphone; accelerometer; gyroscope"
                                     allowFullScreen
                                     referrerPolicy="no-referrer-when-downgrade"
-                                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
+                                    sandbox={sandbox.sandbox}
                                     className={theater ? 'min-h-0 w-full flex-1 border-0' : 'h-[70vh] min-h-[420px] w-full border-0'}
                                     style={{ filter: colorVisionFilter(colorVision) }}
                                 />

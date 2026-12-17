@@ -9,7 +9,7 @@ import { AGE_RATINGS } from '@/src/lib/admin/curation';
 import { PLAYCOMBO_CATEGORIES } from '@/src/data/playcombo';
 import { isMinor } from '@/src/lib/player/age';
 import { declarationSchema } from './declaration';
-import { httpsUrl, text } from './fields';
+import { httpsUrl, isGame9kUrl, text } from './fields';
 
 /** Same alphabet as friend codes (no 0/O/1/I/L); hashing lives in ./codes (server only). */
 export const INVITE_CODE_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
@@ -56,7 +56,8 @@ export const submissionSchema = z
     .object({
         studioId: z.uuid(),
         title: text(2, 80),
-        playUrl: httpsUrl,
+        // P0: never a page of Game9K itself (its frame would share our cookies and storage).
+        playUrl: httpsUrl.refine((v) => !isGame9kUrl(v), 'own_domain'),
         imageUrl: httpsUrl,
         category: z.enum(STUDIO_CATEGORIES as [string, ...string[]]),
         description: text(20, 500),

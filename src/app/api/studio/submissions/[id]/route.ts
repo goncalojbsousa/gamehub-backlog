@@ -4,7 +4,7 @@ import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
 import { canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
-import { requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
+import { invalidInput, isOwnDomainUrl, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
 
 /** GET /api/studio/submissions/{id} — the fields of one submission, to fill the resubmit form. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -41,13 +41,15 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     const { id } = await params;
 
     const parsed = resubmitSchema.safeParse(await request.json().catch(() => null));
-    if (!parsed.success) return NextResponse.json({ error: 'Invalid input', fields: parsed.error.issues.map((i) => String(i.path[0])) }, { status: 400 });
+    if (!parsed.success) return invalidInput(parsed.error.issues);
 
     const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { studioId: true, status: true, rejectedCount: true } }).catch(() => null);
     if (!row || !(await studioRole(user.id, row.studioId))) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     if (!canResubmit(row.status as SubmissionStatus, row.rejectedCount)) return NextResponse.json({ error: 'locked' }, { status: 409 });
 
     const { declaration, ...game } = parsed.data;
+    // P0: also the host this request came to (a custom domain the list does not know yet).
+    if (isOwnDomainUrl(game.playUrl, request)) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
     const report = await checkGame(game.playUrl, game.title);
     const failed = blockers(report);
     if (failed.length) return NextResponse.json({ error: 'check', failed }, { status: 422 });
