@@ -88,7 +88,10 @@ export interface RealSky {
 
 const UP_VEC = new THREE.Vector3(0, 1, 0);
 const DEFAULT_ORB_POS = new THREE.Vector3(-1.12, 0.78, 4.35);
-const DEFAULT_ORB_LOOK = new THREE.Vector3(0.08, -0.22, 0.0);
+// Game9K: the source looked 0.22 below the orb's centre to show the walnut stand and the sill under
+// it; with those taken away (RoomEnvironment.ts) the camera looks at the orb itself, so the glass
+// sits in the middle of the frame instead of touching its top edge.
+const DEFAULT_ORB_LOOK = new THREE.Vector3(0.08, 0.0, 0.0);
 const DEFAULT_ZOOM_DIST = DEFAULT_ORB_POS.distanceTo(DEFAULT_ORB_LOOK);
 const MIN_ZOOM_DIST = 1.14;
 const MAX_ZOOM_DIST = 26.0;

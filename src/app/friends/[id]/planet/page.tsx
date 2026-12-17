@@ -10,7 +10,7 @@ export default async function PlanetWorkshopPage({ params }: { params: Promise<{
     const { id } = await params;
     if (!isUuid(id)) notFound();
     return (
-        <main className="min-h-[100dvh] bg-stone-950">
+        <main className="min-h-[100dvh] bg-terra-page">
             <PlanetWorkshop id={id} />
         </main>
     );

@@ -7,7 +7,8 @@
  *   node tools/planets/shoot.mjs            # every theme
  *   node tools/planets/shoot.mjs tet moc    # some themes
  *
- * Writes <theme>-1200.webp and <theme>-600.webp. Chromium draws WebGL in software here
+ * Writes <theme>-1200.webp (1200×750) and <theme>-600.webp (600×375).
+ * PLANETS_OUT, PLANETS_ZOOM (camera step, 1 = as the scene opens) and PLANETS_TIME (day | twilight | night) try other frames. Chromium draws WebGL in software here
  * (SwiftShader), about 10 seconds a planet.
  */
 
@@ -20,7 +21,13 @@ import sharp from 'sharp';
 import { chromium } from 'playwright';
 
 const root = resolve(new URL('../..', import.meta.url).pathname);
-const out = join(root, 'public/planets');
+const out = process.env.PLANETS_OUT || join(root, 'public/planets');
+// Frame: a wide 16:10 picture with the whole glass orb inside, as the 3D Pocket World first opens
+// (the group page shows it 16:10 on a laptop and 4:3 on a phone, both cropped from the middle).
+const W = 1600;
+const H = 1000;
+const ZOOM = Number(process.env.PLANETS_ZOOM || 1);
+const TIME = process.env.PLANETS_TIME || 'day';
 const source = readFileSync(join(root, 'src/features/pocket-world/types/themes.ts'), 'utf8');
 const all = [...source.slice(source.indexOf('export const WORLD_THEMES')).matchAll(/\n    id: '([a-z_]+)',\n    category:/g)].map((m) => m[1]);
 const wanted = process.argv.slice(2);
@@ -30,11 +37,14 @@ const themes = wanted.length ? wanted : all;
 const dir = mkdtempSync(join(tmpdir(), 'planets-'));
 writeFileSync(join(dir, 'entry.ts'), `
 import { PocketWorldController } from ${JSON.stringify(join(root, 'src/features/pocket-world/three/PocketWorldScene'))};
-const theme = new URLSearchParams(location.search).get('theme');
+const q = new URLSearchParams(location.search);
+const theme = q.get('theme');
 const world = new PocketWorldController(document.getElementById('c')!, () => {});
 world.setReadOnly(true);
 world.setAutoRotate(false);
 if (theme) world.setWorldTheme(theme as never, false);
+world.setTimeMode(q.get('time') as never);
+world.zoomBy(1 / Number(q.get('zoom')));
 `);
 await build({ entryPoints: [join(dir, 'entry.ts')], bundle: true, format: 'esm', outfile: join(dir, 'entry.js'), logLevel: 'error' });
 writeFileSync(join(dir, 'index.html'), '<!doctype html><meta charset="utf-8"><style>html,body,#c{margin:0;width:100%;height:100%;overflow:hidden}</style><div id="c"></div><script type="module" src="/entry.js"></script>');
@@ -51,16 +61,16 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
     for (const theme of themes) {
-        const page = await browser.newPage({ viewport: { width: 1200, height: 1200 } });
+        const page = await browser.newPage({ viewport: { width: W, height: H } });
         const errors = [];
         page.on('pageerror', (e) => errors.push(e.message));
-        await page.goto(`http://localhost:${port}/?theme=${theme}`);
+        await page.goto(`http://localhost:${port}/?theme=${theme}&zoom=${ZOOM}&time=${TIME}`);
         await page.waitForTimeout(5000);
         if (errors.length) throw new Error(`${theme}: ${errors.join(' | ')}`);
         const png = await page.screenshot();
         await page.close();
-        await sharp(png).webp({ quality: 82 }).toFile(join(out, `${theme}-1200.webp`));
-        await sharp(png).resize(600, 600).webp({ quality: 80 }).toFile(join(out, `${theme}-600.webp`));
+        await sharp(png).resize(1200, 750).webp({ quality: 82 }).toFile(join(out, `${theme}-1200.webp`));
+        await sharp(png).resize(600, 375).webp({ quality: 80 }).toFile(join(out, `${theme}-600.webp`));
         console.log(theme);
     }
 } finally {

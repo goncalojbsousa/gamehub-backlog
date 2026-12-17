@@ -35,9 +35,9 @@ export function ToolsPanel({
     return (
         <div className="space-y-3">
             {hint === '' ? null : hint !== undefined ? (
-                <p className="text-xs text-stone-600 dark:text-stone-300">{hint}</p>
+                <p className="text-xs text-terra-mute">{hint}</p>
             ) : (
-                <p className="text-xs text-stone-600 dark:text-stone-300">
+                <p className="text-xs text-terra-mute">
                     {!gate.canEdit ? t('workshop.viewerHint') : placing ? t('workshop.tools.hint') : t('earth.place3d')}{' '}
                     {placing ? <span className="whitespace-nowrap">{t('workshop.tools.count', { n: actions, max: MAX_ACTIONS })}</span> : null}
                 </p>
@@ -45,7 +45,7 @@ export function ToolsPanel({
             {EARTH_SYSTEMS.map((system) => {
                 const done = system.tools.filter((tool) => gate.open(`tool:${tool}`)).length;
                 return (
-                    <section key={system.id} className="space-y-2 rounded-2xl border border-stone-200 p-2.5 dark:border-stone-700">
+                    <section key={system.id} className="space-y-2 rounded-2xl border border-terra-line p-2.5">
                         <header className="flex items-start gap-2">
                             <span aria-hidden="true" className="text-xl leading-none">
                                 {system.icon}
@@ -53,12 +53,12 @@ export function ToolsPanel({
                             <div className="min-w-0 flex-1">
                                 <h3 className="flex items-baseline justify-between gap-2 text-sm font-semibold">
                                     <span>{t(dyn(`earth.system.${system.id}`))}</span>
-                                    <span className={`flex-none text-xs font-medium ${done === system.tools.length ? 'text-emerald-700 dark:text-emerald-400' : 'text-stone-500 dark:text-stone-400'}`}>
+                                    <span className={`flex-none text-xs font-medium ${done === system.tools.length ? 'text-terra-moss' : 'text-terra-mute'}`}>
                                         {done === system.tools.length ? '✓ ' : ''}
                                         {t('earth.systemCount', { done, total: system.tools.length })}
                                     </span>
                                 </h3>
-                                <p className="text-xs leading-snug text-stone-600 dark:text-stone-300">{t(dyn(`earth.learn.${system.id}`))}</p>
+                                <p className="text-xs leading-snug text-terra-mute">{t(dyn(`earth.learn.${system.id}`))}</p>
                             </div>
                         </header>
                         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-2">

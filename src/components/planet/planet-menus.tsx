@@ -116,61 +116,74 @@ export function PlanetMenus({
 
     return (
         <>
-            <nav
-                aria-label={t('pmenu.title')}
+            {/*
+              The source's WorldNavigationDock: one paper bar with soft segments, the open menu in moss.
+              Page: a phone scrolls the bar sideways (links first, so the planet and "play" stay on the
+              first screen); a wider screen fits the seven menus and puts the links under the bar.
+              3D: the same bar floats over the scene (two rows on a phone).
+            */}
+            <div
                 className={
                     dark
-                        ? 'grid grid-cols-4 gap-1.5 rounded-2xl bg-black/55 p-1.5 backdrop-blur-sm sm:grid-cols-7'
-                        : '-mx-4 flex gap-1.5 overflow-x-auto overscroll-x-contain px-4 pb-1 pt-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0'
+                        ? 'contents'
+                        : '-mx-4 flex gap-1.5 overflow-x-auto overscroll-x-contain px-4 pb-1 pt-1 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:mx-0 sm:flex-col-reverse sm:gap-2 sm:overflow-visible sm:px-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden'
                 }
             >
-                {extra && !dark ? <div className="contents sm:order-last sm:flex sm:w-full sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1">{extra}</div> : null}
-                {MENUS.map((m) => {
-                    const locked = Boolean(progress && m.lock && !isUnlocked(m.lock, progress));
-                    const label = t(m.label);
-                    return (
-                        <button
-                            key={m.id}
-                            type="button"
-                            aria-pressed={open === m.id}
-                            aria-label={locked ? `${label} — ${t('workshop.locked')}` : label}
-                            onClick={() => {
-                                setNotice(null);
-                                setOpen((o) => (o === m.id ? null : m.id));
-                            }}
-                            className={`relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-center text-[11px] font-medium leading-tight ${dark ? '' : 'w-[4.5rem] flex-none sm:w-auto sm:min-w-0 sm:flex-1'} ${
-                                dark
-                                    ? open === m.id
-                                        ? 'bg-white text-stone-900'
-                                        : 'text-white hover:bg-white/15'
-                                    : open === m.id
-                                      ? 'border border-violet-500 bg-violet-500/15 text-color_text'
-                                      : 'border border-border_detail bg-color_sec text-color_text hover:bg-color_hover'
-                            } ${locked ? 'opacity-90' : ''}`}
-                        >
-                            <span aria-hidden="true" className={`text-lg leading-none ${locked ? 'grayscale' : ''}`}>
-                                {m.icon}
-                            </span>
-                            <span className="line-clamp-2 max-w-full">{label}</span>
-                            {locked && m.lock ? (
-                                <span className="absolute -right-1 -top-1.5">
-                                    {m.id === 'coop' ? (
-                                        <span className="inline-flex items-center gap-0.5 rounded-full bg-stone-900/85 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-amber-200">
-                                            🔒 {t('pmenu.soon')}
-                                        </span>
-                                    ) : (
-                                        <LockTag xp={gate.need(m.lock)} pct={gate.pct(m.lock)} t={t} compact />
-                                    )}
+                {extra && !dark ? <div className="flex flex-none items-center gap-1.5 sm:flex-wrap sm:gap-2">{extra}</div> : null}
+                <nav
+                    aria-label={t('pmenu.title')}
+                    className={`terra-panel rounded-2xl border border-terra-line-strong bg-terra-paper/95 text-terra-ink backdrop-blur-sm ${
+                        dark ? 'grid grid-cols-4 gap-1 p-1.5 pt-2.5 sm:grid-cols-7' : 'flex flex-none gap-1 p-1.5 pt-2.5 sm:flex-auto'
+                    }`}
+                >
+                    {MENUS.map((m, i) => {
+                        const locked = Boolean(progress && m.lock && !isUnlocked(m.lock, progress));
+                        const label = t(m.label);
+                        const on = open === m.id;
+                        return (
+                            <button
+                                key={m.id}
+                                type="button"
+                                aria-pressed={on}
+                                aria-label={locked ? `${label} — ${t('workshop.locked')}` : label}
+                                onClick={() => {
+                                    setNotice(null);
+                                    setOpen((o) => (o === m.id ? null : m.id));
+                                }}
+                                className={`relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 text-center text-[11px] font-semibold leading-tight transition-colors ${
+                                    dark ? '' : 'w-[4.6rem] flex-none sm:w-auto sm:min-w-0 sm:flex-1'
+                                } ${on ? 'border-terra-moss/50 bg-terra-moss-soft text-terra-moss-ink' : 'border-transparent text-terra-ink hover:border-terra-line hover:bg-terra-sunk'} ${
+                                    // The source's thin dividers between the dock's groups: tools | view, village | stages, space | coop.
+                                    !dark && (i === 2 || i === 4) ? 'sm:mr-1.5 sm:after:absolute sm:after:-right-[5px] sm:after:top-3 sm:after:h-8 sm:after:w-px sm:after:bg-terra-line' : ''
+                                }`}
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className={`flex h-7 w-7 items-center justify-center rounded-lg text-base leading-none ${on ? 'bg-terra-raised/70' : 'bg-terra-sunk'} ${locked ? 'opacity-60 grayscale' : ''}`}
+                                >
+                                    {m.icon}
                                 </span>
-                            ) : m.id === 'stages' && ship ? (
-                                <span className="absolute -right-1 -top-1.5 rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white">
-                                    {owned}/{STAGE_COUNT}
-                                </span>
-                            ) : null}
-                        </button>
-                    );
-                })}
-            </nav>
+                                <span className={`line-clamp-2 max-w-full ${locked ? 'text-terra-mute' : ''}`}>{label}</span>
+                                {locked && m.lock ? (
+                                    <span className="absolute -right-0.5 -top-2">
+                                        {m.id === 'coop' ? (
+                                            <span className="inline-flex items-center gap-0.5 rounded-full bg-terra-tip/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-terra-gold ring-1 ring-black/10">
+                                                🔒 {t('pmenu.soon')}
+                                            </span>
+                                        ) : (
+                                            <LockTag xp={gate.need(m.lock)} pct={gate.pct(m.lock)} t={t} compact />
+                                        )}
+                                    </span>
+                                ) : m.id === 'stages' && ship ? (
+                                    <span className="absolute -right-0.5 -top-2 rounded-full bg-terra-moss px-1.5 py-0.5 text-[10px] font-semibold leading-none text-terra-raised tabular-nums">
+                                        {owned}/{STAGE_COUNT}
+                                    </span>
+                                ) : null}
+                            </button>
+                        );
+                    })}
+                </nav>
+            </div>
             {open ? (
                 <PlanetMenuSheet
                     menu={open}

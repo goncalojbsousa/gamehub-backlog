@@ -65,7 +65,7 @@ function HoldButton({ label, onTap, onHold, disabled, children }: { label: strin
             onClick={(e) => {
                 if (e.detail === 0) onTap();
             }}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-200 bg-white text-lg text-stone-800 active:scale-95 disabled:opacity-40 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-terra-line bg-terra-raised text-lg text-terra-ink active:scale-95 disabled:opacity-40"
         >
             {children}
         </button>
@@ -162,7 +162,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                         type="button"
                         disabled={!navOpen}
                         onClick={() => world?.setZoomPercent(100)}
-                        className="h-11 min-w-16 rounded-xl border border-stone-200 bg-white px-2 text-sm tabular-nums disabled:opacity-40 dark:border-stone-700 dark:bg-stone-900"
+                        className="h-11 min-w-16 rounded-xl border border-terra-line bg-terra-raised px-2 text-sm tabular-nums disabled:opacity-40"
                         aria-label={t('workshop.nav.zoomReset', { pct: state.zoomPercent })}
                     >
                         {state.zoomPercent}%
@@ -191,7 +191,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                         ⟳
                     </HoldButton>
                 </div>
-                <p className="text-xs text-stone-500 dark:text-stone-400">
+                <p className="text-xs text-terra-mute">
                     {t('workshop.nav.angles', { yaw: Math.round(state.rotationDeg.yaw), pitch: Math.round(state.rotationDeg.pitch), roll: Math.round(state.rotationDeg.roll) })}
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -201,7 +201,7 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                             type="button"
                             disabled={!navOpen}
                             onClick={() => world?.snapPlanetOrientation(o)}
-                            className="h-11 rounded-xl border border-stone-200 bg-white px-1 text-xs disabled:opacity-40 dark:border-stone-700 dark:bg-stone-900"
+                            className="h-11 rounded-xl border border-terra-line bg-terra-raised px-1 text-xs disabled:opacity-40"
                         >
                             {t(dyn(`workshop.face.${o}`))}
                         </button>

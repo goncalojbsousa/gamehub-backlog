@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 
-export const wrap = 'container mx-auto max-w-2xl px-4 py-6';
+export const wrap = 'terra-scope container mx-auto max-w-2xl px-4 py-6';
 
 /** Signed out, not a member, no such chapter: a sentence and a way on, never a dead end. */
 export function StoryNotice({ text, next, signIn = false }: { text: TranslationKey; next: string; signIn?: boolean }) {

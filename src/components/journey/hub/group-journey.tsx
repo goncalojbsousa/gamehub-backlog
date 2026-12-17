@@ -28,7 +28,7 @@ export function GroupJourney({ id }: { id: string }) {
     if (status === 'loading') return null;
     if (status !== 'authenticated') {
         return (
-            <div className="mx-auto max-w-2xl px-4 py-6">
+            <div className="terra-scope mx-auto max-w-2xl px-4 py-6">
                 <div className="rounded-lg border border-border_detail bg-color_sec p-4 text-center">
                     <p className="text-color_text">{t('friends.signInText')}</p>
                     <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(`/friends/${id}/journey`)}`} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-color_reverse px-4 text-sm font-semibold text-color_main">
@@ -40,7 +40,7 @@ export function GroupJourney({ id }: { id: string }) {
     }
 
     return (
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:py-6 lg:px-6">
+        <div className="terra-scope mx-auto w-full max-w-[1440px] px-4 py-4 sm:py-6 lg:px-6">
             <Link href={groupHref} className="inline-flex min-h-11 items-center text-sm text-color_text_sec hover:text-color_text">
                 ← {data?.ship.name ?? t('friends.title')}
             </Link>

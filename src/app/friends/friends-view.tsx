@@ -80,7 +80,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     if (status !== 'authenticated') {
         const next = search.get('code') ? `${BASE[kind]}?code=${search.get('code')}` : BASE[kind];
         return (
-            <div className="container mx-auto max-w-2xl px-4 py-6">
+            <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
                 <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
                 <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
                 <SignInNeeded next={next} family={family} />
@@ -114,7 +114,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     const mine = groups?.filter((g) => g.kind === kind) ?? null;
 
     return (
-        <div className="container mx-auto max-w-2xl px-4 py-6">
+        <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
             <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
             <p className="mt-1 text-sm text-color_text_sec">{t('s1.listHint')}</p>
@@ -134,7 +134,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                                     <span className="flex items-start gap-3">
                                         {g.planet ? (
                                             // eslint-disable-next-line @next/next/no-img-element
-                                            <img src={planetImage(g.planet.theme, 600)} alt="" width={56} height={56} loading="lazy" decoding="async" className="h-14 w-14 flex-none rounded-xl bg-stone-900 object-cover" />
+                                            <img src={planetImage(g.planet.theme, 600)} alt="" width={56} height={56} loading="lazy" decoding="async" className="h-14 w-14 flex-none rounded-xl bg-terra-night object-cover ring-1 ring-terra-line-strong" />
                                         ) : null}
                                         <span className="min-w-0 flex-1">
                                             <span className="flex items-center gap-2">
