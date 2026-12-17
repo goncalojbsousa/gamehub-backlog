@@ -284,17 +284,76 @@ export function killKeys(extraKills: string[]): string[] {
 }
 
 // ── X4 soft launch ─────────────────────────────────────────────────────────
-export const METRIC_KEYS = ['crashFreePct', 'loadSec', 'firstRoundPct', 'likePct', 'd1Pct', 'd7Pct'] as const;
+/**
+ * playMin and over3Pct are Poki's Player Fit pair: a game passes the pair when
+ * EITHER the average play time per player reaches 3 minutes OR at least 25% of
+ * plays last longer than 3 minutes (https://sdk.poki.com/player-fit).
+ */
+export const METRIC_KEYS = ['crashFreePct', 'loadSec', 'firstRoundPct', 'likePct', 'd1Pct', 'd7Pct', 'playMin', 'over3Pct'] as const;
 export type MetricKey = (typeof METRIC_KEYS)[number];
 export type Metrics = Record<MetricKey, number | null>;
-/** Entered by hand: Game9K does not record crashes or likes, and adds no tracking for them. */
+/** The two play-time numbers: one of them is enough. */
+export const PLAY_TIME_KEYS = ['playMin', 'over3Pct'] as const satisfies readonly MetricKey[];
+/**
+ * Entered by hand. Likes are never recorded. Crash-free is measured once the
+ * game loads g9k.js (errors arrive as g9k:error); for a game without it the
+ * team still types the studio's own number.
+ */
 export const MANUAL_METRICS: MetricKey[] = ['crashFreePct', 'likePct'];
-/** Fixed floors (loadSec a ceiling); the last two come from the brief or the adjustable defaults. */
-export const FIXED_THRESHOLDS = { crashFreePct: 99, loadSec: 5, firstRoundPct: 85, likePct: 80 } as const;
-export const DEFAULT_RETENTION = { d1Pct: 30, d7Pct: 12 } as const;
-/** Below this many players the automatic numbers are not shown as a result. */
-export const MIN_SOFT_LAUNCH_PLAYERS = 30;
+/** Fixed floors (loadSec a ceiling); d1/d7 come from the brief, the genre or the adjustable defaults. */
+export const FIXED_THRESHOLDS = { crashFreePct: 99, loadSec: 5, firstRoundPct: 85, likePct: 80, playMin: 3, over3Pct: 25 } as const;
+/**
+ * Default return thresholds until Game9K has numbers of its own.
+ * CrazyGames calls a D1 of 10–15% strong and publishes genre averages of 6.2%
+ * (puzzle) and 6.6% (clicker): https://docs.crazygames.com/resources/basic-launch-metrics/ ,
+ * https://docs.crazygames.com/resources/monetizing-puzzle/ . The old 30% was two to
+ * four times that, so good games failed. 12% sits inside the strong band; D7
+ * at a third of D1 (4%) follows the usual web-game decay. Recalibrate once
+ * Game9K's own soft launches give a median.
+ */
+export const DEFAULT_RETENTION = { d1Pct: 12, d7Pct: 4 } as const;
+/**
+ * Per-genre return thresholds (catalogue category id). Genres whose players
+ * come back less on every portal start lower, still above the genre average.
+ * A genre not listed uses the adjustable defaults; a locked brief beats both.
+ */
+export const GENRE_RETENTION: Readonly<Record<string, { d1Pct: number; d7Pct: number }>> = {
+    puzzle: { d1Pct: 10, d7Pct: 3 },
+    match3: { d1Pct: 10, d7Pct: 3 },
+    '2048': { d1Pct: 10, d7Pct: 3 },
+    memory: { d1Pct: 10, d7Pct: 3 },
+    mahjong: { d1Pct: 10, d7Pct: 3 },
+    quiz: { d1Pct: 8, d7Pct: 2 },
+    girls: { d1Pct: 10, d7Pct: 3 },
+};
+export function retentionFor(category: string | null | undefined, defaults: { d1Pct: number; d7Pct: number }): { d1Pct: number; d7Pct: number; source: 'genre' | 'default' } {
+    const g = category ? GENRE_RETENTION[category] : undefined;
+    return g ? { ...g, source: 'genre' } : { d1Pct: defaults.d1Pct, d7Pct: defaults.d7Pct, source: 'default' };
+}
+/**
+ * Before this the automatic numbers are not a result: at least 300 plays AND
+ * at least 7 days, whichever comes later. With 30 players a D1 of 30% has a
+ * 95% interval of about ±16 points, so a pass or fail was a coin toss; Poki's
+ * first test uses 500 players and CrazyGames' Basic Launch ends after 7 days and
+ * 500 plays. A play is one player opening the game on one day.
+ */
+export const MIN_SOFT_LAUNCH_PLAYS = 300;
+export const MIN_SOFT_LAUNCH_DAYS = 7;
 export const SOFT_LAUNCH_DAYS = 14;
+/** Play-time line of Poki's Player Fit test. */
+export const LONG_PLAY_MS = 3 * 60_000;
+
+/** Whether the sample is big enough, and what is still missing. */
+export function sampleState(plays: number, daysRunning: number): { enough: boolean; playsLeft: number; daysLeft: number } {
+    const playsLeft = Math.max(0, MIN_SOFT_LAUNCH_PLAYS - Math.max(0, Math.floor(plays)));
+    const daysLeft = Math.max(0, MIN_SOFT_LAUNCH_DAYS - Math.max(0, Math.floor(daysRunning)));
+    return { enough: playsLeft === 0 && daysLeft === 0, playsLeft, daysLeft };
+}
+
+/** Whole days between two "YYYY-MM-DD" days (to − from). */
+export function daysBetween(from: string, to: string): number {
+    return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+}
 
 export const DECISIONS = ['EXPAND', 'FIX_RETRY', 'STOP'] as const;
 export type Decision = (typeof DECISIONS)[number];
@@ -303,14 +362,22 @@ export function thresholdsFor(retention: { d1Pct: number; d7Pct: number }): Metr
     return { ...FIXED_THRESHOLDS, d1Pct: retention.d1Pct, d7Pct: retention.d7Pct };
 }
 
-/** One metric against its threshold; a missing number never passes. Same rule as app_private.expert_metrics_pass. */
+/** One metric against its threshold; a missing number never passes. */
 export function metricPasses(key: MetricKey, value: number | null, threshold: number | null): boolean {
     if (value == null || threshold == null || !Number.isFinite(value)) return false;
     return key === 'loadSec' ? value <= threshold : value >= threshold;
 }
 
+/**
+ * Metrics that keep a game from expanding. The play-time pair fails only when
+ * both fail. A threshold set without the pair (decisions made before it
+ * existed) does not ask for it. Same rule as app_private.expert_metrics_pass.
+ */
 export function failingMetrics(m: Metrics, t: Metrics): MetricKey[] {
-    return METRIC_KEYS.filter((k) => !metricPasses(k, m[k], t[k]));
+    const single = METRIC_KEYS.filter((k) => !(PLAY_TIME_KEYS as readonly string[]).includes(k) && !metricPasses(k, m[k], t[k]));
+    const asked = PLAY_TIME_KEYS.some((k) => t[k] != null);
+    const pairOk = !asked || PLAY_TIME_KEYS.some((k) => metricPasses(k, m[k], t[k]));
+    return pairOk ? single : [...single, ...PLAY_TIME_KEYS];
 }
 
 export const canExpand = (m: Metrics, t: Metrics) => failingMetrics(m, t).length === 0;
@@ -340,6 +407,6 @@ export function softLaunchWindow(trialDay: string, today: string): { from: strin
 /** Error codes the API returns; the UI maps each to a catalogue string. */
 export const ERROR_CODES = [
     'unauthorized', 'forbidden', 'not_found', 'invalid', 'locked', 'order', 'evidence', 'devices', 'stop_rule',
-    'not_ready', 'signed', 'code', 'mail', 'conflict', 'thresholds', 'same_person', 'open_change', 'verified', 'expand', 'approved',
+    'not_ready', 'signed', 'code', 'mail', 'conflict', 'thresholds', 'same_person', 'open_change', 'verified', 'expand', 'approved', 'sample',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];

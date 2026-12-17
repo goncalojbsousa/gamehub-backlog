@@ -2725,6 +2725,8 @@ const it: Catalogue = {
         "Tornati il giorno dopo (D1)",
     "sg.m.shares":
         "Condivisioni",
+    "sg.m.over3Pct":
+        "Sessioni oltre i 3 minuti",
     "sg.median":
         "Mediana della categoria",
     "sg.above":
@@ -2733,6 +2735,8 @@ const it: Catalogue = {
         "sotto",
     "sg.privacy":
         "La mediana compare solo se almeno altri 3 giochi della categoria hanno dati. Questa pagina non mostra mai i numeri di un altro gioco.",
+    "sg.playFit":
+        "Il tempo di gioco è raggiunto con 3 minuti o più per giocatore in media, o se almeno il 25% delle sessioni supera i 3 minuti. Una sessione è una persona che apre il gioco in un giorno.",
     "stq.gatesTitle":
         "Verifica i 4 impegni",
     "stq.verdict.pass":
@@ -3802,6 +3806,10 @@ const it: Catalogue = {
         "Ritorno al giorno 1",
     "xp.metric.d7Pct":
         "Ritorno al giorno 7",
+    "xp.metric.playMin":
+        "Tempo medio di gioco per giocatore (min)",
+    "xp.metric.over3Pct":
+        "Sessioni oltre i 3 minuti",
     "xp.verb.steer":
         "Guidare",
     "xp.verb.fix":
@@ -4121,9 +4129,9 @@ const it: Catalogue = {
     "xp.soft.title":
         "{game} · lancio di prova",
     "xp.soft.sample":
-        "{players} giocatori · {loads} aperture",
+        "{players} giocatori · {plays} sessioni · {loads} aperture · giorno {days}",
     "xp.soft.few":
-        "Meno di 30 giocatori: i numeri automatici non contano ancora.",
+        "Campione insufficiente (almeno 300 sessioni e 7 giorni): mancano {plays} sessioni e {days} giorni. I numeri automatici non contano ancora.",
     "xp.soft.metric":
         "Metrica",
     "xp.soft.result":
@@ -4132,6 +4140,22 @@ const it: Catalogue = {
         "Soglia",
     "xp.soft.manual":
         "inserito a mano dal report dello studio",
+    "xp.soft.manualCrash":
+        "inserito a mano (il gioco non comunica tramite g9k.js)",
+    "xp.soft.auto":
+        "misurato da g9k.js",
+    "xp.soft.loadReady":
+        "fino alla chiamata di G9K.ready()",
+    "xp.soft.playPair":
+        "Tempo di gioco: basta uno dei due (come nel Player Fit di Poki).",
+    "xp.soft.source.brief":
+        "Soglie G1/G7 dal brief bloccato.",
+    "xp.soft.source.genre":
+        "Soglie G1/G7 del genere del gioco.",
+    "xp.soft.source.default":
+        "Soglie G1/G7 predefinite.",
+    "xp.soft.round":
+        "Una partita dura {s} s (mediana).",
     "xp.soft.pass":
         "Raggiunto",
     "xp.soft.fail":
@@ -4155,7 +4179,7 @@ const it: Catalogue = {
     "xp.soft.defaults":
         "Soglie di ritorno predefinite",
     "xp.soft.defaultsHint":
-        "Suggerito 30% e 12%; da rivedere dopo 2 mesi di dati. I brief bloccati mantengono le proprie.",
+        "Suggerito G1 12% e G7 4% (CrazyGames considera forte un G1 del 10–15%); alcuni generi hanno le proprie soglie nel codice. Regola quando Game9K avrà dati. Un brief bloccato mantiene le sue.",
     "xp.ex.invite":
         "Invita un esperto",
     "xp.ex.email":
@@ -4236,6 +4260,8 @@ const it: Catalogue = {
         "Serve la decisione «Amplia».",
     "xp.err.approved":
         "Il gioco dello studio va prima approvato nell’invio.",
+    "xp.err.sample":
+        "Non ci sono ancora 300 sessioni e 7 giorni: impossibile ampliare.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     "s5.verifiedRow":
         "Novità · Verificato da esperti",

@@ -54,5 +54,6 @@ const ERRORS: Record<string, TranslationKey> = {
 export function useStudioError() {
     const { t } = useLanguage();
     const c = useStudioCopy();
-    return (code: unknown) => code === 'waiting' ? c.errWaiting : code === 'check' ? c.errCheck : code === 'owner' ? c.errOwner : t(ERRORS[String(code)] ?? 'studio.err.generic');
+    return (code: unknown) =>
+        code === 'waiting' ? c.errWaiting : code === 'check' ? c.errCheck : code === 'owner' ? c.errOwner : code === 'own_domain' ? c.errOwnDomain : t(ERRORS[String(code)] ?? 'studio.err.generic');
 }

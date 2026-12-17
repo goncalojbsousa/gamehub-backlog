@@ -87,7 +87,7 @@ test('a form passes with 4 commitments, no knock-out, every item ≥ 4, ≥ 5 pl
 
 test('soft launch: missing numbers never pass; expand only when every metric meets its threshold', () => {
     const t = thresholdsFor({ d1Pct: 30, d7Pct: 12 });
-    const m: Metrics = { crashFreePct: 99.4, loadSec: 4.1, firstRoundPct: 88, likePct: 86, d1Pct: 34, d7Pct: 9 };
+    const m: Metrics = { crashFreePct: 99.4, loadSec: 4.1, firstRoundPct: 88, likePct: 86, d1Pct: 34, d7Pct: 9, playMin: 3.5, over3Pct: 20 };
     assert.deepEqual(failingMetrics(m, t), ['d7Pct']);
     assert.equal(canExpand(m, t), false);
     assert.equal(canExpand({ ...m, d7Pct: 12 }, t), true);

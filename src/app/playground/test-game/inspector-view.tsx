@@ -179,7 +179,7 @@ export function InspectorView({ site, example }: { site: string; example: string
                             <ol className="mt-2 max-h-48 space-y-1 overflow-y-auto font-mono text-xs text-color_text">
                                 {events.map((e, i) => (
                                     <li key={i}>
-                                        {(e.at / 1000).toFixed(1)}s · {e.type === 'round_start' ? c.logStart : c.logEnd}
+                                        {(e.at / 1000).toFixed(1)}s · {e.type === 'round_start' ? c.logStart : e.type === 'round_end' ? c.logEnd : e.type === 'ready' ? c.logReady : `${c.logError} ${e.kind ?? ''}`}
                                         {e.score !== undefined ? ` · ${put(c.logScore, e.score)}` : ''}
                                     </li>
                                 ))}

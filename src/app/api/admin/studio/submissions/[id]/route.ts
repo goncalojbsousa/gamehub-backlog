@@ -3,7 +3,8 @@ import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction } from '@/src/utils/adminLogger';
-import { mergeQaGates, parseQaGates, reviewSchema, reviewTransition, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { mergeQaGates, needsRules, parseQaGates, reviewSchema, reviewTransition, type QaGates, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { cleanRuleCodes, gatesOfRules } from '@/src/lib/studio/game-rules';
 import { openSourceCredit, readDeclaration } from '@/src/lib/studio/declaration';
 import { clientIp } from '@/src/lib/studio/server';
 import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
@@ -18,12 +19,15 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     const parsed = reviewSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
     const { action, note, gates: gatePatch } = parsed.data;
+    // P0: only known rule numbers; a cited rule marks its gate as failed.
+    const rules = needsRules(action) ? cleanRuleCodes(parsed.data.rules ?? []) : [];
 
     const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { status: true, title: true, qaGates: true, declarations: { orderBy: { createdAt: 'desc' }, take: 1, select: { declaration: true } } } }).catch(() => null);
     if (!row) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     const from = row.status as SubmissionStatus;
-    const gates = mergeQaGates(parseQaGates(row.qaGates), gatePatch);
-    const next = reviewTransition(from, action, note, gates);
+    const ruleFails = Object.fromEntries(gatesOfRules(rules).map((g) => [g, 'fail'])) as QaGates;
+    const gates = mergeQaGates(parseQaGates(row.qaGates), { ...gatePatch, ...ruleFails });
+    const next = reviewTransition(from, action, note, gates, rules);
     if (!next.ok) return NextResponse.json({ error: next.error }, { status: next.error === 'bad_state' ? 409 : 400 });
 
     // No signed rights declaration (sent before the terms existed): ask the studio to send it again.
@@ -36,7 +40,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         qaGates: gates,
         reviewedById: admin.id,
         updatedAt: now,
-        ...(action === 'take' ? {} : { reviewedAt: now, reviewerNote: note?.trim() || null }),
+        ...(action === 'take' ? {} : { reviewedAt: now, reviewerNote: note?.trim() || null, ruleCodes: rules }),
         ...(action === 'reject' ? { rejectedCount: { increment: 1 } } : {}),
     };
 
@@ -80,8 +84,16 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         revalidateTag(CATALOG_TAG);
         revalidateTag(CURATION_TAG);
     } else {
-        const done = await prisma.gameSubmission.updateMany({ where: { id, status: from }, data });
-        if (done.count !== 1) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
+        // P0: a verdict also goes on the feedback thread, with its rule numbers, in the same transaction.
+        const ok = await prisma.$transaction(async (tx) => {
+            const done = await tx.gameSubmission.updateMany({ where: { id, status: from }, data });
+            if (done.count !== 1) return false;
+            if (needsRules(action)) {
+                await tx.submissionMessage.create({ data: { submissionId: id, authorId: admin.id, side: 'TEAM', kind: 'VERDICT', body: note!.trim(), ruleCodes: rules } });
+            }
+            return true;
+        });
+        if (!ok) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
     }
 
     await logAdminAction({
@@ -90,7 +102,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         adminEmail: admin.email,
         targetId: id,
         targetType: 'GAME_SUBMISSION',
-        details: JSON.stringify({ title: row.title, from, to: next.to, note: note?.trim() || null, gates, gameSlug }),
+        details: JSON.stringify({ title: row.title, from, to: next.to, note: note?.trim() || null, gates, rules, gameSlug }),
         ipAddress: clientIp(request),
         userAgent: request.headers.get('user-agent') ?? undefined,
     });

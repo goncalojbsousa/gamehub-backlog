@@ -4,8 +4,11 @@ import { auth } from '@/src/lib/auth/authConfig';
 import { prisma } from '@/src/lib/prisma';
 import { canObject, objectionDaysLeft, type ClaimStatus } from '@/src/lib/copyright/rules';
 import { readDeclaration, type Declaration } from './declaration';
+import { isGame9kUrl } from './fields';
+import { SITE_URL } from '@/src/lib/site';
 import { studioExpert, type StudioExpertView } from './expert';
-import { canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
+import { messageCounts } from './messages';
+import { canMessage, canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
 export interface StudioUser {
     id: string;
@@ -90,7 +93,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
                         take: 100,
-                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true, qaGates: true },
+                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true, qaGates: true, ruleCodes: true },
                     },
                 },
             },
@@ -106,6 +109,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
           })
         : [];
     const expert = await Promise.all(rows.map(({ studio }) => studioExpert(studio.id, studio.status === 'ACTIVE', studio.games.slice(0, 50))));
+    const counts = await messageCounts(rows.flatMap((r) => r.studio.submissions.map((s) => s.id)));
     return rows.map(({ role, studio }, i) => ({
         id: studio.id,
         expert: expert[i],
@@ -148,6 +152,9 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 canWithdraw: role === 'OWNER' && studio.status === 'ACTIVE' && canWithdraw(status),
                 gameSlug: s.gameSlug,
                 failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(s.qaGates)) : [],
+                ruleCodes: status === 'CHANGES' || status === 'REJECTED' ? s.ruleCodes : [],
+                messages: counts.get(s.id) ?? 0,
+                canMessage: studio.status === 'ACTIVE' && canMessage(status),
             };
         }),
     }));
@@ -168,3 +175,20 @@ export function isLastOwnerError(e: unknown): boolean {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const isUuid = (v: string) => UUID_RE.test(v);
+
+/**
+ * P0 · A game address on Game9K itself (the site, a subdomain, a preview, or
+ * the host this request came to). Refused: such a frame would share our origin.
+ */
+export function isOwnDomainUrl(playUrl: string, request: Request): boolean {
+    const hosts = [new URL(SITE_URL).hostname];
+    const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
+    if (host) hosts.push(host.split(':')[0]);
+    return isGame9kUrl(playUrl, hosts);
+}
+
+/** The 400 of a form that failed its checks; an address on Game9K gets its own code. */
+export function invalidInput(issues: { path: PropertyKey[]; message: string }[]): NextResponse {
+    if (issues.some((i) => i.message === 'own_domain')) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid input', fields: issues.map((i) => String(i.path[0])) }, { status: 400 });
+}

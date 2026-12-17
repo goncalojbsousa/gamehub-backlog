@@ -2725,6 +2725,8 @@ const ja: Catalogue = {
         "翌日に再訪 (D1)",
     "sg.m.shares":
         "シェア数",
+    "sg.m.over3Pct":
+        "3分を超えたプレイ",
     "sg.median":
         "カテゴリの中央値",
     "sg.above":
@@ -2733,6 +2735,8 @@ const ja: Catalogue = {
         "下回る",
     "sg.privacy":
         "中央値はカテゴリ内でほかに 3 本以上のゲームにデータがある場合のみ表示されます。他のゲームの数値は表示しません。",
+    "sg.playFit":
+        "1人あたり平均3分以上、または25%以上のプレイが3分を超えれば合格です。1プレイは1人が1日にゲームを開いたことを指します。",
     "stq.gatesTitle":
         "4 つの約束を確認",
     "stq.verdict.pass":
@@ -3802,6 +3806,10 @@ const ja: Catalogue = {
         "1日後の再訪",
     "xp.metric.d7Pct":
         "7日後の再訪",
+    "xp.metric.playMin":
+        "プレイヤーあたりの平均プレイ時間（分）",
+    "xp.metric.over3Pct":
+        "3分を超えたプレイ",
     "xp.verb.steer":
         "操作",
     "xp.verb.fix":
@@ -4121,9 +4129,9 @@ const ja: Catalogue = {
     "xp.soft.title":
         "{game}・ソフトローンチ",
     "xp.soft.sample":
-        "プレイヤー{players}人・起動{loads}回",
+        "プレイヤー{players}人・プレイ{plays}回・起動{loads}回・{days}日目",
     "xp.soft.few":
-        "30人未満：自動集計はまだ結果になりません。",
+        "サンプル不足（300プレイ以上かつ7日以上）：残り{plays}プレイ・{days}日。自動の数値はまだ結果になりません。",
     "xp.soft.metric":
         "指標",
     "xp.soft.result":
@@ -4132,6 +4140,22 @@ const ja: Catalogue = {
         "基準",
     "xp.soft.manual":
         "スタジオ報告から手入力",
+    "xp.soft.manualCrash":
+        "手入力（ゲームがg9k.jsで報告していません）",
+    "xp.soft.auto":
+        "g9k.jsで自動計測",
+    "xp.soft.loadReady":
+        "ゲームがG9K.ready()を呼ぶまで",
+    "xp.soft.playPair":
+        "プレイ時間：2つのうち1つを満たせば十分です（Poki Player Fitと同じ）。",
+    "xp.soft.source.brief":
+        "D1/D7の基準は確定した仕様書に従います。",
+    "xp.soft.source.genre":
+        "D1/D7の基準はゲームのジャンル別です。",
+    "xp.soft.source.default":
+        "既定のD1/D7基準。",
+    "xp.soft.round":
+        "1ラウンドの中央値は{s}秒。",
     "xp.soft.pass":
         "達成",
     "xp.soft.fail":
@@ -4155,7 +4179,7 @@ const ja: Catalogue = {
     "xp.soft.defaults":
         "再訪基準の既定値",
     "xp.soft.defaultsHint":
-        "推奨は30%と12%。2か月のデータ後に調整。確定済み企画書は自分の基準を保持。",
+        "推奨はD1 12%、D7 4%（CrazyGamesはD1 10〜15%を強いとしています）。一部のジャンルはコードで別の基準があります。Game9Kのデータが集まったら見直してください。確定した仕様書は独自の基準を保ちます。",
     "xp.ex.invite":
         "専門家を招待",
     "xp.ex.email":
@@ -4236,6 +4260,8 @@ const ja: Catalogue = {
         "ソフトローンチ後の「拡大」判断が必要。",
     "xp.err.approved":
         "スタジオのゲームは先に提出フローで承認が必要。",
+    "xp.err.sample":
+        "まだ300プレイと7日に達していないため、拡大できません。",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     "s5.verifiedRow":
         "新着 · 専門家認証",

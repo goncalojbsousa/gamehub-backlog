@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { readDeclaration } from '@/src/lib/studio/declaration';
 import { SUBMISSION_STATUSES, parseQaGates, workingDaysBetween } from '@/src/lib/studio/rules';
+import { messageCounts } from '@/src/lib/studio/messages';
 
 /** GET /api/admin/studio/submissions?status=SUBMITTED — the QA queue, oldest first. */
 export async function GET(request: Request) {
@@ -22,6 +23,7 @@ export async function GET(request: Request) {
         prisma.gameSubmission.groupBy({ by: ['status'], _count: { _all: true } }),
     ]);
     const now = new Date();
+    const messages = await messageCounts(rows.map((r) => r.id));
     return NextResponse.json({
         counts: Object.fromEntries(counts.map((c) => [c.status, c._count._all])),
         rows: rows.map((r) => ({
@@ -43,6 +45,8 @@ export async function GET(request: Request) {
             usesSdk: r.usesSdk,
             status: r.status,
             reviewerNote: r.reviewerNote,
+            ruleCodes: r.ruleCodes,
+            messages: messages.get(r.id) ?? 0,
             resubmitCount: r.resubmitCount,
             rejectedCount: r.rejectedCount,
             submittedAt: r.submittedAt.toISOString(),

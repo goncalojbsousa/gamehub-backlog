@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
-import { canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { RESUBMIT_NO_NOTE, canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
-import { requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
+import { invalidInput, isOwnDomainUrl, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
 
 /** GET /api/studio/submissions/{id} — the fields of one submission, to fill the resubmit form. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -29,6 +29,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         status,
         reviewerNote: status === 'CHANGES' || status === 'REJECTED' ? row.reviewerNote : null,
         failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(row.qaGates)) : [],
+        ruleCodes: status === 'CHANGES' || status === 'REJECTED' ? row.ruleCodes : [],
         canResubmit: canResubmit(status, row.rejectedCount),
         declaration: row.declarations[0] ? readDeclaration(row.declarations[0].declaration) : null,
     });
@@ -41,13 +42,15 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     const { id } = await params;
 
     const parsed = resubmitSchema.safeParse(await request.json().catch(() => null));
-    if (!parsed.success) return NextResponse.json({ error: 'Invalid input', fields: parsed.error.issues.map((i) => String(i.path[0])) }, { status: 400 });
+    if (!parsed.success) return invalidInput(parsed.error.issues);
 
     const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { studioId: true, status: true, rejectedCount: true } }).catch(() => null);
     if (!row || !(await studioRole(user.id, row.studioId))) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     if (!canResubmit(row.status as SubmissionStatus, row.rejectedCount)) return NextResponse.json({ error: 'locked' }, { status: 409 });
 
-    const { declaration, ...game } = parsed.data;
+    const { declaration, changeNote, ...game } = parsed.data;
+    // P0: also the host this request came to (a custom domain the list does not know yet).
+    if (isOwnDomainUrl(game.playUrl, request)) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
     const report = await checkGame(game.playUrl, game.title);
     const failed = blockers(report);
     if (failed.length) return NextResponse.json({ error: 'check', failed }, { status: 422 });
@@ -62,6 +65,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
             status: 'SUBMITTED',
             // E3: a new version is checked again from scratch.
             qaGates: {},
+            ruleCodes: [],
             submittedById: user.id,
             resubmitCount: { increment: 1 },
             submittedAt: new Date(),
@@ -70,6 +74,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
         });
         if (done.count !== 1) return false;
         await tx.submissionDeclaration.create({ data: { ...signature(declaration, { studioId: row.studioId, userId: user.id, title: game.title, playUrl: game.playUrl }), submissionId: id } });
+        // P0: the new version shows on the feedback thread, with what the studio changed.
+        await tx.submissionMessage.create({ data: { submissionId: id, authorId: user.id, side: 'STUDIO', kind: 'RESUBMIT', body: changeNote || RESUBMIT_NO_NOTE } });
         return true;
     });
     if (!ok) return NextResponse.json({ error: 'locked' }, { status: 409 });

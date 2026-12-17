@@ -47,7 +47,7 @@ begin
     update "GameSubmission" set status = 'CHANGES' where id = g;
     raise exception 'E1: CHANGES without note accepted';
   exception when check_violation then null; end;
-  update "GameSubmission" set status = 'REJECTED', "reviewerNote" = 'Có quảng cáo trước lần chơi đầu.', "rejectedCount" = 1 where id = g;
+  update "GameSubmission" set status = 'REJECTED', "reviewerNote" = 'Có quảng cáo trước lần chơi đầu.', "ruleCodes" = '{G9K-4}', "rejectedCount" = 1 where id = g;
 
   begin
     update "GameSubmission" set "rejectedCount" = 3 where id = g;

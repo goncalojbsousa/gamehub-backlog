@@ -688,15 +688,18 @@ export async function decide(v: Viewer, input: z.infer<typeof decisionSchema>): 
     const t = await trialStart(input.slug);
     if (!t) return fail('not_found', 404);
     const b = await softLaunchBoard(input.slug, t.title, t.start);
-    const metrics: Metrics = { ...b.metrics, crashFreePct: input.manual.crashFreePct, likePct: input.manual.likePct };
+    // Crash-free typed by hand only while the game does not report errors through g9k.js.
+    const metrics: Metrics = { ...b.metrics, crashFreePct: b.crashAuto ? b.metrics.crashFreePct : input.manual.crashFreePct, likePct: input.manual.likePct };
     const { thresholds, briefId } = await thresholdsForGame(input.slug);
+    // 300 plays and 7 days before a game may expand: a smaller sample is a coin toss.
+    if (input.decision === 'EXPAND' && !b.enoughPlayers) return fail('sample');
     if (input.decision === 'EXPAND' && !canExpand(metrics, thresholds)) return fail('thresholds');
     return guarded(async () => {
         await prisma.expertSoftLaunchDecision.create({
             data: {
                 gameSlug: input.slug, briefId, decision: input.decision, reason: input.reason,
                 metrics: metrics as unknown as Prisma.InputJsonValue, thresholds: thresholds as unknown as Prisma.InputJsonValue,
-                players: b.players, fromDay: new Date(`${b.from}T00:00:00.000Z`), toDay: new Date(`${b.to}T00:00:00.000Z`), decidedById: v.id,
+                players: b.players, plays: b.plays, fromDay: new Date(`${b.from}T00:00:00.000Z`), toDay: new Date(`${b.to}T00:00:00.000Z`), decidedById: v.id,
             },
         });
         return ok(null);

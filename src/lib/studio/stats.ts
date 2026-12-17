@@ -9,10 +9,12 @@ import { prisma } from '@/src/lib/prisma';
 import { vnDay } from '@/src/lib/player/ids';
 import { playableGames } from '@/src/lib/catalog/studio';
 import { median, trialAdvice, type TrialAdvice } from '@/src/lib/catalog/shared';
+import { launchStats } from '@/src/lib/expert/launch-stats';
 
 export const STATS_DAYS = 14;
 export const MIN_PEERS = 3;
-export const METRICS = ['loads', 'fastPct', 'players', 'rounds', 'minutesPerPlayer', 'd1Pct', 'shares'] as const;
+/** minutesPerPlayer and over3Pct are Poki's Player Fit pair (≥ 3 min, or ≥ 25% of plays over 3 min). */
+export const METRICS = ['loads', 'fastPct', 'players', 'rounds', 'minutesPerPlayer', 'over3Pct', 'd1Pct', 'shares'] as const;
 export type Metric = (typeof METRICS)[number];
 
 export interface GameStats {
@@ -35,12 +37,13 @@ interface RawRow {
     shares: bigint;
 }
 
-const toRow = (r: RawRow): Record<Metric, number | null> => ({
+const toRow = (r: RawRow, over3Pct: number | null): Record<Metric, number | null> => ({
     loads: Number(r.loads),
     fastPct: r.fast_pct,
     players: Number(r.players),
     rounds: Number(r.rounds),
     minutesPerPlayer: r.minutes_pp == null ? null : Number(r.minutes_pp),
+    over3Pct,
     d1Pct: r.d1_pct,
     shares: Number(r.shares),
 });
@@ -70,14 +73,16 @@ export async function gameStats(slug: string, now: Date = new Date()): Promise<G
 
     const peers = (await playableGames()).filter((g) => g.category === game.category && g.id !== slug).map((g) => g.id);
     const slugs = [slug, ...peers];
-    const [rows, curation, snap] = await Promise.all([
+    const [rows, launch, curation, snap] = await Promise.all([
         prisma.$queryRaw<RawRow[]>`SELECT * FROM app_private.game_raw_stats(${slugs}::text[], ${from}::date, ${to}::date)`,
+        launchStats(slugs, from, to),
         prisma.gameCuration.findUnique({ where: { gameSlug: slug }, select: { shelf: true } }),
         prisma.gameQualitySnapshot.findFirst({ where: { gameSlug: slug }, orderBy: { computedOn: 'desc' }, select: { q: true } }),
     ]);
     const mine = rows.find((r) => r.slug === slug);
-    const own = mine ? toRow(mine) : null;
-    const med = peerMedians(rows.filter((r) => r.slug !== slug).map(toRow));
+    const row = (r: RawRow) => toRow(r, launch.get(r.slug)?.over3Pct ?? null);
+    const own = mine ? row(mine) : null;
+    const med = peerMedians(rows.filter((r) => r.slug !== slug).map(row));
     const q = snap?.q ?? null;
 
     return {

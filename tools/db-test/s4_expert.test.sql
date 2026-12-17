@@ -335,8 +335,8 @@ begin
     update "ExpertGate" set "expertById" = ts1, "adminById" = adm, status = 'PASSED', "passedAt" = now() where id = g4;
     raise exception 'G4: passed on fix-and-retry';
   exception when check_violation then null; end;
-  insert into "ExpertSoftLaunchDecision"("gameSlug", decision, reason, metrics, thresholds, "fromDay", "toDay", "decidedById")
-    values ('cau-vuot-sao', 'EXPAND', 'Mọi chỉ số đạt sau bản sửa', m_ok, th, today - 13, today, adm);
+  insert into "ExpertSoftLaunchDecision"("gameSlug", decision, reason, metrics, thresholds, "fromDay", "toDay", "decidedById", plays)
+    values ('cau-vuot-sao', 'EXPAND', 'Mọi chỉ số đạt sau bản sửa', m_ok, th, today - 13, today, adm, 320);
   update "ExpertGate" set "expertById" = ts1, "adminById" = adm, status = 'PASSED', "passedAt" = now() where id = g4;
 
   -- A self-sent studio game: only G3 and G4, after its submission is approved.

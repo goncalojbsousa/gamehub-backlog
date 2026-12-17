@@ -98,7 +98,16 @@ export type SdkMessage =
     | { type: 'round_start' }
     | { type: 'round_end'; score: number | null }
     /** S11 · A co-op room was joined (Xe ủi tuyết): which network path it took, to measure P2P vs Supabase. */
-    | { type: 'coop'; via: CoopVia; players: number };
+    | { type: 'coop'; via: CoopVia; players: number }
+    /** P0 · SDK 3: loading progress, ready to play, and the class name of an uncaught error. */
+    | { type: 'loading'; pct: number }
+    | { type: 'ready' }
+    | { type: 'error'; kind: string };
+
+/** An error kind as g9k.js sends it: a class name, nothing else. */
+export const ERROR_KIND_RE = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
+/** Error reports one page view records: a broken game must not flood the outbox. */
+export const MAX_ERROR_REPORTS = 3;
 
 export const COOP_VIAS = ['p2p-host', 'p2p', 'supabase', 'local'] as const;
 export type CoopVia = (typeof COOP_VIAS)[number];
@@ -130,6 +139,16 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         const score =
             typeof raw === 'number' && Number.isSafeInteger(raw) && Math.abs(raw) <= MAX_SCORE ? raw : null;
         return { type: 'round_end', score };
+    }
+    if (type === 'g9k:ready') return { type: 'ready' };
+    if (type === 'g9k:loading') {
+        const pct = (data as { pct?: unknown }).pct;
+        return typeof pct === 'number' && Number.isFinite(pct) ? { type: 'loading', pct: Math.max(0, Math.min(100, Math.round(pct))) } : null;
+    }
+    if (type === 'g9k:error') {
+        // Only a class name goes on: anything longer could carry a message or player data.
+        const kind = (data as { kind?: unknown }).kind;
+        return { type: 'error', kind: typeof kind === 'string' && ERROR_KIND_RE.test(kind) ? kind : 'Error' };
     }
     if (type === 'g9k:coop') {
         const via = (data as { via?: unknown }).via;

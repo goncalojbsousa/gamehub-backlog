@@ -15,6 +15,7 @@ import { getMeta, setMeta, totalRounds } from '@/src/lib/player/record';
 import { OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
 import {
     MANUAL_ROUND_AFTER_MS,
+    MAX_ERROR_REPORTS,
     PLAY_MIN_CHUNK_MS,
     PLAY_SAMPLE_MS,
     PlayClock,
@@ -41,6 +42,12 @@ export interface PlaySession {
     reviewPrompt: boolean;
     dismissReviewPrompt: () => void;
     frameLoaded: (loadMs: number) => void;
+    /** P0: a fresh frame was mounted; G9K.ready() is timed from here. */
+    frameStarted: () => void;
+    /** P0: G9K.loading(pct) of the current frame, null before any (or after ready). */
+    loadingPct: number | null;
+    /** P0: the game called G9K.ready() in the current frame. */
+    gameReady: boolean;
     finishRound: (score: number | null) => Promise<void>;
     closeResult: () => void;
     dismissSavePrompt: () => Promise<void>;
@@ -78,7 +85,12 @@ function keepProgress() {
     }
 }
 
-export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>): PlaySession {
+/**
+ * `opaqueFrame`: the frame is sandboxed without allow-same-origin, so its
+ * messages come from the origin "null"; they are still only taken from our
+ * own frame window.
+ */
+export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>, opaqueFrame = false): PlaySession {
     const player = useOptionalPlayer();
     const record = player?.record;
     const identityKind = player?.identity?.kind ?? null;
@@ -93,6 +105,12 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     const [savePrompt, setSavePrompt] = useState(false);
     const [savePromptTrigger, setTrigger] = useState<'round3' | 'first_best' | null>(null);
     const [reviewPrompt, setReviewPrompt] = useState(false);
+    const [loadingPct, setLoadingPct] = useState<number | null>(null);
+    const [gameReady, setGameReady] = useState(false);
+    // P0: one ready and a few error reports per frame; the time counts from the frame's mount.
+    const frameAt = useRef(Date.now());
+    const readySent = useRef(false);
+    const errorsSent = useRef(0);
 
     const track = useCallback<PlaySession['track']>(
         (name, props) => {
@@ -235,11 +253,34 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         const onMessage = (event: MessageEvent) => {
             const frameWindow = frameRef.current?.contentWindow;
             if (frameWindow && event.source !== frameWindow) return;
-            const msg = parseSdkMessage(event.data, event.origin, [origin]);
+            // An opaque frame posts from "null": accepted only when it is our frame's own window.
+            const allowed = opaqueFrame && frameWindow ? [origin, 'null'] : [origin];
+            const msg = parseSdkMessage(event.data, event.origin, allowed);
             if (!msg) return;
             if (msg.type === 'coop') {
                 // S11 · which path a co-op room took (P2P or the Supabase fallback), for the traffic numbers.
                 void record?.({ kind: 'track', name: 'coop_join', props: { gameSlug, via: msg.via, players: msg.players } });
+                return;
+            }
+            if (msg.type === 'loading') {
+                if (!readySent.current) setLoadingPct(msg.pct);
+                return;
+            }
+            if (msg.type === 'ready') {
+                // P0: soft-launch load time = time until the game is playable, not until the frame's load event.
+                if (readySent.current) return;
+                readySent.current = true;
+                setGameReady(true);
+                setLoadingPct(null);
+                const ms = Math.min(Math.max(0, Math.round(Date.now() - frameAt.current)), 3_600_000);
+                void record?.({ kind: 'track', name: 'game_ready', props: { gameSlug, ms } });
+                return;
+            }
+            if (msg.type === 'error') {
+                // P0: crash-free plays. Only the class name of the error; at most a few per frame.
+                if (errorsSent.current >= MAX_ERROR_REPORTS) return;
+                errorsSent.current += 1;
+                void record?.({ kind: 'track', name: 'game_error', props: { gameSlug, kind: msg.kind } });
                 return;
             }
             sdkSeen.current = true;
@@ -252,7 +293,15 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         };
         window.addEventListener('message', onMessage);
         return () => window.removeEventListener('message', onMessage);
-    }, [gameUrl, gameSlug, frameRef, record, finishRound]);
+    }, [gameUrl, gameSlug, frameRef, record, finishRound, opaqueFrame]);
+
+    const frameStarted = useCallback(() => {
+        frameAt.current = Date.now();
+        readySent.current = false;
+        errorsSent.current = 0;
+        setGameReady(false);
+        setLoadingPct(null);
+    }, []);
 
     const frameLoaded = useCallback<PlaySession['frameLoaded']>(
         (loadMs) => {
@@ -304,6 +353,9 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         reviewPrompt,
         dismissReviewPrompt,
         frameLoaded,
+        frameStarted,
+        loadingPct,
+        gameReady,
         finishRound,
         closeResult,
         dismissSavePrompt,

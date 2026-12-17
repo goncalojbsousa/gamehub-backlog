@@ -32,9 +32,14 @@ export function StudioGuide() {
                 <List title={c.needTitle} items={c.need} />
             </div>
             <p className="mt-4 text-sm text-color_text_sec">{c.moneyNote}</p>
-            <Link href="/studio/terms" className="mt-1 inline-flex min-h-11 items-center font-medium text-color_accent underline underline-offset-4">
-                {c.readTerms}
-            </Link>
+            <p className="mt-1 flex flex-wrap gap-x-4">
+                <Link href="/studio/rules" className="inline-flex min-h-11 items-center font-medium text-color_accent underline underline-offset-4">
+                    {c.readRules}
+                </Link>
+                <Link href="/studio/terms" className="inline-flex min-h-11 items-center font-medium text-color_accent underline underline-offset-4">
+                    {c.readTerms}
+                </Link>
+            </p>
         </>
     );
 }

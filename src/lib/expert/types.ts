@@ -153,8 +153,16 @@ export interface BoardView {
     to: string;
     loads: number;
     players: number;
+    plays: number;
+    daysRunning: number;
+    playsLeft: number;
+    daysLeft: number;
     metrics: Metrics;
     thresholds: Metrics;
+    thresholdSource: 'brief' | 'genre' | 'default';
     enoughPlayers: boolean;
+    crashAuto: boolean;
+    loadFromReady: boolean;
+    roundMedianSec: number | null;
     decisions: { id: string; decision: Decision; reason: string; decidedAt: string; decidedBy: string | null }[];
 }

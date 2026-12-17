@@ -5,7 +5,11 @@
  */
 import { prisma } from '@/src/lib/prisma';
 import { vnDay } from '@/src/lib/player/ids';
-import { DEFAULT_RETENTION, METRIC_KEYS, MIN_SOFT_LAUNCH_PLAYERS, softLaunchWindow, thresholdsFor, type Decision, type Metrics } from './rules';
+import {
+    DEFAULT_RETENTION, METRIC_KEYS, daysBetween, retentionFor, sampleState, softLaunchWindow, thresholdsFor, type Decision, type Metrics,
+} from './rules';
+import { launchStats } from './launch-stats';
+import { autoMetrics } from './launch-math';
 
 interface StatsRow {
     loads: bigint;
@@ -33,10 +37,25 @@ export interface SoftLaunchBoard {
     to: string;
     loads: number;
     players: number;
-    /** Automatic numbers; crash-free and like rates come from the last decision or stay empty. */
+    /** Plays (a player opening the game on a day) in the window; the sample needs 300. */
+    plays: number;
+    /** Whole days since the soft launch started; the sample needs 7. */
+    daysRunning: number;
+    playsLeft: number;
+    daysLeft: number;
+    /** Automatic numbers; likes (and crash-free without the SDK) come from the last decision or stay empty. */
     metrics: Metrics;
     thresholds: Metrics;
+    /** Where d1/d7 come from. */
+    thresholdSource: 'brief' | 'genre' | 'default';
+    /** Sample big enough (300 plays and 7 days): the numbers count as a result. */
     enoughPlayers: boolean;
+    /** Crash-free measured from g9k:error (the game speaks the SDK); otherwise typed by hand. */
+    crashAuto: boolean;
+    /** Load time measured to G9K.ready() rather than to the frame's load event. */
+    loadFromReady: boolean;
+    /** Median round length (s), from ROUND_START → ROUND_END. For reading only. */
+    roundMedianSec: number | null;
     briefId: string | null;
     decisions: DecisionView[];
 }
@@ -46,11 +65,13 @@ export async function launchDefaults(): Promise<{ d1Pct: number; d7Pct: number }
     return row ?? { ...DEFAULT_RETENTION };
 }
 
-/** Thresholds of a game: those of its locked brief, else the current defaults. */
-export async function thresholdsForGame(slug: string): Promise<{ thresholds: Metrics; briefId: string | null }> {
+/** Thresholds of a game: those of its locked brief, else its genre's, else the current defaults. */
+export async function thresholdsForGame(slug: string): Promise<{ thresholds: Metrics; briefId: string | null; source: 'brief' | 'genre' | 'default' }> {
     const brief = await prisma.expertBrief.findFirst({ where: { gameSlug: slug, status: 'LOCKED' }, select: { id: true, d1Pct: true, d7Pct: true } });
-    if (brief) return { thresholds: thresholdsFor(brief), briefId: brief.id };
-    return { thresholds: thresholdsFor(await launchDefaults()), briefId: null };
+    if (brief) return { thresholds: thresholdsFor(brief), briefId: brief.id, source: 'brief' };
+    const [game, defaults] = await Promise.all([prisma.catalogGame.findUnique({ where: { slug }, select: { category: true } }), launchDefaults()]);
+    const r = retentionFor(game?.category, defaults);
+    return { thresholds: thresholdsFor(r), briefId: null, source: r.source };
 }
 
 export function readMetrics(value: unknown): Metrics {
@@ -63,18 +84,23 @@ export function readMetrics(value: unknown): Metrics {
 }
 
 export async function softLaunchBoard(slug: string, title: string, trialStartedAt: Date, now: Date = new Date()): Promise<SoftLaunchBoard> {
-    const { from, to } = softLaunchWindow(vnDay(trialStartedAt), vnDay(now));
-    const [rows, { thresholds, briefId }, decisions] = await Promise.all([
+    const trialDay = vnDay(trialStartedAt);
+    const today = vnDay(now);
+    const { from, to } = softLaunchWindow(trialDay, today);
+    const [rows, launch, { thresholds, briefId, source }, decisions] = await Promise.all([
         prisma.$queryRaw<StatsRow[]>`SELECT * FROM app_private.expert_soft_launch_stats(${slug}::text, ${from}::date, ${to}::date)`,
+        launchStats([slug], from, to).then((m) => m.get(slug) ?? null),
         thresholdsForGame(slug),
         prisma.expertSoftLaunchDecision.findMany({ where: { gameSlug: slug }, orderBy: { decidedAt: 'desc' }, take: 10 }),
     ]);
     const r = rows[0];
     const players = Number(r?.players ?? 0);
-    const enough = players >= MIN_SOFT_LAUNCH_PLAYERS;
+    const plays = launch?.plays ?? 0;
+    const daysRunning = Math.max(0, daysBetween(trialDay, today));
+    const sample = sampleState(plays, daysRunning);
     const last = decisions[0] ? readMetrics(decisions[0].metrics) : null;
-    const auto = (v: number | null | undefined) => (enough && v != null ? v : null);
     const names = await decidedByNames(decisions.map((d) => d.decidedById));
+    const auto = autoMetrics(r, launch, sample.enough);
     return {
         slug,
         title,
@@ -82,16 +108,21 @@ export async function softLaunchBoard(slug: string, title: string, trialStartedA
         to,
         loads: Number(r?.loads ?? 0),
         players,
+        plays,
+        daysRunning,
+        playsLeft: sample.playsLeft,
+        daysLeft: sample.daysLeft,
         metrics: {
-            crashFreePct: last?.crashFreePct ?? null,
-            loadSec: auto(r?.load_median_ms == null ? null : Math.round(r.load_median_ms / 100) / 10),
-            firstRoundPct: auto(r?.first_round_pct),
+            ...auto.metrics,
+            crashFreePct: auto.crashAuto ? auto.metrics.crashFreePct : last?.crashFreePct ?? null,
             likePct: last?.likePct ?? null,
-            d1Pct: auto(r?.d1_pct),
-            d7Pct: auto(r?.d7_pct),
         },
         thresholds,
-        enoughPlayers: enough,
+        thresholdSource: source,
+        enoughPlayers: sample.enough,
+        crashAuto: auto.crashAuto,
+        loadFromReady: auto.loadFromReady,
+        roundMedianSec: launch?.roundMedianSec ?? null,
         briefId,
         decisions: decisions.map((d) => ({
             id: d.id,

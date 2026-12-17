@@ -15,6 +15,9 @@ import type { Declaration } from '@/src/lib/studio/declaration';
 import { ClaimsSection } from './claims-section';
 import { LaunchpadSection } from './launchpad-section';
 import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { ACTIVE_RULES } from '@/src/lib/studio/game-rules';
+import { RuleChips } from '@/src/components/studio/rule-chips';
+import { SubmissionThread } from '@/src/components/studio/submission-thread';
 
 interface Invite {
     id: string;
@@ -44,6 +47,8 @@ interface Row {
     usesSdk: boolean;
     status: SubmissionStatus;
     reviewerNote: string | null;
+    ruleCodes: string[];
+    messages: number;
     resubmitCount: number;
     rejectedCount: number;
     submittedAt: string;
@@ -76,6 +81,7 @@ export function StudioPanel() {
     const [fresh, setFresh] = useState<{ code: string; expiresAt: string } | null>(null);
     const [notes, setNotes] = useState<Record<string, string>>({});
     const [verdicts, setVerdicts] = useState<Record<string, QaGates>>({});
+    const [picked, setPicked] = useState<Record<string, string[]>>({});
     const [error, setError] = useState<string | null>(null);
     const [busy, setBusy] = useState<string | null>(null);
 
@@ -115,16 +121,18 @@ export function StudioPanel() {
     async function review(row: Row, action: ReviewAction) {
         const text = notes[row.id]?.trim() ?? '';
         const patch = verdicts[row.id];
-        const check = reviewTransition(row.status, action, text, mergeQaGates(row.qaGates, patch));
-        if (!check.ok) return setError(t(ERR[check.error] ?? 'cur.error'));
+        const rules = picked[row.id] ?? [];
+        const check = reviewTransition(row.status, action, text, mergeQaGates(row.qaGates, patch), rules);
+        if (!check.ok) return setError(check.error === 'rules_required' ? c.errRulesRequired : t(ERR[check.error] ?? 'cur.error'));
         setBusy(row.id);
         setError(null);
         const r = await call<{ status: string }>(`/api/admin/studio/submissions/${row.id}`, {
             method: 'PATCH',
-            body: JSON.stringify({ action, ...(text ? { note: text } : {}), ...(patch ? { gates: patch } : {}) }),
+            body: JSON.stringify({ action, ...(text ? { note: text } : {}), ...(patch ? { gates: patch } : {}), ...(rules.length ? { rules } : {}) }),
         });
         setBusy(null);
-        if (!r.ok) return setError(r.data.error === 'declaration_required' ? c.declNone : t(ERR[r.data.error ?? ''] ?? 'cur.error'));
+        if (!r.ok) return setError(r.data.error === 'declaration_required' ? c.declNone : r.data.error === 'rules_required' ? c.errRulesRequired : t(ERR[r.data.error ?? ''] ?? 'cur.error'));
+        setPicked((all) => ({ ...all, [row.id]: [] }));
         void loadQueue();
     }
 
@@ -234,6 +242,8 @@ export function StudioPanel() {
                                         {t('stq.lastNote')}: {r.reviewerNote}
                                     </p>
                                 )}
+                                <RuleChips codes={r.ruleCodes} label={c.rulesCited} />
+                                <SubmissionThread endpoint={`/api/admin/studio/submissions/${r.id}/messages`} side="TEAM" count={r.messages} />
                                 {open && (
                                     <div className="mt-3 space-y-2">
                                         <fieldset className="rounded-lg border border-border_detail p-2">
@@ -266,6 +276,31 @@ export function StudioPanel() {
                                                                 ))}
                                                             </span>
                                                         </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </fieldset>
+                                        <fieldset className="rounded-lg border border-border_detail p-2">
+                                            <legend className="px-1 text-xs font-semibold text-color_text">{c.rulesPick}</legend>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {ACTIVE_RULES.map((rule) => {
+                                                    const on = (picked[r.id] ?? []).includes(rule.code);
+                                                    return (
+                                                        <button
+                                                            key={rule.code}
+                                                            type="button"
+                                                            aria-pressed={on}
+                                                            title={(locale === 'vi' ? rule.vi : rule.en).text}
+                                                            onClick={() =>
+                                                                setPicked((all) => {
+                                                                    const cur = all[r.id] ?? [];
+                                                                    return { ...all, [r.id]: on ? cur.filter((x) => x !== rule.code) : [...cur, rule.code] };
+                                                                })
+                                                            }
+                                                            className={`rounded-md border px-2 py-1 text-xs ${on ? 'border-rose-600 bg-rose-600 text-white' : 'border-border_detail text-color_text hover:bg-color_hover'}`}
+                                                        >
+                                                            <span className="font-mono font-bold">{rule.code}</span> {(locale === 'vi' ? rule.vi : rule.en).title}
+                                                        </button>
                                                     );
                                                 })}
                                             </div>

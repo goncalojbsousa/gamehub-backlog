@@ -83,12 +83,12 @@ test('the studio check reads only real SDK messages', () => {
     assert.equal(readFrameEvent('g9k:round_start', 1), null);
     assert.deepEqual(readFrameEvent({ type: 'g9k:round_end', score: 1.5 }, 9), { type: 'round_end', at: 9 });
     const url = 'https://example.com/g';
-    assert.deepEqual(inspect(url, null, []), { https: 'pass', load: 'wait', start: 'wait', end: 'wait', order: 'wait' });
+    assert.deepEqual(inspect(url, null, []), { https: 'pass', load: 'wait', start: 'wait', end: 'wait', order: 'wait', ready: 'wait', errors: 'wait' });
     const start = { type: 'round_start', at: 1 } as const;
     const end = { type: 'round_end', at: 2, score: 5 } as const;
-    assert.deepEqual(inspect(url, 900, [start, end, start]), { https: 'pass', load: 'pass', start: 'pass', end: 'pass', order: 'pass' });
+    assert.deepEqual(inspect(url, 900, [start, end, start]), { https: 'pass', load: 'pass', start: 'pass', end: 'pass', order: 'pass', ready: 'wait', errors: 'pass' });
     assert.equal(inspect(url, 6_000, [start, start]).order, 'fail');
     // Automatic mode can start a round and never end it (a round under 10 s): no pass on a start alone.
-    assert.deepEqual(inspect(url, 900, [start]), { https: 'pass', load: 'pass', start: 'pass', end: 'wait', order: 'wait' });
+    assert.deepEqual(inspect(url, 900, [start]), { https: 'pass', load: 'pass', start: 'pass', end: 'wait', order: 'wait', ready: 'wait', errors: 'pass' });
     assert.equal(inspect(url, 6_000, []).load, 'fail');
 });

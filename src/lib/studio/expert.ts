@@ -8,7 +8,7 @@
  */
 import { prisma } from '@/src/lib/prisma';
 import { latestSoftLaunchDecision } from '@/src/lib/expert/soft-launch';
-import { DEFAULT_KILLS, METRIC_KEYS, metricPasses, versionLabel, type Decision, type MetricKey, type Metrics } from '@/src/lib/expert/rules';
+import { DEFAULT_KILLS, METRIC_KEYS, PLAY_TIME_KEYS, failingMetrics, metricPasses, versionLabel, type Decision, type MetricKey, type Metrics } from '@/src/lib/expert/rules';
 
 export const MAX_STUDIO_BRIEFS = 20;
 
@@ -100,11 +100,14 @@ export function briefForStudio(b: BriefRow): StudioBriefView | null {
 }
 
 export function decisionRows(metrics: Metrics, thresholds: Metrics): StudioDecisionView['rows'] {
+    // The play-time pair passes together when either one does.
+    const failing = failingMetrics(metrics, thresholds);
     return METRIC_KEYS.flatMap((key) => {
         const value = metrics[key];
         if (value == null) return [];
-        const threshold = thresholds[key];
-        return [{ key, value, threshold, pass: metricPasses(key, value, threshold) }];
+        const threshold = thresholds[key] ?? null;
+        const pass = (PLAY_TIME_KEYS as readonly string[]).includes(key) ? !failing.includes(key) : metricPasses(key, value, threshold);
+        return [{ key, value, threshold, pass }];
     });
 }
 

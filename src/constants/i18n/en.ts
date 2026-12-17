@@ -2725,6 +2725,8 @@ const en: Catalogue = {
         "Came back next day (D1)",
     "sg.m.shares":
         "Shares",
+    "sg.m.over3Pct":
+        "Plays over 3 minutes",
     "sg.median":
         "Category median",
     "sg.above":
@@ -2733,6 +2735,8 @@ const en: Catalogue = {
         "below",
     "sg.privacy":
         "A median appears only when at least 3 other games in the category have data. This page never shows another game’s own numbers.",
+    "sg.playFit":
+        "Play time passes at 3 minutes or more per player on average, or when at least 25% of plays last over 3 minutes. A play is one person opening the game on one day.",
     "stq.gatesTitle":
         "Check the 4 commitments",
     "stq.verdict.pass":
@@ -3802,6 +3806,10 @@ const en: Catalogue = {
         "Day-1 return",
     "xp.metric.d7Pct":
         "Day-7 return",
+    "xp.metric.playMin":
+        "Average play time per player (min)",
+    "xp.metric.over3Pct":
+        "Plays over 3 minutes",
     "xp.verb.steer":
         "Steer",
     "xp.verb.fix":
@@ -4121,9 +4129,9 @@ const en: Catalogue = {
     "xp.soft.title":
         "{game} · soft launch",
     "xp.soft.sample":
-        "{players} players · {loads} opens",
+        "{players} players · {plays} plays · {loads} opens · day {days}",
     "xp.soft.few":
-        "Fewer than 30 players: automatic numbers do not count yet.",
+        "Sample too small (at least 300 plays and 7 days): {plays} plays and {days} days to go. Automatic numbers do not count yet.",
     "xp.soft.metric":
         "Metric",
     "xp.soft.result":
@@ -4132,6 +4140,22 @@ const en: Catalogue = {
         "Threshold",
     "xp.soft.manual":
         "entered by hand from the studio report",
+    "xp.soft.manualCrash":
+        "entered by hand (the game does not report through g9k.js)",
+    "xp.soft.auto":
+        "measured by g9k.js",
+    "xp.soft.loadReady":
+        "until the game calls G9K.ready()",
+    "xp.soft.playPair":
+        "Play time: one of the two is enough (as in Poki Player Fit).",
+    "xp.soft.source.brief":
+        "D1/D7 thresholds from the locked brief.",
+    "xp.soft.source.genre":
+        "D1/D7 thresholds of the game’s genre.",
+    "xp.soft.source.default":
+        "Default D1/D7 thresholds.",
+    "xp.soft.round":
+        "A round lasts {s} s (median).",
     "xp.soft.pass":
         "Met",
     "xp.soft.fail":
@@ -4155,7 +4179,7 @@ const en: Catalogue = {
     "xp.soft.defaults":
         "Default return thresholds",
     "xp.soft.defaultsHint":
-        "Suggested 30% and 12%; adjust after 2 months of data. Locked briefs keep their own.",
+        "Suggested D1 12% and D7 4% (CrazyGames calls a D1 of 10–15% strong); some genres have their own in code. Adjust once Game9K has data. A locked brief keeps its own.",
     "xp.ex.invite":
         "Invite an expert",
     "xp.ex.email":
@@ -4236,6 +4260,8 @@ const en: Catalogue = {
         "Needs the decision \"Expand\" after the soft launch.",
     "xp.err.approved":
         "The studio game must first be approved in the submission flow.",
+    "xp.err.sample":
+        "Not yet 300 plays and 7 days, so the game cannot expand.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
     "s5.verifiedRow":
         "New · Expert verified",
