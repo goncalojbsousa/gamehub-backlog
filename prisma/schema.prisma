@@ -1431,3 +1431,37 @@ model ExpertLaunchDefaults {
 // ── S5 Trang chủ: thêm model của S5 ngay dưới dòng này ──
 
 // ── S6 Game Xe ủi tuyết: thêm model của S6 ngay dưới dòng này ──
+
+// ── S9 Xưởng hành tinh (docs/nghiep-vu/18-xuong-hanh-tinh.md) ──
+// FKs to FriendGroup/Player exist in SQL only, so the shared models stay untouched.
+
+// The saved terrarium of a group: name, theme, time of day and the tool taps replayed on
+// load (src/lib/planet/workshop.ts). SQL: a JSON object of at most 64 KiB. "rev" goes up on
+// every save (optimistic lock).
+model GroupPlanetWorld {
+  groupId   String   @id @db.Uuid
+  world     Json
+  rev       Int      @default(1)
+  updatedBy String?  @db.Uuid
+  updatedAt DateTime @default(now()) @db.Timestamptz
+}
+
+// A planet a group placed in the X·Y·Z space around its own: one per slot, slots 1..6,
+// each opened by group XP (src/lib/planet/unlocks.ts).
+model GroupSpacePlanet {
+  groupId   String   @db.Uuid
+  slot      Int      @db.SmallInt
+  name      String   @default("") @db.VarChar(24)
+  x         Decimal  @db.Decimal(4, 2)
+  y         Decimal  @db.Decimal(4, 2)
+  z         Decimal  @db.Decimal(4, 2)
+  radius    Decimal  @db.Decimal(3, 2)
+  themeId   String   @db.VarChar(16)
+  ring      String   @default("auto") @db.VarChar(6)
+  seed      Int      @default(1) @db.SmallInt
+  spin      Decimal  @default(0.35) @db.Decimal(3, 2)
+  orbit     Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([groupId, slot])
+}
