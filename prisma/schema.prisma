@@ -707,15 +707,28 @@ model ChallengeAttempt {
 }
 
 model FriendGroup {
-  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name          String   @db.VarChar(40)
-  kind          String   @default("FRIENDS") @db.VarChar(7) // FRIENDS | FAMILY
-  ownerPlayerId String   @db.Uuid
-  createdAt     DateTime @default(now()) @db.Timestamptz
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String    @db.VarChar(40)
+  kind          String    @default("FRIENDS") @db.VarChar(7) // FRIENDS | FAMILY
+  ownerPlayerId String    @db.Uuid
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+  // Planet (design v5): NULL theme = picked from the id (src/lib/planet/themes.ts).
+  planetTheme   String?   @db.VarChar(16)
+  planetLevel   Int       @default(1) @db.SmallInt
+  planetXp      Int       @default(0)
+  posX          Int?      @db.SmallInt
+  posY          Int?      @db.SmallInt
+  posZ          Int?      @db.SmallInt
+  posChangedAt  DateTime? @db.Timestamptz
+  onMap         Boolean   @default(false) // friend groups only
+  planetGreeting String? @db.VarChar(120) // S1 · N11: the line visitors read
 
   owner   Player              @relation(fields: [ownerPlayerId], references: [id], onDelete: Cascade)
   members FriendGroupMember[]
   invites FriendGroupInvite[]
+  planetWeeks    GroupPlanetWeek[]
+  planetLevelUps GroupPlanetLevelUp[]
+  planetLog      GroupPlanetLog[]
 
   @@index([ownerPlayerId], name: "idx_friend_group_owner")
 }
@@ -723,7 +736,7 @@ model FriendGroup {
 model FriendGroupMember {
   groupId     String   @db.Uuid
   playerId    String   @db.Uuid
-  role        String   @default("MEMBER") @db.VarChar(6) // OWNER | MEMBER
+  role        String   @default("MEMBER") @db.VarChar(6) // OWNER | DEPUTY (S1, at most 2) | MEMBER
   nickname    String   @db.VarChar(24)
   sharePaused Boolean  @default(false)
   joinedAt    DateTime @default(now()) @db.Timestamptz
@@ -1061,3 +1074,360 @@ model RoundSupport {
   @@id([roundId, userId])
   @@index([userId], name: "idx_round_support_user")
 }
+
+// ── S1 Hành tinh nhóm: thêm model của S1 ngay dưới dòng này ──
+
+// One row per group and week (Monday, Vietnam time): goal fixed at the start, XP given (60/day/member cap).
+model GroupPlanetWeek {
+  groupId       String    @db.Uuid
+  weekStart     DateTime  @db.Date
+  goal          Int
+  activePlayers Int       @default(0) @db.SmallInt
+  xp            Int       @default(0)
+  reachedAt     DateTime? @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, weekStart])
+}
+
+// The credit line of each level a planet reached (one per week).
+model GroupPlanetLevelUp {
+  groupId      String   @db.Uuid
+  level        Int      @db.SmallInt
+  weekStart    DateTime @db.Date
+  xp           Int
+  contributors Int      @db.SmallInt
+  days         Int      @db.SmallInt
+  reachedAt    DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, level])
+  @@unique([groupId, weekStart], map: "GroupPlanetLevelUp_week_key")
+}
+
+// Who changed what on the planet; the whole group reads it. Nickname at the time, never a real name.
+model GroupPlanetLog {
+  id        BigInt   @id @default(autoincrement())
+  groupId   String   @db.Uuid
+  playerId  String?  @db.Uuid
+  nickname  String   @default("") @db.VarChar(24)
+  action    String   @db.VarChar(16)
+  detail    String   @default("") @db.VarChar(160)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId, createdAt(sort: Desc)], map: "idx_group_planet_log_group")
+}
+
+// ── S2 Vũ trụ 9K: thêm model của S2 ngay dưới dòng này ──
+
+// A heart for a planet on the 9K map (N10). "weekStart" = Monday, Vietnam time.
+// SQL only (trigger app_private.planet_heart_guard): 3 per player per week, never to a
+// group the player is in, only to planets on the map. FKs to Player/FriendGroup exist in
+// SQL only, so the shared models stay untouched.
+model PlanetHeart {
+  playerId  String   @db.Uuid
+  weekStart DateTime @db.Date
+  groupId   String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([playerId, weekStart, groupId])
+  @@index([weekStart, groupId], name: "idx_planet_heart_week_group")
+  @@index([groupId], name: "idx_planet_heart_group")
+}
+
+// Hành tinh tuần: top 3 by hearts of the week before "weekStart", picked by
+// app_private.pick_planets_of_week. SQL only: once per planet per calendar quarter.
+model PlanetOfWeek {
+  weekStart DateTime @db.Date
+  rank      Int      @db.SmallInt
+  groupId   String   @db.Uuid
+  hearts    Int
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([weekStart, rank])
+  @@unique([weekStart, groupId], map: "PlanetOfWeek_week_group_key")
+}
+
+// A visitor's report about a planet; one per player and planet, no free text.
+model PlanetReport {
+  groupId   String   @db.Uuid
+  playerId  String   @db.Uuid
+  reason    String   @db.VarChar(5) // NAME | SCAM | ADULT | OTHER
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([groupId, playerId])
+  @@index([playerId], name: "idx_planet_report_player")
+  @@index([createdAt(sort: Desc)], name: "idx_planet_report_time")
+}
+
+// ── S3 Mạch truyện: thêm model của S3 ngay dưới dòng này ──
+// Storyline (docs/nghiep-vu/16-mach-truyen.md). Foreign keys live in the migration
+// (20261222090000_story); no back-relations, so the shared models stay untouched.
+// A member read a chapter of the group's story.
+model StoryChapterRead {
+  playerId String   @db.Uuid
+  groupId  String   @db.Uuid
+  chapter  Int      @db.SmallInt
+  readAt   DateTime @default(now()) @db.Timestamptz
+
+  @@id([playerId, groupId, chapter])
+  @@index([groupId], map: "idx_story_read_group")
+}
+
+// One day of a group festival goal (Tết 2027); a met day stays met (trigger).
+model StoryFestivalDay {
+  groupId   String   @db.Uuid
+  festival  String   @db.VarChar(40)
+  day       DateTime @db.Date
+  players   Int      @default(0) @db.SmallInt
+  members   Int      @default(0) @db.SmallInt
+  met       Boolean  @default(false)
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([groupId, festival, day])
+}
+
+// The group reached a festival goal: lanterns on its planet until lanternUntil.
+model StoryFestivalReward {
+  groupId      String   @db.Uuid
+  festival     String   @db.VarChar(40)
+  metDays      Int      @db.SmallInt
+  earnedAt     DateTime @default(now()) @db.Timestamptz
+  lanternUntil DateTime @db.Date
+
+  @@id([groupId, festival])
+}
+
+// A badge earned with a group; kept after leaving (groupId set to NULL if the group goes).
+model StoryBadge {
+  playerId String   @db.Uuid
+  badge    String   @db.VarChar(32)
+  groupId  String?  @db.Uuid
+  earnedAt DateTime @default(now()) @db.Timestamptz
+
+  @@id([playerId, badge])
+}
+
+
+// ── S4 Tiến sĩ xác nhận game: thêm model của S4 ngay dưới dòng này ──
+
+// S4 · docs/nghiep-vu/17-tien-si-xac-nhan-game.md. User ids are plain columns
+// here (the foreign keys live in SQL) so no existing model is touched.
+model Expert {
+  userId      String    @id @db.Uuid
+  field       String    @db.VarChar(60)
+  tier        String    @default("F1") @db.VarChar(2) // F1 | F2
+  invitedById String?   @db.Uuid
+  invitedAt   DateTime  @default(now()) @db.Timestamptz
+  revokedAt   DateTime? @db.Timestamptz
+  revokedById String?   @db.Uuid
+
+  @@index([invitedById], name: "idx_expert_invited_by")
+  @@index([revokedById], name: "idx_expert_revoked_by")
+}
+
+model ExpertBrief {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code        String    @unique @db.VarChar(16) // G9-DB-YYYY-NNN
+  title       String    @db.VarChar(80)
+  major       Int       @default(0) @db.SmallInt
+  minor       Int       @default(1) @db.SmallInt
+  status      String    @default("DRAFT") @db.VarChar(9) // DRAFT | LOCKED | CANCELLED
+  audience    String    @default("") @db.VarChar(120)
+  minDevice   String    @default("") @db.VarChar(120)
+  verbs       String[]  @default([])
+  loopSeconds Int       @default(75) @db.SmallInt
+  loopText    String    @default("") @db.VarChar(500)
+  extraKills  String[]  @default([])
+  d1Pct       Int       @default(30) @db.SmallInt
+  d7Pct       Int       @default(12) @db.SmallInt
+  studioId    String?   @db.Uuid
+  gameSlug    String?   @db.VarChar(64)
+  authorId    String?   @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+  updatedAt   DateTime  @default(now()) @db.Timestamptz
+  lockedAt    DateTime? @db.Timestamptz
+
+  requirements  ExpertRequirement[]
+  changes       ExpertChangeRequest[]
+  gates         ExpertGate[]
+  verifications ExpertVerification[]
+  decisions     ExpertSoftLaunchDecision[]
+
+  @@index([studioId], name: "idx_expert_brief_studio")
+  @@index([authorId], name: "idx_expert_brief_author")
+  @@index([gameSlug], name: "idx_expert_brief_game")
+}
+
+model ExpertRequirement {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId    String    @db.Uuid
+  code       String    @db.VarChar(12) // G9-GAME-001 | G9-SAFE-001 | G9-TECH-001
+  text       String    @db.VarChar(300)
+  owner      String    @default("") @db.VarChar(40)
+  sinceMinor Int       @default(0) @db.SmallInt
+  retiredAt  DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  brief ExpertBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
+
+  @@unique([briefId, code], map: "ExpertRequirement_code_key")
+}
+
+model ExpertChangeRequest {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId       String    @db.Uuid
+  reason        String    @db.VarChar(500)
+  patch         Json      @default("{}")
+  status        String    @default("PENDING") @db.VarChar(8) // PENDING | APPROVED | REJECTED
+  requestedById String?   @db.Uuid
+  decidedById   String?   @db.Uuid
+  decidedAt     DateTime? @db.Timestamptz
+  toMinor       Int?      @db.SmallInt
+  appliedAt     DateTime? @db.Timestamptz
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+
+  brief ExpertBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
+
+  @@index([briefId, createdAt], name: "idx_expert_change_brief")
+  @@index([requestedById], name: "idx_expert_change_requested_by")
+  @@index([decidedById], name: "idx_expert_change_decided_by")
+}
+
+model ExpertGate {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  briefId    String?   @db.Uuid
+  gameSlug   String?   @db.VarChar(64) // a self-sent studio game: G3 and G4 only
+  gate       String    @db.VarChar(2) // G0..G4
+  status     String    @default("PENDING") @db.VarChar(7) // PENDING | PASSED | CHANGES
+  stopAction String?   @db.VarChar(13) // REDESIGN | SWITCH_STUDIO (failed G1)
+  note       String?   @db.VarChar(500)
+  expertById String?   @db.Uuid
+  adminById  String?   @db.Uuid
+  passedAt   DateTime? @db.Timestamptz
+  payoutPct  Int       @default(0) @db.SmallInt
+  paidAt     DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  updatedAt  DateTime  @default(now()) @db.Timestamptz
+
+  brief    ExpertBrief?         @relation(fields: [briefId], references: [id], onDelete: Cascade)
+  evidence ExpertGateEvidence[]
+
+  @@index([expertById], name: "idx_expert_gate_expert")
+  @@index([adminById], name: "idx_expert_gate_admin")
+}
+
+model ExpertGateEvidence {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gateId    String   @db.Uuid
+  kind      String   @db.VarChar(8) // BUILD | DEVICE | METRIC | PLAYTEST | DOC | VIDEO | SLIDE
+  title     String   @db.VarChar(120)
+  detail    String   @default("") @db.VarChar(300)
+  url       String?  @db.VarChar(500)
+  device    String?  @db.VarChar(60)
+  status    String   @default("PENDING") @db.VarChar(7) // PENDING | OK | REVIEW
+  addedById String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  gate ExpertGate @relation(fields: [gateId], references: [id], onDelete: Cascade)
+
+  @@index([gateId, createdAt], name: "idx_expert_gate_evidence_gate")
+  @@index([addedById], name: "idx_expert_gate_evidence_by")
+}
+
+model ExpertVerification {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  briefId      String?   @db.Uuid
+  buildVersion String    @db.VarChar(20)
+  buildHash    String    @db.VarChar(64)
+  devices      String    @default("") @db.VarChar(200)
+  riskHigh     Boolean   @default(false)
+  playtesters  Int       @default(0) @db.SmallInt
+  commitments  Json      @default("{}") // {legal|safety|fair|tech: pass|fail}
+  killHits     String[]  @default([])
+  scores       Json      @default("{}") // 8 items, 1–5
+  note         String?   @db.VarChar(1000)
+  status       String    @default("DRAFT") @db.VarChar(10) // DRAFT | CHANGES | VERIFIED | SUPERSEDED
+  createdById  String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+  verifiedAt   DateTime? @db.Timestamptz
+  supersededAt DateTime? @db.Timestamptz
+
+  brief      ExpertBrief?      @relation(fields: [briefId], references: [id], onDelete: SetNull)
+  codes      ExpertSignCode[]
+  signatures ExpertSignature[]
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_expert_verification_game")
+  @@index([briefId], name: "idx_expert_verification_brief")
+  @@index([createdById], name: "idx_expert_verification_creator")
+}
+
+model ExpertSignCode {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  verificationId String    @db.Uuid
+  userId         String    @db.Uuid
+  codeHash       String    @unique @db.Char(64) // SHA-256 of the six digits, never the code
+  expiresAt      DateTime  @db.Timestamptz
+  attempts       Int       @default(0) @db.SmallInt
+  usedAt         DateTime? @db.Timestamptz
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+
+  verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  signature    ExpertSignature?
+
+  @@index([verificationId, userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_target")
+  @@index([userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_user")
+}
+
+model ExpertSignature {
+  verificationId String   @db.Uuid
+  expertId       String   @db.Uuid
+  codeId         String   @unique @db.Uuid
+  signedAt       DateTime @default(now()) @db.Timestamptz
+
+  verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  code         ExpertSignCode     @relation(fields: [codeId], references: [id], onDelete: Restrict)
+
+  @@id([verificationId, expertId])
+  @@index([expertId], name: "idx_expert_signature_expert")
+}
+
+model ExpertSoftLaunchDecision {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug    String   @db.VarChar(64)
+  briefId     String?  @db.Uuid
+  decision    String   @db.VarChar(9) // EXPAND | FIX_RETRY | STOP
+  reason      String   @db.VarChar(500)
+  metrics     Json
+  thresholds  Json
+  players     Int      @default(0)
+  fromDay     DateTime @db.Date
+  toDay       DateTime @db.Date
+  decidedById String?  @db.Uuid
+  decidedAt   DateTime @default(now()) @db.Timestamptz
+
+  brief ExpertBrief? @relation(fields: [briefId], references: [id], onDelete: SetNull)
+
+  @@index([gameSlug, decidedAt(sort: Desc)], name: "idx_expert_decision_game")
+  @@index([briefId], name: "idx_expert_decision_brief")
+  @@index([decidedById], name: "idx_expert_decision_by")
+}
+
+model ExpertLaunchDefaults {
+  id          Int      @id @default(1) @db.SmallInt
+  d1Pct       Int      @default(30) @db.SmallInt
+  d7Pct       Int      @default(12) @db.SmallInt
+  updatedById String?  @db.Uuid
+  updatedAt   DateTime @default(now()) @db.Timestamptz
+}
+
+// ── S5 Trang chủ: thêm model của S5 ngay dưới dòng này ──
+
+// ── S6 Game Xe ủi tuyết: thêm model của S6 ngay dưới dòng này ──

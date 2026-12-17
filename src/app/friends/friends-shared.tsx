@@ -21,6 +21,13 @@ const ERRORS: Record<string, TranslationKey> = {
     'friends.name_required': 'friends.err.name',
     'friends.not_member': 'friends.err.notMember',
     'friends.slow_down': 'friends.err.slow',
+    // S1 · planet settings
+    'friends.forbidden': 's1.err.forbidden',
+    'friends.theme_locked': 's1.err.themeLocked',
+    'friends.family_no_map': 's1.err.forbidden',
+    'friends.deputies_full': 's1.err.deputiesFull',
+    'friends.move_closed': 's1.err.moveClosed',
+    'friends.planet_busy': 's1.err.busy',
 };
 
 /** Turn an API error code into a sentence. */

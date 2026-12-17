@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { GROUP_THEMES, PLANET_THEMES, groupPlanetTheme, planetImage, planetName } from '../../src/lib/planet/themes';
+
+test('the light theme list matches the 3D scene', () => {
+    const source = readFileSync('src/features/pocket-world/types/themes.ts', 'utf8');
+    const ids = [...source.slice(source.indexOf('export const WORLD_THEMES')).matchAll(/\n    id: '([a-z_]+)',\n    category:/g)].map((m) => m[1]);
+    assert.deepEqual(PLANET_THEMES.map((t) => t.id), ids);
+});
+
+test('every planet has its HD pictures, so a weak phone never shows a hole', () => {
+    for (const t of PLANET_THEMES) {
+        for (const size of [600, 1200] as const) assert.ok(existsSync(`public${planetImage(t.id, size)}`), planetImage(t.id, size));
+    }
+});
+
+test('a group keeps the same planet, drawn from seasons, elements and zodiac', () => {
+    const a = groupPlanetTheme('cm4group0001');
+    assert.equal(groupPlanetTheme('cm4group0001').id, a.id);
+    assert.ok(GROUP_THEMES.includes(a));
+    assert.equal(GROUP_THEMES.length, 22);
+    const seen = new Set(Array.from({ length: 400 }, (_, i) => groupPlanetTheme(`g${i}`).id));
+    assert.ok(seen.size >= 20, `only ${seen.size} planets used`);
+});
+
+test('the planet name follows the language', () => {
+    const spring = PLANET_THEMES.find((t) => t.id === 'spring')!;
+    assert.equal(planetName(spring, 'vi'), 'Mùa Xuân · Hoa Đào');
+    assert.equal(planetName(spring, 'en'), 'Spring Blossom');
+});
+
+test('the 3D scene needs no API key and is never in the first load of a page', () => {
+    const stage = readFileSync('src/components/planet/planet-stage.tsx', 'utf8');
+    assert.match(stage, /dynamic\(\(\) => import\('\.\/planet-viewer-3d'\), \{ ssr: false \}\)/);
+    assert.doesNotMatch(stage, /pocket-world/);
+    const viewer = readFileSync('src/components/planet/planet-viewer-3d.tsx', 'utf8');
+    assert.doesNotMatch(viewer, /^import .*pocket-world/m);
+    for (const f of ['PocketWorldScene', 'MiniatureObjects', 'PlanetTerrain', 'RoomEnvironment', 'SpacePlanets', 'SnowPlowCharacters']) {
+        assert.doesNotMatch(readFileSync(`src/features/pocket-world/three/${f}.ts`, 'utf8'), /genai|GEMINI|process\.env/);
+    }
+});

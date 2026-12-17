@@ -16,6 +16,7 @@ import PlayGameFrame from './play-game-frame';
 import { preconnect } from 'react-dom';
 import { gameOrigin } from '@/src/lib/perf/warm';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
+import { ExpertBadge } from '@/src/components/expert/expert-badge';
 
 /** Games in the "more like this" row under the player. */
 const MORE = 8;
@@ -109,6 +110,7 @@ export default async function PlayGamePage({ params }: PageProps) {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key)) }} />
             <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} />
+            <ExpertBadge gameSlug={game.id} />
         </>
     );
 }

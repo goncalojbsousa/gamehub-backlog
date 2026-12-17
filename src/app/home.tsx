@@ -14,6 +14,9 @@ import { FeaturedMosaic } from "@/src/components/home/featured-mosaic";
 import { CategoryStrip } from "@/src/components/home/category-strip";
 import { SeasonRail } from "@/src/components/season/season-rail";
 import type { PlayComboGame } from "@/src/data/playcombo";
+import { VerifiedProvider } from "@/src/components/home/verified";
+import { VerifiedRail } from "@/src/components/home/verified-rail";
+import { GroupStripLoader } from "@/src/components/home/group-strip-loader";
 
 interface HomePageProps {
   /**
@@ -32,6 +35,10 @@ interface HomePageProps {
   seasonPicks: Record<string, PlayComboGame[]>;
   /** The Vietnam day the page was built for (marks games new to the selection). */
   today: string;
+  /** S5 · Slugs with an expert verification (S4), for the corner mark on every card. */
+  verifiedSlugs?: string[];
+  /** S5 · "Mới ra mắt · Tiến sĩ xác nhận"; empty = no row. */
+  verifiedGames?: PlayComboGame[];
 }
 
 /**
@@ -48,7 +55,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ igdbShelves, shelves, lobby, categories, seasonPicks, today }: HomePageProps) {
+export default function HomePage({ igdbShelves, shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [] }: HomePageProps) {
   const { t } = useLanguage();
   const mainStyle = {
     backgroundImage: `
@@ -75,6 +82,7 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
       <h1 className="sr-only">
         {t("home.title")} — {t("play.title")}
       </h1>
+      <VerifiedProvider slugs={verifiedSlugs}>
       <div className="relative z-10">
         <div className="container mx-auto px-4 lg:px-8 py-4">
           {/* ── Second game source, first on the page, and always available ──
@@ -93,7 +101,12 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
               showcase is on /events. */}
           <CategoryStrip categories={categories} />
           {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} /> : null}
-          <SeasonRail picks={seasonPicks} />
+          {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;
+              loads after the page is up, below the first screen's games. */}
+          <GroupStripLoader />
+          <SeasonRail picks={seasonPicks} initialDay={today} />
+          {/* S5 · N1: newest expert-verified games, after the event row. */}
+          <VerifiedRail games={verifiedGames} />
           <div className="mb-8 sm:mb-16">
             <HomeShelves data={shelves} lobby={lobby} daily={<DailyCard compact />} />
           </div>
@@ -104,6 +117,7 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
           {igdbShelves}
         </div>
       </div>
+      </VerifiedProvider>
 
       {/* Quiet pointers: why Game9K, for parents, for studios. */}
       <div className="container mx-auto px-4 lg:px-8">

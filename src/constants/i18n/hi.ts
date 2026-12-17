@@ -3047,6 +3047,929 @@ const hi: Catalogue = {
         "कोड बन रहा है…",
     "play.exitFullscreen":
         "फ़ुल स्क्रीन से बाहर निकलें",
+    "planet.label":
+        "समूह का ग्रह",
+    "planet.view3d":
+        "3D में देखें",
+    "planet.alt":
+        "समूह {group} का ग्रह {name}",
+    "planet.loading":
+        "3D ग्रह लोड हो रहा है…",
+    "planet.failed":
+        "यह डिवाइस 3D ग्रह नहीं खोल सका। ग्रह की तस्वीर समूह पेज पर अब भी है।",
+    "planet.close":
+        "बंद करें",
+    "planet.hint":
+        "घुमाने के लिए खींचें, ज़ूम के लिए पिंच या स्क्रॉल करें",
+    // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "हर समूह 9K ब्रह्मांड का एक ग्रह है। साथ खेलें और ग्रह को बड़ा करें।",
+    "s1.yourGroups":
+        "आपके समूह · {n}/{max}",
+    "s1.level":
+        "स्तर {n}",
+    "s1.signLine":
+        "{zodiac} राशि · {element} · {season}",
+    "s1.coordsAria":
+        "निर्देशांक X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "साप्ताहिक साझा लक्ष्य",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "साप्ताहिक लक्ष्य पूरा",
+    "s1.newCoords":
+        "नए समूह को यादृच्छिक निर्देशांक मिलते हैं।",
+    "s1.goalTitle":
+        "साप्ताहिक लक्ष्य",
+    "s1.goalLeft":
+        "{days} दिन बाकी · पूरा होने पर स्तर {level}",
+    "s1.goalDone":
+        "हो गया! ग्रह इस सप्ताह स्तर {level} पर पहुँचा।",
+    "s1.goalRule":
+        "250 XP × पिछले सप्ताह खेलने वाले (कम से कम 500)। हर व्यक्ति दिन में अधिकतम 60 XP देता है।",
+    "s1.givenTitle":
+        "इस सप्ताह किसने योगदान दिया",
+    "s1.playCta":
+        "खेलें और XP दें",
+    "s1.streakTitle":
+        "समूह स्ट्रीक",
+    "s1.streakDays":
+        "{n} दिन",
+    "s1.streakToday":
+        "आज: {played}/{need} लोग चाहिए",
+    "s1.streakKept":
+        "आज स्ट्रीक बनी रही ✓",
+    "s1.streakRule":
+        "पिछले सप्ताह के आधे खिलाड़ी खेलें तो स्ट्रीक बनी रहती है। हर सप्ताह 1 दिन की छुट्टी अपने आप।",
+    "s1.restUsed":
+        "इस सप्ताह की छुट्टी इस्तेमाल हो गई।",
+    "s1.restFree":
+        "इस सप्ताह 1 छुट्टी बाकी है।",
+    "s1.playedToday":
+        "आज खेला",
+    "s1.dailyTitle":
+        "आपके समूहों की स्ट्रीक",
+    "s1.decorTitle":
+        "सजावट",
+    "s1.decorSparkling":
+        "चमकता {name}",
+    "s1.decorNone":
+        "पहला साप्ताहिक लक्ष्य पूरा करें, ग्रह को पहली सजावट मिलेगी।",
+    "s1.decor.banyan":
+        "बरगद",
+    "s1.decor.stilt_house":
+        "खंभों वाला घर",
+    "s1.decor.moon":
+        "चाँद",
+    "s1.decor.lantern":
+        "लालटेन",
+    "s1.decor.rainbow":
+        "इंद्रधनुष",
+    "s1.decor.wind_chime":
+        "विंड चाइम",
+    "s1.decor.fountain":
+        "फव्वारा",
+    "s1.decor.bridge":
+        "पुल",
+    "s1.decor.flower_garden":
+        "फूलों का बगीचा",
+    "s1.deputy":
+        "उप-प्रमुख",
+    "s1.born":
+        "ग्रह {name} का जन्म ({x}, {y}, {z}) पर हुआ!",
+    "s1.bornInvite":
+        "दोस्तों को बुलाएँ",
+    "s1.move":
+        "निर्देशांक बदलें",
+    "s1.moveHint":
+        "एक बार बदल सकते हैं, {time} तक। नई जगह भी यादृच्छिक होगी।",
+    "s1.moveAsk":
+        "दूसरी यादृच्छिक जगह पर जाएँ? यह सिर्फ़ एक बार हो सकता है।",
+    "s1.lvTitle":
+        "ग्रह स्तर {level} पर पहुँचा!",
+    "s1.lvCredit":
+        "{n} लोगों ने {days} दिनों में मिलकर {xp} XP दिए",
+    "s1.lvRewards":
+        "पूरे समूह के इनाम",
+    "s1.lvDecor":
+        "नई सजावट: {name}",
+    "s1.lvStory":
+        "समूह के लिए कहानी का नया अध्याय खुला",
+    "s1.lvBadge":
+        "समूह बैज: {group} · स्तर {level}",
+    "s1.lvShare":
+        "शेयर करें",
+    "s1.lvShareText":
+        "ग्रह {group} Game9K पर स्तर {level} पर पहुँचा! समूह में आएँ और साथ खेलें।",
+    "s1.setTitle":
+        "ग्रह सेटिंग",
+    "s1.setWho":
+        "मालिक और उप-प्रमुख बदल सकते हैं। हर बदलाव लॉग में दर्ज होता है जिसे पूरा समूह देख सकता है।",
+    "s1.setTheme":
+        "ग्रह का रूप",
+    "s1.setThemeLocked":
+        "{open}/{all} दृश्य खुले। और खोलने के लिए स्तर बढ़ाएँ।",
+    "s1.setGreeting":
+        "स्वागत संदेश",
+    "s1.setGreetingHint":
+        "आने वालों को दिखता है। अधिकतम 120 अक्षर, कोई लिंक नहीं।",
+    "s1.setMap":
+        "9K मानचित्र पर दिखाएँ",
+    "s1.setMapHint":
+        "डिफ़ॉल्ट रूप से बंद। दूसरे केवल ग्रह का नाम, स्तर, निर्देशांक और संदेश देखते हैं; किसी का नाम या ईमेल नहीं।",
+    "s1.setDeputies":
+        "उप-प्रमुख (अधिकतम 2)",
+    "s1.makeDeputy":
+        "उप-प्रमुख बनाएँ",
+    "s1.removeDeputy":
+        "उप-प्रमुख हटाएँ",
+    "s1.saved":
+        "सहेजा गया",
+    "s1.retry":
+        "फिर से कोशिश करें",
+    "s1.logTitle":
+        "ग्रह लॉग",
+    "s1.logEmpty":
+        "अभी कोई बदलाव नहीं।",
+    "s1.log.BORN":
+        "ग्रह का जन्म ({detail}) पर",
+    "s1.log.MOVED":
+        "निर्देशांक बदले: {detail}",
+    "s1.log.THEME":
+        "रूप बदला: {detail}",
+    "s1.log.GREETING":
+        "संदेश बदला: “{detail}”",
+    "s1.log.MAP_ON":
+        "मानचित्र पर दिखाना चालू किया",
+    "s1.log.MAP_OFF":
+        "मानचित्र पर दिखाना बंद किया",
+    "s1.log.DEPUTY_ADD":
+        "{detail} को उप-प्रमुख बनाया",
+    "s1.log.DEPUTY_REMOVE":
+        "उप-प्रमुख हटाया: {detail}",
+    "s1.log.LEVEL_UP":
+        "ग्रह स्तर {detail} पर पहुँचा",
+    "s1.log.NAME":
+        "समूह का नाम बदला: {detail}",
+    "s1.err.forbidden":
+        "यह केवल मालिक या उप-प्रमुख कर सकते हैं।",
+    "s1.err.themeLocked":
+        "यह दृश्य अभी खुला नहीं है।",
+    "s1.err.deputiesFull":
+        "समूह में पहले से 2 उप-प्रमुख हैं।",
+    "s1.err.moveClosed":
+        "अब निर्देशांक नहीं बदल सकते (केवल पहले 24 घंटों में एक बार)।",
+    "s1.err.busy":
+        "अभी खाली जगह नहीं मिली, कुछ मिनट बाद फिर कोशिश करें।",
+    "s1.giveTitle":
+        "{group} के लिए योगदान",
+    "s1.giveLeft":
+        "{xp} XP और, फिर ग्रह स्तर {level} पर",
+    "s1.giveDone":
+        "ग्रह {group} इस सप्ताह स्तर बढ़ा चुका है 🎉",
+    "s1.giveCap":
+        "आज आपने समूह को पूरे 60 XP दे दिए। कल फिर।",
+    "s1.z.ty":
+        "चूहा",
+    "s1.z.suu":
+        "भैंस",
+    "s1.z.dan":
+        "बाघ",
+    "s1.z.mao":
+        "बिल्ली",
+    "s1.z.thin":
+        "ड्रैगन",
+    "s1.z.ty_ran":
+        "साँप",
+    "s1.z.ngo":
+        "घोड़ा",
+    "s1.z.mui":
+        "बकरी",
+    "s1.z.than":
+        "बंदर",
+    "s1.z.dau":
+        "मुर्गा",
+    "s1.z.tuat":
+        "कुत्ता",
+    "s1.z.hoi":
+        "सूअर",
+    "s1.e.thuy":
+        "जल",
+    "s1.e.moc":
+        "काष्ठ",
+    "s1.e.hoa":
+        "अग्नि",
+    "s1.e.tho":
+        "पृथ्वी",
+    "s1.e.kim":
+        "धातु",
+    "s1.s.summer":
+        "ग्रीष्म",
+    "s1.s.spring":
+        "वसंत",
+    "s1.s.autumn":
+        "शरद",
+    "s1.s.winter":
+        "शीत",
+    // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9K मानचित्र",
+    "universe.intro":
+        "उन मित्र समूहों के ग्रह जिन्होंने मानचित्र पर दिखना चुना। आप ग्रह का नाम देखते हैं, किसी का नाम या ईमेल कभी नहीं।",
+    "universe.sortLabel":
+        "ग्रह क्रम",
+    "universe.sort.near":
+        "मेरे समूह के पास",
+    "universe.sort.new":
+        "नए",
+    "universe.sort.level":
+        "लेवल बढ़ रहे",
+    "universe.sort.hearts":
+        "सबसे ज़्यादा दिल",
+    "universe.mapLabel":
+        "ऊपर से दिखता 9K ब्रह्मांड, बीच में 9K स्टेशन",
+    "universe.legend":
+        "ऊपर से दृश्य · बड़े और चमकीले बिंदु Z अक्ष पर आपके ज़्यादा पास हैं",
+    "universe.you":
+        "आप",
+    "universe.level":
+        "लेवल {n}",
+    "universe.members":
+        "{n} लोग",
+    "universe.membersFew":
+        "5 से कम लोग",
+    "universe.hearts":
+        "इस हफ़्ते {n} दिल",
+    "universe.heartsLeft":
+        "इस हफ़्ते {n} दिल बाकी",
+    "universe.visit":
+        "घूमने जाएँ",
+    "universe.visitTitle":
+        "ग्रह की सैर",
+    "universe.heartLeft":
+        "दिल दें · {n} बाकी",
+    "universe.hearted":
+        "इस हफ़्ते दिल दे दिया",
+    "universe.noHearts":
+        "अगले हफ़्ते 3 नए दिल",
+    "universe.own":
+        "यह आपका ग्रह है",
+    "universe.heartNote":
+        "हर हफ़्ते आपके पास 3 दिल हैं, हर ग्रह को एक। दिल एक तारीफ़ है, इनाम नहीं।",
+    "universe.week":
+        "हफ़्ते के ग्रह",
+    "universe.weekNote":
+        "पिछले हफ़्ते सबसे ज़्यादा दिल पाने वाले 3 ग्रह",
+    "universe.list":
+        "ग्रह",
+    "universe.more":
+        "और देखें",
+    "universe.empty":
+        "अभी मानचित्र पर कोई ग्रह नहीं है।",
+    "universe.emptyHint":
+        "मित्र समूह का मालिक समूह सेटिंग में “मानचित्र पर दिखाएँ” चालू कर सकता है।",
+    "universe.myGroups":
+        "मेरे समूह",
+    "universe.play":
+        "गेम खेलें",
+    "universe.signIn":
+        "9K मानचित्र देखने और ग्रहों पर जाने के लिए साइन इन करें।",
+    "universe.unavailable":
+        "मानचित्र ठीक किया जा रहा है। बाद में आएँ।",
+    "universe.retry":
+        "फिर कोशिश करें",
+    "universe.back":
+        "9K मानचित्र",
+    "universe.coords":
+        "निर्देशांक",
+    "universe.notFound":
+        "यह ग्रह मेहमानों के लिए खुला नहीं है।",
+    "universe.games":
+        "यह समूह क्या खेलता है",
+    "universe.gamesNone":
+        "इस समूह के हाल में कोई साझा गेम नहीं हैं।",
+    "universe.report":
+        "इस ग्रह की रिपोर्ट करें",
+    "universe.reportAsk":
+        "यह ग्रह 9K ब्रह्मांड का कौन सा नियम तोड़ता है?",
+    "universe.reason.NAME":
+        "आपत्तिजनक नाम",
+    "universe.reason.SCAM":
+        "धोखा या विज्ञापन",
+    "universe.reason.ADULT":
+        "वयस्क सामग्री",
+    "universe.reason.OTHER":
+        "कोई और कारण",
+    "universe.reportSend":
+        "रिपोर्ट भेजें",
+    "universe.reportCancel":
+        "रहने दें",
+    "universe.reported":
+        "रिपोर्ट मिल गई। धन्यवाद।",
+    "universe.err.heartLimit":
+        "आपने इस हफ़्ते के 3 दिल दे दिए हैं।",
+    "universe.err.heartTwice":
+        "आप इस हफ़्ते इस ग्रह को दिल दे चुके हैं।",
+    "universe.err.heartOwn":
+        "अपने ही समूह को दिल नहीं दे सकते।",
+    "universe.err.generic":
+        "कुछ गड़बड़ हुई, फिर कोशिश करें।",
+    // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "चिप की कहानी",
+    "story.chapter":
+        "अध्याय {n}",
+    "story.new":
+        "नया",
+    "story.read":
+        "पढ़ लिया",
+    "story.readNow":
+        "अध्याय पढ़ें",
+    "story.all":
+        "सभी अध्याय",
+    "story.locked":
+        "स्तर {level} पर खुलेगा",
+    "story.level":
+        "ग्रह स्तर {level}",
+    "story.nextAt":
+        "ग्रह के स्तर {level} पर पहुँचने पर अगला अध्याय खुलेगा। साथ खेलकर साप्ताहिक लक्ष्य पूरा करें।",
+    "story.allOpen":
+        "आपके समूह ने अब तक के सभी अध्याय खोल लिए हैं। नए अध्याय अगले भाग के साथ आएँगे।",
+    "story.optional":
+        "पढ़ना वैकल्पिक है: न पढ़ें तो भी सामान्य रूप से खेलें, कुछ नहीं खोते।",
+    "story.playToday":
+        "आज का गेम खेलें",
+    "story.later":
+        "बाद में",
+    "story.back":
+        "समूह पर लौटें",
+    "story.prev":
+        "पिछला अध्याय",
+    "story.next":
+        "अगला अध्याय",
+    "story.viOnly":
+        "कहानी अभी केवल वियतनामी में है।",
+    "story.signIn":
+        "समूह की कहानी पढ़ने के लिए साइन इन करें।",
+    "story.notMember":
+        "आप इस समूह में नहीं हैं, या यह अब मौजूद नहीं है।",
+    "story.noChapter":
+        "ऐसा कोई अध्याय नहीं है।",
+    "story.lockedText":
+        "यह अध्याय आपके ग्रह के स्तर {level} तक पहुँचने का इंतज़ार कर रहा है।",
+    "story.chipAlt":
+        "चिप, स्टेशन 9K का नेविगेटर रोबोट",
+    "story.tet.title":
+        "{group} का टेट लक्ष्य",
+    "story.tet.count":
+        "{n} / {goal} दिन",
+    "story.tet.short":
+        "टेट: {n}/{goal} दिन पर्याप्त खिलाड़ी",
+    "story.tet.rule":
+        "14 में से 9 दिन, कम से कम आधा समूह उस दिन का गेम खेले।",
+    "story.tet.reward":
+        "9 दिन पूरे: पूरे पहले चंद्र माह ग्रह पर लालटेन और सबको टेट 2027 बैज।",
+    "story.tet.todayMet":
+        "आज समूह के पर्याप्त लोग खेल चुके हैं।",
+    "story.tet.todayNeed":
+        "आज कम से कम आधे समूह को दिन का गेम खेलना है।",
+    "story.tet.reached":
+        "समूह ने टेट लक्ष्य पूरा किया! ग्रह पर लालटेन लगी हैं।",
+    "story.tet.badge":
+        "समूह बैज · टेट 2027",
+    "story.tet.upcoming":
+        "समूह का टेट लक्ष्य {date} को शुरू होगा।",
+    "story.tet.ended":
+        "टेट समाप्त: समूह के {n} दिन पर्याप्त खिलाड़ी रहे।",
+    "story.tet.day":
+        "दिन {n}: {state}",
+    "story.tet.state.met":
+        "पर्याप्त खिलाड़ी",
+    "story.tet.state.missed":
+        "पर्याप्त नहीं",
+    "story.tet.state.today":
+        "आज",
+    "story.tet.state.future":
+        "आने वाला",
+    "story.tet.noGroup":
+        "किसी समूह में नहीं? फिर भी इवेंट खेलें और अपना बैज पाएँ।",
+    "story.tet.open":
+        "समूह की कहानी देखें",
+    "story.lanterns":
+        "ग्रह पर टेट की लालटेन",
+    // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "विशेषज्ञ",
+    "xp.title":
+        "विशेषज्ञ: गेम सत्यापन और दिशा",
+    "xp.subtitle":
+        "विशेषज्ञ ब्रीफ़ लिखते हैं, गेट जाँचते हैं, सत्यापन पर हस्ताक्षर करते हैं। खेलते समय सिर्फ़ गेम दिखता है।",
+    "xp.backAdmin":
+        "एडमिन",
+    "xp.role.expert":
+        "भूमिका: विशेषज्ञ {tier} · {field}",
+    "xp.role.admin":
+        "भूमिका: ADMIN",
+    "xp.pendingChanges":
+        "{n} बदलाव अनुरोध प्रतीक्षा में",
+    "xp.view.brief":
+        "गेम ब्रीफ़",
+    "xp.view.gates":
+        "गेट",
+    "xp.view.verify":
+        "सत्यापन",
+    "xp.view.soft":
+        "सॉफ़्ट लॉन्च",
+    "xp.view.experts":
+        "विशेषज्ञ",
+    "xp.version":
+        "संस्करण {v}",
+    "xp.saved":
+        "सहेजा गया।",
+    "xp.remove":
+        "हटाएँ",
+    "xp.open":
+        "खोलें",
+    "xp.you":
+        "आप",
+    "xp.kills":
+        "तुरंत अस्वीकृति की शर्तें",
+    "xp.kill.gambling":
+        "जुआ, किस्मत के खेल, स्पिन व्हील या पेड लूट बॉक्स",
+    "xp.kill.strangers":
+        "अजनबियों से खुली चैट, या बिना सहमति ट्रैकिंग SDK",
+    "xp.kill.highEnd":
+        "सिर्फ़ महँगे डिवाइस या बनाने वाले के डिवाइस पर चलता है",
+    "xp.kill.unlicensed":
+        "बिना लाइसेंस चित्र, संगीत या पात्र",
+    "xp.thresholds":
+        "सॉफ़्ट लॉन्च के बाद विस्तार की सीमाएँ",
+    "xp.metric.crashFreePct":
+        "क्रैश-मुक्त",
+    "xp.metric.loadSec":
+        "लोड समय (माध्यिका)",
+    "xp.metric.firstRoundPct":
+        "पहला राउंड पूरा",
+    "xp.metric.likePct":
+        "पसंद",
+    "xp.metric.d1Pct":
+        "दिन 1 वापसी",
+    "xp.metric.d7Pct":
+        "दिन 7 वापसी",
+    "xp.verb.steer":
+        "चलाना",
+    "xp.verb.fix":
+        "ठीक करना",
+    "xp.verb.build":
+        "बनाना",
+    "xp.verb.dodge":
+        "बचना",
+    "xp.verb.match":
+        "मिलाना",
+    "xp.verb.explore":
+        "खोजना",
+    "xp.brief.new":
+        "नया ब्रीफ़",
+    "xp.brief.titleHint":
+        "गेम का नाम, जैसे: स्टार ब्रिज",
+    "xp.brief.create":
+        "ब्रीफ़ बनाएँ",
+    "xp.brief.none":
+        "अभी कोई ब्रीफ़ नहीं।",
+    "xp.brief.pick":
+        "बाईं ओर एक ब्रीफ़ चुनें।",
+    "xp.brief.status.DRAFT":
+        "मसौदा",
+    "xp.brief.status.LOCKED":
+        "G0 पर तय",
+    "xp.brief.status.CANCELLED":
+        "रद्द",
+    "xp.brief.title":
+        "गेम का नाम",
+    "xp.brief.audience":
+        "मुख्य खिलाड़ी",
+    "xp.brief.minDevice":
+        "न्यूनतम डिवाइस",
+    "xp.brief.verbs":
+        "खेल क्रियाएँ (1–3 चुनें)",
+    "xp.brief.loop":
+        "कोर लूप {s} सेकंड",
+    "xp.brief.loopText":
+        "एक लूप में क्या होता है",
+    "xp.brief.reqs":
+        "कोड वाली आवश्यकताएँ",
+    "xp.brief.reqKind":
+        "आवश्यकता समूह",
+    "xp.brief.reqText":
+        "आवश्यकता",
+    "xp.brief.reqOwner":
+        "ज़िम्मेदार",
+    "xp.brief.addReq":
+        "+ आवश्यकता जोड़ें",
+    "xp.brief.extraKill":
+        "अतिरिक्त अस्वीकृति शर्त",
+    "xp.brief.addKill":
+        "+ शर्त जोड़ें",
+    "xp.brief.studio":
+        "पढ़ने और कोट करने को आमंत्रित स्टूडियो",
+    "xp.brief.missing":
+        "अभी बाकी: {list}",
+    "xp.brief.miss.audience":
+        "खिलाड़ी",
+    "xp.brief.miss.minDevice":
+        "डिवाइस",
+    "xp.brief.miss.verbs":
+        "क्रियाएँ",
+    "xp.brief.miss.loopText":
+        "लूप",
+    "xp.brief.miss.requirements":
+        "आवश्यकताएँ",
+    "xp.brief.save":
+        "मसौदा सहेजें",
+    "xp.brief.submit":
+        "G0 के लिए भेजें",
+    "xp.brief.sent":
+        "G0 के लिए भेजा, एडमिन की प्रतीक्षा।",
+    "xp.brief.submitted":
+        "विशेषज्ञ ने G0 के लिए भेजा।",
+    "xp.brief.lock":
+        "G0 तय करें",
+    "xp.brief.lockedOk":
+        "ब्रीफ़ संस्करण 1.0 के रूप में तय।",
+    "xp.change.title":
+        "बदलाव अनुरोध",
+    "xp.change.rule":
+        "तय ब्रीफ़ सिर्फ़ दूसरे एडमिन से मंज़ूर अनुरोध से बदलता है; हर बदलाव से संस्करण बढ़ता है।",
+    "xp.change.reason":
+        "बदलाव का कारण",
+    "xp.change.loop":
+        "नया लूप (खाली छोड़ें तो वही)",
+    "xp.change.add":
+        "आवश्यकता जोड़ें (वैकल्पिक)",
+    "xp.change.retire":
+        "{code} हटाएँ",
+    "xp.change.send":
+        "बदलाव अनुरोध भेजें",
+    "xp.change.sent":
+        "भेजा, एडमिन की प्रतीक्षा।",
+    "xp.change.approve":
+        "मंज़ूर कर लागू करें",
+    "xp.change.reject":
+        "अस्वीकार",
+    "xp.change.approved":
+        "मंज़ूर; ब्रीफ़ का नया संस्करण।",
+    "xp.change.rejected":
+        "अस्वीकार किया।",
+    "xp.gate.subject":
+        "गेम",
+    "xp.gate.ordered":
+        "ऑर्डर किए गेम (G0–G4)",
+    "xp.gate.selfSent":
+        "स्टूडियो द्वारा भेजे गेम (G3–G4)",
+    "xp.gate.openTrack":
+        "मंज़ूर गेम के लिए G3–G4 खोलें",
+    "xp.gate.G0":
+        "ब्रीफ़ तय",
+    "xp.gate.G1":
+        "पहला खेलने योग्य संस्करण",
+    "xp.gate.G2":
+        "लूप तय",
+    "xp.gate.G3":
+        "सॉफ़्ट लॉन्च के लिए तैयार",
+    "xp.gate.G4":
+        "लॉन्च",
+    "xp.gate.G0.need":
+        "ब्रीफ़, खिलाड़ी, लूप, अस्वीकृति शर्तें, सीमाएँ।",
+    "xp.gate.G1.need":
+        "2 असली फ़ोन पर पूरा लूप। वीडियो नहीं गिना जाता।",
+    "xp.gate.G2.need":
+        "स्तर, कठिनाई, सामग्री; 4 प्रतिबद्धताएँ।",
+    "xp.gate.G3.need":
+        "सत्यापित फ़ॉर्म (1 या 2 हस्ताक्षर)।",
+    "xp.gate.G4.need":
+        "सॉफ़्ट लॉन्च के बाद सीमाएँ पूरी, निर्णय \"विस्तार\"।",
+    "xp.gate.who":
+        "अभी कोई समीक्षक नहीं",
+    "xp.gate.payout":
+        "पास होने पर {pct}% भुगतान खुलेगा",
+    "xp.gate.paid":
+        "{pct}% भुगतान हुआ",
+    "xp.gate.passed":
+        "पास",
+    "xp.gate.changes":
+        "सुधार चाहिए",
+    "xp.gate.notYet":
+        "अभी नहीं",
+    "xp.gate.reviewing":
+        "समीक्षा में",
+    "xp.gate.evidenceFor":
+        "{gate} के लिए प्रमाण",
+    "xp.gate.decide":
+        "निर्णय",
+    "xp.gate.stopTitle":
+        "रोक नियम",
+    "xp.gate.stopRule":
+        "G1 विफल हो तो डिज़ाइन बदलें या स्टूडियो बदलें, नया काम न जोड़ें।",
+    "xp.gate.approve":
+        "{gate} पास",
+    "xp.gate.approved":
+        "आपकी मंज़ूरी दर्ज हुई।",
+    "xp.gate.note":
+        "टिप्पणी: क्या बदलना है",
+    "xp.gate.needsWork":
+        "सुधार चाहिए",
+    "xp.gate.g0Hint":
+        "F1 विशेषज्ञ भेजे और एडमिन \"गेम ब्रीफ़\" में तय करे तो G0 पास।",
+    "xp.gate.markPaid":
+        "{pct}% भुगतान दर्ज करें",
+    "xp.gate.payoutRule":
+        "ऑर्डर किए गेम का भुगतान पास गेट पर; Game9K सिर्फ़ दर्ज करता है।",
+    "xp.stop.REDESIGN":
+        "डिज़ाइन बदलें",
+    "xp.stop.SWITCH_STUDIO":
+        "स्टूडियो बदलें",
+    "xp.ev.BUILD":
+        "बिल्ड",
+    "xp.ev.DEVICE":
+        "असली डिवाइस पर",
+    "xp.ev.METRIC":
+        "माप",
+    "xp.ev.PLAYTEST":
+        "निगरानी में प्लेटेस्ट",
+    "xp.ev.DOC":
+        "दस्तावेज़",
+    "xp.ev.VIDEO":
+        "वीडियो",
+    "xp.ev.SLIDE":
+        "स्लाइड",
+    "xp.ev.st.PENDING":
+        "देखना है",
+    "xp.ev.st.OK":
+        "ठीक",
+    "xp.ev.st.REVIEW":
+        "फिर देखें",
+    "xp.ev.reference":
+        "सिर्फ़ संदर्भ; प्रमाण नहीं गिना जाता।",
+    "xp.ev.none":
+        "अभी कोई प्रमाण नहीं।",
+    "xp.ev.kind":
+        "प्रमाण का प्रकार",
+    "xp.ev.title":
+        "शीर्षक, जैसे: बिल्ड 0.4.1",
+    "xp.ev.device":
+        "फ़ोन, जैसे: Samsung A15",
+    "xp.ev.detail":
+        "विवरण (4G पर 3.8 से. लोड…)",
+    "xp.ev.url":
+        "लिंक (https)",
+    "xp.ev.add":
+        "प्रमाण जोड़ें",
+    "xp.ev.status":
+        "समीक्षा परिणाम",
+    "xp.form.progress":
+        "{n}/{total} चुने गए गेम सत्यापित",
+    "xp.form.deadline":
+        "लक्ष्य: 31/3/2027 तक सब सत्यापित।",
+    "xp.form.new":
+        "नया फ़ॉर्म",
+    "xp.form.game":
+        "गेम आईडी (slug)",
+    "xp.form.version":
+        "संस्करण, जैसे 1.4.2",
+    "xp.form.hash":
+        "बिल्ड हैश",
+    "xp.form.brief":
+        "ब्रीफ़",
+    "xp.form.noBrief":
+        "कोई ब्रीफ़ नहीं (मौजूदा गेम)",
+    "xp.form.create":
+        "फ़ॉर्म बनाएँ",
+    "xp.form.none":
+        "अभी कोई फ़ॉर्म नहीं।",
+    "xp.form.pick":
+        "एक फ़ॉर्म चुनें या नया बनाएँ।",
+    "xp.form.risk":
+        "उच्च जोखिम",
+    "xp.form.signs":
+        "{n}/{of} हस्ताक्षर",
+    "xp.form.st.VERIFIED":
+        "सत्यापित",
+    "xp.form.st.SUPERSEDED":
+        "पुराना संस्करण",
+    "xp.form.st.CHANGES":
+        "सुधार चाहिए",
+    "xp.form.play":
+        "गेम आज़माएँ",
+    "xp.form.devices":
+        "किन डिवाइस पर आज़माया",
+    "xp.form.riskHigh":
+        "उच्च जोखिम गेम (2 विशेषज्ञ)",
+    "xp.form.riskHint":
+        "13 से कम उम्र के लिए, खिलाड़ी-निर्मित सामग्री या साथ खेलना, या इन-गेम ख़रीद।",
+    "xp.form.commitments":
+        "स्टूडियो की 4 प्रतिबद्धताएँ",
+    "xp.form.noKill":
+        "कोई शर्त नहीं लगी",
+    "xp.form.signers":
+        "हस्ताक्षर",
+    "xp.form.scale":
+        "अनुभव पैमाना · {n} प्लेटेस्टर",
+    "xp.form.under":
+        "{n} 4 से कम",
+    "xp.form.playtesters":
+        "देखे गए प्लेटेस्टर (≥ {min})",
+    "xp.score.learn":
+        "बिना पढ़े समझ आता है",
+    "xp.score.impact":
+        "क्रियाएँ दुनिया बदलती हैं",
+    "xp.score.snappy":
+        "तेज़ प्रतिक्रिया, इंतज़ार नहीं",
+    "xp.score.agency":
+        "खिलाड़ी तय करता है",
+    "xp.score.retry":
+        "हारना ठीक, तुरंत फिर से",
+    "xp.score.midrange":
+        "मध्यम फ़ोन पर साफ़ और सुंदर",
+    "xp.score.age":
+        "बताई उम्र के अनुकूल",
+    "xp.score.noBait":
+        "कोई लालच नहीं, ज़बरदस्ती विज्ञापन नहीं",
+    "xp.form.note":
+        "स्टूडियो के लिए टिप्पणी",
+    "xp.form.problem.commitments":
+        "चारों प्रतिबद्धताएँ पास नहीं",
+    "xp.form.problem.kills":
+        "अस्वीकृति शर्त लागू",
+    "xp.form.problem.scores":
+        "कोई मद 4/5 से कम या बिना अंक",
+    "xp.form.problem.playtesters":
+        "{min} से कम प्लेटेस्टर देखे",
+    "xp.form.changes":
+        "सुधार चाहिए · स्टूडियो को भेजें",
+    "xp.form.changesSent":
+        "\"सुधार चाहिए\" में लौटाया।",
+    "xp.form.sign":
+        "हस्ताक्षर करें",
+    "xp.form.resend":
+        "नया कोड भेजें",
+    "xp.form.codeSent":
+        "6 अंकों का कोड आपके ईमेल पर भेजा, {min} मिनट में समाप्त।",
+    "xp.form.code":
+        "6 अंकों का कोड",
+    "xp.form.confirm":
+        "हस्ताक्षर",
+    "xp.form.signed":
+        "हस्ताक्षर हो गया। धन्यवाद।",
+    "xp.form.needs":
+        "इस गेम पर {n} अलग विशेषज्ञों के हस्ताक्षर चाहिए।",
+    "xp.form.verifiedOn":
+        "{date} को सत्यापित",
+    "xp.form.newBuild":
+        "नया संस्करण, फिर सत्यापित करें",
+    "xp.form.superseded":
+        "नया फ़ॉर्म सत्यापित होने तक बैज बंद।",
+    "xp.soft.game":
+        "सॉफ़्ट लॉन्च में गेम",
+    "xp.soft.none":
+        "कोई गेम सॉफ़्ट लॉन्च में नहीं।",
+    "xp.soft.title":
+        "{game} · सॉफ़्ट लॉन्च",
+    "xp.soft.sample":
+        "{players} खिलाड़ी · {loads} बार खोला",
+    "xp.soft.few":
+        "30 से कम खिलाड़ी: स्वचालित आँकड़े अभी नहीं गिने जाते।",
+    "xp.soft.metric":
+        "मापदंड",
+    "xp.soft.result":
+        "परिणाम",
+    "xp.soft.threshold":
+        "सीमा",
+    "xp.soft.manual":
+        "स्टूडियो रिपोर्ट से हाथ से",
+    "xp.soft.pass":
+        "पूरा",
+    "xp.soft.fail":
+        "पूरा नहीं",
+    "xp.soft.decision":
+        "निर्णय",
+    "xp.soft.reason":
+        "कारण, और पूरा न हो तो क्या ठीक करें",
+    "xp.decision.EXPAND":
+        "विस्तार",
+    "xp.decision.FIX_RETRY":
+        "ठीक कर फिर आज़माएँ",
+    "xp.decision.STOP":
+        "रोकें",
+    "xp.soft.noExpand":
+        "\"विस्तार\" तभी जब हर आँकड़ा सीमा पूरी करे।",
+    "xp.soft.adminDecides":
+        "एडमिन निर्णय लेता है; विशेषज्ञ वही तालिका देखते हैं।",
+    "xp.soft.studioSees":
+        "स्टूडियो अपने पेज पर वही तालिका और कारण देखता है।",
+    "xp.soft.defaults":
+        "डिफ़ॉल्ट वापसी सीमाएँ",
+    "xp.soft.defaultsHint":
+        "सुझाव 30% और 12%; 2 महीने के आँकड़ों बाद बदलें। तय ब्रीफ़ अपनी सीमाएँ रखते हैं।",
+    "xp.ex.invite":
+        "विशेषज्ञ आमंत्रित करें",
+    "xp.ex.email":
+        "Game9K खाते का ईमेल",
+    "xp.ex.field":
+        "क्षेत्र",
+    "xp.ex.fieldHint":
+        "गेम डिज़ाइन, मनोविज्ञान…",
+    "xp.ex.tier":
+        "स्तर",
+    "xp.ex.f1":
+        "F1 · ब्रीफ़ लिखे, गेट पर हस्ताक्षर",
+    "xp.ex.f2":
+        "F2 · सत्यापन पर हस्ताक्षर",
+    "xp.ex.note":
+        "व्यक्ति का Game9K खाता चाहिए। सार्वजनिक जगह सिर्फ़ क्षेत्र दिखेगा, नाम या ईमेल नहीं।",
+    "xp.ex.inviteBtn":
+        "आमंत्रित करें",
+    "xp.ex.list":
+        "सक्रिय विशेषज्ञ: {n}",
+    "xp.ex.none":
+        "अभी किसी को आमंत्रित नहीं किया।",
+    "xp.ex.revoke":
+        "रद्द करें",
+    "xp.ex.restore":
+        "बहाल करें",
+    "xp.ex.revoked":
+        "रद्द",
+    "xp.badge.title":
+        "विशेषज्ञों ने इस गेम को सत्यापित किया",
+    "xp.badge.smooth":
+        "मध्यम फ़ोन पर सहज चलता है",
+    "xp.badge.noReading":
+        "बिना पढ़े समझ आता है",
+    "xp.badge.age":
+        "बताई उम्र के अनुकूल, जुए जैसा कुछ नहीं",
+    "xp.badge.who":
+        "{who} · {date} · संस्करण {v}",
+    "xp.badge.short":
+        "विशेषज्ञ सत्यापित",
+    "xp.err.unauthorized":
+        "कृपया साइन इन करें।",
+    "xp.err.forbidden":
+        "आपको इसकी अनुमति नहीं।",
+    "xp.err.not_found":
+        "नहीं मिला।",
+    "xp.err.invalid":
+        "नहीं हुआ। जानकारी जाँचकर फिर कोशिश करें।",
+    "xp.err.locked":
+        "ब्रीफ़ तय है: बदलाव अनुरोध से ही बदलें।",
+    "xp.err.order":
+        "पिछला गेट पास नहीं हुआ।",
+    "xp.err.evidence":
+        "मान्य प्रमाण नहीं (वीडियो, स्लाइड नहीं गिने जाते)।",
+    "xp.err.devices":
+        "G1 के लिए 2 अलग असली फ़ोन चाहिए।",
+    "xp.err.stop_rule":
+        "रोक नियम: G1 पर डिज़ाइन बदलें या स्टूडियो बदलें, नई आवश्यकता न जोड़ें।",
+    "xp.err.not_ready":
+        "अभी तैयार नहीं (लाल पंक्तियाँ देखें)।",
+    "xp.err.signed":
+        "हस्ताक्षर हो चुके: बदल नहीं सकते, या आपने कर दिया।",
+    "xp.err.code":
+        "कोड गलत या समाप्त। नया भेजें।",
+    "xp.err.mail":
+        "कोड ईमेल नहीं गया। बाद में कोशिश करें या एडमिन को बताएँ।",
+    "xp.err.conflict":
+        "हितों का टकराव: आप इस गेम के स्टूडियो में हैं।",
+    "xp.err.thresholds":
+        "विस्तार नहीं: कोई आँकड़ा सीमा से कम।",
+    "xp.err.same_person":
+        "किसी और को मंज़ूर करना होगा।",
+    "xp.err.open_change":
+        "एक बदलाव अनुरोध पहले से प्रतीक्षा में।",
+    "xp.err.verified":
+        "गेम का सत्यापित फ़ॉर्म चाहिए।",
+    "xp.err.expand":
+        "सॉफ़्ट लॉन्च के बाद \"विस्तार\" निर्णय चाहिए।",
+    "xp.err.approved":
+        "स्टूडियो गेम पहले जमा प्रक्रिया में मंज़ूर हो।",
+    // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "नए · विशेषज्ञ द्वारा सत्यापित",
+    "s5.verifiedSub":
+        "नए गेम जो विशेषज्ञ समीक्षा में पास हुए",
+    "s5.stripFriends":
+        "आपका समूह · {n} खिलाड़ी · {days} दिन बाकी",
+    "s5.stripFamily":
+        "परिवार · {n} सदस्य · {days} दिन बाकी",
+    // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "समूह बैज",
+    "s7.badges.planet":
+        "{name} · ग्रह स्तर {level}",
+    "s7.badges.planetPublic":
+        "समूह ग्रह स्तर {level}",
+    "s7.admin.planetsTab":
+        "ग्रह रिपोर्ट",
 };
 
 export default hi;

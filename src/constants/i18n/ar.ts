@@ -3047,6 +3047,929 @@ const ar: Catalogue = {
         "جارٍ إنشاء الرمز…",
     "play.exitFullscreen":
         "الخروج من ملء الشاشة",
+    "planet.label":
+        "كوكب المجموعة",
+    "planet.view3d":
+        "عرض ثلاثي الأبعاد",
+    "planet.alt":
+        "الكوكب {name} لمجموعة {group}",
+    "planet.loading":
+        "جارٍ تحميل الكوكب ثلاثي الأبعاد…",
+    "planet.failed":
+        "تعذّر على هذا الجهاز فتح الكوكب ثلاثي الأبعاد. الصورة ما زالت في صفحة المجموعة.",
+    "planet.close":
+        "إغلاق",
+    "planet.hint":
+        "اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة",
+    // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "كل مجموعة كوكب في كون 9K. العبوا معًا ليكبر الكوكب.",
+    "s1.yourGroups":
+        "مجموعاتك · {n}/{max}",
+    "s1.level":
+        "المستوى {n}",
+    "s1.signLine":
+        "برج {zodiac} · {element} · {season}",
+    "s1.coordsAria":
+        "الإحداثيات X {x}، Y {y}، Z {z}",
+    "s1.weekGoal":
+        "الهدف الأسبوعي المشترك",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "تحقق الهدف الأسبوعي",
+    "s1.newCoords":
+        "تحصل المجموعة الجديدة على إحداثيات عشوائية.",
+    "s1.goalTitle":
+        "هدف الأسبوع",
+    "s1.goalLeft":
+        "باقٍ {days} أيام · عند تحقيقه المستوى {level}",
+    "s1.goalDone":
+        "تم! وصل الكوكب إلى المستوى {level} هذا الأسبوع.",
+    "s1.goalRule":
+        "250 XP × لاعبي الأسبوع الماضي (500 على الأقل). يساهم كل شخص بـ60 XP يوميًا كحد أقصى.",
+    "s1.givenTitle":
+        "من ساهم هذا الأسبوع",
+    "s1.playCta":
+        "العب وساهم بـXP",
+    "s1.streakTitle":
+        "سلسلة المجموعة",
+    "s1.streakDays":
+        "{n} يوم",
+    "s1.streakToday":
+        "اليوم: {played}/{need} من المطلوب",
+    "s1.streakKept":
+        "اليوم حافظ على السلسلة ✓",
+    "s1.streakRule":
+        "يكفي أن يلعب نصف لاعبي الأسبوع الماضي لتستمر السلسلة. يوم راحة تلقائي كل أسبوع.",
+    "s1.restUsed":
+        "استُخدم يوم الراحة لهذا الأسبوع.",
+    "s1.restFree":
+        "ما زال لهذا الأسبوع يوم راحة.",
+    "s1.playedToday":
+        "لعب اليوم",
+    "s1.dailyTitle":
+        "سلاسل مجموعاتك",
+    "s1.decorTitle":
+        "الزينة",
+    "s1.decorSparkling":
+        "{name} لامع",
+    "s1.decorNone":
+        "حققوا أول هدف أسبوعي ليحصل الكوكب على أول زينة.",
+    "s1.decor.banyan":
+        "شجرة البانيان",
+    "s1.decor.stilt_house":
+        "بيت على ركائز",
+    "s1.decor.moon":
+        "قمر",
+    "s1.decor.lantern":
+        "فانوس",
+    "s1.decor.rainbow":
+        "قوس قزح",
+    "s1.decor.wind_chime":
+        "أجراس الريح",
+    "s1.decor.fountain":
+        "نافورة",
+    "s1.decor.bridge":
+        "جسر",
+    "s1.decor.flower_garden":
+        "حديقة زهور",
+    "s1.deputy":
+        "نائب",
+    "s1.born":
+        "وُلد الكوكب {name} للتو عند ({x}، {y}، {z})!",
+    "s1.bornInvite":
+        "ادعُ أصدقاءك",
+    "s1.move":
+        "تغيير الإحداثيات",
+    "s1.moveHint":
+        "تغيير واحد مسموح حتى {time}. المكان الجديد عشوائي أيضًا.",
+    "s1.moveAsk":
+        "الانتقال إلى مكان عشوائي آخر؟ يمكن ذلك مرة واحدة فقط.",
+    "s1.lvTitle":
+        "وصل الكوكب إلى المستوى {level}!",
+    "s1.lvCredit":
+        "ساهم {n} أشخاص معًا بـ{xp} XP خلال {days} أيام",
+    "s1.lvRewards":
+        "مكافآت المجموعة كلها",
+    "s1.lvDecor":
+        "زينة جديدة: {name}",
+    "s1.lvStory":
+        "فُتح فصل جديد من قصة المجموعة",
+    "s1.lvBadge":
+        "شارة المجموعة: {group} · المستوى {level}",
+    "s1.lvShare":
+        "مشاركة",
+    "s1.lvShareText":
+        "وصل الكوكب {group} إلى المستوى {level} على Game9K! انضم إلى المجموعة والعب معنا.",
+    "s1.setTitle":
+        "إعدادات الكوكب",
+    "s1.setWho":
+        "يمكن للمالك والنواب التعديل. يُسجَّل كل تغيير في سجل تراه المجموعة كلها.",
+    "s1.setTheme":
+        "مظهر الكوكب",
+    "s1.setThemeLocked":
+        "{open}/{all} مشاهد مفتوحة. ارفعوا المستوى لفتح المزيد.",
+    "s1.setGreeting":
+        "رسالة ترحيب",
+    "s1.setGreetingHint":
+        "يظهر للزوار. حتى 120 حرفًا، بلا روابط.",
+    "s1.setMap":
+        "الظهور على خريطة 9K",
+    "s1.setMapHint":
+        "مغلق افتراضيًا. يرى الآخرون اسم الكوكب ومستواه وإحداثياته ورسالته فقط، دون أسماء أو بريد أحد.",
+    "s1.setDeputies":
+        "النواب (2 كحد أقصى)",
+    "s1.makeDeputy":
+        "تعيين نائبًا",
+    "s1.removeDeputy":
+        "إلغاء النيابة",
+    "s1.saved":
+        "تم الحفظ",
+    "s1.retry":
+        "إعادة المحاولة",
+    "s1.logTitle":
+        "سجل الكوكب",
+    "s1.logEmpty":
+        "لا تغييرات بعد.",
+    "s1.log.BORN":
+        "وُلد الكوكب عند ({detail})",
+    "s1.log.MOVED":
+        "غيّر الإحداثيات: {detail}",
+    "s1.log.THEME":
+        "غيّر المظهر: {detail}",
+    "s1.log.GREETING":
+        "غيّر رسالة الترحيب: “{detail}”",
+    "s1.log.MAP_ON":
+        "فعّل الظهور على الخريطة",
+    "s1.log.MAP_OFF":
+        "أوقف الظهور على الخريطة",
+    "s1.log.DEPUTY_ADD":
+        "عيّن {detail} نائبًا",
+    "s1.log.DEPUTY_REMOVE":
+        "ألغى نيابة: {detail}",
+    "s1.log.LEVEL_UP":
+        "وصل الكوكب إلى المستوى {detail}",
+    "s1.log.NAME":
+        "غيّر اسم المجموعة: {detail}",
+    "s1.err.forbidden":
+        "يمكن للمالك أو النائب فقط فعل ذلك.",
+    "s1.err.themeLocked":
+        "هذا المشهد غير مفتوح بعد.",
+    "s1.err.deputiesFull":
+        "للمجموعة نائبان بالفعل.",
+    "s1.err.moveClosed":
+        "لا يمكن التغيير بعد الآن (مرة واحدة في أول 24 ساعة).",
+    "s1.err.busy":
+        "لم نجد مكانًا شاغرًا بعد، حاول بعد دقائق.",
+    "s1.giveTitle":
+        "مساهمة لـ{group}",
+    "s1.giveLeft":
+        "{xp} XP إضافية ويصل الكوكب إلى المستوى {level}",
+    "s1.giveDone":
+        "ارتفع مستوى الكوكب {group} هذا الأسبوع 🎉",
+    "s1.giveCap":
+        "قدّمت اليوم 60 XP كاملة للمجموعة. المزيد غدًا.",
+    "s1.z.ty":
+        "الفأر",
+    "s1.z.suu":
+        "الجاموس",
+    "s1.z.dan":
+        "النمر",
+    "s1.z.mao":
+        "القط",
+    "s1.z.thin":
+        "التنين",
+    "s1.z.ty_ran":
+        "الثعبان",
+    "s1.z.ngo":
+        "الحصان",
+    "s1.z.mui":
+        "الماعز",
+    "s1.z.than":
+        "القرد",
+    "s1.z.dau":
+        "الديك",
+    "s1.z.tuat":
+        "الكلب",
+    "s1.z.hoi":
+        "الخنزير",
+    "s1.e.thuy":
+        "الماء",
+    "s1.e.moc":
+        "الخشب",
+    "s1.e.hoa":
+        "النار",
+    "s1.e.tho":
+        "التراب",
+    "s1.e.kim":
+        "المعدن",
+    "s1.s.summer":
+        "الصيف",
+    "s1.s.spring":
+        "الربيع",
+    "s1.s.autumn":
+        "الخريف",
+    "s1.s.winter":
+        "الشتاء",
+    // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "خريطة 9K",
+    "universe.intro":
+        "كواكب مجموعات الأصدقاء التي اختارت الظهور على الخريطة. ترى اسم الكوكب فقط، ولا ترى اسم أو بريد أي شخص.",
+    "universe.sortLabel":
+        "ترتيب الكواكب",
+    "universe.sort.near":
+        "قرب مجموعتي",
+    "universe.sort.new":
+        "الأحدث",
+    "universe.sort.level":
+        "ترتفع مستوياتها",
+    "universe.sort.hearts":
+        "الأكثر قلوبًا",
+    "universe.mapLabel":
+        "كون 9K من الأعلى، ومحطة 9K في المركز",
+    "universe.legend":
+        "منظر من الأعلى · النقاط الأكبر والأوضح أقرب إليك على محور Z",
+    "universe.you":
+        "أنت",
+    "universe.level":
+        "المستوى {n}",
+    "universe.members":
+        "{n} أشخاص",
+    "universe.membersFew":
+        "أقل من 5 أشخاص",
+    "universe.hearts":
+        "{n} قلوب هذا الأسبوع",
+    "universe.heartsLeft":
+        "بقي لك {n} قلوب هذا الأسبوع",
+    "universe.visit":
+        "زيارة",
+    "universe.visitTitle":
+        "زيارة كوكب",
+    "universe.heartLeft":
+        "أرسل قلبًا · بقي {n}",
+    "universe.hearted":
+        "أرسلت قلبًا هذا الأسبوع",
+    "universe.noHearts":
+        "3 قلوب جديدة الأسبوع القادم",
+    "universe.own":
+        "هذا كوكبك",
+    "universe.heartNote":
+        "لديك 3 قلوب كل أسبوع، قلب واحد لكل كوكب. القلب مجاملة وليس جائزة.",
+    "universe.week":
+        "كواكب الأسبوع",
+    "universe.weekNote":
+        "أكثر 3 كواكب حصلت على قلوب الأسبوع الماضي",
+    "universe.list":
+        "الكواكب",
+    "universe.more":
+        "عرض المزيد",
+    "universe.empty":
+        "لا يوجد كوكب على الخريطة بعد.",
+    "universe.emptyHint":
+        "يمكن لمالك مجموعة الأصدقاء تفعيل «الظهور على الخريطة» من إعدادات المجموعة.",
+    "universe.myGroups":
+        "مجموعاتي",
+    "universe.play":
+        "العب",
+    "universe.signIn":
+        "سجّل الدخول لرؤية خريطة 9K وزيارة الكواكب.",
+    "universe.unavailable":
+        "الخريطة قيد الإصلاح. عد لاحقًا.",
+    "universe.retry":
+        "أعد المحاولة",
+    "universe.back":
+        "خريطة 9K",
+    "universe.coords":
+        "الإحداثيات",
+    "universe.notFound":
+        "هذا الكوكب غير مفتوح للزوار.",
+    "universe.games":
+        "ألعاب تلعبها هذه المجموعة",
+    "universe.gamesNone":
+        "لا توجد ألعاب مشتركة لهذه المجموعة مؤخرًا.",
+    "universe.report":
+        "الإبلاغ عن هذا الكوكب",
+    "universe.reportAsk":
+        "أي قاعدة من قواعد كون 9K يخالفها هذا الكوكب؟",
+    "universe.reason.NAME":
+        "اسم مسيء",
+    "universe.reason.SCAM":
+        "احتيال أو إعلان",
+    "universe.reason.ADULT":
+        "محتوى للبالغين",
+    "universe.reason.OTHER":
+        "سبب آخر",
+    "universe.reportSend":
+        "إرسال البلاغ",
+    "universe.reportCancel":
+        "إلغاء",
+    "universe.reported":
+        "تم استلام البلاغ. شكرًا لك.",
+    "universe.err.heartLimit":
+        "استخدمت قلوبك الثلاثة هذا الأسبوع.",
+    "universe.err.heartTwice":
+        "أرسلت قلبًا لهذا الكوكب هذا الأسبوع بالفعل.",
+    "universe.err.heartOwn":
+        "لا يمكنك إرسال قلب لمجموعتك.",
+    "universe.err.generic":
+        "حدث خطأ، حاول مرة أخرى.",
+    // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "قصة تشيب",
+    "story.chapter":
+        "الفصل {n}",
+    "story.new":
+        "جديد",
+    "story.read":
+        "مقروء",
+    "story.readNow":
+        "اقرأ الفصل",
+    "story.all":
+        "كل الفصول",
+    "story.locked":
+        "يُفتح عند المستوى {level}",
+    "story.level":
+        "الكوكب في المستوى {level}",
+    "story.nextAt":
+        "يُفتح الفصل التالي عندما يصل الكوكب إلى المستوى {level}. العبوا معًا لتحقيق هدف الأسبوع.",
+    "story.allOpen":
+        "فتحت مجموعتكم كل الفصول المتاحة. تأتي فصول جديدة مع الجزء القادم.",
+    "story.optional":
+        "القراءة اختيارية: يمكنك اللعب كالمعتاد دون أن تخسر شيئًا.",
+    "story.playToday":
+        "العب لعبة اليوم",
+    "story.later":
+        "لاحقًا",
+    "story.back":
+        "العودة إلى المجموعة",
+    "story.prev":
+        "الفصل السابق",
+    "story.next":
+        "الفصل التالي",
+    "story.viOnly":
+        "القصة متاحة بالفيتنامية فقط حاليًا.",
+    "story.signIn":
+        "سجّل الدخول لقراءة قصة مجموعتك.",
+    "story.notMember":
+        "أنت لست في هذه المجموعة، أو لم تعد موجودة.",
+    "story.noChapter":
+        "لا يوجد هذا الفصل.",
+    "story.lockedText":
+        "هذا الفصل بانتظار وصول كوكبكم إلى المستوى {level}.",
+    "story.chipAlt":
+        "تشيب، الروبوت الملّاح في محطة 9K",
+    "story.tet.title":
+        "هدف تيت لمجموعة {group}",
+    "story.tet.count":
+        "{n} / {goal} أيام",
+    "story.tet.short":
+        "تيت: {n}/{goal} أيام بعدد كافٍ",
+    "story.tet.rule":
+        "في 9 من 14 يومًا، يلعب نصف المجموعة على الأقل لعبة اليوم.",
+    "story.tet.reward":
+        "عند 9 أيام: تُعلَّق الفوانيس على الكوكب طوال الشهر القمري الأول وتنال المجموعة شارة تيت 2027.",
+    "story.tet.todayMet":
+        "لعب عدد كافٍ من المجموعة اليوم.",
+    "story.tet.todayNeed":
+        "اليوم يلزم أن يلعب نصف المجموعة على الأقل لعبة اليوم.",
+    "story.tet.reached":
+        "حققت مجموعتكم هدف تيت! الفوانيس معلّقة على كوكبكم.",
+    "story.tet.badge":
+        "شارة المجموعة · تيت 2027",
+    "story.tet.upcoming":
+        "يبدأ هدف تيت للمجموعة في {date}.",
+    "story.tet.ended":
+        "انتهى تيت: كان لمجموعتكم {n} أيام بعدد كافٍ.",
+    "story.tet.day":
+        "اليوم {n}: {state}",
+    "story.tet.state.met":
+        "عدد كافٍ",
+    "story.tet.state.missed":
+        "غير كافٍ",
+    "story.tet.state.today":
+        "اليوم",
+    "story.tet.state.future":
+        "قادم",
+    "story.tet.noGroup":
+        "لست في مجموعة؟ ما زال بإمكانك لعب الحدث ونيل شارتك الشخصية.",
+    "story.tet.open":
+        "اعرض قصة المجموعة",
+    "story.lanterns":
+        "فوانيس تيت معلّقة على الكوكب",
+    // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "الخبراء",
+    "xp.title":
+        "الخبراء: اعتماد الألعاب وتوجيهها",
+    "xp.subtitle":
+        "يكتب الخبراء المواصفات ويراجعون المراحل ويوقّعون نماذج الاعتماد. أثناء اللعب لا يظهر إلا اللعبة.",
+    "xp.backAdmin":
+        "الإدارة",
+    "xp.role.expert":
+        "الدور: خبير {tier} · {field}",
+    "xp.role.admin":
+        "الدور: مشرف",
+    "xp.pendingChanges":
+        "{n} طلب تغيير بانتظار المراجعة",
+    "xp.view.brief":
+        "مواصفات اللعبة",
+    "xp.view.gates":
+        "المراحل",
+    "xp.view.verify":
+        "الاعتماد",
+    "xp.view.soft":
+        "إطلاق تجريبي",
+    "xp.view.experts":
+        "الخبراء",
+    "xp.version":
+        "الإصدار {v}",
+    "xp.saved":
+        "تم الحفظ.",
+    "xp.remove":
+        "إزالة",
+    "xp.open":
+        "فتح",
+    "xp.you":
+        "أنت",
+    "xp.kills":
+        "شروط الاستبعاد الفوري",
+    "xp.kill.gambling":
+        "قمار أو حظ أو عجلات دوّارة أو صناديق جوائز مدفوعة",
+    "xp.kill.strangers":
+        "دردشة مفتوحة مع الغرباء أو أدوات تتبّع دون موافقة",
+    "xp.kill.highEnd":
+        "لا تعمل إلا على أجهزة قوية أو جهاز المطوّر",
+    "xp.kill.unlicensed":
+        "يستخدم صورًا أو موسيقى أو شخصيات دون ترخيص",
+    "xp.thresholds":
+        "حدود التوسّع بعد الإطلاق التجريبي",
+    "xp.metric.crashFreePct":
+        "بدون أعطال",
+    "xp.metric.loadSec":
+        "زمن التحميل (الوسيط)",
+    "xp.metric.firstRoundPct":
+        "أنهوا الجولة الأولى",
+    "xp.metric.likePct":
+        "إعجاب",
+    "xp.metric.d1Pct":
+        "العودة في اليوم 1",
+    "xp.metric.d7Pct":
+        "العودة في اليوم 7",
+    "xp.verb.steer":
+        "قيادة",
+    "xp.verb.fix":
+        "إصلاح",
+    "xp.verb.build":
+        "بناء",
+    "xp.verb.dodge":
+        "تفادي",
+    "xp.verb.match":
+        "مطابقة",
+    "xp.verb.explore":
+        "استكشاف",
+    "xp.brief.new":
+        "مواصفات جديدة",
+    "xp.brief.titleHint":
+        "اسم اللعبة، مثل: جسر النجوم",
+    "xp.brief.create":
+        "إنشاء المواصفات",
+    "xp.brief.none":
+        "لا توجد مواصفات بعد.",
+    "xp.brief.pick":
+        "اختر مواصفات من اليسار.",
+    "xp.brief.status.DRAFT":
+        "مسودة",
+    "xp.brief.status.LOCKED":
+        "مُعتمد في G0",
+    "xp.brief.status.CANCELLED":
+        "ملغاة",
+    "xp.brief.title":
+        "اسم اللعبة",
+    "xp.brief.audience":
+        "اللاعبون الأساسيون",
+    "xp.brief.minDevice":
+        "الحد الأدنى للجهاز",
+    "xp.brief.verbs":
+        "أفعال اللعب (اختر 1–3)",
+    "xp.brief.loop":
+        "حلقة لعب {s} ثانية",
+    "xp.brief.loopText":
+        "ماذا يحدث في حلقة واحدة",
+    "xp.brief.reqs":
+        "متطلبات مرمّزة",
+    "xp.brief.reqKind":
+        "فئة المتطلب",
+    "xp.brief.reqText":
+        "المتطلب",
+    "xp.brief.reqOwner":
+        "المسؤول",
+    "xp.brief.addReq":
+        "+ إضافة متطلب",
+    "xp.brief.extraKill":
+        "شرط استبعاد إضافي",
+    "xp.brief.addKill":
+        "+ إضافة شرط",
+    "xp.brief.studio":
+        "الاستوديو المدعو للقراءة والتسعير",
+    "xp.brief.missing":
+        "ما زال ناقصًا: {list}",
+    "xp.brief.miss.audience":
+        "اللاعبون",
+    "xp.brief.miss.minDevice":
+        "الجهاز",
+    "xp.brief.miss.verbs":
+        "أفعال اللعب",
+    "xp.brief.miss.loopText":
+        "الحلقة",
+    "xp.brief.miss.requirements":
+        "المتطلبات",
+    "xp.brief.save":
+        "حفظ المسودة",
+    "xp.brief.submit":
+        "إرسال لاعتماد G0",
+    "xp.brief.sent":
+        "أُرسل لاعتماد G0 بانتظار المشرف.",
+    "xp.brief.submitted":
+        "أرسلها خبير لاعتماد G0.",
+    "xp.brief.lock":
+        "اعتماد G0",
+    "xp.brief.lockedOk":
+        "اعتُمدت المواصفات كإصدار 1.0.",
+    "xp.change.title":
+        "طلبات التغيير",
+    "xp.change.rule":
+        "لا تتغير المواصفات المعتمدة إلا بطلب يوافق عليه مشرف آخر؛ وكل تغيير يرفع الإصدار.",
+    "xp.change.reason":
+        "سبب التغيير",
+    "xp.change.loop":
+        "حلقة جديدة (اتركها فارغة للإبقاء)",
+    "xp.change.add":
+        "إضافة متطلب (اختياري)",
+    "xp.change.retire":
+        "إيقاف {code}",
+    "xp.change.send":
+        "إرسال طلب التغيير",
+    "xp.change.sent":
+        "أُرسل بانتظار المشرف.",
+    "xp.change.approve":
+        "الموافقة والتطبيق",
+    "xp.change.reject":
+        "رفض",
+    "xp.change.approved":
+        "تمت الموافقة؛ للمواصفات إصدار جديد.",
+    "xp.change.rejected":
+        "تم الرفض.",
+    "xp.gate.subject":
+        "اللعبة",
+    "xp.gate.ordered":
+        "ألعاب مطلوبة (G0–G4)",
+    "xp.gate.selfSent":
+        "ألعاب أرسلتها الاستوديوهات (G3–G4)",
+    "xp.gate.openTrack":
+        "فتح G3–G4 للعبة معتمدة",
+    "xp.gate.G0":
+        "اعتماد المواصفات",
+    "xp.gate.G1":
+        "أول نسخة قابلة للعب",
+    "xp.gate.G2":
+        "اعتماد الحلقة",
+    "xp.gate.G3":
+        "جاهزة للإطلاق التجريبي",
+    "xp.gate.G4":
+        "الإطلاق",
+    "xp.gate.G0.need":
+        "المواصفات واللاعبون والحلقة وشروط الاستبعاد والحدود.",
+    "xp.gate.G1.need":
+        "حلقة كاملة على هاتفين حقيقيين. الفيديو لا يُحتسب.",
+    "xp.gate.G2.need":
+        "المراحل والصعوبة والمحتوى؛ الالتزامات الأربعة.",
+    "xp.gate.G3.need":
+        "نموذج معتمد (توقيع خبير أو اثنين).",
+    "xp.gate.G4.need":
+        "تحقق الحدود بعد الإطلاق التجريبي وقرار «التوسيع».",
+    "xp.gate.who":
+        "لا مراجع بعد",
+    "xp.gate.payout":
+        "تُفتح دفعة {pct}% عند النجاح",
+    "xp.gate.paid":
+        "تم دفع {pct}%",
+    "xp.gate.passed":
+        "ناجح",
+    "xp.gate.changes":
+        "يحتاج تعديلًا",
+    "xp.gate.notYet":
+        "لم يحن بعد",
+    "xp.gate.reviewing":
+        "قيد المراجعة",
+    "xp.gate.evidenceFor":
+        "أدلة {gate}",
+    "xp.gate.decide":
+        "القرار",
+    "xp.gate.stopTitle":
+        "قاعدة الإيقاف",
+    "xp.gate.stopRule":
+        "إن لم تنجح G1: أعد التصميم أو غيّر الاستوديو، دون إضافة عمل جديد.",
+    "xp.gate.approve":
+        "نجاح {gate}",
+    "xp.gate.approved":
+        "سُجّلت موافقتك.",
+    "xp.gate.note":
+        "ملاحظة: ما يجب تغييره",
+    "xp.gate.needsWork":
+        "يحتاج تعديلًا",
+    "xp.gate.g0Hint":
+        "تنجح G0 عندما يرسل خبير F1 المواصفات ويعتمدها مشرف في «مواصفات اللعبة».",
+    "xp.gate.markPaid":
+        "تسجيل دفع {pct}%",
+    "xp.gate.payoutRule":
+        "تُدفع الألعاب المطلوبة حسب المراحل الناجحة؛ Game9K يسجّل فقط.",
+    "xp.stop.REDESIGN":
+        "إعادة التصميم",
+    "xp.stop.SWITCH_STUDIO":
+        "تغيير الاستوديو",
+    "xp.ev.BUILD":
+        "نسخة",
+    "xp.ev.DEVICE":
+        "تشغيل على جهاز حقيقي",
+    "xp.ev.METRIC":
+        "قياس",
+    "xp.ev.PLAYTEST":
+        "تجربة لعب بإشراف",
+    "xp.ev.DOC":
+        "مستند",
+    "xp.ev.VIDEO":
+        "فيديو",
+    "xp.ev.SLIDE":
+        "شرائح",
+    "xp.ev.st.PENDING":
+        "للمراجعة",
+    "xp.ev.st.OK":
+        "مقبول",
+    "xp.ev.st.REVIEW":
+        "يحتاج مراجعة",
+    "xp.ev.reference":
+        "للاطلاع فقط؛ لا يُعدّ دليلًا.",
+    "xp.ev.none":
+        "لا أدلة بعد.",
+    "xp.ev.kind":
+        "نوع الدليل",
+    "xp.ev.title":
+        "العنوان، مثل: النسخة 0.4.1",
+    "xp.ev.device":
+        "الهاتف، مثل: Samsung A15",
+    "xp.ev.detail":
+        "التفاصيل (تحميل 3.8 ث عبر 4G…)",
+    "xp.ev.url":
+        "رابط (https)",
+    "xp.ev.add":
+        "إضافة دليل",
+    "xp.ev.status":
+        "نتيجة المراجعة",
+    "xp.form.progress":
+        "{n}/{total} من الألعاب المختارة معتمدة",
+    "xp.form.deadline":
+        "الهدف: اعتماد الجميع قبل 31/3/2027.",
+    "xp.form.new":
+        "نموذج جديد",
+    "xp.form.game":
+        "معرّف اللعبة (slug)",
+    "xp.form.version":
+        "الإصدار، مثل 1.4.2",
+    "xp.form.hash":
+        "رمز النسخة",
+    "xp.form.brief":
+        "المواصفات",
+    "xp.form.noBrief":
+        "بدون مواصفات (لعبة موجودة)",
+    "xp.form.create":
+        "إنشاء النموذج",
+    "xp.form.none":
+        "لا نماذج بعد.",
+    "xp.form.pick":
+        "اختر نموذجًا أو أنشئ واحدًا.",
+    "xp.form.risk":
+        "مخاطر عالية",
+    "xp.form.signs":
+        "{n}/{of} توقيع",
+    "xp.form.st.VERIFIED":
+        "معتمد",
+    "xp.form.st.SUPERSEDED":
+        "نسخة قديمة",
+    "xp.form.st.CHANGES":
+        "يحتاج تعديلًا",
+    "xp.form.play":
+        "جرّب اللعبة",
+    "xp.form.devices":
+        "الأجهزة المجرَّبة",
+    "xp.form.riskHigh":
+        "لعبة عالية المخاطر (توقيع خبيرين)",
+    "xp.form.riskHint":
+        "موجهة لمن دون 13، أو فيها محتوى من اللاعبين أو لعب مع آخرين، أو مشتريات.",
+    "xp.form.commitments":
+        "التزامات الاستوديو الأربعة",
+    "xp.form.noKill":
+        "لا ينطبق أي شرط",
+    "xp.form.signers":
+        "التوقيعات",
+    "xp.form.scale":
+        "مقياس التجربة · {n} مختبِرين",
+    "xp.form.under":
+        "{n} أقل من 4",
+    "xp.form.playtesters":
+        "عدد المختبِرين (≥ {min})",
+    "xp.score.learn":
+        "يُفهم دون قراءة",
+    "xp.score.impact":
+        "الأفعال تغيّر العالم",
+    "xp.score.snappy":
+        "استجابة سريعة بلا انتظار",
+    "xp.score.agency":
+        "اللاعب يقرّر",
+    "xp.score.retry":
+        "الخسارة لا تُحبِط، إعادة فورية",
+    "xp.score.midrange":
+        "واضحة وجميلة على الهواتف المتوسطة",
+    "xp.score.age":
+        "مناسب للعمر المذكور",
+    "xp.score.noBait":
+        "لا إغراء ولا إعلانات إجبارية",
+    "xp.form.note":
+        "ملاحظة للاستوديو",
+    "xp.form.problem.commitments":
+        "لم تتحقق الالتزامات الأربعة",
+    "xp.form.problem.kills":
+        "ينطبق شرط استبعاد",
+    "xp.form.problem.scores":
+        "بند أقل من 4/5 أو بلا تقييم",
+    "xp.form.problem.playtesters":
+        "أقل من {min} مختبِرين",
+    "xp.form.changes":
+        "يحتاج تعديلًا · أبلغ الاستوديو",
+    "xp.form.changesSent":
+        "أُعيد إلى «يحتاج تعديلًا».",
+    "xp.form.sign":
+        "وقّع",
+    "xp.form.resend":
+        "إرسال رمز جديد",
+    "xp.form.codeSent":
+        "أُرسل رمز من 6 أرقام إلى بريدك، ينتهي بعد {min} دقائق.",
+    "xp.form.code":
+        "رمز من 6 أرقام",
+    "xp.form.confirm":
+        "توقيع",
+    "xp.form.signed":
+        "تم التوقيع. شكرًا.",
+    "xp.form.needs":
+        "تحتاج هذه اللعبة إلى توقيع {n} خبير مختلف.",
+    "xp.form.verifiedOn":
+        "اعتُمدت في {date}",
+    "xp.form.newBuild":
+        "نسخة جديدة، تحتاج اعتمادًا جديدًا",
+    "xp.form.superseded":
+        "الشارة متوقفة حتى اعتماد نموذج جديد.",
+    "xp.soft.game":
+        "لعبة في الإطلاق التجريبي",
+    "xp.soft.none":
+        "لا توجد لعبة في الإطلاق التجريبي.",
+    "xp.soft.title":
+        "{game} · إطلاق تجريبي",
+    "xp.soft.sample":
+        "{players} لاعب · {loads} فتح",
+    "xp.soft.few":
+        "أقل من 30 لاعبًا: لا تُحتسب الأرقام الآلية بعد.",
+    "xp.soft.metric":
+        "المؤشر",
+    "xp.soft.result":
+        "النتيجة",
+    "xp.soft.threshold":
+        "الحد",
+    "xp.soft.manual":
+        "يدويًا من تقرير الاستوديو",
+    "xp.soft.pass":
+        "محقّق",
+    "xp.soft.fail":
+        "غير محقّق",
+    "xp.soft.decision":
+        "القرار",
+    "xp.soft.reason":
+        "السبب، وما يجب إصلاحه إن لم يتحقق",
+    "xp.decision.EXPAND":
+        "التوسيع",
+    "xp.decision.FIX_RETRY":
+        "أصلح ثم أعد المحاولة",
+    "xp.decision.STOP":
+        "إيقاف",
+    "xp.soft.noExpand":
+        "«التوسيع» متاح فقط عند تحقق كل الحدود.",
+    "xp.soft.adminDecides":
+        "يقرّر المشرف؛ ويرى الخبراء الجدول نفسه.",
+    "xp.soft.studioSees":
+        "يرى الاستوديو الجدول والسبب نفسيهما في صفحته.",
+    "xp.soft.defaults":
+        "حدود العودة الافتراضية",
+    "xp.soft.defaultsHint":
+        "المقترح 30% و12%؛ تُعدَّل بعد شهرين من البيانات. تحتفظ المواصفات المعتمدة بحدودها.",
+    "xp.ex.invite":
+        "دعوة خبير",
+    "xp.ex.email":
+        "بريد حساب Game9K",
+    "xp.ex.field":
+        "المجال",
+    "xp.ex.fieldHint":
+        "تصميم الألعاب، علم النفس…",
+    "xp.ex.tier":
+        "المستوى",
+    "xp.ex.f1":
+        "F1 · يكتب المواصفات ويوقّع المراحل",
+    "xp.ex.f2":
+        "F2 · يوقّع نماذج الاعتماد",
+    "xp.ex.note":
+        "يحتاج الشخص إلى حساب Game9K. يظهر المجال فقط علنًا، دون الاسم أو البريد.",
+    "xp.ex.inviteBtn":
+        "دعوة",
+    "xp.ex.list":
+        "الخبراء النشطون: {n}",
+    "xp.ex.none":
+        "لم تتم دعوة أحد بعد.",
+    "xp.ex.revoke":
+        "إلغاء",
+    "xp.ex.restore":
+        "استعادة",
+    "xp.ex.revoked":
+        "ملغى",
+    "xp.badge.title":
+        "اعتمد خبراء هذه اللعبة",
+    "xp.badge.smooth":
+        "تعمل بسلاسة على الهواتف المتوسطة",
+    "xp.badge.noReading":
+        "تُفهم دون قراءة",
+    "xp.badge.age":
+        "مناسبة للعمر المذكور، بلا قمار",
+    "xp.badge.who":
+        "{who} · {date} · الإصدار {v}",
+    "xp.badge.short":
+        "معتمد من خبراء",
+    "xp.err.unauthorized":
+        "يرجى تسجيل الدخول.",
+    "xp.err.forbidden":
+        "لا تملك صلاحية ذلك.",
+    "xp.err.not_found":
+        "غير موجود.",
+    "xp.err.invalid":
+        "لم ينجح ذلك. تحقّق من البيانات وأعد المحاولة.",
+    "xp.err.locked":
+        "المواصفات معتمدة: غيّرها عبر طلب تغيير.",
+    "xp.err.order":
+        "المرحلة السابقة لم تنجح.",
+    "xp.err.evidence":
+        "تنقص أدلة معتبرة (الفيديو والشرائح لا تُحتسب).",
+    "xp.err.devices":
+        "تحتاج G1 إلى هاتفين حقيقيين مختلفين.",
+    "xp.err.stop_rule":
+        "قاعدة الإيقاف: عند فشل G1 اختر إعادة التصميم أو تغيير الاستوديو دون متطلبات جديدة.",
+    "xp.err.not_ready":
+        "غير جاهز بعد (انظر الأسطر الحمراء).",
+    "xp.err.signed":
+        "موقَّع بالفعل: لا يمكن التعديل، أو وقّعت مسبقًا.",
+    "xp.err.code":
+        "الرمز خاطئ أو منتهٍ. اطلب رمزًا جديدًا.",
+    "xp.err.mail":
+        "تعذّر إرسال بريد الرمز. حاول لاحقًا أو أبلغ المشرف.",
+    "xp.err.conflict":
+        "تضارب مصالح: أنت عضو في استوديو هذه اللعبة.",
+    "xp.err.thresholds":
+        "لا يمكن التوسيع: مؤشر دون الحد.",
+    "xp.err.same_person":
+        "يجب أن يوافق شخص آخر.",
+    "xp.err.open_change":
+        "هناك طلب تغيير قيد الانتظار.",
+    "xp.err.verified":
+        "تحتاج اللعبة إلى نموذج معتمد.",
+    "xp.err.expand":
+        "يلزم قرار «التوسيع» بعد الإطلاق التجريبي.",
+    "xp.err.approved":
+        "يجب اعتماد لعبة الاستوديو أولًا في مسار الإرسال.",
+    // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "جديد · بتأكيد الخبراء",
+    "s5.verifiedSub":
+        "ألعاب جديدة اجتازت مراجعة خبير",
+    "s5.stripFriends":
+        "مجموعتك · {n} لاعبين · متبقٍ {days} أيام",
+    "s5.stripFamily":
+        "العائلة · {n} أفراد · متبقٍ {days} أيام",
+    // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "شارات المجموعة",
+    "s7.badges.planet":
+        "{name} · كوكب المستوى {level}",
+    "s7.badges.planetPublic":
+        "كوكب المجموعة المستوى {level}",
+    "s7.admin.planetsTab":
+        "بلاغات الكواكب",
 };
 
 export default ar;

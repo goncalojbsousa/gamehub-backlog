@@ -3049,6 +3049,929 @@ const vi = {
         "Đang tạo mã…",
     "play.exitFullscreen":
         "Thoát toàn màn hình",
+    "planet.label":
+        "Hành tinh của nhóm",
+    "planet.view3d":
+        "Xem 3D",
+    "planet.alt":
+        "Hành tinh {name} của nhóm {group}",
+    "planet.loading":
+        "Đang tải hành tinh 3D…",
+    "planet.failed":
+        "Máy này chưa mở được hành tinh 3D. Ảnh hành tinh vẫn xem được ở trang nhóm.",
+    "planet.close":
+        "Đóng",
+    "planet.hint":
+        "Kéo để xoay, chụm hai ngón hoặc lăn chuột để phóng to",
+    // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "Mỗi nhóm là một hành tinh trong vũ trụ 9K. Cùng chơi để hành tinh lớn lên.",
+    "s1.yourGroups":
+        "Nhóm của bạn · {n}/{max}",
+    "s1.level":
+        "Cấp {n}",
+    "s1.signLine":
+        "Cung {zodiac} · Hành {element} · Mùa {season}",
+    "s1.coordsAria":
+        "Toạ độ X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "Mục tiêu chung tuần",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "Đã đạt mục tiêu tuần",
+    "s1.newCoords":
+        "Nhóm mới được cấp toạ độ ngẫu nhiên.",
+    "s1.goalTitle":
+        "Mục tiêu tuần",
+    "s1.goalLeft":
+        "Còn {days} ngày · đạt thì lên cấp {level}",
+    "s1.goalDone":
+        "Đã đạt! Hành tinh lên cấp {level} tuần này.",
+    "s1.goalRule":
+        "250 XP × số người đã chơi tuần trước (ít nhất 500). Mỗi người góp tối đa 60 XP/ngày.",
+    "s1.givenTitle":
+        "Ai đã góp tuần này",
+    "s1.playCta":
+        "Chơi game góp XP",
+    "s1.streakTitle":
+        "Chuỗi nhóm",
+    "s1.streakDays":
+        "{n} ngày",
+    "s1.streakToday":
+        "Hôm nay: {played}/{need} người cần",
+    "s1.streakKept":
+        "Hôm nay đã giữ chuỗi ✓",
+    "s1.streakRule":
+        "Đủ một nửa số người đã chơi tuần trước là giữ chuỗi. Mỗi tuần có 1 ngày nghỉ tự động.",
+    "s1.restUsed":
+        "Tuần này đã dùng ngày nghỉ.",
+    "s1.restFree":
+        "Tuần này còn 1 ngày nghỉ.",
+    "s1.playedToday":
+        "Đã chơi hôm nay",
+    "s1.dailyTitle":
+        "Chuỗi của nhóm",
+    "s1.decorTitle":
+        "Vật trang trí",
+    "s1.decorSparkling":
+        "{name} lấp lánh",
+    "s1.decorNone":
+        "Đạt mục tiêu tuần đầu tiên để hành tinh có vật trang trí đầu tiên.",
+    "s1.decor.banyan":
+        "Cây đa",
+    "s1.decor.stilt_house":
+        "Nhà sàn",
+    "s1.decor.moon":
+        "Mặt trăng",
+    "s1.decor.lantern":
+        "Đèn lồng",
+    "s1.decor.rainbow":
+        "Cầu vồng",
+    "s1.decor.wind_chime":
+        "Chuông gió",
+    "s1.decor.fountain":
+        "Đài phun nước",
+    "s1.decor.bridge":
+        "Cây cầu",
+    "s1.decor.flower_garden":
+        "Vườn hoa",
+    "s1.deputy":
+        "phó nhóm",
+    "s1.born":
+        "Hành tinh {name} vừa ra đời tại ({x}, {y}, {z})!",
+    "s1.bornInvite":
+        "Mời bạn",
+    "s1.move":
+        "Đổi toạ độ",
+    "s1.moveHint":
+        "Được đổi 1 lần, tới {time}. Toạ độ mới cũng ngẫu nhiên.",
+    "s1.moveAsk":
+        "Đổi sang một toạ độ ngẫu nhiên khác? Chỉ đổi được 1 lần.",
+    "s1.lvTitle":
+        "Hành tinh lên cấp {level}!",
+    "s1.lvCredit":
+        "{n} người cùng góp {xp} XP trong {days} ngày",
+    "s1.lvRewards":
+        "Phần thưởng của cả nhóm",
+    "s1.lvDecor":
+        "Vật trang trí mới: {name}",
+    "s1.lvStory":
+        "Chương truyện mới của nhóm đã mở",
+    "s1.lvBadge":
+        "Huy hiệu nhóm: {group} · Cấp {level}",
+    "s1.lvShare":
+        "Chia sẻ",
+    "s1.lvShareText":
+        "Hành tinh {group} vừa lên cấp {level} trên Game9K! Vào nhóm chơi cùng nhé.",
+    "s1.setTitle":
+        "Cài đặt hành tinh",
+    "s1.setWho":
+        "Chủ nhóm và phó nhóm sửa được. Mọi thay đổi được ghi vào nhật ký cả nhóm xem.",
+    "s1.setTheme":
+        "Giao diện hành tinh",
+    "s1.setThemeLocked":
+        "Đã mở {open}/{all} cảnh. Lên cấp để mở thêm.",
+    "s1.setGreeting":
+        "Lời chào",
+    "s1.setGreetingHint":
+        "Hiện khi người khác ghé thăm. Tối đa 120 ký tự, không gắn link.",
+    "s1.setMap":
+        "Hiện trên bản đồ 9K",
+    "s1.setMapHint":
+        "Mặc định tắt. Người ngoài chỉ thấy tên hành tinh, cấp, toạ độ và lời chào; không thấy tên hay email ai.",
+    "s1.setDeputies":
+        "Phó nhóm (tối đa 2)",
+    "s1.makeDeputy":
+        "Cử làm phó nhóm",
+    "s1.removeDeputy":
+        "Bỏ phó nhóm",
+    "s1.saved":
+        "Đã lưu",
+    "s1.retry":
+        "Thử lại",
+    "s1.logTitle":
+        "Nhật ký hành tinh",
+    "s1.logEmpty":
+        "Chưa có thay đổi nào.",
+    "s1.log.BORN":
+        "hành tinh ra đời tại ({detail})",
+    "s1.log.MOVED":
+        "đổi toạ độ: {detail}",
+    "s1.log.THEME":
+        "đổi giao diện: {detail}",
+    "s1.log.GREETING":
+        "đổi lời chào: “{detail}”",
+    "s1.log.MAP_ON":
+        "bật hiện trên bản đồ",
+    "s1.log.MAP_OFF":
+        "tắt hiện trên bản đồ",
+    "s1.log.DEPUTY_ADD":
+        "cử {detail} làm phó nhóm",
+    "s1.log.DEPUTY_REMOVE":
+        "bỏ phó nhóm: {detail}",
+    "s1.log.LEVEL_UP":
+        "hành tinh lên cấp {detail}",
+    "s1.log.NAME":
+        "đổi tên nhóm: {detail}",
+    "s1.err.forbidden":
+        "Chỉ chủ nhóm hoặc phó nhóm làm được việc này.",
+    "s1.err.themeLocked":
+        "Cảnh này chưa mở khoá.",
+    "s1.err.deputiesFull":
+        "Nhóm đã có 2 phó nhóm.",
+    "s1.err.moveClosed":
+        "Hết lượt đổi toạ độ (chỉ 1 lần trong 24 giờ đầu).",
+    "s1.err.busy":
+        "Chưa tìm được chỗ trống, thử lại sau ít phút.",
+    "s1.giveTitle":
+        "Góp cho {group}",
+    "s1.giveLeft":
+        "Còn {xp} XP nữa là hành tinh lên cấp {level}",
+    "s1.giveDone":
+        "Hành tinh {group} đã lên cấp tuần này 🎉",
+    "s1.giveCap":
+        "Hôm nay bạn đã góp đủ 60 XP cho nhóm. Mai góp tiếp nhé.",
+    "s1.z.ty":
+        "Tý",
+    "s1.z.suu":
+        "Sửu",
+    "s1.z.dan":
+        "Dần",
+    "s1.z.mao":
+        "Mão",
+    "s1.z.thin":
+        "Thìn",
+    "s1.z.ty_ran":
+        "Tỵ",
+    "s1.z.ngo":
+        "Ngọ",
+    "s1.z.mui":
+        "Mùi",
+    "s1.z.than":
+        "Thân",
+    "s1.z.dau":
+        "Dậu",
+    "s1.z.tuat":
+        "Tuất",
+    "s1.z.hoi":
+        "Hợi",
+    "s1.e.thuy":
+        "Thủy",
+    "s1.e.moc":
+        "Mộc",
+    "s1.e.hoa":
+        "Hỏa",
+    "s1.e.tho":
+        "Thổ",
+    "s1.e.kim":
+        "Kim",
+    "s1.s.summer":
+        "Hạ",
+    "s1.s.spring":
+        "Xuân",
+    "s1.s.autumn":
+        "Thu",
+    "s1.s.winter":
+        "Đông",
+    // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "Bản đồ 9K",
+    "universe.intro":
+        "Hành tinh của các nhóm bạn đã bật hiện trên bản đồ. Chỉ thấy tên hành tinh, không thấy tên hay email của ai.",
+    "universe.sortLabel":
+        "Xếp hành tinh",
+    "universe.sort.near":
+        "Gần nhóm tôi",
+    "universe.sort.new":
+        "Mới tạo",
+    "universe.sort.level":
+        "Đang lên cấp",
+    "universe.sort.hearts":
+        "Nhiều tim",
+    "universe.mapLabel":
+        "Bản đồ vũ trụ 9K nhìn từ trên xuống, Trạm 9K ở giữa",
+    "universe.legend":
+        "Nhìn từ trên xuống · chấm to và rõ là gần bạn hơn theo trục Z",
+    "universe.you":
+        "bạn",
+    "universe.level":
+        "Cấp {n}",
+    "universe.members":
+        "{n} người",
+    "universe.membersFew":
+        "Dưới 5 người",
+    "universe.hearts":
+        "{n} tim tuần này",
+    "universe.heartsLeft":
+        "Còn {n} tim tuần này",
+    "universe.visit":
+        "Ghé thăm",
+    "universe.visitTitle":
+        "Ghé thăm hành tinh",
+    "universe.heartLeft":
+        "Thả tim · còn {n}",
+    "universe.hearted":
+        "Đã thả tim tuần này",
+    "universe.noHearts":
+        "Tuần sau có lại 3 tim",
+    "universe.own":
+        "Đây là hành tinh của bạn",
+    "universe.heartNote":
+        "Mỗi tuần bạn có 3 tim, mỗi hành tinh một tim. Tim chỉ là lời khen, không đổi ra quà.",
+    "universe.week":
+        "Hành tinh tuần",
+    "universe.weekNote":
+        "3 hành tinh nhiều tim nhất tuần trước",
+    "universe.list":
+        "Các hành tinh",
+    "universe.more":
+        "Xem thêm",
+    "universe.empty":
+        "Chưa có hành tinh nào bật hiện trên bản đồ.",
+    "universe.emptyHint":
+        "Chủ nhóm bạn bè bật “Hiện trên bản đồ” trong cài đặt nhóm.",
+    "universe.myGroups":
+        "Nhóm của tôi",
+    "universe.play":
+        "Chơi game",
+    "universe.signIn":
+        "Đăng nhập để xem bản đồ 9K và ghé thăm các hành tinh.",
+    "universe.unavailable":
+        "Bản đồ đang được sửa. Quay lại sau nhé.",
+    "universe.retry":
+        "Thử lại",
+    "universe.back":
+        "Bản đồ 9K",
+    "universe.coords":
+        "Toạ độ",
+    "universe.notFound":
+        "Hành tinh này không mở cho khách.",
+    "universe.games":
+        "Game nhóm này hay chơi",
+    "universe.gamesNone":
+        "Nhóm này chưa có game chung nào gần đây.",
+    "universe.report":
+        "Báo cáo hành tinh này",
+    "universe.reportAsk":
+        "Hành tinh này vi phạm Luật Vũ Trụ 9K ở điểm nào?",
+    "universe.reason.NAME":
+        "Tên phản cảm",
+    "universe.reason.SCAM":
+        "Lừa đảo hoặc quảng cáo",
+    "universe.reason.ADULT":
+        "Nội dung người lớn",
+    "universe.reason.OTHER":
+        "Lý do khác",
+    "universe.reportSend":
+        "Gửi báo cáo",
+    "universe.reportCancel":
+        "Thôi",
+    "universe.reported":
+        "Đã nhận báo cáo. Cảm ơn bạn.",
+    "universe.err.heartLimit":
+        "Bạn đã dùng hết 3 tim tuần này.",
+    "universe.err.heartTwice":
+        "Bạn đã thả tim cho hành tinh này tuần này.",
+    "universe.err.heartOwn":
+        "Không thả tim cho nhóm của mình được.",
+    "universe.err.generic":
+        "Có lỗi, thử lại sau nhé.",
+    // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "Truyện của Chíp",
+    "story.chapter":
+        "Chương {n}",
+    "story.new":
+        "Mới",
+    "story.read":
+        "Đã đọc",
+    "story.readNow":
+        "Đọc chương",
+    "story.all":
+        "Mọi chương",
+    "story.locked":
+        "Mở ở cấp {level}",
+    "story.level":
+        "Hành tinh cấp {level}",
+    "story.nextAt":
+        "Chương sau mở khi hành tinh lên cấp {level}. Cùng chơi để đạt mục tiêu tuần nhé.",
+    "story.allOpen":
+        "Nhóm đã mở hết các chương hiện có. Chương mới sẽ đến cùng Khúc sau.",
+    "story.optional":
+        "Đọc là tuỳ chọn: không đọc vẫn chơi game bình thường, không mất gì.",
+    "story.playToday":
+        "Chơi game hôm nay",
+    "story.later":
+        "Để sau",
+    "story.back":
+        "Về trang nhóm",
+    "story.prev":
+        "Chương trước",
+    "story.next":
+        "Chương sau",
+    "story.viOnly":
+        "Truyện hiện chỉ có bằng tiếng Việt.",
+    "story.signIn":
+        "Đăng nhập để đọc truyện của nhóm.",
+    "story.notMember":
+        "Bạn không ở nhóm này, hoặc nhóm không còn nữa.",
+    "story.noChapter":
+        "Không có chương này.",
+    "story.lockedText":
+        "Chương này đang chờ hành tinh của nhóm lên cấp {level}.",
+    "story.chipAlt":
+        "Chíp, robot hoa tiêu của Trạm 9K",
+    "story.tet.title":
+        "Mục tiêu Tết của {group}",
+    "story.tet.count":
+        "{n} / {goal} ngày",
+    "story.tet.short":
+        "Tết: {n}/{goal} ngày đủ người",
+    "story.tet.rule":
+        "9 trong 14 ngày có ít nhất một nửa nhóm chơi game của ngày.",
+    "story.tet.reward":
+        "Đủ 9 ngày: hành tinh treo đèn lồng suốt tháng Giêng và cả nhóm nhận huy hiệu Tết 2027.",
+    "story.tet.todayMet":
+        "Hôm nay nhóm đã đủ người chơi.",
+    "story.tet.todayNeed":
+        "Hôm nay cần ít nhất một nửa nhóm chơi game của ngày.",
+    "story.tet.reached":
+        "Nhóm đã đạt mục tiêu Tết! Hành tinh đang treo đèn lồng.",
+    "story.tet.badge":
+        "Huy hiệu Tết 2027 của nhóm",
+    "story.tet.upcoming":
+        "Mục tiêu Tết của nhóm bắt đầu ngày {date}.",
+    "story.tet.ended":
+        "Lễ Tết đã kết thúc: nhóm có {n} ngày đủ người.",
+    "story.tet.day":
+        "Ngày {n}: {state}",
+    "story.tet.state.met":
+        "đủ người",
+    "story.tet.state.missed":
+        "chưa đủ",
+    "story.tet.state.today":
+        "hôm nay",
+    "story.tet.state.future":
+        "chưa tới",
+    "story.tet.noGroup":
+        "Chưa ở nhóm nào? Vẫn chơi sự kiện và nhận huy hiệu cá nhân như bình thường.",
+    "story.tet.open":
+        "Xem truyện của nhóm",
+    "story.lanterns":
+        "Hành tinh đang treo đèn lồng Tết",
+    // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "Chuyên môn",
+    "xp.title":
+        "Chuyên môn: xác nhận và định hướng game",
+    "xp.subtitle":
+        "Tiến sĩ viết đề bài, duyệt cổng, ký phiếu xác nhận. Khi người chơi chơi thì chỉ có game.",
+    "xp.backAdmin":
+        "Quản trị",
+    "xp.role.expert":
+        "Vai trò: tiến sĩ {tier} · {field}",
+    "xp.role.admin":
+        "Vai trò: ADMIN",
+    "xp.pendingChanges":
+        "{n} yêu cầu thay đổi chờ duyệt",
+    "xp.view.brief":
+        "Đề bài game",
+    "xp.view.gates":
+        "Cổng duyệt",
+    "xp.view.verify":
+        "Phiếu xác nhận",
+    "xp.view.soft":
+        "Thử nghiệm mềm",
+    "xp.view.experts":
+        "Tiến sĩ",
+    "xp.version":
+        "bản {v}",
+    "xp.saved":
+        "Đã lưu.",
+    "xp.remove":
+        "Bỏ",
+    "xp.open":
+        "Mở",
+    "xp.you":
+        "bạn",
+    "xp.kills":
+        "Điều kiện loại ngay",
+    "xp.kill.gambling":
+        "Có yếu tố cờ bạc, đỏ đen, vòng quay hay hộp quà trả tiền",
+    "xp.kill.strangers":
+        "Chat mở với người lạ, hoặc SDK theo dõi khi chưa đồng ý",
+    "xp.kill.highEnd":
+        "Chỉ chạy trên máy mạnh hoặc máy của người làm",
+    "xp.kill.unlicensed":
+        "Dùng hình, nhạc, nhân vật không có bản quyền",
+    "xp.thresholds":
+        "Ngưỡng để mở rộng sau thử nghiệm mềm",
+    "xp.metric.crashFreePct":
+        "Không lỗi văng",
+    "xp.metric.loadSec":
+        "Tải xong (trung vị)",
+    "xp.metric.firstRoundPct":
+        "Xong lượt đầu",
+    "xp.metric.likePct":
+        "Thích",
+    "xp.metric.d1Pct":
+        "Quay lại ngày 1",
+    "xp.metric.d7Pct":
+        "Quay lại ngày 7",
+    "xp.verb.steer":
+        "Điều khiển",
+    "xp.verb.fix":
+        "Sửa",
+    "xp.verb.build":
+        "Xây",
+    "xp.verb.dodge":
+        "Né",
+    "xp.verb.match":
+        "Ghép",
+    "xp.verb.explore":
+        "Khám phá",
+    "xp.brief.new":
+        "Đề bài mới",
+    "xp.brief.titleHint":
+        "Tên game, ví dụ: Cầu Vượt Sao",
+    "xp.brief.create":
+        "Tạo đề bài",
+    "xp.brief.none":
+        "Chưa có đề bài nào.",
+    "xp.brief.pick":
+        "Chọn một đề bài bên trái.",
+    "xp.brief.status.DRAFT":
+        "nháp",
+    "xp.brief.status.LOCKED":
+        "đã chốt G0",
+    "xp.brief.status.CANCELLED":
+        "đã huỷ",
+    "xp.brief.title":
+        "Tên game",
+    "xp.brief.audience":
+        "Người chơi chính",
+    "xp.brief.minDevice":
+        "Thiết bị tối thiểu",
+    "xp.brief.verbs":
+        "Động từ chơi (chọn 1–3)",
+    "xp.brief.loop":
+        "Vòng chơi {s} giây",
+    "xp.brief.loopText":
+        "Một vòng chơi diễn ra thế nào",
+    "xp.brief.reqs":
+        "Yêu cầu có mã",
+    "xp.brief.reqKind":
+        "Nhóm yêu cầu",
+    "xp.brief.reqText":
+        "Nội dung yêu cầu",
+    "xp.brief.reqOwner":
+        "Người phụ trách",
+    "xp.brief.addReq":
+        "+ Thêm yêu cầu",
+    "xp.brief.extraKill":
+        "Điều kiện loại riêng",
+    "xp.brief.addKill":
+        "+ Thêm điều kiện riêng",
+    "xp.brief.studio":
+        "Studio được mời đọc và báo giá",
+    "xp.brief.missing":
+        "Còn thiếu: {list}",
+    "xp.brief.miss.audience":
+        "người chơi",
+    "xp.brief.miss.minDevice":
+        "thiết bị",
+    "xp.brief.miss.verbs":
+        "động từ chơi",
+    "xp.brief.miss.loopText":
+        "vòng chơi",
+    "xp.brief.miss.requirements":
+        "yêu cầu có mã",
+    "xp.brief.save":
+        "Lưu nháp",
+    "xp.brief.submit":
+        "Gửi chốt G0",
+    "xp.brief.sent":
+        "Đã gửi chốt G0, chờ ADMIN.",
+    "xp.brief.submitted":
+        "Tiến sĩ đã gửi chốt G0.",
+    "xp.brief.lock":
+        "Chốt G0",
+    "xp.brief.lockedOk":
+        "Đã chốt đề bài, bản 1.0.",
+    "xp.change.title":
+        "Yêu cầu thay đổi",
+    "xp.change.rule":
+        "Đề bài đã chốt chỉ đổi qua yêu cầu được ADMIN khác người xin duyệt; mỗi lần đổi tăng phiên bản.",
+    "xp.change.reason":
+        "Lý do thay đổi",
+    "xp.change.loop":
+        "Vòng chơi mới (bỏ trống nếu giữ nguyên)",
+    "xp.change.add":
+        "Thêm một yêu cầu (tuỳ chọn)",
+    "xp.change.retire":
+        "Bỏ {code}",
+    "xp.change.send":
+        "Gửi yêu cầu thay đổi",
+    "xp.change.sent":
+        "Đã gửi, chờ ADMIN duyệt.",
+    "xp.change.approve":
+        "Duyệt và áp",
+    "xp.change.reject":
+        "Từ chối",
+    "xp.change.approved":
+        "Đã duyệt, đề bài lên bản mới.",
+    "xp.change.rejected":
+        "Đã từ chối.",
+    "xp.gate.subject":
+        "Game",
+    "xp.gate.ordered":
+        "Game đặt hàng (G0–G4)",
+    "xp.gate.selfSent":
+        "Game studio tự nộp (G3–G4)",
+    "xp.gate.openTrack":
+        "Mở G3–G4 cho game đã duyệt",
+    "xp.gate.G0":
+        "Chốt đề bài",
+    "xp.gate.G1":
+        "Bản chơi được đầu tiên",
+    "xp.gate.G2":
+        "Chốt vòng chơi",
+    "xp.gate.G3":
+        "Sẵn sàng thử nghiệm mềm",
+    "xp.gate.G4":
+        "Ra mắt",
+    "xp.gate.G0.need":
+        "Đề bài, người chơi, vòng chơi, điều kiện loại ngay, ngưỡng mở rộng.",
+    "xp.gate.G1.need":
+        "Một vòng chơi trọn vẹn chạy trên 2 điện thoại thật. Video không tính.",
+    "xp.gate.G2.need":
+        "Đủ màn, độ khó, nội dung; qua 4 cam kết.",
+    "xp.gate.G3.need":
+        "Phiếu xác nhận đạt (1 hoặc 2 tiến sĩ ký).",
+    "xp.gate.G4.need":
+        "Đạt ngưỡng sau thử nghiệm mềm, quyết định \"Mở rộng\".",
+    "xp.gate.who":
+        "chưa ai duyệt",
+    "xp.gate.payout":
+        "Đợt thanh toán {pct}% mở khi đạt",
+    "xp.gate.paid":
+        "Đã trả {pct}%",
+    "xp.gate.passed":
+        "Đạt",
+    "xp.gate.changes":
+        "Cần sửa",
+    "xp.gate.notYet":
+        "Chưa tới",
+    "xp.gate.reviewing":
+        "Đang xét",
+    "xp.gate.evidenceFor":
+        "Bằng chứng cho {gate}",
+    "xp.gate.decide":
+        "Quyết định",
+    "xp.gate.stopTitle":
+        "Luật dừng",
+    "xp.gate.stopRule":
+        "G1 không đạt thì sửa thiết kế hoặc đổi studio, không thêm việc mới để bù.",
+    "xp.gate.approve":
+        "{gate} đạt",
+    "xp.gate.approved":
+        "Đã ghi duyệt của bạn.",
+    "xp.gate.note":
+        "Ghi chú: phải sửa gì",
+    "xp.gate.needsWork":
+        "Cần sửa",
+    "xp.gate.g0Hint":
+        "G0 đạt khi tiến sĩ F1 gửi chốt và ADMIN chốt đề bài ở thẻ \"Đề bài game\".",
+    "xp.gate.markPaid":
+        "Ghi đã trả {pct}%",
+    "xp.gate.payoutRule":
+        "Game đặt hàng trả tiền theo cổng đã đạt; Game9K chỉ ghi lại, không chuyển tiền.",
+    "xp.stop.REDESIGN":
+        "Sửa thiết kế",
+    "xp.stop.SWITCH_STUDIO":
+        "Đổi studio",
+    "xp.ev.BUILD":
+        "Bản build",
+    "xp.ev.DEVICE":
+        "Chạy trên máy thật",
+    "xp.ev.METRIC":
+        "Số đo",
+    "xp.ev.PLAYTEST":
+        "Người chơi thử có giám sát",
+    "xp.ev.DOC":
+        "Tài liệu",
+    "xp.ev.VIDEO":
+        "Video",
+    "xp.ev.SLIDE":
+        "Slide",
+    "xp.ev.st.PENDING":
+        "Chờ xem",
+    "xp.ev.st.OK":
+        "Đạt",
+    "xp.ev.st.REVIEW":
+        "Cần xem",
+    "xp.ev.reference":
+        "Chỉ để tham khảo, không tính là bằng chứng.",
+    "xp.ev.none":
+        "Chưa có bằng chứng.",
+    "xp.ev.kind":
+        "Loại bằng chứng",
+    "xp.ev.title":
+        "Tên, ví dụ: Bản build 0.4.1",
+    "xp.ev.device":
+        "Điện thoại, ví dụ: Samsung A15",
+    "xp.ev.detail":
+        "Chi tiết (tải 3,8 giây qua 4G…)",
+    "xp.ev.url":
+        "Link (https)",
+    "xp.ev.add":
+        "Thêm bằng chứng",
+    "xp.ev.status":
+        "Kết quả xem",
+    "xp.form.progress":
+        "{n}/{total} game tuyển chọn đã xác nhận",
+    "xp.form.deadline":
+        "Mục tiêu: xác nhận đủ trước 31/3/2027.",
+    "xp.form.new":
+        "Phiếu mới",
+    "xp.form.game":
+        "Mã game (slug)",
+    "xp.form.version":
+        "Số bản, ví dụ 1.4.2",
+    "xp.form.hash":
+        "Mã bản (hash)",
+    "xp.form.brief":
+        "Đề bài",
+    "xp.form.noBrief":
+        "Không có đề bài (game có sẵn)",
+    "xp.form.create":
+        "Tạo phiếu",
+    "xp.form.none":
+        "Chưa có phiếu nào.",
+    "xp.form.pick":
+        "Chọn một phiếu, hoặc tạo phiếu mới.",
+    "xp.form.risk":
+        "rủi ro cao",
+    "xp.form.signs":
+        "{n}/{of} chữ ký",
+    "xp.form.st.VERIFIED":
+        "Đã xác nhận",
+    "xp.form.st.SUPERSEDED":
+        "Bản cũ",
+    "xp.form.st.CHANGES":
+        "Cần sửa",
+    "xp.form.play":
+        "Chơi thử",
+    "xp.form.devices":
+        "Đã thử trên máy nào",
+    "xp.form.riskHigh":
+        "Game rủi ro cao (cần 2 tiến sĩ ký)",
+    "xp.form.riskHint":
+        "Nhắm trẻ dưới 13 tuổi, có nội dung người chơi tạo hay chơi cùng người khác, hoặc có mua trong game.",
+    "xp.form.commitments":
+        "4 cam kết studio",
+    "xp.form.noKill":
+        "Không dính điều kiện nào",
+    "xp.form.signers":
+        "Chữ ký",
+    "xp.form.scale":
+        "Thang trải nghiệm · {n} người chơi thử",
+    "xp.form.under":
+        "{n} mục dưới 4",
+    "xp.form.playtesters":
+        "Số người chơi thử đã xem (≥ {min})",
+    "xp.score.learn":
+        "Hiểu cách chơi không cần đọc",
+    "xp.score.impact":
+        "Thao tác làm thế giới thay đổi",
+    "xp.score.snappy":
+        "Phản hồi nhanh, không chờ",
+    "xp.score.agency":
+        "Người chơi tự quyết",
+    "xp.score.retry":
+        "Thua không nản, thử lại ngay",
+    "xp.score.midrange":
+        "Rõ, đẹp trên máy tầm trung",
+    "xp.score.age":
+        "Hợp lứa tuổi đã ghi (8+)",
+    "xp.score.noBait":
+        "Không mồi chài, không ép xem quảng cáo",
+    "xp.form.note":
+        "Ghi chú cho studio",
+    "xp.form.problem.commitments":
+        "Chưa đủ 4 cam kết đạt",
+    "xp.form.problem.kills":
+        "Dính điều kiện loại ngay",
+    "xp.form.problem.scores":
+        "Còn mục dưới 4/5 hoặc chưa chấm",
+    "xp.form.problem.playtesters":
+        "Chưa xem đủ {min} người chơi thử",
+    "xp.form.changes":
+        "Cần sửa · gửi studio",
+    "xp.form.changesSent":
+        "Đã chuyển về \"Cần sửa\".",
+    "xp.form.sign":
+        "Ký xác nhận",
+    "xp.form.resend":
+        "Gửi lại mã",
+    "xp.form.codeSent":
+        "Đã gửi mã 6 số tới email của bạn, hết hạn sau {min} phút.",
+    "xp.form.code":
+        "Mã 6 số",
+    "xp.form.confirm":
+        "Ký",
+    "xp.form.signed":
+        "Đã ký. Cảm ơn bạn.",
+    "xp.form.needs":
+        "Game này cần {n} tiến sĩ khác nhau ký.",
+    "xp.form.verifiedOn":
+        "Đã xác nhận ngày {date}",
+    "xp.form.newBuild":
+        "Bản mới, cần xác nhận lại",
+    "xp.form.superseded":
+        "Huy hiệu đã tắt cho tới khi có phiếu mới.",
+    "xp.soft.game":
+        "Game đang thử nghiệm mềm",
+    "xp.soft.none":
+        "Chưa có game nào đang thử nghiệm mềm.",
+    "xp.soft.title":
+        "{game} · thử nghiệm mềm",
+    "xp.soft.sample":
+        "{players} người chơi · {loads} lượt mở",
+    "xp.soft.few":
+        "Chưa đủ 30 người chơi: số tự động chưa được tính là kết quả.",
+    "xp.soft.metric":
+        "Chỉ số",
+    "xp.soft.result":
+        "Kết quả",
+    "xp.soft.threshold":
+        "Ngưỡng",
+    "xp.soft.manual":
+        "nhập tay từ báo cáo studio",
+    "xp.soft.pass":
+        "Đạt",
+    "xp.soft.fail":
+        "Chưa đạt",
+    "xp.soft.decision":
+        "Quyết định",
+    "xp.soft.reason":
+        "Lý do, và phải sửa gì nếu chưa đạt",
+    "xp.decision.EXPAND":
+        "Mở rộng",
+    "xp.decision.FIX_RETRY":
+        "Sửa rồi thử lại",
+    "xp.decision.STOP":
+        "Dừng",
+    "xp.soft.noExpand":
+        "\"Mở rộng\" chỉ bấm được khi mọi chỉ số đạt ngưỡng.",
+    "xp.soft.adminDecides":
+        "ADMIN quyết định; tiến sĩ xem cùng bảng này.",
+    "xp.soft.studioSees":
+        "Studio thấy cùng bảng và lý do này trong trang studio.",
+    "xp.soft.defaults":
+        "Ngưỡng quay lại mặc định",
+    "xp.soft.defaultsHint":
+        "Đề xuất 30% và 12%; chỉnh lại sau 2 tháng có dữ liệu. Đề bài đã chốt giữ ngưỡng của mình.",
+    "xp.ex.invite":
+        "Mời tiến sĩ",
+    "xp.ex.email":
+        "Email tài khoản Game9K",
+    "xp.ex.field":
+        "Lĩnh vực",
+    "xp.ex.fieldHint":
+        "Thiết kế game, Tâm lý học…",
+    "xp.ex.tier":
+        "Tầng",
+    "xp.ex.f1":
+        "F1 · viết đề bài, ký cổng",
+    "xp.ex.f2":
+        "F2 · ký phiếu xác nhận",
+    "xp.ex.note":
+        "Người được mời cần có tài khoản Game9K. Nơi công khai chỉ hiện lĩnh vực, không hiện tên hay email.",
+    "xp.ex.inviteBtn":
+        "Mời",
+    "xp.ex.list":
+        "Tiến sĩ đang hoạt động: {n}",
+    "xp.ex.none":
+        "Chưa mời ai.",
+    "xp.ex.revoke":
+        "Thu hồi",
+    "xp.ex.restore":
+        "Khôi phục",
+    "xp.ex.revoked":
+        "đã thu hồi",
+    "xp.badge.title":
+        "Tiến sĩ đã xác nhận game này",
+    "xp.badge.smooth":
+        "Chơi mượt trên điện thoại tầm trung",
+    "xp.badge.noReading":
+        "Hiểu cách chơi không cần đọc chữ",
+    "xp.badge.age":
+        "Hợp lứa tuổi đã ghi, không yếu tố cờ bạc",
+    "xp.badge.who":
+        "{who} · {date} · bản {v}",
+    "xp.badge.short":
+        "Tiến sĩ xác nhận",
+    "xp.err.unauthorized":
+        "Hãy đăng nhập.",
+    "xp.err.forbidden":
+        "Bạn không có quyền làm việc này.",
+    "xp.err.not_found":
+        "Không tìm thấy.",
+    "xp.err.invalid":
+        "Chưa làm được. Kiểm tra lại thông tin rồi thử lại.",
+    "xp.err.locked":
+        "Đề bài đã chốt: chỉ đổi qua yêu cầu thay đổi.",
+    "xp.err.order":
+        "Cổng trước chưa đạt.",
+    "xp.err.evidence":
+        "Thiếu bằng chứng được tính (video, slide không tính).",
+    "xp.err.devices":
+        "G1 cần chạy được trên 2 điện thoại thật khác nhau.",
+    "xp.err.stop_rule":
+        "Luật dừng: G1 cần sửa thì chọn sửa thiết kế hoặc đổi studio, và không thêm yêu cầu mới.",
+    "xp.err.not_ready":
+        "Chưa đủ điều kiện (xem các dòng đỏ).",
+    "xp.err.signed":
+        "Đã có chữ ký: không sửa được nữa, hoặc bạn đã ký rồi.",
+    "xp.err.code":
+        "Mã sai hoặc đã hết hạn. Gửi lại mã mới.",
+    "xp.err.mail":
+        "Chưa gửi được email chứa mã. Thử lại sau, hoặc báo ADMIN.",
+    "xp.err.conflict":
+        "Xung đột lợi ích: bạn là thành viên studio của game này.",
+    "xp.err.thresholds":
+        "Chưa thể mở rộng: còn chỉ số chưa đạt ngưỡng.",
+    "xp.err.same_person":
+        "Cần một người khác duyệt (không tự duyệt việc của mình).",
+    "xp.err.open_change":
+        "Đã có một yêu cầu thay đổi đang chờ.",
+    "xp.err.verified":
+        "Cần phiếu xác nhận đạt cho game.",
+    "xp.err.expand":
+        "Cần quyết định \"Mở rộng\" sau thử nghiệm mềm.",
+    "xp.err.approved":
+        "Game studio cần được duyệt ở luồng nộp trước.",
+    // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "Mới ra mắt · Tiến sĩ xác nhận",
+    "s5.verifiedSub":
+        "Game mới đã qua phiếu xác nhận của tiến sĩ",
+    "s5.stripFriends":
+        "Nhóm của bạn · {n} người · còn {days} ngày",
+    "s5.stripFamily":
+        "Gia đình · {n} người · còn {days} ngày",
+    // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "Huy hiệu nhóm",
+    "s7.badges.planet":
+        "{name} · Hành tinh cấp {level}",
+    "s7.badges.planetPublic":
+        "Hành tinh nhóm cấp {level}",
+    "s7.admin.planetsTab":
+        "Báo cáo hành tinh",
 };
 
 export type TranslationKey = keyof typeof vi;

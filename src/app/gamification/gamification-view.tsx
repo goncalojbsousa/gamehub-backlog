@@ -8,6 +8,7 @@ import { useUser } from '@/src/context/userContext';
 import { useArcadeGames } from '@/src/lib/arcadeClient';
 import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { BadgesPanel } from '@/src/components/progress/badges-panel';
+import { MyGroupBadges } from './group-badges/badges-view';
 
 /**
  * /gamification — level, XP, streak, badges (the former /passport) and a
@@ -119,6 +120,8 @@ export default function GamificationView() {
             </div>
           ) : (
             <div className="space-y-8">
+              {/* S7: group planet and storyline badges (doc 20 §3). */}
+              {isAuthenticated ? <MyGroupBadges /> : null}
               {/* ---------------- Ledger (signed in) ---------------- */}
               {me ? (
                 <section className="rounded-lg border border-border_detail bg-color_sec p-6">

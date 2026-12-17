@@ -12,10 +12,17 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { GroupSummary } from '@/src/lib/friends/server';
+import type { PlanetSummary } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
+import { planetImage } from '@/src/lib/planet/themes';
+import { parsePos } from '@/src/lib/planet/coords';
+import { CoordChips, GoalBar, SignLine } from '@/src/components/group/planet-bits';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from './friends-shared';
 
 const NICK_KEY = 'game9k.friendNickname';
+
+/** S1 · N2: each group comes with its planet (level, coordinates, this week's shared goal). */
+type ListedGroup = GroupSummary & { planet: PlanetSummary | null };
 
 export function FriendsView({ kind = 'FRIENDS' }: { kind?: GroupKind }) {
     return (
@@ -26,16 +33,18 @@ export function FriendsView({ kind = 'FRIENDS' }: { kind?: GroupKind }) {
 }
 
 function Friends({ kind }: { kind: GroupKind }) {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const { status } = useSession();
     const family = kind === 'FAMILY';
     const router = useRouter();
     const search = useSearchParams();
     const errorText = useFriendsError();
-    const [groups, setGroups] = useState<GroupSummary[] | null>(null);
+    const [groups, setGroups] = useState<ListedGroup[] | null>(null);
     const [nickname, setNickname] = useState('');
     const [name, setName] = useState('');
     const [code, setCode] = useState(search.get('code') ?? '');
+    // N3: an invite QR also carries the planet's place; it is shown, never used to get in.
+    const inviteAt = parsePos(search.get('at'));
     const [preview, setPreview] = useState<{ name: string; members: number; full: boolean } | null>(null);
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
@@ -45,7 +54,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     }, []);
 
     const load = useCallback(async () => {
-        const r = await api<{ groups: GroupSummary[] }>('/api/friends');
+        const r = await api<{ groups: ListedGroup[] }>('/api/friends');
         if (r.ok) setGroups(r.data.groups);
     }, []);
 
@@ -90,7 +99,7 @@ function Friends({ kind }: { kind: GroupKind }) {
         setBusy(false);
         if (!r.ok) return setMessage(errorText(r.data.code));
         remember();
-        router.push(`${BASE[kind]}/${r.data.id}`);
+        router.push(`${BASE[kind]}/${r.data.id}?born=1`);
     };
 
     const join = async () => {
@@ -110,24 +119,61 @@ function Friends({ kind }: { kind: GroupKind }) {
         <div className="container mx-auto max-w-2xl px-4 py-6">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
             <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
+            <p className="mt-1 text-sm text-color_text_sec">{t('s1.listHint')}</p>
+            {!family ? (
+                <Link href="/universe" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-color_accent hover:underline">
+                    <span aria-hidden>🌌</span> {t('universe.title')}
+                </Link>
+            ) : null}
 
             {mine && mine.length > 0 ? (
-                <ul className="mt-6 space-y-3">
-                    {mine.map((g) => (
-                        <li key={g.id}>
-                            <Link href={`${BASE[kind]}/${g.id}`} className={`${card} flex items-center justify-between gap-3 hover:bg-color_hover`}>
-                                <span className="min-w-0">
-                                    <span className="block truncate font-semibold text-color_text">{g.name}</span>
-                                    <span className="text-sm text-color_text_sec">
-                                        {t('friends.members', { n: g.members })} · {g.nickname}
-                                        {g.sharePaused ? ` · ${t('friends.paused')}` : ''}
+                <>
+                    <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.yourGroups', { n: groups?.length ?? 0, max: 5 })}</p>
+                    <ul className="mt-2 space-y-3">
+                        {mine.map((g) => (
+                            <li key={g.id}>
+                                <Link href={`${BASE[kind]}/${g.id}`} className={`${card} block hover:bg-color_hover`}>
+                                    <span className="flex items-start gap-3">
+                                        {g.planet ? (
+                                            // eslint-disable-next-line @next/next/no-img-element
+                                            <img src={planetImage(g.planet.theme, 600)} alt="" width={56} height={56} loading="lazy" decoding="async" className="h-14 w-14 flex-none rounded-xl bg-stone-900 object-cover" />
+                                        ) : null}
+                                        <span className="min-w-0 flex-1">
+                                            <span className="flex items-center gap-2">
+                                                <span className="truncate font-semibold text-color_text">{g.name}</span>
+                                                {g.planet ? (
+                                                    <span className="flex-none rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">
+                                                        {t('s1.level', { n: g.planet.level })}
+                                                    </span>
+                                                ) : null}
+                                                <span aria-hidden className="ml-auto text-color_text_sec">›</span>
+                                            </span>
+                                            {g.planet?.pos ? <CoordChips pos={g.planet.pos} className="mt-1" /> : null}
+                                            {g.planet?.sign ? <SignLine sign={g.planet.sign} className="mt-1 block" /> : null}
+                                            <span className="mt-1 block text-sm text-color_text_sec">
+                                                {t('friends.members', { n: g.members })} · {g.nickname}
+                                                {g.sharePaused ? ` · ${t('friends.paused')}` : ''}
+                                            </span>
+                                        </span>
                                     </span>
-                                </span>
-                                <span aria-hidden className="text-color_text_sec">›</span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+                                    {g.planet ? (
+                                        <span className="mt-3 block">
+                                            <span className="flex items-baseline justify-between gap-2 text-xs">
+                                                <span className="text-color_text_sec">{t('s1.weekGoal')}</span>
+                                                <span className="font-semibold text-color_text">
+                                                    {g.planet.week.reached
+                                                        ? t('s1.weekReached')
+                                                        : t('s1.weekXp', { xp: g.planet.week.xp.toLocaleString(locale), goal: g.planet.week.goal.toLocaleString(locale) })}
+                                                </span>
+                                            </span>
+                                            <GoalBar xp={g.planet.week.xp} goal={g.planet.week.goal} label={t('s1.weekGoal')} className="mt-1" />
+                                        </span>
+                                    ) : null}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </>
             ) : mine ? (
                 <p className="mt-6 text-color_text_sec">{t(family ? 'family.empty' : 'friends.empty')}</p>
             ) : null}
@@ -156,6 +202,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                 {preview ? (
                     <p className="mt-2 text-sm text-color_text_sec">
                         {preview.full ? t('friends.err.full') : t('friends.previewLine', { name: preview.name, n: preview.members })}
+                        {inviteAt && !preview.full ? <CoordChips pos={inviteAt} className="ml-2" /> : null}
                     </p>
                 ) : code.replace(/[\s-]/g, '').length === 8 ? (
                     <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.invite')}</p>
@@ -170,7 +217,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                         {t('friends.create')}
                     </button>
                 </div>
-                {full ? <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.tooMany')}</p> : null}
+                {full ? <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.tooMany')}</p> : <p className="mt-2 text-xs text-color_text_sec">🪐 {t('s1.newCoords')}</p>}
             </section>
 
             {family ? (

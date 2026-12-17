@@ -3047,6 +3047,929 @@ const ko: Catalogue = {
         "코드 만드는 중…",
     "play.exitFullscreen":
         "전체 화면 종료",
+    "planet.label":
+        "그룹의 행성",
+    "planet.view3d":
+        "3D로 보기",
+    "planet.alt":
+        "그룹 {group}의 행성 {name}",
+    "planet.loading":
+        "3D 행성을 불러오는 중…",
+    "planet.failed":
+        "이 기기에서는 3D 행성을 열 수 없습니다. 행성 사진은 그룹 페이지에서 볼 수 있습니다.",
+    "planet.close":
+        "닫기",
+    "planet.hint":
+        "드래그해서 돌리고, 두 손가락이나 스크롤로 확대하세요",
+    // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "각 그룹은 9K 우주의 행성이에요. 함께 플레이해서 행성을 키워요.",
+    "s1.yourGroups":
+        "내 그룹 · {n}/{max}",
+    "s1.level":
+        "레벨 {n}",
+    "s1.signLine":
+        "{zodiac}자리 · {element} · {season}",
+    "s1.coordsAria":
+        "좌표 X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "이번 주 공동 목표",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "이번 주 목표 달성",
+    "s1.newCoords":
+        "새 그룹은 무작위 좌표를 받아요.",
+    "s1.goalTitle":
+        "주간 목표",
+    "s1.goalLeft":
+        "{days}일 남음 · 달성하면 레벨 {level}",
+    "s1.goalDone":
+        "달성! 행성이 이번 주 레벨 {level}이 됐어요.",
+    "s1.goalRule":
+        "250 XP × 지난주 플레이한 사람 수 (최소 500). 한 사람당 하루 최대 60 XP.",
+    "s1.givenTitle":
+        "이번 주 기여한 사람",
+    "s1.playCta":
+        "게임하고 XP 보태기",
+    "s1.streakTitle":
+        "그룹 연속 기록",
+    "s1.streakDays":
+        "{n}일",
+    "s1.streakToday":
+        "오늘: {played}/{need}명 필요",
+    "s1.streakKept":
+        "오늘 연속 기록 유지 ✓",
+    "s1.streakRule":
+        "지난주 플레이한 사람의 절반이 하면 연속 기록이 이어져요. 매주 하루는 자동 휴식.",
+    "s1.restUsed":
+        "이번 주 휴식일은 사용했어요.",
+    "s1.restFree":
+        "이번 주 휴식일이 1일 남았어요.",
+    "s1.playedToday":
+        "오늘 플레이함",
+    "s1.dailyTitle":
+        "내 그룹의 연속 기록",
+    "s1.decorTitle":
+        "장식",
+    "s1.decorSparkling":
+        "반짝이는 {name}",
+    "s1.decorNone":
+        "첫 주간 목표를 달성하면 행성에 첫 장식이 생겨요.",
+    "s1.decor.banyan":
+        "반얀나무",
+    "s1.decor.stilt_house":
+        "수상 가옥",
+    "s1.decor.moon":
+        "달",
+    "s1.decor.lantern":
+        "등불",
+    "s1.decor.rainbow":
+        "무지개",
+    "s1.decor.wind_chime":
+        "풍경",
+    "s1.decor.fountain":
+        "분수",
+    "s1.decor.bridge":
+        "다리",
+    "s1.decor.flower_garden":
+        "꽃밭",
+    "s1.deputy":
+        "부그룹장",
+    "s1.born":
+        "행성 {name}이(가) ({x}, {y}, {z})에서 태어났어요!",
+    "s1.bornInvite":
+        "친구 초대",
+    "s1.move":
+        "좌표 바꾸기",
+    "s1.moveHint":
+        "{time}까지 한 번 바꿀 수 있어요. 새 좌표도 무작위예요.",
+    "s1.moveAsk":
+        "다른 무작위 좌표로 옮길까요? 한 번만 할 수 있어요.",
+    "s1.lvTitle":
+        "행성이 레벨 {level}이 됐어요!",
+    "s1.lvCredit":
+        "{n}명이 {days}일 동안 함께 {xp} XP를 모았어요",
+    "s1.lvRewards":
+        "그룹 모두의 보상",
+    "s1.lvDecor":
+        "새 장식: {name}",
+    "s1.lvStory":
+        "그룹의 새 이야기 챕터가 열렸어요",
+    "s1.lvBadge":
+        "그룹 배지: {group} · 레벨 {level}",
+    "s1.lvShare":
+        "공유",
+    "s1.lvShareText":
+        "행성 {group}이(가) Game9K에서 레벨 {level}이 됐어요! 그룹에 들어와 같이 놀아요.",
+    "s1.setTitle":
+        "행성 설정",
+    "s1.setWho":
+        "그룹장과 부그룹장이 바꿀 수 있어요. 모든 변경은 그룹 모두가 보는 기록에 남아요.",
+    "s1.setTheme":
+        "행성 모습",
+    "s1.setThemeLocked":
+        "{open}/{all}개 장면 열림. 레벨을 올리면 더 열려요.",
+    "s1.setGreeting":
+        "인사말",
+    "s1.setGreetingHint":
+        "방문자에게 보여요. 최대 120자, 링크 불가.",
+    "s1.setMap":
+        "9K 지도에 표시",
+    "s1.setMapHint":
+        "기본은 꺼짐. 다른 사람은 행성 이름, 레벨, 좌표, 인사말만 보고 누구의 이름이나 이메일도 못 봐요.",
+    "s1.setDeputies":
+        "부그룹장 (최대 2명)",
+    "s1.makeDeputy":
+        "부그룹장으로",
+    "s1.removeDeputy":
+        "부그룹장 해제",
+    "s1.saved":
+        "저장됨",
+    "s1.retry":
+        "다시 시도",
+    "s1.logTitle":
+        "행성 기록",
+    "s1.logEmpty":
+        "아직 변경이 없어요.",
+    "s1.log.BORN":
+        "행성이 ({detail})에서 탄생",
+    "s1.log.MOVED":
+        "좌표 변경: {detail}",
+    "s1.log.THEME":
+        "모습 변경: {detail}",
+    "s1.log.GREETING":
+        "인사말 변경: “{detail}”",
+    "s1.log.MAP_ON":
+        "지도 표시 켬",
+    "s1.log.MAP_OFF":
+        "지도 표시 끔",
+    "s1.log.DEPUTY_ADD":
+        "{detail}을(를) 부그룹장으로",
+    "s1.log.DEPUTY_REMOVE":
+        "부그룹장 해제: {detail}",
+    "s1.log.LEVEL_UP":
+        "행성이 레벨 {detail}이 됨",
+    "s1.log.NAME":
+        "그룹 이름 변경: {detail}",
+    "s1.err.forbidden":
+        "그룹장이나 부그룹장만 할 수 있어요.",
+    "s1.err.themeLocked":
+        "이 장면은 아직 열리지 않았어요.",
+    "s1.err.deputiesFull":
+        "부그룹장이 이미 2명이에요.",
+    "s1.err.moveClosed":
+        "더 바꿀 수 없어요 (처음 24시간 안에 한 번만).",
+    "s1.err.busy":
+        "빈자리를 못 찾았어요. 몇 분 뒤 다시 해 보세요.",
+    "s1.giveTitle":
+        "{group}에 보태기",
+    "s1.giveLeft":
+        "{xp} XP만 더 모으면 행성이 레벨 {level}",
+    "s1.giveDone":
+        "행성 {group}이(가) 이번 주 레벨업했어요 🎉",
+    "s1.giveCap":
+        "오늘은 그룹에 60 XP를 다 보탰어요. 내일 또 해요.",
+    "s1.z.ty":
+        "쥐",
+    "s1.z.suu":
+        "소",
+    "s1.z.dan":
+        "호랑이",
+    "s1.z.mao":
+        "고양이",
+    "s1.z.thin":
+        "용",
+    "s1.z.ty_ran":
+        "뱀",
+    "s1.z.ngo":
+        "말",
+    "s1.z.mui":
+        "염소",
+    "s1.z.than":
+        "원숭이",
+    "s1.z.dau":
+        "닭",
+    "s1.z.tuat":
+        "개",
+    "s1.z.hoi":
+        "돼지",
+    "s1.e.thuy":
+        "수(물)",
+    "s1.e.moc":
+        "목(나무)",
+    "s1.e.hoa":
+        "화(불)",
+    "s1.e.tho":
+        "토(흙)",
+    "s1.e.kim":
+        "금(쇠)",
+    "s1.s.summer":
+        "여름",
+    "s1.s.spring":
+        "봄",
+    "s1.s.autumn":
+        "가을",
+    "s1.s.winter":
+        "겨울",
+    // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9K 지도",
+    "universe.intro":
+        "지도에 표시하기로 한 친구 그룹의 행성입니다. 행성 이름만 보이고 누구의 이름이나 이메일도 보이지 않아요.",
+    "universe.sortLabel":
+        "행성 정렬",
+    "universe.sort.near":
+        "내 그룹 근처",
+    "universe.sort.new":
+        "최신",
+    "universe.sort.level":
+        "레벨 상승 중",
+    "universe.sort.hearts":
+        "하트 많은 순",
+    "universe.mapLabel":
+        "위에서 본 9K 우주, 가운데는 9K 스테이션",
+    "universe.legend":
+        "위에서 본 모습 · 크고 선명한 점일수록 Z축에서 나와 가까워요",
+    "universe.you":
+        "나",
+    "universe.level":
+        "레벨 {n}",
+    "universe.members":
+        "{n}명",
+    "universe.membersFew":
+        "5명 미만",
+    "universe.hearts":
+        "이번 주 하트 {n}개",
+    "universe.heartsLeft":
+        "이번 주 남은 하트 {n}개",
+    "universe.visit":
+        "방문하기",
+    "universe.visitTitle":
+        "행성 방문",
+    "universe.heartLeft":
+        "하트 보내기 · {n}개 남음",
+    "universe.hearted":
+        "이번 주 하트를 보냈어요",
+    "universe.noHearts":
+        "다음 주에 하트 3개가 다시 생겨요",
+    "universe.own":
+        "내 행성이에요",
+    "universe.heartNote":
+        "매주 하트 3개, 행성마다 하나씩 보낼 수 있어요. 하트는 상품이 아니라 칭찬이에요.",
+    "universe.week":
+        "이번 주의 행성",
+    "universe.weekNote":
+        "지난주 하트를 가장 많이 받은 행성 3개",
+    "universe.list":
+        "행성",
+    "universe.more":
+        "더 보기",
+    "universe.empty":
+        "아직 지도에 표시된 행성이 없어요.",
+    "universe.emptyHint":
+        "친구 그룹의 방장은 그룹 설정에서 “지도에 표시”를 켤 수 있어요.",
+    "universe.myGroups":
+        "내 그룹",
+    "universe.play":
+        "게임하기",
+    "universe.signIn":
+        "9K 지도를 보고 행성을 방문하려면 로그인하세요.",
+    "universe.unavailable":
+        "지도를 고치는 중이에요. 나중에 다시 와 주세요.",
+    "universe.retry":
+        "다시 시도",
+    "universe.back":
+        "9K 지도",
+    "universe.coords":
+        "좌표",
+    "universe.notFound":
+        "이 행성은 방문객에게 열려 있지 않아요.",
+    "universe.games":
+        "이 그룹이 자주 하는 게임",
+    "universe.gamesNone":
+        "최근 이 그룹이 함께 한 게임이 없어요.",
+    "universe.report":
+        "이 행성 신고하기",
+    "universe.reportAsk":
+        "이 행성이 9K 우주 규칙 중 무엇을 어겼나요?",
+    "universe.reason.NAME":
+        "불쾌한 이름",
+    "universe.reason.SCAM":
+        "사기 또는 광고",
+    "universe.reason.ADULT":
+        "성인용 콘텐츠",
+    "universe.reason.OTHER":
+        "기타 사유",
+    "universe.reportSend":
+        "신고 보내기",
+    "universe.reportCancel":
+        "취소",
+    "universe.reported":
+        "신고가 접수되었어요. 고마워요.",
+    "universe.err.heartLimit":
+        "이번 주 하트 3개를 모두 썼어요.",
+    "universe.err.heartTwice":
+        "이번 주에 이미 이 행성에 하트를 보냈어요.",
+    "universe.err.heartOwn":
+        "내 그룹에는 하트를 보낼 수 없어요.",
+    "universe.err.generic":
+        "문제가 생겼어요. 다시 시도해 주세요.",
+    // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "칩의 이야기",
+    "story.chapter":
+        "{n}장",
+    "story.new":
+        "새 장",
+    "story.read":
+        "읽음",
+    "story.readNow":
+        "이 장 읽기",
+    "story.all":
+        "모든 장",
+    "story.locked":
+        "{level}레벨에 열려요",
+    "story.level":
+        "행성 {level}레벨",
+    "story.nextAt":
+        "행성이 {level}레벨이 되면 다음 장이 열려요. 함께 플레이해 주간 목표를 채워요.",
+    "story.allOpen":
+        "지금 있는 장을 모두 열었어요. 새 장은 다음 편과 함께 와요.",
+    "story.optional":
+        "읽기는 선택이에요. 안 읽어도 평소처럼 플레이하고 잃는 건 없어요.",
+    "story.playToday":
+        "오늘의 게임 하기",
+    "story.later":
+        "나중에",
+    "story.back":
+        "그룹으로 돌아가기",
+    "story.prev":
+        "이전 장",
+    "story.next":
+        "다음 장",
+    "story.viOnly":
+        "이야기는 지금은 베트남어로만 있어요.",
+    "story.signIn":
+        "로그인하고 그룹 이야기를 읽어요.",
+    "story.notMember":
+        "이 그룹의 멤버가 아니거나 그룹이 없어졌어요.",
+    "story.noChapter":
+        "이 장은 없어요.",
+    "story.lockedText":
+        "이 장은 행성이 {level}레벨이 되기를 기다려요.",
+    "story.chipAlt":
+        "9K 기지의 길잡이 로봇 칩",
+    "story.tet.title":
+        "{group}의 뗏 목표",
+    "story.tet.count":
+        "{n} / {goal}일",
+    "story.tet.short":
+        "뗏: {n}/{goal}일 인원 달성",
+    "story.tet.rule":
+        "14일 중 9일, 그룹의 절반 이상이 그날의 게임을 해요.",
+    "story.tet.reward":
+        "9일 달성: 음력 1월 내내 행성에 등불이 걸리고 모두 뗏 2027 배지를 받아요.",
+    "story.tet.todayMet":
+        "오늘은 인원이 다 찼어요.",
+    "story.tet.todayNeed":
+        "오늘은 그룹의 절반 이상이 그날의 게임을 해야 해요.",
+    "story.tet.reached":
+        "뗏 목표 달성! 행성에 등불이 걸렸어요.",
+    "story.tet.badge":
+        "그룹 배지 · 뗏 2027",
+    "story.tet.upcoming":
+        "그룹의 뗏 목표는 {date}에 시작해요.",
+    "story.tet.ended":
+        "뗏이 끝났어요: 인원이 찬 날은 {n}일이에요.",
+    "story.tet.day":
+        "{n}일차: {state}",
+    "story.tet.state.met":
+        "인원 달성",
+    "story.tet.state.missed":
+        "미달",
+    "story.tet.state.today":
+        "오늘",
+    "story.tet.state.future":
+        "예정",
+    "story.tet.noGroup":
+        "그룹이 없어도 이벤트를 하고 개인 배지를 받을 수 있어요.",
+    "story.tet.open":
+        "그룹 이야기 보기",
+    "story.lanterns":
+        "행성에 뗏 등불이 걸려 있어요",
+    // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "전문가",
+    "xp.title":
+        "전문가: 게임 인증과 방향",
+    "xp.subtitle":
+        "전문가가 기획서를 쓰고 단계를 검토하며 인증서에 서명합니다. 플레이 중에는 게임만 보입니다.",
+    "xp.backAdmin":
+        "관리",
+    "xp.role.expert":
+        "역할: 전문가 {tier} · {field}",
+    "xp.role.admin":
+        "역할: 관리자",
+    "xp.pendingChanges":
+        "변경 요청 {n}건 대기 중",
+    "xp.view.brief":
+        "게임 기획서",
+    "xp.view.gates":
+        "단계 검토",
+    "xp.view.verify":
+        "인증서",
+    "xp.view.soft":
+        "소프트 런칭",
+    "xp.view.experts":
+        "전문가",
+    "xp.version":
+        "v{v}",
+    "xp.saved":
+        "저장했습니다.",
+    "xp.remove":
+        "삭제",
+    "xp.open":
+        "열기",
+    "xp.you":
+        "나",
+    "xp.kills":
+        "즉시 탈락 조건",
+    "xp.kill.gambling":
+        "도박, 사행성, 룰렛, 유료 상자",
+    "xp.kill.strangers":
+        "낯선 사람과의 채팅, 동의 없는 추적 SDK",
+    "xp.kill.highEnd":
+        "고사양 기기나 제작자 기기에서만 실행",
+    "xp.kill.unlicensed":
+        "저작권 없는 그림, 음악, 캐릭터 사용",
+    "xp.thresholds":
+        "소프트 런칭 후 확대 기준",
+    "xp.metric.crashFreePct":
+        "충돌 없음",
+    "xp.metric.loadSec":
+        "로딩 시간(중앙값)",
+    "xp.metric.firstRoundPct":
+        "첫 판 완료",
+    "xp.metric.likePct":
+        "좋아요",
+    "xp.metric.d1Pct":
+        "1일차 재방문",
+    "xp.metric.d7Pct":
+        "7일차 재방문",
+    "xp.verb.steer":
+        "조종",
+    "xp.verb.fix":
+        "고치기",
+    "xp.verb.build":
+        "짓기",
+    "xp.verb.dodge":
+        "피하기",
+    "xp.verb.match":
+        "맞추기",
+    "xp.verb.explore":
+        "탐험",
+    "xp.brief.new":
+        "새 기획서",
+    "xp.brief.titleHint":
+        "게임 이름(예: 별다리)",
+    "xp.brief.create":
+        "기획서 만들기",
+    "xp.brief.none":
+        "아직 기획서가 없습니다.",
+    "xp.brief.pick":
+        "왼쪽에서 기획서를 고르세요.",
+    "xp.brief.status.DRAFT":
+        "초안",
+    "xp.brief.status.LOCKED":
+        "G0 확정",
+    "xp.brief.status.CANCELLED":
+        "취소됨",
+    "xp.brief.title":
+        "게임 이름",
+    "xp.brief.audience":
+        "주요 플레이어",
+    "xp.brief.minDevice":
+        "최소 기기",
+    "xp.brief.verbs":
+        "플레이 동사(1–3개)",
+    "xp.brief.loop":
+        "핵심 루프 {s}초",
+    "xp.brief.loopText":
+        "한 루프에서 일어나는 일",
+    "xp.brief.reqs":
+        "코드가 붙은 요구사항",
+    "xp.brief.reqKind":
+        "요구사항 분류",
+    "xp.brief.reqText":
+        "요구사항",
+    "xp.brief.reqOwner":
+        "담당",
+    "xp.brief.addReq":
+        "+ 요구사항 추가",
+    "xp.brief.extraKill":
+        "추가 탈락 조건",
+    "xp.brief.addKill":
+        "+ 조건 추가",
+    "xp.brief.studio":
+        "읽고 견적을 낼 스튜디오",
+    "xp.brief.missing":
+        "부족: {list}",
+    "xp.brief.miss.audience":
+        "플레이어",
+    "xp.brief.miss.minDevice":
+        "기기",
+    "xp.brief.miss.verbs":
+        "동사",
+    "xp.brief.miss.loopText":
+        "루프",
+    "xp.brief.miss.requirements":
+        "요구사항",
+    "xp.brief.save":
+        "초안 저장",
+    "xp.brief.submit":
+        "G0 확정 요청",
+    "xp.brief.sent":
+        "G0 요청 완료, 관리자 대기 중.",
+    "xp.brief.submitted":
+        "전문가가 G0 확정을 요청했습니다.",
+    "xp.brief.lock":
+        "G0 확정",
+    "xp.brief.lockedOk":
+        "기획서를 1.0으로 확정했습니다.",
+    "xp.change.title":
+        "변경 요청",
+    "xp.change.rule":
+        "확정된 기획서는 요청자가 아닌 관리자가 승인한 요청으로만 바뀌며, 바뀔 때마다 버전이 올라갑니다.",
+    "xp.change.reason":
+        "변경 이유",
+    "xp.change.loop":
+        "새 루프(비우면 유지)",
+    "xp.change.add":
+        "요구사항 추가(선택)",
+    "xp.change.retire":
+        "{code} 폐지",
+    "xp.change.send":
+        "변경 요청 보내기",
+    "xp.change.sent":
+        "보냈습니다. 관리자 승인 대기 중.",
+    "xp.change.approve":
+        "승인하고 적용",
+    "xp.change.reject":
+        "거절",
+    "xp.change.approved":
+        "승인했습니다. 기획서가 새 버전이 되었습니다.",
+    "xp.change.rejected":
+        "거절했습니다.",
+    "xp.gate.subject":
+        "게임",
+    "xp.gate.ordered":
+        "주문 게임(G0–G4)",
+    "xp.gate.selfSent":
+        "스튜디오 자체 제출(G3–G4)",
+    "xp.gate.openTrack":
+        "승인된 게임에 G3–G4 열기",
+    "xp.gate.G0":
+        "기획서 확정",
+    "xp.gate.G1":
+        "첫 플레이 가능 버전",
+    "xp.gate.G2":
+        "루프 확정",
+    "xp.gate.G3":
+        "소프트 런칭 준비",
+    "xp.gate.G4":
+        "출시",
+    "xp.gate.G0.need":
+        "기획서, 플레이어, 루프, 탈락 조건, 기준.",
+    "xp.gate.G1.need":
+        "실제 폰 2대에서 한 루프 완주. 영상은 인정 안 됨.",
+    "xp.gate.G2.need":
+        "스테이지, 난이도, 콘텐츠; 4가지 약속.",
+    "xp.gate.G3.need":
+        "인증서 통과(전문가 1~2명 서명).",
+    "xp.gate.G4.need":
+        "기준 충족, \"확대\" 결정.",
+    "xp.gate.who":
+        "아직 검토자 없음",
+    "xp.gate.payout":
+        "통과 시 {pct}% 지급",
+    "xp.gate.paid":
+        "{pct}% 지급 완료",
+    "xp.gate.passed":
+        "통과",
+    "xp.gate.changes":
+        "수정 필요",
+    "xp.gate.notYet":
+        "아직",
+    "xp.gate.reviewing":
+        "검토 중",
+    "xp.gate.evidenceFor":
+        "{gate} 증거",
+    "xp.gate.decide":
+        "결정",
+    "xp.gate.stopTitle":
+        "중단 규칙",
+    "xp.gate.stopRule":
+        "G1 실패 시 설계를 고치거나 스튜디오를 바꾸고, 일을 더하지 않습니다.",
+    "xp.gate.approve":
+        "{gate} 통과",
+    "xp.gate.approved":
+        "승인이 기록되었습니다.",
+    "xp.gate.note":
+        "메모: 고칠 점",
+    "xp.gate.needsWork":
+        "수정 필요",
+    "xp.gate.g0Hint":
+        "F1 전문가가 요청하고 관리자가 \"게임 기획서\"에서 확정하면 G0 통과.",
+    "xp.gate.markPaid":
+        "{pct}% 지급 기록",
+    "xp.gate.payoutRule":
+        "주문 게임은 통과한 단계마다 지급; Game9K는 기록만 합니다.",
+    "xp.stop.REDESIGN":
+        "설계 수정",
+    "xp.stop.SWITCH_STUDIO":
+        "스튜디오 변경",
+    "xp.ev.BUILD":
+        "빌드",
+    "xp.ev.DEVICE":
+        "실기기 실행",
+    "xp.ev.METRIC":
+        "측정값",
+    "xp.ev.PLAYTEST":
+        "관찰 플레이테스트",
+    "xp.ev.DOC":
+        "문서",
+    "xp.ev.VIDEO":
+        "영상",
+    "xp.ev.SLIDE":
+        "슬라이드",
+    "xp.ev.st.PENDING":
+        "확인 대기",
+    "xp.ev.st.OK":
+        "통과",
+    "xp.ev.st.REVIEW":
+        "재확인",
+    "xp.ev.reference":
+        "참고용이며 증거로 인정되지 않습니다.",
+    "xp.ev.none":
+        "아직 증거가 없습니다.",
+    "xp.ev.kind":
+        "증거 종류",
+    "xp.ev.title":
+        "제목(예: 빌드 0.4.1)",
+    "xp.ev.device":
+        "폰(예: Samsung A15)",
+    "xp.ev.detail":
+        "세부(4G에서 3.8초…)",
+    "xp.ev.url":
+        "링크(https)",
+    "xp.ev.add":
+        "증거 추가",
+    "xp.ev.status":
+        "확인 결과",
+    "xp.form.progress":
+        "엄선 게임 {total}개 중 {n}개 인증",
+    "xp.form.deadline":
+        "목표: 2027년 3월 31일까지 모두 인증.",
+    "xp.form.new":
+        "새 인증서",
+    "xp.form.game":
+        "게임 ID(slug)",
+    "xp.form.version":
+        "버전(예: 1.4.2)",
+    "xp.form.hash":
+        "빌드 해시",
+    "xp.form.brief":
+        "기획서",
+    "xp.form.noBrief":
+        "기획서 없음(기존 게임)",
+    "xp.form.create":
+        "인증서 만들기",
+    "xp.form.none":
+        "아직 인증서가 없습니다.",
+    "xp.form.pick":
+        "인증서를 고르거나 새로 만드세요.",
+    "xp.form.risk":
+        "고위험",
+    "xp.form.signs":
+        "서명 {n}/{of}",
+    "xp.form.st.VERIFIED":
+        "인증됨",
+    "xp.form.st.SUPERSEDED":
+        "이전 버전",
+    "xp.form.st.CHANGES":
+        "수정 필요",
+    "xp.form.play":
+        "체험하기",
+    "xp.form.devices":
+        "테스트한 기기",
+    "xp.form.riskHigh":
+        "고위험 게임(전문가 2명 서명)",
+    "xp.form.riskHint":
+        "13세 미만 대상, 사용자 제작·함께 플레이, 인앱 구매가 있는 경우.",
+    "xp.form.commitments":
+        "스튜디오의 4가지 약속",
+    "xp.form.noKill":
+        "해당 조건 없음",
+    "xp.form.signers":
+        "서명",
+    "xp.form.scale":
+        "경험 척도 · 플레이테스터 {n}명",
+    "xp.form.under":
+        "4 미만 {n}개",
+    "xp.form.playtesters":
+        "관찰한 플레이테스터 수(≥ {min})",
+    "xp.score.learn":
+        "읽지 않아도 이해된다",
+    "xp.score.impact":
+        "조작이 세계를 바꾼다",
+    "xp.score.snappy":
+        "빠른 반응, 기다림 없음",
+    "xp.score.agency":
+        "플레이어가 결정한다",
+    "xp.score.retry":
+        "져도 지치지 않고 바로 재도전",
+    "xp.score.midrange":
+        "중급 폰에서도 선명하고 보기 좋다",
+    "xp.score.age":
+        "표시된 연령에 맞다",
+    "xp.score.noBait":
+        "낚시·강제 광고 없음",
+    "xp.form.note":
+        "스튜디오에 남길 메모",
+    "xp.form.problem.commitments":
+        "4가지 약속이 모두 통과하지 않음",
+    "xp.form.problem.kills":
+        "탈락 조건에 해당",
+    "xp.form.problem.scores":
+        "4/5 미만이거나 미채점 항목 있음",
+    "xp.form.problem.playtesters":
+        "플레이테스터 {min}명 미만",
+    "xp.form.changes":
+        "수정 필요 · 스튜디오에 보내기",
+    "xp.form.changesSent":
+        "\"수정 필요\"로 돌렸습니다.",
+    "xp.form.sign":
+        "서명하기",
+    "xp.form.resend":
+        "코드 다시 보내기",
+    "xp.form.codeSent":
+        "6자리 코드를 이메일로 보냈습니다. {min}분 후 만료됩니다.",
+    "xp.form.code":
+        "6자리 코드",
+    "xp.form.confirm":
+        "서명",
+    "xp.form.signed":
+        "서명했습니다. 감사합니다.",
+    "xp.form.needs":
+        "이 게임은 서로 다른 전문가 {n}명의 서명이 필요합니다.",
+    "xp.form.verifiedOn":
+        "{date} 인증",
+    "xp.form.newBuild":
+        "새 버전, 다시 인증 필요",
+    "xp.form.superseded":
+        "새 인증 전까지 배지가 꺼집니다.",
+    "xp.soft.game":
+        "소프트 런칭 중인 게임",
+    "xp.soft.none":
+        "소프트 런칭 중인 게임이 없습니다.",
+    "xp.soft.title":
+        "{game} · 소프트 런칭",
+    "xp.soft.sample":
+        "플레이어 {players}명 · 실행 {loads}회",
+    "xp.soft.few":
+        "플레이어 30명 미만: 자동 수치는 아직 반영되지 않습니다.",
+    "xp.soft.metric":
+        "지표",
+    "xp.soft.result":
+        "결과",
+    "xp.soft.threshold":
+        "기준",
+    "xp.soft.manual":
+        "스튜디오 보고서에서 직접 입력",
+    "xp.soft.pass":
+        "달성",
+    "xp.soft.fail":
+        "미달",
+    "xp.soft.decision":
+        "결정",
+    "xp.soft.reason":
+        "이유와 미달 시 고칠 점",
+    "xp.decision.EXPAND":
+        "확대",
+    "xp.decision.FIX_RETRY":
+        "고친 뒤 재시도",
+    "xp.decision.STOP":
+        "중단",
+    "xp.soft.noExpand":
+        "모든 지표가 기준을 넘어야 \"확대\"할 수 있습니다.",
+    "xp.soft.adminDecides":
+        "관리자가 결정하며 전문가도 같은 표를 봅니다.",
+    "xp.soft.studioSees":
+        "스튜디오도 자기 페이지에서 같은 표와 이유를 봅니다.",
+    "xp.soft.defaults":
+        "기본 재방문 기준",
+    "xp.soft.defaultsHint":
+        "제안값 30%와 12%, 데이터 2개월 후 조정. 확정된 기획서는 자기 기준을 유지합니다.",
+    "xp.ex.invite":
+        "전문가 초대",
+    "xp.ex.email":
+        "Game9K 계정 이메일",
+    "xp.ex.field":
+        "분야",
+    "xp.ex.fieldHint":
+        "게임 디자인, 심리학…",
+    "xp.ex.tier":
+        "등급",
+    "xp.ex.f1":
+        "F1 · 기획서 작성, 단계 서명",
+    "xp.ex.f2":
+        "F2 · 인증서 서명",
+    "xp.ex.note":
+        "Game9K 계정이 필요합니다. 공개 화면에는 분야만 보이고 이름·이메일은 보이지 않습니다.",
+    "xp.ex.inviteBtn":
+        "초대",
+    "xp.ex.list":
+        "활동 중인 전문가: {n}",
+    "xp.ex.none":
+        "아직 초대한 사람이 없습니다.",
+    "xp.ex.revoke":
+        "해제",
+    "xp.ex.restore":
+        "복원",
+    "xp.ex.revoked":
+        "해제됨",
+    "xp.badge.title":
+        "전문가가 인증한 게임",
+    "xp.badge.smooth":
+        "중급 폰에서도 부드럽게 실행",
+    "xp.badge.noReading":
+        "글을 읽지 않아도 이해된다",
+    "xp.badge.age":
+        "표시 연령에 맞고 도박 요소 없음",
+    "xp.badge.who":
+        "{who} · {date} · v{v}",
+    "xp.badge.short":
+        "전문가 인증",
+    "xp.err.unauthorized":
+        "로그인하세요.",
+    "xp.err.forbidden":
+        "권한이 없습니다.",
+    "xp.err.not_found":
+        "찾을 수 없습니다.",
+    "xp.err.invalid":
+        "실패했습니다. 내용을 확인하고 다시 시도하세요.",
+    "xp.err.locked":
+        "확정된 기획서입니다: 변경 요청으로 바꾸세요.",
+    "xp.err.order":
+        "이전 단계가 통과되지 않았습니다.",
+    "xp.err.evidence":
+        "인정되는 증거가 없습니다(영상·슬라이드 제외).",
+    "xp.err.devices":
+        "G1은 서로 다른 실제 폰 2대가 필요합니다.",
+    "xp.err.stop_rule":
+        "중단 규칙: G1 수정 시 설계 수정이나 스튜디오 변경, 새 요구사항 추가 불가.",
+    "xp.err.not_ready":
+        "아직 조건이 맞지 않습니다(빨간 줄 참고).",
+    "xp.err.signed":
+        "이미 서명됨: 수정할 수 없거나 이미 서명했습니다.",
+    "xp.err.code":
+        "코드가 틀렸거나 만료되었습니다. 새로 받으세요.",
+    "xp.err.mail":
+        "코드 이메일을 보내지 못했습니다. 나중에 다시 하거나 관리자에게 알리세요.",
+    "xp.err.conflict":
+        "이해 충돌: 이 게임 스튜디오의 멤버입니다.",
+    "xp.err.thresholds":
+        "확대 불가: 기준 미달 지표가 있습니다.",
+    "xp.err.same_person":
+        "다른 사람이 승인해야 합니다.",
+    "xp.err.open_change":
+        "이미 대기 중인 변경 요청이 있습니다.",
+    "xp.err.verified":
+        "게임에 통과한 인증서가 필요합니다.",
+    "xp.err.expand":
+        "소프트 런칭 후 \"확대\" 결정이 필요합니다.",
+    "xp.err.approved":
+        "스튜디오 게임은 먼저 제출 과정에서 승인되어야 합니다.",
+    // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "신작 · 전문가 인증",
+    "s5.verifiedSub":
+        "전문가 검토를 통과한 새 게임",
+    "s5.stripFriends":
+        "내 그룹 · {n}명 · {days}일 남음",
+    "s5.stripFamily":
+        "가족 · {n}명 · {days}일 남음",
+    // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "그룹 배지",
+    "s7.badges.planet":
+        "{name} · 행성 레벨 {level}",
+    "s7.badges.planetPublic":
+        "그룹 행성 레벨 {level}",
+    "s7.admin.planetsTab":
+        "행성 신고",
 };
 
 export default ko;

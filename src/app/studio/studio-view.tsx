@@ -16,6 +16,7 @@ import { MAX_STUDIOS_PER_USER, QA_WORKING_DAYS } from '@/src/lib/studio/rules';
 import type { StudioView as Studio } from '@/src/lib/studio/server';
 import { StatusPill, StudioGate, api, card, input, primary, secondary, useStudioError } from './studio-shared';
 import { StudioClaims } from './studio-claims';
+import { StudioExpert } from './studio-expert';
 import { StudioGuide } from './studio-guide';
 import { StudioEdit, StudioJoin, StudioMembers } from './studio-members';
 import { useStudioCopy } from './copy';
@@ -175,6 +176,7 @@ export function StudioView() {
                             <Link href="/studio/launchpad" className={secondary + ' inline-flex min-h-11 items-center'}>{c.launchpad}</Link>
                         </p>
                     )}
+                    <StudioExpert expert={s.expert} />
                     <StudioClaims claims={s.claims} onChange={() => void load()} />
                     {s.status === 'ACTIVE' && <StudioMembers studioId={s.id} onChange={() => void load()} />}
                 </section>

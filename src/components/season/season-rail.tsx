@@ -10,13 +10,20 @@
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { PlayComboGame } from '@/src/data/playcombo';
-import { eventDays, eventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { bannerEvent, eventDays, eventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { GameRail } from '@/src/components/home/game-rail';
 import { useNow, useSeason } from '@/src/components/season/use-season';
 import { useSeasonTimer } from '@/src/components/season/season-hero';
 
-export function SeasonRail({ picks }: { picks: Record<string, PlayComboGame[]> }) {
-    const { today, event } = useSeason();
+/**
+ * `initialDay` is the Vietnam day the page was prebuilt for: the row is in the
+ * server HTML (no layout shift when it appears) and the visitor's clock takes
+ * over after mount, so a page built just before midnight still moves on.
+ */
+export function SeasonRail({ picks, initialDay }: { picks: Record<string, PlayComboGame[]>; initialDay?: string }) {
+    const season = useSeason();
+    const today = season.today ?? initialDay ?? null;
+    const event = season.today ? season.event : today ? bannerEvent(today) : null;
     const games = event ? picks[event.slug] : undefined;
     if (!today || !event || !games?.length) return null;
     return <Rail key={event.slug} event={event} today={today} games={games} />;

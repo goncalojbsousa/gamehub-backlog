@@ -3047,6 +3047,929 @@ const zh: Catalogue = {
         "正在生成…",
     "play.exitFullscreen":
         "退出全屏",
+    "planet.label":
+        "小组的星球",
+    "planet.view3d":
+        "查看 3D",
+    "planet.alt":
+        "小组 {group} 的星球 {name}",
+    "planet.loading":
+        "正在加载 3D 星球…",
+    "planet.failed":
+        "此设备无法打开 3D 星球。小组页面上仍可查看星球图片。",
+    "planet.close":
+        "关闭",
+    "planet.hint":
+        "拖动旋转，双指或滚轮缩放",
+    // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "每个小组都是9K宇宙中的一颗星球。一起玩，让星球成长。",
+    "s1.yourGroups":
+        "你的小组 · {n}/{max}",
+    "s1.level":
+        "{n}级",
+    "s1.signLine":
+        "{zodiac}宫 · {element}行 · {season}",
+    "s1.coordsAria":
+        "坐标 X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "本周共同目标",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "本周目标已达成",
+    "s1.newCoords":
+        "新小组会获得随机坐标。",
+    "s1.goalTitle":
+        "本周目标",
+    "s1.goalLeft":
+        "还剩{days}天 · 达成即升到{level}级",
+    "s1.goalDone":
+        "达成！星球本周升到{level}级。",
+    "s1.goalRule":
+        "250 XP × 上周玩过的人数（至少500）。每人每天最多贡献60 XP。",
+    "s1.givenTitle":
+        "本周谁贡献了",
+    "s1.playCta":
+        "玩游戏贡献XP",
+    "s1.streakTitle":
+        "小组连续天数",
+    "s1.streakDays":
+        "{n}天",
+    "s1.streakToday":
+        "今天：{played}/{need}人",
+    "s1.streakKept":
+        "今天已保持连续 ✓",
+    "s1.streakRule":
+        "上周玩过的人中有一半今天玩，就能保持连续。每周自动有1天休息。",
+    "s1.restUsed":
+        "本周的休息日已用。",
+    "s1.restFree":
+        "本周还有1天休息日。",
+    "s1.playedToday":
+        "今天玩过",
+    "s1.dailyTitle":
+        "小组连续天数",
+    "s1.decorTitle":
+        "装饰",
+    "s1.decorSparkling":
+        "闪亮的{name}",
+    "s1.decorNone":
+        "达成第一个周目标，星球就会有第一件装饰。",
+    "s1.decor.banyan":
+        "榕树",
+    "s1.decor.stilt_house":
+        "高脚屋",
+    "s1.decor.moon":
+        "月亮",
+    "s1.decor.lantern":
+        "灯笼",
+    "s1.decor.rainbow":
+        "彩虹",
+    "s1.decor.wind_chime":
+        "风铃",
+    "s1.decor.fountain":
+        "喷泉",
+    "s1.decor.bridge":
+        "小桥",
+    "s1.decor.flower_garden":
+        "花园",
+    "s1.deputy":
+        "副组长",
+    "s1.born":
+        "星球{name}在({x}, {y}, {z})诞生了！",
+    "s1.bornInvite":
+        "邀请朋友",
+    "s1.move":
+        "换个坐标",
+    "s1.moveHint":
+        "可更换1次，截至{time}。新坐标同样随机。",
+    "s1.moveAsk":
+        "换到另一个随机坐标？只能换一次。",
+    "s1.lvTitle":
+        "星球升到{level}级了！",
+    "s1.lvCredit":
+        "{n}人在{days}天内一起贡献了{xp} XP",
+    "s1.lvRewards":
+        "全组的奖励",
+    "s1.lvDecor":
+        "新装饰：{name}",
+    "s1.lvStory":
+        "小组的新故事章节已开启",
+    "s1.lvBadge":
+        "小组徽章：{group} · {level}级",
+    "s1.lvShare":
+        "分享",
+    "s1.lvShareText":
+        "星球{group}在Game9K升到{level}级了！加入小组一起玩吧。",
+    "s1.setTitle":
+        "星球设置",
+    "s1.setWho":
+        "组长和副组长可以修改。所有更改都会记入全组可见的日志。",
+    "s1.setTheme":
+        "星球外观",
+    "s1.setThemeLocked":
+        "已开启{open}/{all}个场景。升级可开启更多。",
+    "s1.setGreeting":
+        "欢迎语",
+    "s1.setGreetingHint":
+        "访客可见。最多120个字符，不能带链接。",
+    "s1.setMap":
+        "显示在9K地图上",
+    "s1.setMapHint":
+        "默认关闭。外人只能看到星球名、等级、坐标和欢迎语，看不到任何人的名字或邮箱。",
+    "s1.setDeputies":
+        "副组长（最多2人）",
+    "s1.makeDeputy":
+        "设为副组长",
+    "s1.removeDeputy":
+        "取消副组长",
+    "s1.saved":
+        "已保存",
+    "s1.retry":
+        "重试",
+    "s1.logTitle":
+        "星球日志",
+    "s1.logEmpty":
+        "还没有任何更改。",
+    "s1.log.BORN":
+        "星球诞生于({detail})",
+    "s1.log.MOVED":
+        "更换坐标：{detail}",
+    "s1.log.THEME":
+        "更换外观：{detail}",
+    "s1.log.GREETING":
+        "修改欢迎语：“{detail}”",
+    "s1.log.MAP_ON":
+        "开启地图显示",
+    "s1.log.MAP_OFF":
+        "关闭地图显示",
+    "s1.log.DEPUTY_ADD":
+        "任命{detail}为副组长",
+    "s1.log.DEPUTY_REMOVE":
+        "取消副组长：{detail}",
+    "s1.log.LEVEL_UP":
+        "星球升到{detail}级",
+    "s1.log.NAME":
+        "修改组名：{detail}",
+    "s1.err.forbidden":
+        "只有组长或副组长可以这样做。",
+    "s1.err.themeLocked":
+        "这个场景还没有解锁。",
+    "s1.err.deputiesFull":
+        "小组已有2名副组长。",
+    "s1.err.moveClosed":
+        "不能再换坐标了（仅限前24小时内一次）。",
+    "s1.err.busy":
+        "暂时没找到空位，请过几分钟再试。",
+    "s1.giveTitle":
+        "贡献给{group}",
+    "s1.giveLeft":
+        "再有{xp} XP星球就能升到{level}级",
+    "s1.giveDone":
+        "星球{group}本周已升级 🎉",
+    "s1.giveCap":
+        "你今天已为小组贡献满60 XP。明天继续吧。",
+    "s1.z.ty":
+        "子鼠",
+    "s1.z.suu":
+        "丑牛",
+    "s1.z.dan":
+        "寅虎",
+    "s1.z.mao":
+        "卯猫",
+    "s1.z.thin":
+        "辰龙",
+    "s1.z.ty_ran":
+        "巳蛇",
+    "s1.z.ngo":
+        "午马",
+    "s1.z.mui":
+        "未羊",
+    "s1.z.than":
+        "申猴",
+    "s1.z.dau":
+        "酉鸡",
+    "s1.z.tuat":
+        "戌狗",
+    "s1.z.hoi":
+        "亥猪",
+    "s1.e.thuy":
+        "水",
+    "s1.e.moc":
+        "木",
+    "s1.e.hoa":
+        "火",
+    "s1.e.tho":
+        "土",
+    "s1.e.kim":
+        "金",
+    "s1.s.summer":
+        "夏",
+    "s1.s.spring":
+        "春",
+    "s1.s.autumn":
+        "秋",
+    "s1.s.winter":
+        "冬",
+    // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "9K 地图",
+    "universe.intro":
+        "选择在地图上显示的好友小组的星球。你只能看到星球名称，看不到任何人的名字或邮箱。",
+    "universe.sortLabel":
+        "星球排序",
+    "universe.sort.near":
+        "离我的小组近",
+    "universe.sort.new":
+        "最新",
+    "universe.sort.level":
+        "正在升级",
+    "universe.sort.hearts":
+        "爱心最多",
+    "universe.mapLabel":
+        "从上方俯瞰的 9K 宇宙，中心是 9K 空间站",
+    "universe.legend":
+        "俯视图 · 越大越亮的点在 Z 轴上离你越近",
+    "universe.you":
+        "你",
+    "universe.level":
+        "等级 {n}",
+    "universe.members":
+        "{n} 人",
+    "universe.membersFew":
+        "少于 5 人",
+    "universe.hearts":
+        "本周 {n} 颗爱心",
+    "universe.heartsLeft":
+        "本周还剩 {n} 颗爱心",
+    "universe.visit":
+        "去拜访",
+    "universe.visitTitle":
+        "拜访星球",
+    "universe.heartLeft":
+        "送爱心 · 还剩 {n}",
+    "universe.hearted":
+        "本周已送爱心",
+    "universe.noHearts":
+        "下周会有 3 颗新爱心",
+    "universe.own":
+        "这是你的星球",
+    "universe.heartNote":
+        "每周你有 3 颗爱心，每个星球一颗。爱心只是称赞，不是奖品。",
+    "universe.week":
+        "本周星球",
+    "universe.weekNote":
+        "上周爱心最多的 3 个星球",
+    "universe.list":
+        "星球",
+    "universe.more":
+        "查看更多",
+    "universe.empty":
+        "地图上还没有星球。",
+    "universe.emptyHint":
+        "好友小组的组长可以在小组设置中打开“在地图上显示”。",
+    "universe.myGroups":
+        "我的小组",
+    "universe.play":
+        "玩游戏",
+    "universe.signIn":
+        "登录后即可查看 9K 地图并拜访星球。",
+    "universe.unavailable":
+        "地图正在维修，请稍后再来。",
+    "universe.retry":
+        "重试",
+    "universe.back":
+        "9K 地图",
+    "universe.coords":
+        "坐标",
+    "universe.notFound":
+        "这个星球不对访客开放。",
+    "universe.games":
+        "这个小组常玩的游戏",
+    "universe.gamesNone":
+        "这个小组最近没有共同玩的游戏。",
+    "universe.report":
+        "举报这个星球",
+    "universe.reportAsk":
+        "这个星球违反了 9K 宇宙的哪条规则？",
+    "universe.reason.NAME":
+        "名称冒犯",
+    "universe.reason.SCAM":
+        "诈骗或广告",
+    "universe.reason.ADULT":
+        "成人内容",
+    "universe.reason.OTHER":
+        "其他原因",
+    "universe.reportSend":
+        "提交举报",
+    "universe.reportCancel":
+        "取消",
+    "universe.reported":
+        "已收到举报，谢谢你。",
+    "universe.err.heartLimit":
+        "你本周的 3 颗爱心已经用完了。",
+    "universe.err.heartTwice":
+        "你本周已经给这个星球送过爱心了。",
+    "universe.err.heartOwn":
+        "不能给自己的小组送爱心。",
+    "universe.err.generic":
+        "出错了，请稍后再试。",
+    // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "奇普的故事",
+    "story.chapter":
+        "第 {n} 章",
+    "story.new":
+        "新",
+    "story.read":
+        "已读",
+    "story.readNow":
+        "阅读本章",
+    "story.all":
+        "全部章节",
+    "story.locked":
+        "{level} 级开启",
+    "story.level":
+        "星球等级 {level}",
+    "story.nextAt":
+        "星球达到 {level} 级时开启下一章。一起玩，完成每周目标吧。",
+    "story.allOpen":
+        "你们已开启目前所有章节。新章节将随下一部分到来。",
+    "story.optional":
+        "阅读是可选的：不读也照常玩游戏，不会失去任何东西。",
+    "story.playToday":
+        "玩今天的游戏",
+    "story.later":
+        "稍后",
+    "story.back":
+        "返回群组",
+    "story.prev":
+        "上一章",
+    "story.next":
+        "下一章",
+    "story.viOnly":
+        "故事目前只有越南语版本。",
+    "story.signIn":
+        "登录后阅读群组的故事。",
+    "story.notMember":
+        "你不在这个群组中，或该群组已不存在。",
+    "story.noChapter":
+        "没有这一章。",
+    "story.lockedText":
+        "本章等待你们的星球达到 {level} 级。",
+    "story.chipAlt":
+        "奇普，9K 站的领航机器人",
+    "story.tet.title":
+        "{group} 的春节目标",
+    "story.tet.count":
+        "{n} / {goal} 天",
+    "story.tet.short":
+        "春节：{n}/{goal} 天人数达标",
+    "story.tet.rule":
+        "14 天中有 9 天，至少一半成员玩当天的游戏。",
+    "story.tet.reward":
+        "达成 9 天：星球整个正月挂上灯笼，全组获得 2027 春节徽章。",
+    "story.tet.todayMet":
+        "今天小组人数已达标。",
+    "story.tet.todayNeed":
+        "今天需要至少一半成员玩当天的游戏。",
+    "story.tet.reached":
+        "小组完成了春节目标！星球已挂上灯笼。",
+    "story.tet.badge":
+        "小组徽章 · 2027 春节",
+    "story.tet.upcoming":
+        "小组春节目标将于 {date} 开始。",
+    "story.tet.ended":
+        "春节活动已结束：小组有 {n} 天人数达标。",
+    "story.tet.day":
+        "第 {n} 天：{state}",
+    "story.tet.state.met":
+        "人数达标",
+    "story.tet.state.missed":
+        "未达标",
+    "story.tet.state.today":
+        "今天",
+    "story.tet.state.future":
+        "未到",
+    "story.tet.noGroup":
+        "还没加入群组？照样可以参加活动并获得个人徽章。",
+    "story.tet.open":
+        "查看小组故事",
+    "story.lanterns":
+        "星球上挂着春节灯笼",
+    // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "专家",
+    "xp.title":
+        "专家：游戏认证与方向",
+    "xp.subtitle":
+        "专家撰写需求、审核关口、签署认证表。玩家游戏时只看到游戏。",
+    "xp.backAdmin":
+        "管理",
+    "xp.role.expert":
+        "角色：专家 {tier} · {field}",
+    "xp.role.admin":
+        "角色：管理员",
+    "xp.pendingChanges":
+        "{n} 个变更请求待审",
+    "xp.view.brief":
+        "游戏需求",
+    "xp.view.gates":
+        "审核关口",
+    "xp.view.verify":
+        "认证表",
+    "xp.view.soft":
+        "小规模测试",
+    "xp.view.experts":
+        "专家",
+    "xp.version":
+        "版本 {v}",
+    "xp.saved":
+        "已保存。",
+    "xp.remove":
+        "删除",
+    "xp.open":
+        "打开",
+    "xp.you":
+        "你",
+    "xp.kills":
+        "一票否决条件",
+    "xp.kill.gambling":
+        "含赌博、博彩、转盘或付费宝箱",
+    "xp.kill.strangers":
+        "与陌生人开放聊天，或未经同意的追踪 SDK",
+    "xp.kill.highEnd":
+        "只能在高端设备或开发者自己的设备上运行",
+    "xp.kill.unlicensed":
+        "使用无授权的图片、音乐或角色",
+    "xp.thresholds":
+        "小规模测试后扩大的门槛",
+    "xp.metric.crashFreePct":
+        "无崩溃",
+    "xp.metric.loadSec":
+        "加载时间（中位数）",
+    "xp.metric.firstRoundPct":
+        "完成首局",
+    "xp.metric.likePct":
+        "喜欢",
+    "xp.metric.d1Pct":
+        "次日回访",
+    "xp.metric.d7Pct":
+        "第七天回访",
+    "xp.verb.steer":
+        "操控",
+    "xp.verb.fix":
+        "修理",
+    "xp.verb.build":
+        "建造",
+    "xp.verb.dodge":
+        "躲避",
+    "xp.verb.match":
+        "配对",
+    "xp.verb.explore":
+        "探索",
+    "xp.brief.new":
+        "新需求",
+    "xp.brief.titleHint":
+        "游戏名称，例如：星桥",
+    "xp.brief.create":
+        "创建需求",
+    "xp.brief.none":
+        "还没有需求。",
+    "xp.brief.pick":
+        "请在左侧选择一个需求。",
+    "xp.brief.status.DRAFT":
+        "草稿",
+    "xp.brief.status.LOCKED":
+        "已在 G0 锁定",
+    "xp.brief.status.CANCELLED":
+        "已取消",
+    "xp.brief.title":
+        "游戏名称",
+    "xp.brief.audience":
+        "主要玩家",
+    "xp.brief.minDevice":
+        "最低设备",
+    "xp.brief.verbs":
+        "玩法动词（选 1–3 个）",
+    "xp.brief.loop":
+        "核心循环 {s} 秒",
+    "xp.brief.loopText":
+        "一个循环中发生什么",
+    "xp.brief.reqs":
+        "编号需求",
+    "xp.brief.reqKind":
+        "需求类别",
+    "xp.brief.reqText":
+        "需求内容",
+    "xp.brief.reqOwner":
+        "负责人",
+    "xp.brief.addReq":
+        "+ 添加需求",
+    "xp.brief.extraKill":
+        "额外否决条件",
+    "xp.brief.addKill":
+        "+ 添加条件",
+    "xp.brief.studio":
+        "受邀阅读并报价的工作室",
+    "xp.brief.missing":
+        "尚缺：{list}",
+    "xp.brief.miss.audience":
+        "玩家",
+    "xp.brief.miss.minDevice":
+        "设备",
+    "xp.brief.miss.verbs":
+        "玩法动词",
+    "xp.brief.miss.loopText":
+        "循环",
+    "xp.brief.miss.requirements":
+        "编号需求",
+    "xp.brief.save":
+        "保存草稿",
+    "xp.brief.submit":
+        "提交 G0 锁定",
+    "xp.brief.sent":
+        "已提交 G0，等待管理员。",
+    "xp.brief.submitted":
+        "专家已提交 G0。",
+    "xp.brief.lock":
+        "锁定 G0",
+    "xp.brief.lockedOk":
+        "需求已锁定为 1.0 版。",
+    "xp.change.title":
+        "变更请求",
+    "xp.change.rule":
+        "已锁定的需求只能通过非申请人的管理员批准的请求修改；每次修改都会升级版本。",
+    "xp.change.reason":
+        "变更理由",
+    "xp.change.loop":
+        "新循环（留空则不变）",
+    "xp.change.add":
+        "添加需求（可选）",
+    "xp.change.retire":
+        "停用 {code}",
+    "xp.change.send":
+        "提交变更请求",
+    "xp.change.sent":
+        "已提交，等待管理员审批。",
+    "xp.change.approve":
+        "批准并应用",
+    "xp.change.reject":
+        "拒绝",
+    "xp.change.approved":
+        "已批准，需求已升级版本。",
+    "xp.change.rejected":
+        "已拒绝。",
+    "xp.gate.subject":
+        "游戏",
+    "xp.gate.ordered":
+        "定制游戏（G0–G4）",
+    "xp.gate.selfSent":
+        "工作室自荐游戏（G3–G4）",
+    "xp.gate.openTrack":
+        "为已通过的游戏开启 G3–G4",
+    "xp.gate.G0":
+        "锁定需求",
+    "xp.gate.G1":
+        "首个可玩版本",
+    "xp.gate.G2":
+        "锁定循环",
+    "xp.gate.G3":
+        "可进行小规模测试",
+    "xp.gate.G4":
+        "正式上线",
+    "xp.gate.G0.need":
+        "需求、玩家、循环、否决条件、门槛。",
+    "xp.gate.G1.need":
+        "在 2 台真机上跑通完整循环。视频不算。",
+    "xp.gate.G2.need":
+        "关卡、难度、内容齐全；通过 4 项承诺。",
+    "xp.gate.G3.need":
+        "认证表通过（1 或 2 位专家签名）。",
+    "xp.gate.G4.need":
+        "小规模测试后达标，决定“扩大”。",
+    "xp.gate.who":
+        "尚无人审核",
+    "xp.gate.payout":
+        "通过后开放 {pct}% 付款",
+    "xp.gate.paid":
+        "已付 {pct}%",
+    "xp.gate.passed":
+        "通过",
+    "xp.gate.changes":
+        "需修改",
+    "xp.gate.notYet":
+        "未到",
+    "xp.gate.reviewing":
+        "审核中",
+    "xp.gate.evidenceFor":
+        "{gate} 的证据",
+    "xp.gate.decide":
+        "决定",
+    "xp.gate.stopTitle":
+        "停止规则",
+    "xp.gate.stopRule":
+        "G1 未通过：修改设计或更换工作室，不得增加新工作来弥补。",
+    "xp.gate.approve":
+        "{gate} 通过",
+    "xp.gate.approved":
+        "已记录你的批准。",
+    "xp.gate.note":
+        "备注：需要修改什么",
+    "xp.gate.needsWork":
+        "需修改",
+    "xp.gate.g0Hint":
+        "F1 专家提交、管理员在“游戏需求”中锁定后，G0 通过。",
+    "xp.gate.markPaid":
+        "标记已付 {pct}%",
+    "xp.gate.payoutRule":
+        "定制游戏按通过的关口付款；Game9K 只记录，不转账。",
+    "xp.stop.REDESIGN":
+        "修改设计",
+    "xp.stop.SWITCH_STUDIO":
+        "更换工作室",
+    "xp.ev.BUILD":
+        "构建版本",
+    "xp.ev.DEVICE":
+        "真机运行",
+    "xp.ev.METRIC":
+        "测量数据",
+    "xp.ev.PLAYTEST":
+        "有监督的试玩",
+    "xp.ev.DOC":
+        "文档",
+    "xp.ev.VIDEO":
+        "视频",
+    "xp.ev.SLIDE":
+        "幻灯片",
+    "xp.ev.st.PENDING":
+        "待查看",
+    "xp.ev.st.OK":
+        "通过",
+    "xp.ev.st.REVIEW":
+        "需再看",
+    "xp.ev.reference":
+        "仅供参考，不算证据。",
+    "xp.ev.none":
+        "还没有证据。",
+    "xp.ev.kind":
+        "证据类型",
+    "xp.ev.title":
+        "标题，例如：构建 0.4.1",
+    "xp.ev.device":
+        "手机，例如：Samsung A15",
+    "xp.ev.detail":
+        "详情（4G 下加载 3.8 秒…）",
+    "xp.ev.url":
+        "链接（https）",
+    "xp.ev.add":
+        "添加证据",
+    "xp.ev.status":
+        "查看结果",
+    "xp.form.progress":
+        "{n}/{total} 款精选游戏已认证",
+    "xp.form.deadline":
+        "目标：2027 年 3 月 31 日前全部认证。",
+    "xp.form.new":
+        "新认证表",
+    "xp.form.game":
+        "游戏 ID（slug）",
+    "xp.form.version":
+        "版本号，例如 1.4.2",
+    "xp.form.hash":
+        "构建哈希",
+    "xp.form.brief":
+        "需求",
+    "xp.form.noBrief":
+        "无需求（现有游戏）",
+    "xp.form.create":
+        "创建认证表",
+    "xp.form.none":
+        "还没有认证表。",
+    "xp.form.pick":
+        "选择或新建一个认证表。",
+    "xp.form.risk":
+        "高风险",
+    "xp.form.signs":
+        "{n}/{of} 个签名",
+    "xp.form.st.VERIFIED":
+        "已认证",
+    "xp.form.st.SUPERSEDED":
+        "旧版本",
+    "xp.form.st.CHANGES":
+        "需修改",
+    "xp.form.play":
+        "试玩",
+    "xp.form.devices":
+        "在哪些设备上试过",
+    "xp.form.riskHigh":
+        "高风险游戏（需 2 位专家签名）",
+    "xp.form.riskHint":
+        "面向 13 岁以下、含玩家创作内容或多人互动、或有内购。",
+    "xp.form.commitments":
+        "工作室的 4 项承诺",
+    "xp.form.noKill":
+        "未触及任何条件",
+    "xp.form.signers":
+        "签名",
+    "xp.form.scale":
+        "体验量表 · {n} 名试玩者",
+    "xp.form.under":
+        "{n} 项低于 4",
+    "xp.form.playtesters":
+        "观察的试玩人数（≥ {min}）",
+    "xp.score.learn":
+        "无需阅读即可上手",
+    "xp.score.impact":
+        "操作会改变世界",
+    "xp.score.snappy":
+        "反馈快，不用等",
+    "xp.score.agency":
+        "玩家自己做决定",
+    "xp.score.retry":
+        "输了不气馁，马上重来",
+    "xp.score.midrange":
+        "在中端手机上清晰美观",
+    "xp.score.age":
+        "符合标注年龄",
+    "xp.score.noBait":
+        "不诱导，不强制看广告",
+    "xp.form.note":
+        "给工作室的备注",
+    "xp.form.problem.commitments":
+        "4 项承诺未全部通过",
+    "xp.form.problem.kills":
+        "触及一票否决条件",
+    "xp.form.problem.scores":
+        "有项目低于 4/5 或未评分",
+    "xp.form.problem.playtesters":
+        "观察的试玩者少于 {min} 人",
+    "xp.form.changes":
+        "需修改 · 通知工作室",
+    "xp.form.changesSent":
+        "已改回“需修改”。",
+    "xp.form.sign":
+        "签名认证",
+    "xp.form.resend":
+        "重新发送验证码",
+    "xp.form.codeSent":
+        "6 位验证码已发送到你的邮箱，{min} 分钟后失效。",
+    "xp.form.code":
+        "6 位验证码",
+    "xp.form.confirm":
+        "签名",
+    "xp.form.signed":
+        "已签名，谢谢。",
+    "xp.form.needs":
+        "该游戏需要 {n} 位不同专家签名。",
+    "xp.form.verifiedOn":
+        "于 {date} 认证",
+    "xp.form.newBuild":
+        "新版本，需重新认证",
+    "xp.form.superseded":
+        "在新认证表通过前，徽章已隐藏。",
+    "xp.soft.game":
+        "小规模测试中的游戏",
+    "xp.soft.none":
+        "目前没有小规模测试中的游戏。",
+    "xp.soft.title":
+        "{game} · 小规模测试",
+    "xp.soft.sample":
+        "{players} 名玩家 · {loads} 次打开",
+    "xp.soft.few":
+        "玩家不足 30 人：自动数据暂不计入结果。",
+    "xp.soft.metric":
+        "指标",
+    "xp.soft.result":
+        "结果",
+    "xp.soft.threshold":
+        "门槛",
+    "xp.soft.manual":
+        "依工作室报告手动填写",
+    "xp.soft.pass":
+        "达标",
+    "xp.soft.fail":
+        "未达标",
+    "xp.soft.decision":
+        "决定",
+    "xp.soft.reason":
+        "理由，以及未达标时要修改什么",
+    "xp.decision.EXPAND":
+        "扩大",
+    "xp.decision.FIX_RETRY":
+        "修改后重试",
+    "xp.decision.STOP":
+        "停止",
+    "xp.soft.noExpand":
+        "只有所有指标达标才能“扩大”。",
+    "xp.soft.adminDecides":
+        "由管理员决定；专家查看同一表格。",
+    "xp.soft.studioSees":
+        "工作室在其页面看到同样的表格和理由。",
+    "xp.soft.defaults":
+        "默认回访门槛",
+    "xp.soft.defaultsHint":
+        "建议 30% 和 12%；有 2 个月数据后再调整。已锁定的需求保留自身门槛。",
+    "xp.ex.invite":
+        "邀请专家",
+    "xp.ex.email":
+        "Game9K 账号邮箱",
+    "xp.ex.field":
+        "领域",
+    "xp.ex.fieldHint":
+        "游戏设计、心理学…",
+    "xp.ex.tier":
+        "层级",
+    "xp.ex.f1":
+        "F1 · 撰写需求、签署关口",
+    "xp.ex.f2":
+        "F2 · 签署认证表",
+    "xp.ex.note":
+        "受邀者需有 Game9K 账号。公开处只显示领域，不显示姓名或邮箱。",
+    "xp.ex.inviteBtn":
+        "邀请",
+    "xp.ex.list":
+        "在职专家：{n}",
+    "xp.ex.none":
+        "尚未邀请任何人。",
+    "xp.ex.revoke":
+        "撤销",
+    "xp.ex.restore":
+        "恢复",
+    "xp.ex.revoked":
+        "已撤销",
+    "xp.badge.title":
+        "专家已认证此游戏",
+    "xp.badge.smooth":
+        "在中端手机上流畅运行",
+    "xp.badge.noReading":
+        "无需阅读即可上手",
+    "xp.badge.age":
+        "符合标注年龄，无赌博元素",
+    "xp.badge.who":
+        "{who} · {date} · 版本 {v}",
+    "xp.badge.short":
+        "专家认证",
+    "xp.err.unauthorized":
+        "请登录。",
+    "xp.err.forbidden":
+        "你没有权限这样做。",
+    "xp.err.not_found":
+        "未找到。",
+    "xp.err.invalid":
+        "未成功。请检查信息后重试。",
+    "xp.err.locked":
+        "需求已锁定：只能通过变更请求修改。",
+    "xp.err.order":
+        "前一关口尚未通过。",
+    "xp.err.evidence":
+        "缺少有效证据（视频和幻灯片不算）。",
+    "xp.err.devices":
+        "G1 需要在 2 台不同真机上运行。",
+    "xp.err.stop_rule":
+        "停止规则：G1 需修改时选择改设计或换工作室，且不得新增需求。",
+    "xp.err.not_ready":
+        "尚未满足条件（见红字）。",
+    "xp.err.signed":
+        "已有签名：无法再修改，或你已签过。",
+    "xp.err.code":
+        "验证码错误或已过期。请重新发送。",
+    "xp.err.mail":
+        "验证码邮件未能发送。请稍后重试或联系管理员。",
+    "xp.err.conflict":
+        "利益冲突：你是该游戏工作室的成员。",
+    "xp.err.thresholds":
+        "无法扩大：仍有指标未达标。",
+    "xp.err.same_person":
+        "需要他人审批（不能审批自己的）。",
+    "xp.err.open_change":
+        "已有变更请求在等待。",
+    "xp.err.verified":
+        "该游戏需要通过的认证表。",
+    "xp.err.expand":
+        "需要小规模测试后的“扩大”决定。",
+    "xp.err.approved":
+        "工作室游戏需先在提交流程中通过。",
+    // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "新上线 · 专家认证",
+    "s5.verifiedSub":
+        "通过专家审核的新游戏",
+    "s5.stripFriends":
+        "你的小组 · {n} 人 · 还剩 {days} 天",
+    "s5.stripFamily":
+        "家庭 · {n} 人 · 还剩 {days} 天",
+    // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "小组徽章",
+    "s7.badges.planet":
+        "{name} · 星球等级 {level}",
+    "s7.badges.planetPublic":
+        "小组星球等级 {level}",
+    "s7.admin.planetsTab":
+        "星球举报",
 };
 
 export default zh;

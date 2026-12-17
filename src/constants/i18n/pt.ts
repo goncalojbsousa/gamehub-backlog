@@ -3047,6 +3047,929 @@ const pt: Catalogue = {
         "Criando o código…",
     "play.exitFullscreen":
         "Sair da tela cheia",
+    "planet.label":
+        "O planeta do grupo",
+    "planet.view3d":
+        "Ver em 3D",
+    "planet.alt":
+        "Planeta {name} do grupo {group}",
+    "planet.loading":
+        "Carregando o planeta 3D…",
+    "planet.failed":
+        "Este aparelho não conseguiu abrir o planeta 3D. A imagem continua na página do grupo.",
+    "planet.close":
+        "Fechar",
+    "planet.hint":
+        "Arraste para girar; faça pinça ou role para ampliar",
+    // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
+    "s1.listHint":
+        "Cada grupo é um planeta no universo 9K. Joguem juntos para ele crescer.",
+    "s1.yourGroups":
+        "Seus grupos · {n}/{max}",
+    "s1.level":
+        "Nível {n}",
+    "s1.signLine":
+        "Signo {zodiac} · {element} · {season}",
+    "s1.coordsAria":
+        "Coordenadas X {x}, Y {y}, Z {z}",
+    "s1.weekGoal":
+        "Meta semanal em conjunto",
+    "s1.weekXp":
+        "{xp} / {goal} XP",
+    "s1.weekReached":
+        "Meta semanal alcançada",
+    "s1.newCoords":
+        "Um grupo novo recebe coordenadas aleatórias.",
+    "s1.goalTitle":
+        "Meta da semana",
+    "s1.goalLeft":
+        "Faltam {days} dias · ao alcançar, nível {level}",
+    "s1.goalDone":
+        "Conseguiram! O planeta chegou ao nível {level} esta semana.",
+    "s1.goalRule":
+        "250 XP × jogadores da semana passada (mínimo 500). Cada pessoa dá até 60 XP por dia.",
+    "s1.givenTitle":
+        "Quem contribuiu esta semana",
+    "s1.playCta":
+        "Jogue e contribua com XP",
+    "s1.streakTitle":
+        "Sequência do grupo",
+    "s1.streakDays":
+        "{n} dias",
+    "s1.streakToday":
+        "Hoje: {played}/{need} pessoas necessárias",
+    "s1.streakKept":
+        "Hoje a sequência continua ✓",
+    "s1.streakRule":
+        "Metade dos jogadores da semana passada mantém a sequência. Um dia de folga automático por semana.",
+    "s1.restUsed":
+        "A folga desta semana já foi usada.",
+    "s1.restFree":
+        "Esta semana ainda tem uma folga.",
+    "s1.playedToday":
+        "Jogou hoje",
+    "s1.dailyTitle":
+        "Sequências dos seus grupos",
+    "s1.decorTitle":
+        "Decorações",
+    "s1.decorSparkling":
+        "{name} cintilante",
+    "s1.decorNone":
+        "Alcancem a primeira meta semanal para a primeira decoração do planeta.",
+    "s1.decor.banyan":
+        "Figueira-de-bengala",
+    "s1.decor.stilt_house":
+        "Casa sobre palafitas",
+    "s1.decor.moon":
+        "Lua",
+    "s1.decor.lantern":
+        "Lanterna",
+    "s1.decor.rainbow":
+        "Arco-íris",
+    "s1.decor.wind_chime":
+        "Sino dos ventos",
+    "s1.decor.fountain":
+        "Fonte",
+    "s1.decor.bridge":
+        "Ponte",
+    "s1.decor.flower_garden":
+        "Jardim de flores",
+    "s1.deputy":
+        "vice",
+    "s1.born":
+        "O planeta {name} acabou de nascer em ({x}, {y}, {z})!",
+    "s1.bornInvite":
+        "Convidar",
+    "s1.move":
+        "Trocar coordenadas",
+    "s1.moveHint":
+        "Uma troca permitida, até {time}. O novo lugar também é aleatório.",
+    "s1.moveAsk":
+        "Ir para outro lugar aleatório? Só dá para fazer uma vez.",
+    "s1.lvTitle":
+        "O planeta chegou ao nível {level}!",
+    "s1.lvCredit":
+        "{n} pessoas deram juntas {xp} XP em {days} dias",
+    "s1.lvRewards":
+        "Recompensas para o grupo todo",
+    "s1.lvDecor":
+        "Nova decoração: {name}",
+    "s1.lvStory":
+        "Um novo capítulo da história do grupo foi aberto",
+    "s1.lvBadge":
+        "Emblema do grupo: {group} · Nível {level}",
+    "s1.lvShare":
+        "Compartilhar",
+    "s1.lvShareText":
+        "O planeta {group} chegou ao nível {level} no Game9K! Entre no grupo e jogue com a gente.",
+    "s1.setTitle":
+        "Configurações do planeta",
+    "s1.setWho":
+        "O dono e os vices podem editar. Cada mudança fica no registro que o grupo todo vê.",
+    "s1.setTheme":
+        "Visual do planeta",
+    "s1.setThemeLocked":
+        "{open}/{all} cenários abertos. Subam de nível para abrir mais.",
+    "s1.setGreeting":
+        "Saudação",
+    "s1.setGreetingHint":
+        "Aparece para visitantes. Até 120 caracteres, sem links.",
+    "s1.setMap":
+        "Mostrar no mapa 9K",
+    "s1.setMapHint":
+        "Desligado por padrão. Os outros só veem nome do planeta, nível, coordenadas e saudação; nunca nomes ou e-mails.",
+    "s1.setDeputies":
+        "Vices (até 2)",
+    "s1.makeDeputy":
+        "Tornar vice",
+    "s1.removeDeputy":
+        "Remover vice",
+    "s1.saved":
+        "Salvo",
+    "s1.retry":
+        "Tentar de novo",
+    "s1.logTitle":
+        "Registro do planeta",
+    "s1.logEmpty":
+        "Nenhuma mudança ainda.",
+    "s1.log.BORN":
+        "planeta nasceu em ({detail})",
+    "s1.log.MOVED":
+        "trocou as coordenadas: {detail}",
+    "s1.log.THEME":
+        "trocou o visual: {detail}",
+    "s1.log.GREETING":
+        "trocou a saudação: “{detail}”",
+    "s1.log.MAP_ON":
+        "ativou mostrar no mapa",
+    "s1.log.MAP_OFF":
+        "desativou mostrar no mapa",
+    "s1.log.DEPUTY_ADD":
+        "tornou {detail} vice",
+    "s1.log.DEPUTY_REMOVE":
+        "removeu vice: {detail}",
+    "s1.log.LEVEL_UP":
+        "o planeta chegou ao nível {detail}",
+    "s1.log.NAME":
+        "renomeou o grupo: {detail}",
+    "s1.err.forbidden":
+        "Só o dono ou um vice pode fazer isso.",
+    "s1.err.themeLocked":
+        "Este cenário ainda não foi desbloqueado.",
+    "s1.err.deputiesFull":
+        "O grupo já tem 2 vices.",
+    "s1.err.moveClosed":
+        "Não dá mais para trocar (só uma vez nas primeiras 24 horas).",
+    "s1.err.busy":
+        "Ainda não há lugar livre, tente de novo em alguns minutos.",
+    "s1.giveTitle":
+        "Contribuindo para {group}",
+    "s1.giveLeft":
+        "Mais {xp} XP e o planeta chega ao nível {level}",
+    "s1.giveDone":
+        "O planeta {group} subiu de nível esta semana 🎉",
+    "s1.giveCap":
+        "Você já deu seus 60 XP ao grupo hoje. Amanhã tem mais.",
+    "s1.z.ty":
+        "Rato",
+    "s1.z.suu":
+        "Búfalo",
+    "s1.z.dan":
+        "Tigre",
+    "s1.z.mao":
+        "Gato",
+    "s1.z.thin":
+        "Dragão",
+    "s1.z.ty_ran":
+        "Serpente",
+    "s1.z.ngo":
+        "Cavalo",
+    "s1.z.mui":
+        "Cabra",
+    "s1.z.than":
+        "Macaco",
+    "s1.z.dau":
+        "Galo",
+    "s1.z.tuat":
+        "Cão",
+    "s1.z.hoi":
+        "Porco",
+    "s1.e.thuy":
+        "Água",
+    "s1.e.moc":
+        "Madeira",
+    "s1.e.hoa":
+        "Fogo",
+    "s1.e.tho":
+        "Terra",
+    "s1.e.kim":
+        "Metal",
+    "s1.s.summer":
+        "Verão",
+    "s1.s.spring":
+        "Primavera",
+    "s1.s.autumn":
+        "Outono",
+    "s1.s.winter":
+        "Inverno",
+    // ── S2 Vũ trụ 9K: thêm khoá của S2 ngay dưới dòng này ──
+    "universe.title":
+        "Mapa 9K",
+    "universe.intro":
+        "Planetas de grupos de amigos que escolheram aparecer no mapa. Você vê o nome do planeta, nunca o nome ou e-mail de alguém.",
+    "universe.sortLabel":
+        "Ordenar planetas",
+    "universe.sort.near":
+        "Perto do meu grupo",
+    "universe.sort.new":
+        "Mais novos",
+    "universe.sort.level":
+        "Subindo de nível",
+    "universe.sort.hearts":
+        "Mais corações",
+    "universe.mapLabel":
+        "O universo 9K visto de cima, com a Estação 9K no centro",
+    "universe.legend":
+        "Visto de cima · pontos maiores e mais nítidos estão mais perto no eixo Z",
+    "universe.you":
+        "você",
+    "universe.level":
+        "Nível {n}",
+    "universe.members":
+        "{n} pessoas",
+    "universe.membersFew":
+        "Menos de 5 pessoas",
+    "universe.hearts":
+        "{n} corações esta semana",
+    "universe.heartsLeft":
+        "Restam {n} corações esta semana",
+    "universe.visit":
+        "Visitar",
+    "universe.visitTitle":
+        "Visitar um planeta",
+    "universe.heartLeft":
+        "Dar coração · restam {n}",
+    "universe.hearted":
+        "Coração dado esta semana",
+    "universe.noHearts":
+        "3 corações novos na próxima semana",
+    "universe.own":
+        "Este é o seu planeta",
+    "universe.heartNote":
+        "Você tem 3 corações por semana, um por planeta. Um coração é um elogio, nunca um prêmio.",
+    "universe.week":
+        "Planetas da semana",
+    "universe.weekNote":
+        "Os 3 planetas com mais corações na semana passada",
+    "universe.list":
+        "Planetas",
+    "universe.more":
+        "Ver mais",
+    "universe.empty":
+        "Ainda não há planetas no mapa.",
+    "universe.emptyHint":
+        "O dono de um grupo de amigos pode ativar “Mostrar no mapa” nas configurações do grupo.",
+    "universe.myGroups":
+        "Meus grupos",
+    "universe.play":
+        "Jogar",
+    "universe.signIn":
+        "Entre para ver o mapa 9K e visitar planetas.",
+    "universe.unavailable":
+        "O mapa está em manutenção. Volte mais tarde.",
+    "universe.retry":
+        "Tentar de novo",
+    "universe.back":
+        "Mapa 9K",
+    "universe.coords":
+        "Coordenadas",
+    "universe.notFound":
+        "Este planeta não está aberto a visitantes.",
+    "universe.games":
+        "Jogos que este grupo joga",
+    "universe.gamesNone":
+        "Este grupo não tem jogos em comum ultimamente.",
+    "universe.report":
+        "Denunciar este planeta",
+    "universe.reportAsk":
+        "Qual regra do Universo 9K este planeta quebra?",
+    "universe.reason.NAME":
+        "Nome ofensivo",
+    "universe.reason.SCAM":
+        "Golpe ou publicidade",
+    "universe.reason.ADULT":
+        "Conteúdo adulto",
+    "universe.reason.OTHER":
+        "Outro motivo",
+    "universe.reportSend":
+        "Enviar denúncia",
+    "universe.reportCancel":
+        "Cancelar",
+    "universe.reported":
+        "Denúncia recebida. Obrigado.",
+    "universe.err.heartLimit":
+        "Você já usou seus 3 corações esta semana.",
+    "universe.err.heartTwice":
+        "Você já deu um coração a este planeta esta semana.",
+    "universe.err.heartOwn":
+        "Você não pode dar um coração ao seu próprio grupo.",
+    "universe.err.generic":
+        "Algo deu errado, tente de novo.",
+    // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
+    "story.title":
+        "A história do Chíp",
+    "story.chapter":
+        "Capítulo {n}",
+    "story.new":
+        "Novo",
+    "story.read":
+        "Lido",
+    "story.readNow":
+        "Ler o capítulo",
+    "story.all":
+        "Todos os capítulos",
+    "story.locked":
+        "Abre no nível {level}",
+    "story.level":
+        "Planeta nível {level}",
+    "story.nextAt":
+        "O próximo capítulo abre quando o planeta chegar ao nível {level}. Joguem juntos para cumprir a meta semanal.",
+    "story.allOpen":
+        "O grupo já abriu todos os capítulos atuais. Novos chegam com a próxima parte.",
+    "story.optional":
+        "Ler é opcional: sem ler, você joga normalmente e não perde nada.",
+    "story.playToday":
+        "Jogar o jogo de hoje",
+    "story.later":
+        "Depois",
+    "story.back":
+        "Voltar ao grupo",
+    "story.prev":
+        "Capítulo anterior",
+    "story.next":
+        "Próximo capítulo",
+    "story.viOnly":
+        "Por enquanto a história só está em vietnamita.",
+    "story.signIn":
+        "Entre para ler a história do grupo.",
+    "story.notMember":
+        "Você não está neste grupo, ou ele não existe mais.",
+    "story.noChapter":
+        "Esse capítulo não existe.",
+    "story.lockedText":
+        "Este capítulo espera o planeta chegar ao nível {level}.",
+    "story.chipAlt":
+        "Chíp, o robô navegador da Estação 9K",
+    "story.tet.title":
+        "Meta do Tết de {group}",
+    "story.tet.count":
+        "{n} / {goal} dias",
+    "story.tet.short":
+        "Tết: {n}/{goal} dias com jogadores suficientes",
+    "story.tet.rule":
+        "Em 9 dos 14 dias, pelo menos metade do grupo joga o jogo do dia.",
+    "story.tet.reward":
+        "Com 9 dias: lanternas no planeta durante todo o primeiro mês lunar e o grupo todo ganha o selo Tết 2027.",
+    "story.tet.todayMet":
+        "Hoje já jogou gente suficiente do grupo.",
+    "story.tet.todayNeed":
+        "Hoje, pelo menos metade do grupo precisa jogar o jogo do dia.",
+    "story.tet.reached":
+        "O grupo cumpriu a meta do Tết! Há lanternas no planeta.",
+    "story.tet.badge":
+        "Selo do grupo · Tết 2027",
+    "story.tet.upcoming":
+        "A meta do Tết do grupo começa em {date}.",
+    "story.tet.ended":
+        "O Tết acabou: o grupo teve {n} dias com jogadores suficientes.",
+    "story.tet.day":
+        "Dia {n}: {state}",
+    "story.tet.state.met":
+        "jogadores suficientes",
+    "story.tet.state.missed":
+        "não suficiente",
+    "story.tet.state.today":
+        "hoje",
+    "story.tet.state.future":
+        "em breve",
+    "story.tet.noGroup":
+        "Sem grupo? Você ainda joga o evento e ganha seu selo pessoal.",
+    "story.tet.open":
+        "Ver a história do grupo",
+    "story.lanterns":
+        "Lanternas do Tết no planeta",
+    // ── S4 Tiến sĩ xác nhận game: thêm khoá của S4 ngay dưới dòng này ──
+    "xp.tab":
+        "Especialistas",
+    "xp.title":
+        "Especialistas: verificação e direção de jogos",
+    "xp.subtitle":
+        "Os especialistas escrevem briefs, revisam marcos e assinam verificações. Ao jogar, só aparece o jogo.",
+    "xp.backAdmin":
+        "Administração",
+    "xp.role.expert":
+        "Papel: especialista {tier} · {field}",
+    "xp.role.admin":
+        "Papel: ADMIN",
+    "xp.pendingChanges":
+        "{n} pedido(s) de alteração pendente(s)",
+    "xp.view.brief":
+        "Brief do jogo",
+    "xp.view.gates":
+        "Marcos",
+    "xp.view.verify":
+        "Verificação",
+    "xp.view.soft":
+        "Lançamento suave",
+    "xp.view.experts":
+        "Especialistas",
+    "xp.version":
+        "v{v}",
+    "xp.saved":
+        "Salvo.",
+    "xp.remove":
+        "Remover",
+    "xp.open":
+        "Abrir",
+    "xp.you":
+        "você",
+    "xp.kills":
+        "Critérios eliminatórios",
+    "xp.kill.gambling":
+        "Apostas, azar, roletas ou caixas pagas",
+    "xp.kill.strangers":
+        "Chat aberto com estranhos ou SDK de rastreio sem consentimento",
+    "xp.kill.highEnd":
+        "Só roda em aparelhos potentes ou no do criador",
+    "xp.kill.unlicensed":
+        "Usa arte, música ou personagens sem licença",
+    "xp.thresholds":
+        "Limites para ampliar após o lançamento suave",
+    "xp.metric.crashFreePct":
+        "Sem falhas",
+    "xp.metric.loadSec":
+        "Carregamento (mediana)",
+    "xp.metric.firstRoundPct":
+        "Concluíram a primeira rodada",
+    "xp.metric.likePct":
+        "Gostaram",
+    "xp.metric.d1Pct":
+        "Retorno no dia 1",
+    "xp.metric.d7Pct":
+        "Retorno no dia 7",
+    "xp.verb.steer":
+        "Pilotar",
+    "xp.verb.fix":
+        "Consertar",
+    "xp.verb.build":
+        "Construir",
+    "xp.verb.dodge":
+        "Desviar",
+    "xp.verb.match":
+        "Combinar",
+    "xp.verb.explore":
+        "Explorar",
+    "xp.brief.new":
+        "Novo brief",
+    "xp.brief.titleHint":
+        "Nome do jogo, ex.: Ponte Estelar",
+    "xp.brief.create":
+        "Criar brief",
+    "xp.brief.none":
+        "Nenhum brief ainda.",
+    "xp.brief.pick":
+        "Escolha um brief à esquerda.",
+    "xp.brief.status.DRAFT":
+        "rascunho",
+    "xp.brief.status.LOCKED":
+        "fechado no G0",
+    "xp.brief.status.CANCELLED":
+        "cancelado",
+    "xp.brief.title":
+        "Nome do jogo",
+    "xp.brief.audience":
+        "Jogadores principais",
+    "xp.brief.minDevice":
+        "Aparelho mínimo",
+    "xp.brief.verbs":
+        "Verbos de jogo (escolha 1–3)",
+    "xp.brief.loop":
+        "Ciclo de {s} segundos",
+    "xp.brief.loopText":
+        "O que acontece em um ciclo",
+    "xp.brief.reqs":
+        "Requisitos com código",
+    "xp.brief.reqKind":
+        "Grupo do requisito",
+    "xp.brief.reqText":
+        "Requisito",
+    "xp.brief.reqOwner":
+        "Responsável",
+    "xp.brief.addReq":
+        "+ Adicionar requisito",
+    "xp.brief.extraKill":
+        "Critério eliminatório extra",
+    "xp.brief.addKill":
+        "+ Adicionar critério",
+    "xp.brief.studio":
+        "Estúdio convidado a ler e orçar",
+    "xp.brief.missing":
+        "Ainda falta: {list}",
+    "xp.brief.miss.audience":
+        "jogadores",
+    "xp.brief.miss.minDevice":
+        "aparelho",
+    "xp.brief.miss.verbs":
+        "verbos",
+    "xp.brief.miss.loopText":
+        "ciclo",
+    "xp.brief.miss.requirements":
+        "requisitos",
+    "xp.brief.save":
+        "Salvar rascunho",
+    "xp.brief.submit":
+        "Enviar para G0",
+    "xp.brief.sent":
+        "Enviado para G0; aguardando um admin.",
+    "xp.brief.submitted":
+        "Um especialista enviou para G0.",
+    "xp.brief.lock":
+        "Fechar G0",
+    "xp.brief.lockedOk":
+        "Brief fechado como versão 1.0.",
+    "xp.change.title":
+        "Pedidos de alteração",
+    "xp.change.rule":
+        "Um brief fechado só muda com pedido aprovado por outro admin; cada mudança sobe a versão.",
+    "xp.change.reason":
+        "Motivo da alteração",
+    "xp.change.loop":
+        "Novo ciclo (vazio para manter)",
+    "xp.change.add":
+        "Adicionar requisito (opcional)",
+    "xp.change.retire":
+        "Retirar {code}",
+    "xp.change.send":
+        "Enviar pedido",
+    "xp.change.sent":
+        "Enviado; aguardando um admin.",
+    "xp.change.approve":
+        "Aprovar e aplicar",
+    "xp.change.reject":
+        "Recusar",
+    "xp.change.approved":
+        "Aprovado; o brief tem nova versão.",
+    "xp.change.rejected":
+        "Recusado.",
+    "xp.gate.subject":
+        "Jogo",
+    "xp.gate.ordered":
+        "Jogos encomendados (G0–G4)",
+    "xp.gate.selfSent":
+        "Jogos enviados por estúdios (G3–G4)",
+    "xp.gate.openTrack":
+        "Abrir G3–G4 para jogo aprovado",
+    "xp.gate.G0":
+        "Brief fechado",
+    "xp.gate.G1":
+        "Primeira versão jogável",
+    "xp.gate.G2":
+        "Ciclo fechado",
+    "xp.gate.G3":
+        "Pronto para lançamento suave",
+    "xp.gate.G4":
+        "Lançamento",
+    "xp.gate.G0.need":
+        "Brief, jogadores, ciclo, critérios, limites.",
+    "xp.gate.G1.need":
+        "Um ciclo completo em 2 celulares reais. Vídeos não contam.",
+    "xp.gate.G2.need":
+        "Fases, dificuldade, conteúdo; os 4 compromissos.",
+    "xp.gate.G3.need":
+        "Verificação aprovada (1 ou 2 assinaturas).",
+    "xp.gate.G4.need":
+        "Limites atingidos; decisão \"Ampliar\".",
+    "xp.gate.who":
+        "sem revisor ainda",
+    "xp.gate.payout":
+        "Pagamento de {pct}% ao aprovar",
+    "xp.gate.paid":
+        "{pct}% pago",
+    "xp.gate.passed":
+        "Aprovado",
+    "xp.gate.changes":
+        "Precisa de ajustes",
+    "xp.gate.notYet":
+        "Ainda não",
+    "xp.gate.reviewing":
+        "Em análise",
+    "xp.gate.evidenceFor":
+        "Evidências para {gate}",
+    "xp.gate.decide":
+        "Decisão",
+    "xp.gate.stopTitle":
+        "Regra de parada",
+    "xp.gate.stopRule":
+        "Se G1 falhar: redesenhar ou trocar de estúdio, sem adicionar trabalho.",
+    "xp.gate.approve":
+        "{gate} aprovado",
+    "xp.gate.approved":
+        "Sua aprovação foi registrada.",
+    "xp.gate.note":
+        "Nota: o que deve mudar",
+    "xp.gate.needsWork":
+        "Precisa de ajustes",
+    "xp.gate.g0Hint":
+        "G0 passa quando um especialista F1 envia e um admin fecha o brief.",
+    "xp.gate.markPaid":
+        "Marcar {pct}% pago",
+    "xp.gate.payoutRule":
+        "Jogos encomendados são pagos por marco aprovado; o Game9K só registra.",
+    "xp.stop.REDESIGN":
+        "Redesenhar",
+    "xp.stop.SWITCH_STUDIO":
+        "Trocar de estúdio",
+    "xp.ev.BUILD":
+        "Build",
+    "xp.ev.DEVICE":
+        "Teste em aparelho real",
+    "xp.ev.METRIC":
+        "Medição",
+    "xp.ev.PLAYTEST":
+        "Teste supervisionado",
+    "xp.ev.DOC":
+        "Documento",
+    "xp.ev.VIDEO":
+        "Vídeo",
+    "xp.ev.SLIDE":
+        "Slides",
+    "xp.ev.st.PENDING":
+        "A revisar",
+    "xp.ev.st.OK":
+        "OK",
+    "xp.ev.st.REVIEW":
+        "Rever",
+    "xp.ev.reference":
+        "Só referência; não conta como evidência.",
+    "xp.ev.none":
+        "Nenhuma evidência ainda.",
+    "xp.ev.kind":
+        "Tipo de evidência",
+    "xp.ev.title":
+        "Título, ex.: Build 0.4.1",
+    "xp.ev.device":
+        "Celular, ex.: Samsung A15",
+    "xp.ev.detail":
+        "Detalhes (3,8 s no 4G…)",
+    "xp.ev.url":
+        "Link (https)",
+    "xp.ev.add":
+        "Adicionar evidência",
+    "xp.ev.status":
+        "Resultado",
+    "xp.form.progress":
+        "{n}/{total} jogos selecionados verificados",
+    "xp.form.deadline":
+        "Meta: tudo verificado até 31/3/2027.",
+    "xp.form.new":
+        "Nova verificação",
+    "xp.form.game":
+        "ID do jogo (slug)",
+    "xp.form.version":
+        "Versão, ex.: 1.4.2",
+    "xp.form.hash":
+        "Hash do build",
+    "xp.form.brief":
+        "Brief",
+    "xp.form.noBrief":
+        "Sem brief (jogo existente)",
+    "xp.form.create":
+        "Criar verificação",
+    "xp.form.none":
+        "Nenhuma verificação ainda.",
+    "xp.form.pick":
+        "Escolha uma verificação ou crie uma.",
+    "xp.form.risk":
+        "alto risco",
+    "xp.form.signs":
+        "{n}/{of} assinaturas",
+    "xp.form.st.VERIFIED":
+        "Verificado",
+    "xp.form.st.SUPERSEDED":
+        "Versão antiga",
+    "xp.form.st.CHANGES":
+        "Precisa de ajustes",
+    "xp.form.play":
+        "Testar o jogo",
+    "xp.form.devices":
+        "Aparelhos testados",
+    "xp.form.riskHigh":
+        "Jogo de alto risco (2 especialistas)",
+    "xp.form.riskHint":
+        "Para menores de 13, conteúdo de jogadores, jogo com outros ou compras.",
+    "xp.form.commitments":
+        "Os 4 compromissos do estúdio",
+    "xp.form.noKill":
+        "Nenhum critério",
+    "xp.form.signers":
+        "Assinaturas",
+    "xp.form.scale":
+        "Escala de experiência · {n} testadores",
+    "xp.form.under":
+        "{n} abaixo de 4",
+    "xp.form.playtesters":
+        "Testadores observados (≥ {min})",
+    "xp.score.learn":
+        "Entende sem ler",
+    "xp.score.impact":
+        "Ações mudam o mundo",
+    "xp.score.snappy":
+        "Resposta rápida, sem espera",
+    "xp.score.agency":
+        "O jogador decide",
+    "xp.score.retry":
+        "Perder não frustra; tenta de novo já",
+    "xp.score.midrange":
+        "Claro e bonito em aparelho intermediário",
+    "xp.score.age":
+        "Adequado à idade indicada",
+    "xp.score.noBait":
+        "Sem iscas nem anúncios forçados",
+    "xp.form.note":
+        "Nota para o estúdio",
+    "xp.form.problem.commitments":
+        "Nem todos os 4 compromissos passam",
+    "xp.form.problem.kills":
+        "Um critério eliminatório se aplica",
+    "xp.form.problem.scores":
+        "Item abaixo de 4/5 ou sem nota",
+    "xp.form.problem.playtesters":
+        "Menos de {min} testadores",
+    "xp.form.changes":
+        "Precisa de ajustes · avisar o estúdio",
+    "xp.form.changesSent":
+        "Voltou para \"Precisa de ajustes\".",
+    "xp.form.sign":
+        "Assinar",
+    "xp.form.resend":
+        "Enviar novo código",
+    "xp.form.codeSent":
+        "Um código de 6 dígitos foi enviado ao seu e-mail; expira em {min} minutos.",
+    "xp.form.code":
+        "Código de 6 dígitos",
+    "xp.form.confirm":
+        "Assinar",
+    "xp.form.signed":
+        "Assinado. Obrigado.",
+    "xp.form.needs":
+        "Este jogo precisa de {n} especialista(s) diferente(s).",
+    "xp.form.verifiedOn":
+        "Verificado em {date}",
+    "xp.form.newBuild":
+        "Nova versão, verificar de novo",
+    "xp.form.superseded":
+        "O selo some até uma nova verificação.",
+    "xp.soft.game":
+        "Jogo em lançamento suave",
+    "xp.soft.none":
+        "Nenhum jogo em lançamento suave.",
+    "xp.soft.title":
+        "{game} · lançamento suave",
+    "xp.soft.sample":
+        "{players} jogadores · {loads} aberturas",
+    "xp.soft.few":
+        "Menos de 30 jogadores: os números automáticos ainda não contam.",
+    "xp.soft.metric":
+        "Métrica",
+    "xp.soft.result":
+        "Resultado",
+    "xp.soft.threshold":
+        "Limite",
+    "xp.soft.manual":
+        "manual, do relatório do estúdio",
+    "xp.soft.pass":
+        "Atingido",
+    "xp.soft.fail":
+        "Não atingido",
+    "xp.soft.decision":
+        "Decisão",
+    "xp.soft.reason":
+        "Motivo e o que corrigir se não atingir",
+    "xp.decision.EXPAND":
+        "Ampliar",
+    "xp.decision.FIX_RETRY":
+        "Corrigir e tentar de novo",
+    "xp.decision.STOP":
+        "Parar",
+    "xp.soft.noExpand":
+        "\"Ampliar\" só quando todos os limites forem atingidos.",
+    "xp.soft.adminDecides":
+        "Um admin decide; especialistas veem a mesma tabela.",
+    "xp.soft.studioSees":
+        "O estúdio vê a mesma tabela e o motivo na página dele.",
+    "xp.soft.defaults":
+        "Limites de retorno padrão",
+    "xp.soft.defaultsHint":
+        "Sugerido 30% e 12%; ajustar após 2 meses de dados. Briefs fechados mantêm os seus.",
+    "xp.ex.invite":
+        "Convidar especialista",
+    "xp.ex.email":
+        "E-mail da conta Game9K",
+    "xp.ex.field":
+        "Área",
+    "xp.ex.fieldHint":
+        "Design de jogos, Psicologia…",
+    "xp.ex.tier":
+        "Nível",
+    "xp.ex.f1":
+        "F1 · escreve briefs, assina marcos",
+    "xp.ex.f2":
+        "F2 · assina verificações",
+    "xp.ex.note":
+        "É preciso ter conta Game9K. Em público só aparece a área, nunca nome ou e-mail.",
+    "xp.ex.inviteBtn":
+        "Convidar",
+    "xp.ex.list":
+        "Especialistas ativos: {n}",
+    "xp.ex.none":
+        "Ninguém convidado ainda.",
+    "xp.ex.revoke":
+        "Revogar",
+    "xp.ex.restore":
+        "Restaurar",
+    "xp.ex.revoked":
+        "revogado",
+    "xp.badge.title":
+        "Especialistas verificaram este jogo",
+    "xp.badge.smooth":
+        "Roda bem em celulares intermediários",
+    "xp.badge.noReading":
+        "Dá para entender sem ler",
+    "xp.badge.age":
+        "Adequado à idade, sem apostas",
+    "xp.badge.who":
+        "{who} · {date} · v{v}",
+    "xp.badge.short":
+        "Verificado por especialistas",
+    "xp.err.unauthorized":
+        "Faça login.",
+    "xp.err.forbidden":
+        "Você não tem permissão.",
+    "xp.err.not_found":
+        "Não encontrado.",
+    "xp.err.invalid":
+        "Não deu certo. Confira e tente de novo.",
+    "xp.err.locked":
+        "Brief fechado: use um pedido de alteração.",
+    "xp.err.order":
+        "O marco anterior não foi aprovado.",
+    "xp.err.evidence":
+        "Falta evidência válida (vídeos e slides não contam).",
+    "xp.err.devices":
+        "G1 precisa de 2 celulares reais diferentes.",
+    "xp.err.stop_rule":
+        "Regra de parada: se G1 falhar, redesenhar ou trocar de estúdio, sem novos requisitos.",
+    "xp.err.not_ready":
+        "Ainda não está pronto (veja em vermelho).",
+    "xp.err.signed":
+        "Já assinado: não pode editar, ou você já assinou.",
+    "xp.err.code":
+        "Código errado ou expirado. Peça outro.",
+    "xp.err.mail":
+        "Não foi possível enviar o e-mail. Tente depois ou avise um admin.",
+    "xp.err.conflict":
+        "Conflito de interesse: você é do estúdio deste jogo.",
+    "xp.err.thresholds":
+        "Não dá para ampliar: há limite não atingido.",
+    "xp.err.same_person":
+        "Outra pessoa precisa aprovar.",
+    "xp.err.open_change":
+        "Já há um pedido pendente.",
+    "xp.err.verified":
+        "O jogo precisa de verificação aprovada.",
+    "xp.err.expand":
+        "Precisa da decisão \"Ampliar\".",
+    "xp.err.approved":
+        "O jogo do estúdio deve ser aprovado no envio antes.",
+    // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "Novidades · Verificado por especialistas",
+    "s5.verifiedSub":
+        "Jogos novos aprovados por um especialista",
+    "s5.stripFriends":
+        "Seu grupo · {n} jogadores · faltam {days} dias",
+    "s5.stripFamily":
+        "Família · {n} membros · faltam {days} dias",
+    // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
+    // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
+    "s7.badges.title":
+        "Insígnias de grupo",
+    "s7.badges.planet":
+        "{name} · Planeta nível {level}",
+    "s7.badges.planetPublic":
+        "Planeta de grupo nível {level}",
+    "s7.admin.planetsTab":
+        "Denúncias de planetas",
 };
 
 export default pt;
