@@ -3066,8 +3066,6 @@ const hi: Catalogue = {
     "planet.hint":
         "घुमाने के लिए खींचें, ज़ूम के लिए पिंच या स्क्रॉल करें",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "ग्रह कार्यशाला",
     "workshop.canvas":
         "समूह का 3D ग्रह: औज़ार चुनें, फिर ग्रह पर टैप करें",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const hi: Catalogue = {
         "यह ग्रह नहीं मिला, या आप समूह में नहीं हैं।",
     "workshop.err.failed":
         "ग्रह लोड नहीं हुआ। बाद में फिर कोशिश करें।",
-    "workshop.xp":
-        "समूह {xp} XP",
-    "workshop.progress":
-        "पूरा ग्रह अनलॉक: {done}/{total}",
     "workshop.viewing":
         "आप दूसरे समूह का ग्रह देख रहे हैं",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const hi: Catalogue = {
         "खुला",
     "workshop.needXp":
         "समूह के {xp} XP चाहिए",
-    "workshop.lockedTitle":
-        "{name} समूह के {xp} XP पर खुलेगा",
     "workshop.missing":
         "समूह के पास {have} XP हैं, {missing} XP और चाहिए।",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const hi: Catalogue = {
         "ग्रह पर {max} बदलाव हो चुके, जगह भर गई। पहले हटाएँ से कुछ साफ़ करें।",
     "workshop.conflict":
         "समूह में किसी ने अभी ग्रह सहेजा। नया संस्करण लोड हो रहा है…",
-    "workshop.slotsFull":
-        "अंतरिक्ष ग्रह के सभी 6 स्थान भर गए।",
-    "workshop.flat":
-        "यह डिवाइस हल्का रहने के लिए ग्रह की HD तस्वीर दिखाता है। नीचे का अनलॉक रास्ता पूरे समूह का है; बनाने के लिए तेज़ डिवाइस पर खोलें।",
-    "workshop.road":
-        "हर समूह के लिए एक ही अनलॉक रास्ता, आसान से कठिन। समूह XP सिर्फ़ बढ़ता है: हर सदस्य खेलकर रोज़ {cap} XP तक जोड़ता है।",
-    "workshop.tab.tools":
-        "औज़ार",
     "workshop.tab.view":
         "दृश्य",
-    "workshop.tab.themes":
-        "थीम",
-    "workshop.tab.space":
-        "अंतरिक्ष",
     "workshop.tab.world":
         "गाँव",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const hi: Catalogue = {
         "औज़ार चुनें, फिर रखने के लिए ग्रह पर टैप करें।",
     "workshop.tools.count":
         "({n}/{max} बदलाव)",
-    "workshop.group.nature":
-        "प्रकृति और जीवन",
-    "workshop.group.sculpt":
-        "आकार और सफ़ाई",
-    "workshop.group.village":
-        "गाँव और इमारतें",
-    "workshop.group.water":
-        "पानी और तट",
-    "workshop.group.weather":
-        "मौसम और आसमान",
     "workshop.tool.tree":
         "पेड़",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const hi: Catalogue = {
         "दिन का समय",
     "workshop.menu.rename":
         "ग्रह का नाम बदलें",
-    "workshop.menu.themes":
-        "दुनिया की थीम",
-    "workshop.menu.coords":
-        "X·Y·Z अंतरिक्ष",
     "workshop.view.orb":
         "गोला",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const hi: Catalogue = {
         "गाँव बढ़ाएँ",
     "workshop.action.tour":
         "30 सेकंड का दौरा",
-    "workshop.action.sample":
-        "3 नमूना ग्रह बनाएँ",
-    "workshop.ring.auto":
-        "थीम वाला छल्ला",
-    "workshop.ring.none":
-        "कोई छल्ला नहीं",
-    "workshop.ring.gold":
-        "सुनहरा छल्ला",
-    "workshop.ring.ice":
-        "बर्फ़ का छल्ला",
-    "workshop.ring.saturn":
-        "शनि का छल्ला",
-    "workshop.ring.zodiac":
-        "राशि छल्ला",
-    "workshop.slot":
-        "स्थान {n}",
     "workshop.soon.multiplayer":
         "ग्रुप के साथ स्नो प्लो",
     "workshop.soon.note":
         "ग्रुप के पास पर्याप्त XP होने पर यहाँ पूरे ग्रुप के लिए स्नो प्लो का एक रूम खुलेगा (एक साथ अधिकतम 4 खिलाड़ी)। तब तक कोई भी स्नो प्लो अकेले या रूम कोड से दोस्तों के साथ खेल सकता है।",
-    "workshop.cat.seasons":
-        "ऋतुएँ",
-    "workshop.cat.elements":
-        "पंच तत्व",
-    "workshop.cat.zodiac":
-        "राशियाँ",
-    "workshop.cat.holidays":
-        "त्योहार",
-    "workshop.cat.planets":
-        "सौर मंडल",
     "workshop.nav.spin":
         "ग्रह घुमाएँ",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const hi: Catalogue = {
         "उत्तर",
     "workshop.face.bottom":
         "दक्षिण",
-    "workshop.space.axes":
-        "X·Y·Z ग्रिड और अक्ष",
-    "workshop.space.frameAll":
-        "सब देखें",
-    "workshop.space.slots":
-        "अंतरिक्ष ग्रह स्थान",
-    "workshop.space.free":
-        "खाली",
-    "workshop.space.create":
-        "नया ग्रह",
-    "workshop.space.name":
-        "ग्रह का नाम",
-    "workshop.space.theme":
-        "थीम",
-    "workshop.space.ring":
-        "छल्ला",
-    "workshop.space.axis":
-        "{axis} निर्देशांक",
-    "workshop.space.radius":
-        "त्रिज्या",
-    "workshop.space.orbit":
-        "केंद्र (0, 0, 0) की परिक्रमा",
-    "workshop.space.reseed":
-        "नया भू-भाग (#{seed})",
-    "workshop.space.createAt":
-        "({x}, {y}, {z}) पर बनाएँ",
-    "workshop.space.place":
-        "रखने के लिए ग्रिड पर टैप करें",
-    "workshop.space.placing":
-        "{coord} पर रख रहे हैं — रोकने के लिए फिर टैप करें",
-    "workshop.space.list":
-        "समूह के ग्रह ({n}/{max})",
-    "workshop.space.home":
-        "घर लौटें (0, 0, 0)",
-    "workshop.space.edit":
-        "बदलें",
-    "workshop.space.done":
-        "हो गया",
-    "workshop.space.remove":
-        "{name} हटाएँ",
     "workshop.rename":
         "नाम बदलें: {name}",
     "workshop.stats":

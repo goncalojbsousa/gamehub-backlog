@@ -3066,8 +3066,6 @@ const zh: Catalogue = {
     "planet.hint":
         "拖动旋转，双指或滚轮缩放",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "星球工坊",
     "workshop.canvas":
         "小组的3D星球：选好工具再点星球",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const zh: Catalogue = {
         "找不到这颗星球，或你不在该小组中。",
     "workshop.err.failed":
         "星球加载失败，请稍后再试。",
-    "workshop.xp":
-        "小组 {xp} XP",
-    "workshop.progress":
-        "全星球解锁：{done}/{total}",
     "workshop.viewing":
         "你正在参观其他小组的星球",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const zh: Catalogue = {
         "已解锁",
     "workshop.needXp":
         "需要小组 {xp} XP",
-    "workshop.lockedTitle":
-        "{name} 需要小组 {xp} XP 解锁",
     "workshop.missing":
         "小组现有 {have} XP，还差 {missing} XP。",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const zh: Catalogue = {
         "星球已有 {max} 次操作，满了。先用“移除”清理一下。",
     "workshop.conflict":
         "小组里有人刚保存了星球，正在加载最新版本…",
-    "workshop.slotsFull":
-        "6 个宇宙星球位已用完。",
-    "workshop.flat":
-        "此设备显示星球高清图以保持流畅。下方解锁路线为全组共享；在性能更强的设备上打开即可建造。",
-    "workshop.road":
-        "所有小组同一条解锁路线，由易到难。小组 XP 只增不减：每人每天玩游戏最多贡献 {cap} XP。",
-    "workshop.tab.tools":
-        "工具",
     "workshop.tab.view":
         "视角",
-    "workshop.tab.themes":
-        "主题",
-    "workshop.tab.space":
-        "宇宙",
     "workshop.tab.world":
         "村庄",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const zh: Catalogue = {
         "选一个工具，再点星球放置。",
     "workshop.tools.count":
         "（{n}/{max} 次操作）",
-    "workshop.group.nature":
-        "自然与生命",
-    "workshop.group.sculpt":
-        "塑形与清理",
-    "workshop.group.village":
-        "村庄与地标",
-    "workshop.group.water":
-        "水域与海岸",
-    "workshop.group.weather":
-        "天气与天空",
     "workshop.tool.tree":
         "树木",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const zh: Catalogue = {
         "时间",
     "workshop.menu.rename":
         "重命名星球",
-    "workshop.menu.themes":
-        "世界主题",
-    "workshop.menu.coords":
-        "X·Y·Z 坐标空间",
     "workshop.view.orb":
         "水晶球",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const zh: Catalogue = {
         "发展村庄",
     "workshop.action.tour":
         "30 秒巡游",
-    "workshop.action.sample":
-        "一键生成 3 颗示例星球",
-    "workshop.ring.auto":
-        "按主题的光环",
-    "workshop.ring.none":
-        "无光环",
-    "workshop.ring.gold":
-        "金色光环",
-    "workshop.ring.ice":
-        "冰环",
-    "workshop.ring.saturn":
-        "土星环",
-    "workshop.ring.zodiac":
-        "十二生肖环",
-    "workshop.slot":
-        "第 {n} 位",
     "workshop.soon.multiplayer":
         "和小组一起玩铲雪车",
     "workshop.soon.note":
         "小组 XP 足够后，这里会为整个小组开一个铲雪车房间（最多 4 人同时玩）。在此之前，大家都可以单人玩铲雪车，或用房间码和朋友一起玩。",
-    "workshop.cat.seasons":
-        "四季",
-    "workshop.cat.elements":
-        "五行",
-    "workshop.cat.zodiac":
-        "十二生肖",
-    "workshop.cat.holidays":
-        "节日",
-    "workshop.cat.planets":
-        "太阳系",
     "workshop.nav.spin":
         "转动星球",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const zh: Catalogue = {
         "北",
     "workshop.face.bottom":
         "南",
-    "workshop.space.axes":
-        "X·Y·Z 网格与坐标轴",
-    "workshop.space.frameAll":
-        "查看全景",
-    "workshop.space.slots":
-        "宇宙星球位",
-    "workshop.space.free":
-        "空位",
-    "workshop.space.create":
-        "新星球",
-    "workshop.space.name":
-        "星球名称",
-    "workshop.space.theme":
-        "主题",
-    "workshop.space.ring":
-        "光环",
-    "workshop.space.axis":
-        "{axis} 坐标",
-    "workshop.space.radius":
-        "半径",
-    "workshop.space.orbit":
-        "绕中心 (0, 0, 0) 公转",
-    "workshop.space.reseed":
-        "换个地形（#{seed}）",
-    "workshop.space.createAt":
-        "在 ({x}, {y}, {z}) 创建",
-    "workshop.space.place":
-        "点网格放置",
-    "workshop.space.placing":
-        "正在放置于 {coord} — 再点一次结束",
-    "workshop.space.list":
-        "小组的星球（{n}/{max}）",
-    "workshop.space.home":
-        "回到家园 (0, 0, 0)",
-    "workshop.space.edit":
-        "编辑",
-    "workshop.space.done":
-        "完成",
-    "workshop.space.remove":
-        "移除 {name}",
     "workshop.rename":
         "重命名：{name}",
     "workshop.stats":

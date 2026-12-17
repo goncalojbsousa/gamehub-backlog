@@ -3066,8 +3066,6 @@ const fr: Catalogue = {
     "planet.hint":
         "Faites glisser pour tourner, pincez ou faites défiler pour zoomer",
     // ── S9 Xưởng hành tinh (workshop.*) ──
-    "workshop.title":
-        "Atelier de la planète",
     "workshop.canvas":
         "Planète 3D du groupe : choisis un outil puis touche la planète",
     "workshop.back":
@@ -3080,10 +3078,6 @@ const fr: Catalogue = {
         "Planète introuvable, ou tu n'es pas dans le groupe.",
     "workshop.err.failed":
         "La planète n'a pas pu se charger. Réessaie plus tard.",
-    "workshop.xp":
-        "{xp} XP de groupe",
-    "workshop.progress":
-        "Planète débloquée : {done}/{total}",
     "workshop.viewing":
         "Tu visites la planète d'un autre groupe",
     "workshop.saving":
@@ -3100,8 +3094,6 @@ const fr: Catalogue = {
         "Ouvert",
     "workshop.needXp":
         "il faut {xp} XP de groupe",
-    "workshop.lockedTitle":
-        "{name} s'ouvre à {xp} XP de groupe",
     "workshop.missing":
         "Ton groupe a {have} XP, il manque {missing} XP.",
     "workshop.howTo":
@@ -3116,20 +3108,8 @@ const fr: Catalogue = {
         "La planète compte {max} actions, elle est pleine. Utilise Retirer avant d'en ajouter.",
     "workshop.conflict":
         "Quelqu'un du groupe vient d'enregistrer. Chargement de la dernière version…",
-    "workshop.slotsFull":
-        "Les 6 emplacements de planètes sont pris.",
-    "workshop.flat":
-        "Cet appareil affiche l'image HD pour rester léger. Le chemin de déblocage est celui du groupe ; ouvre la planète sur un appareil plus puissant pour construire.",
-    "workshop.road":
-        "Le même chemin pour tous les groupes, du plus facile au plus dur. L'XP de groupe ne fait que monter : chacun ajoute jusqu'à {cap} XP par jour en jouant.",
-    "workshop.tab.tools":
-        "Outils",
     "workshop.tab.view":
         "Vue",
-    "workshop.tab.themes":
-        "Thèmes",
-    "workshop.tab.space":
-        "Espace",
     "workshop.tab.world":
         "Village",
     "workshop.tab.road":
@@ -3138,16 +3118,6 @@ const fr: Catalogue = {
         "Choisis un outil puis touche la planète pour poser.",
     "workshop.tools.count":
         "({n}/{max} actions)",
-    "workshop.group.nature":
-        "Nature et vie",
-    "workshop.group.sculpt":
-        "Modeler et dégager",
-    "workshop.group.village":
-        "Village et monuments",
-    "workshop.group.water":
-        "Eau et côte",
-    "workshop.group.weather":
-        "Météo et ciel",
     "workshop.tool.tree":
         "Arbres",
     "workshop.tool.house":
@@ -3206,10 +3176,6 @@ const fr: Catalogue = {
         "Moment de la journée",
     "workshop.menu.rename":
         "Renommer la planète",
-    "workshop.menu.themes":
-        "Thèmes du monde",
-    "workshop.menu.coords":
-        "Espace X·Y·Z",
     "workshop.view.orb":
         "Globe",
     "workshop.view.surface":
@@ -3230,36 +3196,10 @@ const fr: Catalogue = {
         "Faire grandir le village",
     "workshop.action.tour":
         "Visite de 30 s",
-    "workshop.action.sample":
-        "Créer 3 planètes d'exemple",
-    "workshop.ring.auto":
-        "Anneau du thème",
-    "workshop.ring.none":
-        "Sans anneau",
-    "workshop.ring.gold":
-        "Anneau d'or",
-    "workshop.ring.ice":
-        "Anneau de glace",
-    "workshop.ring.saturn":
-        "Anneau de Saturne",
-    "workshop.ring.zodiac":
-        "Anneau du zodiaque",
-    "workshop.slot":
-        "Emplacement {n}",
     "workshop.soon.multiplayer":
         "Chasse-neige en groupe",
     "workshop.soon.note":
         "Quand le groupe a assez d'XP, ceci ouvre une salle Chasse-neige pour tout le groupe (jusqu'à 4 joueurs à la fois). En attendant, chacun peut jouer au Chasse-neige seul ou avec des amis grâce à un code de salle.",
-    "workshop.cat.seasons":
-        "Saisons",
-    "workshop.cat.elements":
-        "Cinq éléments",
-    "workshop.cat.zodiac":
-        "Zodiaque",
-    "workshop.cat.holidays":
-        "Fêtes",
-    "workshop.cat.planets":
-        "Système solaire",
     "workshop.nav.spin":
         "Tourner la planète",
     "workshop.nav.orbit":
@@ -3300,46 +3240,6 @@ const fr: Catalogue = {
         "Nord",
     "workshop.face.bottom":
         "Sud",
-    "workshop.space.axes":
-        "Grille et axes X·Y·Z",
-    "workshop.space.frameAll":
-        "Tout voir",
-    "workshop.space.slots":
-        "Emplacements de planètes",
-    "workshop.space.free":
-        "Libre",
-    "workshop.space.create":
-        "Nouvelle planète",
-    "workshop.space.name":
-        "Nom de la planète",
-    "workshop.space.theme":
-        "Thème",
-    "workshop.space.ring":
-        "Anneau",
-    "workshop.space.axis":
-        "Coordonnée {axis}",
-    "workshop.space.radius":
-        "Rayon",
-    "workshop.space.orbit":
-        "Orbiter autour du centre (0, 0, 0)",
-    "workshop.space.reseed":
-        "Nouveau relief (#{seed})",
-    "workshop.space.createAt":
-        "Créer en ({x}, {y}, {z})",
-    "workshop.space.place":
-        "Touche la grille pour poser",
-    "workshop.space.placing":
-        "Placement en {coord} — touche encore pour arrêter",
-    "workshop.space.list":
-        "Planètes du groupe ({n}/{max})",
-    "workshop.space.home":
-        "Retour à la maison (0, 0, 0)",
-    "workshop.space.edit":
-        "Modifier",
-    "workshop.space.done":
-        "Terminé",
-    "workshop.space.remove":
-        "Retirer {name}",
     "workshop.rename":
         "Renommer : {name}",
     "workshop.stats":
