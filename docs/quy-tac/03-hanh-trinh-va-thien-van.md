@@ -34,6 +34,6 @@ Thiên văn biết trước được chính xác, nên sự kiện là **cuộc 
 
 Ý tưởng ban đầu "toạ độ nhóm trùng vị trí thiên văn thì trúng giải" **đã bị thay** bằng bộ luật trên vì đó là may rủi (vi phạm file 02).
 
-## Chiến dịch "Bốn tín hiệu" (duyệt 17/12/2026)
+## Sự kiện "Mùa Yêu Thương" (duyệt 17/12/2026, thay bản "Bốn tín hiệu")
 
-21/12/2026 → 17/01/2027, mỗi tuần giải mã một chữ (Sinh tồn · Mở rộng · Chuỗi nghi ngờ · Bùng nổ công nghệ) quanh câu hỏi Fermi. Miễn phí, chỉ huy hiệu và đồ trang trí, ai làm đủ cũng đạt, không cần thức khuya, mốc thiên văn lấy từ `src/lib/astro`. Không nhắc tên hay thuật ngữ của bất kỳ truyện/phim nào (có test quét). Chi tiết: `docs/nghiep-vu/28-chien-dich-bon-tin-hieu.md`.
+21/12/2026 → 10/01/2027, ba chặng: **Ánh sáng** (Đông chí, Giáng Sinh), **Thương nhau** (năm mới), **Theo ngôi sao** (Lễ Hiển Linh, cận nhật, hết Mùa Giáng Sinh). Tiến độ tính bằng việc làm (chơi cùng nhau, rủ người thân), mời mọi người, không hỏi hay chấm điểm đức tin, không trích nguyên văn Kinh Thánh (luật A6, file 02). Miễn phí, chỉ huy hiệu và đồ trang trí, ai làm đủ cũng đạt, không cần thức khuya; mốc thiên văn lấy từ `src/lib/astro`. Không có truyện hư cấu. Chi tiết: `docs/nghiep-vu/28-mua-yeu-thuong.md`.

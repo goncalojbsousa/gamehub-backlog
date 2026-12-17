@@ -6,7 +6,7 @@ Dùng cho ChatGPT (Sora), Google Veo, Kling, Runway, CapCut AI hoặc người d
 
 1. Mở [`prompt-mau-chatgpt.md`](prompt-mau-chatgpt.md) và dán khối "Lời nhắn đầu tiên" vào ChatGPT.
 2. Đính kèm hoặc dán file [`00-boi-canh-thuong-hieu.md`](00-boi-canh-thuong-hieu.md). Đây là bối cảnh bắt buộc.
-3. Dán **một** kịch bản cần làm (01–06), rồi yêu cầu AI dựng từng cảnh theo bảng.
+3. Dán **một** kịch bản cần làm (01–08), rồi yêu cầu AI dựng từng cảnh theo bảng.
 4. Ảnh giao diện thật nên quay hoặc chụp từ trang web thật (danh sách ở mục 6 của file 00) rồi ghép vào. Không để AI tự vẽ giao diện, vì AI hay viết sai chữ tiếng Việt.
 
 ## Danh sách
@@ -19,6 +19,8 @@ Dùng cho ChatGPT (Sora), Google Veo, Kling, Runway, CapCut AI hoặc người d
 | [04-phim-60s-hanh-trinh-he-mat-troi.md](04-phim-60s-hanh-trinh-he-mat-troi.md) | Phim thương hiệu | 60 giây | Một phần đang làm |
 | [05-teaser-hen-gio-thien-van.md](05-teaser-hen-gio-thien-van.md) | Teaser sự kiện | 20 giây | **Sắp ra mắt** |
 | [06-moi-studio-30s.md](06-moi-studio-30s.md) | Mời studio game | 30 giây | Có thật |
+| [07-phim-60s-bon-tin-hieu.md](07-phim-60s-bon-tin-hieu.md) | Phim chiến dịch "Bốn tín hiệu: Khối Lạnh" (21/12 → 17/01) | 60 giây (+ bản 15s) | **Đã bỏ** (17/12) |
+| [08-phim-gia-tri-cot-loi.md](08-phim-gia-tri-cot-loi.md) | **Phim giá trị cốt lõi**: sứ mệnh chơi để học, cùng nhau giữ Trái Đất (file tự đủ, gửi thẳng cho người dựng) | 90 giây (+ 30s, 15s) | **Đang viết lại** theo sứ mệnh mới |
 
 ## Quy tắc chung cho mọi video
 
