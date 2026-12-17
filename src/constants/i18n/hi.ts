@@ -4273,6 +4273,160 @@ const hi: Catalogue = {
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "दिल में या दिमाग़ में एक दुनिया",
+    "j3.born":
+        "{name} की अपनी पृथ्वी तैयार है! दोस्तों को यान पर बुलाएँ।",
+    "j3.stage.earth":
+        "पृथ्वी",
+    "j3.stage.moon":
+        "चंद्रमा",
+    "j3.stage.mars":
+        "मंगल",
+    "j3.stage.venus":
+        "शुक्र",
+    "j3.stage.mercury":
+        "बुध",
+    "j3.stage.jupiter":
+        "बृहस्पति",
+    "j3.stage.saturn":
+        "शनि",
+    "j3.stage.uranus":
+        "अरुण",
+    "j3.stage.neptune":
+        "वरुण",
+    "j3.stage.sun":
+        "सूर्य",
+    "j3.chip.earth":
+        "पृथ्वी पूरी हुई! हवा, बारिश, पेड़ और गाँव अब साथ चलते हैं।",
+    "j3.chip.moon":
+        "चंद्रमा संग्रह में आ गया! वहाँ गुरुत्व पृथ्वी का लगभग 1/6 ही है।",
+    "j3.chip.mars":
+        "मंगल लोहे के जंग वाली धूल से लाल है। हमारे यान ने इसे पा लिया!",
+    "j3.chip.venus":
+        "घनी CO₂ हवा के कारण शुक्र 400°C से ज़्यादा गर्म है। मिल गया!",
+    "j3.chip.mercury":
+        "बुध सूर्य के सबसे पास है, उसका एक साल सिर्फ़ 88 दिन। संग्रह में आ गया!",
+    "j3.chip.jupiter":
+        "बृहस्पति सबसे बड़ा ग्रह है। ग्रेट रेड स्पॉट एक विशाल तूफ़ान है!",
+    "j3.chip.saturn":
+        "शनि के छल्ले बर्फ़ और चट्टान से बने हैं। हमारे यान ने इसे पा लिया!",
+    "j3.chip.uranus":
+        "अरुण लगभग 98° झुका है, जैसे सूर्य के चारों ओर लुढ़क रहा हो। चरण पूरा!",
+    "j3.chip.neptune":
+        "वरुण पर सौरमंडल की सबसे तेज़ हवाएँ चलती हैं। मिल गया!",
+    "j3.chip.sun":
+        "सूर्य हमारा सबसे नज़दीकी तारा है। पूरा सीज़न 1 पूरा हुआ!",
+    "j3.road.done":
+        "पूरा",
+    "j3.road.current":
+        "जारी",
+    "j3.road.waiting":
+        "बन रहा है",
+    "j3.road.later":
+        "अभी नहीं",
+    "j3.hub.title":
+        "सौरमंडल की यात्रा",
+    "j3.hub.stageOf":
+        "चरण {n}/{total}",
+    "j3.hub.seasonDone":
+        "सीज़न 1 पूरा: पूरा सौरमंडल!",
+    "j3.hub.seasonDoneNote":
+        "सीज़न 2 यान को आकाशगंगा ले जाएगा। XP जुड़ता रहेगा।",
+    "j3.hub.building":
+        "{stage} के लिए यान बन रहा है",
+    "j3.hub.buildingDate":
+        "{date} को खुलने की उम्मीद। XP जुड़ता रहेगा और खुलते ही गिना जाएगा।",
+    "j3.hub.buildingSoon":
+        "नया चरण जल्द खुलेगा। XP जुड़ता रहेगा।",
+    "j3.hub.challengeEarth":
+        "चुनौती: पूरी पृथ्वी खोलें",
+    "j3.hub.challenge":
+        "चुनौती: {stage} पाएँ",
+    "j3.hub.ruleGroup":
+        "हर व्यक्ति {xp} XP · {n} लोग गिने गए",
+    "j3.hub.ruleSolo":
+        "एक व्यक्ति का यान: इस चरण के लिए {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "XP जोड़ने के लिए खेलें",
+    "j3.hub.road":
+        "10 चरणों का रास्ता",
+    "j3.hub.collection":
+        "संग्रह",
+    "j3.hub.collectionNone":
+        "अभी खाली है। पृथ्वी पूरी करें, वही पहला ग्रह बनेगी।",
+    "j3.hub.system":
+        "असली स्थिति में सौरमंडल देखें",
+    "j3.hub.passport":
+        "पासपोर्ट",
+    "j3.passport.title":
+        "पासपोर्ट · 10 मुहरें",
+    "j3.passport.count":
+        "{n}/{total} मुहरें",
+    "j3.passport.share":
+        "शेयर करें",
+    "j3.share.opening":
+        "सौरमंडल की यात्रा खुल रही है…",
+    "j3.share.me":
+        "मैंने",
+    "j3.share.family":
+        "मेरे परिवार ने",
+    "j3.share.group":
+        "{name} समूह ने",
+    "j3.share.text":
+        "{who} Game9K पर {stage} की खोज पूरी की · चरण {n}/{total}! दिल में या दिमाग़ में एक दुनिया।",
+    "j3.moment.skip":
+        "छोड़ें",
+    "j3.moment.stage":
+        "चरण {n}/{total}",
+    "j3.moment.title":
+        "{stage} मिल गया!",
+    "j3.moment.orderGroup":
+        "यह चरण पूरा करने वाला {n}वाँ दोस्तों का समूह",
+    "j3.moment.orderFamily":
+        "यह चरण पूरा करने वाला {n}वाँ परिवार",
+    "j3.moment.orderSolo":
+        "यह चरण पूरा करने वाला {n}वाँ एकल यान",
+    "j3.moment.signal":
+        "{stage} से एक संकेत टिमटिमा रहा है…",
+    "j3.moment.signalEnd":
+        "सौरमंडल के पार, सीज़न 2 इंतज़ार कर रहा है…",
+    "j3.moment.share":
+        "कार्ड शेयर करें",
+    "j3.moment.review":
+        "{stage} फिर देखें",
+    "j3.moment.continue":
+        "जारी रखें",
+    "j3.me.title":
+        "आपका यान",
+    "j3.me.firstStep":
+        "एक राउंड पूरा करें और यान को पहला XP मिलेगा। खाते की ज़रूरत नहीं।",
+    "j3.me.groups":
+        "आपके समूह के यान",
+    "j3.me.groupsNone":
+        "दोस्तों या परिवार के समूह से जुड़ें, समूह का यान भी मिलेगा।",
+    "j3.me.groupsCta":
+        "दोस्तों के समूह",
+    "j3.me.family":
+        "परिवार · {n} लोग",
+    "j3.me.friends":
+        "दोस्त · {n} लोग",
+    "j3.group.title":
+        "{name} की यात्रा",
+    "j3.err.load":
+        "यात्रा लोड नहीं हुई। फिर कोशिश करें या पहले कोई गेम खेलें।",
+    "j3.err.retry":
+        "फिर कोशिश करें",
+    "j3.home.title":
+        "आपका यान · सौरमंडल की यात्रा",
+    "j3.home.line":
+        "चरण {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "अभी {stage} मिला! देखने के लिए टैप करें।",
+    "j3.home.goal":
+        "मौजूदा चुनौती",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "s7.badges.title":

@@ -4273,6 +4273,160 @@ const ko: Catalogue = {
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "마음속 세계, 머릿속 세계",
+    "j3.born":
+        "{name}의 지구가 생겼어요! 친구들을 우주선에 초대하세요.",
+    "j3.stage.earth":
+        "지구",
+    "j3.stage.moon":
+        "달",
+    "j3.stage.mars":
+        "화성",
+    "j3.stage.venus":
+        "금성",
+    "j3.stage.mercury":
+        "수성",
+    "j3.stage.jupiter":
+        "목성",
+    "j3.stage.saturn":
+        "토성",
+    "j3.stage.uranus":
+        "천왕성",
+    "j3.stage.neptune":
+        "해왕성",
+    "j3.stage.sun":
+        "태양",
+    "j3.chip.earth":
+        "지구 완성! 바람, 비, 나무, 마을이 이제 함께 움직여요.",
+    "j3.chip.moon":
+        "달이 컬렉션에 들어왔어요! 중력은 지구의 약 1/6뿐이에요.",
+    "j3.chip.mars":
+        "화성은 녹슨 철 먼지 때문에 붉어요. 우리 우주선이 모았어요!",
+    "j3.chip.venus":
+        "금성은 두꺼운 CO₂ 대기 때문에 400°C가 넘어요. 수집 완료!",
+    "j3.chip.mercury":
+        "수성은 태양과 가장 가까워 1년이 88일뿐이에요. 컬렉션에 추가!",
+    "j3.chip.jupiter":
+        "목성은 가장 큰 행성이에요. 대적점은 거대한 폭풍이에요!",
+    "j3.chip.saturn":
+        "토성의 고리는 얼음과 암석이에요. 우리 우주선이 모았어요!",
+    "j3.chip.uranus":
+        "천왕성은 거의 98° 기울어 태양 주위를 구르는 듯해요. 단계 완료!",
+    "j3.chip.neptune":
+        "해왕성에는 태양계에서 가장 강한 바람이 불어요. 수집 완료!",
+    "j3.chip.sun":
+        "태양은 가장 가까운 별이에요. 시즌 1 전체 완료!",
+    "j3.road.done":
+        "완료",
+    "j3.road.current":
+        "진행 중",
+    "j3.road.waiting":
+        "준비 중",
+    "j3.road.later":
+        "아직",
+    "j3.hub.title":
+        "태양계 여행",
+    "j3.hub.stageOf":
+        "{n}/{total} 단계",
+    "j3.hub.seasonDone":
+        "시즌 1 완료: 태양계 전체!",
+    "j3.hub.seasonDoneNote":
+        "시즌 2에서는 은하수로 떠나요. XP는 계속 쌓여요.",
+    "j3.hub.building":
+        "{stage}로 갈 우주선을 만드는 중",
+    "j3.hub.buildingDate":
+        "{date} 공개 예정. XP는 계속 쌓이고 열리면 바로 반영돼요.",
+    "j3.hub.buildingSoon":
+        "새 단계가 곧 열려요. XP는 계속 쌓여요.",
+    "j3.hub.challengeEarth":
+        "도전: 지구 전부 열기",
+    "j3.hub.challenge":
+        "도전: {stage} 수집",
+    "j3.hub.ruleGroup":
+        "1인당 {xp} XP · {n}명 기준",
+    "j3.hub.ruleSolo":
+        "1인 우주선: 이 단계 {xp} XP",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "플레이해서 XP 모으기",
+    "j3.hub.road":
+        "10단계 여정",
+    "j3.hub.collection":
+        "컬렉션",
+    "j3.hub.collectionNone":
+        "아직 비어 있어요. 지구를 끝내면 첫 행성이 돼요.",
+    "j3.hub.system":
+        "실제 좌표로 태양계 보기",
+    "j3.hub.passport":
+        "여권",
+    "j3.passport.title":
+        "여권 · 도장 10개",
+    "j3.passport.count":
+        "도장 {n}/{total}",
+    "j3.passport.share":
+        "공유",
+    "j3.share.opening":
+        "태양계 여행을 여는 중…",
+    "j3.share.me":
+        "내가",
+    "j3.share.family":
+        "우리 가족이",
+    "j3.share.group":
+        "{name} 팀이",
+    "j3.share.text":
+        "{who} Game9K에서 {stage} 탐험을 마쳤어요 · {n}/{total} 단계! 마음속 세계, 머릿속 세계.",
+    "j3.moment.skip":
+        "건너뛰기",
+    "j3.moment.stage":
+        "{n}/{total} 단계",
+    "j3.moment.title":
+        "{stage} 수집 완료!",
+    "j3.moment.orderGroup":
+        "이 단계를 마친 {n}번째 친구 그룹",
+    "j3.moment.orderFamily":
+        "이 단계를 마친 {n}번째 가족",
+    "j3.moment.orderSolo":
+        "이 단계를 마친 {n}번째 1인 우주선",
+    "j3.moment.signal":
+        "{stage}에서 신호가 깜빡여요…",
+    "j3.moment.signalEnd":
+        "태양계 너머에서 시즌 2가 기다려요…",
+    "j3.moment.share":
+        "카드 공유",
+    "j3.moment.review":
+        "{stage} 다시 보기",
+    "j3.moment.continue":
+        "계속",
+    "j3.me.title":
+        "나의 우주선",
+    "j3.me.firstStep":
+        "한 판만 끝내면 우주선이 첫 XP를 받아요. 계정 없이도 돼요.",
+    "j3.me.groups":
+        "그룹 우주선",
+    "j3.me.groupsNone":
+        "친구나 가족 그룹에 들어가면 그룹 우주선도 생겨요.",
+    "j3.me.groupsCta":
+        "친구 그룹",
+    "j3.me.family":
+        "가족 · {n}명",
+    "j3.me.friends":
+        "친구 · {n}명",
+    "j3.group.title":
+        "{name}의 여행",
+    "j3.err.load":
+        "여행을 불러오지 못했어요. 다시 시도하거나 먼저 게임을 해 보세요.",
+    "j3.err.retry":
+        "다시 시도",
+    "j3.home.title":
+        "나의 우주선 · 태양계 여행",
+    "j3.home.line":
+        "{n}/{total} 단계 · {stage}",
+    "j3.home.fresh":
+        "방금 {stage} 수집! 눌러서 보세요.",
+    "j3.home.goal":
+        "현재 도전",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "s7.badges.title":

@@ -4273,6 +4273,160 @@ const en: Catalogue = {
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "A world in the heart or in the mind",
+    "j3.born":
+        "{name} has its own Earth! Invite friends aboard the ship.",
+    "j3.stage.earth":
+        "Earth",
+    "j3.stage.moon":
+        "Moon",
+    "j3.stage.mars":
+        "Mars",
+    "j3.stage.venus":
+        "Venus",
+    "j3.stage.mercury":
+        "Mercury",
+    "j3.stage.jupiter":
+        "Jupiter",
+    "j3.stage.saturn":
+        "Saturn",
+    "j3.stage.uranus":
+        "Uranus",
+    "j3.stage.neptune":
+        "Neptune",
+    "j3.stage.sun":
+        "Sun",
+    "j3.chip.earth":
+        "Earth is done! Wind, rain, trees and the village now work together.",
+    "j3.chip.moon":
+        "The Moon is in the collection! Its gravity is only about 1/6 of Earth's.",
+    "j3.chip.mars":
+        "Mars is red because of rusty iron dust. Our ship collected it!",
+    "j3.chip.venus":
+        "Venus is hotter than 400°C because of its thick CO₂ air. Collected!",
+    "j3.chip.mercury":
+        "Mercury is closest to the Sun; its year lasts only 88 days. Collected!",
+    "j3.chip.jupiter":
+        "Jupiter is the biggest planet. The Great Red Spot is a giant storm!",
+    "j3.chip.saturn":
+        "Saturn's rings are all ice and rock. Our ship collected it!",
+    "j3.chip.uranus":
+        "Uranus is tilted almost 98°, as if rolling around the Sun. Stage done!",
+    "j3.chip.neptune":
+        "Neptune has the strongest winds in the Solar System. Collected!",
+    "j3.chip.sun":
+        "The Sun is our nearest star. All of season 1 is done!",
+    "j3.road.done":
+        "done",
+    "j3.road.current":
+        "on the way",
+    "j3.road.waiting":
+        "being built",
+    "j3.road.later":
+        "not yet",
+    "j3.hub.title":
+        "Solar System Journey",
+    "j3.hub.stageOf":
+        "Stage {n}/{total}",
+    "j3.hub.seasonDone":
+        "Season 1 done: the whole Solar System!",
+    "j3.hub.seasonDoneNote":
+        "Season 2 takes the ship to the Milky Way. XP keeps adding up.",
+    "j3.hub.building":
+        "The ship is being built for {stage}",
+    "j3.hub.buildingDate":
+        "Expected on {date}. XP keeps adding up and counts as soon as it opens.",
+    "j3.hub.buildingSoon":
+        "The new stage opens soon. XP keeps adding up.",
+    "j3.hub.challengeEarth":
+        "Challenge: open all of Earth",
+    "j3.hub.challenge":
+        "Challenge: collect {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP from each person · {n} people counted",
+    "j3.hub.ruleSolo":
+        "One-person ship: {xp} XP for this stage",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Play to add XP",
+    "j3.hub.road":
+        "The 10-stage road",
+    "j3.hub.collection":
+        "Collection",
+    "j3.hub.collectionNone":
+        "Empty for now. Finish Earth and it becomes the first planet here.",
+    "j3.hub.system":
+        "See the Solar System at true positions",
+    "j3.hub.passport":
+        "Passport",
+    "j3.passport.title":
+        "Passport · 10 stamps",
+    "j3.passport.count":
+        "{n}/{total} stamps",
+    "j3.passport.share":
+        "Share",
+    "j3.share.opening":
+        "Opening the Solar System journey…",
+    "j3.share.me":
+        "I",
+    "j3.share.family":
+        "My family",
+    "j3.share.group":
+        "Team {name}",
+    "j3.share.text":
+        "{who} finished exploring {stage} · stage {n}/{total} on Game9K! A world in the heart or in the mind.",
+    "j3.moment.skip":
+        "Skip",
+    "j3.moment.stage":
+        "Stage {n}/{total}",
+    "j3.moment.title":
+        "{stage} collected!",
+    "j3.moment.orderGroup":
+        "The no. {n} friend group to finish this stage",
+    "j3.moment.orderFamily":
+        "The no. {n} family to finish this stage",
+    "j3.moment.orderSolo":
+        "The no. {n} one-person ship to finish this stage",
+    "j3.moment.signal":
+        "A signal from {stage} is blinking…",
+    "j3.moment.signalEnd":
+        "Beyond the Solar System, season 2 awaits…",
+    "j3.moment.share":
+        "Share the card",
+    "j3.moment.review":
+        "Revisit {stage}",
+    "j3.moment.continue":
+        "Continue",
+    "j3.me.title":
+        "Your ship",
+    "j3.me.firstStep":
+        "Finish one round and your ship gets its first XP. No account needed.",
+    "j3.me.groups":
+        "Your group ships",
+    "j3.me.groupsNone":
+        "Join a friend or family group to get a group ship too.",
+    "j3.me.groupsCta":
+        "Friend groups",
+    "j3.me.family":
+        "Family · {n} people",
+    "j3.me.friends":
+        "Friends · {n} people",
+    "j3.group.title":
+        "{name}'s journey",
+    "j3.err.load":
+        "Couldn't load the journey. Try again or play a game first.",
+    "j3.err.retry":
+        "Try again",
+    "j3.home.title":
+        "Your ship · Solar System Journey",
+    "j3.home.line":
+        "Stage {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "{stage} just collected! Tap to see.",
+    "j3.home.goal":
+        "Current challenge",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "s7.badges.title":

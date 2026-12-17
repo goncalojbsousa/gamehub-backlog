@@ -4273,6 +4273,160 @@ const ar: Catalogue = {
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "عالم في القلب أو في العقل",
+    "j3.born":
+        "أصبح لدى {name} أرضه الخاصة! ادعُ أصدقاءك إلى المركبة.",
+    "j3.stage.earth":
+        "الأرض",
+    "j3.stage.moon":
+        "القمر",
+    "j3.stage.mars":
+        "المريخ",
+    "j3.stage.venus":
+        "الزهرة",
+    "j3.stage.mercury":
+        "عطارد",
+    "j3.stage.jupiter":
+        "المشتري",
+    "j3.stage.saturn":
+        "زحل",
+    "j3.stage.uranus":
+        "أورانوس",
+    "j3.stage.neptune":
+        "نبتون",
+    "j3.stage.sun":
+        "الشمس",
+    "j3.chip.earth":
+        "اكتملت الأرض! الرياح والمطر والأشجار والقرية تعمل معًا الآن.",
+    "j3.chip.moon":
+        "القمر في المجموعة! جاذبيته نحو سدس جاذبية الأرض فقط.",
+    "j3.chip.mars":
+        "المريخ أحمر بسبب غبار صدأ الحديد. مركبتنا جمعته!",
+    "j3.chip.venus":
+        "الزهرة أسخن من 400°م بسبب غلافها الكثيف من ثاني أكسيد الكربون. تم الجمع!",
+    "j3.chip.mercury":
+        "عطارد الأقرب إلى الشمس، وسنته 88 يومًا فقط. أصبح في المجموعة!",
+    "j3.chip.jupiter":
+        "المشتري أكبر الكواكب. البقعة الحمراء العظيمة عاصفة عملاقة!",
+    "j3.chip.saturn":
+        "حلقات زحل كلها جليد وصخور. مركبتنا جمعته!",
+    "j3.chip.uranus":
+        "أورانوس مائل نحو 98°، كأنه يتدحرج حول الشمس. اكتملت المرحلة!",
+    "j3.chip.neptune":
+        "رياح نبتون هي الأقوى في المجموعة الشمسية. تم الجمع!",
+    "j3.chip.sun":
+        "الشمس أقرب نجم إلينا. اكتمل الموسم الأول كله!",
+    "j3.road.done":
+        "مكتملة",
+    "j3.road.current":
+        "في الطريق",
+    "j3.road.waiting":
+        "قيد البناء",
+    "j3.road.later":
+        "لم يحن بعد",
+    "j3.hub.title":
+        "رحلة المجموعة الشمسية",
+    "j3.hub.stageOf":
+        "المرحلة {n}/{total}",
+    "j3.hub.seasonDone":
+        "اكتمل الموسم الأول: المجموعة الشمسية كلها!",
+    "j3.hub.seasonDoneNote":
+        "الموسم الثاني يأخذ المركبة إلى درب التبانة. تستمر نقاط XP بالتراكم.",
+    "j3.hub.building":
+        "المركبة قيد البناء لمرحلة {stage}",
+    "j3.hub.buildingDate":
+        "متوقع في {date}. تتراكم نقاط XP وتُحتسب فور الافتتاح.",
+    "j3.hub.buildingSoon":
+        "تُفتح المرحلة الجديدة قريبًا. تستمر نقاط XP بالتراكم.",
+    "j3.hub.challengeEarth":
+        "التحدي: افتح الأرض كاملة",
+    "j3.hub.challenge":
+        "التحدي: اجمع {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP من كل شخص · يُحتسب {n} أشخاص",
+    "j3.hub.ruleSolo":
+        "مركبة لشخص واحد: {xp} XP لهذه المرحلة",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "العب لتضيف XP",
+    "j3.hub.road":
+        "طريق المراحل العشر",
+    "j3.hub.collection":
+        "المجموعة",
+    "j3.hub.collectionNone":
+        "فارغة حاليًا. أكمل الأرض لتكون أول كوكب هنا.",
+    "j3.hub.system":
+        "شاهد المجموعة الشمسية بمواقعها الحقيقية",
+    "j3.hub.passport":
+        "جواز السفر",
+    "j3.passport.title":
+        "جواز السفر · 10 أختام",
+    "j3.passport.count":
+        "{n}/{total} أختام",
+    "j3.passport.share":
+        "مشاركة",
+    "j3.share.opening":
+        "جارٍ فتح رحلة المجموعة الشمسية…",
+    "j3.share.me":
+        "أنا",
+    "j3.share.family":
+        "عائلتي",
+    "j3.share.group":
+        "مجموعة {name}",
+    "j3.share.text":
+        "{who} أنهى استكشاف {stage} · المرحلة {n}/{total} على Game9K! عالم في القلب أو في العقل.",
+    "j3.moment.skip":
+        "تخطٍّ",
+    "j3.moment.stage":
+        "المرحلة {n}/{total}",
+    "j3.moment.title":
+        "تم جمع {stage}!",
+    "j3.moment.orderGroup":
+        "المجموعة رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.orderFamily":
+        "العائلة رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.orderSolo":
+        "المركبة الفردية رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.signal":
+        "إشارة من {stage} تومض…",
+    "j3.moment.signalEnd":
+        "خارج المجموعة الشمسية، ينتظرك الموسم الثاني…",
+    "j3.moment.share":
+        "شارك البطاقة",
+    "j3.moment.review":
+        "شاهد {stage} مجددًا",
+    "j3.moment.continue":
+        "متابعة",
+    "j3.me.title":
+        "مركبتك",
+    "j3.me.firstStep":
+        "أنهِ جولة واحدة لتحصل مركبتك على أول XP. لا حاجة إلى حساب.",
+    "j3.me.groups":
+        "مركبات مجموعاتك",
+    "j3.me.groupsNone":
+        "انضم إلى مجموعة أصدقاء أو عائلة لتحصل على مركبة جماعية أيضًا.",
+    "j3.me.groupsCta":
+        "مجموعات الأصدقاء",
+    "j3.me.family":
+        "عائلة · {n} أشخاص",
+    "j3.me.friends":
+        "أصدقاء · {n} أشخاص",
+    "j3.group.title":
+        "رحلة {name}",
+    "j3.err.load":
+        "تعذّر تحميل الرحلة. أعد المحاولة أو العب لعبة أولًا.",
+    "j3.err.retry":
+        "أعد المحاولة",
+    "j3.home.title":
+        "مركبتك · رحلة المجموعة الشمسية",
+    "j3.home.line":
+        "المرحلة {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "جُمع {stage} للتو! اضغط للمشاهدة.",
+    "j3.home.goal":
+        "التحدي الحالي",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "s7.badges.title":

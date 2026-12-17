@@ -4273,6 +4273,160 @@ const fr: Catalogue = {
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "Un monde dans le cœur ou dans la tête",
+    "j3.born":
+        "{name} a sa propre Terre ! Invitez vos amis à bord.",
+    "j3.stage.earth":
+        "Terre",
+    "j3.stage.moon":
+        "Lune",
+    "j3.stage.mars":
+        "Mars",
+    "j3.stage.venus":
+        "Vénus",
+    "j3.stage.mercury":
+        "Mercure",
+    "j3.stage.jupiter":
+        "Jupiter",
+    "j3.stage.saturn":
+        "Saturne",
+    "j3.stage.uranus":
+        "Uranus",
+    "j3.stage.neptune":
+        "Neptune",
+    "j3.stage.sun":
+        "Soleil",
+    "j3.chip.earth":
+        "La Terre est finie ! Vent, pluie, arbres et village marchent ensemble.",
+    "j3.chip.moon":
+        "La Lune rejoint la collection ! Sa gravité n'est qu'environ 1/6 de celle de la Terre.",
+    "j3.chip.mars":
+        "Mars est rouge à cause de la poussière de rouille. Notre vaisseau l'a collectée !",
+    "j3.chip.venus":
+        "Vénus dépasse 400 °C à cause de son épais air de CO₂. Collectée !",
+    "j3.chip.mercury":
+        "Mercure est la plus proche du Soleil ; son année dure 88 jours. Collectée !",
+    "j3.chip.jupiter":
+        "Jupiter est la plus grande planète. La Grande Tache rouge est une tempête géante !",
+    "j3.chip.saturn":
+        "Les anneaux de Saturne sont faits de glace et de roche. Collecté !",
+    "j3.chip.uranus":
+        "Uranus penche de presque 98°, comme s'il roulait autour du Soleil. Étape finie !",
+    "j3.chip.neptune":
+        "Neptune a les vents les plus forts du système solaire. Collecté !",
+    "j3.chip.sun":
+        "Le Soleil est l'étoile la plus proche. Toute la saison 1 est finie !",
+    "j3.road.done":
+        "terminée",
+    "j3.road.current":
+        "en cours",
+    "j3.road.waiting":
+        "en construction",
+    "j3.road.later":
+        "pas encore",
+    "j3.hub.title":
+        "Voyage dans le système solaire",
+    "j3.hub.stageOf":
+        "Étape {n}/{total}",
+    "j3.hub.seasonDone":
+        "Saison 1 finie : tout le système solaire !",
+    "j3.hub.seasonDoneNote":
+        "La saison 2 emmène le vaisseau vers la Voie lactée. Les XP continuent de s'ajouter.",
+    "j3.hub.building":
+        "Le vaisseau se construit pour {stage}",
+    "j3.hub.buildingDate":
+        "Prévue le {date}. Les XP s'ajoutent et comptent dès l'ouverture.",
+    "j3.hub.buildingSoon":
+        "La nouvelle étape ouvre bientôt. Les XP continuent de s'ajouter.",
+    "j3.hub.challengeEarth":
+        "Défi : ouvrir toute la Terre",
+    "j3.hub.challenge":
+        "Défi : collecter {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP par personne · {n} personnes comptées",
+    "j3.hub.ruleSolo":
+        "Vaisseau solo : {xp} XP pour cette étape",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Jouer pour ajouter des XP",
+    "j3.hub.road":
+        "La route en 10 étapes",
+    "j3.hub.collection":
+        "Collection",
+    "j3.hub.collectionNone":
+        "Vide pour l'instant. Finissez la Terre : elle sera la première planète ici.",
+    "j3.hub.system":
+        "Voir le système solaire aux vraies positions",
+    "j3.hub.passport":
+        "Passeport",
+    "j3.passport.title":
+        "Passeport · 10 tampons",
+    "j3.passport.count":
+        "{n}/{total} tampons",
+    "j3.passport.share":
+        "Partager",
+    "j3.share.opening":
+        "Ouverture du voyage dans le système solaire…",
+    "j3.share.me":
+        "J'ai",
+    "j3.share.family":
+        "Ma famille",
+    "j3.share.group":
+        "Le groupe {name}",
+    "j3.share.text":
+        "{who} fini d'explorer {stage} · étape {n}/{total} sur Game9K ! Un monde dans le cœur ou dans la tête.",
+    "j3.moment.skip":
+        "Passer",
+    "j3.moment.stage":
+        "Étape {n}/{total}",
+    "j3.moment.title":
+        "{stage} collecté !",
+    "j3.moment.orderGroup":
+        "Le {n}ᵉ groupe d'amis à finir cette étape",
+    "j3.moment.orderFamily":
+        "La {n}ᵉ famille à finir cette étape",
+    "j3.moment.orderSolo":
+        "Le {n}ᵉ vaisseau solo à finir cette étape",
+    "j3.moment.signal":
+        "Un signal de {stage} clignote…",
+    "j3.moment.signalEnd":
+        "Au-delà du système solaire, la saison 2 attend…",
+    "j3.moment.share":
+        "Partager la carte",
+    "j3.moment.review":
+        "Revoir {stage}",
+    "j3.moment.continue":
+        "Continuer",
+    "j3.me.title":
+        "Votre vaisseau",
+    "j3.me.firstStep":
+        "Finissez une partie : votre vaisseau gagne ses premiers XP. Sans compte.",
+    "j3.me.groups":
+        "Vaisseaux de vos groupes",
+    "j3.me.groupsNone":
+        "Rejoignez un groupe d'amis ou de famille pour avoir aussi un vaisseau de groupe.",
+    "j3.me.groupsCta":
+        "Groupes d'amis",
+    "j3.me.family":
+        "Famille · {n} personnes",
+    "j3.me.friends":
+        "Amis · {n} personnes",
+    "j3.group.title":
+        "Le voyage de {name}",
+    "j3.err.load":
+        "Impossible de charger le voyage. Réessayez ou jouez d'abord.",
+    "j3.err.retry":
+        "Réessayer",
+    "j3.home.title":
+        "Votre vaisseau · Voyage dans le système solaire",
+    "j3.home.line":
+        "Étape {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "{stage} vient d'être collecté ! Touchez pour voir.",
+    "j3.home.goal":
+        "Défi en cours",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "s7.badges.title":
