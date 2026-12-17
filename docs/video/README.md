@@ -19,7 +19,7 @@ Dùng cho ChatGPT (Sora), Google Veo, Kling, Runway, CapCut AI hoặc người d
 | [04-phim-60s-hanh-trinh-he-mat-troi.md](04-phim-60s-hanh-trinh-he-mat-troi.md) | Phim thương hiệu | 60 giây | Một phần đang làm |
 | [05-teaser-hen-gio-thien-van.md](05-teaser-hen-gio-thien-van.md) | Teaser sự kiện | 20 giây | **Sắp ra mắt** |
 | [06-moi-studio-30s.md](06-moi-studio-30s.md) | Mời studio game | 30 giây | Có thật |
-| [07-phim-60s-bon-tin-hieu.md](07-phim-60s-bon-tin-hieu.md) | Phim chiến dịch "Bốn tín hiệu" (21/12 → 17/01) | 60 giây (+ bản 15s) | **Sắp ra mắt** |
+| [07-phim-60s-bon-tin-hieu.md](07-phim-60s-bon-tin-hieu.md) | Phim chiến dịch "Bốn tín hiệu: Khối Lạnh" (21/12 → 17/01) | 60 giây (+ bản 15s) | **Sắp ra mắt** |
 
 ## Quy tắc chung cho mọi video
 
