@@ -4271,6 +4271,152 @@ const en: Catalogue = {
     // ── J1 Trái Đất và xưởng: thêm khoá của J1 ngay dưới dòng này ──
 
     // ── J2 Hệ Mặt Trời và xem lại: thêm khoá của J2 ngay dưới dòng này ──
+    "j2.system.title":
+        "Your ship's Solar System",
+    "j2.system.lead":
+        "Where the planets really are at {date}. The Sun is in the middle.",
+    "j2.ship.group":
+        "Group ship {name}",
+    "j2.ship.solo":
+        "Your ship",
+    "j2.back":
+        "Journey",
+    "j2.mode.label":
+        "Distances",
+    "j2.mode.true":
+        "True",
+    "j2.mode.easy":
+        "Easy to see",
+    "j2.mode.trueNote":
+        "Showing: True. Distances to scale, so the inner planets sit close to the Sun.",
+    "j2.mode.easyNote":
+        "Showing: Easy to see. Distances are squeezed, but every direction and the order stay true.",
+    "j2.sizeNote":
+        "Planets are drawn bigger than they are. The Moon is drawn farther from the Earth than it is.",
+    "j2.axes.title":
+        "Axes (ecliptic J2000)",
+    "j2.axes.x":
+        "X: towards the March equinox point",
+    "j2.axes.y":
+        "Y: at right angles to X, in the plane of the Earth's orbit",
+    "j2.axes.z":
+        "Z: towards the north ecliptic pole, out of the screen",
+    "j2.axes.unit":
+        "Unit AU: 1 AU = 149.6 million km, the Earth–Sun distance.",
+    "j2.time.label":
+        "Move through time",
+    "j2.time.today":
+        "Today",
+    "j2.time.play":
+        "Play",
+    "j2.time.pause":
+        "Pause",
+    "j2.time.back":
+        "Back 1 month",
+    "j2.time.forward":
+        "Forward 1 month",
+    "j2.time.offset":
+        "{n} days from today",
+    "j2.table.title":
+        "Coordinates",
+    "j2.table.body":
+        "Body",
+    "j2.table.dist":
+        "From the Sun",
+    "j2.table.moon":
+        "{km} km from the Earth",
+    "j2.table.source":
+        "Worked out on this device from NASA JPL tables, in AU.",
+    "j2.state.home":
+        "The ship's home",
+    "j2.state.collected":
+        "Collected",
+    "j2.state.current":
+        "Current challenge",
+    "j2.state.locked":
+        "Not collected yet",
+    "j2.view3d":
+        "View in 3D",
+    "j2.view2d":
+        "Back to 2D",
+    "j2.loading3d":
+        "Loading 3D…",
+    "j2.failed3d":
+        "3D did not load. The 2D picture is still right.",
+    "j2.no3d":
+        "This device shows 2D to stay light.",
+    "j2.hint3d":
+        "Drag to turn, pinch or scroll to zoom.",
+    "j2.legend3d":
+        "Red: X · Green: Y · Blue: Z (north ecliptic pole). The line through each planet is its spin axis.",
+    "j2.signIn":
+        "Sign in to see your group's Solar System.",
+    "j2.notMember":
+        "This page is for group members only.",
+    "j2.error":
+        "The ship's progress did not load. The positions are still right.",
+    "j2.retry":
+        "Try again",
+    "j2.play":
+        "Play to add XP",
+    "j2.collection.title":
+        "The ship's collection",
+    "j2.collection.empty":
+        "Each stage you finish puts its world here to look at again.",
+    "j2.collection.open":
+        "Look at {name} again",
+    "j2.review.lead":
+        "Drawn for right now: light from the Sun's direction, the real tilt of the axis.",
+    "j2.review.locked":
+        "The ship has not collected {name} yet. Play games to add XP and get here.",
+    "j2.review.collectedOn":
+        "Collected on {date}",
+    "j2.review.tilt":
+        "Axial tilt",
+    "j2.review.backwards":
+        "spins backwards",
+    "j2.review.radius":
+        "Radius",
+    "j2.review.year":
+        "One orbit of the Sun",
+    "j2.review.moonYear":
+        "One orbit of the Earth",
+    "j2.review.days":
+        "{n} days",
+    "j2.review.distance":
+        "From the Sun today",
+    "j2.review.axisNote":
+        "White line: spin axis. Dashed line: towards the north ecliptic pole.",
+    "j2.review.spinNote":
+        "In 3D the spin is sped up so you can see it.",
+    "j2.review.inSystem":
+        "See it in the Solar System",
+    "j2.review.alt":
+        "{name} at {date}",
+    "j2.sunWarn":
+        "Never look straight at the Sun.",
+    "j2.chip":
+        "Chíp",
+    "j2.chip.earth":
+        "The Earth's axis tilts 23.44 degrees, so we have seasons.",
+    "j2.chip.moon":
+        "The Moon always shows the same face to the Earth.",
+    "j2.chip.mars":
+        "Mars is red because its soil holds rust.",
+    "j2.chip.venus":
+        "Venus spins backwards under thick clouds.",
+    "j2.chip.mercury":
+        "Mercury is closest to the Sun; its year is only 88 days.",
+    "j2.chip.jupiter":
+        "The Great Red Spot is a storm bigger than the Earth.",
+    "j2.chip.saturn":
+        "Saturn's rings are ice and rock, around its equator.",
+    "j2.chip.uranus":
+        "Uranus lies on its side, almost rolling round the Sun.",
+    "j2.chip.neptune":
+        "Neptune is blue because of methane gas.",
+    "j2.chip.sun":
+        "Sunlight takes about 8 minutes to reach the Earth.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
 
