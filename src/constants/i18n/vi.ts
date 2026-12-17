@@ -49,8 +49,6 @@ const vi = {
         "Xu hướng hiện nay",
     "home.bestOf2024":
         "Hay nhất 2026",
-    "home.recentlyReleased":
-        "Mới phát hành",
     "home.comingSoon":
         "Sắp ra mắt",
     "game.openLater":
@@ -137,38 +135,16 @@ const vi = {
         "Tìm",
     "search.resultsFor":
         "{count} kết quả cho “{term}”",
-    "search.searchingFor":
-        "Vẫn đang tìm kết quả cho “{term}”",
-    "search.filtersActive":
-        "{count} bộ lọc đang bật",
-    "search.filters":
-        "Bộ lọc",
-    "search.openFilters":
-        "Mở bộ lọc",
-    "search.applyFilters":
-        "Áp dụng bộ lọc",
     "search.noResultsLine":
         "Đã tìm xong — chưa có game nào khớp “{term}”",
     "search.noGamesTitle":
         "Chưa thấy kết quả",
-    "search.noGamesText":
-        "Không có game nào khớp “{term}”. Hãy thử từ khoá khác hoặc bỏ bớt bộ lọc.",
     "search.clear":
         "Xoá tìm kiếm",
     "search.startTitle":
         "Bắt đầu tìm kiếm",
     "search.startText":
         "Nhập tên game, thể loại hoặc chủ đề để khám phá những tựa game tuyệt vời.",
-    "filters.genres":
-        "Thể loại",
-    "filters.themes":
-        "Chủ đề",
-    "filters.platforms":
-        "Nền tảng",
-    "filters.perspectives":
-        "Góc nhìn",
-    "filters.gameModes":
-        "Chế độ chơi",
     "profile.memberSince":
         "Thành viên từ {date}",
     "profile.allStatuses":
@@ -1153,8 +1129,6 @@ const vi = {
         "Kém",
     "search.loading":
         "Đang tải...",
-    "search.minChars":
-        "Vui lòng nhập ít nhất 3 ký tự để tìm kiếm.",
     "search.viewMore":
         "Xem thêm kết quả...",
     "search.shortcut":
@@ -1285,20 +1259,10 @@ const vi = {
         "Trang sau",
     "pagination.page":
         "Trang {n}",
-    "search.igdbTitle":
-        "Game trên IGDB",
     "game.unknownName":
         "Không rõ tên",
     "game.unknownCategory":
         "Không rõ loại",
-    "game.unknownGenre":
-        "Không rõ thể loại",
-    "game.unknownPlatforms":
-        "Không rõ nền tảng",
-    "game.unknownReleaseDate":
-        "Không rõ ngày phát hành",
-    "game.releasedOn":
-        "Phát hành: {date}",
     "game.releasedYear":
         "Phát hành {year}",
     "signIn.steam":
@@ -2397,16 +2361,6 @@ const vi = {
         "Đăng nhập để đánh giá game này và giúp người khác chọn game hay.",
     "reviewPrompt.write":
         "Viết đánh giá",
-    "nav.pcConsole":
-        "Game PC/console",
-    "pc.title":
-        "Game PC/console",
-    "pc.lead":
-        "Theo dõi game PC/console bạn đang chơi hoặc định chơi, và so sánh giá trước khi mua.",
-    "pc.searchPlaceholder":
-        "Tìm game PC/console…",
-    "pc.popular":
-        "Đang được quan tâm",
     "gamepage.foldInfo":
         "Thông tin",
     "gamepage.foldAbout":
@@ -3369,6 +3323,12 @@ const vi = {
     "workshop.tourStop":
         "Dừng tham quan ({s} giây)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "Nhập ít nhất 2 ký tự để tìm game.",
+    "s12.search.none":
+        "Chưa thấy game nào khớp “{term}”. Xem trang tìm kiếm để có gợi ý.",
+    "s12.search.noGamesText":
+        "Không có game nào khớp “{term}”. Thử từ khoá khác, hoặc chơi một game bên dưới.",
     "s12.rating.none":
         "Chưa có đánh giá.",
     "s12.rating.first":

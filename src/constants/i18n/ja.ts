@@ -47,8 +47,6 @@ const ja: Catalogue = {
         "いま人気",
     "home.bestOf2024":
         "2026年のベスト",
-    "home.recentlyReleased":
-        "新着リリース",
     "home.comingSoon":
         "近日発売",
     "game.openLater":
@@ -135,38 +133,16 @@ const ja: Catalogue = {
         "検索",
     "search.resultsFor":
         "「{term}」の検索結果：{count} 件",
-    "search.searchingFor":
-        "「{term}」の結果をまだ検索中です",
-    "search.filtersActive":
-        "{count} 件のフィルターが有効",
-    "search.filters":
-        "フィルター",
-    "search.openFilters":
-        "フィルターを開く",
-    "search.applyFilters":
-        "フィルターを適用",
     "search.noResultsLine":
         "検索完了 — 「{term}」に合うゲームはまだありません",
     "search.noGamesTitle":
         "まだ結果がありません",
-    "search.noGamesText":
-        "「{term}」に合うゲームがありません。別のキーワードを試すか、フィルターを外してください。",
     "search.clear":
         "検索をクリア",
     "search.startTitle":
         "検索を始めましょう",
     "search.startText":
         "ゲーム名、ジャンル、テーマを入力して素晴らしいゲームを見つけましょう。",
-    "filters.genres":
-        "ジャンル",
-    "filters.themes":
-        "テーマ",
-    "filters.platforms":
-        "プラットフォーム",
-    "filters.perspectives":
-        "視点",
-    "filters.gameModes":
-        "ゲームモード",
     "profile.memberSince":
         "{date} からメンバー",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const ja: Catalogue = {
         "いまいち",
     "search.loading":
         "読み込み中...",
-    "search.minChars":
-        "検索するには 3 文字以上入力してください。",
     "search.viewMore":
         "さらに結果を見る...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const ja: Catalogue = {
         "次のページ",
     "pagination.page":
         "{n} ページ目",
-    "search.igdbTitle":
-        "IGDB のゲーム",
     "game.unknownName":
         "名前不明",
     "game.unknownCategory":
         "カテゴリ不明",
-    "game.unknownGenre":
-        "ジャンル不明",
-    "game.unknownPlatforms":
-        "プラットフォーム不明",
-    "game.unknownReleaseDate":
-        "発売日不明",
-    "game.releasedOn":
-        "発売: {date}",
     "game.releasedYear":
         "{year} 年発売",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const ja: Catalogue = {
         "サインインしてこのゲームを評価し、みんなのゲーム選びを手伝おう。",
     "reviewPrompt.write":
         "レビューを書く",
-    "nav.pcConsole":
-        "PC/家庭用ゲーム",
-    "pc.title":
-        "PC・家庭用ゲーム",
-    "pc.lead":
-        "プレイ中・プレイ予定の PC/家庭用ゲームを記録し、購入前に価格を比較しよう。",
-    "pc.searchPlaceholder":
-        "PC/家庭用ゲームを検索…",
-    "pc.popular":
-        "いま人気",
     "gamepage.foldInfo":
         "詳細",
     "gamepage.foldAbout":
@@ -3367,6 +3321,12 @@ const ja: Catalogue = {
     "workshop.tourStop":
         "ツアーを止める（{s}秒）",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "2文字以上入力して検索してください。",
+    "s12.search.none":
+        "「{term}」に合うゲームはまだありません。検索ページでおすすめを見てみよう。",
+    "s12.search.noGamesText":
+        "「{term}」に合うゲームはありません。別の言葉で探すか、下のゲームで遊んでみよう。",
     "s12.rating.none":
         "まだレビューはありません。",
     "s12.rating.first":

@@ -47,8 +47,6 @@ const pt: Catalogue = {
         "Em alta agora",
     "home.bestOf2024":
         "O melhor de 2026",
-    "home.recentlyReleased":
-        "Lançados recentemente",
     "home.comingSoon":
         "Em breve",
     "game.openLater":
@@ -135,38 +133,16 @@ const pt: Catalogue = {
         "Pesquisar",
     "search.resultsFor":
         "{count} resultados para “{term}”",
-    "search.searchingFor":
-        "Ainda buscando resultados para “{term}”",
-    "search.filtersActive":
-        "{count} filtros ativos",
-    "search.filters":
-        "Filtros",
-    "search.openFilters":
-        "Abrir filtros",
-    "search.applyFilters":
-        "Aplicar filtros",
     "search.noResultsLine":
         "Busca concluída — nenhum jogo corresponde a “{term}”",
     "search.noGamesTitle":
         "Ainda sem resultados",
-    "search.noGamesText":
-        "Nenhum jogo corresponde a “{term}”. Tente outra palavra-chave ou remova filtros.",
     "search.clear":
         "Limpar pesquisa",
     "search.startTitle":
         "Comece sua pesquisa",
     "search.startText":
         "Digite o nome de um jogo, gênero ou tema para descobrir jogos incríveis.",
-    "filters.genres":
-        "Gêneros",
-    "filters.themes":
-        "Temas",
-    "filters.platforms":
-        "Plataformas",
-    "filters.perspectives":
-        "Perspectivas",
-    "filters.gameModes":
-        "Modos de jogo",
     "profile.memberSince":
         "Membro desde {date}",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const pt: Catalogue = {
         "Ruim",
     "search.loading":
         "Carregando...",
-    "search.minChars":
-        "Digite pelo menos 3 caracteres para pesquisar.",
     "search.viewMore":
         "Ver mais resultados...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const pt: Catalogue = {
         "Próxima página",
     "pagination.page":
         "Página {n}",
-    "search.igdbTitle":
-        "Jogos da IGDB",
     "game.unknownName":
         "Nome desconhecido",
     "game.unknownCategory":
         "Categoria desconhecida",
-    "game.unknownGenre":
-        "Gênero desconhecido",
-    "game.unknownPlatforms":
-        "Plataformas desconhecidas",
-    "game.unknownReleaseDate":
-        "Data de lançamento desconhecida",
-    "game.releasedOn":
-        "Lançado: {date}",
     "game.releasedYear":
         "Lançado em {year}",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const pt: Catalogue = {
         "Entre para avaliar este jogo e ajudar outros a escolher.",
     "reviewPrompt.write":
         "Escrever avaliação",
-    "nav.pcConsole":
-        "Jogos de PC/console",
-    "pc.title":
-        "Jogos de PC e console",
-    "pc.lead":
-        "Acompanhe os jogos de PC e console que você joga ou quer jogar e compare preços antes de comprar.",
-    "pc.searchPlaceholder":
-        "Buscar jogos de PC/console…",
-    "pc.popular":
-        "Populares agora",
     "gamepage.foldInfo":
         "Detalhes",
     "gamepage.foldAbout":
@@ -3367,6 +3321,12 @@ const pt: Catalogue = {
     "workshop.tourStop":
         "Parar o tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "Digite pelo menos 2 caracteres para buscar.",
+    "s12.search.none":
+        "Nenhum jogo corresponde a “{term}”. Abra a página de busca para ver ideias.",
+    "s12.search.noGamesText":
+        "Nenhum jogo corresponde a “{term}”. Tente outras palavras ou jogue um dos jogos abaixo.",
     "s12.rating.none":
         "Ainda não há avaliações.",
     "s12.rating.first":

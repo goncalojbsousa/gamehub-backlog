@@ -47,8 +47,6 @@ const en: Catalogue = {
         "Trending Now",
     "home.bestOf2024":
         "Best of 2026",
-    "home.recentlyReleased":
-        "Recently Released",
     "home.comingSoon":
         "Coming Soon",
     "game.openLater":
@@ -135,38 +133,16 @@ const en: Catalogue = {
         "Search",
     "search.resultsFor":
         "{count} results for “{term}”",
-    "search.searchingFor":
-        "Still looking for results for “{term}”",
-    "search.filtersActive":
-        "{count} filters active",
-    "search.filters":
-        "Filters",
-    "search.openFilters":
-        "Open Filters",
-    "search.applyFilters":
-        "Apply Filters",
     "search.noResultsLine":
         "Search finished — no games match “{term}” yet",
     "search.noGamesTitle":
         "No results yet",
-    "search.noGamesText":
-        "No games match “{term}”. Try another keyword, or clear some filters.",
     "search.clear":
         "Clear Search",
     "search.startTitle":
         "Start Your Search",
     "search.startText":
         "Enter a game name, genre, or theme to discover amazing games.",
-    "filters.genres":
-        "Genres",
-    "filters.themes":
-        "Themes",
-    "filters.platforms":
-        "Platforms",
-    "filters.perspectives":
-        "Perspectives",
-    "filters.gameModes":
-        "Game Modes",
     "profile.memberSince":
         "Member since {date}",
     "profile.allStatuses":
@@ -1151,8 +1127,6 @@ const en: Catalogue = {
         "Poor",
     "search.loading":
         "Loading...",
-    "search.minChars":
-        "Please enter at least 3 characters to search.",
     "search.viewMore":
         "View more results...",
     "search.shortcut":
@@ -1283,20 +1257,10 @@ const en: Catalogue = {
         "Next page",
     "pagination.page":
         "Page {n}",
-    "search.igdbTitle":
-        "Games on IGDB",
     "game.unknownName":
         "Unknown Name",
     "game.unknownCategory":
         "Unknown Category",
-    "game.unknownGenre":
-        "Unknown Genre",
-    "game.unknownPlatforms":
-        "Unknown Platforms",
-    "game.unknownReleaseDate":
-        "Unknown Release Date",
-    "game.releasedOn":
-        "Released: {date}",
     "game.releasedYear":
         "Released {year}",
     "signIn.steam":
@@ -2395,16 +2359,6 @@ const en: Catalogue = {
         "Sign in to rate this game and help others find good ones.",
     "reviewPrompt.write":
         "Write a review",
-    "nav.pcConsole":
-        "PC/console games",
-    "pc.title":
-        "PC & console games",
-    "pc.lead":
-        "Track the PC and console games you play or plan to play, and compare prices before you buy.",
-    "pc.searchPlaceholder":
-        "Search PC/console games…",
-    "pc.popular":
-        "Popular right now",
     "gamepage.foldInfo":
         "Details",
     "gamepage.foldAbout":
@@ -3367,6 +3321,12 @@ const en: Catalogue = {
     "workshop.tourStop":
         "Stop the tour ({s} s)",
     // ── S12 Trang chơi và trang chủ: thêm khoá của S12 ngay dưới dòng này ──
+    "s12.search.minChars":
+        "Type at least 2 characters to search.",
+    "s12.search.none":
+        "No game matches “{term}” yet. Open the search page for ideas.",
+    "s12.search.noGamesText":
+        "No game matches “{term}”. Try other words, or play one of the games below.",
     "s12.rating.none":
         "No reviews yet.",
     "s12.rating.first":

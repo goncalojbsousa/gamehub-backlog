@@ -33,10 +33,8 @@ interface FinderBoxProps {
     term: string;
     /** Other controls of the form (the filter button on tablets). */
     children?: React.ReactNode;
-    /** Shown under the box once a search has run: the result count and filters. */
+    /** Shown under the box once a search has run: the result count. */
     summary?: React.ReactNode;
-    /** Query parameters kept on a new search (the PC/console filters). */
-    extraParams?: string;
 }
 
 /**
@@ -44,7 +42,7 @@ interface FinderBoxProps {
  * searches titles like before; while the player types it shows what it has
  * understood, and before anything is typed it offers ways to ask.
  */
-export function FinderBox({ term, children, summary, extraParams = '' }: FinderBoxProps) {
+export function FinderBox({ term, children, summary }: FinderBoxProps) {
     const { t } = useLanguage();
     const router = useRouter();
     const reduced = useReducedMotion();
@@ -65,7 +63,7 @@ export function FinderBox({ term, children, summary, extraParams = '' }: FinderB
     const liveValues = live ? askValues(live) : [];
 
     const submit = (question: string) => {
-        if (question.trim()) router.push(`${searchHref(question)}${extraParams ? `&${extraParams}` : ''}`);
+        if (question.trim()) router.push(searchHref(question));
     };
 
     return (
