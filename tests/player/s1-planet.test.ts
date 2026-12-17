@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
     COORD_TRIES,
@@ -29,8 +29,8 @@ import {
     weekOf,
     weeklyGoal,
 } from '../../src/lib/planet/progress';
-import { DECORATIONS, decorationFor, decorationsUpTo, unlockedThemes } from '../../src/lib/friends/planet-rewards';
-import { GROUP_THEMES, PLANET_THEMES } from '../../src/lib/planet/themes';
+import { DECORATIONS, decorationFor, decorationsUpTo } from '../../src/lib/friends/planet-rewards';
+import { PLANET_THEMES } from '../../src/lib/planet/themes';
 import { cleanGreeting } from '../../src/lib/friends/planet-text';
 
 // ── Coordinates (N3) ──────────────────────────────────────────────────────
@@ -237,14 +237,9 @@ test('each level brings one fixed decoration, never a random one', () => {
     assert.doesNotMatch(source, /Math\.random|randomInt/);
 });
 
-test('themes open with the place and two more each level, all of them by level 11', () => {
-    const sign = planetSign({ x: 50, y: 0, z: 0 });
-    const first = unlockedThemes(1, sign, 'meadow');
-    assert.deepEqual(new Set(first), new Set([sign.zodiac, sign.element, sign.season, 'meadow']));
-    assert.equal(unlockedThemes(2, sign, 'meadow').length, first.length + 2);
-    assert.equal(unlockedThemes(11, sign, 'meadow').length, GROUP_THEMES.length);
-    // An older group with no place yet keeps the theme it shows.
-    assert.deepEqual(unlockedThemes(1, null, 'kim'), ['kim']);
+test('no theme to pick any more: the rewards file opens no theme (J4)', () => {
+    const source = readFileSync('src/lib/friends/planet-rewards.ts', 'utf8');
+    assert.doesNotMatch(source, /unlockedThemes|GROUP_THEMES/);
 });
 
 test('a greeting is one short line with no links', () => {
@@ -258,11 +253,10 @@ test('a greeting is one short line with no links', () => {
 
 // ── Wiring and privacy ──────────────────────────────────────────────────────
 
-test('players cannot type coordinates, and the map flag never reaches a family group', () => {
-    const move = readFileSync('src/app/api/friends/[id]/planet/move/route.ts', 'utf8');
-    assert.doesNotMatch(move, /request\.json|searchParams/);
+test('no coordinates and no theme can be set, and the map flag never reaches a family group', () => {
+    assert.equal(existsSync('src/app/api/friends/[id]/planet/move/route.ts'), false);
     const patch = readFileSync('src/app/api/friends/[id]/planet/route.ts', 'utf8');
-    assert.doesNotMatch(patch, /pos[XYZ]|\bx:|\by:|\bz:/);
+    assert.doesNotMatch(patch, /pos[XYZ]|\bx:|\by:|\bz:|theme:/);
     const planet = readFileSync('src/lib/friends/planet.ts', 'utf8');
     assert.match(planet, /if \(family\) throw new FriendsError\('friends\.family_no_map'/);
 });
@@ -273,7 +267,7 @@ test('the planet views show nicknames, never an email', () => {
 });
 
 test('the planet code the pages load never pulls in node: modules', () => {
-    for (const f of ['src/lib/planet/coords.ts', 'src/lib/planet/progress.ts', 'src/lib/friends/planet-rewards.ts', 'src/lib/friends/planet-text.ts']) {
+    for (const f of ['src/lib/planet/coords.ts', 'src/lib/planet/progress.ts', 'src/lib/friends/planet-rewards.ts', 'src/lib/friends/planet-text.ts', 'src/lib/friends/seasonal-decor.ts']) {
         const source = readFileSync(f, 'utf8');
         assert.doesNotMatch(source, /from '(node:|\.\/rules|\.\/server|\.\/planet'|@\/src\/lib\/prisma)/, f);
     }
