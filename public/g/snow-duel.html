@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!--
+  Đấu pháo tuyết (Game9K). Chuyển từ github.com/syntblockchain/TopoTanks (bản remix
+  một demo của Google AI Studio, theo README gốc). Repo gốc không có file LICENSE;
+  ngày 17/12/2026 chủ dự án Game9K xác nhận repo là của họ và đồng ý dùng mã cho Game9K.
+  Xem docs/nghiep-vu/24-game-ban-tuyet-noel.md.
+-->
+<title>Đấu pháo tuyết</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+:root { --bg: #0b1736; --panel: #16295a; --ink: #f8fbff; --soft: #bcd3f5; --accent: #fbbf24; --red: #ef4444; --green: #22c55e; --ice: #7dd3fc; }
+body { background: radial-gradient(120% 80% at 50% 0%, #1d3b7a 0%, #0b1736 60%); font-weight: 600; }
+.top { display: flex; align-items: center; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px 6px; }
+.pl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; border-radius: 14px; background: linear-gradient(180deg, #1f3a78, #142a5c); box-shadow: 0 3px 10px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .14); transition: box-shadow .25s, transform .25s; }
+.pl.on { box-shadow: 0 0 0 3px var(--c), 0 4px 16px rgba(0, 0, 0, .35); transform: translateY(-1px); }
+.pl.p1 { --c: var(--red); }
+.pl.p2 { --c: var(--green); text-align: right; }
+.pl .nm { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl .nm::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 6px; vertical-align: 0; box-shadow: 0 0 6px var(--c); }
+.pl.p2 .nm::before { display: none; }
+.pl.p2 .nm::after { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-left: 6px; box-shadow: 0 0 6px var(--c); }
+.bar { position: relative; height: 14px; border-radius: 99px; background: linear-gradient(90deg, #7dd3fc, #bae6fd); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .35); }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 100%; background: linear-gradient(90deg, #f97316, #fbbf24); border-radius: 99px; transition: width .35s cubic-bezier(.2, 1.2, .4, 1); }
+.p2 .bar i { inset: 0 0 0 auto; background: linear-gradient(270deg, #f97316, #fbbf24); }
+.bar b { position: absolute; inset: 0; font-size: 11px; line-height: 14px; text-align: center; color: #1e293b; font-weight: 800; }
+.pl.hit { animation: hit .4s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes hit { 30% { transform: translateX(-4px) rotate(-1deg); } 60% { transform: translateX(4px) rotate(1deg); } }
+.mid { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 84px; }
+.wind { display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 99px; background: rgba(255, 255, 255, .1); font-size: 15px; font-weight: 800; }
+.wind svg { width: 26px; height: 16px; transition: transform .4s; }
+.wind.pulse, .ammo.pulse, .fire.pulse { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(251, 191, 36, .85); } }
+.mid small { font-size: 14px; color: var(--soft); }
+.stage { padding: 0 10px; }
+.field { position: absolute; inset: 0 10px; border-radius: 18px; overflow: hidden; touch-action: none; cursor: crosshair; box-shadow: 0 8px 28px rgba(0, 0, 0, .4), inset 0 0 0 2px rgba(255, 255, 255, .1); background: #13285a; }
+.field canvas { display: block; width: 100%; height: 100%; }
+.field .fx-sound { position: absolute; top: 8px; right: 8px; bottom: auto; background: rgba(8, 20, 50, .62); }
+.chip { position: absolute; left: 10px; top: 10px; padding: 6px 12px; border-radius: 99px; background: rgba(8, 20, 50, .62); font-size: 14px; pointer-events: none; backdrop-filter: blur(3px); max-width: calc(100% - 20px); }
+.chip em { font-style: normal; color: var(--soft); font-weight: 600; }
+.tip { position: absolute; z-index: 3; padding: 8px 14px; border-radius: 14px; background: #fff; color: #0b1736; font-size: 15px; font-weight: 800; pointer-events: none; transform: translate(-50%, -100%); box-shadow: 0 6px 18px rgba(0, 0, 0, .35); white-space: nowrap; animation: bob 1.2s ease-in-out infinite; }
+.tip::after { content: ''; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.tip[hidden] { display: none; }
+@keyframes bob { 50% { transform: translate(-50%, calc(-100% - 6px)); } }
+.ctrl { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px max(10px, env(safe-area-inset-bottom)); }
+.row { display: flex; gap: 8px; align-items: stretch; }
+.ammo { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; border-radius: 16px; }
+.ammo button { position: relative; min-height: 52px; border-radius: 14px; background: linear-gradient(180deg, #23417f, #182f63); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 2px 6px rgba(0, 0, 0, .3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; transition: transform .15s; }
+.ammo button svg { width: 30px; height: 30px; }
+.ammo button span { display: none; font-size: 14px; }
+.ammo button em { position: absolute; top: 3px; right: 5px; font-style: normal; font-size: 13px; font-weight: 800; color: var(--accent); }
+.ammo button.sel { background: linear-gradient(180deg, #fde68a, #fbbf24); color: #0b1736; transform: translateY(-2px); box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(251, 191, 36, .45); }
+.ammo button.sel em { color: #9a3412; }
+.ammo button:disabled { opacity: .35; }
+.knob { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; padding: 0 4px 0 8px; border-radius: 14px; background: #142a5c; min-height: 52px; }
+.knob span { font-size: 14px; color: var(--soft); }
+.knob b { min-width: 0; }
+.knob b { flex: 1; text-align: center; font-size: 19px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.knob button, .assist { min-width: 44px; min-height: 44px; border-radius: 12px; background: #23417f; font-size: 22px; font-weight: 800; }
+.assist { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; font-size: 15px; }
+.assist em { font-style: normal; color: var(--accent); }
+.assist.on { background: #15803d; }
+.fire { flex: 1.4; min-height: 56px; border-radius: 16px; background: linear-gradient(180deg, #fb7185, #e11d48); color: #fff; font-size: 22px; font-weight: 900; letter-spacing: .02em; box-shadow: 0 5px 0 #9f1239, 0 8px 18px rgba(225, 29, 72, .4); transition: transform .1s, box-shadow .1s; }
+.fire:active { transform: translateY(4px); box-shadow: 0 1px 0 #9f1239; }
+.ctrl.wait button { opacity: .45; pointer-events: none; }
+.ctrl.wait .fire { filter: grayscale(.6); }
+/* Màn bắt đầu / kết thúc (Round của shell.js) cùng phần chọn chế độ và đồi. */
+.cover { background: rgba(8, 20, 50, .78); backdrop-filter: blur(3px); overflow-y: auto; justify-content: safe center; position: fixed; }
+.cover h1 { font-size: 30px; font-weight: 900; text-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.cover .art { line-height: 0; }
+.cover .art svg { width: 150px; height: 110px; }
+.setup { display: flex; flex-direction: column; gap: 10px; width: min(560px, 100%); }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.seg button, .hills button { min-height: 48px; border-radius: 14px; background: #1b336c; font-size: 15px; font-weight: 800; padding: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.seg button small { display: block; font-size: 13px; color: var(--soft); font-weight: 600; }
+.seg button[aria-checked="true"], .hills button[aria-checked="true"] { background: #fbbf24; color: #0b1736; box-shadow: 0 0 0 2px #fff; }
+.seg button[aria-checked="true"] small { color: #7c2d12; }
+.hills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hills button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px 8px; font-size: 14px; }
+.hills canvas { width: 100%; height: 44px; border-radius: 10px; display: block; }
+.label { font-size: 14px; color: var(--soft); text-align: left; margin: 2px 0 -4px; }
+@media (max-width: 520px) {
+    .hills { grid-template-columns: repeat(2, 1fr); }
+    .seg { grid-template-columns: repeat(2, 1fr); }
+    .cover h1 { font-size: 26px; }
+}
+@media (min-width: 900px) {
+    .ctrl { flex-direction: row; align-items: stretch; }
+    .ctrl .ammo { flex: 0 0 auto; grid-template-columns: repeat(6, 92px); }
+    .ammo button span { display: block; }
+    .ammo button svg { width: 26px; height: 26px; }
+    .ctrl .row { flex: 1; }
+    .knob { flex: 0 1 190px; }
+    .top { padding: 10px 14px 8px; }
+    .pl { flex: 0 1 380px; }
+    .top { justify-content: space-between; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+    .ammo button { min-height: 46px; }
+    .knob, .fire { min-height: 46px; }
+    .top { padding-top: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="top">
+    <div class="pl p1" id="pl1"><span class="nm" id="n1">Bạn</span><span class="bar"><i id="w1"></i><b id="v1">100</b></span></div>
+    <div class="mid"><div class="wind" id="wind"><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8h18m-6-6 7 6-7 6" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="windv">0</b></div><small id="turn"></small></div>
+    <div class="pl p2" id="pl2"><span class="nm" id="n2">Máy</span><span class="bar"><i id="w2"></i><b id="v2">100</b></span></div>
+</div>
+<div class="stage"><div class="field" id="field"><canvas id="cv" role="img"></canvas><div class="chip" id="chip"></div><div class="tip" id="tip" hidden></div></div></div>
+<div class="ctrl wait" id="ctrl">
+    <div class="ammo" id="ammo" role="radiogroup"></div>
+    <div class="row">
+        <div class="knob"><span id="la"></span><button type="button" data-k="a-" aria-label="−">−</button><b id="ang">45°</b><button type="button" data-k="a+" aria-label="+">+</button></div>
+        <div class="knob"><span id="lp"></span><button type="button" data-k="p-" aria-label="−">−</button><b id="pow">60</b><button type="button" data-k="p+" aria-label="+">+</button></div>
+    </div>
+    <div class="row">
+        <button type="button" class="assist" id="assist"><span id="la2"></span><em id="assistn">3</em></button>
+        <button type="button" class="fire" id="fire"></button>
+    </div>
+</div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="snow-duel.js"></script>
+</body>
+</html>
