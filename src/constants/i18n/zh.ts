@@ -4657,6 +4657,12 @@ const zh: Catalogue = {
         "当前挑战",
     "j2.state.locked":
         "尚未收集",
+    "j2.state.waiting":
+        "即将开放",
+    "j2.state.waitingOn":
+        "即将开放 · 预计 {date}",
+    "j2.tapHint":
+        "点一颗行星即可显示名字。",
     "j2.view3d":
         "查看 3D",
     "j2.view2d":

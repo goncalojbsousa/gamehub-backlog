@@ -4659,6 +4659,12 @@ const vi = {
         "Thử thách hiện tại",
     "j2.state.locked":
         "Chưa thu nạp",
+    "j2.state.waiting":
+        "Sắp mở",
+    "j2.state.waitingOn":
+        "Sắp mở · dự kiến {date}",
+    "j2.tapHint":
+        "Bấm vào một hành tinh để hiện tên.",
     "j2.view3d":
         "Xem 3D",
     "j2.view2d":

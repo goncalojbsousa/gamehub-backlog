@@ -4657,6 +4657,12 @@ const pt: Catalogue = {
         "Desafio atual",
     "j2.state.locked":
         "Ainda não coletado",
+    "j2.state.waiting":
+        "Em breve",
+    "j2.state.waitingOn":
+        "Em breve · previsto para {date}",
+    "j2.tapHint":
+        "Toque num planeta para ver o nome.",
     "j2.view3d":
         "Ver em 3D",
     "j2.view2d":

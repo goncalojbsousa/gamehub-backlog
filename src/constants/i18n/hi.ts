@@ -4657,6 +4657,12 @@ const hi: Catalogue = {
         "मौजूदा चुनौती",
     "j2.state.locked":
         "अभी इकट्ठा नहीं",
+    "j2.state.waiting":
+        "जल्द खुलेगा",
+    "j2.state.waitingOn":
+        "जल्द खुलेगा · अनुमानित {date}",
+    "j2.tapHint":
+        "नाम देखने के लिए किसी ग्रह पर टैप करो।",
     "j2.view3d":
         "3D में देखो",
     "j2.view2d":

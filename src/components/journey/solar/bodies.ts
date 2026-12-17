@@ -116,20 +116,23 @@ export const bodyName = (id: BodyId, locale: string) => {
     return locale === 'vi' ? s.vi : s.en;
 };
 
-export type BodyState = 'home' | 'collected' | 'current' | 'locked';
+export type BodyState = 'home' | 'collected' | 'current' | 'waiting' | 'locked';
 
 /**
  * What the ship has of a body. The Earth is the ship's home from the first day (mục 4a);
  * any other body is collected once its stage is completed. The stage the ship is on is
- * shown as the current challenge.
+ * the current challenge, or "waiting" when its content is not released yet (mục 12).
  */
-export function bodyState(id: BodyId, ship: { current: number | null; stamps: readonly { stage: number }[] } | null): BodyState {
+export function bodyState(id: BodyId, ship: { current: number | null; waiting?: boolean; stamps: readonly { stage: number }[] } | null): BodyState {
     const n = stageNumber(id);
     if (ship?.stamps.some((s) => s.stage === n)) return 'collected';
     if (id === 'earth') return 'home';
-    if (ship && ship.current === n) return 'current';
+    if (ship && ship.current === n) return ship.waiting ? 'waiting' : 'current';
     return 'locked';
 }
+
+/** The ship has it (drawn bright). */
+export const isOwned = (s: BodyState) => s === 'home' || s === 'collected';
 
 /** A body can be reviewed (H4) when the ship has it: home or collected. */
 export const canReview = (s: BodyState) => s === 'home' || s === 'collected';
