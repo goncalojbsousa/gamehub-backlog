@@ -5292,6 +5292,26 @@ const vi = {
         "Phòng thí nghiệm quỹ đạo",
     "manifesto.mission":
         "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.",
+    "pmenu.tip.tools":
+        "Nhà, cây, thuyền, mây… để đặt lên hành tinh của nhóm",
+    "pmenu.tip.view":
+        "Góc máy, giờ trong ngày, xoay và phóng to",
+    "pmenu.tip.world":
+        "Tên hành tinh, dân số, cho làng lớn lên, tour 30 giây",
+    "pmenu.tip.stages":
+        "10 chặng Hệ Mặt Trời theo thứ tự, hành tinh nhóm đã có",
+    "pmenu.tip.space":
+        "Vị trí thật của các hành tinh hôm nay, đơn vị AU",
+    "pmenu.tip.coop":
+        "Cùng bạn bè dọn tuyết trên một hành tinh",
+    "pmenu.tip.road":
+        "Món nào mở ở mức XP nào của nhóm",
+    "pmenu.tip.workshop":
+        "Đặt món, đổi tên, lưu Trái Đất của nhóm",
+    "pmenu.tip.map":
+        "Các nhóm khác đang ở chặng nào",
+    "pmenu.tip.locked":
+        "Mở khi nhóm có thêm {xp} XP",
 };
 
 export type TranslationKey = keyof typeof vi;

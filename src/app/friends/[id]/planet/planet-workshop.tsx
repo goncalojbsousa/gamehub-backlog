@@ -12,12 +12,12 @@
  *  - Members change the Earth and it is saved for the whole group; visitors only look.
  */
 
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { canRender3d } from '@/src/components/planet/can-render-3d';
-import { EarthGlobe2d } from '@/src/components/planet/earth-globe-2d';
-import { EarthSeasons } from '@/src/components/planet/earth-seasons';
+import { CubeIcon } from '@/src/components/planet/cube-icon';
 import { DAILY_CAP } from '@/src/lib/planet/progress';
 import { TOOL_IDS, isUnlocked, missingXp, needXp, share, unlockOf, unlockProgress, type WorkshopToolId } from '@/src/lib/planet/unlocks';
 import { MAX_ACTIONS, WORLD_VERSION, cleanName, type SavedAction, type SavedWorld } from '@/src/lib/planet/workshop';
@@ -35,6 +35,26 @@ import { ViewPanel } from '@/src/features/pocket-world/ui/view-panel';
 import { WorldPanel } from '@/src/features/pocket-world/ui/world-panel';
 import { UnlockList } from '@/src/features/pocket-world/ui/unlock-list';
 import { initialWorldState } from '@/src/features/pocket-world/ui/initial-state';
+
+// The globe is a canvas drawn once the NASA picture has loaded, so its drawing code loads with it, after
+// the page, in a box of its own size (a night disc in the glass) — no shift, and the workshop keeps its budget.
+const EarthGlobe2d = dynamic(() => import('@/src/components/planet/earth-globe-2d').then((m) => m.EarthGlobe2d), {
+    ssr: false,
+    loading: () => (
+        <div aria-hidden="true" className="mx-auto mt-1 aspect-square w-full max-w-[460px] p-[1.5%]">
+            <div className="h-full w-full rounded-full bg-[#262033] ring-[3px] ring-[#7fa9cf]/70" />
+        </div>
+    ),
+});
+// Chíp's picture shows only in the hint bubbles, after the page.
+const Mascot = dynamic(() => import('@/src/components/chat/mascot').then((m) => m.Mascot), { ssr: false, loading: () => <span aria-hidden="true" className="inline-block h-10 w-10 flex-none" /> });
+// The seasons diagram is the second block (below the globe on a phone): it loads right after the page,
+// in a box of its own size, so the workshop stays in its first-load budget (skill game9k-fast-load).
+const EarthSeasons = dynamic(() => import('@/src/components/planet/earth-seasons').then((m) => m.EarthSeasons), {
+    ssr: false,
+    loading: () => <div aria-hidden="true" className="aspect-[360/172] w-full rounded-xl bg-terra-night" />,
+});
+
 
 type Tab = 'tools' | 'view' | 'world' | 'road';
 const TABS: { id: Tab; icon: string; label: string; only3d?: boolean }[] = [
@@ -325,9 +345,9 @@ export function PlanetWorkshop({ id }: { id: string }) {
     if (error) {
         const msg = error === 'sign_in' ? t('workshop.err.signIn') : error === 'not_found' ? t('workshop.err.notFound') : t('workshop.err.failed');
         return (
-            <div className="mx-auto max-w-md px-4 py-24 text-center text-white">
+            <div className="terra-scope mx-auto max-w-md px-4 py-24 text-center text-terra-ink">
                 <p className="text-base">{msg}</p>
-                <Link href={error === 'sign_in' ? '/auth/sign-in' : '/friends'} className="mt-4 inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-stone-900">
+                <Link href={error === 'sign_in' ? '/auth/sign-in' : '/friends'} className="mt-4 inline-flex h-11 items-center rounded-xl bg-terra-ink px-5 text-sm font-semibold text-terra-raised">
                     {error === 'sign_in' ? t('workshop.signIn') : t('workshop.back')}
                 </Link>
             </div>
@@ -341,39 +361,39 @@ export function PlanetWorkshop({ id }: { id: string }) {
     const vnDay = sunElevation(now) > -0.833;
 
     const header = (
-        <header className={`${is3d ? 'pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent pb-8' : ''} space-y-2 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white`}>
+        <header className={`${is3d ? 'pointer-events-none absolute inset-x-0 top-0' : ''} space-y-2 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-terra-ink lg:px-4`}>
             <div className="flex items-center gap-2">
-                <Link href={`/friends/${id}`} aria-label={t('workshop.back')} className="pointer-events-auto flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white/90 text-lg text-stone-900">
+                <Link href={`/friends/${id}`} aria-label={t('workshop.back')} className="pointer-events-auto flex h-11 w-11 flex-none items-center justify-center rounded-xl border border-terra-line-strong bg-terra-paper text-lg text-terra-ink shadow-lg hover:bg-terra-sunk">
                     ←
                 </Link>
-                <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs text-white/80">{data ? `${data.group.name} · ${t('earth.title')}` : t('earth.title')}</p>
-                    <h1 className="truncate text-base font-semibold">{data ? title : '…'}</h1>
+                <div className={`min-w-0 flex-1 ${is3d ? 'w-fit flex-none rounded-xl border border-terra-line-strong bg-terra-paper/95 px-3 py-1 shadow-lg' : ''}`}>
+                    <p className="truncate text-xs text-terra-mute">{data ? `${data.group.name} · ${t('earth.title')}` : t('earth.title')}</p>
+                    <h1 className={`font-display truncate font-semibold ${is3d ? 'text-base' : 'text-xl sm:text-2xl'}`}>{data ? title : '…'}</h1>
                 </div>
                 {is3d ? (
-                    <button type="button" onClick={() => setMode('2d')} className="pointer-events-auto h-11 flex-none rounded-full bg-white/90 px-4 text-sm font-semibold text-stone-900">
+                    <button type="button" onClick={() => setMode('2d')} className="pointer-events-auto ml-auto h-11 flex-none rounded-xl bg-terra-ink px-4 text-sm font-semibold text-terra-raised shadow-xl">
                         {t('earth.close2d')}
                     </button>
                 ) : null}
             </div>
-            <div className={`pointer-events-auto ${is3d ? 'rounded-2xl bg-black/50 px-3 py-2 backdrop-blur-sm' : ''}`}>
+            <div className={`terra-panel pointer-events-auto rounded-2xl border border-terra-line-strong px-3 py-2 ${is3d ? 'max-w-md bg-terra-paper/95' : 'bg-terra-paper'}`}>
                 <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-semibold">{progress.done ? t('earth.stageDone') : t('earth.stage', { pct })}</span>
-                    <span className="text-white/80">
+                    <span className="tabular-nums text-terra-mute">
                         {!member && data ? t('workshop.viewing') : save === 'saving' ? t('workshop.saving') : save === 'saved' ? t('workshop.saved') : save === 'error' ? t('workshop.saveFailed') : t('earth.stageXp', { have: formatXp(progress.xp), target: formatXp(progress.target) })}
                     </span>
                 </div>
-                <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t('earth.stage', { pct })}>
-                    <div className="h-full rounded-full bg-emerald-400" style={{ width: `${pct}%` }} />
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-terra-sunk ring-1 ring-inset ring-terra-line" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={t('earth.stage', { pct })}>
+                    <div className="h-full rounded-full bg-terra-moss" style={{ width: `${pct}%` }} />
                 </div>
-                <p className="mt-1 text-[11px] text-white/70">{t('earth.progress', { done: items.done, total: items.total })}</p>
+                <p className="mt-1 text-[11px] text-terra-mute">{t('earth.progress', { done: items.done, total: items.total })}</p>
             </div>
         </header>
     );
 
     const panel = (
         <>
-            <nav className="grid flex-none border-b border-stone-200 dark:border-stone-700" style={{ gridTemplateColumns: `repeat(${TABS.filter((x) => is3d || !x.only3d).length}, minmax(0, 1fr))` }} aria-label={t('earth.title')}>
+            <nav className="grid flex-none gap-1 border-b border-terra-line bg-terra-sunk/60 p-1.5" style={{ gridTemplateColumns: `repeat(${TABS.filter((x) => is3d || !x.only3d).length}, minmax(0, 1fr))` }} aria-label={t('earth.title')}>
                 {TABS.filter((x) => is3d || !x.only3d).map((tb) => (
                     <button
                         key={tb.id}
@@ -386,7 +406,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                                 setSheetOpen(true);
                             }
                         }}
-                        className={`flex min-h-12 flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] leading-tight ${tab === tb.id ? 'font-semibold text-emerald-700 dark:text-emerald-400' : 'text-stone-600 dark:text-stone-300'}`}
+                        className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl border px-0.5 text-[11px] font-semibold leading-tight transition-colors ${tab === tb.id ? 'border-terra-moss/50 bg-terra-moss-soft text-terra-moss-ink' : 'border-transparent text-terra-mute hover:bg-terra-paper hover:text-terra-ink'}`}
                     >
                         <span aria-hidden="true" className="text-base">
                             {tb.icon}
@@ -398,7 +418,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
             {sheetOpen ? (
                 <div className={`min-h-0 flex-1 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${is3d ? 'overflow-y-auto overscroll-contain' : 'md:overflow-y-auto'}`}>
                     {!data ? (
-                        <p className="text-sm text-stone-500">{t('planet.loading')}</p>
+                        <p className="text-sm text-terra-mute">{t('planet.loading')}</p>
                     ) : tab === 'tools' || (!is3d && tab !== 'road') ? (
                         <ToolsPanel gate={gate} activeTool={is3d ? tool : chip?.tool ?? null} onSelect={selectTool} actions={actionCount} placing={is3d} />
                     ) : tab === 'view' ? (
@@ -413,7 +433,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
                         />
                     ) : (
                         <div className="space-y-3">
-                            <p className="text-sm text-stone-600 dark:text-stone-300">
+                            <p className="text-sm text-terra-mute">
                                 {t('earth.road', { target: formatXp(progress.target), members: Math.min(6, Math.max(2, data.members)) })} {t('workshop.howTo', { cap: DAILY_CAP })}
                             </p>
                             <UnlockList gate={gate} />
@@ -427,27 +447,25 @@ export function PlanetWorkshop({ id }: { id: string }) {
     const bubbles = (
         <div className={`${is3d ? 'absolute' : 'fixed z-40'} inset-x-3 bottom-3 mx-auto max-w-md space-y-2`}>
             {chip ? (
-                <div role="status" className="relative flex gap-2 rounded-2xl bg-white p-3 pr-12 text-sm text-stone-900 shadow-xl dark:bg-stone-800 dark:text-stone-100">
-                    <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-sky-100 text-lg dark:bg-sky-900">
-                        🤖
-                    </span>
+                <div role="status" className="terra-panel relative flex gap-2.5 rounded-2xl border border-terra-line-strong bg-terra-paper p-3 pr-12 text-sm text-terra-ink shadow-2xl">
+                    <Mascot size={40} className="flex-none" />
                     <div className="min-w-0 space-y-0.5">
-                        <p className="text-xs font-semibold text-sky-700 dark:text-sky-300">
+                        <p className="text-xs font-semibold text-terra-moss">
                             {t('earth.chip')} · {TOOL_ICON[chip.tool]} {chip.fresh ? t('earth.newItem', { name: t(dyn(`workshop.tool.${chip.tool}`)) }) : t(dyn(`workshop.tool.${chip.tool}`))}
                             {chip.more > 0 ? ` ${t('earth.moreNew', { n: chip.more })}` : ''}
                         </p>
                         <p>{t(dyn(`earth.chip.${chip.tool}`))}</p>
-                        {!is3d && open(`tool:${chip.tool}`) && can3d ? <p className="text-xs text-stone-500 dark:text-stone-400">{t('earth.place3d')}</p> : null}
+                        {!is3d && open(`tool:${chip.tool}`) && can3d ? <p className="text-xs text-terra-mute">{t('earth.place3d')}</p> : null}
                     </div>
-                    <button type="button" onClick={() => setChip(null)} aria-label={t('planet.close')} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-stone-500">
+                    <button type="button" onClick={() => setChip(null)} aria-label={t('planet.close')} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-terra-mute hover:text-terra-ink">
                         ✕
                     </button>
                 </div>
             ) : null}
             {notice ? (
-                <div role="status" className="relative rounded-2xl bg-white p-3 text-sm text-stone-900 shadow-xl dark:bg-stone-800 dark:text-stone-100">
+                <div role="status" className="terra-panel relative rounded-2xl border border-terra-line-strong bg-terra-paper p-3 text-sm text-terra-ink shadow-2xl">
                     <NoticeBody notice={notice} t={t} locale={locale} progress={progress} groupId={id} />
-                    <button type="button" onClick={() => setNotice(null)} aria-label={t('planet.close')} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-stone-500">
+                    <button type="button" onClick={() => setNotice(null)} aria-label={t('planet.close')} className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center text-terra-mute hover:text-terra-ink">
                         ✕
                     </button>
                 </div>
@@ -457,75 +475,84 @@ export function PlanetWorkshop({ id }: { id: string }) {
 
     if (is3d) {
         return (
-            <div className="fixed inset-0 z-40 flex h-[100dvh] w-full flex-col overflow-hidden bg-stone-950 text-stone-900 dark:text-stone-100 md:flex-row">
+            <div className="terra-scope fixed inset-0 z-40 flex h-[100dvh] w-full flex-col overflow-hidden bg-terra-night text-terra-ink md:flex-row">
                 <div className="relative min-h-0 flex-1">
                     <div ref={box} className="absolute inset-0 touch-none" aria-label={t('workshop.canvas')} />
-                    {scene === 'loading' ? <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-white/80">{t('planet.loading')}</p> : null}
+                    {scene === 'loading' ? (
+                        <p className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                            <span className="rounded-xl border border-terra-line-strong bg-terra-paper/95 px-4 py-2 text-sm font-medium text-terra-ink shadow-xl">{t('planet.loading')}</span>
+                        </p>
+                    ) : null}
                     {header}
                     {state.timeMode === 'auto' && scene === 'ready' ? (
-                        <p className="pointer-events-none absolute inset-x-3 top-[9.25rem] mx-auto w-fit max-w-full rounded-full bg-black/50 px-3 py-1 text-center text-[11px] text-white/90">
+                        <p className="pointer-events-none absolute inset-x-3 top-[9.75rem] mx-auto w-fit max-w-full rounded-xl border border-terra-line-strong bg-terra-paper/90 px-3 py-1 text-center text-[11px] text-terra-mute shadow-lg">
                             🕰️ {t('earth.now.clock', { time: vietnamClock(now) })} · {t('earth.sky3d')}
                         </p>
                     ) : null}
                     {bubbles}
                 </div>
-                <aside className={`flex min-h-0 flex-col bg-white dark:bg-stone-900 md:h-full md:max-h-none md:w-[380px] md:border-l md:border-stone-200 ${sheetOpen ? 'max-h-[46dvh]' : ''}`}>{panel}</aside>
+                <aside className={`flex min-h-0 flex-col rounded-t-3xl border-t border-terra-line-strong bg-terra-paper md:h-full md:max-h-none md:w-[380px] md:rounded-none md:border-l md:border-t-0 ${sheetOpen ? 'max-h-[46dvh]' : ''}`}>{panel}</aside>
             </div>
         );
     }
 
     // 2D: a normal page that scrolls; the globe and the seasons first, the systems beside them on a laptop.
     return (
-        <div className="min-h-[100dvh] bg-gradient-to-b from-[#07102a] via-[#0b1736] to-stone-950 pb-28">
-            <div className="mx-auto max-w-[1280px]">
+        <div className="terra-scope min-h-[100dvh] bg-terra-page pb-28">
+            <div className="mx-auto max-w-[1440px]">
                 {header}
                 <div className="grid gap-4 px-3 md:grid-cols-[minmax(0,1fr)_380px] lg:px-4">
                     <div className="grid content-start gap-4 lg:grid-cols-2">
-                        <section className="rounded-3xl bg-white/5 p-3 text-white ring-1 ring-white/10">
-                            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm">
-                                <span className="font-semibold">🕰️ {t('earth.now.clock', { time: vietnamClock(now) })}</span>
-                                <span className="text-white/80">{vnDay ? `☀️ ${t('earth.now.day')}` : `🌙 ${t('earth.now.night')}`}</span>
+                        <section className="terra-panel relative overflow-hidden rounded-2xl border border-terra-line-strong bg-terra-night p-3 text-[#f4ede1]">
+                            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 text-sm">
+                                <span className="rounded-xl border border-terra-line-strong bg-terra-paper/95 px-2.5 py-1 font-semibold tabular-nums text-terra-ink shadow">🕰️ {t('earth.now.clock', { time: vietnamClock(now) })}</span>
+                                <span className="rounded-xl bg-white/10 px-2.5 py-1 text-[#f4ede1]/90 ring-1 ring-white/10">{vnDay ? `☀️ ${t('earth.now.day')}` : `🌙 ${t('earth.now.night')}`}</span>
                             </div>
                             {decor ? (
-                                <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-white/10 px-3 py-2 text-sm">
+                                <p className="relative z-10 mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-white/10 px-3 py-2 text-sm ring-1 ring-white/10">
                                     <span className="font-semibold">{t(dyn(`j4.decor.${decor.festival}`))}</span>
                                     <span aria-hidden="true">{decor.items.map((i) => i.icon).join(' ')}</span>
-                                    <span className="text-xs text-white/70">{t('j4.decor.until', { date: `${decor.until.slice(8, 10)}/${decor.until.slice(5, 7)}` })}</span>
+                                    <span className="text-xs text-[#f4ede1]/70">{t('j4.decor.until', { date: `${decor.until.slice(8, 10)}/${decor.until.slice(5, 7)}` })}</span>
                                 </p>
                             ) : null}
                             <EarthGlobe2d
                                 at={now}
                                 decor={decorIcons}
-                                className="mx-auto mt-2 max-w-[440px]"
+                                className="mx-auto mt-1 max-w-[460px]"
                                 labels={globeLabels}
                             />
                             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                                 {can3d ? (
-                                    <button type="button" onClick={() => setMode('3d')} className="flex h-11 items-center rounded-full bg-emerald-500 px-5 text-sm font-semibold text-stone-950 shadow">
+                                    <button
+                                        type="button"
+                                        onClick={() => setMode('3d')}
+                                        className="flex h-11 items-center gap-2 rounded-xl border border-terra-line-strong bg-terra-paper px-4 text-sm font-semibold text-terra-ink shadow-xl hover:bg-terra-sunk active:scale-95"
+                                    >
+                                        <CubeIcon className="h-4 w-4 text-terra-moss" />
                                         {t('earth.open3d')}
                                     </button>
                                 ) : can3d === false ? (
-                                    <p className="text-xs text-white/75">{t('earth.no3d')}</p>
+                                    <p className="text-xs text-[#f4ede1]/75">{t('earth.no3d')}</p>
                                 ) : (
                                     <span />
                                 )}
-                                <span className="text-[11px] text-white/60">{t('earth.globe.credit')}</span>
+                                <span className="text-[11px] text-[#f4ede1]/60">{t('earth.globe.credit')}</span>
                             </div>
                         </section>
-                        <section className="rounded-3xl bg-white/5 p-3 text-white ring-1 ring-white/10">
-                            <h2 className="px-1 text-base font-semibold">{t('earth.season.title')}</h2>
+                        <section className="terra-panel rounded-2xl border border-terra-line-strong bg-terra-paper p-3 text-terra-ink">
+                            <h2 className="font-display px-1 text-lg font-semibold">{t('earth.season.title')}</h2>
                             <EarthSeasons at={now} t={t} locale={locale} />
-                            <p className="mt-3 flex gap-2 rounded-2xl bg-sky-950/60 p-2.5 text-sm">
-                                <span aria-hidden="true">🤖</span>
+                            <p className="mt-3 flex items-start gap-2.5 rounded-xl border border-terra-line bg-terra-sunk p-2.5 text-sm">
+                                <Mascot size={36} className="flex-none" />
                                 <span>
-                                    <span className="font-semibold text-sky-300">{t('earth.chip')}: </span>
+                                    <span className="font-semibold text-terra-moss">{t('earth.chip')}: </span>
                                     {t('earth.season.chip')}
                                 </span>
                             </p>
                         </section>
                     </div>
-                    <aside className="flex flex-col overflow-hidden rounded-3xl bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100 md:sticky md:top-3 md:max-h-[calc(100dvh-1.5rem)] md:self-start">
-                        <h2 className="px-3 pt-3 text-base font-semibold">{t('earth.systems')}</h2>
+                    <aside className="terra-panel flex flex-col overflow-hidden rounded-2xl border border-terra-line-strong bg-terra-paper text-terra-ink md:sticky md:top-3 md:max-h-[calc(100dvh-1.5rem)] md:self-start">
+                        <h2 className="font-display border-b border-terra-line px-3 py-2.5 text-lg font-semibold">{t('earth.systems')}</h2>
                         {panel}
                     </aside>
                 </div>
@@ -550,12 +577,12 @@ function NoticeBody({ notice, t, locale, progress, groupId }: { notice: Notice; 
                 {u ? t('earth.lockedTitle', { name: label, pct: u.pct }) : label}
             </p>
             <p>{t('workshop.missing', { have: formatXp(progress.xp), missing: formatXp(missing) })}</p>
-            <p className="text-stone-600 dark:text-stone-300">{t('workshop.howTo', { cap: DAILY_CAP })}</p>
+            <p className="text-terra-mute">{t('workshop.howTo', { cap: DAILY_CAP })}</p>
             <div className="flex flex-wrap gap-2">
-                <Link href="/" className="inline-flex h-11 items-center rounded-full bg-emerald-600 px-4 text-sm font-semibold text-white">
+                <Link href="/" className="inline-flex h-11 items-center rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white">
                     {t('workshop.play')}
                 </Link>
-                <Link href={`/friends/${groupId}`} className="inline-flex h-11 items-center rounded-full border border-stone-300 px-4 text-sm dark:border-stone-600">
+                <Link href={`/friends/${groupId}`} className="inline-flex h-11 items-center rounded-xl border border-terra-line-strong bg-terra-raised px-4 text-sm font-medium">
                     {t('workshop.groupPage')}
                 </Link>
             </div>

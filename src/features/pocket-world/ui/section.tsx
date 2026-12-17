@@ -14,7 +14,7 @@ export function Section({ title, menu, gate, children }: { title: string; menu?:
     const locked = menu ? !gate.open(menu) : false;
     return (
         <section className="space-y-2">
-            <h3 className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+            <h3 className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wide text-terra-mute">
                 <span>{title}</span>
                 {locked && menu ? (
                     <button type="button" onClick={() => gate.locked(menu)} className="flex min-h-11 items-center" aria-label={`${title} — ${gate.t('workshop.locked')}`}>

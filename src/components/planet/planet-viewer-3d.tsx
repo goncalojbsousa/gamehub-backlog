@@ -45,7 +45,9 @@ export default function PlanetViewer3d({ themeId, title, onClose, menus }: { the
                 }
                 w.setAutoRotate(true);
                 // The camera is framed for a wide window; on an upright phone step back so the whole orb fits.
+                // A wide window steps back a little too, so the whole glass shows above the menu dock.
                 if (box.current.clientHeight > box.current.clientWidth) w.zoomBy(withMenus ? 1 / 1.5 : 1 / 1.3);
+                else w.zoomBy(1 / 1.15);
                 dispose = () => w.dispose();
                 setWorld(w);
                 setReady(true);
@@ -76,32 +78,46 @@ export default function PlanetViewer3d({ themeId, title, onClose, menus }: { the
     }, [onClose]);
 
     return (
-        <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 z-[60] h-[100dvh] w-full bg-stone-900">
+        <div role="dialog" aria-modal="true" aria-label={title} className="terra-scope fixed inset-0 z-[60] h-[100dvh] w-full bg-terra-night">
             <div ref={box} className="absolute inset-0 touch-none" />
             {!ready && !failed ? (
-                <p className="absolute inset-0 flex items-center justify-center text-sm text-white/80">{t('planet.loading')}</p>
+                <p className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex items-center gap-2 rounded-xl border border-terra-line-strong bg-terra-paper/95 px-4 py-2 text-sm font-medium text-terra-ink shadow-xl">
+                        <span aria-hidden="true" className="h-3 w-3 animate-pulse rounded-full bg-terra-moss motion-reduce:animate-none" />
+                        {t('planet.loading')}
+                    </span>
+                </p>
             ) : null}
-            {failed ? <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-white/80">{t('planet.failed')}</p> : null}
-            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-                <p className="min-w-0 truncate rounded-full bg-black/45 px-3 py-1.5 text-sm font-semibold text-white">{title}</p>
+            {failed ? (
+                <p className="absolute inset-0 flex items-center justify-center px-6 text-center">
+                    <span className="rounded-xl border border-terra-line-strong bg-terra-paper px-4 py-3 text-sm text-terra-ink shadow-xl">{t('planet.failed')}</span>
+                </p>
+            ) : null}
+            {/* The source's top bar: one paper label in the middle; closing sits apart on the right. */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-start gap-3 p-3 pr-32 pt-[max(0.75rem,env(safe-area-inset-top))] sm:justify-center sm:px-32">
+                <p className="flex min-w-0 max-w-full items-center gap-2 rounded-xl border border-terra-line-strong bg-terra-paper/95 px-3 py-2 text-terra-ink shadow-lg">
+                    <span aria-hidden="true" className="text-sm leading-none">🪐</span>
+                    <span className="truncate text-sm font-semibold">{title}</span>
+                </p>
                 <button
                     ref={closeButton}
                     type="button"
                     onClick={onClose}
-                    className="pointer-events-auto flex h-11 min-w-11 flex-none items-center justify-center rounded-full bg-white px-4 text-sm font-semibold text-stone-900 shadow"
+                    className="pointer-events-auto absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] flex h-11 min-w-11 flex-none items-center justify-center gap-1.5 rounded-xl bg-terra-ink px-4 text-sm font-semibold text-terra-raised shadow-xl hover:opacity-90"
                 >
+                    <span aria-hidden="true">✕</span>
                     {t('planet.close')}
                 </button>
             </div>
             {ready && menus ? (
-                <div className="absolute inset-x-2 bottom-2 mx-auto max-w-3xl pb-[env(safe-area-inset-bottom)] md:inset-x-4">
+                <div className="absolute inset-x-2 bottom-2 pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:bottom-auto md:right-3 md:top-[4.5rem] md:pb-0">
                     <div className="relative">
                         <PlanetMenus groupId={menus.groupId} data={menus.data} ship={menus.ship} variant="3d" world={world} state={state} />
                     </div>
                 </div>
             ) : ready ? (
-                <p className="pointer-events-none absolute inset-x-0 bottom-0 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-xs text-white/80">
-                    {t('planet.hint')}
+                <p className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                    <span className="rounded-xl border border-terra-line-strong bg-terra-paper/90 px-3 py-1.5 text-center text-xs text-terra-mute shadow-lg">{t('planet.hint')}</span>
                 </p>
             ) : null}
         </div>

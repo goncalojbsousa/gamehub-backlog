@@ -15,7 +15,7 @@ const fmt = (n: number) => n.toLocaleString('vi-VN');
 export function LockTag({ xp, pct, t, compact = false }: { xp: number; pct?: number; t: Translate; compact?: boolean }) {
     const hasPct = pct !== undefined && Number.isFinite(pct);
     return (
-        <span className="inline-flex flex-none items-center gap-0.5 rounded-full bg-stone-900/80 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-amber-200">
+        <span className="inline-flex flex-none items-center gap-0.5 rounded-full bg-terra-tip/90 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-terra-gold ring-1 ring-black/10">
             <span aria-hidden="true">🔒</span>
             <span>{hasPct ? (compact ? `${pct}%` : t('earth.needPct', { pct: pct as number, xp: fmt(xp) })) : compact ? fmt(xp) : t('workshop.needXp', { xp: fmt(xp) })}</span>
         </span>
@@ -61,10 +61,10 @@ export function LockButton({
             onClick={locked ? onLocked : onClick}
             className={`relative flex min-h-11 min-w-11 items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-sm transition-colors disabled:opacity-50 ${
                 locked
-                    ? 'border-stone-300 bg-stone-100 text-stone-500 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-400'
+                    ? 'border-terra-line bg-terra-sunk text-terra-mute'
                     : active
-                      ? 'border-emerald-500 bg-emerald-50 font-semibold text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100'
-                      : 'border-stone-200 bg-white text-stone-800 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100'
+                      ? 'border-terra-moss bg-terra-moss-soft font-semibold text-terra-moss-ink'
+                      : 'border-terra-line bg-terra-raised text-terra-ink hover:bg-terra-sunk'
             } ${className}`}
         >
             {children}

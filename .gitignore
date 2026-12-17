@@ -37,3 +37,6 @@ yarn-error.log*
 next-env.d.ts
 
 certificates
+# phim 08: cache dựng phim và video xuất ra (lớn)
+/tools/film/.cache/
+/tools/film/out/

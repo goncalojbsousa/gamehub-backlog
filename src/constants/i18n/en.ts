@@ -5290,6 +5290,26 @@ const en: Catalogue = {
         "Orbit lab",
     "manifesto.mission":
         "Together, take care of the world people have been given, and love each other.",
+    "pmenu.tip.tools":
+        "Homes, trees, boats, clouds… to place on the group's planet",
+    "pmenu.tip.view":
+        "Camera angle, time of day, spin and zoom",
+    "pmenu.tip.world":
+        "Planet name, population, grow the village, 30-second tour",
+    "pmenu.tip.stages":
+        "The 10 Solar System stages in order, planets the group has",
+    "pmenu.tip.space":
+        "Where the planets really are today, in AU",
+    "pmenu.tip.coop":
+        "Clear snow together with friends on one planet",
+    "pmenu.tip.road":
+        "What opens at which group XP",
+    "pmenu.tip.workshop":
+        "Place items, rename, save the group's Earth",
+    "pmenu.tip.map":
+        "Which stage other groups have reached",
+    "pmenu.tip.locked":
+        "Opens with {xp} more group XP",
 };
 
 export default en;

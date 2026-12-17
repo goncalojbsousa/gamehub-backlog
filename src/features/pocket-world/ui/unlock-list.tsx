@@ -14,7 +14,7 @@ export function UnlockList({ gate, limit }: { gate: Gate; limit?: number }) {
     const { t, locale } = gate;
     const rows = limit ? UNLOCKS.filter((u) => !gate.open(u.id) && u.kind !== 'soon').slice(0, limit) : UNLOCKS;
     return (
-        <ol className="divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">
+        <ol className="divide-y divide-terra-line rounded-xl border border-terra-line">
             {rows.map((u) => {
                 const open = gate.open(u.id);
                 return (
@@ -22,14 +22,14 @@ export function UnlockList({ gate, limit }: { gate: Gate; limit?: number }) {
                         <button
                             type="button"
                             onClick={() => (open ? undefined : gate.locked(u.id))}
-                            className={`flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left text-sm ${open ? '' : 'text-stone-600 dark:text-stone-300'}`}
+                            className={`flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left text-sm ${open ? '' : 'text-terra-mute'}`}
                         >
                             <span aria-hidden="true" className="w-6 text-center">
                                 {unlockIcon(u.id)}
                             </span>
                             <span className="min-w-0 flex-1 truncate">{unlockLabel(u.id, t, locale)}</span>
                             {open ? (
-                                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">✓ {t('workshop.open')}</span>
+                                <span className="text-xs font-semibold text-terra-moss">✓ {t('workshop.open')}</span>
                             ) : (
                                 <LockTag xp={gate.need(u.id)} pct={gate.pct(u.id)} t={t} />
                             )}

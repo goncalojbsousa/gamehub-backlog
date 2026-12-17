@@ -26,9 +26,9 @@ export function SpacePanel({ gate, ship, base }: { gate: Gate; ship: StageShip |
     const rows: BodyId[] = ['sun', 'earth', ...(heading ? [heading.id] : [])];
     return (
         <div className="space-y-3">
-            <p className="text-xs text-stone-600 dark:text-stone-300">{t('pmenu.spaceLead')}</p>
+            <p className="text-xs text-terra-mute">{t('pmenu.spaceLead')}</p>
             <table className="w-full text-left text-sm tabular-nums">
-                <thead className="text-xs text-stone-500 dark:text-stone-400">
+                <thead className="text-xs text-terra-mute">
                     <tr>
                         <th scope="col" className="py-1 font-medium">
                             {t('j2.table.body')}
@@ -45,10 +45,10 @@ export function SpacePanel({ gate, ship, base }: { gate: Gate; ship: StageShip |
                         const p = bodyPosition(id, at);
                         const st = stageStateOf(s.n, ship);
                         return (
-                            <tr key={id} className="border-t border-stone-200 dark:border-stone-700">
+                            <tr key={id} className="border-t border-terra-line">
                                 <th scope="row" className="py-1.5 pr-1 font-medium">
                                     <span className="block truncate">{locale === 'vi' ? s.vi : s.en}</span>
-                                    <span className="block text-[11px] font-normal text-stone-500 dark:text-stone-400">
+                                    <span className="block text-[11px] font-normal text-terra-mute">
                                         {id === 'sun' ? t('pmenu.origin') : st === 'current' ? t('j2.state.current') : st === 'home' ? t('j2.state.home') : ''}
                                     </span>
                                 </th>
@@ -61,11 +61,11 @@ export function SpacePanel({ gate, ship, base }: { gate: Gate; ship: StageShip |
                     })}
                 </tbody>
             </table>
-            <p className="text-[11px] text-stone-500 dark:text-stone-400">{t('j2.table.source')}</p>
+            <p className="text-[11px] text-terra-mute">{t('j2.table.source')}</p>
             <Link
                 href={`${base}/journey/system`}
                 prefetch={false}
-                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-terra-ink px-4 text-sm font-semibold text-terra-raised hover:opacity-90"
             >
                 <span aria-hidden="true">📐</span> {t('pmenu.openSystem')}
             </Link>

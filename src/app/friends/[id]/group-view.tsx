@@ -31,6 +31,7 @@ import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
 import { PlanetMenus, usePlanetMenuData } from '@/src/components/planet/planet-menus';
+import { DockIcon, DockTip } from '@/src/components/planet/dock-icons';
 import { canRender3d } from '@/src/components/planet/can-render-3d';
 import { PLANET_THEMES, groupPlanetTheme } from '@/src/lib/planet/themes';
 import { DECORATION_ICON } from '@/src/lib/friends/planet-rewards';
@@ -127,14 +128,14 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     if (status === 'loading') return null;
     if (status !== 'authenticated') {
         return (
-            <div className="container mx-auto max-w-2xl px-4 py-6">
+            <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
                 <SignInNeeded next={`${BASE[kind]}/${id}`} />
             </div>
         );
     }
     if (missing) {
         return (
-            <div className="container mx-auto max-w-2xl px-4 py-6">
+            <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
                 <p className="text-color_text">{t('friends.err.notMember')}</p>
                 <Link href={BASE[kind]} className={`${secondary} mt-4 inline-block`}>{t(TITLE[kind])}</Link>
             </div>
@@ -191,21 +192,29 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const goToInvite = () => document.getElementById('fr-invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     return (
-        <div className="mx-auto w-full max-w-[1680px] px-4 py-4 sm:py-6 lg:px-6 2xl:px-8">
-            <header className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <Link href={BASE[kind]} className="inline-flex min-h-11 items-center text-sm text-color_text_sec hover:text-color_text">← {t(TITLE[kind])}</Link>
-            </header>
-            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <h1 className="min-w-0 break-words text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
-                <p className="text-sm text-color_text_sec">
-                    {t('friends.members', { n: board.rows.length })}
+        <div className="terra-scope mx-auto w-full max-w-[1680px] px-4 py-3 sm:py-5 lg:px-6 2xl:px-8">
+            <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <Link
+                    href={BASE[kind]}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-terra-line bg-terra-paper px-3 text-sm font-medium text-terra-mute shadow-sm hover:bg-terra-sunk hover:text-terra-ink"
+                >
+                    <span aria-hidden="true">←</span>
+                    <span className="max-sm:sr-only">{t(TITLE[kind])}</span>
+                </Link>
+                <h1 className="font-display min-w-0 flex-1 break-words text-2xl font-semibold text-terra-ink sm:flex-none sm:text-3xl">{board.name}</h1>
+                <p className="hidden flex-wrap items-center gap-1.5 text-xs text-terra-mute sm:flex">
+                    <span className="rounded-lg border border-terra-line bg-terra-paper px-2 py-1 tabular-nums">👥 {t('friends.members', { n: board.rows.length })}</span>
                     {/* H1: the stage, not the old weekly level (it no longer opens anything). */}
-                    {journey.data ? ` · ${t('j3.hub.stageOf', { n: Math.min(journey.data.done + 1, STAGE_COUNT), total: STAGE_COUNT })}` : null}
+                    {journey.data ? (
+                        <span className="rounded-lg border border-terra-moss/40 bg-terra-moss-soft px-2 py-1 font-semibold tabular-nums text-terra-moss-ink">
+                            🚀 {t('j3.hub.stageOf', { n: Math.min(journey.data.done + 1, STAGE_COUNT), total: STAGE_COUNT })}
+                        </span>
+                    ) : null}
                 </p>
-            </div>
+            </header>
 
             {born ? (
-                <section aria-live="polite" className="mt-4 rounded-xl border border-violet-400/40 bg-violet-500/10 p-4">
+                <section aria-live="polite" className="terra-panel mt-4 rounded-2xl border border-violet-400/40 bg-terra-paper p-4">
                     <p className="font-semibold text-color_text">{t('j3.born', { name: board.name })}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                         <button type="button" className={primary} onClick={goToInvite}>{t('s1.bornInvite')}</button>
@@ -216,7 +225,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
 
             {/* A weekly goal reached: one short line, once on this device; no levels, no full screen. */}
             {celebrate ? (
-                <p role="status" className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm text-color_text">
+                <p role="status" className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-terra-moss/40 bg-terra-moss-soft px-4 py-2 text-sm text-terra-moss-ink">
                     <span>
                         <span aria-hidden>🎉 </span>
                         {t('j3.week.done')}
@@ -237,8 +246,8 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                 <div className="contents lg:block">
                     <div className="order-1 mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:items-start">
                         <div className="min-w-0">
-                            {/* Phone: the square picture is cropped to 4:3 so the goal and "play" reach the first screen. */}
-                            <div className="relative max-sm:[&_figure>img]:aspect-[4/3]">
+                            {/* The picture is 4:3 on a phone (goal and "play" reach the first screen), 16:10 on a tablet, 4:3 again on a laptop. Not sticky: that would trap the full-screen 3D view below the page. */}
+                            <div className="relative xl:[&_figure>img]:aspect-[4/3]">
                                 <PlanetStage
                                     theme={theme}
                                     groupName={board.name}
@@ -248,7 +257,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                 />
                                 <StoryLanterns groupId={board.id} />
                             </div>
-                            <div className="mt-1">
+                            <div className="mt-3">
                                 <PlanetMenus
                                     groupId={board.id}
                                     data={menuData}
@@ -260,25 +269,34 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                             <Link
                                                 href={`/friends/${board.id}/planet`}
                                                 prefetch={false}
-                                                className="inline-flex min-h-12 flex-none items-center gap-2 whitespace-nowrap rounded-xl border border-violet-400/50 bg-violet-500/10 px-3 text-sm font-semibold text-color_text hover:bg-violet-500/20 sm:min-h-11 sm:rounded-full sm:px-4"
+                                                aria-label={t('group.workshop')}
+                                                className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-terra-line bg-terra-page px-3 text-xs font-semibold text-terra-ink transition-all hover:bg-terra-sunk active:scale-95 sm:w-11 sm:px-0"
                                             >
-                                                <span aria-hidden>🛠️</span> {t('group.workshop')}
+                                                <DockIcon name="workshop" className="h-4 w-4 text-terra-moss" />
+                                                <span className="sm:sr-only">{t('group.workshop')}</span>
+                                                <DockTip side="top" label={t('group.workshop')} text={t('pmenu.tip.workshop')} />
                                             </Link>
                                             {board.kind === 'FRIENDS' ? (
-                                                <Link href="/universe" className="inline-flex min-h-12 flex-none items-center gap-1 whitespace-nowrap px-2 text-sm font-medium text-color_accent hover:underline max-sm:order-last sm:min-h-11">
-                                                    <span aria-hidden>🌌</span> {t('universe.title')}
+                                                <Link
+                                                    href="/universe"
+                                                    aria-label={t('universe.title')}
+                                                    className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-terra-line bg-terra-page px-3 text-xs font-semibold text-terra-ink transition-all hover:bg-terra-sunk active:scale-95 sm:w-11 sm:px-0"
+                                                >
+                                                    <DockIcon name="map" className="h-4 w-4 text-terra-moss" />
+                                                    <span className="sm:sr-only">{t('universe.title')}</span>
+                                                    <DockTip side="top" label={t('universe.title')} text={t('pmenu.tip.map')} />
                                                 </Link>
                                             ) : null}
                                         </>
                                     }
                                 />
                             </div>
-                            <section aria-labelledby="fr-decor" className="mt-2">
+                            <section aria-labelledby="fr-decor" className="mt-2.5">
                                 <h2 id="fr-decor" className="sr-only">{t('s1.decorTitle')}</h2>
                                 {planet.decorations.length ? (
                                     <ul className="flex flex-wrap gap-2">
                                         {planet.decorations.map((d) => (
-                                            <li key={d.level} className="flex items-center gap-1 rounded-full border border-border_detail px-3 py-1 text-xs text-color_text">
+                                            <li key={d.level} className="flex items-center gap-1.5 rounded-lg border border-terra-line bg-terra-paper px-2.5 py-1 text-xs font-medium text-terra-ink">
                                                 <span aria-hidden>{DECORATION_ICON[d.id]}</span>
                                                 {d.sparkling ? t('s1.decorSparkling', { name: t(`s1.decor.${d.id}` as TranslationKey) }) : t(`s1.decor.${d.id}` as TranslationKey)}
                                             </li>
@@ -307,7 +325,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                             strokeLinecap="round"
                                             strokeDasharray={`${pct} 100`}
                                             pathLength={100}
-                                            className="stroke-emerald-500 transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
+                                            className="stroke-terra-moss transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
                                         />
                                         <text x="18" y="18" transform="rotate(90 18 18)" textAnchor="middle" dominantBaseline="central" className="fill-color_text text-[9px] font-bold">
                                             {pct}%
@@ -315,7 +333,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                     </svg>
                                     <div className="min-w-0">
                                         <h2 id="fr-goal" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.goalTitle')}</h2>
-                                        <p className="mt-1 text-xl font-bold text-color_text">{t('s1.weekXp', { xp: fmt(week.xp), goal: fmt(week.goal) })}</p>
+                                        <p className="mt-1 text-xl font-bold tabular-nums text-color_text">{t('s1.weekXp', { xp: fmt(week.xp), goal: fmt(week.goal) })}</p>
                                         <p className="mt-1 text-sm text-color_text_sec">
                                             {week.reached ? t('j3.week.done') : t('j3.week.left', { days: week.daysLeft })}
                                         </p>
@@ -360,21 +378,16 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         </div>
                     </div>
 
-                    {board.kind === 'FAMILY' ? (
-                        <div className="order-3 min-w-0">
-                            <FamilyPanel id={id} />
-                        </div>
-                    ) : null}
-                    <section aria-labelledby="fr-invite-title" id="fr-invite" className={`${card} order-3 mt-4 scroll-mt-24 sm:flex sm:items-start sm:gap-6`}>
+                    <section aria-labelledby="fr-invite-title" id="fr-invite" className={`${card} order-4 mt-4 scroll-mt-24 sm:flex sm:items-start sm:gap-6`}>
                         <div className="min-w-0 sm:flex-1">
-                            <h2 id="fr-invite-title" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>
+                            <h2 id="fr-invite-title" className="font-display text-lg font-semibold text-color_text">{t('friends.inviteTitle')}</h2>
                             <p className="mt-1 text-sm text-color_text_sec">{t('friends.inviteRule')}</p>
                         </div>
                         {live ? (
                             <div className="mt-3 flex items-start gap-4 sm:mt-0 sm:flex-none">
-                                <QrCode value={joinUrl} size={120} label={t('friends.qrLabel')} className="flex-none" />
+                                <QrCode value={joinUrl} size={120} label={t('friends.qrLabel')} className="flex-none rounded-xl border border-terra-line bg-white p-1.5" />
                                 <div className="min-w-0">
-                                    <p className="break-all font-mono text-2xl font-bold tracking-[0.2em] text-color_text">{live.code}</p>
+                                    <p className="inline-block break-all rounded-lg border border-dashed border-terra-line-strong bg-terra-sunk px-2.5 py-1 font-mono text-2xl font-bold tracking-[0.2em] text-color_text">{live.code}</p>
                                     <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
                                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                                         <button
@@ -414,14 +427,14 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                 <aside aria-label={t(TITLE[kind])} className="contents lg:block lg:min-w-0">
                     <section aria-labelledby="fr-board" className={`${card} order-2 mt-4`}>
                         <div className="flex items-baseline justify-between gap-3">
-                            <h2 id="fr-board" className="font-semibold text-color_text">{t('s1.givenTitle')}</h2>
+                            <h2 id="fr-board" className="font-display text-lg font-semibold text-color_text">{t('s1.givenTitle')}</h2>
                             <span className="text-xs text-color_text_sec">{t('friends.weekNote')}</span>
                         </div>
                         <ul className="mt-1 divide-y divide-border_detail">
                             {board.rows.map((r, i) => (
                                 <li key={`${r.nickname}-${i}`} className="py-2.5">
                                     <div className="flex items-center gap-3">
-                                        <span aria-hidden className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-violet-500/15 text-sm font-semibold text-violet-700 dark:text-violet-300">
+                                        <span aria-hidden className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-terra-moss/30 bg-terra-moss-soft text-sm font-semibold text-terra-moss-ink">
                                             {r.nickname.slice(0, 1).toUpperCase()}
                                         </span>
                                         <span className="min-w-0 flex-1">
@@ -432,7 +445,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                                     {r.role === 'DEPUTY' ? <span className="ml-2 text-xs font-normal text-color_text_sec">{t('s1.deputy')}</span> : null}
                                                     {r.me ? <span className="ml-2 text-xs font-normal text-color_text_sec">({t('friends.you')})</span> : null}
                                                 </span>
-                                                <span className="flex-none text-sm text-color_text">{r.given === null ? '' : `${fmt(r.given)} XP`}</span>
+                                                <span className="flex-none text-sm font-semibold tabular-nums text-color_text">{r.given === null ? '' : `${fmt(r.given)} XP`}</span>
                                             </span>
                                             {r.given !== null ? <GoalBar xp={r.given} goal={maxGiven} label={r.nickname} className="mt-1 h-1.5" /> : null}
                                         </span>
@@ -453,6 +466,12 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         </ul>
                     </section>
 
+                    {/* Family: the children's time, games sent and the parents sit beside the planet, so both columns end together. */}
+                    {board.kind === 'FAMILY' ? (
+                        <div className="order-3 min-w-0">
+                            <FamilyPanel id={id} />
+                        </div>
+                    ) : null}
                     <div className="order-4 min-w-0">
                         <PlanetLog groupId={id} />
                     </div>

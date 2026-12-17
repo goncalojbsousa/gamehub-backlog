@@ -24,8 +24,92 @@
   --color-color_success: var(--color_success);
   --color-color_click: var(--color_click);
   --color-color_accent: var(--color_accent);
+
+  /* Terrarium palette of the 3D Pocket World (xuankhanh1612/3DPocketWorldTerrarium): warm paper
+     panels, walnut ink, moss green, a plum night behind the planet. Group pages and every planet
+     panel use it (see .terra-scope below); light and dark values live in :root and [data-theme]. */
+  --color-terra-page: var(--terra-page);
+  --color-terra-paper: var(--terra-paper);
+  --color-terra-raised: var(--terra-raised);
+  --color-terra-sunk: var(--terra-sunk);
+  --color-terra-line: var(--terra-line);
+  --color-terra-line-strong: var(--terra-line-strong);
+  --color-terra-ink: var(--terra-ink);
+  --color-terra-mute: var(--terra-mute);
+  --color-terra-moss: var(--terra-moss);
+  --color-terra-moss-soft: var(--terra-moss-soft);
+  --color-terra-moss-ink: var(--terra-moss-ink);
+  --color-terra-night: var(--terra-night);
+  --color-terra-tip: var(--terra-tip);
+  --color-terra-gold: var(--terra-gold);
 }
 
+:root {
+  --terra-page: #f3ede2;
+  --terra-paper: #faf5ec;
+  --terra-raised: #fffdf8;
+  --terra-sunk: #efe7d8;
+  --terra-line: #e2d7c5;
+  --terra-line-strong: #cbbba3;
+  --terra-ink: #2b221b;
+  --terra-mute: #6a5c4d;
+  --terra-moss: #4c6b3c;
+  --terra-moss-soft: #dcecd0;
+  --terra-moss-ink: #23451e;
+  --terra-night: #221d2b;
+  --terra-tip: #2b231d;
+  --terra-gold: #f2d48a;
+  --terra-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 12px 28px -20px rgb(56 47 39 / 0.55);
+}
+
+[data-theme='dark'] {
+  --terra-page: #1b1721;
+  --terra-paper: #26202d;
+  --terra-raised: #2f2837;
+  --terra-sunk: #1f1a25;
+  --terra-line: #3b3245;
+  --terra-line-strong: #54495e;
+  --terra-ink: #f4ede1;
+  --terra-mute: #c3b6a6;
+  --terra-moss: #a9d394;
+  --terra-moss-soft: #2c3f27;
+  --terra-moss-ink: #d6ecc9;
+  --terra-night: #17131d;
+  --terra-tip: #0f0c13;
+  --terra-gold: #f2d48a;
+  --terra-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 14px 30px -18px rgb(0 0 0 / 0.7);
+}
+
+/* Group pages (/friends/[id], /family/[id], their planet and story): the site's own tokens remapped
+   to the terrarium palette, so every card inside (journey, story, log, family, settings) turns to
+   warm paper at once, in light and dark. */
+.terra-scope {
+  --color_main: var(--terra-raised);
+  --color_sec: var(--terra-paper);
+  --color_hover: var(--terra-sunk);
+  --color_click: var(--terra-sunk);
+  --color_reverse: var(--terra-ink);
+  --color_text: var(--terra-ink);
+  --color_text_sec: var(--terra-mute);
+  --color_icons: var(--terra-ink);
+  --border_detail: var(--terra-line);
+  --color_accent: var(--terra-moss);
+  color: var(--terra-ink);
+}
+/* Unlayered, so it wins over the utilities: paper cards get the source's soft lift and rounder corners. */
+.terra-scope .bg-color_sec.border,
+.terra-panel {
+  box-shadow: var(--terra-shadow);
+}
+.terra-scope .rounded-lg.bg-color_sec.border {
+  border-radius: 1rem;
+}
+.font-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
+
+/* site tokens */
 :root {
   --background: theme('colors.zinc.50');
   --color_main: theme('colors.white');
