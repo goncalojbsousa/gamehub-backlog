@@ -1794,7 +1794,7 @@ const zh: Catalogue = {
     "home.categories":
         "按类别",
     "home.allGames":
-        "查看全部游戏",
+        "全部游戏",
     "home.awaited":
         "值得期待的游戏（即将推出）",
     "share.title":

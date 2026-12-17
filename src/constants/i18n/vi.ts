@@ -1796,7 +1796,7 @@ const vi = {
     "home.categories":
         "Theo thể loại",
     "home.allGames":
-        "Xem toàn bộ kho game",
+        "Toàn bộ game",
     "home.awaited":
         "Game đáng chờ (Sắp ra mắt)",
     "share.title":

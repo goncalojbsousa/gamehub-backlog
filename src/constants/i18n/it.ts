@@ -1794,7 +1794,7 @@ const it: Catalogue = {
     "home.categories":
         "Per categoria",
     "home.allGames":
-        "Vedi tutti i giochi",
+        "Tutti i giochi",
     "home.awaited":
         "Giochi attesi (In arrivo)",
     "share.title":

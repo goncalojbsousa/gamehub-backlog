@@ -1794,7 +1794,7 @@ const ar: Catalogue = {
     "home.categories":
         "حسب الفئة",
     "home.allGames":
-        "عرض كل الألعاب",
+        "كل الألعاب",
     "home.awaited":
         "ألعاب تستحق الانتظار (قريبًا)",
     "share.title":

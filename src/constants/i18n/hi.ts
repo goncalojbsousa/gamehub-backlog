@@ -1794,7 +1794,7 @@ const hi: Catalogue = {
     "home.categories":
         "श्रेणी के अनुसार",
     "home.allGames":
-        "सभी गेम देखें",
+        "सभी गेम",
     "home.awaited":
         "इंतज़ार के लायक गेम (जल्द आ रहे हैं)",
     "share.title":

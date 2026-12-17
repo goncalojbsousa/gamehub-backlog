@@ -1794,7 +1794,7 @@ const ko: Catalogue = {
     "home.categories":
         "카테고리별",
     "home.allGames":
-        "전체 게임 보기",
+        "모든 게임",
     "home.awaited":
         "기대작 (출시 예정)",
     "share.title":

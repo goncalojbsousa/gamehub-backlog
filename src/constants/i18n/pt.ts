@@ -1794,7 +1794,7 @@ const pt: Catalogue = {
     "home.categories":
         "Por categoria",
     "home.allGames":
-        "Ver todos os jogos",
+        "Todos os jogos",
     "home.awaited":
         "Jogos aguardados (Em breve)",
     "share.title":
