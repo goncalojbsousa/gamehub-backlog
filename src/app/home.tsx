@@ -17,7 +17,9 @@ import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
 import { GroupStripLoader } from "@/src/components/home/group-strip-loader";
-import { JourneyHomeCardLoader } from "@/src/components/journey/hub/home-card-loader";
+import dynamic from "next/dynamic";
+// H1 · J3: the journey card and its loader load after the page, never in the first bundle.
+const JourneyHomeCardLoader = dynamic(() => import("@/src/components/journey/hub/home-card-loader").then((m) => m.JourneyHomeCardLoader), { ssr: false });
 import { seasonFeature } from "@/src/lib/events/seasonal";
 
 interface HomePageProps {
