@@ -10,7 +10,6 @@
  */
 
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { PlayComboGame } from '@/src/data/playcombo';
@@ -48,7 +47,7 @@ const CHIP: Record<EventPhase, string> = {
     ended: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
 };
 
-export function EventsHub({ picks, initialDay, lead = null }: { picks: Record<string, PlayComboGame[]>; initialDay?: string; lead?: ReactNode }) {
+export function EventsHub({ picks, initialDay }: { picks: Record<string, PlayComboGame[]>; initialDay?: string }) {
     const { t, locale } = useLanguage();
     const today = useToday();
     // S11 · The season's headline game opens the page while its event is announced or on: from the
@@ -63,8 +62,6 @@ export function EventsHub({ picks, initialDay, lead = null }: { picks: Record<st
                 <h1 className="text-3xl font-extrabold tracking-tight text-color_text sm:text-4xl">{t('events.title')}</h1>
                 <p className="mt-2 max-w-2xl text-color_text_sec">{t('events.subtitle')}</p>
             </header>
-
-            {lead ? <div className="-mx-4 mb-6 lg:-mx-8">{lead}</div> : null}
 
             {headline && headlineGame ? <SeasonFeatureCard event={headline.event} feature={headline.feature} title={headlineGame.title} where="events" /> : null}
 

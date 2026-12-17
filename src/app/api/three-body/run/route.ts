@@ -9,23 +9,19 @@ const vec = z.object({ x: z.number(), y: z.number(), z: z.number() }).strict();
 const body = z
     .object({
         preset: z.enum(PRESET_IDS as unknown as [string, ...string[]]),
-        bodies: z.array(z.object({ m: z.number(), p: vec, v: vec }).strict()).length(3).optional(),
-        // Khối Lạnh: the date its start was built for, the aim (degrees) and the speed relative to Jupiter (km/s).
-        aim: z.object({ at: z.string().max(40), angle: z.number(), speed: z.number() }).strict().optional(),
+        bodies: z.array(z.object({ m: z.number(), p: vec, v: vec }).strict()).length(3),
     })
-    .strict()
-    .refine((b) => (b.preset === 'cold-block' ? Boolean(b.aim) : Boolean(b.bodies)));
+    .strict();
 
 /**
- * POST /api/three-body/run — a lab run the player finished. Only the starting bodies are sent
- * (for Khối Lạnh only the date, aim and speed; the server builds the bodies itself):
+ * POST /api/three-body/run — a lab run the player finished. Only the starting bodies are sent:
  * the server checks them against the preset and works the outcome out itself. Returns the run's
- * id (for the share card) and the outcome; during the week it also counts the LAB mission.
+ * id (for the share card) and the outcome; from 03 to 10/01/2027 it also counts the LAB step.
  */
 export async function POST(request: Request) {
     const parsed = body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return invalid();
     const playerId = await journeyPlayer(request);
     if (playerId instanceof NextResponse) return playerId;
-    return tbRun(() => saveRun(playerId, parsed.data.preset as (typeof PRESET_IDS)[number], parsed.data.bodies, new Date(), parsed.data.aim), 201);
+    return tbRun(() => saveRun(playerId, parsed.data.preset as (typeof PRESET_IDS)[number], parsed.data.bodies), 201);
 }

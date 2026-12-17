@@ -1,14 +1,14 @@
 'use client';
 
 /**
- * Tuần lễ Ba Vật Thể · calls to /api/three-body with the player's identity: a guest by its device
+ * Phòng thí nghiệm quỹ đạo · calls to /api/three-body with the player's identity: a guest by its device
  * headers, an account by its session cookie (the same player the journey uses).
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
-import type { Step } from '@/src/lib/events/three-body-week';
+import type { Step } from '@/src/lib/astro/orbit-lab-window';
 
 export function useTbFetch(): { ready: boolean; call: (path: string, init?: { method?: string; body?: unknown }) => Promise<Response> } {
     const player = useOptionalPlayer();
@@ -33,8 +33,8 @@ export function useTbFetch(): { ready: boolean; call: (path: string, init?: { me
     return { ready, call };
 }
 
-/** The missions done this week; `mark` adds one the server just counted. */
-export function useWeekSteps(): { steps: Step[] | null; mark: (s: Step) => void } {
+/** The badge steps done (03–10/01/2027); `mark` adds one the server just counted. */
+export function useWindowSteps(): { steps: Step[] | null; mark: (s: Step) => void } {
     const { ready, call } = useTbFetch();
     const [steps, setSteps] = useState<Step[] | null>(null);
     useEffect(() => {

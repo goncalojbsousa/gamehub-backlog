@@ -5100,14 +5100,10 @@ const zh: Catalogue = {
         "我在场",
     "badge.astroThere.desc":
         "准时打开3D场景，赴约 {target} 次天文事件",
-    "tb.week.title":
-        "三体问题周：牛顿没解完的难题",
-    "tb.week.card":
-        "2027 年 1 月 11–17 日 · 三体问题实验室、光走多久、小芯的问题 · “轨道家”徽章",
     "badge.orbitKeeper.name":
         "轨道家",
     "badge.orbitKeeper.desc":
-        "完成三体问题周的全部 {target} 项任务",
+        "在 2027 年 1 月 3 日至 10 日，完成轨道实验室的全部 {target} 项",
     "tb.light.title":
         "光要走多久",
     "tb.light.sec":
@@ -5117,17 +5113,17 @@ const zh: Catalogue = {
     "tb.light.hm":
         "{h} 小时 {m} 分",
     "tb.signal.group":
-        "你们小组从{stage}发出的信号要 {time} 才回到地球。",
+        "你们小组在{stage}：从那里出发的光要 {time} 才到地球。",
     "tb.signal.solo":
-        "你的飞船从{stage}发出的信号要 {time} 才回到地球。",
+        "你的飞船在{stage}：从那里出发的光要 {time} 才到地球。",
     "tb.signal.earthGroup":
-        "你们小组在地球：信号马上就到。",
+        "你们小组在地球：阳光到这里大约要 8 分钟。",
     "tb.signal.earthSolo":
-        "你的飞船在地球：信号马上就到。",
+        "你的飞船在地球：阳光到这里大约要 8 分钟。",
     "tb.lab.short":
         "实验室",
     "tb.lab.open":
-        "三体问题实验室",
+        "轨道实验室",
 };
 
 export default zh;

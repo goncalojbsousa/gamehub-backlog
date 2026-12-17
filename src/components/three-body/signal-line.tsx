@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * Tuần lễ Ba Vật Thể · "Ánh sáng đi bao lâu" on the journey: the signal of the ship from the body of
- * its stage takes this long to reach the Earth today (true distance, NASA JPL elements). Worked out
+ * Phòng thí nghiệm quỹ đạo · "Ánh sáng đi bao lâu" on the journey: light from the body of the ship's
+ * stage takes this long to reach the Earth today (true distance, NASA JPL elements). Worked out
  * after the page has loaded, from the device clock.
  */
 
@@ -19,7 +19,7 @@ function useSeconds(id: StageId): number | null {
     return s;
 }
 
-/** "Tín hiệu của nhóm bạn từ Sao Hỏa mất 6 phút 47 giây mới về Trái Đất." */
+/** "Nhóm bạn đang ở Sao Hỏa: ánh sáng từ đó mất 6 phút 47 giây mới tới Trái Đất." */
 export function SignalLine({ id, group }: { id: StageId; group: boolean }) {
     const { t } = useLanguage();
     const light = useLightText();

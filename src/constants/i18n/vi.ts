@@ -5102,14 +5102,10 @@ const vi = {
         "Tôi đã ở đó",
     "badge.astroThere.desc":
         "Mở cảnh 3D đúng giờ {target} sự kiện thiên văn",
-    "tb.week.title":
-        "Tuần lễ Ba Vật Thể: bài toán Newton chưa giải xong",
-    "tb.week.card":
-        "11–17/01/2027 · Phòng thí nghiệm ba vật thể, ánh sáng đi bao lâu, câu hỏi của Chíp · huy hiệu Nhà quỹ đạo",
     "badge.orbitKeeper.name":
         "Nhà quỹ đạo",
     "badge.orbitKeeper.desc":
-        "Làm đủ {target} nhiệm vụ của Tuần lễ Ba Vật Thể",
+        "Làm đủ {target} việc trong Phòng thí nghiệm quỹ đạo, từ 03 đến 10/01/2027",
     "tb.light.title":
         "Ánh sáng đi bao lâu",
     "tb.light.sec":
@@ -5119,17 +5115,17 @@ const vi = {
     "tb.light.hm":
         "{h} giờ {m} phút",
     "tb.signal.group":
-        "Tín hiệu của nhóm bạn từ {stage} mất {time} mới về Trái Đất.",
+        "Nhóm bạn đang ở {stage}: ánh sáng từ đó mất {time} mới tới Trái Đất.",
     "tb.signal.solo":
-        "Tín hiệu của tàu bạn từ {stage} mất {time} mới về Trái Đất.",
+        "Tàu bạn đang ở {stage}: ánh sáng từ đó mất {time} mới tới Trái Đất.",
     "tb.signal.earthGroup":
-        "Nhóm bạn đang ở Trái Đất: tín hiệu về ngay lập tức.",
+        "Nhóm bạn đang ở Trái Đất: ánh sáng Mặt Trời tới đây mất khoảng 8 phút.",
     "tb.signal.earthSolo":
-        "Tàu bạn đang ở Trái Đất: tín hiệu về ngay lập tức.",
+        "Tàu bạn đang ở Trái Đất: ánh sáng Mặt Trời tới đây mất khoảng 8 phút.",
     "tb.lab.short":
         "Phòng thí nghiệm",
     "tb.lab.open":
-        "Phòng thí nghiệm ba vật thể",
+        "Phòng thí nghiệm quỹ đạo",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -482,9 +482,8 @@ model Player {
   journeyStages     JourneyStage[]
   astroPresences    AstroPresence[]
   astroGuesses      AstroGuess[]
-  threeBodyRuns     ThreeBodyRun[]
-  fermiAnswers      FermiAnswer[]
-  threeBodySteps    ThreeBodyStep[]
+  orbitLabRuns      OrbitLabRun[]
+  orbitLabSteps     OrbitLabStep[]
   shareLinks        ShareLink[]
   referral          Referral?
   challengeAttempts ChallengeAttempt[]
@@ -741,7 +740,6 @@ model FriendGroup {
   journeyStages  JourneyStage[]
   astroPresences AstroPresence[]
   astroGuesses   AstroGuess[]
-  fermiAnswers   FermiAnswer[]
   astroBoosts    GroupAstroBoost[]
 
   @@index([ownerPlayerId], name: "idx_friend_group_owner")
@@ -1595,9 +1593,9 @@ model GroupAstroBoost {
   @@id([groupId, day])
 }
 
-// Tuần lễ Ba Vật Thể (docs/nghiep-vu/27-tuan-le-ba-vat-the.md), migration 20270107090000_three_body_week.
+// Phòng thí nghiệm quỹ đạo (docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md), migration 20270107100000_orbit_lab.
 
-model ThreeBodyRun {
+model OrbitLabRun {
   id        BigInt   @id @default(autoincrement())
   playerId  String   @db.Uuid
   preset    String   @db.VarChar(16) // sun-earth-moon | alpha-centauri | figure-eight
@@ -1608,28 +1606,12 @@ model ThreeBodyRun {
 
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
-  @@index([playerId, createdAt(sort: Desc)], name: "idx_three_body_run_player")
+  @@index([playerId, createdAt(sort: Desc)], name: "idx_orbit_lab_run_player")
 }
 
-model FermiAnswer {
-  id        BigInt   @id @default(autoincrement())
-  playerId  String   @db.Uuid
-  groupId   String?  @db.Uuid
-  body      String   @db.VarChar(280)
-  hidden    Boolean  @default(false)
-  createdAt DateTime @default(now()) @db.Timestamptz
-  updatedAt DateTime @default(now()) @db.Timestamptz
-
-  player Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
-  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
-
-  // Unique (playerId, COALESCE(groupId, zero uuid)) is an expression index in the migration.
-  @@index([groupId, updatedAt(sort: Desc)], name: "idx_fermi_answer_group")
-}
-
-model ThreeBodyStep {
+model OrbitLabStep {
   playerId String   @db.Uuid
-  step     String   @db.VarChar(6) // LAB | LIGHT | FERMI
+  step     String   @db.VarChar(6) // LAB | LIGHT
   doneAt   DateTime @default(now()) @db.Timestamptz
 
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)

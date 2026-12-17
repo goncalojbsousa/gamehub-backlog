@@ -46,10 +46,9 @@ const BUDGETS = {
     '/friends/[id]/journey/[planet]/page': 230,
     '/journey/system/page': 230,
     '/journey/[planet]/page': 230,
-    // Tuần lễ Ba Vật Thể: the lab draws on a 2D canvas (integrator in the page, no network); three.js only after "Xem 3D".
+    // Phòng thí nghiệm quỹ đạo: a 2D canvas (integrator in the page, no network); three.js only after "Xem 3D".
     '/journey/system/lab/page': 230,
     '/friends/[id]/journey/system/lab/page': 230,
-    '/events/tuan-le-ba-vat-the/page': 230,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     '/studio/page': 230,
     '/gamification/page': 210,

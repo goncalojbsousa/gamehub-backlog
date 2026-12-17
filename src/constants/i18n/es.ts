@@ -5100,14 +5100,10 @@ const es: Catalogue = {
         "Yo estuve allí",
     "badge.astroThere.desc":
         "Abre la escena 3D a tiempo en {target} eventos celestes",
-    "tb.week.title":
-        "Semana de los Tres Cuerpos: el problema que Newton no terminó",
-    "tb.week.card":
-        "11–17 ene 2027 · Laboratorio de tres cuerpos, cuánto tarda la luz, la pregunta de Chíp · insignia Guardián de Órbitas",
     "badge.orbitKeeper.name":
         "Guardián de Órbitas",
     "badge.orbitKeeper.desc":
-        "Haz las {target} misiones de la Semana de los Tres Cuerpos",
+        "Haz los {target} pasos del laboratorio de órbitas, del 3 al 10 de enero de 2027",
     "tb.light.title":
         "Cuánto tarda la luz",
     "tb.light.sec":
@@ -5117,17 +5113,17 @@ const es: Catalogue = {
     "tb.light.hm":
         "{h} h {m} min",
     "tb.signal.group":
-        "La señal de tu grupo desde {stage} tarda {time} en llegar a la Tierra.",
+        "Tu grupo está en {stage}: la luz de allí tarda {time} en llegar a la Tierra.",
     "tb.signal.solo":
-        "La señal de tu nave desde {stage} tarda {time} en llegar a la Tierra.",
+        "Tu nave está en {stage}: la luz de allí tarda {time} en llegar a la Tierra.",
     "tb.signal.earthGroup":
-        "Tu grupo está en la Tierra: la señal llega al instante.",
+        "Tu grupo está en la Tierra: la luz del Sol tarda unos 8 minutos en llegar.",
     "tb.signal.earthSolo":
-        "Tu nave está en la Tierra: la señal llega al instante.",
+        "Tu nave está en la Tierra: la luz del Sol tarda unos 8 minutos en llegar.",
     "tb.lab.short":
         "Laboratorio",
     "tb.lab.open":
-        "Laboratorio de tres cuerpos",
+        "Laboratorio de órbitas",
 };
 
 export default es;

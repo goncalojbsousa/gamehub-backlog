@@ -17,10 +17,6 @@ import { Passport } from './passport';
 import { MomentHost } from './moment-host';
 import { JourneyShare } from './journey-share';
 import { useJourney } from './use-journey';
-import dynamic from 'next/dynamic';
-
-/** Tuần lễ Ba Vật Thể: Chíp's Fermi question, loaded only at the last stage. */
-const FermiCard = dynamic(() => import('@/src/components/three-body/fermi-card').then((m) => m.FermiCard), { ssr: false });
 import type { StampOut } from './model';
 
 interface ApiGroup {
@@ -96,8 +92,6 @@ export function MyJourney() {
                             </section>
                         </div>
                     </div>
-                    {/* Tuần lễ Ba Vật Thể · Chíp's Fermi question at the last stage (the Sun) and once the season is done. */}
-                    {data.current === null || data.current === 10 ? <div className="mt-4"><FermiCard headingId="jr-fermi" /></div> : null}
                     <MomentHost data={data} base="" markSeen={markSeen} />
                     {sharing ? <JourneyShare ship={data.ship} stamp={sharing} onClose={() => setSharing(null)} /> : null}
                 </>

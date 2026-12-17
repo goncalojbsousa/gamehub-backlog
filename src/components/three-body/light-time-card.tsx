@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * Tuần lễ Ba Vật Thể · "Ánh sáng đi bao lâu": for each body of the journey, how long its light (or a
+ * Phòng thí nghiệm quỹ đạo · "Ánh sáng đi bao lâu": for each body of the journey, how long its light (or a
  * ship's radio signal) takes to reach the Earth today, from the true distance (NASA JPL elements).
- * Tapping a body counts the LIGHT mission during the week.
+ * Tapping a body counts the LIGHT step from 03 to 10/01/2027.
  */
 
 import { useCopy } from './use-copy';

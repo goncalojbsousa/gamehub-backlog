@@ -5100,14 +5100,10 @@ const fr: Catalogue = {
         "J’y étais",
     "badge.astroThere.desc":
         "Ouvrir la scène 3D à l’heure pour {target} événements célestes",
-    "tb.week.title":
-        "Semaine des trois corps : le problème que Newton n’a pas fini",
-    "tb.week.card":
-        "11–17 janv. 2027 · Labo des trois corps, temps de la lumière, question de Chíp · badge Gardien des orbites",
     "badge.orbitKeeper.name":
         "Gardien des orbites",
     "badge.orbitKeeper.desc":
-        "Faites les {target} missions de la Semaine des trois corps",
+        "Faites les {target} étapes du labo des orbites, du 3 au 10 janvier 2027",
     "tb.light.title":
         "Le temps de la lumière",
     "tb.light.sec":
@@ -5117,17 +5113,17 @@ const fr: Catalogue = {
     "tb.light.hm":
         "{h} h {m} min",
     "tb.signal.group":
-        "Le signal de votre groupe depuis {stage} met {time} à atteindre la Terre.",
+        "Votre groupe est à {stage} : la lumière de là-bas met {time} à atteindre la Terre.",
     "tb.signal.solo":
-        "Le signal de votre vaisseau depuis {stage} met {time} à atteindre la Terre.",
+        "Votre vaisseau est à {stage} : la lumière de là-bas met {time} à atteindre la Terre.",
     "tb.signal.earthGroup":
-        "Votre groupe est sur Terre : le signal arrive tout de suite.",
+        "Votre groupe est sur Terre : la lumière du Soleil met environ 8 minutes à arriver.",
     "tb.signal.earthSolo":
-        "Votre vaisseau est sur Terre : le signal arrive tout de suite.",
+        "Votre vaisseau est sur Terre : la lumière du Soleil met environ 8 minutes à arriver.",
     "tb.lab.short":
         "Labo",
     "tb.lab.open":
-        "Labo des trois corps",
+        "Labo des orbites",
 };
 
 export default fr;

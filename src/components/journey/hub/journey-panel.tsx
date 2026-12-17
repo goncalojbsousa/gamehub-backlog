@@ -55,7 +55,7 @@ export function JourneyPanel({ data, base, passportHref, playHref = '/daily', he
                     <p className="text-xs text-color_text_sec">{detail}</p>
                 </div>
             </div>
-            {/* Tuần lễ Ba Vật Thể · "Ánh sáng đi bao lâu": the ship's signal from its stage, today's true distance. */}
+            {/* Phòng thí nghiệm quỹ đạo · "Ánh sáng đi bao lâu": light from the ship's stage, today's true distance. */}
             <SignalLine id={current ? stageId(current) : 'sun'} group={group} />
 
             {current !== null ? (

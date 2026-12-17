@@ -1,5 +1,5 @@
 /**
- * Tuần lễ Ba Vật Thể · "Ánh sáng đi bao lâu" (docs/nghiep-vu/27-tuan-le-ba-vat-the.md).
+ * Phòng thí nghiệm quỹ đạo · "Ánh sáng đi bao lâu" (docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md).
  *
  * How long light (or a radio signal: the same speed) takes from a body of the journey to the Earth
  * today, from the true distance of src/lib/journey/ephemeris.ts (NASA JPL elements). Pure maths.

@@ -5100,14 +5100,10 @@ const ja: Catalogue = {
         "その場にいた",
     "badge.astroThere.desc":
         "{target} 回の天体イベントで時間どおりに3Dを開く",
-    "tb.week.title":
-        "三体問題ウィーク：ニュートンが解ききれなかった問題",
-    "tb.week.card":
-        "2027年1月11〜17日 · 三体問題の実験室、光が届く時間、チップの質問 · 「軌道マスター」バッジ",
     "badge.orbitKeeper.name":
         "軌道マスター",
     "badge.orbitKeeper.desc":
-        "三体問題ウィークの{target}つのミッションをすべてやる",
+        "2027年1月3日〜10日に、軌道の実験室の{target}つをすべてやる",
     "tb.light.title":
         "光が届くまで",
     "tb.light.sec":
@@ -5117,17 +5113,17 @@ const ja: Catalogue = {
     "tb.light.hm":
         "{h}時間{m}分",
     "tb.signal.group":
-        "グループの{stage}からの信号が地球に届くまで {time}。",
+        "グループは{stage}にいます：そこからの光が地球に届くまで {time}。",
     "tb.signal.solo":
-        "あなたの船の{stage}からの信号が地球に届くまで {time}。",
+        "あなたの船は{stage}にいます：そこからの光が地球に届くまで {time}。",
     "tb.signal.earthGroup":
-        "グループは地球にいます：信号はすぐ届きます。",
+        "グループは地球にいます：太陽の光がここに届くまで約8分。",
     "tb.signal.earthSolo":
-        "あなたの船は地球にいます：信号はすぐ届きます。",
+        "あなたの船は地球にいます：太陽の光がここに届くまで約8分。",
     "tb.lab.short":
         "実験室",
     "tb.lab.open":
-        "三体問題の実験室",
+        "軌道の実験室",
 };
 
 export default ja;

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Tuần lễ Ba Vật Thể · the lab in 3D, loaded only after "Xem 3D": the same paths and bodies as the
+ * Phòng thí nghiệm quỹ đạo · the lab in 3D, loaded only after "Xem 3D": the same paths and bodies as the
  * 2D canvas (Z up, the X·Y·Z axes of the Solar System pages through the centre of mass), with a
  * camera that turns freely. The numbers come from the 2D page's run; nothing is worked out here.
  */

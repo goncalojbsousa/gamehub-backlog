@@ -53,7 +53,7 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     if (input.kind === 'ASTRO' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableMoment(playerId, input.score)))) {
         return { ok: false, error: 'share.astro_moment' };
     }
-    // Tuần lễ Ba Vật Thể: an orbit card names the player's own "ThreeBodyRun" row in `score`.
+    // Phòng thí nghiệm quỹ đạo: an orbit card names the player's own "OrbitLabRun" row in `score`.
     if (input.kind === 'ORBIT' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableRun(playerId, input.score)))) {
         return { ok: false, error: 'share.orbit_run' };
     }

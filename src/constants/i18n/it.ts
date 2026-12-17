@@ -5100,14 +5100,10 @@ const it: Catalogue = {
         "Io c’ero",
     "badge.astroThere.desc":
         "Apri la scena 3D in orario per {target} eventi celesti",
-    "tb.week.title":
-        "Settimana dei tre corpi: il problema che Newton non finì",
-    "tb.week.card":
-        "11–17 gen 2027 · Laboratorio dei tre corpi, quanto viaggia la luce, la domanda di Chíp · distintivo Custode delle orbite",
     "badge.orbitKeeper.name":
         "Custode delle orbite",
     "badge.orbitKeeper.desc":
-        "Completa le {target} missioni della Settimana dei tre corpi",
+        "Completa i {target} passi del laboratorio delle orbite, dal 3 al 10 gennaio 2027",
     "tb.light.title":
         "Quanto ci mette la luce",
     "tb.light.sec":
@@ -5117,17 +5113,17 @@ const it: Catalogue = {
     "tb.light.hm":
         "{h} h {m} min",
     "tb.signal.group":
-        "Il segnale del tuo gruppo da {stage} impiega {time} per arrivare sulla Terra.",
+        "Il tuo gruppo è su {stage}: la luce da lì impiega {time} per arrivare sulla Terra.",
     "tb.signal.solo":
-        "Il segnale della tua nave da {stage} impiega {time} per arrivare sulla Terra.",
+        "La tua nave è su {stage}: la luce da lì impiega {time} per arrivare sulla Terra.",
     "tb.signal.earthGroup":
-        "Il tuo gruppo è sulla Terra: il segnale arriva subito.",
+        "Il tuo gruppo è sulla Terra: la luce del Sole arriva qui in circa 8 minuti.",
     "tb.signal.earthSolo":
-        "La tua nave è sulla Terra: il segnale arriva subito.",
+        "La tua nave è sulla Terra: la luce del Sole arriva qui in circa 8 minuti.",
     "tb.lab.short":
         "Laboratorio",
     "tb.lab.open":
-        "Laboratorio dei tre corpi",
+        "Laboratorio delle orbite",
 };
 
 export default it;

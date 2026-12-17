@@ -4,7 +4,7 @@ import { ORBIT_MOTTO, type OrbitCard } from '@/src/lib/astro/orbit-copy';
 import { PRESETS, runAll, type BodyInit, type PresetId } from '@/src/lib/astro/three-body';
 
 /**
- * Tuần lễ Ba Vật Thể · the picture of an orbit card (1200×630): the paths the three bodies took,
+ * Phòng thí nghiệm quỹ đạo · the picture of an orbit card (1200×630): the paths the three bodies took,
  * worked out again on the server from the run's starting bodies with the lab's own integrator,
  * seen from above (X right, Y up), scaled to fit.
  */
