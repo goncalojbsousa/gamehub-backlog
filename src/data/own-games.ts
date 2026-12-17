@@ -8,7 +8,8 @@ import type { PlayComboGame } from './playcombo';
  * The URL is a path on this site. GameCuration rows (skills, hasResultSdk) come
  * from migrations 20261217090000_own_games, 20261224090000_own_game_snow_plow and
  * 20261226090000_own_games_batch2 (docs/nghiep-vu/21-game-tu-lam-dot-2.md).
- * 'g9k-dau-phao-tuyet' (docs/nghiep-vu/24-game-ban-tuyet-noel.md) has no row yet.
+ * 'g9k-dau-phao-tuyet' has its row in 20261231100000_own_game_snow_duel and
+ * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -131,6 +132,14 @@ export const ownGames: PlayComboGame[] = [
         description: 'Chạm lần lượt từ 1 đến 25 trên lưới xáo trộn càng nhanh càng tốt. Chạm nhầm bị cộng 2 giây. Rèn mắt và sự tập trung. Number order game.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-gap-chuoi',
+        title: 'Gấp chuỗi',
+        url: '/g/gap-chuoi.html',
+        image: '/g/covers/gap-chuoi.png',
+        description: 'Kéo và xoay chuỗi hạt trên lưới để giấu các hạt cam sợ nước vào trong, cho chúng chạm nhau. 11 màn, từ 8 hạt tới các chuỗi chuẩn của giới khoa học. 2D folding puzzle (HP model).',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -193,6 +202,21 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-ran-san-moi': ['REFLEX'],
     'g9k-do-min': ['LOGIC'],
     'g9k-noi-so': ['REFLEX', 'MATH'],
+    'g9k-gap-chuoi': ['LOGIC'],
+};
+
+/**
+ * Real citizen-science games offered under one of our own games (rule "Không nói
+ * quá", docs/quy-tac/01-san-pham.md): our game is a simple model and adds nothing
+ * to research; these outside games are where players do help real science.
+ * Shown on the Game9K page, never inside the game frame.
+ */
+export const OWN_GAME_SCIENCE_LINKS: Readonly<Record<string, ReadonlyArray<{ name: string; url: string }>>> = {
+    'g9k-gap-chuoi': [
+        { name: 'Foldit', url: 'https://fold.it/' },
+        { name: 'Eterna', url: 'https://eternagame.org/' },
+        { name: 'Phylo', url: 'https://phylo.cs.mcgill.ca/' },
+    ],
 };
 
 /**
