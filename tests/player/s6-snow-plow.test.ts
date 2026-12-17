@@ -28,7 +28,8 @@ test('the snow plow files exist, with three.js r128 and its licence kept on the 
 test('the page loads only files from this site, in order: g9k.js, three.js, the game', () => {
     const html = read('public/g/snow-plow.html');
     const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'vendor/three-r128.min.js', 'snow-plow.js']);
+    // realtime-config.js: a few lines of settings (the co-op switch); it makes no request.
+    assert.deepEqual(scripts, ['g9k.js', 'realtime-config.js', 'vendor/three-r128.min.js', 'snow-plow.js']);
     assert.match(html, /<link rel="preload" href="vendor\/three-r128\.min\.js" as="script"/);
     assert.match(html, /<html lang="vi">/);
     for (const f of FILES) {
@@ -39,13 +40,51 @@ test('the page loads only files from this site, in order: g9k.js, three.js, the 
     }
 });
 
-test('no multiplayer, server, storage or AI code came along', () => {
+test('no server, AI or tracking code came along; the only storage is the nickname', () => {
     for (const f of FILES) {
         const text = read(f);
-        for (const banned of [/WebSocket/, /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /EventSource/, /localStorage/, /sessionStorage/, /\bmpSend/, /gemini|genai/i, /\/src\/qr\.ts/, /join code|room code|mp-modal/i]) {
+        for (const banned of [/WebSocket/, /XMLHttpRequest/, /sendBeacon/, /EventSource/, /sessionStorage/, /gemini|genai/i, /\/src\/qr\.ts/, /mp-modal/i]) {
             assert.doesNotMatch(text, banned, `${f} still has ${banned}`);
         }
     }
+    const js = read('public/g/snow-plow.js');
+    // S11: one same-origin read (is the player in a friend group?) and one stored value (their nickname).
+    assert.deepEqual([...js.matchAll(/\bfetch\s*\(\s*'([^']+)'/g)].map((m) => m[1]), ['/api/friends']);
+    assert.equal(js.match(/\bfetch\s*\(/g)?.length, 1);
+    assert.deepEqual([...new Set([...js.matchAll(/localStorage\.(?:get|set)Item\((\w+)/g)].map((m) => m[1]))], ['COOP_NAME_KEY']);
+});
+
+test('S11 · playing together loads on demand and talks only to the Supabase project in realtime-config.js', () => {
+    const js = read('public/g/snow-plow.js');
+    // Not in the page's first load: loaded when the player opens a room.
+    assert.doesNotMatch(read('public/g/snow-plow.html'), /snow-plow-net|qrcode/);
+    for (const f of ['snow-plow-net.js', 'vendor/qrcode-generator.min.js']) {
+        assert.match(js, new RegExp(`loadScript\\('${f.replace(/[.]/g, '\\.')}'\\)`), f);
+        assert.ok(existsSync(`public/g/${f}`), f);
+    }
+    assert.match(read('public/g/vendor/qrcode-generator.LICENSE.txt'), /MIT License[\s\S]*Kazuhiko Arase/);
+    const net = read('public/g/snow-plow-net.js');
+    assert.match(net, /new WebSocket\(/);
+    assert.doesNotMatch(net, /(?:https?:|wss?:)\/\//i, 'the address comes from realtime-config.js');
+    assert.doesNotMatch(net, /\bfetch\s*\(|XMLHttpRequest|localStorage/);
+    const cfg = read('public/g/realtime-config.js');
+    assert.match(cfg, /coopEnabled: (true|false),/);
+    assert.match(cfg, /url: 'https:\/\/[a-z0-9]+\.supabase\.co'/);
+    assert.match(cfg, /key: 'sb_publishable_[A-Za-z0-9_-]+'/);
+    assert.doesNotMatch(cfg, /service_role|sb_secret|eyJ/);
+    // The original's message types, as broadcast events; snow:carve, player:action and
+    // boss:damage ride inside player:update (fields c, x, h) to stay within the Realtime quota.
+    for (const t of ['room:join', 'room:init', 'player:update', 'world:sync', 'stage:change']) {
+        assert.ok(js.includes(`'${t}'`), t);
+    }
+    assert.match(js, /const COOP_TICK_MS = 250;/);
+    assert.match(js, /const COOP_WORLD_MS = 1000;/);
+    assert.doesNotMatch(js, /coopSend\('(?:snow:carve|player:action|boss:damage)'/);
+    // No free chat: the only text a player types is a nickname (≤ 16) and a room code.
+    const html = read('public/g/snow-plow.html');
+    assert.doesNotMatch(html, /<textarea/);
+    assert.deepEqual([...html.matchAll(/<input[^>]*id="([^"]+)"/g)].map((m) => m[1]), ['coop-name', 'coop-join']);
+    assert.match(html, /id="coop-name"[^>]*maxlength="16"/);
 });
 
 test('the game reports each round and its score to Game9K', () => {

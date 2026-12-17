@@ -59,7 +59,7 @@ const roadmapEntries: RoadmapEntry[] = [
   { id: '6.0.0', version: '6.0.0', date: '—', status: 'planned', category: 'major', counts: { features: 2, improvements: 0, fixes: 0 } },
   { id: '5.0.0', version: '5.0.0', date: '2027', status: 'in-progress', category: 'major', counts: { features: 5, improvements: 1, fixes: 0 } },
   { id: '4.0.0', version: '4.0.0', date: '2026-12-15', status: 'completed', category: 'major', counts: { features: 8, improvements: 3, fixes: 1 } },
-  { id: '2.0.0', version: '2.0.0', date: '2025-01-XX', status: 'completed', category: 'major', counts: { features: 12, improvements: 8, fixes: 4 } },
+  { id: '2.0.0', version: '2.0.0', date: '2025', status: 'completed', category: 'major', counts: { features: 12, improvements: 8, fixes: 4 } },
   { id: '1.0.0', version: '1.0.0', date: '2024-08-11', status: 'completed', category: 'major', counts: { features: 4, improvements: 3, fixes: 2 } },
   { id: 'beta-6', version: 'Beta 6.0', date: '2024-08-10', status: 'completed', category: 'minor', counts: { features: 3, improvements: 2, fixes: 0 } },
   { id: 'beta-5', version: 'Beta 5.0', date: '2024-08-09', status: 'completed', category: 'major', counts: { features: 4, improvements: 2, fixes: 2 } },

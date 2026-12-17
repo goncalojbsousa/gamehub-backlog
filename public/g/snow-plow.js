@@ -1521,7 +1521,7 @@
     function carveSnowAtWorldPos(worldPos, carveRadiusWorld, pushBerm = true, isNetworkCarve = false) {
       // Fix 3 Guard: If called during SELECT turntable preview (e.g. legacy 2.8 radius call),
       // NEVER carve a bare purple crater! Redirect to tiny 0.65 snow-footprint depression under the plow blade.
-      if (typeof matchState !== 'undefined' && matchState === 'SELECT') {
+      if (!isNetworkCarve && typeof matchState !== 'undefined' && matchState === 'SELECT') {
         return depressTurntableSnowFootprint(worldPos, 0.65);
       }
 
@@ -1594,6 +1594,8 @@
         snowBufferDirty = true;
         snowHeightAttr.needsUpdate = true;
       }
+      // Chơi cùng bạn: gửi chỗ vừa dọn cho cả phòng (tin snow:carve).
+      if (newlyCleared > 0 && !isNetworkCarve) coopQueueCarve(wx, wy, wz, carveRadiusWorld);
       // Return density-normalized cleared count (15000 / 135000 = 1/9) so snowball mass & star coin economy scale smoothly
       return newlyCleared > 0 ? Math.max(1, Math.round(newlyCleared * (15000 / TUFT_COUNT))) : 0;
     }
@@ -7369,6 +7371,12 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     }
 
     function selectPilot(pilotIdx, fromServer = false) {
+      const wantedPilot = ((pilotIdx % PILOT_CONFIGS.length) + PILOT_CONFIGS.length) % PILOT_CONFIGS.length;
+      if (!fromServer && coopPilotTaken(wantedPilot)) {
+        coopToast('Phi công này đang có bạn lái');
+        return;
+      }
+      if (!fromServer && coopShared() && (matchState === 'PLAYING' || matchState === 'COUNTDOWN')) return;
       selectedPilotIdx = ((pilotIdx % PILOT_CONFIGS.length) + PILOT_CONFIGS.length) % PILOT_CONFIGS.length;
       activeRacerIdx = selectedPilotIdx;
 
@@ -7428,6 +7436,13 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       document.querySelectorAll('.mp-pilot-choice').forEach((btn, idx) => {
         btn.classList.toggle('active', idx === activeRacerIdx);
       });
+      // player:select_pilot: phòng biết mình lái phi công nào (presence).
+      // Presence chỉ cập nhật khi người chơi dừng chọn (lướt ←/→ qua 4 phi công chỉ thành một lần).
+      if (!fromServer && mpState && mpState.room) {
+        window.clearTimeout(mpState.pilotTimer);
+        mpState.pilotTimer = window.setTimeout(() => { if (mpState.room) mpState.room.setMeta({ p: activeRacerIdx }); }, 700);
+      }
+      if (mpState && mpState.room) coopApplyRoster();
 
     }
 
@@ -7528,6 +7543,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
     function damageEnemy(enemy, dmg, attacker, isCounter = false, fromNetwork = false) {
       if (!enemy || !enemy.alive) return;
+      if (!fromNetwork && attacker && attacker.isPlayer) coopQueueEvent('h', [enemy.id, +dmg.toFixed(1), isCounter ? 1 : 0]);
       enemy.hp = Math.max(0, enemy.hp - dmg);
       enemy.hitFlashTimer = 0.28;
       if (attacker) {
@@ -7583,6 +7599,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       racer.dashAttackTimer = 0.42;
       racer.dashCooldown = 0.95;
+      if (!fromNetwork && racer.isPlayer) coopQueueEvent('x', 'SMASH');
 
 
       const mult = getSnowballDamageMultiplier(racer);
@@ -7635,6 +7652,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       racer.abilityActiveTimer = 3.8;
       racer.abilityCooldown = 6.5;
+      if (!fromNetwork && racer.isPlayer) coopQueueEvent('x', 'SPECIAL');
 
 
       const specialDmg = getMeasuredSpecialDamage(racer);
@@ -7738,7 +7756,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           stageIndex = 1;
           loopCount++;
         }
+        coopSend('stage:change', { st: stageIndex, lp: loopCount, th: (stageIndex - 1) % PLANET_THEMES.length, reset: 1 });
       }
+      if (mpState) mpState.carvedLog.length = 0;
       switchPlanetTheme((stageIndex - 1) % PLANET_THEMES.length);
       resetAllPlanetSnow();
 
@@ -7966,8 +7986,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
             throttle = 0;
           }
         } else if (racer.isRemotePlayer) {
-          // (Bản gốc: bạn chơi qua mạng. Game9K chỉ một người chơi nên nhánh này không chạy.)
-          if (racer.targetNormal && racer.targetForward) {
+          // Bạn chơi cùng qua mạng: nội suy giữa hai tin (DOMAIN 11, coopFollowPose).
+          if (!coopFollowPose(racer) && racer.targetNormal && racer.targetForward) {
             racer.normal.lerp(racer.targetNormal, Math.min(1.0, dt * 14.0)).normalize();
             racer.forward.lerp(racer.targetForward, Math.min(1.0, dt * 14.0)).normalize();
             orthogonalizeForward(racer.normal, racer.forward);
@@ -7982,7 +8002,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           continue;
         } else if (typeof mpState !== 'undefined' && mpState.connected && !mpState.isHost && mpState.players.length > 1) {
           // Non-host in multiplayer room: smoothly follow host-authoritative AI racer state
-          if (racer.targetNormal && racer.targetForward) {
+          if (!coopFollowPose(racer) && racer.targetNormal && racer.targetForward) {
             racer.normal.lerp(racer.targetNormal, Math.min(1.0, dt * 10.0)).normalize();
             racer.forward.lerp(racer.targetForward, Math.min(1.0, dt * 10.0)).normalize();
             orthogonalizeForward(racer.normal, racer.forward);
@@ -8447,9 +8467,11 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const snowPct = getSnowClearedPct();
       const stageReady = isStageClearReady();
       if (progressTextEl) {
+        // Màn hẹp (điện thoại dọc): chữ ngắn để vẫn thấy đủ "x% / 90%" cạnh đồng hồ và "Trùm".
+        const snowWord = window.innerWidth <= 420 ? 'Tuyết' : 'Tuyết đã dọn';
         progressTextEl.textContent = snowPct < REQUIRED_SNOW_CLEAR_PCT
-          ? `Tuyết đã dọn ${snowPct}% / ${REQUIRED_SNOW_CLEAR_PCT}%`
-          : `Tuyết đã dọn ${snowPct}% / 100%`;
+          ? `${snowWord} ${snowPct}% / ${REQUIRED_SNOW_CLEAR_PCT}%`
+          : `${snowWord} ${snowPct}% / 100%`;
       }
       if (progressFillEl) progressFillEl.style.width = `${Math.min(100, Math.round((snowPct / REQUIRED_SNOW_CLEAR_PCT) * 100))}%`;
       if (bossBadgeEl) bossBadgeEl.textContent = `Trùm: ${stageBossKilled}/${stageBossTotal}`;
@@ -8532,7 +8554,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
                 <div class="racer-identity">
                   <div class="racer-name-line">
                     <span style="font-size: 16px; line-height: 1;">${safeIcon}</span>
-                    ${isHumanOnline ? '<span class="racer-online-dot" title="Bạn"></span>' : ''}
+                    ${isHumanOnline ? '<span class="racer-online-dot" title="Người chơi"></span>' : ''}
+                    <span class="racer-who ${isHumanOnline ? '' : 'is-bot'}">${r.isPlayer ? 'Bạn' : r.isRemotePlayer ? escapeHtml(r.remoteName || 'Bạn') : 'máy'}</span>
                     ${isLeader ? '<span class="leader-crown-badge">👑</span>' : ''}
                   </div>
                 </div>
@@ -8550,7 +8573,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       for (let i = 0; i < racersList.length; i++) {
         const r = racersList[i];
         if (!r.friendTagEl) continue;
-        if (!r.isRemotePlayer || matchState !== 'PLAYING') {
+        // Game9K: phi công máy cũng có nhãn "máy" trên đầu, để không ai tưởng là người thật.
+        if (r.isPlayer || matchState !== 'PLAYING') {
           r.friendTagEl.style.opacity = '0';
           continue;
         }
@@ -8559,7 +8583,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         if (_screenProj.visible) {
           r.friendTagEl.style.opacity = '1';
           r.friendTagEl.style.transform = `translate3d(${_screenProj.x}px, ${_screenProj.y}px, 0) translate(-50%, -100%)`;
-          r.friendTagEl.textContent = `${r.icon} ${r.remoteName || ''} · ⚪${r.snowballRadius.toFixed(1)}m`;
+          r.friendTagEl.classList.toggle('is-bot', !r.isRemotePlayer);
+          r.friendTagEl.textContent = r.isRemotePlayer ? `${r.icon} ${r.remoteName || ''} · ⚪${r.snowballRadius.toFixed(1)}m` : `${r.icon} máy`;
         } else {
           r.friendTagEl.style.opacity = '0';
         }
@@ -8761,6 +8786,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         audio.init();
         const pIdx = parseInt(chip.getAttribute('data-planet') || '0', 10);
         switchPlanetTheme(pIdx);
+        coopSend('stage:change', { st: stageIndex, lp: loopCount, th: pIdx, reset: 0 });
       });
     });
 
@@ -8903,6 +8929,11 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     });
 
     window.addEventListener('keydown', (e) => {
+      if (coopPanelOpen()) {
+        // Bảng "Chơi cùng bạn" đang mở: phím không lái xe; Esc đóng bảng.
+        if (e.key === 'Escape') coopShowPanel(false);
+        return;
+      }
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       audio.init();
       const code = e.code;
@@ -9032,11 +9063,811 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
     /********************************************************************
-     * DOMAIN 11 (Game9K): MỘT NGƯỜI CHƠI. Bản gốc có phòng chơi nhiều người
-     * qua máy chủ; Game9K gỡ toàn bộ phần đó. Còn lại: trạng thái rỗng để mã
-     * cũ hỏi tới không lỗi, và cách xếp giao diện cho điện thoại.
+     * DOMAIN 11 (Game9K): CHƠI CÙNG BẠN, tối đa 4 người một phòng.
+     * Bản gốc đi qua máy chủ riêng (server.ts); Game9K chạy trên
+     * Vercel nên phòng đi qua Supabase Realtime (snow-plow-net.js, chỉ tải khi
+     * vào phòng). Tên tin giữ như bản gốc: room:join/room:init, player:update,
+     * player:action, snow:carve, boss:damage, world:sync (chỉ chủ phòng),
+     * stage:change; player:select_pilot là cập nhật presence.
+     * Chủ phòng = người vào sớm nhất còn ở lại; chủ phòng điều khiển trùm và
+     * các phi công máy, như bản gốc. Mỗi người vẫn chơi lượt 3 phút của mình và
+     * báo điểm riêng qua G9K. Mất mạng: tự về chơi một mình, lượt không mất.
+     * docs/nghiep-vu/18-game-xe-ui-tuyet.md mục 8.
      ********************************************************************/
-    const mpState = { connected: false, isHost: true, players: [] };
+    var mpState = {
+      connected: false,
+      isHost: true,
+      clientId: null,
+      hostId: null,
+      roomCode: '',
+      room: null,
+      players: [], // [{ id, name, pilotIdx }], gồm cả mình
+      pendingSnowSpots: [],
+      pendingActions: [],
+      pendingHits: [],
+      carvedLog: [],
+      lastTick: 0,
+      lastKey: '',
+      lastWorld: 0,
+      lastWorldSent: { b: {}, ai: {} },
+      askedInit: false,
+      busyUntil: 0,
+      pilotTimer: 0,
+    };
+    // Nhịp mạng (mục 13.4 của tài liệu: hạn mức Supabase Realtime).
+    const COOP_TICK_MS = 250;
+    const COOP_IDLE_MS = 2000;
+    const COOP_WORLD_MS = 1000;
+    const COOP_TICK_SPOTS = 40;
+    const COOP_INIT_SPOTS = 900;
+    const COOP_PLAY_PATH = '/play/g9k-xe-ui-tuyet';
+    // Chỉ cho test đo lưu lượng (tests/coop): ?net=local&draw=0 bỏ bước vẽ, mọi logic game vẫn chạy.
+    // Không có tác dụng với Supabase thật.
+    const COOP_BUSY_TEXT = 'Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé';
+    // Công tắc trong public/g/realtime-config.js (tải trước game): false = ẩn mọi nút "Chơi cùng bạn".
+    const COOP_ENABLED = !window.G9K_REALTIME || window.G9K_REALTIME.coopEnabled !== false;
+    const COOP_NAME_KEY = 'g9k-snowplow-name';
+    const coopEls = {
+      panel: document.getElementById('coop-panel'),
+      status: document.getElementById('coop-status'),
+      code: document.getElementById('coop-code'),
+      qr: document.getElementById('coop-qr'),
+      link: document.getElementById('coop-link'),
+      name: document.getElementById('coop-name'),
+      count: document.getElementById('coop-count'),
+      roster: document.getElementById('coop-roster'),
+      group: document.getElementById('coop-group'),
+      send: document.getElementById('coop-send'),
+      pill: document.getElementById('coop-pill'),
+      pillText: document.getElementById('coop-pill-text'),
+      toast: document.getElementById('coop-toast'),
+      joinForm: document.getElementById('coop-join-form'),
+      joinInput: document.getElementById('coop-join'),
+      leave: document.getElementById('coop-leave'),
+      lbTitle: document.querySelector('#standings-toggle-btn span'),
+    };
+    const coopNet = (() => {
+      let params = new URLSearchParams(location.search);
+      try {
+        // Trang /play/... của Game9K bọc game trong iframe cùng nguồn: đọc ?room= của trang ngoài.
+        if (!params.has('room') && window.parent !== window) params = new URLSearchParams(window.parent.location.search);
+      } catch (_e) { /* khác nguồn: chỉ đọc link của chính game */ }
+      return { room: params.get('room') || '', net: params.get('net') === 'local' ? 'local' : 'supabase', name: params.get('name') || '' };
+    })();
+    const COOP_NO_DRAW = coopNet.net === 'local' && /[?&]draw=0\b/.test(location.search);
+    let coopScripts = null;
+    let coopToastTimer = 0;
+    let coopGroup = null;
+
+    /** Hai đối tượng có thể chưa kịp tạo khi mã cũ hỏi tới: luôn kiểm tra qua đây. */
+    function coopShared() {
+      return Boolean(mpState && mpState.connected && mpState.players.length > 1);
+    }
+
+    function coopToast(text) {
+      if (!coopEls.toast) return;
+      coopEls.toast.textContent = text;
+      coopEls.toast.classList.add('show');
+      window.clearTimeout(coopToastTimer);
+      coopToastTimer = window.setTimeout(() => coopEls.toast.classList.remove('show'), 3200);
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = false;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error(src));
+        document.head.appendChild(s);
+      });
+    }
+
+    function loadCoopScripts() {
+      if (!coopScripts) {
+        // realtime-config.js đã có trong trang (công tắc coopEnabled); ở đây chỉ phần mạng và QR.
+        coopScripts = Promise.all([
+          loadScript('snow-plow-net.js'),
+          loadScript('vendor/qrcode-generator.min.js'),
+        ]).catch((err) => {
+          coopScripts = null;
+          throw err;
+        });
+      }
+      return coopScripts;
+    }
+
+    function coopInviteUrl(code) {
+      return `${location.origin}${COOP_PLAY_PATH}?room=${encodeURIComponent(code)}`;
+    }
+
+    function coopDefaultName() {
+      let stored = '';
+      try { stored = localStorage.getItem(COOP_NAME_KEY) || ''; } catch (_e) { /* chế độ riêng tư */ }
+      const net = window.SnowPlowNet;
+      return (net && net.cleanName(coopNet.name || stored)) || `Bạn ${10 + Math.floor(Math.random() * 90)}`;
+    }
+
+    function coopSetStatus(text, warn = false) {
+      if (!coopEls.status) return;
+      coopEls.status.textContent = text;
+      coopEls.status.classList.toggle('is-warn', warn);
+    }
+
+    function coopPanelOpen() {
+      return Boolean(coopEls.panel && !coopEls.panel.hidden);
+    }
+
+    function coopShowPanel(show) {
+      if (!coopEls.panel) return;
+      coopEls.panel.hidden = !show;
+      if (show) {
+        releaseControlsSafe();
+        const close = document.getElementById('coop-close');
+        if (close) close.focus({ preventScroll: true });
+      }
+    }
+
+    function releaseControlsSafe() {
+      keysDown.up = keysDown.down = keysDown.left = keysDown.right = false;
+    }
+
+    function coopRenderShare() {
+      const code = mpState.roomCode;
+      if (coopEls.code) coopEls.code.textContent = code || '········';
+      const url = code ? coopInviteUrl(code) : '';
+      if (coopEls.link) coopEls.link.textContent = url;
+      if (coopEls.qr) {
+        coopEls.qr.innerHTML = '';
+        if (url && typeof window.qrcode === 'function') {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          coopEls.qr.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        }
+      }
+      if (coopEls.send) coopEls.send.hidden = typeof navigator.share !== 'function';
+    }
+
+    function coopRenderRoster() {
+      const list = mpState.players.length ? mpState.players : [{ id: 'local', name: coopEls.name ? coopEls.name.value : '', pilotIdx: activeRacerIdx }];
+      if (coopEls.count) coopEls.count.textContent = String(list.length);
+      if (coopEls.roster) {
+        coopEls.roster.innerHTML = list.map((p) => {
+          const cfg = PILOT_CONFIGS[p.pilotIdx] || PILOT_CONFIGS[0];
+          const self = p.id === mpState.clientId || p.id === 'local';
+          const host = p.id === mpState.hostId && list.length > 1;
+          const tag = [self ? 'Bạn' : '', host ? 'Chủ phòng' : ''].filter(Boolean).join(' · ');
+          return `<li class="${self ? 'is-self' : ''}"><span aria-hidden="true">${escapeHtml(cfg.icon)}</span><span>${escapeHtml(p.name)}</span><span class="coop-tag">${escapeHtml(tag)}</span></li>`;
+        }).join('');
+      }
+      const n = mpState.players.length;
+      if (coopEls.pill) {
+        coopEls.pill.hidden = !mpState.room;
+        coopEls.pill.classList.toggle('is-off', !mpState.connected);
+      }
+      if (coopEls.pillText) coopEls.pillText.textContent = mpState.connected ? `${mpState.roomCode} · ${Math.max(1, n)}/4` : `${mpState.roomCode} · đang nối lại`;
+      if (coopEls.lbTitle) coopEls.lbTitle.textContent = coopShared() ? `Bảng điểm phòng · ${n} người${n < 4 ? ` + ${4 - n} máy` : ''}` : 'Bảng điểm (bạn và 3 phi công máy)';
+      if (coopEls.joinForm) coopEls.joinForm.hidden = matchState === 'PLAYING' || matchState === 'COUNTDOWN';
+    }
+
+    /** Ghép người trong phòng vào 4 phi công: mình lái xe của mình, bạn lái xe của bạn, chỗ trống là máy lái. */
+    function coopApplyRoster() {
+      const remoteByPilot = new Map();
+      if (mpState.connected) {
+        mpState.players.forEach((p) => { if (p.id !== mpState.clientId) remoteByPilot.set(p.pilotIdx, p); });
+      }
+      racersList.forEach((r, idx) => {
+        if (idx === activeRacerIdx) {
+          r.isPlayer = true;
+          r.isRemotePlayer = false;
+          r.remotePlayerId = null;
+          r.remoteName = null;
+        } else if (remoteByPilot.has(idx)) {
+          const rem = remoteByPilot.get(idx);
+          if (!r.isRemotePlayer) {
+            r.targetNormal = r.targetNormal || r.normal.clone();
+            r.targetForward = r.targetForward || r.forward.clone();
+            r.targetNormal.copy(r.normal);
+            r.targetForward.copy(r.forward);
+          }
+          r.isPlayer = false;
+          r.isRemotePlayer = true;
+          r.remotePlayerId = rem.id;
+          r.remoteName = rem.name;
+          if (matchState !== 'SELECT') r.group.visible = true;
+        } else {
+          if (r.isRemotePlayer) {
+            // Bạn rời phòng: phi công máy lái tiếp từ chỗ xe đang đứng.
+            r.snowballRadius = 1.1;
+            r.peakSnowballRadius = 1.1;
+            r.score = 0;
+          }
+          r.isPlayer = false;
+          r.isRemotePlayer = false;
+          r.remotePlayerId = null;
+          r.remoteName = null;
+        }
+      });
+      coopRenderRoster();
+    }
+
+    function coopRacerOf(id) {
+      const p = mpState.players.find((x) => x.id === id);
+      if (!p) return null;
+      const r = racersList[p.pilotIdx];
+      return r && r.isRemotePlayer && r.remotePlayerId === id ? r : null;
+    }
+
+    function coopPilotTaken(idx) {
+      return coopShared() && mpState.players.some((p) => p.id !== mpState.clientId && p.pilotIdx === idx);
+    }
+
+    function coopSend(event, payload) {
+      if (!coopShared() || !mpState.room) return;
+      mpState.room.send(event, payload);
+    }
+
+    function coopResetToSolo() {
+      mpState.connected = false;
+      mpState.players = [];
+      mpState.hostId = null;
+      mpState.isHost = true;
+      mpState.pendingSnowSpots.length = 0;
+      mpState.pendingActions.length = 0;
+      mpState.pendingHits.length = 0;
+      racersList.forEach((r) => { r.netT0 = 0; });
+      coopApplyRoster();
+    }
+
+    /** Thanh địa chỉ của trang Game9K giữ ?room=MÃ: tải lại trang thì vào lại đúng phòng, chép link là link mời. */
+    function coopSyncParentUrl(code) {
+      try {
+        const w = window.parent !== window ? window.parent : window;
+        const url = new URL(w.location.href);
+        if (w !== window && !url.pathname.startsWith('/play/')) return;
+        if (code) url.searchParams.set('room', code);
+        else url.searchParams.delete('room');
+        if (url.href !== w.location.href) w.history.replaceState(w.history.state, '', url.href);
+      } catch (_e) { /* khác nguồn: bỏ qua */ }
+    }
+
+    function coopForget() {
+      coopSyncParentUrl('');
+      mpState.room = null;
+      mpState.roomCode = '';
+      mpState.clientId = null;
+      mpState.carvedLog.length = 0;
+      coopResetToSolo();
+      coopRenderShare();
+    }
+
+    function coopJoin(code) {
+      const net = window.SnowPlowNet;
+      if (!net) return;
+      if (mpState.room) mpState.room.leave();
+      coopForget();
+      const name = net.cleanName(coopEls.name && coopEls.name.value) || coopDefaultName();
+      if (coopEls.name) coopEls.name.value = name;
+      mpState.roomCode = code;
+      mpState.askedInit = false;
+      const room = new net.Room({ code, name, pilot: activeRacerIdx, net: coopNet.net, onEvent: coopOnEvent });
+      mpState.room = room;
+      mpState.clientId = room.id;
+      coopSyncParentUrl(code);
+      coopSetStatus('Đang vào phòng…');
+      coopRenderShare();
+      coopRenderRoster();
+      room.connect();
+    }
+
+    function coopOnEvent(type, a, b, c) {
+      const room = mpState.room;
+      if (!room) return;
+      if (type === 'live') {
+        coopSetStatus('Đã mở phòng. Gửi mã hoặc QR cho bạn.');
+      } else if (type === 'roster') {
+        const before = new Map(mpState.players.map((p) => [p.id, p]));
+        const wasHost = mpState.isHost;
+        mpState.connected = true;
+        mpState.hostId = a.hostId;
+        mpState.isHost = a.isHost;
+        mpState.players = a.members.map((m) => ({ id: m.id, name: m.n, pilotIdx: m.pilot }));
+        // Có người vào/ra: lần world:sync tới gửi đủ, không chỉ phần đổi.
+        mpState.lastWorldSent = { b: {}, ai: {} };
+        if (a.myPilot !== activeRacerIdx && matchState !== 'PLAYING' && matchState !== 'COUNTDOWN') {
+          selectPilot(a.myPilot, true);
+        }
+        coopApplyRoster();
+        const n = mpState.players.length;
+        coopSetStatus(n > 1 ? `Đang chơi cùng ${n - 1} bạn.` : 'Đã mở phòng. Gửi mã hoặc QR cho bạn.');
+        mpState.players.forEach((p) => {
+          if (p.id !== mpState.clientId && before.size && !before.has(p.id)) coopToast(`${(PILOT_CONFIGS[p.pilotIdx] || PILOT_CONFIGS[0]).icon} ${p.name} vào phòng`);
+        });
+        before.forEach((p, id) => {
+          if (id !== mpState.clientId && !mpState.players.some((x) => x.id === id)) coopToast(`${p.name} đã rời phòng`);
+        });
+        if (before.size && !wasHost && mpState.isHost && n > 1) coopToast('Bạn là chủ phòng mới');
+        // Người mới hỏi chủ phòng trạng thái hành tinh (màn, trùm, chỗ tuyết đã dọn).
+        if (!mpState.askedInit && !mpState.isHost && n > 1) {
+          mpState.askedInit = true;
+          room.send('room:join', {});
+        }
+      } else if (type === 'message') {
+        coopHandle(a, b, c);
+      } else if (type === 'full') {
+        coopForget();
+        coopSetStatus('Phòng đã đủ 4 người. Bạn chơi một mình hoặc mở phòng mới.', true);
+        coopToast('Phòng đầy (4/4)');
+      } else if (type === 'offline') {
+        coopResetToSolo();
+        mpState.room = room;
+        coopSetStatus('Mất kết nối, đang thử nối lại… Bạn vẫn chơi được.', true);
+        coopRenderRoster();
+      } else if (type === 'gone') {
+        coopForget();
+        coopSetStatus('Không nối lại được. Bạn chơi một mình, lượt vẫn tính điểm.', true);
+        coopToast('Mất kết nối: bạn chơi tiếp một mình');
+      } else if (type === 'busy') {
+        // Realtime từ chối vì hạn mức: chơi một mình, không nối lại; 2 phút sau mới cho mở phòng lại.
+        coopForget();
+        mpState.busyUntil = Date.now() + 120000;
+        coopSetStatus(COOP_BUSY_TEXT, true);
+        coopToast(COOP_BUSY_TEXT);
+      } else if (type === 'left') {
+        coopForget();
+      }
+    }
+
+    const coopNum = (v, lo, hi) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null;
+    };
+    const coopVec = (v) => (Array.isArray(v) && v.length === 3 && v.every((x) => Number.isFinite(Number(x))) ? v.map(Number) : null);
+
+    function coopCarve(x, y, z, r) {
+      const vec = coopCarve.v || (coopCarve.v = new THREE.Vector3());
+      vec.set(x, y, z);
+      carveSnowAtWorldPos(vec, r, true, true);
+      if (mpState.carvedLog.length < 1800) mpState.carvedLog.push([x, y, z, r]);
+    }
+
+    function coopSendInit(to) {
+      const bosses = enemiesList.map((e) => ({ id: e.id, hp: e.hp, alive: e.alive }));
+      const spots = mpState.carvedLog;
+      const parts = Math.max(1, Math.ceil(spots.length / COOP_INIT_SPOTS));
+      for (let i = 0; i < parts; i++) {
+        mpState.room.send('room:init', {
+          to,
+          part: i,
+          parts,
+          st: stageIndex,
+          lp: loopCount,
+          th: currentPlanetIdx,
+          b: i === 0 ? bosses : [],
+          s: spots.slice(i * COOP_INIT_SPOTS, (i + 1) * COOP_INIT_SPOTS),
+        });
+      }
+    }
+
+    /**
+     * Một tin "player:update" mỗi nhịp gộp mọi thứ của một người: vị trí, cấp máy,
+     * điểm, chỗ tuyết vừa ủi (bản gốc: snow:carve), cú ném/chiêu (player:action)
+     * và đòn trúng trùm (boss:damage). Giảm số tin cho hạn mức Realtime (mục 13.4).
+     */
+    function coopHandle(event, p, from) {
+      if (event === 'room:join') {
+        if (mpState.isHost) coopSendInit(from);
+        return;
+      }
+      if (event === 'room:init') {
+        if (p.to !== mpState.clientId || from !== mpState.hostId) return;
+        if (p.part === 0 && matchState !== 'PLAYING' && matchState !== 'COUNTDOWN') {
+          const st = coopNum(p.st, 1, 3) || 1;
+          const lp = coopNum(p.lp, 1, 99) || 1;
+          stageIndex = Math.round(st);
+          loopCount = Math.round(lp);
+          resetAllPlanetSnow();
+          spawnStageBosses(stageIndex, loopCount);
+          const th = coopNum(p.th, 0, PLANET_THEMES.length - 1);
+          if (th !== null) switchPlanetTheme(Math.round(th));
+          mpState.carvedLog.length = 0;
+        }
+        if (Array.isArray(p.b)) applyBossSyncList(p.b.slice(0, 8), 0);
+        coopCarveList(p.s, COOP_INIT_SPOTS);
+        return;
+      }
+      if (event === 'player:update') {
+        const r = coopRacerOf(from);
+        const n = coopVec(p.n);
+        const f = coopVec(p.f);
+        if (!r || !n || !f) return;
+        coopSetPose(r, n, f, COOP_TICK_MS);
+        r.speed = coopNum(p.s, -50, 50) || 0;
+        r.rigTier = coopNum(p.r, 1, 6) || 1;
+        r.speedTier = coopNum(p.st, 1, 6) || 1;
+        r.snowballRadius = coopNum(p.b, 0.5, 30) || 1.1;
+        r.peakSnowballRadius = coopNum(p.pb, 0.5, 30) || r.snowballRadius;
+        r.score = Math.round(coopNum(p.sc, 0, 1e7) || 0);
+        r.bossKills = Math.round(coopNum(p.k, 0, 999) || 0);
+        r.dashAttackTimer = coopNum(p.d, 0, 5) || 0;
+        r.abilityActiveTimer = coopNum(p.a, 0, 10) || 0;
+        // snow:carve của bản gốc
+        coopCarveList(p.c, COOP_TICK_SPOTS);
+        // player:action của bản gốc
+        if (Array.isArray(p.x)) p.x.slice(0, 4).forEach((a) => {
+          if (a === 'SMASH') triggerUniversalSmash(r, true);
+          else if (a === 'SPECIAL') triggerPilotSpecial(r, true);
+        });
+        // boss:damage của bản gốc: [id trùm, sát thương, phản đòn]
+        if (Array.isArray(p.h)) p.h.slice(0, 8).forEach((hit) => {
+          const enemy = Array.isArray(hit) ? enemiesList.find((e) => e.id === hit[0]) : null;
+          const dmg = Array.isArray(hit) ? coopNum(hit[1], 0, 5000) : null;
+          if (enemy && enemy.alive && dmg) damageEnemy(enemy, dmg, r, Boolean(hit[2]), true);
+        });
+        return;
+      }
+      if (event === 'world:sync') {
+        if (from !== mpState.hostId || mpState.isHost) return;
+        if (Array.isArray(p.b)) applyBossSyncList(p.b.slice(0, 8), COOP_WORLD_MS);
+        if (Array.isArray(p.ai)) p.ai.slice(0, 4).forEach((ai) => {
+          const r = racersList[ai && ai.i];
+          const n = coopVec(ai && ai.n);
+          const f = coopVec(ai && ai.f);
+          if (!r || r.isPlayer || r.isRemotePlayer || !n || !f) return;
+          coopSetPose(r, n, f, COOP_WORLD_MS);
+          if (ai.s !== undefined) r.speed = coopNum(ai.s, -50, 50) || 0;
+          if (ai.r !== undefined) r.rigTier = coopNum(ai.r, 1, 6) || 1;
+          if (ai.b !== undefined) r.snowballRadius = coopNum(ai.b, 0.5, 30) || 1.1;
+          if (ai.sc !== undefined) r.score = Math.round(coopNum(ai.sc, 0, 1e7) || 0);
+        });
+        return;
+      }
+      if (event === 'stage:change') {
+        const th = coopNum(p.th, 0, PLANET_THEMES.length - 1);
+        if (p.reset) {
+          stageIndex = Math.round(coopNum(p.st, 1, 3) || 1);
+          loopCount = Math.round(coopNum(p.lp, 1, 99) || 1);
+          mpState.carvedLog.length = 0;
+          advanceToNextStage(true);
+        } else if (th !== null) {
+          switchPlanetTheme(Math.round(th));
+        }
+      }
+    }
+
+    function coopCarveList(list, max) {
+      if (!Array.isArray(list)) return;
+      list.slice(0, max).forEach((s) => {
+        const v = coopVec(Array.isArray(s) ? s.slice(0, 3) : null);
+        const r = Array.isArray(s) ? coopNum(s[3], 0.1, 12) : null;
+        if (v && r) coopCarve(v[0], v[1], v[2], r);
+      });
+    }
+
+    /**
+     * Nội suy ở phía nhận: tin tới 4 lần/giây (bạn) hoặc 1 lần/giây (phi công máy
+     * của chủ phòng); xe đi mượt từ chỗ đang thấy tới chỗ mới trong đúng một nhịp.
+     */
+    function coopSetPose(r, n, f, ms) {
+      r.netFromN = (r.netFromN || r.normal.clone()).copy(r.normal);
+      r.netFromF = (r.netFromF || r.forward.clone()).copy(r.forward);
+      r.targetNormal.set(n[0], n[1], n[2]).normalize();
+      r.targetForward.set(f[0], f[1], f[2]).normalize();
+      r.netT0 = performance.now();
+      r.netDur = ms;
+    }
+
+    /** Gọi mỗi khung cho xe của bạn và phi công máy theo chủ phòng; false nếu chưa có tin nào. */
+    function coopFollowPose(r) {
+      if (!r.netT0) return false;
+      const t = Math.min(1, (performance.now() - r.netT0) / r.netDur);
+      r.normal.copy(r.netFromN).lerp(r.targetNormal, t).normalize();
+      r.forward.copy(r.netFromF).lerp(r.targetForward, t).normalize();
+      orthogonalizeForward(r.normal, r.forward);
+      return true;
+    }
+
+    function applyBossSyncList(bosses, ms) {
+      for (let i = 0; i < bosses.length; i++) {
+        const b = bosses[i] || {};
+        const enemy = enemiesList.find((e) => e.id === b.id);
+        if (!enemy) continue;
+        const hp = coopNum(b.hp, 0, 1e7);
+        if (hp !== null && hp < enemy.hp) enemy.hp = hp;
+        if (b.alive === false && enemy.alive) {
+          enemy.alive = false;
+          enemy.hp = 0;
+          enemy.group.visible = false;
+          if (enemy.floatHudEl) enemy.floatHudEl.style.opacity = '0';
+          stageBossKilled = enemiesList.filter((e) => !e.alive).length;
+        }
+        if (enemy.alive && !mpState.isHost) {
+          const n = coopVec(b.n);
+          const f = coopVec(b.f);
+          // Trùm vẫn tự đi trên máy mình; mỗi khung được kéo dần về chỗ chủ phòng thấy (coopPullBosses).
+          if (n) enemy.netN = (enemy.netN || new THREE.Vector3()).set(n[0], n[1], n[2]).normalize();
+          if (f) enemy.netF = (enemy.netF || new THREE.Vector3()).set(f[0], f[1], f[2]).normalize();
+          if (ms === 0 && enemy.netN) enemy.normal.copy(enemy.netN);
+          if (typeof b.state === 'string' && b.state.length < 16) enemy.state = b.state;
+        }
+      }
+    }
+
+    function coopPullBosses(dt) {
+      if (mpState.isHost) return;
+      const k = Math.min(1, dt * 2.5);
+      enemiesList.forEach((e) => {
+        if (!e.alive || !e.netN) return;
+        e.normal.lerp(e.netN, k).normalize();
+        if (e.netF) {
+          e.forward.lerp(e.netF, k).normalize();
+          orthogonalizeForward(e.normal, e.forward);
+        }
+      });
+    }
+
+    /** Gọi từ carveSnowAtWorldPos: gom chỗ tuyết mình (hoặc phi công máy của chủ phòng) vừa dọn. */
+    function coopQueueCarve(x, y, z, r) {
+      if (!mpState || !mpState.room) return;
+      if (mpState.carvedLog.length < 1800) {
+        const last = mpState.carvedLog[mpState.carvedLog.length - 1];
+        if (!last || (last[0] - x) ** 2 + (last[1] - y) ** 2 + (last[2] - z) ** 2 >= 0.25) mpState.carvedLog.push([+x.toFixed(2), +y.toFixed(2), +z.toFixed(2), +r.toFixed(2)]);
+      }
+      if (!coopShared()) return;
+      const q = mpState.pendingSnowSpots;
+      const last = q[q.length - 1];
+      if (last && (last[0] - x) ** 2 + (last[1] - y) ** 2 + (last[2] - z) ** 2 < 0.36) return;
+      if (q.length < COOP_TICK_SPOTS) q.push([+x.toFixed(2), +y.toFixed(2), +z.toFixed(2), +r.toFixed(2)]);
+    }
+
+    /** Ném, chiêu, đòn trúng trùm: đi cùng nhịp tới, không thành tin riêng. */
+    function coopQueueEvent(kind, value) {
+      if (!coopShared()) return;
+      const list = kind === 'x' ? mpState.pendingActions : mpState.pendingHits;
+      if (list.length < 8) list.push(value);
+    }
+
+    const r3 = (v) => [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)];
+    const near = (a, b, eps) => Array.isArray(a) && Array.isArray(b) && a.every((x, i) => Math.abs(x - b[i]) <= eps);
+
+    /**
+     * Nhịp mạng theo đồng hồ thật (setInterval, không theo khung hình: máy yếu vẫn gửi đúng nhịp,
+     * máy mạnh 120 Hz không gửi nhiều hơn):
+     *   - mỗi người: 1 tin player:update mỗi 250 ms khi đang chơi (4/giây), mỗi 2 giây khi đứng ở màn chờ
+     *     và chỉ khi có gì đổi;
+     *   - chủ phòng: 1 tin world:sync mỗi giây, chỉ phần đổi (trùm, phi công máy);
+     *   - stage:change, room:init chỉ khi có chuyện.
+     * Phòng 4 người đang chơi: 4 × 4 + 1 = 17 tin gửi/giây.
+     */
+    function updateMultiplayerNetwork(dt) {
+      // Mỗi khung: chỉ kéo trùm về chỗ chủ phòng thấy. Gửi tin chạy theo đồng hồ riêng (coopNetTick).
+      if (coopShared()) coopPullBosses(dt);
+    }
+
+    function coopNetTick() {
+      if (!coopShared()) return;
+      const now = performance.now();
+      const playing = matchState === 'PLAYING' || matchState === 'COUNTDOWN';
+      const p = racersList[activeRacerIdx];
+      if (p && now - mpState.lastTick >= (playing ? COOP_TICK_MS : COOP_IDLE_MS)) {
+        const msg = {
+          n: r3(p.normal),
+          f: r3(p.forward),
+          s: +p.speed.toFixed(1),
+          r: p.rigTier,
+          st: p.speedTier,
+          b: +p.snowballRadius.toFixed(2),
+          pb: +p.peakSnowballRadius.toFixed(2),
+          sc: p.score,
+          k: p.bossKills || 0,
+          d: +(p.dashAttackTimer || 0).toFixed(2),
+          a: +(p.abilityActiveTimer || 0).toFixed(2),
+        };
+        const extra = mpState.pendingSnowSpots.length || mpState.pendingActions.length || mpState.pendingHits.length;
+        const key = JSON.stringify([msg.n, msg.f, msg.s, msg.r, msg.st, msg.b, msg.sc]);
+        // Ở màn chờ mà không có gì mới thì im lặng.
+        if (playing || extra || key !== mpState.lastKey) {
+          mpState.lastTick = now;
+          mpState.lastKey = key;
+          if (mpState.pendingSnowSpots.length) msg.c = mpState.pendingSnowSpots.splice(0, COOP_TICK_SPOTS);
+          if (mpState.pendingActions.length) msg.x = mpState.pendingActions.splice(0);
+          if (mpState.pendingHits.length) msg.h = mpState.pendingHits.splice(0);
+          coopSend('player:update', msg);
+        } else {
+          mpState.lastTick = now;
+        }
+      }
+      if (mpState.isHost && now - mpState.lastWorld >= COOP_WORLD_MS) {
+        mpState.lastWorld = now;
+        const prev = mpState.lastWorldSent;
+        const bosses = [];
+        enemiesList.forEach((e) => {
+          const cur = { id: e.id, hp: Math.round(e.hp), alive: e.alive, state: e.state, n: r3(e.normal), f: r3(e.forward) };
+          const old = prev.b[e.id];
+          if (old && old.hp === cur.hp && old.alive === cur.alive && old.state === cur.state && near(old.n, cur.n, 0.004)) return;
+          prev.b[e.id] = cur;
+          bosses.push(e.alive ? cur : { id: e.id, hp: 0, alive: false });
+        });
+        const ai = [];
+        racersList.forEach((r, i) => {
+          if (r.isPlayer || r.isRemotePlayer) return;
+          const cur = { i, n: r3(r.normal), f: r3(r.forward), s: +r.speed.toFixed(1), r: r.rigTier, b: +r.snowballRadius.toFixed(2), sc: r.score };
+          const old = prev.ai[i];
+          if (old && near(old.n, cur.n, 0.004) && old.sc === cur.sc && old.b === cur.b) return;
+          prev.ai[i] = cur;
+          ai.push(cur);
+        });
+        if (bosses.length || ai.length) coopSend('world:sync', { b: bosses, ai });
+      }
+    }
+
+    /** Mở bảng "Chơi cùng bạn"; vào phòng theo mã, hoặc mở phòng mới. */
+    function coopOpen(code) {
+      audio.init();
+      if (!COOP_ENABLED) {
+        coopToast('Chơi chung đang tạm nghỉ, bạn chơi một mình nhé');
+        return;
+      }
+      if (!mpState.room && Date.now() < mpState.busyUntil) {
+        coopToast(COOP_BUSY_TEXT);
+        return;
+      }
+      coopShowPanel(true);
+      if (mpState.room && (!code || code === mpState.roomCode)) {
+        coopRenderShare();
+        coopRenderRoster();
+        return;
+      }
+      coopSetStatus('Đang tải…');
+      loadCoopScripts().then(() => {
+        const net = window.SnowPlowNet;
+        if (coopEls.name && !coopEls.name.value) coopEls.name.value = coopDefaultName();
+        const clean = code ? net.cleanCode(code) : '';
+        coopJoin(clean || net.newRoomCode());
+        if (code && !clean) coopToast('Mã phòng không đúng: đã mở phòng mới cho bạn');
+        coopLoadGroup();
+      }).catch(() => coopSetStatus('Không tải được phần chơi cùng bạn. Kiểm tra mạng rồi thử lại.', true));
+    }
+
+    /** Người chơi trong nhóm bạn: nút "Chơi cùng nhóm" gửi link phòng kèm tên nhóm (không cần bảng mới). */
+    function coopLoadGroup() {
+      if (coopGroup !== null || !coopEls.group) return;
+      coopGroup = false;
+      fetch('/api/friends', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const g = data && Array.isArray(data.groups) ? data.groups[0] : null;
+          if (!g || typeof g.name !== 'string') return;
+          coopGroup = { name: g.name.slice(0, 40), nickname: typeof g.nickname === 'string' ? g.nickname : '' };
+          coopEls.group.hidden = false;
+          coopEls.group.textContent = 'Chơi cùng nhóm';
+          let stored = '';
+          try { stored = localStorage.getItem(COOP_NAME_KEY) || ''; } catch (_e) { /* chế độ riêng tư */ }
+          if (!stored && !coopNet.name && coopGroup.nickname && coopEls.name && mpState.room) {
+            coopEls.name.value = window.SnowPlowNet.cleanName(coopGroup.nickname) || coopEls.name.value;
+            mpState.room.setMeta({ n: coopEls.name.value });
+          }
+        })
+        .catch(() => {});
+    }
+
+    function coopCopy(text) {
+      const done = () => coopToast('Đã sao chép link phòng');
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_e) { ok = false; }
+        ta.remove();
+        if (ok) done();
+        else coopToast('Chép link ở dòng dưới mã phòng');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    }
+
+    function coopShare(text) {
+      const url = coopInviteUrl(mpState.roomCode);
+      if (typeof navigator.share === 'function') {
+        navigator.share({ title: 'Xe ủi tuyết', text, url }).catch((err) => {
+          if (!err || err.name !== 'AbortError') coopCopy(`${text} ${url}`);
+        });
+      } else {
+        coopCopy(`${text} ${url}`);
+      }
+    }
+
+    // Nút và ô nhập của bảng phòng
+    (() => {
+      const open = () => coopOpen(mpState.roomCode || '');
+      if (!COOP_ENABLED) {
+        ['coop-open-btn', 'summary-coop-btn'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = true; });
+      }
+      const btn = document.getElementById('coop-open-btn');
+      if (btn) btn.addEventListener('click', open);
+      const again = document.getElementById('summary-coop-btn');
+      if (again) again.addEventListener('click', open);
+      if (coopEls.pill) coopEls.pill.addEventListener('click', open);
+      const close = document.getElementById('coop-close');
+      if (close) close.addEventListener('click', () => coopShowPanel(false));
+      if (coopEls.panel) coopEls.panel.addEventListener('click', (e) => { if (e.target === coopEls.panel) coopShowPanel(false); });
+      const copy = document.getElementById('coop-copy');
+      if (copy) copy.addEventListener('click', () => mpState.roomCode && coopCopy(coopInviteUrl(mpState.roomCode)));
+      if (coopEls.send) coopEls.send.addEventListener('click', () => mpState.roomCode && coopShare(`Vào dọn tuyết cùng mình nhé! Mã phòng ${mpState.roomCode}`));
+      if (coopEls.group) coopEls.group.addEventListener('click', () => mpState.roomCode && coopGroup && coopShare(`Nhóm ${coopGroup.name}: vào phòng Xe ủi tuyết, mã ${mpState.roomCode}`));
+      if (coopEls.name) {
+        const save = () => {
+          const net = window.SnowPlowNet;
+          if (!net) return;
+          const name = net.cleanName(coopEls.name.value);
+          if (!name) return;
+          coopEls.name.value = name;
+          try { localStorage.setItem(COOP_NAME_KEY, name); } catch (_e) { /* chế độ riêng tư */ }
+          if (mpState.room) mpState.room.setMeta({ n: name });
+        };
+        coopEls.name.addEventListener('change', save);
+        coopEls.name.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); save(); coopEls.name.blur(); } });
+      }
+      if (coopEls.joinForm) {
+        coopEls.joinForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const net = window.SnowPlowNet;
+          const code = net ? net.cleanCode(coopEls.joinInput.value) : '';
+          if (!code) {
+            coopSetStatus('Mã phòng gồm 6–12 chữ và số, ví dụ K7QM4XPA.', true);
+            return;
+          }
+          coopEls.joinInput.value = '';
+          coopJoin(code);
+        });
+      }
+      if (coopEls.leave) {
+        coopEls.leave.addEventListener('click', () => {
+          if (mpState.room) mpState.room.leave();
+          coopForget();
+          coopSetStatus('Đã rời phòng. Bấm "Chơi cùng bạn" để mở phòng mới.');
+          coopShowPanel(false);
+        });
+      }
+      const start = document.getElementById('coop-start');
+      if (start) {
+        start.addEventListener('click', () => {
+          coopShowPanel(false);
+          if (!g9kRound.active) startMatchCountdown();
+        });
+      }
+      window.addEventListener('pagehide', () => { if (mpState.room) mpState.room.leave(); });
+      window.setInterval(coopNetTick, 50);
+      // Link mời (/play/g9k-xe-ui-tuyet?room=XXXXXXXX) hoặc nút "Chơi cùng bạn" của trang chủ (?room=new).
+      if (coopNet.room) {
+        const wanted = coopNet.room.toLowerCase() === 'new' ? '' : coopNet.room;
+        window.setTimeout(() => coopOpen(wanted), 300);
+      }
+      // Cho test tự động: đọc trạng thái phòng.
+      window.__snowPlowCoop = {
+        state: () => ({
+          connected: mpState.connected,
+          isHost: mpState.isHost,
+          clientId: mpState.clientId,
+          hostId: mpState.hostId,
+          roomCode: mpState.roomCode,
+          players: mpState.players.map((p) => ({ ...p })),
+          matchState,
+          activeRacerIdx,
+          carved: mpState.carvedLog.length,
+          sent: mpState.room ? JSON.parse(JSON.stringify(mpState.room.sent)) : null,
+          enabled: COOP_ENABLED,
+          racers: racersList.map((r) => ({ remote: r.isRemotePlayer, player: r.isPlayer, name: r.remoteName, n: r3(r.normal) })),
+        }),
+      };
+    })();
+
 
     // Start Screen & Gameplay Mobile Bottom Sheets
     const selectTopStackEl = document.querySelector('#char-select-overlay .select-top-stack');
@@ -9165,6 +9996,28 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
      * GAME9K: LƯỢT CHƠI 3 PHÚT, ĐIỂM, BÁO G9K.js, TỰ HẠ CHẤT LƯỢNG
      * docs/nghiep-vu/18-game-xe-ui-tuyet.md mục 3, 5, 6.
      ********************************************************************/
+    /**
+     * HUD không chồng nhau ở khung vừa (trang /play trên laptop 1440 px cho game khung ~900 px):
+     * nếu khối giữa (đồng hồ, tuyết, trùm) chạm theo chiều ngang vào khối trái hoặc phải, hai khối
+     * đó xuống dưới khối giữa. Chỉ so chiều ngang nên không bật tắt qua lại.
+     */
+    function fitHud() {
+      const center = document.getElementById('hud-zone-top-center');
+      if (!center) return;
+      const c = center.getBoundingClientRect();
+      const hits = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.left < c.right + 8 && r.right > c.left - 8;
+      };
+      const stacked = c.width > 0 && (hits('hud-zone-top-left') || hits('hud-zone-top-right'));
+      document.body.classList.toggle('hud-stacked', stacked);
+      if (stacked) document.documentElement.style.setProperty('--hud-center-bottom', `${Math.ceil(c.bottom)}px`);
+    }
+    window.addEventListener('resize', fitHud);
+    window.setInterval(fitHud, 500);
+
     const ROUND_SEC = 180;
     const g9kRound = { active: false, ms: 0, last: 0, base: 0, shownSec: -1, reported: -1 };
     const roundClockEl = document.getElementById('round-clock');
@@ -9198,13 +10051,18 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     function startMatchCountdown() {
       if (g9kRound.active || glLost) return;
       hasMatchStartedOnce = false;
-      stageIndex = 1;
-      loopCount = 1;
       stageClearedToastShown = false;
       if (celebrationBannerEl) celebrationBannerEl.classList.remove('visible');
       if (runSummaryModalEl) runSummaryModalEl.classList.remove('visible');
-      switchPlanetTheme(0);
-      spawnStageBosses(1, 1);
+      coopShowPanel(false);
+      if (!coopShared()) {
+        stageIndex = 1;
+        loopCount = 1;
+        switchPlanetTheme(0);
+        spawnStageBosses(1, 1);
+        mpState.carvedLog.length = 0;
+      }
+      // Trong phòng có bạn: vào đúng hành tinh cả phòng đang dọn (màn, trùm, tuyết), không làm lại từ đầu.
       startMatchCountdownRaw();
       g9kRound.active = true;
       g9kRound.ms = 0;
@@ -9383,7 +10241,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       if (hitstopTimer > 0) {
         hitstopTimer = Math.max(0, hitstopTimer - rawDt);
-        renderer.render(scene, camera);
+        if (!COOP_NO_DRAW) renderer.render(scene, camera);
         scheduleNextFrame();
         return;
       }
@@ -9427,8 +10285,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       updateParticlePool(dt);
       updateCamera(dt, totalElapsed);
       updateHudAndLeaderboard(dt);
+      updateMultiplayerNetwork(dt);
 
-      renderer.render(scene, camera);
+      if (!COOP_NO_DRAW) renderer.render(scene, camera);
       scheduleNextFrame();
     }
 

@@ -14,6 +14,7 @@ import { getScreenShotImageUrl } from "@/src/utils/utils";
 import { useState } from "react";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
+import Link from "next/link";
 import { FaList, FaPause } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
@@ -22,9 +23,11 @@ import { useLanguage } from "@/src/context/languageContext";
 interface GamePageProps {
     game: Game;
     userGameStatus: UserGameStatus | null;
+    /** The same game in Game9K's own catalogue: the page must not be a dead end (tester report 2026-12). */
+    playHref?: string | null;
 }
 
-export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
+export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHref }) => {
     const { isAuthenticated } = useUser();
     const { t, locale } = useLanguage();
     const [selectedScreenshot, setSelectedScreenshot] = useState(game.screenshots?.[0] || null);
@@ -131,6 +134,15 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus }) => {
                                         </span>
                                     )}
                                 </div>
+                                {playHref ? (
+                                    <Link
+                                        href={playHref}
+                                        className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-color_accent px-5 py-2.5 font-semibold text-white shadow-lg transition hover:brightness-110"
+                                    >
+                                        <CiPlay1 aria-hidden="true" />
+                                        {t('play.nav')}
+                                    </Link>
+                                ) : null}
                             </div>
 
                             {/* Status Selection Buttons */}

@@ -27,7 +27,7 @@ export const igdbList = cachedRead(
     'igdbList',
     (type: IgdbListType): Promise<Game[]> => load(type, 12, true),
     () => [],
-    ['igdb-list-v1'],
+    ['igdb-list-v2-safe'],
     { revalidate: 3600, timeoutMs: 15_000 }
 );
 
@@ -56,7 +56,7 @@ const wholeList = cachedRead(
             websites: game.websites?.filter((site) => site.type === 13),
         }) as Game),
     () => [],
-    ['igdb-whole-list-v1'],
+    ['igdb-whole-list-v2-safe'],
     { revalidate: 3600, timeoutMs: 15_000 }
 );
 

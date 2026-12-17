@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sudoku</title>
+<link rel="stylesheet" href="shell.css">
+<style>
+body { background: radial-gradient(120% 60% at 15% 0%, #3d3196 0, rgba(61, 49, 150, 0) 60%), radial-gradient(90% 50% at 100% 100%, #33207a 0, rgba(51, 32, 122, 0) 60%), var(--bg); }
+.hud div { background: linear-gradient(180deg, #3c3796, #2c2878); box-shadow: 0 6px 16px rgba(10, 8, 40, .35), inset 0 1px 0 rgba(255, 255, 255, .1); border-radius: 14px; }
+.play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 100%; }
+.play.side { flex-direction: row; gap: 18px; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; padding: 3px; background: #3730a3; border-radius: 16px; width: var(--b, 300px); height: var(--b, 300px); touch-action: manipulation; flex: none; box-shadow: 0 22px 44px rgba(8, 6, 32, .55), 0 0 0 1px rgba(255, 255, 255, .12), inset 0 1px 0 rgba(255, 255, 255, .2); outline: none; }
+.box { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); min-height: 0; min-width: 0; gap: 1px; background: #cfcaf0; border-radius: 10px; overflow: hidden; }
+.cell { background: #fffdf8; display: grid; place-items: center; font-size: calc(var(--b, 300px) / 14.5); font-weight: 700; color: #4f46e5; min-width: 0; min-height: 0; position: relative; cursor: pointer; font-variant-numeric: tabular-nums; transition: background-color .12s; }
+.cell.given { color: #1e1b4b; font-weight: 800; }
+.cell.peer { background: #eeebfd; }
+.cell.same { background: #fef08a; }
+.cell.sel { background: #fcd34d; box-shadow: inset 0 0 0 2px #f59e0b; }
+.cell.bad { color: #e11d48; }
+.cell.bad:not(.given) { background: #ffe4e6; }
+.cell.bad.sel { background: #fecdd3; box-shadow: inset 0 0 0 2px #e11d48; }
+.cell.hint { animation: pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: inset 0 0 0 4px #f59e0b; } }
+.notes { position: absolute; inset: 2px; display: grid; grid-template-columns: repeat(3, 1fr); font-size: calc(var(--b, 300px) / 34); font-weight: 700; color: #7c78a8; line-height: 1; }
+.notes span { display: grid; place-items: center; }
+.pad { display: flex; flex-direction: column; gap: 8px; width: var(--b, 300px); flex: none; }
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.digits { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.side .pad { width: var(--p, 180px); gap: 12px; flex-direction: column-reverse; }
+.side .digits { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.side .tools { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pad button { position: relative; background: linear-gradient(180deg, #4a43b3, #3730a3); border-radius: 14px; font-size: 26px; font-weight: 800; min-height: 48px; padding: 0; box-shadow: 0 4px 0 #241f6b, 0 8px 16px rgba(8, 6, 32, .35); transition: transform .08s, box-shadow .08s; font-variant-numeric: tabular-nums; }
+.digits button { min-height: var(--k, 56px); border-radius: 12px; }
+.pad button:active { transform: translateY(3px); box-shadow: 0 1px 0 #241f6b, 0 3px 8px rgba(8, 6, 32, .35); }
+.pad button small { position: absolute; right: 5px; bottom: 3px; font-size: 11px; font-weight: 700; color: #c4b5fd; }
+.pad button.tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 13px; font-weight: 700; color: #ede9fe; min-height: 50px; line-height: 1.1; }
+.pad button.tool i { font-style: normal; font-size: 19px; line-height: 1; }
+.pad button.tool:disabled { opacity: .45; box-shadow: 0 4px 0 #241f6b; }
+.pad button.on { background: linear-gradient(180deg, #fcd34d, #f59e0b); color: #1e1b4b; box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(8, 6, 32, .35); }
+.side .digits button { min-height: min(76px, calc(var(--b, 300px) / 6.5)); font-size: min(34px, calc(var(--b, 300px) / 20)); }
+.side .pad button.tool { min-height: min(64px, calc(var(--b, 300px) / 8)); font-size: 14px; }
+.pad button.done { opacity: .3; box-shadow: none; }
+.cell.hinted { color: #059669; }
+.levels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: min(100%, 300px); }
+.levels button { background: linear-gradient(180deg, #3c3796, #2c2878); border-radius: 14px; padding: 10px 6px; font-weight: 700; min-height: 48px; box-shadow: 0 3px 0 #1c1958; }
+.levels button[aria-pressed="true"] { background: linear-gradient(180deg, #ede9fe, #c4b5fd); color: #1e1b4b; }
+.mini { display: grid; grid-template-columns: repeat(3, 22px); gap: 2px; padding: 3px; background: #3730a3; border-radius: 8px; box-shadow: 0 8px 18px rgba(0, 0, 0, .35); }
+.mini i { height: 22px; background: #fffdf8; color: #1e1b4b; font: 800 14px/22px system-ui, sans-serif; text-align: center; font-style: normal; border-radius: 3px; }
+.mini i.y { background: #fcd34d; color: #4f46e5; }
+.foot { display: flex; flex-direction: column; align-items: center; padding: 0 60px 6px; min-height: 52px; justify-content: center; }
+.tip { margin: 0; font-size: 15px; font-weight: 600; color: #fde68a; text-align: center; }
+.tip[hidden] { display: none; }
+.board:focus-visible { outline: none; }
+.play .tip { flex: none; }
+@media (prefers-reduced-motion: reduce) { .cell.hint { box-shadow: inset 0 0 0 3px #f59e0b; } }
+</style>
+</head>
+<body>
+<div class="hud"><div><small id="l1"></small><b id="time">0:00</b></div><div><small id="l3"></small><b id="miss">0</b></div><div><small id="l2"></small><b id="lvl">—</b></div></div>
+<div class="stage" id="stage"><div class="play" id="play"><div class="board" id="board" tabindex="0"></div><div class="pad" id="pad"></div></div></div>
+<div class="foot"><p class="tip" id="tip" hidden></p><button class="link" id="quit" hidden></button></div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="vendor/sudoku.js"></script>
+<script src="sudoku.js"></script>
+</body>
+</html>

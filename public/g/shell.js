@@ -16,6 +16,8 @@
     /** T('Điểm', 'Score') */
     window.T = function (viText, enText) { return vi ? viText : enText; };
     window.num = function (n) { return n.toLocaleString(vi ? 'vi-VN' : 'en-US'); };
+    /** 83 → "1:23", for games scored in seconds. */
+    window.clockText = function (sec) { return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
     window.shuffle = function (list) {
         for (var i = list.length - 1; i > 0; i--) {
             var j = Math.floor(Math.random() * (i + 1));
@@ -27,6 +29,10 @@
     /**
      * Round({ title, help, start }) draws the covers. start() runs on every new
      * round; call round.end(score) once when it is over.
+     * round.end(score, { shown, text, heading }) changes the end cover: shown is
+     * the score as written (a time such as "1:23"), text the line under it.
+     * round.end() with no number ends the round without a score (a lost round
+     * of a game where a lower time is better must not become a record).
      */
     window.Round = function (game) {
         document.title = game.title;
@@ -39,7 +45,7 @@
             cover.innerHTML = '';
             var h = document.createElement('h1'); h.textContent = heading; cover.appendChild(h);
             if (score !== null) {
-                var s = document.createElement('div'); s.className = 'score'; s.textContent = num(score); cover.appendChild(s);
+                var s = document.createElement('div'); s.className = 'score'; s.textContent = score; cover.appendChild(s);
             }
             var p = document.createElement('p'); p.textContent = text; cover.appendChild(p);
             var b = document.createElement('button'); b.className = 'go'; b.textContent = button; cover.appendChild(b);
@@ -56,11 +62,13 @@
         show(game.title, null, game.help, T('Bắt đầu', 'Start'));
         return {
             playing: function () { return playing; },
-            end: function (score) {
+            end: function (score, opts) {
                 if (!playing) return;
                 playing = false;
-                show(T('Hết lượt', 'Round over'), score, T('Điểm lượt này', 'Your score this round'), T('Chơi lại', 'Play again'));
-                G9K.roundEnd(score);
+                var o = opts || {}, has = typeof score === 'number' && isFinite(score);
+                show(o.heading || T('Hết lượt', 'Round over'), has ? (o.shown || num(score)) : null,
+                    o.text || (has ? T('Điểm lượt này', 'Your score this round') : T('Lượt này không tính điểm.', 'No score this round.')), T('Chơi lại', 'Play again'));
+                G9K.roundEnd(has ? score : undefined);
             },
         };
     };

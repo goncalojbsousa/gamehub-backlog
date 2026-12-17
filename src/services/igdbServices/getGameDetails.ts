@@ -1,5 +1,6 @@
 'use server'
 
+import { safeGames } from './content-filter';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { fetchAllDeals } from '../cheapsharkServices/getAllDeals';
@@ -109,6 +110,7 @@ const loadGameDetails = unstable_cache(async (query: string) => {
                 similar_games.slug,
                 similar_games.genres.name,
                 similar_games.cover.url,
+                similar_games.themes.name,
 
                 bundles.name,
                 bundles.slug,
@@ -169,7 +171,8 @@ const loadGameDetails = unstable_cache(async (query: string) => {
             throw new Error('Failed to fetch game details from IGDB');
         }
 
-        const data = await response.json();
+        // Adult and horror games are not shown at all (content-filter.ts): an empty answer is "not found".
+        const data = safeGames<Game>(await response.json());
 
         // EXTRACT STEAM APP IDS
         const steamId = data.flatMap((game: Game) => {
@@ -213,7 +216,8 @@ const loadGameDetails = unstable_cache(async (query: string) => {
                         images: store.images,
                     } : null
                 };
-            });
+                // Deal has no `store`: the game page reads it all the same.
+            }) as unknown as Game['deals'];
         }
 
         return data;
@@ -222,4 +226,4 @@ const loadGameDetails = unstable_cache(async (query: string) => {
         console.error('Error fetching game from IGDB:', error);
         throw new Error('An error occurred while fetching game. Please try again later.');
     }
-}, ['igdb-game-details-v1'], { revalidate: 3600 });
+}, ['igdb-game-details-v2-safe'], { revalidate: 3600 });

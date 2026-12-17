@@ -13,7 +13,8 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { PlayComboGame } from '@/src/data/playcombo';
-import { daysUntilStart, eventDays, eventPhase, orderEvents, type EventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { daysUntilStart, eventDays, eventPhase, orderEvents, seasonFeature, type EventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { SeasonFeatureCard } from '@/src/components/season/season-feature';
 import { SeasonScene } from '@/src/components/season/season-scene';
 import { EventShowcase } from '@/src/components/season/season-hero';
 import { useToday } from '@/src/components/season/use-season';
@@ -45,9 +46,14 @@ const CHIP: Record<EventPhase, string> = {
     ended: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
 };
 
-export function EventsHub({ picks }: { picks: Record<string, PlayComboGame[]> }) {
+export function EventsHub({ picks, initialDay }: { picks: Record<string, PlayComboGame[]>; initialDay?: string }) {
     const { t, locale } = useLanguage();
     const today = useToday();
+    // S11 · The season's headline game opens the page while its event is announced or on: from the
+    // server's day first (in the HTML, so nothing moves), then the visitor's clock.
+    const headlineDay = today ?? initialDay ?? null;
+    const headline = headlineDay ? seasonFeature(headlineDay) : null;
+    const headlineGame = headline ? picks[headline.event.slug]?.find((g) => g.id === headline.feature.id) : undefined;
 
     return (
         <div className="container mx-auto max-w-5xl px-4 py-6 lg:px-8">
@@ -55,6 +61,8 @@ export function EventsHub({ picks }: { picks: Record<string, PlayComboGame[]> })
                 <h1 className="text-3xl font-extrabold tracking-tight text-color_text sm:text-4xl">{t('events.title')}</h1>
                 <p className="mt-2 max-w-2xl text-color_text_sec">{t('events.subtitle')}</p>
             </header>
+
+            {headline && headlineGame ? <SeasonFeatureCard event={headline.event} feature={headline.feature} title={headlineGame.title} where="events" /> : null}
 
             {!today ? (
                 <div className="h-96 animate-pulse rounded-xl border border-border_detail bg-color_sec" aria-busy="true" />

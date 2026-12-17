@@ -8,8 +8,11 @@
  * what this week (no ranks: nobody is last) and one big "Play to give XP" button.
  * Below, as before: invites with QR, the family panel, my settings and leaving; plus the
  * planet settings (owner and deputies) and the planet log (everyone).
- * On a wide screen the planet and the goal sit side by side (N5). The level-up screen and
- * the settings load only when needed. No chat and, among friends, no play time.
+ * Layout (skill game9k-screen-space): a phone gets one column, planet and "play" first,
+ * the rarely used parts folded; a laptop gets the whole width — the planet beside the goal,
+ * streak and story, then the invite; a side column with who gave, the log and my settings.
+ * "Xưởng hành tinh" (/friends/[id]/planet) opens from beside the planet. The level-up
+ * screen and the settings load only when needed. No chat and, among friends, no play time.
  */
 
 import dynamic from 'next/dynamic';
@@ -178,20 +181,22 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const goToInvite = () => document.getElementById('fr-invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     return (
-        <div className="container mx-auto max-w-2xl px-4 py-6 lg:max-w-6xl lg:px-8">
-            <Link href={BASE[kind]} className="text-sm text-color_text_sec hover:text-color_text">← {t(TITLE[kind])}</Link>
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <div className="mx-auto w-full max-w-[1680px] px-4 py-4 sm:py-6 lg:px-6 2xl:px-8">
+            <header className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Link href={BASE[kind]} className="inline-flex min-h-11 items-center text-sm text-color_text_sec hover:text-color_text">← {t(TITLE[kind])}</Link>
+                {planet.pos ? (
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 lg:order-last lg:ml-auto">
+                        <CoordChips pos={planet.pos} />
+                        {planet.sign ? <SignLine sign={planet.sign} /> : null}
+                    </p>
+                ) : null}
+            </header>
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <h1 className="min-w-0 break-words text-2xl font-bold text-color_text sm:text-3xl">{board.name}</h1>
                 <p className="text-sm text-color_text_sec">
                     {t('friends.members', { n: board.rows.length })} · {t('s1.level', { n: planet.level })}
                 </p>
             </div>
-            {planet.pos ? (
-                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <CoordChips pos={planet.pos} />
-                    {planet.sign ? <SignLine sign={planet.sign} /> : null}
-                </p>
-            ) : null}
 
             {born && planet.pos ? (
                 <section aria-live="polite" className="mt-4 rounded-xl border border-violet-400/40 bg-violet-500/10 p-4">
@@ -206,84 +211,168 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                 </section>
             ) : null}
 
-            <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-6">
-                <div>
-                    <div className="relative">
-                        <PlanetStage theme={theme} groupName={board.name} />
-                        <StoryLanterns groupId={board.id} />
+            {/*
+              Phone: one column, in the order players need (planet → goal + play → streak → who gave → story → invite → the rest).
+              Laptop: the main column (planet beside goal/streak/story, then family, invite and settings) and a side
+              column (who gave, log, my settings). The two wrappers are `contents` below lg, so `order-*` sorts
+              their blocks into one list on a phone; from lg they are real columns and the order classes do nothing.
+            */}
+            <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-x-5 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
+                <div className="contents lg:block">
+                    <div className="order-1 mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:items-start">
+                        <div className="min-w-0">
+                            {/* Phone: the square picture is cropped to 4:3 so the goal and "play" reach the first screen. */}
+                            <div className="relative max-sm:[&_figure>img]:aspect-[4/3]">
+                                <PlanetStage theme={theme} groupName={board.name} />
+                                <StoryLanterns groupId={board.id} />
+                            </div>
+                            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <Link
+                                    href={`/friends/${board.id}/planet`}
+                                    prefetch={false}
+                                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-violet-400/50 bg-violet-500/10 px-4 text-sm font-semibold text-color_text hover:bg-violet-500/20"
+                                >
+                                    <span aria-hidden>🛠️</span> {t('group.workshop')}
+                                </Link>
+                                {board.kind === 'FRIENDS' ? (
+                                    <Link href="/universe" className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-color_accent hover:underline">
+                                        <span aria-hidden>🌌</span> {t('universe.title')}
+                                    </Link>
+                                ) : null}
+                            </div>
+                            <section aria-labelledby="fr-decor" className="mt-2">
+                                <h2 id="fr-decor" className="sr-only">{t('s1.decorTitle')}</h2>
+                                {planet.decorations.length ? (
+                                    <ul className="flex flex-wrap gap-2">
+                                        {planet.decorations.map((d) => (
+                                            <li key={d.level} className="flex items-center gap-1 rounded-full border border-border_detail px-3 py-1 text-xs text-color_text">
+                                                <span aria-hidden>{DECORATION_ICON[d.id]}</span>
+                                                {d.sparkling ? t('s1.decorSparkling', { name: t(`s1.decor.${d.id}` as TranslationKey) }) : t(`s1.decor.${d.id}` as TranslationKey)}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                ) : (
+                                    <p className="text-xs text-color_text_sec">{t('s1.decorNone')}</p>
+                                )}
+                            </section>
+                        </div>
+
+                        <div className="grid min-w-0 gap-4 *:mt-0 sm:grid-cols-2 xl:grid-cols-1">
+                            <section aria-labelledby="fr-goal" className={card}>
+                                <div className="flex items-center gap-4">
+                                    <svg viewBox="0 0 36 36" className="h-16 w-16 flex-none -rotate-90 sm:h-20 sm:w-20" aria-hidden>
+                                        <circle cx="18" cy="18" r="15.9" fill="none" strokeWidth="3.5" className="stroke-color_hover" />
+                                        <circle
+                                            cx="18"
+                                            cy="18"
+                                            r="15.9"
+                                            fill="none"
+                                            strokeWidth="3.5"
+                                            strokeLinecap="round"
+                                            strokeDasharray={`${pct} 100`}
+                                            pathLength={100}
+                                            className="stroke-emerald-500 transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
+                                        />
+                                        <text x="18" y="18" transform="rotate(90 18 18)" textAnchor="middle" dominantBaseline="central" className="fill-color_text text-[9px] font-bold">
+                                            {pct}%
+                                        </text>
+                                    </svg>
+                                    <div className="min-w-0">
+                                        <h2 id="fr-goal" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.goalTitle')}</h2>
+                                        <p className="mt-1 text-xl font-bold text-color_text">{t('s1.weekXp', { xp: fmt(week.xp), goal: fmt(week.goal) })}</p>
+                                        <p className="mt-1 text-sm text-color_text_sec">
+                                            {week.reached ? t('s1.goalDone', { level: planet.level }) : t('s1.goalLeft', { days: week.daysLeft, level: Math.min(99, planet.level + 1) })}
+                                        </p>
+                                    </div>
+                                </div>
+                                <Link
+                                    href="/daily"
+                                    className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                                >
+                                    <span aria-hidden>▶</span> {t('s1.playCta')}
+                                </Link>
+                                <p className="mt-2 text-xs text-color_text_sec">{t('s1.goalRule')}</p>
+                            </section>
+
+                            <section aria-labelledby="fr-streak" className={card}>
+                                <div className="flex items-baseline justify-between gap-3">
+                                    <h2 id="fr-streak" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.streakTitle')}</h2>
+                                    <p className="text-lg font-bold text-color_text">🔥 {t('s1.streakDays', { n: planet.streak.days })}</p>
+                                </div>
+                                <p className="mt-1 text-sm text-color_text">
+                                    {planet.streak.keptToday ? t('s1.streakKept') : t('s1.streakToday', { played: planet.streak.playedToday, need: planet.streak.need })}
+                                </p>
+                                <p className="mt-1 text-xs text-color_text_sec">
+                                    {t('s1.streakRule')} {planet.streak.restUsed ? t('s1.restUsed') : t('s1.restFree')}
+                                </p>
+                            </section>
+
+                            <div className="min-w-0 *:mt-0 sm:col-span-2 xl:col-span-1">
+                                <StoryEntry groupId={board.id} />
+                            </div>
+                        </div>
                     </div>
-                    {board.kind === 'FRIENDS' ? (
-                        <Link href="/universe" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-color_accent hover:underline">
-                            <span aria-hidden>🌌</span> {t('universe.title')}
-                        </Link>
+
+                    {board.kind === 'FAMILY' ? (
+                        <div className="order-3 min-w-0">
+                            <FamilyPanel id={id} />
+                        </div>
                     ) : null}
-                    <section aria-labelledby="fr-decor" className="mt-3">
-                        <h2 id="fr-decor" className="sr-only">{t('s1.decorTitle')}</h2>
-                        {planet.decorations.length ? (
-                            <ul className="flex flex-wrap gap-2">
-                                {planet.decorations.map((d) => (
-                                    <li key={d.level} className="flex items-center gap-1 rounded-full border border-border_detail px-3 py-1 text-xs text-color_text">
-                                        <span aria-hidden>{DECORATION_ICON[d.id]}</span>
-                                        {d.sparkling ? t('s1.decorSparkling', { name: t(`s1.decor.${d.id}` as TranslationKey) }) : t(`s1.decor.${d.id}` as TranslationKey)}
-                                    </li>
-                                ))}
-                            </ul>
+                    <section aria-labelledby="fr-invite-title" id="fr-invite" className={`${card} order-3 mt-4 scroll-mt-24 sm:flex sm:items-start sm:gap-6`}>
+                        <div className="min-w-0 sm:flex-1">
+                            <h2 id="fr-invite-title" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>
+                            <p className="mt-1 text-sm text-color_text_sec">{t('friends.inviteRule')}</p>
+                        </div>
+                        {live ? (
+                            <div className="mt-3 flex items-start gap-4 sm:mt-0 sm:flex-none">
+                                <QrCode value={joinUrl} size={120} label={t('friends.qrLabel')} className="flex-none" />
+                                <div className="min-w-0">
+                                    <p className="break-all font-mono text-2xl font-bold tracking-[0.2em] text-color_text">{live.code}</p>
+                                    <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
+                                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                                        <button
+                                            type="button"
+                                            className={`${secondary} min-h-11`}
+                                            onClick={() => void navigator.clipboard?.writeText(joinUrl).then(() => setCopied(true))}
+                                        >
+                                            {copied ? t('sheet.copied') : t('friends.copyLink')}
+                                        </button>
+                                        {live.canRevoke ? (
+                                            <button
+                                                type="button"
+                                                className="min-h-11 text-sm text-red-600 hover:underline"
+                                                disabled={busy}
+                                                onClick={() => void run(() => api(`/api/friends/invites/${live.id}`, { method: 'DELETE' }))}
+                                            >
+                                                {t('friends.revoke')}
+                                            </button>
+                                        ) : null}
+                                    </div>
+                                </div>
+                            </div>
                         ) : (
-                            <p className="text-xs text-color_text_sec">{t('s1.decorNone')}</p>
+                            <button type="button" className={`${primary} mt-3 min-h-11 sm:mt-0 sm:flex-none`} disabled={busy || board.rows.length >= 50} onClick={() => void invite()}>
+                                {t('friends.newCode')}
+                            </button>
                         )}
                     </section>
+
+                    {editor ? (
+                        <div className="order-6 min-w-0">
+                            <PlanetSettings groupId={id} kind={board.kind} owner={owner} planet={planet} onChanged={load} onMove={move} busy={busy} />
+                        </div>
+                    ) : null}
                 </div>
 
-                <div className="mt-4 space-y-4 lg:mt-0">
-                    <section aria-labelledby="fr-goal" className={`${card} flex items-center gap-4`}>
-                        <svg viewBox="0 0 36 36" className="h-20 w-20 flex-none -rotate-90" aria-hidden>
-                            <circle cx="18" cy="18" r="15.9" fill="none" strokeWidth="3.5" className="stroke-color_hover" />
-                            <circle
-                                cx="18"
-                                cy="18"
-                                r="15.9"
-                                fill="none"
-                                strokeWidth="3.5"
-                                strokeLinecap="round"
-                                strokeDasharray={`${pct} 100`}
-                                pathLength={100}
-                                className="stroke-emerald-500 transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
-                            />
-                            <text x="18" y="18" transform="rotate(90 18 18)" textAnchor="middle" dominantBaseline="central" className="fill-color_text text-[9px] font-bold">
-                                {pct}%
-                            </text>
-                        </svg>
-                        <div className="min-w-0">
-                            <h2 id="fr-goal" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.goalTitle')}</h2>
-                            <p className="mt-1 text-xl font-bold text-color_text">{t('s1.weekXp', { xp: fmt(week.xp), goal: fmt(week.goal) })}</p>
-                            <p className="mt-1 text-sm text-color_text_sec">
-                                {week.reached ? t('s1.goalDone', { level: planet.level }) : t('s1.goalLeft', { days: week.daysLeft, level: Math.min(99, planet.level + 1) })}
-                            </p>
-                            <p className="mt-1 text-xs text-color_text_sec">{t('s1.goalRule')}</p>
-                        </div>
-                    </section>
-
-                    <section aria-labelledby="fr-streak" className={card}>
-                        <div className="flex items-baseline justify-between gap-3">
-                            <h2 id="fr-streak" className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.streakTitle')}</h2>
-                            <p className="text-lg font-bold text-color_text">🔥 {t('s1.streakDays', { n: planet.streak.days })}</p>
-                        </div>
-                        <p className="mt-1 text-sm text-color_text">
-                            {planet.streak.keptToday ? t('s1.streakKept') : t('s1.streakToday', { played: planet.streak.playedToday, need: planet.streak.need })}
-                        </p>
-                        <p className="mt-1 text-xs text-color_text_sec">
-                            {t('s1.streakRule')} {planet.streak.restUsed ? t('s1.restUsed') : t('s1.restFree')}
-                        </p>
-                    </section>
-
-                    <section aria-labelledby="fr-board" className={card}>
+                <aside aria-label={t(TITLE[kind])} className="contents lg:block lg:min-w-0">
+                    <section aria-labelledby="fr-board" className={`${card} order-2 mt-4`}>
                         <div className="flex items-baseline justify-between gap-3">
                             <h2 id="fr-board" className="font-semibold text-color_text">{t('s1.givenTitle')}</h2>
                             <span className="text-xs text-color_text_sec">{t('friends.weekNote')}</span>
                         </div>
-                        <ul className="mt-2 divide-y divide-border_detail">
+                        <ul className="mt-1 divide-y divide-border_detail">
                             {board.rows.map((r, i) => (
-                                <li key={`${r.nickname}-${i}`} className="py-3">
+                                <li key={`${r.nickname}-${i}`} className="py-2.5">
                                     <div className="flex items-center gap-3">
                                         <span aria-hidden className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-violet-500/15 text-sm font-semibold text-violet-700 dark:text-violet-300">
                                             {r.nickname.slice(0, 1).toUpperCase()}
@@ -317,84 +406,36 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         </ul>
                     </section>
 
-                    <Link
-                        href="/daily"
-                        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-base font-bold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                    >
-                        <span aria-hidden>▶</span> {t('s1.playCta')}
-                    </Link>
-
-                    <StoryEntry groupId={board.id} />
-                </div>
-            </div>
-
-            {board.kind === 'FAMILY' ? <FamilyPanel id={id} /> : null}
-
-            <div className="lg:mt-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
-                <section aria-labelledby="fr-invite-title" id="fr-invite" className={`${card} mt-4 scroll-mt-24`}>
-                    <h2 id="fr-invite-title" className="font-semibold text-color_text">{t('friends.inviteTitle')}</h2>
-                    <p className="mt-1 text-sm text-color_text_sec">{t('friends.inviteRule')}</p>
-                    {live ? (
-                        <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-                            <QrCode value={joinUrl} size={160} label={t('friends.qrLabel')} />
-                            <div className="text-center sm:text-left">
-                                <p className="font-mono text-3xl font-bold tracking-[0.3em] text-color_text">{live.code}</p>
-                                <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
-                                <div className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-                                    <button
-                                        type="button"
-                                        className={secondary}
-                                        onClick={() => void navigator.clipboard?.writeText(joinUrl).then(() => setCopied(true))}
-                                    >
-                                        {copied ? t('sheet.copied') : t('friends.copyLink')}
-                                    </button>
-                                    {live.canRevoke ? (
-                                        <button
-                                            type="button"
-                                            className="text-sm text-red-600 hover:underline"
-                                            disabled={busy}
-                                            onClick={() => void run(() => api(`/api/friends/invites/${live.id}`, { method: 'DELETE' }))}
-                                        >
-                                            {t('friends.revoke')}
-                                        </button>
-                                    ) : null}
-                                </div>
-                            </div>
-                        </div>
-                    ) : (
-                        <button type="button" className={`${primary} mt-4`} disabled={busy || board.rows.length >= 50} onClick={() => void invite()}>
-                            {t('friends.newCode')}
-                        </button>
-                    )}
-                </section>
-
-                <div>
-                    {editor ? <PlanetSettings groupId={id} kind={board.kind} owner={owner} planet={planet} onChanged={load} onMove={move} busy={busy} /> : null}
-                    <PlanetLog groupId={id} />
-                </div>
-
-                <section aria-labelledby="fr-me" className={`${card} mt-4`}>
-                    <h2 id="fr-me" className="font-semibold text-color_text">{t('friends.mySettings')}</h2>
-                    <label htmlFor="fr-nick2" className="mt-3 block text-sm text-color_text">{t('friends.nickname')}</label>
-                    <div className="mt-1 flex gap-2">
-                        <input id="fr-nick2" className={`${input} flex-1`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} />
-                        <button type="button" className={secondary} disabled={busy || !nickname.trim() || nickname === me?.nickname} onClick={() => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ nickname }) }))}>
-                            {t('age.save')}
-                        </button>
+                    <div className="order-4 min-w-0">
+                        <PlanetLog groupId={id} />
                     </div>
-                    <label className="mt-4 flex items-center gap-3 text-sm text-color_text">
-                        <input
-                            type="checkbox"
-                            checked={Boolean(me?.paused)}
-                            disabled={busy}
-                            onChange={(e) => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ sharePaused: e.target.checked }) }))}
-                        />
-                        {t('friends.pauseLabel')}
-                    </label>
-                    <button type="button" className="mt-4 text-sm text-red-600 hover:underline" onClick={() => void leave()}>
-                        {t('friends.leave')}
-                    </button>
-                </section>
+
+                    <details aria-labelledby="fr-me" className={`${card} group order-7 mt-4`}>
+                        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                            <h2 id="fr-me" className="font-semibold text-color_text">{t('friends.mySettings')}</h2>
+                            <span aria-hidden className="text-color_text_sec transition-transform group-open:rotate-90">▸</span>
+                        </summary>
+                        <label htmlFor="fr-nick2" className="mt-2 block text-sm text-color_text">{t('friends.nickname')}</label>
+                        <div className="mt-1 flex gap-2">
+                            <input id="fr-nick2" className={`${input} min-w-0 flex-1`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+                            <button type="button" className={secondary} disabled={busy || !nickname.trim() || nickname === me?.nickname} onClick={() => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ nickname }) }))}>
+                                {t('age.save')}
+                            </button>
+                        </div>
+                        <label className="mt-4 flex min-h-11 items-center gap-3 text-sm text-color_text">
+                            <input
+                                type="checkbox"
+                                checked={Boolean(me?.paused)}
+                                disabled={busy}
+                                onChange={(e) => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ sharePaused: e.target.checked }) }))}
+                            />
+                            {t('friends.pauseLabel')}
+                        </label>
+                        <button type="button" className="mt-2 min-h-11 text-sm text-red-600 hover:underline" onClick={() => void leave()}>
+                            {t('friends.leave')}
+                        </button>
+                    </details>
+                </aside>
             </div>
 
             {message ? <p role="alert" className="mt-4 text-sm text-red-600">{message}</p> : null}

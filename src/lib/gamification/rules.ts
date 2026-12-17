@@ -269,6 +269,8 @@ export interface RuleBookRow {
     type: string;
     xp: number;
     dailyCap: number | null;
+    /** Rows without a daily cap still have a limit per game: say it, or the table reads as unlimited. */
+    perGame?: 'day' | 'once';
 }
 
 export const RULE_BOOK: readonly RuleBookRow[] = [
@@ -277,7 +279,7 @@ export const RULE_BOOK: readonly RuleBookRow[] = [
     { type: 'PERSONAL_BEST', xp: 5, dailyCap: 5 },
     { type: 'DAILY_CHALLENGE_DONE', xp: 20, dailyCap: 1 },
     { type: 'STREAK_MILESTONE', xp: 30, dailyCap: null },
-    { type: 'GAME_STARTED', xp: 5, dailyCap: null },
-    { type: 'GAME_COMPLETED', xp: 30, dailyCap: null },
-    { type: 'REVIEW_CREATED', xp: 10, dailyCap: null },
+    { type: 'GAME_STARTED', xp: 5, dailyCap: null, perGame: 'day' },
+    { type: 'GAME_COMPLETED', xp: 30, dailyCap: null, perGame: 'once' },
+    { type: 'REVIEW_CREATED', xp: 10, dailyCap: null, perGame: 'once' },
 ];

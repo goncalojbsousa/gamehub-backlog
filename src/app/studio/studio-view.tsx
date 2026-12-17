@@ -7,6 +7,7 @@
  * and invites members; `?join=CODE` opens the join form first.
  */
 
+import { Manifesto } from '@/src/components/manifesto';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
@@ -57,6 +58,9 @@ export function StudioView() {
         <>
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('studio.title')}</h1>
             <p className="mt-2 text-color_text_sec">{t('studio.lead')}</p>
+            <div className="mt-4">
+                <Manifesto variant="studio" />
+            </div>
         </>
     );
     if (status !== 'authenticated' || blocked) {

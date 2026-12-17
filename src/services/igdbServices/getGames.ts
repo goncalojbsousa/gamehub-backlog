@@ -1,5 +1,6 @@
 'use server'
 
+import { safeGames } from './content-filter';
 import { fetchAllDeals } from '../cheapsharkServices/getAllDeals';
 import { getIgdbAccessToken } from './tokenManager';
 import { optional } from '@/src/lib/within';
@@ -124,7 +125,7 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20, 
                     case 'popular2024':
                         // Games from current year sorted by rating count
                         query = `
-                            fields name, slug, cover.url, genres.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url;
+                            fields name, slug, cover.url, genres.name, themes.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url;
                             where cover.url != null
                                 & first_release_date >= ${new Date(currentYear, 0, 1).getTime() / 1000} 
                                 & first_release_date < ${new Date(currentYear + 1, 0, 1).getTime() / 1000};
@@ -135,7 +136,7 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20, 
                     case 'recent':
                         // Games released in the last year
                         query = `
-                            fields name, slug, cover.url, genres.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url;
+                            fields name, slug, cover.url, genres.name, themes.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url;
                             where first_release_date < ${Math.floor(Date.now() / 1000)}
                                 & first_release_date > ${Math.floor(Date.now() / 1000) - (365 * 24 * 60 * 60)}
                                 & cover.url != null
@@ -147,7 +148,7 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20, 
                     case 'popular':
                         // Popular games from the last 10 years
                         query = `
-                            fields name, slug, cover.url, genres.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url;
+                            fields name, slug, cover.url, genres.name, themes.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url;
                             where first_release_date > ${oneYearAgo};
                             sort total_rating_count desc;
                             limit ${limit / listTypes.length};
@@ -156,10 +157,11 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20, 
                     case 'upcoming':
                         // Upcoming games sorted by hype
                         query = `
-                            fields name, slug, cover.url, genres.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url, hypes;
+                            fields name, slug, cover.url, genres.name, themes.name, first_release_date, platforms.name, total_rating, aggregated_rating, rating, total_rating, websites.url, websites.type, screenshots.url, hypes;
                             where first_release_date > ${Math.floor(Date.now() / 1000)}
-                                & cover.url != null;
-                            sort total_rating_count asc;
+                                & cover.url != null
+                                & hypes > 2;
+                            sort hypes desc;
                             limit ${limit / listTypes.length};
                         `;
                         break;
@@ -188,7 +190,7 @@ export const fetchGamesList = async (listTypes: ListType[], limit: number = 20, 
 
         // Process and flatten the responses
         const data: Game[] = responses;
-        const flattenedData: Game[] = data.flat();
+        const flattenedData: Game[] = safeGames(data.flat());
 
         const enhancedData = withPrices ? await attachPrices(flattenedData) : flattenedData;
 

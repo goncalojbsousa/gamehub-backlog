@@ -17,6 +17,19 @@ Plan) + cuộc họp nâng cấp trải nghiệm người dùng + hệ dự án 
 
 ---
 
+## Tuyên ngôn (chủ dự án duyệt 17/12/2026)
+
+> *Thiên Chúa thấy mọi sự Người đã làm ra quả là rất tốt đẹp.* (St 1,31)
+>
+> Giờ đây chúng tôi xây một thiên đường game. Chỉ đưa ra những gì thật tốt đẹp.
+>
+> Một chạm là chơi.
+
+- **Game9K là cổng game (portal):** việc chính là **chọn lọc** game thật tốt và **cổ vũ game thủ và studio**, không chuyên tự làm nhiều game hay làm công cụ tạo game. Game tự làm chỉ là ngoại lệ ít ỏi (ví dụ mẫu cho studio, game nổi bật theo mùa), theo skill `game9k-own-game-quality`.
+- **Vị trí:** đầu trang `/about`, một dòng ở chân trang (ẩn dưới màn chơi game), đầu trang Studio và Playground cho studio. Không đặt ở trang chủ, trong popup hay trong lúc chơi. Mã: `src/components/manifesto.tsx`; chữ 12 ngôn ngữ trong `tools/i18n/batches/manifesto.json` (câu Kinh Thánh theo bản dịch phổ biến của từng ngôn ngữ).
+- Tuyên ngôn là lời của người sáng lập, không phải tính năng: cổng vẫn trung lập, không có khu nội dung riêng cho tôn giáo nào.
+
+
 ## 0. Tuyên ngôn cốt lõi & Triết lý Thẩm mỹ *Imago Dei*
 
 > ### Chơi trong Ánh sáng — Lớn lên trong Yêu thương

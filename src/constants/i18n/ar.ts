@@ -1971,6 +1971,10 @@ const ar: Catalogue = {
         "لم تلعب اليوم بعد.",
     "time.minorRule":
         "حسابات من هم دون 18: حتى 60 دقيقة لكل لعبة و180 دقيقة يوميًا (المرسوم 147).",
+    "time.noPlay":
+        "لم تلعب",
+    "time.weekHint":
+        "اضغط على يوم لترى الألعاب التي لُعبت وعدد الدقائق.",
     "age.title":
         "في أي سنة وُلدت؟",
     "age.why":
@@ -2438,9 +2442,9 @@ const ar: Catalogue = {
     "roadmap.item.5.0.0.title":
         "المرحلة 2 · الانفتاح على استوديوهات الألعاب",
     "roadmap.item.5.0.0.description":
-        "تقدّم الاستوديوهات الفيتنامية ألعابها وترى أرقامها وتحقق الإيرادات؛ وخطة Plus لمن يريد الدعم.",
+        "تُرسل الاستوديوهات الفيتنامية ألعابها مجانًا وترى أرقام لاعبيها؛ وخطة Plus للاعبين الراغبين في الدعم.",
     "roadmap.item.5.0.0.features.1":
-        "بوابة الاستوديو: قدّم ألعابك واحصل على 65% من إيرادات زيارات Game9K",
+        "بوابة الاستوديوهات: إرسال مجاني للألعاب، ولا تقاسم للإيرادات بعد (كما تنص الشروط)",
     "roadmap.item.5.0.0.features.2":
         "لوحة بيانات للاستوديو واختبار تمهيدي قبل العرض",
     "roadmap.item.5.0.0.features.3":
@@ -3061,6 +3065,307 @@ const ar: Catalogue = {
         "إغلاق",
     "planet.hint":
         "اسحب للتدوير، وقرّب بإصبعين أو بعجلة الفأرة",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "ورشة الكوكب",
+    "workshop.canvas":
+        "كوكب المجموعة ثلاثي الأبعاد: اختر أداة ثم المس الكوكب",
+    "workshop.back":
+        "العودة إلى المجموعة",
+    "workshop.signIn":
+        "تسجيل الدخول",
+    "workshop.err.signIn":
+        "سجّل الدخول لفتح ورشة كوكب مجموعتك.",
+    "workshop.err.notFound":
+        "لم يُعثر على هذا الكوكب، أو أنك لست في المجموعة.",
+    "workshop.err.failed":
+        "لم يتم تحميل الكوكب. حاول مرة أخرى لاحقًا.",
+    "workshop.xp":
+        "{xp} XP للمجموعة",
+    "workshop.progress":
+        "فتح الكوكب كاملًا: {done}/{total}",
+    "workshop.viewing":
+        "أنت تزور كوكب مجموعة أخرى",
+    "workshop.saving":
+        "جارٍ الحفظ…",
+    "workshop.saved":
+        "تم الحفظ للمجموعة كلها",
+    "workshop.saveFailed":
+        "لم يُحفظ بعد، ستتم المحاولة مجددًا",
+    "workshop.save":
+        "حفظ",
+    "workshop.locked":
+        "مقفل",
+    "workshop.open":
+        "مفتوح",
+    "workshop.needXp":
+        "يتطلب {xp} XP للمجموعة",
+    "workshop.lockedTitle":
+        "{name} يُفتح عند {xp} XP للمجموعة",
+    "workshop.missing":
+        "لدى مجموعتك {have} XP وتحتاج {missing} XP أخرى.",
+    "workshop.howTo":
+        "العبوا معًا لجمع XP: يضيف كل عضو حتى {cap} XP يوميًا، فكلما لعب عدد أكبر فُتح أسرع.",
+    "workshop.play":
+        "العب الآن",
+    "workshop.groupPage":
+        "هدف المجموعة الأسبوعي",
+    "workshop.viewerHint":
+        "يمكن لأعضاء المجموعة فقط تغيير هذا الكوكب. يمكنك تدويره والتفرج.",
+    "workshop.full":
+        "يحتوي الكوكب على {max} تغييرًا وامتلأ. استخدم الإزالة قبل إضافة المزيد.",
+    "workshop.conflict":
+        "قام أحد أعضاء المجموعة بحفظ الكوكب للتو. جارٍ تحميل أحدث نسخة…",
+    "workshop.slotsFull":
+        "استُخدمت كل خانات الكواكب الست.",
+    "workshop.flat":
+        "يعرض هذا الجهاز صورة الكوكب عالية الدقة ليبقى خفيفًا. مسار الفتح أدناه للمجموعة كلها؛ افتح الكوكب على جهاز أقوى للبناء.",
+    "workshop.road":
+        "مسار الفتح نفسه لكل المجموعات، من الأسهل إلى الأصعب. XP المجموعة يزيد فقط: يضيف كل عضو حتى {cap} XP يوميًا باللعب.",
+    "workshop.tab.tools":
+        "أدوات",
+    "workshop.tab.view":
+        "عرض",
+    "workshop.tab.themes":
+        "سمات",
+    "workshop.tab.space":
+        "الفضاء",
+    "workshop.tab.world":
+        "القرية",
+    "workshop.tab.road":
+        "الفتح",
+    "workshop.tools.hint":
+        "اختر أداة ثم المس الكوكب لوضعها.",
+    "workshop.tools.count":
+        "({n}/{max} تغييرات)",
+    "workshop.group.nature":
+        "الطبيعة والحياة",
+    "workshop.group.sculpt":
+        "التشكيل والتنظيف",
+    "workshop.group.village":
+        "القرية والمعالم",
+    "workshop.group.water":
+        "الماء والساحل",
+    "workshop.group.weather":
+        "الطقس والسماء",
+    "workshop.tool.tree":
+        "أشجار",
+    "workshop.tool.house":
+        "منازل",
+    "workshop.tool.windmill":
+        "طواحين",
+    "workshop.tool.lighthouse":
+        "منارات",
+    "workshop.tool.mountain":
+        "جبال",
+    "workshop.tool.lake":
+        "بحيرات",
+    "workshop.tool.flower":
+        "أزهار",
+    "workshop.tool.cloud":
+        "سحابة مطر",
+    "workshop.tool.villager":
+        "قرويون",
+    "workshop.tool.sheep":
+        "خراف",
+    "workshop.tool.raise":
+        "رفع الأرض",
+    "workshop.tool.lower":
+        "خفض الأرض",
+    "workshop.tool.remove":
+        "إزالة",
+    "workshop.tool.sailboat":
+        "قوارب شراعية",
+    "workshop.tool.dock":
+        "أرصفة وجسور",
+    "workshop.tool.duck":
+        "بجع وبط",
+    "workshop.tool.campfire":
+        "نار المخيم",
+    "workshop.tool.balloon":
+        "منطاد",
+    "workshop.tool.watchtower":
+        "برج مراقبة",
+    "workshop.tool.beehive":
+        "خلايا نحل",
+    "workshop.tool.lantern":
+        "طريق الفوانيس",
+    "workshop.tool.rainbow":
+        "قوس قزح",
+    "workshop.tool.snowcloud":
+        "سحابة ثلج",
+    "workshop.tool.shootingstar":
+        "شهاب",
+    "workshop.menu.tools":
+        "صندوق الأدوات",
+    "workshop.menu.views":
+        "زوايا الكاميرا",
+    "workshop.menu.nav":
+        "التدوير والتكبير",
+    "workshop.menu.time":
+        "وقت اليوم",
+    "workshop.menu.rename":
+        "إعادة تسمية الكوكب",
+    "workshop.menu.themes":
+        "سمات العالم",
+    "workshop.menu.coords":
+        "فضاء X·Y·Z",
+    "workshop.view.orb":
+        "الكرة",
+    "workshop.view.surface":
+        "السطح",
+    "workshop.view.orbit":
+        "عن قرب",
+    "workshop.view.village":
+        "القرية",
+    "workshop.time.auto":
+        "دورة",
+    "workshop.time.day":
+        "نهار",
+    "workshop.time.twilight":
+        "الغسق",
+    "workshop.time.night":
+        "ليل",
+    "workshop.action.grow":
+        "تنمية القرية",
+    "workshop.action.tour":
+        "جولة 30 ثانية",
+    "workshop.action.sample":
+        "إنشاء 3 كواكب نموذجية",
+    "workshop.ring.auto":
+        "حلقة حسب السمة",
+    "workshop.ring.none":
+        "بلا حلقة",
+    "workshop.ring.gold":
+        "حلقة ذهبية",
+    "workshop.ring.ice":
+        "حلقة جليدية",
+    "workshop.ring.saturn":
+        "حلقة زحل",
+    "workshop.ring.zodiac":
+        "حلقة الأبراج",
+    "workshop.slot":
+        "الخانة {n}",
+    "workshop.soon.multiplayer":
+        "كاسحة الثلج مع مجموعتك",
+    "workshop.soon.note":
+        "عندما تجمع المجموعة ما يكفي من XP، يفتح هذا غرفة كاسحة الثلج للمجموعة كلها (حتى 4 لاعبين معًا). وحتى ذلك الحين، يمكن لأي شخص لعب كاسحة الثلج وحده أو مع الأصدقاء برمز الغرفة.",
+    "workshop.cat.seasons":
+        "الفصول",
+    "workshop.cat.elements":
+        "العناصر الخمسة",
+    "workshop.cat.zodiac":
+        "الأبراج",
+    "workshop.cat.holidays":
+        "الأعياد",
+    "workshop.cat.planets":
+        "المجموعة الشمسية",
+    "workshop.nav.spin":
+        "تدوير الكوكب",
+    "workshop.nav.orbit":
+        "كاميرا مدارية",
+    "workshop.nav.autoRotate":
+        "تدوير تلقائي 360°",
+    "workshop.nav.reset":
+        "إعادة ضبط العرض",
+    "workshop.nav.zoomIn":
+        "تكبير",
+    "workshop.nav.zoomOut":
+        "تصغير",
+    "workshop.nav.zoomReset":
+        "التكبير {pct}%، المس للعودة إلى 100%",
+    "workshop.nav.left":
+        "تدوير لليسار",
+    "workshop.nav.right":
+        "تدوير لليمين",
+    "workshop.nav.up":
+        "إمالة لأعلى",
+    "workshop.nav.down":
+        "إمالة لأسفل",
+    "workshop.nav.rollLeft":
+        "دحرجة لليسار",
+    "workshop.nav.rollRight":
+        "دحرجة لليمين",
+    "workshop.nav.angles":
+        "الزوايا: انعراج {yaw}°، ميل {pitch}°، دوران {roll}°",
+    "workshop.face.front":
+        "أمام",
+    "workshop.face.back":
+        "خلف",
+    "workshop.face.left":
+        "يسار",
+    "workshop.face.right":
+        "يمين",
+    "workshop.face.top":
+        "شمال",
+    "workshop.face.bottom":
+        "جنوب",
+    "workshop.space.axes":
+        "شبكة ومحاور X·Y·Z",
+    "workshop.space.frameAll":
+        "عرض الكل",
+    "workshop.space.slots":
+        "خانات الكواكب",
+    "workshop.space.free":
+        "فارغة",
+    "workshop.space.create":
+        "كوكب جديد",
+    "workshop.space.name":
+        "اسم الكوكب",
+    "workshop.space.theme":
+        "السمة",
+    "workshop.space.ring":
+        "الحلقة",
+    "workshop.space.axis":
+        "الإحداثي {axis}",
+    "workshop.space.radius":
+        "نصف القطر",
+    "workshop.space.orbit":
+        "الدوران حول المركز (0، 0، 0)",
+    "workshop.space.reseed":
+        "تضاريس جديدة (#{seed})",
+    "workshop.space.createAt":
+        "إنشاء عند ({x}، {y}، {z})",
+    "workshop.space.place":
+        "المس الشبكة للوضع",
+    "workshop.space.placing":
+        "الوضع عند {coord} — المس مجددًا للإيقاف",
+    "workshop.space.list":
+        "كواكب المجموعة ({n}/{max})",
+    "workshop.space.home":
+        "العودة إلى البيت (0، 0، 0)",
+    "workshop.space.edit":
+        "تعديل",
+    "workshop.space.done":
+        "تم",
+    "workshop.space.remove":
+        "إزالة {name}",
+    "workshop.rename":
+        "إعادة تسمية: {name}",
+    "workshop.stats":
+        "القرية اليوم",
+    "workshop.stat.population":
+        "السكان",
+    "workshop.stat.happiness":
+        "السعادة",
+    "workshop.stat.day":
+        "اليوم",
+    "workshop.stat.houses":
+        "منازل",
+    "workshop.stat.trees":
+        "أشجار",
+    "workshop.stat.flowers":
+        "أزهار",
+    "workshop.stat.sheep":
+        "خراف",
+    "workshop.stat.clouds":
+        "غيوم",
+    "workshop.stat.boats":
+        "قوارب وطيور",
+    "workshop.more":
+        "المزيد",
+    "workshop.tourStop":
+        "إيقاف الجولة ({s} ث)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "كل مجموعة كوكب في كون 9K. العبوا معًا ليكبر الكوكب.",
@@ -3970,6 +4275,38 @@ const ar: Catalogue = {
         "كوكب المجموعة المستوى {level}",
     "s7.admin.planetsTab":
         "بلاغات الكواكب",
+    "group.workshop":
+        "ورشة الكوكب",
+    "event.xmas.featured":
+        "لعبة الكريسماس المميزة",
+    "snowplow.name":
+        "كاسحة الثلج",
+    "snowplow.pitch":
+        "قُد كاسحة ثلج على كوكب ثلجي ثلاثي الأبعاد، وأزل أكبر قدر من الثلج في 3 دقائق، وارمِ كرات الثلج على الزعيم وطوّر كاسحتك.",
+    "snowplow.tags":
+        "ثلاثي الأبعاد · جولة 3 دقائق · 4 طيارين",
+    "snowplow.playTogether":
+        "العب مع الأصدقاء",
+    "snowplow.coopHint":
+        "حتى 4 لاعبين في الغرفة: أرسل لأصدقائك رمز الغرفة أو رمز QR.",
+    "manifesto.kicker":
+        "بيان Game9K",
+    "manifesto.verse":
+        "ورأى الله كل ما عمله فإذا هو حسن جدا.",
+    "manifesto.ref":
+        "سفر التكوين 1:31",
+    "manifesto.build":
+        "والآن نبني جنةً للألعاب. لا نقدّم إلا ما هو حسنٌ حقًا.",
+    "manifesto.tap":
+        "لمسة واحدة وتلعب.",
+    "manifesto.studio":
+        "للاستوديوهات: سطر واحد من SDK يمنح لعبتك النقاط والأرقام القياسية الشخصية و«تحدَّ صديقًا».",
+    "family.signInText":
+        "سجّل الدخول لإنشاء مجموعة عائلية أو الانضمام إليها.",
+    "gamif.rules.perGameDay":
+        "مرة يوميًا لكل لعبة",
+    "gamif.rules.perGameOnce":
+        "مرة واحدة لكل لعبة",
 };
 
 export default ar;

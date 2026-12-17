@@ -12,10 +12,34 @@ const KITS = {
     html: [`<!-- index.html, inside <head> -->\n${TAG}`, `// when the player starts\nG9K.roundStart();\n\n// when the round is over\nG9K.roundEnd(score);`],
     unity: [
         `<!-- WebGL template index.html, inside <head> -->\n${TAG}`,
-        `// Assets/Plugins/WebGL/g9k.jslib\nmergeInto(LibraryManager.library, {\n  G9KRoundStart: function () { G9K.roundStart(); },\n  G9KRoundEnd: function (score) { G9K.roundEnd(score); }\n});`,
+        `// Assets/Plugins/WebGL/g9k.jslib\n// window.G9K is checked first: the same build runs on sites without g9k.js\nmergeInto(LibraryManager.library, {\n  G9KRoundStart: function () { if (window.G9K) G9K.roundStart(); },\n  G9KRoundEnd: function (score) { if (window.G9K) G9K.roundEnd(score); }\n});`,
         `// any C# script\nusing System.Runtime.InteropServices;\n\n#if UNITY_WEBGL && !UNITY_EDITOR\n[DllImport("__Internal")] static extern void G9KRoundStart();\n[DllImport("__Internal")] static extern void G9KRoundEnd(int score);\n#else\nstatic void G9KRoundStart() {}\nstatic void G9KRoundEnd(int score) {}\n#endif`,
     ],
-    godot: [`<!-- Export > Web > Head Include -->\n${TAG}`, `# GDScript (Godot 4)\nfunc round_start():\n\tif OS.has_feature("web"):\n\t\tJavaScriptBridge.eval("G9K.roundStart()")\n\nfunc round_end(score: int):\n\tif OS.has_feature("web"):\n\t\tJavaScriptBridge.eval("G9K.roundEnd(%d)" % score)`],
+    godot: [
+        `<!-- Export > Web > Head Include -->\n<!-- Godot 4: Export > Web > Thread Support OFF (single-threaded) -->\n${TAG}`,
+        `# GDScript (Godot 4)\nfunc round_start():\n\tif OS.has_feature("web"):\n\t\tJavaScriptBridge.eval("if (window.G9K) G9K.roundStart()")\n\nfunc round_end(score: int):\n\tif OS.has_feature("web"):\n\t\tJavaScriptBridge.eval("if (window.G9K) G9K.roundEnd(%d)" % score)`,
+        `# GDScript (Godot 3)\nfunc round_start():\n\tif OS.has_feature("JavaScript"):\n\t\tJavaScript.eval("if (window.G9K) G9K.roundStart()")\n\nfunc round_end(score: int):\n\tif OS.has_feature("JavaScript"):\n\t\tJavaScript.eval("if (window.G9K) G9K.roundEnd(%d)" % score)`,
+    ],
+    gdevelop: [
+        `// GDevelop 5 · first scene · condition "At the beginning of the scene"\n// add a "JavaScript code" event with:\nif (!window.G9K && !document.getElementById('g9k-sdk')) {\n  const s = document.createElement('script');\n  s.id = 'g9k-sdk';\n  s.src = '${SRC}';\n  document.head.appendChild(s);\n}`,
+        `// "JavaScript code" event, when the player starts a round\nif (window.G9K) G9K.roundStart();\n\n// "JavaScript code" event, when the round is over\n// "Score" is the scene variable that holds the score\nif (window.G9K) G9K.roundEnd(runtimeScene.getVariables().get("Score").getAsNumber());`,
+    ],
+    kaplay: [
+        `<!-- index.html, inside <head> -->\n${TAG}`,
+        `// KAPLAY: a round is the "game" scene, from go("game") to go("lose", score)\nscene("game", () => {\n  if (window.G9K) G9K.roundStart();\n  // ...\n});\n\nscene("lose", (score) => {\n  if (window.G9K) G9K.roundEnd(score);\n  // ...\n});`,
+    ],
+    microstudio: [
+        `// microScript · init = function() ... end\nsystem.javascript("if (!window.G9K) { var s = document.createElement('script'); s.src = '${SRC}'; document.head.appendChild(s) }")`,
+        `// when the player starts a round\nsystem.javascript("if (window.G9K) G9K.roundStart()")\n\n// when the round is over; global.score is your microScript variable "score"\nsystem.javascript("if (window.G9K) G9K.roundEnd(global.score)")`,
+    ],
+    puzzlescript: [
+        `<!-- the HTML file from Export, inside <head> -->\n${TAG}`,
+        `<!-- same file, last line before </body> -->\n<!-- a round is one level: it ends with the level number when the level is solved -->\n<script>\n(function () {\n  var playing = false, level = 0;\n  setInterval(function () {\n    if (!window.G9K) return;\n    if (!playing && !titleScreen && !textMode) { playing = true; level = curlevel; G9K.roundStart(); }\n    else if (playing && curlevel !== level) { playing = false; G9K.roundEnd(level + 1); }\n    else if (playing && titleScreen) { playing = false; G9K.roundEnd(); }\n  }, 250);\n})();\n</script>`,
+    ],
+    bitsy: [
+        `<!-- the HTML file from "download", inside <head> -->\n${TAG}`,
+        `<!-- same file, last line before </body> -->\n<!-- a round is one reading, up to an ending; a story has no score -->\n<script>\n(function () {\n  var playing = false;\n  setInterval(function () {\n    if (!window.G9K || typeof isEnding === 'undefined') return;\n    if (!playing && !isEnding) { playing = true; G9K.roundStart(); }\n    else if (playing && isEnding) { playing = false; G9K.roundEnd(); }\n  }, 250);\n})();\n</script>`,
+    ],
 } as const;
 type KitId = keyof typeof KITS;
 
@@ -49,7 +73,7 @@ export function SdkKit({ portal, site }: { portal: boolean; site: string }) {
             </div>
             <p className="mt-3 max-w-3xl text-sm text-color_text">{c.notes[kit]}</p>
             <ol className="mt-3 space-y-3">
-                {KITS[kit].map((text) => text.replace('{site}', site)).map((code, i) => (
+                {KITS[kit].map((text) => text.replaceAll('{site}', site)).map((code, i) => (
                     <li key={code} className="rounded-lg border border-border_detail bg-color_main">
                         <pre className="overflow-x-auto p-3 text-xs leading-relaxed text-color_text"><code>{code}</code></pre>
                         <div className="border-t border-border_detail p-2">

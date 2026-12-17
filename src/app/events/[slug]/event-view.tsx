@@ -12,11 +12,12 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl } from '@/src/data/playcombo';
-import { clockText, daysUntilStart, findSeasonalEvent, nextVnMidnight, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { clockText, daysUntilStart, findSeasonalEvent, nextVnMidnight, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { SeasonFeatureCard } from '@/src/components/season/season-feature';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
 import { SeasonScene } from '@/src/components/season/season-scene';
 import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
-import { useNow } from '@/src/components/season/use-season';
+import { useNow, useToday } from '@/src/components/season/use-season';
 
 // T2: the Tết goal of the player's groups, only on the Tết 2027 page.
 const TetGroupGoals = dynamic(() => import('@/src/components/story/tet-group-goals').then((m) => m.TetGroupGoals), { ssr: false });
@@ -31,10 +32,14 @@ function ratio(c: NonNullable<EventData['todayChallenge']>): number {
     return Math.max(0, Math.min(1, value / Math.max(1, c.target)));
 }
 
-export function EventView({ slug }: { slug: string }) {
+export function EventView({ slug, initialDay, featureTitle }: { slug: string; initialDay?: string; featureTitle?: string }) {
     // The page only renders known slugs (page.tsx), so the event is always found.
     const event = findSeasonalEvent(slug)!;
     const { t } = useLanguage();
+    // S11 · The season's headline game, under the header while this event is announced or on.
+    const today = useToday() ?? initialDay ?? null;
+    const headline = today ? seasonFeature(today) : null;
+    const showHeadline = Boolean(featureTitle && headline && headline.event.slug === slug);
     const player = useOptionalPlayer();
     const { data, failed } = useEvent(slug);
     const viewed = useRef(false);
@@ -66,6 +71,12 @@ export function EventView({ slug }: { slug: string }) {
                 </div>
                 <FxToggle season={event.season} t={t} />
             </header>
+
+            {showHeadline && headline && featureTitle ? (
+                <div className="mt-6">
+                    <SeasonFeatureCard event={headline.event} feature={headline.feature} title={featureTitle} where="event" />
+                </div>
+            ) : null}
 
             {!data && !failed ? <div className="mt-6 h-48 animate-pulse rounded-lg border border-border_detail bg-color_sec" aria-busy="true" /> : null}
 

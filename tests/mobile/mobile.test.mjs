@@ -3,7 +3,7 @@
 // on a phone would see.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ENGINES, PAGES, PHONES, fakeKeyboard, shotOnFailure, firstGamePath, installFakeViewport, launch, open, phonePage } from './helpers.mjs';
+import { BASE, ENGINES, PAGES, PHONES, fakeKeyboard, shotOnFailure, firstGamePath, installFakeViewport, launch, open, phonePage, settle } from './helpers.mjs';
 
 /** iOS zooms the whole page into any field under 16px when it gets focus, and does not zoom back. */
 const MIN_INPUT_PX = 16;
@@ -154,7 +154,18 @@ for (const engine of ENGINES) {
                         await page.getByTestId('chat-open').click();
                         const panel = page.getByTestId('chat-panel');
                         await panel.waitFor();
-                        await page.waitForTimeout(300);
+                        // The sheet is laid out from the visible box once the phone layout is on
+                        // (inline top, page locked). Autofocus would have run before that.
+                        const sheet = await page
+                            .waitForFunction(
+                                () =>
+                                    document.querySelector('[data-testid="chat-panel"]')?.style.top !== '' &&
+                                    getComputedStyle(document.documentElement).overflow === 'hidden',
+                                undefined,
+                                { timeout: 10_000 },
+                            )
+                            .then(() => true, () => false);
+                        assert.ok(sheet, 'the chat never became the phone sheet that follows the keyboard');
                         const focused = await page.evaluate(() => document.activeElement?.id ?? null);
                         assert.notEqual(focused, 'chat-input', 'the keyboard pops up over Chíp\'s suggestions as soon as the chat opens');
                         const input = page.locator('#chat-input');
@@ -163,27 +174,35 @@ for (const engine of ENGINES) {
                         await input.focus();
                         // A 300px keyboard, and the browser scrolling the page 250px to show the field.
                         await fakeKeyboard(page, 300, 250);
-                        const fit = await page.evaluate(() => {
-                            const vv = window.visualViewport;
-                            const top = vv.offsetTop;
-                            const bottom = vv.offsetTop + vv.height;
-                            const r = (sel) => document.querySelector(sel).getBoundingClientRect();
-                            const title = r('#chat-title');
-                            const field = r('#chat-input');
-                            return {
-                                title: [Math.round(title.top), Math.round(title.bottom)],
-                                field: [Math.round(field.top), Math.round(field.bottom)],
-                                visible: [top, bottom],
-                                locked: getComputedStyle(document.documentElement).overflow === 'hidden',
-                            };
-                        });
+                        const fit = await settle(
+                            page,
+                            () => {
+                                const vv = window.visualViewport;
+                                const top = vv.offsetTop;
+                                const bottom = vv.offsetTop + vv.height;
+                                const r = (sel) => document.querySelector(sel).getBoundingClientRect();
+                                const title = r('#chat-title');
+                                const field = r('#chat-input');
+                                return {
+                                    title: [Math.round(title.top), Math.round(title.bottom)],
+                                    field: [Math.round(field.top), Math.round(field.bottom)],
+                                    visible: [top, bottom],
+                                    locked: getComputedStyle(document.documentElement).overflow === 'hidden',
+                                };
+                            },
+                            (f) => f.title[0] >= f.visible[0] - 1 && f.field[1] <= f.visible[1] + 1,
+                        );
                         assert.ok(fit.title[0] >= fit.visible[0] - 1, `Chíp's header slid off the top: ${JSON.stringify(fit)}`);
                         assert.ok(fit.field[1] <= fit.visible[1] + 1, `the chat box is under the keyboard: ${JSON.stringify(fit)}`);
                         assert.ok(fit.locked, 'the page behind the chat still scrolls');
                         // Keyboard closes: the sheet goes back under the site header.
                         await fakeKeyboard(page, 0, 0);
-                        const restored = await panel.boundingBox();
-                        assert.ok(restored.y >= 50 && restored.y <= 60, `panel top ${restored.y}px after the keyboard closed`);
+                        const restored = await settle(
+                            page,
+                            () => document.querySelector('[data-testid="chat-panel"]').getBoundingClientRect().top,
+                            (y) => y >= 50 && y <= 60,
+                        );
+                        assert.ok(restored >= 50 && restored <= 60, `panel top ${restored}px after the keyboard closed`);
                         assert.deepEqual(errors, []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chat`);
@@ -192,6 +211,80 @@ for (const engine of ENGINES) {
                         await context.close();
                     }
                 });
+            });
+        }
+    });
+}
+
+/**
+ * S11 · Xe ủi tuyết: HUD của game vừa khung, không chồng nhau (lỗi tester 17/12/2026: trên laptop
+ * 1440×900 chữ đè lên đồng hồ; trên điện thoại 390×844 thanh nâng cấp bị cắt ở mép phải).
+ * Chạy trong khung game thật của /play/g9k-xe-ui-tuyet, cần WebGL (SwiftShader) nên chỉ Chromium.
+ */
+function hudProbe() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const out = [];
+    const boxes = {};
+    for (const id of ['hud-zone-top-left', 'hud-zone-top-center', 'hud-zone-top-right', 'bottom-dock']) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const st = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        if (st.display === 'none' || st.visibility === 'hidden' || Number(st.opacity) === 0 || r.width === 0) continue;
+        boxes[id] = r;
+        if (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1) out.push(`${id} ra ngoài khung (${[r.left, r.top, r.right, r.bottom].map(Math.round)} / ${vw}×${vh})`);
+        if (el.scrollWidth > el.clientWidth + 1) out.push(`${id} bị cắt (${el.scrollWidth} > ${el.clientWidth})`);
+    }
+    for (const c of document.querySelectorAll('#bottom-dock .upgrade-card, #bottom-dock .combat-trigger-btn, #bottom-dock .deck-coin-vault, .planet-status-top-row > *')) {
+        const r = c.getBoundingClientRect();
+        const box = c.closest('#bottom-dock, .planet-status-bar').getBoundingClientRect();
+        if (r.width && (r.left < box.left - 1 || r.right > box.right + 1 || r.right > vw + 1)) out.push(`${c.id || c.className} bị cắt ở mép`);
+    }
+    const ids = Object.keys(boxes).filter((k) => k !== 'bottom-dock');
+    for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+            const a = boxes[ids[i]];
+            const b = boxes[ids[j]];
+            if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) out.push(`${ids[i]} chồng lên ${ids[j]}`);
+        }
+    }
+    return out;
+}
+
+if (ENGINES.includes('chromium')) {
+    describe('Xe ủi tuyết: HUD không tràn, không chồng', () => {
+        let browser;
+        before(async () => {
+            const { chromium } = await import('playwright');
+            browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+        });
+        after(async () => browser?.close());
+        const screens = [...PHONES.map((p) => ({ name: p.name, phone: p })), { name: 'Laptop 1440×900', viewport: { width: 1440, height: 900 } }];
+        for (const screen of screens) {
+            test(`${screen.name}: HUD trong lúc chơi nằm gọn trong khung`, { timeout: 120_000 }, async () => {
+                const { page, context } = screen.phone
+                    ? await phonePage(browser, screen.phone)
+                    : await (async () => {
+                          const ctx = await browser.newContext({ viewport: screen.viewport, locale: 'vi-VN' });
+                          return { context: ctx, page: await ctx.newPage() };
+                      })();
+                try {
+                    await page.goto(`${BASE}/play/g9k-xe-ui-tuyet`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+                    const frame = await (await page.waitForSelector('iframe', { timeout: 60_000 })).contentFrame();
+                    await frame.waitForSelector('#start-mission-btn', { timeout: 60_000 });
+                    await frame.click('#start-mission-btn');
+                    // Đếm ngược 3·2·1 rồi vào lượt; fitHud chạy mỗi 0,5 giây.
+                    await frame.waitForFunction(() => document.body.classList.contains('round-on'), null, { timeout: 30_000 });
+                    await page.waitForTimeout(5000);
+                    const problems = await frame.evaluate(hudProbe);
+                    assert.deepEqual(problems, [], `HUD lỗi: ${problems.join(' | ')}`);
+                } catch (error) {
+                    await shotOnFailure(page, `snow-plow-hud-${screen.name}`);
+                    throw error;
+                } finally {
+                    await context.close();
+                }
             });
         }
     });

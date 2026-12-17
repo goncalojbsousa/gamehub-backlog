@@ -2502,3 +2502,163 @@ button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
 @media (pointer: coarse) {
   .joystick-zone { width: 84px !important; height: 84px !important; }
 }
+
+/* ─── Game9K · Chơi cùng bạn (phòng tối đa 4 người) ─────────────────────── */
+.coop-open-btn {
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 154, 162, 0.7);
+  background: rgba(150, 28, 44, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff;
+  font-family: var(--font-cozy);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  box-shadow: var(--glass-shadow);
+}
+.coop-open-btn:hover { background: rgba(180, 34, 54, 0.85); }
+@media (max-width: 380px) { .coop-open-label { display: none; } .coop-open-btn { width: 46px; padding: 0; justify-content: center; } }
+
+.btn-coop { border-color: rgba(255, 154, 162, 0.6) !important; }
+
+.coop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(6, 8, 18, 0.55);
+}
+.coop-backdrop[hidden] { display: none; }
+.coop-sheet {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 18px 14px;
+  border-radius: 18px;
+  background: rgba(16, 20, 36, 0.94);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+  font-family: var(--font-cozy);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.coop-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.coop-head h2 { font-size: 20px; font-weight: 600; letter-spacing: 0.02em; }
+.coop-close {
+  cursor: pointer; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 16px;
+}
+.coop-status { margin: 4px 0 12px; font-size: 13px; color: var(--soft-mint); min-height: 18px; }
+.coop-status.is-warn { color: var(--soft-coral); }
+.coop-share { display: flex; gap: 14px; align-items: flex-start; }
+.coop-qr {
+  flex: 0 0 132px; width: 132px; height: 132px; border-radius: 10px; background: #fff; padding: 6px;
+}
+.coop-qr svg { display: block; width: 100%; height: 100%; }
+.coop-code-box { min-width: 0; flex: 1; }
+.coop-label { display: block; margin: 10px 0 4px; font-size: 12px; color: var(--text-secondary); letter-spacing: 0.04em; }
+.coop-share .coop-label { margin-top: 0; }
+.coop-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 28px; font-weight: 700; letter-spacing: 0.14em; color: var(--warm-gold); word-break: break-all;
+}
+.coop-share-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.coop-btn {
+  cursor: pointer; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--glass-border-bright); background: rgba(255, 255, 255, 0.08); color: #fff;
+  font-family: var(--font-cozy); font-size: 13px;
+}
+.coop-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.coop-btn[hidden] { display: none; }
+.coop-btn-group { border-color: rgba(168, 240, 209, 0.6); }
+.coop-link { margin-top: 6px; font-size: 11px; color: var(--text-muted); word-break: break-all; }
+.coop-input {
+  width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--glass-border-bright); background: rgba(255, 255, 255, 0.06); color: #fff;
+  font-family: var(--font-cozy); font-size: 16px; user-select: text; -webkit-user-select: text;
+}
+.coop-roster { list-style: none; display: grid; gap: 6px; }
+.coop-roster li {
+  display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px;
+}
+.coop-roster li.is-self { border-color: rgba(168, 240, 209, 0.55); }
+.coop-roster .coop-tag { margin-inline-start: auto; font-size: 11px; color: var(--warm-gold); }
+.coop-join-row { display: flex; gap: 8px; }
+.coop-join-row .coop-input { flex: 1; min-width: 0; text-transform: uppercase; }
+.coop-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-top: 14px; }
+.coop-actions .deploy-btn { min-height: 44px; }
+.coop-leave { border-color: rgba(255, 154, 162, 0.55); }
+.coop-note { margin-top: 10px; font-size: 11px; line-height: 1.5; color: var(--text-muted); }
+@media (max-width: 480px) {
+  .coop-qr { flex-basis: 104px; width: 104px; height: 104px; }
+  .coop-code { font-size: 22px; }
+}
+
+.coop-pill {
+  position: fixed; z-index: 230; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255, 154, 162, 0.6); background: rgba(18, 24, 38, 0.74); color: #fff;
+  font-family: var(--font-cozy); font-size: 12px; letter-spacing: 0.04em;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.coop-pill[hidden] { display: none; }
+.coop-pill.is-off { border-color: rgba(255, 255, 255, 0.3); opacity: 0.8; }
+body.hud-hidden .coop-pill { display: none; }
+
+.coop-toast {
+  position: fixed; z-index: 520; left: 50%; top: calc(env(safe-area-inset-top) + 64px); transform: translate(-50%, -8px);
+  max-width: min(92vw, 420px); padding: 8px 16px; border-radius: 999px; pointer-events: none;
+  background: rgba(16, 20, 36, 0.9); border: 1px solid var(--glass-border-bright); color: #fff;
+  font-family: var(--font-cozy); font-size: 13px; text-align: center; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.coop-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.coop-open-btn[hidden], .btn-coop[hidden] { display: none !important; }
+
+/* ─── Game9K: HUD vừa khung (lỗi tester 17/12/2026) ─────────────────────── */
+/* Khung vừa (laptop): khối giữa chạm khối trái/phải thì hai khối đó xuống dưới (fitHud trong snow-plow.js). */
+body.hud-stacked #hud-zone-top-left,
+body.hud-stacked #hud-zone-top-right {
+  top: calc(var(--hud-center-bottom, 110px) + 8px) !important;
+}
+
+/* Phi công máy ghi rõ "máy" trên bảng điểm và trên đầu xe. */
+.racer-who { font-size: 11px; color: var(--text-primary); max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.racer-who.is-bot { color: var(--text-secondary); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; padding: 0 6px; font-size: 10px; }
+.friend-world-tag.is-bot { border-color: rgba(255, 255, 255, 0.35); color: rgba(255, 255, 255, 0.8); font-size: 10px; padding: 2px 7px; }
+
+@media (max-width: 768px), (max-height: 500px) {
+  /* Dòng trạng thái trên cùng: chữ dài thì cắt bằng "…", không đẩy "Trùm" ra khỏi màn. */
+  .planet-status-top-row { min-width: 0 !important; gap: 8px !important; }
+  .round-clock, .enemies-remaining-pill { flex: 0 0 auto !important; white-space: nowrap !important; }
+  .planet-snow-label { flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+}
+
+@media (max-width: 480px) {
+  /* Điện thoại dọc: thanh nâng cấp xuống hai hàng thay vì bị cắt ở mép phải. */
+  #bottom-dock {
+    height: auto !important;
+    width: calc(100vw - 16px) !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    row-gap: 4px !important;
+    overflow: visible !important;
+    border-radius: 18px !important;
+    bottom: calc(env(safe-area-inset-bottom) + 8px) !important;
+  }
+  .joystick-zone { bottom: 104px !important; }
+  .coop-pill { bottom: calc(env(safe-area-inset-bottom) + 100px); }
+}

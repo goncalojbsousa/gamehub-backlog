@@ -4,9 +4,13 @@ import { Footer } from '@/src/components/footer';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import { playableGames } from '@/src/lib/catalog/studio';
 import type { PlayComboGame } from '@/src/data/playcombo';
+import { vnDay } from '@/src/lib/player/ids';
 import { EventsHub } from './events-hub';
 
-/** The festive rows only change with the catalogue; the phase of each event is worked out in the browser. */
+/**
+ * Rebuilt every 10 minutes: the festive rows change with the catalogue, and the
+ * day it was built for picks the spotlight (the browser's clock takes over after mount).
+ */
 export const revalidate = 600;
 
 export const metadata: Metadata = {
@@ -23,7 +27,8 @@ export default async function EventsPage() {
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
-            <EventsHub picks={picks} />
+            {/* S11 · The day the page was built for: the spotlight and the season's headline game are in the HTML. */}
+            <EventsHub picks={picks} initialDay={vnDay()} />
             <div className="mt-16">
                 <Footer />
             </div>

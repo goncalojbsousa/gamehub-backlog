@@ -2,7 +2,7 @@
 
 /**
  * D3 · `/me/time`: minutes played today per game and in total, and the last
- * 7 days. Signed-in: every device of the account (server). Guests and offline:
+ * 7 days, each with the games played that day (tap a day or its bar). Signed-in: every device of the account (server). Guests and offline:
  * this device (IndexedDB); the larger number wins when both are known.
  * Accounts can also change their birth year here (once per 30 days).
  */
@@ -21,7 +21,7 @@ interface Report {
     pendingBirthYear: number | null;
     dayLimitMs?: number;
     today: { day: string; games: { gameSlug: string; title: string; ms: number }[] };
-    history: { day: string; ms: number }[];
+    history: { day: string; ms: number; games?: { gameSlug: string; title: string; ms: number }[] }[];
 }
 
 const minutes = (ms: number) => Math.round(ms / 60_000);
@@ -37,16 +37,15 @@ export function MyTimeView() {
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const [server, setServer] = useState<Report | null>(null);
-    const [local, setLocal] = useState<{ games: Record<string, number>; days: Record<string, number> } | null>(null);
+    const [local, setLocal] = useState<{ days: Record<string, { ms: number; games: Record<string, number> }> } | null>(null);
+    const [openDay, setOpenDay] = useState<string | null>(null);
 
     const load = useCallback(async () => {
         if (!identity) return;
         const days = lastDays(7);
         const rows = await Promise.all(days.map((d) => readDay(identity.playerId, d).catch(() => null)));
-        const today = rows[rows.length - 1];
         setLocal({
-            games: { ...(today?.gameMs ?? {}) },
-            days: Object.fromEntries(days.map((d, i) => [d, rows[i]?.playMs ?? 0])),
+            days: Object.fromEntries(days.map((d, i) => [d, { ms: rows[i]?.playMs ?? 0, games: { ...(rows[i]?.gameMs ?? {}) } }])),
         });
         if (identity.ephemeral || (identity.kind === 'guest' && !identity.registered)) return;
         try {
@@ -62,24 +61,38 @@ export function MyTimeView() {
     }, [load]);
 
     const view = useMemo(() => {
-        const games = new Map<string, number>();
-        for (const [slug, ms] of Object.entries(local?.games ?? {})) games.set(slug, ms);
-        for (const g of server?.today.games ?? []) games.set(g.gameSlug, Math.max(games.get(g.gameSlug) ?? 0, g.ms));
+        const todayKey = lastDays(1)[0];
+        const titles = new Map<string, string>();
+        for (const h of server?.history ?? []) for (const g of h.games ?? []) titles.set(g.gameSlug, g.title);
+        for (const g of server?.today.games ?? []) titles.set(g.gameSlug, g.title);
+        /** One day's games: this device and the server merged, the larger number wins; under 30 s is left out. */
+        const gamesOf = (d: string) => {
+            const games = new Map<string, number>();
+            for (const [slug, ms] of Object.entries(local?.days[d]?.games ?? {})) games.set(slug, ms);
+            const fromServer = d === todayKey ? server?.today.games : server?.history.find((h) => h.day === d)?.games;
+            for (const g of fromServer ?? []) games.set(g.gameSlug, Math.max(games.get(g.gameSlug) ?? 0, g.ms));
+            return [...games.entries()]
+                .filter(([, ms]) => ms >= 30_000)
+                .map(([slug, ms]) => ({ slug, ms, title: titles.get(slug) ?? slug }))
+                .sort((a, b) => b.ms - a.ms);
+        };
         const days = lastDays(7).map((d) => ({
             day: d,
-            ms: Math.max(local?.days[d] ?? 0, server?.history.find((h) => h.day === d)?.ms ?? 0),
+            ms: Math.max(local?.days[d]?.ms ?? 0, server?.history.find((h) => h.day === d)?.ms ?? 0),
+            games: gamesOf(d),
         }));
-        const list = [...games.entries()]
-            .filter(([, ms]) => ms >= 30_000)
-            .map(([slug, ms]) => ({ slug, ms, title: server?.today.games.find((g) => g.gameSlug === slug)?.title ?? slug }))
-            .sort((a, b) => b.ms - a.ms);
-        return { list, days, total: days[days.length - 1]?.ms ?? 0 };
+        return { list: days[days.length - 1]?.games ?? [], days, total: days[days.length - 1]?.ms ?? 0 };
     }, [local, server]);
 
     const minor = server?.minor ?? player?.progress?.age?.minor ?? false;
     const dayLimit = server?.dayLimitMs ?? player?.progress?.age?.dayLimitMs ?? DAY_LIMIT_MS;
     const maxDay = Math.max(DAY_LIMIT_MS / 3, ...view.days.map((d) => d.ms));
     const weekday = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'short' });
+    const dayLabel = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+    const showDay = (d: string) => {
+        setOpenDay(d);
+        requestAnimationFrame(() => document.getElementById(`time-day-${d}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    };
 
     return (
         <div className="container mx-auto max-w-2xl px-4 py-6">
@@ -94,7 +107,7 @@ export function MyTimeView() {
                     {t('time.minutes', { n: minutes(view.total) })}
                     {minor ? <span className="ml-2 text-base font-normal text-color_text_sec">/ {t('time.minutes', { n: minutes(dayLimit) })}</span> : null}
                 </p>
-                {minor ? <Bar value={view.total} max={dayLimit} /> : null}
+                {minor ? <Bar value={view.total} max={dayLimit} limit /> : null}
                 {view.list.length === 0 ? <p className="mt-4 text-sm text-color_text_sec">{t('time.none')}</p> : null}
                 <ul className="mt-4 space-y-3">
                     {view.list.map((g) => (
@@ -106,7 +119,7 @@ export function MyTimeView() {
                                     {minor ? ` / ${minutes(GAME_LIMIT_MS)}` : ''}
                                 </span>
                             </div>
-                            <Bar value={g.ms} max={minor ? GAME_LIMIT_MS : Math.max(view.list[0]?.ms ?? 1, 1)} />
+                            <Bar value={g.ms} max={minor ? GAME_LIMIT_MS : Math.max(view.list[0]?.ms ?? 1, 1)} limit={minor} />
                         </li>
                     ))}
                 </ul>
@@ -117,17 +130,61 @@ export function MyTimeView() {
                 <h2 id="time-week" className="text-sm font-semibold uppercase tracking-wide text-color_text_sec">{t('time.week')}</h2>
                 <ol className="mt-4 flex h-40 items-end gap-2" aria-label={t('time.week')}>
                     {view.days.map((d) => (
-                        <li key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                            <span className="text-xs text-color_text_sec">{minutes(d.ms)}</span>
-                            <span
-                                className="w-full rounded-t bg-color_accent"
-                                style={{ height: `${Math.max(2, (d.ms / maxDay) * 100)}%`, opacity: d.ms ? 1 : 0.25 }}
-                                aria-label={`${d.day}: ${t('time.minutes', { n: minutes(d.ms) })}`}
-                            />
-                            <span className="text-xs text-color_text_sec">{weekday(d.day)}</span>
+                        <li key={d.day} className="flex h-full flex-1">
+                            <button
+                                type="button"
+                                onClick={() => showDay(d.day)}
+                                aria-label={`${dayLabel(d.day)}: ${t('time.minutes', { n: minutes(d.ms) })}`}
+                                aria-controls={`time-day-${d.day}`}
+                                className={`flex h-full w-full flex-col items-center justify-end gap-1 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent ${openDay === d.day ? 'bg-color_main' : ''}`}
+                            >
+                                <span className="text-xs text-color_text_sec">{minutes(d.ms)}</span>
+                                <span
+                                    className="w-full rounded-t bg-color_accent"
+                                    style={{ height: `${Math.max(2, (d.ms / maxDay) * 100)}%`, opacity: d.ms ? 1 : 0.25 }}
+                                />
+                                <span className={`text-xs ${openDay === d.day ? 'font-semibold text-color_text' : 'text-color_text_sec'}`}>{weekday(d.day)}</span>
+                            </button>
                         </li>
                     ))}
                 </ol>
+                <p className="mt-4 text-xs text-color_text_sec">{t('time.weekHint')}</p>
+                <ul className="mt-2 divide-y divide-border_detail">
+                    {[...view.days].reverse().map((d) => (
+                        <li key={d.day} id={`time-day-${d.day}`} className="scroll-mt-28">
+                            {d.games.length === 0 ? (
+                                <div className="flex min-h-11 items-center justify-between gap-3 text-sm">
+                                    <span className="text-color_text">{dayLabel(d.day)}</span>
+                                    <span className="text-color_text_sec">{d.ms >= 60_000 ? t('time.minutes', { n: minutes(d.ms) }) : t('time.noPlay')}</span>
+                                </div>
+                            ) : (
+                                <details open={openDay === d.day} onToggle={(e) => {
+                                    const open = e.currentTarget.open;
+                                    setOpenDay((cur) => (open ? d.day : cur === d.day ? null : cur));
+                                }}>
+                                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm [&::-webkit-details-marker]:hidden">
+                                        <span className="font-medium text-color_text">{dayLabel(d.day)}</span>
+                                        <span className="flex items-center gap-2 text-color_text_sec">
+                                            {t('time.minutes', { n: minutes(d.ms) })}
+                                            <span aria-hidden className={`transition-transform ${openDay === d.day ? 'rotate-90' : ''}`}>›</span>
+                                        </span>
+                                    </summary>
+                                    <ul className="space-y-3 pb-4 pt-1">
+                                        {d.games.map((g) => (
+                                            <li key={g.slug}>
+                                                <div className="flex items-center justify-between gap-3 text-sm">
+                                                    <span className="truncate text-color_text">{g.title}</span>
+                                                    <span className="shrink-0 text-color_text_sec">{t('time.minutes', { n: minutes(g.ms) })}</span>
+                                                </div>
+                                                <Bar value={g.ms} max={Math.max(d.games[0]?.ms ?? 1, 1)} />
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </details>
+                            )}
+                        </li>
+                    ))}
+                </ul>
             </section>
 
             {identity?.kind === 'account' && server ? (
@@ -137,11 +194,12 @@ export function MyTimeView() {
     );
 }
 
-function Bar({ value, max }: { value: number; max: number }) {
+/** `limit`: the bar is a time limit (under 18), so it turns amber near it and red at it; otherwise it only compares games. */
+function Bar({ value, max, limit = false }: { value: number; max: number; limit?: boolean }) {
     const pct = Math.min(100, (value / max) * 100);
     return (
         <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-color_main" aria-hidden>
-            <div className={`h-full rounded-full ${pct >= 100 ? 'bg-red-500' : pct >= 83 ? 'bg-amber-500' : 'bg-color_accent'}`} style={{ width: `${pct}%` }} />
+            <div className={`h-full rounded-full ${limit && pct >= 100 ? 'bg-red-500' : limit && pct >= 83 ? 'bg-amber-500' : 'bg-color_accent'}`} style={{ width: `${pct}%` }} />
         </div>
     );
 }

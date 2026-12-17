@@ -12,6 +12,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, setMeta, totalRounds } from '@/src/lib/player/record';
+import { OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
 import {
     MANUAL_ROUND_AFTER_MS,
     PLAY_MIN_CHUNK_MS,
@@ -161,7 +162,9 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             clock.current.roundFinished();
             writePlayTime(PLAY_MIN_CHUNK_MS);
 
-            const r = await record({ kind: 'play', type: 'ROUND_END', gameSlug, ...(score !== null ? { score } : {}) });
+            // Timed games (fewest seconds wins) keep their best the other way round; S10.
+            const scoreOrder = OWN_GAMES_LOWER_IS_BETTER.has(gameSlug) ? 'ASC' : 'DESC';
+            const r = await record({ kind: 'play', type: 'ROUND_END', gameSlug, ...(score !== null ? { score } : {}) }, { scoreOrder });
             if (!r) {
                 resultOpen.current = false;
                 return;
@@ -180,7 +183,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 score,
                 best: r.stat?.bestScore ?? null,
                 previousBest: r.previousBest,
-                personalBest: score !== null && r.personalBest,
+                // A first round of 0 points is no record to cheer (tester report 2026-12).
+                personalBest: score !== null && r.personalBest && !(scoreOrder === 'DESC' && score === 0 && r.previousBest === null),
                 xp,
             });
             track('result_card_view', { gameSlug, isBest: beatPreviousBest });

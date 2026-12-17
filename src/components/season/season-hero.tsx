@@ -137,11 +137,11 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                 <FxToggle season={event.season} t={t} />
             </div>
 
-            {picks.length > 0 ? (
+            {picks.some((g) => g.id !== event.featured?.id) ? (
                 <div className="relative border-t border-white/10 bg-black/60 px-5 py-4 backdrop-blur sm:px-8">
                     <h3 className="text-sm font-semibold text-zinc-100">{t(`season.picks.${event.season}` as TranslationKey)}</h3>
                     <ul className="-mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-1">
-                        {picks.map((g, i) => (
+                        {picks.filter((g) => g.id !== event.featured?.id).map((g, i) => (
                             <li key={g.id} className="w-36 shrink-0 snap-start sm:w-44">
                                 <Link href={playPath(g.id)} onClick={() => track(g.id, i + 1)} className="group block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                                     <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-zinc-800 ring-1 ring-white/10">

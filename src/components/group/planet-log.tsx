@@ -32,12 +32,15 @@ export function PlanetLog({ groupId }: { groupId: string }) {
 
     return (
         <details
-            className="mt-4 rounded-lg border border-border_detail bg-color_sec p-4"
+            className="group mt-4 rounded-lg border border-border_detail bg-color_sec p-4"
             onToggle={(e) => {
                 if ((e.currentTarget as HTMLDetailsElement).open) void open();
             }}
         >
-            <summary className="cursor-pointer font-semibold text-color_text">{t('s1.logTitle')}</summary>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold text-color_text [&::-webkit-details-marker]:hidden">
+                {t('s1.logTitle')}
+                <span aria-hidden className="font-normal text-color_text_sec transition-transform group-open:rotate-90">▸</span>
+            </summary>
             {failed ? (
                 <button type="button" className="mt-3 text-sm text-color_accent hover:underline" onClick={() => void open()}>
                     {t('s1.retry')}

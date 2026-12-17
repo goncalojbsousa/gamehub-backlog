@@ -3,6 +3,7 @@
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Logo } from "@/src/components/svg/logo";
+import { Manifesto } from "@/src/components/manifesto";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
 import Link from "next/link";
@@ -17,7 +18,7 @@ const INVESTORS = {
             ['Đang chạy thật', '{count} game chơi ngay, 12 ngôn ngữ, điểm chất lượng tính từ lượt chơi thật và cổng studio từ khâu gửi game đến khâu duyệt.'],
             ['Lý do để quay lại', 'Một tiến trình chung cho mọi game: cấp độ, kỹ năng, chuỗi ngày, nhóm bạn. Chơi game nào cũng được cộng.'],
             ['Khó thay bằng cổng khác', 'Cả nhà cùng một nhóm, cha mẹ có nhãn tuổi và giới hạn giờ chơi theo luật Việt Nam.'],
-            ['Doanh thu', 'Hiện chưa thu tiền người chơi. Studio đã đưa được kế hoạch từng phiên bản lên Launchpad. Đang chuẩn bị: chia doanh thu với studio và nhận tiền ủng hộ qua đơn vị có giấy phép.'],
+            ['Doanh thu', 'Hiện chưa thu tiền người chơi. Studio có thể đưa kế hoạch từng phiên bản lên Launchpad. Đang chuẩn bị: chia doanh thu với studio và nhận tiền ủng hộ qua đơn vị có giấy phép.'],
         ],
         note: 'Chúng tôi không đăng số người dùng ước đoán; số liệu thật gửi theo yêu cầu qua email bên dưới. Trang này chỉ để giới thiệu, không phải lời chào bán chứng khoán.',
     },
@@ -67,6 +68,9 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
 
             {/* Main content container */}
             <div className="relative z-10">
+                {/* The founders' line (St 1,31), above everything else on this page. */}
+                <Manifesto variant="hero" />
+
                 {/* Hero Section - Main heading and introduction */}
                 <div className="relative bg-gradient-to-b from-black/20 to-transparent">
                     <div className="container mx-auto px-4 lg:px-8 py-12">
@@ -86,15 +90,7 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                     </div>
                 </div>
 
-                {/* F3: the old "to-do list" introduction is gone; one way in. */}
-                <div className="container mx-auto px-4 lg:px-8 pt-4 text-center">
-                    <Link
-                        href="/play"
-                        className="inline-flex items-center justify-center rounded-lg bg-color_reverse_sec px-8 py-3 text-lg font-semibold text-color_main transition hover:bg-color_reverse"
-                    >
-                        {t('play.nav')}
-                    </Link>
-                </div>
+                {/* F3: one way in - the manifesto's "Một chạm là chơi" button above. */}
 
                 {/* Content Sections - Main information blocks */}
                 <div className="container mx-auto px-4 lg:px-8 py-8">

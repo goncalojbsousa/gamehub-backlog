@@ -110,8 +110,9 @@ Tuổi `ALL`: đánh trùm bằng bóng tuyết kiểu hoạt hình, không máu
 
 ## 8. Quyền và riêng tư
 
-- Game chạy trong iframe cùng nguồn, không gọi mạng, không đọc gì của người chơi. Bản gốc lưu "callsign" vào `localStorage` và mã tab vào `sessionStorage`: đã gỡ cùng DOMAIN 11.
-- Không có tên người chơi trong game: hàng của người chơi trên bảng điểm ghi "Bạn".
+- Chơi một mình: game không gọi mạng, không đọc gì của người chơi. Bản gốc lưu "callsign" vào `localStorage` và mã tab vào `sessionStorage`: đã gỡ cùng DOMAIN 11.
+- Chơi cùng bạn (S11, mục 13): chỉ lưu một biệt danh (`localStorage` khoá `g9k-snowplow-name`), chỉ gửi trạng thái game và biệt danh lên kênh Realtime của phòng; đọc `/api/friends` (cùng nguồn) để biết người chơi có nhóm bạn không. Không có trò chuyện.
+- Không có tên người chơi khi chơi một mình: hàng của người chơi trên bảng điểm ghi "Bạn".
 - Không quảng cáo, không mua bán; "sao" chỉ dùng để nâng cấp máy ủi trong lượt và mất khi lượt kết thúc.
 
 ## 9. Ca lỗi
@@ -156,3 +157,121 @@ Sửa thêm một lỗi của bản gốc: CSS ẩn nút ☰ và ngăn kéo menu
 4. **Ngôn ngữ.** Game chỉ có tiếng Việt (bản gốc tiếng Anh). 4 game nhà làm trước có thêm tiếng Anh qua `shell.js`; muốn tiếng Anh cho Xe ủi tuyết thì làm ở luồng sau (khoảng 120 chuỗi trong `snow-plow.html/.js`).
 
 Không cần khoá dịch hay model Prisma mới; không sửa file của luồng khác.
+
+## 13. Game Noel nổi bật và chơi cùng bạn (luồng S11, 17/12/2026)
+
+Nhánh `claude/g9k-s11-xe-ui-tuyet-noel`. Chủ dự án: "giao phiên con làm chế độ chơi chung cho Xe ủi tuyết, và đưa game này vào game Highline nhất cho mùa Noel".
+
+### 13.1 Game Noel nổi bật
+
+| Chỗ | Hiện gì |
+|---|---|
+| `src/lib/events/seasonal.ts` | `CHRISTMAS_2026.picks[0] = 'g9k-xe-ui-tuyet'`; `featured = { id, cover (16:9, 640/1200), coop }`; `seasonFeature(today)` trả game nổi bật chỉ khi banner mùa đang hiện (từ 7 ngày báo trước tới hết ngày cuối, theo ngày VN). Tết 2027 không có `featured` nên hết Noel mọi thứ về như cũ |
+| Trang chủ, ô lớn của lưới đầu (`FeaturedMosaic`) | "🎄 Game Noel nổi bật · Xe ủi tuyết", nút "Chơi ngay" và "Chơi cùng bạn" (`/play/g9k-xe-ui-tuyet?room=new`). Game của ngày lùi về ô nhỏ đầu tiên. Dựng theo `today` của server (trang ISR 10 phút) nên có sẵn trong HTML, cùng khung với ô cũ: không xê dịch bố cục |
+| Hàng Giáng Sinh (`SeasonRail`, vẫn nhận `initialDay`) và hàng game của `EventShowcase` | Bỏ game nổi bật để không lặp |
+| `/events` | Thẻ nổi bật rộng ở đầu, trên `EventShowcase`; dựng từ `initialDay` của server rồi theo đồng hồ máy |
+| `/events/christmas-2026` | Thẻ nổi bật dưới phần đầu trang; trang thêm `revalidate = 600` để ngày của server đúng |
+
+Component: `src/components/season/season-feature.tsx` (`SeasonFeatureTile`, `SeasonFeatureCard`). Ảnh bìa rộng chụp từ chính game: `public/g/covers/snow-plow-wide-{640,1200}.webp` (11 / 26 kB). Khoá dịch 12 ngôn ngữ: `event.xmas.featured`, `snowplow.{name,pitch,tags,playTogether,coopHint}` (`tools/i18n/batches/s11-snow-plow-noel.json`). Lịch thử thách ngày trong DB không đổi, nên không có migration.
+
+### 13.2 Chơi cùng bạn: cách chạy
+
+Vercel không giữ WebSocket, nên không có máy chủ phòng: các máy nói chuyện qua **Supabase Realtime** (broadcast + presence) của dự án Game9K.
+
+| Phần | File |
+|---|---|
+| Cấu hình (URL + khoá publishable, được phép ở trình duyệt; không bao giờ service key) | `public/g/realtime-config.js` → `window.G9K_REALTIME` |
+| Client giao thức Phoenix viết tay (~150 dòng thay cho `@supabase/realtime-js`), phòng, presence, chủ phòng, phòng đầy | `public/g/snow-plow-net.js` |
+| Mã QR | `public/g/vendor/qrcode-generator.min.js` (+ `.LICENSE.txt`, MIT, thu gọn từ gói npm `qrcode-generator` 2.0.4 đã có trong `package.json`) |
+| Nối vào game (DOMAIN 11 mới), bảng "Chơi cùng bạn", pill phòng trong lúc chơi | `public/g/snow-plow.{js,html,css}` |
+
+Ba file đầu **chỉ tải khi người chơi bấm "Chơi cùng bạn"** hoặc mở link có `?room=`; chơi một mình tải đúng như trước.
+
+- **Vào phòng.** Mã 8 ký tự ngẫu nhiên bằng `crypto.getRandomValues` trên bảng 32 ký tự không có 0/O/1/I (≈ 1,1 nghìn tỉ mã). Link `/play/g9k-xe-ui-tuyet?room=MÃ`, mã QR của link, nút "Sao chép link", "Gửi cho bạn" (khi trình duyệt có Web Share), ô "Vào phòng bằng mã". Game trong iframe cùng nguồn đọc `?room=` của trang `/play/...` bên ngoài và giữ `?room=MÃ` trên thanh địa chỉ (tải lại trang là vào lại phòng); không sửa `src/app/play/**`.
+- **Chơi cùng nhóm.** Nếu `/api/friends` trả nhóm, hiện nút "Chơi cùng nhóm": gửi/chép link phòng kèm tên nhóm ("Nhóm X: vào phòng Xe ủi tuyết, mã …") qua Zalo/Messenger của máy; biệt danh mặc định là biệt danh trong nhóm. Không bảng DB mới.
+- **Kênh:** `realtime:snowplow-<MÃ>`, kênh công khai (`private: false`), `broadcast.self = false`.
+- **Presence** mỗi người: `{ id, n: biệt danh, p: phi công, t: lúc vào }`. Mọi máy xếp theo `t` (rồi `id`) nên cùng kết luận:
+  - 4 người đầu giữ chỗ; người thứ 5 thấy "Phòng đã đủ 4 người", rời kênh ngay, chơi một mình;
+  - **chủ phòng** = người đầu danh sách (vào sớm nhất còn ở lại); chủ rời thì người kế tiếp thành chủ, không cần bầu;
+  - mỗi người lái phi công mình chọn nếu người vào trước chưa lấy, không thì chỗ trống đầu tiên; phi công đã xếp được ghi lại vào presence để không ai bị đổi xe giữa lượt.
+- **Tin (broadcast), giữ tên của `server.ts`, gộp lại cho hạn mức Realtime (mục 13.4):**
+
+| Tin | Ai gửi | Nhịp | Nội dung |
+|---|---|---|---|
+| `room:join` | người mới (không phải chủ) | 1 lần | xin trạng thái hành tinh |
+| `room:init` | chủ phòng, gửi riêng (`to`) | khi có `room:join` | màn, vòng, cảnh, máu trùm, tối đa 1.800 chỗ tuyết đã dọn (900 chỗ một gói) |
+| `player:update` | mỗi người | **4 lần/giây** khi đang chơi; ở màn chờ mỗi 2 giây và chỉ khi có gì đổi | vị trí/hướng (3 chữ số), tốc độ, cấp máy, bóng tuyết, điểm; **gộp luôn** `snow:carve` (trường `c`, ≤ 40 chỗ `[x, y, z, r]`), `player:action` (trường `x`: `SMASH`/`SPECIAL`) và `boss:damage` (trường `h`: `[trùm, sát thương, phản đòn]`) của nhịp đó |
+| `world:sync` | **chỉ chủ phòng** (máy khác bỏ qua nếu không phải chủ) | **1 lần/giây**, chỉ phần đổi (gửi đủ khi có người vào/ra) | trùm (máu, trạng thái, vị trí) + phi công máy |
+| `stage:change` | người qua màn / đổi cảnh | khi xảy ra | màn, vòng, cảnh, có làm lại tuyết không |
+| `player:select_pilot` | (cập nhật presence) | khi vào phòng, khi dừng chọn phi công 0,7 giây, khi đổi biệt danh | |
+
+  Phía nhận **nội suy**: xe của bạn đi từ chỗ đang thấy tới chỗ mới trong đúng một nhịp (250 ms; phi công máy theo chủ phòng: 1 giây), trùm được kéo dần về chỗ chủ phòng thấy. Nhịp gửi chạy theo đồng hồ (`setInterval`), không theo khung hình: máy yếu vẫn đủ nhịp, máy 120 Hz không gửi nhiều hơn.
+  Tin nhận được đều kiểm tra: người gửi phải nằm trong 4 người của phòng, số phải hữu hạn và trong khoảng, mảng bị cắt độ dài.
+- **Điểm vẫn của từng người.** Mỗi máy chơi lượt 3 phút của mình, điểm là tuyết **chính mình** dọn (tuyết bạn dọn đến qua mạng không tính), báo `G9K.roundStart/score/roundEnd` như cũ: kỷ lục, Thách bạn, thử thách ngày đều chạy như chơi một mình. Bắt đầu lượt trong phòng có bạn thì vào đúng hành tinh cả phòng đang dọn (không làm lại từ màn 1).
+- **Mất mạng.** Kênh đóng → ngay lập tức xe của bạn thành phi công máy, mình chơi tiếp, đồng hồ và điểm không đổi; thử nối lại 3 lần (1, 2, 4 giây), được thì vào lại phòng với chỗ cũ (giữ `t`), không được thì báo "bạn chơi tiếp một mình".
+- **Hết hạn mức.** Realtime từ chối hoặc ngắt vì hạn mức (lý do có `too_many_*`, `rate limit`, `ChannelRateLimitReached`, `ConnectionRateLimitReached`, `tenant_events`… trong `phx_reply`, `phx_error`/`phx_close`, tin `system` hay lý do đóng WebSocket) → báo "Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé", chơi một mình, **không nối lại**; 2 phút sau mới cho mở phòng lại.
+- **Công tắc.** `coopEnabled` trong `public/g/realtime-config.js` (file này nạp cùng game, vài dòng, không gọi mạng; Next cũng import nó). `false` → ẩn "Chơi cùng bạn" trong game (màn bắt đầu, màn kết thúc) và ở ô "Game Noel nổi bật" (trang chủ, `/events`, trang sự kiện); link `?room=` mở game chơi một mình. Sửa rồi deploy lại.
+- **Biệt danh:** chữ cái mọi ngôn ngữ, số, khoảng trắng, `. _ -`; tối đa 16 ký tự; không có ô trò chuyện nào.
+
+### 13.3 Kiểm tra
+
+- `tests/coop/snow-plow-coop.test.mjs` (`node --test tests/coop/*.test.mjs`, 4 test): tự mở máy chủ tĩnh cho `public/`, transport giả `?net=local` (BroadcastChannel). Hai trang game 3D cùng phòng: thấy nhau (tên, phi công khác nhau, chủ phòng là người vào trước), xe của người kia đi đúng chỗ (lệch < 0,15 đơn vị trên mặt cầu bán kính 1), tuyết ủi xuất hiện bên kia; giả mất mạng → về chơi một mình, lượt vẫn chạy, rồi nối lại; thêm 2 người (chỉ mô-đun mạng) → 4/4 với 4 phi công khác nhau, người thứ 5 bị từ chối; chủ phòng đóng trang → người vào sớm nhất còn lại thành chủ; một máy bị từ chối vì hạn mức → rời phòng, không nối lại. Trong game: hết hạn mức → toast "Phòng chơi chung đang đông…", lượt vẫn chạy, bấm lại không mở phòng; `coopEnabled: false` → không có nút, `?room=` không vào phòng.
+- **Đo lưu lượng (17/12/2026)**: 4 trang game cùng phòng, cả 4 đang chơi, lái và ném bóng tuyết, đo 8 giây (bỏ bước vẽ bằng `draw=0`, chỉ có tác dụng với `net=local`; 4 cảnh WebGL phần mềm dùng chung một tiến trình GPU nên nếu vẽ thì máy chạy thử không đủ nhịp):
+
+| Máy | Tin gửi/giây | Chi tiết | Presence (cả buổi) |
+|---|---|---|---|
+| An (chủ phòng) | 4,67 | `player:update` 3,69 + `world:sync` 0,98 | 1 |
+| Bình | 3,69 | `player:update` | 2 |
+| Chi | 3,81 | `player:update` | 2 |
+| Dũng | 3,81 | `player:update` | 2 |
+| **Cả phòng** | **15,98** (mục tiêu ≤ 18) | × 4 (1 gửi + 3 người nhận) ≈ **64 tin tính phí/giây** (mục tiêu ≤ 70) | người vào sau: 1 lần vào phòng + 1 lần nhận phi công được xếp |
+
+  Lần đo thứ hai: 14,61 tin/giây (≈ 58 tin tính phí/giây); `world:sync` chỉ 0,25/giây vì trùm và phi công máy ít đổi trong lúc đo. (Trước khi gộp: ~65 tin gửi/giây, ~260 tin tính phí/giây.) Test báo lỗi nếu cả phòng vượt 18 tin/giây.
+- `tests/player/s6-snow-plow.test.ts`: phần mạng chỉ tải khi cần, chỉ nói với dự án Supabase trong `realtime-config.js`, khoá là `sb_publishable_`, giữ đủ tên tin của bản gốc, chỉ có hai ô nhập (biệt danh ≤ 16, mã phòng).
+
+### 13.4 Chưa thử được với Supabase thật (máy chạy thử không ra được `*.supabase.co`)
+
+PM kiểm sau khi deploy, hai máy (hoặc hai trình duyệt) mở `/play/g9k-xe-ui-tuyet?room=new`:
+
+1. Kết nối `wss://dqvyocmurgutmcksexts.supabase.co/realtime/v1/websocket?apikey=sb_publishable_…&vsn=1.0.0` được nhận (khoá publishable mới; client không gửi `access_token`). Nếu `phx_join` trả lỗi: trong Supabase → Realtime → Settings, tắt "Private channels only" (kênh phòng là kênh công khai).
+2. Presence: máy B vào bằng link thấy máy A trong "Trong phòng · 2/4"; A là "Chủ phòng".
+3. Lái trên A, B thấy xe A chạy mượt; tuyết A ủi hiện bên B; trùm và phi công máy khớp hai bên.
+4. Mở thêm 3 thẻ: thẻ thứ 5 báo "Phòng đã đủ 4 người".
+5. Đóng thẻ của A: B thành chủ phòng (toast "Bạn là chủ phòng mới"), trùm vẫn chạy.
+6. Tắt mạng máy B vài giây: B chơi tiếp một mình; bật lại thì vào lại phòng.
+7. Hết hạn mức: nếu Realtime trả lỗi hạn mức, máy đó phải hiện "Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé" và không nối lại liên tục (xem log Realtime của dự án để biết chuỗi lỗi thật; mẫu nhận diện ở `BUSY` trong `snow-plow-net.js`).
+
+**Hạn mức và chi phí** (theo docs/guides/realtime/limits; mỗi broadcast tính 1 tin gửi + 1 tin cho mỗi người nhận):
+
+| | Free (dự án đang dùng) | Pro |
+|---|---|---|
+| Tin/giây cả dự án | 100 | 2.500 |
+| Presence | 20 tin/giây | cao hơn |
+| Kết nối đồng thời | 200 | 500 |
+| Tin/tháng | 2 triệu | 5 triệu, vượt thì 2,5 USD mỗi triệu tin |
+| Phòng 4 người chơi cùng lúc (64 tin tính phí/giây một phòng) | **khoảng 1 phòng** (2 phòng = 128 > 100) | khoảng 39 phòng (giới hạn tin/giây), 125 phòng theo số kết nối |
+
+Một ván 10 phút, 4 người cùng chơi: 64 × 600 ≈ **38.400 tin tính phí** (cộng vài chục tin vào phòng, presence, `room:init`: làm tròn ~40.000). Gói Free (2 triệu/tháng) ≈ 50 ván như vậy mỗi tháng; gói Pro 5 triệu ≈ 125 ván, mỗi ván thêm ≈ 0,1 USD. Phòng 2 người: mỗi tin tới 1 người nên ≈ 2 × 4 × 2 + 2 ≈ 18 tin tính phí/giây, ~11.000 tin mỗi 10 phút. Khi gần hết hạn mức: đặt `coopEnabled: false` rồi deploy.
+
+Không có CSP trong `next.config.mjs`, nên không cần thêm `connect-src` cho `wss://*.supabase.co`; nếu sau này thêm CSP phải có dòng đó.
+
+### 13.5 Sửa giao diện theo hai game tester (17/12/2026)
+
+| Lỗi | Nguyên nhân | Sửa |
+|---|---|---|
+| Laptop 1440×900: chữ trên HUD đè lên đồng hồ | Trang `/play` cho game khung ~900×630; khối trái (tên game + cảnh hành tinh, rộng ~335 px), khối giữa (đồng hồ, tối thiểu 320 px) và khối phải không đủ chỗ trên một hàng | `fitHud()` (mỗi 0,5 giây và khi đổi cỡ): nếu khối giữa chạm theo chiều ngang vào khối trái/phải thì thêm `body.hud-stacked`, hai khối đó xuống dưới khối giữa (`--hud-center-bottom`). Chỉ so chiều ngang nên không bật tắt qua lại; màn rộng vẫn như cũ |
+| Điện thoại 390×844: thanh nâng cấp bị cắt ở mép phải | Thanh dưới một hàng `nowrap` rộng ~358 px trong khung 338 px, `overflow-x: auto` nên phần cuối (nút chiêu) bị cắt | ≤ 480 px: thanh xuống hai hàng (sao + 2 nâng cấp, rồi Ném + chiêu), cần điều khiển và pill phòng lên trên thanh. Dòng trạng thái trên cùng: chữ ngắn "Tuyết x% / 90%" và cắt bằng "…" nếu vẫn dài, "Trùm" không bị đẩy ra ngoài |
+| Đối thủ là máy nhưng không ghi | Bảng điểm chỉ có biểu tượng; tên chỉ nằm trong `title` | Mỗi hàng bảng điểm ghi "Bạn", biệt danh của bạn chơi cùng, hoặc nhãn "máy"; trên đầu mỗi xe máy lái có nhãn "🐻 máy". Trong phòng: "Bảng điểm phòng · 2 người + 2 máy" |
+
+Ảnh trước/sau (khung game trong `/play/g9k-xe-ui-tuyet`, đang chơi): `docs/nghiep-vu/anh/s11-hud-1440x900-truoc.webp` → `s11-hud-1440x900.webp`, `s11-hud-390x844-truoc.webp` → `s11-hud-390x844.webp`.
+
+Test: `tests/mobile/mobile.test.mjs` thêm "Xe ủi tuyết: HUD không tràn, không chồng" (Chromium + SwiftShader) cho iPhone SE, iPhone 13, Galaxy A55 và laptop 1440×900: mở game thật trong `/play`, vào lượt, kiểm tra 4 khối HUD nằm trong khung, không khối nào bị cắt (`scrollWidth`), từng nút của thanh dưới và từng ô của dòng trạng thái nằm trong khối của nó, và ba khối phía trên không chồng nhau. Test đỏ trên code cũ (cả 4 màn), xanh sau khi sửa.
+
+### 13.6 Thử công tắc `coopEnabled: false` (17/12/2026)
+
+Build với `coopEnabled: false`: trang chủ, `/events` và `/events/christmas-2026` vẫn có ô "Game Noel nổi bật" và nút "Chơi ngay", không còn nút "Chơi cùng bạn" nào dẫn tới `?room=new` (chữ "Chơi cùng bạn" còn lại trên trang chủ là tên kệ game `/games?shelf=friends`, không liên quan). Ảnh: `docs/nghiep-vu/anh/s11-noel-coop-off-390x844.webp`. Trong game: test coop "công tắc tắt thì không có nút". Bật lại `true` rồi build lại.
+
+### 13.7 Chờ PM
+
+- PM đồng ý bỏ nhãn "sắp có" (17/12/2026): `src/lib/planet/unlocks.ts` giữ id `soon:multiplayer` (để không đổi id đã lưu) và mức `COOP_XP = 30.000`, nhưng nay **mở theo XP nhóm** như mọi mục; không tính vào tiến độ "mở khoá toàn hành tinh" (là một game, không phải công cụ). Khi mở, nút trong xưởng hành tinh (`src/features/pocket-world/ui/world-panel.tsx`) dẫn tới `COOP_PATH = /play/g9k-xe-ui-tuyet?room=new`; biểu tượng 🚜 thay 🚧 (`labels.ts`); chữ `workshop.soon.multiplayer`/`workshop.soon.note` đổi ở 12 ngôn ngữ (`tools/i18n/batches/s11-snow-plow-coop-unlock.json`). Hai file trong `pocket-world/ui` là ngoài ranh giới ban đầu của S11, sửa tối thiểu theo yêu cầu của PM.
+- `src/data/own-games.ts`: sau khi S10 gộp, PM nhờ S11 thêm câu "Chơi một mình hoặc chơi cùng tối đa 4 bạn" vào `description` của `g9k-xe-ui-tuyet` (mô tả game nhà làm chỉ nằm trong file này, không có trong i18n).

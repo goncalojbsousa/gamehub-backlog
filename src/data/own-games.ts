@@ -6,7 +6,8 @@ import type { PlayComboGame } from './playcombo';
  * the "Chơi cùng bạn" shelf work with them; publishers' embeds send no score.
  *
  * The URL is a path on this site. GameCuration rows (skills, hasResultSdk) come
- * from migrations 20261217090000_own_games and 20261224090000_own_game_snow_plow.
+ * from migrations 20261217090000_own_games, 20261224090000_own_game_snow_plow and
+ * 20261226090000_own_games_batch2 (docs/nghiep-vu/21-game-tu-lam-dot-2.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -46,8 +47,80 @@ export const ownGames: PlayComboGame[] = [
         title: 'Xe ủi tuyết',
         url: '/g/snow-plow.html',
         image: '/g/covers/snow-plow.png',
-        description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. 3D snow plow game.',
+        description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. Chơi một mình hoặc chơi cùng tối đa 4 bạn. 3D snow plow game, up to 4 players.',
         category: 'arcade',
+    },
+    {
+        id: 'g9k-xay-thap',
+        title: 'Xây tháp',
+        url: '/g/tower-stack.html',
+        image: '/g/covers/tower-stack.png',
+        description: 'Canh lúc cần cẩu đung đưa để thả từng tầng nhà cho thẳng. Đặt khít được thưởng, rơi ba lần là hết lượt. Điểm là số tầng. Tower stacking game.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-ban-sao',
+        title: 'Bắn sao trong vòng tròn',
+        url: '/g/star-raid.html',
+        image: '/g/covers/star-raid.png',
+        description: 'Lái phi thuyền, bắn hạ những ngôi sao và hình khối tròn bay tới từ mọi phía, nhặt vật phẩm tăng sức mạnh qua từng cấp. Arena shooter with shapes.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-sudoku',
+        title: 'Sudoku 4 mức',
+        url: '/g/sudoku.html',
+        image: '/g/covers/sudoku.png',
+        description: 'Điền số 1 đến 9 sao cho mỗi hàng, cột và khối 3×3 đủ chín số. Bốn mức từ Dễ đến Rất khó, giải càng nhanh càng tốt. Sudoku puzzle.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-o-an-quan',
+        title: 'Ô ăn quan',
+        url: '/g/o-an-quan.html',
+        image: '/g/covers/o-an-quan.png',
+        description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân của máy. Mỗi quan tính 10 điểm. Vietnamese mancala.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-co-caro',
+        title: 'Cờ caro',
+        url: '/g/caro.html',
+        image: '/g/covers/caro.png',
+        description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước máy. Ba mức Dễ, Vừa, Khó; thắng càng ít nước điểm càng cao. Gomoku against the computer.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-xep-bi',
+        title: 'Xếp 5 bi cùng màu',
+        url: '/g/five-balls.html',
+        image: '/g/covers/five-balls.png',
+        description: 'Đưa bi tới ô trống để xếp 5 bi cùng màu thẳng hàng và dọn chúng. Mỗi nước hụt lại có 3 bi mới, bàn đầy là hết lượt. Colour balls puzzle.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-ran-san-moi',
+        title: 'Rắn săn mồi',
+        url: '/g/snake.html',
+        image: '/g/covers/snake.png',
+        description: 'Vuốt để lái rắn ăn mồi và dài ra, tránh đâm tường hay cắn vào thân. Rắn càng dài càng nhanh. Điểm là độ dài con rắn. Snake game.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-do-min',
+        title: 'Dò mìn',
+        url: '/g/minesweeper.html',
+        image: '/g/covers/minesweeper.png',
+        description: 'Mở hết các ô không có mìn, dựa vào con số cho biết số mìn xung quanh. Ba mức, cắm cờ bằng nhấn giữ. Giải càng nhanh càng tốt. Minesweeper.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-noi-so',
+        title: 'Nối số 1→25',
+        url: '/g/number-order.html',
+        image: '/g/covers/number-order.png',
+        description: 'Chạm lần lượt từ 1 đến 25 trên lưới xáo trộn càng nhanh càng tốt. Chạm nhầm bị cộng 2 giây. Rèn mắt và sự tập trung. Number order game.',
+        category: 'quiz',
     },
 ];
 
@@ -85,4 +158,20 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-2048': ['LOGIC', 'MATH'],
     'g9k-cham-nhanh': ['REFLEX'],
     'g9k-xe-ui-tuyet': ['REFLEX', 'LOGIC'],
+    'g9k-xay-thap': ['REFLEX'],
+    'g9k-ban-sao': ['REFLEX'],
+    'g9k-sudoku': ['LOGIC', 'MATH'],
+    'g9k-o-an-quan': ['LOGIC', 'MATH'],
+    'g9k-co-caro': ['LOGIC'],
+    'g9k-xep-bi': ['LOGIC'],
+    'g9k-ran-san-moi': ['REFLEX'],
+    'g9k-do-min': ['LOGIC'],
+    'g9k-noi-so': ['REFLEX', 'MATH'],
 };
+
+/**
+ * Own games where a lower score is better: the score is a time in seconds.
+ * GameCuration.scoreOrder holds the same (migration 20261226090000); a lost
+ * round of these games is sent without a score.
+ */
+export const OWN_GAMES_LOWER_IS_BETTER: ReadonlySet<string> = new Set(['g9k-sudoku', 'g9k-do-min', 'g9k-noi-so']);

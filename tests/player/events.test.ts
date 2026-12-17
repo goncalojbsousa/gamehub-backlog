@@ -17,8 +17,10 @@ import {
     vnDayStart,
     SEASONAL_EVENTS,
     orderEvents,
+    seasonFeature,
 } from '../../src/lib/events/seasonal';
 import selection from '../../src/data/selection.json';
+import { ownGames } from '../../src/data/own-games';
 import { computeDataBadges } from '../../src/lib/player/badges';
 
 test('Giáng Sinh 2026 runs 14 days, 18–31/12', () => {
@@ -98,7 +100,8 @@ test('countdowns run on Vietnam time', () => {
 });
 
 test('every season pick is a selected game, and each event has its own row', () => {
-    const selected = new Set(selection as string[]);
+    // Our own games are always in the catalogue (src/data/playcombo-games.ts).
+    const selected = new Set([...(selection as string[]), ...ownGames.map((g) => g.id)]);
     for (const e of SEASONAL_EVENTS) {
         assert.ok(e.picks.length >= 6, e.slug);
         assert.equal(new Set(e.picks).size, e.picks.length, e.slug);
@@ -114,4 +117,17 @@ test('the events page puts the live event, else the nearest one, in the spotligh
     assert.deepEqual(orderEvents('2027-02-01').map((e) => e.slug), [TET_2027.slug, X.slug]);
     // After both: the latest ended first.
     assert.deepEqual(orderEvents('2027-06-01').map((e) => e.slug), [TET_2027.slug, X.slug]);
+});
+
+test('S11 · Xe ủi tuyết is the Christmas headline game, only from the announcement to the last day', () => {
+    assert.equal(X.picks[0], 'g9k-xe-ui-tuyet');
+    assert.equal(X.featured?.id, X.picks[0]);
+    assert.ok(ownGames.some((g) => g.id === X.featured?.id));
+    assert.equal(seasonFeature('2026-12-10'), null);
+    assert.equal(seasonFeature('2026-12-11')?.feature.id, 'g9k-xe-ui-tuyet');
+    assert.equal(seasonFeature('2026-12-24')?.event.slug, X.slug);
+    assert.equal(seasonFeature('2026-12-31')?.feature.id, 'g9k-xe-ui-tuyet');
+    assert.equal(seasonFeature('2027-01-01'), null);
+    // Tết has no headline game: its banner shows the usual row.
+    assert.equal(seasonFeature('2027-02-01'), null);
 });

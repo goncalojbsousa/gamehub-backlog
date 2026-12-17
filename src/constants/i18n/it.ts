@@ -1971,6 +1971,10 @@ const it: Catalogue = {
         "Oggi non hai ancora giocato.",
     "time.minorRule":
         "Account under 18: massimo 60 min per gioco e 180 min al giorno (Decreto 147).",
+    "time.noPlay":
+        "Nessuna partita",
+    "time.weekHint":
+        "Tocca un giorno per vedere a quali giochi hai giocato e per quanti minuti.",
     "age.title":
         "In che anno sei nato/a?",
     "age.why":
@@ -2438,9 +2442,9 @@ const it: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Aperto agli studi di giochi",
     "roadmap.item.5.0.0.description":
-        "Gli studi vietnamiti inviano giochi, vedono i dati e guadagnano; piano Plus per chi vuole sostenere.",
+        "Gli studi vietnamiti inviano giochi gratis e vedono i dati dei giocatori; un piano Plus per chi vuole sostenerci.",
     "roadmap.item.5.0.0.features.1":
-        "Portale studi: invia giochi, allo studio il 65% dei ricavi dal traffico Game9K",
+        "Portale studi: invio gratuito, ancora nessuna ripartizione dei ricavi (indicato nei termini)",
     "roadmap.item.5.0.0.features.2":
         "Dashboard per studi e test leggero prima dello scaffale",
     "roadmap.item.5.0.0.features.3":
@@ -3061,6 +3065,307 @@ const it: Catalogue = {
         "Chiudi",
     "planet.hint":
         "Trascina per ruotare; pizzica o scorri per ingrandire",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "Laboratorio del pianeta",
+    "workshop.canvas":
+        "Pianeta 3D del gruppo: scegli uno strumento e tocca il pianeta",
+    "workshop.back":
+        "Torna al gruppo",
+    "workshop.signIn":
+        "Accedi",
+    "workshop.err.signIn":
+        "Accedi per aprire il laboratorio del pianeta del tuo gruppo.",
+    "workshop.err.notFound":
+        "Pianeta non trovato, oppure non sei nel gruppo.",
+    "workshop.err.failed":
+        "Il pianeta non si è caricato. Riprova più tardi.",
+    "workshop.xp":
+        "{xp} XP del gruppo",
+    "workshop.progress":
+        "Pianeta sbloccato: {done}/{total}",
+    "workshop.viewing":
+        "Stai visitando il pianeta di un altro gruppo",
+    "workshop.saving":
+        "Salvataggio…",
+    "workshop.saved":
+        "Salvato per tutto il gruppo",
+    "workshop.saveFailed":
+        "Non ancora salvato, riproverà",
+    "workshop.save":
+        "Salva",
+    "workshop.locked":
+        "Bloccato",
+    "workshop.open":
+        "Aperto",
+    "workshop.needXp":
+        "servono {xp} XP del gruppo",
+    "workshop.lockedTitle":
+        "{name} si apre con {xp} XP del gruppo",
+    "workshop.missing":
+        "Il tuo gruppo ha {have} XP, ne mancano {missing}.",
+    "workshop.howTo":
+        "Giocate insieme per aggiungere XP: ogni membro dà fino a {cap} XP al giorno, quindi più siete, prima si apre.",
+    "workshop.play":
+        "Gioca ora",
+    "workshop.groupPage":
+        "Obiettivo settimanale",
+    "workshop.viewerHint":
+        "Solo i membri possono modificare questo pianeta. Puoi girarlo e guardare.",
+    "workshop.full":
+        "Il pianeta ha {max} modifiche ed è pieno. Usa Rimuovi prima di aggiungere.",
+    "workshop.conflict":
+        "Qualcuno del gruppo ha appena salvato. Carico l'ultima versione…",
+    "workshop.slotsFull":
+        "I 6 posti per pianeti sono occupati.",
+    "workshop.flat":
+        "Questo dispositivo mostra l'immagine HD per restare leggero. Il percorso di sblocco è di tutto il gruppo; usa un dispositivo più potente per costruire.",
+    "workshop.road":
+        "Lo stesso percorso per ogni gruppo, dal facile al difficile. L'XP del gruppo sale soltanto: ognuno aggiunge fino a {cap} XP al giorno giocando.",
+    "workshop.tab.tools":
+        "Strumenti",
+    "workshop.tab.view":
+        "Vista",
+    "workshop.tab.themes":
+        "Temi",
+    "workshop.tab.space":
+        "Spazio",
+    "workshop.tab.world":
+        "Villaggio",
+    "workshop.tab.road":
+        "Sblocchi",
+    "workshop.tools.hint":
+        "Scegli uno strumento e tocca il pianeta per posizionare.",
+    "workshop.tools.count":
+        "({n}/{max} modifiche)",
+    "workshop.group.nature":
+        "Natura e vita",
+    "workshop.group.sculpt":
+        "Modellare e pulire",
+    "workshop.group.village":
+        "Villaggio e monumenti",
+    "workshop.group.water":
+        "Acqua e costa",
+    "workshop.group.weather":
+        "Meteo e cielo",
+    "workshop.tool.tree":
+        "Alberi",
+    "workshop.tool.house":
+        "Case",
+    "workshop.tool.windmill":
+        "Mulini",
+    "workshop.tool.lighthouse":
+        "Fari",
+    "workshop.tool.mountain":
+        "Montagne",
+    "workshop.tool.lake":
+        "Laghi",
+    "workshop.tool.flower":
+        "Fiori",
+    "workshop.tool.cloud":
+        "Nuvola di pioggia",
+    "workshop.tool.villager":
+        "Abitanti",
+    "workshop.tool.sheep":
+        "Pecore",
+    "workshop.tool.raise":
+        "Alza terreno",
+    "workshop.tool.lower":
+        "Abbassa terreno",
+    "workshop.tool.remove":
+        "Rimuovi",
+    "workshop.tool.sailboat":
+        "Barche a vela",
+    "workshop.tool.dock":
+        "Moli e ponti",
+    "workshop.tool.duck":
+        "Cigni e anatre",
+    "workshop.tool.campfire":
+        "Falò",
+    "workshop.tool.balloon":
+        "Mongolfiera",
+    "workshop.tool.watchtower":
+        "Torre di guardia",
+    "workshop.tool.beehive":
+        "Alveari",
+    "workshop.tool.lantern":
+        "Viale di lanterne",
+    "workshop.tool.rainbow":
+        "Arcobaleno",
+    "workshop.tool.snowcloud":
+        "Nuvola di neve",
+    "workshop.tool.shootingstar":
+        "Stella cadente",
+    "workshop.menu.tools":
+        "Cassetta degli attrezzi",
+    "workshop.menu.views":
+        "Inquadrature",
+    "workshop.menu.nav":
+        "Ruota e zoom",
+    "workshop.menu.time":
+        "Ora del giorno",
+    "workshop.menu.rename":
+        "Rinomina il pianeta",
+    "workshop.menu.themes":
+        "Temi del mondo",
+    "workshop.menu.coords":
+        "Spazio X·Y·Z",
+    "workshop.view.orb":
+        "Sfera",
+    "workshop.view.surface":
+        "Superficie",
+    "workshop.view.orbit":
+        "Primo piano",
+    "workshop.view.village":
+        "Villaggio",
+    "workshop.time.auto":
+        "Ciclo",
+    "workshop.time.day":
+        "Giorno",
+    "workshop.time.twilight":
+        "Crepuscolo",
+    "workshop.time.night":
+        "Notte",
+    "workshop.action.grow":
+        "Far crescere il villaggio",
+    "workshop.action.tour":
+        "Tour di 30 s",
+    "workshop.action.sample":
+        "Crea 3 pianeti di esempio",
+    "workshop.ring.auto":
+        "Anello del tema",
+    "workshop.ring.none":
+        "Nessun anello",
+    "workshop.ring.gold":
+        "Anello d'oro",
+    "workshop.ring.ice":
+        "Anello di ghiaccio",
+    "workshop.ring.saturn":
+        "Anello di Saturno",
+    "workshop.ring.zodiac":
+        "Anello dello zodiaco",
+    "workshop.slot":
+        "Posto {n}",
+    "workshop.soon.multiplayer":
+        "Spazzaneve con il gruppo",
+    "workshop.soon.note":
+        "Quando il gruppo avrà abbastanza XP, qui si apre una stanza di Spazzaneve per tutto il gruppo (fino a 4 giocatori insieme). Nel frattempo chiunque può giocare a Spazzaneve da solo o con gli amici usando un codice stanza.",
+    "workshop.cat.seasons":
+        "Stagioni",
+    "workshop.cat.elements":
+        "Cinque elementi",
+    "workshop.cat.zodiac":
+        "Zodiaco",
+    "workshop.cat.holidays":
+        "Feste",
+    "workshop.cat.planets":
+        "Sistema solare",
+    "workshop.nav.spin":
+        "Ruota pianeta",
+    "workshop.nav.orbit":
+        "Orbita",
+    "workshop.nav.autoRotate":
+        "Rotazione auto 360°",
+    "workshop.nav.reset":
+        "Ripristina vista",
+    "workshop.nav.zoomIn":
+        "Ingrandisci",
+    "workshop.nav.zoomOut":
+        "Rimpicciolisci",
+    "workshop.nav.zoomReset":
+        "Zoom {pct}%, tocca per 100%",
+    "workshop.nav.left":
+        "Ruota a sinistra",
+    "workshop.nav.right":
+        "Ruota a destra",
+    "workshop.nav.up":
+        "Inclina su",
+    "workshop.nav.down":
+        "Inclina giù",
+    "workshop.nav.rollLeft":
+        "Rolla a sinistra",
+    "workshop.nav.rollRight":
+        "Rolla a destra",
+    "workshop.nav.angles":
+        "Angoli: imbardata {yaw}°, beccheggio {pitch}°, rollio {roll}°",
+    "workshop.face.front":
+        "Fronte",
+    "workshop.face.back":
+        "Retro",
+    "workshop.face.left":
+        "Sinistra",
+    "workshop.face.right":
+        "Destra",
+    "workshop.face.top":
+        "Nord",
+    "workshop.face.bottom":
+        "Sud",
+    "workshop.space.axes":
+        "Griglia e assi X·Y·Z",
+    "workshop.space.frameAll":
+        "Vedi tutto",
+    "workshop.space.slots":
+        "Posti per pianeti",
+    "workshop.space.free":
+        "Libero",
+    "workshop.space.create":
+        "Nuovo pianeta",
+    "workshop.space.name":
+        "Nome del pianeta",
+    "workshop.space.theme":
+        "Tema",
+    "workshop.space.ring":
+        "Anello",
+    "workshop.space.axis":
+        "Coordinata {axis}",
+    "workshop.space.radius":
+        "Raggio",
+    "workshop.space.orbit":
+        "Orbita il centro (0, 0, 0)",
+    "workshop.space.reseed":
+        "Nuovo terreno (#{seed})",
+    "workshop.space.createAt":
+        "Crea in ({x}, {y}, {z})",
+    "workshop.space.place":
+        "Tocca la griglia per posizionare",
+    "workshop.space.placing":
+        "Posizionamento in {coord} — tocca ancora per fermare",
+    "workshop.space.list":
+        "Pianeti del gruppo ({n}/{max})",
+    "workshop.space.home":
+        "Torna a casa (0, 0, 0)",
+    "workshop.space.edit":
+        "Modifica",
+    "workshop.space.done":
+        "Fatto",
+    "workshop.space.remove":
+        "Rimuovi {name}",
+    "workshop.rename":
+        "Rinomina: {name}",
+    "workshop.stats":
+        "Il villaggio oggi",
+    "workshop.stat.population":
+        "Popolazione",
+    "workshop.stat.happiness":
+        "Felicità",
+    "workshop.stat.day":
+        "Giorno",
+    "workshop.stat.houses":
+        "Case",
+    "workshop.stat.trees":
+        "Alberi",
+    "workshop.stat.flowers":
+        "Fiori",
+    "workshop.stat.sheep":
+        "Pecore",
+    "workshop.stat.clouds":
+        "Nuvole",
+    "workshop.stat.boats":
+        "Barche e uccelli",
+    "workshop.more":
+        "Altro",
+    "workshop.tourStop":
+        "Ferma il tour ({s} s)",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "Ogni gruppo è un pianeta dell'universo 9K. Giocate insieme per farlo crescere.",
@@ -3970,6 +4275,38 @@ const it: Catalogue = {
         "Pianeta di gruppo livello {level}",
     "s7.admin.planetsTab":
         "Segnalazioni pianeti",
+    "group.workshop":
+        "Officina del pianeta",
+    "event.xmas.featured":
+        "Gioco di Natale in evidenza",
+    "snowplow.name":
+        "Spazzaneve",
+    "snowplow.pitch":
+        "Guida uno spazzaneve su un pianeta innevato in 3D, sgombra più neve possibile in 3 minuti, colpisci il boss con le palle di neve e potenzia la tua macchina.",
+    "snowplow.tags":
+        "3D · partite da 3 minuti · 4 piloti",
+    "snowplow.playTogether":
+        "Gioca con gli amici",
+    "snowplow.coopHint":
+        "Fino a 4 giocatori per stanza: invia agli amici il codice della stanza o il codice QR.",
+    "manifesto.kicker":
+        "Il manifesto di Game9K",
+    "manifesto.verse":
+        "Dio vide quanto aveva fatto, ed ecco, era cosa molto buona.",
+    "manifesto.ref":
+        "Genesi 1,31",
+    "manifesto.build":
+        "Ora costruiamo un paradiso di giochi. Offriamo solo ciò che è davvero buono.",
+    "manifesto.tap":
+        "Un tocco e si gioca.",
+    "manifesto.studio":
+        "Per gli studi: una riga di SDK dà al tuo gioco punteggi, record personali e «Sfida un amico».",
+    "family.signInText":
+        "Accedi per creare o unirti a un gruppo di famiglia.",
+    "gamif.rules.perGameDay":
+        "una volta al giorno per gioco",
+    "gamif.rules.perGameOnce":
+        "una volta per gioco",
 };
 
 export default it;
