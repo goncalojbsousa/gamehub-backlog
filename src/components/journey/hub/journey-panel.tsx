@@ -41,7 +41,7 @@ export function JourneyPanel({ data, base, passportHref, playHref = '/daily', he
     }
 
     return (
-        <section aria-labelledby={headingId} className="rounded-lg border border-border_detail bg-color_sec p-4">
+        <section aria-labelledby={headingId} className="@container rounded-lg border border-border_detail bg-color_sec p-4">
             <div className="flex items-baseline justify-between gap-3">
                 <h2 id={headingId} className="text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('j3.hub.title')}</h2>
                 <span className="text-xs font-semibold tabular-nums text-color_text_sec">{t('j3.hub.stageOf', { n: Math.min(data.done + 1, STAGE_COUNT), total: STAGE_COUNT })}</span>
@@ -93,7 +93,7 @@ export function JourneyPanel({ data, base, passportHref, playHref = '/daily', he
                         <span className="sr-only">
                             {s.n}. {name(s.id)}: {t(`j3.road.${s.state}` as TranslationKey)}
                         </span>
-                        <span aria-hidden className={`hidden w-full truncate text-center text-[10px] leading-tight sm:block ${s.state === 'later' ? 'text-color_text_sec' : 'font-semibold text-color_text'}`}>
+                        <span aria-hidden className={`hidden w-full truncate text-center text-[10px] leading-tight @lg:block ${s.state === 'later' ? 'text-color_text_sec' : 'font-semibold text-color_text'}`}>
                             {name(s.id)}
                         </span>
                     </li>
