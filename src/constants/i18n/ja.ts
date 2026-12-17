@@ -3065,6 +3065,307 @@ const ja: Catalogue = {
         "閉じる",
     "planet.hint":
         "ドラッグで回転、ピンチかスクロールで拡大",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "惑星工房",
+    "workshop.canvas":
+        "グループの3D惑星：道具を選んで惑星をタップ",
+    "workshop.back":
+        "グループに戻る",
+    "workshop.signIn":
+        "ログイン",
+    "workshop.err.signIn":
+        "ログインするとグループの惑星工房を開けます。",
+    "workshop.err.notFound":
+        "この惑星が見つからないか、グループに入っていません。",
+    "workshop.err.failed":
+        "惑星を読み込めませんでした。あとでもう一度お試しください。",
+    "workshop.xp":
+        "グループ {xp} XP",
+    "workshop.progress":
+        "惑星の解放：{done}/{total}",
+    "workshop.viewing":
+        "ほかのグループの惑星を見ています",
+    "workshop.saving":
+        "保存中…",
+    "workshop.saved":
+        "グループ全員のために保存しました",
+    "workshop.saveFailed":
+        "まだ保存できていません。再試行します",
+    "workshop.save":
+        "保存",
+    "workshop.locked":
+        "ロック中",
+    "workshop.open":
+        "解放済み",
+    "workshop.needXp":
+        "グループ {xp} XP が必要",
+    "workshop.lockedTitle":
+        "{name} はグループ {xp} XP で解放",
+    "workshop.missing":
+        "グループは {have} XP、あと {missing} XP です。",
+    "workshop.howTo":
+        "みんなでゲームをして XP を集めよう：1人1日最大 {cap} XP、たくさん遊ぶほど早く解放されます。",
+    "workshop.play":
+        "ゲームで遊ぶ",
+    "workshop.groupPage":
+        "グループの週目標",
+    "workshop.viewerHint":
+        "この惑星を変えられるのはメンバーだけ。回して眺めるのは自由です。",
+    "workshop.full":
+        "惑星は {max} 回の変更で満杯です。「取り除く」で片付けてから追加してね。",
+    "workshop.conflict":
+        "メンバーが保存しました。最新版を読み込んでいます…",
+    "workshop.slotsFull":
+        "宇宙の惑星枠6つをすべて使いました。",
+    "workshop.flat":
+        "この端末では軽く動くよう HD 画像を表示します。下の解放ロードはグループ共通。作るにはより高性能な端末で開いてね。",
+    "workshop.road":
+        "どのグループも同じ解放ロード（やさしい順）。グループ XP は減りません：1人1日最大 {cap} XP。",
+    "workshop.tab.tools":
+        "道具",
+    "workshop.tab.view":
+        "視点",
+    "workshop.tab.themes":
+        "テーマ",
+    "workshop.tab.space":
+        "宇宙",
+    "workshop.tab.world":
+        "村",
+    "workshop.tab.road":
+        "解放",
+    "workshop.tools.hint":
+        "道具を選んで惑星をタップすると置けます。",
+    "workshop.tools.count":
+        "（{n}/{max} 回）",
+    "workshop.group.nature":
+        "自然といきもの",
+    "workshop.group.sculpt":
+        "地形づくり",
+    "workshop.group.village":
+        "村と名所",
+    "workshop.group.water":
+        "水辺と海岸",
+    "workshop.group.weather":
+        "天気と空",
+    "workshop.tool.tree":
+        "木",
+    "workshop.tool.house":
+        "家",
+    "workshop.tool.windmill":
+        "風車",
+    "workshop.tool.lighthouse":
+        "灯台",
+    "workshop.tool.mountain":
+        "山",
+    "workshop.tool.lake":
+        "湖",
+    "workshop.tool.flower":
+        "花",
+    "workshop.tool.cloud":
+        "雨雲",
+    "workshop.tool.villager":
+        "村人",
+    "workshop.tool.sheep":
+        "ヒツジ",
+    "workshop.tool.raise":
+        "土を盛る",
+    "workshop.tool.lower":
+        "土を掘る",
+    "workshop.tool.remove":
+        "取り除く",
+    "workshop.tool.sailboat":
+        "帆船",
+    "workshop.tool.dock":
+        "桟橋と橋",
+    "workshop.tool.duck":
+        "白鳥とアヒル",
+    "workshop.tool.campfire":
+        "キャンプファイヤー",
+    "workshop.tool.balloon":
+        "熱気球",
+    "workshop.tool.watchtower":
+        "物見やぐら",
+    "workshop.tool.beehive":
+        "巣箱",
+    "workshop.tool.lantern":
+        "ランタンの道",
+    "workshop.tool.rainbow":
+        "虹",
+    "workshop.tool.snowcloud":
+        "雪雲",
+    "workshop.tool.shootingstar":
+        "流れ星",
+    "workshop.menu.tools":
+        "道具箱",
+    "workshop.menu.views":
+        "カメラの視点",
+    "workshop.menu.nav":
+        "回転とズーム",
+    "workshop.menu.time":
+        "時間帯",
+    "workshop.menu.rename":
+        "惑星の名前を変える",
+    "workshop.menu.themes":
+        "ワールドテーマ",
+    "workshop.menu.coords":
+        "X·Y·Z 座標空間",
+    "workshop.view.orb":
+        "オーブ",
+    "workshop.view.surface":
+        "地表",
+    "workshop.view.orbit":
+        "アップ",
+    "workshop.view.village":
+        "村",
+    "workshop.time.auto":
+        "自動",
+    "workshop.time.day":
+        "昼",
+    "workshop.time.twilight":
+        "夕暮れ",
+    "workshop.time.night":
+        "夜",
+    "workshop.action.grow":
+        "村を育てる",
+    "workshop.action.tour":
+        "30秒ツアー",
+    "workshop.action.sample":
+        "見本の惑星を3つ作る",
+    "workshop.ring.auto":
+        "テーマの輪",
+    "workshop.ring.none":
+        "輪なし",
+    "workshop.ring.gold":
+        "金の輪",
+    "workshop.ring.ice":
+        "氷の輪",
+    "workshop.ring.saturn":
+        "土星の輪",
+    "workshop.ring.zodiac":
+        "十二支の輪",
+    "workshop.slot":
+        "枠 {n}",
+    "workshop.soon.multiplayer":
+        "みんなで除雪車（近日公開）",
+    "workshop.soon.note":
+        "みんなで除雪車は専用サーバーが必要なため、XP が足りても未公開です。それまでは1人用「除雪車」で遊べます。",
+    "workshop.cat.seasons":
+        "四季",
+    "workshop.cat.elements":
+        "五行",
+    "workshop.cat.zodiac":
+        "十二支",
+    "workshop.cat.holidays":
+        "行事",
+    "workshop.cat.planets":
+        "太陽系",
+    "workshop.nav.spin":
+        "惑星を回す",
+    "workshop.nav.orbit":
+        "周回カメラ",
+    "workshop.nav.autoRotate":
+        "自動回転 360°",
+    "workshop.nav.reset":
+        "視点をリセット",
+    "workshop.nav.zoomIn":
+        "ズームイン",
+    "workshop.nav.zoomOut":
+        "ズームアウト",
+    "workshop.nav.zoomReset":
+        "ズーム {pct}%、タップで100%",
+    "workshop.nav.left":
+        "左に回す",
+    "workshop.nav.right":
+        "右に回す",
+    "workshop.nav.up":
+        "上に傾ける",
+    "workshop.nav.down":
+        "下に傾ける",
+    "workshop.nav.rollLeft":
+        "左に転がす",
+    "workshop.nav.rollRight":
+        "右に転がす",
+    "workshop.nav.angles":
+        "角度：ヨー {yaw}°、ピッチ {pitch}°、ロール {roll}°",
+    "workshop.face.front":
+        "前",
+    "workshop.face.back":
+        "後ろ",
+    "workshop.face.left":
+        "左",
+    "workshop.face.right":
+        "右",
+    "workshop.face.top":
+        "北",
+    "workshop.face.bottom":
+        "南",
+    "workshop.space.axes":
+        "X·Y·Z のグリッドと軸",
+    "workshop.space.frameAll":
+        "全体を見る",
+    "workshop.space.slots":
+        "宇宙の惑星枠",
+    "workshop.space.free":
+        "空き",
+    "workshop.space.create":
+        "新しい惑星",
+    "workshop.space.name":
+        "惑星の名前",
+    "workshop.space.theme":
+        "テーマ",
+    "workshop.space.ring":
+        "輪",
+    "workshop.space.axis":
+        "{axis} 座標",
+    "workshop.space.radius":
+        "半径",
+    "workshop.space.orbit":
+        "中心 (0, 0, 0) を周回",
+    "workshop.space.reseed":
+        "地形を変える（#{seed}）",
+    "workshop.space.createAt":
+        "({x}, {y}, {z}) に作る",
+    "workshop.space.place":
+        "グリッドをタップして置く",
+    "workshop.space.placing":
+        "{coord} に配置中 — もう一度タップで終了",
+    "workshop.space.list":
+        "グループの惑星（{n}/{max}）",
+    "workshop.space.home":
+        "ホームへ (0, 0, 0)",
+    "workshop.space.edit":
+        "編集",
+    "workshop.space.done":
+        "完了",
+    "workshop.space.remove":
+        "{name} を削除",
+    "workshop.rename":
+        "名前を変える：{name}",
+    "workshop.stats":
+        "今日の村",
+    "workshop.stat.population":
+        "人口",
+    "workshop.stat.happiness":
+        "しあわせ",
+    "workshop.stat.day":
+        "日",
+    "workshop.stat.houses":
+        "家",
+    "workshop.stat.trees":
+        "木",
+    "workshop.stat.flowers":
+        "花",
+    "workshop.stat.sheep":
+        "ヒツジ",
+    "workshop.stat.clouds":
+        "雲",
+    "workshop.stat.boats":
+        "船と鳥",
+    "workshop.more":
+        "その他",
+    "workshop.tourStop":
+        "ツアーを止める（{s}秒）",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "グループはそれぞれ9K宇宙の惑星です。一緒に遊んで惑星を育てよう。",

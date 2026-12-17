@@ -3065,6 +3065,307 @@ const zh: Catalogue = {
         "关闭",
     "planet.hint":
         "拖动旋转，双指或滚轮缩放",
+    // ── S9 Xưởng hành tinh (workshop.*) ──
+    "workshop.title":
+        "星球工坊",
+    "workshop.canvas":
+        "小组的3D星球：选好工具再点星球",
+    "workshop.back":
+        "返回小组",
+    "workshop.signIn":
+        "登录",
+    "workshop.err.signIn":
+        "登录后即可打开小组的星球工坊。",
+    "workshop.err.notFound":
+        "找不到这颗星球，或你不在该小组中。",
+    "workshop.err.failed":
+        "星球加载失败，请稍后再试。",
+    "workshop.xp":
+        "小组 {xp} XP",
+    "workshop.progress":
+        "全星球解锁：{done}/{total}",
+    "workshop.viewing":
+        "你正在参观其他小组的星球",
+    "workshop.saving":
+        "保存中…",
+    "workshop.saved":
+        "已为全组保存",
+    "workshop.saveFailed":
+        "尚未保存，将重试",
+    "workshop.save":
+        "保存",
+    "workshop.locked":
+        "未解锁",
+    "workshop.open":
+        "已解锁",
+    "workshop.needXp":
+        "需要小组 {xp} XP",
+    "workshop.lockedTitle":
+        "{name} 需要小组 {xp} XP 解锁",
+    "workshop.missing":
+        "小组现有 {have} XP，还差 {missing} XP。",
+    "workshop.howTo":
+        "一起玩游戏来攒 XP：每人每天最多贡献 {cap} XP，玩的人越多解锁越快。",
+    "workshop.play":
+        "去玩游戏",
+    "workshop.groupPage":
+        "小组每周目标",
+    "workshop.viewerHint":
+        "只有小组成员能修改这颗星球，你可以随意旋转观看。",
+    "workshop.full":
+        "星球已有 {max} 次操作，满了。先用“移除”清理一下。",
+    "workshop.conflict":
+        "小组里有人刚保存了星球，正在加载最新版本…",
+    "workshop.slotsFull":
+        "6 个宇宙星球位已用完。",
+    "workshop.flat":
+        "此设备显示星球高清图以保持流畅。下方解锁路线为全组共享；在性能更强的设备上打开即可建造。",
+    "workshop.road":
+        "所有小组同一条解锁路线，由易到难。小组 XP 只增不减：每人每天玩游戏最多贡献 {cap} XP。",
+    "workshop.tab.tools":
+        "工具",
+    "workshop.tab.view":
+        "视角",
+    "workshop.tab.themes":
+        "主题",
+    "workshop.tab.space":
+        "宇宙",
+    "workshop.tab.world":
+        "村庄",
+    "workshop.tab.road":
+        "解锁",
+    "workshop.tools.hint":
+        "选一个工具，再点星球放置。",
+    "workshop.tools.count":
+        "（{n}/{max} 次操作）",
+    "workshop.group.nature":
+        "自然与生命",
+    "workshop.group.sculpt":
+        "塑形与清理",
+    "workshop.group.village":
+        "村庄与地标",
+    "workshop.group.water":
+        "水域与海岸",
+    "workshop.group.weather":
+        "天气与天空",
+    "workshop.tool.tree":
+        "树木",
+    "workshop.tool.house":
+        "房屋",
+    "workshop.tool.windmill":
+        "风车",
+    "workshop.tool.lighthouse":
+        "灯塔",
+    "workshop.tool.mountain":
+        "山峰",
+    "workshop.tool.lake":
+        "湖泊",
+    "workshop.tool.flower":
+        "花朵",
+    "workshop.tool.cloud":
+        "雨云",
+    "workshop.tool.villager":
+        "村民",
+    "workshop.tool.sheep":
+        "绵羊",
+    "workshop.tool.raise":
+        "抬高地面",
+    "workshop.tool.lower":
+        "降低地面",
+    "workshop.tool.remove":
+        "移除",
+    "workshop.tool.sailboat":
+        "帆船",
+    "workshop.tool.dock":
+        "码头与桥",
+    "workshop.tool.duck":
+        "天鹅与鸭子",
+    "workshop.tool.campfire":
+        "篝火",
+    "workshop.tool.balloon":
+        "热气球",
+    "workshop.tool.watchtower":
+        "瞭望塔",
+    "workshop.tool.beehive":
+        "蜂箱",
+    "workshop.tool.lantern":
+        "灯笼小路",
+    "workshop.tool.rainbow":
+        "彩虹",
+    "workshop.tool.snowcloud":
+        "雪云",
+    "workshop.tool.shootingstar":
+        "流星",
+    "workshop.menu.tools":
+        "工具箱",
+    "workshop.menu.views":
+        "镜头视角",
+    "workshop.menu.nav":
+        "旋转与缩放",
+    "workshop.menu.time":
+        "时间",
+    "workshop.menu.rename":
+        "重命名星球",
+    "workshop.menu.themes":
+        "世界主题",
+    "workshop.menu.coords":
+        "X·Y·Z 坐标空间",
+    "workshop.view.orb":
+        "水晶球",
+    "workshop.view.surface":
+        "地表",
+    "workshop.view.orbit":
+        "近景",
+    "workshop.view.village":
+        "村庄",
+    "workshop.time.auto":
+        "循环",
+    "workshop.time.day":
+        "白天",
+    "workshop.time.twilight":
+        "黄昏",
+    "workshop.time.night":
+        "夜晚",
+    "workshop.action.grow":
+        "发展村庄",
+    "workshop.action.tour":
+        "30 秒巡游",
+    "workshop.action.sample":
+        "一键生成 3 颗示例星球",
+    "workshop.ring.auto":
+        "按主题的光环",
+    "workshop.ring.none":
+        "无光环",
+    "workshop.ring.gold":
+        "金色光环",
+    "workshop.ring.ice":
+        "冰环",
+    "workshop.ring.saturn":
+        "土星环",
+    "workshop.ring.zodiac":
+        "十二生肖环",
+    "workshop.slot":
+        "第 {n} 位",
+    "workshop.soon.multiplayer":
+        "多人扫雪车（即将推出）",
+    "workshop.soon.note":
+        "多人扫雪车需要独立服务器，即使 XP 足够也暂未开放。可以先玩单人版“扫雪车”。",
+    "workshop.cat.seasons":
+        "四季",
+    "workshop.cat.elements":
+        "五行",
+    "workshop.cat.zodiac":
+        "十二生肖",
+    "workshop.cat.holidays":
+        "节日",
+    "workshop.cat.planets":
+        "太阳系",
+    "workshop.nav.spin":
+        "转动星球",
+    "workshop.nav.orbit":
+        "环绕镜头",
+    "workshop.nav.autoRotate":
+        "自动旋转 360°",
+    "workshop.nav.reset":
+        "重置视角",
+    "workshop.nav.zoomIn":
+        "放大",
+    "workshop.nav.zoomOut":
+        "缩小",
+    "workshop.nav.zoomReset":
+        "缩放 {pct}%，点按恢复 100%",
+    "workshop.nav.left":
+        "向左转",
+    "workshop.nav.right":
+        "向右转",
+    "workshop.nav.up":
+        "向上倾斜",
+    "workshop.nav.down":
+        "向下倾斜",
+    "workshop.nav.rollLeft":
+        "向左翻滚",
+    "workshop.nav.rollRight":
+        "向右翻滚",
+    "workshop.nav.angles":
+        "角度：偏航 {yaw}°，俯仰 {pitch}°，翻滚 {roll}°",
+    "workshop.face.front":
+        "正面",
+    "workshop.face.back":
+        "背面",
+    "workshop.face.left":
+        "左侧",
+    "workshop.face.right":
+        "右侧",
+    "workshop.face.top":
+        "北",
+    "workshop.face.bottom":
+        "南",
+    "workshop.space.axes":
+        "X·Y·Z 网格与坐标轴",
+    "workshop.space.frameAll":
+        "查看全景",
+    "workshop.space.slots":
+        "宇宙星球位",
+    "workshop.space.free":
+        "空位",
+    "workshop.space.create":
+        "新星球",
+    "workshop.space.name":
+        "星球名称",
+    "workshop.space.theme":
+        "主题",
+    "workshop.space.ring":
+        "光环",
+    "workshop.space.axis":
+        "{axis} 坐标",
+    "workshop.space.radius":
+        "半径",
+    "workshop.space.orbit":
+        "绕中心 (0, 0, 0) 公转",
+    "workshop.space.reseed":
+        "换个地形（#{seed}）",
+    "workshop.space.createAt":
+        "在 ({x}, {y}, {z}) 创建",
+    "workshop.space.place":
+        "点网格放置",
+    "workshop.space.placing":
+        "正在放置于 {coord} — 再点一次结束",
+    "workshop.space.list":
+        "小组的星球（{n}/{max}）",
+    "workshop.space.home":
+        "回到家园 (0, 0, 0)",
+    "workshop.space.edit":
+        "编辑",
+    "workshop.space.done":
+        "完成",
+    "workshop.space.remove":
+        "移除 {name}",
+    "workshop.rename":
+        "重命名：{name}",
+    "workshop.stats":
+        "今日村庄",
+    "workshop.stat.population":
+        "人口",
+    "workshop.stat.happiness":
+        "幸福度",
+    "workshop.stat.day":
+        "天数",
+    "workshop.stat.houses":
+        "房屋",
+    "workshop.stat.trees":
+        "树木",
+    "workshop.stat.flowers":
+        "花朵",
+    "workshop.stat.sheep":
+        "绵羊",
+    "workshop.stat.clouds":
+        "云朵",
+    "workshop.stat.boats":
+        "船与鸟",
+    "workshop.more":
+        "更多",
+    "workshop.tourStop":
+        "停止巡游（{s} 秒）",
     // ── S1 Hành tinh nhóm: thêm khoá của S1 ngay dưới dòng này ──
     "s1.listHint":
         "每个小组都是9K宇宙中的一颗星球。一起玩，让星球成长。",
