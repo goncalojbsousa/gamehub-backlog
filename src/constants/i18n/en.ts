@@ -3952,6 +3952,14 @@ const en: Catalogue = {
     "xp.err.approved":
         "The studio game must first be approved in the submission flow.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "New · Expert verified",
+    "s5.verifiedSub":
+        "New games that passed an expert review",
+    "s5.stripFriends":
+        "Your group · {n} players · {days} days left",
+    "s5.stripFamily":
+        "Family · {n} members · {days} days left",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
     "s7.badges.title":

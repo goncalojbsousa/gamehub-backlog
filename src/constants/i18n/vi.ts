@@ -3954,6 +3954,14 @@ const vi = {
     "xp.err.approved":
         "Game studio cần được duyệt ở luồng nộp trước.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "Mới ra mắt · Tiến sĩ xác nhận",
+    "s5.verifiedSub":
+        "Game mới đã qua phiếu xác nhận của tiến sĩ",
+    "s5.stripFriends":
+        "Nhóm của bạn · {n} người · còn {days} ngày",
+    "s5.stripFamily":
+        "Gia đình · {n} người · còn {days} ngày",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
     "s7.badges.title":

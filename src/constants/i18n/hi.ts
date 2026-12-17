@@ -3952,6 +3952,14 @@ const hi: Catalogue = {
     "xp.err.approved":
         "स्टूडियो गेम पहले जमा प्रक्रिया में मंज़ूर हो।",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "नए · विशेषज्ञ द्वारा सत्यापित",
+    "s5.verifiedSub":
+        "नए गेम जो विशेषज्ञ समीक्षा में पास हुए",
+    "s5.stripFriends":
+        "आपका समूह · {n} खिलाड़ी · {days} दिन बाकी",
+    "s5.stripFamily":
+        "परिवार · {n} सदस्य · {days} दिन बाकी",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
     "s7.badges.title":

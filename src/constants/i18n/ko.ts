@@ -3952,6 +3952,14 @@ const ko: Catalogue = {
     "xp.err.approved":
         "스튜디오 게임은 먼저 제출 과정에서 승인되어야 합니다.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "신작 · 전문가 인증",
+    "s5.verifiedSub":
+        "전문가 검토를 통과한 새 게임",
+    "s5.stripFriends":
+        "내 그룹 · {n}명 · {days}일 남음",
+    "s5.stripFamily":
+        "가족 · {n}명 · {days}일 남음",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
     "s7.badges.title":

@@ -3952,6 +3952,14 @@ const zh: Catalogue = {
     "xp.err.approved":
         "工作室游戏需先在提交流程中通过。",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "新上线 · 专家认证",
+    "s5.verifiedSub":
+        "通过专家审核的新游戏",
+    "s5.stripFriends":
+        "你的小组 · {n} 人 · 还剩 {days} 天",
+    "s5.stripFamily":
+        "家庭 · {n} 人 · 还剩 {days} 天",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
     "s7.badges.title":

@@ -3952,6 +3952,14 @@ const ja: Catalogue = {
     "xp.err.approved":
         "スタジオのゲームは先に提出フローで承認が必要。",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "新着 · 専門家認証",
+    "s5.verifiedSub":
+        "専門家のレビューを通過した新作ゲーム",
+    "s5.stripFriends":
+        "あなたのグループ · {n}人 · 残り{days}日",
+    "s5.stripFamily":
+        "家族 · {n}人 · 残り{days}日",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
     "s7.badges.title":

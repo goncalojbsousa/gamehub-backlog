@@ -3952,6 +3952,14 @@ const fr: Catalogue = {
     "xp.err.approved":
         "Le jeu doit d’abord être validé à la soumission.",
     // ── S5 Trang chủ: thêm khoá của S5 ngay dưới dòng này ──
+    "s5.verifiedRow":
+        "Nouveautés · Validé par des experts",
+    "s5.verifiedSub":
+        "Nouveaux jeux validés par un expert",
+    "s5.stripFriends":
+        "Ton groupe · {n} joueurs · encore {days} jours",
+    "s5.stripFamily":
+        "Famille · {n} membres · encore {days} jours",
     // ── S6 Game Xe ủi tuyết: thêm khoá của S6 ngay dưới dòng này ──
     // ── S7 Nối còn lại: thêm khoá của S7 ngay dưới dòng này ──
     "s7.badges.title":
