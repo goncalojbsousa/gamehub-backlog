@@ -4643,6 +4643,10 @@ const ja: Catalogue = {
         "太陽の光は地球に届くまで約8分かかる。",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "あと {days} 日・今週のXPは船も前に進めるよ",
+    "j3.week.done":
+        "今週の目標達成！XPはこれからも船を進めるよ。",
     "j3.motto":
         "心の中の世界、頭の中の世界",
     "j3.born":

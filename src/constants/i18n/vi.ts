@@ -4645,6 +4645,10 @@ const vi = {
         "Ánh sáng Mặt Trời đi khoảng 8 phút mới tới Trái Đất.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "Còn {days} ngày · XP tuần này cũng đẩy tàu tới chặng tiếp",
+    "j3.week.done":
+        "Đã đạt mục tiêu tuần! XP vẫn tiếp tục đẩy tàu đi.",
     "j3.motto":
         "Một thế giới trong tim hay trong đầu",
     "j3.born":

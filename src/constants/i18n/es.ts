@@ -4643,6 +4643,10 @@ const es: Catalogue = {
         "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "Quedan {days} días · los XP de esta semana también hacen avanzar la nave",
+    "j3.week.done":
+        "¡Meta semanal lograda! Los XP siguen haciendo avanzar la nave.",
     "j3.motto":
         "Un mundo en el corazón o en la mente",
     "j3.born":

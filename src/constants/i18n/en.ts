@@ -4643,6 +4643,10 @@ const en: Catalogue = {
         "Sunlight takes about 8 minutes to reach the Earth.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "{days} days left · this week's XP also moves the ship ahead",
+    "j3.week.done":
+        "Weekly goal reached! XP keeps moving the ship.",
     "j3.motto":
         "A world in the heart or in the mind",
     "j3.born":

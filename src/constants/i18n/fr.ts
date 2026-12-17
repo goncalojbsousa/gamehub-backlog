@@ -4643,6 +4643,10 @@ const fr: Catalogue = {
         "La lumière du Soleil met environ 8 minutes à atteindre la Terre.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.week.left":
+        "Encore {days} jours · les XP de la semaine font aussi avancer le vaisseau",
+    "j3.week.done":
+        "Objectif de la semaine atteint ! Les XP continuent de faire avancer le vaisseau.",
     "j3.motto":
         "Un monde dans le cœur ou dans la tête",
     "j3.born":
