@@ -3,9 +3,9 @@
  *
  * Nguồn: chuyển từ github.com/syntblockchain/TopoTanks (commit 9212220).
  * README gốc ghi đây là bản remix một demo dựng bằng Google AI Studio
- * (Google Maps Platform). Repo gốc không có file LICENSE. Ngày 17/12/2026 chủ dự
- * án Game9K xác nhận repo syntblockchain/TopoTanks là của họ và đồng ý dùng mã
- * cho Game9K. Xem docs/nghiep-vu/24-game-ban-tuyet-noel.md.
+ * (Google Maps Platform). Repo gốc không có file LICENSE.
+ * Ngày 17/12/2026 chủ dự án Game9K xác nhận repo syntblockchain/TopoTanks là của
+ * họ và đồng ý dùng mã cho Game9K. Xem docs/nghiep-vu/24-game-ban-tuyet-noel.md.
  *
  * Giữ gần nguyên văn (chuyển từ TypeScript sang JS thuần):
  * - tạo địa hình bằng toán (generateProceduralTerrain, src/services/elevationService.ts),
@@ -29,20 +29,20 @@
     var $ = function (id) { return document.getElementById(id); };
     var W = 1000, H = 650;              // toạ độ ảo của sân, như bản gốc
     var GRAVITY = 380, WIND_FACTOR = 3.6;
-    var K = 1.25;                       // cỡ người tuyết so với xe tăng gốc
+    var K = 1.25;                       // cỡ người tuyết so với nhân vật gốc
     var PIVOT = 35, BARREL = 26;        // ống phóng gắn ở thân người tuyết
     var BODY_Y = 30, BODY_R = 24;       // tâm và bán kính thân để tính trúng
-    var LEAN = 0.35;                    // người tuyết nghiêng ít hơn dốc (xe tăng gốc nghiêng theo dốc)
+    var LEAN = 0.35;                    // người tuyết nghiêng ít hơn độ dốc
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ─── Đạn: 6 kiểu ném tuyết, cơ chế như 6 loại đạn gốc ─────────────────────
     var WEAPONS = [
-        { id: 'ball', kind: 'standard', ammo: -1, blast: 36, dmg: 40, name: T('Bóng tuyết', 'Snowball'), note: T('vô hạn', 'unlimited') },
-        { id: 'flurry', kind: 'mirv', ammo: 3, blast: 22, dmg: 22, name: T('Chùm bông', 'Flurry'), note: T('tách 5 trên đỉnh', 'splits in 5') },
-        { id: 'roll', kind: 'bouncer', ammo: 3, blast: 34, dmg: 42, name: T('Tuyết lăn', 'Roller'), note: T('nảy và lăn dốc', 'bounces and rolls') },
-        { id: 'wall', kind: 'dirt', ammo: 3, blast: 46, dmg: 5, name: T('Đắp tường', 'Snow wall'), note: T('đắp thêm tuyết', 'adds snow') },
-        { id: 'drill', kind: 'digger', ammo: 2, blast: 40, dmg: 48, name: T('Nhũ băng', 'Icicle'), note: T('đào sâu rồi bung', 'digs, then bursts') },
-        { id: 'giant', kind: 'nuke', ammo: 1, blast: 82, dmg: 80, name: T('Khổng lồ', 'Giant ball'), note: T('một viên, bung cực to', 'one huge burst') },
+        { id: 'ball', kind: 'plain', ammo: -1, blast: 36, dmg: 40, name: T('Bóng tuyết', 'Snowball'), note: T('vô hạn', 'unlimited') },
+        { id: 'flurry', kind: 'split', ammo: 3, blast: 22, dmg: 22, name: T('Chùm bông', 'Flurry'), note: T('tách 5 trên đỉnh', 'splits in 5') },
+        { id: 'roll', kind: 'bounce', ammo: 3, blast: 34, dmg: 42, name: T('Tuyết lăn', 'Roller'), note: T('nảy và lăn dốc', 'bounces and rolls') },
+        { id: 'wall', kind: 'build', ammo: 3, blast: 46, dmg: 5, name: T('Đắp tường', 'Snow wall'), note: T('đắp thêm tuyết', 'adds snow') },
+        { id: 'drill', kind: 'dig', ammo: 2, blast: 40, dmg: 48, name: T('Nhũ băng', 'Icicle'), note: T('đào sâu rồi bung', 'digs, then bursts') },
+        { id: 'giant', kind: 'huge', ammo: 1, blast: 82, dmg: 80, name: T('Khổng lồ', 'Giant ball'), note: T('một viên, bung cực to', 'one huge burst') },
     ];
     var WBY = {};
     WEAPONS.forEach(function (w) { WBY[w.id] = w; });
@@ -217,9 +217,9 @@
         s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t + dur + 0.02);
     }
     var SFX = {
-        fire: function (kind) { noise(0.22, 2400, 0.35, 'bandpass'); tone(kind === 'nuke' ? 260 : 420, 140, 0.2, 'triangle', 0.25); },
+        fire: function (kind) { noise(0.22, 2400, 0.35, 'bandpass'); tone(kind === 'huge' ? 260 : 420, 140, 0.2, 'triangle', 0.25); },
         puff: function (r, kind) {
-            var big = kind === 'nuke' || r > 60;
+            var big = kind === 'huge' || r > 60;
             noise(big ? 0.9 : 0.4, big ? 1400 : 2600, big ? 0.6 : 0.4, 'lowpass');
             tone(big ? 160 : 240, 60, big ? 0.5 : 0.22, 'sine', 0.3);
             if (big) [784, 988, 1175].forEach(function (f, i) { tone(f, 0, 0.25, 'triangle', 0.08, 0.15 + i * 0.07); });
@@ -288,7 +288,7 @@
         p.shots++;
         if (G.assist) { p.assists = Math.max(0, p.assists - 1); G.assist = false; }
         var m = muzzleOf(p), v = launchVelocity(p.angle, p.power);
-        G.proj = [{ x: m.x, y: m.y, vx: v.vx, vy: v.vy, w: w, owner: p.i, trail: [], age: 0, bounces: w.kind === 'bouncer' ? 3 : 0, spin: 0 }];
+        G.proj = [{ x: m.x, y: m.y, vx: v.vx, vy: v.vy, w: w, owner: p.i, trail: [], age: 0, bounces: w.kind === 'bounce' ? 3 : 0, spin: 0 }];
         G.status = 'firing';
         SFX.fire(w.kind);
         puffAt(m.x, m.y, 6, 60, 0.3);
@@ -297,7 +297,7 @@
     }
 
     function detonate(x, y, w, owner) {
-        var isWall = w.kind === 'dirt', big = w.kind === 'nuke';
+        var isWall = w.kind === 'build', big = w.kind === 'huge';
         SFX.puff(w.blast, w.kind);
         G.booms.push({ x: x, y: y, r: w.blast, t: 0, dur: big ? 1.3 : 0.6, kind: isWall ? 'wall' : big ? 'giant' : 'puff' });
         // Tuyết bắn tung: cục tuyết rơi theo trọng lực, lấp lánh, khói tuyết.
@@ -347,7 +347,7 @@
                 if (p.dig <= 0) detonate(p.x, p.y, p.w, p.owner); else keep.push(p);
                 return;
             }
-            if (p.w.kind === 'mirv' && !p.child && !p.split && p.vy >= -30 && p.age > 0.3) {
+            if (p.w.kind === 'split' && !p.child && !p.split && p.vy >= -30 && p.age > 0.3) {
                 p.split = true; SFX.split();
                 for (var i = 0; i < 5; i++) {
                     var s = (-25 + i * 12.5) * Math.PI / 180;
@@ -359,7 +359,7 @@
             p.vx += G.wind * WIND_FACTOR * dt; p.vy += GRAVITY * dt;
             p.x += p.vx * dt; p.y += p.vy * dt;
             p.trail.push({ x: p.x, y: p.y }); if (p.trail.length > 22) p.trail.shift();
-            var w = p.child ? { kind: 'mirv', blast: 22, dmg: 22 } : p.w;
+            var w = p.child ? { kind: 'split', blast: 22, dmg: 22 } : p.w;
             for (var k = 0; k < 2; k++) {
                 var pl = G.players[k];
                 if (pl.i === p.owner && p.age < 0.18) continue;
@@ -369,11 +369,11 @@
             if (p.x >= 0 && p.x < G.h.length) {
                 var gy = groundAt(p.x, G.h);
                 if (p.y >= gy) {
-                    if (w.kind === 'digger') {
+                    if (w.kind === 'dig') {
                         p.digging = true; p.dig = 14; p.vx *= 0.4; p.vy = Math.max(80, Math.abs(p.vy) * 0.5);
                         SFX.dig(); keep.push(p); return;
                     }
-                    if (w.kind === 'bouncer' && p.bounces > 0) {
+                    if (w.kind === 'bounce' && p.bounces > 0) {
                         p.bounces--;
                         var a = slopeAt(p.x, G.h), nx = Math.sin(a), ny = -Math.cos(a), vn = p.vx * nx + p.vy * ny;
                         var tx = p.vx - vn * nx, ty = p.vy - vn * ny, f = vn < 0 ? -0.65 : 0.65;
@@ -799,20 +799,20 @@
         c.globalAlpha = 1;
         var k = p.child ? 'flake' : p.w.kind;
         c.save(); c.translate(p.x, p.y);
-        if (k === 'digger') {
+        if (k === 'dig') {
             c.rotate(Math.atan2(p.vy, p.vx));
             c.fillStyle = '#a5f3fc'; c.beginPath(); c.moveTo(11, 0); c.lineTo(-7, -4.5); c.lineTo(-7, 4.5); c.closePath(); c.fill();
             c.fillStyle = '#fff'; c.fillRect(-6, -1, 12, 1.6);
-        } else if (k === 'flake' || k === 'mirv') {
+        } else if (k === 'flake' || k === 'split') {
             c.rotate(p.spin); c.strokeStyle = '#fff'; c.lineWidth = k === 'flake' ? 1.6 : 2.2;
             var r = k === 'flake' ? 5 : 7;
             for (var a = 0; a < 6; a++) { c.rotate(Math.PI / 3); c.beginPath(); c.moveTo(0, 0); c.lineTo(r, 0); c.moveTo(r * 0.6, 0); c.lineTo(r * 0.8, r * 0.25); c.stroke(); }
         } else {
-            var r2 = k === 'nuke' ? 11 : k === 'dirt' ? 7 : 6;
+            var r2 = k === 'huge' ? 11 : k === 'build' ? 7 : 6;
             ball(c, 0, 0, r2, false);
-            if (k === 'bouncer') { c.rotate(p.spin); c.strokeStyle = '#7dd3fc'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, r2 * 0.55, 0, 4.2); c.stroke(); }
-            if (k === 'dirt') { c.strokeStyle = '#93c5fd'; c.lineWidth = 1.2; c.strokeRect(-4, -3, 8, 6); }
-            if (k === 'nuke') star(c, -3, -3, 3.5, '#fde68a');
+            if (k === 'bounce') { c.rotate(p.spin); c.strokeStyle = '#7dd3fc'; c.lineWidth = 1.5; c.beginPath(); c.arc(0, 0, r2 * 0.55, 0, 4.2); c.stroke(); }
+            if (k === 'build') { c.strokeStyle = '#93c5fd'; c.lineWidth = 1.2; c.strokeRect(-4, -3, 8, 6); }
+            if (k === 'huge') star(c, -3, -3, 3.5, '#fde68a');
         }
         c.restore();
     }
