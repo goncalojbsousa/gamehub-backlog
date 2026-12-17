@@ -5100,194 +5100,166 @@ const en: Catalogue = {
         "I was there",
     "badge.astroThere.desc":
         "Open the 3D scene on time for {target} sky events",
-    "signals.kicker":
-        "Campaign 21 Dec – 17 Jan",
-    "signals.title":
-        "Four Signals",
-    "signals.tagline":
-        "On the night of the winter solstice, Chíp picks up a strange signal from space, in 4 pieces. Each week your group decodes one piece: one word.",
-    "signals.motto":
+    "love.motto":
         "Real science, nothing made up",
-    "signals.rules":
+    "love.rules":
         "Free. Rewards are only badges and decorations; everyone who does enough gets them. No need to stay up late.",
-    "signals.diagram":
-        "Diagram: four words in the corners, joined to a question mark in the middle",
-    "signals.locked":
-        "Not decoded yet",
-    "signals.decoded":
-        "Decoded",
-    "signals.chapter":
-        "Chapter {n}",
-    "signals.phase.live":
+    "love.phase.live":
         "On now",
-    "signals.phase.locked":
+    "love.phase.locked":
         "Opens in",
-    "signals.phase.past":
+    "love.phase.past":
         "Closed",
-    "signals.ch1.title":
-        "Keep the fire through the longest night",
-    "signals.ch1.goal":
-        "Each round of any game is a spark, at most {cap} per person a day (Christmas event games count too). Enough sparks decode the first word.",
-    "signals.ch1.chip":
-        "Why are there seasons? The Earth's axis tilts 23.44°. At the December solstice the northern half leans farthest from the Sun: the shortest day and longest night of the year.",
-    "signals.ch2.title":
-        "Open something new",
-    "signals.ch2.goal":
-        "Each step: a member tries a game they never played or opens a stage; the group's Earth opens a new item; the group completes a stage; or a new friend joins the group (counted once). {need} steps decode the word.",
-    "signals.ch2.chip":
-        "Surprise: the Earth is closest to the Sun (perihelion) right when Việt Nam is coldest. Seasons come from the tilt, not the distance.",
-    "signals.ch3.title":
-        "Fact-check chain",
-    "signals.ch3.goal":
-        "Each day Chíp receives 3 pieces of news about space; 1 is wrong. Pick the wrong one, then read the answer with its source. Take part on {need} of 7 days to decode; right or wrong both count.",
-    "signals.ch3.chip":
-        "Scientists don't believe things straight away: they check with measurements. So do we.",
-    "signals.ch4.title":
-        "Orbit lab",
-    "signals.ch4.goal":
-        "Week of Three Bodies: let three stars pull on each other in the lab. The Orbit Maker badge decodes the last word.",
-    "signals.ch4.chip":
-        "With two bodies pulling on each other, the orbit can be worked out ahead. Add a third and it gets much harder to predict.",
-    "signals.ch4.event":
-        "Week of Three Bodies",
-    "signals.ch4.lab":
-        "Open the lab",
-    "signals.ch4.preparing":
-        "Being prepared",
-    "signals.ship.me":
+    "love.ship.me":
         "Just you",
-    "signals.ship.family":
+    "love.ship.family":
         "Family",
-    "signals.fire":
-        "{n}/{target} sparks",
-    "signals.fireToday":
+    "love.fireToday":
         "You added {n}/{cap} today",
-    "signals.steps":
+    "love.steps":
         "{n}/{need} steps",
-    "signals.days":
+    "love.days":
         "{n}/{need} days taken part",
-    "signals.orbitHolders":
-        "{n} members have the Orbit Maker badge",
-    "signals.play":
+    "love.play":
         "Play a game",
-    "signals.signIn":
+    "love.signIn":
         "Sign in to keep your and your group's progress. You can see the calendar without signing in.",
-    "signals.signInCta":
+    "love.signInCta":
         "Sign in",
-    "signals.noGroup":
-        "You're decoding on your own. Make a group with friends or family to add sparks together.",
-    "signals.makeGroup":
+    "love.makeGroup":
         "Make a group",
-    "signals.unavailable":
+    "love.unavailable":
         "Progress can't be read right now. The calendar is still right; reload in a few minutes.",
-    "signals.retry":
+    "love.retry":
         "Try again",
-    "signals.sky.title":
+    "love.sky.title":
         "Sky appointments (optional)",
-    "signals.sky.note":
-        "Being there on time is an extra, with the \"I was there\" badge. Decoding a chapter never needs staying up; children, sleep well.",
-    "signals.sky.solstice":
+    "love.sky.note":
+        "Being there on time is an extra, with the \"I was there\" badge. Completing a chapter never needs staying up; children, sleep well.",
+    "love.sky.solstice":
         "December solstice: the longest night",
-    "signals.sky.perihelion":
+    "love.sky.perihelion":
         "Earth closest to the Sun (perihelion)",
-    "signals.sky.meteors":
+    "love.sky.meteors":
         "Quadrantid meteors, peak around 3–4 Jan",
-    "signals.sky.error":
+    "love.sky.error":
         "±{n} min",
-    "signals.sky.vn":
+    "love.sky.vn":
         "Việt Nam time",
-    "signals.fermi.title":
-        "The question mark in the middle",
-    "signals.fermi.locked":
-        "On 14 January the question mark becomes a question.",
-    "signals.fermi.question":
-        "The universe is so big, so why hasn't anyone called us?",
-    "signals.fermi.note":
-        "Physicist Enrico Fermi asked this in 1950; it is called the Fermi paradox. Nobody knows the answer yet, and that's the fun part.",
-    "signals.fermi.answer":
-        "Write what you think",
-    "signals.done.title":
-        "Four Signals decoded",
-    "signals.done.body":
-        "You have the Four Signals badge. The Earth of a group with all 4 words gets a dish antenna 📡.",
-    "signals.decor":
-        "Four Signals dish antenna",
-    "signals.next.title":
-        "Next signal: the night of Tết's first day",
-    "signals.next.body":
+    "love.next.body":
         "An annular solar eclipse at {time} Việt Nam time, seen from South America, the Atlantic and West Africa (not from Việt Nam). See you at the Tết event.",
-    "signals.next.open":
+    "love.next.open":
         "See the Tết event",
-    "signals.share":
-        "Share this word",
-    "signals.shareText":
-        "I just decoded the word “{word}” in Four Signals on Game9K!",
-    "signals.banner.before":
-        "Starts on the solstice night, 21 Dec",
-    "signals.banner.open":
-        "See the signal",
-    "signals.letters":
-        "{n}/4 words",
-    "signals.sources":
+    "love.sources":
         "Sources",
-    "signals.sources.body":
+    "love.sources.body":
         "Solstice, perihelion and eclipse times: computed by the sky-appointment code (NASA JPL orbital elements; NASA GSFC eclipse tables). Meteor shower: IMO calendar.",
-    "signals.group.open":
-        "See the whole campaign",
-    "badge.fourSignals.name":
-        "Four Signals decoder",
-    "badge.fourSignals.desc":
-        "Decode all 4 words of the Four Signals campaign (21 Dec 2026 – 17 Jan 2027).",
-    "signals.quiz.prompt":
+    "badge.loveSeason.name":
+        "Season of Kindness",
+    "badge.loveSeason.desc":
+        "Complete all three chapters of the Season of Kindness (21 Dec 2026 – 10 Jan 2027).",
+    "love.quiz.prompt":
         "Which one is wrong?",
-    "signals.quiz.today":
+    "love.quiz.today":
         "Today",
-    "signals.quiz.catchup":
+    "love.quiz.catchup":
         "Catch up: {date}",
-    "signals.quiz.right":
+    "love.quiz.right":
         "Spot on! This is the wrong one.",
-    "signals.quiz.notQuite":
+    "love.quiz.notQuite":
         "Not this time, that's fine: the wrong one is marked.",
-    "signals.quiz.counted":
+    "love.quiz.counted":
         "One day taken part counted, right or wrong.",
-    "signals.quiz.source":
+    "love.quiz.source":
         "Source",
-    "signals.quiz.check":
+    "love.quiz.check":
         "Check it yourself",
-    "signals.quiz.openMap":
+    "love.quiz.openMap":
         "Open the Solar System map",
-    "signals.quiz.signIn":
+    "love.quiz.signIn":
         "Sign in to pick and have the day counted.",
-    "signals.quiz.closed":
-        "The fact-check chain is closed; read again the answers of the days you did.",
-    "signals.quiz.error":
+    "love.quiz.error":
         "Couldn't send, please try again.",
-    "signals.quiz.langNote":
+    "love.quiz.langNote":
         "",
-    "signals.story.label":
-        "Story · fiction",
-    "signals.story.name":
-        "the Cold Ball",
-    "signals.story.ch1":
-        "On the solstice night Chíp's radar blinks: a giant snowball called the Cold Ball appears at the edge of the Solar System, beyond Neptune's orbit. First job: keep a fire going to warm your group's planet through the longest night.",
-    "signals.story.ch2":
-        "The Cold Ball drifts slowly inward and grows as it rolls. We have a snowball rule too: one more friend is one more pair of eyes, and your group's snowball grows.",
-    "signals.story.ch3":
-        "The Cold Ball hears every radio signal from the Earth, so rumours spread everywhere. One thing it can never hear: what you are thinking. Keep the real plan in your head.",
-    "signals.story.ch4":
-        "In the lab we work out a path that uses the pull of Jupiter and the Sun to steer the Cold Ball close to the Sun. Everyone who finishes the lab adds one piece of the plan.",
-    "signals.story.end":
-        "Jupiter pulls the Cold Ball off course, it passes close to the Sun, its ice turns to vapour, and it becomes a beautiful comet that flies away. Not a single shot: only gravity, maths and many people thinking together.",
-    "signals.story.note":
-        "The Cold Ball is a Game9K story, fiction (in space there is no ground to \"roll\" on and grow). Comets are real: a comet's nucleus is a \"dirty snowball\" of ice and dust (Fred Whipple, 1950); near the Sun its ice turns to vapour, making the head and the tail, which always points away from the Sun.",
-    "signals.story.map":
-        "Story picture, not real coordinates",
-    "signals.planPieces":
-        "{n} plan pieces from all of Game9K",
-    "signals.snowball":
-        "Your group's snowball: {n} people",
-    "signals.snowballNew":
-        "A new friend joined this week",
+    "love.kicker":
+        "Event 21 Dec – 10 Jan",
+    "love.title":
+        "Season of Kindness",
+    "love.tagline":
+        "Three weeks from the winter solstice to the end of the Christmas season. Each week, one good thing to do with friends and family: light up, care for each other, look up at the sky.",
+    "love.welcome":
+        "Everyone is welcome, whatever they believe: all it takes is wanting to play together.",
+    "love.diagram":
+        "Three lamps around a star: each chapter done lights one lamp",
+    "love.pending":
+        "Not done yet",
+    "love.doneTag":
+        "Done",
+    "love.chapter":
+        "Chapter {n}",
+    "love.count":
+        "{n}/3 chapters",
+    "love.message":
+        "Message",
+    "love.ch1.title":
+        "Light",
+    "love.ch1.days":
+        "Solstice · Christmas",
+    "love.ch1.goal":
+        "Each round of any game lights a spark, at most {cap} per person a day (Christmas event games count too). With enough sparks the star and lights on your group's planet shine.",
+    "love.ch1.message":
+        "Even the longest night passes. Light comes for everyone.",
+    "love.ch2.title":
+        "Care for each other",
+    "love.ch2.days":
+        "New Year",
+    "love.ch2.goal":
+        "Each step is something done: someone tries a game they never played; two people in the group play the same game on the same day; or a relative joins the group (counted once). {need} steps complete it.",
+    "love.ch2.message":
+        "Care for each other with what you do, not only with words.",
+    "love.ch2.chip":
+        "New Year: the Earth has just gone once around the Sun, in about 365.25 days.",
+    "love.ch1.chip":
+        "Why are there seasons? The Earth's axis tilts 23.44°. At the December solstice the northern half leans farthest from the Sun: the shortest day and longest night of the year.",
+    "love.ch3.title":
+        "Follow the star",
+    "love.ch3.days":
+        "Epiphany 3 Jan · end of the Christmas season 10 Jan",
+    "love.ch3.goal":
+        "Each day, 3 pieces of news about the sky; 1 is wrong. Pick it, then read the answer with its source. Take part on {need} of 8 days to complete it; right or wrong both count.",
+    "love.ch3.message":
+        "The wise look up at the sky, then set out to learn.",
+    "love.ch3.chip":
+        "On 3 January the Earth is closest to the Sun (perihelion), right when Việt Nam is cold. Seasons come from the tilt, not the distance.",
+    "love.ch3.lab":
+        "Orbit lab",
+    "love.ch3.badge":
+        "You have the Orbit Maker badge",
+    "love.fire":
+        "{n}/{target} sparks",
+    "love.noGroup":
+        "You're taking part on your own. Make a group with friends or family to light up together.",
+    "love.done.title":
+        "Season of Kindness complete",
+    "love.done.body":
+        "You have the Season of Kindness badge. The Earth of a group with all three chapters gets a star ⭐.",
+    "love.decor":
+        "Season of Kindness star",
+    "love.next.title":
+        "See you again: the night of Tết's first day",
+    "love.share":
+        "Share this chapter",
+    "love.shareText":
+        "We just completed “{name}” in the Season of Kindness on Game9K!",
+    "love.banner.before":
+        "Starts on the solstice night, 21 Dec",
+    "love.banner.open":
+        "See the event",
+    "love.group.open":
+        "See the whole event",
+    "love.quiz.closed":
+        "The Follow the star chapter is closed; read again the answers of the days you did.",
 };
 
 export default en;

@@ -5100,194 +5100,166 @@ const zh: Catalogue = {
         "我在场",
     "badge.astroThere.desc":
         "准时打开3D场景，赴约 {target} 次天文事件",
-    "signals.kicker":
-        "活动 12月21日 – 1月17日",
-    "signals.title":
-        "四个信号",
-    "signals.tagline":
-        "冬至之夜，Chíp 收到一段来自宇宙的奇怪信号，共 4 段。每周小组一起解开一段，也就是一个词。",
-    "signals.motto":
+    "love.motto":
         "真科学，不编造",
-    "signals.rules":
+    "love.rules":
         "免费。奖励只有徽章和装饰；做到的人都能得到。不需要熬夜。",
-    "signals.diagram":
-        "示意图：四个词在四角，连向中间的问号",
-    "signals.locked":
-        "尚未解开",
-    "signals.decoded":
-        "已解开",
-    "signals.chapter":
-        "第 {n} 章",
-    "signals.phase.live":
+    "love.phase.live":
         "进行中",
-    "signals.phase.locked":
+    "love.phase.locked":
         "开启倒计时",
-    "signals.phase.past":
+    "love.phase.past":
         "已结束",
-    "signals.ch1.title":
-        "守住最长夜里的火",
-    "signals.ch1.goal":
-        "任意游戏玩一局就是一点火花，每人每天最多 {cap} 点（圣诞活动的游戏也算）。火花够了就解开第一个词。",
-    "signals.ch1.chip":
-        "为什么有四季？地轴倾斜 23.44°。冬至时北半球离太阳倾得最远：一年中白天最短、夜晚最长。",
-    "signals.ch2.title":
-        "打开新东西",
-    "signals.ch2.goal":
-        "每一步：一名成员试玩从没玩过的游戏或开启一个阶段；小组的地球新开一项；小组完成一个阶段；或有新朋友加入小组（只算一次）。满 {need} 步即解开。",
-    "signals.ch2.chip":
-        "想不到吧：地球离太阳最近（近日点）时，正是越南最冷的时候。季节来自地轴倾斜，而不是距离。",
-    "signals.ch3.title":
-        "核实链",
-    "signals.ch3.goal":
-        "Chíp 每天收到 3 条宇宙消息，其中 1 条是错的。选出错的那条，再看附带出处的解答。参与满 {need}/7 天即解开，对错都算。",
-    "signals.ch3.chip":
-        "科学家不会马上相信：他们用测量来核实。我们也一样。",
-    "signals.ch4.title":
-        "轨道实验室",
-    "signals.ch4.goal":
-        "三个天体周：在实验室里让三颗星互相牵引。获得“轨道家”徽章即解开最后一个词。",
-    "signals.ch4.chip":
-        "两个天体互相吸引，轨道可以提前算出。加上第三个，就难预测多了。",
-    "signals.ch4.event":
-        "三个天体周",
-    "signals.ch4.lab":
-        "进入实验室",
-    "signals.ch4.preparing":
-        "准备中",
-    "signals.ship.me":
+    "love.ship.me":
         "你自己",
-    "signals.ship.family":
+    "love.ship.family":
         "家庭",
-    "signals.fire":
-        "{n}/{target} 点火花",
-    "signals.fireToday":
+    "love.fireToday":
         "今天你贡献了 {n}/{cap}",
-    "signals.steps":
+    "love.steps":
         "{n}/{need} 步",
-    "signals.days":
+    "love.days":
         "参与 {n}/{need} 天",
-    "signals.orbitHolders":
-        "{n} 名成员获得“轨道家”徽章",
-    "signals.play":
+    "love.play":
         "玩一局游戏",
-    "signals.signIn":
+    "love.signIn":
         "登录以保存你和小组的进度。不登录也能查看日程。",
-    "signals.signInCta":
+    "love.signInCta":
         "登录",
-    "signals.noGroup":
-        "你正在独自解码。和朋友或家人建个小组，一起添火花吧。",
-    "signals.makeGroup":
+    "love.makeGroup":
         "建小组",
-    "signals.unavailable":
+    "love.unavailable":
         "暂时读不到进度。日程依然准确，过几分钟再刷新吧。",
-    "signals.retry":
+    "love.retry":
         "重试",
-    "signals.sky.title":
+    "love.sky.title":
         "天象约定（可选）",
-    "signals.sky.note":
-        "准点到场只是额外的乐趣，有“我在现场”徽章。解开章节不需要熬夜，小朋友安心睡吧。",
-    "signals.sky.solstice":
+    "love.sky.note":
+        "准点到场只是额外的乐趣，有“我在现场”徽章。完成一章不需要熬夜，小朋友安心睡吧。",
+    "love.sky.solstice":
         "冬至：一年中最长的夜",
-    "signals.sky.perihelion":
+    "love.sky.perihelion":
         "地球离太阳最近（近日点）",
-    "signals.sky.meteors":
+    "love.sky.meteors":
         "象限仪座流星雨，极大约在1月3–4日",
-    "signals.sky.error":
+    "love.sky.error":
         "±{n} 分钟",
-    "signals.sky.vn":
+    "love.sky.vn":
         "越南时间",
-    "signals.fermi.title":
-        "中间的问号",
-    "signals.fermi.locked":
-        "1月14日，问号会变成一个问题。",
-    "signals.fermi.question":
-        "宇宙这么大，为什么还没有谁联系我们？",
-    "signals.fermi.note":
-        "物理学家恩里科·费米在 1950 年提出这个问题，人们称之为费米悖论。还没有人知道答案，这正是有趣之处。",
-    "signals.fermi.answer":
-        "写下你的想法",
-    "signals.done.title":
-        "四个信号已解开",
-    "signals.done.body":
-        "你获得了“四个信号”徽章。集齐 4 个词的小组，地球上会多一个碟形天线 📡。",
-    "signals.decor":
-        "四个信号碟形天线",
-    "signals.next.title":
-        "下一个信号：春节初一之夜",
-    "signals.next.body":
+    "love.next.body":
         "越南时间 {time} 发生日环食，在南美、大西洋和西非可见（越南看不到）。春节活动见！",
-    "signals.next.open":
+    "love.next.open":
         "查看春节活动",
-    "signals.share":
-        "分享这个词",
-    "signals.shareText":
-        "我在 Game9K 的“四个信号”里解开了“{word}”！",
-    "signals.banner.before":
-        "冬至之夜开始（12月21日）",
-    "signals.banner.open":
-        "查看信号",
-    "signals.letters":
-        "{n}/4 个词",
-    "signals.sources":
+    "love.sources":
         "数据来源",
-    "signals.sources.body":
+    "love.sources.body":
         "冬至、近日点和日食时间：由“天象约定”代码计算（NASA JPL 轨道根数；NASA GSFC 日食表）。流星雨：IMO 日历。",
-    "signals.group.open":
-        "查看整个活动",
-    "badge.fourSignals.name":
-        "四个信号解码者",
-    "badge.fourSignals.desc":
-        "解开“四个信号”活动的全部 4 个词（2026/12/21 – 2027/1/17）。",
-    "signals.quiz.prompt":
+    "badge.loveSeason.name":
+        "爱的季节",
+    "badge.loveSeason.desc":
+        "完成“爱的季节”的全部三章（2026/12/21 – 2027/1/10）。",
+    "love.quiz.prompt":
         "哪条是错的？",
-    "signals.quiz.today":
+    "love.quiz.today":
         "今天",
-    "signals.quiz.catchup":
+    "love.quiz.catchup":
         "补做 {date}",
-    "signals.quiz.right":
+    "love.quiz.right":
         "答对了！这条是错的。",
-    "signals.quiz.notQuite":
+    "love.quiz.notQuite":
         "没猜中也没关系：错的那条已标出。",
-    "signals.quiz.counted":
+    "love.quiz.counted":
         "已记一天参与，对错都算。",
-    "signals.quiz.source":
+    "love.quiz.source":
         "出处",
-    "signals.quiz.check":
+    "love.quiz.check":
         "自己核实",
-    "signals.quiz.openMap":
+    "love.quiz.openMap":
         "打开太阳系地图",
-    "signals.quiz.signIn":
+    "love.quiz.signIn":
         "登录后才能选择并计入参与天数。",
-    "signals.quiz.closed":
-        "核实链已结束；可回看你做过那些天的解答。",
-    "signals.quiz.error":
+    "love.quiz.error":
         "没发送成功，请再试一次。",
-    "signals.quiz.langNote":
+    "love.quiz.langNote":
         "题目只有越南语和英语版本。",
-    "signals.story.label":
-        "故事 · 虚构",
-    "signals.story.name":
-        "寒冰球",
-    "signals.story.ch1":
-        "冬至之夜，Chíp 的雷达闪了一下：一个名叫“寒冰球”的巨大雪球出现在太阳系边缘、海王星轨道之外。第一件事：守住火，让小组的星球暖暖地度过最长的夜。",
-    "signals.story.ch2":
-        "寒冰球慢慢向内漂来，越滚越大。我们也有滚雪球的规律：多邀一个人就多一双眼睛，小组的雪球越滚越大。",
-    "signals.story.ch3":
-        "寒冰球能听到地球发出的所有无线电信号，所以流言到处传。但有一样东西它永远听不到：你在想什么。真正的计划就放在脑子里。",
-    "signals.story.ch4":
-        "在实验室里，我们计算一条借助木星和太阳引力的路线，把寒冰球引到太阳附近。每个完成实验室的人都贡献一块计划。",
-    "signals.story.end":
-        "木星把寒冰球拉偏，它飞近太阳，冰升华成气，变成一颗美丽的彗星飞走了。没有一枪一弹：只有引力、数学和许多人一起思考。",
-    "signals.story.note":
-        "寒冰球是 Game9K 的虚构故事（太空里没有地面可以“滚”大）。彗星是真的：彗核是冰和尘埃组成的“脏雪球”（弗雷德·惠普尔，1950）；靠近太阳时冰升华形成彗头和彗尾，彗尾总是背向太阳。",
-    "signals.story.map":
-        "故事插图，不是真实坐标",
-    "signals.planPieces":
-        "全 Game9K 共 {n} 块计划",
-    "signals.snowball":
-        "小组的雪球：{n} 人",
-    "signals.snowballNew":
-        "本周有新朋友加入",
+    "love.kicker":
+        "活动 12月21日 – 1月10日",
+    "love.title":
+        "爱的季节",
+    "love.tagline":
+        "从冬至到圣诞季结束的三周。每周和朋友、家人一起做一件好事：点亮、彼此关爱、仰望星空。",
+    "love.welcome":
+        "欢迎所有人，无论信仰什么：只要愿意一起玩。",
+    "love.diagram":
+        "星星周围的三盏灯：完成一章就点亮一盏",
+    "love.pending":
+        "尚未完成",
+    "love.doneTag":
+        "已完成",
+    "love.chapter":
+        "第 {n} 章",
+    "love.count":
+        "{n}/3 章",
+    "love.message":
+        "寄语",
+    "love.ch1.title":
+        "光",
+    "love.ch1.days":
+        "冬至 · 圣诞",
+    "love.ch1.goal":
+        "任意游戏玩一局就点亮一点光，每人每天最多 {cap} 点（圣诞活动的游戏也算）。光够了，小组星球上的星星和灯就亮起来。",
+    "love.ch1.message":
+        "最长的夜也会过去。光为每个人而来。",
+    "love.ch2.title":
+        "彼此关爱",
+    "love.ch2.days":
+        "新年",
+    "love.ch2.goal":
+        "每一步都是一件实事：有人试玩一款从没玩过的游戏；小组里两个人在同一天玩同一款游戏；或邀请一位亲人加入小组（只算一次）。满 {need} 步即完成。",
+    "love.ch2.message":
+        "用行动彼此关爱，而不只是言语。",
+    "love.ch2.chip":
+        "新年：地球刚刚绕太阳转完一圈，大约 365.25 天。",
+    "love.ch1.chip":
+        "为什么有四季？地轴倾斜 23.44°。冬至时北半球离太阳倾得最远：一年中白天最短、夜晚最长。",
+    "love.ch3.title":
+        "追随星星",
+    "love.ch3.days":
+        "主显节 1月3日 · 圣诞季结束 1月10日",
+    "love.ch3.goal":
+        "每天 3 条关于天空的消息，其中 1 条是错的。选出它，再看附带出处的解答。参与满 {need}/8 天即完成，对错都算。",
+    "love.ch3.message":
+        "智者仰望星空，然后启程去探寻。",
+    "love.ch3.chip":
+        "1月3日，地球离太阳最近（近日点），正是越南天冷的时候。季节来自地轴倾斜，而不是距离。",
+    "love.ch3.lab":
+        "轨道实验室",
+    "love.ch3.badge":
+        "你获得了“轨道家”徽章",
+    "love.fire":
+        "{n}/{target} 点光",
+    "love.noGroup":
+        "你正在独自参加。和朋友或家人建个小组，一起点亮吧。",
+    "love.done.title":
+        "爱的季节圆满完成",
+    "love.done.body":
+        "你获得了“爱的季节”徽章。完成全部三章的小组，地球上会多一颗星星 ⭐。",
+    "love.decor":
+        "爱的季节之星",
+    "love.next.title":
+        "下次见：春节初一之夜",
+    "love.share":
+        "分享这一章",
+    "love.shareText":
+        "我们在 Game9K 的“爱的季节”里完成了“{name}”！",
+    "love.banner.before":
+        "冬至之夜开始（12月21日）",
+    "love.banner.open":
+        "查看活动",
+    "love.group.open":
+        "查看整个活动",
+    "love.quiz.closed":
+        "“追随星星”这一章已结束；可回看你做过那些天的解答。",
 };
 
 export default zh;

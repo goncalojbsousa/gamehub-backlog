@@ -5102,194 +5102,166 @@ const vi = {
         "Tôi đã ở đó",
     "badge.astroThere.desc":
         "Mở cảnh 3D đúng giờ {target} sự kiện thiên văn",
-    "signals.kicker":
-        "Chiến dịch 21/12 – 17/01",
-    "signals.title":
-        "Bốn tín hiệu",
-    "signals.tagline":
-        "Đêm Đông chí, Chíp bắt được một tín hiệu lạ từ vũ trụ, gồm 4 mảnh. Mỗi tuần cả nhóm giải mã một mảnh, tức một chữ.",
-    "signals.motto":
+    "love.motto":
         "Khoa học thật, không bịa",
-    "signals.rules":
+    "love.rules":
         "Miễn phí. Phần thưởng chỉ là huy hiệu và đồ trang trí; ai làm đủ cũng đạt. Không cần thức khuya.",
-    "signals.diagram":
-        "Sơ đồ: bốn chữ ở bốn góc, nối vào dấu hỏi ở giữa",
-    "signals.locked":
-        "Chưa giải mã",
-    "signals.decoded":
-        "Đã giải mã",
-    "signals.chapter":
-        "Chương {n}",
-    "signals.phase.live":
+    "love.phase.live":
         "Đang diễn ra",
-    "signals.phase.locked":
+    "love.phase.locked":
         "Mở sau",
-    "signals.phase.past":
+    "love.phase.past":
         "Đã khép lại",
-    "signals.ch1.title":
-        "Giữ lửa qua đêm dài nhất",
-    "signals.ch1.goal":
-        "Mỗi lượt chơi game bất kỳ là một đốm lửa, tối đa {cap} đốm mỗi người mỗi ngày (game sự kiện Giáng Sinh cũng tính). Góp đủ lửa là giải mã chữ thứ nhất.",
-    "signals.ch1.chip":
-        "Vì sao có mùa? Trục Trái Đất nghiêng 23,44°. Ngày Đông chí, nửa bắc ngả xa Mặt Trời nhất: ngày ngắn nhất, đêm dài nhất năm.",
-    "signals.ch2.title":
-        "Mở thêm điều mới",
-    "signals.ch2.goal":
-        "Mỗi bước: một thành viên thử game chưa chơi bao giờ hoặc mở một chặng; Trái Đất của nhóm mở thêm một mục; nhóm hoàn thành một chặng; hoặc có thêm một bạn mới vào nhóm (chỉ tính một lần). Đủ {need} bước là giải mã.",
-    "signals.ch2.chip":
-        "Lạ chưa: Trái Đất gần Mặt Trời nhất (cận nhật) đúng lúc Việt Nam đang lạnh nhất. Mùa do trục nghiêng, không do khoảng cách.",
-    "signals.ch3.title":
-        "Chuỗi kiểm chứng",
-    "signals.ch3.goal":
-        "Mỗi ngày Chíp nhận 3 tin về vũ trụ, có 1 tin sai. Chọn tin sai rồi xem lời giải kèm nguồn. Tham gia đủ {need}/7 ngày là giải mã, đúng hay sai đều tính.",
-    "signals.ch3.chip":
-        "Nhà khoa học không tin ngay: họ kiểm lại bằng số đo. Mình cũng làm vậy.",
-    "signals.ch4.title":
-        "Phòng thí nghiệm quỹ đạo",
-    "signals.ch4.goal":
-        "Tuần lễ Ba Vật Thể: thử cho ba ngôi sao kéo nhau trong phòng thí nghiệm. Có huy hiệu Nhà quỹ đạo là giải mã chữ cuối.",
-    "signals.ch4.chip":
-        "Hai vật kéo nhau thì quỹ đạo tính trước được. Thêm vật thứ ba, mọi thứ khó đoán hẳn.",
-    "signals.ch4.event":
-        "Tuần lễ Ba Vật Thể",
-    "signals.ch4.lab":
-        "Vào phòng thí nghiệm",
-    "signals.ch4.preparing":
-        "Đang chuẩn bị",
-    "signals.ship.me":
+    "love.ship.me":
         "Của riêng bạn",
-    "signals.ship.family":
+    "love.ship.family":
         "Gia đình",
-    "signals.fire":
-        "{n}/{target} đốm lửa",
-    "signals.fireToday":
+    "love.fireToday":
         "Hôm nay bạn góp {n}/{cap}",
-    "signals.steps":
+    "love.steps":
         "{n}/{need} bước",
-    "signals.days":
+    "love.days":
         "{n}/{need} ngày tham gia",
-    "signals.orbitHolders":
-        "{n} thành viên có huy hiệu Nhà quỹ đạo",
-    "signals.play":
+    "love.play":
         "Chơi một game",
-    "signals.signIn":
+    "love.signIn":
         "Đăng nhập để lưu tiến độ của bạn và của nhóm. Chưa đăng nhập vẫn xem được lịch.",
-    "signals.signInCta":
+    "love.signInCta":
         "Đăng nhập",
-    "signals.noGroup":
-        "Bạn đang giải mã một mình. Lập nhóm với bạn bè hoặc gia đình để cùng góp lửa.",
-    "signals.makeGroup":
+    "love.makeGroup":
         "Lập nhóm",
-    "signals.unavailable":
+    "love.unavailable":
         "Chưa đọc được tiến độ lúc này. Lịch vẫn đúng; tải lại sau ít phút nhé.",
-    "signals.retry":
+    "love.retry":
         "Thử lại",
-    "signals.sky.title":
+    "love.sky.title":
         "Hẹn giờ trên trời (không bắt buộc)",
-    "signals.sky.note":
-        "Có mặt đúng giờ là phần thêm cho vui, có huy hiệu Tôi đã ở đó. Giải mã chương không cần thức khuya; trẻ em cứ ngủ ngon.",
-    "signals.sky.solstice":
+    "love.sky.note":
+        "Có mặt đúng giờ là phần thêm cho vui, có huy hiệu Tôi đã ở đó. Hoàn thành một chặng không cần thức khuya; trẻ em cứ ngủ ngon.",
+    "love.sky.solstice":
         "Đông chí: đêm dài nhất năm",
-    "signals.sky.perihelion":
+    "love.sky.perihelion":
         "Trái Đất gần Mặt Trời nhất (cận nhật)",
-    "signals.sky.meteors":
+    "love.sky.meteors":
         "Mưa sao băng Quadrantids, đỉnh khoảng 3–4/1",
-    "signals.sky.error":
+    "love.sky.error":
         "±{n} phút",
-    "signals.sky.vn":
+    "love.sky.vn":
         "giờ Việt Nam",
-    "signals.fermi.title":
-        "Dấu hỏi ở giữa",
-    "signals.fermi.locked":
-        "Ngày 14/01, dấu hỏi sẽ thành một câu hỏi.",
-    "signals.fermi.question":
-        "Vũ trụ rộng thế, sao chưa ai gọi mình?",
-    "signals.fermi.note":
-        "Nhà vật lý Enrico Fermi hỏi câu này năm 1950; người ta gọi là nghịch lý Fermi. Chưa ai biết câu trả lời, và đó là phần thú vị.",
-    "signals.fermi.answer":
-        "Viết suy nghĩ của bạn",
-    "signals.done.title":
-        "Giải mã Bốn tín hiệu",
-    "signals.done.body":
-        "Bạn có huy hiệu Giải mã Bốn tín hiệu. Trái Đất của nhóm đủ 4 chữ có thêm chảo ăng-ten 📡.",
-    "signals.decor":
-        "Chảo ăng-ten Bốn tín hiệu",
-    "signals.next.title":
-        "Tín hiệu tiếp theo: đêm Mùng 1 Tết",
-    "signals.next.body":
+    "love.next.body":
         "Nhật thực hình khuyên lúc {time} giờ Việt Nam, thấy ở Nam Mỹ, Đại Tây Dương và Tây Phi (Việt Nam không thấy). Hẹn nhau ở sự kiện Tết nhé.",
-    "signals.next.open":
+    "love.next.open":
         "Xem sự kiện Tết",
-    "signals.share":
-        "Chia sẻ chữ này",
-    "signals.shareText":
-        "Mình vừa giải mã chữ “{word}” trong Bốn tín hiệu trên Game9K!",
-    "signals.banner.before":
-        "Bắt đầu đêm Đông chí, 21/12",
-    "signals.banner.open":
-        "Xem tín hiệu",
-    "signals.letters":
-        "{n}/4 chữ",
-    "signals.sources":
+    "love.sources":
         "Nguồn số liệu",
-    "signals.sources.body":
+    "love.sources.body":
         "Giờ Đông chí, cận nhật, nhật thực: tính bằng mã Hẹn giờ thiên văn (phần tử quỹ đạo NASA JPL; bảng nhật thực NASA GSFC). Mưa sao băng: lịch IMO.",
-    "signals.group.open":
-        "Xem cả chiến dịch",
-    "badge.fourSignals.name":
-        "Giải mã Bốn tín hiệu",
-    "badge.fourSignals.desc":
-        "Giải mã đủ 4 chữ của chiến dịch Bốn tín hiệu (21/12/2026 – 17/01/2027).",
-    "signals.quiz.prompt":
+    "badge.loveSeason.name":
+        "Mùa Yêu Thương",
+    "badge.loveSeason.desc":
+        "Hoàn thành cả ba chặng của Mùa Yêu Thương (21/12/2026 – 10/01/2027).",
+    "love.quiz.prompt":
         "Tin nào sai?",
-    "signals.quiz.today":
+    "love.quiz.today":
         "Hôm nay",
-    "signals.quiz.catchup":
+    "love.quiz.catchup":
         "Làm bù ngày {date}",
-    "signals.quiz.right":
+    "love.quiz.right":
         "Chính xác! Đây là tin sai.",
-    "signals.quiz.notQuite":
+    "love.quiz.notQuite":
         "Chưa đúng, không sao: tin sai là tin được đánh dấu.",
-    "signals.quiz.counted":
+    "love.quiz.counted":
         "Đã tính một ngày tham gia, đúng hay sai đều tính.",
-    "signals.quiz.source":
+    "love.quiz.source":
         "Nguồn",
-    "signals.quiz.check":
+    "love.quiz.check":
         "Tự kiểm",
-    "signals.quiz.openMap":
+    "love.quiz.openMap":
         "Mở bản đồ Hệ Mặt Trời",
-    "signals.quiz.signIn":
+    "love.quiz.signIn":
         "Đăng nhập để chọn tin sai và được tính ngày tham gia.",
-    "signals.quiz.closed":
-        "Chuỗi kiểm chứng đã khép lại; xem lại lời giải những ngày bạn đã làm.",
-    "signals.quiz.error":
+    "love.quiz.error":
         "Chưa gửi được, thử lại nhé.",
-    "signals.quiz.langNote":
+    "love.quiz.langNote":
         "",
-    "signals.story.label":
-        "Câu chuyện · hư cấu",
-    "signals.story.name":
-        "Khối Lạnh",
-    "signals.story.ch1":
-        "Đêm Đông chí, radar của Chíp nháy: một hòn tuyết khổng lồ tên Khối Lạnh xuất hiện ở rìa Hệ Mặt Trời, ngoài quỹ đạo Sao Hải Vương. Việc đầu tiên: giữ lửa sưởi ấm hành tinh của nhóm qua đêm dài nhất.",
-    "signals.story.ch2":
-        "Khối Lạnh trôi chậm vào trong và càng lăn càng to. Mình cũng có quy luật hòn tuyết lăn: rủ thêm một người là thêm một đôi mắt, hòn tuyết của nhóm lớn dần.",
-    "signals.story.ch3":
-        "Khối Lạnh nghe được mọi tín hiệu radio từ Trái Đất, nên tin đồn lan khắp nơi. Có một thứ nó không bao giờ nghe được: điều bạn đang nghĩ. Kế hoạch thật thì giữ trong đầu.",
-    "signals.story.ch4":
-        "Trong phòng thí nghiệm, mình tính đường bay dùng lực hút của Sao Mộc và Mặt Trời để lái Khối Lạnh tới gần Mặt Trời. Mỗi người xong phòng thí nghiệm góp một mảnh kế hoạch.",
-    "signals.story.end":
-        "Sao Mộc kéo Khối Lạnh lệch hướng, nó bay gần Mặt Trời, băng thăng hoa và nó thành một sao chổi tuyệt đẹp rồi bay đi. Không một phát súng: chỉ có trọng lực, toán học và rất nhiều người cùng nghĩ.",
-    "signals.story.note":
-        "Khối Lạnh là câu chuyện hư cấu của Game9K (trong không gian không có mặt đất để \"lăn\" to ra). Sao chổi là thật: nhân sao chổi là \"quả cầu tuyết bẩn\" bằng băng và bụi (Fred Whipple, 1950); gần Mặt Trời băng thăng hoa thành đầu và đuôi, đuôi luôn chĩa ra xa Mặt Trời.",
-    "signals.story.map":
-        "Hình minh hoạ câu chuyện, không phải toạ độ thật",
-    "signals.planPieces":
-        "{n} mảnh kế hoạch từ cả Game9K",
-    "signals.snowball":
-        "Hòn tuyết của nhóm: {n} người",
-    "signals.snowballNew":
-        "Có bạn mới vào nhóm tuần này",
+    "love.kicker":
+        "Sự kiện 21/12 – 10/01",
+    "love.title":
+        "Mùa Yêu Thương",
+    "love.tagline":
+        "Ba tuần từ Đông chí tới hết Mùa Giáng Sinh. Mỗi tuần cùng nhóm bạn và gia đình làm một việc tốt: thắp sáng, thương nhau, ngước nhìn bầu trời.",
+    "love.welcome":
+        "Mời mọi người: theo đạo nào hay không theo đạo đều được, chỉ cần muốn chơi cùng nhau.",
+    "love.diagram":
+        "Ba ngọn đèn quanh ngôi sao: xong một chặng, một ngọn đèn sáng",
+    "love.pending":
+        "Chưa xong",
+    "love.doneTag":
+        "Đã xong",
+    "love.chapter":
+        "Chặng {n}",
+    "love.count":
+        "{n}/3 chặng",
+    "love.message":
+        "Lời nhắn",
+    "love.ch1.title":
+        "Ánh sáng",
+    "love.ch1.days":
+        "Đông chí · Giáng Sinh",
+    "love.ch1.goal":
+        "Mỗi lượt chơi game bất kỳ thắp một đốm sáng, tối đa {cap} đốm mỗi người mỗi ngày (game sự kiện Giáng Sinh cũng tính). Đủ đốm sáng là ngôi sao và đèn trên hành tinh của nhóm sáng lên.",
+    "love.ch1.message":
+        "Đêm dài nhất rồi cũng qua. Ánh sáng đến cho mọi người.",
+    "love.ch2.title":
+        "Thương nhau",
+    "love.ch2.days":
+        "Năm mới",
+    "love.ch2.goal":
+        "Mỗi bước là một việc làm: một người thử một game chưa chơi bao giờ; hai người trong nhóm cùng chơi một game trong cùng một ngày; hoặc rủ một người thân vào nhóm (chỉ tính một lần). Đủ {need} bước là xong.",
+    "love.ch2.message":
+        "Thương nhau bằng việc làm, không chỉ bằng lời.",
+    "love.ch2.chip":
+        "Năm mới dương lịch: Trái Đất vừa đi hết một vòng quanh Mặt Trời, khoảng 365,25 ngày.",
+    "love.ch1.chip":
+        "Vì sao có mùa? Trục Trái Đất nghiêng 23,44°. Ngày Đông chí, nửa bắc ngả xa Mặt Trời nhất: ngày ngắn nhất, đêm dài nhất năm.",
+    "love.ch3.title":
+        "Theo ngôi sao",
+    "love.ch3.days":
+        "Lễ Hiển Linh 03/01 · hết Mùa Giáng Sinh 10/01",
+    "love.ch3.goal":
+        "Mỗi ngày 3 tin về bầu trời, có 1 tin sai. Chọn tin sai rồi xem lời giải kèm nguồn. Tham gia đủ {need}/8 ngày là xong, đúng hay sai đều tính.",
+    "love.ch3.message":
+        "Người khôn ngoan ngước nhìn bầu trời rồi lên đường tìm hiểu.",
+    "love.ch3.chip":
+        "Ngày 03/01, Trái Đất gần Mặt Trời nhất (cận nhật) đúng lúc Việt Nam đang lạnh. Mùa do trục nghiêng, không do khoảng cách.",
+    "love.ch3.lab":
+        "Phòng thí nghiệm quỹ đạo",
+    "love.ch3.badge":
+        "Bạn có huy hiệu Nhà quỹ đạo",
+    "love.fire":
+        "{n}/{target} đốm sáng",
+    "love.noGroup":
+        "Bạn đang tham gia một mình. Lập nhóm với bạn bè hoặc gia đình để cùng thắp sáng.",
+    "love.done.title":
+        "Mùa Yêu Thương trọn vẹn",
+    "love.done.body":
+        "Bạn có huy hiệu Mùa Yêu Thương. Trái Đất của nhóm xong cả ba chặng có thêm ngôi sao ⭐.",
+    "love.decor":
+        "Ngôi sao Mùa Yêu Thương",
+    "love.next.title":
+        "Hẹn gặp lại: đêm Mùng 1 Tết",
+    "love.share":
+        "Chia sẻ chặng này",
+    "love.shareText":
+        "Nhóm mình vừa hoàn thành “{name}” trong Mùa Yêu Thương trên Game9K!",
+    "love.banner.before":
+        "Bắt đầu đêm Đông chí, 21/12",
+    "love.banner.open":
+        "Xem sự kiện",
+    "love.group.open":
+        "Xem cả sự kiện",
+    "love.quiz.closed":
+        "Chặng Theo ngôi sao đã khép lại; xem lại lời giải những ngày bạn đã làm.",
 };
 
 export type TranslationKey = keyof typeof vi;

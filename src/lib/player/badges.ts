@@ -23,11 +23,11 @@ export interface BadgeStats {
     tet2027Days?: number;
     /** A2 · "Tôi đã ở đó": astronomy moments the player was at (3D scene open within ±10 minutes). */
     astroMoments?: number;
-    /** "Bốn tín hiệu": words decoded (0..4); absent before the campaign starts. */
-    fourSignalsLetters?: number;
+    /** "Mùa Yêu Thương": chapters done (0..3); absent before the event starts. */
+    loveSeasonChapters?: number;
 }
 
-export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere' | 'fourSignals';
+export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere' | 'loveSeason';
 
 export interface DataBadge {
     id: DataBadgeId;
@@ -51,8 +51,8 @@ const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: k
     { id: 'tet2027', tiers: [10], metric: 'tet2027Days' },
     // A2: anyone who keeps the appointment gets it; listed once the server sends its number.
     { id: 'astroThere', tiers: [1, 3, 10], metric: 'astroMoments' },
-    // "Bốn tín hiệu": all four words; listed once the campaign has started.
-    { id: 'fourSignals', tiers: [4], metric: 'fourSignalsLetters' },
+    // "Mùa Yêu Thương": the three chapters; listed once the event has started.
+    { id: 'loveSeason', tiers: [3], metric: 'loveSeasonChapters' },
 ];
 
 export function computeDataBadges(stats: BadgeStats): DataBadge[] {

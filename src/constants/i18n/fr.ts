@@ -5100,194 +5100,166 @@ const fr: Catalogue = {
         "J’y étais",
     "badge.astroThere.desc":
         "Ouvrir la scène 3D à l’heure pour {target} événements célestes",
-    "signals.kicker":
-        "Campagne 21 déc. – 17 janv.",
-    "signals.title":
-        "Quatre signaux",
-    "signals.tagline":
-        "La nuit du solstice d'hiver, Chíp capte un signal étrange venu de l'espace, en 4 morceaux. Chaque semaine, votre groupe en décode un : un mot.",
-    "signals.motto":
+    "love.motto":
         "De la vraie science, rien d'inventé",
-    "signals.rules":
+    "love.rules":
         "Gratuit. Les récompenses ne sont que des badges et des décorations ; tous ceux qui en font assez les obtiennent. Inutile de veiller tard.",
-    "signals.diagram":
-        "Schéma : quatre mots aux quatre coins, reliés à un point d'interrogation au centre",
-    "signals.locked":
-        "Pas encore décodé",
-    "signals.decoded":
-        "Décodé",
-    "signals.chapter":
-        "Chapitre {n}",
-    "signals.phase.live":
+    "love.phase.live":
         "En cours",
-    "signals.phase.locked":
+    "love.phase.locked":
         "Ouvre dans",
-    "signals.phase.past":
+    "love.phase.past":
         "Terminé",
-    "signals.ch1.title":
-        "Garder le feu pendant la nuit la plus longue",
-    "signals.ch1.goal":
-        "Chaque partie de n'importe quel jeu est une étincelle, {cap} au plus par personne et par jour (les jeux de l'événement de Noël comptent). Assez d'étincelles décodent le premier mot.",
-    "signals.ch1.chip":
-        "Pourquoi y a-t-il des saisons ? L'axe de la Terre est incliné de 23,44°. Au solstice de décembre, l'hémisphère nord penche le plus loin du Soleil : le jour le plus court et la nuit la plus longue.",
-    "signals.ch2.title":
-        "Ouvrir quelque chose de nouveau",
-    "signals.ch2.goal":
-        "Chaque étape : un membre essaie un jeu jamais joué ou ouvre une étape ; la Terre du groupe ouvre un nouvel élément ; le groupe termine une étape ; ou un nouvel ami rejoint le groupe (compté une fois). {need} étapes décodent le mot.",
-    "signals.ch2.chip":
-        "Surprise : la Terre est au plus près du Soleil (périhélie) juste quand le Viêt Nam a le plus froid. Les saisons viennent de l'inclinaison, pas de la distance.",
-    "signals.ch3.title":
-        "Chaîne de vérification",
-    "signals.ch3.goal":
-        "Chaque jour, Chíp reçoit 3 nouvelles de l'espace ; 1 est fausse. Choisissez la fausse, puis lisez l'explication avec sa source. Participez {need} jours sur 7 pour décoder ; juste ou faux, tout compte.",
-    "signals.ch3.chip":
-        "Les scientifiques ne croient pas tout de suite : ils vérifient par la mesure. Nous aussi.",
-    "signals.ch4.title":
-        "Labo des orbites",
-    "signals.ch4.goal":
-        "Semaine des trois corps : laissez trois étoiles s'attirer dans le labo. Le badge Faiseur d'orbites décode le dernier mot.",
-    "signals.ch4.chip":
-        "Avec deux corps qui s'attirent, l'orbite se calcule d'avance. Ajoutez-en un troisième et tout devient bien plus dur à prévoir.",
-    "signals.ch4.event":
-        "Semaine des trois corps",
-    "signals.ch4.lab":
-        "Ouvrir le labo",
-    "signals.ch4.preparing":
-        "En préparation",
-    "signals.ship.me":
+    "love.ship.me":
         "Vous seul",
-    "signals.ship.family":
+    "love.ship.family":
         "Famille",
-    "signals.fire":
-        "{n}/{target} étincelles",
-    "signals.fireToday":
+    "love.fireToday":
         "Aujourd'hui : {n}/{cap}",
-    "signals.steps":
+    "love.steps":
         "{n}/{need} étapes",
-    "signals.days":
+    "love.days":
         "{n}/{need} jours de participation",
-    "signals.orbitHolders":
-        "{n} membres ont le badge Faiseur d'orbites",
-    "signals.play":
+    "love.play":
         "Jouer à un jeu",
-    "signals.signIn":
+    "love.signIn":
         "Connectez-vous pour garder votre progression et celle du groupe. Le calendrier se voit sans connexion.",
-    "signals.signInCta":
+    "love.signInCta":
         "Se connecter",
-    "signals.noGroup":
-        "Vous décodez seul. Créez un groupe avec des amis ou la famille pour ajouter des étincelles ensemble.",
-    "signals.makeGroup":
+    "love.makeGroup":
         "Créer un groupe",
-    "signals.unavailable":
+    "love.unavailable":
         "La progression n'est pas lisible pour le moment. Le calendrier reste juste ; rechargez dans quelques minutes.",
-    "signals.retry":
+    "love.retry":
         "Réessayer",
-    "signals.sky.title":
+    "love.sky.title":
         "Rendez-vous dans le ciel (facultatif)",
-    "signals.sky.note":
-        "Être là à l'heure est un bonus, avec le badge « J'y étais ». Décoder un chapitre n'exige jamais de veiller ; les enfants, dormez bien.",
-    "signals.sky.solstice":
+    "love.sky.note":
+        "Être là à l'heure est un bonus, avec le badge « J'y étais ». Terminer un chapitre n'exige jamais de veiller ; les enfants, dormez bien.",
+    "love.sky.solstice":
         "Solstice de décembre : la nuit la plus longue",
-    "signals.sky.perihelion":
+    "love.sky.perihelion":
         "La Terre au plus près du Soleil (périhélie)",
-    "signals.sky.meteors":
+    "love.sky.meteors":
         "Quadrantides, pic vers le 3–4 janvier",
-    "signals.sky.error":
+    "love.sky.error":
         "±{n} min",
-    "signals.sky.vn":
+    "love.sky.vn":
         "heure du Viêt Nam",
-    "signals.fermi.title":
-        "Le point d'interrogation du milieu",
-    "signals.fermi.locked":
-        "Le 14 janvier, le point d'interrogation devient une question.",
-    "signals.fermi.question":
-        "L'univers est si grand, pourquoi personne ne nous a appelés ?",
-    "signals.fermi.note":
-        "Le physicien Enrico Fermi l'a demandé en 1950 ; c'est le paradoxe de Fermi. Personne ne connaît encore la réponse, et c'est ça qui est amusant.",
-    "signals.fermi.answer":
-        "Écrire ce que vous en pensez",
-    "signals.done.title":
-        "Quatre signaux décodés",
-    "signals.done.body":
-        "Vous avez le badge Quatre signaux. La Terre d'un groupe qui a les 4 mots reçoit une antenne parabolique 📡.",
-    "signals.decor":
-        "Antenne Quatre signaux",
-    "signals.next.title":
-        "Prochain signal : la nuit du premier jour du Têt",
-    "signals.next.body":
+    "love.next.body":
         "Une éclipse annulaire à {time}, heure du Viêt Nam, visible d'Amérique du Sud, de l'Atlantique et d'Afrique de l'Ouest (pas du Viêt Nam). Rendez-vous à l'événement du Têt.",
-    "signals.next.open":
+    "love.next.open":
         "Voir l'événement du Têt",
-    "signals.share":
-        "Partager ce mot",
-    "signals.shareText":
-        "Je viens de décoder le mot « {word} » dans Quatre signaux sur Game9K !",
-    "signals.banner.before":
-        "Commence la nuit du solstice, 21 déc.",
-    "signals.banner.open":
-        "Voir le signal",
-    "signals.letters":
-        "{n}/4 mots",
-    "signals.sources":
+    "love.sources":
         "Sources",
-    "signals.sources.body":
+    "love.sources.body":
         "Solstice, périhélie et éclipse : calculés par le code des rendez-vous du ciel (éléments orbitaux NASA JPL ; tables d'éclipses NASA GSFC). Pluie d'étoiles filantes : calendrier IMO.",
-    "signals.group.open":
-        "Voir toute la campagne",
-    "badge.fourSignals.name":
-        "Décodeur des Quatre signaux",
-    "badge.fourSignals.desc":
-        "Décodez les 4 mots de la campagne Quatre signaux (21 déc. 2026 – 17 janv. 2027).",
-    "signals.quiz.prompt":
+    "badge.loveSeason.name":
+        "Saison de l'Amitié",
+    "badge.loveSeason.desc":
+        "Terminez les trois chapitres de la Saison de l'Amitié (21 déc. 2026 – 10 janv. 2027).",
+    "love.quiz.prompt":
         "Laquelle est fausse ?",
-    "signals.quiz.today":
+    "love.quiz.today":
         "Aujourd'hui",
-    "signals.quiz.catchup":
+    "love.quiz.catchup":
         "Rattraper : {date}",
-    "signals.quiz.right":
+    "love.quiz.right":
         "Exact ! C'est la fausse.",
-    "signals.quiz.notQuite":
+    "love.quiz.notQuite":
         "Pas cette fois, ce n'est pas grave : la fausse est marquée.",
-    "signals.quiz.counted":
+    "love.quiz.counted":
         "Un jour de participation compté, juste ou faux.",
-    "signals.quiz.source":
+    "love.quiz.source":
         "Source",
-    "signals.quiz.check":
+    "love.quiz.check":
         "Vérifiez vous-même",
-    "signals.quiz.openMap":
+    "love.quiz.openMap":
         "Ouvrir la carte du Système solaire",
-    "signals.quiz.signIn":
+    "love.quiz.signIn":
         "Connectez-vous pour choisir et faire compter la journée.",
-    "signals.quiz.closed":
-        "La chaîne est close ; relisez les réponses des jours faits.",
-    "signals.quiz.error":
+    "love.quiz.error":
         "Envoi impossible, réessayez.",
-    "signals.quiz.langNote":
+    "love.quiz.langNote":
         "Les questions sont en vietnamien et en anglais.",
-    "signals.story.label":
-        "Histoire · fiction",
-    "signals.story.name":
-        "la Boule Froide",
-    "signals.story.ch1":
-        "La nuit du solstice, le radar de Chíp clignote : une boule de neige géante, la Boule Froide, apparaît au bord du Système solaire, au-delà de l'orbite de Neptune. Premier travail : garder le feu pour réchauffer la planète du groupe pendant la nuit la plus longue.",
-    "signals.story.ch2":
-        "La Boule Froide dérive lentement vers l'intérieur et grossit en roulant. Nous aussi, nous avons la règle de la boule de neige : un ami de plus, c'est une paire d'yeux de plus, et la boule du groupe grossit.",
-    "signals.story.ch3":
-        "La Boule Froide entend tous les signaux radio de la Terre, alors les rumeurs circulent partout. Une chose qu'elle n'entend jamais : ce que vous pensez. Le vrai plan, gardez-le dans votre tête.",
-    "signals.story.ch4":
-        "Dans le labo, on calcule une trajectoire qui utilise l'attraction de Jupiter et du Soleil pour mener la Boule Froide près du Soleil. Chaque personne qui termine le labo ajoute une pièce du plan.",
-    "signals.story.end":
-        "Jupiter dévie la Boule Froide, elle passe près du Soleil, sa glace devient vapeur et elle devient une magnifique comète qui s'en va. Pas un seul tir : seulement la gravité, les maths et beaucoup de gens qui réfléchissent ensemble.",
-    "signals.story.note":
-        "La Boule Froide est une histoire inventée par Game9K (dans l'espace, pas de sol pour « rouler » et grossir). Les comètes sont réelles : leur noyau est une « boule de neige sale » de glace et de poussière (Fred Whipple, 1950) ; près du Soleil la glace se vaporise en tête et en queue, qui pointe toujours à l'opposé du Soleil.",
-    "signals.story.map":
-        "Illustration de l'histoire, pas de vraies coordonnées",
-    "signals.planPieces":
-        "{n} pièces du plan de tout Game9K",
-    "signals.snowball":
-        "La boule du groupe : {n} personnes",
-    "signals.snowballNew":
-        "Un nouvel ami a rejoint cette semaine",
+    "love.kicker":
+        "Événement 21 déc. – 10 janv.",
+    "love.title":
+        "Saison de l'Amitié",
+    "love.tagline":
+        "Trois semaines du solstice d'hiver à la fin du temps de Noël. Chaque semaine, une bonne chose à faire entre amis et en famille : allumer, prendre soin les uns des autres, lever les yeux au ciel.",
+    "love.welcome":
+        "Tout le monde est bienvenu, quelles que soient ses croyances : il suffit d'avoir envie de jouer ensemble.",
+    "love.diagram":
+        "Trois lampes autour d'une étoile : chaque chapitre terminé en allume une",
+    "love.pending":
+        "Pas encore",
+    "love.doneTag":
+        "Fait",
+    "love.chapter":
+        "Chapitre {n}",
+    "love.count":
+        "{n}/3 chapitres",
+    "love.message":
+        "Message",
+    "love.ch1.title":
+        "Lumière",
+    "love.ch1.days":
+        "Solstice · Noël",
+    "love.ch1.goal":
+        "Chaque partie de n'importe quel jeu allume une étincelle, {cap} au plus par personne et par jour (les jeux de l'événement de Noël comptent). Avec assez d'étincelles, l'étoile et les lumières de la planète du groupe s'allument.",
+    "love.ch1.message":
+        "Même la nuit la plus longue passe. La lumière vient pour tout le monde.",
+    "love.ch2.title":
+        "Prendre soin les uns des autres",
+    "love.ch2.days":
+        "Nouvel An",
+    "love.ch2.goal":
+        "Chaque étape est un geste : quelqu'un essaie un jeu jamais joué ; deux personnes du groupe jouent au même jeu le même jour ; ou un proche rejoint le groupe (compté une fois). {need} étapes suffisent.",
+    "love.ch2.message":
+        "S'aimer en actes, pas seulement en paroles.",
+    "love.ch2.chip":
+        "Nouvel An : la Terre vient de faire un tour du Soleil, en 365,25 jours environ.",
+    "love.ch1.chip":
+        "Pourquoi y a-t-il des saisons ? L'axe de la Terre est incliné de 23,44°. Au solstice de décembre, l'hémisphère nord penche le plus loin du Soleil : le jour le plus court et la nuit la plus longue.",
+    "love.ch3.title":
+        "Suivre l'étoile",
+    "love.ch3.days":
+        "Épiphanie 3 janv. · fin du temps de Noël 10 janv.",
+    "love.ch3.goal":
+        "Chaque jour, 3 nouvelles du ciel ; 1 est fausse. Choisissez-la, puis lisez l'explication avec sa source. Participez {need} jours sur 8 pour terminer ; juste ou faux, tout compte.",
+    "love.ch3.message":
+        "Les sages lèvent les yeux au ciel, puis se mettent en route pour comprendre.",
+    "love.ch3.chip":
+        "Le 3 janvier, la Terre est au plus près du Soleil (périhélie), alors qu'il fait froid au Viêt Nam. Les saisons viennent de l'inclinaison, pas de la distance.",
+    "love.ch3.lab":
+        "Labo des orbites",
+    "love.ch3.badge":
+        "Vous avez le badge Faiseur d'orbites",
+    "love.fire":
+        "{n}/{target} étincelles",
+    "love.noGroup":
+        "Vous participez seul. Créez un groupe avec des amis ou la famille pour allumer ensemble.",
+    "love.done.title":
+        "Saison de l'Amitié terminée",
+    "love.done.body":
+        "Vous avez le badge Saison de l'Amitié. La Terre d'un groupe qui a les trois chapitres reçoit une étoile ⭐.",
+    "love.decor":
+        "Étoile de la Saison de l'Amitié",
+    "love.next.title":
+        "À bientôt : la nuit du premier jour du Têt",
+    "love.share":
+        "Partager ce chapitre",
+    "love.shareText":
+        "Nous venons de terminer « {name} » dans la Saison de l'Amitié sur Game9K !",
+    "love.banner.before":
+        "Commence la nuit du solstice, 21 déc.",
+    "love.banner.open":
+        "Voir l'événement",
+    "love.group.open":
+        "Voir tout l'événement",
+    "love.quiz.closed":
+        "Le chapitre Suivre l'étoile est clos ; relisez les réponses des jours faits.",
 };
 
 export default fr;

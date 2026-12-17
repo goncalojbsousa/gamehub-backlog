@@ -10,8 +10,8 @@ import { levelForXp } from '@/src/lib/gamification/rules';
 import { vnDay } from './ids';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import type { ProgressSnapshot } from './types';
-import { CAMPAIGN_START, letterCount } from '@/src/lib/four-signals/campaign';
-import { lettersOfPlayer } from '@/src/lib/four-signals/server';
+import { SEASON_START, doneCount } from '@/src/lib/love-season/campaign';
+import { chaptersOfPlayer } from '@/src/lib/love-season/server';
 
 export async function primaryPlayerOf(userId: string): Promise<string | null> {
     const row = await prisma.player.findFirst({ where: { userId, status: 'LINKED' }, select: { id: true } });
@@ -93,8 +93,8 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         // A2 · "Tôi đã ở đó": moments the player was at (0 before the migration is applied).
         prisma.astroPresence.count({ where: { playerId } }).catch(() => 0),
     ]);
-    // "Bốn tín hiệu": words decoded, once the campaign has started (0 before the migration is applied).
-    const signals = today >= CAMPAIGN_START ? { fourSignalsLetters: letterCount(await lettersOfPlayer(playerId).catch(() => [])) } : {};
+    // "Mùa Yêu Thương": chapters done, once the event has started (0 before the migration is applied).
+    const signals = today >= SEASON_START ? { loveSeasonChapters: doneCount(await chaptersOfPlayer(playerId).catch(() => [])) } : {};
     const days = Object.fromEntries(started.map((e, i) => [`${e.badge}Days`, seasonal[i]]));
     return { gamesPlayed, personalBests, qualifiedReferrals, astroMoments, ...days, ...signals };
 }

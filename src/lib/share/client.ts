@@ -9,7 +9,7 @@ import { newShareCode } from '@/src/lib/player/ids';
 import { authHeaders, registerGuest } from '@/src/lib/player/sync';
 import type { ActiveIdentity } from '@/src/lib/player/types';
 
-export type ShareKind = 'GAME' | 'RESULT' | 'CHALLENGE' | 'RECAP' | 'PLAN' | 'JOURNEY' | 'ASTRO' | 'SIGNAL';
+export type ShareKind = 'GAME' | 'RESULT' | 'CHALLENGE' | 'RECAP' | 'PLAN' | 'JOURNEY' | 'ASTRO' | 'SEASON';
 export type ShareChannel = 'zalo' | 'messenger' | 'facebook' | 'tiktok' | 'copy' | 'native' | 'qr';
 
 export interface LocalShare {

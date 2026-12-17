@@ -5100,194 +5100,166 @@ const es: Catalogue = {
         "Yo estuve allí",
     "badge.astroThere.desc":
         "Abre la escena 3D a tiempo en {target} eventos celestes",
-    "signals.kicker":
-        "Campaña 21 dic – 17 ene",
-    "signals.title":
-        "Cuatro señales",
-    "signals.tagline":
-        "La noche del solsticio de invierno, Chíp capta una señal extraña del espacio, en 4 partes. Cada semana tu grupo descifra una: una palabra.",
-    "signals.motto":
+    "love.motto":
         "Ciencia real, nada inventado",
-    "signals.rules":
+    "love.rules":
         "Gratis. Las recompensas son solo insignias y adornos; quien hace lo suficiente las consigue. No hace falta trasnochar.",
-    "signals.diagram":
-        "Diagrama: cuatro palabras en las esquinas, unidas a un signo de interrogación en el centro",
-    "signals.locked":
-        "Aún sin descifrar",
-    "signals.decoded":
-        "Descifrado",
-    "signals.chapter":
-        "Capítulo {n}",
-    "signals.phase.live":
+    "love.phase.live":
         "En curso",
-    "signals.phase.locked":
+    "love.phase.locked":
         "Abre en",
-    "signals.phase.past":
+    "love.phase.past":
         "Cerrado",
-    "signals.ch1.title":
-        "Mantener el fuego en la noche más larga",
-    "signals.ch1.goal":
-        "Cada partida de cualquier juego es una chispa, máximo {cap} por persona y día (los juegos del evento de Navidad cuentan). Con suficientes chispas se descifra la primera palabra.",
-    "signals.ch1.chip":
-        "¿Por qué hay estaciones? El eje de la Tierra está inclinado 23,44°. En el solsticio de diciembre el hemisferio norte se aleja más del Sol: el día más corto y la noche más larga del año.",
-    "signals.ch2.title":
-        "Abrir algo nuevo",
-    "signals.ch2.goal":
-        "Cada paso: un miembro prueba un juego que nunca jugó o abre una etapa; la Tierra del grupo abre algo nuevo; el grupo completa una etapa; o un amigo nuevo entra al grupo (cuenta una vez). Con {need} pasos se descifra.",
-    "signals.ch2.chip":
-        "Sorpresa: la Tierra está más cerca del Sol (perihelio) justo cuando Vietnam está más frío. Las estaciones vienen de la inclinación, no de la distancia.",
-    "signals.ch3.title":
-        "Cadena de verificación",
-    "signals.ch3.goal":
-        "Cada día Chíp recibe 3 noticias del espacio; 1 es falsa. Elige la falsa y lee la explicación con su fuente. Participa {need} de 7 días para descifrar; aciertes o no, cuenta.",
-    "signals.ch3.chip":
-        "Los científicos no se lo creen a la primera: lo comprueban con mediciones. Nosotros también.",
-    "signals.ch4.title":
-        "Laboratorio de órbitas",
-    "signals.ch4.goal":
-        "Semana de los Tres Cuerpos: deja que tres estrellas se atraigan en el laboratorio. La insignia Creador de órbitas descifra la última palabra.",
-    "signals.ch4.chip":
-        "Con dos cuerpos que se atraen, la órbita se puede calcular. Con un tercero se vuelve mucho más difícil de predecir.",
-    "signals.ch4.event":
-        "Semana de los Tres Cuerpos",
-    "signals.ch4.lab":
-        "Abrir el laboratorio",
-    "signals.ch4.preparing":
-        "En preparación",
-    "signals.ship.me":
+    "love.ship.me":
         "Solo tú",
-    "signals.ship.family":
+    "love.ship.family":
         "Familia",
-    "signals.fire":
-        "{n}/{target} chispas",
-    "signals.fireToday":
+    "love.fireToday":
         "Hoy aportaste {n}/{cap}",
-    "signals.steps":
+    "love.steps":
         "{n}/{need} pasos",
-    "signals.days":
+    "love.days":
         "{n}/{need} días participados",
-    "signals.orbitHolders":
-        "{n} miembros tienen la insignia Creador de órbitas",
-    "signals.play":
+    "love.play":
         "Jugar un juego",
-    "signals.signIn":
+    "love.signIn":
         "Inicia sesión para guardar tu progreso y el de tu grupo. Sin sesión también puedes ver el calendario.",
-    "signals.signInCta":
+    "love.signInCta":
         "Iniciar sesión",
-    "signals.noGroup":
-        "Estás descifrando solo. Crea un grupo con amigos o familia para sumar chispas juntos.",
-    "signals.makeGroup":
+    "love.makeGroup":
         "Crear grupo",
-    "signals.unavailable":
+    "love.unavailable":
         "Ahora no se puede leer el progreso. El calendario sigue bien; recarga en unos minutos.",
-    "signals.retry":
+    "love.retry":
         "Reintentar",
-    "signals.sky.title":
+    "love.sky.title":
         "Citas en el cielo (opcional)",
-    "signals.sky.note":
-        "Estar a la hora es un extra, con la insignia «Yo estuve ahí». Descifrar un capítulo nunca exige trasnochar; niños, a dormir tranquilos.",
-    "signals.sky.solstice":
+    "love.sky.note":
+        "Estar a la hora es un extra, con la insignia «Yo estuve ahí». Completar un capítulo nunca exige trasnochar; niños, a dormir tranquilos.",
+    "love.sky.solstice":
         "Solsticio de diciembre: la noche más larga",
-    "signals.sky.perihelion":
+    "love.sky.perihelion":
         "La Tierra más cerca del Sol (perihelio)",
-    "signals.sky.meteors":
+    "love.sky.meteors":
         "Lluvia de Cuadrántidas, máximo hacia el 3–4 de enero",
-    "signals.sky.error":
+    "love.sky.error":
         "±{n} min",
-    "signals.sky.vn":
+    "love.sky.vn":
         "hora de Vietnam",
-    "signals.fermi.title":
-        "El signo de interrogación del centro",
-    "signals.fermi.locked":
-        "El 14 de enero el signo se convierte en una pregunta.",
-    "signals.fermi.question":
-        "El universo es tan grande… ¿por qué nadie nos ha llamado?",
-    "signals.fermi.note":
-        "El físico Enrico Fermi lo preguntó en 1950; se llama paradoja de Fermi. Nadie sabe aún la respuesta, y eso es lo divertido.",
-    "signals.fermi.answer":
-        "Escribe lo que piensas",
-    "signals.done.title":
-        "Cuatro señales descifradas",
-    "signals.done.body":
-        "Tienes la insignia Cuatro señales. La Tierra de un grupo con las 4 palabras gana una antena parabólica 📡.",
-    "signals.decor":
-        "Antena de Cuatro señales",
-    "signals.next.title":
-        "Próxima señal: la noche del primer día del Tết",
-    "signals.next.body":
+    "love.next.body":
         "Un eclipse anular a las {time}, hora de Vietnam, visible desde Sudamérica, el Atlántico y África occidental (no desde Vietnam). Nos vemos en el evento del Tết.",
-    "signals.next.open":
+    "love.next.open":
         "Ver el evento del Tết",
-    "signals.share":
-        "Compartir esta palabra",
-    "signals.shareText":
-        "¡Acabo de descifrar la palabra «{word}» en Cuatro señales de Game9K!",
-    "signals.banner.before":
-        "Empieza la noche del solsticio, 21 dic",
-    "signals.banner.open":
-        "Ver la señal",
-    "signals.letters":
-        "{n}/4 palabras",
-    "signals.sources":
+    "love.sources":
         "Fuentes",
-    "signals.sources.body":
+    "love.sources.body":
         "Solsticio, perihelio y eclipse: calculados con el código de citas del cielo (elementos orbitales NASA JPL; tablas de eclipses NASA GSFC). Lluvia de meteoros: calendario IMO.",
-    "signals.group.open":
-        "Ver toda la campaña",
-    "badge.fourSignals.name":
-        "Descifrador de Cuatro señales",
-    "badge.fourSignals.desc":
-        "Descifra las 4 palabras de la campaña Cuatro señales (21 dic 2026 – 17 ene 2027).",
-    "signals.quiz.prompt":
+    "badge.loveSeason.name":
+        "Temporada del Cariño",
+    "badge.loveSeason.desc":
+        "Completa los tres capítulos de la Temporada del Cariño (21 dic 2026 – 10 ene 2027).",
+    "love.quiz.prompt":
         "¿Cuál es falsa?",
-    "signals.quiz.today":
+    "love.quiz.today":
         "Hoy",
-    "signals.quiz.catchup":
+    "love.quiz.catchup":
         "Recuperar: {date}",
-    "signals.quiz.right":
+    "love.quiz.right":
         "¡Exacto! Esta es la falsa.",
-    "signals.quiz.notQuite":
+    "love.quiz.notQuite":
         "Esta vez no, no pasa nada: la falsa está marcada.",
-    "signals.quiz.counted":
+    "love.quiz.counted":
         "Cuenta como un día de participación, aciertes o no.",
-    "signals.quiz.source":
+    "love.quiz.source":
         "Fuente",
-    "signals.quiz.check":
+    "love.quiz.check":
         "Compruébalo tú",
-    "signals.quiz.openMap":
+    "love.quiz.openMap":
         "Abrir el mapa del Sistema Solar",
-    "signals.quiz.signIn":
+    "love.quiz.signIn":
         "Inicia sesión para elegir y que cuente el día.",
-    "signals.quiz.closed":
-        "La cadena se cerró; repasa las respuestas de los días que hiciste.",
-    "signals.quiz.error":
+    "love.quiz.error":
         "No se pudo enviar, inténtalo otra vez.",
-    "signals.quiz.langNote":
+    "love.quiz.langNote":
         "Las preguntas están en vietnamita e inglés.",
-    "signals.story.label":
-        "Historia · ficción",
-    "signals.story.name":
-        "la Bola Fría",
-    "signals.story.ch1":
-        "La noche del solsticio, el radar de Chíp parpadea: una bola de nieve gigante, la Bola Fría, aparece en el borde del Sistema Solar, más allá de la órbita de Neptuno. Lo primero: mantener el fuego para calentar el planeta del grupo en la noche más larga.",
-    "signals.story.ch2":
-        "La Bola Fría avanza despacio hacia dentro y crece al rodar. Nosotros también tenemos la regla de la bola de nieve: un amigo más es un par de ojos más, y la bola del grupo crece.",
-    "signals.story.ch3":
-        "La Bola Fría oye todas las señales de radio de la Tierra, así que los rumores corren por todas partes. Hay algo que nunca puede oír: lo que piensas. El plan de verdad, guárdalo en la cabeza.",
-    "signals.story.ch4":
-        "En el laboratorio calculamos una ruta que usa la atracción de Júpiter y del Sol para llevar la Bola Fría cerca del Sol. Cada persona que termina el laboratorio aporta una pieza del plan.",
-    "signals.story.end":
-        "Júpiter desvía la Bola Fría, pasa cerca del Sol, su hielo se vuelve vapor y se convierte en un cometa precioso que se aleja. Ni un disparo: solo gravedad, matemáticas y mucha gente pensando junta.",
-    "signals.story.note":
-        "La Bola Fría es una historia de ficción de Game9K (en el espacio no hay suelo para «rodar» y crecer). Los cometas son reales: el núcleo es una «bola de nieve sucia» de hielo y polvo (Fred Whipple, 1950); cerca del Sol el hielo se vuelve vapor y forma la cabeza y la cola, que siempre apunta lejos del Sol.",
-    "signals.story.map":
-        "Ilustración de la historia, no son coordenadas reales",
-    "signals.planPieces":
-        "{n} piezas del plan de todo Game9K",
-    "signals.snowball":
-        "La bola del grupo: {n} personas",
-    "signals.snowballNew":
-        "Un amigo nuevo se unió esta semana",
+    "love.kicker":
+        "Evento 21 dic – 10 ene",
+    "love.title":
+        "Temporada del Cariño",
+    "love.tagline":
+        "Tres semanas del solsticio de invierno al final de la temporada navideña. Cada semana, algo bueno que hacer con amigos y familia: encender luces, cuidarnos, mirar el cielo.",
+    "love.welcome":
+        "Todos son bienvenidos, crean lo que crean: basta con querer jugar juntos.",
+    "love.diagram":
+        "Tres faroles alrededor de una estrella: cada capítulo completado enciende uno",
+    "love.pending":
+        "Aún no",
+    "love.doneTag":
+        "Hecho",
+    "love.chapter":
+        "Capítulo {n}",
+    "love.count":
+        "{n}/3 capítulos",
+    "love.message":
+        "Mensaje",
+    "love.ch1.title":
+        "Luz",
+    "love.ch1.days":
+        "Solsticio · Navidad",
+    "love.ch1.goal":
+        "Cada partida de cualquier juego enciende una chispa, máximo {cap} por persona y día (los juegos del evento de Navidad cuentan). Con suficientes chispas, la estrella y las luces del planeta del grupo se encienden.",
+    "love.ch1.message":
+        "Hasta la noche más larga pasa. La luz llega para todos.",
+    "love.ch2.title":
+        "Cuidarnos",
+    "love.ch2.days":
+        "Año Nuevo",
+    "love.ch2.goal":
+        "Cada paso es algo hecho: alguien prueba un juego que nunca jugó; dos personas del grupo juegan el mismo juego el mismo día; o un familiar se une al grupo (cuenta una vez). Con {need} pasos se completa.",
+    "love.ch2.message":
+        "Querernos con hechos, no solo con palabras.",
+    "love.ch2.chip":
+        "Año Nuevo: la Tierra acaba de dar una vuelta al Sol, en unos 365,25 días.",
+    "love.ch1.chip":
+        "¿Por qué hay estaciones? El eje de la Tierra está inclinado 23,44°. En el solsticio de diciembre el hemisferio norte se aleja más del Sol: el día más corto y la noche más larga del año.",
+    "love.ch3.title":
+        "Seguir la estrella",
+    "love.ch3.days":
+        "Epifanía 3 ene · fin de la Navidad 10 ene",
+    "love.ch3.goal":
+        "Cada día, 3 noticias sobre el cielo; 1 es falsa. Elígela y lee la explicación con su fuente. Participa {need} de 8 días para completarlo; aciertes o no, cuenta.",
+    "love.ch3.message":
+        "Los sabios miran al cielo y luego se ponen en camino para aprender.",
+    "love.ch3.chip":
+        "El 3 de enero la Tierra está más cerca del Sol (perihelio), justo cuando en Vietnam hace frío. Las estaciones vienen de la inclinación, no de la distancia.",
+    "love.ch3.lab":
+        "Laboratorio de órbitas",
+    "love.ch3.badge":
+        "Tienes la insignia Creador de órbitas",
+    "love.fire":
+        "{n}/{target} chispas",
+    "love.noGroup":
+        "Participas solo. Crea un grupo con amigos o familia para encender luces juntos.",
+    "love.done.title":
+        "Temporada del Cariño completa",
+    "love.done.body":
+        "Tienes la insignia Temporada del Cariño. La Tierra de un grupo con los tres capítulos gana una estrella ⭐.",
+    "love.decor":
+        "Estrella de la Temporada del Cariño",
+    "love.next.title":
+        "Hasta pronto: la noche del primer día del Tết",
+    "love.share":
+        "Compartir este capítulo",
+    "love.shareText":
+        "¡Acabamos de completar «{name}» en la Temporada del Cariño de Game9K!",
+    "love.banner.before":
+        "Empieza la noche del solsticio, 21 dic",
+    "love.banner.open":
+        "Ver el evento",
+    "love.group.open":
+        "Ver todo el evento",
+    "love.quiz.closed":
+        "El capítulo Seguir la estrella se cerró; repasa las respuestas de los días que hiciste.",
 };
 
 export default es;

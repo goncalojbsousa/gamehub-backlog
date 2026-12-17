@@ -24,7 +24,7 @@ export const PAGES = [
     '/search?term=Th%C6%B0%20gi%C3%A3n%20nh%E1%BA%B9%20nh%C3%A0ng',
     '/search?term=game%202%20ng%C6%B0%E1%BB%9Di',
     '/events',
-    '/events/bon-tin-hieu',
+    '/events/mua-yeu-thuong',
     '/games',
     '/daily',
     '/friends',

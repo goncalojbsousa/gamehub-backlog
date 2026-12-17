@@ -13,7 +13,7 @@ import { FamilyInbox } from "@/src/components/home/family-inbox";
 import { FeaturedMosaic } from "@/src/components/home/featured-mosaic";
 import { CategoryStrip } from "@/src/components/home/category-strip";
 import { SeasonRail } from "@/src/components/season/season-rail";
-import { CampaignBanner } from "@/src/components/four-signals/campaign-banner";
+import { SeasonBanner } from "@/src/components/love-season/season-banner";
 import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
@@ -112,8 +112,8 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
           {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} season={mosaicSeason} /> : null}
           {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;
               loads after the page is up, below the first screen's games. */}
-          {/* "Bốn tín hiệu" (18/12 → 17/01): one strip under the first games, the page has the rest. */}
-          <CampaignBanner initialDay={today} className="mb-6 sm:mb-8" />
+          {/* "Mùa Yêu Thương" (18/12 → 10/01): one strip under the first games, the page has the rest. */}
+          <SeasonBanner initialDay={today} className="mb-6 sm:mb-8" />
           <GroupStripLoader />
           <JourneyHomeCardLoader />
           <SeasonRail picks={seasonPicks} initialDay={today} />

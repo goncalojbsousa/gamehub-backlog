@@ -19,7 +19,7 @@ import { SeasonScene } from '@/src/components/season/season-scene';
 import { EventShowcase } from '@/src/components/season/season-hero';
 import { useToday } from '@/src/components/season/use-season';
 import { upcomingLabel } from './upcoming';
-import { CampaignBanner } from '@/src/components/four-signals/campaign-banner';
+import { SeasonBanner } from '@/src/components/love-season/season-banner';
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -64,8 +64,8 @@ export function EventsHub({ picks, initialDay }: { picks: Record<string, PlayCom
                 <p className="mt-2 max-w-2xl text-color_text_sec">{t('events.subtitle')}</p>
             </header>
 
-            {/* "Bốn tín hiệu" (18/12 → 17/01): a campaign, not a 14-day game event, so it is a strip here. */}
-            <CampaignBanner initialDay={initialDay} className="mb-6" />
+            {/* "Mùa Yêu Thương" (18/12 → 10/01): a three-week event of its own, so it is a strip here. */}
+            <SeasonBanner initialDay={initialDay} className="mb-6" />
 
             {headline && headlineGame ? <SeasonFeatureCard event={headline.event} feature={headline.feature} title={headlineGame.title} where="events" /> : null}
 

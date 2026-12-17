@@ -5100,194 +5100,166 @@ const ja: Catalogue = {
         "その場にいた",
     "badge.astroThere.desc":
         "{target} 回の天体イベントで時間どおりに3Dを開く",
-    "signals.kicker":
-        "キャンペーン 12/21〜1/17",
-    "signals.title":
-        "4つのシグナル",
-    "signals.tagline":
-        "冬至の夜、Chíp は宇宙から届いた不思議なシグナルを受信。4つのかけらに分かれています。毎週グループで1つずつ、つまり1語ずつ解読します。",
-    "signals.motto":
+    "love.motto":
         "本物の科学、作り話なし",
-    "signals.rules":
+    "love.rules":
         "無料。ごほうびはバッジと飾りだけ。条件を満たせば誰でももらえます。夜ふかしは不要です。",
-    "signals.diagram":
-        "図：四隅の4語が中央の「？」につながる",
-    "signals.locked":
-        "未解読",
-    "signals.decoded":
-        "解読済み",
-    "signals.chapter":
-        "第{n}章",
-    "signals.phase.live":
+    "love.phase.live":
         "開催中",
-    "signals.phase.locked":
+    "love.phase.locked":
         "開始まで",
-    "signals.phase.past":
+    "love.phase.past":
         "終了",
-    "signals.ch1.title":
-        "いちばん長い夜、火を灯し続けよう",
-    "signals.ch1.goal":
-        "どのゲームでも1回遊ぶと火花1つ。1人1日{cap}つまで（クリスマスイベントのゲームも数えます）。火花が集まれば1語目を解読。",
-    "signals.ch1.chip":
-        "なぜ季節があるの？地軸は23.44°傾いています。冬至には北半球が太陽からいちばん遠くへ傾き、1年で昼が最も短く夜が最も長くなります。",
-    "signals.ch2.title":
-        "新しいことをひらこう",
-    "signals.ch2.goal":
-        "1ステップ＝メンバーが遊んだことのないゲームを試す・ステージを開く、グループの地球に新しい項目が開く、グループがステージを完了する、または新しい仲間がグループに入る（1回だけ数えます）。{need}ステップで解読。",
-    "signals.ch2.chip":
-        "おどろき：地球が太陽にいちばん近づく（近日点）のは、ベトナムがいちばん寒い時期。季節は傾きで決まり、距離ではありません。",
-    "signals.ch3.title":
-        "確かめチェーン",
-    "signals.ch3.goal":
-        "毎日 Chíp に宇宙のニュースが3つ届き、1つはまちがい。まちがいを選んで、出典つきの解説を読もう。7日のうち{need}日参加で解読。正解でも不正解でも数えます。",
-    "signals.ch3.chip":
-        "科学者はすぐには信じません。測って確かめます。わたしたちも同じ。",
-    "signals.ch4.title":
-        "軌道ラボ",
-    "signals.ch4.goal":
-        "3つの天体ウィーク：ラボで3つの星を引き合わせてみよう。「軌道メーカー」バッジで最後の1語を解読。",
-    "signals.ch4.chip":
-        "2つの天体なら軌道は前もって計算できます。3つ目が加わると、ぐっと予測しにくくなります。",
-    "signals.ch4.event":
-        "3つの天体ウィーク",
-    "signals.ch4.lab":
-        "ラボをひらく",
-    "signals.ch4.preparing":
-        "準備中",
-    "signals.ship.me":
+    "love.ship.me":
         "あなただけ",
-    "signals.ship.family":
+    "love.ship.family":
         "家族",
-    "signals.fire":
-        "火花 {n}/{target}",
-    "signals.fireToday":
+    "love.fireToday":
         "今日のあなた {n}/{cap}",
-    "signals.steps":
+    "love.steps":
         "{n}/{need} ステップ",
-    "signals.days":
+    "love.days":
         "参加 {n}/{need} 日",
-    "signals.orbitHolders":
-        "「軌道メーカー」バッジ {n}人",
-    "signals.play":
+    "love.play":
         "ゲームで遊ぶ",
-    "signals.signIn":
+    "love.signIn":
         "ログインすると、あなたとグループの進みぐあいが保存されます。ログインしなくても日程は見られます。",
-    "signals.signInCta":
+    "love.signInCta":
         "ログイン",
-    "signals.noGroup":
-        "今はひとりで解読中。友だちや家族とグループをつくって、いっしょに火花を集めよう。",
-    "signals.makeGroup":
+    "love.makeGroup":
         "グループをつくる",
-    "signals.unavailable":
+    "love.unavailable":
         "いまは進みぐあいを読めません。日程は正しいので、数分後に再読み込みしてください。",
-    "signals.retry":
+    "love.retry":
         "もう一度",
-    "signals.sky.title":
+    "love.sky.title":
         "空のお約束（自由参加）",
-    "signals.sky.note":
-        "時間ぴったりに見るのはおまけの楽しみ（「その場にいた」バッジつき）。章の解読に夜ふかしは要りません。子どもはぐっすり寝てね。",
-    "signals.sky.solstice":
+    "love.sky.note":
+        "時間ぴったりに見るのはおまけの楽しみ（「その場にいた」バッジつき）。章を終えるのに夜ふかしは要りません。子どもはぐっすり寝てね。",
+    "love.sky.solstice":
         "冬至：1年でいちばん長い夜",
-    "signals.sky.perihelion":
+    "love.sky.perihelion":
         "地球が太陽にいちばん近い（近日点）",
-    "signals.sky.meteors":
+    "love.sky.meteors":
         "しぶんぎ座流星群、極大は1月3〜4日ごろ",
-    "signals.sky.error":
+    "love.sky.error":
         "±{n}分",
-    "signals.sky.vn":
+    "love.sky.vn":
         "ベトナム時間",
-    "signals.fermi.title":
-        "まんなかの「？」",
-    "signals.fermi.locked":
-        "1月14日、「？」がひとつの問いになります。",
-    "signals.fermi.question":
-        "宇宙はこんなに広いのに、なぜ誰からも連絡がないの？",
-    "signals.fermi.note":
-        "物理学者エンリコ・フェルミが1950年に問いかけた、フェルミのパラドックス。答えはまだ誰も知りません。そこがおもしろいところ。",
-    "signals.fermi.answer":
-        "考えを書いてみる",
-    "signals.done.title":
-        "4つのシグナル解読",
-    "signals.done.body":
-        "「4つのシグナル」バッジを獲得。4語そろったグループの地球にはパラボラアンテナ 📡 が立ちます。",
-    "signals.decor":
-        "4つのシグナルのアンテナ",
-    "signals.next.title":
-        "次のシグナル：テト元日の夜",
-    "signals.next.body":
+    "love.next.body":
         "ベトナム時間 {time} に金環日食。南米・大西洋・西アフリカで見られます（ベトナムからは見えません）。テトのイベントで会いましょう。",
-    "signals.next.open":
+    "love.next.open":
         "テトのイベントを見る",
-    "signals.share":
-        "この言葉をシェア",
-    "signals.shareText":
-        "Game9K の「4つのシグナル」で「{word}」を解読したよ！",
-    "signals.banner.before":
-        "冬至の夜スタート（12/21）",
-    "signals.banner.open":
-        "シグナルを見る",
-    "signals.letters":
-        "{n}/4 語",
-    "signals.sources":
+    "love.sources":
         "出典",
-    "signals.sources.body":
+    "love.sources.body":
         "冬至・近日点・日食の時刻：空のお約束のコードで計算（NASA JPL の軌道要素、NASA GSFC の日食表）。流星群：IMO カレンダー。",
-    "signals.group.open":
-        "キャンペーン全体を見る",
-    "badge.fourSignals.name":
-        "4つのシグナル解読者",
-    "badge.fourSignals.desc":
-        "「4つのシグナル」キャンペーンの4語をすべて解読（2026/12/21〜2027/1/17）。",
-    "signals.quiz.prompt":
+    "badge.loveSeason.name":
+        "思いやりの季節",
+    "badge.loveSeason.desc":
+        "「思いやりの季節」の3章をすべて達成（2026/12/21〜2027/1/10）。",
+    "love.quiz.prompt":
         "まちがいはどれ？",
-    "signals.quiz.today":
+    "love.quiz.today":
         "今日",
-    "signals.quiz.catchup":
+    "love.quiz.catchup":
         "{date} のぶん",
-    "signals.quiz.right":
+    "love.quiz.right":
         "正解！これがまちがい。",
-    "signals.quiz.notQuite":
+    "love.quiz.notQuite":
         "おしい、だいじょうぶ。まちがいに印がついています。",
-    "signals.quiz.counted":
+    "love.quiz.counted":
         "参加1日ぶんをカウント。正解でも不正解でも。",
-    "signals.quiz.source":
+    "love.quiz.source":
         "出典",
-    "signals.quiz.check":
+    "love.quiz.check":
         "自分で確かめる",
-    "signals.quiz.openMap":
+    "love.quiz.openMap":
         "太陽系マップをひらく",
-    "signals.quiz.signIn":
+    "love.quiz.signIn":
         "ログインすると選べて、参加日にカウントされます。",
-    "signals.quiz.closed":
-        "確かめチェーンは終了。やった日の解説を読み返せます。",
-    "signals.quiz.error":
+    "love.quiz.error":
         "送れませんでした。もう一度どうぞ。",
-    "signals.quiz.langNote":
+    "love.quiz.langNote":
         "問題はベトナム語と英語です。",
-    "signals.story.label":
-        "ストーリー・フィクション",
-    "signals.story.name":
-        "コールドボール",
-    "signals.story.ch1":
-        "冬至の夜、Chíp のレーダーが光った。太陽系のはし、海王星の軌道の外に、巨大な雪玉「コールドボール」があらわれた。まずは火を灯して、いちばん長い夜もグループの星をあたためよう。",
-    "signals.story.ch2":
-        "コールドボールはゆっくり内側へ進み、転がるほど大きくなる。わたしたちにも雪だるま式のルールがある。仲間がひとり増えれば目もふたつ増えて、グループの雪玉も大きくなる。",
-    "signals.story.ch3":
-        "コールドボールは地球のラジオ信号をぜんぶ聞いているので、うわさがあちこちに広がる。でも、あなたが考えていることだけは聞こえない。本当の計画は頭の中にしまっておこう。",
-    "signals.story.ch4":
-        "ラボでは、木星と太陽の引力を使ってコールドボールを太陽の近くへみちびくルートを計算する。ラボを終えた人は、計画のかけらを1つずつ持ち寄る。",
-    "signals.story.end":
-        "木星がコールドボールの向きを変え、太陽の近くを通ると氷が気体になって、きれいな彗星になって飛んでいった。一発の弾もなし。引力と数学と、いっしょに考えたたくさんの人たちだけ。",
-    "signals.story.note":
-        "コールドボールは Game9K のフィクション（宇宙には「転がって」大きくなる地面はありません）。彗星は本物：核は氷とちりの「よごれた雪玉」（フレッド・ホイップル、1950年）。太陽に近づくと氷が気体になって頭と尾ができ、尾はいつも太陽と反対を向きます。",
-    "signals.story.map":
-        "物語のイラスト（本物の座標ではありません）",
-    "signals.planPieces":
-        "Game9K 全体で計画のかけら {n} 個",
-    "signals.snowball":
-        "グループの雪玉：{n}人",
-    "signals.snowballNew":
-        "今週、新しい仲間が入りました",
+    "love.kicker":
+        "イベント 12/21〜1/10",
+    "love.title":
+        "思いやりの季節",
+    "love.tagline":
+        "冬至からクリスマスの季節の終わりまでの3週間。毎週、友だちや家族といっしょにひとつ良いことを：明かりを灯す、思いやる、空を見上げる。",
+    "love.welcome":
+        "信じているものに関係なく、だれでも歓迎。いっしょに遊びたい気持ちがあれば十分です。",
+    "love.diagram":
+        "星のまわりの3つの明かり：章を終えるごとに1つ灯ります",
+    "love.pending":
+        "まだ",
+    "love.doneTag":
+        "完了",
+    "love.chapter":
+        "第{n}章",
+    "love.count":
+        "{n}/3 章",
+    "love.message":
+        "メッセージ",
+    "love.ch1.title":
+        "ひかり",
+    "love.ch1.days":
+        "冬至・クリスマス",
+    "love.ch1.goal":
+        "どのゲームでも1回遊ぶと光が1つ灯ります。1人1日{cap}つまで（クリスマスイベントのゲームも数えます）。光が集まると、グループの星の星と明かりが灯ります。",
+    "love.ch1.message":
+        "いちばん長い夜も明けます。光はみんなのもとに。",
+    "love.ch2.title":
+        "思いやる",
+    "love.ch2.days":
+        "新年",
+    "love.ch2.goal":
+        "1ステップ＝ひとつの行動：遊んだことのないゲームを試す、グループの2人が同じ日に同じゲームで遊ぶ、または家族をグループに誘う（1回だけ数えます）。{need}ステップで完了。",
+    "love.ch2.message":
+        "思いやりは、ことばだけでなく行動で。",
+    "love.ch2.chip":
+        "新年：地球は太陽のまわりを約365.25日で1周したところ。",
+    "love.ch1.chip":
+        "なぜ季節があるの？地軸は23.44°傾いています。冬至には北半球が太陽からいちばん遠くへ傾き、1年で昼が最も短く夜が最も長くなります。",
+    "love.ch3.title":
+        "星をたどって",
+    "love.ch3.days":
+        "公現祭 1/3・クリスマスの季節の終わり 1/10",
+    "love.ch3.goal":
+        "毎日、空のニュースが3つ、1つはまちがい。それを選んで、出典つきの解説を読もう。8日のうち{need}日参加で完了。正解でも不正解でも数えます。",
+    "love.ch3.message":
+        "かしこい人は空を見上げ、それから学ぶ旅に出ます。",
+    "love.ch3.chip":
+        "1月3日、地球は太陽にいちばん近づきます（近日点）。ちょうどベトナムが寒いころ。季節は傾きで決まり、距離ではありません。",
+    "love.ch3.lab":
+        "軌道ラボ",
+    "love.ch3.badge":
+        "「軌道メーカー」バッジを持っています",
+    "love.fire":
+        "光 {n}/{target}",
+    "love.noGroup":
+        "今はひとりで参加中。友だちや家族とグループをつくって、いっしょに灯そう。",
+    "love.done.title":
+        "思いやりの季節、達成",
+    "love.done.body":
+        "「思いやりの季節」バッジを獲得。3章すべて終えたグループの地球には星 ⭐ が灯ります。",
+    "love.decor":
+        "思いやりの季節の星",
+    "love.next.title":
+        "またね：テト元日の夜",
+    "love.share":
+        "この章をシェア",
+    "love.shareText":
+        "Game9K の「思いやりの季節」で「{name}」を達成！",
+    "love.banner.before":
+        "冬至の夜スタート（12/21）",
+    "love.banner.open":
+        "イベントを見る",
+    "love.group.open":
+        "イベント全体を見る",
+    "love.quiz.closed":
+        "「星をたどって」は終了。やった日の解説を読み返せます。",
 };
 
 export default ja;

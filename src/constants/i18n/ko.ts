@@ -5100,194 +5100,166 @@ const ko: Catalogue = {
         "나도 거기 있었다",
     "badge.astroThere.desc":
         "천문 사건 {target}번 제시간에 3D 장면 열기",
-    "signals.kicker":
-        "캠페인 12/21 – 1/17",
-    "signals.title":
-        "네 개의 신호",
-    "signals.tagline":
-        "동지 밤, Chíp이 우주에서 온 이상한 신호를 받았어요. 4조각이에요. 매주 모둠이 한 조각, 곧 한 단어씩 풀어요.",
-    "signals.motto":
+    "love.motto":
         "진짜 과학, 지어낸 것 없음",
-    "signals.rules":
+    "love.rules":
         "무료예요. 보상은 배지와 꾸미기 아이템뿐이고, 충분히 하면 누구나 받아요. 밤늦게 깨어 있을 필요 없어요.",
-    "signals.diagram":
-        "그림: 네 모서리의 네 단어가 가운데 물음표로 이어져요",
-    "signals.locked":
-        "아직 못 풀었어요",
-    "signals.decoded":
-        "풀었어요",
-    "signals.chapter":
-        "{n}장",
-    "signals.phase.live":
+    "love.phase.live":
         "진행 중",
-    "signals.phase.locked":
+    "love.phase.locked":
         "열리기까지",
-    "signals.phase.past":
+    "love.phase.past":
         "끝났어요",
-    "signals.ch1.title":
-        "가장 긴 밤, 불씨 지키기",
-    "signals.ch1.goal":
-        "어떤 게임이든 한 판이 불씨 하나, 한 사람 하루 최대 {cap}개예요 (크리스마스 이벤트 게임도 쳐요). 불씨가 모이면 첫 단어가 풀려요.",
-    "signals.ch1.chip":
-        "왜 계절이 있을까요? 지구 자전축은 23.44° 기울어 있어요. 동지에는 북반구가 태양에서 가장 멀리 기울어서 낮이 가장 짧고 밤이 가장 길어요.",
-    "signals.ch2.title":
-        "새로운 것 열기",
-    "signals.ch2.goal":
-        "한 걸음: 모둠원이 처음 해 보는 게임을 하거나 구간을 열기, 모둠 지구에 새 항목 열기, 모둠이 구간 완료, 또는 새 친구가 모둠에 들어오기(한 번만 쳐요). {need}걸음이면 풀려요.",
-    "signals.ch2.chip":
-        "신기하죠: 지구가 태양에 가장 가까울 때(근일점)가 바로 베트남이 가장 추운 때예요. 계절은 거리가 아니라 기울기 때문이에요.",
-    "signals.ch3.title":
-        "검증 사슬",
-    "signals.ch3.goal":
-        "Chíp은 매일 우주 소식 3개를 받는데 1개가 틀렸어요. 틀린 걸 고르고 출처가 있는 풀이를 읽어요. 7일 중 {need}일 참여하면 풀려요. 맞든 틀리든 다 쳐요.",
-    "signals.ch3.chip":
-        "과학자는 바로 믿지 않아요. 측정으로 확인해요. 우리도 그래요.",
-    "signals.ch4.title":
-        "궤도 실험실",
-    "signals.ch4.goal":
-        "세 천체 주간: 실험실에서 별 세 개가 서로 당기게 해 보세요. '궤도 메이커' 배지를 받으면 마지막 단어가 풀려요.",
-    "signals.ch4.chip":
-        "두 천체가 서로 당기면 궤도를 미리 계산할 수 있어요. 세 번째가 들어오면 훨씬 예측하기 어려워져요.",
-    "signals.ch4.event":
-        "세 천체 주간",
-    "signals.ch4.lab":
-        "실험실 열기",
-    "signals.ch4.preparing":
-        "준비 중",
-    "signals.ship.me":
+    "love.ship.me":
         "나 혼자",
-    "signals.ship.family":
+    "love.ship.family":
         "가족",
-    "signals.fire":
-        "불씨 {n}/{target}",
-    "signals.fireToday":
+    "love.fireToday":
         "오늘 내 불씨 {n}/{cap}",
-    "signals.steps":
+    "love.steps":
         "{n}/{need}걸음",
-    "signals.days":
+    "love.days":
         "참여 {n}/{need}일",
-    "signals.orbitHolders":
-        "'궤도 메이커' 배지 {n}명",
-    "signals.play":
+    "love.play":
         "게임 하기",
-    "signals.signIn":
+    "love.signIn":
         "로그인하면 나와 모둠의 진행이 저장돼요. 로그인하지 않아도 일정은 볼 수 있어요.",
-    "signals.signInCta":
+    "love.signInCta":
         "로그인",
-    "signals.noGroup":
-        "지금은 혼자 풀고 있어요. 친구나 가족과 모둠을 만들어 같이 불씨를 모아요.",
-    "signals.makeGroup":
+    "love.makeGroup":
         "모둠 만들기",
-    "signals.unavailable":
+    "love.unavailable":
         "지금은 진행 상황을 못 읽었어요. 일정은 맞아요. 몇 분 뒤 새로고침해 주세요.",
-    "signals.retry":
+    "love.retry":
         "다시 시도",
-    "signals.sky.title":
+    "love.sky.title":
         "하늘 약속 (선택)",
-    "signals.sky.note":
-        "제시간에 보는 건 덤이에요('그 자리에 있었어요' 배지). 장을 푸는 데 밤샘은 필요 없어요. 어린이는 푹 자요.",
-    "signals.sky.solstice":
+    "love.sky.note":
+        "제시간에 보는 건 덤이에요('그 자리에 있었어요' 배지). 장을 마치는 데 밤샘은 필요 없어요. 어린이는 푹 자요.",
+    "love.sky.solstice":
         "동지: 가장 긴 밤",
-    "signals.sky.perihelion":
+    "love.sky.perihelion":
         "지구가 태양에 가장 가까워요 (근일점)",
-    "signals.sky.meteors":
+    "love.sky.meteors":
         "사분의자리 유성우, 극대는 1월 3–4일쯤",
-    "signals.sky.error":
+    "love.sky.error":
         "±{n}분",
-    "signals.sky.vn":
+    "love.sky.vn":
         "베트남 시간",
-    "signals.fermi.title":
-        "가운데 물음표",
-    "signals.fermi.locked":
-        "1월 14일, 물음표가 질문이 돼요.",
-    "signals.fermi.question":
-        "우주가 이렇게 넓은데, 왜 아무도 우리를 부르지 않았을까요?",
-    "signals.fermi.note":
-        "물리학자 엔리코 페르미가 1950년에 던진 질문으로, 페르미 역설이라고 해요. 아직 아무도 답을 몰라요. 그래서 재미있죠.",
-    "signals.fermi.answer":
-        "내 생각 쓰기",
-    "signals.done.title":
-        "네 신호 해독 완료",
-    "signals.done.body":
-        "'네 신호' 배지를 받았어요. 네 단어를 모은 모둠의 지구에는 접시 안테나 📡가 생겨요.",
-    "signals.decor":
-        "네 신호 접시 안테나",
-    "signals.next.title":
-        "다음 신호: 뗏 첫날 밤",
-    "signals.next.body":
+    "love.next.body":
         "베트남 시간 {time}에 금환일식이 있어요. 남아메리카, 대서양, 서아프리카에서 보여요(베트남에서는 안 보여요). 뗏 이벤트에서 만나요.",
-    "signals.next.open":
+    "love.next.open":
         "뗏 이벤트 보기",
-    "signals.share":
-        "이 단어 공유",
-    "signals.shareText":
-        "Game9K '네 신호'에서 “{word}” 단어를 풀었어요!",
-    "signals.banner.before":
-        "동지 밤에 시작, 12/21",
-    "signals.banner.open":
-        "신호 보기",
-    "signals.letters":
-        "{n}/4 단어",
-    "signals.sources":
+    "love.sources":
         "출처",
-    "signals.sources.body":
+    "love.sources.body":
         "동지·근일점·일식 시각: 하늘 약속 코드로 계산(NASA JPL 궤도 요소, NASA GSFC 일식표). 유성우: IMO 달력.",
-    "signals.group.open":
-        "캠페인 전체 보기",
-    "badge.fourSignals.name":
-        "네 신호 해독가",
-    "badge.fourSignals.desc":
-        "'네 신호' 캠페인의 네 단어를 모두 풀기 (2026/12/21 – 2027/1/17).",
-    "signals.quiz.prompt":
+    "badge.loveSeason.name":
+        "사랑의 계절",
+    "badge.loveSeason.desc":
+        "'사랑의 계절' 세 장을 모두 마치기 (2026/12/21 – 2027/1/10).",
+    "love.quiz.prompt":
         "어느 게 틀렸을까요?",
-    "signals.quiz.today":
+    "love.quiz.today":
         "오늘",
-    "signals.quiz.catchup":
+    "love.quiz.catchup":
         "{date} 몫 하기",
-    "signals.quiz.right":
+    "love.quiz.right":
         "정답! 이게 틀린 소식이에요.",
-    "signals.quiz.notQuite":
+    "love.quiz.notQuite":
         "아쉽지만 괜찮아요. 틀린 소식에 표시했어요.",
-    "signals.quiz.counted":
+    "love.quiz.counted":
         "참여 하루로 쳤어요. 맞든 틀리든요.",
-    "signals.quiz.source":
+    "love.quiz.source":
         "출처",
-    "signals.quiz.check":
+    "love.quiz.check":
         "직접 확인",
-    "signals.quiz.openMap":
+    "love.quiz.openMap":
         "태양계 지도 열기",
-    "signals.quiz.signIn":
+    "love.quiz.signIn":
         "로그인하면 고를 수 있고 참여일로 쳐요.",
-    "signals.quiz.closed":
-        "검증 사슬이 끝났어요. 한 날의 풀이를 다시 볼 수 있어요.",
-    "signals.quiz.error":
+    "love.quiz.error":
         "보내지 못했어요. 다시 해 주세요.",
-    "signals.quiz.langNote":
+    "love.quiz.langNote":
         "문제는 베트남어와 영어로 돼 있어요.",
-    "signals.story.label":
-        "이야기 · 허구",
-    "signals.story.name":
-        "차가운 공",
-    "signals.story.ch1":
-        "동지 밤, Chíp의 레이더가 깜빡여요. 해왕성 궤도 바깥, 태양계 가장자리에 '차가운 공'이라는 거대한 눈덩이가 나타났어요. 첫 번째 일: 가장 긴 밤 동안 불을 지펴 모둠 행성을 따뜻하게 지키기.",
-    "signals.story.ch2":
-        "차가운 공은 천천히 안쪽으로 다가오며 구를수록 커져요. 우리에게도 눈덩이 법칙이 있어요. 친구 한 명이 늘면 눈도 한 쌍 늘고, 모둠의 눈덩이가 커져요.",
-    "signals.story.ch3":
-        "차가운 공은 지구의 라디오 신호를 모두 들어서 소문이 곳곳에 퍼져요. 하지만 절대 듣지 못하는 게 하나 있어요. 바로 여러분의 생각이에요. 진짜 계획은 머릿속에 두세요.",
-    "signals.story.ch4":
-        "실험실에서 목성과 태양의 끌어당김을 이용해 차가운 공을 태양 가까이로 이끄는 길을 계산해요. 실험실을 마친 사람마다 계획 조각을 하나씩 보태요.",
-    "signals.story.end":
-        "목성이 차가운 공의 방향을 바꾸자 태양 가까이 지나며 얼음이 기체로 변했고, 아름다운 혜성이 되어 날아갔어요. 총 한 발 없이, 중력과 수학과 함께 생각한 많은 사람들만으로요.",
-    "signals.story.note":
-        "차가운 공은 Game9K의 허구 이야기예요(우주에는 '굴러서' 커질 땅이 없어요). 혜성은 진짜예요. 혜성의 핵은 얼음과 먼지로 된 '더러운 눈덩이'이고(프레드 휘플, 1950), 태양 가까이에서 얼음이 기체가 되어 머리와 꼬리를 만들어요. 꼬리는 늘 태양 반대쪽을 향해요.",
-    "signals.story.map":
-        "이야기 그림이에요. 실제 좌표가 아니에요",
-    "signals.planPieces":
-        "Game9K 전체에서 계획 조각 {n}개",
-    "signals.snowball":
-        "모둠 눈덩이: {n}명",
-    "signals.snowballNew":
-        "이번 주에 새 친구가 들어왔어요",
+    "love.kicker":
+        "이벤트 12/21 – 1/10",
+    "love.title":
+        "사랑의 계절",
+    "love.tagline":
+        "동지부터 성탄 시기가 끝날 때까지 3주. 매주 친구, 가족과 함께 좋은 일 하나: 불 밝히기, 서로 아끼기, 하늘 올려다보기.",
+    "love.welcome":
+        "무엇을 믿든 누구나 환영해요. 함께 놀고 싶은 마음이면 충분해요.",
+    "love.diagram":
+        "별 둘레의 등불 세 개: 한 장을 마칠 때마다 하나씩 켜져요",
+    "love.pending":
+        "아직이에요",
+    "love.doneTag":
+        "완료",
+    "love.chapter":
+        "{n}장",
+    "love.count":
+        "{n}/3장",
+    "love.message":
+        "메시지",
+    "love.ch1.title":
+        "빛",
+    "love.ch1.days":
+        "동지 · 성탄",
+    "love.ch1.goal":
+        "어떤 게임이든 한 판이 불빛 하나를 켜요. 한 사람 하루 최대 {cap}개예요(크리스마스 이벤트 게임도 쳐요). 불빛이 모이면 모둠 행성의 별과 등불이 켜져요.",
+    "love.ch1.message":
+        "가장 긴 밤도 지나가요. 빛은 모두에게 와요.",
+    "love.ch2.title":
+        "서로 아끼기",
+    "love.ch2.days":
+        "새해",
+    "love.ch2.goal":
+        "한 걸음은 하나의 행동이에요: 처음 해 보는 게임 하기, 모둠의 두 사람이 같은 날 같은 게임 하기, 또는 가족을 모둠에 초대하기(한 번만 쳐요). {need}걸음이면 완료예요.",
+    "love.ch2.message":
+        "서로 아끼는 마음은 말보다 행동으로.",
+    "love.ch2.chip":
+        "새해: 지구가 태양 둘레를 약 365.25일 걸려 한 바퀴 막 돌았어요.",
+    "love.ch1.chip":
+        "왜 계절이 있을까요? 지구 자전축은 23.44° 기울어 있어요. 동지에는 북반구가 태양에서 가장 멀리 기울어서 낮이 가장 짧고 밤이 가장 길어요.",
+    "love.ch3.title":
+        "별을 따라",
+    "love.ch3.days":
+        "주님 공현 대축일 1/3 · 성탄 시기 끝 1/10",
+    "love.ch3.goal":
+        "매일 하늘 소식 3개 중 1개가 틀렸어요. 골라 보고 출처가 있는 풀이를 읽어요. 8일 중 {need}일 참여하면 완료예요. 맞든 틀리든 다 쳐요.",
+    "love.ch3.message":
+        "지혜로운 사람은 하늘을 올려다보고, 알아보러 길을 나서요.",
+    "love.ch3.chip":
+        "1월 3일, 지구가 태양에 가장 가까워요(근일점). 바로 베트남이 추울 때예요. 계절은 거리가 아니라 기울기 때문이에요.",
+    "love.ch3.lab":
+        "궤도 실험실",
+    "love.ch3.badge":
+        "'궤도 메이커' 배지가 있어요",
+    "love.fire":
+        "불빛 {n}/{target}",
+    "love.noGroup":
+        "지금은 혼자 참여하고 있어요. 친구나 가족과 모둠을 만들어 같이 불을 밝혀요.",
+    "love.done.title":
+        "사랑의 계절 완주",
+    "love.done.body":
+        "'사랑의 계절' 배지를 받았어요. 세 장을 모두 마친 모둠의 지구에는 별 ⭐이 생겨요.",
+    "love.decor":
+        "사랑의 계절 별",
+    "love.next.title":
+        "다시 만나요: 뗏 첫날 밤",
+    "love.share":
+        "이 장 공유",
+    "love.shareText":
+        "Game9K '사랑의 계절'에서 “{name}”을 마쳤어요!",
+    "love.banner.before":
+        "동지 밤에 시작, 12/21",
+    "love.banner.open":
+        "이벤트 보기",
+    "love.group.open":
+        "이벤트 전체 보기",
+    "love.quiz.closed":
+        "'별을 따라' 장이 끝났어요. 한 날의 풀이를 다시 볼 수 있어요.",
 };
 
 export default ko;

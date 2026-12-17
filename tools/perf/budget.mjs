@@ -27,15 +27,14 @@ const BUDGETS = {
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
     '/events/sky/[id]/page': 230,
-    // "Bốn tín hiệu": SVG diagram and text, the share sheet only on "Chia sẻ".
-    '/events/bon-tin-hieu/page': 220,
+    // "Mùa Yêu Thương": SVG lamps and text, the share sheet only on "Chia sẻ".
+    '/events/mua-yeu-thuong/page': 220,
     '/daily/page': 250,
     '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 240,
-    // 185 → 187 (17/12/2026): the Vietnamese catalogue every page carries grew with "Bốn tín hiệu"; the page was at 184.6.
-    '/friends/[id]/planet/page': 187,
+    '/friends/[id]/planet/page': 185,
     // S3 storyline: text chapters, no planet scene.
     '/friends/[id]/story/page': 230,
     '/friends/[id]/story/[chapter]/page': 230,
