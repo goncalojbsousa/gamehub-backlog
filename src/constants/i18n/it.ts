@@ -4509,6 +4509,12 @@ const it: Catalogue = {
         "Sfida attuale",
     "j2.state.locked":
         "Non ancora raccolto",
+    "j2.state.waiting":
+        "Presto disponibile",
+    "j2.state.waitingOn":
+        "Presto disponibile · previsto il {date}",
+    "j2.tapHint":
+        "Tocca un pianeta per vederne il nome.",
     "j2.view3d":
         "Vedi in 3D",
     "j2.view2d":

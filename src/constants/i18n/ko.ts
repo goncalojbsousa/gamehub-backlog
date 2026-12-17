@@ -4509,6 +4509,12 @@ const ko: Catalogue = {
         "현재 도전",
     "j2.state.locked":
         "아직 못 모음",
+    "j2.state.waiting":
+        "곧 열려요",
+    "j2.state.waitingOn":
+        "곧 열려요 · {date} 예정",
+    "j2.tapHint":
+        "행성을 누르면 이름이 보여요.",
     "j2.view3d":
         "3D로 보기",
     "j2.view2d":

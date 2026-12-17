@@ -4509,6 +4509,12 @@ const ar: Catalogue = {
         "التحدي الحالي",
     "j2.state.locked":
         "لم يُجمع بعد",
+    "j2.state.waiting":
+        "يُفتح قريبًا",
+    "j2.state.waitingOn":
+        "يُفتح قريبًا · متوقع في {date}",
+    "j2.tapHint":
+        "المس كوكبًا لإظهار اسمه.",
     "j2.view3d":
         "عرض ثلاثي الأبعاد",
     "j2.view2d":

@@ -4509,6 +4509,12 @@ const ja: Catalogue = {
         "いまの挑戦",
     "j2.state.locked":
         "まだ集めていない",
+    "j2.state.waiting":
+        "まもなく公開",
+    "j2.state.waitingOn":
+        "まもなく公開 · {date} 予定",
+    "j2.tapHint":
+        "惑星をタップすると名前が出ます。",
     "j2.view3d":
         "3Dで見る",
     "j2.view2d":

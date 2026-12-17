@@ -4509,6 +4509,12 @@ const fr: Catalogue = {
         "Défi en cours",
     "j2.state.locked":
         "Pas encore collecté",
+    "j2.state.waiting":
+        "Bientôt",
+    "j2.state.waitingOn":
+        "Bientôt · prévu le {date}",
+    "j2.tapHint":
+        "Touche une planète pour voir son nom.",
     "j2.view3d":
         "Voir en 3D",
     "j2.view2d":

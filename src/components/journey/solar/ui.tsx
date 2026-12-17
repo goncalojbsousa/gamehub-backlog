@@ -5,7 +5,8 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { ChipAvatar } from '@/src/components/story/chip-avatar';
-import type { BodyState } from './bodies';
+import { stageNumber, type BodyId, type BodyState } from './bodies';
+import { stageOf } from '@/src/lib/journey/stages';
 import type { ShipState } from './ship';
 
 export const pageWrap = 'mx-auto w-full max-w-[1680px] px-4 pb-10 pt-4 lg:px-6 2xl:px-8';
@@ -29,17 +30,23 @@ export function ShipHeader({ back, ship, loading, title, lead }: { back: string;
     );
 }
 
-const BADGE: Record<BodyState, { key: 'j2.state.home' | 'j2.state.collected' | 'j2.state.current' | 'j2.state.locked'; cls: string }> = {
+const BADGE: Record<BodyState, { key: 'j2.state.home' | 'j2.state.collected' | 'j2.state.current' | 'j2.state.waiting' | 'j2.state.locked'; cls: string }> = {
     home: { key: 'j2.state.home', cls: 'text-emerald-500' },
     collected: { key: 'j2.state.collected', cls: 'text-emerald-500' },
     current: { key: 'j2.state.current', cls: 'text-sky-500' },
+    waiting: { key: 'j2.state.waiting', cls: 'text-amber-500' },
     locked: { key: 'j2.state.locked', cls: 'text-color_text_sec' },
 };
 
-export function StateBadge({ state }: { state: BodyState }) {
-    const { t } = useLanguage();
+export function StateBadge({ state, id }: { state: BodyState; id: BodyId }) {
+    const { t, locale } = useLanguage();
     const b = BADGE[state];
-    return <span className={`block text-[11px] font-normal leading-tight ${b.cls}`}>{t(b.key)}</span>;
+    // A stage not released yet: "Sắp mở", with the expected day when there is one (never a countdown).
+    const expected = state === 'waiting' ? stageOf(stageNumber(id)).expected : null;
+    const text = expected
+        ? t('j2.state.waitingOn', { date: new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${expected}T00:00:00Z`)) })
+        : t(b.key);
+    return <span className={`block text-[11px] font-normal leading-tight ${b.cls}`}>{text}</span>;
 }
 
 export function ChipLine({ text }: { text: string }) {

@@ -4509,6 +4509,12 @@ const en: Catalogue = {
         "Current challenge",
     "j2.state.locked":
         "Not collected yet",
+    "j2.state.waiting":
+        "Opening soon",
+    "j2.state.waitingOn":
+        "Opening soon · expected {date}",
+    "j2.tapHint":
+        "Tap a planet to show its name.",
     "j2.view3d":
         "View in 3D",
     "j2.view2d":
