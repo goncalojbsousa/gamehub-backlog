@@ -39,20 +39,30 @@ export function useLoveSeason(groupId?: string): { view: SeasonView | null; fail
         if (identity && identity.kind !== 'ephemeral') Object.assign(headers, authHeaders(identity));
         const q = new URLSearchParams(testParams());
         if (groupId) q.set('group', groupId);
-        let live = true;
+        // A re-run (the player's identity arrives) cancels the request it replaces: one left unread
+        // stays open in the browser and the page never goes quiet.
+        const stop = new AbortController();
+        const giveUp = window.setTimeout(() => stop.abort(), 15_000);
         const asked = Date.now();
-        fetch(`/api/love-season${q.toString() ? `?${q}` : ''}`, { headers, cache: 'no-store', credentials: 'same-origin' })
+        fetch(`/api/love-season${q.toString() ? `?${q}` : ''}`, { headers, cache: 'no-store', credentials: 'same-origin', signal: stop.signal })
             .then(async (r) => {
-                if (!live) return;
-                if (!r.ok) return setFailed(true);
+                if (!r.ok) {
+                    if (!stop.signal.aborted) setFailed(true);
+                    return;
+                }
                 const data = (await r.json()) as SeasonView;
+                if (stop.signal.aborted) return;
                 setOffset(Date.parse(data.now) - (asked + Date.now()) / 2);
                 setView(data);
                 setFailed(Boolean(data.unavailable));
             })
-            .catch(() => live && setFailed(true));
+            .catch(() => {
+                if (!stop.signal.aborted) setFailed(true);
+            })
+            .finally(() => window.clearTimeout(giveUp));
         return () => {
-            live = false;
+            stop.abort();
+            window.clearTimeout(giveUp);
         };
     }, [player, identity, groupId, attempt]);
 
