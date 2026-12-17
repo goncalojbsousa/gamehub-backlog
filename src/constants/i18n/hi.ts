@@ -3405,10 +3405,6 @@ const hi: Catalogue = {
         "ब्राउज़र में तुरंत खेलने वाला गेम, कुछ इंस्टॉल नहीं करना।",
     "s12.about.original":
         "प्रकाशक का मूल विवरण (अंग्रेज़ी)",
-    "s12.sound.off":
-        "आवाज़ बंद",
-    "s12.sound.on":
-        "आवाज़ चालू",
     "s12.strip.level":
         "लेवल {level} · {xp} XP",
     "s12.strip.best":

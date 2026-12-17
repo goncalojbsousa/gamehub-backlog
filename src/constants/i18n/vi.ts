@@ -3407,10 +3407,6 @@ const vi = {
         "Game chơi ngay trên trình duyệt, không cần cài đặt.",
     "s12.about.original":
         "Mô tả gốc của nhà phát hành (tiếng Anh)",
-    "s12.sound.off":
-        "Tắt tiếng",
-    "s12.sound.on":
-        "Bật tiếng",
     "s12.strip.level":
         "Cấp {level} · {xp} XP",
     "s12.strip.best":

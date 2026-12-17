@@ -3405,10 +3405,6 @@ const en: Catalogue = {
         "A game you play right in the browser, nothing to install.",
     "s12.about.original":
         "Publisher's description (English)",
-    "s12.sound.off":
-        "Mute",
-    "s12.sound.on":
-        "Sound on",
     "s12.strip.level":
         "Level {level} · {xp} XP",
     "s12.strip.best":
