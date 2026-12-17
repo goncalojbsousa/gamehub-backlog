@@ -3305,10 +3305,6 @@ const ko: Catalogue = {
         "브라우저에서 바로 하는 게임이에요. 설치할 필요가 없어요.",
     "s12.about.original":
         "퍼블리셔 원문 설명 (영어)",
-    "s12.sound.off":
-        "소리 끄기",
-    "s12.sound.on":
-        "소리 켜기",
     "s12.strip.level":
         "레벨 {level} · {xp} XP",
     "s12.strip.best":

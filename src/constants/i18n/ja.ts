@@ -3305,10 +3305,6 @@ const ja: Catalogue = {
         "ブラウザですぐ遊べるゲーム。インストール不要。",
     "s12.about.original":
         "パブリッシャーの説明（英語）",
-    "s12.sound.off":
-        "ミュート",
-    "s12.sound.on":
-        "音を出す",
     "s12.strip.level":
         "レベル {level} · {xp} XP",
     "s12.strip.best":

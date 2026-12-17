@@ -3305,10 +3305,6 @@ const zh: Catalogue = {
         "直接在浏览器中玩的游戏，无需安装。",
     "s12.about.original":
         "发行商原文介绍（英文）",
-    "s12.sound.off":
-        "静音",
-    "s12.sound.on":
-        "开启声音",
     "s12.strip.level":
         "等级 {level} · {xp} XP",
     "s12.strip.best":

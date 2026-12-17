@@ -3305,10 +3305,6 @@ const es: Catalogue = {
         "Un juego que se juega en el navegador, sin instalar nada.",
     "s12.about.original":
         "Descripción original del editor (en inglés)",
-    "s12.sound.off":
-        "Silenciar",
-    "s12.sound.on":
-        "Activar sonido",
     "s12.strip.level":
         "Nivel {level} · {xp} XP",
     "s12.strip.best":

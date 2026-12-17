@@ -3305,10 +3305,6 @@ const pt: Catalogue = {
         "Um jogo para jogar direto no navegador, sem instalar nada.",
     "s12.about.original":
         "Descrição original da editora (em inglês)",
-    "s12.sound.off":
-        "Silenciar",
-    "s12.sound.on":
-        "Ativar som",
     "s12.strip.level":
         "Nível {level} · {xp} XP",
     "s12.strip.best":

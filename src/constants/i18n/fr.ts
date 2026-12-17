@@ -3305,10 +3305,6 @@ const fr: Catalogue = {
         "Un jeu qui se joue directement dans le navigateur, rien à installer.",
     "s12.about.original":
         "Description d'origine de l'éditeur (en anglais)",
-    "s12.sound.off":
-        "Couper le son",
-    "s12.sound.on":
-        "Remettre le son",
     "s12.strip.level":
         "Niveau {level} · {xp} XP",
     "s12.strip.best":

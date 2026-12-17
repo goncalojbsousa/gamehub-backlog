@@ -3305,10 +3305,6 @@ const ar: Catalogue = {
         "لعبة تلعبها في المتصفح مباشرة، دون تثبيت.",
     "s12.about.original":
         "وصف الناشر الأصلي (بالإنجليزية)",
-    "s12.sound.off":
-        "كتم الصوت",
-    "s12.sound.on":
-        "تشغيل الصوت",
     "s12.strip.level":
         "المستوى {level} · {xp} XP",
     "s12.strip.best":
