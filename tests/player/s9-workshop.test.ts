@@ -263,3 +263,14 @@ test('every Earth key is in all 12 languages, under the J1 line, with the same p
         }
     }
 });
+
+test('every seasonal decoration of J4 is drawn on the 3D Earth and on the 2D globe, and goes away after', async () => {
+    const { DECOR_ITEMS, seasonalDecorOn } = await import('../../src/lib/friends/seasonal-decor');
+    const scene = readFileSync('src/features/pocket-world/three/PocketWorldScene.ts', 'utf8');
+    for (const item of DECOR_ITEMS) assert.ok(scene.includes(`case '${item.id}':`), item.id);
+    const page = readFileSync('src/app/friends/[id]/planet/planet-workshop.tsx', 'utf8');
+    assert.match(page, /setSeasonalDecor\(/);
+    assert.match(page, /decor=\{decorIcons\}/);
+    assert.equal(seasonalDecorOn('2026-12-17')?.festival, 'noel');
+    assert.equal(seasonalDecorOn('2027-01-05'), null);
+});

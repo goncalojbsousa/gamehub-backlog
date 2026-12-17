@@ -141,6 +141,11 @@ export class PocketWorldController {
   private realSkyNow: RealSky | null = null;
   private realSkyAge = Infinity;
   private realSkyGroup: THREE.Group | null = null;
+  /** Game9K (H2): festival decorations on the Earth (Noel, Tết, Trung Thu), rebuilt when houses change. */
+  private decorItems: readonly { id: string; anchor: string }[] = [];
+  private decorGroup: THREE.Group | null = null;
+  private decorHouses = -1;
+  private decorAge = 0;
   private sunGroup!: THREE.Group;
   private sunLight!: THREE.DirectionalLight;
   private moonGroup!: THREE.Group;
@@ -4349,6 +4354,15 @@ export class PocketWorldController {
       this.shootingStarGazeTimer = Math.max(0, this.shootingStarGazeTimer - dt);
     }
 
+    // Game9K: decorations follow new or removed houses (checked every 2 s).
+    if (this.decorItems.length) {
+      this.decorAge += dt;
+      if (this.decorAge > 2) {
+        this.decorAge = 0;
+        if (this.placedObjects.filter((o) => o.type === 'house').length !== this.decorHouses) this.rebuildDecor();
+      }
+    }
+
     // 1. Tour or Auto Time-of-Day advancement
     if (this.tourActive) {
       this.updateTour(dt);
@@ -6077,6 +6091,147 @@ export class PocketWorldController {
     path.position.y = r * Math.sin(d);
     group.add(path);
     this.realSkyGroup = group;
+    this.planetRoot.add(group);
+  }
+
+  /**
+   * Game9K (H2): put the season's festival decorations on the Earth, or take them away with
+   * `[]`. Items come from src/lib/friends/seasonal-decor.ts (id + anchor); a few small meshes,
+   * no textures. Houses get snow, lights or lanterns as they are built.
+   */
+  public setSeasonalDecor(items: readonly { id: string; anchor: string }[]) {
+    this.decorItems = items;
+    this.decorHouses = -1;
+    this.rebuildDecor();
+  }
+
+  private rebuildDecor() {
+    if (this.decorGroup) {
+      this.planetRoot.remove(this.decorGroup);
+      disposeHierarchy(this.decorGroup);
+      this.decorGroup = null;
+    }
+    const halo = this.moonGroup.getObjectByName('festivalMoon');
+    if (halo) {
+      this.moonGroup.remove(halo);
+      disposeHierarchy(halo);
+    }
+    const houses = this.placedObjects.filter((o) => o.type === 'house').slice(0, 8);
+    this.decorHouses = houses.length;
+    if (this.decorItems.length === 0) return;
+    const group = new THREE.Group();
+    group.name = 'seasonalDecor';
+    const mat = (color: string, glow = 0) =>
+      new THREE.MeshStandardMaterial({ color, emissive: new THREE.Color(color), emissiveIntensity: glow, roughness: 0.6, flatShading: true });
+    // A direction near the village: `east`, `north` in radians on the sphere.
+    const village = this.wellDirection.clone().normalize();
+    const eastAxis = new THREE.Vector3(0, 1, 0).cross(village).normalize();
+    const northAxis = village.clone().cross(eastAxis).normalize();
+    const near = (east: number, north: number) =>
+      village.clone().applyAxisAngle(northAxis, east).applyAxisAngle(eastAxis, -north).normalize();
+    const plant = (obj: THREE.Object3D, dir: THREE.Vector3, lift = 0) => {
+      const surface = this.terrain.getSurfacePointAndNormal(dir);
+      obj.position.copy(surface.point).addScaledVector(surface.normal, lift);
+      obj.quaternion.setFromUnitVectors(UP_VEC, surface.normal);
+      group.add(obj);
+    };
+    const onHouse = (make: () => THREE.Object3D, lift: number) => {
+      for (const h of houses) {
+        const obj = make();
+        const n = h.dir.clone().normalize();
+        obj.position.copy(h.mesh.position).addScaledVector(n, lift * (h.baseScale || 1));
+        obj.quaternion.setFromUnitVectors(UP_VEC, n);
+        obj.scale.setScalar(h.baseScale || 1);
+        group.add(obj);
+      }
+    };
+    const tree = (crown: string) => {
+      const g = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 0.06, 6), mat('#7a4a2a'));
+      trunk.position.y = 0.03;
+      const top = new THREE.Mesh(new THREE.IcosahedronGeometry(0.04, 0), mat(crown, 0.3));
+      top.position.y = 0.075;
+      g.add(trunk, top);
+      return g;
+    };
+    for (const item of this.decorItems) {
+      switch (item.id) {
+        case 'fir_star': {
+          const g = new THREE.Group();
+          const fir = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 7), mat('#1f7a43'));
+          fir.position.y = 0.08;
+          const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.02, 0), mat('#ffd23f', 0.9));
+          star.position.y = 0.17;
+          g.add(fir, star);
+          plant(g, near(0.1, -0.04));
+          break;
+        }
+        case 'roof_snow':
+          onHouse(() => new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.018, 8), mat('#ffffff', 0.2)), 0.108);
+          break;
+        case 'string_lights':
+          onHouse(() => {
+            const g = new THREE.Group();
+            const colors = ['#ff4d4d', '#ffd23f', '#4dd2ff', '#7dff7a'];
+            for (let i = 0; i < 8; i++) {
+              const a = (i / 8) * Math.PI * 2;
+              const b = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 6, 4), new THREE.MeshBasicMaterial({ color: colors[i % 4] }));
+              b.position.set(Math.cos(a) * 0.062, 0, Math.sin(a) * 0.062);
+              g.add(b);
+            }
+            return g;
+          }, 0.06);
+          break;
+        case 'red_lanterns':
+          onHouse(() => {
+            const l = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), mat('#e0242b', 0.6));
+            l.scale.y = 1.25;
+            l.position.x = 0.065;
+            return l;
+          }, 0.06);
+          break;
+        case 'mai_tree':
+          plant(tree('#ffcc00'), near(-0.1, 0.03));
+          plant(tree('#ffd84a'), near(0.13, 0.06));
+          break;
+        case 'dao_tree':
+          plant(tree('#ff8fb8'), near(-0.07, -0.08));
+          plant(tree('#ff9cc4'), near(0.06, 0.1));
+          break;
+        case 'star_lantern': {
+          const g = new THREE.Group();
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.11, 5), mat('#8a5a2b'));
+          pole.position.y = 0.055;
+          const shape = new THREE.Shape();
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? 0.035 : 0.014;
+            const a = (i / 10) * Math.PI * 2 + Math.PI / 2;
+            if (i === 0) shape.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else shape.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          const star = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.006, bevelEnabled: false }), mat('#ff3b30', 0.7));
+          star.position.y = 0.125;
+          g.add(pole, star);
+          plant(g, near(-0.05, 0.08));
+          break;
+        }
+        case 'mooncake': {
+          const cake = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.016, 10), mat('#c98a3a', 0.1));
+          plant(cake, near(0.03, -0.02), 0.005);
+          break;
+        }
+        case 'full_moon': {
+          const glow = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(0.11, 2),
+            new THREE.MeshBasicMaterial({ color: '#ffe08a', transparent: true, opacity: 0.3, depthWrite: false }),
+          );
+          glow.name = 'festivalMoon';
+          this.moonGroup.add(glow);
+          break;
+        }
+      }
+    }
+    this.decorGroup = group;
     this.planetRoot.add(group);
   }
 
