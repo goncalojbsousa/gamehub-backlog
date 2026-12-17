@@ -3439,6 +3439,80 @@ const ar: Catalogue = {
         "أرقام محطّمة",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "أنت",
+    "finder.say.genre.racing":
+        "سباق",
+    "finder.say.genre.shooter":
+        "تصويب",
+    "finder.say.genre.action":
+        "أكشن",
+    "finder.say.genre.sports":
+        "رياضة",
+    "finder.say.genre.adventure":
+        "مغامرة",
+    "finder.why.genre.racing":
+        "لعبة سباق",
+    "finder.why.genre.shooter":
+        "تصويب بلا دماء",
+    "finder.why.genre.action":
+        "لعبة أكشن",
+    "finder.why.genre.sports":
+        "لعبة رياضية",
+    "finder.why.genre.adventure":
+        "مغامرة مرحلة بمرحلة",
+    "finder.missing":
+        "لا توجد بعد لعبة {kind} تناسب بقية طلبك.",
+    "finder.noShooter":
+        "لا توجد لعبة تصويب مناسبة بعد. هذه أقرب ألعاب الأكشن.",
+    "s13.sample":
+        "مثال",
+    "s13.play":
+        "العب {game}",
+    "s13.signInKeep":
+        "سجّل الدخول لتحتفظ بالتحديات على كل أجهزتك",
+    "s13.mych.startTitle":
+        "تحدَّ صديقًا في 3 خطوات",
+    "s13.mych.step1":
+        "العب لعبة من Game9K تحسب النقاط.",
+    "s13.mych.step2":
+        "في بطاقة النتيجة، اضغط «تحدَّ صديقًا».",
+    "s13.mych.step3":
+        "أرسل الرابط. يلعب أصدقاؤك اللعبة نفسها ليتجاوزوا نتيجتك.",
+    "s13.mych.orPick":
+        "أو اختر لعبة أخرى",
+    "s13.mych.sampleTitle":
+        "هذه الصفحة عندما تكون لديك تحديات",
+    "s13.mych.sampleNote":
+        "مثال توضيحي، وليست نتائج أحد.",
+    "s13.skills.find":
+        "ابحث عن ألعاب {skill}",
+    "s13.time.goalTitle":
+        "الهدف اليومي",
+    "s13.time.goalAsk":
+        "كم تريد أن تلعب كل يوم؟",
+    "s13.time.left":
+        "{n} دقيقة حتى هدف اليوم.",
+    "s13.time.reached":
+        "وصلت إلى هدف اليوم. أرِح عينيك قليلًا.",
+    "s13.time.goalOff":
+        "بلا هدف",
+    "s13.time.goalNote":
+        "يُحفظ على هذا الجهاز. لا يُقفل شيء، هو لمتابعتك فقط.",
+    "s13.time.ofGoal":
+        "الهدف: {n} دقيقة",
+    "s13.board.sampleTitle":
+        "هكذا تبدو لوحة المجموعة",
+    "s13.board.player":
+        "اللاعب {name}",
+    "s13.board.sampleNote":
+        "الأسماء والنقاط الأخرى أمثلة. السطر العريض هو نتيجتك الحقيقية على هذا الجهاز.",
+    "s13.board.howTitle":
+        "اجمع النقاط اليوم",
+    "s13.board.how":
+        "كل جولة اليوم +10 نقاط (حتى +50)، وإكمال التحدي +100. تحصل على النقاط دون تسجيل الدخول، وتُحفظ على هذا الجهاز.",
+    "s13.board.playToday":
+        "العب تحدي اليوم",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4579,6 +4653,12 @@ const ar: Catalogue = {
         "التحدي الحالي",
     "j2.state.locked":
         "لم يُجمع بعد",
+    "j2.state.waiting":
+        "يُفتح قريبًا",
+    "j2.state.waitingOn":
+        "يُفتح قريبًا · متوقع في {date}",
+    "j2.tapHint":
+        "المس كوكبًا لإظهار اسمه.",
     "j2.view3d":
         "عرض ثلاثي الأبعاد",
     "j2.view2d":
@@ -4663,6 +4743,160 @@ const ar: Catalogue = {
         "يستغرق ضوء الشمس نحو 8 دقائق ليصل إلى الأرض.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "عالم في القلب أو في العقل",
+    "j3.born":
+        "أصبح لدى {name} أرضه الخاصة! ادعُ أصدقاءك إلى المركبة.",
+    "j3.stage.earth":
+        "الأرض",
+    "j3.stage.moon":
+        "القمر",
+    "j3.stage.mars":
+        "المريخ",
+    "j3.stage.venus":
+        "الزهرة",
+    "j3.stage.mercury":
+        "عطارد",
+    "j3.stage.jupiter":
+        "المشتري",
+    "j3.stage.saturn":
+        "زحل",
+    "j3.stage.uranus":
+        "أورانوس",
+    "j3.stage.neptune":
+        "نبتون",
+    "j3.stage.sun":
+        "الشمس",
+    "j3.chip.earth":
+        "اكتملت الأرض! الرياح والمطر والأشجار والقرية تعمل معًا الآن.",
+    "j3.chip.moon":
+        "القمر في المجموعة! جاذبيته نحو سدس جاذبية الأرض فقط.",
+    "j3.chip.mars":
+        "المريخ أحمر بسبب غبار صدأ الحديد. مركبتنا جمعته!",
+    "j3.chip.venus":
+        "الزهرة أسخن من 400°م بسبب غلافها الكثيف من ثاني أكسيد الكربون. تم الجمع!",
+    "j3.chip.mercury":
+        "عطارد الأقرب إلى الشمس، وسنته 88 يومًا فقط. أصبح في المجموعة!",
+    "j3.chip.jupiter":
+        "المشتري أكبر الكواكب. البقعة الحمراء العظيمة عاصفة عملاقة!",
+    "j3.chip.saturn":
+        "حلقات زحل كلها جليد وصخور. مركبتنا جمعته!",
+    "j3.chip.uranus":
+        "أورانوس مائل نحو 98°، كأنه يتدحرج حول الشمس. اكتملت المرحلة!",
+    "j3.chip.neptune":
+        "رياح نبتون هي الأقوى في المجموعة الشمسية. تم الجمع!",
+    "j3.chip.sun":
+        "الشمس أقرب نجم إلينا. اكتمل الموسم الأول كله!",
+    "j3.road.done":
+        "مكتملة",
+    "j3.road.current":
+        "في الطريق",
+    "j3.road.waiting":
+        "قيد البناء",
+    "j3.road.later":
+        "لم يحن بعد",
+    "j3.hub.title":
+        "رحلة المجموعة الشمسية",
+    "j3.hub.stageOf":
+        "المرحلة {n}/{total}",
+    "j3.hub.seasonDone":
+        "اكتمل الموسم الأول: المجموعة الشمسية كلها!",
+    "j3.hub.seasonDoneNote":
+        "الموسم الثاني يأخذ المركبة إلى درب التبانة. تستمر نقاط XP بالتراكم.",
+    "j3.hub.building":
+        "المركبة قيد البناء لمرحلة {stage}",
+    "j3.hub.buildingDate":
+        "متوقع في {date}. تتراكم نقاط XP وتُحتسب فور الافتتاح.",
+    "j3.hub.buildingSoon":
+        "تُفتح المرحلة الجديدة قريبًا. تستمر نقاط XP بالتراكم.",
+    "j3.hub.challengeEarth":
+        "التحدي: افتح الأرض كاملة",
+    "j3.hub.challenge":
+        "التحدي: اجمع {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP من كل شخص · يُحتسب {n} أشخاص",
+    "j3.hub.ruleSolo":
+        "مركبة لشخص واحد: {xp} XP لهذه المرحلة",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "العب لتضيف XP",
+    "j3.hub.road":
+        "طريق المراحل العشر",
+    "j3.hub.collection":
+        "المجموعة",
+    "j3.hub.collectionNone":
+        "فارغة حاليًا. أكمل الأرض لتكون أول كوكب هنا.",
+    "j3.hub.system":
+        "شاهد المجموعة الشمسية بمواقعها الحقيقية",
+    "j3.hub.passport":
+        "جواز السفر",
+    "j3.passport.title":
+        "جواز السفر · 10 أختام",
+    "j3.passport.count":
+        "{n}/{total} أختام",
+    "j3.passport.share":
+        "مشاركة",
+    "j3.share.opening":
+        "جارٍ فتح رحلة المجموعة الشمسية…",
+    "j3.share.me":
+        "أنا",
+    "j3.share.family":
+        "عائلتي",
+    "j3.share.group":
+        "مجموعة {name}",
+    "j3.share.text":
+        "{who} أنهى استكشاف {stage} · المرحلة {n}/{total} على Game9K! عالم في القلب أو في العقل.",
+    "j3.moment.skip":
+        "تخطٍّ",
+    "j3.moment.stage":
+        "المرحلة {n}/{total}",
+    "j3.moment.title":
+        "تم جمع {stage}!",
+    "j3.moment.orderGroup":
+        "المجموعة رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.orderFamily":
+        "العائلة رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.orderSolo":
+        "المركبة الفردية رقم {n} التي تُنهي هذه المرحلة",
+    "j3.moment.signal":
+        "إشارة من {stage} تومض…",
+    "j3.moment.signalEnd":
+        "خارج المجموعة الشمسية، ينتظرك الموسم الثاني…",
+    "j3.moment.share":
+        "شارك البطاقة",
+    "j3.moment.review":
+        "شاهد {stage} مجددًا",
+    "j3.moment.continue":
+        "متابعة",
+    "j3.me.title":
+        "مركبتك",
+    "j3.me.firstStep":
+        "أنهِ جولة واحدة لتحصل مركبتك على أول XP. لا حاجة إلى حساب.",
+    "j3.me.groups":
+        "مركبات مجموعاتك",
+    "j3.me.groupsNone":
+        "انضم إلى مجموعة أصدقاء أو عائلة لتحصل على مركبة جماعية أيضًا.",
+    "j3.me.groupsCta":
+        "مجموعات الأصدقاء",
+    "j3.me.family":
+        "عائلة · {n} أشخاص",
+    "j3.me.friends":
+        "أصدقاء · {n} أشخاص",
+    "j3.group.title":
+        "رحلة {name}",
+    "j3.err.load":
+        "تعذّر تحميل الرحلة. أعد المحاولة أو العب لعبة أولًا.",
+    "j3.err.retry":
+        "أعد المحاولة",
+    "j3.home.title":
+        "مركبتك · رحلة المجموعة الشمسية",
+    "j3.home.line":
+        "المرحلة {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "جُمع {stage} للتو! اضغط للمشاهدة.",
+    "j3.home.goal":
+        "التحدي الحالي",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

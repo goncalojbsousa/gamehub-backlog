@@ -7,8 +7,9 @@
  * mode only changes how far from the Sun a direction is drawn, never the direction.
  */
 
-import { memo, useMemo } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { PLANETS, type DistanceMode } from '@/src/lib/journey/ephemeris';
+import { placeLabels, type Rect } from './labels';
 import { BY_DISTANCE, LOOKS, bodyPosition, drawRadius, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
 
 const EDGE = 380;
@@ -62,22 +63,45 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
     const mo = toSvg(moonOffset(at, small ? 3.5 : 13));
     const moon = { id: 'moon' as const, x: earth.x + mo.x, y: earth.y + mo.y, r: small ? 1 : 2.6 };
 
-    // Labels from the outside in; a label too close to one already placed is left out (said on the page in "true").
-    const placed: { x: number; y: number }[] = [{ x: 0, y: 26 }, { x: 370, y: 60 }, { x: 30, y: -392 }];
-    const labels: { id: BodyId; x: number; y: number; anchor: 'start' | 'middle' | 'end' }[] = [];
-    for (const b of [...bodies].reverse()) {
-        const ly = b.y + b.r + 28;
-        if (placed.some((q) => Math.abs(q.x - b.x) < 110 && Math.abs(q.y - ly) < 32)) continue;
-        placed.push({ x: b.x, y: ly });
-        // Near the sides, hang the label inwards so it is never cut by the edge.
-        const anchor = b.x > 300 ? 'end' : b.x < -300 ? 'start' : 'middle';
-        labels.push({ id: b.id, x: anchor === 'end' ? 414 : anchor === 'start' ? -414 : b.x, y: ly, anchor });
-    }
+    // Screen pixels per map unit, so labels keep 13 px on any screen and keep clear of the buttons.
+    const svg = useRef<SVGSVGElement>(null);
+    const [k, setK] = useState(0.45);
+    useEffect(() => {
+        const el = svg.current;
+        if (!el) return;
+        const measure = () => setK((el.clientWidth || 380) / 840);
+        measure();
+        const ro = new ResizeObserver(measure);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+    const [picked, setPicked] = useState<BodyId | null>(null);
+    const font = 13 / k;
+    const px = (v: number) => v / k;
+    // Kept clear: the mode badge (top left), the 3D button (top right), the axis names.
+    const reserved: Rect[] = [
+        { x: -420, y: -420, w: px(128), h: px(44) },
+        { x: 420 - px(150), y: -420, w: px(150), h: px(64) },
+        { x: 400 - font * 2.4, y: 8, w: font * 2.4 + 20, h: font * 1.3 },
+        { x: 4, y: -420, w: font * 1.4, h: font * 1.6 + 20 },
+        { x: -420, y: 420 - font * 1.6 - 8, w: font * 2.4 + 24, h: font * 1.6 + 8 },
+    ];
+    // Most important first: the current challenge, then what the ship has, then the rest from the outside in.
+    const rank = (id: BodyId) => (states[id] === 'current' || states[id] === 'waiting' ? 0 : states[id] === 'locked' ? 2 : 1);
+    const ordered = [...bodies].reverse().sort((a, b) => rank(a.id) - rank(b.id));
+    const labels = placeLabels(
+        ordered.map((b) => ({ id: b.id, x: b.x, y: b.y, r: b.id === 'saturn' ? b.r * 2 : b.r, name: names[b.id] })),
+        font,
+        reserved,
+        { x: -420, y: -420, w: 840, h: 840 },
+        picked
+    );
+    const shown = new Set(labels.map((l) => l.id));
 
-    const opacity = (id: BodyId) => (states[id] === 'locked' || states[id] === 'current' ? 0.38 : 1);
+    const opacity = (id: BodyId) => (states[id] === 'collected' || states[id] === 'home' ? 1 : 0.38);
 
     return (
-        <svg viewBox="-420 -420 840 840" role="img" aria-label={label} className="block h-auto w-full select-none">
+        <svg ref={svg} viewBox="-420 -420 840 840" role="group" aria-label={label} className="block h-auto w-full select-none">
             <defs>
                 <radialGradient id="j2-sun" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stopColor="#fff7c2" />
@@ -99,17 +123,17 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
                 <line x1={0} y1={0} x2={400} y2={0} markerEnd="url(#j2-arrow)" />
                 <line x1={0} y1={0} x2={0} y2={-400} markerEnd="url(#j2-arrow)" />
             </g>
-            <g fill="rgba(226,232,240,0.85)" fontWeight={600} className="text-[34px] lg:text-[16px]">
-                <text x={398} y={60} textAnchor="end">
+            <g fill="rgba(226,232,240,0.85)" fontWeight={600} fontSize={font}>
+                <text x={398} y={8 + font} textAnchor="end">
                     X ♈
                 </text>
-                <text x={12} y={-388}>
+                <text x={10} y={-418 + font * 1.6}>
                     Y
                 </text>
-                <g transform="translate(-392,392)">
+                <g transform={`translate(-404,${412 - font * 0.5})`}>
                     <circle r={9} fill="none" stroke="rgba(226,232,240,0.85)" strokeWidth={1.4} />
                     <circle r={2.4} />
-                    <text x={16} y={8}>
+                    <text x={14} y={font * 0.35}>
                         Z
                     </text>
                 </g>
@@ -121,23 +145,51 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label }: Props) {
                 return (
                     <g key={b.id} opacity={opacity(b.id)}>
                         {b.id === 'saturn' ? <ellipse cx={b.x} cy={b.y} rx={b.r * 2} ry={b.r * 0.7} fill="none" stroke={LOOKS.saturn.color} strokeWidth={1.4} /> : null}
-                        <circle cx={b.x} cy={b.y} r={b.r} fill={LOOKS[b.id].color} stroke={st === 'locked' || st === 'current' ? '#e2e8f0' : 'none'} strokeDasharray="2 2" strokeWidth={0.8} />
+                        <circle cx={b.x} cy={b.y} r={b.r} fill={LOOKS[b.id].color} stroke={opacity(b.id) < 1 ? '#e2e8f0' : 'none'} strokeDasharray="2 2" strokeWidth={0.8} />
                     </g>
                 );
             })}
             <circle cx={moon.x} cy={moon.y} r={moon.r} fill={LOOKS.moon.color} opacity={opacity('moon')} />
             {[...bodies, moon]
-                .filter((b) => states[b.id] === 'current')
-                .map((b) => (
-                    <circle key={`c-${b.id}`} cx={b.x} cy={b.y} r={b.r + 6} fill="none" stroke="#38bdf8" strokeWidth={1.6} className="motion-safe:animate-pulse" />
-                ))}
-            <g textAnchor="middle" fill="#e2e8f0" className="text-[32px] lg:text-[15px]">
+                .filter((b) => states[b.id] === 'current' || states[b.id] === 'waiting')
+                .map((b) =>
+                    states[b.id] === 'current' ? (
+                        <circle key={`c-${b.id}`} cx={b.x} cy={b.y} r={b.r + 6} fill="none" stroke="#38bdf8" strokeWidth={1.6} className="motion-safe:animate-pulse" />
+                    ) : (
+                        <circle key={`c-${b.id}`} cx={b.x} cy={b.y} r={b.r + 6} fill="none" stroke="#94a3b8" strokeWidth={1.4} strokeDasharray="3 3" />
+                    )
+                )}
+            <g fill="#e2e8f0" fontSize={font}>
                 {labels.map((l) => (
-                    <text key={l.id} x={l.x} y={l.y} textAnchor={l.anchor} opacity={opacity(l.id) < 1 ? 0.7 : 1} stroke="#020617" strokeWidth={4} paintOrder="stroke">
-                        {names[l.id]}
+                    <text key={l.id} x={l.x} y={l.y} textAnchor={l.anchor} opacity={opacity(l.id as BodyId) < 1 ? 0.75 : 1} stroke="#020617" strokeWidth={font / 4} paintOrder="stroke">
+                        {names[l.id as BodyId]}
                     </text>
                 ))}
             </g>
+            {/* Tap a planet to show its name when there was no room for it. */}
+            {bodies.map((b) => (
+                <circle
+                    key={`t-${b.id}`}
+                    cx={b.x}
+                    cy={b.y}
+                    r={Math.max(b.r, px(14))}
+                    fill="transparent"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={names[b.id]}
+                    aria-pressed={picked === b.id}
+                    className="cursor-pointer outline-none"
+                    onClick={() => setPicked((p) => (p === b.id ? null : b.id))}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setPicked((p) => (p === b.id ? null : b.id));
+                        }
+                    }}
+                >
+                    {shown.has(b.id) ? null : <title>{names[b.id]}</title>}
+                </circle>
+            ))}
         </svg>
     );
 }

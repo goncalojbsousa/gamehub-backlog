@@ -346,6 +346,8 @@ function BotTurn({
     const why = (w: FinderWhy) =>
         w === 'topic' ? t('finder.why.topic', { topic: reply.rest }) : w.startsWith('skill.') ? t(sayKey(w)) : t(`finder.why.${w}` as TranslationKey);
     const follow = understood ? nextValues(reply.values, 3) : (['mood.chill', 'time.short', 'company.two'] as AskValue[]);
+    // S13 · A kind asked for that no game shown is of: said plainly, never papered over.
+    const missing = reply.picks.length ? missingKinds(reply) : [];
 
     return (
         <div className="space-y-2">
@@ -369,6 +371,14 @@ function BotTurn({
                     </div>
                 )}
                 <Typed text={intro} on={typing} onDone={onTyped} />
+                {!typing &&
+                    missing.map((v) => (
+                        <p key={v} className="mt-1.5 text-xs text-color_text_sec">
+                            {v === 'genre.shooter' && reply.picks.some((p) => p.why.includes('genre.action'))
+                                ? t('finder.noShooter')
+                                : t('finder.missing', { kind: label(v) })}
+                        </p>
+                    ))}
                 {reply.ai && <p className="mt-1.5 text-[10px] text-color_text_sec">{t('chat.aiLabel')}</p>}
             </BotBubble>
 
@@ -430,4 +440,9 @@ function BotTurn({
             )}
         </div>
     );
+}
+
+/** S13 · The kinds of game the question named that none of the games shown is of. */
+export function missingKinds(reply: Pick<FinderReply, 'values' | 'picks'>): AskValue[] {
+    return reply.values.filter((v) => v.startsWith('genre.') && !reply.picks.some((p) => p.why.includes(v)));
 }

@@ -3439,6 +3439,80 @@ const es: Catalogue = {
         "récords batidos",
 
     // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    "s13.board.you":
+        "Tú",
+    "finder.say.genre.racing":
+        "Carreras",
+    "finder.say.genre.shooter":
+        "Disparos",
+    "finder.say.genre.action":
+        "Acción",
+    "finder.say.genre.sports":
+        "Deportes",
+    "finder.say.genre.adventure":
+        "Aventura",
+    "finder.why.genre.racing":
+        "Juego de carreras",
+    "finder.why.genre.shooter":
+        "Disparos, sin sangre",
+    "finder.why.genre.action":
+        "Juego de acción",
+    "finder.why.genre.sports":
+        "Juego de deportes",
+    "finder.why.genre.adventure":
+        "Aventura por niveles",
+    "finder.missing":
+        "Aún no hay un juego de {kind} que encaje con lo demás.",
+    "finder.noShooter":
+        "Aún no hay un juego de disparos que encaje. Estos son los de acción más parecidos.",
+    "s13.sample":
+        "Ejemplo",
+    "s13.play":
+        "Jugar a {game}",
+    "s13.signInKeep":
+        "Inicia sesión para conservar los retos en todos tus dispositivos",
+    "s13.mych.startTitle":
+        "Reta a un amigo en 3 pasos",
+    "s13.mych.step1":
+        "Juega a un juego de Game9K con puntuación.",
+    "s13.mych.step2":
+        "En la tarjeta de resultado, toca “Retar”.",
+    "s13.mych.step3":
+        "Envía el enlace. Tus amigos juegan al mismo juego para superar tu puntuación.",
+    "s13.mych.orPick":
+        "O elige otro juego",
+    "s13.mych.sampleTitle":
+        "Esta página cuando tengas retos",
+    "s13.mych.sampleNote":
+        "Es un ejemplo, no son puntuaciones de nadie.",
+    "s13.skills.find":
+        "Buscar juegos de {skill}",
+    "s13.time.goalTitle":
+        "Meta diaria",
+    "s13.time.goalAsk":
+        "¿Cuánto quieres jugar cada día?",
+    "s13.time.left":
+        "Faltan {n} min para la meta de hoy.",
+    "s13.time.reached":
+        "Meta de hoy cumplida. Descansa un poco la vista.",
+    "s13.time.goalOff":
+        "Sin meta",
+    "s13.time.goalNote":
+        "Se guarda en este dispositivo. No bloquea nada; es solo para que lo sigas tú.",
+    "s13.time.ofGoal":
+        "Meta: {n} min",
+    "s13.board.sampleTitle":
+        "Así se ve una tabla de grupo",
+    "s13.board.player":
+        "Jugador {name}",
+    "s13.board.sampleNote":
+        "Los demás nombres y puntos son ejemplos. La línea en negrita es tu puntuación real en este dispositivo.",
+    "s13.board.howTitle":
+        "Suma puntos hoy",
+    "s13.board.how":
+        "Cada partida de hoy da +10 puntos (hasta +50) y completar el reto, +100. Sumas puntos sin iniciar sesión; se guardan en este dispositivo.",
+    "s13.board.playToday":
+        "Jugar el reto de hoy",
 
     // ── S14 Game hành động, đua xe: thêm khoá của S14 ngay dưới dòng này ──
 
@@ -4579,6 +4653,12 @@ const es: Catalogue = {
         "Reto actual",
     "j2.state.locked":
         "Aún no conseguido",
+    "j2.state.waiting":
+        "Próximamente",
+    "j2.state.waitingOn":
+        "Próximamente · previsto el {date}",
+    "j2.tapHint":
+        "Toca un planeta para ver su nombre.",
     "j2.view3d":
         "Ver en 3D",
     "j2.view2d":
@@ -4663,6 +4743,160 @@ const es: Catalogue = {
         "La luz del Sol tarda unos 8 minutos en llegar a la Tierra.",
 
     // ── J3 Trang hành trình, chia sẻ, trang chủ: thêm khoá của J3 ngay dưới dòng này ──
+    "j3.motto":
+        "Un mundo en el corazón o en la mente",
+    "j3.born":
+        "¡{name} ya tiene su propia Tierra! Invita a tus amigos a subir a la nave.",
+    "j3.stage.earth":
+        "Tierra",
+    "j3.stage.moon":
+        "Luna",
+    "j3.stage.mars":
+        "Marte",
+    "j3.stage.venus":
+        "Venus",
+    "j3.stage.mercury":
+        "Mercurio",
+    "j3.stage.jupiter":
+        "Júpiter",
+    "j3.stage.saturn":
+        "Saturno",
+    "j3.stage.uranus":
+        "Urano",
+    "j3.stage.neptune":
+        "Neptuno",
+    "j3.stage.sun":
+        "Sol",
+    "j3.chip.earth":
+        "¡La Tierra está lista! Viento, lluvia, árboles y aldea ya funcionan juntos.",
+    "j3.chip.moon":
+        "¡La Luna entra en la colección! Su gravedad es solo cerca de 1/6 de la terrestre.",
+    "j3.chip.mars":
+        "Marte es rojo por el polvo de óxido de hierro. ¡Nuestra nave lo consiguió!",
+    "j3.chip.venus":
+        "Venus supera los 400 °C por su espeso aire de CO₂. ¡Conseguido!",
+    "j3.chip.mercury":
+        "Mercurio es el más cercano al Sol; su año dura solo 88 días. ¡En la colección!",
+    "j3.chip.jupiter":
+        "Júpiter es el planeta más grande. ¡La Gran Mancha Roja es una tormenta gigante!",
+    "j3.chip.saturn":
+        "Los anillos de Saturno son hielo y roca. ¡Nuestra nave lo consiguió!",
+    "j3.chip.uranus":
+        "Urano está inclinado casi 98°, como si rodara alrededor del Sol. ¡Etapa lista!",
+    "j3.chip.neptune":
+        "Neptuno tiene los vientos más fuertes del sistema solar. ¡Conseguido!",
+    "j3.chip.sun":
+        "El Sol es nuestra estrella más cercana. ¡Toda la temporada 1 está lista!",
+    "j3.road.done":
+        "completada",
+    "j3.road.current":
+        "en camino",
+    "j3.road.waiting":
+        "en construcción",
+    "j3.road.later":
+        "aún no",
+    "j3.hub.title":
+        "Viaje por el sistema solar",
+    "j3.hub.stageOf":
+        "Etapa {n}/{total}",
+    "j3.hub.seasonDone":
+        "¡Temporada 1 completa: todo el sistema solar!",
+    "j3.hub.seasonDoneNote":
+        "La temporada 2 lleva la nave a la Vía Láctea. Los XP se siguen sumando.",
+    "j3.hub.building":
+        "La nave se está construyendo para {stage}",
+    "j3.hub.buildingDate":
+        "Prevista para el {date}. Los XP se suman y cuentan en cuanto se abra.",
+    "j3.hub.buildingSoon":
+        "La nueva etapa abre pronto. Los XP se siguen sumando.",
+    "j3.hub.challengeEarth":
+        "Reto: abrir toda la Tierra",
+    "j3.hub.challenge":
+        "Reto: conseguir {stage}",
+    "j3.hub.ruleGroup":
+        "{xp} XP por persona · se cuentan {n} personas",
+    "j3.hub.ruleSolo":
+        "Nave de una persona: {xp} XP para esta etapa",
+    "j3.hub.xp":
+        "{have} / {target} XP",
+    "j3.hub.play":
+        "Juega para sumar XP",
+    "j3.hub.road":
+        "El camino de 10 etapas",
+    "j3.hub.collection":
+        "Colección",
+    "j3.hub.collectionNone":
+        "Vacía por ahora. Termina la Tierra y será el primer planeta aquí.",
+    "j3.hub.system":
+        "Ver el sistema solar en posiciones reales",
+    "j3.hub.passport":
+        "Pasaporte",
+    "j3.passport.title":
+        "Pasaporte · 10 sellos",
+    "j3.passport.count":
+        "{n}/{total} sellos",
+    "j3.passport.share":
+        "Compartir",
+    "j3.share.opening":
+        "Abriendo el viaje por el sistema solar…",
+    "j3.share.me":
+        "Yo",
+    "j3.share.family":
+        "Mi familia",
+    "j3.share.group":
+        "El grupo {name}",
+    "j3.share.text":
+        "¡{who} terminó de explorar {stage} · etapa {n}/{total} en Game9K! Un mundo en el corazón o en la mente.",
+    "j3.moment.skip":
+        "Saltar",
+    "j3.moment.stage":
+        "Etapa {n}/{total}",
+    "j3.moment.title":
+        "¡{stage} conseguido!",
+    "j3.moment.orderGroup":
+        "El grupo n.º {n} en terminar esta etapa",
+    "j3.moment.orderFamily":
+        "La familia n.º {n} en terminar esta etapa",
+    "j3.moment.orderSolo":
+        "La nave individual n.º {n} en terminar esta etapa",
+    "j3.moment.signal":
+        "Una señal de {stage} parpadea…",
+    "j3.moment.signalEnd":
+        "Más allá del sistema solar, te espera la temporada 2…",
+    "j3.moment.share":
+        "Compartir la tarjeta",
+    "j3.moment.review":
+        "Volver a ver {stage}",
+    "j3.moment.continue":
+        "Continuar",
+    "j3.me.title":
+        "Tu nave",
+    "j3.me.firstStep":
+        "Termina una partida y tu nave gana sus primeros XP. Sin cuenta.",
+    "j3.me.groups":
+        "Naves de tus grupos",
+    "j3.me.groupsNone":
+        "Únete a un grupo de amigos o de familia para tener también una nave de grupo.",
+    "j3.me.groupsCta":
+        "Grupos de amigos",
+    "j3.me.family":
+        "Familia · {n} personas",
+    "j3.me.friends":
+        "Amigos · {n} personas",
+    "j3.group.title":
+        "El viaje de {name}",
+    "j3.err.load":
+        "No se pudo cargar el viaje. Reinténtalo o juega primero.",
+    "j3.err.retry":
+        "Reintentar",
+    "j3.home.title":
+        "Tu nave · Viaje por el sistema solar",
+    "j3.home.line":
+        "Etapa {n}/{total} · {stage}",
+    "j3.home.fresh":
+        "¡Acabas de conseguir {stage}! Toca para verlo.",
+    "j3.home.goal":
+        "Reto actual",
 
     // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":

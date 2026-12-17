@@ -6,6 +6,8 @@ import { requestBase, shareCopy, shareGame } from '@/src/lib/share/meta';
 import { loadFont, loadImage } from '@/src/lib/og/assets';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapImage } from '@/src/lib/recap/card';
+import { journeyCard } from '@/src/lib/share/journey';
+import { journeyImage } from './journey-image';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -17,6 +19,10 @@ export default async function Image({ params }: { params: Promise<{ code: string
     if (link?.kind === 'RECAP') {
         const shared = await recapForShare(code).catch(() => null);
         if (shared) return recapImage(shared.recap, shared.nickname, 'og');
+    }
+    if (link?.kind === 'JOURNEY') {
+        const card = await journeyCard(link.score, link.nickname).catch(() => null);
+        if (card) return journeyImage(card, size);
     }
     const game = await shareGame(link);
     const copy = await shareCopy(link);
