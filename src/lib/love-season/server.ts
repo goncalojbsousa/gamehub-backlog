@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" on the server (docs/nghiep-vu/28-mua-yeu-thuong.md).
+ * "Mùa Giáng Sinh" on the server (docs/nghiep-vu/28-mua-giang-sinh.md).
  *
  *  - Progress is read from what players already do: rounds ("PlayerDay"), games played per day
  *    ("PlayerGameDay": a first round of a game, two members on the same game the same day), members

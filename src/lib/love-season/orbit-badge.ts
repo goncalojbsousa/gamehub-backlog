@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" · chapter 3 (Theo ngôi sao) links to the orbit lab /journey/system/lab, built in
+ * "Mùa Giáng Sinh" · chapter 3 (Theo ngôi sao) links to the orbit lab /journey/system/lab, built in
  * another branch, with its badge "Nhà quỹ đạo". This file is the one place that reads that badge.
  * The badge is shown next to a player's chapter 3 as an extra; it is NOT needed to complete the
  * chapter (5 of 8 days of "3 tin, 1 tin sai" is).

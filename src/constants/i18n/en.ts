@@ -5155,9 +5155,9 @@ const en: Catalogue = {
     "love.sources.body":
         "Solstice, perihelion and eclipse times: computed by the sky-appointment code (NASA JPL orbital elements; NASA GSFC eclipse tables). Meteor shower: IMO calendar.",
     "badge.loveSeason.name":
-        "Season of Kindness",
+        "Christmas Season",
     "badge.loveSeason.desc":
-        "Complete all three chapters of the Season of Kindness (21 Dec 2026 – 10 Jan 2027).",
+        "Complete all three chapters of the Christmas Season (21 Dec 2026 – 10 Jan 2027).",
     "love.quiz.prompt":
         "Which one is wrong?",
     "love.quiz.today":
@@ -5185,9 +5185,9 @@ const en: Catalogue = {
     "love.kicker":
         "Event 21 Dec – 10 Jan",
     "love.title":
-        "Season of Kindness",
+        "Christmas Season",
     "love.tagline":
-        "Three weeks from the winter solstice to the end of the Christmas season. Each week, one good thing to do with friends and family: light up, care for each other, look up at the sky.",
+        "Three weeks from the winter solstice to 10 January. Each week, one good thing to do with friends and family: light up, care for each other, look up at the sky.",
     "love.welcome":
         "Everyone is welcome, whatever they believe: all it takes is wanting to play together.",
     "love.diagram":
@@ -5205,7 +5205,7 @@ const en: Catalogue = {
     "love.ch1.title":
         "Light",
     "love.ch1.days":
-        "Solstice · Christmas",
+        "Solstice · the longest night (22 Dec) · Christmas Eve (24 Dec)",
     "love.ch1.goal":
         "Each round of any game lights a spark, at most {cap} per person a day (Christmas event games count too). With enough sparks the star and lights on your group's planet shine.",
     "love.ch1.message":
@@ -5225,7 +5225,7 @@ const en: Catalogue = {
     "love.ch3.title":
         "Follow the star",
     "love.ch3.days":
-        "Epiphany 3 Jan · end of the Christmas season 10 Jan",
+        "From 3 Jan · the Earth closest to the Sun",
     "love.ch3.goal":
         "Each day, 3 pieces of news about the sky; 1 is wrong. Pick it, then read the answer with its source. Take part on {need} of 8 days to complete it; right or wrong both count.",
     "love.ch3.message":
@@ -5241,17 +5241,17 @@ const en: Catalogue = {
     "love.noGroup":
         "You're taking part on your own. Make a group with friends or family to light up together.",
     "love.done.title":
-        "Season of Kindness complete",
+        "Christmas Season complete",
     "love.done.body":
-        "You have the Season of Kindness badge. The Earth of a group with all three chapters gets a star ⭐.",
+        "You have the Christmas Season badge. The Earth of a group with all three chapters gets a star ⭐.",
     "love.decor":
-        "Season of Kindness star",
+        "Christmas Season star",
     "love.next.title":
         "See you again: the night of Tết's first day",
     "love.share":
         "Share this chapter",
     "love.shareText":
-        "We just completed “{name}” in the Season of Kindness on Game9K!",
+        "We just completed “{name}” in the Christmas Season on Game9K!",
     "love.banner.before":
         "Starts on the solstice night, 21 Dec",
     "love.banner.open":
@@ -5260,6 +5260,14 @@ const en: Catalogue = {
         "See the whole event",
     "love.quiz.closed":
         "The Follow the star chapter is closed; read again the answers of the days you did.",
+    "love.daily":
+        "Daily games of the Christmas Season",
+    "love.daily.body":
+        "18–31 Dec: one selected game each day, with its own badge. Rounds there also light sparks for the Light chapter.",
+    "love.daily.open":
+        "See today's game",
+    "love.season.link":
+        "Part of the Christmas Season: Light, Care for each other, Follow the star",
 };
 
 export default en;

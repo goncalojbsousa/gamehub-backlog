@@ -4,7 +4,7 @@ import { CHAPTERS } from '@/src/lib/love-season/campaign';
 import { SEASON_TITLE, type SeasonCard } from '@/src/lib/love-season/copy';
 
 /**
- * "Mùa Yêu Thương" · the picture of a chapter card (1200×630): three lamps, the shared chapter's
+ * "Mùa Giáng Sinh" · the picture of a chapter card (1200×630): three lamps, the shared chapter's
  * lamp lit, its message in plain words (never a quotation, luật A6). Drawn, no photo to fetch.
  */
 export async function seasonImage(card: SeasonCard, size: { width: number; height: number }) {

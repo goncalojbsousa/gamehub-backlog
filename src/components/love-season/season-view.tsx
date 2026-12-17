@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * /events/mua-yeu-thuong: the event page. Phone first: the lamps and the chapter running now come
+ * /events/mua-giang-sinh: the event page. Phone first: the lamps and the chapter running now come
  * first; past chapters fold into a short card; chapters to come show when they open. On a laptop the
  * lamps, the progress and the sky moments stay in a side column next to the chapters.
  *
@@ -32,6 +32,8 @@ import { SeasonDiagram } from './season-diagram';
 import { useCampaignNow, useLoveSeason } from './use-campaign';
 import { QuizPanel } from './quiz-panel';
 import { CHIP, DAYS, MESSAGE, TITLE } from './labels';
+import { CHRISTMAS_2026 } from '@/src/lib/events/seasonal';
+import { vnDayAt } from '@/src/lib/love-season/campaign';
 
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
 
@@ -250,6 +252,19 @@ export function SeasonView({ moments, tet }: { moments: SkyMoment[]; tet: SkyMom
                         <SeasonDiagram done={done} names={names} label={t('love.diagram')} />
                         <p className="mt-1 text-center text-sm font-semibold text-amber-100">{t('love.count', { n: doneCount(done) })}</p>
                     </section>
+
+                    {/* "Giáng Sinh 2026" (18–31/12) is the season's daily games: linked, not repeated. */}
+                    {now !== null && vnDayAt(now) <= CHRISTMAS_2026.end ? (
+                        <section aria-labelledby="ls-daily" className="rounded-2xl border border-emerald-500/50 bg-emerald-500/5 p-4">
+                            <h2 id="ls-daily" className="font-bold text-color_text">
+                                🎄 {t('love.daily')}
+                            </h2>
+                            <p className="mt-1 text-sm text-color_text_sec">{t('love.daily.body')}</p>
+                            <Link href={`/events/${CHRISTMAS_2026.slug}`} className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:opacity-90">
+                                {t('love.daily.open')} ›
+                            </Link>
+                        </section>
+                    ) : null}
 
                     {failed ? (
                         <div className="rounded-2xl border border-border_detail p-4 text-sm text-color_text">

@@ -64,8 +64,8 @@ export function EventsHub({ picks, initialDay }: { picks: Record<string, PlayCom
                 <p className="mt-2 max-w-2xl text-color_text_sec">{t('events.subtitle')}</p>
             </header>
 
-            {/* "Mùa Yêu Thương" (18/12 → 10/01): a three-week event of its own, so it is a strip here. */}
-            <SeasonBanner initialDay={initialDay} className="mb-6" />
+            {/* "Mùa Giáng Sinh" (18/12 → 10/01): the main card while it runs; "Giáng Sinh 2026" (its daily games) comes below it. */}
+            <SeasonBanner initialDay={initialDay} className="mb-6" big />
 
             {headline && headlineGame ? <SeasonFeatureCard event={headline.event} feature={headline.feature} title={headlineGame.title} where="events" /> : null}
 

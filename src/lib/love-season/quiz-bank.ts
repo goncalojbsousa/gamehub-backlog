@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" · chapter 3, "Theo ngôi sao" (3 tin, 1 tin sai): the question bank. SERVER ONLY: it holds the
+ * "Mùa Giáng Sinh" · chapter 3, "Theo ngôi sao" (3 tin, 1 tin sai): the question bank. SERVER ONLY: it holds the
  * answers, and an answer leaves the server only after the player picked (tests/player/
  * client-bundle.test.ts keeps this file out of every browser bundle).
  *
@@ -269,22 +269,21 @@ export const BANK: readonly (readonly [QuizSet, QuizSet, QuizSet])[] = [
             source: NASA('sun/facts/', 'NASA · Sun facts'),
         },
     ],
-    // Ngày 7 · Giao hội và "ngôi sao Bêlem" (giả thuyết)
+    // Ngày 7 · Sao mới, giao hội, hành tinh "lang thang"
     [
         {
-            id: 'd7-bethlehem',
+            id: 'd7-supernova',
             statements: [
-                t('Một giả thuyết của Kepler: năm 7 TCN, Sao Mộc và Sao Thổ giao hội ba lần trong chòm Song Ngư.', 'One hypothesis, from Kepler: in 7 BC Jupiter and Saturn met three times in the sky, in Pisces.'),
-                t('Các nhà khoa học đã chứng minh chắc chắn "ngôi sao Bêlem" là sao chổi Halley.', 'Scientists have proved for sure that the "star of Bethlehem" was Halley\'s Comet.'),
-                t('"Giao hội" là khi hai hành tinh trông rất gần nhau trên bầu trời, dù thật ra cách nhau rất xa.', 'A "conjunction" is when two planets look very close in the sky, though they are really far apart.'),
+                t('Năm 1054, các nhà thiên văn Trung Quốc ghi lại một "sao khách" sáng tới mức thấy được cả ban ngày.', 'In 1054, Chinese astronomers recorded a "guest star" so bright it could be seen in daytime.'),
+                t('Ngôi sao lớn có thể bùng sáng rất mạnh lúc cuối đời; các nhà thiên văn gọi đó là siêu tân tinh.', 'A big star can flare up hugely at the end of its life; astronomers call it a supernova.'),
+                t('Đêm nào cũng có một siêu tân tinh trong dải Ngân Hà mà ai cũng thấy bằng mắt thường.', 'Every night there is a supernova in the Milky Way that anyone can see with the naked eye.'),
             ],
-            wrong: 1,
+            wrong: 2,
             why: t(
-                'Chưa có gì được chứng minh. Về "ngôi sao Bêlem" chỉ có các GIẢ THUYẾT thiên văn: giao hội Mộc–Thổ năm 7 TCN (Kepler), một sao chổi, một sao mới bùng sáng... Halley ghé gần Mặt Trời khoảng năm 12 TCN, nên nhiều người cho là không khớp. Nhà thiên văn vẫn bàn tiếp.',
-                'Nothing has been proved. For the "star of Bethlehem" there are only astronomical HYPOTHESES: the Jupiter–Saturn conjunction of 7 BC (Kepler), a comet, a nova... Halley passed the Sun around 12 BC, which many think does not fit. Astronomers still discuss it.'
+                'Siêu tân tinh nhìn thấy bằng mắt thường trong dải Ngân Hà rất hiếm: lần gần nhất là năm 1604. "Sao khách" năm 1054 để lại Tinh vân Con Cua mà kính thiên văn vẫn chụp được. Kính hiện đại bắt được nhiều siêu tân tinh ở các thiên hà rất xa mỗi năm.',
+                'A naked-eye supernova in the Milky Way is rare: the last one was in 1604. The "guest star" of 1054 left the Crab Nebula, which telescopes still photograph. Modern telescopes catch many supernovae in far galaxies every year.'
             ),
-            source: { name: 'Royal Museums Greenwich · What was the Star of Bethlehem?', url: 'https://www.rmg.co.uk/stories/topics/what-was-star-of-bethlehem' },
-            check: t('Trên bản đồ Hệ Mặt Trời, kéo thời gian tới 21/12/2020: nhìn từ Trái Đất, Sao Mộc và Sao Thổ gần như cùng một hướng (lần "giao hội lớn" gần đây nhất).', 'On the Solar System map, move the time to 21 Dec 2020: seen from the Earth, Jupiter and Saturn point almost the same way (the latest "great conjunction").'),
+            source: { name: 'NASA · Stars', url: 'https://science.nasa.gov/universe/stars/' },
         },
         {
             id: 'd7-conjunction-touch',

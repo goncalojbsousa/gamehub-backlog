@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * "Mùa Yêu Thương" on a group page (members only): the three lamps of the group, the chapter
+ * "Mùa Giáng Sinh" on a group page (members only): the three lamps of the group, the chapter
  * running now with the group's number, and the way to the event page. Shown from the announcement
  * to a week after the end, so the finished star stays visible a little.
  */

@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" · a pretend clock for tests and screenshots only. `?at=<ISO time>` (and `?demo=<0..4>`
+ * "Mùa Giáng Sinh" · a pretend clock for tests and screenshots only. `?at=<ISO time>` (and `?demo=<0..4>`
  * for sample progress) are read only when the server was started with G9K_TEST_CLOCK=1, which is
  * never set on Vercel: in production both parameters are ignored and the real clock is used.
  * With the pretend clock nothing is written (the database keeps its own clock anyway).

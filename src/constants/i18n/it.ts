@@ -5155,9 +5155,9 @@ const it: Catalogue = {
     "love.sources.body":
         "Solstizio, perielio ed eclissi: calcolati dal codice degli appuntamenti in cielo (elementi orbitali NASA JPL; tabelle delle eclissi NASA GSFC). Sciame meteorico: calendario IMO.",
     "badge.loveSeason.name":
-        "Stagione dell'Affetto",
+        "Stagione di Natale",
     "badge.loveSeason.desc":
-        "Completa i tre capitoli della Stagione dell'Affetto (21 dic 2026 – 10 gen 2027).",
+        "Completa i tre capitoli della Stagione di Natale (21 dic 2026 – 10 gen 2027).",
     "love.quiz.prompt":
         "Quale è sbagliata?",
     "love.quiz.today":
@@ -5185,9 +5185,9 @@ const it: Catalogue = {
     "love.kicker":
         "Evento 21 dic – 10 gen",
     "love.title":
-        "Stagione dell'Affetto",
+        "Stagione di Natale",
     "love.tagline":
-        "Tre settimane dal solstizio d'inverno alla fine del tempo di Natale. Ogni settimana una cosa bella da fare con amici e famiglia: accendere luci, prendersi cura gli uni degli altri, guardare il cielo.",
+        "Tre settimane dal solstizio d'inverno al 10 gennaio. Ogni settimana una cosa bella da fare con amici e famiglia: accendere luci, prendersi cura gli uni degli altri, guardare il cielo.",
     "love.welcome":
         "Tutti sono benvenuti, qualunque cosa credano: basta voler giocare insieme.",
     "love.diagram":
@@ -5205,7 +5205,7 @@ const it: Catalogue = {
     "love.ch1.title":
         "Luce",
     "love.ch1.days":
-        "Solstizio · Natale",
+        "Solstizio · la notte più lunga (22 dic) · Vigilia di Natale (24 dic)",
     "love.ch1.goal":
         "Ogni partita a qualsiasi gioco accende una scintilla, al massimo {cap} a persona al giorno (contano anche i giochi dell'evento di Natale). Con abbastanza scintille si accendono la stella e le luci del pianeta del gruppo.",
     "love.ch1.message":
@@ -5225,7 +5225,7 @@ const it: Catalogue = {
     "love.ch3.title":
         "Seguire la stella",
     "love.ch3.days":
-        "Epifania 3 gen · fine del tempo di Natale 10 gen",
+        "Dal 3 gen · la Terra più vicina al Sole",
     "love.ch3.goal":
         "Ogni giorno 3 notizie sul cielo; 1 è sbagliata. Sceglila e leggi la spiegazione con la fonte. Partecipa {need} giorni su 8 per completarlo; giusto o sbagliato, conta.",
     "love.ch3.message":
@@ -5241,17 +5241,17 @@ const it: Catalogue = {
     "love.noGroup":
         "Stai partecipando da solo. Crea un gruppo con amici o famiglia per accendere insieme.",
     "love.done.title":
-        "Stagione dell'Affetto completata",
+        "Stagione di Natale completata",
     "love.done.body":
-        "Hai il distintivo Stagione dell'Affetto. La Terra di un gruppo con tutti e tre i capitoli riceve una stella ⭐.",
+        "Hai il distintivo Stagione di Natale. La Terra di un gruppo con tutti e tre i capitoli riceve una stella ⭐.",
     "love.decor":
-        "Stella della Stagione dell'Affetto",
+        "Stella della Stagione di Natale",
     "love.next.title":
         "A presto: la notte del primo giorno del Tết",
     "love.share":
         "Condividi questo capitolo",
     "love.shareText":
-        "Abbiamo appena completato «{name}» nella Stagione dell'Affetto su Game9K!",
+        "Abbiamo appena completato «{name}» nella Stagione di Natale su Game9K!",
     "love.banner.before":
         "Inizia la notte del solstizio, 21 dic",
     "love.banner.open":
@@ -5260,6 +5260,14 @@ const it: Catalogue = {
         "Vedi tutto l'evento",
     "love.quiz.closed":
         "Il capitolo Seguire la stella è chiuso; rileggi le risposte dei giorni fatti.",
+    "love.daily":
+        "Giochi del giorno della Stagione di Natale",
+    "love.daily.body":
+        "18–31 dic: un gioco scelto ogni giorno, con il suo distintivo. Le partite lì accendono anche scintille per il capitolo Luce.",
+    "love.daily.open":
+        "Vedi il gioco di oggi",
+    "love.season.link":
+        "Parte della Stagione di Natale: Luce, Volersi bene, Seguire la stella",
 };
 
 export default it;

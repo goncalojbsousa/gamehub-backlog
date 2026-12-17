@@ -5155,9 +5155,9 @@ const zh: Catalogue = {
     "love.sources.body":
         "冬至、近日点和日食时间：由“天象约定”代码计算（NASA JPL 轨道根数；NASA GSFC 日食表）。流星雨：IMO 日历。",
     "badge.loveSeason.name":
-        "爱的季节",
+        "圣诞季",
     "badge.loveSeason.desc":
-        "完成“爱的季节”的全部三章（2026/12/21 – 2027/1/10）。",
+        "完成“圣诞季”的全部三章（2026/12/21 – 2027/1/10）。",
     "love.quiz.prompt":
         "哪条是错的？",
     "love.quiz.today":
@@ -5185,9 +5185,9 @@ const zh: Catalogue = {
     "love.kicker":
         "活动 12月21日 – 1月10日",
     "love.title":
-        "爱的季节",
+        "圣诞季",
     "love.tagline":
-        "从冬至到圣诞季结束的三周。每周和朋友、家人一起做一件好事：点亮、彼此关爱、仰望星空。",
+        "从冬至到 1 月 10 日的三周。每周和朋友、家人一起做一件好事：点亮、彼此关爱、仰望星空。",
     "love.welcome":
         "欢迎所有人，无论信仰什么：只要愿意一起玩。",
     "love.diagram":
@@ -5205,7 +5205,7 @@ const zh: Catalogue = {
     "love.ch1.title":
         "光",
     "love.ch1.days":
-        "冬至 · 圣诞",
+        "冬至 · 一年最长的夜（12月22日）· 平安夜（12月24日）",
     "love.ch1.goal":
         "任意游戏玩一局就点亮一点光，每人每天最多 {cap} 点（圣诞活动的游戏也算）。光够了，小组星球上的星星和灯就亮起来。",
     "love.ch1.message":
@@ -5225,7 +5225,7 @@ const zh: Catalogue = {
     "love.ch3.title":
         "追随星星",
     "love.ch3.days":
-        "主显节 1月3日 · 圣诞季结束 1月10日",
+        "1月3日起 · 地球离太阳最近",
     "love.ch3.goal":
         "每天 3 条关于天空的消息，其中 1 条是错的。选出它，再看附带出处的解答。参与满 {need}/8 天即完成，对错都算。",
     "love.ch3.message":
@@ -5241,17 +5241,17 @@ const zh: Catalogue = {
     "love.noGroup":
         "你正在独自参加。和朋友或家人建个小组，一起点亮吧。",
     "love.done.title":
-        "爱的季节圆满完成",
+        "圣诞季圆满完成",
     "love.done.body":
-        "你获得了“爱的季节”徽章。完成全部三章的小组，地球上会多一颗星星 ⭐。",
+        "你获得了“圣诞季”徽章。完成全部三章的小组，地球上会多一颗星星 ⭐。",
     "love.decor":
-        "爱的季节之星",
+        "圣诞季之星",
     "love.next.title":
         "下次见：春节初一之夜",
     "love.share":
         "分享这一章",
     "love.shareText":
-        "我们在 Game9K 的“爱的季节”里完成了“{name}”！",
+        "我们在 Game9K 的“圣诞季”里完成了“{name}”！",
     "love.banner.before":
         "冬至之夜开始（12月21日）",
     "love.banner.open":
@@ -5260,6 +5260,14 @@ const zh: Catalogue = {
         "查看整个活动",
     "love.quiz.closed":
         "“追随星星”这一章已结束；可回看你做过那些天的解答。",
+    "love.daily":
+        "圣诞季每日游戏",
+    "love.daily.body":
+        "12月18–31日：每天一款精选游戏，有专属徽章。在那里玩的局数也为“光”这一章点亮光点。",
+    "love.daily.open":
+        "查看今日游戏",
+    "love.season.link":
+        "属于圣诞季：光、彼此关爱、追随星星三章",
 };
 
 export default zh;

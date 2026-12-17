@@ -5155,9 +5155,9 @@ const pt: Catalogue = {
     "love.sources.body":
         "Solstício, periélio e eclipse: calculados pelo código dos encontros no céu (elementos orbitais NASA JPL; tabelas de eclipses NASA GSFC). Chuva de meteoros: calendário IMO.",
     "badge.loveSeason.name":
-        "Temporada do Carinho",
+        "Temporada de Natal",
     "badge.loveSeason.desc":
-        "Conclua os três capítulos da Temporada do Carinho (21 dez 2026 – 10 jan 2027).",
+        "Conclua os três capítulos da Temporada de Natal (21 dez 2026 – 10 jan 2027).",
     "love.quiz.prompt":
         "Qual é a falsa?",
     "love.quiz.today":
@@ -5185,9 +5185,9 @@ const pt: Catalogue = {
     "love.kicker":
         "Evento 21 dez – 10 jan",
     "love.title":
-        "Temporada do Carinho",
+        "Temporada de Natal",
     "love.tagline":
-        "Três semanas do solstício de inverno ao fim do tempo de Natal. A cada semana, uma coisa boa para fazer com amigos e família: acender luzes, cuidar uns dos outros, olhar o céu.",
+        "Três semanas do solstício de inverno a 10 de janeiro. A cada semana, uma coisa boa para fazer com amigos e família: acender luzes, cuidar uns dos outros, olhar o céu.",
     "love.welcome":
         "Todos são bem-vindos, seja qual for a crença: basta querer jogar junto.",
     "love.diagram":
@@ -5205,7 +5205,7 @@ const pt: Catalogue = {
     "love.ch1.title":
         "Luz",
     "love.ch1.days":
-        "Solstício · Natal",
+        "Solstício · a noite mais longa (22 dez) · Véspera de Natal (24 dez)",
     "love.ch1.goal":
         "Cada rodada de qualquer jogo acende uma faísca, no máximo {cap} por pessoa por dia (os jogos do evento de Natal contam). Com faíscas suficientes, a estrela e as luzes do planeta do grupo acendem.",
     "love.ch1.message":
@@ -5225,7 +5225,7 @@ const pt: Catalogue = {
     "love.ch3.title":
         "Seguir a estrela",
     "love.ch3.days":
-        "Epifania 3 jan · fim do Natal 10 jan",
+        "A partir de 3 jan · a Terra mais perto do Sol",
     "love.ch3.goal":
         "Todo dia, 3 notícias sobre o céu; 1 é falsa. Escolha e leia a explicação com a fonte. Participe de {need} dos 8 dias para concluir; certo ou errado, conta.",
     "love.ch3.message":
@@ -5241,17 +5241,17 @@ const pt: Catalogue = {
     "love.noGroup":
         "Você está participando sozinho. Crie um grupo com amigos ou família para acender juntos.",
     "love.done.title":
-        "Temporada do Carinho completa",
+        "Temporada de Natal completa",
     "love.done.body":
-        "Você tem o emblema Temporada do Carinho. A Terra de um grupo com os três capítulos ganha uma estrela ⭐.",
+        "Você tem o emblema Temporada de Natal. A Terra de um grupo com os três capítulos ganha uma estrela ⭐.",
     "love.decor":
-        "Estrela da Temporada do Carinho",
+        "Estrela da Temporada de Natal",
     "love.next.title":
         "Até logo: a noite do primeiro dia do Tết",
     "love.share":
         "Compartilhar este capítulo",
     "love.shareText":
-        "Acabamos de concluir “{name}” na Temporada do Carinho no Game9K!",
+        "Acabamos de concluir “{name}” na Temporada de Natal no Game9K!",
     "love.banner.before":
         "Começa na noite do solstício, 21 dez",
     "love.banner.open":
@@ -5260,6 +5260,14 @@ const pt: Catalogue = {
         "Ver o evento todo",
     "love.quiz.closed":
         "O capítulo Seguir a estrela encerrou; releia as respostas dos dias que você fez.",
+    "love.daily":
+        "Jogos diários da Temporada de Natal",
+    "love.daily.body":
+        "18–31 dez: um jogo selecionado por dia, com emblema próprio. As rodadas lá também acendem faíscas para o capítulo Luz.",
+    "love.daily.open":
+        "Ver o jogo de hoje",
+    "love.season.link":
+        "Parte da Temporada de Natal: Luz, Cuidar uns dos outros, Seguir a estrela",
 };
 
 export default pt;

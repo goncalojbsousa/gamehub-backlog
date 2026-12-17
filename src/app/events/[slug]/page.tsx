@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
-import { findSeasonalEvent, SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
+import { CHRISTMAS_2026, findSeasonalEvent, SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import { playableGames } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
 import { EventView } from './event-view';
+import { SeasonParentLink } from '@/src/components/love-season/season-banner';
 
 /** Every event is known at build time; its numbers load in the browser. */
 export const generateStaticParams = () => SEASONAL_EVENTS.map(({ slug }) => ({ slug }));
@@ -33,6 +34,12 @@ export default async function EventPage({ params }: PageProps) {
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
+            {/* "Giáng Sinh 2026" is the daily-game part of "Mùa Giáng Sinh": a way back to the season. */}
+            {slug === CHRISTMAS_2026.slug ? (
+                <div className="container mx-auto max-w-5xl px-4 pt-4 lg:px-8">
+                    <SeasonParentLink />
+                </div>
+            ) : null}
             <EventView slug={slug} initialDay={vnDay()} featureTitle={featureTitle} />
             <div className="mt-16">
                 <Footer />

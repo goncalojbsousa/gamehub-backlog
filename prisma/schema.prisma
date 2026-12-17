@@ -1591,8 +1591,8 @@ model GroupAstroBoost {
   @@id([groupId, day])
 }
 
-// Sự kiện "Mùa Yêu Thương" (docs/nghiep-vu/28-mua-yeu-thuong.md;
-// prisma/migrations/20270107090000_mua_yeu_thuong). Server only; time rules use the database clock.
+// Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md;
+// prisma/migrations/20270107090000_mua_giang_sinh). Server only; time rules use the database clock.
 // A chapter belongs to a group or to a player alone, never both (partial unique indexes in SQL).
 // FKs to Player/FriendGroup exist in SQL only, so the shared models stay untouched.
 model LoveSeasonChapter {

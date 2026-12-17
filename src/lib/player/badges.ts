@@ -23,7 +23,7 @@ export interface BadgeStats {
     tet2027Days?: number;
     /** A2 · "Tôi đã ở đó": astronomy moments the player was at (3D scene open within ±10 minutes). */
     astroMoments?: number;
-    /** "Mùa Yêu Thương": chapters done (0..3); absent before the event starts. */
+    /** "Mùa Giáng Sinh": chapters done (0..3); absent before the event starts. */
     loveSeasonChapters?: number;
 }
 
@@ -51,7 +51,7 @@ const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: k
     { id: 'tet2027', tiers: [10], metric: 'tet2027Days' },
     // A2: anyone who keeps the appointment gets it; listed once the server sends its number.
     { id: 'astroThere', tiers: [1, 3, 10], metric: 'astroMoments' },
-    // "Mùa Yêu Thương": the three chapters; listed once the event has started.
+    // "Mùa Giáng Sinh": the three chapters; listed once the event has started.
     { id: 'loveSeason', tiers: [3], metric: 'loveSeasonChapters' },
 ];
 

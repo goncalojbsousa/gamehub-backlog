@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" · the real sky moments that go with the chapters. Never invented: each moment is
+ * "Mùa Giáng Sinh" · the real sky moments that go with the chapters. Never invented: each moment is
  * worked out by src/lib/astro (computeEvents, the same code as "Hẹn giờ thiên văn") or taken from a
  * named source. All of them are optional: finishing a chapter never needs anyone to be awake at a
  * given minute. Pure; the page computes it on the server and sends the result.

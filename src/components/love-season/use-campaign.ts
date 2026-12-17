@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * "Mùa Yêu Thương" · the player's progress (GET /api/love-season) and a clock that follows the
+ * "Mùa Giáng Sinh" · the player's progress (GET /api/love-season) and a clock that follows the
  * server's. `?at=` and `?demo=` are passed on to the API, which honours them only on a test server
  * (G9K_TEST_CLOCK=1); in production they change nothing.
  */

@@ -1,17 +1,17 @@
 /**
- * "Mùa Yêu Thương" · Vietnamese text for link previews (crawlers send no language) and the share
+ * "Mùa Giáng Sinh" · Vietnamese text for link previews (crawlers send no language) and the share
  * card. The page uses the `love.*` strings of the 12 languages. Messages are the gist in plain words:
- * never a verbatim quotation of scripture, never a chapter and verse (luật A6).
+ * never a verbatim quotation, never a chapter and verse (luật A6).
  */
 
 import { chapterOf } from './campaign';
 
-export const SEASON_TITLE = 'Mùa Yêu Thương';
+export const SEASON_TITLE = 'Mùa Giáng Sinh';
 
 export const SEASON_META = {
-    title: 'Mùa Yêu Thương (21/12 – 10/01) — Game9K',
+    title: 'Mùa Giáng Sinh (21/12 – 10/01) — Game9K',
     description:
-        'Ba tuần từ Đông chí tới hết Mùa Giáng Sinh: cùng nhóm bạn và gia đình chơi game để thắp sáng hành tinh, thương nhau bằng việc làm, ngước nhìn bầu trời thật. Mời mọi người. Miễn phí, chỉ có huy hiệu và đồ trang trí, ai làm đủ cũng đạt.',
+        'Ba tuần từ Đông chí (21/12) tới 10/01: cùng nhóm bạn và gia đình chơi game để thắp sáng hành tinh, thương nhau bằng việc làm, ngước nhìn bầu trời thật. Mời mọi người. Miễn phí, chỉ có huy hiệu và đồ trang trí, ai làm đủ cũng đạt.',
 } as const;
 
 const NAMES: Record<number, string> = { 1: 'Ánh sáng', 2: 'Thương nhau', 3: 'Theo ngôi sao' };
@@ -30,7 +30,7 @@ export interface SeasonCard {
     description: string;
 }
 
-/** "Bạn của bạn đã hoàn thành “Ánh sáng” · Mùa Yêu Thương". Never a real name. */
+/** "Bạn của bạn đã hoàn thành “Ánh sáng” · Mùa Giáng Sinh". Never a real name. */
 export function seasonCopy(chapter: number, who: string | null): SeasonCard | null {
     const c = chapterOf(chapter);
     if (!c) return null;

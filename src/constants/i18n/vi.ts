@@ -5157,9 +5157,9 @@ const vi = {
     "love.sources.body":
         "Giờ Đông chí, cận nhật, nhật thực: tính bằng mã Hẹn giờ thiên văn (phần tử quỹ đạo NASA JPL; bảng nhật thực NASA GSFC). Mưa sao băng: lịch IMO.",
     "badge.loveSeason.name":
-        "Mùa Yêu Thương",
+        "Mùa Giáng Sinh",
     "badge.loveSeason.desc":
-        "Hoàn thành cả ba chặng của Mùa Yêu Thương (21/12/2026 – 10/01/2027).",
+        "Hoàn thành cả ba chặng của Mùa Giáng Sinh (21/12/2026 – 10/01/2027).",
     "love.quiz.prompt":
         "Tin nào sai?",
     "love.quiz.today":
@@ -5187,9 +5187,9 @@ const vi = {
     "love.kicker":
         "Sự kiện 21/12 – 10/01",
     "love.title":
-        "Mùa Yêu Thương",
+        "Mùa Giáng Sinh",
     "love.tagline":
-        "Ba tuần từ Đông chí tới hết Mùa Giáng Sinh. Mỗi tuần cùng nhóm bạn và gia đình làm một việc tốt: thắp sáng, thương nhau, ngước nhìn bầu trời.",
+        "Ba tuần từ Đông chí tới 10/01. Mỗi tuần cùng nhóm bạn và gia đình làm một việc tốt: thắp sáng, thương nhau, ngước nhìn bầu trời.",
     "love.welcome":
         "Mời mọi người: theo đạo nào hay không theo đạo đều được, chỉ cần muốn chơi cùng nhau.",
     "love.diagram":
@@ -5207,7 +5207,7 @@ const vi = {
     "love.ch1.title":
         "Ánh sáng",
     "love.ch1.days":
-        "Đông chí · Giáng Sinh",
+        "Đông chí · Đêm dài nhất năm (22/12) · Đêm Giáng Sinh (24/12)",
     "love.ch1.goal":
         "Mỗi lượt chơi game bất kỳ thắp một đốm sáng, tối đa {cap} đốm mỗi người mỗi ngày (game sự kiện Giáng Sinh cũng tính). Đủ đốm sáng là ngôi sao và đèn trên hành tinh của nhóm sáng lên.",
     "love.ch1.message":
@@ -5227,7 +5227,7 @@ const vi = {
     "love.ch3.title":
         "Theo ngôi sao",
     "love.ch3.days":
-        "Lễ Hiển Linh 03/01 · hết Mùa Giáng Sinh 10/01",
+        "Từ 03/01 · Trái Đất gần Mặt Trời nhất",
     "love.ch3.goal":
         "Mỗi ngày 3 tin về bầu trời, có 1 tin sai. Chọn tin sai rồi xem lời giải kèm nguồn. Tham gia đủ {need}/8 ngày là xong, đúng hay sai đều tính.",
     "love.ch3.message":
@@ -5243,17 +5243,17 @@ const vi = {
     "love.noGroup":
         "Bạn đang tham gia một mình. Lập nhóm với bạn bè hoặc gia đình để cùng thắp sáng.",
     "love.done.title":
-        "Mùa Yêu Thương trọn vẹn",
+        "Mùa Giáng Sinh trọn vẹn",
     "love.done.body":
-        "Bạn có huy hiệu Mùa Yêu Thương. Trái Đất của nhóm xong cả ba chặng có thêm ngôi sao ⭐.",
+        "Bạn có huy hiệu Mùa Giáng Sinh. Trái Đất của nhóm xong cả ba chặng có thêm ngôi sao ⭐.",
     "love.decor":
-        "Ngôi sao Mùa Yêu Thương",
+        "Ngôi sao Mùa Giáng Sinh",
     "love.next.title":
         "Hẹn gặp lại: đêm Mùng 1 Tết",
     "love.share":
         "Chia sẻ chặng này",
     "love.shareText":
-        "Nhóm mình vừa hoàn thành “{name}” trong Mùa Yêu Thương trên Game9K!",
+        "Nhóm mình vừa hoàn thành “{name}” trong Mùa Giáng Sinh trên Game9K!",
     "love.banner.before":
         "Bắt đầu đêm Đông chí, 21/12",
     "love.banner.open":
@@ -5262,6 +5262,14 @@ const vi = {
         "Xem cả sự kiện",
     "love.quiz.closed":
         "Chặng Theo ngôi sao đã khép lại; xem lại lời giải những ngày bạn đã làm.",
+    "love.daily":
+        "Game mỗi ngày của Mùa Giáng Sinh",
+    "love.daily.body":
+        "18–31/12: mỗi ngày một game tuyển chọn, có huy hiệu riêng. Lượt chơi ở đó cũng thắp đốm sáng cho chặng Ánh sáng.",
+    "love.daily.open":
+        "Xem game hôm nay",
+    "love.season.link":
+        "Thuộc Mùa Giáng Sinh: ba chặng Ánh sáng, Thương nhau, Theo ngôi sao",
 };
 
 export type TranslationKey = keyof typeof vi;

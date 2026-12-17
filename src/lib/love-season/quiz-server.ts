@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" · chapter 3 on the server. A day's set opens at its Vietnam midnight and stays
+ * "Mùa Giáng Sinh" · chapter 3 on the server. A day's set opens at its Vietnam midnight and stays
  * open until 10/01 ends (so a missed day can be done later); one answer per player per day, never
  * changed. The statements go out without the answer; which one was wrong, why, and the source go
  * out only for a day the player already answered. The database checks the days with its own clock.

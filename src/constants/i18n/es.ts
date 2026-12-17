@@ -5155,9 +5155,9 @@ const es: Catalogue = {
     "love.sources.body":
         "Solsticio, perihelio y eclipse: calculados con el código de citas del cielo (elementos orbitales NASA JPL; tablas de eclipses NASA GSFC). Lluvia de meteoros: calendario IMO.",
     "badge.loveSeason.name":
-        "Temporada del Cariño",
+        "Temporada Navideña",
     "badge.loveSeason.desc":
-        "Completa los tres capítulos de la Temporada del Cariño (21 dic 2026 – 10 ene 2027).",
+        "Completa los tres capítulos de la Temporada Navideña (21 dic 2026 – 10 ene 2027).",
     "love.quiz.prompt":
         "¿Cuál es falsa?",
     "love.quiz.today":
@@ -5185,9 +5185,9 @@ const es: Catalogue = {
     "love.kicker":
         "Evento 21 dic – 10 ene",
     "love.title":
-        "Temporada del Cariño",
+        "Temporada Navideña",
     "love.tagline":
-        "Tres semanas del solsticio de invierno al final de la temporada navideña. Cada semana, algo bueno que hacer con amigos y familia: encender luces, cuidarnos, mirar el cielo.",
+        "Tres semanas del solsticio de invierno al 10 de enero. Cada semana, algo bueno que hacer con amigos y familia: encender luces, cuidarnos, mirar el cielo.",
     "love.welcome":
         "Todos son bienvenidos, crean lo que crean: basta con querer jugar juntos.",
     "love.diagram":
@@ -5205,7 +5205,7 @@ const es: Catalogue = {
     "love.ch1.title":
         "Luz",
     "love.ch1.days":
-        "Solsticio · Navidad",
+        "Solsticio · la noche más larga (22 dic) · Nochebuena (24 dic)",
     "love.ch1.goal":
         "Cada partida de cualquier juego enciende una chispa, máximo {cap} por persona y día (los juegos del evento de Navidad cuentan). Con suficientes chispas, la estrella y las luces del planeta del grupo se encienden.",
     "love.ch1.message":
@@ -5225,7 +5225,7 @@ const es: Catalogue = {
     "love.ch3.title":
         "Seguir la estrella",
     "love.ch3.days":
-        "Epifanía 3 ene · fin de la Navidad 10 ene",
+        "Desde el 3 ene · la Tierra más cerca del Sol",
     "love.ch3.goal":
         "Cada día, 3 noticias sobre el cielo; 1 es falsa. Elígela y lee la explicación con su fuente. Participa {need} de 8 días para completarlo; aciertes o no, cuenta.",
     "love.ch3.message":
@@ -5241,17 +5241,17 @@ const es: Catalogue = {
     "love.noGroup":
         "Participas solo. Crea un grupo con amigos o familia para encender luces juntos.",
     "love.done.title":
-        "Temporada del Cariño completa",
+        "Temporada Navideña completa",
     "love.done.body":
-        "Tienes la insignia Temporada del Cariño. La Tierra de un grupo con los tres capítulos gana una estrella ⭐.",
+        "Tienes la insignia Temporada Navideña. La Tierra de un grupo con los tres capítulos gana una estrella ⭐.",
     "love.decor":
-        "Estrella de la Temporada del Cariño",
+        "Estrella de la Temporada Navideña",
     "love.next.title":
         "Hasta pronto: la noche del primer día del Tết",
     "love.share":
         "Compartir este capítulo",
     "love.shareText":
-        "¡Acabamos de completar «{name}» en la Temporada del Cariño de Game9K!",
+        "¡Acabamos de completar «{name}» en la Temporada Navideña de Game9K!",
     "love.banner.before":
         "Empieza la noche del solsticio, 21 dic",
     "love.banner.open":
@@ -5260,6 +5260,14 @@ const es: Catalogue = {
         "Ver todo el evento",
     "love.quiz.closed":
         "El capítulo Seguir la estrella se cerró; repasa las respuestas de los días que hiciste.",
+    "love.daily":
+        "Juegos diarios de la Temporada Navideña",
+    "love.daily.body":
+        "18–31 dic: un juego seleccionado cada día, con su propia insignia. Las partidas allí también encienden chispas para el capítulo Luz.",
+    "love.daily.open":
+        "Ver el juego de hoy",
+    "love.season.link":
+        "Parte de la Temporada Navideña: Luz, Cuidarnos, Seguir la estrella",
 };
 
 export default es;

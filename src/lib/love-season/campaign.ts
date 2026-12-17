@@ -1,12 +1,12 @@
 /**
- * Sự kiện "Mùa Yêu Thương" (docs/nghiep-vu/28-mua-yeu-thuong.md; chủ dự án duyệt 17/12/2026; luật
+ * Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md; chủ dự án duyệt 17/12/2026; luật
  * A6). Pure rules, safe on the client: the calendar, the three chapters, what each asks, and the
  * real sky moments that go with them.
  *
  * Three weeks from the December solstice to the end of the Christmas season, one good thing to do
  * together each week: light up (Ánh sáng), love by doing (Thương nhau), follow the star (Theo ngôi
  * sao). Everyone is invited, Christian or not. Progress counts what people do, never belief: no
- * question about belief, nothing for religious practice, no quotation of scripture. Free; rewards
+ * question about belief, nothing for religious practice, no verbatim quotation. Free; rewards
  * are badges and decorations only; nothing left to chance; nobody has to be awake at a given minute.
  *
  * The same dates live in SQL (app_private.love_season_start); tests pin both.
@@ -14,7 +14,7 @@
 
 import { countedMembers, type ShipKind } from '@/src/lib/journey/stages';
 
-export const SEASON_SLUG = 'mua-yeu-thuong';
+export const SEASON_SLUG = 'mua-giang-sinh';
 export const SEASON_PATH = `/events/${SEASON_SLUG}`;
 
 /** First and last day, Vietnam time, inclusive. */

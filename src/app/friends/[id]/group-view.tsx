@@ -353,7 +353,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                             <div className="min-w-0 sm:col-span-2 xl:col-span-1">
                                 <AstroGroupCard groupId={board.id} current={journey.data?.current ?? null} known={Boolean(journey.data)} />
                             </div>
-                            {/* "Mùa Yêu Thương" (18/12 → 17/01): the group's chapters and this week's number. */}
+                            {/* "Mùa Giáng Sinh" (18/12 → 17/01): the group's chapters and this week's number. */}
                             <div className="min-w-0 sm:col-span-2 xl:col-span-1">
                                 <LoveSeasonGroupCard groupId={board.id} />
                             </div>

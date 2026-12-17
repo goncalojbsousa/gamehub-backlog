@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" · three lamps around a star: each chapter done lights its lamp; the star in the
+ * "Mùa Giáng Sinh" · three lamps around a star: each chapter done lights its lamp; the star in the
  * middle shines once all three are done. Plain SVG, no client code.
  */
 

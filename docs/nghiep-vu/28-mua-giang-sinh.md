@@ -1,25 +1,26 @@
-# 28 · Sự kiện "Mùa Yêu Thương" (21/12/2026 → 10/01/2027)
+# 28 · Sự kiện "Mùa Giáng Sinh" (21/12/2026 → 10/01/2027)
 
-> Chủ dự án duyệt 17/12/2026, theo sứ mệnh mới (`docs/quy-tac/01-san-pham.md`) và luật A6 sửa cùng ngày (`docs/quy-tac/02-noi-dung-an-toan.md`). Thay bản trước của chiến dịch này (đã bỏ hẳn, không dùng lại chữ hay truyện nào của nó).
+> Chủ dự án duyệt 17/12/2026, theo sứ mệnh (`docs/quy-tac/01-san-pham.md`: "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau."), bảng tên mốc hiển thị ở file 01 (commit a2b6469) và luật A6 (`docs/quy-tac/02-noi-dung-an-toan.md`). Thay hai bản trước của chiến dịch này (đã bỏ hẳn, không dùng lại chữ hay truyện nào của chúng; tên tạm "Mùa Yêu Thương" cũng đã bỏ).
 >
-> Code: `src/lib/love-season/*`, `src/components/love-season/*`, trang `/events/mua-yeu-thuong`, API `/api/love-season` và `/api/love-season/quiz`. Dữ liệu: migration `20270107090000_mua_yeu_thuong`. Test: `tests/player/love-season.test.ts`, `tools/db-test/mua_yeu_thuong.test.sql`. Chữ 12 ngôn ngữ: `tools/i18n/batches/love-season.py`.
+> Code (tên thư mục nội bộ `love-season`, bảng `LoveSeason*`): `src/lib/love-season/*`, `src/components/love-season/*`, trang `/events/mua-giang-sinh`, API `/api/love-season` và `/api/love-season/quiz`. Dữ liệu: migration `20270107090000_mua_giang_sinh`. Test: `tests/player/love-season.test.ts`, `tools/db-test/mua_giang_sinh.test.sql`. Chữ 12 ngôn ngữ: `tools/i18n/batches/love-season.py`.
 
 ## 1. Ý chính
 
-Ba tuần từ Đông chí tới hết Mùa Giáng Sinh. Mỗi tuần, cùng nhóm bạn và gia đình làm một việc tốt. Tiến độ tính bằng **việc làm**: chơi cùng nhau, thử điều mới, rủ người thân.
+Ba tuần từ Đông chí (21/12) tới 10/01. Mỗi tuần, cùng nhóm bạn và gia đình làm một việc tốt. Tiến độ tính bằng **việc làm**: chơi cùng nhau, thử điều mới, rủ người thân.
 
 | Chặng | Ngày (giờ VN) | Mốc | Lời nhắn (đại ý, lời thường) |
 | --- | --- | --- | --- |
-| 1 · **Ánh sáng** 🕯️ | 21–27/12 | Đông chí 22/12 03:51 (thiên văn thật), Giáng Sinh 24–25/12 | "Đêm dài nhất rồi cũng qua. Ánh sáng đến cho mọi người." |
+| 1 · **Ánh sáng** 🕯️ | 21–27/12 | Đông chí · Đêm dài nhất năm (22/12, 03:51 thiên văn thật), Đêm Giáng Sinh (24/12) | "Đêm dài nhất rồi cũng qua. Ánh sáng đến cho mọi người." |
 | 2 · **Thương nhau** 🤝 | 28/12–02/01 | Năm mới | "Thương nhau bằng việc làm, không chỉ bằng lời." |
-| 3 · **Theo ngôi sao** ⭐ | 03–10/01 (8 ngày) | Lễ Hiển Linh CN 03/01, cận nhật 03/01 06:36, hết Mùa Giáng Sinh CN 10/01 | "Người khôn ngoan ngước nhìn bầu trời rồi lên đường tìm hiểu." |
+| 3 · **Theo ngôi sao** ⭐ | 03–10/01 (8 ngày) | "Theo ngôi sao · 03/01", Trái Đất cận nhật 03/01 06:36 | "Người khôn ngoan ngước nhìn bầu trời rồi lên đường tìm hiểu." |
 
 Trên trang: ba ngọn đèn quanh một ngôi sao; xong chặng nào, đèn chặng đó sáng; xong cả ba, ngôi sao giữa sáng.
 
 ## 2. Luật (A6 và file 02)
 
 - **Mời mọi người:** theo đạo nào hay không theo đạo đều chơi được. Trang ghi rõ điều này ngay đầu.
-- **Không trích nguyên văn Kinh Thánh, không ghi chương câu.** Lời nhắn là đại ý bằng lời thường. Test chặn mọi chuỗi có dạng chương câu (ví dụ "Ga 13,34", "Mt 2:2") trong chữ người chơi đọc, ở cả 12 ngôn ngữ.
+- **Tên hiển thị theo bảng ở file 01:** "Mùa Giáng Sinh", "Đêm Giáng Sinh", "Đông chí · Đêm dài nhất năm", "Theo ngôi sao", "Tết". Chữ người chơi thấy (trang, băng, thẻ chia sẻ, huy hiệu) **không dùng** tên lễ ("Lễ …", Hiển Linh, Mùa Chay, Phục Sinh, Ngũ Tuần), "Chúa", "Kinh Thánh" ở bất kỳ ngôn ngữ nào; test quét cả 12 ngôn ngữ. Mọi tên nằm trong bộ chữ i18n (`love.*`) để đổi một chỗ.
+- **Không trích nguyên văn, không ghi chương câu.** Lời nhắn là đại ý bằng lời thường. Test chặn mọi chuỗi có dạng chương câu (ví dụ "Ga 13,34", "Mt 2:2") trong chữ người chơi đọc, ở cả 12 ngôn ngữ.
 - **Không hỏi hay chấm điểm đức tin, không thưởng cho việc đạo, không chê đạo khác.** Ba chặng chỉ tính việc chơi game, rủ người thân, tham gia đọc tin về bầu trời. Test chặn các từ về việc đạo (cầu nguyện, đi lễ...) trong chữ người chơi đọc.
 - **Lời nhắn chỉ ở trang sự kiện, băng rôn và thẻ chia sẻ**, không bao giờ trong lúc chơi game.
 - **Miễn phí.** Chỉ có huy hiệu và đồ trang trí; ai làm đủ cũng đạt; không có gì ngẫu nhiên; không phạt. Test chặn các từ về thưởng hiện vật, bốc thăm, đặt cửa.
@@ -41,14 +42,15 @@ Cần: người lẻ 1 bước; nhóm 2 bước (nhóm tính 2 người) hoặc 
 
 **Chặng 3 · Theo ngôi sao.** Mỗi ngày 03–10/01 có **3 tin về bầu trời, 1 tin sai**. Mỗi người chọn tin sai, rồi xem lời giải kèm nguồn và gợi ý tự kiểm trên bản đồ Hệ Mặt Trời (toạ độ JPL thật; gợi ý dặn kéo thời gian tới ngày cần xem). Bộ câu của một ngày mở từ 00:00 ngày đó (đồng hồ cơ sở dữ liệu) và mở tới hết 10/01, nên lỡ một ngày vẫn làm bù được. Một câu trả lời mỗi người mỗi ngày, không sửa. **Đáp án chỉ trả về sau khi đã chọn.** Nhóm hoàn thành khi các thành viên **cộng lại tham gia đủ 5/8 ngày**, đúng hay sai đều tính (cơ sở dữ liệu kiểm lại). Chặng này có nút sang **phòng thí nghiệm quỹ đạo** `/journey/system/lab` (phiên khác làm). Huy hiệu "Nhà quỹ đạo" của phòng thí nghiệm hiện cạnh chặng 3 như **phần thêm**, không phải điều kiện; đọc qua một hàm duy nhất `hasOrbitBadge` trong `src/lib/love-season/orbit-badge.ts` (cờ `ORBIT_BADGE_READY`; chưa gắn thì chỉ hiện nút).
 
-**Kết thúc.** Đủ 3 chặng: huy hiệu **"Mùa Yêu Thương"** (`loveSeason` trong `src/lib/player/badges.ts`, tính lại từ dữ liệu mỗi lần đọc) và **ngôi sao ⭐** trên Trái Đất của nhóm có đủ 3 chặng. Khi sự kiện kết thúc (hoặc ai xong cả ba sớm) trang hé lộ **đêm Mùng 1 Tết**: nhật thực hình khuyên 22:59 ngày 06/02/2027 giờ VN (Việt Nam không thấy), trỏ sang sự kiện Tết `/events/lunar-new-year-2027`.
+**Kết thúc.** Đủ 3 chặng: huy hiệu **"Mùa Giáng Sinh"** (`loveSeason` trong `src/lib/player/badges.ts`, tính lại từ dữ liệu mỗi lần đọc) và **ngôi sao ⭐** trên Trái Đất của nhóm có đủ 3 chặng. Khi sự kiện kết thúc (hoặc ai xong cả ba sớm) trang hé lộ **đêm Mùng 1 Tết**: nhật thực hình khuyên 22:59 ngày 06/02/2027 giờ VN (Việt Nam không thấy), trỏ sang sự kiện Tết `/events/lunar-new-year-2027`.
 
 Chặng đã xong không bao giờ mất. Dữ liệu của mỗi chặng chỉ lấy trong tuần của chặng đó; dòng "đã xong" vẫn ghi được tới hết 31/01/2027.
 
 ## 4. Giao diện
 
-- `/events/mua-yeu-thuong`: ba ngọn đèn quanh ngôi sao, tiến độ từng nhóm và của riêng mình, lời nhắn và câu khoa học của Chíp mỗi chặng, chặng đang chạy đứng đầu trên điện thoại, chặng sau khoá kèm giờ mở, hẹn giờ trên trời (không bắt buộc), nguồn số liệu. Máy tính: cột trái (đèn, tiến độ, hẹn giờ) dính khi cuộn, cột phải là các chặng.
-- Băng sự kiện ở trang chủ (dưới lưới game đầu tiên) và `/events`, từ 18/12 tới 10/01.
+- `/events/mua-giang-sinh`: ba ngọn đèn quanh ngôi sao, tiến độ từng nhóm và của riêng mình, lời nhắn và câu khoa học của Chíp mỗi chặng, chặng đang chạy đứng đầu trên điện thoại, chặng sau khoá kèm giờ mở, hẹn giờ trên trời (không bắt buộc), nguồn số liệu. Máy tính: cột trái (đèn, tiến độ, hẹn giờ) dính khi cuộn, cột phải là các chặng.
+- Băng sự kiện ở trang chủ (dưới lưới game đầu tiên). Trên `/events`, Mùa Giáng Sinh là **thẻ chính** (18/12 → 10/01) và sự kiện "Giáng Sinh 2026" (`christmas-2026`, 18–31/12, game mỗi ngày) hiện bên dưới.
+- **Không tạo trùng với "Giáng Sinh 2026"**: trên trang Mùa Giáng Sinh nó là ô "Game mỗi ngày của Mùa Giáng Sinh" (tới 31/12) trỏ sang `/events/christmas-2026`; trang đó có dòng trỏ ngược về Mùa Giáng Sinh. Ngày, slug và huy hiệu `christmas2026` của sự kiện cũ không đổi. Lượt chơi game mỗi ngày cũng tính đốm sáng chặng 1.
 - Thẻ trên trang nhóm (chỉ thành viên): ba ngọn đèn của nhóm, số của tuần này, ngôi sao khi đủ. Hiện tới 17/01.
 - Thẻ chia sẻ mỗi chặng đã xong: loại link `SEASON` (`score` = số chặng) qua `/api/share` và `/s/[code]`; ảnh có ba ngọn đèn, sáng đèn của chặng được chia sẻ, kèm lời nhắn. Không bao giờ có tên thật.
 
@@ -61,17 +63,16 @@ Chặng đã xong không bao giờ mất. Dữ liệu của mỗi chặng chỉ 
 | Mưa sao băng Quadrantids | đỉnh **khoảng 3–4/1** (không ghi giờ) | Lịch mưa sao băng IMO |
 | Nhật thực hình khuyên (Tết) | 06/02/2027 22:59 | Bảng NASA GSFC (Espenak) trong `src/lib/astro/eclipses.ts` |
 
-Ngày lễ: Giáng Sinh 25/12; Lễ Hiển Linh mừng Chủ nhật 03/01/2027 và hết Mùa Giáng Sinh Chủ nhật 10/01/2027 (lịch phụng vụ tại Việt Nam, theo brief của chủ dự án). Trục Trái Đất nghiêng 23,44°.
+Mốc hiển thị: Đêm Giáng Sinh 24/12; "Theo ngôi sao · 03/01"; sự kiện kết thúc 10/01/2027 (theo bảng tên ở file 01). Trục Trái Đất nghiêng 23,44°.
 
 ## 6. Ngân hàng câu hỏi chặng 3
 
 Code: `src/lib/love-season/quiz-bank.ts` (chỉ ở máy chủ; test `client-bundle` chặn nó khỏi trình duyệt). 8 ngày × 3 bộ, mỗi bộ 3 tin, đúng 1 tin sai, có lời giải, nguồn và (khi xem được) cách tự kiểm trên bản đồ Hệ Mặt Trời.
 
-- **Chỉ về bầu trời thật**: Mặt Trời, Mặt Trăng, các hành tinh, sao băng, giao hội, sao chổi, Đông chí. Không có bộ nào về sự sống ngoài Trái Đất (test chặn).
-- **"Ngôi sao Bêlem" chỉ là giả thuyết**: bộ `d7-bethlehem` nói rõ chưa có gì được chứng minh (Kepler và giao hội Mộc–Thổ năm 7 TCN, sao chổi, sao mới...). Test buộc lời giải có chữ "giả thuyết".
+- **Chỉ về bầu trời thật**: Mặt Trời, Mặt Trăng, các hành tinh, sao băng, giao hội, sao chổi, siêu tân tinh, Đông chí. Không có bộ nào về sự sống ngoài Trái Đất, cũng không có giả thuyết "ngôi sao" trong tích truyện nào (test chặn).
 - **Chọn bộ theo ngày, cố định, không ngẫu nhiên:** ngày thứ *i* dùng bộ 0 của ngày đó; bộ 1 và 2 là dự phòng, đổi tay qua bảng `SWAP` nếu phát hiện một bộ chưa rõ trước ngày của nó. Mỗi câu trả lời lưu số bộ của nó.
 - Câu tiếng Việt và tiếng Anh; 10 ngôn ngữ còn lại hiện bản tiếng Anh kèm một dòng ghi chú.
-- Nguồn: link NASA dạng `science.nasa.gov/<thiên thể>/facts/`, Voyager... PM đã dò qua tìm kiếm web; link IAU đã thay bằng trang kết quả biểu quyết 2006. **Chưa dò:** `science.nasa.gov/solar-system/comets/`, `science.nasa.gov/solar-system/meteors-meteorites/` và trang Royal Museums Greenwich về ngôi sao Bêlem; cần mở thử trước 03/01.
+- Nguồn: link NASA dạng `science.nasa.gov/<thiên thể>/facts/`, Voyager... PM đã dò qua tìm kiếm web; link IAU đã thay bằng trang kết quả biểu quyết 2006. **Chưa dò:** `science.nasa.gov/solar-system/comets/`, `science.nasa.gov/solar-system/meteors-meteorites/`, `science.nasa.gov/universe/stars/`; cần mở thử trước 03/01.
 
 ### Ngày 1 · 03/01
 
@@ -237,14 +238,13 @@ Code: `src/lib/love-season/quiz-bank.ts` (chỉ ở máy chủ; test `client-bun
 
 ### Ngày 7 · 09/01
 
-**Bộ 0 (dùng)** · `d7-bethlehem`
+**Bộ 0 (dùng)** · `d7-supernova`
 
-- A. Một giả thuyết của Kepler: năm 7 TCN, Sao Mộc và Sao Thổ giao hội ba lần trong chòm Song Ngư.
-- B. Các nhà khoa học đã chứng minh chắc chắn "ngôi sao Bêlem" là sao chổi Halley. **← tin sai**
-- C. "Giao hội" là khi hai hành tinh trông rất gần nhau trên bầu trời, dù thật ra cách nhau rất xa.
-- Lời giải: Chưa có gì được chứng minh. Về "ngôi sao Bêlem" chỉ có các GIẢ THUYẾT thiên văn: giao hội Mộc–Thổ năm 7 TCN (Kepler), một sao chổi, một sao mới bùng sáng... Halley ghé gần Mặt Trời khoảng năm 12 TCN, nên nhiều người cho là không khớp. Nhà thiên văn vẫn bàn tiếp.
-- Nguồn: Royal Museums Greenwich · What was the Star of Bethlehem? — https://www.rmg.co.uk/stories/topics/what-was-star-of-bethlehem
-- Tự kiểm: Trên bản đồ Hệ Mặt Trời, kéo thời gian tới 21/12/2020: nhìn từ Trái Đất, Sao Mộc và Sao Thổ gần như cùng một hướng (lần "giao hội lớn" gần đây nhất).
+- A. Năm 1054, các nhà thiên văn Trung Quốc ghi lại một "sao khách" sáng tới mức thấy được cả ban ngày.
+- B. Ngôi sao lớn có thể bùng sáng rất mạnh lúc cuối đời; các nhà thiên văn gọi đó là siêu tân tinh.
+- C. Đêm nào cũng có một siêu tân tinh trong dải Ngân Hà mà ai cũng thấy bằng mắt thường. **← tin sai**
+- Lời giải: Siêu tân tinh nhìn thấy bằng mắt thường trong dải Ngân Hà rất hiếm: lần gần nhất là năm 1604. "Sao khách" năm 1054 để lại Tinh vân Con Cua mà kính thiên văn vẫn chụp được. Kính hiện đại bắt được nhiều siêu tân tinh ở các thiên hà rất xa mỗi năm.
+- Nguồn: NASA · Stars — https://science.nasa.gov/universe/stars/
 
 **Bộ 1 (dự phòng)** · `d7-conjunction-touch`
 
@@ -293,7 +293,7 @@ Code: `src/lib/love-season/quiz-bank.ts` (chỉ ở máy chủ; test `client-bun
 
 ## 7. Dữ liệu (một migration)
 
-`20270107090000_mua_yeu_thuong`:
+`20270107090000_mua_giang_sinh` (tên bảng `LoveSeason*` giữ nguyên, nội bộ):
 - `LoveSeasonChapter`: một dòng mỗi tàu mỗi chặng; `doneAt` luôn là `now()` của cơ sở dữ liệu; không ghi được trước khi chặng mở hay sau 31/01/2027; không sửa. Chặng 1 và 3 được cơ sở dữ liệu kiểm lại điều kiện.
 - `LoveSeasonAnswer`: một câu trả lời mỗi người mỗi ngày 03–10/01, không trước ngày của nó, đóng khi hết 10/01, không sửa. Không lưu điểm đúng sai.
 - `ShareLink.kind` thêm `SEASON`; danh sách loại được đọc từ ràng buộc đang có rồi thêm vào, nên migration khác thêm loại cùng lúc không bị mất.

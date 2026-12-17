@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * "Mùa Yêu Thương" · chapter 3, "Theo ngôi sao": today's three pieces of news about the sky (and any earlier
+ * "Mùa Giáng Sinh" · chapter 3, "Theo ngôi sao": today's three pieces of news about the sky (and any earlier
  * day not done yet), one pick each. The answer, why, the source and how to check it on the real
  * Solar System map come back only after the pick. Right or wrong, the day counts.
  */

@@ -1,5 +1,5 @@
 /**
- * "Mùa Yêu Thương" · sample progress for screenshots (G9K_TEST_CLOCK=1 and `?demo=<0..3>` only, see
+ * "Mùa Giáng Sinh" · sample progress for screenshots (G9K_TEST_CLOCK=1 and `?demo=<0..3>` only, see
  * ./test-clock.ts). Never served in production.
  */
 

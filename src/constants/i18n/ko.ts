@@ -5155,9 +5155,9 @@ const ko: Catalogue = {
     "love.sources.body":
         "동지·근일점·일식 시각: 하늘 약속 코드로 계산(NASA JPL 궤도 요소, NASA GSFC 일식표). 유성우: IMO 달력.",
     "badge.loveSeason.name":
-        "사랑의 계절",
+        "성탄 시즌",
     "badge.loveSeason.desc":
-        "'사랑의 계절' 세 장을 모두 마치기 (2026/12/21 – 2027/1/10).",
+        "'성탄 시즌' 세 장을 모두 마치기 (2026/12/21 – 2027/1/10).",
     "love.quiz.prompt":
         "어느 게 틀렸을까요?",
     "love.quiz.today":
@@ -5185,9 +5185,9 @@ const ko: Catalogue = {
     "love.kicker":
         "이벤트 12/21 – 1/10",
     "love.title":
-        "사랑의 계절",
+        "성탄 시즌",
     "love.tagline":
-        "동지부터 성탄 시기가 끝날 때까지 3주. 매주 친구, 가족과 함께 좋은 일 하나: 불 밝히기, 서로 아끼기, 하늘 올려다보기.",
+        "동지부터 1월 10일까지 3주. 매주 친구, 가족과 함께 좋은 일 하나: 불 밝히기, 서로 아끼기, 하늘 올려다보기.",
     "love.welcome":
         "무엇을 믿든 누구나 환영해요. 함께 놀고 싶은 마음이면 충분해요.",
     "love.diagram":
@@ -5205,7 +5205,7 @@ const ko: Catalogue = {
     "love.ch1.title":
         "빛",
     "love.ch1.days":
-        "동지 · 성탄",
+        "동지 · 가장 긴 밤 (12/22) · 성탄 전야 (12/24)",
     "love.ch1.goal":
         "어떤 게임이든 한 판이 불빛 하나를 켜요. 한 사람 하루 최대 {cap}개예요(크리스마스 이벤트 게임도 쳐요). 불빛이 모이면 모둠 행성의 별과 등불이 켜져요.",
     "love.ch1.message":
@@ -5225,7 +5225,7 @@ const ko: Catalogue = {
     "love.ch3.title":
         "별을 따라",
     "love.ch3.days":
-        "주님 공현 대축일 1/3 · 성탄 시기 끝 1/10",
+        "1/3부터 · 지구가 태양에 가장 가까워요",
     "love.ch3.goal":
         "매일 하늘 소식 3개 중 1개가 틀렸어요. 골라 보고 출처가 있는 풀이를 읽어요. 8일 중 {need}일 참여하면 완료예요. 맞든 틀리든 다 쳐요.",
     "love.ch3.message":
@@ -5241,17 +5241,17 @@ const ko: Catalogue = {
     "love.noGroup":
         "지금은 혼자 참여하고 있어요. 친구나 가족과 모둠을 만들어 같이 불을 밝혀요.",
     "love.done.title":
-        "사랑의 계절 완주",
+        "성탄 시즌 완주",
     "love.done.body":
-        "'사랑의 계절' 배지를 받았어요. 세 장을 모두 마친 모둠의 지구에는 별 ⭐이 생겨요.",
+        "'성탄 시즌' 배지를 받았어요. 세 장을 모두 마친 모둠의 지구에는 별 ⭐이 생겨요.",
     "love.decor":
-        "사랑의 계절 별",
+        "성탄 시즌 별",
     "love.next.title":
         "다시 만나요: 뗏 첫날 밤",
     "love.share":
         "이 장 공유",
     "love.shareText":
-        "Game9K '사랑의 계절'에서 “{name}”을 마쳤어요!",
+        "Game9K '성탄 시즌'에서 “{name}”을 마쳤어요!",
     "love.banner.before":
         "동지 밤에 시작, 12/21",
     "love.banner.open":
@@ -5260,6 +5260,14 @@ const ko: Catalogue = {
         "이벤트 전체 보기",
     "love.quiz.closed":
         "'별을 따라' 장이 끝났어요. 한 날의 풀이를 다시 볼 수 있어요.",
+    "love.daily":
+        "성탄 시즌 오늘의 게임",
+    "love.daily.body":
+        "12/18–31: 매일 고른 게임 하나, 전용 배지도 있어요. 거기서 한 판도 '빛' 장의 불빛이 돼요.",
+    "love.daily.open":
+        "오늘의 게임 보기",
+    "love.season.link":
+        "성탄 시즌의 한 부분: 빛, 서로 아끼기, 별을 따라",
 };
 
 export default ko;

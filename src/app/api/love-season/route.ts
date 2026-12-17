@@ -6,7 +6,7 @@ import { demoView } from '@/src/lib/love-season/demo';
 import { NO_STORE, viewer } from './viewer';
 
 /**
- * GET /api/love-season[?group=<id>] — "Mùa Yêu Thương": the player's own progress and each of their
+ * GET /api/love-season[?group=<id>] — "Mùa Giáng Sinh": the player's own progress and each of their
  * groups' (members only: a group the player is not in is simply not there), and the chapters done.
  */
 export async function GET(request: Request) {

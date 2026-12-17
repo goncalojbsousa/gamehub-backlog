@@ -53,7 +53,7 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     if (input.kind === 'ASTRO' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableMoment(playerId, input.score)))) {
         return { ok: false, error: 'share.astro_moment' };
     }
-    // "Mùa Yêu Thương": a card names a chapter (1..3) the player completed.
+    // "Mùa Giáng Sinh": a card names a chapter (1..3) the player completed.
     if (input.kind === 'SEASON' && (input.gameSlug || input.score === undefined || !(await shareableChapter(playerId, input.score)))) {
         return { ok: false, error: 'share.season_chapter' };
     }

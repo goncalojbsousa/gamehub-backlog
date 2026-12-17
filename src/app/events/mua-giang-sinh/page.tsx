@@ -6,7 +6,7 @@ import { seasonMoments, skyMoments } from '@/src/lib/love-season/sky';
 import { SEASON_META } from '@/src/lib/love-season/copy';
 
 /**
- * Sự kiện "Mùa Yêu Thương" (docs/nghiep-vu/28-mua-yeu-thuong.md). The calendar and the real sky
+ * Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md). The calendar and the real sky
  * moments are in the HTML (worked out by src/lib/astro on the server); the player's progress loads
  * after the page.
  */

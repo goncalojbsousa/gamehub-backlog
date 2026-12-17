@@ -1,4 +1,4 @@
--- Sự kiện "Mùa Yêu Thương": a chapter is written only once it has started (database clock); chapter 1
+-- Sự kiện "Mùa Giáng Sinh": a chapter is written only once it has started (database clock); chapter 1
 -- needs the sparks (≤ 3 rounds a person a day), chapter 3 needs 5 of 8 days taken part; answers one a
 -- day, never ahead of their day, never changed; SEASON share links.
 --

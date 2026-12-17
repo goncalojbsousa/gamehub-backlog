@@ -1,5 +1,5 @@
 /**
- * Sự kiện "Mùa Yêu Thương" (docs/nghiep-vu/28-mua-yeu-thuong.md): the calendar, the caps, one
+ * Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md): the calendar, the caps, one
  * counted relative, the real sky moments, the 3-tin-1-sai bank, and luật A6 (everyone invited, no
  * quotation of scripture, nothing about faith scored) plus the words that must never appear.
  */
@@ -56,8 +56,8 @@ test('three chapters back to back, 21/12/2026 → 10/01/2027', () => {
 });
 
 test('the SQL calendar is the same as the code', () => {
-    const dir = readdirSync(path.join(root, 'prisma/migrations')).find((d) => d.endsWith('_mua_yeu_thuong'));
-    assert.ok(dir, 'migration mua_yeu_thuong');
+    const dir = readdirSync(path.join(root, 'prisma/migrations')).find((d) => d.endsWith('_mua_giang_sinh'));
+    assert.ok(dir, 'migration mua_giang_sinh');
     const sql = readFileSync(path.join(root, 'prisma/migrations', dir!, 'migration.sql'), 'utf8');
     const times = [...sql.matchAll(/timestamptz '(\d{4}-\d{2}-\d{2}) 00:00:00\+07'/g)].map((m) => m[1]);
     assert.deepEqual(times, [...CHAPTERS.map((c) => c.start), '2027-01-11', '2027-02-01']);
@@ -175,13 +175,10 @@ test('bank: 8 days × 3 sets, 3 statements each, exactly one wrong, each with a 
     assert.equal(new Set(BANK.flat().map((s) => s.wrong)).size, 3);
 });
 
-test('bank: about the real sky only — nothing about life beyond the Earth; the star of Bethlehem only as hypotheses', async () => {
+test('bank: about the real sky only — nothing about life beyond the Earth, no "star of Bethlehem"', async () => {
     const { BANK } = await import('../../src/lib/love-season/quiz-bank');
     const text = JSON.stringify(BANK).toLowerCase();
-    for (const w of ['ngoài hành tinh', 'ngoài trái đất', 'người ngoài', 'alien', 'seti', 'extraterrestr', 'beyond the earth', 'sinh vật']) assert.equal(text.includes(w), false, w);
-    const beth = BANK.flat().filter((s) => /bêlem|bethlehem/i.test(JSON.stringify(s)));
-    assert.ok(beth.length >= 1);
-    for (const s of beth) assert.match(s.why.vi, /GIẢ THUYẾT|giả thuyết/, `${s.id} says hypothesis`);
+    for (const w of ['ngoài hành tinh', 'ngoài trái đất', 'người ngoài', 'alien', 'seti', 'extraterrestr', 'beyond the earth', 'sinh vật', 'bêlem', 'bethlehem']) assert.equal(text.includes(w), false, w);
 });
 
 test('bank: the set of a day is fixed by the date, the same for everyone', async () => {
@@ -224,10 +221,11 @@ const FORBIDDEN = [
     'tam thể', '3 body', 'three-body', 'three body', 'netflix', 'rừng đen tối', 'dark forest', 'sophon', 'giọt nước', 'droplet', 'trisolar', 'wallfacer',
     'diện bích', 'la tập', 'ngày tận thế', 'lưu từ hân', 'liu cixin', '三体', '三體', '삼체', '黑暗森林', '智子', '面壁', '刘慈欣', '猜疑链', '科技爆炸',
 ];
-/** Luật A6 and file 02: no prize/draw/stake, no faith task or score, no threat. */
+/** Luật A6, file 01 (displayed names) and file 02: no prize/draw/stake; no feast name, Chúa or scripture; no faith task or score; no threat. */
 const NOT_ALLOWED = [
     /giải thưởng/i, /rút thăm/i, /cược/i, /\bprize/i, /lotter/i, /raffle/i, /\bbet\b/i, /wager/i, /gambl/i,
-    /cầu nguyện/i, /đi lễ/i, /\bpray/i, /\bchurch\b/i, /nhà thờ/i, /kinh thánh/i, /\bbible\b/i, /đức tin/i, /\bfaith\b/i,
+    /cầu nguyện/i, /đi lễ/i, /(^|[^\p{L}])lễ\s/iu, /hiển linh/i, /mùa chay/i, /phục sinh/i, /ngũ tuần/i, /chúa/i, /\bgod\b/i, /\blord\b/i, /scripture/i,
+    /epiphan/i, /épiphan/i, /epifan/i, /主显/, /公現/, /공현/, /богоявлен/i, /الغطاس/, /एपिफ़नी/, /mùa yêu thương/i, /season of kindness/i, /\bpray/i, /\bchurch\b/i, /nhà thờ/i, /kinh thánh/i, /\bbible\b/i, /đức tin/i, /\bfaith\b/i,
     /tiêu diệt/i, /kẻ thù/i, /\benem/i, /destroy/i, /diệt vong/i, /tận thế/i, /apocalyp/i, /\bdoom/i, /invasion/i,
 ];
 /** A chapter-and-verse reference: "Ga 13,34", "(Mt 2:2)", "John 13:34". */
@@ -241,7 +239,7 @@ function walk(dir: string): string[] {
 
 /** What players read: the event's code and its strings in the 12 languages (docs are checked for names only). */
 function playerTexts(): { where: string; text: string }[] {
-    const files = ['src/lib/love-season', 'src/components/love-season', 'src/app/events/mua-yeu-thuong', 'src/app/api/love-season', 'src/app/s/[code]/season-image.tsx', 'tools/i18n/batches/love-season.json']
+    const files = ['src/lib/love-season', 'src/components/love-season', 'src/app/events/mua-giang-sinh', 'src/app/api/love-season', 'src/app/s/[code]/season-image.tsx', 'tools/i18n/batches/love-season.json']
         .flatMap((p) => walk(path.join(root, p)))
         .filter((f) => /\.(ts|tsx|json)$/.test(f));
     const out = files.map((f) => ({ where: path.relative(root, f), text: readFileSync(f, 'utf8') }));
@@ -255,8 +253,8 @@ function playerTexts(): { where: string; text: string }[] {
 }
 
 test('nothing of the dropped story, the novel or the series, anywhere in the event', () => {
-    const docs = ['docs/nghiep-vu/28-mua-yeu-thuong.md', 'docs/design/screens/mua-yeu-thuong'].flatMap((p) => walk(path.join(root, p))).filter((f) => f.endsWith('.md'));
-    const mig = readdirSync(path.join(root, 'prisma/migrations')).find((d) => d.endsWith('_mua_yeu_thuong'))!;
+    const docs = ['docs/nghiep-vu/28-mua-giang-sinh.md', 'docs/design/screens/mua-giang-sinh'].flatMap((p) => walk(path.join(root, p))).filter((f) => f.endsWith('.md'));
+    const mig = readdirSync(path.join(root, 'prisma/migrations')).find((d) => d.endsWith('_mua_giang_sinh'))!;
     const all = [...playerTexts(), ...docs.map((f) => ({ where: path.relative(root, f), text: readFileSync(f, 'utf8') })), { where: mig, text: readFileSync(path.join(root, 'prisma/migrations', mig, 'migration.sql'), 'utf8') }];
     assert.ok(all.length > 20);
     for (const { where, text } of all) {
@@ -265,7 +263,7 @@ test('nothing of the dropped story, the novel or the series, anywhere in the eve
     }
 });
 
-test('luật A6: no prize or stake, no faith task, question or score, no threat, in anything players read', () => {
+test('luật A6: no prize or stake, no feast name or scripture, no faith task, question or score, no threat, in anything players read', () => {
     for (const { where, text } of playerTexts()) for (const re of NOT_ALLOWED) assert.equal(re.test(text), false, `${re} in ${where}`);
 });
 
@@ -282,7 +280,7 @@ test('luật A6: no verbatim scripture — no chapter-and-verse reference in any
 test('luật A6: everyone is invited, in every language', () => {
     for (const f of readdirSync(path.join(root, 'src/constants/i18n')).filter((x) => /^[a-z]{2}\.ts$/.test(x))) {
         const text = readFileSync(path.join(root, 'src/constants/i18n', f), 'utf8');
-        for (const key of ['love.title', 'love.welcome', 'love.ch1.message', 'love.ch3.goal', 'badge.loveSeason.name']) assert.ok(text.includes(`"${key}":`), `${key} in ${f}`);
+        for (const key of ['love.title', 'love.welcome', 'love.daily', 'love.ch1.message', 'love.ch3.goal', 'badge.loveSeason.name']) assert.ok(text.includes(`"${key}":`), `${key} in ${f}`);
     }
 });
 

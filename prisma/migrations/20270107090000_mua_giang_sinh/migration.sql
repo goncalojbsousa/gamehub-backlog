@@ -1,5 +1,5 @@
--- Sự kiện "Mùa Yêu Thương", 21/12/2026 → 10/01/2027 giờ Việt Nam
--- (docs/nghiep-vu/28-mua-yeu-thuong.md; chủ dự án duyệt 17/12/2026; luật A6). One migration for the
+-- Sự kiện "Mùa Giáng Sinh", 21/12/2026 → 10/01/2027 giờ Việt Nam
+-- (docs/nghiep-vu/28-mua-giang-sinh.md; chủ dự án duyệt 17/12/2026; luật A6). One migration for the
 -- whole event.
 --
 -- Three chapters: Ánh sáng (21–27/12), Thương nhau (28/12–02/01), Theo ngôi sao (03–10/01). A ship is

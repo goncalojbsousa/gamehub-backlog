@@ -93,7 +93,7 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         // A2 · "Tôi đã ở đó": moments the player was at (0 before the migration is applied).
         prisma.astroPresence.count({ where: { playerId } }).catch(() => 0),
     ]);
-    // "Mùa Yêu Thương": chapters done, once the event has started (0 before the migration is applied).
+    // "Mùa Giáng Sinh": chapters done, once the event has started (0 before the migration is applied).
     const signals = today >= SEASON_START ? { loveSeasonChapters: doneCount(await chaptersOfPlayer(playerId).catch(() => [])) } : {};
     const days = Object.fromEntries(started.map((e, i) => [`${e.badge}Days`, seasonal[i]]));
     return { gamesPlayed, personalBests, qualifiedReferrals, astroMoments, ...days, ...signals };

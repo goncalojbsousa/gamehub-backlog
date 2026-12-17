@@ -5155,9 +5155,9 @@ const fr: Catalogue = {
     "love.sources.body":
         "Solstice, périhélie et éclipse : calculés par le code des rendez-vous du ciel (éléments orbitaux NASA JPL ; tables d'éclipses NASA GSFC). Pluie d'étoiles filantes : calendrier IMO.",
     "badge.loveSeason.name":
-        "Saison de l'Amitié",
+        "Saison de Noël",
     "badge.loveSeason.desc":
-        "Terminez les trois chapitres de la Saison de l'Amitié (21 déc. 2026 – 10 janv. 2027).",
+        "Terminez les trois chapitres de la Saison de Noël (21 déc. 2026 – 10 janv. 2027).",
     "love.quiz.prompt":
         "Laquelle est fausse ?",
     "love.quiz.today":
@@ -5185,9 +5185,9 @@ const fr: Catalogue = {
     "love.kicker":
         "Événement 21 déc. – 10 janv.",
     "love.title":
-        "Saison de l'Amitié",
+        "Saison de Noël",
     "love.tagline":
-        "Trois semaines du solstice d'hiver à la fin du temps de Noël. Chaque semaine, une bonne chose à faire entre amis et en famille : allumer, prendre soin les uns des autres, lever les yeux au ciel.",
+        "Trois semaines du solstice d'hiver au 10 janvier. Chaque semaine, une bonne chose à faire entre amis et en famille : allumer, prendre soin les uns des autres, lever les yeux au ciel.",
     "love.welcome":
         "Tout le monde est bienvenu, quelles que soient ses croyances : il suffit d'avoir envie de jouer ensemble.",
     "love.diagram":
@@ -5205,7 +5205,7 @@ const fr: Catalogue = {
     "love.ch1.title":
         "Lumière",
     "love.ch1.days":
-        "Solstice · Noël",
+        "Solstice · la nuit la plus longue (22 déc.) · Réveillon de Noël (24 déc.)",
     "love.ch1.goal":
         "Chaque partie de n'importe quel jeu allume une étincelle, {cap} au plus par personne et par jour (les jeux de l'événement de Noël comptent). Avec assez d'étincelles, l'étoile et les lumières de la planète du groupe s'allument.",
     "love.ch1.message":
@@ -5225,7 +5225,7 @@ const fr: Catalogue = {
     "love.ch3.title":
         "Suivre l'étoile",
     "love.ch3.days":
-        "Épiphanie 3 janv. · fin du temps de Noël 10 janv.",
+        "Dès le 3 janv. · la Terre au plus près du Soleil",
     "love.ch3.goal":
         "Chaque jour, 3 nouvelles du ciel ; 1 est fausse. Choisissez-la, puis lisez l'explication avec sa source. Participez {need} jours sur 8 pour terminer ; juste ou faux, tout compte.",
     "love.ch3.message":
@@ -5241,17 +5241,17 @@ const fr: Catalogue = {
     "love.noGroup":
         "Vous participez seul. Créez un groupe avec des amis ou la famille pour allumer ensemble.",
     "love.done.title":
-        "Saison de l'Amitié terminée",
+        "Saison de Noël terminée",
     "love.done.body":
-        "Vous avez le badge Saison de l'Amitié. La Terre d'un groupe qui a les trois chapitres reçoit une étoile ⭐.",
+        "Vous avez le badge Saison de Noël. La Terre d'un groupe qui a les trois chapitres reçoit une étoile ⭐.",
     "love.decor":
-        "Étoile de la Saison de l'Amitié",
+        "Étoile de la Saison de Noël",
     "love.next.title":
         "À bientôt : la nuit du premier jour du Têt",
     "love.share":
         "Partager ce chapitre",
     "love.shareText":
-        "Nous venons de terminer « {name} » dans la Saison de l'Amitié sur Game9K !",
+        "Nous venons de terminer « {name} » dans la Saison de Noël sur Game9K !",
     "love.banner.before":
         "Commence la nuit du solstice, 21 déc.",
     "love.banner.open":
@@ -5260,6 +5260,14 @@ const fr: Catalogue = {
         "Voir tout l'événement",
     "love.quiz.closed":
         "Le chapitre Suivre l'étoile est clos ; relisez les réponses des jours faits.",
+    "love.daily":
+        "Jeux du jour de la Saison de Noël",
+    "love.daily.body":
+        "18–31 déc. : un jeu choisi chaque jour, avec son badge. Les parties y allument aussi des étincelles pour le chapitre Lumière.",
+    "love.daily.open":
+        "Voir le jeu du jour",
+    "love.season.link":
+        "Fait partie de la Saison de Noël : Lumière, Prendre soin, Suivre l'étoile",
 };
 
 export default fr;

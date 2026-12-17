@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const journey = link?.kind === 'JOURNEY' ? await journeyCard(link.score, link.nickname).catch(() => null) : null;
     // A2: a moment card ("… đã ở đó: Sao Hỏa xung đối · 19/02/2027 22:42 giờ Việt Nam").
     const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
-    // "Mùa Yêu Thương": a completed chapter ("… đã hoàn thành “Ánh sáng” · Mùa Yêu Thương").
+    // "Mùa Giáng Sinh": a completed chapter ("… đã hoàn thành “Ánh sáng” · Mùa Giáng Sinh").
     const signal = link?.kind === 'SEASON' && link.score !== null ? seasonCopy(link.score, link.nickname) : null;
     const copy = shared ? recapCopy(shared.recap, shared.nickname) : journey ? journey : moment ? momentCopy(moment.event, link?.nickname ?? null) : signal ? signal : await shareCopy(link);
     return {
