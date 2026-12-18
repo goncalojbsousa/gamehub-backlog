@@ -25,7 +25,8 @@ export function middleware(request: NextRequest) {
   
   // game9khub.vercel.app and preview deployments serve the same pages as
   // game9k.com: keep them out of search results so Google sees one site.
-  if (request.nextUrl.hostname.endsWith('.vercel.app')) {
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '').split(':')[0].toLowerCase();
+  if (host.endsWith('.vercel.app')) {
     response.headers.set('X-Robots-Tag', 'noindex');
   }
 
