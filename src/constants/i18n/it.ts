@@ -1138,7 +1138,7 @@ const it: Catalogue = {
     "search.arcadeHeading":
         "Giochi da giocare subito ({count})",
     "search.plan.heading":
-        "Piano di gioco personalizzato",
+        "Percorso di gioco in 3 tappe",
     "search.plan.forTerm":
         "Per: {term}",
     "search.plan.stage1":
@@ -1152,7 +1152,7 @@ const it: Catalogue = {
     "search.plan.stage3":
         "Fase 3 — Pratica & connessione",
     "search.plan.stage3Desc":
-        "5 min · una missione leggera che si chiude con una Scheda Highlight da condividere",
+        "5 min · un finale tranquillo, con qualcuno se puoi",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -1161,24 +1161,18 @@ const it: Catalogue = {
         "Condividi questo piano",
     "search.plan.copied":
         "Link copiato!",
-    "search.plan.familyTipTitle":
-        "Rifletti:",
-    "search.plan.familyTip":
-        "Quale sfida di oggi ti ha richiesto più pazienza?",
     "search.plan.empty":
         "Segnali insufficienti per costruire un piano — descrivi l’obiettivo con più dettaglio.",
     "search.plan.badge":
         "Crea un piano di gioco da questa descrizione →",
-    "search.plan.verseCard":
-        "Card di Luce · {ref}",
     "search.plan.pick1":
         "Gioco istantaneo, il primo schermo si vince quasi sempre",
     "search.plan.pick2":
         "Corrisponde alle skill della tua descrizione",
     "search.plan.pick3":
-        "Caldo e creativo — una chiusura dolce della sessione",
+        "Leggero e piacevole per chiudere la sessione",
     "search.plan.privacy":
-        "I suggerimenti girano sul tuo dispositivo — nessun dato lascia il telefono.",
+        "Scelto dal catalogo selezionato: lo stesso obiettivo dà sempre lo stesso percorso, quindi un link condiviso mostra esattamente ciò che vedi. I tuoi ✓ restano su questo dispositivo; accedi per tenerli ovunque.",
     "search.plan.progressChip":
         "{done}/{total} fasi",
     "search.plan.continueStage":
@@ -1188,9 +1182,9 @@ const it: Catalogue = {
     "search.plan.completeSub":
         "{minutes} minuti di divertimento — 3 fasi fatte.",
     "search.plan.actionTitle":
-        "Vivila nella vita:",
+        "Da fare ora:",
     "search.plan.sendParents":
-        "Invia a un amico",
+        "Invia a una persona cara",
     "search.plan.backToPlan":
         "Torna al piano",
     "search.plan.sharedLabel":
@@ -1200,7 +1194,7 @@ const it: Catalogue = {
     "play.planBar.stage":
         "Fase {n}/3",
     "play.planBar.done":
-        "Fatto ✓",
+        "Fatto",
     "play.planBar.back":
         "Torna al piano",
     "nav.passport":
@@ -1226,7 +1220,7 @@ const it: Catalogue = {
     "passport.badge1Desc":
         "Completa il primo viaggio (3/3 fasi)",
     "passport.badge2Name":
-        "Mago dei numeri",
+        "Amico dei numeri",
     "passport.badge2Desc":
         "5 viaggi con l’asse Matematica",
     "passport.badge3Name":
@@ -1236,11 +1230,11 @@ const it: Catalogue = {
     "passport.badge4Name":
         "Buon ascoltatore",
     "passport.badge4Desc":
-        "3 viaggi con l’asse ascolto (Lc 11,28)",
+        "3 percorsi con l’asse dell’ascolto",
     "passport.badge5Name":
         "Creatore",
     "passport.badge5Desc":
-        "3 viaggi con l’asse creatività (St 1,27)",
+        "3 percorsi con l’asse della creatività",
     "passport.badge6Name":
         "Messaggero",
     "passport.badge6Desc":
@@ -5394,6 +5388,42 @@ const it: Catalogue = {
         "Maiale · Fortuna in fiori di pesco",
     "play.science.lead":
         "Questo gioco è un modello per imparare. Per aiutare la ricerca vera, prova:",
+    "search.plan.readyLine":
+        "Un percorso in 3 tappe per questo obiettivo è qui sotto.",
+    "search.plan.pick3Together":
+        "Due giocatori su un dispositivo: invita una persona cara",
+    "search.plan.playedTogether":
+        "👥 Giocato insieme",
+    "search.plan.togetherTitle":
+        "Da fare insieme:",
+    "search.plan.togetherTip":
+        "Invita un familiare o un amico a giocare una tappa con te, poi tocca «Giocato con qualcuno» sulla barra della tappa.",
+    "search.plan.togetherTipPair":
+        "La tappa 3 si gioca in due sullo stesso dispositivo: invita qualcuno di casa.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 Gruppo famiglia",
+    "search.plan.linkJourney":
+        "🪐 Viaggio nel Sistema solare",
+    "search.plan.linkSeason":
+        "🎄 Stagione di Natale",
+    "search.plan.scienceTitle":
+        "Vuoi aiutare la scienza vera?",
+    "search.plan.scienceNote":
+        "I giochi per imparare di Game9K usano modelli semplici e non servono alla ricerca. Foldit, Eterna e Phylo sono veri giochi di citizen science: gli scienziati usano le soluzioni dei giocatori. Siti in inglese.",
+    "search.plan.actionTip":
+        "Insegna a una persona cara il tuo gioco preferito del percorso, poi fate una partita insieme.",
+    "play.planBar.together":
+        "👥 Giocato con qualcuno",
+    "play.planBar.close":
+        "Nascondi la barra della tappa",
+    "passport.badgeCareName":
+        "Custode del mondo",
+    "passport.badgeCareDesc":
+        "3 percorsi sulla cura della natura, della Terra o della salute",
+    "passport.badgeTogetherName":
+        "Meglio insieme",
+    "passport.badgeTogetherDesc":
+        "Gioca 3 tappe con familiari o amici",
 };
 
 export default it;

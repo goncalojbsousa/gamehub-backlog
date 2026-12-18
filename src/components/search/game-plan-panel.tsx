@@ -19,18 +19,26 @@ interface GamePlanPanelProps {
     note?: string | null;
     /** Built on the server by `/search` (it needs the catalogue). */
     plan: GamePlan | null;
+    /** Mùa Giáng Sinh is on: offer its page as a next step. */
+    season?: boolean;
 }
+
+const LINK_CHIP =
+    'inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-border_detail bg-color_sec px-4 py-2 text-sm font-medium text-color_text transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 
 /**
  * Intent-to-Game-Plan panel (charter §8.1): "one input, a 3-stage plan".
  *
- * Stage completion lives device-local (`gamePlanProgress`), so the panel
- * re-reads it on mount, on bfcache restore (`pageshow`) and on the
- * `game9k:plan-progress` event the play bar fires — finished marks update
- * without a reload, and nothing about a child's progress is ever sent
- * anywhere (commitments #2 and #5).
+ * Progress counts what the player does (rule "Làm theo, không chỉ nói"):
+ * stages played, stages played together with someone, plans sent on. Never a
+ * quiz or a score of belief, and no reference or quotation is ever shown, even
+ * when the goal was typed as one (see VERSE_MAP).
+ *
+ * The panel re-reads progress on mount, on bfcache restore (`pageshow`) and on
+ * the `game9k:plan-progress` event the play bar fires, so finished marks
+ * update without a reload. `PlanSync` keeps them for a signed-in player.
  */
-export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }) => {
+export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, season = false }) => {
     const { t } = useLanguage();
     const [copied, setCopied] = useState(false);
     const [progress, setProgress] = useState<PlanProgress | null>(null);
@@ -81,8 +89,11 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }
     };
 
     /** Links carry `?plan=…&stage=…` so /play can arm its stage bar (S6). */
+    // The term rides along so the bar works for a plan not started yet, after
+    // a reload and on a shared link; the bar checks it against the hash.
     const playHref = (gameId: string, stage: number) =>
-        `/play/${gameId}?plan=${hash}&stage=${stage}`;
+        `/play/${gameId}?plan=${hash}&stage=${stage}&term=${encodeURIComponent(term)}`;
+    const aboutScience = plan.scienceLinks.length > 0;
 
     return (
         <section
@@ -94,11 +105,6 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }
                 <h2 id="game-plan-heading" className="text-xl font-bold text-color_text">
                     {t('search.plan.heading')}
                 </h2>
-                {plan.intent.verse && (
-                    <span className="rounded-full border border-border_detail bg-color_main px-3 py-1 text-xs font-semibold text-color_accent">
-                        {t('search.plan.verseCard', { ref: plan.intent.verse.ref })}
-                    </span>
-                )}
                 {progress && (
                     <span
                         aria-label={t('search.plan.progressChip', { done: doneCount, total: 3 })}
@@ -195,13 +201,18 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }
                                     {done && '✓ '}
                                     {t(stage.nameKey)}
                                 </h3>
+                                {progress?.together?.includes(stage.stage) && (
+                                    <span className="rounded-full border border-color_success px-2 py-0.5 text-xs font-semibold text-color_success">
+                                        {t('search.plan.playedTogether')}
+                                    </span>
+                                )}
                                 <span className="text-xs text-color_text_sec">{t(stage.descKey)}</span>
                             </div>
                             <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {stage.picks.map((pick) => (
                                     <li
                                         key={pick.game.id}
-                                        className="flex items-center gap-3 rounded-lg border border-border_detail bg-color_sec p-2"
+                                        className="flex flex-wrap items-center gap-3 rounded-lg border border-border_detail bg-color_sec p-2"
                                     >
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img
@@ -228,7 +239,7 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }
                                         {!done && stage.stage === 1 && !progress && (
                                             <Link
                                                 href={playHref(pick.game.id, stage.stage)}
-                                                className="shrink-0 rounded-lg bg-color_reverse_sec px-3 py-2 text-xs font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-color_reverse_sec px-3 py-2 text-sm font-medium text-color_main sm:w-auto sm:shrink-0 transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                                             >
                                                 {t('search.plan.start')}
                                             </Link>
@@ -241,9 +252,8 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }
                 })}
             </div>
 
-            {/* S7 — completion celebration: the Application half of
-                Chơi → Nhớ → Sống. Verse text shown is the user's own paste;
-                nothing is invented when no verse was given. */}
+            {/* S7 — completion: a quiet ✓ and one thing to do with someone,
+                no reference, no quotation, no score. */}
             {allDone && (
                 <div className="mt-5 rounded-xl border border-color_success bg-color_main p-4 sm:p-5">
                     <h3 className="text-lg font-bold text-color_text">
@@ -253,23 +263,10 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }
                         {t('search.plan.completeSub', { minutes: 20 })}
                     </p>
 
-                    {plan.intent.verse && (
-                        <div className="mb-4 rounded-xl bg-gradient-to-br from-blue-800 via-blue-600 to-blue-400 p-4 text-center text-white shadow-lg">
-                            <p className="text-xs font-bold uppercase tracking-widest opacity-85">
-                                {t('search.plan.verseCard', { ref: plan.intent.verse.ref })}
-                            </p>
-                            <p className="mt-2 text-base font-bold leading-snug">
-                                {plan.intent.text}
-                            </p>
-                            <p className="mt-1 text-xs opacity-85">
-                                {t('search.plan.stage3Desc')}
-                            </p>
-                        </div>
-                    )}
 
                     <p className="rounded-lg border border-border_detail bg-color_sec px-4 py-3 text-sm text-color_text">
                         <span className="font-semibold">{t('search.plan.actionTitle')}</span>{' '}
-                        {t('search.plan.familyTip')}
+                        {t('search.plan.actionTip')}
                     </p>
 
                     <div className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -299,10 +296,46 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan }
                 </div>
             )}
 
+            {/* Doing, not saying: the plan's next steps are things to do with
+                people (family group, the Solar System journey, the season),
+                each a link to a part of Game9K that already exists. */}
             <div className="mt-5 rounded-lg border border-border_detail bg-color_main px-4 py-3 text-sm text-color_text">
-                <span className="font-semibold">{t('search.plan.familyTipTitle')}</span>{' '}
-                {t('search.plan.familyTip')}
+                <p>
+                    <span className="font-semibold">{t('search.plan.togetherTitle')}</span>{' '}
+                    {plan.together ? t('search.plan.togetherTipPair') : t('search.plan.togetherTip')}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                    <Link href="/family" className={LINK_CHIP}>
+                        {t('search.plan.linkFamily')}
+                    </Link>
+                    {aboutScience && (
+                        <Link href="/journey" className={LINK_CHIP}>
+                            {t('search.plan.linkJourney')}
+                        </Link>
+                    )}
+                    {season && (
+                        <Link href="/events/mua-giang-sinh" className={LINK_CHIP}>
+                            {t('search.plan.linkSeason')}
+                        </Link>
+                    )}
+                </div>
             </div>
+
+            {/* Real citizen science, linked out. Said plainly: our folding game
+                is a simple model; only these games help actual research. */}
+            {aboutScience && (
+                <div className="mt-4 rounded-lg border border-border_detail bg-color_main px-4 py-3 text-sm text-color_text">
+                    <p className="font-semibold">{t('search.plan.scienceTitle')}</p>
+                    <p className="mt-1 text-color_text_sec">{t('search.plan.scienceNote')}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        {plan.scienceLinks.map((link) => (
+                            <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={LINK_CHIP}>
+                                {link.name} ↗
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
                 {!allDone && activeEntry && (

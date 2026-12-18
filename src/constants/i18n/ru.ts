@@ -1138,7 +1138,7 @@ const ru: Catalogue = {
     "search.arcadeHeading":
         "Игры для игры сразу ({count})",
     "search.plan.heading":
-        "Персональный план игры",
+        "Игровой план из 3 этапов",
     "search.plan.forTerm":
         "Для: {term}",
     "search.plan.stage1":
@@ -1152,7 +1152,7 @@ const ru: Catalogue = {
     "search.plan.stage3":
         "Этап 3 — Практика и связь",
     "search.plan.stage3Desc":
-        "5 мин · лёгкое задание и карточка-хайлайт, которой можно поделиться",
+        "5 мин · спокойный финал, лучше вместе с кем-то",
     "search.plan.stageMinutes":
         "{minutes} мин",
     "search.plan.start":
@@ -1161,24 +1161,18 @@ const ru: Catalogue = {
         "Поделиться планом",
     "search.plan.copied":
         "Ссылка скопирована!",
-    "search.plan.familyTipTitle":
-        "Подумайте:",
-    "search.plan.familyTip":
-        "Какое испытание сегодня потребовало больше всего терпения?",
     "search.plan.empty":
         "Пока недостаточно данных для плана — опишите цель подробнее.",
     "search.plan.badge":
         "Создать план игры из описания →",
-    "search.plan.verseCard":
-        "Карточка Света · {ref}",
     "search.plan.pick1":
         "Мгновенный старт, первый экран почти всегда выигрывается",
     "search.plan.pick2":
         "Соответствует навыкам из вашего описания",
     "search.plan.pick3":
-        "Тепло и творчество — мягкое завершение сессии",
+        "Спокойная игра, чтобы завершить сессию",
     "search.plan.privacy":
-        "Подсказки работают на вашем устройстве — данные не покидают телефон.",
+        "Подобрано из отобранного каталога: одна и та же цель всегда даёт тот же план, поэтому по ссылке видно ровно то же. Отметки ✓ хранятся на этом устройстве; войдите, чтобы сохранить их везде.",
     "search.plan.progressChip":
         "{done}/{total} этапов",
     "search.plan.continueStage":
@@ -1188,9 +1182,9 @@ const ru: Catalogue = {
     "search.plan.completeSub":
         "{minutes} минут веселья — все 3 этапа пройдены.",
     "search.plan.actionTitle":
-        "Примени в жизни:",
+        "Что сделать дальше:",
     "search.plan.sendParents":
-        "Отправить другу",
+        "Отправить близкому",
     "search.plan.backToPlan":
         "К плану",
     "search.plan.sharedLabel":
@@ -1200,7 +1194,7 @@ const ru: Catalogue = {
     "play.planBar.stage":
         "Этап {n}/3",
     "play.planBar.done":
-        "Готово ✓",
+        "Готово",
     "play.planBar.back":
         "К плану",
     "nav.passport":
@@ -1226,7 +1220,7 @@ const ru: Catalogue = {
     "passport.badge1Desc":
         "Пройти первое путешествие (3/3 этапа)",
     "passport.badge2Name":
-        "Мастер чисел",
+        "Друг чисел",
     "passport.badge2Desc":
         "5 путешествий с осью математики",
     "passport.badge3Name":
@@ -1236,11 +1230,11 @@ const ru: Catalogue = {
     "passport.badge4Name":
         "Хороший слушатель",
     "passport.badge4Desc":
-        "3 путешествия с осью слушания (Lc 11,28)",
+        "3 плана с осью «слушать»",
     "passport.badge5Name":
         "Творец",
     "passport.badge5Desc":
-        "3 путешествия с осью творчества (St 1,27)",
+        "3 плана с осью «творчество»",
     "passport.badge6Name":
         "Вестник",
     "passport.badge6Desc":
@@ -5394,6 +5388,42 @@ const ru: Catalogue = {
         "Свинья · Персиковое изобилие",
     "play.science.lead":
         "Эта игра — учебная модель. Чтобы помочь настоящей науке, попробуйте:",
+    "search.plan.readyLine":
+        "План из 3 этапов для этой цели готов — он чуть ниже.",
+    "search.plan.pick3Together":
+        "Двое на одном устройстве: позовите близкого",
+    "search.plan.playedTogether":
+        "👥 Сыграли вместе",
+    "search.plan.togetherTitle":
+        "Вместе:",
+    "search.plan.togetherTip":
+        "Позовите родных или друга сыграть этап вместе, затем нажмите «Играли вместе» на панели этапа.",
+    "search.plan.togetherTipPair":
+        "Этап 3 — игра вдвоём на одном устройстве: позовите кого-нибудь из домашних.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 Семейная группа",
+    "search.plan.linkJourney":
+        "🪐 Путешествие по Солнечной системе",
+    "search.plan.linkSeason":
+        "🎄 Рождественский сезон",
+    "search.plan.scienceTitle":
+        "Хотите помочь настоящей науке?",
+    "search.plan.scienceNote":
+        "Обучающие игры Game9K построены на простых моделях и в исследованиях не используются. Foldit, Eterna и Phylo — настоящие игры гражданской науки: учёные используют решения игроков. Сайты на английском.",
+    "search.plan.actionTip":
+        "Покажите близкому любимую игру из плана и сыграйте раунд вместе.",
+    "play.planBar.together":
+        "👥 Играли вместе",
+    "play.planBar.close":
+        "Скрыть панель этапа",
+    "passport.badgeCareName":
+        "Хранитель мира",
+    "passport.badgeCareDesc":
+        "3 плана о заботе о природе, Земле или здоровье",
+    "passport.badgeTogetherName":
+        "Вместе веселее",
+    "passport.badgeTogetherDesc":
+        "Сыграйте 3 этапа с родными или друзьями",
 };
 
 export default ru;

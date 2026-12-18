@@ -1,6 +1,8 @@
 import { playComboGames } from '@/src/data/playcombo-games';
-import type { PlayComboGame } from '@/src/data/playcombo';
+import { isRemovedGame, type PlayComboGame } from '@/src/data/playcombo';
 import { minAge } from '@/src/data/age-ratings';
+import { OWN_GAME_SCIENCE_LINKS } from '@/src/data/own-games';
+import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import {
     CATEGORY_AFFINITY,
     CLOSING_CATEGORIES,
@@ -14,6 +16,7 @@ import {
     type GamePlan,
     type GamePlanStage,
     type PlanPick,
+    type ScienceLink,
 } from './gamePlanIntent';
 
 export * from './gamePlanIntent';
@@ -46,6 +49,29 @@ function scoreGame(game: PlayComboGame, axes: string[]): number {
     return score;
 }
 
+/** The own learning game about folding (a simple model, not research) and where real research games live. */
+const FOLDING_GAME = 'g9k-gap-chuoi';
+/** Goals where the folding game leads the core stage. */
+const SCIENCE_AXES = ['science', 'citizenScience'];
+/** Goals where real citizen-science games are linked: science, or caring for the world. */
+const SCIENCE_LINK_AXES = [...SCIENCE_AXES, 'care'];
+
+/** A plan is for everyone under 16 too: never a 16+ game, counting the admin's rating. */
+const PLAN_AGE_LIMIT = 16;
+
+/**
+ * The games a plan may pick: the curated selection only (removed card,
+ * gambling and mahjong games are already out of `playComboGames`; checked
+ * again here so a future data change cannot slip one in), minus what the
+ * admin hid or removed, minus anything rated 16+ by the floor or the admin.
+ */
+export function planCatalogue(hidden: readonly string[] = [], ratings: Readonly<Record<string, string>> = {}): PlayComboGame[] {
+    const hiddenSet = new Set(hidden);
+    return playComboGames.filter(
+        (g) => !hiddenSet.has(g.id) && !isRemovedGame(g) && minAge(g, ratings[g.id]) < PLAN_AGE_LIMIT,
+    );
+}
+
 function pickStable(pool: ScoredGame[], offset: number): PlayComboGame | null {
     if (pool.length === 0) return null;
     return pool[offset % pool.length].game;
@@ -58,10 +84,17 @@ function pickStable(pool: ScoredGame[], offset: number): PlayComboGame | null {
  * instead of rendering an empty card, and `isEmpty` tells the panel to say
  * so honestly rather than pretend the match was meaningful.
  */
-export function buildGamePlan(rawText: string, hidden: readonly string[] = []): GamePlan {
-    const catalogue = playComboGames.filter((g) => !hidden.includes(g.id) && minAge(g) < 16);
+export function buildGamePlan(
+    rawText: string,
+    hidden: readonly string[] = [],
+    ratings: Readonly<Record<string, string>> = {},
+): GamePlan {
+    const catalogue = planCatalogue(hidden, ratings);
     const intent = parseIntent(rawText);
     const axes = [...intent.skills, ...intent.virtues];
+    const aboutScience = axes.some((axis) => SCIENCE_AXES.includes(axis));
+    const linkScience = axes.some((axis) => SCIENCE_LINK_AXES.includes(axis));
+    const aboutTogether = intent.virtues.some((axis) => axis === 'friendship' || axis === 'sharing');
 
     const used = new Set<string>();
     const take = (game: PlayComboGame | null): PlayComboGame | null => {
@@ -83,6 +116,12 @@ export function buildGamePlan(rawText: string, hidden: readonly string[] = []): 
     // stage never renders empty; the panel's `isEmpty` flag still says out
     // loud that the match was weak rather than implying a real hit.
     const corePicks: PlanPick[] = [];
+    // Science or caring for the world: the folding game leads the core stage,
+    // and the panel links the real citizen-science games next to it.
+    if (aboutScience) {
+        const folding = take(catalogue.find((g) => g.id === FOLDING_GAME) ?? null);
+        if (folding) corePicks.push({ game: folding, reasonKey: 'search.plan.pick2' });
+    }
     for (const entry of scored) {
         if (corePicks.length >= 2) break;
         const game = take(entry.game);
@@ -107,9 +146,21 @@ export function buildGamePlan(rawText: string, hidden: readonly string[] = []): 
         fallbackOffset,
     ));
 
-    // Chặng 3 — warm closer: preference for the gentle shelves, any unused game.
+    // Chặng 3 — warm closer. A goal about family or friends closes on a game
+    // two people play on one device (the play-together shelf); otherwise the
+    // gentle shelves; any unused game as a last resort.
     const closingPool: ScoredGame[] = [];
-    for (let i = 0; i < catalogue.length; i++) {
+    let together = false;
+    if (aboutTogether) {
+        const pairs = TOGETHER_IDS.map((id) => catalogue.find((g) => g.id === id)).filter(
+            (g): g is PlayComboGame => !!g && !used.has(g.id),
+        );
+        if (pairs.length) {
+            closingPool.push({ game: pairs[seed % pairs.length], score: 0 });
+            together = true;
+        }
+    }
+    for (let i = 0; !together && i < catalogue.length; i++) {
         const game = catalogue[(fallbackOffset + 7 + i) % catalogue.length];
         if (used.has(game.id)) continue;
         if (CLOSING_CATEGORIES.includes(game.category)) closingPool.push({ game, score: 0 });
@@ -139,9 +190,13 @@ export function buildGamePlan(rawText: string, hidden: readonly string[] = []): 
             nameKey: 'search.plan.stage3',
             descKey: 'search.plan.stage3Desc',
             minutes: 5,
-            picks: closingGame ? [{ game: closingGame, reasonKey: 'search.plan.pick3' }] : [],
+            picks: closingGame
+                ? [{ game: closingGame, reasonKey: together ? 'search.plan.pick3Together' : 'search.plan.pick3' }]
+                : [],
         },
     ];
 
-    return { intent, stages, isEmpty: axes.length === 0 };
+    const scienceLinks: ScienceLink[] = linkScience ? (OWN_GAME_SCIENCE_LINKS[FOLDING_GAME] ?? []).map((l) => ({ ...l })) : [];
+
+    return { intent, stages, isEmpty: axes.length === 0, scienceLinks, together };
 }

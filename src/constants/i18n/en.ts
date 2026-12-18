@@ -1138,7 +1138,7 @@ const en: Catalogue = {
     "search.arcadeHeading":
         "Instant-play games ({count})",
     "search.plan.heading":
-        "Personalized Game Plan",
+        "Your 3-stage play plan",
     "search.plan.forTerm":
         "For: {term}",
     "search.plan.stage1":
@@ -1152,7 +1152,7 @@ const en: Catalogue = {
     "search.plan.stage3":
         "Stage 3 — Practice & Connection",
     "search.plan.stage3Desc":
-        "5 min · a gentle mission, wrapped up with a shareable Highlight Card",
+        "5 min · a gentle finish, with someone else if you can",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -1161,24 +1161,18 @@ const en: Catalogue = {
         "Share this plan",
     "search.plan.copied":
         "Link copied!",
-    "search.plan.familyTipTitle":
-        "Reflect:",
-    "search.plan.familyTip":
-        "Which challenge in today's games took the most patience?",
     "search.plan.empty":
         "Not enough signal to build a plan yet — try describing your goal more specifically.",
     "search.plan.badge":
         "Create a Game Plan from this description →",
-    "search.plan.verseCard":
-        "Light Card · {ref}",
     "search.plan.pick1":
         "Instant play, the first screen is almost always winnable",
     "search.plan.pick2":
         "Matches the exact skills in your description",
     "search.plan.pick3":
-        "Warm and creative — a gentle close to the session",
+        "Easy and relaxing to close the session",
     "search.plan.privacy":
-        "Suggestions run on your device — no data leaves your phone.",
+        "Picked from the curated catalogue: the same goal always gives the same plan, so a shared link shows exactly what you see. Your ✓ marks stay on this device; sign in to keep them on every device.",
     "search.plan.progressChip":
         "{done}/{total} stages",
     "search.plan.continueStage":
@@ -1188,9 +1182,9 @@ const en: Catalogue = {
     "search.plan.completeSub":
         "{minutes} fun minutes — all 3 stages done.",
     "search.plan.actionTitle":
-        "Live it out:",
+        "Something to do next:",
     "search.plan.sendParents":
-        "Send to a friend",
+        "Send to someone close",
     "search.plan.backToPlan":
         "Back to plan",
     "search.plan.sharedLabel":
@@ -1200,7 +1194,7 @@ const en: Catalogue = {
     "play.planBar.stage":
         "Stage {n}/3",
     "play.planBar.done":
-        "Finished ✓",
+        "Finished",
     "play.planBar.back":
         "Back to plan",
     "nav.passport":
@@ -1226,7 +1220,7 @@ const en: Catalogue = {
     "passport.badge1Desc":
         "Complete your first journey (3/3 stages)",
     "passport.badge2Name":
-        "Number Wizard",
+        "Friend of Numbers",
     "passport.badge2Desc":
         "5 journeys with the Math axis",
     "passport.badge3Name":
@@ -1236,11 +1230,11 @@ const en: Catalogue = {
     "passport.badge4Name":
         "Good Listener",
     "passport.badge4Desc":
-        "3 journeys with the listening axis (Lc 11,28)",
+        "3 plans with the listening axis",
     "passport.badge5Name":
         "Creator",
     "passport.badge5Desc":
-        "3 journeys with the creativity axis (St 1,27)",
+        "3 plans with the creativity axis",
     "passport.badge6Name":
         "Messenger",
     "passport.badge6Desc":
@@ -5394,6 +5388,42 @@ const en: Catalogue = {
         "Pig · Peach Blossom Fortune",
     "play.science.lead":
         "This game is a model for learning. To help real research, try:",
+    "search.plan.readyLine":
+        "A 3-stage plan is ready for this goal, just below.",
+    "search.plan.pick3Together":
+        "Two players on one device: invite someone close",
+    "search.plan.playedTogether":
+        "👥 Played together",
+    "search.plan.togetherTitle":
+        "Do it together:",
+    "search.plan.togetherTip":
+        "Invite family or a friend to play a stage with you, then tap “Played with someone” on the stage bar.",
+    "search.plan.togetherTipPair":
+        "Stage 3 is a two-player game on one device: invite someone at home to play with you.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 Family group",
+    "search.plan.linkJourney":
+        "🪐 Solar System Journey",
+    "search.plan.linkSeason":
+        "🎄 Christmas Season",
+    "search.plan.scienceTitle":
+        "Want to help real science?",
+    "search.plan.scienceNote":
+        "Learning games on Game9K use simple models and are not used for research. Foldit, Eterna and Phylo are real citizen-science games: scientists use players’ solutions.",
+    "search.plan.actionTip":
+        "Show someone close how to play your favourite game from the plan, then play a round together.",
+    "play.planBar.together":
+        "👥 Played with someone",
+    "play.planBar.close":
+        "Hide the stage bar",
+    "passport.badgeCareName":
+        "World Carer",
+    "passport.badgeCareDesc":
+        "3 plans about caring for nature, the Earth or health",
+    "passport.badgeTogetherName":
+        "Better Together",
+    "passport.badgeTogetherDesc":
+        "Play 3 stages together with family or friends",
 };
 
 export default en;

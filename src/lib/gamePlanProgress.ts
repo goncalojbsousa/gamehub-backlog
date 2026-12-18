@@ -19,6 +19,12 @@ export interface PlanProgress {
     term: string;
     /** Stage numbers (1–3) the player has explicitly marked done. */
     done: number[];
+    /**
+     * Stages the player says they played together with someone (family,
+     * friends). A deed, counted like any other: never required, never a
+     * condition for the next stage. Absent on records written before it.
+     */
+    together?: number[];
     /** The stage currently in flight (1–3); 4 = all three complete. */
     current: number;
     /** Epoch ms of the last write. */
@@ -31,6 +37,18 @@ export interface PlanEventDetail {
     hash: string | null;
     term?: string;
     stage?: number;
+    /** The new mark is "played this stage together with someone". */
+    together?: boolean;
+}
+
+/** Sorted, de-duplicated stage list; drops anything that is not 1–3. */
+function stages(list: readonly unknown[] | undefined): number[] {
+    return [...new Set((list ?? []).filter(isStage))].sort();
+}
+
+/** Puts `together` on a record only when it holds something, so old shapes stay byte-identical. */
+function withTogether(base: Omit<PlanProgress, 'together'>, together: number[]): PlanProgress {
+    return together.length ? { ...base, together } : base;
 }
 
 const LEGACY_PREFIX = 'g9k:plan:v1:';
@@ -69,17 +87,21 @@ export function validate(data: Partial<PlanProgress> | null | undefined): PlanPr
         !Array.isArray(data.done) ||
         !data.done.every(isStage) ||
         (!isStage(data.current) && data.current !== 4) ||
-        typeof data.updated !== 'number'
+        typeof data.updated !== 'number' ||
+        (data.together !== undefined && !Array.isArray(data.together))
     ) {
         return null;
     }
-    return {
-        v: 1,
-        term: data.term,
-        done: [...new Set(data.done)].sort(),
-        current: data.current,
-        updated: data.updated,
-    };
+    return withTogether(
+        {
+            v: 1,
+            term: data.term,
+            done: [...new Set(data.done)].sort(),
+            current: data.current,
+            updated: data.updated,
+        },
+        stages(data.together),
+    );
 }
 
 /** Stage in flight: the first one not done, 4 when all three are. */
@@ -92,13 +114,16 @@ export function mergeProgress(a: PlanProgress | null, b: PlanProgress | null): P
     if (!a) return b;
     if (!b) return a;
     const done = [...new Set([...a.done, ...b.done])].filter(isStage).sort();
-    return {
-        v: 1,
-        term: a.term || b.term,
-        done,
-        current: currentStage(done),
-        updated: Math.max(a.updated, b.updated),
-    };
+    return withTogether(
+        {
+            v: 1,
+            term: a.term || b.term,
+            done,
+            current: currentStage(done),
+            updated: Math.max(a.updated, b.updated),
+        },
+        stages([...(a.together ?? []), ...(b.together ?? [])]),
+    );
 }
 
 /** Read the progress record for a plan hash, or null when none/invalid. */
@@ -117,7 +142,13 @@ export function hydrateProgress(records: Array<{ hash: string; progress: PlanPro
     for (const { hash, progress } of records) {
         const before = memory.get(hash) ?? null;
         const next = mergeProgress(before, progress);
-        if (next && (!before || next.done.length !== before.done.length || next.term !== before.term)) {
+        if (
+            next &&
+            (!before ||
+                next.done.length !== before.done.length ||
+                (next.together?.length ?? 0) !== (before.together?.length ?? 0) ||
+                next.term !== before.term)
+        ) {
             memory.set(hash, next);
             changed.push(hash);
         }
@@ -168,16 +199,42 @@ export function markStageDone(hash: string, term: string, stage: number): PlanPr
     if (typeof window === 'undefined' || !isStage(stage)) return null;
     const existing = loadProgress(hash);
     const done = [...new Set([...(existing?.done ?? []), stage])].sort();
-    const next: PlanProgress = {
-        v: 1,
-        term: existing?.term ?? term,
-        done,
-        current: currentStage(done),
-        updated: Date.now(),
-    };
+    const next = withTogether(
+        {
+            v: 1,
+            term: existing?.term ?? term,
+            done,
+            current: currentStage(done),
+            updated: Date.now(),
+        },
+        stages(existing?.together),
+    );
     memory.set(hash, next);
     // The panel and the bar re-read; PlanSync saves it and tells the server.
     emit({ hash, term: next.term, stage });
+    return next;
+}
+
+/**
+ * The player says they played this stage together with someone. Also marks
+ * the stage done (playing it together is playing it). Idempotent.
+ */
+export function markStageTogether(hash: string, term: string, stage: number): PlanProgress | null {
+    if (typeof window === 'undefined' || !isStage(stage)) return null;
+    const existing = loadProgress(hash);
+    const done = stages([...(existing?.done ?? []), stage]);
+    const next = withTogether(
+        {
+            v: 1,
+            term: existing?.term ?? term,
+            done,
+            current: currentStage(done),
+            updated: Date.now(),
+        },
+        stages([...(existing?.together ?? []), stage]),
+    );
+    memory.set(hash, next);
+    emit({ hash, term: next.term, stage, together: true });
     return next;
 }
 

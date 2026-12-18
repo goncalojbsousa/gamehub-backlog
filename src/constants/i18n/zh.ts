@@ -1138,7 +1138,7 @@ const zh: Catalogue = {
     "search.arcadeHeading":
         "即玩小游戏（{count}）",
     "search.plan.heading":
-        "个性化游戏计划",
+        "3 段游戏路线",
     "search.plan.forTerm":
         "针对：{term}",
     "search.plan.stage1":
@@ -1152,7 +1152,7 @@ const zh: Catalogue = {
     "search.plan.stage3":
         "第 3 站 — 实践与连接",
     "search.plan.stage3Desc":
-        "5 分钟 · 轻松任务，以可分享的高光卡收尾",
+        "5 分钟 · 轻松收尾，能的话找人一起玩",
     "search.plan.stageMinutes":
         "{minutes} 分钟",
     "search.plan.start":
@@ -1161,24 +1161,18 @@ const zh: Catalogue = {
         "分享此计划",
     "search.plan.copied":
         "链接已复制！",
-    "search.plan.familyTipTitle":
-        "回想一下：",
-    "search.plan.familyTip":
-        "今天游戏里哪个挑战最考验你的耐心？",
     "search.plan.empty":
         "信号不足，暂时无法生成计划 — 请更具体地描述你的目标。",
     "search.plan.badge":
         "用这段描述生成游戏计划 →",
-    "search.plan.verseCard":
-        "光之卡 · {ref}",
     "search.plan.pick1":
         "即点即玩，首屏几乎必胜",
     "search.plan.pick2":
         "精准匹配你描述中的技能",
     "search.plan.pick3":
-        "温暖有创意 — 轻松收尾本次游玩",
+        "轻松愉快，为本次游戏收尾",
     "search.plan.privacy":
-        "建议在你的设备上运行 — 数据不会离开你的手机。",
+        "从精选游戏库中挑选：同一目标总是得到同一路线，分享链接时对方看到的与你一致。✓ 标记保存在本设备，登录后可在所有设备保留。",
     "search.plan.progressChip":
         "{done}/{total} 站",
     "search.plan.continueStage":
@@ -1188,9 +1182,9 @@ const zh: Catalogue = {
     "search.plan.completeSub":
         "{minutes} 分钟快乐时光 — 3 站全部完成。",
     "search.plan.actionTitle":
-        "在生活中实践：",
+        "接下来可以做：",
     "search.plan.sendParents":
-        "发给朋友",
+        "发给身边的人",
     "search.plan.backToPlan":
         "返回计划",
     "search.plan.sharedLabel":
@@ -1200,7 +1194,7 @@ const zh: Catalogue = {
     "play.planBar.stage":
         "第 {n}/3 站",
     "play.planBar.done":
-        "已完成 ✓",
+        "已完成",
     "play.planBar.back":
         "返回计划",
     "nav.passport":
@@ -1226,7 +1220,7 @@ const zh: Catalogue = {
     "passport.badge1Desc":
         "完成第一段旅程（3/3 站）",
     "passport.badge2Name":
-        "数学小达人",
+        "数字之友",
     "passport.badge2Desc":
         "5 段含数学轴的旅程",
     "passport.badge3Name":
@@ -1236,11 +1230,11 @@ const zh: Catalogue = {
     "passport.badge4Name":
         "好听众",
     "passport.badge4Desc":
-        "3 段含聆听轴的旅程（Lc 11,28）",
+        "完成 3 条含倾听方向的路线",
     "passport.badge5Name":
         "创造者",
     "passport.badge5Desc":
-        "3 段含创造轴的旅程（St 1,27）",
+        "完成 3 条含创意方向的路线",
     "passport.badge6Name":
         "传信人",
     "passport.badge6Desc":
@@ -5394,6 +5388,42 @@ const zh: Catalogue = {
         "亥猪·桃花富贵",
     "play.science.lead":
         "这个游戏是用来学习的模型。想为真正的科研出一份力，可以试试：",
+    "search.plan.readyLine":
+        "已为这个目标准备好 3 段路线，就在下方。",
+    "search.plan.pick3Together":
+        "两人同机对战，邀请身边的人一起玩",
+    "search.plan.playedTogether":
+        "👥 已一起玩",
+    "search.plan.togetherTitle":
+        "一起做：",
+    "search.plan.togetherTip":
+        "邀请家人或朋友一起玩一段，然后在阶段栏点“和身边的人一起玩”。",
+    "search.plan.togetherTipPair":
+        "第 3 段是同机双人游戏：邀请家里的人一起玩吧。",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 家庭小组",
+    "search.plan.linkJourney":
+        "🪐 太阳系之旅",
+    "search.plan.linkSeason":
+        "🎄 圣诞季",
+    "search.plan.scienceTitle":
+        "想为真正的科学出一份力吗？",
+    "search.plan.scienceNote":
+        "Game9K 上的学习游戏使用简化模型，并未用于研究。Foldit、Eterna 和 Phylo 是真正的公民科学游戏：科学家会使用玩家的解法。这些网站为英文。",
+    "search.plan.actionTip":
+        "教身边的人玩路线里你最喜欢的游戏，然后一起玩一局。",
+    "play.planBar.together":
+        "👥 和身边的人一起玩",
+    "play.planBar.close":
+        "隐藏阶段栏",
+    "passport.badgeCareName":
+        "世界守护者",
+    "passport.badgeCareDesc":
+        "完成 3 条关于爱护自然、地球或健康的路线",
+    "passport.badgeTogetherName":
+        "一起玩",
+    "passport.badgeTogetherDesc":
+        "和家人或朋友一起玩 3 段",
 };
 
 export default zh;
