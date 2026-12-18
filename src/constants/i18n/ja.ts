@@ -5700,6 +5700,14 @@ const ja: Catalogue = {
         "数字つなぎ 1→25",
     "owngame.g9k-gap-chuoi.title":
         "チェーン折り",
+    "seo.chip.title":
+        "Chíp のスマホ：地球を探る7日間",
+    "seo.chip.description":
+        "航海士ロボット Chíp から毎日1通のメッセージ。風や雨、季節の本当の話を読み、答えを選んで、短いゲームで遊ぼう。無料。",
+    "chip.open":
+        "Chíp からのメッセージ",
+    "chip.new":
+        "新着",
 };
 
 export default ja;

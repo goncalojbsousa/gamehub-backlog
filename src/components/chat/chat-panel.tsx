@@ -46,7 +46,7 @@ function phoneBox(box: VisibleBox | null): React.CSSProperties | undefined {
     return { top: box.top + gap, height: Math.max(0, box.height - gap), bottom: 'auto' };
 }
 
-export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; onClose: () => void; chipNew?: boolean }) {
     const { t } = useLanguage();
     const reduced = useReducedMotion();
     const [messages, setMessages] = useState<Msg[]>([]);
@@ -167,6 +167,17 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
                     ×
                 </button>
             </div>
+
+            {/* Chíp's messages of the day (/chip), one tap away. */}
+            <Link
+                href="/chip"
+                data-testid="chat-chip-link"
+                className="flex min-h-11 items-center gap-2 border-b border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-color_accent"
+            >
+                <span aria-hidden="true">📩</span>
+                <span className="flex-1 truncate">{t('chip.open')}</span>
+                {chipNew ? <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-semibold text-white">{t('chip.new')}</span> : <span aria-hidden="true" className="text-color_text_sec">›</span>}
+            </Link>
 
             <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
                 {/* The greeting, and ways to start. */}

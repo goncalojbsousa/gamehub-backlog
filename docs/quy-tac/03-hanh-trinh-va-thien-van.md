@@ -8,6 +8,7 @@ Chi tiết: `docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md`, bản vẽ trang "H" 
 - **Thứ tự cố định cho mọi nhóm**, không ngẫu nhiên, không rẽ nhánh: **Trái Đất → Mặt Trăng → Sao Hỏa → Sao Kim → Sao Thủy → Sao Mộc → Sao Thổ → Sao Thiên Vương → Sao Hải Vương → Mặt Trời**. Sau đó là Dải Ngân Hà (mỗi chặng khép lại, câu chuyện mở tiếp).
 - Vì ai cũng đi cùng một đường nên các nhóm so được với nhau và dễ lan truyền ("nhóm mình đã khám phá xong Mặt Trăng").
 - **Chíp** là robot hoa tiêu của mỗi con tàu, người dẫn chuyện duy nhất. (Đã bỏ mạch cũ "9 mảnh ký ức" và "Màn Sương Quên".)
+- **Điện thoại của Chíp** (`/chip`, bản thử từ 18/12/2026): mỗi ngày Chíp nhắn vài tin theo kịch bản, hỏi một câu hai lựa chọn (sở thích, không đúng sai), gửi một game nhiệm vụ và một câu đố khoa học cho ngày mai. 7 ngày đầu là chặng Trái Đất. Mở từng ngày, bỏ lỡ không mất gì. Chi tiết: `docs/nghiep-vu/31-dien-thoai-cua-chip.md`.
 - Ở chặng Trái Đất, nhóm mở khoá từng phần thế giới 3D (cối xay gió, hàng dừa…) bằng XP nhóm và thấy gió, mây, mưa, hiệu ứng sinh thái vận hành.
 - Thứ đã mở **không bao giờ khoá lại**. Không mở khoá bằng tiền, không may rủi.
 

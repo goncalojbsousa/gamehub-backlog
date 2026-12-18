@@ -5700,6 +5700,14 @@ const it: Catalogue = {
         "Collega i numeri 1→25",
     "owngame.g9k-gap-chuoi.title":
         "Piega la catena",
+    "seo.chip.title":
+        "Il telefono di Chíp: 7 giorni alla scoperta della Terra",
+    "seo.chip.description":
+        "Un messaggio al giorno da Chíp, il robot navigatore: storie vere su vento, pioggia e stagioni, scegli una risposta e gioca a un breve gioco. Gratis.",
+    "chip.open":
+        "Messaggi di Chíp",
+    "chip.new":
+        "Nuovo",
 };
 
 export default it;
