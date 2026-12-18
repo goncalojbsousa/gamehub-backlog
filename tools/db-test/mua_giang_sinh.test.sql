@@ -1,4 +1,4 @@
--- Sự kiện "Mùa Giáng Sinh": a chapter is written only once it has started (database clock); chapter 1
+-- Sự kiện "Đêm Giáng Sinh" (tên cũ "Mùa Giáng Sinh"): a chapter is written only once it has started (database clock); chapter 1
 -- needs the sparks (≤ 3 rounds a person a day), chapter 3 needs 5 of 8 days taken part; answers one a
 -- day, never ahead of their day, never changed; SEASON share links.
 --
@@ -9,7 +9,7 @@
 -- The real calendar first.
 do $$
 begin
-  if app_private.love_season_start(1::smallint) <> timestamptz '2026-12-20 17:00:00+00' then raise exception 'calendar: chapter 1'; end if;
+  if app_private.love_season_start(1::smallint) <> timestamptz '2026-12-22 17:00:00+00' then raise exception 'calendar: chapter 1'; end if;
   if app_private.love_season_day(2::smallint) <> date '2026-12-28' then raise exception 'calendar: chapter 2 day'; end if;
   if app_private.love_season_day(3::smallint) <> date '2027-01-03' then raise exception 'calendar: chapter 3 day'; end if;
   if app_private.love_season_day(4::smallint) <> date '2027-01-11' then raise exception 'calendar: end'; end if;

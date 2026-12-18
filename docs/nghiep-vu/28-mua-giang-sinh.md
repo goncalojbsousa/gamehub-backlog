@@ -1,5 +1,7 @@
 # 28 · Sự kiện "Mùa Giáng Sinh" (21/12/2026 → 10/01/2027)
 
+> **Thay đổi 18/12/2026 (chủ dự án):** sự kiện đổi tên thành **"Đêm Giáng Sinh"** và bắt đầu **23/12/2026** (chặng Ánh sáng 23–27/12; các chặng sau giữ nguyên). Mốc Đông chí 22/12 không còn nằm trong sự kiện. Tên "Mùa Giáng Sinh 2026" nay dùng cho sự kiện 14 game mỗi ngày (18–31/12). Lịch trong database đổi bằng migration `20270111090000_dem_giang_sinh_23_12`. Phần dưới giữ nguyên bản cũ để tra cứu.
+
 > Chủ dự án duyệt 17/12/2026, theo sứ mệnh (`docs/quy-tac/01-san-pham.md`: "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau."), bảng tên mốc hiển thị ở file 01 (commit a2b6469) và luật A6 (`docs/quy-tac/02-noi-dung-an-toan.md`). Thay hai bản trước của chiến dịch này (đã bỏ hẳn, không dùng lại chữ hay truyện nào của chúng; tên tạm "Mùa Yêu Thương" cũng đã bỏ).
 >
 > Code (tên thư mục nội bộ `love-season`, bảng `LoveSeason*`): `src/lib/love-season/*`, `src/components/love-season/*`, trang `/events/mua-giang-sinh`, API `/api/love-season` và `/api/love-season/quiz`. Dữ liệu: migration `20270107090000_mua_giang_sinh`. Test: `tests/player/love-season.test.ts`, `tools/db-test/mua_giang_sinh.test.sql`. Chữ 12 ngôn ngữ: `tools/i18n/batches/love-season.py`.

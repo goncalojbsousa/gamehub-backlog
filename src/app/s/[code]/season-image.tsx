@@ -4,11 +4,11 @@ import { CHAPTERS } from '@/src/lib/love-season/campaign';
 import { SEASON_TITLE, type SeasonCard } from '@/src/lib/love-season/copy';
 
 /**
- * "Mùa Giáng Sinh" · the picture of a chapter card (1200×630): three lamps, the shared chapter's
+ * "Đêm Giáng Sinh" · the picture of a chapter card (1200×630): three lamps, the shared chapter's
  * lamp lit, its message in plain words (never a quotation, luật A6). Drawn, no photo to fetch.
  */
 export async function seasonImage(card: SeasonCard, size: { width: number; height: number }) {
-    const text = `GAME9K ${card.headline} ${SEASON_TITLE} ${card.line} Chặng 21/12 – 10/01 · game9k 0123456789“”`;
+    const text = `GAME9K ${card.headline} ${SEASON_TITLE} ${card.line} Chặng 23/12 – 10/01 · game9k 0123456789“”`;
     const font = await loadFont(text);
     return new ImageResponse(
         (
@@ -32,7 +32,7 @@ export async function seasonImage(card: SeasonCard, size: { width: number; heigh
                         <div style={{ display: 'flex', fontSize: card.headline.length > 36 ? 48 : 56, lineHeight: 1.12, marginTop: 10 }}>{card.headline}</div>
                         <div style={{ display: 'flex', fontSize: 32, marginTop: 24, color: '#fef3c7', fontStyle: 'italic' }}>{`“${card.line}”`}</div>
                     </div>
-                    <div style={{ display: 'flex', fontSize: 26, color: '#fef3c7' }}>21/12 – 10/01 · game9k</div>
+                    <div style={{ display: 'flex', fontSize: 26, color: '#fef3c7' }}>23/12 – 10/01 · game9k</div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 380 }}>
                     {CHAPTERS.map((c) => {
