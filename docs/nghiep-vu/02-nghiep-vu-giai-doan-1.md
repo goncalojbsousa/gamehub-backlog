@@ -43,7 +43,7 @@ HP bị bỏ: không trừ, không hiện. `SESSION_ABANDONED` ngừng ghi.
 | `GAME_STARTED`, `GAME_COMPLETED`, `REVIEW_CREATED` | 5, 30, 10 | như cũ | [giữ] Dùng cho danh sách game IGDB và đánh giá. |
 | `THINKING_GAME_PLAYED` | — | — | Ngừng ghi, thay bằng `ROUND_FINISHED`. |
 
-Cấp độ [giữ]: `level = floor(sqrt(totalXp / 25)) + 1`. Mọi XP chỉ do server cộng, theo sự kiện đã kiểm tra; client không tự báo số XP.
+Cấp độ [sửa 18/12/2026]: 9 cấp, mỗi cấp số đi cặp với một danh hiệu, hiển thị "Cấp 3 · Người Tập Sự" ("Con đường Gieo Sáng"). Sàn XP: 1 Hạt Giống 0 · 2 Mầm Xanh 100 · 3 Người Tập Sự 400 · 4 Người Khám Phá 1.225 · 5 Người Giữ Vườn 2.500 · 6 Người Thắp Đèn 4.900 · 7 Người Dẫn Đường 9.025 · 8 Ngôi Sao Sáng 15.625 · 9 Người Gieo Ánh Sáng 25.600. Không có hệ số thứ hai, không tụt cấp. Mã: `LEVEL_FLOORS`, `levelForXp`, `levelTitleKey` trong `src/lib/gamification/rules.ts`. Mọi XP chỉ do server cộng, theo sự kiện đã kiểm tra; client không tự báo số XP.
 
 ### 0.4 Sự kiện đo lường (`TrackEvent`)
 

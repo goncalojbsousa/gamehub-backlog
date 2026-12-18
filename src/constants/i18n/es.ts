@@ -3268,7 +3268,7 @@ const es: Catalogue = {
     "s12.about.original":
         "Descripción original del editor (en inglés)",
     "s12.strip.level":
-        "Nivel {level} · {xp} XP",
+        "Nivel {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Tu récord: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const es: Catalogue = {
         "Juego al azar",
     "footer.backToTop":
         "Volver arriba",
+    "level.title.1":
+        "Semilla",
+    "level.title.2":
+        "Brote Verde",
+    "level.title.3":
+        "Aprendiz",
+    "level.title.4":
+        "Explorador",
+    "level.title.5":
+        "Jardinero",
+    "level.title.6":
+        "Farolero",
+    "level.title.7":
+        "Guía",
+    "level.title.8":
+        "Estrella Brillante",
+    "level.title.9":
+        "Sembrador de Luz",
+    "level.pair":
+        "Nivel {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP para el Nivel {level} · {title}",
+    "level.max":
+        "Nivel máximo. ¡Gracias por sembrar luz!",
+    "level.path":
+        "El camino del Sembrador de Luz: 9 niveles",
+    "level.from":
+        "desde {xp} XP",
 };
 
 export default es;

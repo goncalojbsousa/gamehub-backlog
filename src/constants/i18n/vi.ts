@@ -3270,7 +3270,7 @@ const vi = {
     "s12.about.original":
         "Mô tả gốc của nhà phát hành (tiếng Anh)",
     "s12.strip.level":
-        "Cấp {level} · {xp} XP",
+        "Cấp {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Kỷ lục: {score}",
     "s12.strip.noBest":
@@ -5386,6 +5386,34 @@ const vi = {
         "Game ngẫu nhiên",
     "footer.backToTop":
         "Lên đầu trang",
+    "level.title.1":
+        "Hạt Giống",
+    "level.title.2":
+        "Mầm Xanh",
+    "level.title.3":
+        "Người Tập Sự",
+    "level.title.4":
+        "Người Khám Phá",
+    "level.title.5":
+        "Người Giữ Vườn",
+    "level.title.6":
+        "Người Thắp Đèn",
+    "level.title.7":
+        "Người Dẫn Đường",
+    "level.title.8":
+        "Ngôi Sao Sáng",
+    "level.title.9":
+        "Người Gieo Ánh Sáng",
+    "level.pair":
+        "Cấp {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP để lên Cấp {level} · {title}",
+    "level.max":
+        "Cấp cao nhất. Cảm ơn bạn đã gieo ánh sáng!",
+    "level.path":
+        "Con đường Gieo Sáng: 9 cấp",
+    "level.from":
+        "từ {xp} XP",
 };
 
 export type TranslationKey = keyof typeof vi;

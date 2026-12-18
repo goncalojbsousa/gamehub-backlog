@@ -3268,7 +3268,7 @@ const pt: Catalogue = {
     "s12.about.original":
         "Descrição original da editora (em inglês)",
     "s12.strip.level":
-        "Nível {level} · {xp} XP",
+        "Nível {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Seu recorde: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const pt: Catalogue = {
         "Jogo aleatório",
     "footer.backToTop":
         "Voltar ao topo",
+    "level.title.1":
+        "Semente",
+    "level.title.2":
+        "Broto Verde",
+    "level.title.3":
+        "Aprendiz",
+    "level.title.4":
+        "Explorador",
+    "level.title.5":
+        "Jardineiro",
+    "level.title.6":
+        "Acendedor de lampiões",
+    "level.title.7":
+        "Guia",
+    "level.title.8":
+        "Estrela Brilhante",
+    "level.title.9":
+        "Semeador de Luz",
+    "level.pair":
+        "Nível {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP para o Nível {level} · {title}",
+    "level.max":
+        "Nível máximo. Obrigado por semear luz!",
+    "level.path":
+        "O caminho do Semeador de Luz: 9 níveis",
+    "level.from":
+        "a partir de {xp} XP",
 };
 
 export default pt;

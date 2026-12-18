@@ -9,10 +9,10 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { RULE_BOOK, levelProgress } from '@/src/lib/gamification/rules';
+import { LEVEL_FLOORS, MAX_LEVEL, RULE_BOOK, levelProgress, levelTitleKey } from '@/src/lib/gamification/rules';
 
 export function ProgressPanel() {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const progress = player?.progress ?? null;
     const refresh = player?.refresh;
@@ -48,16 +48,43 @@ export function ProgressPanel() {
             <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
                 <div className="col-span-2 sm:col-span-1">
                     <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('gamif.hud.level')}</p>
-                    <p className="mt-1 text-3xl font-bold text-color_text">{lp.level}</p>
+                    {/* The level number and its title are one pair (owner 18/12/2026). */}
+                    <p className="mt-1 flex items-baseline gap-2 text-color_text">
+                        <span className="text-3xl font-bold tabular-nums">{lp.level}</span>
+                        <span className="text-base font-semibold">{t(levelTitleKey(lp.level))}</span>
+                    </p>
                     <p className="mt-1 text-xs text-color_text_sec">
-                        {t('gamif.hud.levelProgress', {
-                            xp: lp.xpIntoLevel,
-                            next: lp.xpForNextLevel - (totalXp - lp.xpIntoLevel),
-                        })}
+                        {lp.level >= MAX_LEVEL
+                            ? t('level.max')
+                            : t('level.next', {
+                                  xp: lp.xpIntoLevel,
+                                  next: lp.xpForNextLevel - (totalXp - lp.xpIntoLevel),
+                                  level: lp.level + 1,
+                                  title: t(levelTitleKey(lp.level + 1)),
+                              })}
                     </p>
                     <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
                         <div className="h-full rounded-full bg-color_accent" style={{ width: `${Math.round(lp.progress * 100)}%` }} />
                     </div>
+                    {/* The nine levels and their titles, so the number always reads with its meaning. */}
+                    <details className="group mt-2">
+                        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-xs font-semibold text-color_accent [&::-webkit-details-marker]:hidden">
+                            <span aria-hidden className="transition-transform group-open:rotate-90">▸</span>
+                            {t('level.path')}
+                        </summary>
+                        <ol className="mt-1 grid gap-1 text-xs">
+                            {LEVEL_FLOORS.map((floor, i) => (
+                                <li
+                                    key={floor}
+                                    aria-current={i + 1 === lp.level ? 'step' : undefined}
+                                    className={`flex items-baseline justify-between gap-2 rounded-md px-2 py-1 ${i + 1 === lp.level ? 'bg-color_accent/15 font-semibold text-color_text' : 'text-color_text_sec'}`}
+                                >
+                                    <span>{t('level.pair', { level: i + 1, title: t(levelTitleKey(i + 1)) })}</span>
+                                    <span className="shrink-0 tabular-nums">{t('level.from', { xp: floor.toLocaleString(locale) })}</span>
+                                </li>
+                            ))}
+                        </ol>
+                    </details>
                 </div>
                 <div>
                     <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('gamif.hud.streak')}</p>

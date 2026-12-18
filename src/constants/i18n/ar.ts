@@ -3268,7 +3268,7 @@ const ar: Catalogue = {
     "s12.about.original":
         "وصف الناشر الأصلي (بالإنجليزية)",
     "s12.strip.level":
-        "المستوى {level} · {xp} XP",
+        "المستوى {level} · {title} · {xp} XP",
     "s12.strip.best":
         "أفضل نتيجة لك: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const ar: Catalogue = {
         "لعبة عشوائية",
     "footer.backToTop":
         "العودة إلى الأعلى",
+    "level.title.1":
+        "بذرة",
+    "level.title.2":
+        "برعم أخضر",
+    "level.title.3":
+        "متدرّب",
+    "level.title.4":
+        "مستكشف",
+    "level.title.5":
+        "بستاني",
+    "level.title.6":
+        "موقد المصابيح",
+    "level.title.7":
+        "مرشد الطريق",
+    "level.title.8":
+        "نجم ساطع",
+    "level.title.9":
+        "زارع النور",
+    "level.pair":
+        "المستوى {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP للوصول إلى المستوى {level} · {title}",
+    "level.max":
+        "أعلى مستوى. شكرًا لأنك تزرع النور!",
+    "level.path":
+        "طريق زارع النور: 9 مستويات",
+    "level.from":
+        "من {xp} XP",
 };
 
 export default ar;

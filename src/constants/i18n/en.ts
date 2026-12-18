@@ -3268,7 +3268,7 @@ const en: Catalogue = {
     "s12.about.original":
         "Publisher's description (English)",
     "s12.strip.level":
-        "Level {level} · {xp} XP",
+        "Level {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Your best: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const en: Catalogue = {
         "Random game",
     "footer.backToTop":
         "Back to top",
+    "level.title.1":
+        "Seed",
+    "level.title.2":
+        "Green Sprout",
+    "level.title.3":
+        "Apprentice",
+    "level.title.4":
+        "Explorer",
+    "level.title.5":
+        "Gardener",
+    "level.title.6":
+        "Lamplighter",
+    "level.title.7":
+        "Guide",
+    "level.title.8":
+        "Bright Star",
+    "level.title.9":
+        "Light Sower",
+    "level.pair":
+        "Level {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP to Level {level} · {title}",
+    "level.max":
+        "Top level. Thank you for spreading light!",
+    "level.path":
+        "The Light Sower's Path: 9 levels",
+    "level.from":
+        "from {xp} XP",
 };
 
 export default en;

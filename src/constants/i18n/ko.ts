@@ -3268,7 +3268,7 @@ const ko: Catalogue = {
     "s12.about.original":
         "퍼블리셔 원문 설명 (영어)",
     "s12.strip.level":
-        "레벨 {level} · {xp} XP",
+        "레벨 {level} · {title} · {xp} XP",
     "s12.strip.best":
         "내 최고 기록: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const ko: Catalogue = {
         "랜덤 게임",
     "footer.backToTop":
         "맨 위로",
+    "level.title.1":
+        "씨앗",
+    "level.title.2":
+        "새싹",
+    "level.title.3":
+        "견습생",
+    "level.title.4":
+        "탐험가",
+    "level.title.5":
+        "정원지기",
+    "level.title.6":
+        "등불지기",
+    "level.title.7":
+        "길잡이",
+    "level.title.8":
+        "빛나는 별",
+    "level.title.9":
+        "빛을 뿌리는 사람",
+    "level.pair":
+        "레벨 {level} · {title}",
+    "level.next":
+        "레벨 {level} · {title}까지 {xp} / {next} XP",
+    "level.max":
+        "최고 레벨이에요. 빛을 뿌려 줘서 고마워요!",
+    "level.path":
+        "빛을 뿌리는 길: 9단계",
+    "level.from":
+        "{xp} XP부터",
 };
 
 export default ko;

@@ -3268,7 +3268,7 @@ const ja: Catalogue = {
     "s12.about.original":
         "パブリッシャーの説明（英語）",
     "s12.strip.level":
-        "レベル {level} · {xp} XP",
+        "レベル{level}・{title} · {xp} XP",
     "s12.strip.best":
         "自己ベスト：{score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const ja: Catalogue = {
         "ランダムゲーム",
     "footer.backToTop":
         "ページの先頭へ",
+    "level.title.1":
+        "たね",
+    "level.title.2":
+        "若葉",
+    "level.title.3":
+        "見習い",
+    "level.title.4":
+        "探検家",
+    "level.title.5":
+        "庭守り",
+    "level.title.6":
+        "灯をともす人",
+    "level.title.7":
+        "道しるべ",
+    "level.title.8":
+        "輝く星",
+    "level.title.9":
+        "光をまく人",
+    "level.pair":
+        "レベル{level}・{title}",
+    "level.next":
+        "レベル{level}・{title}まで {xp} / {next} XP",
+    "level.max":
+        "最高レベル。光をまいてくれてありがとう！",
+    "level.path":
+        "光をまく道：9つのレベル",
+    "level.from":
+        "{xp} XP から",
 };
 
 export default ja;

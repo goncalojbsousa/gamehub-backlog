@@ -3268,7 +3268,7 @@ const fr: Catalogue = {
     "s12.about.original":
         "Description d'origine de l'éditeur (en anglais)",
     "s12.strip.level":
-        "Niveau {level} · {xp} XP",
+        "Niveau {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Votre record : {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const fr: Catalogue = {
         "Jeu au hasard",
     "footer.backToTop":
         "Haut de page",
+    "level.title.1":
+        "Graine",
+    "level.title.2":
+        "Jeune Pousse",
+    "level.title.3":
+        "Apprenti",
+    "level.title.4":
+        "Explorateur",
+    "level.title.5":
+        "Jardinier",
+    "level.title.6":
+        "Allumeur de lampes",
+    "level.title.7":
+        "Guide",
+    "level.title.8":
+        "Étoile Brillante",
+    "level.title.9":
+        "Semeur de Lumière",
+    "level.pair":
+        "Niveau {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP pour le Niveau {level} · {title}",
+    "level.max":
+        "Niveau maximal. Merci de semer la lumière !",
+    "level.path":
+        "Le chemin du Semeur de Lumière : 9 niveaux",
+    "level.from":
+        "dès {xp} XP",
 };
 
 export default fr;

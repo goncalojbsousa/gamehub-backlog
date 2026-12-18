@@ -8,6 +8,7 @@ import {
     THINKING_CATEGORIES,
     PARTICIPATION_POINTS_PER_GAME_DAY,
     PARTICIPATION_DAILY_CAP,
+    LEVEL_FLOORS,
     levelForXp,
     xpForLevel,
 } from '@/src/lib/gamification/rules';
@@ -32,10 +33,13 @@ export async function GET() {
             blocksLibraryUse: false,
         },
         level: {
-            formula: 'floor(sqrt(totalXp / 25)) + 1',
-            xpForLevel: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((level) => ({
-                level,
-                xp: xpForLevel(level),
+            // Nine levels, each paired with a title (i18n key level.title.<n>).
+            formula: 'highest n with totalXp >= floors[n - 1]',
+            floors: LEVEL_FLOORS,
+            xpForLevel: LEVEL_FLOORS.map((_, i) => ({
+                level: i + 1,
+                xp: xpForLevel(i + 1),
+                titleKey: `level.title.${i + 1}`,
             })),
             example: { totalXp: 100, level: levelForXp(100) },
         },

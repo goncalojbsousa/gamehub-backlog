@@ -1,3 +1,4 @@
+import type { TranslationKey } from '@/src/constants/translations';
 /**
  * XP / HP rules — the single source of truth for every number the gamification
  * layer hands out.
@@ -180,19 +181,29 @@ export function materialiseHp(
 // ---------------------------------------------------------------------------
 
 /**
- * `level = floor(sqrt(totalXp / 25)) + 1` — the simple curve the open-source
- * trackers use: early levels come fast, later ones stretch out.
+ * "Con đường Gieo Sáng" (owner 18/12/2026): nine levels, and each level number
+ * is paired with one title (`level.title.<n>`, shown as "Cấp 3 · Người Tập Sự").
+ * One system only: the number and the title always move together. The floors
+ * keep the old square curve's shape (fast early, slow later); level 9 has no
+ * ceiling and a level is never taken back (XP never goes down).
  */
+export const LEVEL_FLOORS = [0, 100, 400, 1225, 2500, 4900, 9025, 15625, 25600] as const;
+export const MAX_LEVEL = LEVEL_FLOORS.length;
+
 export function levelForXp(totalXp: number): number {
-    if (totalXp <= 0) return 1;
-    return Math.floor(Math.sqrt(totalXp / 25)) + 1;
+    let level = 1;
+    for (let i = 1; i < LEVEL_FLOORS.length; i++) if (totalXp >= LEVEL_FLOORS[i]) level = i + 1;
+    return level;
 }
 
-/** XP required to reach a given level (inverse of `levelForXp`). */
+/** XP required to reach a given level (inverse of `levelForXp`); Infinity past the last level. */
 export function xpForLevel(level: number): number {
     if (level <= 1) return 0;
-    return 25 * (level - 1) * (level - 1);
+    return level > MAX_LEVEL ? Number.POSITIVE_INFINITY : LEVEL_FLOORS[level - 1];
 }
+
+/** The i18n key of a level's title ("Hạt Giống" … "Người Gieo Ánh Sáng"). */
+export const levelTitleKey = (level: number) => `level.title.${Math.min(MAX_LEVEL, Math.max(1, Math.floor(level)))}` as TranslationKey;
 
 /** Progress toward the next level, for a progress bar. */
 export function levelProgress(totalXp: number): {
@@ -203,9 +214,11 @@ export function levelProgress(totalXp: number): {
 } {
     const level = levelForXp(totalXp);
     const floor = xpForLevel(level);
+    const into = Math.max(0, totalXp - floor);
+    // The last level has no next one: the bar stays full.
+    if (level >= MAX_LEVEL) return { level, xpIntoLevel: into, xpForNextLevel: floor, progress: 1 };
     const next = xpForLevel(level + 1);
     const span = Math.max(1, next - floor);
-    const into = Math.max(0, totalXp - floor);
     return {
         level,
         xpIntoLevel: into,

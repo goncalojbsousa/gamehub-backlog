@@ -3268,7 +3268,7 @@ const hi: Catalogue = {
     "s12.about.original":
         "प्रकाशक का मूल विवरण (अंग्रेज़ी)",
     "s12.strip.level":
-        "लेवल {level} · {xp} XP",
+        "स्तर {level} · {title} · {xp} XP",
     "s12.strip.best":
         "आपका रिकॉर्ड: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const hi: Catalogue = {
         "कोई भी गेम",
     "footer.backToTop":
         "ऊपर जाएँ",
+    "level.title.1":
+        "बीज",
+    "level.title.2":
+        "हरा अंकुर",
+    "level.title.3":
+        "शिक्षार्थी",
+    "level.title.4":
+        "खोजकर्ता",
+    "level.title.5":
+        "बागबान",
+    "level.title.6":
+        "दीप जलाने वाला",
+    "level.title.7":
+        "पथप्रदर्शक",
+    "level.title.8":
+        "चमकता तारा",
+    "level.title.9":
+        "प्रकाश बोने वाला",
+    "level.pair":
+        "स्तर {level} · {title}",
+    "level.next":
+        "स्तर {level} · {title} तक {xp} / {next} XP",
+    "level.max":
+        "सर्वोच्च स्तर। रोशनी फैलाने के लिए धन्यवाद!",
+    "level.path":
+        "प्रकाश बोने की राह: 9 स्तर",
+    "level.from":
+        "{xp} XP से",
 };
 
 export default hi;

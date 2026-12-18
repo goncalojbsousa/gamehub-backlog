@@ -3268,7 +3268,7 @@ const it: Catalogue = {
     "s12.about.original":
         "Descrizione originale dell'editore (in inglese)",
     "s12.strip.level":
-        "Livello {level} · {xp} XP",
+        "Livello {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Il tuo record: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const it: Catalogue = {
         "Gioco a caso",
     "footer.backToTop":
         "Torna su",
+    "level.title.1":
+        "Seme",
+    "level.title.2":
+        "Germoglio Verde",
+    "level.title.3":
+        "Apprendista",
+    "level.title.4":
+        "Esploratore",
+    "level.title.5":
+        "Giardiniere",
+    "level.title.6":
+        "Lampionaio",
+    "level.title.7":
+        "Guida",
+    "level.title.8":
+        "Stella Luminosa",
+    "level.title.9":
+        "Seminatore di Luce",
+    "level.pair":
+        "Livello {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP al Livello {level} · {title}",
+    "level.max":
+        "Livello massimo. Grazie per seminare luce!",
+    "level.path":
+        "Il cammino del Seminatore di Luce: 9 livelli",
+    "level.from":
+        "da {xp} XP",
 };
 
 export default it;

@@ -3268,7 +3268,7 @@ const ru: Catalogue = {
     "s12.about.original":
         "Описание издателя (на английском)",
     "s12.strip.level":
-        "Уровень {level} · {xp} XP",
+        "Уровень {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Ваш рекорд: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const ru: Catalogue = {
         "Случайная игра",
     "footer.backToTop":
         "Наверх",
+    "level.title.1":
+        "Семечко",
+    "level.title.2":
+        "Зелёный росток",
+    "level.title.3":
+        "Ученик",
+    "level.title.4":
+        "Исследователь",
+    "level.title.5":
+        "Садовник",
+    "level.title.6":
+        "Фонарщик",
+    "level.title.7":
+        "Проводник",
+    "level.title.8":
+        "Яркая звезда",
+    "level.title.9":
+        "Сеятель света",
+    "level.pair":
+        "Уровень {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP до уровня {level} · {title}",
+    "level.max":
+        "Высший уровень. Спасибо, что сеете свет!",
+    "level.path":
+        "Путь сеятеля света: 9 уровней",
+    "level.from":
+        "от {xp} XP",
 };
 
 export default ru;

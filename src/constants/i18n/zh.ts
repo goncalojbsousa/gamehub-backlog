@@ -3268,7 +3268,7 @@ const zh: Catalogue = {
     "s12.about.original":
         "发行商原文介绍（英文）",
     "s12.strip.level":
-        "等级 {level} · {xp} XP",
+        "{level} 级 · {title} · {xp} XP",
     "s12.strip.best":
         "最佳成绩：{score}",
     "s12.strip.noBest":
@@ -5384,6 +5384,34 @@ const zh: Catalogue = {
         "随机游戏",
     "footer.backToTop":
         "返回顶部",
+    "level.title.1":
+        "种子",
+    "level.title.2":
+        "嫩芽",
+    "level.title.3":
+        "学徒",
+    "level.title.4":
+        "探索者",
+    "level.title.5":
+        "园丁",
+    "level.title.6":
+        "点灯人",
+    "level.title.7":
+        "引路人",
+    "level.title.8":
+        "亮星",
+    "level.title.9":
+        "播光者",
+    "level.pair":
+        "{level} 级 · {title}",
+    "level.next":
+        "{xp} / {next} XP 升至 {level} 级 · {title}",
+    "level.max":
+        "最高级。感谢你播撒光明！",
+    "level.path":
+        "播光之路：9 个等级",
+    "level.from":
+        "{xp} XP 起",
 };
 
 export default zh;
