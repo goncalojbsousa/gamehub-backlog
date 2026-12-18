@@ -34,7 +34,7 @@ export default function NavbarSession() {
     // of the bar, with the label kept for screen readers.
     return (
         <>
-            <SignInButton className="hidden sm:block text-color_main bg-color_reverse_sec border border-border_detail rounded-lg py-2 px-6 transition duration-200 hover:bg-color_reverse hover:shadow-lg hover:-translate-y-0.5 font-medium">
+            <SignInButton className="hidden sm:block min-h-11 text-color_main bg-color_reverse_sec border border-border_detail rounded-lg py-2 px-6 transition duration-200 hover:bg-color_reverse hover:shadow-lg hover:-translate-y-0.5 font-medium">
                 {t('nav.signIn')}
             </SignInButton>
             <button
@@ -42,7 +42,7 @@ export default function NavbarSession() {
                 onClick={() => router.push("/auth/sign-in")}
                 aria-label={t('nav.signIn')}
                 title={t('nav.signIn')}
-                className="sm:hidden p-2 rounded-full bg-color_main text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
+                className="sm:hidden flex h-11 w-11 items-center justify-center rounded-full bg-color_main text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
             >
                 <ProfileIcon className="w-5 h-5 fill-color_icons" />
             </button>
@@ -59,8 +59,8 @@ export default function NavbarSession() {
 export function NavbarSessionFallback() {
     return (
         <>
-            <div aria-hidden="true" className="hidden sm:block h-9 w-24 animate-pulse rounded-lg bg-color_hover" />
-            <div aria-hidden="true" className="sm:hidden h-9 w-9 animate-pulse rounded-full bg-color_hover" />
+            <div aria-hidden="true" className="hidden sm:block h-11 w-24 animate-pulse rounded-lg bg-color_hover" />
+            <div aria-hidden="true" className="sm:hidden h-11 w-11 animate-pulse rounded-full bg-color_hover" />
         </>
     );
 }

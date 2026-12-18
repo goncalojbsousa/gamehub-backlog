@@ -13,6 +13,7 @@ import { useLanguage } from "@/src/context/languageContext";
 import { NAV_ITEMS, activeNav, type NavHref } from "@/src/lib/activeNav";
 import { useSeason } from "@/src/components/season/use-season";
 import { eventPhase } from "@/src/lib/events/seasonal";
+import ThemeToggle from "@/src/components/theme-toggle";
 
 /** Entries that fit beside the logo from `md`, `xl` and `2xl` up. The rest are in the menu button, so the search field keeps its width. */
 const SHOWN_MD = 3;
@@ -80,14 +81,18 @@ export const NavbarLinks = () => {
     };
 
     useEffect(() => {
-        if (isMobileMenuOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        } else {
-            document.removeEventListener('mousedown', handleClickOutside);
-        }
-
+        if (!isMobileMenuOpen) return;
+        // Escape closes the menu and gives focus back to its button, as in any native menu.
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape') return;
+            setIsMobileMenuOpen(false);
+            menuIconRef.current?.querySelector('button')?.focus();
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', onKey);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', onKey);
         };
     }, [isMobileMenuOpen]);
     
@@ -127,8 +132,10 @@ export const NavbarLinks = () => {
                         { no: "", belowXl: "md:bg-color_accent xl:bg-transparent", below2xl: "md:bg-color_accent 2xl:bg-transparent", yes: "md:bg-color_accent" }[inMenu]
                     }`}
                     onClick={toggleMobileMenu}
+                    type="button"
                     aria-label={t('nav.menu')}
                     aria-expanded={isMobileMenuOpen}
+                    aria-controls="navbar-menu"
                 >
                     {isMobileMenuOpen ? (
                         <MenuOpen className={`h-6 w-6 ${iconFill}`} />
@@ -140,7 +147,7 @@ export const NavbarLinks = () => {
 
             {/* MENU MOBILE */}
             {isMobileMenuOpen && (
-                <div className="absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50" ref={menuRef}>
+                <div className="absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50" ref={menuRef} id="navbar-menu">
                     <div className="container mx-auto px-4 py-4">
                         <div className="flex flex-col gap-1 sm:grid sm:grid-cols-2 sm:gap-2">
                             {NAV_ITEMS.map((item) => (
@@ -153,12 +160,24 @@ export const NavbarLinks = () => {
                                         item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover'
                                     }`}
                                 >
+                                    {/* The events entry already wears the season's emoji in its label: no second icon. */}
                                     <span aria-hidden="true" className="mr-3 flex h-5 w-5 shrink-0 items-center justify-center text-sm">
-                                        {ICONS[item.href]}
+                                        {item.href === '/events' && event ? event.emoji : ICONS[item.href]}
                                     </span>
-                                    {label(item.href, t(item.label))}
+                                    {item.href === '/events' && event ? (
+                                        <span className="inline-flex items-center gap-1.5">
+                                            {t(item.label)}
+                                            {eventLive ? <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> : null}
+                                        </span>
+                                    ) : (
+                                        t(item.label)
+                                    )}
                                 </Link>
                             ))}
+                        </div>
+                        {/* Phones only: the bar keeps its width for 44px buttons, so the theme switch lives here. */}
+                        <div className="mt-2 border-t border-border_detail pt-2 sm:hidden">
+                            <ThemeToggle withLabel onDone={toggleMobileMenu} />
                         </div>
                     </div>
                 </div>
