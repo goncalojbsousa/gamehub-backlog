@@ -5322,6 +5322,132 @@ const zh: Catalogue = {
         "其他小组到了哪一关",
     "pmenu.tip.locked":
         "小组再获得 {xp} XP 即可解锁",
+    "nav.leaderboard":
+        "排行榜",
+    "lb.title":
+        "排行榜",
+    "lb.summary":
+        "小组 · 今天 · 本周 · 全部",
+    "lb.scope.group":
+        "我的小组",
+    "lb.scope.global":
+        "Game9K 全站",
+    "lb.period.day":
+        "今天",
+    "lb.period.week":
+        "本周",
+    "lb.period.all":
+        "全部时间",
+    "lb.anon":
+        "宇航员 #{tag}",
+    "lb.you":
+        "你",
+    "lb.rank":
+        "第 {rank} 名",
+    "lb.loading":
+        "正在加载排行榜…",
+    "lb.error":
+        "排行榜未能加载。",
+    "lb.retry":
+        "重试",
+    "lb.empty.day":
+        "今天还没有人在这款游戏得分。玩一局来开启排行榜！",
+    "lb.empty":
+        "这里还没有分数。玩一局来开启排行榜！",
+    "lb.standing":
+        "你排第 {rank}/{total}",
+    "lb.top":
+        "前 {n}%",
+    "lb.zoneLine":
+        "你在{zone}区域",
+    "lb.chip":
+        "Chíp：你的飞船刚抵达{zone}区域！🚀",
+    "lb.next":
+        "再得 {n} 分到达{zone}",
+    "lb.nextLower":
+        "再少 {n} 到达{zone}",
+    "lb.gap":
+        "再得 {n} 分追上第 {rank} 名",
+    "lb.gapLower":
+        "再少 {n} 追上第 {rank} 名",
+    "lb.notOnBoard":
+        "玩一局就能上榜。",
+    "lb.more":
+        "查看更多",
+    "lb.seeAll":
+        "全部排行榜 →",
+    "lb.group.guest":
+        "先和朋友家人比分：登录并创建小组，或发出挑战。",
+    "lb.group.none":
+        "你还没有小组。创建小组，和朋友家人比分。",
+    "lb.group.make":
+        "创建小组",
+    "lb.group.signIn":
+        "登录",
+    "lb.group.challenge":
+        "挑战好友",
+    "lb.group.alone":
+        "邀请更多人加入小组，一起比分。",
+    "lb.self.title":
+        "超越自己",
+    "lb.self.last":
+        "上周",
+    "lb.self.this":
+        "本周",
+    "lb.self.beat":
+        "比上周纪录好 {n} 🎉",
+    "lb.self.toward":
+        "差 {n} 追平上周纪录",
+    "lb.self.equal":
+        "正好追平上周纪录",
+    "lb.self.fresh":
+        "上周你没玩这款游戏：本周是你的第一个记录。",
+    "lb.self.notYet":
+        "本周还没玩：上周的纪录在等你。",
+    "lb.name.shownShort":
+        "你的昵称显示在 Game9K 全站排行榜上。",
+    "lb.name.hide":
+        "隐藏我的名字",
+    "lb.name.off":
+        "你在 Game9K 全站排行榜上隐藏了名字。",
+    "lb.name.show":
+        "显示我的名字",
+    "lb.name.guest":
+        "访客在排行榜上匿名显示。",
+    "lb.name.minor":
+        "未满 18 岁在全站排行榜上总是匿名。",
+    "lb.name.private":
+        "你的资料是私密的，所以匿名显示。",
+    "lb.name.family":
+        "家庭小组成员在全站排行榜上总是匿名。",
+    "lb.name.noUsername":
+        "你还没有用户名，所以匿名显示。",
+    "lb.name.noAge":
+        "你还没填写出生年份，所以匿名显示。",
+    "lb.rules":
+        "只计有效分数。没有奖品，没有押注。沿旅程分 10 个区域：领先者在太阳。",
+    "lb.result.rank":
+        "你今天排第 {rank}",
+    "lb.result.open":
+        "🏆 查看排行榜",
+    "lb.page.title":
+        "排行榜",
+    "lb.page.sub":
+        "每款有分数游戏的今日前三。点一下立即开玩。",
+    "lb.page.groupCard":
+        "我的小组优先：在每款游戏页面，和朋友家人的排行榜排在最前。",
+    "lb.page.groupCta":
+        "好友小组",
+    "lb.page.players":
+        "今天 {n} 位玩家",
+    "lb.page.nobody":
+        "今天还没有分数",
+    "lb.page.beFirst":
+        "玩一局开启今天的排行榜。",
+    "lb.page.play":
+        "立即开玩",
+    "lb.page.empty":
+        "还没有可排名的计分游戏。",
 };
 
 export default zh;

@@ -33,6 +33,20 @@ import { useInstall } from '@/src/lib/perf/install';
 import { ColorVisionFilters, ColorVisionPicker, colorVisionFilter, useColorVision } from '@/src/components/play/color-vision';
 import { lockCurrentOrientation, unlockOrientation, useScreenAwake } from '@/src/components/play/use-screen-awake';
 import { useScrollLock } from '@/src/lib/mobile/use-visible-box';
+import type { ScoreOrder } from '@/src/lib/leaderboard/rules';
+
+/** Laptop layout (Tailwind `lg`): null until the browser answers. */
+function useWide(): boolean | null {
+    const [wide, setWide] = useState<boolean | null>(null);
+    useEffect(() => {
+        const media = window.matchMedia('(min-width: 1024px)');
+        const update = () => setWide(media.matches);
+        update();
+        media.addEventListener('change', update);
+        return () => media.removeEventListener('change', update);
+    }, []);
+    return wide;
+}
 
 // Below the game, or opened on demand: loaded after the page is up, so the
 // reviews (date-fns, DOMPurify) and the share sheet never delay the game.
@@ -44,6 +58,11 @@ const GameReviews = dynamic(() => import('@/src/components/game-reviews').then((
 const OwnGameStrip = dynamic(() => import('@/src/components/play/own-game-strip').then((m) => m.OwnGameStrip), {
     ssr: false,
     loading: () => <div className="mt-2 min-h-[3.25rem] rounded-xl bg-color_sec" aria-hidden />,
+});
+// Bảng xếp hạng: after the page is up, beside the game (laptop) or folded under it (phone).
+const BoardPanel = dynamic(() => import('@/src/components/leaderboard/board-panel').then((m) => m.BoardPanel), {
+    ssr: false,
+    loading: () => <div className="min-h-64 rounded-xl bg-color_sec" aria-hidden />,
 });
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
 
@@ -83,7 +102,7 @@ export interface GameSuggestion {
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
-export default function PlayGameFrame({ game, suggestions, more = [], credit, age }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge }) {
+export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -362,6 +381,30 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         session.closeResult();
     }, [session]);
 
+    // Bảng xếp hạng: one panel, in the right column from `lg`, folded under the game below it.
+    const wide = useWide();
+    const boardFold = useRef<HTMLDetailsElement>(null);
+    const boardSlot = useRef<HTMLDivElement>(null);
+    const [boardOpen, setBoardOpen] = useState(false);
+    const [boardSignal, setBoardSignal] = useState(0);
+    const openBoard = () => {
+        closeResult();
+        setBoardSignal((n) => n + 1);
+        const target = wide ? boardSlot.current : boardFold.current;
+        if (!wide && boardFold.current) boardFold.current.open = true;
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    const boardPanel = board ? (
+        <BoardPanel
+            game={game.id}
+            order={board}
+            refreshKey={player?.progress ? `${player.progress.totalXp}` : ''}
+            openSignal={boardSignal}
+            onChallenge={() => share('challenge')}
+            signInHref={signInHref}
+        />
+    ) : null;
+
     // B6: the review form opens below the player (a bottom sheet on phones).
     const [reviewSignal, setReviewSignal] = useState(0);
     const [hasReviewed, setHasReviewed] = useState(false);
@@ -431,7 +474,13 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
 
                 <div className="order-2 grid grid-cols-1 gap-8 lg:order-none lg:grid-cols-4">
                     {/* Facts column, mirroring the IGDB page's sidebar */}
-                    <aside className="order-last space-y-6 lg:order-none lg:col-span-1">
+                    <aside className="order-last space-y-6 lg:col-span-1">
+                        {/* Bảng xếp hạng beside the game, as on CrazyGames (laptops only). */}
+                        {board ? (
+                            <div ref={boardSlot} className="hidden scroll-mt-24 lg:block">
+                                {wide ? boardPanel : null}
+                            </div>
+                        ) : null}
                         <div className="space-y-4 rounded-xl border border-border_detail bg-color_sec p-6 shadow-lg">
                             <h2 className="text-lg font-semibold text-color_text">{t('gameinfo.gameDetails')}</h2>
                             <div>
@@ -616,6 +665,34 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 signInHref={signInHref}
                             />
                         ) : null}
+                        {/* Phones: the board folded under the game, read only when opened. */}
+                        {board ? (
+                            <details
+                                ref={boardFold}
+                                data-testid="leaderboard-fold"
+                                onToggle={(e) => setBoardOpen(e.currentTarget.open)}
+                                className="group mt-3 scroll-mt-24 rounded-xl border border-border_detail bg-color_sec lg:hidden"
+                            >
+                                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 [&::-webkit-details-marker]:hidden">
+                                    <span className="shrink-0 font-semibold text-color_text">🏆 {t('lb.title')}</span>
+                                    <span className="flex min-w-0 items-center gap-2 text-xs text-color_text_sec">
+                                        <span className="truncate">{t('lb.summary')}</span>
+                                        <span aria-hidden className="transition-transform group-open:rotate-90">▸</span>
+                                    </span>
+                                </summary>
+                                {boardOpen && wide === false && board ? (
+                                    <BoardPanel
+                                        bare
+                                        game={game.id}
+                                        order={board}
+                                        refreshKey={player?.progress ? `${player.progress.totalXp}` : ''}
+                                        openSignal={boardSignal}
+                                        onChallenge={() => share('challenge')}
+                                        signInHref={signInHref}
+                                    />
+                                ) : null}
+                            </details>
+                        ) : null}
                         {controls.length > 0 ? (
                             <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-color_text_sec">
                                 <span className="font-medium text-color_text">{t('play.controls')}:</span>
@@ -731,6 +808,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     next={more[0] ?? null}
                     lowerIsBetter={lowerIsBetter}
                     gameSlug={game.id}
+                    onOpenBoard={board ? openBoard : undefined}
                 />
             ) : null}
 

@@ -27,6 +27,7 @@ const ICONS: Record<NavHref, ReactNode> = {
     "/play": <PlayIcon className="h-5 w-5 fill-current" />,
     "/events": "🎉",
     "/daily": "★",
+    "/leaderboard": "🏆",
     "/friends": "👥",
     "/family": "🏠",
     "/gamification": <span className="text-xs font-bold">XP</span>,

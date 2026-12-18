@@ -55,18 +55,25 @@ interface ResultCardProps {
     lowerIsBetter?: boolean;
     /** S12: asks the day's board for "top X% today". */
     gameSlug?: string;
+    /** Bảng xếp hạng: opens the game's board (beside or under the game). */
+    onOpenBoard?: () => void;
 }
 
-/** S12: "top X% today" for this round, from counts only; null until known or when too few played. */
-function useTodayRank(gameSlug: string | undefined, score: number | null): number | null {
-    const [rank, setRank] = useState<number | null>(null);
+/**
+ * S12 · Bảng xếp hạng: where this round stands today ("thứ N", and "top X%"
+ * from 5 players), from counts only; null until known.
+ */
+function useTodayRank(gameSlug: string | undefined, score: number | null): { rank: number; percent: number | null } | null {
+    const [rank, setRank] = useState<{ rank: number; percent: number | null } | null>(null);
     useEffect(() => {
         if (!gameSlug || score === null || score <= 0 || typeof navigator === 'undefined' || !navigator.onLine) return;
         const ctrl = new AbortController();
         fetch(`/play/${encodeURIComponent(gameSlug)}/rank?score=${Math.round(score)}`, { signal: ctrl.signal })
             .then((r) => (r.ok ? r.json() : null))
             .then((d: { total?: number; above?: number } | null) => {
-                if (d && typeof d.total === 'number' && typeof d.above === 'number') setRank(topPercent(d.above, d.total));
+                if (d && typeof d.total === 'number' && typeof d.above === 'number' && d.total > 0) {
+                    setRank({ rank: Math.min(d.above + 1, d.total), percent: topPercent(d.above, d.total) });
+                }
             })
             .catch(() => undefined);
         return () => ctrl.abort();
@@ -157,10 +164,25 @@ export function ResultCard(props: ResultCardProps) {
                                         : t('s12.result.zero')}
                             </p>
                         ) : null}
-                        {rank !== null ? (
-                            <p data-testid="result-rank" className="col-span-2 -mt-1 text-sm text-color_text">
-                                📊 {t('s12.result.top', { n: rank })}
-                            </p>
+                        {rank !== null || props.onOpenBoard ? (
+                            <div className="col-span-2 -mt-1 flex flex-wrap items-center justify-between gap-2">
+                                {rank !== null ? (
+                                    <p data-testid="result-rank" className="text-sm text-color_text">
+                                        🏆 {t('lb.result.rank', { rank: fmt(rank.rank) })}
+                                        {rank.percent !== null ? <span className="text-color_text_sec"> · {t('lb.top', { n: rank.percent })}</span> : null}
+                                    </p>
+                                ) : <span />}
+                                {props.onOpenBoard ? (
+                                    <button
+                                        type="button"
+                                        data-testid="result-open-board"
+                                        onClick={props.onOpenBoard}
+                                        className="inline-flex min-h-11 items-center rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                                    >
+                                        {t('lb.result.open')}
+                                    </button>
+                                ) : null}
+                            </div>
                         ) : null}
                     </div>
                 ) : (
