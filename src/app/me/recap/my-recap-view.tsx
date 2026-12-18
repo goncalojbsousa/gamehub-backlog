@@ -165,7 +165,7 @@ export function MyRecapView() {
                                 ) : null}
                                 <button
                                     type="button"
-                                    className="inline-flex min-h-11 items-center rounded-lg bg-color_reverse px-4 text-sm font-semibold text-color_main hover:opacity-90"
+                                    className="inline-flex min-h-11 items-center rounded-lg bg-color_accent px-4 text-sm font-semibold text-white dark:text-background hover:opacity-90"
                                     onClick={() =>
                                         setShare({
                                             kind: 'RECAP',

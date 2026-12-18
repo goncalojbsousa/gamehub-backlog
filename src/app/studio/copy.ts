@@ -1,9 +1,11 @@
 /**
  * Wording of the studio's rights form, the portal guide and the copyright
- * pages. Kept in Vietnamese and English only, like the terms they belong to:
- * other languages read the English.
+ * pages. Vietnamese and English ship with the page; the other ten languages
+ * are in copy-locales/, loaded when chosen. The binding legal text (studio
+ * terms) stays Vietnamese and English: these strings only explain it.
  */
 import { useLanguage } from '@/src/context/languageContext';
+import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 
 const vi = {
     guideTitle: 'Game của bạn lên Game9K thế nào',
@@ -452,8 +454,21 @@ const en: typeof vi = {
 
 export type StudioCopy = typeof vi;
 
+const loaders: CopyLoaders<StudioCopy> = {
+    zh: () => import('./copy-locales/zh'),
+    es: () => import('./copy-locales/es'),
+    hi: () => import('./copy-locales/hi'),
+    ar: () => import('./copy-locales/ar'),
+    fr: () => import('./copy-locales/fr'),
+    pt: () => import('./copy-locales/pt'),
+    ru: () => import('./copy-locales/ru'),
+    ja: () => import('./copy-locales/ja'),
+    ko: () => import('./copy-locales/ko'),
+    it: () => import('./copy-locales/it'),
+};
+
 export function useStudioCopy(): StudioCopy {
-    return useLanguage().locale === 'vi' ? vi : en;
+    return usePageCopy(useLanguage().locale, vi, en, loaders);
 }
 
 export const fill = (s: string, values: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));

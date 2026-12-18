@@ -221,7 +221,7 @@ export function ResultCard(props: ResultCardProps) {
                         ref={playAgainRef}
                         type="button"
                         onClick={props.onPlayAgain}
-                        className="w-full rounded-xl bg-color_reverse px-4 py-3 text-lg font-bold text-color_main transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                        className="w-full rounded-xl bg-color_accent px-4 py-3 text-lg font-bold text-white dark:text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                     >
                         {t('result.playAgain')}
                     </button>
@@ -273,7 +273,7 @@ export function ResultCard(props: ResultCardProps) {
                             <button
                                 type="button"
                                 onClick={props.reviewPrompt.onWrite}
-                                className="rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                                className="rounded-lg bg-color_accent px-4 py-2 text-sm font-semibold text-white dark:text-background hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                             >
                                 {props.reviewPrompt.signedIn ? t('reviewPrompt.write') : t('save.signIn')}
                             </button>
@@ -295,7 +295,7 @@ export function ResultCard(props: ResultCardProps) {
                             <button
                                 type="button"
                                 onClick={props.onSaveSignIn}
-                                className="rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                                className="rounded-lg bg-color_accent px-4 py-2 text-sm font-semibold text-white dark:text-background hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                             >
                                 {t('save.signIn')}
                             </button>

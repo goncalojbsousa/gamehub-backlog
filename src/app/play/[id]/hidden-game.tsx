@@ -35,7 +35,7 @@ export function HiddenGame({ suggestions, removed = false, lore = false }: { sug
                         </ul>
                     </>
                 ) : null}
-                <Link href="/play" className="mt-8 inline-block rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90">
+                <Link href="/play" className="mt-8 inline-block rounded-lg bg-color_accent px-4 py-2 text-sm font-semibold text-white dark:text-background hover:opacity-90">
                     {t('play.backToCatalog')}
                 </Link>
             </div>

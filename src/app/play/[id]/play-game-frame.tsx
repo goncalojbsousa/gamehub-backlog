@@ -618,7 +618,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 type="button"
                                 data-testid="fullscreen"
                                 onClick={fullscreen}
-                                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-color_reverse_sec px-4 text-sm font-semibold text-color_main transition hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-color_accent px-4 text-sm font-semibold text-white dark:text-background transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                             >
                                 <span aria-hidden>⛶</span>
                                 {t('play.fullscreen')}

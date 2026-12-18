@@ -24,7 +24,8 @@ const BUDGETS = {
     '/page': 230,
     // 236 (18/12/2026): the layout's tab title in the player's language (SEO) and the
     // frame's placeholder box that ends the play page's layout shift add 0.1–0.6.
-    '/play/[id]/page': 236,
+    // +1 kB (2026-12-18, rà soát design): main was already over here after the SEO merge (/play/[id] 236.0, planet 187.7, /studio 233.3); per-page translation loaders add 0.1-0.4 kB.
+    '/play/[id]/page': 237,
     '/search/page': 230,
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
@@ -62,7 +63,8 @@ const BUDGETS = {
     // 232 (18/12/2026): main was already 230.4; the shared menu's "Bảng xếp hạng" entry and its strings add 0.4.
     // 233 (18/12/2026): the shared tab-title component (SEO) and the seo.* titles in the Vietnamese catalogue, +0.8 from REMOVED_GAME_IDS in src/data/playcombo.ts (PR #141).
     // 234 (18/12/2026): the same browser-language note (P11) and lb.rules strings (+0.3).
-    '/studio/page': 234,
+    // 235 (18/12/2026): the design review's per-page translation loaders landed on top of that (+0.1-0.4); together 234.0.
+    '/studio/page': 235,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };

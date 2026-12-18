@@ -146,7 +146,7 @@ export function ParentsPage({ verifiedGames = 0 }: { verifiedGames?: number }) {
                             </li>
                         ))}
                     </ol>
-                    <Link href="/family" className="mt-5 inline-block rounded-lg bg-color_reverse px-5 py-3 font-semibold text-color_main hover:opacity-90">{c.startButton}</Link>
+                    <Link href="/family" className="mt-5 inline-block rounded-lg bg-color_accent px-5 py-3 font-semibold text-white dark:text-background hover:opacity-90">{c.startButton}</Link>
                 </section>
 
                 {c.sections.map((s) => (

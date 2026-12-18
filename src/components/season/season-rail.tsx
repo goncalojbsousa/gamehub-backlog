@@ -20,19 +20,22 @@ import { VerifiedMark } from '@/src/components/home/verified';
 import { bannerEvent, eventDays, eventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { useNow, useSeason } from '@/src/components/season/use-season';
 import { useSeasonTimer } from '@/src/components/season/season-hero';
+import { SeasonChip } from '@/src/components/love-season/season-banner';
+import type { ReactNode } from 'react';
 
 /**
  * `initialDay` is the Vietnam day the page was prebuilt for: the row is in the
  * server HTML (no layout shift when it appears) and the visitor's clock takes
  * over after mount, so a page built just before midnight still moves on.
  */
-export function SeasonRail({ picks, initialDay }: { picks: Record<string, PlayComboGame[]>; initialDay?: string }) {
+/** `fallback`: shown instead when there is no season row today (the home page passes the season strip). */
+export function SeasonRail({ picks, initialDay, fallback = null }: { picks: Record<string, PlayComboGame[]>; initialDay?: string; fallback?: ReactNode }) {
     const season = useSeason();
     const today = season.today ?? initialDay ?? null;
     const event = season.today ? season.event : today ? bannerEvent(today) : null;
     // S11 · The headline game has the big tile of the first grid; the row shows the others.
     const games = event ? picks[event.slug]?.filter((g) => g.id !== event.featured?.id) : undefined;
-    if (!today || !event || !games?.length) return null;
+    if (!today || !event || !games?.length) return <>{fallback}</>;
     return <Rail key={event.slug} event={event} today={today} games={games} />;
 }
 
@@ -53,7 +56,8 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
             aria-labelledby={`rail-season-${event.season}`}
             className={`mb-6 rounded-xl p-4 shadow-lg sm:mb-8 sm:p-6 ${event.season === 'christmas' ? 'bg-gradient-to-br from-[#0b1430] via-[#15204a] to-[#14532d]' : 'bg-gradient-to-br from-[#450a0a] via-[#991b1b] to-[#c2410c]'}`}
         >
-            <div className="mb-2 sm:mb-3">
+            <div className="mb-2 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 sm:mb-3">
+                <div className="min-w-0">
                 <h2 id={`rail-season-${event.season}`} className="text-lg font-bold text-white sm:text-xl">
                     <Link href="/events" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-amber-200 hover:underline">
                         {title}
@@ -61,6 +65,8 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                     </Link>
                 </h2>
                 <p className="text-sm text-zinc-200">{timer ?? t(event.copy.subtitle)}</p>
+                </div>
+                <SeasonChip today={today} />
             </div>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
                 <li className="col-span-2 row-span-2">
@@ -84,7 +90,7 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                                 <span className="line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{lead.title}</span>
                                 <span className="block text-sm text-zinc-300">{categoryLabel(lead.category, t)}</span>
                             </span>
-                            <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-zinc-950 group-hover:bg-zinc-200 sm:px-5 sm:text-base">
+                            <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-amber-300 px-4 text-sm font-semibold text-stone-900 group-hover:bg-amber-200 sm:px-5 sm:text-base">
                                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
                                     <path d="M8 5v14l11-7z" />
                                 </svg>

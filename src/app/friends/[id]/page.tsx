@@ -7,7 +7,7 @@ export const metadata = { title: 'Nhóm bạn — Game9K', robots: { index: fals
 export default async function GroupPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     return (
-        <main className="relative min-h-screen bg-terra-page pt-20 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <GroupView id={id} />
             <div className="mt-16">

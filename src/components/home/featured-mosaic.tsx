@@ -73,7 +73,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                                     <span className="mt-0.5 line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{pick.title}</span>
                                     <span className="block text-sm text-zinc-300">{categoryLabel(pick.category, t)}</span>
                                 </span>
-                                <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-zinc-950 group-hover:bg-zinc-200 sm:px-5 sm:text-base">
+                                <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-color_accent px-4 text-sm font-semibold text-white dark:text-background group-hover:opacity-90 sm:px-5 sm:text-base">
                                     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>

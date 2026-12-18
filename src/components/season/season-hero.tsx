@@ -102,7 +102,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                             <Link
                                 href={playPath(todayGame.id)}
                                 onClick={() => track(todayGame.id, 0)}
-                                className="season-glow inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-5 text-base font-semibold text-zinc-950 hover:bg-zinc-200"
+                                className="season-glow inline-flex min-h-11 items-center gap-2 rounded-md bg-amber-300 px-5 text-base font-semibold text-stone-900 hover:bg-amber-200"
                             >
                                 <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
                                     <path d="M8 5v14l11-7z" />
@@ -115,7 +115,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                             className={
                                 challenge && todayGame && !done
                                     ? 'inline-flex min-h-11 items-center rounded-md px-4 text-sm font-semibold text-white ring-1 ring-inset ring-white/40 hover:bg-white/10'
-                                    : 'inline-flex min-h-11 items-center rounded-md bg-white px-5 text-base font-semibold text-zinc-950 hover:bg-zinc-200'
+                                    : 'inline-flex min-h-11 items-center rounded-md bg-amber-300 px-5 text-base font-semibold text-stone-900 hover:bg-amber-200'
                             }
                         >
                             {t('season.seeCalendar')}

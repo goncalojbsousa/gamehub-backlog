@@ -42,6 +42,19 @@ Sau đó:
 - Không đổi cài đặt Vercel, DNS hay gói Supabase khi chưa hỏi.
 - Không ghi tên model AI trong commit.
 
+## Giao diện: nút và màu (chủ dự án duyệt 18/12/2026)
+
+| Loại | Kiểu | Dùng khi |
+| --- | --- | --- |
+| Nút chính | Nền xanh `bg-color_accent`, chữ `text-white dark:text-background` | Một hành động chính mỗi khối: Chơi ngay, Tìm, Đăng nhập, Vào nhóm, Toàn màn hình |
+| Nút phụ | Viền `border-border_detail`, nền `bg-color_sec` | Mọi hành động còn lại, kể cả "Chơi tiếp" khi màn hình đang mời nghỉ |
+| Nút trên dải mùa lễ | Vàng `bg-amber-300`, chữ `text-stone-900` | Chỉ trên nền tối của khối sự kiện (Giáng Sinh, Tết) |
+| Nền đen `color_reverse` | — | Chỉ để đánh dấu **đang chọn** (chip đã bật, tin nhắn của mình), không dùng cho nút hành động |
+
+- Mọi nút và link bấm được cao tối thiểu 44px (`min-h-11`) trên điện thoại; có `focus-visible`.
+- Mọi trang dùng nền chung `bg-background`. Bảng màu kem "terrarium" chỉ còn trong cảnh 3D hành tinh và xưởng hành tinh.
+- Trang có chữ riêng (`copy.ts`) để tiếng Việt và tiếng Anh trong trang, 10 ngôn ngữ còn lại ở `copy-locales/` (tải khi chọn, qua `usePageCopy`). Kiểm tra bằng `node --import tsx tools/i18n/check-page-copy.mjs`.
+
 ## Ngôn ngữ
 
 - Trả lời chủ dự án bằng **tiếng Việt**.
