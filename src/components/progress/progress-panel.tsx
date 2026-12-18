@@ -102,10 +102,12 @@ export function ProgressPanel() {
 
             <div className="mt-8 border-t border-border_detail pt-6">
                 <h3 className="text-lg font-semibold text-color_text">{t('gamif.rules.title')}</h3>
-                <ul className="mt-3 space-y-1.5">
+                <ul className="mt-3 space-y-1.5 pr-10 sm:pr-0">
                     {RULE_BOOK.map((rule) => (
-                        <li key={rule.type} className="flex items-center justify-between gap-4 text-sm">
-                            <span className="text-color_text">
+                        // The XP first, in its own column: easier to scan, and nothing sits on the right edge where Chíp's button floats on a phone.
+                        <li key={rule.type} className="flex items-baseline gap-3 text-sm">
+                            <span className="w-14 shrink-0 font-semibold tabular-nums text-color_accent">+{rule.xp} XP</span>
+                            <span className="min-w-0 text-color_text">
                                 {t(`gamif.event.${rule.type}` as Parameters<typeof t>[0])}
                                 {rule.dailyCap !== null ? (
                                     <span className="text-color_text_sec"> · {t('gamif.rules.cap', { cap: rule.dailyCap })}</span>
@@ -113,7 +115,6 @@ export function ProgressPanel() {
                                     <span className="text-color_text_sec"> · {t(rule.perGame === 'day' ? 'gamif.rules.perGameDay' : 'gamif.rules.perGameOnce')}</span>
                                 ) : null}
                             </span>
-                            <span className="shrink-0 font-semibold text-color_accent">+{rule.xp} XP</span>
                         </li>
                     ))}
                 </ul>
