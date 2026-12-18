@@ -5605,7 +5605,7 @@ const vi = {
     "seo.about.title":
         "10 điều làm nên Game9K",
     "seo.about.description":
-        "Vì sao người chơi, phụ huynh và nhà đầu tư chọn Game9K.",
+        "Vì sao người chơi, phụ huynh và nhà đầu tư chọn Game9K: game chọn lọc, lành mạnh, an toàn cho trẻ, chơi ngay trên điện thoại và máy tính.",
     "seo.parents.title":
         "Dành cho phụ huynh",
     "seo.parents.description":
@@ -5623,11 +5623,11 @@ const vi = {
     "seo.copyright.title":
         "Khiếu nại bản quyền",
     "seo.copyright.description":
-        "Báo một game trên Game9K dùng tác phẩm của bạn khi chưa được phép.",
+        "Báo một game trên Game9K dùng tác phẩm của bạn khi chưa được phép. Điền mẫu đơn kèm bằng chứng, Game9K xem xét và trả lời theo quy trình khiếu nại bản quyền.",
     "seo.roadmap.title":
         "Lộ trình Game9K",
     "seo.roadmap.description":
-        "Những gì Game9K đã làm xong và sắp làm, theo từng giai đoạn.",
+        "Những gì Game9K đã làm xong và sắp làm, theo từng giai đoạn: kho game chọn lọc, thử thách mỗi ngày, nhóm bạn và gia đình, cổng cho studio game.",
     "seo.gamification.title":
         "Cấp độ, XP và huy hiệu",
     "seo.gamification.description":

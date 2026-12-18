@@ -61,18 +61,23 @@ export function StudioView() {
         setHere(window.location.pathname + window.location.search);
     }, []);
 
-    // Hold the page's height while the session loads: returning nothing pulled the footer up, then pushed it away (CLS 0.5).
-    if (status === 'loading') return <div className="min-h-screen" aria-busy="true" />;
-
     const hero = (gate?: React.ReactNode) => (
         <Hero title={t('studio.title')} lead={t('studio.lead')} size="md" overlap={!gate} visual={gate ?? <Manifesto variant="studio" onBand />}>
             {gate && <Manifesto variant="studio" onBand />}
         </Hero>
     );
+    // While the session loads, show what most visitors (and search engines) get: the
+    // public page. It is in the first HTML and holds the page's height, so the
+    // footer does not jump (an empty box here left /studio without a heading).
     if (status !== 'authenticated' || blocked) {
         return (
             <>
-                {hero(<StudioGate kind={blocked ?? 'signin'} next={here} onBand />)}
+                {/* Kept in place but hidden while the session loads, so a signed-in studio never sees "Đăng nhập" flash. */}
+                {hero(
+                    <div className={status === 'loading' ? 'invisible' : undefined} aria-hidden={status === 'loading' || undefined}>
+                        <StudioGate kind={blocked ?? 'signin'} next={here} onBand />
+                    </div>,
+                )}
                 <StudioGuide />
             </>
         );

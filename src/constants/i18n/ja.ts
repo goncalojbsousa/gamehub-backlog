@@ -5603,7 +5603,7 @@ const ja: Catalogue = {
     "seo.about.title":
         "Game9Kをつくる10のこと",
     "seo.about.description":
-        "プレイヤー、保護者、投資家がGame9Kを選ぶ理由。",
+        "プレイヤー、保護者、投資家が Game9K を選ぶ理由：厳選された健全なゲーム、子どもに安全、スマホでもPCでもすぐ遊べます。",
     "seo.parents.title":
         "保護者の方へ",
     "seo.parents.description":
@@ -5621,11 +5621,11 @@ const ja: Catalogue = {
     "seo.copyright.title":
         "著作権の申し立て",
     "seo.copyright.description":
-        "あなたの作品を無断で使っているGame9Kのゲームを報告する。",
+        "あなたの作品を無断で使っている Game9K のゲームを報告できます。証拠を添えてフォームに記入すると、Game9K が著作権申し立ての手順に沿って確認し回答します。",
     "seo.roadmap.title":
         "Game9Kのロードマップ",
     "seo.roadmap.description":
-        "Game9Kがやり終えたことと次にやること、段階ごとに。",
+        "Game9K が完成させたことと次にすること（段階ごと）：厳選ゲームライブラリ、毎日のチャレンジ、友達・家族グループ、ゲームスタジオ向けポータル。",
     "seo.gamification.title":
         "レベル、XP、バッジ",
     "seo.gamification.description":

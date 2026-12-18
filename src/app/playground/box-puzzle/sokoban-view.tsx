@@ -5,7 +5,6 @@
  * (`?m=` level, `?t=` the sender's moves) opens straight in play.
  */
 
-import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import {
     MAX_SIDE,
@@ -109,10 +108,10 @@ function Board({ level, pos, label, onPaint, onSwipe }: { level: Level; pos: Pos
     );
 }
 
-export function SokobanView() {
+/** `m` (the level) and `t` (the score to beat) come from a shared link; the page reads them on the server so the level is in the first HTML. */
+export function SokobanView({ m = null, t: targetParam = null }: { m?: string | null; t?: string | null }) {
     const c = usePlaygroundCopy();
-    const search = useSearchParams();
-    const code = search.get('m');
+    const code = m;
     const shared = code ? decodeLevel(code) : null;
     const playable = shared && !levelProblem(shared) ? shared : null;
 
@@ -120,7 +119,7 @@ export function SokobanView() {
     const [mode, setMode] = useState<'edit' | 'play'>(playable ? 'play' : 'edit');
     /** True until the visitor starts changing the level they were sent. */
     const [guest, setGuest] = useState(Boolean(playable));
-    const target = guest ? readTarget(search.get('t')) : null;
+    const target = guest ? readTarget(targetParam) : null;
     const [brush, setBrush] = useState<Brush>('wall');
     const [history, setHistory] = useState<Position[]>([startOf(level)]);
     const [best, setBest] = useState<Saved | null>(null);

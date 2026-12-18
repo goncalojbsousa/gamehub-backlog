@@ -93,9 +93,9 @@ export function GamesView({
                     with the viewport — cards keep their 4:3 covers so the
                     rows never jump while images stream in. */}
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-                    {games.map((game) => (
+                    {games.map((game, i) => (
                         <li key={game.id}>
-                            <PlayComboCard game={game} />
+                            <PlayComboCard game={game} priority={i < 4} />
                         </li>
                     ))}
                 </ul>

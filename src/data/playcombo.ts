@@ -196,7 +196,10 @@ export function categoryLabel(
 /** Rewrites the source thumbnails to a width that matches the card slot. */
 export function cardImageUrl(image: string, width = 260): string {
     if (!image) return '';
-    // Game9K's own covers are files on this site.
+    // Game9K's own covers are files on this site. Tiles get the WebP copies
+    // (tools/images/cover-webp.mjs): about a third of the PNG, and a 320 px one for small tiles.
+    const own = /^\/g\/covers\/([a-z0-9-]+)\.png$/.exec(image);
+    if (own) return `/g/covers/${own[1]}${width <= 320 ? '-320' : ''}.webp`;
     if (image.startsWith('/')) return image;
     try {
         const url = new URL(image);
