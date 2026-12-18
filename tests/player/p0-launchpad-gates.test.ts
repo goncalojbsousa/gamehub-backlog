@@ -169,6 +169,12 @@ test('SDK 3 automatic mode: Poki gameLoadingFinished and CrazyGames loadingStop 
 // ── 4. Isolation ───────────────────────────────────────────────────────────
 test('Game9K hosts: the site, its subdomains and previews; not look-alikes', () => {
     assert.ok(isGame9kHost('game9khub.vercel.app'));
+    assert.ok(isGame9kHost('game9k.com'));
+    assert.ok(isGame9kHost('www.game9k.com'));
+    assert.ok(isGame9kHost('9kholdings.com'));
+    assert.ok(!isGame9kHost('game9k.com.evil.com'));
+    assert.ok(!isGame9kHost('notgame9k.com'));
+    assert.ok(isGame9kUrl('https://www.game9k.com/g/snow-plow/'));
     assert.ok(isGame9kHost('GAME9KHUB.vercel.app.'));
     assert.ok(isGame9kHost('game9khub-git-main-team.vercel.app'));
     assert.ok(isGame9kHost('cdn.game9k.vn', ['game9k.vn']));
