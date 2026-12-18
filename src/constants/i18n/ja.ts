@@ -5642,6 +5642,24 @@ const ja: Catalogue = {
         "回転を止める",
     "planet.spinStart":
         "自動で回す",
+    "lb.page.hot":
+        "今日のランキング争い",
+    "lb.page.open":
+        "今日はまだ誰も記録なし：1位を取ろう",
+    "lb.page.free":
+        "1位あいてます",
+    "lb.page.leader":
+        "トップ",
+    "lb.page.legend":
+        "🥇🥈🥉 は今日の順位、数字はそのゲームの最高スコアです。「宇宙飛行士 #…」はまだ名前を決めていないプレイヤーです。",
+    "lb.page.points":
+        "{n} 点",
+    "lb.page.row":
+        "今日の {rank} 位：{name}、{n} 点",
+    "lb.page.lowerBetter":
+        "小さいほど上位",
+    "lb.page.rowLow":
+        "今日の {rank} 位：{name}、記録 {n}",
 };
 
 export default ja;

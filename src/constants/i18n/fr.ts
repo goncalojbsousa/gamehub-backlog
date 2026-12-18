@@ -5642,6 +5642,24 @@ const fr: Catalogue = {
         "Arrêter la rotation",
     "planet.spinStart":
         "Rotation auto",
+    "lb.page.hot":
+        "En course aujourd'hui",
+    "lb.page.open":
+        "Personne n'a encore marqué aujourd'hui : prends la première place ?",
+    "lb.page.free":
+        "1re place libre",
+    "lb.page.leader":
+        "En tête",
+    "lb.page.legend":
+        "🥇🥈🥉 sont les places du jour, le nombre est le meilleur score du jeu. « Astronaute #… » est un joueur qui n'a pas encore choisi de nom.",
+    "lb.page.points":
+        "{n} pts",
+    "lb.page.row":
+        "Place {rank} aujourd'hui : {name}, {n} points",
+    "lb.page.lowerBetter":
+        "Le plus bas gagne",
+    "lb.page.rowLow":
+        "Place {rank} aujourd'hui : {name}, résultat {n}",
 };
 
 export default fr;

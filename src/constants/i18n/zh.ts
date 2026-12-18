@@ -5642,6 +5642,24 @@ const zh: Catalogue = {
         "停止旋转",
     "planet.spinStart":
         "自动旋转",
+    "lb.page.hot":
+        "今日激战中",
+    "lb.page.open":
+        "今天还没人得分：来拿第一名？",
+    "lb.page.free":
+        "第一名空缺",
+    "lb.page.leader":
+        "领先",
+    "lb.page.legend":
+        "🥇🥈🥉 是今日名次，数字是该游戏的最高分。“宇航员 #…” 是还没取名的玩家。",
+    "lb.page.points":
+        "{n} 分",
+    "lb.page.row":
+        "今日第 {rank} 名：{name}，{n} 分",
+    "lb.page.lowerBetter":
+        "数字越小越好",
+    "lb.page.rowLow":
+        "今日第 {rank} 名：{name}，成绩 {n}",
 };
 
 export default zh;

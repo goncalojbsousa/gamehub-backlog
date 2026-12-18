@@ -5642,6 +5642,24 @@ const hi: Catalogue = {
         "घूमना रोकें",
     "planet.spinStart":
         "अपने आप घुमाएँ",
+    "lb.page.hot":
+        "आज की दौड़",
+    "lb.page.open":
+        "आज अभी तक किसी ने स्कोर नहीं किया: पहला स्थान आपका?",
+    "lb.page.free":
+        "पहला स्थान खाली",
+    "lb.page.leader":
+        "आगे",
+    "lb.page.legend":
+        "🥇🥈🥉 आज के स्थान हैं, संख्या उस गेम का सबसे अच्छा स्कोर है। “अंतरिक्ष यात्री #…” वह खिलाड़ी है जिसने अभी नाम नहीं चुना।",
+    "lb.page.points":
+        "{n} अंक",
+    "lb.page.row":
+        "आज स्थान {rank}: {name}, {n} अंक",
+    "lb.page.lowerBetter":
+        "कम संख्या बेहतर",
+    "lb.page.rowLow":
+        "आज स्थान {rank}: {name}, परिणाम {n}",
 };
 
 export default hi;

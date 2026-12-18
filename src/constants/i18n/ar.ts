@@ -5642,6 +5642,24 @@ const ar: Catalogue = {
         "إيقاف الدوران",
     "planet.spinStart":
         "دوران تلقائي",
+    "lb.page.hot":
+        "سباق اليوم",
+    "lb.page.open":
+        "لم يسجل أحد نقاطًا اليوم: هل تأخذ المركز الأول؟",
+    "lb.page.free":
+        "المركز الأول شاغر",
+    "lb.page.leader":
+        "في الصدارة",
+    "lb.page.legend":
+        "🥇🥈🥉 هي مراكز اليوم، والرقم هو أفضل نتيجة في تلك اللعبة. «رائد فضاء #…» لاعب لم يختر اسمًا بعد.",
+    "lb.page.points":
+        "{n} نقطة",
+    "lb.page.row":
+        "المركز {rank} اليوم: {name}، {n} نقطة",
+    "lb.page.lowerBetter":
+        "الأقل هو الأفضل",
+    "lb.page.rowLow":
+        "المركز {rank} اليوم: {name}، النتيجة {n}",
 };
 
 export default ar;

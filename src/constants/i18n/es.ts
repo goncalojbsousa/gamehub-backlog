@@ -5642,6 +5642,24 @@ const es: Catalogue = {
         "Detener giro",
     "planet.spinStart":
         "Girar solo",
+    "lb.page.hot":
+        "En carrera hoy",
+    "lb.page.open":
+        "Nadie ha puntuado hoy: ¿te llevas el primer puesto?",
+    "lb.page.free":
+        "1.er puesto libre",
+    "lb.page.leader":
+        "En cabeza",
+    "lb.page.legend":
+        "🥇🥈🥉 son los puestos de hoy y el número es la mejor puntuación en ese juego. «Astronauta #…» es alguien que aún no ha elegido nombre.",
+    "lb.page.points":
+        "{n} pts",
+    "lb.page.row":
+        "Puesto {rank} hoy: {name}, {n} puntos",
+    "lb.page.lowerBetter":
+        "Menos es mejor",
+    "lb.page.rowLow":
+        "Puesto {rank} hoy: {name}, resultado {n}",
 };
 
 export default es;

@@ -5644,6 +5644,24 @@ const vi = {
         "Dừng xoay",
     "planet.spinStart":
         "Tự xoay",
+    "lb.page.hot":
+        "Đang đua hôm nay",
+    "lb.page.open":
+        "Chưa ai ghi điểm hôm nay: bạn giành hạng 1?",
+    "lb.page.free":
+        "Hạng 1 còn trống",
+    "lb.page.leader":
+        "Dẫn đầu",
+    "lb.page.legend":
+        "🥇🥈🥉 là hạng hôm nay, con số là điểm cao nhất trong game. “Phi hành gia #…” là người chơi chưa đặt tên.",
+    "lb.page.points":
+        "{n} điểm",
+    "lb.page.row":
+        "Hạng {rank} hôm nay: {name}, {n} điểm",
+    "lb.page.lowerBetter":
+        "Số nhỏ hơn là giỏi hơn",
+    "lb.page.rowLow":
+        "Hạng {rank} hôm nay: {name}, kết quả {n}",
 };
 
 export type TranslationKey = keyof typeof vi;

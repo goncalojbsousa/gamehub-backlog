@@ -143,7 +143,7 @@ for (const engine of ENGINES) {
             [390, 844],
             [1440, 900],
         ]) {
-            test(`/leaderboard at ${w}×${h}: a play button per game, ${w > 1000 ? 'several columns' : 'one column'}`, async () => {
+            test(`/leaderboard at ${w}×${h}: picture tiles side by side, no "play" buttons`, async () => {
                 const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, locale: 'vi-VN' });
                 const page = await context.newPage();
                 const errors = [];
@@ -159,9 +159,11 @@ for (const engine of ENGINES) {
                     assert.ok((await cards.count()) >= 5, 'every own game with scores is listed');
                     const a = await cards.nth(0).boundingBox();
                     const b = await cards.nth(1).boundingBox();
-                    if (w > 1000) assert.ok(Math.abs(a.y - b.y) < 2, 'cards side by side on a laptop');
-                    else assert.ok(b.y > a.y, 'one column on a phone');
-                    assert.ok((await cards.nth(0).locator('a', { hasText: 'Chơi ngay' }).count()) === 1);
+                    // Poki / CrazyGames style (18/12/2026): a grid of pictures on phones too, the picture opens the game.
+                    assert.ok(Math.abs(a.y - b.y) < 2, `tiles side by side at ${w}px`);
+                    assert.ok(a.width >= 96, `tiles are ${a.width}px wide`);
+                    assert.equal(await page.locator('[data-testid="lb-game"] a', { hasText: 'Chơi ngay' }).count(), 0, 'no "play" buttons on the tiles');
+                    assert.match((await cards.nth(0).locator('a').first().getAttribute('href')) ?? '', /^\/play\//);
                     const width = await page.evaluate(() => document.documentElement.scrollWidth);
                     assert.ok(width <= w);
                     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `leaderboard-${w}x${h}.png`) });

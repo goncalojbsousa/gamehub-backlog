@@ -1,0 +1,31 @@
+{
+ "lb.page.legend": [
+  "🥇🥈🥉 là hạng hôm nay, con số là điểm cao nhất trong game. “Phi hành gia #…” là người chơi chưa đặt tên.",
+  "🥇🥈🥉 are today's places, the number is the best score in that game. “Astronaut #…” is a player who has not picked a name.",
+  "🥇🥈🥉 是今日名次，数字是该游戏的最高分。“宇航员 #…” 是还没取名的玩家。",
+  "🥇🥈🥉 son los puestos de hoy y el número es la mejor puntuación en ese juego. «Astronauta #…» es alguien que aún no ha elegido nombre.",
+  "🥇🥈🥉 आज के स्थान हैं, संख्या उस गेम का सबसे अच्छा स्कोर है। “अंतरिक्ष यात्री #…” वह खिलाड़ी है जिसने अभी नाम नहीं चुना।",
+  "🥇🥈🥉 هي مراكز اليوم، والرقم هو أفضل نتيجة في تلك اللعبة. «رائد فضاء #…» لاعب لم يختر اسمًا بعد.",
+  "🥇🥈🥉 sont les places du jour, le nombre est le meilleur score du jeu. « Astronaute #… » est un joueur qui n'a pas encore choisi de nom.",
+  "🥇🥈🥉 são as posições de hoje e o número é a melhor pontuação no jogo. “Astronauta #…” é quem ainda não escolheu um nome.",
+  "🥇🥈🥉 — места за сегодня, число — лучший счёт в этой игре. «Космонавт #…» — игрок, который ещё не выбрал имя.",
+  "🥇🥈🥉 は今日の順位、数字はそのゲームの最高スコアです。「宇宙飛行士 #…」はまだ名前を決めていないプレイヤーです。",
+  "🥇🥈🥉는 오늘의 순위, 숫자는 그 게임의 최고 점수예요. “우주비행사 #…”는 아직 이름을 정하지 않은 플레이어예요.",
+  "🥇🥈🥉 sono i posti di oggi, il numero è il punteggio migliore nel gioco. «Astronauta #…» è chi non ha ancora scelto un nome."
+ ],
+ "lb.page.points": ["{n} điểm", "{n} pts", "{n} 分", "{n} pts", "{n} अंक", "{n} نقطة", "{n} pts", "{n} pts", "{n} очк.", "{n} 点", "{n}점", "{n} pt"],
+ "lb.page.row": [
+  "Hạng {rank} hôm nay: {name}, {n} điểm",
+  "Place {rank} today: {name}, {n} points",
+  "今日第 {rank} 名：{name}，{n} 分",
+  "Puesto {rank} hoy: {name}, {n} puntos",
+  "आज स्थान {rank}: {name}, {n} अंक",
+  "المركز {rank} اليوم: {name}، {n} نقطة",
+  "Place {rank} aujourd'hui : {name}, {n} points",
+  "Posição {rank} hoje: {name}, {n} pontos",
+  "Место {rank} сегодня: {name}, {n} очков",
+  "今日の {rank} 位：{name}、{n} 点",
+  "오늘 {rank}위: {name}, {n}점",
+  "Posto {rank} oggi: {name}, {n} punti"
+ ]
+}

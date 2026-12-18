@@ -5642,6 +5642,24 @@ const it: Catalogue = {
         "Ferma rotazione",
     "planet.spinStart":
         "Rotazione auto",
+    "lb.page.hot":
+        "In gara oggi",
+    "lb.page.open":
+        "Nessuno ha ancora segnato oggi: ti prendi il primo posto?",
+    "lb.page.free":
+        "1° posto libero",
+    "lb.page.leader":
+        "In testa",
+    "lb.page.legend":
+        "🥇🥈🥉 sono i posti di oggi, il numero è il punteggio migliore nel gioco. «Astronauta #…» è chi non ha ancora scelto un nome.",
+    "lb.page.points":
+        "{n} pt",
+    "lb.page.row":
+        "Posto {rank} oggi: {name}, {n} punti",
+    "lb.page.lowerBetter":
+        "Più basso è meglio",
+    "lb.page.rowLow":
+        "Posto {rank} oggi: {name}, risultato {n}",
 };
 
 export default it;

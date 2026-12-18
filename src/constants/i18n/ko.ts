@@ -5642,6 +5642,24 @@ const ko: Catalogue = {
         "회전 멈추기",
     "planet.spinStart":
         "자동 회전",
+    "lb.page.hot":
+        "오늘의 경쟁",
+    "lb.page.open":
+        "오늘은 아직 점수가 없어요: 1등 해 볼래요?",
+    "lb.page.free":
+        "1등 자리 비어 있음",
+    "lb.page.leader":
+        "선두",
+    "lb.page.legend":
+        "🥇🥈🥉는 오늘의 순위, 숫자는 그 게임의 최고 점수예요. “우주비행사 #…”는 아직 이름을 정하지 않은 플레이어예요.",
+    "lb.page.points":
+        "{n}점",
+    "lb.page.row":
+        "오늘 {rank}위: {name}, {n}점",
+    "lb.page.lowerBetter":
+        "낮을수록 좋아요",
+    "lb.page.rowLow":
+        "오늘 {rank}위: {name}, 기록 {n}",
 };
 
 export default ko;

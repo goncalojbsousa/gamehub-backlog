@@ -5642,6 +5642,24 @@ const en: Catalogue = {
         "Stop spinning",
     "planet.spinStart":
         "Auto-spin",
+    "lb.page.hot":
+        "Racing today",
+    "lb.page.open":
+        "No scores yet today: take first place?",
+    "lb.page.free":
+        "1st place is open",
+    "lb.page.leader":
+        "Leading",
+    "lb.page.legend":
+        "🥇🥈🥉 are today's places, the number is the best score in that game. “Astronaut #…” is a player who has not picked a name.",
+    "lb.page.points":
+        "{n} pts",
+    "lb.page.row":
+        "Place {rank} today: {name}, {n} points",
+    "lb.page.lowerBetter":
+        "Lower is better",
+    "lb.page.rowLow":
+        "Place {rank} today: {name}, result {n}",
 };
 
 export default en;
