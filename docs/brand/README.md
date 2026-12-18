@@ -2,7 +2,7 @@
 
 Brief: [`docs/video/09-brief-logo-nhan-dien.md`](../video/09-brief-logo-nhan-dien.md), hướng A "Ngôi sao chạm".
 
-## Bản phác 1 (18/12/2026): chờ chủ dự án duyệt
+## Bản phác 1: chủ dự án duyệt ngày 18/12/2026
 
 `drafts-01/` chứa các file sau:
 
@@ -21,7 +21,9 @@ node tools/brand/board.cjs docs/brand/drafts-01 2
 
 Hình được vẽ bằng mã trong `tools/brand/mark.cjs`. Tham số `season` chọn biến thể mùa, `detail: 'small'` chọn bản cho cỡ nhỏ.
 
-**Chưa thay logo trên trang.** Khi bản phác được duyệt mới làm các bước sau:
+## Đã đưa lên trang (18/12/2026)
 
-- Thay `public/logo.png`, `public/icon-512.png`, `public/apple-touch-icon.png` và `public/favicon.ico`.
-- Thay logo ở thanh trên cùng.
+- Thanh menu và trang đăng nhập dùng `src/components/svg/logo.tsx`. Chữ "Game" được đổi thành nét vẽ lấy từ Be Vietnam Pro ExtraBold, nên trang không phải tải thêm font. Màu chữ lấy từ biến `--logo-ink` trong `globals.css`: xanh đêm trên nền sáng, trắng trên nền tối. Ngôi sao và quỹ đạo luôn màu vàng.
+- Icon đã thay: `public/icon-512.png`, `public/apple-touch-icon.png` (nền đêm phủ kín, hệ điều hành tự bo góc), `public/logo.png` và `src/app/favicon.ico` (gồm các cỡ 16, 32, 48 và 64 px).
+- `manifest.ts`: `theme_color` là #1E1B4B, `background_color` là #0B1026.
+- Ảnh chụp thanh menu nằm trong `live/`.
