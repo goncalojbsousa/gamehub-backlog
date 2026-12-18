@@ -1,13 +1,10 @@
 /**
- * The address the owner named as official (12/2026). Used only when no
- * address is configured: production sets NEXTAUTH_URL (and may set SITE_URL).
- *
- * Note (18/12/2026): the live site still redirects www.game9k.com → game9k.com
- * and NEXTAUTH_URL is https://game9k.com, so canonical links follow the apex
- * until the owner makes www the primary domain on Vercel and sets SITE_URL
- * (reports/seo/README.md). A canonical must name the address that answers 200.
+ * Game9K's official address: https://game9k.com, without www (owner's
+ * decision, 18/12/2026; www.game9k.com redirects to it on Vercel). Used when
+ * no address is configured: production sets NEXTAUTH_URL (and may set SITE_URL)
+ * to the same. A canonical must name the address that answers 200.
  */
-export const DEFAULT_SITE_URL = 'https://www.game9k.com';
+export const DEFAULT_SITE_URL = 'https://game9k.com';
 
 /** The origin of the first value that is an http(s) address; DEFAULT_SITE_URL otherwise. */
 export function siteUrl(...values: Array<string | undefined>): string {
@@ -35,3 +32,6 @@ export const SITE_URL = siteUrl(process.env.SITE_URL, process.env.NEXTAUTH_URL);
 export function absoluteUrl(path: string): string {
     return new URL(path, SITE_URL).href;
 }
+
+/** The origin canonical links and og:url are built on (the name used by claude/g9k-test-ky-thuat): SITE_URL. */
+export const CANONICAL_ORIGIN = SITE_URL;

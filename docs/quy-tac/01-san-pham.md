@@ -4,7 +4,7 @@
 
 **Game9K là cổng game HTML5 miễn phí cho người Việt, kiểu Poki/CrazyGames: chỉ đưa lên những game thật tốt, một chạm là chơi, chơi được trên điện thoại, chơi một mình hay cùng bạn bè và gia đình.**
 
-Địa chỉ đang chạy: https://game9khub.vercel.app (định hướng tên miền Game9K.com).
+Địa chỉ chính thức: **https://game9k.com**, không có www (chủ dự án chốt 18/12/2026). `www.game9k.com` chuyển 308 về đây; canonical, sitemap, robots.txt, ảnh chia sẻ đều dùng địa chỉ này. Bản cũ `game9khub.vercel.app` gửi `noindex`.
 
 ## Sứ mệnh (chủ dự án, 17/12/2026, sửa lần 2 cùng ngày)
 
