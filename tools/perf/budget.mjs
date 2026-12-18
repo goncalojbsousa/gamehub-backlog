@@ -63,7 +63,8 @@ const BUDGETS = {
     // 232 (18/12/2026): main was already 230.4; the shared menu's "Bảng xếp hạng" entry and its strings add 0.4.
     // 233 (18/12/2026): the shared tab-title component (SEO) and the seo.* titles in the Vietnamese catalogue, +0.8 from REMOVED_GAME_IDS in src/data/playcombo.ts (PR #141).
     // 234 (18/12/2026): the same browser-language note (P11) and lb.rules strings (+0.3).
-    '/studio/page': 234,
+    // 235 (18/12/2026): the design review's per-page translation loaders landed on top of that (+0.1-0.4); together 234.0.
+    '/studio/page': 235,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };
