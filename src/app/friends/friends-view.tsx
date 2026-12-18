@@ -23,9 +23,25 @@ const NICK_KEY = 'game9k.friendNickname';
 /** S1 · N2: each group comes with its planet (level, coordinates, this week's shared goal). */
 type ListedGroup = GroupSummary & { planet: PlanetSummary | null };
 
+/**
+ * The sign-in gate a guest sees. Also the view's Suspense fallback (hidden), so the server HTML
+ * already holds its height and the footer stays put while the view hydrates (CLS, L7).
+ */
+export function FriendsGate({ kind = 'FRIENDS', next, hidden = false }: { kind?: GroupKind; next?: string; hidden?: boolean }) {
+    const { t } = useLanguage();
+    const family = kind === 'FAMILY';
+    return (
+        <div className={`container mx-auto max-w-2xl px-4 py-6${hidden ? ' invisible' : ''}`} aria-hidden={hidden || undefined}>
+            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
+            <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
+            <SignInNeeded next={next ?? BASE[kind]} family={family} />
+        </div>
+    );
+}
+
 export function FriendsView({ kind = 'FRIENDS' }: { kind?: GroupKind }) {
     return (
-        <Suspense fallback={null}>
+        <Suspense fallback={<FriendsGate kind={kind} hidden />}>
             <Friends kind={kind} />
         </Suspense>
     );
@@ -76,16 +92,11 @@ function Friends({ kind }: { kind: GroupKind }) {
         };
     }, [code, status]);
 
-    if (status === 'loading') return null;
+    // While the session loads, lay out the guest view unseen: most visitors are guests, and the
+    // footer no longer jumps down when the page appears (CLS, L7).
     if (status !== 'authenticated') {
         const next = search.get('code') ? `${BASE[kind]}?code=${search.get('code')}` : BASE[kind];
-        return (
-            <div className="container mx-auto max-w-2xl px-4 py-6">
-                <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
-                <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
-                <SignInNeeded next={next} family={family} />
-            </div>
-        );
+        return <FriendsGate kind={kind} next={next} hidden={status === 'loading'} />;
     }
 
     const remember = () => localStorage.setItem(NICK_KEY, nickname.trim());

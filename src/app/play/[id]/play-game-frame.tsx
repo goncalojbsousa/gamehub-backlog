@@ -550,8 +550,9 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     <span aria-hidden>✕</span>
                                 </button>
                             ) : null}
+                            {/* Over the frame, not above it: when the game is ready the note goes and nothing moves (CLS). */}
                             {state === 'loading' && !stopped && (
-                                <div role="status" className="p-6 text-center text-sm text-color_text_sec">
+                                <div role="status" className="absolute inset-x-0 top-0 z-10 p-6 text-center text-sm text-color_text_sec">
                                     <p>
                                         {t(late ? 'play.lateText' : 'play.loading')}
                                         {/* P0: G9K.loading(pct) from the game, when it reports one. */}
