@@ -11,7 +11,7 @@
  * Q ≥ 65 once Q exists.
  */
 
-import { baseScore, type ShelfGame } from './shared';
+import { baseScore, demotedLast, type ShelfGame } from './shared';
 
 export const DISCOVERY_Q = 65;
 export const DISCOVERY_SLOTS = [4, 12, 20];
@@ -47,14 +47,15 @@ function seeded(seed: string): () => number {
 }
 
 export function orderShelf(games: ShelfGame[], weights: SkillWeights, size: number, seed: string): ShelfGame[] {
+    // Taste reorders within each kind: an ad-walled game (HTMLGames) never climbs above the others.
     const ranked = [...games].sort(
-        (a, b) => 0.45 * taste(b, weights) + baseScore(b) - (0.45 * taste(a, weights) + baseScore(a)) || a.rank - b.rank
+        (a, b) => demotedLast(a, b) || 0.45 * taste(b, weights) + baseScore(b) - (0.45 * taste(a, weights) + baseScore(a)) || a.rank - b.rank
     );
     const head = ranked.slice(0, size);
     const anyQ = games.some((g) => g.q !== null);
     const rest = ranked.slice(size);
     const trials = rest.filter((g) => g.trial);
-    const pool = rest.filter((g) => !g.trial && (!anyQ || (g.q ?? 0) >= DISCOVERY_Q));
+    const pool = rest.filter((g) => !g.trial && !g.demoted && (!anyQ || (g.q ?? 0) >= DISCOVERY_Q));
     const rand = seeded(seed);
     for (const slot of DISCOVERY_SLOTS) {
         const from = trials.length > 0 ? trials : pool;

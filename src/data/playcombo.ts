@@ -175,6 +175,20 @@ const KNOWN_EMBED_HOSTS = [
     'play.famobi.com',
 ];
 
+/**
+ * HTMLGames puts its own "AdBlock detected" wall inside the frame, which
+ * Game9K cannot change. Owner 18/12/2026: their games stay playable but sit
+ * below every other game on the shelves and category pages.
+ */
+export function isAdWalledGame(game: { url?: string }): boolean {
+    if (!game.url) return false;
+    try {
+        return new URL(game.url).hostname === 'cdn.htmlgames.com';
+    } catch {
+        return false;
+    }
+}
+
 export function isKnownEmbedHost(url: string): boolean {
     try {
         return KNOWN_EMBED_HOSTS.includes(new URL(url).hostname);

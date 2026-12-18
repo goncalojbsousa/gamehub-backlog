@@ -1,10 +1,13 @@
 /**
  * A5 · Order of a category door (`/games?category=…`).
  *  - `q` (default): Q descending; without Q, the panel score P; then the order
- *    given, which is the selection's (best first).
+ *    given, which is the selection's (best first). HTMLGames games (their own
+ *    ad-blocker wall) come after all the others.
  *  - `new`: the games added last come first.
  *  - `popular`: rounds played this week across Game9K.
  */
+import { isAdWalledGame } from '@/src/data/playcombo';
+
 export type CategorySort = 'q' | 'new' | 'popular';
 export const CATEGORY_SORTS: readonly CategorySort[] = ['q', 'new', 'popular'];
 
@@ -19,7 +22,7 @@ export interface CategorySignals {
     hidden: string[];
 }
 
-export function sortCategory<G extends { id: string }>(
+export function sortCategory<G extends { id: string; url?: string }>(
     games: G[],
     sort: CategorySort,
     s: CategorySignals,
@@ -35,9 +38,11 @@ export function sortCategory<G extends { id: string }>(
     // Tiers: games with Q, then with P only, then neither.
     const key = (g: G): [number, number] =>
         s.q[g.id] !== undefined ? [2, s.q[g.id]] : s.panel[g.id] !== undefined ? [1, s.panel[g.id]] : [0, 0];
+    // The default order puts ad-walled games (HTMLGames) after all the others; "new" and "popular" are the player's own choice.
+    const walled = (g: G) => Number(isAdWalledGame(g));
     return list.sort((a, b) => {
         const [ta, va] = key(a);
         const [tb, vb] = key(b);
-        return tb - ta || vb - va || given(a, b);
+        return walled(a) - walled(b) || tb - ta || vb - va || given(a, b);
     });
 }

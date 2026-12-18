@@ -6,7 +6,7 @@
  */
 import { cachedRead } from '@/src/lib/cachedRead';
 import { prisma } from '@/src/lib/prisma';
-import type { PlayComboGame } from '@/src/data/playcombo';
+import { isAdWalledGame, type PlayComboGame } from '@/src/data/playcombo';
 import { getAnyPlayComboGame, getPlayComboGame, playComboGames } from '@/src/data/playcombo-games';
 import { withoutHidden } from '@/src/lib/shelves/hidden';
 import { CATALOG_TAG, isStudioSlug } from './shared';
@@ -102,5 +102,7 @@ export async function searchStudioGames(query: string): Promise<StudioGame[]> {
 
 /** Every playable game, studio games first (they are few and new); games hidden by an admin are left out. */
 export async function playableGames(): Promise<PlayComboGame[]> {
-    return withoutHidden([...(await studioGames()), ...playComboGames]);
+    // HTMLGames shows its own ad-blocker wall: its games stay playable but list
+    // after all the others (/play rows, /api/arcade). The sort is stable.
+    return (await withoutHidden([...(await studioGames()), ...playComboGames])).sort((a, b) => Number(isAdWalledGame(a)) - Number(isAdWalledGame(b)));
 }
