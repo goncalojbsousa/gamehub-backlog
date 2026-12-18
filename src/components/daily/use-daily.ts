@@ -20,11 +20,16 @@ export interface DailyData {
     streak: { current: number; longest: number } | null;
 }
 
-export function useDaily(): { data: DailyData | null; loading: boolean; failed: boolean; retry: () => void } {
+/**
+ * `initial` is today's challenge as the server rendered it (the same for
+ * everyone, no progress), so the picture is in the first HTML; the read
+ * below then brings this player's progress.
+ */
+export function useDaily(initial: DailyData | null = null): { data: DailyData | null; loading: boolean; failed: boolean; retry: () => void } {
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const version = player?.progress ? `${player.progress.totalXp}:${player.progress.currentStreak}` : '';
-    const [data, setData] = useState<DailyData | null>(null);
+    const [data, setData] = useState<DailyData | null>(initial);
     const [failed, setFailed] = useState(false);
     const [attempt, setAttempt] = useState(0);
 
@@ -52,6 +57,19 @@ export function useDaily(): { data: DailyData | null; loading: boolean; failed: 
         setAttempt((n) => n + 1);
     };
     return { data, loading: !data && !failed, failed, retry };
+}
+
+/** No round yet: what the full card shows before (or without) a player's own progress. */
+export const NO_PROGRESS: NonNullable<DailyData['progress']> = { rounds: 0, playMs: 0, bestScore: null, done: false };
+
+/** The 7 Vietnam days ending on `day`, none played: the streak strip's empty state. */
+export function emptyWeek(day: string): Array<{ day: string; active: boolean }> {
+    const end = new Date(`${day}T00:00:00Z`);
+    return Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(end);
+        d.setUTCDate(d.getUTCDate() - (6 - i));
+        return { day: d.toISOString().slice(0, 10), active: false };
+    });
 }
 
 /** Progress toward the goal, 0..1. */

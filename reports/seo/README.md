@@ -82,6 +82,24 @@ Brief ban đầu ghi trang chính là www.game9k.com, nhưng trang thật đang 
 
 Số LCP trước và sau đo ở hai máy chủ khác nhau (Vercel và local), chỉ để thấy không chậm đi; đều dưới 2,5 s.
 
+## 3b. Lighthouse trên game9k.com, trước và sau (18/12/2026)
+
+Lighthouse 12 mặc định (điện thoại giả lập, CPU ×4, mạng chậm), đo trên bản thật. "Trước" là 13:11 UTC; "sau" là 19:55 UTC, khi bản thật đã chạy main có các tối ưu tốc độ và CLS. Số "sau" là trung bình 2 lần đo.
+
+| Trang | Hiệu năng | LCP | TBT | CLS | SEO |
+|---|---|---|---|---|---|
+| `/` | 63 → **92** | 5,1 → 2,7 s | 730 → 210 ms | 0 → 0 | 100 → 100 |
+| `/games` | 70 → **97** | 5,9 → 2,2 s | 250 → 90 ms | 0 → 0 | 100 → 100 |
+| `/daily` | 57 → **82** | 4,1 → 4,3 s | 770 → 175 ms | 0,207 → 0,046 | 100 → 100 |
+| `/search` | 84 → **94** | 3,1 → 2,0 s | 400 → 230 ms | 0 → 0 | 92 → 69 |
+
+- Trợ năng 94–96 và Thực hành tốt 100 ở cả 4 trang.
+- **SEO /search 69 là cố ý.** Trang kết quả tìm kiếm có `noindex, follow` (mục 2), vì Google khuyên không đưa trang kết quả vô hạn vào chỉ mục. Lighthouse luôn trừ điểm "trang bị chặn lập chỉ mục", nên đây không phải lỗi. Trước đó /search mất điểm vì thiếu mô tả, lỗi này đã được sửa.
+- **LCP /daily vẫn 4,3 s.** Ảnh game của thử thách chờ 3,4 s mới bắt đầu tải, vì thẻ phải đợi JavaScript chạy rồi mới gọi `/api/daily`. Đã sửa ngay sau lần đo:
+  - `src/app/daily/page.tsx` lấy thử thách hôm nay ở server (giống nhau cho mọi người, lưu 5 phút), nên ảnh có trong HTML đầu tiên. Tiến độ riêng của từng người vẫn đọc sau như cũ.
+  - Thẻ đầy đủ luôn giữ chỗ cho thanh tiến độ và dải 7 ngày (để trống khi chưa chơi), nên chiều cao không đổi khi tiến độ về.
+  - Cần đo lại sau khi bản này lên.
+
 ## 4. Kiểm tra
 
 | Lệnh | Kết quả |

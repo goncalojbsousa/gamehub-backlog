@@ -11,8 +11,8 @@ import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { cardImageUrl } from '@/src/data/playcombo';
-import { goalRatio, useDaily, type DailyData } from './use-daily';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
+import { emptyWeek, goalRatio, NO_PROGRESS, useDaily, type DailyData } from './use-daily';
 
 function progressLabel(data: DailyData, t: ReturnType<typeof useLanguage>['t']): string | null {
     const c = data.challenge;
@@ -62,10 +62,10 @@ function DailySkeleton({ compact }: { compact: boolean }) {
     );
 }
 
-export function DailyCard({ compact = false }: { compact?: boolean }) {
+export function DailyCard({ compact = false, initial = null }: { compact?: boolean; initial?: DailyData | null }) {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
-    const { data, loading, failed, retry } = useDaily();
+    const { data, loading, failed, retry } = useDaily(initial);
     const viewed = useRef(false);
 
     useEffect(() => {
@@ -77,7 +77,7 @@ export function DailyCard({ compact = false }: { compact?: boolean }) {
     if (loading) {
         return <DailySkeleton compact={compact} />;
     }
-    if (failed || !data?.challenge || !data.game) {
+    if (!data?.challenge || !data.game) {
         // Never a dead end: say what happened, offer a retry when it was an
         // error, and a way straight into a game either way.
         return compact ? null : (
@@ -104,11 +104,17 @@ export function DailyCard({ compact = false }: { compact?: boolean }) {
         );
     }
 
-    const { challenge, game, progress, week } = data;
+    const { challenge, game } = data;
+    // The full card always keeps its bar and its 7-day strip (empty before a
+    // first round, or while this player's progress is on its way), so the
+    // card is the same height from the server's HTML on: no layout shift.
+    const progress = data.progress ?? (compact ? null : NO_PROGRESS);
+    const week = data.week ?? (compact ? null : emptyWeek(challenge.day));
+    const shown: DailyData = { ...data, progress };
     const done = Boolean(progress?.done);
-    const ratio = goalRatio(data);
-    const goalText = t(`daily.goal.${challenge.goal}` as TranslationKey, { target: challenge.target, game: game.title });
-    const label = progressLabel(data, t);
+    const ratio = goalRatio(shown);
+    const goalText = t(`daily.goal.${challenge.goal}` as TranslationKey, { target: challenge.target, game: gameTitle(game, t) });
+    const label = progressLabel(shown, t);
     const onStart = () =>
         void player?.record({ kind: 'track', name: 'daily_start', props: { gameSlug: challenge.gameSlug, where: compact ? 'home' : 'daily' } });
     const weekday = new Intl.DateTimeFormat(locale, { weekday: 'narrow', timeZone: 'UTC' });
