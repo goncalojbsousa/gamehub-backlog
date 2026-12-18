@@ -7,8 +7,9 @@ import { useLanguage } from '@/src/context/languageContext';
 import { ReminderSwitch } from '@/src/components/daily/reminder-switch';
 import { PushSwitch } from '@/src/components/daily/push-switch';
 import { GroupStreaks } from '@/src/components/group/group-streaks';
+import type { DailyData } from '@/src/components/daily/use-daily';
 
-export function DailyView() {
+export function DailyView({ initial = null }: { initial?: DailyData | null }) {
     const { t } = useLanguage();
     return (
         <div className="container mx-auto max-w-3xl px-4 py-6 lg:px-8">
@@ -17,7 +18,7 @@ export function DailyView() {
             </h1>
             <p className="mt-2 text-color_text_sec">{t('daily.subtitle')}</p>
             <div className="mt-6">
-                <DailyCard />
+                <DailyCard initial={initial} />
             </div>
             {/* S1 · N8: streaks of my groups (hidden without a group). */}
             <GroupStreaks className="mt-6" />
