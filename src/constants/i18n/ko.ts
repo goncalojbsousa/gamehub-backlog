@@ -5668,6 +5668,38 @@ const ko: Catalogue = {
         "의견 보내기",
     "about.feedbackButton":
         "의견 보내기",
+    "owngame.g9k-lat-the.title":
+        "기억력 카드",
+    "owngame.g9k-tinh-nham.title":
+        "60초 암산",
+    "owngame.g9k-2048.title":
+        "2048 숫자 합치기",
+    "owngame.g9k-cham-nhanh.title":
+        "빠른 터치",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "제설차",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "눈싸움 대결",
+    "owngame.g9k-xay-thap.title":
+        "탑 쌓기",
+    "owngame.g9k-ban-sao.title":
+        "원형 별 쏘기",
+    "owngame.g9k-sudoku.title":
+        "스도쿠 4단계",
+    "owngame.g9k-o-an-quan.title":
+        "오안꽌 (베트남 만칼라)",
+    "owngame.g9k-co-caro.title":
+        "오목",
+    "owngame.g9k-xep-bi.title":
+        "같은 색 구슬 5개",
+    "owngame.g9k-ran-san-moi.title":
+        "스네이크",
+    "owngame.g9k-do-min.title":
+        "지뢰 찾기",
+    "owngame.g9k-noi-so.title":
+        "숫자 잇기 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "사슬 접기",
 };
 
 export default ko;

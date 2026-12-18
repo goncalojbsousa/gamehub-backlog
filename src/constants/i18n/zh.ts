@@ -5668,6 +5668,38 @@ const zh: Catalogue = {
         "意见反馈",
     "about.feedbackButton":
         "提交反馈",
+    "owngame.g9k-lat-the.title":
+        "记忆翻牌",
+    "owngame.g9k-tinh-nham.title":
+        "60秒心算",
+    "owngame.g9k-2048.title":
+        "2048数字合并",
+    "owngame.g9k-cham-nhanh.title":
+        "快速点击",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "扫雪车",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "雪球对决",
+    "owngame.g9k-xay-thap.title":
+        "叠塔",
+    "owngame.g9k-ban-sao.title":
+        "圆环射星",
+    "owngame.g9k-sudoku.title":
+        "数独（4个难度）",
+    "owngame.g9k-o-an-quan.title":
+        "越南播棋 O An Quan",
+    "owngame.g9k-co-caro.title":
+        "五子棋",
+    "owngame.g9k-xep-bi.title":
+        "五球连线",
+    "owngame.g9k-ran-san-moi.title":
+        "贪吃蛇",
+    "owngame.g9k-do-min.title":
+        "扫雷",
+    "owngame.g9k-noi-so.title":
+        "数字连线 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "折叠链条",
 };
 
 export default zh;

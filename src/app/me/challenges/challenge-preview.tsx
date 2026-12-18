@@ -9,6 +9,7 @@
 
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
+import { gameTitle } from '@/src/data/playcombo';
 import { ownGames, playPath } from '@/src/data/own-games';
 
 /** Game9K's own games with a score, so "Thách bạn" shows on their result card. */
@@ -58,7 +59,7 @@ export function ChallengeStart() {
                                     className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
                                 />
                             </span>
-                            <span className="mt-1 line-clamp-2 block text-xs font-medium text-color_text">{g.title}</span>
+                            <span className="mt-1 line-clamp-2 block text-xs font-medium text-color_text">{gameTitle(g, t)}</span>
                         </Link>
                     </li>
                 ))}

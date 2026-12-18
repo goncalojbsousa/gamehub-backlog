@@ -5668,6 +5668,38 @@ const fr: Catalogue = {
         "Votre avis",
     "about.feedbackButton":
         "Donner mon avis",
+    "owngame.g9k-lat-the.title":
+        "Cartes mémoire",
+    "owngame.g9k-tinh-nham.title":
+        "Calcul mental en 60 secondes",
+    "owngame.g9k-2048.title":
+        "Fusion de nombres 2048",
+    "owngame.g9k-cham-nhanh.title":
+        "Touche rapide",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "Chasse-neige",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "Duel de boules de neige",
+    "owngame.g9k-xay-thap.title":
+        "Construis la tour",
+    "owngame.g9k-ban-sao.title":
+        "Tir d'étoiles en cercle",
+    "owngame.g9k-sudoku.title":
+        "Sudoku 4 niveaux",
+    "owngame.g9k-o-an-quan.title":
+        "O An Quan (mancala vietnamien)",
+    "owngame.g9k-co-caro.title":
+        "Gomoku (cinq en ligne)",
+    "owngame.g9k-xep-bi.title":
+        "Cinq billes alignées",
+    "owngame.g9k-ran-san-moi.title":
+        "Le serpent",
+    "owngame.g9k-do-min.title":
+        "Démineur",
+    "owngame.g9k-noi-so.title":
+        "Relie les nombres 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "Plie la chaîne",
 };
 
 export default fr;

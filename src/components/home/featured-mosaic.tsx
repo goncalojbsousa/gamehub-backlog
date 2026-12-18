@@ -14,7 +14,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, type PlayComboGame, gameTitle } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
 import { isNewGame } from '@/src/lib/shelves/shared';
 import { useVerified, VerifiedMark } from './verified';
@@ -104,7 +104,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                                 <span className={`absolute top-2 ${verified.has(g.id) ? 'end-2' : 'start-2'} rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-bold uppercase text-white shadow`}>{t('home.new')}</span>
                             ) : null}
                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 text-sm font-semibold text-white transition-opacity duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100">
-                                <span className="line-clamp-1">{g.title}</span>
+                                <span className="line-clamp-1">{gameTitle(g, t)}</span>
                             </span>
                         </Link>
                     </li>

@@ -5668,6 +5668,38 @@ const ja: Catalogue = {
         "ご意見",
     "about.feedbackButton":
         "ご意見を送る",
+    "owngame.g9k-lat-the.title":
+        "神経衰弱カード",
+    "owngame.g9k-tinh-nham.title":
+        "60秒暗算",
+    "owngame.g9k-2048.title":
+        "2048 数字合体",
+    "owngame.g9k-cham-nhanh.title":
+        "クイックタップ",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "除雪車",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "雪玉バトル",
+    "owngame.g9k-xay-thap.title":
+        "タワー積み",
+    "owngame.g9k-ban-sao.title":
+        "サークル・スターシューター",
+    "owngame.g9k-sudoku.title":
+        "数独 4レベル",
+    "owngame.g9k-o-an-quan.title":
+        "オー・アン・クアン（ベトナムのマンカラ）",
+    "owngame.g9k-co-caro.title":
+        "五目並べ",
+    "owngame.g9k-xep-bi.title":
+        "同じ色を5つ並べよう",
+    "owngame.g9k-ran-san-moi.title":
+        "スネーク",
+    "owngame.g9k-do-min.title":
+        "マインスイーパー",
+    "owngame.g9k-noi-so.title":
+        "数字つなぎ 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "チェーン折り",
 };
 
 export default ja;

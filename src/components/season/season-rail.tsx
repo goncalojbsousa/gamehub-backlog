@@ -14,7 +14,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, type PlayComboGame, gameTitle } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
 import { VerifiedMark } from '@/src/components/home/verified';
 import { bannerEvent, eventDays, eventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
@@ -117,7 +117,7 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                             />
                             <VerifiedMark slug={g.id} />
                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 text-sm font-semibold text-white">
-                                <span className="line-clamp-1">{g.title}</span>
+                                <span className="line-clamp-1">{gameTitle(g, t)}</span>
                             </span>
                         </Link>
                     </li>

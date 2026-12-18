@@ -11,7 +11,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
 import { targetKey } from '@/src/lib/gameTarget';
 import { gameStatusLabel } from '@/src/constants/gameStatus';
-import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
 import { QualityBadge } from '@/src/components/play/quality-badge';
 import { warmGame } from '@/src/lib/perf/warm';
@@ -172,12 +172,12 @@ export function PlayComboCard({
             <div className="p-3">
                 <Link href={href} className="block py-1">
                     <h3 className="line-clamp-2 text-sm font-semibold text-color_text transition-colors group-hover:text-color_reverse_sec">
-                        {game.title}
+                        {gameTitle(game, t)}
                     </h3>
                 </Link>
                 <div className="mt-1 flex items-center justify-between gap-2">
                     <p className="truncate text-xs text-color_text_sec">{categoryLabel(game.category, t)}</p>
-                    <QualityBadge slug={game.id} title={game.title} />
+                    <QualityBadge slug={game.id} title={gameTitle(game, t)} />
                 </div>
             </div>
         </div>

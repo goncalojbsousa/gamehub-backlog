@@ -10,7 +10,7 @@
 
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
-import { cardImageUrl } from '@/src/data/playcombo';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { warmGame } from '@/src/lib/perf/warm';
 import { EmptyNext } from '@/src/components/ui/empty-next';
 import type { OverviewGame } from '@/src/lib/leaderboard/rules';
@@ -79,7 +79,7 @@ export function LeaderboardView({ games }: { games: OverviewGame[] }) {
                                                         className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                                     />
                                                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-2.5 pb-2 pt-8">
-                                                        <span className={`block truncate font-bold text-white ${big ? 'text-lg sm:text-2xl' : 'text-sm'}`}>{g.title}</span>
+                                                        <span className={`block truncate font-bold text-white ${big ? 'text-lg sm:text-2xl' : 'text-sm'}`}>{gameTitle(g, t)}</span>
                                                         <span className="mt-0.5 block truncate text-[11px] font-medium text-white/80">👥 {t('lb.page.players', { n: fmt(g.total) })}</span>
                                                         {g.order === 'ASC' ? <span className="block truncate text-[11px] font-medium text-amber-300">⬇ {t('lb.page.lowerBetter')}</span> : null}
                                                     </span>
@@ -144,7 +144,7 @@ export function LeaderboardView({ games }: { games: OverviewGame[] }) {
                                                 className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                             />
                                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 pb-1.5 pt-6">
-                                                <span className="block truncate text-xs font-bold text-white">{g.title}</span>
+                                                <span className="block truncate text-xs font-bold text-white">{gameTitle(g, t)}</span>
                                                 <span className="block truncate text-[10px] text-amber-300">🥇 {t('lb.page.free')}</span>
                                             </span>
                                         </Link>

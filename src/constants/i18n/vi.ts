@@ -5670,6 +5670,38 @@ const vi = {
         "Góp ý",
     "about.feedbackButton":
         "Gửi góp ý",
+    "owngame.g9k-lat-the.title":
+        "Lật thẻ trí nhớ",
+    "owngame.g9k-tinh-nham.title":
+        "Tính nhẩm 60 giây",
+    "owngame.g9k-2048.title":
+        "Ghép số 2048",
+    "owngame.g9k-cham-nhanh.title":
+        "Chạm nhanh",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "Xe ủi tuyết",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "Đấu pháo tuyết",
+    "owngame.g9k-xay-thap.title":
+        "Xây tháp",
+    "owngame.g9k-ban-sao.title":
+        "Bắn sao trong vòng tròn",
+    "owngame.g9k-sudoku.title":
+        "Sudoku 4 mức",
+    "owngame.g9k-o-an-quan.title":
+        "Ô ăn quan",
+    "owngame.g9k-co-caro.title":
+        "Cờ caro",
+    "owngame.g9k-xep-bi.title":
+        "Xếp 5 bi cùng màu",
+    "owngame.g9k-ran-san-moi.title":
+        "Rắn săn mồi",
+    "owngame.g9k-do-min.title":
+        "Dò mìn",
+    "owngame.g9k-noi-so.title":
+        "Nối số 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "Gấp chuỗi",
 };
 
 export type TranslationKey = keyof typeof vi;

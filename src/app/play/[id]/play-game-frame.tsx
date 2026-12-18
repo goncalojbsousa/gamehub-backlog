@@ -16,7 +16,7 @@ import { isOwnGame, OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/
 import { OWN_GAME_PLAY, aboutKey, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
 import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';
-import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { ResultCard } from '@/src/components/play/result-card';
@@ -434,7 +434,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     <div className="mb-4 flex-1 lg:mb-0">
                         <div className="mb-2 flex flex-wrap items-center gap-3">
                             <h1 className="text-3xl font-bold leading-tight text-color_text lg:text-4xl">
-                                {game.title}
+                                {gameTitle(game, t)}
                             </h1>
                         </div>
                         <div className="flex flex-wrap items-center gap-4 text-sm">
@@ -570,7 +570,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                                         >
                                                             {/* eslint-disable-next-line @next/next/no-img-element */}
                                                             <img src={cardImageUrl(s.image, 80)} alt="" width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 rounded" />
-                                                            <span className="max-w-[10rem] truncate">{s.title}</span>
+                                                            <span className="max-w-[10rem] truncate">{gameTitle(s, t)}</span>
                                                         </Link>
                                                     </li>
                                                 ))}
@@ -654,7 +654,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={cardImageUrl(more[0].image, 80)} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
                                     <span className="text-color_text_sec">{t('result.next')}:</span>
-                                    <span className="max-w-[10rem] truncate">{more[0].title}</span>
+                                    <span className="max-w-[10rem] truncate">{gameTitle(more[0], t)}</span>
                                 </Link>
                             )}
                         </div>
@@ -744,7 +744,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                             >
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                                 <img src={cardImageUrl(g.image, 320)} alt="" width={320} height={240} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" draggable={false} />
-                                                <span className="line-clamp-1 block px-2 py-2 text-sm font-semibold text-color_text">{g.title}</span>
+                                                <span className="line-clamp-1 block px-2 py-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
                                             </Link>
                                         </li>
                                     ))}

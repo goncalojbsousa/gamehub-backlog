@@ -41,7 +41,8 @@ const BUDGETS = {
     '/friends/[id]/page': 240,
     // 187 (18/12/2026): no new imports; the Vietnamese catalogue every page carries gained the level titles, Game Plan and design-review strings (185.5).
     // 188 (18/12/2026): the browser-language note (P11) and the clearer lb.rules line in the Vietnamese catalogue every page carries (+0.3).
-    '/friends/[id]/planet/page': 188,
+    // 189 (18/12/2026): the 16 own-game names (owngame.*.title) in the Vietnamese catalogue every page carries (+0.3).
+    '/friends/[id]/planet/page': 189,
     // S3 storyline: text chapters, no planet scene.
     '/friends/[id]/story/page': 230,
     '/friends/[id]/story/[chapter]/page': 230,

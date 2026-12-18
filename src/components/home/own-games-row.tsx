@@ -10,7 +10,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { cardImageUrl } from '@/src/data/playcombo';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { playPath } from '@/src/data/own-games';
 import { scoredRow } from './own-games-row-model';
 
@@ -46,7 +46,7 @@ export function OwnGamesRow({ skip }: { skip?: string }) {
                                     🏆 {t('s12.home.scoredTag')}
                                 </span>
                             </span>
-                            <span className="line-clamp-1 block px-2.5 py-2 text-sm font-semibold text-color_text">{g.title}</span>
+                            <span className="line-clamp-1 block px-2.5 py-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
                         </Link>
                     </li>
                 ))}

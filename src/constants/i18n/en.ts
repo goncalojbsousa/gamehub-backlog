@@ -5668,6 +5668,38 @@ const en: Catalogue = {
         "Feedback",
     "about.feedbackButton":
         "Send feedback",
+    "owngame.g9k-lat-the.title":
+        "Memory Cards",
+    "owngame.g9k-tinh-nham.title":
+        "60-Second Mental Math",
+    "owngame.g9k-2048.title":
+        "2048 Number Merge",
+    "owngame.g9k-cham-nhanh.title":
+        "Quick Tap",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "Snow Plow",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "Snowball Duel",
+    "owngame.g9k-xay-thap.title":
+        "Tower Builder",
+    "owngame.g9k-ban-sao.title":
+        "Circle Star Shooter",
+    "owngame.g9k-sudoku.title":
+        "Sudoku: 4 Levels",
+    "owngame.g9k-o-an-quan.title":
+        "O An Quan (Vietnamese Mancala)",
+    "owngame.g9k-co-caro.title":
+        "Gomoku (Five in a Row)",
+    "owngame.g9k-xep-bi.title":
+        "Five Balls in a Row",
+    "owngame.g9k-ran-san-moi.title":
+        "Snake",
+    "owngame.g9k-do-min.title":
+        "Minesweeper",
+    "owngame.g9k-noi-so.title":
+        "Connect 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "Chain Fold",
 };
 
 export default en;
