@@ -47,6 +47,9 @@ export const GAMES_REWRITES = ['shelf', 'category', null].flatMap((kind) =>
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Docker images (Spaceship Hyperlift) build with NEXT_OUTPUT=standalone: a
+    // self-contained server.js with only the node_modules it needs. Vercel leaves it unset.
+    ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
     images: {
         remotePatterns: [
             {
