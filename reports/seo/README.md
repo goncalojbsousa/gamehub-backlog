@@ -98,7 +98,8 @@ Lighthouse 12 mặc định (điện thoại giả lập, CPU ×4, mạng chậm
 - **LCP /daily vẫn 4,3 s.** Ảnh game của thử thách chờ 3,4 s mới bắt đầu tải, vì thẻ phải đợi JavaScript chạy rồi mới gọi `/api/daily`. Đã sửa ngay sau lần đo:
   - `src/app/daily/page.tsx` lấy thử thách hôm nay ở server (giống nhau cho mọi người, lưu 5 phút), nên ảnh có trong HTML đầu tiên. Tiến độ riêng của từng người vẫn đọc sau như cũ.
   - Thẻ đầy đủ luôn giữ chỗ cho thanh tiến độ và dải 7 ngày (để trống khi chưa chơi), nên chiều cao không đổi khi tiến độ về.
-  - Cần đo lại sau khi bản này lên.
+  - Đo lại trên bản thật sau khi gộp (PR 156, trung bình 2 lần): hiệu năng **88**, LCP **3,5 s**, TBT 180 ms, CLS **0**.
+  - Ảnh giờ bắt đầu tải sau 0,9–1 s thay vì 3,4 s. Phần còn lại là tải ảnh (khoảng 18 KB AVIF, mạng giả lập chậm) và TTFB khoảng 0,65 s, nên không còn chỗ giảm đáng kể.
 
 ## 4. Kiểm tra
 
