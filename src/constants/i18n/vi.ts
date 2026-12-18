@@ -5638,6 +5638,8 @@ const vi = {
         "Launchpad: cùng làm phiên bản tiếp theo",
     "seo.launchpad.description":
         "Kế hoạch từng phiên bản của game trên Game9K: mục tiêu, kinh phí, các mốc và kết quả.",
+    "play.removedTextLore":
+        "Game9K chỉ kể những điều đã được kiểm chứng, nên game này đã được gỡ. Bạn thử một game khác nhé.",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -16,7 +16,7 @@ const picks = ACTION_RACING as Array<[id: string, gamepix: string, category: str
 const byId = new Map(allPlayComboGames.map((g) => [g.id, g]));
 
 test('every S14 game is in the catalogue, selected, from GamePix, with a cover and a real description', () => {
-    assert.ok(picks.length >= 40 && picks.length <= 80, String(picks.length));
+    assert.ok(picks.length >= 30 && picks.length <= 80, String(picks.length));
     assert.equal(new Set(picks.map(([id]) => id)).size, picks.length);
     for (const [id, ns, category] of picks) {
         const g = byId.get(id);
@@ -60,7 +60,8 @@ test('shooters ask for 12+, racing is for everyone', () => {
 
 test('the shelves teens asked for are fuller', () => {
     assert.ok(gamesByCategory('racing').length >= 40, String(gamesByCategory('racing').length));
-    assert.ok(gamesByCategory('shooter').length >= 15, String(gamesByCategory('shooter').length));
+    // 18/12/2026: nine alien shooters left with rule A8, so the shooter shelf is smaller again.
+    assert.ok(gamesByCategory('shooter').length >= 8, String(gamesByCategory('shooter').length));
 });
 
 test('Vietnamese words find the action and racing games', () => {
@@ -68,7 +69,7 @@ test('Vietnamese words find the action and racing games', () => {
     const shooters = new Set(picks.filter(([, , c]) => c === 'shooter').map(([id]) => id));
     for (const q of ['bắn súng', 'game bắn súng', 'bắn nhau', 'ban sung']) {
         const found = ids(q);
-        assert.ok(found.length >= 15, `${q}: ${found.length}`);
+        assert.ok(found.length >= 8, `${q}: ${found.length}`);
         assert.ok(found.every((id) => shooters.has(id)), q);
     }
     assert.ok(ids('đua xe').length >= 40);
@@ -82,5 +83,6 @@ test('the S14 migration gives every game its curation row', () => {
     const sql = readFileSync('prisma/migrations/20270103090000_s14_action_racing/migration.sql', 'utf8');
     const rows = new Map([...sql.matchAll(/^ {4}\('([a-z0-9-]+)', '([^']+)'/gm)].map((m) => [m[1], m[2]]));
     for (const [id, , category] of picks) assert.equal(rows.get(id), category === 'shooter' ? '12+' : 'ALL', id);
-    assert.equal(rows.size, picks.length);
+    // The migration also seeded the nine alien shooters removed on 18/12/2026 (rule A8).
+    assert.equal(rows.size, picks.length + 9);
 });

@@ -1233,7 +1233,7 @@ export const WORLD_THEMES: WorldThemeDefinition[] = [
     id: 'ty_ran',
     category: 'zodiac',
     name: 'Tỵ (Rắn) · Huyền Ngọc Lục',
-    subtitle: 'Lục bảo huyền bí, đá obsidian ánh tím & biển ngọc thẫm',
+    subtitle: 'Lục bảo sâu thẳm, đá obsidian ánh tím & biển ngọc thẫm',
     planetName: 'Tinh Tú · Tỵ',
     swatches: ['#2b9478', '#684e8a', '#1fb5a3'],
     terrain: {

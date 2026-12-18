@@ -35,3 +35,9 @@ export const SITE_URL = siteUrl(process.env.SITE_URL, process.env.NEXTAUTH_URL);
 export function absoluteUrl(path: string): string {
     return new URL(path, SITE_URL).href;
 }
+
+/**
+ * The origin canonical links and og:url are built on (claude/g9k-test-ky-thuat's
+ * name for it): the same value as SITE_URL, the apex while NEXTAUTH_URL is the apex.
+ */
+export const CANONICAL_ORIGIN = SITE_URL;

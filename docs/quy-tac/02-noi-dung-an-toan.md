@@ -11,6 +11,7 @@
 | A5 | **Mua để thắng, khoá chơi cùng sau tường phí** | Xem file 04. |
 | A6 | **Ép buộc hay phân biệt tôn giáo** | (Sửa 17/12/2026 theo chủ dự án.) Các mùa lễ theo lịch Kitô giáo với thông điệp "thương yêu nhau", nhưng **mời mọi người**: ai cũng chơi được, không cần là Kitô hữu. Không câu hỏi hay chấm điểm đức tin, không thưởng cho việc đạo (đi lễ, cầu nguyện), không chê đạo khác. Thông điệp viết đại ý bằng lời thường, không trích nguyên văn Kinh Thánh. Lời nhắn chỉ ở trang sự kiện, thẻ chia sẻ, video; không chen vào lúc đang chơi (P2, P7). Tết vẫn là lễ văn hoá chung. Vẫn không có khu riêng cho một tôn giáo; "nền văn hoá" trong vũ trụ 9K do người chơi tự tạo. |
 | A7 | **Dữ liệu cá nhân** | Không gửi email, tên người dùng ra dịch vụ ngoài khi chưa được phép. Hồ sơ mới mặc định riêng tư. Người dưới 18 có giới hạn giờ (Nghị định 147/2024). |
+| A8 | **Người ngoài hành tinh và chuyện kỳ bí chưa kiểm chứng** | (Chủ dự án 18/12/2026.) Không nhắc người ngoài hành tinh, UFO, đĩa bay, nhà ma, hiện tượng siêu nhiên hay "bí ẩn chưa giải thích" (tam giác Bermuda, vòng tròn trên đồng…), vì những chuyện này chưa bao giờ được kiểm chứng. Áp dụng cho câu chữ, Hành trình, Chíp, sự kiện, và cả tên, mô tả, ảnh bìa của game: game nói về chúng bị gỡ (`REMOVED_GAME_IDS`, bộ lọc `unverified lore` trong `tools/catalog/block.mjs`, luật studio G9K-14). Vũ trụ, hành tinh, tàu vũ trụ, robot và thiên văn có thật vẫn được. |
 
 ## Sự kiện và phần thưởng
 

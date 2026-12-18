@@ -5636,6 +5636,8 @@ const hi: Catalogue = {
         "Launchpad: मिलकर अगला संस्करण बनाएँ",
     "seo.launchpad.description":
         "Game9K पर हर गेम संस्करण की योजना: लक्ष्य, बजट, पड़ाव और नतीजे।",
+    "play.removedTextLore":
+        "Game9K केवल वही बताता है जो प्रमाणित हो चुका है, इसलिए यह गेम हटा दिया गया है। कोई दूसरा गेम आज़माएँ।",
 };
 
 export default hi;

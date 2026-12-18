@@ -5636,6 +5636,8 @@ const en: Catalogue = {
         "Launchpad: build the next version together",
     "seo.launchpad.description":
         "The plan for each version of a game on Game9K: goals, budget, milestones and results.",
+    "play.removedTextLore":
+        "Game9K only tells what has been verified, so this game was taken down. Try another game.",
 };
 
 export default en;

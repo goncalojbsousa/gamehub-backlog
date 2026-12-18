@@ -5636,6 +5636,8 @@ const ar: Catalogue = {
         "Launchpad: لنصنع الإصدار القادم معًا",
     "seo.launchpad.description":
         "خطة كل إصدار من لعبة على Game9K: الأهداف والميزانية والمراحل والنتائج.",
+    "play.removedTextLore":
+        "لا يروي Game9K إلا ما ثبتت صحته، لذلك أُزيلت هذه اللعبة. جرّب لعبة أخرى.",
 };
 
 export default ar;

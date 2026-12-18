@@ -5636,6 +5636,8 @@ const ja: Catalogue = {
         "Launchpad：次のバージョンを一緒につくろう",
     "seo.launchpad.description":
         "Game9Kのゲームの各バージョン計画：目標、予算、マイルストーン、結果。",
+    "play.removedTextLore":
+        "Game9K は確かめられたことだけを伝えるため、このゲームは公開を終了しました。別のゲームを遊んでみてね。",
 };
 
 export default ja;

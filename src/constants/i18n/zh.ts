@@ -5636,6 +5636,8 @@ const zh: Catalogue = {
         "Launchpad：一起打造下一个版本",
     "seo.launchpad.description":
         "Game9K 上每个游戏版本的计划：目标、预算、里程碑和结果。",
+    "play.removedTextLore":
+        "Game9K 只讲述经过证实的内容，所以这款游戏已下架。试试别的游戏吧。",
 };
 
 export default zh;

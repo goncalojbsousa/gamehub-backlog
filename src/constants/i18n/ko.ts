@@ -5636,6 +5636,8 @@ const ko: Catalogue = {
         "Launchpad: 다음 버전을 함께 만들어요",
     "seo.launchpad.description":
         "Game9K 게임의 버전별 계획: 목표, 예산, 이정표, 결과.",
+    "play.removedTextLore":
+        "Game9K는 검증된 것만 전하기 때문에 이 게임은 내려졌어요. 다른 게임을 해 보세요.",
 };
 
 export default ko;

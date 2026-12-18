@@ -5636,6 +5636,8 @@ const pt: Catalogue = {
         "Launchpad: vamos fazer juntos a próxima versão",
     "seo.launchpad.description":
         "O plano de cada versão de um jogo no Game9K: metas, orçamento, marcos e resultados.",
+    "play.removedTextLore":
+        "O Game9K só conta o que foi comprovado, por isso este jogo foi retirado. Experimente outro jogo.",
 };
 
 export default pt;

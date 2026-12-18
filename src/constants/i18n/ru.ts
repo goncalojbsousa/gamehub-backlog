@@ -5636,6 +5636,8 @@ const ru: Catalogue = {
         "Launchpad: создаём следующую версию вместе",
     "seo.launchpad.description":
         "План каждой версии игры на Game9K: цели, бюджет, этапы и результаты.",
+    "play.removedTextLore":
+        "Game9K рассказывает только о проверенном, поэтому эта игра удалена. Попробуйте другую игру.",
 };
 
 export default ru;
