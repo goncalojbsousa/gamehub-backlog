@@ -1,9 +1,14 @@
-import { playPath } from '@/src/data/own-games';
+import { isOwnGame } from '@/src/data/own-games';
 import { cardImageUrl, type PlayComboGame } from '@/src/data/playcombo';
 import type { MinAge } from '@/src/data/age-ratings';
-import { SITE_URL } from '@/src/lib/site';
+import { playHref } from '@/src/components/play/play-extras';
+import { absoluteUrl } from '@/src/lib/site';
+import { ORGANIZATION_ID, jsonLdText } from '@/src/lib/seo/jsonld';
 
-/** schema.org VideoGame for search engines. No rating or player count: we only state what we know. */
+/**
+ * schema.org VideoGame for search engines. No rating or player count: we only
+ * state what we know. The address is the page's canonical one (playHref).
+ */
 export function gameJsonLd(game: PlayComboGame, age: MinAge, genre: string): string {
     const image = cardImageUrl(game.image, 600);
     const data = {
@@ -11,15 +16,18 @@ export function gameJsonLd(game: PlayComboGame, age: MinAge, genre: string): str
         '@type': ['VideoGame', 'WebApplication'],
         name: game.title,
         description: game.description,
-        url: `${SITE_URL}${playPath(game.id)}`,
-        ...(image ? { image: new URL(image, SITE_URL).href } : {}),
+        url: absoluteUrl(playHref(game.id, game.title)),
+        ...(image ? { image: absoluteUrl(image) } : {}),
         genre,
         gamePlatform: 'Web browser',
         applicationCategory: 'GameApplication',
         operatingSystem: 'Any',
+        isAccessibleForFree: true,
         ...(age ? { typicalAgeRange: `${age}-` } : {}),
-        offers: { '@type': 'Offer', price: 0, priceCurrency: 'VND' },
+        // Game9K's own games are made by us; others are only hosted here.
+        ...(isOwnGame(game.id) ? { author: { '@id': ORGANIZATION_ID }, publisher: { '@id': ORGANIZATION_ID } } : {}),
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'VND', availability: 'https://schema.org/InStock' },
     };
     // A title or description can never close the script tag.
-    return JSON.stringify(data).replace(/</g, '\\u003c');
+    return jsonLdText(data);
 }

@@ -6,6 +6,7 @@ import { CHRISTMAS_2026, findSeasonalEvent, SEASONAL_EVENTS } from '@/src/lib/ev
 import { playableGames } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
 import { EventView } from './event-view';
+import { pageMeta } from '@/src/lib/seo/meta';
 import { SeasonParentLink } from '@/src/components/love-season/season-banner';
 
 /** Every event is known at build time; its numbers load in the browser. */
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { slug } = await params;
     const event = findSeasonalEvent(slug);
     if (!event) return { title: 'Game9K', robots: { index: false } };
-    return { title: event.meta.title, description: event.meta.description };
+    return pageMeta({ title: event.meta.title, description: event.meta.description, path: `/events/${event.slug}` });
 }
 
 export default async function EventPage({ params }: PageProps) {

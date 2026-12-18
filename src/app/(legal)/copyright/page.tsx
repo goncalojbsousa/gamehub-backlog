@@ -2,8 +2,9 @@ import { Suspense } from 'react';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { CopyrightView } from './copyright-view';
+import { seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = { title: 'Khiếu nại bản quyền | Game9K', description: 'Báo một game trên Game9K dùng tác phẩm của bạn khi chưa được phép.' };
+export const metadata = seoMetadata('copyright');
 
 export default function CopyrightPage() {
     return (

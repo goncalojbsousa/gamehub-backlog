@@ -2,11 +2,9 @@ import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { publicRounds } from '@/src/lib/launchpad/server';
 import { LaunchpadHome } from './launchpad-home';
+import { seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = {
-    title: 'Launchpad: cùng làm phiên bản tiếp theo | Game9K',
-    description: 'Kế hoạch từng phiên bản của game trên Game9K: mục tiêu, kinh phí, các mốc và kết quả.',
-};
+export const metadata = seoMetadata('launchpad');
 export const revalidate = 60;
 
 export default async function LaunchpadPage() {

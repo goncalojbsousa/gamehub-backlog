@@ -1,10 +1,8 @@
-import type { Metadata } from 'next';
-import { translations } from '@/src/constants/translations';
-import { defaultLocale } from '@/src/constants/locales';
 import Roadmap from './roadmap';
+import { seoMetadata } from '@/src/lib/seo/meta';
 
-/** In the default language, like every page's metadata (see the root layout). */
-export const metadata: Metadata = { title: `${translations[defaultLocale]['roadmap.title']} | Game9K` };
+export const metadata = seoMetadata('roadmap');
+
 
 export default function RoadmapPage() {
   return <Roadmap />;

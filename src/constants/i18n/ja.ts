@@ -5578,6 +5578,66 @@ const ja: Catalogue = {
         "ランキングできるスコア付きゲームはまだありません。",
     "play.removedTextLore":
         "Game9K は確かめられたことだけを伝えるため、このゲームは公開を終了しました。別のゲームを遊んでみてね。",
+    "seo.play.title":
+        "すぐ遊べる無料ゲーム",
+    "seo.play.description":
+        "厳選した{count}本のゲームをスマホでもパソコンでもインストールなしですぐプレイ。パズル、記憶、レース、スポーツなど。",
+    "seo.games.title":
+        "{label}ゲームを今すぐプレイ",
+    "seo.games.description":
+        "Game9Kの厳選{label}ゲーム{count}本。スマホでもパソコンでもインストールなしで遊べます。",
+    "seo.page":
+        "{page}ページ",
+    "seo.events.title":
+        "イベント",
+    "seo.events.description":
+        "季節イベントと天体観測の約束：毎日1本の厳選ゲームを友だちと、本物の空を一緒に。賞品なし、料金なし、賭けなし。",
+    "seo.leaderboard.title":
+        "ランキング",
+    "seo.leaderboard.description":
+        "Game9Kのスコア付きゲームごとの今日のトップ3。まず友だちや家族と比べて、タップしてすぐプレイ。",
+    "seo.daily.title":
+        "今日のチャレンジ",
+    "seo.daily.description":
+        "毎日1つのゲームと小さな目標。達成すると +20 XP、連続記録も続きます。",
+    "seo.about.title":
+        "Game9Kをつくる10のこと",
+    "seo.about.description":
+        "プレイヤー、保護者、投資家がGame9Kを選ぶ理由。",
+    "seo.parents.title":
+        "保護者の方へ",
+    "seo.parents.description":
+        "お子さまがGame9Kで何をどれくらい遊ぶか、誰が連絡できるか、保護者にできること。",
+    "seo.search.title":
+        "ゲームをさがす",
+    "seo.privacy.title":
+        "プライバシーポリシー",
+    "seo.privacy.description":
+        "プレイ中にGame9Kが集める情報、その使い道、あなたのデータに関する権利。",
+    "seo.terms.title":
+        "利用規約",
+    "seo.terms.description":
+        "Game9Kの利用規約：アカウント、ふるまい、他社のゲーム、あなたの権利。",
+    "seo.copyright.title":
+        "著作権の申し立て",
+    "seo.copyright.description":
+        "あなたの作品を無断で使っているGame9Kのゲームを報告する。",
+    "seo.roadmap.title":
+        "Game9Kのロードマップ",
+    "seo.roadmap.description":
+        "Game9Kがやり終えたことと次にやること、段階ごとに。",
+    "seo.gamification.title":
+        "レベル、XP、バッジ",
+    "seo.gamification.description":
+        "Game9Kでのレベル、XP、連続記録、バッジ。比べるのは自分だけ。ゲストも見られます。",
+    "seo.studio.title":
+        "HTML5ゲームをGame9Kで公開",
+    "seo.studio.description":
+        "スタジオは無料でゲームを提出でき、権利はそのまま、独占なし、5営業日以内に審査結果。",
+    "seo.launchpad.title":
+        "Launchpad：次のバージョンを一緒につくろう",
+    "seo.launchpad.description":
+        "Game9Kのゲームの各バージョン計画：目標、予算、マイルストーン、結果。",
 };
 
 export default ja;

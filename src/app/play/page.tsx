@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import { translations } from '@/src/constants/translations';
-import { defaultLocale } from '@/src/constants/locales';
 import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
-import { playComboCount } from '@/src/data/playcombo-games';
+import { seoMetadata } from '@/src/lib/seo/meta';
 import { playableGames } from '@/src/lib/catalog/studio';
 
 /**
@@ -12,10 +10,9 @@ import { playableGames } from '@/src/lib/catalog/studio';
  * Only the first row of each category is sent; the client asks `/api/arcade`
  * for the rest, so 2,000+ games never ship in one payload.
  */
-export const metadata: Metadata = {
-    title: `${translations[defaultLocale]['play.title']} | Game9K`,
-    description: translations[defaultLocale]['play.subtitle'].replace('{count}', String(playComboCount)),
-};
+export async function generateMetadata(): Promise<Metadata> {
+    return seoMetadata('play', { count: (await playableGames()).length });
+}
 
 const ROW_SIZE = 12;
 

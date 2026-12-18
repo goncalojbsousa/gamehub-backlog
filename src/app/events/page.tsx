@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
@@ -8,6 +7,7 @@ import { vnDay } from '@/src/lib/player/ids';
 import { EventsHub } from './events-hub';
 import { eventsAround } from '@/src/lib/astro/events';
 import { AstroCalendar } from '@/src/components/astro/astro-calendar';
+import { seoMetadata } from '@/src/lib/seo/meta';
 
 /**
  * Rebuilt every 10 minutes: the festive rows change with the catalogue, and the
@@ -15,10 +15,7 @@ import { AstroCalendar } from '@/src/components/astro/astro-calendar';
  */
 export const revalidate = 600;
 
-export const metadata: Metadata = {
-    title: 'Sự kiện | Game9K',
-    description: 'Sự kiện theo mùa lễ và Hẹn giờ thiên văn trên Game9K: 14 ngày, mỗi ngày một game tuyển chọn, chơi cùng nhóm bạn; hẹn nhau xem Sao Hỏa xung đối, các hành tinh thẳng hàng. Không giải thưởng, không phí, không cá cược.',
-};
+export const metadata = seoMetadata('events');
 
 export default async function EventsPage() {
     const games = await playableGames();

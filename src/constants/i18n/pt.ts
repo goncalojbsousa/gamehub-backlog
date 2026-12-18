@@ -5578,6 +5578,66 @@ const pt: Catalogue = {
         "Ainda não há jogos com pontuação para classificar.",
     "play.removedTextLore":
         "O Game9K só conta o que foi comprovado, por isso este jogo foi retirado. Experimente outro jogo.",
+    "seo.play.title":
+        "Jogos grátis para jogar na hora",
+    "seo.play.description":
+        "{count} jogos selecionados para jogar na hora no celular ou no computador, sem instalar nada. Quebra-cabeças, memória, corrida, esportes e mais.",
+    "seo.games.title":
+        "Jogos de {label} para jogar agora",
+    "seo.games.description":
+        "{count} jogos de {label} selecionados no Game9K, prontos para jogar no celular ou no computador sem instalar nada.",
+    "seo.page":
+        "Página {page}",
+    "seo.events.title":
+        "Eventos",
+    "seo.events.description":
+        "Eventos sazonais e encontros com o céu: um jogo selecionado por dia, com amigos, olhando juntos o céu de verdade. Sem prêmios, sem taxas, sem apostas.",
+    "seo.leaderboard.title":
+        "Classificações",
+    "seo.leaderboard.description":
+        "O top 3 de hoje de cada jogo com pontuação no Game9K. Compare primeiro com amigos e família e toque para jogar.",
+    "seo.daily.title":
+        "Desafio de hoje",
+    "seo.daily.description":
+        "Um jogo e uma pequena meta por dia. Cumpra para ganhar +20 XP e manter sua sequência.",
+    "seo.about.title":
+        "10 coisas que fazem o Game9K",
+    "seo.about.description":
+        "Por que jogadores, pais e investidores escolhem o Game9K.",
+    "seo.parents.title":
+        "Para pais e mães",
+    "seo.parents.description":
+        "O que seu filho joga no Game9K, por quanto tempo, quem pode falar com ele e o que você pode fazer.",
+    "seo.search.title":
+        "Encontrar um jogo",
+    "seo.privacy.title":
+        "Política de privacidade",
+    "seo.privacy.description":
+        "O que o Game9K coleta quando você joga, para que usa e quais são seus direitos sobre seus dados.",
+    "seo.terms.title":
+        "Termos de serviço",
+    "seo.terms.description":
+        "Os termos para usar o Game9K: contas, conduta, jogos de terceiros e seus direitos.",
+    "seo.copyright.title":
+        "Reclamações de direitos autorais",
+    "seo.copyright.description":
+        "Denuncie um jogo do Game9K que usa sua obra sem permissão.",
+    "seo.roadmap.title":
+        "Roteiro do Game9K",
+    "seo.roadmap.description":
+        "O que o Game9K já fez e o que vem a seguir, etapa por etapa.",
+    "seo.gamification.title":
+        "Níveis, XP e emblemas",
+    "seo.gamification.description":
+        "Seus níveis, XP, sequência e emblemas no Game9K. Você só se compara consigo; visitantes também podem ver.",
+    "seo.studio.title":
+        "Publique seu jogo HTML5 no Game9K",
+    "seo.studio.description":
+        "Estúdios enviam jogos de graça, mantêm seus direitos, sem exclusividade, com resultado da análise em 5 dias úteis.",
+    "seo.launchpad.title":
+        "Launchpad: vamos fazer juntos a próxima versão",
+    "seo.launchpad.description":
+        "O plano de cada versão de um jogo no Game9K: metas, orçamento, marcos e resultados.",
 };
 
 export default pt;

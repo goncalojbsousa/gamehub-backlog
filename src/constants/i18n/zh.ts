@@ -5578,6 +5578,66 @@ const zh: Catalogue = {
         "还没有可排名的计分游戏。",
     "play.removedTextLore":
         "Game9K 只讲述经过证实的内容，所以这款游戏已下架。试试别的游戏吧。",
+    "seo.play.title":
+        "免费即玩游戏库",
+    "seo.play.description":
+        "{count} 款精选游戏，手机和电脑上即点即玩，无需安装。益智、记忆、赛车、体育等多种类型。",
+    "seo.games.title":
+        "{label}游戏，即点即玩",
+    "seo.games.description":
+        "Game9K 上 {count} 款精选{label}游戏，手机和电脑即点即玩，无需安装。",
+    "seo.page":
+        "第 {page} 页",
+    "seo.events.title":
+        "活动",
+    "seo.events.description":
+        "节日活动与天文约定：每天一款精选游戏，与好友一起玩，一起看真实的星空。没有奖品，没有费用，没有投注。",
+    "seo.leaderboard.title":
+        "排行榜",
+    "seo.leaderboard.description":
+        "Game9K 上每款计分游戏的今日前三。先和朋友、家人比一比，点一下就能玩。",
+    "seo.daily.title":
+        "今日挑战",
+    "seo.daily.description":
+        "每天一款游戏、一个小目标。完成即可获得 +20 XP 并保持连续天数。",
+    "seo.about.title":
+        "成就 Game9K 的 10 件事",
+    "seo.about.description":
+        "玩家、家长和投资者为什么选择 Game9K。",
+    "seo.parents.title":
+        "致家长",
+    "seo.parents.description":
+        "孩子在 Game9K 上玩什么、玩多久、谁能联系到孩子，以及家长可以做什么。",
+    "seo.search.title":
+        "找游戏",
+    "seo.privacy.title":
+        "隐私政策",
+    "seo.privacy.description":
+        "你游戏时 Game9K 收集哪些信息、用于何处，以及你对自己数据的权利。",
+    "seo.terms.title":
+        "服务条款",
+    "seo.terms.description":
+        "使用 Game9K 的条款：账户、行为规范、第三方游戏以及你的权利。",
+    "seo.copyright.title":
+        "版权投诉",
+    "seo.copyright.description":
+        "举报 Game9K 上未经许可使用你作品的游戏。",
+    "seo.roadmap.title":
+        "Game9K 路线图",
+    "seo.roadmap.description":
+        "Game9K 已完成和接下来要做的事，按阶段列出。",
+    "seo.gamification.title":
+        "等级、XP 与徽章",
+    "seo.gamification.description":
+        "你在 Game9K 的等级、XP、连续天数和徽章。只和自己比较；访客也能查看。",
+    "seo.studio.title":
+        "把 HTML5 游戏发布到 Game9K",
+    "seo.studio.description":
+        "工作室免费提交游戏，保留版权，非独家，5 个工作日内给出审核结果。",
+    "seo.launchpad.title":
+        "Launchpad：一起打造下一个版本",
+    "seo.launchpad.description":
+        "Game9K 上每个游戏版本的计划：目标、预算、里程碑和结果。",
 };
 
 export default zh;

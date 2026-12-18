@@ -19,7 +19,7 @@ function load(id: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const e = load((await params).id);
-    if (!e) return { title: 'Hẹn giờ thiên văn | Game9K' };
+    if (!e) return { title: 'Hẹn giờ thiên văn | Game9K', robots: { index: false } };
     const title = `${eventTitleVi(e)} · ${vnClock(e.at)} giờ Việt Nam`;
     return {
         title: `${title} | Game9K`,
