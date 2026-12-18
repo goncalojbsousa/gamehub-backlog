@@ -106,7 +106,21 @@ export function StudioView() {
             <Wrap className="-mt-14 pb-14 sm:-mt-16 sm:pb-16">
                 <div className={`grid items-start gap-6 ${studios && canOpen ? 'lg:grid-cols-[minmax(0,1fr)_360px]' : ''}`}>
                     <div className="grid min-w-0 gap-6">
-                        {failed && <p className={`${ui.card} ${ui.error}`}>{t('studio.err.generic')}</p>}
+                        {failed && (
+                            <div role="alert" className={`${ui.card} flex flex-wrap items-center justify-between gap-3`}>
+                                <p className={ui.error}>{t('studio.err.load')}</p>
+                                <button
+                                    type="button"
+                                    className={ui.secondary}
+                                    onClick={() => {
+                                        setFailed(false);
+                                        void load();
+                                    }}
+                                >
+                                    {t('error.retry')}
+                                </button>
+                            </div>
+                        )}
                         {studios && canOpen && joinLink && <StudioJoin onJoined={() => void load()} />}
                         {!studios && !failed && <div aria-hidden="true" className={`${ui.card} h-64 animate-pulse motion-reduce:animate-none`} />}
                         {studios?.map((s) => (
