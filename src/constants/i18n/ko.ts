@@ -106,11 +106,11 @@ const ko: Catalogue = {
     "signIn.moreSoon":
         "더 많은 로그인 방법이 곧 제공됩니다!",
     "signIn.featureProgress":
-        "게임 진행 상황 추적",
+        "레벨, XP, 배지가 어디서나 함께해요",
     "signIn.featureDiscover":
-        "새로운 게임 발견",
+        "친구·가족 그룹을 만들어 함께 플레이해요",
     "signIn.featureShare":
-        "게임 여정 공유",
+        "링크 하나로 친구에게 도전해요",
     "status.played":
         "완료",
     "status.playing":
@@ -224,9 +224,9 @@ const ko: Catalogue = {
     "settings.invalidResponse":
         "서버 오류: 응답 형식이 올바르지 않습니다",
     "error.title":
-        "문제가 발생했습니다!",
+        "작은 문제가 생겼어요",
     "error.text":
-        "예기치 않은 오류가 발생했습니다: {name}",
+        "이 페이지에 문제가 생겼어요. 다시 시도하거나 게임 목록에서 계속 플레이하세요.",
     "error.retry":
         "다시 시도",
     "error.or":
@@ -236,7 +236,7 @@ const ko: Catalogue = {
     "notFound.title":
         "페이지를 찾을 수 없습니다",
     "notFound.text":
-        "죄송합니다. 찾으시는 페이지를 찾을 수 없습니다.",
+        "이 페이지는 없어요. 게임을 찾거나 게임 목록을 열어 보세요.",
     "roadmap.title":
         "Game9K 로드맵",
     "roadmap.subtitle":
@@ -1374,7 +1374,7 @@ const ko: Catalogue = {
     "play.lateText":
         "게임을 불러오는 데 평소보다 오래 걸리고 있어요. 조금만 더 기다려 주세요.",
     "play.backToCatalog":
-        "카탈로그로 돌아가기",
+        "게임 목록으로",
     "play.allGames":
         "전체",
     "play.gameCount":
@@ -2000,7 +2000,7 @@ const ko: Catalogue = {
     "friends.err.slow":
         "잠시 후 다시 시도하세요.",
     "friends.err.generic":
-        "문제가 생겼어요. 다시 시도하세요.",
+        "문제가 생겼어요. 다시 시도해 주세요.",
     "friends.weekNote":
         "주간 순위는 월요일부터",
     "friends.board":
@@ -2622,7 +2622,7 @@ const ko: Catalogue = {
     "studio.err.input":
         "일부 항목이 올바르지 않습니다. 길이, https:// 링크, 카테고리를 확인하세요.",
     "studio.err.generic":
-        "문제가 발생했습니다. 다시 시도하세요.",
+        "문제가 생겼어요. 다시 시도해 주세요.",
     "stq.invitesTitle":
         "스튜디오 초대 코드",
     "stq.notePlaceholder":
@@ -5384,6 +5384,14 @@ const ko: Catalogue = {
         "랜덤 게임",
     "footer.backToTop":
         "맨 위로",
+    "footer.play":
+        "플레이",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "스튜디오를 불러오지 못했어요. 다시 시도해 주세요.",
+    "signIn.playFirst":
+        "지금 플레이하고 나중에 로그인",
 };
 
 export default ko;

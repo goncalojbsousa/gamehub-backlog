@@ -106,11 +106,11 @@ const es: Catalogue = {
     "signIn.moreSoon":
         "¡Más métodos de inicio de sesión próximamente!",
     "signIn.featureProgress":
-        "Sigue tu progreso de juego",
+        "Tu nivel, XP e insignias van contigo",
     "signIn.featureDiscover":
-        "Descubre nuevos juegos",
+        "Crea un grupo de amigos o familia para jugar juntos",
     "signIn.featureShare":
-        "Comparte tu trayectoria de juego",
+        "Reta a un amigo con un enlace",
     "status.played":
         "Completado",
     "status.playing":
@@ -224,9 +224,9 @@ const es: Catalogue = {
     "settings.invalidResponse":
         "Error del servidor: formato de respuesta no válido",
     "error.title":
-        "¡Algo salió mal!",
+        "Algo salió mal",
     "error.text":
-        "Hemos encontrado un error inesperado: {name}",
+        "Esta página tuvo un problema. Inténtalo de nuevo o sigue jugando desde los juegos.",
     "error.retry":
         "Reintentar",
     "error.or":
@@ -236,7 +236,7 @@ const es: Catalogue = {
     "notFound.title":
         "Página no encontrada",
     "notFound.text":
-        "Lo sentimos, no encontramos la página que buscas.",
+        "Esta página no está aquí. Busca un juego o abre el catálogo.",
     "roadmap.title":
         "Hoja de ruta de Game9K",
     "roadmap.subtitle":
@@ -1374,7 +1374,7 @@ const es: Catalogue = {
     "play.lateText":
         "El juego está tardando más de lo habitual. Espera un poco más.",
     "play.backToCatalog":
-        "Volver al catálogo",
+        "Volver a los juegos",
     "play.allGames":
         "Todos",
     "play.gameCount":
@@ -5384,6 +5384,14 @@ const es: Catalogue = {
         "Juego al azar",
     "footer.backToTop":
         "Volver arriba",
+    "footer.play":
+        "Jugar",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "No pudimos cargar tus estudios. Inténtalo de nuevo.",
+    "signIn.playFirst":
+        "Juega ya, inicia sesión después",
 };
 
 export default es;

@@ -106,11 +106,11 @@ const zh: Catalogue = {
     "signIn.moreSoon":
         "更多登录方式即将推出！",
     "signIn.featureProgress":
-        "追踪您的游戏进度",
+        "等级、XP 和徽章随你同行",
     "signIn.featureDiscover":
-        "发现新游戏",
+        "建立好友或家庭小组一起玩",
     "signIn.featureShare":
-        "分享您的游戏历程",
+        "用一个链接挑战好友",
     "status.played":
         "已完成",
     "status.playing":
@@ -224,9 +224,9 @@ const zh: Catalogue = {
     "settings.invalidResponse":
         "服务器错误：响应格式无效",
     "error.title":
-        "出错了！",
+        "出了点小问题",
     "error.text":
-        "我们遇到了一个意外错误：{name}",
+        "这个页面出了点问题。请重试，或回到游戏库继续玩。",
     "error.retry":
         "重试",
     "error.or":
@@ -236,7 +236,7 @@ const zh: Catalogue = {
     "notFound.title":
         "页面未找到",
     "notFound.text":
-        "抱歉，我们找不到你要找的页面。",
+        "这个页面不存在。搜索游戏或打开游戏库吧。",
     "roadmap.title":
         "Game9K 路线图",
     "roadmap.subtitle":
@@ -1374,7 +1374,7 @@ const zh: Catalogue = {
     "play.lateText":
         "游戏加载时间比平时长，请再稍等一下。",
     "play.backToCatalog":
-        "返回目录",
+        "返回游戏库",
     "play.allGames":
         "全部",
     "play.gameCount":
@@ -2000,7 +2000,7 @@ const zh: Catalogue = {
     "friends.err.slow":
         "请稍后再试。",
     "friends.err.generic":
-        "出错了，请重试。",
+        "出了点小问题，请重试。",
     "friends.weekNote":
         "周榜从周一开始",
     "friends.board":
@@ -2622,7 +2622,7 @@ const zh: Catalogue = {
     "studio.err.input":
         "部分字段无效。请检查长度、https:// 链接和分类。",
     "studio.err.generic":
-        "出了点问题，请重试。",
+        "出了点小问题，请重试。",
     "stq.invitesTitle":
         "工作室邀请码",
     "stq.notePlaceholder":
@@ -5384,6 +5384,14 @@ const zh: Catalogue = {
         "随机游戏",
     "footer.backToTop":
         "返回顶部",
+    "footer.play":
+        "去玩",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "暂时无法加载你的工作室，请重试。",
+    "signIn.playFirst":
+        "先玩，稍后登录",
 };
 
 export default zh;

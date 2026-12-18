@@ -106,11 +106,11 @@ const hi: Catalogue = {
     "signIn.moreSoon":
         "और साइन-इन तरीके जल्द आ रहे हैं!",
     "signIn.featureProgress":
-        "अपनी गेमिंग प्रगति ट्रैक करें",
+        "आपका स्तर, XP और बैज आपके साथ",
     "signIn.featureDiscover":
-        "नए गेम खोजें",
+        "साथ खेलने के लिए दोस्तों या परिवार का समूह बनाएँ",
     "signIn.featureShare":
-        "अपनी गेमिंग यात्रा साझा करें",
+        "एक लिंक से दोस्त को चुनौती दें",
     "status.played":
         "पूरा हुआ",
     "status.playing":
@@ -224,9 +224,9 @@ const hi: Catalogue = {
     "settings.invalidResponse":
         "सर्वर त्रुटि: अमान्य प्रतिक्रिया प्रारूप",
     "error.title":
-        "कुछ गड़बड़ हो गई!",
+        "कुछ गड़बड़ हो गई",
     "error.text":
-        "हमें एक अप्रत्याशित त्रुटि मिली: {name}",
+        "इस पेज में दिक्कत आई। फिर से कोशिश करें, या गेम सूची से खेलते रहें।",
     "error.retry":
         "पुनः प्रयास करें",
     "error.or":
@@ -236,7 +236,7 @@ const hi: Catalogue = {
     "notFound.title":
         "पृष्ठ नहीं मिला",
     "notFound.text":
-        "क्षमा करें, आप जो पृष्ठ खोज रहे हैं वह हमें नहीं मिला।",
+        "यह पेज यहाँ नहीं है। कोई गेम खोजें या गेम संग्रह खोलें।",
     "roadmap.title":
         "Game9K रोडमैप",
     "roadmap.subtitle":
@@ -1374,7 +1374,7 @@ const hi: Catalogue = {
     "play.lateText":
         "गेम लोड होने में सामान्य से ज़्यादा समय लग रहा है। कृपया थोड़ा और इंतज़ार करें।",
     "play.backToCatalog":
-        "कैटलॉग पर लौटें",
+        "सभी गेम पर लौटें",
     "play.allGames":
         "सभी",
     "play.gameCount":
@@ -2000,7 +2000,7 @@ const hi: Catalogue = {
     "friends.err.slow":
         "थोड़ा रुककर फिर कोशिश करें।",
     "friends.err.generic":
-        "कुछ गलत हुआ। फिर कोशिश करें।",
+        "कुछ गड़बड़ हुई। फिर से कोशिश करें।",
     "friends.weekNote":
         "साप्ताहिक बोर्ड सोमवार से",
     "friends.board":
@@ -2622,7 +2622,7 @@ const hi: Catalogue = {
     "studio.err.input":
         "कुछ फ़ील्ड सही नहीं हैं। लंबाई, https:// लिंक और श्रेणी जाँचें।",
     "studio.err.generic":
-        "कुछ गलत हो गया। फिर से कोशिश करें।",
+        "कुछ गड़बड़ हुई। फिर से कोशिश करें।",
     "stq.invitesTitle":
         "स्टूडियो आमंत्रण कोड",
     "stq.notePlaceholder":
@@ -5384,6 +5384,14 @@ const hi: Catalogue = {
         "कोई भी गेम",
     "footer.backToTop":
         "ऊपर जाएँ",
+    "footer.play":
+        "खेलें",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "आपके स्टूडियो लोड नहीं हो सके। फिर से कोशिश करें।",
+    "signIn.playFirst":
+        "अभी खेलें, बाद में साइन इन करें",
 };
 
 export default hi;

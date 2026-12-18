@@ -106,11 +106,11 @@ const ja: Catalogue = {
     "signIn.moreSoon":
         "その他のログイン方法も近日公開予定です！",
     "signIn.featureProgress":
-        "ゲームの進捗を追跡",
+        "レベル・XP・バッジがどこでも一緒",
     "signIn.featureDiscover":
-        "新しいゲームを発見",
+        "友だちや家族のグループで一緒に遊べる",
     "signIn.featureShare":
-        "ゲームの歩みを共有",
+        "リンクひとつで友だちに挑戦",
     "status.played":
         "クリア済み",
     "status.playing":
@@ -224,9 +224,9 @@ const ja: Catalogue = {
     "settings.invalidResponse":
         "サーバーエラー：応答の形式が正しくありません",
     "error.title":
-        "問題が発生しました！",
+        "ちょっとした問題が起きました",
     "error.text":
-        "予期しないエラーが発生しました：{name}",
+        "このページで問題が起きました。もう一度試すか、ゲーム一覧から遊び続けてください。",
     "error.retry":
         "再試行",
     "error.or":
@@ -236,7 +236,7 @@ const ja: Catalogue = {
     "notFound.title":
         "ページが見つかりません",
     "notFound.text":
-        "申し訳ありません。お探しのページは見つかりませんでした。",
+        "このページは見つかりません。ゲームを探すか、ゲーム一覧を開いてください。",
     "roadmap.title":
         "Game9K ロードマップ",
     "roadmap.subtitle":
@@ -1374,7 +1374,7 @@ const ja: Catalogue = {
     "play.lateText":
         "読み込みに通常より時間がかかっています。もう少しお待ちください。",
     "play.backToCatalog":
-        "カタログに戻る",
+        "ゲーム一覧へ戻る",
     "play.allGames":
         "すべて",
     "play.gameCount":
@@ -2000,7 +2000,7 @@ const ja: Catalogue = {
     "friends.err.slow":
         "少し待ってからもう一度。",
     "friends.err.generic":
-        "エラーが発生しました。もう一度お試しください。",
+        "うまくいきませんでした。もう一度お試しください。",
     "friends.weekNote":
         "週間ランキングは月曜から",
     "friends.board":
@@ -2622,7 +2622,7 @@ const ja: Catalogue = {
     "studio.err.input":
         "一部の項目が正しくありません。文字数、https:// リンク、カテゴリを確認してください。",
     "studio.err.generic":
-        "問題が発生しました。もう一度お試しください。",
+        "うまくいきませんでした。もう一度お試しください。",
     "stq.invitesTitle":
         "スタジオ招待コード",
     "stq.notePlaceholder":
@@ -5384,6 +5384,14 @@ const ja: Catalogue = {
         "ランダムゲーム",
     "footer.backToTop":
         "ページの先頭へ",
+    "footer.play":
+        "遊ぶ",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "スタジオを読み込めませんでした。もう一度お試しください。",
+    "signIn.playFirst":
+        "今すぐ遊んで、ログインはあとで",
 };
 
 export default ja;

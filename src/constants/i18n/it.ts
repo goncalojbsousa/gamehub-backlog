@@ -106,11 +106,11 @@ const it: Catalogue = {
     "signIn.moreSoon":
         "Altri metodi di accesso in arrivo!",
     "signIn.featureProgress":
-        "Monitora i tuoi progressi di gioco",
+        "Livello, XP e badge ti seguono ovunque",
     "signIn.featureDiscover":
-        "Scopri nuovi giochi",
+        "Crea un gruppo di amici o famiglia per giocare insieme",
     "signIn.featureShare":
-        "Condividi il tuo percorso di gioco",
+        "Sfida un amico con un link",
     "status.played":
         "Completato",
     "status.playing":
@@ -224,9 +224,9 @@ const it: Catalogue = {
     "settings.invalidResponse":
         "Errore del server: formato di risposta non valido",
     "error.title":
-        "Qualcosa è andato storto!",
+        "Qualcosa è andato storto",
     "error.text":
-        "Si è verificato un errore imprevisto: {name}",
+        "Questa pagina ha avuto un problema. Riprova o continua a giocare dalla lista dei giochi.",
     "error.retry":
         "Riprova",
     "error.or":
@@ -236,7 +236,7 @@ const it: Catalogue = {
     "notFound.title":
         "Pagina non trovata",
     "notFound.text":
-        "Spiacenti, non abbiamo trovato la pagina che cerchi.",
+        "Questa pagina non c'è. Cerca un gioco o apri il catalogo.",
     "roadmap.title":
         "Roadmap di Game9K",
     "roadmap.subtitle":
@@ -1374,7 +1374,7 @@ const it: Catalogue = {
     "play.lateText":
         "Il gioco sta impiegando più tempo del solito. Attendi ancora un po’.",
     "play.backToCatalog":
-        "Torna al catalogo",
+        "Torna ai giochi",
     "play.allGames":
         "Tutti",
     "play.gameCount":
@@ -5384,6 +5384,14 @@ const it: Catalogue = {
         "Gioco a caso",
     "footer.backToTop":
         "Torna su",
+    "footer.play":
+        "Gioca",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "Non siamo riusciti a caricare i tuoi studi. Riprova.",
+    "signIn.playFirst":
+        "Gioca ora, accedi dopo",
 };
 
 export default it;
