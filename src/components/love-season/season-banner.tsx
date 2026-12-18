@@ -37,6 +37,27 @@ export function SeasonBanner({ initialDay, className = '', big = false }: { init
     );
 }
 
+/**
+ * The season as one button inside the season's game panel on the home page, so the page shows one
+ * event block instead of a strip and a panel one above the other (owner, 18/12/2026).
+ */
+export function SeasonChip({ today, className = '' }: { today: string; className?: string }) {
+    const { t } = useLanguage();
+    if (!bannerVisible(today)) return null;
+    const chapter = CHAPTERS.find((c) => c.start <= today && today <= c.end) ?? null;
+    return (
+        <Link
+            href={SEASON_PATH}
+            title={chapter ? `${t('love.chapter', { n: chapter.n })} · ${t(TITLE[chapter.key])}` : t('love.banner.before')}
+            className={`inline-flex min-h-11 flex-none items-center gap-1.5 rounded-full border border-amber-300/70 bg-white/10 px-4 text-sm font-semibold text-amber-100 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 ${className}`}
+        >
+            <span aria-hidden>⭐</span>
+            {t('love.title')}
+            <span aria-hidden>›</span>
+        </Link>
+    );
+}
+
 /** On the "Giáng Sinh 2026" daily-game event page: this event is part of the season, linked back. */
 export function SeasonParentLink({ className = '' }: { className?: string }) {
     const { t } = useLanguage();

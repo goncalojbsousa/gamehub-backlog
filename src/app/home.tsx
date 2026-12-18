@@ -107,10 +107,10 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;
               loads after the page is up, below the first screen's games. */}
           {/* "Mùa Giáng Sinh" (18/12 → 10/01): one strip under the first games, the page has the rest. */}
-          <SeasonBanner initialDay={today} className="mb-6 sm:mb-8" />
           <GroupStripLoader />
           <JourneyHomeCardLoader />
-          <SeasonRail picks={seasonPicks} initialDay={today} />
+          {/* One event block: the season's games with the season's button in its header; the plain strip only when there is no row. */}
+          <SeasonRail picks={seasonPicks} initialDay={today} fallback={<SeasonBanner initialDay={today} className="mb-6 sm:mb-8" />} />
           {/* S5 · N1: newest expert-verified games, after the event row. */}
           <VerifiedRail games={verifiedGames} />
           <div className="mb-8 sm:mb-16">
