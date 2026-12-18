@@ -202,7 +202,7 @@ export function ChatPanel({ open, onClose }: { open: boolean; onClose: () => voi
                 )}
             </div>
 
-            <form onSubmit={send} className="border-t border-border_detail bg-color_sec p-3">
+            <form onSubmit={send} className="frost-chat border-t border-border_detail bg-color_sec p-3 pt-4">
                 <div className="flex gap-2">
                     <label htmlFor="chat-input" className="sr-only">
                         {t('chat.placeholder')}

@@ -83,7 +83,7 @@ export function SubmissionThread({ endpoint, side, count = 0 }: { endpoint: stri
                 {thread?.canWrite === false ? (
                     <p className="text-[13px] text-color_text_sec">{c.threadClosed}</p>
                 ) : (
-                    <form onSubmit={send} className="space-y-2">
+                    <form onSubmit={send} className="frost-chat space-y-2 rounded-xl border border-transparent p-3 pt-4">
                         <textarea
                             value={text}
                             onChange={(e) => setText(e.target.value)}

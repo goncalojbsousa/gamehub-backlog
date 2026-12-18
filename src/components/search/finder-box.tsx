@@ -67,7 +67,7 @@ export function FinderBox({ term, children, summary }: FinderBoxProps) {
     };
 
     return (
-        <div className="relative overflow-hidden rounded-2xl border border-border_detail bg-color_sec p-5 shadow-lg sm:p-8">
+        <div className="frost-chat relative rounded-2xl border border-border_detail bg-color_sec p-5 shadow-lg sm:p-8">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl lg:text-4xl">{t('finder.title')}</h1>
             <p className="mt-2 max-w-2xl text-sm text-color_text_sec sm:text-base">{t('finder.lead')}</p>
 
