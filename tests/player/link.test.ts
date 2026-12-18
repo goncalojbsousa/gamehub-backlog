@@ -142,3 +142,25 @@ test('a guest the server keeps refusing is tried once per flush, and its rounds 
     assert.ok(result.identityError);
     assert.equal(await pendingCount(guest.playerId), 1);
 });
+
+test('a new guest waits before its first sync, so the 500 ms throttle does not answer 429', async () => {
+    const guest = await getOrCreateGuest();
+    await recordEvent(guest.playerId, { kind: 'play', type: 'ROUND_END', gameSlug: 'tetrix', score: 3 });
+    const at: Record<string, number> = {};
+    let registeredAt = 0;
+    const fetchImpl = (async (url: string, init: RequestInit) => {
+        at[url] = Date.now();
+        if (url === '/api/player/register') {
+            registeredAt = Date.now();
+            return new Response('{}', { status: 201 });
+        }
+        // The server's rule: a second write within 500 ms is refused.
+        if (Date.now() - registeredAt < 500) return new Response('{}', { status: 429 });
+        const body = JSON.parse(String(init.body));
+        return new Response(JSON.stringify({ accepted: body.events.map((e: any) => e.clientEventId), rejected: [] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    const identity = { kind: 'guest' as const, playerId: guest.playerId, secret: guest.secret, registered: false, ephemeral: false as const };
+    const result = await flushOutbox(identity, { fetchImpl });
+    assert.equal(result.sent, 1);
+    assert.ok(at['/api/player/sync'] - at['/api/player/register'] >= 500);
+});

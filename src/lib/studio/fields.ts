@@ -30,7 +30,7 @@ export const optionalUrl = z.string().trim().max(500).refine((v) => v === '' || 
  * frame with allow-same-origin it would read Game9K's cookies and storage.
  * Self-hosted builds go to a separate domain (docs/nghiep-vu/25-ten-mien-rieng-cho-ban-build.md).
  */
-export const GAME9K_HOSTS = ['game9khub.vercel.app'] as const;
+export const GAME9K_HOSTS = ['game9k.com', 'game9khub.vercel.app', '9kholdings.com'] as const;
 /** Vercel preview deployments of the site: game9khub-git-…-x.vercel.app. */
 const GAME9K_PREVIEW = /^game9khub(?:-[a-z0-9-]+)?\.vercel\.app$/;
 

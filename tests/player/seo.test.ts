@@ -15,18 +15,20 @@ import { allPlayComboGames, isSelectedGame } from '@/src/data/playcombo-games';
 import { translations } from '@/src/constants/translations';
 import { locales } from '@/src/constants/locales';
 
+const esc = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /** Words docs/quy-tac/02 keeps out of every text a player or a search result shows. */
 const BANNED = /casino|cờ bạc|đỏ đen|xổ số|lô đề|tài xỉu|poker|slot|crypto|NFT|token|người ngoài hành tinh|UFO|kinh thánh/i;
 
 // --- the site's address -----------------------------------------------------
 
-test('the canonical host is www.game9k.com unless NEXT_PUBLIC_SITE_URL says otherwise', () => {
+test('the address comes from SITE_URL, then NEXTAUTH_URL, then www.game9k.com', () => {
     assert.equal(DEFAULT_SITE_URL, 'https://www.game9k.com');
-    assert.equal(siteUrl(undefined), 'https://www.game9k.com');
-    assert.equal(siteUrl(''), 'https://www.game9k.com');
-    assert.equal(siteUrl('not a url'), 'https://www.game9k.com');
+    assert.equal(siteUrl(undefined, undefined), 'https://www.game9k.com');
+    assert.equal(siteUrl('', 'not a url'), 'https://www.game9k.com');
     assert.equal(siteUrl('javascript:alert(1)'), 'https://www.game9k.com');
-    assert.equal(siteUrl('https://staging.example.com/some/path/'), 'https://staging.example.com');
+    assert.equal(siteUrl(undefined, 'https://game9k.com/'), 'https://game9k.com');
+    assert.equal(siteUrl('https://www.game9k.com/some/path/', 'https://game9k.com'), 'https://www.game9k.com');
     assert.doesNotMatch(SITE_URL, /\/$/);
 });
 
@@ -77,11 +79,11 @@ test('the games sitemap holds only indexable games, at their canonical address, 
     const games = await sitemapEntries('games');
     assert.ok(games.length > 50, 'the selection is listed');
     assert.ok(games.length < 50_000, 'one file holds at most 50,000 addresses');
-    const removed = new Set(allPlayComboGames.filter((g) => isRemovedGame(g)).map((g) => `https://www.game9k.com${playHref(g.id, g.title)}`));
-    const unselected = new Set(allPlayComboGames.filter((g) => !isSelectedGame(g.id)).map((g) => `https://www.game9k.com${playHref(g.id, g.title)}`));
+    const removed = new Set(allPlayComboGames.filter((g) => isRemovedGame(g)).map((g) => `${SITE_URL}${playHref(g.id, g.title)}`));
+    const unselected = new Set(allPlayComboGames.filter((g) => !isSelectedGame(g.id)).map((g) => `${SITE_URL}${playHref(g.id, g.title)}`));
     assert.ok(removed.size > 0 && unselected.size > 0, 'the check has something to catch');
     for (const entry of games) {
-        assert.match(entry.loc, /^https:\/\/www\.game9k\.com\/play\/[^?#]+$/);
+        assert.match(entry.loc, new RegExp(`^${esc(SITE_URL)}/play/[^?#]+$`));
         assert.equal(removed.has(entry.loc), false, `${entry.loc} was removed`);
         assert.equal(unselected.has(entry.loc), false, `${entry.loc} is outside the selection (noindex)`);
         for (const image of entry.images ?? []) assert.match(image, /^https:\/\//);
@@ -89,12 +91,12 @@ test('the games sitemap holds only indexable games, at their canonical address, 
     assert.equal(new Set(games.map((g) => g.loc)).size, games.length, 'no address twice');
     const categories = await sitemapEntries('categories');
     assert.ok(categories.length > 3);
-    for (const entry of categories) assert.match(entry.loc, /^https:\/\/www\.game9k\.com\/games\?category=[a-z0-9-]+$/);
+    for (const entry of categories) assert.match(entry.loc, new RegExp(`^${esc(SITE_URL)}/games\\?category=[a-z0-9-]+$`));
     const pages = await sitemapEntries('pages', new Date('2026-12-18T00:00:00Z'));
     const locs = pages.map((p) => p.loc);
-    assert.ok(locs.includes('https://www.game9k.com/'));
-    assert.ok(locs.includes('https://www.game9k.com/events/christmas-2026'));
-    assert.ok(locs.some((l) => l.startsWith('https://www.game9k.com/events/sky/')), 'upcoming sky appointments are listed');
+    assert.ok(locs.includes(`${SITE_URL}/`));
+    assert.ok(locs.includes(`${SITE_URL}/events/christmas-2026`));
+    assert.ok(locs.some((l) => l.startsWith(`${SITE_URL}/events/sky/`)), 'upcoming sky appointments are listed');
     for (const loc of locs) assert.equal(isPrivatePath(new URL(loc).pathname), false, loc);
 });
 

@@ -38,6 +38,7 @@ Chép giá trị từ Vercel: Project, Settings, Environment Variables, cột Pr
 | `AUTH_SECRET` | Giống Vercel |
 | `NEXTAUTH_URL` | `https://9kholdings.com` (không có `/` ở cuối) |
 | `PORT` | `8080` (mặc định của Hyperlift; image cũng nghe 8080) |
+| `SITE_URL` | `https://game9k.com`: canonical, sitemap và ảnh chia sẻ trỏ về site chính, để Google không thấy hai site trùng nội dung |
 
 **Đăng nhập** (có trên Vercel thì chép)
 

@@ -20,7 +20,7 @@ import { ExpertBadge } from '@/src/components/expert/expert-badge';
 import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
 import { scoreGames } from '@/src/lib/leaderboard/server';
-import { DEFAULT_OG_IMAGE, pageMeta, vnText } from '@/src/lib/seo/meta';
+import { DEFAULT_OG_IMAGE, pageMeta } from '@/src/lib/seo/meta';
 import { breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
 import { gamesHref } from '@/src/lib/shelves/games-route';
 
@@ -61,7 +61,7 @@ async function resolve(param: string, finders: Array<typeof findGame>) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id: param } = await params;
     const game = (await resolve(param, [findGame]))?.game;
-    if (!game) return { title: vnText('seo.play.title') + ' | Game9K', robots: { index: false, follow: true } };
+    if (!game) return { title: `${translations[defaultLocale]['notFound.title']} | Game9K`, robots: { index: false, follow: true } };
     const image = cardImageUrl(game.image, 600);
     return pageMeta({
         title: game.title,

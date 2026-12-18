@@ -7,7 +7,7 @@
  * AUTOMATIC (nothing else to write when the game already carries the Poki or
  * CrazyGames SDK). Put this line FIRST in <head>:
  *
- *   <script src="https://game9khub.vercel.app/g/g9k.js" data-auto></script>
+ *   <script src="https://game9k.com/g/g9k.js" data-auto></script>
  *
  *   On Game9K, calls to PokiSDK / CrazyGames.SDK are answered here: their
  *   gameplayStart and gameplayStop become rounds, and no ad is ever shown (a
@@ -137,11 +137,13 @@
     function origin(url) {
         try { return new URL(url).origin; } catch (e) { return ''; }
     }
+    /** Game9K's own addresses: a game may load this file from any of them and be played on another. */
+    var GAME9K = ['https://game9k.com', 'https://www.game9k.com', 'https://game9khub.vercel.app'];
     /** Inside a Game9K page, and not merely inside some page. */
     function onGame9K() {
         if (!framed || !script) return false;
         var host = location.ancestorOrigins && location.ancestorOrigins.length ? location.ancestorOrigins[0] : origin(document.referrer);
-        return host !== '' && (host === origin(script.src) || host === 'https://game9khub.vercel.app');
+        return host !== '' && (host === origin(script.src) || GAME9K.indexOf(host) !== -1);
     }
     if (!script || !script.hasAttribute('data-auto') || !onGame9K()) return;
 
