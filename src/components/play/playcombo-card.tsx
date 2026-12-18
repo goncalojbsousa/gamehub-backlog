@@ -139,7 +139,9 @@ export function PlayComboCard({
                     </div>
                 )}
 
-                <Link href={href} className="block">
+                {/* The title link below names the game; this one is a bigger target for the same page,
+                    so it stays out of the tab order and the accessibility tree (Lighthouse: a link with no name). */}
+                <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
                     <div className="aspect-[8/5] overflow-hidden">
                         {image ? (
                             /* eslint-disable-next-line @next/next/no-img-element */

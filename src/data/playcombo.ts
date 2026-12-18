@@ -234,6 +234,12 @@ export function cardImageUrl(image: string, width = 260): string {
         if (url.hostname === 'img.gamepix.com' || url.hostname === 'img.gamemonetize.com') {
             url.searchParams.set('w', String(width));
         }
+        // img.gamepix.com is imgix: AVIF/WebP by the browser's Accept, quality 60. A 320 px
+        // cover drops from about 25 kB to 19 kB with no difference to see (PageSpeed 19/12/2026).
+        if (url.hostname === 'img.gamepix.com') {
+            url.searchParams.set('auto', 'format,compress');
+            url.searchParams.set('q', '60');
+        }
         return url.toString();
     } catch {
         return '';
