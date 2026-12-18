@@ -5710,6 +5710,8 @@ const vi = {
         "Tin nhắn của Chíp",
     "chip.new":
         "Tin mới",
+    "owngame.g9k-co-vua-3d.title":
+        "Cờ vua 3D",
 };
 
 export type TranslationKey = keyof typeof vi;

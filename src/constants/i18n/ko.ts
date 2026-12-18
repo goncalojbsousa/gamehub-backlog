@@ -5708,6 +5708,8 @@ const ko: Catalogue = {
         "Chíp의 메시지",
     "chip.new":
         "새 메시지",
+    "owngame.g9k-co-vua-3d.title":
+        "3D 체스",
 };
 
 export default ko;

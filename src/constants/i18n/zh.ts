@@ -5708,6 +5708,8 @@ const zh: Catalogue = {
         "Chíp 的消息",
     "chip.new":
         "新消息",
+    "owngame.g9k-co-vua-3d.title":
+        "3D国际象棋",
 };
 
 export default zh;

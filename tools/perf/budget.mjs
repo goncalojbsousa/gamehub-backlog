@@ -68,7 +68,8 @@ const BUDGETS = {
     // 233 (18/12/2026): the shared tab-title component (SEO) and the seo.* titles in the Vietnamese catalogue, +0.8 from REMOVED_GAME_IDS in src/data/playcombo.ts (PR #141).
     // 234 (18/12/2026): the same browser-language note (P11) and lb.rules strings (+0.3).
     // 235 (18/12/2026): the design review's per-page translation loaders landed on top of that (+0.1-0.4); together 234.0.
-    '/studio/page': 235,
+    // 236 (18/12/2026): the Cờ vua 3D name (owngame.g9k-co-vua-3d.title) in the Vietnamese catalogue every page carries; main was at 234.9-235.0.
+    '/studio/page': 236,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };

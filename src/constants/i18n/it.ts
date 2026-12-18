@@ -5708,6 +5708,8 @@ const it: Catalogue = {
         "Messaggi di Chíp",
     "chip.new":
         "Nuovo",
+    "owngame.g9k-co-vua-3d.title":
+        "Scacchi 3D",
 };
 
 export default it;

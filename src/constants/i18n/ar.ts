@@ -5708,6 +5708,8 @@ const ar: Catalogue = {
         "رسائل Chíp",
     "chip.new":
         "جديد",
+    "owngame.g9k-co-vua-3d.title":
+        "شطرنج ثلاثي الأبعاد",
 };
 
 export default ar;
