@@ -1,0 +1,29 @@
+# Bộ nhận diện Game9K
+
+Brief: [`docs/video/09-brief-logo-nhan-dien.md`](../video/09-brief-logo-nhan-dien.md), hướng A "Ngôi sao chạm".
+
+## Bản phác 1: chủ dự án duyệt ngày 18/12/2026
+
+`drafts-01/` chứa các file sau:
+
+- `board.webp`: bảng nhận diện. Gồm logo, ý nghĩa, nền sáng và nền tối, các cỡ, màu, chữ, biến thể mùa, logo khi đặt lên sản phẩm, và những điều không làm.
+- `mark-light.svg`, `mark-dark.svg`: hình 9K. Số 9 là một hành tinh có quỹ đạo, chữ K vươn tới ngôi sao vàng, hai chấm nhỏ trên quỹ đạo.
+- `app-icon.svg`, `favicon.svg`: ô icon nền đêm, bản đơn giản cho cỡ nhỏ.
+- `season-*.svg`: năm biến thể mùa, gồm Mùa Giáng Sinh, Tết, 40 ngày tử tế, Mùa Hồi Sinh và Mùa Kết Nối.
+
+Logo ngang ghép chữ "Game" (Be Vietnam Pro, đậm 800) với hình 9K. Nhờ vậy chữ 9K không lặp lại.
+
+Dựng lại toàn bộ bằng lệnh:
+
+```bash
+node tools/brand/board.cjs docs/brand/drafts-01 2
+```
+
+Hình được vẽ bằng mã trong `tools/brand/mark.cjs`. Tham số `season` chọn biến thể mùa, `detail: 'small'` chọn bản cho cỡ nhỏ.
+
+## Đã đưa lên trang (18/12/2026)
+
+- Thanh menu và trang đăng nhập dùng `src/components/svg/logo.tsx`. Chữ "Game" được đổi thành nét vẽ lấy từ Be Vietnam Pro ExtraBold, nên trang không phải tải thêm font. Màu chữ lấy từ biến `--logo-ink` trong `globals.css`: xanh đêm trên nền sáng, trắng trên nền tối. Ngôi sao và quỹ đạo luôn màu vàng.
+- Icon đã thay: `public/icon-512.png`, `public/apple-touch-icon.png` (nền đêm phủ kín, hệ điều hành tự bo góc), `public/logo.png` và `src/app/favicon.ico` (gồm các cỡ 16, 32, 48 và 64 px).
+- `manifest.ts`: `theme_color` là #1E1B4B, `background_color` là #0B1026.
+- Ảnh chụp thanh menu nằm trong `live/`.

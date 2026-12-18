@@ -160,11 +160,9 @@
   --color_success: theme('colors.green.700');
   --color_accent: theme('colors.blue.600');
 
-  /* "9K" in the wordmark. Two tones need two values: violet.600 clears AA on the
-     zinc-50 page, while the lighter violet.400 is the one that clears it on the
-     stone-900 one. Keep both in sync with the gradient in components/svg/logo;
-     the accent group reads this variable inline, so no `fill-…` utility wins. */
-  --logo-accent: theme('colors.violet.600');
+  /* Ink of the Game9K logo (components/svg/logo): night on light pages, white
+     on dark ones. The star and the orbit stay gold in both. */
+  --logo-ink: #1E1B4B;
 
   --gradient-start: rgba(255, 255, 255, 0.6);
   --gradient-end: rgba(255, 255, 255, 1);
@@ -199,7 +197,7 @@
   --color_success: theme('colors.green.500');
   --color_accent: theme('colors.blue.400');
 
-  --logo-accent: theme('colors.violet.400');
+  --logo-ink: #FFFFFF;
 
   --gradient-start: rgba(28, 25, 23, 0.8);
   --gradient-end: rgba(28, 25, 23, 1);
