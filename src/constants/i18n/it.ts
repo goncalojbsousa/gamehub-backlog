@@ -39,8 +39,6 @@ const it: Catalogue = {
         "Roadmap",
     "footer.rights":
         "Tutti i diritti riservati.",
-    "footer.poweredBy":
-        "I dati sui giochi sono forniti da",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const it: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "API per ottenere lo stato di un gioco per utente",
     "roadmap.item.beta-5.features.2":
-        "Integrazione dei dati IGDB negli elenchi",
+        "Integrazione dei dati dei giochi negli elenchi",
     "roadmap.item.beta-5.features.3":
         "Componente scheda gioco riutilizzabile",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const it: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "Ottimizzazione della connessione al database",
     "roadmap.item.beta-2.fixes.1":
-        "Correzioni di deploy e del proxy IGDB",
+        "Correzioni di deploy e del proxy dei dati dei giochi",
     "roadmap.item.beta-2.fixes.2":
         "Precompilazione dello stato nella finestra",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const it: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "Barra di navigazione responsive",
     "roadmap.item.beta-1.features.3":
-        "Ricerca giochi integrata con l'API IGDB",
+        "Ricerca giochi integrata con una fonte di dati dei giochi",
     "roadmap.item.beta-1.features.4":
         "Pagina di dettaglio del gioco",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const it: Catalogue = {
         "Errore imprevisto durante lo scollegamento di Steam.",
     "settings.steamAlreadyLinked":
         "Questo account Steam è già collegato a un altro account.",
-    "gameinfo.ratings":
-        "Valutazioni",
-    "gameinfo.igdbCommunity":
-        "Community IGDB",
-    "gameinfo.igdbCritics":
-        "Critica IGDB",
-    "gameinfo.igdbRating":
-        "Voto IGDB",
     "gameinfo.userReviews":
         "Recensioni dei giocatori",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const it: Catalogue = {
         "Gioca",
     "play.sourceArcade":
         "Game9K, sui server dell'editore",
-    "play.sourceIgdb":
-        "Fonte: IGDB — giochi che segui nella tua to-do list",
     "play.searchPlaceholder":
         "Cerca giochi istantanei...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const it: Catalogue = {
         "Per categoria",
     "home.allGames":
         "Tutti i giochi",
-    "home.awaited":
-        "Giochi attesi (In arrivo)",
     "share.title":
         "Condividi",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const it: Catalogue = {
         "Maiale · Fortuna in fiori di pesco",
     "play.science.lead":
         "Questo gioco è un modello per imparare. Per aiutare la ricerca vera, prova:",
+    "footer.randomGame":
+        "Gioco a caso",
+    "footer.backToTop":
+        "Torna su",
 };
 
 export default it;

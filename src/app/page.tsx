@@ -1,8 +1,5 @@
 import { PROMOTED_AGE } from "@/src/data/age-ratings";
-import { Suspense } from "react";
 import HomePage from "@/src/app/home";
-import IgdbShelf from "@/src/components/home/igdb-shelf";
-import { GameSectionSkeleton } from "@/src/components/skeleton";
 import { homeShelves } from "@/src/lib/shelves/server";
 import { ageRatings, hiddenSlugs } from "@/src/lib/shelves/hidden";
 import { buildLobby } from "@/src/lib/shelves/lobby";
@@ -16,8 +13,9 @@ import { verifiedRow } from "@/src/lib/shelves/verified";
 
 /**
  * Prebuilt and served from the cache, rebuilt in the background every 10
- * minutes (the lifetime of the shelf cache): nobody waits for the database or
- * for IGDB. Everything personal - session, "Chơi tiếp", the daily card - loads
+ * minutes (the lifetime of the shelf cache): nobody waits for the database.
+ * Only games to play: the PC/console shelf ("Đang được mong chờ") was dropped
+ * on 18/12/2026, like the search results on 17/12. Everything personal - session, "Chơi tiếp", the daily card - loads
  * in the browser afterwards.
  */
 export const revalidate = 600;
@@ -45,11 +43,6 @@ export default async function Home() {
   const categories = PLAYCOMBO_CATEGORIES.map((c) => c.id).filter((id) => games.filter((g) => g.category === id).length >= SHELF_MIN);
   return (
     <HomePage
-      igdbShelves={
-        <Suspense fallback={<GameSectionSkeleton cardCount={6} />}>
-          <IgdbShelf type="upcoming" titleKey="home.awaited" />
-        </Suspense>
-      }
       shelves={shelves}
       lobby={lobby}
       categories={categories}

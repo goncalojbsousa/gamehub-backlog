@@ -39,8 +39,6 @@ const hi: Catalogue = {
         "रोडमैप",
     "footer.rights":
         "सर्वाधिकार सुरक्षित।",
-    "footer.poweredBy":
-        "गेम डेटा यहाँ से प्राप्त",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const hi: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "यूज़र के अनुसार गेम की स्थिति देने वाला API",
     "roadmap.item.beta-5.features.2":
-        "गेम सूचियों के लिए IGDB डेटा",
+        "गेम सूचियों के लिए गेम डेटा",
     "roadmap.item.beta-5.features.3":
         "दोबारा इस्तेमाल होने वाला गेम कार्ड",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const hi: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "डेटाबेस कनेक्शन का अनुकूलन",
     "roadmap.item.beta-2.fixes.1":
-        "डिप्लॉय और IGDB प्रॉक्सी की मरम्मत",
+        "डिप्लॉय और गेम डेटा प्रॉक्सी की मरम्मत",
     "roadmap.item.beta-2.fixes.2":
         "विंडो में स्थिति का ऑटो-फ़िल",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const hi: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "रेस्पॉन्सिव नेविगेशन बार",
     "roadmap.item.beta-1.features.3":
-        "IGDB API से जुड़ी गेम खोज",
+        "गेम डेटा स्रोत से जुड़ी गेम खोज",
     "roadmap.item.beta-1.features.4":
         "गेम विवरण पेज",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const hi: Catalogue = {
         "Steam हटाते समय अप्रत्याशित त्रुटि।",
     "settings.steamAlreadyLinked":
         "यह Steam खाता पहले से किसी दूसरे खाते से जुड़ा है।",
-    "gameinfo.ratings":
-        "रेटिंग",
-    "gameinfo.igdbCommunity":
-        "IGDB समुदाय",
-    "gameinfo.igdbCritics":
-        "IGDB समीक्षक",
-    "gameinfo.igdbRating":
-        "IGDB रेटिंग",
     "gameinfo.userReviews":
         "उपयोगकर्ता समीक्षाएँ",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const hi: Catalogue = {
         "खेलें",
     "play.sourceArcade":
         "Game9K, गेम प्रकाशक के सर्वर पर चलता है",
-    "play.sourceIgdb":
-        "स्रोत: IGDB — वे गेम जिन्हें आप to-do सूची में ट्रैक करते हैं",
     "play.searchPlaceholder":
         "तुरंत खेलें गेम खोजें...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const hi: Catalogue = {
         "श्रेणी के अनुसार",
     "home.allGames":
         "सभी गेम",
-    "home.awaited":
-        "इंतज़ार के लायक गेम (जल्द आ रहे हैं)",
     "share.title":
         "शेयर करें",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const hi: Catalogue = {
         "सूअर · आड़ू-फूल समृद्धि",
     "play.science.lead":
         "यह गेम सीखने के लिए एक मॉडल है। असली शोध में मदद करनी हो तो आज़माएँ:",
+    "footer.randomGame":
+        "कोई भी गेम",
+    "footer.backToTop":
+        "ऊपर जाएँ",
 };
 
 export default hi;

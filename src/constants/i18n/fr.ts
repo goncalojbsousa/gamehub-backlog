@@ -39,8 +39,6 @@ const fr: Catalogue = {
         "Feuille de route",
     "footer.rights":
         "Tous droits réservés.",
-    "footer.poweredBy":
-        "Les données de jeux sont fournies par",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const fr: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "API pour obtenir le statut d'un jeu par utilisateur",
     "roadmap.item.beta-5.features.2":
-        "Intégration des données IGDB pour les listes",
+        "Intégration des données de jeux pour les listes",
     "roadmap.item.beta-5.features.3":
         "Composant de carte de jeu réutilisable",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const fr: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "Optimisation de la connexion à la base",
     "roadmap.item.beta-2.fixes.1":
-        "Corrections de déploiement et du proxy IGDB",
+        "Corrections de déploiement et du proxy de données de jeux",
     "roadmap.item.beta-2.fixes.2":
         "Pré-remplissage du statut dans la fenêtre",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const fr: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "Barre de navigation responsive",
     "roadmap.item.beta-1.features.3":
-        "Recherche de jeux intégrée à l'API IGDB",
+        "Recherche de jeux intégrée à une source de données de jeux",
     "roadmap.item.beta-1.features.4":
         "Page de détails d'un jeu",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const fr: Catalogue = {
         "Erreur inattendue lors de la déliaison de Steam.",
     "settings.steamAlreadyLinked":
         "Ce compte Steam est déjà lié à un autre compte.",
-    "gameinfo.ratings":
-        "Notes",
-    "gameinfo.igdbCommunity":
-        "Communauté IGDB",
-    "gameinfo.igdbCritics":
-        "Critiques IGDB",
-    "gameinfo.igdbRating":
-        "Note IGDB",
     "gameinfo.userReviews":
         "Avis des joueurs",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const fr: Catalogue = {
         "Jouer",
     "play.sourceArcade":
         "Game9K, sur les serveurs de l'éditeur",
-    "play.sourceIgdb":
-        "Source : IGDB — les jeux que vous suivez dans votre to-do list",
     "play.searchPlaceholder":
         "Rechercher des jeux instantanés...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const fr: Catalogue = {
         "Par catégorie",
     "home.allGames":
         "Tous les jeux",
-    "home.awaited":
-        "Jeux très attendus (Bientôt disponibles)",
     "share.title":
         "Partager",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const fr: Catalogue = {
         "Cochon · Prospérité en fleurs de pêcher",
     "play.science.lead":
         "Ce jeu est un modèle pour apprendre. Pour aider la vraie recherche, essayez :",
+    "footer.randomGame":
+        "Jeu au hasard",
+    "footer.backToTop":
+        "Haut de page",
 };
 
 export default fr;

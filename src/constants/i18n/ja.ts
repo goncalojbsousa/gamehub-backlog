@@ -39,8 +39,6 @@ const ja: Catalogue = {
         "ロードマップ",
     "footer.rights":
         "無断転載を禁じます。",
-    "footer.poweredBy":
-        "ゲームデータの提供元",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const ja: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "ユーザーごとのゲーム状態を取得する API",
     "roadmap.item.beta-5.features.2":
-        "ゲーム一覧への IGDB データ連携",
+        "ゲーム一覧へのゲームデータ連携",
     "roadmap.item.beta-5.features.3":
         "再利用可能なゲームカード",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const ja: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "データベース接続の最適化",
     "roadmap.item.beta-2.fixes.1":
-        "デプロイと IGDB プロキシ設定の修正",
+        "デプロイとゲームデータのプロキシ設定の修正",
     "roadmap.item.beta-2.fixes.2":
         "ウィンドウ内の状態の自動入力",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const ja: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "レスポンシブなナビゲーションバー",
     "roadmap.item.beta-1.features.3":
-        "IGDB API と連携したゲーム検索",
+        "ゲームデータソースと連携したゲーム検索",
     "roadmap.item.beta-1.features.4":
         "ゲーム詳細ページ",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const ja: Catalogue = {
         "Steam の連携解除中に予期しないエラーが発生しました。",
     "settings.steamAlreadyLinked":
         "この Steam アカウントは既に別のアカウントに連携されています。",
-    "gameinfo.ratings":
-        "評価",
-    "gameinfo.igdbCommunity":
-        "IGDB コミュニティ",
-    "gameinfo.igdbCritics":
-        "IGDB レビュー",
-    "gameinfo.igdbRating":
-        "IGDB 評価",
     "gameinfo.userReviews":
         "プレイヤーのレビュー",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const ja: Catalogue = {
         "遊ぶ",
     "play.sourceArcade":
         "Game9K（ゲームは提供元のサーバーで動作）",
-    "play.sourceIgdb":
-        "提供元：IGDB — to-do リストで管理しているゲーム",
     "play.searchPlaceholder":
         "即玩ゲームを検索...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const ja: Catalogue = {
         "カテゴリ別",
     "home.allGames":
         "すべてのゲーム",
-    "home.awaited":
-        "期待の新作（近日発売）",
     "share.title":
         "シェア",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const ja: Catalogue = {
         "亥（いのしし）・桃の花の福",
     "play.science.lead":
         "このゲームは学ぶための模型です。本物の研究に協力したいなら、こちらへ：",
+    "footer.randomGame":
+        "ランダムゲーム",
+    "footer.backToTop":
+        "ページの先頭へ",
 };
 
 export default ja;

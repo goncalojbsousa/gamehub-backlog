@@ -39,8 +39,6 @@ const ar: Catalogue = {
         "خارطة الطريق",
     "footer.rights":
         "جميع الحقوق محفوظة.",
-    "footer.poweredBy":
-        "بيانات الألعاب مقدمة من",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const ar: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "واجهة برمجية لجلب حالة لعبة حسب المستخدم",
     "roadmap.item.beta-5.features.2":
-        "تكامل بيانات IGDB في قوائم الألعاب",
+        "تكامل بيانات الألعاب في قوائم الألعاب",
     "roadmap.item.beta-5.features.3":
         "مكوّن بطاقة لعبة قابل لإعادة الاستخدام",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const ar: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "تحسين اتصال قاعدة البيانات",
     "roadmap.item.beta-2.fixes.1":
-        "إصلاحات النشر وإعداد وسيط IGDB",
+        "إصلاحات النشر وإعداد وسيط بيانات الألعاب",
     "roadmap.item.beta-2.fixes.2":
         "تعبئة حالة اللعبة تلقائيًا في النافذة",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const ar: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "شريط تنقّل متجاوب",
     "roadmap.item.beta-1.features.3":
-        "بحث عن الألعاب متكامل مع IGDB API",
+        "بحث عن الألعاب متكامل مع مصدر بيانات الألعاب",
     "roadmap.item.beta-1.features.4":
         "صفحة تفاصيل اللعبة",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const ar: Catalogue = {
         "خطأ غير متوقع أثناء إلغاء ربط Steam.",
     "settings.steamAlreadyLinked":
         "حساب Steam هذا مرتبط بالفعل بحساب آخر.",
-    "gameinfo.ratings":
-        "التقييمات",
-    "gameinfo.igdbCommunity":
-        "مجتمع IGDB",
-    "gameinfo.igdbCritics":
-        "نقّاد IGDB",
-    "gameinfo.igdbRating":
-        "تقييم IGDB",
     "gameinfo.userReviews":
         "مراجعات اللاعبين",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const ar: Catalogue = {
         "العب",
     "play.sourceArcade":
         "Game9K، تعمل اللعبة على خوادم الناشر",
-    "play.sourceIgdb":
-        "المصدر: IGDB — الألعاب التي تتابعها في قائمة مهامك",
     "play.searchPlaceholder":
         "ابحث عن ألعاب فورية...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const ar: Catalogue = {
         "حسب الفئة",
     "home.allGames":
         "كل الألعاب",
-    "home.awaited":
-        "ألعاب تستحق الانتظار (قريبًا)",
     "share.title":
         "مشاركة",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const ar: Catalogue = {
         "الخنزير · رخاء زهر الخوخ",
     "play.science.lead":
         "هذه اللعبة نموذج للتعلّم. إن أردت المساهمة في بحث حقيقي، جرّب:",
+    "footer.randomGame":
+        "لعبة عشوائية",
+    "footer.backToTop":
+        "العودة إلى الأعلى",
 };
 
 export default ar;

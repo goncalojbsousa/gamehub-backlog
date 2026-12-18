@@ -167,5 +167,6 @@ test('17/12: no PC/console (IGDB) search or /pc pages; the home keeps "Game đá
     assert.match(config, /source: '\/pc\/:list\*', destination: '\/', permanent: true/);
     const { NAV_ITEMS } = await import('../../src/lib/activeNav');
     assert.ok(!NAV_ITEMS.some((i) => (i.href as string) === '/pc'));
-    assert.match(readFileSync('src/app/page.tsx', 'utf8'), /IgdbShelf type="upcoming"/);
+    // 18/12/2026: the home page's PC/console shelf went too; only games to play.
+    assert.doesNotMatch(readFileSync('src/app/page.tsx', 'utf8'), /IgdbShelf|igdb/i);
 });

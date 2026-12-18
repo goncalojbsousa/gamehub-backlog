@@ -39,8 +39,6 @@ const zh: Catalogue = {
         "路线图",
     "footer.rights":
         "保留所有权利。",
-    "footer.poweredBy":
-        "游戏数据由以下提供",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const zh: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "按用户获取游戏状态的 API",
     "roadmap.item.beta-5.features.2":
-        "为游戏列表接入 IGDB 数据",
+        "为游戏列表接入游戏数据",
     "roadmap.item.beta-5.features.3":
         "可复用的游戏卡片组件",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const zh: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "优化数据库连接",
     "roadmap.item.beta-2.fixes.1":
-        "修复部署问题与 IGDB 代理配置",
+        "修复部署问题与游戏数据代理配置",
     "roadmap.item.beta-2.fixes.2":
         "自动填充游戏状态弹窗",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const zh: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "具备基础导航的响应式导航栏",
     "roadmap.item.beta-1.features.3":
-        "接入 IGDB API 的游戏搜索",
+        "接入游戏数据源的游戏搜索",
     "roadmap.item.beta-1.features.4":
         "游戏详情页",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const zh: Catalogue = {
         "解除 Steam 关联时发生意外错误。",
     "settings.steamAlreadyLinked":
         "该 Steam 账号已关联到其他账号。",
-    "gameinfo.ratings":
-        "评分",
-    "gameinfo.igdbCommunity":
-        "IGDB 社区",
-    "gameinfo.igdbCritics":
-        "IGDB 媒体",
-    "gameinfo.igdbRating":
-        "IGDB 评分",
     "gameinfo.userReviews":
         "玩家评价",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const zh: Catalogue = {
         "即玩",
     "play.sourceArcade":
         "Game9K，游戏运行在发行商的服务器上",
-    "play.sourceIgdb":
-        "来源：IGDB — 你在待办清单中跟踪的游戏",
     "play.searchPlaceholder":
         "搜索即玩游戏...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const zh: Catalogue = {
         "按类别",
     "home.allGames":
         "全部游戏",
-    "home.awaited":
-        "值得期待的游戏（即将推出）",
     "share.title":
         "分享",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const zh: Catalogue = {
         "亥猪·桃花富贵",
     "play.science.lead":
         "这个游戏是用来学习的模型。想为真正的科研出一份力，可以试试：",
+    "footer.randomGame":
+        "随机游戏",
+    "footer.backToTop":
+        "返回顶部",
 };
 
 export default zh;

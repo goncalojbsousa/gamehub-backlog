@@ -39,8 +39,6 @@ const ru: Catalogue = {
         "План развития",
     "footer.rights":
         "Все права защищены.",
-    "footer.poweredBy":
-        "Данные об играх предоставлены",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const ru: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "API для получения статуса игры по пользователю",
     "roadmap.item.beta-5.features.2":
-        "Данные IGDB в списках игр",
+        "Данные об играх в списках игр",
     "roadmap.item.beta-5.features.3":
         "Переиспользуемая карточка игры",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const ru: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "Оптимизировано подключение к базе данных",
     "roadmap.item.beta-2.fixes.1":
-        "Исправления развёртывания и прокси IGDB",
+        "Исправления развёртывания и прокси данных об играх",
     "roadmap.item.beta-2.fixes.2":
         "Автозаполнение статуса в окне",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const ru: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "Адаптивная панель навигации",
     "roadmap.item.beta-1.features.3":
-        "Поиск игр через IGDB API",
+        "Поиск игр по источнику данных об играх",
     "roadmap.item.beta-1.features.4":
         "Страница сведений об игре",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const ru: Catalogue = {
         "Неожиданная ошибка при отвязке Steam.",
     "settings.steamAlreadyLinked":
         "Этот аккаунт Steam уже привязан к другому аккаунту.",
-    "gameinfo.ratings":
-        "Оценки",
-    "gameinfo.igdbCommunity":
-        "Сообщество IGDB",
-    "gameinfo.igdbCritics":
-        "Критики IGDB",
-    "gameinfo.igdbRating":
-        "Рейтинг IGDB",
     "gameinfo.userReviews":
         "Отзывы игроков",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const ru: Catalogue = {
         "Играть",
     "play.sourceArcade":
         "Game9K, работает на серверах издателя",
-    "play.sourceIgdb":
-        "Источник: IGDB — игры, которые вы ведёте в своём списке дел",
     "play.searchPlaceholder":
         "Поиск игр для мгновенной игры...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const ru: Catalogue = {
         "По жанрам",
     "home.allGames":
         "Все игры",
-    "home.awaited":
-        "Ожидаемые игры (Скоро выйдут)",
     "share.title":
         "Поделиться",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const ru: Catalogue = {
         "Свинья · Персиковое изобилие",
     "play.science.lead":
         "Эта игра — учебная модель. Чтобы помочь настоящей науке, попробуйте:",
+    "footer.randomGame":
+        "Случайная игра",
+    "footer.backToTop":
+        "Наверх",
 };
 
 export default ru;

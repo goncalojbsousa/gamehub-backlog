@@ -31,6 +31,7 @@ export function GameRail({
     tone = 'default',
     gridOnLaptop = false,
     pagerBelow = false,
+    bleed = false,
 }: {
     id: string;
     title: string;
@@ -46,6 +47,8 @@ export function GameRail({
     gridOnLaptop?: boolean;
     /** One row everywhere, ‹/› below it when the games do not all fit. */
     pagerBelow?: boolean;
+    /** Phones: the row runs to the screen edge (the parent has the page's 1rem gutter and no padding). */
+    bleed?: boolean;
 }) {
     const { t } = useLanguage();
     const railRef = useRef<HTMLOListElement>(null);
@@ -105,7 +108,7 @@ export function GameRail({
         'flex h-11 w-11 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 
     return (
-        <section aria-labelledby={`rail-${id}`} className="mb-6 last:mb-0 sm:mb-8">
+        <section aria-labelledby={`rail-${id}`} className="mb-5 last:mb-0 sm:mb-8">
             <div className="mb-2 flex items-end justify-between gap-3 sm:mb-3">
                 <div className="min-w-0">
                     <h2 id={`rail-${id}`} className={`text-lg font-bold sm:text-xl ${tone === 'dark' ? 'text-white' : 'text-color_text'}`}>
@@ -129,9 +132,9 @@ export function GameRail({
                     </button>
                 </div>
             </div>
-            <ol ref={railRef} className={`flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4 ${grid ? 'lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0 xl:grid-cols-6' : ''}`}>
+            <ol ref={railRef} className={`flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4 ${bleed ? 'max-sm:-mx-4 max-sm:scroll-px-4 max-sm:px-4' : ''} ${grid ? 'lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0 xl:grid-cols-6' : ''}`}>
                 {games.map((game, i) => (
-                    <li key={game.id} className={`relative shrink-0 snap-start ${ranked ? 'w-44 ps-8 sm:w-56 sm:ps-12' : `w-44 sm:w-52 ${grid ? 'lg:w-auto lg:min-w-0' : ''}`} ${cellHide(i)}`} onClickCapture={() => onOpen?.(game, i)}>
+                    <li key={game.id} className={`relative shrink-0 snap-start ${ranked ? 'w-40 ps-7 sm:w-56 sm:ps-12' : `w-[9.5rem] sm:w-52 ${grid ? 'lg:w-auto lg:min-w-0' : ''}`} ${cellHide(i)}`} onClickCapture={() => onOpen?.(game, i)}>
                         {ranked ? (
                             <span className="absolute bottom-16 start-0 text-5xl font-black leading-none tracking-tighter text-color_text/80 sm:text-7xl">{i + 1}</span>
                         ) : null}

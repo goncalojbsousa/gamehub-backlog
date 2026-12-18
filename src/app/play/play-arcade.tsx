@@ -304,7 +304,6 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
 
                 {/* Return path: the arcade is a side room, the backlog is the product */}
                 <div className="mt-16 border-t border-border_detail pt-8">
-                    <p className="text-sm text-color_text_sec">{t('play.sourceIgdb')}</p>
                     <Link
                         href="/"
                         className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-color_accent underline underline-offset-4"
