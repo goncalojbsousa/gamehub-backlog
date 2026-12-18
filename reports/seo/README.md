@@ -1,26 +1,18 @@
 # Tối ưu SEO cho Game9K (18/12/2026)
 
+Địa chỉ chính: **https://game9k.com**.
+
 Nhánh `claude/g9k-seo`. Việc chủ dự án giao: "Vì bây giờ trang chính đã lên game9k.com, cho nên hãy làm các tối ưu SEO. Sử dụng những chuẩn đã có trên thế giới."
 
-## 0. Việc cần chủ dự án quyết ngay: www hay không www
+## 0. Địa chỉ chính: game9k.com (không www)
 
-Brief ghi trang chính thức là **https://www.game9k.com** (apex chuyển về www). Đo thực tế ngày 18/12/2026 thì **ngược lại**:
-
-```
-https://www.game9k.com/  → 308 → https://game9k.com/   (Vercel đang để apex là domain chính)
-NEXTAUTH_URL = https://game9k.com (link callback Google cũng là apex)
-```
-
-Canonical phải trỏ vào địa chỉ trả 200. Nếu code ghi canonical là www trong khi www lại chuyển về apex, Google nhận hai tín hiệu ngược nhau (canonical → chuyển hướng → canonical). Vì vậy code đọc địa chỉ theo thứ tự **`SITE_URL` → `NEXTAUTH_URL` → mặc định `https://www.game9k.com`** (`src/lib/site.ts`):
-
-- Không đổi gì: canonical, sitemap, robots.txt dùng `https://game9k.com` (theo `NEXTAUTH_URL`), khớp với chuyển hướng hiện tại. Không có lỗi.
-- Muốn www là chính (đúng brief): làm cả bốn bước ở mục 6.1 trong cùng một lần deploy.
+Brief ban đầu ghi trang chính là www.game9k.com, nhưng trang thật đang chuyển `www.game9k.com → 308 → game9k.com` và `NEXTAUTH_URL` là apex. Ngày 18/12/2026 chủ dự án chốt **giữ https://game9k.com**. Code đọc địa chỉ theo thứ tự `SITE_URL` → `NEXTAUTH_URL` → mặc định `https://game9k.com` (`src/lib/site.ts`); canonical, sitemap, robots.txt, JSON-LD, `og:url` đều theo giá trị này. Luật đã ghi ở `docs/quy-tac/01-san-pham.md`.
 
 ## 1. Hiện trạng trước khi sửa (đo trên game9k.com bằng Playwright, 18/12/2026)
 
 | Hạng mục | Kết quả | Đánh giá |
 | --- | --- | --- |
-| www ↔ apex | www → 308 → apex; http → https | Một host, nhưng ngược brief (mục 0) |
+| www ↔ apex | www → 308 → apex; http → https | Một host, apex là chính (mục 0) |
 | robots.txt | `Allow: /`, `Disallow: /admin/`, sitemap apex | Không chặn /api, /auth, /me |
 | sitemap.xml | 1 file, 373 URL: 10 trang, 12 danh mục, 351 game (có ảnh) | Thiếu sự kiện, bảng xếp hạng, pháp lý, launchpad, lịch thiên văn |
 | Canonical | Chỉ /play/[id] và /games có. Trang chủ, /play, /events, /leaderboard, /about… không có | `?utm_source=…&fbclid=…` thành URL trùng |
@@ -40,7 +32,7 @@ Canonical phải trỏ vào địa chỉ trả 200. Nếu code ghi canonical là
 ## 2. Đã làm
 
 ### Địa chỉ và metadata chung
-- `src/lib/site.ts`: `SITE_URL` = `SITE_URL` → `NEXTAUTH_URL` → `https://www.game9k.com`; thêm `absoluteUrl()`. `metadataBase` dùng giá trị này.
+- `src/lib/site.ts`: `SITE_URL` = `SITE_URL` → `NEXTAUTH_URL` → `https://game9k.com`; thêm `absoluteUrl()`. `metadataBase` dùng giá trị này.
 - `src/app/layout.tsx`: canonical `./` cho mọi trang (Next tự đổi thành đường dẫn của trang, **bỏ mọi tham số** như `utm_*`, `fbclid`, `sort`); `robots` chỉ thêm `max-image-preview:large`, `max-snippet:-1` cho Googlebot; Twitter Card `summary_large_image`; ảnh OG mặc định JPEG 1200×630 (`public/og-default.jpg`, 21 kB; webp không được mọi app chat đọc); bỏ `keywords` (Google không dùng) và tên tác giả cũ; mã xác minh Search Console/Bing đọc từ `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`.
 - `src/lib/seo/meta.ts`: `pageMeta()` tạo một lần tiêu đề, mô tả (cắt ở ranh giới từ, ≤ 160 ký tự), canonical, OG (`og:url`, ảnh, `og:locale`), Twitter Card, `noindex` nếu cần. `seoMetadata(<loại trang>)` cho các trang cố định.
 
@@ -116,14 +108,8 @@ Số LCP trước và sau đo ở hai máy chủ khác nhau (Vercel và local), 
 
 Chỉ ghi tên biến, không ghi giá trị.
 
-### 6.1 Nếu muốn www là địa chỉ chính (theo brief)
-Làm cùng một lần, theo thứ tự:
-1. Vercel → Project → Settings → **Domains**: đặt `www.game9k.com` làm domain chính, `game9k.com` chuyển hướng 308 về www.
-2. Vercel → Settings → Environment Variables (Production): `SITE_URL` = địa chỉ www; `NEXTAUTH_URL` = địa chỉ www (không có `/` ở cuối). Redeploy.
-3. Google Cloud Console (OAuth client) thêm redirect URI `https://www.game9k.com/api/auth/callback/google`; làm tương tự cho Zalo, Discord, Steam nếu bật.
-4. Mở `https://www.game9k.com/robots.txt` và xem nguồn trang chủ: dòng Sitemap và `<link rel="canonical">` phải là www.
-
-Nếu giữ apex làm chính thì không cần làm gì; có thể đặt `SITE_URL` = địa chỉ apex cho rõ.
+### 6.1 Địa chỉ chính
+Giữ nguyên cấu hình hiện tại: Vercel để `game9k.com` là domain chính, `www.game9k.com` chuyển 308 về đó; `NEXTAUTH_URL` = địa chỉ apex. Có thể đặt thêm `SITE_URL` = địa chỉ apex cho rõ (không bắt buộc).
 
 ### 6.2 Google Search Console
 1. Vào https://search.google.com/search-console, chọn **Domain property** `game9k.com` (gồm cả www và apex), xác minh bằng bản ghi **DNS TXT** ở nơi quản lý DNS. Đây là cách nên dùng.
