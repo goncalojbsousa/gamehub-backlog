@@ -115,7 +115,7 @@ export function MySkillsView() {
                     <p className="mt-1 text-sm text-color_text_sec">{t('skills.practiceIntro')}</p>
                     <Link
                         href={`/search?term=${encodeURIComponent(SKILL_PLAN_TERMS[report.weakest])}`}
-                        className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-color_reverse px-4 text-sm font-semibold text-color_main hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                        className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-color_accent px-4 text-sm font-semibold text-white dark:text-background hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                         {t('skills.planCta', { skill: skillName(report.weakest) })}
                     </Link>

@@ -152,7 +152,7 @@ export function QualityBadge({ slug, title }: { slug: string; title: string }) {
                         <p className="mt-2 text-sm text-color_text_sec">{votes ? t('quality.likedBody') : t('quality.trialBody')}</p>
                     )}
                     <form method="dialog" className="mt-5 flex justify-end">
-                        <button type="submit" className="min-h-11 rounded-lg bg-color_reverse px-4 text-sm font-semibold text-color_main hover:opacity-90">
+                        <button type="submit" className="min-h-11 rounded-lg bg-color_accent px-4 text-sm font-semibold text-white dark:text-background hover:opacity-90">
                             {t('quality.close')}
                         </button>
                     </form>

@@ -166,7 +166,7 @@ export default function GamificationView() {
               <section id="family" className="rounded-lg border border-border_detail bg-color_sec p-6 scroll-mt-28">
                 <h2 className="text-xl font-semibold text-color_text">{t('friends.title')}</h2>
                 <p className="mt-1 max-w-2xl text-sm text-color_text_sec">{t('friends.subtitle')}</p>
-                <Link href="/friends" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-color_reverse px-5 text-sm font-semibold text-color_main hover:opacity-90">
+                <Link href="/friends" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-color_accent px-5 text-sm font-semibold text-white dark:text-background hover:opacity-90">
                   {t('friends.title')}
                 </Link>
               </section>

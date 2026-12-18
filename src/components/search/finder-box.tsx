@@ -101,7 +101,7 @@ export function FinderBox({ term, children, summary }: FinderBoxProps) {
                 </div>
                 <button
                     type="submit"
-                    className="w-full rounded-xl bg-color_reverse_sec px-8 py-4 font-semibold text-color_main shadow-lg transition hover:bg-color_reverse sm:w-auto"
+                    className="w-full rounded-xl bg-color_accent px-8 py-4 font-semibold text-white dark:text-background shadow-lg transition hover:opacity-90 sm:w-auto"
                 >
                     {t('search.button')}
                 </button>

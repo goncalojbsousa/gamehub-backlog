@@ -40,10 +40,10 @@ export function TimeGuardPanel({ state, onDismissWarn, onSkipBreak }: Props) {
                 <h2 className="text-xl font-bold text-color_text">{t(state.scope === 'age' ? 'time.ageTitle' : 'time.hitTitle', { age: state.age ?? 18 })}</h2>
                 <p className="max-w-md text-sm text-color_text_sec">{t(key, { minutes: state.dayMinutes ?? 180 })}</p>
                 <div className="flex flex-wrap justify-center gap-3">
-                    <Link href="/me/time" className="rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90">
+                    <Link href="/me/time" className="inline-flex min-h-11 items-center rounded-lg bg-color_accent px-4 text-sm font-semibold text-white dark:text-background hover:opacity-90">
                         {t('time.seeToday')}
                     </Link>
-                    <Link href="/" className="rounded-lg border border-border_detail px-4 py-2 text-sm font-medium text-color_text hover:bg-color_hover">
+                    <Link href="/" className="inline-flex min-h-11 items-center rounded-lg border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover">
                         {t('signIn.backHome')}
                     </Link>
                 </div>
@@ -57,7 +57,8 @@ export function TimeGuardPanel({ state, onDismissWarn, onSkipBreak }: Props) {
                 <div aria-hidden className="text-5xl">☕</div>
                 <h2 id="break-title" className="text-xl font-bold text-color_text">{t('time.breakTitle')}</h2>
                 <p className="max-w-md text-sm text-color_text_sec">{t('time.breakText')}</p>
-                <button type="button" onClick={onSkipBreak} className="rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90">
+                {/* Outline, not the bright primary: the break is the point, carrying on is the quiet option. */}
+                <button type="button" onClick={onSkipBreak} className="inline-flex min-h-11 items-center rounded-lg border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover">
                     {t('time.breakContinue')}
                 </button>
             </div>

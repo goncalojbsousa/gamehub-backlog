@@ -283,7 +283,7 @@ function BirthYearEditor({ current, pending, onSaved }: { current: number | null
                     type="button"
                     disabled={busy || !year || Number(year) === current}
                     onClick={() => void save()}
-                    className="rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main disabled:opacity-50"
+                    className="rounded-lg bg-color_accent px-4 py-2 text-sm font-semibold text-white dark:text-background disabled:opacity-50"
                 >
                     {t('age.save')}
                 </button>
