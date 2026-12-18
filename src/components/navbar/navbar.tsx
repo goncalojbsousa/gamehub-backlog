@@ -11,6 +11,7 @@ import LanguageToggle from "@/src/components/language-toggle";
 import GamificationHud from "@/src/components/gamification-hud";
 import { useLanguage } from "@/src/context/languageContext";
 import { SeasonLights } from '@/src/components/season/season-lights';
+import { useHideBarOnScroll } from '@/src/lib/mobile/phone-landscape';
 
 /**
  * Main navigation bar component
@@ -32,13 +33,22 @@ import { SeasonLights } from '@/src/components/season/season-lights';
  * the combobox did not exist at all - the only way to search was to open the
  * hamburger and go to the `search` page. The session control also collapses to
  * its icon here, because the full sign-in label was overflowing the bar.
+ *
+ * A phone turned sideways (`phone-land:`) is as wide as a tablet but only
+ * ~320-430px tall: it gets the upright phone's one-row bar and search button,
+ * and the bar slides away while scrolling down (back on any scroll up).
  */
 export const Navbar = () => {
     const { t } = useLanguage();
     const [isPhoneSearchOpen, setIsPhoneSearchOpen] = useState(false);
+    const tucked = useHideBarOnScroll(isPhoneSearchOpen);
 
     return (
-        <div className="bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col px-3 py-4 transition duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm sm:px-4 lg:px-8">
+        <div
+            data-testid="site-bar"
+            data-tucked={tucked ? 'on' : undefined}
+            className={`bg-color_sec fixed top-0 left-0 z-50 flex w-full flex-col px-3 py-4 transition duration-200 shadow-lg border-b border-border_detail backdrop-blur-sm sm:px-4 lg:px-8 phone-land:py-3 motion-reduce:transition-none ${tucked ? '-translate-y-[calc(100%+12px)]' : ''}`}
+        >
             <SeasonLights />
             <div className="flex h-8 items-center justify-between">
                 {/* Left section - Navigation links */}
@@ -63,7 +73,7 @@ export const Navbar = () => {
                         aria-label={isPhoneSearchOpen ? t('nav.closeSearch') : t('nav.openSearch')}
                         aria-expanded={isPhoneSearchOpen}
                         aria-controls="navbar-phone-search"
-                        className="sm:hidden flex h-11 w-11 items-center justify-center rounded-full bg-color_main text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
+                        className="sm:hidden phone-land:flex flex h-11 w-11 items-center justify-center rounded-full bg-color_main text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
                     >
                         {isPhoneSearchOpen ? (
                             <MenuOpen className="w-5 h-5 fill-color_icons" />
@@ -96,7 +106,7 @@ export const Navbar = () => {
 
             {/* Second row, tablets: permanent, so the combobox is always one
                 tap away and never competes with the pills for width. */}
-            <div className="mt-3 hidden w-full sm:block lg:hidden">
+            <div className="mt-3 hidden w-full sm:block lg:hidden phone-land:hidden">
                 <SearchInput />
             </div>
 
@@ -105,7 +115,7 @@ export const Navbar = () => {
                 downwards instead of shifting the page, and it unmounts on close
                 so a half-typed query does not survive a toggle. */}
             {isPhoneSearchOpen && (
-                <div id="navbar-phone-search" className="mt-3 w-full sm:hidden">
+                <div id="navbar-phone-search" className="mt-3 w-full sm:hidden phone-land:block">
                     <SearchInput autoFocus />
                 </div>
             )}

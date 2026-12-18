@@ -80,7 +80,9 @@ for (const engine of ENGINES) {
                 const { defaultBrowserType: _d, viewport, ...rest } = phone.device;
                 const { page, context, errors } = await playPage(browser, viewport, rest);
                 try {
-                    const fold = page.locator('[data-testid="leaderboard-fold"]');
+                    // :visible - on a cold server Next streams the page, and for a moment the
+                    // streamed copy and the placeholder's are both in the document (CI, 18/12/2026).
+                    const fold = page.locator('[data-testid="leaderboard-fold"]:visible');
                     await fold.waitFor();
                     assert.equal(await fold.evaluate((d) => d.open), false, 'starts folded');
                     const stage = await page.locator('[data-testid="game-stage"]:visible').first().boundingBox();
