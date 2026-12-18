@@ -5553,7 +5553,7 @@ const en: Catalogue = {
     "lb.name.noAge":
         "You have not given your birth year, so you show anonymously.",
     "lb.rules":
-        "Valid scores only. No prizes, no bets. 10 zones along the Journey: the leader is at the Sun.",
+        "Valid scores only. No prizes, no betting. Players fall into 10 groups by score, each named after a Journey stage: the top 10% are the Sun group, the bottom 10% the Earth group.",
     "lb.result.rank":
         "You are {rank} today",
     "lb.result.open":
@@ -5660,6 +5660,10 @@ const en: Catalogue = {
         "Lower is better",
     "lb.page.rowLow":
         "Place {rank} today: {name}, result {n}",
+    "lang.auto.note":
+        "Showing {lang} to match your browser.",
+    "lang.auto.keep":
+        "Keep {lang}",
 };
 
 export default en;

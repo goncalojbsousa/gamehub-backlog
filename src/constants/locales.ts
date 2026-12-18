@@ -44,3 +44,21 @@ export const isLocaleCode = (value: unknown): value is LocaleCode =>
 
 /** localStorage key, mirroring the `darkMode` convention used by the theme */
 export const LOCALE_STORAGE_KEY = 'language';
+
+/** Crawlers and test browsers keep the default language: search engines index one version. */
+const NO_GUESS_AGENT = /bot|crawl|spider|slurp|lighthouse|headless/i;
+
+/**
+ * The language to show a first-time visitor who has never picked one, from the
+ * browser's preferred languages (owner, 18/12/2026). Vietnamese anywhere in the
+ * list wins over what follows it; a list without a supported language, or a
+ * crawler, gives null (keep the default).
+ */
+export function browserLocale(languages: readonly string[], userAgent = ''): LocaleCode | null {
+    if (NO_GUESS_AGENT.test(userAgent)) return null;
+    for (const tag of languages) {
+        const code = tag.toLowerCase().split('-')[0];
+        if (isLocaleCode(code)) return code;
+    }
+    return null;
+}

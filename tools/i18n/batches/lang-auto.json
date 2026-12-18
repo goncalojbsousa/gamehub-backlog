@@ -1,0 +1,30 @@
+{
+  "lang.auto.note": [
+    "Đang hiện bằng {lang} theo ngôn ngữ trình duyệt.",
+    "Showing {lang} to match your browser.",
+    "已按浏览器语言显示为{lang}。",
+    "Se muestra en {lang} según tu navegador.",
+    "आपके ब्राउज़र के अनुसार {lang} में दिखाया जा रहा है।",
+    "يُعرض باللغة {lang} حسب متصفحك.",
+    "Affiché en {lang} selon votre navigateur.",
+    "Exibido em {lang} conforme o seu navegador.",
+    "Показано на языке {lang} по настройкам браузера.",
+    "ブラウザーの設定に合わせて{lang}で表示しています。",
+    "브라우저 언어에 맞춰 {lang}로 표시합니다.",
+    "Mostrato in {lang} in base al tuo browser."
+  ],
+  "lang.auto.keep": [
+    "Giữ {lang}",
+    "Keep {lang}",
+    "保留{lang}",
+    "Mantener {lang}",
+    "{lang} रखें",
+    "الإبقاء على {lang}",
+    "Garder {lang}",
+    "Manter {lang}",
+    "Оставить {lang}",
+    "{lang}のままにする",
+    "{lang} 유지",
+    "Mantieni {lang}"
+  ]
+}

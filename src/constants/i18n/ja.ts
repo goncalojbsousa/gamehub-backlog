@@ -5553,7 +5553,7 @@ const ja: Catalogue = {
     "lb.name.noAge":
         "生まれ年が未入力なので匿名で表示されます。",
     "lb.rules":
-        "有効なスコアのみ。賞品も賭けもなし。旅の10ゾーン：トップは太陽に。",
+        "有効なスコアのみ。賞品も賭けもありません。プレイヤーはスコアで 10 グループに分かれ、各グループは旅のステージの名前です。上位 10% は太陽グループ、下位 10% は地球グループ。",
     "lb.result.rank":
         "今日は {rank} 位",
     "lb.result.open":
@@ -5660,6 +5660,10 @@ const ja: Catalogue = {
         "小さいほど上位",
     "lb.page.rowLow":
         "今日の {rank} 位：{name}、記録 {n}",
+    "lang.auto.note":
+        "ブラウザーの設定に合わせて{lang}で表示しています。",
+    "lang.auto.keep":
+        "{lang}のままにする",
 };
 
 export default ja;
