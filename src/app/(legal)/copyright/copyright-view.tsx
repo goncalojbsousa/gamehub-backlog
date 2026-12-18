@@ -2,7 +2,6 @@
 
 /** `/copyright`: the takedown procedure Decree 17/2023 asks a portal to publish, and the form that starts it. No account needed. */
 
-import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { fill, useStudioCopy } from '@/src/app/studio/copy';
 import { api, card, input, primary } from '@/src/app/studio/studio-shared';
@@ -24,9 +23,9 @@ const EMPTY = {
     website: '',
 };
 
-export function CopyrightView({ phone }: { phone: string | null }) {
+export function CopyrightView({ phone, game = '' }: { phone: string | null; game?: string }) {
     const c = useStudioCopy();
-    const given = useSearchParams().get('game') ?? '';
+    const given = game;
     const [form, setForm] = useState({ ...EMPTY, game: given });
     const [bad, setBad] = useState<string[]>([]);
     const [message, setMessage] = useState<string | null>(null);

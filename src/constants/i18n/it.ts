@@ -5603,7 +5603,7 @@ const it: Catalogue = {
     "seo.about.title":
         "10 cose che fanno Game9K",
     "seo.about.description":
-        "Perché giocatori, genitori e investitori scelgono Game9K.",
+        "Perché giocatori, genitori e investitori scelgono Game9K: giochi selezionati e sani, sicuri per i bambini, da giocare subito su telefono e computer.",
     "seo.parents.title":
         "Per i genitori",
     "seo.parents.description":
@@ -5621,11 +5621,11 @@ const it: Catalogue = {
     "seo.copyright.title":
         "Segnalazioni di copyright",
     "seo.copyright.description":
-        "Segnala un gioco su Game9K che usa la tua opera senza permesso.",
+        "Segnala un gioco su Game9K che usa la tua opera senza permesso. Compila il modulo con le prove: Game9K lo esamina e risponde secondo la procedura per i reclami sul diritto d'autore.",
     "seo.roadmap.title":
         "Roadmap di Game9K",
     "seo.roadmap.description":
-        "Cosa ha completato Game9K e cosa viene dopo, fase per fase.",
+        "Cosa ha completato Game9K e cosa arriva, fase per fase: un catalogo di giochi selezionati, la sfida del giorno, gruppi di amici e famiglia e un portale per gli studi di gioco.",
     "seo.gamification.title":
         "Livelli, XP e badge",
     "seo.gamification.description":

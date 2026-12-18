@@ -5603,7 +5603,7 @@ const ar: Catalogue = {
     "seo.about.title":
         "10 أشياء تصنع Game9K",
     "seo.about.description":
-        "لماذا يختار اللاعبون والآباء والمستثمرون Game9K.",
+        "لماذا يختار اللاعبون والآباء والمستثمرون Game9K: ألعاب مختارة وهادفة، آمنة للأطفال، تُلعب فورًا على الهاتف والكمبيوتر.",
     "seo.parents.title":
         "للآباء والأمهات",
     "seo.parents.description":
@@ -5621,11 +5621,11 @@ const ar: Catalogue = {
     "seo.copyright.title":
         "شكاوى حقوق النشر",
     "seo.copyright.description":
-        "أبلغ عن لعبة على Game9K تستخدم عملك دون إذن.",
+        "أبلغ عن لعبة على Game9K تستخدم عملك دون إذن. املأ النموذج مع الأدلة، وسيراجعه Game9K ويرد وفق إجراءات شكاوى حقوق النشر.",
     "seo.roadmap.title":
         "خارطة طريق Game9K",
     "seo.roadmap.description":
-        "ما أنجزه Game9K وما سيأتي، مرحلة بعد مرحلة.",
+        "ما أنجزه Game9K وما سيأتي، مرحلة بمرحلة: مكتبة ألعاب مختارة، وتحدٍّ يومي، ومجموعات للأصدقاء والعائلة، وبوابة لاستوديوهات الألعاب.",
     "seo.gamification.title":
         "المستويات ونقاط XP والشارات",
     "seo.gamification.description":
