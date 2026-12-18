@@ -26,7 +26,7 @@ export function PlanetLog({ groupId }: { groupId: string }) {
     };
 
     const say = (l: LogLine) => {
-        const detail = l.action === 'THEME' ? themeLabel(l.detail, locale) : l.detail.replace(/,/g, ', ');
+        const detail = l.action === 'THEME' ? themeLabel(l.detail, t) : l.detail.replace(/,/g, ', ');
         return t(`s1.log.${l.action}` as TranslationKey, { detail });
     };
 

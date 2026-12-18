@@ -4045,7 +4045,7 @@ const it: Catalogue = {
     "xp.form.hash":
         "Hash della build",
     "xp.form.brief":
-        "Brief",
+        "Consegna",
     "xp.form.noBrief":
         "Senza brief (gioco esistente)",
     "xp.form.create":
@@ -5322,6 +5322,78 @@ const it: Catalogue = {
         "A che tappa sono gli altri gruppi",
     "pmenu.tip.locked":
         "Si apre con altri {xp} XP del gruppo",
+    "planet.theme.meadow":
+        "Piccolo prato",
+    "planet.theme.spring":
+        "Primavera in fiore",
+    "planet.theme.summer":
+        "Tropici soleggiati",
+    "planet.theme.autumn":
+        "Autunno ambrato",
+    "planet.theme.winter":
+        "Inverno gelido",
+    "planet.theme.kim":
+        "Metallo · Platino e oro",
+    "planet.theme.thuy":
+        "Acqua · Oceano blu",
+    "planet.theme.hoa":
+        "Fuoco · Lava ardente",
+    "planet.theme.tho":
+        "Terra · Ocra e giada",
+    "planet.theme.moc":
+        "Legno · Foresta smeraldo",
+    "planet.theme.mercury":
+        "Mercurio",
+    "planet.theme.venus":
+        "Venere",
+    "planet.theme.earth":
+        "Terra",
+    "planet.theme.mars":
+        "Marte",
+    "planet.theme.jupiter":
+        "Giove",
+    "planet.theme.saturn":
+        "Saturno",
+    "planet.theme.uranus":
+        "Urano",
+    "planet.theme.neptune":
+        "Nettuno",
+    "planet.theme.noel":
+        "Palla di neve natalizia",
+    "planet.theme.tet":
+        "Capodanno lunare (Tết)",
+    "planet.theme.trungthu":
+        "Luna di metà autunno",
+    "planet.theme.halloween":
+        "Halloween · Notte delle zucche",
+    "planet.theme.valentine":
+        "San Valentino · Isola delle rose",
+    "planet.theme.ty":
+        "Topo · Acqua di giada",
+    "planet.theme.suu":
+        "Bufalo · Risaie mature",
+    "planet.theme.dan":
+        "Tigre · Ambra del bosco",
+    "planet.theme.mao":
+        "Gatto · Giada di primavera",
+    "planet.theme.thin":
+        "Drago · Perla del drago",
+    "planet.theme.ty_ran":
+        "Serpente · Smeraldo scuro",
+    "planet.theme.ngo":
+        "Cavallo · Steppa assolata",
+    "planet.theme.mui":
+        "Capra · Altopiano delle nuvole",
+    "planet.theme.than":
+        "Scimmia · Foresta tropicale",
+    "planet.theme.dau":
+        "Gallo · Alba rosa",
+    "planet.theme.tuat":
+        "Cane · Valle accogliente",
+    "planet.theme.hoi":
+        "Maiale · Fortuna in fiori di pesco",
+    "play.science.lead":
+        "Questo gioco è un modello per imparare. Per aiutare la ricerca vera, prova:",
 };
 
 export default it;

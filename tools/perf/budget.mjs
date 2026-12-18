@@ -52,7 +52,8 @@ const BUDGETS = {
     '/journey/system/lab/page': 230,
     '/friends/[id]/journey/system/lab/page': 230,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
-    '/studio/page': 230,
+    // +2 kB (2026-12-18): the Vietnamese catalogue every page carries gained the 35 planet theme names (planet.theme.*).
+    '/studio/page': 232,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };

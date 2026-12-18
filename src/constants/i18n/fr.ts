@@ -4045,7 +4045,7 @@ const fr: Catalogue = {
     "xp.form.hash":
         "Empreinte du build",
     "xp.form.brief":
-        "Brief",
+        "Énoncé",
     "xp.form.noBrief":
         "Sans brief (jeu existant)",
     "xp.form.create":
@@ -5322,6 +5322,78 @@ const fr: Catalogue = {
         "À quelle étape en sont les autres groupes",
     "pmenu.tip.locked":
         "S'ouvre avec {xp} XP de groupe en plus",
+    "planet.theme.meadow":
+        "Petite prairie",
+    "planet.theme.spring":
+        "Printemps en fleurs",
+    "planet.theme.summer":
+        "Tropiques ensoleillés",
+    "planet.theme.autumn":
+        "Automne ambré",
+    "planet.theme.winter":
+        "Hiver givré",
+    "planet.theme.kim":
+        "Métal · Platine et or",
+    "planet.theme.thuy":
+        "Eau · Océan bleu",
+    "planet.theme.hoa":
+        "Feu · Lave ardente",
+    "planet.theme.tho":
+        "Terre · Ocre et jade",
+    "planet.theme.moc":
+        "Bois · Forêt émeraude",
+    "planet.theme.mercury":
+        "Mercure",
+    "planet.theme.venus":
+        "Vénus",
+    "planet.theme.earth":
+        "Terre",
+    "planet.theme.mars":
+        "Mars",
+    "planet.theme.jupiter":
+        "Jupiter",
+    "planet.theme.saturn":
+        "Saturne",
+    "planet.theme.uranus":
+        "Uranus",
+    "planet.theme.neptune":
+        "Neptune",
+    "planet.theme.noel":
+        "Boule à neige de Noël",
+    "planet.theme.tet":
+        "Nouvel An lunaire (Tết)",
+    "planet.theme.trungthu":
+        "Lune de la mi-automne",
+    "planet.theme.halloween":
+        "Halloween · Nuit des citrouilles",
+    "planet.theme.valentine":
+        "Fête des amoureux · Île aux roses",
+    "planet.theme.ty":
+        "Rat · Eau de jade",
+    "planet.theme.suu":
+        "Buffle · Rizières mûres",
+    "planet.theme.dan":
+        "Tigre · Ambre de la forêt",
+    "planet.theme.mao":
+        "Chat · Jade printanier",
+    "planet.theme.thin":
+        "Dragon · Perle du dragon",
+    "planet.theme.ty_ran":
+        "Serpent · Émeraude sombre",
+    "planet.theme.ngo":
+        "Cheval · Steppe ensoleillée",
+    "planet.theme.mui":
+        "Chèvre · Plateau des nuages",
+    "planet.theme.than":
+        "Singe · Forêt tropicale",
+    "planet.theme.dau":
+        "Coq · Aube rose",
+    "planet.theme.tuat":
+        "Chien · Vallée chaleureuse",
+    "planet.theme.hoi":
+        "Cochon · Prospérité en fleurs de pêcher",
+    "play.science.lead":
+        "Ce jeu est un modèle pour apprendre. Pour aider la vraie recherche, essayez :",
 };
 
 export default fr;

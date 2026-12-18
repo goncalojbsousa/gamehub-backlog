@@ -103,11 +103,11 @@ const hi = {
     "tb.body.moon":
         "चंद्रमा",
     "tb.body.alphaA":
-        "Alpha Centauri A",
+        "अल्फ़ा सेंटॉरी A",
     "tb.body.alphaB":
-        "Alpha Centauri B",
+        "अल्फ़ा सेंटॉरी B",
     "tb.body.proxima":
-        "Proxima Centauri",
+        "प्रॉक्सिमा सेंटॉरी",
     "tb.body.one":
         "पिंड 1",
     "tb.body.two":

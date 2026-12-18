@@ -15,6 +15,7 @@ import { distance } from '@/src/lib/journey/ephemeris';
 import { STAGES } from '@/src/lib/journey/stages';
 import { bodyPosition, type BodyId } from '@/src/components/journey/solar/bodies';
 import type { Gate } from './gate';
+import type { TranslationKey } from '@/src/constants/translations';
 import { stageStateOf, type StageShip } from '@/src/lib/planet/menus';
 
 export function SpacePanel({ gate, ship, base }: { gate: Gate; ship: StageShip | null; base: string }) {
@@ -47,7 +48,7 @@ export function SpacePanel({ gate, ship, base }: { gate: Gate; ship: StageShip |
                         return (
                             <tr key={id} className="border-t border-terra-line">
                                 <th scope="row" className="py-1.5 pr-1 font-medium">
-                                    <span className="block truncate">{locale === 'vi' ? s.vi : s.en}</span>
+                                    <span className="block truncate">{t(`j3.stage.${s.id}` as TranslationKey)}</span>
                                     <span className="block text-[11px] font-normal text-terra-mute">
                                         {id === 'sun' ? t('pmenu.origin') : st === 'current' ? t('j2.state.current') : st === 'home' ? t('j2.state.home') : ''}
                                     </span>

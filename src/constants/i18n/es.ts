@@ -4045,7 +4045,7 @@ const es: Catalogue = {
     "xp.form.hash":
         "Hash del build",
     "xp.form.brief":
-        "Brief",
+        "Enunciado",
     "xp.form.noBrief":
         "Sin brief (juego existente)",
     "xp.form.create":
@@ -5322,6 +5322,78 @@ const es: Catalogue = {
         "En qué etapa están otros grupos",
     "pmenu.tip.locked":
         "Se abre con {xp} XP más del grupo",
+    "planet.theme.meadow":
+        "Pradera",
+    "planet.theme.spring":
+        "Primavera en flor",
+    "planet.theme.summer":
+        "Trópico soleado",
+    "planet.theme.autumn":
+        "Otoño ámbar",
+    "planet.theme.winter":
+        "Invierno helado",
+    "planet.theme.kim":
+        "Metal · Platino y oro",
+    "planet.theme.thuy":
+        "Agua · Océano azul",
+    "planet.theme.hoa":
+        "Fuego · Lava ardiente",
+    "planet.theme.tho":
+        "Tierra · Ocre y jade",
+    "planet.theme.moc":
+        "Madera · Bosque esmeralda",
+    "planet.theme.mercury":
+        "Mercurio",
+    "planet.theme.venus":
+        "Venus",
+    "planet.theme.earth":
+        "Tierra",
+    "planet.theme.mars":
+        "Marte",
+    "planet.theme.jupiter":
+        "Júpiter",
+    "planet.theme.saturn":
+        "Saturno",
+    "planet.theme.uranus":
+        "Urano",
+    "planet.theme.neptune":
+        "Neptuno",
+    "planet.theme.noel":
+        "Bola de nieve navideña",
+    "planet.theme.tet":
+        "Año Nuevo Lunar (Tết)",
+    "planet.theme.trungthu":
+        "Luna de medio otoño",
+    "planet.theme.halloween":
+        "Halloween · Noche de calabazas",
+    "planet.theme.valentine":
+        "Día de los enamorados · Isla de rosas",
+    "planet.theme.ty":
+        "Rata · Agua de jade",
+    "planet.theme.suu":
+        "Búfalo · Arrozales maduros",
+    "planet.theme.dan":
+        "Tigre · Ámbar del bosque",
+    "planet.theme.mao":
+        "Gato · Jade de primavera",
+    "planet.theme.thin":
+        "Dragón · Perla del dragón",
+    "planet.theme.ty_ran":
+        "Serpiente · Esmeralda oscura",
+    "planet.theme.ngo":
+        "Caballo · Estepa soleada",
+    "planet.theme.mui":
+        "Cabra · Altiplano de nubes",
+    "planet.theme.than":
+        "Mono · Selva tropical",
+    "planet.theme.dau":
+        "Gallo · Amanecer rosado",
+    "planet.theme.tuat":
+        "Perro · Valle cálido",
+    "planet.theme.hoi":
+        "Cerdo · Fortuna de flor de durazno",
+    "play.science.lead":
+        "Este juego es un modelo para aprender. Si quieres ayudar a la investigación real, prueba:",
 };
 
 export default es;

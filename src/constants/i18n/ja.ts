@@ -38,7 +38,7 @@ const ja: Catalogue = {
     "footer.roadmap":
         "ロードマップ",
     "footer.rights":
-        "All rights reserved.",
+        "無断転載を禁じます。",
     "footer.poweredBy":
         "ゲームデータの提供元",
     "home.title":
@@ -4045,7 +4045,7 @@ const ja: Catalogue = {
     "xp.form.hash":
         "ビルドハッシュ",
     "xp.form.brief":
-        "企画書",
+        "課題",
     "xp.form.noBrief":
         "企画書なし（既存ゲーム）",
     "xp.form.create":
@@ -5322,6 +5322,78 @@ const ja: Catalogue = {
         "ほかのグループはどのステージにいるか",
     "pmenu.tip.locked":
         "グループXPがあと {xp} で開く",
+    "planet.theme.meadow":
+        "小さな草原",
+    "planet.theme.spring":
+        "春・桃の花",
+    "planet.theme.summer":
+        "夏・陽ざしの海",
+    "planet.theme.autumn":
+        "秋・紅葉の森",
+    "planet.theme.winter":
+        "冬・氷と雪",
+    "planet.theme.kim":
+        "金・プラチナと黄金",
+    "planet.theme.thuy":
+        "水・青い海",
+    "planet.theme.hoa":
+        "火・燃える溶岩",
+    "planet.theme.tho":
+        "土・黄土と翡翠",
+    "planet.theme.moc":
+        "木・エメラルドの森",
+    "planet.theme.mercury":
+        "水星",
+    "planet.theme.venus":
+        "金星",
+    "planet.theme.earth":
+        "地球",
+    "planet.theme.mars":
+        "火星",
+    "planet.theme.jupiter":
+        "木星",
+    "planet.theme.saturn":
+        "土星",
+    "planet.theme.uranus":
+        "天王星",
+    "planet.theme.neptune":
+        "海王星",
+    "planet.theme.noel":
+        "クリスマスのスノードーム",
+    "planet.theme.tet":
+        "旧正月（テト）",
+    "planet.theme.trungthu":
+        "中秋の月",
+    "planet.theme.halloween":
+        "ハロウィン・かぼちゃの夜",
+    "planet.theme.valentine":
+        "バレンタイン・バラの島",
+    "planet.theme.ty":
+        "子（ねずみ）・翡翠の水",
+    "planet.theme.suu":
+        "丑（うし）・実りの田んぼ",
+    "planet.theme.dan":
+        "寅（とら）・森の琥珀",
+    "planet.theme.mao":
+        "卯（ねこ）・春の翡翠",
+    "planet.theme.thin":
+        "辰（たつ）・龍の珠",
+    "planet.theme.ty_ran":
+        "巳（へび）・深緑の玉",
+    "planet.theme.ngo":
+        "午（うま）・陽だまりの草原",
+    "planet.theme.mui":
+        "未（ひつじ）・雲の高原",
+    "planet.theme.than":
+        "申（さる）・熱帯の森",
+    "planet.theme.dau":
+        "酉（とり）・桃色の夜明け",
+    "planet.theme.tuat":
+        "戌（いぬ）・ぬくもりの谷",
+    "planet.theme.hoi":
+        "亥（いのしし）・桃の花の福",
+    "play.science.lead":
+        "このゲームは学ぶための模型です。本物の研究に協力したいなら、こちらへ：",
 };
 
 export default ja;

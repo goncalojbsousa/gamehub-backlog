@@ -5322,6 +5322,78 @@ const hi: Catalogue = {
         "दूसरे समूह किस पड़ाव पर हैं",
     "pmenu.tip.locked":
         "समूह के {xp} XP और होने पर खुलेगा",
+    "planet.theme.meadow":
+        "छोटा घास का मैदान",
+    "planet.theme.spring":
+        "वसंत के फूल",
+    "planet.theme.summer":
+        "धूप भरे उष्णकटिबंध",
+    "planet.theme.autumn":
+        "अंबर पतझड़",
+    "planet.theme.winter":
+        "बर्फ़ीली सर्दी",
+    "planet.theme.kim":
+        "धातु · प्लैटिनम और सोना",
+    "planet.theme.thuy":
+        "जल · नीला महासागर",
+    "planet.theme.hoa":
+        "अग्नि · दहकता लावा",
+    "planet.theme.tho":
+        "मिट्टी · गेरू और जेड",
+    "planet.theme.moc":
+        "काष्ठ · पन्ना वन",
+    "planet.theme.mercury":
+        "बुध",
+    "planet.theme.venus":
+        "शुक्र",
+    "planet.theme.earth":
+        "पृथ्वी",
+    "planet.theme.mars":
+        "मंगल",
+    "planet.theme.jupiter":
+        "बृहस्पति",
+    "planet.theme.saturn":
+        "शनि",
+    "planet.theme.uranus":
+        "अरुण",
+    "planet.theme.neptune":
+        "वरुण",
+    "planet.theme.noel":
+        "क्रिसमस स्नो ग्लोब",
+    "planet.theme.tet":
+        "चंद्र नव वर्ष (तेत)",
+    "planet.theme.trungthu":
+        "मध्य-शरद का चाँद",
+    "planet.theme.halloween":
+        "हैलोवीन · कद्दू की रात",
+    "planet.theme.valentine":
+        "वैलेंटाइन · गुलाबों का द्वीप",
+    "planet.theme.ty":
+        "चूहा · जेड जल",
+    "planet.theme.suu":
+        "भैंस · पके धान के खेत",
+    "planet.theme.dan":
+        "बाघ · वन का अंबर",
+    "planet.theme.mao":
+        "बिल्ली · वसंत का जेड",
+    "planet.theme.thin":
+        "ड्रैगन · ड्रैगन मोती",
+    "planet.theme.ty_ran":
+        "साँप · गहरा पन्ना",
+    "planet.theme.ngo":
+        "घोड़ा · धूप भरा मैदान",
+    "planet.theme.mui":
+        "बकरी · बादलों का पठार",
+    "planet.theme.than":
+        "बंदर · उष्णकटिबंधीय वन",
+    "planet.theme.dau":
+        "मुर्गा · गुलाबी भोर",
+    "planet.theme.tuat":
+        "कुत्ता · गर्म घाटी",
+    "planet.theme.hoi":
+        "सूअर · आड़ू-फूल समृद्धि",
+    "play.science.lead":
+        "यह गेम सीखने के लिए एक मॉडल है। असली शोध में मदद करनी हो तो आज़माएँ:",
 };
 
 export default hi;

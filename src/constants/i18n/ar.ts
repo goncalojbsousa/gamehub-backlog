@@ -5322,6 +5322,78 @@ const ar: Catalogue = {
         "في أي مرحلة وصلت المجموعات الأخرى",
     "pmenu.tip.locked":
         "يُفتح عند حصول المجموعة على {xp} XP إضافية",
+    "planet.theme.meadow":
+        "المرج الصغير",
+    "planet.theme.spring":
+        "زهر الربيع",
+    "planet.theme.summer":
+        "مدار مشمس",
+    "planet.theme.autumn":
+        "خريف كهرماني",
+    "planet.theme.winter":
+        "شتاء جليدي",
+    "planet.theme.kim":
+        "المعدن · بلاتين وذهب",
+    "planet.theme.thuy":
+        "الماء · المحيط الأزرق",
+    "planet.theme.hoa":
+        "النار · حمم متوهجة",
+    "planet.theme.tho":
+        "التراب · مغرة ويشم",
+    "planet.theme.moc":
+        "الخشب · غابة الزمرد",
+    "planet.theme.mercury":
+        "عطارد",
+    "planet.theme.venus":
+        "الزهرة",
+    "planet.theme.earth":
+        "الأرض",
+    "planet.theme.mars":
+        "المريخ",
+    "planet.theme.jupiter":
+        "المشتري",
+    "planet.theme.saturn":
+        "زحل",
+    "planet.theme.uranus":
+        "أورانوس",
+    "planet.theme.neptune":
+        "نبتون",
+    "planet.theme.noel":
+        "كرة الثلج الميلادية",
+    "planet.theme.tet":
+        "رأس السنة القمرية (تيت)",
+    "planet.theme.trungthu":
+        "قمر منتصف الخريف",
+    "planet.theme.halloween":
+        "هالوين · ليلة اليقطين",
+    "planet.theme.valentine":
+        "فالنتاين · جزيرة الورود",
+    "planet.theme.ty":
+        "الفأر · مياه اليشم",
+    "planet.theme.suu":
+        "الجاموس · حقول الأرز الناضجة",
+    "planet.theme.dan":
+        "النمر · كهرمان الغابة",
+    "planet.theme.mao":
+        "القط · يشم الربيع",
+    "planet.theme.thin":
+        "التنين · لؤلؤة التنين",
+    "planet.theme.ty_ran":
+        "الثعبان · زمرد داكن",
+    "planet.theme.ngo":
+        "الحصان · سهوب مشمسة",
+    "planet.theme.mui":
+        "الماعز · هضبة الغيوم",
+    "planet.theme.than":
+        "القرد · غابة استوائية",
+    "planet.theme.dau":
+        "الديك · فجر وردي",
+    "planet.theme.tuat":
+        "الكلب · وادٍ دافئ",
+    "planet.theme.hoi":
+        "الخنزير · رخاء زهر الخوخ",
+    "play.science.lead":
+        "هذه اللعبة نموذج للتعلّم. إن أردت المساهمة في بحث حقيقي، جرّب:",
 };
 
 export default ar;

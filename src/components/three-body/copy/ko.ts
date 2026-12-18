@@ -103,11 +103,11 @@ const ko = {
     "tb.body.moon":
         "달",
     "tb.body.alphaA":
-        "Alpha Centauri A",
+        "알파 센타우리 A",
     "tb.body.alphaB":
-        "Alpha Centauri B",
+        "알파 센타우리 B",
     "tb.body.proxima":
-        "Proxima Centauri",
+        "프록시마 센타우리",
     "tb.body.one":
         "천체 1",
     "tb.body.two":

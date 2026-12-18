@@ -103,11 +103,11 @@ const ru = {
     "tb.body.moon":
         "Луна",
     "tb.body.alphaA":
-        "Alpha Centauri A",
+        "Альфа Центавра A",
     "tb.body.alphaB":
-        "Alpha Centauri B",
+        "Альфа Центавра B",
     "tb.body.proxima":
-        "Proxima Centauri",
+        "Проксима Центавра",
     "tb.body.one":
         "Тело 1",
     "tb.body.two":

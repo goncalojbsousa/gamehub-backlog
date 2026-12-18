@@ -80,7 +80,7 @@ export function GoalBar({ xp, goal, label, className = '' }: { xp: number; goal:
     );
 }
 
-export function themeLabel(id: string, locale: string): string {
+export function themeLabel(id: string, t: (key: TranslationKey) => string): string {
     const theme = PLANET_THEMES.find((x) => x.id === id);
-    return theme ? planetName(theme, locale) : id;
+    return theme ? planetName(theme, t) : id;
 }
