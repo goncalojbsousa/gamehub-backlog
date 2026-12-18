@@ -5576,6 +5576,8 @@ const es: Catalogue = {
         "Jugar ya",
     "lb.page.empty":
         "Aún no hay juegos con puntuación para clasificar.",
+    "play.removedTextLore":
+        "Game9K solo cuenta lo que se ha comprobado, así que este juego se ha retirado. Prueba otro juego.",
 };
 
 export default es;

@@ -5576,6 +5576,8 @@ const ko: Catalogue = {
         "지금 플레이",
     "lb.page.empty":
         "아직 순위를 매길 점수 게임이 없어요.",
+    "play.removedTextLore":
+        "Game9K는 검증된 것만 전하기 때문에 이 게임은 내려졌어요. 다른 게임을 해 보세요.",
 };
 
 export default ko;

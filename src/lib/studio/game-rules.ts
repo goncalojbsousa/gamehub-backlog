@@ -102,6 +102,12 @@ export const GAME_RULES: readonly GameRule[] = [
         vi: { title: 'Mô tả và ảnh bìa đúng với game', text: 'Tên, mô tả và ảnh bìa cho thấy đúng game người chơi sẽ chơi, không phóng đại, không dùng hình của game khác.' },
         en: { title: 'Description and cover match the game', text: 'Title, description and cover show the game players will get, without exaggeration or another game’s art.' },
     },
+    {
+        code: 'G9K-14',
+        gate: 'safety',
+        vi: { title: 'Không người ngoài hành tinh, không chuyện kỳ bí', text: 'Không nhân vật, câu chuyện hay hình ảnh về người ngoài hành tinh, UFO, nhà ma hay hiện tượng kỳ bí chưa từng được kiểm chứng. Tàu vũ trụ, hành tinh và robot thì được.' },
+        en: { title: 'No aliens, no unexplained mysteries', text: 'No characters, stories or art about aliens, UFOs, haunted places or mysterious phenomena that were never verified. Spaceships, planets and robots are fine.' },
+    },
 ];
 
 export const ACTIVE_RULES = GAME_RULES.filter((r) => !r.retired);

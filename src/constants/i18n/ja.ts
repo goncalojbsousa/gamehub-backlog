@@ -5576,6 +5576,8 @@ const ja: Catalogue = {
         "今すぐ遊ぶ",
     "lb.page.empty":
         "ランキングできるスコア付きゲームはまだありません。",
+    "play.removedTextLore":
+        "Game9K は確かめられたことだけを伝えるため、このゲームは公開を終了しました。別のゲームを遊んでみてね。",
 };
 
 export default ja;

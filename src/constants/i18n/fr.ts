@@ -5576,6 +5576,8 @@ const fr: Catalogue = {
         "Jouer",
     "lb.page.empty":
         "Pas encore de jeu à score à classer.",
+    "play.removedTextLore":
+        "Game9K ne raconte que ce qui a été vérifié : ce jeu a donc été retiré. Essaie un autre jeu.",
 };
 
 export default fr;
