@@ -12,15 +12,14 @@ import { parseFeedback } from '@/src/lib/feedback/rules';
  *
  * The sender is known only by a key that changes every day (SHA-256 of IP, Vietnam
  * date and AUTH_SECRET); the IP itself is never stored. The database allows 5 per
- * hour per key ("feedback.rate"). A filled `website` field is a bot: it is answered
- * like a success and stored nowhere.
+ * hour per key ("feedback.rate"), which is the only spam guard.
+ *
+ * No hidden "honeypot" field: browsers and password managers filled it for real players,
+ * whose Góp ý were then thanked and silently dropped (18/12/2026).
  */
 export async function POST(request: Request) {
     const body = await readJson(request);
     if (body === null) return jsonError(400, 'Invalid JSON body', ERROR_KEYS.JSON_BODY);
-    if (typeof (body as { website?: unknown }).website === 'string' && (body as { website: string }).website !== '') {
-        return NextResponse.json({ ok: true }, { status: 201 });
-    }
     const input = parseFeedback(body);
     if (!input) return jsonError(400, 'Invalid feedback', ERROR_KEYS.VALIDATION);
 

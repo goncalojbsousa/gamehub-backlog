@@ -37,3 +37,12 @@ test('rules match the migration', () => {
     assert.ok(sql.includes(`>= ${PER_HOUR} THEN`));
     assert.ok(sql.includes(`CHECK ("kind" IN (${FEEDBACK_KINDS.map((k) => `'${k}'`).join(', ')}))`));
 });
+
+test('a success answer always means the Góp ý was stored', () => {
+    // A hidden "website" trap was filled by browsers for real players, who were thanked and dropped.
+    const route = readFileSync('src/app/api/feedback/route.ts', 'utf8');
+    const successes = route.match(/status: 201/g) ?? [];
+    assert.equal(successes.length, 1);
+    assert.ok(route.indexOf('prisma.feedback.create') < route.indexOf('status: 201'));
+    assert.ok(!readFileSync('src/app/feedback/feedback-view.tsx', 'utf8').includes('website'));
+});
