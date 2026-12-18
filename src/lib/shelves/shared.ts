@@ -74,3 +74,23 @@ export function isNewGame(game: Pick<PlayComboGame, 'added'>, today: string): bo
     const age = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${game.added}T00:00:00Z`)) / 86_400_000;
     return age >= 0 && age < NEW_DAYS;
 }
+
+/** How many cards lead a rail: a phone's first swipe, a laptop's first row. */
+export const RAIL_LEAD = 6;
+
+/**
+ * Owner 18/12/2026: "Giải trí 5 phút", "Rèn trí nhớ và logic" and "Chơi cùng
+ * bạn" all opened with the same own games (they score highest everywhere), so
+ * the home looked like a bug. A game now leads at most one rail: walking the
+ * rails top to bottom, games already in an earlier rail's lead move to the end
+ * of this one (order otherwise kept). `fixed` rails (the ranked top 10) keep
+ * their order but still count as seen.
+ */
+export function spreadLeads<T extends { id: string }>(rails: T[][], fixed: boolean[] = [], lead = RAIL_LEAD): T[][] {
+    const seen = new Set<string>();
+    return rails.map((games, i) => {
+        const out = fixed[i] ? games : [...games.filter((g) => !seen.has(g.id)), ...games.filter((g) => seen.has(g.id))];
+        for (const g of out.slice(0, lead)) seen.add(g.id);
+        return out;
+    });
+}

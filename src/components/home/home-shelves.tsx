@@ -22,6 +22,7 @@ import {
   CATEGORY_SKILLS,
   SHELF_MIN,
   SHELF_SIZE,
+  spreadLeads,
   type HomeShelves as HomeShelvesData,
   type ShelfGame,
 } from "@/src/lib/shelves/shared";
@@ -139,6 +140,24 @@ export function HomeShelves({
     return [...pool.values()].filter((g) => g.category === last.category && !seen.has(g.id)).slice(0, CONTINUE_SIZE);
   }, [data.games, lobby.rows, last, recent]);
 
+  // A game leads at most one rail (owner 18/12/2026: the same two games opening
+  // three shelves read as a bug). Runs on the server render too, so the first
+  // paint is already spread.
+  const showBecause = Boolean(last) && because.length >= SHELF_MIN;
+  const spread = useMemo(() => {
+    const rails = spreadLeads(
+      [lobby.top, lobby.together, showBecause ? because : [], ...shelves.map((s) => s.games), ...lobby.rows.map((r) => r.games)],
+      [true],
+    );
+    const [, together, becauseRail, ...rest] = rails;
+    return {
+      together,
+      because: becauseRail,
+      shelves: shelves.map((s, i) => ({ ...s, games: rest[i] })),
+      rows: lobby.rows.map((r, i) => ({ ...r, games: rest[shelves.length + i] })),
+    };
+  }, [lobby, shelves, because, showBecause]);
+
   const track = (shelf: string) => (game: PlayComboGame, position: number) =>
     void player?.record({
       kind: "track",
@@ -146,15 +165,18 @@ export function HomeShelves({
       props: { shelf, gameSlug: game.id, position },
     });
 
+  // Phones: no panel around the rails (its border and padding cost 32px of every
+  // row, owner 18/12/2026); the rails run to the screen edge like Poki/CrazyGames.
   const box =
-    "rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6";
+    "sm:rounded-xl sm:border sm:border-border_detail sm:bg-color_sec sm:p-6 sm:shadow-lg";
   return (
     <>
       {/* Spec A1 order: Chơi tiếp, then today's challenge, then the need shelves. */}
       {continueGames.length > 0 ? (
-        <div className={`${box} mb-6 sm:mb-8`}>
+        <div className={`${box} mb-5 sm:mb-8`}>
           {/* Owner 17/12/2026: one row only, ‹/› underneath when there are more. */}
           <GameRail
+            bleed
             pagerBelow
             id="continue"
             title={t("home.shelf.continue")}
@@ -163,9 +185,10 @@ export function HomeShelves({
           />
         </div>
       ) : null}
-      {daily ? <div className="mb-6 sm:mb-8">{daily}</div> : null}
+      {daily ? <div className="mb-5 sm:mb-8">{daily}</div> : null}
       <div className={box}>
         <GameRail
+            bleed
             gridOnLaptop
           id="top10"
           title={t("home.top10")}
@@ -175,24 +198,27 @@ export function HomeShelves({
           ranked
         />
         <GameRail
+            bleed
             gridOnLaptop
           id="together"
           title={t("home.together")}
           subtitle={t("home.togetherSub")}
-          games={lobby.together}
+          games={spread.together}
           onOpen={track("together")}
         />
-        {last && because.length >= SHELF_MIN ? (
+        {last && showBecause ? (
           <GameRail
+            bleed
             gridOnLaptop
             id="because"
             title={t("home.because", { game: last.title })}
-            games={because}
+            games={spread.because}
             onOpen={track("because")}
           />
         ) : null}
-        {shelves.map((shelf) => (
+        {spread.shelves.map((shelf) => (
           <GameRail
+            bleed
             gridOnLaptop
             key={shelf.id}
             id={shelf.id}
@@ -203,8 +229,9 @@ export function HomeShelves({
             onOpen={track(shelf.id)}
           />
         ))}
-        {lobby.rows.map((row) => (
+        {spread.rows.map((row) => (
           <GameRail
+            bleed
             gridOnLaptop
             key={row.category}
             id={row.category}
