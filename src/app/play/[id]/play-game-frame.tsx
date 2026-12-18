@@ -128,12 +128,42 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const [theater, setTheater] = useState(false);
     const [nativeFull, setNativeFull] = useState(false);
     useScrollLock(theater);
+    /**
+     * A phone turned sideways (owner 18/12/2026, Mr Santa Run 2): the screen is
+     * ~340-430px tall and the site bar alone takes ~250px, so the game was
+     * hidden under it. Turning the phone now puts the game alone on the screen,
+     * as the "Toàn màn hình" button does. Theater, not the Fullscreen API: a
+     * rotation is not a tap, so browsers refuse real fullscreen there, and
+     * iPhone Safari has none for a page element. Turning back upright leaves it;
+     * ✕ leaves it until the next turn.
+     */
+    const autoTheater = useRef<'off' | 'on' | 'dismissed' | 'manual'>('off');
+    useEffect(() => {
+        const query = window.matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 500px)');
+        const apply = () => {
+            if (query.matches) {
+                if (autoTheater.current !== 'off') return;
+                const doc = document as Document & { webkitFullscreenElement?: Element | null };
+                if (document.fullscreenElement || doc.webkitFullscreenElement) return;
+                autoTheater.current = 'on';
+                setTheater(true);
+            } else if (autoTheater.current !== 'manual') {
+                // Only the turn's own theater closes; one the player opened with the button stays.
+                if (autoTheater.current === 'on') setTheater(false);
+                autoTheater.current = 'off';
+            }
+        };
+        apply();
+        query.addEventListener('change', apply);
+        return () => query.removeEventListener('change', apply);
+    }, []);
     const fullscreen = () => {
         const el = stageRef.current as (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void }) | null;
         if (!el) return;
         renewAwake();
         const doc = document as Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
         if (theater) {
+            autoTheater.current = autoTheater.current === 'on' ? 'dismissed' : 'off';
             setTheater(false);
             return;
         }
@@ -144,12 +174,16 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         }
         session.track('fullscreen', { gameSlug: game.id });
         const request = el.requestFullscreen?.bind(el) ?? el.webkitRequestFullscreen?.bind(el);
-        if (!request) return setTheater(true);
+        const cover = () => {
+            autoTheater.current = 'manual';
+            setTheater(true);
+        };
+        if (!request) return cover();
         try {
             const done = request();
-            if (done && typeof done.then === 'function') done.then(lockCurrentOrientation).catch(() => setTheater(true));
+            if (done && typeof done.then === 'function') done.then(lockCurrentOrientation).catch(cover);
         } catch {
-            setTheater(true);
+            cover();
         }
     };
     /**
@@ -175,7 +209,11 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     }, []);
     useEffect(() => {
         if (!theater) return;
-        const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setTheater(false);
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            autoTheater.current = autoTheater.current === 'on' ? 'dismissed' : 'off';
+            setTheater(false);
+        };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
     }, [theater]);

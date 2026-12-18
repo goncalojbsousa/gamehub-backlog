@@ -144,6 +144,43 @@ for (const engine of ENGINES) {
                     }
                 });
 
+                test('game page: turning the phone sideways puts the game alone on the screen', async () => {
+                    // Owner 18/12/2026 (Mr Santa Run 2): sideways, the site bar hid the game.
+                    const { page, context, errors } = await phonePage(browser, phone);
+                    const stage = () =>
+                        page.evaluate(() => {
+                            const el = document.querySelector('[data-testid="game-stage"]');
+                            const r = el.getBoundingClientRect();
+                            return { theater: el.dataset.theater === 'on', box: [r.left, r.top, r.width, r.height].map(Math.round), screen: [innerWidth, innerHeight] };
+                        });
+                    try {
+                        const { width, height } = phone.device.viewport;
+                        await open(page, gamePath);
+                        assert.equal((await stage()).theater, false, 'upright, the page shows as usual');
+                        await page.setViewportSize({ width: height, height: width });
+                        await page.waitForTimeout(400);
+                        const side = await stage();
+                        assert.ok(side.theater, 'sideways, the game stays under the site bar');
+                        assert.deepEqual(side.box, [0, 0, ...side.screen], 'sideways, the game does not cover the screen');
+                        assert.ok(await page.getByTestId('fullscreen-exit').isVisible(), 'no way back on screen');
+                        await page.setViewportSize({ width, height });
+                        await page.waitForTimeout(400);
+                        assert.equal((await stage()).theater, false, 'upright again, the page does not come back');
+                        // ✕ while sideways is the player's choice: the page stays until the next turn.
+                        await page.setViewportSize({ width: height, height: width });
+                        await page.waitForTimeout(400);
+                        await page.getByTestId('fullscreen-exit').click();
+                        await page.waitForTimeout(300);
+                        assert.equal((await stage()).theater, false, '✕ did not close the sideways view');
+                        assert.deepEqual(errors, []);
+                    } catch (error) {
+                        await shotOnFailure(page, `${engine}-${phone.name}-sideways`);
+                        throw error;
+                    } finally {
+                        await context.close();
+                    }
+                });
+
                 test('chat with Chíp: no keyboard on open, and the whole panel stays above the keyboard', async () => {
                     const { page, context, errors } = await phonePage(browser, phone);
                     try {
