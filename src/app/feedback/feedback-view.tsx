@@ -24,7 +24,6 @@ export function FeedbackView() {
     const ids = useId();
     const [kind, setKind] = useState<FeedbackKind>('PROBLEM');
     const [message, setMessage] = useState('');
-    const [website, setWebsite] = useState('');
     const [from, setFrom] = useState<string | null>(null);
     const [attach, setAttach] = useState(true);
     const [state, setState] = useState<State>('idle');
@@ -55,7 +54,6 @@ export function FeedbackView() {
                     page: attach ? from : null,
                     lang: locale.slice(0, 2),
                     device: deviceOf(window.innerWidth),
-                    website,
                 }),
             });
             if (res.ok) {
@@ -127,14 +125,6 @@ export function FeedbackView() {
                             <div className="mt-1 flex justify-between gap-4 text-sm text-color_text_sec">
                                 <p id={`${ids}-note`}>{c.privacy}</p>
                                 <span id={`${ids}-count`} className="shrink-0 tabular-nums">{length}/{MESSAGE_MAX}</span>
-                            </div>
-
-                            {/* A bot fills every field; a person never sees this one. */}
-                            <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                                <label>
-                                    Website
-                                    <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
-                                </label>
                             </div>
 
                             {from ? (
