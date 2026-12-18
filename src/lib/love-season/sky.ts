@@ -30,8 +30,7 @@ const pick = (list: readonly AstroEvent[], kind: AstroEvent['kind'], from: strin
 export function skyMoments(): SkyMoment[] {
     const list = computeEvents(new Date(vnMidnight(SEASON_START)), new Date(vnMidnight('2027-02-08')));
     const out: SkyMoment[] = [];
-    const solstice = pick(list, 'december-solstice', '2026-12-21', '2026-12-23');
-    if (solstice) out.push({ id: 'solstice', chapter: 1, astroId: solstice.id, kind: 'solstice', at: solstice.at, errorMin: solstice.errorMin, source: 'src/lib/astro (JPL), USNO' });
+    // No solstice moment: the event starts on 23/12, the day after it (owner, 18/12/2026).
     const perihelion = pick(list, 'perihelion', '2027-01-01', '2027-01-05');
     if (perihelion) out.push({ id: 'perihelion', chapter: 3, astroId: perihelion.id, kind: 'perihelion', at: perihelion.at, errorMin: perihelion.errorMin, source: 'src/lib/astro (JPL)' });
     // Quadrantids: the peak is short and its hour changes from year to year; the IMO calendar gives

@@ -15,9 +15,8 @@
 
   | Ngày | Tên hiển thị |
   | --- | --- |
-  | 21/12/2026 → 10/01/2027 | **Mùa Giáng Sinh** (sự kiện "Giáng Sinh 2026" 18–31/12 là phần game mỗi ngày của mùa này) |
-  | 22/12 | **Đông chí · Đêm dài nhất năm** |
-  | 24/12 | **Đêm Giáng Sinh** |
+  | 18/12 → 31/12/2026 | **Mùa Giáng Sinh 2026** (14 ngày, mỗi ngày một game tuyển chọn) |
+  | 23/12/2026 → 10/01/2027 | **Đêm Giáng Sinh** (ba chặng Ánh sáng, Thương nhau, Theo ngôi sao; đêm 24/12 nằm trong chặng 1) |
   | 03/01 | **Theo ngôi sao** |
   | 06/02/2027 | **Tết** |
   | 10/02 → 27/03 | **40 ngày tử tế** |

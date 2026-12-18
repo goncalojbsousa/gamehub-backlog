@@ -2224,9 +2224,9 @@ const ja: Catalogue = {
     "play.showMore":
         "もっと見る",
     "event.xmas.title":
-        "クリスマス 2026",
+        "クリスマスシーズン 2026",
     "event.xmas.subtitle":
-        "12月18日から31日までの14日間、毎日ひとつの厳選ゲーム。フレンドグループと遊んでクリスマス 2026 バッジを手に入れよう。",
+        "12月18日から31日までの14日間、毎日ひとつの厳選ゲーム。フレンドグループと遊んでクリスマスシーズン 2026 バッジを手に入れよう。",
     "event.phase.upcoming":
         "あと{n}日で開始",
     "event.phase.live":
@@ -2248,9 +2248,9 @@ const ja: Catalogue = {
     "event.daysDone":
         "{n}/{total}日達成",
     "event.badgeProgress":
-        "{target}日チャレンジを達成するとクリスマス 2026 バッジがもらえます",
+        "{target}日チャレンジを達成するとクリスマスシーズン 2026 バッジがもらえます",
     "event.badgeEarned":
-        "クリスマス 2026 バッジを獲得しました",
+        "クリスマスシーズン 2026 バッジを獲得しました",
     "event.rules.title":
         "ポイントのルール",
     "event.rules.challenge":
@@ -2272,9 +2272,9 @@ const ja: Catalogue = {
     "event.boards.you":
         "あなた",
     "event.banner.upcoming":
-        "クリスマス 2026 まであと{n}日：14日間で14の厳選ゲーム",
+        "クリスマスシーズン 2026 まであと{n}日：14日間で14の厳選ゲーム",
     "event.banner.live":
-        "クリスマス 2026 開催中：{day}/{total}日目",
+        "クリスマスシーズン 2026 開催中：{day}/{total}日目",
     "event.banner.cta":
         "イベントを見る",
     "event.ended.note":
@@ -2282,9 +2282,9 @@ const ja: Catalogue = {
     "event.error":
         "イベントを読み込めませんでした。数分後にもう一度お試しください。",
     "badge.christmas2026.name":
-        "クリスマス 2026",
+        "クリスマスシーズン 2026",
     "badge.christmas2026.desc":
-        "クリスマス 2026 期間中に{target}日チャレンジを達成",
+        "クリスマスシーズン 2026 期間中に{target}日チャレンジを達成",
     "adm.tabGrowth":
         "成長",
     "growth.weekly":
@@ -5141,11 +5141,11 @@ const ja: Catalogue = {
     "love.sources":
         "出典",
     "love.sources.body":
-        "冬至・近日点・日食の時刻：空のお約束のコードで計算（NASA JPL の軌道要素、NASA GSFC の日食表）。流星群：IMO カレンダー。",
+        "近日点・日食の時刻：空のお約束のコードで計算（NASA JPL の軌道要素、NASA GSFC の日食表）。流星群：IMO カレンダー。",
     "badge.loveSeason.name":
-        "クリスマスシーズン",
+        "クリスマスイブ",
     "badge.loveSeason.desc":
-        "「クリスマスシーズン」の3章をすべて達成（2026/12/21〜2027/1/10）。",
+        "「クリスマスイブ」の3章をすべて達成（2026/12/23〜2027/1/10）。",
     "love.quiz.prompt":
         "まちがいはどれ？",
     "love.quiz.today":
@@ -5171,11 +5171,11 @@ const ja: Catalogue = {
     "love.quiz.langNote":
         "問題はベトナム語と英語です。",
     "love.kicker":
-        "イベント 12/21〜1/10",
+        "イベント 12/23〜1/10",
     "love.title":
-        "クリスマスシーズン",
+        "クリスマスイブ",
     "love.tagline":
-        "冬至から1月10日までの3週間。毎週、友だちや家族といっしょにひとつ良いことを：明かりを灯す、思いやる、空を見上げる。",
+        "12/23から1/10までの3章。各章で友だちや家族といっしょにひとつ良いことを：明かりを灯す、思いやる、空を見上げる。",
     "love.welcome":
         "だれでも参加できます。",
     "love.diagram":
@@ -5193,7 +5193,7 @@ const ja: Catalogue = {
     "love.ch1.title":
         "ひかり",
     "love.ch1.days":
-        "冬至・1年でいちばん長い夜（12/22）・クリスマスイブ（12/24）",
+        "クリスマスイブ（12/24）",
     "love.ch1.goal":
         "どのゲームでも1回遊ぶと光が1つ灯ります。1人1日{cap}つまで（クリスマスイベントのゲームも数えます）。光が集まると、グループの星の星と明かりが灯ります。",
     "love.ch1.message":
@@ -5229,19 +5229,19 @@ const ja: Catalogue = {
     "love.noGroup":
         "今はひとりで参加中。友だちや家族とグループをつくって、いっしょに灯そう。",
     "love.done.title":
-        "クリスマスシーズン、達成",
+        "クリスマスイブ、達成",
     "love.done.body":
-        "「クリスマスシーズン」バッジを獲得。3章すべて終えたグループの地球には星 ⭐ が灯ります。",
+        "「クリスマスイブ」バッジを獲得。3章すべて終えたグループの地球には星 ⭐ が灯ります。",
     "love.decor":
-        "クリスマスシーズンの星",
+        "クリスマスイブの星",
     "love.next.title":
         "またね：テト元日の夜",
     "love.share":
         "この章をシェア",
     "love.shareText":
-        "Game9K の「クリスマスシーズン」で「{name}」を達成！",
+        "Game9K の「クリスマスイブ」で「{name}」を達成！",
     "love.banner.before":
-        "冬至の夜スタート（12/21）",
+        "12/23スタート",
     "love.banner.open":
         "イベントを見る",
     "love.group.open":
@@ -5249,13 +5249,13 @@ const ja: Catalogue = {
     "love.quiz.closed":
         "「星をたどって」は終了。やった日の解説を読み返せます。",
     "love.daily":
-        "クリスマスシーズンの毎日のゲーム",
+        "クリスマスシーズン 2026 の毎日のゲーム",
     "love.daily.body":
         "12/18〜31：毎日ひとつ選ばれたゲーム、専用バッジつき。そこで遊んだ回数も「ひかり」の章の光になります。",
     "love.daily.open":
         "今日のゲームを見る",
     "love.season.link":
-        "クリスマスシーズンの一部：ひかり・思いやる・星をたどって",
+        "クリスマスイブの一部：ひかり・思いやる・星をたどって",
     "badge.orbitKeeper.name":
         "軌道マスター",
     "badge.orbitKeeper.desc":
@@ -5423,7 +5423,7 @@ const ja: Catalogue = {
     "search.plan.linkJourney":
         "🪐 太陽系の旅",
     "search.plan.linkSeason":
-        "🎄 クリスマスシーズン",
+        "🎄 クリスマスイブ",
     "search.plan.scienceTitle":
         "本物の科学に協力してみる？",
     "search.plan.scienceNote":

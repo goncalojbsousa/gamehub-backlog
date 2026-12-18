@@ -95,8 +95,8 @@ export const CHRISTMAS_2026: SeasonalEvent = {
         badgeEarned: 'event.badgeEarned',
     },
     meta: {
-        title: 'Giáng Sinh 2026 — Game9K',
-        description: '14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12/2026. Chơi cùng nhóm bạn, nhận huy hiệu Giáng Sinh 2026.',
+        title: 'Mùa Giáng Sinh 2026 — Game9K',
+        description: '14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12/2026. Chơi cùng nhóm bạn, nhận huy hiệu Mùa Giáng Sinh 2026.',
     },
 };
 

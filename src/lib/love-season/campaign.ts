@@ -1,10 +1,10 @@
 /**
- * Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md; chủ dự án duyệt 17/12/2026; luật
+ * Sự kiện "Đêm Giáng Sinh", tên cũ "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md; chủ dự án duyệt 17/12/2026; luật
  * A6). Pure rules, safe on the client: the calendar, the three chapters, what each asks, and the
  * real sky moments that go with them.
  *
- * Three weeks from the December solstice to the end of the Christmas season, one good thing to do
- * together each week: light up (Ánh sáng), love by doing (Thương nhau), follow the star (Theo ngôi
+ * From 23/12 to the end of the Christmas season (owner, 18/12/2026: renamed and moved from
+ * 21/12), one good thing to do together in each of three chapters: light up (Ánh sáng), love by doing (Thương nhau), follow the star (Theo ngôi
  * sao). Everyone is invited, Christian or not. Progress counts what people do, never belief: no
  * question about belief, nothing for religious practice, no verbatim quotation. Free; rewards
  * are badges and decorations only; nothing left to chance; nobody has to be awake at a given minute.
@@ -18,7 +18,7 @@ export const SEASON_SLUG = 'mua-giang-sinh';
 export const SEASON_PATH = `/events/${SEASON_SLUG}`;
 
 /** First and last day, Vietnam time, inclusive. */
-export const SEASON_START = '2026-12-21';
+export const SEASON_START = '2026-12-23';
 export const SEASON_END = '2027-01-10';
 /** The home and /events banners show from this day to the last day. */
 export const SEASON_ANNOUNCE = '2026-12-18';
@@ -38,7 +38,7 @@ export interface Chapter {
 }
 
 export const CHAPTERS: readonly Chapter[] = [
-    { n: 1, key: 'light', start: '2026-12-21', end: '2026-12-27', icon: '🕯️' },
+    { n: 1, key: 'light', start: '2026-12-23', end: '2026-12-27', icon: '🕯️' },
     { n: 2, key: 'love', start: '2026-12-28', end: '2027-01-02', icon: '🤝' },
     { n: 3, key: 'star', start: '2027-01-03', end: '2027-01-10', icon: '⭐' },
 ];
