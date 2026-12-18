@@ -1,6 +1,6 @@
 # 09 · Brief logo và bộ nhận diện: hướng A "Ngôi sao chạm"
 
-**Trạng thái:** chủ dự án duyệt hướng A ngày 17/12/2026. Đang chờ designer phác thảo. Logo hiện tại (`public/logo.png`, ô vuông tím "9K") vẫn dùng cho tới khi bản mới được duyệt.
+**Trạng thái:** chủ dự án duyệt hướng A ngày 17/12/2026. Bản phác 1 (có thêm chữ K theo yêu cầu của chủ dự án ngày 18/12) ở [`docs/brand/`](../brand/README.md), chờ duyệt. Logo hiện tại (`public/logo.png`, ô vuông tím "9K") vẫn dùng cho tới khi bản mới được duyệt.
 **Bản đầy đủ gửi designer:** https://claude.ai/artifact/Ry2C5UpNfEagCUbL2c1TxT (10 mục: tóm tắt, tông giọng, logo, màu, chữ, biến thể mùa và Chíp, sản phẩm giao, điều cấm, quy trình duyệt, prompt AI).
 
 ## Tông giọng
