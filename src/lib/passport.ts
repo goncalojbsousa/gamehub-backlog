@@ -12,7 +12,9 @@
  *
  * Deliberately absent, per the charter: leaderboards, comparison with other
  * players, red/streak-loss states, timers pressuring a return. Every badge
- * only ever says where THIS child has got to.
+ * only ever says where THIS player has got to, and counts things done
+ * (plans played, stages played together, plans sent on): never a quiz, never
+ * belief (rule "Làm theo, không chỉ nói").
  */
 
 import { loadAllProgress, type PlanProgress } from './gamePlanProgress';
@@ -20,7 +22,7 @@ import { parseIntent } from './gamePlanIntent';
 import type { TranslationKey } from '@/src/constants/translations';
 
 export interface PassportBadge {
-    id: 'starter' | 'math' | 'friend' | 'listener' | 'creator' | 'messenger';
+    id: 'starter' | 'care' | 'together' | 'friend' | 'math' | 'listener' | 'creator' | 'messenger';
     nameKey: TranslationKey;
     descKey: TranslationKey;
     unlocked: boolean;
@@ -37,7 +39,9 @@ export interface PassportData {
     /** Successful share / send-to-parents copies. */
     shares: number;
     /** Completed plans whose intent carries each axis. */
-    axisCounts: Record<'math' | 'friendship' | 'listening' | 'creativity', number>;
+    axisCounts: Record<'math' | 'friendship' | 'listening' | 'creativity' | 'care', number>;
+    /** Stages played together with someone, over every plan (a deed, not a score). */
+    togetherStages: number;
     badges: PassportBadge[];
 }
 
@@ -95,10 +99,15 @@ export function computePassport(): PassportData {
             countAxis(completed.map((r) => r.progress), 'friendship'),
         listening: countAxis(completed.map((r) => r.progress), 'listening'),
         creativity: countAxis(completed.map((r) => r.progress), 'creativity'),
+        care: countAxis(completed.map((r) => r.progress), 'care'),
     };
+    const togetherStages = records.reduce((sum, r) => sum + (r.progress.together?.length ?? 0), 0);
 
     const defs: Array<Pick<PassportBadge, 'id' | 'nameKey' | 'descKey' | 'target'> & { value: number }> = [
         { id: 'starter', nameKey: 'passport.badge1Name', descKey: 'passport.badge1Desc', target: 1, value: completed.length },
+        // The mission's two halves first: caring for the world, loving one another.
+        { id: 'care', nameKey: 'passport.badgeCareName', descKey: 'passport.badgeCareDesc', target: 3, value: axisCounts.care },
+        { id: 'together', nameKey: 'passport.badgeTogetherName', descKey: 'passport.badgeTogetherDesc', target: 3, value: togetherStages },
         { id: 'math', nameKey: 'passport.badge2Name', descKey: 'passport.badge2Desc', target: 5, value: axisCounts.math },
         { id: 'friend', nameKey: 'passport.badge3Name', descKey: 'passport.badge3Desc', target: 5, value: axisCounts.friendship },
         { id: 'listener', nameKey: 'passport.badge4Name', descKey: 'passport.badge4Desc', target: 3, value: axisCounts.listening },
@@ -115,5 +124,5 @@ export function computePassport(): PassportData {
         unlocked: value >= target,
     }));
 
-    return { plans: records.length, completed: completed.length, shares, axisCounts, badges };
+    return { plans: records.length, completed: completed.length, shares, axisCounts, togetherStages, badges };
 }

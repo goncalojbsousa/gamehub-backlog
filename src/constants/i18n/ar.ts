@@ -1128,7 +1128,7 @@ const ar: Catalogue = {
     "search.arcadeHeading":
         "ألعاب للعب فورًا ({count})",
     "search.plan.heading":
-        "خطة اللعب المخصصة",
+        "خطة لعب من 3 مراحل",
     "search.plan.forTerm":
         "لـ: {term}",
     "search.plan.stage1":
@@ -1142,7 +1142,7 @@ const ar: Catalogue = {
     "search.plan.stage3":
         "المرحلة 3 — التطبيق والتواصل",
     "search.plan.stage3Desc":
-        "5 دقائق · مهمة خفيفة تنتهي ببطاقة لقطات قابلة للمشاركة",
+        "5 دقائق · ختام هادئ، ومع أحد إن أمكن",
     "search.plan.stageMinutes":
         "{minutes} دقائق",
     "search.plan.start":
@@ -1151,24 +1151,18 @@ const ar: Catalogue = {
         "مشاركة هذه الخطة",
     "search.plan.copied":
         "تم نسخ الرابط!",
-    "search.plan.familyTipTitle":
-        "تأمّل:",
-    "search.plan.familyTip":
-        "أي تحدٍّ في ألعاب اليوم تطلّب منك أكبر قدر من الصبر؟",
     "search.plan.empty":
         "لا توجد إشارة كافية لبناء خطة بعد — صف هدفك بوضوح أكبر.",
     "search.plan.badge":
         "إنشاء خطة لعب من هذا الوصف →",
-    "search.plan.verseCard":
-        "بطاقة النور · {ref}",
     "search.plan.pick1":
         "لعب فوري، الشاشة الأولى قابلة للفوز تقريبًا دائمًا",
     "search.plan.pick2":
         "يطابق المهارات المذكورة في وصفك",
     "search.plan.pick3":
-        "دافئ وإبداعي — خاتمة هادئة للجلسة",
+        "هادئة ولطيفة لختام الجلسة",
     "search.plan.privacy":
-        "تعمل الاقتراحات على جهازك — لا تغادر أي بيانات هاتفك.",
+        "مختارة من فهرس الألعاب المنتقاة: الهدف نفسه يعطي الخطة نفسها دائمًا، فيرى من تشاركه الرابط ما تراه بالضبط. علامات ✓ تبقى على هذا الجهاز؛ سجّل الدخول للاحتفاظ بها على كل الأجهزة.",
     "search.plan.progressChip":
         "{done}/{total} مراحل",
     "search.plan.continueStage":
@@ -1178,9 +1172,9 @@ const ar: Catalogue = {
     "search.plan.completeSub":
         "{minutes} دقيقة ممتعة — اكتملت المراحل الثلاث.",
     "search.plan.actionTitle":
-        "طبّقه في الحياة:",
+        "شيء تفعله بعد ذلك:",
     "search.plan.sendParents":
-        "أرسل إلى صديق",
+        "أرسل إلى شخص قريب",
     "search.plan.backToPlan":
         "العودة إلى الخطة",
     "search.plan.sharedLabel":
@@ -1190,7 +1184,7 @@ const ar: Catalogue = {
     "play.planBar.stage":
         "المرحلة {n}/3",
     "play.planBar.done":
-        "اكتمل ✓",
+        "اكتمل",
     "play.planBar.back":
         "العودة إلى الخطة",
     "nav.passport":
@@ -1216,7 +1210,7 @@ const ar: Catalogue = {
     "passport.badge1Desc":
         "أكمل رحلتك الأولى (3/3 مراحل)",
     "passport.badge2Name":
-        "ساحر الأرقام",
+        "صديق الأرقام",
     "passport.badge2Desc":
         "5 رحلات بمحور الرياضيات",
     "passport.badge3Name":
@@ -1226,11 +1220,11 @@ const ar: Catalogue = {
     "passport.badge4Name":
         "المستمع الجيد",
     "passport.badge4Desc":
-        "3 رحلات بمحور الإصغاء (Lc 11,28)",
+        "3 خطط بمحور الإصغاء",
     "passport.badge5Name":
         "المبدع",
     "passport.badge5Desc":
-        "3 رحلات بمحور الإبداع (St 1,27)",
+        "3 خطط بمحور الإبداع",
     "passport.badge6Name":
         "الرسول",
     "passport.badge6Desc":
@@ -3268,7 +3262,7 @@ const ar: Catalogue = {
     "s12.about.original":
         "وصف الناشر الأصلي (بالإنجليزية)",
     "s12.strip.level":
-        "المستوى {level} · {xp} XP",
+        "المستوى {level} · {title} · {xp} XP",
     "s12.strip.best":
         "أفضل نتيجة لك: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5378,70 @@ const ar: Catalogue = {
         "لعبة عشوائية",
     "footer.backToTop":
         "العودة إلى الأعلى",
+    "level.title.1":
+        "بذرة",
+    "level.title.2":
+        "برعم أخضر",
+    "level.title.3":
+        "متدرّب",
+    "level.title.4":
+        "مستكشف",
+    "level.title.5":
+        "بستاني",
+    "level.title.6":
+        "موقد المصابيح",
+    "level.title.7":
+        "مرشد الطريق",
+    "level.title.8":
+        "نجم ساطع",
+    "level.title.9":
+        "زارع النور",
+    "level.pair":
+        "المستوى {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP للوصول إلى المستوى {level} · {title}",
+    "level.max":
+        "أعلى مستوى. شكرًا لأنك تزرع النور!",
+    "level.path":
+        "طريق زارع النور: 9 مستويات",
+    "level.from":
+        "من {xp} XP",
+    "search.plan.readyLine":
+        "خطة من 3 مراحل جاهزة لهذا الهدف، أسفل الصفحة مباشرة.",
+    "search.plan.pick3Together":
+        "لاعبان على جهاز واحد: ادعُ شخصًا قريبًا",
+    "search.plan.playedTogether":
+        "👥 لعبنا معًا",
+    "search.plan.togetherTitle":
+        "افعلوها معًا:",
+    "search.plan.togetherTip":
+        "ادعُ أحد أفراد العائلة أو صديقًا للعب مرحلة معك، ثم اضغط «لعبتُ مع أحد» في شريط المرحلة.",
+    "search.plan.togetherTipPair":
+        "المرحلة 3 لعبة لشخصين على جهاز واحد: ادعُ أحدًا من البيت للعب معك.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 مجموعة العائلة",
+    "search.plan.linkJourney":
+        "🪐 رحلة المجموعة الشمسية",
+    "search.plan.linkSeason":
+        "🎄 موسم الميلاد",
+    "search.plan.scienceTitle":
+        "هل تريد المساهمة في علم حقيقي؟",
+    "search.plan.scienceNote":
+        "ألعاب التعلّم في Game9K تستخدم نماذج مبسّطة ولا تُستخدم في البحث. أما Foldit وEterna وPhylo فهي ألعاب علم المواطن الحقيقية: يستخدم العلماء حلول اللاعبين. المواقع بالإنجليزية.",
+    "search.plan.actionTip":
+        "علّم شخصًا قريبًا لعبتك المفضّلة من الخطة، ثم العبا جولة معًا.",
+    "play.planBar.together":
+        "👥 لعبتُ مع أحد",
+    "play.planBar.close":
+        "إخفاء شريط المرحلة",
+    "passport.badgeCareName":
+        "راعي العالم",
+    "passport.badgeCareDesc":
+        "3 خطط عن رعاية الطبيعة أو الأرض أو الصحة",
+    "passport.badgeTogetherName":
+        "معًا أفضل",
+    "passport.badgeTogetherDesc":
+        "العب 3 مراحل مع العائلة أو الأصدقاء",
 };
 
 export default ar;

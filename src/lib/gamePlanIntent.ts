@@ -6,7 +6,11 @@ import type { TranslationKey } from '@/src/constants/translations';
  * components. `gamePlan.ts` (server only) builds the plan over the catalogue.
  *
  * Intent-to-Game-Plan (charter §8.1): turn a free-text goal — a learning
- * outcome, a Bible verse, a family context — into a 3-stage playable plan.
+ * outcome, a way of caring for the world, a family or friends context — into
+ * a 3-stage playable plan. Mission (docs/quy-tac/01-san-pham.md): "Chung tay
+ * chăm sóc thế giới con người được trao tặng, và thương yêu nhau", so two axes
+ * carry it directly: `care` (nature, the planet, animals, health) and
+ * `friendship`/`sharing`/`forgiveness` (playing together, helping, kindness).
  *
  * Deliberately NOT a model call. The charter's commitment #5 says AI on
  * Game9K exists only to suggest learning paths, and the first version has to
@@ -32,7 +36,11 @@ export const SKILL_KEYWORDS: Record<string, string[]> = {
     math: ['so hoc', 'toan hoc', 'tuong phan', 'cuu chuong', 'cua chuong', 'tinh nham', 'cong tru', 'nhan chia', 'dem so', 'number', 'math', 'multiplication', 'division', 'subtraction', 'addition', 'calculat', 'arithmetic', 'counting', '2048'],
     logic: ['giai do', 'tri tue', 'suy luan', 'logic', 'puzzle', 'brain', 'reason', 'strateg', 'riddle'],
     language: ['chu cai', 'ngon ngu', 'doc hieu', 'viet van', 'spelling', 'reading', 'writing', 'alphabet', 'vocab', 'english', 'tieng anh', 'word'],
-    science: ['khoa hoc', 'vu tru', 'thi nghiem', 'thien nhien', 'science', 'space', 'experiment', 'physics', 'chemistry', 'biology', 'nature'],
+    science: ['khoa hoc', 'vu tru', 'thi nghiem', 'thien nhien', 'thien van', 'he mat troi', 'science', 'space', 'experiment', 'physics', 'chemistry', 'biology', 'nature', 'astronom', 'solar'],
+    // Citizen science (Foldit, Eterna, Phylo): the only games where "góp sức
+    // cho khoa học" is true. The plan links to them, it never claims our own
+    // learning games contribute to research.
+    citizenScience: ['khoa hoc cong dan', 'gop suc cho khoa hoc', 'protein', 'gap chuoi', 'foldit', 'eterna', 'phylo', 'citizen science', 'folding'],
     focus: ['tap trung', 'chu y', 'concentration', 'focus', 'attention'],
     patience: ['kien nhan', 'cham chi', 'patience', 'persever', 'diligence'],
     creativity: ['sang tao', 've danh', 'mau sac', 'trang tri', 'nau an', 'creative', 'creativity', 'drawing', 'paint', 'design', 'decorate', 'cooking'],
@@ -40,19 +48,34 @@ export const SKILL_KEYWORDS: Record<string, string[]> = {
 };
 
 export const VIRTUE_KEYWORDS: Record<string, string[]> = {
+    // Mission, first half: caring for the world we were given.
+    care: ['cham soc', 'moi truong', 'trong cay', 'cay xanh', 'rac thai', 'tai che', 'dong vat', 'thu cung', 'dai duong', 'bien ca', 'khi hau', 'trai dat', 'hanh tinh', 'suc khoe', 'bao ve', 'environment', 'recycl', 'ecolog', 'planet', 'earth', 'animal', 'ocean', 'garden', 'farm', 'plant', 'climate', 'health', 'doctor', 'nurse', 'clean'],
     courage: ['can dam', 'an hung', 'courage', 'brave', 'daring', 'hero'],
-    forgiveness: ['tha thu', 'nhan ai', 'tu te', 'forgive', 'mercy', 'kindness'],
-    sharing: ['chia se', 'hao phong', 'sharing', 'generous'],
-    friendship: ['ban be', 'tinh ban', 'hop tac', 'gia dinh', 'con cai', 'cuoi tuan', 'friend', 'teamwork', 'cooperat', 'family', 'children', 'weekend'],
-    peace: ['binh an', 'thu giang', 'peace', 'calm', 'serene'],
-    listening: ['lang nghe', 'nghe loi', 'listen', 'obedien'],
+    // Mission, second half: loving one another, shown by what people do.
+    forgiveness: ['tha thu', 'nhan ai', 'tu te', 'tot bung', 'forgive', 'mercy', 'kindness', 'kind'],
+    sharing: ['chia se', 'hao phong', 'giup ban', 'giup do', 'tang qua', 'sharing', 'generous', 'help'],
+    friendship: ['ban be', 'tinh ban', 'hop tac', 'gia dinh', 'con cai', 'cuoi tuan', 'thuong yeu', 'yeu thuong', 'thuong nhau', 'choi cung', 'nguoi than', 'ong ba', 'bo me', 'anh chi em', 'friend', 'teamwork', 'cooperat', 'family', 'children', 'weekend', 'together'],
+    peace: ['binh an', 'thu gian', 'thu giang', 'peace', 'calm', 'serene', 'relax'],
+    listening: ['lang nghe', 'listen'],
 };
 
-/** Verse reference → the virtue/skill axes it activates (charter §8.1, 4 pillars). */
+/**
+ * Reference typed by the player → the axes it activates.
+ *
+ * Kept on the understanding side only (decision 18/12/2026, rule "Làm theo,
+ * không chỉ nói" in docs/quy-tac/01): someone who types "St 2,15" gets a plan
+ * about caring for the world instead of an empty one, but no reference, verse
+ * text or book name is ever written back on the page, the share card or the
+ * badges. The only text shown is what the player typed themself.
+ */
 const VERSE_MAP: Record<string, string[]> = {
     'st 1,27': ['creativity'],
+    'st 2,15': ['care'],
     'lc 11,28': ['focus', 'listening'],
     'mt 22,37': ['sharing', 'friendship'],
+    'ga 13,34': ['friendship', 'sharing'],
+    'ga 15,12': ['friendship', 'sharing'],
+    'lc 10,37': ['sharing', 'forgiveness'],
     'pl 4,8': ['peace', 'listening'],
 };
 
@@ -62,6 +85,8 @@ export const CATEGORY_AFFINITY: Record<string, PlayComboCategoryId[]> = {
     logic: ['puzzle', '2048', 'memory'],
     language: ['quiz', 'puzzle'],
     science: ['puzzle', 'arcade'],
+    citizenScience: ['puzzle'],
+    care: ['girls', 'puzzle'],
     focus: ['puzzle', 'memory', 'match3'],
     patience: ['puzzle', 'memory', 'match3'],
     creativity: ['girls', 'arcade', 'match3'],
@@ -79,7 +104,7 @@ export const WARMUP_CATEGORIES: PlayComboCategoryId[] = ['arcade', '2048', 'matc
 export const CLOSING_CATEGORIES: PlayComboCategoryId[] = ['girls', 'adventure', 'platform', 'quiz'];
 
 export interface VerseRef {
-    /** Display form, e.g. "Lc 11,28". */
+    /** Normalised form, e.g. "Lc 11,28". Internal only: never rendered (rule "Làm theo, không chỉ nói"). */
     ref: string;
     axes: string[];
 }
@@ -97,7 +122,7 @@ export interface GameIntent {
 export interface PlanPick {
     game: PlayComboGame;
     /** i18n key for the one-line reason shown under the title. */
-    reasonKey: 'search.plan.pick1' | 'search.plan.pick2' | 'search.plan.pick3';
+    reasonKey: 'search.plan.pick1' | 'search.plan.pick2' | 'search.plan.pick3' | 'search.plan.pick3Together';
 }
 
 export interface GamePlanStage {
@@ -109,9 +134,22 @@ export interface GamePlanStage {
     picks: PlanPick[];
 }
 
+/** A real citizen-science game, linked (never hosted) when the plan is about science or care. */
+export interface ScienceLink {
+    name: string;
+    url: string;
+}
+
 export interface GamePlan {
     intent: GameIntent;
     stages: GamePlanStage[];
+    /**
+     * Foldit / Eterna / Phylo when the goal is about science or caring for the
+     * world: the only games where "góp sức cho khoa học" may be said.
+     */
+    scienceLinks: ScienceLink[];
+    /** Stage 3 was picked from the play-together shelf (goal about family or friends). */
+    together: boolean;
     /** Deterministic fallback used only when no keyword matched at all. */
     isEmpty: boolean;
 }

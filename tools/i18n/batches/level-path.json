@@ -1,0 +1,30 @@
+{
+ "level.path": [
+  "Con đường Gieo Sáng: 9 cấp",
+  "The Light Sower's Path: 9 levels",
+  "播光之路：9 个等级",
+  "El camino del Sembrador de Luz: 9 niveles",
+  "प्रकाश बोने की राह: 9 स्तर",
+  "طريق زارع النور: 9 مستويات",
+  "Le chemin du Semeur de Lumière : 9 niveaux",
+  "O caminho do Semeador de Luz: 9 níveis",
+  "Путь сеятеля света: 9 уровней",
+  "光をまく道：9つのレベル",
+  "빛을 뿌리는 길: 9단계",
+  "Il cammino del Seminatore di Luce: 9 livelli"
+ ],
+ "level.from": [
+  "từ {xp} XP",
+  "from {xp} XP",
+  "{xp} XP 起",
+  "desde {xp} XP",
+  "{xp} XP से",
+  "من {xp} XP",
+  "dès {xp} XP",
+  "a partir de {xp} XP",
+  "от {xp} XP",
+  "{xp} XP から",
+  "{xp} XP부터",
+  "da {xp} XP"
+ ]
+}

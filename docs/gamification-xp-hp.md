@@ -49,7 +49,7 @@ A first, deliberately small ruleset that maps onto what Game9K already stores
 | Set a game to **Tạm dừng** | 0 | 0 | neutral — pausing is a valid choice |
 | Skip a day with no activity | 0 | −1 (floor 0) | never below 0, and never blocks play |
 
-- **Levels**: `level = floor(sqrt(totalXp / 25)) + 1` (the simple curve the open-source
+- **Levels** (superseded 18/12/2026 by nine titled levels, see `LEVEL_FLOORS` in `src/lib/gamification/rules.ts`): `level = floor(sqrt(totalXp / 25)) + 1` (the simple curve the open-source
   trackers use) — fast early levels, slow later ones; store `totalXp` denormalised and
   rebuild it from the ledger.
 - **HP as energy, not as a penalty**: 5 hearts, one lost per *abandoned* session

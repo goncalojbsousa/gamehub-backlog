@@ -1128,7 +1128,7 @@ const fr: Catalogue = {
     "search.arcadeHeading":
         "Jeux jouables tout de suite ({count})",
     "search.plan.heading":
-        "Plan de jeu personnalisé",
+        "Parcours de jeu en 3 étapes",
     "search.plan.forTerm":
         "Pour : {term}",
     "search.plan.stage1":
@@ -1142,7 +1142,7 @@ const fr: Catalogue = {
     "search.plan.stage3":
         "Étape 3 — Pratique & lien",
     "search.plan.stage3Desc":
-        "5 min · une mission douce, conclue par une Carte Highlight à partager",
+        "5 min · une fin douce, à deux si possible",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -1151,24 +1151,18 @@ const fr: Catalogue = {
         "Partager ce plan",
     "search.plan.copied":
         "Lien copié !",
-    "search.plan.familyTipTitle":
-        "À méditer :",
-    "search.plan.familyTip":
-        "Quel défi du jour vous a demandé le plus de patience ?",
     "search.plan.empty":
         "Pas encore assez de signal pour bâtir un plan — décrivez votre objectif plus précisément.",
     "search.plan.badge":
         "Créer un plan de jeu à partir de cette description →",
-    "search.plan.verseCard":
-        "Carte de Lumière · {ref}",
     "search.plan.pick1":
         "Jeu instantané, le premier écran se gagne presque toujours",
     "search.plan.pick2":
         "Correspond aux compétences de votre description",
     "search.plan.pick3":
-        "Chaleureux et créatif — une fin de session en douceur",
+        "Doux et agréable pour finir la session",
     "search.plan.privacy":
-        "Les suggestions s'exécutent sur votre appareil — aucune donnée ne quitte votre téléphone.",
+        "Choisi dans le catalogue sélectionné : un même objectif donne toujours le même parcours, donc un lien partagé montre exactement ce que vous voyez. Vos ✓ restent sur cet appareil ; connectez-vous pour les garder partout.",
     "search.plan.progressChip":
         "{done}/{total} étapes",
     "search.plan.continueStage":
@@ -1178,9 +1172,9 @@ const fr: Catalogue = {
     "search.plan.completeSub":
         "{minutes} minutes de fun — les 3 étapes sont faites.",
     "search.plan.actionTitle":
-        "À vivre au quotidien :",
+        "À faire ensuite :",
     "search.plan.sendParents":
-        "Envoyer à un ami",
+        "Envoyer à un proche",
     "search.plan.backToPlan":
         "Retour au plan",
     "search.plan.sharedLabel":
@@ -1190,7 +1184,7 @@ const fr: Catalogue = {
     "play.planBar.stage":
         "Étape {n}/3",
     "play.planBar.done":
-        "Terminé ✓",
+        "Terminé",
     "play.planBar.back":
         "Retour au plan",
     "nav.passport":
@@ -1216,7 +1210,7 @@ const fr: Catalogue = {
     "passport.badge1Desc":
         "Terminer son premier parcours (3/3 étapes)",
     "passport.badge2Name":
-        "Mage des nombres",
+        "Ami des nombres",
     "passport.badge2Desc":
         "5 parcours avec l’axe Mathématiques",
     "passport.badge3Name":
@@ -1226,11 +1220,11 @@ const fr: Catalogue = {
     "passport.badge4Name":
         "Bon auditeur",
     "passport.badge4Desc":
-        "3 parcours avec l’axe écoute (Lc 11,28)",
+        "3 parcours avec l’axe écoute",
     "passport.badge5Name":
         "Créateur",
     "passport.badge5Desc":
-        "3 parcours avec l’axe créativité (St 1,27)",
+        "3 parcours avec l’axe créativité",
     "passport.badge6Name":
         "Messager",
     "passport.badge6Desc":
@@ -3268,7 +3262,7 @@ const fr: Catalogue = {
     "s12.about.original":
         "Description d'origine de l'éditeur (en anglais)",
     "s12.strip.level":
-        "Niveau {level} · {xp} XP",
+        "Niveau {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Votre record : {score}",
     "s12.strip.noBest":
@@ -5384,6 +5378,70 @@ const fr: Catalogue = {
         "Jeu au hasard",
     "footer.backToTop":
         "Haut de page",
+    "level.title.1":
+        "Graine",
+    "level.title.2":
+        "Jeune Pousse",
+    "level.title.3":
+        "Apprenti",
+    "level.title.4":
+        "Explorateur",
+    "level.title.5":
+        "Jardinier",
+    "level.title.6":
+        "Allumeur de lampes",
+    "level.title.7":
+        "Guide",
+    "level.title.8":
+        "Étoile Brillante",
+    "level.title.9":
+        "Semeur de Lumière",
+    "level.pair":
+        "Niveau {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP pour le Niveau {level} · {title}",
+    "level.max":
+        "Niveau maximal. Merci de semer la lumière !",
+    "level.path":
+        "Le chemin du Semeur de Lumière : 9 niveaux",
+    "level.from":
+        "dès {xp} XP",
+    "search.plan.readyLine":
+        "Un parcours en 3 étapes est prêt pour cet objectif, juste en dessous.",
+    "search.plan.pick3Together":
+        "Deux joueurs sur un appareil : invitez un proche",
+    "search.plan.playedTogether":
+        "👥 Joué ensemble",
+    "search.plan.togetherTitle":
+        "À faire ensemble :",
+    "search.plan.togetherTip":
+        "Invitez un proche ou un ami à jouer une étape avec vous, puis touchez « Joué avec quelqu’un » dans la barre d’étape.",
+    "search.plan.togetherTipPair":
+        "L’étape 3 se joue à deux sur un appareil : invitez quelqu’un de la maison.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 Groupe famille",
+    "search.plan.linkJourney":
+        "🪐 Voyage dans le Système solaire",
+    "search.plan.linkSeason":
+        "🎄 Saison de Noël",
+    "search.plan.scienceTitle":
+        "Envie d’aider la vraie science ?",
+    "search.plan.scienceNote":
+        "Les jeux d’apprentissage de Game9K utilisent des modèles simples et ne servent pas à la recherche. Foldit, Eterna et Phylo sont de vrais jeux de science participative : les chercheurs utilisent les solutions des joueurs. Sites en anglais.",
+    "search.plan.actionTip":
+        "Montrez à un proche votre jeu préféré du parcours, puis jouez une partie ensemble.",
+    "play.planBar.together":
+        "👥 Joué avec quelqu’un",
+    "play.planBar.close":
+        "Masquer la barre d’étape",
+    "passport.badgeCareName":
+        "Gardien du monde",
+    "passport.badgeCareDesc":
+        "3 parcours pour prendre soin de la nature, de la Terre ou de la santé",
+    "passport.badgeTogetherName":
+        "Mieux ensemble",
+    "passport.badgeTogetherDesc":
+        "Jouer 3 étapes avec des proches ou des amis",
 };
 
 export default fr;

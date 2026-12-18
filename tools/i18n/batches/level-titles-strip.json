@@ -1,0 +1,16 @@
+{
+ "s12.strip.level": [
+  "Cấp {level} · {title} · {xp} XP",
+  "Level {level} · {title} · {xp} XP",
+  "{level} 级 · {title} · {xp} XP",
+  "Nivel {level} · {title} · {xp} XP",
+  "स्तर {level} · {title} · {xp} XP",
+  "المستوى {level} · {title} · {xp} XP",
+  "Niveau {level} · {title} · {xp} XP",
+  "Nível {level} · {title} · {xp} XP",
+  "Уровень {level} · {title} · {xp} XP",
+  "レベル{level}・{title} · {xp} XP",
+  "레벨 {level} · {title} · {xp} XP",
+  "Livello {level} · {title} · {xp} XP"
+ ]
+}

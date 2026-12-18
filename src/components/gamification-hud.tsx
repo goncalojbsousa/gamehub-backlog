@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { FaFire } from 'react-icons/fa';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { levelProgress } from '@/src/lib/gamification/rules';
+import { levelProgress, levelTitleKey } from '@/src/lib/gamification/rules';
 
 /**
  * Level / XP / streak heads-up display next to the navbar.
@@ -51,8 +51,9 @@ export default function GamificationHud({ className = 'inline-flex' }: { classNa
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-color_accent/15 text-xs font-bold text-color_accent">
                     {lp.level}
                 </span>
-                <span className="hidden sm:inline">
-                    {t('gamif.hud.level')} {lp.level}
+                {/* "Cấp 3 · Người Tập Sự": the number and its title always together (owner 18/12/2026). */}
+                <span className="hidden max-w-[14rem] truncate sm:inline">
+                    {t('level.pair', { level: lp.level, title: t(levelTitleKey(lp.level)) })}
                 </span>
             </span>
             <span className="hidden items-center gap-1.5 md:flex" title={t('gamif.hud.xp')}>

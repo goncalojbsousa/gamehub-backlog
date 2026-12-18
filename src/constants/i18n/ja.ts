@@ -1128,7 +1128,7 @@ const ja: Catalogue = {
     "search.arcadeHeading":
         "すぐ遊べるゲーム（{count}）",
     "search.plan.heading":
-        "パーソナルゲームプラン",
+        "3ステージの遊びプラン",
     "search.plan.forTerm":
         "対象: {term}",
     "search.plan.stage1":
@@ -1142,7 +1142,7 @@ const ja: Catalogue = {
     "search.plan.stage3":
         "ステージ3 — 実践とつながり",
     "search.plan.stage3Desc":
-        "5分 · 軽いミッション、シェアできるハイライトカードで締めくくり",
+        "5分 · ゆったり締めくくり。できれば誰かと一緒に",
     "search.plan.stageMinutes":
         "{minutes}分",
     "search.plan.start":
@@ -1151,24 +1151,18 @@ const ja: Catalogue = {
         "このプランを共有",
     "search.plan.copied":
         "リンクをコピーしました！",
-    "search.plan.familyTipTitle":
-        "振り返り：",
-    "search.plan.familyTip":
-        "今日のゲームで一番根気が必要だったチャレンジは？",
     "search.plan.empty":
         "まだプランを組める材料が不足 — 目標をもう少し具体的に。",
     "search.plan.badge":
         "この説明からゲームプランを作る →",
-    "search.plan.verseCard":
-        "ライトカード · {ref}",
     "search.plan.pick1":
         "すぐ遊べる、初スクリーンはほぼ必ず勝てる",
     "search.plan.pick2":
         "あなたの説明のスキルに一致",
     "search.plan.pick3":
-        "温かく創造的に — 遊びをやさしく締めくくる",
+        "ゆったり楽しく、遊びを締めくくる",
     "search.plan.privacy":
-        "提案は端末内で動作 — データは電話から出ません。",
+        "厳選カタログから選びます。同じ目標なら必ず同じプランになるので、共有リンクでも同じ内容が見えます。✓ はこの端末に保存され、ログインすると全端末で残ります。",
     "search.plan.progressChip":
         "{done}/{total} ステージ",
     "search.plan.continueStage":
@@ -1178,9 +1172,9 @@ const ja: Catalogue = {
     "search.plan.completeSub":
         "{minutes}分の楽しさ — 3ステージ全部クリア。",
     "search.plan.actionTitle":
-        "暮らしの中で実践：",
+        "次にやること：",
     "search.plan.sendParents":
-        "友だちに送る",
+        "身近な人に送る",
     "search.plan.backToPlan":
         "プランに戻る",
     "search.plan.sharedLabel":
@@ -1190,7 +1184,7 @@ const ja: Catalogue = {
     "play.planBar.stage":
         "ステージ {n}/3",
     "play.planBar.done":
-        "完了 ✓",
+        "完了",
     "play.planBar.back":
         "プランに戻る",
     "nav.passport":
@@ -1216,7 +1210,7 @@ const ja: Catalogue = {
     "passport.badge1Desc":
         "最初の旅を完了（3/3ステージ）",
     "passport.badge2Name":
-        "数の魔法使い",
+        "数の友だち",
     "passport.badge2Desc":
         "数学の軸を持つ旅 5 本",
     "passport.badge3Name":
@@ -1226,11 +1220,11 @@ const ja: Catalogue = {
     "passport.badge4Name":
         "聞き上手",
     "passport.badge4Desc":
-        "傾聴の軸を持つ旅 3 本（Lc 11,28）",
+        "「聞く」軸のプランを3つ",
     "passport.badge5Name":
         "創造主",
     "passport.badge5Desc":
-        "創造の軸を持つ旅 3 本（St 1,27）",
+        "「創造」軸のプランを3つ",
     "passport.badge6Name":
         "伝令",
     "passport.badge6Desc":
@@ -3268,7 +3262,7 @@ const ja: Catalogue = {
     "s12.about.original":
         "パブリッシャーの説明（英語）",
     "s12.strip.level":
-        "レベル {level} · {xp} XP",
+        "レベル{level}・{title} · {xp} XP",
     "s12.strip.best":
         "自己ベスト：{score}",
     "s12.strip.noBest":
@@ -5384,6 +5378,70 @@ const ja: Catalogue = {
         "ランダムゲーム",
     "footer.backToTop":
         "ページの先頭へ",
+    "level.title.1":
+        "たね",
+    "level.title.2":
+        "若葉",
+    "level.title.3":
+        "見習い",
+    "level.title.4":
+        "探検家",
+    "level.title.5":
+        "庭守り",
+    "level.title.6":
+        "灯をともす人",
+    "level.title.7":
+        "道しるべ",
+    "level.title.8":
+        "輝く星",
+    "level.title.9":
+        "光をまく人",
+    "level.pair":
+        "レベル{level}・{title}",
+    "level.next":
+        "レベル{level}・{title}まで {xp} / {next} XP",
+    "level.max":
+        "最高レベル。光をまいてくれてありがとう！",
+    "level.path":
+        "光をまく道：9つのレベル",
+    "level.from":
+        "{xp} XP から",
+    "search.plan.readyLine":
+        "この目標に合わせた3ステージのプランがすぐ下にあります。",
+    "search.plan.pick3Together":
+        "1台で2人プレイ。身近な人を誘おう",
+    "search.plan.playedTogether":
+        "👥 一緒に遊んだ",
+    "search.plan.togetherTitle":
+        "一緒にやろう：",
+    "search.plan.togetherTip":
+        "家族や友だちを誘ってステージを一緒に遊び、ステージバーの「誰かと遊んだ」を押そう。",
+    "search.plan.togetherTipPair":
+        "ステージ3は1台で2人で遊ぶゲーム。家の誰かを誘おう。",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 家族グループ",
+    "search.plan.linkJourney":
+        "🪐 太陽系の旅",
+    "search.plan.linkSeason":
+        "🎄 クリスマスシーズン",
+    "search.plan.scienceTitle":
+        "本物の科学に協力してみる？",
+    "search.plan.scienceNote":
+        "Game9K の学習ゲームは単純なモデルで、研究には使われていません。Foldit・Eterna・Phylo は本物の市民科学ゲームで、科学者がプレイヤーの解を使います。サイトは英語です。",
+    "search.plan.actionTip":
+        "プランでいちばん気に入ったゲームを身近な人に教えて、一緒に1回遊ぼう。",
+    "play.planBar.together":
+        "👥 誰かと遊んだ",
+    "play.planBar.close":
+        "ステージバーを隠す",
+    "passport.badgeCareName":
+        "世界を大切にする人",
+    "passport.badgeCareDesc":
+        "自然・地球・健康を大切にするプランを3つ",
+    "passport.badgeTogetherName":
+        "いっしょに遊ぼう",
+    "passport.badgeTogetherDesc":
+        "家族や友だちと3ステージ遊ぶ",
 };
 
 export default ja;

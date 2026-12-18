@@ -1130,7 +1130,7 @@ const vi = {
     "search.arcadeHeading":
         "Game chơi ngay ({count})",
     "search.plan.heading":
-        "Lộ trình Chơi Cá nhân hóa",
+        "Lộ trình chơi 3 chặng",
     "search.plan.forTerm":
         "Dành cho: {term}",
     "search.plan.stage1":
@@ -1144,7 +1144,7 @@ const vi = {
     "search.plan.stage3":
         "Chặng 3 — Thực hành & Gắn kết",
     "search.plan.stage3Desc":
-        "5 phút · nhiệm vụ nhẹ nhàng, khép lại bằng Thẻ Highlight để chia sẻ",
+        "5 phút · khép lại nhẹ nhàng, rủ ai đó chơi cùng nếu được",
     "search.plan.stageMinutes":
         "{minutes} phút",
     "search.plan.start":
@@ -1153,24 +1153,18 @@ const vi = {
         "Chia sẻ lộ trình",
     "search.plan.copied":
         "Đã sao chép đường dẫn!",
-    "search.plan.familyTipTitle":
-        "Ngẫm lại:",
-    "search.plan.familyTip":
-        "Hôm nay thử thách nào trong game khiến bạn phải kiên nhẫn nhất?",
     "search.plan.empty":
         "Chưa đủ dữ liệu để dựng lộ trình — thử mô tả mục tiêu cụ thể hơn nhé.",
     "search.plan.badge":
         "Tạo Game Plan từ mô tả này →",
-    "search.plan.verseCard":
-        "Thẻ Ánh Sáng · {ref}",
     "search.plan.pick1":
         "Vào chơi tức thì, màn đầu gần như luôn thắng",
     "search.plan.pick2":
         "Khớp đúng kỹ năng trong mô tả của bạn",
     "search.plan.pick3":
-        "Ấm áp, sáng tạo — khép lại phiên chơi nhẹ nhàng",
+        "Nhẹ nhàng, dễ chịu, khép lại phiên chơi",
     "search.plan.privacy":
-        "Gợi ý chạy ngay trên thiết bị của bạn — không có dữ liệu nào rời khỏi điện thoại.",
+        "Lộ trình chọn từ kho game tuyển chọn: cùng mục tiêu luôn ra cùng lộ trình, gửi link là người nhận thấy đúng như bạn. Dấu ✓ lưu trên máy này, đăng nhập để giữ trên mọi máy.",
     "search.plan.progressChip":
         "{done}/{total} chặng",
     "search.plan.continueStage":
@@ -1180,9 +1174,9 @@ const vi = {
     "search.plan.completeSub":
         "{minutes} phút vui vẻ — đã đi hết 3 chặng.",
     "search.plan.actionTitle":
-        "Sống ngoài đời thực:",
+        "Việc làm tiếp:",
     "search.plan.sendParents":
-        "Gửi cho bạn bè",
+        "Gửi cho người thân",
     "search.plan.backToPlan":
         "Về lộ trình",
     "search.plan.sharedLabel":
@@ -1192,7 +1186,7 @@ const vi = {
     "play.planBar.stage":
         "Chặng {n}/3",
     "play.planBar.done":
-        "Đã chơi xong ✓",
+        "Đã chơi xong",
     "play.planBar.back":
         "Quay lại lộ trình",
     "nav.passport":
@@ -1218,7 +1212,7 @@ const vi = {
     "passport.badge1Desc":
         "Hoàn thành lộ trình đầu tiên (3/3 chặng)",
     "passport.badge2Name":
-        "Thần số học",
+        "Bạn của những con số",
     "passport.badge2Desc":
         "5 lộ trình có trục Toán",
     "passport.badge3Name":
@@ -1228,11 +1222,11 @@ const vi = {
     "passport.badge4Name":
         "Người lắng nghe",
     "passport.badge4Desc":
-        "3 lộ trình có trục lắng nghe (Lc 11,28)",
+        "3 lộ trình có trục lắng nghe",
     "passport.badge5Name":
         "Người sáng tạo",
     "passport.badge5Desc":
-        "3 lộ trình có trục sáng tạo (St 1,27)",
+        "3 lộ trình có trục sáng tạo",
     "passport.badge6Name":
         "Truyền tin",
     "passport.badge6Desc":
@@ -3270,7 +3264,7 @@ const vi = {
     "s12.about.original":
         "Mô tả gốc của nhà phát hành (tiếng Anh)",
     "s12.strip.level":
-        "Cấp {level} · {xp} XP",
+        "Cấp {level} · {title} · {xp} XP",
     "s12.strip.best":
         "Kỷ lục: {score}",
     "s12.strip.noBest":
@@ -5386,6 +5380,70 @@ const vi = {
         "Game ngẫu nhiên",
     "footer.backToTop":
         "Lên đầu trang",
+    "level.title.1":
+        "Hạt Giống",
+    "level.title.2":
+        "Mầm Xanh",
+    "level.title.3":
+        "Người Tập Sự",
+    "level.title.4":
+        "Người Khám Phá",
+    "level.title.5":
+        "Người Giữ Vườn",
+    "level.title.6":
+        "Người Thắp Đèn",
+    "level.title.7":
+        "Người Dẫn Đường",
+    "level.title.8":
+        "Ngôi Sao Sáng",
+    "level.title.9":
+        "Người Gieo Ánh Sáng",
+    "level.pair":
+        "Cấp {level} · {title}",
+    "level.next":
+        "{xp} / {next} XP để lên Cấp {level} · {title}",
+    "level.max":
+        "Cấp cao nhất. Cảm ơn bạn đã gieo ánh sáng!",
+    "level.path":
+        "Con đường Gieo Sáng: 9 cấp",
+    "level.from":
+        "từ {xp} XP",
+    "search.plan.readyLine":
+        "Đã dựng lộ trình 3 chặng cho mục tiêu này, xem ngay bên dưới.",
+    "search.plan.pick3Together":
+        "Hai người chơi chung một máy, rủ người thân chơi cùng",
+    "search.plan.playedTogether":
+        "👥 Đã chơi cùng nhau",
+    "search.plan.togetherTitle":
+        "Làm cùng nhau:",
+    "search.plan.togetherTip":
+        "Rủ một người thân hay bạn bè chơi cùng một chặng, rồi bấm “Chơi cùng người thân” trên thanh chặng.",
+    "search.plan.togetherTipPair":
+        "Chặng 3 là game hai người chơi chung một máy: rủ một người trong nhà chơi cùng nhé.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 Nhóm gia đình",
+    "search.plan.linkJourney":
+        "🪐 Hành trình Hệ Mặt Trời",
+    "search.plan.linkSeason":
+        "🎄 Mùa Giáng Sinh",
+    "search.plan.scienceTitle":
+        "Muốn góp sức cho khoa học thật?",
+    "search.plan.scienceNote":
+        "Game học trên Game9K dùng mô hình đơn giản, chưa dùng cho nghiên cứu. Foldit, Eterna và Phylo là game khoa học công dân thật: các nhà khoa học dùng lời giải của người chơi. Các trang này bằng tiếng Anh.",
+    "search.plan.actionTip":
+        "Chỉ cho một người thân cách chơi game bạn thích nhất trong lộ trình, rồi chơi cùng nhau một ván.",
+    "play.planBar.together":
+        "👥 Chơi cùng người thân",
+    "play.planBar.close":
+        "Ẩn thanh chặng",
+    "passport.badgeCareName":
+        "Người chăm sóc thế giới",
+    "passport.badgeCareDesc":
+        "3 lộ trình về chăm sóc thiên nhiên, Trái Đất, sức khoẻ",
+    "passport.badgeTogetherName":
+        "Chơi cùng nhau",
+    "passport.badgeTogetherDesc":
+        "Chơi cùng người thân hoặc bạn bè 3 chặng",
 };
 
 export type TranslationKey = keyof typeof vi;

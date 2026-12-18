@@ -8,6 +8,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { ProfileHighlights as Highlights } from '@/src/lib/player/pins';
+import { levelTitleKey } from '@/src/lib/gamification/rules';
 
 export function ProfileHighlights({ data }: { data: Highlights }) {
     const { t, locale } = useLanguage();
@@ -18,7 +19,7 @@ export function ProfileHighlights({ data }: { data: Highlights }) {
             <h2 id="profile-highlights" className="text-lg font-semibold text-color_text">{t('profile.highlights')}</h2>
             <dl className="mt-3 grid grid-cols-3 gap-3">
                 {[
-                    [nf(data.level), t('profile.level')],
+                    [nf(data.level), `${t('profile.level')} · ${t(levelTitleKey(data.level))}`],
                     [nf(data.longestStreak), t('profile.longestStreak')],
                     [nf(data.gamesPlayed), t('profile.gamesPlayed')],
                 ].map(([value, label]) => (

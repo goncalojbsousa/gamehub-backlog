@@ -82,7 +82,7 @@ export function BadgesPanel() {
             {plans && plans.plans > 0 ? (
                 <div className="mt-6">
                     <h3 className="text-sm font-semibold text-color_text">{t('badges.plans')}</h3>
-                    <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                    <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
                         {plans.badges.map((badge) => (
                             <li
                                 key={badge.id}

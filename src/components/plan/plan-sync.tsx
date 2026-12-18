@@ -23,8 +23,9 @@ import { readPlans, savePlans } from '@/src/lib/player/plans';
 
 type Recorder = NonNullable<ReturnType<typeof useOptionalPlayer>>['record'];
 
-function sendStage(record: Recorder | undefined, hash: string, term: string, stage: number) {
-    void record?.({ kind: 'track', name: 'plan_stage_done', props: { termKey: hash, term: term.slice(0, 200), stage } });
+function sendStage(record: Recorder | undefined, hash: string, term: string, stage: number, together = false) {
+    const props = { termKey: hash, term: term.slice(0, 200), stage, ...(together ? { together: true } : {}) };
+    void record?.({ kind: 'track', name: 'plan_stage_done', props });
 }
 
 export function PlanSync() {
@@ -48,7 +49,7 @@ export function PlanSync() {
                 if (cancelled) return;
                 hydrateProgress([...stored, ...legacy]);
                 // Marks made before A6 never reached the server: send them once.
-                for (const { hash, progress } of legacy) for (const stage of progress.done) sendStage(record, hash, progress.term, stage);
+                for (const { hash, progress } of legacy) for (const stage of progress.done) sendStage(record, hash, progress.term, stage, !!progress.together?.includes(stage));
 
                 if (kind === 'account') {
                     const res = await fetch('/api/player/plans', { credentials: 'same-origin', cache: 'no-store' });
@@ -89,7 +90,7 @@ export function PlanSync() {
             const progress = loadProgress(detail.hash);
             if (!progress) return;
             if (durable) void savePlans(playerId, [{ hash: detail.hash, progress }]).catch(() => undefined);
-            sendStage(record, detail.hash, progress.term, detail.stage);
+            sendStage(record, detail.hash, progress.term, detail.stage, !!detail.together);
         };
         window.addEventListener(PLAN_EVENT, onEvent);
         return () => window.removeEventListener(PLAN_EVENT, onEvent);

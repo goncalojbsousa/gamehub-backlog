@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { readGameStat } from '@/src/lib/player/record';
+import { levelTitleKey } from '@/src/lib/gamification/rules';
 
 interface OwnGameStripProps {
     gameSlug: string;
@@ -49,7 +50,7 @@ export function OwnGameStrip({ gameSlug, roundKey, lowerIsBetter, onChallenge, s
             {progress ? (
                 <span className={chip}>
                     <span aria-hidden>⭐</span>
-                    {t('s12.strip.level', { level: progress.level, xp: progress.totalXp.toLocaleString(locale) })}
+                    {t('s12.strip.level', { level: progress.level, title: t(levelTitleKey(progress.level)), xp: progress.totalXp.toLocaleString(locale) })}
                 </span>
             ) : null}
             <span className={chip}>

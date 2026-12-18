@@ -1128,7 +1128,7 @@ const hi: Catalogue = {
     "search.arcadeHeading":
         "तुरंत खेलें ({count})",
     "search.plan.heading":
-        "व्यक्तिगत गेम प्लान",
+        "3 चरणों की खेल योजना",
     "search.plan.forTerm":
         "के लिए: {term}",
     "search.plan.stage1":
@@ -1142,7 +1142,7 @@ const hi: Catalogue = {
     "search.plan.stage3":
         "चरण 3 — अभ्यास और जुड़ाव",
     "search.plan.stage3Desc":
-        "5 मिनट · हल्का मिशन, साझा करने लायक हाइलाइट कार्ड के साथ समापन",
+        "5 मिनट · हल्का समापन, हो सके तो किसी के साथ",
     "search.plan.stageMinutes":
         "{minutes} मिनट",
     "search.plan.start":
@@ -1151,24 +1151,18 @@ const hi: Catalogue = {
         "यह प्लान साझा करें",
     "search.plan.copied":
         "लिंक कॉपी हो गया!",
-    "search.plan.familyTipTitle":
-        "सोचिए:",
-    "search.plan.familyTip":
-        "आज के खेल में किस चुनौती ने सबसे ज़्यादा धैर्य माँगा?",
     "search.plan.empty":
         "अभी प्लान बनाने के लिए पर्याप्त संकेत नहीं — अपना लक्ष्य और विस्तार से बताएं।",
     "search.plan.badge":
         "इस विवरण से गेम प्लान बनाएं →",
-    "search.plan.verseCard":
-        "लाइट कार्ड · {ref}",
     "search.plan.pick1":
         "तुरंत खेलें, पहली स्क्रीन लगभग हमेशा जीतने योग्य",
     "search.plan.pick2":
         "आपके विवरण के कौशलों से मेल",
     "search.plan.pick3":
-        "गर्मजोशी और रचनात्मक — सत्र का सहज अंत",
+        "आसान और सुकूनभरा, सत्र का समापन",
     "search.plan.privacy":
-        "सुझाव आपके डिवाइस पर ही चलते हैं — कोई डेटा फ़ोन से बाहर नहीं जाता।",
+        "चुने हुए गेम संग्रह से: एक ही लक्ष्य पर हमेशा वही योजना बनती है, इसलिए साझा लिंक पर सामने वाले को ठीक वही दिखता है। ✓ निशान इसी डिवाइस पर रहते हैं; हर डिवाइस पर रखने के लिए साइन इन करें।",
     "search.plan.progressChip":
         "{done}/{total} चरण",
     "search.plan.continueStage":
@@ -1178,9 +1172,9 @@ const hi: Catalogue = {
     "search.plan.completeSub":
         "{minutes} मज़ेदार मिनट — तीनों चरण पूरे।",
     "search.plan.actionTitle":
-        "ज़िंदगी में उतारें:",
+        "आगे करने को:",
     "search.plan.sendParents":
-        "दोस्त को भेजें",
+        "किसी अपने को भेजें",
     "search.plan.backToPlan":
         "प्लान पर लौटें",
     "search.plan.sharedLabel":
@@ -1190,7 +1184,7 @@ const hi: Catalogue = {
     "play.planBar.stage":
         "चरण {n}/3",
     "play.planBar.done":
-        "पूरा हुआ ✓",
+        "पूरा हुआ",
     "play.planBar.back":
         "प्लान पर लौटें",
     "nav.passport":
@@ -1216,7 +1210,7 @@ const hi: Catalogue = {
     "passport.badge1Desc":
         "पहली यात्रा पूरी करें (3/3 चरण)",
     "passport.badge2Name":
-        "संख्या जादूगर",
+        "अंकों का दोस्त",
     "passport.badge2Desc":
         "गणित-अक्ष वाली 5 यात्राएँ",
     "passport.badge3Name":
@@ -1226,11 +1220,11 @@ const hi: Catalogue = {
     "passport.badge4Name":
         "अच्छा श्रोता",
     "passport.badge4Desc":
-        "श्रवण अक्ष वाली 3 यात्राएँ (Lc 11,28)",
+        "सुनने वाले अक्ष की 3 योजनाएँ",
     "passport.badge5Name":
         "रचनाकार",
     "passport.badge5Desc":
-        "रचनात्मकता अक्ष वाली 3 यात्राएँ (St 1,27)",
+        "रचनात्मकता अक्ष की 3 योजनाएँ",
     "passport.badge6Name":
         "संदेशवाहक",
     "passport.badge6Desc":
@@ -3268,7 +3262,7 @@ const hi: Catalogue = {
     "s12.about.original":
         "प्रकाशक का मूल विवरण (अंग्रेज़ी)",
     "s12.strip.level":
-        "लेवल {level} · {xp} XP",
+        "स्तर {level} · {title} · {xp} XP",
     "s12.strip.best":
         "आपका रिकॉर्ड: {score}",
     "s12.strip.noBest":
@@ -5384,6 +5378,70 @@ const hi: Catalogue = {
         "कोई भी गेम",
     "footer.backToTop":
         "ऊपर जाएँ",
+    "level.title.1":
+        "बीज",
+    "level.title.2":
+        "हरा अंकुर",
+    "level.title.3":
+        "शिक्षार्थी",
+    "level.title.4":
+        "खोजकर्ता",
+    "level.title.5":
+        "बागबान",
+    "level.title.6":
+        "दीप जलाने वाला",
+    "level.title.7":
+        "पथप्रदर्शक",
+    "level.title.8":
+        "चमकता तारा",
+    "level.title.9":
+        "प्रकाश बोने वाला",
+    "level.pair":
+        "स्तर {level} · {title}",
+    "level.next":
+        "स्तर {level} · {title} तक {xp} / {next} XP",
+    "level.max":
+        "सर्वोच्च स्तर। रोशनी फैलाने के लिए धन्यवाद!",
+    "level.path":
+        "प्रकाश बोने की राह: 9 स्तर",
+    "level.from":
+        "{xp} XP से",
+    "search.plan.readyLine":
+        "इस लक्ष्य के लिए 3 चरणों की योजना तैयार है, ठीक नीचे।",
+    "search.plan.pick3Together":
+        "एक डिवाइस पर दो खिलाड़ी: किसी अपने को बुलाएँ",
+    "search.plan.playedTogether":
+        "👥 साथ खेला",
+    "search.plan.togetherTitle":
+        "साथ मिलकर करें:",
+    "search.plan.togetherTip":
+        "परिवार या किसी दोस्त को एक चरण साथ खेलने बुलाएँ, फिर चरण-पट्टी पर “किसी के साथ खेला” दबाएँ।",
+    "search.plan.togetherTipPair":
+        "चरण 3 एक ही डिवाइस पर दो खिलाड़ियों वाला गेम है: घर के किसी को साथ खेलने बुलाएँ।",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 परिवार समूह",
+    "search.plan.linkJourney":
+        "🪐 सौरमंडल यात्रा",
+    "search.plan.linkSeason":
+        "🎄 क्रिसमस का मौसम",
+    "search.plan.scienceTitle":
+        "असली विज्ञान में हाथ बँटाना चाहते हैं?",
+    "search.plan.scienceNote":
+        "Game9K के सीखने वाले गेम सरल मॉडल पर बने हैं, शोध में उपयोग नहीं होते। Foldit, Eterna और Phylo असली नागरिक-विज्ञान गेम हैं: वैज्ञानिक खिलाड़ियों के हल इस्तेमाल करते हैं। ये साइटें अंग्रेज़ी में हैं।",
+    "search.plan.actionTip":
+        "योजना का अपना पसंदीदा गेम किसी अपने को सिखाएँ, फिर साथ में एक राउंड खेलें।",
+    "play.planBar.together":
+        "👥 किसी के साथ खेला",
+    "play.planBar.close":
+        "चरण-पट्टी छिपाएँ",
+    "passport.badgeCareName":
+        "दुनिया का रखवाला",
+    "passport.badgeCareDesc":
+        "प्रकृति, पृथ्वी या सेहत की देखभाल वाली 3 योजनाएँ",
+    "passport.badgeTogetherName":
+        "साथ में खेलें",
+    "passport.badgeTogetherDesc":
+        "परिवार या दोस्तों के साथ 3 चरण खेलें",
 };
 
 export default hi;
