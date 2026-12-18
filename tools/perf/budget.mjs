@@ -39,7 +39,8 @@ const BUDGETS = {
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 240,
     // 187 (18/12/2026): no new imports; the Vietnamese catalogue every page carries gained the level titles, Game Plan and design-review strings (185.5).
-    '/friends/[id]/planet/page': 187,
+    // 188 (18/12/2026): the browser-language note (P11) and the clearer lb.rules line in the Vietnamese catalogue every page carries (+0.3).
+    '/friends/[id]/planet/page': 188,
     // S3 storyline: text chapters, no planet scene.
     '/friends/[id]/story/page': 230,
     '/friends/[id]/story/[chapter]/page': 230,
@@ -60,7 +61,8 @@ const BUDGETS = {
     // +2 kB (2026-12-18): the Vietnamese catalogue every page carries gained the 35 planet theme names (planet.theme.*).
     // 232 (18/12/2026): main was already 230.4; the shared menu's "Bảng xếp hạng" entry and its strings add 0.4.
     // 233 (18/12/2026): the shared tab-title component (SEO) and the seo.* titles in the Vietnamese catalogue, +0.8 from REMOVED_GAME_IDS in src/data/playcombo.ts (PR #141).
-    '/studio/page': 233,
+    // 234 (18/12/2026): the same browser-language note (P11) and lb.rules strings (+0.3).
+    '/studio/page': 234,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };

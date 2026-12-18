@@ -18,6 +18,7 @@ import { SignInSavedToast } from "@/src/components/sign-in-saved-toast";
 import { DailyReminder } from "@/src/components/daily/daily-reminder";
 import { BirthYearSheet } from "@/src/components/age/birth-year-sheet";
 import LocaleCookieSync from "@/src/components/locale-cookie-sync";
+import LanguageAutoNote from "@/src/components/language-auto-note";
 import { defaultLocale, locales, LOCALE_STORAGE_KEY } from "@/src/constants/locales";
 import { translations } from "@/src/constants/translations";
 import { OG_LOCALES } from "@/src/constants/ogLocales";
@@ -154,6 +155,7 @@ export default function RootLayout({
                   <SeasonFx />
                   {children}
                   <ChatLauncher />
+                  <LanguageAutoNote />
                   <WebVitals />
                   <OfflineReady />
                   <GamepadReady />

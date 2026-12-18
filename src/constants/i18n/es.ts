@@ -5553,7 +5553,7 @@ const es: Catalogue = {
     "lb.name.noAge":
         "No has indicado tu año de nacimiento, así que apareces anónimo.",
     "lb.rules":
-        "Solo puntuaciones válidas. Sin premios ni apuestas. 10 zonas del Viaje: quien lidera está en el Sol.",
+        "Solo cuentan las puntuaciones válidas. Sin premios ni apuestas. Los jugadores se reparten en 10 grupos según su puntuación, cada uno con el nombre de una etapa del Viaje: el 10 % con más puntos es el grupo Sol; el 10 % con menos, el grupo Tierra.",
     "lb.result.rank":
         "Hoy vas en el puesto {rank}",
     "lb.result.open":
@@ -5660,6 +5660,10 @@ const es: Catalogue = {
         "Menos es mejor",
     "lb.page.rowLow":
         "Puesto {rank} hoy: {name}, resultado {n}",
+    "lang.auto.note":
+        "Se muestra en {lang} según tu navegador.",
+    "lang.auto.keep":
+        "Mantener {lang}",
 };
 
 export default es;

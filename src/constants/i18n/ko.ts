@@ -5553,7 +5553,7 @@ const ko: Catalogue = {
     "lb.name.noAge":
         "출생 연도를 입력하지 않아 익명으로 표시돼요.",
     "lb.rules":
-        "유효한 점수만. 상품도 내기도 없어요. 여정의 10개 구역: 1등은 태양에.",
+        "유효한 점수만 집계합니다. 상품도 내기도 없습니다. 플레이어는 점수에 따라 10개 그룹으로 나뉘고, 각 그룹은 여정의 단계 이름을 가집니다. 상위 10%는 태양 그룹, 하위 10%는 지구 그룹입니다.",
     "lb.result.rank":
         "오늘 {rank}위예요",
     "lb.result.open":
@@ -5660,6 +5660,10 @@ const ko: Catalogue = {
         "낮을수록 좋아요",
     "lb.page.rowLow":
         "오늘 {rank}위: {name}, 기록 {n}",
+    "lang.auto.note":
+        "브라우저 언어에 맞춰 {lang}로 표시합니다.",
+    "lang.auto.keep":
+        "{lang} 유지",
 };
 
 export default ko;

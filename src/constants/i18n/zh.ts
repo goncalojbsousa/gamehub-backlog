@@ -5553,7 +5553,7 @@ const zh: Catalogue = {
     "lb.name.noAge":
         "你还没填写出生年份，所以匿名显示。",
     "lb.rules":
-        "只计有效分数。没有奖品，没有押注。沿旅程分 10 个区域：领先者在太阳。",
+        "只计有效分数。无奖品，无投注。玩家按分数分为 10 组，每组以旅程的一站命名：分数最高的 10% 为太阳组，最低的 10% 为地球组。",
     "lb.result.rank":
         "你今天排第 {rank}",
     "lb.result.open":
@@ -5660,6 +5660,10 @@ const zh: Catalogue = {
         "数字越小越好",
     "lb.page.rowLow":
         "今日第 {rank} 名：{name}，成绩 {n}",
+    "lang.auto.note":
+        "已按浏览器语言显示为{lang}。",
+    "lang.auto.keep":
+        "保留{lang}",
 };
 
 export default zh;

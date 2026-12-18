@@ -5553,7 +5553,7 @@ const pt: Catalogue = {
     "lb.name.noAge":
         "Você não informou o ano de nascimento, então aparece anônimo.",
     "lb.rules":
-        "Só pontuações válidas. Sem prêmios, sem apostas. 10 zonas da Jornada: quem lidera está no Sol.",
+        "Só contam pontuações válidas. Sem prêmios, sem apostas. Os jogadores ficam em 10 grupos pela pontuação, cada um com o nome de uma etapa da Jornada: os 10% melhores são o grupo Sol; os 10% mais baixos, o grupo Terra.",
     "lb.result.rank":
         "Você está em {rank} hoje",
     "lb.result.open":
@@ -5660,6 +5660,10 @@ const pt: Catalogue = {
         "Menor é melhor",
     "lb.page.rowLow":
         "Posição {rank} hoje: {name}, resultado {n}",
+    "lang.auto.note":
+        "Exibido em {lang} conforme o seu navegador.",
+    "lang.auto.keep":
+        "Manter {lang}",
 };
 
 export default pt;

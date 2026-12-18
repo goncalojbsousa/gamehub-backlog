@@ -1,0 +1,16 @@
+{
+  "lb.rules": [
+    "Chỉ tính điểm hợp lệ. Không giải thưởng, không cược. Người chơi chia thành 10 nhóm theo điểm, mỗi nhóm mang tên một chặng Hành trình: 10% điểm cao nhất là nhóm Mặt Trời, 10% thấp nhất là nhóm Trái Đất.",
+    "Valid scores only. No prizes, no betting. Players fall into 10 groups by score, each named after a Journey stage: the top 10% are the Sun group, the bottom 10% the Earth group.",
+    "只计有效分数。无奖品，无投注。玩家按分数分为 10 组，每组以旅程的一站命名：分数最高的 10% 为太阳组，最低的 10% 为地球组。",
+    "Solo cuentan las puntuaciones válidas. Sin premios ni apuestas. Los jugadores se reparten en 10 grupos según su puntuación, cada uno con el nombre de una etapa del Viaje: el 10 % con más puntos es el grupo Sol; el 10 % con menos, el grupo Tierra.",
+    "केवल मान्य स्कोर गिने जाते हैं। कोई इनाम नहीं, कोई दांव नहीं। खिलाड़ी स्कोर के हिसाब से 10 समूहों में बँटते हैं, हर समूह का नाम यात्रा के एक पड़ाव पर है: सबसे ऊपर के 10% सूर्य समूह में, सबसे नीचे के 10% पृथ्वी समूह में।",
+    "تُحتسب النتائج الصحيحة فقط. لا جوائز ولا رهانات. يُقسَّم اللاعبون إلى 10 مجموعات حسب النتيجة، تحمل كل منها اسم محطة من الرحلة: أعلى 10% في مجموعة الشمس، وأدنى 10% في مجموعة الأرض.",
+    "Seuls les scores valides comptent. Ni prix ni paris. Les joueurs sont répartis en 10 groupes selon leur score, chacun portant le nom d’une étape du Voyage : les 10 % les meilleurs forment le groupe Soleil, les 10 % les plus bas le groupe Terre.",
+    "Só contam pontuações válidas. Sem prêmios, sem apostas. Os jogadores ficam em 10 grupos pela pontuação, cada um com o nome de uma etapa da Jornada: os 10% melhores são o grupo Sol; os 10% mais baixos, o grupo Terra.",
+    "Учитываются только честные результаты. Без призов и ставок. Игроки делятся на 10 групп по очкам, каждая названа по этапу Путешествия: лучшие 10% — группа «Солнце», последние 10% — группа «Земля».",
+    "有効なスコアのみ。賞品も賭けもありません。プレイヤーはスコアで 10 グループに分かれ、各グループは旅のステージの名前です。上位 10% は太陽グループ、下位 10% は地球グループ。",
+    "유효한 점수만 집계합니다. 상품도 내기도 없습니다. 플레이어는 점수에 따라 10개 그룹으로 나뉘고, 각 그룹은 여정의 단계 이름을 가집니다. 상위 10%는 태양 그룹, 하위 10%는 지구 그룹입니다.",
+    "Contano solo i punteggi validi. Niente premi, niente scommesse. I giocatori sono divisi in 10 gruppi in base al punteggio, ognuno col nome di una tappa del Viaggio: il 10% migliore è il gruppo Sole, il 10% più basso il gruppo Terra."
+  ]
+}
