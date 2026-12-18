@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { translations } from '@/src/constants/translations';
+import { defaultLocale } from '@/src/constants/locales';
 import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
 import { playComboCount } from '@/src/data/playcombo-games';
@@ -11,8 +13,8 @@ import { playableGames } from '@/src/lib/catalog/studio';
  * for the rest, so 2,000+ games never ship in one payload.
  */
 export const metadata: Metadata = {
-    title: 'Game9K — Instant-play arcade',
-    description: `${playComboCount} free browser games you can play without installing anything.`,
+    title: `${translations[defaultLocale]['play.title']} | Game9K`,
+    description: translations[defaultLocale]['play.subtitle'].replace('{count}', String(playComboCount)),
 };
 
 const ROW_SIZE = 12;

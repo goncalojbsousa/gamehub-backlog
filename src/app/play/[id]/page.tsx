@@ -58,7 +58,7 @@ async function resolve(param: string, finders: Array<typeof findGame>) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id: param } = await params;
     const game = (await resolve(param, [findGame]))?.game;
-    if (!game) return { title: 'Game9K — Instant-play arcade', robots: { index: false } };
+    if (!game) return { title: `${translations[defaultLocale]['notFound.title']} | Game9K`, robots: { index: false } };
     const title = `${game.title} — Game9K`;
     const image = cardImageUrl(game.image, 600);
     return {
