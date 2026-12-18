@@ -45,6 +45,8 @@ export interface ShelfGame {
     rank: number;
     /** E2: a game in its soft-launch trial; trial games come first for the discovery slots. */
     trial?: boolean;
+    /** A game whose frame shows its own ad-blocker wall (HTMLGames): always after the others. */
+    demoted?: boolean;
 }
 
 export interface HomeShelves {
@@ -59,6 +61,9 @@ export interface HomeShelves {
 export function baseScore(g: ShelfGame): number {
     return 0.3 * ((g.q ?? 50) / 100) + 0.15 * g.trend + 0.1 * g.fresh;
 }
+
+/** Puts demoted games after the others; 0 between two games of the same kind. */
+export const demotedLast = (a: { demoted?: boolean }, b: { demoted?: boolean }) => Number(Boolean(a.demoted)) - Number(Boolean(b.demoted));
 
 export const NEW_DAYS = 30;
 /** The selection opened on this day with 194 games at once: those are the catalogue, not arrivals. */

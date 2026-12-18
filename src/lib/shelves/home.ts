@@ -10,10 +10,10 @@
  */
 
 import { isSelectedGame, openPlayComboGames, playComboGames } from '@/src/data/playcombo-games';
-import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
+import { isAdWalledGame, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
 import { isOwnGame, OWN_GAME_SKILLS } from '@/src/data/own-games';
-import { CATEGORY_SKILLS, SHELF_MIN, SHELF_SIZE, baseScore, type HomeShelfId, type HomeShelves, type ShelfGame } from './shared';
+import { CATEGORY_SKILLS, SHELF_MIN, SHELF_SIZE, baseScore, demotedLast, type HomeShelfId, type HomeShelves, type ShelfGame } from './shared';
 
 export * from './shared';
 
@@ -60,7 +60,7 @@ const CATALOGUE_RANK = (() => {
 })();
 export const catalogueRank = (slug: string) => CATALOGUE_RANK.get(slug) ?? Number.MAX_SAFE_INTEGER;
 
-const byBase = (a: ShelfGame, b: ShelfGame) => baseScore(b) - baseScore(a) || a.rank - b.rank;
+const byBase = (a: ShelfGame, b: ShelfGame) => demotedLast(a, b) || baseScore(b) - baseScore(a) || a.rank - b.rank;
 
 export function assembleShelves(
     rows: CurationRow[],
@@ -77,6 +77,7 @@ export function assembleShelves(
     const category = new Map(catalogue.map((g) => [g.id, g.category]));
     const added = new Map(catalogue.flatMap((g) => (g.added ? [[g.id, Date.parse(g.added)] as const] : [])));
     const studioIds = new Set(studio.map((g) => g.id));
+    const adWalled = new Set(catalogue.filter(isAdWalledGame).map((g) => g.id));
     // A trial is a studio's new game; the old catalogue import also used that shelf name.
     const onTrial = (r: CurationRow) => r.shelf === 'TRIAL' && studioIds.has(r.gameSlug);
     const listed = (r: CurationRow) => r.shelf === 'FEATURED' || isSelectedGame(r.gameSlug) || studioIds.has(r.gameSlug);
@@ -100,6 +101,7 @@ export function assembleShelves(
             // What the admin features leads among games of equal score.
             rank: r.shelf === 'FEATURED' ? -1 : catalogueRank(r.gameSlug),
             ...(onTrial(r) ? { trial: true } : {}),
+            ...(adWalled.has(r.gameSlug) ? { demoted: true } : {}),
         };
     };
 

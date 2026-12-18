@@ -5,7 +5,7 @@
  */
 import { PROMOTED_AGE, minAge } from '@/src/data/age-ratings';
 import { playComboGames } from '@/src/data/playcombo-games';
-import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
+import { isAdWalledGame, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import { SHELF_MIN } from './shared';
 
 export interface Lobby {
@@ -70,7 +70,9 @@ export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(),
         ? Array.from({ length: Math.min(FEATURED, rest.length) }, (_, i) => rest[(dayNumber * 11 + i * 7) % rest.length]).filter((g, i, all) => all.indexOf(g) === i)
         : [];
     const shown = playComboGames.filter((g) => !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id) && age(g) <= parseInt(PROMOTED_AGE, 10));
-    const rows = ROWS.map((category) => ({ category, games: shown.filter((g) => g.category === category).slice(0, ROW_SIZE).map(trim) })).filter((r) => r.games.length >= SHELF_MIN);
+    // HTMLGames shows its own ad-blocker wall: its games go after the others (stable sort keeps the rest in order).
+    const inRow = (category: PlayComboCategoryId) => shown.filter((g) => g.category === category).sort((a, b) => Number(isAdWalledGame(a)) - Number(isAdWalledGame(b)));
+    const rows = ROWS.map((category) => ({ category, games: inRow(category).slice(0, ROW_SIZE).map(trim) })).filter((r) => r.games.length >= SHELF_MIN);
     const together = TOGETHER_IDS.map((id) => shown.find((g) => g.id === id)).filter((g): g is PlayComboGame => Boolean(g));
     return { pick: pick && trim(pick), featured: featured.map(trim), top: top.map(trim), together: together.length >= SHELF_MIN ? together.map(trim) : [], rows };
 }
