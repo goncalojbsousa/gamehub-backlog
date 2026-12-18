@@ -85,6 +85,20 @@ Kiểm tra trên code cuối cùng:
 | `npm run test:mobile` trên build local (`MOBILE_BASE=http://localhost:3005`) | 76/76 |
 | `npm run test:mobile` với `MOBILE_BASE=https://game9k.com` | Không chạy được. Helper của test cố ý chặn mọi host khác localhost, nên test này chỉ dành cho bản build local. Phần thay thế cho site thật là các script ở mục 1 |
 
+## 3b. Thay đổi cấu hình domain (cho phiên SEO `claude/g9k-seo` khi gộp)
+
+| File | Trước | Sau |
+| --- | --- | --- |
+| `src/lib/site.ts` | `SITE_URL` = origin của `NEXTAUTH_URL`, dự phòng `https://game9khub.vercel.app` | Thứ tự: `SITE_URL` (biến mới, tuỳ chọn), rồi `NEXTAUTH_URL`, rồi `https://game9k.com`. Thêm `export const CANONICAL_ORIGIN = 'https://game9k.com'`. `metadataBase`, sitemap, robots, JSON-LD vẫn dùng `SITE_URL` |
+| `.env.example`, `docs/deploy/hyperlift.md` | — | Ghi `SITE_URL`; bản Hyperlift đặt `SITE_URL=https://game9k.com` |
+| `src/middleware.ts` | — | Host `*.vercel.app` (đọc `x-forwarded-host` hoặc `host`) nhận header `X-Robots-Tag: noindex`. game9k.com không bị ảnh hưởng |
+| `src/lib/studio/fields.ts` | `GAME9K_HOSTS = ['game9khub.vercel.app']` | `['game9k.com', 'game9khub.vercel.app', '9kholdings.com']`, khớp cả subdomain như `www.` |
+| `public/g/g9k.js` | Chỉ nhận trang `game9khub.vercel.app` | Nhận `https://game9k.com`, `https://www.game9k.com`, `https://game9khub.vercel.app`; dòng mẫu trỏ `https://game9k.com/g/g9k.js` |
+| `public/g/bubble-pop.html`, `src/app/playground/test-game/sdk-example.tsx` | `game9khub.vercel.app` | `game9k.com` (hai chuỗi này phải giống nhau) |
+| `src/lib/push/server.ts` | `VAPID_SUBJECT` dự phòng `https://game9k.vn` | `mailto:admin@game9k.com` |
+
+Phiên này không thêm canonical hay `og:url`. Phần đó (L9) để phiên SEO làm.
+
 ## 4. Việc chủ dự án cần làm (tôi không đổi được)
 
 Chỉ ghi tên biến, không ghi giá trị.
