@@ -157,14 +157,14 @@ for (const engine of ENGINES) {
                         assert.ok(await page.getByRole('button', { name: /tìm|search/i }).first().isVisible(), 'no search button in the one-row bar');
                         const heading = await page.evaluate(() => Math.round(document.querySelector('main').firstElementChild.getBoundingClientRect().top));
                         assert.ok(heading < 120, `the page starts ${heading}px down: a blank band under the bar`);
-                        await page.mouse.wheel(0, 600);
+                        await page.evaluate(() => window.scrollBy(0, 600)); // mobile WebKit has no mouse wheel
                         await page.waitForTimeout(500);
                         assert.ok((await bar()) <= 0, 'the bar stays over the page while scrolling down');
-                        await page.mouse.wheel(0, -120);
+                        await page.evaluate(() => window.scrollBy(0, -120));
                         await page.waitForTimeout(500);
                         assert.equal(await bar(), first, 'the bar does not come back on scroll up');
                         // Upright again: the bar is always there.
-                        await page.mouse.wheel(0, 600);
+                        await page.evaluate(() => window.scrollBy(0, 600)); // mobile WebKit has no mouse wheel
                         await page.waitForTimeout(300);
                         await page.setViewportSize({ width, height });
                         await page.waitForTimeout(500);
