@@ -5553,7 +5553,7 @@ const fr: Catalogue = {
     "lb.name.noAge":
         "Vous n’avez pas indiqué votre année de naissance : vous apparaissez anonymement.",
     "lb.rules":
-        "Scores valides uniquement. Ni prix ni paris. 10 zones du Voyage : le premier est au Soleil.",
+        "Seuls les scores valides comptent. Ni prix ni paris. Les joueurs sont répartis en 10 groupes selon leur score, chacun portant le nom d’une étape du Voyage : les 10 % les meilleurs forment le groupe Soleil, les 10 % les plus bas le groupe Terre.",
     "lb.result.rank":
         "Vous êtes {rank}e aujourd’hui",
     "lb.result.open":
@@ -5660,6 +5660,10 @@ const fr: Catalogue = {
         "Le plus bas gagne",
     "lb.page.rowLow":
         "Place {rank} aujourd'hui : {name}, résultat {n}",
+    "lang.auto.note":
+        "Affiché en {lang} selon votre navigateur.",
+    "lang.auto.keep":
+        "Garder {lang}",
 };
 
 export default fr;

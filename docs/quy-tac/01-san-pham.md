@@ -41,6 +41,7 @@
 | P8 | **Học bằng mắt, không bằng bài kiểm tra.** Kiến thức đến qua cảnh 3D (gió, mây, mưa, quỹ đạo), không quiz, không sổ ghi chép. | Ngoại lệ đã duyệt (17/12/2026, chiến dịch Mùa Giáng Sinh): trò "3 tin 1 tin sai" về bầu trời thật ở chương "Theo ngôi sao". Chỉ nằm trên trang sự kiện, không bao giờ hiện khi đang chơi, không chấm điểm đức tin, ai tham gia cũng được tính. |
 | P9 | **Slogan:** "Một thế giới trong tim hay trong đầu". Trong tim là chơi game (trí tưởng tượng), trong đầu là học (hiểu thế giới thật), hai bên song hành. | Không dùng cách gọi "thế giới trong lọ". |
 | P10 | **Tuyên ngôn người sáng lập** (câu sứ mệnh, "Một chạm là chơi"; từ 17/12/2026 không còn câu trích St 1,31) chỉ đặt ở `/about`, chân trang, đầu trang Studio và Playground. Không đặt ở trang chủ, popup hay lúc chơi. Cổng vẫn trung lập. | `docs/north-star-charter.md` |
+| P11 | **Ngôn ngữ theo trình duyệt cho khách lần đầu** (chủ dự án 18/12/2026). Chưa chọn ngôn ngữ thì hiện theo ngôn ngữ trình duyệt (nếu nằm trong 12 ngôn ngữ), kèm một dòng nhỏ có nút "Tiếng Việt" để đổi lại một chạm. Không lưu lựa chọn đoán; máy tìm kiếm luôn thấy tiếng Việt. | `browserLocale` trong `src/constants/locales.ts`, `src/components/language-auto-note.tsx` |
 
 ## Người dùng chính
 

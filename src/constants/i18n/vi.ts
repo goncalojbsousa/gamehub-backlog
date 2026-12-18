@@ -5555,7 +5555,7 @@ const vi = {
     "lb.name.noAge":
         "Bạn chưa khai năm sinh nên hiện ẩn danh.",
     "lb.rules":
-        "Chỉ tính điểm hợp lệ. Không giải thưởng, không cược. 10 vùng theo Hành trình: người dẫn đầu ở Mặt Trời.",
+        "Chỉ tính điểm hợp lệ. Không giải thưởng, không cược. Người chơi chia thành 10 nhóm theo điểm, mỗi nhóm mang tên một chặng Hành trình: 10% điểm cao nhất là nhóm Mặt Trời, 10% thấp nhất là nhóm Trái Đất.",
     "lb.result.rank":
         "Bạn đứng thứ {rank} hôm nay",
     "lb.result.open":
@@ -5662,6 +5662,10 @@ const vi = {
         "Số nhỏ hơn là giỏi hơn",
     "lb.page.rowLow":
         "Hạng {rank} hôm nay: {name}, kết quả {n}",
+    "lang.auto.note":
+        "Đang hiện bằng {lang} theo ngôn ngữ trình duyệt.",
+    "lang.auto.keep":
+        "Giữ {lang}",
 };
 
 export type TranslationKey = keyof typeof vi;

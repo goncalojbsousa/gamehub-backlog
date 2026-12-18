@@ -20,4 +20,4 @@ Thư mục này gom các quyết định **chủ dự án đã duyệt** thành 
 
 Kịch bản video quảng cáo và bối cảnh thương hiệu cho AI dựng phim: [`docs/video/`](../video/README.md).
 
-Cập nhật lần cuối: 17/12/2026 (sứ mệnh mới ở file 01, luật A6 ở file 02: mùa lễ Kitô giáo mời mọi người, không truyện hư cấu, không trích nguyên văn; sự kiện "Mùa Giáng Sinh" ở file 03).
+Cập nhật lần cuối: 18/12/2026 (P11 ngôn ngữ theo trình duyệt ở file 01; game xúc xắc không lên trang chủ ở luật A2 file 02). Trước đó 17/12/2026 (sứ mệnh mới ở file 01, luật A6 ở file 02: mùa lễ Kitô giáo mời mọi người, không truyện hư cấu, không trích nguyên văn; sự kiện "Mùa Giáng Sinh" ở file 03).

@@ -6,6 +6,7 @@ import {
     isLocaleCode,
     locales,
     LOCALE_STORAGE_KEY,
+    browserLocale,
     type LocaleCode,
 } from '@/src/constants/locales';
 import vi, { type Catalogue, type TranslationKey } from '@/src/constants/i18n/vi';
@@ -24,6 +25,8 @@ type TranslateParams = Record<string, string | number>;
 type LanguageContextType = {
     locale: LocaleCode;                          // Currently active locale
     setLocale: (locale: LocaleCode) => void;     // Switch language
+    /** True while the language shown was guessed from the browser (no choice stored yet). */
+    detected?: boolean;
     dir: 'ltr' | 'rtl';                          // Text direction for the active locale
     t: (key: TranslationKey, params?: TranslateParams) => string; // Translate a UI string
 };
@@ -49,6 +52,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     // Until the stored choice is applied, the inline script in the layout has
     // already set the right <html lang/dir>: do not reset it to the default.
     const [settled, setSettled] = useState(false);
+    // The language came from the browser, not from the visitor's own choice.
+    const [detected, setDetected] = useState(false);
 
     const show = useCallback(async (next: LocaleCode): Promise<boolean> => {
         wanted.current = next;
@@ -73,7 +78,15 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         } catch {
             // localStorage unavailable (private mode, blocked cookies) - keep default
         }
-        void show(isLocaleCode(stored) ? stored : defaultLocale);
+        if (isLocaleCode(stored)) {
+            void show(stored);
+        } else {
+            // Never picked a language: follow the browser. Not stored, so the
+            // switcher stays the one place a choice is saved.
+            const guess = browserLocale(navigator.languages?.length ? navigator.languages : [navigator.language], navigator.userAgent);
+            void show(guess ?? defaultLocale);
+            if (guess && guess !== defaultLocale) setDetected(true);
+        }
 
         const handleStorage = (event: StorageEvent) => {
             if (event.key === LOCALE_STORAGE_KEY && isLocaleCode(event.newValue)) void show(event.newValue);
@@ -91,6 +104,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const setLocale = useCallback(
         (next: LocaleCode) => {
+            setDetected(false);
             void show(next).then((shown) => {
                 if (!shown) return;
                 try {
@@ -121,7 +135,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     );
 
     return (
-        <LanguageContext.Provider value={{ locale, setLocale, dir, t }}>
+        <LanguageContext.Provider value={{ locale, setLocale, dir, t, detected }}>
             {children}
         </LanguageContext.Provider>
     );
