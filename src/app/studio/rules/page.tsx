@@ -4,7 +4,7 @@ import { StudioRulesView } from './rules-view';
 
 export const metadata = {
     title: 'Quy tắc G9K cho game của studio | Game9K',
-    description: 'Bộ quy tắc đánh số G9K-1 … G9K-13 mà mọi game do studio gửi lên Game9K phải đạt, và ngưỡng của thử nghiệm mềm.',
+    description: 'Bộ quy tắc đánh số G9K-1 … G9K-14 mà mọi game do studio gửi lên Game9K phải đạt, và ngưỡng của thử nghiệm mềm.',
 };
 
 export default function StudioRulesPage() {

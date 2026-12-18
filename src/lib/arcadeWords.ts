@@ -63,7 +63,7 @@ export const WORDS: ReadonlyArray<readonly [vi: readonly string[], en: readonly 
     [['do xe', 'dau xe', 'bai do xe'], ['parking', 'park the']],
     [['tau hoa', 'xe lua'], ['train drift', 'railway', 'roller coaster']],
     [['may bay', 'phi cong', 'san bay'], ['plane', 'airplane', 'flight', 'pilot', 'airport']],
-    [['vu tru', 'khong gian', 'hanh tinh'], ['space', 'solar', 'galactic', 'intergalactic', 'alien']],
+    [['vu tru', 'khong gian', 'hanh tinh'], ['space', 'solar', 'galactic', 'intergalactic']],
     [['khung long'], ['dinosaur', 'dino', 'jurassic']],
     [['meo'], ['cat', 'cats', 'kitty', 'kitties']],
     [['cho', 'cun'], ['dog', 'puppy']],
@@ -99,7 +99,7 @@ export const WORDS: ReadonlyArray<readonly [vi: readonly string[], en: readonly 
     [['hai tac', 'cuop bien'], ['pirate', 'treasure']],
     [['robot', 'nguoi may'], ['robot']],
     // S14: action without gore. The shooter shelf only holds games that shoot at
-    // spaceships, aircraft, aliens, robots, toy machines or targets: no gun aimed at a person (tools/catalog/editorial.mjs).
+    // spaceships, aircraft, robots, toy machines or targets: no gun aimed at a person (tools/catalog/editorial.mjs).
     [['ban sung', 'ban nhau', 'game ban', 'ban sung khong mau', 'ban may bay', 'ban vu tru', 'ban khong gian', 'ban phi thuyen'], ['#shooter']],
     [['phi thuyen', 'tau vu tru', 'tau chien vu tru'], ['spaceship', 'galaxy', 'stellar', '#shooter']],
     [['xe tang', 'xe chien dau', 'co may chien dau'], ['tank', 'fighting vehicles', 'crash fighters']],

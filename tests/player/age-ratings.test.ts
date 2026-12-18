@@ -48,8 +48,8 @@ test('a game the admin left on "ALL" still carries its age floor', () => {
     const row = (gameSlug: string) => ({ gameSlug, shelf: 'SHELF', ageRating: 'ALL', primarySkill: 'LOGIC', secondarySkill: null, hasResultSdk: false, updatedAt: new Date(0) });
     const featured = (gameSlug: string) => ({ ...row(gameSlug), shelf: 'FEATURED' }); // not in the selection: only an admin can put it up
     const four = playComboGames.filter((g) => g.category === 'puzzle').slice(0, 4).map((g) => row(g.id));
-    const shelves = assembleShelves([...four, featured('iuslvwfp8'), featured('2g8thh0kb')], { q: new Map(), rounds: new Map(), medianRoundMs: new Map() }, new Date(), PROMOTED_AGE);
+    const shelves = assembleShelves([...four, featured('iuslvwfp8'), featured('72q3waxnf')], { q: new Map(), rounds: new Map(), medianRoundMs: new Map() }, new Date(), PROMOTED_AGE);
     const brain = shelves.find((s) => s.id === 'brain')!.games;
     assert.equal(brain.some((g) => g.slug === 'iuslvwfp8'), false);
-    assert.equal(brain.find((g) => g.slug === '2g8thh0kb')?.age, '12+');
+    assert.equal(brain.find((g) => g.slug === '72q3waxnf')?.age, '12+');
 });

@@ -5576,6 +5576,8 @@ const pt: Catalogue = {
         "Jogar agora",
     "lb.page.empty":
         "Ainda não há jogos com pontuação para classificar.",
+    "play.removedTextLore":
+        "O Game9K só conta o que foi comprovado, por isso este jogo foi retirado. Experimente outro jogo.",
 };
 
 export default pt;

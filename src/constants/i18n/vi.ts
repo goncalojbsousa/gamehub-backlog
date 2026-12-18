@@ -5578,6 +5578,8 @@ const vi = {
         "Chơi ngay",
     "lb.page.empty":
         "Chưa có game có điểm để xếp hạng.",
+    "play.removedTextLore":
+        "Game9K chỉ kể những điều đã được kiểm chứng, nên game này đã được gỡ. Bạn thử một game khác nhé.",
 };
 
 export type TranslationKey = keyof typeof vi;

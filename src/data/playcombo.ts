@@ -67,6 +67,9 @@ export interface PlayComboCategory {
  * and `/play/[id]` answers "Game đã gỡ". The database marks the same slugs
  * REMOVED (migration 20261215190000).
  *
+ * Games about aliens, UFOs or haunted places joined them on 18/12/2026 (owner
+ * rule: none of it has ever been verified), migration 20270109090000.
+ *
  * Mahjong joined them on 16/12/2026 (owner decision, migration 20261217120000):
  * players read it as gambling. The category holds every game whose publisher
  * files it under mahjong, including picture-matching ones: those open on a
@@ -93,8 +96,53 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
     'hunting-frog', // loads an adult ad network with push prompts
 ]);
 
+/**
+ * Owner rule 18/12/2026 (docs/quy-tac/02-noi-dung-an-toan.md A8): nothing about aliens, UFOs or
+ * unverified mysterious phenomena. Every game whose title or description names them, even "alien
+ * planets"; migration 20270109090000. Their page says why, not the gambling text.
+ */
+export const LORE_REMOVED_IDS: ReadonlySet<string> = new Set([
+    '3x2udf8cc',
+    '4mysb17o2',
+    'alien-blocks',
+    'alien-bouncing',
+    'alien-quarantine',
+    'alien-wreckage',
+    'b9jxtgk05',
+    'coloring-book-games-for-kids',
+    'crazymoto',
+    'dark-sector-kids',
+    'fall-words',
+    'galala',
+    'kingmoon',
+    'nightmare-2d-shooters',
+    'oduyi1f3h',
+    'space-bubbles-must-die',
+    'spot-the-ufo',
+    'super-grotto-escape',
+    'ufo-run',
+    'y3xwbtryt',
+    '1sqdhgh2v',
+    '2g8thh0kb',
+    '45swv56gi',
+    '6jb3wxbej',
+    'combo-galaxy',
+    'galaxy-wars',
+    'graffiti-time',
+    'intergalactic-battleship',
+    'looking-for-aliens-collector-s-edition',
+    'magic-finger-3d',
+    'panda-commander-air-combat',
+    'space-defender',
+    'space-fighter-2099',
+    'space-survivor',
+    'haunted-panic',
+    'astro-digger',
+    'astro-racing',
+]);
+
 export function isRemovedGame(game: Pick<PlayComboGame, 'id' | 'category'>): boolean {
-    return REMOVED_CATEGORIES.has(game.category) || REMOVED_GAME_IDS.has(game.id);
+    return REMOVED_CATEGORIES.has(game.category) || REMOVED_GAME_IDS.has(game.id) || LORE_REMOVED_IDS.has(game.id);
 }
 
 const ALL_PLAYCOMBO_CATEGORIES: PlayComboCategory[] = [

@@ -5576,6 +5576,8 @@ const ar: Catalogue = {
         "العب الآن",
     "lb.page.empty":
         "لا توجد ألعاب بنتائج لترتيبها بعد.",
+    "play.removedTextLore":
+        "لا يروي Game9K إلا ما ثبتت صحته، لذلك أُزيلت هذه اللعبة. جرّب لعبة أخرى.",
 };
 
 export default ar;

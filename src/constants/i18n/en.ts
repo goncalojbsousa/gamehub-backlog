@@ -5576,6 +5576,8 @@ const en: Catalogue = {
         "Play now",
     "lb.page.empty":
         "No games with scores to rank yet.",
+    "play.removedTextLore":
+        "Game9K only tells what has been verified, so this game was taken down. Try another game.",
 };
 
 export default en;

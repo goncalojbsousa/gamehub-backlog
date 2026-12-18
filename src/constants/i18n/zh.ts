@@ -5576,6 +5576,8 @@ const zh: Catalogue = {
         "立即开玩",
     "lb.page.empty":
         "还没有可排名的计分游戏。",
+    "play.removedTextLore":
+        "Game9K 只讲述经过证实的内容，所以这款游戏已下架。试试别的游戏吧。",
 };
 
 export default zh;

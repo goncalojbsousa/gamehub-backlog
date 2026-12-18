@@ -5576,6 +5576,8 @@ const it: Catalogue = {
         "Gioca ora",
     "lb.page.empty":
         "Ancora nessun gioco con punteggio da classificare.",
+    "play.removedTextLore":
+        "Game9K racconta solo ciò che è stato verificato, quindi questo gioco è stato rimosso. Prova un altro gioco.",
 };
 
 export default it;

@@ -5,7 +5,7 @@ import { translations } from '@/src/constants/translations';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { cardImageUrl, categoryLabel, isRemovedGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, isRemovedGame, LORE_REMOVED_IDS } from '@/src/data/playcombo';
 import { findAnyGame, findGame, gameCredit, isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
 import { isSelectedGame } from '@/src/data/playcombo-games';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
@@ -99,7 +99,7 @@ export default async function PlayGamePage({ params }: PageProps) {
         const others = catalogue.filter((g) => g.id !== id && !blocked.includes(g.id));
         const at = others.length ? hashIndex(id, others.length) : 0;
         const picks = [0, 1, 2].map((i) => others[(at + i * 7) % others.length]).filter(Boolean);
-        return <HiddenGame removed={isRemovedGame(game)} suggestions={picks.map((g) => ({ id: g.id, title: g.title, image: g.image }))} />;
+        return <HiddenGame removed={isRemovedGame(game)} lore={LORE_REMOVED_IDS.has(game.id)} suggestions={picks.map((g) => ({ id: g.id, title: g.title, image: g.image }))} />;
     }
 
     // A3/F4 slow-load hint: three other games of the same kind, the fastest
