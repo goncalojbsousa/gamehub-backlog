@@ -96,7 +96,7 @@ Giữ nguyên các địa chỉ của game9khub.vercel.app để bản Vercel v�
 ## 7. Tài nguyên
 
 - Gói Micro có 0,25 vCPU và 0,5 GiB RAM.
-- Đo ngày 18/12/2026 trong container giới hạn 512 MB: RAM lúc chờ khoảng 190 MB. Trang chủ, `/games`, `/launchpad`, `/studio`, `/events` và game trong `/g/` đều trả 200.
+- Đo ngày 18/12/2026, dựng đủ image từ Dockerfile này (542 MB) rồi chạy trong container giới hạn 512 MB: RAM lúc chờ khoảng 200 MB, chạy bằng người dùng thường (uid 1001). Trang chủ, `/games`, `/launchpad`, `/studio`, `/events`, `/friends` và game trong `/g/` đều trả 200.
 - Image giới hạn bộ nhớ của Node ở 384 MB (`NODE_OPTIONS`).
 - Khi đông người chơi, nâng gói nếu Hyperlift báo hết RAM hoặc trang chậm.
 - Bước dựng (`npm run build`) cần khoảng 2–3 GB RAM. Nếu Hyperlift báo lỗi hết bộ nhớ ở bước này, đó là giới hạn của máy dựng, không phải lỗi mã.
