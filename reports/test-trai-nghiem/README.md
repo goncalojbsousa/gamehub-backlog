@@ -163,3 +163,15 @@ Không thêm khoá i18n mới. Đã chạy: `npx tsc --noEmit`, `npm run lint`, 
 3. Câu chữ hai sự kiện Giáng Sinh trên trang chủ (mục 8).
 4. Có cho máy test mở các máy chủ GamePix và HTMLGames để kiểm hết game đối tác không.
 5. Có tự đổi ngôn ngữ theo trình duyệt cho khách lần đầu không (mục 6).
+
+## Quyết định của chủ dự án (18/12/2026) và việc đã làm
+
+| Câu hỏi | Quyết định | Đã làm |
+| --- | --- | --- |
+| Ludo Legend, Snakes and Ladders trên trang chủ | Ẩn khỏi trang chủ | `HOME_EXCLUDED` trong `src/lib/shelves/lobby.ts`, lọc cả kệ nhu cầu và hàng game theo mùa ở `src/app/page.tsx`. Game vẫn chơi và tìm được. Có test. Lưu ý: sự kiện Tết 2027 (`src/lib/events/seasonal.ts`) cũng chọn hai game này; trên trang chủ chúng đã bị lọc, còn trang sự kiện Tết vẫn có. |
+| Bảng xếp hạng "người dẫn đầu ở Mặt Trời" | Cho phép, nhưng câu tối nghĩa | Viết lại `lb.rules` ở 12 ngôn ngữ: "Người chơi chia thành 10 nhóm theo điểm, mỗi nhóm mang tên một chặng Hành trình: 10% điểm cao nhất là nhóm Mặt Trời, 10% thấp nhất là nhóm Trái Đất." |
+| Tên hai sự kiện Giáng Sinh | "Mùa Giáng Sinh 2026" từ 18/12, "Đêm Giáng Sinh" từ 23/12 | Chờ chủ dự án xác nhận chuyện đổi ngày (xem câu hỏi gửi kèm) |
+| Mở mạng GamePix, HTMLGames cho máy test | Hỏi chi phí | Đã trả lời trong chat |
+| Tự đổi ngôn ngữ theo trình duyệt | Có | Khách chưa chọn ngôn ngữ thấy ngôn ngữ trình duyệt (nếu thuộc 12 ngôn ngữ), kèm dòng nhỏ "Showing English to match your browser · Tiếng Việt · Keep English". Không áp cho máy tìm kiếm. Ghi luật P11 ở `docs/quy-tac/01-san-pham.md`. |
+
+Ngân sách dung lượng: `npm run perf:budget` báo `/friends/[id]/planet` 187,3 kB / 187 kB trên nhánh này; `main` hiện cũng vượt (187,7 kB, và `/studio` 233,2 / 233 kB), nên đây là lỗi có sẵn. Đã chuyển cho phiên kỹ thuật.

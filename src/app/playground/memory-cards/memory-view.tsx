@@ -2,18 +2,17 @@
 
 /** "Bộ lật thẻ của tôi": pick pictures, play the deck, send it (`?e=` deck, `?t=` the sender's turns). */
 
-import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { MAX_PAIRS, MIN_PAIRS, PALETTE, deal, decodeDeck, encodeDeck, readTarget } from '@/src/lib/playground/memory';
 import { put, usePlaygroundCopy } from '../copy';
 import { PlaygroundShell, ShareBox, card, primary, secondary } from '../shared';
 
-export function MemoryView() {
+/** `e` (the deck) and `t` (the score to beat) come from a shared link; the page reads them on the server so the page is in the first HTML. */
+export function MemoryView({ e = null, t: targetParam = null }: { e?: string | null; t?: string | null }) {
     const c = usePlaygroundCopy();
-    const search = useSearchParams();
-    const sent = decodeDeck(search.get('e'));
+    const sent = decodeDeck(e);
     const [guest, setGuest] = useState(Boolean(sent));
-    const target = guest ? readTarget(search.get('t')) : null;
+    const target = guest ? readTarget(targetParam) : null;
     const [picks, setPicks] = useState<number[]>(sent ?? [0, 1, 18, 30]);
     /** null while choosing pictures. Dealt on the device only, so the server never renders a different order. */
     const [cards, setCards] = useState<number[] | null>(null);

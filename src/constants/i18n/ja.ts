@@ -5553,7 +5553,7 @@ const ja: Catalogue = {
     "lb.name.noAge":
         "生まれ年が未入力なので匿名で表示されます。",
     "lb.rules":
-        "有効なスコアのみ。賞品も賭けもなし。旅の10ゾーン：トップは太陽に。",
+        "有効なスコアのみ。賞品も賭けもありません。プレイヤーはスコアで 10 グループに分かれ、各グループは旅のステージの名前です。上位 10% は太陽グループ、下位 10% は地球グループ。",
     "lb.result.rank":
         "今日は {rank} 位",
     "lb.result.open":
@@ -5603,7 +5603,7 @@ const ja: Catalogue = {
     "seo.about.title":
         "Game9Kをつくる10のこと",
     "seo.about.description":
-        "プレイヤー、保護者、投資家がGame9Kを選ぶ理由。",
+        "プレイヤー、保護者、投資家が Game9K を選ぶ理由：厳選された健全なゲーム、子どもに安全、スマホでもPCでもすぐ遊べます。",
     "seo.parents.title":
         "保護者の方へ",
     "seo.parents.description":
@@ -5621,11 +5621,11 @@ const ja: Catalogue = {
     "seo.copyright.title":
         "著作権の申し立て",
     "seo.copyright.description":
-        "あなたの作品を無断で使っているGame9Kのゲームを報告する。",
+        "あなたの作品を無断で使っている Game9K のゲームを報告できます。証拠を添えてフォームに記入すると、Game9K が著作権申し立ての手順に沿って確認し回答します。",
     "seo.roadmap.title":
         "Game9Kのロードマップ",
     "seo.roadmap.description":
-        "Game9Kがやり終えたことと次にやること、段階ごとに。",
+        "Game9K が完成させたことと次にすること（段階ごと）：厳選ゲームライブラリ、毎日のチャレンジ、友達・家族グループ、ゲームスタジオ向けポータル。",
     "seo.gamification.title":
         "レベル、XP、バッジ",
     "seo.gamification.description":
@@ -5660,6 +5660,10 @@ const ja: Catalogue = {
         "小さいほど上位",
     "lb.page.rowLow":
         "今日の {rank} 位：{name}、記録 {n}",
+    "lang.auto.note":
+        "ブラウザーの設定に合わせて{lang}で表示しています。",
+    "lang.auto.keep":
+        "{lang}のままにする",
     "footer.feedback":
         "ご意見",
     "about.feedbackButton":

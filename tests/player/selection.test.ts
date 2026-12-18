@@ -6,7 +6,7 @@ import { minAge } from '../../src/data/age-ratings';
 import selection from '../../src/data/selection.json';
 import { ACTION_RACING } from '../../tools/catalog/editorial.mjs';
 import { addedOrder, allPlayComboGames, getPlayComboGame, isSelectedGame, playComboGames } from '../../src/data/playcombo-games';
-import { TOGETHER_IDS, buildLobby, isNewGame } from '../../src/lib/shelves/lobby';
+import { HOME_EXCLUDED, TOGETHER_IDS, buildLobby, isNewGame } from '../../src/lib/shelves/lobby';
 import { assembleShelves, catalogueLists } from '../../src/lib/shelves/home';
 import { searchArcadeGames } from '../../src/lib/searchArcade';
 
@@ -103,5 +103,11 @@ test('the migration of 18/12/2026 gives every selected game its row', () => {
 });
 
 test('the two-player row holds only selected games', () => {
-    assert.deepEqual(buildLobby('2026-12-16').together.map((g) => g.id), TOGETHER_IDS);
+    assert.deepEqual(buildLobby('2026-12-16').together.map((g) => g.id), TOGETHER_IDS.filter((id) => !HOME_EXCLUDED.has(id)));
+});
+
+test('dice games stay off every home row (owner, 18/12/2026)', () => {
+    const lobby = buildLobby('2026-12-16');
+    const ids = [lobby.pick, ...lobby.featured, ...lobby.top, ...lobby.together, ...lobby.rows.flatMap((r) => r.games)].map((g) => g?.id);
+    for (const id of HOME_EXCLUDED) assert.ok(!ids.includes(id), id);
 });

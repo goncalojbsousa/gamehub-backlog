@@ -2,7 +2,7 @@ import { PROMOTED_AGE } from "@/src/data/age-ratings";
 import HomePage from "@/src/app/home";
 import { homeShelves } from "@/src/lib/shelves/server";
 import { ageRatings, hiddenSlugs } from "@/src/lib/shelves/hidden";
-import { buildLobby } from "@/src/lib/shelves/lobby";
+import { HOME_EXCLUDED, buildLobby } from "@/src/lib/shelves/lobby";
 import { vnDay } from "@/src/lib/player/ids";
 import { PLAYCOMBO_CATEGORIES } from "@/src/data/playcombo";
 import { playableGames } from "@/src/lib/catalog/studio";
@@ -26,7 +26,7 @@ export const revalidate = 600;
 
 export default async function Home() {
   // Without a known age (D3) the home leaves out 18+ games.
-  const [shelves, hidden, ratings, games, verified] = await Promise.all([
+  const [allShelves, hidden, ratings, games, verified] = await Promise.all([
     homeShelves(PROMOTED_AGE),
     hiddenSlugs(),
     ageRatings(),
@@ -34,13 +34,18 @@ export default async function Home() {
     // S5 · S4's cached read; a failure answers [] (no row, no marks).
     expertVerifiedSlugs().catch(() => [] as string[]),
   ]);
+  // Dice games stay playable but are never offered from the home (owner, 18/12/2026).
+  const shelves = {
+    ...allShelves,
+    shelves: allShelves.shelves.map((s) => ({ ...s, games: s.games.filter((g) => !HOME_EXCLUDED.has(g.slug)) })),
+  };
   const today = vnDay();
   const lobby = buildLobby(today, new Set(hidden), ratings);
   // A door that opens on a near-empty page is worse than no door.
   // Each season's festive row, resolved here so only playable games reach the page.
   const byId = new Map(games.map((g) => [g.id, g]));
   const seasonPicks = Object.fromEntries(
-    SEASONAL_EVENTS.map((e) => [e.slug, e.picks.map((id) => byId.get(id)).filter((g) => g !== undefined)]),
+    SEASONAL_EVENTS.map((e) => [e.slug, e.picks.filter((id) => !HOME_EXCLUDED.has(id)).map((id) => byId.get(id)).filter((g) => g !== undefined)]),
   );
   // S5 · N1: verified games still on the shelf, newest verification first; none → no row.
   const verifiedGames = verifiedRow(verified, games, ratings);

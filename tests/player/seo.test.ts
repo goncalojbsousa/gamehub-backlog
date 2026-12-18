@@ -22,21 +22,21 @@ const BANNED = /casino|cờ bạc|đỏ đen|xổ số|lô đề|tài xỉu|poke
 
 // --- the site's address -----------------------------------------------------
 
-test('the address comes from SITE_URL, then NEXTAUTH_URL, then www.game9k.com', () => {
-    assert.equal(DEFAULT_SITE_URL, 'https://www.game9k.com');
-    assert.equal(siteUrl(undefined, undefined), 'https://www.game9k.com');
-    assert.equal(siteUrl('', 'not a url'), 'https://www.game9k.com');
-    assert.equal(siteUrl('javascript:alert(1)'), 'https://www.game9k.com');
+test('the address comes from SITE_URL, then NEXTAUTH_URL, then game9k.com (no www)', () => {
+    assert.equal(DEFAULT_SITE_URL, 'https://game9k.com');
+    assert.equal(siteUrl(undefined, undefined), 'https://game9k.com');
+    assert.equal(siteUrl('', 'not a url'), 'https://game9k.com');
+    assert.equal(siteUrl('javascript:alert(1)'), 'https://game9k.com');
     assert.equal(siteUrl(undefined, 'https://game9k.com/'), 'https://game9k.com');
-    assert.equal(siteUrl('https://www.game9k.com/some/path/', 'https://game9k.com'), 'https://www.game9k.com');
+    assert.equal(siteUrl('https://staging.example.com/some/path/', 'https://game9k.com'), 'https://staging.example.com');
     assert.doesNotMatch(SITE_URL, /\/$/);
 });
 
 // --- robots.txt (RFC 9309) --------------------------------------------------
 
 test('robots.txt blocks private areas, keeps public pages and the arcade API open, and names the sitemap', () => {
-    const robots = robotsFor('https://www.game9k.com');
-    assert.equal(robots.sitemap, 'https://www.game9k.com/sitemap.xml');
+    const robots = robotsFor('https://game9k.com');
+    assert.equal(robots.sitemap, 'https://game9k.com/sitemap.xml');
     for (const path of ['/admin', '/api/', '/auth/', '/me/']) assert.ok(ROBOTS_DISALLOW.includes(path), path);
     assert.ok(ROBOTS_ALLOW.includes('/api/arcade'), 'the arcade loads its rows from /api/arcade while Google renders /play');
     // Rendering needs the scripts; and noindex pages must stay fetchable so the tag is seen.
@@ -49,13 +49,13 @@ test('robots.txt blocks private areas, keeps public pages and the arcade API ope
 
 test('sitemap XML escapes addresses and declares the image namespace only when it is used', () => {
     assert.equal(xmlEscape(`a&b<c>"d'`), 'a&amp;b&lt;c&gt;&quot;d&apos;');
-    const plain = urlsetXml([{ loc: 'https://www.game9k.com/games?category=puzzle&page=2' }]);
-    assert.match(plain, /<loc>https:\/\/www\.game9k\.com\/games\?category=puzzle&amp;page=2<\/loc>/);
+    const plain = urlsetXml([{ loc: 'https://game9k.com/games?category=puzzle&page=2' }]);
+    assert.match(plain, /<loc>https:\/\/game9k\.com\/games\?category=puzzle&amp;page=2<\/loc>/);
     assert.doesNotMatch(plain, /xmlns:image/);
-    const withImage = urlsetXml([{ loc: 'https://www.game9k.com/play/x', images: ['https://img.example.com/a.png?w=600&h=1'] }]);
+    const withImage = urlsetXml([{ loc: 'https://game9k.com/play/x', images: ['https://img.example.com/a.png?w=600&h=1'] }]);
     assert.match(withImage, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
     assert.match(withImage, /<image:loc>https:\/\/img\.example\.com\/a\.png\?w=600&amp;h=1<\/image:loc>/);
-    const index = sitemapIndexXml(SITEMAP_FILES.map((f) => `https://www.game9k.com/sitemaps/${f}.xml`));
+    const index = sitemapIndexXml(SITEMAP_FILES.map((f) => `https://game9k.com/sitemaps/${f}.xml`));
     assert.match(index, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
     assert.equal(index.match(/<sitemap>/g)?.length, 3);
 });

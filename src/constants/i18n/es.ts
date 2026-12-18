@@ -5553,7 +5553,7 @@ const es: Catalogue = {
     "lb.name.noAge":
         "No has indicado tu año de nacimiento, así que apareces anónimo.",
     "lb.rules":
-        "Solo puntuaciones válidas. Sin premios ni apuestas. 10 zonas del Viaje: quien lidera está en el Sol.",
+        "Solo cuentan las puntuaciones válidas. Sin premios ni apuestas. Los jugadores se reparten en 10 grupos según su puntuación, cada uno con el nombre de una etapa del Viaje: el 10 % con más puntos es el grupo Sol; el 10 % con menos, el grupo Tierra.",
     "lb.result.rank":
         "Hoy vas en el puesto {rank}",
     "lb.result.open":
@@ -5603,7 +5603,7 @@ const es: Catalogue = {
     "seo.about.title":
         "10 cosas que hacen Game9K",
     "seo.about.description":
-        "Por qué jugadores, padres e inversores eligen Game9K.",
+        "Por qué jugadores, padres e inversores eligen Game9K: juegos seleccionados y sanos, seguros para niños, para jugar al instante en móvil y ordenador.",
     "seo.parents.title":
         "Para padres y madres",
     "seo.parents.description":
@@ -5621,11 +5621,11 @@ const es: Catalogue = {
     "seo.copyright.title":
         "Reclamaciones de derechos de autor",
     "seo.copyright.description":
-        "Informa de un juego de Game9K que usa tu obra sin permiso.",
+        "Denuncia un juego de Game9K que usa tu obra sin permiso. Rellena el formulario con tus pruebas y Game9K lo revisa y responde según su proceso de reclamaciones de derechos de autor.",
     "seo.roadmap.title":
         "Hoja de ruta de Game9K",
     "seo.roadmap.description":
-        "Lo que Game9K ya ha hecho y lo que viene, etapa por etapa.",
+        "Lo que Game9K ya terminó y lo que viene, por etapas: un catálogo de juegos seleccionados, el reto diario, grupos de amigos y familia, y un portal para estudios de juegos.",
     "seo.gamification.title":
         "Niveles, XP e insignias",
     "seo.gamification.description":
@@ -5660,6 +5660,10 @@ const es: Catalogue = {
         "Menos es mejor",
     "lb.page.rowLow":
         "Puesto {rank} hoy: {name}, resultado {n}",
+    "lang.auto.note":
+        "Se muestra en {lang} según tu navegador.",
+    "lang.auto.keep":
+        "Mantener {lang}",
     "footer.feedback":
         "Opiniones",
     "about.feedbackButton":

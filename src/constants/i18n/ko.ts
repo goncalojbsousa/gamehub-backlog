@@ -5553,7 +5553,7 @@ const ko: Catalogue = {
     "lb.name.noAge":
         "출생 연도를 입력하지 않아 익명으로 표시돼요.",
     "lb.rules":
-        "유효한 점수만. 상품도 내기도 없어요. 여정의 10개 구역: 1등은 태양에.",
+        "유효한 점수만 집계합니다. 상품도 내기도 없습니다. 플레이어는 점수에 따라 10개 그룹으로 나뉘고, 각 그룹은 여정의 단계 이름을 가집니다. 상위 10%는 태양 그룹, 하위 10%는 지구 그룹입니다.",
     "lb.result.rank":
         "오늘 {rank}위예요",
     "lb.result.open":
@@ -5603,7 +5603,7 @@ const ko: Catalogue = {
     "seo.about.title":
         "Game9K를 만드는 10가지",
     "seo.about.description":
-        "플레이어, 부모, 투자자가 Game9K를 선택하는 이유.",
+        "플레이어, 부모, 투자자가 Game9K를 선택하는 이유: 엄선한 건전한 게임, 아이에게 안전, 휴대폰과 컴퓨터에서 바로 플레이.",
     "seo.parents.title":
         "부모님께",
     "seo.parents.description":
@@ -5621,11 +5621,11 @@ const ko: Catalogue = {
     "seo.copyright.title":
         "저작권 신고",
     "seo.copyright.description":
-        "허락 없이 내 작품을 쓰는 Game9K 게임을 신고하세요.",
+        "Game9K에서 허락 없이 내 작품을 쓰는 게임을 신고하세요. 증거와 함께 양식을 작성하면 Game9K가 저작권 신고 절차에 따라 검토하고 답변합니다.",
     "seo.roadmap.title":
         "Game9K 로드맵",
     "seo.roadmap.description":
-        "Game9K가 마친 일과 다음에 할 일을 단계별로.",
+        "Game9K가 마친 일과 앞으로 할 일을 단계별로: 엄선한 게임 라이브러리, 매일 도전, 친구·가족 그룹, 게임 스튜디오용 포털.",
     "seo.gamification.title":
         "레벨, XP, 배지",
     "seo.gamification.description":
@@ -5660,6 +5660,10 @@ const ko: Catalogue = {
         "낮을수록 좋아요",
     "lb.page.rowLow":
         "오늘 {rank}위: {name}, 기록 {n}",
+    "lang.auto.note":
+        "브라우저 언어에 맞춰 {lang}로 표시합니다.",
+    "lang.auto.keep":
+        "{lang} 유지",
     "footer.feedback":
         "의견 보내기",
     "about.feedbackButton":

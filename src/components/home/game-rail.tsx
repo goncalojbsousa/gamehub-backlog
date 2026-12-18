@@ -108,7 +108,10 @@ export function GameRail({
         'flex h-11 w-11 items-center justify-center rounded-full border border-border_detail bg-color_sec text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 
     return (
-        <section aria-labelledby={`rail-${id}`} className="mb-5 last:mb-0 sm:mb-8">
+        // Rails below the first screen are skipped by the browser until they come near the
+        // view (content-visibility): the home page has about 2,800 elements and phones spent
+        // seconds laying out rows nobody had scrolled to. `auto` keeps the real height once seen.
+        <section aria-labelledby={`rail-${id}`} className="mb-5 last:mb-0 sm:mb-8 [content-visibility:auto] [contain-intrinsic-size:auto_300px]">
             <div className="mb-2 flex items-end justify-between gap-3 sm:mb-3">
                 <div className="min-w-0">
                     <h2 id={`rail-${id}`} className={`text-lg font-bold sm:text-xl ${tone === 'dark' ? 'text-white' : 'text-color_text'}`}>

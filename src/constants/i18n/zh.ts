@@ -5553,7 +5553,7 @@ const zh: Catalogue = {
     "lb.name.noAge":
         "你还没填写出生年份，所以匿名显示。",
     "lb.rules":
-        "只计有效分数。没有奖品，没有押注。沿旅程分 10 个区域：领先者在太阳。",
+        "只计有效分数。无奖品，无投注。玩家按分数分为 10 组，每组以旅程的一站命名：分数最高的 10% 为太阳组，最低的 10% 为地球组。",
     "lb.result.rank":
         "你今天排第 {rank}",
     "lb.result.open":
@@ -5603,7 +5603,7 @@ const zh: Catalogue = {
     "seo.about.title":
         "成就 Game9K 的 10 件事",
     "seo.about.description":
-        "玩家、家长和投资者为什么选择 Game9K。",
+        "玩家、家长和投资者为何选择 Game9K：精选、健康、适合儿童的游戏，手机和电脑上即点即玩。",
     "seo.parents.title":
         "致家长",
     "seo.parents.description":
@@ -5621,11 +5621,11 @@ const zh: Catalogue = {
     "seo.copyright.title":
         "版权投诉",
     "seo.copyright.description":
-        "举报 Game9K 上未经许可使用你作品的游戏。",
+        "举报 Game9K 上未经许可使用您作品的游戏。填写表格并附上证据，Game9K 将按版权投诉流程审核并答复。",
     "seo.roadmap.title":
         "Game9K 路线图",
     "seo.roadmap.description":
-        "Game9K 已完成和接下来要做的事，按阶段列出。",
+        "Game9K 已完成和即将推出的内容，按阶段列出：精选游戏库、每日挑战、好友和家庭小组、游戏工作室门户。",
     "seo.gamification.title":
         "等级、XP 与徽章",
     "seo.gamification.description":
@@ -5660,6 +5660,10 @@ const zh: Catalogue = {
         "数字越小越好",
     "lb.page.rowLow":
         "今日第 {rank} 名：{name}，成绩 {n}",
+    "lang.auto.note":
+        "已按浏览器语言显示为{lang}。",
+    "lang.auto.keep":
+        "保留{lang}",
     "footer.feedback":
         "意见反馈",
     "about.feedbackButton":
