@@ -1128,7 +1128,7 @@ const pt: Catalogue = {
     "search.arcadeHeading":
         "Jogos para jogar já ({count})",
     "search.plan.heading":
-        "Plano de jogo personalizado",
+        "Plano de jogo em 3 etapas",
     "search.plan.forTerm":
         "Para: {term}",
     "search.plan.stage1":
@@ -1142,7 +1142,7 @@ const pt: Catalogue = {
     "search.plan.stage3":
         "Etapa 3 — Prática e conexão",
     "search.plan.stage3Desc":
-        "5 min · uma missão leve, encerrada com um Cartão de Destaque para compartilhar",
+        "5 min · um final tranquilo, com alguém se puder",
     "search.plan.stageMinutes":
         "{minutes} min",
     "search.plan.start":
@@ -1151,24 +1151,18 @@ const pt: Catalogue = {
         "Compartilhar este plano",
     "search.plan.copied":
         "Link copiado!",
-    "search.plan.familyTipTitle":
-        "Para refletir:",
-    "search.plan.familyTip":
-        "Qual desafio de hoje exigiu mais paciência?",
     "search.plan.empty":
         "Ainda não há sinal suficiente para montar um plano — descreva seu objetivo com mais detalhe.",
     "search.plan.badge":
         "Criar um Plano de jogo com esta descrição →",
-    "search.plan.verseCard":
-        "Cartão de Luz · {ref}",
     "search.plan.pick1":
         "Jogo instantâneo, a primeira tela quase sempre se vence",
     "search.plan.pick2":
         "Corresponde às habilidades da sua descrição",
     "search.plan.pick3":
-        "Acolhedor e criativo — um fim de sessão suave",
+        "Leve e gostoso para fechar a sessão",
     "search.plan.privacy":
-        "As sugestões rodam no seu dispositivo — nenhum dado sai do seu telefone.",
+        "Escolhido do catálogo selecionado: o mesmo objetivo sempre gera o mesmo plano, então um link compartilhado mostra exatamente o que você vê. Seus ✓ ficam neste aparelho; entre na conta para mantê-los em todos.",
     "search.plan.progressChip":
         "{done}/{total} etapas",
     "search.plan.continueStage":
@@ -1178,9 +1172,9 @@ const pt: Catalogue = {
     "search.plan.completeSub":
         "{minutes} minutos de diversão — 3 etapas concluídas.",
     "search.plan.actionTitle":
-        "Viva na prática:",
+        "Algo para fazer:",
     "search.plan.sendParents":
-        "Enviar para um amigo",
+        "Enviar para alguém próximo",
     "search.plan.backToPlan":
         "Voltar ao plano",
     "search.plan.sharedLabel":
@@ -1190,7 +1184,7 @@ const pt: Catalogue = {
     "play.planBar.stage":
         "Etapa {n}/3",
     "play.planBar.done":
-        "Concluído ✓",
+        "Concluído",
     "play.planBar.back":
         "Voltar ao plano",
     "nav.passport":
@@ -1216,7 +1210,7 @@ const pt: Catalogue = {
     "passport.badge1Desc":
         "Concluir a primeira jornada (3/3 etapas)",
     "passport.badge2Name":
-        "Mago dos números",
+        "Amigo dos números",
     "passport.badge2Desc":
         "5 jornadas com o eixo Matemática",
     "passport.badge3Name":
@@ -1226,11 +1220,11 @@ const pt: Catalogue = {
     "passport.badge4Name":
         "Bom ouvinte",
     "passport.badge4Desc":
-        "3 jornadas com o eixo escuta (Lc 11,28)",
+        "3 planos com o eixo de ouvir",
     "passport.badge5Name":
         "Criador",
     "passport.badge5Desc":
-        "3 jornadas com o eixo criatividade (St 1,27)",
+        "3 planos com o eixo de criatividade",
     "passport.badge6Name":
         "Mensageiro",
     "passport.badge6Desc":
@@ -5412,6 +5406,42 @@ const pt: Catalogue = {
         "O caminho do Semeador de Luz: 9 níveis",
     "level.from":
         "a partir de {xp} XP",
+    "search.plan.readyLine":
+        "Um plano de 3 etapas para este objetivo está logo abaixo.",
+    "search.plan.pick3Together":
+        "Dois jogadores no mesmo aparelho: chame alguém próximo",
+    "search.plan.playedTogether":
+        "👥 Jogado juntos",
+    "search.plan.togetherTitle":
+        "Façam juntos:",
+    "search.plan.togetherTip":
+        "Chame alguém da família ou um amigo para jogar uma etapa com você e toque em “Joguei com alguém” na barra da etapa.",
+    "search.plan.togetherTipPair":
+        "A etapa 3 é para dois no mesmo aparelho: chame alguém de casa para jogar.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 Grupo da família",
+    "search.plan.linkJourney":
+        "🪐 Jornada pelo Sistema Solar",
+    "search.plan.linkSeason":
+        "🎄 Temporada de Natal",
+    "search.plan.scienceTitle":
+        "Quer ajudar a ciência de verdade?",
+    "search.plan.scienceNote":
+        "Os jogos de aprendizagem do Game9K usam modelos simples e não são usados em pesquisa. Foldit, Eterna e Phylo são jogos reais de ciência cidadã: cientistas usam as soluções dos jogadores. Sites em inglês.",
+    "search.plan.actionTip":
+        "Ensine a alguém próximo seu jogo favorito do plano e joguem uma partida juntos.",
+    "play.planBar.together":
+        "👥 Joguei com alguém",
+    "play.planBar.close":
+        "Ocultar a barra da etapa",
+    "passport.badgeCareName":
+        "Cuidador do mundo",
+    "passport.badgeCareDesc":
+        "3 planos sobre cuidar da natureza, da Terra ou da saúde",
+    "passport.badgeTogetherName":
+        "Melhor juntos",
+    "passport.badgeTogetherDesc":
+        "Jogue 3 etapas com família ou amigos",
 };
 
 export default pt;

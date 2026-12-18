@@ -26,6 +26,8 @@ interface SearchPageProps {
     suggestions?: PlayComboGame[];
     /** Game Plan for an intent-like term, built on the server. */
     plan?: GamePlan | null;
+    /** Mùa Giáng Sinh is on (Vietnam date, decided on the server). */
+    season?: boolean;
     /** The finder's answer when the term says more than a title (mood, time, who with). */
     finder?: FinderAnswerData | null;
 }
@@ -35,7 +37,7 @@ interface SearchPageProps {
  * PC/console (IGDB) results and their filters were dropped on 17/12/2026;
  * only the home page keeps its "Game đáng chờ" list.
  */
-export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcadeGames = [], suggestions = [], plan = null, finder = null }) => {
+export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcadeGames = [], suggestions = [], plan = null, finder = null, season = false }) => {
     const router = useRouter();
     const { t } = useLanguage();
 
@@ -69,7 +71,11 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                             summary={
                                 term ? (
                                     <p className="mt-4 text-sm text-color_text_sec" role="status">
-                                        {arcadeCount > 0 ? t('search.resultsFor', { count: arcadeCount, term }) : t('search.noResultsLine', { term })}
+                                        {arcadeCount > 0
+                                            ? t('search.resultsFor', { count: arcadeCount, term })
+                                            : plan
+                                              ? t('search.plan.readyLine')
+                                              : t('search.noResultsLine', { term })}
                                     </p>
                                 ) : null
                             }
@@ -92,7 +98,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                 plan is the answer to a goal query, the games below are backups. */}
             {term && plan && (
                 <div id="game-plan" className="container mx-auto scroll-mt-24 px-4 lg:px-8 pt-4">
-                    <GamePlanPanel term={term} note={note} plan={plan} />
+                    <GamePlanPanel term={term} note={note} plan={plan} season={season} />
                 </div>
             )}
 
@@ -149,7 +155,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                         </section>
                     )}
 
-                    {term && arcadeCount === 0 ? (
+                    {/* A goal answered by a plan is not a dead end: no "no results" card under it. */}
+                    {term && arcadeCount === 0 && !plan ? (
                         <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up">
                             <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
                                 <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />

@@ -2,76 +2,91 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { loadProgress, markStageDone, type PlanProgress } from '@/src/lib/gamePlanProgress';
+import {
+    PLAN_EVENT,
+    loadProgress,
+    markStageDone,
+    markStageTogether,
+    type PlanProgress,
+} from '@/src/lib/gamePlanProgress';
+import { planHash } from '@/src/lib/gamePlanIntent';
 import { useLanguage } from '@/src/context/languageContext';
 
+const PRIMARY =
+    'inline-flex min-h-[44px] items-center rounded-lg bg-color_reverse_sec px-4 py-2 text-sm font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text';
+const SECONDARY =
+    'inline-flex min-h-[44px] items-center rounded-lg border border-border_detail px-4 py-2 text-sm font-medium text-color_text transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
+
 /**
- * Floating stage bar for a game opened from a Game Plan (design S6).
+ * Stage bar for a game opened from a Game Plan (design S6).
  *
- * Armed by the query the panel puts on its links — `/play/{id}?plan=…&stage=N`
- * — so a visitor who types /play/… directly never sees it (Zero-Tracking:
- * no global "you are in a plan" flag, the URL is the whole context). Reading
- * happens in an effect from `window.location`, which keeps the statically
- * generated /play pages server-renderable and avoids useSearchParams'
- * Suspense requirement.
+ * Armed by the query the panel puts on its links —
+ * `/play/{id}?plan=…&stage=N&term=…` — so a visitor who types /play/…
+ * directly never sees it: the URL is the whole context. The term is checked
+ * against the hash, so the bar works for a plan not started yet (the first
+ * ✓ creates its record), after a reload and from a shared link. Older links
+ * without `term` arm once the stored record arrives.
  *
- * The bar never auto-completes anything: the player taps "Đã chơi xong ✓",
- * mirroring the manual, no-pressure finish of the charter's stage design.
+ * The bar never completes anything by itself and never starts the next game:
+ * the player taps "Đã chơi xong ✓", and may say they played it together with
+ * someone. A thin strip at the bottom with no timer, no streak, no count-down
+ * (rule P6); it can be closed and stays closed for this page.
  */
 export const PlanStageBar: React.FC = () => {
     const { t } = useLanguage();
+    const [ctx, setCtx] = useState<{ hash: string; term: string; stage: number } | null>(null);
     const [progress, setProgress] = useState<PlanProgress | null>(null);
-    const [stage, setStage] = useState<number>(0);
-    const [armed, setArmed] = useState(false);
+    const [closed, setClosed] = useState(false);
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const hash = params.get('plan');
-        const stageParam = Number(params.get('stage'));
-        if (!hash || !(stageParam === 1 || stageParam === 2 || stageParam === 3)) return;
-        const record = loadProgress(hash);
-        // The record must be the plan the URL points at; a stale key from an
-        // older term would otherwise show a bar for the wrong journey.
-        if (!record) return;
-        setStage(stageParam);
-        setProgress(record);
-        setArmed(true);
+        const stage = Number(params.get('stage'));
+        if (!hash || !(stage === 1 || stage === 2 || stage === 3)) return;
+        const termParam = (params.get('term') ?? '').slice(0, 200);
+        // A term that does not hash to the plan is ignored (edited or stale link).
+        const term = termParam && planHash(termParam) === hash ? termParam : '';
 
-        // Returning from the game via back/forward can restore the page from
-        // bfcache with this effect skipped — re-sync on every show.
         const sync = () => {
-            const fresh = loadProgress(hash);
-            if (fresh) setProgress(fresh);
+            const record = loadProgress(hash);
+            setProgress(record);
+            const known = term || record?.term || '';
+            if (known) setCtx({ hash, term: known, stage });
         };
+        sync();
+        // Records arrive from IndexedDB / the server after the first render,
+        // and back/forward can restore the page from bfcache: re-read on both.
         window.addEventListener('pageshow', sync);
-        window.addEventListener('game9k:plan-progress', sync);
+        window.addEventListener(PLAN_EVENT, sync);
         return () => {
             window.removeEventListener('pageshow', sync);
-            window.removeEventListener('game9k:plan-progress', sync);
+            window.removeEventListener(PLAN_EVENT, sync);
         };
     }, []);
 
-    if (!armed || !progress || stage === 0) return null;
+    if (!ctx || closed) return null;
+    const { hash, term, stage } = ctx;
 
-    const stageDone = progress.done.includes(stage);
-    const nextStage = ([1, 2, 3] as const).find((s) => !progress.done.includes(s));
+    const done = progress?.done ?? [];
+    const stageDone = done.includes(stage);
+    const together = progress?.together?.includes(stage) ?? false;
+    const nextStage = ([1, 2, 3] as const).find((s) => !done.includes(s));
+    const planHref = `/search?term=${encodeURIComponent(term)}#game-plan`;
 
     const handleDone = () => {
-        const updated = markStageDone(
-            new URLSearchParams(window.location.search).get('plan') ?? '',
-            progress.term,
-            stage,
-        );
+        const updated = markStageDone(hash, term, stage);
         if (updated) setProgress(updated);
     };
-
-    const planHref = `/search?term=${encodeURIComponent(progress.term)}`;
+    const handleTogether = () => {
+        const updated = markStageTogether(hash, term, stage);
+        if (updated) setProgress(updated);
+    };
 
     return (
         <div
             role="status"
             aria-label={t('play.planBar.stage', { n: stage })}
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-border_detail bg-color_sec/95 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(0,0,0,0.12)] backdrop-blur"
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-border_detail bg-color_sec/95 px-3 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.12)] backdrop-blur"
         >
             <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-2 sm:gap-3">
                 <span className="rounded-full bg-color_reverse_sec px-3 py-1 text-xs font-bold text-color_main">
@@ -80,35 +95,35 @@ export const PlanStageBar: React.FC = () => {
 
                 {stageDone ? (
                     <>
-                        <span className="text-sm font-medium text-color_success">
-                            {t('play.planBar.done')}
-                        </span>
-                        <Link
-                            href={planHref}
-                            className="ml-auto inline-flex min-h-[44px] items-center rounded-lg bg-color_reverse_sec px-4 py-2 text-sm font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
-                        >
-                            {nextStage
-                                ? t('search.plan.continueStage', { n: nextStage })
-                                : t('play.planBar.back')}
+                        {together ? (
+                            <span className="text-sm font-medium text-color_success">{t('search.plan.playedTogether')}</span>
+                        ) : (
+                            <button type="button" onClick={handleTogether} className={SECONDARY}>
+                                {t('play.planBar.together')}
+                            </button>
+                        )}
+                        <Link href={planHref} className={`ml-auto ${PRIMARY}`}>
+                            {nextStage ? t('search.plan.continueStage', { n: nextStage }) : t('play.planBar.back')}
                         </Link>
                     </>
                 ) : (
                     <>
-                        <button
-                            type="button"
-                            onClick={handleDone}
-                            className="ml-auto inline-flex min-h-[44px] items-center rounded-lg bg-color_reverse_sec px-4 py-2 text-sm font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
-                        >
+                        <button type="button" onClick={handleDone} className={`ml-auto ${PRIMARY}`}>
                             ✓ {t('play.planBar.done')}
                         </button>
-                        <Link
-                            href={planHref}
-                            className="inline-flex min-h-[44px] items-center rounded-lg border border-border_detail px-4 py-2 text-sm font-medium text-color_text transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
-                        >
+                        <Link href={planHref} className={SECONDARY}>
                             {t('play.planBar.back')}
                         </Link>
                     </>
                 )}
+                <button
+                    type="button"
+                    onClick={() => setClosed(true)}
+                    aria-label={t('play.planBar.close')}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-color_text_sec transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                >
+                    ✕
+                </button>
             </div>
         </div>
     );

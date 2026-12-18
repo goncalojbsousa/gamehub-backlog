@@ -7,6 +7,7 @@ import { SearchPage } from "@/src/app/search/search";
 import { playNowGames } from "@/src/lib/shelves/server";
 import { localeFromCookie } from "@/src/lib/localeFromCookie";
 import { translations } from "@/src/constants/translations";
+import { bannerVisible, vnDayAt } from "@/src/lib/love-season/campaign";
 
 interface SearchProps {
     searchParams: Promise<{
@@ -49,8 +50,8 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
                   .then((studio) => withoutHidden([...studio, ...searchArcadeGames(term, Number.MAX_SAFE_INTEGER)]))
                   .then((hits) => hits.slice(0, PAGE_ARCADE_LIMIT)),
               planText
-                  ? hiddenSlugs().then((hidden) => {
-                        const built = buildGamePlan(planText, hidden);
+                  ? Promise.all([hiddenSlugs(), ageRatings()]).then(([hidden, ratings]) => {
+                        const built = buildGamePlan(planText, hidden, ratings);
                         return { ...built, intent: { ...built.intent, text: term } };
                     })
                   : null,
@@ -67,6 +68,8 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
             arcadeGames={arcadeGames}
             suggestions={arcadeGames.length === 0 ? await playNowGames() : []}
             plan={plan}
+            // Mùa Giáng Sinh is on: the plan offers its page as a next step.
+            season={plan ? bannerVisible(vnDayAt(Date.now())) : false}
             finder={finder && finder.values.length ? finder : null}
         />
     );

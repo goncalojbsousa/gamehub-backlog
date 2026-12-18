@@ -1128,7 +1128,7 @@ const ko: Catalogue = {
     "search.arcadeHeading":
         "바로 플레이 게임 ({count})",
     "search.plan.heading":
-        "맞춤형 게임 플랜",
+        "3단계 플레이 플랜",
     "search.plan.forTerm":
         "대상: {term}",
     "search.plan.stage1":
@@ -1142,7 +1142,7 @@ const ko: Catalogue = {
     "search.plan.stage3":
         "스테이지 3 — 실천과 유대",
     "search.plan.stage3Desc":
-        "5분 · 가벼운 미션, 공유할 수 있는 하이라이트 카드로 마무리",
+        "5분 · 편안한 마무리, 가능하면 누군가와 함께",
     "search.plan.stageMinutes":
         "{minutes}분",
     "search.plan.start":
@@ -1151,24 +1151,18 @@ const ko: Catalogue = {
         "이 플랜 공유",
     "search.plan.copied":
         "링크가 복사됐어요!",
-    "search.plan.familyTipTitle":
-        "돌아보기:",
-    "search.plan.familyTip":
-        "오늘 게임에서 가장 인내심이 필요했던 도전은 무엇이었나요?",
     "search.plan.empty":
         "플랜을 만들 신호가 부족해요 — 목표를 더 구체적으로 적어주세요.",
     "search.plan.badge":
         "이 설명으로 게임 플랜 만들기 →",
-    "search.plan.verseCard":
-        "빛의 카드 · {ref}",
     "search.plan.pick1":
         "바로 플레이, 첫 화면은 거의 항상 이길 수 있어요",
     "search.plan.pick2":
         "설명한 기술에 딱 맞아요",
     "search.plan.pick3":
-        "따뜻하고 창의적으로 — 세션을 부드럽게 마무리",
+        "편하고 즐겁게 마무리",
     "search.plan.privacy":
-        "제안은 기기에서 실행돼요 — 데이터는 휴대폰을 떠나지 않아요.",
+        "엄선된 게임 목록에서 골라요. 같은 목표는 늘 같은 플랜이라 공유 링크도 똑같이 보여요. ✓ 표시는 이 기기에 저장되고, 로그인하면 모든 기기에 남아요.",
     "search.plan.progressChip":
         "{done}/{total} 스테이지",
     "search.plan.continueStage":
@@ -1178,9 +1172,9 @@ const ko: Catalogue = {
     "search.plan.completeSub":
         "{minutes}분의 즐거움 — 3스테이지 모두 완료.",
     "search.plan.actionTitle":
-        "생활 속에서 실천:",
+        "다음에 할 일:",
     "search.plan.sendParents":
-        "친구에게 보내기",
+        "가까운 사람에게 보내기",
     "search.plan.backToPlan":
         "플랜으로 돌아가기",
     "search.plan.sharedLabel":
@@ -1190,7 +1184,7 @@ const ko: Catalogue = {
     "play.planBar.stage":
         "스테이지 {n}/3",
     "play.planBar.done":
-        "완료 ✓",
+        "완료",
     "play.planBar.back":
         "플랜으로 돌아가기",
     "nav.passport":
@@ -1216,7 +1210,7 @@ const ko: Catalogue = {
     "passport.badge1Desc":
         "첫 여정 완주 (3/3 스테이지)",
     "passport.badge2Name":
-        "숫자 마법사",
+        "숫자의 친구",
     "passport.badge2Desc":
         "수학 축 여정 5개",
     "passport.badge3Name":
@@ -1226,11 +1220,11 @@ const ko: Catalogue = {
     "passport.badge4Name":
         "좋은 청취자",
     "passport.badge4Desc":
-        "경청 축 여정 3개 (Lc 11,28)",
+        "듣기 축이 있는 플랜 3개",
     "passport.badge5Name":
         "창작자",
     "passport.badge5Desc":
-        "창의 축 여정 3개 (St 1,27)",
+        "창의성 축이 있는 플랜 3개",
     "passport.badge6Name":
         "전령",
     "passport.badge6Desc":
@@ -5412,6 +5406,42 @@ const ko: Catalogue = {
         "빛을 뿌리는 길: 9단계",
     "level.from":
         "{xp} XP부터",
+    "search.plan.readyLine":
+        "이 목표에 맞춘 3단계 플랜이 바로 아래에 있어요.",
+    "search.plan.pick3Together":
+        "한 기기에서 둘이서: 가까운 사람과 함께",
+    "search.plan.playedTogether":
+        "👥 함께 플레이함",
+    "search.plan.togetherTitle":
+        "함께 해요:",
+    "search.plan.togetherTip":
+        "가족이나 친구와 한 단계를 함께 하고, 단계 바에서 “누군가와 함께 했어요”를 눌러요.",
+    "search.plan.togetherTipPair":
+        "3단계는 한 기기로 둘이 하는 게임이에요. 집에 있는 사람과 함께 해요.",
+    "search.plan.linkFamily":
+        "👨‍👩‍👧 가족 그룹",
+    "search.plan.linkJourney":
+        "🪐 태양계 여행",
+    "search.plan.linkSeason":
+        "🎄 크리스마스 시즌",
+    "search.plan.scienceTitle":
+        "진짜 과학을 돕고 싶나요?",
+    "search.plan.scienceNote":
+        "Game9K의 학습 게임은 단순한 모델이라 연구에 쓰이지 않아요. Foldit, Eterna, Phylo는 진짜 시민 과학 게임으로, 과학자들이 플레이어의 해답을 사용해요. 사이트는 영어예요.",
+    "search.plan.actionTip":
+        "플랜에서 가장 좋았던 게임을 가까운 사람에게 알려 주고 함께 한 판 해요.",
+    "play.planBar.together":
+        "👥 누군가와 함께 했어요",
+    "play.planBar.close":
+        "단계 바 숨기기",
+    "passport.badgeCareName":
+        "세상을 돌보는 사람",
+    "passport.badgeCareDesc":
+        "자연, 지구, 건강을 돌보는 플랜 3개",
+    "passport.badgeTogetherName":
+        "함께하면 더 좋아",
+    "passport.badgeTogetherDesc":
+        "가족이나 친구와 3단계 함께 하기",
 };
 
 export default ko;
