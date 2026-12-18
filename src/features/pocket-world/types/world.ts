@@ -72,6 +72,13 @@ export interface SpacePlanetState extends SpacePlanetConfig {
   createdAt: number;
 }
 
+export type CelestialFocusTarget =
+  | 'earth'
+  | 'moon'
+  | 'sun'
+  | 'earth_moon'
+  | 'solar_system';
+
 export interface WorldState {
   planetName: string;
   population: number;
@@ -91,6 +98,7 @@ export interface WorldState {
   timeMode: TimeMode;
   /** 0..1 where 0.25 = warm noon/afternoon, 0.52 = blue twilight, 0.78 = deep night */
   timeOfDay: number;
+  celestialFocus: CelestialFocusTarget;
   tourActive: boolean;
   tourElapsed: number;
   tourPhase: string;

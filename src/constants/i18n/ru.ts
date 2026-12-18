@@ -3126,6 +3126,18 @@ const ru: Catalogue = {
         "Падающая звезда",
     "workshop.menu.tools":
         "Набор инструментов",
+    "workshop.focus.title":
+        "Небесные тела",
+    "workshop.focus.earth":
+        "Земля",
+    "workshop.focus.moon":
+        "Луна",
+    "workshop.focus.sun":
+        "Солнце (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "Земля – Луна",
+    "workshop.focus.solar_system":
+        "Солнечная система",
     "workshop.menu.views":
         "Ракурсы камеры",
     "workshop.menu.nav":

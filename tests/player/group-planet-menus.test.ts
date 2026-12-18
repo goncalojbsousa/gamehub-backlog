@@ -55,12 +55,19 @@ test('XYZ axes: AU marks evenly spaced in "Thật", squeezed but in order in "D�
     assert.equal(labelled[labelled.length - 1].labelled, true);
 });
 
-test('the terrarium has no succulent, no table or cloth, and no stand under the orb (Game9K)', () => {
+test('the Pocket World is open space: no succulent, table, cloth, stand, glass orb or mini Sun; true-scale Sun and Moon', () => {
     const room = readFileSync('src/features/pocket-world/three/RoomEnvironment.ts', 'utf8');
-    for (const gone of ['succulentGroup', 'linenGroup', 'standGroup', 'walnutMesh', 'brassMesh', 'const mainSill', 'const bullnose', 'const backRail', 'leftJamb', 'collarMask']) {
+    for (const gone of ['succulentGroup', 'linenGroup', 'standGroup', 'walnutMesh', 'brassMesh', 'const mainSill', 'const bullnose', 'const backRail', 'leftJamb', 'collarMask', 'orbGlassMaterial']) {
         assert.doesNotMatch(room, new RegExp(gone), gone);
     }
-    assert.match(room, /Game9K/);
+    const scene = readFileSync('src/features/pocket-world/three/PocketWorldScene.ts', 'utf8');
+    assert.doesNotMatch(scene, /sunRayCrown|sunAstrolabeRing/); // the old Little Sun inside the orb
+    assert.match(scene, /this\.solarSunGroup\.position\.set\(0, 0, 0\)/);
+    assert.match(scene, /SUN_EARTH_DISTANCE = EARTH_RADIUS \* \(149597870 \/ 6371\)/);
+    assert.match(scene, /EARTH_MOON_DISTANCE = EARTH_RADIUS \* \(384400 \/ 6371\)/);
+    assert.match(scene, /MOON_RADIUS = EARTH_RADIUS \* \(1737\.4 \/ 6371\)/);
+    assert.match(scene, /SIDEREAL_MONTH_DAYS = 27\.32/);
+    assert.match(scene, /private alignToRealSky/); // Game9K: the real sky still drives the Earth and the Moon
 });
 
 test('the 3D views of the Solar System have the labelled X·Y·Z axes with the Sun at 0, 0, 0 and a switch', () => {

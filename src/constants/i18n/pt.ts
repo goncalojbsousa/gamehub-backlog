@@ -3126,6 +3126,18 @@ const pt: Catalogue = {
         "Estrela cadente",
     "workshop.menu.tools":
         "Caixa de ferramentas",
+    "workshop.focus.title":
+        "Astros",
+    "workshop.focus.earth":
+        "Terra",
+    "workshop.focus.moon":
+        "Lua",
+    "workshop.focus.sun":
+        "Sol (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "Terra – Lua",
+    "workshop.focus.solar_system":
+        "Sistema Solar",
     "workshop.menu.views":
         "Visões da câmera",
     "workshop.menu.nav":

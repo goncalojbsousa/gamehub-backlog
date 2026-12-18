@@ -3126,6 +3126,18 @@ const ko: Catalogue = {
         "별똥별",
     "workshop.menu.tools":
         "도구 상자",
+    "workshop.focus.title":
+        "천체",
+    "workshop.focus.earth":
+        "지구",
+    "workshop.focus.moon":
+        "달",
+    "workshop.focus.sun":
+        "태양 (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "지구 – 달",
+    "workshop.focus.solar_system":
+        "태양계",
     "workshop.menu.views":
         "카메라 시점",
     "workshop.menu.nav":

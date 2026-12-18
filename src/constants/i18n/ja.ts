@@ -3126,6 +3126,18 @@ const ja: Catalogue = {
         "流れ星",
     "workshop.menu.tools":
         "道具箱",
+    "workshop.focus.title":
+        "天体",
+    "workshop.focus.earth":
+        "地球",
+    "workshop.focus.moon":
+        "月",
+    "workshop.focus.sun":
+        "太陽 (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "地球と月",
+    "workshop.focus.solar_system":
+        "太陽系",
     "workshop.menu.views":
         "カメラの視点",
     "workshop.menu.nav":

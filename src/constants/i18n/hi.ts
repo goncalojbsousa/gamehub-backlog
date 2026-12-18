@@ -3126,6 +3126,18 @@ const hi: Catalogue = {
         "टूटता तारा",
     "workshop.menu.tools":
         "औज़ार पेटी",
+    "workshop.focus.title":
+        "खगोलीय पिंड",
+    "workshop.focus.earth":
+        "पृथ्वी",
+    "workshop.focus.moon":
+        "चंद्रमा",
+    "workshop.focus.sun":
+        "सूर्य (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "पृथ्वी – चंद्रमा",
+    "workshop.focus.solar_system":
+        "सौर मंडल",
     "workshop.menu.views":
         "कैमरा दृश्य",
     "workshop.menu.nav":

@@ -1,27 +1,26 @@
 # 3D Pocket World
 
-The 3D planet scene of the 9K universe: a faceted planet in a glass orb floating in front of an
-evening window (Game9K removed the walnut stand, the brass collar, the windowsill and its casing, the
-linen cloth and the potted succulent of the source, at the owner's request), with 35 themes (4 seasons, the five elements, the solar system, holidays, the 12 zodiac
-animals).
+The 3D planet scene of the 9K universe: a faceted Earth in open space, 1 AU from a true-scale Sun at
+(0, 0, 0), with a true-scale Moon on its real orbit (384,400 km, 5.14° tilt, 27.32-day sidereal month,
+tidally locked). No glass orb, window, table, stand or lotus pot any more (owner's request, 12/2026);
+the 35 themes (4 seasons, the five elements, the solar system, holidays, the 12 zodiac animals) and
+the day / twilight / night sky stay as they were.
 
 - Source: the owner's repository `xuankhanh1612/3DPocketWorldTerrarium`, `main` at
-  `03659cc`, folders `src/three`, `src/types` and `src/utils/textures.ts`, copied as they
+  `95547c7` (three-way merged over the earlier copy of `03659cc`, Game9K changes kept), folders `src/three`, `src/types` and `src/utils/textures.ts`, copied as they
   are (Apache-2.0 headers kept). Its React app, Express server, multiplayer WebSocket
   client and Gemini dependency were not copied: the planets need no API key.
 - Changes to the scene (all marked "Game9K"): `setReadOnly()`, so a group page can turn and
   zoom the planet without placing objects; `setSurfaceActionHooks(gate, listener)` and
   `replaySurfaceActions()`, so the workshop can refuse a locked tool, record every tap and replay
   a saved world; the constructor option `{ localSpacePlanets: false }` keeps space planets out of
-  localStorage (the group's are saved on the server); `setRealSky(provider)` (H2) puts the Sun and
-  the Moon where they really are in the planet's frame while the time mode is "auto", and draws
+  localStorage (the group's are saved on the server); `setRealSky(provider)` (H2), while the time mode is "auto", turns the Earth so the
+  side where the Sun is overhead now faces the Sun at (0, 0, 0) and puts the Moon on its orbit where
+  it really is (after the player turns the planet it glides back once idle for 2.5 s), and draws
   the spin axis, the equator and today's path of the Sun (axis tilt 23.44°).
-- Removed from `three/RoomEnvironment.ts` (marked "Game9K"): the succulent (4), the linen cloth (3),
-  the walnut stand with its brass collar (5), the sill board with its bullnose and apron (2) and,
-  because they floated alone once the sill was gone, the sill's back rail and the two window jambs.
-  The glass no longer darkens its bottom where the collar was. With the stand gone, the default
-  orb camera (`DEFAULT_ORB_LOOK` in PocketWorldScene.ts) looks at the orb's centre instead of 0.22
-  below it, so the glass sits in the middle of the frame (12/2026).
+- `three/RoomEnvironment.ts` is the source's open-space sky dome (day lavender, blue twilight, starry
+  night, theme tints, round stars). The view panel adds the source's five sky-body views (Earth,
+  Moon, Sun (0, 0, 0), Earth – Moon, Solar System), keys `workshop.focus.*`.
 - Look (12/2026): every panel, menu dock and sheet uses the source's terrarium palette (warm paper
   panels, walnut ink, moss green, plum night) as Tailwind tokens `terra-*` in `src/app/globals.css`;
   group pages wrap their content in `.terra-scope`, which maps the site's own tokens to it.

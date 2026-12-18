@@ -3126,6 +3126,18 @@ const zh: Catalogue = {
         "流星",
     "workshop.menu.tools":
         "工具箱",
+    "workshop.focus.title":
+        "天体",
+    "workshop.focus.earth":
+        "地球",
+    "workshop.focus.moon":
+        "月球",
+    "workshop.focus.sun":
+        "太阳 (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "地球 – 月球",
+    "workshop.focus.solar_system":
+        "太阳系",
     "workshop.menu.views":
         "镜头视角",
     "workshop.menu.nav":
