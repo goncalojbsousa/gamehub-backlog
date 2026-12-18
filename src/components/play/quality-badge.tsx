@@ -80,7 +80,8 @@ export function QualityBadge({ slug, title }: { slug: string; title: string }) {
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label={q != null ? t('quality.badgeLabel', { q }) : liked ?? t('quality.trialLabel')}
-                className={`inline-flex min-h-6 shrink-0 items-center rounded-full border px-2 text-[11px] font-semibold tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                // The pill stays small; the invisible ::before grows the tap area to 44px tall.
+                className={`relative inline-flex min-h-6 shrink-0 items-center rounded-full before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] border px-2 text-[11px] font-semibold tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                     q != null ? 'border-color_text bg-color_reverse text-color_main' : 'border-border_detail text-color_text_sec hover:bg-color_hover'
                 }`}
             >
