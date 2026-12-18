@@ -1,0 +1,424 @@
+{
+ "play laptop /play/g9k-memory-match": {
+  "status": 200,
+  "final": "/play/g9k-memory-match",
+  "iframe": {
+   "src": "https://game9k.com/g/memory-match.html",
+   "sandbox": "allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin",
+   "allow": "autoplay; fullscreen; gamepad; microphone; accelerometer; gyroscope",
+   "w": 902,
+   "h": 596
+  },
+  "fullscreen": {
+   "w": 1440,
+   "h": 900,
+   "vw": 1440,
+   "vh": 900,
+   "fsEl": true,
+   "exitBtn": true
+  },
+  "restartButtons": 1,
+  "errs": []
+ },
+ "play laptop /play/g9k-mental-math": {
+  "status": 200,
+  "final": "/play/g9k-mental-math",
+  "iframe": {
+   "src": "https://game9k.com/g/mental-math.html",
+   "sandbox": "allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin",
+   "allow": "autoplay; fullscreen; gamepad; microphone; accelerometer; gyroscope",
+   "w": 902,
+   "h": 596
+  },
+  "fullscreen": {
+   "w": 1440,
+   "h": 900,
+   "vw": 1440,
+   "vh": 900,
+   "fsEl": true,
+   "exitBtn": true
+  },
+  "restartButtons": 1,
+  "errs": []
+ },
+ "play iphone /play/g9k-memory-match": {
+  "status": 200,
+  "final": "/play/g9k-memory-match",
+  "iframe": {
+   "src": "https://game9k.com/g/memory-match.html",
+   "sandbox": "allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin",
+   "allow": "autoplay; fullscreen; gamepad; microphone; accelerometer; gyroscope",
+   "w": 356,
+   "h": 465
+  },
+  "fullscreen": {
+   "w": 390,
+   "h": 664,
+   "vw": 390,
+   "vh": 664,
+   "fsEl": true,
+   "exitBtn": true
+  },
+  "restartButtons": 1,
+  "errs": []
+ },
+ "play iphone /play/g9k-mental-math": {
+  "status": 200,
+  "final": "/play/g9k-mental-math",
+  "iframe": {
+   "src": "https://game9k.com/g/mental-math.html",
+   "sandbox": "allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin",
+   "allow": "autoplay; fullscreen; gamepad; microphone; accelerometer; gyroscope",
+   "w": 356,
+   "h": 465
+  },
+  "fullscreen": {
+   "w": 390,
+   "h": 664,
+   "vw": 390,
+   "vh": 664,
+   "fsEl": true,
+   "exitBtn": true
+  },
+  "restartButtons": 1,
+  "errs": []
+ },
+ "backToTop": {
+  "found": 1,
+  "scrollY": 0
+ },
+ "random": [
+  "/play/tiny-tomb",
+  "/play/space-fighter-2099",
+  "/play/idle-gravity-breakout"
+ ],
+ "search inputs": [
+  {
+   "type": "text",
+   "ph": "Tìm game...",
+   "name": "",
+   "aria": null
+  },
+  {
+   "type": "text",
+   "ph": "Tìm game...",
+   "name": "",
+   "aria": null
+  },
+  {
+   "type": "search",
+   "ph": "Mình có 5 phút, muốn chơi gì nhẹ nhàng",
+   "name": "",
+   "aria": null
+  }
+ ],
+ "search result": {
+  "url": "/search?term=x%E1%BA%BFp%20h%C3%ACnh",
+  "cards": 14
+ },
+ "i18n": {
+  "vi/": {
+   "lang": "vi",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — Kho game chơi ngay"
+  },
+  "vi/daily": {
+   "lang": "vi",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Thử thách hôm nay"
+  },
+  "vi/gamification": {
+   "lang": "vi",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Hành trình chơi game của bạn"
+  },
+  "en/": {
+   "lang": "en",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — Instant-play arcade"
+  },
+  "en/daily": {
+   "lang": "en",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Today's challenge"
+  },
+  "en/gamification": {
+   "lang": "en",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Your gaming journey"
+  },
+  "zh/": {
+   "lang": "zh",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — 即玩游戏厅"
+  },
+  "zh/daily": {
+   "lang": "zh",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "今日挑战"
+  },
+  "zh/gamification": {
+   "lang": "zh",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "你的游戏旅程"
+  },
+  "es/": {
+   "lang": "es",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — Arcade para jugar al instante"
+  },
+  "es/daily": {
+   "lang": "es",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Reto de hoy"
+  },
+  "es/gamification": {
+   "lang": "es",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Tu trayectoria de juego"
+  },
+  "hi/": {
+   "lang": "hi",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — तुरंत खेलें आर्केड"
+  },
+  "hi/daily": {
+   "lang": "hi",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "आज की चुनौती"
+  },
+  "hi/gamification": {
+   "lang": "hi",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "आपकी गेमिंग यात्रा"
+  },
+  "ar/": {
+   "lang": "ar",
+   "dir": "rtl",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — أركيد اللعب الفوري"
+  },
+  "ar/daily": {
+   "lang": "ar",
+   "dir": "rtl",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "تحدّي اليوم"
+  },
+  "ar/gamification": {
+   "lang": "ar",
+   "dir": "rtl",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "رحلتك في اللعب"
+  },
+  "fr/": {
+   "lang": "fr",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — Arcade à jouer immédiatement"
+  },
+  "fr/daily": {
+   "lang": "fr",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Défi du jour"
+  },
+  "fr/gamification": {
+   "lang": "fr",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Votre parcours de jeu"
+  },
+  "pt/": {
+   "lang": "pt",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — Arcade para jogar na hora"
+  },
+  "pt/daily": {
+   "lang": "pt",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Desafio de hoje"
+  },
+  "pt/gamification": {
+   "lang": "pt",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "A sua jornada de jogo"
+  },
+  "ru/": {
+   "lang": "ru",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — Аркада для мгновенной игры"
+  },
+  "ru/daily": {
+   "lang": "ru",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Задание дня"
+  },
+  "ru/gamification": {
+   "lang": "ru",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Ваш игровой путь"
+  },
+  "ja/": {
+   "lang": "ja",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — すぐ遊べるアーケード"
+  },
+  "ja/daily": {
+   "lang": "ja",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "今日のチャレンジ"
+  },
+  "ja/gamification": {
+   "lang": "ja",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "あなたのゲームの歩み"
+  },
+  "ko/": {
+   "lang": "ko",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — 바로 플레이 아케이드"
+  },
+  "ko/daily": {
+   "lang": "ko",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "오늘의 도전"
+  },
+  "ko/gamification": {
+   "lang": "ko",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "당신의 게임 여정"
+  },
+  "it/": {
+   "lang": "it",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Game9K — Arcade da giocare subito"
+  },
+  "it/daily": {
+   "lang": "it",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Sfida di oggi"
+  },
+  "it/gamification": {
+   "lang": "it",
+   "dir": "ltr",
+   "overflowX": 0,
+   "keys": [],
+   "braces": [],
+   "h1": "Il tuo percorso di gioco"
+  }
+ },
+ "signin buttons": [
+  "Đăng nhập bằng Google",
+  "Chơi ngay, đăng nhập sau",
+  "Về trang chủ"
+ ],
+ "signin redirects": {
+  "Google": {
+   "host": "accounts.google.com",
+   "path": "/o/oauth2/v2/auth",
+   "redirect_uri": "https://game9k.com/api/auth/callback/google"
+  },
+  "Zalo": "không có nút",
+  "Discord": "không có nút",
+  "Steam": "không có nút"
+ }
+}
