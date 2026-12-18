@@ -71,7 +71,8 @@ export async function playerJourneyXp(playerId: string): Promise<number> {
 export async function syncPlayerJourney(playerId: string, now: Date = new Date()): Promise<ShipJourney> {
     const xp = await playerJourneyXp(playerId);
     return prisma.$transaction(async (tx) => {
-        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtextextended(${'journey:' + playerId}, 0))`;
+        // $executeRaw: pg_advisory_xact_lock returns void, which $queryRaw cannot deserialize.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${'journey:' + playerId}, 0))`;
         return apply(tx, { playerId }, 'PLAYER', xp, 1, now);
     });
 }
