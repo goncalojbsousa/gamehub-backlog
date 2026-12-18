@@ -591,6 +591,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
 
                             <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onSkipBreak={guard.skipBreak} />
 
+                            {/* Until the frame mounts, a box of its size holds the place: nothing under it jumps (CLS). */}
+                            {!mounted && <div aria-hidden className="h-[70vh] min-h-[420px] w-full lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]" />}
                             {/* The frame stays mounted however long it loads. */}
                             {mounted && !stopped && !waiting && (
                                 <iframe

@@ -25,3 +25,13 @@ test('the Vietnamese and English text never mentions them either', () => {
         assert.doesNotMatch(text, LORE, lang);
     }
 });
+
+test('A8: a search about aliens or UFOs finds no game', async () => {
+    const { searchArcadeGames } = await import('../../src/lib/searchArcade');
+    const { isUnverifiedLoreQuery } = await import('../../src/lib/search/lore');
+    for (const q of ['người ngoài hành tinh', 'nguoi ngoai hanh tinh', 'UFO', 'alien shooter', 'đĩa bay', 'nhà ma']) {
+        assert.equal(isUnverifiedLoreQuery(q), true, q);
+        assert.deepEqual(searchArcadeGames(q), [], q);
+    }
+    for (const q of ['hành tinh', 'không gian', 'robot', 'space', 'đua xe']) assert.equal(isUnverifiedLoreQuery(q), false, q);
+});

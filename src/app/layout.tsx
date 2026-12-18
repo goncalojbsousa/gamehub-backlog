@@ -22,6 +22,8 @@ import { defaultLocale, locales, LOCALE_STORAGE_KEY } from "@/src/constants/loca
 import { translations } from "@/src/constants/translations";
 import { OG_LOCALES } from "@/src/constants/ogLocales";
 import { SITE_URL } from "@/src/lib/site";
+import { DEFAULT_OG_IMAGE } from "@/src/lib/seo/meta";
+import { DocumentTitle } from "@/src/components/seo/document-title";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -47,12 +49,28 @@ export function generateMetadata(): Metadata {
   const title = t["meta.title"];
   const description = t["meta.description"];
 
+  const verification = {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  };
+
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description,
-    keywords: [t["meta.keywordBacklog"], t["meta.keywordVideoGames"], t["meta.keywordTracker"], "Game9K"],
-    authors: [{ name: "Gonçalo Sousa" }],
+    applicationName: "Game9K",
+    authors: [{ name: "Game9K", url: SITE_URL }],
+    creator: "Game9K",
+    publisher: "Game9K",
+    // Every page names its own address, without query strings (tracking
+    // parameters, sorting): "./" resolves to the page's path. Pages whose
+    // address carries meaning (a game, a category list) set it themselves.
+    alternates: { canonical: "./" },
+    // Indexing is the default; Google may show a large preview of the share image and long snippets.
+    // No index/follow here: a page that says noindex (or the 404) must not also say index.
+    robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    // Owner-provided codes for Google Search Console / Bing Webmaster (reports/seo/README.md).
+    ...(Object.keys(verification).length ? { verification } : {}),
     // Explicit icon set: the App Router picks up src/app/favicon.ico on its own,
     // but the home-screen and share surfaces need the 9K tile named here.
     icons: {
@@ -62,24 +80,18 @@ export function generateMetadata(): Metadata {
       ],
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
     },
-    applicationName: "Game9K",
     // No hreflang: every language lives at the same address (the choice is stored on the device).
-    // No title or description here: each page's own ones are used in its share preview.
     openGraph: {
+      type: "website",
       // Share cards otherwise show the host name, not the product
       siteName: "Game9K",
+      // No title or description here: each page's own ones fill in its share preview.
       // Open Graph wants a region-qualified tag (pt_BR), not a bare language
       locale: OG_LOCALES[locale],
       alternateLocale: locales.filter((l) => l.code !== locale).map((l) => OG_LOCALES[l.code]),
-      images: [
-        {
-          url: "/url-image.webp",
-          width: 1200,
-          height: 630,
-          alt: t["a11y.ogImage"],
-        },
-      ],
+      images: [DEFAULT_OG_IMAGE],
     },
+    twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 
@@ -128,6 +140,7 @@ export default function RootLayout({
       <body className={`${inter.className} bg-background text-color_text transition-colors duration-200`} suppressHydrationWarning>
         <LanguageProvider>
           <LocaleCookieSync />
+          <DocumentTitle />
           <ThemeProvider>
           <SessionProvider refetchInterval={0} refetchOnWindowFocus={false}>
             <UserProvider>

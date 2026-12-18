@@ -4,6 +4,7 @@ import { Footer } from '@/src/components/footer';
 import { SeasonView } from '@/src/components/love-season/season-view';
 import { seasonMoments, skyMoments } from '@/src/lib/love-season/sky';
 import { SEASON_META } from '@/src/lib/love-season/copy';
+import { pageMeta } from '@/src/lib/seo/meta';
 
 /**
  * Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md). The calendar and the real sky
@@ -12,11 +13,7 @@ import { SEASON_META } from '@/src/lib/love-season/copy';
  */
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-    title: SEASON_META.title,
-    description: SEASON_META.description,
-    openGraph: { title: SEASON_META.title, description: SEASON_META.description, type: 'website', siteName: 'Game9K' },
-};
+export const metadata: Metadata = pageMeta({ title: SEASON_META.title, description: SEASON_META.description, path: '/events/mua-giang-sinh', maxDescription: 300 });
 
 export default function LoveSeasonPage() {
     const all = skyMoments();

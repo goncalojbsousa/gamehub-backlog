@@ -12,6 +12,9 @@ import { PROMOTED_AGE } from '@/src/data/age-ratings';
 import { paginate } from '@/src/lib/paginate';
 import { gamesHref } from '@/src/lib/shelves/games-route';
 import { GamesView } from '../../../../games-view';
+import { pageMeta, vnText } from '@/src/lib/seo/meta';
+import { breadcrumbJsonLd, itemListJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
+import { playHref } from '@/src/components/play/play-extras';
 
 /**
  * Games per page — 36 keeps a 76-game category at 3 pages and fills a
@@ -52,20 +55,41 @@ function parseList(list: string): { shelf: HomeShelfId } | { category: PlayCombo
     return null;
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-    const { list, sort, page } = await params;
-    const heading = parseList(list);
+function labelOf(heading: NonNullable<ReturnType<typeof parseList>>): string {
     const t = translations[defaultLocale];
-    const label = !heading
-        ? null
-        : 'shelf' in heading
-          ? t[`home.shelf.${heading.shelf}` as TranslationKey]
-          : categoryLabel(heading.category, (key: TranslationKey) => t[key] ?? key);
-    return {
-        title: label ? `${label} | Game9K` : `Games | Game9K`,
-        description: t['meta.description'],
-        alternates: heading ? { canonical: gamesHref(heading, parseSort(sort), Number(page)) } : undefined,
-    };
+    return 'shelf' in heading ? t[`home.shelf.${heading.shelf}` as TranslationKey] : categoryLabel(heading.category, (key: TranslationKey) => t[key] ?? key);
+}
+
+/** Every game of the list in the asked order; null for a category the selection left empty. */
+async function listGames(heading: NonNullable<ReturnType<typeof parseList>>, sort: ReturnType<typeof parseSort>): Promise<PlayComboGame[] | null> {
+    const [playable, signals] = await Promise.all([playableGames(), categorySignals()]);
+    if ('shelf' in heading) {
+        const slugs = (await shelfLists(PROMOTED_AGE))[heading.shelf] ?? [];
+        const byId = new Map(playable.map((game) => [game.id, game]));
+        const games = slugs.map((slug) => byId.get(slug)).filter((game): game is PlayComboGame => Boolean(game));
+        // The default is the shelf's own order, so page 1 opens like the rail did.
+        const hidden = new Set(signals.hidden);
+        return sort === 'q' ? games.filter((game) => !hidden.has(game.id)) : sortCategory(games, sort, signals, addedOrder);
+    }
+    const inCategory = playable.filter((game) => game.category === heading.category);
+    return inCategory.length ? sortCategory(inCategory, sort, signals, addedOrder) : null;
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+    const raw = await params;
+    const heading = parseList(raw.list);
+    if (!heading) return { robots: { index: false, follow: true } };
+    const sort = parseSort(raw.sort);
+    const all = (await listGames(heading, sort)) ?? [];
+    const { page, total } = paginate(all, Number(raw.page), GAMES_PER_PAGE);
+    const label = labelOf(heading);
+    const values = { label: label.toLowerCase(), count: total };
+    return pageMeta({
+        title: `${vnText('seo.games.title', values)}${page > 1 ? ` · ${vnText('seo.page', { page })}` : ''}`,
+        description: vnText('seo.games.description', values),
+        // Another order shows the same games: the default order is the one to keep.
+        path: gamesHref(heading, 'q', sort === 'q' ? page : 1),
+    });
 }
 
 export default async function GamesPage({ params }: { params: Promise<Params> }) {
@@ -73,24 +97,26 @@ export default async function GamesPage({ params }: { params: Promise<Params> })
     const heading = parseList(raw.list);
     if (!heading) notFound();
     const sort = parseSort(raw.sort);
-    const [playable, signals] = await Promise.all([playableGames(), categorySignals()]);
-
-    let all: PlayComboGame[];
-    if ('shelf' in heading) {
-        const slugs = (await shelfLists(PROMOTED_AGE))[heading.shelf] ?? [];
-        const byId = new Map(playable.map((game) => [game.id, game]));
-        const games = slugs.map((slug) => byId.get(slug)).filter((game): game is PlayComboGame => Boolean(game));
-        // The default is the shelf's own order, so page 1 opens like the rail did.
-        const hidden = new Set(signals.hidden);
-        all = sort === 'q' ? games.filter((game) => !hidden.has(game.id)) : sortCategory(games, sort, signals, addedOrder);
-    } else {
-        const inCategory = playable.filter((game) => game.category === heading.category);
-        // Categories the selection left empty: old links go to the whole arcade.
-        if (!inCategory.length) redirect('/play');
-        all = sortCategory(inCategory, sort, signals, addedOrder);
-    }
+    const all = await listGames(heading, sort);
+    // Categories the selection left empty: old links go to the whole arcade.
+    if (!all) redirect('/play');
     const { items, page, totalPages, total } = paginate(all, Number(raw.page), GAMES_PER_PAGE);
     const list = 'shelf' in heading ? `shelf=${heading.shelf}` : `category=${heading.category}`;
 
-    return <GamesView list={list} sort={sort} heading={heading} games={items} page={page} totalPages={totalPages} total={total} />;
+    const label = labelOf(heading);
+    return (
+        <>
+            {/* The games of this page, in order, and the way back (schema.org ItemList, BreadcrumbList). */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: jsonLdText([
+                        itemListJsonLd(label, items.map((game) => playHref(game.id, game.title)), (page - 1) * GAMES_PER_PAGE + 1),
+                        breadcrumbJsonLd([{ name: 'Game9K', path: '/' }, { name: vnText('seo.play.title'), path: '/play' }, { name: label }]),
+                    ]),
+                }}
+            />
+            <GamesView list={list} sort={sort} heading={heading} games={items} page={page} totalPages={totalPages} total={total} />
+        </>
+    );
 }

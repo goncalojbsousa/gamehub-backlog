@@ -5578,6 +5578,88 @@ const ar: Catalogue = {
         "لا توجد ألعاب بنتائج لترتيبها بعد.",
     "play.removedTextLore":
         "لا يروي Game9K إلا ما ثبتت صحته، لذلك أُزيلت هذه اللعبة. جرّب لعبة أخرى.",
+    "seo.play.title":
+        "ألعاب مجانية تلعبها فورًا",
+    "seo.play.description":
+        "{count} لعبة مختارة تلعبها فورًا على الهاتف أو الحاسوب دون تثبيت. ألغاز وذاكرة وسباقات ورياضة والمزيد.",
+    "seo.games.title":
+        "ألعاب {label} للعب الآن",
+    "seo.games.description":
+        "{count} لعبة {label} مختارة على Game9K، جاهزة للعب على الهاتف أو الحاسوب دون تثبيت.",
+    "seo.page":
+        "الصفحة {page}",
+    "seo.events.title":
+        "الفعاليات",
+    "seo.events.description":
+        "فعاليات المواسم ومواعيد السماء: لعبة مختارة كل يوم مع الأصدقاء، ونراقب السماء الحقيقية معًا. بلا جوائز ولا رسوم ولا رهانات.",
+    "seo.leaderboard.title":
+        "لوحات الصدارة",
+    "seo.leaderboard.description":
+        "أفضل 3 اليوم في كل لعبة بنقاط على Game9K. قارن مع الأصدقاء والعائلة أولًا، ثم المس للعب.",
+    "seo.daily.title":
+        "تحدي اليوم",
+    "seo.daily.description":
+        "لعبة واحدة وهدف صغير كل يوم. أكمله لتحصل على +20 XP وتحافظ على سلسلتك.",
+    "seo.about.title":
+        "10 أشياء تصنع Game9K",
+    "seo.about.description":
+        "لماذا يختار اللاعبون والآباء والمستثمرون Game9K.",
+    "seo.parents.title":
+        "للآباء والأمهات",
+    "seo.parents.description":
+        "ماذا يلعب طفلك على Game9K، وكم من الوقت، ومن يستطيع التواصل معه، وما الذي يمكنك فعله.",
+    "seo.search.title":
+        "ابحث عن لعبة",
+    "seo.privacy.title":
+        "سياسة الخصوصية",
+    "seo.privacy.description":
+        "ما الذي يجمعه Game9K أثناء لعبك، وفيمَ يستخدمه، وما حقوقك على بياناتك.",
+    "seo.terms.title":
+        "شروط الخدمة",
+    "seo.terms.description":
+        "شروط استخدام Game9K: الحسابات والسلوك وألعاب الأطراف الأخرى وحقوقك.",
+    "seo.copyright.title":
+        "شكاوى حقوق النشر",
+    "seo.copyright.description":
+        "أبلغ عن لعبة على Game9K تستخدم عملك دون إذن.",
+    "seo.roadmap.title":
+        "خارطة طريق Game9K",
+    "seo.roadmap.description":
+        "ما أنجزه Game9K وما سيأتي، مرحلة بعد مرحلة.",
+    "seo.gamification.title":
+        "المستويات ونقاط XP والشارات",
+    "seo.gamification.description":
+        "مستوياتك ونقاط XP وسلسلتك وشاراتك على Game9K. تقارن نفسك بنفسك فقط؛ ويمكن للزوار المشاهدة أيضًا.",
+    "seo.studio.title":
+        "انشر لعبتك HTML5 على Game9K",
+    "seo.studio.description":
+        "ترسل الاستوديوهات ألعابها مجانًا، وتحتفظ بحقوقها، دون حصرية، وتحصل على نتيجة المراجعة خلال 5 أيام عمل.",
+    "seo.launchpad.title":
+        "Launchpad: لنصنع الإصدار القادم معًا",
+    "seo.launchpad.description":
+        "خطة كل إصدار من لعبة على Game9K: الأهداف والميزانية والمراحل والنتائج.",
+    "planet.spinStop":
+        "إيقاف الدوران",
+    "planet.spinStart":
+        "دوران تلقائي",
+    "lb.page.hot":
+        "سباق اليوم",
+    "lb.page.open":
+        "لم يسجل أحد نقاطًا اليوم: هل تأخذ المركز الأول؟",
+    "lb.page.free":
+        "المركز الأول شاغر",
+    "lb.page.leader":
+        "في الصدارة",
+    "lb.page.legend":
+        "🥇🥈🥉 هي مراكز اليوم، والرقم هو أفضل نتيجة في تلك اللعبة. «رائد فضاء #…» لاعب لم يختر اسمًا بعد.",
+    "lb.page.points":
+        "{n} نقطة",
+    "lb.page.row":
+        "المركز {rank} اليوم: {name}، {n} نقطة",
+    "lb.page.lowerBetter":
+        "الأقل هو الأفضل",
+    "lb.page.rowLow":
+        "المركز {rank} اليوم: {name}، النتيجة {n}",
 };
 
 export default ar;

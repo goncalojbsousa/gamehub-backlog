@@ -1,4 +1,5 @@
 import { searchArcadeGames, PAGE_ARCADE_LIMIT } from "@/src/lib/searchArcade";
+import { isUnverifiedLoreQuery } from "@/src/lib/search/lore";
 import { ageRatings, hiddenSlugs, withoutHidden } from "@/src/lib/shelves/hidden";
 import { answerQuestion, PLAN_AXIS, readQuestion } from "@/src/lib/search/finder";
 import { searchStudioGames } from "@/src/lib/catalog/studio";
@@ -12,6 +13,8 @@ import { bannerVisible, vnDayAt } from "@/src/lib/love-season/campaign";
 interface SearchProps {
     searchParams: Promise<{
         term?: string;
+        /** `?q=` is what people and other sites type by habit: read it as `term`. */
+        q?: string;
         /** Optional one-line context from whoever shared the plan (design S9). */
         note?: string;
     }>;
@@ -20,10 +23,13 @@ interface SearchProps {
 export async function generateMetadata({ searchParams }: SearchProps) {
     const params = await searchParams;
     const t = translations[await localeFromCookie()];
-    const term = params.term || t["nav.search"];
+    const term = params.term || params.q || t["nav.search"];
+    // Result pages are endless and thin: Google asks sites to keep them out of the index.
     return {
         title: `${term} | Game9K`,
         description: t["meta.description"],
+        alternates: { canonical: "/search" },
+        robots: { index: false, follow: true },
     };
 }
 
@@ -34,28 +40,33 @@ export async function generateMetadata({ searchParams }: SearchProps) {
  */
 const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     const params = await searchParams;
-    const term = params.term || "";
+    const term = params.term || params.q || "";
+    // A8: aliens and unverified mysteries find nothing and build no plan; the
+    // page offers games to play now instead.
+    const lore = term ? isUnverifiedLoreQuery(term) : false;
 
     // The finder reads the question the same way the box does while typing.
     // "Lộ trình rèn trí nhớ" asks for a plan even when it is too short to read as
     // a goal: the skill names the plan's axis.
     const read = term ? readQuestion(term) : null;
-    const planText = !term ? null : looksLikeIntent(term) ? term : read?.path && read.skill ? `${term} ${PLAN_AXIS[read.skill]}` : null;
+    const planText = !term || lore ? null : looksLikeIntent(term) ? term : read?.path && read.skill ? `${term} ${PLAN_AXIS[read.skill]}` : null;
 
     // E2: studio games (a few rows from the database, cached) lead the hits.
     // The plan is built here because it picks from the whole catalogue.
     const [arcadeGames, plan, finder] = term
         ? await Promise.all([
-              searchStudioGames(term)
-                  .then((studio) => withoutHidden([...studio, ...searchArcadeGames(term, Number.MAX_SAFE_INTEGER)]))
-                  .then((hits) => hits.slice(0, PAGE_ARCADE_LIMIT)),
+              lore
+                  ? []
+                  : searchStudioGames(term)
+                        .then((studio) => withoutHidden([...studio, ...searchArcadeGames(term, Number.MAX_SAFE_INTEGER)]))
+                        .then((hits) => hits.slice(0, PAGE_ARCADE_LIMIT)),
               planText
                   ? Promise.all([hiddenSlugs(), ageRatings()]).then(([hidden, ratings]) => {
                         const built = buildGamePlan(planText, hidden, ratings);
                         return { ...built, intent: { ...built.intent, text: term } };
                     })
                   : null,
-              Promise.all([hiddenSlugs(), ageRatings()]).then(([hidden, ratings]) => answerQuestion(term, { hidden, ratings })),
+              lore ? null : Promise.all([hiddenSlugs(), ageRatings()]).then(([hidden, ratings]) => answerQuestion(term, { hidden, ratings })),
           ])
         : [[], null, null];
 

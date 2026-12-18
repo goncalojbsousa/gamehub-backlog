@@ -3,6 +3,7 @@ import { playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboGame } from '@/src/data/playcombo';
 import { WORDS } from '@/src/lib/arcadeWords';
 import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
+import { isUnverifiedLoreQuery } from '@/src/lib/search/lore';
 
 /**
  * Search over the instant-play arcade, shaped to sit alongside IGDB results.
@@ -71,6 +72,8 @@ function near(a: string, b: string, max: number): boolean {
 export function searchArcadeGames(query: string, limit = PAGE_ARCADE_LIMIT): PlayComboGame[] {
     const needle = fold(query.trim()).replace(/\s+/g, ' ');
     if (needle.length < 2) return [];
+    // A8: no game about aliens or unverified mysteries, so nothing to find.
+    if (isUnverifiedLoreQuery(needle)) return [];
 
     // "game bóng rổ": the word game itself says nothing.
     const asked = needle.replace(/^(tro choi|game|games|choi)\s+(?=\S)/, '');

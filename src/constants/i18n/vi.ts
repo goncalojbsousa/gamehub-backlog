@@ -5580,6 +5580,88 @@ const vi = {
         "Chưa có game có điểm để xếp hạng.",
     "play.removedTextLore":
         "Game9K chỉ kể những điều đã được kiểm chứng, nên game này đã được gỡ. Bạn thử một game khác nhé.",
+    "seo.play.title":
+        "Kho game chơi ngay miễn phí",
+    "seo.play.description":
+        "{count} game chọn lọc chơi ngay trên điện thoại và máy tính, không cần cài đặt. Giải đố, trí nhớ, đua xe, thể thao và nhiều thể loại khác.",
+    "seo.games.title":
+        "Game {label} chơi ngay",
+    "seo.games.description":
+        "{count} game {label} chọn lọc trên Game9K, chơi ngay trên điện thoại và máy tính, không cần cài đặt.",
+    "seo.page":
+        "Trang {page}",
+    "seo.events.title":
+        "Sự kiện",
+    "seo.events.description":
+        "Sự kiện mùa lễ và Hẹn giờ thiên văn: mỗi ngày một game tuyển chọn, chơi cùng nhóm bạn, cùng ngắm bầu trời thật. Không giải thưởng, không phí, không cá cược.",
+    "seo.leaderboard.title":
+        "Bảng xếp hạng",
+    "seo.leaderboard.description":
+        "Top 3 hôm nay của mỗi game có điểm trên Game9K. So điểm với bạn bè và gia đình trước, bấm vào là chơi ngay.",
+    "seo.daily.title":
+        "Thử thách hôm nay",
+    "seo.daily.description":
+        "Mỗi ngày một game, một mục tiêu nhỏ. Hoàn thành để nhận +20 XP và giữ chuỗi ngày.",
+    "seo.about.title":
+        "10 điều làm nên Game9K",
+    "seo.about.description":
+        "Vì sao người chơi, phụ huynh và nhà đầu tư chọn Game9K.",
+    "seo.parents.title":
+        "Dành cho phụ huynh",
+    "seo.parents.description":
+        "Con chơi game gì trên Game9K, chơi bao lâu, ai liên lạc được với con, và ba mẹ làm được gì.",
+    "seo.search.title":
+        "Tìm game",
+    "seo.privacy.title":
+        "Chính sách bảo mật",
+    "seo.privacy.description":
+        "Game9K thu thập thông tin gì khi bạn chơi, dùng vào việc gì, và bạn có những quyền gì với dữ liệu của mình.",
+    "seo.terms.title":
+        "Điều khoản dịch vụ",
+    "seo.terms.description":
+        "Các điều khoản khi dùng Game9K: tài khoản, cách cư xử, game của bên thứ ba và quyền của bạn.",
+    "seo.copyright.title":
+        "Khiếu nại bản quyền",
+    "seo.copyright.description":
+        "Báo một game trên Game9K dùng tác phẩm của bạn khi chưa được phép.",
+    "seo.roadmap.title":
+        "Lộ trình Game9K",
+    "seo.roadmap.description":
+        "Những gì Game9K đã làm xong và sắp làm, theo từng giai đoạn.",
+    "seo.gamification.title":
+        "Cấp độ, XP và huy hiệu",
+    "seo.gamification.description":
+        "Cấp độ, XP, chuỗi ngày và huy hiệu của bạn trên Game9K. Chỉ so với chính mình; khách cũng xem được.",
+    "seo.studio.title":
+        "Đưa game HTML5 lên Game9K",
+    "seo.studio.description":
+        "Studio gửi game miễn phí, giữ bản quyền, không độc quyền, có kết quả kiểm tra trong 5 ngày làm việc.",
+    "seo.launchpad.title":
+        "Launchpad: cùng làm phiên bản tiếp theo",
+    "seo.launchpad.description":
+        "Kế hoạch từng phiên bản của game trên Game9K: mục tiêu, kinh phí, các mốc và kết quả.",
+    "planet.spinStop":
+        "Dừng xoay",
+    "planet.spinStart":
+        "Tự xoay",
+    "lb.page.hot":
+        "Đang đua hôm nay",
+    "lb.page.open":
+        "Chưa ai ghi điểm hôm nay: bạn giành hạng 1?",
+    "lb.page.free":
+        "Hạng 1 còn trống",
+    "lb.page.leader":
+        "Dẫn đầu",
+    "lb.page.legend":
+        "🥇🥈🥉 là hạng hôm nay, con số là điểm cao nhất trong game. “Phi hành gia #…” là người chơi chưa đặt tên.",
+    "lb.page.points":
+        "{n} điểm",
+    "lb.page.row":
+        "Hạng {rank} hôm nay: {name}, {n} điểm",
+    "lb.page.lowerBetter":
+        "Số nhỏ hơn là giỏi hơn",
+    "lb.page.rowLow":
+        "Hạng {rank} hôm nay: {name}, kết quả {n}",
 };
 
 export type TranslationKey = keyof typeof vi;

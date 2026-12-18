@@ -63,10 +63,16 @@ async function pendingFor(playerId: string): Promise<OutboxEvent[]> {
 
 let inFlight: Promise<FlushResult> | null = null;
 
-export function flushOutbox(
-    identity: ActiveIdentity,
-    options: { fetchImpl?: FetchLike; now?: number; keepalive?: boolean } = {}
-): Promise<FlushResult> {
+/**
+ * The server answers 429 to a second write from one player within 500 ms
+ * (throttlePlayer), and registering counts as one: wait this long after a
+ * fresh registration before the first sync.
+ */
+export const REGISTER_GAP_MS = 600;
+
+type FlushOptions = { fetchImpl?: FetchLike; now?: number; keepalive?: boolean; registerGapMs?: number };
+
+export function flushOutbox(identity: ActiveIdentity, options: FlushOptions = {}): Promise<FlushResult> {
     if (identity.kind === 'ephemeral') return Promise.resolve({ sent: 0, remaining: 0 });
     if (inFlight) return inFlight;
     inFlight = doFlush(identity, options).finally(() => {
@@ -77,15 +83,19 @@ export function flushOutbox(
 
 async function doFlush(
     identity: Exclude<ActiveIdentity, { kind: 'ephemeral' }>,
-    options: { fetchImpl?: FetchLike; now?: number; keepalive?: boolean }
+    options: FlushOptions
 ): Promise<FlushResult> {
     const fetchImpl = options.fetchImpl ?? fetch;
     const now = options.now ?? Date.now();
 
+    const fresh = identity.kind === 'guest' && !identity.registered;
     if (!(await registerGuest(identity, fetchImpl))) {
         const remaining = (await pendingFor(identity.playerId)).length;
         return { sent: 0, remaining };
     }
+    // A first visit registers then syncs at once: without the gap every new guest got a 429.
+    const gap = options.registerGapMs ?? REGISTER_GAP_MS;
+    if (fresh && gap > 0 && (await pendingFor(identity.playerId)).length) await new Promise((r) => setTimeout(r, gap));
 
     let sent = 0;
     let progress: ProgressSnapshot | undefined;
@@ -128,7 +138,10 @@ async function doFlush(
             if (identity.kind === 'guest' && !reRegistered && text.includes('"player.unknown"')) {
                 reRegistered = true;
                 identity.registered = false;
-                if (await registerGuest(identity, fetchImpl)) continue;
+                if (await registerGuest(identity, fetchImpl)) {
+                    if (gap > 0) await new Promise((r) => setTimeout(r, gap));
+                    continue;
+                }
             }
             return { sent, remaining: all.length, progress, identityError: `${res.status} ${text}`.trim() };
         }

@@ -5578,6 +5578,88 @@ const ko: Catalogue = {
         "아직 순위를 매길 점수 게임이 없어요.",
     "play.removedTextLore":
         "Game9K는 검증된 것만 전하기 때문에 이 게임은 내려졌어요. 다른 게임을 해 보세요.",
+    "seo.play.title":
+        "바로 하는 무료 게임",
+    "seo.play.description":
+        "엄선한 게임 {count}개를 휴대폰과 컴퓨터에서 설치 없이 바로 즐기세요. 퍼즐, 기억력, 레이싱, 스포츠 등.",
+    "seo.games.title":
+        "{label} 게임 바로 하기",
+    "seo.games.description":
+        "Game9K에서 엄선한 {label} 게임 {count}개, 휴대폰과 컴퓨터에서 설치 없이 바로 즐기세요.",
+    "seo.page":
+        "{page}페이지",
+    "seo.events.title":
+        "이벤트",
+    "seo.events.description":
+        "시즌 이벤트와 천문 약속: 매일 엄선한 게임 하나를 친구와 함께, 진짜 하늘도 함께. 상품도, 요금도, 내기도 없습니다.",
+    "seo.leaderboard.title":
+        "순위표",
+    "seo.leaderboard.description":
+        "Game9K 점수 게임별 오늘의 톱 3. 먼저 친구, 가족과 비교하고 눌러서 바로 플레이하세요.",
+    "seo.daily.title":
+        "오늘의 도전",
+    "seo.daily.description":
+        "매일 게임 하나, 작은 목표 하나. 완료하면 +20 XP를 받고 연속 기록을 이어가요.",
+    "seo.about.title":
+        "Game9K를 만드는 10가지",
+    "seo.about.description":
+        "플레이어, 부모, 투자자가 Game9K를 선택하는 이유.",
+    "seo.parents.title":
+        "부모님께",
+    "seo.parents.description":
+        "아이가 Game9K에서 무엇을 얼마나 하는지, 누가 연락할 수 있는지, 부모가 할 수 있는 일.",
+    "seo.search.title":
+        "게임 찾기",
+    "seo.privacy.title":
+        "개인정보 처리방침",
+    "seo.privacy.description":
+        "플레이할 때 Game9K가 수집하는 정보, 사용 목적, 내 데이터에 대한 권리.",
+    "seo.terms.title":
+        "서비스 약관",
+    "seo.terms.description":
+        "Game9K 이용 약관: 계정, 행동 규칙, 제3자 게임, 그리고 당신의 권리.",
+    "seo.copyright.title":
+        "저작권 신고",
+    "seo.copyright.description":
+        "허락 없이 내 작품을 쓰는 Game9K 게임을 신고하세요.",
+    "seo.roadmap.title":
+        "Game9K 로드맵",
+    "seo.roadmap.description":
+        "Game9K가 마친 일과 다음에 할 일을 단계별로.",
+    "seo.gamification.title":
+        "레벨, XP, 배지",
+    "seo.gamification.description":
+        "Game9K에서의 레벨, XP, 연속 기록, 배지. 나 자신과만 비교해요. 게스트도 볼 수 있어요.",
+    "seo.studio.title":
+        "HTML5 게임을 Game9K에 올리세요",
+    "seo.studio.description":
+        "스튜디오는 무료로 게임을 제출하고 권리를 유지하며 독점 없이 5영업일 안에 검토 결과를 받습니다.",
+    "seo.launchpad.title":
+        "Launchpad: 다음 버전을 함께 만들어요",
+    "seo.launchpad.description":
+        "Game9K 게임의 버전별 계획: 목표, 예산, 이정표, 결과.",
+    "planet.spinStop":
+        "회전 멈추기",
+    "planet.spinStart":
+        "자동 회전",
+    "lb.page.hot":
+        "오늘의 경쟁",
+    "lb.page.open":
+        "오늘은 아직 점수가 없어요: 1등 해 볼래요?",
+    "lb.page.free":
+        "1등 자리 비어 있음",
+    "lb.page.leader":
+        "선두",
+    "lb.page.legend":
+        "🥇🥈🥉는 오늘의 순위, 숫자는 그 게임의 최고 점수예요. “우주비행사 #…”는 아직 이름을 정하지 않은 플레이어예요.",
+    "lb.page.points":
+        "{n}점",
+    "lb.page.row":
+        "오늘 {rank}위: {name}, {n}점",
+    "lb.page.lowerBetter":
+        "낮을수록 좋아요",
+    "lb.page.rowLow":
+        "오늘 {rank}위: {name}, 기록 {n}",
 };
 
 export default ko;

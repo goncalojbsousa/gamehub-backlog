@@ -98,7 +98,7 @@ test('play page reads ready, loading and error kinds only', () => {
 });
 
 /** Runs public/g/g9k.js with listeners we can fire. */
-function sdk({ auto = false } = {}) {
+function sdk({ auto = false, page = 'https://game9khub.vercel.app', src = 'https://game9khub.vercel.app/g/g9k.js' } = {}) {
     const sent: Record<string, unknown>[] = [];
     const listeners: Record<string, ((e: unknown) => void)[]> = {};
     const window: Record<string, unknown> = {
@@ -107,8 +107,8 @@ function sdk({ auto = false } = {}) {
     };
     const context = vm.createContext({
         window,
-        location: { ancestorOrigins: ['https://game9khub.vercel.app'] },
-        document: { currentScript: { src: 'https://game9khub.vercel.app/g/g9k.js', hasAttribute: () => auto }, referrer: '' },
+        location: { ancestorOrigins: [page] },
+        document: { currentScript: { src, hasAttribute: () => auto }, referrer: '' },
         navigator: { language: 'vi' },
         console: { warn: () => undefined },
         URL,
@@ -166,9 +166,29 @@ test('SDK 3 automatic mode: Poki gameLoadingFinished and CrazyGames loadingStop 
     assert.deepEqual(crazy.sent, [{ type: 'g9k:loading', pct: 0 }, { type: 'g9k:ready' }]);
 });
 
+test('SDK 3 automatic mode works on game9k.com whichever Game9K address the game loads it from', () => {
+    for (const [page, src] of [
+        ['https://game9k.com', 'https://game9khub.vercel.app/g/g9k.js'],
+        ['https://game9k.com', 'https://game9k.com/g/g9k.js'],
+        ['https://www.game9k.com', 'https://game9k.com/g/g9k.js'],
+    ]) {
+        const run = sdk({ auto: true, page, src });
+        run.g.PokiSDK.gameLoadingFinished();
+        assert.deepEqual(run.sent, [{ type: 'g9k:ready' }], `${page} ← ${src}`);
+    }
+    const elsewhere = sdk({ auto: true, page: 'https://poki.com', src: 'https://game9k.com/g/g9k.js' });
+    assert.equal(elsewhere.g.PokiSDK, undefined, 'on another site the line does nothing');
+});
+
 // ── 4. Isolation ───────────────────────────────────────────────────────────
 test('Game9K hosts: the site, its subdomains and previews; not look-alikes', () => {
     assert.ok(isGame9kHost('game9khub.vercel.app'));
+    assert.ok(isGame9kHost('game9k.com'));
+    assert.ok(isGame9kHost('www.game9k.com'));
+    assert.ok(isGame9kHost('9kholdings.com'));
+    assert.ok(!isGame9kHost('game9k.com.evil.com'));
+    assert.ok(!isGame9kHost('notgame9k.com'));
+    assert.ok(isGame9kUrl('https://www.game9k.com/g/snow-plow/'));
     assert.ok(isGame9kHost('GAME9KHUB.vercel.app.'));
     assert.ok(isGame9kHost('game9khub-git-main-team.vercel.app'));
     assert.ok(isGame9kHost('cdn.game9k.vn', ['game9k.vn']));

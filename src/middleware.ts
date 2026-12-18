@@ -23,6 +23,13 @@ export function middleware(request: NextRequest) {
   // stay disabled everywhere.
   response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()'); // Restricts browser features
   
+  // game9khub.vercel.app and preview deployments serve the same pages as
+  // game9k.com: keep them out of search results so Google sees one site.
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '').split(':')[0].toLowerCase();
+  if (host.endsWith('.vercel.app')) {
+    response.headers.set('X-Robots-Tag', 'noindex');
+  }
+
   // Apply additional security measures for admin routes
   // Admin routes require extra protection due to sensitive operations
   if (request.nextUrl.pathname.startsWith('/api/admin') || 

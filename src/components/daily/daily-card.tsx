@@ -81,11 +81,13 @@ export function DailyCard({ compact = false }: { compact?: boolean }) {
             aria-labelledby={compact ? 'daily-home-title' : 'daily-title'}
             className="overflow-hidden rounded-lg border border-border_detail bg-color_sec"
         >
-            <div className={compact ? 'flex gap-4 p-4' : 'grid gap-6 p-6 sm:grid-cols-[240px_1fr]'}>
+            {/* Phones: picture and goal side by side, then the rest at full width, so
+                nothing leaves an empty column under the picture (18/12/2026). */}
+            <div className={compact ? 'grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 gap-y-3 p-4 sm:grid-cols-[8rem_minmax(0,1fr)]' : 'grid gap-6 p-6 sm:grid-cols-[240px_1fr]'}>
                 <Link
                     href={playPath(game.id)}
                     onClick={onStart}
-                    className={`relative block shrink-0 overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800 ${compact ? 'h-24 w-32' : 'aspect-[4/3] w-full'}`}
+                    className={`relative block shrink-0 overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800 ${compact ? 'h-20 w-28 sm:row-span-2 sm:h-24 sm:w-32' : 'aspect-[4/3] w-full'}`}
                     tabIndex={-1}
                     aria-hidden="true"
                 >
@@ -94,54 +96,109 @@ export function DailyCard({ compact = false }: { compact?: boolean }) {
                         <img src={cardImageUrl(game.image, compact ? 160 : 320)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                     ) : null}
                 </Link>
-                <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-color_accent">
-                        {compact ? (
-                            <span id="daily-home-title">{t('daily.title')}</span>
-                        ) : null}
-                        {challenge.skill ? (
-                            <span className={compact ? 'ms-2 text-color_text_sec' : 'text-color_text_sec'}>
-                                {t(`skill.${challenge.skill}` as TranslationKey)}
-                            </span>
-                        ) : null}
-                    </p>
-                    <p className={`mt-1 font-semibold text-color_text ${compact ? 'text-base' : 'text-xl'}`}>{goalText}</p>
-                    <p className="mt-1 text-sm text-color_text_sec">{done ? t('daily.done') : t('daily.reward')}</p>
-
-                    {progress ? (
-                        <div className="mt-3">
-                            <div
-                                className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"
-                                role="progressbar"
-                                aria-valuemin={0}
-                                aria-valuemax={100}
-                                aria-valuenow={Math.round(ratio * 100)}
-                                aria-label={label ?? undefined}
-                            >
-                                <div
-                                    className={`h-full rounded-full ${done ? 'bg-emerald-500' : 'bg-color_accent'}`}
-                                    style={{ width: `${Math.round(ratio * 100)}%` }}
-                                />
-                            </div>
-                            {label ? <p className="mt-1 text-xs text-color_text_sec">{label}</p> : null}
+                {compact ? (
+                    <>
+                        <div className="min-w-0 self-center sm:self-start">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-color_accent">
+                                {compact ? (
+                                    <span id="daily-home-title">{t('daily.title')}</span>
+                                ) : null}
+                                {challenge.skill ? (
+                                    <span className={compact ? 'ms-2 text-color_text_sec' : 'text-color_text_sec'}>
+                                        {t(`skill.${challenge.skill}` as TranslationKey)}
+                                    </span>
+                                ) : null}
+                            </p>
+                            <p className={`mt-1 font-semibold text-color_text ${compact ? 'text-base' : 'text-xl'}`}>{goalText}</p>
                         </div>
-                    ) : null}
+                        <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
+                            <p className="text-sm text-color_text_sec">{done ? t('daily.done') : t('daily.reward')}</p>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-3">
-                        <Link
-                            href={playPath(game.id)}
-                            onClick={onStart}
-                            className="inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                        >
-                            {t('daily.play')}
-                        </Link>
-                        {compact ? (
-                            <Link href="/daily" className="text-sm text-color_text_sec underline-offset-2 hover:underline">
-                                {t('daily.open')}
-                            </Link>
+                            {progress ? (
+                                <div className="mt-3">
+                                    <div
+                                        className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"
+                                        role="progressbar"
+                                        aria-valuemin={0}
+                                        aria-valuemax={100}
+                                        aria-valuenow={Math.round(ratio * 100)}
+                                        aria-label={label ?? undefined}
+                                    >
+                                        <div
+                                            className={`h-full rounded-full ${done ? 'bg-emerald-500' : 'bg-color_accent'}`}
+                                            style={{ width: `${Math.round(ratio * 100)}%` }}
+                                        />
+                                    </div>
+                                    {label ? <p className="mt-1 text-xs text-color_text_sec">{label}</p> : null}
+                                </div>
+                            ) : null}
+
+                            <div className="mt-4 flex flex-wrap items-center gap-3">
+                                <Link
+                                    href={playPath(game.id)}
+                                    onClick={onStart}
+                                    className="inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                                >
+                                    {t('daily.play')}
+                                </Link>
+                                {compact ? (
+                                    <Link href="/daily" className="text-sm text-color_text_sec underline-offset-2 hover:underline">
+                                        {t('daily.open')}
+                                    </Link>
+                                ) : null}
+                            </div>
+                        </div>
+                    </>
+                ) : (
+                    <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-color_accent">
+                            {compact ? (
+                                <span id="daily-home-title">{t('daily.title')}</span>
+                            ) : null}
+                            {challenge.skill ? (
+                                <span className={compact ? 'ms-2 text-color_text_sec' : 'text-color_text_sec'}>
+                                    {t(`skill.${challenge.skill}` as TranslationKey)}
+                                </span>
+                            ) : null}
+                        </p>
+                        <p className={`mt-1 font-semibold text-color_text ${compact ? 'text-base' : 'text-xl'}`}>{goalText}</p>
+                        <p className="mt-1 text-sm text-color_text_sec">{done ? t('daily.done') : t('daily.reward')}</p>
+
+                        {progress ? (
+                            <div className="mt-3">
+                                <div
+                                    className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"
+                                    role="progressbar"
+                                    aria-valuemin={0}
+                                    aria-valuemax={100}
+                                    aria-valuenow={Math.round(ratio * 100)}
+                                    aria-label={label ?? undefined}
+                                >
+                                    <div
+                                        className={`h-full rounded-full ${done ? 'bg-emerald-500' : 'bg-color_accent'}`}
+                                        style={{ width: `${Math.round(ratio * 100)}%` }}
+                                    />
+                                </div>
+                                {label ? <p className="mt-1 text-xs text-color_text_sec">{label}</p> : null}
+                            </div>
                         ) : null}
+
+                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                            <Link
+                                href={playPath(game.id)}
+                                onClick={onStart}
+                                className="inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                            >
+                                {t('daily.play')}
+                            </Link>
+                            {compact ? (
+                                <Link href="/daily" className="text-sm text-color_text_sec underline-offset-2 hover:underline">
+                                    {t('daily.open')}
+                                </Link>
+                            ) : null}
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
 
             {!compact && week ? (

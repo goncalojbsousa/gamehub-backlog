@@ -5578,6 +5578,88 @@ const it: Catalogue = {
         "Ancora nessun gioco con punteggio da classificare.",
     "play.removedTextLore":
         "Game9K racconta solo ciò che è stato verificato, quindi questo gioco è stato rimosso. Prova un altro gioco.",
+    "seo.play.title":
+        "Giochi gratis da giocare subito",
+    "seo.play.description":
+        "{count} giochi scelti da avviare subito su telefono o computer, senza installare nulla. Rompicapo, memoria, corse, sport e altro.",
+    "seo.games.title":
+        "Giochi {label} da giocare ora",
+    "seo.games.description":
+        "{count} giochi {label} scelti su Game9K, pronti da giocare su telefono o computer senza installare nulla.",
+    "seo.page":
+        "Pagina {page}",
+    "seo.events.title":
+        "Eventi",
+    "seo.events.description":
+        "Eventi stagionali e appuntamenti col cielo: un gioco scelto al giorno, con gli amici, guardando insieme il cielo vero. Niente premi, niente costi, niente scommesse.",
+    "seo.leaderboard.title":
+        "Classifiche",
+    "seo.leaderboard.description":
+        "La top 3 di oggi di ogni gioco con punteggio su Game9K. Confrontati prima con amici e famiglia, poi tocca e gioca.",
+    "seo.daily.title":
+        "La sfida di oggi",
+    "seo.daily.description":
+        "Ogni giorno un gioco e un piccolo obiettivo. Completalo per ottenere +20 XP e tenere viva la serie.",
+    "seo.about.title":
+        "10 cose che fanno Game9K",
+    "seo.about.description":
+        "Perché giocatori, genitori e investitori scelgono Game9K.",
+    "seo.parents.title":
+        "Per i genitori",
+    "seo.parents.description":
+        "A cosa gioca tuo figlio su Game9K, per quanto tempo, chi può contattarlo e cosa puoi fare tu.",
+    "seo.search.title":
+        "Trova un gioco",
+    "seo.privacy.title":
+        "Informativa sulla privacy",
+    "seo.privacy.description":
+        "Cosa raccoglie Game9K mentre giochi, a cosa serve e quali diritti hai sui tuoi dati.",
+    "seo.terms.title":
+        "Termini di servizio",
+    "seo.terms.description":
+        "I termini d'uso di Game9K: account, comportamento, giochi di terzi e i tuoi diritti.",
+    "seo.copyright.title":
+        "Segnalazioni di copyright",
+    "seo.copyright.description":
+        "Segnala un gioco su Game9K che usa la tua opera senza permesso.",
+    "seo.roadmap.title":
+        "Roadmap di Game9K",
+    "seo.roadmap.description":
+        "Cosa ha completato Game9K e cosa viene dopo, fase per fase.",
+    "seo.gamification.title":
+        "Livelli, XP e badge",
+    "seo.gamification.description":
+        "I tuoi livelli, XP, serie e badge su Game9K. Ti confronti solo con te stesso; anche gli ospiti possono guardare.",
+    "seo.studio.title":
+        "Pubblica il tuo gioco HTML5 su Game9K",
+    "seo.studio.description":
+        "Gli studi inviano giochi gratis, mantengono i diritti, senza esclusiva, con l'esito della verifica entro 5 giorni lavorativi.",
+    "seo.launchpad.title":
+        "Launchpad: costruiamo insieme la prossima versione",
+    "seo.launchpad.description":
+        "Il piano di ogni versione di un gioco su Game9K: obiettivi, budget, tappe e risultati.",
+    "planet.spinStop":
+        "Ferma rotazione",
+    "planet.spinStart":
+        "Rotazione auto",
+    "lb.page.hot":
+        "In gara oggi",
+    "lb.page.open":
+        "Nessuno ha ancora segnato oggi: ti prendi il primo posto?",
+    "lb.page.free":
+        "1° posto libero",
+    "lb.page.leader":
+        "In testa",
+    "lb.page.legend":
+        "🥇🥈🥉 sono i posti di oggi, il numero è il punteggio migliore nel gioco. «Astronauta #…» è chi non ha ancora scelto un nome.",
+    "lb.page.points":
+        "{n} pt",
+    "lb.page.row":
+        "Posto {rank} oggi: {name}, {n} punti",
+    "lb.page.lowerBetter":
+        "Più basso è meglio",
+    "lb.page.rowLow":
+        "Posto {rank} oggi: {name}, risultato {n}",
 };
 
 export default it;
