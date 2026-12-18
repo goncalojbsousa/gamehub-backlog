@@ -72,7 +72,7 @@ const LanguageToggle: React.FC = () => {
                 aria-expanded={open}
                 aria-label={t('nav.languageChange')}
                 title={t('nav.language')}
-                className="flex items-center gap-1.5 px-2.5 py-2 rounded-full bg-color_main text-color_text hover:bg-color_sec transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
+                className="flex min-h-11 items-center gap-1.5 px-2.5 py-2 rounded-full bg-color_main text-color_text hover:bg-color_sec transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
             >
                 <GlobeIcon className="w-4 h-4" />
                 <span className="text-xs font-semibold tracking-wide">{active.short}</span>
@@ -93,7 +93,7 @@ const LanguageToggle: React.FC = () => {
                                 role="option"
                                 aria-selected={isActive}
                                 onClick={() => handleSelect(l.code)}
-                                className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm text-left transition-colors ${
+                                className={`w-full min-h-11 flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-sm text-left transition-colors ${
                                     isActive
                                         ? 'bg-color_hover text-color_text font-semibold'
                                         : 'text-color_text_sec hover:bg-color_hover hover:text-color_text'

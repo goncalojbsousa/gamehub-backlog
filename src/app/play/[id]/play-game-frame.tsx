@@ -554,7 +554,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     allowFullScreen
                                     referrerPolicy="no-referrer-when-downgrade"
                                     sandbox={sandbox.sandbox}
-                                    className={theater ? 'min-h-0 w-full flex-1 border-0' : 'h-[70vh] min-h-[420px] w-full border-0'}
+                                    // On a laptop the frame leaves room for the toolbar below it, so "Toàn màn hình" is on the first screen (1440x900).
+                                    className={theater ? 'min-h-0 w-full flex-1 border-0' : 'h-[70vh] min-h-[420px] w-full border-0 lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]'}
                                     style={{ filter: colorVisionFilter(colorVision) }}
                                 />
                             )}

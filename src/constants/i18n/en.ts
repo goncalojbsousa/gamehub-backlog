@@ -106,11 +106,11 @@ const en: Catalogue = {
     "signIn.moreSoon":
         "More sign-in methods coming soon!",
     "signIn.featureProgress":
-        "Track your gaming progress",
+        "Your level, XP and badges go with you",
     "signIn.featureDiscover":
-        "Discover new games",
+        "Start a friends or family group to play together",
     "signIn.featureShare":
-        "Share your gaming journey",
+        "Challenge a friend with one link",
     "status.played":
         "Completed",
     "status.playing":
@@ -224,9 +224,9 @@ const en: Catalogue = {
     "settings.invalidResponse":
         "Server error: Invalid response format",
     "error.title":
-        "Something went wrong!",
+        "Something went wrong",
     "error.text":
-        "We encountered an unexpected error: {name}",
+        "This page hit a snag. Try again, or keep playing from the games list.",
     "error.retry":
         "Try Again",
     "error.or":
@@ -236,7 +236,7 @@ const en: Catalogue = {
     "notFound.title":
         "Page Not Found",
     "notFound.text":
-        "Sorry, we couldn't find the page you're looking for.",
+        "This page isn't here. Search for a game or open the catalogue.",
     "roadmap.title":
         "Game9K Roadmap",
     "roadmap.subtitle":
@@ -1368,7 +1368,7 @@ const en: Catalogue = {
     "play.lateText":
         "This game is taking longer than usual. Please wait a little more.",
     "play.backToCatalog":
-        "Back to the catalogue",
+        "Back to all games",
     "play.allGames":
         "All",
     "play.gameCount":
@@ -5442,6 +5442,14 @@ const en: Catalogue = {
         "Better Together",
     "passport.badgeTogetherDesc":
         "Play 3 stages together with family or friends",
+    "footer.play":
+        "Play",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "Couldn't load your studios. Please try again.",
+    "signIn.playFirst":
+        "Play now, sign in later",
 };
 
 export default en;

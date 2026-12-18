@@ -187,13 +187,19 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                             </div>
                                         </div>
 
-                                        {/* Back to Home Link */}
-                                        <div className="mt-6 pt-4 border-t border-border_detail">
-                                            <Link 
-                                                href="/" 
-                                                className="text-color_text_sec hover:text-color_text transition-colors duration-200 text-xs"
+                                        {/* No sign-up wall (P3): the way out of this page is straight into a game. */}
+                                        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 border-t border-border_detail pt-4">
+                                            <Link
+                                                href="/play"
+                                                className="inline-flex min-h-11 items-center rounded-full border border-border_detail px-5 text-sm font-semibold text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                                             >
-                                                ← {t('signIn.backHome')}
+                                                {t('signIn.playFirst')}
+                                            </Link>
+                                            <Link
+                                                href="/"
+                                                className="inline-flex min-h-11 items-center px-3 text-sm text-color_text_sec underline-offset-4 transition-colors duration-200 hover:text-color_text hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                                            >
+                                                {t('signIn.backHome')}
                                             </Link>
                                         </div>
                                     </div>

@@ -106,11 +106,11 @@ const pt: Catalogue = {
     "signIn.moreSoon":
         "Mais métodos de login em breve!",
     "signIn.featureProgress":
-        "Acompanhe seu progresso de jogo",
+        "Seu nível, XP e insígnias vão com você",
     "signIn.featureDiscover":
-        "Descubra novos jogos",
+        "Crie um grupo de amigos ou família para jogar junto",
     "signIn.featureShare":
-        "Compartilhe sua jornada de jogo",
+        "Desafie um amigo com um link",
     "status.played":
         "Concluído",
     "status.playing":
@@ -224,9 +224,9 @@ const pt: Catalogue = {
     "settings.invalidResponse":
         "Erro do servidor: formato de resposta inválido",
     "error.title":
-        "Algo deu errado!",
+        "Algo deu errado",
     "error.text":
-        "Encontramos um erro inesperado: {name}",
+        "Esta página teve um problema. Tente de novo ou continue jogando pela lista de jogos.",
     "error.retry":
         "Tentar novamente",
     "error.or":
@@ -236,7 +236,7 @@ const pt: Catalogue = {
     "notFound.title":
         "Página não encontrada",
     "notFound.text":
-        "Desculpe, não encontramos a página que você procura.",
+        "Esta página não está aqui. Busque um jogo ou abra o catálogo.",
     "roadmap.title":
         "Roteiro do Game9K",
     "roadmap.subtitle":
@@ -1368,7 +1368,7 @@ const pt: Catalogue = {
     "play.lateText":
         "O jogo está demorando mais que o normal. Espere mais um pouco.",
     "play.backToCatalog":
-        "Voltar ao catálogo",
+        "Voltar aos jogos",
     "play.allGames":
         "Todos",
     "play.gameCount":
@@ -2616,7 +2616,7 @@ const pt: Catalogue = {
     "studio.err.input":
         "Alguns campos são inválidos. Confira os tamanhos, o link https:// e a categoria.",
     "studio.err.generic":
-        "Algo deu errado. Tente novamente.",
+        "Algo deu errado. Tente de novo.",
     "stq.invitesTitle":
         "Códigos de convite",
     "stq.notePlaceholder":
@@ -5442,6 +5442,14 @@ const pt: Catalogue = {
         "Melhor juntos",
     "passport.badgeTogetherDesc":
         "Jogue 3 etapas com família ou amigos",
+    "footer.play":
+        "Jogar",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "Não foi possível carregar seus estúdios. Tente de novo.",
+    "signIn.playFirst":
+        "Jogue agora, entre depois",
 };
 
 export default pt;

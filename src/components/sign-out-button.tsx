@@ -15,11 +15,12 @@ import { useLogout } from "@/src/lib/auth/useLogout";
 export const SignOutButton = (props: {
     children?: React.ReactNode;
     className?: string;
+    role?: string;
 }) => {
     const router = useRouter();
     const handleLogout = useLogout();
     return (
-        <button className={props.className} onClick={handleLogout}>
+        <button type="button" role={props.role} className={props.className} onClick={handleLogout}>
             {props.children || "Sign Out"}
         </button>
     )

@@ -106,11 +106,11 @@ const ar: Catalogue = {
     "signIn.moreSoon":
         "طرق تسجيل دخول أخرى قريبًا!",
     "signIn.featureProgress":
-        "تابع تقدمك في اللعب",
+        "مستواك ونقاط XP والشارات معك أينما كنت",
     "signIn.featureDiscover":
-        "اكتشف ألعابًا جديدة",
+        "أنشئ مجموعة أصدقاء أو عائلة للعب معًا",
     "signIn.featureShare":
-        "شارك رحلتك في اللعب",
+        "تحدَّ صديقًا برابط واحد",
     "status.played":
         "مكتملة",
     "status.playing":
@@ -224,9 +224,9 @@ const ar: Catalogue = {
     "settings.invalidResponse":
         "خطأ في الخادم: صيغة استجابة غير صالحة",
     "error.title":
-        "حدث خطأ ما!",
+        "حدث خلل بسيط",
     "error.text":
-        "واجهنا خطأً غير متوقع: {name}",
+        "واجهت هذه الصفحة مشكلة. حاول مرة أخرى أو تابع اللعب من قائمة الألعاب.",
     "error.retry":
         "إعادة المحاولة",
     "error.or":
@@ -236,7 +236,7 @@ const ar: Catalogue = {
     "notFound.title":
         "الصفحة غير موجودة",
     "notFound.text":
-        "عذرًا، لم نتمكن من العثور على الصفحة التي تبحث عنها.",
+        "هذه الصفحة غير موجودة. ابحث عن لعبة أو افتح مكتبة الألعاب.",
     "roadmap.title":
         "خطة تطوير Game9K",
     "roadmap.subtitle":
@@ -1368,7 +1368,7 @@ const ar: Catalogue = {
     "play.lateText":
         "يستغرق تحميل اللعبة وقتًا أطول من المعتاد. يُرجى الانتظار قليلًا.",
     "play.backToCatalog":
-        "العودة إلى الكتالوج",
+        "العودة إلى الألعاب",
     "play.allGames":
         "الكل",
     "play.gameCount":
@@ -1994,7 +1994,7 @@ const ar: Catalogue = {
     "friends.err.slow":
         "تمهّل قليلًا وحاول مجددًا.",
     "friends.err.generic":
-        "حدث خطأ. حاول مجددًا.",
+        "حدث خطأ بسيط. حاول مرة أخرى.",
     "friends.weekNote":
         "يبدأ الترتيب الأسبوعي يوم الاثنين",
     "friends.board":
@@ -2616,7 +2616,7 @@ const ar: Catalogue = {
     "studio.err.input":
         "بعض الحقول غير صالحة. تحقّق من الأطوال ورابط https:// والفئة.",
     "studio.err.generic":
-        "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+        "حدث خطأ بسيط. حاول مرة أخرى.",
     "stq.invitesTitle":
         "رموز دعوة الاستوديوهات",
     "stq.notePlaceholder":
@@ -5442,6 +5442,14 @@ const ar: Catalogue = {
         "معًا أفضل",
     "passport.badgeTogetherDesc":
         "العب 3 مراحل مع العائلة أو الأصدقاء",
+    "footer.play":
+        "العب",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "تعذّر تحميل استوديوهاتك. حاول مرة أخرى.",
+    "signIn.playFirst":
+        "العب الآن وسجّل الدخول لاحقًا",
 };
 
 export default ar;
