@@ -5576,6 +5576,66 @@ const hi: Catalogue = {
         "अभी खेलें",
     "lb.page.empty":
         "रैंक करने के लिए अभी कोई स्कोर वाला गेम नहीं।",
+    "seo.play.title":
+        "तुरंत खेलें मुफ़्त गेम",
+    "seo.play.description":
+        "{count} चुने हुए गेम, फ़ोन और कंप्यूटर पर तुरंत खेलें, कुछ इंस्टॉल नहीं करना। पहेली, याददाश्त, रेसिंग, खेल और बहुत कुछ।",
+    "seo.games.title":
+        "{label} गेम, अभी खेलें",
+    "seo.games.description":
+        "Game9K पर {count} चुने हुए {label} गेम, फ़ोन और कंप्यूटर पर बिना इंस्टॉल किए खेलें।",
+    "seo.page":
+        "पेज {page}",
+    "seo.events.title":
+        "इवेंट",
+    "seo.events.description":
+        "मौसमी इवेंट और आकाश-दर्शन: रोज़ एक चुना हुआ गेम, दोस्तों के साथ, असली आसमान साथ देखें। न इनाम, न शुल्क, न सट्टा।",
+    "seo.leaderboard.title":
+        "लीडरबोर्ड",
+    "seo.leaderboard.description":
+        "Game9K पर स्कोर वाले हर गेम के आज के टॉप 3। पहले दोस्तों और परिवार से तुलना करें, टैप करें और खेलें।",
+    "seo.daily.title":
+        "आज की चुनौती",
+    "seo.daily.description":
+        "हर दिन एक गेम, एक छोटा लक्ष्य। पूरा करें, +20 XP पाएँ और अपनी लगातार दिनों की गिनती बनाए रखें।",
+    "seo.about.title":
+        "Game9K को खास बनाने वाली 10 बातें",
+    "seo.about.description":
+        "खिलाड़ी, माता-पिता और निवेशक Game9K क्यों चुनते हैं।",
+    "seo.parents.title":
+        "माता-पिता के लिए",
+    "seo.parents.description":
+        "आपका बच्चा Game9K पर क्या खेलता है, कितनी देर, कौन उससे संपर्क कर सकता है, और आप क्या कर सकते हैं।",
+    "seo.search.title":
+        "गेम खोजें",
+    "seo.privacy.title":
+        "गोपनीयता नीति",
+    "seo.privacy.description":
+        "खेलते समय Game9K क्या जानकारी लेता है, किस काम में लेता है, और आपके डेटा पर आपके अधिकार।",
+    "seo.terms.title":
+        "सेवा की शर्तें",
+    "seo.terms.description":
+        "Game9K इस्तेमाल करने की शर्तें: खाते, व्यवहार, तीसरे पक्ष के गेम और आपके अधिकार।",
+    "seo.copyright.title":
+        "कॉपीराइट शिकायत",
+    "seo.copyright.description":
+        "Game9K पर ऐसे गेम की रिपोर्ट करें जो बिना अनुमति आपके काम का उपयोग करता है।",
+    "seo.roadmap.title":
+        "Game9K रोडमैप",
+    "seo.roadmap.description":
+        "Game9K ने क्या पूरा किया और आगे क्या है, चरण दर चरण।",
+    "seo.gamification.title":
+        "लेवल, XP और बैज",
+    "seo.gamification.description":
+        "Game9K पर आपके लेवल, XP, लगातार दिन और बैज। तुलना सिर्फ़ खुद से; मेहमान भी देख सकते हैं।",
+    "seo.studio.title":
+        "अपना HTML5 गेम Game9K पर लाएँ",
+    "seo.studio.description":
+        "स्टूडियो मुफ़्त में गेम भेजें, अधिकार अपने पास रखें, कोई विशिष्टता नहीं, 5 कार्यदिवस में जाँच का नतीजा।",
+    "seo.launchpad.title":
+        "Launchpad: मिलकर अगला संस्करण बनाएँ",
+    "seo.launchpad.description":
+        "Game9K पर हर गेम संस्करण की योजना: लक्ष्य, बजट, पड़ाव और नतीजे।",
 };
 
 export default hi;

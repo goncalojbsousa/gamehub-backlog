@@ -10,6 +10,10 @@ import { SHELF_MIN } from "@/src/lib/shelves/shared";
 import { SEASONAL_EVENTS } from "@/src/lib/events/seasonal";
 import { expertVerifiedSlugs } from "@/src/lib/expert/verified";
 import { verifiedRow } from "@/src/lib/shelves/verified";
+import { seoMetadata } from "@/src/lib/seo/meta";
+import { jsonLdText, organizationJsonLd, websiteJsonLd } from "@/src/lib/seo/jsonld";
+
+export const metadata = seoMetadata("home");
 
 /**
  * Prebuilt and served from the cache, rebuilt in the background every 10
@@ -42,6 +46,9 @@ export default async function Home() {
   const verifiedGames = verifiedRow(verified, games, ratings);
   const categories = PLAYCOMBO_CATEGORIES.map((c) => c.id).filter((id) => games.filter((g) => g.category === id).length >= SHELF_MIN);
   return (
+    <>
+    {/* Who runs the site and how to search it (schema.org Organization, WebSite). */}
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText([organizationJsonLd(), websiteJsonLd()]) }} />
     <HomePage
       shelves={shelves}
       lobby={lobby}
@@ -51,5 +58,6 @@ export default async function Home() {
       verifiedSlugs={verified}
       verifiedGames={verifiedGames}
     />
+    </>
   );
 }

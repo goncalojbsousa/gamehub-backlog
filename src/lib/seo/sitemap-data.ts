@@ -1,0 +1,33 @@
+import { playHref } from '@/src/components/play/play-extras';
+import { PLAYCOMBO_CATEGORIES, cardImageUrl, isRemovedGame } from '@/src/data/playcombo';
+import { isSelectedGame } from '@/src/data/playcombo-games';
+import { isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
+import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
+import { eventsAround } from '@/src/lib/astro/events';
+import { gamesHref } from '@/src/lib/shelves/games-route';
+import { absoluteUrl } from '@/src/lib/site';
+import { SITEMAP_PAGES, isPrivatePath, type SitemapEntry, type SitemapFile } from './sitemap';
+
+/** Games search engines may index: playable (not hidden by an admin), not removed, in the selection or from a studio. */
+export async function indexableGames() {
+    return (await playableGames()).filter((g) => !isRemovedGame(g) && (isStudioSlug(g.id) || isSelectedGame(g.id)));
+}
+
+/** The entries of one sitemap file (server only: reads the catalogue). */
+export async function sitemapEntries(file: SitemapFile, now: Date = new Date()): Promise<SitemapEntry[]> {
+    if (file === 'pages') {
+        const astro = eventsAround(now)
+            .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
+            .map((e) => `/events/sky/${e.id}`);
+        const paths = [...SITEMAP_PAGES, ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...astro];
+        return paths.filter((p) => !isPrivatePath(p)).map((p) => ({ loc: absoluteUrl(p) }));
+    }
+    const games = await indexableGames();
+    if (file === 'categories') {
+        return PLAYCOMBO_CATEGORIES.filter((c) => games.some((g) => g.category === c.id)).map((c) => ({ loc: absoluteUrl(gamesHref({ category: c.id }, 'q', 1)) }));
+    }
+    return games.map((g) => {
+        const image = cardImageUrl(g.image, 600);
+        return { loc: absoluteUrl(playHref(g.id, g.title)), ...(image ? { images: [absoluteUrl(image)] } : {}) };
+    });
+}

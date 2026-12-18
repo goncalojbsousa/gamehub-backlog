@@ -1,11 +1,9 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { DailyView } from './daily-view';
+import { seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = {
-    title: 'Thử thách hôm nay — Game9K',
-    description: 'Mỗi ngày một game, một mục tiêu nhỏ. Hoàn thành để nhận +20 XP và giữ chuỗi ngày.',
-};
+export const metadata = seoMetadata('daily');
 
 export default function DailyPage() {
     return (

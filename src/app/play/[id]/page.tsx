@@ -20,6 +20,9 @@ import { ExpertBadge } from '@/src/components/expert/expert-badge';
 import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
 import { scoreGames } from '@/src/lib/leaderboard/server';
+import { DEFAULT_OG_IMAGE, pageMeta, vnText } from '@/src/lib/seo/meta';
+import { breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
+import { gamesHref } from '@/src/lib/shelves/games-route';
 
 /** Games in the "more like this" row under the player. */
 const MORE = 8;
@@ -58,26 +61,20 @@ async function resolve(param: string, finders: Array<typeof findGame>) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { id: param } = await params;
     const game = (await resolve(param, [findGame]))?.game;
-    if (!game) return { title: 'Game9K — Instant-play arcade', robots: { index: false } };
-    const title = `${game.title} — Game9K`;
+    if (!game) return { title: vnText('seo.play.title') + ' | Game9K', robots: { index: false, follow: true } };
     const image = cardImageUrl(game.image, 600);
-    return {
-        title,
-        description: game.description.slice(0, 160),
-        alternates: { canonical: playHref(game.id, game.title) },
+    return pageMeta({
+        title: game.title,
+        // Vietnamese first (the site's language), then the game's own blurb, often in English.
+        description: `Chơi ${game.title} miễn phí trên Game9K: game ${categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key).toLowerCase()} chơi ngay trên điện thoại và máy tính, không cần cài đặt. ${game.description}`,
+        path: playHref(game.id, game.title),
+        // Covers are square or 4:3: the small card shows them whole.
+        images: [{ url: image || DEFAULT_OG_IMAGE.url, alt: game.title }],
+        card: 'summary',
         // An older game still opens from its link, but only the selection is offered to search engines.
-        ...(isStudioSlug(game.id) || isSelectedGame(game.id) ? {} : { robots: { index: false } }),
-        // A link sent in a chat shows this game, not the site.
-        openGraph: {
-            title: game.title,
-            description: `Chơi ngay trên Game9K, không cần cài đặt. ${game.description}`.slice(0, 200),
-            siteName: 'Game9K',
-            type: 'website',
-            url: playHref(game.id, game.title),
-            images: [{ url: image || '/url-image.webp', alt: game.title }],
-        },
-        twitter: { card: 'summary' }, // covers are square or 4:3
-    };
+        // A game an admin took off the shelf shows other games instead: not for the index either.
+        noindex: !(isStudioSlug(game.id) || isSelectedGame(game.id)) || (await hiddenSlugs()).includes(game.id),
+    });
 }
 
 export default async function PlayGamePage({ params }: PageProps) {
@@ -131,9 +128,23 @@ export default async function PlayGamePage({ params }: PageProps) {
 
     // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
     const [credit, boards] = await Promise.all([gameCredit(id), scoreGames()]);
+    const genre = categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key);
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key)) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, genre) }} />
+            {/* Trang chủ › category › game, as search results show the path. */}
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: jsonLdText(
+                        breadcrumbJsonLd([
+                            { name: 'Game9K', path: '/' },
+                            { name: genre, path: gamesHref({ category: game.category }, 'q', 1) },
+                            { name: game.title },
+                        ]),
+                    ),
+                }}
+            />
             <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} board={boards[game.id] ?? null} />
             <ExpertBadge gameSlug={game.id} />
         </>

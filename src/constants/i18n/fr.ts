@@ -5576,6 +5576,66 @@ const fr: Catalogue = {
         "Jouer",
     "lb.page.empty":
         "Pas encore de jeu à score à classer.",
+    "seo.play.title":
+        "Jeux gratuits à jouer tout de suite",
+    "seo.play.description":
+        "{count} jeux choisis à lancer tout de suite sur téléphone ou ordinateur, sans rien installer. Réflexion, mémoire, course, sport et plus encore.",
+    "seo.games.title":
+        "Jeux {label} à jouer maintenant",
+    "seo.games.description":
+        "{count} jeux {label} choisis sur Game9K, à lancer sur téléphone ou ordinateur sans rien installer.",
+    "seo.page":
+        "Page {page}",
+    "seo.events.title":
+        "Événements",
+    "seo.events.description":
+        "Événements de saison et rendez-vous avec le ciel : un jeu choisi par jour, entre amis, sous le vrai ciel. Sans prix, sans frais, sans paris.",
+    "seo.leaderboard.title":
+        "Classements",
+    "seo.leaderboard.description":
+        "Le top 3 du jour de chaque jeu à score sur Game9K. Comparez d'abord avec vos amis et votre famille, puis touchez pour jouer.",
+    "seo.daily.title":
+        "Le défi du jour",
+    "seo.daily.description":
+        "Un jeu et un petit objectif chaque jour. Réussissez-le pour gagner +20 XP et garder votre série.",
+    "seo.about.title":
+        "10 choses qui font Game9K",
+    "seo.about.description":
+        "Pourquoi joueurs, parents et investisseurs choisissent Game9K.",
+    "seo.parents.title":
+        "Pour les parents",
+    "seo.parents.description":
+        "À quoi joue votre enfant sur Game9K, combien de temps, qui peut le contacter et ce que vous pouvez faire.",
+    "seo.search.title":
+        "Trouver un jeu",
+    "seo.privacy.title":
+        "Politique de confidentialité",
+    "seo.privacy.description":
+        "Ce que Game9K collecte quand vous jouez, à quoi cela sert et vos droits sur vos données.",
+    "seo.terms.title":
+        "Conditions d'utilisation",
+    "seo.terms.description":
+        "Les conditions d'utilisation de Game9K : comptes, conduite, jeux de tiers et vos droits.",
+    "seo.copyright.title":
+        "Réclamations de droits d'auteur",
+    "seo.copyright.description":
+        "Signalez un jeu sur Game9K qui utilise votre œuvre sans autorisation.",
+    "seo.roadmap.title":
+        "Feuille de route de Game9K",
+    "seo.roadmap.description":
+        "Ce que Game9K a terminé et ce qui arrive, étape par étape.",
+    "seo.gamification.title":
+        "Niveaux, XP et badges",
+    "seo.gamification.description":
+        "Vos niveaux, XP, série et badges sur Game9K. Vous ne vous comparez qu'à vous-même ; les invités peuvent aussi regarder.",
+    "seo.studio.title":
+        "Publiez votre jeu HTML5 sur Game9K",
+    "seo.studio.description":
+        "Les studios soumettent leurs jeux gratuitement, gardent leurs droits, sans exclusivité, avec un résultat sous 5 jours ouvrés.",
+    "seo.launchpad.title":
+        "Launchpad : construisons ensemble la prochaine version",
+    "seo.launchpad.description":
+        "Le plan de chaque version d'un jeu sur Game9K : objectifs, budget, étapes et résultats.",
 };
 
 export default fr;

@@ -21,9 +21,12 @@ export async function generateMetadata({ searchParams }: SearchProps) {
     const params = await searchParams;
     const t = translations[await localeFromCookie()];
     const term = params.term || t["nav.search"];
+    // Result pages are endless and thin: Google asks sites to keep them out of the index.
     return {
         title: `${term} | Game9K`,
         description: t["meta.description"],
+        alternates: { canonical: "/search" },
+        robots: { index: false, follow: true },
     };
 }
 

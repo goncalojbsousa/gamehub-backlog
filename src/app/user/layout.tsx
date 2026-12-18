@@ -9,7 +9,7 @@ export default function ProfileLayout({
 }
 
 
+/** Profiles and settings belong to players (many are children): kept out of search engines. */
 export async function generateMetadata(): Promise<Metadata> {
-
-  return {}
+  return { robots: { index: false, follow: true } }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
-import { playComboCount } from '@/src/data/playcombo-games';
+import { seoMetadata } from '@/src/lib/seo/meta';
 import { playableGames } from '@/src/lib/catalog/studio';
 
 /**
@@ -10,10 +10,9 @@ import { playableGames } from '@/src/lib/catalog/studio';
  * Only the first row of each category is sent; the client asks `/api/arcade`
  * for the rest, so 2,000+ games never ship in one payload.
  */
-export const metadata: Metadata = {
-    title: 'Game9K — Instant-play arcade',
-    description: `${playComboCount} free browser games you can play without installing anything.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+    return seoMetadata('play', { count: (await playableGames()).length });
+}
 
 const ROW_SIZE = 12;
 

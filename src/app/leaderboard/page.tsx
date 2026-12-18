@@ -7,11 +7,9 @@ import { playHref } from '@/src/components/play/play-extras';
 import { isOwnGame } from '@/src/data/own-games';
 import type { OverviewGame } from '@/src/lib/leaderboard/rules';
 import { LeaderboardView } from './leaderboard-view';
+import { seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = {
-    title: 'Bảng xếp hạng — Game9K',
-    description: 'Top 3 hôm nay của mỗi game có điểm trên Game9K. So điểm với bạn bè và gia đình trước, bấm vào là chơi ngay.',
-};
+export const metadata = seoMetadata('leaderboard');
 
 /** Rebuilt every 5 minutes; nothing here depends on the visitor (names follow the public rules). */
 export const revalidate = 300;
