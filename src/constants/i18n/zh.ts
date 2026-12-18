@@ -5664,6 +5664,10 @@ const zh: Catalogue = {
         "已按浏览器语言显示为{lang}。",
     "lang.auto.keep":
         "保留{lang}",
+    "footer.feedback":
+        "意见反馈",
+    "about.feedbackButton":
+        "提交反馈",
 };
 
 export default zh;

@@ -5664,6 +5664,10 @@ const ar: Catalogue = {
         "يُعرض باللغة {lang} حسب متصفحك.",
     "lang.auto.keep":
         "الإبقاء على {lang}",
+    "footer.feedback":
+        "ملاحظاتك",
+    "about.feedbackButton":
+        "أرسل ملاحظاتك",
 };
 
 export default ar;

@@ -5664,6 +5664,10 @@ const ko: Catalogue = {
         "브라우저 언어에 맞춰 {lang}로 표시합니다.",
     "lang.auto.keep":
         "{lang} 유지",
+    "footer.feedback":
+        "의견 보내기",
+    "about.feedbackButton":
+        "의견 보내기",
 };
 
 export default ko;

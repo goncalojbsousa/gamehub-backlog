@@ -5664,6 +5664,10 @@ const it: Catalogue = {
         "Mostrato in {lang} in base al tuo browser.",
     "lang.auto.keep":
         "Mantieni {lang}",
+    "footer.feedback":
+        "Suggerimenti",
+    "about.feedbackButton":
+        "Invia un suggerimento",
 };
 
 export default it;

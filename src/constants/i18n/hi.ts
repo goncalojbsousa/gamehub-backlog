@@ -5664,6 +5664,10 @@ const hi: Catalogue = {
         "आपके ब्राउज़र के अनुसार {lang} में दिखाया जा रहा है।",
     "lang.auto.keep":
         "{lang} रखें",
+    "footer.feedback":
+        "सुझाव दें",
+    "about.feedbackButton":
+        "सुझाव भेजें",
 };
 
 export default hi;

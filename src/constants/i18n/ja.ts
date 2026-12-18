@@ -5664,6 +5664,10 @@ const ja: Catalogue = {
         "ブラウザーの設定に合わせて{lang}で表示しています。",
     "lang.auto.keep":
         "{lang}のままにする",
+    "footer.feedback":
+        "ご意見",
+    "about.feedbackButton":
+        "ご意見を送る",
 };
 
 export default ja;

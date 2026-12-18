@@ -128,13 +128,21 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                                 <p className="text-color_text_sec leading-relaxed">
                                     {t('about.contactText')}
                                 </p>
-                                {/* Contact button with email link */}
+                                {/* Contact: email, or Góp ý without an account */}
+                                <div className="flex flex-wrap justify-center gap-3">
                                 <a 
                                     href="mailto:admin@game9k.com" 
                                     className="inline-block bg-blue-600 text-white dark:bg-blue-400 dark:text-background px-8 py-3 rounded-lg font-medium hover:bg-blue-700 dark:hover:bg-blue-500 transition duration-200 hover:shadow-lg hover:-translate-y-0.5 transform"
                                 >
                                     {t('about.contactButton')}
                                 </a>
+                                <Link
+                                    href="/feedback?from=%2Fabout"
+                                    className="inline-block rounded-lg border border-border_detail px-8 py-3 font-medium text-color_text transition duration-200 hover:bg-color_hover"
+                                >
+                                    {t('about.feedbackButton')}
+                                </Link>
+                                </div>
                             </div>
                         </div>
                     </div>

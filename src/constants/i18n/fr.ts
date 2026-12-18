@@ -5664,6 +5664,10 @@ const fr: Catalogue = {
         "Affiché en {lang} selon votre navigateur.",
     "lang.auto.keep":
         "Garder {lang}",
+    "footer.feedback":
+        "Votre avis",
+    "about.feedbackButton":
+        "Donner mon avis",
 };
 
 export default fr;

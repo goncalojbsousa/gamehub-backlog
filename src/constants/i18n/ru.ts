@@ -5664,6 +5664,10 @@ const ru: Catalogue = {
         "Показано на языке {lang} по настройкам браузера.",
     "lang.auto.keep":
         "Оставить {lang}",
+    "footer.feedback":
+        "Отзыв",
+    "about.feedbackButton":
+        "Оставить отзыв",
 };
 
 export default ru;

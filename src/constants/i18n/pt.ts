@@ -5664,6 +5664,10 @@ const pt: Catalogue = {
         "Exibido em {lang} conforme o seu navegador.",
     "lang.auto.keep":
         "Manter {lang}",
+    "footer.feedback":
+        "Sugestões",
+    "about.feedbackButton":
+        "Enviar sugestão",
 };
 
 export default pt;

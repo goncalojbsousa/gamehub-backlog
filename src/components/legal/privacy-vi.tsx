@@ -45,6 +45,7 @@ const PrivacyVi = () => (
                 <li>Link chia sẻ và link thách đấu: chứa tên game và điểm số; link thách đấu hết hạn sau 7 ngày.</li>
                 <li>Nhóm bạn: thành viên trong nhóm thấy điểm và chuỗi ngày của nhau, không có tin nhắn.</li>
                 <li>Báo cáo vi phạm bạn gửi cho chúng tôi.</li>
+                <li>Góp ý bạn gửi ở trang Góp ý: loại góp ý, lời bạn viết, trang bạn vừa xem (nếu bạn để đánh dấu), ngôn ngữ và loại thiết bị (điện thoại, máy tính bảng, máy tính). Không hỏi tên, email hay số điện thoại. Không lưu địa chỉ IP: chỉ lưu một mã băm đổi mỗi ngày để giới hạn 5 góp ý một giờ. Chỉ đội Game9K đọc.</li>
                 <li>
                     Khiếu nại bản quyền: tên, địa chỉ, email, điện thoại, số giấy tờ (nếu bạn nhập) và chứng cứ. Bên đưa game chỉ nhận tên, tác phẩm, căn cứ và chứng cứ của
                     bạn. Hồ sơ được giữ để giải quyết tranh chấp.

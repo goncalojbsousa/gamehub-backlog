@@ -5666,6 +5666,10 @@ const vi = {
         "Đang hiện bằng {lang} theo ngôn ngữ trình duyệt.",
     "lang.auto.keep":
         "Giữ {lang}",
+    "footer.feedback":
+        "Góp ý",
+    "about.feedbackButton":
+        "Gửi góp ý",
 };
 
 export type TranslationKey = keyof typeof vi;

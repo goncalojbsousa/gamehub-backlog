@@ -5664,6 +5664,10 @@ const en: Catalogue = {
         "Showing {lang} to match your browser.",
     "lang.auto.keep":
         "Keep {lang}",
+    "footer.feedback":
+        "Feedback",
+    "about.feedbackButton":
+        "Send feedback",
 };
 
 export default en;
