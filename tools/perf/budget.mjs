@@ -57,7 +57,8 @@ const BUDGETS = {
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     // +2 kB (2026-12-18): the Vietnamese catalogue every page carries gained the 35 planet theme names (planet.theme.*).
     // 232 (18/12/2026): main was already 230.4; the shared menu's "Bảng xếp hạng" entry and its strings add 0.4.
-    '/studio/page': 232,
+    // 233 (18/12/2026): 231.4 with the seo.* titles in the Vietnamese catalogue; +0.8 from REMOVED_GAME_IDS in src/data/playcombo.ts (PR #141).
+    '/studio/page': 233,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };
