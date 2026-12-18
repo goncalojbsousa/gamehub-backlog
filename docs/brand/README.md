@@ -27,3 +27,15 @@ Hình được vẽ bằng mã trong `tools/brand/mark.cjs`. Tham số `season` 
 - Icon đã thay: `public/icon-512.png`, `public/apple-touch-icon.png` (nền đêm phủ kín, hệ điều hành tự bo góc), `public/logo.png` và `src/app/favicon.ico` (gồm các cỡ 16, 32, 48 và 64 px).
 - `manifest.ts`: `theme_color` là #1E1B4B, `background_color` là #0B1026.
 - Ảnh chụp thanh menu nằm trong `live/`.
+
+## Bản phác 2 (18/12/2026)
+
+Góp ý của chủ dự án về bản 1: số 9 trông giống chữ g, logo chưa ra chất game. Bản 2 dùng số 9 dạng chữ số in hoa (Be Vietnam Pro Black), cao bằng chữ K và đứng trên đường chân chữ:
+
+- **A · Huy hiệu**: "Game" đậm nghiêng, "9K" trắng trong huy hiệu xanh Chíp, sao vàng ở góc.
+- **B · Sticker game**: viền đậm, đổ bóng 3D, "9K" vàng.
+- **C · Quỹ đạo**: vòng quỹ đạo vàng quanh số 9 xanh.
+
+Bảng so sánh: `drafts-02/board.webp`. Mã vẽ: `tools/brand/drafts-02/make.cjs` (chạy `node tools/brand/drafts-02/make.cjs <thư-mục-ra>`). Các đường chữ được tách sẵn từ font Be Vietnam Pro (SIL OFL), lưu trong `glyphs.json`.
+
+**Đã chọn A · Huy hiệu (18/12/2026)** và thay lên trang: thanh menu, trang đăng nhập, favicon, icon app. Mã vẽ: `tools/brand/logo-a.cjs` (sinh `src/components/svg/logo-paths.ts`, SVG trong `docs/brand/live/` và các icon PNG/ICO). Màu: chữ "Game" theo `--logo-ink`, huy hiệu xanh Chíp #2563EB với bóng #1D4ED8, "9K" trắng, sao vàng #FBBF24.
