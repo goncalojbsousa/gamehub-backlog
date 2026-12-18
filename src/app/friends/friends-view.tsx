@@ -114,7 +114,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     const mine = groups?.filter((g) => g.kind === kind) ?? null;
 
     return (
-        <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
+        <div className="terra-scope container mx-auto max-w-2xl px-4 py-6 lg:max-w-5xl">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
             <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
             <p className="mt-1 text-sm text-color_text_sec">{t('s1.listHint')}</p>
@@ -127,7 +127,7 @@ function Friends({ kind }: { kind: GroupKind }) {
             {mine && mine.length > 0 ? (
                 <>
                     <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('s1.yourGroups', { n: groups?.length ?? 0, max: 5 })}</p>
-                    <ul className="mt-2 space-y-3">
+                    <ul className="mt-2 grid gap-3 lg:grid-cols-2">
                         {mine.map((g) => (
                             <li key={g.id}>
                                 <Link href={`${BASE[kind]}/${g.id}`} className={`${card} block hover:bg-color_hover`}>
@@ -177,7 +177,9 @@ function Friends({ kind }: { kind: GroupKind }) {
                 <p className="mt-2 text-xs text-color_text_sec">{t('friends.privacy')}</p>
             </div>
 
-            <section aria-labelledby="fr-join" className={`${card} mt-4`}>
+            {/* On a laptop, joining and creating sit side by side instead of a long strip down the middle. */}
+            <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+            <section aria-labelledby="fr-join" className={card}>
                 <h2 id="fr-join" className="font-semibold text-color_text">{t('friends.joinTitle')}</h2>
                 <div className="mt-3 flex flex-wrap gap-2">
                     <input
@@ -201,7 +203,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                 ) : null}
             </section>
 
-            <section aria-labelledby="fr-create" className={`${card} mt-4`}>
+            <section aria-labelledby="fr-create" className={card}>
                 <h2 id="fr-create" className="font-semibold text-color_text">{t('friends.createTitle')}</h2>
                 <div className="mt-3 flex flex-wrap gap-2">
                     <input aria-label={t('friends.groupName')} className={`${input} flex-1`} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder={t(family ? 'family.groupNameHint' : 'friends.groupNameHint')} />
@@ -211,6 +213,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                 </div>
                 {full ? <p className="mt-2 text-sm text-color_text_sec">{t('friends.err.tooMany')}</p> : <p className="mt-2 text-xs text-color_text_sec">🌍 {t('j4.friends.newEarth')}</p>}
             </section>
+            </div>
 
             {family ? (
                 <p className="mt-4 text-sm text-color_text_sec">

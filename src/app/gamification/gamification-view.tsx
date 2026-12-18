@@ -92,14 +92,27 @@ export default function GamificationView() {
           <header className="mb-8">
             <h1 className="text-3xl font-bold text-color_text sm:text-4xl">{t('gamif.title')}</h1>
             <p className="mt-2 max-w-2xl text-color_text_sec">{t('gamif.subtitle')}</p>
-            <p className="mt-3 flex flex-wrap gap-4 text-sm">
-              <Link href="/daily" className="font-medium text-color_accent hover:underline">{t('daily.title')}</Link>
-              <Link href="/me/skills" className="font-medium text-color_accent hover:underline">{t('skills.title')}</Link>
-              <Link href="/me/recap" className="font-medium text-color_accent hover:underline">{t('recap.title')}</Link>
-              <Link href="/me/challenges" className="font-medium text-color_accent hover:underline">{t('mych.title')}</Link>
-              <Link href="/me/time" className="font-medium text-color_accent hover:underline">{t('time.title')}</Link>
-              <Link href="/friends" className="font-medium text-color_accent hover:underline">{t('friends.title')}</Link>
-            </p>
+            {/* Related pages as chips: 44px tall and one swipeable row on a phone, so the level card stays on the first screen. */}
+            <nav aria-label={t('gamif.title')} className="scrollbar-hide -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 text-sm sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+              {(
+                [
+                  ['/daily', 'daily.title'],
+                  ['/me/skills', 'skills.title'],
+                  ['/me/recap', 'recap.title'],
+                  ['/me/challenges', 'mych.title'],
+                  ['/me/time', 'time.title'],
+                  ['/friends', 'friends.title'],
+                ] as const
+              ).map(([href, key]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border_detail bg-color_sec px-4 font-medium text-color_text transition-colors hover:border-color_accent hover:text-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                >
+                  {t(key)}
+                </Link>
+              ))}
+            </nav>
           </header>
 
           <div className="space-y-8">
@@ -113,7 +126,7 @@ export default function GamificationView() {
               <p className="mx-auto mt-2 max-w-md text-sm text-color_text_sec">{t('gamif.signInText')}</p>
               <a
                 href={`/auth/sign-in?callbackUrl=${encodeURIComponent('/gamification')}`}
-                className="mt-4 inline-block rounded-md bg-color_accent px-4 py-2 text-sm font-medium text-white dark:text-background transition-colors hover:opacity-90"
+                className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-color_accent px-5 text-sm font-semibold text-white dark:text-background transition-colors hover:opacity-90"
               >
                 {t('nav.signIn')}
               </a>
@@ -153,7 +166,7 @@ export default function GamificationView() {
               <section id="family" className="rounded-lg border border-border_detail bg-color_sec p-6 scroll-mt-28">
                 <h2 className="text-xl font-semibold text-color_text">{t('friends.title')}</h2>
                 <p className="mt-1 max-w-2xl text-sm text-color_text_sec">{t('friends.subtitle')}</p>
-                <Link href="/friends" className="mt-4 inline-block rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90">
+                <Link href="/friends" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-color_reverse px-5 text-sm font-semibold text-color_main hover:opacity-90">
                   {t('friends.title')}
                 </Link>
               </section>
