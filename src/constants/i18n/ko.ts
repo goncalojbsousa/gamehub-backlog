@@ -5638,6 +5638,10 @@ const ko: Catalogue = {
         "Launchpad: 다음 버전을 함께 만들어요",
     "seo.launchpad.description":
         "Game9K 게임의 버전별 계획: 목표, 예산, 이정표, 결과.",
+    "planet.spinStop":
+        "회전 멈추기",
+    "planet.spinStart":
+        "자동 회전",
 };
 
 export default ko;

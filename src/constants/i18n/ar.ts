@@ -5638,6 +5638,10 @@ const ar: Catalogue = {
         "Launchpad: لنصنع الإصدار القادم معًا",
     "seo.launchpad.description":
         "خطة كل إصدار من لعبة على Game9K: الأهداف والميزانية والمراحل والنتائج.",
+    "planet.spinStop":
+        "إيقاف الدوران",
+    "planet.spinStart":
+        "دوران تلقائي",
 };
 
 export default ar;

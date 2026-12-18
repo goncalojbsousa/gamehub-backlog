@@ -5640,6 +5640,10 @@ const vi = {
         "Launchpad: cùng làm phiên bản tiếp theo",
     "seo.launchpad.description":
         "Kế hoạch từng phiên bản của game trên Game9K: mục tiêu, kinh phí, các mốc và kết quả.",
+    "planet.spinStop":
+        "Dừng xoay",
+    "planet.spinStart":
+        "Tự xoay",
 };
 
 export type TranslationKey = keyof typeof vi;

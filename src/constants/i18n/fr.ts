@@ -5638,6 +5638,10 @@ const fr: Catalogue = {
         "Launchpad : construisons ensemble la prochaine version",
     "seo.launchpad.description":
         "Le plan de chaque version d'un jeu sur Game9K : objectifs, budget, étapes et résultats.",
+    "planet.spinStop":
+        "Arrêter la rotation",
+    "planet.spinStart":
+        "Rotation auto",
 };
 
 export default fr;

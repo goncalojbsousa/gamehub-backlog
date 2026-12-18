@@ -5638,6 +5638,10 @@ const zh: Catalogue = {
         "Launchpad：一起打造下一个版本",
     "seo.launchpad.description":
         "Game9K 上每个游戏版本的计划：目标、预算、里程碑和结果。",
+    "planet.spinStop":
+        "停止旋转",
+    "planet.spinStart":
+        "自动旋转",
 };
 
 export default zh;

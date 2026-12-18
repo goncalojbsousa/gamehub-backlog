@@ -5638,6 +5638,10 @@ const ru: Catalogue = {
         "Launchpad: создаём следующую версию вместе",
     "seo.launchpad.description":
         "План каждой версии игры на Game9K: цели, бюджет, этапы и результаты.",
+    "planet.spinStop":
+        "Остановить вращение",
+    "planet.spinStart":
+        "Автовращение",
 };
 
 export default ru;

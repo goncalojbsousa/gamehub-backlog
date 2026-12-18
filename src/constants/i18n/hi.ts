@@ -5638,6 +5638,10 @@ const hi: Catalogue = {
         "Launchpad: मिलकर अगला संस्करण बनाएँ",
     "seo.launchpad.description":
         "Game9K पर हर गेम संस्करण की योजना: लक्ष्य, बजट, पड़ाव और नतीजे।",
+    "planet.spinStop":
+        "घूमना रोकें",
+    "planet.spinStart":
+        "अपने आप घुमाएँ",
 };
 
 export default hi;

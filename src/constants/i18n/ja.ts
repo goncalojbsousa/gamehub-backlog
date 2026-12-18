@@ -5638,6 +5638,10 @@ const ja: Catalogue = {
         "Launchpad：次のバージョンを一緒につくろう",
     "seo.launchpad.description":
         "Game9Kのゲームの各バージョン計画：目標、予算、マイルストーン、結果。",
+    "planet.spinStop":
+        "回転を止める",
+    "planet.spinStart":
+        "自動で回す",
 };
 
 export default ja;
