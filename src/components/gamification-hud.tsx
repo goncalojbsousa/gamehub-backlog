@@ -44,11 +44,11 @@ export default function GamificationHud({ className = 'inline-flex' }: { classNa
     return (
         <Link
             href="/gamification"
-            className={`group items-center gap-3 rounded-full border border-border_detail bg-color_sec px-3 py-1.5 text-sm text-color_text transition-colors hover:bg-color_hover ${className}`}
+            className={`group min-w-0 items-center gap-3 rounded-full border border-border_detail bg-color_sec px-3 py-1.5 text-sm text-color_text transition-colors hover:bg-color_hover ${className}`}
             aria-label={t('gamif.title')}
         >
-            <span className="flex items-center gap-1.5 font-semibold">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-color_accent/15 text-xs font-bold text-color_accent">
+            <span className="flex min-w-0 items-center gap-1.5 font-semibold">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-color_accent/15 text-xs font-bold text-color_accent">
                     {lp.level}
                 </span>
                 {/* "Cấp 3 · Người Tập Sự": the number and its title always together (owner 18/12/2026). */}
@@ -56,7 +56,9 @@ export default function GamificationHud({ className = 'inline-flex' }: { classNa
                     {t('level.pair', { level: lp.level, title: t(levelTitleKey(lp.level)) })}
                 </span>
             </span>
-            <span className="hidden items-center gap-1.5 md:flex" title={t('gamif.hud.xp')}>
+            {/* The bar and the streak need a wide screen: on a laptop they pushed
+                the sign-in button off the right edge (test 18/12/2026). */}
+            <span className="hidden items-center gap-1.5 min-[1920px]:flex" title={t('gamif.hud.xp')}>
                 <span className="h-1.5 w-16 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
                     <span
                         className="block h-full rounded-full bg-color_accent transition-[width]"
@@ -66,7 +68,7 @@ export default function GamificationHud({ className = 'inline-flex' }: { classNa
                 <span className="text-xs text-color_text_sec">{progress.totalXp} XP</span>
             </span>
             {progress.currentStreak > 0 && (
-                <span className="text-xs text-color_text_sec" title={t('gamif.hud.streak')}>
+                <span className="hidden text-xs text-color_text_sec min-[1920px]:inline" title={t('gamif.hud.streak')}>
                     <FaFire className="mr-1 inline text-orange-500" aria-hidden="true" /> {progress.currentStreak}
                 </span>
             )}

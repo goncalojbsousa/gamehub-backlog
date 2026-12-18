@@ -49,12 +49,12 @@ export const Navbar = () => {
                 {/* Center section - Search functionality.
                     Full row only from `lg`; below that it moves to its own row
                     so it can use the whole width instead of the leftovers. */}
-                <div className="hidden lg:flex min-w-[12rem] flex-grow justify-center max-w-2xl mx-4 2xl:mx-8">
+                <div className="hidden lg:flex min-w-[10rem] flex-grow justify-center max-w-2xl mx-4 2xl:mx-8">
                     <SearchInput />
                 </div>
 
                 {/* Right section - Theme toggle and user authentication */}
-                <div className="flex shrink-0 items-center sm:gap-4">
+                <div className="flex min-w-0 items-center whitespace-nowrap sm:gap-4">
                     {/* Phone-only search trigger. `sm:hidden` because from `sm`
                         up the field is permanently on screen below. */}
                     <button
@@ -72,9 +72,11 @@ export const Navbar = () => {
                         )}
                     </button>
 
-                    {/* XP / HP HUD: only renders when signed in, so the bar
-                        keeps its width for signed-out visitors. */}
-                    <GamificationHud className="hidden xl:inline-flex" />
+                    {/* Level HUD: shows once a guest or a member has XP. From 1360px
+                        only, and the one item here allowed to shrink (its title
+                        truncates), so it can never push the sign-in button off
+                        a laptop screen. */}
+                    <GamificationHud className="hidden shrink min-[1360px]:inline-flex" />
 
                     {/* Language switcher */}
                     <div className="flex items-center">

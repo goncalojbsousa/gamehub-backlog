@@ -12,6 +12,8 @@ import { bannerVisible, vnDayAt } from "@/src/lib/love-season/campaign";
 interface SearchProps {
     searchParams: Promise<{
         term?: string;
+        /** `?q=` is what people and other sites type by habit: read it as `term`. */
+        q?: string;
         /** Optional one-line context from whoever shared the plan (design S9). */
         note?: string;
     }>;
@@ -20,7 +22,7 @@ interface SearchProps {
 export async function generateMetadata({ searchParams }: SearchProps) {
     const params = await searchParams;
     const t = translations[await localeFromCookie()];
-    const term = params.term || t["nav.search"];
+    const term = params.term || params.q || t["nav.search"];
     return {
         title: `${term} | Game9K`,
         description: t["meta.description"],
@@ -34,7 +36,7 @@ export async function generateMetadata({ searchParams }: SearchProps) {
  */
 const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     const params = await searchParams;
-    const term = params.term || "";
+    const term = params.term || params.q || "";
 
     // The finder reads the question the same way the box does while typing.
     // "Lộ trình rèn trí nhớ" asks for a plan even when it is too short to read as
