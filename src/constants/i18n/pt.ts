@@ -5450,6 +5450,132 @@ const pt: Catalogue = {
         "Não foi possível carregar seus estúdios. Tente de novo.",
     "signIn.playFirst":
         "Jogue agora, entre depois",
+    "nav.leaderboard":
+        "Classificação",
+    "lb.title":
+        "Classificação",
+    "lb.summary":
+        "Grupo · Hoje · Semana · Sempre",
+    "lb.scope.group":
+        "Meus grupos",
+    "lb.scope.global":
+        "Todo o Game9K",
+    "lb.period.day":
+        "Hoje",
+    "lb.period.week":
+        "Esta semana",
+    "lb.period.all":
+        "Sempre",
+    "lb.anon":
+        "Astronauta #{tag}",
+    "lb.you":
+        "Você",
+    "lb.rank":
+        "Posição {rank}",
+    "lb.loading":
+        "Carregando a classificação…",
+    "lb.error":
+        "Não foi possível carregar a classificação.",
+    "lb.retry":
+        "Tentar de novo",
+    "lb.empty.day":
+        "Ninguém pontuou neste jogo hoje. Jogue uma rodada para abrir a classificação!",
+    "lb.empty":
+        "Ainda não há pontuações. Jogue uma rodada para abrir a classificação!",
+    "lb.standing":
+        "Você está em {rank} de {total}",
+    "lb.top":
+        "top {n}%",
+    "lb.zoneLine":
+        "Você está na zona {zone}",
+    "lb.chip":
+        "Chíp: Sua nave acabou de chegar à zona {zone}! 🚀",
+    "lb.next":
+        "Mais {n} pontos para chegar a {zone}",
+    "lb.nextLower":
+        "Menos {n} para chegar a {zone}",
+    "lb.gap":
+        "{n} pontos para alcançar a posição {rank}",
+    "lb.gapLower":
+        "Menos {n} para alcançar a posição {rank}",
+    "lb.notOnBoard":
+        "Jogue uma rodada para entrar na classificação.",
+    "lb.more":
+        "Ver mais",
+    "lb.seeAll":
+        "Todas →",
+    "lb.group.guest":
+        "Compare primeiro com amigos e família: entre e crie um grupo, ou envie um desafio.",
+    "lb.group.none":
+        "Você ainda não tem grupo. Crie um para comparar com amigos e família.",
+    "lb.group.make":
+        "Criar grupo",
+    "lb.group.signIn":
+        "Entrar",
+    "lb.group.challenge":
+        "Desafiar um amigo",
+    "lb.group.alone":
+        "Convide pessoas para o seu grupo para ter com quem comparar.",
+    "lb.self.title":
+        "Supere-se",
+    "lb.self.last":
+        "Semana passada",
+    "lb.self.this":
+        "Esta semana",
+    "lb.self.beat":
+        "{n} melhor que o recorde da semana passada 🎉",
+    "lb.self.toward":
+        "Faltam {n} para igualar o recorde da semana passada",
+    "lb.self.equal":
+        "Igual ao recorde da semana passada",
+    "lb.self.fresh":
+        "Você não jogou na semana passada: esta semana é sua primeira marca.",
+    "lb.self.notYet":
+        "Ainda não jogou esta semana: o recorde da semana passada espera por você.",
+    "lb.name.shownShort":
+        "Seu apelido aparece na classificação de todo o Game9K.",
+    "lb.name.hide":
+        "Ocultar meu nome",
+    "lb.name.off":
+        "Seu nome está oculto na classificação de todo o Game9K.",
+    "lb.name.show":
+        "Mostrar meu nome",
+    "lb.name.guest":
+        "Convidados aparecem anonimamente.",
+    "lb.name.minor":
+        "Menores de 18 sempre aparecem anônimos em todo o Game9K.",
+    "lb.name.private":
+        "Seu perfil é privado, então você aparece anônimo.",
+    "lb.name.family":
+        "Membros de grupo familiar sempre aparecem anônimos em todo o Game9K.",
+    "lb.name.noUsername":
+        "Você ainda não tem nome de usuário, então aparece anônimo.",
+    "lb.name.noAge":
+        "Você não informou o ano de nascimento, então aparece anônimo.",
+    "lb.rules":
+        "Só pontuações válidas. Sem prêmios, sem apostas. 10 zonas da Jornada: quem lidera está no Sol.",
+    "lb.result.rank":
+        "Você está em {rank} hoje",
+    "lb.result.open":
+        "🏆 Ver classificação",
+    "lb.page.title":
+        "Classificações",
+    "lb.page.sub":
+        "O top 3 de hoje de cada jogo com pontuação. Toque para jogar já.",
+    "lb.page.groupCard":
+        "Meus grupos primeiro: na página de cada jogo, a classificação com amigos e família vem antes.",
+    "lb.page.groupCta":
+        "Grupos de amigos",
+    "lb.page.players":
+        "{n} jogadores hoje",
+    "lb.page.nobody":
+        "Ainda sem pontuações hoje",
+    "lb.page.beFirst":
+        "Jogue uma rodada para abrir a classificação de hoje.",
+    "lb.page.play":
+        "Jogar agora",
+    "lb.page.empty":
+        "Ainda não há jogos com pontuação para classificar.",
 };
 
 export default pt;

@@ -5450,6 +5450,132 @@ const es: Catalogue = {
         "No pudimos cargar tus estudios. Inténtalo de nuevo.",
     "signIn.playFirst":
         "Juega ya, inicia sesión después",
+    "nav.leaderboard":
+        "Clasificación",
+    "lb.title":
+        "Clasificación",
+    "lb.summary":
+        "Grupo · Hoy · Semana · Siempre",
+    "lb.scope.group":
+        "Mis grupos",
+    "lb.scope.global":
+        "Todo Game9K",
+    "lb.period.day":
+        "Hoy",
+    "lb.period.week":
+        "Esta semana",
+    "lb.period.all":
+        "Siempre",
+    "lb.anon":
+        "Astronauta #{tag}",
+    "lb.you":
+        "Tú",
+    "lb.rank":
+        "Puesto {rank}",
+    "lb.loading":
+        "Cargando la clasificación…",
+    "lb.error":
+        "No se pudo cargar la clasificación.",
+    "lb.retry":
+        "Reintentar",
+    "lb.empty.day":
+        "Hoy nadie ha puntuado en este juego. ¡Juega una partida para abrir la clasificación!",
+    "lb.empty":
+        "Aún no hay puntuaciones. ¡Juega una partida para abrir la clasificación!",
+    "lb.standing":
+        "Vas {rank} de {total}",
+    "lb.top":
+        "top {n}%",
+    "lb.zoneLine":
+        "Estás en la zona {zone}",
+    "lb.chip":
+        "Chíp: ¡Tu nave acaba de llegar a la zona {zone}! 🚀",
+    "lb.next":
+        "{n} puntos más para llegar a {zone}",
+    "lb.nextLower":
+        "{n} menos para llegar a {zone}",
+    "lb.gap":
+        "{n} puntos para alcanzar el puesto {rank}",
+    "lb.gapLower":
+        "{n} menos para alcanzar el puesto {rank}",
+    "lb.notOnBoard":
+        "Juega una partida para entrar en la clasificación.",
+    "lb.more":
+        "Ver más",
+    "lb.seeAll":
+        "Todas →",
+    "lb.group.guest":
+        "Compite primero con amigos y familia: inicia sesión y crea un grupo, o envía un reto.",
+    "lb.group.none":
+        "Aún no tienes grupo. Crea uno para competir con amigos y familia.",
+    "lb.group.make":
+        "Crear grupo",
+    "lb.group.signIn":
+        "Iniciar sesión",
+    "lb.group.challenge":
+        "Retar a un amigo",
+    "lb.group.alone":
+        "Invita a más gente a tu grupo para tener con quién competir.",
+    "lb.self.title":
+        "Supérate",
+    "lb.self.last":
+        "La semana pasada",
+    "lb.self.this":
+        "Esta semana",
+    "lb.self.beat":
+        "{n} mejor que tu récord de la semana pasada 🎉",
+    "lb.self.toward":
+        "Te faltan {n} para igualar tu récord de la semana pasada",
+    "lb.self.equal":
+        "Igual que tu récord de la semana pasada",
+    "lb.self.fresh":
+        "La semana pasada no jugaste: esta semana es tu primera marca.",
+    "lb.self.notYet":
+        "Aún no has jugado esta semana: tu récord de la semana pasada te espera.",
+    "lb.name.shownShort":
+        "Tu apodo aparece en la clasificación de todo Game9K.",
+    "lb.name.hide":
+        "Ocultar mi nombre",
+    "lb.name.off":
+        "Tu nombre está oculto en la clasificación de todo Game9K.",
+    "lb.name.show":
+        "Mostrar mi nombre",
+    "lb.name.guest":
+        "Los invitados aparecen de forma anónima.",
+    "lb.name.minor":
+        "Los menores de 18 siempre aparecen anónimos en todo Game9K.",
+    "lb.name.private":
+        "Tu perfil es privado, así que apareces de forma anónima.",
+    "lb.name.family":
+        "Los miembros de un grupo familiar siempre aparecen anónimos en todo Game9K.",
+    "lb.name.noUsername":
+        "Aún no tienes nombre de usuario, así que apareces anónimo.",
+    "lb.name.noAge":
+        "No has indicado tu año de nacimiento, así que apareces anónimo.",
+    "lb.rules":
+        "Solo puntuaciones válidas. Sin premios ni apuestas. 10 zonas del Viaje: quien lidera está en el Sol.",
+    "lb.result.rank":
+        "Hoy vas en el puesto {rank}",
+    "lb.result.open":
+        "🏆 Ver clasificación",
+    "lb.page.title":
+        "Clasificaciones",
+    "lb.page.sub":
+        "El top 3 de hoy de cada juego con puntuación. Toca para jugar ya.",
+    "lb.page.groupCard":
+        "Tus grupos primero: en la página de cada juego, la clasificación con amigos y familia va primero.",
+    "lb.page.groupCta":
+        "Grupos de amigos",
+    "lb.page.players":
+        "{n} jugadores hoy",
+    "lb.page.nobody":
+        "Aún sin puntuaciones hoy",
+    "lb.page.beFirst":
+        "Juega una partida para abrir la clasificación de hoy.",
+    "lb.page.play":
+        "Jugar ya",
+    "lb.page.empty":
+        "Aún no hay juegos con puntuación para clasificar.",
 };
 
 export default es;

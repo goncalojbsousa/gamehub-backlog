@@ -19,6 +19,7 @@ import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 import { ExpertBadge } from '@/src/components/expert/expert-badge';
 import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
+import { scoreGames } from '@/src/lib/leaderboard/server';
 
 /** Games in the "more like this" row under the player. */
 const MORE = 8;
@@ -128,11 +129,12 @@ export default async function PlayGamePage({ params }: PageProps) {
         .slice(0, MORE)
         .map((g) => ({ id: g.id, title: g.title, image: g.image }));
 
-    const credit = await gameCredit(id);
+    // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
+    const [credit, boards] = await Promise.all([gameCredit(id), scoreGames()]);
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key)) }} />
-            <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} />
+            <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} board={boards[game.id] ?? null} />
             <ExpertBadge gameSlug={game.id} />
         </>
     );

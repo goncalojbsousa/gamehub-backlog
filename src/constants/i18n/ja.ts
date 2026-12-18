@@ -5450,6 +5450,132 @@ const ja: Catalogue = {
         "スタジオを読み込めませんでした。もう一度お試しください。",
     "signIn.playFirst":
         "今すぐ遊んで、ログインはあとで",
+    "nav.leaderboard":
+        "ランキング",
+    "lb.title":
+        "ランキング",
+    "lb.summary":
+        "グループ · 今日 · 今週 · 全期間",
+    "lb.scope.group":
+        "マイグループ",
+    "lb.scope.global":
+        "Game9K 全体",
+    "lb.period.day":
+        "今日",
+    "lb.period.week":
+        "今週",
+    "lb.period.all":
+        "全期間",
+    "lb.anon":
+        "宇宙飛行士 #{tag}",
+    "lb.you":
+        "あなた",
+    "lb.rank":
+        "{rank} 位",
+    "lb.loading":
+        "ランキングを読み込み中…",
+    "lb.error":
+        "ランキングを読み込めませんでした。",
+    "lb.retry":
+        "もう一度",
+    "lb.empty.day":
+        "今日はまだ誰もスコアを出していません。1回遊んでランキングを開こう！",
+    "lb.empty":
+        "まだスコアがありません。1回遊んでランキングを開こう！",
+    "lb.standing":
+        "{total} 人中 {rank} 位",
+    "lb.top":
+        "上位 {n}%",
+    "lb.zoneLine":
+        "あなたは{zone}ゾーンにいます",
+    "lb.chip":
+        "Chíp：船が{zone}ゾーンに着いたよ！🚀",
+    "lb.next":
+        "あと {n} 点で{zone}へ",
+    "lb.nextLower":
+        "あと {n} 縮めれば{zone}へ",
+    "lb.gap":
+        "あと {n} 点で {rank} 位に並ぶ",
+    "lb.gapLower":
+        "あと {n} 縮めれば {rank} 位に並ぶ",
+    "lb.notOnBoard":
+        "1回遊ぶとランキングに載ります。",
+    "lb.more":
+        "もっと見る",
+    "lb.seeAll":
+        "すべて →",
+    "lb.group.guest":
+        "まずは友だちや家族と比べよう：ログインしてグループを作るか、挑戦を送ってね。",
+    "lb.group.none":
+        "まだグループがありません。作って友だちや家族と比べよう。",
+    "lb.group.make":
+        "グループを作る",
+    "lb.group.signIn":
+        "ログイン",
+    "lb.group.challenge":
+        "友だちに挑戦",
+    "lb.group.alone":
+        "グループに人を招待して、比べる相手を作ろう。",
+    "lb.self.title":
+        "自分超え",
+    "lb.self.last":
+        "先週",
+    "lb.self.this":
+        "今週",
+    "lb.self.beat":
+        "先週の記録より {n} 上 🎉",
+    "lb.self.toward":
+        "先週の記録まであと {n}",
+    "lb.self.equal":
+        "先週の記録とぴったり同じ",
+    "lb.self.fresh":
+        "先週は遊んでいません：今週が最初の記録です。",
+    "lb.self.notYet":
+        "今週はまだ：先週の記録が待っています。",
+    "lb.name.shownShort":
+        "あなたのニックネームは Game9K 全体ランキングに表示されています。",
+    "lb.name.hide":
+        "名前を隠す",
+    "lb.name.off":
+        "Game9K 全体ランキングで名前を隠しています。",
+    "lb.name.show":
+        "名前を表示",
+    "lb.name.guest":
+        "ゲストは匿名で表示されます。",
+    "lb.name.minor":
+        "18歳未満は Game9K 全体ランキングで常に匿名です。",
+    "lb.name.private":
+        "プロフィールが非公開なので匿名で表示されます。",
+    "lb.name.family":
+        "家族グループのメンバーは Game9K 全体ランキングで常に匿名です。",
+    "lb.name.noUsername":
+        "ユーザー名がまだないので匿名で表示されます。",
+    "lb.name.noAge":
+        "生まれ年が未入力なので匿名で表示されます。",
+    "lb.rules":
+        "有効なスコアのみ。賞品も賭けもなし。旅の10ゾーン：トップは太陽に。",
+    "lb.result.rank":
+        "今日は {rank} 位",
+    "lb.result.open":
+        "🏆 ランキング",
+    "lb.page.title":
+        "ランキング",
+    "lb.page.sub":
+        "スコアのある各ゲームの今日のトップ3。タップですぐ遊べます。",
+    "lb.page.groupCard":
+        "まずはマイグループ：各ゲームのページでは、友だちや家族とのランキングが先に出ます。",
+    "lb.page.groupCta":
+        "友だちグループ",
+    "lb.page.players":
+        "今日のプレイヤー {n} 人",
+    "lb.page.nobody":
+        "今日はまだスコアなし",
+    "lb.page.beFirst":
+        "1回遊んで今日のランキングを開こう。",
+    "lb.page.play":
+        "今すぐ遊ぶ",
+    "lb.page.empty":
+        "ランキングできるスコア付きゲームはまだありません。",
 };
 
 export default ja;

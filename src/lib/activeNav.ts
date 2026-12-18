@@ -4,6 +4,7 @@ export const NAV_ITEMS = [
     { href: '/play', label: 'play.nav', also: ['/games'] },
     { href: '/events', label: 'nav.events' },
     { href: '/daily', label: 'nav.daily' },
+    { href: '/leaderboard', label: 'nav.leaderboard' },
     { href: '/friends', label: 'nav.friends' },
     { href: '/family', label: 'nav.family' },
     { href: '/gamification', label: 'nav.gamification' },

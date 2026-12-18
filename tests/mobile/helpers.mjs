@@ -29,6 +29,7 @@ export const PAGES = [
     '/journey/system/lab',
     '/games',
     '/daily',
+    '/leaderboard',
     '/friends',
     '/family',
     '/universe',
