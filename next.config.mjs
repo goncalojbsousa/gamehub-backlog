@@ -50,6 +50,12 @@ const nextConfig = {
     // Docker images (Spaceship Hyperlift) build with NEXT_OUTPUT=standalone: a
     // self-contained server.js with only the node_modules it needs. Vercel leaves it unset.
     ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
+    // Next 15 streams <title>, description and Open Graph tags into <body> on
+    // dynamic pages (/search, /s/<code>, /c/<code>…) unless the visitor is on its
+    // short list of bots. Zalo, Messenger in-app and many link checkers are not on
+    // it, so a shared link could show no picture or title. Always put them in
+    // <head>: the cost is waiting for generateMetadata, which these pages need anyway.
+    htmlLimitedBots: /.*/,
     images: {
         remotePatterns: [
             {

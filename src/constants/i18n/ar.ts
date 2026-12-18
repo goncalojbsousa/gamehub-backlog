@@ -5576,6 +5576,8 @@ const ar: Catalogue = {
         "العب الآن",
     "lb.page.empty":
         "لا توجد ألعاب بنتائج لترتيبها بعد.",
+    "play.removedTextLore":
+        "لا يروي Game9K إلا ما ثبتت صحته، لذلك أُزيلت هذه اللعبة. جرّب لعبة أخرى.",
     "seo.play.title":
         "ألعاب مجانية تلعبها فورًا",
     "seo.play.description":
@@ -5601,7 +5603,7 @@ const ar: Catalogue = {
     "seo.about.title":
         "10 أشياء تصنع Game9K",
     "seo.about.description":
-        "لماذا يختار اللاعبون والآباء والمستثمرون Game9K.",
+        "لماذا يختار اللاعبون والآباء والمستثمرون Game9K: ألعاب مختارة وهادفة، آمنة للأطفال، تُلعب فورًا على الهاتف والكمبيوتر.",
     "seo.parents.title":
         "للآباء والأمهات",
     "seo.parents.description":
@@ -5619,11 +5621,11 @@ const ar: Catalogue = {
     "seo.copyright.title":
         "شكاوى حقوق النشر",
     "seo.copyright.description":
-        "أبلغ عن لعبة على Game9K تستخدم عملك دون إذن.",
+        "أبلغ عن لعبة على Game9K تستخدم عملك دون إذن. املأ النموذج مع الأدلة، وسيراجعه Game9K ويرد وفق إجراءات شكاوى حقوق النشر.",
     "seo.roadmap.title":
         "خارطة طريق Game9K",
     "seo.roadmap.description":
-        "ما أنجزه Game9K وما سيأتي، مرحلة بعد مرحلة.",
+        "ما أنجزه Game9K وما سيأتي، مرحلة بمرحلة: مكتبة ألعاب مختارة، وتحدٍّ يومي، ومجموعات للأصدقاء والعائلة، وبوابة لاستوديوهات الألعاب.",
     "seo.gamification.title":
         "المستويات ونقاط XP والشارات",
     "seo.gamification.description":
@@ -5636,8 +5638,28 @@ const ar: Catalogue = {
         "Launchpad: لنصنع الإصدار القادم معًا",
     "seo.launchpad.description":
         "خطة كل إصدار من لعبة على Game9K: الأهداف والميزانية والمراحل والنتائج.",
-    "play.removedTextLore":
-        "لا يروي Game9K إلا ما ثبتت صحته، لذلك أُزيلت هذه اللعبة. جرّب لعبة أخرى.",
+    "planet.spinStop":
+        "إيقاف الدوران",
+    "planet.spinStart":
+        "دوران تلقائي",
+    "lb.page.hot":
+        "سباق اليوم",
+    "lb.page.open":
+        "لم يسجل أحد نقاطًا اليوم: هل تأخذ المركز الأول؟",
+    "lb.page.free":
+        "المركز الأول شاغر",
+    "lb.page.leader":
+        "في الصدارة",
+    "lb.page.legend":
+        "🥇🥈🥉 هي مراكز اليوم، والرقم هو أفضل نتيجة في تلك اللعبة. «رائد فضاء #…» لاعب لم يختر اسمًا بعد.",
+    "lb.page.points":
+        "{n} نقطة",
+    "lb.page.row":
+        "المركز {rank} اليوم: {name}، {n} نقطة",
+    "lb.page.lowerBetter":
+        "الأقل هو الأفضل",
+    "lb.page.rowLow":
+        "المركز {rank} اليوم: {name}، النتيجة {n}",
 };
 
 export default ar;

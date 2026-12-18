@@ -49,9 +49,12 @@ export function PlayComboCard({
      */
     status,
     onStatusChange,
+    priority = false,
 }: {
     game: PlayComboGame;
     status?: string;
+    /** Cards in the first rows of a grid: load the cover at once (it is the page's largest picture on a phone). */
+    priority?: boolean;
     /** Fired after the server accepted a write, so owning pages can re-count. */
     onStatusChange?: () => void;
 }) {
@@ -143,7 +146,8 @@ export function PlayComboCard({
                             <img
                                 src={image}
                                 alt=""
-                                loading="lazy"
+                                loading={priority ? 'eager' : 'lazy'}
+                                fetchPriority={priority ? 'high' : undefined}
                                 decoding="async"
                                 width={320}
                                 height={200}

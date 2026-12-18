@@ -5578,6 +5578,8 @@ const vi = {
         "Chơi ngay",
     "lb.page.empty":
         "Chưa có game có điểm để xếp hạng.",
+    "play.removedTextLore":
+        "Game9K chỉ kể những điều đã được kiểm chứng, nên game này đã được gỡ. Bạn thử một game khác nhé.",
     "seo.play.title":
         "Kho game chơi ngay miễn phí",
     "seo.play.description":
@@ -5603,7 +5605,7 @@ const vi = {
     "seo.about.title":
         "10 điều làm nên Game9K",
     "seo.about.description":
-        "Vì sao người chơi, phụ huynh và nhà đầu tư chọn Game9K.",
+        "Vì sao người chơi, phụ huynh và nhà đầu tư chọn Game9K: game chọn lọc, lành mạnh, an toàn cho trẻ, chơi ngay trên điện thoại và máy tính.",
     "seo.parents.title":
         "Dành cho phụ huynh",
     "seo.parents.description":
@@ -5621,11 +5623,11 @@ const vi = {
     "seo.copyright.title":
         "Khiếu nại bản quyền",
     "seo.copyright.description":
-        "Báo một game trên Game9K dùng tác phẩm của bạn khi chưa được phép.",
+        "Báo một game trên Game9K dùng tác phẩm của bạn khi chưa được phép. Điền mẫu đơn kèm bằng chứng, Game9K xem xét và trả lời theo quy trình khiếu nại bản quyền.",
     "seo.roadmap.title":
         "Lộ trình Game9K",
     "seo.roadmap.description":
-        "Những gì Game9K đã làm xong và sắp làm, theo từng giai đoạn.",
+        "Những gì Game9K đã làm xong và sắp làm, theo từng giai đoạn: kho game chọn lọc, thử thách mỗi ngày, nhóm bạn và gia đình, cổng cho studio game.",
     "seo.gamification.title":
         "Cấp độ, XP và huy hiệu",
     "seo.gamification.description":
@@ -5638,8 +5640,28 @@ const vi = {
         "Launchpad: cùng làm phiên bản tiếp theo",
     "seo.launchpad.description":
         "Kế hoạch từng phiên bản của game trên Game9K: mục tiêu, kinh phí, các mốc và kết quả.",
-    "play.removedTextLore":
-        "Game9K chỉ kể những điều đã được kiểm chứng, nên game này đã được gỡ. Bạn thử một game khác nhé.",
+    "planet.spinStop":
+        "Dừng xoay",
+    "planet.spinStart":
+        "Tự xoay",
+    "lb.page.hot":
+        "Đang đua hôm nay",
+    "lb.page.open":
+        "Chưa ai ghi điểm hôm nay: bạn giành hạng 1?",
+    "lb.page.free":
+        "Hạng 1 còn trống",
+    "lb.page.leader":
+        "Dẫn đầu",
+    "lb.page.legend":
+        "🥇🥈🥉 là hạng hôm nay, con số là điểm cao nhất trong game. “Phi hành gia #…” là người chơi chưa đặt tên.",
+    "lb.page.points":
+        "{n} điểm",
+    "lb.page.row":
+        "Hạng {rank} hôm nay: {name}, {n} điểm",
+    "lb.page.lowerBetter":
+        "Số nhỏ hơn là giỏi hơn",
+    "lb.page.rowLow":
+        "Hạng {rank} hôm nay: {name}, kết quả {n}",
 };
 
 export type TranslationKey = keyof typeof vi;

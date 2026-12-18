@@ -57,6 +57,10 @@ export function SignInNeeded({ next, family = false }: { next: string; family?: 
             <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(next)}`} className={`${primary} mt-4 inline-block`}>
                 {t('nav.signIn')}
             </Link>
+            {/* No dead end for guests: playing never needs an account. */}
+            <Link href="/play" className="mt-3 flex min-h-11 items-center justify-center text-sm font-medium text-color_accent hover:underline">
+                {t('daily.meanwhile')}
+            </Link>
         </div>
     );
 }

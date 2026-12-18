@@ -5576,6 +5576,8 @@ const it: Catalogue = {
         "Gioca ora",
     "lb.page.empty":
         "Ancora nessun gioco con punteggio da classificare.",
+    "play.removedTextLore":
+        "Game9K racconta solo ciò che è stato verificato, quindi questo gioco è stato rimosso. Prova un altro gioco.",
     "seo.play.title":
         "Giochi gratis da giocare subito",
     "seo.play.description":
@@ -5601,7 +5603,7 @@ const it: Catalogue = {
     "seo.about.title":
         "10 cose che fanno Game9K",
     "seo.about.description":
-        "Perché giocatori, genitori e investitori scelgono Game9K.",
+        "Perché giocatori, genitori e investitori scelgono Game9K: giochi selezionati e sani, sicuri per i bambini, da giocare subito su telefono e computer.",
     "seo.parents.title":
         "Per i genitori",
     "seo.parents.description":
@@ -5619,11 +5621,11 @@ const it: Catalogue = {
     "seo.copyright.title":
         "Segnalazioni di copyright",
     "seo.copyright.description":
-        "Segnala un gioco su Game9K che usa la tua opera senza permesso.",
+        "Segnala un gioco su Game9K che usa la tua opera senza permesso. Compila il modulo con le prove: Game9K lo esamina e risponde secondo la procedura per i reclami sul diritto d'autore.",
     "seo.roadmap.title":
         "Roadmap di Game9K",
     "seo.roadmap.description":
-        "Cosa ha completato Game9K e cosa viene dopo, fase per fase.",
+        "Cosa ha completato Game9K e cosa arriva, fase per fase: un catalogo di giochi selezionati, la sfida del giorno, gruppi di amici e famiglia e un portale per gli studi di gioco.",
     "seo.gamification.title":
         "Livelli, XP e badge",
     "seo.gamification.description":
@@ -5636,8 +5638,28 @@ const it: Catalogue = {
         "Launchpad: costruiamo insieme la prossima versione",
     "seo.launchpad.description":
         "Il piano di ogni versione di un gioco su Game9K: obiettivi, budget, tappe e risultati.",
-    "play.removedTextLore":
-        "Game9K racconta solo ciò che è stato verificato, quindi questo gioco è stato rimosso. Prova un altro gioco.",
+    "planet.spinStop":
+        "Ferma rotazione",
+    "planet.spinStart":
+        "Rotazione auto",
+    "lb.page.hot":
+        "In gara oggi",
+    "lb.page.open":
+        "Nessuno ha ancora segnato oggi: ti prendi il primo posto?",
+    "lb.page.free":
+        "1° posto libero",
+    "lb.page.leader":
+        "In testa",
+    "lb.page.legend":
+        "🥇🥈🥉 sono i posti di oggi, il numero è il punteggio migliore nel gioco. «Astronauta #…» è chi non ha ancora scelto un nome.",
+    "lb.page.points":
+        "{n} pt",
+    "lb.page.row":
+        "Posto {rank} oggi: {name}, {n} punti",
+    "lb.page.lowerBetter":
+        "Più basso è meglio",
+    "lb.page.rowLow":
+        "Posto {rank} oggi: {name}, risultato {n}",
 };
 
 export default it;

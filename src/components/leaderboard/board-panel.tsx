@@ -172,7 +172,7 @@ export function BoardPanel({ game, order, refreshKey, openSignal, onChallenge, s
                     nameOf(r)
                 )}
             </span>
-            <span className="shrink-0 tabular-nums font-semibold text-color_text">{fmt(r.score)}</span>
+            <span className="shrink-0 tabular-nums font-semibold text-color_text">{order === 'ASC' ? fmt(r.score) : t('lb.page.points', { n: fmt(r.score) })}</span>
         </li>
     );
 

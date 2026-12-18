@@ -13,7 +13,11 @@ test('own games are in the catalogue with files that exist', () => {
         assert.equal(getPlayComboGame(g.id)?.url, g.url);
         assert.ok(existsSync(`public${g.url}`), g.url);
         assert.ok(existsSync(`public${g.image}`), g.image);
-        assert.equal(cardImageUrl(g.image, 320), g.image);
+        // Tiles get the WebP copies made by tools/images/cover-webp.mjs: both must exist.
+        for (const width of [320, 800]) {
+            const tile = cardImageUrl(g.image, width);
+            assert.ok(existsSync(`public${tile}`), `${tile} missing: run node tools/images/cover-webp.mjs`);
+        }
         assert.ok(OWN_GAME_SKILLS[g.id]?.[0], `${g.id} has no skill`);
     }
     assert.equal(isOwnGame('sycm7cktc'), false);

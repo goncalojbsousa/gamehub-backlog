@@ -1,0 +1,17 @@
+{
+ "lb.page.lowerBetter": ["Số nhỏ hơn là giỏi hơn", "Lower is better", "数字越小越好", "Menos es mejor", "कम संख्या बेहतर", "الأقل هو الأفضل", "Le plus bas gagne", "Menor é melhor", "Чем меньше, тем лучше", "小さいほど上位", "낮을수록 좋아요", "Più basso è meglio"],
+ "lb.page.rowLow": [
+  "Hạng {rank} hôm nay: {name}, kết quả {n}",
+  "Place {rank} today: {name}, result {n}",
+  "今日第 {rank} 名：{name}，成绩 {n}",
+  "Puesto {rank} hoy: {name}, resultado {n}",
+  "आज स्थान {rank}: {name}, परिणाम {n}",
+  "المركز {rank} اليوم: {name}، النتيجة {n}",
+  "Place {rank} aujourd'hui : {name}, résultat {n}",
+  "Posição {rank} hoje: {name}, resultado {n}",
+  "Место {rank} сегодня: {name}, результат {n}",
+  "今日の {rank} 位：{name}、記録 {n}",
+  "오늘 {rank}위: {name}, 기록 {n}",
+  "Posto {rank} oggi: {name}, risultato {n}"
+ ]
+}

@@ -5576,6 +5576,8 @@ const zh: Catalogue = {
         "立即开玩",
     "lb.page.empty":
         "还没有可排名的计分游戏。",
+    "play.removedTextLore":
+        "Game9K 只讲述经过证实的内容，所以这款游戏已下架。试试别的游戏吧。",
     "seo.play.title":
         "免费即玩游戏库",
     "seo.play.description":
@@ -5601,7 +5603,7 @@ const zh: Catalogue = {
     "seo.about.title":
         "成就 Game9K 的 10 件事",
     "seo.about.description":
-        "玩家、家长和投资者为什么选择 Game9K。",
+        "玩家、家长和投资者为何选择 Game9K：精选、健康、适合儿童的游戏，手机和电脑上即点即玩。",
     "seo.parents.title":
         "致家长",
     "seo.parents.description":
@@ -5619,11 +5621,11 @@ const zh: Catalogue = {
     "seo.copyright.title":
         "版权投诉",
     "seo.copyright.description":
-        "举报 Game9K 上未经许可使用你作品的游戏。",
+        "举报 Game9K 上未经许可使用您作品的游戏。填写表格并附上证据，Game9K 将按版权投诉流程审核并答复。",
     "seo.roadmap.title":
         "Game9K 路线图",
     "seo.roadmap.description":
-        "Game9K 已完成和接下来要做的事，按阶段列出。",
+        "Game9K 已完成和即将推出的内容，按阶段列出：精选游戏库、每日挑战、好友和家庭小组、游戏工作室门户。",
     "seo.gamification.title":
         "等级、XP 与徽章",
     "seo.gamification.description":
@@ -5636,8 +5638,28 @@ const zh: Catalogue = {
         "Launchpad：一起打造下一个版本",
     "seo.launchpad.description":
         "Game9K 上每个游戏版本的计划：目标、预算、里程碑和结果。",
-    "play.removedTextLore":
-        "Game9K 只讲述经过证实的内容，所以这款游戏已下架。试试别的游戏吧。",
+    "planet.spinStop":
+        "停止旋转",
+    "planet.spinStart":
+        "自动旋转",
+    "lb.page.hot":
+        "今日激战中",
+    "lb.page.open":
+        "今天还没人得分：来拿第一名？",
+    "lb.page.free":
+        "第一名空缺",
+    "lb.page.leader":
+        "领先",
+    "lb.page.legend":
+        "🥇🥈🥉 是今日名次，数字是该游戏的最高分。“宇航员 #…” 是还没取名的玩家。",
+    "lb.page.points":
+        "{n} 分",
+    "lb.page.row":
+        "今日第 {rank} 名：{name}，{n} 分",
+    "lb.page.lowerBetter":
+        "数字越小越好",
+    "lb.page.rowLow":
+        "今日第 {rank} 名：{name}，成绩 {n}",
 };
 
 export default zh;

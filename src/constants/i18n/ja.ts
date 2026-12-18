@@ -5576,6 +5576,8 @@ const ja: Catalogue = {
         "今すぐ遊ぶ",
     "lb.page.empty":
         "ランキングできるスコア付きゲームはまだありません。",
+    "play.removedTextLore":
+        "Game9K は確かめられたことだけを伝えるため、このゲームは公開を終了しました。別のゲームを遊んでみてね。",
     "seo.play.title":
         "すぐ遊べる無料ゲーム",
     "seo.play.description":
@@ -5601,7 +5603,7 @@ const ja: Catalogue = {
     "seo.about.title":
         "Game9Kをつくる10のこと",
     "seo.about.description":
-        "プレイヤー、保護者、投資家がGame9Kを選ぶ理由。",
+        "プレイヤー、保護者、投資家が Game9K を選ぶ理由：厳選された健全なゲーム、子どもに安全、スマホでもPCでもすぐ遊べます。",
     "seo.parents.title":
         "保護者の方へ",
     "seo.parents.description":
@@ -5619,11 +5621,11 @@ const ja: Catalogue = {
     "seo.copyright.title":
         "著作権の申し立て",
     "seo.copyright.description":
-        "あなたの作品を無断で使っているGame9Kのゲームを報告する。",
+        "あなたの作品を無断で使っている Game9K のゲームを報告できます。証拠を添えてフォームに記入すると、Game9K が著作権申し立ての手順に沿って確認し回答します。",
     "seo.roadmap.title":
         "Game9Kのロードマップ",
     "seo.roadmap.description":
-        "Game9Kがやり終えたことと次にやること、段階ごとに。",
+        "Game9K が完成させたことと次にすること（段階ごと）：厳選ゲームライブラリ、毎日のチャレンジ、友達・家族グループ、ゲームスタジオ向けポータル。",
     "seo.gamification.title":
         "レベル、XP、バッジ",
     "seo.gamification.description":
@@ -5636,8 +5638,28 @@ const ja: Catalogue = {
         "Launchpad：次のバージョンを一緒につくろう",
     "seo.launchpad.description":
         "Game9Kのゲームの各バージョン計画：目標、予算、マイルストーン、結果。",
-    "play.removedTextLore":
-        "Game9K は確かめられたことだけを伝えるため、このゲームは公開を終了しました。別のゲームを遊んでみてね。",
+    "planet.spinStop":
+        "回転を止める",
+    "planet.spinStart":
+        "自動で回す",
+    "lb.page.hot":
+        "今日のランキング争い",
+    "lb.page.open":
+        "今日はまだ誰も記録なし：1位を取ろう",
+    "lb.page.free":
+        "1位あいてます",
+    "lb.page.leader":
+        "トップ",
+    "lb.page.legend":
+        "🥇🥈🥉 は今日の順位、数字はそのゲームの最高スコアです。「宇宙飛行士 #…」はまだ名前を決めていないプレイヤーです。",
+    "lb.page.points":
+        "{n} 点",
+    "lb.page.row":
+        "今日の {rank} 位：{name}、{n} 点",
+    "lb.page.lowerBetter":
+        "小さいほど上位",
+    "lb.page.rowLow":
+        "今日の {rank} 位：{name}、記録 {n}",
 };
 
 export default ja;

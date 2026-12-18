@@ -5576,6 +5576,8 @@ const en: Catalogue = {
         "Play now",
     "lb.page.empty":
         "No games with scores to rank yet.",
+    "play.removedTextLore":
+        "Game9K only tells what has been verified, so this game was taken down. Try another game.",
     "seo.play.title":
         "Free instant-play games",
     "seo.play.description":
@@ -5601,7 +5603,7 @@ const en: Catalogue = {
     "seo.about.title":
         "10 things that make Game9K",
     "seo.about.description":
-        "Why players, parents and investors choose Game9K.",
+        "Why players, parents and investors choose Game9K: hand-picked, wholesome games that are safe for children and play right away on phones and computers.",
     "seo.parents.title":
         "For parents",
     "seo.parents.description":
@@ -5619,11 +5621,11 @@ const en: Catalogue = {
     "seo.copyright.title":
         "Copyright claims",
     "seo.copyright.description":
-        "Report a game on Game9K that uses your work without permission.",
+        "Report a game on Game9K that uses your work without permission. Fill in the form with your evidence and Game9K reviews and answers it under its copyright complaint process.",
     "seo.roadmap.title":
         "Game9K roadmap",
     "seo.roadmap.description":
-        "What Game9K has finished and what comes next, stage by stage.",
+        "What Game9K has finished and what comes next, stage by stage: a hand-picked game library, a daily challenge, friend and family groups, and a portal for game studios.",
     "seo.gamification.title":
         "Levels, XP and badges",
     "seo.gamification.description":
@@ -5636,8 +5638,28 @@ const en: Catalogue = {
         "Launchpad: build the next version together",
     "seo.launchpad.description":
         "The plan for each version of a game on Game9K: goals, budget, milestones and results.",
-    "play.removedTextLore":
-        "Game9K only tells what has been verified, so this game was taken down. Try another game.",
+    "planet.spinStop":
+        "Stop spinning",
+    "planet.spinStart":
+        "Auto-spin",
+    "lb.page.hot":
+        "Racing today",
+    "lb.page.open":
+        "No scores yet today: take first place?",
+    "lb.page.free":
+        "1st place is open",
+    "lb.page.leader":
+        "Leading",
+    "lb.page.legend":
+        "🥇🥈🥉 are today's places, the number is the best score in that game. “Astronaut #…” is a player who has not picked a name.",
+    "lb.page.points":
+        "{n} pts",
+    "lb.page.row":
+        "Place {rank} today: {name}, {n} points",
+    "lb.page.lowerBetter":
+        "Lower is better",
+    "lb.page.rowLow":
+        "Place {rank} today: {name}, result {n}",
 };
 
 export default en;
