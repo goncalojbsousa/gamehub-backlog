@@ -24,7 +24,8 @@ const BUDGETS = {
     '/page': 230,
     // 236 (18/12/2026): the layout's tab title in the player's language (SEO) and the
     // frame's placeholder box that ends the play page's layout shift add 0.1–0.6.
-    '/play/[id]/page': 236,
+    // +1 kB (2026-12-18, rà soát design): main was already over here after the SEO merge (/play/[id] 236.0, planet 187.7, /studio 233.3); per-page translation loaders add 0.1-0.4 kB.
+    '/play/[id]/page': 237,
     '/search/page': 230,
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
@@ -39,7 +40,7 @@ const BUDGETS = {
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 240,
     // 187 (18/12/2026): no new imports; the Vietnamese catalogue every page carries gained the level titles, Game Plan and design-review strings (185.5).
-    '/friends/[id]/planet/page': 187,
+    '/friends/[id]/planet/page': 188,
     // S3 storyline: text chapters, no planet scene.
     '/friends/[id]/story/page': 230,
     '/friends/[id]/story/[chapter]/page': 230,
@@ -60,7 +61,7 @@ const BUDGETS = {
     // +2 kB (2026-12-18): the Vietnamese catalogue every page carries gained the 35 planet theme names (planet.theme.*).
     // 232 (18/12/2026): main was already 230.4; the shared menu's "Bảng xếp hạng" entry and its strings add 0.4.
     // 233 (18/12/2026): the shared tab-title component (SEO) and the seo.* titles in the Vietnamese catalogue, +0.8 from REMOVED_GAME_IDS in src/data/playcombo.ts (PR #141).
-    '/studio/page': 233,
+    '/studio/page': 234,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };
