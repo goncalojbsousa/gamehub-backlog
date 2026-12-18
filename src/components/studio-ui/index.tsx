@@ -24,7 +24,7 @@ export const ui = {
     input: `w-full min-h-11 rounded-xl border border-border_detail bg-color_main px-3.5 py-2 text-base text-color_text placeholder:text-color_text_sec ${focus}`,
     label: 'block text-[15px] font-medium text-color_text',
     hint: 'mt-1 block text-[13px] font-normal leading-snug text-color_text_sec',
-    primary: `${btnBase} bg-color_reverse text-color_main hover:opacity-90`,
+    primary: `${btnBase} bg-color_accent text-white dark:text-background hover:opacity-90`,
     secondary: `${btnBase} border border-border_detail bg-color_sec text-color_text hover:bg-color_hover`,
     /** The one bright button of a band. */
     accent: `${btnBase} bg-sui-accent text-sui-accent-ink hover:brightness-105`,

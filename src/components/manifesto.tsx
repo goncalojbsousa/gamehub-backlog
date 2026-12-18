@@ -63,7 +63,7 @@ export function Manifesto({ variant, onBand = false }: { variant: 'hero' | 'line
             <p className="mx-auto mt-8 max-w-2xl text-xl leading-relaxed text-color_text sm:text-2xl">{t('manifesto.build')}</p>
             <Link
                 href="/play"
-                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-color_reverse px-7 py-3 text-lg font-semibold text-color_main transition hover:opacity-90"
+                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-color_accent px-7 py-3 text-lg font-semibold text-white dark:text-background transition hover:opacity-90"
             >
                 ▶ {t('manifesto.tap')}
             </Link>

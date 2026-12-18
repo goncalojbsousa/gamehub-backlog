@@ -100,7 +100,7 @@ export function BirthYearSheet() {
                     type="button"
                     disabled={!year || busy}
                     onClick={() => void submit()}
-                    className="mt-5 w-full rounded-xl bg-color_reverse px-6 py-3 text-base font-semibold text-color_main hover:opacity-90 disabled:opacity-50"
+                    className="mt-5 w-full rounded-xl bg-color_accent px-6 py-3 text-base font-semibold text-white dark:text-background hover:opacity-90 disabled:opacity-50"
                 >
                     {t('age.confirm')}
                 </button>

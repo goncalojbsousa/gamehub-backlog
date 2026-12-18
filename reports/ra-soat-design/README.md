@@ -66,13 +66,15 @@ Mọi chữ mới và chữ đổi nghĩa đi qua `tools/i18n/add-keys.mjs` cho 
 | 404 và chân trang | [not-a-page-phone.jpg](anh/not-a-page-phone.jpg) |
 | `/universe` lỗi tải | [universe-phone.jpg](anh/universe-phone.jpg) |
 
-## Cần chủ dự án quyết định
+## Đợt 2: theo quyết định của chủ dự án (18/12/2026)
 
-1. **Hai khối sự kiện trên trang chủ.** "Mùa Giáng Sinh · Bắt đầu đêm Đông chí" và "Giáng Sinh 2026 · Ngày 1/14" đứng liền nhau trước kệ game thứ hai. Đề xuất: gộp thành một khối "Mùa Giáng Sinh · Ngày 1/14" (game hôm nay + link sự kiện), để game lên sớm hơn trên điện thoại (luật P2).
-2. **Màu nút chính chưa thống nhất.** Nút chính đang có 4 kiểu: đen (Tìm, Đăng nhập, Studio), xanh (Thử thách, 404), trắng/đỏ (khối game nổi bật), vàng (trong game tự làm). Đề xuất một bộ: xanh `color_accent` cho hành động chính, viền cho hành động phụ, đỏ/vàng chỉ trong khối mùa lễ. Đổi màu nhiều trang nên chờ duyệt.
-3. **Năm trang chỉ có tiếng Việt và tiếng Anh** (`launchpad`, `family`, `about`, `playground`, `studio` dùng `copy.ts` riêng): 10 ngôn ngữ còn lại đọc tiếng Anh. Chuyển sang i18n 12 ngôn ngữ là một đợt riêng, khoảng vài trăm câu.
-4. **Nút Chíp che số liệu** ở góc phải dưới (cột +XP ở `/gamification`, `/daily`). Đề xuất: thu nhỏ thành hình tròn khi cuộn, hoặc chừa lề phải cho các bảng số.
-5. **Nền `/friends` màu kem** khác các trang khác (chủ đề "terra"). Giữ làm dấu hiệu riêng của khu nhóm, hay đưa về nền chung?
+| Việc | Đã làm |
+| --- | --- |
+| Gộp hai khối sự kiện trên trang chủ | Dải "Mùa Giáng Sinh" thành nút vàng "⭐ Mùa Giáng Sinh ›" trong đầu khối "Giáng Sinh 2026 · Ngày n/14". Dải cũ chỉ hiện khi hôm đó không có khối game mùa (ví dụ 01–10/01). |
+| Thống nhất màu nút | Quy ước ghi vào `docs/quy-tac/06-ky-thuat-va-quy-trinh.md`: nút chính xanh `color_accent`, nút phụ viền, vàng chỉ trên dải mùa lễ nền tối, nền đen chỉ cho trạng thái "đang chọn". Đổi khoảng 25 nút: Đăng nhập (navbar), Tìm, Toàn màn hình, Studio, Nhóm bạn, `/me/*`, `/about`, `/parents`, thẻ kết quả, năm sinh, nút trên khối mùa lễ (trắng/đỏ thành vàng/viền). Nút "Chơi tiếp" trên màn mời nghỉ giải lao để viền, không sáng màu, để không xui bỏ nghỉ. Không đụng bảng xếp hạng và trang quản trị. |
+| Năm trang chỉ có tiếng Việt và tiếng Anh | `launchpad`, `family`, `playground`, `studio`: 10 ngôn ngữ còn lại ở `src/app/<trang>/copy-locales/<mã>.ts`, tải khi người chơi chọn ngôn ngữ (`src/lib/i18n/use-page-copy.ts`), nên trang không nặng thêm. `/about`: khối nhà đầu tư cũng theo cách này (để khỏi làm nặng catalogue mà mọi trang đều tải). Script `tools/i18n/check-page-copy.mjs` kiểm khoá, độ dài mảng, chỗ trống `{n}`, chuỗi rỗng, chữ Việt sót. Điều khoản studio (văn bản pháp lý) vẫn chỉ tiếng Việt và tiếng Anh. |
+| Nút Chíp che cột +XP | Bảng "Cách kiếm XP" đưa số XP sang cột trái, cạnh phải không còn số để bị che (áp dụng cho cả `/gamification` và `/daily`). |
+| Nền kem của khu Nhóm bạn | `/friends`, `/family`, trang nhóm, mạch truyện, hành trình nhóm dùng nền và thẻ chung. Màu "terrarium" chỉ còn trong cảnh 3D hành tinh và xưởng hành tinh, vì phần đầu trang xưởng dùng chung cho cảnh 3D. |
 
 ## Kiểm tra
 
@@ -81,6 +83,7 @@ Mọi chữ mới và chữ đổi nghĩa đi qua `tools/i18n/add-keys.mjs` cho 
 | `npx tsc --noEmit` | Sạch |
 | `npm run lint` | Không cảnh báo |
 | `npm run build` | Thành công |
-| `npm run perf:budget` | Mọi trang trong ngân sách (không nâng ngân sách) |
-| `npm run test:player` | 479/479 (lần chạy đầu có 1 test lỗi ngẫu nhiên, hai lần chạy lại đều xanh) |
-| `MOBILE_BASE=http://localhost:3078 npm run test:mobile` | 76/76 |
+| `npm run perf:budget` | Đạt. Đợt 2 nâng 1 kB cho `/play/[id]`, `/friends/[id]/planet`, `/studio`: main đã vượt sẵn ba trang này sau đợt gộp SEO; nhánh này chỉ thêm 0,1–0,4 kB |
+| `npm run test:player` | Đợt 1: 479/479. Đợt 2 (sau khi gộp main): 524/524 |
+| `MOBILE_BASE=http://localhost:3078 npm run test:mobile` | Đợt 1: 76/76. Đợt 2: 85/85 |
+| `node --import tsx tools/i18n/check-page-copy.mjs` | 5 trang × 10 ngôn ngữ khớp tiếng Anh |

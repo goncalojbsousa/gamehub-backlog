@@ -113,7 +113,7 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
                         href={href}
                         onClick={() => track(feature.id, 'play')}
                         tabIndex={-1}
-                        className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 sm:px-5 sm:text-base"
+                        className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-300 px-4 text-sm font-semibold text-stone-900 hover:bg-amber-200 sm:px-5 sm:text-base"
                     >
                         <PlayIcon />
                         {t('daily.play')}
@@ -122,7 +122,7 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
-                            className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-500 sm:px-5 sm:text-base"
+                            className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-white/60 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/20 sm:px-5 sm:text-base"
                         >
                             <FriendsIcon />
                             {t('snowplow.playTogether')}
@@ -161,7 +161,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                     <Link
                         href={href}
                         onClick={() => track(feature.id, 'play')}
-                        className="season-glow inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-5 text-base font-semibold text-zinc-950 hover:bg-zinc-200"
+                        className="season-glow inline-flex min-h-11 items-center gap-2 rounded-md bg-amber-300 px-5 text-base font-semibold text-stone-900 hover:bg-amber-200"
                     >
                         <PlayIcon />
                         {t('daily.play')}
@@ -170,7 +170,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-red-600 px-5 text-base font-semibold text-white hover:bg-red-500"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/60 bg-white/10 px-5 text-base font-semibold text-white hover:bg-white/20"
                         >
                             <FriendsIcon />
                             {t('snowplow.playTogether')}

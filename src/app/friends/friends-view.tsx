@@ -80,7 +80,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     if (status !== 'authenticated') {
         const next = search.get('code') ? `${BASE[kind]}?code=${search.get('code')}` : BASE[kind];
         return (
-            <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
+            <div className="container mx-auto max-w-2xl px-4 py-6">
                 <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
                 <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
                 <SignInNeeded next={next} family={family} />
@@ -114,7 +114,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     const mine = groups?.filter((g) => g.kind === kind) ?? null;
 
     return (
-        <div className="terra-scope container mx-auto max-w-2xl px-4 py-6 lg:max-w-5xl">
+        <div className="container mx-auto max-w-2xl px-4 py-6 lg:max-w-5xl">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
             <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
             <p className="mt-1 text-sm text-color_text_sec">{t('s1.listHint')}</p>

@@ -128,14 +128,14 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     if (status === 'loading') return null;
     if (status !== 'authenticated') {
         return (
-            <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
+            <div className="container mx-auto max-w-2xl px-4 py-6">
                 <SignInNeeded next={`${BASE[kind]}/${id}`} />
             </div>
         );
     }
     if (missing) {
         return (
-            <div className="terra-scope container mx-auto max-w-2xl px-4 py-6">
+            <div className="container mx-auto max-w-2xl px-4 py-6">
                 <p className="text-color_text">{t('friends.err.notMember')}</p>
                 <Link href={BASE[kind]} className={`${secondary} mt-4 inline-block`}>{t(TITLE[kind])}</Link>
             </div>
@@ -192,21 +192,21 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const goToInvite = () => document.getElementById('fr-invite')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     return (
-        <div className="terra-scope mx-auto w-full max-w-[1680px] px-4 py-3 sm:py-5 lg:px-6 2xl:px-8">
+        <div className="mx-auto w-full max-w-[1680px] px-4 py-3 sm:py-5 lg:px-6 2xl:px-8">
             <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <Link
                     href={BASE[kind]}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-terra-line bg-terra-paper px-3 text-sm font-medium text-terra-mute shadow-sm hover:bg-terra-sunk hover:text-terra-ink"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border border-border_detail bg-color_sec px-3 text-sm font-medium text-color_text_sec shadow-sm hover:bg-color_hover hover:text-color_text"
                 >
                     <span aria-hidden="true">←</span>
                     <span className="max-sm:sr-only">{t(TITLE[kind])}</span>
                 </Link>
-                <h1 className="font-display min-w-0 flex-1 break-words text-2xl font-semibold text-terra-ink sm:flex-none sm:text-3xl">{board.name}</h1>
-                <p className="hidden flex-wrap items-center gap-1.5 text-xs text-terra-mute sm:flex">
-                    <span className="rounded-lg border border-terra-line bg-terra-paper px-2 py-1 tabular-nums">👥 {t('friends.members', { n: board.rows.length })}</span>
+                <h1 className="font-display min-w-0 flex-1 break-words text-2xl font-semibold text-color_text sm:flex-none sm:text-3xl">{board.name}</h1>
+                <p className="hidden flex-wrap items-center gap-1.5 text-xs text-color_text_sec sm:flex">
+                    <span className="rounded-lg border border-border_detail bg-color_sec px-2 py-1 tabular-nums">👥 {t('friends.members', { n: board.rows.length })}</span>
                     {/* H1: the stage, not the old weekly level (it no longer opens anything). */}
                     {journey.data ? (
-                        <span className="rounded-lg border border-terra-moss/40 bg-terra-moss-soft px-2 py-1 font-semibold tabular-nums text-terra-moss-ink">
+                        <span className="rounded-lg border border-color_accent/40 bg-color_accent/10 px-2 py-1 font-semibold tabular-nums text-color_accent">
                             🚀 {t('j3.hub.stageOf', { n: Math.min(journey.data.done + 1, STAGE_COUNT), total: STAGE_COUNT })}
                         </span>
                     ) : null}
@@ -214,7 +214,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
             </header>
 
             {born ? (
-                <section aria-live="polite" className="terra-panel mt-4 rounded-2xl border border-violet-400/40 bg-terra-paper p-4">
+                <section aria-live="polite" className="terra-panel mt-4 rounded-2xl border border-violet-400/40 bg-color_sec p-4">
                     <p className="font-semibold text-color_text">{t('j3.born', { name: board.name })}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                         <button type="button" className={primary} onClick={goToInvite}>{t('s1.bornInvite')}</button>
@@ -225,7 +225,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
 
             {/* A weekly goal reached: one short line, once on this device; no levels, no full screen. */}
             {celebrate ? (
-                <p role="status" className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-terra-moss/40 bg-terra-moss-soft px-4 py-2 text-sm text-terra-moss-ink">
+                <p role="status" className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-color_accent/40 bg-color_accent/10 px-4 py-2 text-sm text-color_accent">
                     <span>
                         <span aria-hidden>🎉 </span>
                         {t('j3.week.done')}
@@ -270,9 +270,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                                 href={`/friends/${board.id}/planet`}
                                                 prefetch={false}
                                                 aria-label={t('group.workshop')}
-                                                className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-terra-line bg-terra-page px-3 text-xs font-semibold text-terra-ink transition-all hover:bg-terra-sunk active:scale-95 sm:w-11 sm:px-0"
+                                                className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-border_detail bg-background px-3 text-xs font-semibold text-color_text transition-all hover:bg-color_hover active:scale-95 sm:w-11 sm:px-0"
                                             >
-                                                <DockIcon name="workshop" className="h-4 w-4 text-terra-moss" />
+                                                <DockIcon name="workshop" className="h-4 w-4 text-color_accent" />
                                                 <span className="sm:sr-only">{t('group.workshop')}</span>
                                                 <DockTip side="top" label={t('group.workshop')} text={t('pmenu.tip.workshop')} />
                                             </Link>
@@ -280,9 +280,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                                 <Link
                                                     href="/universe"
                                                     aria-label={t('universe.title')}
-                                                    className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-terra-line bg-terra-page px-3 text-xs font-semibold text-terra-ink transition-all hover:bg-terra-sunk active:scale-95 sm:w-11 sm:px-0"
+                                                    className="group relative inline-flex h-11 flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-border_detail bg-background px-3 text-xs font-semibold text-color_text transition-all hover:bg-color_hover active:scale-95 sm:w-11 sm:px-0"
                                                 >
-                                                    <DockIcon name="map" className="h-4 w-4 text-terra-moss" />
+                                                    <DockIcon name="map" className="h-4 w-4 text-color_accent" />
                                                     <span className="sm:sr-only">{t('universe.title')}</span>
                                                     <DockTip side="top" label={t('universe.title')} text={t('pmenu.tip.map')} />
                                                 </Link>
@@ -296,7 +296,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                 {planet.decorations.length ? (
                                     <ul className="flex flex-wrap gap-2">
                                         {planet.decorations.map((d) => (
-                                            <li key={d.level} className="flex items-center gap-1.5 rounded-lg border border-terra-line bg-terra-paper px-2.5 py-1 text-xs font-medium text-terra-ink">
+                                            <li key={d.level} className="flex items-center gap-1.5 rounded-lg border border-border_detail bg-color_sec px-2.5 py-1 text-xs font-medium text-color_text">
                                                 <span aria-hidden>{DECORATION_ICON[d.id]}</span>
                                                 {d.sparkling ? t('s1.decorSparkling', { name: t(`s1.decor.${d.id}` as TranslationKey) }) : t(`s1.decor.${d.id}` as TranslationKey)}
                                             </li>
@@ -325,7 +325,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                                             strokeLinecap="round"
                                             strokeDasharray={`${pct} 100`}
                                             pathLength={100}
-                                            className="stroke-terra-moss transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
+                                            className="stroke-color_accent transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
                                         />
                                         <text x="18" y="18" transform="rotate(90 18 18)" textAnchor="middle" dominantBaseline="central" className="fill-color_text text-[9px] font-bold">
                                             {pct}%
@@ -385,9 +385,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         </div>
                         {live ? (
                             <div className="mt-3 flex items-start gap-4 sm:mt-0 sm:flex-none">
-                                <QrCode value={joinUrl} size={120} label={t('friends.qrLabel')} className="flex-none rounded-xl border border-terra-line bg-white p-1.5" />
+                                <QrCode value={joinUrl} size={120} label={t('friends.qrLabel')} className="flex-none rounded-xl border border-border_detail bg-white p-1.5" />
                                 <div className="min-w-0">
-                                    <p className="inline-block break-all rounded-lg border border-dashed border-terra-line-strong bg-terra-sunk px-2.5 py-1 font-mono text-2xl font-bold tracking-[0.2em] text-color_text">{live.code}</p>
+                                    <p className="inline-block break-all rounded-lg border border-dashed border-border_detail bg-color_hover px-2.5 py-1 font-mono text-2xl font-bold tracking-[0.2em] text-color_text">{live.code}</p>
                                     <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
                                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                                         <button
@@ -434,7 +434,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                             {board.rows.map((r, i) => (
                                 <li key={`${r.nickname}-${i}`} className="py-2.5">
                                     <div className="flex items-center gap-3">
-                                        <span aria-hidden className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-terra-moss/30 bg-terra-moss-soft text-sm font-semibold text-terra-moss-ink">
+                                        <span aria-hidden className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-color_accent/30 bg-color_accent/10 text-sm font-semibold text-color_accent">
                                             {r.nickname.slice(0, 1).toUpperCase()}
                                         </span>
                                         <span className="min-w-0 flex-1">
