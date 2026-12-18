@@ -90,10 +90,10 @@ Số LCP trước và sau đo ở hai máy chủ khác nhau (Vercel và local), 
 | `npm run lint` | Đạt, không cảnh báo |
 | `npm run build` | Đạt (lỗi Prisma khi build là do máy không có database, như mọi phiên) |
 | `npm run perf:budget` | Đạt. Ngưỡng `/studio` nâng 232 → 233 kB: 231,4 kB trên nhánh SEO, cộng 0,8 kB từ danh sách game gỡ trong `src/data/playcombo.ts` (PR #141) |
-| `npm run test:player` | 523/523 (thêm `tests/player/seo.test.ts`, 13 test: địa chỉ gốc, robots, XML sitemap, sitemap không có trang riêng tư hay game đã gỡ, tiêu đề/mô tả từng loại trang, từ cấm, khoá `seo.*` đủ 12 ngôn ngữ, noindex, JSON-LD) |
+| `npm run test:player` | 524/524 (thêm `tests/player/seo.test.ts`, 13 test: địa chỉ gốc, robots, XML sitemap, sitemap không có trang riêng tư hay game đã gỡ, tiêu đề/mô tả từng loại trang, từ cấm, khoá `seo.*` đủ 12 ngôn ngữ, noindex, JSON-LD) |
 | `npm run test:mobile` (server local) | 85/85 |
 
-Đã gộp `origin/main` mới nhất (PR #141; xung đột catalogue i18n, giữ cả hai) và `claude/g9k-test-ky-thuat` (xung đột ở `site.ts`, `/play`, `/play/[id]`, `/privacy`, `/terms`, `/roadmap`: giữ thứ tự biến môi trường của nhánh test, giữ metadata SEO đầy đủ).
+Đã gộp `origin/main` mới nhất (PR #141, #142, #144; xung đột catalogue i18n, giữ cả hai) và `claude/g9k-test-ky-thuat` (xung đột ở `site.ts`, `/play`, `/play/[id]`, `/privacy`, `/terms`, `/roadmap`: giữ thứ tự biến môi trường của nhánh test, giữ metadata SEO đầy đủ).
 
 ## 5. Còn lại, có lý do
 
