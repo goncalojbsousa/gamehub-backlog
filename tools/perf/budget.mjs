@@ -22,7 +22,9 @@ const next = path.join(root, '.next');
 /** kB gzip. Measured 2026-12-16: / 206, /play/[id] 212, /search 206. */
 const BUDGETS = {
     '/page': 230,
-    '/play/[id]/page': 235,
+    // 236 (18/12/2026): the layout's tab title in the player's language (SEO) and the
+    // frame's placeholder box that ends the play page's layout shift add 0.1–0.6.
+    '/play/[id]/page': 236,
     '/search/page': 230,
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
@@ -57,7 +59,8 @@ const BUDGETS = {
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     // +2 kB (2026-12-18): the Vietnamese catalogue every page carries gained the 35 planet theme names (planet.theme.*).
     // 232 (18/12/2026): main was already 230.4; the shared menu's "Bảng xếp hạng" entry and its strings add 0.4.
-    '/studio/page': 232,
+    // 233 (18/12/2026): the same shared tab-title component (SEO) adds 0.3.
+    '/studio/page': 233,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
 };
