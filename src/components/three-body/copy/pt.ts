@@ -103,11 +103,11 @@ const pt = {
     "tb.body.moon":
         "Lua",
     "tb.body.alphaA":
-        "Alpha Centauri A",
+        "Alfa Centauri A",
     "tb.body.alphaB":
-        "Alpha Centauri B",
+        "Alfa Centauri B",
     "tb.body.proxima":
-        "Proxima Centauri",
+        "Próxima Centauri",
     "tb.body.one":
         "Corpo 1",
     "tb.body.two":

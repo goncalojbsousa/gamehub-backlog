@@ -5322,6 +5322,78 @@ const ko: Catalogue = {
         "다른 그룹은 어느 단계에 있는지",
     "pmenu.tip.locked":
         "그룹 XP {xp} 더 모으면 열림",
+    "planet.theme.meadow":
+        "작은 초원",
+    "planet.theme.spring":
+        "봄·복숭아꽃",
+    "planet.theme.summer":
+        "여름·햇살 바다",
+    "planet.theme.autumn":
+        "가을·단풍 숲",
+    "planet.theme.winter":
+        "겨울·눈과 얼음",
+    "planet.theme.kim":
+        "금·백금과 황금",
+    "planet.theme.thuy":
+        "물·푸른 바다",
+    "planet.theme.hoa":
+        "불·타오르는 용암",
+    "planet.theme.tho":
+        "흙·황토와 옥",
+    "planet.theme.moc":
+        "나무·에메랄드 숲",
+    "planet.theme.mercury":
+        "수성",
+    "planet.theme.venus":
+        "금성",
+    "planet.theme.earth":
+        "지구",
+    "planet.theme.mars":
+        "화성",
+    "planet.theme.jupiter":
+        "목성",
+    "planet.theme.saturn":
+        "토성",
+    "planet.theme.uranus":
+        "천왕성",
+    "planet.theme.neptune":
+        "해왕성",
+    "planet.theme.noel":
+        "크리스마스 스노볼",
+    "planet.theme.tet":
+        "설날(뗏)",
+    "planet.theme.trungthu":
+        "한가위 보름달",
+    "planet.theme.halloween":
+        "핼러윈·호박의 밤",
+    "planet.theme.valentine":
+        "밸런타인·장미 섬",
+    "planet.theme.ty":
+        "쥐·비취빛 물",
+    "planet.theme.suu":
+        "소·익은 논",
+    "planet.theme.dan":
+        "호랑이·숲의 호박",
+    "planet.theme.mao":
+        "고양이·봄의 옥",
+    "planet.theme.thin":
+        "용·용의 여의주",
+    "planet.theme.ty_ran":
+        "뱀·짙은 에메랄드",
+    "planet.theme.ngo":
+        "말·햇살 초원",
+    "planet.theme.mui":
+        "염소·구름 고원",
+    "planet.theme.than":
+        "원숭이·열대 우림",
+    "planet.theme.dau":
+        "닭·분홍빛 새벽",
+    "planet.theme.tuat":
+        "개·따뜻한 골짜기",
+    "planet.theme.hoi":
+        "돼지·복숭아꽃 행운",
+    "play.science.lead":
+        "이 게임은 배우기 위한 모형이에요. 실제 연구에 힘을 보태려면 이것도 해 보세요:",
 };
 
 export default ko;

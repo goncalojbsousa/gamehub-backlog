@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { GROUP_THEMES, PLANET_THEMES, groupPlanetTheme, planetImage, planetName } from '../../src/lib/planet/themes';
+import { translations, type TranslationKey } from '../../src/constants/translations';
 
 test('the light theme list matches the 3D scene', () => {
     const source = readFileSync('src/features/pocket-world/types/themes.ts', 'utf8');
@@ -24,10 +25,21 @@ test('a group keeps the same planet, drawn from seasons, elements and zodiac', (
     assert.ok(seen.size >= 20, `only ${seen.size} planets used`);
 });
 
-test('the planet name follows the language', () => {
+test('the planet name follows the language, in all 12 catalogues', () => {
     const spring = PLANET_THEMES.find((t) => t.id === 'spring')!;
-    assert.equal(planetName(spring, 'vi'), 'Mùa Xuân · Hoa Đào');
-    assert.equal(planetName(spring, 'en'), 'Spring Blossom');
+    const tr = (code: keyof typeof translations) => (key: TranslationKey) => translations[code][key];
+    assert.equal(planetName(spring, tr('vi')), 'Mùa Xuân · Hoa Đào');
+    assert.equal(planetName(spring, tr('en')), 'Spring Blossom');
+    assert.equal(planetName(spring, tr('ja')), '春・桃の花');
+    // Vietnamese-only letters must not leak into another language's name ("Tết" is a proper noun).
+    const viOnly = /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
+    for (const code of Object.keys(translations) as (keyof typeof translations)[]) {
+        for (const theme of PLANET_THEMES) {
+            const name = planetName(theme, tr(code));
+            assert.ok(name && !name.startsWith('planet.theme.'), `${code} ${theme.id}`);
+            if (code !== 'vi') assert.doesNotMatch(name.replace(/Tết/g, ''), viOnly, `${code} ${theme.id}: ${name}`);
+        }
+    }
 });
 
 test('the 3D scene needs no API key and is never in the first load of a page', () => {

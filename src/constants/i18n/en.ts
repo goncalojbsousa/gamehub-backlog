@@ -5322,6 +5322,78 @@ const en: Catalogue = {
         "Which stage other groups have reached",
     "pmenu.tip.locked":
         "Opens with {xp} more group XP",
+    "planet.theme.meadow":
+        "Little Meadow",
+    "planet.theme.spring":
+        "Spring Blossom",
+    "planet.theme.summer":
+        "Sunny Tropics",
+    "planet.theme.autumn":
+        "Amber Autumn",
+    "planet.theme.winter":
+        "Frosty Winter",
+    "planet.theme.kim":
+        "Metal · Platinum & Gold",
+    "planet.theme.thuy":
+        "Water · Blue Ocean",
+    "planet.theme.hoa":
+        "Fire · Blazing Lava",
+    "planet.theme.tho":
+        "Earth · Ochre & Jade",
+    "planet.theme.moc":
+        "Wood · Emerald Forest",
+    "planet.theme.mercury":
+        "Mercury",
+    "planet.theme.venus":
+        "Venus",
+    "planet.theme.earth":
+        "Earth",
+    "planet.theme.mars":
+        "Mars",
+    "planet.theme.jupiter":
+        "Jupiter",
+    "planet.theme.saturn":
+        "Saturn",
+    "planet.theme.uranus":
+        "Uranus",
+    "planet.theme.neptune":
+        "Neptune",
+    "planet.theme.noel":
+        "Christmas Snow Globe",
+    "planet.theme.tet":
+        "Lunar New Year (Tết)",
+    "planet.theme.trungthu":
+        "Mid-Autumn Moon",
+    "planet.theme.halloween":
+        "Halloween · Pumpkin Night",
+    "planet.theme.valentine":
+        "Valentine · Rose Island",
+    "planet.theme.ty":
+        "Rat · Jade Water",
+    "planet.theme.suu":
+        "Ox · Ripe Rice Fields",
+    "planet.theme.dan":
+        "Tiger · Forest Amber",
+    "planet.theme.mao":
+        "Cat · Spring Jade",
+    "planet.theme.thin":
+        "Dragon · Dragon Pearl",
+    "planet.theme.ty_ran":
+        "Snake · Dark Emerald",
+    "planet.theme.ngo":
+        "Horse · Sunny Steppe",
+    "planet.theme.mui":
+        "Goat · Cloud Highlands",
+    "planet.theme.than":
+        "Monkey · Tropical Forest",
+    "planet.theme.dau":
+        "Rooster · Pink Dawn",
+    "planet.theme.tuat":
+        "Dog · Warm Valley",
+    "planet.theme.hoi":
+        "Pig · Peach Blossom Fortune",
+    "play.science.lead":
+        "This game is a model for learning. To help real research, try:",
 };
 
 export default en;

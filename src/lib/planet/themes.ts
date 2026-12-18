@@ -4,6 +4,8 @@
  * Kept in step with `WORLD_THEMES` by tests/player/planet-themes.test.ts.
  */
 
+import type { TranslationKey } from '@/src/constants/translations';
+
 export type PlanetCategory = 'seasons' | 'elements' | 'planets' | 'holidays' | 'zodiac';
 
 export interface PlanetTheme {
@@ -77,7 +79,10 @@ export function planetImage(themeId: string, size: 600 | 1200 = 600): string {
     return `/planets/${themeId}-${size}.webp`;
 }
 
-/** The planet's name in the reader's language: Vietnamese, else the English name. */
-export function planetName(theme: PlanetTheme, locale: string): string {
-    return locale === 'vi' ? theme.name : theme.en;
+/**
+ * The planet's name in the reader's language, from the catalogue (`planet.theme.<id>`, 12 languages,
+ * tools/i18n/batches/planet-theme-names.json). `name` / `en` above stay as the source's own labels.
+ */
+export function planetName(theme: PlanetTheme, t: (key: TranslationKey) => string): string {
+    return t(`planet.theme.${theme.id}` as TranslationKey);
 }

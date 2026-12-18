@@ -103,11 +103,11 @@ const ja = {
     "tb.body.moon":
         "月",
     "tb.body.alphaA":
-        "Alpha Centauri A",
+        "ケンタウルス座α星A",
     "tb.body.alphaB":
-        "Alpha Centauri B",
+        "ケンタウルス座α星B",
     "tb.body.proxima":
-        "Proxima Centauri",
+        "プロキシマ・ケンタウリ",
     "tb.body.one":
         "天体1",
     "tb.body.two":

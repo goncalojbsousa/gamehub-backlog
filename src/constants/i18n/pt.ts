@@ -4045,7 +4045,7 @@ const pt: Catalogue = {
     "xp.form.hash":
         "Hash do build",
     "xp.form.brief":
-        "Brief",
+        "Enunciado",
     "xp.form.noBrief":
         "Sem brief (jogo existente)",
     "xp.form.create":
@@ -5322,6 +5322,78 @@ const pt: Catalogue = {
         "Em que etapa estão os outros grupos",
     "pmenu.tip.locked":
         "Abre com mais {xp} XP do grupo",
+    "planet.theme.meadow":
+        "Pequeno prado",
+    "planet.theme.spring":
+        "Primavera em flor",
+    "planet.theme.summer":
+        "Trópico ensolarado",
+    "planet.theme.autumn":
+        "Outono âmbar",
+    "planet.theme.winter":
+        "Inverno gelado",
+    "planet.theme.kim":
+        "Metal · Platina e ouro",
+    "planet.theme.thuy":
+        "Água · Oceano azul",
+    "planet.theme.hoa":
+        "Fogo · Lava ardente",
+    "planet.theme.tho":
+        "Terra · Ocre e jade",
+    "planet.theme.moc":
+        "Madeira · Floresta esmeralda",
+    "planet.theme.mercury":
+        "Mercúrio",
+    "planet.theme.venus":
+        "Vênus",
+    "planet.theme.earth":
+        "Terra",
+    "planet.theme.mars":
+        "Marte",
+    "planet.theme.jupiter":
+        "Júpiter",
+    "planet.theme.saturn":
+        "Saturno",
+    "planet.theme.uranus":
+        "Urano",
+    "planet.theme.neptune":
+        "Netuno",
+    "planet.theme.noel":
+        "Globo de neve de Natal",
+    "planet.theme.tet":
+        "Ano-Novo Lunar (Tết)",
+    "planet.theme.trungthu":
+        "Lua do meio do outono",
+    "planet.theme.halloween":
+        "Halloween · Noite das abóboras",
+    "planet.theme.valentine":
+        "Dia dos Namorados · Ilha das rosas",
+    "planet.theme.ty":
+        "Rato · Água de jade",
+    "planet.theme.suu":
+        "Búfalo · Arrozais maduros",
+    "planet.theme.dan":
+        "Tigre · Âmbar da floresta",
+    "planet.theme.mao":
+        "Gato · Jade da primavera",
+    "planet.theme.thin":
+        "Dragão · Pérola do dragão",
+    "planet.theme.ty_ran":
+        "Serpente · Esmeralda escura",
+    "planet.theme.ngo":
+        "Cavalo · Estepe ensolarada",
+    "planet.theme.mui":
+        "Cabra · Planalto das nuvens",
+    "planet.theme.than":
+        "Macaco · Floresta tropical",
+    "planet.theme.dau":
+        "Galo · Aurora rosada",
+    "planet.theme.tuat":
+        "Cão · Vale acolhedor",
+    "planet.theme.hoi":
+        "Porco · Fortuna em flor de pessegueiro",
+    "play.science.lead":
+        "Este jogo é um modelo para aprender. Para ajudar a pesquisa de verdade, experimente:",
 };
 
 export default pt;

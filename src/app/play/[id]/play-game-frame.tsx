@@ -457,9 +457,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 // "Không nói quá": our game is a model; real science happens in these games.
                                 <div data-testid="science-links" className="border-t border-border_detail pt-4">
                                     <p className="text-sm text-color_text_sec">
-                                        {locale === 'vi'
-                                            ? 'Game này là mô hình để học. Muốn góp sức cho nghiên cứu thật, hãy thử:'
-                                            : 'This game is a model for learning. To help real research, try:'}
+                                        {t('play.science.lead')}
                                     </p>
                                     <div className="mt-1 flex flex-wrap gap-x-4">
                                         {OWN_GAME_SCIENCE_LINKS[game.id].map((l) => (

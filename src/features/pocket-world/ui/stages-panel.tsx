@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { STAGES, STAGE_COUNT } from '@/src/lib/journey/stages';
 import { stageStateOf, type StageShip } from '@/src/lib/planet/menus';
 import type { Gate } from './gate';
+import type { TranslationKey } from '@/src/constants/translations';
 
 export type { StageShip };
 
@@ -38,7 +39,7 @@ export function StagesPanel({ gate, ship, base }: { gate: Gate; ship: StageShip 
             <ol className="divide-y divide-terra-line rounded-xl border border-terra-line">
                 {STAGES.map((s) => {
                     const st = stageStateOf(s.n, ship);
-                    const name = locale === 'vi' ? s.vi : s.en;
+                    const name = t(`j3.stage.${s.id}` as TranslationKey);
                     const owned = st === 'home' || st === 'done';
                     const row = (
                         <>
@@ -59,7 +60,7 @@ export function StagesPanel({ gate, ship, base }: { gate: Gate; ship: StageShip 
                                             ? t('j2.state.current')
                                             : st === 'waiting'
                                               ? t('j2.state.waiting')
-                                              : t('pmenu.stageLocked', { prev: STAGES[s.n - 2]?.[locale === 'vi' ? 'vi' : 'en'] ?? '' })}
+                                              : t('pmenu.stageLocked', { prev: STAGES[s.n - 2] ? t(`j3.stage.${STAGES[s.n - 2].id}` as TranslationKey) : '' })}
                                 </span>
                             </span>
                             {owned ? (

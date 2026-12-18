@@ -5322,6 +5322,78 @@ const ru: Catalogue = {
         "На каком этапе другие группы",
     "pmenu.tip.locked":
         "Откроется ещё через {xp} XP группы",
+    "planet.theme.meadow":
+        "Лужайка",
+    "planet.theme.spring":
+        "Весеннее цветение",
+    "planet.theme.summer":
+        "Солнечные тропики",
+    "planet.theme.autumn":
+        "Янтарная осень",
+    "planet.theme.winter":
+        "Морозная зима",
+    "planet.theme.kim":
+        "Металл · платина и золото",
+    "planet.theme.thuy":
+        "Вода · синий океан",
+    "planet.theme.hoa":
+        "Огонь · пылающая лава",
+    "planet.theme.tho":
+        "Земля · охра и нефрит",
+    "planet.theme.moc":
+        "Дерево · изумрудный лес",
+    "planet.theme.mercury":
+        "Меркурий",
+    "planet.theme.venus":
+        "Венера",
+    "planet.theme.earth":
+        "Земля",
+    "planet.theme.mars":
+        "Марс",
+    "planet.theme.jupiter":
+        "Юпитер",
+    "planet.theme.saturn":
+        "Сатурн",
+    "planet.theme.uranus":
+        "Уран",
+    "planet.theme.neptune":
+        "Нептун",
+    "planet.theme.noel":
+        "Рождественский снежный шар",
+    "planet.theme.tet":
+        "Лунный Новый год (Тет)",
+    "planet.theme.trungthu":
+        "Луна середины осени",
+    "planet.theme.halloween":
+        "Хэллоуин · ночь тыкв",
+    "planet.theme.valentine":
+        "День влюблённых · остров роз",
+    "planet.theme.ty":
+        "Крыса · Нефритовая вода",
+    "planet.theme.suu":
+        "Буйвол · Спелые рисовые поля",
+    "planet.theme.dan":
+        "Тигр · Лесной янтарь",
+    "planet.theme.mao":
+        "Кот · Весенний нефрит",
+    "planet.theme.thin":
+        "Дракон · Жемчужина дракона",
+    "planet.theme.ty_ran":
+        "Змея · Тёмный изумруд",
+    "planet.theme.ngo":
+        "Лошадь · Солнечная степь",
+    "planet.theme.mui":
+        "Коза · Облачное плато",
+    "planet.theme.than":
+        "Обезьяна · Тропический лес",
+    "planet.theme.dau":
+        "Петух · Розовый рассвет",
+    "planet.theme.tuat":
+        "Собака · Тёплая долина",
+    "planet.theme.hoi":
+        "Свинья · Персиковое изобилие",
+    "play.science.lead":
+        "Эта игра — учебная модель. Чтобы помочь настоящей науке, попробуйте:",
 };
 
 export default ru;

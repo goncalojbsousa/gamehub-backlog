@@ -103,11 +103,11 @@ const ar = {
     "tb.body.moon":
         "القمر",
     "tb.body.alphaA":
-        "Alpha Centauri A",
+        "ألفا قنطورس A",
     "tb.body.alphaB":
-        "Alpha Centauri B",
+        "ألفا قنطورس B",
     "tb.body.proxima":
-        "Proxima Centauri",
+        "بروكسيما قنطورس",
     "tb.body.one":
         "الجرم 1",
     "tb.body.two":

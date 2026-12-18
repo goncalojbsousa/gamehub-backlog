@@ -40,7 +40,7 @@ export function PlanetReviewView({ ship: ref, body }: { ship: ShipRef; body: Bod
     const state = bodyState(body, ship);
     const known = load.status === 'ready' || load.status === 'fresh';
     const open = canReview(state) && (body === 'earth' || known);
-    const name = bodyName(body, locale);
+    const name = bodyName(body, t);
     const base = shipBase(ref);
     const fmtDate = useMemo(() => new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }), [locale]);
     const fmtDay = useMemo(() => new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }), [locale]);
@@ -141,7 +141,7 @@ export function PlanetReviewView({ ship: ref, body }: { ship: ShipRef; body: Bod
                                 {others.map((id) => (
                                     <li key={id}>
                                         <Link href={`${base}/${id}`} className="inline-flex min-h-11 items-center rounded-full border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover">
-                                            {bodyName(id, locale)}
+                                            {bodyName(id, t)}
                                         </Link>
                                     </li>
                                 ))}

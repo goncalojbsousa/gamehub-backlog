@@ -16,6 +16,7 @@
 
 import { FACTS, PLANETS, planetPosition, moonFromEarth, screenRadius, distance, type DistanceMode, type PlanetId, type Vec3 } from '@/src/lib/journey/ephemeris';
 import { STAGES, type StageId } from '@/src/lib/journey/stages';
+import type { TranslationKey } from '@/src/constants/translations';
 
 export type BodyId = StageId; // earth, moon, mars, venus, mercury, jupiter, saturn, uranus, neptune, sun
 
@@ -111,10 +112,8 @@ export const BY_DISTANCE: readonly BodyId[] = ['sun', 'mercury', 'venus', 'earth
 
 export const stageNumber = (id: BodyId) => STAGES.find((s) => s.id === id)!.n;
 export const isBodyId = (v: string): v is BodyId => STAGES.some((s) => s.id === v);
-export const bodyName = (id: BodyId, locale: string) => {
-    const s = STAGES.find((x) => x.id === id)!;
-    return locale === 'vi' ? s.vi : s.en;
-};
+/** The body's name in the reader's language (`j3.stage.<id>`, all 12 catalogues). */
+export const bodyName = (id: BodyId, t: (key: TranslationKey) => string) => t(`j3.stage.${id}` as TranslationKey);
 
 export type BodyState = 'home' | 'collected' | 'current' | 'waiting' | 'locked';
 

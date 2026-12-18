@@ -5324,6 +5324,78 @@ const vi = {
         "Các nhóm khác đang ở chặng nào",
     "pmenu.tip.locked":
         "Mở khi nhóm có thêm {xp} XP",
+    "planet.theme.meadow":
+        "Thảo Nguyên (Mặc định)",
+    "planet.theme.spring":
+        "Mùa Xuân · Hoa Đào",
+    "planet.theme.summer":
+        "Mùa Hè · Biển Nắng",
+    "planet.theme.autumn":
+        "Mùa Thu · Rừng Lá Đỏ",
+    "planet.theme.winter":
+        "Mùa Đông · Băng Tuyết",
+    "planet.theme.kim":
+        "Hành Kim · Bạch Kim & Vàng",
+    "planet.theme.thuy":
+        "Hành Thủy · Đại Dương Lam",
+    "planet.theme.hoa":
+        "Hành Hỏa · Dung Nham Rực",
+    "planet.theme.tho":
+        "Hành Thổ · Hoàng Thổ Ngọc",
+    "planet.theme.moc":
+        "Hành Mộc · Rừng Ngọc Lục",
+    "planet.theme.mercury":
+        "Sao Thủy (Mercury)",
+    "planet.theme.venus":
+        "Sao Kim (Venus)",
+    "planet.theme.earth":
+        "Trái Đất (Earth)",
+    "planet.theme.mars":
+        "Sao Hỏa (Mars)",
+    "planet.theme.jupiter":
+        "Sao Mộc (Jupiter)",
+    "planet.theme.saturn":
+        "Sao Thổ (Saturn)",
+    "planet.theme.uranus":
+        "Sao Thiên Vương (Uranus)",
+    "planet.theme.neptune":
+        "Sao Hải Vương (Neptune)",
+    "planet.theme.noel":
+        "Giáng Sinh · Noel",
+    "planet.theme.tet":
+        "Tết Nguyên Đán",
+    "planet.theme.trungthu":
+        "Tết Trung Thu",
+    "planet.theme.halloween":
+        "Halloween · Đêm Bí Ngô",
+    "planet.theme.valentine":
+        "Valentine · Đảo Hoa Hồng",
+    "planet.theme.ty":
+        "Tý (Chuột) · Ngọc Thủy",
+    "planet.theme.suu":
+        "Sửu (Trâu) · Đồng Lúa Chín",
+    "planet.theme.dan":
+        "Dần (Hổ) · Hổ Phách Rừng",
+    "planet.theme.mao":
+        "Mão (Mèo) · Ngọc Bích Xuân",
+    "planet.theme.thin":
+        "Thìn (Rồng) · Long Châu",
+    "planet.theme.ty_ran":
+        "Tỵ (Rắn) · Huyền Ngọc Lục",
+    "planet.theme.ngo":
+        "Ngọ (Ngựa) · Thảo Nguyên Nắng",
+    "planet.theme.mui":
+        "Mùi (Dê) · Cao Nguyên Mây",
+    "planet.theme.than":
+        "Thân (Khỉ) · Rừng Nhiệt Đới",
+    "planet.theme.dau":
+        "Dậu (Gà) · Bình Minh Hồng",
+    "planet.theme.tuat":
+        "Tuất (Chó) · Thung Lũng Ấm",
+    "planet.theme.hoi":
+        "Hợi (Heo) · Phú Quý Đào Hoa",
+    "play.science.lead":
+        "Game này là mô hình để học. Muốn góp sức cho nghiên cứu thật, hãy thử:",
 };
 
 export type TranslationKey = keyof typeof vi;

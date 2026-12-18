@@ -83,9 +83,9 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
     }, [ship]);
     const names = useMemo(() => {
         const out = {} as Record<BodyId, string>;
-        for (const id of STAGE_IDS) out[id] = bodyName(id, locale);
+        for (const id of STAGE_IDS) out[id] = bodyName(id, t);
         return out;
-    }, [locale]);
+    }, [t]);
 
     const at = useMemo(() => (now ? new Date(now.getTime() + Math.round(offset * 24) * (DAY / 24)) : null), [now, offset]);
     const fmtDate = useMemo(() => new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }), [locale]);

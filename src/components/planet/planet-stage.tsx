@@ -44,7 +44,7 @@ export function PlanetStage({
     const setOpen = onView3d ?? setOwn;
     const close = useCallback(() => setOpen(false), [setOpen]);
     const open3d = useCallback(() => setOpen(true), [setOpen]);
-    const name = planetName(theme, locale);
+    const name = planetName(theme, t);
 
     useEffect(() => setCan3d(canRender3d()), []);
 

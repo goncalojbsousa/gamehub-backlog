@@ -103,11 +103,11 @@ const zh = {
     "tb.body.moon":
         "月球",
     "tb.body.alphaA":
-        "Alpha Centauri A",
+        "南门二A",
     "tb.body.alphaB":
-        "Alpha Centauri B",
+        "南门二B",
     "tb.body.proxima":
-        "Proxima Centauri",
+        "比邻星",
     "tb.body.one":
         "天体 1",
     "tb.body.two":
