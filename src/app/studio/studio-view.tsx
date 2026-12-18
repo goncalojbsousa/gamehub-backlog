@@ -61,7 +61,8 @@ export function StudioView() {
         setHere(window.location.pathname + window.location.search);
     }, []);
 
-    if (status === 'loading') return null;
+    // Hold the page's height while the session loads: returning nothing pulled the footer up, then pushed it away (CLS 0.5).
+    if (status === 'loading') return <div className="min-h-screen" aria-busy="true" />;
 
     const hero = (gate?: React.ReactNode) => (
         <Hero title={t('studio.title')} lead={t('studio.lead')} size="md" overlap={!gate} visual={gate ?? <Manifesto variant="studio" onBand />}>
