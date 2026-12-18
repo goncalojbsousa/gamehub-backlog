@@ -3126,6 +3126,18 @@ const es: Catalogue = {
         "Estrella fugaz",
     "workshop.menu.tools":
         "Caja de herramientas",
+    "workshop.focus.title":
+        "Astros",
+    "workshop.focus.earth":
+        "Tierra",
+    "workshop.focus.moon":
+        "Luna",
+    "workshop.focus.sun":
+        "Sol (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "Tierra – Luna",
+    "workshop.focus.solar_system":
+        "Sistema solar",
     "workshop.menu.views":
         "Vistas de cámara",
     "workshop.menu.nav":

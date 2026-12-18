@@ -22,7 +22,7 @@ import { chromium } from 'playwright';
 
 const root = resolve(new URL('../..', import.meta.url).pathname);
 const out = process.env.PLANETS_OUT || join(root, 'public/planets');
-// Frame: a wide 16:10 picture with the whole glass orb inside, as the 3D Pocket World first opens
+// Frame: a wide 16:10 picture of the Earth in open space, as the 3D Pocket World first opens
 // (the group page shows it 16:10 on a laptop and 4:3 on a phone, both cropped from the middle).
 const W = 1600;
 const H = 1000;

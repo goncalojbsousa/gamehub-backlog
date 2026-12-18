@@ -22,6 +22,7 @@ export const initialWorldState = (): WorldState => ({
     rotationDeg: { yaw: 0, pitch: 0, roll: 0 },
     timeMode: 'auto',
     timeOfDay: 0.24,
+    celestialFocus: 'earth',
     tourActive: false,
     tourElapsed: 0,
     tourPhase: '',

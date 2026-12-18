@@ -8,7 +8,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { PocketWorldController } from '../three/PocketWorldScene';
-import type { CameraViewId, PlanetOrientationPreset, TimeMode, WorldState } from '../types/world';
+import type { CameraViewId, CelestialFocusTarget, PlanetOrientationPreset, TimeMode, WorldState } from '../types/world';
 import { TIME_MODES, VIEW_IDS } from '@/src/lib/planet/unlocks';
 import type { Gate } from './gate';
 import { dyn } from './labels';
@@ -18,6 +18,14 @@ import { Section } from './section';
 const STEP = Math.PI / 8; // 22.5° a tap, as in the source
 const ORIENTATIONS: PlanetOrientationPreset[] = ['front', 'back', 'left', 'right', 'top', 'bottom'];
 const TIME_ICON: Record<TimeMode, string> = { auto: '🕰️', day: '☀️', twilight: '🌇', night: '🌙' };
+/** The source's celestial focus targets: the Sun at (0, 0, 0), the Earth 1 AU away, the Moon on its true orbit. */
+const FOCUS: { id: CelestialFocusTarget; icon: string }[] = [
+    { id: 'earth', icon: '🌍' },
+    { id: 'moon', icon: '🌙' },
+    { id: 'sun', icon: '☀️' },
+    { id: 'earth_moon', icon: '🌗' },
+    { id: 'solar_system', icon: '🪐' },
+];
 
 /** Tap: one step. Hold: keeps turning (the source's HoldActionButton). */
 function HoldButton({ label, onTap, onHold, disabled, children }: { label: string; onTap: () => void; onHold: (dt: number) => void; disabled: boolean; children: ReactNode }) {
@@ -114,6 +122,33 @@ export function ViewPanel({ gate, world, state }: { gate: Gate; world: PocketWor
                                 }}
                                 active={state.activeView === v}
                             >
+                                <span className="min-w-0 flex-1 leading-tight">{label}</span>
+                            </LockButton>
+                        );
+                    })}
+                </div>
+            </Section>
+
+            <Section title={t('workshop.focus.title')} menu="menu:views" gate={gate}>
+                <div className="grid grid-cols-2 gap-2">
+                    {FOCUS.map(({ id, icon }) => {
+                        const label = t(dyn(`workshop.focus.${id}`));
+                        return (
+                            <LockButton
+                                key={id}
+                                t={t}
+                                label={label}
+                                locked={!gate.open('menu:views')}
+                                xp={gate.need('menu:views')}
+                                pct={gate.pct('menu:views')}
+                                onLocked={() => gate.locked('menu:views')}
+                                onClick={() => {
+                                    world?.stopTour();
+                                    world?.focusCelestialBody(id);
+                                }}
+                                active={state.celestialFocus === id}
+                            >
+                                <span aria-hidden="true">{icon}</span>
                                 <span className="min-w-0 flex-1 leading-tight">{label}</span>
                             </LockButton>
                         );

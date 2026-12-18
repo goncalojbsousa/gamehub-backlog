@@ -3126,6 +3126,18 @@ const en: Catalogue = {
         "Shooting star",
     "workshop.menu.tools":
         "Toolbox",
+    "workshop.focus.title":
+        "Sky bodies",
+    "workshop.focus.earth":
+        "Earth",
+    "workshop.focus.moon":
+        "Moon",
+    "workshop.focus.sun":
+        "Sun (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "Earth – Moon",
+    "workshop.focus.solar_system":
+        "Solar System",
     "workshop.menu.views":
         "Camera views",
     "workshop.menu.nav":

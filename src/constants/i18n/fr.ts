@@ -3126,6 +3126,18 @@ const fr: Catalogue = {
         "Étoile filante",
     "workshop.menu.tools":
         "Boîte à outils",
+    "workshop.focus.title":
+        "Astres",
+    "workshop.focus.earth":
+        "Terre",
+    "workshop.focus.moon":
+        "Lune",
+    "workshop.focus.sun":
+        "Soleil (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "Terre – Lune",
+    "workshop.focus.solar_system":
+        "Système solaire",
     "workshop.menu.views":
         "Vues caméra",
     "workshop.menu.nav":

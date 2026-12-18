@@ -3126,6 +3126,18 @@ const ar: Catalogue = {
         "شهاب",
     "workshop.menu.tools":
         "صندوق الأدوات",
+    "workshop.focus.title":
+        "الأجرام",
+    "workshop.focus.earth":
+        "الأرض",
+    "workshop.focus.moon":
+        "القمر",
+    "workshop.focus.sun":
+        "الشمس (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "الأرض – القمر",
+    "workshop.focus.solar_system":
+        "المجموعة الشمسية",
     "workshop.menu.views":
         "زوايا الكاميرا",
     "workshop.menu.nav":

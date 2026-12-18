@@ -3128,6 +3128,18 @@ const vi = {
         "Sao băng",
     "workshop.menu.tools":
         "Hộp công cụ",
+    "workshop.focus.title":
+        "Thiên thể",
+    "workshop.focus.earth":
+        "Trái Đất",
+    "workshop.focus.moon":
+        "Mặt Trăng",
+    "workshop.focus.sun":
+        "Mặt Trời (0, 0, 0)",
+    "workshop.focus.earth_moon":
+        "Trái Đất – Mặt Trăng",
+    "workshop.focus.solar_system":
+        "Hệ Mặt Trời",
     "workshop.menu.views":
         "Góc máy quay",
     "workshop.menu.nav":
