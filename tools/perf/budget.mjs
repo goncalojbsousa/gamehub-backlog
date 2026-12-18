@@ -30,6 +30,8 @@ const BUDGETS = {
     // "Mùa Giáng Sinh": SVG lamps and text, the share sheet only on "Chia sẻ".
     '/events/mua-giang-sinh/page': 220,
     '/daily/page': 250,
+    // Bảng xếp hạng: server-rendered cards, no board script on this page.
+    '/leaderboard/page': 230,
     '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
@@ -54,6 +56,7 @@ const BUDGETS = {
     '/friends/[id]/journey/system/lab/page': 230,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     // +2 kB (2026-12-18): the Vietnamese catalogue every page carries gained the 35 planet theme names (planet.theme.*).
+    // 232 (18/12/2026): main was already 230.4; the shared menu's "Bảng xếp hạng" entry and its strings add 0.4.
     '/studio/page': 232,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,

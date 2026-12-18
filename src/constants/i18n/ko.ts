@@ -5450,6 +5450,132 @@ const ko: Catalogue = {
         "스튜디오를 불러오지 못했어요. 다시 시도해 주세요.",
     "signIn.playFirst":
         "지금 플레이하고 나중에 로그인",
+    "nav.leaderboard":
+        "순위표",
+    "lb.title":
+        "순위표",
+    "lb.summary":
+        "그룹 · 오늘 · 이번 주 · 전체",
+    "lb.scope.group":
+        "내 그룹",
+    "lb.scope.global":
+        "Game9K 전체",
+    "lb.period.day":
+        "오늘",
+    "lb.period.week":
+        "이번 주",
+    "lb.period.all":
+        "전체 기간",
+    "lb.anon":
+        "우주비행사 #{tag}",
+    "lb.you":
+        "나",
+    "lb.rank":
+        "{rank}위",
+    "lb.loading":
+        "순위표 불러오는 중…",
+    "lb.error":
+        "순위표를 불러오지 못했어요.",
+    "lb.retry":
+        "다시 시도",
+    "lb.empty.day":
+        "오늘은 아직 아무도 점수를 내지 않았어요. 한 판 해서 순위표를 열어 보세요!",
+    "lb.empty":
+        "아직 점수가 없어요. 한 판 해서 순위표를 열어 보세요!",
+    "lb.standing":
+        "{total}명 중 {rank}위",
+    "lb.top":
+        "상위 {n}%",
+    "lb.zoneLine":
+        "{zone} 구역에 있어요",
+    "lb.chip":
+        "Chíp: 우주선이 방금 {zone} 구역에 도착했어요! 🚀",
+    "lb.next":
+        "{n}점 더 내면 {zone} 구역",
+    "lb.nextLower":
+        "{n}만 줄이면 {zone} 구역",
+    "lb.gap":
+        "{n}점이면 {rank}위를 따라잡아요",
+    "lb.gapLower":
+        "{n}만 줄이면 {rank}위를 따라잡아요",
+    "lb.notOnBoard":
+        "한 판 하면 순위표에 올라가요.",
+    "lb.more":
+        "더 보기",
+    "lb.seeAll":
+        "전체 →",
+    "lb.group.guest":
+        "먼저 친구·가족과 겨뤄 보세요: 로그인해서 그룹을 만들거나 도전장을 보내세요.",
+    "lb.group.none":
+        "아직 그룹이 없어요. 그룹을 만들어 친구·가족과 겨뤄 보세요.",
+    "lb.group.make":
+        "그룹 만들기",
+    "lb.group.signIn":
+        "로그인",
+    "lb.group.challenge":
+        "친구에게 도전",
+    "lb.group.alone":
+        "그룹에 사람을 초대해 함께 겨뤄 보세요.",
+    "lb.self.title":
+        "나를 넘어서기",
+    "lb.self.last":
+        "지난주",
+    "lb.self.this":
+        "이번 주",
+    "lb.self.beat":
+        "지난주 기록보다 {n} 더 좋아요 🎉",
+    "lb.self.toward":
+        "{n}만 더 하면 지난주 기록과 같아요",
+    "lb.self.equal":
+        "지난주 기록과 똑같아요",
+    "lb.self.fresh":
+        "지난주엔 플레이하지 않았어요: 이번 주가 첫 기록이에요.",
+    "lb.self.notYet":
+        "이번 주엔 아직이에요: 지난주 기록이 기다리고 있어요.",
+    "lb.name.shownShort":
+        "닉네임이 Game9K 전체 순위표에 보여요.",
+    "lb.name.hide":
+        "내 이름 숨기기",
+    "lb.name.off":
+        "Game9K 전체 순위표에서 이름을 숨기고 있어요.",
+    "lb.name.show":
+        "내 이름 보이기",
+    "lb.name.guest":
+        "게스트는 익명으로 표시돼요.",
+    "lb.name.minor":
+        "18세 미만은 Game9K 전체 순위표에서 항상 익명이에요.",
+    "lb.name.private":
+        "프로필이 비공개라 익명으로 표시돼요.",
+    "lb.name.family":
+        "가족 그룹 멤버는 Game9K 전체 순위표에서 항상 익명이에요.",
+    "lb.name.noUsername":
+        "아직 사용자 이름이 없어 익명으로 표시돼요.",
+    "lb.name.noAge":
+        "출생 연도를 입력하지 않아 익명으로 표시돼요.",
+    "lb.rules":
+        "유효한 점수만. 상품도 내기도 없어요. 여정의 10개 구역: 1등은 태양에.",
+    "lb.result.rank":
+        "오늘 {rank}위예요",
+    "lb.result.open":
+        "🏆 순위표 보기",
+    "lb.page.title":
+        "순위표",
+    "lb.page.sub":
+        "점수가 있는 게임마다 오늘의 톱 3. 누르면 바로 플레이.",
+    "lb.page.groupCard":
+        "내 그룹 먼저: 게임마다 친구·가족 순위표가 맨 앞에 있어요.",
+    "lb.page.groupCta":
+        "친구 그룹",
+    "lb.page.players":
+        "오늘 {n}명 플레이",
+    "lb.page.nobody":
+        "오늘은 아직 점수가 없어요",
+    "lb.page.beFirst":
+        "한 판 해서 오늘의 순위표를 열어 보세요.",
+    "lb.page.play":
+        "지금 플레이",
+    "lb.page.empty":
+        "아직 순위를 매길 점수 게임이 없어요.",
 };
 
 export default ko;

@@ -5452,6 +5452,132 @@ const vi = {
         "Chưa tải được studio của bạn. Bạn thử lại nhé.",
     "signIn.playFirst":
         "Chơi ngay, đăng nhập sau",
+    "nav.leaderboard":
+        "Bảng xếp hạng",
+    "lb.title":
+        "Bảng xếp hạng",
+    "lb.summary":
+        "Nhóm · Hôm nay · Tuần · Mọi lúc",
+    "lb.scope.group":
+        "Nhóm của tôi",
+    "lb.scope.global":
+        "Toàn Game9K",
+    "lb.period.day":
+        "Hôm nay",
+    "lb.period.week":
+        "Tuần này",
+    "lb.period.all":
+        "Mọi lúc",
+    "lb.anon":
+        "Phi hành gia #{tag}",
+    "lb.you":
+        "Bạn",
+    "lb.rank":
+        "Hạng {rank}",
+    "lb.loading":
+        "Đang tải bảng…",
+    "lb.error":
+        "Chưa tải được bảng.",
+    "lb.retry":
+        "Thử lại",
+    "lb.empty.day":
+        "Hôm nay chưa ai ghi điểm game này. Chơi một lượt để mở bảng!",
+    "lb.empty":
+        "Chưa có điểm nào ở đây. Chơi một lượt để mở bảng!",
+    "lb.standing":
+        "Bạn đứng thứ {rank}/{total}",
+    "lb.top":
+        "top {n}%",
+    "lb.zoneLine":
+        "Bạn đang ở vùng {zone}",
+    "lb.chip":
+        "Chíp: Tàu của bạn vừa bay tới vùng {zone}! 🚀",
+    "lb.next":
+        "Thêm {n} điểm là tới vùng {zone}",
+    "lb.nextLower":
+        "Bớt {n} là tới vùng {zone}",
+    "lb.gap":
+        "Còn {n} điểm là đuổi kịp hạng {rank}",
+    "lb.gapLower":
+        "Bớt {n} là đuổi kịp hạng {rank}",
+    "lb.notOnBoard":
+        "Chơi một lượt để có tên trên bảng.",
+    "lb.more":
+        "Xem thêm",
+    "lb.seeAll":
+        "Mọi bảng →",
+    "lb.group.guest":
+        "So điểm với bạn bè và gia đình trước: đăng nhập rồi lập nhóm, hoặc gửi một lời thách.",
+    "lb.group.none":
+        "Bạn chưa có nhóm. Lập nhóm để so điểm với bạn bè và gia đình.",
+    "lb.group.make":
+        "Lập nhóm",
+    "lb.group.signIn":
+        "Đăng nhập",
+    "lb.group.challenge":
+        "Thách bạn",
+    "lb.group.alone":
+        "Mời thêm người vào nhóm để có bạn so điểm.",
+    "lb.self.title":
+        "Vượt chính mình",
+    "lb.self.last":
+        "Tuần trước",
+    "lb.self.this":
+        "Tuần này",
+    "lb.self.beat":
+        "Tốt hơn kỷ lục tuần trước {n} 🎉",
+    "lb.self.toward":
+        "Còn {n} là bằng kỷ lục tuần trước",
+    "lb.self.equal":
+        "Bằng đúng kỷ lục tuần trước",
+    "lb.self.fresh":
+        "Tuần trước bạn chưa chơi game này: tuần này là mốc đầu tiên.",
+    "lb.self.notYet":
+        "Tuần này chưa chơi: kỷ lục tuần trước đang chờ bạn.",
+    "lb.name.shownShort":
+        "Biệt danh của bạn đang hiện trên bảng Toàn Game9K.",
+    "lb.name.hide":
+        "Ẩn tên tôi",
+    "lb.name.off":
+        "Bạn đang ẩn tên trên bảng Toàn Game9K.",
+    "lb.name.show":
+        "Hiện tên tôi",
+    "lb.name.guest":
+        "Khách hiện ẩn danh trên bảng.",
+    "lb.name.minor":
+        "Dưới 18 tuổi luôn hiện ẩn danh trên bảng Toàn Game9K.",
+    "lb.name.private":
+        "Hồ sơ riêng tư nên bạn hiện ẩn danh.",
+    "lb.name.family":
+        "Thành viên nhóm gia đình luôn hiện ẩn danh trên bảng Toàn Game9K.",
+    "lb.name.noUsername":
+        "Bạn chưa có tên người dùng nên hiện ẩn danh.",
+    "lb.name.noAge":
+        "Bạn chưa khai năm sinh nên hiện ẩn danh.",
+    "lb.rules":
+        "Chỉ tính điểm hợp lệ. Không giải thưởng, không cược. 10 vùng theo Hành trình: người dẫn đầu ở Mặt Trời.",
+    "lb.result.rank":
+        "Bạn đứng thứ {rank} hôm nay",
+    "lb.result.open":
+        "🏆 Xem bảng",
+    "lb.page.title":
+        "Bảng xếp hạng",
+    "lb.page.sub":
+        "Top 3 hôm nay của mỗi game có điểm. Bấm vào là chơi ngay.",
+    "lb.page.groupCard":
+        "Nhóm của tôi trước: ở trang chơi của mỗi game, bảng so với bạn bè và gia đình đứng đầu.",
+    "lb.page.groupCta":
+        "Nhóm bạn",
+    "lb.page.players":
+        "{n} người chơi hôm nay",
+    "lb.page.nobody":
+        "Chưa ai ghi điểm hôm nay",
+    "lb.page.beFirst":
+        "Chơi một lượt để mở bảng hôm nay.",
+    "lb.page.play":
+        "Chơi ngay",
+    "lb.page.empty":
+        "Chưa có game có điểm để xếp hạng.",
 };
 
 export type TranslationKey = keyof typeof vi;

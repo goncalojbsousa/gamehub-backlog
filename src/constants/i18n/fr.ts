@@ -5450,6 +5450,132 @@ const fr: Catalogue = {
         "Impossible de charger vos studios. Réessayez.",
     "signIn.playFirst":
         "Joue maintenant, connecte-toi plus tard",
+    "nav.leaderboard":
+        "Classements",
+    "lb.title":
+        "Classement",
+    "lb.summary":
+        "Groupe · Aujourd’hui · Semaine · Toujours",
+    "lb.scope.group":
+        "Mes groupes",
+    "lb.scope.global":
+        "Tout Game9K",
+    "lb.period.day":
+        "Aujourd’hui",
+    "lb.period.week":
+        "Cette semaine",
+    "lb.period.all":
+        "Toujours",
+    "lb.anon":
+        "Astronaute #{tag}",
+    "lb.you":
+        "Vous",
+    "lb.rank":
+        "Rang {rank}",
+    "lb.loading":
+        "Chargement du classement…",
+    "lb.error":
+        "Le classement n’a pas pu se charger.",
+    "lb.retry":
+        "Réessayer",
+    "lb.empty.day":
+        "Personne n’a encore marqué aujourd’hui. Jouez une partie pour ouvrir le classement !",
+    "lb.empty":
+        "Pas encore de score ici. Jouez une partie pour ouvrir le classement !",
+    "lb.standing":
+        "Vous êtes {rank}e sur {total}",
+    "lb.top":
+        "top {n} %",
+    "lb.zoneLine":
+        "Vous êtes dans la zone {zone}",
+    "lb.chip":
+        "Chíp : Votre vaisseau vient d’atteindre la zone {zone} ! 🚀",
+    "lb.next":
+        "Encore {n} points pour atteindre {zone}",
+    "lb.nextLower":
+        "{n} de moins pour atteindre {zone}",
+    "lb.gap":
+        "{n} points pour rattraper le rang {rank}",
+    "lb.gapLower":
+        "{n} de moins pour rattraper le rang {rank}",
+    "lb.notOnBoard":
+        "Jouez une partie pour entrer au classement.",
+    "lb.more":
+        "Voir plus",
+    "lb.seeAll":
+        "Tous →",
+    "lb.group.guest":
+        "Comparez-vous d’abord à vos amis et à votre famille : connectez-vous et créez un groupe, ou lancez un défi.",
+    "lb.group.none":
+        "Vous n’avez pas encore de groupe. Créez-en un pour vous comparer à vos proches.",
+    "lb.group.make":
+        "Créer un groupe",
+    "lb.group.signIn":
+        "Se connecter",
+    "lb.group.challenge":
+        "Défier un ami",
+    "lb.group.alone":
+        "Invitez des proches dans votre groupe pour avoir à qui vous comparer.",
+    "lb.self.title":
+        "Se dépasser",
+    "lb.self.last":
+        "La semaine dernière",
+    "lb.self.this":
+        "Cette semaine",
+    "lb.self.beat":
+        "{n} de mieux que le record de la semaine dernière 🎉",
+    "lb.self.toward":
+        "Encore {n} pour égaler le record de la semaine dernière",
+    "lb.self.equal":
+        "Pile le record de la semaine dernière",
+    "lb.self.fresh":
+        "Vous n’y avez pas joué la semaine dernière : cette semaine est votre premier repère.",
+    "lb.self.notYet":
+        "Pas encore joué cette semaine : le record de la semaine dernière vous attend.",
+    "lb.name.shownShort":
+        "Votre pseudo apparaît sur le classement de tout Game9K.",
+    "lb.name.hide":
+        "Masquer mon nom",
+    "lb.name.off":
+        "Votre nom est masqué sur le classement de tout Game9K.",
+    "lb.name.show":
+        "Afficher mon nom",
+    "lb.name.guest":
+        "Les invités apparaissent anonymement.",
+    "lb.name.minor":
+        "Les moins de 18 ans apparaissent toujours anonymement sur tout Game9K.",
+    "lb.name.private":
+        "Votre profil est privé : vous apparaissez anonymement.",
+    "lb.name.family":
+        "Les membres d’un groupe famille apparaissent toujours anonymement sur tout Game9K.",
+    "lb.name.noUsername":
+        "Vous n’avez pas encore de nom d’utilisateur : vous apparaissez anonymement.",
+    "lb.name.noAge":
+        "Vous n’avez pas indiqué votre année de naissance : vous apparaissez anonymement.",
+    "lb.rules":
+        "Scores valides uniquement. Ni prix ni paris. 10 zones du Voyage : le premier est au Soleil.",
+    "lb.result.rank":
+        "Vous êtes {rank}e aujourd’hui",
+    "lb.result.open":
+        "🏆 Voir le classement",
+    "lb.page.title":
+        "Classements",
+    "lb.page.sub":
+        "Le top 3 du jour de chaque jeu à score. Touchez pour jouer tout de suite.",
+    "lb.page.groupCard":
+        "Mes groupes d’abord : sur la page de chaque jeu, le classement entre amis et en famille passe en premier.",
+    "lb.page.groupCta":
+        "Groupes d’amis",
+    "lb.page.players":
+        "{n} joueurs aujourd’hui",
+    "lb.page.nobody":
+        "Pas encore de score aujourd’hui",
+    "lb.page.beFirst":
+        "Jouez une partie pour ouvrir le classement du jour.",
+    "lb.page.play":
+        "Jouer",
+    "lb.page.empty":
+        "Pas encore de jeu à score à classer.",
 };
 
 export default fr;

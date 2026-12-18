@@ -53,6 +53,7 @@ model User {
   birthYearSetAt       DateTime? @db.Timestamptz
   birthYearRequested   Int?      @db.SmallInt // D3: minor → adult change waiting for an admin
   birthYearRequestedAt DateTime? @db.Timestamptz
+  leaderboardName      Boolean   @default(true) // "Hiện tên tôi trên bảng" (only counts when adult, public profile, no family group)
 
   // Relationships
   accounts                Account[] // OAuth account connections
@@ -595,6 +596,7 @@ model PlayerGameStat {
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
   @@id([playerId, gameSlug])
+  @@index([gameSlug, bestScore], name: "idx_player_game_stat_game_best") // bảng xếp hạng "Mọi lúc"
 }
 
 model PlayerGameDay {

@@ -5450,6 +5450,132 @@ const en: Catalogue = {
         "Couldn't load your studios. Please try again.",
     "signIn.playFirst":
         "Play now, sign in later",
+    "nav.leaderboard":
+        "Leaderboards",
+    "lb.title":
+        "Leaderboard",
+    "lb.summary":
+        "Group · Today · Week · All time",
+    "lb.scope.group":
+        "My groups",
+    "lb.scope.global":
+        "All of Game9K",
+    "lb.period.day":
+        "Today",
+    "lb.period.week":
+        "This week",
+    "lb.period.all":
+        "All time",
+    "lb.anon":
+        "Astronaut #{tag}",
+    "lb.you":
+        "You",
+    "lb.rank":
+        "Rank {rank}",
+    "lb.loading":
+        "Loading the board…",
+    "lb.error":
+        "The board did not load.",
+    "lb.retry":
+        "Try again",
+    "lb.empty.day":
+        "Nobody has scored in this game today. Play a round to open the board!",
+    "lb.empty":
+        "No scores here yet. Play a round to open the board!",
+    "lb.standing":
+        "You are {rank} of {total}",
+    "lb.top":
+        "top {n}%",
+    "lb.zoneLine":
+        "You are in the {zone} zone",
+    "lb.chip":
+        "Chíp: Your ship just reached the {zone} zone! 🚀",
+    "lb.next":
+        "{n} more points to reach {zone}",
+    "lb.nextLower":
+        "{n} less to reach {zone}",
+    "lb.gap":
+        "{n} points to catch rank {rank}",
+    "lb.gapLower":
+        "{n} less to catch rank {rank}",
+    "lb.notOnBoard":
+        "Play a round to get on the board.",
+    "lb.more":
+        "Show more",
+    "lb.seeAll":
+        "All boards →",
+    "lb.group.guest":
+        "Compare with friends and family first: sign in and make a group, or send a challenge.",
+    "lb.group.none":
+        "You have no group yet. Make one to compare with friends and family.",
+    "lb.group.make":
+        "Make a group",
+    "lb.group.signIn":
+        "Sign in",
+    "lb.group.challenge":
+        "Challenge a friend",
+    "lb.group.alone":
+        "Invite people to your group to have someone to compare with.",
+    "lb.self.title":
+        "Beat yourself",
+    "lb.self.last":
+        "Last week",
+    "lb.self.this":
+        "This week",
+    "lb.self.beat":
+        "{n} better than last week’s record 🎉",
+    "lb.self.toward":
+        "{n} to match last week’s record",
+    "lb.self.equal":
+        "Exactly last week’s record",
+    "lb.self.fresh":
+        "You did not play this last week: this week is your first mark.",
+    "lb.self.notYet":
+        "Not played this week yet: last week’s record is waiting for you.",
+    "lb.name.shownShort":
+        "Your nickname shows on the All of Game9K board.",
+    "lb.name.hide":
+        "Hide my name",
+    "lb.name.off":
+        "Your name is hidden on the All of Game9K board.",
+    "lb.name.show":
+        "Show my name",
+    "lb.name.guest":
+        "Guests show anonymously on the board.",
+    "lb.name.minor":
+        "Under 18s always show anonymously on the All of Game9K board.",
+    "lb.name.private":
+        "Your profile is private, so you show anonymously.",
+    "lb.name.family":
+        "Family group members always show anonymously on the All of Game9K board.",
+    "lb.name.noUsername":
+        "You have no username yet, so you show anonymously.",
+    "lb.name.noAge":
+        "You have not given your birth year, so you show anonymously.",
+    "lb.rules":
+        "Valid scores only. No prizes, no bets. 10 zones along the Journey: the leader is at the Sun.",
+    "lb.result.rank":
+        "You are {rank} today",
+    "lb.result.open":
+        "🏆 See the board",
+    "lb.page.title":
+        "Leaderboards",
+    "lb.page.sub":
+        "Today’s top 3 in every game with scores. Tap to play at once.",
+    "lb.page.groupCard":
+        "My groups first: on each game’s page, the board with your friends and family comes first.",
+    "lb.page.groupCta":
+        "Friend groups",
+    "lb.page.players":
+        "{n} players today",
+    "lb.page.nobody":
+        "No scores yet today",
+    "lb.page.beFirst":
+        "Play a round to open today’s board.",
+    "lb.page.play":
+        "Play now",
+    "lb.page.empty":
+        "No games with scores to rank yet.",
 };
 
 export default en;
