@@ -63,7 +63,7 @@ export const Navbar = () => {
                         aria-label={isPhoneSearchOpen ? t('nav.closeSearch') : t('nav.openSearch')}
                         aria-expanded={isPhoneSearchOpen}
                         aria-controls="navbar-phone-search"
-                        className="sm:hidden rounded-full bg-color_main p-2 text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
+                        className="sm:hidden flex h-11 w-11 items-center justify-center rounded-full bg-color_main text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
                     >
                         {isPhoneSearchOpen ? (
                             <MenuOpen className="w-5 h-5 fill-color_icons" />
@@ -81,8 +81,9 @@ export const Navbar = () => {
                         <LanguageToggle />
                     </div>
 
-                    {/* Theme toggle button */}
-                    <div className="flex items-center">
+                    {/* Theme toggle: in the menu on phones, where the bar
+                        has no width left for one more 44px button. */}
+                    <div className="hidden sm:flex items-center">
                         <ThemeToggle />
                     </div>
 

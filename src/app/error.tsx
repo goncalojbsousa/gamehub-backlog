@@ -1,7 +1,6 @@
 'use client'
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
@@ -11,31 +10,33 @@ interface ErrorProps {
     reset: () => void;
 }
 
+const pill =
+    'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 
-export default function Error({ error, reset }: ErrorProps) {
-    const router = useRouter();
+/**
+ * A page that broke while rendering. Same layout as the 404 page: a calm
+ * title, one line of plain words (no error name, which means nothing to a
+ * player), "Try again" first, then a way into a game so it is never a dead end.
+ */
+export default function Error({ reset }: ErrorProps) {
     const { t } = useLanguage();
 
     return (
-        <div className="transition-colors duration-200 pt-20 sm:pt-32 lg:pt-24 relative min-h-screen flex flex-col justify-between">
+        <div className="relative flex min-h-screen flex-col justify-between pt-20 transition-colors duration-200 sm:pt-32 lg:pt-24">
             <Navbar />
-            <main className='flex flex-col justify-center items-center flex-grow text-color_text'>
-                <h1 className='text-3xl font-bold bg-color_error text-white dark:text-red-950 rounded p-2'>{t('error.title')}</h1>
-                <p className='text-lg mb-4 mt-2'>
-                    {t('error.text', { name: error.name })}
-                </p>
-                <div className='flex space-x-4 justify-center itens-center'>
-                    <button
-                        onClick={reset}
-                        className='px-4 py-2 bg-color_reverse_sec hover:bg-color_reverse text-color_main rounded-lg transition-colors'>
+            <main className="container mx-auto flex max-w-xl flex-grow flex-col justify-center px-4 py-12 text-color_text">
+                <h1 className="text-2xl font-bold sm:text-3xl">{t('error.title')}</h1>
+                <p className="mt-2 text-color_text_sec">{t('error.text')}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                    <button type="button" onClick={reset} className={`${pill} bg-color_accent text-white hover:opacity-90 dark:text-background`}>
                         {t('error.retry')}
                     </button>
-                    <p className='text-color_text_sec'>{t('error.or')}</p>
-                    <button
-                        className='px-4 py-2 bg-color_reverse_sec hover:bg-color_reverse text-color_main rounded-lg transition-colors'
-                        onClick={() => router.push('/')}>
+                    <Link href="/play" className={`${pill} border border-border_detail bg-color_sec text-color_text hover:bg-color_hover`}>
+                        {t('play.nav')}
+                    </Link>
+                    <Link href="/" className={`${pill} border border-border_detail bg-color_sec text-color_text hover:bg-color_hover`}>
                         {t('error.home')}
-                    </button>
+                    </Link>
                 </div>
             </main>
             <Footer />

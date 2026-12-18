@@ -106,11 +106,11 @@ const ru: Catalogue = {
     "signIn.moreSoon":
         "Другие способы входа скоро появятся!",
     "signIn.featureProgress":
-        "Отслеживайте игровой прогресс",
+        "Уровень, XP и значки всегда с вами",
     "signIn.featureDiscover":
-        "Открывайте новые игры",
+        "Создайте группу друзей или семьи, чтобы играть вместе",
     "signIn.featureShare":
-        "Делитесь своим игровым путём",
+        "Бросьте вызов другу одной ссылкой",
     "status.played":
         "Пройдено",
     "status.playing":
@@ -224,9 +224,9 @@ const ru: Catalogue = {
     "settings.invalidResponse":
         "Ошибка сервера: неверный формат ответа",
     "error.title":
-        "Что-то пошло не так!",
+        "Что-то пошло не так",
     "error.text":
-        "Произошла непредвиденная ошибка: {name}",
+        "На этой странице сбой. Попробуйте ещё раз или продолжайте играть из списка игр.",
     "error.retry":
         "Повторить",
     "error.or":
@@ -236,7 +236,7 @@ const ru: Catalogue = {
     "notFound.title":
         "Страница не найдена",
     "notFound.text":
-        "Извините, мы не смогли найти страницу, которую вы ищете.",
+        "Такой страницы нет. Найдите игру или откройте каталог.",
     "roadmap.title":
         "План развития Game9K",
     "roadmap.subtitle":
@@ -1368,7 +1368,7 @@ const ru: Catalogue = {
     "play.lateText":
         "Игра загружается дольше обычного. Подождите ещё немного.",
     "play.backToCatalog":
-        "Назад к каталогу",
+        "Ко всем играм",
     "play.allGames":
         "Все",
     "play.gameCount":
@@ -1994,7 +1994,7 @@ const ru: Catalogue = {
     "friends.err.slow":
         "Не так быстро, попробуйте снова.",
     "friends.err.generic":
-        "Что-то пошло не так. Попробуйте снова.",
+        "Что-то пошло не так. Попробуйте ещё раз.",
     "friends.weekNote":
         "Неделя начинается с понедельника",
     "friends.board":
@@ -5442,6 +5442,14 @@ const ru: Catalogue = {
         "Вместе веселее",
     "passport.badgeTogetherDesc":
         "Сыграйте 3 этапа с родными или друзьями",
+    "footer.play":
+        "Играть",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "Не удалось загрузить ваши студии. Попробуйте ещё раз.",
+    "signIn.playFirst":
+        "Играть сейчас, войти потом",
 };
 
 export default ru;

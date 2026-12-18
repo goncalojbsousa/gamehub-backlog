@@ -102,17 +102,17 @@ const vi = {
     "signIn.backHome":
         "Về trang chủ",
     "signIn.discordUnavailable":
-        "Discord hiện chưa được cấu hình trên Game9K. Vui lòng đăng nhập bằng Google.",
+        "Đăng nhập bằng Discord chưa mở. Bạn dùng Google nhé.",
     "signIn.failed":
-        "Đăng nhập thất bại. Vui lòng thử lại.",
+        "Chưa đăng nhập được. Bạn thử lại nhé.",
     "signIn.moreSoon":
         "Các phương thức đăng nhập khác sẽ sớm ra mắt!",
     "signIn.featureProgress":
-        "Theo dõi tiến độ chơi game",
+        "Cấp độ, XP và huy hiệu đi theo bạn",
     "signIn.featureDiscover":
-        "Khám phá game mới",
+        "Chơi cùng nhóm bạn và gia đình",
     "signIn.featureShare":
-        "Chia sẻ hành trình chơi game",
+        "Thách bạn bè bằng một đường link",
     "status.played":
         "Đã hoàn thành",
     "status.playing":
@@ -184,7 +184,7 @@ const vi = {
     "settings.displayNamePlaceholder":
         "Nhập tên hiển thị của bạn",
     "settings.displayNameHelp":
-        "Đây là tên mà người dùng khác sẽ thấy",
+        "Tên người chơi khác sẽ thấy",
     "settings.username":
         "Tên người dùng",
     "settings.usernamePlaceholder":
@@ -204,7 +204,7 @@ const vi = {
     "settings.publicProfile":
         "Đặt hồ sơ của tôi ở chế độ công khai",
     "settings.publicProfileHelp":
-        "Khi bật, người dùng khác có thể xem hồ sơ và bộ sưu tập game của bạn",
+        "Khi bật, người chơi khác xem được hồ sơ và bộ sưu tập game của bạn",
     "settings.publicReviews":
         "Đặt tất cả review của tôi ở chế độ công khai",
     "settings.publicReviewsHelp":
@@ -220,15 +220,15 @@ const vi = {
     "settings.updateFailed":
         "Cập nhật hồ sơ thất bại",
     "settings.updateError":
-        "Đã xảy ra lỗi khi cập nhật hồ sơ của bạn",
+        "Chưa lưu được hồ sơ. Bạn thử lại nhé.",
     "settings.invalidUsername":
         "Tên người dùng không hợp lệ",
     "settings.invalidResponse":
         "Lỗi máy chủ: định dạng phản hồi không hợp lệ",
     "error.title":
-        "Đã xảy ra lỗi!",
+        "Có trục trặc nhỏ",
     "error.text":
-        "Chúng tôi gặp một lỗi không mong muốn: {name}",
+        "Trang này vừa gặp trục trặc. Bạn thử lại, hoặc vào kho game chơi tiếp nhé.",
     "error.retry":
         "Thử lại",
     "error.or":
@@ -238,7 +238,7 @@ const vi = {
     "notFound.title":
         "Không tìm thấy trang",
     "notFound.text":
-        "Xin lỗi, chúng tôi không tìm thấy trang bạn đang tìm.",
+        "Trang này không có ở đây. Tìm một game khác hoặc vào kho game nhé.",
     "roadmap.title":
         "Lộ trình Game9K",
     "roadmap.subtitle":
@@ -684,7 +684,7 @@ const vi = {
     "reviewform.saving":
         "Đang lưu...",
     "reviewform.selectRating":
-        "Vui lòng chọn số điểm.",
+        "Bạn chọn số điểm nhé.",
     "share.text":
         "Xem {title} trên Game9K!",
     "share.twitter":
@@ -754,7 +754,7 @@ const vi = {
     "modal.updateSuccess":
         "Cập nhật trạng thái game thành công",
     "modal.updateFailed":
-        "Cập nhật trạng thái game thất bại. Vui lòng thử lại.",
+        "Chưa cập nhật được trạng thái game. Bạn thử lại nhé.",
     "adm.pageTitle":
         "Bảng quản trị",
     "adm.pageSubtitle":
@@ -1262,9 +1262,9 @@ const vi = {
     "auth.clickHere":
         "nhấn vào đây",
     "modal.selectStatus":
-        "Vui lòng chọn một trạng thái",
+        "Bạn chọn một trạng thái nhé",
     "error.profileLoad":
-        "Đã xảy ra lỗi khi tải hồ sơ. Vui lòng thử lại sau.",
+        "Chưa tải được hồ sơ. Bạn thử lại nhé.",
     "review.you":
         "Bạn",
     "review.adminView":
@@ -1280,7 +1280,7 @@ const vi = {
     "review.reportSubmitSuccess":
         "Đã gửi báo cáo. Cảm ơn bạn đã giúp cộng đồng an toàn hơn.",
     "settings.usernameRequired":
-        "Vui lòng nhập tên người dùng",
+        "Bạn nhập tên người dùng nhé",
     "settings.usernameTooShort":
         "Tên người dùng phải có ít nhất 3 ký tự",
     "settings.usernameTooLong":
@@ -1326,13 +1326,13 @@ const vi = {
     "err.forbidden":
         "Bạn không có quyền thực hiện thao tác này",
     "err.generic":
-        "Đã xảy ra lỗi. Vui lòng thử lại sau.",
+        "Có trục trặc nhỏ. Bạn thử lại nhé.",
     "err.validation":
         "Dữ liệu gửi lên không hợp lệ",
     "err.jsonBody":
         "Không đọc được dữ liệu gửi lên",
     "err.reviewsLoadFailed":
-        "Không tải được đánh giá. Vui lòng thử lại sau.",
+        "Chưa tải được đánh giá. Bạn thử lại nhé.",
     "meta.title":
         "Game9K — Game hay chọn lọc, cả nhà cùng chơi",
     "meta.description":
@@ -1370,7 +1370,7 @@ const vi = {
     "play.lateText":
         "Game tải lâu hơn bình thường. Bạn cứ chờ thêm một chút nhé.",
     "play.backToCatalog":
-        "Quay lại danh mục",
+        "Về kho game",
     "play.allGames":
         "Tất cả",
     "play.gameCount":
@@ -1426,7 +1426,7 @@ const vi = {
     "play.categoryLabel":
         "Thể loại",
     "play.sourceLabel":
-        "Nguồn dữ liệu",
+        "Nguồn game",
     "play.recentTitle":
         "Chơi gần đây trên trang này:",
     "play.recentCount":
@@ -1938,7 +1938,7 @@ const vi = {
     "age.adminRule":
         "Đổi sang trên 18 tuổi cần quản trị viên duyệt.",
     "age.failed":
-        "Chưa lưu được. Vui lòng thử lại.",
+        "Chưa lưu được. Bạn thử lại nhé.",
     "age.save":
         "Lưu",
     "age.saved":
@@ -1996,7 +1996,7 @@ const vi = {
     "friends.err.slow":
         "Chậm lại một chút rồi thử lại nhé.",
     "friends.err.generic":
-        "Có lỗi xảy ra. Vui lòng thử lại.",
+        "Có trục trặc nhỏ, bạn thử lại nhé.",
     "friends.weekNote":
         "Bảng tuần tính từ thứ Hai",
     "friends.board":
@@ -2618,7 +2618,7 @@ const vi = {
     "studio.err.input":
         "Có trường chưa đúng. Kiểm tra độ dài, link https:// và danh mục.",
     "studio.err.generic":
-        "Có lỗi xảy ra. Vui lòng thử lại.",
+        "Có trục trặc nhỏ, bạn thử lại nhé.",
     "stq.invitesTitle":
         "Mã mời studio",
     "stq.notePlaceholder":
@@ -3657,7 +3657,7 @@ const vi = {
     "universe.err.heartOwn":
         "Không thả tim cho nhóm của mình được.",
     "universe.err.generic":
-        "Có lỗi, thử lại sau nhé.",
+        "Có trục trặc nhỏ. Bạn thử lại nhé.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
         "Truyện của Chíp",
@@ -3724,7 +3724,7 @@ const vi = {
     "story.tet.upcoming":
         "Mục tiêu Tết của nhóm bắt đầu ngày {date}.",
     "story.tet.ended":
-        "Lễ Tết đã kết thúc: nhóm có {n} ngày đủ người.",
+        "Tết đã qua: nhóm có {n} ngày đủ người.",
     "story.tet.day":
         "Ngày {n}: {state}",
     "story.tet.state.met":
@@ -5045,7 +5045,7 @@ const vi = {
     "astro.guess.right":
         "đúng!",
     "astro.guess.notRight":
-        "chưa trúng lần này",
+        "chưa đúng lần này",
     "astro.gold.title":
         "Bảng vàng thiên văn",
     "astro.gold.present":
@@ -5444,6 +5444,14 @@ const vi = {
         "Chơi cùng nhau",
     "passport.badgeTogetherDesc":
         "Chơi cùng người thân hoặc bạn bè 3 chặng",
+    "footer.play":
+        "Chơi",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "Chưa tải được studio của bạn. Bạn thử lại nhé.",
+    "signIn.playFirst":
+        "Chơi ngay, đăng nhập sau",
 };
 
 export type TranslationKey = keyof typeof vi;

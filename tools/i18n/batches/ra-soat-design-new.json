@@ -1,0 +1,58 @@
+{
+  "footer.play": [
+    "Chơi",
+    "Play",
+    "去玩",
+    "Jugar",
+    "खेलें",
+    "العب",
+    "Jouer",
+    "Jogar",
+    "Играть",
+    "遊ぶ",
+    "플레이",
+    "Gioca"
+  ],
+  "footer.launchpad": [
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad",
+    "Launchpad"
+  ],
+  "studio.err.load": [
+    "Chưa tải được studio của bạn. Bạn thử lại nhé.",
+    "Couldn't load your studios. Please try again.",
+    "暂时无法加载你的工作室，请重试。",
+    "No pudimos cargar tus estudios. Inténtalo de nuevo.",
+    "आपके स्टूडियो लोड नहीं हो सके। फिर से कोशिश करें।",
+    "تعذّر تحميل استوديوهاتك. حاول مرة أخرى.",
+    "Impossible de charger vos studios. Réessayez.",
+    "Não foi possível carregar seus estúdios. Tente de novo.",
+    "Не удалось загрузить ваши студии. Попробуйте ещё раз.",
+    "スタジオを読み込めませんでした。もう一度お試しください。",
+    "스튜디오를 불러오지 못했어요. 다시 시도해 주세요.",
+    "Non siamo riusciti a caricare i tuoi studi. Riprova."
+  ],
+  "signIn.playFirst": [
+    "Chơi ngay, đăng nhập sau",
+    "Play now, sign in later",
+    "先玩，稍后登录",
+    "Juega ya, inicia sesión después",
+    "अभी खेलें, बाद में साइन इन करें",
+    "العب الآن وسجّل الدخول لاحقًا",
+    "Joue maintenant, connecte-toi plus tard",
+    "Jogue agora, entre depois",
+    "Играть сейчас, войти потом",
+    "今すぐ遊んで、ログインはあとで",
+    "지금 플레이하고 나중에 로그인",
+    "Gioca ora, accedi dopo"
+  ]
+}

@@ -106,11 +106,11 @@ const fr: Catalogue = {
     "signIn.moreSoon":
         "D'autres méthodes de connexion arrivent bientôt !",
     "signIn.featureProgress":
-        "Suivez votre progression de jeu",
+        "Ton niveau, tes XP et tes badges te suivent",
     "signIn.featureDiscover":
-        "Découvrez de nouveaux jeux",
+        "Crée un groupe d'amis ou de famille pour jouer ensemble",
     "signIn.featureShare":
-        "Partagez votre parcours de jeu",
+        "Défie un ami avec un simple lien",
     "status.played":
         "Terminé",
     "status.playing":
@@ -224,9 +224,9 @@ const fr: Catalogue = {
     "settings.invalidResponse":
         "Erreur serveur : format de réponse invalide",
     "error.title":
-        "Une erreur est survenue !",
+        "Petit souci",
     "error.text":
-        "Nous avons rencontré une erreur inattendue : {name}",
+        "Cette page a rencontré un souci. Réessaie, ou continue à jouer depuis la liste des jeux.",
     "error.retry":
         "Réessayer",
     "error.or":
@@ -236,7 +236,7 @@ const fr: Catalogue = {
     "notFound.title":
         "Page introuvable",
     "notFound.text":
-        "Désolé, nous n'avons pas trouvé la page que vous cherchez.",
+        "Cette page n'existe pas. Cherche un jeu ou ouvre le catalogue.",
     "roadmap.title":
         "Feuille de route de Game9K",
     "roadmap.subtitle":
@@ -1368,7 +1368,7 @@ const fr: Catalogue = {
     "play.lateText":
         "Le jeu met plus de temps que d’habitude à charger. Patientez encore un peu.",
     "play.backToCatalog":
-        "Retour au catalogue",
+        "Retour aux jeux",
     "play.allGames":
         "Tous",
     "play.gameCount":
@@ -1994,7 +1994,7 @@ const fr: Catalogue = {
     "friends.err.slow":
         "Doucement, réessaie dans un instant.",
     "friends.err.generic":
-        "Une erreur s'est produite. Réessaie.",
+        "Petit souci. Réessayez.",
     "friends.weekNote":
         "Classement hebdo dès lundi",
     "friends.board":
@@ -2616,7 +2616,7 @@ const fr: Catalogue = {
     "studio.err.input":
         "Certains champs ne sont pas valides. Vérifie les longueurs, le lien https:// et la catégorie.",
     "studio.err.generic":
-        "Une erreur est survenue. Réessaie.",
+        "Petit souci. Réessayez.",
     "stq.invitesTitle":
         "Codes d’invitation studios",
     "stq.notePlaceholder":
@@ -5442,6 +5442,14 @@ const fr: Catalogue = {
         "Mieux ensemble",
     "passport.badgeTogetherDesc":
         "Jouer 3 étapes avec des proches ou des amis",
+    "footer.play":
+        "Jouer",
+    "footer.launchpad":
+        "Launchpad",
+    "studio.err.load":
+        "Impossible de charger vos studios. Réessayez.",
+    "signIn.playFirst":
+        "Joue maintenant, connecte-toi plus tard",
 };
 
 export default fr;

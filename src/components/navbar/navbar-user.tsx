@@ -64,14 +64,18 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
     }, [isAuthenticated]);
 
     useEffect(() => {
-        if (menuOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        } else {
-            document.removeEventListener('mousedown', handleClickOutside);
-        }
-
+        if (!menuOpen) return;
+        // Escape closes the menu and gives focus back to the avatar button.
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape') return;
+            setMenuOpen(false);
+            (profilePicRef.current as unknown as HTMLButtonElement | null)?.focus();
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', onKey);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', onKey);
         };
     }, [menuOpen]);
 
@@ -100,7 +104,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                     aria-haspopup="menu"
                     aria-expanded={menuOpen}
                     aria-label={t('a11y.profileMenu')}
-                    className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent focus-visible:ring-offset-2 focus-visible:ring-offset-color_sec"
+                    className="flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent focus-visible:ring-offset-2 focus-visible:ring-offset-color_sec"
                 >
                     <Image
                         width={200}
@@ -120,13 +124,14 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                     <div 
                         ref={menuRef}
                         role="menu"
-                        className="absolute top-12 right-0 bg-color_sec shadow-xl border border-border_detail rounded-xl w-56 p-2 z-50"
+                        className="absolute top-14 right-0 bg-color_sec shadow-xl border border-border_detail rounded-xl w-56 p-2 z-50"
                     >
                         <div className="flex flex-col gap-1">
                             <Link 
                                 href={`/user/${usernameSlug}`} 
                                 onClick={closeMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
+                                role="menuitem"
+                                className="flex min-h-11 items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
                             >
                                 <ProfileIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                 {t('nav.profile')}
@@ -135,7 +140,8 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                             <Link 
                                 href="/user/settings" 
                                 onClick={closeMenu}
-                                className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
+                                role="menuitem"
+                                className="flex min-h-11 items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
                             >
                                 <SettingsIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                 {t('nav.settings')}
@@ -145,15 +151,16 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                                 <Link 
                                     href="/admin" 
                                     onClick={closeMenu}
-                                    className="flex items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
+                                    role="menuitem"
+                                    className="flex min-h-11 items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
                                 >
                                     <AdminIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                     {t('nav.adminPanel')}
                                 </Link>
                             )}
-                            <hr className="mt-2 mb-2" />
+                            <hr role="separator" className="my-2 border-border_detail" />
                             
-                            <SignOutButton className="flex w-full items-center px-4 py-3 text-color_text hover:bg-btn_logout rounded-lg transition duration-200 active:bg-color_click select-none font-medium">
+                            <SignOutButton role="menuitem" className="flex min-h-11 w-full items-center px-4 py-3 text-color_text hover:bg-btn_logout rounded-lg transition duration-200 active:bg-color_click select-none font-medium">
                                 <LogoutIcon className="mr-3 w-5 h-5 fill-color_icons" />
                                 {t('nav.logout')}
                             </SignOutButton>

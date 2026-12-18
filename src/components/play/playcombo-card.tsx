@@ -98,7 +98,7 @@ export function PlayComboCard({
 
     return (
         <div
-            className="group relative block overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl"
+            className="group relative block h-full overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl"
             onPointerEnter={warm}
             onFocusCapture={warm}
             onTouchStart={warm}
@@ -122,6 +122,7 @@ export function PlayComboCard({
                                                 : 'border-border_detail bg-color_sec text-color_text hover:border-color_reverse_sec hover:bg-color_hover'
                                         } ${isUpdating ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
                                         title={active ? t('status.remove') : `${t('status.set')} ${t(key)}`}
+                                        aria-label={active ? t('status.remove') : `${t('status.set')} ${t(key)}`}
                                     >
                                         {updatingStatus === value ? (
                                             <span className="block h-4 w-4 animate-spin rounded-full border-b-2 border-current" />

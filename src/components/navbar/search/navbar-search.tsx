@@ -86,8 +86,11 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                 inputRef.current?.focus();
                 setIsDropdownOpen(true);
             } else if (e.key === 'Escape') {
+                // Only the search field and its results let go of focus: Escape elsewhere (a menu, a dialog) keeps the keyboard where it is.
+                const here = document.activeElement;
+                if (here !== inputRef.current && !dropdownRef.current?.contains(here)) return;
                 setIsDropdownOpen(false);
-                (document.activeElement as HTMLElement)?.blur?.();
+                (here as HTMLElement | null)?.blur?.();
             }
         };
         window.addEventListener('keydown', onKeyDown);

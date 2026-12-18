@@ -5,6 +5,39 @@ import { useEffect, useState } from 'react';
 import Link from "next/link";
 import { FooterActions } from "@/src/components/footer-actions";
 import { useLanguage } from "@/src/context/languageContext";
+import type { TranslationKey } from "@/src/constants/translations";
+
+/** The footer's columns: games first, then the legal pages, then who we are. */
+const COLUMNS: { title: TranslationKey; links: { href: string; label: TranslationKey }[] }[] = [
+    {
+        title: 'footer.play',
+        links: [
+            { href: '/', label: 'nav.home' },
+            { href: '/play', label: 'play.nav' },
+            { href: '/events', label: 'nav.events' },
+            { href: '/daily', label: 'nav.daily' },
+            { href: '/search', label: 'nav.search' },
+        ],
+    },
+    {
+        title: 'footer.legal',
+        links: [
+            { href: '/terms', label: 'footer.terms' },
+            { href: '/privacy', label: 'footer.privacy' },
+            { href: '/copyright', label: 'footer.copyright' },
+        ],
+    },
+    {
+        title: 'footer.about',
+        links: [
+            { href: '/about', label: 'footer.aboutGame9K' },
+            { href: '/roadmap', label: 'footer.roadmap' },
+            { href: '/parents', label: 'footer.forParents' },
+            { href: '/studio', label: 'footer.forStudios' },
+            { href: '/launchpad', label: 'footer.launchpad' },
+        ],
+    },
+];
 
 /**
  * Footer component - Site-wide footer with navigation and legal information,
@@ -23,93 +56,26 @@ export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
 
     return (
         <footer className="relative bg-gradient-to-b from-color_sec to-color_main border-t border-border_detail">
-            {/* Background pattern overlay */}
-            <div className="absolute inset-0 opacity-5">
-            </div>
-
             <div className="relative z-10 container mx-auto px-4 lg:px-8 py-12">
-                {/* Main footer content grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                    {/* Navigation links section */}
-                    <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-color_text mb-4">{t('footer.navigation')}</h3>
-                        <div className="space-y-2">
-                            <Link 
-                                href="/" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('nav.home')}
-                            </Link>
-                            <Link 
-                                href="/search" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('nav.search')}
-                            </Link>
-                        </div>
-                    </div>
-
-                    {/* Legal links section */}
-                    <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-color_text mb-4">{t('footer.legal')}</h3>
-                        <div className="space-y-2">
-                            <Link 
-                                href="/terms" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('footer.terms')}
-                            </Link>
-                            <Link 
-                                href="/privacy" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('footer.privacy')}
-                            </Link>
-                            <Link 
-                                href="/copyright" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('footer.copyright')}
-                            </Link>
-                        </div>
-                    </div>
-
-                    {/* About section */}
-                    <div className="space-y-4">
-                        <h3 className="text-lg font-semibold text-color_text mb-4">{t('footer.about')}</h3>
-                        <div className="space-y-2">
-                            <Link 
-                                href="/about" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('footer.aboutGame9K')}
-                            </Link>
-                            <Link 
-                                href="/roadmap" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('footer.roadmap')}
-                            </Link>
-                            <Link 
-                                href="/parents" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('footer.forParents')}
-                            </Link>
-                            <Link 
-                                href="/studio" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                {t('footer.forStudios')}
-                            </Link>
-                            <Link 
-                                href="/launchpad" 
-                                className="block text-color_text_sec hover:text-color_text transition-colors duration-200 hover:translate-x-1 transform"
-                            >
-                                Launchpad
-                            </Link>
-                        </div>
-                    </div>
+                {/* Three columns of links. The first one leads back into games, so the bottom of any page is never a dead end. */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
+                    {COLUMNS.map((column) => (
+                        <nav key={column.title} aria-label={t(column.title)}>
+                            <h2 className="mb-2 text-base font-semibold text-color_text">{t(column.title)}</h2>
+                            <ul>
+                                {column.links.map((link) => (
+                                    <li key={link.href}>
+                                        <Link
+                                            href={link.href}
+                                            className="flex min-h-11 items-center text-color_text_sec underline-offset-4 transition-colors duration-200 hover:text-color_text hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent sm:min-h-9"
+                                        >
+                                            {t(link.label)}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    ))}
                 </div>
 
                 {/* Bottom section: copyright, random game, back to top */}

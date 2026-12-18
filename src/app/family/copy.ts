@@ -41,7 +41,7 @@ const vi = {
         'family.too_old': 'Người nhận chưa đủ tuổi chơi game này.',
         'friends.slow_down': 'Hôm nay bạn đã gửi đủ 20 game. Mai gửi tiếp nhé.',
     } as Record<string, string>,
-    failed: 'Chưa được. Vui lòng thử lại.',
+    failed: 'Chưa được. Bạn thử lại nhé.',
 };
 
 const en: typeof vi = {

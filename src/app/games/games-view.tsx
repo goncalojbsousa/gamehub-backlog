@@ -63,8 +63,8 @@ export function GamesView({
 
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h1 className="text-xl font-bold text-color_text sm:text-2xl lg:text-3xl">
-                        {label}
-                        <span className="ml-2 text-sm font-normal text-color_text_sec sm:text-base">
+                        {label}{' '}
+                        <span className="ml-1 text-sm font-normal text-color_text_sec sm:text-base">
                             {total}
                         </span>
                     </h1>
