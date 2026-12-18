@@ -36,7 +36,9 @@ export default function GamificationHud({ className = 'inline-flex' }: { classNa
         };
     }, [refresh]);
 
-    if (!progress || (progress.totalXp <= 0 && progress.currentStreak <= 0)) return null;
+    // A snapshot without a numeric totalXp would read "Level NaN": hide instead.
+    if (!progress || !Number.isFinite(progress.totalXp)) return null;
+    if (progress.totalXp <= 0 && progress.currentStreak <= 0) return null;
     const lp = levelProgress(progress.totalXp);
 
     return (

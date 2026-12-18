@@ -6,13 +6,13 @@
  * another game's own number), plus the trial clock and the shelf suggestion.
  */
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { GameStats } from '@/src/lib/studio/stats';
 import { StudioGate, api, card } from '../../studio-shared';
+import { Bar, Cover, Hero, Wrap, ui } from '@/src/components/studio-ui';
 
 export function GameStatsView({ slug }: { slug: string }) {
     const { t, locale } = useLanguage();
@@ -31,25 +31,29 @@ export function GameStatsView({ slug }: { slug: string }) {
     }, [status, slug]);
 
     if (status === 'loading') return null;
-    const back = (
-        <Link href="/studio" className="text-sm text-color_text_sec hover:underline">
-            ← {t('studio.title')}
-        </Link>
-    );
+    const back = { href: '/studio', label: t('studio.title') };
     if (status !== 'authenticated' || state === 'age') {
         return (
-            <div className="container mx-auto max-w-3xl px-4 py-6">
-                {back}
-                <StudioGate kind={state === 'age' ? 'age' : 'signin'} next={`/studio/games/${slug}`} />
-            </div>
+            <>
+                <Hero back={back} title={t('sg.trialTitle')} size="md" overlap />
+                <Wrap className="-mt-14 pb-16 sm:-mt-16">
+                    <StudioGate kind={state === 'age' ? 'age' : 'signin'} next={`/studio/games/${slug}`} />
+                </Wrap>
+            </>
         );
     }
     if (state !== 'ok' || !stats) {
         return (
-            <div className="container mx-auto max-w-3xl px-4 py-6">
-                {back}
-                {state !== 'loading' && <p className={`${card} mt-6 text-color_text`}>{t(state === 'missing' ? 'studio.err.missing' : 'studio.err.generic')}</p>}
-            </div>
+            <>
+                <Hero back={back} title={t('sg.trialTitle')} size="md" overlap />
+                <Wrap className="-mt-14 pb-16 sm:-mt-16">
+                    {state === 'loading' ? (
+                        <div aria-hidden="true" className={`${card} h-64 animate-pulse motion-reduce:animate-none`} />
+                    ) : (
+                        <p className={`${card} mx-auto max-w-xl text-[17px] text-color_text`}>{t(state === 'missing' ? 'studio.err.missing' : 'studio.err.generic')}</p>
+                    )}
+                </Wrap>
+            </>
         );
     }
 
@@ -62,54 +66,73 @@ export function GameStatsView({ slug }: { slug: string }) {
     const day = Math.min(total, Math.max(1, Math.ceil((Date.now() - start) / 86_400_000)));
 
     return (
-        <div className="container mx-auto max-w-3xl px-4 py-6">
-            {back}
-            <div className="mt-3 flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {stats.game.image && <img src={stats.game.image} alt="" width={56} height={56} className="h-14 w-14 rounded-lg object-cover" />}
-                <div>
-                    <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{stats.game.title}</h1>
-                    <p className="text-sm text-color_text_sec">
-                        {t(`play.category.${stats.game.category}` as TranslationKey)} · {t(`cur.shelf.${stats.game.shelf}` as TranslationKey)}
+        <>
+            <Hero
+                back={back}
+                title={stats.game.title}
+                lead={`${t(`play.category.${stats.game.category}` as TranslationKey)} · ${t(`cur.shelf.${stats.game.shelf}` as TranslationKey)}`}
+                size="md"
+                visual={<Cover src={stats.game.image} eager className="aspect-[16/10] rounded-3xl ring-1 ring-sui-line" />}
+            >
+                <section aria-labelledby="trial-title" className="max-w-xl">
+                    <h2 id="trial-title" className="text-[15px] font-semibold text-sui-mute">
+                        {t('sg.trialTitle')}
+                    </h2>
+                    <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                        <span className="text-[3rem] font-bold leading-none tabular-nums tracking-tight sm:text-[3.5rem]">Q {stats.q ?? '—'}</span>
+                        <span className="text-lg font-semibold text-sui-ink">{t(`sg.advice.${stats.advice}` as TranslationKey)}</span>
                     </p>
-                </div>
+                    <div className="mt-5">
+                        <Bar
+                            onBand
+                            size="lg"
+                            value={stats.advice === 'running' ? (day / Math.max(1, total)) * 100 : 100}
+                            label={stats.advice === 'running' ? t('sg.trialDay', { day, total, end: date(stats.game.trialEndsAt) }) : t('sg.trialEnded', { end: date(stats.game.trialEndsAt) })}
+                        />
+                    </div>
+                    <p className="mt-3 text-[13px] leading-relaxed text-sui-mute">{t('sg.adviceRule')}</p>
+                </section>
+            </Hero>
+
+            <div className="bg-background py-12 sm:py-16">
+                <Wrap>
+                    <h2 className={ui.h2}>{t('sg.numbersTitle', { from: date(`${stats.from}T12:00:00Z`), to: date(`${stats.to}T12:00:00Z`) })}</h2>
+                    <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                        {stats.metrics.map((m) => {
+                            // Every figure here is better when higher.
+                            const cmp = m.value == null || m.median == null || m.value === m.median ? null : m.value > m.median ? 'above' : 'below';
+                            const top = Math.max(m.value ?? 0, m.median ?? 0) || 1;
+                            return (
+                                <li key={m.key} className={`${card} flex flex-col !p-4 sm:!p-6`}>
+                                    <p className="text-[15px] font-medium text-color_text_sec">{t(`sg.m.${m.key}` as TranslationKey)}</p>
+                                    <p className="mt-2 text-[1.75rem] font-bold leading-none sm:text-[2rem] tabular-nums tracking-tight text-color_text">{num(m.value, m.key)}</p>
+                                    <div aria-hidden="true" className="mt-5 space-y-1.5">
+                                        <div className="h-2 rounded-full bg-color_hover">
+                                            <div className="h-full rounded-full bg-sui-accent" style={{ width: `${((m.value ?? 0) / top) * 100}%` }} />
+                                        </div>
+                                        <div className="h-2 rounded-full bg-color_hover">
+                                            <div className="h-full rounded-full bg-zinc-400 dark:bg-zinc-500" style={{ width: `${((m.median ?? 0) / top) * 100}%` }} />
+                                        </div>
+                                    </div>
+                                    <p className="mt-3 text-[13px] text-color_text_sec">
+                                        <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
+                                        {t('sg.median')}: <span className="tabular-nums">{num(m.median, m.key)}</span>
+                                        {cmp && (
+                                            <span className={`font-semibold ${cmp === 'above' ? 'text-emerald-700 dark:text-emerald-400' : 'text-orange-700 dark:text-orange-300'}`}>
+                                                {' '}· {t(cmp === 'above' ? 'sg.above' : 'sg.below')}
+                                            </span>
+                                        )}
+                                    </p>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                    <div className="mt-6 max-w-[70ch] space-y-1 text-[13px] leading-relaxed text-color_text_sec">
+                        <p>{t('sg.playFit')}</p>
+                        <p>{t('sg.privacy')}</p>
+                    </div>
+                </Wrap>
             </div>
-
-            <section className={`${card} mt-6`} aria-labelledby="trial-title">
-                <h2 id="trial-title" className="font-semibold text-color_text">
-                    {t('sg.trialTitle')}
-                </h2>
-                <p className="mt-1 text-sm text-color_text">
-                    {stats.advice === 'running'
-                        ? t('sg.trialDay', { day, total, end: date(stats.game.trialEndsAt) })
-                        : t('sg.trialEnded', { end: date(stats.game.trialEndsAt) })}
-                </p>
-                <p className="mt-2 text-sm text-color_text">
-                    <span className="font-semibold">Q: </span>
-                    {stats.q ?? '—'} · {t(`sg.advice.${stats.advice}` as TranslationKey)}
-                </p>
-                <p className="mt-2 text-xs text-color_text_sec">{t('sg.adviceRule')}</p>
-            </section>
-
-            <h2 className="mt-8 text-lg font-semibold text-color_text">{t('sg.numbersTitle', { from: date(`${stats.from}T12:00:00Z`), to: date(`${stats.to}T12:00:00Z`) })}</h2>
-            <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {stats.metrics.map((m) => {
-                    // Every figure here is better when higher.
-                    const cmp = m.value == null || m.median == null || m.value === m.median ? null : m.value > m.median ? 'above' : 'below';
-                    return (
-                        <li key={m.key} className={card}>
-                            <p className="text-sm text-color_text_sec">{t(`sg.m.${m.key}` as TranslationKey)}</p>
-                            <p className="mt-1 text-2xl font-bold tabular-nums text-color_text">{num(m.value, m.key)}</p>
-                            <p className="mt-1 text-xs text-color_text_sec">
-                                {t('sg.median')}: <span className="tabular-nums">{num(m.median, m.key)}</span>
-                                {cmp && <> · {t(cmp === 'above' ? 'sg.above' : 'sg.below')}</>}
-                            </p>
-                        </li>
-                    );
-                })}
-            </ul>
-            <p className="mt-3 text-xs text-color_text_sec">{t('sg.playFit')}</p>
-            <p className="mt-1 text-xs text-color_text_sec">{t('sg.privacy')}</p>
-        </div>
+        </>
     );
 }

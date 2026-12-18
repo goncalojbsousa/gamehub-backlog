@@ -42,6 +42,15 @@
   --color-terra-night: var(--terra-night);
   --color-terra-tip: var(--terra-tip);
   --color-terra-gold: var(--terra-gold);
+  /* Studio and Launchpad pages (src/components/studio-ui): one ink band, one paper band, one sharp accent. */
+  --color-sui-band: var(--sui-band);
+  --color-sui-raised: var(--sui-raised);
+  --color-sui-ink: var(--sui-ink);
+  --color-sui-mute: var(--sui-mute);
+  --color-sui-line: var(--sui-line);
+  --color-sui-accent: var(--sui-accent);
+  --color-sui-accent-ink: var(--sui-accent-ink);
+  --color-sui-paper: var(--sui-paper);
 }
 
 :root {
@@ -60,6 +69,14 @@
   --terra-tip: #2b231d;
   --terra-gold: #f2d48a;
   --terra-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 12px 28px -20px rgb(56 47 39 / 0.55);
+  --sui-band: #13254a;
+  --sui-raised: #1d3463;
+  --sui-ink: #f7f4ec;
+  --sui-mute: #c3cce0;
+  --sui-line: rgb(255 255 255 / 0.16);
+  --sui-accent: #f4b13e;
+  --sui-accent-ink: #13254a;
+  --sui-paper: #f1ece2;
 }
 
 [data-theme='dark'] {
@@ -78,6 +95,14 @@
   --terra-tip: #0f0c13;
   --terra-gold: #f2d48a;
   --terra-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 14px 30px -18px rgb(0 0 0 / 0.7);
+  --sui-band: #0d1830;
+  --sui-raised: #172645;
+  --sui-ink: #f3efe6;
+  --sui-mute: #aeb8cf;
+  --sui-line: rgb(255 255 255 / 0.12);
+  --sui-accent: #f6b94b;
+  --sui-accent-ink: #0d1830;
+  --sui-paper: #12110f;
 }
 
 /* Group pages (/friends/[id], /family/[id], their planet and story): the site's own tokens remapped

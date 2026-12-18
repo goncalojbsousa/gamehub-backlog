@@ -18,7 +18,7 @@ export function RuleChips({ codes, label }: { codes: readonly string[]; label?: 
                         <li key={code}>
                             <Link
                                 href={`/studio/rules#${code}`}
-                                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/10 px-2.5 text-xs text-color_text hover:underline"
+                                className="inline-flex min-h-9 items-center gap-1 rounded-full border border-rose-500/40 bg-rose-500/10 px-2.5 text-[13px] text-color_text hover:underline"
                             >
                                 <span className="font-mono font-bold">{code}</span>
                                 {r && <span>{(locale === 'vi' ? r.vi : r.en).title}</span>}

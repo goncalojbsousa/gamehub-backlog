@@ -21,12 +21,10 @@ export default async function Page({ params }: Props) {
     const round = await load((await params).id);
     if (!round) notFound();
     return (
-        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background">
             <Navbar />
             <RoundPage round={round} />
-            <div className="mt-16">
-                <Footer />
-            </div>
+            <Footer />
         </main>
     );
 }

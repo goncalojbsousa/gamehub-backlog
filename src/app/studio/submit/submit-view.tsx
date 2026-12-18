@@ -16,6 +16,7 @@ import { AGE_RATINGS } from '@/src/lib/admin/curation';
 import { SKILLS } from '@/src/lib/player/skillMeta';
 import { GATES, ORIENTATIONS, STUDIO_CATEGORIES, type Gate } from '@/src/lib/studio/rules';
 import { StatusPill, StudioGate, api, card, input, primary, useStudioError } from '../studio-shared';
+import { Checklist, Hero, Icon, Note, Wrap, ui } from '@/src/components/studio-ui';
 import type { StudioView } from '@/src/lib/studio/server';
 import { isRestrictiveLicence, type Declaration } from '@/src/lib/studio/declaration';
 import { GameScan } from '@/src/components/studio/game-scan';
@@ -107,28 +108,25 @@ function Submit() {
 
     if (status === 'loading') return null;
     const next = editId ? `/studio/submit?id=${editId}` : `/studio/submit?studio=${studioId}`;
-    const header = (
-        <>
-            <Link href="/studio" className="text-sm text-color_text_sec hover:underline">
-                ← {t('studio.title')}
-            </Link>
-            <h1 className="mt-2 text-2xl font-bold text-color_text sm:text-3xl">{t(editId ? 'studio.resubmitTitle' : 'studio.submitTitle')}</h1>
-        </>
-    );
+    const header = <Hero back={{ href: '/studio', label: t('studio.title') }} title={t(editId ? 'studio.resubmitTitle' : 'studio.submitTitle')} size="md" overlap />;
     if (status !== 'authenticated' || blocked === 'age') {
         return (
-            <div className="container mx-auto max-w-2xl px-4 py-6">
+            <>
                 {header}
-                <StudioGate kind={blocked === 'age' ? 'age' : 'signin'} next={next} />
-            </div>
+                <Wrap className="-mt-14 pb-16 sm:-mt-16">
+                    <StudioGate kind={blocked === 'age' ? 'age' : 'signin'} next={next} />
+                </Wrap>
+            </>
         );
     }
     if (blocked) {
         return (
-            <div className="container mx-auto max-w-2xl px-4 py-6">
+            <>
                 {header}
-                <p className={`${card} mt-6 text-color_text`}>{t(blocked === 'locked' ? 'studio.err.locked' : 'studio.err.missing')}</p>
-            </div>
+                <Wrap className="-mt-14 pb-16 sm:-mt-16">
+                    <p className={`${card} mx-auto max-w-xl text-[17px] text-color_text`}>{t(blocked === 'locked' ? 'studio.err.locked' : 'studio.err.missing')}</p>
+                </Wrap>
+            </>
         );
     }
 
@@ -153,45 +151,57 @@ function Submit() {
         else setMessage(errorText(r.data.error));
     }
 
-    const label = 'block text-sm font-medium text-color_text';
+    const label = ui.label;
     return (
-        <div className="container mx-auto max-w-2xl px-4 py-6">
+        <>
             {header}
-            {previous && (
-                <div className={`${card} mt-4`}>
-                    <StatusPill status={previous.status} />
-                    {previous.note && <p className="mt-2 whitespace-pre-line text-sm text-color_text">{previous.note}</p>}
-                    {previous.failed.length > 0 && (
-                        <p className="mt-2 text-sm text-color_text">
-                            <span className="font-semibold">{t('studio.failedGates')}: </span>
-                            {previous.failed.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
-                        </p>
-                    )}
-                    <RuleChips codes={previous.rules} label={c.rulesCited} />
-                    {previous.status === 'REJECTED' && <p className="mt-2 text-sm text-color_text_sec">{t('studio.lastChance')}</p>}
-                    {editId && <SubmissionThread endpoint={`/api/studio/submissions/${editId}/messages`} side="STUDIO" />}
-                </div>
-            )}
-            <form onSubmit={send} className={`${card} mt-6 space-y-4`}>
+            <Wrap className="-mt-14 pb-14 sm:-mt-16 sm:pb-16">
+                <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+                    <aside className="grid gap-6 lg:sticky lg:top-28 lg:order-2">
+                        {previous && (
+                            <div className={`${card} shadow-lg lg:shadow-none`}>
+                                <StatusPill status={previous.status} />
+                                {previous.note && <Note label={t('studio.note')}>{previous.note}</Note>}
+                                {previous.failed.length > 0 && (
+                                    <p className="mt-3 text-[15px] text-color_text">
+                                        <span className="font-semibold">{t('studio.failedGates')}: </span>
+                                        {previous.failed.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
+                                    </p>
+                                )}
+                                <RuleChips codes={previous.rules} label={c.rulesCited} />
+                                {previous.status === 'REJECTED' && <p className="mt-3 text-[15px] text-color_text_sec">{t('studio.lastChance')}</p>}
+                                {editId && <SubmissionThread endpoint={`/api/studio/submissions/${editId}/messages`} side="STUDIO" />}
+                            </div>
+                        )}
+                        <div className={`${card} hidden lg:block`}>
+                            <h2 className={`${ui.h3} mb-4`}>{c.needTitle}</h2>
+                            <Checklist items={c.need} />
+                            <Link href="/studio/rules" target="_blank" className={`${ui.link} mt-3`}>
+                                <Icon name="book" className="h-4 w-4" />
+                                {c.readRules}
+                            </Link>
+                        </div>
+                    </aside>
+            <form onSubmit={send} className={`${card} min-w-0 space-y-5 shadow-lg`}>
                 <label className={label}>
                     {t('studio.f.title')}
-                    <input className={`${input} mt-1`} value={draft.title} onChange={(e) => set('title', e.target.value)} minLength={2} maxLength={80} required />
+                    <input className={`${input} mt-1.5`} value={draft.title} onChange={(e) => set('title', e.target.value)} minLength={2} maxLength={80} required />
                 </label>
                 <label className={label}>
                     {t('studio.f.url')}
-                    <input type="url" inputMode="url" className={`${input} mt-1`} value={draft.playUrl} onChange={(e) => set('playUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
-                    <span className="mt-1 block text-xs font-normal text-color_text_sec">{t('studio.f.urlHint')}</span>
+                    <input type="url" inputMode="url" className={`${input} mt-1.5`} value={draft.playUrl} onChange={(e) => set('playUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
+                    <span className="mt-1 block text-[13px] font-normal text-color_text_sec">{t('studio.f.urlHint')}</span>
                 </label>
                 <GameScan url={draft.playUrl} title={draft.title} onReport={(r) => r.rounds === 'g9k' && set('usesSdk', true)} />
                 <label className={label}>
                     {t('studio.f.image')}
-                    <input type="url" inputMode="url" className={`${input} mt-1`} value={draft.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
-                    <span className="mt-1 block text-xs font-normal text-color_text_sec">{t('studio.f.imageHint')}</span>
+                    <input type="url" inputMode="url" className={`${input} mt-1.5`} value={draft.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
+                    <span className="mt-1 block text-[13px] font-normal text-color_text_sec">{t('studio.f.imageHint')}</span>
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
                     <label className={label}>
                         {t('studio.f.category')}
-                        <select className={`${input} mt-1`} value={draft.category} onChange={(e) => set('category', e.target.value)}>
+                        <select className={`${input} mt-1.5`} value={draft.category} onChange={(e) => set('category', e.target.value)}>
                             {STUDIO_CATEGORIES.map((c) => (
                                 <option key={c} value={c}>
                                     {t(`play.category.${c}` as TranslationKey)}
@@ -201,7 +211,7 @@ function Submit() {
                     </label>
                     <label className={label}>
                         {t('studio.f.age')}
-                        <select className={`${input} mt-1`} value={draft.ageRating} onChange={(e) => set('ageRating', e.target.value as Draft['ageRating'])}>
+                        <select className={`${input} mt-1.5`} value={draft.ageRating} onChange={(e) => set('ageRating', e.target.value as Draft['ageRating'])}>
                             {AGE_RATINGS.map((a) => (
                                 <option key={a} value={a}>
                                     {a === 'ALL' ? t('cur.ageAll') : a}
@@ -212,7 +222,7 @@ function Submit() {
                     <label className={label}>
                         {t('studio.f.skill')}
                         <select
-                            className={`${input} mt-1`}
+                            className={`${input} mt-1.5`}
                             value={draft.primarySkill ?? ''}
                             onChange={(e) => set('primarySkill', (e.target.value || null) as Draft['primarySkill'])}
                         >
@@ -226,7 +236,7 @@ function Submit() {
                     </label>
                     <label className={label}>
                         {t('studio.f.orientation')}
-                        <select className={`${input} mt-1`} value={draft.orientation} onChange={(e) => set('orientation', e.target.value as Draft['orientation'])}>
+                        <select className={`${input} mt-1.5`} value={draft.orientation} onChange={(e) => set('orientation', e.target.value as Draft['orientation'])}>
                             {ORIENTATIONS.map((o) => (
                                 <option key={o} value={o}>
                                     {t(`studio.orient.${o}` as TranslationKey)}
@@ -238,33 +248,33 @@ function Submit() {
                 <label className={label}>
                     {t('studio.f.desc')}
                     <textarea
-                        className={`${input} mt-1 min-h-28`}
+                        className={`${input} mt-1.5 min-h-28`}
                         value={draft.description}
                         onChange={(e) => set('description', e.target.value)}
                         minLength={20}
                         maxLength={500}
                         required
                     />
-                    <span className="mt-1 block text-right text-xs font-normal text-color_text_sec">{descLen}/500</span>
+                    <span className="mt-1 block text-right text-[13px] font-normal tabular-nums text-color_text_sec">{descLen}/500</span>
                 </label>
-                <label className="flex items-center gap-2 text-sm text-color_text">
-                    <input type="checkbox" checked={draft.usesSdk} onChange={(e) => set('usesSdk', e.target.checked)} className="h-4 w-4" />
+                <label className="flex min-h-11 items-center gap-3 text-[15px] text-color_text">
+                    <input type="checkbox" checked={draft.usesSdk} onChange={(e) => set('usesSdk', e.target.checked)} className="h-5 w-5" />
                     {t('studio.f.sdk')}
                 </label>
-                <p className="-mt-2 text-xs text-color_text_sec">
+                <p className="-mt-3 text-[13px] text-color_text_sec">
                     {t('studio.f.sdkHelp')}{' '}
                     <Link href="/playground/test-game#report-rounds" target="_blank" className="underline">g9k.js</Link>
                 </p>
 
-                <fieldset className="space-y-3 rounded-lg border border-border_detail p-3">
-                    <legend className="px-1 text-sm font-semibold text-color_text">{t('studio.gatesTitle')}</legend>
+                <fieldset className="space-y-3 rounded-xl border border-border_detail bg-color_main p-4 sm:p-5 [&>legend+*]:clear-both">
+                    <legend className="float-left mb-1 w-full text-lg font-semibold text-color_text">{t('studio.gatesTitle')}</legend>
                     {GATES.map((g) => (
-                        <label key={g} className="flex items-start gap-2 text-sm text-color_text">
+                        <label key={g} className="flex min-h-11 items-start gap-3 py-1 text-[15px] leading-relaxed text-color_text">
                             <input
                                 type="checkbox"
                                 checked={gates[g]}
                                 onChange={(e) => setGates((s) => ({ ...s, [g]: e.target.checked }))}
-                                className="mt-0.5 h-4 w-4 shrink-0"
+                                className="mt-1 h-5 w-5 shrink-0"
                             />
                             <span>
                                 <span className="font-semibold">{t(`studio.gate.${g}` as TranslationKey)}: </span>
@@ -272,7 +282,7 @@ function Submit() {
                             </span>
                         </label>
                     ))}
-                    <p className="text-xs text-color_text_sec">{t('studio.gatesNote')}</p>
+                    <p className="text-[13px] text-color_text_sec">{t('studio.gatesNote')}</p>
                 </fieldset>
 
                 <RightsFields value={rights} onChange={setRights} />
@@ -280,22 +290,26 @@ function Submit() {
                 {editId && (
                     <label className={label}>
                         {c.changeNote}
-                        <textarea className={`${input} mt-1 min-h-20`} value={changeNote} onChange={(e) => setChangeNote(e.target.value)} maxLength={2000} />
+                        <textarea className={`${input} mt-1.5 min-h-20`} value={changeNote} onChange={(e) => setChangeNote(e.target.value)} maxLength={2000} />
                     </label>
                 )}
-                <p className="text-xs text-color_text_sec">
-                    <Link href="/studio/rules" target="_blank" className="underline">{c.readRules}</Link>
-                </p>
-
-                <button type="submit" className={`${primary} min-h-11`} disabled={busy || !ready}>
-                    {t(editId ? 'studio.sendAgain' : 'studio.send')}
-                </button>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border_detail pt-5">
+                    <button type="submit" className={`${primary} w-full sm:w-auto`} disabled={busy || !ready}>
+                        <Icon name="send" className="h-4 w-4" />
+                        {t(editId ? 'studio.sendAgain' : 'studio.send')}
+                    </button>
+                    <Link href="/studio/rules" target="_blank" className={ui.link}>
+                        {c.readRules}
+                    </Link>
+                </div>
                 {message && (
-                    <p role="alert" className="text-sm text-red-600">
+                    <p role="alert" className={ui.error}>
                         {message}
                     </p>
                 )}
-            </form>
-        </div>
+                    </form>
+                </div>
+            </Wrap>
+        </>
     );
 }

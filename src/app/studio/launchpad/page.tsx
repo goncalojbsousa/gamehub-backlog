@@ -6,12 +6,10 @@ export const metadata = { title: 'Kế hoạch phiên bản | Game9K', robots: {
 
 export default function Page() {
     return (
-        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+        <main className="relative min-h-screen bg-background">
             <Navbar />
             <StudioLaunchpad />
-            <div className="mt-16">
-                <Footer />
-            </div>
+            <Footer />
         </main>
     );
 }

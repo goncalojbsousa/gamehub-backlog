@@ -53,20 +53,20 @@ export function SubmissionThread({ endpoint, side, count = 0 }: { endpoint: stri
     const shown = thread?.messages.length ?? count;
 
     return (
-        <details className="mt-2 rounded-lg border border-border_detail" open={open} onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
+        <details className="mt-2 rounded-xl border border-border_detail" open={open} onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
             <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm font-medium text-color_text">
                 {c.threadTitle} ({shown})
             </summary>
             <div className="space-y-2 border-t border-border_detail p-3">
-                {side === 'STUDIO' && <p className="text-xs text-color_text_sec">{c.threadLead}</p>}
+                {side === 'STUDIO' && <p className="text-[13px] text-color_text_sec">{c.threadLead}</p>}
                 {thread && thread.messages.length === 0 && <p className="text-sm text-color_text_sec">{c.threadEmpty}</p>}
                 <ol className="max-h-96 space-y-2 overflow-y-auto">
                     {thread?.messages.map((m) => (
                         <li
                             key={m.id}
-                            className={`rounded-lg px-3 py-2 text-sm ${m.side === side ? 'ml-6 bg-color_hover' : 'mr-6 border border-border_detail bg-color_main'} ${m.kind === 'VERDICT' ? 'border-rose-500/40' : ''}`}
+                            className={`rounded-xl px-3 py-2 text-sm ${m.side === side ? 'ml-6 bg-color_hover' : 'mr-6 border border-border_detail bg-color_main'} ${m.kind === 'VERDICT' ? 'border-rose-500/40' : ''}`}
                         >
-                            <p className="text-xs text-color_text_sec">
+                            <p className="text-[13px] text-color_text_sec">
                                 <span className="font-semibold text-color_text">
                                     {m.side === 'TEAM' ? c.threadTeam : c.threadStudio}
                                     {m.author ? ` · ${m.author}` : ''}
@@ -81,7 +81,7 @@ export function SubmissionThread({ endpoint, side, count = 0 }: { endpoint: stri
                     ))}
                 </ol>
                 {thread?.canWrite === false ? (
-                    <p className="text-xs text-color_text_sec">{c.threadClosed}</p>
+                    <p className="text-[13px] text-color_text_sec">{c.threadClosed}</p>
                 ) : (
                     <form onSubmit={send} className="space-y-2">
                         <textarea
@@ -91,9 +91,9 @@ export function SubmissionThread({ endpoint, side, count = 0 }: { endpoint: stri
                             maxLength={MESSAGE_MAX}
                             aria-label={side === 'TEAM' ? c.threadPlaceholderTeam : c.threadPlaceholder}
                             placeholder={side === 'TEAM' ? c.threadPlaceholderTeam : c.threadPlaceholder}
-                            className="w-full rounded-lg border border-border_detail bg-color_main px-3 py-2 text-base text-color_text sm:text-sm"
+                            className="w-full rounded-xl border border-border_detail bg-color_main px-3 py-2 text-base text-color_text sm:text-sm"
                         />
-                        <button type="submit" disabled={busy || !text.trim()} className="min-h-11 rounded-lg border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50">
+                        <button type="submit" disabled={busy || !text.trim()} className="min-h-11 rounded-xl border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50">
                             {c.threadSend}
                         </button>
                     </form>

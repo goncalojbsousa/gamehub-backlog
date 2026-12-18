@@ -6,11 +6,16 @@ export interface LegalText {
     sections: { heading: string; blocks: (string | string[])[] }[];
 }
 
-export function LegalDoc({ text }: { text: LegalText }) {
+/** `titled={false}` when the page already shows the title and date (the studio pages' band). */
+export function LegalDoc({ text, titled = true }: { text: LegalText; titled?: boolean }) {
     return (
-        <article className="text-color_text">
-            <h1 className="text-2xl font-bold sm:text-3xl">{text.title}</h1>
-            <p className="mt-2 text-sm text-color_text_sec">{text.updated}</p>
+        <article className={`text-color_text ${titled ? '' : '[&>p:first-child]:mt-0'}`}>
+            {titled && (
+                <>
+                    <h1 className="text-2xl font-bold sm:text-3xl">{text.title}</h1>
+                    <p className="mt-2 text-sm text-color_text_sec">{text.updated}</p>
+                </>
+            )}
             {text.intro.map((p) => (
                 <p key={p} className="mt-4 leading-relaxed">
                     {p}
