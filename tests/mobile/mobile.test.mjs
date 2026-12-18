@@ -243,7 +243,11 @@ for (const engine of ENGINES) {
                         assert.equal(await page.getByTestId('chip-dot').count(), 0, 'no dot once today is read');
                         const probe = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
                         assert.ok(probe);
-                        assert.deepEqual(errors, [], 'uncaught JavaScript errors');
+                        // This test navigates three times. WebKit reports a same-origin
+                        // player request cut short by a navigation as "… due to access
+                        // control checks", although the app catches it.
+                        const cutByNavigation = /localhost:\d+\/api\/player\/\S+ due to access control checks/;
+                        assert.deepEqual(errors.filter((m) => !cutByNavigation.test(m)), [], 'uncaught JavaScript errors');
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chip`);
                         throw error;
