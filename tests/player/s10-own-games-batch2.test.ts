@@ -108,7 +108,7 @@ test('no network, no storage, no outside address in any game file', () => {
         }
         assert.doesNotMatch(text, /cdnjs|unpkg|jsdelivr|googleapis|gstatic/i, `${f} calls a CDN`);
         // The example names the SDK's address for games hosted elsewhere, in a comment.
-        assert.doesNotMatch(text.replace('https://game9khub.vercel.app/g/g9k.js', ''), /(?:https?:|wss?:)\/\//i, `${f} has an absolute URL`);
+        assert.doesNotMatch(text.replace('https://game9k.com/g/g9k.js', ''), /(?:https?:|wss?:)\/\//i, `${f} has an absolute URL`);
     }
     const vendor = read('public/g/vendor/sudoku.js');
     assert.doesNotMatch(vendor, /(?:https?:|wss?:)\/\/|fetch\s*\(|XMLHttpRequest/);

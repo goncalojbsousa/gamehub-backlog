@@ -10,7 +10,7 @@ const TINT = ['bg-amber-200/60 dark:bg-amber-500/25', 'bg-emerald-200/60 dark:bg
 const CHIP = ['bg-amber-500 text-white', 'bg-emerald-600 text-white', 'bg-sky-600 text-white'];
 
 /** The file says where the SDK lives for a game hosted elsewhere; that address follows `site` (SITE_URL). */
-const HOME = 'https://game9khub.vercel.app';
+const HOME = 'https://game9k.com';
 
 export function SdkExample({ source: file, site, onRun }: { source: string; site: string; onRun: () => void }) {
     const c = usePlaygroundCopy().example;
