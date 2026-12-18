@@ -4,6 +4,11 @@
    inline script in layout.tsx) — not OS preference, not a .dark class. */
 @custom-variant dark (&:where([data-theme='dark'] *));
 
+/* A phone turned sideways: as wide as a tablet (so `sm:` applies) but only
+   ~320-430px tall. Owner 18/12/2026: the two-row bar took 37% of the screen.
+   Keep in step with PHONE_LANDSCAPE in src/lib/mobile/phone-landscape.ts. */
+@custom-variant phone-land (@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px));
+
 /* Tailwind v4 tokens mapped to existing CSS variables */
 @theme {
   --breakpoint-xs: 30rem; /* 480px — labels/chips use hidden xs:inline; must stay defined */
@@ -572,5 +577,17 @@ html[data-season='christmas'][data-theme='dark'] .frost-chat :is(input:not([type
   html[data-season='christmas'] .frost-chat::before,
   html[data-season='christmas'] .frost-chat::after {
     display: none;
+  }
+}
+
+/* Phone turned sideways: the bar is one row (as on an upright phone), so the
+   pages' `sm:pt-32`-style offsets for the tablet's two-row bar would leave a
+   blank band. Unlayered, so it wins over the utilities. Only the page-level
+   offsets use these classes (main, the not-found/error shells, studio band). */
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+  .sm\:pt-32,
+  .sm\:pt-36,
+  .sm\:pt-40 {
+    padding-top: 5rem;
   }
 }

@@ -19,6 +19,7 @@ Phần lớn người chơi Game9K dùng điện thoại. Lỗi trên điện th
 | Nút hoặc link khó bấm | Vùng bấm < 24px (tiêu đề game cao 20px, breadcrumb 17px) | Tối thiểu 24×24px (WCAG 2.5.8); nút chính `min-h-11` (44px). Link nằm trong đoạn văn được miễn |
 | Trang sau vẫn cuộn khi đang mở lớp phủ toàn màn | Thiếu khoá cuộn | `useScrollLock(on)` |
 | `100vh` cao hơn màn hình thật trên iPhone | Thanh địa chỉ | Dùng `100dvh` |
+| Xoay ngang điện thoại thì thanh trên cùng che gần nửa trang, khung game bị che | Màn ngang rộng 667–932px nên lọt vào `sm:` (bố cục máy tính bảng, thanh 2 hàng 127px) nhưng chỉ cao 320–430px | Dùng biến thể `phone-land:` (`globals.css`, cùng điều kiện `PHONE_LANDSCAPE` trong `src/lib/mobile/phone-landscape.ts`): thanh 1 hàng + nút tìm kiếm, thanh trượt đi khi cuộn xuống (`useHideBarOnScroll`), khoảng đệm đầu trang `sm:pt-32/36/40` về 5rem. Trang chơi tự bật **theater** khi xoay ngang (không gọi Fullscreen API: xoay không phải là chạm) |
 
 ## Test tự động
 
