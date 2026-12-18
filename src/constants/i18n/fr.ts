@@ -5700,6 +5700,14 @@ const fr: Catalogue = {
         "Relie les nombres 1→25",
     "owngame.g9k-gap-chuoi.title":
         "Plie la chaîne",
+    "seo.chip.title":
+        "Le téléphone de Chíp : 7 jours pour explorer la Terre",
+    "seo.chip.description":
+        "Un message par jour de Chíp, le robot navigateur : de vraies histoires sur le vent, la pluie et les saisons, choisis une réponse, puis joue à un petit jeu. Gratuit.",
+    "chip.open":
+        "Messages de Chíp",
+    "chip.new":
+        "Nouveau",
 };
 
 export default fr;

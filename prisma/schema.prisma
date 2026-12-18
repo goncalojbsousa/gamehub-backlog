@@ -493,6 +493,7 @@ model Player {
   groupMemberships  FriendGroupMember[]
   groupInvites      FriendGroupInvite[]
   pushSubscriptions PushSubscription[]
+  chipChoices       ChipChoice[]
 
   @@index([userId], name: "idx_player_user")
   @@index([mergedIntoId], name: "idx_player_merged_into")
@@ -716,27 +717,27 @@ model ChallengeAttempt {
 }
 
 model FriendGroup {
-  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name          String    @db.VarChar(40)
-  kind          String    @default("FRIENDS") @db.VarChar(7) // FRIENDS | FAMILY
-  ownerPlayerId String    @db.Uuid
-  createdAt     DateTime  @default(now()) @db.Timestamptz
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String    @db.VarChar(40)
+  kind           String    @default("FRIENDS") @db.VarChar(7) // FRIENDS | FAMILY
+  ownerPlayerId  String    @db.Uuid
+  createdAt      DateTime  @default(now()) @db.Timestamptz
   // Planet (design v5): NULL theme = picked from the id (src/lib/planet/themes.ts).
-  planetTheme   String?   @db.VarChar(16)
-  planetLevel   Int       @default(1) @db.SmallInt
-  planetXp      Int       @default(0)
+  planetTheme    String?   @db.VarChar(16)
+  planetLevel    Int       @default(1) @db.SmallInt
+  planetXp       Int       @default(0)
   // posX/Y/Z, posChangedAt: old random coordinates, no longer read or written (A1, 20270106090000).
   // A group is where the body of its current stage is: src/lib/journey/ship-position.ts.
-  posX          Int?      @db.SmallInt
-  posY          Int?      @db.SmallInt
-  posZ          Int?      @db.SmallInt
-  posChangedAt  DateTime? @db.Timestamptz
-  onMap         Boolean   @default(false) // friend groups only
-  planetGreeting String? @db.VarChar(120) // S1 · N11: the line visitors read
+  posX           Int?      @db.SmallInt
+  posY           Int?      @db.SmallInt
+  posZ           Int?      @db.SmallInt
+  posChangedAt   DateTime? @db.Timestamptz
+  onMap          Boolean   @default(false) // friend groups only
+  planetGreeting String?   @db.VarChar(120) // S1 · N11: the line visitors read
 
-  owner   Player              @relation(fields: [ownerPlayerId], references: [id], onDelete: Cascade)
-  members FriendGroupMember[]
-  invites FriendGroupInvite[]
+  owner          Player               @relation(fields: [ownerPlayerId], references: [id], onDelete: Cascade)
+  members        FriendGroupMember[]
+  invites        FriendGroupInvite[]
   planetWeeks    GroupPlanetWeek[]
   planetLevelUps GroupPlanetLevelUp[]
   planetLog      GroupPlanetLog[]
@@ -1249,7 +1250,6 @@ model StoryBadge {
   @@id([playerId, badge])
 }
 
-
 // ── S4 Tiến sĩ xác nhận game: thêm model của S4 ngay dưới dòng này ──
 
 // S4 · docs/nghiep-vu/17-tien-si-xac-nhan-game.md. User ids are plain columns
@@ -1664,4 +1664,17 @@ model Feedback {
 
   @@index([createdAt(sort: Desc)], name: "idx_feedback_created")
   @@index([senderKey, createdAt], name: "idx_feedback_sender")
+}
+
+/// Điện thoại của Chíp: one answer per player per day (a or b), final. Only for "x% chose like you".
+model ChipChoice {
+  playerId  String   @db.Uuid
+  day       Int      @db.SmallInt
+  choice    String   @db.Char(1) // a | b
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day])
+  @@index([day, choice], name: "idx_chip_choice_day")
 }

@@ -215,6 +215,43 @@ for (const engine of ENGINES) {
                     }
                 });
 
+                test("Chíp's phone: a dot on Chíp's button, an answer brings the reply and today's game, and it is kept", async () => {
+                    const { page, context, errors } = await phonePage(browser, phone);
+                    try {
+                        await page.emulateMedia({ reducedMotion: 'reduce' });
+                        await open(page, '/');
+                        await page.getByTestId('chip-dot').waitFor({ timeout: 10_000 });
+                        await open(page, '/chip');
+                        const choices = page.getByTestId('chip-choices');
+                        await choices.waitFor({ timeout: 10_000 });
+                        const buttons = choices.getByRole('button');
+                        assert.equal(await buttons.count(), 2, 'two answers');
+                        for (const b of await buttons.all()) {
+                            const box = await b.boundingBox();
+                            assert.ok(box && box.height >= 44, 'answer buttons are thumb-sized');
+                        }
+                        await buttons.first().click();
+                        await page.getByTestId('chip-mission').waitFor({ timeout: 10_000 });
+                        await page.getByTestId('chip-end').waitFor({ timeout: 10_000 });
+                        assert.equal(await page.getByTestId('chip-choices').count(), 0, 'the answer is final');
+                        // Kept on the device: after a reload, no question again today, no dot.
+                        await page.reload();
+                        await page.getByTestId('chip-end').waitFor({ timeout: 10_000 });
+                        assert.equal(await page.getByTestId('chip-choices').count(), 0);
+                        await open(page, '/');
+                        await page.getByTestId('chat-open').waitFor();
+                        assert.equal(await page.getByTestId('chip-dot').count(), 0, 'no dot once today is read');
+                        const probe = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+                        assert.ok(probe);
+                        assert.deepEqual(errors, [], 'uncaught JavaScript errors');
+                    } catch (error) {
+                        await shotOnFailure(page, `${engine}-${phone.name}-chip`);
+                        throw error;
+                    } finally {
+                        await context.close();
+                    }
+                });
+
                 test('chat with Chíp: no keyboard on open, and the whole panel stays above the keyboard', async () => {
                     const { page, context, errors } = await phonePage(browser, phone);
                     try {

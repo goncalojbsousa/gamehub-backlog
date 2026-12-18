@@ -5700,6 +5700,14 @@ const pt: Catalogue = {
         "Ligue os números 1→25",
     "owngame.g9k-gap-chuoi.title":
         "Dobre a corrente",
+    "seo.chip.title":
+        "O telefone do Chíp: 7 dias explorando a Terra",
+    "seo.chip.description":
+        "Uma mensagem por dia do Chíp, o robô navegador: histórias reais sobre vento, chuva e estações; escolha uma resposta e jogue um joguinho. Grátis.",
+    "chip.open":
+        "Mensagens do Chíp",
+    "chip.new":
+        "Nova",
 };
 
 export default pt;

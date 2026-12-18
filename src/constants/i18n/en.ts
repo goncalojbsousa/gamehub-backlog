@@ -5700,6 +5700,14 @@ const en: Catalogue = {
         "Connect 1→25",
     "owngame.g9k-gap-chuoi.title":
         "Chain Fold",
+    "seo.chip.title":
+        "Chíp’s phone: 7 days exploring Earth",
+    "seo.chip.description":
+        "One message a day from Chíp, the navigator robot: true stories about wind, rain and seasons, pick an answer, then play a short game. Free.",
+    "chip.open":
+        "Messages from Chíp",
+    "chip.new":
+        "New",
 };
 
 export default en;

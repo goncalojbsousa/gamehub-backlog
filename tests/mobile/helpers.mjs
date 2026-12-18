@@ -29,6 +29,8 @@ export const PAGES = [
     '/journey/system/lab',
     '/games',
     '/daily',
+    // Điện thoại của Chíp: chat bubbles, answer buttons, mission card.
+    '/chip',
     '/leaderboard',
     '/friends',
     '/family',

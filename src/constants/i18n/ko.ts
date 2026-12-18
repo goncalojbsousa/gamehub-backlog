@@ -5700,6 +5700,14 @@ const ko: Catalogue = {
         "숫자 잇기 1→25",
     "owngame.g9k-gap-chuoi.title":
         "사슬 접기",
+    "seo.chip.title":
+        "Chíp의 휴대폰: 지구 탐험 7일",
+    "seo.chip.description":
+        "항해사 로봇 Chíp이 매일 보내는 메시지: 바람, 비, 계절에 관한 진짜 이야기를 읽고 답을 고른 뒤 짧은 게임을 해 보세요. 무료.",
+    "chip.open":
+        "Chíp의 메시지",
+    "chip.new":
+        "새 메시지",
 };
 
 export default ko;

@@ -5700,6 +5700,14 @@ const hi: Catalogue = {
         "संख्याएँ जोड़ें 1→25",
     "owngame.g9k-gap-chuoi.title":
         "चेन मोड़ो",
+    "seo.chip.title":
+        "Chíp का फ़ोन: 7 दिन पृथ्वी की खोज",
+    "seo.chip.description":
+        "नेविगेटर रोबोट Chíp से हर दिन एक संदेश: हवा, बारिश और मौसम की सच्ची बातें, एक जवाब चुनें, फिर एक छोटा गेम खेलें। मुफ़्त।",
+    "chip.open":
+        "Chíp के संदेश",
+    "chip.new":
+        "नया",
 };
 
 export default hi;

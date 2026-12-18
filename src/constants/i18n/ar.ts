@@ -5700,6 +5700,14 @@ const ar: Catalogue = {
         "صِل الأرقام 1→25",
     "owngame.g9k-gap-chuoi.title":
         "طيّ السلسلة",
+    "seo.chip.title":
+        "هاتف Chíp: 7 أيام لاكتشاف الأرض",
+    "seo.chip.description":
+        "رسالة كل يوم من Chíp، الروبوت الملاح: حقائق عن الرياح والمطر والفصول، اختر إجابة ثم العب لعبة قصيرة. مجانًا.",
+    "chip.open":
+        "رسائل Chíp",
+    "chip.new":
+        "جديد",
 };
 
 export default ar;

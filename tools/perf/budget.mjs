@@ -34,6 +34,8 @@ const BUDGETS = {
     // "Mùa Giáng Sinh": SVG lamps and text, the share sheet only on "Chia sẻ".
     '/events/mua-giang-sinh/page': 220,
     '/daily/page': 250,
+    // Điện thoại của Chíp (18/12/2026): chat page, script in vi/en, the other ten languages load when chosen.
+    '/chip/page': 215,
     // Bảng xếp hạng: server-rendered cards, no board script on this page.
     '/leaderboard/page': 230,
     '/games/v/[list]/[sort]/[page]/page': 240,

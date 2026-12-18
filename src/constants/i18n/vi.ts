@@ -5702,6 +5702,14 @@ const vi = {
         "Nối số 1→25",
     "owngame.g9k-gap-chuoi.title":
         "Gấp chuỗi",
+    "seo.chip.title":
+        "Điện thoại của Chíp: 7 ngày khám phá Trái Đất",
+    "seo.chip.description":
+        "Mỗi ngày một tin nhắn từ Chíp, robot hoa tiêu: chuyện thật về gió, mưa, các mùa, chọn câu trả lời rồi chơi một game nhỏ. Miễn phí.",
+    "chip.open":
+        "Tin nhắn của Chíp",
+    "chip.new":
+        "Tin mới",
 };
 
 export type TranslationKey = keyof typeof vi;

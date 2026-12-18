@@ -5700,6 +5700,14 @@ const zh: Catalogue = {
         "数字连线 1→25",
     "owngame.g9k-gap-chuoi.title":
         "折叠链条",
+    "seo.chip.title":
+        "Chíp 的手机：7 天探索地球",
+    "seo.chip.description":
+        "导航机器人 Chíp 每天发来一条消息：关于风、雨和季节的真实故事，选一个回答，再玩一个小游戏。免费。",
+    "chip.open":
+        "Chíp 的消息",
+    "chip.new":
+        "新消息",
 };
 
 export default zh;

@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { Mascot } from './mascot';
+import { hasNewChipMessage, readChipState } from '@/src/lib/chip/state';
+import { vnDay } from '@/src/lib/player/ids';
 
 /** The panel is downloaded on the first tap, never before. */
 const ChatPanel = dynamic(() => import('./chat-panel').then((m) => m.ChatPanel), { ssr: false });
@@ -25,6 +27,8 @@ export function ChatLauncher() {
     const [open, setOpen] = useState(false);
     const [loaded, setLoaded] = useState(false);
     const [tucked, setTucked] = useState(false);
+    // A small dot while Chíp's message of the day is waiting (/chip), like a phone.
+    const [unread, setUnread] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
 
     // Out of the way while reading down a page (it sat on the right edge of
@@ -58,6 +62,8 @@ export function ChatLauncher() {
     // A new page closes the panel: a game picked from it opens in full.
     useEffect(() => setOpen(false), [pathname]);
 
+    useEffect(() => setUnread(!pathname.startsWith('/chip') && hasNewChipMessage(readChipState(), vnDay())), [pathname]);
+
     if (HIDDEN.some((re) => re.test(pathname))) return null;
 
     return (
@@ -73,10 +79,17 @@ export function ChatLauncher() {
                         tucked ? 'pointer-events-none translate-y-24 opacity-0 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100' : ''
                     }`}
                 >
-                    <Mascot size={44} />
+                    <span className="relative">
+                        <Mascot size={44} />
+                        {unread ? (
+                            <span data-testid="chip-dot" className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-color_sec bg-rose-500">
+                                <span className="sr-only">{t('chip.new')}</span>
+                            </span>
+                        ) : null}
+                    </span>
                     <span className="sr-only text-sm font-semibold text-color_text sm:not-sr-only">{t('chat.open')}</span>
                 </button>
-            {loaded && <ChatPanel open={open} onClose={close} />}
+            {loaded && <ChatPanel open={open} onClose={close} chipNew={unread} />}
         </>
     );
 }
