@@ -94,16 +94,17 @@ export function UniverseView() {
         if (window.matchMedia('(max-width: 1023px)').matches) document.getElementById('uv-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
-    if (status === 'loading') return null;
+    // While the session loads, lay out the guest view unseen so the footer does not jump (CLS, L7).
+    const sessionLoading = status === 'loading';
 
     return (
-        <div className="container mx-auto max-w-6xl px-4 py-6">
+        <div className={`container mx-auto max-w-6xl px-4 py-6${sessionLoading ? ' invisible' : ''}`} aria-hidden={sessionLoading || undefined}>
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('universe.title')}</h1>
             <p className="mt-1 max-w-3xl text-sm text-color_text_sec">{t('j4.universe.intro')}</p>
 
             {road === false ? null : (
                 <div className="mt-4">
-                    {road ? <StageRoad stops={road.stops} ships={road.ships} /> : <div aria-busy="true" className="h-[420px] animate-pulse rounded-2xl bg-color_sec sm:h-[300px] lg:h-[200px]" />}
+                    {road ? <StageRoad stops={road.stops} ships={road.ships} /> : <div aria-busy="true" className="h-[532px] animate-pulse rounded-2xl bg-color_sec sm:h-[326px] lg:h-[262px]" />}
                 </div>
             )}
 

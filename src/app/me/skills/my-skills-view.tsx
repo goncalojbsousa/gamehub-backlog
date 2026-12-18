@@ -13,7 +13,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { SKILL_PLAN_TERMS, recentWeeks, type SkillReport, type SkillSeries } from '@/src/lib/player/skillMeta';
-import { cardImageUrl } from '@/src/data/playcombo';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { ownGames, playPath } from '@/src/data/own-games';
 import type { TranslationKey } from '@/src/constants/translations';
 
@@ -128,7 +128,7 @@ export function MySkillsView() {
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
                                             <img src={cardImageUrl(g.image, 320)} alt="" loading="lazy" decoding="async" width={320} height={240} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
                                         </span>
-                                        <span className="mt-1 line-clamp-2 block text-xs font-medium text-color_text">{g.title}</span>
+                                        <span className="mt-1 line-clamp-2 block text-xs font-medium text-color_text">{gameTitle(g, t)}</span>
                                     </Link>
                                 </li>
                             ))}

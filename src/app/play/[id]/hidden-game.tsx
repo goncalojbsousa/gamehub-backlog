@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
-import { cardImageUrl } from '@/src/data/playcombo';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 
 /**
  * A2 · `/play/[id]` for a game that is off the shelf: say so and offer three
@@ -28,7 +28,7 @@ export function HiddenGame({ suggestions, removed = false, lore = false }: { sug
                                     <Link href={`/play/${s.id}`} className="block overflow-hidden rounded-lg border border-border_detail bg-color_sec text-left hover:bg-color_hover">
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img src={cardImageUrl(s.image, 300)} alt="" width={300} height={225} className="aspect-[4/3] w-full object-cover" />
-                                        <span className="block truncate px-3 py-2 text-sm font-medium text-color_text">{s.title}</span>
+                                        <span className="block truncate px-3 py-2 text-sm font-medium text-color_text">{gameTitle(s, t)}</span>
                                     </Link>
                                 </li>
                             ))}

@@ -5,7 +5,7 @@ import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { useLanguage } from "@/src/context/languageContext";
 import Link from "next/link";
-import { cardImageUrl, categoryLabel, type PlayComboGame } from '@/src/data/playcombo';
+import { cardImageUrl, categoryLabel, type PlayComboGame, gameTitle } from '@/src/data/playcombo';
 import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
 import type { GamePlan } from '@/src/lib/gamePlanIntent';
 import { PlayNow } from '@/src/components/home/play-now';
@@ -143,7 +143,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                                                             draggable={false}
                                                         />
                                                         <span className="line-clamp-2 block px-2 py-2 text-sm font-semibold text-color_text">
-                                                            {game.title}
+                                                            {gameTitle(game, t)}
                                                         </span>
                                                     </Link>
                                                 </li>

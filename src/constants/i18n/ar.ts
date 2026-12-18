@@ -5668,6 +5668,38 @@ const ar: Catalogue = {
         "ملاحظاتك",
     "about.feedbackButton":
         "أرسل ملاحظاتك",
+    "owngame.g9k-lat-the.title":
+        "بطاقات الذاكرة",
+    "owngame.g9k-tinh-nham.title":
+        "حساب ذهني في 60 ثانية",
+    "owngame.g9k-2048.title":
+        "دمج الأرقام 2048",
+    "owngame.g9k-cham-nhanh.title":
+        "نقرة سريعة",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "كاسحة الثلج",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "مبارزة كرات الثلج",
+    "owngame.g9k-xay-thap.title":
+        "بناء البرج",
+    "owngame.g9k-ban-sao.title":
+        "إطلاق النجوم في الدائرة",
+    "owngame.g9k-sudoku.title":
+        "سودوكو بأربعة مستويات",
+    "owngame.g9k-o-an-quan.title":
+        "أو آن كوان (المنقلة الفيتنامية)",
+    "owngame.g9k-co-caro.title":
+        "غوموكو (خمسة في صف)",
+    "owngame.g9k-xep-bi.title":
+        "خمس كرات في صف",
+    "owngame.g9k-ran-san-moi.title":
+        "الثعبان",
+    "owngame.g9k-do-min.title":
+        "كاسحة الألغام",
+    "owngame.g9k-noi-so.title":
+        "صِل الأرقام 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "طيّ السلسلة",
 };
 
 export default ar;

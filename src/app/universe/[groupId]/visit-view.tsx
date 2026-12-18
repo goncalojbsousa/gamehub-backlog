@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { FaFlag, FaHeart } from 'react-icons/fa';
 import { useLanguage } from '@/src/context/languageContext';
+import { gameTitle } from '@/src/data/playcombo';
 import type { TranslationKey } from '@/src/constants/translations';
 import { PlanetStage } from '@/src/components/planet/planet-stage';
 import { PLANET_THEMES, groupPlanetTheme } from '@/src/lib/planet/themes';
@@ -155,7 +156,7 @@ export function VisitView({ id }: { id: string }) {
                                     {/* Catalogue covers come from the game hosts at their own size. */}
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={g.image} alt="" loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-slate-800 object-cover" />
-                                    <span className="block truncate px-2 py-2 text-sm font-semibold text-color_text">{g.title}</span>
+                                    <span className="block truncate px-2 py-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
                                 </Link>
                             </li>
                         ))}

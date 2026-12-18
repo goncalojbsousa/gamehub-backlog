@@ -15,7 +15,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { cardImageUrl, type PlayComboGame } from '@/src/data/playcombo';
+import { cardImageUrl, type PlayComboGame, gameTitle } from '@/src/data/playcombo';
 import { playPath } from '@/src/data/own-games';
 import { clockText, daysUntilStart, eventDays, eventPhase, nextVnMidnight, splitDuration, vnDayStart, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
@@ -153,7 +153,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                                         />
                                     </span>
-                                    <span className="mt-1.5 block truncate text-xs font-medium text-zinc-200 group-hover:text-white">{g.title}</span>
+                                    <span className="mt-1.5 block truncate text-xs font-medium text-zinc-200 group-hover:text-white">{gameTitle(g, t)}</span>
                                 </Link>
                             </li>
                         ))}

@@ -5668,6 +5668,38 @@ const ru: Catalogue = {
         "Отзыв",
     "about.feedbackButton":
         "Оставить отзыв",
+    "owngame.g9k-lat-the.title":
+        "Карточки на память",
+    "owngame.g9k-tinh-nham.title":
+        "Счёт в уме за 60 секунд",
+    "owngame.g9k-2048.title":
+        "2048: соедини числа",
+    "owngame.g9k-cham-nhanh.title":
+        "Быстрое касание",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "Снегоуборщик",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "Снежная дуэль",
+    "owngame.g9k-xay-thap.title":
+        "Строим башню",
+    "owngame.g9k-ban-sao.title":
+        "Звёзды по кругу",
+    "owngame.g9k-sudoku.title":
+        "Судоку: 4 уровня",
+    "owngame.g9k-o-an-quan.title":
+        "О ан куан (вьетнамская манкала)",
+    "owngame.g9k-co-caro.title":
+        "Гомоку (пять в ряд)",
+    "owngame.g9k-xep-bi.title":
+        "Пять шаров в ряд",
+    "owngame.g9k-ran-san-moi.title":
+        "Змейка",
+    "owngame.g9k-do-min.title":
+        "Сапёр",
+    "owngame.g9k-noi-so.title":
+        "Соедини числа 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "Сложи цепочку",
 };
 
 export default ru;

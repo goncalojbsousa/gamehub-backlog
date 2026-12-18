@@ -193,6 +193,16 @@ export function categoryLabel(
     return isTranslationKey(key) ? t(key) : (PLAYCOMBO_CATEGORIES.find((category) => category.id === id)?.label ?? id);
 }
 
+/**
+ * The name a player sees for a game. Game9K's own games carry a translated
+ * name (owngame.<id>.title); every other game keeps its source title, and so
+ * do URLs, metadata and shares, which stay in the catalogue's language.
+ */
+export function gameTitle(game: { id?: string; slug?: string; title: string }, t: (key: TranslationKey) => string): string {
+    const key = `owngame.${game.id ?? game.slug}.title`;
+    return isTranslationKey(key) ? t(key) : game.title;
+}
+
 /** Rewrites the source thumbnails to a width that matches the card slot. */
 export function cardImageUrl(image: string, width = 260): string {
     if (!image) return '';

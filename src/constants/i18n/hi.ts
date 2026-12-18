@@ -5668,6 +5668,38 @@ const hi: Catalogue = {
         "सुझाव दें",
     "about.feedbackButton":
         "सुझाव भेजें",
+    "owngame.g9k-lat-the.title":
+        "मेमोरी कार्ड",
+    "owngame.g9k-tinh-nham.title":
+        "60 सेकंड मानसिक गणित",
+    "owngame.g9k-2048.title":
+        "2048 नंबर मर्ज",
+    "owngame.g9k-cham-nhanh.title":
+        "झटपट टैप",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "बर्फ हटाने वाली गाड़ी",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "स्नोबॉल मुकाबला",
+    "owngame.g9k-xay-thap.title":
+        "टावर बनाओ",
+    "owngame.g9k-ban-sao.title":
+        "घेरे में तारे निशाना",
+    "owngame.g9k-sudoku.title":
+        "सुडोकू: 4 स्तर",
+    "owngame.g9k-o-an-quan.title":
+        "ओ आन क्वान (वियतनामी मंकाला)",
+    "owngame.g9k-co-caro.title":
+        "गोमोकू (पाँच एक पंक्ति में)",
+    "owngame.g9k-xep-bi.title":
+        "एक रंग की 5 गेंदें",
+    "owngame.g9k-ran-san-moi.title":
+        "सांप का खेल",
+    "owngame.g9k-do-min.title":
+        "माइनस्वीपर",
+    "owngame.g9k-noi-so.title":
+        "संख्याएँ जोड़ें 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "चेन मोड़ो",
 };
 
 export default hi;

@@ -5668,6 +5668,38 @@ const pt: Catalogue = {
         "Sugestões",
     "about.feedbackButton":
         "Enviar sugestão",
+    "owngame.g9k-lat-the.title":
+        "Cartas da memória",
+    "owngame.g9k-tinh-nham.title":
+        "Cálculo mental em 60 segundos",
+    "owngame.g9k-2048.title":
+        "Junte os números 2048",
+    "owngame.g9k-cham-nhanh.title":
+        "Toque rápido",
+    "owngame.g9k-xe-ui-tuyet.title":
+        "Limpa-neve",
+    "owngame.g9k-dau-phao-tuyet.title":
+        "Duelo de bolas de neve",
+    "owngame.g9k-xay-thap.title":
+        "Construa a torre",
+    "owngame.g9k-ban-sao.title":
+        "Tiro às estrelas no círculo",
+    "owngame.g9k-sudoku.title":
+        "Sudoku em 4 níveis",
+    "owngame.g9k-o-an-quan.title":
+        "O An Quan (mancala vietnamita)",
+    "owngame.g9k-co-caro.title":
+        "Gomoku (cinco em linha)",
+    "owngame.g9k-xep-bi.title":
+        "Cinco bolas em linha",
+    "owngame.g9k-ran-san-moi.title":
+        "Jogo da cobrinha",
+    "owngame.g9k-do-min.title":
+        "Campo minado",
+    "owngame.g9k-noi-so.title":
+        "Ligue os números 1→25",
+    "owngame.g9k-gap-chuoi.title":
+        "Dobre a corrente",
 };
 
 export default pt;

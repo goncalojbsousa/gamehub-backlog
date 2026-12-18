@@ -4,6 +4,7 @@ import { playHref } from '@/src/components/play/play-extras';
 import Link from "next/link";
 import { cardImageUrl, categoryLabel } from "@/src/data/playcombo";
 import { useLanguage } from "@/src/context/languageContext";
+import { gameTitle } from '@/src/data/playcombo';
 import type { PlayComboGame } from "@/src/data/playcombo";
 
 interface ArcadeSearchResultsProps {
@@ -37,7 +38,7 @@ export const ArcadeSearchResults: React.FC<ArcadeSearchResultsProps> = ({ games 
                         />
                         <span className="flex min-w-0 flex-col">
                             <span className="truncate text-sm font-medium leading-tight text-color_text">
-                                {game.title}
+                                {gameTitle(game, t)}
                             </span>
                             <span className="mt-1 text-xs text-color_text_sec">
                                 {categoryLabel(game.category, t)}
