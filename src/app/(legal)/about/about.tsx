@@ -6,32 +6,10 @@ import { Manifesto } from "@/src/components/manifesto";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
 import Link from "next/link";
+import { useAboutCopy } from "./copy";
 
 const REASONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
-/** For investors and partners: what exists and what is planned, kept apart. Vietnamese and English only. */
-const INVESTORS = {
-    vi: {
-        title: 'Dành cho nhà đầu tư và đối tác',
-        points: [
-            ['Đang chạy thật', '{count} game chơi ngay, 12 ngôn ngữ, điểm chất lượng tính từ lượt chơi thật và cổng studio từ khâu gửi game đến khâu duyệt.'],
-            ['Lý do để quay lại', 'Một tiến trình chung cho mọi game: cấp độ, kỹ năng, chuỗi ngày, nhóm bạn. Chơi game nào cũng được cộng.'],
-            ['Khó thay bằng cổng khác', 'Cả nhà cùng một nhóm, cha mẹ có nhãn tuổi và giới hạn giờ chơi theo luật Việt Nam.'],
-            ['Doanh thu', 'Hiện chưa thu tiền người chơi. Studio có thể đưa kế hoạch từng phiên bản lên Launchpad. Đang chuẩn bị: chia doanh thu với studio và nhận tiền ủng hộ qua đơn vị có giấy phép.'],
-        ],
-        note: 'Chúng tôi không đăng số người dùng ước đoán; số liệu thật gửi theo yêu cầu qua email bên dưới. Trang này chỉ để giới thiệu, không phải lời chào bán chứng khoán.',
-    },
-    en: {
-        title: 'For investors and partners',
-        points: [
-            ['Running today', '{count} instant-play games, 12 languages, a quality score built from real play, and a studio portal from submission to review.'],
-            ['A reason to come back', 'One progress record for every game: levels, skills, streaks and friend groups. Whatever you play counts.'],
-            ['Hard to swap for another portal', 'The family shares one group, and parents get age labels and the play-time limits set by Vietnamese law.'],
-            ['Revenue', 'Players are not charged today. Studios can already publish version plans on the Launchpad. In preparation: revenue sharing with studios, and taking support through a licensed payment provider.'],
-        ],
-        note: 'We do not publish estimated user numbers; real figures are sent on request through the email below. This page is an introduction, not an offer of securities.',
-    },
-};
 
 /**
  * AboutPage component - Displays information about the Game9K platform
@@ -42,7 +20,7 @@ const INVESTORS = {
  */
 export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
     const { t, locale } = useLanguage();
-    const c = locale.startsWith('vi') ? INVESTORS.vi : INVESTORS.en;
+    const c = useAboutCopy();
 
     // Background styling with gradient overlay and background image
     const mainStyle = {
@@ -99,7 +77,7 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
 
                         {/* Three readers, three next steps. */}
                         <div className="flex flex-wrap justify-center gap-3">
-                            <Link href="/play" className="rounded-lg bg-color_reverse px-5 py-3 font-semibold text-color_main hover:opacity-90">{t('play.nav')}</Link>
+                            <Link href="/play" className="rounded-lg bg-color_accent px-5 py-3 font-semibold text-white dark:text-background hover:opacity-90">{t('play.nav')}</Link>
                             <Link href="/parents" className="rounded-lg border border-border_detail bg-color_sec px-5 py-3 font-semibold text-color_text hover:bg-color_hover">{t('footer.forParents')}</Link>
                             <Link href="/studio" className="rounded-lg border border-border_detail bg-color_sec px-5 py-3 font-semibold text-color_text hover:bg-color_hover">{t('footer.forStudios')}</Link>
                         </div>
@@ -116,7 +94,7 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                             </dl>
                             <p className="mt-6 text-sm text-color_text_sec">
                                 {c.note}{' '}
-                                <Link href="/launchpad" className="text-color_accent underline">Launchpad</Link>{' · '}
+                                <Link href="/launchpad" className="text-color_accent underline">{t('footer.launchpad')}</Link>{' · '}
                                 <Link href="/roadmap" className="text-color_accent underline">{t('footer.roadmap')}</Link>
                             </p>
                         </section>

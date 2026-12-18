@@ -1,5 +1,6 @@
-/** Wording of the Playground, in Vietnamese and English (other languages read the English). */
+/** Wording of the Playground, in Vietnamese and English in the page; the other ten languages in copy-locales/, loaded when chosen. */
 import { useLanguage } from '@/src/context/languageContext';
+import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 
 const vi = {
     open: 'Mở',
@@ -325,9 +326,24 @@ const en: typeof vi = {
     },
 };
 
+export type PlaygroundCopy = typeof vi;
+
+const loaders: CopyLoaders<PlaygroundCopy> = {
+    zh: () => import('./copy-locales/zh'),
+    es: () => import('./copy-locales/es'),
+    hi: () => import('./copy-locales/hi'),
+    ar: () => import('./copy-locales/ar'),
+    fr: () => import('./copy-locales/fr'),
+    pt: () => import('./copy-locales/pt'),
+    ru: () => import('./copy-locales/ru'),
+    ja: () => import('./copy-locales/ja'),
+    ko: () => import('./copy-locales/ko'),
+    it: () => import('./copy-locales/it'),
+};
+
 export function usePlaygroundCopy() {
     const { locale } = useLanguage();
-    return locale.startsWith('vi') ? vi : en;
+    return usePageCopy(locale, vi, en, loaders);
 }
 
 export function put(text: string, n: number | string): string {

@@ -1,5 +1,6 @@
-/** Wording of the Launchpad, in Vietnamese and English (other languages read the English). */
+/** Wording of the Launchpad, in Vietnamese and English in the page; the other ten languages in copy-locales/, loaded when chosen. */
 import { useLanguage } from '@/src/context/languageContext';
+import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 import type { AdminAction, Funding, MilestoneStatus, RoundStatus } from '@/src/lib/launchpad/rules';
 
 const vi = {
@@ -228,7 +229,23 @@ const en: typeof vi = {
     adPayHint: 'Milestone met: pay {percent}% of the budget ({amount}) under the contract, if sponsored. This page moves no money.',
 };
 
+export type LaunchpadCopy = typeof vi;
+
+const loaders: CopyLoaders<LaunchpadCopy> = {
+    zh: () => import('./copy-locales/zh'),
+    es: () => import('./copy-locales/es'),
+    hi: () => import('./copy-locales/hi'),
+    ar: () => import('./copy-locales/ar'),
+    fr: () => import('./copy-locales/fr'),
+    pt: () => import('./copy-locales/pt'),
+    ru: () => import('./copy-locales/ru'),
+    ja: () => import('./copy-locales/ja'),
+    ko: () => import('./copy-locales/ko'),
+    it: () => import('./copy-locales/it'),
+};
+
 export function useLaunchpadCopy() {
     const { locale } = useLanguage();
-    return { c: locale === 'vi' ? vi : en, locale, vnd: (n: number) => `${n.toLocaleString(locale)} ₫`, date: (iso: string) => new Date(iso).toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }) };
+    const c = usePageCopy(locale, vi, en, loaders);
+    return { c, locale, vnd: (n: number) => `${n.toLocaleString(locale)} ₫`, date: (iso: string) => new Date(iso).toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }) };
 }
