@@ -88,7 +88,7 @@ const nextConfig = {
             // B4: the Explorer Passport now lives on the level page.
             { source: '/passport', destination: '/gamification#badges', permanent: true },
             ...MOVED.map(([source, destination]) => ({ source, destination, permanent: true })),
-            // 17/12/2026: no more PC/console (IGDB) lists; only the home page keeps "Game đáng chờ".
+            // 17/12/2026: no more PC/console lists; the home page's "Game đáng chờ" shelf went on 18/12/2026.
             { source: '/pc', destination: '/', permanent: true },
             { source: '/pc/:list*', destination: '/', permanent: true },
             ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${id}`, destination: `/play/${slug}`, permanent: true })),

@@ -39,8 +39,6 @@ const es: Catalogue = {
         "Hoja de ruta",
     "footer.rights":
         "Todos los derechos reservados.",
-    "footer.poweredBy":
-        "Los datos de juegos son proporcionados por",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const es: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "API para obtener el estado de un juego por usuario",
     "roadmap.item.beta-5.features.2":
-        "Integración de datos de IGDB para los listados",
+        "Integración de datos de juegos para los listados",
     "roadmap.item.beta-5.features.3":
         "Componente de tarjeta de juego reutilizable",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const es: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "Optimización de la conexión a la base de datos",
     "roadmap.item.beta-2.fixes.1":
-        "Correcciones de despliegue y del proxy de IGDB",
+        "Correcciones de despliegue y del proxy de datos de juegos",
     "roadmap.item.beta-2.fixes.2":
         "Autorrelleno del estado en la ventana",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const es: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "Barra de navegación adaptable",
     "roadmap.item.beta-1.features.3":
-        "Buscador de juegos integrado con la API de IGDB",
+        "Buscador de juegos integrado con una fuente de datos de juegos",
     "roadmap.item.beta-1.features.4":
         "Página de detalles del juego",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const es: Catalogue = {
         "Error inesperado al desvincular Steam.",
     "settings.steamAlreadyLinked":
         "Esta cuenta de Steam ya está vinculada a otra cuenta.",
-    "gameinfo.ratings":
-        "Puntuaciones",
-    "gameinfo.igdbCommunity":
-        "Comunidad de IGDB",
-    "gameinfo.igdbCritics":
-        "Crítica de IGDB",
-    "gameinfo.igdbRating":
-        "Puntuación IGDB",
     "gameinfo.userReviews":
         "Reseñas de usuarios",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const es: Catalogue = {
         "Jugar",
     "play.sourceArcade":
         "Game9K, se ejecuta en los servidores del editor",
-    "play.sourceIgdb":
-        "Fuente: IGDB — juegos que sigues en tu lista",
     "play.searchPlaceholder":
         "Buscar juegos instantáneos...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const es: Catalogue = {
         "Por categoría",
     "home.allGames":
         "Todos los juegos",
-    "home.awaited":
-        "Juegos muy esperados (Próximamente)",
     "share.title":
         "Compartir",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const es: Catalogue = {
         "Cerdo · Fortuna de flor de durazno",
     "play.science.lead":
         "Este juego es un modelo para aprender. Si quieres ayudar a la investigación real, prueba:",
+    "footer.randomGame":
+        "Juego al azar",
+    "footer.backToTop":
+        "Volver arriba",
 };
 
 export default es;

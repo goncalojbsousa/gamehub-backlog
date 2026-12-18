@@ -41,8 +41,6 @@ const vi = {
         "Lộ trình",
     "footer.rights":
         "Bảo lưu mọi quyền.",
-    "footer.poweredBy":
-        "Dữ liệu game được cung cấp bởi",
     "home.title":
         "Game9K",
     "home.trending":
@@ -388,7 +386,7 @@ const vi = {
     "roadmap.item.beta-5.features.1":
         "API lấy trạng thái game theo người dùng",
     "roadmap.item.beta-5.features.2":
-        "Tích hợp dữ liệu IGDB cho danh sách game",
+        "Tích hợp dữ liệu game cho danh sách game",
     "roadmap.item.beta-5.features.3":
         "Thành phần thẻ game dùng lại được",
     "roadmap.item.beta-5.features.4":
@@ -450,7 +448,7 @@ const vi = {
     "roadmap.item.beta-2.improvements.3":
         "Tối ưu kết nối cơ sở dữ liệu",
     "roadmap.item.beta-2.fixes.1":
-        "Sửa lỗi triển khai và cấu hình proxy IGDB",
+        "Sửa lỗi triển khai và cấu hình proxy dữ liệu game",
     "roadmap.item.beta-2.fixes.2":
         "Tự động điền sẵn trạng thái trong hộp thoại",
     "roadmap.item.beta-1.title":
@@ -462,7 +460,7 @@ const vi = {
     "roadmap.item.beta-1.features.2":
         "Thanh điều hướng responsive",
     "roadmap.item.beta-1.features.3":
-        "Tìm kiếm game tích hợp IGDB API",
+        "Tìm kiếm game tích hợp nguồn dữ liệu game",
     "roadmap.item.beta-1.features.4":
         "Trang chi tiết game",
     "roadmap.item.beta-1.features.5":
@@ -507,14 +505,6 @@ const vi = {
         "Lỗi không mong muốn khi bỏ liên kết Steam.",
     "settings.steamAlreadyLinked":
         "Tài khoản Steam này đã được liên kết với tài khoản khác.",
-    "gameinfo.ratings":
-        "Điểm đánh giá",
-    "gameinfo.igdbCommunity":
-        "Cộng đồng IGDB",
-    "gameinfo.igdbCritics":
-        "Chuyên gia IGDB",
-    "gameinfo.igdbRating":
-        "Điểm IGDB",
     "gameinfo.userReviews":
         "Đánh giá của người chơi",
     "gameinfo.gameDetails":
@@ -1375,8 +1365,6 @@ const vi = {
         "Chơi ngay",
     "play.sourceArcade":
         "Game9K, game chạy từ máy chủ của nhà phát hành",
-    "play.sourceIgdb":
-        "Nguồn: IGDB — game bạn theo dõi trong to-do list",
     "play.searchPlaceholder":
         "Tìm game chơi ngay...",
     "play.noResults":
@@ -1797,8 +1785,6 @@ const vi = {
         "Theo thể loại",
     "home.allGames":
         "Toàn bộ game",
-    "home.awaited":
-        "Game đáng chờ (Sắp ra mắt)",
     "share.title":
         "Chia sẻ",
     "share.titleChallenge":
@@ -5396,6 +5382,10 @@ const vi = {
         "Hợi (Heo) · Phú Quý Đào Hoa",
     "play.science.lead":
         "Game này là mô hình để học. Muốn góp sức cho nghiên cứu thật, hãy thử:",
+    "footer.randomGame":
+        "Game ngẫu nhiên",
+    "footer.backToTop":
+        "Lên đầu trang",
 };
 
 export type TranslationKey = keyof typeof vi;

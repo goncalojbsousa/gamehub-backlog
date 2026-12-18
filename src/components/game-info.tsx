@@ -1,6 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
 import { convertUnixToDate, getCoverImageUrl } from "@/src/utils/utils";
-import { RatingCircle } from "@/src/components/rating-circle";
 import { ShareButtons } from "@/src/components/share-buttons";
 import Image from "next/image";
 import { SearchIcon } from "@/src/components/svg/search-icon";
@@ -64,59 +63,8 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
                 </div>
             )}
 
-            {/* Ratings Section */}
-            {(game.total_rating || game.aggregated_rating || game.rating) && (
-                <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
-                    <h3 className="text-color_text font-semibold mb-4 text-lg">{t('gameinfo.ratings')}</h3>
-                    <div className="space-y-4">
-                        {/* IGDB Ratings */}
-                        <div className="flex justify-center items-center space-x-6">
-                            {game.total_rating && (
-                                <div className="relative group">
-                                    <RatingCircle score={Math.round(game.total_rating)} size={50} />
-                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
-                                        <div role="tooltip" className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
-                                            {t('gameinfo.igdbCommunity')}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-                            {game.aggregated_rating && (
-                                <div className="relative group">
-                                    <RatingCircle score={Math.round(game.aggregated_rating)} size={50} />
-                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
-                                        <div role="tooltip" className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
-                                            {t('gameinfo.igdbCritics')}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-                            {game.rating && (
-                                <div className="relative group">
-                                    <RatingCircle score={Math.round(game.rating)} size={50} />
-                                    <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none pointer-coarse:hidden">
-                                        <div role="tooltip" className="bg-color_main text-color_text text-xs px-2 py-1 rounded whitespace-nowrap border border-border_detail shadow-lg">
-                                            {t('gameinfo.igdbRating')}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                        
-                        {/* User Reviews Rating (only if there are site reviews) */}
-                        {hasUserReviews && (
-                            <div className="border-t border-border_detail pt-4">
-                                <div className="flex items-center justify-center">
-                                    <GameRatingStars target={{ source: 'IGDB', gameId: game.id }} />
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                </div>
-            )}
-
-            {/* User Reviews Rating Only (only if there are site reviews) */}
-            {!game.total_rating && !game.aggregated_rating && !game.rating && hasUserReviews && (
+            {/* Site reviews only: the outside catalogue's own scores are not shown (18/12/2026). */}
+            {hasUserReviews && (
                 <div className="bg-color_sec rounded-xl p-6 shadow-lg border border-border_detail">
                     <h3 className="text-color_text font-semibold mb-4 text-lg">{t('gameinfo.userReviews')}</h3>
                     <div className="flex items-center justify-center">

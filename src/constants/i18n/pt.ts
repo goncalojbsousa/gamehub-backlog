@@ -39,8 +39,6 @@ const pt: Catalogue = {
         "Roteiro",
     "footer.rights":
         "Todos os direitos reservados.",
-    "footer.poweredBy":
-        "Os dados dos jogos são fornecidos por",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const pt: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "API para obter o estado de um jogo por utilizador",
     "roadmap.item.beta-5.features.2":
-        "Integração de dados da IGDB nas listas",
+        "Integração de dados de jogos nas listas",
     "roadmap.item.beta-5.features.3":
         "Componente de cartão de jogo reutilizável",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const pt: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "Otimização da ligação à base de dados",
     "roadmap.item.beta-2.fixes.1":
-        "Correções de implementação e do proxy IGDB",
+        "Correções de implementação e do proxy de dados de jogos",
     "roadmap.item.beta-2.fixes.2":
         "Preenchimento automático do estado na janela",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const pt: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "Barra de navegação responsiva",
     "roadmap.item.beta-1.features.3":
-        "Pesquisa de jogos integrada na API IGDB",
+        "Pesquisa de jogos integrada a uma fonte de dados de jogos",
     "roadmap.item.beta-1.features.4":
         "Página de detalhes do jogo",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const pt: Catalogue = {
         "Erro inesperado ao desvincular a Steam.",
     "settings.steamAlreadyLinked":
         "Esta conta Steam já está vinculada a outra conta.",
-    "gameinfo.ratings":
-        "Notas",
-    "gameinfo.igdbCommunity":
-        "Comunidade IGDB",
-    "gameinfo.igdbCritics":
-        "Crítica IGDB",
-    "gameinfo.igdbRating":
-        "Nota IGDB",
     "gameinfo.userReviews":
         "Avaliações dos jogadores",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const pt: Catalogue = {
         "Jogar",
     "play.sourceArcade":
         "Game9K, nos servidores da editora",
-    "play.sourceIgdb":
-        "Fonte: IGDB — jogos que você acompanha na sua lista",
     "play.searchPlaceholder":
         "Buscar jogos instantâneos...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const pt: Catalogue = {
         "Por categoria",
     "home.allGames":
         "Todos os jogos",
-    "home.awaited":
-        "Jogos aguardados (Em breve)",
     "share.title":
         "Compartilhar",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const pt: Catalogue = {
         "Porco · Fortuna em flor de pessegueiro",
     "play.science.lead":
         "Este jogo é um modelo para aprender. Para ajudar a pesquisa de verdade, experimente:",
+    "footer.randomGame":
+        "Jogo aleatório",
+    "footer.backToTop":
+        "Voltar ao topo",
 };
 
 export default pt;

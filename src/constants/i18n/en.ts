@@ -39,8 +39,6 @@ const en: Catalogue = {
         "Roadmap",
     "footer.rights":
         "All rights reserved.",
-    "footer.poweredBy":
-        "Games data is powered by",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const en: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "API to get game status by user",
     "roadmap.item.beta-5.features.2":
-        "IGDB data integration for game listings",
+        "Game data integration for game listings",
     "roadmap.item.beta-5.features.3":
         "Reusable game card component",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const en: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "Database connection optimization",
     "roadmap.item.beta-2.fixes.1":
-        "Deploy fixes and IGDB proxy configuration",
+        "Deploy fixes and game data proxy configuration",
     "roadmap.item.beta-2.fixes.2":
         "Auto-fill game status modal",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const en: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "Responsive navbar with basic navigation",
     "roadmap.item.beta-1.features.3":
-        "Game search system integrated with IGDB API",
+        "Game search integrated with a game data source",
     "roadmap.item.beta-1.features.4":
         "Game details page",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const en: Catalogue = {
         "Unexpected error unlinking Steam.",
     "settings.steamAlreadyLinked":
         "This Steam account is already linked to another account.",
-    "gameinfo.ratings":
-        "Ratings",
-    "gameinfo.igdbCommunity":
-        "IGDB Community",
-    "gameinfo.igdbCritics":
-        "IGDB Critics",
-    "gameinfo.igdbRating":
-        "IGDB Rating",
     "gameinfo.userReviews":
         "User Reviews",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const en: Catalogue = {
         "Play",
     "play.sourceArcade":
         "Game9K, running on the publisher's servers",
-    "play.sourceIgdb":
-        "Source: IGDB — games you track in your to-do list",
     "play.searchPlaceholder":
         "Search instant games...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const en: Catalogue = {
         "By category",
     "home.allGames":
         "All games",
-    "home.awaited":
-        "Games worth waiting for (Coming soon)",
     "share.title":
         "Share",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const en: Catalogue = {
         "Pig · Peach Blossom Fortune",
     "play.science.lead":
         "This game is a model for learning. To help real research, try:",
+    "footer.randomGame":
+        "Random game",
+    "footer.backToTop":
+        "Back to top",
 };
 
 export default en;

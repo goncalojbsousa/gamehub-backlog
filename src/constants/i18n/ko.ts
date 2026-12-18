@@ -39,8 +39,6 @@ const ko: Catalogue = {
         "로드맵",
     "footer.rights":
         "모든 권리 보유.",
-    "footer.poweredBy":
-        "게임 데이터 제공",
     "home.title":
         "Game9K",
     "home.trending":
@@ -386,7 +384,7 @@ const ko: Catalogue = {
     "roadmap.item.beta-5.features.1":
         "사용자별 게임 상태 조회 API",
     "roadmap.item.beta-5.features.2":
-        "게임 목록에 IGDB 데이터 연동",
+        "게임 목록에 게임 데이터 연동",
     "roadmap.item.beta-5.features.3":
         "재사용 가능한 게임 카드 컴포넌트",
     "roadmap.item.beta-5.features.4":
@@ -448,7 +446,7 @@ const ko: Catalogue = {
     "roadmap.item.beta-2.improvements.3":
         "데이터베이스 연결 최적화",
     "roadmap.item.beta-2.fixes.1":
-        "배포와 IGDB 프록시 설정 수정",
+        "배포와 게임 데이터 프록시 설정 수정",
     "roadmap.item.beta-2.fixes.2":
         "창에서 게임 상태 자동 채우기",
     "roadmap.item.beta-1.title":
@@ -460,7 +458,7 @@ const ko: Catalogue = {
     "roadmap.item.beta-1.features.2":
         "반응형 내비게이션 바",
     "roadmap.item.beta-1.features.3":
-        "IGDB API 연동 게임 검색",
+        "게임 데이터 소스 연동 게임 검색",
     "roadmap.item.beta-1.features.4":
         "게임 상세 페이지",
     "roadmap.item.beta-1.features.5":
@@ -505,14 +503,6 @@ const ko: Catalogue = {
         "Steam 연동 해제 중 예기치 않은 오류가 발생했습니다.",
     "settings.steamAlreadyLinked":
         "이 Steam 계정은 이미 다른 계정에 연동되어 있습니다.",
-    "gameinfo.ratings":
-        "평점",
-    "gameinfo.igdbCommunity":
-        "IGDB 커뮤니티",
-    "gameinfo.igdbCritics":
-        "IGDB 평론",
-    "gameinfo.igdbRating":
-        "IGDB 평점",
     "gameinfo.userReviews":
         "플레이어 리뷰",
     "gameinfo.gameDetails":
@@ -1373,8 +1363,6 @@ const ko: Catalogue = {
         "플레이",
     "play.sourceArcade":
         "Game9K, 게임은 배급사 서버에서 실행돼요",
-    "play.sourceIgdb":
-        "출처: IGDB — to-do 리스트에서 관리하는 게임",
     "play.searchPlaceholder":
         "바로 플레이 게임 검색...",
     "play.noResults":
@@ -1795,8 +1783,6 @@ const ko: Catalogue = {
         "카테고리별",
     "home.allGames":
         "모든 게임",
-    "home.awaited":
-        "기대작 (출시 예정)",
     "share.title":
         "공유",
     "share.titleChallenge":
@@ -5394,6 +5380,10 @@ const ko: Catalogue = {
         "돼지·복숭아꽃 행운",
     "play.science.lead":
         "이 게임은 배우기 위한 모형이에요. 실제 연구에 힘을 보태려면 이것도 해 보세요:",
+    "footer.randomGame":
+        "랜덤 게임",
+    "footer.backToTop":
+        "맨 위로",
 };
 
 export default ko;

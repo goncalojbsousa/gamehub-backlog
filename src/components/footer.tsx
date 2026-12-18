@@ -3,13 +3,12 @@
 import { Manifesto } from "@/src/components/manifesto";
 import { useEffect, useState } from 'react';
 import Link from "next/link";
-import { IGDBIcon } from "@/src/components/svg/igdb";
+import { FooterActions } from "@/src/components/footer-actions";
 import { useLanguage } from "@/src/context/languageContext";
 
 /**
- * Footer component - Site-wide footer with navigation and attribution
- * Provides consistent footer across all pages with navigation links, legal information,
- * and proper attribution to external data sources
+ * Footer component - Site-wide footer with navigation and legal information,
+ * ending with the "Game ngẫu nhiên" and "Lên đầu trang" buttons (as on CrazyGames)
  * 
  * @returns JSX element representing the complete footer
  */
@@ -113,7 +112,7 @@ export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
                     </div>
                 </div>
 
-                {/* Bottom section with copyright and attribution */}
+                {/* Bottom section: copyright, random game, back to top */}
                 <div className="pt-8 border-t border-border_detail">
                     {playing ? null : <Manifesto variant="line" />}
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
@@ -123,15 +122,7 @@ export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
                             © {year} Game9K. {t('footer.rights')}
                         </div>
 
-                        {/* IGDB attribution link */}
-                        <Link 
-                            href="https://www.igdb.com" 
-                            target="_blank" 
-                            className="flex items-center gap-2 text-color_text_sec hover:text-color_text transition-colors duration-200 group"
-                        >
-                            <span className="text-sm">{t('footer.poweredBy')}</span>
-                            <IGDBIcon className="fill-current w-6 h-6 group-hover:scale-110 transition-transform duration-200" />
-                        </Link>
+                        <FooterActions />
                     </div>
                 </div>
             </div>

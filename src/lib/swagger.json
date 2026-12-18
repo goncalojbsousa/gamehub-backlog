@@ -3,7 +3,7 @@
   "info": {
     "title": "Game9K API",
     "version": "1.0.0",
-    "description": "Endpoints behind the Game9K website: game backlog, reviews and user profiles.\n\n**Authentication.** Game9K has no API keys and no bearer tokens. The browser holds an Auth.js session cookie (`authjs.session-token`), which same-origin `fetch()` calls send automatically. Endpoints marked with the padlock require that session; the security scheme is called `sessionCookie` and describes the cookie, not a header you paste in. Endpoints without a padlock are public and can be called by anyone.\n\n**Two catalogues.** Every game is addressed by a target: `gameId` for an IGDB game or `playComboId` for a Game9K arcade game. Send exactly one of the two.",
+    "description": "Endpoints behind the Game9K website: game backlog, reviews and user profiles.\n\n**Authentication.** Game9K has no API keys and no bearer tokens. The browser holds an Auth.js session cookie (`authjs.session-token`), which same-origin `fetch()` calls send automatically. Endpoints marked with the padlock require that session; the security scheme is called `sessionCookie` and describes the cookie, not a header you paste in. Endpoints without a padlock are public and can be called by anyone.\n\n**Two catalogues.** Every game is addressed by a target: `gameId` for a PC/console game or `playComboId` for a Game9K arcade game. Send exactly one of the two.",
     "contact": {
       "name": "Game9K",
       "email": "admin@game9k.com"
@@ -26,7 +26,7 @@
     },
     {
       "name": "Games",
-      "description": "Backlog status and ratings, for IGDB games and for the Game9K arcade catalogue."
+      "description": "Backlog status and ratings, for PC/console games and for the Game9K arcade catalogue."
     },
     {
       "name": "Reviews",
@@ -173,12 +173,12 @@
           "gameId": {
             "type": "integer",
             "nullable": true,
-            "description": "IGDB id; null for an arcade review."
+            "description": "PC/console game id; null for an arcade review."
           },
           "playComboId": {
             "type": "string",
             "nullable": true,
-            "description": "Arcade slug; null for an IGDB review."
+            "description": "Arcade slug; null for a PC/console review."
           },
           "rating": {
             "type": "integer",
@@ -287,12 +287,12 @@
           "gameDetails": {
             "type": "object",
             "nullable": true,
-            "description": "IGDB details, or null for an arcade game."
+            "description": "PC/console game details, or null for an arcade game."
           },
           "playComboGame": {
             "type": "object",
             "nullable": true,
-            "description": "Arcade card data, or null for an IGDB game."
+            "description": "Arcade card data, or null for a PC/console game."
           }
         }
       },
@@ -1613,7 +1613,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "IGDB id (or use playComboId)"
+            "description": "PC/console game id (or use playComboId)"
           },
           {
             "name": "playComboId",
@@ -1660,7 +1660,7 @@
           "Games"
         ],
         "summary": "One page of a user's backlog",
-        "description": "Public. Paged list of the games a user tracks, with status, IGDB details and arcade card data resolved server-side. Rate-limited per IP.",
+        "description": "Public. Paged list of the games a user tracks, with status, PC/console game details and arcade card data resolved server-side. Rate-limited per IP.",
         "security": [],
         "parameters": [
           {
@@ -1872,7 +1872,7 @@
           "Games"
         ],
         "summary": "Set a game's status",
-        "description": "Adds or updates the signed-in user's status for one game. Send either `gameId` (IGDB) or `playComboId` (arcade), never both. Rate-limited per IP.",
+        "description": "Adds or updates the signed-in user's status for one game. Send either `gameId` (PC/console catalogue) or `playComboId` (arcade), never both. Rate-limited per IP.",
         "security": [
           {
             "sessionCookie": []
@@ -1887,7 +1887,7 @@
                 "properties": {
                   "gameId": {
                     "type": "integer",
-                    "description": "IGDB id. Send exactly one of gameId / playComboId."
+                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
                   },
                   "playComboId": {
                     "type": "string",
@@ -1965,7 +1965,7 @@
                 "properties": {
                   "gameId": {
                     "type": "integer",
-                    "description": "IGDB id. Send exactly one of gameId / playComboId."
+                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
                   },
                   "playComboId": {
                     "type": "string",
@@ -2024,7 +2024,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "IGDB id (or use playComboId)"
+            "description": "PC/console game id (or use playComboId)"
           },
           {
             "name": "playComboId",
@@ -2076,8 +2076,8 @@
         "tags": [
           "Games"
         ],
-        "summary": "IGDB details for a list of ids",
-        "description": "Public. Fetches IGDB game details for up to 50 ids. An empty body or more than 50 ids is rejected.",
+        "summary": "PC/console game details for a list of ids",
+        "description": "Public. Fetches PC/console catalogue game details for up to 50 ids. An empty body or more than 50 ids is rejected.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -2103,7 +2103,7 @@
         },
         "responses": {
           "200": {
-            "description": "IGDB games",
+            "description": "PC/console games",
             "content": {
               "application/json": {
                 "schema": {
@@ -2144,7 +2144,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "IGDB id (or use playComboId)"
+            "description": "PC/console game id (or use playComboId)"
           },
           {
             "name": "playComboId",
@@ -2338,7 +2338,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "IGDB id (or use playComboId)"
+            "description": "PC/console game id (or use playComboId)"
           },
           {
             "name": "playComboId",
@@ -2410,7 +2410,7 @@
                 "properties": {
                   "gameId": {
                     "type": "integer",
-                    "description": "IGDB id. Send exactly one of gameId / playComboId."
+                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
                   },
                   "playComboId": {
                     "type": "string",
@@ -2498,7 +2498,7 @@
                 "properties": {
                   "gameId": {
                     "type": "integer",
-                    "description": "IGDB id. Send exactly one of gameId / playComboId."
+                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
                   },
                   "playComboId": {
                     "type": "string",
@@ -2586,7 +2586,7 @@
                 "properties": {
                   "gameId": {
                     "type": "integer",
-                    "description": "IGDB id. Send exactly one of gameId / playComboId."
+                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
                   },
                   "playComboId": {
                     "type": "string",
@@ -2656,7 +2656,7 @@
           "Profile"
         ],
         "summary": "Everything the profile page needs in one call",
-        "description": "Public. A single round-trip for `/user/<username>`: per-status counts, one page of games (IGDB details and arcade card data resolved), one page of reviews, and a `gameDetailsById` map for the cards.",
+        "description": "Public. A single round-trip for `/user/<username>`: per-status counts, one page of games (PC/console game details and arcade card data resolved), one page of reviews, and a `gameDetailsById` map for the cards.",
         "security": [],
         "parameters": [
           {

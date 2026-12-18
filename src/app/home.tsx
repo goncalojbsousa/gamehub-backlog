@@ -24,12 +24,6 @@ const JourneyHomeCardLoader = dynamic(() => import("@/src/components/journey/hub
 import { seasonFeature } from "@/src/lib/events/seasonal";
 
 interface HomePageProps {
-  /**
-   * The IGDB shelf, already wrapped in its Suspense boundary. The slowest and
-   * least urgent part of the page: the visitor can play something from the
-   * arcade shelves above it.
-   */
-  igdbShelves: React.ReactNode;
   /** A1 need-based shelves, built on the server (cached 10 minutes). */
   shelves: HomeShelvesData;
   /** Today's billboard game and the ten best of the selection. */
@@ -51,7 +45,7 @@ interface HomePageProps {
  *
  * Order is a performance statement, not just a layout choice:
  *
- *   billboard and arcade shelves (static selection) -> IGDB shelves (streamed)
+ *   billboard and arcade shelves (static selection), then the need shelves
  *
  * The old text hero (intro copy, six feature cards, statistics) moved to
  * /about - the homepage is a game-first lobby, so its first paint is playable
@@ -60,7 +54,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ igdbShelves, shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [] }: HomePageProps) {
+export default function HomePage({ shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [] }: HomePageProps) {
   const { t } = useLanguage();
   // S11 · "Game Noel nổi bật": from the server's day, so the big tile is in the prebuilt HTML.
   const season = seasonFeature(today);
@@ -97,7 +91,7 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
           {/* ── Second game source, first on the page, and always available ──
               PlayCombo games are instant-play embeds: no account, no status, no
               review, and no network call - the catalogue is a static module in
-              the bundle. They come before the IGDB shelves because a visitor with
+              the bundle. They come early because a visitor with
               no account can start one of these immediately, and the badge states
               the provenance so the two catalogues never look like one. */}
           {/* A1 need shelves, with "Chơi tiếp" and the B3 challenge card on
@@ -123,10 +117,6 @@ export default function HomePage({ igdbShelves, shelves, lobby, categories, seas
             <HomeShelves data={shelves} lobby={lobby} daily={<DailyCard compact />} />
           </div>
 
-          {/* ── Slower source, last ─────────────────────────────────────────
-              Behind its own boundary in page.tsx, and absent when IGDB has
-              nothing to show. */}
-          {igdbShelves}
         </div>
       </div>
       </VerifiedProvider>

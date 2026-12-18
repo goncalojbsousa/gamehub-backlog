@@ -1,0 +1,44 @@
+{
+ "roadmap.item.beta-5.features.2": [
+  "Tích hợp dữ liệu game cho danh sách game",
+  "Game data integration for game listings",
+  "为游戏列表接入游戏数据",
+  "Integración de datos de juegos para los listados",
+  "गेम सूचियों के लिए गेम डेटा",
+  "تكامل بيانات الألعاب في قوائم الألعاب",
+  "Intégration des données de jeux pour les listes",
+  "Integração de dados de jogos nas listas",
+  "Данные об играх в списках игр",
+  "ゲーム一覧へのゲームデータ連携",
+  "게임 목록에 게임 데이터 연동",
+  "Integrazione dei dati dei giochi negli elenchi"
+ ],
+ "roadmap.item.beta-2.fixes.1": [
+  "Sửa lỗi triển khai và cấu hình proxy dữ liệu game",
+  "Deploy fixes and game data proxy configuration",
+  "修复部署问题与游戏数据代理配置",
+  "Correcciones de despliegue y del proxy de datos de juegos",
+  "डिप्लॉय और गेम डेटा प्रॉक्सी की मरम्मत",
+  "إصلاحات النشر وإعداد وسيط بيانات الألعاب",
+  "Corrections de déploiement et du proxy de données de jeux",
+  "Correções de implementação e do proxy de dados de jogos",
+  "Исправления развёртывания и прокси данных об играх",
+  "デプロイとゲームデータのプロキシ設定の修正",
+  "배포와 게임 데이터 프록시 설정 수정",
+  "Correzioni di deploy e del proxy dei dati dei giochi"
+ ],
+ "roadmap.item.beta-1.features.3": [
+  "Tìm kiếm game tích hợp nguồn dữ liệu game",
+  "Game search integrated with a game data source",
+  "接入游戏数据源的游戏搜索",
+  "Buscador de juegos integrado con una fuente de datos de juegos",
+  "गेम डेटा स्रोत से जुड़ी गेम खोज",
+  "بحث عن الألعاب متكامل مع مصدر بيانات الألعاب",
+  "Recherche de jeux intégrée à une source de données de jeux",
+  "Pesquisa de jogos integrada a uma fonte de dados de jogos",
+  "Поиск игр по источнику данных об играх",
+  "ゲームデータソースと連携したゲーム検索",
+  "게임 데이터 소스 연동 게임 검색",
+  "Ricerca giochi integrata con una fonte di dati dei giochi"
+ ]
+}
