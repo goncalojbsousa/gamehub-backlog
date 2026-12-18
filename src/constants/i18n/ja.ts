@@ -5660,6 +5660,10 @@ const ja: Catalogue = {
         "小さいほど上位",
     "lb.page.rowLow":
         "今日の {rank} 位：{name}、記録 {n}",
+    "footer.feedback":
+        "ご意見",
+    "about.feedbackButton":
+        "ご意見を送る",
 };
 
 export default ja;

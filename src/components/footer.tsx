@@ -3,6 +3,7 @@
 import { Manifesto } from "@/src/components/manifesto";
 import { useEffect, useState } from 'react';
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FooterActions } from "@/src/components/footer-actions";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
@@ -35,6 +36,7 @@ const COLUMNS: { title: TranslationKey; links: { href: string; label: Translatio
             { href: '/parents', label: 'footer.forParents' },
             { href: '/studio', label: 'footer.forStudios' },
             { href: '/launchpad', label: 'footer.launchpad' },
+            { href: '/feedback', label: 'footer.feedback' },
         ],
     },
 ];
@@ -48,6 +50,9 @@ const COLUMNS: { title: TranslationKey; links: { href: string; label: Translatio
 /** `playing`: under a game the founders' line stays out, so a game page shows only the game. */
 export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
     const { t } = useLanguage();
+    // Góp ý names the page the player was on; they can untick it on /feedback.
+    const pathname = usePathname();
+    const hrefOf = (href: string) => (href === '/feedback' && pathname && pathname !== '/feedback' ? `/feedback?from=${encodeURIComponent(pathname)}` : href);
     // Read from the clock rather than typed: a copyright line is the one place a
     // stale year is guaranteed to be noticed.
     // The page may have been built last year: the browser's clock has the last word.
@@ -66,7 +71,7 @@ export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
                                 {column.links.map((link) => (
                                     <li key={link.href}>
                                         <Link
-                                            href={link.href}
+                                            href={hrefOf(link.href)}
                                             className="flex min-h-11 items-center text-color_text_sec underline-offset-4 transition-colors duration-200 hover:text-color_text hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent sm:min-h-9"
                                         >
                                             {t(link.label)}

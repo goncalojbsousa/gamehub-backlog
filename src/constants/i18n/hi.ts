@@ -5660,6 +5660,10 @@ const hi: Catalogue = {
         "कम संख्या बेहतर",
     "lb.page.rowLow":
         "आज स्थान {rank}: {name}, परिणाम {n}",
+    "footer.feedback":
+        "सुझाव दें",
+    "about.feedbackButton":
+        "सुझाव भेजें",
 };
 
 export default hi;

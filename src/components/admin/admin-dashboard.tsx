@@ -11,14 +11,16 @@ import { AuditLogs } from './audit-logs';
 import { GrowthStats } from './growth-stats';
 import { CurationPanel } from './curation-panel';
 import { StudioPanel } from './studio-panel';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward } from 'react-icons/fi';
+import { FeedbackPanel } from './feedback-panel';
+import { useFeedbackCopy } from '@/src/app/feedback/copy';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare } from 'react-icons/fi';
 import Link from 'next/link';
 
 /**
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'curation' | 'studio' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
+type TabType = 'curation' | 'studio' | 'feedback' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -30,6 +32,7 @@ type TabType = 'curation' | 'studio' | 'users' | 'reviews' | 'reports' | 'stats'
  */
 export const AdminDashboard: React.FC = () => {
   const { t } = useLanguage();
+  const feedbackCopy = useFeedbackCopy();
 
   // State management for active tab and loading state
   const [activeTab, setActiveTab] = useState<TabType>('curation');
@@ -46,6 +49,7 @@ export const AdminDashboard: React.FC = () => {
     { id: 'curation', name: t('adm.tabCuration'), icon: <FiCheckSquare /> },
     // E1: studio invites and the QA queue for games studios send.
     { id: 'studio', name: t('adm.tabStudio'), icon: <FiPackage /> },
+    { id: 'feedback', name: feedbackCopy.adm_tab, icon: <FiMessageSquare /> },
     { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
     { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
     { id: 'reports', name: t('adm.tabReports'), icon: <FiFlag /> },
@@ -102,6 +106,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Tab content container */}
       <div className="bg-color_sec rounded-xl border border-border_detail">
         {/* Conditional rendering of tab content based on active tab */}
+        {activeTab === 'feedback' && <FeedbackPanel />}
         {activeTab === 'users' && <UserManagement />}
         {activeTab === 'reviews' && <ReviewManagement />}
         {activeTab === 'reports' && <ReportManagement />}

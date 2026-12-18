@@ -5660,6 +5660,10 @@ const fr: Catalogue = {
         "Le plus bas gagne",
     "lb.page.rowLow":
         "Place {rank} aujourd'hui : {name}, résultat {n}",
+    "footer.feedback":
+        "Votre avis",
+    "about.feedbackButton":
+        "Donner mon avis",
 };
 
 export default fr;

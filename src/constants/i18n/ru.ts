@@ -5660,6 +5660,10 @@ const ru: Catalogue = {
         "Чем меньше, тем лучше",
     "lb.page.rowLow":
         "Место {rank} сегодня: {name}, результат {n}",
+    "footer.feedback":
+        "Отзыв",
+    "about.feedbackButton":
+        "Оставить отзыв",
 };
 
 export default ru;

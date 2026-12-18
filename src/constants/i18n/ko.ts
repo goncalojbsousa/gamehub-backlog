@@ -5660,6 +5660,10 @@ const ko: Catalogue = {
         "낮을수록 좋아요",
     "lb.page.rowLow":
         "오늘 {rank}위: {name}, 기록 {n}",
+    "footer.feedback":
+        "의견 보내기",
+    "about.feedbackButton":
+        "의견 보내기",
 };
 
 export default ko;

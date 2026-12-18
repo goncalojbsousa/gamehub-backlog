@@ -81,6 +81,7 @@ model User {
   versionRounds           VersionRound[]          @relation("VersionRoundCreator")
   reviewedRounds          VersionRound[]          @relation("VersionRoundReviewer")
   roundSupports           RoundSupport[]
+  feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
 }
 
 // Account model - OAuth provider connections
@@ -1643,4 +1644,24 @@ model OrbitLabStep {
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
   @@id([playerId, step])
+}
+
+/// Góp ý: one-way feedback to the Game9K team from /feedback (migration 20270110090000_feedback).
+/// Created by the server only; the trigger sets createdAt and status and caps 5 per hour per senderKey.
+model Feedback {
+  id        BigInt   @id @default(autoincrement())
+  kind      String   @db.VarChar(16) // LIKE | PROBLEM | IDEA
+  message   String
+  page      String?  @db.VarChar(200)
+  lang      String?  @db.VarChar(5)
+  device    String?  @db.VarChar(8) // phone | tablet | desktop
+  userId    String?  @db.Uuid
+  senderKey String   @db.Char(64) // daily SHA-256 of IP + secret, never the IP
+  status    String   @default("NEW") @db.VarChar(8) // NEW | READ | DONE
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt(sort: Desc)], name: "idx_feedback_created")
+  @@index([senderKey, createdAt], name: "idx_feedback_sender")
 }

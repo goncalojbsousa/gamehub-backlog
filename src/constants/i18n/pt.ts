@@ -5660,6 +5660,10 @@ const pt: Catalogue = {
         "Menor é melhor",
     "lb.page.rowLow":
         "Posição {rank} hoje: {name}, resultado {n}",
+    "footer.feedback":
+        "Sugestões",
+    "about.feedbackButton":
+        "Enviar sugestão",
 };
 
 export default pt;

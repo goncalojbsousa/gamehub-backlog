@@ -5662,6 +5662,10 @@ const vi = {
         "Số nhỏ hơn là giỏi hơn",
     "lb.page.rowLow":
         "Hạng {rank} hôm nay: {name}, kết quả {n}",
+    "footer.feedback":
+        "Góp ý",
+    "about.feedbackButton":
+        "Gửi góp ý",
 };
 
 export type TranslationKey = keyof typeof vi;

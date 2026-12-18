@@ -5660,6 +5660,10 @@ const ar: Catalogue = {
         "الأقل هو الأفضل",
     "lb.page.rowLow":
         "المركز {rank} اليوم: {name}، النتيجة {n}",
+    "footer.feedback":
+        "ملاحظاتك",
+    "about.feedbackButton":
+        "أرسل ملاحظاتك",
 };
 
 export default ar;

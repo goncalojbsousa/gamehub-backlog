@@ -5660,6 +5660,10 @@ const en: Catalogue = {
         "Lower is better",
     "lb.page.rowLow":
         "Place {rank} today: {name}, result {n}",
+    "footer.feedback":
+        "Feedback",
+    "about.feedbackButton":
+        "Send feedback",
 };
 
 export default en;

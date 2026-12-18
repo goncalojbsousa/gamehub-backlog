@@ -5660,6 +5660,10 @@ const zh: Catalogue = {
         "数字越小越好",
     "lb.page.rowLow":
         "今日第 {rank} 名：{name}，成绩 {n}",
+    "footer.feedback":
+        "意见反馈",
+    "about.feedbackButton":
+        "提交反馈",
 };
 
 export default zh;
