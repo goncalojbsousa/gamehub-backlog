@@ -105,9 +105,9 @@
   --sui-paper: #12110f;
 }
 
-/* Group pages (/friends/[id], /family/[id], their planet and story): the site's own tokens remapped
-   to the terrarium palette, so every card inside (journey, story, log, family, settings) turns to
-   warm paper at once, in light and dark. */
+/* The 3D planet viewer and the workshop's full-screen stage: the site's own tokens remapped to the
+   terrarium palette, so the panels over the night sky read as warm paper. Group pages themselves
+   use the site's background and cards like every other page (owner, 18/12/2026). */
 .terra-scope {
   --color_main: var(--terra-raised);
   --color_sec: var(--terra-paper);

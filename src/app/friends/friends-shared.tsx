@@ -13,7 +13,7 @@ export const card = 'rounded-lg border border-border_detail bg-color_sec p-4';
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 export const input = `w-full min-h-11 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-base text-color_text placeholder:text-color_text_sec ${focus}`;
 /** Both buttons are 44px tall and look the same when they cannot be pressed yet, so a disabled one never reads as a different kind of button. */
-export const primary = `inline-flex min-h-11 items-center justify-center rounded-lg bg-color_reverse px-4 py-2 text-sm font-semibold text-color_main hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${focus}`;
+export const primary = `inline-flex min-h-11 items-center justify-center rounded-lg bg-color_accent px-4 py-2 text-sm font-semibold text-white dark:text-background hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${focus}`;
 export const secondary = `inline-flex min-h-11 items-center justify-center rounded-lg border border-border_detail px-4 py-2 text-sm font-medium text-color_text hover:bg-color_hover disabled:cursor-not-allowed disabled:opacity-40 ${focus}`;
 
 const ERRORS: Record<string, TranslationKey> = {
