@@ -62,7 +62,7 @@ async function playPage(browser, viewport, { signedIn = false, ...options } = {}
         route.fulfill({ json: scope === 'group' ? GROUP : GLOBAL });
     });
     await page.goto(`${BASE}/play/${GAME}`, { waitUntil: 'domcontentloaded', timeout: 45_000 });
-    await page.locator('[data-testid="game-stage"]').waitFor({ timeout: 20_000 });
+    await page.locator('[data-testid="game-stage"]:visible').first().waitFor({ timeout: 20_000 });
     return { page, context, errors };
 }
 
@@ -83,7 +83,7 @@ for (const engine of ENGINES) {
                     const fold = page.locator('[data-testid="leaderboard-fold"]');
                     await fold.waitFor();
                     assert.equal(await fold.evaluate((d) => d.open), false, 'starts folded');
-                    const stage = await page.locator('[data-testid="game-stage"]').boundingBox();
+                    const stage = await page.locator('[data-testid="game-stage"]:visible').first().boundingBox();
                     const foldBox = await fold.boundingBox();
                     assert.ok(foldBox.y >= stage.y + stage.height, 'under the game, not over it');
                     assert.ok(foldBox.height >= 44, 'summary is thumb-sized');
@@ -116,7 +116,7 @@ for (const engine of ENGINES) {
             try {
                 const board = page.locator('[data-testid="leaderboard"]');
                 await board.waitFor({ timeout: 15_000 });
-                const stage = await page.locator('[data-testid="game-stage"]').boundingBox();
+                const stage = await page.locator('[data-testid="game-stage"]:visible').first().boundingBox();
                 const box = await board.boundingBox();
                 assert.ok(box.x >= stage.x + stage.width, 'a right column, not over the game');
                 assert.ok(box.y < 900, 'in the first screen');
