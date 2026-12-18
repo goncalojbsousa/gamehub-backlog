@@ -5708,6 +5708,8 @@ const pt: Catalogue = {
         "Mensagens do Chíp",
     "chip.new":
         "Nova",
+    "owngame.g9k-co-vua-3d.title":
+        "Xadrez 3D",
 };
 
 export default pt;

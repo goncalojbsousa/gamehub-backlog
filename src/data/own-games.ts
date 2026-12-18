@@ -9,7 +9,8 @@ import type { PlayComboGame } from './playcombo';
  * from migrations 20261217090000_own_games, 20261224090000_own_game_snow_plow and
  * 20261226090000_own_games_batch2 (docs/nghiep-vu/21-game-tu-lam-dot-2.md).
  * 'g9k-dau-phao-tuyet' has its row in 20261231100000_own_game_snow_duel and
- * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md).
+ * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md),
+ * 'g9k-co-vua-3d' in 20270114090000_own_game_co_vua_3d (docs/nghiep-vu/32-co-vua-3d.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -98,6 +99,14 @@ export const ownGames: PlayComboGame[] = [
         url: '/g/caro.html',
         image: '/g/covers/caro.png',
         description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước máy. Ba mức Dễ, Vừa, Khó; thắng càng ít nước điểm càng cao. Gomoku against the computer.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-co-vua-3d',
+        title: 'Cờ vua 3D',
+        url: '/g/co-vua-3d.html',
+        image: '/g/covers/co-vua-3d.png',
+        description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng càng ít nước, điểm càng cao. 3D chess against the computer.',
         category: 'puzzle',
     },
     {
@@ -198,6 +207,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-sudoku': ['LOGIC', 'MATH'],
     'g9k-o-an-quan': ['LOGIC', 'MATH'],
     'g9k-co-caro': ['LOGIC'],
+    'g9k-co-vua-3d': ['LOGIC'],
     'g9k-xep-bi': ['LOGIC'],
     'g9k-ran-san-moi': ['REFLEX'],
     'g9k-do-min': ['LOGIC'],

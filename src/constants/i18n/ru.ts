@@ -5708,6 +5708,8 @@ const ru: Catalogue = {
         "Сообщения от Chíp",
     "chip.new":
         "Новое",
+    "owngame.g9k-co-vua-3d.title":
+        "Шахматы 3D",
 };
 
 export default ru;

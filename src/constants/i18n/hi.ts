@@ -5708,6 +5708,8 @@ const hi: Catalogue = {
         "Chíp के संदेश",
     "chip.new":
         "नया",
+    "owngame.g9k-co-vua-3d.title":
+        "3D शतरंज",
 };
 
 export default hi;

@@ -5708,6 +5708,8 @@ const ja: Catalogue = {
         "Chíp からのメッセージ",
     "chip.new":
         "新着",
+    "owngame.g9k-co-vua-3d.title":
+        "3Dチェス",
 };
 
 export default ja;
