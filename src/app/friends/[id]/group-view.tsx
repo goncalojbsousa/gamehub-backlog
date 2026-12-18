@@ -9,6 +9,7 @@
  * and the way to the Solar System; then the weekly goal, the group streak, who gave what this
  * week (no ranks: nobody is last). No coordinates and no theme name any more (H6). The H3
  * moment plays here once per member after a stage completes.
+ * Family groups: a parent first sees the parents' room (each child's minutes and day limit, what is always on).
  * Below, as before: invites with QR, the family panel, my settings and leaving; plus the
  * planet settings (owner and deputies) and the planet log (everyone).
  * Layout (skill game9k-screen-space): a phone gets one column, planet and "play" first,
@@ -46,6 +47,8 @@ import { PlanetLog } from '@/src/components/group/planet-log';
 import { StoryEntry } from '@/src/components/story/story-entry';
 import { StoryLanterns } from '@/src/components/story/story-lanterns';
 import { FamilyPanel } from '../../family/family-panel';
+import { ParentRoom } from '../../family/parent-room';
+import { useFamily } from '../../family/use-family';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
 const PlanetSettings = dynamic(() => import('@/src/components/group/planet-settings'), { ssr: false });
@@ -92,6 +95,8 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     const [view3d, setView3d] = useState(false);
     const [can3d, setCan3d] = useState(false);
     useEffect(() => setCan3d(canRender3d()), []);
+    // Family groups: one load for the parents' room (top) and the family panel (side column).
+    const family = useFamily(id, status === 'authenticated' && kind === 'FAMILY');
 
     const load = useCallback(async () => {
         const r = await api<Board>(`/api/friends/${id}`);
@@ -235,6 +240,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                     </button>
                 </p>
             ) : null}
+
+            {/* Family groups: a parent sees the children first (parents' room), then the planet. */}
+            {board.kind === 'FAMILY' ? <ParentRoom family={family} onInvite={goToInvite} /> : null}
 
             {/*
               Phone: one column, in the order players need (planet → goal + play → streak → who gave → story → invite → the rest).
@@ -469,7 +477,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                     {/* Family: the children's time, games sent and the parents sit beside the planet, so both columns end together. */}
                     {board.kind === 'FAMILY' ? (
                         <div className="order-3 min-w-0">
-                            <FamilyPanel id={id} />
+                            <FamilyPanel family={family} />
                         </div>
                     ) : null}
                     <div className="order-4 min-w-0">
