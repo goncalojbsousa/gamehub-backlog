@@ -2224,9 +2224,9 @@ const zh: Catalogue = {
     "play.showMore":
         "显示更多",
     "event.xmas.title":
-        "2026 圣诞节",
+        "2026 圣诞季",
     "event.xmas.subtitle":
-        "12 月 18 日至 31 日，共 14 天，每天一款精选游戏。和好友群组一起玩，赢取 2026 圣诞徽章。",
+        "12 月 18 日至 31 日，共 14 天，每天一款精选游戏。和好友群组一起玩，赢取 2026 圣诞季徽章。",
     "event.phase.upcoming":
         "{n} 天后开始",
     "event.phase.live":
@@ -2248,9 +2248,9 @@ const zh: Catalogue = {
     "event.daysDone":
         "已完成 {n}/{total} 天",
     "event.badgeProgress":
-        "完成 {target} 天的挑战即可获得 2026 圣诞徽章",
+        "完成 {target} 天的挑战即可获得 2026 圣诞季徽章",
     "event.badgeEarned":
-        "你已获得 2026 圣诞徽章",
+        "你已获得 2026 圣诞季徽章",
     "event.rules.title":
         "积分规则",
     "event.rules.challenge":
@@ -2272,9 +2272,9 @@ const zh: Catalogue = {
     "event.boards.you":
         "你",
     "event.banner.upcoming":
-        "2026 圣诞节 {n} 天后开始：14 天，14 款精选游戏",
+        "2026 圣诞季 {n} 天后开始：14 天，14 款精选游戏",
     "event.banner.live":
-        "2026 圣诞节进行中：第 {day}/{total} 天",
+        "2026 圣诞季进行中：第 {day}/{total} 天",
     "event.banner.cta":
         "查看活动",
     "event.ended.note":
@@ -2282,9 +2282,9 @@ const zh: Catalogue = {
     "event.error":
         "无法加载活动，请稍后再试。",
     "badge.christmas2026.name":
-        "2026 圣诞节",
+        "2026 圣诞季",
     "badge.christmas2026.desc":
-        "在 2026 圣诞活动中完成 {target} 天挑战",
+        "在 2026 圣诞季活动中完成 {target} 天挑战",
     "adm.tabGrowth":
         "增长",
     "growth.weekly":
@@ -5141,11 +5141,11 @@ const zh: Catalogue = {
     "love.sources":
         "数据来源",
     "love.sources.body":
-        "冬至、近日点和日食时间：由“天象约定”代码计算（NASA JPL 轨道根数；NASA GSFC 日食表）。流星雨：IMO 日历。",
+        "近日点和日食时间：由“天象约定”代码计算（NASA JPL 轨道根数；NASA GSFC 日食表）。流星雨：IMO 日历。",
     "badge.loveSeason.name":
-        "圣诞季",
+        "平安夜",
     "badge.loveSeason.desc":
-        "完成“圣诞季”的全部三章（2026/12/21 – 2027/1/10）。",
+        "完成“平安夜”的全部三章（2026/12/23 – 2027/1/10）。",
     "love.quiz.prompt":
         "哪条是错的？",
     "love.quiz.today":
@@ -5171,11 +5171,11 @@ const zh: Catalogue = {
     "love.quiz.langNote":
         "题目只有越南语和英语版本。",
     "love.kicker":
-        "活动 12月21日 – 1月10日",
+        "活动 12月23日 – 1月10日",
     "love.title":
-        "圣诞季",
+        "平安夜",
     "love.tagline":
-        "从冬至到 1 月 10 日的三周。每周和朋友、家人一起做一件好事：点亮、彼此关爱、仰望星空。",
+        "从 12 月 23 日到 1 月 10 日，共三章。每一章和朋友、家人一起做一件好事：点亮、彼此关爱、仰望星空。",
     "love.welcome":
         "人人都能参加。",
     "love.diagram":
@@ -5193,7 +5193,7 @@ const zh: Catalogue = {
     "love.ch1.title":
         "光",
     "love.ch1.days":
-        "冬至 · 一年最长的夜（12月22日）· 平安夜（12月24日）",
+        "平安夜（12月24日）",
     "love.ch1.goal":
         "任意游戏玩一局就点亮一点光，每人每天最多 {cap} 点（圣诞活动的游戏也算）。光够了，小组星球上的星星和灯就亮起来。",
     "love.ch1.message":
@@ -5229,19 +5229,19 @@ const zh: Catalogue = {
     "love.noGroup":
         "你正在独自参加。和朋友或家人建个小组，一起点亮吧。",
     "love.done.title":
-        "圣诞季圆满完成",
+        "平安夜圆满完成",
     "love.done.body":
-        "你获得了“圣诞季”徽章。完成全部三章的小组，地球上会多一颗星星 ⭐。",
+        "你获得了“平安夜”徽章。完成全部三章的小组，地球上会多一颗星星 ⭐。",
     "love.decor":
-        "圣诞季之星",
+        "平安夜之星",
     "love.next.title":
         "下次见：春节初一之夜",
     "love.share":
         "分享这一章",
     "love.shareText":
-        "我们在 Game9K 的“圣诞季”里完成了“{name}”！",
+        "我们在 Game9K 的“平安夜”里完成了“{name}”！",
     "love.banner.before":
-        "冬至之夜开始（12月21日）",
+        "12月23日开始",
     "love.banner.open":
         "查看活动",
     "love.group.open":
@@ -5249,13 +5249,13 @@ const zh: Catalogue = {
     "love.quiz.closed":
         "“追随星星”这一章已结束；可回看你做过那些天的解答。",
     "love.daily":
-        "圣诞季每日游戏",
+        "2026 圣诞季每日游戏",
     "love.daily.body":
         "12月18–31日：每天一款精选游戏，有专属徽章。在那里玩的局数也为“光”这一章点亮光点。",
     "love.daily.open":
         "查看今日游戏",
     "love.season.link":
-        "属于圣诞季：光、彼此关爱、追随星星三章",
+        "属于平安夜：光、彼此关爱、追随星星三章",
     "badge.orbitKeeper.name":
         "轨道家",
     "badge.orbitKeeper.desc":
@@ -5423,7 +5423,7 @@ const zh: Catalogue = {
     "search.plan.linkJourney":
         "🪐 太阳系之旅",
     "search.plan.linkSeason":
-        "🎄 圣诞季",
+        "🎄 平安夜",
     "search.plan.scienceTitle":
         "想为真正的科学出一份力吗？",
     "search.plan.scienceNote":

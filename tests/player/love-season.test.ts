@@ -38,11 +38,11 @@ import { computeDataBadges } from '../../src/lib/player/badges';
 const root = path.resolve(__dirname, '../..');
 const vn = (s: string) => Date.parse(`${s}+07:00`);
 
-test('three chapters back to back, 21/12/2026 → 10/01/2027', () => {
+test('three chapters back to back, 23/12/2026 → 10/01/2027', () => {
     assert.deepEqual(
         CHAPTERS.map((c) => [c.key, c.start, c.end]),
         [
-            ['light', '2026-12-21', '2026-12-27'],
+            ['light', '2026-12-23', '2026-12-27'],
             ['love', '2026-12-28', '2027-01-02'],
             ['star', '2027-01-03', '2027-01-10'],
         ]
@@ -50,22 +50,27 @@ test('three chapters back to back, 21/12/2026 → 10/01/2027', () => {
     assert.equal(CHAPTERS[0].start, SEASON_START);
     assert.equal(CHAPTERS[2].end, SEASON_END);
     for (const c of CHAPTERS) assert.equal(chapterStartMs(c.n + 1), Date.parse(`${c.end}T17:00:00Z`), `chapter ${c.n} ends at Vietnam midnight`);
-    assert.equal(new Date(chapterStartMs(1)).toISOString(), '2026-12-20T17:00:00.000Z');
+    assert.equal(new Date(chapterStartMs(1)).toISOString(), '2026-12-22T17:00:00.000Z');
     assert.equal(new Date(chapterStartMs(4)).toISOString(), '2027-01-10T17:00:00.000Z');
     assert.equal(new Date(doneCloseMs()).toISOString(), '2027-01-31T17:00:00.000Z');
 });
 
 test('the SQL calendar is the same as the code', () => {
-    const dir = readdirSync(path.join(root, 'prisma/migrations')).find((d) => d.endsWith('_mua_giang_sinh'));
-    assert.ok(dir, 'migration mua_giang_sinh');
+    // The last migration that defines the calendar (23/12 since dem_giang_sinh_23_12).
+    const dir = readdirSync(path.join(root, 'prisma/migrations'))
+        .sort()
+        .filter((d) => !d.includes('.'))
+        .filter((d) => /love_season_start\(p_n smallint\)/.test(readFileSync(path.join(root, 'prisma/migrations', d, 'migration.sql'), 'utf8')))
+        .pop();
+    assert.ok(dir, 'a migration defines love_season_start');
     const sql = readFileSync(path.join(root, 'prisma/migrations', dir!, 'migration.sql'), 'utf8');
     const times = [...sql.matchAll(/timestamptz '(\d{4}-\d{2}-\d{2}) 00:00:00\+07'/g)].map((m) => m[1]);
     assert.deepEqual(times, [...CHAPTERS.map((c) => c.start), '2027-01-11', '2027-02-01']);
 });
 
 test('phases follow Vietnam midnight', () => {
-    assert.equal(seasonPhase(vn('2026-12-20T23:59:59')), 'before');
-    assert.equal(seasonPhase(vn('2026-12-21T00:00:00')), 'live');
+    assert.equal(seasonPhase(vn('2026-12-22T23:59:59')), 'before');
+    assert.equal(seasonPhase(vn('2026-12-23T00:00:00')), 'live');
     assert.equal(seasonPhase(vn('2027-01-10T23:59:59')), 'live');
     assert.equal(seasonPhase(vn('2027-01-11T00:00:00')), 'ended');
     assert.equal(chapterPhase(3, vn('2027-01-02T23:59:00')), 'locked');
@@ -81,21 +86,21 @@ test('the banners show from the announcement (18/12) to the last day', () => {
     assert.equal(bannerVisible('2027-01-11'), false);
 });
 
-test('Ánh sáng: at most 3 sparks a person a day, only 21–27/12', () => {
+test('Ánh sáng: at most 3 sparks a person a day, only 23–27/12', () => {
     assert.equal(SPARKS_PER_DAY, 3);
     const rows = [
-        { playerId: 'a', day: '2026-12-21', rounds: 40 },
-        { playerId: 'a', day: '2026-12-22', rounds: 2 },
-        { playerId: 'b', day: '2026-12-21', rounds: 3 },
-        { playerId: 'b', day: '2026-12-20', rounds: 9 },
+        { playerId: 'a', day: '2026-12-23', rounds: 40 },
+        { playerId: 'a', day: '2026-12-24', rounds: 2 },
+        { playerId: 'b', day: '2026-12-23', rounds: 3 },
+        { playerId: 'b', day: '2026-12-22', rounds: 9 },
         { playerId: 'b', day: '2026-12-28', rounds: 9 },
     ];
     assert.equal(sparks(rows), 3 + 2 + 3);
-    assert.equal(sparksOn(rows, 'a', '2026-12-21'), 3);
+    assert.equal(sparksOn(rows, 'a', '2026-12-23'), 3);
     assert.equal(fireTarget('PLAYER', 1), 10);
     assert.equal(fireTarget('GROUP', 1), 20);
     assert.equal(fireTarget('GROUP', 30), 60);
-    assert.ok(2 * 4 * SPARKS_PER_DAY >= fireTarget('GROUP', 2), 'two people, 3 rounds on 4 of 7 days');
+    assert.ok(2 * 4 * SPARKS_PER_DAY >= fireTarget('GROUP', 2), 'two people, 3 rounds on 4 of 5 days');
 });
 
 test('Thương nhau: a relative who joined counts once, however many join', () => {
@@ -135,7 +140,8 @@ test('sky moments come from src/lib/astro, never invented', () => {
         assert.ok(m?.at, id);
         return new Date(Date.parse(m!.at!) + 7 * 3_600_000).toISOString().slice(0, 16);
     };
-    assert.equal(at('solstice'), '2026-12-22T03:51');
+    // The solstice (22/12, 03:51) falls before the event since it moved to 23/12.
+    assert.equal(all.some((x) => x.id === 'solstice'), false);
     assert.equal(at('perihelion'), '2027-01-03T06:36');
     assert.equal(at('tet-eclipse'), '2027-02-06T22:59');
     assert.equal(all.find((x) => x.id === 'perihelion')?.chapter, 3);

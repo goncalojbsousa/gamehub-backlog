@@ -2224,9 +2224,9 @@ const fr: Catalogue = {
     "play.showMore":
         "Voir plus",
     "event.xmas.title":
-        "Noël 2026",
+        "Saison de Noël 2026",
     "event.xmas.subtitle":
-        "14 jours, un jeu sélectionné par jour, du 18 au 31 décembre. Jouez avec votre groupe d'amis et gagnez le badge Noël 2026.",
+        "14 jours, un jeu sélectionné par jour, du 18 au 31 décembre. Jouez avec votre groupe d'amis et gagnez le badge Saison de Noël 2026.",
     "event.phase.upcoming":
         "Commence dans {n} jours",
     "event.phase.live":
@@ -2248,9 +2248,9 @@ const fr: Catalogue = {
     "event.daysDone":
         "{n}/{total} jours réussis",
     "event.badgeProgress":
-        "Réussissez le défi {target} jours pour gagner le badge Noël 2026",
+        "Réussissez le défi {target} jours pour gagner le badge Saison de Noël 2026",
     "event.badgeEarned":
-        "Vous avez gagné le badge Noël 2026",
+        "Vous avez gagné le badge Saison de Noël 2026",
     "event.rules.title":
         "Comment marquer des points",
     "event.rules.challenge":
@@ -2272,9 +2272,9 @@ const fr: Catalogue = {
     "event.boards.you":
         "vous",
     "event.banner.upcoming":
-        "Noël 2026 commence dans {n} jours : 14 jours, 14 jeux sélectionnés",
+        "Saison de Noël 2026 commence dans {n} jours : 14 jours, 14 jeux sélectionnés",
     "event.banner.live":
-        "Noël 2026 en cours : jour {day}/{total}",
+        "Saison de Noël 2026 en cours : jour {day}/{total}",
     "event.banner.cta":
         "Voir l'événement",
     "event.ended.note":
@@ -2282,9 +2282,9 @@ const fr: Catalogue = {
     "event.error":
         "Impossible de charger l'événement. Réessayez dans quelques minutes.",
     "badge.christmas2026.name":
-        "Noël 2026",
+        "Saison de Noël 2026",
     "badge.christmas2026.desc":
-        "Réussissez le défi {target} jours pendant Noël 2026",
+        "Réussissez le défi {target} jours pendant Saison de Noël 2026",
     "adm.tabGrowth":
         "Croissance",
     "growth.weekly":
@@ -5141,11 +5141,11 @@ const fr: Catalogue = {
     "love.sources":
         "Sources",
     "love.sources.body":
-        "Solstice, périhélie et éclipse : calculés par le code des rendez-vous du ciel (éléments orbitaux NASA JPL ; tables d'éclipses NASA GSFC). Pluie d'étoiles filantes : calendrier IMO.",
+        "Périhélie et éclipse : calculés par le code des rendez-vous du ciel (éléments orbitaux NASA JPL ; tables d'éclipses NASA GSFC). Pluie d'étoiles filantes : calendrier IMO.",
     "badge.loveSeason.name":
-        "Saison de Noël",
+        "Réveillon de Noël",
     "badge.loveSeason.desc":
-        "Terminez les trois chapitres de la Saison de Noël (21 déc. 2026 – 10 janv. 2027).",
+        "Terminez les trois chapitres du Réveillon de Noël (23 déc. 2026 – 10 janv. 2027).",
     "love.quiz.prompt":
         "Laquelle est fausse ?",
     "love.quiz.today":
@@ -5171,11 +5171,11 @@ const fr: Catalogue = {
     "love.quiz.langNote":
         "Les questions sont en vietnamien et en anglais.",
     "love.kicker":
-        "Événement 21 déc. – 10 janv.",
+        "Événement 23 déc. – 10 janv.",
     "love.title":
-        "Saison de Noël",
+        "Réveillon de Noël",
     "love.tagline":
-        "Trois semaines du solstice d'hiver au 10 janvier. Chaque semaine, une bonne chose à faire entre amis et en famille : allumer, prendre soin les uns des autres, lever les yeux au ciel.",
+        "Trois chapitres du 23 décembre au 10 janvier. Dans chacun, une bonne chose à faire entre amis et en famille : allumer, prendre soin les uns des autres, lever les yeux au ciel.",
     "love.welcome":
         "Tout le monde peut participer.",
     "love.diagram":
@@ -5193,7 +5193,7 @@ const fr: Catalogue = {
     "love.ch1.title":
         "Lumière",
     "love.ch1.days":
-        "Solstice · la nuit la plus longue (22 déc.) · Réveillon de Noël (24 déc.)",
+        "Réveillon de Noël (24 déc.)",
     "love.ch1.goal":
         "Chaque partie de n'importe quel jeu allume une étincelle, {cap} au plus par personne et par jour (les jeux de l'événement de Noël comptent). Avec assez d'étincelles, l'étoile et les lumières de la planète du groupe s'allument.",
     "love.ch1.message":
@@ -5229,19 +5229,19 @@ const fr: Catalogue = {
     "love.noGroup":
         "Vous participez seul. Créez un groupe avec des amis ou la famille pour allumer ensemble.",
     "love.done.title":
-        "Saison de Noël terminée",
+        "Réveillon de Noël terminé",
     "love.done.body":
-        "Vous avez le badge Saison de Noël. La Terre d'un groupe qui a les trois chapitres reçoit une étoile ⭐.",
+        "Vous avez le badge Réveillon de Noël. La Terre d'un groupe qui a les trois chapitres reçoit une étoile ⭐.",
     "love.decor":
-        "Étoile de la Saison de Noël",
+        "Étoile du Réveillon de Noël",
     "love.next.title":
         "À bientôt : la nuit du premier jour du Têt",
     "love.share":
         "Partager ce chapitre",
     "love.shareText":
-        "Nous venons de terminer « {name} » dans la Saison de Noël sur Game9K !",
+        "Nous venons de terminer « {name} » dans le Réveillon de Noël sur Game9K !",
     "love.banner.before":
-        "Commence la nuit du solstice, 21 déc.",
+        "Commence le 23 déc.",
     "love.banner.open":
         "Voir l'événement",
     "love.group.open":
@@ -5249,13 +5249,13 @@ const fr: Catalogue = {
     "love.quiz.closed":
         "Le chapitre Suivre l'étoile est clos ; relisez les réponses des jours faits.",
     "love.daily":
-        "Jeux du jour de la Saison de Noël",
+        "Jeux du jour de la Saison de Noël 2026",
     "love.daily.body":
         "18–31 déc. : un jeu choisi chaque jour, avec son badge. Les parties y allument aussi des étincelles pour le chapitre Lumière.",
     "love.daily.open":
         "Voir le jeu du jour",
     "love.season.link":
-        "Fait partie de la Saison de Noël : Lumière, Prendre soin, Suivre l'étoile",
+        "Fait partie du Réveillon de Noël : Lumière, Prendre soin, Suivre l'étoile",
     "badge.orbitKeeper.name":
         "Gardien des orbites",
     "badge.orbitKeeper.desc":
@@ -5423,7 +5423,7 @@ const fr: Catalogue = {
     "search.plan.linkJourney":
         "🪐 Voyage dans le Système solaire",
     "search.plan.linkSeason":
-        "🎄 Saison de Noël",
+        "🎄 Réveillon de Noël",
     "search.plan.scienceTitle":
         "Envie d’aider la vraie science ?",
     "search.plan.scienceNote":

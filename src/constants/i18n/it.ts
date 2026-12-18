@@ -2224,9 +2224,9 @@ const it: Catalogue = {
     "play.showMore":
         "Mostra altri",
     "event.xmas.title":
-        "Natale 2026",
+        "Stagione di Natale 2026",
     "event.xmas.subtitle":
-        "14 giorni, un gioco selezionato al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Natale 2026.",
+        "14 giorni, un gioco selezionato al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Stagione di Natale 2026.",
     "event.phase.upcoming":
         "Inizia tra {n} giorni",
     "event.phase.live":
@@ -2248,9 +2248,9 @@ const it: Catalogue = {
     "event.daysDone":
         "{n}/{total} giorni completati",
     "event.badgeProgress":
-        "Completa la sfida per {target} giorni per ottenere il badge Natale 2026",
+        "Completa la sfida per {target} giorni per ottenere il badge Stagione di Natale 2026",
     "event.badgeEarned":
-        "Hai ottenuto il badge Natale 2026",
+        "Hai ottenuto il badge Stagione di Natale 2026",
     "event.rules.title":
         "Come funzionano i punti",
     "event.rules.challenge":
@@ -2272,9 +2272,9 @@ const it: Catalogue = {
     "event.boards.you":
         "tu",
     "event.banner.upcoming":
-        "Natale 2026 inizia tra {n} giorni: 14 giorni, 14 giochi selezionati",
+        "Stagione di Natale 2026 inizia tra {n} giorni: 14 giorni, 14 giochi selezionati",
     "event.banner.live":
-        "Natale 2026 in corso: giorno {day}/{total}",
+        "Stagione di Natale 2026 in corso: giorno {day}/{total}",
     "event.banner.cta":
         "Vedi evento",
     "event.ended.note":
@@ -2282,9 +2282,9 @@ const it: Catalogue = {
     "event.error":
         "Impossibile caricare l'evento. Riprova tra qualche minuto.",
     "badge.christmas2026.name":
-        "Natale 2026",
+        "Stagione di Natale 2026",
     "badge.christmas2026.desc":
-        "Completa la sfida per {target} giorni durante Natale 2026",
+        "Completa la sfida per {target} giorni durante Stagione di Natale 2026",
     "adm.tabGrowth":
         "Crescita",
     "growth.weekly":
@@ -5141,11 +5141,11 @@ const it: Catalogue = {
     "love.sources":
         "Fonti",
     "love.sources.body":
-        "Solstizio, perielio ed eclissi: calcolati dal codice degli appuntamenti in cielo (elementi orbitali NASA JPL; tabelle delle eclissi NASA GSFC). Sciame meteorico: calendario IMO.",
+        "Perielio ed eclissi: calcolati dal codice degli appuntamenti in cielo (elementi orbitali NASA JPL; tabelle delle eclissi NASA GSFC). Sciame meteorico: calendario IMO.",
     "badge.loveSeason.name":
-        "Stagione di Natale",
+        "Vigilia di Natale",
     "badge.loveSeason.desc":
-        "Completa i tre capitoli della Stagione di Natale (21 dic 2026 – 10 gen 2027).",
+        "Completa i tre capitoli della Vigilia di Natale (23 dic 2026 – 10 gen 2027).",
     "love.quiz.prompt":
         "Quale è sbagliata?",
     "love.quiz.today":
@@ -5171,11 +5171,11 @@ const it: Catalogue = {
     "love.quiz.langNote":
         "Le domande sono in vietnamita e inglese.",
     "love.kicker":
-        "Evento 21 dic – 10 gen",
+        "Evento 23 dic – 10 gen",
     "love.title":
-        "Stagione di Natale",
+        "Vigilia di Natale",
     "love.tagline":
-        "Tre settimane dal solstizio d'inverno al 10 gennaio. Ogni settimana una cosa bella da fare con amici e famiglia: accendere luci, prendersi cura gli uni degli altri, guardare il cielo.",
+        "Tre capitoli dal 23 dicembre al 10 gennaio. In ognuno una cosa bella da fare con amici e famiglia: accendere luci, prendersi cura gli uni degli altri, guardare il cielo.",
     "love.welcome":
         "Tutti possono partecipare.",
     "love.diagram":
@@ -5193,7 +5193,7 @@ const it: Catalogue = {
     "love.ch1.title":
         "Luce",
     "love.ch1.days":
-        "Solstizio · la notte più lunga (22 dic) · Vigilia di Natale (24 dic)",
+        "Vigilia di Natale (24 dic)",
     "love.ch1.goal":
         "Ogni partita a qualsiasi gioco accende una scintilla, al massimo {cap} a persona al giorno (contano anche i giochi dell'evento di Natale). Con abbastanza scintille si accendono la stella e le luci del pianeta del gruppo.",
     "love.ch1.message":
@@ -5229,19 +5229,19 @@ const it: Catalogue = {
     "love.noGroup":
         "Stai partecipando da solo. Crea un gruppo con amici o famiglia per accendere insieme.",
     "love.done.title":
-        "Stagione di Natale completata",
+        "Vigilia di Natale completata",
     "love.done.body":
-        "Hai il distintivo Stagione di Natale. La Terra di un gruppo con tutti e tre i capitoli riceve una stella ⭐.",
+        "Hai il distintivo Vigilia di Natale. La Terra di un gruppo con tutti e tre i capitoli riceve una stella ⭐.",
     "love.decor":
-        "Stella della Stagione di Natale",
+        "Stella della Vigilia di Natale",
     "love.next.title":
         "A presto: la notte del primo giorno del Tết",
     "love.share":
         "Condividi questo capitolo",
     "love.shareText":
-        "Abbiamo appena completato «{name}» nella Stagione di Natale su Game9K!",
+        "Abbiamo appena completato «{name}» nella Vigilia di Natale su Game9K!",
     "love.banner.before":
-        "Inizia la notte del solstizio, 21 dic",
+        "Inizia il 23 dic",
     "love.banner.open":
         "Vedi l'evento",
     "love.group.open":
@@ -5249,13 +5249,13 @@ const it: Catalogue = {
     "love.quiz.closed":
         "Il capitolo Seguire la stella è chiuso; rileggi le risposte dei giorni fatti.",
     "love.daily":
-        "Giochi del giorno della Stagione di Natale",
+        "Giochi del giorno della Stagione di Natale 2026",
     "love.daily.body":
         "18–31 dic: un gioco scelto ogni giorno, con il suo distintivo. Le partite lì accendono anche scintille per il capitolo Luce.",
     "love.daily.open":
         "Vedi il gioco di oggi",
     "love.season.link":
-        "Parte della Stagione di Natale: Luce, Volersi bene, Seguire la stella",
+        "Parte della Vigilia di Natale: Luce, Volersi bene, Seguire la stella",
     "badge.orbitKeeper.name":
         "Custode delle orbite",
     "badge.orbitKeeper.desc":
@@ -5423,7 +5423,7 @@ const it: Catalogue = {
     "search.plan.linkJourney":
         "🪐 Viaggio nel Sistema solare",
     "search.plan.linkSeason":
-        "🎄 Stagione di Natale",
+        "🎄 Vigilia di Natale",
     "search.plan.scienceTitle":
         "Vuoi aiutare la scienza vera?",
     "search.plan.scienceNote":

@@ -34,6 +34,6 @@ Thiên văn biết trước được chính xác, nên sự kiện là **cuộc 
 
 Ý tưởng ban đầu "toạ độ nhóm trùng vị trí thiên văn thì trúng giải" **đã bị thay** bằng bộ luật trên vì đó là may rủi (vi phạm file 02).
 
-## Sự kiện "Mùa Giáng Sinh" (duyệt 17/12/2026, thay các bản trước)
+## Sự kiện "Đêm Giáng Sinh" (duyệt 17/12/2026; đổi tên và dời ngày bắt đầu 18/12/2026)
 
-21/12/2026 → 10/01/2027, ba chặng: **Ánh sáng** (Đông chí, Giáng Sinh), **Thương nhau** (năm mới), **Theo ngôi sao** (từ 03/01, cận nhật). Tên hiển thị theo bảng ở file 01; không dùng tên lễ, "Chúa", "Kinh Thánh" trong chữ người chơi thấy. Tiến độ tính bằng việc làm (chơi cùng nhau, rủ người thân), mời mọi người, không hỏi hay chấm điểm đức tin, không trích nguyên văn Kinh Thánh (luật A6, file 02). Miễn phí, chỉ huy hiệu và đồ trang trí, ai làm đủ cũng đạt, không cần thức khuya; mốc thiên văn lấy từ `src/lib/astro`. Không có truyện hư cấu. Chi tiết: `docs/nghiep-vu/28-mua-giang-sinh.md`.
+23/12/2026 → 10/01/2027 (chủ dự án 18/12/2026: tên cũ "Mùa Giáng Sinh", trước bắt đầu 21/12; tên "Mùa Giáng Sinh 2026" nay là sự kiện 14 game mỗi ngày 18–31/12), ba chặng: **Ánh sáng** (23–27/12, Đêm Giáng Sinh 24/12), **Thương nhau** (năm mới), **Theo ngôi sao** (từ 03/01, cận nhật). Tên hiển thị theo bảng ở file 01; không dùng tên lễ, "Chúa", "Kinh Thánh" trong chữ người chơi thấy. Tiến độ tính bằng việc làm (chơi cùng nhau, rủ người thân), mời mọi người, không hỏi hay chấm điểm đức tin, không trích nguyên văn Kinh Thánh (luật A6, file 02). Miễn phí, chỉ huy hiệu và đồ trang trí, ai làm đủ cũng đạt, không cần thức khuya; mốc thiên văn lấy từ `src/lib/astro`. Không có truyện hư cấu. Chi tiết: `docs/nghiep-vu/28-mua-giang-sinh.md`.

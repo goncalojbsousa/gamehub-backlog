@@ -2224,9 +2224,9 @@ const ko: Catalogue = {
     "play.showMore":
         "더 보기",
     "event.xmas.title":
-        "크리스마스 2026",
+        "성탄 시즌 2026",
     "event.xmas.subtitle":
-        "12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구 그룹과 함께 플레이하고 크리스마스 2026 배지를 받으세요.",
+        "12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구 그룹과 함께 플레이하고 성탄 시즌 2026 배지를 받으세요.",
     "event.phase.upcoming":
         "{n}일 후 시작",
     "event.phase.live":
@@ -2248,9 +2248,9 @@ const ko: Catalogue = {
     "event.daysDone":
         "{n}/{total}일 완료",
     "event.badgeProgress":
-        "{target}일 동안 도전을 완료하면 크리스마스 2026 배지를 받아요",
+        "{target}일 동안 도전을 완료하면 성탄 시즌 2026 배지를 받아요",
     "event.badgeEarned":
-        "크리스마스 2026 배지를 받았어요",
+        "성탄 시즌 2026 배지를 받았어요",
     "event.rules.title":
         "점수 계산 방법",
     "event.rules.challenge":
@@ -2272,9 +2272,9 @@ const ko: Catalogue = {
     "event.boards.you":
         "나",
     "event.banner.upcoming":
-        "크리스마스 2026까지 {n}일: 14일, 엄선한 게임 14개",
+        "성탄 시즌 2026까지 {n}일: 14일, 엄선한 게임 14개",
     "event.banner.live":
-        "크리스마스 2026 진행 중: {day}/{total}일째",
+        "성탄 시즌 2026 진행 중: {day}/{total}일째",
     "event.banner.cta":
         "이벤트 보기",
     "event.ended.note":
@@ -2282,9 +2282,9 @@ const ko: Catalogue = {
     "event.error":
         "이벤트를 불러오지 못했어요. 몇 분 후 다시 시도하세요.",
     "badge.christmas2026.name":
-        "크리스마스 2026",
+        "성탄 시즌 2026",
     "badge.christmas2026.desc":
-        "크리스마스 2026 동안 {target}일 도전 완료",
+        "성탄 시즌 2026 동안 {target}일 도전 완료",
     "adm.tabGrowth":
         "성장",
     "growth.weekly":
@@ -5141,11 +5141,11 @@ const ko: Catalogue = {
     "love.sources":
         "출처",
     "love.sources.body":
-        "동지·근일점·일식 시각: 하늘 약속 코드로 계산(NASA JPL 궤도 요소, NASA GSFC 일식표). 유성우: IMO 달력.",
+        "근일점·일식 시각: 하늘 약속 코드로 계산(NASA JPL 궤도 요소, NASA GSFC 일식표). 유성우: IMO 달력.",
     "badge.loveSeason.name":
-        "성탄 시즌",
+        "성탄 전야",
     "badge.loveSeason.desc":
-        "'성탄 시즌' 세 장을 모두 마치기 (2026/12/21 – 2027/1/10).",
+        "'성탄 전야' 세 장을 모두 마치기 (2026/12/23 – 2027/1/10).",
     "love.quiz.prompt":
         "어느 게 틀렸을까요?",
     "love.quiz.today":
@@ -5171,11 +5171,11 @@ const ko: Catalogue = {
     "love.quiz.langNote":
         "문제는 베트남어와 영어로 돼 있어요.",
     "love.kicker":
-        "이벤트 12/21 – 1/10",
+        "이벤트 12/23 – 1/10",
     "love.title":
-        "성탄 시즌",
+        "성탄 전야",
     "love.tagline":
-        "동지부터 1월 10일까지 3주. 매주 친구, 가족과 함께 좋은 일 하나: 불 밝히기, 서로 아끼기, 하늘 올려다보기.",
+        "12/23부터 1/10까지 세 장. 장마다 친구, 가족과 함께 좋은 일 하나: 불 밝히기, 서로 아끼기, 하늘 올려다보기.",
     "love.welcome":
         "누구나 참여할 수 있어요.",
     "love.diagram":
@@ -5193,7 +5193,7 @@ const ko: Catalogue = {
     "love.ch1.title":
         "빛",
     "love.ch1.days":
-        "동지 · 가장 긴 밤 (12/22) · 성탄 전야 (12/24)",
+        "성탄 전야 (12/24)",
     "love.ch1.goal":
         "어떤 게임이든 한 판이 불빛 하나를 켜요. 한 사람 하루 최대 {cap}개예요(크리스마스 이벤트 게임도 쳐요). 불빛이 모이면 모둠 행성의 별과 등불이 켜져요.",
     "love.ch1.message":
@@ -5229,19 +5229,19 @@ const ko: Catalogue = {
     "love.noGroup":
         "지금은 혼자 참여하고 있어요. 친구나 가족과 모둠을 만들어 같이 불을 밝혀요.",
     "love.done.title":
-        "성탄 시즌 완주",
+        "성탄 전야 완주",
     "love.done.body":
-        "'성탄 시즌' 배지를 받았어요. 세 장을 모두 마친 모둠의 지구에는 별 ⭐이 생겨요.",
+        "'성탄 전야' 배지를 받았어요. 세 장을 모두 마친 모둠의 지구에는 별 ⭐이 생겨요.",
     "love.decor":
-        "성탄 시즌 별",
+        "성탄 전야 별",
     "love.next.title":
         "다시 만나요: 뗏 첫날 밤",
     "love.share":
         "이 장 공유",
     "love.shareText":
-        "Game9K '성탄 시즌'에서 “{name}”을 마쳤어요!",
+        "Game9K '성탄 전야'에서 “{name}”을 마쳤어요!",
     "love.banner.before":
-        "동지 밤에 시작, 12/21",
+        "12/23 시작",
     "love.banner.open":
         "이벤트 보기",
     "love.group.open":
@@ -5249,13 +5249,13 @@ const ko: Catalogue = {
     "love.quiz.closed":
         "'별을 따라' 장이 끝났어요. 한 날의 풀이를 다시 볼 수 있어요.",
     "love.daily":
-        "성탄 시즌 오늘의 게임",
+        "성탄 시즌 2026 오늘의 게임",
     "love.daily.body":
         "12/18–31: 매일 고른 게임 하나, 전용 배지도 있어요. 거기서 한 판도 '빛' 장의 불빛이 돼요.",
     "love.daily.open":
         "오늘의 게임 보기",
     "love.season.link":
-        "성탄 시즌의 한 부분: 빛, 서로 아끼기, 별을 따라",
+        "성탄 전야의 한 부분: 빛, 서로 아끼기, 별을 따라",
     "badge.orbitKeeper.name":
         "궤도 지킴이",
     "badge.orbitKeeper.desc":
@@ -5423,7 +5423,7 @@ const ko: Catalogue = {
     "search.plan.linkJourney":
         "🪐 태양계 여행",
     "search.plan.linkSeason":
-        "🎄 크리스마스 시즌",
+        "🎄 성탄 전야",
     "search.plan.scienceTitle":
         "진짜 과학을 돕고 싶나요?",
     "search.plan.scienceNote":

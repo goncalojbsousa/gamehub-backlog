@@ -2226,9 +2226,9 @@ const vi = {
     "play.showMore":
         "Xem thêm",
     "event.xmas.title":
-        "Giáng Sinh 2026",
+        "Mùa Giáng Sinh 2026",
     "event.xmas.subtitle":
-        "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Giáng Sinh 2026.",
+        "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Mùa Giáng Sinh 2026.",
     "event.phase.upcoming":
         "Còn {n} ngày nữa bắt đầu",
     "event.phase.live":
@@ -2250,9 +2250,9 @@ const vi = {
     "event.daysDone":
         "{n}/{total} ngày hoàn thành",
     "event.badgeProgress":
-        "Hoàn thành thử thách {target} ngày để nhận huy hiệu Giáng Sinh 2026",
+        "Hoàn thành thử thách {target} ngày để nhận huy hiệu Mùa Giáng Sinh 2026",
     "event.badgeEarned":
-        "Bạn đã có huy hiệu Giáng Sinh 2026",
+        "Bạn đã có huy hiệu Mùa Giáng Sinh 2026",
     "event.rules.title":
         "Cách tính điểm",
     "event.rules.challenge":
@@ -2274,9 +2274,9 @@ const vi = {
     "event.boards.you":
         "bạn",
     "event.banner.upcoming":
-        "Giáng Sinh 2026 bắt đầu sau {n} ngày: 14 ngày, 14 game tuyển chọn",
+        "Mùa Giáng Sinh 2026 bắt đầu sau {n} ngày: 14 ngày, 14 game tuyển chọn",
     "event.banner.live":
-        "Giáng Sinh 2026 đang diễn ra: ngày {day}/{total}",
+        "Mùa Giáng Sinh 2026 đang diễn ra: ngày {day}/{total}",
     "event.banner.cta":
         "Xem sự kiện",
     "event.ended.note":
@@ -2284,9 +2284,9 @@ const vi = {
     "event.error":
         "Chưa tải được sự kiện. Thử lại sau ít phút.",
     "badge.christmas2026.name":
-        "Giáng Sinh 2026",
+        "Mùa Giáng Sinh 2026",
     "badge.christmas2026.desc":
-        "Hoàn thành thử thách {target} ngày trong sự kiện Giáng Sinh 2026",
+        "Hoàn thành thử thách {target} ngày trong sự kiện Mùa Giáng Sinh 2026",
     "adm.tabGrowth":
         "Lan truyền",
     "growth.weekly":
@@ -5143,11 +5143,11 @@ const vi = {
     "love.sources":
         "Nguồn số liệu",
     "love.sources.body":
-        "Giờ Đông chí, cận nhật, nhật thực: tính bằng mã Hẹn giờ thiên văn (phần tử quỹ đạo NASA JPL; bảng nhật thực NASA GSFC). Mưa sao băng: lịch IMO.",
+        "Giờ cận nhật, nhật thực: tính bằng mã Hẹn giờ thiên văn (phần tử quỹ đạo NASA JPL; bảng nhật thực NASA GSFC). Mưa sao băng: lịch IMO.",
     "badge.loveSeason.name":
-        "Mùa Giáng Sinh",
+        "Đêm Giáng Sinh",
     "badge.loveSeason.desc":
-        "Hoàn thành cả ba chặng của Mùa Giáng Sinh (21/12/2026 – 10/01/2027).",
+        "Hoàn thành cả ba chặng của Đêm Giáng Sinh (23/12/2026 – 10/01/2027).",
     "love.quiz.prompt":
         "Tin nào sai?",
     "love.quiz.today":
@@ -5173,11 +5173,11 @@ const vi = {
     "love.quiz.langNote":
         "",
     "love.kicker":
-        "Sự kiện 21/12 – 10/01",
+        "Sự kiện 23/12 – 10/01",
     "love.title":
-        "Mùa Giáng Sinh",
+        "Đêm Giáng Sinh",
     "love.tagline":
-        "Ba tuần từ Đông chí tới 10/01. Mỗi tuần cùng nhóm bạn và gia đình làm một việc tốt: thắp sáng, thương nhau, ngước nhìn bầu trời.",
+        "Ba chặng từ 23/12 tới 10/01. Mỗi chặng cùng nhóm bạn và gia đình làm một việc tốt: thắp sáng, thương nhau, ngước nhìn bầu trời.",
     "love.welcome":
         "Ai cũng tham gia được.",
     "love.diagram":
@@ -5195,7 +5195,7 @@ const vi = {
     "love.ch1.title":
         "Ánh sáng",
     "love.ch1.days":
-        "Đông chí · Đêm dài nhất năm (22/12) · Đêm Giáng Sinh (24/12)",
+        "Đêm Giáng Sinh (24/12)",
     "love.ch1.goal":
         "Mỗi lượt chơi game bất kỳ thắp một đốm sáng, tối đa {cap} đốm mỗi người mỗi ngày (game sự kiện Giáng Sinh cũng tính). Đủ đốm sáng là ngôi sao và đèn trên hành tinh của nhóm sáng lên.",
     "love.ch1.message":
@@ -5231,19 +5231,19 @@ const vi = {
     "love.noGroup":
         "Bạn đang tham gia một mình. Lập nhóm với bạn bè hoặc gia đình để cùng thắp sáng.",
     "love.done.title":
-        "Mùa Giáng Sinh trọn vẹn",
+        "Đêm Giáng Sinh trọn vẹn",
     "love.done.body":
-        "Bạn có huy hiệu Mùa Giáng Sinh. Trái Đất của nhóm xong cả ba chặng có thêm ngôi sao ⭐.",
+        "Bạn có huy hiệu Đêm Giáng Sinh. Trái Đất của nhóm xong cả ba chặng có thêm ngôi sao ⭐.",
     "love.decor":
-        "Ngôi sao Mùa Giáng Sinh",
+        "Ngôi sao Đêm Giáng Sinh",
     "love.next.title":
         "Hẹn gặp lại: đêm Mùng 1 Tết",
     "love.share":
         "Chia sẻ chặng này",
     "love.shareText":
-        "Nhóm mình vừa hoàn thành “{name}” trong Mùa Giáng Sinh trên Game9K!",
+        "Nhóm mình vừa hoàn thành “{name}” trong Đêm Giáng Sinh trên Game9K!",
     "love.banner.before":
-        "Bắt đầu đêm Đông chí, 21/12",
+        "Bắt đầu 23/12",
     "love.banner.open":
         "Xem sự kiện",
     "love.group.open":
@@ -5251,13 +5251,13 @@ const vi = {
     "love.quiz.closed":
         "Chặng Theo ngôi sao đã khép lại; xem lại lời giải những ngày bạn đã làm.",
     "love.daily":
-        "Game mỗi ngày của Mùa Giáng Sinh",
+        "Game mỗi ngày của Mùa Giáng Sinh 2026",
     "love.daily.body":
         "18–31/12: mỗi ngày một game tuyển chọn, có huy hiệu riêng. Lượt chơi ở đó cũng thắp đốm sáng cho chặng Ánh sáng.",
     "love.daily.open":
         "Xem game hôm nay",
     "love.season.link":
-        "Thuộc Mùa Giáng Sinh: ba chặng Ánh sáng, Thương nhau, Theo ngôi sao",
+        "Thuộc Đêm Giáng Sinh: ba chặng Ánh sáng, Thương nhau, Theo ngôi sao",
     "badge.orbitKeeper.name":
         "Nhà quỹ đạo",
     "badge.orbitKeeper.desc":
@@ -5425,7 +5425,7 @@ const vi = {
     "search.plan.linkJourney":
         "🪐 Hành trình Hệ Mặt Trời",
     "search.plan.linkSeason":
-        "🎄 Mùa Giáng Sinh",
+        "🎄 Đêm Giáng Sinh",
     "search.plan.scienceTitle":
         "Muốn góp sức cho khoa học thật?",
     "search.plan.scienceNote":

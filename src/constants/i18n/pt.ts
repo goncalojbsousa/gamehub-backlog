@@ -2224,9 +2224,9 @@ const pt: Catalogue = {
     "play.showMore":
         "Ver mais",
     "event.xmas.title":
-        "Natal 2026",
+        "Temporada de Natal 2026",
     "event.xmas.subtitle":
-        "14 dias, um jogo selecionado por dia, de 18 a 31 de dezembro. Jogue com seu grupo de amigos e ganhe o emblema Natal 2026.",
+        "14 dias, um jogo selecionado por dia, de 18 a 31 de dezembro. Jogue com seu grupo de amigos e ganhe o emblema Temporada de Natal 2026.",
     "event.phase.upcoming":
         "Começa em {n} dias",
     "event.phase.live":
@@ -2248,9 +2248,9 @@ const pt: Catalogue = {
     "event.daysDone":
         "{n}/{total} dias concluídos",
     "event.badgeProgress":
-        "Conclua o desafio em {target} dias para ganhar o emblema Natal 2026",
+        "Conclua o desafio em {target} dias para ganhar o emblema Temporada de Natal 2026",
     "event.badgeEarned":
-        "Você ganhou o emblema Natal 2026",
+        "Você ganhou o emblema Temporada de Natal 2026",
     "event.rules.title":
         "Como funcionam os pontos",
     "event.rules.challenge":
@@ -2272,9 +2272,9 @@ const pt: Catalogue = {
     "event.boards.you":
         "você",
     "event.banner.upcoming":
-        "Natal 2026 começa em {n} dias: 14 dias, 14 jogos selecionados",
+        "Temporada de Natal 2026 começa em {n} dias: 14 dias, 14 jogos selecionados",
     "event.banner.live":
-        "Natal 2026 acontecendo: dia {day}/{total}",
+        "Temporada de Natal 2026 acontecendo: dia {day}/{total}",
     "event.banner.cta":
         "Ver evento",
     "event.ended.note":
@@ -2282,9 +2282,9 @@ const pt: Catalogue = {
     "event.error":
         "Não foi possível carregar o evento. Tente em alguns minutos.",
     "badge.christmas2026.name":
-        "Natal 2026",
+        "Temporada de Natal 2026",
     "badge.christmas2026.desc":
-        "Conclua o desafio em {target} dias no Natal 2026",
+        "Conclua o desafio em {target} dias no Temporada de Natal 2026",
     "adm.tabGrowth":
         "Crescimento",
     "growth.weekly":
@@ -5141,11 +5141,11 @@ const pt: Catalogue = {
     "love.sources":
         "Fontes",
     "love.sources.body":
-        "Solstício, periélio e eclipse: calculados pelo código dos encontros no céu (elementos orbitais NASA JPL; tabelas de eclipses NASA GSFC). Chuva de meteoros: calendário IMO.",
+        "Periélio e eclipse: calculados pelo código dos encontros no céu (elementos orbitais NASA JPL; tabelas de eclipses NASA GSFC). Chuva de meteoros: calendário IMO.",
     "badge.loveSeason.name":
-        "Temporada de Natal",
+        "Véspera de Natal",
     "badge.loveSeason.desc":
-        "Conclua os três capítulos da Temporada de Natal (21 dez 2026 – 10 jan 2027).",
+        "Conclua os três capítulos da Véspera de Natal (23 dez 2026 – 10 jan 2027).",
     "love.quiz.prompt":
         "Qual é a falsa?",
     "love.quiz.today":
@@ -5171,11 +5171,11 @@ const pt: Catalogue = {
     "love.quiz.langNote":
         "As perguntas estão em vietnamita e inglês.",
     "love.kicker":
-        "Evento 21 dez – 10 jan",
+        "Evento 23 dez – 10 jan",
     "love.title":
-        "Temporada de Natal",
+        "Véspera de Natal",
     "love.tagline":
-        "Três semanas do solstício de inverno a 10 de janeiro. A cada semana, uma coisa boa para fazer com amigos e família: acender luzes, cuidar uns dos outros, olhar o céu.",
+        "Três capítulos de 23 de dezembro a 10 de janeiro. Em cada um, uma coisa boa para fazer com amigos e família: acender luzes, cuidar uns dos outros, olhar o céu.",
     "love.welcome":
         "Todos podem participar.",
     "love.diagram":
@@ -5193,7 +5193,7 @@ const pt: Catalogue = {
     "love.ch1.title":
         "Luz",
     "love.ch1.days":
-        "Solstício · a noite mais longa (22 dez) · Véspera de Natal (24 dez)",
+        "Véspera de Natal (24 dez)",
     "love.ch1.goal":
         "Cada rodada de qualquer jogo acende uma faísca, no máximo {cap} por pessoa por dia (os jogos do evento de Natal contam). Com faíscas suficientes, a estrela e as luzes do planeta do grupo acendem.",
     "love.ch1.message":
@@ -5229,19 +5229,19 @@ const pt: Catalogue = {
     "love.noGroup":
         "Você está participando sozinho. Crie um grupo com amigos ou família para acender juntos.",
     "love.done.title":
-        "Temporada de Natal completa",
+        "Véspera de Natal completa",
     "love.done.body":
-        "Você tem o emblema Temporada de Natal. A Terra de um grupo com os três capítulos ganha uma estrela ⭐.",
+        "Você tem o emblema Véspera de Natal. A Terra de um grupo com os três capítulos ganha uma estrela ⭐.",
     "love.decor":
-        "Estrela da Temporada de Natal",
+        "Estrela da Véspera de Natal",
     "love.next.title":
         "Até logo: a noite do primeiro dia do Tết",
     "love.share":
         "Compartilhar este capítulo",
     "love.shareText":
-        "Acabamos de concluir “{name}” na Temporada de Natal no Game9K!",
+        "Acabamos de concluir “{name}” na Véspera de Natal no Game9K!",
     "love.banner.before":
-        "Começa na noite do solstício, 21 dez",
+        "Começa em 23 dez",
     "love.banner.open":
         "Ver o evento",
     "love.group.open":
@@ -5249,13 +5249,13 @@ const pt: Catalogue = {
     "love.quiz.closed":
         "O capítulo Seguir a estrela encerrou; releia as respostas dos dias que você fez.",
     "love.daily":
-        "Jogos diários da Temporada de Natal",
+        "Jogos diários da Temporada de Natal 2026",
     "love.daily.body":
         "18–31 dez: um jogo selecionado por dia, com emblema próprio. As rodadas lá também acendem faíscas para o capítulo Luz.",
     "love.daily.open":
         "Ver o jogo de hoje",
     "love.season.link":
-        "Parte da Temporada de Natal: Luz, Cuidar uns dos outros, Seguir a estrela",
+        "Parte da Véspera de Natal: Luz, Cuidar uns dos outros, Seguir a estrela",
     "badge.orbitKeeper.name":
         "Guardião das Órbitas",
     "badge.orbitKeeper.desc":
@@ -5423,7 +5423,7 @@ const pt: Catalogue = {
     "search.plan.linkJourney":
         "🪐 Jornada pelo Sistema Solar",
     "search.plan.linkSeason":
-        "🎄 Temporada de Natal",
+        "🎄 Véspera de Natal",
     "search.plan.scienceTitle":
         "Quer ajudar a ciência de verdade?",
     "search.plan.scienceNote":

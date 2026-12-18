@@ -2224,9 +2224,9 @@ const en: Catalogue = {
     "play.showMore":
         "Show more",
     "event.xmas.title":
-        "Christmas 2026",
+        "Christmas Season 2026",
     "event.xmas.subtitle":
-        "14 days, one hand-picked game a day, from 18 to 31 December. Play with your friend group and earn the Christmas 2026 badge.",
+        "14 days, one hand-picked game a day, from 18 to 31 December. Play with your friend group and earn the Christmas Season 2026 badge.",
     "event.phase.upcoming":
         "Starts in {n} days",
     "event.phase.live":
@@ -2248,9 +2248,9 @@ const en: Catalogue = {
     "event.daysDone":
         "{n}/{total} days done",
     "event.badgeProgress":
-        "Complete the challenge on {target} days to earn the Christmas 2026 badge",
+        "Complete the challenge on {target} days to earn the Christmas Season 2026 badge",
     "event.badgeEarned":
-        "You earned the Christmas 2026 badge",
+        "You earned the Christmas Season 2026 badge",
     "event.rules.title":
         "How points work",
     "event.rules.challenge":
@@ -2272,9 +2272,9 @@ const en: Catalogue = {
     "event.boards.you":
         "you",
     "event.banner.upcoming":
-        "Christmas 2026 starts in {n} days: 14 days, 14 hand-picked games",
+        "Christmas Season 2026 starts in {n} days: 14 days, 14 hand-picked games",
     "event.banner.live":
-        "Christmas 2026 is on: day {day}/{total}",
+        "Christmas Season 2026 is on: day {day}/{total}",
     "event.banner.cta":
         "See the event",
     "event.ended.note":
@@ -2282,9 +2282,9 @@ const en: Catalogue = {
     "event.error":
         "Could not load the event. Try again in a few minutes.",
     "badge.christmas2026.name":
-        "Christmas 2026",
+        "Christmas Season 2026",
     "badge.christmas2026.desc":
-        "Complete the challenge on {target} days of Christmas 2026",
+        "Complete the challenge on {target} days of Christmas Season 2026",
     "adm.tabGrowth":
         "Growth",
     "growth.weekly":
@@ -5141,11 +5141,11 @@ const en: Catalogue = {
     "love.sources":
         "Sources",
     "love.sources.body":
-        "Solstice, perihelion and eclipse times: computed by the sky-appointment code (NASA JPL orbital elements; NASA GSFC eclipse tables). Meteor shower: IMO calendar.",
+        "Perihelion and eclipse times: computed by the sky-appointment code (NASA JPL orbital elements; NASA GSFC eclipse tables). Meteor shower: IMO calendar.",
     "badge.loveSeason.name":
-        "Christmas Season",
+        "Christmas Eve",
     "badge.loveSeason.desc":
-        "Complete all three chapters of the Christmas Season (21 Dec 2026 – 10 Jan 2027).",
+        "Complete all three chapters of the Christmas Eve event (23 Dec 2026 – 10 Jan 2027).",
     "love.quiz.prompt":
         "Which one is wrong?",
     "love.quiz.today":
@@ -5171,11 +5171,11 @@ const en: Catalogue = {
     "love.quiz.langNote":
         "",
     "love.kicker":
-        "Event 21 Dec – 10 Jan",
+        "Event 23 Dec – 10 Jan",
     "love.title":
-        "Christmas Season",
+        "Christmas Eve",
     "love.tagline":
-        "Three weeks from the winter solstice to 10 January. Each week, one good thing to do with friends and family: light up, care for each other, look up at the sky.",
+        "Three chapters from 23 December to 10 January. In each, one good thing to do with friends and family: light up, care for each other, look up at the sky.",
     "love.welcome":
         "Everyone can take part.",
     "love.diagram":
@@ -5193,7 +5193,7 @@ const en: Catalogue = {
     "love.ch1.title":
         "Light",
     "love.ch1.days":
-        "Solstice · the longest night (22 Dec) · Christmas Eve (24 Dec)",
+        "Christmas Eve (24 Dec)",
     "love.ch1.goal":
         "Each round of any game lights a spark, at most {cap} per person a day (Christmas event games count too). With enough sparks the star and lights on your group's planet shine.",
     "love.ch1.message":
@@ -5229,19 +5229,19 @@ const en: Catalogue = {
     "love.noGroup":
         "You're taking part on your own. Make a group with friends or family to light up together.",
     "love.done.title":
-        "Christmas Season complete",
+        "Christmas Eve complete",
     "love.done.body":
-        "You have the Christmas Season badge. The Earth of a group with all three chapters gets a star ⭐.",
+        "You have the Christmas Eve badge. The Earth of a group with all three chapters gets a star ⭐.",
     "love.decor":
-        "Christmas Season star",
+        "Christmas Eve star",
     "love.next.title":
         "See you again: the night of Tết's first day",
     "love.share":
         "Share this chapter",
     "love.shareText":
-        "We just completed “{name}” in the Christmas Season on Game9K!",
+        "We just completed “{name}” in the Christmas Eve event on Game9K!",
     "love.banner.before":
-        "Starts on the solstice night, 21 Dec",
+        "Starts 23 Dec",
     "love.banner.open":
         "See the event",
     "love.group.open":
@@ -5249,13 +5249,13 @@ const en: Catalogue = {
     "love.quiz.closed":
         "The Follow the star chapter is closed; read again the answers of the days you did.",
     "love.daily":
-        "Daily games of the Christmas Season",
+        "Daily games of Christmas Season 2026",
     "love.daily.body":
         "18–31 Dec: one selected game each day, with its own badge. Rounds there also light sparks for the Light chapter.",
     "love.daily.open":
         "See today's game",
     "love.season.link":
-        "Part of the Christmas Season: Light, Care for each other, Follow the star",
+        "Part of Christmas Eve: Light, Care for each other, Follow the star",
     "badge.orbitKeeper.name":
         "Orbit Keeper",
     "badge.orbitKeeper.desc":
@@ -5423,7 +5423,7 @@ const en: Catalogue = {
     "search.plan.linkJourney":
         "🪐 Solar System Journey",
     "search.plan.linkSeason":
-        "🎄 Christmas Season",
+        "🎄 Christmas Eve",
     "search.plan.scienceTitle":
         "Want to help real science?",
     "search.plan.scienceNote":
