@@ -150,4 +150,5 @@ WHERE name = 'chip_talk_question' GROUP BY 1 ORDER BY 2 DESC;
 - **Phụ huynh cho con dưới 18 gõ chữ**: cột cờ đồng ý trên thành viên nhóm gia đình (cần **một migration**), API bật/tắt cho phụ huynh, prompt chặt hơn cho trẻ, test PGlite. Công tắc tắt Hỏi Chíp theo tài khoản con (thay cho công tắc theo máy) làm cùng lúc.
 - Chíp gợi ý nghỉ khi người dưới 18 gần hết giờ theo `age.ts` (cần đọc giờ đã chơi trong tấm).
 - "Khoa học trong game" cho game nhà làm (câu Chíp viết tay như `chip-lines.ts`).
+- Hỏi lại khi câu gõ của người lớn chưa rõ: nút chọn sẵn kèm "Bỏ qua", rồi gợi ý game trong kho, **dùng lại `src/lib/search/clarify.ts`** (gợi ý của phiên cha 19/12/2026, rút từ đánh giá bản xuankhanh1612/CoworkingPartner). Chưa làm vì câu soạn sẵn không bao giờ mơ hồ, còn ô gõ chỉ mở khi `CHIP_TALK=ai`; sau mỗi câu trả lời, các nút câu hỏi vẫn luôn hiện để hỏi tiếp.
 - Nếu số liệu tốt: Chíp 3D bằng three.js của hành tinh (chỉ khi có số liệu người chơi thích).
