@@ -1,6 +1,7 @@
 /** Shared by Game9K's own games: language, the start and end covers, a clock that stops with the tab. */
 (function () {
     'use strict';
+    var shellSrc = document.currentScript && document.currentScript.src;
     function language() {
         try {
             // Same origin as the Game9K page, which keeps <html lang> on the chosen language.
@@ -27,6 +28,33 @@
     };
 
     /**
+     * Chip('loading', cover) / Chip('hint', text, opts) / Chip('result', {...}): Chíp the mascot
+     * (chip-kit.js, docs/nghiep-vu/43-bo-khung-chip.md). The kit loads only after the game's first
+     * frame; calls made before it arrives wait for it. Same folder, no other request.
+     */
+    var chipWait = null;
+    window.Chip = function () {
+        var args = [].slice.call(arguments);
+        // Chip(stillWanted, 'result', ...): the call is dropped if the screen changed before the kit came.
+        var wanted = typeof args[0] === 'function' ? args.shift() : null;
+        function run() { if (window.G9KChip && (!wanted || wanted())) return G9KChip[args[0]].apply(null, args.slice(1)); }
+        if (window.G9KChip) return run();
+        if (!chipWait) {
+            chipWait = [];
+            var add = function () {
+                var s = document.createElement('script');
+                s.src = shellSrc ? shellSrc.replace(/shell\.js(\?.*)?$/, 'chip-kit.js') : 'chip-kit.js';
+                s.async = true;
+                s.onload = function () { var q = chipWait; chipWait = []; q.forEach(function (f) { f(); }); };
+                document.head.appendChild(s);
+            };
+            // After the first frame is painted: never in the way of the game's own start.
+            requestAnimationFrame(function () { setTimeout(add, 60); });
+        }
+        chipWait.push(run);
+    };
+
+    /**
      * Round({ title, help, start }) draws the covers. start() runs on every new
      * round; call round.end(score) once when it is over.
      * round.end(score, { shown, text, heading }) changes the end cover: shown is
@@ -40,8 +68,11 @@
         cover.className = 'cover';
         document.querySelector('.stage').appendChild(cover);
         var playing = false;
+        var chip = game.chip || null; // each game opts in (docs/nghiep-vu/43)
+        var view = 0, rounds = 0;
 
         function show(heading, score, text, button) {
+            view++;
             cover.innerHTML = '';
             var h = document.createElement('h1'); h.textContent = heading; cover.appendChild(h);
             if (score !== null) {
@@ -56,10 +87,22 @@
         function begin() {
             cover.hidden = true;
             playing = true;
+            rounds++;
             G9K.roundStart();
             game.start();
+            if (chip && chip.hint && rounds === 1) {
+                var at = performance.now(), mine = view;
+                Chip(function () { return mine === view && playing; }, 'hint', chip.hint, {
+                    at: chip.hintAt, lift: chip.hintLift,
+                    get ms() { return 10000 - (performance.now() - at); },
+                });
+            }
         }
         show(game.title, null, game.help, T('Bắt đầu', 'Start'));
+        if (chip && chip.loading !== false) {
+            var first = view;
+            Chip(function () { return first === view; }, 'loading', cover);
+        }
         return {
             playing: function () { return playing; },
             end: function (score, opts) {
@@ -69,6 +112,14 @@
                 show(o.heading || T('Hết lượt', 'Round over'), has ? (o.shown || num(score)) : null,
                     o.text || (has ? T('Điểm lượt này', 'Your score this round') : T('Lượt này không tính điểm.', 'No score this round.')), T('Chơi lại', 'Play again'));
                 G9K.roundEnd(has ? score : undefined);
+                if (chip) Chip('hide');
+                if (chip && chip.result !== false && o.chip !== false) {
+                    var mine = view;
+                    Chip(function () { return mine === view; }, 'result', {
+                        el: cover, score: has ? score : undefined, won: o.won, key: o.chipKey,
+                        best: o.chipBest, isRecord: o.chipRecord, lower: chip.lower, format: chip.format,
+                    });
+                }
             },
         };
     };

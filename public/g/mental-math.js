@@ -65,6 +65,7 @@
     var round = Round({
         title: T('Tính nhẩm 60 giây', '60-Second Maths'),
         help: T('Chọn đáp án đúng, càng nhiều càng tốt. Đúng liên tiếp 3 câu thì điểm nhân thêm, tối đa ×5. Sai bị trừ 3 giây.', 'Pick the right answer as often as you can. Every 3 in a row raises the multiplier, up to ×5. A miss costs 3 seconds.'),
+        chip: { hint: T('Đúng liền 3 câu là điểm được nhân thêm!', 'Three right in a row raises your multiplier!') },
         start: function () {
             run++; score = 0; streak = 0; solved = 0;
             $('score').textContent = '0'; $('note').textContent = '';

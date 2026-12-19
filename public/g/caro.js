@@ -289,7 +289,7 @@
         var score = result === 'win' ? LEVELS[level].base + Math.max(0, 60 - moves) * 20 : result === 'draw' ? 100 : 0;
         var head = result === 'win' ? T('Bạn thắng!', 'You win!') : result === 'draw' ? T('Hoà', 'Draw') : result === 'quit' ? T('Bỏ cuộc', 'Gave up') : T('Máy thắng', 'The computer wins');
         setTimeout(function () {
-            round.end(score, { heading: head, text: T('Mức ', 'Level ') + LEVELS[level].name + ' · ' + moves + T(' nước của bạn', ' moves by you') });
+            round.end(score, { won: result === 'win', chipKey: 'l' + level, heading: head, text: T('Mức ', 'Level ') + LEVELS[level].name + ' · ' + moves + T(' nước của bạn', ' moves by you') });
             addLevels();
         }, result === 'quit' ? 0 : 900);
     }
@@ -371,6 +371,7 @@
         title: T('Cờ caro', 'Gomoku'),
         help: T('Xếp 5 dấu X liền nhau (ngang, dọc hoặc chéo) trước máy. Thắng càng nhanh, càng nhiều điểm.',
             'Get five X in a row (any direction) before the computer. Faster wins score more.'),
+        chip: { hint: T('Nhớ chặn khi máy có 3 dấu liền nhau.', 'Block the computer when it has three in a row.') },
         start: function () {
             pickSize();
             b = new Int8Array(NC * NR); moves = 0; last = -1; winLine = null; turn = X;
