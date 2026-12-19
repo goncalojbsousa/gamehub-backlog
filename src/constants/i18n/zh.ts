@@ -4742,7 +4742,9 @@ const zh: Catalogue = {
     "j3.err.retry":
         "重试",
     "j3.home.title":
-        "你的飞船 · 太阳系之旅",
+        "和 Chip 一起乘坐 9KShip",
+    "j3.home.titleEarth":
+        "和 Chip 一起建设地球",
     "j3.home.line":
         "第 {n}/{total} 站 · {stage}",
     "j3.home.fresh":

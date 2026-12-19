@@ -17,7 +17,7 @@ import { PLANET_THEMES, planetImage } from '../../src/lib/planet/themes';
 
 /** English words the addresses use today. Add a word here when a new route or file needs it. */
 const APPROVED = new Set(
-    `about accept admin api arcade astro auth badges birth box briefs card cards challenge challenges chapters check
+    `about brand flying fox stage accept admin api arcade astro auth badges birth box briefs card cards challenge challenges chapters check
     choices christmas claims contribution copy copyright create cron curation daily deputies docs error event events
     expert experts family feedback finder friends game games gamification gates gifts group growth guess health hearts
     in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo

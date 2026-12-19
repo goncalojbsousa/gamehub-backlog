@@ -4742,7 +4742,9 @@ const ru: Catalogue = {
     "j3.err.retry":
         "Повторить",
     "j3.home.title":
-        "Ваш корабль · Путешествие по Солнечной системе",
+        "Вы и Чип на борту 9KShip",
+    "j3.home.titleEarth":
+        "Строим Землю вместе с Чипом",
     "j3.home.line":
         "Этап {n}/{total} · {stage}",
     "j3.home.fresh":

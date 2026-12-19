@@ -4742,7 +4742,9 @@ const hi: Catalogue = {
     "j3.err.retry":
         "फिर कोशिश करें",
     "j3.home.title":
-        "आपका यान · सौरमंडल की यात्रा",
+        "Chip के साथ 9KShip पर",
+    "j3.home.titleEarth":
+        "Chip के साथ पृथ्वी बनाएँ",
     "j3.home.line":
         "चरण {n}/{total} · {stage}",
     "j3.home.fresh":
