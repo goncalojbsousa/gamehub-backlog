@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Garage của Chíp (docs/nghiep-vu/44-he-vat-pham-chip.md §5): see every item, what is owned,
+ * Garage của Chip (docs/nghiep-vu/44-he-vat-pham-chip.md §5): see every item, what is owned,
  * what is in use, and exactly how to earn the rest; try anything on; use what you own.
  *
  * Data: GET /api/player/me (already loaded by PlayerProvider) and GET /api/journey (useJourney),
@@ -214,7 +214,7 @@ export function GarageView() {
             </header>
 
             <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
-                {/* Stage: Chíp and the vehicle as they look now (or with the item being tried on). */}
+                {/* Stage: Chip and the vehicle as they look now (or with the item being tried on). */}
                 <section ref={stageRef} className={`${card} scroll-mt-24 overflow-hidden lg:sticky lg:top-24`} aria-label={c.stage.chip}>
                     <div className="grid grid-cols-2 bg-gradient-to-b from-sky-100 to-sky-50 dark:from-slate-800 dark:to-slate-900">
                         <figure className="relative m-0 p-2">

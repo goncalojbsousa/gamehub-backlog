@@ -1,6 +1,6 @@
-# 44 · Hệ vật phẩm của Chíp: Garage của Chíp (đã duyệt 19/12/2026)
+# 44 · Hệ vật phẩm của Chip: Garage của Chip (đã duyệt 19/12/2026)
 
-Ngày 19/12/2026. Phụ thuộc PR #187 (`claude/linh-vat-cao-chip`: Chíp cáo và bản gốc ba phương tiện). Nghiên cứu: [`docs/research/he-vat-pham-chip.md`](../research/he-vat-pham-chip.md).
+Ngày 19/12/2026. Phụ thuộc PR #187 (`claude/linh-vat-cao-chip`: Chip cáo và bản gốc ba phương tiện). Nghiên cứu: [`docs/research/he-vat-pham-chip.md`](../research/he-vat-pham-chip.md).
 
 ## 0. Chủ dự án yêu cầu
 
@@ -11,7 +11,7 @@ Ngày 19/12/2026. Phụ thuộc PR #187 (`claude/linh-vat-cao-chip`: Chíp cáo 
 - **38 món đồ trang trí**, chia 6 loại:
   - 3 phương tiện;
   - 13 bộ phận tàu 9KShip;
-  - 10 phụ kiện cho Chíp;
+  - 10 phụ kiện cho Chip;
   - 4 màu sơn;
   - 5 nhãn dán;
   - 3 đồ trưng bày.
@@ -19,7 +19,7 @@ Ngày 19/12/2026. Phụ thuộc PR #187 (`claude/linh-vat-cao-chip`: Chíp cáo 
 - **Không có bảng mới, không có SQL.**
   - "Đã có món nào" được **tính lại** từ số liệu đã có trên máy chủ mỗi lần đọc, giống huy hiệu dữ liệu (`src/lib/player/badges.ts`).
   - Chỉ lưu "đang mặc gì": trong IndexedDB `meta` và một sự kiện outbox `chip_loadout`.
-- **Bản thử:** trang `/chip/garage` ("Garage của Chíp"), 12 ngôn ngữ, chế độ tối, không gọi mạng ra ngoài.
+- **Bản thử:** trang `/chip/garage` ("Garage của Chip"), 12 ngôn ngữ, chế độ tối, không gọi mạng ra ngoài.
 
 ## 2. Luật (không ngoại lệ, theo `docs/quy-tac/02` A2, A3, A5 và P6)
 
@@ -56,7 +56,7 @@ Bản gốc ba phương tiện do PR #187 vẽ (`docs/brand/chip-fox/9kship.svg`
 
 > **Bảng chuẩn** (PM chốt 19/12/2026): bảng món lắp theo chặng ở mục này là bản chuẩn. Tài liệu 41 (PR #187) sẽ được chỉnh cho khớp.
 
-**Chặng 1 · Trái Đất: "Cùng Chíp đóng tàu"**, theo mốc XP của chặng:
+**Chặng 1 · Trái Đất: "Cùng Chip đóng tàu"**, theo mốc XP của chặng:
 
 | Mốc | Món |
 |---|---|
@@ -84,17 +84,17 @@ Bốn món này **chính là thân tàu** của PR #187, nên ở đây chỉ c�
 Chỗ khác với bản cũ ở tài liệu 41 (PR #187), sẽ sửa bên đó:
 - Sao Hỏa dùng "dù hãm" thay "bánh xe", vì bánh xe thuộc về 9KCar.
 - Sao Mộc dùng "cánh pin Mặt Trời", Sao Thổ dùng "ăng-ten chảo" (theo gợi ý của PM).
-- Sao Hải Vương: "áo ấm" thành phụ kiện cho Chíp (áo phao); tàu nhận "chăn cách nhiệt".
+- Sao Hải Vương: "áo ấm" thành phụ kiện cho Chip (áo phao); tàu nhận "chăn cách nhiệt".
 
 Chuyên gia cần kiểm lại câu chữ khoa học như mọi nội dung khác.
 
-### 3.3 Phụ kiện cho Chíp
+### 3.3 Phụ kiện cho Chip
 
 Ô: đầu, mặt, cổ, lưng. Mỗi ô một món.
 
 | id | Tên | Ô | Cách nhận |
 |---|---|---|---|
-| `scarf-blue` | Khăn xanh của Chíp | cổ | Có sẵn (là một phần bản vẽ Chíp) |
+| `scarf-blue` | Khăn xanh của Chip | cổ | Có sẵn (là một phần bản vẽ Chip) |
 | `hat-builder` | Mũ thợ đóng tàu | đầu | Chặng Trái Đất đạt 25% |
 | `goggles` | Kính bảo hộ | mặt | Đạt cấp 3 |
 | `backpack` | Ba lô dụng cụ | lưng | Chơi 10 game khác nhau |
@@ -115,7 +115,7 @@ Mũ len có chỗ cho hai tai; mũ phi hành gia bao trọn đầu. Vì cả hai
 | `paint-sunset` | Cam hoàng hôn | Đạt cấp 2 |
 | `paint-night` | Đêm sao | Chuỗi 3 ngày |
 | `paint-snow` | Tuyết xanh | Chơi 10 lượt Xe ủi tuyết |
-| `decal-star` | Ngôi sao Chíp | Có sẵn |
+| `decal-star` | Ngôi sao Chip | Có sẵn |
 | `decal-earth` | Trái Đất | Xong chặng 1 |
 | `decal-boot` | Dấu giày Mặt Trăng | Xong chặng 2 |
 | `decal-rings` | Vành đai Sao Thổ | Xong chặng 7 |
@@ -123,7 +123,7 @@ Mũ len có chỗ cho hai tai; mũ phi hành gia bao trọn đầu. Vì cả hai
 
 Sơn chỉ là hai màu, thân và viền (học từ livery của OpenTTD): thêm màu không cần vẽ thêm.
 
-### 3.5 Đồ trưng bày (kệ của Chíp)
+### 3.5 Đồ trưng bày (kệ của Chip)
 
 | id | Tên | Cách nhận |
 |---|---|---|
@@ -185,9 +185,9 @@ Khi đó gom **một migration**, test PGlite, phiên PM xin duyệt. **PR này 
 
 Học từ DiceBear và Open Peeps.
 
-**Chíp**
+**Chip**
 - Mọi lớp phụ kiện dùng cùng khung `6 0 196 206` với `docs/brand/chip-fox/chip-toan-than.svg`, nên nhiều thẻ `<img>` chồng trong một ô vuông là khớp.
-- Thứ tự: `back` (ba lô) → `base` (Chíp, chép nguyên file của PR #187) → `strap` (quai ba lô) → `neck` → `face` → `head`.
+- Thứ tự: `back` (ba lô) → `base` (Chip, chép nguyên file của PR #187) → `strap` (quai ba lô) → `neck` → `face` → `head`.
 
 **9KShip**
 - Khung `-12 -14 224 224`, đúng khung `9kship.svg` của PR #187; thân tàu x ≈ 58–142.
@@ -198,12 +198,12 @@ Học từ DiceBear và Open Peeps.
 
 ## 5. Hiện ở đâu
 
-### 5.1 Garage của Chíp: `/chip/garage` (bản thử đã làm)
+### 5.1 Garage của Chip: `/chip/garage` (bản thử đã làm)
 
 **Điện thoại 390×844**, một cột:
 1. Tiêu đề, một dòng giới thiệu, số món "x/38".
-2. **Sân khấu**: Chíp (trái) và phương tiện (phải) với đồ đang chọn, kệ trưng bày, dòng "Đang xem thử".
-3. Bốn tab: Chíp · 9KShip · Xe · Kệ trưng bày.
+2. **Sân khấu**: Chip (trái) và phương tiện (phải) với đồ đang chọn, kệ trưng bày, dòng "Đang xem thử".
+3. Bốn tab: Chip · 9KShip · Xe · Kệ trưng bày.
 4. Lưới 2 cột. Mỗi ô có hình, nhãn trạng thái, tên, rồi:
    - món đã có: mô tả;
    - món chưa có: điều kiện, thanh tiến độ, đường nhận lại.
@@ -215,12 +215,12 @@ Học từ DiceBear và Open Peeps.
 
 **Cách dùng:**
 - Bấm món đã có: mặc vào hoặc cởi ra.
-- Bấm món chưa có: **xem thử** trên Chíp hoặc tàu, kèm điều kiện. Không có nút mua; xem thử không đòi gì.
+- Bấm món chưa có: **xem thử** trên Chip hoặc tàu, kèm điều kiện. Không có nút mua; xem thử không đòi gì.
 - Ô đang dùng có viền xanh và nhãn "Đang dùng". Ô chưa có có 🔒 và hình xám.
 
 ### 5.2 Thẻ Hành trình (trang chủ và `/journey`)
 
-**Đã làm (lối vào):** nút "Garage" (cao 44 px) ở cuối thẻ Hành trình trang chủ, đứng cạnh link Hành trình (hai link riêng, không lồng nhau). Ở `/chip` có thêm một thẻ "Garage của Chíp" dưới điện thoại của Chíp. Không có mục trên menu chính (mục 7 câu 6).
+**Đã làm (lối vào):** nút "Garage" (cao 44 px) ở cuối thẻ Hành trình trang chủ, đứng cạnh link Hành trình (hai link riêng, không lồng nhau). Ở `/chip` có thêm một thẻ "Garage của Chip" dưới điện thoại của Chip. Không có mục trên menu chính (mục 7 câu 6).
 
 Việc sau, cùng bước 4 của tài liệu 41.
 - Hình tàu trên thẻ lấy bộ phận đã lắp (`fittedParts(facts)`) và sơn, nhãn đang chọn.
@@ -230,7 +230,7 @@ Việc sau, cùng bước 4 của tài liệu 41.
 ### 5.3 Hồ sơ người chơi (`/user/[username]`)
 
 Việc sau.
-- Một ô "Chíp của tôi": Chíp với đồ đang mặc, phương tiện, 3 đồ trưng bày, và "x/38 món".
+- Một ô "Chip của tôi": Chip với đồ đang mặc, phương tiện, 3 đồ trưng bày, và "x/38 món".
 - Máy chủ dựng bằng `cleanLoadout` với số liệu của chính người đó.
 - Hồ sơ mặc định riêng tư (A7), nên ô này chỉ hiện khi hồ sơ công khai.
 - 390: ô cao 200 px dưới tên. 1440: nằm ở cột phụ.
@@ -238,7 +238,7 @@ Việc sau.
 ### 5.4 Ảnh chia sẻ (OG 1200×630)
 
 Việc sau.
-- Ảnh "đã tới Mặt Trăng" dùng Chíp với đồ đang mặc, đứng cạnh 9KShip có bộ phận đã lắp. Dựng ở máy chủ từ cùng các file SVG.
+- Ảnh "đã tới Mặt Trăng" dùng Chip với đồ đang mặc, đứng cạnh 9KShip có bộ phận đã lắp. Dựng ở máy chủ từ cùng các file SVG.
 - Không ghi tên thật, không email.
 
 ### 5.5 Nhóm Gia đình: một 9KShip chung
@@ -262,7 +262,7 @@ So với Fortnite Locker, Rocket League Garage và Mario Kart 8 (chọn bộ ph�
 - Không gọi mạng ra ngoài.
 
 **Chưa bằng**
-- Chưa có hoạt ảnh khi mặc (Rocket League quay xe 360°). Nên thêm: Chíp nhún và lấp lánh khi đổi đồ, tôn trọng giảm chuyển động.
+- Chưa có hoạt ảnh khi mặc (Rocket League quay xe 360°). Nên thêm: Chip nhún và lấp lánh khi đổi đồ, tôn trọng giảm chuyển động.
 - Sơn mới đổi dải viền, chưa đổi cả thân xe (chờ hình chính thức của PR #195, mục 3.1).
 - Chưa có lọc "đã có / chưa có" và sắp theo "sắp mở". Với 38 món chưa cần; trên 60 món thì nên thêm.
 
@@ -276,8 +276,8 @@ Chủ dự án trả lời nguyên văn: **"Duyệt cả 6"**, theo đề xuất
 |---|---|---|
 | 1 | Danh mục 38 món và điều kiện nhận | Giữ như PR này (mục 3). |
 | 2 | Đồ mùa bị lỡ | Vẫn nhận lại được bằng đường khác: khăn len đỏ ở **cấp 4**, hoa mai ở **chuỗi 14 ngày**. Như đang làm. |
-| 3 | Tên trang | **"Garage của Chíp"**, đường dẫn `/chip/garage`. |
-| 4 | Hiện đồ Chíp trên hồ sơ và ảnh chia sẻ | **Chưa làm, để sau.** Migration lưu loadout ở máy chủ sẽ gom vào đợt SQL giai đoạn 2. Bây giờ **không viết migration**. Mục 5.3, 5.4 là việc sau. |
+| 3 | Tên trang | **"Garage của Chip"**, đường dẫn `/chip/garage`. |
+| 4 | Hiện đồ Chip trên hồ sơ và ảnh chia sẻ | **Chưa làm, để sau.** Migration lưu loadout ở máy chủ sẽ gom vào đợt SQL giai đoạn 2. Bây giờ **không viết migration**. Mục 5.3, 5.4 là việc sau. |
 | 5 | Sơn tàu Gia đình | Tàu Gia đình dùng **chung một màu sơn**. **Người tạo nhóm được đổi**; thành viên khác chỉ được **đề xuất** màu. Chỉ ghi quy tắc này ở đây; làm mã khi có tàu Gia đình (mục 5.5). |
 | 6 | Lối vào trang | Một **thẻ ở `/chip`** và một **nút "Garage" trên thẻ Hành trình** ở trang chủ. **Không** thêm vào menu chính. Đủ 12 ngôn ngữ. Đã làm trong PR này. |
 
@@ -292,7 +292,7 @@ Bảng món lắp theo chặng ở mục 3.2 là bảng chuẩn (PM chốt cùng
 | `src/lib/chip-items/facts.ts` | Lấy số liệu |
 | `src/app/chip/garage/` | Trang, chữ 12 ngôn ngữ |
 | `tools/brand/chip-items/make.cjs`, `board.cjs` | Vẽ hình. Chạy `node tools/brand/chip-items/make.cjs --board` |
-| `public/brand/chip-items/` | 61 file SVG (gồm Chíp và ba phương tiện chép nguyên từ PR #187) |
+| `public/brand/chip-items/` | 61 file SVG (gồm Chip và ba phương tiện chép nguyên từ PR #187) |
 | `tests/player/chip-items.test.ts` | 16 test |
 | `tools/perf/budget.mjs` | Thêm `/chip/garage/page` 175 kB |
 | `tests/mobile/helpers.mjs` | Thêm `/chip/garage` vào `PAGES` |

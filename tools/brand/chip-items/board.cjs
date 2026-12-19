@@ -1,5 +1,5 @@
 /**
- * Review board for the item pictures: Chíp wearing each accessory (stacked layers, as the page
+ * Review board for the item pictures: Chip wearing each accessory (stacked layers, as the page
  * does), the 9KShip parts round the placeholder outline, and every grid tile.
  * Writes docs/brand/chip-items/board-sang.png and board-toi.png. No network.
  */
@@ -38,7 +38,7 @@ figure{margin:0;background:${dark ? '#1E293B' : '#F8FAFC'};border-radius:16px;pa
 .stack img{position:absolute;inset:0;width:100%;height:100%}
 .icons{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
 .ic img{width:100%;aspect-ratio:1}figcaption{font-size:11px;margin-top:6px;opacity:.8}
-</style><h1>Vật phẩm của Chíp · bản phác 1</h1><p>Vẽ bằng mã (tools/brand/chip-items/make.cjs). Chíp lấy nguyên từ docs/brand/chip-fox. Nền ${dark ? 'tối' : 'sáng'}.</p>
+</style><h1>Vật phẩm của Chip · bản phác 1</h1><p>Vẽ bằng mã (tools/brand/chip-items/make.cjs). Chip lấy nguyên từ docs/brand/chip-fox. Nền ${dark ? 'tối' : 'sáng'}.</p>
 <div class="row">${chip}${outfit}</div><div class="row">${ship}${rides}</div><div class="icons">${icons}</div>`;
         const browser = await chromium.launch();
         const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

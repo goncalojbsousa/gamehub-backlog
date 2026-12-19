@@ -1,16 +1,16 @@
 /**
- * Vật phẩm của Chíp: every item picture, drawn from scratch in code (docs/nghiep-vu/44-he-vat-pham-chip.md).
+ * Vật phẩm của Chip: every item picture, drawn from scratch in code (docs/nghiep-vu/44-he-vat-pham-chip.md).
  *
- * Same hand as Chíp (tools/brand/chip-fox/make.cjs): the same eight colours, a dark outline
+ * Same hand as Chip (tools/brand/chip-fox/make.cjs): the same eight colours, a dark outline
  * 3.2 units wide in a 200-unit box, round joins, the brand's four-point star. Nothing is
  * traced or copied from any other game, brand, character or vehicle.
  *
  * Layers (DiceBear / Open Peeps idea: one picture per part, all in the same box, stacked):
- *   - Chíp: every accessory layer uses the box of docs/brand/chip-fox/chip-toan-than.svg
+ *   - Chip: every accessory layer uses the box of docs/brand/chip-fox/chip-toan-than.svg
  *     ("6 0 196 206"), so <img> tags stacked in one square line up exactly.
- *     Chíp himself (chip-base.svg) is copied unchanged from that file: this tool does not redraw him.
+ *     Chip himself (chip-base.svg) is copied unchanged from that file: this tool does not redraw him.
  *   - 9KShip, 9KCar, Xe ủi tuyết: drawn by the session of PR #187 (docs/brand/chip-fox/9kship.svg,
- *     chip-lai-9kcar.svg, chip-lai-xe-ui-tuyet.svg), copied here unchanged like Chíp.
+ *     chip-lai-9kcar.svg, chip-lai-xe-ui-tuyet.svg), copied here unchanged like Chip.
  *     Ship parts are drawn round a ship at x 72–128 (ANCHOR) and moved onto 9KShip's wider hull
  *     (x ≈ 58–142 in its box "-12 -14 224 224") by FIT_TO_SHIP: side parts shift out, middle
  *     parts widen. Re-check with --board if 9KShip changes shape.
@@ -59,8 +59,8 @@ const starPath = (x, y, r, fill = C.gold) => `<path d="${star(x, y, r)}" fill="$
 const CHIP_BOX = '6 0 196 206';
 const SHIP_BOX = '-12 -14 224 224'; // = docs/brand/chip-fox/9kship.svg
 
-// ─────────────────────────────────────────────────────────────── Chíp's accessories
-// Landmarks of Chíp standing (chip-fox make.cjs): head 38–162 × 30–130, ear tips (42,10) (158,10),
+// ─────────────────────────────────────────────────────────────── Chip's accessories
+// Landmarks of Chip standing (chip-fox make.cjs): head 38–162 × 30–130, ear tips (42,10) (158,10),
 // eyes (78,82) (122,82), brow spots y 62, scarf band y 120–154, star pin (80,136),
 // body ellipse (100,156) 34×30, front arm (126,144)→(134,172), back arm (74,144)→(66,172), tail on the right.
 
@@ -156,7 +156,7 @@ const ACC = {
         ],
         icon: '52 118 100 80',
     },
-    /** Ba lô dụng cụ (10 different games): a pack behind Chíp's back, a wrench in its pocket. */
+    /** Ba lô dụng cụ (10 different games): a pack behind Chip's back, a wrench in its pocket. */
     backpack: {
         layer: [
             `<rect x="34" y="124" width="46" height="60" rx="13" fill="${C.blue}" ${ol()}/>`,
@@ -405,7 +405,7 @@ const OUT = path.join(ROOT, 'public/brand/chip-items');
 
 function build() {
     const files = {};
-    // Chíp himself: copied unchanged from the chip-fox drawing (another session's work, PR #187).
+    // Chip himself: copied unchanged from the chip-fox drawing (another session's work, PR #187).
     const basePath = path.join(ROOT, 'docs/brand/chip-fox/chip-toan-than.svg');
     if (!fs.existsSync(basePath)) throw new Error('docs/brand/chip-fox/chip-toan-than.svg is missing: merge claude/linh-vat-cao-chip first');
     const base = fs.readFileSync(basePath, 'utf8').replace(/ width="\d+" height="\d+"/, '').replace(/ role="img" aria-label="[^"]*"/, '');
@@ -434,7 +434,7 @@ function build() {
         files[`${id}.svg`] = art;
         files[`${id}-icon.svg`] = art;
     }
-    // The blue scarf is part of Chíp's own drawing: its tile is the scarf cut out of it.
+    // The blue scarf is part of Chip's own drawing: its tile is the scarf cut out of it.
     files['scarf-blue-icon.svg'] = svg('50 112 100 70', [
         `<path d="M124 130L138 166L124 170L114 136Z" fill="${C.blue}" ${ol()}/>`,
         `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" fill="${C.blue}" ${ol()}/>`,

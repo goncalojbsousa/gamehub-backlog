@@ -1,5 +1,5 @@
 /**
- * Wording of "Garage của Chíp" (/chip/garage, docs/nghiep-vu/44-he-vat-pham-chip.md).
+ * Wording of "Garage của Chip" (/chip/garage, docs/nghiep-vu/44-he-vat-pham-chip.md).
  * Vietnamese and English ship with the page; the other ten languages are in
  * copy-locales/, loaded when chosen. Every catalogue id has a name and a short line
  * (tests/player/chip-items.test.ts).
@@ -12,11 +12,11 @@ import { useLanguage } from '@/src/context/languageContext';
 import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 
 const vi = {
-    title: 'Garage của Chíp',
-    lead: 'Đồ cho Chíp, tàu 9KShip và xe. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.',
+    title: 'Garage của Chip',
+    lead: 'Đồ cho Chip, tàu 9KShip và xe. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.',
     fair: 'Không hộp quà may rủi, không bán bằng tiền, không đổi chác. Đồ chỉ để trang trí, đã nhận thì giữ mãi.',
-    tabs: { chip: 'Chíp', ship: '9KShip', vehicles: 'Xe', shelf: 'Kệ trưng bày' },
-    stage: { chip: 'Chíp', vehicle: 'Phương tiện', shelf: 'Kệ của Chíp', shelfEmpty: 'Kệ còn trống. Đạt cấp 2 là có quả địa cầu đầu tiên.' },
+    tabs: { chip: 'Chip', ship: '9KShip', vehicles: 'Xe', shelf: 'Kệ trưng bày' },
+    stage: { chip: 'Chip', vehicle: 'Phương tiện', shelf: 'Kệ của Chip', shelfEmpty: 'Kệ còn trống. Đạt cấp 2 là có quả địa cầu đầu tiên.' },
     hullBuilt: 'Thân tàu {n}/4',
     owned: 'Đã có',
     equipped: 'Đang dùng',
@@ -47,7 +47,7 @@ const vi = {
     },
     planets: ['Trái Đất', 'Mặt Trăng', 'Sao Hỏa', 'Sao Kim', 'Sao Thủy', 'Sao Mộc', 'Sao Thổ', 'Sao Thiên Vương', 'Sao Hải Vương', 'Mặt Trời'],
     items: {
-        '9kship': { name: '9KShip', desc: 'Tàu vũ trụ của cậu và Chíp, đi đủ 10 chặng.' },
+        '9kship': { name: '9KShip', desc: 'Tàu vũ trụ của cậu và Chip, đi đủ 10 chặng.' },
         '9kcar': { name: '9KCar', desc: 'Xe tự hành 6 bánh, chạy trên mặt đất các hành tinh.' },
         plow: { name: 'Xe ủi tuyết', desc: 'Chiếc xe của game Xe ủi tuyết.' },
         'part-frame': { name: 'Khung tàu', desc: 'Bộ khung thép, bước đầu đóng tàu.' },
@@ -63,7 +63,7 @@ const vi = {
         'part-lamp': { name: 'Đèn pha', desc: 'Sao Thiên Vương nằm nghiêng, mỗi cực có hàng chục năm đêm.' },
         'part-foil': { name: 'Chăn cách nhiệt vàng', desc: 'Sao Hải Vương rất lạnh. Tàu thật cũng quấn chăn nhiều lớp.' },
         'part-filter': { name: 'Kính lọc sáng', desc: 'Không bao giờ nhìn thẳng Mặt Trời. Kính lọc giữ mắt an toàn.' },
-        'scarf-blue': { name: 'Khăn xanh của Chíp', desc: 'Chiếc khăn có ghim sao vàng, Chíp luôn mang theo.' },
+        'scarf-blue': { name: 'Khăn xanh của Chip', desc: 'Chiếc khăn có ghim sao vàng, Chip luôn mang theo.' },
         'hat-builder': { name: 'Mũ thợ đóng tàu', desc: 'Đội khi lắp những tấm thép đầu tiên.' },
         goggles: { name: 'Kính bảo hộ', desc: 'Kính tròn của xưởng, giữ mắt khi hàn và cắt.' },
         backpack: { name: 'Ba lô dụng cụ', desc: 'Đựng cờ lê, ốc vít cho mọi chuyến đi.' },
@@ -74,15 +74,15 @@ const vi = {
         sunglasses: { name: 'Kính lọc nắng', desc: 'Đeo khi tới gần Mặt Trời.' },
         parka: { name: 'Áo phao', desc: 'Áo ấm cho chặng lạnh nhất Hệ Mặt Trời.' },
         'paint-classic': { name: 'Màu gốc', desc: 'Đúng như bản vẽ đầu tiên của tàu và xe.' },
-        'paint-sunset': { name: 'Cam hoàng hôn', desc: 'Cam và vàng, màu lông Chíp.' },
+        'paint-sunset': { name: 'Cam hoàng hôn', desc: 'Cam và vàng, màu lông Chip.' },
         'paint-night': { name: 'Đêm sao', desc: 'Xanh đêm điểm vàng.' },
         'paint-snow': { name: 'Tuyết xanh', desc: 'Trắng tuyết và xanh băng.' },
-        'decal-star': { name: 'Ngôi sao Chíp', desc: 'Ngôi sao bốn cánh của Game9K.' },
+        'decal-star': { name: 'Ngôi sao Chip', desc: 'Ngôi sao bốn cánh của Game9K.' },
         'decal-earth': { name: 'Trái Đất', desc: 'Nơi mọi chuyến đi bắt đầu.' },
         'decal-boot': { name: 'Dấu giày Mặt Trăng', desc: 'Dấu chân trên bụi Mặt Trăng còn đó rất lâu vì không có gió.' },
         'decal-rings': { name: 'Vành đai Sao Thổ', desc: 'Vành đai làm từ băng và đá.' },
         'decal-blossom': { name: 'Hoa mai', desc: 'Hoa mai vàng ngày Tết.' },
-        'shelf-globe': { name: 'Quả địa cầu', desc: 'Quả địa cầu nhỏ cho kệ của Chíp.' },
+        'shelf-globe': { name: 'Quả địa cầu', desc: 'Quả địa cầu nhỏ cho kệ của Chip.' },
         'shelf-trophy': { name: 'Cúp kỷ lục', desc: 'Cho 20 lần phá kỷ lục của chính mình.' },
         'shelf-moon-rock': { name: 'Mẫu đá Mặt Trăng', desc: 'Bản đúc như ở bảo tàng, sau chặng Mặt Trăng.' },
     } as Record<string, { name: string; desc: string }>,

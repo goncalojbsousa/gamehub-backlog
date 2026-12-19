@@ -1,5 +1,5 @@
 /**
- * Vật phẩm của Chíp: the static catalogue (docs/nghiep-vu/44-he-vat-pham-chip.md).
+ * Vật phẩm của Chip: the static catalogue (docs/nghiep-vu/44-he-vat-pham-chip.md).
  *
  * Pure data, no React, no database: safe on the server, in tests and in the browser.
  * Every item is cosmetic only. None changes a score, XP, time or anything in a game.
@@ -61,9 +61,9 @@ export interface ItemDef {
     kind: ItemKind;
     /** Equipment slot; absent for ship parts (always fitted once earned). */
     slot?: Slot;
-    /** Chíp's accessories: the layer they are drawn on. */
+    /** Chip's accessories: the layer they are drawn on. */
     layer?: Layer;
-    /** Also drawn in front of Chíp's body on the `strap` layer (a backpack's straps). */
+    /** Also drawn in front of Chip's body on the `strap` layer (a backpack's straps). */
     strap?: boolean;
     /** Which vehicles a paint or decal fits. */
     fits?: Array<'ship' | 'car' | 'plow'>;
@@ -74,7 +74,7 @@ export interface ItemDef {
     colors?: [string, string];
     /** The picture is another session's drawing (PR #187: 9KShip, 9KCar, Xe ủi tuyết), copied unchanged. */
     artPending?: boolean;
-    /** Owned by everyone from the start and worn by default (Chíp's own blue scarf). */
+    /** Owned by everyone from the start and worn by default (Chip's own blue scarf). */
     signature?: boolean;
 }
 
@@ -105,7 +105,7 @@ export const ITEMS: readonly ItemDef[] = [
     { id: 'part-foil', kind: 'shipPart', stage: 9, unlock: { kind: 'stageDone', stage: 9 } },
     { id: 'part-filter', kind: 'shipPart', stage: 10, unlock: { kind: 'stageDone', stage: 10 } },
 
-    // ── Chíp's accessories ────────────────────────────────────────────────────────────
+    // ── Chip's accessories ────────────────────────────────────────────────────────────
     { id: 'scarf-blue', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'start' }, signature: true },
     { id: 'hat-builder', kind: 'accessory', slot: 'head', layer: 'head', unlock: { kind: 'stagePercent', stage: 1, percent: 25 } },
     { id: 'goggles', kind: 'accessory', slot: 'face', layer: 'face', unlock: { kind: 'level', level: 3 } },

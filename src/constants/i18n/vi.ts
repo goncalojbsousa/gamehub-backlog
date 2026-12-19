@@ -5763,11 +5763,11 @@ const vi = {
     "garage.homeCard":
         "Garage",
     "garage.homeCardLabel":
-        "Mở Garage của Chíp",
+        "Mở Garage của Chip",
     "chip.garage.title":
-        "Garage của Chíp",
+        "Garage của Chip",
     "chip.garage.desc":
-        "Mũ, kính, khăn cho Chíp và đồ lắp cho tàu 9KShip. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.",
+        "Mũ, kính, khăn cho Chip và đồ lắp cho tàu 9KShip. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.",
     "chip.garage.cta":
         "Mở Garage",
 };

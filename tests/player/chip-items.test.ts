@@ -1,5 +1,5 @@
 /**
- * Vật phẩm của Chíp (docs/nghiep-vu/44-he-vat-pham-chip.md): the catalogue is valid, nothing
+ * Vật phẩm của Chip (docs/nghiep-vu/44-he-vat-pham-chip.md): the catalogue is valid, nothing
  * in it is random or for sale, and every unlock condition gives what it says.
  */
 import { test } from 'node:test';
@@ -93,7 +93,7 @@ test('every item has a name and a line in Vietnamese and English, and a picture'
             assert.ok(c.items[i.id]?.desc?.trim(), `${i.id}: desc`);
         }
         assert.ok(existsSync(path.join(ART, `${i.id}-icon.svg`)), `${i.id}-icon.svg`);
-        // Layers: accessories (the blue scarf is part of Chíp's own drawing), ship parts after stage 1.
+        // Layers: accessories (the blue scarf is part of Chip's own drawing), ship parts after stage 1.
         if ((i.kind === 'accessory' && i.id !== 'scarf-blue') || (i.kind === 'shipPart' && (i.stage ?? 1) >= 2)) {
             assert.ok(existsSync(path.join(ART, `${i.id}.svg`)), `${i.id}.svg`);
         }
@@ -147,7 +147,7 @@ test('the copy never talks luck, rarity, money or hurry', () => {
 
 // ── Unlock conditions give what they say ─────────────────────────────────────────────
 
-test('a new player has exactly the four signature items, and the loadout is Chíp as drawn', () => {
+test('a new player has exactly the four signature items, and the loadout is Chip as drawn', () => {
     const o = ownedIds(facts());
     assert.deepEqual([...o].sort(), ['9kship', 'decal-star', 'paint-classic', 'scarf-blue']);
     assert.deepEqual(cleanLoadout(undefined, o), DEFAULT_LOADOUT);
