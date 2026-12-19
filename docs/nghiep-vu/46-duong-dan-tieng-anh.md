@@ -142,6 +142,14 @@ Script làm bốn việc:
 - khoá `localStorage` (ví dụ `g9k-co-vua-thang-dau`) và id điểm là id game, không phải tên file;
 - iframe lấy `url` từ `own-games.ts`, và script sửa luôn `url` này.
 
+**Việc phải làm thêm trước khi chạy script (PM nhắc ngày 19/12):** `chip-kit.js` (PR #191) đặt khoá `localStorage` `g9kc_*` theo `location.pathname`. Vì vậy:
+
+- đọc lại mọi khoá `localStorage` và IndexedDB của từng game sẽ đổi tên;
+- khoá nào phụ thuộc tên file hoặc tên trang thì thêm bước chuyển dữ liệu một lần: đọc khoá cũ, ghi sang khoá mới, rồi đánh dấu đã chuyển. Như vậy người chơi không mất kỷ lục, số lần gợi ý hay cài đặt;
+- viết test cho bước chuyển dữ liệu này.
+
+Script hiện chưa làm bước này, vì lúc viết script `chip-kit.js` chưa có trên main. Kỷ lục trên máy chủ (`GameCuration.gameSlug`) không đổi.
+
 Đổi tên xong, `public/g/snow-plow.js` (nhánh #189) còn `COOP_PLAY_PATH = '/play/g9k-xe-ui-tuyet'`. Link này vẫn chạy nhờ redirect, nhưng nên sửa thành `/play/g9k-snow-plow` trong cùng lượt.
 
 ## 4. Chặn hồi quy

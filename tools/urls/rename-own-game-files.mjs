@@ -11,6 +11,11 @@
 //   node tools/urls/rename-own-game-files.mjs --dry-run  # only print what would change
 // Then: npm run test:player, npm run build, curl -I each old /g/ address (expect 308).
 //
+// BEFORE running: public/g/chip-kit.js (PR #191) keys localStorage `g9kc_*` on location.pathname.
+// Check every game's localStorage / IndexedDB keys; any key built from the file or page name needs a
+// one-time move (read old key, write new key) with a test, or players lose bests, hints and settings
+// (doc 46, section 3). This script does not do that move.
+//
 // Not touched on purpose: game ids ('g9k-co-vua-3d'…), localStorage keys and GameCuration rows. They
 // are stored data, not addresses; /play/ already uses English slugs (OWN_GAME_SLUGS).
 import { execFileSync } from 'node:child_process';
@@ -110,4 +115,5 @@ const movedTo = new Map(moves);
 for (const [f, text] of edits) writeFileSync(movedTo.get(f) ?? f, text);
 writeFileSync(configFile, config);
 writeFileSync(testFile, test);
+console.log('Reminder: keys built from location.pathname (chip-kit g9kc_*) need a one-time move, doc 46 section 3.');
 console.log('Done. Now: npm run test:player && npm run build, then curl -I the old /g/ addresses.');
