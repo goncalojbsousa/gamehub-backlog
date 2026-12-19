@@ -384,8 +384,12 @@ for (const [n, c] of Object.entries({ ...files, ...familyFiles })) fs.writeFileS
 // Họ nhà Cún on /chip and /chip/family (docs/nghiep-vu/42): one portrait per member, English file names.
 fs.mkdirSync(path.join(PUB, 'family'), { recursive: true });
 for (const m of FAMILY) fs.writeFileSync(path.join(PUB, 'family', `${m.slug}.svg`), svgDoc(member(m), { box: '28 -10 144 156', size: 96 }));
-fs.writeFileSync(path.join(PUB, 'card-stage-1.svg'), svgDoc(earthScene(), { size: 56 }));
-fs.writeFileSync(path.join(PUB, 'card-flying.svg'), svgDoc(ship9k({ pilot: true }), { box: '-12 -14 224 256', size: 56 }));
+// The journey card on the home page shows the official vehicles (PR #195, approved 19/12/2026):
+// 9KShip B and 9KCar A from tools/brand/9kship/ships.cjs. Required here, after the files above
+// are written, because it reads Chip's portrait from docs/brand/chip-fox.
+for (const [name, svg] of Object.entries(require('../9kship/ships.cjs').journeyCards())) {
+    fs.writeFileSync(path.join(PUB, name), svg.replace('<svg ', '<svg width="56" height="56" '));
+}
 console.log(`wrote ${Object.keys(files).length + Object.keys(familyFiles).length} files to ${path.relative(ROOT, DOCS)} and 2 to ${path.relative(ROOT, PUB)}`);
 
 module.exports = { files, familyFiles, FAMILY, C };

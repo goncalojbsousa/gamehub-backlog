@@ -8,7 +8,7 @@
  * Bản thử ChipFox (docs/nghiep-vu/41): on stage 1 Chip is still on Earth, driving 9KCar while
  * 9KShip waits on its pad, so the card says "build Earth with Chip"; from stage 2 on it shows
  * Chip in 9KShip with the stage's planet as a small badge. Two small SVGs from /public
- * (≈ 5–8 kB each), loaded only with this card.
+ * (≈ 10–17 kB each, drawn by tools/brand/9kship/ships.cjs), loaded only with this card.
  *
  * Nuôi Chip (docs/nghiep-vu/45-nuoi-chip.md, quyết định 6): the Chip corner is part of this
  * same card, not a second block: Chip's picture for its mood, one short line, and a link to
