@@ -125,7 +125,7 @@ export const ITEMS: readonly ItemDef[] = [
     { id: 'parka', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'stageDone', stage: 9 } },
 
     // ── Paints (ship, car and plow) ───────────────────────────────────────────────────
-    { id: 'paint-classic', kind: 'paint', slot: 'paint', fits: ['ship', 'car', 'plow'], colors: ['#F8FAFC', '#F97316'], unlock: { kind: 'start' }, signature: true },
+    { id: 'paint-classic', kind: 'paint', slot: 'paint', fits: ['ship', 'car', 'plow'], colors: ['#FFF7ED', '#F97316'], unlock: { kind: 'start' }, signature: true },
     { id: 'paint-sunset', kind: 'paint', slot: 'paint', fits: ['ship', 'car', 'plow'], colors: ['#F97316', '#FBBF24'], unlock: { kind: 'level', level: 2 } },
     { id: 'paint-night', kind: 'paint', slot: 'paint', fits: ['ship', 'car', 'plow'], colors: ['#1E1B4B', '#FBBF24'], unlock: { kind: 'streak', days: 3 } },
     { id: 'paint-snow', kind: 'paint', slot: 'paint', fits: ['ship', 'car', 'plow'], colors: ['#E0F2FE', '#0EA5E9'], unlock: { kind: 'gameRounds', game: SNOW_PLOW_GAME, rounds: 10 } },

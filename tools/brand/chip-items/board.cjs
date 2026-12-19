@@ -1,6 +1,6 @@
 /**
  * Review board for the item pictures: Chíp wearing each accessory (stacked layers, as the page
- * does), the 9KShip parts round the placeholder outline, and every grid tile.
+ * does), 9KShip with its parts stacked as the page does, 9KCar, 9KPlow, and every grid tile.
  * Writes docs/brand/chip-items/board-sang.png and board-toi.png. No network.
  */
 const fs = require('fs');
@@ -21,9 +21,11 @@ module.exports = async function board(files) {
         })
         .join('');
     const outfit = `<figure>${stack(['backpack.svg', 'chip-base.svg', 'backpack-strap.svg', 'parka.svg', 'goggles.svg', 'beanie.svg'])}<figcaption>parka + goggles + beanie + backpack</figcaption></figure>`;
-    const parts = Object.keys(files).filter((n) => /^part-[a-z]+\.svg$/.test(n));
-    const ship = `<figure><div class="stack sq"><img src="${uri('ship9k.svg')}">${parts.map((n) => `<img src="${uri(n)}">`).join('')}</div><figcaption>9KShip (PR #187) + 9 món lắp thêm</figcaption></figure>`;
-    const rides = ['car9k', 'plow'].map((id) => `<figure><img style="width:100%" src="${uri(`${id}.svg`)}"><figcaption>${id} (PR #187)</figcaption></figure>`).join('');
+    // 9KShip as the page stacks it: parts behind the hull, the ship, parts in front (PR #195).
+    const back = Object.keys(files).filter((n) => /^part-[a-z]+-back\.svg$/.test(n));
+    const front = Object.keys(files).filter((n) => /^part-[a-z]+\.svg$/.test(n));
+    const ship = `<figure><div class="stack" style="aspect-ratio:212/236">${[...back, 'ship9k.svg', ...front].map((n) => `<img src="${uri(n)}">`).join('')}</div><figcaption>9KShip + 9 món lắp thêm</figcaption></figure>`;
+    const rides = ['car9k', 'plow'].map((id) => `<figure><img style="width:100%" src="${uri(`${id}.svg`)}"><figcaption>${id === 'plow' ? '9KPlow' : '9KCar'}</figcaption></figure>`).join('');
     const icons = Object.keys(files)
         .filter((n) => n.endsWith('-icon.svg'))
         .map((n) => `<figure class="ic"><img src="${uri(n)}"><figcaption>${n.replace('-icon.svg', '')}</figcaption></figure>`)

@@ -1,6 +1,15 @@
-# Thiết kế 9KShip, 9KCar và ChipFox: nghiên cứu mẫu và ba hướng (bản phác 1)
+# Thiết kế 9KShip, 9KCar và 9KPlow: nghiên cứu mẫu và ba hướng
 
 Ngày 19/12/2026. Nhánh `claude/9kship-art`, tách từ `claude/vat-pham-chip` (PR #192), phụ thuộc PR #187 (Chíp cáo).
+
+## Quyết định (19/12/2026)
+
+Chủ dự án duyệt:
+1. **9KShip: hướng B "Tên lửa Chíp"**, lấy thêm vạch hàn và 2 cánh nhỏ phía trước (canard) từ hướng A.
+2. **9KCar: hướng A "Xe Bọ Dò Đường"**.
+3. **Xe ủi tuyết: hướng A "Xe Ủi Lưỡi Cong"**, tên chính thức **9KPlow**.
+
+Đã nối vào Garage của Chíp (`/chip/garage`), xem tài liệu 44 §3.1. Hai hướng còn lại của mỗi xe giữ trong bảng để tham khảo.
 
 ## 0. Vì sao làm
 
@@ -9,7 +18,7 @@ Chủ dự án nhận xét về Garage của Chíp: "Phi thuyền của phiên b
 Ý của chủ dự án:
 - 9KShip giống tàu tái sử dụng kiểu Starship: thân thép, hạ cánh đứng, bay lại được.
 - 9KCar là xe thám hiểm.
-- Xe ủi tuyết của Chíp tên là ChipFox.
+- Xe ủi tuyết của Chíp: tên chính thức **9KPlow** (chủ dự án chốt 19/12; ChipFox là thương hiệu linh vật, không dùng làm tên xe).
 
 PM bổ sung (19/12):
 - Hướng B phải là **bản nâng cấp tàu nháp** của brand book ChipFox (PR #193, `docs/brand/chipfox-brand/9kship*.svg`), vì phim 30 giây và 90 giây đang dùng bản đó.
@@ -139,14 +148,14 @@ Xem bảng, mục 1b.
 - Muốn giữ ≥ 1,1 khi đặt cạnh Chíp đứng: chiều cao tàu ≥ 2,2 lần chiều cao Chíp. Ở xưởng đóng tàu, Chíp cao 57, tàu khoảng 200 (3,5 lần).
 - Chíp vừa ô kính r 24.
 
-## 4. 9KCar và ChipFox
+## 4. 9KCar và 9KPlow
 
 | | Hướng A | Hướng B |
 |---|---|---|
 | 9KCar | **Xe Bọ Dò Đường:** khung rocker-bogie, 6 bánh có gân, sàn pin, cột camera hai mắt, cột ăng-ten có sao, Chíp trong vòm kính tròn | **Xe Nhà Lưu Động:** buồng áp suất bo tròn, kính trước lớn, đèn nóc 3 bóng, cửa có ô kính, 6 bánh to có lò xo |
-| ChipFox | **Xe Ủi Lưỡi Cong:** xe xích, lưỡi ủi cong màu viền, đống tuyết trước lưỡi | **Máy Thổi Tuyết:** 4 bánh lớn có xích chống trượt, trống guồng xoắn, ống thổi phun tuyết thành vòng cung |
+| 9KPlow | **Xe Ủi Lưỡi Cong:** xe xích, lưỡi ủi cong màu viền, đống tuyết trước lưỡi | **Máy Thổi Tuyết:** 4 bánh lớn có xích chống trượt, trống guồng xoắn, ống thổi phun tuyết thành vòng cung |
 
-- Cả hai ChipFox có **tai cáo trên nóc cabin** và **cờ đuôi cáo**. Tên "ChipFox" hiện thành hình, không cần chữ.
+- Cả hai hướng 9KPlow có **tai cáo trên nóc cabin** và **cờ đuôi cáo**: nhìn là biết xe của Chíp, không cần chữ.
 - Vẽ lại từ đầu, chỉ học từ game Xe ủi tuyết (`public/g/snow-plow.*`) hai ý: lưỡi ủi cong và trống guồng phía trước. Không lấy hình hay mã của game.
 - Mọi xe dùng cùng 4 màu sơn, có huy hiệu 9K và chỗ nhãn dán.
 
@@ -180,7 +189,7 @@ Nếu chủ dự án muốn giống tàu thép tái sử dụng nhất thì ch�
 - vẽ lại tàu trong phim;
 - phóng to ô kính (r 18).
 
-**Xe:** đề xuất **9KCar A** (giống xe tự hành thật, học được khoa học) và **ChipFox A** (lưỡi ủi dễ hiểu nhất ở cỡ nhỏ, khớp game Xe ủi tuyết).
+**Xe:** đề xuất **9KCar A** (giống xe tự hành thật, học được khoa học) và **9KPlow A** (lưỡi ủi dễ hiểu nhất ở cỡ nhỏ, khớp game Xe ủi tuyết).
 
 ## 7. Dựng lại
 

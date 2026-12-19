@@ -96,7 +96,7 @@ h1{font-size:30px}h2{font-size:21px;margin:34px 0 12px}p.l{opacity:.78;font-size
         const ink = dark ? '#F8FAFC' : '#0F172A';
         const card = dark ? '#151B3A' : '#F1F5F9';
         return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${css(bg, ink, card)}</style></head><body>
-<h1>9KShip · 3 hướng thiết kế, 9KCar và ChipFox · bản phác 1</h1>
+<h1>9KShip · 3 hướng thiết kế, 9KCar và 9KPlow · đã duyệt 19/12/2026: 9KShip B, 9KCar A, 9KPlow A</h1>
 <p class="l">Vẽ bằng mã (tools/brand/9kship/ships.cjs), cùng nét với Chíp: viền đậm, mảng phẳng, một vệt sáng và một vệt bóng, bảng 7 màu của brand book ChipFox (PR #193), viền xanh đêm. Khung 200 × 240 của Garage, mặt đất y 206. Chíp trong ô kính, huy hiệu 9K và nhãn dán là file có sẵn. Không có đĩa bay, không người ngoài hành tinh. Nền ${dark ? 'tối' : 'sáng'}.</p>
 <h2>1 · Ba hướng 9KShip: sẵn sàng, đang bay, đã đáp</h2><div class="dirs">${['a', 'b', 'c'].map(dirCard).join('')}</div>
 <h2>1b · Hướng B nâng cấp tàu nháp của brand book (PR #193) · tỉ lệ đã chốt</h2>
@@ -115,8 +115,8 @@ ${['a', 'b', 'c'].map(buildRow).join('')}
 <h2>3 · 4 màu sơn × 5 nhãn dán</h2>${['a', 'b', 'c'].map(paintRow).join('')}
 <h2>4 · Cỡ nhỏ: thẻ Hành trình 64 px và 96 px</h2>
 <div class="sizes">${sizeTiles(dark ? '#111827' : '#FFFFFF', ink)}</div><div class="sizes" style="margin-top:10px">${sizeTiles(dark ? '#FFFFFF' : '#0B1026', dark ? '#0F172A' : '#F8FAFC')}</div>
-<h2>5 · 9KCar (xe thám hiểm 6 bánh) và ChipFox (xe ủi tuyết): mỗi xe 2 hướng</h2>
-<div class="veh">${vehCard(CARS.a, 'a', '9KCar')}${vehCard(CARS.b, 'b', '9KCar')}${vehCard(PLOWS.a, 'a', 'ChipFox')}${vehCard(PLOWS.b, 'b', 'ChipFox')}</div>
+<h2>5 · 9KCar (xe thám hiểm 6 bánh) và 9KPlow (xe ủi tuyết): mỗi xe 2 hướng</h2>
+<div class="veh">${vehCard(CARS.a, 'a', '9KCar')}${vehCard(CARS.b, 'b', '9KCar')}${vehCard(PLOWS.a, 'a', '9KPlow')}${vehCard(PLOWS.b, 'b', '9KPlow')}</div>
 </body></html>`;
     };
 

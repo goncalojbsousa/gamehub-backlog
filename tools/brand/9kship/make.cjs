@@ -1,5 +1,5 @@
 /**
- * Writes the 9KShip / 9KCar / ChipFox drawings of ships.cjs (docs/research/thiet-ke-9kship.md).
+ * Writes the 9KShip / 9KCar / 9KPlow drawings of ships.cjs (docs/research/thiet-ke-9kship.md).
  *
  *   node tools/brand/9kship/make.cjs           → docs/brand/9kship/*.svg
  *   node tools/brand/9kship/make.cjs --board   → also board-sang.png, board-toi.png, before-after.png (Playwright)

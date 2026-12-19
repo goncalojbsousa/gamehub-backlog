@@ -38,7 +38,7 @@ const ja: GarageCopy = {
     items: {
         ship9k: { name: '9KShip', desc: 'きみと Chip が 10 ステージを旅する宇宙船。' },
         car9k: { name: '9KCar', desc: '惑星の地面を走る、6 輪の自動運転ローバー。' },
-        plow: { name: 'スノープラウ', desc: 'ゲーム「スノープラウ」の除雪車。' },
+        plow: { name: '9KPlow', desc: 'ゲーム「スノープラウ」の除雪車。' },
         'part-frame': { name: '船のフレーム', desc: '鋼のフレーム。船づくりの第一歩。' },
         'part-hull': { name: '船体パネル', desc: '船の体をぴったり閉じるパネル。' },
         'part-engines': { name: 'エンジン', desc: '船を地面から持ち上げる 2 つのエンジン。' },

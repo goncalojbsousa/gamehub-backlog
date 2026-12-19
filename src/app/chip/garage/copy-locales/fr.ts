@@ -38,7 +38,7 @@ const fr: GarageCopy = {
     items: {
         ship9k: { name: '9KShip', desc: 'Le vaisseau avec lequel toi et Chip traversez les 10 étapes.' },
         car9k: { name: '9KCar', desc: 'Un rover autonome à six roues pour rouler sur les planètes.' },
-        plow: { name: 'Chasse-neige', desc: 'Le camion du jeu Chasse-neige.' },
+        plow: { name: '9KPlow', desc: 'Le camion du jeu Chasse-neige.' },
         'part-frame': { name: 'Châssis', desc: 'Le châssis en acier, première étape de la construction.' },
         'part-hull': { name: 'Panneaux de coque', desc: 'Les panneaux qui ferment le corps du vaisseau.' },
         'part-engines': { name: 'Moteurs', desc: 'Deux moteurs qui soulèvent le vaisseau du sol.' },

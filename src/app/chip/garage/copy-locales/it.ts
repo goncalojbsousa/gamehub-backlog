@@ -38,7 +38,7 @@ const it: GarageCopy = {
     items: {
         ship9k: { name: '9KShip', desc: 'L’astronave con cui tu e Chip attraversate tutte le 10 tappe.' },
         car9k: { name: '9KCar', desc: 'Un rover a guida autonoma a sei ruote per la superficie dei pianeti.' },
-        plow: { name: 'Spazzaneve', desc: 'Il camion del gioco Spazzaneve.' },
+        plow: { name: '9KPlow', desc: 'Il camion del gioco Spazzaneve.' },
         'part-frame': { name: 'Telaio', desc: 'Il telaio d’acciaio, il primo passo della costruzione.' },
         'part-hull': { name: 'Pannelli dello scafo', desc: 'Pannelli che chiudono il corpo dell’astronave.' },
         'part-engines': { name: 'Motori', desc: 'Due motori che sollevano l’astronave da terra.' },
