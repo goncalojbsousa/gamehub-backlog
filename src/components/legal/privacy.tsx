@@ -100,11 +100,11 @@ const Privacy = () => {
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Data Sharing</h2>
 
                 <p className="leading-relaxed">
-                    The game finder (the question box on Search and Chíp) reads what you type on Game9K&apos;s own server. Only when you are signed in and your declared birth year shows you are 18 or over may a longer question (3 words or more) be sent to a language model (Groq or Anthropic Claude) to understand it, with nothing but the question itself: no name, email or player id. Game9K does not keep what you type. Questions from guests, accounts without a birth year and anyone under 18 are never sent outside Game9K.
+                    The game finder (the question box on Search and Chip) reads what you type on Game9K&apos;s own server. Only when you are signed in and your declared birth year shows you are 18 or over may a longer question (3 words or more) be sent to a language model (Groq or Anthropic Claude) to understand it, with nothing but the question itself: no name, email or player id. Game9K does not keep what you type. Questions from guests, accounts without a birth year and anyone under 18 are never sent outside Game9K.
                 </p>
 
                 <p className="leading-relaxed">
-                    &ldquo;Ask Chíp about games&rdquo; (a button on game pages and in the chat) is a conversation between you and Chíp only, never with other people. Ready-made questions are answered on Game9K from the game&apos;s information, and nothing is sent outside. Only signed-in adults with a declared birth year get a typing box; what they type is screened for personal details and then sent to Groq or Anthropic Claude to answer, with the game&apos;s name but no name, email or player id. The conversation stays in the open tab (sessionStorage) and Game9K does not keep it. We only count openings and question taps, never the content.
+                    &ldquo;Ask Chip about games&rdquo; (a button on game pages and in the chat) is a conversation between you and Chip only, never with other people. Ready-made questions are answered on Game9K from the game&apos;s information, and nothing is sent outside. Only signed-in adults with a declared birth year get a typing box; what they type is screened for personal details and then sent to Groq or Anthropic Claude to answer, with the game&apos;s name but no name, email or player id. The conversation stays in the open tab (sessionStorage) and Game9K does not keep it. We only count openings and question taps, never the content.
                 </p>
 
                 <p className="leading-relaxed">

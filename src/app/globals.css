@@ -490,7 +490,7 @@ body {
   animation: season-glow 2.8s ease-in-out infinite;
 }
 
-/* Chíp, the game finder's face (components/chat/mascot.tsx). */
+/* Chip, the game finder's face (components/chat/mascot.tsx). */
 @keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.5px); } }
 @keyframes mascot-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes mascot-talk { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
@@ -499,13 +499,13 @@ body {
 .mascot .mascot-eyes { transform-box: fill-box; transform-origin: center; animation: mascot-blink 4.6s infinite; }
 .mascot .mascot-talk { transform-box: fill-box; transform-origin: center; animation: mascot-talk 0.26s ease-in-out infinite; }
 .mascot .mascot-antenna { animation: mascot-glow 2.4s ease-in-out infinite; }
-/* Beside stories and stages Chíp only blinks and twinkles, it does not bob. */
+/* Beside stories and stages Chip only blinks and twinkles, it does not bob. */
 .mascot.mascot-still .mascot-bob { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .mascot .mascot-bob, .mascot .mascot-eyes, .mascot .mascot-talk, .mascot .mascot-antenna { animation: none; }
 }
 
-/* Christmas chat boxes (Chíp chat, the game finder, studio threads): add `frost-chat`
+/* Christmas chat boxes (Chip chat, the game finder, studio threads): add `frost-chat`
    to the box. Only while <html data-season="christmas"> (SeasonFx). Static and CSS-only:
    an icy glass tint with a few still snow dots, a snow cap on the top edge, and a tiny
    snow plow with two flakes parked on the cap. No animation, nothing to download, and

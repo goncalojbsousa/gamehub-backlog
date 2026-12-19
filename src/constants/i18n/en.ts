@@ -3294,7 +3294,7 @@ const en: Catalogue = {
     "s12.recap.beaten":
         "records beaten",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "You",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const en: Catalogue = {
         "Something went wrong, please try again.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "Chíp's story",
+        "Chip's story",
     "story.chapter":
         "Chapter {n}",
     "story.new":
@@ -3700,7 +3700,7 @@ const en: Catalogue = {
     "story.lockedText":
         "This chapter is waiting for your planet to reach level {level}.",
     "story.chipAlt":
-        "Chíp, the navigator fox of Station 9K",
+        "Chip, the navigator fox of Station 9K",
     "story.tet.title":
         "{group}'s Tết goal",
     "story.tet.count":
@@ -4568,7 +4568,7 @@ const en: Catalogue = {
     "j2.sunWarn":
         "Never look straight at the Sun.",
     "j2.chip":
-        "Chíp",
+        "Chip",
     "j2.chip.earth":
         "The Earth's axis tilts 23.44 degrees, so we have seasons.",
     "j2.chip.moon":
@@ -4752,7 +4752,7 @@ const en: Catalogue = {
     "j3.home.goal":
         "Current challenge",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "A new group starts its journey from Earth.",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const en: Catalogue = {
     "lb.zoneLine":
         "You are in the {zone} zone",
     "lb.chip":
-        "Chíp: Your ship just reached the {zone} zone! 🚀",
+        "Chip: Your ship just reached the {zone} zone! 🚀",
     "lb.next":
         "{n} more points to reach {zone}",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const en: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "Chain Fold",
     "seo.chip.title":
-        "Chíp’s phone: 7 days exploring Earth",
+        "Chip’s phone: 7 days exploring Earth",
     "seo.chip.description":
-        "One message a day from Chíp, the navigator fox: true stories about wind, rain and seasons, pick an answer, then play a short game. Free.",
+        "One message a day from Chip, the navigator fox: true stories about wind, rain and seasons, pick an answer, then play a short game. Free.",
     "seo.chipFamily.title":
-        "The Cún family: Chíp’s family",
+        "The Cún family: Chip’s family",
     "seo.chipFamily.description":
-        "Meet the ten members of the Cún family, Chíp’s four generations: grandparents tell Earth stories, Dad builds 9KShip, Mom drives 9KCar, siblings lead the planet stages.",
+        "Meet the ten members of the Cún family, Chip’s four generations: grandparents tell Earth stories, Dad builds 9KShip, Mom drives 9KCar, siblings lead the planet stages.",
     "chip.open":
-        "Messages from Chíp",
+        "Messages from Chip",
     "chip.new":
         "New",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const en: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "Christmas Maze",
     "chipTalk.open":
-        "Ask Chíp",
+        "Ask Chip",
     "chipTalk.card":
-        "Ask Chíp about {game}",
+        "Ask Chip about {game}",
     "chipTalk.cardGeneral":
-        "Ask Chíp about playing games",
+        "Ask Chip about playing games",
     "exo.link":
         "Distant planets",
     "exo.next.title":

@@ -1,6 +1,6 @@
 /**
  * Phòng thí nghiệm quỹ đạo (docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md): the physics of the lab,
- * light times, the badge window (03–10/01/2027), the words Chíp says, the export the campaign calls,
+ * light times, the badge window (03–10/01/2027), the words Chip says, the export the campaign calls,
  * and a scan that keeps the names of a story (and of where it is shown) and any fiction out of it.
  */
 
@@ -243,7 +243,7 @@ test('every string of the lab is in all 12 languages, with the same {placeholder
     }
 });
 
-test('Chíp speaks in short sentences: at most 20 words each (Vietnamese)', () => {
+test('Chip speaks in short sentences: at most 20 words each (Vietnamese)', () => {
     const vi = catalogue('vi');
     const chip = Object.keys(vi).filter((k) => /^tb\.(chip\.|why\.(one|two|three)$|preset\.[a-z-]+\.chip$)/.test(k));
     assert.ok(chip.length >= 11, `${chip.length} lines`);

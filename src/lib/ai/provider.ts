@@ -6,7 +6,7 @@ import { modelFor, type Provider } from '@/src/lib/search/finder-model';
 
 /**
  * The one way Game9K calls a language model, shared by the game finder
- * (search/ai-reader.ts) and "Hỏi Chíp" (chip/talk-ai.ts). No new key: the
+ * (search/ai-reader.ts) and "Hỏi Chip" (chip/talk-ai.ts). No new key: the
  * provider is chosen by which key is already set, or forced with
  * FINDER_AI=groq|claude; FINDER_AI=off turns every model call off.
  *

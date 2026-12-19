@@ -29,7 +29,7 @@ Mức độ: **Cao** = chặn người chơi hoặc sai luật; **Vừa** = khó
 | Thẻ game (lưới) | Thẻ cùng hàng cao thấp khác nhau; nút trạng thái chỉ có `title`; nhãn 👍 % cao 24px | Nhẹ | **Đã sửa**: thẻ cao đều; `aria-label`; vùng chạm nhãn % 44px (hình giữ nguyên) |
 | `/games/...` | `<h1>` đọc thành "Giải đố87" (dính số) | Nhẹ | **Đã sửa** |
 | `/gamification` | Sáu link con là chữ xanh cao 20px, trên điện thoại chiếm 2 dòng sát nhau | Vừa | **Đã sửa**: chip 44px, một hàng vuốt ngang trên điện thoại |
-| `/gamification`, `/daily` | Nút Chíp (góc phải dưới) che cột "+XP" khi cuộn | Nhẹ | Ghi nhận, chưa sửa (ảnh hưởng mọi trang, cần làm riêng) |
+| `/gamification`, `/daily` | Nút Chip (góc phải dưới) che cột "+XP" khi cuộn | Nhẹ | Ghi nhận, chưa sửa (ảnh hưởng mọi trang, cần làm riêng) |
 | `/friends`, `/family` | Trên laptop là dải 640px giữa màn 1440px; nút "Vào nhóm" và "Tạo nhóm" khi chưa bấm được trông như hai loại nút khác nhau; nút 36px | Vừa | **Đã sửa**: rộng tới `max-w-5xl`, "Vào nhóm" và "Tạo nhóm" đặt cạnh nhau, danh sách nhóm 2 cột, nút 44px, trạng thái tắt cùng một kiểu |
 | `/studio` | Lỗi tải chỉ có câu "Có lỗi xảy ra. Vui lòng thử lại." mà **không có nút Thử lại** (trang cụt) | Cao | **Đã sửa**: câu rõ hơn, có nút Thử lại |
 | Trang lỗi chung (`error.tsx`) | Tiêu đề nền đỏ "Đã xảy ra lỗi!", hiện tên lỗi kỹ thuật cho người chơi, không có lối vào game | Vừa | **Đã sửa**: cùng kiểu trang 404, nút Thử lại, Chơi ngay, Về trang chủ |
@@ -73,7 +73,7 @@ Mọi chữ mới và chữ đổi nghĩa đi qua `tools/i18n/add-keys.mjs` cho 
 | Gộp hai khối sự kiện trên trang chủ | Dải "Mùa Giáng Sinh" thành nút vàng "⭐ Mùa Giáng Sinh ›" trong đầu khối "Giáng Sinh 2026 · Ngày n/14". Dải cũ chỉ hiện khi hôm đó không có khối game mùa (ví dụ 01–10/01). |
 | Thống nhất màu nút | Quy ước ghi vào `docs/quy-tac/06-ky-thuat-va-quy-trinh.md`: nút chính xanh `color_accent`, nút phụ viền, vàng chỉ trên dải mùa lễ nền tối, nền đen chỉ cho trạng thái "đang chọn". Đổi khoảng 25 nút: Đăng nhập (navbar), Tìm, Toàn màn hình, Studio, Nhóm bạn, `/me/*`, `/about`, `/parents`, thẻ kết quả, năm sinh, nút trên khối mùa lễ (trắng/đỏ thành vàng/viền). Nút "Chơi tiếp" trên màn mời nghỉ giải lao để viền, không sáng màu, để không xui bỏ nghỉ. Không đụng bảng xếp hạng và trang quản trị. |
 | Năm trang chỉ có tiếng Việt và tiếng Anh | `launchpad`, `family`, `playground`, `studio`: 10 ngôn ngữ còn lại ở `src/app/<trang>/copy-locales/<mã>.ts`, tải khi người chơi chọn ngôn ngữ (`src/lib/i18n/use-page-copy.ts`), nên trang không nặng thêm. `/about`: khối nhà đầu tư cũng theo cách này (để khỏi làm nặng catalogue mà mọi trang đều tải). Script `tools/i18n/check-page-copy.mjs` kiểm khoá, độ dài mảng, chỗ trống `{n}`, chuỗi rỗng, chữ Việt sót. Điều khoản studio (văn bản pháp lý) vẫn chỉ tiếng Việt và tiếng Anh. |
-| Nút Chíp che cột +XP | Bảng "Cách kiếm XP" đưa số XP sang cột trái, cạnh phải không còn số để bị che (áp dụng cho cả `/gamification` và `/daily`). |
+| Nút Chip che cột +XP | Bảng "Cách kiếm XP" đưa số XP sang cột trái, cạnh phải không còn số để bị che (áp dụng cho cả `/gamification` và `/daily`). |
 | Nền kem của khu Nhóm bạn | `/friends`, `/family`, trang nhóm, mạch truyện, hành trình nhóm dùng nền và thẻ chung. Màu "terrarium" chỉ còn trong cảnh 3D hành tinh và xưởng hành tinh, vì phần đầu trang xưởng dùng chung cho cảnh 3D. |
 
 ## Kiểm tra

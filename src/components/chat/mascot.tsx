@@ -1,5 +1,5 @@
 /**
- * Chíp (brand name ChipFox), Game9K's mascot: a little orange fox with a Chíp-blue scarf and the
+ * Chip (brand name ChipFox), Game9K's mascot: a little orange fox with a Chip-blue scarf and the
  * brand's gold star pin (docs/nghiep-vu/41, approved by the project owner 19/12/2026, option A:
  * the robot planet is retired). The same shapes as the approved sketch drawn by
  * tools/brand/chip-fox/make.cjs, head and scarf only so it reads at 28 px. The eyes keep the old
@@ -9,8 +9,8 @@
  * star pin twinkles, and the mouth moves while a reply is written out. Still for reduced motion
  * (globals.css).
  *
- * `mood` (Hỏi Chíp, doc 39) changes only the eyes and the mouth: vui (happy), nghi (thinking),
- * ngac-nhien (surprised), ngu (sleepy, for "take a break"). While Chíp reads aloud, `mouthOpen`
+ * `mood` (Hỏi Chip, doc 39) changes only the eyes and the mouth: vui (happy), nghi (thinking),
+ * ngac-nhien (surprised), ngu (sleepy, for "take a break"). While Chip reads aloud, `mouthOpen`
  * follows the speech (word boundaries).
  */
 import type { Mood } from '@/src/lib/chip/talk';

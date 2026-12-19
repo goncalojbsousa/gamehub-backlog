@@ -1,11 +1,11 @@
 import type { ChipCopy } from '../copy';
 
 const pt: ChipCopy = {
-    title: 'O telefone do Chíp',
+    title: 'O telefone do Chip',
     status: 'O navegador da sua nave',
     stage: 'Etapa Terra',
     dayOf: 'Dia {n}/{total}',
-    typing: 'Chíp está digitando…',
+    typing: 'Chip está digitando…',
     you: 'Você',
     missionLabel: 'Missão de hoje',
     play: 'Jogar',
@@ -14,7 +14,7 @@ const pt: ChipCopy = {
     same: '{p}% dos astronautas escolheram igual a você.',
     tomorrow: 'A próxima mensagem chega amanhã.',
     noRush: 'Sem pressa: quando você passar por aqui, a mensagem vai estar esperando.',
-    finished: 'Acabaram os 7 dias na Terra. Quando sua nave chegar à Lua, o Chíp vai mandar mensagem de novo.',
+    finished: 'Acabaram os 7 dias na Terra. Quando sua nave chegar à Lua, o Chip vai mandar mensagem de novo.',
     toJourney: 'Abrir a Jornada',
     sideTitle: '7 dias na Terra',
     sideLocked: 'Ainda não',
@@ -24,10 +24,10 @@ const pt: ChipCopy = {
     restartConfirm: 'Ler de novo desde o dia 1? Suas escolhas antigas serão apagadas neste aparelho.',
     days: [
         {
-            title: 'O Chíp acorda',
+            title: 'O Chip acorda',
             intro: [
                 'Ué… tem alguém aí? 👋',
-                'Eu sou o Chíp, a raposa navegadora da sua nave. Acabei de acordar.',
+                'Eu sou o Chip, a raposa navegadora da sua nave. Acabei de acordar.',
                 'Nossa nave está parada numa praia do Vietnã. Mas todos os relógios a bordo estão errados.',
                 'Aí onde você está é dia ou noite?',
             ],

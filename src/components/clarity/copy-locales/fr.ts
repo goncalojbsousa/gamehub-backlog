@@ -18,7 +18,7 @@ const fr: ClarityCopy = {
     notTitle: 'Clarity ne reçoit pas :',
     not: [
         'votre nom, votre e-mail, votre identifiant de joueur ni votre année de naissance ; Game9K ne les envoie pas à Clarity ;',
-        'ce que vous tapez (discussions avec Chíp, pseudos, noms de groupe, codes d’invitation, avis) ;',
+        'ce que vous tapez (discussions avec Chip, pseudos, noms de groupe, codes d’invitation, avis) ;',
         'ce qui se passe dans un jeu : Clarity n’est jamais chargé dans le cadre du jeu.',
     ],
     kids: 'Jamais utilisé avec des enfants ni des comptes de moins de 18 ans. Les visiteurs non connectés, les comptes sans année de naissance et les comptes de moins de 18 ans ne reçoivent pas la question et ne sont pas mesurés. Clarity ne fonctionne jamais non plus sur les pages Parents, Famille, connexion, Studio et administration.',

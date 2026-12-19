@@ -34,4 +34,4 @@ Test: `tests/player/game-plan-mission.test.ts`.
 1. **Chơi lộ trình cùng nhóm:** gửi lộ trình vào Nhóm gia đình, mỗi thành viên đánh dấu chặng của mình, nhóm thấy "cả nhà đã đi 2/3". Cần bảng hoặc sự kiện nhóm mới, nên để phiên riêng.
 2. **Thanh chặng không đè lúc chơi (P2):** thanh vẫn cố định ở đáy màn hình `/play`, che một dải nhỏ dưới khung game trên điện thoại (đã thu gọn và có nút ẩn). Cách gọn hơn là đặt thanh ngay dưới các nút của khung game trong `play-game-frame.tsx`; chưa làm vì nhánh bảng xếp hạng đang sửa file đó.
 3. **Kho thiếu game chăm sóc thế giới:** trục `care` hiện chọn game ghép hình động vật, đại dương, chăm sóc thú cưng. Nên tuyển thêm game môi trường, phân loại rác, trồng cây có chất lượng tốt, qua skill `game9k-own-game-quality` nếu tự làm.
-4. **Chat Chíp không dựng lộ trình trong khung chat:** Chíp đưa người chơi sang `/search`, ở đó lộ trình hiện đúng. Có thể cho Chíp trả thẳng thẻ "3 chặng" khi câu hỏi là một mục tiêu.
+4. **Chat Chip không dựng lộ trình trong khung chat:** Chip đưa người chơi sang `/search`, ở đó lộ trình hiện đúng. Có thể cho Chip trả thẳng thẻ "3 chặng" khi câu hỏi là một mục tiêu.

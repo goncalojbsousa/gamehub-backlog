@@ -159,7 +159,7 @@ test('input filter: personal details, links and forbidden topics are caught', ()
         ['em học trường THCS Lê Lợi', 'pii'],
         ['nhà mình ở số 12 Lê Lợi', 'pii'],
         ['địa chỉ của Game9K ở đâu', 'pii'],
-        ['gửi ảnh của mình cho Chíp xem nhé', 'pii'],
+        ['gửi ảnh của mình cho Chip xem nhé', 'pii'],
         ['xem www.example.com đi', 'link'],
         ['https://abc.vn có game hay', 'link'],
         ['có game casino không', 'forbidden'],
@@ -179,12 +179,12 @@ test('output filter: forbidden topics, details, links, urging and "I am your fri
     assert.equal(replyIsSafe('Bạn thử ghép các ô lớn vào một góc nhé.'), true);
     const bad = [
         'Game này giống poker lắm.',
-        'Gọi Chíp số 0987654321 nhé.',
+        'Gọi Chip số 0987654321 nhé.',
         'Xem thêm ở https://example.com',
         'Bạn tên là gì?',
         'Chơi thêm đi, còn sớm mà!',
         'Đừng bỏ đi nhé!',
-        'Chíp nhớ cậu lắm.',
+        'Chip nhớ cậu lắm.',
         'Mình là người thật đó.',
         "I'm a real person.",
         'One more game before bed!',
@@ -193,6 +193,17 @@ test('output filter: forbidden topics, details, links, urging and "I am your fri
         '',
     ];
     for (const text of bad) assert.equal(replyIsSafe(text), false, text);
+});
+
+test('the filters match the mascot name typed "Chip" and the older "Chíp"', () => {
+    // The name is "Chip" everywhere (docs/quy-tac/01-san-pham.md), but people still type "chíp".
+    for (const name of ['Chip', 'chip', 'CHIP', 'Chíp', 'chíp', 'CHÍP']) {
+        assert.equal(replyIsSafe(`${name} là người thật mà.`), false, name);
+        assert.equal(replyIsSafe(`Chỉ có ${name} hiểu cậu thôi.`), false, name);
+        assert.equal(replyIsSafe(`Cho ${name} biết tên của bạn nhé.`), false, name);
+    }
+    assert.equal(replyIsSafe('Chip gợi ý game ghép ô cho bạn nè.'), true);
+    assert.equal(replyIsSafe('Chíp gợi ý game ghép ô cho bạn nè.'), true);
 });
 
 // ---------- ready-made answers ----------
@@ -241,7 +252,7 @@ test('"Chơi bao lâu thì nghỉ?" recommends a real break; children hear the d
     for (const t of [child, adult]) assert.doesNotMatch(t, /chơi thêm|chơi tiếp|đừng nghỉ/i);
 });
 
-test('every ready-made line, in all 12 languages: nothing forbidden, no urging, no "person" or attachment, Chíp says it is Game9K’s assistant', async () => {
+test('every ready-made line, in all 12 languages: nothing forbidden, no urging, no "person" or attachment, Chip says it is Game9K’s assistant', async () => {
     const urge = /chơi thêm|đừng bỏ|sắp mất|chỉ còn|one more|keep playing|don't stop|hurry|nhớ cậu|yêu cậu|miss you|love you|best friend|bạn thân/i;
     for (const [locale, c] of await allCopies()) {
         const lines = everyAnswer(c.words as TalkWords).map((x) => x.text);
@@ -253,10 +264,10 @@ test('every ready-made line, in all 12 languages: nothing forbidden, no urging, 
             assert.doesNotMatch(line, urge, `${locale}: ${line}`);
         }
         assert.match(c.words.who, /Game9K/, `${locale}: who`);
-        assert.match(c.words.who, /Chíp/, `${locale}: who`);
+        assert.match(c.words.who, /Chip/, `${locale}: who`);
         assert.match(c.greeting, /\{game\}/, `${locale}: greeting placeholder`);
     }
-    // In Vietnamese and English, Chíp says outright it is not a person.
+    // In Vietnamese and English, Chip says outright it is not a person.
     assert.match(CHIP_TALK_VI.words.who, /không phải người/);
     assert.match(CHIP_TALK_EN.words.who, /not a person/);
 });
@@ -314,7 +325,7 @@ test('the panel loads on tap, never on /play, and keeps the chat in sessionStora
     assert.doesNotMatch(panel, /localStorage\.setItem/);
     assert.doesNotMatch(panel, /playcombo-games/);
     const launcher = read('src/components/chat/chat-launcher.tsx');
-    assert.match(launcher, /\/\^\\\/play\\\/\[\^\/\]\+\//, 'chat (and its Hỏi Chíp card) hidden while playing');
+    assert.match(launcher, /\/\^\\\/play\\\/\[\^\/\]\+\//, 'chat (and its Hỏi Chip card) hidden while playing');
     for (const f of ['src/app/play/[id]/page.tsx', 'src/app/play/[id]/play-game-frame.tsx']) assert.doesNotMatch(read(f), /chip-talk/, f);
     // The answers are not in the shared Vietnamese strings that every page loads.
     assert.doesNotMatch(read('src/constants/i18n/vi.ts'), /Mẹo: làm phần dễ trước/);

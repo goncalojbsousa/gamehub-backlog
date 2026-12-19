@@ -33,9 +33,9 @@ export const PAGES = [
     '/journey/sky',
     '/games',
     '/daily',
-    // Điện thoại của Chíp: chat bubbles, answer buttons, mission card.
+    // Điện thoại của Chip: chat bubbles, answer buttons, mission card.
     '/chip',
-    // Nhà của Chíp (doc 45): garden, care buttons, growth card.
+    // Nhà của Chip (doc 45): garden, care buttons, growth card.
     '/chip/home',
     '/chip/garage',
     '/leaderboard',

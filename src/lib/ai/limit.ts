@@ -1,7 +1,7 @@
 /**
  * The model costs money per message: each address gets a few model readings
  * per ten minutes, then the rule answers reply alone. Shared by the game
- * finder and "Hỏi Chíp", so one budget covers both. Per server instance, which
+ * finder and "Hỏi Chip", so one budget covers both. Per server instance, which
  * is enough to stop one tab from looping.
  */
 const AI_PER_WINDOW = 20;

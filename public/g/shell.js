@@ -28,7 +28,7 @@
     };
 
     /**
-     * Chip('loading', cover) / Chip('hint', text, opts) / Chip('result', {...}): Chíp the mascot
+     * Chip('loading', cover) / Chip('hint', text, opts) / Chip('result', {...}): Chip the mascot
      * (chip-kit.js, docs/nghiep-vu/43-bo-khung-chip.md). The kit loads only after the game's first
      * frame; calls made before it arrives wait for it. Same folder, no other request.
      */

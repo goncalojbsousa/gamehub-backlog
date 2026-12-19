@@ -1,16 +1,16 @@
 /**
- * Wording of "Điện thoại của Chíp" (/chip): Chíp's messages for the 7 days of
+ * Wording of "Điện thoại của Chip" (/chip): Chip's messages for the 7 days of
  * the Earth stage, and the page around them. Vietnamese and English ship with
  * the page; the other ten languages are in copy-locales/, loaded when chosen.
  *
  * Writing rules (docs/nghiep-vu/31-dien-thoai-cua-chip.md):
- * - Chíp says "mình" and calls the player "cậu". One idea per message, every
+ * - Chip says "mình" and calls the player "cậu". One idea per message, every
  *   sentence at most 20 words (checked by tests/player/chip-phone.test.ts).
  * - Every fact is a real one, checked against NASA, NOAA or USGS pages listed in
  *   the doc. A day's small puzzle always has a scientific answer the next day:
  *   no aliens, no unexplained mysteries (docs/quy-tac/02 A8).
  * - Choices are tastes or wishes, never right or wrong answers (no quiz, P8).
- * - Chíp never blames the player for a day away, never counts down, never asks
+ * - Chip never blames the player for a day away, never counts down, never asks
  *   for money (P6, A2).
  */
 import { useLanguage } from '@/src/context/languageContext';
@@ -19,9 +19,9 @@ import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 export interface ChipDayCopy {
     /** Shown in the side list once the day is read. */
     title: string;
-    /** Chíp's messages before the question; the last one asks it. */
+    /** Chip's messages before the question; the last one asks it. */
     intro: string[];
-    /** Two answers: the button's words, Chíp's reply, and (day 7) the label of a link. */
+    /** Two answers: the button's words, Chip's reply, and (day 7) the label of a link. */
     choices: Array<{ label: string; reply: string[]; link?: string }>;
     /** Lines leading to today's game; the game's card follows them. */
     mission: string[];
@@ -30,11 +30,11 @@ export interface ChipDayCopy {
 }
 
 const vi = {
-    title: 'Điện thoại của Chíp',
+    title: 'Điện thoại của Chip',
     status: 'Hoa tiêu tàu của cậu',
     stage: 'Chặng Trái Đất',
     dayOf: 'Ngày {n}/{total}',
-    typing: 'Chíp đang nhập…',
+    typing: 'Chip đang nhập…',
     you: 'Cậu',
     missionLabel: 'Nhiệm vụ hôm nay',
     play: 'Chơi',
@@ -43,7 +43,7 @@ const vi = {
     same: '{p}% phi hành gia chọn giống cậu.',
     tomorrow: 'Tin nhắn tiếp theo tới vào ngày mai.',
     noRush: 'Không cần vội: hôm nào cậu ghé, tin nhắn vẫn chờ ở đây.',
-    finished: 'Hết 7 ngày ở Trái Đất rồi. Khi tàu cậu tới Mặt Trăng, Chíp sẽ nhắn tiếp.',
+    finished: 'Hết 7 ngày ở Trái Đất rồi. Khi tàu cậu tới Mặt Trăng, Chip sẽ nhắn tiếp.',
     toJourney: 'Mở Hành trình',
     sideTitle: '7 ngày ở Trái Đất',
     sideLocked: 'Chưa tới',
@@ -53,10 +53,10 @@ const vi = {
     restartConfirm: 'Đọc lại từ ngày 1? Những lựa chọn cũ sẽ được xoá trên máy này.',
     days: [
         {
-            title: 'Chíp thức dậy',
+            title: 'Chip thức dậy',
             intro: [
                 'Ơ… có ai ở đó không? 👋',
-                'Mình là Chíp, chú cáo hoa tiêu của con tàu cậu. Mình vừa ngủ dậy xong.',
+                'Mình là Chip, chú cáo hoa tiêu của con tàu cậu. Mình vừa ngủ dậy xong.',
                 'Tàu mình đang đậu ở một bờ biển Việt Nam. Nhưng đồng hồ trong tàu chạy sai hết rồi.',
                 'Ở chỗ cậu đang là ban ngày hay ban đêm?',
             ],
@@ -220,11 +220,11 @@ const vi = {
 };
 
 const en: typeof vi = {
-    title: 'Chíp’s phone',
+    title: 'Chip’s phone',
     status: 'Your ship’s navigator',
     stage: 'Earth stage',
     dayOf: 'Day {n}/{total}',
-    typing: 'Chíp is typing…',
+    typing: 'Chip is typing…',
     you: 'You',
     missionLabel: 'Today’s mission',
     play: 'Play',
@@ -233,7 +233,7 @@ const en: typeof vi = {
     same: '{p}% of astronauts chose the same as you.',
     tomorrow: 'The next message arrives tomorrow.',
     noRush: 'No rush: whenever you drop by, the message will be waiting here.',
-    finished: 'That’s the 7 days on Earth. When your ship reaches the Moon, Chíp will message you again.',
+    finished: 'That’s the 7 days on Earth. When your ship reaches the Moon, Chip will message you again.',
     toJourney: 'Open the Journey',
     sideTitle: '7 days on Earth',
     sideLocked: 'Not yet',
@@ -243,10 +243,10 @@ const en: typeof vi = {
     restartConfirm: 'Read again from day 1? Your old choices will be cleared on this device.',
     days: [
         {
-            title: 'Chíp wakes up',
+            title: 'Chip wakes up',
             intro: [
                 'Uh… is anyone there? 👋',
-                'I’m Chíp, the navigator fox of your ship. I just woke up.',
+                'I’m Chip, the navigator fox of your ship. I just woke up.',
                 'Our ship is parked on a beach in Vietnam. But every clock on board is wrong.',
                 'Is it daytime or night-time where you are?',
             ],

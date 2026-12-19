@@ -20,7 +20,7 @@ const vi = {
     notTitle: 'Clarity không nhận:',
     not: [
         'tên, email, mã người chơi hay năm sinh của bạn; Game9K không gửi các thông tin này cho Clarity;',
-        'nội dung bạn gõ (trò chuyện với Chíp, biệt danh, tên nhóm, mã mời, góp ý);',
+        'nội dung bạn gõ (trò chuyện với Chip, biệt danh, tên nhóm, mã mời, góp ý);',
         'những gì diễn ra bên trong game: Clarity không bao giờ được nạp trong khung game.',
     ],
     kids: 'Không bao giờ dùng với trẻ em và tài khoản dưới 18 tuổi. Khách chưa đăng nhập, tài khoản chưa khai năm sinh hoặc dưới 18 tuổi không được hỏi và không bị đo. Clarity cũng không chạy ở các trang Phụ huynh, Gia đình, Đăng nhập, Studio và Quản trị.',
@@ -56,7 +56,7 @@ const en: typeof vi = {
     notTitle: 'Clarity does not receive:',
     not: [
         'your name, email, player id or birth year; Game9K does not send these to Clarity;',
-        'what you type (chat with Chíp, nicknames, group names, invite codes, feedback);',
+        'what you type (chat with Chip, nicknames, group names, invite codes, feedback);',
         'anything inside a game: Clarity is never loaded in the game frame.',
     ],
     kids: 'Never used with children or accounts under 18. Guests who are not signed in, accounts without a birth year and accounts under 18 are not asked and not measured. Clarity also never runs on the Parents, Family, sign-in, Studio and admin pages.',

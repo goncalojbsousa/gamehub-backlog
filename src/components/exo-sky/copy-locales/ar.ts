@@ -7,7 +7,7 @@ const ar: ExoSkyCopy = {
     "back": "الرحلة",
     "system": "النظام الشمسي",
     "chip": "اسحب شريط السنوات لترى الكواكب تظهر. المس نقطة مضيئة لتقرأ أرقامها.",
-    "chipName": "Chíp",
+    "chipName": "Chip",
     "yearLabel": "سنة الاكتشاف",
     "known": "كوكبًا معروفًا",
     "foundIn": "{n} اكتُشفت في {year}",

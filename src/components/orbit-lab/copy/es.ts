@@ -87,7 +87,7 @@ const es = {
     "tb.chip.collision":
         "¡Dos cuerpos se tocaron! Prueba a separarlos un poco más.",
     "tb.chip.stopped":
-        "Los cuerpos dieron demasiadas vueltas muy cerca. Chíp paró para que tu dispositivo descanse.",
+        "Los cuerpos dieron demasiadas vueltas muy cerca. Chip paró para que tu dispositivo descanse.",
     "tb.why.title":
         "¿Por qué es difícil predecir las órbitas?",
     "tb.why.one":

@@ -11,7 +11,7 @@ interface LogoProps extends SVGProps<SVGSVGElement> {
 
 /**
  * Game9K logo "Huy hiệu" (approved 18/12/2026, docs/brand/README.md): "Game" in
- * Be Vietnam Pro Black Italic, then "9K" in white on a Chíp-blue badge with a
+ * Be Vietnam Pro Black Italic, then "9K" in white on a Chip-blue badge with a
  * gold four-point star. The 9 is a lining figure, as tall as the K and sitting
  * on the baseline, so it never reads as a "g". Paths come from tools/brand/logo-a.cjs.
  *

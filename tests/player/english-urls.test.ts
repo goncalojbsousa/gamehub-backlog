@@ -40,7 +40,7 @@ const APPROVED = new Set(
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
 const EXCEPTIONS: Record<string, string> = {
-    chip: 'Chíp, the mascot: a Game9K brand name, written without its accent (skill game9k-english-urls, rule 4).',
+    chip: 'Chip, the mascot: a Game9K brand name, written without its accent (skill game9k-english-urls, rule 4).',
     '9kship': 'Game9K brand name of the group ship.',
     '9kcar': 'Game9K brand name of the car.',
     g: 'Folder of the own games, public/g/: one letter keeps the game addresses short.',

@@ -87,7 +87,7 @@ const en = {
     "tb.chip.collision":
         "Two bodies touched! Try placing them a little further apart.",
     "tb.chip.stopped":
-        "The bodies looped too close too many times. Chíp stopped to let your device rest.",
+        "The bodies looped too close too many times. Chip stopped to let your device rest.",
     "tb.why.title":
         "Why are orbits hard to predict?",
     "tb.why.one":

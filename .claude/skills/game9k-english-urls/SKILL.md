@@ -26,7 +26,7 @@ Chủ dự án (19/12/2026): "sửa tất cả các link đều phải tiếng E
    - Ô ăn quan → `mandarin-square-capturing`;
    - Cờ caro → `gomoku`.
 
-   Riêng tên thương hiệu của Game9K giữ nguyên dạng Latin không dấu: `chip`, `9kship`, `9kcar`. Tên hiển thị trên trang vẫn là "Ô ăn quan", "Tết", "Chíp".
+   Riêng tên thương hiệu của Game9K giữ nguyên dạng Latin không dấu: `chip`, `9kship`, `9kcar`. Tên hiển thị trên trang vẫn là "Ô ăn quan", "Tết", "Chip".
 5. **Tránh các từ cấm** trong đường dẫn, kể cả khi là tiếng Anh: "three-body", "3-body-problem", tên thương hiệu người khác, chữ liên quan cờ bạc, tôn giáo, người ngoài hành tinh. Xem `docs/quy-tac/`.
 6. **Mã nội bộ không phải URL** (khoá DB như `GameCuration.gameSlug`, id trong IndexedDB, tên biến) không bắt buộc đổi, vì đổi khoá DB cần migration và có thể làm mất kỷ lục. Khi id nội bộ tiếng Việt lại hiện ra trên URL, thêm **slug công khai tiếng Anh** ánh xạ tới id đó. Không đổi khoá DB chỉ để đẹp URL.
 

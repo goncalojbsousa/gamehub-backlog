@@ -3294,7 +3294,7 @@ const pt: Catalogue = {
     "s12.recap.beaten":
         "recordes batidos",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "Você",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const pt: Catalogue = {
         "Algo deu errado, tente de novo.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "A história do Chíp",
+        "A história do Chip",
     "story.chapter":
         "Capítulo {n}",
     "story.new":
@@ -3700,7 +3700,7 @@ const pt: Catalogue = {
     "story.lockedText":
         "Este capítulo espera o planeta chegar ao nível {level}.",
     "story.chipAlt":
-        "Chíp, a raposa navegadora da Estação 9K",
+        "Chip, a raposa navegadora da Estação 9K",
     "story.tet.title":
         "Meta do Tết de {group}",
     "story.tet.count":
@@ -4568,7 +4568,7 @@ const pt: Catalogue = {
     "j2.sunWarn":
         "Nunca olhe diretamente para o Sol.",
     "j2.chip":
-        "Chíp",
+        "Chip",
     "j2.chip.earth":
         "O eixo da Terra inclina 23,44 graus; por isso temos estações.",
     "j2.chip.moon":
@@ -4752,7 +4752,7 @@ const pt: Catalogue = {
     "j3.home.goal":
         "Desafio atual",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "Um grupo novo começa a viagem pela Terra.",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const pt: Catalogue = {
     "lb.zoneLine":
         "Você está na zona {zone}",
     "lb.chip":
-        "Chíp: Sua nave acabou de chegar à zona {zone}! 🚀",
+        "Chip: Sua nave acabou de chegar à zona {zone}! 🚀",
     "lb.next":
         "Mais {n} pontos para chegar a {zone}",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const pt: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "Dobre a corrente",
     "seo.chip.title":
-        "O telefone do Chíp: 7 dias explorando a Terra",
+        "O telefone do Chip: 7 dias explorando a Terra",
     "seo.chip.description":
-        "Uma mensagem por dia do Chíp, a raposa navegadora: histórias reais sobre vento, chuva e estações; escolha uma resposta e jogue um joguinho. Grátis.",
+        "Uma mensagem por dia do Chip, a raposa navegadora: histórias reais sobre vento, chuva e estações; escolha uma resposta e jogue um joguinho. Grátis.",
     "seo.chipFamily.title":
-        "A família Cún: a família do Chíp",
+        "A família Cún: a família do Chip",
     "seo.chipFamily.description":
         "Conheça os dez membros da família Cún, quatro gerações: os avós contam histórias da Terra, papai constrói a 9KShip, mamãe dirige o 9KCar.",
     "chip.open":
-        "Mensagens do Chíp",
+        "Mensagens do Chip",
     "chip.new":
         "Nova",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const pt: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "Labirinto de Natal",
     "chipTalk.open":
-        "Pergunte ao Chíp",
+        "Pergunte ao Chip",
     "chipTalk.card":
-        "Pergunte ao Chíp sobre {game}",
+        "Pergunte ao Chip sobre {game}",
     "chipTalk.cardGeneral":
-        "Pergunte ao Chíp sobre jogar",
+        "Pergunte ao Chip sobre jogar",
     "exo.link":
         "Planetas distantes",
     "exo.next.title":

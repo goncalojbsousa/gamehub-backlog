@@ -1,4 +1,4 @@
-// Cảnh 10 (kết): ngôi sao của các nhóm sáng khắp bản đồ. Chíp bay vào giữa khung, nháy mắt.
+// Cảnh 10 (kết): ngôi sao của các nhóm sáng khắp bản đồ. Chip bay vào giữa khung, nháy mắt.
 // Logo Game9K, câu chốt, Mùa Giáng Sinh (Sắp ra mắt), đường dẫn. Logo lấy từ brand.js.
 import { C, el, svgLayer, seg, ease, lerp, clamp, chip, blinkAt, bob, talk, starField, vnProj } from '../lib.js';
 import { mapSvg, invites, manyDots } from '../map.js';
@@ -27,7 +27,7 @@ export default {
         g += `<g opacity="${mapFade.toFixed(2)}">${mapSvg(P, { labels: !short })}`;
         g += invites(P, Math.max(t + 3, 3), 0, 0.01, { r: 9 }).svg; // mọi sao đã sáng
         g += manyDots(P, t, 0, 0.5 * D, 220, 17) + '</g>';
-        // Chíp bay vào giữa, nháy mắt, nói; rồi lên góc trên để nhường chỗ cho logo.
+        // Chip bay vào giữa, nháy mắt, nói; rồi lên góc trên để nhường chỗ cho logo.
         const fly = ease.out(seg(t, 0, 0.22 * D));
         const toCorner = ease.inOut(seg(t, endIn - 0.3, endIn + 0.4));
         const cx = lerp(lerp(1900, 960, fly), 1560, toCorner), cy = lerp(lerp(700, 520, fly), 250, toCorner) + bob(t, 10);

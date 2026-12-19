@@ -9,8 +9,8 @@ Bản được xem: commit `a4cd220` (nhánh mặc định, clone ngày 19/12/20
 | Câu hỏi | Kết luận |
 | --- | --- |
 | 1. Đưa lên kệ như một game? | **Không.** Đây là ứng dụng "bạn đồng hành làm việc" (chia sẻ màn hình, nói chuyện giọng nói với Gemini Live), không có lượt chơi, không có điểm. Repo không có file LICENSE, cần khoá Gemini, gửi màn hình/camera/mic ra Google và gửi chữ người dùng tới một dịch vụ AI ẩn danh (Pollinations). Trượt cả 4 cổng. |
-| 2. Dùng làm avatar cho Chíp? | **Chỉ mượn ý tưởng, không lấy mã hay mô hình.** Avatar trong repo là người hoạt hình kiểu anime (Inochi2D/VRM, 18–23 MB mỗi mô hình), không phải Chíp, mà Chíp đã có sẵn bằng SVG, tải 0 byte. Hai ý đáng học là **thẻ cảm xúc trong câu trả lời → nét mặt** và **miệng nhép theo lúc nói**. Tự viết lại cho SVG của Chíp, khoảng 3 giờ. |
-| 3. Trò chuyện về game với AI, trẻ em không bao giờ nói chuyện với người lạ? | **Làm được**, theo kiểu "**Hỏi Chíp về game**": chỉ người với Chíp, không có chat giữa người với người. Trẻ em và khách chưa rõ tuổi chỉ bấm câu hỏi chọn sẵn, câu trả lời soạn theo luật ngay trong máy, không gửi gì ra AI ngoài. Chỉ người lớn đã khai năm sinh mới gõ chữ tự do, đi qua lớp AI đang có (Groq/Claude). MVP khoảng 29 giờ, **không cần migration**. |
+| 2. Dùng làm avatar cho Chip? | **Chỉ mượn ý tưởng, không lấy mã hay mô hình.** Avatar trong repo là người hoạt hình kiểu anime (Inochi2D/VRM, 18–23 MB mỗi mô hình), không phải Chip, mà Chip đã có sẵn bằng SVG, tải 0 byte. Hai ý đáng học là **thẻ cảm xúc trong câu trả lời → nét mặt** và **miệng nhép theo lúc nói**. Tự viết lại cho SVG của Chip, khoảng 3 giờ. |
+| 3. Trò chuyện về game với AI, trẻ em không bao giờ nói chuyện với người lạ? | **Làm được**, theo kiểu "**Hỏi Chip về game**": chỉ người với Chip, không có chat giữa người với người. Trẻ em và khách chưa rõ tuổi chỉ bấm câu hỏi chọn sẵn, câu trả lời soạn theo luật ngay trong máy, không gửi gì ra AI ngoài. Chỉ người lớn đã khai năm sinh mới gõ chữ tự do, đi qua lớp AI đang có (Groq/Claude). MVP khoảng 29 giờ, **không cần migration**. |
 
 ## 1. Repo là gì
 
@@ -31,7 +31,7 @@ Bản được xem: commit `a4cd220` (nhánh mặc định, clone ngày 19/12/20
 | Thành phần | Nguồn | Giấy phép | Dùng được ở Game9K? |
 | --- | --- | --- | --- |
 | Mã nguồn repo | khanhlx6, dựa trên mẫu Google AI Studio, một phần "adapted from khanhlx6/aituber-onair" (`src/lib/freeAi.ts:5`) | **Không có file LICENSE.** Đầu từng file có `SPDX-License-Identifier: Apache-2.0` nhưng không ghi chủ bản quyền. | **Chỉ mượn ý tưởng** (luật cổng 3: không nhận repo thiếu file giấy phép). Muốn chuyển mã thì phải xin tác giả thêm file LICENSE. |
-| Mô hình Aka (Inochi2D) | seagetch, `Inochi2D/example-models`, đã chỉnh rig | CC BY 4.0 (`public/inochi2d/models/Aka.ATTRIBUTION.md`) | Về giấy phép thì được nếu ghi công, nhưng **không hợp**: nhân vật người, không phải Chíp, nặng 23 MB. |
+| Mô hình Aka (Inochi2D) | seagetch, `Inochi2D/example-models`, đã chỉnh rig | CC BY 4.0 (`public/inochi2d/models/Aka.ATTRIBUTION.md`) | Về giấy phép thì được nếu ghi công, nhưng **không hợp**: nhân vật người, không phải Chip, nặng 23 MB. |
 | Mô hình Midori (Inochi2D) | seagetch | CC BY 4.0 | Như trên. |
 | LeafBoy.vrm | Polygonal Mind, 100Avatars R3 | CC0 (`public/vrm/LeafBoy.ATTRIBUTION.md`) | Được, nhưng không hợp thương hiệu. |
 | HairSample_Male.vrm | Mẫu VRoid Studio (Pixiv), lấy lại từ `madjin/vrm-samples` | File ghi CC0, nhưng mẫu chính thức của VRoid có **điều kiện sử dụng riêng** của Pixiv (chính file đó dẫn link) | **Chưa rõ, không dùng.** Bản mirror tự ghi CC0 thì chưa đủ làm bằng. |
@@ -51,7 +51,7 @@ Bản được xem: commit `a4cd220` (nhánh mặc định, clone ngày 19/12/20
 | A4 máu me | Không thấy. |
 | A6 tôn giáo, A8 người ngoài hành tinh/kỳ bí | Không thấy trong prompt và giao diện đã đọc. |
 | A7 dữ liệu cá nhân | **Trượt.** Màn hình, camera, giọng nói gửi tới Gemini Live. Chữ tự do gửi tới Pollinations, nằm ngay trong URL (dễ bị ghi vào log), không có thoả thuận xử lý dữ liệu. Không có kiểm tra tuổi hay phụ huynh đồng ý. |
-| Không đóng vai người thật, không quan hệ tình cảm | Prompt chỉ là "đối tác đồng hành làm việc" Miko (`freeAi.ts:140, 150`), không có nội dung tình cảm. Nhưng avatar là người hoạt hình biết bắt chước mặt người dùng. Với trẻ em, kiểu "người bạn ảo" này dễ tạo gắn bó, nên Chíp phải giữ hình robot hành tinh. |
+| Không đóng vai người thật, không quan hệ tình cảm | Prompt chỉ là "đối tác đồng hành làm việc" Miko (`freeAi.ts:140, 150`), không có nội dung tình cảm. Nhưng avatar là người hoạt hình biết bắt chước mặt người dùng. Với trẻ em, kiểu "người bạn ảo" này dễ tạo gắn bó, nên Chip phải giữ hình robot hành tinh. |
 | Chat giữa người với người | Không có (tốt), nhưng cũng không có lọc vào/ra. |
 
 ### Kỹ thuật so với chuẩn Game9K
@@ -86,38 +86,38 @@ Bản được xem: commit `a4cd220` (nhánh mặc định, clone ngày 19/12/20
 
 **Ảnh chụp:** không có. Dựng repo cần cài gói và chạy mã của repo lạ; bước đó bị chặn trong phiên này, nên không có ảnh `docs/research/anh/coworking-*.png`. Các kết luận trên dựa trên đọc mã và đo dung lượng file, không cần chạy app. Nếu chủ dự án vẫn muốn có ảnh, có thể cho phép dựng trong một phiên riêng.
 
-## 4. Chíp hiện có (điểm gắn)
+## 4. Chip hiện có (điểm gắn)
 
-- **Hình Chíp:** `src/components/chat/mascot.tsx`, hành tinh xanh có mặt, vẽ bằng SVG, đã biết thở, chớp mắt và nhép miệng khi `talking` (tải 0 byte).
+- **Hình Chip:** `src/components/chat/mascot.tsx`, hành tinh xanh có mặt, vẽ bằng SVG, đã biết thở, chớp mắt và nhép miệng khi `talking` (tải 0 byte).
 - **Khung chat:** `src/components/chat/chat-launcher.tsx` (tải động khi bấm) và `chat-panel.tsx` (lời nhắn chỉ giữ trong `sessionStorage`, tối đa 24 tin, đóng tab là mất). Gửi câu hỏi tới `GET /api/finder?q=` (`src/app/api/finder/route.ts`).
 - **Lớp AI:** `src/lib/search/ai-reader.ts` dùng Groq (`GROQ_API_KEY`) hoặc Claude (`ANTHROPIC_API_KEY`), tắt bằng `FINDER_AI=off`, chờ tối đa 6 giây rồi rơi về bộ đọc từ khoá. Mô hình **chỉ đọc**, trả JSON, không tự bịa ra game. Câu hỏi cắt còn 200 ký tự, mỗi IP được 20 lượt đọc bằng AI mỗi 10 phút.
-- **Tin nhắn của Chíp:** `src/lib/chip/state.ts`, `days.ts`, trang `/chip`. Kịch bản viết sẵn, chọn bằng hai nút, không gõ chữ (`docs/nghiep-vu/31-dien-thoai-cua-chip.md`). Đây chính là mẫu an toàn cho trẻ em.
+- **Tin nhắn của Chip:** `src/lib/chip/state.ts`, `days.ts`, trang `/chip`. Kịch bản viết sẵn, chọn bằng hai nút, không gõ chữ (`docs/nghiep-vu/31-dien-thoai-cua-chip.md`). Đây chính là mẫu an toàn cho trẻ em.
 - **Tuổi và phụ huynh:** `src/lib/player/age.ts` (`isMinor`, giới hạn 60 phút/game, 180 phút/ngày theo NĐ 147/2024). Nhóm gia đình có cờ `guardian`, `guided`, `dailyMinutes` (`prisma/schema.prisma:761-763`), giao diện ở `src/app/family/`.
 
 **Rủi ro đang có, không do repo này:** `/api/finder` hiện gửi câu gõ tự do (từ 3 chữ trở lên, tối đa 200 ký tự) của **mọi** khách, kể cả trẻ em và khách chưa rõ tuổi, tới Groq/Claude mỗi khi có khoá. Chính sách quyền riêng tư (`src/components/legal/privacy-vi.tsx`) chưa nhắc tới hai bên xử lý này. Lưu ý thêm: `isMinor(null)` trả `false`, nghĩa là khách chưa khai tuổi đang được coi như người lớn. Với AI thì phải làm ngược lại: chưa rõ tuổi thì coi là trẻ em. Đề xuất sửa trong một việc riêng (xem mục 7).
 
 ## 5. Phương án đề xuất
 
-### 5a. Avatar Chíp: tự làm, không lấy từ repo
+### 5a. Avatar Chip: tự làm, không lấy từ repo
 
-Không dùng Inochi2D, VRM hay Miko: nặng 18–24 MB mỗi mô hình, nhân vật là người (ngược với Chíp là robot hành tinh), giấy phép lẫn lộn (CC BY, điều khoản VRoid, điều khoản riêng của Miko), và cần camera để bắt chước mặt (không hợp với trẻ em).
+Không dùng Inochi2D, VRM hay Miko: nặng 18–24 MB mỗi mô hình, nhân vật là người (ngược với Chip là robot hành tinh), giấy phép lẫn lộn (CC BY, điều khoản VRoid, điều khoản riêng của Miko), và cần camera để bắt chước mặt (không hợp với trẻ em).
 
 Chỉ mượn hai ý, tự viết mới:
 
 1. **Thẻ cảm xúc → nét mặt.** Repo bắt AI mở đầu câu trả lời bằng `[happy]`, `[surprised]`… rồi đổi thẻ đó thành nét mặt (`parseEmotionTaggedReply`, `freeAi.ts:74-90`). Ở Game9K: `Mascot` nhận thêm `mood: 'vui' | 'nghi' | 'ngac-nhien' | 'ngu'`, mỗi mood chỉ đổi đường SVG của mắt và miệng. Câu trả lời soạn sẵn ghi mood trong dữ liệu; AI trả `mood` trong JSON có schema (chọn trong danh sách, không nhận chữ tự do).
 2. **Miệng nhép theo lúc nói.** `Mascot` đã có `talking`. Thêm: khi người chơi bật đọc to bằng `speechSynthesis` (giọng có sẵn trong máy, không tải file), miệng nhép theo sự kiện `boundary`. Mặc định tắt tiếng, nhớ lựa chọn.
 
-Tải thêm: khoảng 1 kB SVG/CSS. Ước lượng **3 giờ**. Chíp 3D (dùng three.js đã có của hành tinh) để sau, chỉ khi có số liệu người chơi thích.
+Tải thêm: khoảng 1 kB SVG/CSS. Ước lượng **3 giờ**. Chip 3D (dùng three.js đã có của hành tinh) để sau, chỉ khi có số liệu người chơi thích.
 
-### 5b. "Hỏi Chíp về game": MVP nhỏ nhất
+### 5b. "Hỏi Chip về game": MVP nhỏ nhất
 
-**Ý tưởng:** mỗi game có một nút "Hỏi Chíp" ở trang game (không phải lúc đang chơi: nút Chíp đã ẩn ở `/play/*`), và một thẻ "Hỏi về game vừa chơi" trong khung chat. Chíp trả lời: chơi thế nào, mẹo cho người mới, game luyện kỹ năng gì, game nào tương tự, và "khoa học trong game" (với game tự làm có sẵn câu Chíp kể, ví dụ `src/lib/story/chip-lines.ts`).
+**Ý tưởng:** mỗi game có một nút "Hỏi Chip" ở trang game (không phải lúc đang chơi: nút Chip đã ẩn ở `/play/*`), và một thẻ "Hỏi về game vừa chơi" trong khung chat. Chip trả lời: chơi thế nào, mẹo cho người mới, game luyện kỹ năng gì, game nào tương tự, và "khoa học trong game" (với game tự làm có sẵn câu Chip kể, ví dụ `src/lib/story/chip-lines.ts`).
 
 **Ba mức, theo tuổi đã biết ở máy chủ:**
 
 | Ai | Cách hỏi | Ai trả lời | Gửi ra ngoài? |
 | --- | --- | --- | --- |
-| Trẻ em (`isMinor`), khách chưa đăng nhập, người đăng nhập chưa khai năm sinh | **Chỉ bấm câu hỏi chọn sẵn** (5–6 nút mỗi game). Không có ô gõ chữ. | Luật trong máy: ghép từ dữ liệu sẵn có (danh mục, mô tả, `skills` trong `GameCuration`, game tương tự từ `finder.ts`, câu Chíp viết tay cho game tự làm). | **Không** |
+| Trẻ em (`isMinor`), khách chưa đăng nhập, người đăng nhập chưa khai năm sinh | **Chỉ bấm câu hỏi chọn sẵn** (5–6 nút mỗi game). Không có ô gõ chữ. | Luật trong máy: ghép từ dữ liệu sẵn có (danh mục, mô tả, `skills` trong `GameCuration`, game tương tự từ `finder.ts`, câu Chip viết tay cho game tự làm). | **Không** |
 | Người lớn đã đăng nhập, đã khai năm sinh ≥ 18 | Câu chọn sẵn, **cộng ô gõ chữ** (tối đa 200 ký tự) | Lớp AI đang có (Groq/Claude) với prompt "nói chuyện về game", rơi về câu chọn sẵn khi lỗi | Có, chỉ câu hỏi và tên game; không gửi tên, email hay id người dùng |
 | (Giai đoạn 2) Dưới 18 mà phụ huynh đã bật trong `/family` | Như người lớn | Như người lớn, prompt chặt hơn | Có, sau khi phụ huynh đồng ý. **Cần migration** (một cột cờ đồng ý). |
 
@@ -126,11 +126,11 @@ Tải thêm: khoảng 1 kB SVG/CSS. Ước lượng **3 giờ**. Chíp 3D (dùng
 ### Luồng an toàn cho trẻ
 
 ```
-Bấm "Hỏi Chíp" ─► máy chủ đọc phiên đăng nhập
+Bấm "Hỏi Chip" ─► máy chủ đọc phiên đăng nhập
    ├─ chưa đăng nhập / chưa khai năm sinh / dưới 18 ─► chỉ nút câu hỏi soạn sẵn ─► trả lời theo luật (không mạng ngoài)
    └─ người lớn ≥ 18 ─► có ô gõ chữ
           ├─ lọc vào: số điện thoại VN, email, địa chỉ, tên trường, "ảnh của mình",
-          │           link, yêu cầu ngoài chủ đề game ─► Chíp từ chối nhẹ nhàng, không gửi AI
+          │           link, yêu cầu ngoài chủ đề game ─► Chip từ chối nhẹ nhàng, không gửi AI
           ├─ AI (ai-reader, JSON có schema: reply ≤ 280 ký tự, mood, gameIds từ kho)
           └─ lọc ra: danh sách từ cấm A1–A8 (dùng chung với test chip-phone),
                      không nhắc game ngoài kho, không xin thông tin, không câu giục chơi thêm
@@ -139,15 +139,15 @@ Bấm "Hỏi Chíp" ─► máy chủ đọc phiên đăng nhập
 
 Luật prompt (cũng là luật kiểm thử):
 
-- Chỉ nói về game trong kho Game9K và việc học qua chơi. Ngoài chủ đề thì nói "Chíp chỉ biết chuyện game thôi" và đưa nút câu hỏi.
+- Chỉ nói về game trong kho Game9K và việc học qua chơi. Ngoài chủ đề thì nói "Chip chỉ biết chuyện game thôi" và đưa nút câu hỏi.
 - Không bao giờ hỏi hay nhắc lại tên, tuổi, trường, địa chỉ, số điện thoại, ảnh. Người chơi tự kể thì không nhắc lại, khuyên không chia sẻ.
-- Chíp là robot hoa tiêu, không nói mình là người, không đóng vai người thật hay người nổi tiếng, không nói "nhớ cậu", "chỉ có Chíp hiểu cậu" (không tạo gắn bó hay phụ thuộc).
-- Không giục chơi thêm, không đếm ngược, không "đừng bỏ đi" (P6, skill `game9k-player-delight`). Khi người dưới 18 gần hết giờ theo `age.ts`, Chíp gợi ý nghỉ.
+- Chip là robot hoa tiêu, không nói mình là người, không đóng vai người thật hay người nổi tiếng, không nói "nhớ cậu", "chỉ có Chip hiểu cậu" (không tạo gắn bó hay phụ thuộc).
+- Không giục chơi thêm, không đếm ngược, không "đừng bỏ đi" (P6, skill `game9k-player-delight`). Khi người dưới 18 gần hết giờ theo `age.ts`, Chip gợi ý nghỉ.
 - Không cờ bạc, hộp quà ngẫu nhiên, crypto, máu me, chuyện tôn giáo, người ngoài hành tinh hay chuyện kỳ bí (A1–A8).
 
 **Lưu trữ:** lời nhắn chỉ ở `sessionStorage` như khung chat hiện nay. Máy chủ **không lưu nội dung**, chỉ đếm số lượt hỏi theo id câu hỏi chọn sẵn (không có chữ người dùng) để biết câu nào hữu ích. Thêm một đoạn vào Chính sách quyền riêng tư (vi/en): câu gõ của người lớn được gửi tới Groq/Anthropic để trả lời, không lưu, trẻ em không gõ chữ.
 
-**Mục cho phụ huynh** (trong `/family`, không cần migration ở MVP): giải thích Chíp nói gì, xem trước **toàn bộ** câu hỏi và câu trả lời soạn sẵn (vì trẻ chỉ thấy đúng những câu đó, phụ huynh xem được hết mà không cần lưu nhật ký chat), và công tắc "Tắt Hỏi Chíp trên máy này" (lưu `localStorage`). Công tắc theo tài khoản con thì để giai đoạn 2, cùng migration đồng ý.
+**Mục cho phụ huynh** (trong `/family`, không cần migration ở MVP): giải thích Chip nói gì, xem trước **toàn bộ** câu hỏi và câu trả lời soạn sẵn (vì trẻ chỉ thấy đúng những câu đó, phụ huynh xem được hết mà không cần lưu nhật ký chat), và công tắc "Tắt Hỏi Chip trên máy này" (lưu `localStorage`). Công tắc theo tài khoản con thì để giai đoạn 2, cùng migration đồng ý.
 
 ### So với chuẩn ngành
 
@@ -162,7 +162,7 @@ Luật prompt (cũng là luật kiểm thử):
 | # | Việc | Giờ | Migration? |
 | --- | --- | --- | --- |
 | 1 | `src/lib/chip/talk.ts`: câu hỏi soạn sẵn và trả lời theo luật từ dữ liệu sẵn có; test dò từ cấm (dùng lại danh sách của `tests/player/chip-phone.test.ts`) | 6 | Không |
-| 2 | Giao diện: nút "Hỏi Chíp" ở trang game, thẻ "Hỏi về game vừa chơi" trong `chat-panel.tsx`, nút câu hỏi, chạm ≥ 44 px, trên bàn phím ảo | 5 | Không |
+| 2 | Giao diện: nút "Hỏi Chip" ở trang game, thẻ "Hỏi về game vừa chơi" trong `chat-panel.tsx`, nút câu hỏi, chạm ≥ 44 px, trên bàn phím ảo | 5 | Không |
 | 3 | `Mascot` thêm `mood` và nhép miệng khi đọc to (mục 5a) | 3 | Không |
 | 4 | `POST /api/chip/talk`: xét tuổi ở máy chủ, lọc vào/ra, tách hàm gọi nhà cung cấp khỏi `ai-reader.ts` để dùng chung, biến `CHIP_TALK`, giới hạn lượt; test | 8 | Không |
 | 5 | Mục phụ huynh trong `/family` (xem trước, công tắc trên máy), đoạn Chính sách quyền riêng tư vi/en | 4 | Không |
@@ -179,7 +179,7 @@ Luật prompt (cũng là luật kiểm thử):
 | Lọc thông tin cá nhân bằng regex bị lọt | Chặn cả hai chiều; prompt cấm nhắc lại; không lưu nội dung nên lọt cũng không đọng lại trên máy chủ. |
 | Chi phí AI | Dùng lại giới hạn 20 lượt/10 phút mỗi IP; trẻ em không tốn lượt AI. |
 | `/api/finder` hiện đã gửi câu gõ của trẻ em/khách ra AI (mục 4) | Việc riêng: chỉ cho AI đọc khi phiên là người lớn đã khai tuổi, hoặc cập nhật Chính sách quyền riêng tư. Cần chủ dự án chọn. |
-| Trông như "bạn ảo" làm trẻ gắn bó | Chíp là robot hành tinh, nói ngắn, không câu tình cảm, không giục chơi; có test câu chữ. |
+| Trông như "bạn ảo" làm trẻ gắn bó | Chip là robot hành tinh, nói ngắn, không câu tình cảm, không giục chơi; có test câu chữ. |
 
 ## Việc tiếp theo
 
@@ -207,24 +207,24 @@ Chủ dự án gửi thêm [`xuankhanh1612/CoworkingPartner`](https://github.com
 | Dung lượng `public/` | 96 MB | **93 MB** (chỉ bớt ảnh chụp `public/assets/aistudio/` 2,7 MB). Aka vẫn 17,7 + 5,1 MB, VRM nam 18,5 MB, Midori 20,6 MB, MediaPipe ~29 MB | Không |
 | Giấy phép tài nguyên avatar | Aka, Midori CC BY 4.0; LeafBoy, HairSample_Male CC0; `miko.mavatar` điều khoản riêng | **Y hệt** (cùng file ATTRIBUTION, cùng tài nguyên) | Không |
 | Phần giống game (lượt chơi, điểm) | Không có | **Vẫn không.** Có "điểm 0–100" trong cổng chất lượng ở bảng Game Portal Ops, nhưng đó là máy tính tỷ lệ crash/giữ chân cho nhà làm game, không phải lượt chơi | Không |
-| Tính năng mới | — | (1) **Proactive Co-Creator** (`CoCreatorPanel.tsx`, `coCreator.ts`): người dùng gõ ý tưởng ảnh/truyện/video, máy dựng "belief graph" và hỏi lại 2–4 câu **có sẵn lựa chọn** (`ClarificationItem { question, options[] }`), có bản dự phòng chạy không cần AI (`buildLocalClarifications`, `buildLocalAdvice`). (2) **Game Portal Ops** (`GamePortalPanel.tsx`): sổ đơn hàng mẫu (dữ liệu giả, thẻ/chuyển khoản), máy tính giá B2B trả tiền cho người thử game, và "Voodoo gate" (crash ≤ 1,5 %, hoàn thành ≥ 65 %, D1 ≥ 32 %, phiên ≥ 4,5 phút). Có lọc từ crypto (`sanitizeNoCryptoText`). (3) Test `node:test`: 10 ca Co-Creator, 4 ca freeAi, 5 ca i18n | Không đổi kết luận kệ; xem gợi ý cho Hỏi Chíp bên dưới |
+| Tính năng mới | — | (1) **Proactive Co-Creator** (`CoCreatorPanel.tsx`, `coCreator.ts`): người dùng gõ ý tưởng ảnh/truyện/video, máy dựng "belief graph" và hỏi lại 2–4 câu **có sẵn lựa chọn** (`ClarificationItem { question, options[] }`), có bản dự phòng chạy không cần AI (`buildLocalClarifications`, `buildLocalAdvice`). (2) **Game Portal Ops** (`GamePortalPanel.tsx`): sổ đơn hàng mẫu (dữ liệu giả, thẻ/chuyển khoản), máy tính giá B2B trả tiền cho người thử game, và "Voodoo gate" (crash ≤ 1,5 %, hoàn thành ≥ 65 %, D1 ≥ 32 %, phiên ≥ 4,5 phút). Có lọc từ crypto (`sanitizeNoCryptoText`). (3) Test `node:test`: 10 ca Co-Creator, 4 ca freeAi, 5 ca i18n | Không đổi kết luận kệ; xem gợi ý cho Hỏi Chip bên dưới |
 | Chat người với người, WebRTC, chia sẻ camera/mic | WebRTC chỉ nối **người với Gemini** (máy chủ làm tín hiệu tới `generativelanguage.googleapis.com`); camera chỉ dùng trong máy cho MediaPipe | **Như cũ.** `RTCPeerConnection` trong `browserGemini.ts:270` chỉ nối tới Gemini Live qua `/api/live/webrtc/start`; STUN Google; không có phòng, không có người dùng khác, không có WebSocket giữa người với người. Màn hình, mic vẫn **được gửi lên Gemini** ở chế độ Live | Không. Không có rủi ro người lạ, nhưng vẫn có rủi ro gửi hình/tiếng của trẻ ra dịch vụ ngoài |
 
 ### Kết luận cho 3 câu hỏi
 
 1. **Đưa lên kệ như game? Không đổi: không.** Vẫn không có lượt chơi, vẫn không có file LICENSE, vẫn cần `GEMINI_API_KEY`, vẫn gửi chữ người dùng sang Pollinations, `public/` 93 MB. Hai bảng mới là công cụ cho người lớn (sáng tác nội dung, vận hành cổng game, giá B2B), không phải game cho trẻ em.
-2. **Avatar cho Chíp? Không đổi: chỉ mượn ý tưởng.** Tài nguyên avatar không thay đổi gì so với bản trước.
-3. **Hỏi Chíp về game? Không đổi: làm được, chỉ người với Chíp, theo phương án đã duyệt.** Bản này không thêm chat người với người. Có một ý đáng mượn (bên dưới).
+2. **Avatar cho Chip? Không đổi: chỉ mượn ý tưởng.** Tài nguyên avatar không thay đổi gì so với bản trước.
+3. **Hỏi Chip về game? Không đổi: làm được, chỉ người với Chip, theo phương án đã duyệt.** Bản này không thêm chat người với người. Có một ý đáng mượn (bên dưới).
 
-**Về chuyển mã:** chưa chuyển được. Chưa có file LICENSE, và mã ghi rõ chuyển thể từ khanhlx6/CoworkingPartner và khanhlx6/aituber-onair, nên chủ dự án chưa phải tác giả duy nhất. Dòng SPDX Apache-2.0 đến từ mẫu AI Studio, không ghi ai giữ bản quyền. Muốn chuyển mã hợp lệ thì cần: (a) thêm file LICENSE (ví dụ Apache-2.0, ghi chủ bản quyền) ở **cả hai** repo, hoặc khanhlx6 xác nhận bằng văn bản; (b) khi chuyển vẫn phải bỏ Pollinations, Gemini Live, camera/màn hình, dữ liệu đơn hàng giả. Phần đáng chuyển nhất (`buildLocalClarifications`) chỉ là một bảng câu hỏi tĩnh cộng vòng lặp, tự viết lại cho Chíp khoảng 1–2 giờ, nên **khuyên tự viết lại** thay vì chờ giấy phép.
+**Về chuyển mã:** chưa chuyển được. Chưa có file LICENSE, và mã ghi rõ chuyển thể từ khanhlx6/CoworkingPartner và khanhlx6/aituber-onair, nên chủ dự án chưa phải tác giả duy nhất. Dòng SPDX Apache-2.0 đến từ mẫu AI Studio, không ghi ai giữ bản quyền. Muốn chuyển mã hợp lệ thì cần: (a) thêm file LICENSE (ví dụ Apache-2.0, ghi chủ bản quyền) ở **cả hai** repo, hoặc khanhlx6 xác nhận bằng văn bản; (b) khi chuyển vẫn phải bỏ Pollinations, Gemini Live, camera/màn hình, dữ liệu đơn hàng giả. Phần đáng chuyển nhất (`buildLocalClarifications`) chỉ là một bảng câu hỏi tĩnh cộng vòng lặp, tự viết lại cho Chip khoảng 1–2 giờ, nên **khuyên tự viết lại** thay vì chờ giấy phép.
 
-### Gợi ý chuyển cho phiên "Hỏi Chíp"
+### Gợi ý chuyển cho phiên "Hỏi Chip"
 
 Chỉ mượn ý tưởng, không chép mã:
 
-- **Câu hỏi lại có sẵn lựa chọn.** Co-Creator không bắt người dùng gõ mà hỏi lại 2–4 câu, mỗi câu 3 nút lựa chọn, có nút bỏ qua (`ClarificationItem { id, question, options[], answer?, skipped? }`). Hợp đúng mức trẻ em của Hỏi Chíp (chỉ bấm câu soạn sẵn): ví dụ "Bạn thích game nhanh hay game nghĩ?", rồi "Chơi một mình hay với bạn cùng máy?", rồi Chíp gợi ý game có trong kho. Phụ huynh vẫn xem trước được toàn bộ cây câu hỏi.
+- **Câu hỏi lại có sẵn lựa chọn.** Co-Creator không bắt người dùng gõ mà hỏi lại 2–4 câu, mỗi câu 3 nút lựa chọn, có nút bỏ qua (`ClarificationItem { id, question, options[], answer?, skipped? }`). Hợp đúng mức trẻ em của Hỏi Chip (chỉ bấm câu soạn sẵn): ví dụ "Bạn thích game nhanh hay game nghĩ?", rồi "Chơi một mình hay với bạn cùng máy?", rồi Chip gợi ý game có trong kho. Phụ huynh vẫn xem trước được toàn bộ cây câu hỏi.
 - **Luôn có bản không cần AI.** Mỗi bước có hàm `buildLocal…` chạy khi AI lỗi hoặc tắt. Nên giữ nguyên tắc này: câu trả lời theo luật là mặc định, AI chỉ là phần thêm cho người lớn.
-- **Test dò từ cấm trên mọi chuỗi giao diện và dữ liệu mẫu** (`coCreator.test.ts` quét mọi ngôn ngữ bằng regex). Hỏi Chíp đã có kế hoạch test này (việc 1, mục 6); có thể làm theo cách quét toàn bộ bảng câu hỏi × ngôn ngữ.
-- **Không mượn:** Pollinations, belief graph gửi lên AI, lịch sử lưu `localStorage` rồi xuất JSON (Hỏi Chíp chọn không lưu chat), bảng Game Portal Ops.
+- **Test dò từ cấm trên mọi chuỗi giao diện và dữ liệu mẫu** (`coCreator.test.ts` quét mọi ngôn ngữ bằng regex). Hỏi Chip đã có kế hoạch test này (việc 1, mục 6); có thể làm theo cách quét toàn bộ bảng câu hỏi × ngôn ngữ.
+- **Không mượn:** Pollinations, belief graph gửi lên AI, lịch sử lưu `localStorage` rồi xuất JSON (Hỏi Chip chọn không lưu chat), bảng Game Portal Ops.
 
 Ghi chú bên lề cho skill `game9k-own-game-quality`: ngưỡng "Voodoo gate" (crash ≤ 1,5 %, hoàn thành ≥ 65 %, D1 ≥ 32 %, phiên ≥ 4,5 phút) là con số trong repo, chưa có nguồn; nếu muốn dùng làm thước chấm sau ra mắt thì cần kiểm nguồn trước.

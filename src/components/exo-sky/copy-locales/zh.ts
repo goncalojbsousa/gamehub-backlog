@@ -7,7 +7,7 @@ const zh: ExoSkyCopy = {
     "back": "旅程",
     "system": "太阳系",
     "chip": "拖动年份条，看行星一颗颗出现。点一下光点，读一读它的数据。",
-    "chipName": "Chíp",
+    "chipName": "Chip",
     "yearLabel": "发现年份",
     "known": "颗已知行星",
     "foundIn": "{year} 年发现 {n} 颗",

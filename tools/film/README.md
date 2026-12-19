@@ -27,7 +27,7 @@ Không chạy `playwright install`: Chromium đã có sẵn trong máy. Cần `f
 | `audio.py` | Nhạc nền và tiếng "pop", "ting", gió đêm, tự tổng hợp bằng numpy |
 | `page/timeline.js` | Thứ tự cảnh và thời lượng từng bản |
 | `page/brand.js` | **Logo** cho cảnh 1 và 10 |
-| `page/lib.js` | Chíp (theo `src/components/chat/mascot.tsx`), người minh hoạ phẳng, khung điện thoại, bản đồ Việt Nam |
+| `page/lib.js` | Chip (theo `src/components/chat/mascot.tsx`), người minh hoạ phẳng, khung điện thoại, bản đồ Việt Nam |
 | `page/scenes/sNN-*.js` | Mỗi cảnh một file: `build()`, `render(t)`, `subs()` (phụ đề), `sfx()` (mốc tiếng động) |
 
 Mọi chuyển động là hàm của thời gian, nên chạy lại cho ra đúng từng khung như cũ.

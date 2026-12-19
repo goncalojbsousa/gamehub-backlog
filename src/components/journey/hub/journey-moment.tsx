@@ -4,7 +4,7 @@
  * H3 · Khoảnh khắc thu nạp (design v5, màn H3; tài liệu 23, mục 4a, 10). Shown once to each
  * member of the ship, on the next hub page they open after a stage completes — never on a game
  * page. The planet flies in and lights up, then who finished it ("nhóm thứ 37"), one line from
- * Chíp (at most 20 words) and the signal from the next stage. "Bỏ qua" closes it at any time;
+ * Chip (at most 20 words) and the signal from the next stage. "Bỏ qua" closes it at any time;
  * with reduced motion the last scene shows at once. Light: CSS only, no 3D, no picture to load.
  */
 
@@ -93,7 +93,7 @@ export function JourneyMoment({
                 ) : null}
                 <p className="j3-fade mt-4 rounded-2xl bg-white/10 px-4 py-3 text-base" style={{ animationDelay: '2.1s' }}>
                     <span aria-hidden>🤖 </span>
-                    <span className="font-semibold">Chíp:</span> {t(`j3.chip.${id}` as TranslationKey)}
+                    <span className="font-semibold">Chip:</span> {t(`j3.chip.${id}` as TranslationKey)}
                 </p>
                 <p className="j3-fade mt-3 flex items-center gap-2 text-sm text-amber-200" style={{ animationDelay: '2.6s' }}>
                     <span aria-hidden className="j3-blink inline-block h-2.5 w-2.5 rounded-full bg-amber-300" />

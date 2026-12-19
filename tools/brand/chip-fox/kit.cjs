@@ -1,8 +1,8 @@
 /**
- * Chép hình Chíp từ bản vẽ chuẩn sang bộ khung Chíp của game (docs/nghiep-vu/43-bo-khung-chip.md).
+ * Chép hình Chip từ bản vẽ chuẩn sang bộ khung Chip của game (docs/nghiep-vu/43-bo-khung-chip.md).
  *
  * Nguồn duy nhất của hình là make.cjs → docs/brand/chip-fox/chip-*.svg. Tệp này chỉ đọc bốn
- * hình đó, bỏ kích thước và nhãn, rồi viết vào khối ART của public/g/chip-kit.js. Khi Chíp đổi
+ * hình đó, bỏ kích thước và nhãn, rồi viết vào khối ART của public/g/chip-kit.js. Khi Chip đổi
  * nét: sửa make.cjs, chạy make.cjs rồi chạy tệp này. Không sửa tay khối ART.
  *
  *   node tools/brand/chip-fox/kit.cjs           → viết lại khối ART trong public/g/chip-kit.js
@@ -51,12 +51,12 @@ if (require.main === module) {
     const { kit, next } = build();
     if (process.argv.includes('--check')) {
         if (kit !== next) {
-            console.error('public/g/chip-kit.js lệch bản vẽ Chíp. Chạy: node tools/brand/chip-fox/kit.cjs');
+            console.error('public/g/chip-kit.js lệch bản vẽ Chip. Chạy: node tools/brand/chip-fox/kit.cjs');
             process.exit(1);
         }
         console.log('chip-kit.js khớp bản vẽ chuẩn');
     } else {
         fs.writeFileSync(KIT, next);
-        console.log('đã viết hình Chíp vào ' + path.relative(ROOT, KIT));
+        console.log('đã viết hình Chip vào ' + path.relative(ROOT, KIT));
     }
 }

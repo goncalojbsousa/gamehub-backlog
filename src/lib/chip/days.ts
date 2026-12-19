@@ -1,5 +1,5 @@
 /**
- * "Điện thoại của Chíp" (docs/nghiep-vu/31-dien-thoai-cua-chip.md): the parts of
+ * "Điện thoại của Chip" (docs/nghiep-vu/31-dien-thoai-cua-chip.md): the parts of
  * each day that are not words. The words are in src/app/chip/copy.ts, one entry
  * per day in the same order. Pure data, safe on the client.
  */

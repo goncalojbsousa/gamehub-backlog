@@ -87,7 +87,7 @@ const vi = {
     "tb.chip.collision":
         "Hai vật chạm nhau rồi! Thử đặt chúng xa nhau thêm một chút.",
     "tb.chip.stopped":
-        "Các vật lượn sát nhau quá nhiều vòng. Chíp tạm dừng cho máy nghỉ.",
+        "Các vật lượn sát nhau quá nhiều vòng. Chip tạm dừng cho máy nghỉ.",
     "tb.why.title":
         "Vì sao quỹ đạo khó đoán?",
     "tb.why.one":

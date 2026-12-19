@@ -31,7 +31,7 @@ Phần lớn người chơi Game9K dùng điện thoại. Lỗi trên điện th
   - có `<h1>`;
   - không có lỗi JavaScript.
 - Riêng nút toàn màn hình: test xoá Fullscreen API như iPhone thật, bấm nút, rồi kiểm tra game phủ kín màn hình, nút ✕ thoát được và trang sau không cuộn.
-- Riêng ô chat với Chíp: test thay `visualViewport` bằng bản giả, mô phỏng bàn phím cao 300px và trang bị cuộn 250px. Tiêu đề của Chíp và ô nhập đều phải còn trong vùng nhìn thấy.
+- Riêng ô chat với Chip: test thay `visualViewport` bằng bản giả, mô phỏng bàn phím cao 300px và trang bị cuộn 250px. Tiêu đề của Chip và ô nhập đều phải còn trong vùng nhìn thấy.
 - **Thêm trang mới vào menu thì thêm đường dẫn vào `PAGES`.** Thêm lớp phủ hoặc panel mới thì viết một test giống test chat.
 
 ### Chạy trên máy

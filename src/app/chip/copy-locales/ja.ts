@@ -1,11 +1,11 @@
 import type { ChipCopy } from '../copy';
 
 const ja: ChipCopy = {
-    title: 'Chíp のスマホ',
+    title: 'Chip のスマホ',
     status: 'きみの船のナビゲーター',
     stage: '地球ステージ',
     dayOf: '{n}/{total} 日目',
-    typing: 'Chíp が入力中…',
+    typing: 'Chip が入力中…',
     you: 'きみ',
     missionLabel: '今日のミッション',
     play: 'プレイ',
@@ -14,7 +14,7 @@ const ja: ChipCopy = {
     same: '{p}% の宇宙飛行士がきみと同じものを選んだよ。',
     tomorrow: '次のメッセージは明日届くよ。',
     noRush: '急がなくて大丈夫。いつ来ても、メッセージはここで待ってるよ。',
-    finished: '地球での 7 日間はこれでおしまい。きみの船が月に着いたら、Chíp がまたメッセージを送るね。',
+    finished: '地球での 7 日間はこれでおしまい。きみの船が月に着いたら、Chip がまたメッセージを送るね。',
     toJourney: '旅を開く',
     sideTitle: '地球での 7 日間',
     sideLocked: 'まだだよ',
@@ -24,10 +24,10 @@ const ja: ChipCopy = {
     restartConfirm: '1 日目から読み直す？ この端末に保存された前の選択は消えるよ。',
     days: [
         {
-            title: 'Chíp、目をさます',
+            title: 'Chip、目をさます',
             intro: [
                 'あれ…だれかいる？👋',
-                'ぼくは Chíp。きみの船のナビゲーターのキツネだよ。今ちょうど起きたところ。',
+                'ぼくは Chip。きみの船のナビゲーターのキツネだよ。今ちょうど起きたところ。',
                 'ぼくたちの船はベトナムの砂浜にとまってる。でも船の時計が全部くるってるんだ。',
                 'きみのところは今、昼？それとも夜？',
             ],

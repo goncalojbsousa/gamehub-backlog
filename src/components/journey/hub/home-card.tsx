@@ -5,9 +5,9 @@
  * its XP towards the target; one link to /journey. When a stage has just been collected it says
  * so (the moment itself plays on /journey, never here and never on a game page).
  *
- * Bản thử ChipFox (docs/nghiep-vu/41): on stage 1 Chíp is still on Earth, driving 9KCar while
- * 9KShip waits on its pad, so the card says "build Earth with Chíp"; from stage 2 on it shows
- * Chíp in 9KShip with the stage's planet as a small badge. Two small SVGs from /public
+ * Bản thử ChipFox (docs/nghiep-vu/41): on stage 1 Chip is still on Earth, driving 9KCar while
+ * 9KShip waits on its pad, so the card says "build Earth with Chip"; from stage 2 on it shows
+ * Chip in 9KShip with the stage's planet as a small badge. Two small SVGs from /public
  * (≈ 5–8 kB each), loaded only with this card.
  *
  * Nuôi Chip (docs/nghiep-vu/45-nuoi-chip.md, quyết định 6): the Chip corner is part of this

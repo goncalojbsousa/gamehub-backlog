@@ -12,7 +12,7 @@ PM: phiên chính, nhánh `claude/inspiring-clarke-b2ar3q`. Các nguồn:
 | J1 | Hành trình H1: Trái Đất và xưởng | `claude/g9k-j1-trai-dat` |
 | J2 | Hành trình H1: Hệ Mặt Trời đúng toạ độ, xem lại 2D/3D | `claude/g9k-j2-he-mat-troi` |
 | J3 | Hành trình H1: trang hành trình, khoảnh khắc thu nạp, chia sẻ, thẻ trang chủ | `claude/g9k-j3-hanh-trinh` |
-| J4 | Hành trình H1: Bản đồ 9K, cài đặt, Chíp | `claude/g9k-j4-ban-do-chip` |
+| J4 | Hành trình H1: Bản đồ 9K, cài đặt, Chip | `claude/g9k-j4-ban-do-chip` |
 | Noel | Game bắn tuyết theo lượt (từ TopoTanks, bỏ Google Maps) | `claude/g9k-ban-tuyet-noel` |
 
 ## B. Giao mới hôm nay (song song, không đụng file của nhóm A)
@@ -49,18 +49,18 @@ PM: phiên chính, nhánh `claude/inspiring-clarke-b2ar3q`. Các nguồn:
 
 Không sửa `src/app/page.tsx`, vì J3 chèn một dòng ở đó; nếu bắt buộc thì chỉ thêm, không dời.
 
-### S13 · Khách xem trước và Chíp hiểu câu dài (nhánh `claude/g9k-s13-khach-chip`)
+### S13 · Khách xem trước và Chip hiểu câu dài (nhánh `claude/g9k-s13-khach-chip`)
 
 1. Tester mục 3: khách chưa đăng nhập không gặp trang trống.
    - Bảng sự kiện dùng dữ liệu ẩn danh hoặc mẫu, ghi rõ "mẫu".
    - Mỗi trang `/me/challenges`, `/me/skills`, `/me/time` có một việc làm được ngay khi chưa đăng nhập.
    - Không làm trang nhóm: J3/J4 đang làm.
-2. Tester mục 6: tìm kiếm/Chíp hiểu câu dài nhiều ý ("thích đua xe với bắn nhau" → đua xe + hành động), có test.
+2. Tester mục 6: tìm kiếm/Chip hiểu câu dài nhiều ý ("thích đua xe với bắn nhau" → đua xe + hành động), có test.
 
 Được sửa:
 - `src/app/me/challenges|skills|time/**`;
 - phần bảng xếp hạng trong `src/app/events/[slug]/**` và `src/components/events/**`;
-- `src/lib/search/**`, `src/components/chat/**` (phần hiểu câu; nội dung câu chuyện Chíp là của J4).
+- `src/lib/search/**`, `src/components/chat/**` (phần hiểu câu; nội dung câu chuyện Chip là của J4).
 
 ### S14 · Game hành động và đua xe không máu me (nhánh `claude/g9k-s14-hanh-dong-dua-xe`)
 
@@ -90,7 +90,7 @@ Tester mục 5: tìm "bắn súng" ra 0 game, Đua xe chỉ có 20 game.
 
 - Bảng sự kiện toàn server ẩn danh cho khách, thay bảng mẫu của S13 (cần sửa `GET /api/events/[slug]`).
 
-- Đợt H2: chặng Mặt Trăng (nội dung, Chíp, đồ mở khoá), rồi Sao Hỏa theo lịch dự kiến 01/03/2027 trong `src/lib/journey/stages.ts`.
+- Đợt H2: chặng Mặt Trăng (nội dung, Chip, đồ mở khoá), rồi Sao Hỏa theo lịch dự kiến 01/03/2027 trong `src/lib/journey/stages.ts`.
 - Sự kiện Tết 2027: đã có. Cần một game chủ đạo có điểm cho mùa Tết, chọn qua cổng 1 của skill `game9k-own-game-quality`.
 - Lịch mùa cho studio trước 60–90 ngày (tester, chiến lược game theo mùa).
 
