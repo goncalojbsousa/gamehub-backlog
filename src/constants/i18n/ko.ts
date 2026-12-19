@@ -5816,6 +5816,36 @@ const ko: Catalogue = {
         "Chip이 눈을 치우고 게임을 추천해요",
     "search.finderLine":
         "아래에 도우미가 고른 게임이 있어요.",
+    "guestAge.title":
+        "몇 살이에요?",
+    "guestAge.local":
+        "이 기기에만 저장되고 어디에도 보내지 않아요.",
+    "guestAge.why":
+        "18세 미만은 법에 따라 게임 시간에 제한이 있어요.",
+    "guestAge.band.under13":
+        "13세 미만",
+    "guestAge.band.13to15":
+        "13–15세",
+    "guestAge.band.16to17":
+        "16–17세",
+    "guestAge.band.adult":
+        "18세 이상",
+    "guestAge.skip":
+        "말하고 싶지 않아요",
+    "guestAge.close":
+        "닫기",
+    "guestAge.saved":
+        "이 기기에 저장했어요.",
+    "guestAge.minorRule":
+        "게임마다 60분, 하루 180분까지 할 수 있어요.",
+    "guestAge.editHint":
+        "메뉴의 ‘내 나이’에서 언제든 바꿀 수 있어요.",
+    "guestAge.cleared":
+        "지웠어요. 이 기기에는 더 이상 나이가 저장되지 않아요.",
+    "guestAge.menu":
+        "내 나이",
+    "time.nudge":
+        "Chip이 알려줘요: 60분 연속으로 했어요. 잠깐 눈을 쉬어요.",
     "navi.label":
         "Chip의 다음 한 걸음",
     "navi.record":

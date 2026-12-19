@@ -5816,6 +5816,36 @@ const es: Catalogue = {
         "Chip quita la nieve y sugiere juegos",
     "search.finderLine":
         "El buscador eligió algunos juegos para ti abajo.",
+    "guestAge.title":
+        "¿Cuántos años tienes?",
+    "guestAge.local":
+        "Solo se guarda en este dispositivo. No se envía a ningún sitio.",
+    "guestAge.why":
+        "Los menores de 18 años tienen límites de tiempo de juego por ley.",
+    "guestAge.band.under13":
+        "Menos de 13",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "Prefiero no decirlo",
+    "guestAge.close":
+        "Cerrar",
+    "guestAge.saved":
+        "Guardado en este dispositivo.",
+    "guestAge.minorRule":
+        "Puedes jugar hasta 60 minutos por juego y 180 minutos al día.",
+    "guestAge.editHint":
+        "Puedes cambiarlo cuando quieras en el menú, en «Tu edad».",
+    "guestAge.cleared":
+        "Borrado. Este dispositivo ya no guarda tu edad.",
+    "guestAge.menu":
+        "Tu edad",
+    "time.nudge":
+        "Chip te recuerda: llevas 60 minutos seguidos. Descansa un poco la vista.",
     "navi.label":
         "El siguiente paso de Chip",
     "navi.record":

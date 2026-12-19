@@ -5816,6 +5816,36 @@ const en: Catalogue = {
         "Chip plows the snow and suggests games",
     "search.finderLine":
         "The finder picked a few games for you below.",
+    "guestAge.title":
+        "How old are you?",
+    "guestAge.local":
+        "Saved on this device only. Never sent anywhere.",
+    "guestAge.why":
+        "Under-18s have play-time limits by law.",
+    "guestAge.band.under13":
+        "Under 13",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "Rather not say",
+    "guestAge.close":
+        "Close",
+    "guestAge.saved":
+        "Saved on this device.",
+    "guestAge.minorRule":
+        "You can play up to 60 minutes per game and 180 minutes a day.",
+    "guestAge.editHint":
+        "Change it any time in the menu, under “Your age”.",
+    "guestAge.cleared":
+        "Removed. This device no longer keeps your age.",
+    "guestAge.menu":
+        "Your age",
+    "time.nudge":
+        "Chip says: you've played 60 minutes in a row. Rest your eyes a little.",
     "navi.label":
         "Chip's next step",
     "navi.record":

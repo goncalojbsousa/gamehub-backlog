@@ -5816,6 +5816,36 @@ const ja: Catalogue = {
         "Chip が雪をどけてゲームをおすすめ",
     "search.finderLine":
         "下でアシスタントがあなたに合うゲームを選びました。",
+    "guestAge.title":
+        "何歳ですか？",
+    "guestAge.local":
+        "この端末にだけ保存され、どこにも送られません。",
+    "guestAge.why":
+        "18歳未満はプレイ時間に法律上の上限があります。",
+    "guestAge.band.under13":
+        "13歳未満",
+    "guestAge.band.13to15":
+        "13～15歳",
+    "guestAge.band.16to17":
+        "16～17歳",
+    "guestAge.band.adult":
+        "18歳以上",
+    "guestAge.skip":
+        "答えたくない",
+    "guestAge.close":
+        "閉じる",
+    "guestAge.saved":
+        "この端末に保存しました。",
+    "guestAge.minorRule":
+        "1つのゲームは60分まで、1日180分まで遊べます。",
+    "guestAge.editHint":
+        "メニューの「あなたの年齢」でいつでも変えられます。",
+    "guestAge.cleared":
+        "削除しました。この端末にはもう年齢を保存していません。",
+    "guestAge.menu":
+        "あなたの年齢",
+    "time.nudge":
+        "Chipから：60分続けて遊んだよ。少し目を休めよう。",
     "navi.label":
         "Chip のつぎの一歩",
     "navi.record":

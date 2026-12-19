@@ -56,7 +56,7 @@ export interface TimeFacts {
     leftMs: number | null;
     /** Continuous play in this game (PlayClock), any player. */
     continuousMs: number;
-    /** The guest break reminder is showing (time-guard state "break"). */
+    /** Chip's eye-rest line is showing for a guest of unknown age (time-guard state "nudge", doc 50). */
     breakDue: boolean;
 }
 
@@ -125,8 +125,8 @@ export function chooseNextStep(input: Parameters<typeof earlyStep>[0] & Paramete
 
 /**
  * The player's age in full years, when known: an account's birth year first;
- * else the answer a guest gave on this device ("Hỏi tuổi khách", branch
- * claude/guest-age-check: pass its stored answer as `guestAge` once it lands).
+ * else the answer a guest gave on this device ("Hỏi tuổi khách", doc 50:
+ * play-game-frame passes `guard.guestAge`, set for an under-18 band only).
  */
 export function knownAge(accountAge: number | null | undefined, guestAge: number | null = null): number | null {
     if (typeof accountAge === 'number' && Number.isFinite(accountAge)) return accountAge;
