@@ -94,8 +94,10 @@ test('every item has a name and a line in Vietnamese and English, and a picture'
         }
         assert.ok(existsSync(path.join(ART, `${i.id}-icon.svg`)), `${i.id}-icon.svg`);
         // Layers: accessories (the blue scarf is part of Chip's own drawing), ship parts after stage 1.
-        if ((i.kind === 'accessory' && i.id !== 'scarf-blue') || (i.kind === 'shipPart' && (i.stage ?? 1) >= 2)) {
-            assert.ok(existsSync(path.join(ART, `${i.id}.svg`)), `${i.id}.svg`);
+        if (i.kind === 'accessory' && i.id !== 'scarf-blue') assert.ok(existsSync(path.join(ART, `${i.id}.svg`)), `${i.id}.svg`);
+        // Ship parts after stage 1: a layer in front of the hull, behind it, or both (tools/brand/9kship/ships.cjs).
+        if (i.kind === 'shipPart' && (i.stage ?? 1) >= 2) {
+            assert.ok(existsSync(path.join(ART, `${i.id}.svg`)) || existsSync(path.join(ART, `${i.id}-back.svg`)), `${i.id}.svg or ${i.id}-back.svg`);
         }
         if (i.strap) assert.ok(existsSync(path.join(ART, `${i.id}-strap.svg`)), `${i.id}-strap.svg`);
     }
