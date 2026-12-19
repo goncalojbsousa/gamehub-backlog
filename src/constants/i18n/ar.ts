@@ -4742,7 +4742,9 @@ const ar: Catalogue = {
     "j3.err.retry":
         "أعد المحاولة",
     "j3.home.title":
-        "مركبتك · رحلة المجموعة الشمسية",
+        "أنت وتشيب على متن 9KShip",
+    "j3.home.titleEarth":
+        "ابنِ الأرض مع تشيب",
     "j3.home.line":
         "المرحلة {n}/{total} · {stage}",
     "j3.home.fresh":

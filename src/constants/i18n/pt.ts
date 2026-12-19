@@ -4742,7 +4742,9 @@ const pt: Catalogue = {
     "j3.err.retry":
         "Tentar de novo",
     "j3.home.title":
-        "Sua nave · Jornada pelo Sistema Solar",
+        "Você e o Chip a bordo da 9KShip",
+    "j3.home.titleEarth":
+        "Construa a Terra com o Chip",
     "j3.home.line":
         "Etapa {n}/{total} · {stage}",
     "j3.home.fresh":

@@ -4744,7 +4744,9 @@ const vi = {
     "j3.err.retry":
         "Thử lại",
     "j3.home.title":
-        "Tàu của bạn · Hành trình Hệ Mặt Trời",
+        "Chíp và bạn trên 9KShip",
+    "j3.home.titleEarth":
+        "Cùng Chíp xây Trái Đất",
     "j3.home.line":
         "Chặng {n}/{total} · {stage}",
     "j3.home.fresh":
