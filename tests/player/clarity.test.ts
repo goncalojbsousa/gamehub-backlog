@@ -71,7 +71,7 @@ test('under 18, guests, unknown or missing birth year: never asked, never run', 
 });
 
 test('excluded pages: parents, family, sign-in, admin, studio, own games, API', () => {
-    const excluded = ['/parents', '/family', '/family/abc', '/auth/sign-in', '/auth/auth-success', '/admin', '/admin/users', '/studio', '/studio/submit', '/expert', '/user/settings', '/g/memory-match.html', '/g/g9k.js', '/api/player/me', '/FAMILY', null, ''];
+    const excluded = ['/parents', '/family', '/family/abc', '/auth/sign-in', '/auth/auth-success', '/admin', '/admin/users', '/studio', '/studio/submit', '/studio/insights', '/expert', '/user/settings', '/g/memory-match.html', '/g/g9k.js', '/api/player/me', '/FAMILY', null, ''];
     for (const p of excluded) {
         assert.ok(excludedPath(p), String(p));
         assert.equal(decide({ ...base, pathname: p, consent: yes }), 'off', String(p));
