@@ -23,6 +23,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { earlyStep, type NextStepGame, type TimeFacts } from '@/src/lib/chip/next-step';
 import { PinButton } from '@/src/components/play/pin-button';
 import { GroupContribution } from '@/src/components/group/group-contribution';
+import { GuestAgeAsk } from '@/src/components/age/guest-age-ask';
 
 // Chip hoa tiêu: its own chunk, fetched when a round ends, never with the game.
 const ChipNavigator = dynamic(() => import('@/src/components/play/chip-navigator').then((m) => m.ChipNavigator), {
@@ -82,6 +83,8 @@ interface ResultCardProps {
     gameSlug?: string;
     /** Bảng xếp hạng: opens the game's board (beside or under the game). */
     onOpenBoard?: () => void;
+    /** D3b: ask a guest "Bạn bao nhiêu tuổi?" on this card (device only). */
+    ageAsk?: { onDone: () => void } | null;
 }
 
 /**
@@ -129,7 +132,8 @@ export function ResultCard(props: ResultCardProps) {
     const rank = useTodayRank(props.gameSlug, result.score);
     const big = isBigResult(result, props.lowerIsBetter);
     // Rules 1-2 of Chip hoa tiêu, fixed when the card opens (the line never changes under the thumb).
-    const nav = props.navigator ?? null;
+    // One ask per card: a round that asks the guest's age shows no Chip hoa tiêu line (doc 50).
+    const nav = props.ageAsk ? null : (props.navigator ?? null);
     const [early] = useState(() => (nav ? earlyStep({ round: result, lowerIsBetter: props.lowerIsBetter, time: nav.time }) : null));
     // Chip says "N points to the record" itself; the card does not say it twice.
     const shownLine = early?.kind === 'record' && line?.kind === 'toBest' ? null : line;
@@ -151,7 +155,7 @@ export function ResultCard(props: ResultCardProps) {
                 aria-modal={big ? 'true' : 'false'}
                 aria-labelledby="result-card-title"
                 onClick={(event) => event.stopPropagation()}
-                className={`pointer-events-auto w-full max-w-md overflow-y-auto rounded-2xl border border-border_detail bg-color_main shadow-2xl ${big ? 'max-h-[calc(100dvh-2rem)] p-6' : 'max-h-[calc(100dvh-1.5rem)] p-4'}`}
+                className={`pointer-events-auto w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-border_detail bg-color_main shadow-2xl ${big ? 'max-h-[calc(100dvh-2rem)] p-6' : 'max-h-[calc(100dvh-1.5rem)] p-4'}`}
             >
                 <div className="flex items-start justify-between gap-4">
                     <div>
@@ -312,7 +316,9 @@ export function ResultCard(props: ResultCardProps) {
                     ) : null}
                 </div>
 
-                {props.reviewPrompt && !props.showSavePrompt ? (
+                {props.ageAsk ? <GuestAgeAsk variant="card" onDone={props.ageAsk.onDone} /> : null}
+
+                {props.reviewPrompt && !props.showSavePrompt && !props.ageAsk ? (
                     <div className="mt-5 rounded-xl border border-border_detail bg-color_sec p-4">
                         <p className="text-sm text-color_text">
                             {props.reviewPrompt.signedIn ? t('reviewPrompt.text', { game: props.gameTitle }) : t('reviewPrompt.guest')}
@@ -336,7 +342,7 @@ export function ResultCard(props: ResultCardProps) {
                     </div>
                 ) : null}
 
-                {props.showSavePrompt ? (
+                {props.showSavePrompt && !props.ageAsk ? (
                     <div className="mt-5 rounded-xl border border-border_detail bg-color_sec p-4">
                         <p className="text-sm text-color_text">{t('save.text')}</p>
                         <div className="mt-3 flex gap-2">

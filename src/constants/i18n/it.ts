@@ -5974,6 +5974,36 @@ const it: Catalogue = {
         "Chip spala la neve e suggerisce giochi",
     "search.finderLine":
         "L’assistente ha scelto qui sotto alcuni giochi per te.",
+    "guestAge.title":
+        "Quanti anni hai?",
+    "guestAge.local":
+        "Salvato solo su questo dispositivo. Non viene inviato da nessuna parte.",
+    "guestAge.why":
+        "Per legge i minori di 18 anni hanno limiti di tempo di gioco.",
+    "guestAge.band.under13":
+        "Meno di 13",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "Preferisco non dirlo",
+    "guestAge.close":
+        "Chiudi",
+    "guestAge.saved":
+        "Salvato su questo dispositivo.",
+    "guestAge.minorRule":
+        "Puoi giocare fino a 60 minuti per gioco e 180 minuti al giorno.",
+    "guestAge.editHint":
+        "Puoi cambiarlo quando vuoi nel menu, alla voce «La tua età».",
+    "guestAge.cleared":
+        "Eliminato. Questo dispositivo non conserva più la tua età.",
+    "guestAge.menu":
+        "La tua età",
+    "time.nudge":
+        "Chip ti ricorda: hai giocato 60 minuti di fila. Riposa un po' gli occhi.",
     "navi.label":
         "Il prossimo passo di Chip",
     "navi.record":

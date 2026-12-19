@@ -5974,6 +5974,36 @@ const zh: Catalogue = {
         "Chip 推雪并推荐游戏",
     "search.finderLine":
         "助手在下方为你挑了几款游戏。",
+    "guestAge.title":
+        "你多大了？",
+    "guestAge.local":
+        "只保存在这台设备上，不会发送到任何地方。",
+    "guestAge.why":
+        "依法规定，未满 18 岁的玩家有游戏时长限制。",
+    "guestAge.band.under13":
+        "13 岁以下",
+    "guestAge.band.13to15":
+        "13–15 岁",
+    "guestAge.band.16to17":
+        "16–17 岁",
+    "guestAge.band.adult":
+        "18 岁以上",
+    "guestAge.skip":
+        "不想说",
+    "guestAge.close":
+        "关闭",
+    "guestAge.saved":
+        "已保存在这台设备上。",
+    "guestAge.minorRule":
+        "每款游戏最多玩 60 分钟，每天最多 180 分钟。",
+    "guestAge.editHint":
+        "随时可以在菜单的“你的年龄”中修改。",
+    "guestAge.cleared":
+        "已删除。这台设备不再保存你的年龄。",
+    "guestAge.menu":
+        "你的年龄",
+    "time.nudge":
+        "Chip 提醒：你已经连续玩了 60 分钟，让眼睛休息一下吧。",
     "navi.label":
         "Chip 的下一步",
     "navi.record":

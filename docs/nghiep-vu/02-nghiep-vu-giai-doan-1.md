@@ -463,9 +463,11 @@ Chủ dự án chốt 15/12/2026: sự kiện đầu tiên là Giáng Sinh 2026,
 - Còn 10 phút: “Còn 10 phút cho hôm nay”.
 - Hết giờ: màn nghỉ, kèm gợi ý xem tổng kết (B5). Không có nút “chơi thêm”.
 
-**Khách:**
-- Nhắc nghỉ sau 60 phút chơi **liên tục** trong một game, có thể bỏ qua.
-- Giới hạn cứng chỉ áp cho tài khoản dưới 18. Đang chờ luật sư trả lời câu hỏi về khách.
+**Khách** (sửa 19/12/2026, chủ dự án duyệt; chi tiết ở `50-hoi-tuoi-khach.md`):
+- Chơi đủ 10 phút thì thẻ kết quả hỏi "Bạn bao nhiêu tuổi?" (Dưới 13 / 13–15 / 16–17 / 18+ / Không muốn nói / Đóng). Không hỏi trước hay giữa ván. Bỏ qua thì hỏi lại sau ít nhất 24 giờ, ở ván đầu tiên của ngày, tối đa 3 lần; sau đó chỉ còn mục "Tuổi của bạn" trong menu.
+- Khoảng tuổi chỉ lưu trên máy (`localStorage`), không gửi đi, không vào sự kiện đo hay outbox, không API nào đọc.
+- Khách dưới 18: giới hạn cứng như tài khoản dưới 18, chỉ đếm trên máy. Khách 18+: không giới hạn. Chưa biết tuổi: chơi 60 phút liền thì Chip nhắc nghỉ mắt bằng một dòng, không khoá game.
+- Đăng nhập: khoảng tuổi không được gửi lên, D3 vẫn hỏi năm sinh, năm sinh tài khoản thắng.
 
 **Kèm theo với tài khoản dưới 18:** hồ sơ riêng tư, ẩn game 18+, không quảng cáo cá nhân hoá, chỉ vào nhóm bằng mã mời.
 

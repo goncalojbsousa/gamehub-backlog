@@ -319,7 +319,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const { frameStarted } = session;
     const trackRef = useRef(session.track);
     trackRef.current = session.track;
-    // D3: under-18 limits and the guest break reminder.
+    // D3: under-18 limits (accounts and guests who said so), Chip's eye-rest line for guests of unknown age.
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
     // Our own games list their controls from their code; others are read from the blurb.
@@ -327,7 +327,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const lowerIsBetter = OWN_GAMES_LOWER_IS_BETTER.has(game.id);
     const installer = useInstall();
     // The screen may sleep again during a break or once today's time is up.
-    const { renew: renewAwake } = useScreenAwake(mounted && !stopped && guard.state.kind !== 'break');
+    const { renew: renewAwake } = useScreenAwake(mounted && !stopped);
     // A minor waits for the all-device check before the game starts.
     const waiting = guard.minor === true && guard.state.kind === 'checking';
 
@@ -435,19 +435,18 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
 
     /**
      * Chip hoa tiêu: what the result card's one next step is chosen from, read
-     * when the round ends. Age: the account's birth year; a guest's answer from
-     * "Hỏi tuổi khách" (claude/guest-age-check) goes in knownAge's second
-     * argument once that lands.
+     * when the round ends. Age: the account's birth year, else an under-18
+     * answer a guest gave on this device ("Hỏi tuổi khách", doc 50).
      */
     const navigatorInput = (): NavigatorInput => {
         const birthYear = player?.progress?.age?.birthYear;
-        const age = knownAge(birthYear == null ? null : safeAge(birthYear));
+        const age = knownAge(birthYear == null ? null : safeAge(birthYear), guard.guestAge);
         return {
             time: {
                 hit: guard.state.kind === 'hit',
                 leftMs: guard.leftMs(),
                 continuousMs: session.continuousMs(),
-                breakDue: guard.state.kind === 'break',
+                breakDue: guard.state.kind === 'nudge',
             },
             candidates: more,
             maxAge: maxAgeFor(age),
@@ -669,7 +668,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </button>
                             ) : null}
 
-                            <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onSkipBreak={guard.skipBreak} />
+                            <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onDismissNudge={guard.dismissNudge} />
 
                             {/* Until the frame mounts, a box of its size holds the place: nothing under it jumps (CLS). */}
                             {!mounted && <div aria-hidden className="h-[70vh] min-h-[420px] w-full lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]" />}
@@ -891,6 +890,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     lowerIsBetter={lowerIsBetter}
                     gameSlug={game.id}
                     onOpenBoard={board ? openBoard : undefined}
+                    ageAsk={session.ageAsk ? { onDone: session.dismissAgeAsk } : null}
                 />
             ) : null}
 

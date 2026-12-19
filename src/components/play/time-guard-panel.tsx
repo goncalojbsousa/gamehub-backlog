@@ -4,7 +4,8 @@
  * D3 · What the play screen shows for the time guard:
  *  - warn: a small banner over the frame ("Còn 10 phút cho hôm nay");
  *  - hit: the break screen that replaces the game, with no "play more";
- *  - break (guests): a skippable reminder over the game.
+ *  - nudge (guests of unknown age, 60 minutes on): one quiet line from Chip;
+ *    the game is not covered and not stopped (D3b, doc 50).
  */
 
 import Link from 'next/link';
@@ -14,10 +15,10 @@ import type { GuardState } from './use-time-guard';
 interface Props {
     state: GuardState;
     onDismissWarn: () => void;
-    onSkipBreak: () => void;
+    onDismissNudge: () => void;
 }
 
-export function TimeGuardPanel({ state, onDismissWarn, onSkipBreak }: Props) {
+export function TimeGuardPanel({ state, onDismissWarn, onDismissNudge }: Props) {
     const { t } = useLanguage();
 
     if (state.kind === 'warn') {
@@ -51,15 +52,16 @@ export function TimeGuardPanel({ state, onDismissWarn, onSkipBreak }: Props) {
         );
     }
 
-    if (state.kind === 'break') {
+    if (state.kind === 'nudge') {
         return (
-            <div role="dialog" aria-modal="false" aria-labelledby="break-title" className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-color_main/95 p-8 text-center">
-                <div aria-hidden className="text-5xl">☕</div>
-                <h2 id="break-title" className="text-xl font-bold text-color_text">{t('time.breakTitle')}</h2>
-                <p className="max-w-md text-sm text-color_text_sec">{t('time.breakText')}</p>
-                {/* Outline, not the bright primary: the break is the point, carrying on is the quiet option. */}
-                <button type="button" onClick={onSkipBreak} className="inline-flex min-h-11 items-center rounded-lg border border-border_detail px-4 text-sm font-medium text-color_text hover:bg-color_hover">
-                    {t('time.breakContinue')}
+            <div
+                role="status"
+                data-testid="time-nudge"
+                className="absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-3 rounded-lg border border-border_detail bg-color_main/95 px-4 py-1 text-sm text-color_text shadow-md"
+            >
+                <span className="min-w-0">{t('time.nudge')}</span>
+                <button type="button" onClick={onDismissNudge} className="inline-flex min-h-11 shrink-0 items-center rounded px-3 font-medium hover:bg-color_hover">
+                    {t('time.ok')}
                 </button>
             </div>
         );

@@ -11,7 +11,8 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { getMeta, setMeta, totalRounds } from '@/src/lib/player/record';
+import { getMeta, readAllGameStats, setMeta, totalRounds } from '@/src/lib/player/record';
+import { guestAgeAskDue, markAsked, readGuestAge, writeGuestAge } from '@/src/lib/player/guest-age';
 import { OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
 import {
     MANUAL_ROUND_AFTER_MS,
@@ -40,6 +41,9 @@ export interface PlaySession {
     savePromptTrigger: 'round3' | 'first_best' | null;
     /** B6: ask for a review on this result card. */
     reviewPrompt: boolean;
+    /** D3b: ask a guest their age band on this result card (device only, never sent). */
+    ageAsk: boolean;
+    dismissAgeAsk: () => void;
     dismissReviewPrompt: () => void;
     frameLoaded: (loadMs: number) => void;
     /** P0: a fresh frame was mounted; G9K.ready() is timed from here. */
@@ -105,6 +109,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     const [savePrompt, setSavePrompt] = useState(false);
     const [savePromptTrigger, setTrigger] = useState<'round3' | 'first_best' | null>(null);
     const [reviewPrompt, setReviewPrompt] = useState(false);
+    const [ageAsk, setAgeAsk] = useState(false);
     const [loadingPct, setLoadingPct] = useState<number | null>(null);
     const [gameReady, setGameReady] = useState(false);
     // P0: one ready and a few error reports per frame; the time counts from the frame's mount.
@@ -197,6 +202,26 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 bestsToday: r.day?.bests ?? 1,
             });
             newGameBonus.current = false;
+            // D3b: a guest's age band, asked at this break when due. Decided before the card
+            // opens, so the card never shows Chip hoa tiêu's line and the question together. Read and written on
+            // this device only; no event, no outbox, no request carries it.
+            let ageShowing = false;
+            if (identityKind !== null && identityKind !== 'account') {
+                try {
+                    const state = readGuestAge();
+                    const now = Date.now();
+                    const stats = state.band === null ? await readAllGameStats(r.event.playerId) : [];
+                    const totalPlayMs = stats.reduce((sum, row) => sum + (row.playMs ?? 0), 0);
+                    if (guestAgeAskDue({ isGuest: true, totalPlayMs, roundsToday: r.day?.rounds ?? 1, now }, state)) {
+                        writeGuestAge(markAsked(state, now));
+                        setAgeAsk(true);
+                        ageShowing = true;
+                    }
+                } catch {
+                    /* the question is optional */
+                }
+            }
+
             setResult({
                 score,
                 best: r.stat?.bestScore ?? null,
@@ -207,8 +232,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             });
             track('result_card_view', { gameSlug, isBest: beatPreviousBest });
 
-            let saveShowing = false;
-            if (identityKind === 'guest') {
+            let saveShowing = ageShowing;
+            if (identityKind === 'guest' && !ageShowing) {
                 try {
                     const state = (await getMeta<SavePromptState>(SAVE_PROMPT_META)) ?? { shownAt: null, dismissals: 0 };
                     const rounds = await totalRounds(r.event.playerId);
@@ -319,9 +344,11 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         setResult(null);
         setSavePrompt(false);
         setReviewPrompt(false);
+        setAgeAsk(false);
     }, []);
 
     const dismissReviewPrompt = useCallback(() => setReviewPrompt(false), []);
+    const dismissAgeAsk = useCallback(() => setAgeAsk(false), []);
 
     const dismissSavePrompt = useCallback(async () => {
         setSavePrompt(false);
@@ -352,6 +379,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         savePromptTrigger,
         reviewPrompt,
         dismissReviewPrompt,
+        ageAsk,
+        dismissAgeAsk,
         frameLoaded,
         frameStarted,
         loadingPct,

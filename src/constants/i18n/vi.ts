@@ -5976,6 +5976,36 @@ const vi = {
         "Chip ủi tuyết và gợi ý game",
     "search.finderLine":
         "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
+    "guestAge.title":
+        "Bạn bao nhiêu tuổi?",
+    "guestAge.local":
+        "Chỉ lưu trên máy này, không gửi đi đâu.",
+    "guestAge.why":
+        "Người dưới 18 tuổi có giới hạn giờ chơi theo luật.",
+    "guestAge.band.under13":
+        "Dưới 13",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "Không muốn nói",
+    "guestAge.close":
+        "Đóng",
+    "guestAge.saved":
+        "Đã lưu trên máy này.",
+    "guestAge.minorRule":
+        "Bạn chơi tối đa 60 phút mỗi game, 180 phút mỗi ngày.",
+    "guestAge.editHint":
+        "Sửa lúc nào cũng được ở menu, mục “Tuổi của bạn”.",
+    "guestAge.cleared":
+        "Đã xoá. Máy này không còn lưu tuổi của bạn.",
+    "guestAge.menu":
+        "Tuổi của bạn",
+    "time.nudge":
+        "Chip nhắc: bạn chơi 60 phút liền rồi. Nghỉ mắt chút nhé.",
     "navi.label":
         "Chip chỉ đường",
     "navi.record":
