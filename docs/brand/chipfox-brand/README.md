@@ -1,9 +1,20 @@
 # Bộ nhận diện ChipFox (Chíp)
 
-Ngày: 19/12/2026. Trạng thái: **đề xuất, chờ chủ dự án duyệt**. Phụ thuộc bản vẽ Chíp cáo ở PR #187 (`docs/brand/chip-fox/`, `tools/brand/chip-fox/make.cjs`).
+Ngày: 19/12/2026. Trạng thái: **đã duyệt 19/12/2026** (xem mục "Quyết định của chủ dự án" ngay dưới). Phụ thuộc bản vẽ Chíp cáo ở PR #187 (`docs/brand/chip-fox/`, `tools/brand/chip-fox/make.cjs`).
 
 - **Xem nhanh:** mở [`index.html`](index.html) trong trình duyệt (trang tĩnh, không cần mạng). Ảnh chụp sẵn: [`bang-nhan-dien-1.png`](bang-nhan-dien-1.png) (logo, biểu tượng, lockup, màu, biểu cảm) và [`bang-nhan-dien-2.png`](bang-nhan-dien-2.png) (tỉ lệ, quy tắc, giọng nói, ứng dụng, 9KShip).
 - **Dựng lại:** `node tools/brand/chipfox-brand/make.cjs --png`. Mã vẽ ở [`tools/brand/chipfox-brand/`](../../../tools/brand/chipfox-brand/).
+
+## Quyết định của chủ dự án (19/12/2026)
+
+Chủ dự án trả lời nguyên văn: **"Duyệt cả 4"** (cho 4 đề xuất PM chuyển lại):
+
+1. **Logo ChipFox: duyệt.**
+2. **Logo ghi "ChipFox".** Lời thoại và giao diện tiếng Việt vẫn gọi "Chíp". Wordmark chỉ có "Chíp" giữ trong brand book, **chỉ dùng trong giao diện, không dùng làm logo**.
+3. **Nhãn hiệu:** chủ dự án hoặc công ty sẽ nhờ đơn vị đại diện sở hữu công nghiệp tra cứu chính thức. Nếu không trùng thì nộp đơn "ChipFox" ở nhóm Nice **9** và **41**; nhóm **28** để khi có thú bông.
+4. **Kịch bản 30 giây và 90 giây: duyệt.** Chưa làm bản đẹp; chờ chốt hình 9KShip, 9KCar và xe ủi tuyết từ phiên phương tiện (nhánh `claude/9kship-art`).
+
+Tên tàu: **9KShip** (chủ dự án chốt từ trước).
 
 ## 0. Chíp là ai
 
@@ -21,7 +32,7 @@ Tuyên ngôn (dùng ở video, poster, trang giới thiệu; không đặt ở t
 | --- | --- |
 | `logo-chipfox-sang.svg`, `logo-chipfox-toi.svg` | Logo chính: biểu tượng mặt + chữ ChipFox |
 | `wordmark-chipfox-sang.svg`, `-toi.svg` | Chỉ chữ ChipFox (tiêu đề, áo, bao bì) |
-| `wordmark-chip-sang.svg`, `-toi.svg` | Chữ "Chíp" cho giao diện và tài liệu tiếng Việt |
+| `wordmark-chip-sang.svg`, `-toi.svg` | Chữ "Chíp": **chỉ dùng trong giao diện, không dùng làm logo** |
 | `wordmark-chipfox-sticker.svg` | Chữ có viền trắng và viền xanh đêm, đặt được lên ảnh |
 | `bieu-tuong-mat.svg`, `bieu-tuong-mat-toi.svg` | Biểu tượng mặt (avatar, sticker, thẻ NFC), từ 48 px trở lên |
 | `bieu-tuong-nho.svg` | Biểu tượng mặt bản nhỏ trong ô vuông xanh, cho 16–47 px |
@@ -29,7 +40,7 @@ Tuyên ngôn (dùng ở video, poster, trang giới thiệu; không đặt ở t
 - **Font:** Baloo 2 ExtraBold, giấy phép **SIL Open Font License 1.1**. Chữ đã chuyển thành nét (`glyphs.json` tách bằng `glyphs.py`), nên không cần cài font khi dùng logo. Font không được commit; tải từ `github.com/google/fonts` (`ofl/baloo2`) khi cần tách lại.
 - **Dấu chấm chữ i** là ngôi sao chạm vàng của Game9K, viền xanh đêm để vẫn thấy trên nền trắng.
 - "Chip" màu xanh đêm (trắng trên nền tối), "Fox" màu cam: `#C2410C` trên nền sáng, `#F97316` trên nền tối.
-- **Viết tên:** văn bản chính thức và logo ghi **ChipFox**; giao diện và lời thoại tiếng Việt gọi **Chíp**; tiếng Anh gọi **Chip**.
+- **Viết tên:** văn bản chính thức và logo ghi **ChipFox** (đã duyệt); giao diện và lời thoại tiếng Việt gọi **Chíp**; tiếng Anh gọi **Chip**.
 
 ### Kiểm tra cỡ 16 · 32 · 64 · 512 px
 
@@ -190,16 +201,15 @@ PR #187 chưa tra tên, nên phiên này tra mới bằng tìm kiếm web công 
 
 **Chưa tra được** (mạng của phiên chặn hoặc trang cần JavaScript): USPTO tmsearch, EUIPO, WIPO Global Brand Database, Cục SHTT Việt Nam (iplib.noip.gov.vn, wipopublish), tên miền chipfox.com, Google Play và App Store tra trực tiếp.
 
-**Khuyến nghị:**
-- Logo và văn bản chính thức luôn ghi **ChipFox**; "Chíp" chỉ dùng trong lời thoại và giao diện thân mật.
+**Việc của chủ dự án (đã quyết 19/12/2026):** nhờ đơn vị đại diện sở hữu công nghiệp tra cứu chính thức "ChipFox" (Cục SHTT Việt Nam, WIPO). Nếu không trùng, nộp đơn nhãn hiệu "ChipFox" (chữ kèm hình) ở nhóm Nice **9** và **41**; nhóm **28** khi có thú bông. **Kết quả tra web ở trên không phải tư vấn pháp lý.**
+
+Khuyến nghị kèm theo:
+- Logo và văn bản chính thức luôn ghi **ChipFox**; "Chíp" chỉ dùng trong lời thoại và giao diện.
 - Giữ Chíp khác hẳn sóc chuột: không răng thỏ, không mũi đen tròn to, không bảng màu nâu đỏ của sóc.
-- Nhờ đơn vị đại diện sở hữu công nghiệp tra chính thức, rồi **nộp đơn nhãn hiệu tại Việt Nam** cho chữ "ChipFox" kèm hình, nhóm Nice **9** (phần mềm, game) và **41** (dịch vụ giải trí, game trực tuyến); thêm **28** nếu làm thú bông, **25** nếu bán áo. Việt Nam xét theo nguyên tắc nộp trước.
 - Kiểm tra và giữ tên miền (chipfox.com, chipfox.vn) và tên tài khoản mạng xã hội.
 
-## 10. Chủ dự án cần quyết
+## 10. Việc còn mở
 
-1. Duyệt bộ logo: chữ Baloo 2 bo tròn với chấm i là ngôi sao chạm, "Chip" xanh đêm + "Fox" cam?
-2. Tên chính thức trên logo là **ChipFox** (khuyến nghị) hay chỉ **Chíp**?
-3. Có nộp đơn nhãn hiệu "ChipFox" ở Việt Nam (nhóm 9, 41, có thể 28, 25) không?
-4. Favicon: giữ huy hiệu 9K cho cả trang (khuyến nghị), có dùng mặt Chíp cho trang `/chip` không?
-5. Tên tàu: tài liệu này dùng **9KShip** theo phiên PM; tài liệu 41 (PR #187) còn đề xuất "Hạt Dẻ". Cần chốt một tên và sửa tài liệu còn lại.
+- Favicon: giữ huy hiệu 9K cho cả trang (khuyến nghị); dùng mặt Chíp cho trang `/chip` hay không, chưa hỏi.
+- Hình chuẩn 9KShip, 9KCar, xe ủi tuyết: phiên phương tiện (`claude/9kship-art`) vẽ; khi chủ dự án chọn xong thì chạy lại `make.cjs` và `film.cjs`.
+- Khi đưa logo lên trang: tên file trong `public/` phải tiếng Anh, chữ thường, nối gạch ngang (vd. `public/brand/chipfox/logo-mark.svg`).

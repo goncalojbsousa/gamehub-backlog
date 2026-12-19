@@ -4,7 +4,19 @@
 **Dùng cho:** trang Giới thiệu (`/about`), YouTube, buổi gặp đối tác và studio. Bản cắt 60 giây: bỏ cảnh 6, 9, 11 (ghi ở cột cuối).
 **Khung:** gốc 16:9, giữ nhân vật và chữ ở dải giữa để cắt 9:16.
 **Giọng phim:** ấm, vui, tò mò, kiểu hoạt hình gia đình. Chíp là người dẫn chuyện duy nhất (luật 03); có thêm giọng dẫn trung tính ở vài câu.
-**Trạng thái:** kịch bản đề xuất 19/12/2026, chờ duyệt. Theo luật [`docs/quy-tac/02`](../quy-tac/02-noi-dung-an-toan.md) và quy tắc chung ở [`README.md`](README.md). Bản 30 giây: [`10-chip-quang-cao-30s.md`](10-chip-quang-cao-30s.md).
+**Trạng thái:** **đã duyệt 19/12/2026**, chưa làm bản đẹp (xem mục "Quyết định của chủ dự án"). Theo luật [`docs/quy-tac/02`](../quy-tac/02-noi-dung-an-toan.md) và quy tắc chung ở [`README.md`](README.md). Bản 30 giây: [`10-chip-quang-cao-30s.md`](10-chip-quang-cao-30s.md).
+
+
+## Quyết định của chủ dự án (19/12/2026)
+
+Chủ dự án trả lời nguyên văn: **"Duyệt cả 4"** (cho 4 đề xuất PM chuyển lại):
+
+1. **Logo ChipFox: duyệt.**
+2. **Logo ghi "ChipFox".** Lời thoại và giao diện tiếng Việt vẫn gọi "Chíp". Wordmark chỉ có "Chíp" giữ trong brand book, **chỉ dùng trong giao diện, không dùng làm logo**.
+3. **Nhãn hiệu:** chủ dự án hoặc công ty sẽ nhờ đơn vị đại diện sở hữu công nghiệp tra cứu chính thức. Nếu không trùng thì nộp đơn "ChipFox" ở nhóm Nice **9** và **41**; nhóm **28** để khi có thú bông.
+4. **Kịch bản 30 giây và 90 giây: duyệt.** Chưa làm bản đẹp; chờ chốt hình 9KShip, 9KCar và xe ủi tuyết từ phiên phương tiện (nhánh `claude/9kship-art`).
+
+Tên tàu: **9KShip** (chủ dự án chốt từ trước).
 
 ## Cảnh có giao diện thật
 

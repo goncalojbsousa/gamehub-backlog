@@ -4,9 +4,21 @@
 **Dùng cho:** quảng cáo, Reels/TikTok/Shorts (9:16), YouTube và trang giới thiệu (16:9).
 **Khán giả:** gia đình có con 6–14 tuổi, học sinh, người chơi Game9K.
 **Giọng phim:** vui, ấm, tò mò; không hô hào, không doạ, không truyện hư cấu ngoài vai Chíp dẫn chuyện.
-**Trạng thái:** kịch bản đề xuất 19/12/2026, chờ duyệt. Phụ thuộc hình Chíp cáo ở PR #187. Đã có storyboard và animatic nháp: [`chip-animatic/`](chip-animatic/README.md).
+**Trạng thái:** **đã duyệt 19/12/2026**, chưa làm bản đẹp (xem mục "Quyết định của chủ dự án"). Phụ thuộc hình Chíp cáo ở PR #187. Đã có storyboard và animatic nháp: [`chip-animatic/`](chip-animatic/README.md).
 
 > Chíp ở phim này là **chú cáo** (docs/nghiep-vu/41, PR #187), thay robot hành tinh trong file 00 khi bản cáo được duyệt. Bộ nhận diện: [`docs/brand/chipfox-brand/`](../brand/chipfox-brand/README.md).
+
+
+## Quyết định của chủ dự án (19/12/2026)
+
+Chủ dự án trả lời nguyên văn: **"Duyệt cả 4"** (cho 4 đề xuất PM chuyển lại):
+
+1. **Logo ChipFox: duyệt.**
+2. **Logo ghi "ChipFox".** Lời thoại và giao diện tiếng Việt vẫn gọi "Chíp". Wordmark chỉ có "Chíp" giữ trong brand book, **chỉ dùng trong giao diện, không dùng làm logo**.
+3. **Nhãn hiệu:** chủ dự án hoặc công ty sẽ nhờ đơn vị đại diện sở hữu công nghiệp tra cứu chính thức. Nếu không trùng thì nộp đơn "ChipFox" ở nhóm Nice **9** và **41**; nhóm **28** để khi có thú bông.
+4. **Kịch bản 30 giây và 90 giây: duyệt.** Chưa làm bản đẹp; chờ chốt hình 9KShip, 9KCar và xe ủi tuyết từ phiên phương tiện (nhánh `claude/9kship-art`).
+
+Tên tàu: **9KShip** (chủ dự án chốt từ trước).
 
 ## Điều có thật và điều "Sắp ra mắt"
 
