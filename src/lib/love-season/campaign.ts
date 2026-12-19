@@ -14,8 +14,12 @@
 
 import { countedMembers, type ShipKind } from '@/src/lib/journey/stages';
 
+/**
+ * Kept as stored: sponsors of the season are saved under this key (EventSponsor.eventSlug).
+ * It is not an address: the page lives at SEASON_PATH (English since 19/12/2026, doc 46).
+ */
 export const SEASON_SLUG = 'mua-giang-sinh';
-export const SEASON_PATH = `/events/${SEASON_SLUG}`;
+export const SEASON_PATH = '/events/christmas-season';
 
 /** First and last day, Vietnam time, inclusive. */
 export const SEASON_START = '2026-12-23';

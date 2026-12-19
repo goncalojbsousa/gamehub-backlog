@@ -13,7 +13,7 @@ import type { TranslationKey } from '@/src/constants/translations';
 import { STAGE_COUNT, stageOf, type StageId } from '@/src/lib/journey/stages';
 import { roadOf, stageId, type JourneyPayload } from './model';
 import { StageDisc } from './stage-disc';
-import { SignalLine } from '@/src/components/three-body/signal-line';
+import { SignalLine } from '@/src/components/orbit-lab/signal-line';
 
 export const stageKey = (id: StageId) => `j3.stage.${id}` as TranslationKey;
 

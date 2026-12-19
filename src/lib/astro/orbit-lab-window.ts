@@ -2,7 +2,7 @@
  * Phòng thí nghiệm quỹ đạo · the window its two badge steps count in (docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md).
  *
  * The lab is open all year. From 03 to 10/01/2027 (Vietnam time), chapter 3 "Theo ngôi sao · 03/01"
- * of the campaign "Mùa Giáng Sinh" (/events/mua-giang-sinh), two light steps earn the badge "Nhà quỹ đạo": run an orbit (LAB) and
+ * of the campaign "Mùa Giáng Sinh" (/events/christmas-season), two light steps earn the badge "Nhà quỹ đạo": run an orbit (LAB) and
  * look up how long light takes from a body (LIGHT). No fee, no prize, nothing left to chance: everyone
  * who does both gets it. The database checks the same window with its own clock
  * (app_private.orbit_lab_window()). Pure, client-safe.

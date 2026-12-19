@@ -194,6 +194,20 @@ const PUBLIC_SLUGS: Readonly<Record<string, string>> = {
     'g9k-lat-the': 'g9k-memory-match',
     'g9k-tinh-nham': 'g9k-mental-math',
     'g9k-cham-nhanh': 'g9k-quick-tap',
+    'g9k-xe-ui-tuyet': 'g9k-snow-plow',
+    'g9k-dau-phao-tuyet': 'g9k-snow-duel',
+    'g9k-me-cung-giang-sinh': 'g9k-snow-maze',
+    'g9k-xay-thap': 'g9k-tower-stack',
+    'g9k-ban-sao': 'g9k-star-raid',
+    'g9k-o-an-quan': 'g9k-mandarin-square-capturing',
+    'g9k-co-caro': 'g9k-gomoku',
+    'g9k-co-vua-3d': 'g9k-chess-3d',
+    'g9k-co-vua-thang-dau': 'g9k-chess-ladder',
+    'g9k-xep-bi': 'g9k-five-balls',
+    'g9k-ran-san-moi': 'g9k-snake',
+    'g9k-do-min': 'g9k-minesweeper',
+    'g9k-noi-so': 'g9k-number-order',
+    'g9k-gap-chuoi': 'g9k-chain-fold',
 };
 
 /** The public addresses of own games (tools/catalog/write-play-ids.mjs). */

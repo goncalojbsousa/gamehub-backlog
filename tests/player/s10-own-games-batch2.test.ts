@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames, playPath } from '../../src/data/own-games';
+import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames, playPath, idFromSlug } from '../../src/data/own-games';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { EXAMPLE_PATH, sdkBlocks } from '../../src/app/playground/test-game/example';
 
@@ -47,7 +47,8 @@ test('nine new own games are in the catalogue, with page, cover and skills', () 
         assert.equal(g.url, `/g/${page}`);
         assert.ok(isOwnGame(id));
         assert.equal(getPlayComboGame(id)?.url, g.url);
-        assert.equal(playPath(id), `/play/${id}`);
+        assert.match(playPath(id), /^\/play\/g9k-[a-z0-9-]+$/); // English address (doc 46)
+        assert.equal(idFromSlug(playPath(id).slice("/play/".length)), id);
         assert.ok(OWN_GAME_SKILLS[id]?.[0], `${id} has no skill`);
         assert.ok(g.description.length > 40 && g.description.length < 300, id);
         for (const f of filesOf(id)) assert.ok(existsSync(f), f);

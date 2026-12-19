@@ -24,7 +24,7 @@ export function TetGroupGoals() {
     useEffect(() => {
         if (status !== 'authenticated') return;
         let live = true;
-        void getJson<{ groups: TetGroupGoal[] }>('/api/story/tet').then((r) => live && setGroups(r.data?.groups ?? null));
+        void getJson<{ groups: TetGroupGoal[] }>('/api/story/lunar-new-year').then((r) => live && setGroups(r.data?.groups ?? null));
         return () => {
             live = false;
         };
