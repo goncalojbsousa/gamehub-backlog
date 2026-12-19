@@ -9,6 +9,9 @@ import { ENGINES, PHONES, fakeKeyboard, installFakeViewport, launch, open, phone
 const GAME = 'g9k-2048';
 const MIN_TAP = 44;
 const MIN_TEXT = 14;
+/** WebKit reports a fetch cut short by a page change as an error; not this page's fault. */
+const cutByNavigation = /localhost:\d+\/api\/(player|chip)\/\S+ due to access control checks/;
+const real = (errors) => errors.filter((m) => !cutByNavigation.test(m));
 
 /** The last game played on this device, as /play would have stored it. */
 async function playedBefore(page) {
@@ -83,7 +86,7 @@ for (const engine of ENGINES) {
                         assert.ok(kept, 'conversation kept in sessionStorage');
                         await panel.getByRole('button', { name: 'Đóng' }).click();
                         await panel.waitFor({ state: 'detached' });
-                        assert.deepEqual(errors, []);
+                        assert.deepEqual(real(errors), []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chip-talk`);
                         throw error;
@@ -97,15 +100,12 @@ for (const engine of ENGINES) {
                     try {
                         await playedBefore(page);
                         await installFakeViewport(page);
-                        // The server decides who may type; here it says yes, as it would for a signed-in adult.
-                        await page.route('**/api/chip/talk?*', async (r) => {
+                        // The facts route says this visitor may type, as it would for a signed-in adult.
+                        await page.route(/\/api\/chip\/talk\?/, async (r) => {
                             const res = await r.fetch();
                             const body = await res.json();
                             await r.fulfill({ json: { ...body, mode: 'ai', canType: true, minor: false } });
                         });
-                        await page.route('**/api/chip/talk', (r) =>
-                            r.request().method() === 'POST' ? r.fulfill({ json: { kind: 'ai', reply: 'Giữ ô lớn nhất ở một góc nhé.', mood: 'nghi', games: [] } }) : r.continue(),
-                        );
                         const panel = await openTalk(page);
                         const input = page.getByTestId('chip-talk-input');
                         await input.waitFor();
@@ -129,10 +129,12 @@ for (const engine of ENGINES) {
                         assert.ok(fit.title >= fit.visible[0] - 1, `Chíp's header slid off the top: ${JSON.stringify(fit)}`);
                         assert.ok(fit.field <= fit.visible[1] + 1, `the typing box is under the keyboard: ${JSON.stringify(fit)}`);
                         await input.fill('mẹo chơi cho điểm cao?');
-                        await input.press('Enter');
-                        await panel.getByText('Giữ ô lớn nhất ở một góc nhé.').waitFor();
+                        await panel.getByRole('button', { name: 'Gửi' }).click();
+                        // The real server still decides: here (a guest, no CHIP_TALK=ai) it refuses,
+                        // whatever the browser was told, and Chíp answers with a ready-made line.
+                        await panel.getByText('Ô gõ chữ chỉ dành cho người lớn đã đăng nhập.', { exact: false }).waitFor();
                         await fakeKeyboard(page, 0, 0);
-                        assert.deepEqual(errors, []);
+                        assert.deepEqual(real(errors), []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chip-talk-adult`);
                         throw error;
@@ -159,7 +161,7 @@ for (const engine of ENGINES) {
                 await page.getByTestId('chat-panel').waitFor();
                 await page.waitForTimeout(1500);
                 assert.equal(await page.getByTestId('chip-talk-card').count(), 0, 'Hỏi Chíp still offered after the parent turned it off');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(real(errors), []);
             } catch (error) {
                 await shotOnFailure(page, `${engine}-family-chip-talk`);
                 throw error;

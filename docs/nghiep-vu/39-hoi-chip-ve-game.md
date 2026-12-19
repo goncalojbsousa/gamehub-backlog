@@ -143,7 +143,7 @@ WHERE name = 'chip_talk_question' GROUP BY 1 ORDER BY 2 DESC;
 ## 11. Kiểm thử
 
 - `tests/player/chip-talk.test.ts`: luật trả lời; câu "Chơi bao lâu thì nghỉ?" khuyên nghỉ và nêu giới hạn tuổi; mọi câu soạn sẵn 12 ngôn ngữ không có từ cấm; bộ lọc vào và ra; cổng tuổi ở máy chủ (route đọc `birthYear` từ database, không đọc tuổi từ trình duyệt, không lưu, `no-store`); khách, trẻ em, `rules`, không khoá thì **không gọi AI** (đếm số lần gọi bằng hàm giả); game gợi ý chỉ từ kho, không ẩn, đúng tuổi; tấm tải lười và không có ở `/play`.
-- `tests/mobile/chip-talk.test.mjs` (iPhone SE, iPhone 13, Galaxy A55): nút ≥ 44px, chữ ≥ 14px, không cuộn ngang, khách không có ô gõ, câu trả lời hiện ngay, mặt "ngủ" khi hỏi nghỉ; người lớn (giả lập máy chủ trả `canType`): ô nhập 16px, tiêu đề và ô nhập không bị bàn phím che; công tắc phụ huynh ở `/family` ẩn thẻ trong chat.
+- `tests/mobile/chip-talk.test.mjs` (iPhone SE, iPhone 13, Galaxy A55): nút ≥ 44px, chữ ≥ 14px, không cuộn ngang, khách không có ô gõ, câu trả lời hiện ngay, mặt "ngủ" khi hỏi nghỉ; người lớn (giả lập GET trả `canType`): ô nhập 16px, tiêu đề và ô nhập không bị bàn phím che, và khi gửi thì máy chủ thật vẫn từ chối (khách, không có `CHIP_TALK=ai`), Chíp trả câu soạn sẵn; công tắc phụ huynh ở `/family` ẩn thẻ trong chat.
 
 ## 12. Giai đoạn 2 (chưa làm)
 
