@@ -24,10 +24,10 @@ const it: ChipCopy = {
     restartConfirm: 'Rileggere dal giorno 1? Le tue scelte precedenti verranno cancellate su questo dispositivo.',
     days: [
         {
-            title: 'Chíp si accende',
+            title: 'Chíp si sveglia',
             intro: [
                 'Ehm… c’è qualcuno? 👋',
-                'Sono Chíp, il robot navigatore della tua nave. Mi sono appena acceso.',
+                'Sono Chíp, la volpe navigatrice della tua nave. Mi sono appena svegliato.',
                 'La nostra nave è ferma su una spiaggia del Vietnam. Ma tutti gli orologi a bordo sono sbagliati.',
                 'Lì da te è giorno o notte?',
             ],
@@ -115,7 +115,7 @@ const it: ChipCopy = {
                 },
             ],
             mission: ['Oggi voglio capire l’inclinazione e l’equilibrio.', 'Prova Costruisci la torre: sgancia un piano un po’ storto e la torre pende subito!'],
-            outro: ['Domani ho in mente di trattenere il respiro per vedere cosa c’è nell’aria.', 'Aspetta, i robot non respirano… Mi aiuti domani?'],
+            outro: ['Domani ho in mente di trattenere il respiro per vedere cosa c’è nell’aria.', 'Aspetta, trattenere il respiro così a lungo stanca… Mi aiuti domani?'],
         },
         {
             title: 'Cosa c’è nell’aria',
