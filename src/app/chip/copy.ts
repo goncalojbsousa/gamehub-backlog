@@ -53,10 +53,10 @@ const vi = {
     restartConfirm: 'Đọc lại từ ngày 1? Những lựa chọn cũ sẽ được xoá trên máy này.',
     days: [
         {
-            title: 'Chíp bật nguồn',
+            title: 'Chíp thức dậy',
             intro: [
                 'Ơ… có ai ở đó không? 👋',
-                'Mình là Chíp, robot hoa tiêu của con tàu cậu. Mình vừa bật nguồn xong.',
+                'Mình là Chíp, chú cáo hoa tiêu của con tàu cậu. Mình vừa ngủ dậy xong.',
                 'Tàu mình đang đậu ở một bờ biển Việt Nam. Nhưng đồng hồ trong tàu chạy sai hết rồi.',
                 'Ở chỗ cậu đang là ban ngày hay ban đêm?',
             ],
@@ -144,7 +144,7 @@ const vi = {
                 },
             ],
             mission: ['Hôm nay mình muốn hiểu chuyện nghiêng và thăng bằng.', 'Cậu thử chơi Xây tháp xem, thả lệch một chút là tháp nghiêng ngay!'],
-            outro: ['Mai mình định nín thở để xem không khí có gì.', 'À khoan, robot đâu có thở… Thôi mai cậu giúp mình nhé!'],
+            outro: ['Mai mình định nín thở để xem không khí có gì.', 'À khoan, nín thở lâu mệt lắm… Thôi mai cậu giúp mình nhé!'],
         },
         {
             title: 'Không khí có gì',
@@ -243,10 +243,10 @@ const en: typeof vi = {
     restartConfirm: 'Read again from day 1? Your old choices will be cleared on this device.',
     days: [
         {
-            title: 'Chíp switches on',
+            title: 'Chíp wakes up',
             intro: [
                 'Uh… is anyone there? 👋',
-                'I’m Chíp, the navigator robot of your ship. I just switched on.',
+                'I’m Chíp, the navigator fox of your ship. I just woke up.',
                 'Our ship is parked on a beach in Vietnam. But every clock on board is wrong.',
                 'Is it daytime or night-time where you are?',
             ],
@@ -334,7 +334,7 @@ const en: typeof vi = {
                 },
             ],
             mission: ['Today I want to understand tilting and balance.', 'Try Tower Builder: drop a floor a little off and the tower leans right away!'],
-            outro: ['Tomorrow I plan to hold my breath to see what’s in the air.', 'Wait, robots don’t breathe… Will you help me tomorrow?'],
+            outro: ['Tomorrow I plan to hold my breath to see what’s in the air.', 'Wait, holding my breath that long is tiring… Will you help me tomorrow?'],
         },
         {
             title: 'What’s in the air',

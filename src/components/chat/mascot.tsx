@@ -1,72 +1,109 @@
 /**
- * Chíp, Game9K's own navigator: a little planet with a face. The same ideas as
- * the logo (brief A "Ngôi sao chạm", docs/video/09): the world (a round blue
- * planet body), one touch (an orbit ring, which is also the ripple of a tap,
- * with two small dots on it for "together") and starlight (a gold four-point
- * star on the antenna and a star glint in each eye). Night-blue visor, gold
- * ring, coral cheeks: brand colours only, no gradients, clear at 24 px.
+ * Chíp (brand name ChipFox), Game9K's mascot: a little orange fox with a Chíp-blue scarf and the
+ * brand's gold star pin (docs/nghiep-vu/41, approved by the project owner 19/12/2026, option A:
+ * the robot planet is retired). The same shapes as the approved sketch drawn by
+ * tools/brand/chip-fox/make.cjs, head and scarf only so it reads at 28 px. The eyes keep the old
+ * robot's gold star glint.
  *
- * Drawn here, so it costs no download and looks the same everywhere. It
- * breathes and blinks, the star twinkles, and the mouth moves while a reply is
- * written out. Still for reduced motion (globals.css).
+ * Drawn here, so it costs no download and looks the same everywhere. It breathes and blinks, the
+ * star pin twinkles, and the mouth moves while a reply is written out. Still for reduced motion
+ * (globals.css).
  *
- * `mood` (Hỏi Chíp, doc 39) changes only the eyes and the mouth: vui (happy),
- * nghi (thinking), ngac-nhien (surprised), ngu (sleepy, for "take a break").
- * While Chíp reads aloud, `mouthOpen` follows the speech (word boundaries).
- * The idea of a mood tag turning into a face comes from the CoworkingPartner
- * review (docs/research/danh-gia-coworking-partner.md); no code was taken.
+ * `mood` (Hỏi Chíp, doc 39) changes only the eyes and the mouth: vui (happy), nghi (thinking),
+ * ngac-nhien (surprised), ngu (sleepy, for "take a break"). While Chíp reads aloud, `mouthOpen`
+ * follows the speech (word boundaries).
  */
 import type { Mood } from '@/src/lib/chip/talk';
 
+const FUR = '#F97316';
+const CREAM = '#FFF7ED';
+const BROWN = '#7C2D12';
 const BLUE = '#2563EB';
-const BLUE_DARK = '#1D4ED8';
-const NIGHT = '#1E1B4B';
 const GOLD = '#FBBF24';
 const CORAL = '#FB7185';
-const CREAM = '#FFF7D6';
+const NIGHT = '#1E1B4B';
+const SW = 4;
 
 /** A four-point star centred on (x, y), r from centre to tip. */
 function star(x: number, y: number, r: number): string {
     const k = r * 0.28;
-    return `M${x} ${y - r} Q${x + k} ${y - k} ${x + r} ${y} Q${x + k} ${y + k} ${x} ${y + r} Q${x - k} ${y + k} ${x - r} ${y} Q${x - k} ${y - k} ${x} ${y - r}Z`;
+    return `M${x} ${y - r}Q${x + k} ${y - k} ${x + r} ${y}Q${x + k} ${y + k} ${x} ${y + r}Q${x - k} ${y + k} ${x - r} ${y}Q${x - k} ${y - k} ${x} ${y - r}Z`;
 }
 
-const EYE_L = 25;
-const EYE_R = 39;
+const EAR_L = {
+    outer: 'M50 70Q46 40 42 10Q67.3 27.6 88 42Z',
+    inner: 'M54.5 60.8Q52.8 45.1 51 29.3Q63.2 37.4 75.4 45.4Z',
+    tip: 'M44.9 31.6Q43.4 20.8 42 10Q50.3 15.8 58.6 21.5Q51.7 28.6 44.9 31.6Z',
+};
+const EAR_R = {
+    outer: 'M150 70Q154 40 158 10Q132.7 27.6 112 42Z',
+    inner: 'M145.5 60.8Q147.3 45.1 149 29.3Q136.8 37.4 124.6 45.4Z',
+    tip: 'M155.1 31.6Q156.6 20.8 158 10Q149.7 15.8 141.4 21.5Q148.3 28.6 155.1 31.6Z',
+};
+const SKULL = 'M100 30C142 30 162 56 162 82C162 94 157 102 150 107L163 118C146 126 124 130 100 130C76 130 54 126 37 118L50 107C43 102 38 94 38 82C38 56 58 30 100 30Z';
+const MASK = 'M48 102C58 90 80 88 100 100C120 88 142 90 152 102C149 112 150 115 160 118C144 125 123 129 100 129C77 129 56 125 40 118C50 115 51 112 48 102Z';
+const SCARF = 'M58 120Q100 140 142 120L144 133Q100 154 56 133Z';
+
+const EYE_L = 78;
+const EYE_R = 122;
+const EYE_Y = 82;
+
+function Ear({ d }: { d: typeof EAR_L }) {
+    return (
+        <g>
+            <path d={d.outer} fill={FUR} stroke={NIGHT} strokeWidth={SW} strokeLinejoin="round" />
+            <path d={d.inner} fill={CREAM} />
+            <path d={d.tip} fill={BROWN} stroke={NIGHT} strokeWidth={SW} strokeLinejoin="round" />
+        </g>
+    );
+}
 
 function Eyes({ mood }: { mood?: Mood }) {
     if (mood === 'ngu') {
         return (
             <g>
-                <path d={`M${EYE_L - 3.8} 35.5 Q${EYE_L} 38.8 ${EYE_L + 3.8} 35.5`} stroke={CREAM} strokeWidth="2" fill="none" strokeLinecap="round" />
-                <path d={`M${EYE_R - 3.8} 35.5 Q${EYE_R} 38.8 ${EYE_R + 3.8} 35.5`} stroke={CREAM} strokeWidth="2" fill="none" strokeLinecap="round" />
+                {[EYE_L, EYE_R].map((x) => (
+                    <path key={x} d={`M${x - 9} ${EYE_Y}Q${x} ${EYE_Y + 8} ${x + 9} ${EYE_Y}`} stroke={NIGHT} strokeWidth="5" fill="none" strokeLinecap="round" />
+                ))}
+            </g>
+        );
+    }
+    if (mood === 'vui') {
+        return (
+            <g>
+                {[EYE_L, EYE_R].map((x) => (
+                    <path key={x} d={`M${x - 9} ${EYE_Y + 4}Q${x} ${EYE_Y - 9} ${x + 9} ${EYE_Y + 4}`} stroke={NIGHT} strokeWidth="5.5" fill="none" strokeLinecap="round" />
+                ))}
             </g>
         );
     }
     const big = mood === 'ngac-nhien';
-    const rx = big ? 4.4 : 3.8;
-    const ry = big ? 5.6 : mood === 'nghi' ? 4.2 : 4.8;
-    // Thinking: the glints look up and to the side.
-    const dx = mood === 'nghi' ? 1.8 : 1.2;
-    const dy = mood === 'nghi' ? -2.6 : -1.9;
+    const up = mood === 'nghi';
+    const rx = big ? 10.5 : 9;
+    const ry = big ? 13 : 11.5;
     return (
         <g className="mascot-eyes">
-            <ellipse cx={EYE_L} cy="35.5" rx={rx} ry={ry} fill={CREAM} />
-            <ellipse cx={EYE_R} cy="35.5" rx={rx} ry={ry} fill={CREAM} />
-            <path d={star(EYE_L + dx, 35.5 + dy, 1.9)} fill={GOLD} />
-            <path d={star(EYE_R + dx, 35.5 + dy, 1.9)} fill={GOLD} />
+            {[EYE_L, EYE_R].map((x) => (
+                <g key={x}>
+                    <ellipse cx={x} cy={EYE_Y} rx={rx} ry={ry} fill={NIGHT} />
+                    <path d={star(x + (up ? 3.2 : 2.4), EYE_Y - (up ? 5.5 : 4), 4.4)} fill={GOLD} />
+                    <circle cx={x - 3.5} cy={EYE_Y + 5} r="1.9" fill="#fff" />
+                </g>
+            ))}
         </g>
     );
 }
 
 function Mouth({ mood, talking, mouthOpen }: { mood?: Mood; talking: boolean; mouthOpen?: boolean }) {
-    if (mouthOpen !== undefined) return <ellipse cx="32" cy="43" rx="3.2" ry={mouthOpen ? 2.6 : 0.9} fill={CORAL} />;
-    if (talking) return <ellipse cx="32" cy="43" rx="3.2" ry="2.3" fill={CORAL} className="mascot-talk" />;
-    if (mood === 'ngac-nhien') return <ellipse cx="32" cy="43.2" rx="1.9" ry="2.3" fill={CORAL} />;
-    if (mood === 'nghi') return <path d="M29.5 43.2 Q32 42.2 34.5 43.2" stroke={CREAM} strokeWidth="1.9" fill="none" strokeLinecap="round" />;
-    if (mood === 'vui') return <path d="M27.8 41.2 Q32 46.6 36.2 41.2Z" fill={CORAL} stroke={CREAM} strokeWidth="1.2" strokeLinejoin="round" />;
-    if (mood === 'ngu') return <path d="M30 42.5 Q32 44 34 42.5" stroke={CREAM} strokeWidth="1.7" fill="none" strokeLinecap="round" />;
-    return <path d="M28.5 41.5 Q32 45 35.5 41.5" stroke={CREAM} strokeWidth="1.9" fill="none" strokeLinecap="round" />;
+    if (mouthOpen !== undefined) return <ellipse cx="100" cy="110" rx="5.5" ry={mouthOpen ? 5.5 : 1.8} fill={CORAL} stroke={NIGHT} strokeWidth="2.4" />;
+    if (talking) return <ellipse cx="100" cy="110" rx="5.5" ry="5" fill={CORAL} stroke={NIGHT} strokeWidth="2.4" className="mascot-talk" />;
+    if (mood === 'vui') return <path d="M91 107Q100 120 109 107Z" fill={CORAL} stroke={NIGHT} strokeWidth="2.6" strokeLinejoin="round" />;
+    if (mood === 'ngac-nhien') return <ellipse cx="100" cy="111" rx="4.5" ry="5.5" fill={CORAL} stroke={NIGHT} strokeWidth="2.6" />;
+    if (mood === 'nghi') return <path d="M94 109Q100 106 106 109" stroke={NIGHT} strokeWidth="3" fill="none" strokeLinecap="round" />;
+    if (mood === 'ngu') return <path d="M96 108Q100 111 104 108" stroke={NIGHT} strokeWidth="2.8" fill="none" strokeLinecap="round" />;
+    return (
+        <path d="M91 105Q95.5 111 100 105Q104.5 111 109 105" stroke={NIGHT} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    );
 }
 
 export function Mascot({
@@ -86,7 +123,7 @@ export function Mascot({
 }) {
     return (
         <svg
-            viewBox="0 0 64 64"
+            viewBox="26 4 148 148"
             width={size}
             height={size}
             role={label ? 'img' : undefined}
@@ -96,32 +133,22 @@ export function Mascot({
             className={`mascot shrink-0 ${className}`}
         >
             <g className="mascot-bob">
-                {/* orbit ring, back half (behind the body) */}
-                <g transform="rotate(-10 32 47)">
-                    <path d="M4 47 A28 7 0 0 1 60 47" stroke={GOLD} strokeWidth="3" fill="none" strokeLinecap="round" opacity="0.9" />
-                </g>
-                {/* antenna with the brand star */}
-                <path d="M32 18 Q31 12 34 9" stroke={BLUE_DARK} strokeWidth="2.6" fill="none" strokeLinecap="round" />
-                <path d={star(34.5, 7, 5.5)} fill={GOLD} stroke={NIGHT} strokeWidth="0.8" strokeLinejoin="round" className="mascot-antenna" />
-                {/* planet body */}
-                <circle cx="32" cy="38" r="21" fill={BLUE} />
-                <path d="M12.6 46 A21 21 0 0 0 51.4 46 A26 16 0 0 1 12.6 46Z" fill={BLUE_DARK} />
-                <ellipse cx="22" cy="24" rx="5.5" ry="3" transform="rotate(-32 22 24)" fill="#fff" opacity="0.28" />
-                {/* visor */}
-                <rect x="15" y="25" width="34" height="23" rx="11.5" fill={NIGHT} />
-                {/* eyes with a star glint */}
+                <path d={SCARF} fill={BLUE} stroke={NIGHT} strokeWidth={SW} strokeLinejoin="round" />
+                <Ear d={EAR_L} />
+                <Ear d={EAR_R} />
+                <path d={SKULL} fill={FUR} />
+                <path d={MASK} fill={CREAM} />
+                <path d={SKULL} fill="none" stroke={NIGHT} strokeWidth={SW} strokeLinejoin="round" />
+                {/* cream brow spots */}
+                <ellipse cx="80" cy="62" rx="6" ry="3.6" fill={CREAM} transform="rotate(-14 80 62)" />
+                <ellipse cx="120" cy="62" rx="6" ry="3.6" fill={CREAM} transform="rotate(14 120 62)" />
                 <Eyes mood={mood} />
-                {/* cheeks */}
-                <ellipse cx="19.5" cy="42" rx="2.6" ry="1.5" fill={CORAL} opacity="0.9" />
-                <ellipse cx="44.5" cy="42" rx="2.6" ry="1.5" fill={CORAL} opacity="0.9" />
-                {/* mouth: a smile at rest, opening and closing while talking */}
+                <ellipse cx="60" cy="100" rx="7.5" ry="4.5" fill={CORAL} opacity="0.85" />
+                <ellipse cx="140" cy="100" rx="7.5" ry="4.5" fill={CORAL} opacity="0.85" />
+                <path d="M93 96Q100 92 107 96Q104 102 100 103Q96 102 93 96Z" fill={NIGHT} />
                 <Mouth mood={mood} talking={talking} mouthOpen={mouthOpen} />
-                {/* orbit ring, front half, with two friends on it */}
-                <g transform="rotate(-10 32 47)">
-                    <path d="M60 47 A28 7 0 0 1 4 47" stroke={GOLD} strokeWidth="3" fill="none" strokeLinecap="round" />
-                    <circle cx="46" cy="53.1" r="2.6" fill={CORAL} stroke={NIGHT} strokeWidth="0.8" />
-                    <circle cx="18" cy="53.1" r="2.6" fill={CREAM} stroke={NIGHT} strokeWidth="0.8" />
-                </g>
+                {/* the brand's gold star pin on the scarf: twinkles like the robot's antenna star did */}
+                <path d={star(80, 136, 8)} fill={GOLD} stroke={NIGHT} strokeWidth="2" strokeLinejoin="round" className="mascot-antenna" />
             </g>
         </svg>
     );

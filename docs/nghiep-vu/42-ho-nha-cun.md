@@ -1,6 +1,6 @@
 # 42 · Họ nhà Cún: gia phả của ChipFox (đề xuất, chờ duyệt)
 
-Ngày: 19/12/2026. Trạng thái: **đề xuất**, mới có tài liệu và bản phác, chưa làm trang thật. Đi kèm: [`41-linh-vat-cao-chip.md`](41-linh-vat-cao-chip.md), [`docs/research/linh-vat-chip-open-source.md`](../research/linh-vat-chip-open-source.md) (mục 5: thư viện vẽ cây gia phả).
+Ngày: 19/12/2026. Trạng thái: **đã duyệt và đã làm** (chủ dự án duyệt 10 nhân vật ngày 19/12/2026): mục "Họ nhà Cún" ở cuối `/chip` và trang `/chip/family`. Mã: `src/components/chip-family/`. Đi kèm: [`41-linh-vat-cao-chip.md`](41-linh-vat-cao-chip.md), [`docs/research/linh-vat-chip-open-source.md`](../research/linh-vat-chip-open-source.md) (mục 5: thư viện vẽ cây gia phả).
 
 ## 0. Yêu cầu
 
@@ -18,7 +18,7 @@ Luật chung:
 - Ai cũng cùng hệ hình khối với Chíp: đầu chibi, mắt sao, khăn quàng, má hồng.
 - Mỗi người khác nhau ở ba điểm: **màu lông**, **màu khăn** (màu nhấn riêng) và **một vật đặc trưng**. Nhờ vậy ở 40 px vẫn phân biệt được (xem `docs/brand/chip-fox/board-nho.png`).
 - **Độ tuổi:** ông bà có lông nhạt hơn, mõm trắng và chỏm lông trắng ở hai má; ông thêm kính tròn. Các cháu nhỏ hơn, đầu to so với người, mắt to hơn khoảng 18%.
-- **Tên:** phần tên riêng (Sồi, Mây, Ốc…) **giữ nguyên ở 12 ngôn ngữ**, chỉ bỏ dấu khi chữ viết không có dấu tiếng Việt. Từ chỉ quan hệ (Ông, Bà, Bố, Mẹ, Chị, Anh, Em, Bé) **được dịch**. Ví dụ: en "Grandpa Sồi", ja "ソイおじいちゃん".
+- **Tên:** phần tên riêng (Sồi, Mây, Ốc…) **giữ nguyên ở 12 ngôn ngữ**, giữ cả dấu; riêng tiếng Nga, Nhật, Hàn viết theo chữ của ngôn ngữ đó, giống cách bộ chữ đang viết "Chíp" (Чип, チップ, 칩). Từ chỉ quan hệ (Ông, Bà, Bố, Mẹ, Chị, Anh, Em, Bé) **được dịch**. Ví dụ: en "Grandpa Sồi", ja "ソイおじいちゃん". Tên gia đình: vi "Họ nhà Cún", en "The Cún family".
 
 | Đời | Tên | Màu nhấn | Vật đặc trưng | Tính cách (một câu) | Vai trò trong Game9K |
 | --- | --- | --- | --- | --- | --- |
@@ -59,30 +59,28 @@ Chặng 10 Mặt Trời do cả Họ nhà Cún cùng dẫn: một phim kết mù
   - Chíp có viền vàng để nổi bật.
 - Mã vẽ: `tools/brand/chip-fox/make.cjs` (`FAMILY`, `accessory()`, `familyTree()`).
 
-## 4. Nơi hiện gia phả (đề xuất, chưa làm)
+## 4. Nơi hiện gia phả (đã làm)
 
-**Chỗ:** một mục "Họ nhà Cún" ở cuối trang `/chip` (Điện thoại của Chíp), và một liên kết nhỏ từ trang giới thiệu nhóm Gia đình. Không đặt trên trang chủ.
+**Chỗ:** một mục "Họ nhà Cún" ở cuối trang `/chip` (Điện thoại của Chíp: bốn hàng chân dung 48 px và nút "Xem gia phả Họ nhà Cún"), và trang riêng **`/chip/family`** (đường dẫn tiếng Anh; chưa từng có `/chip/nha` nên không cần chuyển hướng). Không đặt trên trang chủ. Liên kết từ trang nhóm Gia đình để làm sau.
 
 | Màn hình | Cách hiện |
 | --- | --- |
-| **1440×900** | Sơ đồ đầy đủ như `so-do.svg`, rộng tối đa khoảng 1080 px, ở giữa. Bên phải là cột "Bấm vào một người": chân dung lớn, tính cách, vai trò, chặng họ dẫn. Không cần thu phóng. |
-| **390×844** | Không thu nhỏ cả sơ đồ (chữ sẽ quá bé). Xếp **theo đời**: mỗi đời là một hàng tiêu đề ("Đời 1 · Ông bà") và một dải thẻ chân dung 72 px cuộn ngang (không làm trang cuộn ngang). Dưới mỗi thẻ có tên. Quan hệ vợ chồng nối bằng dấu "—". Bấm vào thẻ thì mở một tấm từ dưới lên (sheet) có tính cách và vai trò. |
+| **1440×900** | Hai cột: bên trái là sơ đồ gia phả (SVG, dính khi cuộn), bên phải là thẻ của từng người theo đời: chân dung 64 px, tên, tính cách, vai trò. Không cần thu phóng. |
+| **390×844** | Không hiện sơ đồ (chữ sẽ quá bé). Xếp **theo đời**: mỗi đời một tiêu đề và lưới thẻ hai cột (chân dung, tên, tính cách, vai trò), không có gì cuộn ngang, không cần bấm mở. Từ 768 px trở lên sơ đồ hiện lại. |
 
 - Kỹ thuật: SVG thuần, toạ độ cố định, **không thêm thư viện** (lý do ở bài nghiên cứu mục 5). Chữ tên và vai trò lấy từ i18n đủ 12 ngôn ngữ.
 - Ảnh chân dung tải lười (lazy), mỗi hình khoảng 1 kB gzip.
 
-## 5. Chủ dự án cần quyết
+## 5. Quyết định
 
-1. (Đã chốt: tên "Họ nhà Cún", giữ nét vẽ Chíp.)
-2. Duyệt 10 nhân vật: tên, vật đặc trưng, vai trò. Có muốn bớt cho gọn không (ví dụ bỏ Anh Khoai và để hai cháu là con của Chị Na)?
-3. Chỗ hiện: cuối trang `/chip`, hay một trang riêng `/chip/family`?
+Chủ dự án (19/12/2026): tên "Họ nhà Cún", giữ nét vẽ Chíp, duyệt 10 nhân vật, hiện ở cuối `/chip` và trang `/chip/family`.
 
-## 6. Triển khai (sau khi duyệt)
+## 6. Triển khai
 
 | Bước | Việc | SQL? |
 | --- | --- | --- |
-| 1 | Thêm khoá i18n tên, tính cách, vai trò × 12 ngôn ngữ | Không |
-| 2 | Component `ChipFamily` (SVG thuần), mục "Họ nhà Cún" ở `/chip`; chụp 390×844 và 1440×900; chạy `perf:budget` | Không |
+| 1 (đã làm) | Câu chữ tên, tính cách, vai trò × 12 ngôn ngữ: `src/components/chip-family/copy.ts` và `copy-locales/`; SEO `seo.chipFamily.*` | Không |
+| 2 (đã làm) | Component `ChipFamily` (SVG thuần), mục "Họ nhà Cún" ở `/chip`, trang `/chip/family`, sitemap; chân dung `public/brand/chip-fox/family/*.svg` | Không |
 | 3 | Lời dẫn chặng 2–9 chuyển sang Chị Na hoặc Em Đậu; lời nhắc nghỉ chuyển sang Anh Khoai và Bé Tiêu | Không |
 
 Không cần lưu gì vào cơ sở dữ liệu: Họ nhà Cún là nội dung cố định trong mã.

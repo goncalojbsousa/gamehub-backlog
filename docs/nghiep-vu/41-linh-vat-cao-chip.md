@@ -1,6 +1,6 @@
 # 41 · Linh vật ChipFox và bộ phương tiện 9KShip, 9KCar, xe ủi tuyết (đề xuất, chờ duyệt)
 
-Ngày: 19/12/2026. Trạng thái: **đề xuất**. Phần đã làm thử gồm thẻ Hành trình trên trang chủ và bộ ảnh phác. Nút "Hỏi Chíp" và các chỗ khác vẫn dùng robot Chíp cho tới khi chủ dự án duyệt.
+Ngày: 19/12/2026. Trạng thái: **đã duyệt** (chủ dự án 19/12/2026): phương án A, Chíp là chú cáo ở mọi nơi; tên xe ủi tuyết là **9KPlow**; **ChipFox chỉ là tên thương hiệu của linh vật**, không phải tên phương tiện nào. Đã làm: thẻ Hành trình trên trang chủ; ảnh Chíp cáo ở Hỏi Chíp và mọi chỗ dùng `Mascot`/`ChipAvatar`; câu chữ "robot" đổi thành "chú cáo" ở 12 ngôn ngữ; Họ nhà Cún ở cuối `/chip` và trang `/chip/family` (tài liệu 42).
 
 Tài liệu đi kèm:
 
@@ -136,11 +136,11 @@ Tên phương tiện **giữ nguyên ở cả 12 ngôn ngữ**, không dịch. C
 | --- | --- | --- |
 | **9KShip** | Tàu vũ trụ tái sử dụng, thiết kế riêng của Game9K | Bay giữa các chặng |
 | **9KCar** | Xe tự hành 6 bánh, có chỗ cho Chíp ngồi | Trái Đất; đáp xuống hành tinh nào thì thả ra khám phá. Trong Garage của Chíp: nhận khi xong chặng 2 (tài liệu 44) |
-| **Xe ủi tuyết** | Xe ủi nhỏ có Chíp ngồi lái | Game "Xe ủi tuyết", sự kiện mùa đông |
+| **9KPlow** (xe ủi tuyết) | Xe ủi nhỏ có Chíp ngồi lái | Game "Xe ủi tuyết", sự kiện mùa đông |
 
-**Tên cho xe ủi tuyết** (cùng kiểu đặt tên, để chủ dự án chọn):
+**Tên cho xe ủi tuyết:** chủ dự án đã chọn **9KPlow**. Các tên đã cân nhắc:
 
-1. **9KPlow** (khuyến nghị): cùng kiểu với 9KShip và 9KCar, ngắn, "plow" là từ quốc tế chỉ xe ủi.
+1. **9KPlow** (**chủ dự án chọn, 19/12/2026**): cùng kiểu với 9KShip và 9KCar, ngắn, "plow" là từ quốc tế chỉ xe ủi.
 2. **9KSnow**: dễ hiểu hơn với trẻ nhỏ, nhưng là tên chất liệu, không phải tên xe.
 3. **9KDozer**: gợi xe ủi nói chung, mất nét "mùa đông".
 
@@ -230,7 +230,7 @@ Các chỗ còn lại, sửa ở bước 3 của kế hoạch nếu được duy
 | Di sản robot | Mắt sao vàng, khăn xanh Chíp, sao trên ăng-ten 9KShip và 9KCar đều lấy từ robot, nên người cũ vẫn thấy quen | Giữ nguyên hình robot |
 | Công sức | Thay một component (`Mascot`) là đổi khắp nơi | Thay hình và viết thêm lời cho nhân vật thứ hai |
 
-**Khuyến nghị: phương án A.** Từ nay Chíp là chú cáo ChipFox. Robot hành tinh xanh không còn là nhân vật, nhưng các nét của nó sống tiếp trên Chíp và các phương tiện.
+**Đã chọn phương án A (chủ dự án 19/12/2026).** Từ nay Chíp là chú cáo ChipFox. Robot hành tinh xanh không còn là nhân vật, nhưng các nét của nó sống tiếp trên Chíp và các phương tiện.
 
 ## 8. Kế hoạch triển khai
 
@@ -247,14 +247,14 @@ Các chỗ còn lại, sửa ở bước 3 của kế hoạch nếu được duy
 
 PR này **không có SQL**.
 
-## 9. Chủ dự án cần quyết
+## 9. Quyết định của chủ dự án (19/12/2026)
 
-1. Hình ChipFox: chủ dự án đã khen nét vẽ ở bản phác 1 và giữ nguyên mặt (19/12/2026). Còn cần sửa gì không?
-2. (Hình phương tiện do phiên phương tiện trình duyệt.)
-3. Tên xe ủi tuyết: **9KPlow** (khuyến nghị), 9KSnow hay 9KDozer?
-4. Phương án **A** (đổi hẳn sang cáo, khuyến nghị) hay **B** (giữ robot)?
-5. Họ nhà Cún (tài liệu 42): duyệt 10 nhân vật và nơi hiện.
-6. Có thay Kon-Chan trong game Xe ủi tuyết bằng ChipFox không (việc sau)?
+1. Hình ChipFox: giữ nét vẽ bản phác 1 (dáng cáo, má tròn, hai chấm lông mày, khăn xanh ghim sao).
+2. Tên tàu: **9KShip**. Bản vẽ phương tiện do phiên phương tiện làm.
+3. Tên xe ủi tuyết: **9KPlow**. ChipFox chỉ là tên thương hiệu linh vật.
+4. Phương án **A**: Hỏi Chíp và mọi chỗ khác dùng chú cáo, bỏ robot hành tinh.
+5. Họ nhà Cún: duyệt 10 nhân vật, hiện ở cuối `/chip` và trang `/chip/family` (tài liệu 42).
+6. Thay Kon-Chan trong game Xe ủi tuyết: đã làm ở PR #189.
 
 ## Phụ lục: tệp
 
