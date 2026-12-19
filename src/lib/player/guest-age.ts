@@ -69,6 +69,14 @@ export function bandAge(band: GuestAgeBand): number {
     }
 }
 
+/**
+ * Chip hoa tiêu's age cap (knownAge's second argument): an under-18 band as an
+ * age on the safe side; 18+ or no answer gives null, so the general shelf holds.
+ */
+export function guestAgeForNavigator(band: GuestAgeBand | null | undefined): number | null {
+    return band && bandIsMinor(band) ? bandAge(band) : null;
+}
+
 /** Anything unreadable counts as "never asked". */
 export function parseGuestAge(raw: string | null | undefined): GuestAgeState {
     if (!raw) return { ...EMPTY_GUEST_AGE };

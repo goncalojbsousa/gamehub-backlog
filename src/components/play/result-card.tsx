@@ -130,7 +130,8 @@ export function ResultCard(props: ResultCardProps) {
     const rank = useTodayRank(props.gameSlug, result.score);
     const big = isBigResult(result, props.lowerIsBetter);
     // Rules 1-2 of Chip hoa tiêu, fixed when the card opens (the line never changes under the thumb).
-    const nav = props.navigator ?? null;
+    // One ask per card: a round that asks the guest's age shows no Chip hoa tiêu line (doc 50).
+    const nav = props.ageAsk ? null : (props.navigator ?? null);
     const [early] = useState(() => (nav ? earlyStep({ round: result, lowerIsBetter: props.lowerIsBetter, time: nav.time }) : null));
     // Chip says "N points to the record" itself; the card does not say it twice.
     const shownLine = early?.kind === 'record' && line?.kind === 'toBest' ? null : line;

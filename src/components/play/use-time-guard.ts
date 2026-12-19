@@ -29,7 +29,7 @@ import { getMeta, readDay, setMeta } from '@/src/lib/player/record';
 import { authHeaders } from '@/src/lib/player/sync';
 import { DAY_LIMIT_MS, GUEST_BREAK_MS, WARN_LEFT_MS, safeAge, timeLeft, type LimitScope } from '@/src/lib/player/age';
 import { PLAY_SAMPLE_MS } from '@/src/lib/player/playSession';
-import { bandAge, bandIsMinor } from '@/src/lib/player/guest-age';
+import { bandAge, bandIsMinor, guestAgeForNavigator } from '@/src/lib/player/guest-age';
 import { useGuestAgeBand } from '@/src/components/age/use-guest-age';
 import type { PlaySession } from './use-play-session';
 
@@ -223,7 +223,7 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
      * D3b: a guest's own answer as an age for Chip hoa tiêu's age cap (knownAge),
      * on the safe side; under 18 only, so a guest saying 18+ keeps the general shelf.
      */
-    const guestAge = !userId && band && bandIsMinor(band) ? bandAge(band) : null;
+    const guestAge = userId ? null : guestAgeForNavigator(band);
 
     return { state, minor, dismissWarn, dismissNudge, leftMs, guestAge };
 }

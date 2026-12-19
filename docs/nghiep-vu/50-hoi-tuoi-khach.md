@@ -22,7 +22,7 @@ Chỉ hỏi **khách** (chưa đăng nhập, kể cả chế độ riêng tư). 
 
 - Không bao giờ hỏi trước khi chơi hay giữa ván. Ván dài thì không cắt ngang: câu hỏi chỉ hiện trên thẻ kết quả.
 - "Ván đầu tiên của ngày" đếm theo ngày Việt Nam trên máy (`LocalDay.rounds`). Ví dụ: hỏi lúc 20:00 thứ Hai và khách bấm Đóng. Sáng thứ Ba ván đầu xong lúc 08:00, mới 12 giờ, nên không hỏi. Thứ Tư, ván đầu tiên xong thì hỏi lần 2.
-- Một thẻ chỉ có một lời mời. Khi câu hỏi tuổi hiện, lời mời đăng nhập (A8) và lời mời đánh giá (B6) chờ ván sau.
+- Một thẻ chỉ có một lời mời. Khi câu hỏi tuổi hiện, lời mời đăng nhập (A8), lời mời đánh giá (B6) và dòng "bước tiếp theo" của Chip hoa tiêu (`49-chip-hoa-tieu.md`) đều chờ ván sau. Việc có hỏi hay không được quyết trước khi thẻ mở, nên dòng của Chip không hiện ra rồi biến mất.
 - Mục "Tuổi của bạn" trong menu không tính là một lần hỏi. Khách tự mở để khai, sửa hoặc xoá.
 
 Luật nằm trong `guestAgeAskDue` (`src/lib/player/guest-age.ts`). Test ở `tests/player/guest-age.test.ts`.
@@ -66,6 +66,11 @@ Test chứng minh (`tests/player/guest-age.test.ts`, `tests/mobile/guest-age.tes
 | Dưới 13, 13–15, 16–17 | Như tài khoản dưới 18: 60 phút mỗi game, 180 phút mỗi ngày; nhắc khi còn 10 phút; hết giờ thì màn nghỉ, không có "chơi thêm" | Dùng lại `use-time-guard.ts` và `use-play-session.ts`. Game có nhãn tuổi cao hơn khoảng tuổi (tính phía an toàn: dưới 13 coi như 11, 13–15 coi như 13, 16–17 coi như 16) thì chặn như tài khoản |
 | Chưa biết (chưa trả lời, "Không muốn nói", "Đóng") | Không khoá. Chơi 60 phút liền thì Chip nhắc một dòng nhẹ ở đầu khung game: "Chip nhắc: bạn chơi 60 phút liền rồi. Nghỉ mắt chút nhé." Bấm "Đã hiểu" thì 60 phút sau mới nhắc lại | Game 18+ vẫn ẩn như hiện nay. Trước đây khách gặp màn nghỉ che game; nay chỉ là một dòng |
 | 18+ | Không giới hạn, không nhắc, như tài khoản người lớn | Tuổi tự khai. Chủ dự án chốt tạm giữ cách tự khai (19/12/2026) |
+
+### Nối với Chip hoa tiêu
+
+- Bước 1 của Chip (giờ chơi, nhắc nghỉ) tự áp cho khách dưới 18, vì `use-time-guard.ts` coi họ là dưới 18 và trả `leftMs()`. Với khách chưa rõ tuổi, `breakDue` đọc trạng thái dòng nhắc nghỉ mắt (`nudge`).
+- Gợi ý game theo tuổi: `knownAge(accountAge, guard.guestAge)`. `guestAgeForNavigator` chỉ trả tuổi cho khoảng dưới 18 (dưới 13 → 11, 13–15 → 13, 16–17 → 16); khách 18+ hoặc chưa rõ tuổi dùng kệ chung (12). Tuổi tài khoản vẫn được ưu tiên.
 
 ## 6. Khi khách đăng nhập hoặc tạo tài khoản
 

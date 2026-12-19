@@ -19,6 +19,7 @@ import {
     GUEST_AGE_MAX_ASKS,
     bandAge,
     bandIsMinor,
+    guestAgeForNavigator,
     guestAgeAskDue,
     markAsked,
     parseGuestAge,
@@ -27,6 +28,7 @@ import {
     writeGuestAge,
     type GuestAgeState,
 } from '../../src/lib/player/guest-age';
+import { UNKNOWN_AGE_MAX, earlyStep, knownAge, maxAgeFor } from '../../src/lib/chip/next-step';
 
 const ROOT = path.resolve(__dirname, '../..');
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
@@ -115,6 +117,39 @@ test('bands: under 18 gets the limits; ages on the safe side for game labels', (
     assert.ok(bandAge('16-17') < 18);
 });
 
+test('Chip hoa tiêu: an under-18 guest band feeds knownAge; the account age still wins', () => {
+    assert.equal(guestAgeForNavigator(null), null);
+    assert.equal(guestAgeForNavigator(undefined), null);
+    assert.equal(guestAgeForNavigator('18+'), null, 'a guest saying 18+ keeps the general shelf');
+    assert.equal(knownAge(null, guestAgeForNavigator('under13')), 11);
+    assert.equal(maxAgeFor(knownAge(null, guestAgeForNavigator('under13'))), 11, 'no 12+ game offered to an under-13 guest');
+    assert.equal(maxAgeFor(knownAge(null, guestAgeForNavigator('13-15'))), 13);
+    assert.equal(maxAgeFor(knownAge(null, guestAgeForNavigator('16-17'))), 16);
+    assert.equal(maxAgeFor(knownAge(null, guestAgeForNavigator('18+'))), UNKNOWN_AGE_MAX);
+    assert.equal(knownAge(30, guestAgeForNavigator('under13')), 30, 'birth year of the account first');
+});
+
+test('Chip hoa tiêu step 1 (time) works for an under-18 guest: the guard gives leftMs, the frame passes guestAge', () => {
+    // An under-18 guest is "minor" in the guard, so leftMs() is a number and earlyStep sees the limit.
+    const guard = read('src/components/play/use-time-guard.ts');
+    assert.match(guard, /setMinor\(bandIsMinor\(band\)\)/);
+    assert.match(guard, /const leftMs = useCallback\(\(\): number \| null => \{\s*if \(!minor \|\| !base\.current\) return null;/);
+    assert.match(guard, /const guestAge = userId \? null : guestAgeForNavigator\(band\);/);
+    const frame = read('src/app/play/[id]/play-game-frame.tsx');
+    assert.match(frame, /knownAge\(birthYear == null \? null : safeAge\(birthYear\), guard\.guestAge\)/);
+    assert.match(frame, /breakDue: guard\.state\.kind === 'nudge'/);
+    const round = { score: 48, best: 50, previousBest: 50, personalBest: false };
+    assert.equal(earlyStep({ round, time: { hit: false, leftMs: 5 * MIN, continuousMs: 0, breakDue: false } })?.kind, 'limit', 'under-18 guest near the limit');
+    assert.equal(earlyStep({ round, time: { hit: true, leftMs: 0, continuousMs: 0, breakDue: false } })?.kind, 'limitHit');
+    assert.equal(earlyStep({ round, time: { hit: false, leftMs: null, continuousMs: 0, breakDue: true } })?.kind, 'rest', 'unknown-age guest with the eye-rest line');
+});
+
+test('one ask per card: a round that asks the age shows no Chip hoa tiêu line', () => {
+    const card = read('src/components/play/result-card.tsx');
+    assert.match(card, /const nav = props\.ageAsk \? null : \(props\.navigator \?\? null\);/);
+    assert.match(card, /\{nav \? \(\s*<ChipNavigator/);
+});
+
 // ─── 2. Never sent ──────────────────────────────────────────────────────────
 
 test('reading and writing the band makes no request of any kind', () => {
@@ -197,8 +232,9 @@ test('the guest-age module and its sheet contain no network or tracking code', (
 test('the session asks at the round\'s end and records nothing about it', () => {
     const code = read('src/components/play/use-play-session.ts');
     const start = code.indexOf('// D3b:');
-    const end = code.indexOf('let saveShowing', start);
-    assert.ok(start > 0 && end > start, 'the D3b block sits in finishRound, before the save prompt');
+    const end = code.indexOf('setResult({', start);
+    assert.ok(start > 0 && end > start, 'the D3b block sits in finishRound, before the card opens');
+    assert.ok(code.indexOf('let saveShowing', end) > end, 'and before the save prompt');
     const block = code.slice(start, end);
     assert.doesNotMatch(block, /track\(|record\(|fetch\(/, 'no event and no request around the age question');
     assert.ok(code.indexOf('const finishRound') < start, 'asked only when a round has ended');

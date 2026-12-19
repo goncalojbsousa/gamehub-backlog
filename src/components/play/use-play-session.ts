@@ -202,17 +202,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 bestsToday: r.day?.bests ?? 1,
             });
             newGameBonus.current = false;
-            setResult({
-                score,
-                best: r.stat?.bestScore ?? null,
-                previousBest: r.previousBest,
-                // A first round of 0 points is no record to cheer (tester report 2026-12).
-                personalBest: score !== null && r.personalBest && !(scoreOrder === 'DESC' && score === 0 && r.previousBest === null),
-                xp,
-            });
-            track('result_card_view', { gameSlug, isBest: beatPreviousBest });
-
-            // D3b: a guest's age band, asked at this break when due. Read and written on
+            // D3b: a guest's age band, asked at this break when due. Decided before the card
+            // opens, so the card never shows Chip hoa tiêu's line and the question together. Read and written on
             // this device only; no event, no outbox, no request carries it.
             let ageShowing = false;
             if (identityKind !== null && identityKind !== 'account') {
@@ -230,6 +221,16 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                     /* the question is optional */
                 }
             }
+
+            setResult({
+                score,
+                best: r.stat?.bestScore ?? null,
+                previousBest: r.previousBest,
+                // A first round of 0 points is no record to cheer (tester report 2026-12).
+                personalBest: score !== null && r.personalBest && !(scoreOrder === 'DESC' && score === 0 && r.previousBest === null),
+                xp,
+            });
+            track('result_card_view', { gameSlug, isBest: beatPreviousBest });
 
             let saveShowing = ageShowing;
             if (identityKind === 'guest' && !ageShowing) {
