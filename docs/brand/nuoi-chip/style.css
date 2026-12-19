@@ -1,0 +1,57 @@
+/* Bản phác "Nuôi Chíp" (docs/nghiep-vu/45-nuoi-chip.md). HTML tĩnh, không phải mã app. */
+:root {
+    --bg: #f3f4f8;
+    --card: #ffffff;
+    --ink: #1e1b4b;
+    --muted: #5b5f77;
+    --line: #e3e5ee;
+    --accent: #2563eb;
+    --orange: #f97316;
+    --cream: #fff7ed;
+    --gold: #fbbf24;
+    --green: #16a34a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+    font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+.page { width: 100%; max-width: 1680px; margin: 0 auto; padding: 0 16px 24px; }
+@media (min-width: 1024px) { .page { padding: 0 24px 32px; } }
+
+/* Thanh trên */
+.nav { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; }
+.logo b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 14px; }
+.search { flex: 1; max-width: 520px; height: 40px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: center; padding: 0 14px; color: var(--muted); font-size: 14px; }
+.nav .xp { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+@media (max-width: 639px) { .search { display: none; } }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid var(--line); background: #f6f7fb; color: var(--ink); white-space: nowrap; }
+.btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--cream); color: #9a3412; }
+.muted { color: var(--muted); }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h2 { font-size: 18px; }
+
+/* Ô game giả */
+.tile { border-radius: 14px; aspect-ratio: 4 / 3; position: relative; overflow: hidden; }
+.tile::after { content: ""; position: absolute; inset: auto 10px 10px auto; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.35); }
+.tname { font-size: 13px; font-weight: 600; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g1 { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
+.g2 { background: linear-gradient(135deg, #34d399, #047857); }
+.g3 { background: linear-gradient(135deg, #fbbf24, #d97706); }
+.g4 { background: linear-gradient(135deg, #f472b6, #be185d); }
+.g5 { background: linear-gradient(135deg, #a3e635, #4d7c0f); }
+.g6 { background: linear-gradient(135deg, #38bdf8, #0e7490); }
+.g7 { background: linear-gradient(135deg, #fb923c, #c2410c); }
+.g8 { background: linear-gradient(135deg, #94a3b8, #334155); }
+
+.note { margin-top: 18px; padding: 10px 14px; border-radius: 12px; background: #fefce8; border: 1px dashed #eab308; font-size: 12.5px; color: #713f12; }
