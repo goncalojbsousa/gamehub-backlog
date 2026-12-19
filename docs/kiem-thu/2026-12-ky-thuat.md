@@ -6,7 +6,7 @@
 
 | Mức | Số lỗi | Đã sửa trong nhánh này | Còn mở |
 |---|---|---|---|
-| P0 (hỏng chức năng, lộ dữ liệu, bảo mật) | 3 | 3 | 0 |
+| P0 (hỏng chức năng, lộ dữ liệu, bảo mật) | 4 | 3 | 1 |
 | P1 (sai rõ trên điện thoại, trình duyệt phổ biến, API) | 11 | 2 | 9 |
 | P2 (nhỏ) | 33 | 2 | 31 |
 
@@ -15,8 +15,10 @@
 1. **API-1 (P0, đã sửa).** Có thể chiếm tài khoản qua liên kết Steam. Cookie `steam_link_user_id` chứa id thô, không ký. Kẻ xấu đặt cookie này bằng id của nạn nhân, đăng nhập bằng Steam của mình, và Steam đó được gắn vào tài khoản nạn nhân. Trang thật hiện **chưa bật Steam** (`/api/auth/providers` chỉ có Google và Discord), nên lỗi chưa khai thác được. Nếu bật Steam mà không có bản sửa thì khai thác được ngay.
 2. **API-2 (P0, đã sửa).** Hồ sơ riêng tư bị lộ danh sách game và số game theo trạng thái, kể cả hồ sơ của người dưới 18 tuổi. Chỉ cần biết `userId` là gọi được API, không cần đăng nhập.
 3. **API-3 (P0, đã sửa).** Tra theo tên đăng nhập trả về tên thật, bio, `role` và `id` của mọi hồ sơ, kể cả hồ sơ riêng tư. `id` lấy được ở đây là đầu vào cho API-1 và API-2.
-4. **DB-4 (P1).** `prisma/schema.prisma` lệch xa các migration. Nếu ai đó chạy `prisma migrate dev` hay `prisma db push` lên Supabase thì sẽ **xoá bảng `JourneyMomentSeen`** và **37 khoá ngoại**.
-5. **K-1 (P1).** Trang chủ trên máy tính bị dịch chuyển bố cục (CLS 0,25) khi cuộn tới kệ "Rèn trí nhớ và logic", vì thẻ game nhảy sang phải một ô. Ngưỡng tốt là < 0,1.
+4. **EMB-1 (P0, chưa sửa, cần quyết).** Khoảng 53% kho (1.148/2.177 game) chạy trong khung `play.gamepix.com`. Khung này nạp Google Tag Manager (`GTM-K7CPNRZ`) ngay khi mở, và nạp iubenda với `countryDetection` (chỉ hỏi đồng ý ở EU và Mỹ). Người chơi Việt Nam, kể cả trẻ em, có thể bị theo dõi trước khi đồng ý: ngược luật A7. Xem mục 5b. Lỗi do Đội Game thủ phát hiện, Đội Kỹ thuật xác minh từ mã.
+5. **DB-4 (P1).** `prisma/schema.prisma` lệch xa các migration. Nếu ai đó chạy `prisma migrate dev` hay `prisma db push` lên Supabase thì sẽ **xoá bảng `JourneyMomentSeen`** và **37 khoá ngoại**.
+
+Lỗi P1 tiếp theo: **K-1**, trang chủ trên máy tính bị dịch chuyển bố cục (CLS 0,25) khi cuộn.
 
 **Cần PM hoặc chủ dự án quyết:** xem mục 9.
 
@@ -37,7 +39,7 @@
 | `rm -rf .next/types && npx tsc --noEmit` | đạt (26 s) | đạt |
 | `npm run lint` | đạt, 0 cảnh báo | đạt |
 | `npm run test:db` | đạt: 84 migration, 54/54 file SQL | đạt |
-| `npm run test:player` | đạt: 744/744 ca | đạt: 753/753 ca (thêm 9 ca) |
+| `npm run test:player` | đạt: 744/744 ca | đạt: 753/753 ca (thêm 9 ca); sau khi gộp main mới (PR #209): 762/762 |
 | `npm run build` | đạt (1 phút 53 giây). Có 28 lỗi Prisma `DATABASE_URL` lúc dựng trang tĩnh, bình thường khi không có DB | đạt |
 | `npm run perf:budget` | đạt, cả 32 trang dưới ngưỡng | đạt, không trang nào tăng |
 | `MOBILE_BASE=http://localhost:3005 npm run test:mobile` | đạt: 119/119 ca (4 phút 23 giây, Chromium) | đạt: 125/125 ca. Thêm `/playground` và `/playground/box-puzzle`; trước khi sửa K-9, test của `/playground/box-puzzle` đỏ |
@@ -107,6 +109,47 @@ Gồm 75 trang trong `src/app`, kèm vài biến thể (`/games?category=…`, m
   - khi giả lập ẩn tab, nội dung chữ của 19/20 game đứng yên;
   - snow-plow vẫn tăng điểm của máy chơi cùng. Lý do: giả lập không dừng được `requestAnimationFrame`. Trên trình duyệt thật, khi tab bị ẩn thì `requestAnimationFrame` dừng, nên không tính đây là lỗi. Cần thử lại trên máy thật.
 
+## 5b. Game bên thứ ba: theo dõi trong khung game (EMB-1)
+
+Đội Game thủ báo: không chơi thật được game GamePix vì máy thử bị chặn `games.builds.gamepix.com`. Khung GamePix tải Google Tag Manager và iubenda, rồi hiện màn chờ "TenTrix · OK, PLAY NOW!". Phần dưới là những gì kiểm được mà không cần chơi.
+
+### Kiểm từ mã và cấu hình
+
+| Hạng mục | Hiện trạng | Nhận xét |
+|---|---|---|
+| Nguồn game | `src/data/playcombo-games.json`: 1.148 game `play.gamepix.com/<slug>/embed?sid=…`, 593 game `html5.gamemonetize.co`, 435 game `cdn.htmlgames.com` | Khoảng 99% kho chạy mã của bên thứ ba |
+| Khung nhúng | `src/app/play/[id]/play-game-frame.tsx:637`, mỗi trang một iframe, chỉ tải khi mở `/play/[id]` | Đúng skill `game9k-fast-load` |
+| `sandbox` | `src/lib/player/sandbox.ts`: game ở origin khác nhận `allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock allow-same-origin` | Game **không** đọc được cookie hay storage của Game9K (origin khác). Nhưng sandbox **không chặn** khung tải script và gửi request ra ngoài, nên GTM vẫn chạy |
+| `allow` | `autoplay; fullscreen; gamepad; microphone; accelerometer; gyroscope` | Header `Permissions-Policy: microphone=()` đã tắt micro cho mọi khung, nên `microphone` ở đây vô tác dụng. **Cảm biến chuyển động** (accelerometer, gyroscope) được giao cho mọi game bên thứ ba; đây là nguồn dữ liệu lấy dấu vân tay máy (fingerprinting) |
+| `referrerPolicy` | `no-referrer-when-downgrade` | Gửi **cả URL** trang Game9K (đường dẫn và query) cho GamePix, GameMonetize, htmlgames. Hiện URL `/play/[id]` không chứa dữ liệu cá nhân, nhưng nên giới hạn thành `strict-origin-when-cross-origin` (chỉ gửi `https://game9k.com/`). GamePix vẫn biết site nhúng là game9k.com |
+| CSP | Trang Game9K không có CSP (SEC-1) | Kể cả khi có, CSP của trang cha **không quản được** script bên trong iframe khác origin; chỉ giới hạn được `frame-src` |
+| Trang nhúng GamePix | Một GET tới `play.gamepix.com/2048-blocks-destruction/embed?sid=NNO65` (19/12/2026): HTML 10,8 kB, nạp `cdn.iubenda.com/cs/iubenda_cs.js`, `safe-tcf-v2.js`, `gpp/stub.js`, `cs.iubenda.com/sync/1944774.js`. Đoạn GTM `GTM-K7CPNRZ` (layer `dataLayerGPX`) chèn `gtm.js` **ngay khi tải trang, không chờ đồng ý**. Cấu hình iubenda có `countryDetection: true`, `googleEnableAdvertiserConsentMode: true` | Với `countryDetection`, banner đồng ý thường chỉ hiện ở nơi luật buộc (EU, Mỹ…). Ở Việt Nam có thể **không có banner** mà GTM vẫn chạy. Những gì GTM nạp tiếp (Analytics, quảng cáo) phải xem trên máy thật |
+| Trang nhúng GameMonetize | Ví dụ `html5.gamemonetize.co/mzfa4j7…/`: nạp `h5gamessdk.yyggames.com/sdk/YYGGames.js` | SDK của nhà phát hành, thường kèm quảng cáo. Cần xem trên máy thật |
+| Trang nhúng htmlgames | Ví dụ `cdn.htmlgames.com/…/index.html`: chỉ `js/ThirdParty.js`, `js/game.js` | Chưa thấy theo dõi trong HTML; cần đọc `ThirdParty.js` trên máy thật |
+| Lọc game bài | Ví dụ trên là "Alhambra Solitaire" (`id: alhambrasoli`, category `cards`), vẫn nằm trong JSON và `play-ids.json`. Trang thật `/play/alhambrasoli` trả trang "Không tìm thấy", tức bộ lọc `tools/catalog/block.mjs` đã chặn đúng luật A1 | Mã trả vẫn là 200 (soft-404, xem K-3) |
+
+### Cần kiểm trên máy thật (mạng mở, điện thoại và máy tính, tại Việt Nam)
+
+1. **Trước khi bấm gì:** mở `/play/<game GamePix>` với DevTools → Network, lọc `google|doubleclick|gtm|iubenda|facebook`. Ghi những request đi trước mọi lần chạm, nhất là `collect` của Analytics và quảng cáo.
+2. **Banner đồng ý:** iubenda có hiện banner ở Việt Nam không. Bấm "Từ chối" thì GTM còn gửi gì nữa không.
+3. **Cookie:** xem Application → Cookies của khung `play.gamepix.com` (`_ga`, `_gid`, IDE…), có bị phân vùng (partitioned) trên Safari và Chrome không.
+4. **Màn chờ "OK, PLAY NOW!":** đó là quảng cáo xen (interstitial), màn đồng ý hay màn tải của GamePix. Nếu là quảng cáo trước lượt đầu thì ngược skill `game9k-fast-load` mục 4.
+5. **GameMonetize và htmlgames:** lặp lại bước 1–4 cho mỗi nhà, mỗi nhà vài game.
+6. **Tài khoản dưới 18 tuổi** đi đúng các bước trên: hiện chưa có gì khác biệt cho trẻ em.
+
+### Đề xuất (cần chủ dự án chọn; tôi chưa sửa gì trong nhánh này)
+
+| # | Cách | Hiệu quả | Giá phải trả |
+|---|---|---|---|
+| 1 | **Ngay, nhỏ:** `referrerPolicy="strict-origin-when-cross-origin"` và bỏ `microphone; accelerometer; gyroscope` khỏi `allow`, chỉ bật cảm biến cho game khai cần | Bớt rò URL và dấu vân tay máy | Rủi ro thấp; cần thử vài game GamePix để chắc `sid` vẫn nhận |
+| 2 | **Cổng theo tuổi:** người dưới 18 và khách chưa rõ tuổi chỉ được chơi game "sạch": game tự làm `public/g/`, studio tự host ở tên miền riêng (doc 25), và nhà phát hành đã kiểm không theo dõi. Game GamePix và GameMonetize ẩn với nhóm này | Đúng tinh thần luật A7 với trẻ em | Kho cho trẻ em và khách nhỏ đi nhiều. Ảnh hưởng thẳng tới P3 "một chạm là chơi" nếu áp cho cả khách |
+| 3 | **Màn báo trước khi tải khung bên thứ ba** (một chạm, nhớ lựa chọn): "Game này do GamePix cung cấp và có thể dùng cookie của họ". Người lớn bấm thì tải iframe | Có đồng ý trước khi theo dõi | Thêm một chạm trước khi chơi, ngược P3 |
+| 4 | **Xin nhà phát hành bản nhúng không theo dõi** (tham số kids hay no-tracking trong hợp đồng `sid`), rồi kiểm lại bằng bước 1 | Giải quyết tận gốc nếu họ có | Phụ thuộc đối tác |
+| 5 | **Thuộc tính `credentialless` trên iframe** (Chrome, Edge) | Khung không dùng được cookie có sẵn, nên khó theo dõi qua nhiều site | Không có trên Safari và iPhone; GTM vẫn chạy. Chỉ là lớp phụ |
+| 6 | **Tự host bản build** của game có giấy phép cho phép (ví dụ game mã nguồn mở) trên tên miền riêng có CSP chặt | Cách ly hoàn toàn | Tốn công, cần giấy phép từng game |
+
+Đề xuất của Đội Kỹ thuật: làm (1) ngay sau khi thử trên máy thật. Cho trẻ em và tài khoản dưới 18: (2), cộng (4) với GamePix. Cho người lớn: giữ như hiện tại nếu luật sư xác nhận trách nhiệm thuộc nhà phát hành; nếu không thì dùng (3). Đây là quyết định sản phẩm và pháp lý (`docs/nghiep-vu/47-luat-du-lieu-ca-nhan-2026.md`).
+
 ## 6. Bảng lỗi
 
 ### P0
@@ -116,6 +159,7 @@ Gồm 75 trang trong `src/app`, kèm vài biến thể (`/games?category=…`, m
 | API-1 | Chiếm tài khoản qua liên kết Steam | (1) Lấy `id` của nạn nhân qua `GET /api/user/getUserByUsername?username=<tên>`. (2) Trong trình duyệt của mình, đặt cookie `steam_link_user_id=<id nạn nhân>`. (3) Đăng nhập bằng Steam của mình, gọi `POST /api/user/completeSteamLink`; callback `signIn` cũng đọc cookie này. (4) Đăng nhập lại bằng Steam: vào tài khoản nạn nhân | Mong đợi: chỉ gắn Steam vào tài khoản đã bấm "Liên kết Steam". Thực tế: gắn vào bất kỳ id nào nằm trong cookie | `src/app/api/user/completeSteamLink/route.ts`, `src/lib/auth/authConfig.ts`, `src/app/api/auth/link/steam/route.ts` | **Đã sửa.** Cookie mới là `id.hạn.HMAC-SHA256(AUTH_SECRET)`, sống 10 phút, chỉ `/api/auth/link/steam` tạo được (`src/lib/auth/steam-link.ts`). Test: `tests/player/steam-link.test.ts` |
 | API-2 | Lộ danh sách game của hồ sơ riêng tư hoặc dưới 18 tuổi | `curl "/api/profile/getInitialData?userId=<id>"` và `curl "/api/game/getAllGameStatusByUserId?userId=<id>&status=all&page=1"`, không cookie | Mong đợi: 404 nếu trang `/user/[username]` cũng không cho xem. Thực tế: 200, trả cả danh sách | `src/app/api/profile/getInitialData/route.ts`, `src/app/api/game/getAllGameStatusByUserId/route.ts` | **Đã sửa.** Dùng chung luật với trang (`src/lib/auth/profile-visibility.ts`). Test: `tests/player/api-guards.test.ts` |
 | API-3 | Tra theo tên đăng nhập lộ tên thật, bio, `role` | `curl "/api/user/getUserByUsername?username=<tên>"` và `/api/user/getUserData?username=<tên>` | Mong đợi: hồ sơ riêng tư chỉ trả tên đăng nhập và ảnh, không bao giờ trả `role`. Thực tế: trả đủ | `src/app/api/user/getUserByUsername/route.ts`, `src/app/api/user/getUserData/route.ts` | **Đã sửa.** Thêm: thiếu `username` trả 400 thay vì 401; không tìm thấy trả 404 thay vì 200 `null`. Hai route này không còn chỗ nào trong app gọi, nên có thể cân nhắc xoá |
+| EMB-1 | Khung game GamePix (khoảng 53% kho) nạp Google Tag Manager và iubenda ngay khi mở, chưa có đồng ý; ở Việt Nam có thể không hiện banner. Có thể ngược luật A7, nhất là với trẻ em | Mục 5b: một GET tới trang nhúng GamePix và đọc HTML; Đội Game thủ thấy GTM, iubenda và màn "OK, PLAY NOW!" | Không theo dõi trước khi đồng ý; không bao giờ với trẻ em | `src/app/play/[id]/play-game-frame.tsx`, `src/lib/player/sandbox.ts`, `src/data/playcombo-games.json` | **Chưa sửa, cần quyết** (mục 9). Cần kiểm trên máy thật |
 
 ### P1
 
@@ -266,6 +310,7 @@ Mục 4 là quyết định chính sách. Snow-plow dùng Supabase Realtime vớ
 6. **K-1:** chấp nhận bỏ việc sắp lại kệ theo sở thích sau khi mount (đổi lấy CLS tốt), hay sắp trên server bằng cookie.
 7. **API-9:** tài khoản bị khoá có còn được đăng nhập và chơi không, hay chỉ bị chặn viết.
 8. **Steam:** trước khi bật Steam trên production, phải gộp bản sửa API-1.
+9. **Game bên thứ ba và theo dõi (EMB-1, mục 5b):** chọn cách cho trẻ em và khách (cổng theo tuổi, màn báo trước, xin GamePix bản không theo dõi). Cho phép Đội Kỹ thuật làm ngay đề xuất (1) (giới hạn referrer, bỏ quyền cảm biến) sau khi thử trên máy thật.
 
 ## 10. Chưa kiểm được
 
@@ -273,4 +318,5 @@ Mục 4 là quyết định chính sách. Snow-plow dùng Supabase Realtime vớ
 - **WebKit (iPhone):** máy chạy thử chỉ có Chromium; CI `mobile.yml` chạy WebKit.
 - **`/game/[slug]`:** cần IGDB.
 - **Quyền thật trên Supabase** (default privileges, pg_graphql, Advisor) và checksum `_prisma_migrations`: không được kết nối.
+- **Game GamePix, GameMonetize, htmlgames chạy thật:** máy thử bị chặn host build của nhà phát hành (mục 5b liệt kê các bước cần làm trên máy thật).
 - **Tạm dừng khi ẩn tab trên máy thật:** trình duyệt tự động không ẩn tab thật được.
