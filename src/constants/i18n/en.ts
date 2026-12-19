@@ -4742,9 +4742,9 @@ const en: Catalogue = {
     "j3.err.retry":
         "Try again",
     "j3.home.title":
-        "You and Chip aboard the Chestnut",
+        "You and Chip aboard 9KShip",
     "j3.home.titleEarth":
-        "Build the Chestnut ship with Chip",
+        "Build Earth with Chip",
     "j3.home.line":
         "Stage {n}/{total} · {stage}",
     "j3.home.fresh":

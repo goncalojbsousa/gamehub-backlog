@@ -4742,9 +4742,9 @@ const ru: Catalogue = {
     "j3.err.retry":
         "Повторить",
     "j3.home.title":
-        "Вы и Чип на корабле «Каштан»",
+        "Вы и Чип на борту 9KShip",
     "j3.home.titleEarth":
-        "Строим корабль «Каштан» вместе с Чипом",
+        "Строим Землю вместе с Чипом",
     "j3.home.line":
         "Этап {n}/{total} · {stage}",
     "j3.home.fresh":
