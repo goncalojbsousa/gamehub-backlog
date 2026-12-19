@@ -20,6 +20,8 @@ const C = {
     coral: '#FB7185', // cheeks, mouth, flame
     night: '#1E1B4B', // outline, eyes, nose
 };
+/** What changes between members of Chíp's family (docs/nghiep-vu/42): fur and scarf colour. */
+const F = { fur: C.orange, scarf: C.blue };
 const SW = 3.2; // outline width in a 200-unit box
 const ol = `stroke="${C.night}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"`;
 
@@ -41,7 +43,7 @@ function ear(side) {
     const iA = shrink(A, 0.55), iB = shrink(B, 0.55), iT = shrink(T, 0.5);
     const P = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
     return [
-        `<path d="M${P(A)}Q${P(lerp(A, T, 0.5))} ${P(T)}Q${P(lerp(B, T, 0.45))} ${P(B)}Z" fill="${C.orange}" ${ol}/>`,
+        `<path d="M${P(A)}Q${P(lerp(A, T, 0.5))} ${P(T)}Q${P(lerp(B, T, 0.45))} ${P(B)}Z" fill="${F.fur}" ${ol}/>`,
         `<path d="M${P(iA)}Q${P(lerp(iA, iT, 0.5))} ${P(iT)}Q${P(lerp(iB, iT, 0.5))} ${P(iB)}Z" fill="${C.cream}"/>`,
         `<path d="M${P(a)}Q${P(lerp(a, T, 0.5))} ${P(T)}Q${P(lerp(b, T, 0.5))} ${P(b)}Q${P(lerp(a, b, 0.5).map((v, i) => v + (i ? 2 : 0)))} ${P(a)}Z" fill="${C.brown}" ${ol}/>`,
     ].join('');
@@ -81,7 +83,7 @@ function head(mood = 'smile') {
     return [
         ear(-1),
         ear(1),
-        `<path d="${skull}" fill="${C.orange}"/>`,
+        `<path d="${skull}" fill="${F.fur}"/>`,
         `<path d="${mask}" fill="${C.cream}"/>`,
         `<path d="${skull}" fill="none" ${ol}/>`,
         // cream brow spots: a little Game9K mark of their own, no other fox has them
@@ -98,22 +100,22 @@ function head(mood = 'smile') {
 // ---------------------------------------------------------------- scarf, body, limbs
 function scarf({ tail = true } = {}) {
     return [
-        tail ? `<path d="M124 130L138 166L124 170L114 136Z" fill="${C.blue}" ${ol}/>` : '',
-        `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" fill="${C.blue}" ${ol}/>`,
+        tail ? `<path d="M124 130L138 166L124 170L114 136Z" fill="${F.scarf}" ${ol}/>` : '',
+        `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" fill="${F.scarf}" ${ol}/>`,
         `<path d="${star(80, 136, 7.5)}" fill="${C.gold}" stroke="${C.night}" stroke-width="1.8" stroke-linejoin="round"/>`,
     ].join('');
 }
 
 function limb(x1, y1, x2, y2, cx, cy) {
     const d = cx === undefined ? `M${x1} ${y1}L${x2} ${y2}` : `M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`;
-    return `<path d="${d}" stroke="${C.night}" stroke-width="${15 + SW * 2}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${C.orange}" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="${x2}" cy="${y2}" r="8.6" fill="${C.brown}" ${ol}/>`;
+    return `<path d="${d}" stroke="${C.night}" stroke-width="${15 + SW * 2}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${F.fur}" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="${x2}" cy="${y2}" r="8.6" fill="${C.brown}" ${ol}/>`;
 }
 
 function tailShape() {
     // One big fluffy tail, behind the body on the viewer's right, tip curling up.
     const body = `M118 172C150 182 186 162 186 124C186 106 176 94 166 96C158 98 158 108 162 118C166 138 150 156 122 158Z`;
     const tip = `M186 124C186 106 176 94 166 96C158 98 158 108 162 118C168 116 176 116 186 124Z`;
-    return `<path d="${body}" fill="${C.orange}" ${ol}/><path d="${tip}" fill="${C.cream}" ${ol}/>`;
+    return `<path d="${body}" fill="${F.fur}" ${ol}/><path d="${tip}" fill="${C.cream}" ${ol}/>`;
 }
 
 const ARMS = {
@@ -133,7 +135,7 @@ function body(pose) {
               : `${limb(88, 170, 86, 190)}${limb(112, 170, 114, 190)}`;
     return [
         legs,
-        `<ellipse cx="100" cy="156" rx="34" ry="30" fill="${C.orange}" ${ol}/>`,
+        `<ellipse cx="100" cy="156" rx="34" ry="30" fill="${F.fur}" ${ol}/>`,
         `<ellipse cx="100" cy="162" rx="20" ry="21" fill="${C.cream}"/>`,
     ].join('');
 }
@@ -155,7 +157,7 @@ function fox(pose = 'stand', mood) {
         return `<g transform="translate(0 10)">${[
             body('sleep'),
             `<g transform="rotate(-10 100 130)">${head('sleep')}${scarf({ tail: false })}</g>`,
-            `<path d="M40 180C46 158 82 156 112 166C140 174 166 170 176 156C182 170 170 194 132 194C90 196 50 196 40 180Z" fill="${C.orange}" ${ol}/>`,
+            `<path d="M40 180C46 158 82 156 112 166C140 174 166 170 176 156C182 170 170 194 132 194C90 196 50 196 40 180Z" fill="${F.fur}" ${ol}/>`,
             `<path d="M40 180C42 170 52 164 64 166C58 174 56 184 60 194C48 192 40 188 40 180Z" fill="${C.cream}" ${ol}/>`,
         ].join('')}</g>${extras('sleep')}`;
     }
@@ -167,80 +169,217 @@ function portrait(mood = 'smile') {
     return `${scarf({ tail: false })}${head(mood)}`;
 }
 
-// ---------------------------------------------------------------- the ship "Hạt Dẻ"
+// ---------------------------------------------------------------- Chíp's vehicles
+const STEEL = '#E2E8F0', STEEL_DARK = '#CBD5E1', SLATE = '#64748B', GLASS = '#DBEAFE', SNOW = '#F8FAFC';
+const label9k = (x, y, size, fill) =>
+    `<text x="${x}" y="${y}" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="${size}" text-anchor="middle" fill="${fill}">9K</text>`;
+/** Chíp's head and scarf, centred on (cx, cy) at scale k (for windows and driver's seats). */
+const pilotHead = (cx, cy, k, mood = 'happy') => `<g transform="translate(${(cx - 100 * k).toFixed(1)} ${(cy - 80 * k).toFixed(1)}) scale(${k})">${portrait(mood)}</g>`;
+
 /**
- * A chestnut-shaped capsule: glossy brown cap, pale base (as a real chestnut), Chíp-blue
- * window ring, the old robot Chíp's gold orbit ring round its middle and gold star on the
- * antenna. `stage` 1 = still being built on Earth (no ring, scaffold), ≥2 = flying.
+ * 9KShip: a short, chubby reusable rocket of Game9K's own design (inspiration: modern
+ * reusable rockets, nothing copied): brushed-steel body, orange nose and band in Chíp's
+ * colour, "9K" on the side, one round porthole with Chíp inside, three rounded blue fins
+ * that double as landing legs, the brand's gold star on the nose.
  */
-function ship({ pilot = true, flying = true, built = true, mood = 'happy' } = {}) {
-    const hull = `M100 26C112 26 116 36 120 44C158 56 176 92 170 126C164 162 136 182 100 182C64 182 36 162 30 126C24 92 42 56 80 44C84 36 88 26 100 26Z`;
-    const base = `M34 140C48 150 74 156 100 156C126 156 152 150 166 140C158 166 132 182 100 182C68 182 42 166 34 140Z`;
-    const ringBack = `<path d="M10 136A92 22 0 0 1 190 136" transform="rotate(-8 100 136)" stroke="${C.gold}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-    const ringFront = `<g transform="rotate(-8 100 136)"><path d="M190 136A92 22 0 0 1 10 136" stroke="${C.night}" stroke-width="${7 + SW * 2}" fill="none" stroke-linecap="round"/><path d="M190 136A92 22 0 0 1 10 136" stroke="${C.gold}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="52" cy="155" r="5" fill="${C.cream}" ${ol}/><circle cx="148" cy="156" r="5" fill="${C.cream}" ${ol}/></g>`;
+function ship9k({ pilot = true, flying = true, mood = 'happy' } = {}) {
+    const body = `M100 12C126 26 140 64 140 112L140 158C140 170 124 178 100 178C76 178 60 170 60 158L60 112C60 64 74 26 100 12Z`;
     const flame = flying
-        ? `<path d="M84 178Q100 214 116 178Q108 186 100 184Q92 186 84 178Z" fill="${C.coral}" ${ol}/><path d="M92 182Q100 202 108 182Q100 186 92 182Z" fill="${C.gold}"/>`
-        : `<path d="M60 168L48 194M140 168L152 194M100 182L100 196" stroke="${C.blue}" stroke-width="5" stroke-linecap="round"/><path d="M40 194H60M140 194H160M92 196H108" stroke="${C.blue}" stroke-width="5" stroke-linecap="round"/>`;
+        ? `<path d="M82 190Q100 238 118 190Q100 198 82 190Z" fill="${C.coral}" ${ol}/><path d="M90 192Q100 220 110 192Q100 196 90 192Z" fill="${C.gold}"/>`
+        : `<ellipse cx="34" cy="186" rx="12" ry="4" fill="${C.night}"/><ellipse cx="166" cy="186" rx="12" ry="4" fill="${C.night}"/>`;
+    const glass = `<circle cx="100" cy="84" r="24" fill="${GLASS}"/>`;
     const window = pilot
-        ? `<clipPath id="win"><circle cx="100" cy="104" r="36"/></clipPath><circle cx="100" cy="104" r="36" fill="#DBEAFE"/><g clip-path="url(#win)"><g transform="translate(46 74) scale(0.54)">${portrait(mood)}</g></g><path d="M78 84A30 30 0 0 1 104 74" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8"/>`
-        : `<circle cx="100" cy="104" r="36" fill="#DBEAFE"/><path d="M78 84A30 30 0 0 1 104 74" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9"/>`;
+        ? `<clipPath id="port"><circle cx="100" cy="84" r="24"/></clipPath>${glass}<g clip-path="url(#port)">${pilotHead(100, 90, 0.36, mood)}</g>`
+        : glass;
     return [
-        built ? ringBack : '',
         flame,
-        `<path d="${hull}" fill="${C.brown}"/>`,
-        `<path d="${base}" fill="${C.cream}"/>`,
-        `<path d="M56 64C64 56 76 52 84 52" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.35"/>`,
-        `<path d="${hull}" fill="none" ${ol}/>`,
-        `<path d="M100 26L100 12" stroke="${C.night}" stroke-width="4" stroke-linecap="round"/>`,
-        `<path d="${star(100, 9, 8)}" fill="${C.gold}" stroke="${C.night}" stroke-width="1.8" stroke-linejoin="round"/>`,
+        `<path d="M82 176L78 190L122 190L118 176Z" fill="${SLATE}" ${ol}/>`,
+        `<path d="M62 126C44 138 34 160 32 184L62 168Z" fill="${C.blue}" ${ol}/>`,
+        `<path d="M138 126C156 138 166 160 168 184L138 168Z" fill="${C.blue}" ${ol}/>`,
+        `<path d="${body}" fill="${STEEL}"/>`,
+        `<path d="M120 30C134 56 140 84 140 112L140 158C140 166 134 172 126 175C130 150 130 80 120 30Z" fill="${STEEL_DARK}"/>`,
+        `<path d="M100 12C112 19 121 30 128 44C118 40 110 38 100 38C90 38 82 40 72 44C79 30 88 19 100 12Z" fill="${C.orange}"/>`,
+        `<path d="M60 138Q100 146 140 138L140 150Q100 158 60 150Z" fill="${C.orange}"/>`,
+        `<path d="M70 60C72 52 76 46 80 42" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>`,
+        `<path d="${body}" fill="none" ${ol}/>`,
+        label9k(100, 132, 22, C.night),
         window,
-        `<circle cx="100" cy="104" r="36" fill="none" stroke="${C.blue}" stroke-width="8"/>`,
-        `<circle cx="100" cy="104" r="40.5" fill="none" stroke="${C.night}" stroke-width="${SW}"/>`,
-        built
-            ? ringFront
-            : `<g transform="rotate(-8 100 136)"><path d="M190 136A92 22 0 0 1 10 136" stroke="${C.gold}" stroke-width="4" fill="none" stroke-dasharray="6 9" stroke-linecap="round"/></g>`,
+        `<path d="M86 72A18 18 0 0 1 102 66" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9"/>`,
+        `<circle cx="100" cy="84" r="24" fill="none" stroke="${C.blue}" stroke-width="6"/>`,
+        `<circle cx="100" cy="84" r="27.5" fill="none" stroke="${C.night}" stroke-width="${SW}"/>`,
+        `<path d="M95 152L105 152L104 188L96 188Z" fill="${C.blue}" ${ol}/>`,
+        `<path d="M100 12L100 2" stroke="${C.night}" stroke-width="3.5" stroke-linecap="round"/>`,
+        `<path d="${star(100, -2, 6.5)}" fill="${C.gold}" stroke="${C.night}" stroke-width="1.6" stroke-linejoin="round"/>`,
     ].join('');
 }
 
-/** Chíp beside the half-built ship on a slice of Earth (stage 1). */
+/** 9KCar: Chíp's little six-wheeled rover for the ground (Earth, then every landing). */
+function car9k({ mood = 'happy' } = {}) {
+    const wheel = (x, y, r, far) =>
+        far ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${SLATE}" ${ol}/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.night}"/><circle cx="${x}" cy="${y}" r="${r * 0.42}" fill="${STEEL_DARK}"/>`;
+    return [
+        // far side: three wheels peeking out, so there are six in all
+        wheel(88, 122, 15, true), wheel(144, 122, 15, true), wheel(196, 118, 13, true),
+        // solar panel and antenna behind the seat
+        `<path d="M150 70L152 50" stroke="${C.night}" stroke-width="4"/><path d="M128 50L182 42L184 52L130 60Z" fill="#1E3A8A" ${ol}/><path d="M146 48L148 58M164 45L166 55" stroke="${GLASS}" stroke-width="2"/>`,
+        `<path d="M196 72L198 34" stroke="${C.night}" stroke-width="3.5" stroke-linecap="round"/><path d="${star(198, 30, 7)}" fill="${C.gold}" stroke="${C.night}" stroke-width="1.6" stroke-linejoin="round"/>`,
+        // roll bar behind Chíp
+        `<path d="M50 74L56 34Q58 28 64 28L104 28Q110 28 112 34L116 74" stroke="${C.night}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M50 74L56 34Q58 28 64 28L104 28Q110 28 112 34L116 74" stroke="${C.orange}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+        pilotHead(84, 48, 0.42, mood),
+        `<path d="M28 86Q28 72 42 72L178 72Q200 72 202 92L204 112Q204 124 192 124L40 124Q28 124 28 112Z" fill="${C.blue}"/>`,
+        `<path d="M28 98H203V107H28Z" fill="${C.orange}"/>`,
+        `<path d="M28 86Q28 72 42 72L178 72Q200 72 202 92L204 112Q204 124 192 124L40 124Q28 124 28 112Z" fill="none" ${ol}/>`,
+        `<circle cx="196" cy="90" r="5" fill="${C.gold}" ${ol}/>`,
+        label9k(160, 94, 17, '#fff'),
+        // near side: three wheels
+        wheel(58, 126, 19), wheel(114, 126, 19), wheel(170, 126, 19),
+    ].join('');
+}
+
+/** The snow plough: a small tracked tractor with a gold blade. Game9K's own design, not the game's model. */
+function plow9k({ mood = 'happy' } = {}) {
+    const flake = (x, y, r) => `<path d="M${x - r} ${y}H${x + r}M${x} ${y - r}V${y + r}M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x - r * 0.7} ${y + r * 0.7}L${x + r * 0.7} ${y - r * 0.7}" stroke="${C.blue}" stroke-width="2.2" stroke-linecap="round"/>`;
+    return [
+        // exhaust with a puff of steam
+        `<path d="M178 82V44" stroke="${C.night}" stroke-width="9" stroke-linecap="round"/><path d="M178 82V44" stroke="${SLATE}" stroke-width="4" stroke-linecap="round"/><circle cx="184" cy="28" r="9" fill="${SNOW}" ${ol}/><circle cx="198" cy="18" r="6" fill="${SNOW}" ${ol}/>`,
+        pilotHead(130, 50, 0.42, mood),
+        // windscreen in front of Chíp
+        `<path d="M92 84L100 40L110 40L106 84Z" fill="${GLASS}" opacity="0.85" ${ol}/>`,
+        `<path d="M62 84Q62 78 70 78L180 78Q190 78 190 88L190 124L62 124Z" fill="${C.blue}" ${ol}/>`,
+        `<path d="M62 100H190V108H62Z" fill="${C.orange}"/>`,
+        `<path d="M62 84Q62 78 70 78L180 78Q190 78 190 88L190 124L62 124Z" fill="none" ${ol}/>`,
+        label9k(150, 98, 16, '#fff'),
+        // tracks
+        `<rect x="54" y="118" width="142" height="38" rx="19" fill="${C.night}"/>`,
+        [72, 103, 134, 165].map((x) => `<circle cx="${x}" cy="137" r="10" fill="${STEEL_DARK}"/><circle cx="${x}" cy="137" r="3.5" fill="${C.night}"/>`).join(''),
+        // blade arm and curved gold blade
+        `<path d="M64 112L36 112" stroke="${C.night}" stroke-width="12" stroke-linecap="round"/><path d="M64 112L36 112" stroke="${SLATE}" stroke-width="6" stroke-linecap="round"/>`,
+        `<path d="M44 72Q16 108 32 156L48 156Q34 110 58 76Z" fill="${C.gold}" ${ol}/>`,
+        // snow pushed ahead
+        `<path d="M-6 158Q-4 136 10 138Q14 124 26 132Q34 126 36 142Q40 150 34 158Z" fill="${SNOW}" ${ol}/>`,
+        flake(14, 40, 7), flake(60, 22, 5), flake(212, 70, 6),
+    ].join('');
+}
+
+/** Stage 1 on the home card: Chíp in 9KCar on Earth, 9KShip waiting on its pad. */
 function earthScene() {
     return [
-        `<path d="M-10 200C10 168 190 168 210 200Z" fill="#22C55E"/>`,
-        `<path d="M-10 200C10 176 60 172 90 176C70 186 60 194 58 200Z" fill="#3B82F6"/>`,
-        `<path d="M-10 200C10 168 190 168 210 200" fill="none" ${ol}/>`,
-        `<g transform="translate(86 30) scale(0.66)">${ship({ pilot: false, flying: false, built: false })}</g>`,
-        `<g transform="translate(-6 42) scale(0.7)">${fox('wave')}</g>`,
+        `<g transform="translate(116 10) scale(0.36)">${ship9k({ pilot: false, flying: false })}</g>`,
+        `<path d="M-10 200C10 160 190 160 210 200Z" fill="#22C55E"/>`,
+        `<path d="M-10 200C10 168 60 164 92 168C70 180 60 192 58 200Z" fill="#3B82F6"/>`,
+        `<path d="M-10 200C10 160 190 160 210 200" fill="none" ${ol}/>`,
+        `<g transform="translate(-14 50) scale(0.82)">${car9k()}</g>`,
     ].join('');
+}
+
+// ---------------------------------------------------------------- Chíp's family (docs/nghiep-vu/42)
+function accessory(kind, color) {
+    const o = ol;
+    switch (kind) {
+        case 'glasses':
+            return `<circle cx="78" cy="82" r="14" fill="#fff" fill-opacity="0.18" stroke="${color}" stroke-width="4"/><circle cx="122" cy="82" r="14" fill="#fff" fill-opacity="0.18" stroke="${color}" stroke-width="4"/><path d="M92 80Q100 74 108 80" stroke="${color}" stroke-width="4" fill="none"/>`;
+        case 'beret':
+            return `<path d="M56 46Q96 4 148 40Q142 54 100 52Q64 54 56 46Z" fill="${color}" ${o}/><circle cx="104" cy="16" r="5" fill="${color}" ${o}/>`;
+        case 'hardhat':
+            return `<path d="M62 48Q62 14 100 12Q138 14 138 48Z" fill="${color}" ${o}/><path d="M100 13V46" stroke="${C.night}" stroke-width="3"/><rect x="50" y="46" width="100" height="9" rx="4.5" fill="${color}" ${o}/>`;
+        case 'cap':
+            return `<path d="M62 48Q66 14 100 12Q134 14 138 48Z" fill="${color}" ${o}/><path d="M128 42Q160 36 172 50Q150 54 126 52Z" fill="${color}" ${o}/><circle cx="100" cy="13" r="4" fill="${C.cream}" ${o}/>`;
+        case 'hairclip':
+            return `<path d="${star(136, 40, 13)}" fill="${color}" stroke="${C.night}" stroke-width="2.4" stroke-linejoin="round"/>`;
+        case 'beanie':
+        case 'pompom':
+            return `<path d="M58 54Q58 10 100 8Q142 10 142 54Z" fill="${color}" ${o}/><rect x="54" y="44" width="92" height="13" rx="6" fill="${color}" ${o}/><path d="M70 46V55M85 46V55M100 46V55M115 46V55M130 46V55" stroke="${C.night}" stroke-width="2" opacity="0.5"/>${kind === 'pompom' ? `<circle cx="100" cy="6" r="11" fill="${C.cream}" ${o}/>` : ''}`;
+        case 'chef':
+            return `<path d="M70 48V28Q54 14 72 6Q84 -8 102 2Q120 -8 132 8Q146 18 130 28V48Z" fill="#fff" ${o}/><path d="M70 40H130" stroke="${C.night}" stroke-width="2.4"/>`;
+        case 'bow':
+            return `<path d="M132 34L112 20L114 48Z" fill="${color}" ${o}/><path d="M132 34L152 20L150 48Z" fill="${color}" ${o}/><circle cx="132" cy="34" r="6" fill="${color}" ${o}/>`;
+        default:
+            return '';
+    }
+}
+
+const FAMILY = [
+    { id: 'ong-soi', name: 'Ông Sồi', fur: '#FDBA74', scarf: '#16A34A', acc: 'glasses', accColor: C.night, gen: 1 },
+    { id: 'ba-may', name: 'Bà Mây', fur: '#FDBA74', scarf: '#0EA5E9', acc: 'beret', accColor: '#0EA5E9', gen: 1 },
+    { id: 'bo-oc', name: 'Bố Ốc', fur: C.orange, scarf: '#D97706', acc: 'hardhat', accColor: C.gold, gen: 2 },
+    { id: 'me-gio', name: 'Mẹ Gió', fur: C.orange, scarf: '#EF4444', acc: 'cap', accColor: '#EF4444', gen: 2 },
+    { id: 'anh-khoai', name: 'Anh Khoai', fur: '#EA580C', scarf: '#92400E', acc: 'chef', accColor: '#fff', gen: 3 },
+    { id: 'chi-na', name: 'Chị Na', fur: '#FB923C', scarf: '#8B5CF6', acc: 'hairclip', accColor: '#8B5CF6', gen: 3 },
+    { id: 'chip', name: 'Chíp', fur: C.orange, scarf: C.blue, acc: null, gen: 3 },
+    { id: 'em-dau', name: 'Em Đậu', fur: '#EA580C', scarf: '#14B8A6', acc: 'beanie', accColor: '#14B8A6', gen: 3 },
+    { id: 'chau-tieu', name: 'Bé Tiêu', fur: C.orange, scarf: C.coral, acc: 'bow', accColor: C.coral, gen: 4 },
+    { id: 'chau-mit', name: 'Bé Mít', fur: '#FB923C', scarf: '#84CC16', acc: 'pompom', accColor: '#84CC16', gen: 4 },
+];
+
+function member(m, mood = 'smile') {
+    const keep = { ...F };
+    F.fur = m.fur;
+    F.scarf = m.scarf;
+    const out = `${scarf({ tail: false })}${head(mood)}${m.acc ? accessory(m.acc, m.accColor) : ''}`;
+    Object.assign(F, keep);
+    return out;
+}
+
+/** The family tree: four generations, couples joined by a line, children hanging below. */
+function familyTree() {
+    const pos = {
+        'ong-soi': [340, 110], 'ba-may': [540, 110],
+        'bo-oc': [440, 300], 'me-gio': [640, 300],
+        'anh-khoai': [140, 490], 'chi-na': [340, 490], chip: [540, 490], 'em-dau': [740, 490],
+        'chau-tieu': [180, 670], 'chau-mit': [300, 670],
+    };
+    const line = (d) => `<path d="${d}" stroke="#94A3B8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const lines = [
+        line('M340 110H540'), line('M440 110V300'),
+        line('M440 300H640'), line('M540 300V400H340V490M540 400V490M540 400H740V490'),
+        line('M140 490H340'), line('M240 490V590H180V670M240 590H300V670'),
+    ].join('');
+    const nodes = FAMILY.map((m) => {
+        const [x, y] = pos[m.id];
+        const young = m.gen === 4;
+        const r = young ? 46 : 60, k = young ? 0.56 : 0.74;
+        const ring = m.id === 'chip' ? C.gold : '#CBD5E1';
+        return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#F1F5F9" stroke="${ring}" stroke-width="5"/><clipPath id="n-${m.id}"><circle cx="${x}" cy="${y}" r="${r - 2.5}"/></clipPath><g clip-path="url(#n-${m.id})"><g transform="translate(${(x - 100 * k).toFixed(1)} ${(y - 76 * k).toFixed(1)}) scale(${k})">${member(m)}</g></g><text x="${x}" y="${y + r + 26}" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="700" font-size="21" fill="${C.night}" stroke="#fff" stroke-width="5" paint-order="stroke">${m.name}</text></g>`;
+    }).join('');
+    const gens = [['Đời 1 · Ông bà', 110], ['Đời 2 · Bố mẹ', 300], ['Đời 3 · Chíp và anh chị em', 490], ['Đời 4 · Các cháu', 670]]
+        .map(([t, y]) => `<text x="1056" y="${y + 6}" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#64748B" text-anchor="end">${t}</text>`)
+        .join('');
+    return `<rect width="1080" height="770" rx="24" fill="#fff"/>${lines}${nodes}${gens}`;
 }
 
 // ---------------------------------------------------------------- files
 const svgDoc = (inner, { box = '0 0 200 200', size = 400, title } = {}) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${size}" height="${size}"${title ? ` role="img" aria-label="${title}"` : ''}>${inner}</svg>\n`;
 
+const FOX_BOX = '6 0 196 206';
 const files = {
-    'chip-chan-dung.svg': svgDoc(portrait('smile'), { box: '28 2 144 144', title: 'Chíp' }),
-    'chip-toan-than.svg': svgDoc(fox('stand'), { box: '6 0 196 206', title: 'Chíp' }),
-    'chip-vay-tay.svg': svgDoc(fox('wave'), { box: '6 0 196 206', title: 'Chíp vẫy tay' }),
-    'chip-chi-duong.svg': svgDoc(fox('point'), { box: '6 0 196 206', title: 'Chíp chỉ đường' }),
-    'chip-vui-mung.svg': svgDoc(fox('cheer'), { box: '6 0 196 206', title: 'Chíp vui mừng' }),
-    'chip-suy-nghi.svg': svgDoc(fox('think'), { box: '6 0 196 206', title: 'Chíp suy nghĩ' }),
-    'chip-ngu.svg': svgDoc(fox('sleep'), { box: '6 0 196 206', title: 'Chíp ngủ' }),
-    'tau-hat-de.svg': svgDoc(ship({ pilot: false }), { box: '0 0 200 216', title: 'Tàu Hạt Dẻ' }),
-    'chip-trong-tau.svg': svgDoc(ship({ pilot: true }), { box: '0 0 200 216', title: 'Chíp trong tàu Hạt Dẻ' }),
-    'chip-dong-tau.svg': svgDoc(earthScene(), { box: '0 0 200 200', title: 'Chíp đang đóng tàu trên Trái Đất' }),
+    'chip-chan-dung.svg': svgDoc(portrait('smile'), { box: '28 2 144 144', title: 'ChipFox' }),
+    'chip-toan-than.svg': svgDoc(fox('stand'), { box: FOX_BOX, title: 'ChipFox' }),
+    'chip-vay-tay.svg': svgDoc(fox('wave'), { box: FOX_BOX, title: 'ChipFox vẫy tay' }),
+    'chip-chi-duong.svg': svgDoc(fox('point'), { box: FOX_BOX, title: 'ChipFox chỉ đường' }),
+    'chip-vui-mung.svg': svgDoc(fox('cheer'), { box: FOX_BOX, title: 'ChipFox vui mừng' }),
+    'chip-suy-nghi.svg': svgDoc(fox('think'), { box: FOX_BOX, title: 'ChipFox suy nghĩ' }),
+    'chip-ngu.svg': svgDoc(fox('sleep'), { box: FOX_BOX, title: 'ChipFox ngủ' }),
+    '9kship.svg': svgDoc(ship9k({ pilot: false, flying: false }), { box: '-12 -14 224 224', title: '9KShip' }),
+    'chip-trong-9kship.svg': svgDoc(ship9k({ pilot: true }), { box: '-12 -14 224 256', title: 'ChipFox trong 9KShip' }),
+    'chip-lai-9kcar.svg': svgDoc(car9k(), { box: '14 -4 200 156', title: 'ChipFox lái 9KCar' }),
+    'chip-lai-xe-ui-tuyet.svg': svgDoc(plow9k(), { box: '-10 -4 232 166', title: 'ChipFox lái xe ủi tuyết' }),
+    'chip-chang-1-trai-dat.svg': svgDoc(earthScene(), { box: '0 0 200 200', title: 'ChipFox lái 9KCar trên Trái Đất, 9KShip chờ ở bệ' }),
 };
+const familyFiles = Object.fromEntries(FAMILY.map((m) => [`gia-pha/${m.id}.svg`, svgDoc(member(m), { box: '28 -10 144 156', title: m.name })]));
+familyFiles['gia-pha/so-do.svg'] = svgDoc(familyTree(), { box: '0 0 1080 770', size: 1080, title: 'Gia phả nhà ChipFox' }).replace('height="1080"', 'height="770"');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
 const DOCS = path.join(ROOT, 'docs/brand/chip-fox');
 const PUB = path.join(ROOT, 'public/brand/chip-fox');
-fs.mkdirSync(DOCS, { recursive: true });
+fs.mkdirSync(path.join(DOCS, 'gia-pha'), { recursive: true });
 fs.mkdirSync(PUB, { recursive: true });
-for (const [n, c] of Object.entries(files)) fs.writeFileSync(path.join(DOCS, n), c);
+for (const [n, c] of Object.entries({ ...files, ...familyFiles })) fs.writeFileSync(path.join(DOCS, n), c);
 // Only the two pictures the home-card prototype shows are served (no title: the card has its own text).
 fs.writeFileSync(path.join(PUB, 'the-tram-1.svg'), svgDoc(earthScene(), { size: 56 }));
-fs.writeFileSync(path.join(PUB, 'the-dang-bay.svg'), svgDoc(ship({ pilot: true }), { box: '0 0 200 216', size: 56 }));
-console.log(`wrote ${Object.keys(files).length} files to ${path.relative(ROOT, DOCS)} and 2 to ${path.relative(ROOT, PUB)}`);
+fs.writeFileSync(path.join(PUB, 'the-dang-bay.svg'), svgDoc(ship9k({ pilot: true }), { box: '-12 -14 224 256', size: 56 }));
+console.log(`wrote ${Object.keys(files).length + Object.keys(familyFiles).length} files to ${path.relative(ROOT, DOCS)} and 2 to ${path.relative(ROOT, PUB)}`);
 
-module.exports = { files, C };
+module.exports = { files, familyFiles, FAMILY, C };
 
-if (process.argv.includes('--board')) require('./board.cjs')(files, C, DOCS);
+if (process.argv.includes('--board')) require('./board.cjs')(files, familyFiles, FAMILY, C, DOCS);
