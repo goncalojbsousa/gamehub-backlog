@@ -67,7 +67,7 @@ export async function DELETE(request: Request) {
   }
 
   const target = targetFrom(validatedInput);
-  if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
+  if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
     return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
   }
 

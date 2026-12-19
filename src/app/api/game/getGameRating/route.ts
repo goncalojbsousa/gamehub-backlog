@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const target = targetFromSearchParams(url.searchParams);
 
-    if (target && target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId)) {
+    if (target && target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId))) {
 
       return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { checkCanViewProfile } from '@/src/lib/auth/checkCanViewProfileServerAction';
 
 
 export async function GET(request: Request) {
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
         image: true,
         createdAt: true,
         isBanned: true,
-        role: true
+        isProfilePublic: true,
       }
     });
 
@@ -28,7 +29,13 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    return NextResponse.json(user);
+    // QA 19/12/2026 (API-3): no role, and a private (every under-18) profile
+    // shows only its public handle and picture, as the page does.
+    const { isProfilePublic, ...rest } = user;
+    if (!isProfilePublic && !(await checkCanViewProfile(user.username ?? ''))) {
+      return NextResponse.json({ username: user.username, image: user.image, isProfilePublic: false });
+    }
+    return NextResponse.json({ ...rest, isProfilePublic });
   } catch (error) {
     console.error('Error fetching user:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

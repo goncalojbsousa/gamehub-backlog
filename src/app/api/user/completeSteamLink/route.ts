@@ -4,11 +4,13 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { cookies } from 'next/headers';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
+import { STEAM_LINK_COOKIE, readSteamLink } from '@/src/lib/auth/steam-link';
 
 
 export async function POST() {
   const cookieStore = await cookies();
-  const targetUserId = cookieStore.get('steam_link_user_id')?.value;
+  // Only a cookie this server signed for a signed-in user, less than 10 minutes ago.
+  const targetUserId = readSteamLink(cookieStore.get(STEAM_LINK_COOKIE)?.value);
   const currentUserId = await getUserId();
 
   if (!currentUserId) {
@@ -60,7 +62,7 @@ export async function POST() {
 
     // Clear cookie
     const res = NextResponse.json({ success: true });
-    res.cookies.delete('steam_link_user_id');
+    res.cookies.delete(STEAM_LINK_COOKIE);
     return res;
   } catch (error) {
     console.error('Error completing Steam link:', error);
