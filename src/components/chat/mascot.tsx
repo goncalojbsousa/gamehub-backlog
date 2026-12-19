@@ -9,7 +9,15 @@
  * Drawn here, so it costs no download and looks the same everywhere. It
  * breathes and blinks, the star twinkles, and the mouth moves while a reply is
  * written out. Still for reduced motion (globals.css).
+ *
+ * `mood` (Hỏi Chíp, doc 39) changes only the eyes and the mouth: vui (happy),
+ * nghi (thinking), ngac-nhien (surprised), ngu (sleepy, for "take a break").
+ * While Chíp reads aloud, `mouthOpen` follows the speech (word boundaries).
+ * The idea of a mood tag turning into a face comes from the CoworkingPartner
+ * review (docs/research/danh-gia-coworking-partner.md); no code was taken.
  */
+import type { Mood } from '@/src/lib/chip/talk';
+
 const BLUE = '#2563EB';
 const BLUE_DARK = '#1D4ED8';
 const NIGHT = '#1E1B4B';
@@ -23,7 +31,59 @@ function star(x: number, y: number, r: number): string {
     return `M${x} ${y - r} Q${x + k} ${y - k} ${x + r} ${y} Q${x + k} ${y + k} ${x} ${y + r} Q${x - k} ${y + k} ${x - r} ${y} Q${x - k} ${y - k} ${x} ${y - r}Z`;
 }
 
-export function Mascot({ size = 48, talking = false, className = '', label }: { size?: number; talking?: boolean; className?: string; label?: string }) {
+const EYE_L = 25;
+const EYE_R = 39;
+
+function Eyes({ mood }: { mood?: Mood }) {
+    if (mood === 'ngu') {
+        return (
+            <g>
+                <path d={`M${EYE_L - 3.8} 35.5 Q${EYE_L} 38.8 ${EYE_L + 3.8} 35.5`} stroke={CREAM} strokeWidth="2" fill="none" strokeLinecap="round" />
+                <path d={`M${EYE_R - 3.8} 35.5 Q${EYE_R} 38.8 ${EYE_R + 3.8} 35.5`} stroke={CREAM} strokeWidth="2" fill="none" strokeLinecap="round" />
+            </g>
+        );
+    }
+    const big = mood === 'ngac-nhien';
+    const rx = big ? 4.4 : 3.8;
+    const ry = big ? 5.6 : mood === 'nghi' ? 4.2 : 4.8;
+    // Thinking: the glints look up and to the side.
+    const dx = mood === 'nghi' ? 1.8 : 1.2;
+    const dy = mood === 'nghi' ? -2.6 : -1.9;
+    return (
+        <g className="mascot-eyes">
+            <ellipse cx={EYE_L} cy="35.5" rx={rx} ry={ry} fill={CREAM} />
+            <ellipse cx={EYE_R} cy="35.5" rx={rx} ry={ry} fill={CREAM} />
+            <path d={star(EYE_L + dx, 35.5 + dy, 1.9)} fill={GOLD} />
+            <path d={star(EYE_R + dx, 35.5 + dy, 1.9)} fill={GOLD} />
+        </g>
+    );
+}
+
+function Mouth({ mood, talking, mouthOpen }: { mood?: Mood; talking: boolean; mouthOpen?: boolean }) {
+    if (mouthOpen !== undefined) return <ellipse cx="32" cy="43" rx="3.2" ry={mouthOpen ? 2.6 : 0.9} fill={CORAL} />;
+    if (talking) return <ellipse cx="32" cy="43" rx="3.2" ry="2.3" fill={CORAL} className="mascot-talk" />;
+    if (mood === 'ngac-nhien') return <ellipse cx="32" cy="43.2" rx="1.9" ry="2.3" fill={CORAL} />;
+    if (mood === 'nghi') return <path d="M29.5 43.2 Q32 42.2 34.5 43.2" stroke={CREAM} strokeWidth="1.9" fill="none" strokeLinecap="round" />;
+    if (mood === 'vui') return <path d="M27.8 41.2 Q32 46.6 36.2 41.2Z" fill={CORAL} stroke={CREAM} strokeWidth="1.2" strokeLinejoin="round" />;
+    if (mood === 'ngu') return <path d="M30 42.5 Q32 44 34 42.5" stroke={CREAM} strokeWidth="1.7" fill="none" strokeLinecap="round" />;
+    return <path d="M28.5 41.5 Q32 45 35.5 41.5" stroke={CREAM} strokeWidth="1.9" fill="none" strokeLinecap="round" />;
+}
+
+export function Mascot({
+    size = 48,
+    talking = false,
+    className = '',
+    label,
+    mood,
+    mouthOpen,
+}: {
+    size?: number;
+    talking?: boolean;
+    className?: string;
+    label?: string;
+    mood?: Mood;
+    mouthOpen?: boolean;
+}) {
     return (
         <svg
             viewBox="0 0 64 64"
@@ -32,6 +92,7 @@ export function Mascot({ size = 48, talking = false, className = '', label }: { 
             role={label ? 'img' : undefined}
             aria-label={label}
             aria-hidden={label ? undefined : true}
+            data-mood={mood}
             className={`mascot shrink-0 ${className}`}
         >
             <g className="mascot-bob">
@@ -49,21 +110,12 @@ export function Mascot({ size = 48, talking = false, className = '', label }: { 
                 {/* visor */}
                 <rect x="15" y="25" width="34" height="23" rx="11.5" fill={NIGHT} />
                 {/* eyes with a star glint */}
-                <g className="mascot-eyes">
-                    <ellipse cx="25" cy="35.5" rx="3.8" ry="4.8" fill={CREAM} />
-                    <ellipse cx="39" cy="35.5" rx="3.8" ry="4.8" fill={CREAM} />
-                    <path d={star(26.2, 33.6, 1.9)} fill={GOLD} />
-                    <path d={star(40.2, 33.6, 1.9)} fill={GOLD} />
-                </g>
+                <Eyes mood={mood} />
                 {/* cheeks */}
                 <ellipse cx="19.5" cy="42" rx="2.6" ry="1.5" fill={CORAL} opacity="0.9" />
                 <ellipse cx="44.5" cy="42" rx="2.6" ry="1.5" fill={CORAL} opacity="0.9" />
                 {/* mouth: a smile at rest, opening and closing while talking */}
-                {talking ? (
-                    <ellipse cx="32" cy="43" rx="3.2" ry="2.3" fill={CORAL} className="mascot-talk" />
-                ) : (
-                    <path d="M28.5 41.5 Q32 45 35.5 41.5" stroke={CREAM} strokeWidth="1.9" fill="none" strokeLinecap="round" />
-                )}
+                <Mouth mood={mood} talking={talking} mouthOpen={mouthOpen} />
                 {/* orbit ring, front half, with two friends on it */}
                 <g transform="rotate(-10 32 47)">
                     <path d="M60 47 A28 7 0 0 1 4 47" stroke={GOLD} strokeWidth="3" fill="none" strokeLinecap="round" />

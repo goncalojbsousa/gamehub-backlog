@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { answerQuestion, answerRead } from '@/src/lib/search/finder';
 import { aiEnabled, aiRead } from '@/src/lib/search/ai-reader';
 import { aiAllowedFor } from '@/src/lib/search/ai-gate';
+import { allowAi } from '@/src/lib/ai/limit';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
 import { searchArcadeGames } from '@/src/lib/searchArcade';
@@ -43,27 +44,6 @@ async function adultAsker(): Promise<boolean> {
     } catch {
         return false;
     }
-}
-
-/**
- * The model costs money per message: each address gets a few model readings
- * per ten minutes, then the word reader answers alone. Per server instance,
- * which is enough to stop one tab from looping.
- */
-const AI_PER_WINDOW = 20;
-const WINDOW_MS = 10 * 60 * 1000;
-const seen = new Map<string, { n: number; since: number }>();
-function allowAi(request: Request): boolean {
-    const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'local';
-    const now = Date.now();
-    const entry = seen.get(ip);
-    if (!entry || now - entry.since > WINDOW_MS) {
-        if (seen.size > 5000) seen.clear();
-        seen.set(ip, { n: 1, since: now });
-        return true;
-    }
-    entry.n += 1;
-    return entry.n <= AI_PER_WINDOW;
 }
 
 export async function GET(request: Request) {

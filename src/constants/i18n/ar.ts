@@ -5736,6 +5736,12 @@ const ar: Catalogue = {
         "بما أن الرغبة غير واضحة بعد، هذه ألعاب مميزة من المجموعة المختارة. أضف رغبة بالأسفل لاقتراحات أدق.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "متاهة عيد الميلاد",
+    "chipTalk.open":
+        "اسأل Chíp",
+    "chipTalk.card":
+        "اسأل Chíp عن {game}",
+    "chipTalk.cardGeneral":
+        "اسأل Chíp عن اللعب",
 };
 
 export default ar;

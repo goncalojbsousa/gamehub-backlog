@@ -5736,6 +5736,12 @@ const ko: Catalogue = {
         "아직 잘 모르겠어서 엄선한 게임 중 눈에 띄는 것들을 골랐어요. 아래에서 조건을 더하면 더 잘 맞춰 드려요.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "크리스마스 미로",
+    "chipTalk.open":
+        "Chíp에게 묻기",
+    "chipTalk.card":
+        "{game}에 대해 Chíp에게 묻기",
+    "chipTalk.cardGeneral":
+        "게임에 대해 Chíp에게 묻기",
 };
 
 export default ko;

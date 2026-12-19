@@ -5736,6 +5736,12 @@ const it: Catalogue = {
         "Non è ancora chiaro, quindi ecco i giochi in evidenza della selezione. Aggiungi un desiderio qui sotto per affinare.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Labirinto di Natale",
+    "chipTalk.open":
+        "Chiedi a Chíp",
+    "chipTalk.card":
+        "Chiedi a Chíp di {game}",
+    "chipTalk.cardGeneral":
+        "Chiedi a Chíp sui giochi",
 };
 
 export default it;

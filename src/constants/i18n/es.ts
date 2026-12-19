@@ -5736,6 +5736,12 @@ const es: Catalogue = {
         "Como aún no está claro, aquí tienes juegos destacados de la selección. Añade un deseo abajo para afinar.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Laberinto navideño",
+    "chipTalk.open":
+        "Pregunta a Chíp",
+    "chipTalk.card":
+        "Pregunta a Chíp sobre {game}",
+    "chipTalk.cardGeneral":
+        "Pregunta a Chíp sobre jugar",
 };
 
 export default es;

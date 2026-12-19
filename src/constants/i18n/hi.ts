@@ -5736,6 +5736,12 @@ const hi: Catalogue = {
         "अभी साफ़ नहीं है, इसलिए चुने हुए संग्रह के खास गेम ये रहे। नीचे एक पसंद जोड़ें ताकि सुझाव बेहतर हों।",
     "owngame.g9k-me-cung-giang-sinh.title":
         "क्रिसमस भूलभुलैया",
+    "chipTalk.open":
+        "Chíp से पूछो",
+    "chipTalk.card":
+        "{game} के बारे में Chíp से पूछो",
+    "chipTalk.cardGeneral":
+        "खेलने के बारे में Chíp से पूछो",
 };
 
 export default hi;
