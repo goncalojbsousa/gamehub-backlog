@@ -61,6 +61,12 @@ const PrivacyVi = () => (
                 năng nào thật sự được dùng. Những số liệu này gắn với mã người chơi ngẫu nhiên, không dùng để quảng cáo nhắm mục tiêu. Trước khi bạn đồng ý, trang không có công cụ theo
                 dõi nào của bên thứ ba; với trẻ em và tài khoản dưới 18 tuổi thì không bao giờ có (xem mục “Đo cách dùng trang”).
             </p>
+            <p className="leading-relaxed">
+                Trợ lý tìm game (ô hỏi ở trang Tìm kiếm và Chíp) đọc câu bạn gõ ngay trên máy chủ Game9K. Chỉ khi bạn đã đăng nhập và năm sinh đã khai cho thấy
+                bạn từ 18 tuổi, câu hỏi dài (từ 3 chữ) mới có thể được gửi tới một mô hình ngôn ngữ (Groq hoặc Anthropic Claude) để hiểu ý, kèm duy nhất nội dung
+                câu hỏi: không gửi tên, email hay mã người chơi. Game9K không lưu câu bạn gõ. Khách, tài khoản chưa khai năm sinh và người dưới 18 tuổi không bao giờ
+                bị gửi câu hỏi ra ngoài.
+            </p>
 
             <H2>5. Cookie và bộ nhớ trình duyệt</H2>
             <p className="leading-relaxed">
@@ -81,6 +87,7 @@ const PrivacyVi = () => (
                 </li>
                 <li>Ảnh tổng kết và link chia sẻ không có thời gian chơi hay tên thật.</li>
                 <li>Tài khoản dưới 18 tuổi không bao giờ bị đo cách dùng trang bằng Microsoft Clarity và không được hỏi đồng ý.</li>
+                <li>Câu người dưới 18 tuổi (và khách chưa rõ tuổi) gõ vào trợ lý tìm game không bao giờ được gửi tới dịch vụ AI bên ngoài.</li>
             </UL>
 
             <H2>7. Ai thấy được thông tin của bạn</H2>
@@ -115,7 +122,7 @@ const PrivacyVi = () => (
             </p>
         </div>
         <div className="mt-12 pt-6 border-t border-border_detail">
-            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026, cập nhật 19/12/2026 (thêm mục về Microsoft Clarity).</p>
+            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026, cập nhật 19/12/2026 (thêm mục về Microsoft Clarity và trợ lý tìm game).</p>
         </div>
     </div>
 );
