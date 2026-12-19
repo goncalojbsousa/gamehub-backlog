@@ -186,3 +186,45 @@ Luật prompt (cũng là luật kiểm thử):
 1. Chủ dự án duyệt phương án 5b (ba mức theo tuổi, MVP không migration) và chọn cách xử lý rủi ro hiện có ở `/api/finder`.
 2. Nếu duyệt: một phiên làm các việc 1–6 trong một PR, chụp ảnh hai cỡ màn hình.
 3. Không đưa CoworkingPartner lên kệ. Nếu muốn chuyển mã nào từ repo này, cần tác giả thêm file LICENSE trước.
+
+## Bản xuankhanh1612 (19/12/2026)
+
+Chủ dự án gửi thêm [`xuankhanh1612/CoworkingPartner`](https://github.com/xuankhanh1612/CoworkingPartner) (commit `e7f9bc8`). Mục này chỉ ghi phần khác với bản `khanhlx6/CoworkingPartner` (commit `925f88e`) đã đánh giá ở trên.
+
+### Quan hệ giữa hai bản
+
+- **Không phải fork theo lịch sử git, cũng không phải bản sao y nguyên.** Hai repo không có commit nào chung (bản xuankhanh1612 có 4 commit, bản khanhlx6 có 9 commit, cùng ngày 19/12). Bản xuankhanh1612 được đẩy lên lại thành 3 khối lớn từ cùng mẫu Google AI Studio "Remix Co-working Partner".
+- **Mã đi ra từ bản khanhlx6.** `src/lib/freeAi.ts:5` ghi "adapted from khanhlx6/CoworkingPartner & aituber-onair". Mô hình `LeafBoy.vrm`, `Midori.inx` giống từng byte. Vậy chủ dự án **không phải tác giả duy nhất** của phần mã này.
+- Các file chung khác nhau chủ yếu ở phần đa ngôn ngữ: `i18n.ts` (vi/ja/en) đổi thành `i18n.js` + `languages.js` (24 ngôn ngữ), và có thêm test.
+
+### Bảng khác biệt
+
+| Điểm xét | Bản khanhlx6 (đã đánh giá) | Bản xuankhanh1612 | Có đổi kết luận? |
+| --- | --- | --- | --- |
+| File LICENSE | Không có. Đầu file ghi `SPDX-License-Identifier: Apache-2.0` (45/49 file) nhưng không ghi chủ bản quyền | **Vẫn không có.** Commit đầu chỉ có README mẫu AI Studio, sau đó bị xoá. SPDX Apache-2.0 ở 55/60 file, cũng không ghi chủ bản quyền | Không |
+| Pollinations (gửi chữ người dùng ra ngoài) | Có (`freeAi.ts`) | **Vẫn có**, `FREE_AI_ENDPOINT = 'https://text.pollinations.ai'` (`src/lib/freeAi.ts:14`), CSP mở `connect-src https://text.pollinations.ai` (`server.js:195`). Bảng Co-Creator mới cũng gửi chữ gõ qua `freeAiComplete` (`src/lib/coCreator.ts:649`) | Không |
+| Gemini, khoá API | `@google/genai` ở máy chủ, cần `GEMINI_API_KEY` cho chế độ Live | **Vẫn như cũ**: `server.js` dùng `GoogleGenAI`, `ApiKeyModal.tsx` vẫn hướng dẫn đặt `GEMINI_API_KEY` | Không |
+| Dung lượng `public/` | 96 MB | **93 MB** (chỉ bớt ảnh chụp `public/assets/aistudio/` 2,7 MB). Aka vẫn 17,7 + 5,1 MB, VRM nam 18,5 MB, Midori 20,6 MB, MediaPipe ~29 MB | Không |
+| Giấy phép tài nguyên avatar | Aka, Midori CC BY 4.0; LeafBoy, HairSample_Male CC0; `miko.mavatar` điều khoản riêng | **Y hệt** (cùng file ATTRIBUTION, cùng tài nguyên) | Không |
+| Phần giống game (lượt chơi, điểm) | Không có | **Vẫn không.** Có "điểm 0–100" trong cổng chất lượng ở bảng Game Portal Ops, nhưng đó là máy tính tỷ lệ crash/giữ chân cho nhà làm game, không phải lượt chơi | Không |
+| Tính năng mới | — | (1) **Proactive Co-Creator** (`CoCreatorPanel.tsx`, `coCreator.ts`): người dùng gõ ý tưởng ảnh/truyện/video, máy dựng "belief graph" và hỏi lại 2–4 câu **có sẵn lựa chọn** (`ClarificationItem { question, options[] }`), có bản dự phòng chạy không cần AI (`buildLocalClarifications`, `buildLocalAdvice`). (2) **Game Portal Ops** (`GamePortalPanel.tsx`): sổ đơn hàng mẫu (dữ liệu giả, thẻ/chuyển khoản), máy tính giá B2B trả tiền cho người thử game, và "Voodoo gate" (crash ≤ 1,5 %, hoàn thành ≥ 65 %, D1 ≥ 32 %, phiên ≥ 4,5 phút). Có lọc từ crypto (`sanitizeNoCryptoText`). (3) Test `node:test`: 10 ca Co-Creator, 4 ca freeAi, 5 ca i18n | Không đổi kết luận kệ; xem gợi ý cho Hỏi Chíp bên dưới |
+| Chat người với người, WebRTC, chia sẻ camera/mic | WebRTC chỉ nối **người với Gemini** (máy chủ làm tín hiệu tới `generativelanguage.googleapis.com`); camera chỉ dùng trong máy cho MediaPipe | **Như cũ.** `RTCPeerConnection` trong `browserGemini.ts:270` chỉ nối tới Gemini Live qua `/api/live/webrtc/start`; STUN Google; không có phòng, không có người dùng khác, không có WebSocket giữa người với người. Màn hình, mic vẫn **được gửi lên Gemini** ở chế độ Live | Không. Không có rủi ro người lạ, nhưng vẫn có rủi ro gửi hình/tiếng của trẻ ra dịch vụ ngoài |
+
+### Kết luận cho 3 câu hỏi
+
+1. **Đưa lên kệ như game? Không đổi: không.** Vẫn không có lượt chơi, vẫn không có file LICENSE, vẫn cần `GEMINI_API_KEY`, vẫn gửi chữ người dùng sang Pollinations, `public/` 93 MB. Hai bảng mới là công cụ cho người lớn (sáng tác nội dung, vận hành cổng game, giá B2B), không phải game cho trẻ em.
+2. **Avatar cho Chíp? Không đổi: chỉ mượn ý tưởng.** Tài nguyên avatar không thay đổi gì so với bản trước.
+3. **Hỏi Chíp về game? Không đổi: làm được, chỉ người với Chíp, theo phương án đã duyệt.** Bản này không thêm chat người với người. Có một ý đáng mượn (bên dưới).
+
+**Về chuyển mã:** chưa chuyển được. Chưa có file LICENSE, và mã ghi rõ chuyển thể từ khanhlx6/CoworkingPartner và khanhlx6/aituber-onair, nên chủ dự án chưa phải tác giả duy nhất. Dòng SPDX Apache-2.0 đến từ mẫu AI Studio, không ghi ai giữ bản quyền. Muốn chuyển mã hợp lệ thì cần: (a) thêm file LICENSE (ví dụ Apache-2.0, ghi chủ bản quyền) ở **cả hai** repo, hoặc khanhlx6 xác nhận bằng văn bản; (b) khi chuyển vẫn phải bỏ Pollinations, Gemini Live, camera/màn hình, dữ liệu đơn hàng giả. Phần đáng chuyển nhất (`buildLocalClarifications`) chỉ là một bảng câu hỏi tĩnh cộng vòng lặp, tự viết lại cho Chíp khoảng 1–2 giờ, nên **khuyên tự viết lại** thay vì chờ giấy phép.
+
+### Gợi ý chuyển cho phiên "Hỏi Chíp"
+
+Chỉ mượn ý tưởng, không chép mã:
+
+- **Câu hỏi lại có sẵn lựa chọn.** Co-Creator không bắt người dùng gõ mà hỏi lại 2–4 câu, mỗi câu 3 nút lựa chọn, có nút bỏ qua (`ClarificationItem { id, question, options[], answer?, skipped? }`). Hợp đúng mức trẻ em của Hỏi Chíp (chỉ bấm câu soạn sẵn): ví dụ "Bạn thích game nhanh hay game nghĩ?", rồi "Chơi một mình hay với bạn cùng máy?", rồi Chíp gợi ý game có trong kho. Phụ huynh vẫn xem trước được toàn bộ cây câu hỏi.
+- **Luôn có bản không cần AI.** Mỗi bước có hàm `buildLocal…` chạy khi AI lỗi hoặc tắt. Nên giữ nguyên tắc này: câu trả lời theo luật là mặc định, AI chỉ là phần thêm cho người lớn.
+- **Test dò từ cấm trên mọi chuỗi giao diện và dữ liệu mẫu** (`coCreator.test.ts` quét mọi ngôn ngữ bằng regex). Hỏi Chíp đã có kế hoạch test này (việc 1, mục 6); có thể làm theo cách quét toàn bộ bảng câu hỏi × ngôn ngữ.
+- **Không mượn:** Pollinations, belief graph gửi lên AI, lịch sử lưu `localStorage` rồi xuất JSON (Hỏi Chíp chọn không lưu chat), bảng Game Portal Ops.
+
+Ghi chú bên lề cho skill `game9k-own-game-quality`: ngưỡng "Voodoo gate" (crash ≤ 1,5 %, hoàn thành ≥ 65 %, D1 ≥ 32 %, phiên ≥ 4,5 phút) là con số trong repo, chưa có nguồn; nếu muốn dùng làm thước chấm sau ra mắt thì cần kiểm nguồn trước.
