@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { cardImageUrl } from '@/src/data/playcombo';
+import { canViewProfileOf } from '@/src/lib/auth/profile-visibility';
 
 
 export async function GET(request: Request) {
@@ -39,6 +40,11 @@ export async function GET(request: Request) {
         paramsSchema.parse({ userId, status, page });
     } catch (error) {
         return NextResponse.json({ message: 'Invalid parameters' }, { status: 400 });
+    }
+
+    // Private and under-18 profiles: same rule as the page (QA 19/12/2026, API-2).
+    if (!(await canViewProfileOf(userId))) {
+        return NextResponse.json({ message: 'Profile not found' }, { status: 404 });
     }
 
     try {

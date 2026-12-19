@@ -4,6 +4,7 @@ import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds'
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
+import { canViewProfileOf } from '@/src/lib/auth/profile-visibility';
 
 export async function GET(request: NextRequest) {
   try {
@@ -22,6 +23,10 @@ export async function GET(request: NextRequest) {
 
     if (!userId) {
       return NextResponse.json({ error: 'User ID is required' }, { status: 400 });
+    }
+    // Private and under-18 profiles: same rule as the page (QA 19/12/2026, API-2).
+    if (!(await canViewProfileOf(userId))) {
+      return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
     }
 
     // 1) The independent reads run together: viewer (headers + one row), the

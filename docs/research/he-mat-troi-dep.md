@@ -125,4 +125,4 @@ Kiểm tra: `npx tsc --noEmit`, `npm run lint`, `npm run test:player` (669/669, 
 - Ảnh bề mặt, vành Sao Thổ, đèn đêm, mây, Ngân Hà: © [Solar System Scope](https://www.solarsystemscope.com/textures/) (INOVE), **CC BY 4.0**, dựa trên dữ liệu NASA. Đã thu nhỏ, nén WebP, và dựng thành quả cầu nhỏ (con dấu, bản đồ).
 - Trái Đất ban ngày: NASA Blue Marble, phạm vi công cộng.
 - Sao sáng: Yale Bright Star Catalogue, 5th Revised Ed. (Hoffleit & Warren 1991), qua bản JSON MIT của Bretton Wade.
-- Dòng ghi công hiện dưới quả cầu ở `/journey/[planet]`, dưới bản đồ `/journey/system`, dưới hộ chiếu và dưới phòng thí nghiệm (cấu hình Mặt Trời – Trái Đất – Mặt Trăng): "Ảnh bề mặt: Solar System Scope (CC BY 4.0) · NASA", có liên kết tới trang gốc.
+- Dòng ghi công hiện dưới quả cầu ở `/journey/[planet]`, dưới bản đồ `/journey/system`, dưới hộ chiếu và dưới phòng thí nghiệm (cấu hình Mặt Trời – Trái Đất – Mặt Trăng): "© Solar System Scope (CC BY 4.0) · NASA" (không nhãn tiếng Việt, vì dòng này hiện nguyên văn ở cả 12 ngôn ngữ; sửa 19/12/2026), có liên kết tới trang gốc.
