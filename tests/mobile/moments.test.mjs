@@ -89,6 +89,13 @@ async function setup(browser, viewport, options = {}) {
     return { page, context, errors, posts };
 }
 
+/**
+ * WebKit reports a request cut short by page.goto (this test moves between pages) as "… due to
+ * access control checks", although the app catches it; mobile.test.mjs filters the same way.
+ */
+const cutByNavigation = /localhost:\d+\/api\/\S+ due to access control checks/;
+const uncaught = (errors) => errors.filter((m) => !cutByNavigation.test(m));
+
 /** Sideways overflow and buttons under 24×24 inside one layer. */
 async function fits(page, selector) {
     return page.evaluate((sel) => {
@@ -199,7 +206,7 @@ for (const engine of ENGINES) {
                 try {
                     await sendFlow(page, posts, viewport, null);
                     await viewFlow(page, null);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), [], 'uncaught JavaScript errors');
                 } finally {
                     await context.close();
                 }
@@ -213,7 +220,7 @@ for (const engine of ENGINES) {
                     const name = SHOTS ? `moment-${viewport.width}x${viewport.height}` : null;
                     await sendFlow(page, posts, viewport, name);
                     await viewFlow(page, name);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), [], 'uncaught JavaScript errors');
                 } finally {
                     await context.close();
                 }
