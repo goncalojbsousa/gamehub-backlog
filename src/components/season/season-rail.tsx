@@ -64,7 +64,9 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                         <span aria-hidden="true" className="ml-1.5 text-amber-200">›</span>
                     </Link>
                 </h2>
-                <p className="text-sm text-zinc-200">{timer ?? t(event.copy.subtitle)}</p>
+                {/* One line always: the subtitle (server) and the countdown (after load) differ in
+                    length, and a wrap change pushed the cards down (CLS 0.044, PageSpeed 19/12/2026). */}
+                <p className="truncate text-sm text-zinc-200">{timer ?? t(event.copy.subtitle)}</p>
                 </div>
                 <SeasonChip today={today} />
             </div>

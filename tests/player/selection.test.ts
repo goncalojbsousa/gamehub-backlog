@@ -53,7 +53,7 @@ test('the billboard changes every day and is for everyone; the top ten is varied
     assert.equal(new Set(picks.map((g) => g.id)).size, 30);
     for (const g of picks) {
         assert.equal(minAge(g), 0, g.title);
-        assert.match(cardImageUrl(g.image, 800), /\/cover\/.+w=800$/);
+        assert.match(cardImageUrl(g.image, 800), /\/cover\/.+[?&]w=800(&|$)/);
     }
     const { top } = buildLobby(days[0]);
     assert.equal(top.length, 10);
