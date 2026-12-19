@@ -31,7 +31,7 @@ const APPROVED = new Set(
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid
     rat realtime ring rooster saturn shell snake snow spring stack star stars sudoku summer sun tap tiger touch tower
     covers solar ball disc uranus url valentine venus water wide winter wood worker zodiac
-    mandarin square capturing gomoku chess ladder opponents chain fold
+    mandarin square capturing gomoku chess ladder opponents chain fold kit
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
     sunshade trophy blossom`.split(/\s+/).filter(Boolean),

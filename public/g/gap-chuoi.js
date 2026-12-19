@@ -284,6 +284,9 @@
         cover.appendChild(other);
         stage.appendChild(cover);
         go.focus({ preventScroll: true });
+        // Chíp trong màn kết thúc (docs/nghiep-vu/43). Không gợi ý lúc chơi: game đã có lời dẫn riêng.
+        var mine = cover;
+        Chip(function () { return cover === mine; }, 'result', { el: cover, score: score, won: reached, key: 'l' + level });
     }
     function hideCover() { if (cover) { cover.remove(); cover = null; } }
 

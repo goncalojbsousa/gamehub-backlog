@@ -1019,6 +1019,7 @@
     var round = Round({
         title: T('Bắn sao trong vòng tròn', 'Star Raid'),
         help: T('Bay trong vòng tròn, bắn tan các vật lao tới và trụ càng lâu càng tốt.', 'Fly inside the ring, blast the incoming shapes and last as long as you can.'),
+        chip: {}, // game hành động kín màn hình: không có bong bóng lúc chơi
         start: function () {
             sfx.unlock();
             releaseInput();
