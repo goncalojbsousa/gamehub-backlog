@@ -179,7 +179,7 @@
         FX.sound('win');
         FX.confetti();
         setTimeout(function () {
-            round.end(sec, { chipKey: 'l' + LEVELS.indexOf(level), shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + T('mức ', 'level: ') + level.name });
+            round.end(sec, { shown: clockText(sec), chipKey: 'l' + LEVELS.indexOf(level), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + T('mức ', 'level: ') + level.name });
         }, 1500);
     }
     function lose(hit) {

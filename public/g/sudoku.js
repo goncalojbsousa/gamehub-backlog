@@ -219,7 +219,7 @@
         setTimeout(function () {
             var extra = [T('mức ', 'level: ') + level.name, mistakes + ' ' + T('lỗi', mistakes === 1 ? 'mistake' : 'mistakes')];
             if (hints) extra.push(hints + ' ' + T('gợi ý (+', hints === 1 ? 'hint (+' : 'hints (+') + hints * 30 + T(' giây)', ' s)'));
-            round.end(sec, { chipKey: 'l' + LEVELS.indexOf(level), shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + extra.join(' · ') });
+            round.end(sec, { shown: clockText(sec), chipKey: 'l' + LEVELS.indexOf(level), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + extra.join(' · ') });
         }, 1300);
         return true;
     }

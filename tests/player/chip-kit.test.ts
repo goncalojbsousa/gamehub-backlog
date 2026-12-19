@@ -34,7 +34,7 @@ const NOT_APPLIED = ['snow-plow', 'co-vua-thang-dau'];
 
 // ─── Một DOM giả vừa đủ cho shell.js và chip-kit.js ─────────────────────────
 type Node = {
-    tagName: string; className: string; children: Node[]; parentNode: Node | null; hidden?: boolean;
+    tagName: string; className: string; children: Node[]; parentNode: Node | null; hidden?: boolean; readonly firstChild: Node | null;
     textContent: string; innerHTML: string; attrs: Record<string, string>; style: Record<string, string>;
     listeners: Record<string, Array<(e: unknown) => void>>; onclick?: () => void; src?: string; onload?: () => void;
     classList: { add(c: string): void; contains(c: string): boolean; toggle(): void; remove(): void };

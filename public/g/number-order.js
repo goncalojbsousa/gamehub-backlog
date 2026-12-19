@@ -61,8 +61,8 @@
                 if (record) { FX.sound('win'); FX.confetti(); } else FX.sound('good');
                 setTimeout(function () {
                     round.end(sec, {
-                        chipRecord: record, chipBest: before === undefined ? null : before, // Chíp nói cùng giọng với tiêu đề "Kỷ lục mới!"
                         shown: clockText(sec),
+                        chipRecord: record, chipBest: before === undefined ? null : before, // Chíp nói cùng giọng với tiêu đề "Kỷ lục mới!"
                         heading: record ? T('Kỷ lục mới!', 'New best!') : undefined,
                         text: T('Thời gian hoàn thành', 'Finish time') + (misses ? ' · ' + T('gồm ', 'with ') + misses * 2 + T(' giây phạt', ' s penalty') : '') + ' · ' + T('Tốt nhất lần này: ', 'Best this visit: ') + clockText(best),
                     });
