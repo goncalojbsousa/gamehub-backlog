@@ -82,6 +82,7 @@ model User {
   reviewedRounds          VersionRound[]          @relation("VersionRoundReviewer")
   roundSupports           RoundSupport[]
   feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
+  sponsorsApproved        EventSponsor[] @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
 }
 
 // Account model - OAuth provider connections
@@ -1677,4 +1678,30 @@ model ChipChoice {
 
   @@id([playerId, day])
   @@index([day, choice], name: "idx_chip_choice_day")
+}
+
+/// Nhà tài trợ đứng tên một sự kiện theo mùa (docs/nghiep-vu/36-nha-tai-tro-su-kien.md). Chỉ đứng tên:
+/// không giải thưởng, không dữ liệu người chơi. Ngành loại trừ không lưu được (CHECK). Ghi chỉ qua máy chủ.
+model EventSponsor {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  eventSlug         String    @db.VarChar(60)
+  name              String    @db.VarChar(60)
+  thanks            String    @default("") @db.VarChar(120)
+  url               String?   @db.VarChar(300)
+  industry          String    @db.VarChar(20)
+  logoPath          String?   @db.VarChar(120)
+  logoData          Bytes?
+  logoType          String?   @db.VarChar(12)
+  status            String    @default("PENDING") @db.VarChar(10) // PENDING | APPROVED | REJECTED | HIDDEN
+  checkedExclusions Boolean   @default(false)
+  reviewNote        String?   @db.VarChar(300)
+  sortOrder         Int       @default(0) @db.SmallInt
+  approvedAt        DateTime? @db.Timestamptz
+  approvedBy        String?   @db.Uuid
+  createdAt         DateTime  @default(now()) @db.Timestamptz
+  updatedAt         DateTime  @default(now()) @db.Timestamptz
+
+  approver User? @relation("EventSponsorApprover", fields: [approvedBy], references: [id], onDelete: SetNull)
+
+  @@index([eventSlug, status, sortOrder], name: "idx_event_sponsor_event")
 }
