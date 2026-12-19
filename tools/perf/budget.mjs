@@ -47,7 +47,7 @@ const BUDGETS = {
     // 187 (18/12/2026): no new imports; the Vietnamese catalogue every page carries gained the level titles, Game Plan and design-review strings (185.5).
     // 188 (18/12/2026): the browser-language note (P11) and the clearer lb.rules line in the Vietnamese catalogue every page carries (+0.3).
     // 189 (18/12/2026): the 16 own-game names (owngame.*.title) in the Vietnamese catalogue every page carries (+0.3).
-    // 190 (19/12/2026): the Mê cung Giáng Sinh name (owngame.g9k-me-cung-giang-sinh.title) in the Vietnamese catalogue every page carries pushed it to 189.0.
+    // 190 (19/12/2026): the footer's "Ủng hộ Game9K" link and the event-sponsor strings in the shared catalogue (189.3); the Mê cung Giáng Sinh name adds under 0.1.
     '/friends/[id]/planet/page': 190,
     // S3 storyline: text chapters, no planet scene.
     '/friends/[id]/story/page': 230,
@@ -72,7 +72,8 @@ const BUDGETS = {
     // 234 (18/12/2026): the same browser-language note (P11) and lb.rules strings (+0.3).
     // 235 (18/12/2026): the design review's per-page translation loaders landed on top of that (+0.1-0.4); together 234.0.
     // 236 (18/12/2026): the Cờ vua 3D name (owngame.g9k-co-vua-3d.title) in the Vietnamese catalogue every page carries; main was at 234.9-235.0.
-    '/studio/page': 236,
+    // 237 (19/12/2026): the "Số liệu thị trường" card (/studio/insights), the support footer link and sponsor strings (236.1).
+    '/studio/page': 237,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).

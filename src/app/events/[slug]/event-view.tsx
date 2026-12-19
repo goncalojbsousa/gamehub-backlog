@@ -20,6 +20,8 @@ import { SampleBoard } from '@/src/components/events/sample-board';
 import { SeasonScene } from '@/src/components/season/season-scene';
 import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
 import { useNow, useToday } from '@/src/components/season/use-season';
+import { EventSponsors } from '@/src/components/events/event-sponsors';
+import type { PublicSponsor } from '@/src/lib/sponsors/rules';
 
 // T2: the Tết goal of the player's groups, only on the Tết 2027 page.
 const TetGroupGoals = dynamic(() => import('@/src/components/story/tet-group-goals').then((m) => m.TetGroupGoals), { ssr: false });
@@ -34,7 +36,7 @@ function ratio(c: NonNullable<EventData['todayChallenge']>): number {
     return Math.max(0, Math.min(1, value / Math.max(1, c.target)));
 }
 
-export function EventView({ slug, initialDay, featureTitle }: { slug: string; initialDay?: string; featureTitle?: string }) {
+export function EventView({ slug, initialDay, featureTitle, sponsors = [] }: { slug: string; initialDay?: string; featureTitle?: string; sponsors?: PublicSponsor[] }) {
     // The page only renders known slugs (page.tsx), so the event is always found.
     const event = findSeasonalEvent(slug)!;
     const { t, locale } = useLanguage();
@@ -95,6 +97,8 @@ export function EventView({ slug, initialDay, featureTitle }: { slug: string; in
                 </>
             ) : null}
             <Rules t={t} event={event} />
+            {/* Doc 36 · "Đồng hành cùng sự kiện": last on the page, nothing when there is no approved sponsor. */}
+            <EventSponsors groups={[{ sponsors }]} className="mt-6" />
         </div>
     );
 }

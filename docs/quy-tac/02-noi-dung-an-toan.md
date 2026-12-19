@@ -18,6 +18,7 @@
 - Sự kiện ghi rõ: **không giải thưởng tiền, không mất phí, không cá cược**.
 - Phần thưởng chỉ là huy hiệu, đồ trang trí, khung, tên trên bảng vàng. Ai làm đủ điều kiện đều nhận, không có chuyện "người trúng".
 - Không bao giờ sắp đặt trước kết quả để một nhóm "trúng".
+- Nhà tài trợ (19/12/2026) chỉ **đứng tên** sự kiện: khối nhỏ "Đồng hành cùng sự kiện" ở cuối trang sự kiện, không giải thưởng, không nhận dữ liệu người chơi, không đổi luật hay bảng xếp hạng. Không nhận ngành cờ bạc, cá cược, rượu bia, thuốc lá, tiền mã hoá/NFT, vay tiêu dùng. Chi tiết: `docs/nghiep-vu/36-nha-tai-tro-su-kien.md`.
 
 ## Kiểm tra trước khi thêm game hay nội dung
 

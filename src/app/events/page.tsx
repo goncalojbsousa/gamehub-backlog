@@ -8,6 +8,9 @@ import { EventsHub } from './events-hub';
 import { eventsAround } from '@/src/lib/astro/events';
 import { AstroCalendar } from '@/src/components/astro/astro-calendar';
 import { seoMetadata } from '@/src/lib/seo/meta';
+import { approvedSponsorsByEvent } from '@/src/lib/sponsors/server';
+import { SPONSOR_EVENTS } from '@/src/lib/sponsors/rules';
+import { HubSponsors } from './hub-sponsors';
 
 /**
  * Rebuilt every 10 minutes: the festive rows change with the catalogue, and the
@@ -24,6 +27,8 @@ export default async function EventsPage() {
         SEASONAL_EVENTS.map((e) => [e.slug, e.picks.map((id) => byId.get(id)).filter((g): g is PlayComboGame => g !== undefined).map((g) => ({ ...g, description: '' }))]),
     );
     const now = new Date();
+    // Doc 36 · approved sponsors of every event, shown last ({} before the migration or without a database).
+    const sponsors = await approvedSponsorsByEvent(SPONSOR_EVENTS.map((e) => e.slug));
     const calendar = eventsAround(now)
         .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
         .map((e) => ({ ...e, announced: Date.parse(e.announceAt) <= now.getTime() }));
@@ -36,6 +41,7 @@ export default async function EventsPage() {
             <div className="mt-10">
                 <AstroCalendar events={calendar} />
             </div>
+            <HubSponsors byEvent={sponsors} />
             <div className="mt-16">
                 <Footer />
             </div>
