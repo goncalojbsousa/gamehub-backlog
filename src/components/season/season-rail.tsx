@@ -89,7 +89,7 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                         <VerifiedMark slug={lead.id} />
                         <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
                             <span className="min-w-0">
-                                <span className="line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{lead.title}</span>
+                                <span className="line-clamp-2 block text-xl font-bold text-white sm:text-3xl">{gameTitle(lead, t)}</span>
                                 <span className="block text-sm text-zinc-300">{categoryLabel(lead.category, t)}</span>
                             </span>
                             <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-amber-300 px-4 text-sm font-semibold text-stone-900 group-hover:bg-amber-200 sm:px-5 sm:text-base">

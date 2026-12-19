@@ -11,9 +11,8 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { gameTitle } from '@/src/data/playcombo';
 import { ownGames, playPath } from '@/src/data/own-games';
+import { CHALLENGE_GAMES } from '@/src/data/own-game-picks';
 
-/** Game9K's own games with a score, so "Thách bạn" shows on their result card. */
-const CHALLENGE_GAMES = ['g9k-2048', 'g9k-lat-the', 'g9k-tinh-nham', 'g9k-cham-nhanh', 'g9k-xay-thap', 'g9k-ban-sao'];
 
 const card = 'rounded-lg border border-border_detail bg-color_sec p-4';
 
