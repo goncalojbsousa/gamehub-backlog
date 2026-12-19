@@ -93,7 +93,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
 
     return (
         <>
-            <div className="relative">
+            <div className="relative" data-clarity-mask="true">
                 {/* The avatar opens a menu, so it has to be a button: an <img>
                     with onClick is unreachable by keyboard and announces nothing
                     about what it does or whether the menu is open. */}

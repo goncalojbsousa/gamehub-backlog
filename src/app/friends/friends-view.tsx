@@ -184,7 +184,7 @@ function Friends({ kind }: { kind: GroupKind }) {
 
             <div className={`${card} mt-6`}>
                 <label htmlFor="fr-nick" className="block text-sm font-medium text-color_text">{t('friends.nickname')}</label>
-                <input id="fr-nick" className={`${input} mt-2`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder={t('friends.nicknameHint')} />
+                <input id="fr-nick" data-clarity-mask="true" className={`${input} mt-2`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder={t('friends.nicknameHint')} />
                 <p className="mt-2 text-xs text-color_text_sec">{t('friends.privacy')}</p>
             </div>
 
@@ -194,6 +194,7 @@ function Friends({ kind }: { kind: GroupKind }) {
                 <h2 id="fr-join" className="font-semibold text-color_text">{t('friends.joinTitle')}</h2>
                 <div className="mt-3 flex flex-wrap gap-2">
                     <input
+                        data-clarity-mask="true"
                         aria-label={t('friends.code')}
                         className={`${input} flex-1 font-mono uppercase tracking-widest`}
                         maxLength={10}
@@ -217,7 +218,7 @@ function Friends({ kind }: { kind: GroupKind }) {
             <section aria-labelledby="fr-create" className={card}>
                 <h2 id="fr-create" className="font-semibold text-color_text">{t('friends.createTitle')}</h2>
                 <div className="mt-3 flex flex-wrap gap-2">
-                    <input aria-label={t('friends.groupName')} className={`${input} flex-1`} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder={t(family ? 'family.groupNameHint' : 'friends.groupNameHint')} />
+                    <input data-clarity-mask="true" aria-label={t('friends.groupName')} className={`${input} flex-1`} maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder={t(family ? 'family.groupNameHint' : 'friends.groupNameHint')} />
                     <button type="button" className={secondary} disabled={busy || full || !name.trim() || !nickname.trim()} onClick={() => void create()}>
                         {t('friends.create')}
                     </button>
