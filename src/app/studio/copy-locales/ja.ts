@@ -58,6 +58,8 @@ const ja: StudioCopy = {
     errOwner: 'ゲームを取り下げられるのはスタジオのオーナーだけです。',
     withdraw: 'ゲームを取り下げる',
     launchpad: '次のバージョンを計画する',
+    insights: '市場の数字',
+    insightsLead: 'ジャンル、遊ばれる時間帯、1日後・7日後の再訪率。集計値のみで、個人データは含みません。',
     membersTitle: 'メンバー',
     membersLead: 'オーナーはスタジオの編集と招待ができます。メンバーはゲームを送り、結果を見られます。',
     memberYou: 'あなた',

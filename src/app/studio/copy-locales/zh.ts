@@ -58,6 +58,8 @@ const zh: StudioCopy = {
     errOwner: '只有工作室所有者可以下架游戏。',
     withdraw: '下架游戏',
     launchpad: '规划下一个版本',
+    insights: '市场数据',
+    insightsLead: '类型、游玩时段、次日和第 7 天回访：只有汇总数字，没有个人数据。',
     membersTitle: '成员',
     membersLead: '所有者可以编辑工作室并邀请他人。成员可以提交游戏并查看结果。',
     memberYou: '你',

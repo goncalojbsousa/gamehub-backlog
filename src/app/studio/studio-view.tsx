@@ -227,6 +227,21 @@ export function StudioView() {
                                 {s.status === 'ACTIVE' && <StudioMembers studioId={s.id} onChange={() => void load()} />}
                             </section>
                         ))}
+                        {studios?.some((s) => s.status === 'ACTIVE') && (
+                            <Link
+                                href="/studio/insights"
+                                className={`${ui.card} flex min-h-11 items-center gap-4 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent`}
+                            >
+                                <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sui-accent text-sui-accent-ink">
+                                    <Icon name="chart" className="h-5 w-5" />
+                                </span>
+                                <span className="mr-auto min-w-0">
+                                    <span className="block text-[17px] font-semibold text-color_text">{c.insights}</span>
+                                    <span className="block text-[15px] text-color_text_sec">{c.insightsLead}</span>
+                                </span>
+                                <Icon name="next" className="h-4 w-4 shrink-0 text-color_text_sec" />
+                            </Link>
+                        )}
                         {studios && !canOpen && <p className="text-[15px] text-color_text_sec">{t('studio.err.limit')}</p>}
                     </div>
 
