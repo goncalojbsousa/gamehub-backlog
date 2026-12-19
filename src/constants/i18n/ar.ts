@@ -5762,6 +5762,26 @@ const ar: Catalogue = {
         "افتح السماء",
     "owngame.g9k-co-vua-thang-dau.title":
         "سلّم الشطرنج",
+    "seo.chipHome.title":
+        "بيت Chip",
+    "seo.chipHome.description":
+        "زر Chip، الثعلب الملّاح في Game9K: أطعمه وداعبه وشاهده يكبر وأنت تلعب. مجاني ولا شيء للبيع.",
+    "chip.card.home":
+        "بيت Chip",
+    "chip.card.hide":
+        "إخفاء Chip في الصفحة الرئيسية",
+    "chip.card.say.happy":
+        "ماذا نلعب اليوم؟",
+    "chip.card.say.excited":
+        "حطّمت رقمك القياسي! أنا سعيد جدًا!",
+    "chip.card.say.curious":
+        "لعبة جديدة؟ أنا متشوّق جدًا!",
+    "chip.card.say.full":
+        "شبعت، شكرًا لك!",
+    "chip.card.say.sleepy":
+        "أنا نعسان قليلًا. هل نستريح؟",
+    "chip.card.say.asleep":
+        "Chip نائم. نلتقي غدًا!",
     "garage.homeCard":
         "المرآب",
     "garage.homeCardLabel":
