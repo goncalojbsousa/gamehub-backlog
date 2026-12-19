@@ -168,6 +168,17 @@ export function ChipPhone() {
                                 {c.status} · {c.stage} · {fill(c.dayOf, { n: dayNow, total: CHIP_DAY_COUNT })}
                             </p>
                         </div>
+                        {/* Nuôi Chíp (doc 45): the way in for players whose home card is not shown yet. */}
+                        <Link
+                            href="/chip/home"
+                            aria-label={t('chip.card.home')}
+                            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-border_detail bg-color_main px-2 text-sm font-semibold text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent sm:px-3"
+                        >
+                            <span aria-hidden>🏠</span>
+                            <span aria-hidden className="hidden sm:inline">
+                                {t('chip.card.home')}
+                            </span>
+                        </Link>
                     </header>
 
                     <div className="min-h-[60vh] space-y-3 px-3 py-4 sm:px-5" aria-live="polite" data-testid="chip-thread">

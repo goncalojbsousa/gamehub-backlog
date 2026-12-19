@@ -5758,6 +5758,26 @@ const zh: Catalogue = {
         "打开天空",
     "owngame.g9k-co-vua-thang-dau.title":
         "国际象棋天梯",
+    "seo.chipHome.title":
+        "Chip 的家",
+    "seo.chipHome.description":
+        "来看看 Game9K 的狐狸领航员 Chip：喂食、抚摸，看 Chip 随你玩游戏一起长大。免费，什么都不卖。",
+    "chip.card.home":
+        "Chip 的家",
+    "chip.card.hide":
+        "在首页隐藏 Chip",
+    "chip.card.say.happy":
+        "今天我们玩什么呢？",
+    "chip.card.say.excited":
+        "你打破纪录啦！我好开心！",
+    "chip.card.say.curious":
+        "新游戏吗？我好好奇！",
+    "chip.card.say.full":
+        "吃得饱饱的，谢谢你！",
+    "chip.card.say.sleepy":
+        "我有点困了。休息一下吧？",
+    "chip.card.say.asleep":
+        "Chip 睡着了。明天见！",
 };
 
 export default zh;

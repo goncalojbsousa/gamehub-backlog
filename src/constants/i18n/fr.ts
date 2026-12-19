@@ -5758,6 +5758,26 @@ const fr: Catalogue = {
         "Ouvrir le ciel",
     "owngame.g9k-co-vua-thang-dau.title":
         "Échelle d'échecs",
+    "seo.chipHome.title":
+        "La maison de Chip",
+    "seo.chipHome.description":
+        "Rends visite à Chip, le renard navigateur de Game9K : nourris-le, caresse-le et regarde-le grandir pendant que tu joues. Gratuit, rien à vendre.",
+    "chip.card.home":
+        "Maison de Chip",
+    "chip.card.hide":
+        "Masquer Chip sur l’accueil",
+    "chip.card.say.happy":
+        "On joue à quoi aujourd’hui ?",
+    "chip.card.say.excited":
+        "Tu as battu ton record ! Trop content !",
+    "chip.card.say.curious":
+        "Un nouveau jeu ? Je suis curieux !",
+    "chip.card.say.full":
+        "Je n’ai plus faim, merci !",
+    "chip.card.say.sleepy":
+        "J’ai un peu sommeil. On fait une pause ?",
+    "chip.card.say.asleep":
+        "Chip dort. À demain !",
 };
 
 export default fr;

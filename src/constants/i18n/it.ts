@@ -5758,6 +5758,26 @@ const it: Catalogue = {
         "Apri il cielo",
     "owngame.g9k-co-vua-thang-dau.title":
         "Scala degli scacchi",
+    "seo.chipHome.title":
+        "La casa di Chip",
+    "seo.chipHome.description":
+        "Vieni a trovare Chip, la volpe navigatrice di Game9K: dagli da mangiare, accarezzalo e guardalo crescere mentre giochi. Gratis, niente in vendita.",
+    "chip.card.home":
+        "Casa di Chip",
+    "chip.card.hide":
+        "Nascondi Chip nella home",
+    "chip.card.say.happy":
+        "A cosa giochiamo oggi?",
+    "chip.card.say.excited":
+        "Hai battuto il record! Che gioia!",
+    "chip.card.say.curious":
+        "Un gioco nuovo? Che curiosità!",
+    "chip.card.say.full":
+        "Sono sazio, grazie!",
+    "chip.card.say.sleepy":
+        "Ho un po’ di sonno. Facciamo una pausa?",
+    "chip.card.say.asleep":
+        "Chip dorme. A domani!",
 };
 
 export default it;

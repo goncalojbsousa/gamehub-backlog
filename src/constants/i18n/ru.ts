@@ -5758,6 +5758,26 @@ const ru: Catalogue = {
         "Открыть небо",
     "owngame.g9k-co-vua-thang-dau.title":
         "Шахматная лестница",
+    "seo.chipHome.title":
+        "Дом Чипа",
+    "seo.chipHome.description":
+        "Загляни к Чипу, лису-штурману Game9K: корми, гладь и смотри, как он растёт, пока ты играешь. Бесплатно, ничего не продаётся.",
+    "chip.card.home":
+        "Дом Чипа",
+    "chip.card.hide":
+        "Скрыть Чипа на главной",
+    "chip.card.say.happy":
+        "Во что сыграем сегодня?",
+    "chip.card.say.excited":
+        "Ты побил рекорд! Я так рад!",
+    "chip.card.say.curious":
+        "Новая игра? Как интересно!",
+    "chip.card.say.full":
+        "Я сыт, спасибо!",
+    "chip.card.say.sleepy":
+        "Я немного хочу спать. Отдохнём?",
+    "chip.card.say.asleep":
+        "Чип спит. До завтра!",
 };
 
 export default ru;

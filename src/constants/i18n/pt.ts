@@ -5758,6 +5758,26 @@ const pt: Catalogue = {
         "Abrir o céu",
     "owngame.g9k-co-vua-thang-dau.title":
         "Escada de Xadrez",
+    "seo.chipHome.title":
+        "A casa do Chip",
+    "seo.chipHome.description":
+        "Visite o Chip, a raposa navegadora da Game9K: alimente, faça carinho e veja o Chip crescer enquanto você joga. Grátis, nada à venda.",
+    "chip.card.home":
+        "Casa do Chip",
+    "chip.card.hide":
+        "Ocultar o Chip na página inicial",
+    "chip.card.say.happy":
+        "Do que vamos jogar hoje?",
+    "chip.card.say.excited":
+        "Você bateu seu recorde! Que alegria!",
+    "chip.card.say.curious":
+        "Um jogo novo? Que curiosidade!",
+    "chip.card.say.full":
+        "Estou satisfeito, obrigado!",
+    "chip.card.say.sleepy":
+        "Estou com sono. Vamos descansar?",
+    "chip.card.say.asleep":
+        "O Chip está dormindo. Até amanhã!",
 };
 
 export default pt;

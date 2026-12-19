@@ -1,6 +1,6 @@
 # 45 · Nuôi Chíp (đã duyệt hướng đi)
 
-Ngày: 19/12/2026. Trạng thái: **đã duyệt hướng đi** (mục 11 và 17, 19/12/2026), chưa làm tính năng. PR này chỉ có tài liệu và bản phác. Chưa có route, chưa có mã app, chưa có migration thật (chỉ có bản nháp SQL đã thử trên PGlite, mục 14.5).
+Ngày: 19/12/2026. Trạng thái: **đã duyệt hướng đi** (mục 11 và 17, 19/12/2026). **Giai đoạn 1, đợt 1 đã làm** (mục 18): trang `/chip/home` và góc Chíp trong thẻ trang chủ. Chưa có migration thật: bản nháp SQL ở mục 14.5 là cho giai đoạn 2.
 
 Phần I (mục 1–11): nuôi Chíp trên web. Phần II (mục 12–17): ba trụ mở rộng (đi cùng ngoài đời, Chíp trong điện thoại, Chíp có AI) và lộ trình bốn giai đoạn. **Mục 12.1 sửa mục 5.3; mục 16 thay mục 9.1 và 10.**
 
@@ -565,6 +565,41 @@ Kịch bản soạn sẵn an toàn hơn cho trẻ: phụ huynh xem trước đư
 | 8 | Pháp lý (Luật 91/2025/QH15, NĐ 356/2025 thay NĐ 13/2023) | **Phiên PM giao một phiên riêng cập nhật.** Tài liệu này không sửa phần đó. |
 
 **Bước tiếp theo:** giai đoạn 1 ("Chíp trên web", mục 16) giao sau khi PR #187 (hình Chíp) được duyệt.
+
+## 18. Giai đoạn 1, đợt 1: đã làm (19/12/2026)
+
+PR #187 (hình Chíp) đã merge, nên phiên này làm **đợt 1 của giai đoạn 1** ("Chíp nhỏ"). **Không có SQL, không có migration**: mọi thứ nằm trên máy (IndexedDB) và outbox `track` có sẵn.
+
+| Phần | Tệp | Ghi chú |
+| --- | --- | --- |
+| Lõi luật (thuần, có test) | `src/lib/chip/care.ts` | `chipMood` (7 nhãn theo thứ tự mục 3.1), `applyCare` (một lần mỗi ngày Việt Nam), `visit` (vắng ≥ 2 ngày → chào lại + **một** quà theo danh sách cố định), `limitState` (người dưới 18), `growthFor`, `tricksKnown`, `careEvent`. |
+| Lưu trên máy | `src/lib/chip/use-chip-care.ts` | Store `meta`, khoá `chipCare:<playerId>`. Việc nhỏ được tính ghi một `track` `chip_care` vào outbox, **không cộng XP**. Không có IndexedDB thì giữ trong bộ nhớ. |
+| Trang `/chip/home` | `src/app/chip/home/` | Vườn có Chíp và 9KShip (ban đêm đổi nền), nhãn tâm trạng, một câu, 3 việc nhỏ (cho ăn 3 món, vuốt ve 4 lần vuốt hoặc nút "Vuốt", đi ngủ khi Chíp buồn ngủ), nút "▶ Chơi game cùng Chíp" (`/play/random`), Chíp lớn lên theo chặng, 9 trò theo cấp bậc, quà Chíp làm, "Bạn thân của Chíp" (7 ngày bất kỳ), nút ẩn/hiện Chíp trên trang chủ, lời hứa "không bao giờ đói lả, ốm hay bỏ đi". |
+| Thẻ trang chủ (quyết định 6) | `src/components/journey/hub/home-card.tsx` | Góc Chíp nằm **trong** thẻ Hành trình: điện thoại thành một hàng dưới, máy tính thành cột phải. Chíp ở đây không bao giờ "thèm hạt dẻ". Nút ✕ ẩn Chíp trên máy đó; thẻ trở lại như cũ. |
+| Chữ | `src/app/chip/home/copy.ts` + `copy-locales/` (10 ngôn ngữ), `tools/i18n/batches/nuoi-chip.json` (SEO và thẻ trang chủ, 12 ngôn ngữ) | `node --import tsx tools/i18n/check-page-copy.mjs chip/home`: khớp. |
+| Ảnh Chíp | `public/brand/chip-fox/chip-{wave,cheer,think,point,sleep}.svg`, `ship-9kship.svg` | Chép từ bộ hình PR #187, tên tiếng Anh. Mỗi ảnh 2–6 kB. |
+| SEO | `src/lib/seo/pages.ts`, `sitemap.ts` | `chipHome` → `/chip/home`. |
+| Test | `tests/player/nuoi-chip.test.ts` (12 test), `tests/player/english-urls.test.ts` (thêm từ), `tests/mobile/helpers.mjs` (thêm `/chip/home`) | Có test chặn câu gây áy náy, giục chơi hay bán hàng, và câu dài quá 20 chữ. |
+| Ngân sách JS | `tools/perf/budget.mjs` | `/chip/home` 163,0 / 175 kB. Trang chủ 184,1 / 190 kB, không đổi vì thẻ tải sau trang. |
+
+Đã chạy: `tsc`, `lint`, `test:player` (706/706), `test:db`, `next build`, `perf:budget`, `test:mobile` (116/116, có `/chip/home`).
+
+| 390×844 | 1440×900 |
+| --- | --- |
+| ![Nhà của Chíp ban đêm, Chíp buồn ngủ](anh/45-chip-home-390.webp) | ![Nhà của Chíp trên máy tính](anh/45-chip-home-1440.webp) |
+| ![Chọn món cho Chíp ăn](anh/45-chip-feed-390.webp) | ![Thẻ trang chủ có góc Chíp](anh/45-home-card-1440.webp) |
+| ![Chíp chào lại sau 7 ngày, tặng khăn](anh/45-chip-welcome-390.webp) | ![Thẻ trang chủ trên điện thoại](anh/45-home-card-390.webp) |
+
+Ảnh chụp trên bản build chạy ở máy, các API cần database được giả lập (Hành trình chặng 1, 12%). Ảnh ban đêm là vì lúc chụp đã sau 21:00 giờ Việt Nam.
+
+### 18.1 Chưa làm, để đợt 2 của giai đoạn 1
+
+- **Vườn chung và một Chíp chung cho nhóm Gia đình** (quyết định 2): cần API đọc `TrackEvent` `chip_care` của các thành viên, và sổ tay "Bố cho Chíp ăn".
+- **Sổ tay của Chíp**, **đồ của Chíp** (nối hệ vật phẩm/Garage khi nhánh đó vào main), **ô Chíp trên hồ sơ**.
+- **Huy hiệu "Bạn thân của Chíp" trên máy chủ.** Đợt 1 chỉ đếm trên máy, chưa thành huy hiệu thật.
+- **`chipMood()` cho màn kết quả của chip-kit**: hàm đã sẵn, chờ nhánh chip-kit.
+- **Đổi nút Hỏi Chíp sang hình cáo** (`src/components/chat/mascot.tsx` vẫn là robot), theo bước 3 của tài liệu 41. Phần này thuộc phiên linh vật.
+- **Thẻ trang chủ cho người mới chưa có XP:** thẻ Hành trình chỉ hiện khi đã có XP, nên góc Chíp cũng vậy. Người mới vào `/chip/home` từ `/chip` hay link chia sẻ.
 
 ## Phụ lục: bản phác
 

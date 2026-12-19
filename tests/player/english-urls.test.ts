@@ -31,7 +31,8 @@ const APPROVED = new Set(
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid
     rat realtime ring rooster saturn shell snake snow spring stack star stars sudoku summer sun tap tiger touch tower
     covers solar ball disc uranus url valentine venus water wide winter wood worker zodiac
-    mandarin square capturing gomoku chess ladder opponents chain fold`.split(/\s+/).filter(Boolean),
+    mandarin square capturing gomoku chess ladder opponents chain fold
+    home cheer point sleep think wave`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

@@ -5758,6 +5758,26 @@ const en: Catalogue = {
         "Open the sky",
     "owngame.g9k-co-vua-thang-dau.title":
         "Chess Ladder",
+    "seo.chipHome.title":
+        "Chip’s home",
+    "seo.chipHome.description":
+        "Visit Chip, Game9K’s fox navigator: feed, pet and watch Chip grow as you play games. Free, nothing for sale.",
+    "chip.card.home":
+        "Chip’s home",
+    "chip.card.hide":
+        "Hide Chip on the home page",
+    "chip.card.say.happy":
+        "What shall we play today?",
+    "chip.card.say.excited":
+        "You beat your record! I’m so happy!",
+    "chip.card.say.curious":
+        "A new game? I’m so curious!",
+    "chip.card.say.full":
+        "I’m full, thank you!",
+    "chip.card.say.sleepy":
+        "I’m a bit sleepy. Shall we rest?",
+    "chip.card.say.asleep":
+        "Chip is asleep. See you tomorrow!",
 };
 
 export default en;
