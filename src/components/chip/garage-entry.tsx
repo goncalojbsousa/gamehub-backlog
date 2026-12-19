@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * The way into Garage của Chíp from /chip (docs/nghiep-vu/44 §7, decision 6): one card, no menu entry.
- * Words from the main catalogue (12 languages); one 44 px link, as wide as its words (clear of the Chíp button).
+ * The way into Garage của Chip from /chip (docs/nghiep-vu/44 §7, decision 6): one card, no menu entry.
+ * Words from the main catalogue (12 languages); one 44 px link, as wide as its words (clear of the Chip button).
  * Same column as the phone above it (ChipPhone's container).
  */
 

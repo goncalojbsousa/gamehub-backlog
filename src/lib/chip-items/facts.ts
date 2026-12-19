@@ -1,5 +1,5 @@
 /**
- * Vật phẩm của Chíp: build the facts an unlock is judged on from what the app already has
+ * Vật phẩm của Chip: build the facts an unlock is judged on from what the app already has
  * (GET /api/player/me and GET /api/journey). Pure; no new endpoint and no new table.
  */
 

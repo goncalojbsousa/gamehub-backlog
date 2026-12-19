@@ -1,5 +1,5 @@
 /**
- * Vật phẩm của Chíp (docs/nghiep-vu/44-he-vat-pham-chip.md): the catalogue is valid, nothing
+ * Vật phẩm của Chip (docs/nghiep-vu/44-he-vat-pham-chip.md): the catalogue is valid, nothing
  * in it is random or for sale, and every unlock condition gives what it says.
  */
 import { test } from 'node:test';
@@ -47,7 +47,7 @@ test('the minimum set is there: 3 vehicles, ≥ 6 ship parts, ≥ 6 accessories,
     const n = (k: ItemDef['kind']) => ITEMS.filter((i) => i.kind === k).length;
     assert.deepEqual(
         ITEMS.filter((i) => i.kind === 'vehicle').map((i) => i.id),
-        ['ship9k', 'car9k', 'plow']
+        ['9kship', '9kcar', 'plow']
     );
     assert.ok(n('shipPart') >= 6);
     assert.ok(n('accessory') - 1 >= 6, 'six besides the blue scarf');
@@ -93,7 +93,7 @@ test('every item has a name and a line in Vietnamese and English, and a picture'
             assert.ok(c.items[i.id]?.desc?.trim(), `${i.id}: desc`);
         }
         assert.ok(existsSync(path.join(ART, `${i.id}-icon.svg`)), `${i.id}-icon.svg`);
-        // Layers: accessories (the blue scarf is part of Chíp's own drawing), ship parts after stage 1.
+        // Layers: accessories (the blue scarf is part of Chip's own drawing), ship parts after stage 1.
         if (i.kind === 'accessory' && i.id !== 'scarf-blue') assert.ok(existsSync(path.join(ART, `${i.id}.svg`)), `${i.id}.svg`);
         // Ship parts after stage 1: a layer in front of the hull, behind it, or both (tools/brand/9kship/ships.cjs).
         if (i.kind === 'shipPart' && (i.stage ?? 1) >= 2) {
@@ -149,9 +149,9 @@ test('the copy never talks luck, rarity, money or hurry', () => {
 
 // ── Unlock conditions give what they say ─────────────────────────────────────────────
 
-test('a new player has exactly the four signature items, and the loadout is Chíp as drawn', () => {
+test('a new player has exactly the four signature items, and the loadout is Chip as drawn', () => {
     const o = ownedIds(facts());
-    assert.deepEqual([...o].sort(), ['decal-star', 'paint-classic', 'scarf-blue', 'ship9k']);
+    assert.deepEqual([...o].sort(), ['9kship', 'decal-star', 'paint-classic', 'scarf-blue']);
     assert.deepEqual(cleanLoadout(undefined, o), DEFAULT_LOADOUT);
 });
 
@@ -176,7 +176,7 @@ test('each condition opens at its number and not one below', () => {
         ['beanie', { longestStreak: 6 }, { longestStreak: 7 }],
         ['backpack', { gamesPlayed: 9 }, { gamesPlayed: 10 }],
         ['headband', { personalBests: 4 }, { personalBests: 5 }],
-        ['car9k', { stagesDone: 1 }, { stagesDone: 2 }],
+        ['9kcar', { stagesDone: 1 }, { stagesDone: 2 }],
         ['plow', { gameRounds: { [SNOW_PLOW_GAME]: 2 } }, { gameRounds: { [SNOW_PLOW_GAME]: 3 } }],
         ['paint-snow', { gameRounds: { [SNOW_PLOW_GAME]: 9 } }, { gameRounds: { [SNOW_PLOW_GAME]: 10 } }],
         ['sunglasses', { stagesDone: 9 }, { stagesDone: 10 }],
@@ -192,7 +192,7 @@ test('each condition opens at its number and not one below', () => {
 });
 
 test('a season item: by the season while it runs, and always by its later way, even after', () => {
-    const scarf = ITEM_BY_ID.get('scarf-xmas')!;
+    const scarf = ITEM_BY_ID.get('scarf-winter')!;
     const inSeason = facts({ today: '2026-12-24', seasons: { loveSeasonChapters: 1 } });
     assert.ok(isOwned(scarf, inSeason));
     assert.equal(activeUnlock(scarf, facts({ today: '2026-12-24' })).kind, 'season');
@@ -211,11 +211,11 @@ test('a season item: by the season while it runs, and always by its later way, e
 
 test('cleanLoadout drops unknown, unowned and misplaced items; required slots fall back', () => {
     const o = ownedIds(facts({ level: 3 }));
-    const l = cleanLoadout({ head: 'helmet', face: 'goggles', neck: 'goggles', vehicle: 'car9k', paint: null, decal: 'nope', back: 42, extra: 'x' }, o);
+    const l = cleanLoadout({ head: 'helmet', face: 'goggles', neck: 'goggles', vehicle: '9kcar', paint: null, decal: 'nope', back: 42, extra: 'x' }, o);
     assert.equal(l.head, null, 'helmet not owned');
     assert.equal(l.face, 'goggles');
     assert.equal(l.neck, 'scarf-blue', 'goggles are not a scarf');
-    assert.equal(l.vehicle, 'ship9k', 'car not owned');
+    assert.equal(l.vehicle, '9kship', 'car not owned');
     assert.equal(l.paint, 'paint-classic', 'paint cannot be empty');
     assert.equal(l.decal, 'decal-star');
     assert.equal(l.back, null);
@@ -229,7 +229,7 @@ test('toggleItem: wears an owned item, takes it off, never wears a locked one, n
     assert.equal(on.face, 'goggles');
     assert.equal(toggleItem(on, 'goggles', o).face, null);
     assert.equal(toggleItem(DEFAULT_LOADOUT, 'helmet', o), DEFAULT_LOADOUT);
-    assert.equal(toggleItem(DEFAULT_LOADOUT, 'ship9k', o), DEFAULT_LOADOUT);
+    assert.equal(toggleItem(DEFAULT_LOADOUT, '9kship', o), DEFAULT_LOADOUT);
     assert.equal(toggleItem(DEFAULT_LOADOUT, 'scarf-blue', o), DEFAULT_LOADOUT);
     assert.equal(toggleItem(DEFAULT_LOADOUT, 'part-frame', ownedIds(facts({ stagesDone: 1 }))), DEFAULT_LOADOUT, 'parts have no slot');
     const props = loadoutProps(on);
@@ -249,6 +249,6 @@ test('factsFrom reads the numbers the app already has', () => {
     assert.equal(f.seasons.loveSeasonChapters, 1);
     assert.equal(f.seasons.tet2027Days, undefined);
     const o = ownedIds(f);
-    for (const id of ['goggles', 'beanie', 'backpack', 'headband', 'helmet', 'plow', 'scarf-xmas', 'decal-earth', 'part-nose']) assert.ok(o.has(id), id);
+    for (const id of ['goggles', 'beanie', 'backpack', 'headband', 'helmet', 'plow', 'scarf-winter', 'decal-earth', 'part-nose']) assert.ok(o.has(id), id);
     assert.deepEqual(factsFrom(null, null, {}, '2026-12-20').stagesDone, 0);
 });

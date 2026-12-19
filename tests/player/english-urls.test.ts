@@ -32,9 +32,9 @@ const APPROVED = new Set(
     rat realtime ring rooster saturn shell snake snow spring stack star stars sudoku summer sun tap tiger touch tower
     covers solar ball disc uranus url valentine venus water wide winter wood worker zodiac
     mandarin square capturing gomoku chess ladder opponents chain fold kit
-    garage items back backpack base beanie blue boot build builder chute classic decal dish engines filter foil frame
-    goggles hat headband heatshield helmet hull lamp legs moonrock nose paint parka part rings scarf shelf strap
-    sunglasses sunset sunshade trophy xmas`.split(/\s+/).filter(Boolean),
+    garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
+    foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
+    sunshade trophy blossom back build`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -42,9 +42,6 @@ const EXCEPTIONS: Record<string, string> = {
     chip: 'Chíp, the mascot: a Game9K brand name, written without its accent (skill game9k-english-urls, rule 4).',
     '9kship': 'Game9K brand name of the group ship.',
     '9kcar': 'Game9K brand name of the car.',
-    ship9k: 'Item id of 9KShip in Chíp\'s Garage (public/brand/chip-items/), a Game9K brand name; item ids never change (doc 44).',
-    car9k: 'Item id of 9KCar in Chíp\'s Garage, a Game9K brand name; item ids never change (doc 44).',
-    tet: 'Tết, the Vietnamese New Year: name of the apricot-blossom decal (decal-tet); item ids never change (doc 44).',
     g: 'Folder of the own games, public/g/: one letter keeps the game addresses short.',
     g9k: 'Game9K brand prefix of own games and of public/g/g9k.js.',
     c: 'Short challenge link /c/<code>: one letter keeps the shared link short.',

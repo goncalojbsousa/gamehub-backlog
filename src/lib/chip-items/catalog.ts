@@ -1,5 +1,5 @@
 /**
- * Vật phẩm của Chíp: the static catalogue (docs/nghiep-vu/44-he-vat-pham-chip.md).
+ * Vật phẩm của Chip: the static catalogue (docs/nghiep-vu/44-he-vat-pham-chip.md).
  *
  * Pure data, no React, no database: safe on the server, in tests and in the browser.
  * Every item is cosmetic only. None changes a score, XP, time or anything in a game.
@@ -61,9 +61,9 @@ export interface ItemDef {
     kind: ItemKind;
     /** Equipment slot; absent for ship parts (always fitted once earned). */
     slot?: Slot;
-    /** Chíp's accessories: the layer they are drawn on. */
+    /** Chip's accessories: the layer they are drawn on. */
     layer?: Layer;
-    /** Also drawn in front of Chíp's body on the `strap` layer (a backpack's straps). */
+    /** Also drawn in front of Chip's body on the `strap` layer (a backpack's straps). */
     strap?: boolean;
     /** Which vehicles a paint or decal fits. */
     fits?: Array<'ship' | 'car' | 'plow'>;
@@ -74,7 +74,7 @@ export interface ItemDef {
     colors?: [string, string];
     /** The picture is another session's drawing (PR #187: 9KShip, 9KCar, Xe ủi tuyết), copied unchanged. */
     artPending?: boolean;
-    /** Owned by everyone from the start and worn by default (Chíp's own blue scarf). */
+    /** Owned by everyone from the start and worn by default (Chip's own blue scarf). */
     signature?: boolean;
 }
 
@@ -86,8 +86,8 @@ export const SNOW_PLOW_GAME = 'g9k-xe-ui-tuyet';
  */
 export const ITEMS: readonly ItemDef[] = [
     // ── Vehicles (pictures from PR #187) ───────────────────────────────────────────────
-    { id: 'ship9k', kind: 'vehicle', slot: 'vehicle', unlock: { kind: 'start' }, artPending: true, signature: true },
-    { id: 'car9k', kind: 'vehicle', slot: 'vehicle', unlock: { kind: 'stageDone', stage: 2 }, artPending: true },
+    { id: '9kship', kind: 'vehicle', slot: 'vehicle', unlock: { kind: 'start' }, artPending: true, signature: true },
+    { id: '9kcar', kind: 'vehicle', slot: 'vehicle', unlock: { kind: 'stageDone', stage: 2 }, artPending: true },
     { id: 'plow', kind: 'vehicle', slot: 'vehicle', unlock: { kind: 'gameRounds', game: SNOW_PLOW_GAME, rounds: 3 }, artPending: true },
 
     // ── 9KShip parts: stage 1 builds the ship (25/50/75/100%), each later stage fits one ──
@@ -97,7 +97,7 @@ export const ITEMS: readonly ItemDef[] = [
     { id: 'part-nose', kind: 'shipPart', stage: 1, unlock: { kind: 'stageDone', stage: 1 } },
     { id: 'part-legs', kind: 'shipPart', stage: 2, unlock: { kind: 'stageDone', stage: 2 } },
     { id: 'part-chute', kind: 'shipPart', stage: 3, unlock: { kind: 'stageDone', stage: 3 } },
-    { id: 'part-heatshield', kind: 'shipPart', stage: 4, unlock: { kind: 'stageDone', stage: 4 } },
+    { id: 'part-heat-shield', kind: 'shipPart', stage: 4, unlock: { kind: 'stageDone', stage: 4 } },
     { id: 'part-sunshade', kind: 'shipPart', stage: 5, unlock: { kind: 'stageDone', stage: 5 } },
     { id: 'part-solar', kind: 'shipPart', stage: 6, unlock: { kind: 'stageDone', stage: 6 } },
     { id: 'part-dish', kind: 'shipPart', stage: 7, unlock: { kind: 'stageDone', stage: 7 } },
@@ -105,7 +105,7 @@ export const ITEMS: readonly ItemDef[] = [
     { id: 'part-foil', kind: 'shipPart', stage: 9, unlock: { kind: 'stageDone', stage: 9 } },
     { id: 'part-filter', kind: 'shipPart', stage: 10, unlock: { kind: 'stageDone', stage: 10 } },
 
-    // ── Chíp's accessories ────────────────────────────────────────────────────────────
+    // ── Chip's accessories ────────────────────────────────────────────────────────────
     { id: 'scarf-blue', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'start' }, signature: true },
     { id: 'hat-builder', kind: 'accessory', slot: 'head', layer: 'head', unlock: { kind: 'stagePercent', stage: 1, percent: 25 } },
     { id: 'goggles', kind: 'accessory', slot: 'face', layer: 'face', unlock: { kind: 'level', level: 3 } },
@@ -114,7 +114,7 @@ export const ITEMS: readonly ItemDef[] = [
     { id: 'helmet', kind: 'accessory', slot: 'head', layer: 'head', unlock: { kind: 'stageDone', stage: 1 } },
     { id: 'headband', kind: 'accessory', slot: 'head', layer: 'head', unlock: { kind: 'bests', count: 5 } },
     {
-        id: 'scarf-xmas',
+        id: 'scarf-winter',
         kind: 'accessory',
         slot: 'neck',
         layer: 'neck',
@@ -136,7 +136,7 @@ export const ITEMS: readonly ItemDef[] = [
     { id: 'decal-boot', kind: 'decal', slot: 'decal', fits: ['ship', 'car', 'plow'], unlock: { kind: 'stageDone', stage: 2 } },
     { id: 'decal-rings', kind: 'decal', slot: 'decal', fits: ['ship', 'car', 'plow'], unlock: { kind: 'stageDone', stage: 7 } },
     {
-        id: 'decal-tet',
+        id: 'decal-blossom',
         kind: 'decal',
         slot: 'decal',
         fits: ['ship', 'car', 'plow'],
@@ -147,7 +147,7 @@ export const ITEMS: readonly ItemDef[] = [
     // ── Display shelf (Garage wall) ───────────────────────────────────────────────────
     { id: 'shelf-globe', kind: 'display', unlock: { kind: 'level', level: 2 } },
     { id: 'shelf-trophy', kind: 'display', unlock: { kind: 'bests', count: 20 } },
-    { id: 'shelf-moonrock', kind: 'display', unlock: { kind: 'stageDone', stage: 2 } },
+    { id: 'shelf-moon-rock', kind: 'display', unlock: { kind: 'stageDone', stage: 2 } },
 ];
 
 export const ITEM_BY_ID: ReadonlyMap<string, ItemDef> = new Map(ITEMS.map((i) => [i.id, i]));

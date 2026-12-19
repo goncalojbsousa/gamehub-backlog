@@ -1,17 +1,17 @@
 /**
- * Vật phẩm của Chíp: every item picture, drawn from scratch in code (docs/nghiep-vu/44-he-vat-pham-chip.md).
+ * Vật phẩm của Chip: every item picture, drawn from scratch in code (docs/nghiep-vu/44-he-vat-pham-chip.md).
  *
- * Same hand as Chíp (tools/brand/chip-fox/make.cjs): the same eight colours, a dark outline
+ * Same hand as Chip (tools/brand/chip-fox/make.cjs): the same eight colours, a dark outline
  * 3.2 units wide in a 200-unit box, round joins, the brand's four-point star. Nothing is
  * traced or copied from any other game, brand, character or vehicle.
  *
  * Layers (DiceBear / Open Peeps idea: one picture per part, all in the same box, stacked):
- *   - Chíp: every accessory layer uses the box of docs/brand/chip-fox/chip-toan-than.svg
+ *   - Chip: every accessory layer uses the box of docs/brand/chip-fox/chip-toan-than.svg
  *     ("6 0 196 206"), so <img> tags stacked in one square line up exactly.
- *     Chíp himself (chip-base.svg) is copied unchanged from that file: this tool does not redraw him.
+ *     Chip himself (chip-base.svg) is copied unchanged from that file: this tool does not redraw him.
  *   - 9KShip, 9KCar, 9KPlow and the nine 9KShip parts come from tools/brand/9kship/ships.cjs
  *     (PR #195): one picture per vehicle and paint in the box "0 0 200 240" (ground y 206),
- *     ship9k-build-25/50/75 while the hull is not done, and each part as <id>.svg (in front of
+ *     9kship-build-25/50/75 while the hull is not done, and each part as <id>.svg (in front of
  *     the ship) and/or <id>-back.svg (behind it). The page stacks them (garage-view.tsx, VEHICLE).
  *   - Every item also gets <id>-icon.svg, cropped for its grid tile.
  *
@@ -57,8 +57,8 @@ const starPath = (x, y, r, fill = C.gold) => `<path d="${star(x, y, r)}" fill="$
 
 const CHIP_BOX = '6 0 196 206';
 
-// ─────────────────────────────────────────────────────────────── Chíp's accessories
-// Landmarks of Chíp standing (chip-fox make.cjs): head 38–162 × 30–130, ear tips (42,10) (158,10),
+// ─────────────────────────────────────────────────────────────── Chip's accessories
+// Landmarks of Chip standing (chip-fox make.cjs): head 38–162 × 30–130, ear tips (42,10) (158,10),
 // eyes (78,82) (122,82), brow spots y 62, scarf band y 120–154, star pin (80,136),
 // body ellipse (100,156) 34×30, front arm (126,144)→(134,172), back arm (74,144)→(66,172), tail on the right.
 
@@ -129,7 +129,7 @@ const ACC = {
         icon: '40 62 120 40',
     },
     /** Khăn len đỏ mùa đông ("Mùa Giáng Sinh 2026"): replaces the blue scarf, same cut, knitted stripes. */
-    'scarf-xmas': {
+    'scarf-winter': {
         layer: [
             `<path d="M124 130L138 166L124 170L114 136Z" fill="${X.red}" ${ol()}/>`,
             `<path d="M120 146L132 142M124 156L135 152" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
@@ -154,7 +154,7 @@ const ACC = {
         ],
         icon: '52 118 100 80',
     },
-    /** Ba lô dụng cụ (10 different games): a pack behind Chíp's back, a wrench in its pocket. */
+    /** Ba lô dụng cụ (10 different games): a pack behind Chip's back, a wrench in its pocket. */
     backpack: {
         layer: [
             `<rect x="34" y="124" width="46" height="60" rx="13" fill="${C.blue}" ${ol()}/>`,
@@ -197,7 +197,7 @@ const DECAL = {
         `<path d="M8 62A42 12 -14 0 0 92 42" fill="none" stroke="${C.night}" stroke-width="1.6" opacity="0.5"/>`,
     ],
     /** Hoa mai (Tết): five yellow petals. */
-    'decal-tet': [
+    'decal-blossom': [
         ...[0, 72, 144, 216, 288].map((a) => `<ellipse cx="50" cy="30" rx="13" ry="18" fill="#FDE047" ${ol(2.6)} transform="rotate(${a} 50 50)"/>`),
         `<circle cx="50" cy="50" r="10" fill="${C.orange}" ${ol(2.6)}/>`,
         ...[0, 72, 144, 216, 288].map((a) => `<path d="M50 50L50 40" stroke="${C.brown}" stroke-width="2" transform="rotate(${a + 36} 50 50)"/>`),
@@ -220,7 +220,7 @@ const DISPLAY = {
         `<path d="${star(50, 40, 8)}" fill="#fff" opacity="0.9"/>`,
     ],
     /** Mẫu đá Mặt Trăng (a cast copy on a plinth, like the ones in museums). */
-    'shelf-moonrock': [
+    'shelf-moon-rock': [
         `<rect x="24" y="74" width="52" height="18" rx="3" fill="${C.brown}" ${ol()}/>`,
         `<path d="M30 74Q26 52 40 44Q50 34 62 42Q76 46 72 62Q72 72 68 74Z" fill="${X.rock}" ${ol()}/>`,
         `<circle cx="44" cy="56" r="4" fill="${X.steelDark}" opacity="0.6"/><circle cx="58" cy="50" r="3" fill="${X.steelDark}" opacity="0.6"/><circle cx="60" cy="64" r="2.4" fill="${X.steelDark}" opacity="0.6"/>`,
@@ -246,7 +246,7 @@ const OUT = path.join(ROOT, 'public/brand/chip-items');
 
 function build() {
     const files = {};
-    // Chíp himself: copied unchanged from the chip-fox drawing (another session's work, PR #187).
+    // Chip himself: copied unchanged from the chip-fox drawing (another session's work, PR #187).
     const basePath = path.join(ROOT, 'docs/brand/chip-fox/chip-toan-than.svg');
     if (!fs.existsSync(basePath)) throw new Error('docs/brand/chip-fox/chip-toan-than.svg is missing: merge claude/linh-vat-cao-chip first');
     const base = fs.readFileSync(basePath, 'utf8').replace(/ width="\d+" height="\d+"/, '').replace(/ role="img" aria-label="[^"]*"/, '');

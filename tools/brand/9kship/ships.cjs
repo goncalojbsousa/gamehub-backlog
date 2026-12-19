@@ -1,15 +1,15 @@
 /**
- * 9KShip, 9KCar and 9KPlow (Chíp's snow plough): three design directions for the ship and two for
+ * 9KShip, 9KCar and 9KPlow (Chip's snow plough): three design directions for the ship and two for
  * each vehicle, drawn from scratch in code (docs/research/thiet-ke-9kship.md).
  *
- * Same hand as Chíp (tools/brand/chip-fox/make.cjs), in the 7 colours of the ChipFox brand book (PR #193), a dark outline
+ * Same hand as Chip (tools/brand/chip-fox/make.cjs), in the 7 colours of the ChipFox brand book (PR #193), a dark outline
  * 3.2 units wide in a 200-unit box, flat fills with one flat highlight and one flat shadow
  * strip, round joins, the brand's four-point star. Nothing is traced or copied: real rockets
  * (reusable steel ship, boosters with legs, lifting bodies) only gave proportions.
  *
  * Every vehicle lives in the Garage box "0 0 200 240" (src/app/chip/garage/garage-view.tsx),
  * standing on a ground line at y 206, so a chosen direction can replace PendingVehicle as is.
- * Chíp in the window, Chíp at the build site, the 9K badge and the decals are the existing
+ * Chip in the window, Chip at the build site, the 9K badge and the decals are the existing
  * files (chip-fox portrait, chip-items hat and decals, the live app icon), nested, not redrawn.
  *
  * This file only draws (no side effects); tools/brand/9kship/make.cjs writes the files and boards.
@@ -19,11 +19,11 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
 
-// Chíp's palette (tools/brand/chip-fox/make.cjs) and the item extras (tools/brand/chip-items/make.cjs).
+// Chip's palette (tools/brand/chip-fox/make.cjs) and the item extras (tools/brand/chip-items/make.cjs).
 const C = { orange: '#F97316', shade: '#EA580C', cream: '#FFF7ED', brown: '#7C2D12', blue: '#2563EB', gold: '#FBBF24', coral: '#FB7185', night: '#1E1B4B' };
 // Brand book of ChipFox (PR #193, docs/brand/chipfox-brand/README.md §3): 7 colours, night for the
 // outline, plus its scene colours (sky, paper, space) and Game9K's deep blue. No greys: metal is
-// Chíp blue or night, light surfaces are cream or paper.
+// Chip blue or night, light surfaces are cream or paper.
 const X = { sky: '#DBEAFE', steel: '#2563EB', steelDark: C.night, steelLight: '#F7F5F2', tile: C.night, cell: '#2563EB', blueprint: '#2563EB', snow: '#FFFFFF', red: C.coral, moon: '#F7F5F2', moonDark: '#DBEAFE', orangeInk: '#C2410C', blueDeep: '#1D4ED8', paper: '#F7F5F2' };
 const SW = 3.2;
 const ol = (w = SW) => `stroke="${C.night}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -38,8 +38,8 @@ const PAINTS = {
 };
 /**
  * On a vehicle each paint has three roles: hull, accent (nose, fins, flaps, blade) and band (stripe,
- * window ring). "Trắng xanh" is the brand ship of PR #193: cream hull, Chíp-orange nose and fins,
- * Chíp-blue band. A night hull would be the outline colour, so it is lifted one step.
+ * window ring). "Trắng xanh" is the brand ship of PR #193: cream hull, Chip-orange nose and fins,
+ * Chip-blue band. A night hull would be the outline colour, so it is lifted one step.
  */
 const ROLES = {
     'paint-classic': { hull: C.cream, trim: C.orange, band: C.blue },
@@ -73,7 +73,7 @@ const ART = {
     hat: art('public/brand/chip-items/hat-builder.svg'),
     logo: art('docs/brand/live/app-icon.svg'),
 };
-const DECAL_IDS = ['decal-star', 'decal-earth', 'decal-boot', 'decal-rings', 'decal-tet'];
+const DECAL_IDS = ['decal-star', 'decal-earth', 'decal-boot', 'decal-rings', 'decal-blossom'];
 for (const id of DECAL_IDS) ART[id] = art(`public/brand/chip-items/${id}-icon.svg`);
 const nest = (a, x, y, w, h = w) => `<svg x="${+x.toFixed(2)}" y="${+y.toFixed(2)}" width="${+w.toFixed(2)}" height="${+h.toFixed(2)}" viewBox="${a.vb}">${a.body}</svg>`;
 
@@ -86,7 +86,7 @@ function nineK(size, cx, base, fill = '#fff') {
     return `<g transform="translate(${x0.toFixed(2)} ${base}) scale(${sc.toFixed(4)} ${(-sc).toFixed(4)})" fill="${fill}" fill-rule="evenodd"><path d="${GLYPHS.g['9'].d}"/><path transform="translate(${GLYPHS.g['9'].adv + 1 / sc} 0)" d="${GLYPHS.g.K.d}"/></g>`;
 }
 
-/** The Game9K app-icon badge ("9K" on Chíp blue), as a sticker with a thin outline. */
+/** The Game9K app-icon badge ("9K" on Chip blue), as a sticker with a thin outline. */
 const badge = ({ x, y, s }) => `${nest(ART.logo, x - s / 2, y - s / 2, s)}<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" rx="${s * 0.22}" fill="none" ${ol(1.6)}/>`;
 const decal = (id, { x, y, s }) => (id ? nest(ART[id], x - s / 2, y - s / 2, s) : '');
 
@@ -109,7 +109,7 @@ const clipped = (d, inner) => {
 /** A filled piece with its shading and outline. */
 const solid = (d, fill, span, opt) => `<path d="${d}" fill="${fill}"/>${span ? shading(d, span, opt) : ''}<path d="${d}" fill="none" ${ol()}/>`;
 
-/** Round window. With a pilot, Chíp's portrait looks out of it. */
+/** Round window. With a pilot, Chip's portrait looks out of it. */
 function windowRound({ x, y, r }, ring, pilot) {
     const id = uid('w');
     const face = pilot ? `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><g clip-path="url(#${id})">${nest(ART.portrait, x - r * 1.15, y - r * 1.02, r * 2.3)}</g>` : '';
@@ -158,7 +158,7 @@ function visor(win) {
 const bar = (x1, y1, x2, y2, w = 5, fill = X.steel) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${C.night}" stroke-width="${w + SW * 2}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${fill}" stroke-width="${w}" stroke-linecap="round"/>`;
 
 // ─────────────────────────────────────────────────────────────── the nine fitted parts (doc 44 §3.2)
-const PARTS = ['part-legs', 'part-chute', 'part-heatshield', 'part-sunshade', 'part-solar', 'part-dish', 'part-lamp', 'part-foil', 'part-filter'];
+const PARTS = ['part-legs', 'part-chute', 'part-heat-shield', 'part-sunshade', 'part-solar', 'part-dish', 'part-lamp', 'part-foil', 'part-filter'];
 const BUILD = ['part-frame', 'part-hull', 'part-engines', 'part-nose'];
 
 /** Spring landing legs from two roots to two feet on the ground (Moon). */
@@ -217,7 +217,7 @@ function foil(hullD, [y0, y1]) {
 // ─────────────────────────────────────────────────────────────── the three ship directions
 /**
  * Each direction: its pieces as paths (so a missing piece can be drawn as a blueprint ghost),
- * where Chíp, the badge and the decal sit, and an anchor for each fitted part.
+ * where Chip, the badge and the decal sit, and an anchor for each fitted part.
  */
 const SHIPS = {
     a: {
@@ -257,7 +257,7 @@ const SHIPS = {
         heatshield: (s) => clipped(`${s.hull}${s.nose}`, `<rect x="66" y="0" width="25" height="240" fill="${X.tile}"/><path d="M66 30H91M66 44H91M66 58H91M66 80H91M66 102H91M66 124H91M66 146H91M66 168H91M78 20V200" stroke="#1D4ED8" stroke-width="1.4"/>`) + clipped(`${s.hull}${s.nose}`, `<path d="M91 0V240" ${ol(2.4)}/>`),
     },
     b: {
-        name: 'B · Tên lửa Chíp',
+        name: 'B · Tên lửa Chip',
         short: 'Bản nâng cấp tàu nháp của brand book (PR #193): thân kem dáng viên đạn, mũi cam, dải xanh chữ 9K, ô kính tròn có đinh tán, 3 vây cam, 3 chân đáp; thêm vạch hàn và 2 cánh nhỏ phía trước lấy từ hướng A.',
         hull: 'M64 62Q100 72 136 62C139 74 140 86 140 100V160C140 176 124 186 100 186C76 186 60 176 60 160V100C60 86 61 74 64 62Z',
         span: [60, 140],
@@ -384,7 +384,7 @@ function gantry(hookY) {
         starPath(25, 26, 6),
     ].join('');
 }
-/** Chíp at the build site in the builder's hard hat (the chip-items layer), standing on the pad. */
+/** Chip at the build site in the builder's hard hat (the chip-items layer), standing on the pad. */
 const chipBuilder = () => {
     const w = 54, h = (w * 206) / 196;
     return `${nest(ART.wave, 146, GROUND + 4 - h, w, h)}${nest(ART.hat, 146, GROUND + 4 - h, w, h)}`;
@@ -432,7 +432,7 @@ function ship(key, { stage = 4, parts = [], pose = 'idle', paint = 'paint-classi
         if (s.seams.length) out.push(clipped(s.hull, `<path d="${s.seams.map((y) => `M0 ${y}Q100 ${y + 6} 200 ${y}`).join('')}" stroke="${C.night}" stroke-width="1.6" fill="none" opacity="0.22"/>`));
         if (s.band) out.push(clipped(s.hull, `<path d="M0 ${s.band[0]}Q100 ${s.band[0] + 7} 200 ${s.band[0]}V${s.band[1]}Q100 ${s.band[1] + 7} 0 ${s.band[1]}Z" fill="${p.trim}"/><path d="M0 ${s.band[0]}Q100 ${s.band[0] + 7} 200 ${s.band[0]}M0 ${s.band[1]}Q100 ${s.band[1] + 7} 200 ${s.band[1]}" stroke="${C.night}" stroke-width="2"/>`));
         if (has('part-foil')) out.push(foil(s.hull, s.foil));
-        if (has('part-heatshield')) out.push(s.heatshield(s));
+        if (has('part-heat-shield')) out.push(s.heatshield(s));
         if (s.band9k) {
             const [b0, b1] = s.band9k;
             out.push(clipped(s.hull, `<rect x="0" y="${b0}" width="200" height="${b1 - b0}" fill="${p.band}"/><path d="M0 ${b0}H200M0 ${b1}H200" ${ol(2.4)}/>`));
@@ -457,7 +457,7 @@ function ship(key, { stage = 4, parts = [], pose = 'idle', paint = 'paint-classi
     if (has('part-legs') && s.legsFront) out.push(legs(s.legs, flying));
     if (s.fins3front) out.push(stage >= 3 ? fins(s.fins3front) : ghosts(s.fins3front));
 
-    // window: empty glass once the hull is on, Chíp inside when the ship is finished
+    // window: empty glass once the hull is on, Chip inside when the ship is finished
     if (stage >= 2) {
         if (s.win) out.push(windowRound(s.win, s.ring, pilot && stage >= 4));
         else out.push(windowPill(s.winPill, s.ring, pilot && stage >= 4));
@@ -471,7 +471,7 @@ function ship(key, { stage = 4, parts = [], pose = 'idle', paint = 'paint-classi
     // nose and the forward flaps arrive at 100 %
     if (stage >= 4) {
         out.push(solid(s.nose, fillOf(s.noseFill, p), s.noseSpan));
-        if (has('part-heatshield') && key === 'a') out.push(s.heatshield(s));
+        if (has('part-heat-shield') && key === 'a') out.push(s.heatshield(s));
         out.push(fins(s.fins4));
         if (s.tipStar && !has('part-chute')) out.push(`<path d="M${s.tip[0]} ${s.tip[1]}V${s.tip[1] - 6}" stroke="${C.night}" stroke-width="3.4" stroke-linecap="round"/>${starPath(s.tip[0], s.tip[1] - 9, 7)}`);
     } else {
@@ -508,7 +508,7 @@ const shadowUnder = (x0, x1) => `<ellipse cx="${(x0 + x1) / 2}" cy="${GROUND + 4
 const CARS = {
     a: {
         name: '9KCar A · Xe Bọ Dò Đường',
-        short: 'Kiểu xe tự hành thật: khung bánh "rocker-bogie", sàn pin, cột camera, Chíp trong buồng kính tròn.',
+        short: 'Kiểu xe tự hành thật: khung bánh "rocker-bogie", sàn pin, cột camera, Chip trong buồng kính tròn.',
         draw(p) {
             const W = [[36, 190], [96, 190], [160, 190]];
             const chassis = 'M28 140Q28 128 40 128H150Q170 128 172 146L174 156Q174 166 162 166H40Q28 166 28 156Z';
@@ -530,7 +530,7 @@ const CARS = {
                 clipped(chassis, `<rect x="0" y="150" width="200" height="8" fill="${p.trim}"/>`),
                 shading(chassis, [28, 174], { hi: 0.3, lo: 0.1 }),
                 `<path d="${chassis}" fill="none" ${ol()}/>`,
-                // bubble cabin with Chíp
+                // bubble cabin with Chip
                 `<path d="M112 130C112 98 128 84 146 84C164 84 176 100 176 130Z" fill="${p.hull}" ${ol()}/>`,
                 (ringColour = p.band, windowRound({ x: 145, y: 110, r: 19 }, 5, true)),
                 ...W.map(([x, y]) => wheel(x, y, 15)),
@@ -558,7 +558,7 @@ const CARS = {
                 // door with porthole
                 `<path d="M40 112H74V152H40Z" fill="none" stroke="${C.night}" stroke-width="2" opacity="0.45" stroke-linejoin="round"/>`,
                 (ringColour = p.band, windowRound({ x: 57, y: 126, r: 9 }, 4, false)),
-                // big front window with Chíp
+                // big front window with Chip
                 windowPill({ x: 142, y: 124, w: 44, h: 34 }, 5, true),
                 // back box and ladder
                 `<rect x="10" y="128" width="14" height="30" rx="4" fill="${X.steel}" ${ol()}/><path d="M12 138H22M12 148H22" stroke="${C.night}" stroke-width="2"/>`,
@@ -571,7 +571,7 @@ const CARS = {
 };
 
 // ─────────────────────────────────────────────────────────────── 9KPlow (snow plough)
-/** The cab of 9KPlow: two fox ears on the roof, so Chíp's plough is known at a glance. */
+/** The cab of 9KPlow: two fox ears on the roof, so Chip's plough is known at a glance. */
 function foxCab(x0, x1, y0, y1, p) {
     const cab = `M${x0} ${y1}V${y0 + 14}Q${x0} ${y0} ${x0 + 14} ${y0}H${x1 - 10}Q${x1} ${y0} ${x1} ${y0 + 12}V${y1}Z`;
     const ear = (x, s) => `<path d="M${x - 9 * s} ${y0 + 2}L${x - 2 * s} ${y0 - 18}L${x + 8 * s} ${y0 + 2}Z" fill="${C.orange}" ${ol()}/><path d="M${x - 4 * s} ${y0}L${x - 1.5 * s} ${y0 - 10}L${x + 3 * s} ${y0}Z" fill="${C.cream}"/><path d="M${x - 4.4 * s} ${y0 - 9}L${x - 2 * s} ${y0 - 18}L${x + 1.6 * s} ${y0 - 9}Z" fill="${C.brown}" ${ol(2)}/>`;
@@ -684,16 +684,16 @@ const doc = (inner, o = {}) => {
     return s;
 };
 
-// ─────────────────────────────────────────────────────────────── Garage of Chíp (approved directions)
+// ─────────────────────────────────────────────────────────────── Garage of Chip (approved directions)
 /**
  * Chosen 19/12/2026: 9KShip B (with A's welds and canards), 9KCar A, 9KPlow A. The Garage page
  * (src/app/chip/garage/garage-view.tsx, VEHICLE) stacks <img> layers, all cropped to the vehicle's `box`:
- *   back parts → <vehicle>[-<paint>].svg (or ship9k-build-NN while the hull is not done) → front parts,
+ *   back parts → <vehicle>[-<paint>].svg (or 9kship-build-NN while the hull is not done) → front parts,
  * then the decal icon at `decal` (x, y, size in box units). `box` is the crop the page shows.
  */
 const GARAGE = {
-    ship9k: { box: [-6, -8, 212, 236], decal: SHIPS.b.decal },
-    car9k: { box: [8, 54, 184, 172], decal: CARS.a.decal },
+    '9kship': { box: [-6, -8, 212, 236], decal: SHIPS.b.decal },
+    '9kcar': { box: [8, 54, 184, 172], decal: CARS.a.decal },
     plow: { box: [2, 54, 200, 172], decal: PLOWS.a.decal },
 };
 const SHIP_KEY = 'b';
@@ -711,7 +711,7 @@ function partLayer(id, layer, key = SHIP_KEY) {
             return back ? dish(s.dish) : '';
         case 'part-sunshade':
             return back ? sunshade(s.sunshade) : '';
-        case 'part-heatshield':
+        case 'part-heat-shield':
             return back === !!s.heatshieldBack ? s.heatshield(s) : '';
         case 'part-foil':
             return back ? '' : foil(s.hull, s.foil);
@@ -729,7 +729,7 @@ function partLayer(id, layer, key = SHIP_KEY) {
 const PART_ICON_BOX = {
     'part-legs': '18 160 164 54',
     'part-chute': '84 -8 32 28',
-    'part-heatshield': '56 160 88 50',
+    'part-heat-shield': '56 160 88 50',
     'part-sunshade': '118 12 58 58',
     'part-solar': '0 98 200 38',
     'part-dish': '14 8 62 56',
@@ -744,16 +744,16 @@ const paintSuffix = (id) => (id === 'paint-classic' ? '' : `-${id.replace('paint
 function garageFiles() {
     const files = {};
     const crop = (b) => b.join(' ');
-    const SHIP = { box: crop(GARAGE.ship9k.box) };
+    const SHIP = { box: crop(GARAGE['9kship'].box) };
     for (const paint of Object.keys(PAINTS)) {
         const sx = paintSuffix(paint);
-        files[`ship9k${sx}.svg`] = doc(ship(SHIP_KEY, { paint, decal: null, site: false }), SHIP);
-        for (const st of [1, 2, 3]) files[`ship9k-build-${st * 25}${sx}.svg`] = doc(ship(SHIP_KEY, { stage: st, pose: 'build', paint, decal: null, site: false }), SHIP);
-        files[`car9k${sx}.svg`] = doc(vehicle(CARS.a, { paint, decal: null }), { box: crop(GARAGE.car9k.box) });
+        files[`9kship${sx}.svg`] = doc(ship(SHIP_KEY, { paint, decal: null, site: false }), SHIP);
+        for (const st of [1, 2, 3]) files[`9kship-build-${st * 25}${sx}.svg`] = doc(ship(SHIP_KEY, { stage: st, pose: 'build', paint, decal: null, site: false }), SHIP);
+        files[`9kcar${sx}.svg`] = doc(vehicle(CARS.a, { paint, decal: null }), { box: crop(GARAGE['9kcar'].box) });
         files[`plow${sx}.svg`] = doc(vehicle(PLOWS.a, { paint, decal: null }), { box: crop(GARAGE.plow.box) });
     }
-    files['ship9k-icon.svg'] = doc(ship(SHIP_KEY, { decal: null, site: false, scenery: false }), { box: '20 -6 160 214' });
-    files['car9k-icon.svg'] = doc(vehicle(CARS.a, { decal: null }), { box: crop(GARAGE.car9k.box) });
+    files['9kship-icon.svg'] = doc(ship(SHIP_KEY, { decal: null, site: false, scenery: false }), { box: '20 -6 160 214' });
+    files['9kcar-icon.svg'] = doc(vehicle(CARS.a, { decal: null }), { box: crop(GARAGE['9kcar'].box) });
     files['plow-icon.svg'] = doc(vehicle(PLOWS.a, { decal: null }), { box: crop(GARAGE.plow.box) });
     for (const id of PARTS) {
         const back = partLayer(id, 'back');
@@ -772,7 +772,7 @@ function garageFiles() {
  * Drop-in for ship() of tools/brand/chipfox-brand/lib.cjs (PR #193, the film): same stage names,
  * same 200 × 300 box with the feet at y ≈ 288. Draws direction B. Clip ids get a "k9" prefix and
  * keep counting, so many ships can share one frame.
- *   stage: 'frame' | 'half' | 'ready' | 'flying'; pilot: Chíp in the porthole
+ *   stage: 'frame' | 'half' | 'ready' | 'flying'; pilot: Chip in the porthole
  */
 function filmShip({ stage = 'ready', pilot = true } = {}) {
     const o = {

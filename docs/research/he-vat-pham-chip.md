@@ -1,4 +1,4 @@
-# Nghiên cứu: hệ vật phẩm cho Chíp (19/12/2026)
+# Nghiên cứu: hệ vật phẩm cho Chip (19/12/2026)
 
 Mục đích: học cách các game và engine mã nguồn mở mô hình hoá vật phẩm, kho đồ, trang bị và ngoại hình nhiều lớp, cùng cách các game lớn làm đồ trang trí công bằng. Kết quả dùng cho thiết kế ở [`docs/nghiep-vu/44-he-vat-pham-chip.md`](../nghiep-vu/44-he-vat-pham-chip.md).
 
@@ -12,7 +12,7 @@ Mục đích: học cách các game và engine mã nguồn mở mô hình hoá v
   - GPL, LGPL, CC-BY-SA chỉ để học ý tưởng.
   - Không lấy gì từ repo không có file LICENSE.
 
-**Không có dòng mã hay hình nào trong bản này được chép từ các dự án dưới đây.** Mọi hình do `tools/brand/chip-items/make.cjs` vẽ mới bằng mã; Chíp lấy nguyên từ bản vẽ của PR #187.
+**Không có dòng mã hay hình nào trong bản này được chép từ các dự án dưới đây.** Mọi hình do `tools/brand/chip-items/make.cjs` vẽ mới bằng mã; Chip lấy nguyên từ bản vẽ của PR #187.
 
 ## A. Dự án mã nguồn mở
 
@@ -86,7 +86,7 @@ Mục đích: học cách các game và engine mã nguồn mở mô hình hoá v
 **9. Inventory System của expressobits (MIT)**
 - **`ItemDefinition` có `categories` và `properties`; `ItemStack` chỉ có `item_id`, `amount`.**
 - **Thuộc tính riêng từng chiếc chỉ cho phép khi `max_stack = 1`.**
-  - Ta làm: đồ trang trí của Chíp không chồng, không có thuộc tính riêng nên không cần bản thể.
+  - Ta làm: đồ trang trí của Chip không chồng, không có thuộc tính riêng nên không cần bản thể.
 
 **10. avataaars (MIT mã)**
 - **Ngoại hình là một bộ props, mỗi prop chọn một giá trị** (`topType`, `accessoriesType`…).
@@ -103,7 +103,7 @@ Nguồn đọc qua kết quả tìm kiếm, chưa mở trang gốc; xem liên k�
 | **Rocket League 2019** ([PC Gamer](https://www.pcgamer.com/heres-what-will-replace-loot-boxes-in-rocket-league)) | Bỏ rương ngẫu nhiên trả tiền, thay bằng "Blueprint": biết chính xác món sẽ nhận trước khi bỏ công. | Mỗi ô hiện **đúng điều kiện và tiến độ**. Người chơi biết trước sẽ nhận gì. |
 | **Apple 3.1.1 (2017), Google Play (2019)** ([PC Gamer](https://www.pcgamer.com/apple-now-requires-app-store-games-to-disclose-loot-box-odds/), [Fenwick](https://fenwick.com/insights/publications/google-play-now-requires-disclosure-of-loot-box-odds)) | Bắt công bố tỉ lệ nếu bán đồ ngẫu nhiên. | Với trang cho trẻ em, cách đơn giản nhất là **không có tỉ lệ nào để công bố**. |
 | **Bỉ 2018** ([PC Gamer](https://www.pcgamer.com/belgiums-gambling-commission-rules-against-loot-boxes-in-overwatch-fifa-18-and-csgo/)) | Hộp quà trả tiền trong Overwatch, FIFA 18, CS:GO bị coi là cờ bạc. | Không bao giờ kết hợp "may rủi + có giá trị". Luật A2 của ta đã cấm. |
-| **Animal Crossing: New Horizons, bảo tàng** ([Nookipedia](https://nookipedia.com/wiki/Museum)) | Mỗi món tặng một lần, bảo tàng mở thêm phòng theo mốc. | **Kệ trưng bày** của Chíp lớn dần theo công sức, không mua được. |
+| **Animal Crossing: New Horizons, bảo tàng** ([Nookipedia](https://nookipedia.com/wiki/Museum)) | Mỗi món tặng một lần, bảo tàng mở thêm phòng theo mốc. | **Kệ trưng bày** của Chip lớn dần theo công sức, không mua được. |
 | **Old School RuneScape, Collection Log** ([OSRS Wiki](https://oldschool.runescape.wiki/w/Collection_log)) | Sổ ghi mọi món đã có, kèm hạng theo số món. | Đếm "x/38 món" ở đầu trang. Không xếp hạng ai hơn ai. |
 | **Splatoon** ([Inkipedia](https://splatoonwiki.org/wiki/Gear_ability)) | Ba ô cố định: mũ, áo, giày. | Số ô ít và cố định (đầu, mặt, cổ, lưng). Bỏ chỉ số, chỉ giữ ngoại hình. |
 | **Mario Kart 8 Deluxe** ([MarioWiki](https://mariowiki.com/Mario_Kart_8_Deluxe_in-game_statistics)) | Xe ghép từ thân, bánh, cánh. | Tàu 9KShip ghép từ bộ phận. Ở ta, **bộ phận không có chỉ số**. |

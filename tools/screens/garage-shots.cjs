@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Garage của Chíp (/chip/garage): screenshots at 390×844 and 1440×900, light and dark, with a
+ * Garage của Chip (/chip/garage): screenshots at 390×844 and 1440×900, light and dark, with a
  * made-up player so the vehicles show their parts (docs/nghiep-vu/44, PR #195). Offline: every
  * request off localhost is aborted; /api/player/me and /api/journey are answered here.
  *
  *   npx next start -p 3086 &
  *   SHOT_BASE=http://localhost:3086 node tools/screens/garage-shots.cjs docs/brand/chip-items
  *
- * Writes garage-{390,1440}-{sang,toi}.png (tab Chíp), garage-…-tau.png (tab 9KShip, stage 7 done:
+ * Writes garage-{390,1440}-{sang,toi}.png (tab Chip), garage-…-tau.png (tab 9KShip, stage 7 done:
  * six parts fitted), garage-390-sang-building.png (stage 1 at 60 %: 9KShip still in its yard)
  * and garage-390-sang-{car,plow}.png (9KCar and 9KPlow on the stage).
  */

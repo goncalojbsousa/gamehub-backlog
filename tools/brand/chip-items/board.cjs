@@ -1,5 +1,5 @@
 /**
- * Review board for the item pictures: Chíp wearing each accessory (stacked layers, as the page
+ * Review board for the item pictures: Chip wearing each accessory (stacked layers, as the page
  * does), 9KShip with its parts stacked as the page does, 9KCar, 9KPlow, and every grid tile.
  * Writes docs/brand/chip-items/board-sang.png and board-toi.png. No network.
  */
@@ -13,7 +13,7 @@ module.exports = async function board(files) {
     fs.mkdirSync(OUT, { recursive: true });
     const uri = (n) => `data:image/svg+xml;base64,${Buffer.from(files[n]).toString('base64')}`;
     const stack = (names) => `<div class="stack">${names.map((n) => `<img src="${uri(n)}">`).join('')}</div>`;
-    const acc = ['hat-builder', 'beanie', 'helmet', 'headband', 'goggles', 'sunglasses', 'scarf-xmas', 'parka', 'backpack'];
+    const acc = ['hat-builder', 'beanie', 'helmet', 'headband', 'goggles', 'sunglasses', 'scarf-winter', 'parka', 'backpack'];
     const chip = acc
         .map((id) => {
             const back = id === 'backpack' ? ['backpack.svg', 'chip-base.svg', 'backpack-strap.svg'] : ['chip-base.svg', `${id}.svg`];
@@ -24,8 +24,8 @@ module.exports = async function board(files) {
     // 9KShip as the page stacks it: parts behind the hull, the ship, parts in front (PR #195).
     const back = Object.keys(files).filter((n) => /^part-[a-z]+-back\.svg$/.test(n));
     const front = Object.keys(files).filter((n) => /^part-[a-z]+\.svg$/.test(n));
-    const ship = `<figure><div class="stack" style="aspect-ratio:212/236">${[...back, 'ship9k.svg', ...front].map((n) => `<img src="${uri(n)}">`).join('')}</div><figcaption>9KShip + 9 món lắp thêm</figcaption></figure>`;
-    const rides = ['car9k', 'plow'].map((id) => `<figure><img style="width:100%" src="${uri(`${id}.svg`)}"><figcaption>${id === 'plow' ? '9KPlow' : '9KCar'}</figcaption></figure>`).join('');
+    const ship = `<figure><div class="stack" style="aspect-ratio:212/236">${[...back, '9kship.svg', ...front].map((n) => `<img src="${uri(n)}">`).join('')}</div><figcaption>9KShip + 9 món lắp thêm</figcaption></figure>`;
+    const rides = ['9kcar', 'plow'].map((id) => `<figure><img style="width:100%" src="${uri(`${id}.svg`)}"><figcaption>${id === 'plow' ? '9KPlow' : '9KCar'}</figcaption></figure>`).join('');
     const icons = Object.keys(files)
         .filter((n) => n.endsWith('-icon.svg'))
         .map((n) => `<figure class="ic"><img src="${uri(n)}"><figcaption>${n.replace('-icon.svg', '')}</figcaption></figure>`)
@@ -40,7 +40,7 @@ figure{margin:0;background:${dark ? '#1E293B' : '#F8FAFC'};border-radius:16px;pa
 .stack img{position:absolute;inset:0;width:100%;height:100%}
 .icons{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
 .ic img{width:100%;aspect-ratio:1}figcaption{font-size:11px;margin-top:6px;opacity:.8}
-</style><h1>Vật phẩm của Chíp · bản phác 1</h1><p>Vẽ bằng mã (tools/brand/chip-items/make.cjs). Chíp lấy nguyên từ docs/brand/chip-fox. Nền ${dark ? 'tối' : 'sáng'}.</p>
+</style><h1>Vật phẩm của Chip · bản phác 1</h1><p>Vẽ bằng mã (tools/brand/chip-items/make.cjs). Chip lấy nguyên từ docs/brand/chip-fox. Nền ${dark ? 'tối' : 'sáng'}.</p>
 <div class="row">${chip}${outfit}</div><div class="row">${ship}${rides}</div><div class="icons">${icons}</div>`;
         const browser = await chromium.launch();
         const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

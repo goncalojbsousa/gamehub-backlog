@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Garage của Chíp (docs/nghiep-vu/44-he-vat-pham-chip.md §5): see every item, what is owned,
+ * Garage của Chip (docs/nghiep-vu/44-he-vat-pham-chip.md §5): see every item, what is owned,
  * what is in use, and exactly how to earn the rest; try anything on; use what you own.
  *
  * Data: GET /api/player/me (already loaded by PlayerProvider) and GET /api/journey (useJourney),
@@ -76,13 +76,13 @@ function laterText(c: GarageCopy, item: ItemDef, f: ItemFacts): string | null {
  * parts behind the hull, the vehicle (9KShip shows its build step until the hull is done),
  * parts in front, then the decal at `decal` (centre x, y and size). Keep in step with GARAGE there.
  */
-const VEHICLE: Record<'ship9k' | 'car9k' | 'plow', { box: [number, number, number, number]; decal: [number, number, number] }> = {
-    ship9k: { box: [-6, -8, 212, 236], decal: [44, 176, 15] },
-    car9k: { box: [8, 54, 184, 172], decal: [134, 146, 16] },
+const VEHICLE: Record<'9kship' | '9kcar' | 'plow', { box: [number, number, number, number]; decal: [number, number, number] }> = {
+    '9kship': { box: [-6, -8, 212, 236], decal: [44, 176, 15] },
+    '9kcar': { box: [8, 54, 184, 172], decal: [134, 146, 16] },
     plow: { box: [2, 54, 200, 172], decal: [66, 162, 15] },
 };
 /** Parts drawn behind the ship's hull (the rest sit in front). */
-const PART_BACK = new Set(['part-legs', 'part-solar', 'part-dish', 'part-sunshade', 'part-heatshield']);
+const PART_BACK = new Set(['part-legs', 'part-solar', 'part-dish', 'part-sunshade', 'part-heat-shield']);
 /** Parts with a layer in front of the hull. */
 const PART_FRONT = new Set(['part-legs', 'part-chute', 'part-lamp', 'part-foil', 'part-filter']);
 
@@ -94,9 +94,9 @@ function Vehicle({ id, paint, parts, decal, hullBuilt }: { id: keyof typeof VEHI
     const [x, y, w, h] = v.box;
     const sx = paintSuffix(paint);
     // While the hull is still being built (stage 1), 9KShip stands in its yard: 25 / 50 / 75 %.
-    const building = id === 'ship9k' && hullBuilt < 4;
-    const body = building ? `ship9k-build-${Math.max(1, hullBuilt) * 25}${sx}` : `${id}${sx}`;
-    const fitted = id === 'ship9k' && !building ? parts : [];
+    const building = id === '9kship' && hullBuilt < 4;
+    const body = building ? `9kship-build-${Math.max(1, hullBuilt) * 25}${sx}` : `${id}${sx}`;
+    const fitted = id === '9kship' && !building ? parts : [];
     const layer = (f: string) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={f} src={`${ART}/${f}.svg`} alt="" width={w} height={h} decoding="async" className="absolute inset-0 h-full w-full" />
@@ -184,7 +184,7 @@ export function GarageView() {
     // What the stage shows: the loadout, with the item being tried on put in its place.
     const tried = trying ? ITEM_BY_ID.get(trying) : undefined;
     const view: Loadout = tried?.slot ? { ...loadout, [tried.slot]: tried.id } : loadout;
-    const vehicle = (view.vehicle ?? 'ship9k') as 'ship9k' | 'car9k' | 'plow';
+    const vehicle = (view.vehicle ?? '9kship') as '9kship' | '9kcar' | 'plow';
     const parts = ITEMS.filter((i) => i.kind === 'shipPart' && (i.stage ?? 1) >= 2 && (owned.has(i.id) || i.id === trying));
     const hullBuilt = ITEMS.filter((i) => i.kind === 'shipPart' && i.stage === 1 && owned.has(i.id)).length;
     const shelf = ITEMS.filter((i) => i.kind === 'display' && (owned.has(i.id) || i.id === trying));
@@ -216,7 +216,7 @@ export function GarageView() {
             </header>
 
             <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]">
-                {/* Stage: Chíp and the vehicle as they look now (or with the item being tried on). */}
+                {/* Stage: Chip and the vehicle as they look now (or with the item being tried on). */}
                 <section ref={stageRef} className={`${card} scroll-mt-24 overflow-hidden lg:sticky lg:top-24`} aria-label={c.stage.chip}>
                     <div className="grid grid-cols-2 bg-gradient-to-b from-sky-100 to-sky-50 dark:from-slate-800 dark:to-slate-900">
                         <figure className="relative m-0 p-2">
@@ -234,7 +234,7 @@ export function GarageView() {
                             </div>
                             <figcaption className="text-center text-xs text-color_text_sec">
                                 <span className="font-semibold text-color_text">{c.items[vehicle]?.name}</span>
-                                {vehicle === 'ship9k' && <span className="block">{fill(c.hullBuilt, { n: hullBuilt })}</span>}
+                                {vehicle === '9kship' && <span className="block">{fill(c.hullBuilt, { n: hullBuilt })}</span>}
                             </figcaption>
                         </figure>
                     </div>

@@ -1,5 +1,5 @@
 /**
- * Vật phẩm của Chíp: who has what (docs/nghiep-vu/44-he-vat-pham-chip.md §4).
+ * Vật phẩm của Chip: who has what (docs/nghiep-vu/44-he-vat-pham-chip.md §4).
  *
  * Ownership is never stored. Like the data badges (src/lib/player/badges.ts) it is worked out
  * again from the player's numbers on every read, so a device cannot grant itself an item and a
@@ -110,9 +110,9 @@ export function activeUnlock(item: ItemDef, f: ItemFacts): Exclude<Unlock, { kin
 /** Item id per slot, or null for "nothing" (head, face and back may be empty). */
 export type Loadout = Record<Slot, string | null>;
 
-/** Chíp as drawn: the ship, the blue scarf, the classic paint and the star. */
+/** Chip as drawn: the ship, the blue scarf, the classic paint and the star. */
 export const DEFAULT_LOADOUT: Loadout = {
-    vehicle: 'ship9k',
+    vehicle: '9kship',
     head: null,
     face: null,
     neck: 'scarf-blue',
@@ -121,7 +121,7 @@ export const DEFAULT_LOADOUT: Loadout = {
     decal: 'decal-star',
 };
 
-/** Slots that always hold something: a vehicle, a paint, a decal, and a scarf (Chíp's signature). */
+/** Slots that always hold something: a vehicle, a paint, a decal, and a scarf (Chip's signature). */
 const REQUIRED: ReadonlySet<Slot> = new Set<Slot>(['vehicle', 'neck', 'paint', 'decal']);
 
 /**
