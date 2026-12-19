@@ -56,6 +56,11 @@ const nextConfig = {
     // it, so a shared link could show no picture or title. Always put them in
     // <head>: the cost is waiting for generateMetadata, which these pages need anyway.
     htmlLimitedBots: /.*/,
+    // Microsoft Clarity (doc 37): always written in, as '' when unset, so the
+    // build can drop the consent gate and the Clarity loader entirely.
+    env: {
+        NEXT_PUBLIC_CLARITY_ID: (process.env.NEXT_PUBLIC_CLARITY_ID ?? '').trim(),
+    },
     images: {
         remotePatterns: [
             {

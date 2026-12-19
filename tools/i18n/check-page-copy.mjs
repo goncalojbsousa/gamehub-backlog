@@ -10,7 +10,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PAGES = ['launchpad', 'family', 'playground', 'studio', '(legal)/about', 'chip'];
+const PAGES = ['launchpad', 'family', 'playground', 'studio', '(legal)/about', 'chip', '../components/clarity'];
 const LANGS = ['zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const [onlyPage, onlyLang] = process.argv.slice(2);
 const root = process.cwd();

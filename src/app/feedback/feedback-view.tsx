@@ -90,7 +90,7 @@ export function FeedbackView() {
                             </div>
                         </section>
                     ) : (
-                        <form onSubmit={submit} noValidate className="rounded-lg border border-border_detail bg-color_sec p-5 sm:p-6">
+                        <form onSubmit={submit} noValidate data-clarity-mask="true" className="rounded-lg border border-border_detail bg-color_sec p-5 sm:p-6">
                             <fieldset>
                                 <legend className="font-semibold text-color_text">{c.kindLabel}</legend>
                                 <div className="mt-3 flex flex-wrap gap-2">

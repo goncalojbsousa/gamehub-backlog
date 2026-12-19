@@ -4,6 +4,7 @@
  * birth year); keep it in step when data handling changes.
  */
 import { LegalDraftNotice } from './legal-draft-notice';
+import { ClaritySection } from '@/src/components/clarity/clarity-section';
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
     <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">{children}</h2>
@@ -57,14 +58,18 @@ const PrivacyVi = () => (
             <H2>4. Dữ liệu kỹ thuật</H2>
             <p className="leading-relaxed">
                 Chúng tôi ghi địa chỉ IP để chống lạm dụng (giới hạn số lần gọi). Chúng tôi đếm các bước như bấm link chia sẻ, mở trang, bắt đầu chơi, để biết tính
-                năng nào thật sự được dùng. Những số liệu này gắn với mã người chơi ngẫu nhiên, không dùng để quảng cáo nhắm mục tiêu.
+                năng nào thật sự được dùng. Những số liệu này gắn với mã người chơi ngẫu nhiên, không dùng để quảng cáo nhắm mục tiêu. Trước khi bạn đồng ý, trang không có công cụ theo
+                dõi nào của bên thứ ba; với trẻ em và tài khoản dưới 18 tuổi thì không bao giờ có (xem mục “Đo cách dùng trang”).
             </p>
 
             <H2>5. Cookie và bộ nhớ trình duyệt</H2>
             <p className="leading-relaxed">
                 Cookie dùng để giữ phiên đăng nhập và nhớ ngôn ngữ bạn chọn. Bộ nhớ trình duyệt (IndexedDB) dùng để lưu tiến trình như mục 1. Game9K không dùng
-                cookie quảng cáo của bên thứ ba.
+                cookie quảng cáo của bên thứ ba. Chỉ khi bạn đồng ý dùng Microsoft Clarity (mục “Đo cách dùng trang” bên dưới), Clarity mới đặt cookie đo cách dùng trang của nó
+                (ví dụ <code>_clck</code>, <code>_clsk</code>); rút lại đồng ý thì Game9K xoá các cookie này.
             </p>
+
+            <ClaritySection />
 
             <H2>6. Người dưới 18 tuổi</H2>
             <UL>
@@ -75,6 +80,7 @@ const PrivacyVi = () => (
                     sinh đã khai) thấy game và số phút đã chơi trong 7 ngày, và đặt được số phút mỗi ngày. Tắt mục này hoặc rời nhóm là ngừng chia sẻ ngay.
                 </li>
                 <li>Ảnh tổng kết và link chia sẻ không có thời gian chơi hay tên thật.</li>
+                <li>Tài khoản dưới 18 tuổi không bao giờ bị đo cách dùng trang bằng Microsoft Clarity và không được hỏi đồng ý.</li>
             </UL>
 
             <H2>7. Ai thấy được thông tin của bạn</H2>
@@ -109,7 +115,7 @@ const PrivacyVi = () => (
             </p>
         </div>
         <div className="mt-12 pt-6 border-t border-border_detail">
-            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026.</p>
+            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026, cập nhật 19/12/2026 (thêm mục về Microsoft Clarity).</p>
         </div>
     </div>
 );

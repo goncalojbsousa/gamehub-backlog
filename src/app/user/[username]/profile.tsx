@@ -336,7 +336,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                         <AdminProfileIndicator isPrivate={isPrivateProfile} isAdmin={userRole === 'ADMIN'} />
                         
                         {/* Profile Header */}
-                        <div className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail relative overflow-hidden mb-8 animate-slide-in-up">
+                        <div data-clarity-mask="true" className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail relative overflow-hidden mb-8 animate-slide-in-up">
                             {/* Background Image Overlay */}
                             {!loading && games.length > 0 && games[0]?.gameDetails?.screenshots?.[0]?.url && (
                                 <div className="absolute top-0 right-0 w-1/3 h-full opacity-10">

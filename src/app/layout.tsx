@@ -2,6 +2,7 @@ import { PlanSync } from '@/src/components/plan/plan-sync';
 import { SeasonFx } from '@/src/components/season/season-fx';
 import { ChatLauncher } from '@/src/components/chat/chat-launcher';
 import { WebVitals } from '@/src/components/perf/web-vitals';
+import { ClarityRoot } from '@/src/components/clarity/clarity-root';
 import OfflineReady from '@/src/components/perf/offline-ready';
 import { GamepadReady } from '@/src/components/perf/gamepad-ready';
 import type { Metadata, Viewport } from "next";
@@ -157,6 +158,8 @@ export default function RootLayout({
                   <ChatLauncher />
                   <LanguageAutoNote />
                   <WebVitals />
+                  {/* Microsoft Clarity: nothing without NEXT_PUBLIC_CLARITY_ID, and only after an adult agrees (doc 37). */}
+                  {process.env.NEXT_PUBLIC_CLARITY_ID ? <ClarityRoot /> : null}
                   <OfflineReady />
                   <GamepadReady />
                 </PlayerProvider>

@@ -179,7 +179,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
                 {chipNew ? <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-semibold text-white">{t('chip.new')}</span> : <span aria-hidden="true" className="text-color_text_sec">›</span>}
             </Link>
 
-            <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+            <div ref={listRef} data-clarity-mask="true" className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
                 {/* The greeting, and ways to start. */}
                 <BotBubble>
                     <Typed text={t('chat.greeting')} on={messages.length === 0 && !reduced} onDone={() => undefined} />
@@ -213,7 +213,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
                 )}
             </div>
 
-            <form onSubmit={send} className="frost-chat border-t border-border_detail bg-color_sec p-3 pt-4">
+            <form onSubmit={send} data-clarity-mask="true" className="frost-chat border-t border-border_detail bg-color_sec p-3 pt-4">
                 <div className="flex gap-2">
                     <label htmlFor="chat-input" className="sr-only">
                         {t('chat.placeholder')}

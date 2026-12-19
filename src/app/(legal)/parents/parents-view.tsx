@@ -53,7 +53,11 @@ const vi = {
         },
         {
             title: 'Game9K biết gì về con?',
-            lines: ['Chúng tôi chỉ hỏi năm sinh, không hỏi ngày tháng. Chúng tôi không bán dữ liệu cá nhân.', 'Con chơi được mà không cần tài khoản; khi đó tiến trình lưu trên máy.'],
+            lines: [
+                'Chúng tôi chỉ hỏi năm sinh, không hỏi ngày tháng. Chúng tôi không bán dữ liệu cá nhân.',
+                'Con chơi được mà không cần tài khoản; khi đó tiến trình lưu trên máy.',
+                'Tài khoản trẻ em và dưới 18 tuổi không bao giờ bị đo cách dùng trang. Game9K chỉ dùng Microsoft Clarity với người lớn đã đăng nhập và tự bấm đồng ý; khách chưa đăng nhập cũng không bị đo. Clarity không bao giờ chạy trong game hay ở trang này.',
+            ],
             link: ['/privacy', 'Đọc chính sách quyền riêng tư'],
         },
         {
@@ -107,7 +111,11 @@ const en: typeof vi = {
         },
         {
             title: 'What does Game9K know about my child?',
-            lines: ['We ask only for the birth year, not the date. We do not sell personal data.', 'Your child can play without an account; progress then stays on the device.'],
+            lines: [
+                'We ask only for the birth year, not the date. We do not sell personal data.',
+                'Your child can play without an account; progress then stays on the device.',
+                'Children and accounts under 18 are never measured. Game9K uses Microsoft Clarity only with signed-in adults who press Agree themselves; guests who are not signed in are not measured either. Clarity never runs inside a game or on this page.',
+            ],
             link: ['/privacy', 'Read the privacy policy'],
         },
         {
