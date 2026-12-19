@@ -146,3 +146,33 @@ Sau khi sửa: chạy bộ kiểm `/playground/test-game` (SDK, không gọi m�
 - `curl -I` để lấy header, `curl --compressed` để đo kích thước thật của `.data`.
 - Iframe: trang thử `https://host.test/` (Playwright route) nhúng game với `sandbox="allow-scripts allow-same-origin"`.
 - Tìm "Captain Rhino" Big Deal Studio trên web: không ra kết quả nào trùng.
+
+## Cập nhật 19/12/2026: dùng mã từ commit `2a894f5` trở về trước
+
+Chủ dự án cho biết lấy mã từ commit [`2a894f5`](https://github.com/xuankhanh1612/CaptainKhanhGame/commit/2a894f5b1f47a8091fb9636e36a5280dc2c49108) ("cài solar2d mới chạy được game", 05/10/2021) trở về trước thì không dính hình người. Đã kiểm lại ở commit này:
+
+- **Hình ảnh:** soát cả 161 ảnh PNG. **Không có ảnh người thật**, không có ảnh thực phẩm/vitamin/giày, không có logo "Racing Cars". Nhân vật là tê giác phi hành gia vẽ hoạt hình (`tg_*.png`, `idel*.png`, `rhino_menu.png`), cùng một phong cách. Cổng 2 từ "trượt" lên **gần đạt**, chỉ còn phải dịch chữ vẽ sẵn trong ảnh.
+- **Chưa có bản web:** chỉ có mã Lua, ảnh, âm thanh. Phải build HTML5 bằng Solar2D.
+- **Còn phải gỡ:**
+  - nút mua `btnbuy1/2.png` ("ad-free $0.99"), `btnrestore.png`, `menu-buy.png` ("No ads & Full level");
+  - `script/lib/libAdmob`, plugin Flurry/Google Analytics (`main.lua:6-31`);
+  - quyền vị trí và `BILLING` trong `build.settings` (không dùng cho bản web).
+- **Còn phải sửa:** chữ "THE MOTHERLAND WILL NOT FORGET YOU!!!" trong `image/control/fail-illo.png`.
+- **Chưa giải quyết:**
+  - chưa có LICENSE;
+  - logo và chữ "BIGDEAL STUDIO" (`companylogo.png`, `bigdeal-presents.png`);
+  - 15 file `audio/*.mp3` chưa ghi nguồn.
+
+  Chủ dự án cần xác nhận quyền với hình vẽ và âm thanh của Big Deal Studio.
+- **Dung lượng gốc:** ảnh 17 MB, âm thanh 11 MB. Nén ảnh (PNG tối ưu hoặc giảm cỡ) và hạ bitrate nhạc nền là có thể xuống dưới 8 MB.
+
+**Đánh giá lại:** vẫn không nên làm thành game Game9K tự làm (G ước khoảng 51, dưới 70). Nhưng đường **(a) nộp như game của studio** nay khả thi hơn nhiều: bỏ được việc gỡ ảnh người thật và thay ảnh stock. Ước khoảng **3–5 ngày công**:
+
+1. xác nhận quyền và thêm LICENSE, CREDITS;
+2. gỡ mua hàng, quảng cáo, theo dõi;
+3. sửa poster;
+4. dịch chữ trong khoảng 20 ảnh sang tiếng Việt, đổi tên game;
+5. hướng dẫn lồng vào lượt đầu;
+6. plugin `g9k.js` và tạm dừng khi ẩn tab;
+7. nén xuống dưới 8 MB;
+8. build HTML5 bằng Solar2D, deploy riêng.
