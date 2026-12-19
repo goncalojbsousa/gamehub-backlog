@@ -21,7 +21,7 @@ import {
     roundBodies,
     runAll,
     type BodyInit,
-} from '../../src/lib/astro/three-body';
+} from '../../src/lib/astro/orbit-sim';
 import { AU_LIGHT_S, lightRange, lightSeconds } from '../../src/lib/astro/light-time';
 import { BADGE_STEPS, ORBIT_LAB_WINDOW, STEPS, WINDOW_FROM, WINDOW_TO, inWindow, windowPhase } from '../../src/lib/astro/orbit-lab-window';
 import { computeDataBadges } from '../../src/lib/player/badges';
@@ -115,7 +115,7 @@ test('the integrator is deterministic and uses no random number (the server gets
     const one = runAll(PRESETS['sun-earth-moon'], b, 50);
     const two = runAll(PRESETS['sun-earth-moon'], JSON.parse(JSON.stringify(b)), 50);
     assert.deepEqual(one.trail, two.trail);
-    for (const f of ['src/lib/astro/three-body.ts', 'src/lib/astro/light-time.ts', 'src/lib/astro/orbit-lab-window.ts', 'src/components/three-body/lab-view.tsx']) {
+    for (const f of ['src/lib/astro/orbit-sim.ts', 'src/lib/astro/light-time.ts', 'src/lib/astro/orbit-lab-window.ts', 'src/components/orbit-lab/lab-view.tsx']) {
         assert.doesNotMatch(read(f), /Math\.random|crypto\.getRandom/, f);
     }
 });
@@ -180,18 +180,18 @@ test('the badge window: 03–10/01/2027 Vietnam time, two steps, one badge for e
 });
 
 test('the campaign can read the badge: hasOrbitKeeperBadge(playerId: string): Promise<boolean>', () => {
-    const src = read('src/lib/astro/three-body-server.ts');
+    const src = read('src/lib/astro/orbit-lab-server.ts');
     assert.match(src, /export async function hasOrbitKeeperBadge\(playerId: string\): Promise<boolean>/);
     assert.match(src, /export async function orbitKeeperBadgeHolders\(playerIds: readonly string\[\]\): Promise<Set<string>>/);
 });
 
 test('no fiction, no event page, no Fermi question: what the brief of 17/12 took out stays out', () => {
-    for (const f of ['src/app/events/tuan-le-ba-vat-the/page.tsx', 'src/app/events/three-body-week/page.tsx', 'src/components/three-body/fermi-card.tsx', 'src/app/api/three-body/fermi/route.ts', 'src/lib/astro/fermi.ts']) {
+    for (const f of ['src/app/events/tuan-le-ba-vat-the/page.tsx', 'src/app/events/three-body-week/page.tsx', 'src/components/orbit-lab/fermi-card.tsx', 'src/app/api/orbit-lab/fermi/route.ts', 'src/lib/astro/fermi.ts', 'src/components/three-body', 'src/app/api/three-body']) {
         assert.throws(() => statSync(f), /ENOENT/, `${f} should be gone`);
     }
     const sql = read('prisma/migrations/20270107100000_orbit_lab/migration.sql');
     assert.doesNotMatch(sql, /Fermi|cold-block|COMET/i);
-    assert.doesNotMatch(read('src/lib/astro/three-body.ts'), /cold|Khối|fiction|hư cấu/i);
+    assert.doesNotMatch(read('src/lib/astro/orbit-sim.ts'), /cold|Khối|fiction|hư cấu/i);
     assert.doesNotMatch(read('src/app/events/page.tsx'), /three-body|orbit/i);
 });
 
@@ -213,8 +213,8 @@ function parse(file: string, out: Catalogue): Catalogue {
     }
     return out;
 }
-/** The site's catalogue plus the week's own (src/components/three-body/copy, loaded only by its pages). */
-const catalogue = (code: string): Catalogue => parse(`src/components/three-body/copy/${code}.ts`, parse(`src/constants/i18n/${code}.ts`, {}));
+/** The site's catalogue plus the week's own (src/components/orbit-lab/copy, loaded only by its pages). */
+const catalogue = (code: string): Catalogue => parse(`src/components/orbit-lab/copy/${code}.ts`, parse(`src/constants/i18n/${code}.ts`, {}));
 const weekKeys = (c: Catalogue) => Object.keys(c).filter((k) => k.startsWith('tb.') || k.startsWith('badge.orbitKeeper.'));
 
 test('the lab’s strings stay off the catalogue every page carries (only 12 shared keys)', () => {
@@ -225,7 +225,7 @@ test('the lab’s strings stay off the catalogue every page carries (only 12 sha
     const batch = JSON.parse(read('tools/i18n/batches/orbit-lab.json')) as Record<string, string[]>;
     LOCALES.forEach((code, i) => {
         const c = catalogue(code);
-        for (const [k, v] of Object.entries(batch)) assert.equal(c[k], v[i], `${code} ${k}: run node tools/i18n/three-body-copy.mjs`);
+        for (const [k, v] of Object.entries(batch)) assert.equal(c[k], v[i], `${code} ${k}: run node tools/i18n/orbit-lab-copy.mjs`);
     });
 });
 
@@ -303,22 +303,22 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 const FEATURE_FILES = [
-    'src/lib/astro/three-body.ts',
-    'src/lib/astro/three-body-server.ts',
+    'src/lib/astro/orbit-sim.ts',
+    'src/lib/astro/orbit-lab-server.ts',
     'src/lib/astro/light-time.ts',
     'src/lib/astro/orbit-copy.ts',
     'src/lib/astro/orbit-lab-window.ts',
     'src/app/journey/system/lab/page.tsx',
     'src/app/friends/[id]/journey/system/lab/page.tsx',
     'src/app/s/[code]/orbit-image.tsx',
-    'src/app/api/three-body/run/route.ts',
-    'src/app/api/three-body/light/route.ts',
-    'src/app/api/three-body/week/route.ts',
-    'src/app/api/three-body/http.ts',
-    ...walk('src/components/three-body'),
+    'src/app/api/orbit-lab/run/route.ts',
+    'src/app/api/orbit-lab/light/route.ts',
+    'src/app/api/orbit-lab/week/route.ts',
+    'src/app/api/orbit-lab/http.ts',
+    ...walk('src/components/orbit-lab'),
     'tools/i18n/batches/orbit-lab.json',
     'tools/i18n/batches/orbit-lab-main.json',
-    'tools/i18n/three-body-copy.mjs',
+    'tools/i18n/orbit-lab-copy.mjs',
     'prisma/migrations/20270107100000_orbit_lab/migration.sql',
     'tools/db-test/orbit_lab.test.sql',
     'docs/nghiep-vu/27-phong-thi-nghiem-quy-dao.md',

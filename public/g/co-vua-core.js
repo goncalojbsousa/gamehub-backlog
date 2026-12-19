@@ -6,6 +6,10 @@
  * 1 tốt, 2 mã, 3 tượng, 4 xe, 5 hậu, 6 vua. turn: 1 trắng, -1 đen.
  * Nước đi: { from, to, p, cap, promo, flag } với flag 1 bắt tốt qua đường,
  * 2 nhập thành, 3 tốt đi hai ô.
+ *
+ * Từ 19/12/2026 (Cờ vua Thang Đấu, docs/nghiep-vu/40-co-vua-thang-dau.md) máy còn
+ * nhận một "hồ sơ" thay cho số mức: độ sâu, nhiễu, thời gian, hệ số tính cách
+ * (style) và sách khai cuộc (book). Gọi bằng số mức 0–2 thì đi đúng đường cũ.
  */
 (function (root) {
     'use strict';
@@ -353,10 +357,15 @@
     }
 
     // ─── Máy: negamax cắt tỉa alpha-beta, tìm yên tĩnh, đào sâu dần ─────────
-    function order(list) {
+    function order(list, killers) {
         for (var j = 0; j < list.length; j++) {
             var m = list[j];
             m.o = (m.cap ? 10000 + 10 * VAL[Math.abs(m.cap)] - VAL[Math.abs(m.p)] : 0) + (m.promo ? 9000 + VAL[m.promo] : 0);
+            // Nước yên lặng từng gây cắt tỉa ở cùng tầng được xét sớm (chỉ khi hồ sơ bật killers).
+            if (killers && !m.cap && !m.promo) {
+                if (killers[0] && same(killers[0], m)) m.o = 8000;
+                else if (killers[1] && same(killers[1], m)) m.o = 7000;
+            }
         }
         list.sort(function (a, b) { return b.o - a.o; });
         return list;
@@ -364,7 +373,7 @@
     function quiesce(s, alpha, beta, ply, ctx) {
         if ((++ctx.nodes & 1023) === 0 && ctx.now() > ctx.deadline && ctx.canStop) ctx.stop = true;
         if (ctx.stop) return 0;
-        var stand = evaluate(s) * s.turn;
+        var stand = ctx.ev(s) * s.turn;
         if (stand >= beta) return stand;
         if (stand > alpha) alpha = stand;
         if (ply > ctx.qmax) return alpha;
@@ -385,9 +394,10 @@
         if (ctx.stop) return 0;
         var check = inCheck(s);
         if (check) depth++;
-        if (depth <= 0) return ctx.quiet ? quiesce(s, alpha, beta, ply, ctx) : evaluate(s) * s.turn;
+        if (depth <= 0) return ctx.quiet ? quiesce(s, alpha, beta, ply, ctx) : ctx.ev(s) * s.turn;
         if (ply && s.half >= 100) return 0;
-        var list = order(pseudo(s, false)), legal = 0, best = -Infinity;
+        var kl = ctx.killers ? (ctx.killers[ply] || (ctx.killers[ply] = [])) : null;
+        var list = order(pseudo(s, false), kl), legal = 0, best = -Infinity;
         for (var j = 0; j < list.length; j++) {
             var m = list[j], u = make(s, m);
             if (leftInCheck(s)) { unmake(s, m, u); continue; }
@@ -397,7 +407,10 @@
             if (ctx.stop) return 0;
             if (v > best) best = v;
             if (v > alpha) alpha = v;
-            if (alpha >= beta) break;
+            if (alpha >= beta) {
+                if (kl && !m.cap && !m.promo && !(kl[0] && same(kl[0], m))) { kl[1] = kl[0]; kl[0] = m; }
+                break;
+            }
         }
         if (!legal) return check ? -MATE + ply : 0;
         return best;
@@ -414,13 +427,28 @@
      * Mức có noise: chấm từng nước ở gốc rồi cộng nhiễu, nên mức dễ đôi khi đi chưa tốt.
      */
     function bestMove(state, level, opts) {
-        var o = opts || {}, L = LEVELS[level] || LEVELS[1];
+        var o = opts || {}, L = level && typeof level === 'object' ? level : LEVELS[level] || LEVELS[1];
         var now = o.now || function () { return Date.now(); };
         var rnd = o.random || Math.random;
         var s = clone(state), moves = legalMoves(s);
         if (!moves.length) return null;
         if (moves.length === 1) return moves[0];
-        var ctx = { nodes: 0, stop: false, canStop: false, deadline: now() + (o.ms || L.ms), now: now, quiet: L.quiet, qmax: 10 };
+        var ctx = { nodes: 0, stop: false, canStop: false, deadline: now() + (o.ms || L.ms), now: now, quiet: L.quiet, qmax: 10, ev: evaluate, killers: L.killers ? [] : null };
+        var st = L.style;
+        if (st) {
+            var me = s.turn;
+            ctx.ev = function (x) { return evaluate(x) + styleScore(x, st, me); };
+        }
+        // Sách khai cuộc của hồ sơ: đi theo sách khi thế cờ có trong sách.
+        if (L.book) {
+            var fromBook = bookMove(s, L.book, rnd);
+            if (fromBook) return fromBook;
+        }
+        // Hồ sơ yếu đôi khi "đi bừa" một nước hợp lệ, trừ khi có nước chiếu hết.
+        if (L.wild && rnd() < L.wild) {
+            var mates = moves.filter(function (m) { var u = make(s, m), mate = inCheck(s) && !legalMoves(s).length; unmake(s, m, u); return mate; });
+            return mates.length ? mates[0] : moves[Math.floor(rnd() * moves.length)];
+        }
         var best = moves[0], scored = null;
         order(moves);
         // Tránh lặp thế khi đang hơn: máy không xin hoà khi thắng thế.
@@ -433,6 +461,8 @@
                 var v;
                 if (ahead && s.hist.filter(function (h) { return h === s.hist[s.hist.length - 1]; }).length >= 2) v = -50;
                 else v = L.noise ? -negamax(s, depth - 1, -Infinity, Infinity, 1, ctx) : -negamax(s, depth - 1, -Infinity, -alpha, 1, ctx);
+                // Tính "ăn liền": cộng thêm cho nước ăn quân ngay ở gốc.
+                if (st && st.grab && m.cap && v < MATE - 100) v += st.grab * VAL[Math.abs(m.cap)] / 100;
                 s.hist.pop();
                 unmake(s, m, u);
                 if (ctx.stop) break;
@@ -459,6 +489,75 @@
         return best;
     }
 
+    // ─── Tính cách (chỉ dùng khi gọi máy bằng hồ sơ có style) ───────────────
+    function dist(a, b) { return Math.max(Math.abs((a & 7) - (b & 7)), Math.abs((a >> 3) - (b >> 3))); }
+    /**
+     * Điểm cộng theo tính cách, nhìn từ phía trắng như evaluate(). me là bên máy.
+     * style: attack (quân gần vua đối phương), shelter (tốt che vua, vua đã nhập thành),
+     * trade (thích bàn thưa), pawns (đẩy tốt), queen (đưa hậu ra), develop (mã, tượng rời hàng cuối).
+     */
+    function styleScore(s, st, me) {
+        var b = s.b, sc = 0, heavy = 0, myK = s.k[me === 1 ? 0 : 1], opK = s.k[me === 1 ? 1 : 0];
+        var home = me === 1 ? 0 : 7, sq, v, t, r, mine;
+        for (sq = 0; sq < 64; sq++) {
+            v = b[sq];
+            if (!v) continue;
+            t = v > 0 ? v : -v;
+            if (t > P && t < K) heavy += VAL[t];
+            mine = (v > 0) === (me > 0);
+            r = sq >> 3;
+            if (mine) {
+                if (st.attack && t > P && t < K) sc += st.attack * Math.max(0, 4 - dist(sq, opK));
+                if (st.pawns && t === P) sc += st.pawns * (me === 1 ? r - 1 : 6 - r);
+                if (st.queen && t === Q && sq !== (me === 1 ? 3 : 59)) sc += st.queen;
+                if (st.develop && (t === N || t === B) && r !== home) sc += st.develop;
+            } else if (st.shelter && t > P && t < K && dist(sq, myK) <= 2) sc -= st.shelter;
+        }
+        if (st.trade) sc += st.trade * (6400 - heavy) / 100;
+        if (st.shelter) {
+            var kf = myK & 7, kr = myK >> 3, ahead = kr + me;
+            if (kr === home && (kf <= 2 || kf >= 6)) sc += st.shelter * 2;
+            if (ahead >= 0 && ahead < 8) {
+                for (var df = -1; df <= 1; df++) {
+                    var f2 = kf + df;
+                    if (f2 < 0 || f2 > 7) continue;
+                    if (b[ahead * 8 + f2] === P * me) sc += st.shelter;
+                    else if (ahead + me >= 0 && ahead + me < 8 && b[(ahead + me) * 8 + f2] === P * me) sc += st.shelter / 2;
+                }
+            }
+        }
+        return sc * me;
+    }
+
+    // ─── Sách khai cuộc: các dòng nước dạng "e2e4 e7e5 g1f3" ────────────────
+    function uci(m) { return nameOf(m.from) + nameOf(m.to) + (m.promo ? LETTER[m.promo] : ''); }
+    function fromUci(s, text) {
+        var list = legalMoves(s);
+        for (var j = 0; j < list.length; j++) if (uci(list[j]) === text) return list[j];
+        return null;
+    }
+    /** Từ các dòng nước, lập bảng: thế cờ → các nước sách đi tiếp. Dòng sai luật dừng ở nước sai. */
+    function buildBook(lines) {
+        var book = {};
+        lines.forEach(function (line) {
+            var s = start();
+            line.trim().split(/\s+/).some(function (text) {
+                var m = fromUci(s, text);
+                if (!m) return true;
+                var k = key(s);
+                (book[k] = book[k] || []).indexOf(text) < 0 && book[k].push(text);
+                make(s, m);
+                return false;
+            });
+        });
+        return book;
+    }
+    function bookMove(s, book, rnd) {
+        var list = book[key(s)];
+        if (!list || !list.length) return null;
+        return fromUci(s, list[Math.floor((rnd || Math.random)() * list.length)]);
+    }
+
     /** Đếm số thế sau depth nước, để kiểm luật sinh nước. */
     function perft(s, depth) {
         if (depth === 0) return 1;
@@ -477,6 +576,7 @@
         legalMoves: legalMoves, play: play, same: same, status: status, inCheck: inCheck,
         attacked: attacked, evaluate: evaluate, bestMove: bestMove, san: san, perft: perft,
         squareOf: squareOf, nameOf: nameOf,
+        styleScore: styleScore, uci: uci, fromUci: fromUci, buildBook: buildBook, bookMove: bookMove,
     };
     if (typeof module === 'object' && module.exports) module.exports = api;
     else root.Chess = api;

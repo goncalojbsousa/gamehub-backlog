@@ -1,6 +1,6 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
-import { LabView } from '@/src/components/three-body/lab-view';
+import { LabView } from '@/src/components/orbit-lab/lab-view';
 
 export const metadata = {
     title: 'Phòng thí nghiệm quỹ đạo — Game9K',

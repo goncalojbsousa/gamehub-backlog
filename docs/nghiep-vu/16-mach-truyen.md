@@ -92,7 +92,7 @@ Nội dung chương không ở database: `src/data/story/chapters.ts` (Doc 11 m�
 | `src/lib/story/server.ts` | Đọc/ghi (server): kiểm thành viên, tóm tắt nhóm, đọc chương, làm mới tiến độ Tết, trao thưởng, huy hiệu của người chơi |
 | `src/app/api/story/[groupId]/route.ts` | `GET` tóm tắt nhóm |
 | `src/app/api/story/[groupId]/chapters/[chapter]/route.ts` | `GET` một chương (đánh dấu đã đọc nếu đã mở) |
-| `src/app/api/story/tet/route.ts` | `GET` mục tiêu Tết của mọi nhóm của tôi |
+| `src/app/api/story/lunar-new-year/route.ts` | `GET` mục tiêu Tết của mọi nhóm của tôi |
 | `src/app/friends/[id]/story/**` | Hai trang T1 |
 | `src/components/story/**` | `StoryEntry`, `StoryLanterns`, `TetGroupGoals`, `TetGoalCard`, `ChipAvatar`, hook tải dữ liệu `use-story.ts` |
 
@@ -104,7 +104,7 @@ Mọi route cần đăng nhập (người chơi chính của tài khoản), tr�
 |---|---|---|
 | `GET /api/story/[groupId]` | `{ groupId, name, kind, level, chapters: [{ n, level, unlocked, read, title, titleEn }], latest, unread, nextLevel, tet: TetGoalView \| null, lanterns }` | 401 chưa đăng nhập, 400 id sai, 404 không phải thành viên / không có nhóm |
 | `GET /api/story/[groupId]/chapters/[n]` | `{ groupId, name, kind, level, chapter: {…, lines, closing} \| null (khi khoá), unlocked, unlockLevel, prev, next, todayGame: { id, title } \| null }` | như trên; 404 `story.no_chapter` khi số chương không có |
-| `GET /api/story/tet` | `{ event: { slug, start, end }, groups: [{ groupId, name, view: TetGoalView }] }` | 401 |
+| `GET /api/story/lunar-new-year` | `{ event: { slug, start, end }, groups: [{ groupId, name, view: TetGoalView }] }` | 401 |
 
 `TetGoalView = { phase: 'upcoming'|'live'|'ended', goal: 9, metDays, days: [{ day, n, state: 'met'|'missed'|'today'|'future' }], todayMet, reached, lanternUntil }`.
 

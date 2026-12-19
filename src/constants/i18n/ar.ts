@@ -4742,7 +4742,9 @@ const ar: Catalogue = {
     "j3.err.retry":
         "أعد المحاولة",
     "j3.home.title":
-        "مركبتك · رحلة المجموعة الشمسية",
+        "أنت وتشيب على متن 9KShip",
+    "j3.home.titleEarth":
+        "ابنِ الأرض مع تشيب",
     "j3.home.line":
         "المرحلة {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5742,6 +5744,20 @@ const ar: Catalogue = {
         "اسأل Chíp عن {game}",
     "chipTalk.cardGeneral":
         "اسأل Chíp عن اللعب",
+    "exo.link":
+        "كواكب بعيدة",
+    "exo.next.title":
+        "ما وراء النظام الشمسي",
+    "exo.next.body":
+        "شاهد آلاف الكواكب حول نجوم أخرى، حسب سنة اكتشافها.",
+    "exo.card.title":
+        "سماء الكواكب البعيدة",
+    "exo.card.progress":
+        "{n}/{total} تحديات صغيرة",
+    "exo.card.open":
+        "افتح السماء",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "سلّم الشطرنج",
 };
 
 export default ar;

@@ -11,7 +11,7 @@ import { validRecapYear } from '@/src/lib/recap/window';
 import { shareableStage } from './journey';
 import { shareableMoment } from '@/src/lib/astro/server';
 import { shareableChapter } from '@/src/lib/love-season/server';
-import { shareableRun } from '@/src/lib/astro/three-body-server';
+import { shareableRun } from '@/src/lib/astro/orbit-lab-server';
 
 export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO', 'ORBIT', 'SEASON'] as const;
 export const SHARE_CHANNELS = ['zalo', 'messenger', 'facebook', 'tiktok', 'copy', 'native', 'qr'] as const;

@@ -24,7 +24,7 @@ const zh: ClarityCopy = {
     kids: '绝不用于儿童和未满 18 岁的账号。未登录的访客、未填写出生年份的账号以及未满 18 岁的账号不会被询问，也不会被统计。Clarity 也从不在家长、家庭、登录、Studio 和管理页面上运行。',
     signal: '如果你的浏览器发送了 Global Privacy Control 或 Do Not Track 信号，Game9K 会视为你拒绝，不会再询问。',
     withdraw: '你可以随时用下面的按钮撤回同意；页面会重新加载，Clarity 立即停止。你的选择会保留 6 个月，之后 Game9K 会再询问一次。',
-    law: '这遵循越南关于个人数据保护的第 13/2023/ND-CP 号法令：同意必须明确、自愿，并且可以撤回。Microsoft 按照其自身的政策处理 Clarity 数据。',
+    law: '这遵循越南第 91/2025/QH15 号《个人数据保护法》：你的同意明确、自愿，并且可以随时撤回。Microsoft 按照其自身的政策处理 Clarity 数据。',
     msLink: 'Microsoft 隐私声明',
     statusTitle: '你的选择',
     statusOn: '你已同意。Clarity 被允许运行。',

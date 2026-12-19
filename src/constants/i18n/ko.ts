@@ -4742,7 +4742,9 @@ const ko: Catalogue = {
     "j3.err.retry":
         "다시 시도",
     "j3.home.title":
-        "나의 우주선 · 태양계 여행",
+        "칩과 함께 9KShip을 타고",
+    "j3.home.titleEarth":
+        "칩과 함께 지구 만들기",
     "j3.home.line":
         "{n}/{total} 단계 · {stage}",
     "j3.home.fresh":
@@ -5742,6 +5744,20 @@ const ko: Catalogue = {
         "{game}에 대해 Chíp에게 묻기",
     "chipTalk.cardGeneral":
         "게임에 대해 Chíp에게 묻기",
+    "exo.link":
+        "먼 행성",
+    "exo.next.title":
+        "태양계 너머로",
+    "exo.next.body":
+        "다른 별을 도는 수천 개의 행성을 발견된 해에 따라 살펴봐요.",
+    "exo.card.title":
+        "먼 행성의 하늘",
+    "exo.card.progress":
+        "작은 도전 {n}/{total}",
+    "exo.card.open":
+        "하늘 열기",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "체스 래더",
 };
 
 export default ko;

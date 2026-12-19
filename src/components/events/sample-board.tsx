@@ -10,6 +10,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { EventData } from './use-event';
+import { playPath } from '@/src/data/own-games';
 
 /** Made-up rows: points per the event rules (+100 a day done, +10 a round up to +50). */
 export const SAMPLE_ROWS: ReadonlyArray<{ name: string; points: number; daysDone: number }> = [
@@ -30,7 +31,7 @@ export function sampleBoard(mine: { points: number; daysDone: number }) {
 export function SampleBoard({ data, slug }: { data: EventData; slug: string }) {
     const { t } = useLanguage();
     const rows = sampleBoard({ points: data.score?.points ?? 0, daysDone: data.score?.daysDone ?? 0 });
-    const play = data.phase === 'live' && data.todayChallenge ? `/play/${data.todayChallenge.gameSlug}` : '/play';
+    const play = data.phase === 'live' && data.todayChallenge ? `${playPath(data.todayChallenge.gameSlug)}` : '/play';
     const signIn = `/auth/sign-in?callbackUrl=${encodeURIComponent(`/events/${slug}`)}`;
     return (
         <div className="mt-3 grid gap-4 sm:grid-cols-2">

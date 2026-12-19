@@ -4742,7 +4742,9 @@ const it: Catalogue = {
     "j3.err.retry":
         "Riprova",
     "j3.home.title":
-        "La tua nave · Viaggio nel Sistema solare",
+        "Tu e Chip a bordo della 9KShip",
+    "j3.home.titleEarth":
+        "Costruisci la Terra con Chip",
     "j3.home.line":
         "Tappa {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5742,6 +5744,20 @@ const it: Catalogue = {
         "Chiedi a Chíp di {game}",
     "chipTalk.cardGeneral":
         "Chiedi a Chíp sui giochi",
+    "exo.link":
+        "Pianeti lontani",
+    "exo.next.title":
+        "Oltre il Sistema Solare",
+    "exo.next.body":
+        "Guarda migliaia di pianeti intorno ad altre stelle, secondo l’anno della scoperta.",
+    "exo.card.title":
+        "Cielo dei pianeti lontani",
+    "exo.card.progress":
+        "{n}/{total} piccole sfide",
+    "exo.card.open":
+        "Apri il cielo",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Scala degli scacchi",
 };
 
 export default it;

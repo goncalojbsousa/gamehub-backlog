@@ -11,7 +11,8 @@ import type { PlayComboGame } from './playcombo';
  * 'g9k-dau-phao-tuyet' has its row in 20261231100000_own_game_snow_duel and
  * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md),
  * 'g9k-co-vua-3d' in 20270114090000_own_game_co_vua_3d (docs/nghiep-vu/32-co-vua-3d.md),
- * 'g9k-me-cung-giang-sinh' in 20270116090000_own_game_me_cung_giang_sinh (docs/nghiep-vu/36-me-cung-giang-sinh.md).
+ * 'g9k-me-cung-giang-sinh' in 20270116090000_own_game_me_cung_giang_sinh (docs/nghiep-vu/36-me-cung-giang-sinh.md),
+ * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -119,6 +120,14 @@ export const ownGames: PlayComboGame[] = [
         category: 'puzzle',
     },
     {
+        id: 'g9k-co-vua-thang-dau',
+        title: 'Cờ vua Thang Đấu',
+        url: '/g/co-vua-thang-dau.html',
+        image: '/g/covers/co-vua-thang-dau.png',
+        description: 'Leo thang 8 đối thủ cờ vua, từ Bé Su 600 Elo tới Ông Đức 2000 Elo, mỗi người một lối đánh. Thắng để mở khoá người kế, có bảng ghi nước, đi lại và thành tích từng đối thủ. Chess ladder vs 8 bots.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-xep-bi',
         title: 'Xếp 5 bi cùng màu',
         url: '/g/five-balls.html',
@@ -185,6 +194,20 @@ const PUBLIC_SLUGS: Readonly<Record<string, string>> = {
     'g9k-lat-the': 'g9k-memory-match',
     'g9k-tinh-nham': 'g9k-mental-math',
     'g9k-cham-nhanh': 'g9k-quick-tap',
+    'g9k-xe-ui-tuyet': 'g9k-snow-plow',
+    'g9k-dau-phao-tuyet': 'g9k-snow-duel',
+    'g9k-me-cung-giang-sinh': 'g9k-snow-maze',
+    'g9k-xay-thap': 'g9k-tower-stack',
+    'g9k-ban-sao': 'g9k-star-raid',
+    'g9k-o-an-quan': 'g9k-mandarin-square-capturing',
+    'g9k-co-caro': 'g9k-gomoku',
+    'g9k-co-vua-3d': 'g9k-chess-3d',
+    'g9k-co-vua-thang-dau': 'g9k-chess-ladder',
+    'g9k-xep-bi': 'g9k-five-balls',
+    'g9k-ran-san-moi': 'g9k-snake',
+    'g9k-do-min': 'g9k-minesweeper',
+    'g9k-noi-so': 'g9k-number-order',
+    'g9k-gap-chuoi': 'g9k-chain-fold',
 };
 
 /** The public addresses of own games (tools/catalog/write-play-ids.mjs). */
@@ -223,6 +246,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-o-an-quan': ['LOGIC', 'MATH'],
     'g9k-co-caro': ['LOGIC'],
     'g9k-co-vua-3d': ['LOGIC'],
+    'g9k-co-vua-thang-dau': ['LOGIC'],
     'g9k-xep-bi': ['LOGIC'],
     'g9k-ran-san-moi': ['REFLEX'],
     'g9k-do-min': ['LOGIC'],

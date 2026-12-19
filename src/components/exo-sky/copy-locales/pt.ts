@@ -1,0 +1,97 @@
+import type { ExoSkyCopy } from '../copy';
+
+// Machine translated with care from the English; to be read by a native speaker.
+const pt: ExoSkyCopy = {
+    "title": "Céu de planetas distantes",
+    "lead": "Todos os planetas confirmados fora do Sistema Solar, pelo ano em que foram descobertos. Cada ponto de luz é um planeta real.",
+    "back": "Jornada",
+    "system": "Sistema Solar",
+    "chip": "Arraste a barra de anos para ver os planetas aparecerem. Toque num ponto de luz para ler os dados.",
+    "chipName": "Chíp",
+    "yearLabel": "Ano da descoberta",
+    "known": "planetas conhecidos",
+    "foundIn": "{n} encontrados em {year}",
+    "noneIn": "Nenhum planeta foi encontrado em {year}",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "all": "Até hoje",
+    "timeline": "Linha do tempo: ano da descoberta",
+    "timelineNote": "Cada barra é o número de planetas encontrados num ano.",
+    "view3d": "Ver em 3D",
+    "view2d": "Ver em 2D",
+    "loading": "Abrindo o céu…",
+    "loadError": "Os dados dos planetas não carregaram.",
+    "retry": "Tentar de novo",
+    "hint3d": "Arraste para girar, use dois dedos ou a roda para aproximar. O Sol fica no centro; quanto mais longe, mais para fora.",
+    "hint2d": "Um mapa do céu inteiro: cada ponto fica onde sua estrela está no céu.",
+    "map2d": "Mapa do céu: cada ponto é um planeta, na sua posição real no céu",
+    "scene3d": "Céu em 3D: cada ponto é um planeta, o Sol no centro",
+    "sun": "Sol",
+    "ring": "{n} anos-luz",
+    "card": {
+        "empty": "Toque ou passe o cursor sobre um ponto de luz para ver esse planeta.",
+        "host": "Estrela hospedeira",
+        "year": "Ano da descoberta",
+        "method": "Método de descoberta",
+        "distance": "Distância",
+        "radius": "Raio",
+        "mass": "Massa",
+        "temp": "Temperatura de equilíbrio",
+        "system": "Planetas no sistema",
+        "unknown": "ainda não medido",
+        "ly": "{n} anos-luz",
+        "earth": "{n} × a Terra",
+        "kelvin": "{k} K ({c} °C)",
+        "close": "Fechar ficha",
+        "hidden": "Este planeta foi encontrado depois do ano mostrado."
+    },
+    "kinds": {
+        "title": "Tipo de planeta (pelas medições)",
+        "filter": "Toque num tipo para destacar os seus planetas.",
+        "giant": "Gigante gasoso",
+        "ice": "Tamanho de Netuno",
+        "hot": "Muito quente",
+        "rocky": "Rochoso, tamanho da Terra",
+        "temperate": "Temperado",
+        "unknown": "Tamanho desconhecido",
+        "note": {
+            "giant": "6 vezes a Terra ou maior, como Júpiter.",
+            "ice": "De 1,75 a 6 vezes a Terra, como Netuno.",
+            "hot": "1000 K ou mais quente.",
+            "rocky": "Menor que 1,75 vez a Terra.",
+            "temperate": "Pequeno, numa temperatura em que a água poderia ser líquida.",
+            "unknown": "Ainda sem raio nem massa medidos."
+        }
+    },
+    "methods": {
+        "Astrometry": "Astrometria (oscilação da posição da estrela)",
+        "Disk Kinematics": "Cinemática do disco",
+        "Eclipse Timing Variations": "Variações no tempo de eclipse",
+        "Imaging": "Imagem direta",
+        "Microlensing": "Microlente gravitacional",
+        "Orbital Brightness Modulation": "Modulação do brilho orbital",
+        "Pulsar Timing": "Cronometragem de pulsar",
+        "Pulsation Timing Variations": "Variações no tempo de pulsação",
+        "Radial Velocity": "Velocidade radial (oscilação da estrela)",
+        "Transit": "Trânsito (passagem diante da estrela)",
+        "Transit Timing Variations": "Variações no tempo de trânsito"
+    },
+    "challenges": {
+        "title": "Pequenos desafios",
+        "count": "{n}/{total}",
+        "saved": "Guardado na sua Jornada.",
+        "done": "Feito",
+        "first": "Encontre um planeta do primeiro ano da lista ({year})",
+        "temperate3": "Abra as fichas de 3 planetas temperados ({n}/3)",
+        "busiest": "Encontre o ano em que mais planetas foram descobertos",
+        "birthYear": "Encontre um planeta descoberto no ano em que você nasceu",
+        "pick": "Seu ano de nascimento (ou um ano de que você goste)",
+        "pickNone": "Escolha um ano",
+        "pickNote": "Este ano fica só no seu aparelho.",
+        "toast": "Desafio concluído: {name}"
+    },
+    "credit": "Dados: NASA Exoplanet Archive (tabela pscomppars), lidos em {date}, {n} planetas. As cores e faixas são desenhadas pelo tipo deduzido das medições, não são fotografias.",
+    "ack": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+};
+
+export default pt;

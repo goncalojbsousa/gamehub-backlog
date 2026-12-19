@@ -11,6 +11,7 @@ import {
 import { recordShare } from '@/src/lib/passport';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
+import { playPath } from '@/src/data/own-games';
 
 interface GamePlanPanelProps {
     /** The raw search term from the URL — already rendered as text only. */
@@ -92,7 +93,7 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
     // The term rides along so the bar works for a plan not started yet, after
     // a reload and on a shared link; the bar checks it against the hash.
     const playHref = (gameId: string, stage: number) =>
-        `/play/${gameId}?plan=${hash}&stage=${stage}&term=${encodeURIComponent(term)}`;
+        `${playPath(gameId)}?plan=${hash}&stage=${stage}&term=${encodeURIComponent(term)}`;
     const aboutScience = plan.scienceLinks.length > 0;
 
     return (
@@ -314,7 +315,7 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
                         </Link>
                     )}
                     {season && (
-                        <Link href="/events/mua-giang-sinh" className={LINK_CHIP}>
+                        <Link href="/events/christmas-season" className={LINK_CHIP}>
                             {t('search.plan.linkSeason')}
                         </Link>
                     )}

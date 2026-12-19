@@ -4742,7 +4742,9 @@ const en: Catalogue = {
     "j3.err.retry":
         "Try again",
     "j3.home.title":
-        "Your ship · Solar System Journey",
+        "You and Chip aboard 9KShip",
+    "j3.home.titleEarth":
+        "Build Earth with Chip",
     "j3.home.line":
         "Stage {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5742,6 +5744,20 @@ const en: Catalogue = {
         "Ask Chíp about {game}",
     "chipTalk.cardGeneral":
         "Ask Chíp about playing games",
+    "exo.link":
+        "Distant planets",
+    "exo.next.title":
+        "Beyond the Solar System",
+    "exo.next.body":
+        "See thousands of planets around other stars, by the year people found them.",
+    "exo.card.title":
+        "Sky of distant planets",
+    "exo.card.progress":
+        "{n}/{total} small challenges",
+    "exo.card.open":
+        "Open the sky",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Chess Ladder",
 };
 
 export default en;

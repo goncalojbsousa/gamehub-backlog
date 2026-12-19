@@ -51,7 +51,7 @@ test('Mê cung Giáng Sinh is in the catalogue with page, cover, skill and contr
     assert.equal(g.url, '/g/snow-maze.html');
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
-    assert.equal(playPath(ID), `/play/${ID}`);
+    assert.equal(playPath(ID), '/play/g9k-snow-maze'); // English address, stored id kept (doc 46)
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC']);
     assert.ok(OWN_GAME_PLAY[ID]?.controls.includes('touch'));
     assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);

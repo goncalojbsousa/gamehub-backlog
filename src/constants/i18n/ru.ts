@@ -4742,7 +4742,9 @@ const ru: Catalogue = {
     "j3.err.retry":
         "Повторить",
     "j3.home.title":
-        "Ваш корабль · Путешествие по Солнечной системе",
+        "Вы и Чип на борту 9KShip",
+    "j3.home.titleEarth":
+        "Строим Землю вместе с Чипом",
     "j3.home.line":
         "Этап {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5742,6 +5744,20 @@ const ru: Catalogue = {
         "Спроси Chíp про {game}",
     "chipTalk.cardGeneral":
         "Спроси Chíp об играх",
+    "exo.link":
+        "Далёкие планеты",
+    "exo.next.title":
+        "За пределами Солнечной системы",
+    "exo.next.body":
+        "Посмотри на тысячи планет у других звёзд по году их открытия.",
+    "exo.card.title":
+        "Небо далёких планет",
+    "exo.card.progress":
+        "{n}/{total} небольших заданий",
+    "exo.card.open":
+        "Открыть небо",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Шахматная лестница",
 };
 
 export default ru;

@@ -4744,7 +4744,9 @@ const vi = {
     "j3.err.retry":
         "Thử lại",
     "j3.home.title":
-        "Tàu của bạn · Hành trình Hệ Mặt Trời",
+        "Chíp và bạn trên 9KShip",
+    "j3.home.titleEarth":
+        "Cùng Chíp xây Trái Đất",
     "j3.home.line":
         "Chặng {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5744,6 +5746,20 @@ const vi = {
         "Hỏi Chíp về {game}",
     "chipTalk.cardGeneral":
         "Hỏi Chíp về chơi game",
+    "exo.link":
+        "Hành tinh xa",
+    "exo.next.title":
+        "Ra ngoài Hệ Mặt Trời",
+    "exo.next.body":
+        "Xem hàng nghìn hành tinh quanh các ngôi sao khác, theo năm con người tìm ra.",
+    "exo.card.title":
+        "Bầu trời hành tinh xa",
+    "exo.card.progress":
+        "{n}/{total} thử thách nhỏ",
+    "exo.card.open":
+        "Mở bầu trời",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Cờ vua Thang Đấu",
 };
 
 export type TranslationKey = keyof typeof vi;

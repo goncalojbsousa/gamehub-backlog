@@ -4742,7 +4742,9 @@ const ja: Catalogue = {
     "j3.err.retry":
         "もう一度",
     "j3.home.title":
-        "あなたの船・太陽系の旅",
+        "チップといっしょに 9KShip で",
+    "j3.home.titleEarth":
+        "チップと地球をつくろう",
     "j3.home.line":
         "ステージ {n}/{total}・{stage}",
     "j3.home.fresh":
@@ -5742,6 +5744,20 @@ const ja: Catalogue = {
         "{game} について Chíp に聞く",
     "chipTalk.cardGeneral":
         "ゲームのことを Chíp に聞く",
+    "exo.link":
+        "遠くの惑星",
+    "exo.next.title":
+        "太陽系の外へ",
+    "exo.next.body":
+        "ほかの恒星をまわる何千もの惑星を、見つかった年ごとに見てみよう。",
+    "exo.card.title":
+        "遠い惑星の空",
+    "exo.card.progress":
+        "小さなチャレンジ {n}/{total}",
+    "exo.card.open":
+        "空をひらく",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "チェス・ラダー",
 };
 
 export default ja;

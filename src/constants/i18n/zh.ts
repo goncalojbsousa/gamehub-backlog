@@ -4742,7 +4742,9 @@ const zh: Catalogue = {
     "j3.err.retry":
         "重试",
     "j3.home.title":
-        "你的飞船 · 太阳系之旅",
+        "和 Chip 一起乘坐 9KShip",
+    "j3.home.titleEarth":
+        "和 Chip 一起建设地球",
     "j3.home.line":
         "第 {n}/{total} 站 · {stage}",
     "j3.home.fresh":
@@ -5742,6 +5744,20 @@ const zh: Catalogue = {
         "问问 Chíp 关于 {game}",
     "chipTalk.cardGeneral":
         "问问 Chíp 关于玩游戏",
+    "exo.link":
+        "遥远的行星",
+    "exo.next.title":
+        "走出太阳系",
+    "exo.next.body":
+        "按人类发现的年份，看看其他恒星周围的数千颗行星。",
+    "exo.card.title":
+        "遥远行星的天空",
+    "exo.card.progress":
+        "{n}/{total} 个小挑战",
+    "exo.card.open":
+        "打开天空",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "国际象棋天梯",
 };
 
 export default zh;
