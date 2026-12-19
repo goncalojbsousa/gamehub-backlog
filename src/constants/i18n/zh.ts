@@ -5716,6 +5716,24 @@ const zh: Catalogue = {
         "支持 Game9K：公开透明，游戏永远免费",
     "seo.support.description":
         "在 Game9K 玩游戏永远免费。支持不会解锁游戏，也不能花钱取胜。看看钱会用在哪里，以及今天就能免费帮忙的方式。",
+    "finder.say.company.solo":
+        "一个人玩",
+    "finder.ask.company":
+        "你一个人玩，还是和别人一起？",
+    "finder.ask.mood":
+        "今天想轻松一点，还是刺激一点？",
+    "finder.ask.time":
+        "你有多少时间？",
+    "finder.ask.lead":
+        "点一个选项，推荐会更准。可以不选。",
+    "finder.ask.unknown":
+        "我还不太清楚你想玩什么。",
+    "finder.ask.open":
+        "还不清楚：",
+    "finder.ask.skip":
+        "跳过，直接推荐",
+    "finder.ask.skipped":
+        "还不清楚你的想法，先看看精选库里的热门游戏。在下面加个条件，推荐会更贴切。",
     "owngame.g9k-me-cung-giang-sinh.title":
         "圣诞迷宫",
 };

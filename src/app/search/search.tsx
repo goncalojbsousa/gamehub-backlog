@@ -15,6 +15,7 @@ import { FinderAnswer } from '@/src/components/search/finder-answer';
 import { ErrorIcon } from '@/src/components/svg/alert/error-icon';
 import { playHref } from '@/src/components/play/play-extras';
 import type { FinderAnswer as FinderAnswerData } from '@/src/lib/search/finder';
+import type { ClarifyPlan } from '@/src/lib/search/clarify';
 
 interface SearchPageProps {
     term?: string;
@@ -30,6 +31,10 @@ interface SearchPageProps {
     season?: boolean;
     /** The finder's answer when the term says more than a title (mood, time, who with). */
     finder?: FinderAnswerData | null;
+    /** Doc 38 · questions to ask back before suggesting, when the term is vague. */
+    asking?: ClarifyPlan | null;
+    /** Doc 38 · how this answer was reached, for counting taps only. */
+    via?: 'direct' | 'ask' | 'skip';
 }
 
 /**
@@ -37,7 +42,7 @@ interface SearchPageProps {
  * PC/console (IGDB) results and their filters were dropped on 17/12/2026;
  * only the home page keeps its "Game đáng chờ" list.
  */
-export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcadeGames = [], suggestions = [], plan = null, finder = null, season = false }) => {
+export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcadeGames = [], suggestions = [], plan = null, finder = null, season = false, asking = null, via = 'direct' }) => {
     const router = useRouter();
     const { t } = useLanguage();
 
@@ -69,7 +74,8 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                         <FinderBox
                             term={term ?? ''}
                             summary={
-                                term ? (
+                                // Asking back is the answer: no "nothing found" line above the questions.
+                                term && !(asking && arcadeCount === 0) ? (
                                     <p className="mt-4 text-sm text-color_text_sec" role="status">
                                         {arcadeCount > 0
                                             ? t('search.resultsFor', { count: arcadeCount, term })
@@ -85,7 +91,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                             the picks with their reasons, and ways to narrow it. */}
                         {term && finder && (
                             <div className="mt-6">
-                                <FinderAnswer term={term} answer={finder} planShown={!!plan} />
+                                <FinderAnswer term={term} answer={finder} planShown={!!plan} asking={asking} via={via} />
                             </div>
                         )}
                     </div>
@@ -156,7 +162,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                     )}
 
                     {/* A goal answered by a plan is not a dead end: no "no results" card under it. */}
-                    {term && arcadeCount === 0 && !plan ? (
+                    {term && arcadeCount === 0 && !plan && !asking ? (
                         <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up">
                             <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
                                 <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />

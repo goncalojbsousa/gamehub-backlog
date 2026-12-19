@@ -1,7 +1,8 @@
 import { searchArcadeGames, PAGE_ARCADE_LIMIT } from "@/src/lib/searchArcade";
 import { isUnverifiedLoreQuery } from "@/src/lib/search/lore";
 import { ageRatings, hiddenSlugs, withoutHidden } from "@/src/lib/shelves/hidden";
-import { answerQuestion, PLAN_AXIS, readQuestion } from "@/src/lib/search/finder";
+import { answerQuestion, answerRead, PLAN_AXIS, readQuestion } from "@/src/lib/search/finder";
+import { clarify } from "@/src/lib/search/clarify";
 import { searchStudioGames } from "@/src/lib/catalog/studio";
 import { buildGamePlan, looksLikeIntent } from "@/src/lib/gamePlan";
 import { SearchPage } from "@/src/app/search/search";
@@ -17,6 +18,10 @@ interface SearchProps {
         q?: string;
         /** Optional one-line context from whoever shared the plan (design S9). */
         note?: string;
+        /** Doc 38 · "Bỏ qua, gợi ý luôn": answer without asking back. */
+        skip?: string;
+        /** Doc 38 · the term grew from a clarifying card (for counting only). */
+        via?: string;
     }>;
 }
 
@@ -70,6 +75,18 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
           ])
         : [[], null, null];
 
+    // Doc 38 · a vague question ("chơi gì", "game nhẹ nhàng") gets one or two
+    // short questions with ready answers instead of a guessed list.
+    const skip = params.skip === "1";
+    const asking = read && !lore && !plan ? clarify(read, { skip }) : null;
+    // Skipped with nothing understood ("chơi gì"): the selection's best, said as such.
+    const skippedVague = skip && !!read && !!finder && !finder.values.length && !read.rest && !plan;
+    const answer = skippedVague
+        ? { ...answerRead(read, { hidden: await hiddenSlugs(), ratings: await ageRatings(), anyway: true }), withoutValue: {} }
+        : finder;
+    const showFinder = !!answer && (answer.values.length > 0 || (asking?.cards.length ?? 0) > 0 || (skippedVague && answer.picks.length > 0));
+    const fallback = arcadeGames.length === 0 && !skippedVague;
+
     return (
         <SearchPage
             // A new search is a new page: the box follows the address.
@@ -77,11 +94,13 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
             term={term}
             note={params.note ?? null}
             arcadeGames={arcadeGames}
-            suggestions={arcadeGames.length === 0 ? await playNowGames() : []}
+            suggestions={fallback ? await playNowGames() : []}
             plan={plan}
             // Mùa Giáng Sinh is on: the plan offers its page as a next step.
             season={plan ? bannerVisible(vnDayAt(Date.now())) : false}
-            finder={finder && finder.values.length ? finder : null}
+            finder={showFinder ? answer : null}
+            asking={showFinder && asking?.cards.length ? asking : null}
+            via={skip ? "skip" : params.via === "ask" ? "ask" : "direct"}
         />
     );
 };

@@ -5716,6 +5716,24 @@ const ja: Catalogue = {
         "Game9K を応援：すべて公開、遊ぶのはずっと無料",
     "seo.support.description":
         "Game9K で遊ぶのはずっと無料。応援しても遊べる範囲は変わらず、お金で勝つこともできません。お金の使い道と、今日から無料でできる応援を紹介します。",
+    "finder.say.company.solo":
+        "ひとりで",
+    "finder.ask.company":
+        "ひとりで遊ぶ？それとも誰かと？",
+    "finder.ask.mood":
+        "今日はのんびり？それともスリル？",
+    "finder.ask.time":
+        "どれくらい時間がある？",
+    "finder.ask.lead":
+        "答えをタップすると、おすすめがより合います。任意です。",
+    "finder.ask.unknown":
+        "まだ何を探しているか、よくわかりません。",
+    "finder.ask.open":
+        "まだ不明：",
+    "finder.ask.skip":
+        "スキップしておすすめを見る",
+    "finder.ask.skipped":
+        "まだはっきりしないので、厳選コーナーの注目ゲームです。下で条件を足すと、もっと合うものを選べます。",
     "owngame.g9k-me-cung-giang-sinh.title":
         "クリスマス迷路",
 };

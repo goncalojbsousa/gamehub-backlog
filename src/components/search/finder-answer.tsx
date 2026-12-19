@@ -1,11 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
+import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, categoryLabel } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { nextValues, type AskValue } from '@/src/lib/search/ask';
 import type { FinderAnswer as Answer, FinderWhy } from '@/src/lib/search/finder';
+import { withAnswer, type ClarifyFacet, type ClarifyPlan } from '@/src/lib/search/clarify';
 import { ValueDot, sayKey, searchHref } from './finder-box';
 
 /**
@@ -13,8 +16,31 @@ import { ValueDot, sayKey, searchHref } from './finder-box';
  * as the player wrote it, then what was understood (each point can be dropped),
  * the games with the reason each one was picked, and ways to narrow it down.
  */
-export function FinderAnswer({ term, answer, planShown }: { term: string; answer: Answer; planShown: boolean }) {
+export function FinderAnswer({
+    term,
+    answer,
+    planShown,
+    asking = null,
+    via = 'direct',
+}: {
+    term: string;
+    answer: Answer;
+    planShown: boolean;
+    /** Doc 38 · one or two questions to ask back instead of guessing a list. */
+    asking?: ClarifyPlan | null;
+    via?: 'direct' | 'ask' | 'skip';
+}) {
     const { t } = useLanguage();
+    const player = useOptionalPlayer();
+    const cards = asking?.cards ?? [];
+    const facets = cards.map((c) => c.facet).join(',');
+    // Counted without the question's words: which facets were asked, nothing typed.
+    useEffect(() => {
+        if (!facets) return;
+        void player?.record({ kind: 'track', name: 'finder_ask_shown', props: { facets, known: answer.values.length } });
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- once per question shown
+    }, [facets, term]);
+    const count = (name: string, props: Record<string, string | number>) => void player?.record({ kind: 'track', name, props });
     const label = (v: AskValue) => (v === 'company.kid' && answer.age ? t('finder.kidAge', { age: answer.age }) : t(sayKey(v)));
     const why = (w: FinderWhy) =>
         w === 'topic' ? t('finder.why.topic', { topic: answer.rest }) : w.startsWith('skill.') ? t(sayKey(w)) : t(`finder.why.${w}` as TranslationKey);
@@ -42,7 +68,7 @@ export function FinderAnswer({ term, answer, planShown }: { term: string; answer
                         {t('finder.bot')}
                     </h2>
 
-                    <p className="mt-2 text-color_text">{t('finder.understood')}</p>
+                    <p className="mt-2 text-color_text">{answer.values.length || answer.rest ? t('finder.understood') : t('finder.ask.unknown')}</p>
                     <ul className="mt-2 flex flex-wrap gap-2">
                         {answer.values.map((v) => {
                             const left = answer.withoutValue[v] ?? '';
@@ -68,15 +94,75 @@ export function FinderAnswer({ term, answer, planShown }: { term: string; answer
                                 <ValueDot value="topic" />“{answer.rest}”
                             </li>
                         )}
+                        {/* What is still open: the part of the picture the cards below fill in. */}
+                        {cards.length > 0 && (
+                            <li className="inline-flex flex-wrap items-center gap-1.5 text-sm text-color_text_sec">
+                                <span>{t('finder.ask.open')}</span>
+                                {asking!.missing.map((f) => (
+                                    <span key={f} className="rounded-full border border-dashed border-border_detail px-3 py-1">
+                                        {t(GROUP_KEY[f])}
+                                    </span>
+                                ))}
+                            </li>
+                        )}
                     </ul>
 
+                    {cards.length > 0 ? (
+                        <div className="mt-4">
+                            <p className="text-sm text-color_text_sec">{t('finder.ask.lead')}</p>
+                            <div className={`mt-3 grid gap-3 ${cards.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+                                {cards.map((card) => (
+                                    <fieldset key={card.facet} className="min-w-0 rounded-xl border border-border_detail bg-color_main p-4">
+                                        <legend className="sr-only">{t(ASK_KEY[card.facet])}</legend>
+                                        <p aria-hidden className="text-base font-semibold text-color_text">
+                                            {t(ASK_KEY[card.facet])}
+                                        </p>
+                                        <ul className="mt-3 flex flex-wrap gap-2">
+                                            {card.options.map((v) => (
+                                                <li key={v}>
+                                                    <Link
+                                                        href={`${searchHref(withAnswer(term, t(sayKey(v))))}&via=ask`}
+                                                        onClick={() => count('finder_ask_pick', { facet: card.facet, value: v })}
+                                                        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail bg-color_sec px-4 text-sm font-medium text-color_text transition hover:border-color_accent hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                                                    >
+                                                        <ValueDot value={v} />
+                                                        {t(sayKey(v))}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </fieldset>
+                                ))}
+                            </div>
+                            <div className="mt-4 flex flex-wrap items-center gap-3">
+                                <Link
+                                    href={`${searchHref(term)}&skip=1`}
+                                    onClick={() => count('finder_ask_skip', { facets })}
+                                    className="inline-flex min-h-11 items-center rounded-full bg-color_accent px-5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent dark:text-background"
+                                >
+                                    {t('finder.ask.skip')} →
+                                </Link>
+                                <Link
+                                    href="/search"
+                                    className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-color_text_sec underline-offset-4 hover:text-color_text hover:underline"
+                                >
+                                    {t('finder.reset')}
+                                </Link>
+                            </div>
+                            <p className="mt-4 text-xs text-color_text_sec">{t('finder.note')}</p>
+                        </div>
+                    ) : (
+                    <>
                     {lead ? (
                         <>
-                            <p className="mt-4 text-sm text-color_text_sec">{t('finder.found', { count: answer.picks.length })}</p>
+                            <p className="mt-4 text-sm text-color_text_sec">
+                                {answer.values.length ? t('finder.found', { count: answer.picks.length }) : t('finder.ask.skipped')}
+                            </p>
 
                             {/* The best fit, large: one tap from the answer to the game. */}
                             <Link
                                 href={`/play/${lead.game.id}`}
+                                onClick={() => count('finder_pick', { gameSlug: lead.game.id, position: 0, via })}
                                 className="group mt-3 flex flex-col overflow-hidden rounded-xl border border-border_detail bg-color_main transition hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:flex-row"
                             >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -102,10 +188,11 @@ export function FinderAnswer({ term, answer, planShown }: { term: string; answer
 
                             {rest.length > 0 && (
                                 <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                                    {rest.map((pick) => (
+                                    {rest.map((pick, i) => (
                                         <li key={pick.game.id}>
                                             <Link
                                                 href={`/play/${pick.game.id}`}
+                                                onClick={() => count('finder_pick', { gameSlug: pick.game.id, position: i + 1, via })}
                                                 className="group block h-full overflow-hidden rounded-lg border border-border_detail bg-color_main transition-transform duration-200 hover:-translate-y-1 hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transition-none"
                                             >
                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -169,11 +256,17 @@ export function FinderAnswer({ term, answer, planShown }: { term: string; answer
                     )}
 
                     <p className="mt-4 text-xs text-color_text_sec">{t('finder.note')}</p>
+                    </>
+                    )}
                 </div>
             </div>
         </section>
     );
 }
+
+/** The question each card asks, and the short name of what is still open. */
+const ASK_KEY: Record<ClarifyFacet, TranslationKey> = { company: 'finder.ask.company', mood: 'finder.ask.mood', time: 'finder.ask.time' };
+const GROUP_KEY: Record<ClarifyFacet, TranslationKey> = { company: 'finder.group.company', mood: 'finder.group.mood', time: 'finder.group.time' };
 
 function Reasons({ items, small = false }: { items: Array<{ w: FinderWhy; text: string }>; small?: boolean }) {
     return (

@@ -23,6 +23,8 @@ export const PAGES = [
     '/play',
     '/search?term=Th%C6%B0%20gi%C3%A3n%20nh%E1%BA%B9%20nh%C3%A0ng',
     '/search?term=game%202%20ng%C6%B0%E1%BB%9Di',
+    // Hỏi lại cho rõ (Doc 38): "chơi gì" shows two question cards and a skip button.
+    '/search?term=ch%C6%A1i%20g%C3%AC',
     '/events',
     '/events/mua-giang-sinh',
     // Phòng thí nghiệm quỹ đạo: canvas, sliders, buttons.
