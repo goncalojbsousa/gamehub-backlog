@@ -372,23 +372,26 @@ export function GarageView() {
                         </ul>
                     )}
 
-                    <div className={`${card} mt-4 flex flex-wrap items-center gap-3 p-4`}>
-                        <p className="min-w-0 flex-1 text-sm text-color_text_sec">
+                    <div className={`${card} mt-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center`}>
+                        <p className="min-w-0 text-sm text-color_text_sec sm:flex-1">
                             {c.fair}
                             {guest && <span className="mt-1 block text-xs">{c.guestNote}</span>}
                         </p>
-                        <Link
-                            href="/journey"
-                            className="inline-flex min-h-11 items-center rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-semibold text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
-                        >
-                            {c.toJourney}
-                        </Link>
-                        <Link
-                            href="/play"
-                            className="inline-flex min-h-11 items-center rounded-lg bg-color_accent px-4 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent dark:text-background"
-                        >
-                            {c.play}
-                        </Link>
+                        {/* Phones: the two buttons share the full width under the text; from sm they sit beside it. */}
+                        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+                            <Link
+                                href="/journey"
+                                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border_detail bg-color_sec px-4 text-center text-sm font-semibold text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                            >
+                                {c.toJourney}
+                            </Link>
+                            <Link
+                                href="/play"
+                                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-color_accent px-4 text-center text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent dark:text-background"
+                            >
+                                {c.play}
+                            </Link>
+                        </div>
                     </div>
                 </section>
             </div>

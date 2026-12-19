@@ -53,6 +53,8 @@ Bản gốc ba phương tiện **chưa có** trên nhánh PR #187 (nhánh đó h
 
 ### 3.2 Bộ phận 9KShip: mỗi chặng một món, đúng khoa học thật
 
+> **Bảng chuẩn** (PM chốt 19/12/2026): bảng món lắp theo chặng ở mục này là bản chuẩn. Tài liệu 41 (PR #187) sẽ được chỉnh cho khớp.
+
 **Chặng 1 · Trái Đất: "Cùng Chíp đóng tàu"**, theo mốc XP của chặng:
 
 | Mốc | Món |
@@ -78,7 +80,7 @@ Bốn món này **chính là thân tàu** của PR #187, nên ở đây chỉ c�
 | 9 Sao Hải Vương | Chăn cách nhiệt vàng | Rất lạnh; tàu thật cũng quấn chăn nhiều lớp |
 | 10 Mặt Trời | Kính lọc sáng | Không bao giờ nhìn thẳng Mặt Trời |
 
-Khác với bảng ở tài liệu 41 (PR #187):
+Chỗ khác với bản cũ ở tài liệu 41 (PR #187), sẽ sửa bên đó:
 - Sao Hỏa dùng "dù hãm" thay "bánh xe", vì bánh xe thuộc về 9KCar.
 - Sao Mộc dùng "cánh pin Mặt Trời", Sao Thổ dùng "ăng-ten chảo" (theo gợi ý của PM).
 - Sao Hải Vương: "áo ấm" thành phụ kiện cho Chíp (áo phao); tàu nhận "chăn cách nhiệt".
