@@ -9,9 +9,9 @@ import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 // Gấp chuỗi: game gấp chuỗi 2D (mô hình HP). docs/nghiep-vu/29-game-gap-chuoi.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-gap-chuoi';
-const PAGE = 'public/g/gap-chuoi.html';
-const CORE = 'public/g/gap-chuoi-core.js';
-const UI = 'public/g/gap-chuoi.js';
+const PAGE = 'public/g/chain-fold.html';
+const CORE = 'public/g/chain-fold-core.js';
+const UI = 'public/g/chain-fold.js';
 const MIGRATION = 'prisma/migrations/20270107110000_own_game_gap_chuoi/migration.sql';
 const DOC = 'docs/nghiep-vu/29-game-gap-chuoi.md';
 
@@ -52,7 +52,7 @@ test('Gấp chuỗi is in the catalogue with page, cover, skill and controls', (
     const g = ownGames.find((x) => x.id === ID);
     assert.ok(g);
     assert.equal(g.title, 'Gấp chuỗi');
-    assert.equal(g.url, '/g/gap-chuoi.html');
+    assert.equal(g.url, '/g/chain-fold.html');
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
     assert.equal(playPath(ID), '/play/g9k-chain-fold'); // English address, stored id kept (doc 46)
@@ -77,7 +77,7 @@ test('the page loads the SDK first, the game last, and three.js only on demand',
     assert.match(page, /<html lang="vi">/);
     assert.match(page, /name="viewport" content="width=device-width, initial-scale=1/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'gap-chuoi-core.js', 'gap-chuoi.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'chain-fold-core.js', 'chain-fold.js']);
     assert.doesNotMatch(page, /three/i);
     const js = read(UI);
     assert.match(js, /s\.src = 'vendor\/three-r128\.min\.js'/);
