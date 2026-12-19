@@ -5716,6 +5716,24 @@ const en: Catalogue = {
         "Support Game9K: open books, always free to play",
     "seo.support.description":
         "Playing on Game9K is always free. Support unlocks nothing and wins nothing. See where the money would go, and how to help today for free.",
+    "finder.say.company.solo":
+        "Just me",
+    "finder.ask.company":
+        "Playing alone or with someone?",
+    "finder.ask.mood":
+        "Something calm or something intense today?",
+    "finder.ask.time":
+        "How much time do you have?",
+    "finder.ask.lead":
+        "Tap an answer so the picks fit better. Optional.",
+    "finder.ask.unknown":
+        "I'm not quite sure what you're after yet.",
+    "finder.ask.open":
+        "Not sure yet:",
+    "finder.ask.skip":
+        "Skip, just suggest",
+    "finder.ask.skipped":
+        "Not sure yet, so here are standout games from the selection. Add a wish below for closer picks.",
 };
 
 export default en;

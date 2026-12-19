@@ -5716,6 +5716,24 @@ const pt: Catalogue = {
         "Apoie o Game9K: contas abertas, jogar sempre grátis",
     "seo.support.description":
         "Jogar no Game9K é sempre grátis. Apoiar não desbloqueia jogos nem compra vitórias. Veja onde o dinheiro seria usado e como ajudar hoje de graça.",
+    "finder.say.company.solo":
+        "Sozinho",
+    "finder.ask.company":
+        "Vai jogar sozinho ou com alguém?",
+    "finder.ask.mood":
+        "Hoje algo calmo ou algo intenso?",
+    "finder.ask.time":
+        "Quanto tempo você tem?",
+    "finder.ask.lead":
+        "Toque numa resposta para sugestões mais certeiras. É opcional.",
+    "finder.ask.unknown":
+        "Ainda não sei bem o que você procura.",
+    "finder.ask.open":
+        "Ainda não sei:",
+    "finder.ask.skip":
+        "Pular e sugerir já",
+    "finder.ask.skipped":
+        "Como ainda não está claro, aqui estão jogos em destaque da seleção. Adicione um desejo abaixo para afinar.",
 };
 
 export default pt;

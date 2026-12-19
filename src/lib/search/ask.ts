@@ -25,7 +25,8 @@ export type Genre = (typeof GENRES)[number];
 export interface Ask {
     mood: 'chill' | 'thrill' | null;
     time: 'short' | 'long' | null;
-    company: 'two' | 'kid' | null;
+    /** `solo`: playing alone, said outright or picked on a clarifying card (doc 37). */
+    company: 'solo' | 'two' | 'kid' | null;
     /** Age when the question names one ("bé 6 tuổi", "6 year old"). */
     age: number | null;
     skill: Skill | null;
@@ -43,7 +44,7 @@ export interface Ask {
 export type AskValue =
     | `${'mood'}.${'chill' | 'thrill'}`
     | `${'time'}.${'short' | 'long'}`
-    | `${'company'}.${'two' | 'kid'}`
+    | `${'company'}.${'solo' | 'two' | 'kid'}`
     | `skill.${Skill}`
     | 'path.on'
     | `genre.${Genre}`;
@@ -78,6 +79,7 @@ const BASE: ReadonlyArray<readonly [AskValue, readonly string[]]> = [
     ['time.short', ['vai phut', 'mot chut', 'nhanh gon', 'choi nhanh', 'giai lao', 'gio nghi', 'nghi giai lao', 'luc ranh', 'cho xe', 'van ngan', 'ngan thoi', 'quick', 'short', 'a few minutes', 'coffee break', 'nghi trua']],
     ['time.long', ['ca buoi toi', 'ca buoi', 'ca toi', 'buoi toi', 'choi lau', 'nhieu man', 'cuoi tuan', 'ca ngay', 'long', 'all evening', 'weekend', 'many levels']],
     ['company.two', ['chung mot may', 'choi chung may', 'hai nguoi', '2 nguoi', '2ng', '2 ng', 'choi doi', 'cùng bạn', 'với bạn', 'choi cung', 'hai dua', 'chung may', 'mot may', 'cùng chơi', 'bạn bè', 'voi em', 'voi anh', 'voi chi', 'voi vo', 'voi chong', 'with a friend', 'two player', 'two players', '2 player', '2 players', 'together', 'same device']],
+    ['company.solo', ['một mình', 'choi mot minh', 'mot nguoi', '1 nguoi', 'choi don', 'solo', 'alone', 'by myself', 'single player', '1 player', 'one player']],
     ['company.kid', ['bé', 'cho bé', 'con toi', 'cho con', 'tre em', 'tre con', 'chau', 'thieu nhi', 'mau giao', 'tieu hoc', 'kid', 'kids', 'child', 'children', 'toddler', 'my son', 'my daughter']],
     ['skill.MEMORY', ['tri nho', 'ghi nho', 'nho lau', 'bo nho', 'memory', 'remember']],
     ['skill.LOGIC', ['logic', 'tu duy', 'suy luan', 'dong nao', 'tri tue', 'giai do', 'hack nao', 'thu thach tri nao', 'brain', 'puzzle', 'thinking', 'strategy', 'chien thuat']],
@@ -113,7 +115,9 @@ const FILLER = new Set(
     (
         'toi minh em anh chi ban muon can tim kiem cho mot vai game games tro choi choi gi do nao de hay vui hom nay bay gio luc nay voi va hoac thi la co duoc nhe nha a oi di i want find me an some something to play the for with and or please good fun today now any phut tuoi minutes min ren hoc luyen tap ca my our nhung loai kieu the loai that su qua lam chung' +
         // S13 · chat words: liking, the device, "is there", "please suggest".
-        ' thich ua me ghien nghien khoai khong ko nhau tren dien thoai dt mobile phone may tinh laptop pc ipad tablet nhieu it hon nua ok oke xin goi y gioi thieu chut xiu ma nhung vay day nhe ne cai con dang dua nao ha hem like love enjoy on mobile phone also too but kinda really very'
+        ' thich ua me ghien nghien khoai khong ko nhau tren dien thoai dt mobile phone may tinh laptop pc ipad tablet nhieu it hon nua ok oke xin goi y gioi thieu chut xiu ma nhung vay day nhe ne cai con dang dua nao ha hem like love enjoy on mobile phone also too but kinda really very' +
+        // Doc 37 · being bored says nothing about the game: "chán quá, chơi gì giờ".
+        ' chan buon gio bored boring'
     ).split(' '),
 );
 
@@ -132,7 +136,8 @@ type Owner = AskValue | 'number' | 'not' | null;
 export function readAsk(question: string, extra: ReadonlyArray<readonly [AskValue, string]> = []): Ask & { words: string[]; owners: Owner[] } {
     const words = question
         .slice(0, 200)
-        .split(/\s+/)
+        // Dashes split words too: "Что-то" is two words, as its chip phrase is read.
+        .split(/[\s\p{Pd}]+/u)
         .map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
         .filter(Boolean);
     const folded = words.map((w) => {
@@ -148,7 +153,8 @@ export function readAsk(question: string, extra: ReadonlyArray<readonly [AskValu
     for (const [value, phrases] of BASE) for (const p of phrases) table.push([value, tokens(p)]);
     for (const [value, p] of extra) {
         const f = foldAsk(p);
-        if (f) table.push([value, f.split(' ').map((w) => ({ fold: w, raw: null, strict: false }))]);
+        // Chat spellings apply to the phrase too ("Rápido e intenso": "e" reads as "em" in a question).
+        if (f) table.push([value, f.split(' ').map((w) => ({ fold: SHORT[w] ?? w, raw: null, strict: false }))]);
     }
     // Longest first: "thu thach tri nao" before "tri", "cho be" before "be",
     // "bắn nhau" before "với bạn" (so "voi ban nhau" is about shooting).
@@ -271,6 +277,7 @@ export function understood(ask: Ask): boolean {
 /** Every value a chip can stand for, in the order the starter chips are shown. */
 export const ASK_VALUES: readonly AskValue[] = [
     'mood.chill', 'mood.thrill', 'time.short', 'time.long', 'company.two', 'company.kid',
+    'company.solo',
     'skill.MEMORY', 'skill.LOGIC', 'skill.MATH', 'skill.LANGUAGE', 'skill.REFLEX', 'skill.CREATIVITY', 'path.on',
     'genre.racing', 'genre.shooter', 'genre.action', 'genre.sports', 'genre.adventure',
 ];

@@ -5716,6 +5716,24 @@ const it: Catalogue = {
         "Sostieni Game9K: conti chiari, gioco sempre gratis",
     "seo.support.description":
         "Giocare su Game9K è sempre gratis. Il sostegno non sblocca nulla e non compra vittorie. Scopri dove andrebbero i soldi e come aiutare oggi, gratis.",
+    "finder.say.company.solo":
+        "Da solo",
+    "finder.ask.company":
+        "Giochi da solo o con qualcuno?",
+    "finder.ask.mood":
+        "Oggi qualcosa di tranquillo o di intenso?",
+    "finder.ask.time":
+        "Quanto tempo hai?",
+    "finder.ask.lead":
+        "Tocca una risposta per suggerimenti più adatti. Facoltativo.",
+    "finder.ask.unknown":
+        "Non ho ancora capito bene cosa cerchi.",
+    "finder.ask.open":
+        "Ancora da capire:",
+    "finder.ask.skip":
+        "Salta e suggerisci",
+    "finder.ask.skipped":
+        "Non è ancora chiaro, quindi ecco i giochi in evidenza della selezione. Aggiungi un desiderio qui sotto per affinare.",
 };
 
 export default it;

@@ -129,22 +129,25 @@ export function answerQuestion(question: string, opts: FinderOptions = {}): Find
 export interface FinderOptions {
     hidden?: readonly string[];
     ratings?: Record<string, string>;
+    /** Doc 37 · "Bỏ qua, gợi ý luôn" with nothing understood: the selection's best, in its own order. */
+    anyway?: boolean;
 }
 
 /** Picks for a question already read (by `ask.ts`, or by the model in `ai-reader.ts`). */
-export function answerRead(read: Ask, { hidden = [], ratings = {} }: FinderOptions = {}): FinderAnswer {
+export function answerRead(read: Ask, { hidden = [], ratings = {}, anyway = false }: FinderOptions = {}): FinderAnswer {
     const values = askValues(read);
     const withoutValue: FinderAnswer['withoutValue'] = {};
 
     const topic = read.rest.length >= 2 ? searchArcadeGames(read.rest, Number.MAX_SAFE_INTEGER) : [];
     const topicRank = new Map(topic.map((g, i) => [g.id, i]));
     const answer: FinderAnswer = { values, age: read.age, rest: read.rest, withoutValue, picks: [], missing: [] };
-    if (!values.length) return answer;
+    if (!values.length && !(anyway && !read.rest)) return answer;
     const genres = read.genres ?? [];
     const notGenres = read.notGenres ?? [];
     // No shooting game fits: the nearest are action games, said as such.
     const stand = (g: Genre): Genre[] => (g === 'shooter' && !genres.includes('action') ? ['shooter', 'action'] : [g]);
 
+    const soloOnly = values.every((v) => v === 'company.solo') && !read.rest;
     const hiddenSet = new Set(hidden);
     const ageCap = read.company === 'kid' ? (read.age ?? KID_DEFAULT_AGE) : 12;
     const scored: Array<{ game: PlayComboGame; why: FinderWhy[]; score: number; order: number; direct: number }> = [];
@@ -183,7 +186,9 @@ export function answerRead(read: Ask, { hidden = [], ratings = {} }: FinderOptio
         if (read.mood && MOOD[read.mood].includes(game.category)) { why.push(`mood.${read.mood}`); score += 3; }
         if (read.time && TIME[read.time].includes(game.category)) { why.push(`time.${read.time}`); score += 2; }
         if (topicRank.has(game.id)) { why.push('topic'); score += 6 - Math.min(5, topicRank.get(game.id)! / 4); }
-        if (!why.length) return;
+        // "Một mình" alone narrows nothing (almost every game plays solo): the
+        // selection's own order answers, best first.
+        if (!why.length && !soloOnly) return;
         scored.push({ game, why, score, order, direct });
     });
 

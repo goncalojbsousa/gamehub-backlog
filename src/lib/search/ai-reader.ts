@@ -57,6 +57,7 @@ values: only what the message says or clearly implies, from this list:
 - time.short: has only a few minutes (10 or fewer), a break, waiting
 - time.long: has a long time, an evening, a weekend, wants many levels
 - company.two: two people playing on one device, with a friend, sibling, partner
+- company.solo: says outright they play alone, by themselves, single player
 - company.kid: for a child, or a parent choosing for a child
 - skill.MEMORY, skill.LOGIC, skill.MATH, skill.LANGUAGE (words, English, spelling), skill.REFLEX, skill.CREATIVITY (dress-up, decorating, drawing, cooking)
 - path.on: asks for a plan, a step-by-step session, a learning path, practice over time

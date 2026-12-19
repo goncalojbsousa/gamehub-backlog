@@ -5716,6 +5716,24 @@ const ko: Catalogue = {
         "Game9K 후원: 투명하게, 게임은 언제나 무료",
     "seo.support.description":
         "Game9K에서 게임은 언제나 무료입니다. 후원해도 잠금 해제나 돈으로 이기는 일은 없습니다. 돈이 어디에 쓰일지, 오늘 무료로 돕는 방법을 확인하세요.",
+    "finder.say.company.solo":
+        "혼자서",
+    "finder.ask.company":
+        "혼자 하나요, 누군가와 함께 하나요?",
+    "finder.ask.mood":
+        "오늘은 잔잔하게, 아니면 짜릿하게?",
+    "finder.ask.time":
+        "시간이 얼마나 있나요?",
+    "finder.ask.lead":
+        "답을 고르면 더 잘 맞는 게임을 골라 드려요. 선택 사항이에요.",
+    "finder.ask.unknown":
+        "아직 어떤 게임을 찾는지 잘 모르겠어요.",
+    "finder.ask.open":
+        "아직 모름:",
+    "finder.ask.skip":
+        "건너뛰고 바로 추천",
+    "finder.ask.skipped":
+        "아직 잘 모르겠어서 엄선한 게임 중 눈에 띄는 것들을 골랐어요. 아래에서 조건을 더하면 더 잘 맞춰 드려요.",
 };
 
 export default ko;

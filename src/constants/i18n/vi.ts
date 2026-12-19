@@ -5718,6 +5718,24 @@ const vi = {
         "Ủng hộ Game9K: minh bạch, chơi luôn miễn phí",
     "seo.support.description":
         "Chơi game trên Game9K luôn miễn phí. Ủng hộ không mở khoá việc chơi, không mua để thắng. Xem tiền sẽ dùng vào đâu và cách giúp ngay hôm nay không tốn tiền.",
+    "finder.say.company.solo":
+        "Một mình",
+    "finder.ask.company":
+        "Bạn chơi một mình hay cùng ai?",
+    "finder.ask.mood":
+        "Hôm nay muốn nhẹ nhàng hay kịch tính?",
+    "finder.ask.time":
+        "Bạn có bao lâu?",
+    "finder.ask.lead":
+        "Chạm một ý cho đúng gu, không bắt buộc.",
+    "finder.ask.unknown":
+        "Mình chưa rõ ý bạn.",
+    "finder.ask.open":
+        "Chưa rõ:",
+    "finder.ask.skip":
+        "Bỏ qua, gợi ý luôn",
+    "finder.ask.skipped":
+        "Chưa rõ ý nên đây là game nổi bật trong kho.",
 };
 
 export type TranslationKey = keyof typeof vi;
