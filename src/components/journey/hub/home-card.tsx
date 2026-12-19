@@ -35,57 +35,70 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
             : t('j3.home.line', { n: current, total: STAGE_COUNT, stage: t(stageKey(id)) });
 
     return (
-        <Link
-            href="/journey"
-            data-testid="journey-card"
-            className="mb-6 flex h-[72px] items-center gap-3 overflow-hidden rounded-xl border border-border_detail bg-color_sec px-3 shadow transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:mb-8 sm:h-20 sm:gap-5 sm:px-4"
-        >
-            <span className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14">
-                {/* eslint-disable-next-line @next/next/no-img-element -- a 56 px SVG, nothing to optimise */}
-                <img
-                    src={onEarth ? '/brand/chip-fox/card-stage-1.svg' : '/brand/chip-fox/card-flying.svg'}
-                    alt=""
-                    width={56}
-                    height={56}
-                    decoding="async"
-                    className="h-full w-full"
-                />
-                {onEarth ? null : (
-                    <span className="absolute -bottom-1 -right-1 rounded-full bg-color_sec p-0.5">
-                        <StageDisc id={id} className="block h-5 w-5 sm:h-6 sm:w-6" />
-                    </span>
-                )}
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:w-72 sm:flex-none">
-                <span className="truncate text-base font-bold text-color_text">{t(onEarth ? 'j3.home.titleEarth' : 'j3.home.title')}</span>
-                <span className="truncate text-xs text-color_text_sec">{line}</span>
-                {current !== null && !fresh ? (
-                    <span aria-hidden className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 sm:hidden dark:bg-zinc-700">
-                        <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${data.percent}%` }} />
-                    </span>
-                ) : null}
-            </span>
-            {current !== null && !fresh ? (
-                <span className="hidden min-w-0 flex-1 flex-col gap-1.5 sm:flex">
-                    <span className="flex items-baseline justify-between gap-3 text-xs">
-                        <span className="truncate text-color_text_sec">{t('j3.home.goal')}</span>
-                        <span className="shrink-0 font-semibold tabular-nums text-color_text">{t('j3.hub.xp', { have: fmt(data.have), target: fmt(data.target) })}</span>
-                    </span>
-                    <span
-                        role="progressbar"
-                        aria-label={t('j3.home.goal')}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-valuenow={data.percent}
-                        className="block h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"
-                    >
-                        <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${data.percent}%` }} />
-                    </span>
+        // Two links side by side (never one inside the other): the journey, and Chíp's Garage (docs/nghiep-vu/44 §7).
+        <div className="mb-6 flex h-[72px] items-center gap-2 overflow-hidden rounded-xl border border-border_detail bg-color_sec pr-2 shadow sm:mb-8 sm:h-20 sm:gap-3 sm:pr-3">
+            <Link
+                href="/journey"
+                data-testid="journey-card"
+                className="flex h-full min-w-0 flex-1 items-center gap-3 px-3 transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-color_accent sm:gap-5 sm:px-4"
+            >
+                <span className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a 56 px SVG, nothing to optimise */}
+                    <img
+                        src={onEarth ? '/brand/chip-fox/card-stage-1.svg' : '/brand/chip-fox/card-flying.svg'}
+                        alt=""
+                        width={56}
+                        height={56}
+                        decoding="async"
+                        className="h-full w-full"
+                    />
+                    {onEarth ? null : (
+                        <span className="absolute -bottom-1 -right-1 rounded-full bg-color_sec p-0.5">
+                            <StageDisc id={id} className="block h-5 w-5 sm:h-6 sm:w-6" />
+                        </span>
+                    )}
                 </span>
-            ) : (
-                <span className="hidden flex-1 sm:block" />
-            )}
-            <span aria-hidden className="shrink-0 text-lg text-color_text_sec">›</span>
-        </Link>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:w-72 sm:flex-none">
+                    <span className="truncate text-base font-bold text-color_text">{t(onEarth ? 'j3.home.titleEarth' : 'j3.home.title')}</span>
+                    <span className="truncate text-xs text-color_text_sec">{line}</span>
+                    {current !== null && !fresh ? (
+                        <span aria-hidden className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 sm:hidden dark:bg-zinc-700">
+                            <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${data.percent}%` }} />
+                        </span>
+                    ) : null}
+                </span>
+                {current !== null && !fresh ? (
+                    <span className="hidden min-w-0 flex-1 flex-col gap-1.5 sm:flex">
+                        <span className="flex items-baseline justify-between gap-3 text-xs">
+                            <span className="truncate text-color_text_sec">{t('j3.home.goal')}</span>
+                            <span className="shrink-0 font-semibold tabular-nums text-color_text">{t('j3.hub.xp', { have: fmt(data.have), target: fmt(data.target) })}</span>
+                        </span>
+                        <span
+                            role="progressbar"
+                            aria-label={t('j3.home.goal')}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={data.percent}
+                            className="block h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700"
+                        >
+                            <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${data.percent}%` }} />
+                        </span>
+                    </span>
+                ) : (
+                    <span className="hidden flex-1 sm:block" />
+                )}
+                <span aria-hidden className="shrink-0 text-lg text-color_text_sec">›</span>
+            </Link>
+            <Link
+                href="/chip/garage"
+                aria-label={t('garage.homeCardLabel')}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border_detail bg-background px-2 text-sm font-semibold text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent sm:px-3"
+            >
+                {/* Phones: the icon alone, so the journey title keeps its room; the word from sm. */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- a 24 px SVG */}
+                <img src="/brand/chip-items/hat-builder-icon.svg" alt="" width={24} height={24} decoding="async" className="h-6 w-6" />
+                <span className="hidden sm:inline">{t('garage.homeCard')}</span>
+            </Link>
+        </div>
     );
 }
