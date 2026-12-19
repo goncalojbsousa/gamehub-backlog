@@ -2,7 +2,8 @@
 // snowy months and runs once a day). SNOW_SHOTS=<dir> saves frames at 390×844 and 1440×900.
 // Guards: a frozen tile still opens its game on a tap; "Bỏ qua" is thumb-sized and clears
 // everything; the suggestion is a real link to that game; nothing scrolls sideways; asking for
-// less motion means no show at all.
+// less motion means no show at all. Service workers are blocked: once public/sw.js claims the page,
+// WebKit sends requests through it and page.route stops answering (see moments.test.mjs).
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
@@ -16,7 +17,7 @@ let cover = 0;
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#0ea5e9"/></svg>';
 
 async function home(browser, viewport, { reducedMotion = 'no-preference', ...options } = {}) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', reducedMotion, ...options });
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', reducedMotion, serviceWorkers: 'block', ...options });
     await context.addInitScript(() => localStorage.setItem('game9k.snowPlow', 'force'));
     const page = await context.newPage();
     const errors = [];
@@ -104,7 +105,7 @@ for (const engine of ENGINES) {
         test('a tapped game wiggles, the phone buzzes once, and the game opens at once', { timeout: 60_000 }, async () => {
             const phone = PHONES.find((p) => p.name === 'Galaxy A55');
             const { defaultBrowserType: _d, viewport, ...rest } = phone.device;
-            const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', ...rest });
+            const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', serviceWorkers: 'block', ...rest });
             await context.addInitScript(() => {
                 window.__buzz = [];
                 // Record the buzz (also where the browser has none, like iPhone Safari).
