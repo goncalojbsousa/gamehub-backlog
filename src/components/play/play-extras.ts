@@ -6,7 +6,8 @@
 
 import type { Control } from '@/src/lib/catalog/controls';
 import { playPath } from '@/src/data/own-games';
-import { isTranslationKey, type TranslationKey } from '@/src/constants/i18n/vi';
+import type { TranslationKey } from '@/src/constants/i18n/vi';
+import { hasViString } from '@/src/constants/i18n/vi-strings';
 
 // ─── Description language ─────────────────────────────────────────────────────
 
@@ -28,7 +29,7 @@ export function looksVietnamese(text: string | null | undefined): boolean {
 /** The short line shown in place of an English blurb, per category (a general one for any other). */
 export function aboutKey(category: string): TranslationKey {
     const key = `s12.about.${category}`;
-    return isTranslationKey(key) ? key : 's12.about.other';
+    return hasViString(key) ? key : 's12.about.other';
 }
 
 // ─── Controls of our own games ─────────────────────────────────────────────────────────────────────────────────

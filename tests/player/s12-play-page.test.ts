@@ -20,6 +20,8 @@ import { upcomingLabel } from '../../src/app/events/upcoming';
 import { mondayOf, thisWeek, weekDays } from '../../src/app/me/recap/this-week';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { isTranslationKey } from '../../src/constants/i18n/vi';
+// The server's catalogue: aboutKey() checks the Vietnamese strings a page has (webpack adds them per file).
+import '../../src/constants/translations';
 import type { LocalDay, LocalGameStat } from '../../src/lib/player/types';
 
 test('an English blurb is told apart from a Vietnamese one', () => {

@@ -1,3 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 /** Vietnamese addresses that became English ones (16/12/2026): old links keep working. */
 export const MOVED = [
     ['/playground/thu-game', '/playground/test-game'],
@@ -44,6 +48,8 @@ export const GAMES_REWRITES = ['shelf', 'category', null].flatMap((kind) =>
         })),
     ),
 );
+
+const here = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -93,6 +99,44 @@ const nextConfig = {
             },
         ],
         unoptimized: true, // Disables Next.js image optimization
+    },
+    // Each page carries only the Vietnamese strings its files use, not all of
+    // src/constants/i18n/vi.ts (19/12/2026, docs/research/giam-nang-trang-chu.md).
+    webpack(config, { isServer }) {
+        const src = path.join(here, 'src');
+        config.module.rules.push(
+            {
+                test: /\.(tsx?|jsx?|mjs)$/,
+                include: src,
+                exclude: path.join(src, 'constants', 'i18n'),
+                enforce: 'pre',
+                use: [path.join(here, 'tools/i18n/vi-split.cjs')],
+            },
+            {
+                test: path.join(src, 'constants', 'i18n', 'vi-part.ts'),
+                resourceQuery: /(^|&|\?)g=/,
+                enforce: 'pre',
+                use: [path.join(here, 'tools/i18n/vi-part-loader.cjs')],
+            },
+        );
+        // ANALYZE=1 npx next build: every browser module with its size and chunks in .next/analyze/client.json.
+        if (process.env.ANALYZE && !isServer) {
+            config.plugins.push({
+                apply(compiler) {
+                    compiler.hooks.done.tap('analyze', ({ compilation }) => {
+                        const { chunkGraph, requestShortener } = compilation;
+                        const rows = [...compilation.chunks].map((chunk) => ({
+                            files: [...chunk.files],
+                            modules: chunkGraph.getChunkModules(chunk).map((m) => [m.size(), m.readableIdentifier(requestShortener)]),
+                        }));
+                        const out = path.join(here, '.next/analyze');
+                        fs.mkdirSync(out, { recursive: true });
+                        fs.writeFileSync(path.join(out, 'client.json'), JSON.stringify(rows));
+                    });
+                },
+            });
+        }
+        return config;
     },
     async redirects() {
         return [

@@ -2,7 +2,7 @@ import { PROMOTED_AGE } from "@/src/data/age-ratings";
 import HomePage from "@/src/app/home";
 import { homeShelves } from "@/src/lib/shelves/server";
 import { ageRatings, hiddenSlugs } from "@/src/lib/shelves/hidden";
-import { HOME_EXCLUDED, buildLobby } from "@/src/lib/shelves/lobby";
+import { HOME_EXCLUDED, buildLobby, trim } from "@/src/lib/shelves/lobby";
 import { vnDay } from "@/src/lib/player/ids";
 import { PLAYCOMBO_CATEGORIES } from "@/src/data/playcombo";
 import { playableGames } from "@/src/lib/catalog/studio";
@@ -37,6 +37,8 @@ export default async function Home() {
   // Dice games stay playable but are never offered from the home (owner, 18/12/2026).
   const shelves = {
     ...allShelves,
+    // The home's cards show no description: keep them out of the page's data.
+    games: allShelves.games.map(trim),
     shelves: allShelves.shelves.map((s) => ({ ...s, games: s.games.filter((g) => !HOME_EXCLUDED.has(g.slug)) })),
   };
   const today = vnDay();
@@ -45,10 +47,11 @@ export default async function Home() {
   // Each season's festive row, resolved here so only playable games reach the page.
   const byId = new Map(games.map((g) => [g.id, g]));
   const seasonPicks = Object.fromEntries(
-    SEASONAL_EVENTS.map((e) => [e.slug, e.picks.filter((id) => !HOME_EXCLUDED.has(id)).map((id) => byId.get(id)).filter((g) => g !== undefined)]),
+    SEASONAL_EVENTS.map((e) => [e.slug, e.picks.filter((id) => !HOME_EXCLUDED.has(id)).map((id) => byId.get(id)).filter((g) => g !== undefined).map(trim)]),
   );
   // S5 · N1: verified games still on the shelf, newest verification first; none → no row.
-  const verifiedGames = verifiedRow(verified, games, ratings);
+  // Cards only: descriptions stay on the server, like the lobby's games (with the shelves above, about 19 kB of page data).
+  const verifiedGames = verifiedRow(verified, games, ratings).map(trim);
   const categories = PLAYCOMBO_CATEGORIES.map((c) => c.id).filter((id) => games.filter((g) => g.category === id).length >= SHELF_MIN);
   return (
     <>

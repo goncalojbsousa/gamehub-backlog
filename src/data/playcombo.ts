@@ -1,4 +1,4 @@
-import { isTranslationKey } from '@/src/constants/i18n/vi';
+import { hasViString } from '@/src/constants/i18n/vi-strings';
 import type { LocaleCode } from '@/src/constants/locales';
 import type { TranslationKey } from '@/src/constants/translations';
 
@@ -201,10 +201,11 @@ export function categoryLabel(
     id: PlayComboCategoryId,
     t: (key: TranslationKey) => string
 ): string {
-    const key = `${PLAYCOMBO_TRANSLATION_PREFIX}.category.${id}`;
+    // Spelled out (not PLAYCOMBO_TRANSLATION_PREFIX) so the build sees which strings this needs.
+    const key = `play.category.${id}`;
     // A raw key must never reach the screen: a category without a translation
     // shows its English label.
-    return isTranslationKey(key) ? t(key) : (PLAYCOMBO_CATEGORIES.find((category) => category.id === id)?.label ?? id);
+    return hasViString(key) ? t(key) : (PLAYCOMBO_CATEGORIES.find((category) => category.id === id)?.label ?? id);
 }
 
 /**
@@ -214,7 +215,7 @@ export function categoryLabel(
  */
 export function gameTitle(game: { id?: string; slug?: string; title: string }, t: (key: TranslationKey) => string): string {
     const key = `owngame.${game.id ?? game.slug}.title`;
-    return isTranslationKey(key) ? t(key) : game.title;
+    return hasViString(key) ? t(key) : game.title;
 }
 
 /** Rewrites the source thumbnails to a width that matches the card slot. */

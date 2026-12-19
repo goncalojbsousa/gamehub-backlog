@@ -1,9 +1,13 @@
 import type { LocaleCode } from '../locales';
-import vi, { type Catalogue } from './vi';
+import type { Catalogue } from './vi';
+import { viStrings } from './vi-strings';
 
-/** One download per language, when it is first needed. Vietnamese is already in the page. */
+/**
+ * One download per language, when it is first needed. Vietnamese is already in
+ * the page: the strings of the page's own files (vi-strings.ts).
+ */
 const loaders: Record<LocaleCode, () => Promise<Catalogue>> = {
-    vi: async () => vi,
+    vi: async () => viStrings as Catalogue,
     en: () => import('./en').then((m) => m.default),
     zh: () => import('./zh').then((m) => m.default),
     es: () => import('./es').then((m) => m.default),

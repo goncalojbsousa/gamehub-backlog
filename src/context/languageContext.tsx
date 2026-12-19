@@ -9,8 +9,27 @@ import {
     browserLocale,
     type LocaleCode,
 } from '@/src/constants/locales';
-import vi, { type Catalogue, type TranslationKey } from '@/src/constants/i18n/vi';
+import type { Catalogue, TranslationKey } from '@/src/constants/i18n/vi';
+import { viStrings, addViStrings } from '@/src/constants/i18n/vi-strings';
 import { loadCatalogue } from '@/src/constants/i18n/load';
+
+/**
+ * The page carries only the Vietnamese strings its own files name (see
+ * tools/i18n/vi-split.cjs). A key built in a way the build cannot see is
+ * fetched with the rest of vi.ts the first time it is asked for, once.
+ */
+let allVi: Promise<boolean> | null = null;
+const loadAllVi = (): Promise<boolean> =>
+    (allVi ??= import('@/src/constants/i18n/vi').then(
+        (m) => {
+            addViStrings(m.default);
+            return true;
+        },
+        () => {
+            allVi = null;
+            return false;
+        },
+    ));
 
 /**
  * Values substituted into `{placeholder}` tokens inside a translated string.
@@ -36,7 +55,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 /**
  * LanguageProvider - Manages the active UI language
  *
- * Vietnamese is part of every page. Another language is downloaded when it is
+ * Vietnamese is part of every page (the strings that page uses). Another language is downloaded when it is
  * chosen, or right after the page opens when it was chosen before, and the
  * interface switches once the strings are here; if they cannot be fetched it
  * stays as it is.
@@ -45,7 +64,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
  * <html dir> in sync, and listens for changes made in other browser tabs.
  */
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [active, setActive] = useState<{ locale: LocaleCode; strings: Catalogue }>({ locale: defaultLocale, strings: vi });
+    const [active, setActive] = useState<{ locale: LocaleCode; strings: Catalogue }>({ locale: defaultLocale, strings: viStrings as Catalogue });
     const { locale, strings } = active;
     // The latest choice wins when two downloads overlap.
     const wanted = useRef<LocaleCode>(defaultLocale);
@@ -117,16 +136,28 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         [show]
     );
 
+    // Bumped when the rest of vi.ts arrived for a key this page did not carry.
+    const [filled, setFilled] = useState(0);
+    const missing = useCallback((key: string) => {
+        if (typeof window === 'undefined') return;
+        console.warn(`[i18n] "${key}" was not in this page's strings; loading all Vietnamese strings.`);
+        void loadAllVi().then((ok) => ok && setFilled(1));
+    }, []);
+
     const t = useCallback(
         (key: TranslationKey, params?: TranslateParams) => {
-            const template = strings[key] ?? vi[key];
+            const template = strings[key] ?? viStrings[key];
+            if (template === undefined) {
+                if (!filled) missing(key);
+                return '';
+            }
             if (!params) return template;
             // Replace every {token} that has a matching entry; unknown tokens stay visible
             return template.replace(/\{(\w+)\}/g, (match, name: string) =>
                 Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match
             );
         },
-        [strings]
+        [strings, filled, missing]
     );
 
     const dir = useMemo(
