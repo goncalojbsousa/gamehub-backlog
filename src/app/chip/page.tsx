@@ -1,7 +1,11 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { seoMetadata } from '@/src/lib/seo/meta';
+import dynamic from 'next/dynamic';
 import { ChipPhone } from './chip-phone';
+
+/** Họ nhà Cún below the phone (docs/nghiep-vu/42): its own chunk, so the phone loads as before. */
+const ChipFamily = dynamic(() => import('@/src/components/chip-family/chip-family').then((m) => m.ChipFamily));
 
 export const metadata = seoMetadata('chip');
 
@@ -11,6 +15,7 @@ export default function ChipPage() {
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <ChipPhone />
+            <ChipFamily variant="section" />
             <Footer />
         </main>
     );
