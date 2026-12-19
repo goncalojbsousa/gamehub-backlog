@@ -17,6 +17,7 @@ import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
 import { PinButton } from '@/src/components/play/pin-button';
 import { GroupContribution } from '@/src/components/group/group-contribution';
+import { GuestAgeAsk } from '@/src/components/age/guest-age-ask';
 
 export interface RoundResult {
     score: number | null;
@@ -57,6 +58,8 @@ interface ResultCardProps {
     gameSlug?: string;
     /** Bảng xếp hạng: opens the game's board (beside or under the game). */
     onOpenBoard?: () => void;
+    /** D3b: ask a guest "Bạn bao nhiêu tuổi?" on this card (device only). */
+    ageAsk?: { onDone: () => void } | null;
 }
 
 /**
@@ -113,7 +116,7 @@ export function ResultCard(props: ResultCardProps) {
                 aria-modal="true"
                 aria-labelledby="result-card-title"
                 onClick={(event) => event.stopPropagation()}
-                className="w-full max-w-md rounded-2xl border border-border_detail bg-color_main p-6 shadow-2xl"
+                className="max-h-full w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-border_detail bg-color_main p-6 shadow-2xl"
             >
                 <div className="flex items-start justify-between gap-4">
                     <div>
@@ -264,7 +267,9 @@ export function ResultCard(props: ResultCardProps) {
                     ) : null}
                 </div>
 
-                {props.reviewPrompt && !props.showSavePrompt ? (
+                {props.ageAsk ? <GuestAgeAsk variant="card" onDone={props.ageAsk.onDone} /> : null}
+
+                {props.reviewPrompt && !props.showSavePrompt && !props.ageAsk ? (
                     <div className="mt-5 rounded-xl border border-border_detail bg-color_sec p-4">
                         <p className="text-sm text-color_text">
                             {props.reviewPrompt.signedIn ? t('reviewPrompt.text', { game: props.gameTitle }) : t('reviewPrompt.guest')}
@@ -288,7 +293,7 @@ export function ResultCard(props: ResultCardProps) {
                     </div>
                 ) : null}
 
-                {props.showSavePrompt ? (
+                {props.showSavePrompt && !props.ageAsk ? (
                     <div className="mt-5 rounded-xl border border-border_detail bg-color_sec p-4">
                         <p className="text-sm text-color_text">{t('save.text')}</p>
                         <div className="mt-3 flex gap-2">

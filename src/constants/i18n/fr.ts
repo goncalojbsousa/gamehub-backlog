@@ -5810,6 +5810,36 @@ const fr: Catalogue = {
         "Chip navigateur",
     "search.finderLine":
         "L’assistant a choisi quelques jeux pour toi ci-dessous.",
+    "guestAge.title":
+        "Quel âge as-tu ?",
+    "guestAge.local":
+        "Enregistré sur cet appareil seulement. Jamais envoyé.",
+    "guestAge.why":
+        "La loi limite le temps de jeu des moins de 18 ans.",
+    "guestAge.band.under13":
+        "Moins de 13",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "Je préfère ne pas dire",
+    "guestAge.close":
+        "Fermer",
+    "guestAge.saved":
+        "Enregistré sur cet appareil.",
+    "guestAge.minorRule":
+        "Tu peux jouer jusqu'à 60 minutes par jeu et 180 minutes par jour.",
+    "guestAge.editHint":
+        "Tu peux le changer à tout moment dans le menu, « Ton âge ».",
+    "guestAge.cleared":
+        "Supprimé. Cet appareil ne garde plus ton âge.",
+    "guestAge.menu":
+        "Ton âge",
+    "time.nudge":
+        "Chip te le rappelle : 60 minutes de jeu d'affilée. Repose un peu tes yeux.",
 };
 
 export default fr;

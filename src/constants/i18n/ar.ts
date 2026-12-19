@@ -5810,6 +5810,36 @@ const ar: Catalogue = {
         "Chip الملّاح",
     "search.finderLine":
         "اختار المساعد لك بعض الألعاب في الأسفل.",
+    "guestAge.title":
+        "كم عمرك؟",
+    "guestAge.local":
+        "يُحفظ على هذا الجهاز فقط، ولا يُرسل إلى أي مكان.",
+    "guestAge.why":
+        "يحدد القانون وقت اللعب لمن هم دون 18 عامًا.",
+    "guestAge.band.under13":
+        "أقل من 13",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "أفضّل عدم القول",
+    "guestAge.close":
+        "إغلاق",
+    "guestAge.saved":
+        "تم الحفظ على هذا الجهاز.",
+    "guestAge.minorRule":
+        "يمكنك اللعب حتى 60 دقيقة لكل لعبة و180 دقيقة يوميًا.",
+    "guestAge.editHint":
+        "يمكنك تغييره في أي وقت من القائمة، في «عمرك».",
+    "guestAge.cleared":
+        "تم الحذف. لم يعد هذا الجهاز يحفظ عمرك.",
+    "guestAge.menu":
+        "عمرك",
+    "time.nudge":
+        "تذكير من Chip: لعبت 60 دقيقة متواصلة. أرح عينيك قليلًا.",
 };
 
 export default ar;

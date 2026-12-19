@@ -12,7 +12,15 @@
  *
  * A parent in a family group may set a shorter day; it comes with both answers.
  *
- * Guests: a skippable break reminder after 60 minutes of continuous play.
+ * Guests (D3b, docs/nghiep-vu/49-hoi-tuoi-khach.md), by the band they told
+ * on this device (src/lib/player/guest-age.ts):
+ *  - under 18: the same limits, counted from this device's IndexedDB day only.
+ *    No request is made for them: even asking the server would tell it the
+ *    guest is a minor;
+ *  - 18+: no limit, as an adult account;
+ *  - unknown: after 60 minutes of continuous play Chip says one quiet line
+ *    about resting the eyes. The game is not stopped.
+ * An account's birth year always wins over a band on the device.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -21,6 +29,8 @@ import { getMeta, readDay, setMeta } from '@/src/lib/player/record';
 import { authHeaders } from '@/src/lib/player/sync';
 import { DAY_LIMIT_MS, GUEST_BREAK_MS, WARN_LEFT_MS, safeAge, timeLeft, type LimitScope } from '@/src/lib/player/age';
 import { PLAY_SAMPLE_MS } from '@/src/lib/player/playSession';
+import { bandAge, bandIsMinor } from '@/src/lib/player/guest-age';
+import { useGuestAgeBand } from '@/src/components/age/use-guest-age';
 import type { PlaySession } from './use-play-session';
 
 export const AGE_GATE_META = 'ageGate';
@@ -37,7 +47,8 @@ export type GuardState =
     | { kind: 'ok' }
     | { kind: 'warn'; scope: LimitScope; leftMs: number }
     | { kind: 'hit'; scope: LimitScope | 'age'; age?: number; dayMinutes?: number }
-    | { kind: 'break' };
+    /** Guest of unknown age, 60 minutes on: one quiet line from Chip, the game goes on. */
+    | { kind: 'nudge' };
 
 interface Baseline {
     gameMs: number;
@@ -61,19 +72,31 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
     sessionRef.current = session;
 
     const userId = identity?.kind === 'account' ? identity.userId : null;
+    // D3b: the band a guest told on this device; undefined until read.
+    const band = useGuestAgeBand();
+    const bandRef = useRef(band);
+    bandRef.current = band;
+    /** A guest who said 18+: no limit and no reminder, as an adult account. */
+    const guestAdult = !userId && band === '18+';
+    /** Minor only by the device band (a guest, or an account still without a birth year): count on the device only. */
+    const bandOnly = useRef(false);
 
-    // Who is this? Server answer first, cached answer offline; guests are never "minor".
+    // Who is this? Server answer first, cached answer offline; a guest by their own band.
     useEffect(() => {
-        if (!identity) return;
+        if (!identity || band === undefined) return;
         if (!userId) {
-            setMinor(false);
+            bandOnly.current = bandIsMinor(band);
+            setMinor(bandIsMinor(band));
             return;
         }
         if (serverAge) {
-            setMinor(serverAge.minor);
+            // The account's birth year wins; the device band only fills in while there is none.
+            const accountMinor = serverAge.minor || (serverAge.birthYear == null && bandIsMinor(band));
+            bandOnly.current = !serverAge.minor && accountMinor;
+            setMinor(accountMinor);
             void setMeta<AgeGateMeta>(AGE_GATE_META, {
                 userId,
-                minor: serverAge.minor,
+                minor: accountMinor,
                 age: serverAge.birthYear == null ? undefined : safeAge(serverAge.birthYear),
                 dayLimitMs: serverAge.dayLimitMs,
             });
@@ -86,12 +109,14 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
         return () => {
             live = false;
         };
-    }, [identity, userId, serverAge]);
+    }, [identity, userId, serverAge, band]);
 
     // Baseline: this device's day, raised to the server's all-device numbers.
     useEffect(() => {
         if (!identity || minor === null) return;
         if (!minor) {
+            // E.g. a guest changed their band from the menu: lift a stop this guard made.
+            sessionRef.current.halt(false);
             setState({ kind: 'ok' });
             return;
         }
@@ -104,28 +129,33 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
             // The last answer of the server, so age labels and a parent's limit also hold offline.
             const cached = await getMeta<AgeGateMeta>(AGE_GATE_META).catch(() => undefined);
             const known = cached && cached.userId === userId ? cached : undefined;
-            const myAge = serverAge?.birthYear != null ? safeAge(serverAge.birthYear) : known?.age;
+            const guestBand = bandRef.current;
+            const myAge =
+                serverAge?.birthYear != null ? safeAge(serverAge.birthYear) : known?.age ?? (guestBand && bandIsMinor(guestBand) ? bandAge(guestBand) : undefined);
             let dayLimitMs = serverAge?.dayLimitMs || known?.dayLimitMs || DAY_LIMIT_MS;
             let ageBlocked = myAge !== undefined && myAge < gameAge;
             let age = gameAge;
-            try {
-                const res = await fetch(`/api/player/time?game=${encodeURIComponent(gameSlug)}&days=1`, {
-                    headers: authHeaders(identity),
-                    credentials: 'same-origin',
-                    cache: 'no-store',
-                });
-                if (res.ok) {
-                    const data = (await res.json()) as { gameMs: number | null; dayMs: number; dayLimitMs?: number; minor: boolean; blockedByAge?: boolean; requiredAge?: number };
-                    gameMs = Math.max(gameMs, data.gameMs ?? 0);
-                    dayMs = Math.max(dayMs, data.dayMs);
-                    dayLimitMs = data.dayLimitMs ?? dayLimitMs;
-                    if (data.blockedByAge) {
-                        ageBlocked = true;
-                        age = Math.max(age, data.requiredAge ?? 0);
+            // A band's limits are counted on the device only: no request may hint at that age.
+            if (userId && !bandOnly.current) {
+                try {
+                    const res = await fetch(`/api/player/time?game=${encodeURIComponent(gameSlug)}&days=1`, {
+                        headers: authHeaders(identity),
+                        credentials: 'same-origin',
+                        cache: 'no-store',
+                    });
+                    if (res.ok) {
+                        const data = (await res.json()) as { gameMs: number | null; dayMs: number; dayLimitMs?: number; minor: boolean; blockedByAge?: boolean; requiredAge?: number };
+                        gameMs = Math.max(gameMs, data.gameMs ?? 0);
+                        dayMs = Math.max(dayMs, data.dayMs);
+                        dayLimitMs = data.dayLimitMs ?? dayLimitMs;
+                        if (data.blockedByAge) {
+                            ageBlocked = true;
+                            age = Math.max(age, data.requiredAge ?? 0);
+                        }
                     }
+                } catch {
+                    /* offline: the device's own count still applies */
                 }
-            } catch {
-                /* offline: the device's own count still applies */
             }
             if (!live) return;
             base.current = { gameMs, dayMs, dayLimitMs, at };
@@ -143,7 +173,7 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [identity?.playerId, minor, gameSlug]);
 
-    // Tick: compare with the limits (minor) or the continuous stretch (guest).
+    // Tick: compare with the limits (minor) or the continuous stretch (guest of unknown age).
     useEffect(() => {
         const tick = () => {
             if (minor && base.current) {
@@ -165,24 +195,22 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
                 }
                 return;
             }
-            if (identity && identity.kind !== 'account' && sessionRef.current.continuousMs() >= GUEST_BREAK_MS) {
-                sessionRef.current.halt(true);
-                setState((s) => (s.kind === 'break' ? s : { kind: 'break' }));
+            if (identity && identity.kind !== 'account' && minor === false && !guestAdult && sessionRef.current.continuousMs() >= GUEST_BREAK_MS) {
+                // Never halts the game: a line to read, not a wall (P6).
+                setState((s) => (s.kind === 'nudge' ? s : { kind: 'nudge' }));
             }
         };
         tick();
         const timer = window.setInterval(tick, PLAY_SAMPLE_MS);
         return () => window.clearInterval(timer);
-    }, [minor, identity]);
+    }, [minor, identity, guestAdult]);
 
     const dismissWarn = useCallback(() => setState((s) => (s.kind === 'warn' ? { kind: 'ok' } : s)), []);
-    const skipBreak = useCallback(() => {
-        const s = sessionRef.current;
-        s.resetContinuous();
-        s.halt(false);
-        s.track('break_skip', {});
-        setState({ kind: 'ok' });
+    /** Read and closed: the next reminder comes after another 60 minutes on. */
+    const dismissNudge = useCallback(() => {
+        sessionRef.current.resetContinuous();
+        setState((s) => (s.kind === 'nudge' ? { kind: 'ok' } : s));
     }, []);
 
-    return { state, minor, dismissWarn, skipBreak };
+    return { state, minor, dismissWarn, dismissNudge };
 }

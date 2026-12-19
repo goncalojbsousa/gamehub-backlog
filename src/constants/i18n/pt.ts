@@ -5810,6 +5810,36 @@ const pt: Catalogue = {
         "Chip navegador",
     "search.finderLine":
         "O assistente escolheu alguns jogos para você abaixo.",
+    "guestAge.title":
+        "Quantos anos você tem?",
+    "guestAge.local":
+        "Fica salvo só neste aparelho. Não é enviado a lugar nenhum.",
+    "guestAge.why":
+        "Menores de 18 anos têm limite de tempo de jogo por lei.",
+    "guestAge.band.under13":
+        "Menos de 13",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "Prefiro não dizer",
+    "guestAge.close":
+        "Fechar",
+    "guestAge.saved":
+        "Salvo neste aparelho.",
+    "guestAge.minorRule":
+        "Você pode jogar até 60 minutos por jogo e 180 minutos por dia.",
+    "guestAge.editHint":
+        "Mude quando quiser no menu, em “Sua idade”.",
+    "guestAge.cleared":
+        "Apagado. Este aparelho não guarda mais sua idade.",
+    "guestAge.menu":
+        "Sua idade",
+    "time.nudge":
+        "Chip lembra: você jogou 60 minutos seguidos. Descanse um pouco os olhos.",
 };
 
 export default pt;

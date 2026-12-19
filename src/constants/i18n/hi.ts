@@ -5810,6 +5810,36 @@ const hi: Catalogue = {
         "नाविक Chip",
     "search.finderLine":
         "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
+    "guestAge.title":
+        "आपकी उम्र कितनी है?",
+    "guestAge.local":
+        "सिर्फ़ इसी डिवाइस पर सहेजा जाता है, कहीं भेजा नहीं जाता।",
+    "guestAge.why":
+        "कानून के अनुसार 18 साल से कम उम्र वालों के खेलने का समय सीमित है।",
+    "guestAge.band.under13":
+        "13 से कम",
+    "guestAge.band.13to15":
+        "13–15",
+    "guestAge.band.16to17":
+        "16–17",
+    "guestAge.band.adult":
+        "18+",
+    "guestAge.skip":
+        "नहीं बताना",
+    "guestAge.close":
+        "बंद करें",
+    "guestAge.saved":
+        "इस डिवाइस पर सहेज लिया गया।",
+    "guestAge.minorRule":
+        "आप हर गेम में 60 मिनट और दिन में 180 मिनट तक खेल सकते हैं।",
+    "guestAge.editHint":
+        "मेनू में “आपकी उम्र” पर जाकर कभी भी बदलें।",
+    "guestAge.cleared":
+        "हटा दिया। यह डिवाइस अब आपकी उम्र नहीं रखता।",
+    "guestAge.menu":
+        "आपकी उम्र",
+    "time.nudge":
+        "Chip की याद: आप लगातार 60 मिनट खेल चुके हैं। आँखों को थोड़ा आराम दें।",
 };
 
 export default hi;

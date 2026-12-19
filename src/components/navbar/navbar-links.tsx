@@ -14,6 +14,11 @@ import { NAV_ITEMS, activeNav, type NavHref } from "@/src/lib/activeNav";
 import { useSeason } from "@/src/components/season/use-season";
 import { eventPhase } from "@/src/lib/events/seasonal";
 import ThemeToggle from "@/src/components/theme-toggle";
+import dynamic from "next/dynamic";
+import { useOptionalPlayer } from "@/src/context/playerContext";
+
+/** D3b: the guest age sheet loads only when "Tuổi của bạn" is tapped. */
+const GuestAgeAsk = dynamic(() => import("@/src/components/age/guest-age-ask"), { ssr: false });
 
 /** Entries that fit beside the logo from `md`, `xl` and `2xl` up. The rest are in the menu button, so the search field keeps its width. */
 const SHOWN_MD = 3;
@@ -63,6 +68,10 @@ export const NavbarLinks = () => {
             text
         );
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    // D3b: a guest tells or changes their age band here (device only); accounts use the birth year (D3).
+    const identityKind = useOptionalPlayer()?.identity?.kind;
+    const guest = identityKind === 'guest' || identityKind === 'ephemeral';
+    const [ageOpen, setAgeOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const menuIconRef = useRef<HTMLImageElement>(null);
 
@@ -176,6 +185,22 @@ export const NavbarLinks = () => {
                                 </Link>
                             ))}
                         </div>
+                        {guest ? (
+                            <div className="mt-2 border-t border-border_detail pt-2">
+                                <button
+                                    type="button"
+                                    data-testid="menu-guest-age"
+                                    onClick={() => {
+                                        setIsMobileMenuOpen(false);
+                                        setAgeOpen(true);
+                                    }}
+                                    className="flex min-h-12 w-full items-center rounded-lg px-4 py-3 text-left font-medium text-color_text transition duration-200 hover:bg-color_hover select-none"
+                                >
+                                    <span aria-hidden="true" className="mr-3 flex h-5 w-5 shrink-0 items-center justify-center text-sm">🎂</span>
+                                    {t('guestAge.menu')}
+                                </button>
+                            </div>
+                        ) : null}
                         {/* Phones only: the bar keeps its width for 44px buttons, so the theme switch lives here. */}
                         <div className="mt-2 border-t border-border_detail pt-2 sm:hidden">
                             <ThemeToggle withLabel onDone={toggleMobileMenu} />
@@ -183,6 +208,7 @@ export const NavbarLinks = () => {
                     </div>
                 </div>
             )}
+            {ageOpen && guest ? <GuestAgeAsk variant="sheet" onDone={() => setAgeOpen(false)} /> : null}
         </>
     )
 }
