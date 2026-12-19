@@ -5,10 +5,10 @@
  * its XP towards the target; one link to /journey. When a stage has just been collected it says
  * so (the moment itself plays on /journey, never here and never on a game page).
  *
- * Bản thử linh vật cáo (docs/nghiep-vu/41): on stage 1 Chíp is still on Earth building the
- * ship "Hạt Dẻ", so the card says that and shows Chíp beside the half-built ship; from stage 2
- * on it shows Chíp in the ship with the stage's planet as a small badge. Two small SVGs from
- * /public (≈ 5–7 kB each), loaded only with this card.
+ * Bản thử ChipFox (docs/nghiep-vu/41): on stage 1 Chíp is still on Earth, driving 9KCar while
+ * 9KShip waits on its pad, so the card says "build Earth with Chíp"; from stage 2 on it shows
+ * Chíp in 9KShip with the stage's planet as a small badge. Two small SVGs from /public
+ * (≈ 5–8 kB each), loaded only with this card.
  */
 
 import Link from 'next/link';
@@ -43,7 +43,7 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
             <span className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a 56 px SVG, nothing to optimise */}
                 <img
-                    src={onEarth ? '/brand/chip-fox/the-tram-1.svg' : '/brand/chip-fox/the-dang-bay.svg'}
+                    src={onEarth ? '/brand/chip-fox/card-stage-1.svg' : '/brand/chip-fox/card-flying.svg'}
                     alt=""
                     width={56}
                     height={56}

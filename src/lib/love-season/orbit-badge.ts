@@ -5,7 +5,7 @@
  * complete the chapter (5 of 8 days of "3 tin, 1 tin sai" is).
  */
 
-import { hasOrbitKeeperBadge } from '@/src/lib/astro/three-body-server';
+import { hasOrbitKeeperBadge } from '@/src/lib/astro/orbit-lab-server';
 
 /** The badge id the lab uses for "Nhà quỹ đạo" (src/lib/player/badges.ts DataBadgeId). */
 export const ORBIT_BADGE_ID = 'orbitKeeper';

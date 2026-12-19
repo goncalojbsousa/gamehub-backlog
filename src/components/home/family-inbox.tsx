@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { put, useFamilyCopy } from '@/src/app/family/copy';
 import { api, primary, secondary } from '@/src/app/friends/friends-shared';
 import type { FamilyInbox as Inbox } from '@/src/lib/friends/family';
+import { playPath } from '@/src/data/own-games';
 
 export function FamilyInbox() {
     const { status } = useSession();
@@ -36,7 +37,7 @@ export function FamilyInbox() {
                             <p className="truncate font-semibold text-color_text">{g.game!.title}</p>
                             <p className="text-xs text-color_text_sec">{put(c.giftFrom, g.from)}: {c.notes[g.note]}</p>
                             <div className="mt-2 flex gap-2">
-                                <Link href={`/play/${g.game!.id}`} className={primary}>{c.play}</Link>
+                                <Link href={`${playPath(g.game!.id)}`} className={primary}>{c.play}</Link>
                                 <button type="button" className={secondary} onClick={() => away(g.id)}>{c.putAway}</button>
                             </div>
                         </div>

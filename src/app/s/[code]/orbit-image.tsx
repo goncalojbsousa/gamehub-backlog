@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { loadFont } from '@/src/lib/og/assets';
 import { ORBIT_MOTTO, type OrbitCard } from '@/src/lib/astro/orbit-copy';
-import { PRESETS, runAll, type BodyInit, type PresetId } from '@/src/lib/astro/three-body';
+import { PRESETS, runAll, type BodyInit, type PresetId } from '@/src/lib/astro/orbit-sim';
 
 /**
  * Phòng thí nghiệm quỹ đạo · the picture of an orbit card (1200×630): the paths the three bodies took,

@@ -3,21 +3,21 @@
 > Brief chủ dự án duyệt 17/12/2026, thay cho bản "tuần lễ riêng 11–17/01" cùng ngày.
 >
 > - **Code:**
->   - vật lý: `src/lib/astro/three-body.ts`
+>   - vật lý: `src/lib/astro/orbit-sim.ts`
 >   - ánh sáng: `src/lib/astro/light-time.ts`
 >   - cửa sổ huy hiệu: `src/lib/astro/orbit-lab-window.ts`
->   - máy chủ: `src/lib/astro/three-body-server.ts`
+>   - máy chủ: `src/lib/astro/orbit-lab-server.ts`
 >   - thẻ chia sẻ: `src/lib/astro/orbit-copy.ts`, `src/app/s/[code]/orbit-image.tsx`
->   - giao diện: `src/components/three-body/*`
+>   - giao diện: `src/components/orbit-lab/*`
 > - **Trang:** `/journey/system/lab`, `/friends/[id]/journey/system/lab`.
-> - **API:** `/api/three-body/{run,light,week}`.
+> - **API:** `/api/orbit-lab/{run,light,week}`.
 > - **Dữ liệu:** migration `20270107100000_orbit_lab`.
 > - **Test:** `tests/player/orbit-lab.test.ts`, `tools/db-test/orbit_lab.test.sql`.
 
 ## 1. Đặt trong đâu
 
 - Phòng thí nghiệm là **khoa học thật**, mở cả năm, đi từ trang Hệ Mặt Trời và trung tâm Hành trình.
-- Từ **03 đến 10/01/2027** (giờ Việt Nam), nó là một phần của chương 3 **"Theo ngôi sao · 03/01"** trong chiến dịch **"Mùa Giáng Sinh"** (21/12/2026–10/01/2027, `/events/mua-giang-sinh`). Phiên four-signals làm chiến dịch; chiến dịch trỏ tới phòng thí nghiệm.
+- Từ **03 đến 10/01/2027** (giờ Việt Nam), nó là một phần của chương 3 **"Theo ngôi sao · 03/01"** trong chiến dịch **"Mùa Giáng Sinh"** (21/12/2026–10/01/2027, `/events/christmas-season`). Phiên four-signals làm chiến dịch; chiến dịch trỏ tới phòng thí nghiệm.
 - Phòng thí nghiệm không có trang sự kiện riêng, không có thẻ riêng trên `/events`, không có cốt truyện bịa đặt và không ám chỉ phim hay truyện nào.
 - Theo luật A6 (`docs/quy-tac/02`) và luật quảng cáo: phần này là khoa học thuần, không có lời nhắn tôn giáo. Chữ người chơi thấy không dùng "Lễ …", tên lễ, hay từ ngữ tôn giáo; nếu phòng thí nghiệm có nhắc tới chiến dịch thì chỉ dùng "Mùa Giáng Sinh" và "Theo ngôi sao · 03/01". Hiện phòng thí nghiệm không nhắc tên chiến dịch. Test chặn.
 - Theo luật "Không nói quá" (`docs/quy-tac/01`): đây là học bằng mô hình, không nói là "góp sức cho nghiên cứu".
@@ -108,7 +108,7 @@
 
 | Cần | Hàm | Ở đâu |
 | --- | --- | --- |
-| Người chơi có "Nhà quỹ đạo" | `hasOrbitKeeperBadge(playerId: string): Promise<boolean>`: đủ 2 dòng `OrbitLabStep` (LAB, LIGHT); trả false nếu migration chưa áp | `src/lib/astro/three-body-server.ts` |
+| Người chơi có "Nhà quỹ đạo" | `hasOrbitKeeperBadge(playerId: string): Promise<boolean>`: đủ 2 dòng `OrbitLabStep` (LAB, LIGHT); trả false nếu migration chưa áp | `src/lib/astro/orbit-lab-server.ts` |
 | Nhiều người (thành viên nhóm) | `orbitKeeperBadgeHolders(playerIds: readonly string[]): Promise<Set<string>>` | cùng file |
 | Đường dẫn | `/journey/system/lab` (nhóm: `/friends/[id]/journey/system/lab`) | |
 

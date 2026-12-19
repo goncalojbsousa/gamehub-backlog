@@ -1,6 +1,6 @@
 # 36 · Nhà tài trợ đứng tên sự kiện theo mùa
 
-Ngày viết: 19/12/2026. Áp dụng cho trang sự kiện: `/events`, `/events/mua-giang-sinh` (Đêm Giáng Sinh), `/events/christmas-2026` (Mùa Giáng Sinh 2026), `/events/lunar-new-year-2027` và các sự kiện theo mùa sau này.
+Ngày viết: 19/12/2026. Áp dụng cho trang sự kiện: `/events`, `/events/christmas-season` (Đêm Giáng Sinh), `/events/christmas-2026` (Mùa Giáng Sinh 2026), `/events/lunar-new-year-2027` và các sự kiện theo mùa sau này.
 
 ## 1. Nhà tài trợ được gì
 

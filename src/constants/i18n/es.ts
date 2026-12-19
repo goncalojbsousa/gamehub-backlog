@@ -4742,9 +4742,9 @@ const es: Catalogue = {
     "j3.err.retry":
         "Reintentar",
     "j3.home.title":
-        "Tú y Chip a bordo de la Castaña",
+        "Tú y Chip a bordo de la 9KShip",
     "j3.home.titleEarth":
-        "Construye la nave Castaña con Chip",
+        "Construye la Tierra con Chip",
     "j3.home.line":
         "Etapa {n}/{total} · {stage}",
     "j3.home.fresh":

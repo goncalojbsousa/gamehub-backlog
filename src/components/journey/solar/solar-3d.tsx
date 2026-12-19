@@ -63,7 +63,7 @@ interface Scene {
     dispose: () => void;
 }
 
-/** The three axes through the origin, their names and the Sun's "0, 0, 0" (the AU marks are added per mode). Also used by the three-body lab. */
+/** The three axes through the origin, their names and the Sun's "0, 0, 0" (the AU marks are added per mode). Also used by the orbit lab. */
 export function axesGroup(originLabel = '☉ 0, 0, 0'): THREE.Group {
     const g = new THREE.Group();
     for (const a of AXES) {

@@ -24,7 +24,7 @@ const fr: ClarityCopy = {
     kids: 'Jamais utilisé avec des enfants ni des comptes de moins de 18 ans. Les visiteurs non connectés, les comptes sans année de naissance et les comptes de moins de 18 ans ne reçoivent pas la question et ne sont pas mesurés. Clarity ne fonctionne jamais non plus sur les pages Parents, Famille, connexion, Studio et administration.',
     signal: 'Si votre navigateur envoie Global Privacy Control ou Do Not Track, Game9K considère que c’est non et ne pose pas la question.',
     withdraw: 'Vous pouvez retirer votre accord à tout moment avec le bouton ci-dessous ; la page se recharge et Clarity s’arrête aussitôt. Votre choix est conservé 6 mois, puis Game9K vous redemande une fois.',
-    law: 'Cela respecte le Décret 13/2023/ND-CP du Vietnam sur la protection des données personnelles : un accord clair, libre et révocable. Microsoft traite les données de Clarity selon sa propre politique.',
+    law: 'Cela respecte la Loi vietnamienne n° 91/2025/QH15 sur la protection des données personnelles : votre accord est clair, libre et révocable. Microsoft traite les données de Clarity selon sa propre politique.',
     msLink: 'Déclaration de confidentialité de Microsoft',
     statusTitle: 'Votre choix',
     statusOn: 'Vous avez accepté. Clarity est autorisé à fonctionner.',
